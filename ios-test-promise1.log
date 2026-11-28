@@ -1,4 +1,21 @@
 == promise1 (results)
-2026-11-28 17:24:45.935 xcodebuild[21499:61928] [MT] IDELaunchReport: 18bb8d579d0872c0:18bb8d579d087640:Installing built products Finished with error: The iOS 27.1 simulator runtime is not available.
-2026-11-28 17:24:45.936 xcodebuild[21499:61928] [MT] IDELaunchReport: 18bb8d579d0872c0:18bb8d579d0872c0: Finished with error: The iOS 27.1 simulator runtime is not available.
-** TEST FAILED **
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' passed (75.233 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' passed (29.009 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' passed (146.295 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' passed (41.790 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' passed (30.666 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' passed (21.152 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' passed (22.278 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testInvoiceOpensFromBusinessMakesAPDFAndWaitsUntilPaid]' passed (28.272 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testPortalPDFShowsItsSizeCheck]' passed (41.971 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce]' passed (31.020 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testReceiptTestRunKeepsTheAppAnswering]' passed (50.833 seconds).
+DIAG| after table-csv round 1: Done exists=true hittable=true; button hittable=true
+Test Case '-[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay]' passed (53.123 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testTappingNearAPhotosEdgePicksThatPhoto]' passed (181.379 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testVideoEffectsPreviewIsNeverABlackBox]' passed (62.321 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' passed (23.502 seconds).
+	 Executed 15 tests, with 0 failures (0 unexpected) in 838.846 (838.873) seconds
+	 Executed 15 tests, with 0 failures (0 unexpected) in 838.846 (838.874) seconds
+	 Executed 15 tests, with 0 failures (0 unexpected) in 838.846 (838.875) seconds
+** TEST SUCCEEDED **
