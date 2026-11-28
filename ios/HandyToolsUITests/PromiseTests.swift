@@ -628,9 +628,6 @@ final class PromiseTests: XCTestCase {
         let after = XCTAttachment(screenshot: app.screenshot()); after.name = "\(id) round \(round) — after closing"; after.lifetime = .keepAlways; add(after)
         let done = app.buttons["Done"].firstMatch
         print("DIAG| after \(id) round \(round): Done exists=\(done.exists) hittable=\(done.exists && done.isHittable); button hittable=\(b.exists && b.isHittable)")
-        let probe = app.descendants(matching: .any)["nav-probe"].firstMatch
-        let appears = app.descendants(matching: .any)["run-appears"].firstMatch
-        print("DIAG| bar after \(id) round \(round): \(probe.exists ? probe.label : "no probe") · SwiftUI appears=\(appears.exists ? appears.label : "?")")
         if !(done.exists) {
             print("DIAG| navigation bars: " + app.navigationBars.allElementsBoundByIndex.map { "\($0.identifier) buttons=\($0.buttons.count) frame=\(Int($0.frame.minY))+\(Int($0.frame.height))" }.joined(separator: " | "))
         }
@@ -639,38 +636,6 @@ final class PromiseTests: XCTestCase {
         XCTAssertTrue(b.exists && b.isHittable, "the page went blank after the Share sheet closed — \(id) can't be reached (round \(round))")
         XCTAssertTrue(done.exists && done.isHittable, "Done is gone after the Share sheet closed (\(id), round \(round))")
         return ok
-    }
-
-    /// 28 Nov diagnostic (§8, fourth try): after a Share sheet the test can't find Done. Is it gone from the screen, or
-    /// only from what the test (and VoiceOver) can read? Tap where Done was and see whether the page closes.
-    func testTapWhereDoneWasAfterSharing() {
-        let (app, card, _) = openTableResult()
-        let done = app.buttons["Done"].firstMatch
-        let spot = CGPoint(x: done.frame.midX, y: done.frame.midY)
-        print("DIAG| Done before sharing at \(Int(spot.x)),\(Int(spot.y)) label=\(done.label)")
-        shareAndCloseQuietly(app, "table-csv")
-        let probe = app.descendants(matching: .any)["nav-probe"].firstMatch
-        sleep(2)
-        print("DIAG| tapdone probe after: \(probe.exists ? probe.label : "no probe")")
-        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: spot.x, dy: spot.y)).tap()
-        let closed = card.waitForNonExistence(timeout: 8)
-        let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = "after tapping where Done was"; shot.lifetime = .keepAlways; add(shot)
-        print("DIAG| tapping where Done was closed the page: \(closed)")
-    }
-
-    /// The Share sheet opened and closed, with no checks (the diagnostic above reads the screen itself).
-    private func shareAndCloseQuietly(_ app: XCUIApplication, _ id: String) {
-        let b = app.buttons[id].firstMatch
-        _ = b.waitForExistence(timeout: 15)
-        var tries = 0
-        while !b.isHittable && tries < 6 { app.swipeUp(); tries += 1 }
-        b.tap()
-        let sheet = app.otherElements["ActivityListView"].firstMatch
-        _ = sheet.waitForExistence(timeout: 12)
-        let close = app.buttons["Close"].firstMatch
-        if close.exists && close.isHittable { close.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.06)).tap() }
-        _ = sheet.waitForNonExistence(timeout: 10)
-        let after = XCTAttachment(screenshot: app.screenshot()); after.name = "tapdone — after closing"; after.lifetime = .keepAlways; add(after)
     }
 
     private func openTableResult(_ extra: [String] = []) -> (XCUIApplication, XCUIElement, XCUIElement) {
@@ -683,8 +648,6 @@ final class PromiseTests: XCTestCase {
         XCTAssertTrue(grid.exists, "the result has no table on it")
         let first = XCTAttachment(screenshot: app.screenshot()); first.name = "table result"; first.lifetime = .keepAlways; add(first)
         XCTAssertTrue(app.buttons["Done"].firstMatch.isHittable, "Done can't be reached even before sharing")
-        let probe = app.descendants(matching: .any)["nav-probe"].firstMatch
-        print("DIAG| bar before sharing: \(probe.exists ? probe.label : "no probe")")
         return (app, card, grid)
     }
 
@@ -708,37 +671,34 @@ final class PromiseTests: XCTestCase {
         }
     }
 
-    /// The same page with SwiftUI's ShareLink (how it was): kept to show whether ShareLink itself loses Done, so the
-    /// fix is proven against the old way on the same machine. Expected to fail; it doesn't fail the run.
+    /// Done stays on screen however far the result is scrolled (28 Nov: the toolbar's Done scrolled away with the page,
+    /// which is what Manan saw after tapping CSV — the Share sheet only made it noticeable).
+    func testDoneStaysWhenTheResultIsScrolled() {
+        let (app, card, _) = openTableResult()
+        let done = app.buttons["Done"].firstMatch
+        for n in 1...4 {
+            app.swipeUp()
+            sleep(1)
+            XCTAssertTrue(done.exists && done.isHittable, "Done went away after scrolling down \(n) time(s)")
+        }
+        let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = "scrolled to the bottom"; shot.lifetime = .keepAlways; add(shot)
+        done.tap()
+        XCTAssertTrue(card.waitForNonExistence(timeout: 10), "Done didn't close the result")
+    }
+
+    /// The old SwiftUI ShareLink way on the same page, and another tool's Share button (KeepShare): Done must
+    /// survive both, because it is on the page now, not in the bar.
     func testTableShareLinkTheOldWay() {
         let (app, card, grid) = openTableResult(["-sharelink"])
-        XCTExpectFailure("SwiftUI ShareLink in a tool's sheet loses Done when the Share sheet closes (27 Nov)", strict: false)
-        let ok = shareAndClose(app, "table-csv", round: 1, mustSurvive: [card, grid])
-        print("DIAG| ShareLink the old way kept Done: \(ok)")
+        shareAndClose(app, "table-csv", round: 1, mustSurvive: [card, grid])
     }
-
-    /// Three ways to get the bar's buttons back after a Share sheet, each tried on the same machine (28 Nov). Logged,
-    /// expected to fail until one works; the one that keeps Done becomes the fix.
-    private func tryBarFix(_ mode: String) {
-        let (app, card, grid) = openTableResult(["-barfix", mode])
-        XCTExpectFailure("trying -barfix \(mode)", strict: false)
-        let ok = shareAndClose(app, "table-csv", round: 1, mustSurvive: [card, grid])
-        print("DIAG| barfix \(mode) kept Done: \(ok)")
-    }
-    func testBarFixRefresh() { tryBarFix("refresh") }
-    func testBarFixReassert() { tryBarFix("reassert") }
-    func testBarFixNoRole() { tryBarFix("norole") }
-
-    /// Other tools share through KeepShare's ShareLink: does Done survive there? Logged for the app-wide decision.
     func testKeepShareKeepsDone() {
         let app = XCUIApplication()
         app.launchArguments = ["-route", "run-text-to-qr", "-uitest", "-sample"]
         app.launch()
         let share = app.buttons["keep-share"].firstMatch
         XCTAssertTrue(share.waitForExistence(timeout: 40), "the QR result has no Share button")
-        XCTExpectFailure("KeepShare uses SwiftUI ShareLink too (27 Nov check)", strict: false)
-        let ok = shareAndClose(app, "keep-share", round: 1, mustSurvive: [app.descendants(matching: .any)["code-finish"].firstMatch])
-        print("DIAG| KeepShare kept Done: \(ok)")
+        shareAndClose(app, "keep-share", round: 1, mustSurvive: [app.descendants(matching: .any)["code-finish"].firstMatch])
     }
 
     /// 28 Nov (Manan's Home redesign): the say-it box, the camera, the six "Got something?" chips, all twelve Most loved
@@ -829,7 +789,8 @@ final class PromiseTests: XCTestCase {
         any["homecam-shutter"].firstMatch.tap()   // start
         sleep(1)
         any["homecam-shutter"].firstMatch.tap()   // stop
-        XCTAssertTrue(suggested.waitForExistence(timeout: 30), "no video options after filming — \(Self.onScreen(app))")
+        // A video gets its own page (header + "What do you want to do with it?"), not the photo's suggested card.
+        XCTAssertTrue(any["video-header"].firstMatch.waitForExistence(timeout: 30), "no video options after filming — \(Self.onScreen(app))")
         let s2 = XCTAttachment(screenshot: app.screenshot()); s2.name = "after a video"; s2.lifetime = .keepAlways; add(s2)
         let words = app.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: " ").lowercased()
         XCTAssertTrue(words.contains("video"), "the options don't speak about the video: \(words.prefix(300))")
