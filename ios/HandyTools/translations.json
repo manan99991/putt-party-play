@@ -53358,5 +53358,85 @@
   "ja": "ファイルを縮小",
   "pt": "Reduzir arquivo",
   "zh": "压缩文件"
+ },
+ "All your contacts are backed up every %@ days, to Files (and iCloud Drive if it's on). Each time, Tenzy reminds you so you can email yourself the copy in one tap.": {
+  "de": "Alle deine Kontakte werden alle %@ Tage in Dateien gesichert (und in iCloud Drive, falls aktiviert). Jedes Mal erinnert dich Tenzy, damit du dir die Kopie mit einem Tippen per E-Mail schicken kannst.",
+  "es": "Todos tus contactos se guardan cada %@ días en Archivos (y en iCloud Drive si está activado). Cada vez, Tenzy te avisa para que te envíes la copia por correo con un toque.",
+  "fr": "Tous vos contacts sont sauvegardés tous les %@ jours dans Fichiers (et iCloud Drive s'il est activé). À chaque fois, Tenzy vous le rappelle pour vous envoyer la copie par e-mail en un geste.",
+  "hi": "आपके सभी संपर्क हर %@ दिन में Files में (और iCloud Drive चालू हो तो वहाँ भी) बैकअप होते हैं। हर बार Tenzy याद दिलाता है, ताकि आप एक टैप में कॉपी खुद को ईमेल कर सकें।",
+  "it": "Tutti i tuoi contatti vengono salvati ogni %@ giorni in File (e in iCloud Drive se è attivo). Ogni volta Tenzy te lo ricorda, così puoi inviarti la copia via email con un tocco.",
+  "ja": "すべての連絡先を%@日ごとに「ファイル」へバックアップします（iCloud Driveがオンならそこにも）。毎回Tenzyがお知らせするので、ワンタップでコピーを自分にメールできます。",
+  "pt": "Todos os seus contatos são salvos a cada %@ dias em Arquivos (e no iCloud Drive, se estiver ativado). A cada vez, o Tenzy avisa para você enviar a cópia por e-mail com um toque.",
+  "zh": "你的所有联系人每 %@ 天备份到“文件”（如已开启，也会备份到 iCloud 云盘）。每次 Tenzy 都会提醒你，一点即可把副本发到自己的邮箱。"
+ },
+ "Allow access to your contacts below to make the first copy.": {
+  "de": "Erlaube unten den Zugriff auf deine Kontakte, um die erste Kopie zu erstellen.",
+  "es": "Permite el acceso a tus contactos abajo para hacer la primera copia.",
+  "fr": "Autorisez l'accès à vos contacts ci-dessous pour faire la première copie.",
+  "hi": "पहली कॉपी बनाने के लिए नीचे अपने संपर्कों की अनुमति दें।",
+  "it": "Consenti l'accesso ai contatti qui sotto per fare la prima copia.",
+  "ja": "最初のコピーを作るには、下で連絡先へのアクセスを許可してください。",
+  "pt": "Permita o acesso aos seus contatos abaixo para fazer a primeira cópia.",
+  "zh": "请在下方允许访问通讯录，以制作第一份副本。"
+ },
+ "Email me the copy now": {
+  "de": "Kopie jetzt per E-Mail",
+  "es": "Enviarme la copia ahora",
+  "fr": "M'envoyer la copie",
+  "hi": "कॉपी अभी ईमेल करें",
+  "it": "Inviami la copia ora",
+  "ja": "今すぐコピーをメール",
+  "pt": "Enviar a cópia agora",
+  "zh": "立即把副本发给我"
+ },
+ "Every %@ days": {
+  "de": "Alle %@ Tage",
+  "es": "Cada %@ días",
+  "fr": "Tous les %@ jours",
+  "hi": "हर %@ दिन",
+  "it": "Ogni %@ giorni",
+  "ja": "%@日ごと",
+  "pt": "A cada %@ dias",
+  "zh": "每 %@ 天"
+ },
+ "Making the first copy…": {
+  "de": "Erste Kopie wird erstellt…",
+  "es": "Haciendo la primera copia…",
+  "fr": "Création de la première copie…",
+  "hi": "पहली कॉपी बन रही है…",
+  "it": "Creo la prima copia…",
+  "ja": "最初のコピーを作成中…",
+  "pt": "Fazendo a primeira cópia…",
+  "zh": "正在制作第一份副本…"
+ },
+ "Send me the copy": {
+  "de": "Kopie an mich senden",
+  "es": "Enviarme la copia",
+  "fr": "M'envoyer la copie",
+  "hi": "कॉपी मुझे भेजें",
+  "it": "Inviami la copia",
+  "ja": "コピーを自分に送る",
+  "pt": "Enviar a cópia para mim",
+  "zh": "把副本发给我"
+ },
+ "Set up as you asked": {
+  "de": "Wie gewünscht eingerichtet",
+  "es": "Listo, como pediste",
+  "fr": "Configuré comme demandé",
+  "hi": "जैसा आपने कहा, सेट हो गया",
+  "it": "Impostato come chiesto",
+  "ja": "ご希望どおり設定しました",
+  "pt": "Configurado como você pediu",
+  "zh": "已按你的要求设置"
+ },
+ "Set up contacts backup": {
+  "de": "Kontakte-Backup einrichten",
+  "es": "Configurar copia de contactos",
+  "fr": "Configurer la sauvegarde",
+  "hi": "संपर्क बैकअप सेट करें",
+  "it": "Imposta backup contatti",
+  "ja": "連絡先のバックアップを設定",
+  "pt": "Configurar backup de contatos",
+  "zh": "设置联系人备份"
  }
 }
