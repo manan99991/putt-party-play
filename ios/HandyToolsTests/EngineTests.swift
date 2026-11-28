@@ -2623,6 +2623,59 @@ final class EngineTests: XCTestCase {
         XCTAssertNil(WeatherWear.bestTripHour(hours.map { ($0.0, 0.9) }, now: now))
     }
 
+    /// 28 Nov (Manan: a contacts backup request built a business-card tool): everyday sentences, the way people type
+    /// them, each must build what it says — or open the full tool made for it. Every miss is listed in one failure.
+    func testEverydayRequestsBuildWhatTheySay() {
+        typealias K = ChainFinish.Kind
+        let cases: [(ask: String, tool: String?, blocks: Set<Block>, finish: K?)] = [
+            ("back up my contacts every month", "contacts", [], nil),
+            ("I want my contacts to be backed up after 120 days. Send me a copy of those contacts via email", "contacts", [], nil),
+            ("export all my contacts", "contacts", [], nil),
+            ("send my contacts to my wife", "contacts", [], nil),
+            ("remind me to take my meds at 8", "medreminder", [], nil),
+            ("turn this receipt into an expense", nil, [.pullReceipt], nil),
+            ("shrink this photo so I can email it", nil, [.shrinkImage], .mail),
+            ("make a pdf from my photos", nil, [.photoPdf], nil),
+            ("translate this menu to english", nil, [.readText, .translate], nil),
+            ("make my video smaller for whatsapp", nil, [.videoShrink], nil),
+            ("turn a business card into a contact", nil, [.businessCard], nil),
+            ("make a sticker from my photo", nil, [.sticker], nil),
+            ("remove the background from a photo", nil, [.cutout], nil),
+            ("make a gif from my video", nil, [.videoGif], nil),
+            ("transcribe my voice memo", nil, [.speechText], nil),
+            ("hide faces in this photo before I post it", nil, [.hideSensitive], nil),
+            ("is this text message a scam", nil, [.scamCheck], nil),
+            ("make a qr code for my wifi", nil, [.wifiQr], nil),
+            ("add this poster to my calendar", nil, [.readText, .calendarEvent], nil),
+            ("turn my whiteboard photo into a to do list", nil, [.readText, .actionItems], nil),
+            ("email me my screenshots every evening", nil, [.stripLocation], .mail),
+            ("make my voice sound like a robot", nil, [.voiceChange], nil),
+            ("convert heic to jpg", nil, [.convertImage], nil),
+            ("join these pdfs into one", nil, [.pdfPages], nil),
+            ("read this article out loud", nil, [.pageText, .readAloud], nil),
+            ("summarize this pdf", nil, [.pdfText, .summarize], nil),
+            ("translate this pdf to spanish", nil, [.pdfText, .translate], nil),
+            ("summarize my meeting recording and email it", nil, [.speechText, .summarize], .mail),
+        ]
+        var wrong: [String] = []
+        for c in cases {
+            let b = PlanCheck.builtIn(c.ask)
+            let g = ChainPlanner.guess(c.ask)
+            let got = b.map { "opens \($0.id)" } ?? g.map { "builds \($0.chain.name): \($0.chain.steps.map(\.block.rawValue).joined(separator: " → "))" + ($0.chain.finish.map { " then \($0.kind.rawValue)" } ?? "") } ?? "nothing"
+            print("DESCRIBE| \(c.ask) — \(got)")
+            if let tool = c.tool {
+                if b?.id != tool { wrong.append("\"\(c.ask)\" should open \(tool), but \(got)") }
+                continue
+            }
+            if b != nil { wrong.append("\"\(c.ask)\" should build a tool, but \(got)"); continue }
+            guard let ch = g?.chain else { wrong.append("\"\(c.ask)\" built nothing"); continue }
+            let steps = Set(ch.steps.map(\.block))
+            if !c.blocks.isSubset(of: steps) { wrong.append("\"\(c.ask)\" needs \(c.blocks.map(\.rawValue).sorted()), but \(got)") }
+            if let f = c.finish, ch.finish?.kind != f { wrong.append("\"\(c.ask)\" should end with \(f.rawValue), but \(got)") }
+        }
+        XCTAssertTrue(wrong.isEmpty, "Requests that built the wrong thing:\n" + wrong.joined(separator: "\n"))
+    }
+
     func testDescribeItBuildsWhatWasAskedOrSaysWhatsMissing() throws {
         // The real request: reminders for the day must never become a photo/receipt tool.
         let ask = "I want to organize my day better with reminders for things I need to do"

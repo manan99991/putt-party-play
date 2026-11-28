@@ -141,9 +141,16 @@ enum PlanCheck {
         // a custom tool can't read the address book at all, so nothing else is offered.
         let addressBook = has([" contacts", "contact list", "address book", "phone book", "phonebook", "my contact"])
         let keepACopy = has(["back up", "backup", "backed up", "back-up", "copy of", "a copy", "export", "save all", "save my",
-                             "keep a copy", "safe copy", "send me", "email me", "mail me", "save them", "download"])
+                             "keep a copy", "safe copy", "send me", "email me", "mail me", "save them", "download",
+                             "send my", "share my", "send all", "share all"])
         if addressBook, keepACopy, !has(["business card", " card", "photo", "picture", "scan", "signature", " qr", "screenshot"]) {
             let d = everyDays(s)
+            // "send my contacts to my wife", "export all my contacts": the Contacts tool itself, not a schedule.
+            if d == nil, !has(["back up", "backup", "backed up", "back-up", "keep a copy", "safe copy"]) {
+                return BuiltIn(id: "contacts", name: "Contacts",
+                               why: "Pick the contacts you want — all of them or just some — then send them, save them as a spreadsheet or back them up.",
+                               offerBuild: false)
+            }
             let when = d.map { $0 == 1 ? "every day" : "every \($0) days" } ?? "on the schedule you pick"
             return BuiltIn(id: "contacts", name: "Contacts backup",
                            why: "Backs up all your contacts \(when) to Files, then reminds you so you can email yourself the copy in one tap. (iPhone apps can't send email on their own, so the last tap is yours.)",
@@ -152,7 +159,9 @@ enum PlanCheck {
         if has(["medicine", "medication", "meds", " pill", "pills", "dose", "tablet"]), n.contains(.reminders) || has(["take my", "schedule"]) {
             return BuiltIn(id: "medreminder", name: "Med Reminders", why: "Reminds you at each dose time, with Taken / Snooze right from the alert, and keeps a log.")
         }
-        if n.contains(.tasks) || (n.contains(.reminders) && !n.contains(.photoIn) && !n.contains(.calendar)) || has(["overwhelmed", "organize my", "organise my", "plan my", "schedule my day"]) {
+        // A to-do list from a photo, a recording or a PDF is a custom tool's job (read it, list the tasks); Untangle plans
+        // a day from what you type (28 Nov: "turn my whiteboard photo into a to do list" was sent to Untangle).
+        if (n.contains(.tasks) && n.isDisjoint(with: [.photoIn, .audioIn, .videoIn, .pdfIn])) || (n.contains(.reminders) && !n.contains(.photoIn) && !n.contains(.calendar)) || has(["overwhelmed", "organize my", "organise my", "plan my", "schedule my day"]) {
             return BuiltIn(id: "untangle", name: "Untangle",
                            why: "Turns everything on your plate into a timed plan for your day — around how you feel — with a check-in as each step starts and every task added to Reminders with alerts.")
         }

@@ -257,6 +257,13 @@ enum ChainPlanner {
 
         // Jobs that start from a PDF (a photo turned into a PDF is handled further down).
         if has(["pdf"]), !has(["photo", "picture", "image", "scan", "screenshot", "receipt", "web page", "webpage", "article", "link", "text to", "form"]) {
+            // 28 Nov: "summarize this pdf" built a summary of typed text, with nothing to read the PDF.
+            if has(["summar", "gist", "key points", "tl;dr", "tldr"]) { return build(ask, [ChainStep(block: .pdfText), ChainStep(block: .summarize, settings: ["sentences": "3"])]) }
+            if has(["translat"]) {
+                let to = ChainText.languages.first { s.contains(" " + $0.name.lowercased()) && !s.contains("from " + $0.name.lowercased()) }?.code ?? "en"
+                return build(ask, [ChainStep(block: .pdfText), ChainStep(block: .translate, settings: ["to": to])])
+            }
+            if has(["read aloud", " aloud", "out loud", "read out", "listen", "read it to me"]) { return build(ask, [ChainStep(block: .pdfText), ChainStep(block: .readAloud)]) }
             if has(["words", "text from", "text out", "copy the text", "read the pdf"]) { return build(ask, [ChainStep(block: .pdfText)]) }
             var p: [ChainStep] = []
             let join = has(["merge", "join", "combine", "into one"])
@@ -293,7 +300,7 @@ enum ChainPlanner {
             var w = [ChainStep(block: .pageText)]
             if has(["pdf"]) { w.append(ChainStep(block: .textPdf)) }
             else if has(["summar", "gist", "key points", "shorten"]) { w.append(ChainStep(block: .summarize, settings: ["sentences": "3"])) }
-            else if has(["read aloud", "listen", "audio"]) { w.append(ChainStep(block: .readAloud)) }
+            else if has(["read aloud", "out loud", " aloud", "read out", "listen", "audio"]) { w.append(ChainStep(block: .readAloud)) }
             return build(ask, w)
         }
         if has(["read aloud", " aloud", "read out", "listen to", "text to speech", "audio file"]) {
