@@ -2633,6 +2633,24 @@ final class EngineTests: XCTestCase {
             ("export all my contacts", "contacts", [], nil),
             ("send my contacts to my wife", "contacts", [], nil),
             ("remind me to take my meds at 8", "medreminder", [], nil),
+            ("my phone is full, help me free up space", "cleaner", [], nil),
+            ("stitch my screenshots into one long screenshot", "stitch", [], nil),
+            ("hide my photos so nobody can see them", "vault", [], nil),
+            ("make an invoice for my client", "invoice", [], nil),
+            ("log my drives for business mileage", "mileage", [], nil),
+            ("measure the room for a new carpet", "measure", [], nil),
+            ("remember where I parked and find my car", "gpsdash", [], nil),
+            ("turn on the flashlight", "light", [], nil),
+            ("warn me before my tv warranty ends", "warranty", [], nil),
+            ("tell me when the price drops on these shoes", "pricewatch", [], nil),
+            ("play rain sounds to help me sleep", "rest", [], nil),
+            ("tune my guitar", "audiolab", [], nil),
+            ("make a ringtone from this song", "ringtone", [], nil),
+            ("put these files in a zip file", "zipmaker", [], nil),
+            ("find the photo of my passport", "memory", [], nil),
+            ("make a movie trailer from my clips", "trailer", [], nil),
+            ("turn my photos into a video", "animate", [], nil),
+            ("help me decide between two job offers", "thinking", [], nil),
             ("turn this receipt into an expense", nil, [.pullReceipt], nil),
             ("shrink this photo so I can email it", nil, [.shrinkImage], .mail),
             ("make a pdf from my photos", nil, [.photoPdf], nil),
@@ -2730,6 +2748,8 @@ final class EngineTests: XCTestCase {
         XCTAssertNotNil(PlanCheck.cantBuild("back up my contacts to the cloud"))
         XCTAssertNil(PlanCheck.cantBuild("shrink a photo under 2 mb"))
         XCTAssertTrue(PlanCheck.needs("send me the report every 2 weeks").contains(.schedule))
+        let said = try XCTUnwrap(PlanCheck.understood("summarize this pdf and email it"))
+        XCTAssertTrue(["sending an email", "a summary", "starting from a PDF"].allSatisfy { said.contains($0) }, said)
         XCTAssertFalse(PlanCheck.needs("a brainstorm about trains").contains(.weather), "'rain' inside 'brain'/'trains' isn't weather")
     }
 

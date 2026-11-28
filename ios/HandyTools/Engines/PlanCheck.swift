@@ -179,6 +179,10 @@ enum PlanCheck {
         if has(["medicine", "medication", "meds", " pill", "pills", "dose", "tablet"]), n.contains(.reminders) || has(["take my", "schedule"]) {
             return BuiltIn(id: "medreminder", name: "Med Reminders", why: "Reminds you at each dose time, with Taken / Snooze right from the alert, and keeps a log.")
         }
+        // Jobs that only a full Tenzy tool does (no set of steps can): said in plain words, they open that tool.
+        if let hit = fullTools.first(where: { t in t.phrases.contains { s.contains($0) } }) {
+            return BuiltIn(id: hit.id, name: hit.name, why: hit.why, offerBuild: false)
+        }
         // A to-do list from a photo, a recording or a PDF is a custom tool's job (read it, list the tasks); Untangle plans
         // a day from what you type (28 Nov: "turn my whiteboard photo into a to do list" was sent to Untangle).
         if (n.contains(.tasks) && n.isDisjoint(with: [.photoIn, .audioIn, .videoIn, .pdfIn])) || (n.contains(.reminders) && !n.contains(.photoIn) && !n.contains(.calendar)) || has(["overwhelmed", "organize my", "organise my", "plan my", "schedule my day"]) {
@@ -193,6 +197,45 @@ enum PlanCheck {
         }
         return nil
     }
+
+    /// Full tools a request can name in its own words. Phrases are whole ideas, not single words, so a request a custom
+    /// tool can do ("make a gif from my video") never lands here.
+    static let fullTools: [(id: String, name: String, phrases: [String], why: String)] = [
+        ("cleaner", "Cleaner", ["free up space", "storage full", "phone is full", "out of storage", "duplicate photos", "clean up my phone",
+                               "clean up my photos", "clear space", "delete duplicates", "running out of space"],
+         "Finds duplicates, big videos and old screenshots, and lets you clear them safely."),
+        ("stitch", "Long Screenshot", ["long screenshot", "stitch screenshots", "join screenshots", "combine screenshots", "one tall screenshot", "stitch my screenshots"],
+         "Joins screenshots into one tall picture, lined up so nothing repeats."),
+        ("vault", "Vault", ["hide my photos", "lock my photos", "private photos", "lock away", "password protect my photos", "secret album", "hide photos"],
+         "Locks private photos and files behind Face ID."),
+        ("invoice", "Invoices & Quotes", ["make an invoice", "create an invoice", "send an invoice", "write an invoice", "make a quote", "write a quote",
+                                         "invoice my client", "invoice a client", "bill my client"],
+         "Makes a PDF invoice or quote, sends it, and keeps track of what's unpaid."),
+        ("mileage", "Business Miles", ["mileage", "miles i drove", "log my drives", "business miles", "track my miles", "log my miles"],
+         "Logs your drives and shows a rough deduction."),
+        ("measure", "Measure", ["measure a room", "measure the room", "measure this", "measure the wall", "tape measure", "measure my room", "measure something"],
+         "Measures with your camera."),
+        ("gpsdash", "GPS Dashboard", ["speedometer", "how fast am i", "where i parked", "find my car", "parking reminder"],
+         "Speedometer, and remembers where you parked."),
+        ("light", "Flashlight+", ["flashlight", "torch", "sos light"], "Torch, SOS and emergency light."),
+        ("warranty", "Warranty & Receipts", ["warranty", "warranties"], "Files receipts and warns you before a warranty ends."),
+        ("pricewatch", "Price Watch", ["price drop", "price drops", "tell me when the price", "track the price", "watch the price", "when it goes on sale"],
+         "Watches a shop's page and tells you when the price drops."),
+        ("rest", "Sleep Sounds", ["sleep sounds", "white noise", "rain sounds", "help me sleep", "sounds to sleep"], "Rain, waves, fire and birdsong — mix your own."),
+        ("audiolab", "Audio Lab", ["tune my guitar", "guitar tuner", "tune my ukulele", "test my speakers"], "Tunes an instrument and tests your speakers."),
+        ("ringtone", "Ringtone", ["ringtone"], "Trims a clip into a ringtone."),
+        ("zipmaker", "Make a Zip", ["zip file", "make a zip", "zip these", "zip up"], "Puts many files into one zip."),
+        ("daydiary", "Mood Diary", ["mood diary", "track my mood", "log my mood"], "One tap a day for your mood, plus a voice note."),
+        ("brief", "Morning Summary", ["morning summary", "morning briefing", "summary every morning of my"], "One note each morning: doses, bills, birthdays."),
+        ("memory", "Search My Photos", ["search my photos", "find a photo", "find the photo", "find my photo", "find that photo", "find photos of"],
+         "Finds any photo by what's in it or written on it."),
+        ("trailer", "Movie Trailer", ["movie trailer", "trailer from my"], "Your clips as an epic trailer, with a narrator."),
+        ("beatreel", "Beat Reel", ["to the beat", "beat reel", "beat sync"], "Your clips and photos cut to the beat of Tenzy's own music."),
+        ("animate", "Animate", ["photos into a video", "photos into a movie", "video from my photos", "video of my photos", "slideshow video"],
+         "Turns photos into a video."),
+        ("thinking", "Think it through", ["help me decide", "pros and cons", "should i take the", "weigh my options"],
+         "Untangles a worry, weighs a choice, and gives you a plan."),
+    ]
 
     /// "every 120 days", "after 3 months", "weekly", "once a year" → days. nil when no schedule was said.
     static func everyDays(_ s: String) -> Int? {
@@ -216,6 +259,14 @@ enum PlanCheck {
         guard !no.isEmpty else { return nil }
         let list = ListFormatter.localizedString(byJoining: no.map(\.label))
         return "A custom tool can't do \(list) yet, so I didn't build one that only does part of it. Try saying it another way, or tell us from Settings › Help so we add it."
+    }
+
+    /// The request said back in plain words, as it was read: shown above the tool before it's saved, so a misreading is
+    /// seen at once. nil when nothing was recognised.
+    static func understood(_ ask: String) -> String? {
+        let n = needs(ask)
+        guard !n.isEmpty else { return nil }
+        return "I read this as: " + ListFormatter.localizedString(byJoining: n.map(\.label)) + "."
     }
 
     /// The line shown at the top of the editor: what's covered, and what this tool can't do.

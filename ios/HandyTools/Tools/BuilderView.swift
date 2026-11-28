@@ -1693,7 +1693,11 @@ struct BuilderView: View {
     private func openPlanned(_ p: ChainPlanner.Plan, ask request: String) {
         let r = PlanCheck.report(request, p.chain)
         editGood = r.good; editGaps = r.gaps; editAsk = request
-        editHint = p.guessed ? "That wasn't much to go on, so this is my best guess. Change, add or remove any step before you save." : nil
+        // Said back before it's saved (28 Nov, Manan): what the request was read as, then the tool below it.
+        let read = PlanCheck.understood(request)
+        let guess = p.guessed ? "This is my best guess. Change, add or remove any step before you save." : nil
+        let hint = [read, guess].compactMap { $0 }.joined(separator: " ")
+        editHint = hint.isEmpty ? nil : hint
         builtIn = nil
         editing = p.chain
     }
