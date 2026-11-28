@@ -1,46 +1,46 @@
 Test Case '-[HandyToolsUITests.ResultPageTests testToolPages1]' started.
-RESULTPAGE studio: FAILED — no Done / Close / back on the page — 0 share button(s), 43s
-RESULTPAGE procam: FAILED — no Done / Close / back on the page — 0 share button(s), 33s
-RESULTPAGE video: FAILED — no Done / Close / back on the page — 0 share button(s), 37s
-RESULTPAGE formatfix: FAILED — no Done / Close / back on the page — 0 share button(s), 33s
-RESULTPAGE fitit: FAILED — no Done / Close / back on the page — 0 share button(s), 32s
-RESULTPAGE scrub: FAILED — no Done / Close / back on the page — 0 share button(s), 35s
-RESULTPAGE identify: FAILED — no Done / Close / back on the page; after closing the Share sheet from 'Open in Numbers or Excel': the way out is gone — 1 share button(s), 47s
-RESULTPAGE stitch: FAILED — no Done / Close / back on the page — 0 share button(s), 31s
-RESULTPAGE qrwifi: FAILED — no Done / Close / back on the page — 0 share button(s), 31s
-RESULTPAGE cleaner: FAILED — no Done / Close / back on the page — 0 share button(s), 34s
+RESULTPAGE studio: FAILED — no Done / Close / back on the page — 0 share button(s), 59s
+RESULTPAGE procam: FAILED — no Done / Close / back on the page — 0 share button(s), 42s
+RESULTPAGE video: FAILED — no Done / Close / back on the page — 0 share button(s), 49s
+RESULTPAGE formatfix: FAILED — no Done / Close / back on the page — 0 share button(s), 40s
+RESULTPAGE fitit: FAILED — no Done / Close / back on the page — 0 share button(s), 43s
+RESULTPAGE scrub: FAILED — no Done / Close / back on the page — 0 share button(s), 44s
+RESULTPAGE identify: FAILED — no Done / Close / back on the page; after closing the Share sheet from 'Open in Numbers or Excel': the way out is gone — 1 share button(s), 56s
+RESULTPAGE stitch: FAILED — no Done / Close / back on the page — 0 share button(s), 38s
+RESULTPAGE qrwifi: FAILED — no Done / Close / back on the page — 0 share button(s), 37s
+RESULTPAGE cleaner: FAILED — no Done / Close / back on the page — 0 share button(s), 38s
 RESULTPAGE scan: 'Export' opened no Share sheet
-RESULTPAGE scan: FAILED — no Done / Close / back on the page — 1 share button(s), 45s
-RESULTPAGE datagrab: FAILED — no Done / Close / back on the page; after closing the Share sheet from 'Open in Numbers or Excel': the way out is gone — 1 share button(s), 40s
-RESULTPAGE pdfredact: FAILED — no Done / Close / back on the page — 0 share button(s), 27s
-RESULTPAGE sorted: FAILED — no Done / Close / back on the page — 0 share button(s), 30s
-RESULTPAGE memory: FAILED — no Done / Close / back on the page — 0 share button(s), 31s
-RESULTPAGE warranty: FAILED — the way out went off screen after scrolling down 1 time(s); tapping 'Cancel' didn't leave the page — 0 share button(s), 50s
-RESULTPAGE textstudio: FAILED — no Done / Close / back on the page — 0 share button(s), 30s
+RESULTPAGE scan: FAILED — no Done / Close / back on the page — 1 share button(s), 55s
+RESULTPAGE datagrab: FAILED — no Done / Close / back on the page; after closing the Share sheet from 'Open in Numbers or Excel': the way out is gone — 1 share button(s), 49s
+RESULTPAGE pdfredact: FAILED — no Done / Close / back on the page — 0 share button(s), 33s
+RESULTPAGE sorted: FAILED — no Done / Close / back on the page — 0 share button(s), 40s
+RESULTPAGE memory: FAILED — no Done / Close / back on the page — 0 share button(s), 44s
+RESULTPAGE warranty: FAILED — the way out went off screen after scrolling down 1 time(s); tapping 'Cancel' didn't leave the page — 0 share button(s), 64s
+RESULTPAGE textstudio: FAILED — no Done / Close / back on the page — 0 share button(s), 47s
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:122: error: -[HandyToolsUITests.ResultPageTests testToolPages1] : XCTAssertTrue failed - Result pages that broke:
-Test Case '-[HandyToolsUITests.ResultPageTests testToolPages1]' failed (637.619 seconds).
+Test Case '-[HandyToolsUITests.ResultPageTests testToolPages1]' failed (804.795 seconds).
 Test Case '-[HandyToolsUITests.ResultPageTests testToolPages2]' started.
-RESULTPAGE thinking: FAILED — no Done / Close / back on the page; after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 49s
-RESULTPAGE medreminder: FAILED — no Done / Close / back on the page — 0 share button(s), 31s
-RESULTPAGE pricewatch: FAILED — no Done / Close / back on the page — 0 share button(s), 30s
-RESULTPAGE planner: FAILED — no Done / Close / back on the page — 0 share button(s), 30s
-RESULTPAGE brief: FAILED — no Done / Close / back on the page — 0 share button(s), 30s
-RESULTPAGE daydiary: FAILED — no Done / Close / back on the page — 0 share button(s), 30s
-RESULTPAGE untangle: FAILED — no Done / Close / back on the page — 0 share button(s), 30s
-RESULTPAGE menu: FAILED — no Done / Close / back on the page — 0 share button(s), 30s
-RESULTPAGE cards: FAILED — no Done / Close / back on the page — 0 share button(s), 30s
-RESULTPAGE pdfannotate: FAILED — no Done / Close / back on the page — 0 share button(s), 30s
-RESULTPAGE pdfconvert: FAILED — no Done / Close / back on the page — 0 share button(s), 33s
-RESULTPAGE pdfpages: FAILED — no Done / Close / back on the page — 0 share button(s), 30s
-RESULTPAGE pdfsign: FAILED — no Done / Close / back on the page — 0 share button(s), 30s
+RESULTPAGE thinking: FAILED — no Done / Close / back on the page; after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 81s
+RESULTPAGE medreminder: FAILED — no Done / Close / back on the page — 0 share button(s), 47s
+RESULTPAGE pricewatch: FAILED — no Done / Close / back on the page — 0 share button(s), 43s
+RESULTPAGE planner: FAILED — no Done / Close / back on the page — 0 share button(s), 38s
+RESULTPAGE brief: FAILED — no Done / Close / back on the page — 0 share button(s), 40s
+RESULTPAGE daydiary: FAILED — no Done / Close / back on the page — 0 share button(s), 37s
+RESULTPAGE untangle: FAILED — no Done / Close / back on the page — 0 share button(s), 39s
+RESULTPAGE menu: FAILED — no Done / Close / back on the page — 0 share button(s), 40s
+RESULTPAGE cards: FAILED — no Done / Close / back on the page — 0 share button(s), 40s
+RESULTPAGE pdfannotate: FAILED — no Done / Close / back on the page — 0 share button(s), 38s
+RESULTPAGE pdfconvert: FAILED — no Done / Close / back on the page — 0 share button(s), 42s
+RESULTPAGE pdfpages: FAILED — no Done / Close / back on the page — 0 share button(s), 38s
+RESULTPAGE pdfsign: FAILED — no Done / Close / back on the page — 0 share button(s), 36s
 RESULTPAGE pdfprotect: 'DO NOT SHARE' opened no Share sheet
-RESULTPAGE pdfprotect: FAILED — no Done / Close / back on the page — 1 share button(s), 42s
-RESULTPAGE pdfsearchable: FAILED — no Done / Close / back on the page — 0 share button(s), 30s
-RESULTPAGE pdfform: FAILED — no Done / Close / back on the page — 0 share button(s), 30s
-RESULTPAGE zipmaker: FAILED — no Done / Close / back on the page — 0 share button(s), 29s
+RESULTPAGE pdfprotect: FAILED — no Done / Close / back on the page — 1 share button(s), 55s
+RESULTPAGE pdfsearchable: FAILED — no Done / Close / back on the page — 0 share button(s), 40s
+RESULTPAGE pdfform: FAILED — no Done / Close / back on the page — 0 share button(s), 37s
+RESULTPAGE zipmaker: FAILED — no Done / Close / back on the page — 0 share button(s), 37s
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:122: error: -[HandyToolsUITests.ResultPageTests testToolPages2] : XCTAssertTrue failed - Result pages that broke:
-Test Case '-[HandyToolsUITests.ResultPageTests testToolPages2]' failed (569.480 seconds).
-	 Executed 2 tests, with 2 failures (0 unexpected) in 1207.099 (1207.114) seconds
-	 Executed 2 tests, with 2 failures (0 unexpected) in 1207.099 (1207.120) seconds
-	 Executed 2 tests, with 2 failures (0 unexpected) in 1207.099 (1207.123) seconds
+Test Case '-[HandyToolsUITests.ResultPageTests testToolPages2]' failed (755.295 seconds).
+	 Executed 2 tests, with 2 failures (0 unexpected) in 1560.090 (1560.101) seconds
+	 Executed 2 tests, with 2 failures (0 unexpected) in 1560.090 (1560.118) seconds
+	 Executed 2 tests, with 2 failures (0 unexpected) in 1560.090 (1560.119) seconds
 ** TEST EXECUTE FAILED **
