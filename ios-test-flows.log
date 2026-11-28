@@ -1,11 +1,11 @@
 == flows (results)
-Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' passed (168.798 seconds).
-Test Case '-[HandyToolsUITests.LiveToolTests testPlayingASleepSoundDoesNotCrash]' passed (25.886 seconds).
-	 Executed 2 tests, with 0 failures (0 unexpected) in 194.684 (194.690) seconds
-Test Case '-[HandyToolsUITests.MultiPhotoTests testAPhotoHandedToTheScrubberShowsUp]' passed (24.440 seconds).
-Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' passed (111.517 seconds).
-Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' passed (76.245 seconds).
-	 Executed 3 tests, with 0 failures (0 unexpected) in 212.201 (212.205) seconds
-	 Executed 5 tests, with 0 failures (0 unexpected) in 406.885 (406.897) seconds
-	 Executed 5 tests, with 0 failures (0 unexpected) in 406.885 (406.898) seconds
+Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' passed (168.770 seconds).
+Test Case '-[HandyToolsUITests.LiveToolTests testPlayingASleepSoundDoesNotCrash]' passed (24.158 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 192.927 (192.937) seconds
+Test Case '-[HandyToolsUITests.MultiPhotoTests testAPhotoHandedToTheScrubberShowsUp]' passed (24.194 seconds).
+Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' passed (113.646 seconds).
+Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' passed (79.809 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 217.649 (217.653) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 410.576 (410.592) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 410.576 (410.594) seconds
 ** TEST SUCCEEDED **
