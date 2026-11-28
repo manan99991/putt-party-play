@@ -1745,10 +1745,14 @@ struct BuilderView: View {
             Label(L("Tenzy already has a tool for this"), systemImage: "checkmark.seal.fill").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.accent)
             Text(L(b.name)).font(HandyFont.cardTitle)
             Text(L(b.why)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
-            Button { let id = b.id; builtIn = nil; NotificationCenter.default.post(name: .openTool, object: id, userInfo: ["from": "builder"]) } label: {
-                Label("\(L("Open")) \(L(b.name))", systemImage: "arrow.right.circle.fill").frame(maxWidth: .infinity)
-            }.primaryButton()
-            if let p = pendingPlan {
+            Button {
+                let id = b.id; builtIn = nil
+                if id == "contacts", let d = b.days { ContactsBackup.requestSchedule(days: d) }
+                NotificationCenter.default.post(name: .openTool, object: id, userInfo: ["from": "builder"])
+            } label: {
+                Label(b.action.map { L($0) } ?? "\(L("Open")) \(L(b.name))", systemImage: "arrow.right.circle.fill").frame(maxWidth: .infinity)
+            }.primaryButton().accessibilityIdentifier("builtin-open")
+            if b.offerBuild, let p = pendingPlan {
                 Button(L("Build my own tool anyway")) { openPlanned(p, ask: ask) }.textButton().font(HandyFont.caption).frame(maxWidth: .infinity)
             }
         }

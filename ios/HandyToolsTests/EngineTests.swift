@@ -1503,6 +1503,10 @@ final class EngineTests: XCTestCase {
         XCTAssertFalse(ContactsBackup.isDue(last: fortyDaysAgo, frequency: .quarterly, now: now))
         // Off → never due, even if never backed up.
         XCTAssertFalse(ContactsBackup.isDue(last: nil, frequency: .off, now: now))
+        // Every N days, as said in "Describe it".
+        XCTAssertFalse(ContactsBackup.isDue(last: fortyDaysAgo, days: 120, now: now))
+        XCTAssertTrue(ContactsBackup.isDue(last: now.addingTimeInterval(-121 * 86_400), days: 120, now: now))
+        XCTAssertFalse(ContactsBackup.isDue(last: nil, frequency: .custom, now: now), "custom alone has no days")
     }
 
     // MARK: transcription — the "one line from a 22-minute memo" bug class
@@ -2647,6 +2651,19 @@ final class EngineTests: XCTestCase {
         XCTAssertFalse(PlanCheck.startConflict(r, try XCTUnwrap(ChainPlanner.guess(r)).chain))
         XCTAssertEqual(PlanCheck.builtIn("remind me to take my meds at 8")?.id, "medreminder")
         XCTAssertNil(PlanCheck.builtIn("shrink a photo under 2 mb"))
+
+        // 28 Nov (Manan's screenshot): this sentence built "Turn a business card into a contact". It must go to the
+        // Contacts backup, set to every 120 days, with no "build my own anyway" that would make the card tool again.
+        let backup = "I want my contacts to be backed up after 120 days. Send me a copy of those contacts via email and I want to build a tool based on that."
+        let b = try XCTUnwrap(PlanCheck.builtIn(backup))
+        XCTAssertEqual(b.id, "contacts"); XCTAssertEqual(b.days, 120); XCTAssertFalse(b.offerBuild)
+        XCTAssertEqual(PlanCheck.builtIn("back up my contacts every month")?.days, 30)
+        XCTAssertEqual(PlanCheck.builtIn("email me a copy of all my contacts every week")?.days, 7)
+        XCTAssertEqual(PlanCheck.builtIn("backup contacts every 3 months")?.days, 90)
+        XCTAssertEqual(PlanCheck.builtIn("export my contacts")?.id, "contacts")
+        XCTAssertNil(PlanCheck.builtIn("export my contacts")?.days, "no schedule said: the tool opens for them to pick")
+        XCTAssertNil(PlanCheck.builtIn("turn a business card photo into a contact"), "a card is still the card tool")
+        XCTAssertNil(PlanCheck.builtIn("save the contact from this email signature"))
         XCTAssertFalse(PlanCheck.needs("a brainstorm about trains").contains(.weather), "'rain' inside 'brain'/'trains' isn't weather")
     }
 

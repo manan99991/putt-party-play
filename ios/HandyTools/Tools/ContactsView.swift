@@ -22,6 +22,8 @@ struct ContactsView: View {
     @State private var savingToCloud = false
     @State private var showTransfer = false
     @State private var notifOff = false
+    /// Set from "Describe it" ("back up my contacts every 120 days and email me a copy"): shown at the top as what was set.
+    @State private var requestedDays: Int?
 
     struct TidyGroup: Identifiable { let id = UUID(); let title: String; let icon: String; let recs: [ContactRec]; let deletable: Bool }
 
@@ -33,6 +35,7 @@ struct ContactsView: View {
                 "Clean up merges duplicates without losing a number. Back up keeps a copy on the schedule you pick.",
             ])
 
+            if let d = requestedDays { requestedCard(d) }
             if !authorized {
                 permissionCard
             } else {
@@ -58,6 +61,12 @@ struct ContactsView: View {
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
         .task {
+            if let d = ContactsBackup.takeRequestedSchedule() {
+                if !(await NotifyPermission.ensure()) { notifOff = true }
+                autoBackup.setEvery(days: d)
+                requestedDays = d
+                if authorized { runBackupNow() }
+            }
             // One backup schedule: an older "remind me" choice becomes the automatic backup (which reminds too).
             if ContactBackupReminder.every > 0, autoBackup.frequency == .off {
                 autoBackup.frequency = ContactBackupReminder.every >= 30 ? .monthly : .weekly
@@ -103,7 +112,7 @@ struct ContactsView: View {
                        sub: "To find duplicates and back up, it needs to read your contacts. Nothing is uploaded — it all stays on your phone.")
             Button {
                 if Permission.contactsDenied { Permission.openSettings() }
-                else { Task { authorized = await ContactsEngine.requestAccess(); if authorized { scan() } } }
+                else { Task { authorized = await ContactsEngine.requestAccess(); if authorized { scan(); if requestedDays != nil { runBackupNow() } } } }
             } label: {
                 Label(Permission.contactsDenied ? "Open Settings to allow contacts" : "Allow contacts access",
                       systemImage: Permission.contactsDenied ? "gearshape" : "lock.open").frame(maxWidth: .infinity)
@@ -196,7 +205,10 @@ struct ContactsView: View {
             Text(L("Saves a dated copy to the Files app (and iCloud Drive if it's on) on the schedule you pick, so a lost phone never means lost contacts."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             HandyFlow(spacing: HandySpacing.s8) {
-                ForEach(BackupFrequency.allCases, id: \.rawValue) { f in
+                if autoBackup.frequency == .custom, let d = autoBackup.customDays {
+                    HChip(text: String(format: L("Every %@ days"), String(d)), selected: true) {}
+                }
+                ForEach(BackupFrequency.choices, id: \.rawValue) { f in
                     HChip(text: L(f.title), selected: autoBackup.frequency == f) {
                         Task {
                             if f != .off, !(await NotifyPermission.ensure()) { notifOff = true }
@@ -238,6 +250,32 @@ struct ContactsView: View {
                 }
             }
         }
+    }
+
+    /// What "Describe it" set up, said back plainly, with the email one tap away (iOS never lets an app send mail
+    /// on its own, so the copy is attached and ready and the person taps Send).
+    private func requestedCard(_ days: Int) -> some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            Label(L("Set up as you asked"), systemImage: "checkmark.seal.fill").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.accent)
+            Text(String(format: L("All your contacts are backed up every %@ days, to Files (and iCloud Drive if it's on). Each time, Tenzy reminds you so you can email yourself the copy in one tap."), String(days)))
+                .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+            if !authorized {
+                Text(L("Allow access to your contacts below to make the first copy.")).font(HandyFont.caption).foregroundStyle(HandyColor.amber)
+            } else if busy {
+                HStack { BusySpinner(); Text(L("Making the first copy…")).font(HandyFont.caption) }
+            } else if autoBackup.lastBackupURL != nil {
+                if MailComposer.canSend {
+                    Button { showMail = true } label: { Label(L("Email me the copy now"), systemImage: "envelope.fill").frame(maxWidth: .infinity) }
+                        .primaryButton().accessibilityIdentifier("backup-request-email")
+                } else if let u = autoBackup.lastBackupURL {
+                    ShareLink(item: u) { Label(L("Send me the copy"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
+                        .primaryButton().accessibilityIdentifier("backup-request-share")
+                }
+            }
+        }
+        .cardStyle(padding: HandySpacing.s16)
+        .overlay(RoundedRectangle(cornerRadius: HandyRadius.card, style: .continuous).stroke(HandyColor.accent, lineWidth: 1.5))
+        .accessibilityIdentifier("backup-requested")
     }
 
     private func runBackupNow() {

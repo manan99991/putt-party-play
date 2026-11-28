@@ -121,12 +121,34 @@ enum PlanCheck {
 
     // MARK: - A full tool that already does this
 
-    struct BuiltIn: Equatable { let id: String; let name: String; let why: String }
+    /// `days`: a schedule the sentence named, handed to the tool so it opens already set up. `action`: the button's
+    /// words when it does more than open the tool. `offerBuild`: false when no custom tool could do this job, so
+    /// "Build my own tool anyway" would only build something unrelated.
+    struct BuiltIn: Equatable {
+        let id: String; let name: String; let why: String
+        var days: Int? = nil
+        var action: String? = nil
+        var offerBuild = true
+    }
 
     static func builtIn(_ ask: String) -> BuiltIn? {
-        let s = " " + ask.lowercased() + " "
+        let s = " " + ask.lowercased().replacingOccurrences(of: "’", with: "'") + " "
         func has(_ ws: [String]) -> Bool { ws.contains { s.contains($0) } }
         let n = Set(needs(ask))
+        // 28 Nov (Manan): "I want my contacts to be backed up after 120 days. Send me a copy of those contacts via email"
+        // built "Turn a business card into a contact" — the word "contact" was all the rules saw. Backing up the
+        // address book is the Contacts tool's job (dated copy on a schedule, a reminder each time, email in one tap);
+        // a custom tool can't read the address book at all, so nothing else is offered.
+        let addressBook = has([" contacts", "contact list", "address book", "phone book", "phonebook", "my contact"])
+        let keepACopy = has(["back up", "backup", "backed up", "back-up", "copy of", "a copy", "export", "save all", "save my",
+                             "keep a copy", "safe copy", "send me", "email me", "mail me", "save them", "download"])
+        if addressBook, keepACopy, !has(["business card", " card", "photo", "picture", "scan", "signature", " qr", "screenshot"]) {
+            let d = everyDays(s)
+            let when = d.map { $0 == 1 ? "every day" : "every \($0) days" } ?? "on the schedule you pick"
+            return BuiltIn(id: "contacts", name: "Contacts backup",
+                           why: "Backs up all your contacts \(when) to Files, then reminds you so you can email yourself the copy in one tap. (iPhone apps can't send email on their own, so the last tap is yours.)",
+                           days: d, action: d == nil ? "Set up contacts backup" : "Back up \(when)", offerBuild: false)
+        }
         if has(["medicine", "medication", "meds", " pill", "pills", "dose", "tablet"]), n.contains(.reminders) || has(["take my", "schedule"]) {
             return BuiltIn(id: "medreminder", name: "Med Reminders", why: "Reminds you at each dose time, with Taken / Snooze right from the alert, and keeps a log.")
         }
@@ -140,6 +162,21 @@ enum PlanCheck {
         if has(["best photo", "best picture", "better photos", "take a photo of the sunset", "camera settings"]) {
             return BuiltIn(id: "procam", name: "Pro Camera", why: "Picks the best camera settings for what you're pointing at.")
         }
+        return nil
+    }
+
+    /// "every 120 days", "after 3 months", "weekly", "once a year" → days. nil when no schedule was said.
+    static func everyDays(_ s: String) -> Int? {
+        func has(_ ws: [String]) -> Bool { ws.contains { s.contains($0) } }
+        if let n = ChainPlanner.number(near: [" days", " day"], in: s) { return n }
+        if let n = ChainPlanner.number(near: [" weeks", " week"], in: s) { return n * 7 }
+        if let n = ChainPlanner.number(near: [" months", " month"], in: s) { return n * 30 }
+        if let n = ChainPlanner.number(near: [" years", " year"], in: s) { return n * 365 }
+        if has(["every day", "daily", "each day"]) { return 1 }
+        if has(["every week", "weekly", "each week", "once a week"]) { return 7 }
+        if has(["every quarter", "quarterly", "three months", "3 months"]) { return 91 }
+        if has(["every month", "monthly", "each month", "once a month"]) { return 30 }
+        if has(["every year", "yearly", "annually", "once a year"]) { return 365 }
         return nil
     }
 

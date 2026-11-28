@@ -300,7 +300,7 @@ struct StickerMakerView: View {
                     Button { makeSheet() } label: { Label(L("Sticker sheet to print"), systemImage: "printer") }.compactButton().disabled(working)
                 }
                 if let p = preview, let d = p.pngData() {
-                    ShareLink(item: PNGFile(data: d), preview: SharePreview("Sticker", image: Image(uiImage: p))) { Label(L("Share"), systemImage: "square.and.arrow.up") }.compactButton()
+                    ShareLink(item: PNGFile(data: d, name: "Sticker"), preview: SharePreview("Sticker", image: Image(uiImage: p))) { Label(L("Share"), systemImage: "square.and.arrow.up") }.compactButton()
                 }
                 Spacer()
             }
