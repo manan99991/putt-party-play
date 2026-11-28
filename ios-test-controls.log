@@ -1,6 +1,4 @@
 == controls (results)
-Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdge]' passed (805.081 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 805.081 (805.089) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 805.081 (805.093) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 805.081 (805.095) seconds
-** TEST SUCCEEDED **
+2026-11-28 12:29:34.941 xcodebuild[8464:31835] [MT] IDELaunchReport: 457d4bf2c0fa080:457d4bf2c0fa4c0:Installing built products Finished with error: The iOS 27.1 simulator runtime is not available.
+2026-11-28 12:29:34.943 xcodebuild[8464:31835] [MT] IDELaunchReport: 457d4bf2c0fa080:457d4bf2c0fa080: Finished with error: The iOS 27.1 simulator runtime is not available.
+** TEST FAILED **
