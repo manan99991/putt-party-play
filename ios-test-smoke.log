@@ -1,8 +1,1 @@
 == smoke (results)
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashing]' passed (1282.511 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (33.941 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (29.963 seconds).
-	 Executed 3 tests, with 0 failures (0 unexpected) in 1346.415 (1346.432) seconds
-	 Executed 3 tests, with 0 failures (0 unexpected) in 1346.415 (1346.438) seconds
-	 Executed 3 tests, with 0 failures (0 unexpected) in 1346.415 (1346.440) seconds
-** TEST SUCCEEDED **
