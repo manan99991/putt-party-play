@@ -9,8 +9,9 @@ enum PlanCheck {
         // Things a custom tool can do
         case tasks, reminders, calendar, spreadsheet, email, message, translate, summary, pdfOut
         case photoIn, videoIn, audioIn, pdfIn
-        // Things a custom tool can't do (yet)
-        case weather, maps, web, money
+        case schedule
+        // Things a custom tool can't do (yet) — a full Tenzy tool may (contacts → the Contacts tool)
+        case weather, maps, web, money, contactsIn, backup
 
         var label: String {
             switch self {
@@ -31,9 +32,12 @@ enum PlanCheck {
             case .maps: return "maps and directions"
             case .web: return "looking things up online"
             case .money: return "payments or bank accounts"
+            case .schedule: return "running on a schedule"
+            case .contactsIn: return "your address book"
+            case .backup: return "backing up"
             }
         }
-        var supported: Bool { ![.weather, .maps, .web, .money].contains(self) }
+        var supported: Bool { ![.weather, .maps, .web, .money, .contactsIn, .backup].contains(self) }
     }
 
     private static let words: [Need: [String]] = [
@@ -42,7 +46,8 @@ enum PlanCheck {
         .reminders: ["remind", "reminder", "reminders", "alert me", "alarm", "nudge me", "notify me", "don't forget", "dont forget"],
         .calendar: ["calendar", "event", "appointment", "meeting invite"],
         .spreadsheet: ["spreadsheet", "excel", "csv", "table", "sheet"],
-        .email: ["email it", "email them", "email to", "send an email", "by email", "mail it"],
+        .email: ["email it", "email them", "email to", "send an email", "by email", "mail it", "via email", "email me", "mail me",
+                 "email a copy", "email the", "email my", "to my email", "over email"],
         .message: ["text it", "message it", "send a message", "imessage", "whatsapp it"],
         .translate: ["translat"],
         .summary: ["summar", "gist", "key points", "tl;dr", "shorten"],
@@ -56,6 +61,12 @@ enum PlanCheck {
         .maps: ["directions", "near me", "nearby", "route", "navigate", "map"],
         .web: ["search the web", "look up online", "online price", "google it", "browse"],
         .money: ["pay ", "payment", "bank", "transfer money", "stock price"],
+        .schedule: ["every day", "every week", "every month", "every year", "every morning", "every evening", "every night",
+                    "every monday", "every tuesday", "every wednesday", "every thursday", "every friday", "every saturday", "every sunday",
+                    "daily", "weekly", "monthly", "yearly", "each day", "each week", "each month", "on weekdays", "every weekday"],
+        .contactsIn: ["my contacts", "all contacts", "all my contacts", "contact list", "address book", "phone book", "phonebook",
+                      "those contacts", "the contacts", "contacts to be", "contacts backed"],
+        .backup: ["back up", "backup", "backed up", "back-up", "keep a copy", "safe copy"],
     ]
 
     static func needs(_ ask: String) -> [Need] {
@@ -67,8 +78,14 @@ enum PlanCheck {
                 s.range(of: "(?<![a-z])\(NSRegularExpression.escapedPattern(for: w))", options: .regularExpression) != nil
             }) { out.append(n) }
         }
+        // "every 120 days", "after 3 weeks", "every 2 hours": a schedule said with a number.
+        if !out.contains(.schedule), s.range(of: #"(every|after|each) \d+ ?(minute|hour|day|week|month|year)s?"#, options: .regularExpression) != nil {
+            out.append(.schedule)
+        }
         // "a PDF" said as the thing you end up with isn't a PDF you start from.
         if out.contains(.pdfOut) { out.removeAll { $0 == .pdfIn } }
+        // An address book request isn't a business card photo.
+        if out.contains(.contactsIn), !s.contains("business card"), !s.contains("photo"), !s.contains("picture") { out.removeAll { $0 == .photoIn } }
         return out
     }
 
@@ -89,7 +106,8 @@ enum PlanCheck {
         case .videoIn: return start == .video
         case .audioIn: return start == .audio || blocks.contains(.videoAudio)
         case .pdfIn: return start == .pdf
-        case .weather, .maps, .web, .money: return false
+        case .schedule: return c.schedule != nil
+        case .weather, .maps, .web, .money, .contactsIn, .backup: return false
         }
     }
 
@@ -97,6 +115,8 @@ enum PlanCheck {
     static func startConflict(_ ask: String, _ c: Chain) -> Bool {
         guard let start = c.steps.first?.block.takes else { return false }
         let n = Set(needs(ask))
+        // The address book isn't a photo, a video or a file someone picks: any tool that starts from one is wrong.
+        if n.contains(.contactsIn), !n.contains(.photoIn) { return true }
         switch start {
         case .image, .photoFile: return !n.contains(.photoIn) && (n.contains(.tasks) || n.contains(.reminders) || n.isDisjoint(with: [.translate, .summary, .pdfOut, .spreadsheet]))
                                        && !n.isEmpty
@@ -187,6 +207,15 @@ enum PlanCheck {
         if has(["every month", "monthly", "each month", "once a month"]) { return 30 }
         if has(["every year", "yearly", "annually", "once a year"]) { return 365 }
         return nil
+    }
+
+    /// When nothing can be built: say plainly which part of the request a custom tool can't do, instead of
+    /// building something else. nil when the request named nothing Tenzy can't do.
+    static func cantBuild(_ ask: String) -> String? {
+        let no = needs(ask).filter { !$0.supported }
+        guard !no.isEmpty else { return nil }
+        let list = ListFormatter.localizedString(byJoining: no.map(\.label))
+        return "A custom tool can't do \(list) yet, so I didn't build one that only does part of it. Try saying it another way, or tell us from Settings › Help so we add it."
     }
 
     /// The line shown at the top of the editor: what's covered, and what this tool can't do.

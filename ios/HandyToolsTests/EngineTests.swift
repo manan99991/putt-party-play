@@ -2717,6 +2717,19 @@ final class EngineTests: XCTestCase {
         XCTAssertNil(PlanCheck.builtIn("export my contacts")?.days, "no schedule said: the tool opens for them to pick")
         XCTAssertNil(PlanCheck.builtIn("turn a business card photo into a contact"), "a card is still the card tool")
         XCTAssertNil(PlanCheck.builtIn("save the contact from this email signature"))
+
+        // Every part of the request is read, not just the first word a rule knows. The card tool the old rules picked is
+        // now seen for what it is: it starts from a photo the request never mentioned, and misses the backup, the
+        // schedule and the email.
+        let n = Set(PlanCheck.needs(backup))
+        XCTAssertTrue(n.isSuperset(of: [.contactsIn, .backup, .schedule, .email]), "read: \(n)")
+        XCTAssertFalse(n.contains(.photoIn))
+        let cardTool = Chain(id: "c", name: "Turn a business card into a contact", steps: [ChainStep(block: .readText), ChainStep(block: .businessCard)])
+        XCTAssertTrue(PlanCheck.startConflict(backup, cardTool))
+        XCTAssertTrue(Set(PlanCheck.report(backup, cardTool).gaps).isSuperset(of: ["your address book", "backing up", "running on a schedule", "sending an email"]))
+        XCTAssertNotNil(PlanCheck.cantBuild("back up my contacts to the cloud"))
+        XCTAssertNil(PlanCheck.cantBuild("shrink a photo under 2 mb"))
+        XCTAssertTrue(PlanCheck.needs("send me the report every 2 weeks").contains(.schedule))
         XCTAssertFalse(PlanCheck.needs("a brainstorm about trains").contains(.weather), "'rain' inside 'brain'/'trains' isn't weather")
     }
 

@@ -17,7 +17,12 @@ enum ChainPlanner {
         let text = ask.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return nil }
         let g = guess(text)
-        if let g, g.sure, !PlanCheck.startConflict(text, g.chain) { return Plan(chain: g.chain, usedModel: false) }
+        // 28 Nov (Manan): a rule matching one word ("contact") used to be trusted outright, and the rest of the request
+        // ("backed up", "every 120 days", "via email") was dropped without a word. A rule's tool is only taken as sure when
+        // it covers everything a custom tool could cover and starts from the right kind of thing; otherwise the model
+        // gets a try and the better fit wins, and what's still missing is said in the editor.
+        let rulesCoverAll = g.map { PlanCheck.missing(text, $0.chain).filter(\.supported).isEmpty } ?? false
+        if let g, g.sure, rulesCoverAll, !PlanCheck.startConflict(text, g.chain) { return Plan(chain: g.chain, usedModel: false) }
         #if canImport(FoundationModels)
         // The model's idea is only taken when it fits the request at least as well as the rules' guess —
         // never a photo tool for a request that never mentioned a photo.
@@ -27,7 +32,9 @@ enum ChainPlanner {
             return Plan(chain: c, usedModel: true)
         }
         #endif
-        return g.map { Plan(chain: $0.chain, usedModel: false, guessed: true) }
+        // A tool that starts from the wrong kind of thing is never offered as a guess: the person is told what can't be done.
+        guard let g, !PlanCheck.startConflict(text, g.chain) else { return nil }
+        return Plan(chain: g.chain, usedModel: false, guessed: true)
     }
 
     /// The tool for a sentence, and whether the sentence said enough to be sure of it.

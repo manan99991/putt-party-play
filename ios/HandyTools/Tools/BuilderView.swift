@@ -1595,6 +1595,7 @@ struct BuilderView: View {
                 pendingPlan = p
                 if let b = PlanCheck.builtIn(request) { withAnimation { builtIn = b }; return }
                 if let p { openPlanned(p, ask: request) }
+                else if let why = PlanCheck.cantBuild(request) { note = why }
                 else { note = "I couldn't tell what you'd like done. Say what you have (a photo, a PDF, a video, a recording, a link or some text) and what should happen to it." }
             }
         }
