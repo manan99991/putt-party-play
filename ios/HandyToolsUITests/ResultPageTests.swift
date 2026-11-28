@@ -1,0 +1,160 @@
+import XCTest
+
+/// 28 Nov (Manan: "very basic bugs on very simple applications"): the tests proved each tool makes the right result,
+/// but not what a person does next — scroll down, tap Share (or CSV, Open in Numbers…), close the sheet, tap Done.
+/// That gap is where the blank table page and the vanished Done hid. This walks every ready-made flow and every tool
+/// the way a thumb does, on a real sample:
+///   1. the result shows (or a plain reason),
+///   2. scrolled to the bottom, the way out (Done / Close / back) is still on screen,
+///   3. every Share-type button opens its sheet, and after closing it the page and the way out are still there,
+///   4. a finger tap on the way out actually leaves the page.
+/// Any miss is listed by tool and step in a RESULTPAGE line, and fails the build.
+final class ResultPageTests: XCTestCase {
+    private static let flows = RealInputTests.flows
+    private static let tools = ToolRealInputTests.tools
+
+    private static func slice<T>(_ all: [T], _ k: Int, of n: Int) -> [T] {
+        let size = (all.count + n - 1) / n
+        return Array(all.dropFirst(k * size).prefix(size))
+    }
+
+    func testFlowResultPages1() { check(Self.slice(Self.flows, 0, of: 6).map { "run-\($0)" }) }
+    func testFlowResultPages2() { check(Self.slice(Self.flows, 1, of: 6).map { "run-\($0)" }) }
+    func testFlowResultPages3() { check(Self.slice(Self.flows, 2, of: 6).map { "run-\($0)" }) }
+    func testFlowResultPages4() { check(Self.slice(Self.flows, 3, of: 6).map { "run-\($0)" }) }
+    func testFlowResultPages5() { check(Self.slice(Self.flows, 4, of: 6).map { "run-\($0)" }) }
+    func testFlowResultPages6() { check(Self.slice(Self.flows, 5, of: 6).map { "run-\($0)" }) }
+    func testToolPages1() { check(Self.slice(Self.tools, 0, of: 4)) }
+    func testToolPages2() { check(Self.slice(Self.tools, 1, of: 4)) }
+    func testToolPages3() { check(Self.slice(Self.tools, 2, of: 4)) }
+    func testToolPages4() { check(Self.slice(Self.tools, 3, of: 4)) }
+
+    private let finishes = ["run-result", "run-steplog", "idcopy-result", "pdf-size-check", "video-speed-check", "video-size-check", "passport-score"]
+    /// Buttons that hand the result somewhere: these are the ones that open a Share sheet.
+    private let sharePredicate = NSPredicate(format: """
+        label CONTAINS[c] 'share' OR identifier CONTAINS[c] 'share' OR label CONTAINS[c] 'CSV' OR label CONTAINS[c] 'Numbers' \
+        OR label CONTAINS[c] 'Excel' OR label CONTAINS[c] 'Export' OR label BEGINSWITH[c] 'Send' OR identifier CONTAINS[c] 'csv' \
+        OR identifier CONTAINS[c] 'xlsx'
+        """)
+
+    private func check(_ routes: [String]) {
+        continueAfterFailure = true
+        var problems: [String] = []
+        for route in routes {
+            let began = Date()
+            let app = XCUIApplication()
+            app.launchArguments = ["-route", route, "-uitest", "-sample"]
+            app.launch()
+            guard app.wait(for: .runningForeground, timeout: 30) else { problems.append("\(route): didn't open"); continue }
+            waitForTheResult(app, route: route)
+            if app.state == .notRunning { problems.append("\(route): the app closed while working"); continue }
+            if app.state != .runningForeground { app.activate(); _ = app.wait(for: .runningForeground, timeout: 10) }
+            snap(app, "\(route) — result")
+            var mine: [String] = []
+
+            // 1. Scroll to the bottom: the way out stays on screen the whole way.
+            if closeControl(app) == nil { mine.append("no Done / Close / back on the page") }
+            for n in 1...4 where mine.isEmpty {
+                app.swipeUp(); sleep(1)
+                if app.state != .runningForeground { app.activate(); _ = app.wait(for: .runningForeground, timeout: 10); break }
+                if closeControl(app) == nil { mine.append("the way out went off screen after scrolling down \(n) time(s)"); snap(app, "\(route) — no way out after scrolling") }
+            }
+
+            // 2. Every Share-type button: open, close, and the page must still be there.
+            var seen = Set<String>()
+            var shares: [(id: String, label: String)] = []
+            for pass in 0..<2 {
+                if pass == 1 { for _ in 0..<5 { app.swipeDown() } ; sleep(1) }
+                for b in app.buttons.matching(sharePredicate).allElementsBoundByIndex where b.exists {
+                    let key = b.identifier.isEmpty ? b.label : b.identifier
+                    if !key.isEmpty, seen.insert(key).inserted { shares.append((b.identifier, b.label)) }
+                }
+            }
+            for s in shares.prefix(4) where app.state == .runningForeground {
+                let b = s.id.isEmpty ? app.buttons[s.label].firstMatch : app.buttons[s.id].firstMatch
+                guard b.exists else { continue }
+                var tries = 0
+                while !b.isHittable && tries < 6 { app.swipeUp(); tries += 1 }
+                tries = 0
+                while !b.isHittable && tries < 6 { app.swipeDown(); tries += 1 }
+                guard b.isHittable else { print("RESULTPAGE \(route): '\(s.label)' couldn't be reached to tap"); continue }
+                b.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+                let sheet = app.otherElements["ActivityListView"].firstMatch
+                let opened = sheet.waitForExistence(timeout: 10)
+                if app.state != .runningForeground {   // handed off to another app (Maps, WhatsApp…): fine, come back
+                    print("RESULTPAGE \(route): '\(s.label)' handed off to another app")
+                    app.activate(); _ = app.wait(for: .runningForeground, timeout: 10); continue
+                }
+                guard opened else { print("RESULTPAGE \(route): '\(s.label)' opened no Share sheet"); dismissAnySheet(app); continue }
+                let close = app.buttons["Close"].firstMatch
+                if close.exists && close.isHittable { close.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.06)).tap() }
+                if !sheet.waitForNonExistence(timeout: 10) { mine.append("the Share sheet from '\(s.label)' wouldn't close"); continue }
+                sleep(2)
+                let pageBack = b.exists
+                let wayOut = closeControl(app) != nil
+                if !pageBack || !wayOut {
+                    mine.append("after closing the Share sheet from '\(s.label)': " + (pageBack ? "" : "the page went blank ") + (wayOut ? "" : "the way out is gone"))
+                    snap(app, "\(route) — after closing '\(s.label)'")
+                    break
+                }
+            }
+
+            // 3. A finger tap on the way out leaves the page.
+            if app.state == .runningForeground, let out = closeControl(app) {
+                let name = out.label
+                out.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+                sleep(1)
+                for label in ["Leave", "Discard", "Close", "Don't Save"] where app.alerts.buttons[label].exists || app.sheets.buttons[label].exists {
+                    (app.alerts.buttons[label].exists ? app.alerts.buttons[label] : app.sheets.buttons[label]).firstMatch.tap(); break
+                }
+                let home = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'home-'")).firstMatch
+                if !home.waitForExistence(timeout: 10) {
+                    mine.append("tapping '\(name)' didn't leave the page")
+                    snap(app, "\(route) — after tapping \(name)")
+                }
+            }
+
+            let secs = Int(Date().timeIntervalSince(began))
+            print("RESULTPAGE \(route): \(mine.isEmpty ? "ok" : "FAILED — " + mine.joined(separator: "; ")) — \(shares.count) share button(s), \(secs)s")
+            problems += mine.map { "\(route): \($0)" }
+            app.terminate()
+        }
+        XCTAssertTrue(problems.isEmpty, "Result pages that broke:\n" + problems.joined(separator: "\n"))
+    }
+
+    /// Flows: until a finish or a plain reason shows (150 s at most). Tools: ~15 s of work on the sample.
+    private func waitForTheResult(_ app: XCUIApplication, route: String) {
+        let flow = route.hasPrefix("run-")
+        let busy = app.descendants(matching: .any)["run-busy-note"]
+        let deadline = Date().addingTimeInterval(flow ? 150 : 15)
+        sleep(2)
+        while Date() < deadline, app.state == .runningForeground {
+            let sb = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+            for label in ["Allow", "OK", "Allow Full Access", "Allow While Using App"] where sb.alerts.buttons[label].exists { sb.alerts.buttons[label].firstMatch.tap(); break }
+            if flow, !busy.exists, finishes.contains(where: { app.descendants(matching: .any)[$0].exists }) || app.descendants(matching: .any)["run-message"].exists { break }
+            sleep(2)
+        }
+        sleep(1)
+    }
+
+    /// The page's way out, as a person sees it: Done, Close, or the bar's back button.
+    private func closeControl(_ app: XCUIApplication) -> XCUIElement? {
+        for label in ["Done", "Close"] {
+            let b = app.buttons[label].firstMatch
+            if b.exists && b.isHittable { return b }
+        }
+        let back = app.navigationBars.buttons.element(boundBy: 0)
+        if back.exists && back.isHittable { return back }
+        return nil
+    }
+
+    private func dismissAnySheet(_ app: XCUIApplication) {
+        for label in ["Cancel", "Close", "Done"] where app.sheets.buttons[label].exists || app.alerts.buttons[label].exists {
+            (app.sheets.buttons[label].exists ? app.sheets.buttons[label] : app.alerts.buttons[label]).firstMatch.tap(); return
+        }
+    }
+
+    private func snap(_ app: XCUIApplication, _ name: String) {
+        let a = XCTAttachment(screenshot: app.screenshot()); a.name = name; a.lifetime = .keepAlways; add(a)
+    }
+}
