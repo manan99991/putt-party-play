@@ -1,35 +1,27 @@
 == promise2 (results)
-DIAG| bar before sharing: appears=1 hidden=false barAlpha=1.0 axHidden=false left=0 right=0 lg=1 tg=0 topIsItem=true back=shown stack=2 presented=- views=
-DIAG| after table-csv round 1: Done exists=false hittable=false; button hittable=true
-DIAG| bar after table-csv round 1: appears=1 hidden=false barAlpha=1.0 axHidden=false left=0 right=0 lg=1 tg=0 topIsItem=true back=shown stack=2 presented=- views= · SwiftUI appears=1
-DIAG| navigation bars: _TtGC7SwiftUI32NavigationStackHosting buttons=0 frame=24+58
-DIAG| barfix refresh kept Done: false
-Test Case '-[HandyToolsUITests.PromiseTests testBarFixRefresh]' passed (105.458 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testBuildTabMakesToolsAndReminders]' passed (28.572 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testCelebrateOffersEveryFestivalAndTypedOnes]' passed (91.079 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' passed (396.068 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testHomeAndToolsTabsReachEveryTool]' passed (106.624 seconds).
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:832: error: -[HandyToolsUITests.PromiseTests testHomeCameraTakesAPhotoOrAVideo] : XCTAssertTrue failed - no video options after filming — on screen: no known page — Your video / Home / My stuff / Settings / Let's make today easier / GOT SOMETHING? TENZY TAKES IT FROM HERE / Paste / MOST LOVED / Learns what you use / ALL HELPERS / See it work in 10 seconds / Photo / Video / Audio
-Test Case '-[HandyToolsUITests.PromiseTests testHomeCameraTakesAPhotoOrAVideo]' failed (87.988 seconds).
-DIAG| after keep-share round 1: Done exists=false hittable=false; button hittable=true
-DIAG| bar after keep-share round 1: appears=1 hidden=false barAlpha=1.0 axHidden=false left=0 right=0 lg=1 tg=0 topIsItem=true back=shown stack=2 presented=- views= · SwiftUI appears=1
-DIAG| navigation bars: _TtGC7SwiftUI32NavigationStackHosting buttons=0 frame=24+58
-DIAG| KeepShare kept Done: false
-Test Case '-[HandyToolsUITests.PromiseTests testKeepShareKeepsDone]' passed (33.423 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testMadeCodesAreTestedOnTheFinish]' passed (27.023 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testMyDaySavesFirstThenOffersAShortMessage]' passed (33.105 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testPaperAutorunMakesOneSearchablePDFFromTwoPages]' passed (47.764 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testReceiptsAutorunReadsTodaysReceiptIntoTheSheet]' passed (29.857 seconds).
-DIAG| bar before sharing: appears=1 hidden=false barAlpha=1.0 axHidden=false left=0 right=0 lg=1 tg=0 topIsItem=true back=shown stack=2 presented=- views=
-DIAG| Done before sharing at 56,48 label=Done
-DIAG| tapdone probe after: appears=1 hidden=false barAlpha=1.0 axHidden=false left=0 right=0 lg=1 tg=0 topIsItem=true back=shown stack=2 presented=- views=
-DIAG| tapping where Done was closed the page: false
-Test Case '-[HandyToolsUITests.PromiseTests testTapWhereDoneWasAfterSharing]' passed (35.260 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testTextToolsFinishOnTheTextScreen]' passed (11.868 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testVideoToolsCheckTheirPromiseOnTheFile]' passed (53.591 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testWatermarkToolsLetYouTypeYourOwnWords]' passed (29.492 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testWelcomeIsOneScreenAndOpensTheChosenTab]' passed (14.701 seconds).
-	 Executed 16 tests, with 1 failure (0 unexpected) in 1131.874 (1131.926) seconds
-	 Executed 16 tests, with 1 failure (0 unexpected) in 1131.874 (1131.930) seconds
-	 Executed 16 tests, with 1 failure (0 unexpected) in 1131.874 (1131.933) seconds
+Test Case '-[HandyToolsUITests.PromiseTests testBuildTabMakesToolsAndReminders]' passed (34.757 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testCelebrateOffersEveryFestivalAndTypedOnes]' passed (34.082 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' passed (230.410 seconds).
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:66: error: -[HandyToolsUITests.PromiseTests testHomeAndToolsTabsReachEveryTool] : Failed to get matching snapshots: Timed out while evaluating UI query.
+Test Case '-[HandyToolsUITests.PromiseTests testHomeAndToolsTabsReachEveryTool]' failed (262.873 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHomeCameraTakesAPhotoOrAVideo]' passed (83.951 seconds).
+DIAG| after keep-share round 1: Done exists=true hittable=true; button hittable=true
+Test Case '-[HandyToolsUITests.PromiseTests testKeepShareKeepsDone]' passed (40.650 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testMadeCodesAreTestedOnTheFinish]' passed (65.653 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testMyDaySavesFirstThenOffersAShortMessage]' passed (32.577 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testPaperAutorunMakesOneSearchablePDFFromTwoPages]' passed (59.973 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testReceiptsAutorunReadsTodaysReceiptIntoTheSheet]' passed (28.995 seconds).
+DIAG| table first cells: ["Role", "Team", "Rate", "Openings", "Project Manager", "Salesforce", "$45", "1"]
+DIAG| after table-csv round 1: Done exists=true hittable=true; button hittable=true
+DIAG| after table-xlsx round 1: Done exists=true hittable=true; button hittable=true
+DIAG| after table-csv round 2: Done exists=true hittable=true; button hittable=true
+DIAG| after table-xlsx round 2: Done exists=true hittable=true; button hittable=true
+Test Case '-[HandyToolsUITests.PromiseTests testTableResultStaysOnScreenThroughTheShareSheet]' passed (72.903 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testTextToolsFinishOnTheTextScreen]' passed (13.913 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testVideoToolsCheckTheirPromiseOnTheFile]' passed (48.922 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testWatermarkToolsLetYouTypeYourOwnWords]' passed (30.913 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testWelcomeIsOneScreenAndOpensTheChosenTab]' passed (16.524 seconds).
+	 Executed 15 tests, with 1 failure (0 unexpected) in 1057.098 (1057.122) seconds
+	 Executed 15 tests, with 1 failure (0 unexpected) in 1057.098 (1057.123) seconds
+	 Executed 15 tests, with 1 failure (0 unexpected) in 1057.098 (1057.125) seconds
 ** TEST FAILED **
