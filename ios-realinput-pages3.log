@@ -1,0 +1,42 @@
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages5]' started.
+RESULTPAGE run-voice-helium: FAILED — the way out went off screen after scrolling down 1 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 59s
+RESULTPAGE run-voice-giant: FAILED — the way out went off screen after scrolling down 1 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 38s
+RESULTPAGE run-voice-robot: FAILED — the way out went off screen after scrolling down 1 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 39s
+RESULTPAGE run-voice-alien: FAILED — the way out went off screen after scrolling down 1 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 37s
+RESULTPAGE run-voice-monster: FAILED — the way out went off screen after scrolling down 1 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 37s
+RESULTPAGE run-voice-walkie: FAILED — the way out went off screen after scrolling down 1 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 37s
+RESULTPAGE run-voice-cave: FAILED — the way out went off screen after scrolling down 1 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 41s
+RESULTPAGE run-voice-ghost: FAILED — the way out went off screen after scrolling down 1 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 46s
+RESULTPAGE run-voice-autotune: FAILED — the way out went off screen after scrolling down 1 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 48s
+RESULTPAGE run-voice-announcer: FAILED — the way out went off screen after scrolling down 1 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 48s
+RESULTPAGE run-voice-radio: FAILED — the way out went off screen after scrolling down 1 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 51s
+RESULTPAGE run-voice-whisper: FAILED — the way out went off screen after scrolling down 1 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 46s
+RESULTPAGE run-video-voice: FAILED — the way out went off screen after scrolling down 2 time(s) — 1 share button(s), 74s
+RESULTPAGE run-before-after: FAILED — the way out went off screen after scrolling down 1 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 86s
+RESULTPAGE run-photo-sell: FAILED — the way out went off screen after scrolling down 2 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 58s
+RESULTPAGE run-letter-listen: ok — 0 share button(s), 170s
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:122: error: -[HandyToolsUITests.ResultPageTests testFlowResultPages5] : XCTAssertTrue failed - Result pages that broke:
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages5]' failed (944.495 seconds).
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages6]' started.
+RESULTPAGE run-lecture-summary: FAILED — the way out went off screen after scrolling down 1 time(s) — 0 share button(s), 35s
+RESULTPAGE run-meeting-email: FAILED — the way out went off screen after scrolling down 1 time(s) — 0 share button(s), 29s
+RESULTPAGE run-voice-spanish: FAILED — the way out went off screen after scrolling down 1 time(s) — 0 share button(s), 29s
+RESULTPAGE run-form-portal: ok — 1 share button(s), 84s
+RESULTPAGE run-doc-portal: ok — 1 share button(s), 81s
+RESULTPAGE run-id-portal: FAILED — the way out went off screen after scrolling down 2 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 54s
+RESULTPAGE run-reel-captions: ok — 1 share button(s), 57s
+RESULTPAGE run-video-minute-email: ok — 1 share button(s), 60s
+RESULTPAGE run-pdf-summary: ok — 1 share button(s), 49s
+RESULTPAGE run-pdf-english: ok — 1 share button(s), 49s
+RESULTPAGE run-pdf-listen: ok — 1 share button(s), 55s
+RESULTPAGE run-page-listen: FAILED — the way out went off screen after scrolling down 1 time(s) — 0 share button(s), 29s
+RESULTPAGE run-whiteboard-email: ok — 0 share button(s), 44s
+RESULTPAGE run-chat-scam: ok — 1 share button(s), 51s
+RESULTPAGE run-rewrite-clear: ok — 1 share button(s), 55s
+RESULTPAGE run-signature-contact: ok — 1 share button(s), 53s
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:122: error: -[HandyToolsUITests.ResultPageTests testFlowResultPages6] : XCTAssertTrue failed - Result pages that broke:
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages6]' failed (839.963 seconds).
+	 Executed 2 tests, with 2 failures (0 unexpected) in 1784.457 (1784.471) seconds
+	 Executed 2 tests, with 2 failures (0 unexpected) in 1784.457 (1784.481) seconds
+	 Executed 2 tests, with 2 failures (0 unexpected) in 1784.457 (1784.488) seconds
+** TEST EXECUTE FAILED **
