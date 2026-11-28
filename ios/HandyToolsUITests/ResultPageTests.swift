@@ -53,11 +53,11 @@ final class ResultPageTests: XCTestCase {
             var mine: [String] = []
 
             // 1. Scroll to the bottom: the way out stays on screen the whole way.
-            if closeControl(app) == nil { mine.append("no Done / Close / back on the page") }
+            if closeControl(app) == nil { mine.append("no Done / Close / back on the page"); describeTop(app, route) }
             for n in 1...4 where mine.isEmpty {
                 app.swipeUp(); sleep(1)
                 if app.state != .runningForeground { app.activate(); _ = app.wait(for: .runningForeground, timeout: 10); break }
-                if closeControl(app) == nil { mine.append("the way out went off screen after scrolling down \(n) time(s)"); snap(app, "\(route) — no way out after scrolling") }
+                if closeControl(app) == nil { mine.append("the way out went off screen after scrolling down \(n) time(s)"); snap(app, "\(route) — no way out after scrolling"); describeTop(app, route) }
             }
 
             // 2. Every Share-type button: open, close, and the page must still be there.
@@ -137,15 +137,27 @@ final class ResultPageTests: XCTestCase {
         sleep(1)
     }
 
-    /// The page's way out, as a person sees it: Done, Close, or the bar's back button.
+    /// The page's way out, as a person sees it: Done, Close, or the back arrow at the top left. Any hittable one counts
+    /// (28 Nov run: a result card's own off-screen "Done" was picked over the pinned one, and every tool page's back
+    /// arrow was missed because the bar query came back empty on this simulator).
     private func closeControl(_ app: XCUIApplication) -> XCUIElement? {
         for label in ["Done", "Close"] {
-            let b = app.buttons[label].firstMatch
-            if b.exists && b.isHittable { return b }
+            if let b = app.buttons.matching(NSPredicate(format: "label == %@ OR identifier == %@", label, label)).allElementsBoundByIndex.first(where: { $0.exists && $0.isHittable }) { return b }
         }
-        let back = app.navigationBars.buttons.element(boundBy: 0)
-        if back.exists && back.isHittable { return back }
+        if let back = app.navigationBars.buttons.allElementsBoundByIndex.first(where: { $0.exists && $0.isHittable && $0.frame.minX < 120 }) { return back }
+        let backs = app.buttons.matching(NSPredicate(format: "identifier == 'BackButton' OR label == 'Back' OR identifier CONTAINS[c] 'back'"))
+        if let b = backs.allElementsBoundByIndex.first(where: { $0.exists && $0.isHittable && $0.frame.minY < 160 }) { return b }
         return nil
+    }
+
+    /// What sits at the top of the screen and every Done/Close, for a page whose way out wasn't found.
+    private func describeTop(_ app: XCUIApplication, _ route: String) {
+        let w = app.windows.firstMatch.frame
+        let top = app.buttons.allElementsBoundByIndex.filter { $0.exists && $0.frame.minY < 170 }.prefix(12)
+            .map { "'\($0.label)' id=\($0.identifier) \(Int($0.frame.minX)),\(Int($0.frame.minY)) hit=\($0.isHittable)" }
+        let dones = app.buttons.matching(NSPredicate(format: "label IN {'Done','Close','Cancel'}")).allElementsBoundByIndex
+            .map { "'\($0.label)' \(Int($0.frame.minX)),\(Int($0.frame.minY)) hit=\($0.isHittable)" }
+        print("DIAG| \(route) window=\(w) bars=\(app.navigationBars.count) top=\(top) dones=\(dones)")
     }
 
     private func dismissAnySheet(_ app: XCUIApplication) {
