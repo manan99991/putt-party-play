@@ -1,1 +1,8 @@
 == ipad (results)
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashing]' passed (1404.335 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (18.177 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (34.578 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1457.091 (1457.118) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1457.091 (1457.119) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1457.091 (1457.121) seconds
+** TEST SUCCEEDED **
