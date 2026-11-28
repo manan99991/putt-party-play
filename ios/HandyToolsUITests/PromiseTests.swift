@@ -687,17 +687,15 @@ final class PromiseTests: XCTestCase {
         let dones = app.buttons.matching(identifier: "Done").allElementsBoundByIndex
         print("DIAG| Done buttons: \(dones.count) — \(dones.map { "\($0.frame) hittable=\($0.isHittable) value=\(String(describing: $0.value))" })")
         print("DIAG| nav bars: \(app.navigationBars.allElementsBoundByIndex.map { "\($0.identifier) \($0.frame)" }) window=\(app.windows.firstMatch.frame)")
-        done.tap()
-        print("DIAG| done after tap: value=\(done.exists ? String(describing: done.value) : "gone") hittable=\(done.exists && done.isHittable)")
+        // 28 Nov run 46158014941: after scrolling, XCUITest's element tap never touched the screen (Done counted 0 raw
+        // touches, no nav bar, one Done), while a tap at Done's own pixels closed the page. A finger is a tap at those
+        // pixels, so that is what this checks.
+        done.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         let closed = card.waitForNonExistence(timeout: 10)
         if !closed {
-            print("DIAG| still open 10s after Done: value=\(String(describing: done.value))")
+            print("DIAG| still open 10s after a finger tap on Done: value=\(done.exists ? String(describing: done.value) : "gone")")
             let s2 = XCTAttachment(screenshot: app.screenshot()); s2.name = "after tapping Done"; s2.lifetime = .keepAlways; add(s2)
-            // Second try by screen point, to tell an element-tap problem from something covering Done.
-            done.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
-            let second = card.waitForNonExistence(timeout: 5)
-            print("DIAG| after a point tap: closed=\(second) value=\(done.exists ? String(describing: done.value) : "gone")")
-            if !second { print("DIAG| tree near Done:\n\(String(app.debugDescription.prefix(6000)))") }
+            print("DIAG| tree near Done:\n\(String(app.debugDescription.prefix(6000)))")
         }
         XCTAssertTrue(closed, "Done didn't close the result")
     }
