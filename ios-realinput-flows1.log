@@ -1,0 +1,44 @@
+Test Case '-[HandyToolsUITests.RealInputTests testFirstHalfOfFlowsRunOnRealFiles]' started.
+REALINPUT receipt-to-row: result (run-result)
+REALINPUT photo-under-2mb: result (run-result)
+REALINPUT safe-to-share: result (run-result)
+REALINPUT card-to-contact: result (run-result)
+REALINPUT poster-to-event: result (run-result)
+REALINPUT whiteboard-to-tasks: result (run-result)
+REALINPUT passport-photo: message — Passport photo works best with a clear, close photo. Try a clearer or closer photo.
+REALINPUT hide-sensitive: result (run-result)
+REALINPUT short-summary: result (run-result)
+REALINPUT sticker: message — Cut out subject works best with a clear, close photo. Try a clearer or closer photo.
+REALINPUT table-to-sheet: result (run-result)
+REALINPUT links-and-numbers: result (run-result)
+REALINPUT tidy-text: result (run-result)
+REALINPUT scam-check: result (run-result)
+REALINPUT clean-link: result (run-result)
+REALINPUT shelf-best-deal: result (run-result)
+REALINPUT photo-to-pdf: result (run-result)
+REALINPUT text-to-qr: result (run-result)
+REALINPUT what-is-this: result (run-result)
+REALINPUT scan-to-pdf: result (run-result)
+REALINPUT sign-and-send: result (run-result)
+REALINPUT receipt-run: result (run-result)
+REALINPUT whatsapp-no-save: result (run-result)
+REALINPUT contact-qr: result (run-result)
+REALINPUT video-email: result (run-result)
+REALINPUT video-chat: result (run-result)
+REALINPUT video-still: result (run-result)
+REALINPUT video-quiet: result (run-result)
+REALINPUT return-by: result (run-result)
+REALINPUT wifi-sign: result (run-result)
+REALINPUT id-both-sides: result (run-result)
+REALINPUT share-shield: result (run-result)
+REALINPUT id-copy-watermarked: result (run-result)
+REALINPUT portal-photo: result (run-result)
+REALINPUT memo-to-notes: result (run-steplog)
+REALINPUT memo-to-tasks: result (run-steplog)
+REALINPUT qr-safe: result (run-steplog)
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/RealInputTests.swift:83: error: -[HandyToolsUITests.RealInputTests testFirstHalfOfFlowsRunOnRealFiles] : Failed to terminate com.tenzy.toolkit:44548: Failed to terminate com.tenzy.toolkit:0
+Test Case '-[HandyToolsUITests.RealInputTests testFirstHalfOfFlowsRunOnRealFiles]' failed (1260.649 seconds).
+	 Executed 1 test, with 1 failure (0 unexpected) in 1260.649 (1260.677) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 1260.649 (1260.685) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 1260.649 (1260.688) seconds
+** TEST EXECUTE FAILED **
