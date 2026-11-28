@@ -1,0 +1,5 @@
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages3]' started.
+RESULTPAGE run-id-copy-watermarked: FAILED — the way out went off screen after scrolling down 2 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 80s
+RESULTPAGE run-portal-photo: ok — 1 share button(s), 57s
+RESULTPAGE run-memo-to-notes: FAILED — the way out went off screen after scrolling down 1 time(s) — 0 share button(s), 32s
+RESULTPAGE run-memo-to-tasks: FAILED — the way out went off screen after scrolling down 1 time(s) — 0 share button(s), 26s
