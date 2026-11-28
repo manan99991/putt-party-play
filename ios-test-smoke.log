@@ -1,8 +1,8 @@
 == smoke (results)
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashing]' passed (994.966 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (17.963 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (25.800 seconds).
-	 Executed 3 tests, with 0 failures (0 unexpected) in 1038.730 (1038.740) seconds
-	 Executed 3 tests, with 0 failures (0 unexpected) in 1038.730 (1038.748) seconds
-	 Executed 3 tests, with 0 failures (0 unexpected) in 1038.730 (1038.749) seconds
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashing]' passed (1222.099 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (20.949 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (26.906 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1269.953 (1269.977) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1269.953 (1269.986) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1269.953 (1269.987) seconds
 ** TEST SUCCEEDED **
