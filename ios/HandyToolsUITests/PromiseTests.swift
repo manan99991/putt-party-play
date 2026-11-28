@@ -683,7 +683,13 @@ final class PromiseTests: XCTestCase {
         }
         let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = "scrolled to the bottom"; shot.lifetime = .keepAlways; add(shot)
         done.tap()
-        XCTAssertTrue(card.waitForNonExistence(timeout: 10), "Done didn't close the result")
+        print("DIAG| done after tap: value=\(done.exists ? String(describing: done.value) : "gone") hittable=\(done.exists && done.isHittable)")
+        let closed = card.waitForNonExistence(timeout: 10)
+        if !closed {
+            print("DIAG| still open 10s after Done: value=\(String(describing: done.value))")
+            let s2 = XCTAttachment(screenshot: app.screenshot()); s2.name = "after tapping Done"; s2.lifetime = .keepAlways; add(s2)
+        }
+        XCTAssertTrue(closed, "Done didn't close the result")
     }
 
     /// The old SwiftUI ShareLink way on the same page, and another tool's Share button (KeepShare): Done must

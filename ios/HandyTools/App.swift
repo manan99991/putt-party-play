@@ -720,6 +720,7 @@ struct HomeView: View {
                 if path.last == id { return }
                 if let from = n.userInfo?["from"] as? String, path.last == from { path.append(id) } else { path = [id] }
             }
+            .onReceive(NotificationCenter.default.publisher(for: .closeTopPage)) { _ in if !path.isEmpty { path.removeLast() } }
             .onReceive(NotificationCenter.default.publisher(for: .showSetup)) { _ in if !(Launch.route?.hasPrefix("onboarding") ?? false) { path = ["setup"] } }
             .sheet(isPresented: $showPaywall) {
                 PaywallView().presentationDetents([.large]).presentationDragIndicator(.visible)
@@ -1215,6 +1216,8 @@ extension Notification.Name {
     static let tabReselected = Notification.Name("handytools.tabReselected")
     static let showPaywall = Notification.Name("handytools.showPaywall")
     static let showSetup = Notification.Name("handytools.showSetup")
+    /// A pinned Done whose dismiss() didn't close its page: the stack closes the top page itself (see PinnedDone).
+    static let closeTopPage = Notification.Name("handytools.closeTopPage")
 }
 
 /// Carries out what a Control Center / Lock Screen button or a Shortcuts automation asked for (see Shared/OutsideApp).

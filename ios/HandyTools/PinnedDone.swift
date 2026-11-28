@@ -8,13 +8,24 @@ import SwiftUI
 struct PinnedDone: ViewModifier {
     var title: String = "Done"
     let action: () -> Void
+    /// Taps that reached Done, shown to UI tests as the button's value (28 Nov: a tap on Done didn't close the
+    /// table result, and the test couldn't tell a missed tap from a close that did nothing).
+    @State private var taps = 0
+    @State private var onScreen = false
 
     func body(content: Content) -> some View {
         content
             .toolbar(.hidden, for: .navigationBar)
             .safeAreaInset(edge: .top, spacing: 0) {
                 HStack {
-                    Button(action: action) {
+                    Button {
+                        taps += 1
+                        action()
+                        // If dismiss() left the page up, the navigation stack closes the top page itself.
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+                            if onScreen { NotificationCenter.default.post(name: .closeTopPage, object: nil) }
+                        }
+                    } label: {
                         Text(L(title)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.accent)
                             .padding(.horizontal, 18).frame(minHeight: 44)
                             .background(.ultraThinMaterial, in: Capsule())
@@ -22,10 +33,13 @@ struct PinnedDone: ViewModifier {
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(L(title))
+                    .accessibilityValue(Launch.uitest ? "taps \(taps)" : "")
                     Spacer(minLength: 0)
                 }
                 .padding(.horizontal, HandySpacing.gutter).padding(.vertical, 6)
             }
+            .onAppear { onScreen = true }
+            .onDisappear { onScreen = false }
     }
 }
 
