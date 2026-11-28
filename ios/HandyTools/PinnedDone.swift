@@ -11,6 +11,9 @@ struct PinnedDone: ViewModifier {
     /// Taps that reached Done, shown to UI tests as the button's value (28 Nov: a tap on Done didn't close the
     /// table result, and the test couldn't tell a missed tap from a close that did nothing).
     @State private var taps = 0
+    /// Raw touches that landed on Done's row, whether or not the Button fired (UI-test builds only): a touch with no
+    /// tap means the Button swallowed it; no touch at all means something above the page caught it.
+    @State private var touches = 0
     @State private var onScreen = false
 
     func body(content: Content) -> some View {
@@ -33,10 +36,11 @@ struct PinnedDone: ViewModifier {
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(L(title))
-                    .accessibilityValue(Launch.uitest ? "taps \(taps)" : "")
+                    .accessibilityValue(Launch.uitest ? "taps \(taps) touches \(touches)" : "")
                     Spacer(minLength: 0)
                 }
                 .padding(.horizontal, HandySpacing.gutter).padding(.vertical, 6)
+                .simultaneousGesture(DragGesture(minimumDistance: 0).onEnded { _ in if Launch.uitest { touches += 1 } })
             }
             .onAppear { onScreen = true }
             .onDisappear { onScreen = false }

@@ -682,12 +682,22 @@ final class PromiseTests: XCTestCase {
             XCTAssertTrue(done.exists && done.isHittable, "Done went away after scrolling down \(n) time(s)")
         }
         let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = "scrolled to the bottom"; shot.lifetime = .keepAlways; add(shot)
+        // 28 Nov run: Done was hittable but its tap count stayed 0 — the tap never reached the Button. Show what else
+        // sits where Done is (every Done, every navigation bar, the window) so the next run names the culprit.
+        let dones = app.buttons.matching(identifier: "Done").allElementsBoundByIndex
+        print("DIAG| Done buttons: \(dones.count) — \(dones.map { "\($0.frame) hittable=\($0.isHittable) value=\(String(describing: $0.value))" })")
+        print("DIAG| nav bars: \(app.navigationBars.allElementsBoundByIndex.map { "\($0.identifier) \($0.frame)" }) window=\(app.windows.firstMatch.frame)")
         done.tap()
         print("DIAG| done after tap: value=\(done.exists ? String(describing: done.value) : "gone") hittable=\(done.exists && done.isHittable)")
         let closed = card.waitForNonExistence(timeout: 10)
         if !closed {
             print("DIAG| still open 10s after Done: value=\(String(describing: done.value))")
             let s2 = XCTAttachment(screenshot: app.screenshot()); s2.name = "after tapping Done"; s2.lifetime = .keepAlways; add(s2)
+            // Second try by screen point, to tell an element-tap problem from something covering Done.
+            done.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+            let second = card.waitForNonExistence(timeout: 5)
+            print("DIAG| after a point tap: closed=\(second) value=\(done.exists ? String(describing: done.value) : "gone")")
+            if !second { print("DIAG| tree near Done:\n\(String(app.debugDescription.prefix(6000)))") }
         }
         XCTAssertTrue(closed, "Done didn't close the result")
     }
