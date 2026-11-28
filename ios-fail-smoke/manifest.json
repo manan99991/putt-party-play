@@ -1,0 +1,99 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "FBBE224E-BCA0-469F-9674-66908A600728.ips",
+        "isAssociatedWithFailure" : false,
+        "originalFileName" : "testmanagerd-2026-11-28-160803.0002.ips",
+        "suggestedHumanReadableName" : "Crash Log 2026-11-28 at 04.08.10 PM.ips",
+        "timestamp" : 1795882090.536
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "0EB52437-0901-44EE-BF2C-0D7BC5C07E58",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-11-28 at 04.07.51 PM",
+        "timestamp" : 1795882071.438
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "86DCA03B-7A1D-43F2-A22C-53A8F2FAEBE2",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-11-28 at 04.07.51 PM",
+        "timestamp" : 1795882071.864
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "8749F239-BF00-4A65-A64B-B0C2332D0911",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-11-28 at 04.07.38 PM",
+        "timestamp" : 1795882058.749
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "E0EF8726-E5CE-4F54-9CDE-E983871B28CF",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-11-28 at 04.07.39 PM",
+        "timestamp" : 1795882059.179
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "74171118-8078-4185-A82D-21F48B2547C5",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-11-28 at 04.07.25 PM",
+        "timestamp" : 1795882045.649
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "BD9CD92B-5A34-4854-A795-325C6708A9D2",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-11-28 at 04.07.26 PM",
+        "timestamp" : 1795882046.087
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "CD0D6C8B-1F2B-48C5-A777-3801F13C814B",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-11-28 at 04.07.05 PM",
+        "timestamp" : 1795882025.876
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "1BABF325-15BC-41FE-8B30-4B689DFE2662",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-11-28 at 04.07.06 PM",
+        "timestamp" : 1795882026.937
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "61A1F8A9-6C57-4E0A-A264-256D1E1539D3",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-11-28 at 04.06.39 PM",
+        "timestamp" : 1795881999.659
+      }
+    ],
+    "testIdentifier" : "ToolSmokeTests/testEveryToolOpensWithoutCrashing()",
+    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsUITests/ToolSmokeTests/testEveryToolOpensWithoutCrashing"
+  }
+]
