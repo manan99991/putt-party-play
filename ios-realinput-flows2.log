@@ -1,0 +1,10 @@
+Test Case '-[HandyToolsUITests.RealInputTests testSecondHalfOfFlowsRunOnRealFiles]' started.
+REALINPUT video-words: result (run-result)
+REALINPUT photo-collage: result (run-result)
+REALINPUT where-i-am: result (run-result)
+REALINPUT photos-gif: result (run-result)
+REALINPUT photos-flipbook: result (run-result)
+REALINPUT sticker-maker: message — Make a sticker couldn't find a person, pet or object to cut out. Try a photo where it stands clear of the background.
+REALINPUT emoji-faces: message — Emoji over faces didn't find a face in that photo. Try one where the face is clear and turned to the camera.
+REALINPUT meme: result (run-result)
+REALINPUT emoji-mosaic: result (run-result)
