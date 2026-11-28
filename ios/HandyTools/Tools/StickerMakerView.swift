@@ -40,6 +40,13 @@ struct StickerMakerView: View {
     @State private var thumbs: [String: UIImage] = [:]
     @State private var preview: UIImage?
     @State private var renderTask: Task<Void, Never>?
+    /// 28 Nov (Manan's recording): the style thumbnails were drawn in the same task as the big preview, so tapping a
+    /// style while they were still drawing cancelled the rest — Noir and Clean spun forever. They have their own task
+    /// now, cancelled only when the photo changes.
+    @State private var thumbTask: Task<Void, Never>?
+    @State private var motionThumbTask: Task<Void, Never>?
+    /// The sticker as a PNG, made once per look — not on every redraw of the screen.
+    @State private var previewPNG: Data?
     @State private var cutting = false
     @State private var cutProgress: Double = 0
     @State private var working = false
@@ -299,7 +306,7 @@ struct StickerMakerView: View {
                 } else {
                     Button { makeSheet() } label: { Label(L("Sticker sheet to print"), systemImage: "printer") }.compactButton().disabled(working)
                 }
-                if let p = preview, let d = p.pngData() {
+                if let p = preview, let d = previewPNG {
                     ShareLink(item: PNGFile(data: d, name: "Sticker"), preview: SharePreview("Sticker", image: Image(uiImage: p))) { Label(L("Share"), systemImage: "square.and.arrow.up") }.compactButton()
                 }
                 Spacer()
@@ -344,11 +351,15 @@ struct StickerMakerView: View {
             let gif = await Task.detached(priority: .utility) { StickerMotion.gif(frames) }.value
             if Task.isCancelled { return }
             await MainActor.run { gifShare = gif }
-            guard thumbsToo else { return }
+        }
+        guard thumbsToo else { return }
+        motionThumbTask?.cancel()
+        motionThumbTask = Task {
             let small = still.resized(maxDimension: 220)
             for mm in StickerMotion.allCases {
                 if Task.isCancelled { return }
                 let t = await Task.detached(priority: .utility) { StickerMotion.frames(small, motion: mm, side: 140) }.value
+                if Task.isCancelled { return }
                 await MainActor.run { motionThumbs[mm.id] = UIImage.animatedImage(with: t, duration: Double(t.count) * StickerMotion.delay) }
             }
         }
@@ -433,25 +444,33 @@ struct StickerMakerView: View {
         guard subjects.indices.contains(current) else { return }
         renderTask?.cancel()
         let subj = subjects[current], s = style
-        if thumbsToo { thumbs = [:] }
         renderTask = Task {
             try? await Task.sleep(nanoseconds: 120_000_000)
             if Task.isCancelled { return }
-            let big = await Task.detached(priority: .userInitiated) { StickerStudio.render(subj, style: s, side: 700) }.value
+            let made = await Task.detached(priority: .userInitiated) { () -> (UIImage?, Data?) in
+                let big = StickerStudio.render(subj, style: s, side: 700)
+                return (big, big?.pngData())
+            }.value
             if Task.isCancelled { return }
-            await MainActor.run { preview = big }
-            guard thumbsToo else { return }
+            await MainActor.run { preview = made.0; previewPNG = made.1 }
+        }
+        guard thumbsToo else { return }
+        thumbTask?.cancel()
+        thumbs = [:]
+        let caption = s.caption
+        thumbTask = Task {
             for p in StickerStudio.presets {
                 if Task.isCancelled { return }
-                var ps = p.style; ps.caption = s.caption
+                var ps = p.style; ps.caption = caption
                 let t = await Task.detached(priority: .utility) { StickerStudio.render(subj, style: ps, side: 180) }.value
+                if Task.isCancelled { return }
                 await MainActor.run { thumbs[p.id] = t }
             }
         }
     }
 
     private func copyCurrent() {
-        guard let p = preview, let d = p.pngData() else { return }
+        guard let d = previewPNG ?? preview?.pngData() else { return }
         UIPasteboard.general.setData(d, forPasteboardType: UTType.png.identifier)
         copied = true; HandyHaptics.success()
     }
