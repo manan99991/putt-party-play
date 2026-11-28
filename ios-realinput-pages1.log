@@ -1,42 +1,42 @@
 Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages1]' started.
-RESULTPAGE run-receipt-to-row: ok — 1 share button(s), 102s
-RESULTPAGE run-photo-under-2mb: ok — 1 share button(s), 49s
-RESULTPAGE run-safe-to-share: ok — 1 share button(s), 49s
-RESULTPAGE run-card-to-contact: ok — 1 share button(s), 52s
-RESULTPAGE run-poster-to-event: FAILED — tapping 'Cancel' didn't leave the page — 1 share button(s), 200s
-RESULTPAGE run-whiteboard-to-tasks: ok — 0 share button(s), 56s
-RESULTPAGE run-passport-photo: FAILED — the way out went off screen after scrolling down 1 time(s) — 0 share button(s), 25s
-RESULTPAGE run-hide-sensitive: ok — 1 share button(s), 45s
-RESULTPAGE run-short-summary: ok — 1 share button(s), 42s
-RESULTPAGE run-sticker: ok — 0 share button(s), 30s
-RESULTPAGE run-table-to-sheet: ok — 2 share button(s), 59s
-RESULTPAGE run-links-and-numbers: ok — 0 share button(s), 30s
-RESULTPAGE run-tidy-text: ok — 1 share button(s), 38s
-RESULTPAGE run-scam-check: FAILED — the way out went off screen after scrolling down 2 time(s); after closing the Share sheet from 'Share this check with someone': the way out is gone — 1 share button(s), 43s
-RESULTPAGE run-clean-link: ok — 1 share button(s), 38s
-RESULTPAGE run-shelf-best-deal: ok — 1 share button(s), 41s
+RESULTPAGE run-receipt-to-row: ok — 1 share button(s), 142s
+RESULTPAGE run-photo-under-2mb: ok — 1 share button(s), 63s
+RESULTPAGE run-safe-to-share: ok — 1 share button(s), 72s
+RESULTPAGE run-card-to-contact: ok — 1 share button(s), 62s
+RESULTPAGE run-poster-to-event: ok — 1 share button(s), 63s
+RESULTPAGE run-whiteboard-to-tasks: FAILED — the way out went off screen after scrolling down 1 time(s) — 0 share button(s), 38s
+RESULTPAGE run-passport-photo: FAILED — the way out went off screen after scrolling down 1 time(s) — 0 share button(s), 33s
+RESULTPAGE run-hide-sensitive: ok — 1 share button(s), 48s
+RESULTPAGE run-short-summary: ok — 1 share button(s), 52s
+RESULTPAGE run-sticker: ok — 0 share button(s), 42s
+RESULTPAGE run-table-to-sheet: ok — 2 share button(s), 75s
+RESULTPAGE run-links-and-numbers: ok — 0 share button(s), 42s
+RESULTPAGE run-tidy-text: ok — 1 share button(s), 55s
+RESULTPAGE run-scam-check: FAILED — the way out went off screen after scrolling down 2 time(s); after closing the Share sheet from 'Share this check with someone': the way out is gone — 1 share button(s), 64s
+RESULTPAGE run-clean-link: ok — 1 share button(s), 50s
+RESULTPAGE run-shelf-best-deal: ok — 1 share button(s), 72s
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:122: error: -[HandyToolsUITests.ResultPageTests testFlowResultPages1] : XCTAssertTrue failed - Result pages that broke:
-Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages1]' failed (934.621 seconds).
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages1]' failed (1012.423 seconds).
 Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages2]' started.
-RESULTPAGE run-photo-to-pdf: ok — 1 share button(s), 52s
-RESULTPAGE run-text-to-qr: FAILED — the way out went off screen after scrolling down 2 time(s) — 1 share button(s), 41s
-RESULTPAGE run-what-is-this: ok — 1 share button(s), 47s
-RESULTPAGE run-scan-to-pdf: ok — 1 share button(s), 56s
-RESULTPAGE run-sign-and-send: ok — 1 share button(s), 64s
-RESULTPAGE run-receipt-run: ok — 2 share button(s), 46s
-RESULTPAGE run-whatsapp-no-save: FAILED — the way out went off screen after scrolling down 2 time(s); after closing the Share sheet from 'Share': the way out is gone — 2 share button(s), 67s
-RESULTPAGE run-contact-qr: FAILED — the way out went off screen after scrolling down 2 time(s) — 1 share button(s), 40s
-RESULTPAGE run-video-email: ok — 1 share button(s), 43s
-RESULTPAGE run-video-chat: ok — 1 share button(s), 40s
-RESULTPAGE run-video-still: ok — 1 share button(s), 41s
-RESULTPAGE run-video-quiet: ok — 1 share button(s), 45s
-RESULTPAGE run-return-by: ok — 1 share button(s), 49s
-RESULTPAGE run-wifi-sign: FAILED — the way out went off screen after scrolling down 2 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 48s
-RESULTPAGE run-id-both-sides: FAILED — the way out went off screen after scrolling down 3 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 57s
-RESULTPAGE run-share-shield: ok — 1 share button(s), 56s
+RESULTPAGE run-photo-to-pdf: ok — 1 share button(s), 81s
+RESULTPAGE run-text-to-qr: FAILED — the way out went off screen after scrolling down 2 time(s) — 1 share button(s), 52s
+RESULTPAGE run-what-is-this: ok — 1 share button(s), 71s
+RESULTPAGE run-scan-to-pdf: ok — 1 share button(s), 113s
+RESULTPAGE run-sign-and-send: ok — 1 share button(s), 116s
+RESULTPAGE run-receipt-run: ok — 2 share button(s), 80s
+RESULTPAGE run-whatsapp-no-save: FAILED — the way out went off screen after scrolling down 2 time(s); after closing the Share sheet from 'Share': the way out is gone — 2 share button(s), 146s
+RESULTPAGE run-contact-qr: FAILED — the way out went off screen after scrolling down 2 time(s) — 1 share button(s), 66s
+RESULTPAGE run-video-email: ok — 1 share button(s), 61s
+RESULTPAGE run-video-chat: ok — 1 share button(s), 56s
+RESULTPAGE run-video-still: ok — 1 share button(s), 53s
+RESULTPAGE run-video-quiet: ok — 1 share button(s), 50s
+RESULTPAGE run-return-by: ok — 1 share button(s), 55s
+RESULTPAGE run-wifi-sign: FAILED — the way out went off screen after scrolling down 2 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 61s
+RESULTPAGE run-id-both-sides: FAILED — the way out went off screen after scrolling down 3 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 58s
+RESULTPAGE run-share-shield: ok — 1 share button(s), 70s
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:122: error: -[HandyToolsUITests.ResultPageTests testFlowResultPages2] : XCTAssertTrue failed - Result pages that broke:
-Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages2]' failed (819.188 seconds).
-	 Executed 2 tests, with 2 failures (0 unexpected) in 1753.809 (1753.851) seconds
-	 Executed 2 tests, with 2 failures (0 unexpected) in 1753.809 (1753.856) seconds
-	 Executed 2 tests, with 2 failures (0 unexpected) in 1753.809 (1753.859) seconds
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages2]' failed (1226.753 seconds).
+	 Executed 2 tests, with 2 failures (0 unexpected) in 2239.176 (2239.209) seconds
+	 Executed 2 tests, with 2 failures (0 unexpected) in 2239.176 (2239.216) seconds
+	 Executed 2 tests, with 2 failures (0 unexpected) in 2239.176 (2239.222) seconds
 ** TEST EXECUTE FAILED **
