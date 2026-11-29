@@ -51,11 +51,11 @@ struct SheetsView: View {
         } message: { Text(L("Tools that add to this sheet by its old name will start a new one.")) }
         .confirmationDialog(L("Delete this sheet?"), isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }), titleVisibility: .visible) {
             Button("Delete \(deleting?.name ?? "sheet")", role: .destructive) {
-                if let d = deleting { RunningList.delete(d.file); note = "Deleted \(d.name)."; if open?.file == d.file { open = nil }; reload() }
+                if let d = deleting { AppBin.keep(.sheet, title: d.name, item: SheetCopy(file: d.file, text: RunningList.read(d.file))); RunningList.delete(d.file); note = "Deleted \(d.name)."; if open?.file == d.file { open = nil }; reload() }
                 deleting = nil
             }
             Button(L("Keep it"), role: .cancel) { deleting = nil }
-        } message: { Text(L("Its entries are removed from this phone. This can't be undone.")) }
+        } message: { Text(L("It goes to Recently deleted for 30 days.")) }
     }
 
     private func reload() { sheets = RunningList.all() }

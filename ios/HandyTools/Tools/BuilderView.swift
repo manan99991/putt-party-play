@@ -890,13 +890,14 @@ struct BuilderView: View {
     private var deleteButton: String { deleting.count == 1 ? L("Delete tool") : "\(L("Delete")) \(deleting.count) \(L("tools"))" }
     private var deleteMessage: String {
         let reminders = deleting.filter { $0.schedule != nil }.count
-        var m = L("This can't be undone.")
+        var m = L("It goes to Recently deleted for 30 days.")
         if reminders > 0 { m += " " + (reminders == 1 ? L("Its reminder will stop too.") : "\(reminders) \(L("reminders will stop too."))") }
         m += " " + L("They also leave the My Tools widget and Shortcuts.")
         return m
     }
     private func deleteTools(_ ids: [String]) {
         let n = mine.filter { ids.contains($0.id) }.count
+        for c in mine where ids.contains(c.id) { AppBin.keep(.tool, title: c.name, item: c) }   // Recently deleted, 30 days
         mine.removeAll { ids.contains($0.id) }
         persist()   // also cancels their reminders and refreshes the widget
         confirmDelete = nil; pickedTools = []; selectingTools = false

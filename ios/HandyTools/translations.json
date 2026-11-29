@@ -53528,5 +53528,165 @@
   "ja": "すでにあります",
   "pt": "já existe",
   "zh": "已存在"
+ },
+ "%@ is back.": {
+  "de": "%@ ist wieder da.",
+  "es": "%@ ha vuelto.",
+  "fr": "%@ est de retour.",
+  "hi": "%@ वापस आ गया।",
+  "it": "%@ è tornato.",
+  "ja": "%@ を元に戻しました。",
+  "pt": "%@ está de volta.",
+  "zh": "%@ 已恢复。"
+ },
+ "%d days left": {
+  "de": "Noch %d Tage",
+  "es": "Quedan %d días",
+  "fr": "Encore %d jours",
+  "hi": "%d दिन बाकी",
+  "it": "Ancora %d giorni",
+  "ja": "残り%d日",
+  "pt": "Faltam %d dias",
+  "zh": "还剩 %d 天"
+ },
+ "Deleted things stay here for 30 days. Put one back with a tap; after 30 days it's removed for good.": {
+  "de": "Gelöschtes bleibt 30 Tage hier. Mit einem Tipp legst du es zurück; nach 30 Tagen wird es endgültig entfernt.",
+  "es": "Lo que borras se queda aquí 30 días. Restáuralo con un toque; pasados 30 días se elimina para siempre.",
+  "fr": "Ce que vous supprimez reste ici 30 jours. Restaurez-le d'un geste ; après 30 jours, il est supprimé définitivement.",
+  "hi": "हटाई गई चीज़ें यहाँ 30 दिन रहती हैं। एक टैप से वापस रखें; 30 दिन बाद वे हमेशा के लिए हट जाती हैं।",
+  "it": "Ciò che elimini resta qui 30 giorni. Ripristinalo con un tocco; dopo 30 giorni viene rimosso per sempre.",
+  "ja": "削除したものは30日間ここに残ります。タップで元に戻せます。30日を過ぎると完全に削除されます。",
+  "pt": "O que apaga fica aqui 30 dias. Reponha com um toque; após 30 dias é removido de vez.",
+  "zh": "删除的内容会在这里保留 30 天。轻点即可恢复；30 天后将被永久移除。"
+ },
+ "It goes to Recently deleted for 30 days.": {
+  "de": "Es kommt 30 Tage lang in „Zuletzt gelöscht“.",
+  "es": "Se guarda 30 días en Eliminado recientemente.",
+  "fr": "Il va dans Supprimés récemment pendant 30 jours.",
+  "hi": "यह 30 दिनों के लिए हाल ही में हटाए गए में चला जाता है।",
+  "it": "Va in Eliminati di recente per 30 giorni.",
+  "ja": "30日間「最近削除した項目」に移動します。",
+  "pt": "Vai para Apagados recentemente durante 30 dias.",
+  "zh": "它会在“最近删除”中保留 30 天。"
+ },
+ "Put back anything from the last 30 days": {
+  "de": "Alles der letzten 30 Tage zurücklegen",
+  "es": "Restaura lo de los últimos 30 días",
+  "fr": "Restaurez tout ce des 30 derniers jours",
+  "hi": "पिछले 30 दिनों की कोई भी चीज़ वापस रखें",
+  "it": "Ripristina ciò degli ultimi 30 giorni",
+  "ja": "過去30日間のものを元に戻す",
+  "pt": "Reponha o que apagou nos últimos 30 dias",
+  "zh": "恢复过去 30 天内删除的内容"
+ },
+ "That one couldn't be put back. It's still here — try again.": {
+  "de": "Das konnte nicht zurückgelegt werden. Es ist noch hier – versuche es erneut.",
+  "es": "No se pudo restaurar. Sigue aquí: inténtalo de nuevo.",
+  "fr": "Impossible de le restaurer. Il est toujours là — réessayez.",
+  "hi": "इसे वापस नहीं रखा जा सका। यह अभी भी यहीं है — फिर से कोशिश करें।",
+  "it": "Non è stato possibile ripristinarlo. È ancora qui: riprova.",
+  "ja": "元に戻せませんでした。まだここにあります。もう一度お試しください。",
+  "pt": "Não foi possível repor. Continua aqui — tente de novo.",
+  "zh": "未能恢复。它仍在这里，请重试。"
+ },
+ "Moved to Recently deleted. My stuff › Recently deleted puts it back for 30 days.": {
+  "de": "In „Zuletzt gelöscht“ verschoben. Unter Meine Sachen › Zuletzt gelöscht kannst du es 30 Tage lang zurücklegen.",
+  "es": "Movido a Eliminado recientemente. Desde Mis cosas › Eliminado recientemente lo restauras durante 30 días.",
+  "fr": "Déplacé dans Supprimés récemment. Mes affaires › Supprimés récemment le restaure pendant 30 jours.",
+  "hi": "हाल ही में हटाए गए में भेजा गया। मेरी चीज़ें › हाल ही में हटाए गए से इसे 30 दिनों तक वापस रख सकते हैं।",
+  "it": "Spostato in Eliminati di recente. Le mie cose › Eliminati di recente lo ripristina per 30 giorni.",
+  "ja": "「最近削除した項目」に移動しました。マイアイテム › 最近削除した項目 から30日間元に戻せます。",
+  "pt": "Movido para Apagados recentemente. As minhas coisas › Apagados recentemente repõe-no durante 30 dias.",
+  "zh": "已移到“最近删除”。在“我的内容 › 最近删除”中可在 30 天内恢复。"
+ },
+ "Helper": {
+  "de": "Helfer",
+  "es": "Ayudante",
+  "fr": "Assistant",
+  "hi": "सहायक",
+  "it": "Aiutante",
+  "ja": "ヘルパー",
+  "pt": "Assistente",
+  "zh": "助手"
+ },
+ "Result": {
+  "de": "Ergebnis",
+  "es": "Resultado",
+  "fr": "Résultat",
+  "hi": "परिणाम",
+  "it": "Risultato",
+  "ja": "結果",
+  "pt": "Resultado",
+  "zh": "结果"
+ },
+ "Voice note": {
+  "de": "Sprachnotiz",
+  "es": "Nota de voz",
+  "fr": "Note vocale",
+  "hi": "वॉइस नोट",
+  "it": "Nota vocale",
+  "ja": "ボイスメモ",
+  "pt": "Nota de voz",
+  "zh": "语音笔记"
+ },
+ "Letter": {
+  "de": "Brief",
+  "es": "Carta",
+  "fr": "Lettre",
+  "hi": "पत्र",
+  "it": "Lettera",
+  "ja": "手紙",
+  "pt": "Carta",
+  "zh": "信件"
+ },
+ "Price list item": {
+  "de": "Preislisteneintrag",
+  "es": "Artículo de la lista de precios",
+  "fr": "Article de la liste de prix",
+  "hi": "मूल्य सूची आइटम",
+  "it": "Voce del listino",
+  "ja": "価格表の項目",
+  "pt": "Item da tabela de preços",
+  "zh": "价目表项目"
+ },
+ "Night sound": {
+  "de": "Nachtgeräusch",
+  "es": "Sonido nocturno",
+  "fr": "Son de la nuit",
+  "hi": "रात की आवाज़",
+  "it": "Suono notturno",
+  "ja": "夜間の音",
+  "pt": "Som noturno",
+  "zh": "夜间声音"
+ },
+ "Sheet": {
+  "de": "Tabelle",
+  "es": "Hoja",
+  "fr": "Feuille",
+  "hi": "शीट",
+  "it": "Foglio",
+  "ja": "シート",
+  "pt": "Folha",
+  "zh": "表格"
+ },
+ "Measurement": {
+  "de": "Messung",
+  "es": "Medición",
+  "fr": "Mesure",
+  "hi": "माप",
+  "it": "Misura",
+  "ja": "計測",
+  "pt": "Medição",
+  "zh": "测量"
+ },
+ "Video clip": {
+  "de": "Videoclip",
+  "es": "Videoclip",
+  "fr": "Clip vidéo",
+  "hi": "वीडियो क्लिप",
+  "it": "Clip video",
+  "ja": "ビデオクリップ",
+  "pt": "Clipe de vídeo",
+  "zh": "视频片段"
  }
 }

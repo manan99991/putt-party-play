@@ -665,7 +665,7 @@ private struct VideoReview: View {
                     } else {
                         ShareLink(item: pro ? (finished ?? clip.url) : clip.url) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
                     }
-                    Button(role: .destructive) { try? FileManager.default.removeItem(at: clip.url); if let f = finished { try? FileManager.default.removeItem(at: f) }; done(L("Clip deleted.")); dismiss() } label: {
+                    Button(role: .destructive) { AppBin.keep(.clip, title: L("Pro Camera"), item: clip.url.lastPathComponent, files: [clip.url] + (finished.map { [$0] } ?? [])); done(L("Clip deleted.")); dismiss() } label: {
                         Label(L("Delete"), systemImage: "trash").frame(maxWidth: .infinity)
                     }.secondaryButton()
                 }

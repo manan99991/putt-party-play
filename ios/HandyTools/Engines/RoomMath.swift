@@ -69,8 +69,10 @@ enum RoomMath {
         return s
     }
     static func remove(_ s: Saved) {
-        if let p = s.photo { try? FileManager.default.removeItem(at: folder.appendingPathComponent(p)) }
+        AppBin.keep(.measure, title: s.name, item: s, files: s.photo.map { [folder.appendingPathComponent($0)] } ?? [])
         store(load().filter { $0.id != s.id })
     }
+    /// From Recently deleted (its photo is already back).
+    static func restore(_ s: Saved) { if !load().contains(where: { $0.id == s.id }) { store([s] + load()) } }
     static func image(_ s: Saved) -> UIImage? { s.photo.flatMap { UIImage(contentsOfFile: folder.appendingPathComponent($0).path) } }
 }

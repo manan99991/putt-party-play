@@ -709,8 +709,17 @@ private struct RestStars: View {
         player = try? AVAudioPlayer(contentsOf: e.url); player?.play()
     }
     func stopPlayback() { player?.stop(); player = nil }
-    func delete(_ e: Event) { try? FileManager.default.removeItem(at: e.url); events.removeAll { $0.id == e.id }; Self.saveEvents(events) }
-    func clearAll() { for e in events { try? FileManager.default.removeItem(at: e.url) }; events = []; Self.saveEvents(events) }
+    func delete(_ e: Event) { Self.bin(e); events.removeAll { $0.id == e.id }; Self.saveEvents(events) }
+    func clearAll() { for e in events { Self.bin(e) }; events = []; Self.saveEvents(events) }
+    /// Into Recently deleted, with its sound file.
+    private static func bin(_ e: Event) {
+        AppBin.keep(.nightClip, title: "\(e.date.formatted(date: .abbreviated, time: .shortened)) · \(Int(e.seconds)) s", item: e, files: [e.url])
+    }
+    /// From Recently deleted (the sound file is already back).
+    static func restore(_ e: Event) {
+        var all = loadEvents()
+        if !all.contains(where: { $0.id == e.id }) { all.append(e); all.sort { $0.date > $1.date }; saveEvents(all) }
+    }
 
     nonisolated private static var index: URL { dir.appendingPathComponent("events.json") }
     nonisolated private static func loadEvents() -> [Event] { (try? JSONDecoder().decode([Event].self, from: Data(contentsOf: index))) ?? [] }

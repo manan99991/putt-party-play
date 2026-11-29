@@ -276,6 +276,7 @@ final class MedStore: ObservableObject {
     }
 
     func delete(_ m: Med) {
+        AppBin.keep(.medicine, title: m.name, item: m)
         meds.removeAll { $0.id == m.id }
         log.removeAll { $0.medID == m.id }
         persist(); reschedule()

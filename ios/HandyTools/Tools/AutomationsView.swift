@@ -156,6 +156,21 @@ struct AutomationsView: View {
                 bigTile("Build a helper", "Start from one of ours or say what you need", "wand.and.stars", 0x7B5CFF, "buildhelper")
                 bigTile("Set an autorun", "Jobs Tenzy does for you each day, or a nudge at a time", "bolt.badge.clock.fill", 0xF97316, "smartruns")
             }
+            // Nothing deleted in Tenzy is gone for good (29 Nov, Manan): 30 days here, one tap to put back.
+            NavigationLink(value: "recentlydeleted") {
+                HStack(spacing: HandySpacing.s8) {
+                    Image(systemName: "arrow.uturn.backward.circle.fill").foregroundStyle(HandyColor.accent)
+                    Text(L("Recently deleted")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
+                    Spacer(minLength: 0)
+                    let n = AppBin.all(purging: false).count + ContactsBin.bins().count
+                    if n > 0 { Text("\(n)").font(HandyFont.caption).monospacedDigit().foregroundStyle(HandyColor.textSecondary) }
+                    Image(systemName: "chevron.right").font(.caption).foregroundStyle(HandyColor.textSecondary)
+                }
+                .frame(minHeight: 44).padding(.horizontal, HandySpacing.s12)
+                .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("mine-recentlydeleted")
         }
     }
 

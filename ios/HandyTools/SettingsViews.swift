@@ -261,6 +261,13 @@ struct SettingsView: View {
                     }
 
                     Section(L("What Tenzy does")) {
+                        NavigationLink(value: "recentlydeleted") {
+                            Label { VStack(alignment: .leading, spacing: 2) {
+                                Text(L("Recently deleted")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).lineLimit(1)
+                                Text(L("Put back anything from the last 30 days")).lineLimit(1).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                            } } icon: { Image(systemName: "arrow.uturn.backward.circle.fill").foregroundStyle(HandyColor.accent) }
+                        }
+                        .accessibilityIdentifier("settings-recentlydeleted")
                         NavigationLink(value: "myalerts") {
                             Label { VStack(alignment: .leading, spacing: 2) {
                                 Text(L("Looks after your phone")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).lineLimit(1)

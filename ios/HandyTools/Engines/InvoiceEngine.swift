@@ -215,7 +215,12 @@ final class InvoiceStore: ObservableObject {
         guard let i = docs.firstIndex(where: { $0.id == id }) else { return }
         docs[i].paid = paid; save()
     }
-    func remove(_ id: UUID) { docs.removeAll { $0.id == id }; save() }
+    func remove(_ id: UUID) {
+        if let d = docs.first(where: { $0.id == id }) { AppBin.keep(.invoice, title: d.binTitle, item: d) }
+        docs.removeAll { $0.id == id }; save()
+    }
+    /// From Recently deleted. Not counted as a new one this month (it was counted when it was made).
+    func restore(_ d: Invoice.Doc) { if !docs.contains(where: { $0.id == d.id }) { docs.append(d); save() } }
 
     /// Unpaid invoices, overdue first.
     var unpaid: [Invoice.Doc] {

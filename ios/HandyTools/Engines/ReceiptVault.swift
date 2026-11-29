@@ -264,10 +264,18 @@ enum ReceiptSearch {
     }
 
     func delete(_ r: Receipt) {
-        try? FileManager.default.removeItem(at: imageURL(r))
+        AppBin.keep(.receipt, title: [r.store, r.total].filter { !$0.isEmpty }.joined(separator: " · "), item: r, files: [imageURL(r)])   // the picture moves to Recently deleted
         receipts.removeAll { $0.id == r.id }; thumbs[r.id] = nil; persist()
         WarrantyReminders.cancel(r)
         ReturnReminders.cancel(r)
+    }
+
+    /// From Recently deleted: the receipt (its picture is already back) and its reminders.
+    func restore(_ r: Receipt) {
+        guard !receipts.contains(where: { $0.id == r.id }) else { return }
+        receipts.append(r); persist()
+        if r.warrantyEnds != nil { WarrantyReminders.schedule(r) }
+        if r.returnBy != nil { ReturnReminders.schedule(r) }
     }
 
     /// Receipts whose return window closes within `days` (and hasn't passed), soonest first.

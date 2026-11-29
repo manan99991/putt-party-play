@@ -158,6 +158,7 @@ enum SortedLetters {
         var x = i; x.done.toggle(); save(x)
     }
     func delete(_ i: SortedLetters.Item) {
+        AppBin.keep(.letter, title: i.title, item: i)
         SortedLetters.cancel(i); items.removeAll { $0.id == i.id }; persist()
     }
     private func persist() {

@@ -109,7 +109,11 @@ final class MileageStore: ObservableObject {
         if let data = try? Data(contentsOf: url), let t = try? JSONDecoder().decode([Mileage.Trip].self, from: data) { trips = t }
     }
     func add(_ t: Mileage.Trip) { trips.insert(t, at: 0); trips.sort { $0.date > $1.date }; save() }
-    func remove(_ id: UUID) { trips.removeAll { $0.id == id }; save() }
+    func remove(_ id: UUID) {
+        if let t = trips.first(where: { $0.id == id }) { AppBin.keep(.trip, title: t.binTitle, item: t) }
+        trips.removeAll { $0.id == id }; save()
+    }
+    func restore(_ t: Mileage.Trip) { if !trips.contains(where: { $0.id == t.id }) { add(t) } }
     private func save() {
         if let data = try? JSONEncoder().encode(trips) { try? data.write(to: url, options: [.atomic, .completeFileProtection]) }
     }
@@ -194,7 +198,11 @@ final class PriceListStore: ObservableObject {
     }
     func add(_ i: PriceList.Item) { items.append(i); save() }
     func update(_ i: PriceList.Item) { if let k = items.firstIndex(where: { $0.id == i.id }) { items[k] = i; save() } }
-    func remove(_ id: UUID) { items.removeAll { $0.id == id }; save() }
+    func remove(_ id: UUID) {
+        if let i = items.first(where: { $0.id == id }) { AppBin.keep(.priceItem, title: i.binTitle, item: i) }
+        items.removeAll { $0.id == id }; save()
+    }
+    func restore(_ i: PriceList.Item) { if !items.contains(where: { $0.id == i.id }) { add(i) } }
     func move(from: IndexSet, to: Int) { items.move(fromOffsets: from, toOffset: to); save() }
     private func save() {
         if let data = try? JSONEncoder().encode(items) { try? data.write(to: url, options: [.atomic, .completeFileProtection]) }

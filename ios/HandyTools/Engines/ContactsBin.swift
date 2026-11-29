@@ -57,14 +57,16 @@ enum ContactsBin {
 /// The note shown after anything is deleted: nothing is gone for good (28 Nov). One banner for the whole app, with
 /// "Don't show this for a month" — ticked, no delete shows it for 30 days, then it comes back once as a reminder.
 enum DeletedNote {
-    enum Kind { case photos, contacts }
+    enum Kind { case photos, contacts, app }
     static let photos = "They're in Recently Deleted in Photos for 30 days — you can get them back anytime."
     static let snoozeKey = "deletednote.snoozedUntil"
     static var snoozed: Bool { Date().timeIntervalSince1970 < UserDefaults.standard.double(forKey: snoozeKey) }
     static func snoozeForAMonth(now: Date = Date()) {
         UserDefaults.standard.set(now.addingTimeInterval(30 * 86_400).timeIntervalSince1970, forKey: snoozeKey)
     }
-    static func text(_ k: Kind) -> String { k == .photos ? photos : ContactsBin.note }
+    static func text(_ k: Kind) -> String {
+        switch k { case .photos: return photos; case .contacts: return ContactsBin.note; case .app: return AppBin.note }
+    }
     /// Call after any successful delete. Does nothing while the note is snoozed.
     static func show(_ k: Kind) {
         guard !snoozed else { return }

@@ -154,5 +154,7 @@ struct VoiceNote: Identifiable, Codable {
     nonisolated private static func load() -> [VoiceNote] { (try? JSONDecoder().decode([VoiceNote].self, from: Data(contentsOf: url))) ?? [] }
     private func persist() { try? JSONEncoder().encode(items).write(to: Self.url) }
     func add(_ n: VoiceNote) { items.insert(n, at: 0); persist() }
-    func delete(_ n: VoiceNote) { items.removeAll { $0.id == n.id }; persist() }
+    func delete(_ n: VoiceNote) { AppBin.keep(.voiceNote, title: n.title, item: n); items.removeAll { $0.id == n.id }; persist() }
+    /// From Recently deleted.
+    func restore(_ n: VoiceNote) { if !items.contains(where: { $0.id == n.id }) { items.append(n); items.sort { $0.date > $1.date }; persist() } }
 }

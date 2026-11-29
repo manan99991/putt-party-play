@@ -2,12 +2,14 @@ import SwiftUI
 
 /// Contacts › Recently deleted: every contact Tenzy deleted or merged away in the last 30 days, one tap to put back.
 struct RecentlyDeletedContacts: View {
+    /// "Recently deleted" in Contacts; "Contacts" inside My stuff › Recently deleted.
+    var title = "Recently deleted"
     @State private var bins: [ContactsBin.Bin] = []
     @State private var note: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            Text(L("Recently deleted")).font(HandyFont.title).padding(.top, HandySpacing.s8)
+            Text(L(title)).font(HandyFont.title).padding(.top, HandySpacing.s8)
             Text(L(ContactsBin.note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
             if bins.isEmpty {

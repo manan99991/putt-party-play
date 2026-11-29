@@ -59,12 +59,24 @@ enum RunHistory {
     }
 
     static func remove(_ item: HistoryItem) {
-        try? FileManager.default.removeItem(at: folder.appendingPathComponent(item.id))
+        bin(item)
         save(all().filter { $0.id != item.id })
     }
     static func clear() {
-        for i in all() { try? FileManager.default.removeItem(at: folder.appendingPathComponent(i.id)) }
+        for i in all() { bin(i) }
         save([])
+    }
+    /// Into Recently deleted with its files (a result dropped off the end after twenty is not a delete).
+    private static func bin(_ item: HistoryItem) {
+        AppBin.keep(.result, title: item.tool, item: item, files: item.files.map { url(item, $0) })
+        try? FileManager.default.removeItem(at: folder.appendingPathComponent(item.id))
+    }
+    /// From Recently deleted (its files are already back in its folder).
+    static func restore(_ item: HistoryItem) {
+        var items = all()
+        guard !items.contains(where: { $0.id == item.id }) else { return }
+        items.append(item); items.sort { $0.when > $1.when }
+        save(items)
     }
 
     /// "3 files · 2.1 MB", "Photo · 640 KB" or the first words of a text result.
