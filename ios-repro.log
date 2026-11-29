@@ -1,62 +1,45 @@
 Test Case '-[HandyToolsUITests.ResultPageTests testFlaggedSample]' started.
 DIAG| brief window=(0.0, 0.0, 466.0, 678.0) bars=0 top=[] dones=[]
 DIAG| brief near the top: ["48 \'Morning Summary, One short not\' id= 19,31", "48 \'Morning Summary\' id= 102,48", "43 \'Sun At The Horizon, Filled\' id=sun.horizon.fill 35,63", "48 \'One short note each morning wi\' id= 102,77"]
-RESULTPAGE brief: FAILED — no Done / Close / back on the page — 0 share button(s), 78s
+RESULTPAGE brief: FAILED — no Done / Close / back on the page — 0 share button(s), 68s
 DIAG| pdfsign window=(0.0, 0.0, 466.0, 678.0) bars=0 top=[] dones=[]
 DIAG| pdfsign near the top: ["48 \'Sign PDF, Add your signature, \' id= 19,31", "48 \'Sign PDF\' id= 102,48", "43 \'Signature\' id=signature 35,63", "48 \'Add your signature, the date o\' id= 102,77"]
-RESULTPAGE pdfsign: FAILED — no Done / Close / back on the page — 0 share button(s), 47s
+RESULTPAGE pdfsign: FAILED — no Done / Close / back on the page — 0 share button(s), 167s
 DIAG| warranty window=(0.0, 0.0, 466.0, 678.0) bars=1 top=[] dones=[]
 DIAG| warranty near the top: ["48 \'Warranty & Receipts, Snap a re\' id= 19,31", "48 \'Warranty & Receipts\' id= 102,48", "43 \'ic_warranty_midnight\' id= 36,72", "48 \'Snap a receipt, find it later \' id= 102,77"]
-RESULTPAGE warranty: FAILED — the way out went off screen after scrolling down 1 time(s) — 0 share button(s), 85s
-DIAG| run-voice-robot window=(0.0, 0.0, 466.0, 678.0) bars=0 top=["\'Done\' id= 20,30 75x44 hit=false", "\'Record\' id=run-record 36,-368 310x52 hit=false", "\'Choose a recording\' id=run-audio 36,-304 310x52 hit=false", "\'Play\' id=play.circle.fill 169,-54 44x44 hit=false", "\'Go Backward 15 Seconds\' id=gobackward.15 115,-46 24x26 hit=false", "\'Go Forward 15 Seconds\' id=goforward.15 243,-46 24x26 hit=false", "\'Play my original\' id=voice-finish-original 32,80 318x52 hit=true"] dones=["\'Done\' 20,30 75x44 exists=true hit=false value=Optional(taps 0 touches 0)"]
-DIAG| run-voice-robot over Done at 57,52: ["1 \'\' id= 0,-585 382x1252", "1 \'\' id=voice-finish 19,-135 343x783", "48 \'0:00\' id= 44,40 28x15"]
-DIAG| run-voice-robot near the top: ["9 \'Done\' id= 20,30", "48 \'Make a voice sound like a robo\' id= 19,-565", "43 \'Audio Waveform\' id=waveform 37,-393", "48 \'START WITH\' id= 55,-394", "9 \'Record\' id=run-record 36,-368", "9 \'Choose a recording\' id=run-audio 36,-304", "48 \'Record now, or pick a voice me\' id= 36,-240", "48 \'Your result\' id=run-result 22,-175", "48 \'Make a voice sound like a robo\' id= 102,-549", "43 \'Artist\' id=music.mic 36,-538", "48 \'Changes the voice.\' id= 102,-493", "43 \'Light Bulb At Maximum Brightne\' id=lightbulb.max 37,-462", "48 \'Works best with a recording.\' id= 37,-462", "43 \'Microphone\' id=mic 153,-351", "48 \'Record\' id= 153,-351"]
-RESULTPAGE run-voice-robot: FAILED — the way out went off screen after scrolling down 1 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 175s
-DIAG| run-meeting-email window=(0.0, 0.0, 466.0, 678.0) bars=0 top=["\'Done\' id= 20,30 75x44 hit=false"] dones=["\'Done\' 20,30 75x44 exists=true hit=false value=Optional(taps 0 touches 0)"]
-DIAG| run-meeting-email over Done at 57,52: ["1 \'\' id= 0,-30 382x674", "48 \'Turn a meeting into tasks and email them\' id= 19,-11 343x246", "43 \'Waveform With A Microphone Badge\' id=waveform.badge.mic 36,42 52x52"]
-DIAG| run-meeting-email near the top: ["9 \'Done\' id= 20,30", "48 \'Turn a meeting into tasks and \' id= 102,5", "43 \'Waveform With A Microphone Bad\' id=waveform.badge.mic 36,42", "48 \'Writes out the meeting, pulls \' id= 102,60"]
-RESULTPAGE run-meeting-email: FAILED — the way out went off screen after scrolling down 1 time(s) — 0 share button(s), 63s
-DIAG| run-photo-sell window=(0.0, 0.0, 466.0, 678.0) bars=0 top=["\'Done\' id= 20,30 75x44 hit=false", "\'Choose photos\' id=run-choose-photos 36,-873 310x52 hit=false", "\'Choose a PDF\' id=run-pdf 36,-809 310x52 hit=false"] dones=["\'Done\' 20,30 75x44 exists=true hit=false value=Optional(taps 0 touches 0)"]
-DIAG| run-photo-sell over Done at 57,52: ["1 \'\' id= 0,-1211 382x1890", "43 \'The new copy. Press and hold to see the \' id= 20,0 342x342"]
-DIAG| run-photo-sell near the top: ["9 \'Done\' id= 20,30", "43 \'Photo\' id=photo 37,-897", "48 \'START WITH\' id= 57,-899", "9 \'Choose photos\' id=run-choose-photos 36,-873", "9 \'Choose a PDF\' id=run-pdf 36,-809", "48 \'Pick one, or up to 20 at once.\' id= 36,-744", "48 \'Your result\' id=run-result 22,-679", "48 \'Here\'s what it did\' id=run-steplog 34,-627", "43 \'Remove\' id=run-steplog 33,-599", "48 \'Cut out subject — cuts the sub\' id=run-steplog 59,-600", "48 \'Found nothing here, so it was \' id=run-steplog 59,-567", "43 \'Selected\' id=run-steplog 33,-530", "48 \'Enhance — sharpens and cleans \' id=run-steplog 59,-531", "43 \'Selected\' id=run-steplog 33,-502", "48 \'Exact pixel size — resizes it \' id=run-steplog 59,-503"]
-RESULTPAGE run-photo-sell: FAILED — the way out went off screen after scrolling down 2 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 162s
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:124: error: -[HandyToolsUITests.ResultPageTests testFlaggedSample] : XCTAssertTrue failed - Result pages that broke:
-Test Case '-[HandyToolsUITests.ResultPageTests testFlaggedSample]' failed (627.829 seconds).
-	 Executed 1 test, with 1 failure (0 unexpected) in 627.829 (627.843) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 627.829 (627.846) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 627.829 (627.851) seconds
+RESULTPAGE warranty: FAILED — the way out went off screen after scrolling down 1 time(s) — 0 share button(s), 73s
+DIAG| run-voice-robot 'Done' still there after the tap, value=Optional(taps 0 touches 0)
+RESULTPAGE run-voice-robot: FAILED — tapping 'Done' didn't leave the page — 1 share button(s), 78s
+DIAG| run-meeting-email 'Done' still there after the tap, value=Optional(taps 0 touches 0)
+RESULTPAGE run-meeting-email: FAILED — tapping 'Done' didn't leave the page — 0 share button(s), 58s
+DIAG| run-photo-sell 'Done' still there after the tap, value=Optional(taps 0 touches 0)
+RESULTPAGE run-photo-sell: FAILED — tapping 'Done' didn't leave the page — 1 share button(s), 81s
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:129: error: -[HandyToolsUITests.ResultPageTests testFlaggedSample] : XCTAssertTrue failed - Result pages that broke:
+Test Case '-[HandyToolsUITests.ResultPageTests testFlaggedSample]' failed (539.182 seconds).
+	 Executed 1 test, with 1 failure (0 unexpected) in 539.182 (539.198) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 539.182 (539.200) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 539.182 (539.201) seconds
 == main thread when stuck
-HANG| 00:48:07 main thread busy in 250/250 samples
-HANG|     250 start  (in dyld)
-HANG|     250 start_sim  (in dyld_sim)
-HANG|     250 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  App.swift:0
-HANG|     250 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  /<compiler-generated>:0
-HANG|     250 static App.main()  (in SwiftUI)
-HANG|     250 runApp<A>(_:)  (in SwiftUI)
-HANG|     250 closure #1 in KitRendererCommon(_:)  (in SwiftUI)
-HANG|     250 UIApplicationMain  (in UIKitCore)
-HANG|     250 GSEventRunModal  (in GraphicsServices)
-HANG|     250 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation)
-HANG| 00:48:42 main thread busy in 259/259 samples
-HANG|     259 start  (in dyld)
-HANG|     259 start_sim  (in dyld_sim)
-HANG|     259 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  App.swift:0
-HANG|     259 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  /<compiler-generated>:0
-HANG|     259 static App.main()  (in SwiftUI)
-HANG|     259 runApp<A>(_:)  (in SwiftUI)
-HANG|     259 closure #1 in KitRendererCommon(_:)  (in SwiftUI)
-HANG|     259 UIApplicationMain  (in UIKitCore)
-HANG|     259 GSEventRunModal  (in GraphicsServices)
-HANG|     259 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation)
-HANG| 00:50:35 main thread busy in 577/577 samples
-HANG|     577 start  (in dyld)
-HANG|     577 start_sim  (in dyld_sim)
-HANG|     577 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  App.swift:0
-HANG|     577 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  /<compiler-generated>:0
-HANG|     577 static App.main()  (in SwiftUI)
-HANG|     577 runApp<A>(_:)  (in SwiftUI)
-HANG|     577 closure #1 in KitRendererCommon(_:)  (in SwiftUI)
-HANG|     577 UIApplicationMain  (in UIKitCore)
-HANG|     577 GSEventRunModal  (in GraphicsServices)
-HANG|     577 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation)
+HANG| 01:24:33 main thread busy in 89/133 samples
+HANG|      89 start  (in dyld)
+HANG|      89 start_sim  (in dyld_sim)
+HANG|      89 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  App.swift:0
+HANG|      89 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  /<compiler-generated>:0
+HANG|      89 static App.main()  (in SwiftUI)
+HANG|      89 runApp<A>(_:)  (in SwiftUI)
+HANG|      89 closure #1 in KitRendererCommon(_:)  (in SwiftUI)
+HANG|      89 UIApplicationMain  (in UIKitCore)
+HANG|      89 GSEventRunModal  (in GraphicsServices)
+HANG|      89 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation)
+HANG| 01:25:04 main thread busy in 413/413 samples
+HANG|     413 start  (in dyld)
+HANG|     413 start_sim  (in dyld_sim)
+HANG|     413 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  App.swift:0
+HANG|     413 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  /<compiler-generated>:0
+HANG|     413 static App.main()  (in SwiftUI)
+HANG|     413 runApp<A>(_:)  (in SwiftUI)
+HANG|     413 closure #1 in KitRendererCommon(_:)  (in SwiftUI)
+HANG|     413 UIApplicationMain  (in UIKitCore)
+HANG|     413 GSEventRunModal  (in GraphicsServices)
+HANG|     413 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation)
 == crash reports
