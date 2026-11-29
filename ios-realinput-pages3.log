@@ -1,15 +1,132 @@
 Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages5]' started.
-DIAG| run-voice-helium share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0); its buttons: []
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:104: error: -[HandyToolsUITests.ResultPageTests testFlowResultPages5] : Failed to unable to perform Swipe down on "ActivityListView" Other: visible frame is empty, which may happen if the element is offscreen.
-Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages5]' failed (82.559 seconds).
+DIAG| run-voice-helium share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-voice-helium: ok — 1 share button(s), 154s
+DIAG| run-voice-giant share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-voice-giant: ok — 1 share button(s), 86s
+DIAG| run-voice-robot share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-voice-robot: ok — 1 share button(s), 76s
+DIAG| run-voice-alien share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-voice-alien: ok — 1 share button(s), 74s
+DIAG| run-voice-monster share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-voice-monster: ok — 1 share button(s), 84s
+DIAG| run-voice-walkie share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-voice-walkie: ok — 1 share button(s), 77s
+DIAG| run-voice-cave share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-voice-cave: ok — 1 share button(s), 70s
+DIAG| run-voice-ghost share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-voice-ghost: ok — 1 share button(s), 66s
+DIAG| run-voice-autotune share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-voice-autotune: ok — 1 share button(s), 81s
+DIAG| run-voice-announcer share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-voice-announcer: ok — 1 share button(s), 76s
+DIAG| run-voice-radio share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-voice-radio: ok — 1 share button(s), 94s
+DIAG| run-voice-whisper share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-voice-whisper: ok — 1 share button(s), 73s
+DIAG| run-video-voice share sheet still up after ✕ at (9.0, 520.0, 384.0, 345.0) hittable=true pageButtonHittable=false; its buttons: []
+DIAG| run-video-voice 'Done' still there after the finger tap at (20.0, 122.0, 75.66666666666667, 44.0), value=Optional(taps 0 touches 0) screen=(0.0, 0.0, 402.0, 874.0)
+DIAG| after-tap tree Attributes: Application, 0x113c452c0, pid: 75065, label: 'Tenzy'
+DIAG| after-tap tree Element subtree:
+DIAG| after-tap tree  →Application, 0x113c452c0, pid: 75065, label: 'Tenzy'
+DIAG| after-tap tree     Window (Main), 0x113c475c0, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree       Other, 0x113c45680, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree         Other, 0x113c47840, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree           Other, 0x113c457c0, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree             Other, 0x113c47d40, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree               Other, 0x113c46800, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                 NavigationBar, 0x113c45180, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+DIAG| after-tap tree                   Button, 0x113c47980, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+DIAG| after-tap tree                 Other, 0x113c45900, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                   Other, 0x113c45540, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                     Other, 0x113c47e80, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                       Other, 0x113c47700, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                         Button, 0x1150fb700, {{20.0, 122.0}, {75.7, 44.0}}, label: 'Done', value: taps 0 touches 0
+DIAG| after-tap tree                         ScrollView, 0x1150fb0c0, {{0.0, 172.0}, {402.0, 702.0}}
+DIAG| after-tap tree                           Other, 0x1150fb200, {{0.0, -493.0}, {402.0, 1825.0}}
+DIAG| after-tap tree                             StaticText, 0x1150fb340, {{19.5, -473.5}, {363.0, 194.0}}, label: 'Give a video a funny voice, Keeps only the sound, then changes the voice., 
+DIAG| after-tap tree                               StaticText, 0x1150fb480, {{102.0, -457.0}, {145.0, 52.7}}, label: 'Give a video a funny voice'
+DIAG| after-tap tree                               Image, 0x1150fb5c0, {{36.0, -437.0}, {52.0, 52.0}}, identifier: 'music.mic', label: 'Artist'
+DIAG| after-tap tree                               StaticText, 0x114b78000, {{102.0, -401.3}, {250.0, 36.0}}, label: 'Keeps only the sound, then changes the voice.'
+DIAG| after-tap tree                               StaticText, 0x113c1fe80, {{46.3, -347.9}, {138.7, 14.3}}, label: 'Keep only the sound'
+DIAG| after-tap tree                               Image, 0x113c1fd40, {{46.3, -347.3}, {11.3, 12.7}}, identifier: 'waveform', label: 'Audio Waveform'
+DIAG| after-tap tree                               Image, 0x113c1ed00, {{201.0, -344.3}, {8.7, 7.3}}, identifier: 'arrow.right', label: 'Right'
+DIAG| after-tap tree                               StaticText, 0x113600780, {{226.0, -347.6}, {122.0, 14.3}}, label: 'Change the voice'
+DIAG| after-tap tree                               Image, 0x113c4aa80, {{226.0, -347.3}, {12.3, 12.7}}, identifier: 'music.mic', label: 'Artist'
+DIAG| after-tap tree                               Image, 0x1142903c0, {{37.7, -315.3}, {15.3, 17.7}}, identifier: 'lightbulb.max', label: 'Light Bulb At Maximum Brightness'
+DIAG| after-tap tree                               StaticText, 0x114292580, {{37.7, -315.3}, {198.0, 19.5}}, label: 'Works best with a recording.'
+DIAG| after-tap tree                             Image, 0x114290500, {{37.3, -246.0}, {13.0, 10.3}}, identifier: 'film', label: 'Movie'
+DIAG| run-video-voice after XCUITest's own tap: exists=false value=gone
+RESULTPAGE run-video-voice: FAILED — tapping 'Done' didn't leave the page — 1 share button(s), 110s
+DIAG| run-before-after share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-before-after: ok — 1 share button(s), 79s
+DIAG| run-photo-sell share sheet still up after ✕ at (9.0, 501.66666666666674, 384.0, 363.33333333333326) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-photo-sell: ok — 1 share button(s), 73s
+RESULTPAGE run-letter-listen: ok — 0 share button(s), 168s
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:159: error: -[HandyToolsUITests.ResultPageTests testFlowResultPages5] : XCTAssertTrue failed - Result pages that broke:
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages5]' failed (1472.724 seconds).
 Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages6]' started.
-RESULTPAGE run-lecture-summary: ok — 0 share button(s), 44s
+RESULTPAGE run-lecture-summary: ok — 0 share button(s), 50s
 RESULTPAGE run-meeting-email: ok — 0 share button(s), 41s
 RESULTPAGE run-voice-spanish: ok — 0 share button(s), 41s
-DIAG| run-form-portal share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0); its buttons: []
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:104: error: -[HandyToolsUITests.ResultPageTests testFlowResultPages6] : Failed to unable to perform Swipe down on "ActivityListView" Other: visible frame is empty, which may happen if the element is offscreen.
-Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages6]' failed (231.607 seconds).
-	 Executed 2 tests, with 2 failures (0 unexpected) in 314.166 (314.203) seconds
-	 Executed 2 tests, with 2 failures (0 unexpected) in 314.166 (314.203) seconds
-	 Executed 2 tests, with 2 failures (0 unexpected) in 314.166 (314.206) seconds
+DIAG| run-form-portal share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-form-portal: ok — 1 share button(s), 130s
+DIAG| run-doc-portal share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-doc-portal: ok — 1 share button(s), 107s
+DIAG| run-id-portal share sheet still up after ✕ at (9.0, 501.66666666666674, 384.0, 363.33333333333326) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-id-portal: ok — 1 share button(s), 75s
+DIAG| run-reel-captions share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-reel-captions: ok — 1 share button(s), 89s
+DIAG| run-video-minute-email share sheet still up after ✕ at (9.0, 520.0, 384.0, 345.0) hittable=true pageButtonHittable=false; its buttons: []
+DIAG| run-video-minute-email 'Done' still there after the finger tap at (20.0, 122.0, 75.66666666666667, 44.0), value=Optional(taps 0 touches 0) screen=(0.0, 0.0, 402.0, 874.0)
+DIAG| after-tap tree Attributes: Application, 0x1129b2440, pid: 19358, label: 'Tenzy'
+DIAG| after-tap tree Element subtree:
+DIAG| after-tap tree  →Application, 0x1129b2440, pid: 19358, label: 'Tenzy'
+DIAG| after-tap tree     Window (Main), 0x1129b3200, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree       Other, 0x1129b2d00, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree         Other, 0x1129b2f80, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree           Other, 0x1129b2e40, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree             Other, 0x1129b2940, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree               Other, 0x1129b2bc0, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                 NavigationBar, 0x1129b2a80, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+DIAG| after-tap tree                   Button, 0x1129b2800, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+DIAG| after-tap tree                 Other, 0x1129b26c0, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                   Other, 0x1129b1900, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                     Other, 0x1129b2580, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                       Other, 0x1129b2300, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                         Button, 0x1129b21c0, {{20.0, 122.0}, {75.7, 44.0}}, label: 'Done', value: taps 0 touches 0
+DIAG| after-tap tree                         ScrollView, 0x1129b2080, {{0.0, 172.0}, {402.0, 702.0}}
+DIAG| after-tap tree                           Other, 0x1129b1f40, {{0.0, -498.7}, {402.0, 1378.0}}
+DIAG| after-tap tree                             StaticText, 0x1129b1e00, {{19.5, -479.2}, {363.0, 242.0}}, label: 'Email the first minute of a video, Keeps the first minute, shrinks it under
+DIAG| after-tap tree                               StaticText, 0x1129b1cc0, {{102.0, -462.7}, {247.0, 52.7}}, label: 'Email the first minute of a video'
+DIAG| after-tap tree                               Image, 0x1129b1b80, {{36.0, -433.7}, {52.0, 52.0}}, identifier: 'scissors', label: 'Cut'
+DIAG| after-tap tree                               StaticText, 0x1129b1a40, {{102.0, -407.0}, {228.7, 54.0}}, label: 'Keeps the first minute, shrinks it under 25 MB and opens an email with it
+DIAG| after-tap tree                               StaticText, 0x1129b1540, {{46.0, -336.0}, {169.7, 14.3}}, label: 'Keep the start or the end'
+DIAG| after-tap tree                               Image, 0x1129b0dc0, {{46.0, -334.7}, {16.3, 12.3}}, identifier: 'scissors', label: 'Cut'
+DIAG| after-tap tree                               Image, 0x1129b0f00, {{37.0, -302.0}, {8.7, 7.3}}, identifier: 'arrow.right', label: 'Right'
+DIAG| after-tap tree                               StaticText, 0x1150c2e40, {{62.0, -305.4}, {136.7, 14.3}}, label: 'Shrink video to size'
+DIAG| after-tap tree                               Image, 0x11426c500, {{62.0, -303.7}, {14.0, 11.0}}, identifier: 'film', label: 'Movie'
+DIAG| after-tap tree                               Image, 0x11426c640, {{37.7, -273.0}, {15.3, 17.7}}, identifier: 'lightbulb.max', label: 'Light Bulb At Maximum Brightness'
+DIAG| after-tap tree                               StaticText, 0x11426c780, {{37.7, -273.0}, {173.0, 19.4}}, label: 'Works best with a video.'
+DIAG| after-tap tree                             Image, 0x11426c8c0, {{37.3, -203.7}, {13.0, 10.3}}, identifier: 'film', label: 'Movie'
+DIAG| run-video-minute-email after XCUITest's own tap: exists=false value=gone
+RESULTPAGE run-video-minute-email: FAILED — tapping 'Done' didn't leave the page — 1 share button(s), 110s
+DIAG| run-pdf-summary share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-pdf-summary: ok — 1 share button(s), 63s
+DIAG| run-pdf-english share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-pdf-english: ok — 1 share button(s), 63s
+DIAG| run-pdf-listen share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-pdf-listen: ok — 1 share button(s), 75s
+RESULTPAGE run-page-listen: ok — 0 share button(s), 40s
+RESULTPAGE run-whiteboard-email: ok — 0 share button(s), 51s
+DIAG| run-chat-scam share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-chat-scam: ok — 1 share button(s), 68s
+DIAG| run-rewrite-clear share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-rewrite-clear: ok — 1 share button(s), 83s
+DIAG| run-signature-contact share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-signature-contact: ok — 1 share button(s), 70s
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:159: error: -[HandyToolsUITests.ResultPageTests testFlowResultPages6] : XCTAssertTrue failed - Result pages that broke:
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages6]' failed (1185.476 seconds).
+	 Executed 2 tests, with 2 failures (0 unexpected) in 2658.199 (2658.218) seconds
+	 Executed 2 tests, with 2 failures (0 unexpected) in 2658.199 (2658.234) seconds
+	 Executed 2 tests, with 2 failures (0 unexpected) in 2658.199 (2658.246) seconds
 ** TEST EXECUTE FAILED **
