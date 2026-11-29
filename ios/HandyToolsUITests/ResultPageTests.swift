@@ -183,7 +183,11 @@ final class ResultPageTests: XCTestCase {
                     }
                 }
                 let home = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'home-'")).firstMatch
-                if !left || !home.waitForExistence(timeout: 10) {
+                // 29 Nov: in sample mode the warranty page opens a "Save receipt" draft sheet; its Cancel rightly goes back
+                // to the warranty page, not Home. Only for Cancel: gone, and the page underneath has its own way out.
+                let backToPage = left && name == "Cancel" && closeControl(app) != nil
+                if backToPage { print("RESULTPAGE \(route): 'Cancel' closed the sheet and went back to the page underneath") }
+                if !left || (!backToPage && !home.waitForExistence(timeout: 10)) {
                     mine.append("tapping '\(name)' didn't leave the page")
                     snap(app, "\(route) — after tapping \(name)")
                 }
