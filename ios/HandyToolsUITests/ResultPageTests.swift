@@ -102,7 +102,7 @@ final class ResultPageTests: XCTestCase {
             }
 
             // 3. A finger tap on the way out leaves the page — tapped with the page scrolled down, where a thumb is.
-            if app.state == .runningForeground { for _ in 0..<3 { app.swipeUp() }; sleep(1) }
+            if app.state == .runningForeground { for _ in 0..<3 { app.swipeUp() }; sleep(3) }   // let the scroll come to rest
             if app.state == .runningForeground, closeControl(app) == nil, mine.isEmpty { mine.append("the way out went off screen before the final tap"); describeTop(app, route) }
             if app.state == .runningForeground, let out = closeControl(app) {
                 let name = out.label
@@ -185,6 +185,8 @@ final class ResultPageTests: XCTestCase {
             .filter { $0.exists && $0.frame.minY < 130 && $0.frame.height < 200 && !$0.label.isEmpty }
             .prefix(15).map { "\($0.elementType.rawValue) '\($0.label.prefix(30))' id=\($0.identifier) \(Int($0.frame.minX)),\(Int($0.frame.minY))" }
         print("DIAG| \(route) near the top: \(any)")
+        // The raw tree's first lines: whether any bar or back button exists at all, whatever its type.
+        for line in app.debugDescription.split(separator: "\n").prefix(45) { print("DIAG| tree \(line.prefix(160))") }
     }
 
     private func dismissAnySheet(_ app: XCUIApplication) {

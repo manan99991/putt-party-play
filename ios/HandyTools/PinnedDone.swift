@@ -17,9 +17,10 @@ struct PinnedDone: ViewModifier {
     @State private var onScreen = false
 
     func body(content: Content) -> some View {
-        content
-            .toolbar(.hidden, for: .navigationBar)
-            .safeAreaInset(edge: .top, spacing: 0) {
+        // 29 Nov: as a safeAreaInset the page scrolled UNDER Done, and once scrolled a finger tap on Done never arrived
+        // (the UI test's tap left "taps 0 touches 0"). Done now sits above the page in its own row, so nothing is ever
+        // underneath it.
+        VStack(spacing: 0) {
                 HStack {
                     Button {
                         taps += 1
@@ -41,7 +42,11 @@ struct PinnedDone: ViewModifier {
                 }
                 .padding(.horizontal, HandySpacing.gutter).padding(.vertical, 6)
                 .simultaneousGesture(DragGesture(minimumDistance: 0).onEnded { _ in if Launch.uitest { touches += 1 } })
-            }
+                .zIndex(1)
+            content.frame(maxHeight: .infinity)
+        }
+            .background(Ground())
+            .toolbar(.hidden, for: .navigationBar)
             .onAppear { onScreen = true }
             .onDisappear { onScreen = false }
     }
