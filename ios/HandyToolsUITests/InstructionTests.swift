@@ -37,18 +37,47 @@ final class InstructionTests: XCTestCase {
         for label in ["Continue", "Not Now", "OK", "Get Started"] where shortcuts.buttons[label].exists { shortcuts.buttons[label].tap(); sleep(1) }
         shot("1-open"); say("opened: \(visible(shortcuts))")
 
-        // Automation tab, as the steps say.
-        let automation = shortcuts.buttons["Automation"].firstMatch
-        say("Automation tab exists=\(automation.exists)")
-        if automation.exists { automation.tap(); sleep(2); shot("2-automation"); say("automation: \(visible(shortcuts))") }
+        // iOS 26 Shortcuts (29 Nov screenshot): it opens on "All Shortcuts" with a back button to Library and a round
+        // "+" (New Shortcut). Automation is in Library. Walk there the way the steps say, photographing each screen.
+        func everything() -> [String] {
+            let b = shortcuts.buttons.allElementsBoundByIndex.prefix(40).filter(\.exists).map { "b:" + $0.label }
+            let c = shortcuts.cells.allElementsBoundByIndex.prefix(30).filter(\.exists).map { "c:" + $0.label }
+            let t = shortcuts.staticTexts.allElementsBoundByIndex.prefix(40).filter(\.exists).map { "t:" + $0.label }
+            return b + c + t
+        }
+        func tapNamed(_ name: String) -> Bool {
+            for q in [shortcuts.buttons, shortcuts.cells, shortcuts.staticTexts] {
+                let e = q[name].firstMatch
+                if e.exists && e.isHittable { e.tap(); sleep(2); return true }
+            }
+            let e = shortcuts.descendants(matching: .any).matching(NSPredicate(format: "label ==[c] %@", name)).firstMatch
+            if e.exists { e.tap(); sleep(2); return true }
+            return false
+        }
+        if shortcuts.navigationBars.buttons.firstMatch.exists, !shortcuts.descendants(matching: .any)["Automation"].exists {
+            shortcuts.navigationBars.buttons.firstMatch.tap(); sleep(2)
+        }
+        shot("2-library"); say("library: \(everything())")
+        let automation = tapNamed("Automation")
+        shot("3-automation"); say("Automation found=\(automation): \(everything())")
+        XCTAssertTrue(automation, "no Automation in Shortcuts — step 1 can't be followed")
+        // "+" / "New Automation"
+        let plusAuto = tapNamed("New Automation") || tapNamed("Add") || tapNamed("New") || tapNamed("Create Personal Automation")
+        shot("4-new-automation"); say("new automation=\(plusAuto): \(everything())")
+        let bt = tapNamed("Bluetooth")
+        shot("5-bluetooth"); say("Bluetooth found=\(bt): \(everything())")
+        XCTAssertTrue(bt, "no Bluetooth trigger in a new automation — step 2 can't be followed")
+        let car = tapNamed("CarPlay")
+        say("CarPlay trigger offered=\(car)")
 
-        // The action search is the same in a new shortcut; open one from the Shortcuts tab.
-        let tab = shortcuts.buttons["Shortcuts"].firstMatch
-        if tab.exists { tab.tap(); sleep(2) }
-        let plus = shortcuts.navigationBars.buttons["Add"].exists ? shortcuts.navigationBars.buttons["Add"] : shortcuts.buttons["Add"].firstMatch
+        // The action itself: the same action search, from a new shortcut (the simulator has no car to pick).
+        shortcuts.terminate(); shortcuts.launch(); _ = shortcuts.wait(for: .runningForeground, timeout: 20); sleep(2)
+        let plus = shortcuts.buttons["New Shortcut"].firstMatch.exists ? shortcuts.buttons["New Shortcut"].firstMatch : shortcuts.buttons["Add"].firstMatch
         say("plus exists=\(plus.exists)")
-        guard plus.exists else { shot("3-no-plus"); XCTFail("couldn't find + in Shortcuts: \(visible(shortcuts))"); return }
-        plus.tap(); sleep(3); shot("3-new")
+        guard plus.exists else { shot("6-no-plus"); XCTFail("couldn't find + in Shortcuts: \(visible(shortcuts))"); return }
+        plus.tap(); sleep(3); shot("6-new")
+        say("new shortcut: \(everything())")
+        for name in ["Add Action", "Search Actions", "Search for apps and actions"] where !shortcuts.searchFields.firstMatch.exists { _ = tapNamed(name) }
         let search = shortcuts.searchFields.firstMatch
         if !search.exists, shortcuts.buttons["Add Action"].exists { shortcuts.buttons["Add Action"].tap(); sleep(2) }
         guard shortcuts.searchFields.firstMatch.waitForExistence(timeout: 10) else { shot("4-no-search"); XCTFail("no action search: \(visible(shortcuts))"); return }

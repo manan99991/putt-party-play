@@ -1,2 +1,3 @@
-# 29 Nov: follow the Find my car Shortcuts steps in the real Shortcuts app (Manan: it said it cannot send to Tenzy).
+# 29 Nov: Shortcuts steps in iOS 26 Shortcuts, and reminders really held by iPhone.
 HandyToolsUITests/InstructionTests/testSaveWhereIParkedIsInShortcuts
+HandyToolsUITests/ReminderRealTests
