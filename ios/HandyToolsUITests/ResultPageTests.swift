@@ -57,6 +57,15 @@ final class ResultPageTests: XCTestCase {
             snap(app, "\(route) — result")
             var mine: [String] = []
 
+            // 0. One way out (29 Nov, Manan): a ready-made flow's page showed the bar's round Back above its own Done —
+            //    two buttons doing the same job. Flows fail on it; tool pages are listed for a look.
+            let tops = waysOut(app)
+            if tops.count > 1 {
+                print("WAYSOUT| \(route): \(tops.count) ways out at the top: \(tops)")
+                shot(app, "\(route)-waysout")
+                if route.hasPrefix("run-") { mine.append("two ways out at the top (\(tops.joined(separator: " + ")))") }
+            }
+
             // 1. Scroll to the bottom: the way out stays on screen the whole way.
             if closeControl(app) == nil { mine.append("no Done / Close / back on the page"); describeTop(app, route) }
             for n in 1...4 where mine.isEmpty && !noScroll {
@@ -274,6 +283,33 @@ final class ResultPageTests: XCTestCase {
         for label in ["Cancel", "Close", "Done"] where app.sheets.buttons[label].exists || app.alerts.buttons[label].exists {
             (app.sheets.buttons[label].exists ? app.sheets.buttons[label] : app.alerts.buttons[label]).firstMatch.tap(); return
         }
+    }
+
+    /// The ways out of the page near its top: Back, Done, Close, the bar's back button.
+    private func waysOut(_ app: XCUIApplication) -> [String] {
+        app.buttons.allElementsBoundByIndex.filter { b in
+            b.exists && b.frame.minY < 220 && b.isHittable &&
+            (["Back", "Done", "Close"].contains(b.label) || b.identifier == "BackButton" || b.identifier == "page-back")
+        }.map { $0.label.isEmpty ? $0.identifier : $0.label }
+    }
+
+    /// Quick look at the top of many pages: how many ways out each shows (no Share walk). ~15 s a page.
+    func testWaysOutSample() {
+        var two: [String] = []
+        let routes = ["run-video-chat", "run-photo-to-pdf", "run-receipt-to-row", "run-meeting-email", "speechnotes", "warranty",
+                      "brief", "pdfsign", "sticker", "collage", "smartruns", "allhelpers", "mytools", "readymade", "settings"]
+        for route in routes {
+            let app = XCUIApplication()
+            app.launchArguments = ["-route", route, "-uitest", "-sample"]
+            app.launch()
+            guard app.wait(for: .runningForeground, timeout: 30) else { continue }
+            sleep(6)
+            let tops = waysOut(app)
+            print("WAYSOUT| \(route): \(tops.count) at the top: \(tops)")
+            shot(app, "\(route)-top")
+            if tops.count > 1 { two.append("\(route) \(tops)") }
+        }
+        print("WAYSOUT| pages with more than one way out: \(two.count)")
     }
 
     /// Saves what the screen shows as a PNG the CI publishes (the repro's facefun folder), so a person can see it.

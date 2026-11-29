@@ -690,6 +690,10 @@ struct HomeView: View {
                         .toolbar(.hidden, for: .navigationBar)
                 // Every tool page keeps its bar (Back, Done) after a Share sheet or any other screen closes over it —
                 // the root's hidden bar must never leak onto it (28 Nov).
+                // A ready-made flow's page has its own pinned Done (PinnedDone) as its one way out. Forcing the bar visible
+                // here put the bar's round Back above that Done — two buttons doing the same job (29 Nov, Manan).
+                case let r where r.hasPrefix("run-"):
+                    ToolDestination(id: id).toolbar(.hidden, for: .navigationBar).disablesSwipeBack()
                 default:
                     ToolDestination(id: id).toolbarRole(.editor).toolbar(.visible, for: .navigationBar).disablesSwipeBack()
                 }
