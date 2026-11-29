@@ -29,7 +29,7 @@ final class ResultPageTests: XCTestCase {
     func testToolPages3() { check(Self.slice(Self.tools, 2, of: 4)) }
     func testToolPages4() { check(Self.slice(Self.tools, 3, of: 4)) }
     /// A few of the pages the 29 Nov run flagged, for a quick repro with the DIAG lines (~6 min).
-    func testFlaggedSample() { check(["run-video-slowmo", "run-video-chat", "speechnotes", "run-photo-to-pdf", "run-voice-robot"]) }
+    func testFlaggedSample() { check(["run-video-chat", "speechnotes", "run-video-fast", "run-video-email"]) }
 
     private let finishes = ["run-result", "run-steplog", "idcopy-result", "pdf-size-check", "video-speed-check", "video-size-check", "passport-score"]
     /// Buttons that hand the result somewhere: these are the ones that open a Share sheet.
@@ -90,7 +90,13 @@ final class ResultPageTests: XCTestCase {
                     print("RESULTPAGE \(route): '\(s.label)' handed off to another app")
                     app.activate(); _ = app.wait(for: .runningForeground, timeout: 10); continue
                 }
-                guard opened else { print("RESULTPAGE \(route): '\(s.label)' opened no Share sheet"); dismissAnySheet(app); continue }
+                guard opened else {
+                    print("RESULTPAGE \(route): '\(s.label)' opened no Share sheet")
+                    // Does it open late? A Share sheet that pops up long after the tap is a bug a person would feel.
+                    let late = sheet.waitForExistence(timeout: 20)
+                    print("DIAG| \(route) '\(s.label)': Share sheet opened late (10–30 s after the tap)=\(late)")
+                    dismissAnySheet(app); continue
+                }
                 let close = app.buttons["Close"].firstMatch
                 if close.exists && close.isHittable { close.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.06)).tap() }
                 // A person closes it with ✕ or by swiping it down; both count. 29 Nov: on a voice result ✕ alone left it up.
@@ -126,7 +132,14 @@ final class ResultPageTests: XCTestCase {
             }
 
             // 3. A finger tap on the way out leaves the page — tapped with the page scrolled down, where a thumb is.
-            if app.state == .runningForeground, !noScroll { for _ in 0..<3 { app.swipeUp() }; sleep(3) }   // let the scroll come to rest
+            // 29 Nov repro: the sheet was confirmed closed in step 2 but back up (hittable) before the final tap. Log when it reappears.
+            let again = app.otherElements["ActivityListView"].firstMatch
+            print("DIAG| \(route) step 3 start: Share sheet in tree=\(again.exists)")
+            if app.state == .runningForeground, !noScroll {
+                for n in 1...3 { app.swipeUp(); print("DIAG| \(route) after swipe \(n): Share sheet in tree=\(again.exists)") }
+                sleep(3)   // let the scroll come to rest
+                print("DIAG| \(route) after the scroll rests: Share sheet in tree=\(again.exists)")
+            }
             if app.state == .runningForeground, closeControl(app) == nil, mine.isEmpty { mine.append("the way out went off screen before the final tap"); describeTop(app, route) }
             if app.state == .runningForeground, let out = closeControl(app) {
                 let name = out.label
