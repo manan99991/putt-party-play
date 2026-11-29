@@ -167,7 +167,8 @@ final class FaceFunTests: XCTestCase {
     func testTheListHasEveryGroupAndNoDoubles() {
         XCTAssertEqual(Set(FaceFun.effects.map(\.id)).count, FaceFun.effects.count)
         for g in FaceFun.Group.allCases where FaceFun.effects.contains(where: { $0.group == g }) { XCTAssertGreaterThanOrEqual(FaceFun.effects.filter { $0.group == g }.count, 2, g.rawValue) }
-        XCTAssertGreaterThanOrEqual(FaceFun.effects.count, 30)
+        XCTAssertEqual(FaceFun.effects.count, 29)   // 29 Nov: Cartoon taken out (same list as Android)
+        XCTAssertFalse(FaceFun.effects.contains { $0.id == "cartoon" })
         for e in FaceFun.effects { XCTAssertLessThanOrEqual(e.name.count, 22, "\(e.id): the name must fit one line under its picture") }
     }
 
