@@ -72,8 +72,8 @@ enum GeoFormat {
 enum ParkStore {
     nonisolated(unsafe) private static let d = UserDefaults.standard
     /// A new spot. Saved by hand unless `setAuto` follows (a hand save used to keep "Saved by itself" from the last one).
-    static func save(_ c: CLLocationCoordinate2D) {
-        d.set(c.latitude, forKey: "park.lat"); d.set(c.longitude, forKey: "park.lng"); d.set(Date(), forKey: "park.at")
+    static func save(_ c: CLLocationCoordinate2D, at: Date = Date()) {
+        d.set(c.latitude, forKey: "park.lat"); d.set(c.longitude, forKey: "park.lng"); d.set(at, forKey: "park.at")
         d.removeObject(forKey: "park.auto"); d.removeObject(forKey: "park.acc"); d.removeObject(forKey: "park.movedAt")
     }
     /// Automatic parking saw a drive end but couldn't get a fix good enough to pin (a garage, 29 Nov): the saved spot is

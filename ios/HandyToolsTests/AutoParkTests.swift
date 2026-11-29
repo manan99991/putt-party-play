@@ -147,4 +147,20 @@ final class AutoParkTests: XCTestCase {
         XCTAssertNil(R.droveSince(saved, activities: [(at(100), .driving), (at(160), .walking)]))
         XCTAssertNil(R.droveSince(saved, activities: [(at(100), .walking), (at(200), .still)]))
     }
+
+    // 29 Nov rebuild: Tenzy closed by iPhone during a drive — on the next open the motion chip's history finds when the
+    // drive ended and the fix log places it.
+    func testCatchUpFindsTheDriveThatEndedWhileTenzyWasClosed() {
+        let pin = at(0)
+        let acts: [(start: Date, motion: R.Motion)] = [(at(1000), .driving), (at(1000 + 1500), .walking), (at(4000), .still)]
+        let end = R.lastDriveEnd(after: pin, activities: acts)
+        XCTAssertEqual(end, at(2500))
+        // The fix log around then: a precise fix 10 s after getting out wins over the rough ones.
+        let log = [fix(2300, 1, 400), fix(2480, 2, 30), fix(2510, 3, 12), fix(3000, 4, 900)]
+        XCTAssertEqual(R.spot(stop: end!, fixes: log)?.lat, 3)
+        // A drive that ended before the pin was saved is already handled.
+        XCTAssertNil(R.lastDriveEnd(after: at(3000), activities: acts))
+        // A drive still going has no end yet.
+        XCTAssertNil(R.lastDriveEnd(after: pin, activities: [(at(1000), .driving)]))
+    }
 }

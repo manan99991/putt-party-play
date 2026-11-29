@@ -125,6 +125,21 @@ enum AutoParkRules {
         return nil
     }
 
+    /// The end of the last real drive (two minutes or more) that ended after `since`, from the motion chip's history:
+    /// the moment it turned to walking or still. Nil if no drive ended since (or one is still going).
+    static func lastDriveEnd(after since: Date, activities: [(start: Date, motion: Motion)]) -> Date? {
+        let acts = activities.sorted { $0.start < $1.start }
+        var begin: Date?, end: Date?
+        for a in acts {
+            if a.motion == .driving { if begin == nil { begin = a.start } }
+            else if a.motion == .walking || a.motion == .still, let b = begin {
+                if a.start.timeIntervalSince(b) >= minDrive, a.start > since { end = a.start }
+                begin = nil
+            }
+        }
+        return end
+    }
+
     /// Keep only the last five minutes of fixes.
     static func trim(_ fixes: [Fix], now: Date) -> [Fix] { fixes.filter { now.timeIntervalSince($0.time) <= 300 } }
 
@@ -158,6 +173,12 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
     private let lm = CLLocationManager()
     private let motion = CMMotionActivityManager()
     private var session: CLBackgroundActivitySession?
+    /// iOS 18+: keeps the While Using authorization working in the background. Made first thing at every launch —
+    /// iPhone expects it within seconds when it relaunches Tenzy for its location session (Apple DTS, 2025).
+    private var service: CLServiceSession?
+    /// Apple's location stream (relaunches Tenzy after iPhone closed it, while the switch is on).
+    private var stream: Task<Void, Never>?
+    private var streamDriving: Bool?
     private var listening = false
     private var fixes: [AutoParkRules.Fix] = []
     private var drivingSince: Date?
@@ -181,16 +202,16 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
 
     /// At every launch (and when iPhone relaunches Tenzy for its location session): pick up where it left off.
     func resume() {
-        guard Self.isOn, !Launch.uitest, !Launch.screenshots, allowed, !listening else { return }
+        guard Self.isOn, !Launch.uitest, !Launch.screenshots else { return }
+        // The sessions come first, before anything else, so a relaunch by iPhone keeps its location session.
+        if service == nil { service = CLServiceSession(authorization: .whenInUse) }
+        guard allowed, !listening else { return }
         listening = true
         if session == nil { session = CLBackgroundActivitySession() }
-        lm.allowsBackgroundLocationUpdates = true
-        lm.showsBackgroundLocationIndicator = true
-        lm.pausesLocationUpdatesAutomatically = false
         lowPower()
-        lm.startUpdatingLocation()
         startMotion()
         checkRecentDrive()
+        catchUp()
     }
 
     /// The switch on Find my car: the While Using location prompt if it hasn't been asked yet, Motion & Fitness, and
@@ -206,10 +227,11 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
     func turnOff() {
         UserDefaults.standard.set(false, forKey: Self.onKey)
         listening = false
-        lm.stopUpdatingLocation()
-        lm.allowsBackgroundLocationUpdates = false
+        stream?.cancel(); stream = nil; streamDriving = nil
         motion.stopActivityUpdates()
         session?.invalidate(); session = nil
+        service?.invalidate(); service = nil
+        FixLog.clear()
         endDrive()
     }
 
@@ -229,18 +251,28 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
 
     // MARK: Listening and following a drive
 
-    /// Away from the car: cell-tower accuracy, every half kilometre. Keeps the session alive for almost no battery.
-    private func lowPower() {
-        lm.activityType = .other
-        lm.desiredAccuracy = kCLLocationAccuracyThreeKilometers
-        lm.distanceFilter = 500
-    }
+    /// Away from the car: Apple's default stream, which pauses itself while the phone sits still — almost no battery.
+    private func lowPower() { startStream(driving: false) }
 
-    /// During a drive: full GPS, every 5 metres, so the moment you get out has a precise fix.
-    private func fullGPS() {
-        lm.activityType = .automotiveNavigation
-        lm.desiredAccuracy = kCLLocationAccuracyBest
-        lm.distanceFilter = 5
+    /// During a drive: the navigation stream, full GPS, so the moment you get out has a precise fix.
+    private func fullGPS() { startStream(driving: true) }
+
+    /// Apple's live location stream (29 Nov rebuild: the older start/stop updates didn't bring Tenzy back after iPhone
+    /// closed it, so a drive could pass unseen — Manan's pin stayed at the mall for five days).
+    private func startStream(driving: Bool) {
+        guard listening, streamDriving != driving else { return }
+        streamDriving = driving
+        stream?.cancel()
+        let config: CLLocationUpdate.LiveConfiguration = driving ? .automotiveNavigation : .default
+        stream = Task { [weak self] in
+            do {
+                for try await u in CLLocationUpdate.liveUpdates(config) {
+                    if Task.isCancelled { break }
+                    guard let loc = u.location else { continue }
+                    await MainActor.run { self?.ingest([loc]) }
+                }
+            } catch {}
+        }
     }
 
     private func startMotion() {
@@ -288,6 +320,7 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
                                             metres: AutoParkRules.driveMetres(route)))
             Task { @MainActor in await SmartRunAlerts.ready(.drives, count: SmartRunStore.shared.waitingCount(.drives)) }
         }
+        FixLog.flush()
         route = []
         tracking = false
         drivingSince = nil; lastDriving = nil; trackingSince = nil; waitingForSpot = nil
@@ -325,7 +358,7 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
 
     private func save(_ f: AutoParkRules.Fix) {
         ParkStore.keepPrevious()
-        ParkStore.save(CLLocationCoordinate2D(latitude: f.lat, longitude: f.lng))
+        ParkStore.save(CLLocationCoordinate2D(latitude: f.lat, longitude: f.lng), at: f.time)   // when you parked, not when it was worked out
         ParkStore.setAuto(accuracy: f.accuracy)
         UserDefaults.standard.set(Date(), forKey: Self.lastKey)
         Self.notify(at: f.time)
@@ -351,15 +384,39 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
 
     // MARK: CLLocationManagerDelegate
 
-    nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+    /// Every fix from the stream: kept in memory for the spot, and in the fix log on disk so a relaunch or the
+    /// catch-up still has where the phone was when a drive ended.
+    private func ingest(_ locations: [CLLocation]) {
+        guard Self.isOn else { return }
         let new = locations.map { AutoParkRules.Fix(lat: $0.coordinate.latitude, lng: $0.coordinate.longitude,
                                                     accuracy: $0.horizontalAccuracy, speed: max(0, $0.speed), time: $0.timestamp) }
-        Task { @MainActor in
-            guard Self.isOn else { return }
-            self.fixes = AutoParkRules.trim(self.fixes + new, now: Date())
-            if self.tracking { self.route += new.filter { $0.accuracy >= 0 && $0.accuracy <= 65 } }
-            else if let good = new.last(where: { $0.accuracy >= 0 && $0.accuracy <= 600 }) { self.beforeDrive = good }
-            self.evaluate()
+        FixLog.add(new)
+        fixes = AutoParkRules.trim(fixes + new, now: Date())
+        if tracking { route += new.filter { $0.accuracy >= 0 && $0.accuracy <= 65 } }
+        else if let good = new.last(where: { $0.accuracy >= 0 && $0.accuracy <= 600 }) { beforeDrive = good }
+        evaluate()
+    }
+
+    /// Catch-up (every launch and every time Tenzy comes to the front): a drive that ended after the saved pin while
+    /// Tenzy wasn't watching — closed by iPhone, restarted, updated — is found in the motion chip's 7-day history, and the
+    /// spot is taken from the fix log around that moment. With nothing logged then, the old pin is marked out of date.
+    func catchUp() {
+        guard Self.isOn, !Launch.uitest, CMMotionActivityManager.isActivityAvailable(), Self.motionAllowed, !tracking else { return }
+        let pinAt = ParkStore.date() ?? Date().addingTimeInterval(-7 * 86_400)
+        let from = max(pinAt, Date().addingTimeInterval(-7 * 86_400))
+        motion.queryActivityStarting(from: from, to: Date(), to: .main) { [weak self] acts, _ in
+            MainActor.assumeIsolated {
+                guard let self, let acts else { return }
+                let list = acts.map { (start: $0.startDate, motion: Self.kind($0)) }
+                guard let end = AutoParkRules.lastDriveEnd(after: pinAt, activities: list) else { return }
+                let log = FixLog.all()
+                if let s = AutoParkRules.spot(stop: end, fixes: log) ?? AutoParkRules.roughSpot(stop: end, fixes: log) {
+                    self.save(s)
+                } else {
+                    ParkStore.markMoved(at: end)
+                    NotificationCenter.default.post(name: ParkNow.saved, object: nil)
+                }
+            }
         }
     }
 
@@ -372,4 +429,38 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
     }
 
     nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {}
+}
+
+/// The last day of fixes from the automatic-parking stream, on disk (only while the switch is on), so the moment a
+/// drive ended can still be placed after iPhone closed or restarted Tenzy. Never leaves the phone; cleared when the
+/// switch is turned off.
+enum FixLog {
+    static let keep: TimeInterval = 24 * 3600
+    static let most = 600
+    private static var url: URL {
+        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("autopark-fixes.json")
+    }
+    private struct Row: Codable { var lat, lng, acc, speed, t: Double }
+    // Held in memory and written at most every 15 s (a fix a second while driving would otherwise rewrite the file
+    // each second), and right away when asked (a spot saved, the drive ended, the app leaving).
+    nonisolated(unsafe) private static var cache: [AutoParkRules.Fix]?
+    nonisolated(unsafe) private static var written = Date.distantPast
+    private static func load() -> [AutoParkRules.Fix] {
+        guard let d = try? Data(contentsOf: url), let rows = try? JSONDecoder().decode([Row].self, from: d) else { return [] }
+        return rows.map { AutoParkRules.Fix(lat: $0.lat, lng: $0.lng, accuracy: $0.acc, speed: $0.speed, time: Date(timeIntervalSince1970: $0.t)) }
+    }
+    static func all() -> [AutoParkRules.Fix] { if cache == nil { cache = load() }; return cache ?? [] }
+    static func add(_ new: [AutoParkRules.Fix], now: Date = Date()) {
+        let good = new.filter { $0.accuracy >= 0 && $0.accuracy <= 1000 }
+        guard !good.isEmpty else { return }
+        cache = Array((all() + good).filter { now.timeIntervalSince($0.time) <= keep }.suffix(most))
+        if now.timeIntervalSince(written) >= 15 { flush(now: now) }
+    }
+    static func flush(now: Date = Date()) {
+        guard let rows = cache?.map({ Row(lat: $0.lat, lng: $0.lng, acc: $0.accuracy, speed: $0.speed, t: $0.time.timeIntervalSince1970) }) else { return }
+        written = now
+        try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        if let d = try? JSONEncoder().encode(rows) { try? d.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]) }
+    }
+    static func clear() { cache = []; try? FileManager.default.removeItem(at: url) }
 }

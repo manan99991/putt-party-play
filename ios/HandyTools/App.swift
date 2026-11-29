@@ -50,6 +50,8 @@ struct TenzyApp: App {
             .onChange(of: phase) { _, p in
                 // A button outside the app (Control Center, Lock Screen, a Shortcuts automation) asked for something.
                 if p == .active { OutsideActions.run() }
+                // Automatic parking: a drive that ended while Tenzy wasn't watching gets its spot now (29 Nov).
+                if p == .active { AutoPark.shared.catchUp() }
                 // Every time Tenzy comes to the front: check the "tell me when…" alerts, and book the next background check.
                 if p == .active, !Launch.uitest { Task { await SmartAlerts.checkAll(); await DailyBrief.refresh(); await PageWatcher.checkAll() }; SmartAlerts.scheduleBackground() }
                 if p == .active, !Launch.uitest { Task { @MainActor in await SmartRunStore.shared.runDue(); SmartRunWorker.scheduleBackground() } }
@@ -58,7 +60,7 @@ struct TenzyApp: App {
                 if p == .active, !Launch.uitest, !Launch.sample {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 8) { MemoryIndex.shared.startQuietly() }
                 }
-                if p == .background { MemoryIndex.shared.enteredBackground() }
+                if p == .background { MemoryIndex.shared.enteredBackground(); FixLog.flush() }
                 // "Open Translate in Tenzy" said while Tenzy was closed: open that tool now it's on screen.
                 if p == .active, let id = AppToolLaunch.takePending() {
                     showOnboarding = false
