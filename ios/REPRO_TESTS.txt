@@ -1,15 +1,3 @@
-# Round 23: Big head and Tiny head scale the whole head (proportions kept) on every head the engine found.
-# 27 Nov, round 22: the face repaints (Alien, Zombie, Robot, Glow, Beautiful, Wholesome) taken out too; warps pushed
-# much further (Big head, Balloon, Big eyes, Big mouth, Tiny head/face, Squish, Chipmunk, Stretchy, Long chin).
-# 27 Nov, round 21: Bald taken out of the Video Studio (Manan: never reached the bar on real video). Same tests.
-# 27 Nov, round 20 — the face engine rebuild. Manan's own video showed the old engine nearly invisible on real home
-# video (small, turned, moving faces). New: Google's open face-mesh and parts models run on the phone (TensorFlow
-# Lite, nothing sent), faces followed every frame, hair/skin/person from one look; Bald on every head; portrait blur
-# without a halo; VHS no longer turns the video red. Round 20b: the TFLite runtime repackaged as a static library (Xcode
-# refused to embed the pod's static framework); 20c headers folder; 20d: it builds and FaceEngineTests pass — the backdrop check
-# now sets the photo in a known room (the simulator's person finder returns nothing to compare with).
-HandyToolsTests/FaceEngineTests
-HandyToolsTests/FaceFunTests
-HandyToolsTests/VideoSoundTests
-HandyToolsTests/VideoFunTests
-HandyToolsUITests/CameraButtonTests/testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost
+# 29 Nov: the result-page check flagged nearly every page (tool pages: no back arrow found; flows: Done "gone" after
+# one swipe up). Six of them, with DIAG lines saying what sits at the top and what covers Done.
+HandyToolsUITests/ResultPageTests/testFlaggedSample

@@ -393,14 +393,14 @@ jobs:
           xcodebuild test-without-building -project HandyTools.xcodeproj -scheme HandyTools -destination "id=$UDID" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation \
             $ONLY \
-            2>&1 | tee realinput.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (EXECUTE )?(SUCCEEDED|FAILED)|REALINPUT|TOOLINPUT|RESULTPAGE" || true
+            2>&1 | tee realinput.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (EXECUTE )?(SUCCEEDED|FAILED)|REALINPUT|TOOLINPUT|RESULTPAGE|DIAG\|" || true
           grep -qE "TEST (EXECUTE )?SUCCEEDED" realinput.log
       - name: Publish log
         if: always()
         working-directory: .
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
-          grep -E "error:|Test Case|Executed|TEST (EXECUTE )?(SUCCEEDED|FAILED)|REALINPUT|TOOLINPUT|RESULTPAGE|failed -" ios/realinput.log 2>/dev/null | head -400 > ios-realinput-${{ matrix.part }}.log || true
+          grep -E "error:|Test Case|Executed|TEST (EXECUTE )?(SUCCEEDED|FAILED)|REALINPUT|TOOLINPUT|RESULTPAGE|DIAG\||failed -" ios/realinput.log 2>/dev/null | head -400 > ios-realinput-${{ matrix.part }}.log || true
           # Any crash during the real-file run: the symbol summary only (no screen content), so a "closed" is diagnosable.
           { ls -t ~/Library/Logs/DiagnosticReports/HandyTools-* 2>/dev/null | head -3 | xargs -r python3 tools/ips_summary.py; } >> ios-realinput-${{ matrix.part }}.log 2>&1 || true
           bash .github/publish-log.sh ios-realinput-${{ matrix.part }} ios-realinput-${{ matrix.part }}.log || true

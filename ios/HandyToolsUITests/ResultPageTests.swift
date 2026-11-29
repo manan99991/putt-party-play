@@ -28,6 +28,8 @@ final class ResultPageTests: XCTestCase {
     func testToolPages2() { check(Self.slice(Self.tools, 1, of: 4)) }
     func testToolPages3() { check(Self.slice(Self.tools, 2, of: 4)) }
     func testToolPages4() { check(Self.slice(Self.tools, 3, of: 4)) }
+    /// A few of the pages the 29 Nov run flagged, for a quick repro with the DIAG lines (~6 min).
+    func testFlaggedSample() { check(["brief", "pdfsign", "warranty", "run-voice-robot", "run-meeting-email", "run-photo-sell"]) }
 
     private let finishes = ["run-result", "run-steplog", "idcopy-result", "pdf-size-check", "video-speed-check", "video-size-check", "passport-score"]
     /// Buttons that hand the result somewhere: these are the ones that open a Share sheet.
@@ -150,14 +152,27 @@ final class ResultPageTests: XCTestCase {
         return nil
     }
 
-    /// What sits at the top of the screen and every Done/Close, for a page whose way out wasn't found.
+    /// What sits at the top of the screen and every Done/Close, for a page whose way out wasn't found — plus anything
+    /// whose frame covers Done's centre (29 Nov: after one swipe up, Done "went off screen" on every voice flow and was
+    /// never found again, and no tool page's back arrow was found; the log must say which element was in the way).
     private func describeTop(_ app: XCUIApplication, _ route: String) {
         let w = app.windows.firstMatch.frame
         let top = app.buttons.allElementsBoundByIndex.filter { $0.exists && $0.frame.minY < 170 }.prefix(12)
-            .map { "'\($0.label)' id=\($0.identifier) \(Int($0.frame.minX)),\(Int($0.frame.minY)) hit=\($0.isHittable)" }
+            .map { "'\($0.label)' id=\($0.identifier) \(Int($0.frame.minX)),\(Int($0.frame.minY)) \(Int($0.frame.width))x\(Int($0.frame.height)) hit=\($0.isHittable)" }
         let dones = app.buttons.matching(NSPredicate(format: "label IN {'Done','Close','Cancel'}")).allElementsBoundByIndex
-            .map { "'\($0.label)' \(Int($0.frame.minX)),\(Int($0.frame.minY)) hit=\($0.isHittable)" }
+            .map { "'\($0.label)' \(Int($0.frame.minX)),\(Int($0.frame.minY)) \(Int($0.frame.width))x\(Int($0.frame.height)) exists=\($0.exists) hit=\($0.isHittable) value=\(String(describing: $0.value))" }
         print("DIAG| \(route) window=\(w) bars=\(app.navigationBars.count) top=\(top) dones=\(dones)")
+        if let d = app.buttons.matching(NSPredicate(format: "label == 'Done'")).allElementsBoundByIndex.first(where: { $0.exists }) {
+            let c = CGPoint(x: d.frame.midX, y: d.frame.midY)
+            let over = app.descendants(matching: .any).allElementsBoundByIndex.prefix(400)
+                .filter { $0.exists && $0.frame.contains(c) && $0.frame.width < w.width * 0.99 + 1 && $0.label != "Done" }
+                .prefix(10).map { "\($0.elementType.rawValue) '\($0.label.prefix(40))' id=\($0.identifier) \(Int($0.frame.minX)),\(Int($0.frame.minY)) \(Int($0.frame.width))x\(Int($0.frame.height))" }
+            print("DIAG| \(route) over Done at \(Int(c.x)),\(Int(c.y)): \(over)")
+        }
+        let any = app.descendants(matching: .any).allElementsBoundByIndex.prefix(300)
+            .filter { $0.exists && $0.frame.minY < 130 && $0.frame.height < 200 && !$0.label.isEmpty }
+            .prefix(15).map { "\($0.elementType.rawValue) '\($0.label.prefix(30))' id=\($0.identifier) \(Int($0.frame.minX)),\(Int($0.frame.minY))" }
+        print("DIAG| \(route) near the top: \(any)")
     }
 
     private func dismissAnySheet(_ app: XCUIApplication) {
