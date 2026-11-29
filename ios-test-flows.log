@@ -1,13 +1,13 @@
 == flows (results)
-132 |                     print("DIAG| \(route)\(noScroll ? " (no scroll)" : "") '\(name)' still there after the finger tap at \(out.frame), value=\(String(describing: out.value)) screen=\(UIScreen.main.bounds)")
-133 |                     for line in app.debugDescription.split(separator: "\n").prefix(30) { print("DIAG| after-tap tree \(line.prefix(170))") }
-Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' passed (177.886 seconds).
-Test Case '-[HandyToolsUITests.LiveToolTests testPlayingASleepSoundDoesNotCrash]' passed (29.882 seconds).
-	 Executed 2 tests, with 0 failures (0 unexpected) in 207.768 (207.788) seconds
-Test Case '-[HandyToolsUITests.MultiPhotoTests testAPhotoHandedToTheScrubberShowsUp]' passed (31.242 seconds).
-Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' passed (110.750 seconds).
-Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' passed (69.837 seconds).
-	 Executed 3 tests, with 0 failures (0 unexpected) in 211.829 (211.831) seconds
-	 Executed 5 tests, with 0 failures (0 unexpected) in 419.597 (419.626) seconds
-	 Executed 5 tests, with 0 failures (0 unexpected) in 419.597 (419.628) seconds
+141 |                     print("DIAG| \(route)\(noScroll ? " (no scroll)" : "") '\(name)' still there after the finger tap at \(out.frame), value=\(String(describing: out.value)) screen=\(UIScreen.main.bounds)")
+142 |                     for line in app.debugDescription.split(separator: "\n").prefix(30) { print("DIAG| after-tap tree \(line.prefix(170))") }
+Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' passed (143.093 seconds).
+Test Case '-[HandyToolsUITests.LiveToolTests testPlayingASleepSoundDoesNotCrash]' passed (30.003 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 173.096 (173.113) seconds
+Test Case '-[HandyToolsUITests.MultiPhotoTests testAPhotoHandedToTheScrubberShowsUp]' passed (24.845 seconds).
+Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' passed (118.241 seconds).
+Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' passed (79.562 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 222.648 (222.653) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 395.744 (395.775) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 395.744 (395.777) seconds
 ** TEST SUCCEEDED **
