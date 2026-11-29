@@ -9,7 +9,7 @@ final class ToolSmokeTests: XCTestCase {
     /// is missing here — until 21 Nov this list had 25 of 65, so 40 tools were never opened by any test.
     static let toolIDs = [
         "studio", "procam", "video", "formatfix", "fitit", "scrub", "identify", "stitch",
-        "qrwifi", "cleaner", "scan", "datagrab", "pdfredact", "sorted", "memory", "warranty",
+        "qrwifi", "cleaner", "shrinkvideos", "shrinkphotos", "scan", "datagrab", "pdfredact", "sorted", "memory", "warranty",
         "textstudio", "thinking", "medreminder", "pricewatch", "planner", "brief", "daydiary", "untangle",
         "menu", "cards", "pdfannotate", "pdfconvert", "pdfpages", "pdfsign", "pdfprotect", "pdfsearchable",
         "pdfform", "zipmaker", "celebrate", "animate", "collage", "faceemoji", "comicstrip", "sticker",

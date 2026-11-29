@@ -596,10 +596,16 @@ final class PromiseTests: XCTestCase {
         // Each one in turn: tap 8% from its bottom, then 8% from its top; it, and only it, gets picked and unpicked.
         for (n, c) in shown.prefix(6).enumerated() {
             for dy in [0.92, 0.08] {
-                let others = shown.filter { $0.frame != c.frame }
+                // 29 Nov DIAG: the "other photo" reported was photo 1 itself (centre 81,229; picked, it grows 107→110 pt) —
+                // the elements are re-found by position in the list, so a frame captured before the tap no longer told
+                // them apart. Compare by where each photo's centre is instead: picked photos more than 20 pt from the
+                // tapped photo's centre are the wrong ones.
+                let tapped = CGPoint(x: c.frame.midX, y: c.frame.midY)
                 c.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: dy)).tap()
                 XCTAssertTrue(c.isSelected, "tapping photo \(n + 1) at \(Int(dy * 100))% down didn't pick it")
-                let wrong = others.filter(\.isSelected).map { "\(Int($0.frame.midX)),\(Int($0.frame.midY))" }
+                let now = (0..<min(cells.count, 12)).map { cells.element(boundBy: $0) }
+                let wrong = now.filter { $0.isSelected && hypot($0.frame.midX - tapped.x, $0.frame.midY - tapped.y) > 20 }
+                    .map { "\(Int($0.frame.midX)),\(Int($0.frame.midY))" }
                 if !wrong.isEmpty {
                     // 29 Nov (first run on iPhone 17): say where every photo is, which one was tapped where, and what
                     // the sideways-swipe picker recorded, so a real double pick can be told from a query mix-up.
