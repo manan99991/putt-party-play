@@ -54,7 +54,25 @@ enum ContactsBin {
     static let note = "Deleted contacts are kept for 30 days — Contacts › Recently deleted puts them back."
 }
 
-/// The one line shown after anything in Photos is deleted: nothing is gone for good.
+/// The note shown after anything is deleted: nothing is gone for good (28 Nov). One banner for the whole app, with
+/// "Don't show this for a month" — ticked, no delete shows it for 30 days, then it comes back once as a reminder.
 enum DeletedNote {
+    enum Kind { case photos, contacts }
     static let photos = "They're in Recently Deleted in Photos for 30 days — you can get them back anytime."
+    static let snoozeKey = "deletednote.snoozedUntil"
+    static var snoozed: Bool { Date().timeIntervalSince1970 < UserDefaults.standard.double(forKey: snoozeKey) }
+    static func snoozeForAMonth(now: Date = Date()) {
+        UserDefaults.standard.set(now.addingTimeInterval(30 * 86_400).timeIntervalSince1970, forKey: snoozeKey)
+    }
+    static func text(_ k: Kind) -> String { k == .photos ? photos : ContactsBin.note }
+    /// Call after any successful delete. Does nothing while the note is snoozed.
+    static func show(_ k: Kind) {
+        guard !snoozed else { return }
+        DispatchQueue.main.async { NotificationCenter.default.post(name: .filesDeleted, object: text(k)) }
+    }
+}
+
+extension Notification.Name {
+    /// Something was deleted: the app-wide "nothing is gone for good" banner shows (see DeletedNote).
+    static let filesDeleted = Notification.Name("handytools.filesDeleted")
 }

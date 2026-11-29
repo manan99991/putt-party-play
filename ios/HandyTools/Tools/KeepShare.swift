@@ -181,7 +181,8 @@ struct KeepShare: View {
         do {
             try await PHPhotoLibrary.shared().performChanges { PHAssetChangeRequest.deleteAssets(found) }
             originalGone = true
-            note = L("It's in Recently Deleted for 30 days if you change your mind.")
+            note = L("The original is deleted.")
+            DeletedNote.show(.photos)
         } catch {
             note = L("The original was kept.")
         }

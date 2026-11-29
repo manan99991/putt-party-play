@@ -198,7 +198,7 @@ struct CleanerView: View {
                 selected.subtract(ids)
                 extraRows = extraRows.map { PhotoCleaner.PlanRow(id: $0.id, title: $0.title, why: $0.why, items: $0.items.filter { !ids.contains($0.id) }) }
                 cleanedBytes += freed
-                note = L(DeletedNote.photos)
+                DeletedNote.show(.photos)
                 HandyHaptics.success()
             }
         }
@@ -432,7 +432,7 @@ struct CleanerView: View {
                 items.removeAll { ids.contains($0.id) }
                 CleanerIndex.shared.remove(ids: ids)
                 selected = []
-                note = "Done — removed from your library. " + L(DeletedNote.photos)
+                note = "Done — removed from your library."; DeletedNote.show(.photos)
                 HandyHaptics.success()
             }
         }

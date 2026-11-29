@@ -269,7 +269,7 @@ struct VaultView: View {
                 guard status == .authorized else { await MainActor.run { toast = "Saved to the vault. To delete originals, allow full Photos access in Settings." }; return }
                 let assets = PHAsset.fetchAssets(withLocalIdentifiers: [id], options: nil)
                 try? await PHPhotoLibrary.shared().performChanges { PHAssetChangeRequest.deleteAssets(assets) }
-                await MainActor.run { toast = "Moved into the vault — original deleted from Photos (it sits in Recently Deleted for 30 days)." }
+                await MainActor.run { toast = "Moved into the vault — original deleted from Photos."; DeletedNote.show(.photos) }
             }
         }
     }

@@ -26,3 +26,17 @@ final class ContactsBinTests: XCTestCase {
         XCTAssertFalse(fm.fileExists(atPath: old.path), "a card past 30 days wasn't cleared")
     }
 }
+
+/// "Don't show this for a month" (28 Nov): ticked, the note stays quiet for 30 days, then shows again.
+final class DeletedNoteTests: XCTestCase {
+    func testSnoozeLastsAMonth() {
+        let d = UserDefaults.standard
+        let saved = d.double(forKey: DeletedNote.snoozeKey); defer { d.set(saved, forKey: DeletedNote.snoozeKey) }
+        d.removeObject(forKey: DeletedNote.snoozeKey)
+        XCTAssertFalse(DeletedNote.snoozed)
+        DeletedNote.snoozeForAMonth()
+        XCTAssertTrue(DeletedNote.snoozed)
+        DeletedNote.snoozeForAMonth(now: Date().addingTimeInterval(-31 * 86_400))   // ticked 31 days ago
+        XCTAssertFalse(DeletedNote.snoozed, "the note should come back after a month")
+    }
+}

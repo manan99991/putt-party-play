@@ -493,7 +493,8 @@ struct ContactResultsView: View {
             try ContactBook.delete(ids)
             for id in ids { tags[id] = nil }
             ContactTags.save(tags)
-            note = "Deleted \(ids.count) contact\(ids.count == 1 ? "" : "s"). " + L(ContactsBin.note)
+            note = "Deleted \(ids.count) contact\(ids.count == 1 ? "" : "s")."
+            DeletedNote.show(.contacts)
             NotificationCenter.default.post(name: .contactsBinChanged, object: nil)
             Task { await reload() }
         } catch { note = "Couldn't delete — some accounts (like a work directory) don't allow it." }

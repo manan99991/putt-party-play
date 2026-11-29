@@ -45,6 +45,7 @@ struct TenzyApp: App {
             .overlay(alignment: .top) {
                 if let r = crashReport { CrashBanner(summary: r) { crashReport = nil } }
             }
+            .overlay(alignment: .bottom) { DeletedBanner() }   // after any delete: nothing is gone for good
             .copyToastHost()   // one shared "Copied" confirmation for every tool
             .onChange(of: phase) { _, p in
                 // A button outside the app (Control Center, Lock Screen, a Shortcuts automation) asked for something.

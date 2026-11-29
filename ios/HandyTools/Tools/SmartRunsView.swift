@@ -692,8 +692,9 @@ struct SmartVideosReview: View {
                     Button(role: .destructive) {
                         Task {
                             let ok = await store.deleteOriginals()
-                            done = ok ? "\(L("Originals deleted. iPhone keeps them in Recently Deleted for 30 days; empty it there to get the space back now."))"
+                            done = ok ? L("Originals deleted. Empty Recently Deleted in Photos to get the space back now.")
                                       : L("The originals were kept.")
+                            if ok { DeletedNote.show(.photos) }
                         }
                     } label: { Text("\(L("Delete the")) \(saved.count) \(L(saved.count == 1 ? "original" : "originals")) · \(L("frees")) \(SmartVideos.bytes(saved.map(\.saving).reduce(0, +)))").frame(maxWidth: .infinity) }
                         .secondaryButton().accessibilityIdentifier("smartvideos-delete")
@@ -761,6 +762,7 @@ struct SmartTidyReview: View {
                         Task {
                             if let freed = await store.deleteTidy() {
                                 done = "\(L("Deleted — frees")) \(PhotoCleaner.format(freed)) \(L("once Recently Deleted is emptied (or by itself in 30 days)."))"
+                                DeletedNote.show(.photos)
                                 HandyHaptics.success()
                             }
                         }

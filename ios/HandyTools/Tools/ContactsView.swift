@@ -299,7 +299,7 @@ struct ContactsView: View {
         Task {
             do {
                 try await Task.detached { try ContactsEngine.merge(g) }.value
-                await MainActor.run { busy = false; HandyHaptics.success(); NotificationCenter.default.post(name: .contactsBinChanged, object: nil); scan() }
+                await MainActor.run { busy = false; HandyHaptics.success(); NotificationCenter.default.post(name: .contactsBinChanged, object: nil); DeletedNote.show(.contacts); scan() }
             } catch {
                 await MainActor.run { self.error = "Couldn't merge those contacts."; busy = false }
             }
@@ -319,7 +319,7 @@ struct ContactsView: View {
             }
             await MainActor.run {
                 busy = false; mergeProgress = nil
-                NotificationCenter.default.post(name: .contactsBinChanged, object: nil)
+                NotificationCenter.default.post(name: .contactsBinChanged, object: nil); DeletedNote.show(.contacts)
                 if failed > 0 { self.error = "\(failed) group\(failed == 1 ? "" : "s") couldn't be merged. The rest were." }
                 else { HandyHaptics.success() }
                 scan()
@@ -397,7 +397,7 @@ private struct ContactsTidySheet: View {
         let ids = group.recs.map(\.id)
         Task {
             try? await Task.detached { try ContactsEngine.delete(ids: ids) }.value
-            await MainActor.run { busy = false; HandyHaptics.success(); NotificationCenter.default.post(name: .contactsBinChanged, object: nil); onChanged(); dismiss() }
+            await MainActor.run { busy = false; HandyHaptics.success(); NotificationCenter.default.post(name: .contactsBinChanged, object: nil); DeletedNote.show(.contacts); onChanged(); dismiss() }
         }
     }
 }
