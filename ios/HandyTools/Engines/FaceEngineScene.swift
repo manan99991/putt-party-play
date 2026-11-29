@@ -107,10 +107,33 @@ extension FaceFun {
             if uy < 0 { ux = -ux; uy = -uy }
             let c = CGPoint(x: CGFloat(e.cx) + ux * size * 0.05, y: H - CGFloat(e.cy) + uy * size * 0.05)
             let radius = big ? size * (1 + scale) * 0.95 : size * 1.6
-            if let w = k.apply(extent: rect, roiCallback: { _, _ in rect }, image: out.clampedToExtent(),
-                               arguments: [CIVector(cgPoint: c), radius, scale, 0.55]) { out = w.cropped(to: rect) }
+            guard let w = k.apply(extent: rect, roiCallback: { _, _ in rect }, image: out.clampedToExtent(),
+                                  arguments: [CIVector(cgPoint: c), radius, scale, 0.55])?.cropped(to: rect) else { continue }
+            if big, let head = k.apply(extent: rect, roiCallback: { _, _ in rect }, image: headMask(p).clampedToExtent(),
+                                       arguments: [CIVector(cgPoint: c), radius, scale, 0.55])?.cropped(to: rect) {
+                // 29 Nov reel (Manan: "face zooming"): only the head grows. The grown head is laid over the picture as
+                // filmed, so the room, the shoulders and the frame round it stay still instead of swelling with it.
+                let soft = head.applyingFilter("CIMorphologyMaximum", parameters: [kCIInputRadiusKey: max(1, size * 0.03)])
+                    .clampedToExtent().applyingGaussianBlur(sigma: Double(max(1, size * 0.025))).cropped(to: rect)
+                out = w.applyingFilter("CIBlendWithMask", parameters: [kCIInputBackgroundImageKey: out, kCIInputMaskImageKey: soft]).cropped(to: rect)
+            } else {
+                out = w
+            }
         }
         return out
+    }
+
+    /// The head as one mask: hair and face skin together.
+    static func headMask(_ p: Parts) -> CIImage {
+        p.hair.applyingFilter("CIAdditionCompositing", parameters: [kCIInputBackgroundImageKey: p.face]).applyingFilter("CIColorClamp").cropped(to: p.hair.extent)
+    }
+
+    /// A round area made `scale` times larger evenly (an eye stays an eye, just bigger), easing back by its edge.
+    static func magnify(_ img: CIImage, at c: CGPoint, radius: CGFloat, scale: CGFloat) -> CIImage {
+        let rect = img.extent
+        guard let k = scaleKernel, radius > 2 else { return img }
+        return k.apply(extent: rect, roiCallback: { _, _ in rect }, image: img.clampedToExtent(),
+                       arguments: [CIVector(cgPoint: c), radius, scale, 0.45])?.cropped(to: rect) ?? img
     }
 
     // MARK: - Bald (every head, faces turned away included)
