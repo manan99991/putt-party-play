@@ -1,1 +1,6 @@
 == controls (results)
+<unknown>:0: error: -[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdge] : Application 'com.tenzy.toolkit' does not have a process ID
+Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdge]' failed (486.949 seconds).
+	 Executed 1 test, with 1 failure (0 unexpected) in 486.949 (487.004) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 486.949 (487.012) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 486.949 (487.020) seconds
