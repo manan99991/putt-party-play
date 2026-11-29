@@ -908,7 +908,11 @@ final class PromiseTests: XCTestCase {
         if (on.value as? String) != "1" { on.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap() }
         sleep(1)
         app.staticTexts["Smart autoruns"].firstMatch.tap()   // a harmless tap lets the monitor answer a permission alert
-        XCTAssertTrue(NSPredicate(format: "value == '1'").evaluate(with: on), "the receipts autorun didn't switch on")
+        // 29 Nov: switching on asks for notifications; the switch shows on once that prompt is answered, which the
+        // monitor does on the harmless tap — so wait for it rather than read it the same instant.
+        let switchedOn = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == '1'"), object: on)
+        XCTAssertEqual(XCTWaiter().wait(for: [switchedOn], timeout: 8), .completed,
+                       "the receipts autorun didn't switch on (value \(on.value ?? "nil")) — \(Self.onScreen(app))")
         let test = any["smartrun-test-receipts"].firstMatch
         XCTAssertTrue(test.waitForExistence(timeout: 10))
         test.tap()
