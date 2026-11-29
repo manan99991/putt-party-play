@@ -104,7 +104,7 @@ fun SheetsScreen(onBack: () -> Unit) {
                             TextButton({ renaming = null }) { Text(com.handytools.app.I18n.t("Cancel")) }
                         }
                     } else if (deleting == key) {
-                        Text(com.handytools.app.I18n.t("Delete this sheet? Its entries are removed from this phone. This can't be undone."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                        Text(com.handytools.app.I18n.t("Delete this sheet? It goes to Recently deleted for 30 days."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                         Row {
                             TextButton({ SheetStore.delete(ctx, s); note = "Deleted ${s.name}."; deleting = null; reload() }) { Text("Delete ${s.name}", color = MaterialTheme.colorScheme.error) }
                             TextButton({ deleting = null }) { Text(com.handytools.app.I18n.t("Keep it")) }

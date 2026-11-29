@@ -21098,5 +21098,15 @@
   "ja": "容量、縮小、バッテリー、ネットワーク、ライト",
   "pt": "Espaço, reduzir, bateria, rede e luz",
   "zh": "空间、缩小、电池、网络和手电筒"
+ },
+ "Delete this sheet? It goes to Recently deleted for 30 days.": {
+  "de": "Diese Tabelle löschen? Sie kommt 30 Tage in „Zuletzt gelöscht“.",
+  "es": "¿Eliminar esta hoja? Se guarda 30 días en Eliminado recientemente.",
+  "fr": "Supprimer cette feuille ? Elle va dans Supprimés récemment pendant 30 jours.",
+  "hi": "यह शीट हटाएँ? यह 30 दिन हाल ही में हटाए गए में रहेगी।",
+  "it": "Eliminare questo foglio? Va in Eliminati di recente per 30 giorni.",
+  "ja": "このシートを削除しますか？「最近削除した項目」に30日間残ります。",
+  "pt": "Apagar esta folha? Vai para Apagados recentemente durante 30 dias.",
+  "zh": "删除此表格？它会在“最近删除”中保留 30 天。"
  }
 }

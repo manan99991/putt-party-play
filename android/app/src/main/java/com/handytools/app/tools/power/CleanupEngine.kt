@@ -288,8 +288,22 @@ internal object CleanupEngine {
         return out.toList()
     }
 
-    /** Delete contacts that have neither a name nor a number. There is no contacts trash, so the caller confirms first. */
+    /**
+     * Delete contacts that have neither a name nor a number. Android has no contacts trash, so a card of each goes into
+     * Tenzy's Recently deleted first (30 days, Settings › Recently deleted puts them back) — never deleted for good.
+     */
     fun deleteEmpty(ctx: Context, recs: List<ContactRec>): Int {
+        val keys = recs.mapNotNull { it.lookupKey }
+        if (keys.isNotEmpty()) {
+            val card = runCatching {
+                val u = Uri.withAppendedPath(ContactsContract.Contacts.CONTENT_MULTI_VCARD_URI, Uri.encode(keys.joinToString(":")))
+                ctx.contentResolver.openInputStream(u)?.use { it.readBytes() }
+            }.getOrNull()
+            // No card, no delete: nothing goes without its copy.
+            if (card == null || card.isEmpty()) return 0
+            val f = java.io.File(ctx.cacheDir, "deleted-contacts-${System.currentTimeMillis()}.vcf").also { it.writeBytes(card) }
+            com.handytools.app.tools.bin.AppBin.keep(ctx, "contacts", "${keys.size} contact${if (keys.size == 1) "" else "s"}", null, files = listOf(f))
+        }
         var n = 0
         recs.forEach { r ->
             val lk = r.lookupKey ?: return@forEach

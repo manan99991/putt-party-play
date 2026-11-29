@@ -81,6 +81,16 @@ object AppBin {
     /** Puts it back where it was, files first. The entry goes only when that worked. */
     fun restore(ctx: Context, e: Entry): Boolean {
         val dir = File(root(ctx), e.id)
+        // Contacts come back through the phone's own Contacts app: it opens the saved card and the person taps Import.
+        if (e.kind == "contacts") {
+            val card = dir.listFiles()?.firstOrNull { it.extension == "vcf" } ?: return false
+            val u = runCatching { androidx.core.content.FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", card) }.getOrNull() ?: return false
+            val ok = runCatching {
+                ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW).setDataAndType(u, "text/x-vcard")
+                    .addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION or android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+            }.isSuccess
+            return ok   // kept in the bin until 30 days, in case the import is cancelled
+        }
         for ((name, where) in e.files) {
             val dst = File(ctx.filesDir, where)
             if (dst.exists()) continue
@@ -110,7 +120,7 @@ object AppBin {
 
     fun label(kind: String): String = when (kind) {
         "tool" -> "Helper"; "result" -> "Result"; "voiceNote" -> "Voice note"; "receipt" -> "Receipt"
-        "invoice" -> "Invoice"; "sheet" -> "Sheet"; else -> "Item"
+        "invoice" -> "Invoice"; "sheet" -> "Sheet"; "contacts" -> "Contacts"; else -> "Item"
     }
 
     private fun save(ctx: Context, list: List<Entry>) {
