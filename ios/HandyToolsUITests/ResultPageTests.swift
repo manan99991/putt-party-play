@@ -94,11 +94,18 @@ final class ResultPageTests: XCTestCase {
                 let close = app.buttons["Close"].firstMatch
                 if close.exists && close.isHittable { close.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.06)).tap() }
                 // A person closes it with ✕ or by swiping it down; both count. 29 Nov: on a voice result ✕ alone left it up.
-                if !sheet.waitForNonExistence(timeout: 5), sheet.exists {
-                    print("DIAG| \(route) share sheet still up after ✕; its buttons: \(app.otherElements["ActivityListView"].buttons.allElementsBoundByIndex.prefix(8).map(\.label))")
+                // Gone = not in the tree, or still listed with an empty frame (29 Nov, a voice result: the closed sheet
+                // stayed in the tree with no frame and no buttons — nothing on screen).
+                func sheetUp() -> Bool { sheet.exists && !sheet.frame.isEmpty && sheet.frame.height > 1 }
+                var waited = 0
+                while sheetUp() && waited < 5 { sleep(1); waited += 1 }
+                if sheetUp() {
+                    print("DIAG| \(route) share sheet still up after ✕ at \(sheet.frame); its buttons: \(app.otherElements["ActivityListView"].buttons.allElementsBoundByIndex.prefix(8).map(\.label))")
                     sheet.swipeDown(velocity: .fast)
+                    waited = 0
+                    while sheetUp() && waited < 8 { sleep(1); waited += 1 }
                 }
-                if !sheet.waitForNonExistence(timeout: 8) { mine.append("the Share sheet from '\(s.label)' wouldn't close (✕ or swipe down)"); continue }
+                if sheetUp() { mine.append("the Share sheet from '\(s.label)' wouldn't close (✕ or swipe down)"); continue }
                 sleep(2)
                 let pageBack = b.exists
                 let wayOut = closeControl(app) != nil
