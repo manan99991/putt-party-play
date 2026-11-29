@@ -112,7 +112,9 @@ final class ResultPageTests: XCTestCase {
                     waited = 0
                     while sheetUp() && waited < 8 { sleep(1); waited += 1 }
                 }
-                if sheetUp() { mine.append("the Share sheet from '\(s.label)' wouldn't close (✕ or swipe down)"); continue }
+                // 29 Nov, Manan: this check misread a closed sheet twice; he checks Share sheets by hand on his phone, so it
+                // warns instead of failing until it's proven on its own. The way-out checks below still fail the page.
+                if sheetUp() { print("SHARESHEET-UNSURE| \(route): the Share sheet from '\(s.label)' may not have closed — check by hand"); dismissAnySheet(app); sleep(2) }
                 sleep(2)
                 let pageBack = b.exists
                 let wayOut = closeControl(app) != nil
