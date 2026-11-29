@@ -181,6 +181,7 @@ class MainActivity : ComponentActivity() {
                     composable("settings") { SettingsScreen(onOpen = { openTool(it) }) }
                     composable("alltools") { com.handytools.app.ui.AllToolsScreen(onOpen = { openTool(it) }) }
                     composable("privacy") { PrivacyScreen() }
+                    composable("recentlydeleted") { com.handytools.app.tools.bin.RecentlyDeletedScreen() }
                     composable("onboarding2") { OnboardingScreen(startPage = 1, onDone = { nav.navigate("home") }, onSeePro = { nav.navigate("paywall") }) }
                     composable("onboarding3") { OnboardingScreen(startPage = 2, onDone = { nav.navigate("home") }, onSeePro = { nav.navigate("paywall") }) }
                     composable("paywall") {
@@ -267,6 +268,8 @@ class MainActivity : ComponentActivity() {
                     // CI screenshot route: static ring preview, no alarm or service involved.
                     composable("ring") { AlarmRingPreview() }
                 }
+                // After any delete: where it went and that it can come back (overlays every screen).
+                com.handytools.app.tools.bin.DeletedNoticeHost()
                 // Offer to send a crash report saved from a previous run (overlays the start screen).
                 com.handytools.app.ui.CrashReportPrompt()
                 }

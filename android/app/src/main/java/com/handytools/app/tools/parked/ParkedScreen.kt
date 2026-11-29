@@ -169,6 +169,15 @@ fun ParkedScreen() {
                     if (note.isNotBlank()) {
                         Text(note, color = Handy.palette.textSecondary, textAlign = TextAlign.Center)
                     }
+                    // An old pin may be from before the last drive (29 Nov, Manan: a 5-day-old pin while the car was home).
+                    val at = prefs.getLong("at", 0L)
+                    if (at > 0 && System.currentTimeMillis() - at > 12 * 3_600_000L) {
+                        Spacer(Modifier.size(8.dp))
+                        Text(
+                            com.handytools.app.I18n.t("Saved a while ago. Moved the car since? Clear the pin and save it again at your car."),
+                            color = HandyColors.Amber, fontSize = 13.sp, textAlign = TextAlign.Center
+                        )
+                    }
                     Text(
                         if (distM.isNaN()) "Getting a GPS fix — step outside if it's slow."
                         else "to your parking pin",
@@ -215,5 +224,14 @@ fun ParkedScreen() {
     }
 }
 
-private fun formatDistance(m: Float): String =
-    if (m < 1000) "${m.roundToInt()} m" else "%.1f km".format(m / 1000f)
+/** Miles and feet where road signs use them (US, UK, Liberia, Myanmar), metres and km elsewhere (29 Nov, Manan: km on a US phone). */
+internal fun usesMiles(country: String = java.util.Locale.getDefault().country): Boolean =
+    country.uppercase() in setOf("US", "GB", "LR", "MM", "PR", "VI", "GU", "AS", "MP")
+
+private fun formatDistance(m: Float): String {
+    if (usesMiles()) {
+        val ft = m * 3.28084f
+        return if (ft < 1000) "${ft.roundToInt()} ft" else "%.1f mi".format(m / 1609.344f)
+    }
+    return if (m < 1000) "${m.roundToInt()} m" else "%.1f km".format(m / 1000f)
+}

@@ -74,7 +74,7 @@ object VoiceNotes {
     }
 
     fun delete(ctx: Context, note: VoiceNote) {
-        try { File(note.path).delete() } catch (_: Exception) {}
+        com.handytools.app.tools.bin.AppBin.keep(ctx, "voiceNote", note.title, index(ctx), "id", note.id, listOf(File(note.path)))
         save(ctx, load(ctx).filter { it.id != note.id })
     }
 

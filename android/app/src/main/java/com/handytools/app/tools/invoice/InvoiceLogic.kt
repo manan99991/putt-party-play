@@ -102,7 +102,10 @@ object InvoiceStore {
         p.edit().putInt(key, p.getInt(key, 0) + 1).apply()
     }
     fun setPaid(ctx: Context, id: String, paid: Boolean) = save(ctx, load(ctx).map { if (it.id == id) it.copy(paid = paid) else it })
-    fun remove(ctx: Context, id: String) = save(ctx, load(ctx).filterNot { it.id == id })
+    fun remove(ctx: Context, id: String) {
+        load(ctx).firstOrNull { it.id == id }?.let { com.handytools.app.tools.bin.AppBin.keep(ctx, "invoice", "${it.number} ${it.to}".trim(), file(ctx), "id", id) }
+        save(ctx, load(ctx).filterNot { it.id == id })
+    }
 
     /** Made this month — counted when made. */
     fun madeThisMonth(ctx: Context, now: Long = System.currentTimeMillis()): Int =

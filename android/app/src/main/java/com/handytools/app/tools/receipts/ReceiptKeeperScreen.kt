@@ -135,7 +135,7 @@ fun ReceiptKeeperScreen() {
     }
 
     fun delete(r: Receipt) {
-        runCatching { File(r.imagePath).delete() }
+        com.handytools.app.tools.bin.AppBin.keep(ctx, "receipt", "${r.merchant} ${r.total}".trim(), File(ctx.filesDir, "receipts.json"), "id", r.id, listOf(File(r.imagePath)))
         receipts.remove(r); persist()
     }
 

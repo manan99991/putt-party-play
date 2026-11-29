@@ -234,7 +234,7 @@ fun BuilderScreen() {
             Text(com.handytools.app.I18n.t("My tools"), style = MaterialTheme.typography.headlineSmall)
             if (mine.isEmpty()) Text(com.handytools.app.I18n.t("Nothing saved yet. Build one from the start screen and it lands here."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
             mine.toList().forEach { c ->
-                ChainRow(c, onRun = { running = c }, onEdit = { editHint = null; editing = c }, onCopy = { copy(ctx, c); note = "Copied. Paste it into Tenzy on another phone." }, onLink = { linking = c }, onDelete = { mine.removeAll { it.id == c.id }; saveAll() },
+                ChainRow(c, onRun = { running = c }, onEdit = { editHint = null; editing = c }, onCopy = { copy(ctx, c); note = "Copied. Paste it into Tenzy on another phone." }, onLink = { linking = c }, onDelete = { com.handytools.app.tools.bin.AppBin.keep(ctx, "tool", c.name, java.io.File(ctx.filesDir, "builder-chains.json"), "id", c.id); mine.removeAll { it.id == c.id }; saveAll() },
                     onRename = { newName = c.name; renaming = c },
                     onTop = if (mine.firstOrNull()?.id == c.id) null else ({ mine.removeAll { it.id == c.id }; mine.add(0, c); saveAll(); note = "${c.name} is now first." }),
                     onPin = { note = if (pinToHome(ctx, c)) "Follow the phone's prompt to put ${c.name} on your Home screen." else "This phone's Home screen doesn't take shortcuts from apps." },

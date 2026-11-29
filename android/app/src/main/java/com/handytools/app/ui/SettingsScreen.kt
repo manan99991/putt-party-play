@@ -33,6 +33,7 @@ import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Apps
 import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.Restore
 import androidx.compose.material.icons.outlined.Mail
 import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material.icons.outlined.Tune
@@ -129,6 +130,7 @@ fun SettingsScreen(onOpen: (String) -> Unit) {
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 )
             }
+            SettingsRow(Icons.Outlined.Restore, com.handytools.app.I18n.t("Recently deleted"), com.handytools.app.I18n.t("Put back anything from the last 30 days")) { onOpen("recentlydeleted") }
             SettingsRow(Icons.Outlined.Lock, "Privacy", "What stays on your phone (everything)") { onOpen("privacy") }
 
             Spacer(Modifier.height(HandyTokens.Space24))

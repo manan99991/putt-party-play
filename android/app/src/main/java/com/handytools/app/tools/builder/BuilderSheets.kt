@@ -58,7 +58,7 @@ object SheetStore {
         return runCatching { sheet.file.writeText(next) }.isSuccess
     }
 
-    fun delete(sheet: Sheet) { runCatching { sheet.file.delete() } }
+    fun delete(ctx: Context, sheet: Sheet) { com.handytools.app.tools.bin.AppBin.keep(ctx, "sheet", sheet.file.nameWithoutExtension, null, files = listOf(sheet.file)) }
 }
 
 @Composable
@@ -106,7 +106,7 @@ fun SheetsScreen(onBack: () -> Unit) {
                     } else if (deleting == key) {
                         Text(com.handytools.app.I18n.t("Delete this sheet? Its entries are removed from this phone. This can't be undone."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                         Row {
-                            TextButton({ SheetStore.delete(s); note = "Deleted ${s.name}."; deleting = null; reload() }) { Text("Delete ${s.name}", color = MaterialTheme.colorScheme.error) }
+                            TextButton({ SheetStore.delete(ctx, s); note = "Deleted ${s.name}."; deleting = null; reload() }) { Text("Delete ${s.name}", color = MaterialTheme.colorScheme.error) }
                             TextButton({ deleting = null }) { Text(com.handytools.app.I18n.t("Keep it")) }
                         }
                     } else com.handytools.app.ui.ChipRow {

@@ -55,7 +55,7 @@ fun GpsDashboardToolScreen() {
     var fix by remember { mutableStateOf<Location?>(null) }
     var locationOff by remember { mutableStateOf(false) }
     // US users read mph first; the row below always shows km/h too.
-    val metricFirst = remember { !Locale.getDefault().country.equals("US", true) }
+    val metricFirst = remember { !com.handytools.app.tools.parked.usesMiles() }
 
     val permLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted = it }
     val listener = remember { LocationListener { loc -> fix = loc } }

@@ -109,8 +109,13 @@ object RunHistory {
         }
     }
 
-    fun remove(ctx: Context, item: HistoryItem) { home(ctx, item.id).deleteRecursively(); save(ctx, all(ctx).filter { it.id != item.id }) }
-    fun clear(ctx: Context) { all(ctx).forEach { home(ctx, it.id).deleteRecursively() }; save(ctx, emptyList()) }
+    fun remove(ctx: Context, item: HistoryItem) { bin(ctx, item); save(ctx, all(ctx).filter { it.id != item.id }) }
+    fun clear(ctx: Context) { all(ctx).forEach { bin(ctx, it) }; save(ctx, emptyList()) }
+    /** Into Recently deleted, with its folder of files (29 Nov). */
+    private fun bin(ctx: Context, item: HistoryItem) {
+        com.handytools.app.tools.bin.AppBin.keep(ctx, "result", item.tool, index(ctx), "id", item.id, listOf(home(ctx, item.id)))
+        home(ctx, item.id).deleteRecursively()
+    }
 
     /** "3 files · 2.1 MB", "JPG · 640 KB" or the first words of a text result. */
     fun summary(ctx: Context, item: HistoryItem): String {
