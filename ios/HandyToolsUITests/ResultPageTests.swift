@@ -29,7 +29,7 @@ final class ResultPageTests: XCTestCase {
     func testToolPages3() { check(Self.slice(Self.tools, 2, of: 4)) }
     func testToolPages4() { check(Self.slice(Self.tools, 3, of: 4)) }
     /// A few of the pages the 29 Nov run flagged, for a quick repro with the DIAG lines (~6 min).
-    func testFlaggedSample() { check(["run-video-chat", "speechnotes", "run-video-fast", "warranty", "run-photo-to-pdf"]) }
+    func testFlaggedSample() { check(["run-video-chat", "warranty"]) }
 
     private let finishes = ["run-result", "run-steplog", "idcopy-result", "pdf-size-check", "video-speed-check", "video-size-check", "passport-score"]
     /// Buttons that hand the result somewhere: these are the ones that open a Share sheet.
@@ -117,6 +117,7 @@ final class ResultPageTests: XCTestCase {
                 var waited = 0
                 while !sheetGone() && waited < 5 { waited += 1 }
                 if sheetUp() {
+                    shot(app, "\(route)-1-after-close")
                     print("DIAG| \(route) share sheet still up after ✕ at \(sheet.frame) hittable=\(sheet.isHittable) pageButtonHittable=\(b.isHittable); its buttons: \(sheet.buttons.allElementsBoundByIndex.prefix(8).map(\.label))")
                     // Swipe the screen down from the sheet's grabber, as a thumb would — not via the element, which
                     // XCUITest refuses when it thinks the sheet is off screen.
@@ -153,7 +154,7 @@ final class ResultPageTests: XCTestCase {
                 // 29 Nov: on every page that had a Share sheet, the first finger tap on Done hit nothing ("touches 0") but
                 // XCUITest's own tap a moment later left. Log whether the old sheet is still in the tree right before the tap.
                 let leftover = app.otherElements["ActivityListView"].firstMatch
-                if leftover.exists { print("DIAG| \(route) before the final tap the Share sheet is still in the tree at \(leftover.frame) hittable=\(leftover.isHittable)") }
+                if leftover.exists { shot(app, "\(route)-2-before-final-tap"); print("DIAG| \(route) before the final tap the Share sheet is still in the tree at \(leftover.frame) hittable=\(leftover.isHittable)") }
                 // A sheet a person can still see would be closed before tapping Done. Report it (Manan checks Share sheets
                 // by hand) and swipe it down; Done itself must still leave on the first tap.
                 if leftover.exists && leftover.isHittable {
@@ -265,6 +266,14 @@ final class ResultPageTests: XCTestCase {
         for label in ["Cancel", "Close", "Done"] where app.sheets.buttons[label].exists || app.alerts.buttons[label].exists {
             (app.sheets.buttons[label].exists ? app.sheets.buttons[label] : app.alerts.buttons[label]).firstMatch.tap(); return
         }
+    }
+
+    /// Saves what the screen shows as a PNG the CI publishes (the repro's facefun folder), so a person can see it.
+    private func shot(_ app: XCUIApplication, _ name: String) {
+        guard let dir = ProcessInfo.processInfo.environment["FACEFUN_OUT"] else { return }
+        try? FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
+        let safe = name.map { $0.isLetter || $0.isNumber || $0 == "-" ? $0 : "_" }
+        try? app.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: dir).appendingPathComponent("rp-\(String(safe)).png"))
     }
 
     private func snap(_ app: XCUIApplication, _ name: String) {
