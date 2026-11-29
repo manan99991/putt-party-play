@@ -44,6 +44,7 @@ class FaceFunEffect(private val people: People, private val id: String, private 
                         bB[i * 4] = b.b[0]; bB[i * 4 + 1] = b.b[1]; bB[i * 4 + 2] = b.b[2] }
                     3 -> { bA[i * 4] = b.a[0]; bA[i * 4 + 1] = h - b.a[1]; bA[i * 4 + 2] = b.a[2]; bB[i * 4] = b.b[0] }
                     4 -> { bA[i * 4] = h - b.a[0]; bA[i * 4 + 1] = b.a[1]; bB[i * 4 + 1] = b.b[1] }
+                    6 -> { bA[i * 4] = b.a[0]; bA[i * 4 + 1] = h - b.a[1]; bA[i * 4 + 2] = b.a[2]; bA[i * 4 + 3] = b.a[3]; bB[i * 4 + 1] = b.b[1] }
                 }
                 bB[i * 4 + 3] = b.kind.toFloat()
             }
@@ -106,6 +107,7 @@ uniform vec4 uEyes0; uniform vec4 uEyes1;
 uniform vec4 uMouth0; uniform vec4 uMouth1;
 uniform float uHasParts;
 uniform float uBald;
+uniform float uBigHead;
 uniform sampler2D uHair;
 uniform sampler2D uSkinTex;
 uniform sampler2D uFill;
@@ -160,6 +162,14 @@ vec2 bend(vec2 d, vec4 A, vec4 B) {
     float k = max(B.y, 0.05); float len = A.y;
     float sv = v < len * k ? v / k : v - len * (k - 1.0);
     return vec2(d.x, A.x + sv);
+  }
+  if (kind > 5.5) {
+    // An even scale (29 Nov reel, same as iPhone's tenzyScale): everything inside `inner` of the radius made `scale`
+    // times larger, easing back to the picture by the edge. An eye stays an eye; a head stays a head.
+    vec2 v = d - A.xy; float r = length(v) / max(A.z, 1.0);
+    if (r >= 1.0) return d;
+    float t = clamp((r - A.w) / (1.0 - A.w), 0.0, 1.0); t = t * t * (3.0 - 2.0 * t);
+    return A.xy + v * mix(1.0 / max(B.y, 0.05), 1.0, t);
   }
   // The bald crown: the forehead just above the brows drawn up over the top of the head, rounded off with shade, and
   // the hair that stands out beyond it replaced by what's beside it.
@@ -302,6 +312,12 @@ void main() {
             for (i in MAX_BENDS - 1 downTo 0) append("  q = bend(q, uA$i, uB$i);\n")
             append("""
   vec4 px = pick(q);
+  // Big head (29 Nov reel): only the grown head is laid over the picture as filmed, solid, so the room round it stays
+  // still. The head is hair + face skin from the parts map, read where the grown head came from.
+  if (uBigHead > 0.5 && uHasParts > 0.5) {
+    float h = clamp((texture2D(uHair, down(q)).r + texture2D(uSkinTex, down(q)).r) * 4.0 - 0.4, 0.0, 1.0);
+    px = mix(pick(p), px, h);
+  }
   vec3 col = px.rgb * baldShade;
   col = skin(col, q, uFaceC0, uFaceT0, uEyes0, uMouth0);
   col = skin(col, q, uFaceC1, uFaceT1, uEyes1, uMouth1);
@@ -360,6 +376,7 @@ void main() {
                 program.setSamplerTexIdUniform("uFill", fillTex, 4)
                 program.setFloatUniform("uHasParts", if (hasParts) 1f else 0f)
                 program.setFloatUniform("uBald", if (id == "bald") 1f else 0f)
+                program.setFloatUniform("uBigHead", if (id == "bighead") 1f else 0f)
                 for (j in 0 until 2) {
                     program.setFloatsUniform("uSkA$j", skulls.copyOfRange(j * 12, j * 12 + 4))
                     program.setFloatsUniform("uSkB$j", skulls.copyOfRange(j * 12 + 4, j * 12 + 8))

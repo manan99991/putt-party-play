@@ -82,7 +82,10 @@ class FaceFunTest {
     @Test fun theShaderGetsGlNumbers() {
         val u = FaceFunEffect.frameUniforms("bighead", listOf(upright), w, h, 1f, 0.7f)
         assertEquals(1, u.count)
-        assertEquals(1f, u.bendB[3])                                   // a bulge
+        assertEquals(6f, u.bendB[3])                                   // an even scale (29 Nov), not a bulge
+        assertTrue("big head grows the head", u.bendB[1] > 1.3f)
+        val eyes = FaceFunEffect.frameUniforms("bigeyes", listOf(upright), w, h, 1f, 0.7f)
+        assertEquals(2, eyes.count); assertEquals(6f, eyes.bendB[3]); assertTrue("big eyes are clearly bigger", eyes.bendB[1] >= 1.6f)
         val f = FaceFun.face(upright, w, h)
         assertEquals(h - f.point(f.center, up = f.height * 0.12f).y, u.bendA[1], 0.5f)   // y up
         assertEquals(0f, u.bendB[7])                                   // nothing after it

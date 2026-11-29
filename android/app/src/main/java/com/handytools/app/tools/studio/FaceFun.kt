@@ -107,13 +107,17 @@ object FaceFun {
     data class Bend(val kind: Int, val a: FloatArray, val b: FloatArray)
 
     private fun bulge(c: Pt, rx: Float, ry: Float, angle: Float, sx: Float, sy: Float) = Bend(1, floatArrayOf(c.x, c.y, rx, ry), floatArrayOf(angle, sx, sy))
+    /** Kind 6: an even scale round `c` (a = centre, radius, inner; b = -, scale). */
+    private fun scale(c: Pt, radius: Float, k: Float, inner: Float) = Bend(6, floatArrayOf(c.x, c.y, radius, inner), floatArrayOf(0f, k, 0f))
 
     /** The bends `id` puts on one face. `a` 0…1 is "How much"; `t` seconds makes a few of them move. */
     fun bends(id: String, f: Face, t: Float, a: Float, frameW: Int = 0, frameH: Int = 0): List<Bend> {
         fun s(lo: Float, hi: Float) = lo + (hi - lo) * a
         val c = f.center; val r = f.roll
         return when (id) {
-            "bighead" -> { val k = s(0.55f, 0.82f) * (1 + 0.05f * sin(t * 3)); listOf(bulge(f.point(c, up = f.height * 0.12f), f.width * 1.6f, f.height * 1.85f, r, k, k)) }
+            // 29 Nov reel: the whole head scaled evenly (the shader lays only the head over the picture), not bulged.
+            "bighead" -> { val k = s(1.45f, 1.75f) * (1 + 0.04f * sin(t * 3)); val head = max(f.width, f.height) * 0.95f
+                listOf(scale(f.point(c, up = f.height * 0.12f), head * (1 + k) * 0.95f, k, 0.55f)) }
             "tinyhead" -> listOf(bulge(f.point(c, up = f.height * 0.12f), f.width * 1.2f, f.height * 1.4f, r, -s(0.85f, 1.2f), -s(0.85f, 1.2f)))
             "balloon" -> { val p = s(0.62f, 0.86f) * (1 + 0.06f * sin(t * 2.4f)); listOf(bulge(f.point(c, up = f.height * 0.05f), f.width * 1.08f, f.height * 1.22f, r, p, p)) }
             "cone" -> listOf(Bend(2, floatArrayOf(f.brow.x, f.brow.y, f.height * 0.98f, f.width * 0.56f), floatArrayOf(r, s(0.5f, 1f), s(0.6f, 1f))))
@@ -124,7 +128,8 @@ object FaceFun {
                 bulge(f.eyeA, f.eyeDistance * 0.46f, f.eyeDistance * 0.38f, r, s(0.4f, 0.6f), s(0.4f, 0.6f)),
                 bulge(f.eyeB, f.eyeDistance * 0.46f, f.eyeDistance * 0.38f, r, s(0.4f, 0.6f), s(0.4f, 0.6f)))
             "bigmouth" -> listOf(bulge(f.mouth, f.mouthWidth * 1.5f, f.mouthWidth * 1.15f, r, s(0.62f, 0.86f), s(0.62f, 0.86f)))
-            "bigeyes" -> listOf(f.eyeA, f.eyeB).map { bulge(it, f.eyeDistance * 0.5f, f.eyeDistance * 0.5f, r, s(0.62f, 0.86f), s(0.62f, 0.86f)) }
+            // 29 Nov reel: the old bulge pulled the pupil over the whole eye (black discs); now the eye is scaled evenly.
+            "bigeyes" -> listOf(f.eyeA, f.eyeB).map { scale(it, f.eyeDistance * 0.48f, s(1.6f, 1.9f), 0.45f) }
             "tinyface" -> listOf(bulge(c, f.width * 0.7f, f.height * 0.8f, r, -s(0.9f, 1.2f), -s(0.9f, 1.2f)))
             "squish" -> listOf(bulge(c, f.width * 1.1f, f.height * 1.2f, r, s(0.45f, 0.7f), -s(0.8f, 1.15f)))
             "pinch" -> listOf(
