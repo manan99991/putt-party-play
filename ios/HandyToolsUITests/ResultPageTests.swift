@@ -29,7 +29,7 @@ final class ResultPageTests: XCTestCase {
     func testToolPages3() { check(Self.slice(Self.tools, 2, of: 4)) }
     func testToolPages4() { check(Self.slice(Self.tools, 3, of: 4)) }
     /// A few of the pages the 29 Nov run flagged, for a quick repro with the DIAG lines (~6 min).
-    func testFlaggedSample() { check(["run-video-chat", "warranty"]) }
+    func testFlaggedSample() { check(["run-video-chat", "run-video-fast", "run-video-email", "run-video-celebrate", "speechnotes", "warranty"]) }
 
     private let finishes = ["run-result", "run-steplog", "idcopy-result", "pdf-size-check", "video-speed-check", "video-size-check", "passport-score"]
     /// Buttons that hand the result somewhere: these are the ones that open a Share sheet.
@@ -121,8 +121,16 @@ final class ResultPageTests: XCTestCase {
                     print("DIAG| \(route) share sheet still up after ✕ at \(sheet.frame) hittable=\(sheet.isHittable) pageButtonHittable=\(b.isHittable); its buttons: \(sheet.buttons.allElementsBoundByIndex.prefix(8).map(\.label))")
                     // Swipe the screen down from the sheet's grabber, as a thumb would — not via the element, which
                     // XCUITest refuses when it thinks the sheet is off screen.
-                    let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.62))
-                    from.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.98)))
+                    // 29 Nov screenshot: iOS 26's video Share sheet floats at half height with no ✕ — a person closes it by
+                    // tapping the dimmed page above it. Tap there (right side, clear of the page's buttons), then if still
+                    // up, swipe down from the sheet's own top edge.
+                    let origin = app.coordinate(withNormalizedOffset: .zero)
+                    let top = sheet.frame.minY
+                    if top > 120 { origin.withOffset(CGVector(dx: app.frame.width * 0.85, dy: top - 40)).tap(); sleep(2) }
+                    if sheetUp() {
+                        let edge = origin.withOffset(CGVector(dx: app.frame.width * 0.5, dy: max(top, 100) + 12))
+                        edge.press(forDuration: 0.05, thenDragTo: origin.withOffset(CGVector(dx: app.frame.width * 0.5, dy: app.frame.height - 10)))
+                    }
                     waited = 0
                     while sheetUp() && waited < 8 { sleep(1); waited += 1 }
                 }
