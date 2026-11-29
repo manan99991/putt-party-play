@@ -1,4 +1,196 @@
-xcodebuild: error: Failed to build project HandyTools with scheme HandyTools.: Tests in the target “InstructionTests” can’t be run because “InstructionTests” isn’t a member of the specified test plan or scheme.
+2026-11-29 19:15:58.928760+0000 HandyTools[37909:105801] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNMetadataProviderErrorDomain Code=9004 "No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit" UserInfo={NSLocalizedDescription=No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit}
+Test Case '-[HandyToolsTests.FaceEngineTests testEffectsReel]' started.
+REEL|footage|photo 1 moved like home video|frames 60
+REEL|clip1|none|frames 60|face found 60/60
+REEL|clip1|sunglasses|frames 60|face found 60/60
+REEL|clip1|heartglasses|frames 60|face found 60/60
+REEL|clip1|crown|frames 60|face found 60/60
+REEL|clip1|partyhat|frames 60|face found 60/60
+REEL|clip1|dog|frames 60|face found 60/60
+REEL|clip1|bunny|frames 60|face found 60/60
+REEL|clip1|halo|frames 60|face found 60/60
+REEL|clip1|bigeyes|frames 60|face found 60/60
+REEL|clip1|bighead|frames 60|face found 60/60
+REEL|clip1|cartoon|frames 60|face found 60/60
+Test Case '-[HandyToolsTests.FaceEngineTests testEffectsReel]' passed (218.993 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 218.993 (219.009) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 218.993 (219.022) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 218.993 (219.029) seconds
+Test Case '-[HandyToolsUITests.InstructionTests testSaveWhereIParkedIsInShortcuts]' started.
+SHORTCUTS| opened: ["Library", "Select", "Dictate", "New Shortcut"]
+SHORTCUTS| new shortcut: ["b:Back", "b:New Shortcut, Actions Menu", "b:Editor", "b:undo", "b:redo", "b:info", "b:Share", "b:play", "b:Dictate", "b:Report a Concern", "t:Preparing support for describe a shortcut", "t:Report a Concern"]
+SHORTCUTS| editor: ["b:Back", "b:", "b:‌        ‌New Shortcut, Actions Menu", "b:Describe a shortcut", "b:Dictate", "b:Automation", "b:Scripting", "b:Controls", "b:Device", "b:Location", "b:Media", "b:Sharing", "b:Documents", "b:Web", "b:More Info", "b:More Info", "b:More Info", "b:More Info", "b:More Info", "b:More Info", "c:Send Message", "c:Open App", "c:Play Music", "c:", "c:", "c:", "c:", "c:", "c:", "c:", "c:", "c:", "c:", "c:", "c:", "c:", "c:", "c:", "c:", "c:", "c:", "c:", "t:Send Message", "t:Open App", "t:Play Music", "t:Calendar", "t:Contacts", "t:Files", "t:Fitness", "t:Health", "t:Maps", "t:Messages", "t:News", "t:Passwords", "t:Photos", "t:Preview", "t:Reminders", "t:Remote", "t:Safari", "t:Settings", "t:Shortcuts", "t:Tenzy", "t:Wallet", "t:Watch", "t:Add actions from below to create a shortcut.", "t:Automation", "t:Scripting", "t:Controls", "t:Device", "t:Location", "t:Media", "t:Sharing", "t:Documents", "t:Web"]
+SHORTCUTS| after searching Tenzy: ["", "", "Tenzy", "Open a Tenzy Tool", "Photo Studio", "Pro Camera", "Video", "Format Fixer", "Fit Under a Limit", "Privacy Scrubber", "Identify", "Long Screenshot", "QR & Wi‑Fi", "Cleaner", "Shrink Videos", "Shrink Photos", "Scan", "Data Grabber", "Redact", "Bills & Letters", "Search My Photos", "Warranty & Receipts", "Text Studio", "Think it through", "Medicine Reminders", "Price Watch", "Photo to Checklist", "Morning Summary", "Mood Diary", "Plan My Day", "Menu Assistant", "Business Cards", "Annotate", "Convert", "Organize Pages", "Sign", "Protect", "Make Searchable", "Fill a Form", "Make a Zip", "Video Studio", "Post a Video", "Funny Moments", "Beat Reel", "Movie Trailer", "Animate", "Collage", "Face Emoji", "Comic Strip", "Sticker Maker", "Audio Convert", "Compress Audio", "Ringtone", "Trim & Fade", "Join & Speed", "Song Info & Cover", "Audio Cleanup", "Meeting Notes", "Soundboard", "Translate"]
+SHORTCUTS| added: ["b:Back", "b:", "b:‌        ‌Save Where I Parked, Actions Menu", "b:Describe a shortcut", "b:undo", "b:redo", "b:info", "b:Share", "b:play", "b:Dictate", "b:Action Options", "b:Remove Action", "t:Save Where I Parked"]
+SHORTCUTS| after info: ["b:Back", "b:", "b:‌        ‌Save Where I Parked, Actions Menu", "b:Describe a shortcut", "b:undo", "b:redo", "b:info", "b:Share", "b:play", "b:Done", "b:Dictate", "b:Add to Home Screen", "b:Storage", "b:Privacy", "b:Import Questions", "b:Shortcuts Help", "b:Action Options", "b:Remove Action", "c:", "c:", "c:", "c:", "c:", "c:", "c:", "c:", "c:", "t:Details", "t:Allow “Save Where I Parked” to appear in Search. This shortcut will also appear when searching for “Tenzy.”", "t:Add to Home Screen", "t:Show in Share Sheet", "t:Show in Search", "t:Show on Apple Watch", "t:Storage", "t:Privacy", "t:Import Questions", "t:Save Where I Parked"]
+SHORTCUTS| after Details: ["b:Back", "b:", "b:‌        ‌Save Where I Parked, Actions Menu", "b:Describe a shortcut", "b:undo", "b:redo", "b:info", "b:Share", "b:play", "b:Done", "b:Dictate", "b:Add to Home Screen", "b:Storage", "b:Privacy", "b:Import Questions", "b:Shortcuts Help", "b:Action Options", "b:Remove Action", "c:", "c:", "c:", "c:", "c:", "c:", "c:", "c:", "c:", "t:Details", "t:Allow “Save Where I Parked” to appear in Search. This shortcut will also appear when searching for “Tenzy.”", "t:Add to Home Screen", "t:Show in Share Sheet", "t:Show in Search", "t:Show on Apple Watch", "t:Storage", "t:Privacy", "t:Import Questions", "t:Save Where I Parked"]
+SHORTCUTS| Automation found=false: ["b:Back", "b:", "b:‌        ‌Save Where I Parked, Actions Menu", "b:Describe a shortcut", "b:undo", "b:redo", "b:info", "b:Share", "b:play", "b:Done", "b:Dictate", "b:Add to Home Screen", "b:Storage", "b:Privacy", "b:Import Questions", "b:Shortcuts Help", "b:Action Options", "b:Remove Action", "c:", "c:", "c:", "c:", "c:", "c:", "c:", "c:", "c:", "t:Details", "t:Allow “Save Where I Parked” to appear in Search. This shortcut will also appear when searching for “Tenzy.”", "t:Add to Home Screen", "t:Show in Share Sheet", "t:Show in Search", "t:Show on Apple Watch", "t:Storage", "t:Privacy", "t:Import Questions", "t:Save Where I Parked"]
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/InstructionTests.swift:94: error: -[HandyToolsUITests.InstructionTests testSaveWhereIParkedIsInShortcuts] : XCTAssertTrue failed - no Automation on the shortcut — step 2 can't be followed
+SHORTCUTS| Bluetooth found=false: ["b:Back", "b:", "b:‌        ‌Save Where I Parked, Actions Menu", "b:Describe a shortcut", "b:undo", "b:redo", "b:info", "b:Share", "b:play", "b:Done", "b:Dictate", "b:Add to Home Screen", "b:Storage", "b:Privacy", "b:Import Questions", "b:Shortcuts Help", "b:Action Options", "b:Remove Action", "c:", "c:", "c:", "c:", "c:", "c:", "c:", "c:", "c:", "t:Details", "t:Allow “Save Where I Parked” to appear in Search. This shortcut will also appear when searching for “Tenzy.”", "t:Add to Home Screen", "t:Show in Share Sheet", "t:Show in Search", "t:Show on Apple Watch", "t:Storage", "t:Privacy", "t:Import Questions", "t:Save Where I Parked"]
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/InstructionTests.swift:97: error: -[HandyToolsUITests.InstructionTests testSaveWhereIParkedIsInShortcuts] : XCTAssertTrue failed - no Bluetooth trigger — step 3 can't be followed
+SHORTCUTS| CarPlay trigger offered=false
+Test Case '-[HandyToolsUITests.InstructionTests testSaveWhereIParkedIsInShortcuts]' failed (169.010 seconds).
+	 Executed 1 test, with 2 failures (0 unexpected) in 169.010 (169.025) seconds
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' started.
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' passed (68.383 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' started.
+Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' passed (159.009 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' started.
+Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' passed (394.528 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt]' started.
+Test Case '-[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt]' passed (144.184 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 766.104 (766.113) seconds
+	 Executed 5 tests, with 2 failures (0 unexpected) in 935.115 (935.150) seconds
+	 Executed 5 tests, with 2 failures (0 unexpected) in 935.115 (935.152) seconds
 == main thread when stuck
-never stuck
+HANG| 19:24:00 main thread busy in 167/207 samples
+HANG|     207 start  (in dyld)
+HANG|     207 start_sim  (in dyld_sim)
+HANG|     207 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  App.swift:0
+HANG|     207 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  /<compiler-generated>:0
+HANG|     207 static App.main()  (in SwiftUI)
+HANG|     207 runApp<A>(_:)  (in SwiftUI)
+HANG|     207 closure #1 in KitRendererCommon(_:)  (in SwiftUI)
+HANG|     207 UIApplicationMain  (in UIKitCore)
+HANG|     207 GSEventRunModal  (in GraphicsServices)
+HANG|     207 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation)
+HANG|     207 __CFRunLoopRun  (in CoreFoundation)
+HANG|     207 __CFRunLoopDoBlocks  (in CoreFoundation)
+HANG|     207 __CFRUNLOOP_IS_CALLING_OUT_TO_A_BLOCK__  (in CoreFoundation)
+HANG|     207 __XCTPerformOnMainRunLoop_block_invoke  (in XCTAutomationSupport)
+HANG|     207 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke  (in XCTAutomationSupport)
+HANG|     207 +[XCTRuntimeIssueContext captureIssuesWithContext:inScope:]  (in XCTAutomationSupport)
+HANG|     207 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke_2  (in XCTAutomationSupport)
+HANG|     207 -[XCTElementQuery _firstMatchingSnapshotForInput:transformersSubarrays:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport)
+HANG|     185 -[XCTElementQuery _firstMatchingSnapshotForInput:transformers:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport)
+HANG|     167 -[XCTFilteringTransformerIterator nextMatch]  (in XCTAutomationSupport)
+HANG|     167 -[NSComparisonPredicate evaluateWithObject:substitutionVariables:]  (in Foundation)
+HANG|     167 -[NSKeyPathExpression expressionValueWithObject:context:]  (in Foundation)
+HANG|     167 -[NSFunctionExpression expressionValueWithObject:context:]  (in Foundation)
+HANG|     167 -[NSObject(NSKeyValueCoding) valueForKey:]  (in Foundation)
+HANG| 19:27:32 main thread busy in 105/153 samples
+HANG|     153 start  (in dyld)
+HANG|     153 start_sim  (in dyld_sim)
+HANG|     153 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  App.swift:0
+HANG|     153 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  /<compiler-generated>:0
+HANG|     153 static App.main()  (in SwiftUI)
+HANG|     153 runApp<A>(_:)  (in SwiftUI)
+HANG|     153 closure #1 in KitRendererCommon(_:)  (in SwiftUI)
+HANG|     153 UIApplicationMain  (in UIKitCore)
+HANG|     153 GSEventRunModal  (in GraphicsServices)
+HANG|     153 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation)
+HANG|     153 __CFRunLoopRun  (in CoreFoundation)
+HANG|     153 __CFRunLoopDoBlocks  (in CoreFoundation)
+HANG|     153 __CFRUNLOOP_IS_CALLING_OUT_TO_A_BLOCK__  (in CoreFoundation)
+HANG|     153 __XCTPerformOnMainRunLoop_block_invoke  (in XCTAutomationSupport)
+HANG|     153 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke  (in XCTAutomationSupport)
+HANG|     153 +[XCTRuntimeIssueContext captureIssuesWithContext:inScope:]  (in XCTAutomationSupport)
+HANG|     153 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke_2  (in XCTAutomationSupport)
+HANG|     153 -[XCTElementQuery _firstMatchingSnapshotForInput:transformersSubarrays:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport)
+HANG|     140 -[XCTElementQuery _firstMatchingSnapshotForInput:transformers:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport)
+HANG|     105 -[XCTFilteringTransformerIterator nextMatch]  (in XCTAutomationSupport)
+HANG|     105 -[NSComparisonPredicate evaluateWithObject:substitutionVariables:]  (in Foundation)
+HANG|     105 -[NSKeyPathExpression expressionValueWithObject:context:]  (in Foundation)
+HANG|     105 -[NSFunctionExpression expressionValueWithObject:context:]  (in Foundation)
+HANG|     105 -[NSObject(NSKeyValueCoding) valueForKey:]  (in Foundation)
+HANG| 19:29:18 main thread busy in 114/170 samples
+HANG|     170 start  (in dyld)
+HANG|     170 start_sim  (in dyld_sim)
+HANG|     170 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  App.swift:0
+HANG|     170 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  /<compiler-generated>:0
+HANG|     170 static App.main()  (in SwiftUI)
+HANG|     170 runApp<A>(_:)  (in SwiftUI)
+HANG|     170 closure #1 in KitRendererCommon(_:)  (in SwiftUI)
+HANG|     170 UIApplicationMain  (in UIKitCore)
+HANG|     170 GSEventRunModal  (in GraphicsServices)
+HANG|     170 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation)
+HANG|     170 __CFRunLoopRun  (in CoreFoundation)
+HANG|     170 __CFRunLoopDoBlocks  (in CoreFoundation)
+HANG|     170 __CFRUNLOOP_IS_CALLING_OUT_TO_A_BLOCK__  (in CoreFoundation)
+HANG|     170 __XCTPerformOnMainRunLoop_block_invoke  (in XCTAutomationSupport)
+HANG|     170 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke  (in XCTAutomationSupport)
+HANG|     170 +[XCTRuntimeIssueContext captureIssuesWithContext:inScope:]  (in XCTAutomationSupport)
+HANG|     170 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke_2  (in XCTAutomationSupport)
+HANG|     170 -[XCTElementQuery _firstMatchingSnapshotForInput:transformersSubarrays:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport)
+HANG|     158 -[XCTElementQuery _firstMatchingSnapshotForInput:transformers:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport)
+HANG|     115 -[XCTFilteringTransformerIterator nextMatch]  (in XCTAutomationSupport)
+HANG|     115 -[NSComparisonPredicate evaluateWithObject:substitutionVariables:]  (in Foundation)
+HANG|     115 -[NSKeyPathExpression expressionValueWithObject:context:]  (in Foundation)
+HANG|     114 -[NSFunctionExpression expressionValueWithObject:context:]  (in Foundation)
+HANG|     114 -[NSObject(NSKeyValueCoding) valueForKey:]  (in Foundation)
+HANG| 19:30:17 main thread busy in 156/254 samples
+HANG|     254 start  (in dyld)
+HANG|     254 start_sim  (in dyld_sim)
+HANG|     254 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  App.swift:0
+HANG|     254 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  /<compiler-generated>:0
+HANG|     254 static App.main()  (in SwiftUI)
+HANG|     254 runApp<A>(_:)  (in SwiftUI)
+HANG|     254 closure #1 in KitRendererCommon(_:)  (in SwiftUI)
+HANG|     254 UIApplicationMain  (in UIKitCore)
+HANG|     254 GSEventRunModal  (in GraphicsServices)
+HANG|     254 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation)
+HANG|     202 __CFRunLoopRun  (in CoreFoundation)
+HANG|     202 __CFRunLoopDoBlocks  (in CoreFoundation)
+HANG|     202 __CFRUNLOOP_IS_CALLING_OUT_TO_A_BLOCK__  (in CoreFoundation)
+HANG|     201 __XCTPerformOnMainRunLoop_block_invoke  (in XCTAutomationSupport)
+HANG|     201 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke  (in XCTAutomationSupport)
+HANG|     201 +[XCTRuntimeIssueContext captureIssuesWithContext:inScope:]  (in XCTAutomationSupport)
+HANG|     201 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke_2  (in XCTAutomationSupport)
+HANG|     201 -[XCTElementQuery _firstMatchingSnapshotForInput:transformersSubarrays:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport)
+HANG|     180 -[XCTElementQuery _firstMatchingSnapshotForInput:transformers:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport)
+HANG|     156 -[XCTFilteringTransformerIterator nextMatch]  (in XCTAutomationSupport)
+HANG|     156 -[NSComparisonPredicate evaluateWithObject:substitutionVariables:]  (in Foundation)
+HANG|     156 -[NSKeyPathExpression expressionValueWithObject:context:]  (in Foundation)
+HANG|     156 -[NSFunctionExpression expressionValueWithObject:context:]  (in Foundation)
+HANG|     156 -[NSObject(NSKeyValueCoding) valueForKey:]  (in Foundation)
+HANG| 19:32:32 main thread busy in 51/69 samples
+HANG|      69 start  (in dyld)
+HANG|      69 start_sim  (in dyld_sim)
+HANG|      69 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  App.swift:0
+HANG|      69 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  /<compiler-generated>:0
+HANG|      69 static App.main()  (in SwiftUI)
+HANG|      69 runApp<A>(_:)  (in SwiftUI)
+HANG|      69 closure #1 in KitRendererCommon(_:)  (in SwiftUI)
+HANG|      69 UIApplicationMain  (in UIKitCore)
+HANG|      69 GSEventRunModal  (in GraphicsServices)
+HANG|      69 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation)
+HANG|      69 __CFRunLoopRun  (in CoreFoundation)
+HANG|      69 __CFRunLoopDoBlocks  (in CoreFoundation)
+HANG|      69 __CFRUNLOOP_IS_CALLING_OUT_TO_A_BLOCK__  (in CoreFoundation)
+HANG|      69 __XCTPerformOnMainRunLoop_block_invoke  (in XCTAutomationSupport)
+HANG|      69 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke  (in XCTAutomationSupport)
+HANG|      69 +[XCTRuntimeIssueContext captureIssuesWithContext:inScope:]  (in XCTAutomationSupport)
+HANG|      69 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke_2  (in XCTAutomationSupport)
+HANG|      69 -[XCTElementQuery _firstMatchingSnapshotForInput:transformersSubarrays:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport)
+HANG|      61 -[XCTElementQuery _firstMatchingSnapshotForInput:transformers:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport)
+HANG|      51 -[XCTFilteringTransformerIterator nextMatch]  (in XCTAutomationSupport)
+HANG|      51 -[NSComparisonPredicate evaluateWithObject:substitutionVariables:]  (in Foundation)
+HANG|      51 -[NSKeyPathExpression expressionValueWithObject:context:]  (in Foundation)
+HANG|      51 -[NSFunctionExpression expressionValueWithObject:context:]  (in Foundation)
+HANG|      51 -[NSObject(NSKeyValueCoding) valueForKey:]  (in Foundation)
+HANG| 19:35:26 main thread busy in 99/111 samples
+HANG|     111 start  (in dyld)
+HANG|     111 start_sim  (in dyld_sim)
+HANG|     111 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  App.swift:0
+HANG|     111 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  /<compiler-generated>:0
+HANG|     111 static App.main()  (in SwiftUI)
+HANG|     111 runApp<A>(_:)  (in SwiftUI)
+HANG|     111 closure #1 in KitRendererCommon(_:)  (in SwiftUI)
+HANG|     111 UIApplicationMain  (in UIKitCore)
+HANG|     111 GSEventRunModal  (in GraphicsServices)
+HANG|     111 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation)
+HANG|     111 __CFRunLoopRun  (in CoreFoundation)
+HANG|     111 __CFRunLoopDoBlocks  (in CoreFoundation)
+HANG|     111 __CFRUNLOOP_IS_CALLING_OUT_TO_A_BLOCK__  (in CoreFoundation)
+HANG|     111 __XCTPerformOnMainRunLoop_block_invoke  (in XCTAutomationSupport)
+HANG|     111 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke  (in XCTAutomationSupport)
+HANG|     111 +[XCTRuntimeIssueContext captureIssuesWithContext:inScope:]  (in XCTAutomationSupport)
+HANG|     111 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke_2  (in XCTAutomationSupport)
+HANG|     111 -[XCTElementQuery _firstMatchingSnapshotForInput:transformersSubarrays:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport)
+HANG|     100 -[XCTElementQuery _firstMatchingSnapshotForInput:transformers:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport)
+HANG|      99 -[XCTFilteringTransformerIterator nextMatch]  (in XCTAutomationSupport)
+HANG|      99 -[NSComparisonPredicate evaluateWithObject:substitutionVariables:]  (in Foundation)
+HANG|      99 -[NSKeyPathExpression expressionValueWithObject:context:]  (in Foundation)
+HANG|      99 -[NSFunctionExpression expressionValueWithObject:context:]  (in Foundation)
+HANG|      99 -[NSObject(NSKeyValueCoding) valueForKey:]  (in Foundation)
 == crash reports
