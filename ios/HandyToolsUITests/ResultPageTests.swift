@@ -48,7 +48,7 @@ final class ResultPageTests: XCTestCase {
             let route = noScroll ? String(entry.dropFirst("noscroll:".count)) : entry
             let began = Date()
             let app = XCUIApplication()
-            app.launchArguments = ["-route", route, "-uitest", "-sample", "-pushroute"]
+            app.launchArguments = ["-route", route, "-uitest", "-sample"]
             app.launch()
             guard app.wait(for: .runningForeground, timeout: 30) else { problems.append("\(route): didn't open"); continue }
             waitForTheResult(app, route: route)

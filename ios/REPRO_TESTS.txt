@@ -1,3 +1,4 @@
 # 29 Nov: the result-page check flagged nearly every page (tool pages: no back arrow found; flows: Done "gone" after
 # one swipe up). Six of them, with DIAG lines saying what sits at the top and what covers Done.
 HandyToolsUITests/ResultPageTests/testFlaggedSample
+# 29 Nov: iPhone 17, -pushroute removed (taps stopped landing anywhere once the page was pushed after launch).
