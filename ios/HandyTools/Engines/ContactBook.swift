@@ -403,6 +403,7 @@ extension ContactBook {
     }
 
     static func delete(_ ids: [String], store: CNContactStore = CNContactStore()) throws {
+        try ContactsBin.keep(ids: ids, store: store)   // never for good: a card is kept for 30 days first
         let req = CNSaveRequest()
         for c in fetch(ids, store: store) { if let m = c.mutableCopy() as? CNMutableContact { req.delete(m) } }
         try store.execute(req)

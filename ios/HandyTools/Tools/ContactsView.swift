@@ -56,8 +56,9 @@ struct ContactsView: View {
                 if let error { Text(error).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
                 Text(L("Back up")).font(HandyFont.title).padding(.top, HandySpacing.s8)
                 autoBackupCard
+                RecentlyDeletedContacts()
             }
-            Text(L("Everything runs on your phone; nothing is uploaded. A merge is permanent — iOS has no contacts trash — so back up before you merge."))
+            Text(L("Everything runs on your phone; nothing is uploaded. Nothing is deleted for good: merged or deleted contacts are kept for 30 days."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
         .task {
@@ -298,7 +299,7 @@ struct ContactsView: View {
         Task {
             do {
                 try await Task.detached { try ContactsEngine.merge(g) }.value
-                await MainActor.run { busy = false; HandyHaptics.success(); scan() }
+                await MainActor.run { busy = false; HandyHaptics.success(); NotificationCenter.default.post(name: .contactsBinChanged, object: nil); scan() }
             } catch {
                 await MainActor.run { self.error = "Couldn't merge those contacts."; busy = false }
             }
@@ -318,6 +319,7 @@ struct ContactsView: View {
             }
             await MainActor.run {
                 busy = false; mergeProgress = nil
+                NotificationCenter.default.post(name: .contactsBinChanged, object: nil)
                 if failed > 0 { self.error = "\(failed) group\(failed == 1 ? "" : "s") couldn't be merged. The rest were." }
                 else { HandyHaptics.success() }
                 scan()
@@ -395,7 +397,7 @@ private struct ContactsTidySheet: View {
         let ids = group.recs.map(\.id)
         Task {
             try? await Task.detached { try ContactsEngine.delete(ids: ids) }.value
-            await MainActor.run { busy = false; HandyHaptics.success(); onChanged(); dismiss() }
+            await MainActor.run { busy = false; HandyHaptics.success(); NotificationCenter.default.post(name: .contactsBinChanged, object: nil); onChanged(); dismiss() }
         }
     }
 }

@@ -121,6 +121,7 @@ enum ContactsEngine {
 
     /// Permanently delete contacts by id (used for the "empty" tidy-up bucket). Caller confirms + backs up.
     static func delete(ids: [String]) throws {
+        try ContactsBin.keep(ids: ids)   // never for good: a card is kept for 30 days first
         let store = CNContactStore(); let save = CNSaveRequest()
         for id in ids {
             if let c = try? store.unifiedContact(withIdentifier: id, keysToFetch: [CNContactIdentifierKey as CNKeyDescriptor]),
@@ -141,8 +142,9 @@ enum ContactsEngine {
     }
 
     /// Merge a duplicate group: build one contact with the union of names/numbers/emails, then remove
-    /// the originals. Permanent — the caller must confirm and should back up first.
+    /// the originals. The originals are kept in ContactsBin for 30 days first.
     static func merge(_ group: [ContactRec]) throws {
+        try ContactsBin.keep(ids: group.map(\.id))   // the originals are kept for 30 days before they go
         guard group.count > 1 else { return }
         let store = CNContactStore()
         let members = group.compactMap { try? store.unifiedContact(withIdentifier: $0.id, keysToFetch: fetchKeys) }
