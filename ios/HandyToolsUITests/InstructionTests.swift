@@ -62,7 +62,8 @@ final class InstructionTests: XCTestCase {
         shot("3-automation"); say("Automation found=\(automation): \(everything())")
         XCTAssertTrue(automation, "no Automation in Shortcuts — step 1 can't be followed")
         // "+" / "New Automation"
-        let plusAuto = tapNamed("New Automation") || tapNamed("Add") || tapNamed("New") || tapNamed("Create Personal Automation")
+        // iOS 26: Automation shows "No Automations" and the same round + (labelled New Shortcut) makes a new automation.
+        let plusAuto = tapNamed("New Automation") || tapNamed("New Shortcut") || tapNamed("Add") || tapNamed("Create Personal Automation")
         shot("4-new-automation"); say("new automation=\(plusAuto): \(everything())")
         let bt = tapNamed("Bluetooth")
         shot("5-bluetooth"); say("Bluetooth found=\(bt): \(everything())")
@@ -81,6 +82,9 @@ final class InstructionTests: XCTestCase {
         let search = shortcuts.searchFields.firstMatch
         if !search.exists, shortcuts.buttons["Add Action"].exists { shortcuts.buttons["Add Action"].tap(); sleep(2) }
         guard shortcuts.searchFields.firstMatch.waitForExistence(timeout: 10) else { shot("4-no-search"); XCTFail("no action search: \(visible(shortcuts))"); return }
+        shortcuts.searchFields.firstMatch.tap(); sleep(1)
+        // The first keyboard shows a "slide to type" tip with Continue, which swallows the typing.
+        if shortcuts.buttons["Continue"].exists { shortcuts.buttons["Continue"].tap(); sleep(1) }
         shortcuts.searchFields.firstMatch.tap()
         shortcuts.searchFields.firstMatch.typeText("Tenzy")
         sleep(3); shot("4-search-tenzy")

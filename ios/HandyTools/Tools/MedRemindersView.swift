@@ -40,7 +40,18 @@ struct MedRemindersView: View {
             } onCancel: { editing = nil }
         }
         .onChange(of: blocked) { _, off in resumeIfAllowed(off) }
-        .onAppear { checkBlocked(); store.addSampleIfEmpty() }
+        .onAppear {
+            checkBlocked(); store.addSampleIfEmpty()
+            // 29 Nov (reminder test: 0 alerts held): medicines on the list but notifications never asked for — a
+            // medicine put back from Recently deleted, or a list from before — meant no reminder at all, silently.
+            // Ask now; the alerts are set the moment it's allowed.
+            if !store.meds.isEmpty {
+                UNUserNotificationCenter.current().getNotificationSettings { s in
+                    if s.authorizationStatus == .notDetermined { DispatchQueue.main.async { askPermission() } }
+                    else if s.authorizationStatus == .authorized { DispatchQueue.main.async { MedStore.shared.reschedule() } }
+                }
+            }
+        }
     }
 
     private var emptyCard: some View {

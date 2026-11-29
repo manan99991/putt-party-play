@@ -16,6 +16,7 @@ final class ReminderRealTests: XCTestCase {
     @discardableResult
     private func open(_ route: String, extra: [String] = [], wait: Int = 8) -> XCUIApplication {
         let app = XCUIApplication()
+        app.terminate(); sleep(1)   // 29 Nov: a launch straight after the last one had "no process ID"
         app.launchArguments = ["-route", route, "-uitest", "-sample"] + extra
         app.launch()
         _ = app.wait(for: .runningForeground, timeout: 30)

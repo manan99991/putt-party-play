@@ -1,3 +1,6 @@
-# 29 Nov: Shortcuts steps in iOS 26 Shortcuts, and reminders really held by iPhone.
+# 29 Nov: Shortcuts steps (iOS 26), reminders really held, the parking catch-up case, contacts stay deleted.
 HandyToolsUITests/InstructionTests/testSaveWhereIParkedIsInShortcuts
 HandyToolsUITests/ReminderRealTests
+HandyToolsUITests/AutoParkRealTests
+HandyToolsTests/ContactDeleteTests
+HandyToolsTests/AutoParkTests
