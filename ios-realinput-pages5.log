@@ -1,3 +1,77 @@
-2026-11-29 06:09:07.387 xcodebuild[24038:71079] [MT] IDELaunchReport: 9f7f6fd815fa2cc0:9f7f6fd815fa2d40:Installing built products Finished with error: The iOS 27.0 simulator runtime is not available.
-2026-11-29 06:09:07.389 xcodebuild[24038:71079] [MT] IDELaunchReport: 9f7f6fd815fa2cc0:9f7f6fd815fa2cc0: Finished with error: The iOS 27.0 simulator runtime is not available.
+Test Case '-[HandyToolsUITests.ResultPageTests testToolPages3]' started.
+RESULTPAGE celebrate: ok — 0 share button(s), 90s
+RESULTPAGE animate: ok — 0 share button(s), 62s
+RESULTPAGE collage: ok — 0 share button(s), 62s
+RESULTPAGE faceemoji: ok — 0 share button(s), 62s
+RESULTPAGE comicstrip: ok — 0 share button(s), 66s
+RESULTPAGE sticker: ok — 0 share button(s), 65s
+RESULTPAGE audioconvert: ok — 0 share button(s), 66s
+RESULTPAGE audiocompress: ok — 0 share button(s), 65s
+RESULTPAGE ringtone: ok — 0 share button(s), 70s
+RESULTPAGE audioedit: ok — 0 share button(s), 64s
+RESULTPAGE audiomix: ok — 0 share button(s), 64s
+RESULTPAGE audiotags: ok — 0 share button(s), 62s
+RESULTPAGE audioclean: ok — 0 share button(s), 59s
+RESULTPAGE meetingnotes: ok — 0 share button(s), 58s
+RESULTPAGE soundboard: ok — 0 share button(s), 56s
+RESULTPAGE translate: ok — 0 share button(s), 62s
+RESULTPAGE voicenotes: ok — 0 share button(s), 55s
+Test Case '-[HandyToolsUITests.ResultPageTests testToolPages3]' passed (1118.340 seconds).
+Test Case '-[HandyToolsUITests.ResultPageTests testToolPages4]' started.
+DIAG| shield share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE shield: ok — 1 share button(s), 103s
+RESULTPAGE contacts: ok — 0 share button(s), 57s
+RESULTPAGE light: ok — 0 share button(s), 65s
+RESULTPAGE measure: ok — 0 share button(s), 55s
+RESULTPAGE gpsdash: ok — 0 share button(s), 64s
+RESULTPAGE audiolab: ok — 0 share button(s), 54s
+RESULTPAGE rest: ok — 0 share button(s), 66s
+RESULTPAGE seeread: ok — 0 share button(s), 52s
+RESULTPAGE colorvision: ok — 0 share button(s), 54s
+RESULTPAGE fileviewer: ok — 0 share button(s), 53s
+RESULTPAGE pricecheck: ok — 0 share button(s), 52s
+RESULTPAGE vault: ok — 0 share button(s), 51s
+RESULTPAGE speechnotes: 'Talk and take notes, Speak and watch the words appear. When you stop, you get a summary and the to-dos., Notes kept on your phone, searchable and shareable' opened no Share sheet
+DIAG| speechnotes 'Back' still there after the finger tap at (16.0, 62.0, 44.0, 44.0), value=Optional() screen=(0.0, 0.0, 402.0, 874.0)
+DIAG| after-tap tree Attributes: Application, 0x1109661c0, pid: 29077, label: 'Tenzy'
+DIAG| after-tap tree Element subtree:
+DIAG| after-tap tree  →Application, 0x1109661c0, pid: 29077, label: 'Tenzy'
+DIAG| after-tap tree     Window (Main), 0x110966080, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree       Other, 0x1109666c0, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree         Other, 0x110967700, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree           Other, 0x1109675c0, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree             Other, 0x110967480, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree               Other, 0x110966f80, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                 NavigationBar, 0x110967200, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+DIAG| after-tap tree                   Button, 0x1109670c0, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+DIAG| after-tap tree                 Other, 0x110966e40, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                   Other, 0x110966d00, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                     Other, 0x110966bc0, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                       Other, 0x110967340, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                         Image, 0x110966940, {{-161.0, 0.0}, {874.0, 874.0}}, label: 'bg_speechnotes_midnight_dark_page'
+DIAG| after-tap tree                         ScrollView, 0x110966800, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                           Other, 0x110966a80, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                             Other, 0x110966580, {{0.0, 0.0}, {402.0, 156.0}}
+DIAG| after-tap tree                           Other, 0x110966440, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                           Other, 0x110966300, {{0.0, 116.0}, {402.0, 450.7}}
+DIAG| after-tap tree                             StaticText, 0x110965cc0, {{19.5, 123.5}, {363.0, 85.0}}, label: 'Notes from Speech, What do you want to do?'
+DIAG| after-tap tree                               Image, 0x110965a40, {{35.5, 139.5}, {53.0, 53.0}}, identifier: 'waveform.and.mic', label: 'Waveform With A Microphone'
+DIAG| after-tap tree                               StaticText, 0x110965f40, {{102.0, 142.3}, {196.7, 26.3}}, label: 'Notes from Speech'
+DIAG| after-tap tree                               StaticText, 0x110967ac0, {{102.0, 171.7}, {170.3, 18.0}}, label: 'What do you want to do?'
+DIAG| after-tap tree                             Button, 0x110965400, {{40.0, 236.0}, {322.0, 127.7}}, identifier: 'job-voicenotes', label: 'Talk and take notes, Speak and watch the words app
+DIAG| after-tap tree                               Image, 0x110965680, {{52.0, 248.0}, {52.0, 52.0}}, label: 'ic_voicenotes_midnight'
+DIAG| after-tap tree                               StaticText, 0x1104e8a00, {{116.0, 248.0}, {153.0, 20.3}}, label: 'Talk and take notes'
+DIAG| after-tap tree                               Image, 0x1104e8b40, {{342.7, 253.0}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Forward'
+DIAG| after-tap tree                               StaticText, 0x1104e8c80, {{116.0, 272.3}, {195.7, 46.7}}, label: 'Speak and watch the words appear. When you stop, you get a summary and the
+DIAG| speechnotes after XCUITest's own tap: exists=false value=gone
+RESULTPAGE speechnotes: FAILED — tapping 'Back' didn't leave the page — 1 share button(s), 73s
+RESULTPAGE audiostudio: ok — 0 share button(s), 52s
+RESULTPAGE invoice: ok — 0 share button(s), 53s
+RESULTPAGE mileage: ok — 0 share button(s), 52s
+RESULTPAGE pricelist: ok — 0 share button(s), 52s
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:159: error: -[HandyToolsUITests.ResultPageTests testToolPages4] : XCTAssertTrue failed - Result pages that broke:
+Test Case '-[HandyToolsUITests.ResultPageTests testToolPages4]' failed (1035.738 seconds).
+	 Executed 2 tests, with 1 failure (0 unexpected) in 2154.078 (2154.087) seconds
+	 Executed 2 tests, with 1 failure (0 unexpected) in 2154.078 (2154.094) seconds
+	 Executed 2 tests, with 1 failure (0 unexpected) in 2154.078 (2154.100) seconds
 ** TEST EXECUTE FAILED **
