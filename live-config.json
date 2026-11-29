@@ -1,0 +1,13 @@
+{
+  "_readme": "Mini Golf Guardians live switches, read by the game (tools/engine3d/ops-boot.js) at most every refreshMin minutes, cached, works offline. Can only make things SAFER: close worlds/holes ('closed card' instead of a crash), switch off a guardian fight kind or a mechanic (closes the holes that use it), a banner, an update nudge for builds older than minBuild, crash uploading off. Holes are 'world/slot' ('3/5'; Pro tees '1h/4'). Full guide: docs/OPS-RUNBOOK.md",
+  "schema": 1,
+  "refreshMin": 5,
+  "closed": { "worlds": [], "holes": [] },
+  "fights": [],
+  "mechanics": [],
+  "closedText": "",
+  "banner": null,
+  "minBuild": "",
+  "update": { "text": "A new version of Mini Golf Guardians is ready.", "ios": "", "android": "" },
+  "report": { "enabled": true, "sample": 1 }
+}

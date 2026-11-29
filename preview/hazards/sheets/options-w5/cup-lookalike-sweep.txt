@@ -1,0 +1,82 @@
+w2-1 kelp (3D look) 1 small/near-cup disc(s) — geometry only
+w2-3 kelp (3D look) 1 small/near-cup disc(s) — geometry only
+w2-6 kelp cine-w2-6: 1/1 small/near-cup disc(s) darker than the floor (darkest 30% of floor)
+w2-7 kelp cine-w2-7: 1/2 small/near-cup disc(s) darker than the floor (darkest 43% of floor)
+w4-2 swamp cine-w4-2: 1/1 small/near-cup disc(s) darker than the floor (darkest 56% of floor)
+w4-8 swamp (3D look) 1 small/near-cup disc(s) — geometry only
+w4-19 swamp (3D look) 1 small/near-cup disc(s) — geometry only
+w5-1 gravel cine-w5-1: 4/4 small/near-cup disc(s) darker than the floor (darkest 38% of floor)
+w5-2 gravel (3D look) 3 small/near-cup disc(s) — geometry only
+w5-3 gravel cine-w5-3: 4/4 small/near-cup disc(s) darker than the floor (darkest 40% of floor)
+w5-4 gravel cine-w5-4: 2/2 small/near-cup disc(s) darker than the floor (darkest 42% of floor)
+w5-5 gravel w5v4-5: 1/1 small/near-cup disc(s) darker than the floor (darkest 42% of floor)
+w5-6 gravel cine-w5-6: 2/2 small/near-cup disc(s) darker than the floor (darkest 41% of floor)
+w5-7 gravel cine-w5-7: 1/1 small/near-cup disc(s) darker than the floor (darkest 48% of floor)
+w5-8 gravel cine-w5-8: 1/2 small/near-cup disc(s) darker than the floor (darkest 65% of floor)
+w5-9 gravel cine-w5-9: 2/4 small/near-cup disc(s) darker than the floor (darkest 61% of floor)
+w5-10 gravel (3D look) 2 small/near-cup disc(s) — geometry only
+w5-11 gravel cine-w5-11: 1/1 small/near-cup disc(s) darker than the floor (darkest 68% of floor)
+w5-12 gravel cine-w5-12: 5/5 small/near-cup disc(s) darker than the floor (darkest 41% of floor)
+w5-13 gravel (3D look) 2 small/near-cup disc(s) — geometry only
+w5-14 gravel (3D look) 2 small/near-cup disc(s) — geometry only
+w5-15 gravel w5v4-15: 5/5 small/near-cup disc(s) darker than the floor (darkest 52% of floor)
+w5-16 gravel (3D look) 6 small/near-cup disc(s) — geometry only
+w5-19 gravel (3D look) 2 small/near-cup disc(s) — geometry only
+w5-20 gravel (3D look) 3 small/near-cup disc(s) — geometry only
+w6-1 leafbog cine-w6-1: 2/2 small/near-cup disc(s) darker than the floor (darkest 57% of floor)
+w6-2 leafbog cine-w6-2: 2/3 small/near-cup disc(s) darker than the floor (darkest 52% of floor)
+w6-4 leafbog cine-w6-4: 1/1 small/near-cup disc(s) darker than the floor (darkest 53% of floor)
+w6-5 leafbog (3D look) 3 small/near-cup disc(s) — geometry only
+w6-9 leafbog (3D look) 2 small/near-cup disc(s) — geometry only
+w6-11 leafbog cine-w6-11: 4/4 small/near-cup disc(s) darker than the floor (darkest 37% of floor)
+w6-13 leafbog (3D look) 3 small/near-cup disc(s) — geometry only
+w6-14 leafbog (3D look) 3 small/near-cup disc(s) — geometry only
+w6-15 leafbog w6v4-15: 3/3 small/near-cup disc(s) darker than the floor (darkest 34% of floor)
+w6-16 leafbog cine-w6-16: 3/5 small/near-cup disc(s) darker than the floor (darkest 55% of floor)
+w6-18 leafbog (3D look) 3 small/near-cup disc(s) — geometry only
+w6-19 leafbog cine-w6-19: 4/5 small/near-cup disc(s) darker than the floor (darkest 36% of floor)
+w7-1 crystal cine-w7-1: 2/2 small/near-cup disc(s) darker than the floor (darkest 26% of floor)
+w7-2 crystal (3D look) 3 small/near-cup disc(s) — geometry only
+w7-3 crystal cine-w7-3: 2/2 small/near-cup disc(s) darker than the floor (darkest 31% of floor)
+w7-4 crystal cine-w7-4: 3/3 small/near-cup disc(s) darker than the floor (darkest 29% of floor)
+w7-7 crystal (3D look) 2 small/near-cup disc(s) — geometry only
+w7-8 crystal (3D look) 3 small/near-cup disc(s) — geometry only
+w7-9 crystal cine-w7-9: 1/1 small/near-cup disc(s) darker than the floor (darkest 29% of floor)
+w7-10 crystal w7v4-10: 8/10 small/near-cup disc(s) darker than the floor (darkest 34% of floor)
+w7-12 crystal (3D look) 3 small/near-cup disc(s) — geometry only
+w7-14 crystal (3D look) 2 small/near-cup disc(s) — geometry only
+w7-15 crystal w7v4-15: 2/2 small/near-cup disc(s) darker than the floor (darkest 31% of floor)
+w7-17 crystal (3D look) 3 small/near-cup disc(s) — geometry only
+w9-1 sealead (3D look) 11 small/near-cup disc(s) — geometry only
+w9-2 sealead (3D look) 5 small/near-cup disc(s) — geometry only
+w9-3 sealead (3D look) 2 small/near-cup disc(s) — geometry only
+w9-4 sealead w9v4-4: 3/6 small/near-cup disc(s) darker than the floor (darkest 27% of floor)
+w9-5 sealead (3D look) 6 small/near-cup disc(s) — geometry only
+w9-6 sealead w9v4-6: 7/8 small/near-cup disc(s) darker than the floor (darkest 24% of floor)
+w9-7 sealead w9v4-7: 2/4 small/near-cup disc(s) darker than the floor (darkest 16% of floor)
+w9-8 sealead (3D look) 3 small/near-cup disc(s) — geometry only
+w9-9 sealead (3D look) 2 small/near-cup disc(s) — geometry only
+w9-10 sealead (3D look) 9 small/near-cup disc(s) — geometry only
+w9-11 sealead (3D look) 5 small/near-cup disc(s) — geometry only
+w9-12 sealead (3D look) 4 small/near-cup disc(s) — geometry only
+w9-13 sealead (3D look) 5 small/near-cup disc(s) — geometry only
+w9-14 sealead (3D look) 2 small/near-cup disc(s) — geometry only
+w9-15 sealead (3D look) 5 small/near-cup disc(s) — geometry only
+w9-16 sealead (3D look) 4 small/near-cup disc(s) — geometry only
+w9-17 sealead (3D look) 7 small/near-cup disc(s) — geometry only
+w9-18 sealead (3D look) 4 small/near-cup disc(s) — geometry only
+w9-19 sealead (3D look) 2 small/near-cup disc(s) — geometry only
+w9-20 sealead (3D look) 4 small/near-cup disc(s) — geometry only
+w10-1 mudwallow (3D look) 1 small/near-cup disc(s) — geometry only
+w10-6 mudwallow cine-w10-6: 1/5 small/near-cup disc(s) darker than the floor (darkest 54% of floor)
+w10-7 mudwallow cine-w10-7: 1/2 small/near-cup disc(s) darker than the floor (darkest 80% of floor)
+w10-8 mudwallow (3D look) 42 small/near-cup disc(s) — geometry only
+w10-9 mudwallow cine-w10-9: 14/48 small/near-cup disc(s) darker than the floor (darkest 52% of floor)
+w10-10 mudwallow (3D look) 1 small/near-cup disc(s) — geometry only
+w10-11 mudwallow cine-w10-11: 1/2 small/near-cup disc(s) darker than the floor (darkest 58% of floor)
+w10-12 mudwallow cine-w10-12: 1/1 small/near-cup disc(s) darker than the floor (darkest 60% of floor)
+w10-13 mudwallow cine-w10-13: 1/1 small/near-cup disc(s) darker than the floor (darkest 42% of floor)
+w10-16 mudwallow cine-w10-16: 1/1 small/near-cup disc(s) darker than the floor (darkest 60% of floor)
+w10-17 mudwallow cine-w10-17: 1/1 small/near-cup disc(s) darker than the floor (darkest 72% of floor)
+w10-18 mudwallow cine-w10-18: 1/1 small/near-cup disc(s) darker than the floor (darkest 75% of floor)
+w11-9 crevasse (3D look) 1 small/near-cup disc(s) — geometry only
