@@ -1,45 +1,45 @@
 Test Case '-[HandyToolsUITests.ResultPageTests testToolPages3]' started.
-RESULTPAGE celebrate: FAILED — no Done / Close / back on the page — 0 share button(s), 54s
-RESULTPAGE animate: FAILED — no Done / Close / back on the page — 0 share button(s), 37s
-RESULTPAGE collage: FAILED — no Done / Close / back on the page — 0 share button(s), 36s
-RESULTPAGE faceemoji: FAILED — no Done / Close / back on the page — 0 share button(s), 37s
-RESULTPAGE comicstrip: FAILED — no Done / Close / back on the page — 0 share button(s), 37s
-RESULTPAGE sticker: FAILED — no Done / Close / back on the page — 0 share button(s), 35s
-RESULTPAGE audioconvert: FAILED — no Done / Close / back on the page — 0 share button(s), 39s
+RESULTPAGE celebrate: FAILED — no Done / Close / back on the page — 0 share button(s), 60s
+RESULTPAGE animate: FAILED — no Done / Close / back on the page — 0 share button(s), 40s
+RESULTPAGE collage: FAILED — no Done / Close / back on the page — 0 share button(s), 39s
+RESULTPAGE faceemoji: FAILED — no Done / Close / back on the page — 0 share button(s), 41s
+RESULTPAGE comicstrip: FAILED — no Done / Close / back on the page — 0 share button(s), 41s
+RESULTPAGE sticker: FAILED — no Done / Close / back on the page — 0 share button(s), 40s
+RESULTPAGE audioconvert: FAILED — no Done / Close / back on the page — 0 share button(s), 38s
 RESULTPAGE audiocompress: FAILED — no Done / Close / back on the page — 0 share button(s), 38s
 RESULTPAGE ringtone: FAILED — no Done / Close / back on the page — 0 share button(s), 36s
-RESULTPAGE audioedit: FAILED — no Done / Close / back on the page — 0 share button(s), 36s
-RESULTPAGE audiomix: FAILED — no Done / Close / back on the page — 0 share button(s), 37s
-RESULTPAGE audiotags: FAILED — no Done / Close / back on the page — 0 share button(s), 36s
-RESULTPAGE audioclean: FAILED — no Done / Close / back on the page — 0 share button(s), 37s
-RESULTPAGE meetingnotes: FAILED — no Done / Close / back on the page — 0 share button(s), 37s
-RESULTPAGE soundboard: FAILED — no Done / Close / back on the page — 0 share button(s), 38s
-RESULTPAGE translate: FAILED — no Done / Close / back on the page — 0 share button(s), 39s
-RESULTPAGE voicenotes: FAILED — no Done / Close / back on the page — 0 share button(s), 37s
+RESULTPAGE audioedit: FAILED — no Done / Close / back on the page — 0 share button(s), 37s
+RESULTPAGE audiomix: FAILED — no Done / Close / back on the page — 0 share button(s), 39s
+RESULTPAGE audiotags: FAILED — no Done / Close / back on the page — 0 share button(s), 34s
+RESULTPAGE audioclean: FAILED — no Done / Close / back on the page — 0 share button(s), 36s
+RESULTPAGE meetingnotes: FAILED — no Done / Close / back on the page — 0 share button(s), 34s
+RESULTPAGE soundboard: FAILED — no Done / Close / back on the page — 0 share button(s), 34s
+RESULTPAGE translate: FAILED — no Done / Close / back on the page — 0 share button(s), 38s
+RESULTPAGE voicenotes: FAILED — no Done / Close / back on the page — 0 share button(s), 36s
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:122: error: -[HandyToolsUITests.ResultPageTests testToolPages3] : XCTAssertTrue failed - Result pages that broke:
-Test Case '-[HandyToolsUITests.ResultPageTests testToolPages3]' failed (675.562 seconds).
+Test Case '-[HandyToolsUITests.ResultPageTests testToolPages3]' failed (691.534 seconds).
 Test Case '-[HandyToolsUITests.ResultPageTests testToolPages4]' started.
 RESULTPAGE shield: FAILED — no Done / Close / back on the page; after closing the Share sheet from 'Share this check with someone': the way out is gone — 1 share button(s), 63s
-RESULTPAGE contacts: FAILED — no Done / Close / back on the page — 0 share button(s), 35s
+RESULTPAGE contacts: FAILED — no Done / Close / back on the page — 0 share button(s), 36s
 RESULTPAGE light: FAILED — no Done / Close / back on the page — 0 share button(s), 38s
-RESULTPAGE measure: FAILED — no Done / Close / back on the page — 0 share button(s), 36s
-RESULTPAGE gpsdash: FAILED — no Done / Close / back on the page — 0 share button(s), 40s
-RESULTPAGE audiolab: FAILED — no Done / Close / back on the page — 0 share button(s), 36s
-RESULTPAGE rest: FAILED — no Done / Close / back on the page — 0 share button(s), 42s
-RESULTPAGE seeread: FAILED — no Done / Close / back on the page — 0 share button(s), 39s
-RESULTPAGE colorvision: FAILED — no Done / Close / back on the page — 0 share button(s), 38s
-RESULTPAGE fileviewer: FAILED — no Done / Close / back on the page — 0 share button(s), 37s
-RESULTPAGE pricecheck: FAILED — no Done / Close / back on the page — 0 share button(s), 36s
-RESULTPAGE vault: FAILED — no Done / Close / back on the page — 0 share button(s), 37s
+RESULTPAGE measure: FAILED — no Done / Close / back on the page — 0 share button(s), 39s
+RESULTPAGE gpsdash: FAILED — no Done / Close / back on the page — 0 share button(s), 46s
+RESULTPAGE audiolab: FAILED — no Done / Close / back on the page — 0 share button(s), 39s
+RESULTPAGE rest: FAILED — no Done / Close / back on the page — 0 share button(s), 47s
+RESULTPAGE seeread: FAILED — no Done / Close / back on the page — 0 share button(s), 36s
+RESULTPAGE colorvision: FAILED — no Done / Close / back on the page — 0 share button(s), 42s
+RESULTPAGE fileviewer: FAILED — no Done / Close / back on the page — 0 share button(s), 40s
+RESULTPAGE pricecheck: FAILED — no Done / Close / back on the page — 0 share button(s), 40s
+RESULTPAGE vault: FAILED — no Done / Close / back on the page — 0 share button(s), 38s
 RESULTPAGE speechnotes: 'Talk and take notes, Speak and watch the words appear. When you stop, you get a summary and the to-dos., Notes kept on your phone, searchable and shareable' opened no Share sheet
-RESULTPAGE speechnotes: FAILED — no Done / Close / back on the page — 1 share button(s), 49s
-RESULTPAGE audiostudio: FAILED — no Done / Close / back on the page — 0 share button(s), 37s
-RESULTPAGE invoice: FAILED — no Done / Close / back on the page — 0 share button(s), 38s
-RESULTPAGE mileage: FAILED — no Done / Close / back on the page — 0 share button(s), 36s
-RESULTPAGE pricelist: FAILED — no Done / Close / back on the page — 0 share button(s), 38s
+RESULTPAGE speechnotes: FAILED — no Done / Close / back on the page — 1 share button(s), 53s
+RESULTPAGE audiostudio: FAILED — no Done / Close / back on the page — 0 share button(s), 35s
+RESULTPAGE invoice: FAILED — no Done / Close / back on the page — 0 share button(s), 44s
+RESULTPAGE mileage: FAILED — no Done / Close / back on the page — 0 share button(s), 37s
+RESULTPAGE pricelist: FAILED — no Done / Close / back on the page — 0 share button(s), 36s
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:122: error: -[HandyToolsUITests.ResultPageTests testToolPages4] : XCTAssertTrue failed - Result pages that broke:
-Test Case '-[HandyToolsUITests.ResultPageTests testToolPages4]' failed (701.733 seconds).
-	 Executed 2 tests, with 2 failures (0 unexpected) in 1377.295 (1377.319) seconds
-	 Executed 2 tests, with 2 failures (0 unexpected) in 1377.295 (1377.326) seconds
-	 Executed 2 tests, with 2 failures (0 unexpected) in 1377.295 (1377.332) seconds
+Test Case '-[HandyToolsUITests.ResultPageTests testToolPages4]' failed (736.724 seconds).
+	 Executed 2 tests, with 2 failures (0 unexpected) in 1428.259 (1428.280) seconds
+	 Executed 2 tests, with 2 failures (0 unexpected) in 1428.259 (1428.290) seconds
+	 Executed 2 tests, with 2 failures (0 unexpected) in 1428.259 (1428.291) seconds
 ** TEST EXECUTE FAILED **
