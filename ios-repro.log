@@ -1,5 +1,4 @@
 Test Case '-[HandyToolsUITests.ResultPageTests testFlaggedSample]' started.
-    t =    58.97s         Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
 DIAG| run-video-chat share sheet still up after ✕ at (9.0, 520.0, 384.0, 345.0) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-video-chat step 3 start: Share sheet in tree=true
 DIAG| run-video-chat after swipe 1: Share sheet in tree=true
@@ -8,80 +7,45 @@ DIAG| run-video-chat after swipe 3: Share sheet in tree=true
 DIAG| run-video-chat after the scroll rests: Share sheet in tree=true
 DIAG| run-video-chat before the final tap the Share sheet is still in the tree at (9.0, 520.0, 384.0, 345.0) hittable=true
 DIAG| run-video-chat 'Done' still there after the finger tap at (20.0, 122.0, 75.66666666666667, 44.0), value=Optional(taps 0 touches 0) screen=(0.0, 0.0, 402.0, 874.0)
-DIAG| after-tap tree Attributes: Application, 0x1104b9a40, pid: 29432, label: 'Tenzy'
+DIAG| after-tap tree Attributes: Application, 0x108e9e300, pid: 20233, label: 'Tenzy'
 DIAG| after-tap tree Element subtree:
-DIAG| after-tap tree  →Application, 0x1104b9a40, pid: 29432, label: 'Tenzy'
-DIAG| after-tap tree     Window (Main), 0x1104bb480, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree       Other, 0x1104ba440, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree         Other, 0x1104b88c0, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree           Other, 0x1104ba1c0, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree             Other, 0x1104bbe80, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree               Other, 0x1104b9cc0, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                 NavigationBar, 0x1104b9f40, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
-DIAG| after-tap tree                   Button, 0x1104b8f00, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
-DIAG| after-tap tree                 Other, 0x1104ba300, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                   Other, 0x1104b9680, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                     Other, 0x1104b9e00, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                       Other, 0x1104babc0, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                         Button, 0x1104b8a00, {{20.0, 122.0}, {75.7, 44.0}}, label: 'Done', value: taps 0 touches 0
-DIAG| after-tap tree                         ScrollView, 0x1104b8dc0, {{0.0, 172.0}, {402.0, 702.0}}
-DIAG| after-tap tree                           Other, 0x1104b9b80, {{0.0, -249.7}, {402.0, 1089.7}}
-DIAG| after-tap tree                             StaticText, 0x1104b9900, {{19.5, -230.2}, {363.0, 139.0}}, label: 'Shrink a video for chat (under 16 MB), Shrinks the video under a size., Wor
-DIAG| after-tap tree                               StaticText, 0x110613340, {{102.0, -213.7}, {233.0, 52.7}}, label: 'Shrink a video for chat (under 16 MB)'
-DIAG| after-tap tree                               Image, 0x110613480, {{36.0, -202.7}, {52.0, 52.0}}, identifier: 'film', label: 'Movie'
-DIAG| after-tap tree                               StaticText, 0x1106135c0, {{102.0, -158.0}, {209.3, 18.0}}, label: 'Shrinks the video under a size.'
-DIAG| after-tap tree                               Image, 0x110613700, {{37.7, -127.0}, {15.3, 17.7}}, identifier: 'lightbulb.max', label: 'Light Bulb At Maximum Brightness'
-DIAG| after-tap tree                               StaticText, 0x110613840, {{37.7, -127.0}, {173.0, 19.4}}, label: 'Works best with a video.'
-DIAG| after-tap tree                             Image, 0x110613980, {{37.3, -57.7}, {13.0, 10.3}}, identifier: 'film', label: 'Movie'
-DIAG| after-tap tree                             StaticText, 0x110613ac0, {{57.7, -59.6}, {83.3, 14.3}}, label: 'START WITH'
-DIAG| after-tap tree                             Button, 0x110613c00, {{36.0, -33.3}, {330.0, 52.0}}, identifier: 'run-video', label: 'Choose another video'
-DIAG| after-tap tree                               StaticText, 0x110613d40, {{105.0, -17.0}, {194.2, 19.3}}, label: 'Choose another video'
-DIAG| after-tap tree                               Image, 0x110613e80, {{105.0, -15.0}, {18.7, 15.0}}, identifier: 'film', label: 'Movie'
-DIAG| after-tap tree                             Button, 0x1106b4000, {{36.0, 30.7}, {330.0, 52.0}}, identifier: 'run-record-video', label: 'Record a video'
+DIAG| after-tap tree  →Application, 0x108e9e300, pid: 20233, label: 'Tenzy'
+DIAG| after-tap tree     Window (Main), 0x108e9cc80, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree       Other, 0x108e9da40, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree         Other, 0x108e9d040, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree           Other, 0x108e9ed00, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree             Other, 0x108e9ebc0, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree               Other, 0x108e9e940, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                 NavigationBar, 0x108e9d7c0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+DIAG| after-tap tree                   Button, 0x108e9e1c0, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+DIAG| after-tap tree                 Other, 0x108e9d680, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                   Other, 0x108e9c500, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                     Other, 0x108e9d180, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                       Other, 0x108e9cdc0, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                         Button, 0x108e9ea80, {{20.0, 122.0}, {75.7, 44.0}}, label: 'Done', value: taps 0 touches 0
+DIAG| after-tap tree                         ScrollView, 0x108e9c640, {{0.0, 172.0}, {402.0, 702.0}}
+DIAG| after-tap tree                           Other, 0x108e9d2c0, {{0.0, -249.7}, {402.0, 1089.7}}
+DIAG| after-tap tree                             StaticText, 0x112ac3340, {{19.5, -230.2}, {363.0, 139.0}}, label: 'Shrink a video for chat (under 16 MB), Shrinks the video under a size., Wor
+DIAG| after-tap tree                               StaticText, 0x112ac3480, {{102.0, -213.7}, {233.0, 52.7}}, label: 'Shrink a video for chat (under 16 MB)'
+DIAG| after-tap tree                               Image, 0x112ac35c0, {{36.0, -202.7}, {52.0, 52.0}}, identifier: 'film', label: 'Movie'
+DIAG| after-tap tree                               StaticText, 0x112ac3700, {{102.0, -158.0}, {209.3, 18.0}}, label: 'Shrinks the video under a size.'
+DIAG| after-tap tree                               Image, 0x112ac3840, {{37.7, -127.0}, {15.3, 17.7}}, identifier: 'lightbulb.max', label: 'Light Bulb At Maximum Brightness'
+DIAG| after-tap tree                               StaticText, 0x112ac3980, {{37.7, -127.0}, {173.0, 19.4}}, label: 'Works best with a video.'
+DIAG| after-tap tree                             Image, 0x112ac3ac0, {{37.3, -57.7}, {13.0, 10.3}}, identifier: 'film', label: 'Movie'
+DIAG| after-tap tree                             StaticText, 0x112ac3c00, {{57.7, -59.6}, {83.3, 14.3}}, label: 'START WITH'
+DIAG| after-tap tree                             Button, 0x112ac3d40, {{36.0, -33.3}, {330.0, 52.0}}, identifier: 'run-video', label: 'Choose another video'
+DIAG| after-tap tree                               StaticText, 0x112ac3e80, {{105.0, -17.0}, {194.2, 19.3}}, label: 'Choose another video'
+DIAG| after-tap tree                               Image, 0x112e78000, {{105.0, -15.0}, {18.7, 15.0}}, identifier: 'film', label: 'Movie'
+DIAG| after-tap tree                             Button, 0x112e78140, {{36.0, 30.7}, {330.0, 52.0}}, identifier: 'run-record-video', label: 'Record a video'
 DIAG| run-video-chat Share sheet in the tree after the tap: false
 DIAG| run-video-chat after a second finger tap: exists=false value=gone
-RESULTPAGE run-video-chat: FAILED — tapping 'Done' didn't leave the page — 1 share button(s), 179s
-RESULTPAGE speechnotes: 'Talk and take notes, Speak and watch the words appear. When you stop, you get a summary and the to-dos., Notes kept on your phone, searchable and shareable' opened no Share sheet
-DIAG| speechnotes 'Talk and take notes, Speak and watch the words appear. When you stop, you get a summary and the to-dos., Notes kept on your phone, searchable and shareable': Share sheet opened late (10–30 s after the tap)=false
+RESULTPAGE run-video-chat: FAILED — tapping 'Done' didn't leave the page — 1 share button(s), 160s
 DIAG| speechnotes step 3 start: Share sheet in tree=false
 DIAG| speechnotes after swipe 1: Share sheet in tree=false
 DIAG| speechnotes after swipe 2: Share sheet in tree=false
 DIAG| speechnotes after swipe 3: Share sheet in tree=false
 DIAG| speechnotes after the scroll rests: Share sheet in tree=false
-DIAG| speechnotes 'Back' still there after the finger tap at (16.0, 62.0, 44.0, 44.0), value=Optional() screen=(0.0, 0.0, 402.0, 874.0)
-DIAG| after-tap tree Attributes: Application, 0x110e697c0, pid: 34787, label: 'Tenzy'
-DIAG| after-tap tree Element subtree:
-DIAG| after-tap tree  →Application, 0x110e697c0, pid: 34787, label: 'Tenzy'
-DIAG| after-tap tree     Window (Main), 0x110e69680, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree       Other, 0x110e69400, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree         Other, 0x110e69540, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree           Other, 0x110e69900, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree             Other, 0x110e68780, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree               Other, 0x110e68140, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                 NavigationBar, 0x110e69e00, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
-DIAG| after-tap tree                   Button, 0x110e69f40, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
-DIAG| after-tap tree                 Other, 0x110e68000, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                   Other, 0x110e69a40, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                     Other, 0x110e69b80, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                       Other, 0x110e61040, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                         Image, 0x110e61900, {{-161.0, 0.0}, {874.0, 874.0}}, label: 'bg_speechnotes_midnight_dark_page'
-DIAG| after-tap tree                         ScrollView, 0x1073a1540, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                           Other, 0x1073a0500, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                             Other, 0x1073a35c0, {{0.0, 0.0}, {402.0, 156.0}}
-DIAG| after-tap tree                           Other, 0x110617ac0, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                           Other, 0x110ea0000, {{0.0, 116.0}, {402.0, 450.7}}
-DIAG| after-tap tree                             StaticText, 0x110ea0140, {{19.5, 123.5}, {363.0, 85.0}}, label: 'Notes from Speech, What do you want to do?'
-DIAG| after-tap tree                               Image, 0x110ea0280, {{35.5, 139.5}, {53.0, 53.0}}, identifier: 'waveform.and.mic', label: 'Waveform With A Microphone'
-DIAG| after-tap tree                               StaticText, 0x110ea03c0, {{102.0, 142.3}, {196.7, 26.3}}, label: 'Notes from Speech'
-DIAG| after-tap tree                               StaticText, 0x110ea0500, {{102.0, 171.7}, {170.3, 18.0}}, label: 'What do you want to do?'
-DIAG| after-tap tree                             Button, 0x110ea0640, {{40.0, 236.0}, {322.0, 127.7}}, identifier: 'job-voicenotes', label: 'Talk and take notes, Speak and watch the words app
-DIAG| after-tap tree                               Image, 0x110ea0780, {{52.0, 248.0}, {52.0, 52.0}}, label: 'ic_voicenotes_midnight'
-DIAG| after-tap tree                               StaticText, 0x110ea08c0, {{116.0, 248.0}, {153.0, 20.3}}, label: 'Talk and take notes'
-DIAG| after-tap tree                               Image, 0x110ea0a00, {{342.7, 253.0}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Forward'
-DIAG| after-tap tree                               StaticText, 0x110ea0b40, {{116.0, 272.3}, {195.7, 46.7}}, label: 'Speak and watch the words appear. When you stop, you get a summary and the
-DIAG| speechnotes Share sheet in the tree after the tap: false
-DIAG| speechnotes after a second finger tap: exists=false value=gone
-RESULTPAGE speechnotes: FAILED — tapping 'Back' didn't leave the page — 1 share button(s), 120s
+RESULTPAGE speechnotes: ok — 0 share button(s), 57s
 DIAG| run-video-fast share sheet still up after ✕ at (9.0, 520.0, 384.0, 345.0) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-video-fast step 3 start: Share sheet in tree=true
 DIAG| run-video-fast after swipe 1: Share sheet in tree=true
@@ -90,158 +54,67 @@ DIAG| run-video-fast after swipe 3: Share sheet in tree=true
 DIAG| run-video-fast after the scroll rests: Share sheet in tree=true
 DIAG| run-video-fast before the final tap the Share sheet is still in the tree at (9.0, 520.0, 384.0, 345.0) hittable=true
 DIAG| run-video-fast 'Done' still there after the finger tap at (20.0, 122.0, 75.66666666666667, 44.0), value=Optional(taps 0 touches 0) screen=(0.0, 0.0, 402.0, 874.0)
-DIAG| after-tap tree Attributes: Application, 0x1112088c0, pid: 39531, label: 'Tenzy'
+DIAG| after-tap tree Attributes: Application, 0x113d3b200, pid: 28678, label: 'Tenzy'
 DIAG| after-tap tree Element subtree:
-DIAG| after-tap tree  →Application, 0x1112088c0, pid: 39531, label: 'Tenzy'
-DIAG| after-tap tree     Window (Main), 0x111209a40, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree       Other, 0x1112097c0, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree         Other, 0x111208640, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree           Other, 0x1112092c0, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree             Other, 0x111209b80, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree               Other, 0x111209e00, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                 NavigationBar, 0x111208280, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
-DIAG| after-tap tree                   Button, 0x1112083c0, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
-DIAG| after-tap tree                 Other, 0x111209400, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                   Other, 0x111208dc0, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                     Other, 0x111208500, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                       Other, 0x1117cb980, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                         Button, 0x1117cbac0, {{20.0, 122.0}, {75.7, 44.0}}, label: 'Done', value: taps 0 touches 0
-DIAG| after-tap tree                         ScrollView, 0x1117cbe80, {{0.0, 172.0}, {402.0, 702.0}}
-DIAG| after-tap tree                           Other, 0x1117cbd40, {{0.0, -303.3}, {402.0, 1143.3}}
-DIAG| after-tap tree                             StaticText, 0x1117cbc00, {{19.5, -283.8}, {363.0, 117.3}}, label: 'Speed a video up, Speeds it up or slows it down., Works best with a video.'
-DIAG| after-tap tree                               Image, 0x1117cb700, {{36.0, -267.3}, {52.0, 52.0}}, identifier: 'gauge.with.dots.needle.67percent', label: 'Gauge With Dots And Needle At 67
-DIAG| after-tap tree                               StaticText, 0x1117caf80, {{102.0, -265.0}, {174.7, 26.3}}, label: 'Speed a video up'
-DIAG| after-tap tree                               StaticText, 0x1117cb0c0, {{102.0, -235.7}, {204.3, 18.0}}, label: 'Speeds it up or slows it down.'
-DIAG| after-tap tree                               Image, 0x1117ba6c0, {{37.7, -202.3}, {15.3, 17.7}}, identifier: 'lightbulb.max', label: 'Light Bulb At Maximum Brightness'
-DIAG| after-tap tree                               StaticText, 0x1117ba800, {{37.7, -202.3}, {173.0, 19.4}}, label: 'Works best with a video.'
-DIAG| after-tap tree                             Image, 0x1117ba940, {{37.3, -133.0}, {13.0, 10.3}}, identifier: 'film', label: 'Movie'
-DIAG| after-tap tree                             StaticText, 0x1117baa80, {{57.7, -134.9}, {83.3, 14.3}}, label: 'START WITH'
-DIAG| after-tap tree                             Button, 0x1117babc0, {{36.0, -108.7}, {330.0, 52.0}}, identifier: 'run-video', label: 'Choose another video'
-DIAG| after-tap tree                               StaticText, 0x1117bad00, {{105.0, -92.3}, {194.2, 19.3}}, label: 'Choose another video'
-DIAG| after-tap tree                               Image, 0x1117bae40, {{105.0, -90.3}, {18.7, 15.0}}, identifier: 'film', label: 'Movie'
-DIAG| after-tap tree                             Button, 0x1117baf80, {{36.0, -44.7}, {330.0, 52.0}}, identifier: 'run-record-video', label: 'Record a video'
+DIAG| after-tap tree  →Application, 0x113d3b200, pid: 28678, label: 'Tenzy'
+DIAG| after-tap tree     Window (Main), 0x113d3b0c0, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree       Other, 0x113d3af80, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree         Other, 0x113d3aa80, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree           Other, 0x113d3a300, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree             Other, 0x113d3a440, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree               Other, 0x113d3b980, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                 NavigationBar, 0x113d3b700, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+DIAG| after-tap tree                   Button, 0x113d3b5c0, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+DIAG| after-tap tree                 Other, 0x113d3ae40, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                   Other, 0x113d3b480, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                     Other, 0x113d3b340, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                       Other, 0x113a26080, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                         Button, 0x113a25a40, {{20.0, 122.0}, {75.7, 44.0}}, label: 'Done', value: taps 0 touches 0
+DIAG| after-tap tree                         ScrollView, 0x113a25b80, {{0.0, 172.0}, {402.0, 702.0}}
+DIAG| after-tap tree                           Other, 0x113a25cc0, {{0.0, -303.3}, {402.0, 1143.3}}
+DIAG| after-tap tree                             StaticText, 0x113a25e00, {{19.5, -283.8}, {363.0, 117.3}}, label: 'Speed a video up, Speeds it up or slows it down., Works best with a video.'
+DIAG| after-tap tree                               Image, 0x113a25f40, {{36.0, -267.3}, {52.0, 52.0}}, identifier: 'gauge.with.dots.needle.67percent', label: 'Gauge With Dots And Needle At 67
+DIAG| after-tap tree                               StaticText, 0x113b2d040, {{102.0, -265.0}, {174.7, 26.3}}, label: 'Speed a video up'
+DIAG| after-tap tree                               StaticText, 0x113b2d180, {{102.0, -235.7}, {204.3, 18.0}}, label: 'Speeds it up or slows it down.'
+DIAG| after-tap tree                               Image, 0x113b2f840, {{37.7, -202.3}, {15.3, 17.7}}, identifier: 'lightbulb.max', label: 'Light Bulb At Maximum Brightness'
+DIAG| after-tap tree                               StaticText, 0x113b2f340, {{37.7, -202.3}, {173.0, 19.4}}, label: 'Works best with a video.'
+DIAG| after-tap tree                             Image, 0x113b2f700, {{37.3, -133.0}, {13.0, 10.3}}, identifier: 'film', label: 'Movie'
+DIAG| after-tap tree                             StaticText, 0x113b2f5c0, {{57.7, -134.9}, {83.3, 14.3}}, label: 'START WITH'
+DIAG| after-tap tree                             Button, 0x113b2f480, {{36.0, -108.7}, {330.0, 52.0}}, identifier: 'run-video', label: 'Choose another video'
+DIAG| after-tap tree                               StaticText, 0x113b2e800, {{105.0, -92.3}, {194.2, 19.3}}, label: 'Choose another video'
+DIAG| after-tap tree                               Image, 0x113b2e940, {{105.0, -90.3}, {18.7, 15.0}}, identifier: 'film', label: 'Movie'
+DIAG| after-tap tree                             Button, 0x113b2ef80, {{36.0, -44.7}, {330.0, 52.0}}, identifier: 'run-record-video', label: 'Record a video'
 DIAG| run-video-fast Share sheet in the tree after the tap: false
 DIAG| run-video-fast after a second finger tap: exists=false value=gone
-RESULTPAGE run-video-fast: FAILED — tapping 'Done' didn't leave the page — 1 share button(s), 121s
-DIAG| run-video-email share sheet still up after ✕ at (9.0, 520.0, 384.0, 345.0) hittable=true pageButtonHittable=false; its buttons: []
-DIAG| run-video-email step 3 start: Share sheet in tree=true
-DIAG| run-video-email after swipe 1: Share sheet in tree=true
-DIAG| run-video-email after swipe 2: Share sheet in tree=true
-DIAG| run-video-email after swipe 3: Share sheet in tree=true
-DIAG| run-video-email after the scroll rests: Share sheet in tree=true
-DIAG| run-video-email before the final tap the Share sheet is still in the tree at (9.0, 520.0, 384.0, 345.0) hittable=true
-DIAG| run-video-email 'Done' still there after the finger tap at (20.0, 122.0, 75.66666666666667, 44.0), value=Optional(taps 0 touches 0) screen=(0.0, 0.0, 402.0, 874.0)
-DIAG| after-tap tree Attributes: Application, 0x111fe0dc0, pid: 44877, label: 'Tenzy'
-DIAG| after-tap tree Element subtree:
-DIAG| after-tap tree  →Application, 0x111fe0dc0, pid: 44877, label: 'Tenzy'
-DIAG| after-tap tree     Window (Main), 0x111fe26c0, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree       Other, 0x111fe3e80, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree         Other, 0x111fe35c0, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree           Other, 0x111fe0500, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree             Other, 0x111bd8a00, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree               Other, 0x111bd8780, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                 NavigationBar, 0x111bd8280, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
-DIAG| after-tap tree                   Button, 0x111bd8640, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
-DIAG| after-tap tree                 Other, 0x111bd8140, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                   Other, 0x111bd8000, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                     Other, 0x111bdb700, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                       Other, 0x111bd9e00, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                         Button, 0x111bd97c0, {{20.0, 122.0}, {75.7, 44.0}}, label: 'Done', value: taps 0 touches 0
-DIAG| after-tap tree                         ScrollView, 0x111bda940, {{0.0, 172.0}, {402.0, 702.0}}
-DIAG| after-tap tree                           Other, 0x111bdb340, {{0.0, -297.0}, {402.0, 1137.0}}
-DIAG| after-tap tree                             StaticText, 0x111bd8c80, {{19.5, -277.5}, {363.0, 139.0}}, label: 'Shrink a video under 25 MB and email it, Shrinks the video under a size., W
-DIAG| after-tap tree                               StaticText, 0x111bdbe80, {{102.0, -261.0}, {246.0, 52.7}}, label: 'Shrink a video under 25 MB and email it'
-DIAG| after-tap tree                               Image, 0x111bd8dc0, {{36.0, -250.0}, {52.0, 52.0}}, identifier: 'film', label: 'Movie'
-DIAG| after-tap tree                               StaticText, 0x111bd88c0, {{102.0, -205.3}, {209.3, 18.0}}, label: 'Shrinks the video under a size.'
-DIAG| after-tap tree                               Image, 0x111bd8500, {{37.7, -174.3}, {15.3, 17.7}}, identifier: 'lightbulb.max', label: 'Light Bulb At Maximum Brightness'
-DIAG| after-tap tree                               StaticText, 0x111bd83c0, {{37.7, -174.3}, {173.0, 19.4}}, label: 'Works best with a video.'
-DIAG| after-tap tree                             Image, 0x111c11680, {{37.3, -105.0}, {13.0, 10.3}}, identifier: 'film', label: 'Movie'
-DIAG| after-tap tree                             StaticText, 0x111eecdc0, {{57.7, -106.9}, {83.3, 14.3}}, label: 'START WITH'
-DIAG| after-tap tree                             Button, 0x111eec640, {{36.0, -80.7}, {330.0, 52.0}}, identifier: 'run-video', label: 'Choose another video'
-DIAG| after-tap tree                               StaticText, 0x111eec280, {{105.0, -64.3}, {194.2, 19.3}}, label: 'Choose another video'
-DIAG| after-tap tree                               Image, 0x111eed400, {{105.0, -62.3}, {18.7, 15.0}}, identifier: 'film', label: 'Movie'
-DIAG| after-tap tree                             Button, 0x111eec8c0, {{36.0, -16.7}, {330.0, 52.0}}, identifier: 'run-record-video', label: 'Record a video'
-DIAG| run-video-email Share sheet in the tree after the tap: false
-DIAG| run-video-email after a second finger tap: exists=false value=gone
-RESULTPAGE run-video-email: FAILED — tapping 'Done' didn't leave the page — 1 share button(s), 104s
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:182: error: -[HandyToolsUITests.ResultPageTests testFlaggedSample] : XCTAssertTrue failed - Result pages that broke:
-Test Case '-[HandyToolsUITests.ResultPageTests testFlaggedSample]' failed (533.758 seconds).
-	 Executed 1 test, with 1 failure (0 unexpected) in 533.758 (533.783) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 533.758 (533.784) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 533.758 (533.790) seconds
+RESULTPAGE run-video-fast: FAILED — tapping 'Done' didn't leave the page — 1 share button(s), 118s
+DIAG| warranty step 3 start: Share sheet in tree=false
+DIAG| warranty after swipe 1: Share sheet in tree=false
+DIAG| warranty after swipe 2: Share sheet in tree=false
+DIAG| warranty after swipe 3: Share sheet in tree=false
+DIAG| warranty after the scroll rests: Share sheet in tree=false
+RESULTPAGE warranty: FAILED — tapping 'Cancel' didn't leave the page — 0 share button(s), 70s
+DIAG| run-photo-to-pdf share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+DIAG| run-photo-to-pdf step 3 start: Share sheet in tree=false
+DIAG| run-photo-to-pdf after swipe 1: Share sheet in tree=false
+DIAG| run-photo-to-pdf after swipe 2: Share sheet in tree=false
+DIAG| run-photo-to-pdf after swipe 3: Share sheet in tree=false
+DIAG| run-photo-to-pdf after the scroll rests: Share sheet in tree=false
+RESULTPAGE run-photo-to-pdf: ok — 1 share button(s), 79s
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:197: error: -[HandyToolsUITests.ResultPageTests testFlaggedSample] : XCTAssertTrue failed - Result pages that broke:
+Test Case '-[HandyToolsUITests.ResultPageTests testFlaggedSample]' failed (494.715 seconds).
+	 Executed 1 test, with 1 failure (0 unexpected) in 494.715 (494.742) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 494.715 (494.746) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 494.715 (494.748) seconds
 == main thread when stuck
-HANG| 10:42:16 main thread busy in 181/181 samples
-HANG|     181 start  (in dyld)
-HANG|     181 start_sim  (in dyld_sim)
-HANG|     181 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  App.swift:0
-HANG|     181 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  /<compiler-generated>:0
-HANG|     181 static App.main()  (in SwiftUI)
-HANG|     181 runApp<A>(_:)  (in SwiftUI)
-HANG|     181 closure #1 in KitRendererCommon(_:)  (in SwiftUI)
-HANG|     181 UIApplicationMain  (in UIKitCore)
-HANG|     181 GSEventRunModal  (in GraphicsServices)
-HANG|     181 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation)
-HANG| 10:44:19 main thread busy in 75/124 samples
-HANG|     124 ???  (in UIKitCore)  load address 0x1c3bff000 + 0x14b2658
-HANG|     124 ViewGraphRootValueUpdater.render(interval:updateDisplayList:targetTimestamp:)  (in SwiftUICore)
-HANG|      75 closure #1 in ViewGraphRootValueUpdater.render(interval:updateDisplayList:targetTimestamp:)  (in SwiftUICore)
-HANG|      75 protocol witness for ViewGraphRenderHost.renderDisplayList(_:asynchronously:time:nextTime:targetTimestamp:version:maxVersion:) in conformance ViewGraph  (in SwiftUICore)
-HANG|      75 ViewGraph.renderDisplayList(_:asynchronously:time:nextTime:targetTimestamp:version:maxVersion:)  (in SwiftUICore)
-HANG|      75 ???  (in UIKitCore)  load address 0x1c3bff000 + 0x14b925c
-HANG|      75 +[UIView(Animation) performWithoutAnimation:]  (in UIKitCore)
-HANG|      75 ???  (in UIKitCore)  load address 0x1c3bff000 + 0x14b1698
-HANG|      75 ???  (in UIKitCore)  load address 0x1c3bff000 + 0x13a8eac
-HANG|      75 ???  (in UIKitCore)  load address 0x1c3bff000 + 0x14b9334
-HANG|      75 closure #1 in renderOnMainThread #1 () in ViewGraph.renderDisplayList(_:asynchronously:time:nextTime:targetTimestamp:version:maxVersion:)  (in SwiftUICore)
-HANG|      75 DisplayList.ViewUpdater.render(rootView:from:time:version:maxVersion:environment:)  (in SwiftUICore)
-HANG|      75 DisplayList.ViewUpdater.update(container:from:parentState:)  (in SwiftUICore)
-HANG|      75 DisplayList.ViewUpdater.updateInheritedView(container:from:parentState:)  (in SwiftUICore)
-HANG|      75 DisplayList.ViewUpdater.updateItemView(container:from:localState:)  (in SwiftUICore)
-HANG|      75 @objc _UIHostingView.swiftui_insertManagedSubview(_:at:)  (in SwiftUI)
-HANG|      75 _UIHostingView.swiftui_insertManagedSubview(_:at:)  (in SwiftUI)
-HANG|      75 -[UIView(Internal) _addSubview:positioned:relativeTo:]  (in UIKitCore)
-HANG|      75 -[UIView _postMovedFromSuperview:]  (in UIKitCore)
-HANG|      75 __45-[UIView(Hierarchy) _postMovedFromSuperview:]_block_invoke  (in UIKitCore)
-HANG|      75 -[UIView(Internal) _didMoveFromWindow:toWindow:]  (in UIKitCore)
-HANG|      75 ???  (in UIKitCore)  load address 0x1c3bff000 + 0x165f1c4
-HANG|      75 ???  (in UIKitCore)  load address 0x1c3bff000 + 0x165f064
-HANG|      75 ???  (in UIKitCore)  load address 0x1c3bff000 + 0x165dd08
-HANG|      75 ???  (in UIKitCore)  load address 0x1c3bff000 + 0x165dd6c
-HANG|      75 -[_UIConstraintBasedLayoutHostingView setHostedView:]  (in UIKitCore)
-HANG|      75 +[UIView(Animation) performWithoutAnimation:]  (in UIKitCore)
-HANG|      75 -[UIView(Internal) _addSubview:positioned:relativeTo:]  (in UIKitCore)
-HANG|      75 -[UIView _postMovedFromSuperview:]  (in UIKitCore)
-HANG|      75 __45-[UIView(Hierarchy) _postMovedFromSuperview:]_block_invoke  (in UIKitCore)
-HANG|      75 -[UIView(Internal) _didMoveFromWindow:toWindow:]  (in UIKitCore)
-HANG|      75 -[UINavigationController viewDidMoveToWindow:shouldAppearOrDisappear:]  (in UIKitCore)
-HANG|      75 -[UIViewController viewDidMoveToWindow:shouldAppearOrDisappear:]  (in UIKitCore)
-HANG|      75 -[UINavigationController _updateBarsForCurrentInterfaceOrientationAndForceBarLayout:]  (in UIKitCore)
-HANG|      75 -[UINavigationController _positionNavigationBarHidden:edge:]  (in UIKitCore)
-HANG|      75 -[UINavigationController _positionNavigationBarHidden:edge:initialOffset:]  (in UIKitCore)
-HANG|      75 -[UIView(Hierarchy) layoutBelowIfNeeded]  (in UIKitCore)
-HANG|      75 CA::Layer::update_if_needed_(CA::Transaction*, CA::LayerUpdateReason)  (in QuartzCore)
-HANG|      75 CA::Layer::perform_update_(CA::Layer*, CALayer*, unsigned int, CA::LayerUpdateReason, CA::Transaction*)  (in QuartzCore)
-HANG|      75 -[CALayer layoutSublayers]  (in QuartzCore)
-HANG| 10:45:27 main thread busy in 336/336 samples
-HANG|     336 start  (in dyld)
-HANG|     336 start_sim  (in dyld_sim)
-HANG|     336 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  App.swift:0
-HANG|     336 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  /<compiler-generated>:0
-HANG|     336 static App.main()  (in SwiftUI)
-HANG|     336 runApp<A>(_:)  (in SwiftUI)
-HANG|     336 closure #1 in KitRendererCommon(_:)  (in SwiftUI)
-HANG|     336 UIApplicationMain  (in UIKitCore)
-HANG|     336 GSEventRunModal  (in GraphicsServices)
-HANG|     336 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation)
-HANG| 10:46:26 main thread busy in 213/213 samples
-HANG|     213 start  (in dyld)
-HANG|     213 start_sim  (in dyld_sim)
-HANG|     213 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  App.swift:0
-HANG|     213 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  /<compiler-generated>:0
-HANG|     213 static App.main()  (in SwiftUI)
-HANG|     213 runApp<A>(_:)  (in SwiftUI)
-HANG|     213 closure #1 in KitRendererCommon(_:)  (in SwiftUI)
-HANG|     213 UIApplicationMain  (in UIKitCore)
-HANG|     213 GSEventRunModal  (in GraphicsServices)
-HANG|     213 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation)
+HANG| 11:10:54 main thread busy in 188/188 samples
+HANG|     188 start  (in dyld)
+HANG|     188 start_sim  (in dyld_sim)
+HANG|     188 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  App.swift:0
+HANG|     188 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  /<compiler-generated>:0
+HANG|     188 static App.main()  (in SwiftUI)
+HANG|     188 runApp<A>(_:)  (in SwiftUI)
+HANG|     188 closure #1 in KitRendererCommon(_:)  (in SwiftUI)
+HANG|     188 UIApplicationMain  (in UIKitCore)
+HANG|     188 GSEventRunModal  (in GraphicsServices)
+HANG|     188 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation)
 == crash reports
