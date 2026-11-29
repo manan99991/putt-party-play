@@ -21,7 +21,6 @@ REALINPUT what-is-this: result (run-result)
 REALINPUT scan-to-pdf: result (run-result)
 REALINPUT sign-and-send: result (run-result)
 REALINPUT receipt-run: result (run-result)
-REALINPUT whatsapp-no-save: handed off to another app when it finished
 REALINPUT whatsapp-no-save: result (run-result)
 REALINPUT contact-qr: result (run-result)
 REALINPUT video-email: result (run-result)
@@ -46,8 +45,8 @@ REALINPUT pdf-join: result (run-result)
 REALINPUT pdf-first-page: result (run-result)
 REALINPUT video-story: result (run-result)
 REALINPUT video-gif: result (run-result)
-Test Case '-[HandyToolsUITests.RealInputTests testFirstHalfOfFlowsRunOnRealFiles]' passed (1470.814 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 1470.814 (1470.818) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 1470.814 (1470.819) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 1470.814 (1470.820) seconds
+Test Case '-[HandyToolsUITests.RealInputTests testFirstHalfOfFlowsRunOnRealFiles]' passed (1504.590 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 1504.590 (1504.602) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 1504.590 (1504.609) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 1504.590 (1504.617) seconds
 ** TEST EXECUTE SUCCEEDED **
