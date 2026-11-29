@@ -1,6 +1,7 @@
 import XCTest
 import CoreImage
 import UIKit
+import AVFoundation
 @testable import HandyTools
 
 /// 27 Nov rebuild: the Video Studio's face engine (Google's open face-mesh and parts models run on the phone). Proved
@@ -154,6 +155,65 @@ final class FaceEngineTests: XCTestCase {
             }
             print("FACEENGINE|portrait|photo\(n + 1)|person kept \(same)/\(inside)|behind changed \(moved)/\(behind)")
             if inside > 100 { XCTAssertGreaterThan(Double(same) / Double(inside), 0.9, "photo \(n + 1): portrait blur blurred the person") }
+        }
+    }
+    /// 29 Nov (Manan: "why were they of such bad quality… clear failures"): the sample reel he says yes or no to. Each
+    /// candidate effect runs through the app's own video pipeline (VideoFX.frame — the same code a saved video uses) on
+    /// real footage: a private video if there is one, otherwise a private photo moving like home video (pan, push-in,
+    /// head tilt). Frames go to REEL_OUT only, which CI encrypts before it leaves the machine — never published as is.
+    /// Prints per effect how many frames had a face found, so a blinking effect shows up as a number too.
+    func testEffectsReel() throws {
+        guard let out = ProcessInfo.processInfo.environment["REEL_OUT"] else { throw XCTSkip("no REEL_OUT") }
+        let root = ProcessInfo.processInfo.environment["REAL_PHOTOS"] ?? ""
+        let W: CGFloat = 1280, H: CGFloat = 720, fps = 15.0, seconds = 4.0
+        let n = Int(fps * seconds)
+        // Footage: frames of a real video when one is there, else a photo moved like a hand-held camera.
+        var footage: [[CIImage]] = []
+        let videos = (FileManager.default.enumerator(atPath: root)?.allObjects as? [String] ?? [])
+            .filter { ["mp4", "mov", "m4v"].contains(($0 as NSString).pathExtension.lowercased()) }.sorted()
+        for v in videos.prefix(2) {
+            let asset = AVURLAsset(url: URL(fileURLWithPath: (root as NSString).appendingPathComponent(v)))
+            let gen = AVAssetImageGenerator(asset: asset)
+            gen.appliesPreferredTrackTransform = true
+            gen.maximumSize = CGSize(width: W, height: W)
+            gen.requestedTimeToleranceBefore = .zero; gen.requestedTimeToleranceAfter = .zero
+            var frames: [CIImage] = []
+            for i in 0..<n {
+                guard let cg = try? gen.copyCGImage(at: CMTime(seconds: 1 + Double(i) / fps, preferredTimescale: 600), actualTime: nil) else { break }
+                frames.append(CIImage(cgImage: cg))
+            }
+            print("REEL|footage|video \(videos.firstIndex(of: v)! + 1)|frames \(frames.count)")
+            if frames.count == n, FaceFun.faces(in: frames[n / 2]).first != nil { footage.append(frames) }
+        }
+        if footage.isEmpty {
+            for (k, pic) in try photos(2).enumerated() {
+                footage.append((0..<n).map { i in
+                    let p = Double(i) / Double(n - 1)
+                    return frame(pic, scale: 0.62 + 0.22 * p, dx: 140 * sin(p * 2 * .pi + Double(k)), dy: 30 * sin(p * 3 * .pi), turn: 0.12 * sin(p * 2 * .pi * 1.5))
+                })
+                print("REEL|footage|photo \(k + 1) moved like home video|frames \(n)")
+            }
+        }
+        let effects = ["none", "sunglasses", "heartglasses", "crown", "partyhat", "dog", "bunny", "halo", "bigeyes", "bighead", "cartoon"]
+        for (c, clip) in footage.enumerated() {
+            for id in effects {
+                var r = VideoFX.Recipe(); r.funny = id; r.amount = 0.7
+                let kit = VideoFX.Kit(r)
+                let dir = URL(fileURLWithPath: out).appendingPathComponent("clip\(c + 1)-\(id)")
+                try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+                var found = 0
+                let size = clip[0].extent.size
+                for (i, src) in clip.enumerated() {
+                    let t = Double(i) / fps
+                    if FaceFun.faces(in: src).first != nil { found += 1 }
+                    let img = VideoFX.frame(src, t: t, duration: seconds, size: size, kit: kit, beats: [], caption: nil)
+                    let k = min(1, 720 / max(size.width, size.height))
+                    let small = img.transformed(by: CGAffineTransform(scaleX: k, y: k))
+                    guard let cg = ctx.createCGImage(small, from: small.extent) else { continue }
+                    try UIImage(cgImage: cg).jpegData(compressionQuality: 0.82)?.write(to: dir.appendingPathComponent(String(format: "%03d.jpg", i)))
+                }
+                print("REEL|clip\(c + 1)|\(id)|frames \(clip.count)|face found \(found)/\(clip.count)")
+            }
         }
     }
 }

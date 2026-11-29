@@ -75,7 +75,7 @@ jobs:
               done
             done ) & SAMPLER=$!
           for attempt in 1 2; do
-          TEST_RUNNER_FACEFUN_OUT="$RUNNER_TEMP/facefun" TEST_RUNNER_MENU_DUMP="$RUNNER_TEMP/menu-dump.json" TEST_RUNNER_REAL_PHOTOS="$RUNNER_TEMP/real" TEST_RUNNER_GOLDEN="$PWD/RealPhotos/golden.json" xcodebuild test-without-building -project HandyTools.xcodeproj -scheme HandyTools -destination "id=$UDID" \
+          TEST_RUNNER_FACEFUN_OUT="$RUNNER_TEMP/facefun" TEST_RUNNER_REEL_OUT="$RUNNER_TEMP/reel" TEST_RUNNER_MENU_DUMP="$RUNNER_TEMP/menu-dump.json" TEST_RUNNER_REAL_PHOTOS="$RUNNER_TEMP/real" TEST_RUNNER_GOLDEN="$PWD/RealPhotos/golden.json" xcodebuild test-without-building -project HandyTools.xcodeproj -scheme HandyTools -destination "id=$UDID" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation \
             $ONLY 2>&1 | tee repro.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)|crashed|BUILD|REALINPUT|TOOLINPUT|RESULTPAGE|WAYSOUT\||SHORTCUTS\||ALERTS\||AUTOPARK\||DIAG\||SMOKE|MENU\||IDENTIFY\||VIDEOFX\||FACEENGINE\||STICKER\||RECEIPTRUN\||REEL\||Failed to|accessibility" || true
             # Only when the test runner never launched (the simulator died) — never to retry tests that ran and failed.
@@ -96,6 +96,27 @@ jobs:
         run: |
           { grep -E "error:|Test Case|Executed|TEST (SUCCEEDED|FAILED)|crashed|failed -|XCTAssert|BISECT|REALINPUT|TOOLINPUT|RESULTPAGE|WAYSOUT\||SHORTCUTS\||ALERTS\||AUTOPARK\||DIAG\||SMOKE|MENU\||IDENTIFY\||VIDEOFX\||FACEENGINE\||STICKER\||RECEIPTRUN\||REEL\||Failed to|accessibility|Elapsed" ios/repro.log | grep -v "MENUREAD" | grep -v "Requesting snapshot" | head -400; echo "== main thread when stuck"; head -200 "$RUNNER_TEMP/hang.txt" 2>/dev/null || echo "never stuck"; echo "== crash reports"; cat ios/crashes.txt 2>/dev/null; } > ios-repro.log
           bash .github/publish-log.sh ios-repro ios-repro.log || true
+      - name: Encrypt the effects reel (real faces never leave the runner unencrypted)
+        if: always()
+        working-directory: .
+        run: |
+          if [ -d "$RUNNER_TEMP/reel" ]; then
+            OSSL=$( [ -x /opt/homebrew/opt/openssl@3/bin/openssl ] && echo /opt/homebrew/opt/openssl@3/bin/openssl || echo openssl )
+            mkdir -p "$RUNNER_TEMP/reelpub"
+            tar -C "$RUNNER_TEMP" -cf "$RUNNER_TEMP/reel.tar" reel && rm -rf "$RUNNER_TEMP/reel"
+            $OSSL rand -hex 32 > "$RUNNER_TEMP/reel.pass"
+            $OSSL enc -aes-256-cbc -pbkdf2 -iter 100000 -md sha256 -in "$RUNNER_TEMP/reel.tar" -out "$RUNNER_TEMP/reelpub/reel.tar.enc" -pass file:"$RUNNER_TEMP/reel.pass"
+            $OSSL pkeyutl -encrypt -pubin -inkey ios/RealPhotos/reel.pub -pkeyopt rsa_padding_mode:oaep -in "$RUNNER_TEMP/reel.pass" -out "$RUNNER_TEMP/reelpub/reel.pass.enc"
+            rm -f "$RUNNER_TEMP/reel.tar" "$RUNNER_TEMP/reel.pass"; ls -la "$RUNNER_TEMP/reelpub"
+          fi
+      - name: Keep the encrypted reel for a day
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel
+          path: ${{ runner.temp }}/reelpub
+          retention-days: 1
+          if-no-files-found: ignore
       - name: Publish the Face fun pictures (a drawn face only — never a real photo)
         if: always()
         working-directory: .
