@@ -1,21 +1,68 @@
 Test Case '-[HandyToolsUITests.ResultPageTests testFlaggedSample]' started.
-DIAG| run-video-chat share sheet still up after ✕ at (0.0, 396.33333333333326, 384.0, 345.0000000000001) hittable=true pageButtonHittable=false; its buttons: []
+DIAG| run-video-chat share sheet still up after ✕ at (9.0, 520.0, 384.0, 345.0) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-video-chat step 3 start: Share sheet in tree=false
 DIAG| run-video-chat after swipe 1: Share sheet in tree=false
 DIAG| run-video-chat after swipe 2: Share sheet in tree=false
 DIAG| run-video-chat after swipe 3: Share sheet in tree=false
 DIAG| run-video-chat after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-video-chat: ok — 1 share button(s), 109s
+RESULTPAGE run-video-chat: ok — 1 share button(s), 123s
+DIAG| run-video-fast share sheet still up after ✕ at (9.0, 520.0, 384.0, 345.0) hittable=true pageButtonHittable=false; its buttons: []
+DIAG| run-video-fast step 3 start: Share sheet in tree=false
+DIAG| run-video-fast after swipe 1: Share sheet in tree=false
+DIAG| run-video-fast after swipe 2: Share sheet in tree=false
+DIAG| run-video-fast after swipe 3: Share sheet in tree=false
+DIAG| run-video-fast after the scroll rests: Share sheet in tree=false
+RESULTPAGE run-video-fast: ok — 1 share button(s), 90s
+DIAG| run-video-email share sheet still up after ✕ at (9.0, 520.0, 384.0, 345.0) hittable=true pageButtonHittable=false; its buttons: []
+DIAG| run-video-email step 3 start: Share sheet in tree=false
+DIAG| run-video-email after swipe 1: Share sheet in tree=false
+DIAG| run-video-email after swipe 2: Share sheet in tree=false
+DIAG| run-video-email after swipe 3: Share sheet in tree=false
+DIAG| run-video-email after the scroll rests: Share sheet in tree=false
+RESULTPAGE run-video-email: ok — 1 share button(s), 76s
+DIAG| run-video-celebrate share sheet still up after ✕ at (9.0, 520.0, 384.0, 345.0) hittable=true pageButtonHittable=false; its buttons: []
+DIAG| run-video-celebrate step 3 start: Share sheet in tree=false
+DIAG| run-video-celebrate after swipe 1: Share sheet in tree=false
+DIAG| run-video-celebrate after swipe 2: Share sheet in tree=false
+DIAG| run-video-celebrate after swipe 3: Share sheet in tree=false
+DIAG| run-video-celebrate after the scroll rests: Share sheet in tree=false
+RESULTPAGE run-video-celebrate: ok — 1 share button(s), 102s
+DIAG| speechnotes step 3 start: Share sheet in tree=false
+DIAG| speechnotes after swipe 1: Share sheet in tree=false
+DIAG| speechnotes after swipe 2: Share sheet in tree=false
+DIAG| speechnotes after swipe 3: Share sheet in tree=false
+DIAG| speechnotes after the scroll rests: Share sheet in tree=false
+RESULTPAGE speechnotes: ok — 0 share button(s), 60s
 DIAG| warranty step 3 start: Share sheet in tree=false
 DIAG| warranty after swipe 1: Share sheet in tree=false
 DIAG| warranty after swipe 2: Share sheet in tree=false
 DIAG| warranty after swipe 3: Share sheet in tree=false
 DIAG| warranty after the scroll rests: Share sheet in tree=false
 RESULTPAGE warranty: 'Cancel' closed the sheet and went back to the page underneath
-RESULTPAGE warranty: ok — 0 share button(s), 56s
-Test Case '-[HandyToolsUITests.ResultPageTests testFlaggedSample]' passed (168.837 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 168.837 (168.904) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 168.837 (168.907) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 168.837 (168.909) seconds
+RESULTPAGE warranty: ok — 0 share button(s), 71s
+Test Case '-[HandyToolsUITests.ResultPageTests testFlaggedSample]' passed (532.870 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 532.870 (532.879) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 532.870 (532.879) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 532.870 (532.884) seconds
 == main thread when stuck
+HANG| 11:52:58 main thread busy in 274/304 samples
+HANG|     304 start  (in dyld)
+HANG|     304 start_sim  (in dyld_sim)
+HANG|     304 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  App.swift:0
+HANG|     304 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  /<compiler-generated>:0
+HANG|     304 static App.main()  (in SwiftUI)
+HANG|     304 runApp<A>(_:)  (in SwiftUI)
+HANG|     304 closure #1 in KitRendererCommon(_:)  (in SwiftUI)
+HANG|     304 UIApplicationMain  (in UIKitCore)
+HANG|     304 GSEventRunModal  (in GraphicsServices)
+HANG|     304 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation)
+HANG|     287 __CFRunLoopRun  (in CoreFoundation)
+HANG|     287 __CFRunLoopDoBlocks  (in CoreFoundation)
+HANG|     287 __CFRUNLOOP_IS_CALLING_OUT_TO_A_BLOCK__  (in CoreFoundation)
+HANG|     287 __XCTPerformOnMainRunLoop_block_invoke  (in XCTAutomationSupport)
+HANG|     287 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke  (in XCTAutomationSupport)
+HANG|     287 +[XCTRuntimeIssueContext captureIssuesWithContext:inScope:]  (in XCTAutomationSupport)
+HANG|     287 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke_2  (in XCTAutomationSupport)
+HANG|     287 -[XCTElementQuery _firstMatchingSnapshotForInput:transformersSubarrays:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport)
+HANG|     274 -[XCTElementQuery _firstMatchingSnapshotForInput:transformers:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport)
 == crash reports
