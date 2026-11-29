@@ -54,7 +54,15 @@ jobs:
           ONLY=$(grep -v '^#' REPRO_TESTS.txt | sed '/^$/d' | sed 's/^/-only-testing:/' | tr '\n' ' ')
           echo "simulator=$DEV $UDID tests=$ONLY"; xcrun simctl list devices | grep "$UDID" || true; xcodebuild -version | head -1
           # Boot and settle the simulator first: a cold one makes the UI test runner stall before any test starts.
-          xcrun simctl bootstatus "$UDID" -b || xcrun simctl boot "$UDID" || true
+          # Same three-try boot as ios.yml. 29 Nov (twice): the simulator died mid-boot ("Invalid device state",
+          # "server died") and the run ended with no tests at all.
+          for try in 1 2 3; do
+            xcrun simctl bootstatus "$UDID" -b || xcrun simctl boot "$UDID" || true
+            if xcrun simctl list devices | grep "$UDID" | grep -q "(Booted)"; then echo "simulator booted (try $try)"; break; fi
+            echo "::warning::simulator didn't boot (try $try); wiping it and trying again"
+            xcrun simctl shutdown "$UDID" 2>/dev/null || true; xcrun simctl erase "$UDID" || true
+            [ "$try" = 3 ] && { echo "::error::the simulator wouldn't boot after three tries"; exit 1; }
+          done
           for p in camera microphone photos location contacts; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
           xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools -destination "id=$UDID" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation 2>&1 | tail -3
@@ -66,9 +74,16 @@ jobs:
                 xcrun swift-demangle --simplified < "$RUNNER_TEMP/sample.txt" | python3 ../tools/main_stack.py >> "$RUNNER_TEMP/hang.txt" || true
               done
             done ) & SAMPLER=$!
+          for attempt in 1 2; do
           TEST_RUNNER_FACEFUN_OUT="$RUNNER_TEMP/facefun" TEST_RUNNER_MENU_DUMP="$RUNNER_TEMP/menu-dump.json" TEST_RUNNER_REAL_PHOTOS="$RUNNER_TEMP/real" TEST_RUNNER_GOLDEN="$PWD/RealPhotos/golden.json" xcodebuild test-without-building -project HandyTools.xcodeproj -scheme HandyTools -destination "id=$UDID" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation \
             $ONLY 2>&1 | tee repro.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)|crashed|BUILD|REALINPUT|TOOLINPUT|RESULTPAGE|DIAG\||SMOKE|MENU\||IDENTIFY\||VIDEOFX\||FACEENGINE\||STICKER\||RECEIPTRUN\||REEL\||Failed to|accessibility" || true
+            # Only when the test runner never launched (the simulator died) — never to retry tests that ran and failed.
+            grep -q "Failed to install or launch the test runner" repro.log || break
+            echo "::warning::the simulator died before any test ran (attempt $attempt); rebooting it once"
+            xcrun simctl shutdown "$UDID" 2>/dev/null || true; xcrun simctl erase "$UDID" || true; xcrun simctl boot "$UDID" || true; xcrun simctl bootstatus "$UDID" -b || true
+            for p in camera microphone photos location contacts; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
+          done
           kill $SAMPLER 2>/dev/null || true
           head -200 "$RUNNER_TEMP/hang.txt" 2>/dev/null || echo "main thread never stuck"
           # Any crash the simulator recorded for the app, newest first.
