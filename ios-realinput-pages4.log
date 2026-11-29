@@ -1,18 +1,48 @@
 Test Case '-[HandyToolsUITests.ResultPageTests testToolPages1]' started.
-RESULTPAGE studio: ok — 0 share button(s), 64s
-RESULTPAGE procam: ok — 0 share button(s), 59s
-RESULTPAGE video: ok — 0 share button(s), 57s
-RESULTPAGE formatfix: ok — 0 share button(s), 60s
-RESULTPAGE fitit: ok — 0 share button(s), 63s
-RESULTPAGE scrub: ok — 0 share button(s), 63s
-DIAG| identify share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0); its buttons: []
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:104: error: -[HandyToolsUITests.ResultPageTests testToolPages1] : Failed to unable to perform Swipe down on "ActivityListView" Other: visible frame is empty, which may happen if the element is offscreen.
-Test Case '-[HandyToolsUITests.ResultPageTests testToolPages1]' failed (449.881 seconds).
+RESULTPAGE studio: ok — 0 share button(s), 69s
+RESULTPAGE procam: ok — 0 share button(s), 54s
+RESULTPAGE video: ok — 0 share button(s), 53s
+RESULTPAGE formatfix: ok — 0 share button(s), 52s
+RESULTPAGE fitit: ok — 0 share button(s), 52s
+RESULTPAGE scrub: ok — 0 share button(s), 49s
+DIAG| identify share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE identify: ok — 1 share button(s), 71s
+RESULTPAGE stitch: ok — 0 share button(s), 50s
+RESULTPAGE qrwifi: ok — 0 share button(s), 50s
+RESULTPAGE cleaner: ok — 0 share button(s), 50s
+RESULTPAGE scan: 'Export' opened no Share sheet
+RESULTPAGE scan: ok — 1 share button(s), 63s
+DIAG| datagrab share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE datagrab: ok — 1 share button(s), 67s
+RESULTPAGE pdfredact: ok — 0 share button(s), 44s
+RESULTPAGE sorted: ok — 0 share button(s), 51s
+RESULTPAGE memory: ok — 0 share button(s), 50s
+RESULTPAGE warranty: FAILED — tapping 'Cancel' didn't leave the page — 0 share button(s), 61s
+RESULTPAGE textstudio: ok — 0 share button(s), 50s
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:159: error: -[HandyToolsUITests.ResultPageTests testToolPages1] : XCTAssertTrue failed - Result pages that broke:
+Test Case '-[HandyToolsUITests.ResultPageTests testToolPages1]' failed (963.103 seconds).
 Test Case '-[HandyToolsUITests.ResultPageTests testToolPages2]' started.
-DIAG| thinking share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0); its buttons: []
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:104: error: -[HandyToolsUITests.ResultPageTests testToolPages2] : Failed to unable to perform Swipe down on "ActivityListView" Other: visible frame is empty, which may happen if the element is offscreen.
-Test Case '-[HandyToolsUITests.ResultPageTests testToolPages2]' failed (90.953 seconds).
-	 Executed 2 tests, with 2 failures (0 unexpected) in 540.834 (540.845) seconds
-	 Executed 2 tests, with 2 failures (0 unexpected) in 540.834 (540.854) seconds
-	 Executed 2 tests, with 2 failures (0 unexpected) in 540.834 (540.856) seconds
+DIAG| thinking share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE thinking: ok — 1 share button(s), 87s
+RESULTPAGE medreminder: ok — 0 share button(s), 50s
+RESULTPAGE pricewatch: ok — 0 share button(s), 50s
+RESULTPAGE planner: ok — 0 share button(s), 50s
+RESULTPAGE brief: ok — 0 share button(s), 50s
+RESULTPAGE daydiary: ok — 0 share button(s), 50s
+RESULTPAGE untangle: ok — 0 share button(s), 50s
+RESULTPAGE menu: ok — 0 share button(s), 50s
+RESULTPAGE cards: ok — 0 share button(s), 50s
+RESULTPAGE pdfannotate: ok — 0 share button(s), 44s
+RESULTPAGE pdfconvert: ok — 0 share button(s), 53s
+RESULTPAGE pdfpages: ok — 0 share button(s), 51s
+RESULTPAGE pdfsign: ok — 0 share button(s), 50s
+RESULTPAGE pdfprotect: 'DO NOT SHARE' opened no Share sheet
+RESULTPAGE pdfprotect: ok — 1 share button(s), 67s
+RESULTPAGE pdfsearchable: ok — 0 share button(s), 49s
+RESULTPAGE pdfform: ok — 0 share button(s), 50s
+RESULTPAGE zipmaker: ok — 0 share button(s), 49s
+Test Case '-[HandyToolsUITests.ResultPageTests testToolPages2]' passed (927.705 seconds).
+	 Executed 2 tests, with 1 failure (0 unexpected) in 1890.808 (1890.814) seconds
+	 Executed 2 tests, with 1 failure (0 unexpected) in 1890.808 (1890.820) seconds
+	 Executed 2 tests, with 1 failure (0 unexpected) in 1890.808 (1890.822) seconds
 ** TEST EXECUTE FAILED **
