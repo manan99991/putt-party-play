@@ -1,6 +1,4 @@
-2026-11-29 20:02:14.814552+0000 HandyTools[37424:104107] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNMetadataProviderErrorDomain Code=9004 "No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit" UserInfo={NSLocalizedDescription=No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit}
-2026-11-29 20:02:16.944440+0000 HandyTools[37424:104063] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
-2026-11-29 20:02:17.805604+0000 HandyTools[37424:104259] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+2026-11-29 20:26:04.495814+0000 HandyTools[22686:70798] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNConnectionErrorDomain Code=1014 "LNConnectionErrorCodeOperationFailure" UserInfo={NSLocalizedDescription=LNConnectionErrorCodeOperationFailure}
 Test Case '-[HandyToolsTests.FaceEngineTests testEffectsReel]' started.
 REEL|footage|photo 1 moved like home video|frames 60
 REEL|clip1|none|frames 60|face found 60/60
@@ -14,9 +12,115 @@ REEL|clip1|halo|frames 60|face found 60/60
 REEL|clip1|bigeyes|frames 60|face found 60/60
 REEL|clip1|bighead|frames 60|face found 60/60
 REEL|clip1|cartoon|frames 60|face found 60/60
-Test Case '-[HandyToolsTests.FaceEngineTests testEffectsReel]' passed (193.152 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 193.152 (193.159) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 193.152 (193.166) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 193.152 (193.172) seconds
+Test Case '-[HandyToolsTests.FaceEngineTests testEffectsReel]' passed (230.905 seconds).
+Test Case '-[HandyToolsTests.FaceEngineTests testFacesAreFollowedOnSmallMovingAndTurningFaces]' started.
+FACEENGINE|follow|photo1|small|found 30/30|on face 30|worst jump 4.1
+FACEENGINE|follow|photo1|tilted|found 30/30|on face 30|worst jump 4.1
+Test Case '-[HandyToolsTests.FaceEngineTests testFacesAreFollowedOnSmallMovingAndTurningFaces]' passed (13.186 seconds).
+Test Case '-[HandyToolsTests.FaceEngineTests testTheEngineEffectsOnRealFaces]' started.
+FACEENGINE|parts|photo1|faces 1|heads 1
+FACEENGINE|effect|photo1|bighead|head 27.3|corner 0.0
+FACEENGINE|effect|photo1|balloon|head 33.1|corner 0.0
+FACEENGINE|effect|photo1|bigeyes|head 1.0|corner 0.0
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FaceEngineTests.swift:123: error: -[HandyToolsTests.FaceEngineTests testTheEngineEffectsOnRealFaces] : XCTAssertGreaterThan failed: ("1.0281273045722714") is not greater than ("1.5") - photo 1: bigeyes did nothing to the head
+FACEENGINE|effect|photo1|tinyhead|head 44.7|corner 0.0
+FACEENGINE|effect|photo1|sunglasses|head 2.9|corner 0.0
+FACEENGINE|effect|photo1|crown|head 6.9|corner 0.0
+FACEENGINE|effect|photo1|cartoon|head 6.9|corner 6.7
+FACEENGINE|portrait|photo1|person kept 7782/7897|behind changed 0/0
+Test Case '-[HandyToolsTests.FaceEngineTests testTheEngineEffectsOnRealFaces]' failed (6.804 seconds).
+Test Case '-[HandyToolsTests.FaceEngineTests testTheModelsAndKernelsAreInTheApp]' started.
+Test Case '-[HandyToolsTests.FaceEngineTests testTheModelsAndKernelsAreInTheApp]' passed (0.022 seconds).
+	 Executed 4 tests, with 1 failure (0 unexpected) in 250.917 (250.923) seconds
+Test Case '-[HandyToolsTests.FaceFunTests testAFaceFromItsBoxAlone]' started.
+Test Case '-[HandyToolsTests.FaceFunTests testAFaceFromItsBoxAlone]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.FaceFunTests testAFaceIsReadFromItsPoints]' started.
+Test Case '-[HandyToolsTests.FaceFunTests testAFaceIsReadFromItsPoints]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.FaceFunTests testAShakyFinderIsSteadied]' started.
+Test Case '-[HandyToolsTests.FaceFunTests testAShakyFinderIsSteadied]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.FaceFunTests testATiltedHeadKeepsItsOwnUp]' started.
+Test Case '-[HandyToolsTests.FaceFunTests testATiltedHeadKeepsItsOwnUp]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.FaceFunTests testEveryEffectChangesTheFaceAndStickersLandWhereTheyBelong]' started.
+VIDEOFX|facefun-drawn|cone|head=11.5|corner=0.0
+VIDEOFX|facefun-drawn|egg|head=12.4|corner=0.0
+VIDEOFX|facefun-drawn|balloon|head=29.1|corner=0.0
+VIDEOFX|facefun-drawn|bighead|head=57.1|corner=0.0
+VIDEOFX|facefun-drawn|tinyhead|head=44.9|corner=0.0
+VIDEOFX|facefun-drawn|bigmouth|head=5.0|corner=0.0
+VIDEOFX|facefun-drawn|bigeyes|head=1.6|corner=0.0
+VIDEOFX|facefun-drawn|tinyface|head=13.1|corner=0.0
+VIDEOFX|facefun-drawn|squish|head=28.5|corner=0.0
+VIDEOFX|facefun-drawn|pinch|head=19.0|corner=0.0
+VIDEOFX|facefun-drawn|longchin|head=2.6|corner=0.0
+VIDEOFX|facefun-drawn|chipmunk|head=4.9|corner=0.0
+VIDEOFX|facefun-drawn|stretchy|head=19.9|corner=0.0
+VIDEOFX|facefun-drawn|wobbly|head=12.6|corner=0.0
+VIDEOFX|facefun-drawn|sunglasses|head=9.2|corner=0.0
+VIDEOFX|facefun-drawn|heartglasses|head=4.1|corner=0.0
+VIDEOFX|facefun-drawn|crown|head=9.6|corner=0.0
+VIDEOFX|facefun-drawn|moustache|head=6.1|corner=0.0
+VIDEOFX|facefun-drawn|dog|head=11.0|corner=0.0
+VIDEOFX|facefun-drawn|bunny|head=9.6|corner=0.0
+VIDEOFX|facefun-drawn|clown|head=1.6|corner=0.0
+VIDEOFX|facefun-drawn|halo|head=2.4|corner=0.0
+VIDEOFX|facefun-drawn|devil|head=3.8|corner=0.0
+VIDEOFX|facefun-drawn|partyhat|head=8.9|corner=0.0
+VIDEOFX|facefun-drawn|flowers|head=7.4|corner=0.0
+VIDEOFX|facefun-drawn|cartoon|head=16.1|corner=13.7
+VIDEOFX|facefun-drawn|sunny|head=33.2|corner=4.7
+VIDEOFX|facefun-drawn|tacky|head=38.3|corner=29.6
+VIDEOFX|facefun-drawn|longlegs|head=52.4|corner=2.1
+VIDEOFX|facefun-drawn|tinybody|head=35.6|corner=9.4
+Test Case '-[HandyToolsTests.FaceFunTests testEveryEffectChangesTheFaceAndStickersLandWhereTheyBelong]' passed (25.205 seconds).
+Test Case '-[HandyToolsTests.FaceFunTests testEveryEffectOnRealFaces]' started.
+VIDEOFX|facefun-real|photo1|frame 900×900|faces 1|width 358|height 284|eyes 155|roll 0.00
+VIDEOFX|facefun-repeat|photo1|width 358|box 234,294 389×389
+VIDEOFX|facefun-repeat|photo1|width 358|box 234,294 389×389
+VIDEOFX|facefun-repeat|photo1|width 358|box 234,294 389×389
+VIDEOFX|facefun-repeat|photo1|width 358|box 234,294 389×389
+VIDEOFX|facefun-repeat|photo1|width 358|box 234,294 389×389
+VIDEOFX|facefun-repeat|photo1|width 358|box 234,294 389×389
+VIDEOFX|facefun-real|photo1|cone|faces=1|head=8.6|corner=0.0|150ms
+VIDEOFX|facefun-real|photo1|egg|faces=1|head=8.6|corner=0.0|94ms
+VIDEOFX|facefun-real|photo1|balloon|faces=1|head=29.1|corner=0.0|113ms
+VIDEOFX|facefun-real|photo1|bighead|faces=1|head=56.9|corner=0.0|1126ms
+VIDEOFX|facefun-real|photo1|tinyhead|faces=1|head=36.4|corner=0.0|147ms
+VIDEOFX|facefun-real|photo1|bigmouth|faces=1|head=5.4|corner=0.0|87ms
+VIDEOFX|facefun-real|photo1|bigeyes|faces=1|head=0.6|corner=0.0|149ms
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FaceFunTests.swift:296: error: -[HandyToolsTests.FaceFunTests testEveryEffectOnRealFaces] : XCTAssertGreaterThan failed: ("0.5688617856251815") is not greater than ("0.6") - photo 1: bigeyes did nothing to the face
+VIDEOFX|facefun-real|photo1|tinyface|faces=1|head=14.7|corner=0.0|89ms
+VIDEOFX|facefun-real|photo1|squish|faces=1|head=26.3|corner=0.0|84ms
+VIDEOFX|facefun-real|photo1|pinch|faces=1|head=14.4|corner=0.0|117ms
+VIDEOFX|facefun-real|photo1|longchin|faces=1|head=3.2|corner=0.0|84ms
+VIDEOFX|facefun-real|photo1|chipmunk|faces=1|head=5.4|corner=0.0|90ms
+VIDEOFX|facefun-real|photo1|stretchy|faces=1|head=18.4|corner=0.0|127ms
+VIDEOFX|facefun-real|photo1|wobbly|faces=1|head=12.1|corner=0.0|120ms
+VIDEOFX|facefun-real|photo1|sunglasses|faces=1|head=3.5|corner=0.0|115ms
+VIDEOFX|facefun-real|photo1|heartglasses|faces=1|head=4.0|corner=0.0|78ms
+VIDEOFX|facefun-real|photo1|crown|faces=1|head=8.4|corner=0.0|89ms
+VIDEOFX|facefun-real|photo1|moustache|faces=1|head=3.6|corner=0.0|80ms
+VIDEOFX|facefun-real|photo1|dog|faces=1|head=14.7|corner=0.0|110ms
+VIDEOFX|facefun-real|photo1|bunny|faces=1|head=4.5|corner=0.0|115ms
+VIDEOFX|facefun-real|photo1|clown|faces=1|head=0.8|corner=0.0|113ms
+VIDEOFX|facefun-real|photo1|halo|faces=1|head=1.0|corner=0.0|85ms
+VIDEOFX|facefun-real|photo1|devil|faces=1|head=6.2|corner=0.0|107ms
+VIDEOFX|facefun-real|photo1|partyhat|faces=1|head=6.1|corner=0.0|110ms
+VIDEOFX|facefun-real|photo1|flowers|faces=1|head=5.5|corner=0.0|155ms
+VIDEOFX|facefun-real|photo1|cartoon|faces=1|head=5.8|corner=10.0|216ms
+VIDEOFX|facefun-real|photo1|sunny|faces=1|head=18.7|corner=10.5|123ms
+VIDEOFX|facefun-real|photo1|tacky|faces=1|head=19.7|corner=9.2|197ms
+VIDEOFX|facefun-real|photo1|longlegs|faces=1|head=0.0|corner=0.0|392ms
+VIDEOFX|facefun-real|photo1|tinybody|faces=1|head=30.3|corner=34.3|84ms
+VIDEOFX|studio-backdrop|photo1|behind=13908/13908|face=467/480
+Test Case '-[HandyToolsTests.FaceFunTests testEveryEffectOnRealFaces]' failed (18.097 seconds).
+Test Case '-[HandyToolsTests.FaceFunTests testStickersTurnWithTheHead]' started.
+Test Case '-[HandyToolsTests.FaceFunTests testStickersTurnWithTheHead]' passed (0.382 seconds).
+Test Case '-[HandyToolsTests.FaceFunTests testTheListHasEveryGroupAndNoDoubles]' started.
+Test Case '-[HandyToolsTests.FaceFunTests testTheListHasEveryGroupAndNoDoubles]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.FaceFunTests testTheWarpKernelsAreInTheApp]' started.
+Test Case '-[HandyToolsTests.FaceFunTests testTheWarpKernelsAreInTheApp]' passed (0.001 seconds).
+	 Executed 9 tests, with 1 failure (0 unexpected) in 43.697 (43.702) seconds
+	 Executed 13 tests, with 2 failures (0 unexpected) in 294.613 (294.625) seconds
+	 Executed 13 tests, with 2 failures (0 unexpected) in 294.613 (294.627) seconds
 == main thread when stuck
 == crash reports
