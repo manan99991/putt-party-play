@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: read     # the store job checks that a full test run passed on this app code
 
 # Serialize iOS runs so they never race on the shared cert cache (a race makes several runs each
 # create a new distribution cert, which eventually forces a revoke → "certificate revoked" email).
@@ -406,7 +407,10 @@ jobs:
           bash .github/publish-log.sh ios-realinput-${{ matrix.part }} ios-realinput-${{ matrix.part }}.log || true
 
   testflight:
-    needs: [build, tests, realinput]
+    # 29 Nov (Manan: faster turnaround, same quality): TestFlight goes to Manan's own phone once the build and the
+    # core tests pass. The real-file and every-page checks (realinput) still run in the same run, alongside — and the
+    # store job below refuses to submit unless a run with ALL of them green exists for the same app code.
+    needs: [build, tests]
     # Decoupled from `build` so signing can be iterated fast — `archive` compiles the code too.
     # HOLD: build + test run on every push, but TestFlight upload happens ONLY when the commit
     # message contains the trailer line  Ship-Build: YES  — a distinctive token that is never written
@@ -532,6 +536,21 @@ jobs:
           echo "APP_STORE_CONNECT_API_KEY_ISSUER_ID=$ASC_ISSUER_ID" >> $GITHUB_ENV
           echo "APP_STORE_CONNECT_API_KEY_KEY_FILEPATH=$KP" >> $GITHUB_ENV
           echo "FASTLANE_HIDE_CHANGELOG=1" >> $GITHUB_ENV
+      - name: Full checks passed on this app code (nothing reaches the store without them)
+        working-directory: .
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          git fetch --quiet --unshallow 2>/dev/null || git fetch --quiet --depth=500 || true
+          ok=""
+          for id in $(gh api "repos/${{ github.repository }}/actions/workflows/ios.yml/runs?branch=handytools&status=completed&per_page=40" --jq '.workflow_runs[].id'); do
+            sha=$(gh api "repos/${{ github.repository }}/actions/runs/$id" --jq .head_sha)
+            jobs=$(gh api "repos/${{ github.repository }}/actions/runs/$id/jobs?per_page=60" --jq '[.jobs[]|select(.name|startswith("tests") or startswith("realinput"))]')
+            n=$(echo "$jobs" | jq 'length'); bad=$(echo "$jobs" | jq '[.[]|select(.conclusion!="success")]|length')
+            [ "$n" -ge 10 ] && [ "$bad" = 0 ] || continue
+            if git diff --quiet "$sha" HEAD -- ios/HandyTools ios/OutsideShared ios/Packages ios/ShareExtension ios/Shared ios/StickyWidget ios/project.yml 2>/dev/null; then ok="$id ($sha)"; break; fi
+          done
+          [ -n "$ok" ] || { echo "::error::No run with every test and every real-file/page check green on this app code. Run the full checks first."; exit 1; }
+          echo "Full checks passed in run $ok"
       - name: Fastlane deliver (metadata + screenshots + submit for review)
         run: |
           set -o pipefail

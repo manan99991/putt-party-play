@@ -228,8 +228,11 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
 
 ## 7. Release gating (nothing ships by accident)
 
-- iOS TestFlight: `TESTFLIGHT_ENABLED=true` + commit trailer `Ship-Build=YES`.
+- iOS TestFlight: `TESTFLIGHT_ENABLED=true` + commit trailer `Ship-Build=YES`. (29 Nov, Manan: faster turnaround,
+  same quality.) TestFlight waits for the build and the core tests (`tests` matrix); the real-file and every-page
+  checks (`realinput`) run in the same run alongside it. Any red there is fixed before the next build. One build a day.
 - iOS App Store submit: `STORE_SUBMIT_ENABLED=true` + commit trailer `Ship-Store=YES`
+  The store job refuses to submit unless a run with every `tests` and `realinput` job green exists for the same app code.
   (`fastlane release` → deliver; release held for a manual tap after approval).
 - Android: builds every push; auto-publishes to the Play **internal** track once
   `PLAY_SERVICE_ACCOUNT_JSON` is set; listing pushed by `fastlane listing` (best-effort).
