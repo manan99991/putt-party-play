@@ -1,46 +1,18 @@
 Test Case '-[HandyToolsUITests.ResultPageTests testToolPages1]' started.
-RESULTPAGE studio: FAILED — no Done / Close / back on the page — 0 share button(s), 59s
-RESULTPAGE procam: FAILED — no Done / Close / back on the page — 0 share button(s), 42s
-RESULTPAGE video: FAILED — no Done / Close / back on the page — 0 share button(s), 49s
-RESULTPAGE formatfix: FAILED — no Done / Close / back on the page — 0 share button(s), 40s
-RESULTPAGE fitit: FAILED — no Done / Close / back on the page — 0 share button(s), 43s
-RESULTPAGE scrub: FAILED — no Done / Close / back on the page — 0 share button(s), 44s
-RESULTPAGE identify: FAILED — no Done / Close / back on the page; after closing the Share sheet from 'Open in Numbers or Excel': the way out is gone — 1 share button(s), 56s
-RESULTPAGE stitch: FAILED — no Done / Close / back on the page — 0 share button(s), 38s
-RESULTPAGE qrwifi: FAILED — no Done / Close / back on the page — 0 share button(s), 37s
-RESULTPAGE cleaner: FAILED — no Done / Close / back on the page — 0 share button(s), 38s
-RESULTPAGE scan: 'Export' opened no Share sheet
-RESULTPAGE scan: FAILED — no Done / Close / back on the page — 1 share button(s), 55s
-RESULTPAGE datagrab: FAILED — no Done / Close / back on the page; after closing the Share sheet from 'Open in Numbers or Excel': the way out is gone — 1 share button(s), 49s
-RESULTPAGE pdfredact: FAILED — no Done / Close / back on the page — 0 share button(s), 33s
-RESULTPAGE sorted: FAILED — no Done / Close / back on the page — 0 share button(s), 40s
-RESULTPAGE memory: FAILED — no Done / Close / back on the page — 0 share button(s), 44s
-RESULTPAGE warranty: FAILED — the way out went off screen after scrolling down 1 time(s); tapping 'Cancel' didn't leave the page — 0 share button(s), 64s
-RESULTPAGE textstudio: FAILED — no Done / Close / back on the page — 0 share button(s), 47s
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:122: error: -[HandyToolsUITests.ResultPageTests testToolPages1] : XCTAssertTrue failed - Result pages that broke:
-Test Case '-[HandyToolsUITests.ResultPageTests testToolPages1]' failed (804.795 seconds).
+RESULTPAGE studio: ok — 0 share button(s), 64s
+RESULTPAGE procam: ok — 0 share button(s), 59s
+RESULTPAGE video: ok — 0 share button(s), 57s
+RESULTPAGE formatfix: ok — 0 share button(s), 60s
+RESULTPAGE fitit: ok — 0 share button(s), 63s
+RESULTPAGE scrub: ok — 0 share button(s), 63s
+DIAG| identify share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0); its buttons: []
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:104: error: -[HandyToolsUITests.ResultPageTests testToolPages1] : Failed to unable to perform Swipe down on "ActivityListView" Other: visible frame is empty, which may happen if the element is offscreen.
+Test Case '-[HandyToolsUITests.ResultPageTests testToolPages1]' failed (449.881 seconds).
 Test Case '-[HandyToolsUITests.ResultPageTests testToolPages2]' started.
-RESULTPAGE thinking: FAILED — no Done / Close / back on the page; after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 81s
-RESULTPAGE medreminder: FAILED — no Done / Close / back on the page — 0 share button(s), 47s
-RESULTPAGE pricewatch: FAILED — no Done / Close / back on the page — 0 share button(s), 43s
-RESULTPAGE planner: FAILED — no Done / Close / back on the page — 0 share button(s), 38s
-RESULTPAGE brief: FAILED — no Done / Close / back on the page — 0 share button(s), 40s
-RESULTPAGE daydiary: FAILED — no Done / Close / back on the page — 0 share button(s), 37s
-RESULTPAGE untangle: FAILED — no Done / Close / back on the page — 0 share button(s), 39s
-RESULTPAGE menu: FAILED — no Done / Close / back on the page — 0 share button(s), 40s
-RESULTPAGE cards: FAILED — no Done / Close / back on the page — 0 share button(s), 40s
-RESULTPAGE pdfannotate: FAILED — no Done / Close / back on the page — 0 share button(s), 38s
-RESULTPAGE pdfconvert: FAILED — no Done / Close / back on the page — 0 share button(s), 42s
-RESULTPAGE pdfpages: FAILED — no Done / Close / back on the page — 0 share button(s), 38s
-RESULTPAGE pdfsign: FAILED — no Done / Close / back on the page — 0 share button(s), 36s
-RESULTPAGE pdfprotect: 'DO NOT SHARE' opened no Share sheet
-RESULTPAGE pdfprotect: FAILED — no Done / Close / back on the page — 1 share button(s), 55s
-RESULTPAGE pdfsearchable: FAILED — no Done / Close / back on the page — 0 share button(s), 40s
-RESULTPAGE pdfform: FAILED — no Done / Close / back on the page — 0 share button(s), 37s
-RESULTPAGE zipmaker: FAILED — no Done / Close / back on the page — 0 share button(s), 37s
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:122: error: -[HandyToolsUITests.ResultPageTests testToolPages2] : XCTAssertTrue failed - Result pages that broke:
-Test Case '-[HandyToolsUITests.ResultPageTests testToolPages2]' failed (755.295 seconds).
-	 Executed 2 tests, with 2 failures (0 unexpected) in 1560.090 (1560.101) seconds
-	 Executed 2 tests, with 2 failures (0 unexpected) in 1560.090 (1560.118) seconds
-	 Executed 2 tests, with 2 failures (0 unexpected) in 1560.090 (1560.119) seconds
+DIAG| thinking share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0); its buttons: []
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:104: error: -[HandyToolsUITests.ResultPageTests testToolPages2] : Failed to unable to perform Swipe down on "ActivityListView" Other: visible frame is empty, which may happen if the element is offscreen.
+Test Case '-[HandyToolsUITests.ResultPageTests testToolPages2]' failed (90.953 seconds).
+	 Executed 2 tests, with 2 failures (0 unexpected) in 540.834 (540.845) seconds
+	 Executed 2 tests, with 2 failures (0 unexpected) in 540.834 (540.854) seconds
+	 Executed 2 tests, with 2 failures (0 unexpected) in 540.834 (540.856) seconds
 ** TEST EXECUTE FAILED **
