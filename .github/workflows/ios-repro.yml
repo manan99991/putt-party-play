@@ -49,7 +49,8 @@ jobs:
           d=json.load(sys.stdin)["devices"]
           dev=sys.argv[1]
           c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith(dev)]
-          c.sort(key=lambda x:x["name"]); print(c[-1]["udid"])' "$DEV")
+          c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"]) if dev == "iPhone" else x["name"])
+          print((c[0] if dev == "iPhone" else c[-1])["udid"])' "$DEV")
           ONLY=$(grep -v '^#' REPRO_TESTS.txt | sed '/^$/d' | sed 's/^/-only-testing:/' | tr '\n' ' ')
           echo "simulator=$DEV $UDID tests=$ONLY"; xcrun simctl list devices | grep "$UDID" || true; xcodebuild -version | head -1
           # Boot and settle the simulator first: a cold one makes the UI test runner stall before any test starts.

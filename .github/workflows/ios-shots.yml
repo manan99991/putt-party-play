@@ -53,7 +53,7 @@ jobs:
               c.sort(key=lambda x:(not x["name"].startswith("iPhone 17"), x["name"]))
           else:
               c=[x for x in allv if x["name"].startswith("iPhone")]
-              c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), x["name"]))
+              c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"]))
           print(c[0]["udid"])')
           echo "UDID=$UDID" >> "$GITHUB_ENV"
           xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools -destination "id=$UDID" -derivedDataPath build \

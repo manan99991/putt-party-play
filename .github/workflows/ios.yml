@@ -82,7 +82,7 @@ jobs:
           import json,sys
           d=json.load(sys.stdin)["devices"]
           c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone 17 Pro") or x["name"].startswith("iPhone 16 Pro") or x["name"].startswith("iPhone")]
-          c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), x["name"]))
+          c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"]))
           print(c[0]["udid"]); print(c[0]["name"], file=sys.stderr)')
           xcrun simctl boot "$UDID" || true
           t 300 xcrun simctl bootstatus "$UDID" -b
@@ -185,7 +185,7 @@ jobs:
           import json,sys
           d=json.load(sys.stdin)["devices"]
           c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
-          c.sort(key=lambda x:x["name"]); print(c[-1]["udid"])')
+          c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])')
           # A boot that ends in status -1 (27 Nov, twice) left xcodebuild waiting on a dead simulator until the job timed
           # out. Check it really booted; if not, shut it down, wipe it and boot again (three tries), else fail fast.
           for try in 1 2 3; do
@@ -377,7 +377,7 @@ jobs:
           import json,sys
           d=json.load(sys.stdin)["devices"]
           c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
-          c.sort(key=lambda x:x["name"]); print(c[-1]["udid"])')
+          c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])')
           # A boot that ends in status -1 (27 Nov, twice) left xcodebuild waiting on a dead simulator until the job timed
           # out. Check it really booted; if not, shut it down, wipe it and boot again (three tries), else fail fast.
           for try in 1 2 3; do

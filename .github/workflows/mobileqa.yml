@@ -266,7 +266,7 @@ jobs:
           import json,sys
           d=json.load(sys.stdin)["devices"]
           c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
-          c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), x["name"]))
+          c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"]))
           print(c[0]["udid"] if c else "")')
           echo "UDID=$UDID"
           [ -z "$UDID" ] && { echo "FATAL: no available iPhone simulator"; xcrun simctl list devices available; exit 1; }

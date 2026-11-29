@@ -59,7 +59,7 @@ jobs:
           import json,sys
           d=json.load(sys.stdin)["devices"]
           c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
-          c.sort(key=lambda x:x["name"]); print(c[-1]["udid"])')
+          c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])')
           rm -f "$RUNNER_TEMP/accuracy.txt"
           TEST_RUNNER_QA_OUT="$RUNNER_TEMP/qa-out" TEST_RUNNER_REAL_PHOTOS="$REAL" TEST_RUNNER_GOLDEN="$PWD/RealPhotos/golden.json" TEST_RUNNER_ACCURACY_REPORT="$RUNNER_TEMP/accuracy.txt" xcodebuild test \
             -project HandyTools.xcodeproj -scheme HandyTools \
