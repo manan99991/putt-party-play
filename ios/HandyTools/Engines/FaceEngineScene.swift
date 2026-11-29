@@ -125,7 +125,14 @@ extension FaceFun {
 
     /// The head as one mask: hair and face skin together.
     static func headMask(_ p: Parts) -> CIImage {
-        p.hair.applyingFilter("CIAdditionCompositing", parameters: [kCIInputBackgroundImageKey: p.face]).applyingFilter("CIColorClamp").cropped(to: p.hair.extent)
+        // 29 Nov reel: the parts' shares are soft (0.3–0.6 inside the head), which laid the grown head on see-through
+        // like a ghost. Pushed to solid inside, keeping only a thin soft edge.
+        p.hair.applyingFilter("CIAdditionCompositing", parameters: [kCIInputBackgroundImageKey: p.face])
+            .applyingFilter("CIColorMatrix", parameters: [
+                "inputRVector": CIVector(x: 4, y: 0, z: 0, w: 0), "inputGVector": CIVector(x: 4, y: 0, z: 0, w: 0),
+                "inputBVector": CIVector(x: 4, y: 0, z: 0, w: 0), "inputAVector": CIVector(x: 0, y: 0, z: 0, w: 0),
+                "inputBiasVector": CIVector(x: -0.4, y: -0.4, z: -0.4, w: 1)])
+            .applyingFilter("CIColorClamp").cropped(to: p.hair.extent)
     }
 
     /// A round area made `scale` times larger evenly (an eye stays an eye, just bigger), easing back by its edge.

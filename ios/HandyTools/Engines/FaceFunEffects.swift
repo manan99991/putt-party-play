@@ -150,7 +150,7 @@ extension FaceFun {
                 // 29 Nov reel: the old bulge pulled the pupil out over the whole eye (a black disc). The eye is now
                 // scaled evenly — lids, white and iris together — so it reads as a big eye, not a dark hole.
                 for e in [f.eyeA, f.eyeB] {
-                    out = magnify(out, at: e, radius: f.eyeDistance * 0.42, scale: s(1.35, 1.6))
+                    out = magnify(out, at: e, radius: f.eyeDistance * 0.48, scale: s(1.6, 1.9))
                 }
             case "tinyface": out = bulge(out, at: c, radii: CGSize(width: f.width * 0.7, height: f.height * 0.8), angle: f.roll, strength: both(-s(0.9, 1.2)))
             case "squish":
@@ -351,19 +351,19 @@ extension FaceFun {
         var flat = img.transformed(by: CGAffineTransform(scaleX: k, y: k))
         for _ in 0..<4 { flat = flat.applyingFilter("CIMedianFilter") }
         flat = flat.transformed(by: CGAffineTransform(scaleX: 1 / k, y: 1 / k)).cropped(to: rect)
-        flat = flat.clampedToExtent().applyingGaussianBlur(sigma: Double(short * 0.002)).cropped(to: rect)
+        flat = flat.cropped(to: rect)
             .applyingFilter("CIColorControls", parameters: [kCIInputSaturationKey: 1.15 + 0.25 * a, kCIInputContrastKey: 1.04])
         // Light in bands (not hue), so skin keeps its colour: blend a posterized copy at a soft strength.
         let bands = flat.applyingFilter("CIColorPosterize", parameters: ["inputLevels": 12 - 3 * a])
         flat = bands.applyingFilter("CIDissolveTransition", parameters: [kCIInputTargetImageKey: flat, kCIInputTimeKey: 0.45]).cropped(to: rect)
         // Outlines: edges of a softened copy, only the strong ones, as thin dark lines multiplied on.
         let edges = img.clampedToExtent().applyingGaussianBlur(sigma: Double(short * 0.0025)).cropped(to: rect)
-            .applyingFilter("CIEdges", parameters: [kCIInputIntensityKey: 3.0 + 2.0 * a])
+            .applyingFilter("CIEdges", parameters: [kCIInputIntensityKey: 7.0 + 4.0 * a])
             .applyingFilter("CIColorControls", parameters: [kCIInputSaturationKey: 0, kCIInputContrastKey: 1])
             .applyingFilter("CIColorMatrix", parameters: [
                 "inputRVector": CIVector(x: 1, y: 0, z: 0, w: 0), "inputGVector": CIVector(x: 1, y: 0, z: 0, w: 0),
                 "inputBVector": CIVector(x: 1, y: 0, z: 0, w: 0), "inputAVector": CIVector(x: 0, y: 0, z: 0, w: 1),
-                "inputBiasVector": CIVector(x: -0.25, y: -0.25, z: -0.25, w: 0)])
+                "inputBiasVector": CIVector(x: -0.15, y: -0.15, z: -0.15, w: 0)])
             .applyingFilter("CIColorClamp").applyingFilter("CIColorInvert").cropped(to: rect)
         return edges.applyingFilter("CIMultiplyCompositing", parameters: [kCIInputBackgroundImageKey: flat]).cropped(to: rect)
     }
