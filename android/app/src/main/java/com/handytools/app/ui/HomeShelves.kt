@@ -40,7 +40,7 @@ object HomeShelves {
         Shelf("day", "Everyday", "Medicines, your morning, bills, receipts and cards",
             listOf("medreminder", "brief", "sorted", "receipts", "pricecheck", "wallet")),
         Shelf("phone", "Phone", "Space, battery, network, light and your car",
-            listOf("cleanup", "storage", "myphone", "network", "instruments", "flashlight", "quick", "parked", "gpsdash")),
+            listOf("cleanup", "shrinkvideos", "shrinkphotos", "storage", "myphone", "network", "instruments", "flashlight", "quick", "parked", "gpsdash")),
     )
 
     /** What each tile says: the job, in the words people search with. Matches the iPhone's names where it can. */
@@ -56,7 +56,7 @@ object HomeShelves {
         "texttools" to "Fix up text", "thinking" to "Plan my day",
         "medreminder" to "Medicine reminders", "brief" to "Morning summary", "sorted" to "Track a bill", "receipts" to "Keep receipts", "pricecheck" to "Compare prices",
         "wallet" to "Keep my cards",
-        "cleanup" to "Free up space", "storage" to "See what's using space", "myphone" to "About my phone",
+        "cleanup" to "Free up space", "shrinkvideos" to "Shrink big videos", "shrinkphotos" to "Shrink big photos", "storage" to "See what's using space", "myphone" to "About my phone",
         "network" to "Test my internet", "instruments" to "Level, compass, meters", "flashlight" to "Flashlight and SOS",
         "quick" to "Quick buttons", "parked" to "Find my car", "gpsdash" to "Speedometer",
     )

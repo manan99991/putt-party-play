@@ -193,6 +193,7 @@ class AutorunReceiver : BroadcastReceiver() {
             try {
                 if (k != null) runCatching { Autoruns.due(ctx.applicationContext, k) }
                 Autoruns.sync(ctx.applicationContext)
+                com.handytools.app.tools.shrink.ShrinkReminder.arm(ctx.applicationContext)   // back after a restart
             } finally { done.finish() }
         }
     }

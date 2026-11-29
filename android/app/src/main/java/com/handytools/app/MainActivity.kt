@@ -242,6 +242,8 @@ class MainActivity : ComponentActivity() {
                     composable("sorted") { SortedScreen() }
                     composable("memory") { MemoryScreen() }
                     composable("lens") { LensScreen() }
+                    composable("shrinkvideos") { com.handytools.app.tools.shrink.ShrinkScreen(videos = true) }
+                    composable("shrinkphotos") { com.handytools.app.tools.shrink.ShrinkScreen(videos = false) }
                     composable("storage") { StorageScreen(onOpen = { openTool(it) }) }
                     // Group launchers: one tile that opens a list of its folded-in tools.
                     composable("scansort") { GroupScreen("scansort", SCANSORT_TOOLS) { openTool(it) } }

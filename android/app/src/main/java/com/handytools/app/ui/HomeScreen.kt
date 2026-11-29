@@ -27,6 +27,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.material.icons.outlined.PhotoLibrary
+import androidx.compose.material.icons.outlined.VideoLibrary
 import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.Close
@@ -154,6 +156,14 @@ val TOOLS = listOf(
         listOf("invoice","bill","client","charge","quote","pdf","payment","freelance","receipt","line item"),
         about = "Make a clean PDF invoice or quote, send it, and see what's still unpaid — your details remembered, totals worked out. Made on your phone; 3 a month free.",
         tint = Color(0xFFEA580C), vicon = Icons.Outlined.ReceiptLong),
+    HTool("shrinkvideos", "Shrink Videos", "Smaller videos, same picture", 0, 0,
+        listOf("shrink","compress","smaller","video","videos","storage","space","free up","gb","hevc","reduce","big","large","full"),
+        about = "Find your biggest videos, make them smaller with the same picture (checked frame by frame), keep the new copy or the original, and see the space you got back.",
+        tint = Color(0xFF8B5CF6), vicon = Icons.Outlined.VideoLibrary),
+    HTool("shrinkphotos", "Shrink Photos", "Smaller photos, same picture", 0, 0,
+        listOf("shrink","compress","smaller","photo","photos","pictures","jpeg","jpg","storage","space","free up","reduce","big","large"),
+        about = "Find your biggest photos, make them smaller with the same picture (checked over the whole photo), keep the new copy or the original, and see the space you got back.",
+        tint = Color(0xFF0EA5E9), vicon = Icons.Outlined.PhotoLibrary),
     HTool("storage", "Storage", "See what's filling your phone", 0, 0,
         listOf("storage","space","full","breakdown","disk","gb","files","photos","videos","folders","largest","clean"),
         about = "A clear map of what's using your space — photos, videos, the biggest folders and largest files — so you know what to clear.",

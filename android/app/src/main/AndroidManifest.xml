@@ -111,6 +111,10 @@
         <receiver
             android:name=".tools.autoruns.AutorunReceiver"
             android:exported="false" />
+        <!-- Shrink Videos: the daily "videos over 1 GB" check (inexact, no exact-alarm permission). -->
+        <receiver
+            android:name=".tools.shrink.ShrinkReminderReceiver"
+            android:exported="false" />
 
         <!-- Medicine Reminders: dose alerts, follow-up nudges, and the Taken / Snooze buttons on each alert. -->
         <receiver
