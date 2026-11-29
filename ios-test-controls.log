@@ -1,6 +1,8 @@
 == controls (results)
-Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdge]' passed (1085.671 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 1085.671 (1085.689) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 1085.671 (1085.690) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 1085.671 (1085.694) seconds
+125 |                     print("DIAG| \(route)\(noScroll ? " (no scroll)" : "") '\(name)' still there after the finger tap at \(out.frame), value=\(String(describing: out.value)) screen=\(UIScreen.main.bounds)")
+126 |                     for line in app.debugDescription.split(separator: "\n").prefix(30) { print("DIAG| after-tap tree \(line.prefix(170))") }
+Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdge]' passed (1246.238 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 1246.238 (1246.249) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 1246.238 (1246.255) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 1246.238 (1246.256) seconds
 ** TEST SUCCEEDED **
