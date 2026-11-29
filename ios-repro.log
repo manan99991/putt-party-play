@@ -1,45 +1,27 @@
+Test Case '-[HandyToolsUITests.PromiseTests testTappingNearAPhotosEdgePicksThatPhoto]' started.
+Test Case '-[HandyToolsUITests.PromiseTests testTappingNearAPhotosEdgePicksThatPhoto]' passed (185.934 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 185.934 (185.966) seconds
 Test Case '-[HandyToolsUITests.ResultPageTests testFlaggedSample]' started.
-    t =    32.80s         Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
-RESULTPAGE run-meeting-email: ok — 0 share button(s), 43s
-RESULTPAGE run-meeting-email: ok — 0 share button(s), 51s
-RESULTPAGE brief: ok — 0 share button(s), 44s
-DIAG| run-voice-robot 'Done' still there after the finger tap at (20.0, 122.0, 75.66666666666667, 44.0), value=Optional(taps 0 touches 0) screen=(0.0, 0.0, 402.0, 874.0)
-DIAG| after-tap tree Attributes: Application, 0x113a0ef80, pid: 48627, label: 'Tenzy'
-DIAG| after-tap tree Element subtree:
-DIAG| after-tap tree  →Application, 0x113a0ef80, pid: 48627, label: 'Tenzy'
-DIAG| after-tap tree     Window (Main), 0x113a0f700, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree       Other, 0x113a0fac0, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree         Other, 0x113a0f200, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree           Other, 0x113a0f340, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree             Other, 0x113a36a80, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree               Other, 0x113a366c0, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                 NavigationBar, 0x113a36800, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
-DIAG| after-tap tree                   Button, 0x113a36940, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
-DIAG| after-tap tree                 Other, 0x113858780, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                   Other, 0x1138588c0, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                     Other, 0x113859040, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                       Other, 0x113858f00, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                         Button, 0x113858a00, {{20.0, 122.0}, {75.7, 44.0}}, label: 'Done', value: taps 0 touches 0
-DIAG| after-tap tree                         ScrollView, 0x113858dc0, {{0.0, 172.0}, {402.0, 702.0}}
-DIAG| after-tap tree                           Other, 0x113858c80, {{0.0, -369.7}, {402.0, 1209.7}}
-DIAG| after-tap tree                             StaticText, 0x113858b40, {{19.5, -350.2}, {363.0, 139.0}}, label: 'Make a voice sound like a robot, Changes the voice., Works best with a reco
-DIAG| after-tap tree                               StaticText, 0x113859400, {{102.0, -333.7}, {244.7, 52.7}}, label: 'Make a voice sound like a robot'
-DIAG| after-tap tree                               Image, 0x113859540, {{36.0, -322.7}, {52.0, 52.0}}, identifier: 'music.mic', label: 'Artist'
-DIAG| after-tap tree                               StaticText, 0x1138592c0, {{102.0, -278.0}, {131.3, 18.0}}, label: 'Changes the voice.'
-DIAG| after-tap tree                               Image, 0x113859180, {{37.7, -247.0}, {15.3, 17.7}}, identifier: 'lightbulb.max', label: 'Light Bulb At Maximum Brightness'
-DIAG| after-tap tree                               StaticText, 0x10aa63480, {{37.7, -247.0}, {198.0, 19.4}}, label: 'Works best with a recording.'
-DIAG| after-tap tree                             Image, 0x10ab15040, {{37.3, -178.3}, {11.0, 12.0}}, identifier: 'waveform', label: 'Audio Waveform'
-DIAG| after-tap tree                             StaticText, 0x1138abc00, {{55.7, -179.6}, {83.3, 14.3}}, label: 'START WITH'
-DIAG| after-tap tree                             Button, 0x1138aabc0, {{36.0, -153.3}, {330.0, 52.0}}, identifier: 'run-record', label: 'Record'
-DIAG| after-tap tree                               Image, 0x1138aaf80, {{163.7, -136.0}, {12.7, 17.7}}, identifier: 'mic', label: 'Microphone'
-DIAG| after-tap tree                               StaticText, 0x1138aa300, {{163.7, -136.5}, {77.0, 19.3}}, label: 'Record'
-DIAG| after-tap tree                             Button, 0x1138aa440, {{36.0, -89.3}, {330.0, 52.0}}, identifier: 'run-audio', label: 'Choose a recording'
-DIAG| run-voice-robot after XCUITest's own tap: exists=false value=gone
-RESULTPAGE run-voice-robot: FAILED — the Share sheet from 'Share' wouldn't close; tapping 'Done' didn't leave the page — 1 share button(s), 108s
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:138: error: -[HandyToolsUITests.ResultPageTests testFlaggedSample] : XCTAssertTrue failed - Result pages that broke:
-Test Case '-[HandyToolsUITests.ResultPageTests testFlaggedSample]' failed (255.787 seconds).
-	 Executed 1 test, with 1 failure (0 unexpected) in 255.787 (255.817) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 255.787 (255.827) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 255.787 (255.829) seconds
+    t =    27.80s         Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
+RESULTPAGE run-meeting-email: ok — 0 share button(s), 35s
+RESULTPAGE run-meeting-email: ok — 0 share button(s), 41s
+RESULTPAGE brief: ok — 0 share button(s), 33s
+DIAG| run-voice-robot share sheet still up after ✕; its buttons: []
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:99: error: -[HandyToolsUITests.ResultPageTests testFlaggedSample] : Failed to unable to perform Swipe down on "ActivityListView" Other: visible frame is empty, which may happen if the element is offscreen.
+Test Case '-[HandyToolsUITests.ResultPageTests testFlaggedSample]' failed (175.915 seconds).
+	 Executed 1 test, with 1 failure (0 unexpected) in 175.915 (175.917) seconds
+	 Executed 2 tests, with 1 failure (0 unexpected) in 361.850 (361.893) seconds
+	 Executed 2 tests, with 1 failure (0 unexpected) in 361.850 (361.898) seconds
 == main thread when stuck
+HANG| 04:15:56 main thread busy in 375/375 samples
+HANG|     375 start  (in dyld)
+HANG|     375 start_sim  (in dyld_sim)
+HANG|     375 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  App.swift:0
+HANG|     375 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  /<compiler-generated>:0
+HANG|     375 static App.main()  (in SwiftUI)
+HANG|     375 runApp<A>(_:)  (in SwiftUI)
+HANG|     375 closure #1 in KitRendererCommon(_:)  (in SwiftUI)
+HANG|     375 UIApplicationMain  (in UIKitCore)
+HANG|     375 GSEventRunModal  (in GraphicsServices)
+HANG|     375 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation)
 == crash reports
