@@ -1,120 +1,21 @@
 Test Case '-[HandyToolsUITests.ResultPageTests testFlaggedSample]' started.
-DIAG| run-video-chat share sheet still up after ✕ at (9.0, 520.0, 384.0, 345.0) hittable=true pageButtonHittable=false; its buttons: []
-DIAG| run-video-chat step 3 start: Share sheet in tree=true
-DIAG| run-video-chat after swipe 1: Share sheet in tree=true
-DIAG| run-video-chat after swipe 2: Share sheet in tree=true
-DIAG| run-video-chat after swipe 3: Share sheet in tree=true
-DIAG| run-video-chat after the scroll rests: Share sheet in tree=true
-DIAG| run-video-chat before the final tap the Share sheet is still in the tree at (9.0, 520.0, 384.0, 345.0) hittable=true
-DIAG| run-video-chat 'Done' still there after the finger tap at (20.0, 122.0, 75.66666666666667, 44.0), value=Optional(taps 0 touches 0) screen=(0.0, 0.0, 402.0, 874.0)
-DIAG| after-tap tree Attributes: Application, 0x108e9e300, pid: 20233, label: 'Tenzy'
-DIAG| after-tap tree Element subtree:
-DIAG| after-tap tree  →Application, 0x108e9e300, pid: 20233, label: 'Tenzy'
-DIAG| after-tap tree     Window (Main), 0x108e9cc80, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree       Other, 0x108e9da40, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree         Other, 0x108e9d040, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree           Other, 0x108e9ed00, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree             Other, 0x108e9ebc0, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree               Other, 0x108e9e940, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                 NavigationBar, 0x108e9d7c0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
-DIAG| after-tap tree                   Button, 0x108e9e1c0, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
-DIAG| after-tap tree                 Other, 0x108e9d680, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                   Other, 0x108e9c500, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                     Other, 0x108e9d180, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                       Other, 0x108e9cdc0, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                         Button, 0x108e9ea80, {{20.0, 122.0}, {75.7, 44.0}}, label: 'Done', value: taps 0 touches 0
-DIAG| after-tap tree                         ScrollView, 0x108e9c640, {{0.0, 172.0}, {402.0, 702.0}}
-DIAG| after-tap tree                           Other, 0x108e9d2c0, {{0.0, -249.7}, {402.0, 1089.7}}
-DIAG| after-tap tree                             StaticText, 0x112ac3340, {{19.5, -230.2}, {363.0, 139.0}}, label: 'Shrink a video for chat (under 16 MB), Shrinks the video under a size., Wor
-DIAG| after-tap tree                               StaticText, 0x112ac3480, {{102.0, -213.7}, {233.0, 52.7}}, label: 'Shrink a video for chat (under 16 MB)'
-DIAG| after-tap tree                               Image, 0x112ac35c0, {{36.0, -202.7}, {52.0, 52.0}}, identifier: 'film', label: 'Movie'
-DIAG| after-tap tree                               StaticText, 0x112ac3700, {{102.0, -158.0}, {209.3, 18.0}}, label: 'Shrinks the video under a size.'
-DIAG| after-tap tree                               Image, 0x112ac3840, {{37.7, -127.0}, {15.3, 17.7}}, identifier: 'lightbulb.max', label: 'Light Bulb At Maximum Brightness'
-DIAG| after-tap tree                               StaticText, 0x112ac3980, {{37.7, -127.0}, {173.0, 19.4}}, label: 'Works best with a video.'
-DIAG| after-tap tree                             Image, 0x112ac3ac0, {{37.3, -57.7}, {13.0, 10.3}}, identifier: 'film', label: 'Movie'
-DIAG| after-tap tree                             StaticText, 0x112ac3c00, {{57.7, -59.6}, {83.3, 14.3}}, label: 'START WITH'
-DIAG| after-tap tree                             Button, 0x112ac3d40, {{36.0, -33.3}, {330.0, 52.0}}, identifier: 'run-video', label: 'Choose another video'
-DIAG| after-tap tree                               StaticText, 0x112ac3e80, {{105.0, -17.0}, {194.2, 19.3}}, label: 'Choose another video'
-DIAG| after-tap tree                               Image, 0x112e78000, {{105.0, -15.0}, {18.7, 15.0}}, identifier: 'film', label: 'Movie'
-DIAG| after-tap tree                             Button, 0x112e78140, {{36.0, 30.7}, {330.0, 52.0}}, identifier: 'run-record-video', label: 'Record a video'
-DIAG| run-video-chat Share sheet in the tree after the tap: false
-DIAG| run-video-chat after a second finger tap: exists=false value=gone
-RESULTPAGE run-video-chat: FAILED — tapping 'Done' didn't leave the page — 1 share button(s), 160s
-DIAG| speechnotes step 3 start: Share sheet in tree=false
-DIAG| speechnotes after swipe 1: Share sheet in tree=false
-DIAG| speechnotes after swipe 2: Share sheet in tree=false
-DIAG| speechnotes after swipe 3: Share sheet in tree=false
-DIAG| speechnotes after the scroll rests: Share sheet in tree=false
-RESULTPAGE speechnotes: ok — 0 share button(s), 57s
-DIAG| run-video-fast share sheet still up after ✕ at (9.0, 520.0, 384.0, 345.0) hittable=true pageButtonHittable=false; its buttons: []
-DIAG| run-video-fast step 3 start: Share sheet in tree=true
-DIAG| run-video-fast after swipe 1: Share sheet in tree=true
-DIAG| run-video-fast after swipe 2: Share sheet in tree=true
-DIAG| run-video-fast after swipe 3: Share sheet in tree=true
-DIAG| run-video-fast after the scroll rests: Share sheet in tree=true
-DIAG| run-video-fast before the final tap the Share sheet is still in the tree at (9.0, 520.0, 384.0, 345.0) hittable=true
-DIAG| run-video-fast 'Done' still there after the finger tap at (20.0, 122.0, 75.66666666666667, 44.0), value=Optional(taps 0 touches 0) screen=(0.0, 0.0, 402.0, 874.0)
-DIAG| after-tap tree Attributes: Application, 0x113d3b200, pid: 28678, label: 'Tenzy'
-DIAG| after-tap tree Element subtree:
-DIAG| after-tap tree  →Application, 0x113d3b200, pid: 28678, label: 'Tenzy'
-DIAG| after-tap tree     Window (Main), 0x113d3b0c0, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree       Other, 0x113d3af80, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree         Other, 0x113d3aa80, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree           Other, 0x113d3a300, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree             Other, 0x113d3a440, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree               Other, 0x113d3b980, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                 NavigationBar, 0x113d3b700, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
-DIAG| after-tap tree                   Button, 0x113d3b5c0, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
-DIAG| after-tap tree                 Other, 0x113d3ae40, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                   Other, 0x113d3b480, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                     Other, 0x113d3b340, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                       Other, 0x113a26080, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                         Button, 0x113a25a40, {{20.0, 122.0}, {75.7, 44.0}}, label: 'Done', value: taps 0 touches 0
-DIAG| after-tap tree                         ScrollView, 0x113a25b80, {{0.0, 172.0}, {402.0, 702.0}}
-DIAG| after-tap tree                           Other, 0x113a25cc0, {{0.0, -303.3}, {402.0, 1143.3}}
-DIAG| after-tap tree                             StaticText, 0x113a25e00, {{19.5, -283.8}, {363.0, 117.3}}, label: 'Speed a video up, Speeds it up or slows it down., Works best with a video.'
-DIAG| after-tap tree                               Image, 0x113a25f40, {{36.0, -267.3}, {52.0, 52.0}}, identifier: 'gauge.with.dots.needle.67percent', label: 'Gauge With Dots And Needle At 67
-DIAG| after-tap tree                               StaticText, 0x113b2d040, {{102.0, -265.0}, {174.7, 26.3}}, label: 'Speed a video up'
-DIAG| after-tap tree                               StaticText, 0x113b2d180, {{102.0, -235.7}, {204.3, 18.0}}, label: 'Speeds it up or slows it down.'
-DIAG| after-tap tree                               Image, 0x113b2f840, {{37.7, -202.3}, {15.3, 17.7}}, identifier: 'lightbulb.max', label: 'Light Bulb At Maximum Brightness'
-DIAG| after-tap tree                               StaticText, 0x113b2f340, {{37.7, -202.3}, {173.0, 19.4}}, label: 'Works best with a video.'
-DIAG| after-tap tree                             Image, 0x113b2f700, {{37.3, -133.0}, {13.0, 10.3}}, identifier: 'film', label: 'Movie'
-DIAG| after-tap tree                             StaticText, 0x113b2f5c0, {{57.7, -134.9}, {83.3, 14.3}}, label: 'START WITH'
-DIAG| after-tap tree                             Button, 0x113b2f480, {{36.0, -108.7}, {330.0, 52.0}}, identifier: 'run-video', label: 'Choose another video'
-DIAG| after-tap tree                               StaticText, 0x113b2e800, {{105.0, -92.3}, {194.2, 19.3}}, label: 'Choose another video'
-DIAG| after-tap tree                               Image, 0x113b2e940, {{105.0, -90.3}, {18.7, 15.0}}, identifier: 'film', label: 'Movie'
-DIAG| after-tap tree                             Button, 0x113b2ef80, {{36.0, -44.7}, {330.0, 52.0}}, identifier: 'run-record-video', label: 'Record a video'
-DIAG| run-video-fast Share sheet in the tree after the tap: false
-DIAG| run-video-fast after a second finger tap: exists=false value=gone
-RESULTPAGE run-video-fast: FAILED — tapping 'Done' didn't leave the page — 1 share button(s), 118s
+DIAG| run-video-chat share sheet still up after ✕ at (0.0, 396.33333333333326, 384.0, 345.0000000000001) hittable=true pageButtonHittable=false; its buttons: []
+DIAG| run-video-chat step 3 start: Share sheet in tree=false
+DIAG| run-video-chat after swipe 1: Share sheet in tree=false
+DIAG| run-video-chat after swipe 2: Share sheet in tree=false
+DIAG| run-video-chat after swipe 3: Share sheet in tree=false
+DIAG| run-video-chat after the scroll rests: Share sheet in tree=false
+RESULTPAGE run-video-chat: ok — 1 share button(s), 109s
 DIAG| warranty step 3 start: Share sheet in tree=false
 DIAG| warranty after swipe 1: Share sheet in tree=false
 DIAG| warranty after swipe 2: Share sheet in tree=false
 DIAG| warranty after swipe 3: Share sheet in tree=false
 DIAG| warranty after the scroll rests: Share sheet in tree=false
-RESULTPAGE warranty: FAILED — tapping 'Cancel' didn't leave the page — 0 share button(s), 70s
-DIAG| run-photo-to-pdf share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
-DIAG| run-photo-to-pdf step 3 start: Share sheet in tree=false
-DIAG| run-photo-to-pdf after swipe 1: Share sheet in tree=false
-DIAG| run-photo-to-pdf after swipe 2: Share sheet in tree=false
-DIAG| run-photo-to-pdf after swipe 3: Share sheet in tree=false
-DIAG| run-photo-to-pdf after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-photo-to-pdf: ok — 1 share button(s), 79s
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:197: error: -[HandyToolsUITests.ResultPageTests testFlaggedSample] : XCTAssertTrue failed - Result pages that broke:
-Test Case '-[HandyToolsUITests.ResultPageTests testFlaggedSample]' failed (494.715 seconds).
-	 Executed 1 test, with 1 failure (0 unexpected) in 494.715 (494.742) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 494.715 (494.746) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 494.715 (494.748) seconds
+RESULTPAGE warranty: 'Cancel' closed the sheet and went back to the page underneath
+RESULTPAGE warranty: ok — 0 share button(s), 56s
+Test Case '-[HandyToolsUITests.ResultPageTests testFlaggedSample]' passed (168.837 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 168.837 (168.904) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 168.837 (168.907) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 168.837 (168.909) seconds
 == main thread when stuck
-HANG| 11:10:54 main thread busy in 188/188 samples
-HANG|     188 start  (in dyld)
-HANG|     188 start_sim  (in dyld_sim)
-HANG|     188 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  App.swift:0
-HANG|     188 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  /<compiler-generated>:0
-HANG|     188 static App.main()  (in SwiftUI)
-HANG|     188 runApp<A>(_:)  (in SwiftUI)
-HANG|     188 closure #1 in KitRendererCommon(_:)  (in SwiftUI)
-HANG|     188 UIApplicationMain  (in UIKitCore)
-HANG|     188 GSEventRunModal  (in GraphicsServices)
-HANG|     188 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation)
 == crash reports
