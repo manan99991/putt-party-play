@@ -1,4 +1,4 @@
-# 29 Nov: the result-page check flagged nearly every page (tool pages: no back arrow found; flows: Done "gone" after
-# one swipe up). Six of them, with DIAG lines saying what sits at the top and what covers Done.
+# 29 Nov: first run on iPhone 17 (CI had been on the new foldable): tapping near a tall photo's edge picked a second
+# photo. DIAG lines give every cell's frame and the swipe picker's trace. Plus the voice result page's Share sheet.
+HandyToolsUITests/PromiseTests/testTappingNearAPhotosEdgePicksThatPhoto
 HandyToolsUITests/ResultPageTests/testFlaggedSample
-# 29 Nov: iPhone 17, -pushroute removed (taps stopped landing anywhere once the page was pushed after launch).

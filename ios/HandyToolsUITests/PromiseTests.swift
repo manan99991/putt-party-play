@@ -600,6 +600,14 @@ final class PromiseTests: XCTestCase {
                 c.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: dy)).tap()
                 XCTAssertTrue(c.isSelected, "tapping photo \(n + 1) at \(Int(dy * 100))% down didn't pick it")
                 let wrong = others.filter(\.isSelected).map { "\(Int($0.frame.midX)),\(Int($0.frame.midY))" }
+                if !wrong.isEmpty {
+                    // 29 Nov (first run on iPhone 17): say where every photo is, which one was tapped where, and what
+                    // the sideways-swipe picker recorded, so a real double pick can be told from a query mix-up.
+                    let all = (0..<min(cells.count, 12)).map { cells.element(boundBy: $0) }
+                    print("DIAG| edge tap: photo \(n + 1) frame=\(c.frame) at \(Int(dy * 100))% → wrong=\(wrong)")
+                    print("DIAG| edge tap: cells=\(all.map { "\(Int($0.frame.minX)),\(Int($0.frame.minY)) \(Int($0.frame.width))x\(Int($0.frame.height)) sel=\($0.isSelected) \($0.value as? String ?? "")" })")
+                    print("DIAG| edge tap: swipe trace=\(app.buttons["finder-use"].exists ? (app.buttons["finder-use"].value as? String ?? "") : "no Use button") window=\(app.windows.firstMatch.frame)")
+                }
                 XCTAssertEqual(wrong, [], "tapping photo \(n + 1) at \(Int(dy * 100))% down picked another photo too")
                 c.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: dy)).tap()
                 XCTAssertFalse(c.isSelected, "a second tap on photo \(n + 1) didn't unpick it")
