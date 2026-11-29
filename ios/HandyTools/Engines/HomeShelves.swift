@@ -53,7 +53,7 @@ enum HomeShelves {
               tools: ["medreminder", "untangle", "planner", "brief", "daydiary", "sorted", "warranty", "pricewatch", "pricecheck"]),
         Shelf(id: "phone", title: "Phone", line: "Your contacts, flashlight, speed, space and a private vault",
               icon: "iphone", hex: 0x14B8A6,
-              tools: ["contacts", "light", "cleaner", "gpsdash", "vault"]),
+              tools: ["contacts", "light", "cleaner", "shrinkvideos", "shrinkphotos", "gpsdash", "vault"]),
     ]
 
     /// Which section a ready-made flow sits under on Home › See all (Manan, 25 Nov: the map, then the ready-made flows of
@@ -151,6 +151,7 @@ enum HomeShelves {
         "brief": "Morning summary", "daydiary": "Mood diary", "sorted": "Track a bill", "warranty": "Keep receipts",
         "pricewatch": "Watch a price", "pricecheck": "Compare prices",
         "contacts": "Contacts and backup", "light": "Flashlight and SOS", "cleaner": "Free up space",
+        "shrinkvideos": "Shrink big videos", "shrinkphotos": "Shrink big photos",
         "gpsdash": "Find my car", "vault": "Hide private photos",
     ]
     static func jobName(_ id: String) -> String? { jobNames[id] }

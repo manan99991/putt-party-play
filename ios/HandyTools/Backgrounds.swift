@@ -38,6 +38,8 @@ enum TenzyArt {
     /// Describer's, File Opener the Lens's, Warranty the Share-Ready's, Price Check the Live Captions'.
     private static let artAlias: [String: String] = [
         "seeread": "magnify",
+        "shrinkvideos": "cleaner",
+        "shrinkphotos": "cleaner",
         "identify": "describe",
         "fileviewer": "lens",
         "warranty": "shareready",

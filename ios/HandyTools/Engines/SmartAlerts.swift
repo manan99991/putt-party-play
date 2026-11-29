@@ -13,6 +13,7 @@ enum SmartAlerts {
         case screenshots     // more than N screenshots in Photos
         case lowSpace        // less than N GB free on the phone
         case bigVideos       // videos in Photos take more than N GB
+        case gigVideos       // more than N videos over 1 GB each (Shrink Videos, 29 Nov)
         var id: String { rawValue }
 
         var title: String {
@@ -20,6 +21,7 @@ enum SmartAlerts {
             case .screenshots: return "When my screenshots pile up"
             case .lowSpace: return "When my phone is running out of space"
             case .bigVideos: return "When videos take up a lot of space"
+            case .gigVideos: return "When I have lots of videos over 1 GB"
             }
         }
         /// The sentence around the number: "Tell me when I have more than ___ screenshots".
@@ -28,6 +30,7 @@ enum SmartAlerts {
             case .screenshots: return ("Tell me when I have more than", "screenshots")
             case .lowSpace: return ("Tell me when my phone has less than", "GB free")
             case .bigVideos: return ("Tell me when videos in Photos take more than", "GB")
+            case .gigVideos: return ("Tell me when I have", "videos over 1 GB")
             }
         }
         var choices: [Double] {
@@ -35,6 +38,7 @@ enum SmartAlerts {
             case .screenshots: return [100, 150, 200, 500]
             case .lowSpace: return [2, 5, 10, 20]
             case .bigVideos: return [5, 10, 20, 50]
+            case .gigVideos: return [10, 20, 50]
             }
         }
         var defaultLimit: Double { choices[0] == 2 ? 5 : choices[0] }
@@ -42,7 +46,11 @@ enum SmartAlerts {
         var firesAbove: Bool { self != .lowSpace }
         var needsPhotos: Bool { self != .lowSpace }
         /// The tool a tap on the alert opens.
-        var opens: String { "cleaner" }
+        var opens: String { self == .gigVideos ? "shrinkvideos" : "cleaner" }
+        /// What the number counts, for "Right now: 12 …".
+        var unit: String { self == .screenshots ? "screenshots" : self == .gigVideos ? "videos over 1 GB" : "GB" }
+        /// A whole-number count (not GB).
+        var counts: Bool { self == .screenshots || self == .gigVideos }
     }
 
     struct Rule: Codable, Equatable, Identifiable {
@@ -67,7 +75,7 @@ enum SmartAlerts {
     }
 
     static func number(_ v: Double, _ k: Kind) -> String {
-        k == .screenshots ? String(Int(v)) : (v < 10 ? String(format: "%.1f", v) : String(Int(v.rounded())))
+        k.counts ? String(Int(v)) : (v < 10 ? String(format: "%.1f", v) : String(Int(v.rounded())))
     }
 
     /// The exact words of the alert, with the person's own numbers.
@@ -83,6 +91,9 @@ enum SmartAlerts {
         case .bigVideos:
             return ("Videos are taking about \(number(value, k)) GB",
                     "More than your \(number(limit, k)) GB. Tap to see the biggest ones first and free up space.")
+        case .gigVideos:
+            return ("You have \(Int(value)) videos over 1 GB",
+                    "That's past your \(Int(limit)). Tap to shrink them without losing quality — you choose which to keep.")
         }
     }
 
@@ -111,6 +122,9 @@ enum SmartAlerts {
             var bytes: Int64 = 0
             PHAsset.fetchAssets(with: .video, options: nil).enumerateObjects { a, _, _ in bytes += Int64(PhotoCleaner.estimatedBytes(of: a)) }
             return Double(bytes) / 1_000_000_000
+        case .gigVideos:
+            guard photosAllowed() else { return nil }
+            return Double(Shrinker.gigVideos())
         }
     }
 

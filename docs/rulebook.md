@@ -210,6 +210,16 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
   system photo picker (no permission). Posting only makes the file ready, saves it and opens the other app: Tenzy never
   posts for anyone. Nothing new is collected or sent, no new permission: App Privacy / Data safety unchanged. Keep "Video
   Studio" and these effects out of the store listings and screenshots until Manan has said yes to a listing change.
+- Shrink Photos / Shrink Videos (29 Nov, iPhone first): re-save big videos as HEVC and JPEG/PNG photos as HEIC on the
+  phone, offered only when a frame-by-frame (videos) or whole-picture (photos) check says they look the same and the
+  saving is real. The new copy goes into Photos with the original's date, place and favourite mark; the original is
+  deleted only through iPhone's own prompt (Recently Deleted, 30 days). Uses the Photos read/write access already
+  declared; nothing new collected or sent, no new permission. The "videos over 1 GB" reminder is a smart alert
+  (existing background refresh, local notification). Don't promise "no quality loss" in a listing as an absolute;
+  "same picture" with the check described is accurate.
+- Recently deleted inside Tenzy (29 Nov): in-app deletes (helpers, results, notes, receipts, sheets…) are kept in the
+  app's own folder for 30 days, then removed. On the phone only; Data safety / App Privacy unchanged. The Vault's
+  Delete still shreds on purpose.
 - "Change the voice" changes speed, pitch and tone (echo, radio, whisper, a sung auto-tune, a stadium announcer). Do not
   describe it as voice cloning or as sounding like a real person.
 - Build your own, Pro steps: only the 10 basic steps are free (`Block.freeStepIDs` / `FREE_STEP_IDS`, matched on both

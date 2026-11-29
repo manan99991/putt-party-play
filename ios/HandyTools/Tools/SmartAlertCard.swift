@@ -33,7 +33,7 @@ struct SmartAlertCard: View {
                         .onChange(of: custom) { _, t in if let v = Double(t.replacingOccurrences(of: ",", with: ".")), v > 0 { rule.limit = v } }
                 }
                 if let c = current {
-                    Text("\(L("Right now:")) \(SmartAlerts.number(c, kind)) \(L(kind == .screenshots ? "screenshots" : "GB"))\(SmartAlerts.crossed(rule, value: c) ? " — " + L("past your limit, so you'd get this today.") : ".")")
+                    Text("\(L("Right now:")) \(SmartAlerts.number(c, kind)) \(L(kind.unit))\(SmartAlerts.crossed(rule, value: c) ? " — " + L("past your limit, so you'd get this today.") : ".")")
                         .font(HandyFont.caption).foregroundStyle(SmartAlerts.crossed(rule, value: c) ? HandyColor.amber : HandyColor.textSecondary)
                 }
                 preview
@@ -80,7 +80,7 @@ struct SmartAlertCard: View {
     }
 
     /// A believable "past the limit" number for the preview when the real one is under it.
-    private var sample: Double { kind.firesAbove ? (kind == .screenshots ? rule.limit + 12 : rule.limit * 1.2) : max(0.5, rule.limit * 0.6) }
+    private var sample: Double { kind.firesAbove ? (kind.counts ? rule.limit + (kind == .gigVideos ? 2 : 12) : rule.limit * 1.2) : max(0.5, rule.limit * 0.6) }
 
     private func turned(_ on: Bool) {
         AlertStore.upsert(rule)

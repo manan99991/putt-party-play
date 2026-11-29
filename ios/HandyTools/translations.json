@@ -53748,5 +53748,435 @@
   "ja": "この場所の保存後に運転しました",
   "pt": "Conduziu desde que guardou este lugar",
   "zh": "保存这个位置后你开过车"
+ },
+ "%@ ready to save — tap to choose what to keep.": {
+  "de": "%@ bereit zum Speichern – tippe, um zu wählen, was bleibt.",
+  "es": "%@ listos para guardar: toca para elegir qué conservar.",
+  "fr": "%@ prêts à enregistrer — touchez pour choisir quoi garder.",
+  "hi": "%@ सेव करने को तैयार — क्या रखना है चुनने के लिए टैप करें।",
+  "it": "%@ pronti da salvare: tocca per scegliere cosa tenere.",
+  "ja": "%@を保存できます — タップして残すものを選択。",
+  "pt": "%@ prontos a guardar — toque para escolher o que manter.",
+  "zh": "%@ 已可保存 — 轻点选择要保留的内容。"
+ },
+ "%@ smaller · looks the same": {
+  "de": "%@ kleiner · sieht gleich aus",
+  "es": "%@ menos · se ve igual",
+  "fr": "%@ de moins · même rendu",
+  "hi": "%@ छोटा · देखने में वैसा ही",
+  "it": "%@ in meno · identico a vedersi",
+  "ja": "%@小さく・見た目は同じ",
+  "pt": "%@ mais pequeno · igual à vista",
+  "zh": "小了 %@ · 看起来一样"
+ },
+ "Done — %@ saved.": {
+  "de": "Fertig – %@ gespart.",
+  "es": "Listo: %@ ahorrados.",
+  "fr": "Terminé — %@ libérés.",
+  "hi": "हो गया — %@ बचाए।",
+  "it": "Fatto: %@ risparmiati.",
+  "ja": "完了 — %@節約しました。",
+  "pt": "Feito — %@ poupados.",
+  "zh": "完成 — 节省了 %@。"
+ },
+ "Each video is saved again in Apple's HEVC format at its own size and frame rate, then checked frame by frame. Only copies that look the same and save real space are offered.": {
+  "de": "Jedes Video wird im HEVC-Format von Apple in eigener Größe und Bildrate neu gespeichert und dann Bild für Bild geprüft. Angeboten werden nur Kopien, die gleich aussehen und wirklich Platz sparen.",
+  "es": "Cada vídeo se guarda de nuevo en formato HEVC de Apple con su tamaño y fotogramas, y se revisa fotograma a fotograma. Solo se ofrecen copias que se ven igual y ahorran espacio de verdad.",
+  "fr": "Chaque vidéo est réenregistrée au format HEVC d'Apple, à sa taille et sa cadence, puis vérifiée image par image. Seules les copies identiques à l'œil et vraiment plus légères sont proposées.",
+  "hi": "हर वीडियो को Apple के HEVC फ़ॉर्मेट में उसी साइज़ और फ़्रेम रेट पर फिर से सेव किया जाता है, फिर फ़्रेम-दर-फ़्रेम जाँचा जाता है। केवल वही कॉपी दी जाती हैं जो वैसी ही दिखें और सच में जगह बचाएँ।",
+  "it": "Ogni video viene salvato di nuovo nel formato HEVC di Apple alle stesse dimensioni e frequenza, poi controllato fotogramma per fotogramma. Vengono proposte solo copie identiche a vedersi che fanno davvero risparmiare spazio.",
+  "ja": "各ビデオを元のサイズとフレームレートのままAppleのHEVC形式で保存し直し、フレームごとに確認します。見た目が同じで本当に容量が減るコピーだけを提案します。",
+  "pt": "Cada vídeo é guardado de novo no formato HEVC da Apple, no mesmo tamanho e cadência, e verificado imagem a imagem. Só se propõem cópias iguais à vista que poupam espaço a sério.",
+  "zh": "每个视频都会以原尺寸和帧率重新保存为 Apple 的 HEVC 格式，再逐帧检查。只提供看起来一样且真正省空间的副本。"
+ },
+ "Find big photos": {
+  "de": "Große Fotos finden",
+  "es": "Buscar fotos grandes",
+  "fr": "Trouver les grandes photos",
+  "hi": "बड़ी फ़ोटो खोजें",
+  "it": "Trova le foto grandi",
+  "ja": "大きな写真を探す",
+  "pt": "Encontrar fotos grandes",
+  "zh": "查找大照片"
+ },
+ "Find big videos": {
+  "de": "Große Videos finden",
+  "es": "Buscar vídeos grandes",
+  "fr": "Trouver les grandes vidéos",
+  "hi": "बड़े वीडियो खोजें",
+  "it": "Trova i video grandi",
+  "ja": "大きなビデオを探す",
+  "pt": "Encontrar vídeos grandes",
+  "zh": "查找大视频"
+ },
+ "JPEG and PNG photos are saved again as HEIC with all their details (date, place, camera), then checked over the whole picture. Only copies that look the same and save real space are offered.": {
+  "de": "JPEG- und PNG-Fotos werden mit allen Angaben (Datum, Ort, Kamera) als HEIC neu gespeichert und dann über das ganze Bild geprüft. Angeboten werden nur Kopien, die gleich aussehen und wirklich Platz sparen.",
+  "es": "Las fotos JPEG y PNG se guardan de nuevo como HEIC con todos sus datos (fecha, lugar, cámara) y se revisa la imagen entera. Solo se ofrecen copias que se ven igual y ahorran espacio de verdad.",
+  "fr": "Les photos JPEG et PNG sont réenregistrées en HEIC avec tous leurs détails (date, lieu, appareil), puis vérifiées sur toute l'image. Seules les copies identiques à l'œil et vraiment plus légères sont proposées.",
+  "hi": "JPEG और PNG फ़ोटो को उनकी सारी जानकारी (तारीख, जगह, कैमरा) के साथ HEIC में फिर से सेव किया जाता है, फिर पूरी तस्वीर जाँची जाती है। केवल वही कॉपी दी जाती हैं जो वैसी ही दिखें और सच में जगह बचाएँ।",
+  "it": "Le foto JPEG e PNG vengono salvate di nuovo in HEIC con tutti i dettagli (data, luogo, fotocamera), poi controllate sull'intera immagine. Vengono proposte solo copie identiche a vedersi che fanno davvero risparmiare spazio.",
+  "ja": "JPEGとPNGの写真を情報（日付・場所・カメラ）ごとHEICで保存し直し、画像全体を確認します。見た目が同じで本当に容量が減るコピーだけを提案します。",
+  "pt": "As fotos JPEG e PNG são guardadas de novo em HEIC com todos os dados (data, local, câmara) e verificadas na imagem inteira. Só se propõem cópias iguais à vista que poupam espaço a sério.",
+  "zh": "JPEG 和 PNG 照片会连同所有信息（日期、地点、相机）重新保存为 HEIC，再检查整张图片。只提供看起来一样且真正省空间的副本。"
+ },
+ "Keep Tenzy open for the fastest result. If you leave, it carries on as long as iPhone allows and tells you when it's done.": {
+  "de": "Lass Tenzy offen, dann geht es am schnellsten. Wenn du gehst, läuft es weiter, solange das iPhone es erlaubt, und meldet sich, wenn es fertig ist.",
+  "es": "Deja Tenzy abierto para acabar antes. Si sales, sigue mientras el iPhone lo permita y te avisa al terminar.",
+  "fr": "Gardez Tenzy ouvert pour aller plus vite. Si vous partez, il continue tant que l'iPhone le permet et vous prévient à la fin.",
+  "hi": "सबसे तेज़ नतीजे के लिए Tenzy खुला रखें। बाहर जाने पर यह जितनी देर iPhone अनुमति दे, चलता रहता है और पूरा होने पर बताता है।",
+  "it": "Tieni Tenzy aperto per il risultato più rapido. Se esci, continua finché l'iPhone lo consente e ti avvisa alla fine.",
+  "ja": "最速で終えるにはTenzyを開いたままにしてください。離れてもiPhoneが許す限り続き、終わったらお知らせします。",
+  "pt": "Mantenha o Tenzy aberto para ser mais rápido. Se sair, continua enquanto o iPhone deixar e avisa quando terminar.",
+  "zh": "保持 Tenzy 打开最快。离开后它会在 iPhone 允许的范围内继续，完成时通知你。"
+ },
+ "Keep new": {
+  "de": "Neue behalten",
+  "es": "Quedarme la nueva",
+  "fr": "Garder la nouvelle",
+  "hi": "नई रखें",
+  "it": "Tieni la nuova",
+  "ja": "新しい方を残す",
+  "pt": "Manter a nova",
+  "zh": "保留新的"
+ },
+ "Keep original": {
+  "de": "Original behalten",
+  "es": "Quedarme el original",
+  "fr": "Garder l'original",
+  "hi": "मूल रखें",
+  "it": "Tieni l'originale",
+  "ja": "元の方を残す",
+  "pt": "Manter o original",
+  "zh": "保留原件"
+ },
+ "Look again": {
+  "de": "Erneut suchen",
+  "es": "Buscar otra vez",
+  "fr": "Chercher à nouveau",
+  "hi": "फिर से देखें",
+  "it": "Cerca di nuovo",
+  "ja": "もう一度探す",
+  "pt": "Procurar de novo",
+  "zh": "再找一次"
+ },
+ "Make big photos smaller with the same picture, and get the space back.": {
+  "de": "Große Fotos verkleinern – gleiches Bild, Platz zurück.",
+  "es": "Reduce fotos grandes con la misma imagen y recupera espacio.",
+  "fr": "Allégez les grandes photos, même image, et récupérez de l'espace.",
+  "hi": "बड़ी फ़ोटो को वही तस्वीर रखते हुए छोटा करें और जगह वापस पाएँ।",
+  "it": "Rimpicciolisci le foto grandi con la stessa immagine e recupera spazio.",
+  "ja": "大きな写真を同じ画質のまま小さくして、空き容量を取り戻します。",
+  "pt": "Reduza fotos grandes com a mesma imagem e recupere espaço.",
+  "zh": "在画面不变的前提下缩小大照片，腾出空间。"
+ },
+ "Make big videos smaller with the same picture, and get the space back.": {
+  "de": "Große Videos verkleinern – gleiches Bild, Platz zurück.",
+  "es": "Reduce vídeos grandes con la misma imagen y recupera espacio.",
+  "fr": "Allégez les grandes vidéos, même image, et récupérez de l'espace.",
+  "hi": "बड़े वीडियो को वही तस्वीर रखते हुए छोटा करें और जगह वापस पाएँ।",
+  "it": "Rimpicciolisci i video grandi con la stessa immagine e recupera spazio.",
+  "ja": "大きなビデオを同じ画質のまま小さくして、空き容量を取り戻します。",
+  "pt": "Reduza vídeos grandes com a mesma imagem e recupere espaço.",
+  "zh": "在画面不变的前提下缩小大视频，腾出空间。"
+ },
+ "No JPEG or PNG photos big enough to shrink — your photos are already small.": {
+  "de": "Keine JPEG- oder PNG-Fotos, die groß genug sind – deine Fotos sind schon klein.",
+  "es": "No hay fotos JPEG o PNG lo bastante grandes: tus fotos ya son pequeñas.",
+  "fr": "Aucune photo JPEG ou PNG assez grande — vos photos sont déjà légères.",
+  "hi": "छोटा करने लायक बड़ी JPEG या PNG फ़ोटो नहीं — आपकी फ़ोटो पहले से छोटी हैं।",
+  "it": "Nessuna foto JPEG o PNG abbastanza grande: le tue foto sono già leggere.",
+  "ja": "縮小できる大きなJPEG/PNG写真はありません。写真はすでに小さいです。",
+  "pt": "Nenhuma foto JPEG ou PNG grande o suficiente — as suas fotos já são pequenas.",
+  "zh": "没有足够大的 JPEG 或 PNG 照片 — 你的照片已经很小了。"
+ },
+ "No videos big enough to shrink — they're already small.": {
+  "de": "Keine Videos, die groß genug sind – sie sind schon klein.",
+  "es": "No hay vídeos lo bastante grandes: ya son pequeños.",
+  "fr": "Aucune vidéo assez grande — elles sont déjà légères.",
+  "hi": "छोटा करने लायक बड़े वीडियो नहीं — वे पहले से छोटे हैं।",
+  "it": "Nessun video abbastanza grande: sono già leggeri.",
+  "ja": "縮小できる大きなビデオはありません。すでに小さいです。",
+  "pt": "Nenhum vídeo grande o suficiente — já são pequenos.",
+  "zh": "没有足够大的视频 — 它们已经很小了。"
+ },
+ "None of these could get smaller without a visible change, so they're left as they are.": {
+  "de": "Keins davon ließ sich ohne sichtbaren Unterschied verkleinern, also bleiben sie, wie sie sind.",
+  "es": "Ninguno podía reducirse sin un cambio visible, así que se quedan como están.",
+  "fr": "Aucune n'a pu être allégée sans différence visible ; elles restent telles quelles.",
+  "hi": "इनमें से कोई भी बिना दिखने वाले बदलाव के छोटा नहीं हो सका, इसलिए जैसे हैं वैसे छोड़े गए।",
+  "it": "Nessuno poteva diventare più piccolo senza un cambiamento visibile, quindi restano come sono.",
+  "ja": "どれも見た目を変えずに小さくできなかったため、そのままにしました。",
+  "pt": "Nenhum ficava mais pequeno sem uma diferença visível, por isso ficam como estão.",
+  "zh": "这些都无法在不影响观感的情况下缩小，所以保持原样。"
+ },
+ "Nothing could get smaller without a visible change.": {
+  "de": "Nichts ließ sich ohne sichtbaren Unterschied verkleinern.",
+  "es": "Nada podía reducirse sin un cambio visible.",
+  "fr": "Rien n'a pu être allégé sans différence visible.",
+  "hi": "बिना दिखने वाले बदलाव के कुछ भी छोटा नहीं हो सका।",
+  "it": "Niente poteva rimpicciolirsi senza un cambiamento visibile.",
+  "ja": "見た目を変えずに小さくできるものはありませんでした。",
+  "pt": "Nada ficava mais pequeno sem uma diferença visível.",
+  "zh": "没有能在不影响观感的情况下缩小的内容。"
+ },
+ "Photos didn't take the new copies, so nothing changed. Try again.": {
+  "de": "Fotos hat die neuen Kopien nicht übernommen, es hat sich nichts geändert. Versuche es erneut.",
+  "es": "Fotos no aceptó las copias nuevas, así que no cambió nada. Inténtalo de nuevo.",
+  "fr": "Photos n'a pas pris les nouvelles copies, rien n'a changé. Réessayez.",
+  "hi": "Photos ने नई कॉपी नहीं लीं, इसलिए कुछ नहीं बदला। फिर से कोशिश करें।",
+  "it": "Foto non ha accettato le nuove copie, quindi non è cambiato nulla. Riprova.",
+  "ja": "写真アプリが新しいコピーを受け付けなかったため、何も変わっていません。もう一度お試しください。",
+  "pt": "A app Fotos não aceitou as novas cópias, por isso nada mudou. Tente de novo.",
+  "zh": "“照片”没有接收新副本，所以没有任何改动。请重试。"
+ },
+ "Pick all": {
+  "de": "Alle wählen",
+  "es": "Elegir todos",
+  "fr": "Tout choisir",
+  "hi": "सब चुनें",
+  "it": "Scegli tutti",
+  "ja": "すべて選択",
+  "pt": "Escolher todos",
+  "zh": "全选"
+ },
+ "Pick none": {
+  "de": "Keine wählen",
+  "es": "Ninguno",
+  "fr": "Aucun",
+  "hi": "कोई नहीं",
+  "it": "Nessuno",
+  "ja": "選択解除",
+  "pt": "Nenhum",
+  "zh": "全不选"
+ },
+ "Preview the new copy": {
+  "de": "Neue Kopie ansehen",
+  "es": "Ver la copia nueva",
+  "fr": "Voir la nouvelle copie",
+  "hi": "नई कॉपी देखें",
+  "it": "Guarda la nuova copia",
+  "ja": "新しいコピーを見る",
+  "pt": "Ver a nova cópia",
+  "zh": "预览新副本"
+ },
+ "Shrink": {
+  "de": "Verkleinern",
+  "es": "Reducir",
+  "fr": "Alléger",
+  "hi": "छोटा करें",
+  "it": "Riduci",
+  "ja": "縮小",
+  "pt": "Reduzir",
+  "zh": "缩小"
+ },
+ "Shrink Photos": {
+  "de": "Fotos verkleinern",
+  "es": "Reducir fotos",
+  "fr": "Alléger les photos",
+  "hi": "फ़ोटो छोटी करें",
+  "it": "Riduci foto",
+  "ja": "写真を縮小",
+  "pt": "Reduzir fotos",
+  "zh": "缩小照片"
+ },
+ "Shrink Videos": {
+  "de": "Videos verkleinern",
+  "es": "Reducir vídeos",
+  "fr": "Alléger les vidéos",
+  "hi": "वीडियो छोटे करें",
+  "it": "Riduci video",
+  "ja": "ビデオを縮小",
+  "pt": "Reduzir vídeos",
+  "zh": "缩小视频"
+ },
+ "Shrink big photos": {
+  "de": "Große Fotos verkleinern",
+  "es": "Reducir fotos grandes",
+  "fr": "Alléger les grandes photos",
+  "hi": "बड़ी फ़ोटो छोटी करें",
+  "it": "Riduci le foto grandi",
+  "ja": "大きな写真を縮小",
+  "pt": "Reduzir fotos grandes",
+  "zh": "缩小大照片"
+ },
+ "Shrink big videos": {
+  "de": "Große Videos verkleinern",
+  "es": "Reducir vídeos grandes",
+  "fr": "Alléger les grandes vidéos",
+  "hi": "बड़े वीडियो छोटे करें",
+  "it": "Riduci i video grandi",
+  "ja": "大きなビデオを縮小",
+  "pt": "Reduzir vídeos grandes",
+  "zh": "缩小大视频"
+ },
+ "Shrink more": {
+  "de": "Mehr verkleinern",
+  "es": "Reducir más",
+  "fr": "Alléger d'autres",
+  "hi": "और छोटा करें",
+  "it": "Riduci altro",
+  "ja": "さらに縮小",
+  "pt": "Reduzir mais",
+  "zh": "继续缩小"
+ },
+ "Smaller photos, same picture": {
+  "de": "Kleinere Fotos, gleiches Bild",
+  "es": "Fotos más ligeras, misma imagen",
+  "fr": "Photos plus légères, même image",
+  "hi": "छोटी फ़ोटो, वही तस्वीर",
+  "it": "Foto più leggere, stessa immagine",
+  "ja": "小さな写真、同じ画質",
+  "pt": "Fotos mais leves, mesma imagem",
+  "zh": "照片更小，画面不变"
+ },
+ "Smaller videos, same picture": {
+  "de": "Kleinere Videos, gleiches Bild",
+  "es": "Vídeos más ligeros, misma imagen",
+  "fr": "Vidéos plus légères, même image",
+  "hi": "छोटे वीडियो, वही तस्वीर",
+  "it": "Video più leggeri, stessa immagine",
+  "ja": "小さなビデオ、同じ画質",
+  "pt": "Vídeos mais leves, mesma imagem",
+  "zh": "视频更小，画面不变"
+ },
+ "Stopped. Here's what was finished.": {
+  "de": "Angehalten. Das ist fertig geworden.",
+  "es": "Detenido. Esto es lo que se terminó.",
+  "fr": "Arrêté. Voici ce qui est terminé.",
+  "hi": "रोका गया। यह पूरा हुआ।",
+  "it": "Interrotto. Ecco cosa è stato completato.",
+  "ja": "停止しました。完了した分はこちらです。",
+  "pt": "Parado. Eis o que ficou pronto.",
+  "zh": "已停止。以下是已完成的部分。"
+ },
+ "Tell me when I have": {
+  "de": "Sag mir Bescheid, wenn ich habe:",
+  "es": "Avísame cuando tenga",
+  "fr": "Prévenez-moi quand j'ai",
+  "hi": "मुझे बताएँ जब मेरे पास हों",
+  "it": "Avvisami quando ho",
+  "ja": "次の数になったら知らせる:",
+  "pt": "Avise-me quando tiver",
+  "zh": "在以下情况提醒我：我有"
+ },
+ "Tenzy can only see the photos you chose. Allow full access in Settings to find everything.": {
+  "de": "Tenzy sieht nur die Fotos, die du ausgewählt hast. Erlaube in den Einstellungen vollen Zugriff, um alles zu finden.",
+  "es": "Tenzy solo ve las fotos que elegiste. Permite el acceso completo en Ajustes para encontrarlo todo.",
+  "fr": "Tenzy ne voit que les photos choisies. Autorisez l'accès complet dans Réglages pour tout trouver.",
+  "hi": "Tenzy केवल आपकी चुनी फ़ोटो देख सकता है। सब कुछ खोजने के लिए Settings में पूरी पहुँच दें।",
+  "it": "Tenzy vede solo le foto che hai scelto. Consenti l'accesso completo in Impostazioni per trovare tutto.",
+  "ja": "Tenzyは選んだ写真しか見られません。すべて探すには設定でフルアクセスを許可してください。",
+  "pt": "O Tenzy só vê as fotos que escolheu. Permita acesso total nas Definições para encontrar tudo.",
+  "zh": "Tenzy 只能看到你选择的照片。在“设置”中允许完全访问即可找到全部。"
+ },
+ "Tenzy needs access to your Photos to find and shrink them.": {
+  "de": "Tenzy braucht Zugriff auf deine Fotos, um sie zu finden und zu verkleinern.",
+  "es": "Tenzy necesita acceso a tus Fotos para encontrarlas y reducirlas.",
+  "fr": "Tenzy a besoin d'accéder à vos Photos pour les trouver et les alléger.",
+  "hi": "इन्हें खोजने और छोटा करने के लिए Tenzy को आपकी Photos तक पहुँच चाहिए।",
+  "it": "Tenzy ha bisogno di accedere a Foto per trovarli e ridurli.",
+  "ja": "探して縮小するには、Tenzyに写真へのアクセスが必要です。",
+  "pt": "O Tenzy precisa de acesso às suas Fotos para as encontrar e reduzir.",
+  "zh": "Tenzy 需要访问你的“照片”才能查找并缩小它们。"
+ },
+ "The new copies go into Photos with the same date and place. iPhone then asks to delete the originals — they wait in Recently Deleted for 30 days.": {
+  "de": "Die neuen Kopien kommen mit gleichem Datum und Ort in Fotos. Danach fragt das iPhone, ob die Originale gelöscht werden – sie bleiben 30 Tage in „Zuletzt gelöscht“.",
+  "es": "Las copias nuevas van a Fotos con la misma fecha y lugar. Luego el iPhone pregunta si borrar los originales: quedan 30 días en Eliminado recientemente.",
+  "fr": "Les nouvelles copies vont dans Photos avec la même date et le même lieu. L'iPhone demande ensuite de supprimer les originaux — ils restent 30 jours dans Supprimés récemment.",
+  "hi": "नई कॉपी उसी तारीख और जगह के साथ Photos में जाती हैं। फिर iPhone मूल हटाने के लिए पूछता है — वे 30 दिन Recently Deleted में रहते हैं।",
+  "it": "Le nuove copie vanno in Foto con la stessa data e luogo. Poi l'iPhone chiede di eliminare gli originali: restano 30 giorni in Eliminati di recente.",
+  "ja": "新しいコピーは同じ日付と場所で写真に入ります。その後iPhoneが元のファイルの削除を確認します。元のファイルは「最近削除した項目」に30日間残ります。",
+  "pt": "As novas cópias vão para Fotos com a mesma data e local. Depois o iPhone pergunta se apaga os originais — ficam 30 dias em Apagados recentemente.",
+  "zh": "新副本会以相同的日期和地点存入“照片”。之后 iPhone 会询问是否删除原件 — 原件会在“最近删除”中保留 30 天。"
+ },
+ "The originals are in Recently Deleted in Photos for 30 days, so you can get them back. Empty it there to get the space back right away.": {
+  "de": "Die Originale liegen 30 Tage in „Zuletzt gelöscht“ in Fotos, du kannst sie zurückholen. Leere den Ordner dort, um den Platz sofort freizugeben.",
+  "es": "Los originales están 30 días en Eliminado recientemente en Fotos, así que puedes recuperarlos. Vacíalo allí para liberar el espacio ya.",
+  "fr": "Les originaux restent 30 jours dans Supprimés récemment dans Photos, vous pouvez donc les récupérer. Videz-le pour libérer l'espace tout de suite.",
+  "hi": "मूल फ़ाइलें Photos के Recently Deleted में 30 दिन रहती हैं, ताकि आप उन्हें वापस पा सकें। जगह अभी वापस पाने के लिए उसे वहाँ खाली करें।",
+  "it": "Gli originali restano 30 giorni in Eliminati di recente in Foto, quindi puoi recuperarli. Svuotalo lì per liberare subito lo spazio.",
+  "ja": "元のファイルは写真の「最近削除した項目」に30日間残るので、元に戻せます。すぐに容量を空けるにはそこを空にしてください。",
+  "pt": "Os originais ficam 30 dias em Apagados recentemente em Fotos, por isso pode recuperá-los. Esvazie-o lá para libertar o espaço já.",
+  "zh": "原件会在“照片”的“最近删除”中保留 30 天，可以找回。在那里清空即可立即释放空间。"
+ },
+ "The smaller copies are in Photos too, next to them — delete either one in Photos.": {
+  "de": "Die kleineren Kopien sind auch in Fotos, direkt daneben – lösche dort eine davon.",
+  "es": "Las copias más ligeras también están en Fotos, al lado: borra la que quieras allí.",
+  "fr": "Les copies plus légères sont aussi dans Photos, juste à côté — supprimez l'une ou l'autre là-bas.",
+  "hi": "छोटी कॉपी भी Photos में उनके पास हैं — Photos में किसी एक को हटा दें।",
+  "it": "Le copie più leggere sono anche in Foto, accanto: eliminane una lì.",
+  "ja": "小さなコピーも写真のすぐ隣にあります。写真アプリでどちらかを削除してください。",
+  "pt": "As cópias mais pequenas também estão em Fotos, ao lado — apague uma delas lá.",
+  "zh": "较小的副本也在“照片”中，就在旁边 — 在“照片”里删掉其中一个即可。"
+ },
+ "When I have lots of videos over 1 GB": {
+  "de": "Wenn ich viele Videos über 1 GB habe",
+  "es": "Cuando tenga muchos vídeos de más de 1 GB",
+  "fr": "Quand j'ai beaucoup de vidéos de plus de 1 Go",
+  "hi": "जब मेरे पास 1 GB से बड़े कई वीडियो हों",
+  "it": "Quando ho molti video oltre 1 GB",
+  "ja": "1 GBを超えるビデオが多くなったとき",
+  "pt": "Quando tiver muitos vídeos com mais de 1 GB",
+  "zh": "当我有很多超过 1 GB 的视频时"
+ },
+ "You'll get back %@.": {
+  "de": "Du bekommst %@ zurück.",
+  "es": "Recuperarás %@.",
+  "fr": "Vous récupérerez %@.",
+  "hi": "आपको %@ वापस मिलेगा।",
+  "it": "Recupererai %@.",
+  "ja": "%@を取り戻せます。",
+  "pt": "Vai recuperar %@.",
+  "zh": "你将腾出 %@。"
+ },
+ "Your originals were kept.": {
+  "de": "Deine Originale wurden behalten.",
+  "es": "Se conservaron tus originales.",
+  "fr": "Vos originaux ont été gardés.",
+  "hi": "आपकी मूल फ़ाइलें रखी गईं।",
+  "it": "I tuoi originali sono stati tenuti.",
+  "ja": "元のファイルは残されました。",
+  "pt": "Os seus originais foram mantidos.",
+  "zh": "你的原件已保留。"
+ },
+ "left as they are — smaller copies would have looked different or saved too little.": {
+  "de": "bleiben, wie sie sind – kleinere Kopien hätten anders ausgesehen oder zu wenig gespart.",
+  "es": "se quedan igual: las copias más ligeras se verían distintas o ahorrarían muy poco.",
+  "fr": "restent telles quelles — des copies plus légères auraient été différentes ou trop peu allégées.",
+  "hi": "जैसे हैं वैसे छोड़े गए — छोटी कॉपी अलग दिखतीं या बहुत कम बचातीं।",
+  "it": "restano come sono: copie più leggere sarebbero sembrate diverse o avrebbero risparmiato troppo poco.",
+  "ja": "はそのままです。小さくすると見た目が変わるか、ほとんど容量が減りませんでした。",
+  "pt": "ficam como estão — cópias mais pequenas ficariam diferentes ou poupariam muito pouco.",
+  "zh": "保持原样 — 更小的副本会看起来不同，或节省太少。"
+ },
+ "video": {
+  "de": "Video",
+  "es": "vídeo",
+  "fr": "vidéo",
+  "hi": "वीडियो",
+  "it": "video",
+  "ja": "本のビデオ",
+  "pt": "vídeo",
+  "zh": "个视频"
+ },
+ "videos": {
+  "de": "Videos",
+  "es": "vídeos",
+  "fr": "vidéos",
+  "hi": "वीडियो",
+  "it": "video",
+  "ja": "本のビデオ",
+  "pt": "vídeos",
+  "zh": "个视频"
+ },
+ "videos over 1 GB": {
+  "de": "Videos über 1 GB",
+  "es": "vídeos de más de 1 GB",
+  "fr": "vidéos de plus de 1 Go",
+  "hi": "1 GB से बड़े वीडियो",
+  "it": "video oltre 1 GB",
+  "ja": "本の1 GB超のビデオ",
+  "pt": "vídeos com mais de 1 GB",
+  "zh": "个超过 1 GB 的视频"
  }
 }
