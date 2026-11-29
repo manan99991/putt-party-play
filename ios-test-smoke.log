@@ -1,10 +1,7 @@
 == smoke (results)
-141 |                     print("DIAG| \(route)\(noScroll ? " (no scroll)" : "") '\(name)' still there after the finger tap at \(out.frame), value=\(String(describing: out.value)) screen=\(UIScreen.main.bounds)")
-142 |                     for line in app.debugDescription.split(separator: "\n").prefix(30) { print("DIAG| after-tap tree \(line.prefix(170))") }
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashing]' passed (1002.009 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (17.797 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (22.228 seconds).
-	 Executed 3 tests, with 0 failures (0 unexpected) in 1042.034 (1042.081) seconds
-	 Executed 3 tests, with 0 failures (0 unexpected) in 1042.034 (1042.086) seconds
-	 Executed 3 tests, with 0 failures (0 unexpected) in 1042.034 (1042.087) seconds
-** TEST SUCCEEDED **
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashing]' passed (1505.635 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (25.870 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (30.209 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1561.714 (1561.749) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1561.714 (1561.756) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1561.714 (1561.764) seconds
