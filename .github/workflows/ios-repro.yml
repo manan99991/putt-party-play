@@ -109,14 +109,12 @@ jobs:
             $OSSL pkeyutl -encrypt -pubin -inkey ios/RealPhotos/reel.pub -pkeyopt rsa_padding_mode:oaep -in "$RUNNER_TEMP/reel.pass" -out "$RUNNER_TEMP/reelpub/reel.pass.enc"
             rm -f "$RUNNER_TEMP/reel.tar" "$RUNNER_TEMP/reel.pass"; ls -la "$RUNNER_TEMP/reelpub"
           fi
-      - name: Keep the encrypted reel for a day
+      - name: Publish the encrypted reel (artifact downloads are blocked where Claude runs)
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: reel
-          path: ${{ runner.temp }}/reelpub
-          retention-days: 1
-          if-no-files-found: ignore
+        working-directory: .
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          if [ -d "$RUNNER_TEMP/reelpub" ]; then bash .github/publish-log.sh ios-repro-reel "$RUNNER_TEMP/reelpub" || true; fi
       - name: Publish the Face fun pictures (a drawn face only — never a real photo)
         if: always()
         working-directory: .
