@@ -1,23 +1,11 @@
-Test Case '-[HandyToolsUITests.ResultPageTests testWaysOutSample]' started.
-WAYSOUT| run-video-chat: 1 at the top: ["Done"]
-WAYSOUT| run-photo-to-pdf: 1 at the top: ["Done"]
-WAYSOUT| run-receipt-to-row: 1 at the top: ["Done"]
-WAYSOUT| run-meeting-email: 1 at the top: ["Done"]
-WAYSOUT| speechnotes: 1 at the top: ["Back"]
-WAYSOUT| warranty: 0 at the top: []
-WAYSOUT| brief: 1 at the top: ["Back"]
-WAYSOUT| pdfsign: 1 at the top: ["Back"]
-WAYSOUT| sticker: 1 at the top: ["Back"]
-WAYSOUT| collage: 1 at the top: ["Back"]
-WAYSOUT| smartruns: 1 at the top: ["Back"]
-WAYSOUT| allhelpers: 1 at the top: ["Back"]
-WAYSOUT| mytools: 0 at the top: []
-WAYSOUT| readymade: 1 at the top: ["Done"]
-WAYSOUT| settings: 1 at the top: ["Back"]
-WAYSOUT| pages with more than one way out: 0
-Test Case '-[HandyToolsUITests.ResultPageTests testWaysOutSample]' passed (497.558 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 497.558 (497.597) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 497.558 (497.614) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 497.558 (497.620) seconds
+Test Case '-[HandyToolsUITests.InstructionTests testSaveWhereIParkedIsInShortcuts]' started.
+SHORTCUTS| opened: ["Library", "Select", "Dictate", "New Shortcut"]
+SHORTCUTS| Automation tab exists=false
+SHORTCUTS| plus exists=false
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/InstructionTests.swift:50: error: -[HandyToolsUITests.InstructionTests testSaveWhereIParkedIsInShortcuts] : failed - couldn't find + in Shortcuts: ["Library", "Select", "Dictate", "New Shortcut"]
+Test Case '-[HandyToolsUITests.InstructionTests testSaveWhereIParkedIsInShortcuts]' failed (57.567 seconds).
+	 Executed 1 test, with 1 failure (0 unexpected) in 57.567 (57.662) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 57.567 (57.663) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 57.567 (57.674) seconds
 == main thread when stuck
 == crash reports
