@@ -29,7 +29,7 @@ final class ResultPageTests: XCTestCase {
     func testToolPages3() { check(Self.slice(Self.tools, 2, of: 4)) }
     func testToolPages4() { check(Self.slice(Self.tools, 3, of: 4)) }
     /// A few of the pages the 29 Nov run flagged, for a quick repro with the DIAG lines (~6 min).
-    func testFlaggedSample() { check(["noscroll:run-meeting-email", "run-meeting-email", "noscroll:brief", "run-voice-robot"]) }
+    func testFlaggedSample() { check(["run-photo-to-pdf", "run-receipt-to-row", "run-where-i-am", "run-id-copy-watermarked", "run-voice-robot"]) }
 
     private let finishes = ["run-result", "run-steplog", "idcopy-result", "pdf-size-check", "video-speed-check", "video-size-check", "passport-score"]
     /// Buttons that hand the result somewhere: these are the ones that open a Share sheet.
@@ -94,14 +94,21 @@ final class ResultPageTests: XCTestCase {
                 let close = app.buttons["Close"].firstMatch
                 if close.exists && close.isHittable { close.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.06)).tap() }
                 // A person closes it with ✕ or by swiping it down; both count. 29 Nov: on a voice result ✕ alone left it up.
-                // Gone = not in the tree, or still listed with an empty frame (29 Nov, a voice result: the closed sheet
-                // stayed in the tree with no frame and no buttons — nothing on screen).
-                func sheetUp() -> Bool { sheet.exists && !sheet.frame.isEmpty && sheet.frame.height > 1 }
+                // "Up" means a person could still touch it. 29 Nov (twice): after ✕ the sheet stayed in the tree with a normal
+                // frame but no buttons, not hittable, and XCUITest called its visible frame empty — it was off screen. So the
+                // test is what a person sees: the sheet is touchable or has buttons, or the page's own button is covered.
+                func sheetUp() -> Bool {
+                    guard sheet.exists else { return false }
+                    return sheet.isHittable || sheet.buttons.count > 0 || !b.isHittable
+                }
                 var waited = 0
                 while sheetUp() && waited < 5 { sleep(1); waited += 1 }
                 if sheetUp() {
-                    print("DIAG| \(route) share sheet still up after ✕ at \(sheet.frame); its buttons: \(app.otherElements["ActivityListView"].buttons.allElementsBoundByIndex.prefix(8).map(\.label))")
-                    sheet.swipeDown(velocity: .fast)
+                    print("DIAG| \(route) share sheet still up after ✕ at \(sheet.frame) hittable=\(sheet.isHittable) pageButtonHittable=\(b.isHittable); its buttons: \(sheet.buttons.allElementsBoundByIndex.prefix(8).map(\.label))")
+                    // Swipe the screen down from the sheet's grabber, as a thumb would — not via the element, which
+                    // XCUITest refuses when it thinks the sheet is off screen.
+                    let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.62))
+                    from.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.98)))
                     waited = 0
                     while sheetUp() && waited < 8 { sleep(1); waited += 1 }
                 }

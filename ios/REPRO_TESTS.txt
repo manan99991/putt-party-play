@@ -1,4 +1,3 @@
-# 29 Nov: first run on iPhone 17 (CI had been on the new foldable): tapping near a tall photo's edge picked a second
-# photo. DIAG lines give every cell's frame and the swipe picker's trace. Plus the voice result page's Share sheet.
-HandyToolsUITests/PromiseTests/testTappingNearAPhotosEdgePicksThatPhoto
+# 29 Nov: Ship run 46224225980 — on 4 flow result pages the closed Share sheet stayed in the tree with a normal frame,
+# no buttons, off screen; the old check called it open. New check: open = touchable, has buttons, or covers the page.
 HandyToolsUITests/ResultPageTests/testFlaggedSample
