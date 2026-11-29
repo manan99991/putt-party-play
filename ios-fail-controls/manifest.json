@@ -1,3 +1,17 @@
 [
-
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "ACDF4210-46D2-465D-8A87-BA76467C7CA4.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-11-29 at 11.51.40 PM.mp4",
+        "timestamp" : 1795996300.601
+      }
+    ],
+    "testIdentifier" : "ToolControlsReachableTests/testNoToolControlIsCutOffAtTheRightEdge()",
+    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsUITests/ToolControlsReachableTests/testNoToolControlIsCutOffAtTheRightEdge"
+  }
 ]
