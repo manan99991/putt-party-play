@@ -327,6 +327,22 @@ jobs:
           xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$UDID" $ONLY \
             -resultBundlePath TestResults.xcresult \
             2>&1 | tee test.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (EXECUTE )?(SUCCEEDED|FAILED)|BUILD|WAIT\||DIAG\|" || true
+          # 29 Nov (twice in one run): the simulator couldn't start or stop the app ("does not have a process ID",
+          # "Failed to terminate") with no crash report — the test never got to check anything. Only when EVERY error is
+          # that kind, the failed tests run once more on a fresh simulator. A test that checked something and failed is
+          # never retried.
+          if ! grep -qE "TEST (EXECUTE )?SUCCEEDED" test.log; then
+            ERRS=$(grep -E "error: -\[" test.log | sort -u)
+            if [ -n "$ERRS" ] && ! echo "$ERRS" | grep -vqE "does not have a process ID|Failed to terminate|Failed to launch|failed to launch"; then
+              FAILED=$(grep -oE "Test Case '-\[HandyTools(UI)?Tests\.[A-Za-z]+ [A-Za-z0-9_]+\]' failed" test.log | sed -E "s/Test Case '-\[(HandyTools(UI)?Tests)\.([A-Za-z]+) ([A-Za-z0-9_]+)\]' failed/-only-testing:\1\/\3\/\4/" | sort -u | tr '\n' ' ')
+              echo "::warning::the simulator couldn't start/stop the app; running $FAILED once more on a fresh simulator"
+              xcrun simctl shutdown "$UDID" 2>/dev/null || true; xcrun simctl erase "$UDID" || true; xcrun simctl boot "$UDID" || true; xcrun simctl bootstatus "$UDID" -b || true
+              for p in camera microphone photos location contacts; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
+              rm -rf TestResults.xcresult
+              xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$UDID" $FAILED \
+                -resultBundlePath TestResults.xcresult 2>&1 | tee test.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (EXECUTE )?(SUCCEEDED|FAILED)" || true
+            fi
+          fi
           grep -E "error:|Test Case .*failed|failed - " test.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
           grep -qE "TEST (EXECUTE )?SUCCEEDED" test.log || { echo "== last lines"; tail -60 test.log; exit 1; }
       # A failed UI test keeps its screenshots, so what the screen really showed can be looked at, not guessed.
