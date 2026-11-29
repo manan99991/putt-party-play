@@ -1,141 +1,45 @@
 Test Case '-[HandyToolsUITests.ResultPageTests testFlaggedSample]' started.
-    t =    22.39s         Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
-DIAG| run-meeting-email (no scroll) 'Done' still there after the finger tap at (20.0, 122.0, 75.66666666666667, 44.0), value=Optional(taps 0 touches 0) screen=(0.0, 0.0, 402.0, 874.0)
-DIAG| after-tap tree Attributes: Application, 0x108b30dc0, pid: 20979, label: 'Tenzy'
-DIAG| after-tap tree Element subtree:
-DIAG| after-tap tree  →Application, 0x108b30dc0, pid: 20979, label: 'Tenzy'
-DIAG| after-tap tree     Window (Main), 0x108b32f80, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree       Other, 0x108b31b80, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree         Other, 0x108b30280, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree           Other, 0x108b303c0, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree             Other, 0x108b32bc0, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree               Other, 0x108b30140, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                 NavigationBar, 0x108b308c0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
-DIAG| after-tap tree                   Button, 0x108b32800, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
-DIAG| after-tap tree                 Other, 0x108b31040, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                   Other, 0x108b30000, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                     Other, 0x108b30500, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                       Other, 0x10786cdc0, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                         Button, 0x104a4f840, {{20.0, 122.0}, {75.7, 44.0}}, label: 'Done', value: taps 0 touches 0
-DIAG| after-tap tree                         ScrollView, 0x108baaa80, {{0.0, 172.0}, {402.0, 702.0}}
-DIAG| after-tap tree                           Other, 0x108a11f40, {{0.0, 172.0}, {402.0, 660.3}}
-DIAG| after-tap tree                             StaticText, 0x108a12a80, {{19.5, 191.5}, {363.0, 246.3}}, label: 'Turn a meeting into tasks and email them, Writes out the meeting, pulls out 
-DIAG| after-tap tree                               StaticText, 0x108a13700, {{102.0, 208.0}, {216.7, 52.7}}, label: 'Turn a meeting into tasks and email them'
-DIAG| after-tap tree                               Image, 0x108a126c0, {{36.0, 245.7}, {52.0, 52.0}}, identifier: 'waveform.badge.mic', label: 'Waveform With A Microphone Badge'
-DIAG| after-tap tree                               StaticText, 0x108a11e00, {{102.0, 263.7}, {249.7, 71.7}}, label: 'Writes out the meeting, pulls out who does what and by when, and opens an 
-DIAG| after-tap tree                               StaticText, 0x108a13c00, {{46.3, 352.7}, {146.0, 14.6}}, label: 'Write out what is said'
-DIAG| after-tap tree                               Image, 0x108a13e80, {{46.3, 353.3}, {14.3, 14.0}}, identifier: 'waveform.badge.mic', label: 'Waveform With A Microphone Badge'
-DIAG| after-tap tree                               Image, 0x108003e80, {{208.3, 356.0}, {8.7, 7.3}}, identifier: 'arrow.right', label: 'Right'
-DIAG| after-tap tree                               StaticText, 0x108000000, {{233.3, 352.4}, {82.0, 14.3}}, label: 'Find tasks'
-DIAG| after-tap tree                               Image, 0x108000140, {{233.3, 353.3}, {13.7, 12.0}}, identifier: 'checklist', label: 'Checklist With Checkmarks'
-DIAG| after-tap tree                               Image, 0x108000280, {{37.7, 386.3}, {15.3, 17.7}}, identifier: 'lightbulb.max', label: 'Light Bulb At Maximum Brightness'
-DIAG| after-tap tree                               StaticText, 0x108bcde00, {{37.7, 386.3}, {321.7, 35.1}}, label: 'Works best with notes or a transcript with things to do in them.'
-DIAG| after-tap tree                             Image, 0x108bce440, {{37.3, 470.7}, {11.0, 12.0}}, identifier: 'waveform', label: 'Audio Waveform'
-DIAG| run-meeting-email after XCUITest's own tap: exists=true value=Optional(taps 0 touches 0)
-RESULTPAGE run-meeting-email: FAILED — tapping 'Done' didn't leave the page — 0 share button(s), 42s
-DIAG| run-meeting-email 'Done' still there after the finger tap at (20.0, 122.0, 75.66666666666667, 44.0), value=Optional(taps 0 touches 0) screen=(0.0, 0.0, 402.0, 874.0)
-DIAG| after-tap tree Attributes: Application, 0x110cd1680, pid: 22041, label: 'Tenzy'
-DIAG| after-tap tree Element subtree:
-DIAG| after-tap tree  →Application, 0x110cd1680, pid: 22041, label: 'Tenzy'
-DIAG| after-tap tree     Window (Main), 0x110cd08c0, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree       Other, 0x110cd0a00, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree         Other, 0x110cd0b40, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree           Other, 0x110cd0c80, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree             Other, 0x110cd0dc0, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree               Other, 0x110cd0f00, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                 NavigationBar, 0x110cd1040, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
-DIAG| after-tap tree                   Button, 0x110cd1180, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
-DIAG| after-tap tree                 Other, 0x110cd12c0, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                   Other, 0x110cd1400, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                     Other, 0x110cd1540, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                       Other, 0x110cd1e00, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                         Button, 0x110cd1f40, {{20.0, 122.0}, {75.7, 44.0}}, label: 'Done', value: taps 0 touches 0
-DIAG| after-tap tree                         ScrollView, 0x110cd2080, {{0.0, 172.0}, {402.0, 702.0}}
-DIAG| after-tap tree                           Other, 0x110cd21c0, {{0.0, 172.0}, {402.0, 660.3}}
-DIAG| after-tap tree                             StaticText, 0x110cd2300, {{19.5, 191.5}, {363.0, 246.3}}, label: 'Turn a meeting into tasks and email them, Writes out the meeting, pulls out 
-DIAG| after-tap tree                               StaticText, 0x110cd2440, {{102.0, 208.0}, {216.7, 52.7}}, label: 'Turn a meeting into tasks and email them'
-DIAG| after-tap tree                               Image, 0x110cd2580, {{36.0, 245.7}, {52.0, 52.0}}, identifier: 'waveform.badge.mic', label: 'Waveform With A Microphone Badge'
-DIAG| after-tap tree                               StaticText, 0x110cd26c0, {{102.0, 263.7}, {249.7, 71.7}}, label: 'Writes out the meeting, pulls out who does what and by when, and opens an 
-DIAG| after-tap tree                               StaticText, 0x110cd2800, {{46.3, 352.7}, {146.0, 14.6}}, label: 'Write out what is said'
-DIAG| after-tap tree                               Image, 0x110cd2940, {{46.3, 353.3}, {14.3, 14.0}}, identifier: 'waveform.badge.mic', label: 'Waveform With A Microphone Badge'
-DIAG| after-tap tree                               Image, 0x110cd2a80, {{208.3, 356.0}, {8.7, 7.3}}, identifier: 'arrow.right', label: 'Right'
-DIAG| after-tap tree                               StaticText, 0x110cd2bc0, {{233.3, 352.4}, {82.0, 14.3}}, label: 'Find tasks'
-DIAG| after-tap tree                               Image, 0x110cd2d00, {{233.3, 353.3}, {13.7, 12.0}}, identifier: 'checklist', label: 'Checklist With Checkmarks'
-DIAG| after-tap tree                               Image, 0x110cd2e40, {{37.7, 386.3}, {15.3, 17.7}}, identifier: 'lightbulb.max', label: 'Light Bulb At Maximum Brightness'
-DIAG| after-tap tree                               StaticText, 0x110cd2f80, {{37.7, 386.3}, {321.7, 35.1}}, label: 'Works best with notes or a transcript with things to do in them.'
-DIAG| after-tap tree                             Image, 0x110cd30c0, {{37.3, 470.7}, {11.0, 12.0}}, identifier: 'waveform', label: 'Audio Waveform'
-DIAG| run-meeting-email after XCUITest's own tap: exists=true value=Optional(taps 0 touches 0)
-RESULTPAGE run-meeting-email: FAILED — tapping 'Done' didn't leave the page — 0 share button(s), 52s
-DIAG| brief (no scroll) 'Back' still there after the finger tap at (16.0, 62.0, 44.0, 44.0), value=Optional() screen=(0.0, 0.0, 402.0, 874.0)
-DIAG| after-tap tree Attributes: Application, 0x110feaa80, pid: 24178, label: 'Tenzy'
-DIAG| after-tap tree Element subtree:
-DIAG| after-tap tree  →Application, 0x110feaa80, pid: 24178, label: 'Tenzy'
-DIAG| after-tap tree     Window (Main), 0x110feb980, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree       Other, 0x110feb700, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree         Other, 0x110feb5c0, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree           Other, 0x110feb480, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree             Other, 0x110feaf80, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree               Other, 0x110feb340, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                 NavigationBar, 0x110feb200, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
-DIAG| after-tap tree                   Button, 0x110feb0c0, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
-DIAG| after-tap tree                 Other, 0x110feae40, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                   Other, 0x110fead00, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                     Other, 0x110feabc0, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                       Other, 0x110fea580, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                         Image, 0x110fea940, {{0.0, 0.0}, {402.0, 871.3}}, label: 'bg_rest_midnight_dark_page'
-DIAG| after-tap tree                         ScrollView, 0x110fea800, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                           Other, 0x110fea6c0, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                             Other, 0x110fea300, {{0.0, 0.0}, {402.0, 156.0}}
-DIAG| after-tap tree                           Other, 0x110fea080, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                           Other, 0x110fea1c0, {{0.0, 116.0}, {402.0, 620.3}}
-DIAG| after-tap tree                             StaticText, 0x110fe9e00, {{19.5, 123.5}, {363.0, 116.3}}, label: 'Morning Summary, One short note each morning with what matters today — set i
-DIAG| after-tap tree                               StaticText, 0x110fe9680, {{102.0, 140.0}, {189.3, 26.3}}, label: 'Morning Summary'
-DIAG| after-tap tree                               Image, 0x110fe97c0, {{35.5, 155.2}, {53.0, 53.0}}, identifier: 'sun.horizon.fill', label: 'Sun At The Horizon, Filled'
-DIAG| after-tap tree                               StaticText, 0x110cd0b40, {{102.0, 169.3}, {236.7, 54.0}}, label: 'One short note each morning with what matters today — set it once and it j
-DIAG| after-tap tree                             Button, 0x110fd8dc0, {{32.0, 267.3}, {338.0, 19.3}}, label: 'How to use'
-DIAG| after-tap tree                               Image, 0x110fdbe80, {{33.7, 269.3}, {8.7, 15.0}}, identifier: 'lightbulb.fill', label: 'Lightbulb'
-DIAG| after-tap tree                               StaticText, 0x110fdad00, {{52.0, 267.3}, {84.3, 19.3}}, label: 'How to use'
-DIAG| after-tap tree                               Image, 0x110fdb980, {{358.0, 273.7}, {10.7, 6.3}}, identifier: 'chevron.down', label: 'Go Down'
-DIAG| after-tap tree                             Switch, 0x110fd9900, {{34.0, 322.7}, {336.0, 28.0}}, identifier: 'brief-on', label: 'Send me a daily brief', value: 0
-DIAG| brief after XCUITest's own tap: exists=true value=Optional()
-RESULTPAGE brief: FAILED — tapping 'Back' didn't leave the page — 0 share button(s), 44s
+    t =    32.80s         Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
+RESULTPAGE run-meeting-email: ok — 0 share button(s), 43s
+RESULTPAGE run-meeting-email: ok — 0 share button(s), 51s
+RESULTPAGE brief: ok — 0 share button(s), 44s
 DIAG| run-voice-robot 'Done' still there after the finger tap at (20.0, 122.0, 75.66666666666667, 44.0), value=Optional(taps 0 touches 0) screen=(0.0, 0.0, 402.0, 874.0)
-DIAG| after-tap tree Attributes: Application, 0x11212b5c0, pid: 26334, label: 'Tenzy'
+DIAG| after-tap tree Attributes: Application, 0x113a0ef80, pid: 48627, label: 'Tenzy'
 DIAG| after-tap tree Element subtree:
-DIAG| after-tap tree  →Application, 0x11212b5c0, pid: 26334, label: 'Tenzy'
-DIAG| after-tap tree     Window (Main), 0x112128640, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree       Other, 0x112128780, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree         Other, 0x112128500, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree           Other, 0x112128280, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree             Other, 0x1121283c0, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree               Other, 0x112128000, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                 NavigationBar, 0x112128140, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
-DIAG| after-tap tree                   Button, 0x11212bac0, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
-DIAG| after-tap tree                 Other, 0x11212b980, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                   Other, 0x11212b840, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                     Other, 0x11212b700, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                       Other, 0x11212b480, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                         Button, 0x11212af80, {{20.0, 122.0}, {75.7, 44.0}}, label: 'Done', value: taps 0 touches 0
-DIAG| after-tap tree                         ScrollView, 0x11212b200, {{0.0, 172.0}, {402.0, 702.0}}
-DIAG| after-tap tree                           Other, 0x11212b0c0, {{0.0, -369.7}, {402.0, 1209.7}}
-DIAG| after-tap tree                             StaticText, 0x11212ae40, {{19.5, -350.2}, {363.0, 139.0}}, label: 'Make a voice sound like a robot, Changes the voice., Works best with a reco
-DIAG| after-tap tree                               StaticText, 0x11212aa80, {{102.0, -333.7}, {244.7, 52.7}}, label: 'Make a voice sound like a robot'
-DIAG| after-tap tree                               Image, 0x11212ad00, {{36.0, -322.7}, {52.0, 52.0}}, identifier: 'music.mic', label: 'Artist'
-DIAG| after-tap tree                               StaticText, 0x11212abc0, {{102.0, -278.0}, {131.3, 18.0}}, label: 'Changes the voice.'
-DIAG| after-tap tree                               Image, 0x11212a6c0, {{37.7, -247.0}, {15.3, 17.7}}, identifier: 'lightbulb.max', label: 'Light Bulb At Maximum Brightness'
-DIAG| after-tap tree                               StaticText, 0x11212a940, {{37.7, -247.0}, {198.0, 19.4}}, label: 'Works best with a recording.'
-DIAG| after-tap tree                             Image, 0x11212a800, {{37.3, -178.3}, {11.0, 12.0}}, identifier: 'waveform', label: 'Audio Waveform'
-DIAG| after-tap tree                             StaticText, 0x11212a580, {{55.7, -179.6}, {83.3, 14.3}}, label: 'START WITH'
-DIAG| after-tap tree                             Button, 0x11212a440, {{36.0, -153.3}, {330.0, 52.0}}, identifier: 'run-record', label: 'Record'
-DIAG| after-tap tree                               Image, 0x112129cc0, {{163.7, -136.0}, {12.7, 17.7}}, identifier: 'mic', label: 'Microphone'
-DIAG| after-tap tree                               StaticText, 0x11212a300, {{163.7, -136.5}, {77.0, 19.3}}, label: 'Record'
-DIAG| after-tap tree                             Button, 0x11212a1c0, {{36.0, -89.3}, {330.0, 52.0}}, identifier: 'run-audio', label: 'Choose a recording'
-DIAG| run-voice-robot after XCUITest's own tap: exists=true value=Optional(taps 0 touches 0)
-RESULTPAGE run-voice-robot: FAILED — the Share sheet from 'Share' wouldn't close; tapping 'Done' didn't leave the page — 1 share button(s), 74s
+DIAG| after-tap tree  →Application, 0x113a0ef80, pid: 48627, label: 'Tenzy'
+DIAG| after-tap tree     Window (Main), 0x113a0f700, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree       Other, 0x113a0fac0, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree         Other, 0x113a0f200, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree           Other, 0x113a0f340, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree             Other, 0x113a36a80, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree               Other, 0x113a366c0, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                 NavigationBar, 0x113a36800, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+DIAG| after-tap tree                   Button, 0x113a36940, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+DIAG| after-tap tree                 Other, 0x113858780, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                   Other, 0x1138588c0, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                     Other, 0x113859040, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                       Other, 0x113858f00, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                         Button, 0x113858a00, {{20.0, 122.0}, {75.7, 44.0}}, label: 'Done', value: taps 0 touches 0
+DIAG| after-tap tree                         ScrollView, 0x113858dc0, {{0.0, 172.0}, {402.0, 702.0}}
+DIAG| after-tap tree                           Other, 0x113858c80, {{0.0, -369.7}, {402.0, 1209.7}}
+DIAG| after-tap tree                             StaticText, 0x113858b40, {{19.5, -350.2}, {363.0, 139.0}}, label: 'Make a voice sound like a robot, Changes the voice., Works best with a reco
+DIAG| after-tap tree                               StaticText, 0x113859400, {{102.0, -333.7}, {244.7, 52.7}}, label: 'Make a voice sound like a robot'
+DIAG| after-tap tree                               Image, 0x113859540, {{36.0, -322.7}, {52.0, 52.0}}, identifier: 'music.mic', label: 'Artist'
+DIAG| after-tap tree                               StaticText, 0x1138592c0, {{102.0, -278.0}, {131.3, 18.0}}, label: 'Changes the voice.'
+DIAG| after-tap tree                               Image, 0x113859180, {{37.7, -247.0}, {15.3, 17.7}}, identifier: 'lightbulb.max', label: 'Light Bulb At Maximum Brightness'
+DIAG| after-tap tree                               StaticText, 0x10aa63480, {{37.7, -247.0}, {198.0, 19.4}}, label: 'Works best with a recording.'
+DIAG| after-tap tree                             Image, 0x10ab15040, {{37.3, -178.3}, {11.0, 12.0}}, identifier: 'waveform', label: 'Audio Waveform'
+DIAG| after-tap tree                             StaticText, 0x1138abc00, {{55.7, -179.6}, {83.3, 14.3}}, label: 'START WITH'
+DIAG| after-tap tree                             Button, 0x1138aabc0, {{36.0, -153.3}, {330.0, 52.0}}, identifier: 'run-record', label: 'Record'
+DIAG| after-tap tree                               Image, 0x1138aaf80, {{163.7, -136.0}, {12.7, 17.7}}, identifier: 'mic', label: 'Microphone'
+DIAG| after-tap tree                               StaticText, 0x1138aa300, {{163.7, -136.5}, {77.0, 19.3}}, label: 'Record'
+DIAG| after-tap tree                             Button, 0x1138aa440, {{36.0, -89.3}, {330.0, 52.0}}, identifier: 'run-audio', label: 'Choose a recording'
+DIAG| run-voice-robot after XCUITest's own tap: exists=false value=gone
+RESULTPAGE run-voice-robot: FAILED — the Share sheet from 'Share' wouldn't close; tapping 'Done' didn't leave the page — 1 share button(s), 108s
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:138: error: -[HandyToolsUITests.ResultPageTests testFlaggedSample] : XCTAssertTrue failed - Result pages that broke:
-Test Case '-[HandyToolsUITests.ResultPageTests testFlaggedSample]' failed (220.232 seconds).
-	 Executed 1 test, with 1 failure (0 unexpected) in 220.232 (220.245) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 220.232 (220.247) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 220.232 (220.250) seconds
+Test Case '-[HandyToolsUITests.ResultPageTests testFlaggedSample]' failed (255.787 seconds).
+	 Executed 1 test, with 1 failure (0 unexpected) in 255.787 (255.817) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 255.787 (255.827) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 255.787 (255.829) seconds
 == main thread when stuck
 == crash reports
