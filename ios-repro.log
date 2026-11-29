@@ -1,11 +1,29 @@
 Test Case '-[HandyToolsUITests.InstructionTests testSaveWhereIParkedIsInShortcuts]' started.
 SHORTCUTS| opened: ["Library", "Select", "Dictate", "New Shortcut"]
-SHORTCUTS| Automation tab exists=false
-SHORTCUTS| plus exists=false
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/InstructionTests.swift:50: error: -[HandyToolsUITests.InstructionTests testSaveWhereIParkedIsInShortcuts] : failed - couldn't find + in Shortcuts: ["Library", "Select", "Dictate", "New Shortcut"]
-Test Case '-[HandyToolsUITests.InstructionTests testSaveWhereIParkedIsInShortcuts]' failed (57.567 seconds).
-	 Executed 1 test, with 1 failure (0 unexpected) in 57.567 (57.662) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 57.567 (57.663) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 57.567 (57.674) seconds
+SHORTCUTS| library: ["b:Edit", "b:Add new folder", "b:All Shortcuts", "b:Share Sheet", "b:Apple Watch", "b:Gallery", "b:Automation", "b:Tenzy", "c:", "c:", "c:", "c:", "c:", "c:", "c:", "t:Library", "t:Apps", "t:All Shortcuts", "t:Share Sheet", "t:Apple Watch", "t:Gallery", "t:Automation", "t:Tenzy"]
+SHORTCUTS| Automation found=true: ["b:Library", "b:filter", "b:New Shortcut", "t:Automation", "t:No Automations", "t:Make shortcuts run automatically."]
+SHORTCUTS| new automation=false: ["b:Library", "b:filter", "b:New Shortcut", "t:Automation", "t:No Automations", "t:Make shortcuts run automatically."]
+SHORTCUTS| Bluetooth found=false: ["b:Library", "b:filter", "b:New Shortcut", "t:Automation", "t:No Automations", "t:Make shortcuts run automatically."]
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/InstructionTests.swift:69: error: -[HandyToolsUITests.InstructionTests testSaveWhereIParkedIsInShortcuts] : XCTAssertTrue failed - no Bluetooth trigger in a new automation — step 2 can't be followed
+SHORTCUTS| CarPlay trigger offered=false
+SHORTCUTS| plus exists=true
+SHORTCUTS| new shortcut: ["b:Back", "b:", "b:‌        ‌New Shortcut, Actions Menu", "b:Dictate", "b:Automation", "b:Scripting", "b:Controls", "b:Device", "b:Location", "b:Media", "b:Sharing", "b:Documents", "b:Web", "t:Add actions from below to create a shortcut.", "t:Automation", "t:Scripting", "t:Controls", "t:Device", "t:Location", "t:Media", "t:Sharing", "t:Documents", "t:Web"]
+SHORTCUTS| after searching Tenzy: ["", "", "Continue", "Speed up your typing by sliding your finger across the letters to compose a word.", "Add actions from below to create a shortcut.", "Automation", "Scripting", "Controls", "Device", "Location", "Media", "Sharing", "Documents", "Web"]
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/InstructionTests.swift:91: error: -[HandyToolsUITests.InstructionTests testSaveWhereIParkedIsInShortcuts] : XCTAssertTrue failed - Shortcuts doesn't offer Tenzy's Save Where I Parked — the steps on Find my car can't be followed
+Test Case '-[HandyToolsUITests.InstructionTests testSaveWhereIParkedIsInShortcuts]' failed (104.283 seconds).
+	 Executed 1 test, with 2 failures (0 unexpected) in 104.283 (104.321) seconds
+Test Case '-[HandyToolsUITests.ReminderRealTests testEverythingFitsInIPhonesLimit]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:20: error: -[HandyToolsUITests.ReminderRealTests testEverythingFitsInIPhonesLimit] : Application 'com.tenzy.toolkit' does not have a process ID
+Test Case '-[HandyToolsUITests.ReminderRealTests testEverythingFitsInIPhonesLimit]' failed (210.933 seconds).
+Test Case '-[HandyToolsUITests.ReminderRealTests testMedicineRemindersAreReallyScheduled]' started.
+ALERTS| ALERTS 0
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:50: error: -[HandyToolsUITests.ReminderRealTests testMedicineRemindersAreReallyScheduled] : XCTAssertFalse failed - no reminder held for Vitamin D
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:51: error: -[HandyToolsUITests.ReminderRealTests testMedicineRemindersAreReallyScheduled] : XCTAssertFalse failed - no reminder held for Magnesium
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:52: error: -[HandyToolsUITests.ReminderRealTests testMedicineRemindersAreReallyScheduled] : XCTAssertTrue failed - Vitamin D isn't set for 8 AM: []
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:53: error: -[HandyToolsUITests.ReminderRealTests testMedicineRemindersAreReallyScheduled] : XCTAssertTrue failed - Magnesium isn't set for 9 PM: []
+Test Case '-[HandyToolsUITests.ReminderRealTests testMedicineRemindersAreReallyScheduled]' failed (51.182 seconds).
+	 Executed 2 tests, with 5 failures (0 unexpected) in 262.115 (262.118) seconds
+	 Executed 3 tests, with 7 failures (0 unexpected) in 366.398 (366.440) seconds
+	 Executed 3 tests, with 7 failures (0 unexpected) in 366.398 (366.453) seconds
 == main thread when stuck
 == crash reports
