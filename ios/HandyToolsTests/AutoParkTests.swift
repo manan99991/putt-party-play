@@ -128,4 +128,23 @@ final class AutoParkTests: XCTestCase {
         let kept = R.trim([fix(0, 1, 5), fix(500, 2, 5), fix(700, 3, 5)], now: at(800))
         XCTAssertEqual(kept.map(\.lat), [2, 3])
     }
+
+    // 29 Nov, Manan: car home in the garage, pin still at the mall 12 km away five days later.
+    func testInAGarageARoughSpotNearHomeBeatsTheOldPin() {
+        // Under the garage roof nothing is better than 300 m; the drive in had a 300 m fix a minute before getting out.
+        let fixes = [fix(0, 1, 900), fix(540, 2, 300), fix(600, 3, 700)]
+        XCTAssertNil(R.spot(stop: at(600), fixes: fixes), "nothing precise enough for the usual spot")
+        XCTAssertEqual(R.roughSpot(stop: at(600), fixes: fixes)?.lat, 2, "the latest fix good to 500 m")
+        XCTAssertNil(R.roughSpot(stop: at(600), fixes: [fix(0, 1, 900)]), "never a fix worse than 500 m")
+    }
+
+    func testADriveAfterThePinWasSavedMakesItOutOfDate() {
+        let saved = at(0)
+        let acts: [(start: Date, motion: R.Motion)] = [(at(-600), .driving), (at(-60), .walking),   // the drive that parked it
+                                                       (at(3600), .driving), (at(3600 + 900), .walking)]   // a drive later
+        XCTAssertEqual(R.droveSince(saved, activities: acts), at(3600))
+        // A minute of "driving" (moving the car in the drive) isn't a drive.
+        XCTAssertNil(R.droveSince(saved, activities: [(at(100), .driving), (at(160), .walking)]))
+        XCTAssertNil(R.droveSince(saved, activities: [(at(100), .walking), (at(200), .still)]))
+    }
 }

@@ -3,6 +3,10 @@ import CoreLocation
 import MapKit
 import UserNotifications
 import AudioToolbox
+import CoreMotion
+
+/// Kept alive for the history query in Find my car (a manager made inside the call is gone before it answers).
+private let motionHistory = CMMotionActivityManager()
 
 /// GPS Dashboard — the instrument cluster your phone never shows: live speed, heading, altitude and
 /// GPS accuracy, a trip computer (distance, moving time, max, average), a windshield HUD mode,
@@ -34,7 +38,7 @@ enum ParkFix {
 
 struct GPSDashboardView: View {
     @StateObject private var gps = GPSFeed()
-    @AppStorage("gps.metric") private var metric = !(Locale.current.measurementSystem == .us)
+    @AppStorage("gps.metric.v2") private var metric = GeoFormat.regionUsesMetric   // v2: the old default read km on US phones
     @State private var hud = false
     @State private var parked: CLLocationCoordinate2D? = ParkStore.load()
     @State private var parkedAt: Date? = ParkStore.date()
@@ -57,6 +61,8 @@ struct GPSDashboardView: View {
     @State private var savingNow = false
     @State private var savingSince = Date()
     @State private var autoNote: String?
+    /// When a drive began after the pin was saved: the pin is out of date (29 Nov, Manan's car was home, the pin at the mall).
+    @State private var movedSince: Date?
 
     var body: some View {
         ToolPage(title: "GPS Dashboard", subtitle: "Find your parked car, grab your exact location to share, and get a full driving dashboard — all from GPS.") {
@@ -116,6 +122,7 @@ struct GPSDashboardView: View {
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
         .onAppear {
+            checkMoved()
             if Launch.startHardware { gps.start() }
             if ParkNow.pending { gps.start(); savingSince = Date(); savingNow = true }
         }
@@ -200,8 +207,32 @@ struct GPSDashboardView: View {
 
     private var parkCard: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            if let p = parked, let moved = movedSince {
+                // The car has been driven since this pin: don't point at the old place as if the car were there.
+                VStack(alignment: .leading, spacing: HandySpacing.s8) {
+                    Label(L("You've driven since this spot was saved"), systemImage: "exclamationmark.triangle.fill")
+                        .font(HandyFont.bodyStrong).foregroundStyle(HandyColor.amber)
+                    Text(String(format: L("A drive started %@, so your car is probably somewhere else now. At your car? Save it here."), moved.formatted(.relative(presentation: .named))))
+                        .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                    Button { park() } label: { Label(L("My car is here — save it"), systemImage: "mappin.and.ellipse").frame(maxWidth: .infinity) }
+                        .primaryButton().disabled(gps.coordinate == nil).accessibilityIdentifier("gps-moved-save")
+                    if !autoOn {
+                        Button { autoOn = true; auto.turnOn(); Task { await refreshAlertsAllowed() } } label: {
+                            Label(L("Save it by itself after every drive"), systemImage: "car.side.arrowtriangle.down.fill").frame(maxWidth: .infinity)
+                        }.secondaryButton().accessibilityIdentifier("gps-moved-auto")
+                    }
+                    if let here = gps.coordinate {
+                        let d = CLLocation(latitude: p.latitude, longitude: p.longitude).distance(from: CLLocation(latitude: here.latitude, longitude: here.longitude))
+                        Text(String(format: L("The old pin is %@ away."), GeoFormat.distance(d, metric: metric)))
+                            .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                    }
+                }
+                .padding(HandySpacing.s12)
+                .background(HandyColor.warningSoft, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
+                .accessibilityIdentifier("gps-pin-moved")
+            }
             if let p = parked {
-                if let here = gps.coordinate {
+                if movedSince == nil, let here = gps.coordinate {
                     let d = CLLocation(latitude: p.latitude, longitude: p.longitude).distance(from: CLLocation(latitude: here.latitude, longitude: here.longitude))
                     HStack(spacing: 6) {
                         Image(systemName: "car.fill").font(.system(size: 13)).foregroundStyle(HandyColor.accent)
@@ -229,6 +260,11 @@ struct GPSDashboardView: View {
                                 .buttonStyle(.plain).foregroundStyle(HandyColor.accent).frame(minHeight: 44).accessibilityIdentifier("gps-not-my-car")
                         }
                     }
+                }
+                // An old pin with no way to know about drives since (Motion & Fitness off, not saving by itself): ask.
+                if movedSince == nil, !autoOn, !AutoPark.motionAllowed, let at = parkedAt, Date().timeIntervalSince(at) > 12 * 3600 {
+                    Text(L("Moved the car since? Tap Move pin here at your car, or turn on Save my spot automatically below."))
+                        .font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true)
                 }
                 TextField(L("Note (Level 3, near the lift…)"), text: $parkNote).textFieldStyle(.handy).onChange(of: parkNote) { _, n in ParkStore.setNote(n) }
                 HStack(spacing: HandySpacing.s8) {
@@ -348,6 +384,22 @@ struct GPSDashboardView: View {
 
     private func reloadSpot() {
         parked = ParkStore.load(); parkedAt = ParkStore.date(); parkNote = ParkStore.note()
+        checkMoved()
+    }
+
+    /// Has the car been driven since the pin was saved? Automatic parking may have marked it (no fix in a garage);
+    /// otherwise the motion chip's own history (kept by iPhone for 7 days, Motion & Fitness) is asked.
+    private func checkMoved() {
+        movedSince = nil
+        guard let at = parkedAt, !Launch.uitest, !Launch.screenshots else { return }
+        if let m = ParkStore.movedAt, m > at { movedSince = m; return }
+        guard CMMotionActivityManager.isActivityAvailable(), AutoPark.motionAllowed else { return }
+        let from = max(at, Date().addingTimeInterval(-7 * 86_400))
+        motionHistory.queryActivityStarting(from: from, to: Date(), to: .main) { acts, _ in
+            let list = (acts ?? []).map { (start: $0.startDate, motion: AutoPark.kind($0)) }
+            let drove = AutoParkRules.droveSince(at, activities: list)
+            MainActor.assumeIsolated { if parkedAt == at { movedSince = drove } }
+        }
     }
 
     // MARK: Save my spot automatically
@@ -446,7 +498,7 @@ struct GPSDashboardView: View {
 
     private func park() {
         guard let c = gps.coordinate, ParkFix.fresh(gps.fixTime, now: Date()) else { return }
-        ParkStore.save(c); parked = c; parkedAt = Date(); HandyHaptics.success()
+        ParkStore.save(c); parked = c; parkedAt = Date(); movedSince = nil; HandyHaptics.success()
         if !autoOn && !autoOfferDeclined && !Launch.screenshots { withAnimation { offerAuto = true } }
     }
 

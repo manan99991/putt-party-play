@@ -38,6 +38,13 @@ struct TripTracker {
 }
 
 enum GeoFormat {
+    /// Miles and feet where the road signs use them (the US, the UK, Liberia, Myanmar), metres and km elsewhere. From the
+    /// phone's region, not its measurement setting: on 29 Nov Manan's US phone showed "12.64 km" (29 Nov).
+    static var regionUsesMetric: Bool {
+        let r = Locale.current.region?.identifier ?? Locale.autoupdatingCurrent.region?.identifier ?? ""
+        if ["US", "GB", "LR", "MM", "PR", "VI", "GU", "AS", "MP"].contains(r) { return false }
+        return Locale.current.measurementSystem != .us
+    }
     static func speed(_ mps: Double, metric: Bool) -> String { String(format: "%.0f", max(0, mps) * (metric ? 3.6 : 2.23694)) }
     static func speedUnit(metric: Bool) -> String { metric ? "km/h" : "mph" }
     static func distance(_ m: Double, metric: Bool) -> String {
@@ -64,7 +71,15 @@ enum GeoFormat {
 /// Tiny persistence for the parked-car spot.
 enum ParkStore {
     nonisolated(unsafe) private static let d = UserDefaults.standard
-    static func save(_ c: CLLocationCoordinate2D) { d.set(c.latitude, forKey: "park.lat"); d.set(c.longitude, forKey: "park.lng"); d.set(Date(), forKey: "park.at") }
+    /// A new spot. Saved by hand unless `setAuto` follows (a hand save used to keep "Saved by itself" from the last one).
+    static func save(_ c: CLLocationCoordinate2D) {
+        d.set(c.latitude, forKey: "park.lat"); d.set(c.longitude, forKey: "park.lng"); d.set(Date(), forKey: "park.at")
+        d.removeObject(forKey: "park.auto"); d.removeObject(forKey: "park.acc"); d.removeObject(forKey: "park.movedAt")
+    }
+    /// Automatic parking saw a drive end but couldn't get a fix good enough to pin (a garage, 29 Nov): the saved spot is
+    /// out of date from this moment, and Find my car says so instead of pointing at the old place.
+    static func markMoved(at: Date) { if load() != nil { d.set(at, forKey: "park.movedAt") } }
+    static var movedAt: Date? { d.object(forKey: "park.movedAt") as? Date }
     static func load() -> CLLocationCoordinate2D? {
         guard d.object(forKey: "park.lat") != nil else { return nil }
         return CLLocationCoordinate2D(latitude: d.double(forKey: "park.lat"), longitude: d.double(forKey: "park.lng"))
@@ -72,7 +87,7 @@ enum ParkStore {
     static func date() -> Date? { d.object(forKey: "park.at") as? Date }
     static func note() -> String { d.string(forKey: "park.note") ?? "" }
     static func setNote(_ s: String) { d.set(s, forKey: "park.note") }
-    static func clear() { ["park.lat", "park.lng", "park.at", "park.note", "park.auto", "park.acc"].forEach { d.removeObject(forKey: $0) } }
+    static func clear() { ["park.lat", "park.lng", "park.at", "park.note", "park.auto", "park.acc", "park.movedAt"].forEach { d.removeObject(forKey: $0) } }
 
     /// Saved by itself (automatic parking), and how close the fix was, for "Saved automatically · within 12 m".
     static func setAuto(accuracy: Double) { d.set(true, forKey: "park.auto"); d.set(accuracy, forKey: "park.acc") }

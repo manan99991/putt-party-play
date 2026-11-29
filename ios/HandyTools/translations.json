@@ -53688,5 +53688,65 @@
   "ja": "ビデオクリップ",
   "pt": "Clipe de vídeo",
   "zh": "视频片段"
+ },
+ "A drive started %@, so your car is probably somewhere else now. At your car? Save it here.": {
+  "de": "Eine Fahrt begann %@, dein Auto steht also wohl woanders. Bist du beim Auto? Speichere es hier.",
+  "es": "Un trayecto empezó %@, así que tu coche probablemente está en otro sitio. ¿Estás junto al coche? Guárdalo aquí.",
+  "fr": "Un trajet a commencé %@, votre voiture est donc sûrement ailleurs. Vous êtes à côté ? Enregistrez-la ici.",
+  "hi": "एक ड्राइव %@ शुरू हुई, इसलिए आपकी कार शायद अब कहीं और है। कार के पास हैं? यहाँ सेव करें।",
+  "it": "Un viaggio è iniziato %@, quindi l'auto è probabilmente altrove. Sei all'auto? Salvala qui.",
+  "ja": "%@に運転が始まったので、車は今は別の場所にありそうです。車のそばですか？ここに保存しましょう。",
+  "pt": "Uma viagem começou %@, por isso o carro deve estar noutro sítio. Está junto ao carro? Guarde-o aqui.",
+  "zh": "%@开始了一次驾驶，所以你的车现在可能在别处。在车旁边吗？在这里保存。"
+ },
+ "Moved the car since? Tap Move pin here at your car, or turn on Save my spot automatically below.": {
+  "de": "Auto seitdem bewegt? Tippe beim Auto auf „Pin hierher“, oder schalte unten „Parkplatz automatisch speichern“ ein.",
+  "es": "¿Has movido el coche? Toca Mover el pin aquí junto al coche, o activa Guardar mi sitio automáticamente abajo.",
+  "fr": "Voiture déplacée depuis ? Touchez Déplacer l'épingle ici près de la voiture, ou activez Enregistrer ma place automatiquement ci-dessous.",
+  "hi": "तब से कार हिलाई? कार के पास 'पिन यहाँ ले जाएँ' टैप करें, या नीचे 'मेरी जगह अपने आप सेव करें' चालू करें।",
+  "it": "Hai spostato l'auto? Tocca Sposta il pin qui vicino all'auto, o attiva Salva il posto automaticamente qui sotto.",
+  "ja": "その後車を動かしましたか？車のそばで「ここにピンを移動」をタップするか、下の「駐車位置を自動保存」をオンにしてください。",
+  "pt": "Mudou o carro de sítio? Toque em Mover o pin para aqui junto ao carro, ou ative Guardar o lugar automaticamente abaixo.",
+  "zh": "之后挪过车吗？在车旁点“把图钉移到这里”，或打开下方的“自动保存停车位置”。"
+ },
+ "My car is here — save it": {
+  "de": "Mein Auto ist hier – speichern",
+  "es": "Mi coche está aquí: guardarlo",
+  "fr": "Ma voiture est ici — l'enregistrer",
+  "hi": "मेरी कार यहाँ है — सेव करें",
+  "it": "La mia auto è qui: salvala",
+  "ja": "車はここ — 保存",
+  "pt": "O meu carro está aqui — guardar",
+  "zh": "我的车在这里 — 保存"
+ },
+ "Save it by itself after every drive": {
+  "de": "Nach jeder Fahrt automatisch speichern",
+  "es": "Guardarlo solo tras cada trayecto",
+  "fr": "L'enregistrer seul après chaque trajet",
+  "hi": "हर ड्राइव के बाद अपने आप सेव करें",
+  "it": "Salvalo da solo dopo ogni viaggio",
+  "ja": "運転のたびに自動で保存",
+  "pt": "Guardar sozinho após cada viagem",
+  "zh": "每次驾驶后自动保存"
+ },
+ "The old pin is %@ away.": {
+  "de": "Der alte Pin ist %@ entfernt.",
+  "es": "El pin antiguo está a %@.",
+  "fr": "L'ancienne épingle est à %@.",
+  "hi": "पुराना पिन %@ दूर है।",
+  "it": "Il vecchio pin è a %@.",
+  "ja": "古いピンは%@離れています。",
+  "pt": "O pin antigo está a %@.",
+  "zh": "旧图钉在 %@ 之外。"
+ },
+ "You've driven since this spot was saved": {
+  "de": "Du bist seit dem Speichern gefahren",
+  "es": "Has conducido desde que guardaste este sitio",
+  "fr": "Vous avez roulé depuis cet enregistrement",
+  "hi": "यह जगह सेव होने के बाद आपने ड्राइव किया है",
+  "it": "Hai guidato da quando hai salvato il posto",
+  "ja": "この場所の保存後に運転しました",
+  "pt": "Conduziu desde que guardou este lugar",
+  "zh": "保存这个位置后你开过车"
  }
 }

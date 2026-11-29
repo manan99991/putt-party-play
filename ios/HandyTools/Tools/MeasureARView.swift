@@ -16,7 +16,7 @@ import simd
 ///  • Will it fit? and what to buy (paint, flooring, tiles); a photo with the numbers on; saved rooms.
 struct MeasureARView: View {
     @StateObject private var ar = ARMeasure()
-    @AppStorage("measure.metric") private var metric = !(Locale.current.measurementSystem == .us)
+    @AppStorage("measure.metric.v2") private var metric = GeoFormat.regionUsesMetric   // v2: feet and inches on US phones
 
     enum Job: Int, CaseIterable, Identifiable {
         case length, wall, floor, height, room

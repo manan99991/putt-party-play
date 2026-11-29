@@ -102,6 +102,29 @@ enum AutoParkRules {
         return rough.min(by: { $0.accuracy < $1.accuracy })
     }
 
+    /// When nothing is good to 100 m (a garage roof, 29 Nov): the latest fix good to 500 m from the last five minutes
+    /// before getting out. Rough, and shown as rough ("within 300 m") — but near where the car is, never the old spot.
+    static func roughSpot(stop: Date, fixes: [Fix]) -> Fix? {
+        fixes.filter { $0.accuracy >= 0 && $0.accuracy <= 500 && $0.time <= stop.addingTimeInterval(60) && $0.time >= stop.addingTimeInterval(-300) }
+            .max(by: { $0.time < $1.time })
+    }
+
+    /// The first real drive (two minutes or more of driving) that began after `since`, from the motion chip's history.
+    /// Find my car uses it to tell a pin left from before the last drive (29 Nov: a 5-day-old pin while the car was home).
+    static func droveSince(_ since: Date, activities: [(start: Date, motion: Motion)]) -> Date? {
+        let acts = activities.sorted { $0.start < $1.start }
+        var begin: Date?
+        for (i, a) in acts.enumerated() {
+            if a.motion == .driving { if begin == nil, a.start > since { begin = a.start } }
+            else if a.motion != .unknown, let b = begin {
+                if a.start.timeIntervalSince(b) >= minDrive { return b }
+                begin = nil
+            }
+            if i == acts.count - 1, let b = begin, Date().timeIntervalSince(b) >= minDrive { return b }
+        }
+        return nil
+    }
+
     /// Keep only the last five minutes of fixes.
     static func trim(_ fixes: [Fix], now: Date) -> [Fix] { fixes.filter { now.timeIntervalSince($0.time) <= 300 } }
 
@@ -286,8 +309,13 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
         }
         if let stop = waitingForSpot {
             if let s = AutoParkRules.spot(stop: stop, fixes: fixes) { save(s); return }
-            // Nothing good enough yet: keep listening a minute and a half, then let it go rather than pin a wrong place.
-            if now.timeIntervalSince(stop) > 90 { endDrive(); return }
+            // Nothing good enough yet: keep listening a minute and a half. Then a rough spot near here beats keeping the
+            // old pin from before this drive (29 Nov: home garage, pin stayed at the mall 12 km away for five days); with
+            // no fix at all, the old pin is marked out of date so Find my car doesn't point at it.
+            if now.timeIntervalSince(stop) > 90 {
+                if let r = AutoParkRules.roughSpot(stop: stop, fixes: fixes) { save(r) } else { ParkStore.markMoved(at: stop); endDrive() }
+                return
+            }
         }
         // A short burst of "driving" that never became a two-minute drive, long gone: back to low power.
         if let last = lastDriving, now.timeIntervalSince(last) > 600, waitingForSpot == nil { endDrive() }
