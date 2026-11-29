@@ -1,2 +1,2 @@
-# 29 Nov: one way out per page — the ready-made flow pages showed the bar Back above their own Done.
-HandyToolsUITests/ResultPageTests/testWaysOutSample
+# 29 Nov: follow the Find my car Shortcuts steps in the real Shortcuts app (Manan: it said it cannot send to Tenzy).
+HandyToolsUITests/InstructionTests/testSaveWhereIParkedIsInShortcuts
