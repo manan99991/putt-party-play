@@ -1,1 +1,25 @@
 == promise1 (results)
+<unknown>:0: error: -[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact] : Failed to get matching snapshots: Timed out while evaluating UI query.
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' failed (352.004 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' passed (75.302 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' passed (214.489 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' passed (35.873 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' passed (27.499 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' passed (18.799 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' passed (36.423 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testInvoiceOpensFromBusinessMakesAPDFAndWaitsUntilPaid]' passed (35.518 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testPortalPDFShowsItsSizeCheck]' passed (35.622 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce]' passed (22.266 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testReceiptTestRunKeepsTheAppAnswering]' passed (41.948 seconds).
+DIAG| after table-csv round 1: Done exists=true hittable=true; button hittable=true
+Test Case '-[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay]' passed (41.124 seconds).
+DIAG| edge tap: photo 1 frame=(26.66666603088379, 174.8333282470703, 110.33333587646484, 110.33332824707031) at 8% → wrong=["81,229"]
+DIAG| edge tap: cells=["26,174 110x110 sel=true loaded 138x300", "141,176 107x107 sel=false loaded 138x300", "254,176 107x107 sel=false loaded 138x300", "28,289 107x107 sel=false loaded 138x300", "141,289 107x107 sel=false loaded 138x300", "254,289 107x107 sel=false loaded 138x300", "28,403 107x107 sel=false loaded 188x300", "141,403 107x107 sel=false loaded 300x172", "254,403 107x107 sel=false loaded 300x226", "28,516 107x107 sel=false loaded 300x200", "141,516 107x107 sel=false loaded 200x300", "254,516 107x107 sel=false loaded 300x200"]
+DIAG| edge tap: swipe trace= window=(0.0, 0.0, 466.0, 678.0)
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:611: error: -[HandyToolsUITests.PromiseTests testTappingNearAPhotosEdgePicksThatPhoto] : XCTAssertEqual failed: ("["81,229"]") is not equal to ("[]") - tapping photo 1 at 8% down picked another photo too
+Test Case '-[HandyToolsUITests.PromiseTests testTappingNearAPhotosEdgePicksThatPhoto]' failed (127.312 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testVideoEffectsPreviewIsNeverABlackBox]' passed (34.350 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' passed (13.995 seconds).
+	 Executed 15 tests, with 2 failures (0 unexpected) in 1112.525 (1112.583) seconds
+	 Executed 15 tests, with 2 failures (0 unexpected) in 1112.525 (1112.584) seconds
+	 Executed 15 tests, with 2 failures (0 unexpected) in 1112.525 (1112.586) seconds
