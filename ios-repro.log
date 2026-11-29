@@ -1,3 +1,4 @@
+2026-11-29 21:48:00.287535+0000 HandyTools[18892:56292] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNMetadataProviderErrorDomain Code=9004 "No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit" UserInfo={NSLocalizedDescription=No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit}
 Test Case '-[HandyToolsTests.FaceEngineTests testEffectsReel]' started.
 REEL|footage|photo 1 moved like home video|frames 60
 REEL|clip1|none|frames 60|face found 60/60
@@ -10,12 +11,11 @@ REEL|clip1|bunny|frames 60|face found 60/60
 REEL|clip1|halo|frames 60|face found 60/60
 REEL|clip1|bigeyes|frames 60|face found 60/60
 REEL|clip1|bighead|frames 60|face found 60/60
-REEL|clip1|cartoon|frames 60|face found 60/60
-Test Case '-[HandyToolsTests.FaceEngineTests testEffectsReel]' passed (260.423 seconds).
+Test Case '-[HandyToolsTests.FaceEngineTests testEffectsReel]' passed (121.677 seconds).
 Test Case '-[HandyToolsTests.FaceEngineTests testFacesAreFollowedOnSmallMovingAndTurningFaces]' started.
 FACEENGINE|follow|photo1|small|found 30/30|on face 30|worst jump 4.1
 FACEENGINE|follow|photo1|tilted|found 30/30|on face 30|worst jump 4.1
-Test Case '-[HandyToolsTests.FaceEngineTests testFacesAreFollowedOnSmallMovingAndTurningFaces]' passed (17.772 seconds).
+Test Case '-[HandyToolsTests.FaceEngineTests testFacesAreFollowedOnSmallMovingAndTurningFaces]' passed (9.145 seconds).
 Test Case '-[HandyToolsTests.FaceEngineTests testTheEngineEffectsOnRealFaces]' started.
 FACEENGINE|parts|photo1|faces 1|heads 1
 FACEENGINE|effect|photo1|bighead|head 75.0|corner 0.0
@@ -26,16 +26,16 @@ FACEENGINE|effect|photo1|sunglasses|head 2.9|corner 0.0
 FACEENGINE|effect|photo1|crown|head 6.9|corner 0.0
 FACEENGINE|effect|photo1|cartoon|head 6.8|corner 8.3
 FACEENGINE|portrait|photo1|person kept 7782/7897|behind changed 0/0
-Test Case '-[HandyToolsTests.FaceEngineTests testTheEngineEffectsOnRealFaces]' passed (6.683 seconds).
+Test Case '-[HandyToolsTests.FaceEngineTests testTheEngineEffectsOnRealFaces]' passed (3.863 seconds).
 Test Case '-[HandyToolsTests.FaceEngineTests testTheModelsAndKernelsAreInTheApp]' started.
-Test Case '-[HandyToolsTests.FaceEngineTests testTheModelsAndKernelsAreInTheApp]' passed (0.091 seconds).
-	 Executed 4 tests, with 0 failures (0 unexpected) in 284.970 (284.976) seconds
+Test Case '-[HandyToolsTests.FaceEngineTests testTheModelsAndKernelsAreInTheApp]' passed (0.036 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 134.721 (134.729) seconds
 Test Case '-[HandyToolsTests.FaceFunTests testAFaceFromItsBoxAlone]' started.
-Test Case '-[HandyToolsTests.FaceFunTests testAFaceFromItsBoxAlone]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.FaceFunTests testAFaceFromItsBoxAlone]' passed (0.002 seconds).
 Test Case '-[HandyToolsTests.FaceFunTests testAFaceIsReadFromItsPoints]' started.
 Test Case '-[HandyToolsTests.FaceFunTests testAFaceIsReadFromItsPoints]' passed (0.001 seconds).
 Test Case '-[HandyToolsTests.FaceFunTests testAShakyFinderIsSteadied]' started.
-Test Case '-[HandyToolsTests.FaceFunTests testAShakyFinderIsSteadied]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.FaceFunTests testAShakyFinderIsSteadied]' passed (0.002 seconds).
 Test Case '-[HandyToolsTests.FaceFunTests testATiltedHeadKeepsItsOwnUp]' started.
 Test Case '-[HandyToolsTests.FaceFunTests testATiltedHeadKeepsItsOwnUp]' passed (0.001 seconds).
 Test Case '-[HandyToolsTests.FaceFunTests testEveryEffectChangesTheFaceAndStickersLandWhereTheyBelong]' started.
@@ -64,12 +64,11 @@ VIDEOFX|facefun-drawn|halo|head=2.4|corner=0.0
 VIDEOFX|facefun-drawn|devil|head=3.8|corner=0.0
 VIDEOFX|facefun-drawn|partyhat|head=8.9|corner=0.0
 VIDEOFX|facefun-drawn|flowers|head=7.4|corner=0.0
-VIDEOFX|facefun-drawn|cartoon|head=15.7|corner=14.0
 VIDEOFX|facefun-drawn|sunny|head=33.2|corner=4.7
 VIDEOFX|facefun-drawn|tacky|head=38.3|corner=29.6
 VIDEOFX|facefun-drawn|longlegs|head=52.4|corner=2.1
 VIDEOFX|facefun-drawn|tinybody|head=35.6|corner=9.4
-Test Case '-[HandyToolsTests.FaceFunTests testEveryEffectChangesTheFaceAndStickersLandWhereTheyBelong]' passed (20.537 seconds).
+Test Case '-[HandyToolsTests.FaceFunTests testEveryEffectChangesTheFaceAndStickersLandWhereTheyBelong]' passed (15.882 seconds).
 Test Case '-[HandyToolsTests.FaceFunTests testEveryEffectOnRealFaces]' started.
 VIDEOFX|facefun-real|photo1|frame 900×900|faces 1|width 358|height 284|eyes 155|roll 0.00
 VIDEOFX|facefun-repeat|photo1|width 358|box 234,294 389×389
@@ -78,46 +77,86 @@ VIDEOFX|facefun-repeat|photo1|width 358|box 234,294 389×389
 VIDEOFX|facefun-repeat|photo1|width 358|box 234,294 389×389
 VIDEOFX|facefun-repeat|photo1|width 358|box 234,294 389×389
 VIDEOFX|facefun-repeat|photo1|width 358|box 234,294 389×389
-VIDEOFX|facefun-real|photo1|cone|faces=1|head=8.6|corner=0.0|179ms
-VIDEOFX|facefun-real|photo1|egg|faces=1|head=8.6|corner=0.0|87ms
-VIDEOFX|facefun-real|photo1|balloon|faces=1|head=29.1|corner=0.0|117ms
-VIDEOFX|facefun-real|photo1|bighead|faces=1|head=56.9|corner=0.0|87ms
-VIDEOFX|facefun-real|photo1|tinyhead|faces=1|head=36.4|corner=0.0|120ms
-VIDEOFX|facefun-real|photo1|bigmouth|faces=1|head=5.4|corner=0.0|86ms
-VIDEOFX|facefun-real|photo1|bigeyes|faces=1|head=1.0|corner=0.0|136ms
-VIDEOFX|facefun-real|photo1|tinyface|faces=1|head=14.7|corner=0.0|82ms
-VIDEOFX|facefun-real|photo1|squish|faces=1|head=26.3|corner=0.0|129ms
-VIDEOFX|facefun-real|photo1|pinch|faces=1|head=14.4|corner=0.0|111ms
-VIDEOFX|facefun-real|photo1|longchin|faces=1|head=3.2|corner=0.0|93ms
-VIDEOFX|facefun-real|photo1|chipmunk|faces=1|head=5.4|corner=0.0|107ms
-VIDEOFX|facefun-real|photo1|stretchy|faces=1|head=18.4|corner=0.0|221ms
-VIDEOFX|facefun-real|photo1|wobbly|faces=1|head=12.1|corner=0.0|190ms
-VIDEOFX|facefun-real|photo1|sunglasses|faces=1|head=3.5|corner=0.0|213ms
-VIDEOFX|facefun-real|photo1|heartglasses|faces=1|head=4.0|corner=0.0|167ms
-VIDEOFX|facefun-real|photo1|crown|faces=1|head=8.4|corner=0.0|266ms
-VIDEOFX|facefun-real|photo1|moustache|faces=1|head=3.6|corner=0.0|223ms
-VIDEOFX|facefun-real|photo1|dog|faces=1|head=14.7|corner=0.0|265ms
-VIDEOFX|facefun-real|photo1|bunny|faces=1|head=4.5|corner=0.0|206ms
-VIDEOFX|facefun-real|photo1|clown|faces=1|head=0.8|corner=0.0|202ms
-VIDEOFX|facefun-real|photo1|halo|faces=1|head=1.0|corner=0.0|111ms
-VIDEOFX|facefun-real|photo1|devil|faces=1|head=6.2|corner=0.0|130ms
-VIDEOFX|facefun-real|photo1|partyhat|faces=1|head=6.1|corner=0.0|129ms
-VIDEOFX|facefun-real|photo1|flowers|faces=1|head=5.5|corner=0.0|104ms
-VIDEOFX|facefun-real|photo1|cartoon|faces=1|head=5.7|corner=8.9|373ms
-VIDEOFX|facefun-real|photo1|sunny|faces=1|head=18.7|corner=10.5|178ms
-VIDEOFX|facefun-real|photo1|tacky|faces=1|head=19.7|corner=9.2|173ms
-VIDEOFX|facefun-real|photo1|longlegs|faces=1|head=0.0|corner=0.0|1257ms
-VIDEOFX|facefun-real|photo1|tinybody|faces=1|head=30.3|corner=34.3|116ms
+VIDEOFX|facefun-real|photo1|cone|faces=1|head=8.6|corner=0.0|104ms
+VIDEOFX|facefun-real|photo1|egg|faces=1|head=8.6|corner=0.0|84ms
+VIDEOFX|facefun-real|photo1|balloon|faces=1|head=29.1|corner=0.0|95ms
+VIDEOFX|facefun-real|photo1|bighead|faces=1|head=56.9|corner=0.0|76ms
+VIDEOFX|facefun-real|photo1|tinyhead|faces=1|head=36.4|corner=0.0|76ms
+VIDEOFX|facefun-real|photo1|bigmouth|faces=1|head=5.4|corner=0.0|111ms
+VIDEOFX|facefun-real|photo1|bigeyes|faces=1|head=1.0|corner=0.0|92ms
+VIDEOFX|facefun-real|photo1|tinyface|faces=1|head=14.7|corner=0.0|88ms
+VIDEOFX|facefun-real|photo1|squish|faces=1|head=26.3|corner=0.0|86ms
+VIDEOFX|facefun-real|photo1|pinch|faces=1|head=14.4|corner=0.0|114ms
+VIDEOFX|facefun-real|photo1|longchin|faces=1|head=3.2|corner=0.0|79ms
+VIDEOFX|facefun-real|photo1|chipmunk|faces=1|head=5.4|corner=0.0|79ms
+VIDEOFX|facefun-real|photo1|stretchy|faces=1|head=18.4|corner=0.0|70ms
+VIDEOFX|facefun-real|photo1|wobbly|faces=1|head=12.1|corner=0.0|98ms
+VIDEOFX|facefun-real|photo1|sunglasses|faces=1|head=3.5|corner=0.0|99ms
+VIDEOFX|facefun-real|photo1|heartglasses|faces=1|head=4.0|corner=0.0|77ms
+VIDEOFX|facefun-real|photo1|crown|faces=1|head=8.4|corner=0.0|81ms
+VIDEOFX|facefun-real|photo1|moustache|faces=1|head=3.6|corner=0.0|76ms
+VIDEOFX|facefun-real|photo1|dog|faces=1|head=14.7|corner=0.0|107ms
+VIDEOFX|facefun-real|photo1|bunny|faces=1|head=4.5|corner=0.0|130ms
+VIDEOFX|facefun-real|photo1|clown|faces=1|head=0.8|corner=0.0|113ms
+VIDEOFX|facefun-real|photo1|halo|faces=1|head=1.0|corner=0.0|76ms
+VIDEOFX|facefun-real|photo1|devil|faces=1|head=6.2|corner=0.0|80ms
+VIDEOFX|facefun-real|photo1|partyhat|faces=1|head=6.1|corner=0.0|102ms
+VIDEOFX|facefun-real|photo1|flowers|faces=1|head=5.5|corner=0.0|73ms
+VIDEOFX|facefun-real|photo1|sunny|faces=1|head=18.7|corner=10.5|110ms
+VIDEOFX|facefun-real|photo1|tacky|faces=1|head=19.7|corner=9.2|140ms
+VIDEOFX|facefun-real|photo1|longlegs|faces=1|head=0.0|corner=0.0|390ms
+VIDEOFX|facefun-real|photo1|tinybody|faces=1|head=30.3|corner=34.3|76ms
 VIDEOFX|studio-backdrop|photo1|behind=13908/13908|face=467/480
-Test Case '-[HandyToolsTests.FaceFunTests testEveryEffectOnRealFaces]' passed (21.510 seconds).
+Test Case '-[HandyToolsTests.FaceFunTests testEveryEffectOnRealFaces]' passed (14.019 seconds).
 Test Case '-[HandyToolsTests.FaceFunTests testStickersTurnWithTheHead]' started.
-Test Case '-[HandyToolsTests.FaceFunTests testStickersTurnWithTheHead]' passed (0.708 seconds).
+Test Case '-[HandyToolsTests.FaceFunTests testStickersTurnWithTheHead]' passed (0.328 seconds).
 Test Case '-[HandyToolsTests.FaceFunTests testTheListHasEveryGroupAndNoDoubles]' started.
-Test Case '-[HandyToolsTests.FaceFunTests testTheListHasEveryGroupAndNoDoubles]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.FaceFunTests testTheListHasEveryGroupAndNoDoubles]' passed (0.001 seconds).
 Test Case '-[HandyToolsTests.FaceFunTests testTheWarpKernelsAreInTheApp]' started.
-Test Case '-[HandyToolsTests.FaceFunTests testTheWarpKernelsAreInTheApp]' passed (0.001 seconds).
-	 Executed 9 tests, with 0 failures (0 unexpected) in 42.773 (42.779) seconds
-	 Executed 13 tests, with 0 failures (0 unexpected) in 327.742 (327.872) seconds
-	 Executed 13 tests, with 0 failures (0 unexpected) in 327.742 (327.873) seconds
+Test Case '-[HandyToolsTests.FaceFunTests testTheWarpKernelsAreInTheApp]' passed (0.000 seconds).
+	 Executed 9 tests, with 0 failures (0 unexpected) in 30.236 (30.239) seconds
+	 Executed 13 tests, with 0 failures (0 unexpected) in 164.956 (164.969) seconds
+	 Executed 13 tests, with 0 failures (0 unexpected) in 164.956 (164.972) seconds
 == main thread when stuck
+HANG| 21:50:20 main thread busy in 292/410 samples
+HANG|     410 -[XCTestSuite _performProtectedSectionForTest:testSection:]  (in XCTestCore)
+HANG|     410 +[XCTContext runInContextForTestCase:markAsReportingBase:block:]  (in XCTestCore)
+HANG|     410 +[XCTContext _runInChildOfContext:forTestCase:markAsReportingBase:block:]  (in XCTestCore)
+HANG|     410 __59-[XCTestSuite _performProtectedSectionForTest:testSection:]_block_invoke  (in XCTestCore)
+HANG|     410 __27-[XCTestSuite performTest:]_block_invoke  (in XCTestCore)
+HANG|     410 -[XCTestSuite runTestBasedOnRepetitionPolicy:testRun:]  (in XCTestCore)
+HANG|     410 -[XCTest runTest]  (in XCTestCore)
+HANG|     410 -[XCTestSuite performTest:]  (in XCTestCore)
+HANG|     410 -[XCTestSuite _performProtectedSectionForTest:testSection:]  (in XCTestCore)
+HANG|     410 +[XCTContext runInContextForTestCase:markAsReportingBase:block:]  (in XCTestCore)
+HANG|     410 +[XCTContext _runInChildOfContext:forTestCase:markAsReportingBase:block:]  (in XCTestCore)
+HANG|     410 __59-[XCTestSuite _performProtectedSectionForTest:testSection:]_block_invoke  (in XCTestCore)
+HANG|     410 __27-[XCTestSuite performTest:]_block_invoke  (in XCTestCore)
+HANG|     410 -[XCTestSuite runTestBasedOnRepetitionPolicy:testRun:]  (in XCTestCore)
+HANG|     410 -[XCTest runTest]  (in XCTestCore)
+HANG|     410 -[XCTestCase performTest:]  (in XCTestCore)
+HANG|     410 +[XCTContext runInContextForTestCase:markAsReportingBase:block:]  (in XCTestCore)
+HANG|     410 +[XCTContext _runInChildOfContext:forTestCase:markAsReportingBase:block:]  (in XCTestCore)
+HANG|     410 __26-[XCTestCase performTest:]_block_invoke.125  (in XCTestCore)
+HANG|     410 -[XCTestCase _invokeTestIfSupportedOSVersion]  (in XCTestCore)
+HANG|     410 -[XCTestCase(XCTIssueHandling) _caughtUnhandledDeveloperExceptionPermittingControlFlowInterruptions:caughtInterruptionException:whileExecutingBlock:]  (in XCTestCore)
+HANG|     410 __45-[XCTestCase _invokeTestIfSupportedOSVersion]_block_invoke  (in XCTestCore)
+HANG|     410 -[XCTestCase invokeTest]  (in XCTestCore)
+HANG|     410 -[XCTestCase(XCTIssueHandling) _caughtUnhandledDeveloperExceptionPermittingControlFlowInterruptions:caughtInterruptionException:whileExecutingBlock:]  (in XCTestCore)
+HANG|     410 __24-[XCTestCase invokeTest]_block_invoke.98  (in XCTestCore)
+HANG|     410 -[XCTestCase invokeTestMethod:]  (in XCTestCore)
+HANG|     410 +[XCTFailableInvocation invokeInvocation:lastObservedErrorIssue:]  (in XCTestCore)
+HANG|     410 +[XCTFailableInvocation invokeInvocation:withTestMethodConvention:lastObservedErrorIssue:]  (in XCTestCore)
+HANG|     410 +[XCTFailableInvocation invokeWithAsynchronousWait:lastObservedErrorIssue:block:]  (in XCTestCore)
+HANG|     410 +[XCTSwiftErrorObservation observeErrorsInBlock:]  (in XCTestCore)
+HANG|     410 @objc static XCTSwiftErrorObservation._observeErrors(in:)  (in XCTestCore)
+HANG|     410 specialized static XCTSwiftErrorObservation._observeErrors(in:)  (in XCTestCore)
+HANG|     410 __49+[XCTSwiftErrorObservation observeErrorsInBlock:]_block_invoke  (in XCTestCore)
+HANG|     410 __81+[XCTFailableInvocation invokeWithAsynchronousWait:lastObservedErrorIssue:block:]_block_invoke  (in XCTestCore)
+HANG|     410 __90+[XCTFailableInvocation invokeInvocation:withTestMethodConvention:lastObservedErrorIssue:]_block_invoke  (in XCTestCore)
+HANG|     410 +[XCTFailableInvocation invokeErrorConventionInvocation:completion:]  (in XCTestCore)
+HANG|     410 -[NSInvocation invoke]  (in CoreFoundation)
+HANG|     410 __invoking___  (in CoreFoundation)
+HANG|     410 @objc FaceFunTests.testEveryEffectChangesTheFaceAndStickersLandWhereTheyBelong()  (in HandyToolsTests) + 56  /<compiler-generated>:0
+HANG|     292 FaceFunTests.testEveryEffectChangesTheFaceAndStickersLandWhereTheyBelong()  (in HandyToolsTests) + 2428  FaceFunTests.swift:190
 == crash reports
