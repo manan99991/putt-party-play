@@ -54208,5 +54208,45 @@
   "ja": "「新規の空のオートメーション」→「アクションを追加」をタップ。Tenzyと入力して「Save Where I Parked」を選び、「完了」をタップ。",
   "pt": "Toque em «Nova automatização em branco» e depois «Adicionar ação». Escreva Tenzy, escolha Save Where I Parked e toque em OK.",
   "zh": "点“新建空白自动化”，再点“添加操作”。输入 Tenzy，选择 Save Where I Parked，然后点“完成”。"
+ },
+ "Each group collapses to one contact, keeping every number and email. A copy of each is kept in Recently deleted for 30 days.": {
+  "de": "Jede Gruppe wird zu einem Kontakt mit allen Nummern und E-Mails. Eine Kopie von jedem bleibt 30 Tage in „Zuletzt gelöscht“.",
+  "es": "Cada grupo se une en un contacto con todos los números y correos. Se guarda una copia de cada uno 30 días en Eliminado recientemente.",
+  "fr": "Chaque groupe devient un seul contact avec tous les numéros et e-mails. Une copie de chacun reste 30 jours dans Supprimés récemment.",
+  "hi": "हर समूह सभी नंबर और ईमेल के साथ एक संपर्क बन जाता है। हर एक की कॉपी 30 दिन हाल ही में हटाए गए में रहती है।",
+  "it": "Ogni gruppo diventa un solo contatto con tutti i numeri e le email. Una copia di ciascuno resta 30 giorni in Eliminati di recente.",
+  "ja": "各グループを、すべての番号とメールを残して1件にまとめます。それぞれのコピーは「最近削除した項目」に30日間残ります。",
+  "pt": "Cada grupo junta-se num contacto com todos os números e e-mails. Uma cópia de cada um fica 30 dias em Apagados recentemente.",
+  "zh": "每组合并为一个联系人，保留所有号码和邮箱。每个的副本会在“最近删除”中保留 30 天。"
+ },
+ "Every number and email is kept on one contact; the duplicates are removed. A copy of each is kept in Recently deleted for 30 days.": {
+  "de": "Alle Nummern und E-Mails bleiben in einem Kontakt; die Duplikate werden entfernt. Eine Kopie von jedem bleibt 30 Tage in „Zuletzt gelöscht“.",
+  "es": "Todos los números y correos quedan en un contacto; se quitan los duplicados. Se guarda una copia de cada uno 30 días en Eliminado recientemente.",
+  "fr": "Tous les numéros et e-mails restent sur un seul contact ; les doublons sont retirés. Une copie de chacun reste 30 jours dans Supprimés récemment.",
+  "hi": "सभी नंबर और ईमेल एक संपर्क में रहते हैं; डुप्लिकेट हटा दिए जाते हैं। हर एक की कॉपी 30 दिन हाल ही में हटाए गए में रहती है।",
+  "it": "Tutti i numeri e le email restano in un contatto; i duplicati vengono rimossi. Una copia di ciascuno resta 30 giorni in Eliminati di recente.",
+  "ja": "すべての番号とメールを1件に残し、重複は削除します。それぞれのコピーは「最近削除した項目」に30日間残ります。",
+  "pt": "Todos os números e e-mails ficam num contacto; os duplicados são removidos. Uma cópia de cada um fica 30 dias em Apagados recentemente.",
+  "zh": "所有号码和邮箱保留在一个联系人中，重复项会被删除。每个的副本会在“最近删除”中保留 30 天。"
+ },
+ "They have no name and no number. They're kept in Recently deleted for 30 days.": {
+  "de": "Sie haben keinen Namen und keine Nummer. Sie bleiben 30 Tage in „Zuletzt gelöscht“.",
+  "es": "No tienen nombre ni número. Se guardan 30 días en Eliminado recientemente.",
+  "fr": "Ils n'ont ni nom ni numéro. Ils restent 30 jours dans Supprimés récemment.",
+  "hi": "इनका न नाम है न नंबर। ये 30 दिन हाल ही में हटाए गए में रहते हैं।",
+  "it": "Non hanno nome né numero. Restano 30 giorni in Eliminati di recente.",
+  "ja": "名前も番号もありません。「最近削除した項目」に30日間残ります。",
+  "pt": "Não têm nome nem número. Ficam 30 dias em Apagados recentemente.",
+  "zh": "它们没有名字也没有号码。会在“最近删除”中保留 30 天。"
+ },
+ "They're removed from your iPhone and every account they're saved in (iCloud, Gmail, Outlook). A copy is kept in Recently deleted for 30 days, so you can put them back.": {
+  "de": "Sie werden vom iPhone und aus jedem Konto entfernt, in dem sie gespeichert sind (iCloud, Gmail, Outlook). Eine Kopie bleibt 30 Tage in „Zuletzt gelöscht“, du kannst sie zurücklegen.",
+  "es": "Se quitan del iPhone y de cada cuenta donde estén guardados (iCloud, Gmail, Outlook). Se guarda una copia 30 días en Eliminado recientemente para que puedas restaurarlos.",
+  "fr": "Ils sont retirés de l'iPhone et de chaque compte où ils sont enregistrés (iCloud, Gmail, Outlook). Une copie reste 30 jours dans Supprimés récemment pour les restaurer.",
+  "hi": "ये iPhone और हर उस खाते से हटाए जाते हैं जिसमें सेव हैं (iCloud, Gmail, Outlook)। एक कॉपी 30 दिन हाल ही में हटाए गए में रहती है, ताकि आप वापस रख सकें।",
+  "it": "Vengono rimossi dall'iPhone e da ogni account in cui sono salvati (iCloud, Gmail, Outlook). Una copia resta 30 giorni in Eliminati di recente, così puoi ripristinarli.",
+  "ja": "iPhoneと保存先のすべてのアカウント（iCloud、Gmail、Outlook）から削除されます。コピーが「最近削除した項目」に30日間残るので、元に戻せます。",
+  "pt": "São removidos do iPhone e de cada conta onde estão guardados (iCloud, Gmail, Outlook). Uma cópia fica 30 dias em Apagados recentemente para os poder repor.",
+  "zh": "它们会从 iPhone 及保存它们的每个账户（iCloud、Gmail、Outlook）中删除。副本会在“最近删除”中保留 30 天，可以恢复。"
  }
 }

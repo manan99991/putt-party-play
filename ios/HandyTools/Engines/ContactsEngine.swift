@@ -120,15 +120,7 @@ enum ContactsEngine {
     }
 
     /// Permanently delete contacts by id (used for the "empty" tidy-up bucket). Caller confirms + backs up.
-    static func delete(ids: [String]) throws {
-        try ContactsBin.keep(ids: ids)   // never for good: a card is kept for 30 days first
-        let store = CNContactStore(); let save = CNSaveRequest()
-        for id in ids {
-            if let c = try? store.unifiedContact(withIdentifier: id, keysToFetch: [CNContactIdentifierKey as CNKeyDescriptor]),
-               let m = c.mutableCopy() as? CNMutableContact { save.delete(m) }
-        }
-        try store.execute(save)
-    }
+    static func delete(ids: [String]) throws { _ = try ContactDelete.delete(ids) }   // every linked card, checked afterwards
 
     /// Export a specific set of contacts to a .vcf (a single tidy-up bucket, or a saved-search backup).
     static func exportVCard(ids: [String], label: String) throws -> URL {
@@ -162,9 +154,13 @@ enum ContactsEngine {
             for e in m.emailAddresses where mails.insert(e.value as String).inserted { merged.emailAddresses.append(e) }
         }
 
+        // Every linked card of each duplicate (iCloud + Gmail + …), found before the merged one exists — deleting only
+        // the card you see left a linked one to show up again (29 Nov).
+        var cards: [String: CNContact] = [:]
+        for m in members { for c in ContactDelete.linkedCards(m.identifier, store: store) { cards[c.identifier] = c } }
         let save = CNSaveRequest()
         save.add(merged, toContainerWithIdentifier: nil)
-        for m in members { if let del = m.mutableCopy() as? CNMutableContact { save.delete(del) } }
+        for c in (cards.isEmpty ? members : Array(cards.values)) { if let del = c.mutableCopy() as? CNMutableContact { save.delete(del) } }
         try store.execute(save)
     }
 

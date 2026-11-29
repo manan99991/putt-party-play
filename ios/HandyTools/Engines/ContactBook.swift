@@ -402,12 +402,8 @@ extension ContactBook {
         return t.isEmpty ? "Contacts" : String(t.prefix(60))
     }
 
-    static func delete(_ ids: [String], store: CNContactStore = CNContactStore()) throws {
-        try ContactsBin.keep(ids: ids, store: store)   // never for good: a card is kept for 30 days first
-        let req = CNSaveRequest()
-        for c in fetch(ids, store: store) { if let m = c.mutableCopy() as? CNMutableContact { req.delete(m) } }
-        try store.execute(req)
-    }
+    /// Every linked card, checked afterwards (see ContactDelete).
+    static func delete(_ ids: [String], store: CNContactStore = CNContactStore()) throws { _ = try ContactDelete.delete(ids, store: store) }
 
     static func setPhoto(_ id: String, image: UIImage?, store: CNContactStore = CNContactStore()) throws {
         guard let c = fetch([id], keys: [CNContactImageDataKey as CNKeyDescriptor], store: store).first,

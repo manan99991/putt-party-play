@@ -357,7 +357,7 @@ struct ContactResultsView: View {
             Button("\(L("Delete")) \(chosen.count) \(L("contacts"))", role: .destructive) { deleteChosen() }
             Button(L("Keep them"), role: .cancel) {}
         } message: {
-            Text(L("They're removed from your iPhone and every account they sync to (iCloud, Gmail, Outlook). iPhone has no contacts trash, so this can't be undone — export them first if you might need them."))
+            Text(L("They're removed from your iPhone and every account they're saved in (iCloud, Gmail, Outlook). A copy is kept in Recently deleted for 30 days, so you can put them back."))
         }
     }
 
@@ -490,11 +490,12 @@ struct ContactResultsView: View {
     private func deleteChosen() {
         let ids = chosen.map(\.id)
         do {
-            try ContactBook.delete(ids)
+            let out = try ContactDelete.delete(ids)
             for id in ids { tags[id] = nil }
             ContactTags.save(tags)
-            note = "Deleted \(ids.count) contact\(ids.count == 1 ? "" : "s")."
-            DeletedNote.show(.contacts)
+            // Only "Deleted" when it's really gone; a card left in an account that refused is named (29 Nov).
+            note = ContactDelete.note(out)
+            if out.deleted > 0 { DeletedNote.show(.contacts) }
             NotificationCenter.default.post(name: .contactsBinChanged, object: nil)
             Task { await reload() }
         } catch { note = "Couldn't delete — some accounts (like a work directory) don't allow it." }

@@ -87,7 +87,7 @@ struct ContactsView: View {
             Button("Merge \(pendingMerge?.count ?? 0) into one", role: .destructive) { if let g = pendingMerge { doMerge(g) }; pendingMerge = nil }
             Button(L("Cancel"), role: .cancel) { pendingMerge = nil }
         } message: {
-            Text(L("Every number and email is kept on one contact; the duplicates are removed. This can't be undone, so make sure you've backed up."))
+            Text(L("Every number and email is kept on one contact; the duplicates are removed. A copy of each is kept in Recently deleted for 30 days."))
         }
         .confirmationDialog(L("Merge all duplicate groups?"),
                             isPresented: Binding(get: { pendingMergeAll != nil }, set: { if !$0 { pendingMergeAll = nil } }),
@@ -95,7 +95,7 @@ struct ContactsView: View {
             Button("Merge all \(pendingMergeAll?.count ?? 0) groups", role: .destructive) { if let gs = pendingMergeAll { doMergeAll(gs) }; pendingMergeAll = nil }
             Button(L("Cancel"), role: .cancel) { pendingMergeAll = nil }
         } message: {
-            Text(L("Each group collapses to one contact, keeping every number and email. This can't be undone, so make sure you've backed up."))
+            Text(L("Each group collapses to one contact, keeping every number and email. A copy of each is kept in Recently deleted for 30 days."))
         }
         .sheet(isPresented: $showTransfer) { NavigationStack { ContactsTransferView(onChanged: { scan() }) } }
         .sheet(item: $tidy) { g in
@@ -338,6 +338,7 @@ private struct ContactsTidySheet: View {
     @State private var shareURL: URL?
     @State private var confirmDelete = false
     @State private var busy = false
+    @State private var failNote: String?
 
     private struct EditTarget: Identifiable { let id: String }
 
@@ -357,6 +358,7 @@ private struct ContactsTidySheet: View {
                     }
                 }
             } footer: {
+                if let failNote { Text(failNote).foregroundStyle(HandyColor.amber) }
                 Text(group.deletable ? "These have no name and no number — usually safe to delete. Back up first."
                                      : "Tap one to add what's missing in the contact editor.")
             }
@@ -381,7 +383,7 @@ private struct ContactsTidySheet: View {
         .confirmationDialog("Delete \(group.recs.count) empty contacts?", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("Delete \(group.recs.count)", role: .destructive) { deleteAll() }
             Button(L("Cancel"), role: .cancel) {}
-        } message: { Text(L("They have no name and no number. This can't be undone.")) }
+        } message: { Text(L("They have no name and no number. They're kept in Recently deleted for 30 days.")) }
     }
 
     private func exportGroup() {
@@ -396,8 +398,13 @@ private struct ContactsTidySheet: View {
         busy = true
         let ids = group.recs.map(\.id)
         Task {
-            try? await Task.detached { try ContactsEngine.delete(ids: ids) }.value
-            await MainActor.run { busy = false; HandyHaptics.success(); NotificationCenter.default.post(name: .contactsBinChanged, object: nil); DeletedNote.show(.contacts); onChanged(); dismiss() }
+            let out = try? await Task.detached { try ContactDelete.delete(ids) }.value
+            await MainActor.run {
+                busy = false; NotificationCenter.default.post(name: .contactsBinChanged, object: nil)
+                // Only gone when it's really gone (29 Nov: a "deleted" contact came back).
+                if let out, out.stillThere.isEmpty { HandyHaptics.success(); DeletedNote.show(.contacts); onChanged(); dismiss() }
+                else { failNote = out.map(ContactDelete.note) ?? "Couldn't delete these. Nothing was changed."; onChanged() }
+            }
         }
     }
 }
