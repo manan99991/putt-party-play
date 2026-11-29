@@ -1,42 +1,12 @@
 Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages3]' started.
-RESULTPAGE run-id-copy-watermarked: FAILED — the way out went off screen after scrolling down 2 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 81s
-RESULTPAGE run-portal-photo: ok — 1 share button(s), 52s
-RESULTPAGE run-memo-to-notes: FAILED — the way out went off screen after scrolling down 1 time(s) — 0 share button(s), 32s
-RESULTPAGE run-memo-to-tasks: FAILED — the way out went off screen after scrolling down 1 time(s) — 0 share button(s), 33s
-RESULTPAGE run-qr-safe: ok — 0 share button(s), 41s
-RESULTPAGE run-sign-to-english: ok — 1 share button(s), 184s
-RESULTPAGE run-page-to-pdf: FAILED — the way out went off screen after scrolling down 1 time(s) — 0 share button(s), 42s
-RESULTPAGE run-page-summary: FAILED — the way out went off screen after scrolling down 1 time(s) — 0 share button(s), 37s
-RESULTPAGE run-listen-later: ok — 1 share button(s), 68s
-RESULTPAGE run-pdf-email: ok — 1 share button(s), 100s
-RESULTPAGE run-pdf-join: ok — 1 share button(s), 100s
-RESULTPAGE run-pdf-first-page: ok — 1 share button(s), 70s
-RESULTPAGE run-video-story: FAILED — the way out went off screen after scrolling down 2 time(s) — 1 share button(s), 128s
-RESULTPAGE run-video-gif: ok — 1 share button(s), 88s
-RESULTPAGE run-video-words: ok — 1 share button(s), 65s
-RESULTPAGE run-photo-collage: ok — 1 share button(s), 56s
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:122: error: -[HandyToolsUITests.ResultPageTests testFlowResultPages3] : XCTAssertTrue failed - Result pages that broke:
-Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages3]' failed (1237.403 seconds).
+DIAG| run-id-copy-watermarked share sheet still up after ✕ at (9.0, 501.66666666666674, 384.0, 363.33333333333326); its buttons: []
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:104: error: -[HandyToolsUITests.ResultPageTests testFlowResultPages3] : Failed to unable to perform Swipe down on "ActivityListView" Other: visible frame is empty, which may happen if the element is offscreen.
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages3]' failed (77.155 seconds).
 Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages4]' started.
-RESULTPAGE run-where-i-am: ok — 1 share button(s), 56s
-RESULTPAGE run-photos-gif: FAILED — the way out went off screen after scrolling down 1 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 58s
-RESULTPAGE run-photos-flipbook: FAILED — the way out went off screen after scrolling down 1 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 155s
-RESULTPAGE run-sticker-maker: ok — 0 share button(s), 49s
-RESULTPAGE run-emoji-faces: ok — 0 share button(s), 43s
-RESULTPAGE run-meme: FAILED — the way out went off screen after scrolling down 2 time(s) — 1 share button(s), 59s
-RESULTPAGE run-emoji-mosaic: FAILED — the way out went off screen after scrolling down 1 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 53s
-RESULTPAGE run-video-celebrate: FAILED — the way out went off screen after scrolling down 2 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 141s
-RESULTPAGE run-video-post: FAILED — the way out went off screen after scrolling down 1 time(s) — 0 share button(s), 41s
-RESULTPAGE run-video-boomerang: ok — 1 share button(s), 58s
-RESULTPAGE run-video-slowmo: FAILED — the way out went off screen after scrolling down 1 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 61s
-RESULTPAGE run-video-fast: FAILED — the way out went off screen after scrolling down 1 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 66s
-RESULTPAGE run-photo-sketch: FAILED — the way out went off screen after scrolling down 1 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 56s
-RESULTPAGE run-photo-comic: FAILED — the way out went off screen after scrolling down 1 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 105s
-RESULTPAGE run-voice-chipmunk: FAILED — the way out went off screen after scrolling down 1 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 61s
-RESULTPAGE run-voice-deep: FAILED — the way out went off screen after scrolling down 1 time(s); after closing the Share sheet from 'Share': the way out is gone — 1 share button(s), 71s
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:122: error: -[HandyToolsUITests.ResultPageTests testFlowResultPages4] : XCTAssertTrue failed - Result pages that broke:
-Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages4]' failed (1162.731 seconds).
-	 Executed 2 tests, with 2 failures (0 unexpected) in 2400.135 (2400.154) seconds
-	 Executed 2 tests, with 2 failures (0 unexpected) in 2400.135 (2400.165) seconds
-	 Executed 2 tests, with 2 failures (0 unexpected) in 2400.135 (2400.166) seconds
+DIAG| run-where-i-am share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0); its buttons: []
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:104: error: -[HandyToolsUITests.ResultPageTests testFlowResultPages4] : Failed to unable to perform Swipe down on "ActivityListView" Other: visible frame is empty, which may happen if the element is offscreen.
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages4]' failed (47.521 seconds).
+	 Executed 2 tests, with 2 failures (0 unexpected) in 124.676 (124.693) seconds
+	 Executed 2 tests, with 2 failures (0 unexpected) in 124.676 (124.696) seconds
+	 Executed 2 tests, with 2 failures (0 unexpected) in 124.676 (124.700) seconds
 ** TEST EXECUTE FAILED **
