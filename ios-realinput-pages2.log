@@ -1,12 +1,162 @@
 Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages3]' started.
-DIAG| run-id-copy-watermarked share sheet still up after ✕ at (9.0, 501.66666666666674, 384.0, 363.33333333333326); its buttons: []
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:104: error: -[HandyToolsUITests.ResultPageTests testFlowResultPages3] : Failed to unable to perform Swipe down on "ActivityListView" Other: visible frame is empty, which may happen if the element is offscreen.
-Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages3]' failed (77.155 seconds).
+DIAG| run-id-copy-watermarked share sheet still up after ✕ at (9.0, 501.66666666666674, 384.0, 363.33333333333326) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-id-copy-watermarked: ok — 1 share button(s), 91s
+DIAG| run-portal-photo share sheet still up after ✕ at (9.0, 501.66666666666674, 384.0, 363.33333333333326) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-portal-photo: ok — 1 share button(s), 94s
+RESULTPAGE run-memo-to-notes: ok — 0 share button(s), 53s
+RESULTPAGE run-memo-to-tasks: ok — 0 share button(s), 54s
+RESULTPAGE run-qr-safe: ok — 0 share button(s), 49s
+DIAG| run-sign-to-english share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-sign-to-english: ok — 1 share button(s), 213s
+RESULTPAGE run-page-to-pdf: ok — 0 share button(s), 57s
+RESULTPAGE run-page-summary: ok — 0 share button(s), 58s
+DIAG| run-listen-later share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-listen-later: ok — 1 share button(s), 102s
+DIAG| run-pdf-email share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-pdf-email: ok — 1 share button(s), 119s
+DIAG| run-pdf-join share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-pdf-join: ok — 1 share button(s), 142s
+DIAG| run-pdf-first-page share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-pdf-first-page: ok — 1 share button(s), 89s
+DIAG| run-video-story share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-video-story: ok — 1 share button(s), 109s
+DIAG| run-video-gif share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-video-gif: ok — 1 share button(s), 85s
+DIAG| run-video-words share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-video-words: ok — 1 share button(s), 87s
+DIAG| run-photo-collage share sheet still up after ✕ at (9.0, 501.66666666666674, 384.0, 363.33333333333326) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-photo-collage: ok — 1 share button(s), 64s
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages3]' passed (1494.976 seconds).
 Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages4]' started.
-DIAG| run-where-i-am share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0); its buttons: []
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:104: error: -[HandyToolsUITests.ResultPageTests testFlowResultPages4] : Failed to unable to perform Swipe down on "ActivityListView" Other: visible frame is empty, which may happen if the element is offscreen.
-Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages4]' failed (47.521 seconds).
-	 Executed 2 tests, with 2 failures (0 unexpected) in 124.676 (124.693) seconds
-	 Executed 2 tests, with 2 failures (0 unexpected) in 124.676 (124.696) seconds
-	 Executed 2 tests, with 2 failures (0 unexpected) in 124.676 (124.700) seconds
+DIAG| run-where-i-am share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-where-i-am: ok — 1 share button(s), 77s
+DIAG| run-photos-gif share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-photos-gif: ok — 1 share button(s), 71s
+DIAG| run-photos-flipbook share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-photos-flipbook: ok — 1 share button(s), 176s
+RESULTPAGE run-sticker-maker: ok — 0 share button(s), 61s
+RESULTPAGE run-emoji-faces: ok — 0 share button(s), 47s
+DIAG| run-meme share sheet still up after ✕ at (9.0, 501.66666666666674, 384.0, 363.33333333333326) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-meme: ok — 1 share button(s), 84s
+DIAG| run-emoji-mosaic share sheet still up after ✕ at (9.0, 501.66666666666674, 384.0, 363.33333333333326) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-emoji-mosaic: ok — 1 share button(s), 64s
+DIAG| run-video-celebrate share sheet still up after ✕ at (9.0, 520.0, 384.0, 345.0) hittable=true pageButtonHittable=false; its buttons: []
+DIAG| run-video-celebrate 'Done' still there after the finger tap at (20.0, 122.0, 75.66666666666667, 44.0), value=Optional(taps 0 touches 0) screen=(0.0, 0.0, 402.0, 874.0)
+DIAG| after-tap tree Attributes: Application, 0x114763340, pid: 22101, label: 'Tenzy'
+DIAG| after-tap tree Element subtree:
+DIAG| after-tap tree  →Application, 0x114763340, pid: 22101, label: 'Tenzy'
+DIAG| after-tap tree     Window (Main), 0x114763480, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree       Other, 0x1147635c0, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree         Other, 0x114763700, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree           Other, 0x114763840, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree             Other, 0x114763980, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree               Other, 0x114763ac0, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                 NavigationBar, 0x114763c00, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+DIAG| after-tap tree                   Button, 0x114763d40, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+DIAG| after-tap tree                 Other, 0x114763e80, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                   Other, 0x115ba8000, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                     Other, 0x115ba8f00, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                       Other, 0x11469b700, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                         Button, 0x11469be80, {{20.0, 122.0}, {75.7, 44.0}}, label: 'Done', value: taps 0 touches 0
+DIAG| after-tap tree                         ScrollView, 0x11469bc00, {{0.0, 172.0}, {402.0, 702.0}}
+DIAG| after-tap tree                           Other, 0x114699e00, {{0.0, -490.3}, {402.0, 2000.0}}
+DIAG| after-tap tree                             StaticText, 0x11469b340, {{19.5, -470.8}, {363.0, 192.7}}, label: 'Decorate a video for a celebration, The next festival coming up (or any you
+DIAG| after-tap tree                               StaticText, 0x114699f40, {{102.0, -454.3}, {227.0, 52.7}}, label: 'Decorate a video for a celebration'
+DIAG| after-tap tree                               Image, 0x11469ae40, {{36.0, -416.7}, {52.0, 52.0}}, identifier: 'sparkles.tv', label: 'Sparkles On A Tv'
+DIAG| after-tap tree                               StaticText, 0x11469af80, {{102.0, -398.7}, {244.0, 71.7}}, label: 'The next festival coming up (or any you pick) — snow, fireworks, diyas, l
+DIAG| after-tap tree                               Image, 0x11469b0c0, {{37.7, -314.0}, {15.3, 17.7}}, identifier: 'lightbulb.max', label: 'Light Bulb At Maximum Brightness'
+DIAG| after-tap tree                               StaticText, 0x11469a6c0, {{37.7, -314.0}, {173.0, 19.4}}, label: 'Works best with a video.'
+DIAG| after-tap tree                             Image, 0x115bafc00, {{37.3, -244.7}, {13.0, 10.3}}, identifier: 'film', label: 'Movie'
+DIAG| after-tap tree                             StaticText, 0x115bada40, {{57.7, -246.6}, {83.3, 14.3}}, label: 'START WITH'
+DIAG| after-tap tree                             Button, 0x115bafac0, {{36.0, -220.3}, {330.0, 52.0}}, identifier: 'run-video', label: 'Choose another video'
+DIAG| after-tap tree                               StaticText, 0x115bafd40, {{105.0, -204.0}, {194.2, 19.3}}, label: 'Choose another video'
+DIAG| after-tap tree                               Image, 0x115baf480, {{105.0, -202.0}, {18.7, 15.0}}, identifier: 'film', label: 'Movie'
+DIAG| after-tap tree                             Button, 0x115badcc0, {{36.0, -156.3}, {330.0, 52.0}}, identifier: 'run-record-video', label: 'Record a video'
+DIAG| run-video-celebrate after XCUITest's own tap: exists=false value=gone
+RESULTPAGE run-video-celebrate: FAILED — tapping 'Done' didn't leave the page — 1 share button(s), 132s
+DIAG| run-video-post share sheet still up after ✕ at (9.0, 502.0, 384.0, 363.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-video-post: ok — 1 share button(s), 75s
+DIAG| run-video-boomerang share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-video-boomerang: ok — 1 share button(s), 75s
+DIAG| run-video-slowmo share sheet still up after ✕ at (9.0, 520.0, 384.0, 345.0) hittable=true pageButtonHittable=false; its buttons: []
+DIAG| run-video-slowmo 'Done' still there after the finger tap at (20.0, 122.0, 75.66666666666667, 44.0), value=Optional(taps 0 touches 0) screen=(0.0, 0.0, 402.0, 874.0)
+DIAG| after-tap tree Attributes: Application, 0x114ef2940, pid: 35234, label: 'Tenzy'
+DIAG| after-tap tree Element subtree:
+DIAG| after-tap tree  →Application, 0x114ef2940, pid: 35234, label: 'Tenzy'
+DIAG| after-tap tree     Window (Main), 0x114ef0dc0, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree       Other, 0x114ef0000, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree         Other, 0x114ef0780, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree           Other, 0x114ef21c0, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree             Other, 0x114ef0b40, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree               Other, 0x114ef1040, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                 NavigationBar, 0x114ef1e00, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+DIAG| after-tap tree                   Button, 0x114ef0640, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+DIAG| after-tap tree                 Other, 0x114ef0500, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                   Other, 0x114ef1540, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                     Other, 0x114ef1180, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                       Other, 0x114ef1b80, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                         Button, 0x114ef2440, {{20.0, 122.0}, {75.7, 44.0}}, label: 'Done', value: taps 0 touches 0
+DIAG| after-tap tree                         ScrollView, 0x114ef26c0, {{0.0, 172.0}, {402.0, 702.0}}
+DIAG| after-tap tree                           Other, 0x114ef2580, {{0.0, -363.3}, {402.0, 1203.3}}
+DIAG| after-tap tree                             StaticText, 0x114ef12c0, {{19.5, -343.8}, {363.0, 117.3}}, label: 'Slow a video down, Speeds it up or slows it down., Works best with a video.
+DIAG| after-tap tree                               Image, 0x114ef2080, {{36.0, -327.3}, {52.0, 52.0}}, identifier: 'gauge.with.dots.needle.67percent', label: 'Gauge With Dots And Needle At 67
+DIAG| after-tap tree                               StaticText, 0x114ef2d00, {{102.0, -325.0}, {189.3, 26.3}}, label: 'Slow a video down'
+DIAG| after-tap tree                               StaticText, 0x114ef0a00, {{102.0, -295.7}, {204.3, 18.0}}, label: 'Speeds it up or slows it down.'
+DIAG| after-tap tree                               Image, 0x114ef0140, {{37.7, -262.3}, {15.3, 17.7}}, identifier: 'lightbulb.max', label: 'Light Bulb At Maximum Brightness'
+DIAG| after-tap tree                               StaticText, 0x114ef0280, {{37.7, -262.3}, {173.0, 19.4}}, label: 'Works best with a video.'
+DIAG| after-tap tree                             Image, 0x114ef2300, {{37.3, -193.0}, {13.0, 10.3}}, identifier: 'film', label: 'Movie'
+DIAG| after-tap tree                             StaticText, 0x108dccdc0, {{57.7, -194.9}, {83.3, 14.3}}, label: 'START WITH'
+DIAG| after-tap tree                             Button, 0x108dc7980, {{36.0, -168.7}, {330.0, 52.0}}, identifier: 'run-video', label: 'Choose another video'
+DIAG| after-tap tree                               StaticText, 0x112886e40, {{105.0, -152.3}, {194.2, 19.3}}, label: 'Choose another video'
+DIAG| after-tap tree                               Image, 0x112886f80, {{105.0, -150.3}, {18.7, 15.0}}, identifier: 'film', label: 'Movie'
+DIAG| after-tap tree                             Button, 0x112886d00, {{36.0, -104.7}, {330.0, 52.0}}, identifier: 'run-record-video', label: 'Record a video'
+DIAG| run-video-slowmo after XCUITest's own tap: exists=false value=gone
+RESULTPAGE run-video-slowmo: FAILED — tapping 'Done' didn't leave the page — 1 share button(s), 92s
+DIAG| run-video-fast share sheet still up after ✕ at (9.0, 520.0, 384.0, 345.0) hittable=true pageButtonHittable=false; its buttons: []
+DIAG| run-video-fast 'Done' still there after the finger tap at (20.0, 122.0, 75.66666666666667, 44.0), value=Optional(taps 0 touches 0) screen=(0.0, 0.0, 402.0, 874.0)
+DIAG| after-tap tree Attributes: Application, 0x108dbb340, pid: 40471, label: 'Tenzy'
+DIAG| after-tap tree Element subtree:
+DIAG| after-tap tree  →Application, 0x108dbb340, pid: 40471, label: 'Tenzy'
+DIAG| after-tap tree     Window (Main), 0x108dba940, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree       Other, 0x108dbbe80, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree         Other, 0x108dbbc00, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree           Other, 0x108dbae40, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree             Other, 0x108dba800, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree               Other, 0x108dbbac0, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                 NavigationBar, 0x108dbabc0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+DIAG| after-tap tree                   Button, 0x108dbaa80, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back'
+DIAG| after-tap tree                 Other, 0x108dbb5c0, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                   Other, 0x108dbb700, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                     Other, 0x108dbb840, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                       Other, 0x108dbb980, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| after-tap tree                         Button, 0x117a3b700, {{20.0, 122.0}, {75.7, 44.0}}, label: 'Done', value: taps 0 touches 0
+DIAG| after-tap tree                         ScrollView, 0x117a3b0c0, {{0.0, 172.0}, {402.0, 702.0}}
+DIAG| after-tap tree                           Other, 0x117a3b200, {{0.0, -303.3}, {402.0, 1143.3}}
+DIAG| after-tap tree                             StaticText, 0x117a3b340, {{19.5, -283.8}, {363.0, 117.3}}, label: 'Speed a video up, Speeds it up or slows it down., Works best with a video.'
+DIAG| after-tap tree                               Image, 0x117a3b480, {{36.0, -267.3}, {52.0, 52.0}}, identifier: 'gauge.with.dots.needle.67percent', label: 'Gauge With Dots And Needle At 67
+DIAG| after-tap tree                               StaticText, 0x117a3b5c0, {{102.0, -265.0}, {174.7, 26.3}}, label: 'Speed a video up'
+DIAG| after-tap tree                               StaticText, 0x112861f40, {{102.0, -235.7}, {204.3, 18.0}}, label: 'Speeds it up or slows it down.'
+DIAG| after-tap tree                               Image, 0x116868640, {{37.7, -202.3}, {15.3, 17.7}}, identifier: 'lightbulb.max', label: 'Light Bulb At Maximum Brightness'
+DIAG| after-tap tree                               StaticText, 0x11686a580, {{37.7, -202.3}, {173.0, 19.4}}, label: 'Works best with a video.'
+DIAG| after-tap tree                             Image, 0x11686be80, {{37.3, -133.0}, {13.0, 10.3}}, identifier: 'film', label: 'Movie'
+DIAG| after-tap tree                             StaticText, 0x11686aa80, {{57.7, -134.9}, {83.3, 14.3}}, label: 'START WITH'
+DIAG| after-tap tree                             Button, 0x116868f00, {{36.0, -108.7}, {330.0, 52.0}}, identifier: 'run-video', label: 'Choose another video'
+DIAG| after-tap tree                               StaticText, 0x11686a1c0, {{105.0, -92.3}, {194.2, 19.3}}, label: 'Choose another video'
+DIAG| after-tap tree                               Image, 0x116869680, {{105.0, -90.3}, {18.7, 15.0}}, identifier: 'film', label: 'Movie'
+DIAG| after-tap tree                             Button, 0x116869a40, {{36.0, -44.7}, {330.0, 52.0}}, identifier: 'run-record-video', label: 'Record a video'
+DIAG| run-video-fast after XCUITest's own tap: exists=false value=gone
+RESULTPAGE run-video-fast: FAILED — tapping 'Done' didn't leave the page — 1 share button(s), 95s
+DIAG| run-photo-sketch share sheet still up after ✕ at (9.0, 501.66666666666674, 384.0, 363.33333333333326) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-photo-sketch: ok — 1 share button(s), 55s
+DIAG| run-photo-comic share sheet still up after ✕ at (9.0, 501.66666666666674, 384.0, 363.33333333333326) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-photo-comic: ok — 1 share button(s), 97s
+DIAG| run-voice-chipmunk share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-voice-chipmunk: ok — 1 share button(s), 59s
+DIAG| run-voice-deep share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-voice-deep: ok — 1 share button(s), 58s
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:159: error: -[HandyToolsUITests.ResultPageTests testFlowResultPages4] : XCTAssertTrue failed - Result pages that broke:
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages4]' failed (1345.039 seconds).
+	 Executed 2 tests, with 1 failure (0 unexpected) in 2840.015 (2840.046) seconds
+	 Executed 2 tests, with 1 failure (0 unexpected) in 2840.015 (2840.052) seconds
+	 Executed 2 tests, with 1 failure (0 unexpected) in 2840.015 (2840.054) seconds
 ** TEST EXECUTE FAILED **
