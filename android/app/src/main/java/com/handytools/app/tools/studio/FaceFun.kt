@@ -33,7 +33,7 @@ object FaceFun {
         Effect("partyhat", "Party hat", "🥳", Group.STICKERS), Effect("flowers", "Flower crown", "🌸", Group.STICKERS),
         // Alien, Zombie, Robot, Glow, Beautiful and Wholesome (the face repaints) were taken out on 27 Nov with Bald, as on
         // the iPhone: hand-built, they looked cheap on real home video. Their code stays, unlisted.
-        Effect("cartoon", "Cartoon", "🎨", Group.MOODS), Effect("sunny", "Seriously sunny", "☀️", Group.MOODS), Effect("tacky", "Tacky", "💎", Group.MOODS),
+        Effect("sunny", "Seriously sunny", "☀️", Group.MOODS), Effect("tacky", "Tacky", "💎", Group.MOODS),
         Effect("longlegs", "Long legs", "🦵", Group.BODY), Effect("tinybody", "Big head, tiny body", "🧸", Group.BODY),
     )
 

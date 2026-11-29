@@ -14,7 +14,7 @@ class FaceFunTest {
     @Test fun theSameEffectsAsTheIphone() {
         val ids = FaceFun.effects.map { it.id }
         assertEquals(30, ids.size); assertEquals(ids.size, ids.toSet().size)
-        for (must in listOf("cone", "balloon", "sunglasses", "crown", "moustache", "dog", "bunny", "cartoon", "sunny", "tacky", "longlegs"))
+        for (must in listOf("cone", "balloon", "sunglasses", "crown", "moustache", "dog", "bunny", "sunny", "tacky", "longlegs"))
             assertTrue(must, must in ids)
         for (g in FaceFun.Group.values().filter { g -> FaceFun.effects.any { it.group == g } }) assertTrue(g.name, FaceFun.effects.count { it.group == g } >= 2)
         for (e in FaceFun.effects) assertTrue(e.id, e.name.length <= 22)

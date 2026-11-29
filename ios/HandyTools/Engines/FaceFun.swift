@@ -51,7 +51,7 @@ enum FaceFun {
 
         // Alien, Zombie, Robot, Glow, Beautiful and Wholesome (the face repaints) were taken out on 27 Nov with Bald:
         // hand-built, they looked cheap on real home video (Manan's call). Their code stays, unlisted.
-        Effect(id: "cartoon", name: "Cartoon", emoji: "🎨", group: .moods),
+        // Cartoon taken out 29 Nov: on the sample reel it read as a painted photo, not a cartoon.
         Effect(id: "sunny", name: "Seriously sunny", emoji: "☀️", group: .moods),
         Effect(id: "tacky", name: "Tacky", emoji: "💎", group: .moods),
 

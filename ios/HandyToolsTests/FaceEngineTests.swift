@@ -194,7 +194,7 @@ final class FaceEngineTests: XCTestCase {
                 print("REEL|footage|photo \(k + 1) moved like home video|frames \(n)")
             }
         }
-        let effects = ["none", "sunglasses", "heartglasses", "crown", "partyhat", "dog", "bunny", "halo", "bigeyes", "bighead", "cartoon"]
+        let effects = ["none", "sunglasses", "heartglasses", "crown", "partyhat", "dog", "bunny", "halo", "bigeyes", "bighead"]
         for (c, clip) in footage.enumerated() {
             for id in effects {
                 var r = VideoFX.Recipe(); r.funny = id; r.amount = 0.7
