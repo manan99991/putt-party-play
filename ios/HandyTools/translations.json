@@ -54178,5 +54178,35 @@
   "ja": "本の1 GB超のビデオ",
   "pt": "vídeos com mais de 1 GB",
   "zh": "个超过 1 GB 的视频"
+ },
+ "Open Shortcuts and tap Automation at the bottom. Not \"Describe a shortcut\" — that can only use Apple's apps.": {
+  "de": "Öffne Kurzbefehle und tippe unten auf Automation. Nicht „Kurzbefehl beschreiben“ – das kann nur Apps von Apple verwenden.",
+  "es": "Abre Atajos y toca Automatización abajo. No «Describir un atajo»: solo puede usar apps de Apple.",
+  "fr": "Ouvrez Raccourcis et touchez Automatisation en bas. Pas « Décrire un raccourci » — il ne peut utiliser que les apps d'Apple.",
+  "hi": "Shortcuts खोलें और नीचे Automation टैप करें। \"Describe a shortcut\" नहीं — वह केवल Apple की ऐप इस्तेमाल कर सकता है।",
+  "it": "Apri Comandi e tocca Automazione in basso. Non «Descrivi un comando»: può usare solo le app di Apple.",
+  "ja": "ショートカットを開き、下の「オートメーション」をタップ。「ショートカットを説明」は使わないでください（Appleのアプリしか使えません）。",
+  "pt": "Abra Atalhos e toque em Automatização em baixo. Não «Descrever um atalho» — só pode usar apps da Apple.",
+  "zh": "打开“快捷指令”，点底部的“自动化”。不要用“描述快捷指令”— 它只能使用 Apple 的应用。"
+ },
+ "Tap +, then Bluetooth (or CarPlay). Pick your car, choose Is Disconnected, then Run Immediately and Next.": {
+  "de": "Tippe auf +, dann Bluetooth (oder CarPlay). Wähle dein Auto, „Wird getrennt“, dann „Sofort ausführen“ und Weiter.",
+  "es": "Toca +, luego Bluetooth (o CarPlay). Elige tu coche, «Se desconecta», luego «Ejecutar de inmediato» y Siguiente.",
+  "fr": "Touchez +, puis Bluetooth (ou CarPlay). Choisissez votre voiture, « Se déconnecte », puis « Exécuter immédiatement » et Suivant.",
+  "hi": "+ टैप करें, फिर Bluetooth (या CarPlay)। अपनी कार चुनें, Is Disconnected चुनें, फिर Run Immediately और Next।",
+  "it": "Tocca +, poi Bluetooth (o CarPlay). Scegli l'auto, «Si disconnette», poi «Esegui subito» e Avanti.",
+  "ja": "＋をタップし、Bluetooth（またはCarPlay）を選択。車を選び「接続解除時」、「すぐに実行」、「次へ」の順に選びます。",
+  "pt": "Toque em +, depois Bluetooth (ou CarPlay). Escolha o carro, «Desliga-se», depois «Executar imediatamente» e Seguinte.",
+  "zh": "点 +，再点“蓝牙”（或 CarPlay）。选择你的车，选“断开连接时”，然后“立即运行”和“下一步”。"
+ },
+ "Tap New Blank Automation, then Add Action. Type Tenzy, pick Save Where I Parked, and tap Done.": {
+  "de": "Tippe auf „Neue leere Automation“, dann „Aktion hinzufügen“. Gib Tenzy ein, wähle „Save Where I Parked“ und tippe auf Fertig.",
+  "es": "Toca «Nueva automatización vacía» y luego «Añadir acción». Escribe Tenzy, elige Save Where I Parked y toca OK.",
+  "fr": "Touchez « Nouvelle automatisation vierge », puis « Ajouter une action ». Tapez Tenzy, choisissez Save Where I Parked et touchez OK.",
+  "hi": "New Blank Automation टैप करें, फिर Add Action। Tenzy लिखें, Save Where I Parked चुनें और Done टैप करें।",
+  "it": "Tocca «Nuova automazione vuota», poi «Aggiungi azione». Scrivi Tenzy, scegli Save Where I Parked e tocca Fine.",
+  "ja": "「新規の空のオートメーション」→「アクションを追加」をタップ。Tenzyと入力して「Save Where I Parked」を選び、「完了」をタップ。",
+  "pt": "Toque em «Nova automatização em branco» e depois «Adicionar ação». Escreva Tenzy, escolha Save Where I Parked e toque em OK.",
+  "zh": "点“新建空白自动化”，再点“添加操作”。输入 Tenzy，选择 Save Where I Parked，然后点“完成”。"
  }
 }

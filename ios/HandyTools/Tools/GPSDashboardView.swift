@@ -514,9 +514,11 @@ struct GPSDashboardView: View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             Label(L("Other ways to save it"), systemImage: "bolt.car.fill").font(HandyFont.bodyStrong)
             Text(L("When you leave the car — automatically")).font(HandyFont.caption.weight(.semibold)).foregroundStyle(HandyColor.textPrimary)
-            autoStep(1, "Open the Shortcuts app and tap Automation, then +.")
-            autoStep(2, "Choose CarPlay (or Bluetooth, then your car) and choose Disconnects. Set it to Run Immediately.")
-            autoStep(3, "Tap New Blank Automation, search for Tenzy and add Save Where I Parked. Done.")
+            // 29 Nov (Manan's recording): Shortcuts' "Describe a shortcut" box can only use Apple's apps, and a plain
+            // shortcut never runs by itself — only an Automation does. The steps say so.
+            autoStep(1, "Open Shortcuts and tap Automation at the bottom. Not \"Describe a shortcut\" — that can only use Apple's apps.")
+            autoStep(2, "Tap +, then Bluetooth (or CarPlay). Pick your car, choose Is Disconnected, then Run Immediately and Next.")
+            autoStep(3, "Tap New Blank Automation, then Add Action. Type Tenzy, pick Save Where I Parked, and tap Done.")
             Text(L("With a button — Control Center or the Lock Screen")).font(HandyFont.caption.weight(.semibold)).foregroundStyle(HandyColor.textPrimary).padding(.top, 4)
             autoStep(1, "Swipe down from the top right, tap +, then Add a Control.")
             autoStep(2, "Search for Tenzy and tap Save where I parked. (On the Lock Screen: touch and hold it, tap Customize, then a button at the bottom.)")
