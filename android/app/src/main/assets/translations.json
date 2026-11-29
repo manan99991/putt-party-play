@@ -21078,5 +21078,25 @@
   "ja": "写真を縮小",
   "pt": "Reduzir fotos",
   "zh": "缩小照片"
+ },
+ "Medicines, your morning, bills, receipts and your car": {
+  "de": "Medikamente, dein Morgen, Rechnungen, Belege und dein Auto",
+  "es": "Medicinas, tu mañana, facturas, recibos y tu coche",
+  "fr": "Médicaments, votre matinée, factures, reçus et votre voiture",
+  "hi": "दवाइयाँ, आपकी सुबह, बिल, रसीदें और आपकी कार",
+  "it": "Farmaci, la tua mattina, bollette, scontrini e la tua auto",
+  "ja": "薬、朝の準備、請求書、レシート、そして車",
+  "pt": "Medicamentos, a sua manhã, contas, recibos e o seu carro",
+  "zh": "药物、早晨、账单、收据和你的车"
+ },
+ "Space, shrinking, battery, network and light": {
+  "de": "Speicher, Verkleinern, Akku, Netz und Licht",
+  "es": "Espacio, reducir, batería, red y luz",
+  "fr": "Espace, allègement, batterie, réseau et lampe",
+  "hi": "जगह, छोटा करना, बैटरी, नेटवर्क और रोशनी",
+  "it": "Spazio, riduzione, batteria, rete e luce",
+  "ja": "容量、縮小、バッテリー、ネットワーク、ライト",
+  "pt": "Espaço, reduzir, bateria, rede e luz",
+  "zh": "空间、缩小、电池、网络和手电筒"
  }
 }

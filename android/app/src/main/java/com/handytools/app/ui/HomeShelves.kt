@@ -37,10 +37,11 @@ object HomeShelves {
             listOf("translate", "lens", "safety", "texttools", "thinking")),
         // No Alarm tile: that tool was cut on 2 Nov (Google reserves exact alarms for alarm apps), so its screen
         // can't ring. Timers runs only while open, so it isn't offered either.
-        Shelf("day", "Everyday", "Medicines, your morning, bills, receipts and cards",
-            listOf("medreminder", "brief", "sorted", "receipts", "pricecheck", "wallet")),
-        Shelf("phone", "Phone", "Space, battery, network, light and your car",
-            listOf("cleanup", "shrinkvideos", "shrinkphotos", "storage", "myphone", "network", "instruments", "flashlight", "quick", "parked", "gpsdash")),
+        // 29 Nov: the car moved here from Phone so Phone fits Shrink Videos and Shrink Photos on one screen (9 a tab).
+        Shelf("day", "Everyday", "Medicines, your morning, bills, receipts and your car",
+            listOf("medreminder", "brief", "sorted", "receipts", "pricecheck", "wallet", "parked", "gpsdash")),
+        Shelf("phone", "Phone", "Space, shrinking, battery, network and light",
+            listOf("cleanup", "shrinkvideos", "shrinkphotos", "storage", "myphone", "network", "instruments", "flashlight", "quick")),
     )
 
     /** What each tile says: the job, in the words people search with. Matches the iPhone's names where it can. */
