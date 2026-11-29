@@ -53438,5 +53438,95 @@
   "ja": "連絡先のバックアップを設定",
   "pt": "Configurar backup de contatos",
   "zh": "设置联系人备份"
+ },
+ "Don't show this for a month": {
+  "de": "Einen Monat lang nicht mehr zeigen",
+  "es": "No mostrar esto durante un mes",
+  "fr": "Ne plus afficher pendant un mois",
+  "hi": "एक महीने तक यह न दिखाएँ",
+  "it": "Non mostrarlo per un mese",
+  "ja": "1か月間表示しない",
+  "pt": "Não mostrar durante um mês",
+  "zh": "一个月内不再显示"
+ },
+ "Everything runs on your phone; nothing is uploaded. Nothing is deleted for good: merged or deleted contacts are kept for 30 days.": {
+  "de": "Alles läuft auf deinem Telefon; nichts wird hochgeladen. Nichts wird endgültig gelöscht: Zusammengeführte oder gelöschte Kontakte bleiben 30 Tage erhalten.",
+  "es": "Todo funciona en tu teléfono; no se sube nada. Nada se borra para siempre: los contactos combinados o eliminados se guardan 30 días.",
+  "fr": "Tout se passe sur votre téléphone ; rien n'est envoyé. Rien n'est supprimé définitivement : les contacts fusionnés ou supprimés sont conservés 30 jours.",
+  "hi": "सब कुछ आपके फ़ोन पर चलता है; कुछ भी अपलोड नहीं होता। कुछ भी हमेशा के लिए नहीं मिटता: मिलाए गए या हटाए गए संपर्क 30 दिन तक रखे जाते हैं।",
+  "it": "Tutto avviene sul telefono; non viene caricato nulla. Niente viene eliminato per sempre: i contatti uniti o eliminati restano per 30 giorni.",
+  "ja": "すべてスマホ上で動作し、何もアップロードされません。完全に削除されるものはありません。統合・削除した連絡先は30日間保管されます。",
+  "pt": "Tudo funciona no seu telefone; nada é enviado. Nada é apagado de vez: contactos fundidos ou apagados ficam guardados 30 dias.",
+  "zh": "一切都在手机上完成，不上传任何内容。不会永久删除：合并或删除的联系人会保留 30 天。"
+ },
+ "Nothing deleted in the last 30 days.": {
+  "de": "In den letzten 30 Tagen wurde nichts gelöscht.",
+  "es": "No se ha borrado nada en los últimos 30 días.",
+  "fr": "Rien n'a été supprimé ces 30 derniers jours.",
+  "hi": "पिछले 30 दिनों में कुछ भी नहीं हटाया गया।",
+  "it": "Nulla eliminato negli ultimi 30 giorni.",
+  "ja": "過去30日間に削除したものはありません。",
+  "pt": "Nada foi apagado nos últimos 30 dias.",
+  "zh": "过去 30 天内没有删除任何内容。"
+ },
+ "Originals deleted. Empty Recently Deleted in Photos to get the space back now.": {
+  "de": "Originale gelöscht. Leere „Zuletzt gelöscht“ in Fotos, um den Platz sofort freizugeben.",
+  "es": "Originales eliminados. Vacía Eliminado recientemente en Fotos para recuperar el espacio ya.",
+  "fr": "Originaux supprimés. Videz Supprimés récemment dans Photos pour récupérer l'espace tout de suite.",
+  "hi": "मूल फ़ाइलें हटा दी गईं। जगह अभी वापस पाने के लिए Photos में Recently Deleted खाली करें।",
+  "it": "Originali eliminati. Svuota Eliminati di recente in Foto per recuperare subito lo spazio.",
+  "ja": "元のファイルを削除しました。すぐに容量を空けるには、写真アプリの「最近削除した項目」を空にしてください。",
+  "pt": "Originais apagados. Esvazie Apagados recentemente em Fotos para recuperar o espaço já.",
+  "zh": "原件已删除。在“照片”中清空“最近删除”即可立即释放空间。"
+ },
+ "Put back": {
+  "de": "Zurücklegen",
+  "es": "Restaurar",
+  "fr": "Restaurer",
+  "hi": "वापस रखें",
+  "it": "Ripristina",
+  "ja": "元に戻す",
+  "pt": "Repor",
+  "zh": "恢复"
+ },
+ "Recently deleted": {
+  "de": "Zuletzt gelöscht",
+  "es": "Eliminado recientemente",
+  "fr": "Supprimés récemment",
+  "hi": "हाल ही में हटाए गए",
+  "it": "Eliminati di recente",
+  "ja": "最近削除した項目",
+  "pt": "Apagados recentemente",
+  "zh": "最近删除"
+ },
+ "Some couldn't be put back. The card is still here — try again.": {
+  "de": "Einige konnten nicht wiederhergestellt werden. Die Karte ist noch da – versuche es erneut.",
+  "es": "Algunos no se pudieron restaurar. La tarjeta sigue aquí: inténtalo de nuevo.",
+  "fr": "Certains n'ont pas pu être restaurés. La fiche est toujours là — réessayez.",
+  "hi": "कुछ वापस नहीं रखे जा सके। कार्ड अभी भी यहीं है — फिर से कोशिश करें।",
+  "it": "Alcuni non sono stati ripristinati. La scheda è ancora qui: riprova.",
+  "ja": "一部を元に戻せませんでした。カードはまだここにあります。もう一度お試しください。",
+  "pt": "Alguns não foram repostos. O cartão continua aqui — tente de novo.",
+  "zh": "部分内容未能恢复。卡片仍在这里，请重试。"
+ },
+ "The original is deleted.": {
+  "de": "Das Original ist gelöscht.",
+  "es": "El original se ha eliminado.",
+  "fr": "L'original est supprimé.",
+  "hi": "मूल फ़ाइल हटा दी गई है।",
+  "it": "L'originale è stato eliminato.",
+  "ja": "元のファイルは削除されました。",
+  "pt": "O original foi apagado.",
+  "zh": "原件已删除。"
+ },
+ "already there": {
+  "de": "schon vorhanden",
+  "es": "ya está",
+  "fr": "déjà présent",
+  "hi": "पहले से मौजूद",
+  "it": "già presente",
+  "ja": "すでにあります",
+  "pt": "já existe",
+  "zh": "已存在"
  }
 }
