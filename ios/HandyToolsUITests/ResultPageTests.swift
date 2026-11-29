@@ -29,12 +29,12 @@ final class ResultPageTests: XCTestCase {
     func testToolPages3() { check(Self.slice(Self.tools, 2, of: 4)) }
     func testToolPages4() { check(Self.slice(Self.tools, 3, of: 4)) }
     /// A few of the pages the 29 Nov run flagged, for a quick repro with the DIAG lines (~6 min).
-    func testFlaggedSample() { check(["run-video-chat", "speechnotes", "run-video-fast", "run-video-email"]) }
+    func testFlaggedSample() { check(["run-video-chat", "speechnotes", "run-video-fast", "warranty", "run-photo-to-pdf"]) }
 
     private let finishes = ["run-result", "run-steplog", "idcopy-result", "pdf-size-check", "video-speed-check", "video-size-check", "passport-score"]
     /// Buttons that hand the result somewhere: these are the ones that open a Share sheet.
     private let sharePredicate = NSPredicate(format: """
-        label CONTAINS[c] 'share' OR identifier CONTAINS[c] 'share' OR label CONTAINS[c] 'CSV' OR label CONTAINS[c] 'Numbers' \
+        (label CONTAINS[c] 'share' AND NOT label CONTAINS[c] 'shareable') OR identifier CONTAINS[c] 'share' OR label CONTAINS[c] 'CSV' OR label CONTAINS[c] 'Numbers' \
         OR label CONTAINS[c] 'Excel' OR label CONTAINS[c] 'Export' OR label BEGINSWITH[c] 'Send' OR identifier CONTAINS[c] 'csv' \
         OR identifier CONTAINS[c] 'xlsx'
         """)
@@ -97,6 +97,11 @@ final class ResultPageTests: XCTestCase {
                     print("DIAG| \(route) '\(s.label)': Share sheet opened late (10–30 s after the tap)=\(late)")
                     dismissAnySheet(app); continue
                 }
+                // 29 Nov repro: a video's Share sheet appears before it is ready (not touchable, no buttons) and a ✕ tapped
+                // then does nothing. Wait until a person could touch it, as a person would.
+                var ready = 0
+                while !sheet.isHittable && ready < 15 { sleep(1); ready += 1 }
+                if ready > 0 { print("DIAG| \(route) '\(s.label)': Share sheet took \(ready)s to become touchable") }
                 let close = app.buttons["Close"].firstMatch
                 if close.exists && close.isHittable { close.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.06)).tap() }
                 // A person closes it with ✕ or by swiping it down; both count. 29 Nov: on a voice result ✕ alone left it up.
@@ -107,8 +112,10 @@ final class ResultPageTests: XCTestCase {
                     guard sheet.exists else { return false }
                     return sheet.isHittable || sheet.buttons.count > 0 || !b.isHittable
                 }
+                // Closed = not up for 3 checks in a row (29 Nov: one check caught a video's sheet mid-load and called it closed).
+                func sheetGone() -> Bool { for _ in 0..<3 { if sheetUp() { return false }; sleep(1) }; return true }
                 var waited = 0
-                while sheetUp() && waited < 5 { sleep(1); waited += 1 }
+                while !sheetGone() && waited < 5 { waited += 1 }
                 if sheetUp() {
                     print("DIAG| \(route) share sheet still up after ✕ at \(sheet.frame) hittable=\(sheet.isHittable) pageButtonHittable=\(b.isHittable); its buttons: \(sheet.buttons.allElementsBoundByIndex.prefix(8).map(\.label))")
                     // Swipe the screen down from the sheet's grabber, as a thumb would — not via the element, which
@@ -147,6 +154,14 @@ final class ResultPageTests: XCTestCase {
                 // XCUITest's own tap a moment later left. Log whether the old sheet is still in the tree right before the tap.
                 let leftover = app.otherElements["ActivityListView"].firstMatch
                 if leftover.exists { print("DIAG| \(route) before the final tap the Share sheet is still in the tree at \(leftover.frame) hittable=\(leftover.isHittable)") }
+                // A sheet a person can still see would be closed before tapping Done. Report it (Manan checks Share sheets
+                // by hand) and swipe it down; Done itself must still leave on the first tap.
+                if leftover.exists && leftover.isHittable {
+                    print("SHARESHEET-UNSURE| \(route): a Share sheet was still on screen before the final tap — check by hand")
+                    app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.62)).press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.98)))
+                    var w = 0; while leftover.exists && leftover.isHittable && w < 8 { sleep(1); w += 1 }
+                    sleep(1)
+                }
                 out.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
                 sleep(1)
                 for label in ["Leave", "Discard", "Close", "Don't Save"] where app.alerts.buttons[label].exists || app.sheets.buttons[label].exists {
