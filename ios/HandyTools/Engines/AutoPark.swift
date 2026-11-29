@@ -384,6 +384,23 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
 
     // MARK: CLLocationManagerDelegate
 
+    /// UI tests (-autoparkfake): the 29 Nov case played through the real catch-up — a pin at the mall from 5 days ago,
+    /// Tenzy closed during the drive home, the drive ending 10 minutes ago in a garage where the best fix logged was
+    /// rough. The motion history is the one the chip would give; everything after that is the real code.
+    private func fakeCatchUp() {
+        let now = Date()
+        ParkStore.save(CLLocationCoordinate2D(latitude: 41.7230, longitude: -88.2040), at: now.addingTimeInterval(-5 * 86_400))   // the mall
+        FixLog.clear()
+        FixLog.add([AutoParkRules.Fix(lat: 41.7100, lng: -88.1700, accuracy: 20, speed: 14, time: now.addingTimeInterval(-900)),   // on the road
+                    AutoParkRules.Fix(lat: 41.7015, lng: -88.1430, accuracy: 35, speed: 6, time: now.addingTimeInterval(-660)),    // turning in
+                    AutoParkRules.Fix(lat: 41.7012, lng: -88.1425, accuracy: 300, speed: 0, time: now.addingTimeInterval(-590))],  // in the garage
+                   now: now)
+        let history: [(start: Date, motion: AutoParkRules.Motion)] = [(now.addingTimeInterval(-1800), .driving), (now.addingTimeInterval(-600), .walking), (now.addingTimeInterval(-300), .still)]
+        guard let end = AutoParkRules.lastDriveEnd(after: ParkStore.date() ?? .distantPast, activities: history) else { return }
+        let log = FixLog.all()
+        if let s = AutoParkRules.spot(stop: end, fixes: log) ?? AutoParkRules.roughSpot(stop: end, fixes: log) { save(s) } else { ParkStore.markMoved(at: end) }
+    }
+
     /// Every fix from the stream: kept in memory for the spot, and in the fix log on disk so a relaunch or the
     /// catch-up still has where the phone was when a drive ended.
     private func ingest(_ locations: [CLLocation]) {
@@ -401,6 +418,7 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
     /// Tenzy wasn't watching — closed by iPhone, restarted, updated — is found in the motion chip's 7-day history, and the
     /// spot is taken from the fix log around that moment. With nothing logged then, the old pin is marked out of date.
     func catchUp() {
+        if Launch.uitest, Launch.args.contains("-autoparkfake") { fakeCatchUp(); return }
         guard Self.isOn, !Launch.uitest, CMMotionActivityManager.isActivityAvailable(), Self.motionAllowed, !tracking else { return }
         let pinAt = ParkStore.date() ?? Date().addingTimeInterval(-7 * 86_400)
         let from = max(pinAt, Date().addingTimeInterval(-7 * 86_400))

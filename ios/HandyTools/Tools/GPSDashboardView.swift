@@ -245,6 +245,8 @@ struct GPSDashboardView: View {
                     UserAnnotation()
                 }
                 .frame(height: 160).clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
+                .accessibilityIdentifier("gps-pin")
+                .accessibilityValue(Launch.uitest ? String(format: "%.4f,%.4f %@ %@", p.latitude, p.longitude, ParkStore.wasAuto ? "auto" : "hand", movedSince == nil ? "current" : "moved") : "")
                 // A new spot redraws the map around it (the map kept showing the old place after a new save, 24 Nov).
                 .id("\(p.latitude),\(p.longitude)")
                 if let parkedAt {
