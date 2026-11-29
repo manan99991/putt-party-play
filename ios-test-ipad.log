@@ -1,10 +1,10 @@
 == ipad (results)
-132 |                     print("DIAG| \(route)\(noScroll ? " (no scroll)" : "") '\(name)' still there after the finger tap at \(out.frame), value=\(String(describing: out.value)) screen=\(UIScreen.main.bounds)")
-133 |                     for line in app.debugDescription.split(separator: "\n").prefix(30) { print("DIAG| after-tap tree \(line.prefix(170))") }
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashing]' passed (1137.576 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (15.819 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (21.630 seconds).
-	 Executed 3 tests, with 0 failures (0 unexpected) in 1175.025 (1175.035) seconds
-	 Executed 3 tests, with 0 failures (0 unexpected) in 1175.025 (1175.036) seconds
-	 Executed 3 tests, with 0 failures (0 unexpected) in 1175.025 (1175.041) seconds
+141 |                     print("DIAG| \(route)\(noScroll ? " (no scroll)" : "") '\(name)' still there after the finger tap at \(out.frame), value=\(String(describing: out.value)) screen=\(UIScreen.main.bounds)")
+142 |                     for line in app.debugDescription.split(separator: "\n").prefix(30) { print("DIAG| after-tap tree \(line.prefix(170))") }
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashing]' passed (1362.113 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (27.621 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (24.085 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1413.819 (1413.836) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1413.819 (1413.837) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1413.819 (1413.839) seconds
 ** TEST SUCCEEDED **
