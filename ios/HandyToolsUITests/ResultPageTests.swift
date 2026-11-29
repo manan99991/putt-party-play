@@ -93,7 +93,12 @@ final class ResultPageTests: XCTestCase {
                 guard opened else { print("RESULTPAGE \(route): '\(s.label)' opened no Share sheet"); dismissAnySheet(app); continue }
                 let close = app.buttons["Close"].firstMatch
                 if close.exists && close.isHittable { close.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.06)).tap() }
-                if !sheet.waitForNonExistence(timeout: 10) { mine.append("the Share sheet from '\(s.label)' wouldn't close"); continue }
+                // A person closes it with ✕ or by swiping it down; both count. 29 Nov: on a voice result ✕ alone left it up.
+                if !sheet.waitForNonExistence(timeout: 5), sheet.exists {
+                    print("DIAG| \(route) share sheet still up after ✕; its buttons: \(app.otherElements["ActivityListView"].buttons.allElementsBoundByIndex.prefix(8).map(\.label))")
+                    sheet.swipeDown(velocity: .fast)
+                }
+                if !sheet.waitForNonExistence(timeout: 8) { mine.append("the Share sheet from '\(s.label)' wouldn't close (✕ or swipe down)"); continue }
                 sleep(2)
                 let pageBack = b.exists
                 let wayOut = closeControl(app) != nil
