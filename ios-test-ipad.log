@@ -1,1 +1,8 @@
 == ipad (results)
+<unknown>:0: error: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashing] : Failed to terminate com.tenzy.toolkit:22843: Failed to terminate com.tenzy.toolkit:0
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashing]' failed (637.215 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (70.336 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (27.147 seconds).
+	 Executed 3 tests, with 1 failure (0 unexpected) in 734.699 (734.737) seconds
+	 Executed 3 tests, with 1 failure (0 unexpected) in 734.699 (734.744) seconds
+	 Executed 3 tests, with 1 failure (0 unexpected) in 734.699 (734.745) seconds
