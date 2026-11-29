@@ -1,4 +1,8 @@
-2026-11-29 10:05:59.840 xcodebuild[97305:227258]  iOSSimulator: 📱<DVTiPhoneSimulator (0x748c575e00), iPhone 17, unknown class, 27.0 (n/a), DCDCF35C-0201-463A-89F5-A1BD72100DF3> unable to connect to "com.apple.instruments.deviceservice.lockdown" (Error Domain=DVTiPhoneSimulatorErrorDomain Code=-1 "Failed to get instruments port for simulator iPhone 17 (DCDCF35C-0201-463A-89F5-A1BD72100DF3)" UserInfo={NSLocalizedDescription=Failed to get instruments port for simulator iPhone 17 (DCDCF35C-0201-463A-89F5-A1BD72100DF3), NSUnderlyingError=0x748c661500 {Error Domain=com.apple.CoreSimulator.SimError Code=405 "Unable to lookup in current state: Shutting Down" UserInfo={NSLocalizedDescription=Unable to lookup in current state: Shutting Down}}})
+2026-11-29 10:19:47.025 xcodebuild[29080:79037] [MT] IDELaunchReport: ffd8d3b8c9d6c1c0:ffd8d3b8c9d6dc80:Launching HandyToolsUITests Finished with error: Invalid device state
+    SimCallingSelector = "installApplication:withOptions:installationInfo:error:";
+2026-11-29 10:19:47.026 xcodebuild[29080:79037] [MT] IDELaunchReport: ffd8d3b8c9d6c1c0:ffd8d3b8c9d6c1c0: Finished with error: Invalid device state
+    SimCallingSelector = "installApplication:withOptions:installationInfo:error:";
+	HandyToolsUITests-Runner encountered an error (Failed to install or launch the test runner. (Underlying Error: Invalid device state. (Underlying Error: The operation couldn’t be completed. (Mach error -308 - (ipc/mig) server died))))
 == main thread when stuck
 never stuck
 == crash reports
