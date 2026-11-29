@@ -29,7 +29,7 @@ final class ResultPageTests: XCTestCase {
     func testToolPages3() { check(Self.slice(Self.tools, 2, of: 4)) }
     func testToolPages4() { check(Self.slice(Self.tools, 3, of: 4)) }
     /// A few of the pages the 29 Nov run flagged, for a quick repro with the DIAG lines (~6 min).
-    func testFlaggedSample() { check(["run-photo-to-pdf", "run-receipt-to-row", "run-where-i-am", "run-id-copy-watermarked", "run-voice-robot"]) }
+    func testFlaggedSample() { check(["run-video-slowmo", "run-video-chat", "speechnotes", "run-photo-to-pdf", "run-voice-robot"]) }
 
     private let finishes = ["run-result", "run-steplog", "idcopy-result", "pdf-size-check", "video-speed-check", "video-size-check", "passport-score"]
     /// Buttons that hand the result somewhere: these are the ones that open a Share sheet.
@@ -130,6 +130,10 @@ final class ResultPageTests: XCTestCase {
             if app.state == .runningForeground, closeControl(app) == nil, mine.isEmpty { mine.append("the way out went off screen before the final tap"); describeTop(app, route) }
             if app.state == .runningForeground, let out = closeControl(app) {
                 let name = out.label
+                // 29 Nov: on every page that had a Share sheet, the first finger tap on Done hit nothing ("touches 0") but
+                // XCUITest's own tap a moment later left. Log whether the old sheet is still in the tree right before the tap.
+                let leftover = app.otherElements["ActivityListView"].firstMatch
+                if leftover.exists { print("DIAG| \(route) before the final tap the Share sheet is still in the tree at \(leftover.frame) hittable=\(leftover.isHittable)") }
                 out.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
                 sleep(1)
                 for label in ["Leave", "Discard", "Close", "Don't Save"] where app.alerts.buttons[label].exists || app.sheets.buttons[label].exists {
@@ -140,9 +144,15 @@ final class ResultPageTests: XCTestCase {
                 if !left, out.exists {
                     print("DIAG| \(route)\(noScroll ? " (no scroll)" : "") '\(name)' still there after the finger tap at \(out.frame), value=\(String(describing: out.value)) screen=\(UIScreen.main.bounds)")
                     for line in app.debugDescription.split(separator: "\n").prefix(30) { print("DIAG| after-tap tree \(line.prefix(170))") }
-                    out.tap()   // XCUITest's own tap, for comparison
-                    sleep(2)
-                    print("DIAG| \(route) after XCUITest's own tap: exists=\(out.exists) value=\(out.exists ? String(describing: out.value) : "gone")")
+                    print("DIAG| \(route) Share sheet in the tree after the tap: \(leftover.exists)")
+                    // A second real finger tap first: if it leaves, a person's first tap on Done gets eaten — an app bug.
+                    if out.exists { out.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap(); sleep(2) }
+                    print("DIAG| \(route) after a second finger tap: exists=\(out.exists) value=\(out.exists ? String(describing: out.value) : "gone")")
+                    if out.exists {
+                        out.tap()   // XCUITest's own tap, for comparison
+                        sleep(2)
+                        print("DIAG| \(route) after XCUITest's own tap: exists=\(out.exists) value=\(out.exists ? String(describing: out.value) : "gone")")
+                    }
                 }
                 let home = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'home-'")).firstMatch
                 if !left || !home.waitForExistence(timeout: 10) {

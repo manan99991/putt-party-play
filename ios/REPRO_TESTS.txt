@@ -1,3 +1,4 @@
-# 29 Nov: Ship run 46224225980 — on 4 flow result pages the closed Share sheet stayed in the tree with a normal frame,
-# no buttons, off screen; the old check called it open. New check: open = touchable, has buttons, or covers the page.
+# 29 Nov: Ship run 46232268542 — on every page that had a Share sheet (video results, speechnotes) the first finger tap
+# on Done/Back hit nothing ("touches 0"), but XCUITest's own tap left. Diagnostics: is the sheet still in the tree, and
+# does a second real finger tap leave? If it does, a person's first tap gets eaten — an app bug to fix.
 HandyToolsUITests/ResultPageTests/testFlaggedSample
