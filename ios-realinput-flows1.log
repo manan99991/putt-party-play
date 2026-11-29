@@ -36,9 +36,17 @@ REALINPUT portal-photo: result (run-result)
 REALINPUT memo-to-notes: result (run-steplog)
 REALINPUT memo-to-tasks: result (run-steplog)
 REALINPUT qr-safe: result (run-steplog)
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/RealInputTests.swift:83: error: -[HandyToolsUITests.RealInputTests testFirstHalfOfFlowsRunOnRealFiles] : Failed to terminate com.tenzy.toolkit:44548: Failed to terminate com.tenzy.toolkit:0
-Test Case '-[HandyToolsUITests.RealInputTests testFirstHalfOfFlowsRunOnRealFiles]' failed (1260.649 seconds).
-	 Executed 1 test, with 1 failure (0 unexpected) in 1260.649 (1260.677) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 1260.649 (1260.685) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 1260.649 (1260.688) seconds
-** TEST EXECUTE FAILED **
+REALINPUT sign-to-english: result (run-result)
+REALINPUT page-to-pdf: result (run-steplog)
+REALINPUT page-summary: result (run-steplog)
+REALINPUT listen-later: result (run-result)
+REALINPUT pdf-email: result (run-result)
+REALINPUT pdf-join: result (run-result)
+REALINPUT pdf-first-page: result (run-result)
+REALINPUT video-story: result (run-result)
+REALINPUT video-gif: result (run-result)
+Test Case '-[HandyToolsUITests.RealInputTests testFirstHalfOfFlowsRunOnRealFiles]' passed (1620.792 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 1620.792 (1620.836) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 1620.792 (1620.838) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 1620.792 (1620.840) seconds
+** TEST EXECUTE SUCCEEDED **
