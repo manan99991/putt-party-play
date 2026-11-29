@@ -1,2 +1,2 @@
-HandyToolsTests/FaceEngineTests
 HandyToolsTests/FaceFunTests
+HandyToolsTests/FaceEngineTests
