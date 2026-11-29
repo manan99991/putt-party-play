@@ -51,7 +51,7 @@ jobs:
           c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith(dev)]
           c.sort(key=lambda x:x["name"]); print(c[-1]["udid"])' "$DEV")
           ONLY=$(grep -v '^#' REPRO_TESTS.txt | sed '/^$/d' | sed 's/^/-only-testing:/' | tr '\n' ' ')
-          echo "simulator=$DEV $UDID tests=$ONLY"
+          echo "simulator=$DEV $UDID tests=$ONLY"; xcrun simctl list devices | grep "$UDID" || true; xcodebuild -version | head -1
           # Boot and settle the simulator first: a cold one makes the UI test runner stall before any test starts.
           xcrun simctl bootstatus "$UDID" -b || xcrun simctl boot "$UDID" || true
           for p in camera microphone photos location contacts; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done

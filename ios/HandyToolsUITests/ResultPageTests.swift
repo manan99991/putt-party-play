@@ -29,7 +29,7 @@ final class ResultPageTests: XCTestCase {
     func testToolPages3() { check(Self.slice(Self.tools, 2, of: 4)) }
     func testToolPages4() { check(Self.slice(Self.tools, 3, of: 4)) }
     /// A few of the pages the 29 Nov run flagged, for a quick repro with the DIAG lines (~6 min).
-    func testFlaggedSample() { check(["brief", "pdfsign", "warranty", "run-voice-robot", "run-meeting-email", "run-photo-sell"]) }
+    func testFlaggedSample() { check(["noscroll:run-meeting-email", "run-meeting-email", "noscroll:brief", "run-voice-robot"]) }
 
     private let finishes = ["run-result", "run-steplog", "idcopy-result", "pdf-size-check", "video-speed-check", "video-size-check", "passport-score"]
     /// Buttons that hand the result somewhere: these are the ones that open a Share sheet.
@@ -42,7 +42,10 @@ final class ResultPageTests: XCTestCase {
     private func check(_ routes: [String]) {
         continueAfterFailure = true
         var problems: [String] = []
-        for route in routes {
+        for entry in routes {
+            // "noscroll:" — the control: no scrolling and no Share, just the finger tap on the way out (29 Nov).
+            let noScroll = entry.hasPrefix("noscroll:")
+            let route = noScroll ? String(entry.dropFirst("noscroll:".count)) : entry
             let began = Date()
             let app = XCUIApplication()
             app.launchArguments = ["-route", route, "-uitest", "-sample", "-pushroute"]
@@ -56,7 +59,7 @@ final class ResultPageTests: XCTestCase {
 
             // 1. Scroll to the bottom: the way out stays on screen the whole way.
             if closeControl(app) == nil { mine.append("no Done / Close / back on the page"); describeTop(app, route) }
-            for n in 1...4 where mine.isEmpty {
+            for n in 1...4 where mine.isEmpty && !noScroll {
                 app.swipeUp(); sleep(1)
                 if app.state != .runningForeground { app.activate(); _ = app.wait(for: .runningForeground, timeout: 10); break }
                 if closeControl(app) == nil { mine.append("the way out went off screen after scrolling down \(n) time(s)"); snap(app, "\(route) — no way out after scrolling"); describeTop(app, route) }
@@ -66,13 +69,13 @@ final class ResultPageTests: XCTestCase {
             var seen = Set<String>()
             var shares: [(id: String, label: String)] = []
             for pass in 0..<2 {
-                if pass == 1 { for _ in 0..<5 { app.swipeDown() } ; sleep(1) }
+                if pass == 1, !noScroll { for _ in 0..<5 { app.swipeDown() } ; sleep(1) }
                 for b in app.buttons.matching(sharePredicate).allElementsBoundByIndex where b.exists {
                     let key = b.identifier.isEmpty ? b.label : b.identifier
                     if !key.isEmpty, seen.insert(key).inserted { shares.append((b.identifier, b.label)) }
                 }
             }
-            for s in shares.prefix(4) where app.state == .runningForeground {
+            for s in shares.prefix(noScroll ? 0 : 4) where app.state == .runningForeground {
                 let b = s.id.isEmpty ? app.buttons[s.label].firstMatch : app.buttons[s.id].firstMatch
                 guard b.exists else { continue }
                 var tries = 0
@@ -102,7 +105,7 @@ final class ResultPageTests: XCTestCase {
             }
 
             // 3. A finger tap on the way out leaves the page — tapped with the page scrolled down, where a thumb is.
-            if app.state == .runningForeground { for _ in 0..<3 { app.swipeUp() }; sleep(3) }   // let the scroll come to rest
+            if app.state == .runningForeground, !noScroll { for _ in 0..<3 { app.swipeUp() }; sleep(3) }   // let the scroll come to rest
             if app.state == .runningForeground, closeControl(app) == nil, mine.isEmpty { mine.append("the way out went off screen before the final tap"); describeTop(app, route) }
             if app.state == .runningForeground, let out = closeControl(app) {
                 let name = out.label
@@ -113,7 +116,13 @@ final class ResultPageTests: XCTestCase {
                 }
                 // Left = the way out itself is gone and Home is there (Home sits under a pushed page, so it alone proves nothing).
                 let left = out.waitForNonExistence(timeout: 10)
-                if !left, out.exists { print("DIAG| \(route) '\(name)' still there after the tap, value=\(String(describing: out.value))") }
+                if !left, out.exists {
+                    print("DIAG| \(route)\(noScroll ? " (no scroll)" : "") '\(name)' still there after the finger tap at \(out.frame), value=\(String(describing: out.value)) screen=\(UIScreen.main.bounds)")
+                    for line in app.debugDescription.split(separator: "\n").prefix(30) { print("DIAG| after-tap tree \(line.prefix(170))") }
+                    out.tap()   // XCUITest's own tap, for comparison
+                    sleep(2)
+                    print("DIAG| \(route) after XCUITest's own tap: exists=\(out.exists) value=\(out.exists ? String(describing: out.value) : "gone")")
+                }
                 let home = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'home-'")).firstMatch
                 if !left || !home.waitForExistence(timeout: 10) {
                     mine.append("tapping '\(name)' didn't leave the page")
