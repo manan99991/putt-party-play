@@ -608,7 +608,10 @@ struct HomeView: View {
     @State private var tab: RootTab = RootTab.from(route: Launch.route)
     @State private var search = ""
     @FocusState private var searching: Bool
-    @State private var path: [String] = Launch.route.flatMap { r in
+    @State private var path: [String] = Launch.args.contains("-pushroute") ? [] : Self.routePath
+    /// The page a -route launch opens. With -pushroute (the result-page check) it is pushed once Home is up, the way a
+    /// tap opens it: a stack that starts already holding the page showed it with no bar and no back arrow (29 Nov).
+    private static let routePath: [String] = Launch.route.flatMap { r in
         // The old Tools / Build tabs are pages now. Checked first: the screenshot list still names them as tabs, and
         // that left a launch on "tools" or "build" on the tab with no page (25 Nov tests).
         if let p = RootTab.page(for: r) { return [p] }
@@ -694,6 +697,9 @@ struct HomeView: View {
             .toolbar(.hidden, for: .navigationBar)
             .onChange(of: path) { _, p in searching = false; if p.last == "paywall" { path.removeLast(); showPaywall = true } }
             .onAppear {
+                if Launch.args.contains("-pushroute"), path.isEmpty, !Self.routePath.isEmpty {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { path = Self.routePath }
+                }
                 if Launch.route == "paywall" { showPaywall = true }
                 if Launch.route == "explore" { path = ["explore"] }
                 if ToolSchedules.hasPending { path = ["builder"] }   // launched by tapping a tool reminder

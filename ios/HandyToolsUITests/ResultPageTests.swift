@@ -45,7 +45,7 @@ final class ResultPageTests: XCTestCase {
         for route in routes {
             let began = Date()
             let app = XCUIApplication()
-            app.launchArguments = ["-route", route, "-uitest", "-sample"]
+            app.launchArguments = ["-route", route, "-uitest", "-sample", "-pushroute"]
             app.launch()
             guard app.wait(for: .runningForeground, timeout: 30) else { problems.append("\(route): didn't open"); continue }
             waitForTheResult(app, route: route)
@@ -101,7 +101,9 @@ final class ResultPageTests: XCTestCase {
                 }
             }
 
-            // 3. A finger tap on the way out leaves the page.
+            // 3. A finger tap on the way out leaves the page — tapped with the page scrolled down, where a thumb is.
+            if app.state == .runningForeground { for _ in 0..<3 { app.swipeUp() }; sleep(1) }
+            if app.state == .runningForeground, closeControl(app) == nil, mine.isEmpty { mine.append("the way out went off screen before the final tap"); describeTop(app, route) }
             if app.state == .runningForeground, let out = closeControl(app) {
                 let name = out.label
                 out.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
@@ -109,8 +111,11 @@ final class ResultPageTests: XCTestCase {
                 for label in ["Leave", "Discard", "Close", "Don't Save"] where app.alerts.buttons[label].exists || app.sheets.buttons[label].exists {
                     (app.alerts.buttons[label].exists ? app.alerts.buttons[label] : app.sheets.buttons[label]).firstMatch.tap(); break
                 }
+                // Left = the way out itself is gone and Home is there (Home sits under a pushed page, so it alone proves nothing).
+                let left = out.waitForNonExistence(timeout: 10)
+                if !left, out.exists { print("DIAG| \(route) '\(name)' still there after the tap, value=\(String(describing: out.value))") }
                 let home = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'home-'")).firstMatch
-                if !home.waitForExistence(timeout: 10) {
+                if !left || !home.waitForExistence(timeout: 10) {
                     mine.append("tapping '\(name)' didn't leave the page")
                     snap(app, "\(route) — after tapping \(name)")
                 }
@@ -142,7 +147,14 @@ final class ResultPageTests: XCTestCase {
     /// The page's way out, as a person sees it: Done, Close, or the back arrow at the top left. Any hittable one counts
     /// (28 Nov run: a result card's own off-screen "Done" was picked over the pinned one, and every tool page's back
     /// arrow was missed because the bar query came back empty on this simulator).
+    ///
+    /// 29 Nov: the pinned Done (its value reads "taps N…") sits above the scrolling page, so once the page scrolls the
+    /// content beneath it makes XCUITest's accessibility hit-test say "not hittable" though a finger lands on Done. It
+    /// counts when it is on screen; step 3 then proves it with a real finger tap, scrolled down, that must leave the page.
     private func closeControl(_ app: XCUIApplication) -> XCUIElement? {
+        let win = app.windows.firstMatch.frame
+        let pinned = app.buttons.matching(NSPredicate(format: "label == 'Done' AND value BEGINSWITH 'taps'")).allElementsBoundByIndex
+        if let b = pinned.first(where: { $0.exists && $0.frame.minY >= win.minY && $0.frame.maxY <= win.maxY && $0.frame.height > 20 }) { return b }
         for label in ["Done", "Close"] {
             if let b = app.buttons.matching(NSPredicate(format: "label == %@ OR identifier == %@", label, label)).allElementsBoundByIndex.first(where: { $0.exists && $0.isHittable }) { return b }
         }
