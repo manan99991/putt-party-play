@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ios-check-${{ github.ref }}
+  group: ios-buildcheck-${{ github.ref }}   # not ios-check-: that is ios.yml's group, and pushes here cancelled full test runs (29 Nov, twice)
   cancel-in-progress: true
 
 jobs:
