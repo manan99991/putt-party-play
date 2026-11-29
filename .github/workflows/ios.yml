@@ -163,6 +163,37 @@ jobs:
   # Per-tool flow tests — informational only. Nothing `needs` this job and it is allowed to fail
   # (continue-on-error), so a flaky synthetic-input flake here NEVER blocks TestFlight or the store
   # submit. It still runs on every push for visibility (failures surface as annotations).
+  # 29 Nov: every test job used to build the app and its tests itself before running a test: 10-28 min of each job
+  # (unit's 3 tests: 28 min of building, 0.04 s of testing), on 17 Macs per push. Build them once here; every test
+  # job downloads the build and only runs tests.
+  testbuild:
+    if: "${{ !contains(github.event.head_commit.message, 'Ship-Store=YES') && !contains(github.event.head_commit.message, 'Ship-Stage=YES') }}"
+    runs-on: xcode-27
+    timeout-minutes: 60
+    defaults:
+      run: { working-directory: ios }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+      - name: Generate project
+        run: |
+          set -o pipefail
+          { brew install xcodegen && xcodegen generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools; } 2>&1 | tail -3
+      - name: Build the app and its tests once, for every test job
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath DD \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation \
+            2>&1 | tee testbuild.log | grep -E "error:|\*\* .*(SUCCEEDED|FAILED)" || true
+          grep -q "TEST BUILD SUCCEEDED" testbuild.log
+          ls DD/Build/Products
+          tar -C DD/Build -czf testbuild.tgz Products
+          ls -lh testbuild.tgz
+      - uses: actions/upload-artifact@v4
+        with: { name: testbuild, path: ios/testbuild.tgz, retention-days: 2, compression-level: 0 }
+
   flowtests:
     # On-demand only: this informational job no longer competes for a macOS runner on every push,
     # so the critical build + test jobs acquire runners faster while GitHub's shared macOS pool is
@@ -221,6 +252,7 @@ jobs:
   # The test gate, split four ways so the parts run at the same time on separate Macs (one after another they took
   # 62 min + the iPad pass). Nothing is dropped: the upload waits for every part, as before.
   tests:
+    needs: [testbuild]
     if: "${{ !contains(github.event.head_commit.message, 'Ship-Store=YES') && !contains(github.event.head_commit.message, 'Ship-Stage=YES') }}"
     runs-on: xcode-27
     timeout-minutes: 90
@@ -230,21 +262,16 @@ jobs:
         # 28 Nov: split across machines so the slowest part is ~20 min, not ~60 (smoke was 42 min, flows 60).
         # `split: "Class k n"` runs every n-th test of that class, starting with the k-th.
         include:
-          - part: unit
+          # 29 Nov: unit (seconds of tests), camera and flows (~3 min each) share one Mac now that none of them builds.
+          - part: quick
             device: iPhone
-            only: "-only-testing:HandyToolsTests"
+            only: "-only-testing:HandyToolsTests -only-testing:HandyToolsUITests/CameraButtonTests -only-testing:HandyToolsUITests/LiveToolTests -only-testing:HandyToolsUITests/MultiPhotoTests"
           - part: smoke
             device: iPhone
             only: "-only-testing:HandyToolsUITests/ToolSmokeTests"
           - part: controls
             device: iPhone
             only: "-only-testing:HandyToolsUITests/ToolControlsReachableTests"
-          - part: camera
-            device: iPhone
-            only: "-only-testing:HandyToolsUITests/CameraButtonTests"
-          - part: flows
-            device: iPhone
-            only: "-only-testing:HandyToolsUITests/LiveToolTests -only-testing:HandyToolsUITests/MultiPhotoTests"
           - part: promise1
             device: iPhone
             split: "PromiseTests 1 3"
@@ -263,10 +290,10 @@ jobs:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
       - run: sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
-      - name: Generate project
-        run: |
-          set -o pipefail
-          { brew install xcodegen && xcodegen generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools; } 2>&1 | tail -3
+      - uses: actions/download-artifact@v4
+        with: { name: testbuild, path: ios }
+      - name: Unpack the shared build
+        run: mkdir -p DD/Build && tar -C DD/Build -xzf testbuild.tgz && ls DD/Build/Products/*.xctestrun
       - name: Test — ${{ matrix.part }} (gates the deploy)
         timeout-minutes: 80
         env: { DEVICE: "${{ matrix.device }}", ONLY: "${{ matrix.only }}", SPLIT: "${{ matrix.split }}" }
@@ -297,12 +324,11 @@ jobs:
             [ "$try" = 3 ] && { echo "::error::the simulator wouldn't boot after three tries"; exit 1; }
           done
           for p in camera microphone photos location contacts; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
-          xcodebuild test -project HandyTools.xcodeproj -scheme HandyTools -destination "id=$UDID" $ONLY \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation \
+          xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$UDID" $ONLY \
             -resultBundlePath TestResults.xcresult \
-            2>&1 | tee test.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)|BUILD|WAIT\||DIAG\|" || true
+            2>&1 | tee test.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (EXECUTE )?(SUCCEEDED|FAILED)|BUILD|WAIT\||DIAG\|" || true
           grep -E "error:|Test Case .*failed|failed - " test.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
-          grep -q "TEST SUCCEEDED" test.log || { echo "== last lines"; tail -60 test.log; exit 1; }
+          grep -qE "TEST (EXECUTE )?SUCCEEDED" test.log || { echo "== last lines"; tail -60 test.log; exit 1; }
       # A failed UI test keeps its screenshots, so what the screen really showed can be looked at, not guessed.
       - name: Keep failure screenshots
         if: failure()
@@ -333,7 +359,7 @@ jobs:
     # breaks, not at upload time. Three machines at once (~50 min instead of ~1 h 50).
     # It waits for the quick tests, so those get the Macs first (the account runs ~5 Macs at once) and answer in
     # ~30-40 min; a run whose quick tests fail doesn't spend an hour of Macs on this.
-    needs: [tests]
+    needs: [testbuild, tests]
     if: "${{ !contains(github.event.head_commit.message, 'Ship-Store=YES') && !contains(github.event.head_commit.message, 'Ship-Stage=YES') }}"
     runs-on: xcode-27
     timeout-minutes: 120
@@ -364,8 +390,10 @@ jobs:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
       - run: sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
-      - name: Generate project
-        run: brew install xcodegen >/dev/null && xcodegen generate
+      - uses: actions/download-artifact@v4
+        with: { name: testbuild, path: ios }
+      - name: Unpack the shared build
+        run: mkdir -p DD/Build && tar -C DD/Build -xzf testbuild.tgz && ls DD/Build/Products/*.xctestrun
       # 23 Nov: 105 min stopped it mid-run with nothing wrong. Measured alone, every tool took 30-61 s (66 tools, 40 min);
       # with the ~20 min build and the ~55 min flow tests that is ~115 min. 150 leaves room; a tool that truly hangs
       # still fails (each tool's time is in its TOOLINPUT line).
@@ -389,10 +417,7 @@ jobs:
             [ "$try" = 3 ] && { echo "::error::the simulator wouldn't boot after three tries"; exit 1; }
           done
           for p in camera microphone photos location; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
-          xcodebuild build-for-testing -project HandyTools.xcodeproj -scheme HandyTools -destination "id=$UDID" \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation 2>&1 | tail -3
-          xcodebuild test-without-building -project HandyTools.xcodeproj -scheme HandyTools -destination "id=$UDID" \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation \
+          xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$UDID" \
             $ONLY \
             2>&1 | tee realinput.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (EXECUTE )?(SUCCEEDED|FAILED)|REALINPUT|TOOLINPUT|RESULTPAGE|WAYSOUT\||DIAG\|" || true
           grep -qE "TEST (EXECUTE )?SUCCEEDED" realinput.log
