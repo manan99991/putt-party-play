@@ -170,6 +170,9 @@ class People(val step: Double, val maskW: Int, val maskH: Int, val masks: List<B
             val fps = if (frameCount > 0 && total > 0) frameCount / total else 0.0
             val n = FaceEngine.SIDE
             val outMasks = ArrayList<ByteArray>(); val outFaces = ArrayList<List<FaceSpot>>(); val outParts = ArrayList<Parts>()
+            val fallback = if (faces) FaceDetection.getClient(FaceDetectorOptions.Builder()
+                .setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_FAST)
+                .setLandmarkMode(FaceDetectorOptions.LANDMARK_MODE_ALL).setMinFaceSize(0.05f).build()) else null
             try {
                 for (i in 0 until count) {
                     ensureActive()
@@ -179,7 +182,13 @@ class People(val step: Double, val maskW: Int, val maskH: Int, val masks: List<B
                     val small = if (k < 1) Bitmap.createScaledBitmap(frame, max(1, (frame.width * k).roundToInt()), max(1, (frame.height * k).roundToInt()), true) else frame
                     if (small !== frame) frame.recycle()
                     val look = engine.step(small, t, wantParts = masks || parts)
-                    if (faces) outFaces.add(look.meshes.map { FaceEngine.spot(it, small.width, small.height) }.sortedByDescending { it.size }.take(2))
+                    if (faces) {
+                        var spots = look.meshes.map { FaceEngine.spot(it, small.width, small.height) }
+                        // 30 Nov, Manan's real video: a face across the room was a head to the engine but got no face
+                        // mesh, so the stickers drew nothing. Then the plain face finder places it.
+                        if (spots.isEmpty()) spots = fallback?.let { mlFaces(it, small) }.orEmpty()
+                        outFaces.add(spots.sortedByDescending { it.size }.take(2))
+                    }
                     val p = look.parts
                     if (p != null) {
                         if (masks) outMasks.add(ByteArray(n * n) { j -> ((1 - p[j * 6]).coerceIn(0f, 1f) * 255f).roundToInt().toByte() })
@@ -190,9 +199,24 @@ class People(val step: Double, val maskW: Int, val maskH: Int, val masks: List<B
                     small.recycle()
                     progress((i + 1).toDouble() / count)
                 }
-            } finally { r.release() }
+            } finally { r.release(); fallback?.close() }
             if (outMasks.isEmpty() && outFaces.isEmpty() && outParts.isEmpty()) return@withContext null
             People(step, n, n, outMasks, fillGaps(outFaces, step), outParts)
+        }
+
+        /** Faces from ML Kit's finder in one picture, the way the engine's are given (shares of the picture). */
+        private fun mlFaces(finder: com.google.mlkit.vision.face.FaceDetector, small: Bitmap): List<FaceSpot> {
+            val found = runCatching { Tasks.await(finder.process(InputImage.fromBitmap(small, 0))) }.getOrNull().orEmpty()
+            val w = small.width.toFloat(); val h = small.height.toFloat()
+            return found.map { f ->
+                val b = f.boundingBox
+                fun lm(k: Int) = f.getLandmark(k)?.position?.let { Spot(it.x / w, it.y / h) }
+                val eyes = listOf(FaceLandmark.LEFT_EYE, FaceLandmark.RIGHT_EYE).mapNotNull { lm(it) }
+                val mouthParts = listOf(FaceLandmark.MOUTH_LEFT, FaceLandmark.MOUTH_RIGHT, FaceLandmark.MOUTH_BOTTOM).mapNotNull { lm(it) }
+                val mouth = if (mouthParts.size >= 2) Spot(mouthParts.map { it.x }.average().toFloat(), mouthParts.map { it.y }.average().toFloat()) else null
+                FaceSpot(b.exactCenterX() / w, b.exactCenterY() / h, max(b.width(), b.height()) / w, eyes,
+                    (-f.headEulerAngleZ * Math.PI / 180).toFloat(), mouth, lm(FaceLandmark.NOSE_BASE))
+            }
         }
 
         private fun frameAt(r: MediaMetadataRetriever, t: Double, fps: Double, frameCount: Int): Bitmap? {

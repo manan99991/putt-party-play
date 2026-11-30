@@ -123,6 +123,12 @@ vec4 pick(vec2 px) { return texture2D(uTexSampler, clamp(px / uSize, 0.0, 1.0));
 vec2 down(vec2 px) { return vec2(px.x / uSize.x, 1.0 - px.y / uSize.y); }
 float personAt(vec2 px) { return uHasMask > 0.5 ? texture2D(uMask, vec2(px.x / uSize.x, 1.0 - px.y / uSize.y)).r : 1.0; }
 
+float headCore(vec2 p, vec4 A, vec4 B) {
+  if (B.w < 5.5) return 0.0;
+  float grown = A.z / ((1.0 + B.y) * 0.95) * B.y;
+  return 1.0 - smoothstep(0.72, 0.88, length(p - A.xy) / max(grown, 1.0));
+}
+
 vec2 into(vec2 p, float c, float s) { return vec2(c * p.x + s * p.y, -s * p.x + c * p.y); }
 vec2 outof(vec2 q, float c, float s) { return vec2(c * q.x - s * q.y, s * q.x + c * q.y); }
 
@@ -316,6 +322,9 @@ void main() {
   // still. The head is hair + face skin from the parts map, read where the grown head came from.
   if (uBigHead > 0.5 && uHasParts > 0.5) {
     float h = clamp((texture2D(uHair, down(q)).r + texture2D(uSkinTex, down(q)).r) * 4.0 - 0.4, 0.0, 1.0);
+    // 30 Nov real video: a small head is only a few soft pixels in the parts map (see-through). The grown head's own
+    // round core is always solid: the head was radius / ((1 + k) * 0.95) across, now k times that.
+    h = max(h, headCore(p, uA0, uB0)); h = max(h, headCore(p, uA1, uB1));
     px = mix(pick(p), px, h);
   }
   vec3 col = px.rgb * baldShade;
