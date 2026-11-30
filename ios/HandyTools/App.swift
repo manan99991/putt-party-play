@@ -743,7 +743,7 @@ struct HomeView: View {
             .onAppear { DispatchQueue.main.async { OpenFromAlert.screenIsListening() } }
             .overlay(alignment: .topLeading) {
                 // UI tests read which page is showing (a tapped alert must land on its own page).
-                if Launch.uitest { Color.clear.frame(width: 8, height: 8).accessibilityElement().accessibilityLabel(path.last ?? tab.rawValue).accessibilityIdentifier("current-page").allowsHitTesting(false) }
+                if Launch.uitest || UserDefaults.standard.bool(forKey: "uitest.marker") { Color.clear.frame(width: 8, height: 8).accessibilityElement().accessibilityLabel(path.last ?? tab.rawValue).accessibilityIdentifier("current-page").allowsHitTesting(false) }
             }
             .onReceive(NotificationCenter.default.publisher(for: .showSetup)) { _ in if !(Launch.route?.hasPrefix("onboarding") ?? false) { path = ["setup"] } }
             .sheet(isPresented: $showPaywall) {

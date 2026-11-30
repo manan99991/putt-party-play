@@ -83,13 +83,14 @@ final class ToolNotifications: NSObject, UNUserNotificationCenterDelegate {
     func install() {
         UNUserNotificationCenter.current().delegate = self
         UNUserNotificationCenter.current().setNotificationCategories([MedSchedule.registerCategory(), DayDiary.registerCategory(), DayDiary.savedCategoryDef(), ContactPlans.registerCategory()])
-        // UI tests (-sendalert <page>): an alert for that page in 4 s, to be tapped from the Lock Screen with Tenzy closed.
+        // UI tests (-sendalert <page>): an alert for that page in 12 s (after the test has closed Tenzy; a shorter wait fired while Tenzy was still open and showed no banner), to be tapped from the Lock Screen with Tenzy closed.
         if Launch.uitest, let i = Launch.args.firstIndex(of: "-sendalert"), Launch.args.indices.contains(i + 1) {
             let c = UNMutableNotificationContent()
+            UserDefaults.standard.set(true, forKey: "uitest.marker")   // the tap relaunches Tenzy with no arguments: keep the page marker on
             c.title = "Test alert"; c.body = "Opens \(Launch.args[i + 1])"; c.userInfo = ["open": Launch.args[i + 1]]
             UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in
                 UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "uitest-open", content: c,
-                    trigger: UNTimeIntervalNotificationTrigger(timeInterval: 4, repeats: false)))
+                    trigger: UNTimeIntervalNotificationTrigger(timeInterval: 12, repeats: false)))
             }
         }
         // Top up dated medication alerts (they're scheduled two weeks ahead) every launch.
