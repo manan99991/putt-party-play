@@ -50,12 +50,27 @@ extension FaceFun {
         return Scene(faces: found, body: b, person: needsPerson(id) && !found.isEmpty ? person() : nil)
     }
 
+    /// The effects that bend the face (they pop and pulse; the stickers and colour effects stay steady).
+    static let warpIDs: Set<String> = ["bigmouth", "bigeyes", "tinyface", "squish", "pinch", "longchin", "chipmunk", "stretchy", "tinybody"]
+
+    /// How hard a face warp is pushed at time `t`: a bouncy pop-in (overshooting a little), then a steady pulse.
+    static func punch(_ t: Double) -> Double {
+        let enter = 0.5
+        if t < enter {
+            let x = max(0, t) / enter - 1, c1 = 1.70158, c3 = c1 + 1
+            return 0.35 + 0.65 * (1 + c3 * x * x * x + c1 * x * x)      // ease-out-back: 0.35 → about 1.1 → 1
+        }
+        return 1.04 + 0.12 * sin((t - enter) * 2 * .pi * 1.3)           // 0.92 … 1.16
+    }
+
     // MARK: - One frame
 
     /// `id` on every face in `scene`. `amount` 0…1 is how far to take it; `t` (seconds) makes a few of them move.
     static func apply(_ id: String, to img: CIImage, scene: Scene, t: Double, amount: Double, memory: Memory? = nil) -> CIImage {
         let rect = img.extent
-        let a = CGFloat(min(1, max(0, amount))), tt = CGFloat(t)
+        // 30 Nov (Manan: "not deep enough and funny enough"): the face warps no longer sit still. They pop in with a
+        // bounce over the first half second, then breathe with a beat, and reach further at the top of each pulse.
+        let a = CGFloat(min(1, max(0, amount))) * (warpIDs.contains(id) ? CGFloat(punch(t)) : 1), tt = CGFloat(t)
         func s(_ lo: CGFloat, _ hi: CGFloat) -> CGFloat { lo + (hi - lo) * a }
         func both(_ v: CGFloat) -> CGVector { CGVector(dx: v, dy: v) }
         switch id {

@@ -33,3 +33,14 @@ final class RealPeopleTests: XCTestCase {
         XCTAssertTrue(FaceFun.onlyRealPeople([statue], person: m).isEmpty, "a face with no person under it gets no effect")
     }
 }
+
+/// 30 Nov: face warps pop in and pulse instead of sitting still.
+final class WarpPunchTests: XCTestCase {
+    func testWarpsPopInThenPulseWithoutEverVanishingOrTearing() {
+        XCTAssertLessThan(FaceFun.punch(0), 0.4, "starts small")
+        XCTAssertGreaterThan((0...50).map { FaceFun.punch(Double($0) / 100) }.max() ?? 0, 1.0, "overshoots on the way in")
+        let later = (0..<300).map { FaceFun.punch(0.5 + Double($0) / 100) }
+        XCTAssertGreaterThan(later.min() ?? 0, 0.85); XCTAssertLessThan(later.max() ?? 9, 1.2)
+        XCTAssertTrue(FaceFun.warpIDs.isSubset(of: Set(FaceFun.effects.map(\.id))), "every pulsing id is a real effect")
+    }
+}
