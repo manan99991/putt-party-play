@@ -982,6 +982,7 @@ struct BuilderView: View {
             if !shownCards.isEmpty { ForYouCards(cards: shownCards) { Task { await loadForYou() } } }
             popularRow
             browseCard
+            morePowerRow
         }
         .onAppear { refreshClipKind() }
         .onChange(of: scenePhase) { _, p in if p == .active { refreshClipKind(); Task { await loadForYou() } } }
@@ -1076,6 +1077,52 @@ struct BuilderView: View {
             }
         }
     }
+    /// Under the categories (Manan, 30 Nov: "empty space at the bottom — add good options that don't repeat"): eight helpers
+    /// that aren't among Most loved and that people often don't know to look for, then the daily autoruns. Nothing shown
+    /// here is shown above it.
+    private var morePowerRow: some View {
+        let above = Set(HomePicks.current { id in TOOLS.first { $0.id == id }.map { t in (L(t.name), t.icon, HomeShelves.shelf(of: t.id)?.hex ?? 0x7B5CFF) } }.map(\.id))
+        let more: [HomePicks.Pick] = [
+            HomePicks.Pick(id: "identify", title: "What is it?", icon: "viewfinder.circle.fill", hex: 0x10B981),
+            HomePicks.Pick(id: "memory", title: "Find a photo", icon: "magnifyingglass", hex: 0x8B5CF6),
+            HomePicks.Pick(id: "shield", title: "Scam check", icon: "shield.lefthalf.filled", hex: 0xEF4444),
+            HomePicks.Pick(id: "menu", title: "Read a menu", icon: "fork.knife", hex: 0xF59E0B),
+            HomePicks.Pick(id: "studio", title: "Fix a photo", icon: "wand.and.stars", hex: 0xEC4899),
+            HomePicks.Pick(id: "speechnotes", title: "Voice notes", icon: "waveform.and.mic", hex: 0x06B6D4),
+            HomePicks.Pick(id: "celebrate", title: "Video Studio", icon: "sparkles.tv.fill", hex: 0x7B5CFF),
+            HomePicks.Pick(id: "fitit", title: "Shrink a file", icon: "square.resize.down", hex: 0x3B82F6),
+        ].filter { !above.contains($0.id) && TOOLS.contains { t in t.id == $0.id } }
+        return VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            SectionLabel(text: "More power", icon: "bolt.fill")
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
+                ForEach(more) { p in
+                    Button { NotificationCenter.default.post(name: .openTool, object: p.id, userInfo: ["from": "builder"]) } label: {
+                        HomePickTile(pick: p, locked: !storeState.isPremium && (TOOLS.first { $0.id == p.id }?.pro ?? false), height: pickHeight)
+                    }
+                    .buttonStyle(.plain).accessibilityIdentifier("more-\(p.id)")
+                }
+            }
+            NavigationLink(value: "smartruns") {
+                HStack(spacing: HandySpacing.s12) {
+                    Image(systemName: "bolt.badge.clock.fill").font(.system(size: 18, weight: .bold)).foregroundStyle(.white)
+                        .frame(width: 40, height: 40).background(Color(hex: 0xF97316).gradient, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(L("Set once — Tenzy does it every day")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).lineLimit(1).minimumScaleFactor(0.8)
+                        Text(L("Receipts, papers, drives, backups and more")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(HandyColor.textSecondary)
+                }
+                .padding(HandySpacing.s12)
+                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
+            }
+            .buttonStyle(.plain).accessibilityIdentifier("home-autoruns")
+        }
+        .padding(.bottom, HandySpacing.s16)
+    }
+
     /// Twelve tiles and the helpers all fit one screen without scrolling; short phones get shorter tiles.
     private var pickHeight: CGFloat { shortScreen ? 56 : 60 }
 
@@ -1430,19 +1477,21 @@ struct BuilderView: View {
     /// Paste, shaped like its neighbours. The system paste control reads the clipboard with no "Allow Paste?" prompt and
     /// can never be refused — a custom button reading UIPasteboard asked every time, and dead-ended on "Don't Allow".
     private var pasteTile: some View {
-        VStack(spacing: 4) {
-            // Apple's paste control (no "allow paste" prompt) can't be restyled freely; tinted the tile's own teal it
-            // reads as part of the tile instead of a white box inside it (23 Nov audit).
-            PasteButton(supportedContentTypes: [.image, .url, .plainText]) { providers in pasteHome(providers) }
-                .labelStyle(.iconOnly)
-                .buttonBorderShape(.circle)
-                .tint(Color(hex: 0x0F9F8F))
-                .accessibilityIdentifier("have-paste")
-            Text(L("Paste")).font(.system(size: 11, weight: .bold)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.8)
-        }
-        .frame(maxWidth: .infinity, minHeight: shortScreen ? 48 : 58, maxHeight: shortScreen ? 48 : 58)
-        .background(PostTileGround(hex: 0x14B8A6))
-        .accessibilityHint(L(clipKind.map { "\($0) copied" } ?? "Nothing copied"))
+        // 30 Nov (Manan): the Paste tile was a different height from its five neighbours and its icon didn't show (the
+        // control's own icon was drawn teal on teal). It is now the same size and the same rounded shape as the others,
+        // filled edge to edge, with its clipboard icon and the word "Paste" in white.
+        let h: CGFloat = shortScreen ? 46 : 50
+        return PasteButton(supportedContentTypes: [.image, .url, .plainText]) { providers in pasteHome(providers) }
+            .labelStyle(.titleAndIcon)
+            .buttonBorderShape(.roundedRectangle(radius: 18))
+            .controlSize(.mini)
+            .tint(Color(hex: 0x14B8A6).mix(with: .black, by: 0.25))
+            .frame(maxWidth: .infinity, minHeight: h, maxHeight: h)
+            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(.white.opacity(0.14), lineWidth: 1))
+            .shadow(color: Color(hex: 0x14B8A6).opacity(0.28), radius: 8, y: 4)
+            .accessibilityIdentifier("have-paste")
+            .accessibilityHint(L(clipKind.map { "\($0) copied" } ?? "Nothing copied"))
     }
     /// What the paste control handed over: a picture, a link or text, each starting the matching tools.
     private func pasteHome(_ providers: [NSItemProvider]) {

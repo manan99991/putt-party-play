@@ -36,6 +36,11 @@ final class PromiseTests: XCTestCase {
         for id in ["have-photo", "have-paste"] {
             XCTAssertTrue(any[id].firstMatch.isHittable, "\(id) isn't on screen without scrolling")
         }
+        // 30 Nov: the space under the categories holds helpers that aren't already above (nothing shown twice).
+        XCTAssertTrue(any["home-autoruns"].firstMatch.exists, "Home has no way into the daily autoruns")
+        let more = ["identify", "memory", "shield", "menu", "studio", "speechnotes", "celebrate", "fitit"].filter { any["more-\($0)"].firstMatch.exists }
+        XCTAssertGreaterThanOrEqual(more.count, 6, "the More power section is missing")
+        for id in more { XCTAssertFalse(any["popular-\(id)"].firstMatch.exists, "\(id) is on Home twice") }
         XCTAssertFalse(any["tab-camera"].firstMatch.exists, "the Tools page's grid is on Home")
         // Home names every category (24 Nov: bare coloured icons meant nothing), and each opens its page.
         for id in ["camera", "photos", "video", "pdf", "audio", "words", "day", "phone"] {

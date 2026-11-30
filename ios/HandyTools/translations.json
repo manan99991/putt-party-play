@@ -54568,5 +54568,75 @@
   "ja": "翻訳に時間がかかっています。簡易の英語名を表示中です。「料理を翻訳」をタップして再試行してください。",
   "pt": "A tradução está demorando demais. Mostrando nomes rápidos em inglês — toque em Traduzir pratos para tentar de novo.",
   "zh": "翻译耗时过长。正在显示简要英文名称——点按“翻译菜品”可重试。"
+ },
+ "More power": {
+  "de": "Mehr Power",
+  "es": "Más poder",
+  "fr": "Plus de puissance",
+  "hi": "और ताकत",
+  "it": "Più potenza",
+  "ja": "もっと便利に",
+  "pt": "Mais poder",
+  "zh": "更多功能"
+ },
+ "Worth a try": {
+  "de": "Einen Versuch wert",
+  "es": "Vale la pena probar",
+  "fr": "À essayer",
+  "hi": "आज़माने लायक",
+  "it": "Da provare",
+  "ja": "おすすめ",
+  "pt": "Vale a pena testar",
+  "zh": "值得一试"
+ },
+ "What is it?": {
+  "de": "Was ist das?",
+  "es": "¿Qué es?",
+  "fr": "C'est quoi ?",
+  "hi": "यह क्या है?",
+  "it": "Che cos'è?",
+  "ja": "これは何？",
+  "pt": "O que é?",
+  "zh": "这是什么？"
+ },
+ "Scam check": {
+  "de": "Betrugs-Check",
+  "es": "¿Es una estafa?",
+  "fr": "Anti-arnaque",
+  "hi": "स्कैम जाँच",
+  "it": "Controllo truffe",
+  "ja": "詐欺チェック",
+  "pt": "Golpe ou não?",
+  "zh": "诈骗检查"
+ },
+ "Voice notes": {
+  "de": "Sprachnotizen",
+  "es": "Notas de voz",
+  "fr": "Notes vocales",
+  "hi": "वॉइस नोट्स",
+  "it": "Note vocali",
+  "ja": "音声メモ",
+  "pt": "Notas de voz",
+  "zh": "语音笔记"
+ },
+ "Set once — Tenzy does it every day": {
+  "de": "Einmal einrichten — Tenzy erledigt es täglich",
+  "es": "Actívalo una vez: Tenzy lo hace cada día",
+  "fr": "Réglez-le une fois : Tenzy s'en charge chaque jour",
+  "hi": "एक बार सेट करें — Tenzy रोज़ करेगा",
+  "it": "Imposta una volta: Tenzy lo fa ogni giorno",
+  "ja": "一度設定すれば、Tenzyが毎日やります",
+  "pt": "Configure uma vez — o Tenzy faz todo dia",
+  "zh": "设置一次，Tenzy 每天自动完成"
+ },
+ "Receipts, papers, drives, backups and more": {
+  "de": "Belege, Papiere, Fahrten, Backups und mehr",
+  "es": "Recibos, papeles, trayectos, copias y más",
+  "fr": "Reçus, papiers, trajets, sauvegardes et plus",
+  "hi": "रसीदें, कागज़, ड्राइव, बैकअप और बहुत कुछ",
+  "it": "Ricevute, carte, tragitti, backup e altro",
+  "ja": "レシート、書類、移動、バックアップなど",
+  "pt": "Recibos, papéis, trajetos, backups e mais",
+  "zh": "收据、文件、行程、备份等"
  }
 }
