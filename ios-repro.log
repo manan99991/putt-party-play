@@ -1,9 +1,22 @@
 Test Case '-[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage]' started.
 ALERTS| medreminder: alert shown=true
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:95: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"current-page" IN identifiers'`, given input App element pid: 47240
-Test Case '-[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage]' failed (74.379 seconds).
-	 Executed 1 test, with 1 failure (0 unexpected) in 74.379 (74.399) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 74.379 (74.400) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 74.379 (74.402) seconds
+ALERTS| medreminder: opened on ?
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:101: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertEqual failed: ("?") is not equal to ("medreminder") - tapping the medreminder alert opened ? instead
+ALERTS| planner: alert shown=false
+ALERTS| springboard sees: Mon Nov 30 / 12:27 PM
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:90: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertTrue failed - the test alert for planner never showed
+ALERTS| results: alert shown=true
+ALERTS| results: opened on ?
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:101: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertEqual failed: ("?") is not equal to ("results") - tapping the results alert opened ? instead
+ALERTS| shrinkvideos: alert shown=false
+ALERTS| springboard sees: Mon Nov 30 / 12:30 PM
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:90: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertTrue failed - the test alert for shrinkvideos never showed
+ALERTS| sensors: alert shown=false
+ALERTS| springboard sees: Mon Nov 30 / 12:31 PM
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:90: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertTrue failed - the test alert for sensors never showed
+Test Case '-[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage]' failed (368.295 seconds).
+	 Executed 1 test, with 5 failures (0 unexpected) in 368.295 (368.343) seconds
+	 Executed 1 test, with 5 failures (0 unexpected) in 368.295 (368.350) seconds
+	 Executed 1 test, with 5 failures (0 unexpected) in 368.295 (368.359) seconds
 == main thread when stuck
 == crash reports
