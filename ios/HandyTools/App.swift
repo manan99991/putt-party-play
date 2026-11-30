@@ -1199,10 +1199,19 @@ struct ToolPage<Content: View>: View {
     /// True while the tool is doing async work. Keeps the job alive if the app is backgrounded and
     /// notifies the user when it finishes off-screen — one place, every tool that passes it.
     var working: Bool = false
+    /// Optional strip pinned at the top, above the scrolling controls — a preview that must stay in sight while you choose
+    /// (Video Studio: the picture scrolled away as soon as you reached the effects, 30 Nov).
+    var pinned: AnyView? = nil
     @ViewBuilder let content: () -> Content
     @Environment(\.toolID) private var toolID
     var body: some View {
         VStack(spacing: 0) {
+            if let pinned {
+                pinned
+                    .padding(.horizontal, HandySpacing.gutter).padding(.vertical, HandySpacing.s8)
+                    .frame(maxWidth: .infinity)
+                    .background(HandyColor.bg.opacity(0.94))
+            }
             ScrollView {
                 // Tighter than the app-wide s16: a tool's controls should land on one screen without
                 // scrolling, so the header + options stay compact (the ScrollView remains for the few

@@ -1,4 +1,5 @@
 import SwiftUI
+import Vision
 import PhotosUI
 import AVKit
 import UniformTypeIdentifiers
@@ -58,6 +59,9 @@ struct CelebrateView: View {
     @State private var showWords = false
     @State private var typed = ""
     @State private var player = AVPlayer()
+    /// The next preview is made ready here, off screen, and swapped in the moment it can play — so changing an effect
+    /// never shows a black or frozen box in between (Manan's recording, 30 Nov).
+    @State private var standby = AVPlayer()
     /// The preview's sound: on, and it stays the way you set it when you try another effect.
     @State private var soundOn = true
     @State private var poster: CGImage?
@@ -76,6 +80,7 @@ struct CelebrateView: View {
     @State private var beats: [Double] = []
     @State private var thumbs: [String: UIImage] = [:]
     @State private var thumbTask: Task<Void, Never>?
+    @State private var faceGroup: FaceFun.Group = .stickers
     @State private var previewTask: Task<Void, Never>?
     @State private var working = false
     @State private var runTask: Task<Void, Never>?
@@ -96,7 +101,8 @@ struct CelebrateView: View {
     var body: some View {
         ToolPage(title: "Video Studio",
                  subtitle: "Funny faces, a new background, music, looks and words — then save it or post it anywhere.",
-                 working: working) {
+                 working: working,
+                 pinned: source != nil && resultURL == nil ? AnyView(pinnedPreview) : nil) {
             VStack(alignment: .leading, spacing: HandySpacing.s16) {
                 if let url = resultURL { result(url) }
                 else if source == nil { pickCard }
@@ -165,12 +171,6 @@ struct CelebrateView: View {
 
     private var editor: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
-            previewBox
-                // Diagnostics for the Gold Book review (the preview showed black on the build machine): what it's showing.
-                .accessibilityElement(children: .contain)
-                .accessibilityIdentifier("celebrate-preview")
-                .accessibilityValue(!Launch.uitest ? "" : probe.isEmpty ? "poster \(poster != nil) loading \(poster == nil && !rolling) rolling \(rolling)" : probe)
-            howMuch
             tabs
             Group {
                 switch tab {
@@ -198,6 +198,18 @@ struct CelebrateView: View {
                 Button(L("Stop")) { runTask?.cancel() }.textButton().frame(maxWidth: .infinity)
             }
             Button(L("Choose another video or photo")) { reset() }.textButton().font(HandyFont.caption).frame(maxWidth: .infinity)
+        }
+    }
+
+    /// The picture and "How much" stay put at the top while the effects scroll below, so every tap shows its result.
+    private var pinnedPreview: some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            previewBox
+                // Diagnostics for the Gold Book review (the preview showed black on the build machine): what it's showing.
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("celebrate-preview")
+                .accessibilityValue(!Launch.uitest ? "" : probe.isEmpty ? "poster \(poster != nil) loading \(poster == nil && !rolling) rolling \(rolling)" : probe)
+            howMuch
         }
     }
 
@@ -293,18 +305,19 @@ struct CelebrateView: View {
 
     /// Every face and body effect, in its group, each shown on the person's own video.
     private var facesCard: some View {
-        VStack(alignment: .leading, spacing: HandySpacing.s12) {
-            ForEach(FaceFun.Group.allCases.filter { g in g == FaceFun.Group.allCases.first || FaceFun.effects.contains { $0.group == g } }) { g in
-                Text(L(g.rawValue)).font(HandyFont.bodyStrong)
-                HandyFlow(spacing: 10) {
-                    if g == FaceFun.Group.allCases.first {
-                        Button { recipe.funny = "none" } label: { card(key: "funny-none", emoji: "⚪️", name: "Off", on: recipe.funny == "none") }
-                            .buttonStyle(.plain).accessibilityIdentifier("fx-funny-none")
-                    }
-                    ForEach(FaceFun.effects.filter { $0.group == g }) { e in
-                        Button { recipe.funny = e.id } label: { card(key: "funny-\(e.id)", emoji: e.emoji, name: e.name, on: recipe.funny == e.id) }
-                            .buttonStyle(.plain).accessibilityIdentifier("fx-funny-\(e.id)")
-                    }
+        let groups = FaceFun.Group.allCases.filter { g in FaceFun.effects.contains { $0.group == g } }
+        let shown = groups.contains(faceGroup) ? faceGroup : (groups.first ?? .heads)
+        return VStack(alignment: .leading, spacing: HandySpacing.s12) {
+            // One kind at a time — the whole list at once was a wall of tiles.
+            HandyFlow(spacing: HandySpacing.s8) {
+                ForEach(groups) { g in HChip(text: L(g.rawValue), selected: g == shown) { faceGroup = g }.accessibilityIdentifier("fx-group-\(g.rawValue)") }
+            }
+            HandyFlow(spacing: 10) {
+                Button { recipe.funny = "none" } label: { card(key: "funny-none", emoji: "⚪️", name: "Off", on: recipe.funny == "none") }
+                    .buttonStyle(.plain).accessibilityIdentifier("fx-funny-none")
+                ForEach(FaceFun.effects.filter { $0.group == shown }) { e in
+                    Button { recipe.funny = e.id } label: { card(key: "funny-\(e.id)", emoji: e.emoji, name: e.name, on: recipe.funny == e.id) }
+                        .buttonStyle(.plain).accessibilityIdentifier("fx-funny-\(e.id)")
                 }
             }
             Text(L("Tenzy finds every face on every frame, right on your phone. \"How much\" takes each one from gentle to wild."))
@@ -569,7 +582,7 @@ struct CelebrateView: View {
             }
         }
         .aspectRatio(aspect, contentMode: .fit)
-        .frame(maxWidth: .infinity, maxHeight: 420)
+        .frame(maxWidth: .infinity, maxHeight: 260)
         .clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("celebrate-preview")
@@ -739,14 +752,32 @@ struct CelebrateView: View {
         }
         let work = jobs
         guard !work.isEmpty else { return }
+        let onFaces = t == .funny
         thumbTask = Task.detached(priority: .userInitiated) {
             try? await Task.sleep(nanoseconds: 120_000_000)
+            // A face effect is judged on the face: the picture is cropped round the main face, so a small person in a
+            // big scene still shows what the effect does (every tile looked the same, 30 Nov).
+            let base = onFaces ? (Self.faceCrop(p) ?? p) : p
             for (key, r) in work {
                 if Task.isCancelled { return }
-                let img = VideoFX.still(p, recipe: r, t: min(1.4, d * 0.4), duration: d)
+                let img = VideoFX.still(base, recipe: r, t: min(1.4, d * 0.4), duration: d)
                 await MainActor.run { if let img { thumbs[key] = img } }
             }
         }
+    }
+
+    /// The picture cropped square round the main real person's face (not a statue's or a drawing's), with room above
+    /// for hats and ears; nil when no face is found.
+    nonisolated private static func faceCrop(_ cg: CGImage) -> CGImage? {
+        let img = CIImage(cgImage: cg)
+        let real = FaceFun.onlyRealPeople(FaceFun.faces(in: img), person: VideoFX.personMask(img, fast: true))
+        guard let f = real.max(by: { $0.width < $1.width }) else { return nil }
+        let W = CGFloat(cg.width), H = CGFloat(cg.height)
+        let bx = f.center.x, by = H - f.center.y
+        let side = min(min(W, H), max(f.width * 3.0, 160))
+        var x = bx - side / 2, y = by - side * 0.55
+        x = min(max(0, x), W - side); y = min(max(0, y), H - side)
+        return cg.cropping(to: CGRect(x: x, y: y, width: side, height: side).integral)
     }
 
     /// Rebuild the live preview (debounced) whenever the recipe changes, carrying on from the same moment.
@@ -773,17 +804,35 @@ struct CelebrateView: View {
             // Picture and sound together: the music (and how much of the video's own sound stays) plays in the preview too.
             let built = await VideoSound.build(url, music: r.music, song: r.song, keep: r.keep)
             let comp = await VideoFX.composition(for: built.asset, recipe: r, caption: nil, beats: b.isEmpty ? built.beats : b)
-            await MainActor.run {
-                guard !Task.isCancelled else { return }
+            let next: AVPlayer? = await MainActor.run {
+                guard !Task.isCancelled else { return nil }
                 if let p = built.problem { errorText = p }
                 let at = player.currentTime()
                 let item = AVPlayerItem(asset: built.asset)
                 item.videoComposition = comp
                 item.audioMix = built.mix
-                player.replaceCurrentItem(with: item)
-                player.isMuted = !soundOn
-                if at.isValid, at.seconds > 0 { player.seek(to: at, toleranceBefore: .zero, toleranceAfter: .zero) }
-                player.play()
+                let n = standby
+                n.replaceCurrentItem(with: item)
+                n.isMuted = true                      // silent until it takes over
+                if at.isValid, at.seconds > 0 { n.seek(to: at, toleranceBefore: .zero, toleranceAfter: .zero) }
+                return n
+            }
+            guard let next else { return }
+            // Wait (at most 5 s) for the new preview to be able to play; the old one keeps playing meanwhile.
+            for _ in 0..<100 {
+                if Task.isCancelled { return }
+                let st = await MainActor.run { next.currentItem?.status ?? .failed }
+                if st != .unknown { break }
+                try? await Task.sleep(nanoseconds: 50_000_000)
+            }
+            await MainActor.run {
+                guard !Task.isCancelled else { return }
+                let old = player
+                next.isMuted = !soundOn
+                next.play()
+                player = next
+                old.pause(); old.replaceCurrentItem(with: nil)
+                standby = old
             }
         }
     }

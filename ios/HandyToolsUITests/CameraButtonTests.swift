@@ -120,13 +120,16 @@ final class CameraButtonTests: XCTestCase {
         tap(app, "tool-record")
         XCTAssertTrue(appears(app.buttons["fx-tab-funny"].firstMatch, within: 90), "the recorded clip didn't open in the Video Studio — \(PromiseTests.onScreen(app))")
         bring(app, "fx-tab-funny").tap()
-        for id in ["fx-funny-balloon", "fx-funny-crown", "fx-funny-tacky", "fx-funny-longlegs"] {
-            XCTAssertTrue(app.buttons[id].firstMatch.waitForExistence(timeout: 10), "no \(id) in Faces")
+        // The effects are shown one kind at a time (a wall of tiles was too much).
+        for (group, id) in [("Heads", "fx-funny-balloon"), ("Stickers", "fx-funny-crown"), ("Moods", "fx-funny-tacky"), ("Body", "fx-funny-longlegs")] {
+            bring(app, "fx-group-\(group)").tap()
+            XCTAssertTrue(app.buttons[id].firstMatch.waitForExistence(timeout: 10), "no \(id) in the \(group) group")
         }
         // Bald was taken out (27 Nov): it must not be offered.
         for gone in ["bald", "alien", "zombie", "robot", "glow", "beautiful", "wholesome"] {
             XCTAssertFalse(app.buttons["fx-funny-\(gone)"].firstMatch.exists, "\(gone) is still offered")
         }
+        bring(app, "fx-group-Stickers").tap()
         bring(app, "fx-funny-sunglasses").tap()
         bring(app, "fx-tab-music").tap()
         bring(app, "fx-music-synth-party").tap()

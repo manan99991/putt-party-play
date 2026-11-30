@@ -350,9 +350,9 @@ enum VideoFX {
     // MARK: - Behind the person, and funny faces
 
     /// Where the person is in a frame (1 = person), the frame's size, from the phone's own person finder. nil if none.
-    static func personMask(_ img: CIImage) -> CIImage? {
+    static func personMask(_ img: CIImage, fast: Bool = false) -> CIImage? {
         let req = VNGeneratePersonSegmentationRequest()
-        req.qualityLevel = .balanced
+        req.qualityLevel = fast ? .fast : .balanced
         req.outputPixelFormat = kCVPixelFormatType_OneComponent8
         try? VNImageRequestHandler(ciImage: img, options: [:]).perform([req])
         guard let pb = req.results?.first?.pixelBuffer else { return nil }
@@ -481,13 +481,18 @@ enum VideoFX {
             base = src.applyingFilter("CIBlendWithMask", parameters: [kCIInputBackgroundImageKey: bg, kCIInputMaskImageKey: soft]).cropped(to: rect)
         }
         if r.funny != "none" {
-            var scene = seen.map { FaceFun.scene(engine: $0, parts: parts, for: r.funny, src: src) }
-                ?? FaceFun.scene(src, for: r.funny, t: t, memory: kit.fun, person: mask ?? personMask(src))
+            // 30 Nov, Manan's video: effects went on a big cartoon statue behind the child. Only faces on a real person
+            // (the phone's own person finder, which doesn't take statues or drawings for people) get an effect.
+            let people = personMask(src, fast: true)
+            let realParts = parts.map { FaceFun.onlyRealPeople($0, person: people) }
+            var scene = seen.map { FaceFun.scene(engine: $0, parts: realParts, for: r.funny, src: src) }
+                ?? FaceFun.scene(src, for: r.funny, t: t, memory: kit.fun, person: people)
+            scene.faces = FaceFun.onlyRealPeople(scene.faces, person: people)
             // 30 Nov, Manan's real video: a face across the room (about a tenth of the frame) was seen by the face
             // engine as a head but got no face mesh, so shades, crown and puppy drew nothing at all. Then the plain
             // face finder places the face instead.
             if seen != nil, scene.faces.isEmpty {
-                scene.faces = FaceFun.scene(src, for: r.funny, t: t, memory: kit.fun, person: mask ?? parts?.person ?? personMask(src)).faces
+                scene.faces = FaceFun.onlyRealPeople(FaceFun.scene(src, for: r.funny, t: t, memory: kit.fun, person: people).faces, person: people)
             }
             base = FaceFun.apply(r.funny, to: base, scene: scene, t: t, amount: a, memory: kit.fun).cropped(to: rect)
         }
