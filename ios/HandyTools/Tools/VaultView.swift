@@ -310,7 +310,11 @@ struct VaultView: View {
             }
             let assets = PHAsset.fetchAssets(withLocalIdentifiers: saved, options: nil)
             // Say what really happened: iPhone asks the person, and they can say no.
-            let gone = assets.count > 0 && (try? await PHPhotoLibrary.shared().performChanges { PHAssetChangeRequest.deleteAssets(assets) }) != nil
+            var gone = false
+            if assets.count > 0 {
+                let done: Void? = try? await PHPhotoLibrary.shared().performChanges { PHAssetChangeRequest.deleteAssets(assets) }
+                gone = done != nil
+            }
             await MainActor.run {
                 if gone { toast = String(format: L("Locked %@ in the Vault and took them out of Photos."), what); DeletedNote.show(.photos) }
                 else { toast = String(format: L("Locked %@ in the Vault. Still in Photos — the delete wasn't confirmed."), what) }
