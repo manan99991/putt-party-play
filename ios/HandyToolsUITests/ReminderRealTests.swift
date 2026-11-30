@@ -117,6 +117,11 @@ final class ReminderRealTests: XCTestCase {
             var final = "?"
             for _ in 0..<5 { if marker.exists { final = marker.label; break }; sleep(1) }
             print("ALERTS| \(page): opened on \(final)")
+            if final == "?" {
+                let texts = live.staticTexts.allElementsBoundByIndex.prefix(25).map(\.label).joined(separator: " / ")
+                let bars = live.navigationBars.allElementsBoundByIndex.map(\.identifier).joined(separator: " / ")
+                print("ALERTS| \(page): state=\(live.state.rawValue) texts=\(texts) bars=\(bars) buttons=\(live.buttons.allElementsBoundByIndex.prefix(15).map(\.label).joined(separator: " / "))")
+            }
             XCTAssertEqual(final, page, "tapping the \(page) alert opened \(final) instead")
         }
     }
