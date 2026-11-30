@@ -1,1 +1,1 @@
-HandyToolsUITests/ReminderRealTests/testTappingAnAlertOpensItsOwnPage
+HandyToolsTests/AlertOpensPageTests

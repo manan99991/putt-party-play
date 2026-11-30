@@ -280,6 +280,9 @@ enum OpenFromAlert {
         }
     }
 
+    /// For tests: back to "no screen listening yet", as on a cold start from a tapped alert.
+    static func resetForTests() { ready = false; pending = nil }
+
     /// The first screen calls this once it's listening; it opens a page that arrived before it.
     static func screenIsListening() {
         ready = true
