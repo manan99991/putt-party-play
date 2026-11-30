@@ -96,7 +96,8 @@ jobs:
           for attempt in 1 2; do
           TEST_RUNNER_FACEFUN_OUT="$RUNNER_TEMP/facefun" TEST_RUNNER_REEL_OUT="$RUNNER_TEMP/reel" TEST_RUNNER_MENU_DUMP="$RUNNER_TEMP/menu-dump.json" TEST_RUNNER_REAL_PHOTOS="$RUNNER_TEMP/real" TEST_RUNNER_GOLDEN="$PWD/RealPhotos/golden.json" xcodebuild test-without-building -project HandyTools.xcodeproj -scheme HandyTools -destination "id=$UDID" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation \
-            $ONLY 2>&1 | tee repro.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)|crashed|BUILD|REALINPUT|TOOLINPUT|RESULTPAGE|WAYSOUT\||SHORTCUTS\||ALERTS\||AUTOPARK\||DIAG\||SMOKE|MENU\||IDENTIFY\||VIDEOFX\||FACEENGINE\||STICKER\||RECEIPTRUN\||REEL\||Failed to|accessibility" || true
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 240 -maximum-test-execution-time-allowance 600 \
+            $ONLY 2>&1 | tee repro.log | grep -E "error:|Test Case .*(started|passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)|crashed|BUILD|REALINPUT|TOOLINPUT|RESULTPAGE|WAYSOUT\||SHORTCUTS\||ALERTS\||AUTOPARK\||DIAG\||SMOKE|MENU\||IDENTIFY\||VIDEOFX\||FACEENGINE\||STICKER\||RECEIPTRUN\||REEL\||Failed to|accessibility" || true
             # Only when the test runner never launched (the simulator died) — never to retry tests that ran and failed.
             grep -q "Failed to install or launch the test runner" repro.log || break
             echo "::warning::the simulator died before any test ran (attempt $attempt); rebooting it once"
