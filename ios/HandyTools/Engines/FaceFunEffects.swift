@@ -150,7 +150,7 @@ extension FaceFun {
                 // 29 Nov reel: the old bulge pulled the pupil out over the whole eye (a black disc). The eye is now
                 // scaled evenly — lids, white and iris together — so it reads as a big eye, not a dark hole.
                 for e in [f.eyeA, f.eyeB] {
-                    out = magnify(out, at: e, radius: f.eyeDistance * 0.66, scale: s(1.9, 2.3))   // 30 Nov: wide enough to take glasses in too
+                    out = magnify(out, at: e, radius: f.eyeDistance * 0.62, scale: s(1.9, 2.3), inner: 0.62)   // 30 Nov: the whole eye (and glasses) grows, not just its centre
                 }
             case "tinyface": out = bulge(out, at: c, radii: CGSize(width: f.width * 0.7, height: f.height * 0.8), angle: f.roll, strength: both(-s(0.9, 1.2)))
             case "squish":
@@ -205,9 +205,17 @@ extension FaceFun {
         // round a halo, so the effect is the first thing you see.
         let popped = ["sunglasses", "heartglasses", "crown", "partyhat", "dog", "bunny", "halo"]
         if popped.contains(id), !scene.faces.isEmpty {
-            out = out.applyingFilter("CIVibrance", parameters: ["inputAmount": 0.35 * a + 0.15]).cropped(to: rect)
+            // Only round the face: the room and the corners of the picture stay exactly as filmed.
+            let vivid = out.applyingFilter("CIVibrance", parameters: ["inputAmount": 0.35 * a + 0.15]).cropped(to: rect)
             for f in scene.faces {
-                out = glow(out, at: f.center, radius: max(f.width, f.height) * 1.1, colour: CIColor(red: 1, green: 0.95, blue: 0.85), strength: 0.12)
+                let r = max(f.width, f.height)
+                if let m = CIFilter(name: "CIRadialGradient", parameters: ["inputCenter": CIVector(cgPoint: f.center), "inputRadius0": r * 0.55, "inputRadius1": r * 0.95,
+                                                                           "inputColor0": CIColor.white, "inputColor1": CIColor.black])?.outputImage {
+                    out = vivid.applyingFilter("CIBlendWithMask", parameters: [kCIInputBackgroundImageKey: out, kCIInputMaskImageKey: m]).cropped(to: rect)
+                }
+            }
+            for f in scene.faces {
+                out = glow(out, at: f.center, radius: max(f.width, f.height) * 0.9, colour: CIColor(red: 1, green: 0.95, blue: 0.85), strength: 0.12)
                 if id == "halo" {
                     out = glow(out, at: f.point(f.brow, up: f.height * 1.0), radius: f.width * 1.1,
                                colour: CIColor(red: 1, green: 0.85, blue: 0.4), strength: 0.45 + 0.15 * sin(tt * 2.2))
@@ -255,7 +263,7 @@ extension FaceFun {
                 out.append(put("heart", p, f.width * 0.16, turn: 0.25 * sin(t * 2 + CGFloat(k)), alpha: min(1, 4 * phase) * (1 - phase)))
             }
         case "crown":
-            out = [put("crown", f.point(f.brow, up: f.height * 0.74), f.width * 1.28)]
+            out = [put("crown", f.point(f.brow, up: f.height * 0.6), f.width * 1.22)]   // sits on the hair, no gap
             for k in 0..<3 {   // glints that come and go on the jewels
                 let tw = max(0, sin(t * 3.1 + CGFloat(k) * 2.1))
                 let p = f.point(f.brow, up: f.height * (0.82 + 0.1 * CGFloat(k % 2)), across: f.width * (CGFloat(k) - 1) * 0.36)
@@ -267,14 +275,14 @@ extension FaceFun {
                    put("tongue", f.point(f.mouth, up: -f.mouthWidth * (0.12 + 0.08 * beat)), f.mouthWidth * 0.75, turn: 0.14 * sin(t * 6)),
                    put("dognose", noseTip, f.eyeDistance * 0.85)]
         case "bunny":
-            out = [put("bunnyears", f.point(f.brow, up: f.height * 0.72), f.width * 1.4, turn: 0.07 * sin(t * 3)),
+            out = [put("bunnyears", f.point(f.brow, up: f.height * 0.62), f.width * 1.4, turn: 0.07 * sin(t * 3)),
                    put("bunnyteeth", f.point(f.mouth, up: f.mouthWidth * 0.06), f.mouthWidth * 0.5),
                    put("bunnynose", noseTip, f.width * 1.15)]
         case "clown": out = [put("clownnose", noseTip, f.eyeDistance * 0.66)]
-        case "halo": out = [put("halo", f.point(f.brow, up: f.height * (1.0 + 0.04 * sin(t * 2.2))), f.width * 1.3)]
+        case "halo": out = [put("halo", f.point(f.brow, up: f.height * (0.9 + 0.04 * sin(t * 2.2))), f.width * 1.25)]
         case "devil": out = [put("horns", f.point(f.brow, up: f.height * 0.42), f.width * 1.0)]
         case "partyhat":
-            out = [put("partyhat", f.point(f.brow, up: f.height * 0.78, across: f.width * 0.1), f.width * 1.02, turn: -0.14 + 0.05 * sin(t * 3))]
+            out = [put("partyhat", f.point(f.brow, up: f.height * 0.68, across: f.width * 0.1), f.width * 1.0, turn: -0.14 + 0.05 * sin(t * 3))]
             for k in 0..<6 {   // confetti popping off the top
                 let phase = (t * 0.6 + CGFloat(k) / 6).truncatingRemainder(dividingBy: 1)
                 let side = CGFloat(k) - 2.5

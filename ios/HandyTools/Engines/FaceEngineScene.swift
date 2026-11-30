@@ -152,11 +152,11 @@ extension FaceFun {
     }
 
     /// A round area made `scale` times larger evenly (an eye stays an eye, just bigger), easing back by its edge.
-    static func magnify(_ img: CIImage, at c: CGPoint, radius: CGFloat, scale: CGFloat) -> CIImage {
+    static func magnify(_ img: CIImage, at c: CGPoint, radius: CGFloat, scale: CGFloat, inner: CGFloat = 0.45) -> CIImage {
         let rect = img.extent
         guard let k = scaleKernel, radius > 2 else { return img }
         return k.apply(extent: rect, roiCallback: { _, _ in rect }, image: img.clampedToExtent(),
-                       arguments: [CIVector(cgPoint: c), radius, scale, 0.45])?.cropped(to: rect) ?? img
+                       arguments: [CIVector(cgPoint: c), radius, scale, inner])?.cropped(to: rect) ?? img
     }
 
     // MARK: - Bald (every head, faces turned away included)
