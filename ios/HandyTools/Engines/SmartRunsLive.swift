@@ -24,6 +24,17 @@ import Photos
     @Published var tidy: [SmartTidy.Group] = []                             // what could go, waiting for a look
     @Published var working: SmartRuns.Kind?
     @Published var progress: (share: Double, what: String) = (0, "")
+
+    /// 30 Nov (full test run: the autoruns page stopped answering while a run worked): the engines report progress
+    /// for every frame or photo, and each report re-drew this whole page on the main thread. Reports now pass at most
+    /// five times a second — plus the last one — so the page stays smooth and the bar still moves.
+    nonisolated func reporter() -> (Double, String) -> Void {
+        let gate = ProgressGate()
+        return { [weak self] share, what in
+            guard gate.pass(share) else { return }
+            Task { @MainActor in self?.progress = (share, what) }
+        }
+    }
     @Published var started: Date?
 
     private let plansKey = "smartruns.plans"
@@ -138,7 +149,7 @@ import Photos
                    : test ? DateInterval(start: now.addingTimeInterval(-24 * 3600), end: now) : SmartRuns.window(lastRun: lastRun(k), now: now)
         switch k {
         case .receipts:
-            let found = await SmartReceipts.gather(in: window) { share, what in Task { @MainActor in self.progress = (share, what) } }
+            let found = await SmartReceipts.gather(in: window) reporter()
             // Keep what's already waiting (the person may have edited it); add only new ones.
             let have = Set(receipts.map(\.id))
             receipts = SmartReceipts.deduped(receipts + found.filter { !have.contains($0.id) })
@@ -155,28 +166,28 @@ import Photos
                 if Task.isCancelled { break }
                 let label = "\(L("Making video")) \(i + 1)/\(heavy.count)"
                 progress = (Double(i) / Double(max(1, heavy.count)), label)
-                if let r = await SmartVideos.shrink(f, a, progress: { p in Task { @MainActor in
-                    self.progress = ((Double(i) + p) / Double(max(1, heavy.count)), label) } }) {
+                let report = reporter()
+                if let r = await SmartVideos.shrink(f, a, progress: { p in report((Double(i) + p) / Double(max(1, heavy.count)), label) }) {
                     videos.append(r); saveVideos()
                 }
             }
             progress = (1, "Done")
         case .tidyPhotos:
-            tidy = await SmartTidy.gather { share, what in Task { @MainActor in self.progress = (share, what) } }
+            tidy = await SmartTidy.gather reporter()
             persistTidy()
         case .businessCards:
-            let found = await SmartCards.gather(in: window) { share, what in Task { @MainActor in self.progress = (share, what) } }
+            let found = await SmartCards.gather(in: window) reporter()
             let have = Set(cards.map(\.id))
             cards = SmartCards.deduped(cards + found.filter { !have.contains($0.id) }); persistCards()
         case .voiceNotes:
-            let found = await SmartVoice.gather(in: window, done: Set(memos.map(\.id))) { share, what in Task { @MainActor in self.progress = (share, what) } }
+            let found = await SmartVoice.gather(in: window, done: Set(memos.map(\.id))) reporter()
             memos = found.reversed() + memos; persistMemos()
         case .contactsBackup:
             progress = (0.3, "Backing up your contacts…")
             if let r = await SmartContacts.backup() { contacts = r; persistContacts() }
             progress = (1, "Done")
         case .weekFilm:
-            if let r = await SmartWeek.make(in: window, progress: { share, what in Task { @MainActor in self.progress = (share, what) } }) {
+            if let r = await SmartWeek.make(in: window, progress: reporter()) {
                 for old in films where old.id == r.id { try? FileManager.default.removeItem(at: SmartWeek.folder.appendingPathComponent(old.file)) }
                 films.removeAll { $0.id == r.id }; films.insert(r, at: 0); persistFilms()
             }
@@ -184,10 +195,10 @@ import Photos
         case .paperPDFs:
             // Pages already made into a PDF (waiting or saved) are never made twice.
             let made = Set(papers.flatMap(\.pages))
-            let found = await SmartPapers.gather(in: window, skip: made) { share, what in Task { @MainActor in self.progress = (share, what) } }
+            let found = await SmartPapers.gather(in: window, skip: made) reporter()
             papers = found + papers; persistPapers()
         case .dayCollage:
-            if let r = await SmartCollage.make(in: window, progress: { share, what in Task { @MainActor in self.progress = (share, what) } }) {
+            if let r = await SmartCollage.make(in: window, progress: reporter()) {
                 collages.removeAll { $0.id == r.id }; collages.insert(r, at: 0); saveCollages()
             }
             progress = (1, "Done")
@@ -200,8 +211,8 @@ import Photos
                 if Task.isCancelled { break }
                 let base = Double(i) / Double(max(1, best.count))
                 progress = (base + 0.05, "\(L("Clip")) \(i + 1)/\(best.count)")
-                if let r = await SmartPosts.make(f, a, look: look, progress: { what in Task { @MainActor in
-                    self.progress = (base + 0.5 / Double(max(1, best.count)), "\(L("Clip")) \(i + 1)/\(best.count) · \(what)") } }) {
+                let report = reporter(), clip = "\(L("Clip")) \(i + 1)/\(best.count)", share = base + 0.5 / Double(max(1, best.count))
+                if let r = await SmartPosts.make(f, a, look: look, progress: { what in report(share, "\(clip) · \(what)") }) {
                     posts.append(r); savePosts()
                 }
             }
@@ -522,4 +533,17 @@ enum SmartRunAlerts {
 extension DateFormatter {
     /// "2026-11-25", the same everywhere.
     static let posixDay: DateFormatter = { let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd"; return f }()
+}
+
+
+/// Lets a progress report through at most every 0.2 s, and always the finishing one.
+final class ProgressGate: @unchecked Sendable {
+    private let lock = NSLock()
+    private var last = Date.distantPast
+    func pass(_ share: Double) -> Bool {
+        lock.lock(); defer { lock.unlock() }
+        let now = Date()
+        guard share >= 1 || now.timeIntervalSince(last) >= 0.2 else { return false }
+        last = now; return true
+    }
 }

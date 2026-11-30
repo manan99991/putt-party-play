@@ -987,7 +987,10 @@ final class PromiseTests: XCTestCase {
         let deadline = Date().addingTimeInterval(600)
         while Date() < deadline, !check.exists, !(note.exists && note.label.contains("Test run")) { sleep(5) }
         XCTAssertTrue(check.exists, "no smaller copy was made: \(note.exists ? note.label : "no message")")
-        if !check.isHittable { app.swipeUp() }
+        // 30 Nov full run: one blind swipe could carry the button past the top (the page then drops it). Bring it into
+        // view a step at a time, back down if it went past.
+        for _ in 0..<4 where !(check.exists && check.isHittable) { app.swipeUp(velocity: .slow) }
+        for _ in 0..<4 where !(check.exists && check.isHittable) { app.swipeDown(velocity: .slow) }
         check.tap()
         let row = any["smartvideo-row"].firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 10))
