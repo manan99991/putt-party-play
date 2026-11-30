@@ -68,8 +68,10 @@ final class ReminderRealTests: XCTestCase {
     func testTappingAnAlertOpensItsOwnPage() {
         let sb = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         for page in ["medreminder", "planner", "results", "shrinkvideos", "sensors"] {
+            // The system starts Tenzy itself after a tap, which this test's own app object doesn't follow: stop whatever copy
+            // is running through a fresh one, so the next alert fires while Tenzy is really closed.
+            XCUIApplication(bundleIdentifier: "com.tenzy.toolkit").terminate(); sleep(1)
             let app = XCUIApplication()
-            app.terminate(); sleep(1)
             app.launchArguments = ["-uitest", "-sendalert", page]
             app.launch()
             _ = app.wait(for: .runningForeground, timeout: 30)
@@ -90,8 +92,10 @@ final class ReminderRealTests: XCTestCase {
             XCTAssertTrue(seen, "the test alert for \(page) never showed")
             guard seen else { continue }
             banner.tap()
-            XCTAssertTrue(app.wait(for: .runningForeground, timeout: 20), "tapping the alert didn't open Tenzy")
-            let marker = app.descendants(matching: .any).matching(identifier: "current-page").firstMatch
+            // Tenzy was started by the system, not by the test: look at it through a new handle.
+            let live = XCUIApplication(bundleIdentifier: "com.tenzy.toolkit")
+            XCTAssertTrue(live.wait(for: .runningForeground, timeout: 20), "tapping the alert didn't open Tenzy")
+            let marker = live.descendants(matching: .any).matching(identifier: "current-page").firstMatch
             // Wait for the marker to say this page (a predicate wait is fine if the marker is redrawn while it loads).
             let landedOn = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", page), object: marker)
             _ = XCTWaiter().wait(for: [landedOn], timeout: 25) == .completed
