@@ -481,8 +481,14 @@ enum VideoFX {
             base = src.applyingFilter("CIBlendWithMask", parameters: [kCIInputBackgroundImageKey: bg, kCIInputMaskImageKey: soft]).cropped(to: rect)
         }
         if r.funny != "none" {
-            let scene = seen.map { FaceFun.scene(engine: $0, parts: parts, for: r.funny, src: src) }
+            var scene = seen.map { FaceFun.scene(engine: $0, parts: parts, for: r.funny, src: src) }
                 ?? FaceFun.scene(src, for: r.funny, t: t, memory: kit.fun, person: mask ?? personMask(src))
+            // 30 Nov, Manan's real video: a face across the room (about a tenth of the frame) was seen by the face
+            // engine as a head but got no face mesh, so shades, crown and puppy drew nothing at all. Then the plain
+            // face finder places the face instead.
+            if seen != nil, scene.faces.isEmpty {
+                scene.faces = FaceFun.scene(src, for: r.funny, t: t, memory: kit.fun, person: mask ?? parts?.person ?? personMask(src)).faces
+            }
             base = FaceFun.apply(r.funny, to: base, scene: scene, t: t, amount: a, memory: kit.fun).cropped(to: rect)
         }
         // Motion first (on the clean picture), clamped so the edges never show.

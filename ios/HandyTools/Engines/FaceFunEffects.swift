@@ -150,7 +150,7 @@ extension FaceFun {
                 // 29 Nov reel: the old bulge pulled the pupil out over the whole eye (a black disc). The eye is now
                 // scaled evenly — lids, white and iris together — so it reads as a big eye, not a dark hole.
                 for e in [f.eyeA, f.eyeB] {
-                    out = magnify(out, at: e, radius: f.eyeDistance * 0.48, scale: s(1.6, 1.9))
+                    out = magnify(out, at: e, radius: f.eyeDistance * 0.6, scale: s(1.6, 1.9))   // 30 Nov: wide enough to take glasses in too
                 }
             case "tinyface": out = bulge(out, at: c, radii: CGSize(width: f.width * 0.7, height: f.height * 0.8), angle: f.roll, strength: both(-s(0.9, 1.2)))
             case "squish":

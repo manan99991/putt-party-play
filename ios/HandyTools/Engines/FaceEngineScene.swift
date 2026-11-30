@@ -109,7 +109,11 @@ extension FaceFun {
             let radius = big ? size * (1 + scale) * 0.95 : size * 1.6
             guard let w = k.apply(extent: rect, roiCallback: { _, _ in rect }, image: out.clampedToExtent(),
                                   arguments: [CIVector(cgPoint: c), radius, scale, 0.55])?.cropped(to: rect) else { continue }
-            if big, let head = k.apply(extent: rect, roiCallback: { _, _ in rect }, image: headMask(p).clampedToExtent(),
+            // 30 Nov real video: on a small head the parts map is only a few soft pixels, which laid the grown head on
+            // see-through. The head's own oval (its inner part) is always solid, then the parts map adds the hair.
+            let oval = ovalMask(c, rx: CGFloat(e.rx) * 0.82, ry: CGFloat(e.ry) * 0.86, tilt: CGFloat(e.tilt), rect: rect)
+            let solid = headMask(p).applyingFilter("CIMaximumCompositing", parameters: [kCIInputBackgroundImageKey: oval]).cropped(to: rect)
+            if big, let head = k.apply(extent: rect, roiCallback: { _, _ in rect }, image: solid.clampedToExtent(),
                                        arguments: [CIVector(cgPoint: c), radius, scale, 0.55])?.cropped(to: rect) {
                 // 29 Nov reel (Manan: "face zooming"): only the head grows. The grown head is laid over the picture as
                 // filmed, so the room, the shoulders and the frame round it stay still instead of swelling with it.
@@ -121,6 +125,16 @@ extension FaceFun {
             }
         }
         return out
+    }
+
+    /// A filled oval (1 inside, soft edge), turned by `tilt`, in picture coordinates.
+    static func ovalMask(_ c: CGPoint, rx: CGFloat, ry: CGFloat, tilt: CGFloat, rect: CGRect) -> CIImage {
+        guard rx > 1, ry > 1, let g = CIFilter(name: "CIRadialGradient", parameters: [
+            "inputCenter": CIVector(x: 0, y: 0), "inputRadius0": rx * 0.85, "inputRadius1": rx,
+            "inputColor0": CIColor.white, "inputColor1": CIColor.black])?.outputImage else { return CIImage(color: .black).cropped(to: rect) }
+        let t = CGAffineTransform(scaleX: 1, y: ry / rx).concatenating(CGAffineTransform(rotationAngle: -tilt))
+            .concatenating(CGAffineTransform(translationX: c.x, y: c.y))
+        return g.transformed(by: t).cropped(to: rect)
     }
 
     /// The head as one mask: hair and face skin together.

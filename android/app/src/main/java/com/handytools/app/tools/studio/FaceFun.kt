@@ -129,7 +129,7 @@ object FaceFun {
                 bulge(f.eyeB, f.eyeDistance * 0.46f, f.eyeDistance * 0.38f, r, s(0.4f, 0.6f), s(0.4f, 0.6f)))
             "bigmouth" -> listOf(bulge(f.mouth, f.mouthWidth * 1.5f, f.mouthWidth * 1.15f, r, s(0.62f, 0.86f), s(0.62f, 0.86f)))
             // 29 Nov reel: the old bulge pulled the pupil over the whole eye (black discs); now the eye is scaled evenly.
-            "bigeyes" -> listOf(f.eyeA, f.eyeB).map { scale(it, f.eyeDistance * 0.48f, s(1.6f, 1.9f), 0.45f) }
+            "bigeyes" -> listOf(f.eyeA, f.eyeB).map { scale(it, f.eyeDistance * 0.6f, s(1.6f, 1.9f), 0.45f) }
             "tinyface" -> listOf(bulge(c, f.width * 0.7f, f.height * 0.8f, r, -s(0.9f, 1.2f), -s(0.9f, 1.2f)))
             "squish" -> listOf(bulge(c, f.width * 1.1f, f.height * 1.2f, r, s(0.45f, 0.7f), -s(0.8f, 1.15f)))
             "pinch" -> listOf(
