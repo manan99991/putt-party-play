@@ -1,3 +1,6 @@
+2026-11-30 02:52:25.732266+0000 HandyTools[21798:68646] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-11-30 02:52:54.852426+0000 HandyTools[21798:68643] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNConnectionErrorDomain Code=1014 "LNConnectionErrorCodeOperationFailure" UserInfo={NSLocalizedDescription=LNConnectionErrorCodeOperationFailure}
+2026-11-30 02:53:34.193057+0000 HandyTools[21798:75107] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
 Test Case '-[HandyToolsTests.FaceEngineTests testEffectsReel]' started.
 REEL|footage|video 1|frames 60
 REEL|footage|video 2|frames 60
@@ -21,9 +24,9 @@ REEL|clip2|bunny|frames 60|face found 60/60
 REEL|clip2|halo|frames 60|face found 60/60
 REEL|clip2|bigeyes|frames 60|face found 60/60
 REEL|clip2|bighead|frames 60|face found 60/60
-Test Case '-[HandyToolsTests.FaceEngineTests testEffectsReel]' passed (415.899 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 415.899 (415.903) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 415.899 (415.911) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 415.899 (415.912) seconds
+Test Case '-[HandyToolsTests.FaceEngineTests testEffectsReel]' passed (669.283 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 669.283 (669.289) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 669.283 (669.309) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 669.283 (669.317) seconds
 == main thread when stuck
 == crash reports
