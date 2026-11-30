@@ -252,12 +252,12 @@ extension FaceFun {
         // as a thing on the head, not a flat cut-out, and stands clear of busy backgrounds.
         func put(_ sprite: String, _ p: CGPoint, _ width: CGFloat, turn: CGFloat = 0, alpha: CGFloat = 1) -> CIImage? {
             guard let art = FaceStickers.place(sprite, at: p, width: width, up: f.up, turn: turn, alpha: alpha) else { return nil }
-            let blur = Double(max(1.5, width * 0.035))
+            let blur = Double(max(1.5, width * 0.02))
             let shadow = art.applyingFilter("CIColorMatrix", parameters: [
                 "inputRVector": CIVector(x: 0, y: 0, z: 0, w: 0), "inputGVector": CIVector(x: 0, y: 0, z: 0, w: 0),
                 "inputBVector": CIVector(x: 0, y: 0, z: 0, w: 0), "inputAVector": CIVector(x: 0, y: 0, z: 0, w: 0.42 * alpha)])
                 .applyingGaussianBlur(sigma: blur)
-                .transformed(by: CGAffineTransform(translationX: -f.up.dx * width * 0.035, y: -f.up.dy * width * 0.035))
+                .transformed(by: CGAffineTransform(translationX: -f.up.dx * width * 0.012, y: -f.up.dy * width * 0.012))   // a tight drop: a long one spilled onto the mouth
             return art.composited(over: shadow)
         }
         // A gentle beat (0…1) so the stickers feel alive, not pasted.
