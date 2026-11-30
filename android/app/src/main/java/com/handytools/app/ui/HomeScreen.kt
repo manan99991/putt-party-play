@@ -27,6 +27,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.material.icons.outlined.IosShare
 import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.VideoLibrary
 import androidx.compose.material.icons.outlined.Bolt
@@ -172,6 +173,10 @@ val TOOLS = listOf(
         listOf("gif","video","animation","loop","convert","share","clip","meme"),
         about = "Pick a short video and Tenzy turns it into a smooth looping GIF, made on your phone.",
         tint = Color(0xFFDB2777), vicon = Icons.Outlined.Gif),
+    HTool("post", "Post a Video", "The right shape for TikTok, Reels, Shorts", 0, 0,
+        listOf("post it","post","tiktok","instagram","reels","reel","stories","story","youtube","shorts","facebook","snapchat","whatsapp status","linkedin","threads","pinterest","share video","upload","social"),
+        about = "Pick a video and where it's going. Tenzy makes it the right shape, length and size for TikTok, Instagram, YouTube, Facebook, Snapchat, WhatsApp, X, Threads, LinkedIn or Pinterest, then opens that app on it, with your caption copied.",
+        tint = Color(0xFFE1306C), vicon = Icons.Outlined.IosShare),
     HTool("beatreel", "Beat Reel", "Clips cut to the beat", 0, 0,
         listOf("reel","reels","beat","music video","montage","tiktok","shorts","highlights","slideshow","music","combine videos","join videos","edit"),
         about = "Pick a few clips and photos, pick the music, and Tenzy cuts them into a tall reel — every cut on the beat. The music is Tenzy's own, made on your phone.",

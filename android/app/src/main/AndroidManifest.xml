@@ -40,6 +40,17 @@
     <queries>
         <intent><action android:name="android.media.action.IMAGE_CAPTURE" /></intent>
         <intent><action android:name="android.media.action.VIDEO_CAPTURE" /></intent>
+        <!-- Post a Video: lets Tenzy see which social apps are installed, to open the right one (or its store page). -->
+        <package android:name="com.zhiliaoapp.musically" />
+        <package android:name="com.instagram.android" />
+        <package android:name="com.google.android.youtube" />
+        <package android:name="com.facebook.katana" />
+        <package android:name="com.snapchat.android" />
+        <package android:name="com.twitter.android" />
+        <package android:name="com.whatsapp" />
+        <package android:name="com.instagram.barcelona" />
+        <package android:name="com.linkedin.android" />
+        <package android:name="com.pinterest" />
     </queries>
 
     <application
