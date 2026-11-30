@@ -77,9 +77,10 @@ struct TranslateView: View {
         .translationTask(config) { session in
             guard let p = pending else { await MainActor.run { busy = false }; return }
             let id = jobID
+            if Launch.stallTranslate { try? await Task.sleep(nanoseconds: 3_600_000_000_000); return }   // UI test: a translator that never answers
             // Line by line, in a batch: a menu is a few hundred short lines, and one giant block is what used to stall.
             let ls = p.text.components(separatedBy: "\n")
-            let idx = ls.indices.filter { Self.worthTranslating(ls[$0]) }
+            let idx = ls.indices.filter { TranslateLines.worthTranslating(ls[$0]) }
             guard !idx.isEmpty else { await MainActor.run { if id == jobID { finish(ls, [:], p, complete: true) } }; return }
             let reqs = idx.map { TranslationSession.Request(sourceText: ls[$0], clientIdentifier: String($0)) }
             do {
@@ -301,7 +302,7 @@ struct TranslateView: View {
         guard from != to else { errorText = "Pick two different languages — the From and To are the same."; return }
         if mode != .talk { guard Usage.hasRoom("translate", limit: Limits.freeTranslatePerDay) else { return } }
         let id = beginJob("Translating…")
-        jobTotal = t.components(separatedBy: "\n").filter { Self.worthTranslating($0) }.count
+        jobTotal = t.components(separatedBy: "\n").filter { TranslateLines.worthTranslating($0) }.count
         pending = (t, from, to, speak)
         watch(id)
         let newConfig = TranslationSession.Configuration(source: Locale.Language(identifier: from), target: Locale.Language(identifier: to))
@@ -316,7 +317,6 @@ struct TranslateView: View {
     }
 
     /// Lines made only of numbers and marks (a price column, a page number) are carried over as they are.
-    private static func worthTranslating(_ line: String) -> Bool { line.contains { $0.isLetter } }
 
     private func beginJob(_ stage: String) -> Int {
         jobID += 1; busy = true; errorText = nil; canRetry = false; jobDone = 0; jobTotal = 0; partial = [:]; self.stage = stage
@@ -325,7 +325,7 @@ struct TranslateView: View {
 
     /// Put the translated lines back in their original order; a line that didn't make it stays as written.
     private func finish(_ ls: [String], _ got: [Int: String], _ p: (text: String, from: String, to: String, speak: Bool), complete: Bool) {
-        let out = ls.enumerated().map { got[$0.offset] ?? $0.element }.joined(separator: "\n")
+        let out = TranslateLines.assemble(ls, got)
         deliver(out, for: p, charge: complete)
         if !complete { errorText = L("Showing what was translated so far — the rest is left as written."); canRetry = true }
     }
@@ -347,7 +347,7 @@ struct TranslateView: View {
                 try? await Task.sleep(nanoseconds: 2_000_000_000)
                 guard id == jobID, busy else { return }
                 if jobDone != last { last = jobDone; changed = Date() }
-                if Date().timeIntervalSince(changed) > (jobDone == 0 ? 75 : 30) { stalled(id); return }
+                if Date().timeIntervalSince(changed) > (jobDone == 0 ? TranslateLines.firstWait : TranslateLines.nextWait) { stalled(id); return }
             }
         }
     }
@@ -584,4 +584,17 @@ struct FaceToFaceView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
+}
+
+/// The pure parts of translating a long text line by line — so they can be tested without Apple's translator.
+enum TranslateLines {
+    /// Lines made only of numbers and marks (a price column, a page number) are carried over as they are.
+    static func worthTranslating(_ line: String) -> Bool { line.contains { $0.isLetter } }
+    /// Put the translated lines back in their original order; a line that didn't make it stays as written.
+    static func assemble(_ ls: [String], _ got: [Int: String]) -> String {
+        ls.enumerated().map { got[$0.offset] ?? $0.element }.joined(separator: "\n")
+    }
+    /// How long a job may sit silent before it is stopped: 75 s with nothing back, 30 s since the last line.
+    static var firstWait: Double { Launch.stallTranslate ? 6 : 75 }
+    static var nextWait: Double { Launch.stallTranslate ? 6 : 30 }
 }

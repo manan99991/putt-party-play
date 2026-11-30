@@ -84,11 +84,12 @@ final class ReminderRealTests: XCTestCase {
                 seen = banner.waitForExistence(timeout: 8)
             }
             print("ALERTS| \(page): alert shown=\(seen)")
+            if !seen { print("ALERTS| springboard sees: " + sb.staticTexts.allElementsBoundByIndex.prefix(40).map(\.label).joined(separator: " / ")) }
             XCTAssertTrue(seen, "the test alert for \(page) never showed")
             guard seen else { continue }
             banner.tap()
             XCTAssertTrue(app.wait(for: .runningForeground, timeout: 20), "tapping the alert didn't open Tenzy")
-            let marker = app.staticTexts["current-page"]
+            let marker = app.descendants(matching: .any).matching(identifier: "current-page").firstMatch
             let landed = marker.waitForExistence(timeout: 15) ? marker.label : "?"
             var waited = 0
             while landed != page && waited < 6, marker.exists, marker.label != page { sleep(1); waited += 1 }

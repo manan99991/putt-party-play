@@ -505,6 +505,8 @@ enum Launch {
     /// UI tests can't drive the system photo picker reliably, so with `-sample` each tool preloads
     /// a generated sample (photo, screenshots, receipt, movie) and the flow runs like a user's would.
     static var sample: Bool { args.contains("-sample") }
+    /// UI test only: Translate's translator never answers, to prove the screen stops waiting and says so.
+    static var stallTranslate: Bool { uitest && args.contains("-stalltranslate") }
 }
 
 /// Five tabs, each with its own job (Manan, 24 Nov): Home, the front door — say it, or start with what you have; Tools,
@@ -741,7 +743,7 @@ struct HomeView: View {
             .onAppear { DispatchQueue.main.async { OpenFromAlert.screenIsListening() } }
             .overlay(alignment: .topLeading) {
                 // UI tests read which page is showing (a tapped alert must land on its own page).
-                if Launch.uitest { Text(path.last ?? tab.rawValue).font(.system(size: 1)).opacity(0.02).accessibilityIdentifier("current-page").allowsHitTesting(false) }
+                if Launch.uitest { Color.clear.frame(width: 8, height: 8).accessibilityElement().accessibilityLabel(path.last ?? tab.rawValue).accessibilityIdentifier("current-page").allowsHitTesting(false) }
             }
             .onReceive(NotificationCenter.default.publisher(for: .showSetup)) { _ in if !(Launch.route?.hasPrefix("onboarding") ?? false) { path = ["setup"] } }
             .sheet(isPresented: $showPaywall) {

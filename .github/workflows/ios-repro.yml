@@ -48,6 +48,15 @@ jobs:
             $OSSL enc -d -aes-256-cbc -pbkdf2 -iter 100000 -md sha256 -in RealPhotos/video.zip.enc -out "$RUNNER_TEMP/video.zip" -pass file:"$RUNNER_TEMP/vk" \
               && unzip -q -o "$RUNNER_TEMP/video.zip" -d "$RUNNER_TEMP/real/video"; rm -f "$RUNNER_TEMP/video.zip" "$RUNNER_TEMP/vk"; ls "$RUNNER_TEMP/real/video" | wc -l
           fi
+      - name: Manan's Chinese menu picture (decrypted for the translate hang test)
+        env: { TEST_VIDEO_KEY: "${{ secrets.TEST_VIDEO_KEY }}" }
+        run: |
+          if [ -n "$TEST_VIDEO_KEY" ] && [ -f RealPhotos/menu.jpg.enc ]; then
+            OSSL=$( [ -x /opt/homebrew/opt/openssl@3/bin/openssl ] && echo /opt/homebrew/opt/openssl@3/bin/openssl || echo openssl )
+            mkdir -p "$RUNNER_TEMP/real/menu"
+            printf '%s' "$TEST_VIDEO_KEY" > "$RUNNER_TEMP/mk"
+            $OSSL enc -d -aes-256-cbc -pbkdf2 -iter 100000 -md sha256 -in RealPhotos/menu.jpg.enc -out "$RUNNER_TEMP/real/menu/menu.jpg" -pass file:"$RUNNER_TEMP/mk"; rm -f "$RUNNER_TEMP/mk"; ls -la "$RUNNER_TEMP/real/menu"
+          fi
       - name: Run the repro tests
         timeout-minutes: 135
         run: |
