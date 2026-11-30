@@ -54248,5 +54248,95 @@
   "ja": "iPhoneと保存先のすべてのアカウント（iCloud、Gmail、Outlook）から削除されます。コピーが「最近削除した項目」に30日間残るので、元に戻せます。",
   "pt": "São removidos do iPhone e de cada conta onde estão guardados (iCloud, Gmail, Outlook). Uma cópia fica 30 dias em Apagados recentemente para os poder repor.",
   "zh": "它们会从 iPhone 及保存它们的每个账户（iCloud、Gmail、Outlook）中删除。副本会在“最近删除”中保留 30 天，可以恢复。"
+ },
+ "Photo or video": {
+  "de": "Foto oder Video",
+  "es": "Foto o vídeo",
+  "fr": "Photo ou vidéo",
+  "hi": "फ़ोटो या वीडियो",
+  "it": "Foto o video",
+  "ja": "写真またはビデオ",
+  "pt": "Foto ou vídeo",
+  "zh": "照片或视频"
+ },
+ "Take it out of Photos": {
+  "de": "Aus Fotos entfernen",
+  "es": "Quitarlo de Fotos",
+  "fr": "Le retirer de Photos",
+  "hi": "Photos से हटाएँ",
+  "it": "Toglilo da Foto",
+  "ja": "写真アプリから取り除く",
+  "pt": "Tirar das Fotos",
+  "zh": "从“照片”中移除"
+ },
+ "Only the Vault keeps it. iPhone asks you to confirm.": {
+  "de": "Nur der Tresor behält es. Das iPhone fragt nach.",
+  "es": "Solo la Caja fuerte lo guarda. El iPhone te pide confirmar.",
+  "fr": "Seul le Coffre le garde. L'iPhone vous demande de confirmer.",
+  "hi": "सिर्फ़ वॉल्ट इसे रखता है। iPhone पुष्टि माँगेगा।",
+  "it": "Lo tiene solo la Cassaforte. L'iPhone ti chiede conferma.",
+  "ja": "保管庫だけに残ります。iPhoneが確認を求めます。",
+  "pt": "Só o Cofre fica com ele. O iPhone pede para confirmar.",
+  "zh": "只有保险库保留它。iPhone 会请你确认。"
+ },
+ "Off: a copy stays visible in Photos.": {
+  "de": "Aus: Eine Kopie bleibt in Fotos sichtbar.",
+  "es": "Desactivado: una copia sigue visible en Fotos.",
+  "fr": "Désactivé : une copie reste visible dans Photos.",
+  "hi": "बंद: एक कॉपी Photos में दिखती रहेगी।",
+  "it": "Disattivato: una copia resta visibile in Foto.",
+  "ja": "オフ：写真アプリにコピーが見えたまま残ります。",
+  "pt": "Desligado: uma cópia continua visível nas Fotos.",
+  "zh": "关闭：“照片”中仍会显示一份副本。"
+ },
+ "Couldn't read that from Photos. Try again, or add it with File.": {
+  "de": "Konnte das nicht aus Fotos lesen. Versuche es erneut oder füge es über „Datei“ hinzu.",
+  "es": "No se pudo leer desde Fotos. Inténtalo de nuevo o añádelo con Archivo.",
+  "fr": "Impossible de lire depuis Photos. Réessayez ou ajoutez-le avec Fichier.",
+  "hi": "Photos से पढ़ा नहीं जा सका। फिर कोशिश करें, या फ़ाइल से जोड़ें।",
+  "it": "Impossibile leggerlo da Foto. Riprova o aggiungilo con File.",
+  "ja": "写真から読み込めませんでした。もう一度試すか、「ファイル」から追加してください。",
+  "pt": "Não foi possível ler das Fotos. Tente de novo ou adicione com Ficheiro.",
+  "zh": "无法从“照片”读取。请重试，或用“文件”添加。"
+ },
+ "Saved in the Vault, but it's still in Photos: Tenzy needs Photos access to take it out. Settings › Tenzy › Photos.": {
+  "de": "Im Tresor gesichert, aber noch in Fotos: Tenzy braucht Zugriff auf Fotos, um es zu entfernen. Einstellungen › Tenzy › Fotos.",
+  "es": "Guardado en la Caja fuerte, pero sigue en Fotos: Tenzy necesita acceso a Fotos para quitarlo. Ajustes › Tenzy › Fotos.",
+  "fr": "Enregistré dans le Coffre, mais toujours dans Photos : Tenzy a besoin de l'accès à Photos pour le retirer. Réglages › Tenzy › Photos.",
+  "hi": "वॉल्ट में सहेजा गया, पर यह अभी भी Photos में है: हटाने के लिए Tenzy को Photos की अनुमति चाहिए। Settings › Tenzy › Photos.",
+  "it": "Salvato nella Cassaforte, ma è ancora in Foto: Tenzy ha bisogno dell'accesso a Foto per toglierlo. Impostazioni › Tenzy › Foto.",
+  "ja": "保管庫に保存しましたが、写真アプリにまだ残っています。取り除くにはTenzyに写真へのアクセスが必要です。設定 › Tenzy › 写真。",
+  "pt": "Guardado no Cofre, mas ainda está nas Fotos: o Tenzy precisa de acesso às Fotos para o tirar. Definições › Tenzy › Fotos.",
+  "zh": "已存入保险库，但仍在“照片”中：Tenzy 需要“照片”访问权限才能移除。设置 › Tenzy › 照片。"
+ },
+ "Locked in the Vault and taken out of Photos.": {
+  "de": "Im Tresor gesichert und aus Fotos entfernt.",
+  "es": "Guardado en la Caja fuerte y quitado de Fotos.",
+  "fr": "Verrouillé dans le Coffre et retiré de Photos.",
+  "hi": "वॉल्ट में बंद किया और Photos से हटाया।",
+  "it": "Chiuso nella Cassaforte e tolto da Foto.",
+  "ja": "保管庫にしまい、写真アプリから取り除きました。",
+  "pt": "Guardado no Cofre e tirado das Fotos.",
+  "zh": "已锁进保险库，并从“照片”中移除。"
+ },
+ "Locked in the Vault. It's still in Photos — the delete wasn't confirmed.": {
+  "de": "Im Tresor gesichert. Es ist noch in Fotos – das Löschen wurde nicht bestätigt.",
+  "es": "Guardado en la Caja fuerte. Sigue en Fotos: no se confirmó el borrado.",
+  "fr": "Verrouillé dans le Coffre. Toujours dans Photos — la suppression n'a pas été confirmée.",
+  "hi": "वॉल्ट में बंद किया। यह अभी भी Photos में है — हटाने की पुष्टि नहीं हुई।",
+  "it": "Chiuso nella Cassaforte. È ancora in Foto: l'eliminazione non è stata confermata.",
+  "ja": "保管庫にしまいました。削除が確認されなかったため、写真アプリにまだ残っています。",
+  "pt": "Guardado no Cofre. Ainda está nas Fotos — a eliminação não foi confirmada.",
+  "zh": "已锁进保险库。仍在“照片”中——删除未被确认。"
+ },
+ "Notes, secrets, photos, videos and documents — encrypted, opened only by your face or passcode.": {
+  "de": "Notizen, Geheimnisse, Fotos, Videos und Dokumente – verschlüsselt, nur mit deinem Gesicht oder Code zu öffnen.",
+  "es": "Notas, secretos, fotos, vídeos y documentos, cifrados y solo con tu cara o código.",
+  "fr": "Notes, secrets, photos, vidéos et documents — chiffrés, ouverts seulement par votre visage ou code.",
+  "hi": "नोट्स, सीक्रेट, फ़ोटो, वीडियो और दस्तावेज़ — एन्क्रिप्टेड, सिर्फ़ आपके चेहरे या पासकोड से खुलें।",
+  "it": "Note, segreti, foto, video e documenti: cifrati, aperti solo con il tuo volto o codice.",
+  "ja": "メモ、秘密、写真、ビデオ、書類 — 暗号化され、顔またはパスコードでのみ開けます。",
+  "pt": "Notas, segredos, fotos, vídeos e documentos — encriptados, abertos só com a sua cara ou código.",
+  "zh": "笔记、密码、照片、视频和文件——已加密，只有你的面容或密码能打开。"
  }
 }
