@@ -1,24 +1,55 @@
-Test Case '-[HandyToolsUITests.ReminderRealTests testMedicineRemindersAreReallyScheduled]' started.
-ALERTS| ALERTS 2
-ALERTS| med-E1AB801C-46AF-4B33-9E8E-2465A8897605-d-8-0 | 2026-11-30T08:00:00Z | Time for Vitamin D
-ALERTS| med-6839FF82-05E1-48F8-8447-4C77CAB103B8-d-21-0 | 2026-11-30T21:00:00Z | Time for Magnesium
-Test Case '-[HandyToolsUITests.ReminderRealTests testMedicineRemindersAreReallyScheduled]' passed (65.680 seconds).
+2026-11-30 10:40:04.803443+0000 HandyTools[16357:53843] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNConnectionErrorDomain Code=1014 "LNConnectionErrorCodeOperationFailure" UserInfo={NSLocalizedDescription=LNConnectionErrorCodeOperationFailure}
+Test Case '-[HandyToolsTests.NeverFreezeTests testDeadlineCutsOffStuckWork]' started.
+Test Case '-[HandyToolsTests.NeverFreezeTests testDeadlineCutsOffStuckWork]' passed (1.898 seconds).
+Test Case '-[HandyToolsTests.NeverFreezeTests testDeadlineHandsBackFastWork]' started.
+Test Case '-[HandyToolsTests.NeverFreezeTests testDeadlineHandsBackFastWork]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.NeverFreezeTests testPricesAndNumbersAreNotSentToTheTranslator]' started.
+Test Case '-[HandyToolsTests.NeverFreezeTests testPricesAndNumbersAreNotSentToTheTranslator]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.NeverFreezeTests testTheDenseChineseMenuIsReadInTime]' started.
+Test Case '-[HandyToolsTests.NeverFreezeTests testTheDenseChineseMenuIsReadInTime]' passed (4.414 seconds).
+Test Case '-[HandyToolsTests.NeverFreezeTests testTranslatedLinesGoBackInOrderAndMissingOnesStayAsWritten]' started.
+Test Case '-[HandyToolsTests.NeverFreezeTests testTranslatedLinesGoBackInOrderAndMissingOnesStayAsWritten]' passed (0.002 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 6.319 (6.327) seconds
+Test Case '-[HandyToolsTests.RealPeopleTests testAFaceOnAStatueLosesTheEffectAndTheChildKeepsIt]' started.
+Test Case '-[HandyToolsTests.RealPeopleTests testAFaceOnAStatueLosesTheEffectAndTheChildKeepsIt]' passed (0.049 seconds).
+Test Case '-[HandyToolsTests.RealPeopleTests testAPersonAndAStatueNeitherOnPersonDropsBoth]' started.
+Test Case '-[HandyToolsTests.RealPeopleTests testAPersonAndAStatueNeitherOnPersonDropsBoth]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.RealPeopleTests testNoPersonInThePictureLeavesTheFacesAlone]' started.
+Test Case '-[HandyToolsTests.RealPeopleTests testNoPersonInThePictureLeavesTheFacesAlone]' passed (0.021 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.075 (0.077) seconds
+Test Case '-[HandyToolsTests.SocialPostTests testARealClipBecomesTall]' started.
+Test Case '-[HandyToolsTests.SocialPostTests testARealClipBecomesTall]' passed (14.011 seconds).
+Test Case '-[HandyToolsTests.SocialPostTests testCaptionAndLinks]' started.
+Test Case '-[HandyToolsTests.SocialPostTests testCaptionAndLinks]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.SocialPostTests testEveryDestinationIsSetUpRight]' started.
+Test Case '-[HandyToolsTests.SocialPostTests testEveryDestinationIsSetUpRight]' passed (0.023 seconds).
+Test Case '-[HandyToolsTests.SocialPostTests testTallLayoutKeepsTheWholePicture]' started.
+Test Case '-[HandyToolsTests.SocialPostTests testTallLayoutKeepsTheWholePicture]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.SocialPostTests testThePlanFitsThePlatform]' started.
+Test Case '-[HandyToolsTests.SocialPostTests testThePlanFitsThePlatform]' passed (0.002 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 14.049 (14.052) seconds
+Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' started.
+Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' passed (0.004 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+	 Executed 14 tests, with 0 failures (0 unexpected) in 20.446 (20.461) seconds
+	 Executed 14 tests, with 0 failures (0 unexpected) in 20.446 (20.467) seconds
 Test Case '-[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage]' started.
-ALERTS| medreminder: alert shown=true
-ALERTS| medreminder: opened on ?
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:97: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertEqual failed: ("?") is not equal to ("medreminder") - tapping the medreminder alert opened ? instead
-ALERTS| planner: alert shown=true
-ALERTS| planner: opened on ?
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:97: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertEqual failed: ("?") is not equal to ("planner") - tapping the planner alert opened ? instead
+ALERTS| medreminder: alert shown=false
+ALERTS| springboard sees: Mon Nov 30 / 10:42 AM
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:88: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertTrue failed - the test alert for medreminder never showed
+ALERTS| planner: alert shown=false
+ALERTS| springboard sees: Mon Nov 30 / 10:43 AM
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:88: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertTrue failed - the test alert for planner never showed
 ALERTS| results: alert shown=false
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:87: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertTrue failed - the test alert for results never showed
-ALERTS| shrinkvideos: alert shown=false
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:87: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertTrue failed - the test alert for shrinkvideos never showed
-ALERTS| sensors: alert shown=false
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:87: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertTrue failed - the test alert for sensors never showed
-Test Case '-[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage]' failed (223.825 seconds).
-	 Executed 2 tests, with 5 failures (0 unexpected) in 289.505 (289.543) seconds
-	 Executed 2 tests, with 5 failures (0 unexpected) in 289.505 (289.549) seconds
-	 Executed 2 tests, with 5 failures (0 unexpected) in 289.505 (289.562) seconds
+ALERTS| springboard sees: Mon Nov 30 / 10:44 AM
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:88: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertTrue failed - the test alert for results never showed
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:74: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : Application 'com.tenzy.toolkit' does not have a process ID
+Test Case '-[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage]' failed (506.016 seconds).
+	 Executed 1 test, with 4 failures (0 unexpected) in 506.016 (506.046) seconds
+Test Case '-[HandyToolsUITests.TranslateNeverFreezesTests testAStuckTranslationStopsWaitingAndOffersTryAgain]' started.
+Test Case '-[HandyToolsUITests.TranslateNeverFreezesTests testAStuckTranslationStopsWaitingAndOffersTryAgain]' passed (53.329 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 53.329 (53.330) seconds
+	 Executed 2 tests, with 4 failures (0 unexpected) in 559.345 (559.387) seconds
+	 Executed 2 tests, with 4 failures (0 unexpected) in 559.345 (559.390) seconds
 == main thread when stuck
 == crash reports
