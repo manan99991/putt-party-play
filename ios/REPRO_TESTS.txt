@@ -1,6 +1,1 @@
-HandyToolsTests/RealPeopleTests
-HandyToolsTests/WarpPunchTests
-HandyToolsTests/SocialPostTests
-HandyToolsTests/NeverFreezeTests
-HandyToolsUITests/TranslateNeverFreezesTests
 HandyToolsUITests/ReminderRealTests/testTappingAnAlertOpensItsOwnPage

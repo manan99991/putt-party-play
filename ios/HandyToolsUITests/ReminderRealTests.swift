@@ -73,11 +73,13 @@ final class ReminderRealTests: XCTestCase {
             app.launchArguments = ["-uitest", "-sendalert", page]
             app.launch()
             _ = app.wait(for: .runningForeground, timeout: 30)
-            allowPrompts(for: 2)
+            // The alert is asked for only after the permission prompt is answered, so wait for that (a slow runner took
+            // longer than two seconds, the alert was never asked for, and no banner could ever show).
+            allowPrompts(for: 7)
             app.terminate()                       // closed, the hard case: the tap arrives before any screen
             XCUIDevice.shared.press(.home)
             let banner = sb.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", "Opens \(page)")).firstMatch
-            var seen = banner.waitForExistence(timeout: 15)
+            var seen = banner.waitForExistence(timeout: 25)
             if !seen {                             // missed the banner: open Notification Centre and find it there
                 let top = sb.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.01))
                 top.press(forDuration: 0.1, thenDragTo: sb.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7)))
