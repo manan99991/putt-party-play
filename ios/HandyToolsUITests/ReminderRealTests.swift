@@ -87,20 +87,16 @@ final class ReminderRealTests: XCTestCase {
                 sleep(1)
             }
             print("ALERTS| \(page): prompt answered=\(answered)")
-            // Diagnosis: is the test alert really held by iPhone before Tenzy is closed? (read from the Pending alerts page)
-            let held = XCUIApplication(); held.launchArguments = ["-route", "pendingalerts", "-uitest"]
-            if page == "medreminder" || page == "sensors" {
-                held.terminate(); held.launch(); _ = held.staticTexts["alerts-count"].waitForExistence(timeout: 15)
-                print("ALERTS| held before close: " + held.staticTexts.matching(identifier: "alert-row").allElementsBoundByIndex.map(\.label).joined(separator: " ; "))
-            }
             app.terminate()                       // closed, the hard case: the tap arrives before any screen
             XCUIDevice.shared.press(.home)
             let banner = sb.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", "Opens \(page)")).firstMatch
             var seen = banner.waitForExistence(timeout: 25)
             if !seen {                             // missed the banner: open Notification Centre and find it there
-                let top = sb.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.01))
-                top.press(forDuration: 0.1, thenDragTo: sb.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7)))
-                seen = banner.waitForExistence(timeout: 8)
+                for dx in [0.3, 0.5] where !seen {
+                    let top = sb.coordinate(withNormalizedOffset: CGVector(dx: dx, dy: 0.0))
+                    top.press(forDuration: 0.05, thenDragTo: sb.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8)))
+                    seen = banner.waitForExistence(timeout: 8)
+                }
             }
             print("ALERTS| \(page): alert shown=\(seen)")
             if !seen { print("ALERTS| springboard sees: " + sb.descendants(matching: .any).allElementsBoundByIndex.prefix(60).map { "\($0.elementType.rawValue):\($0.label)" }.joined(separator: " / ")) }
@@ -110,19 +106,18 @@ final class ReminderRealTests: XCTestCase {
             // Tenzy was started by the system, not by the test: look at it through a new handle.
             let live = XCUIApplication(bundleIdentifier: "com.tenzy.toolkit")
             XCTAssertTrue(live.wait(for: .runningForeground, timeout: 20), "tapping the alert didn't open Tenzy")
-            let marker = live.descendants(matching: .any).matching(identifier: "current-page").firstMatch
-            // Wait for the marker to say this page (a predicate wait is fine if the marker is redrawn while it loads).
-            let landedOn = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", page), object: marker)
-            _ = XCTWaiter().wait(for: [landedOn], timeout: 25) == .completed
-            var final = "?"
-            for _ in 0..<5 { if marker.exists { final = marker.label; break }; sleep(1) }
-            print("ALERTS| \(page): opened on \(final)")
-            if final == "?" {
+            // What each alert must open: the heading that page shows. (The tap starts Tenzy fresh, where the page marker isn't
+            // exposed to the test, so the page itself is read.)
+            let heading = ["medreminder": "Medicine Reminders", "planner": "Photo to Checklist", "results": "Recent results",
+                           "shrinkvideos": "Shrink Videos", "sensors": "Instruments"][page] ?? page
+            let onIt = live.staticTexts[heading].firstMatch
+            let landed = onIt.waitForExistence(timeout: 25) || live.navigationBars[heading].firstMatch.exists
+            print("ALERTS| \(page): opened on its page=\(landed)")
+            if !landed {
                 let texts = live.staticTexts.allElementsBoundByIndex.prefix(25).map(\.label).joined(separator: " / ")
-                let bars = live.navigationBars.allElementsBoundByIndex.map(\.identifier).joined(separator: " / ")
-                print("ALERTS| \(page): state=\(live.state.rawValue) texts=\(texts) bars=\(bars) buttons=\(live.buttons.allElementsBoundByIndex.prefix(15).map(\.label).joined(separator: " / "))")
+                print("ALERTS| \(page): state=\(live.state.rawValue) texts=\(texts)")
             }
-            XCTAssertEqual(final, page, "tapping the \(page) alert opened \(final) instead")
+            XCTAssertTrue(landed, "tapping the \(page) alert didn't open \(heading)")
         }
     }
 }
