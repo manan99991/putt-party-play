@@ -26,7 +26,7 @@ struct SceneDescriberView: View {
         .onDisappear { stopContinuous(); cam.stop(); speaker.stop() }
         .onChange(of: photoItem) { _, item in
             Task {
-                if let d = try? await item?.loadTransferable(type: Data.self), let ui = UIImage(data: d) { await describe(ui, speak: true) }
+                if let d = await item?.loadData(), let ui = UIImage(data: d) { await describe(ui, speak: true) }
             }
         }
     }

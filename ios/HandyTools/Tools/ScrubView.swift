@@ -239,11 +239,11 @@ struct ScrubView: View {
         Task {
             // Video → the automatic whole-clip scrub flow; photo → the box editor.
             if item.supportedContentTypes.contains(where: { $0.conforms(to: .movie) }) {
-                let m = try? await item.loadTransferable(type: MovieImport.self)
+                let m = await item.loadMovie()
                 await MainActor.run { original = nil; originalData = nil; meta = Scrubber.Metadata(); mapImage = nil; videoInURL = m?.url }
                 return
             }
-            guard let d = try? await item.loadTransferable(type: Data.self) else { return }
+            guard let d = await item.loadData() else { return }
             await adopt(d)
         }
     }

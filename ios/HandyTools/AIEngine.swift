@@ -80,7 +80,7 @@ enum AIEngine {
     // MARK: - Vision helpers (work on every phone, no Apple Intelligence needed)
 
     /// Pull all readable text out of an image (printed or handwritten).
-    static func recognizeText(_ image: UIImage) async -> String {
+    static func recognizeText(_ image: UIImage, fast: Bool = false) async -> String {
         guard let cg = image.normalizedUp().cgImage else { return "" }
         nonisolated(unsafe) let cgSafe = cg
         return await withCheckedContinuation { cont in
@@ -96,8 +96,8 @@ enum AIEngine {
                     resumed = true
                     cont.resume(returning: lines.joined(separator: "\n"))
                 }
-                req.recognitionLevel = .accurate
-                req.usesLanguageCorrection = true
+                req.recognitionLevel = fast ? .fast : .accurate
+                req.usesLanguageCorrection = !fast
                 // Any language the phone can read — a Chinese menu or a Japanese sign, not just English.
                 req.automaticallyDetectsLanguage = true
                 do { try handler.perform([req]) } catch { }

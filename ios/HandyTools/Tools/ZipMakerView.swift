@@ -155,7 +155,7 @@ struct ZipMakerView: View {
         Task {
             var added: [Entry] = []
             for (i, item) in items.enumerated() {
-                guard let data = try? await item.loadTransferable(type: Data.self) else { continue }
+                guard let data = await item.loadData() else { continue }
                 let ext = item.supportedContentTypes.first?.preferredFilenameExtension ?? "jpg"
                 let local = FileManager.default.temporaryDirectory.appendingPathComponent("zin-\(UUID().uuidString)")
                 guard (try? data.write(to: local)) != nil else { continue }

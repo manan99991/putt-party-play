@@ -44,7 +44,7 @@ struct ShieldView: View {
             guard let item else { return }
             busy = true
             Task {
-                if let d = try? await item.loadTransferable(type: Data.self), let img = UIImage(data: d) {
+                if let d = await item.loadData(), let img = UIImage(data: d) {
                     let s = await AIEngine.recognizeText(img)
                     await MainActor.run { text = s; busy = false; if s.isEmpty { errorText = "Couldn't read text in that screenshot." } else { analyze() } }
                 } else { await MainActor.run { busy = false } }

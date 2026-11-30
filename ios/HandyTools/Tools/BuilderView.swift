@@ -428,13 +428,8 @@ struct AudioResultPreview: View {
 /// that stalls while downloading from iCloud (or a huge import) can never freeze the picker on an endless
 /// "Getting it ready…". A generous limit, so a genuinely large local video still finishes and loads.
 fileprivate func loadWithinTimeout<T: Sendable>(_ seconds: Double, _ work: @escaping @Sendable () async -> T?) async -> T? {
-    await withTaskGroup(of: T?.self) { group in
-        group.addTask { await work() }
-        group.addTask { try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000)); return nil }
-        let first = await group.next() ?? nil
-        group.cancelAll()
-        return first
-    }
+    // The real limit (Deadline), not a task group: a group waits for the stuck work to end before it returns.
+    await Deadline.run(seconds, work) ?? nil
 }
 
 /// Tenzy Builder (M2): run a starter or saved tool, or build your own by stacking blocks.
@@ -637,7 +632,7 @@ struct BuilderView: View {
                 var picked: [(Data, String)] = []
                 for it in items {
                     let ext = it.supportedContentTypes.first?.preferredFilenameExtension ?? "jpg"
-                    if let d = await loadWithinTimeout(120, { try? await it.loadTransferable(type: Data.self) }) { picked.append((d, ext)) }
+                    if let d = await loadWithinTimeout(120, { await it.loadData() }) { picked.append((d, ext)) }
                 }
                 await takePhotos(picked, asked: items.count)
             }
@@ -658,10 +653,10 @@ struct BuilderView: View {
                 let isMovie = item.supportedContentTypes.contains(where: { $0.conforms(to: .movie) })
                 if isMovie {
                     // Never hang on a large or still-in-iCloud video: give it room, but always resolve.
-                    if let movie = await loadWithinTimeout(180) { try? await item.loadTransferable(type: MovieImport.self) } {
+                    if let movie = await loadWithinTimeout(180) { await item.loadMovie() } {
                         g = Given(payload: .video(movie.url), label: "A video")
                     }
-                } else if let img = await loadWithinTimeout(120, { (try? await item.loadTransferable(type: Data.self)).flatMap(UIImage.init) }) {
+                } else if let img = await loadWithinTimeout(120, { (await item.loadData()).flatMap(UIImage.init) }) {
                     g = Given(payload: .image(img), label: "A photo")
                 }
                 await MainActor.run {
@@ -2917,7 +2912,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 var files: [(Data, String)] = []
                 for it in items {
                     let ext = it.supportedContentTypes.first?.preferredFilenameExtension ?? "jpg"
-                    if let d = await loadWithinTimeout(120, { try? await it.loadTransferable(type: Data.self) }) { files.append((d, ext)) }
+                    if let d = await loadWithinTimeout(120, { await it.loadData() }) { files.append((d, ext)) }
                 }
                 await MainActor.run { takePicked(files) }
             }

@@ -653,7 +653,7 @@ struct ContactDetailView: View {
         .onChange(of: photoPick) { _, item in
             guard let item else { return }
             Task {
-                let img = (try? await item.loadTransferable(type: Data.self)).flatMap(UIImage.init(data:))
+                let img = (await item.loadData()).flatMap(UIImage.init(data:))
                 await MainActor.run { photoPick = nil; if let img { setPhoto(img) } }
             }
         }

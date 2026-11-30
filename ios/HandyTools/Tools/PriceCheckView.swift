@@ -105,7 +105,7 @@ private struct ComparePanel: View {
             guard let item else { return }
             busy = true; scanNote = nil
             Task {
-                let img = (try? await item.loadTransferable(type: Data.self)).flatMap(UIImage.init)
+                let img = (await item.loadData()).flatMap(UIImage.init)
                 photoItem = nil
                 guard let img else { await MainActor.run { busy = false }; return }
                 await scan(img)
@@ -310,7 +310,7 @@ private struct LabelPanel: View {
             guard let item else { return }
             busy = true; result = nil
             Task {
-                let img = (try? await item.loadTransferable(type: Data.self)).flatMap(UIImage.init)
+                let img = (await item.loadData()).flatMap(UIImage.init)
                 photoItem = nil
                 guard let img else { await MainActor.run { busy = false }; return }
                 await decode(img)

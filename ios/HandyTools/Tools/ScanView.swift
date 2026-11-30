@@ -366,7 +366,7 @@ struct ScanView: View {
         guard !items.isEmpty else { return }
         Task {
             var imgs: [UIImage] = []
-            for it in items { if let d = try? await it.loadTransferable(type: Data.self), let img = UIImage(data: d) { imgs.append(img.resized(maxDimension: 2400)) } }
+            for it in items { if let d = await it.loadData(), let img = UIImage(data: d) { imgs.append(img.resized(maxDimension: 2400)) } }
             let got = imgs
             await MainActor.run {
                 append(got)

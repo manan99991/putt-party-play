@@ -54428,5 +54428,145 @@
   "ja": "ヒント：リストをなぞると、まとめて選べます。",
   "pt": "Dica: deslize pela lista para escolher vários de uma vez.",
   "zh": "提示：在列表上滑动可一次选择多项。"
+ },
+ "Couldn't open that photo. If it's in iCloud, give it a moment and pick it again.": {
+  "de": "Das Foto konnte nicht geöffnet werden. Falls es in iCloud liegt, warte kurz und wähle es erneut.",
+  "es": "No se pudo abrir esa foto. Si está en iCloud, espera un momento y vuelve a elegirla.",
+  "fr": "Impossible d'ouvrir cette photo. Si elle est dans iCloud, patientez un instant et choisissez-la à nouveau.",
+  "hi": "वह फ़ोटो नहीं खुल सकी। अगर वह iCloud में है, तो थोड़ा रुकें और उसे फिर से चुनें।",
+  "it": "Impossibile aprire quella foto. Se è su iCloud, attendi un momento e sceglila di nuovo.",
+  "ja": "その写真を開けませんでした。iCloudにある場合は少し待ってから、もう一度選んでください。",
+  "pt": "Não foi possível abrir essa foto. Se estiver no iCloud, aguarde um instante e escolha de novo.",
+  "zh": "无法打开这张照片。如果它在 iCloud 中，请稍等片刻再重新选择。"
+ },
+ "Couldn't read that photo in time. Try a closer, brighter photo.": {
+  "de": "Das Foto konnte nicht rechtzeitig gelesen werden. Versuche ein näheres, helleres Foto.",
+  "es": "No se pudo leer esa foto a tiempo. Prueba con una foto más cercana y luminosa.",
+  "fr": "Impossible de lire cette photo à temps. Essayez une photo plus proche et plus lumineuse.",
+  "hi": "वह फ़ोटो समय पर नहीं पढ़ी जा सकी। ज़्यादा पास से खींची, उजली फ़ोटो आज़माएँ।",
+  "it": "Impossibile leggere la foto in tempo. Prova con una foto più ravvicinata e luminosa.",
+  "ja": "時間内に写真を読み取れませんでした。もっと近くで明るく撮った写真をお試しください。",
+  "pt": "Não foi possível ler a foto a tempo. Tente uma foto mais próxima e clara.",
+  "zh": "未能及时读取这张照片。请换一张更近、更明亮的照片。"
+ },
+ "Showing what was translated so far — the rest is left as written.": {
+  "de": "Hier ist, was bisher übersetzt wurde – der Rest bleibt unverändert.",
+  "es": "Se muestra lo traducido hasta ahora; el resto queda como estaba.",
+  "fr": "Voici ce qui est traduit jusqu'ici ; le reste est laissé tel quel.",
+  "hi": "अब तक जितना अनुवाद हुआ है वह दिख रहा है — बाकी जैसा था वैसा ही है।",
+  "it": "Ecco quanto tradotto finora: il resto è lasciato com'era.",
+  "ja": "ここまでの翻訳を表示しています。残りは元のままです。",
+  "pt": "Mostrando o que foi traduzido até agora; o resto fica como estava.",
+  "zh": "已显示目前翻译好的部分，其余保持原文。"
+ },
+ "That photo is taking too long to open. It may still be downloading from iCloud — try again in a moment.": {
+  "de": "Das Foto braucht zu lange zum Öffnen. Möglicherweise wird es noch aus iCloud geladen – versuche es gleich noch einmal.",
+  "es": "Esa foto tarda demasiado en abrirse. Puede que aún se esté descargando de iCloud; inténtalo de nuevo en un momento.",
+  "fr": "Cette photo met trop de temps à s'ouvrir. Elle est peut-être encore en cours de téléchargement depuis iCloud — réessayez dans un instant.",
+  "hi": "वह फ़ोटो खुलने में बहुत समय ले रही है। हो सकता है वह अभी iCloud से डाउनलोड हो रही हो — थोड़ी देर में फिर कोशिश करें।",
+  "it": "Quella foto impiega troppo ad aprirsi. Potrebbe essere ancora in download da iCloud: riprova tra un momento.",
+  "ja": "写真を開くのに時間がかかっています。iCloudからまだダウンロード中かもしれません。少し待ってからもう一度お試しください。",
+  "pt": "Essa foto está demorando para abrir. Ela pode ainda estar sendo baixada do iCloud — tente de novo em instantes.",
+  "zh": "这张照片打开太慢，可能仍在从 iCloud 下载，请稍后再试。"
+ },
+ "That video is taking too long to open. It may still be downloading from iCloud — try again in a moment.": {
+  "de": "Das Video braucht zu lange zum Öffnen. Möglicherweise wird es noch aus iCloud geladen – versuche es gleich noch einmal.",
+  "es": "Ese vídeo tarda demasiado en abrirse. Puede que aún se esté descargando de iCloud; inténtalo de nuevo en un momento.",
+  "fr": "Cette vidéo met trop de temps à s'ouvrir. Elle est peut-être encore en cours de téléchargement depuis iCloud — réessayez dans un instant.",
+  "hi": "वह वीडियो खुलने में बहुत समय ले रहा है। हो सकता है वह अभी iCloud से डाउनलोड हो रहा हो — थोड़ी देर में फिर कोशिश करें।",
+  "it": "Quel video impiega troppo ad aprirsi. Potrebbe essere ancora in download da iCloud: riprova tra un momento.",
+  "ja": "動画を開くのに時間がかかっています。iCloudからまだダウンロード中かもしれません。少し待ってからもう一度お試しください。",
+  "pt": "Esse vídeo está demorando para abrir. Ele pode ainda estar sendo baixado do iCloud — tente de novo em instantes.",
+  "zh": "这个视频打开太慢，可能仍在从 iCloud 下载，请稍后再试。"
+ },
+ "Translating": {
+  "de": "Übersetze",
+  "es": "Traduciendo",
+  "fr": "Traduction",
+  "hi": "अनुवाद हो रहा है",
+  "it": "Traduzione",
+  "ja": "翻訳中",
+  "pt": "Traduzindo",
+  "zh": "正在翻译"
+ },
+ "Translating…": {
+  "de": "Übersetze …",
+  "es": "Traduciendo…",
+  "fr": "Traduction…",
+  "hi": "अनुवाद हो रहा है…",
+  "it": "Traduzione…",
+  "ja": "翻訳中…",
+  "pt": "Traduzindo…",
+  "zh": "正在翻译…"
+ },
+ "Translating is taking too long. Your text is kept — tap Try again.": {
+  "de": "Das Übersetzen dauert zu lange. Dein Text bleibt erhalten – tippe auf Erneut versuchen.",
+  "es": "La traducción tarda demasiado. Tu texto se conserva; toca Reintentar.",
+  "fr": "La traduction prend trop de temps. Votre texte est conservé — touchez Réessayer.",
+  "hi": "अनुवाद में बहुत समय लग रहा है। आपका टेक्स्ट सुरक्षित है — फिर से कोशिश करें पर टैप करें।",
+  "it": "La traduzione sta richiedendo troppo. Il testo è conservato: tocca Riprova.",
+  "ja": "翻訳に時間がかかっています。テキストは保持されています。「もう一度」をタップしてください。",
+  "pt": "A tradução está demorando demais. Seu texto foi mantido — toque em Tentar de novo.",
+  "zh": "翻译耗时过长。你的文字已保留，请点按“重试”。"
+ },
+ "Reading the photo…": {
+  "de": "Foto wird gelesen …",
+  "es": "Leyendo la foto…",
+  "fr": "Lecture de la photo…",
+  "hi": "फ़ोटो पढ़ी जा रही है…",
+  "it": "Lettura della foto…",
+  "ja": "写真を読み取り中…",
+  "pt": "Lendo a foto…",
+  "zh": "正在读取照片…"
+ },
+ "Opening the photo…": {
+  "de": "Foto wird geöffnet …",
+  "es": "Abriendo la foto…",
+  "fr": "Ouverture de la photo…",
+  "hi": "फ़ोटो खुल रही है…",
+  "it": "Apertura della foto…",
+  "ja": "写真を開いています…",
+  "pt": "Abrindo a foto…",
+  "zh": "正在打开照片…"
+ },
+ "Couldn't translate — if this is the first time, iOS is downloading the language. Try again in a moment.": {
+  "de": "Übersetzen fehlgeschlagen – beim ersten Mal lädt iOS die Sprache herunter. Versuche es gleich noch einmal.",
+  "es": "No se pudo traducir; si es la primera vez, iOS está descargando el idioma. Inténtalo de nuevo en un momento.",
+  "fr": "Traduction impossible — la première fois, iOS télécharge la langue. Réessayez dans un instant.",
+  "hi": "अनुवाद नहीं हो सका — पहली बार iOS भाषा डाउनलोड करता है। थोड़ी देर में फिर कोशिश करें।",
+  "it": "Traduzione non riuscita: la prima volta iOS scarica la lingua. Riprova tra un momento.",
+  "ja": "翻訳できませんでした。初回はiOSが言語をダウンロードします。少し待ってからお試しください。",
+  "pt": "Não foi possível traduzir; na primeira vez o iOS baixa o idioma. Tente de novo em instantes.",
+  "zh": "无法翻译——首次使用时 iOS 会先下载该语言，请稍后再试。"
+ },
+ "No text found in that photo.": {
+  "de": "In diesem Foto wurde kein Text gefunden.",
+  "es": "No se encontró texto en esa foto.",
+  "fr": "Aucun texte trouvé dans cette photo.",
+  "hi": "उस फ़ोटो में कोई टेक्स्ट नहीं मिला।",
+  "it": "Nessun testo trovato in quella foto.",
+  "ja": "その写真には文字が見つかりませんでした。",
+  "pt": "Nenhum texto encontrado nessa foto.",
+  "zh": "这张照片中没有找到文字。"
+ },
+ "Reading this menu is taking too long. Try one page or column at a time, in good light.": {
+  "de": "Das Lesen der Karte dauert zu lange. Versuche es seitenweise oder spaltenweise bei gutem Licht.",
+  "es": "Leer este menú tarda demasiado. Prueba página por página o columna por columna, con buena luz.",
+  "fr": "La lecture de ce menu prend trop de temps. Essayez page par page ou colonne par colonne, avec une bonne lumière.",
+  "hi": "इस मेन्यू को पढ़ने में बहुत समय लग रहा है। अच्छी रोशनी में एक-एक पेज या कॉलम आज़माएँ।",
+  "it": "La lettura del menu richiede troppo. Prova una pagina o una colonna alla volta, con buona luce.",
+  "ja": "メニューの読み取りに時間がかかっています。明るい場所で、1ページまたは1列ずつお試しください。",
+  "pt": "Ler este cardápio está demorando demais. Tente uma página ou coluna por vez, com boa luz.",
+  "zh": "读取菜单耗时过长。请在光线良好处，一次拍一页或一栏。"
+ },
+ "Translating is taking too long. Showing quick English names — tap Translate dishes to try again.": {
+  "de": "Das Übersetzen dauert zu lange. Es werden schnelle englische Namen gezeigt – tippe auf „Gerichte übersetzen“, um es erneut zu versuchen.",
+  "es": "La traducción tarda demasiado. Se muestran nombres rápidos en inglés; toca «Traducir platos» para reintentar.",
+  "fr": "La traduction prend trop de temps. Noms anglais rapides affichés — touchez « Traduire les plats » pour réessayer.",
+  "hi": "अनुवाद में बहुत समय लग रहा है। जल्दी वाले अंग्रेज़ी नाम दिखाए जा रहे हैं — फिर कोशिश के लिए “व्यंजन अनुवाद करें” पर टैप करें।",
+  "it": "La traduzione richiede troppo. Mostro nomi inglesi rapidi: tocca «Traduci i piatti» per riprovare.",
+  "ja": "翻訳に時間がかかっています。簡易の英語名を表示中です。「料理を翻訳」をタップして再試行してください。",
+  "pt": "A tradução está demorando demais. Mostrando nomes rápidos em inglês — toque em Traduzir pratos para tentar de novo.",
+  "zh": "翻译耗时过长。正在显示简要英文名称——点按“翻译菜品”可重试。"
  }
 }

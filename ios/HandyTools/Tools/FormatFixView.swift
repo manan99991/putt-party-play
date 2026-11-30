@@ -189,8 +189,8 @@ struct FormatFixView: View {
             var out: [(Kind, UIImage?, URL?)] = []
             for item in picked {
                 if item.supportedContentTypes.contains(where: { $0.conforms(to: .movie) }) {
-                    if let m = try? await item.loadTransferable(type: MovieImport.self) { out.append((.video, nil, m.url)) }
-                } else if let d = try? await item.loadTransferable(type: Data.self), let img = UIImage(data: d) {
+                    if let m = await item.loadMovie() { out.append((.video, nil, m.url)) }
+                } else if let d = await item.loadData(), let img = UIImage(data: d) {
                     out.append((.image, img, nil))
                 }
             }

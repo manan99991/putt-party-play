@@ -75,7 +75,7 @@ struct SmartPhotoPicker: View {
                 Task {
                     var files: [(Data, String)] = []
                     for i in items {
-                        if let d = try? await i.loadTransferable(type: Data.self) { files.append((d, i.supportedContentTypes.first?.preferredFilenameExtension ?? "jpg")) }
+                        if let d = await i.loadData() { files.append((d, i.supportedContentTypes.first?.preferredFilenameExtension ?? "jpg")) }
                     }
                     finishFiles(files)
                 }

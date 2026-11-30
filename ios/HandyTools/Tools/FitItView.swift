@@ -218,13 +218,13 @@ struct FitItView: View {
         originalID = item.itemIdentifier
         Task {
             if item.supportedContentTypes.contains(where: { $0.conforms(to: .movie) }) {
-                if let movie = try? await item.loadTransferable(type: MovieImport.self) {
+                if let movie = await item.loadMovie() {
                     await MainActor.run {
                         source = .video(movie.url); sourceName = "Video"; sourceBytes = SizeTarget.fileSize(movie.url) ?? 0
                         if targetBytes < 1_000_000 { targetBytes = 2_000_000 }   // a photo-size target can't fit a video
                     }
                 }
-            } else if let d = try? await item.loadTransferable(type: Data.self), let img = UIImage(data: d) {
+            } else if let d = await item.loadData(), let img = UIImage(data: d) {
                 await MainActor.run { source = .image(img); sourceName = "Photo"; sourceBytes = d.count }
             }
         }

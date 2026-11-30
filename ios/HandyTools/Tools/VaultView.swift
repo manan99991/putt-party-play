@@ -283,7 +283,7 @@ struct VaultView: View {
             var saved: [String] = [], failed = 0
             await MainActor.run { importing = (0, items.count) }
             for (i, item) in items.enumerated() {
-                guard let data = try? await item.loadTransferable(type: Data.self) else { failed += 1; continue }
+                guard let data = await item.loadData() else { failed += 1; continue }
                 let isVideo = item.supportedContentTypes.contains { $0.conforms(to: .movie) }
                 let ext = item.supportedContentTypes.first { $0.conforms(to: isVideo ? .movie : .image) }?.preferredFilenameExtension ?? (isVideo ? "mov" : "jpg")
                 let when = Date().formatted(date: .abbreviated, time: .shortened)

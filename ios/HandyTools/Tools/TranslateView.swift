@@ -21,6 +21,13 @@ struct TranslateView: View {
     @State private var pending: (text: String, from: String, to: String, speak: Bool)?
     @State private var errorText: String?
     @State private var busy = false
+    /// One running job at a time; every step checks it still owns the screen, so a stale result can never land.
+    @State private var jobID = 0
+    @State private var jobDone = 0
+    @State private var jobTotal = 0
+    @State private var stage = ""
+    @State private var partial: [Int: String] = [:]
+    @State private var canRetry = false
     @StateObject private var speech = SpeechStream()
     @StateObject private var speaker = Speaker()
     @State private var talkingSide: Int? = nil      // 0 = "from" speaks, 1 = "to" speaks
@@ -60,18 +67,35 @@ struct TranslateView: View {
             case .photo: photoPanel
             case .travel: travelPanel
             }
+            if busy, mode != .travel { workStatus }
             if let errorText { Text(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if canRetry, !busy { Button { retry() } label: { Label(L("Try again"), systemImage: "arrow.clockwise").frame(maxWidth: .infinity) }.secondaryButton() }
             if !store.isPremium { QuotaChip(name: "translate", limit: Limits.freeTranslatePerDay).environmentObject(store) }
             if overQuota { LimitReachedBanner(message: "You've used today's \(Limits.freeTranslatePerDay) free translations.") }
             Text(L("First use of a language pair downloads it (Settings › Translate › Downloaded Languages). After that it's fully offline.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
         .translationTask(config) { session in
             guard let p = pending else { await MainActor.run { busy = false }; return }
+            let id = jobID
+            // Line by line, in a batch: a menu is a few hundred short lines, and one giant block is what used to stall.
+            let ls = p.text.components(separatedBy: "\n")
+            let idx = ls.indices.filter { Self.worthTranslating(ls[$0]) }
+            guard !idx.isEmpty else { await MainActor.run { if id == jobID { finish(ls, [:], p, complete: true) } }; return }
+            let reqs = idx.map { TranslationSession.Request(sourceText: ls[$0], clientIdentifier: String($0)) }
             do {
-                let r = try await session.translate(p.text)
-                await MainActor.run { deliver(r.targetText, for: p) }
+                var got: [Int: String] = [:]
+                for try await r in session.translate(batch: reqs) {
+                    if let k = r.clientIdentifier, let i = Int(k) { got[i] = r.targetText }
+                    let snapshot = got
+                    await MainActor.run { if id == jobID { jobDone = snapshot.count; partial = snapshot } }
+                }
+                await MainActor.run { if id == jobID { finish(ls, got, p, complete: true) } }
             } catch {
-                await MainActor.run { busy = false; errorText = "Couldn't translate — if this is the first time, iOS is downloading the language. Try again in a moment." }
+                await MainActor.run {
+                    guard id == jobID else { return }
+                    if partial.isEmpty { busy = false; canRetry = true; errorText = L("Couldn't translate — if this is the first time, iOS is downloading the language. Try again in a moment.") }
+                    else { stalled(id) }
+                }
             }
         }
         .onChange(of: speech.running) { was, now in if was, !now, let side = talkingSide { heard(side) } }
@@ -84,8 +108,17 @@ struct TranslateView: View {
         }
         .onChange(of: photoItem) { _, item in
             guard let item else { return }
-            busy = true
-            Task { if let d = try? await item.loadTransferable(type: Data.self), let img = UIImage(data: d) { await readPhoto(img) } else { await MainActor.run { busy = false } } }
+            let id = beginJob("Opening the photo…")
+            Task {
+                let d = await item.loadData()
+                // Forget the pick, so choosing the very same photo again works instead of doing nothing.
+                await MainActor.run { photoItem = nil }
+                guard let d, let img = UIImage(data: d) else {
+                    await MainActor.run { if id == jobID { busy = false; errorText = L("Couldn't open that photo. If it's in iCloud, give it a moment and pick it again.") } }
+                    return
+                }
+                await readPhoto(img, id)
+            }
         }
         .onAppear { if Launch.sample, input.isEmpty { input = "Where is the nearest pharmacy? My son has a fever." } }
         .onDisappear { speech.stop(); speaker.stop() }
@@ -230,24 +263,34 @@ struct TranslateView: View {
         VStack(spacing: HandySpacing.s8) {
             Text(L("A sign, a menu or a page")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .leading)
             HStack(spacing: HandySpacing.s8) {
-                CameraButton(took: { t in if case .photo(let img) = t { busy = true; Task { await readPhoto(img) } } }) {
+                CameraButton(took: { t in if case .photo(let img) = t { let id = beginJob("Reading the photo…"); Task { await readPhoto(img, id) } } }) {
                     Label(L("Take a photo"), systemImage: "camera").frame(maxWidth: .infinity)
                 }.primaryButton().disabled(overQuota).accessibilityIdentifier("tool-camera")
                 PhotosPicker(selection: $photoItem, matching: .images) { Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity) }.secondaryButton().disabled(overQuota)
             }
-            if busy { ToolProgressBar(label: "Reading…") }
             if !photoText.isEmpty { DisclosureGroup("Original text") { Text(photoText).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).textSelection(.enabled) }.font(HandyFont.caption) }
             if !output.isEmpty && mode == .photo { resultCard(output) }
             Text(L("For live camera translation, use Capture — tap a line there and choose Translate.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
     }
 
-    /// A photo of a sign, menu or page, taken or picked: read its words, then translate them.
-    private func readPhoto(_ img: UIImage) async {
-        let t = await AIEngine.recognizeText(img)
+    /// A photo of a sign, menu or page, taken or picked: read its words, then translate them. Reading is limited to
+    /// 40 seconds; if the careful read runs long, a quick read is tried before giving up — never an endless wait.
+    private func readPhoto(_ img: UIImage, _ id: Int) async {
+        await MainActor.run { if id == jobID { stage = "Reading the photo…" } }
+        nonisolated(unsafe) let small = img.resized(maxDimension: 3000)
+        var timedOut = false
+        var t = ""
+        if let first = await Deadline.run(40, { await AIEngine.recognizeText(small) }) { t = first }
+        else {
+            timedOut = true
+            if let quick = await Deadline.run(20, { await AIEngine.recognizeText(small, fast: true) }) { t = quick; timedOut = quick.isEmpty }
+        }
         await MainActor.run {
+            guard id == jobID else { return }
             photoText = t; busy = false
-            if t.isEmpty { errorText = "No text found in that photo." } else { translate(t, from: fromCode, to: toCode, speak: false) }
+            if t.isEmpty { errorText = timedOut ? L("Couldn't read that photo in time. Try a closer, brighter photo.") : L("No text found in that photo.") }
+            else { translate(t, from: fromCode, to: toCode, speak: false) }
         }
     }
 
@@ -257,17 +300,72 @@ struct TranslateView: View {
         let t = text.trimmingCharacters(in: .whitespacesAndNewlines); guard !t.isEmpty else { return }
         guard from != to else { errorText = "Pick two different languages — the From and To are the same."; return }
         if mode != .talk { guard Usage.hasRoom("translate", limit: Limits.freeTranslatePerDay) else { return } }
-        busy = true; errorText = nil
+        let id = beginJob("Translating…")
+        jobTotal = t.components(separatedBy: "\n").filter { Self.worthTranslating($0) }.count
         pending = (t, from, to, speak)
+        watch(id)
         let newConfig = TranslationSession.Configuration(source: Locale.Language(identifier: from), target: Locale.Language(identifier: to))
         if config?.source == newConfig.source, config?.target == newConfig.target { config?.invalidate() } else { config = newConfig }
     }
 
-    private func deliver(_ result: String, for p: (text: String, from: String, to: String, speak: Bool)) {
+    private func deliver(_ result: String, for p: (text: String, from: String, to: String, speak: Bool), charge: Bool = true) {
         busy = false; pending = nil
-        if mode == .talk, let side = talkingSide { exchanges.append((side, p.text, result)); talkingSide = nil; _ = Usage.use("translate", limit: Limits.freeTranslatePerDay) } else { output = result; _ = Usage.use("translate", limit: Limits.freeTranslatePerDay) }
+        if mode == .talk, let side = talkingSide { exchanges.append((side, p.text, result)); talkingSide = nil; if charge { _ = Usage.use("translate", limit: Limits.freeTranslatePerDay) } } else { output = result; if charge { _ = Usage.use("translate", limit: Limits.freeTranslatePerDay) } }
         if p.speak { say(result, lang: p.to) }
         HandyHaptics.success()
+    }
+
+    /// Lines made only of numbers and marks (a price column, a page number) are carried over as they are.
+    private static func worthTranslating(_ line: String) -> Bool { line.contains { $0.isLetter } }
+
+    private func beginJob(_ stage: String) -> Int {
+        jobID += 1; busy = true; errorText = nil; canRetry = false; jobDone = 0; jobTotal = 0; partial = [:]; self.stage = stage
+        return jobID
+    }
+
+    /// Put the translated lines back in their original order; a line that didn't make it stays as written.
+    private func finish(_ ls: [String], _ got: [Int: String], _ p: (text: String, from: String, to: String, speak: Bool), complete: Bool) {
+        let out = ls.enumerated().map { got[$0.offset] ?? $0.element }.joined(separator: "\n")
+        deliver(out, for: p, charge: complete)
+        if !complete { errorText = L("Showing what was translated so far — the rest is left as written."); canRetry = true }
+    }
+
+    /// Stops a job that has gone quiet — 75 seconds with nothing back, or 30 seconds since the last line. What is
+    /// done is shown; if nothing is, the person gets a clear message and a Try again button, with their text kept.
+    private func stalled(_ id: Int) {
+        guard id == jobID else { return }
+        let p = pending, got = partial
+        jobID += 1; config = nil; busy = false
+        if let p, !got.isEmpty { finish(p.text.components(separatedBy: "\n"), got, p, complete: false) }
+        else { pending = nil; canRetry = true; errorText = L("Translating is taking too long. Your text is kept — tap Try again.") }
+    }
+
+    private func watch(_ id: Int) {
+        Task { @MainActor in
+            var last = -1; var changed = Date()
+            while id == jobID, busy {
+                try? await Task.sleep(nanoseconds: 2_000_000_000)
+                guard id == jobID, busy else { return }
+                if jobDone != last { last = jobDone; changed = Date() }
+                if Date().timeIntervalSince(changed) > (jobDone == 0 ? 75 : 30) { stalled(id); return }
+            }
+        }
+    }
+
+    private func cancelJob() { jobID += 1; busy = false; pending = nil; config = nil; stage = ""; errorText = nil; if talkingSide != nil { talkingSide = nil } }
+
+    private func retry() {
+        let t = mode == .photo && !photoText.isEmpty ? photoText : input
+        translate(t, from: fromCode, to: toCode, speak: false)
+    }
+
+    private var workStatus: some View {
+        VStack(spacing: HandySpacing.s8) {
+            ToolProgressBar(value: jobTotal > 1 && stage == "Translating…" ? Double(jobDone) / Double(jobTotal) : nil,
+                            label: jobTotal > 1 && stage == "Translating…" ? "\(L("Translating")) \(jobDone) \(L("of")) \(jobTotal) \(L("lines"))…" : stage)
+            Button { cancelJob() } label: { Label(L("Cancel"), systemImage: "xmark").frame(maxWidth: .infinity) }.secondaryButton()
+                .accessibilityIdentifier("translate-cancel")
+        }
     }
 
     private func say(_ s: String, lang: String) {
@@ -356,6 +454,7 @@ struct TranslateView: View {
     private func localisePhrases() {
         guard fromCode != "en" else { yours = [:]; return }
         listBusy = true
+        Task { @MainActor in try? await Task.sleep(nanoseconds: 60_000_000_000); listBusy = false }
         let c = TranslationSession.Configuration(source: Locale.Language(identifier: "en"), target: Locale.Language(identifier: fromCode))
         if listConfig?.target == c.target { listConfig?.invalidate() } else { listConfig = c }
     }

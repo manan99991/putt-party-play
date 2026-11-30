@@ -76,7 +76,7 @@ struct IdentifyView: View {
             guard let item else { return }
             busy = true
             Task {
-                let img = (try? await item.loadTransferable(type: Data.self)).flatMap(UIImage.init)
+                let img = (await item.loadData()).flatMap(UIImage.init)
                 pickerItem = nil
                 if let img { run(img) } else { await MainActor.run { busy = false } }
             }

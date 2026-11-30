@@ -18,6 +18,7 @@ struct MenuView: View {
     @State private var translated: [UUID: String] = [:]
     @State private var translateConfig: TranslationSession.Configuration?
     @State private var translating = false
+    @State private var translateRun = 0
     @State private var picks: [String] = []
     @State private var picking = false
     @State private var sectionNames: [String: String] = [:]
@@ -222,7 +223,7 @@ struct MenuView: View {
         guard let item else { return }
         reading = true; errorText = nil; items = []; translated = [:]; picks = []
         Task {
-            guard let d = try? await item.loadTransferable(type: Data.self), let img = UIImage(data: d) else {
+            guard let d = await item.loadData(), let img = UIImage(data: d) else {
                 await MainActor.run { reading = false; errorText = "Couldn't open that photo." }; return
             }
             await MainActor.run { read(img) }
@@ -233,9 +234,13 @@ struct MenuView: View {
     private func read(_ img: UIImage) {
         reading = true; errorText = nil; items = []; translated = [:]; sectionNames = [:]; picks = []
         Task {
-            let lines: [String] = await Task.detached(priority: .userInitiated) {
-                MenuReader.lines(from: MenuReader.read(img))
-            }.value
+            // A big menu gets a minute to read; after that the person is told, never left waiting.
+            nonisolated(unsafe) let photo = img
+            let read: [String]? = await Deadline.run(60) { MenuReader.lines(from: MenuReader.read(photo)) }
+            guard let lines = read else {
+                await MainActor.run { reading = false; errorText = L("Reading this menu is taking too long. Try one page or column at a time, in good light.") }
+                return
+            }
             let parsed = MenuReader.parse(lines)
             await MainActor.run {
                 reading = false
@@ -285,6 +290,14 @@ struct MenuView: View {
 
     private func startTranslation() {
         translating = true; errorText = nil
+        // However the translation ends, it ends: after 2½ minutes the quick English names stand and the person can retry.
+        translateRun += 1; let run = translateRun
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 150_000_000_000)
+            guard run == translateRun, translating else { return }
+            translating = false; translateConfig = nil
+            if translated.isEmpty { errorText = L("Translating is taking too long. Showing quick English names — tap Translate dishes to try again.") }
+        }
         let target = Locale.Language(identifier: Localizer.shared.language)
         let source = MenuReader.language(of: items.map(\.name))
         if translateConfig == nil || translateConfig?.source != source { translateConfig = TranslationSession.Configuration(source: source, target: target) } else { translateConfig?.invalidate() }

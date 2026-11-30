@@ -87,7 +87,7 @@ struct QRWifiView: View {
         guard let item else { return }
         scanError = nil
         Task {
-            guard let d = try? await item.loadTransferable(type: Data.self), let img = UIImage(data: d) else { return }
+            guard let d = await item.loadData(), let img = UIImage(data: d) else { return }
             let found = CaptureView.barcode(in: img)
             await MainActor.run {
                 if let found { scanned = found; HandyHaptics.success() }

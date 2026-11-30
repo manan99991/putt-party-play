@@ -48,7 +48,7 @@ struct RingtoneView: View {
         .onChange(of: videoPick) { _, item in
             guard let item else { return }
             Task {
-                let d = try? await item.loadTransferable(type: Data.self)
+                let d = await item.loadData()
                 let u = FileManager.default.temporaryDirectory.appendingPathComponent("rt-video-\(UUID().uuidString.prefix(6)).mov")
                 await MainActor.run {
                     videoPick = nil

@@ -66,7 +66,7 @@ struct SortedView: View {
         .onChange(of: photoItem) { _, item in
             guard let item else { return }
             busy = true; parsed = nil
-            Task { if let d = try? await item.loadTransferable(type: Data.self), let img = UIImage(data: d) { let t = await AIEngine.recognizeText(img); await MainActor.run { busy = false; text = t } } else { await MainActor.run { busy = false; errorText = "Couldn't read that image." } } }
+            Task { if let d = await item.loadData(), let img = UIImage(data: d) { let t = await AIEngine.recognizeText(img); await MainActor.run { busy = false; text = t } } else { await MainActor.run { busy = false; errorText = "Couldn't read that image." } } }
         }
     }
 

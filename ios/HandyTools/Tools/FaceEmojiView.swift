@@ -170,7 +170,7 @@ struct FaceEmojiView: View {
         guard let item else { return }
         errorText = nil; resultURL = nil; covers = []
         Task {
-            guard let d = try? await item.loadTransferable(type: Data.self), let raw = UIImage(data: d) else {
+            guard let d = await item.loadData(), let raw = UIImage(data: d) else {
                 await MainActor.run { errorText = "Couldn't open that photo." }; return
             }
             await MainActor.run { use(raw) }

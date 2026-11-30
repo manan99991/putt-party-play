@@ -22,6 +22,13 @@ import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withTimeoutOrNull
+import java.util.concurrent.TimeoutException
+import com.google.mlkit.vision.text.TextRecognizer
+import com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions
+import com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions
+import com.google.mlkit.vision.text.korean.KoreanTextRecognizerOptions
+import com.google.mlkit.vision.text.devanagari.DevanagariTextRecognizerOptions
 import java.util.Locale
 
 /** One translated text block from a photo. */
@@ -73,12 +80,51 @@ object TranslateEngine {
         val client = Translation.getClient(opts)
         try {
             if (!bothDownloaded(src, tgt)) onDownloading()
-            client.downloadModelIfNeeded().await()
-            return client.translate(text).await()
+            // Nothing waits forever: the pack download gets two minutes, each part of the text 40 seconds.
+            withTimeoutOrNull(DOWNLOAD_MS) { client.downloadModelIfNeeded().await(); true } ?: throw TimeoutException("download")
+            val out = StringBuilder()
+            var done = 0
+            for (part in chunks(text)) {
+                val t = withTimeoutOrNull(PART_MS) { try { client.translate(part).await() } catch (e: Exception) { null } }
+                if (t != null) done++
+                if (out.isNotEmpty()) out.append('\n')
+                out.append(t ?: part)        // a part that didn't make it stays as written
+            }
+            if (done == 0) throw TimeoutException("translate")
+            return out.toString()
         } finally {
             client.close()
         }
     }
+
+    /** A long text goes in parts of about 800 characters, split at line ends, so a whole menu is never one giant request. */
+    fun chunks(text: String): List<String> {
+        val parts = ArrayList<String>(); val cur = StringBuilder()
+        for (line in text.split('\n')) {
+            if (cur.isNotEmpty() && cur.length + line.length > 800) { parts.add(cur.toString()); cur.clear() }
+            if (cur.isNotEmpty()) cur.append('\n')
+            cur.append(line)
+        }
+        if (cur.isNotEmpty()) parts.add(cur.toString())
+        return parts.ifEmpty { listOf(text) }
+    }
+
+    private const val DOWNLOAD_MS = 120_000L
+    private const val PART_MS = 40_000L
+    private const val READ_MS = 60_000L
+    private const val LINE_MS = 20_000L
+    private const val BUDGET_MS = 150_000L
+
+    /** The text reader for the language of the picture: Latin script by default, or Chinese, Japanese, Korean, Hindi. */
+    private fun recognizer(src: String): TextRecognizer = TextRecognition.getClient(
+        when (src) {
+            "zh" -> ChineseTextRecognizerOptions.Builder().build()
+            "ja" -> JapaneseTextRecognizerOptions.Builder().build()
+            "ko" -> KoreanTextRecognizerOptions.Builder().build()
+            "hi" -> DevanagariTextRecognizerOptions.Builder().build()
+            else -> TextRecognizerOptions.DEFAULT_OPTIONS
+        }
+    )
 
     /** Just fetch the packs, for the "Download for offline" button. */
     suspend fun download(src: String, tgt: String) {
@@ -93,7 +139,9 @@ object TranslateEngine {
      * copy plus the lines; an empty list means no readable text.
      */
     suspend fun translateImage(bmp: Bitmap, src: String, tgt: String, onDownloading: () -> Unit = {}): Pair<Bitmap, List<OverlayLine>> {
-        val vt = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(InputImage.fromBitmap(bmp, 0)).await()
+        val reader = recognizer(src)
+        val vt = try { withTimeoutOrNull(READ_MS) { reader.process(InputImage.fromBitmap(bmp, 0)).await() } } finally { reader.close() }
+        if (vt == null) throw TimeoutException("read")
         val blocks = vt.textBlocks.filter { it.boundingBox != null && it.text.isNotBlank() }
         if (blocks.isEmpty()) return bmp to emptyList()
 
@@ -102,10 +150,13 @@ object TranslateEngine {
         val lines = ArrayList<OverlayLine>()
         try {
             if (!bothDownloaded(src, tgt)) onDownloading()
-            client.downloadModelIfNeeded().await()
+            withTimeoutOrNull(DOWNLOAD_MS) { client.downloadModelIfNeeded().await(); true } ?: throw TimeoutException("download")
+            val started = System.currentTimeMillis()
             for (b in blocks) {
                 val original = b.text.replace('\n', ' ').trim()
-                val translated = try { client.translate(original).await() } catch (e: Exception) { original }
+                // 20 seconds a line and 2½ minutes in all; a line that misses stays as written, never a hang.
+                val translated = if (System.currentTimeMillis() - started > BUDGET_MS) original
+                else withTimeoutOrNull(LINE_MS) { try { client.translate(original).await() } catch (e: Exception) { original } } ?: original
                 lines.add(OverlayLine(original, translated))
             }
         } finally { client.close() }

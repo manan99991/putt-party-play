@@ -128,7 +128,7 @@ struct StudioView: View {
         }
         .onChange(of: pickedItem) { _, item in
             Task {
-                if let d = try? await item?.loadTransferable(type: Data.self), let img = UIImage(data: d) {
+                if let d = await item?.loadData(), let img = UIImage(data: d) {
                     await MainActor.run { adopt(img, bytes: d.count) }
                 }
             }

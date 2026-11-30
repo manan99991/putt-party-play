@@ -125,7 +125,7 @@ struct CaptureView: View {
         guard let item else { return }
         busy = true; errorText = nil
         Task {
-            guard let d = try? await item.loadTransferable(type: Data.self), let img = UIImage(data: d) else { await MainActor.run { busy = false; errorText = "Couldn't load that photo." }; return }
+            guard let d = await item.loadData(), let img = UIImage(data: d) else { await MainActor.run { busy = false; errorText = "Couldn't load that photo." }; return }
             if let code = Self.barcode(in: img) { await MainActor.run { busy = false; show(text: code, code: code) }; return }
             let text = await AIEngine.recognizeText(img)
             await MainActor.run {

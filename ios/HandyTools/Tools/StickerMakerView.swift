@@ -404,7 +404,7 @@ struct StickerMakerView: View {
         Task {
             var raws: [UIImage] = []
             for item in items.prefix(12) {
-                if let d = try? await item.loadTransferable(type: Data.self), let img = UIImage(data: d) { raws.append(img) }
+                if let d = await item.loadData(), let img = UIImage(data: d) { raws.append(img) }
             }
             await MainActor.run {
                 picks = []      // so picking the same photos again still works

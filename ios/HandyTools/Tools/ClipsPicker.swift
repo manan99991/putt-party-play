@@ -64,7 +64,7 @@ struct ClipsPicker: View {
                 for (i, item) in items.enumerated() {
                     if item.supportedContentTypes.contains(where: { $0.conforms(to: .movie) }) {
                         if let m = await MovieImport.load(item, progress: { _ in }) { urls.append(m.url) }
-                    } else if let d = try? await item.loadTransferable(type: Data.self), let img = UIImage(data: d), let v = await BeatReel.clip(from: img) {
+                    } else if let d = await item.loadData(), let img = UIImage(data: d), let v = await BeatReel.clip(from: img) {
                         urls.append(v)
                     }
                     await MainActor.run { loading = Double(i + 1) / Double(items.count) }

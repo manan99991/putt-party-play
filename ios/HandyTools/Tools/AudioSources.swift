@@ -33,7 +33,7 @@ struct FromVideosButton: View {
             Task {
                 var urls: [URL] = []
                 for (i, it) in picked.enumerated() {
-                    guard let m = try? await it.loadTransferable(type: MovieImport.self) else { continue }
+                    guard let m = await it.loadMovie() else { continue }
                     let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
                     try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
                     let named = dir.appendingPathComponent("\(L("Video")) \(i + 1).\(m.url.pathExtension.isEmpty ? "mov" : m.url.pathExtension)")

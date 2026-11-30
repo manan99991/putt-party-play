@@ -98,6 +98,11 @@ dependencies {
 
     // Screen OCR + image labeling (AI tools)
     implementation("com.google.mlkit:text-recognition:16.0.1")
+    // Reading a menu or sign in Chinese, Japanese, Korean or Hindi (the Latin reader finds nothing in those scripts).
+    implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
+    implementation("com.google.mlkit:text-recognition-japanese:16.0.1")
+    implementation("com.google.mlkit:text-recognition-korean:16.0.1")
+    implementation("com.google.mlkit:text-recognition-devanagari:16.0.1")
     implementation("com.google.mlkit:image-labeling:17.0.9")
 
     // Tool ports: barcodes, translate, segmentation, doc scanner, video, exif, camera

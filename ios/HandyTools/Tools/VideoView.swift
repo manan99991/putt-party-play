@@ -459,7 +459,7 @@ struct VideoView: View {
         guard !items.isEmpty else { return }
         Task {
             var out: [Data] = []
-            for it in items { if let d = try? await it.loadTransferable(type: Data.self) { out.append(d) } }
+            for it in items { if let d = await it.loadData() { out.append(d) } }
             await MainActor.run { gifPhotos = out; result = nil }
         }
     }

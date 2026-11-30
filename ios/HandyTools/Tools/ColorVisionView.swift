@@ -116,7 +116,7 @@ struct ColorVisionView: View {
         .onDisappear { cam.stop() }
         .onChange(of: photoItem) { _, item in
             Task {
-                if let d = try? await item?.loadTransferable(type: Data.self), let ui = UIImage(data: d)?.normalizedUp().resized(maxDimension: 1600), let cg = ui.cgImage {
+                if let d = await item?.loadData(), let ui = UIImage(data: d)?.normalizedUp().resized(maxDimension: 1600), let cg = ui.cgImage {
                     await MainActor.run { photo = CIImage(cgImage: cg); cam.setPaused(true); snapshot = nil }
                 }
             }

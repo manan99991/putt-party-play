@@ -163,7 +163,7 @@ struct StitchView: View {
         result = nil; errorText = nil
         Task {
             var out: [UIImage] = []
-            for item in picked { if let d = try? await item.loadTransferable(type: Data.self), let img = UIImage(data: d) { out.append(img) } }
+            for item in picked { if let d = await item.loadData(), let img = UIImage(data: d) { out.append(img) } }
             await MainActor.run { shots = out }
         }
     }

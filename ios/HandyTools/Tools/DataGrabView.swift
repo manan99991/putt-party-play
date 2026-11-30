@@ -57,7 +57,7 @@ struct DataGrabView: View {
         .onAppear { if Launch.sample, text.isEmpty { Task { let s = await AIEngine.recognizeText(SampleAssets.receipt()); await MainActor.run { if !s.isEmpty { text = s; run() } } } } }
         .onChange(of: photoItem) { _, item in
             guard let item else { return }
-            Task { if let d = try? await item.loadTransferable(type: Data.self), let img = UIImage(data: d) { await MainActor.run { usePhoto(img) } } }
+            Task { if let d = await item.loadData(), let img = UIImage(data: d) { await MainActor.run { usePhoto(img) } } }
         }
     }
 

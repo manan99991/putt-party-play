@@ -81,7 +81,7 @@ struct WarrantyView: View {
             guard let item else { return }
             busy = true
             Task {
-                let img = (try? await item.loadTransferable(type: Data.self)).flatMap(UIImage.init)
+                let img = (await item.loadData()).flatMap(UIImage.init)
                 pickerItem = nil
                 if let img { startDraft(img) } else { await MainActor.run { busy = false } }
             }
@@ -351,7 +351,7 @@ private struct ReceiptDetail: View {
         }
         .cardStyle(padding: HandySpacing.s12)
         .onChange(of: problemItem) { _, item in
-            Task { if let d = try? await item?.loadTransferable(type: Data.self), let img = UIImage(data: d) { problem = img.normalizedUp(); pack = nil } }
+            Task { if let d = await item?.loadData(), let img = UIImage(data: d) { problem = img.normalizedUp(); pack = nil } }
         }
     }
 

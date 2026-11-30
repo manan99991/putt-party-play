@@ -267,7 +267,7 @@ struct AnimateView: View {
         Task {
             var imgs: [UIImage] = []
             for item in items.prefix(Self.maxPhotos) {
-                if let d = try? await item.loadTransferable(type: Data.self), let img = UIImage(data: d) {
+                if let d = await item.loadData(), let img = UIImage(data: d) {
                     imgs.append(img.resized(maxDimension: 1440).normalizedUp())
                 }
             }

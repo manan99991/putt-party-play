@@ -48,7 +48,7 @@ struct LensView: View {
         .onChange(of: photoItem) { _, item in
             guard let item else { return }
             busy = true
-            Task { if let d = try? await item.loadTransferable(type: Data.self), let img = UIImage(data: d) { let t = await AIEngine.recognizeText(img); await MainActor.run { busy = false; setText(t) } } else { await MainActor.run { busy = false } } }
+            Task { if let d = await item.loadData(), let img = UIImage(data: d) { let t = await AIEngine.recognizeText(img); await MainActor.run { busy = false; setText(t) } } else { await MainActor.run { busy = false } } }
         }
     }
     @ViewBuilder private var content: some View {

@@ -80,6 +80,8 @@ import com.handytools.app.ui.PowerToolPage
 import com.handytools.app.ui.PreviewBox
 import com.handytools.app.ui.SectionLabel
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -109,6 +111,8 @@ fun TranslateToolScreen() {
     var input by remember { mutableStateOf("Where is the nearest pharmacy?") }
     var output by remember { mutableStateOf("") }
     var working by remember { mutableStateOf(false) }
+    var textJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    var camJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     var textError by remember { mutableStateOf<String?>(null) }
 
     // Camera tab
@@ -168,13 +172,16 @@ fun TranslateToolScreen() {
         if (from == to) { textError = "Pick two different languages to translate."; return }
         if (!hasRoom()) { textError = quotaLine; return }
         working = true; textError = null; output = ""
-        scope.launch {
+        textJob = scope.launch {
             try {
                 val res = TranslateEngine.translate(from, to, q) { downloading = true }
                 output = res
                 Usage.use(ctx, QUOTA, Limits.FREE_TRANSLATE_PER_DAY) // only after success
                 packReady = true
                 HandyHaptics.light(ctx)
+            } catch (e: kotlinx.coroutines.CancellationException) { throw e
+            } catch (e: java.util.concurrent.TimeoutException) {
+                textError = "Translating is taking too long. Your text is kept — tap Translate to try again."
             } catch (e: Exception) {
                 textError = if (packReady == true) "Couldn't translate that. Try shorter text."
                 else "Couldn't download the ${TranslateEngine.name(if (to == "en") from else to)} pack. Connect once to fetch it, then it works offline."
@@ -182,6 +189,9 @@ fun TranslateToolScreen() {
             downloading = false; working = false
         }
     }
+
+    fun cancelText() { textJob?.cancel(); textJob = null; working = false; downloading = false }
+    fun cancelCam() { camJob?.cancel(); camJob = null; camBusy = false; downloading = false }
 
     fun downloadPacks() {
         if (downloading) return
@@ -195,9 +205,12 @@ fun TranslateToolScreen() {
 
     fun runCamera(uri: Uri) {
         camBusy = true; camStatus = null; camLines.clear()
-        scope.launch {
-            val bmp = withContext(Dispatchers.IO) { TranslateEngine.loadBitmap(ctx, uri) }
-            if (bmp == null) { camBusy = false; camStatus = "Couldn't open that photo. Try another one."; return@launch }
+        camJob = scope.launch {
+            // Opening the photo can't be stopped once started (a photo still coming from the cloud), so wait on it
+            // for 45 seconds at most and carry on either way.
+            val opening = async(Dispatchers.IO) { TranslateEngine.loadBitmap(ctx, uri, 2400) }
+            val bmp = withTimeoutOrNull(45_000L) { opening.await() }
+            if (bmp == null) { camBusy = false; camStatus = "Couldn't open that photo. If it's in the cloud, give it a moment and try again."; return@launch }
             camBitmap = bmp
             if (from == to) { camBusy = false; camStatus = "Pick two different languages to translate."; return@launch }
             if (!hasRoom()) { camBusy = false; camStatus = quotaLine; return@launch }
@@ -212,6 +225,10 @@ fun TranslateToolScreen() {
                     packReady = true
                     HandyHaptics.success(ctx)
                 }
+            } catch (e: kotlinx.coroutines.CancellationException) { throw e
+            } catch (e: java.util.concurrent.TimeoutException) {
+                downloading = false
+                camStatus = "This is taking too long. Try a closer, brighter photo, or one page at a time."
             } catch (e: Exception) {
                 downloading = false
                 camStatus = "Couldn't translate the photo. The language pack may still need a one-time download."
@@ -332,6 +349,7 @@ fun TranslateToolScreen() {
                 }
                 Spacer(Modifier.height(10.dp))
                 HPrimaryButton(if (working) "Translating…" else "Translate", enabled = !working && input.isNotBlank() && from != to) { translateText() }
+                if (working) HSecondaryButton("Cancel", modifier = Modifier.fillMaxWidth().padding(top = 6.dp)) { cancelText() }
                 if (from == to) { Text(com.handytools.app.I18n.t("Pick two different languages to translate."), color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp)) }
                 textError?.let { Text(it, color = HandyColors.Accent, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp)) }
                 if (output.isNotEmpty()) {
@@ -376,7 +394,8 @@ fun TranslateToolScreen() {
                         if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) launchCamera()
                         else camPerm.launch(Manifest.permission.CAMERA)
                     }
-                    HSecondaryButton("Library", modifier = Modifier.weight(1f), enabled = !camBusy) {
+                    HSecondaryButton(if (camBusy) "Cancel" else "Library", modifier = Modifier.weight(1f), enabled = true) {
+                        if (camBusy) { cancelCam(); return@HSecondaryButton }
                         library.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                     }
                 }
