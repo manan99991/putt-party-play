@@ -55,4 +55,18 @@ class PeopleTest {
         assertEquals(0, People.valueAt(m, w, h, 0.5f, 0.1f)); assertEquals(255, People.valueAt(m, w, h, 0.5f, 0.9f))
         assertEquals(0.5, People.share(m), 1e-9)
     }
+
+    @Test fun aFaceOnAStatueLosesTheEffectAndTheChildKeepsIt() {
+        // A 40 x 30 person mask: a person only on the right quarter.
+        val w = 40; val h = 30
+        val mask = ByteArray(w * h) { j -> if (j % w >= 30) 255.toByte() else 0 }
+        val statue = FaceSpot(0.3f, 0.5f, 0.3f)      // big, on nobody
+        val child = FaceSpot(0.85f, 0.5f, 0.1f)      // small, on the person
+        val kept = People.onPeople(listOf(statue, child), mask, w, h, w / h.toFloat())
+        assertEquals(listOf(child), kept)
+        // No person in the picture at all: nothing is taken away.
+        assertEquals(listOf(statue), People.onPeople(listOf(statue), ByteArray(w * h), w, h, 1.33f))
+        // A person is there but not under the face: no effect.
+        assertTrue(People.onPeople(listOf(statue), mask, w, h, 1.33f).isEmpty())
+    }
 }

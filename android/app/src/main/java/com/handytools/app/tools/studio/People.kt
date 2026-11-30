@@ -51,6 +51,32 @@ class People(val step: Double, val maskW: Int, val maskH: Int, val masks: List<B
     }
 
     companion object {
+        /**
+         * 30 Nov, Manan's video: effects went on a huge cartoon statue behind the child. Only faces on a real person
+         * (the person finder doesn't take statues or drawings for people) are kept. With no person found at all the
+         * faces are left as they were; with one found, a face with no person under it goes.
+         */
+        fun onPeople(spots: List<FaceSpot>, mask: ByteArray?, mw: Int, mh: Int, aspect: Float): List<FaceSpot> {
+            if (mask == null || spots.isEmpty() || mw < 2 || mh < 2) return spots
+            var total = 0
+            for (b in mask) if ((b.toInt() and 0xFF) > 127) total++
+            if (total.toDouble() / mask.size <= 0.004) return spots
+            val share = spots.map { f ->
+                var hit = 0
+                for (i in -2..2) for (j in -2..2) {
+                    val x = f.x + i * 0.2f * f.size
+                    val y = f.y + j * 0.2f * f.size * aspect
+                    val px = (x * mw).toInt(); val py = (y * mh).toInt()
+                    if (px in 0 until mw && py in 0 until mh && (mask[py * mw + px].toInt() and 0xFF) > 127) hit++
+                }
+                hit / 25f
+            }
+            val kept = spots.indices.filter { share[it] >= 0.4f }
+            if (kept.isNotEmpty()) return kept.map { spots[it] }
+            val best = spots.indices.maxByOrNull { share[it] }
+            return if (best != null && share[best] >= 0.2f) listOf(spots[best]) else emptyList()
+        }
+
         /** The new face engine on Android: off until it passes FaceFunOnDeviceTest on a phone (27 Nov: 0/30 faces). */
         const val ENGINE_ON = false
 
@@ -102,7 +128,8 @@ class People(val step: Double, val maskW: Int, val maskH: Int, val masks: List<B
                 val count = max(1, (seconds / step).toInt() + 1)
                 val r = MediaMetadataRetriever()
                 try { r.setDataSource(ctx, uri) } catch (e: Exception) { r.release(); return@withContext null }
-                val segmenter = if (masks) Segmentation.getClient(SelfieSegmenterOptions.Builder()
+                // The person finder also runs when only faces are wanted: a face on a statue or a drawing gets no effect.
+                val segmenter = if (masks || faces) Segmentation.getClient(SelfieSegmenterOptions.Builder()
                     .setDetectorMode(SelfieSegmenterOptions.STREAM_MODE).enableRawSizeMask().build()) else null
                 val finder = if (faces) FaceDetection.getClient(FaceDetectorOptions.Builder()
                     .setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_FAST)
@@ -122,13 +149,15 @@ class People(val step: Double, val maskW: Int, val maskH: Int, val masks: List<B
                         val small = if (k < 1) Bitmap.createScaledBitmap(frame, max(1, (frame.width * k).roundToInt()), max(1, (frame.height * k).roundToInt()), true) else frame
                         if (small !== frame) frame.recycle()
                         val image = InputImage.fromBitmap(small, 0)
+                        var here: ByteArray? = null; var hw = 1; var hh = 1
                         if (segmenter != null) {
                             val m = runCatching { Tasks.await(segmenter.process(image)) }.getOrNull()
                             if (m != null) {
-                                mw = m.width; mh = m.height
+                                hw = m.width; hh = m.height
                                 val fb = m.buffer.also { it.rewind() }.asFloatBuffer()
-                                outMasks.add(ByteArray(mw * mh) { j -> (fb.get(j).coerceIn(0f, 1f) * 255f).roundToInt().toByte() })
-                            } else outMasks.add(null)
+                                here = ByteArray(hw * hh) { j -> (fb.get(j).coerceIn(0f, 1f) * 255f).roundToInt().toByte() }
+                                if (masks) { mw = hw; mh = hh; outMasks.add(here) }
+                            } else if (masks) outMasks.add(null)
                         }
                         if (finder != null) {
                             val found = runCatching { Tasks.await(finder.process(image)) }.getOrNull().orEmpty()
@@ -142,7 +171,7 @@ class People(val step: Double, val maskW: Int, val maskH: Int, val masks: List<B
                                 // ML Kit's Z angle turns the face anticlockwise; the picture's tilt is the other way round.
                                 FaceSpot(b.exactCenterX() / w, b.exactCenterY() / h, max(b.width(), b.height()) / w, eyes,
                                     (-f.headEulerAngleZ * Math.PI / 180).toFloat(), mouth, lm(FaceLandmark.NOSE_BASE))
-                            }.sortedByDescending { it.size }.take(2))
+                            }.let { onPeople(it, here, hw, hh, w / h) }.sortedByDescending { it.size }.take(2))
                         }
                         small.recycle()
                         progress((i + 1).toDouble() / count)
