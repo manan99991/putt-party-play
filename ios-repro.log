@@ -1,22 +1,27 @@
 Test Case '-[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage]' started.
+ALERTS| medreminder: prompt answered=false
 ALERTS| medreminder: alert shown=false
-ALERTS| springboard sees: Mon Nov 30 / 12:54 PM
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:92: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertTrue failed - the test alert for medreminder never showed
+ALERTS| springboard sees: Mon Nov 30 / 1:29 PM
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:101: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertTrue failed - the test alert for medreminder never showed
+ALERTS| planner: prompt answered=false
 ALERTS| planner: alert shown=false
-ALERTS| springboard sees: Mon Nov 30 / 12:55 PM
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:92: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertTrue failed - the test alert for planner never showed
+ALERTS| springboard sees: Mon Nov 30 / 1:30 PM
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:101: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertTrue failed - the test alert for planner never showed
+ALERTS| results: prompt answered=false
 ALERTS| results: alert shown=false
-ALERTS| springboard sees: Mon Nov 30 / 12:56 PM
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:92: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertTrue failed - the test alert for results never showed
+ALERTS| springboard sees: Mon Nov 30 / 1:31 PM
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:101: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertTrue failed - the test alert for results never showed
+ALERTS| shrinkvideos: prompt answered=false
 ALERTS| shrinkvideos: alert shown=false
-ALERTS| springboard sees: Mon Nov 30 / 12:57 PM
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:92: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertTrue failed - the test alert for shrinkvideos never showed
+ALERTS| springboard sees: Mon Nov 30 / 1:32 PM
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:101: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertTrue failed - the test alert for shrinkvideos never showed
+ALERTS| sensors: prompt answered=false
 ALERTS| sensors: alert shown=false
-ALERTS| springboard sees: Mon Nov 30 / 12:59 PM
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:92: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertTrue failed - the test alert for sensors never showed
-Test Case '-[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage]' failed (353.989 seconds).
-	 Executed 1 test, with 5 failures (0 unexpected) in 353.989 (354.006) seconds
-	 Executed 1 test, with 5 failures (0 unexpected) in 353.989 (354.007) seconds
-	 Executed 1 test, with 5 failures (0 unexpected) in 353.989 (354.012) seconds
+ALERTS| springboard sees: Mon Nov 30 / 1:33 PM
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:101: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertTrue failed - the test alert for sensors never showed
+Test Case '-[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage]' failed (382.994 seconds).
+	 Executed 1 test, with 5 failures (0 unexpected) in 382.994 (383.054) seconds
+	 Executed 1 test, with 5 failures (0 unexpected) in 382.994 (383.056) seconds
+	 Executed 1 test, with 5 failures (0 unexpected) in 382.994 (383.063) seconds
 == main thread when stuck
 == crash reports
