@@ -5,9 +5,9 @@ ALERTS| medreminder: alert shown=true
 ALERTS| medreminder: opened on ?
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:120: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertEqual failed: ("?") is not equal to ("medreminder") - tapping the medreminder alert opened ? instead
 ALERTS| planner: prompt answered=false
-ALERTS| planner: alert shown=false
-ALERTS| springboard sees: 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 25: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1:Cellular
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:107: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertTrue failed - the test alert for planner never showed
+ALERTS| planner: alert shown=true
+ALERTS| planner: opened on ?
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:120: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertEqual failed: ("?") is not equal to ("planner") - tapping the planner alert opened ? instead
 ALERTS| results: prompt answered=false
 ALERTS| results: alert shown=true
 ALERTS| results: opened on ?
@@ -18,11 +18,38 @@ ALERTS| shrinkvideos: opened on ?
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:120: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertEqual failed: ("?") is not equal to ("shrinkvideos") - tapping the shrinkvideos alert opened ? instead
 ALERTS| sensors: prompt answered=false
 ALERTS| held before close: 
-ALERTS| sensors: alert shown=true
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:109: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : Failed to not hittable: Button, {{14.0, 874.0}, {374.0, 66.0}}, label: 'TENZY, now, Test alert, Opens sensors'
-Test Case '-[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage]' failed (343.050 seconds).
-	 Executed 1 test, with 5 failures (0 unexpected) in 343.050 (343.058) seconds
-	 Executed 1 test, with 5 failures (0 unexpected) in 343.050 (343.060) seconds
-	 Executed 1 test, with 5 failures (0 unexpected) in 343.050 (343.064) seconds
+ALERTS| sensors: alert shown=false
+ALERTS| springboard sees: 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 25: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1:Cellular
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:107: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertTrue failed - the test alert for sensors never showed
+Test Case '-[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage]' failed (358.676 seconds).
+	 Executed 1 test, with 5 failures (0 unexpected) in 358.676 (358.685) seconds
+	 Executed 1 test, with 5 failures (0 unexpected) in 358.676 (358.690) seconds
+	 Executed 1 test, with 5 failures (0 unexpected) in 358.676 (358.696) seconds
 == main thread when stuck
+HANG| 14:41:04 main thread busy in 50/83 samples
+HANG|      51 start  (in dyld)
+HANG|      51 dyld4::start(dyld4::KernelArgs*, void*, void*, unsigned long long)::$_1::operator()() const  (in dyld)
+HANG|      51 dyld4::prepare(dyld4::APIs&, mach_o::UnsafeHeader const*)  (in dyld)
+HANG|      51 dyld4::prepareSim(dyld4::RuntimeState&, char const*)  (in dyld)
+HANG|      51 _dyld_sim_prepare  (in dyld_sim)
+HANG|      51 dyld4::prepare(dyld4::APIs&, mach_o::UnsafeHeader const*)  (in dyld_sim)
+HANG|      51 dyld4::APIs::runAllInitializersForMain()  (in dyld_sim)
+HANG|      51 dyld4::JustInTimeLoader::runInitializers(dyld4::RuntimeState&) const  (in dyld_sim)
+HANG|      51 dyld4::Loader::findAndRunAllInitializers(dyld4::RuntimeState&) const  (in dyld_sim)
+HANG|      51 mach_o::Image::forEachInitializer(void (unsigned int) block_pointer) const  (in dyld_sim)
+HANG|      51 mach_o::Header::forEachSection(void (mach_o::Header::SectionInfo const&, bool&) block_pointer) const  (in dyld_sim)
+HANG|      51 mach_o::Header::forEachLoadCommand(void (mach_o::Header::LoadCommandInfo const&, bool&) block_pointer, mach_o::Error*) const  (in dyld_sim)
+HANG|      51 invocation function for block in mach_o::Header::forEachSection(void (mach_o::Header::SectionInfo const&, bool&) block_pointer) const  (in dyld_sim)
+HANG|      51 mach_o::Header::parse_segment_command<true>(mach_o::Header::LoadCommandInfo const&, unsigned short, void (mach_o::Header::SegmentInfo const&, mach_o::Header::SectionInfo const&) bl
+HANG|      51 invocation function for block in mach_o::Image::forEachInitializer(void (unsigned int) block_pointer) const  (in dyld_sim)
+HANG|      51 invocation function for block in dyld4::Loader::findAndRunAllInitializers(dyld4::RuntimeState&) const::$_0::operator()() const  (in dyld_sim)
+HANG|      51 libSystem_initializer  (in libSystem.B.dylib)
+HANG|      51 libdispatch_init  (in libdispatch.dylib)
+HANG|      51 _os_object_init  (in libdispatch.dylib)
+HANG|      50 _objc_init  (in libobjc.A.dylib)
+HANG|      50 _dyld_objc_register_callbacks  (in libdyld.dylib)
+HANG|      50 dyld4::RuntimeState::setObjCNotifiers(dyld4::ReadOnlyCallback<void (*)(char const*, mach_header const*)>, dyld4::ReadOnlyCallback<void (*)(mach_header const*, void*, mach_header co
+HANG|      50 dyld4::RuntimeLocks::withLoadersReadLock(void () block_pointer)  (in dyld_sim)
+HANG|      50 invocation function for block in dyld4::RuntimeState::setObjCNotifiers(dyld4::ReadOnlyCallback<void (*)(char const*, mach_header const*)>, dyld4::ReadOnlyCallback<void (*)(mach_hea
+HANG|      50 map_images  (in libobjc.A.dylib)
 == crash reports
