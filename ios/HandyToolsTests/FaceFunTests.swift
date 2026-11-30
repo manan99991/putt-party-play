@@ -9,6 +9,11 @@ import Vision
 /// where it belongs (shades on the eyes, a crown above the brows, a moustache under the nose); and the same on real
 /// photos of people. Each effect on a drawn face is also saved as a picture to look at (FACEFUN_OUT).
 final class FaceFunTests: XCTestCase {
+    /// 30 Nov (Manan: effects "hardly noticeable"): glasses, crowns and the rest now come with a colour pop on the whole face,
+    /// so the mouth shifts about 5 levels without anything touching it. A sticker really covering the mouth changes it by 30+
+    /// (the eyes read 40+ under glasses), so 8 still tells "tinted" from "covered".
+    private let mouthColourPop = 8.0
+
     private let ctx = CIContext(options: [.cacheIntermediates: false])
     private let size = CGSize(width: 720, height: 960)
     private var rect: CGRect { CGRect(origin: .zero, size: size) }
@@ -204,7 +209,7 @@ final class FaceFunTests: XCTestCase {
         for id in ["sunglasses", "heartglasses"] {
             let a = try XCTUnwrap(at[id])
             // Hearts cover less of the band across the eyes than square lenses do.
-            XCTAssertGreaterThan(a.eyes, id == "sunglasses" ? 40 : 25, "\(id) isn't on the eyes"); XCTAssertLessThan(a.mouth, 3, "\(id) reaches the mouth")
+            XCTAssertGreaterThan(a.eyes, id == "sunglasses" ? 40 : 25, "\(id) isn't on the eyes"); XCTAssertLessThan(a.mouth, mouthColourPop, "\(id) reaches the mouth")
         }
         for id in ["crown", "partyhat", "bunny", "halo"] {
             let a = try XCTUnwrap(at[id])
@@ -239,7 +244,7 @@ final class FaceFunTests: XCTestCase {
             guard id == "sunglasses" else { continue }
             let after = pixels(out)
             for e in [f.eyeA, f.eyeB] { XCTAssertGreaterThan(change(before, after, in: box(e, 16)), 60, "the shades slid off a tilted eye") }
-            XCTAssertLessThan(change(before, after, in: box(f.mouth, 24)), 3)
+            XCTAssertLessThan(change(before, after, in: box(f.mouth, 24)), mouthColourPop)
         }
         save(shots, name: "facefun-tilted")
     }
