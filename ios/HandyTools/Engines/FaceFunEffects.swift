@@ -68,7 +68,7 @@ extension FaceFun {
         if id == "bald", let p = scene.parts { return baldHeads(out, p, amount: a) }
         // Big and tiny head on every head the engine found (turned away too), the whole head scaled, not bulged.
         if id == "bighead" || id == "tinyhead", let p = scene.parts,
-           let scaled = scaleHeads(out, p, scale: id == "bighead" ? s(1.45, 1.75) * (1 + 0.04 * sin(tt * 3)) : s(0.7, 0.55), big: id == "bighead") {
+           let scaled = scaleHeads(out, p, scale: id == "bighead" ? s(1.6, 1.9) * (1 + 0.04 * sin(tt * 3)) : s(0.7, 0.55), big: id == "bighead") {
             return scaled
         }
         // 1. Colour and skin, on the faces where they were found.
@@ -150,7 +150,7 @@ extension FaceFun {
                 // 29 Nov reel: the old bulge pulled the pupil out over the whole eye (a black disc). The eye is now
                 // scaled evenly — lids, white and iris together — so it reads as a big eye, not a dark hole.
                 for e in [f.eyeA, f.eyeB] {
-                    out = magnify(out, at: e, radius: f.eyeDistance * 0.6, scale: s(1.6, 1.9))   // 30 Nov: wide enough to take glasses in too
+                    out = magnify(out, at: e, radius: f.eyeDistance * 0.66, scale: s(1.9, 2.3))   // 30 Nov: wide enough to take glasses in too
                 }
             case "tinyface": out = bulge(out, at: c, radii: CGSize(width: f.width * 0.7, height: f.height * 0.8), angle: f.roll, strength: both(-s(0.9, 1.2)))
             case "squish":
@@ -201,6 +201,19 @@ extension FaceFun {
             out = glow(out, at: CGPoint(x: rect.maxX, y: rect.minY), radius: max(rect.width, rect.height) * 0.7, colour: CIColor(red: 1, green: 0.8, blue: 0.2), strength: s(0.3, 0.55))
         default: break
         }
+        // 3b. Make the face pop under its sticker (30 Nov): a touch more colour and light on the face, and a warm glow
+        // round a halo, so the effect is the first thing you see.
+        let popped = ["sunglasses", "heartglasses", "crown", "partyhat", "dog", "bunny", "halo"]
+        if popped.contains(id), !scene.faces.isEmpty {
+            out = out.applyingFilter("CIVibrance", parameters: ["inputAmount": 0.35 * a + 0.15]).cropped(to: rect)
+            for f in scene.faces {
+                out = glow(out, at: f.center, radius: max(f.width, f.height) * 1.1, colour: CIColor(red: 1, green: 0.95, blue: 0.85), strength: 0.12)
+                if id == "halo" {
+                    out = glow(out, at: f.point(f.brow, up: f.height * 1.0), radius: f.width * 1.1,
+                               colour: CIColor(red: 1, green: 0.85, blue: 0.4), strength: 0.45 + 0.15 * sin(tt * 2.2))
+                }
+            }
+        }
         // 4. The stickers.
         for (i, f) in scene.faces.enumerated() {
             for layer in stickers(id, f, t: tt, index: i) { out = layer.composited(over: out) }
@@ -212,31 +225,62 @@ extension FaceFun {
 
     /// The drawn things `id` puts on one face, bottom layer first.
     static func stickers(_ id: String, _ f: Face, t: CGFloat, index: Int = 0) -> [CIImage] {
+        // 30 Nov (Manan: "hardly noticeable… needs to stand out"): every sticker sits on a soft shadow, so it reads
+        // as a thing on the head, not a flat cut-out, and stands clear of busy backgrounds.
         func put(_ sprite: String, _ p: CGPoint, _ width: CGFloat, turn: CGFloat = 0, alpha: CGFloat = 1) -> CIImage? {
-            FaceStickers.place(sprite, at: p, width: width, up: f.up, turn: turn, alpha: alpha)
+            guard let art = FaceStickers.place(sprite, at: p, width: width, up: f.up, turn: turn, alpha: alpha) else { return nil }
+            let blur = Double(max(1.5, width * 0.035))
+            let shadow = art.applyingFilter("CIColorMatrix", parameters: [
+                "inputRVector": CIVector(x: 0, y: 0, z: 0, w: 0), "inputGVector": CIVector(x: 0, y: 0, z: 0, w: 0),
+                "inputBVector": CIVector(x: 0, y: 0, z: 0, w: 0), "inputAVector": CIVector(x: 0, y: 0, z: 0, w: 0.42 * alpha)])
+                .applyingGaussianBlur(sigma: blur)
+                .transformed(by: CGAffineTransform(translationX: -f.up.dx * width * 0.035, y: -f.up.dy * width * 0.035))
+            return art.composited(over: shadow)
         }
+        // A gentle beat (0…1) so the stickers feel alive, not pasted.
+        let beat = 0.5 + 0.5 * sin(t * 4.2)
         let eyes = CGPoint(x: (f.eyeA.x + f.eyeB.x) / 2, y: (f.eyeA.y + f.eyeB.y) / 2)
         let glassesWidth = f.eyeDistance * 600 / 310          // the lens centres sit on the eyes
         let underNose = CGPoint(x: f.nose.x * 0.55 + f.mouth.x * 0.45, y: f.nose.y * 0.55 + f.mouth.y * 0.45)
         let noseTip = f.point(f.nose, up: f.height * 0.05)
         var out: [CIImage?] = []
         switch id {
-        case "sunglasses": out = [put("shades", eyes, glassesWidth)]
-        case "heartglasses": out = [put("heartglasses", eyes, glassesWidth * 1.04)]
-        case "crown": out = [put("crown", f.point(f.brow, up: f.height * 0.6), f.width * 0.95)]
+        case "sunglasses": out = [put("shades", eyes, glassesWidth * 1.12)]
+        case "heartglasses":
+            // The hearts beat: a little bigger on every beat.
+            out = [put("heartglasses", eyes, glassesWidth * (1.22 + 0.08 * beat))]
+            for k in 0..<4 {   // and small hearts float up off them
+                let phase = (t * 0.5 + CGFloat(k) / 4).truncatingRemainder(dividingBy: 1)
+                let p = f.point(eyes, up: f.height * (0.25 + 1.1 * phase), across: f.width * (k % 2 == 0 ? 0.55 : -0.55) * (0.8 + 0.3 * phase))
+                out.append(put("heart", p, f.width * 0.16, turn: 0.25 * sin(t * 2 + CGFloat(k)), alpha: min(1, 4 * phase) * (1 - phase)))
+            }
+        case "crown":
+            out = [put("crown", f.point(f.brow, up: f.height * 0.74), f.width * 1.28)]
+            for k in 0..<3 {   // glints that come and go on the jewels
+                let tw = max(0, sin(t * 3.1 + CGFloat(k) * 2.1))
+                let p = f.point(f.brow, up: f.height * (0.82 + 0.1 * CGFloat(k % 2)), across: f.width * (CGFloat(k) - 1) * 0.36)
+                out.append(put("sparkle", p, f.width * (0.08 + 0.12 * tw), turn: t, alpha: tw))
+            }
         case "moustache": out = [put("moustache", underNose, max(f.mouthWidth * 2.3, f.width * 0.62))]
         case "dog":
-            out = [put("dogears", f.point(f.brow, up: f.height * 0.5), f.width * 1.55),
-                   put("tongue", f.point(f.mouth, up: -f.mouthWidth * 0.08), f.mouthWidth * 0.55, turn: 0.1 * sin(t * 6)),
-                   put("dognose", noseTip, f.eyeDistance * 0.68)]
+            out = [put("dogears", f.point(f.brow, up: f.height * 0.56), f.width * 1.8, turn: 0.04 * sin(t * 3)),
+                   put("tongue", f.point(f.mouth, up: -f.mouthWidth * (0.12 + 0.08 * beat)), f.mouthWidth * 0.75, turn: 0.14 * sin(t * 6)),
+                   put("dognose", noseTip, f.eyeDistance * 0.85)]
         case "bunny":
-            out = [put("bunnyears", f.point(f.brow, up: f.height * 0.58), f.width * 1.05, turn: 0.03 * sin(t * 3)),
-                   put("bunnyteeth", f.point(f.mouth, up: f.mouthWidth * 0.06), f.mouthWidth * 0.36),
-                   put("bunnynose", noseTip, f.width * 1.0)]
+            out = [put("bunnyears", f.point(f.brow, up: f.height * 0.72), f.width * 1.4, turn: 0.07 * sin(t * 3)),
+                   put("bunnyteeth", f.point(f.mouth, up: f.mouthWidth * 0.06), f.mouthWidth * 0.5),
+                   put("bunnynose", noseTip, f.width * 1.15)]
         case "clown": out = [put("clownnose", noseTip, f.eyeDistance * 0.66)]
-        case "halo": out = [put("halo", f.point(f.brow, up: f.height * (1.02 + 0.03 * sin(t * 2.2))), f.width * 0.95)]
+        case "halo": out = [put("halo", f.point(f.brow, up: f.height * (1.0 + 0.04 * sin(t * 2.2))), f.width * 1.3)]
         case "devil": out = [put("horns", f.point(f.brow, up: f.height * 0.42), f.width * 1.0)]
-        case "partyhat": out = [put("partyhat", f.point(f.brow, up: f.height * 0.6, across: f.width * 0.08), f.width * 0.78, turn: -0.14)]
+        case "partyhat":
+            out = [put("partyhat", f.point(f.brow, up: f.height * 0.78, across: f.width * 0.1), f.width * 1.02, turn: -0.14 + 0.05 * sin(t * 3))]
+            for k in 0..<6 {   // confetti popping off the top
+                let phase = (t * 0.6 + CGFloat(k) / 6).truncatingRemainder(dividingBy: 1)
+                let side = CGFloat(k) - 2.5
+                let p = f.point(f.brow, up: f.height * (1.35 + 0.5 * phase - 0.6 * phase * phase), across: f.width * (0.1 + side * 0.22 * phase))
+                out.append(put("sparkle", p, f.width * 0.1, turn: t * 2 + CGFloat(k), alpha: (1 - phase)))
+            }
         case "flowers": out = [put("flowers", f.point(f.brow, up: f.height * 0.3), f.width * 1.3)]
         case "zombie": out = [put("scar", f.point(f.brow, up: f.height * 0.26, across: f.width * 0.14), f.width * 0.3, turn: 0.2)]
         case "robot":

@@ -111,14 +111,16 @@ extension FaceFun {
                                   arguments: [CIVector(cgPoint: c), radius, scale, 0.55])?.cropped(to: rect) else { continue }
             // 30 Nov real video: on a small head the parts map is only a few soft pixels, which laid the grown head on
             // see-through. The head's own oval (its inner part) is always solid, then the parts map adds the hair.
-            let oval = ovalMask(c, rx: CGFloat(e.rx) * 0.82, ry: CGFloat(e.ry) * 0.86, tilt: CGFloat(e.tilt), rect: rect)
+            let oval = ovalMask(c, rx: CGFloat(e.rx) * 0.9, ry: CGFloat(e.ry) * 0.95, tilt: CGFloat(e.tilt), rect: rect)
             let solid = headMask(p).applyingFilter("CIMaximumCompositing", parameters: [kCIInputBackgroundImageKey: oval]).cropped(to: rect)
             if big, let head = k.apply(extent: rect, roiCallback: { _, _ in rect }, image: solid.clampedToExtent(),
                                        arguments: [CIVector(cgPoint: c), radius, scale, 0.55])?.cropped(to: rect) {
                 // 29 Nov reel (Manan: "face zooming"): only the head grows. The grown head is laid over the picture as
                 // filmed, so the room, the shoulders and the frame round it stay still instead of swelling with it.
-                let soft = head.applyingFilter("CIMorphologyMaximum", parameters: [kCIInputRadiusKey: max(1, size * 0.03)])
-                    .clampedToExtent().applyingGaussianBlur(sigma: Double(max(1, size * 0.025))).cropped(to: rect)
+                // 30 Nov real video: a wide soft edge showed the old jaw through the new one (a smeared chin). A
+                // tight edge now: grown a hair, softened only a pixel or two.
+                let soft = head.applyingFilter("CIMorphologyMaximum", parameters: [kCIInputRadiusKey: max(1, size * 0.012)])
+                    .clampedToExtent().applyingGaussianBlur(sigma: Double(max(0.8, size * 0.008))).cropped(to: rect)
                 out = w.applyingFilter("CIBlendWithMask", parameters: [kCIInputBackgroundImageKey: out, kCIInputMaskImageKey: soft]).cropped(to: rect)
             } else {
                 out = w
