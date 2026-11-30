@@ -86,6 +86,7 @@ final class ToolNotifications: NSObject, UNUserNotificationCenterDelegate {
         // UI tests (-sendalert <page>): an alert for that page in 12 s (after the test has closed Tenzy; a shorter wait fired while Tenzy was still open and showed no banner), to be tapped from the Lock Screen with Tenzy closed.
         if Launch.uitest, let i = Launch.args.firstIndex(of: "-sendalert"), Launch.args.indices.contains(i + 1) {
             let c = UNMutableNotificationContent()
+            OnboardingFlag.seen = true   // a real person has seen the welcome; without this the relaunch after a tap would sit on it
             UserDefaults.standard.set(true, forKey: "uitest.marker")   // the tap relaunches Tenzy with no arguments: keep the page marker on
             c.title = "Test alert"; c.body = "Opens \(Launch.args[i + 1])"; c.userInfo = ["open": Launch.args[i + 1]]
             UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in
