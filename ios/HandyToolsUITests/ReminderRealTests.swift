@@ -77,7 +77,16 @@ final class ReminderRealTests: XCTestCase {
             _ = app.wait(for: .runningForeground, timeout: 30)
             // The alert is asked for only after the permission prompt is answered, so wait for that (a slow runner took
             // longer than two seconds, the alert was never asked for, and no banner could ever show).
-            allowPrompts(for: 7)
+            // Slow runners show the permission prompt late: wait for it (up to 25 s), answer it, give the alert a moment to be
+            // asked for, then close Tenzy. With permission already given there's no prompt, so 6 quiet seconds is enough.
+            var answered = false
+            for i in 0..<25 {
+                for label in ["Allow", "OK", "Allow While Using App"] where sb.alerts.buttons[label].exists { sb.alerts.buttons[label].firstMatch.tap(); answered = true }
+                if answered { sleep(2); break }
+                if i >= 6 { break }
+                sleep(1)
+            }
+            print("ALERTS| \(page): prompt answered=\(answered)")
             app.terminate()                       // closed, the hard case: the tap arrives before any screen
             XCUIDevice.shared.press(.home)
             let banner = sb.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", "Opens \(page)")).firstMatch
