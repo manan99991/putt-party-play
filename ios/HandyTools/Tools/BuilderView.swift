@@ -1091,7 +1091,7 @@ struct BuilderView: View {
             HomePicks.Pick(id: "speechnotes", title: "Voice notes", icon: "waveform.and.mic", hex: 0x06B6D4),
             HomePicks.Pick(id: "celebrate", title: "Video Studio", icon: "sparkles.tv.fill", hex: 0x7B5CFF),
             HomePicks.Pick(id: "fitit", title: "Shrink a file", icon: "square.resize.down", hex: 0x3B82F6),
-        ].filter { !above.contains($0.id) && TOOLS.contains { t in t.id == $0.id } }
+        ].filter { pick in !above.contains(pick.id) && TOOLS.contains(where: { $0.id == pick.id }) }
         return VStack(alignment: .leading, spacing: HandySpacing.s8) {
             SectionLabel(text: "More power", icon: "bolt.fill")
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
