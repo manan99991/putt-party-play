@@ -1,6 +1,7 @@
 == smoke (results)
-<unknown>:0: error: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashing] : Failed to terminate com.tenzy.toolkit:34202: Failed to terminate com.tenzy.toolkit:0
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashing]' failed (219.956 seconds).
-	 Executed 1 test, with 1 failure (0 unexpected) in 219.956 (219.998) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 219.956 (220.003) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 219.956 (220.007) seconds
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashing]' passed (1228.242 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (16.678 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (23.533 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1268.453 (1268.470) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1268.453 (1268.471) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1268.453 (1268.477) seconds
