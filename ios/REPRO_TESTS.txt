@@ -1,2 +1,2 @@
-HandyToolsTests/FaceEngineTests
-HandyToolsTests/FaceFunTests
+HandyToolsUITests/ReminderRealTests/testTappingAnAlertOpensItsOwnPage
+HandyToolsUITests/ReminderRealTests/testMedicineRemindersAreReallyScheduled

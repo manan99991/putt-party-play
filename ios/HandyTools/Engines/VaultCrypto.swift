@@ -100,7 +100,7 @@ enum VaultCrypto {
 /// The encrypted index + blobs on disk. Everything under Documents/Vault is ciphertext.
 @MainActor final class VaultStore: ObservableObject {
     struct Item: Identifiable, Codable, Equatable {
-        enum Kind: String, Codable { case note, secret, photo, document }
+        enum Kind: String, Codable { case note, secret, photo, document, video }
         var id = UUID()
         var kind: Kind
         var title: String

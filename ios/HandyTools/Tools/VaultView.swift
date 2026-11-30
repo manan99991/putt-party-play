@@ -15,7 +15,9 @@ struct VaultView: View {
     @State private var title = ""
     @State private var body_ = ""
     @State private var photoItem: PhotosPickerItem?
-    @State private var moveOriginal = false
+    // 30 Nov (Manan: "I locked a picture and it was still in the Photos app"): hiding something in the Vault means it
+    // leaves Photos, so taking the original out of Photos is on from the start (iPhone asks to confirm each time).
+    @AppStorage("vault.moveOriginal") private var moveOriginal = true
     @State private var showCamera = false
     @State private var showFiles = false
     @State private var viewing: VaultStore.Item?
@@ -27,7 +29,7 @@ struct VaultView: View {
     @State private var unlocking = false
 
     var body: some View {
-        ToolPage(title: "Vault", subtitle: "Notes, secrets, photos and documents — encrypted, opened only by your face or passcode.") {
+        ToolPage(title: "Vault", subtitle: "Notes, secrets, photos, videos and documents — encrypted, opened only by your face or passcode.") {
             HowTo("vault", [
                 "Set it up with Face ID so only you can open it.",
                 "Add private notes and photos; they are encrypted on your phone.",
@@ -38,11 +40,19 @@ struct VaultView: View {
         }
         .onChange(of: scenePhase) { _, p in if p != .active { vault.lock(); thumbs = [:]; revealed = [] } }
         .onChange(of: photoItem) { _, item in importPhoto(item) }
-        .fullScreenCover(isPresented: $showCamera) { VaultCamera { data in showCamera = false; if let data, let id = vault.addBlob(data, kind: .photo, title: "Photo", ext: "jpg") { HandyHaptics.success(); readExpiry(id, data) } }.ignoresSafeArea() }
+        .fullScreenCover(isPresented: $showCamera) {
+            VaultCamera { data, video in
+                showCamera = false
+                guard let data else { return }
+                let when = Date().formatted(date: .abbreviated, time: .shortened)
+                if video { vault.addBlob(data, kind: .video, title: "\(L("Video")) · \(when)", ext: "mov"); HandyHaptics.success() }
+                else if let id = vault.addBlob(data, kind: .photo, title: "\(L("Photo")) · \(when)", ext: "jpg") { HandyHaptics.success(); readExpiry(id, data) }
+            }.ignoresSafeArea()
+        }
         .fileImporter(isPresented: $showFiles, allowedContentTypes: [.item]) { res in
             if case .success(let url) = res {
                 let ok = url.startAccessingSecurityScopedResource(); defer { if ok { url.stopAccessingSecurityScopedResource() } }
-                if let d = try? Data(contentsOf: url) { vault.addBlob(d, kind: .document, title: url.lastPathComponent, ext: url.pathExtension); HandyHaptics.success() }
+                if let d = try? Data(contentsOf: url) { vault.addBlob(d, kind: VaultView.isVideo(url.pathExtension) ? .video : .document, title: VaultView.niceTitle(url.deletingPathExtension().lastPathComponent, ext: url.pathExtension), ext: url.pathExtension); HandyHaptics.success() }
             }
         }
         .sheet(item: $viewing) { item in
@@ -84,10 +94,15 @@ struct VaultView: View {
             LazyVGrid(columns: [GridItem(.flexible(), spacing: HandySpacing.s8), GridItem(.flexible(), spacing: HandySpacing.s8), GridItem(.flexible(), spacing: HandySpacing.s8)], spacing: HandySpacing.s8) {
                 addButton(.note, "Note", "square.and.pencil"); addButton(.secret, "Secret", "key.fill")
                 Button { showCamera = true } label: { VStack(spacing: 4) { Image(systemName: "camera.fill"); Text(L("Camera")).font(HandyFont.micro) }.frame(maxWidth: .infinity, minHeight: 56) }.secondaryButton()
-                PhotosPicker(selection: $photoItem, matching: .images, photoLibrary: .shared()) { VStack(spacing: 4) { Image(systemName: "photo.badge.plus"); Text(L("Photo")).font(HandyFont.micro) }.frame(maxWidth: .infinity, minHeight: 56) }.secondaryButton()
+                PhotosPicker(selection: $photoItem, matching: .any(of: [.images, .videos]), photoLibrary: .shared()) { VStack(spacing: 4) { Image(systemName: "photo.badge.plus"); Text(L("Photo or video")).font(HandyFont.micro).lineLimit(1).minimumScaleFactor(0.8) }.frame(maxWidth: .infinity, minHeight: 56) }.secondaryButton()
                 Button { showFiles = true } label: { VStack(spacing: 4) { Image(systemName: "doc.badge.plus"); Text(L("File")).font(HandyFont.micro) }.frame(maxWidth: .infinity, minHeight: 56) }.secondaryButton()
             }
-            Toggle(isOn: $moveOriginal) { Text(L("When adding from Photos, delete the original")).font(HandyFont.caption) }.tint(HandyColor.accent)
+            Toggle(isOn: $moveOriginal) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(L("Take it out of Photos")).font(HandyFont.caption)
+                    Text(L(moveOriginal ? "Only the Vault keeps it. iPhone asks you to confirm." : "Off: a copy stays visible in Photos.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                }
+            }.tint(HandyColor.accent)
 
             if let kind = adding { composer(kind) }
             travelPack
@@ -169,7 +184,7 @@ struct VaultView: View {
             ZStack {
                 RoundedRectangle(cornerRadius: HandyRadius.small, style: .continuous).fill(HandyColor.accentSoft).frame(width: 52, height: 52)
                 if item.kind == .photo, let t = thumb(item) { Image(uiImage: t).resizable().scaledToFill().frame(width: 52, height: 52).clipShape(RoundedRectangle(cornerRadius: HandyRadius.small, style: .continuous)).contentShape(Rectangle()) }
-                else { Image(systemName: item.kind == .note ? "note.text" : item.kind == .secret ? "key.fill" : item.kind == .photo ? "photo" : "doc.fill").foregroundStyle(HandyColor.accent) }
+                else { Image(systemName: item.kind == .note ? "note.text" : item.kind == .secret ? "key.fill" : item.kind == .photo ? "photo" : item.kind == .video ? "video.fill" : "doc.fill").foregroundStyle(HandyColor.accent) }
             }
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.title).font(HandyFont.bodyStrong).lineLimit(1)
@@ -191,12 +206,12 @@ struct VaultView: View {
             }
             Menu {
                 if item.kind == .note { Button { UIPasteboard.general.string = item.text; toast = "Copied" } label: { Label(L("Copy"), systemImage: "doc.on.doc") } }
-                if item.kind == .document || item.kind == .photo, let d = vault.data(for: item) { ShareLink(item: TextFileOrData(data: d, ext: item.fileExt ?? "jpg"), preview: SharePreview(item.title)) { Label(L("Export"), systemImage: "square.and.arrow.up") } }
-                if item.kind == .photo || item.kind == .document {
+                if item.kind == .document || item.kind == .photo || item.kind == .video, let d = vault.data(for: item) { ShareLink(item: TextFileOrData(data: d, ext: item.fileExt ?? (item.kind == .video ? "mov" : "jpg")), preview: SharePreview(item.title)) { Label(L("Export"), systemImage: "square.and.arrow.up") } }
+                if item.kind == .photo || item.kind == .document || item.kind == .video {
                     if item.expires != nil { Button { vault.setExpiry(item.id, expires: nil) } label: { Label(L("No expiry reminders"), systemImage: "bell.slash") } }
                     else if item.kind == .photo, let d = vault.data(for: item) { Button { readExpiry(item.id, d) } label: { Label(L("Read the expiry date"), systemImage: "calendar.badge.clock") } }
                 }
-                if item.kind == .photo || item.kind == .document {
+                if item.kind == .photo || item.kind == .document || item.kind == .video {
                     let inPack = TravelPack.belongs(title: item.title, expires: item.expires, chosen: item.travel)
                     Button { vault.setTravel(item.id, !inPack) } label: { Label(L(inPack ? "Take out of the travel pack" : "Add to the travel pack"), systemImage: "airplane") }
                 }
@@ -231,7 +246,7 @@ struct VaultView: View {
     private func open(_ item: VaultStore.Item) {
         switch item.kind {
         case .photo: viewing = item
-        case .document: previewURL = vault.tempFile(for: item); if previewURL != nil { viewing = item }
+        case .document, .video: previewURL = vault.tempFile(for: item); if previewURL != nil { viewing = item }
         case .secret: if revealed.contains(item.id) { revealed.remove(item.id) } else { revealed.insert(item.id) }
         case .note: UIPasteboard.general.string = item.text; toast = "Note copied"
         }
@@ -259,41 +274,76 @@ struct VaultView: View {
     private func importPhoto(_ item: PhotosPickerItem?) {
         guard let item else { return }
         Task {
-            guard let data = try? await item.loadTransferable(type: Data.self) else { return }
+            guard let data = try? await item.loadTransferable(type: Data.self) else {
+                await MainActor.run { toast = L("Couldn't read that from Photos. Try again, or add it with File."); photoItem = nil }; return
+            }
+            let isVideo = item.supportedContentTypes.contains { $0.conforms(to: .movie) }
+            let ext = item.supportedContentTypes.first { $0.conforms(to: isVideo ? .movie : .image) }?.preferredFilenameExtension ?? (isVideo ? "mov" : "jpg")
+            let when = Date().formatted(date: .abbreviated, time: .shortened)
             await MainActor.run {
-                if let id = vault.addBlob(data, kind: .photo, title: "Photo", ext: "jpg") { readExpiry(id, data) }
+                if isVideo {
+                    vault.addBlob(data, kind: .video, title: "\(L("Video")) · \(when)", ext: ext)
+                } else if let id = vault.addBlob(data, kind: .photo, title: "\(L("Photo")) · \(when)", ext: ext) { readExpiry(id, data) }
                 HandyHaptics.success(); photoItem = nil
             }
             if moveOriginal, let id = item.itemIdentifier {
                 let status = await PHPhotoLibrary.requestAuthorization(for: .readWrite)
-                guard status == .authorized else { await MainActor.run { toast = "Saved to the vault. To delete originals, allow full Photos access in Settings." }; return }
+                guard status == .authorized || status == .limited else {
+                    await MainActor.run { toast = L("Saved in the Vault, but it's still in Photos: Tenzy needs Photos access to take it out. Settings › Tenzy › Photos.") }; return
+                }
                 let assets = PHAsset.fetchAssets(withLocalIdentifiers: [id], options: nil)
-                try? await PHPhotoLibrary.shared().performChanges { PHAssetChangeRequest.deleteAssets(assets) }
-                await MainActor.run { toast = "Moved into the vault — original deleted from Photos."; DeletedNote.show(.photos) }
+                // Say what really happened: iPhone asks the person, and they can say no.
+                let gone: Bool
+                if assets.count == 0 { gone = false } else {
+                    gone = (try? await PHPhotoLibrary.shared().performChanges { PHAssetChangeRequest.deleteAssets(assets) }) != nil
+                }
+                await MainActor.run {
+                    if gone { toast = L("Locked in the Vault and taken out of Photos."); DeletedNote.show(.photos) }
+                    else { toast = L("Locked in the Vault. It's still in Photos — the delete wasn't confirmed.") }
+                }
             }
         }
     }
 }
 
-/// Camera that hands back JPEG data without ever writing to the camera roll.
+extension VaultView {
+    static func isVideo(_ ext: String) -> Bool { ["mov", "mp4", "m4v", "3gp", "avi"].contains(ext.lowercased()) }
+    /// A file's name for the list: its own name, unless that's a meaningless code (a long id like 8BD61237-6442-…).
+    static func niceTitle(_ name: String, ext: String) -> String {
+        let code = name.range(of: "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-", options: .regularExpression) != nil || (name.count >= 16 && !name.contains(" ") && name.filter(\.isLetter).count < name.count / 3)
+        guard code || name.isEmpty else { return name }
+        let kind = isVideo(ext) ? L("Video") : ext.lowercased() == "pdf" ? "PDF" : ["jpg", "jpeg", "png", "heic"].contains(ext.lowercased()) ? L("Picture") : L("File")
+        return "\(kind) · \(Date().formatted(date: .abbreviated, time: .shortened))"
+    }
+}
+
+/// Camera (photo or video) that hands back the data without ever writing to the camera roll.
 private struct VaultCamera: UIViewControllerRepresentable {
-    let done: (Data?) -> Void
+    let done: (Data?, Bool) -> Void
     func makeUIViewController(context: Context) -> UIImagePickerController {
         let p = UIImagePickerController()
-        if UIImagePickerController.isSourceTypeAvailable(.camera) { p.sourceType = .camera }
+        if UIImagePickerController.isSourceTypeAvailable(.camera) {
+            p.sourceType = .camera
+            p.mediaTypes = [UTType.image.identifier, UTType.movie.identifier]
+            p.videoQuality = .typeHigh
+        }
         p.delegate = context.coordinator
         return p
     }
     func updateUIViewController(_ vc: UIImagePickerController, context: Context) {}
     func makeCoordinator() -> Coord { Coord(done: done) }
     final class Coord: NSObject, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
-        let done: (Data?) -> Void
-        init(done: @escaping (Data?) -> Void) { self.done = done }
+        let done: (Data?, Bool) -> Void
+        init(done: @escaping (Data?, Bool) -> Void) { self.done = done }
         func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
+            if let url = info[.mediaURL] as? URL {
+                let d = try? Data(contentsOf: url); try? FileManager.default.removeItem(at: url)   // the temp recording goes
+                done(d, true); return
+            }
             let img = (info[.originalImage] as? UIImage)?.normalizedUp()
-            done(img?.jpegData(compressionQuality: 0.92))
+            done(img?.jpegData(compressionQuality: 0.92), false)
         }
-        func imagePickerControllerDidCancel(_ picker: UIImagePickerController) { done(nil) }
+        func imagePickerControllerDidCancel(_ picker: UIImagePickerController) { done(nil, false) }
     }
 }
 
