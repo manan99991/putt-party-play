@@ -85,6 +85,7 @@ struct ShrinkView: View {
                     Button(L(picked.count == found.count ? "Pick none" : "Pick all")) { picked = picked.count == found.count ? [] : Set(found.map(\.id)) }
                         .font(HandyFont.caption.weight(.semibold)).frame(minHeight: 44)
                 }
+                VStack(alignment: .leading, spacing: HandySpacing.s8) {
                 ForEach(found) { c in
                     Button { if picked.contains(c.id) { picked.remove(c.id) } else { picked.insert(c.id) } } label: {
                         HStack(spacing: HandySpacing.s12) {
@@ -99,7 +100,11 @@ struct ShrinkView: View {
                     }
                     .buttonStyle(.plain).accessibilityIdentifier("shrink-pick")
                     .accessibilityValue(picked.contains(c.id) ? "picked" : "not picked")
+                    .swipeCell(c.id, in: "shrink-list")
                 }
+                }
+                .swipeToSelect(found.map(\.id), selected: $picked, in: "shrink-list")
+                Text(L("Tip: swipe across the list to pick several at once.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                 Button { run() } label: { Label("\(L("Shrink")) \(picked.count) \(L(picked.count == 1 ? noun : nouns))", systemImage: "arrow.down.right.and.arrow.up.left").frame(maxWidth: .infinity) }
                     .primaryButton().disabled(picked.isEmpty).accessibilityIdentifier("shrink-run")
             }

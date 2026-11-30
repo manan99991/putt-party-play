@@ -322,12 +322,13 @@ struct ContactResultsView: View {
                                 touched = true
                                 if picked.contains(p.id) { picked.remove(p.id) } else { picked.insert(p.id) }
                             } label: { ContactRow(person: p, marks: tags[p.id] ?? [], picked: picked.contains(p.id)) }
-                                .buttonStyle(.plain)
+                                .buttonStyle(.plain).swipeCell(p.id, in: "contact-picks")
                             Button { open = p } label: { Image(systemName: "info.circle").font(.system(size: 20)).frame(width: 36, height: 44) }
                                 .buttonStyle(.plain).foregroundStyle(HandyColor.accent).accessibilityLabel("\(L("Open")) \(p.name)")
                         }
                     }
                 }
+                .swipeToSelect(shown.map(\.id), selected: Binding(get: { picked }, set: { picked = $0; touched = true }), in: "contact-picks")
                 if shown.isEmpty { EmptyState(icon: "checkmark.circle", line: "No one left here", sub: "Everyone that matched has been sorted out.") }
             }
             .padding(HandySpacing.gutter)

@@ -717,6 +717,7 @@ struct BuilderView: View {
                             Text(L("Nothing saved yet — the tools you build land here."))
                                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                         }
+                        VStack(alignment: .leading, spacing: HandySpacing.s12) {
                         ForEach(mine) { c in
                             if selectingTools {
                                 Button { if pickedTools.contains(c.id) { pickedTools.remove(c.id) } else { pickedTools.insert(c.id) } } label: {
@@ -736,10 +737,13 @@ struct BuilderView: View {
                                 .buttonStyle(.plain)
                                 .accessibilityAddTraits(pickedTools.contains(c.id) ? [.isButton, .isSelected] : .isButton)
                                 .accessibilityIdentifier("pick-mine-\(c.id)")
+                                .swipeCell(c.id, in: "mine-list")
                             } else {
                                 row(c, mine: true)
                             }
                         }
+                        }
+                        .swipeToSelect(selectingTools ? mine.map(\.id) : [], selected: $pickedTools, in: "mine-list")
                         if !sheets.isEmpty {
                             NavigationLink { SheetsView() } label: { subLinkRow("My sheets", sheets.count == 1 ? "1 sheet your tools add to" : "\(sheets.count) sheets your tools add to", "tablecells") }.buttonStyle(.plain)
                         }

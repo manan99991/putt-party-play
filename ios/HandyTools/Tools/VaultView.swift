@@ -14,7 +14,8 @@ struct VaultView: View {
     @State private var adding: VaultStore.Item.Kind?
     @State private var title = ""
     @State private var body_ = ""
-    @State private var photoItem: PhotosPickerItem?
+    @State private var photoItems: [PhotosPickerItem] = []
+    @State private var importing: (done: Int, of: Int)?
     // 30 Nov (Manan: "I locked a picture and it was still in the Photos app"): hiding something in the Vault means it
     // leaves Photos, so taking the original out of Photos is on from the start (iPhone asks to confirm each time).
     @AppStorage("vault.moveOriginal") private var moveOriginal = true
@@ -36,10 +37,11 @@ struct VaultView: View {
                 "Lock it when you are done — nothing syncs off the device.",
             ])
             if vault.unlocked { unlockedBody } else { lockedBody }
+            if let p = importing { ToolProgressBar(value: Double(p.done) / Double(max(1, p.of)), label: "\(L("Locking")) \(p.done) \(L("of")) \(p.of)…") }
             if let toast { Text(toast).font(HandyFont.caption).foregroundStyle(HandyColor.accent) }
         }
         .onChange(of: scenePhase) { _, p in if p != .active { vault.lock(); thumbs = [:]; revealed = [] } }
-        .onChange(of: photoItem) { _, item in importPhoto(item) }
+        .onChange(of: photoItems) { _, items in importMedia(items) }
         .fullScreenCover(isPresented: $showCamera) {
             VaultCamera { data, video in
                 showCamera = false
@@ -94,7 +96,7 @@ struct VaultView: View {
             LazyVGrid(columns: [GridItem(.flexible(), spacing: HandySpacing.s8), GridItem(.flexible(), spacing: HandySpacing.s8), GridItem(.flexible(), spacing: HandySpacing.s8)], spacing: HandySpacing.s8) {
                 addButton(.note, "Note", "square.and.pencil"); addButton(.secret, "Secret", "key.fill")
                 Button { showCamera = true } label: { VStack(spacing: 4) { Image(systemName: "camera.fill"); Text(L("Camera")).font(HandyFont.micro) }.frame(maxWidth: .infinity, minHeight: 56) }.secondaryButton()
-                PhotosPicker(selection: $photoItem, matching: .any(of: [.images, .videos]), photoLibrary: .shared()) { VStack(spacing: 4) { Image(systemName: "photo.badge.plus"); Text(L("Photo or video")).font(HandyFont.micro).lineLimit(1).minimumScaleFactor(0.8) }.frame(maxWidth: .infinity, minHeight: 56) }.secondaryButton()
+                PhotosPicker(selection: $photoItems, maxSelectionCount: 100, selectionBehavior: .ordered, matching: .any(of: [.images, .videos]), photoLibrary: .shared()) { VStack(spacing: 4) { Image(systemName: "photo.badge.plus"); Text(L("Photo or video")).font(HandyFont.micro).lineLimit(1).minimumScaleFactor(0.8) }.frame(maxWidth: .infinity, minHeight: 56) }.secondaryButton()
                 Button { showFiles = true } label: { VStack(spacing: 4) { Image(systemName: "doc.badge.plus"); Text(L("File")).font(HandyFont.micro) }.frame(maxWidth: .infinity, minHeight: 56) }.secondaryButton()
             }
             Toggle(isOn: $moveOriginal) {
@@ -271,36 +273,48 @@ struct VaultView: View {
         toast = "Copied — clears from the clipboard in 30 s"; HandyHaptics.success()
     }
 
-    private func importPhoto(_ item: PhotosPickerItem?) {
-        guard let item else { return }
+    /// 30 Nov (Manan: swipe-select several at once, and "it was still visible in Photos"): any number of photos and
+    /// videos in one go — the picker's own swipe picks a run of them — locked one by one with a running count, then
+    /// taken out of Photos together (one iPhone confirmation for all of them), and the message says what happened.
+    private func importMedia(_ items: [PhotosPickerItem]) {
+        guard !items.isEmpty else { return }
+        photoItems = []
         Task {
-            guard let data = try? await item.loadTransferable(type: Data.self) else {
-                await MainActor.run { toast = L("Couldn't read that from Photos. Try again, or add it with File."); photoItem = nil }; return
-            }
-            let isVideo = item.supportedContentTypes.contains { $0.conforms(to: .movie) }
-            let ext = item.supportedContentTypes.first { $0.conforms(to: isVideo ? .movie : .image) }?.preferredFilenameExtension ?? (isVideo ? "mov" : "jpg")
-            let when = Date().formatted(date: .abbreviated, time: .shortened)
-            await MainActor.run {
-                if isVideo {
-                    vault.addBlob(data, kind: .video, title: "\(L("Video")) · \(when)", ext: ext)
-                } else if let id = vault.addBlob(data, kind: .photo, title: "\(L("Photo")) · \(when)", ext: ext) { readExpiry(id, data) }
-                HandyHaptics.success(); photoItem = nil
-            }
-            if moveOriginal, let id = item.itemIdentifier {
-                let status = await PHPhotoLibrary.requestAuthorization(for: .readWrite)
-                guard status == .authorized || status == .limited else {
-                    await MainActor.run { toast = L("Saved in the Vault, but it's still in Photos: Tenzy needs Photos access to take it out. Settings › Tenzy › Photos.") }; return
+            var saved: [String] = [], failed = 0
+            await MainActor.run { importing = (0, items.count) }
+            for (i, item) in items.enumerated() {
+                guard let data = try? await item.loadTransferable(type: Data.self) else { failed += 1; continue }
+                let isVideo = item.supportedContentTypes.contains { $0.conforms(to: .movie) }
+                let ext = item.supportedContentTypes.first { $0.conforms(to: isVideo ? .movie : .image) }?.preferredFilenameExtension ?? (isVideo ? "mov" : "jpg")
+                let when = Date().formatted(date: .abbreviated, time: .shortened)
+                let ok: Bool = await MainActor.run {
+                    let id = vault.addBlob(data, kind: isVideo ? .video : .photo, title: "\(L(isVideo ? "Video" : "Photo")) · \(when)", ext: ext)
+                    if let id, !isVideo, items.count <= 5 { readExpiry(id, data) }
+                    importing = (i + 1, items.count)
+                    return id != nil
                 }
-                let assets = PHAsset.fetchAssets(withLocalIdentifiers: [id], options: nil)
-                // Say what really happened: iPhone asks the person, and they can say no.
-                let gone: Bool
-                if assets.count == 0 { gone = false } else {
-                    gone = (try? await PHPhotoLibrary.shared().performChanges { PHAssetChangeRequest.deleteAssets(assets) }) != nil
-                }
+                if ok, let lid = item.itemIdentifier { saved.append(lid) } else if !ok { failed += 1 }
+            }
+            let locked = items.count - failed
+            await MainActor.run { importing = nil; if locked > 0 { HandyHaptics.success() } }
+            let what = locked == 1 ? L("1 item") : String(format: L("%d items"), locked)
+            guard moveOriginal, !saved.isEmpty else {
                 await MainActor.run {
-                    if gone { toast = L("Locked in the Vault and taken out of Photos."); DeletedNote.show(.photos) }
-                    else { toast = L("Locked in the Vault. It's still in Photos — the delete wasn't confirmed.") }
+                    toast = failed > 0 ? String(format: L("Locked %@. %d couldn't be read from Photos — try those again."), what, failed) : String(format: L("Locked %@."), what)
                 }
+                return
+            }
+            let status = await PHPhotoLibrary.requestAuthorization(for: .readWrite)
+            guard status == .authorized || status == .limited else {
+                await MainActor.run { toast = L("Saved in the Vault, but it's still in Photos: Tenzy needs Photos access to take it out. Settings › Tenzy › Photos.") }; return
+            }
+            let assets = PHAsset.fetchAssets(withLocalIdentifiers: saved, options: nil)
+            // Say what really happened: iPhone asks the person, and they can say no.
+            let gone = assets.count > 0 && (try? await PHPhotoLibrary.shared().performChanges { PHAssetChangeRequest.deleteAssets(assets) }) != nil
+            await MainActor.run {
+                if gone { toast = String(format: L("Locked %@ in the Vault and took them out of Photos."), what); DeletedNote.show(.photos) }
+                else { toast = String(format: L("Locked %@ in the Vault. Still in Photos — the delete wasn't confirmed."), what) }
+                if failed > 0 { toast = (toast ?? "") + " " + String(format: L("%d couldn't be read — try those again."), failed) }
             }
         }
     }

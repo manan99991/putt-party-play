@@ -316,6 +316,8 @@ struct CleanerView: View {
             }
             .onPreferenceChange(PaintCellFrames.self) { cellFrames = $0 }
             .paintSelect(active: selecting, frames: cellFrames, selected: $selected, proxy: proxy)
+            // Out of Select mode, a sideways swipe still picks a run of photos, like in Photos.
+            .swipeToSelect(selecting ? [] : (cat == .duplicates ? sortedGroups.flatMap { $0 } : sortedItems).map(\.id), selected: $selected, in: "cleaner-grid")
             }
             Text(L("Deleting asks iOS to remove the items — you'll get the system confirmation, and they go to Recently Deleted for 30 days."))
                 .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
@@ -358,6 +360,7 @@ struct CleanerView: View {
                     if selected.contains(item.id) { selected.remove(item.id) } else { selected.insert(item.id) }
                 }
                 .paintCell(item.id)
+                .swipeCell(item.id, in: "cleaner-grid")
                 .id(item.id)
             }
         }

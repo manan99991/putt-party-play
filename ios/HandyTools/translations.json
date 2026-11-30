@@ -54338,5 +54338,95 @@
   "ja": "メモ、秘密、写真、ビデオ、書類 — 暗号化され、顔またはパスコードでのみ開けます。",
   "pt": "Notas, segredos, fotos, vídeos e documentos — encriptados, abertos só com a sua cara ou código.",
   "zh": "笔记、密码、照片、视频和文件——已加密，只有你的面容或密码能打开。"
+ },
+ "Locking": {
+  "de": "Sichere",
+  "es": "Guardando",
+  "fr": "Verrouillage",
+  "hi": "लॉक हो रहा है",
+  "it": "Blocco",
+  "ja": "保管中",
+  "pt": "A guardar",
+  "zh": "正在锁定"
+ },
+ "1 item": {
+  "de": "1 Objekt",
+  "es": "1 elemento",
+  "fr": "1 élément",
+  "hi": "1 आइटम",
+  "it": "1 elemento",
+  "ja": "1件",
+  "pt": "1 item",
+  "zh": "1 项"
+ },
+ "%d items": {
+  "de": "%d Objekte",
+  "es": "%d elementos",
+  "fr": "%d éléments",
+  "hi": "%d आइटम",
+  "it": "%d elementi",
+  "ja": "%d件",
+  "pt": "%d itens",
+  "zh": "%d 项"
+ },
+ "Locked %@.": {
+  "de": "%@ gesichert.",
+  "es": "%@ guardado.",
+  "fr": "%@ verrouillé.",
+  "hi": "%@ लॉक किया।",
+  "it": "%@ al sicuro.",
+  "ja": "%@を保管しました。",
+  "pt": "%@ guardado.",
+  "zh": "已锁定 %@。"
+ },
+ "Locked %@. %d couldn't be read from Photos — try those again.": {
+  "de": "%@ gesichert. %d konnten nicht aus Fotos gelesen werden – versuche sie erneut.",
+  "es": "%@ guardado. %d no se pudieron leer de Fotos: inténtalo de nuevo.",
+  "fr": "%@ verrouillé. %d n'ont pas pu être lus depuis Photos — réessayez.",
+  "hi": "%@ लॉक किया। %d Photos से पढ़े नहीं जा सके — फिर कोशिश करें।",
+  "it": "%@ al sicuro. %d non leggibili da Foto: riprova.",
+  "ja": "%@を保管しました。%d件は写真から読み込めませんでした。もう一度お試しください。",
+  "pt": "%@ guardado. %d não foram lidos das Fotos — tente de novo.",
+  "zh": "已锁定 %@。有 %d 项无法从“照片”读取，请重试。"
+ },
+ "Locked %@ in the Vault and took them out of Photos.": {
+  "de": "%@ im Tresor gesichert und aus Fotos entfernt.",
+  "es": "%@ guardado en la Caja fuerte y quitado de Fotos.",
+  "fr": "%@ verrouillé dans le Coffre et retiré de Photos.",
+  "hi": "%@ वॉल्ट में लॉक किया और Photos से हटाया।",
+  "it": "%@ nella Cassaforte e tolto da Foto.",
+  "ja": "%@を保管庫にしまい、写真アプリから取り除きました。",
+  "pt": "%@ guardado no Cofre e tirado das Fotos.",
+  "zh": "已将 %@ 锁进保险库，并从“照片”中移除。"
+ },
+ "Locked %@ in the Vault. Still in Photos — the delete wasn't confirmed.": {
+  "de": "%@ im Tresor gesichert. Noch in Fotos – das Löschen wurde nicht bestätigt.",
+  "es": "%@ guardado en la Caja fuerte. Sigue en Fotos: no se confirmó el borrado.",
+  "fr": "%@ verrouillé dans le Coffre. Toujours dans Photos — la suppression n'a pas été confirmée.",
+  "hi": "%@ वॉल्ट में लॉक किया। अभी भी Photos में — हटाने की पुष्टि नहीं हुई।",
+  "it": "%@ nella Cassaforte. Ancora in Foto: eliminazione non confermata.",
+  "ja": "%@を保管庫にしまいました。削除が確認されなかったため、写真アプリにまだ残っています。",
+  "pt": "%@ guardado no Cofre. Ainda nas Fotos — a eliminação não foi confirmada.",
+  "zh": "已将 %@ 锁进保险库。仍在“照片”中——删除未被确认。"
+ },
+ "%d couldn't be read — try those again.": {
+  "de": "%d konnten nicht gelesen werden – versuche sie erneut.",
+  "es": "%d no se pudieron leer: inténtalo de nuevo.",
+  "fr": "%d n'ont pas pu être lus — réessayez.",
+  "hi": "%d पढ़े नहीं जा सके — फिर कोशिश करें।",
+  "it": "%d non leggibili: riprova.",
+  "ja": "%d件は読み込めませんでした。もう一度お試しください。",
+  "pt": "%d não foram lidos — tente de novo.",
+  "zh": "有 %d 项无法读取，请重试。"
+ },
+ "Tip: swipe across the list to pick several at once.": {
+  "de": "Tipp: Wische über die Liste, um mehrere auf einmal zu wählen.",
+  "es": "Consejo: desliza por la lista para elegir varios a la vez.",
+  "fr": "Astuce : glissez sur la liste pour en choisir plusieurs d'un coup.",
+  "hi": "टिप: एक साथ कई चुनने के लिए सूची पर स्वाइप करें।",
+  "it": "Suggerimento: scorri sull'elenco per sceglierne diversi insieme.",
+  "ja": "ヒント：リストをなぞると、まとめて選べます。",
+  "pt": "Dica: deslize pela lista para escolher vários de uma vez.",
+  "zh": "提示：在列表上滑动可一次选择多项。"
  }
 }
