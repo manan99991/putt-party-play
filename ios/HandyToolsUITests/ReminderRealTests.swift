@@ -87,6 +87,12 @@ final class ReminderRealTests: XCTestCase {
                 sleep(1)
             }
             print("ALERTS| \(page): prompt answered=\(answered)")
+            // Diagnosis: is the test alert really held by iPhone before Tenzy is closed? (read from the Pending alerts page)
+            let held = XCUIApplication(); held.launchArguments = ["-route", "pendingalerts", "-uitest"]
+            if page == "medreminder" || page == "sensors" {
+                held.terminate(); held.launch(); _ = held.staticTexts["alerts-count"].waitForExistence(timeout: 15)
+                print("ALERTS| held before close: " + held.staticTexts.matching(identifier: "alert-row").allElementsBoundByIndex.map(\.label).joined(separator: " ; "))
+            }
             app.terminate()                       // closed, the hard case: the tap arrives before any screen
             XCUIDevice.shared.press(.home)
             let banner = sb.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", "Opens \(page)")).firstMatch
@@ -97,7 +103,7 @@ final class ReminderRealTests: XCTestCase {
                 seen = banner.waitForExistence(timeout: 8)
             }
             print("ALERTS| \(page): alert shown=\(seen)")
-            if !seen { print("ALERTS| springboard sees: " + sb.staticTexts.allElementsBoundByIndex.prefix(40).map(\.label).joined(separator: " / ")) }
+            if !seen { print("ALERTS| springboard sees: " + sb.descendants(matching: .any).allElementsBoundByIndex.prefix(60).map { "\($0.elementType.rawValue):\($0.label)" }.joined(separator: " / ")) }
             XCTAssertTrue(seen, "the test alert for \(page) never showed")
             guard seen else { continue }
             banner.tap()
