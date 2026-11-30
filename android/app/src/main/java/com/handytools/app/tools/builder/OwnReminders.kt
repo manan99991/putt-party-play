@@ -123,7 +123,8 @@ object OwnReminders {
         val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
         nm.createNotificationChannel(NotificationChannel(CHANNEL, I18n.t("Your reminders"), NotificationManager.IMPORTANCE_HIGH))
         val open = PendingIntent.getActivity(ctx, ("own-${r.id}").hashCode(),
-            Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            // 30 Nov (Manan): a tapped alert opens the page that made it — Build, where this reminder lives — not Home.
+            Intent(ctx, MainActivity::class.java).putExtra("route", "builder").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val n = NotificationCompat.Builder(ctx, CHANNEL)
             .setSmallIcon(R.drawable.ic_notif)

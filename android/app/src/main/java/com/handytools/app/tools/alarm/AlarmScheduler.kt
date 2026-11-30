@@ -21,7 +21,7 @@ class AlarmScheduler(private val ctx: Context) {
         if (!a.enabled) return
         val at = a.snoozeUntil ?: nextTrigger(a)
         val show = PendingIntent.getActivity(ctx, (a.id * 10 + 1).toInt(),
-            Intent(ctx, com.handytools.app.MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+            Intent(ctx, com.handytools.app.MainActivity::class.java).putExtra("route", "alarm"), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         // setAlarmClock: exact, survives Doze, shows the alarm icon in the status bar.
         am.setAlarmClock(AlarmManager.AlarmClockInfo(at, show), pending(a.id))
     }

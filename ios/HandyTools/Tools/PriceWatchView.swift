@@ -47,7 +47,7 @@ struct WatchCard: View {
                         guard await NotifyPermission.ensure() else { notifyOff = true; return }
                         let c = UNMutableNotificationContent()
                         let sample = w.condition == .below ? w.value - 1 : w.value + 1
-                        c.title = L("Test · Tell me when")
+                        c.title = L("Test · Tell me when"); c.userInfo = ["open": "pricewatch"]
                         c.body = NumberReader.message(w, value: sample, previous: w.value, what: w.near.isEmpty ? "The number" : w.near.capitalized)
                         c.sound = .default
                         try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "watch-test-\(UUID().uuidString)", content: c, trigger: UNTimeIntervalNotificationTrigger(timeInterval: 5, repeats: false)))

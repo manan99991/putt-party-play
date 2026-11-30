@@ -111,7 +111,7 @@ struct InstrumentsView: View {
         if secs >= 60, !warnedLoud {
             warnedLoud = true
             let c = UNMutableNotificationContent()
-            c.title = L("It's too loud here")
+            c.title = L("It's too loud here"); c.userInfo = ["open": "sensors"]
             c.body = "\(Int(sound.db)) dB · \(L(SensorMath.safeText(sound.db))). \(L("Step away from the source or use earplugs."))"
             c.sound = .default
             Task { if await NotifyPermission.ensure() { try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "instruments.loud", content: c, trigger: nil)) } }
@@ -133,7 +133,7 @@ struct InstrumentsView: View {
 
     private func remindLightCheck() {
         let c = UNMutableNotificationContent()
-        c.title = L("Check that plant spot again")
+        c.title = L("Check that plant spot again"); c.userInfo = ["open": "sensors"]
         c.body = L("Light changes through the day. Open Tenzy › Instruments › Light for a plant to measure the same spot now.")
         Task {
             guard await NotifyPermission.ensure() else { return }

@@ -61,4 +61,40 @@ final class ReminderRealTests: XCTestCase {
         let a = held()
         XCTAssertLessThanOrEqual(a.count, 64, "Tenzy asks iPhone to hold \(a.count) reminders; past 64 the rest are silently dropped")
     }
+
+    /// 30 Nov (Manan: "when someone opens a notification, the app should go to the page that made it"): with Tenzy
+    /// closed, an alert is tapped on the Lock Screen / banner, and Tenzy must open on that alert's own page — never
+    /// Home. One page of each kind: a reminder, a finished job, a smart alert, a schedule.
+    func testTappingAnAlertOpensItsOwnPage() {
+        let sb = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        for page in ["medreminder", "planner", "results", "shrinkvideos", "sensors"] {
+            let app = XCUIApplication()
+            app.terminate(); sleep(1)
+            app.launchArguments = ["-uitest", "-sendalert", page]
+            app.launch()
+            _ = app.wait(for: .runningForeground, timeout: 30)
+            allowPrompts(for: 2)
+            app.terminate()                       // closed, the hard case: the tap arrives before any screen
+            XCUIDevice.shared.press(.home)
+            let banner = sb.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", "Opens \(page)")).firstMatch
+            var seen = banner.waitForExistence(timeout: 15)
+            if !seen {                             // missed the banner: open Notification Centre and find it there
+                let top = sb.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.01))
+                top.press(forDuration: 0.1, thenDragTo: sb.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7)))
+                seen = banner.waitForExistence(timeout: 8)
+            }
+            print("ALERTS| \(page): alert shown=\(seen)")
+            XCTAssertTrue(seen, "the test alert for \(page) never showed")
+            guard seen else { continue }
+            banner.tap()
+            XCTAssertTrue(app.wait(for: .runningForeground, timeout: 20), "tapping the alert didn't open Tenzy")
+            let marker = app.staticTexts["current-page"]
+            let landed = marker.waitForExistence(timeout: 15) ? marker.label : "?"
+            var waited = 0
+            while landed != page && waited < 6, marker.exists, marker.label != page { sleep(1); waited += 1 }
+            let final = marker.exists ? marker.label : landed
+            print("ALERTS| \(page): opened on \(final)")
+            XCTAssertEqual(final, page, "tapping the \(page) alert opened \(final) instead")
+        }
+    }
 }

@@ -353,6 +353,7 @@ struct FlashlightView: View {
         guard await NotifyPermission.ensure() else { notifyOff = true; return }
         notifyOff = false
         let c = UNMutableNotificationContent()
+        c.userInfo = ["open": "light"]
         c.title = L("Flashlight+ test"); c.body = L("Did the flash blink? Then calls and alerts will blink it too."); c.sound = .default
         try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "light-flash-test", content: c,
                                                                                 trigger: UNTimeIntervalNotificationTrigger(timeInterval: 10, repeats: false)))

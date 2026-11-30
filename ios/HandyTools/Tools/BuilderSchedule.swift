@@ -83,6 +83,15 @@ final class ToolNotifications: NSObject, UNUserNotificationCenterDelegate {
     func install() {
         UNUserNotificationCenter.current().delegate = self
         UNUserNotificationCenter.current().setNotificationCategories([MedSchedule.registerCategory(), DayDiary.registerCategory(), DayDiary.savedCategoryDef(), ContactPlans.registerCategory()])
+        // UI tests (-sendalert <page>): an alert for that page in 4 s, to be tapped from the Lock Screen with Tenzy closed.
+        if Launch.uitest, let i = Launch.args.firstIndex(of: "-sendalert"), Launch.args.indices.contains(i + 1) {
+            let c = UNMutableNotificationContent()
+            c.title = "Test alert"; c.body = "Opens \(Launch.args[i + 1])"; c.userInfo = ["open": Launch.args[i + 1]]
+            UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in
+                UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "uitest-open", content: c,
+                    trigger: UNTimeIntervalNotificationTrigger(timeInterval: 4, repeats: false)))
+            }
+        }
         // Top up dated medication alerts (they're scheduled two weeks ahead) every launch.
         Task { @MainActor in MedStore.shared.reschedule() }
     }
@@ -105,7 +114,7 @@ final class ToolNotifications: NSObject, UNUserNotificationCenterDelegate {
                     if let u = MedCare.smsURL(MedCare.caregiverPhone, body: body) { _ = await UIApplication.shared.open(u) }
                 }
             default:
-                DispatchQueue.main.async { NotificationCenter.default.post(name: .openTool, object: "medreminder") }
+                OpenFromAlert.go("medreminder")
             }
             completionHandler(); return
         }
@@ -113,13 +122,13 @@ final class ToolNotifications: NSObject, UNUserNotificationCenterDelegate {
             switch response.actionIdentifier {
             case DayDiary.talkAction:
                 // Straight to recording — the day's answer (if given) is kept, the message is added to it.
-                DispatchQueue.main.async { NotificationCenter.default.post(name: .openTool, object: "daydiary-record") }
+                OpenFromAlert.go("daydiary-record")
             case DayDiary.goodAction:
                 DiaryStore.shared.log(.good); DayDiary.confirm(.good)
             case DayDiary.badAction:
                 DiaryStore.shared.log(.bad); DayDiary.confirm(.bad)
             default:
-                DispatchQueue.main.async { NotificationCenter.default.post(name: .openTool, object: "daydiary") }
+                OpenFromAlert.go("daydiary")
             }
             completionHandler(); return
         }
@@ -128,12 +137,12 @@ final class ToolNotifications: NSObject, UNUserNotificationCenterDelegate {
             completionHandler(); return
         }
         if let tool = content.userInfo["open"] as? String {
-            DispatchQueue.main.async { NotificationCenter.default.post(name: .openTool, object: tool) }
+            OpenFromAlert.go(tool)
             completionHandler(); return
         }
         if let id = response.notification.request.content.userInfo["tool"] as? String {
             ToolSchedules.setPending(id)
-            DispatchQueue.main.async { NotificationCenter.default.post(name: .openTool, object: "builder") }
+            OpenFromAlert.go("builder")
         }
         completionHandler()
     }
@@ -251,5 +260,27 @@ struct ScheduleCard: View {
         .buttonStyle(.plain)
         .accessibilityLabel(cal.weekdaySymbols[d - 1])
         .accessibilityAddTraits(picked ? .isSelected : [])
+    }
+}
+
+
+/// 30 Nov (Manan: "when someone opens a notification, the app should go to the page that made it"): a tapped alert's
+/// page is kept until Home is on screen, then opened. When Tenzy was closed, the alert's tap arrives before the
+/// first screen is listening, and the page was lost — Tenzy opened on Home instead of the page.
+@MainActor
+enum OpenFromAlert {
+    private(set) static var pending: String?
+    private static var ready = false
+
+    nonisolated static func go(_ page: String) {
+        Task { @MainActor in
+            if ready { NotificationCenter.default.post(name: .openTool, object: page) } else { pending = page }
+        }
+    }
+
+    /// The first screen calls this once it's listening; it opens a page that arrived before it.
+    static func screenIsListening() {
+        ready = true
+        if let p = pending { pending = nil; NotificationCenter.default.post(name: .openTool, object: p) }
     }
 }

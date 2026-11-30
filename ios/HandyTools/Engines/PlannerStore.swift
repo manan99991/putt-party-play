@@ -152,7 +152,7 @@ import UserNotifications
             let due = all.filter { !$0.done && ($0.due.map { cal.isDate($0, inSameDayAs: day) } ?? false) }
             guard !due.isEmpty else { continue }
             let c = UNMutableNotificationContent()
-            c.title = due.count == 1 ? "1 thing today" : "\(due.count) things today"
+            c.title = due.count == 1 ? "1 thing today" : "\(due.count) things today"; c.userInfo = ["open": "planner"]
             c.body = due.prefix(4).map(\.text).joined(separator: " · ")
             c.sound = .default
             center.add(UNNotificationRequest(identifier: "planner.morning.\(i)", content: c,
@@ -163,6 +163,7 @@ import UserNotifications
     static func testMorning(_ all: [Entry]) {
         let today = all.filter { !$0.done && ($0.due.map { Calendar.current.isDateInToday($0) } ?? false) }
         let c = UNMutableNotificationContent()
+        c.userInfo = ["open": "planner"]
         c.title = "Test run · " + (today.isEmpty ? "Nothing due today" : "\(today.count) things today")
         c.body = today.isEmpty ? "This is how your 8:00 note will look." : today.prefix(4).map(\.text).joined(separator: " · ")
         c.sound = .default

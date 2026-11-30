@@ -57,7 +57,9 @@ enum Completion {
         c.body = body ?? L(ok ? "Tap to see your result." : "Tap to see what happened and try again.")
         c.sound = .default
         c.threadIdentifier = "results"
-        if let open { c.userInfo = ["open": open] }
+        // Never just "open the app": no page given → the tool's own page → the list of results.
+        let page = open ?? TOOLS.first { $0.name == tool || $0.id == tool }?.id ?? "results"
+        c.userInfo = ["open": page]
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "done-\(UUID().uuidString)", content: c, trigger: nil))
     }
 }
