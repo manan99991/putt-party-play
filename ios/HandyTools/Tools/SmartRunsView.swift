@@ -16,6 +16,9 @@ struct SmartRunsView: View {
     @State private var pickingFolder = false
     @State private var pickingMemoFolder = false
     @State private var note: String?
+    /// Which card the note belongs to: it shows under that card's own buttons, not off-screen at the top (30 Nov, Manan:
+    /// Test run "flicks and does nothing" — the answer was printed above the screen he was looking at).
+    @State private var noteFor: SmartRuns.Kind?
     @State private var photosDenied = false
     @State private var seeded = false   // UI tests: the test media is in the library
 
@@ -33,7 +36,7 @@ struct SmartRunsView: View {
                         .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                 }
                 if seeded { Text(verbatim: "ready").font(.system(size: 1)).opacity(0.01).accessibilityIdentifier("seed-done") }
-                if let note { Text(note).font(HandyFont.caption).foregroundStyle(HandyColor.accent).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("smartruns-note") }
+                if noteFor == nil, let note { Text(note).font(HandyFont.caption).foregroundStyle(HandyColor.accent).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("smartruns-note") }
                 if photosDenied {
                     VStack(alignment: .leading, spacing: 6) {
                         Text(L("To find today's receipts, Tenzy needs to look through your photos. It reads them on this phone only — nothing is uploaded."))
@@ -41,7 +44,6 @@ struct SmartRunsView: View {
                         Button { Permission.openSettings() } label: { Label(L("Allow Full Access in Settings"), systemImage: "gearshape") }.textButton()
                     }.cardStyle(padding: HandySpacing.s12)
                 }
-                if let k = store.working { workingCard(k) }
                 // In sections, so twelve autoruns read as three short lists.
                 ForEach(SmartRuns.Kind.Section.allCases, id: \.self) { sec in
                     let kinds = SmartRunStore.built.filter { $0.section == sec }
@@ -71,11 +73,13 @@ struct SmartRunsView: View {
         }
         .fileImporter(isPresented: $pickingMemoFolder, allowedContentTypes: [.folder]) { r in
             if case .success(let u) = r {
+                noteFor = .voiceNotes
                 note = SmartVoice.remember(folder: u) ? "\(L("Tenzy will write up the voice memos saved in")) \u{201C}\(u.lastPathComponent)\u{201D}." : L("That folder couldn't be opened. Try another one.")
             }
         }
         .fileImporter(isPresented: $pickingFolder, allowedContentTypes: [.folder]) { r in
             if case .success(let u) = r {
+                noteFor = .receipts
                 note = SmartReceipts.remember(folder: u) ? "\(L("Tenzy will also read the PDFs saved in")) \u{201C}\(u.lastPathComponent)\u{201D}." : L("That folder couldn't be opened. Try another one.")
             }
         }
@@ -322,6 +326,12 @@ struct SmartRunsView: View {
                     }.primaryButton().accessibilityIdentifier("smartrun-check-\(k.rawValue)")
                 }
             }
+            // Under the button that was tapped: what it's doing, then what it found.
+            if store.working == k { workingCard(k) }
+            else if noteFor == k, let note {
+                Label { Text(note).fixedSize(horizontal: false, vertical: true) } icon: { Image(systemName: "checkmark.circle.fill") }
+                    .font(HandyFont.caption).foregroundStyle(HandyColor.accent).accessibilityIdentifier("smartruns-note")
+            }
         }
         .cardStyle(padding: HandySpacing.s16)
     }
@@ -334,6 +344,7 @@ struct SmartRunsView: View {
     }
 
     private func turn(_ k: SmartRuns.Kind, on: Bool) async {
+        noteFor = k
         var p = store.plan(k)
         if on, k == .overdueInvoices {
             // Nothing to read on the phone: the invoices are Tenzy's own.
@@ -363,6 +374,7 @@ struct SmartRunsView: View {
     }
 
     private func testRun(_ k: SmartRuns.Kind) async {
+        noteFor = k; note = nil
         if k == .overdueInvoices {
             let n = store.waitingCount(.overdueInvoices)
             note = n > 0 ? "\(L("Test run found")) \(n) \(L(n == 1 ? "overdue invoice" : "overdue invoices")). \(L("Tap Check to send the reminders."))"
