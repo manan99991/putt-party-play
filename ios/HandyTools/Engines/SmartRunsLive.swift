@@ -149,7 +149,7 @@ import Photos
                    : test ? DateInterval(start: now.addingTimeInterval(-24 * 3600), end: now) : SmartRuns.window(lastRun: lastRun(k), now: now)
         switch k {
         case .receipts:
-            let found = await SmartReceipts.gather(in: window) reporter()
+            let found = await SmartReceipts.gather(in: window, progress: reporter())
             // Keep what's already waiting (the person may have edited it); add only new ones.
             let have = Set(receipts.map(\.id))
             receipts = SmartReceipts.deduped(receipts + found.filter { !have.contains($0.id) })
@@ -173,14 +173,14 @@ import Photos
             }
             progress = (1, "Done")
         case .tidyPhotos:
-            tidy = await SmartTidy.gather reporter()
+            tidy = await SmartTidy.gather(progress: reporter())
             persistTidy()
         case .businessCards:
-            let found = await SmartCards.gather(in: window) reporter()
+            let found = await SmartCards.gather(in: window, progress: reporter())
             let have = Set(cards.map(\.id))
             cards = SmartCards.deduped(cards + found.filter { !have.contains($0.id) }); persistCards()
         case .voiceNotes:
-            let found = await SmartVoice.gather(in: window, done: Set(memos.map(\.id))) reporter()
+            let found = await SmartVoice.gather(in: window, done: Set(memos.map(\.id)), progress: reporter())
             memos = found.reversed() + memos; persistMemos()
         case .contactsBackup:
             progress = (0.3, "Backing up your contacts…")
@@ -195,7 +195,7 @@ import Photos
         case .paperPDFs:
             // Pages already made into a PDF (waiting or saved) are never made twice.
             let made = Set(papers.flatMap(\.pages))
-            let found = await SmartPapers.gather(in: window, skip: made) reporter()
+            let found = await SmartPapers.gather(in: window, skip: made, progress: reporter())
             papers = found + papers; persistPapers()
         case .dayCollage:
             if let r = await SmartCollage.make(in: window, progress: reporter()) {
