@@ -1,17 +1,14 @@
-Test Case '-[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage]' started.
-ALERTS| medreminder: prompt answered=false
-ALERTS| medreminder: alert shown=false
-ALERTS| springboard sees: 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 25: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1:Cellular
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:103: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertTrue failed - the test alert for medreminder never showed
-ALERTS| planner: prompt answered=false
-ALERTS| planner: alert shown=false
-ALERTS| springboard sees: 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 25: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1:Cellular
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:103: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertTrue failed - the test alert for planner never showed
-ALERTS| results: prompt answered=true
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:90: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : Failed to terminate com.tenzy.toolkit:18994: Failed to terminate com.tenzy.toolkit:0
-Test Case '-[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage]' failed (293.743 seconds).
-	 Executed 1 test, with 3 failures (0 unexpected) in 293.743 (293.775) seconds
-	 Executed 1 test, with 3 failures (0 unexpected) in 293.743 (293.777) seconds
-	 Executed 1 test, with 3 failures (0 unexpected) in 293.743 (293.778) seconds
+2026-11-30 16:31:17.990859+0000 HandyTools[23425:73070] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNMetadataProviderErrorDomain Code=9004 "No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit" UserInfo={NSLocalizedDescription=No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit}
+2026-11-30 16:31:20.363071+0000 HandyTools[23425:73085] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-11-30 16:31:21.241589+0000 HandyTools[23425:73089] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' passed (10.396 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (3.716 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.013 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 14.125 (14.131) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 14.125 (14.133) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 14.125 (14.139) seconds
 == main thread when stuck
 == crash reports
