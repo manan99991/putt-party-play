@@ -92,10 +92,11 @@ final class ReminderRealTests: XCTestCase {
             banner.tap()
             XCTAssertTrue(app.wait(for: .runningForeground, timeout: 20), "tapping the alert didn't open Tenzy")
             let marker = app.descendants(matching: .any).matching(identifier: "current-page").firstMatch
-            let landed = marker.waitForExistence(timeout: 15) ? marker.label : "?"
-            var waited = 0
-            while landed != page && waited < 6, marker.exists, marker.label != page { sleep(1); waited += 1 }
-            let final = marker.exists ? marker.label : landed
+            // Wait for the marker to say this page (a predicate wait is fine if the marker is redrawn while it loads).
+            let landedOn = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", page), object: marker)
+            _ = XCTWaiter().wait(for: [landedOn], timeout: 25) == .completed
+            var final = "?"
+            for _ in 0..<5 { if marker.exists { final = marker.label; break }; sleep(1) }
             print("ALERTS| \(page): opened on \(final)")
             XCTAssertEqual(final, page, "tapping the \(page) alert opened \(final) instead")
         }
