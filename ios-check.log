@@ -19,25 +19,13 @@ Resolve Package Graph
 
 Fetching from https://github.com/element-hq/swift-ogg
 
-Fetching from https://github.com/tsolomko/BitByteData
-
 Fetching from https://github.com/tsolomko/SWCompression
 
-Fetching from https://github.com/vector-im/ogg-swift.git
+Fetching from https://github.com/tsolomko/BitByteData
 
 Fetching from https://github.com/vector-im/opus-swift
 
-Creating working copy of package ‘SWCompression’
-
-Checking out 4.8.6 of package ‘SWCompression’
-
-Creating working copy of package ‘opus-swift’
-
-Checking out 0.8.4 of package ‘opus-swift’
-
-Creating working copy of package ‘swift-ogg’
-
-Checking out main (a00a22b) of package ‘swift-ogg’
+Fetching from https://github.com/vector-im/ogg-swift.git
 
 Creating working copy of package ‘BitByteData’
 
@@ -47,16 +35,30 @@ Creating working copy of package ‘ogg-swift’
 
 Checking out 0.8.3 of package ‘ogg-swift’
 
+Creating working copy of package ‘opus-swift’
+
+Checking out 0.8.4 of package ‘opus-swift’
+
+Creating working copy of package ‘SWCompression’
+
+Checking out 4.8.6 of package ‘SWCompression’
+
+Creating working copy of package ‘swift-ogg’
+
+Checking out main (a00a22b) of package ‘swift-ogg’
+
 
 Resolved source packages:
   SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
-  SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
   YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
-  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
   YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
-  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
-  TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
+  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
   Unrar: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar
+  SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
+  TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
+  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
 
-resolved source packages: SWCompression, SwiftOGG, YbridOpus, BitByteData, YbridOgg, StbVorbis, TFLite, Unrar
+resolved source packages: SWCompression, YbridOpus, YbridOgg, BitByteData, Unrar, SwiftOGG, TFLite, StbVorbis
 == build.log (errors)
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderView.swift:1094:76: error: Anonymous closure arguments cannot be used inside a closure that has explicit arguments; did you mean 't'? (in target 'HandyTools' from project 'HandyTools')
+** TEST FAILED **
