@@ -3,53 +3,30 @@ ALERTS| medreminder: prompt answered=true
 ALERTS| held before close: 
 ALERTS| medreminder: alert shown=true
 ALERTS| medreminder: opened on ?
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:120: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertEqual failed: ("?") is not equal to ("medreminder") - tapping the medreminder alert opened ? instead
+ALERTS| medreminder: state=4 texts=Medicine Reminders, Reminders for every medicine, with a Taken button and a week view. / Add your first medicine — name, dose and when. Tenzy reminds you, and you tap Taken right from the alert. / A reminder tool, not medical advice — always follow your doctor's or pharmacist's instructions. Stays on this phone. / Medicine Reminders / Reminders for every medicine, with a Taken button and a week view. / Add a medicine / Family & caregiver bars=_TtGC7SwiftUI32NavigationStackHosting buttons=Back / Add a medicine / Family & caregiver
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:125: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertEqual failed: ("?") is not equal to ("medreminder") - tapping the medreminder alert opened ? instead
 ALERTS| planner: prompt answered=false
 ALERTS| planner: alert shown=true
 ALERTS| planner: opened on ?
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:120: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertEqual failed: ("?") is not equal to ("planner") - tapping the planner alert opened ? instead
+ALERTS| planner: state=4 texts=Photo to Checklist, Snap a whiteboard, wall calendar, list or schedule. It becomes a planner you can tick off, with a morning note of what's due. / Works with / A whiteboard of to-do lists — ticked items come in as done / A wall calendar with notes and sticky notes — times become events / A team or family week — who does what each day / A handwritten list on paper or the fridge / Photo to Checklist / Snap a whiteboard, wall calendar, list or schedule. It becomes a planner you can tick off, with a morning note of what's due. / Read a photo / Take one bars=_TtGC7SwiftUI32NavigationStackHosting buttons=Back / Read a photo / Take one
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:125: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertEqual failed: ("?") is not equal to ("planner") - tapping the planner alert opened ? instead
 ALERTS| results: prompt answered=false
 ALERTS| results: alert shown=true
 ALERTS| results: opened on ?
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:120: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertEqual failed: ("?") is not equal to ("results") - tapping the results alert opened ? instead
+ALERTS| results: state=4 texts=Recent results / The last 20 things your tools made. They stay on this phone until you clear them. / Nothing yet. Run a tool and its result appears here. bars=Recent results buttons=Back / Done
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:125: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertEqual failed: ("?") is not equal to ("results") - tapping the results alert opened ? instead
 ALERTS| shrinkvideos: prompt answered=false
-ALERTS| shrinkvideos: alert shown=true
-ALERTS| shrinkvideos: opened on ?
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:120: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertEqual failed: ("?") is not equal to ("shrinkvideos") - tapping the shrinkvideos alert opened ? instead
+ALERTS| shrinkvideos: alert shown=false
+ALERTS| springboard sees: 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 25: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1:Cellular
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:107: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertTrue failed - the test alert for shrinkvideos never showed
 ALERTS| sensors: prompt answered=false
 ALERTS| held before close: 
 ALERTS| sensors: alert shown=false
 ALERTS| springboard sees: 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 4: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 25: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1: / 1:Cellular
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ReminderRealTests.swift:107: error: -[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage] : XCTAssertTrue failed - the test alert for sensors never showed
-Test Case '-[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage]' failed (358.676 seconds).
-	 Executed 1 test, with 5 failures (0 unexpected) in 358.676 (358.685) seconds
-	 Executed 1 test, with 5 failures (0 unexpected) in 358.676 (358.690) seconds
-	 Executed 1 test, with 5 failures (0 unexpected) in 358.676 (358.696) seconds
+Test Case '-[HandyToolsUITests.ReminderRealTests testTappingAnAlertOpensItsOwnPage]' failed (414.387 seconds).
+	 Executed 1 test, with 5 failures (0 unexpected) in 414.387 (414.396) seconds
+	 Executed 1 test, with 5 failures (0 unexpected) in 414.387 (414.403) seconds
+	 Executed 1 test, with 5 failures (0 unexpected) in 414.387 (414.408) seconds
 == main thread when stuck
-HANG| 14:41:04 main thread busy in 50/83 samples
-HANG|      51 start  (in dyld)
-HANG|      51 dyld4::start(dyld4::KernelArgs*, void*, void*, unsigned long long)::$_1::operator()() const  (in dyld)
-HANG|      51 dyld4::prepare(dyld4::APIs&, mach_o::UnsafeHeader const*)  (in dyld)
-HANG|      51 dyld4::prepareSim(dyld4::RuntimeState&, char const*)  (in dyld)
-HANG|      51 _dyld_sim_prepare  (in dyld_sim)
-HANG|      51 dyld4::prepare(dyld4::APIs&, mach_o::UnsafeHeader const*)  (in dyld_sim)
-HANG|      51 dyld4::APIs::runAllInitializersForMain()  (in dyld_sim)
-HANG|      51 dyld4::JustInTimeLoader::runInitializers(dyld4::RuntimeState&) const  (in dyld_sim)
-HANG|      51 dyld4::Loader::findAndRunAllInitializers(dyld4::RuntimeState&) const  (in dyld_sim)
-HANG|      51 mach_o::Image::forEachInitializer(void (unsigned int) block_pointer) const  (in dyld_sim)
-HANG|      51 mach_o::Header::forEachSection(void (mach_o::Header::SectionInfo const&, bool&) block_pointer) const  (in dyld_sim)
-HANG|      51 mach_o::Header::forEachLoadCommand(void (mach_o::Header::LoadCommandInfo const&, bool&) block_pointer, mach_o::Error*) const  (in dyld_sim)
-HANG|      51 invocation function for block in mach_o::Header::forEachSection(void (mach_o::Header::SectionInfo const&, bool&) block_pointer) const  (in dyld_sim)
-HANG|      51 mach_o::Header::parse_segment_command<true>(mach_o::Header::LoadCommandInfo const&, unsigned short, void (mach_o::Header::SegmentInfo const&, mach_o::Header::SectionInfo const&) bl
-HANG|      51 invocation function for block in mach_o::Image::forEachInitializer(void (unsigned int) block_pointer) const  (in dyld_sim)
-HANG|      51 invocation function for block in dyld4::Loader::findAndRunAllInitializers(dyld4::RuntimeState&) const::$_0::operator()() const  (in dyld_sim)
-HANG|      51 libSystem_initializer  (in libSystem.B.dylib)
-HANG|      51 libdispatch_init  (in libdispatch.dylib)
-HANG|      51 _os_object_init  (in libdispatch.dylib)
-HANG|      50 _objc_init  (in libobjc.A.dylib)
-HANG|      50 _dyld_objc_register_callbacks  (in libdyld.dylib)
-HANG|      50 dyld4::RuntimeState::setObjCNotifiers(dyld4::ReadOnlyCallback<void (*)(char const*, mach_header const*)>, dyld4::ReadOnlyCallback<void (*)(mach_header const*, void*, mach_header co
-HANG|      50 dyld4::RuntimeLocks::withLoadersReadLock(void () block_pointer)  (in dyld_sim)
-HANG|      50 invocation function for block in dyld4::RuntimeState::setObjCNotifiers(dyld4::ReadOnlyCallback<void (*)(char const*, mach_header const*)>, dyld4::ReadOnlyCallback<void (*)(mach_hea
-HANG|      50 map_images  (in libobjc.A.dylib)
 == crash reports
