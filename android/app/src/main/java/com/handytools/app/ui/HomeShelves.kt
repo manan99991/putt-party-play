@@ -28,7 +28,7 @@ object HomeShelves {
         Shelf("camera", "Camera", "Point your camera at something",
             listOf("docs", "identify", "procam", "codes", "scancsv", "colorvision")),
         Shelf("photos", "Photos", "Fix, shrink and share photos and videos",
-            listOf("media", "scrubber", "stitch", "gifmaker", "beatreel", "trailer", "funny", "videofx", "post", "memory")),
+            listOf("media", "scrubber", "stitch", "gifmaker", "beatreel", "trailer", "funny", "videofx", "post")),
         Shelf("pdf", "Documents", "Organize, lock, convert, zip and open files",
             listOf("pdfpages", "pdfconvert", "pdfprotect", "zipmaker", "fileviewer", "converter", "share")),
         Shelf("audio", "Audio", "Record, listen and sleep",
@@ -38,8 +38,8 @@ object HomeShelves {
         // No Alarm tile: that tool was cut on 2 Nov (Google reserves exact alarms for alarm apps), so its screen
         // can't ring. Timers runs only while open, so it isn't offered either.
         // 29 Nov: the car moved here from Phone so Phone fits Shrink Videos and Shrink Photos on one screen (9 a tab).
-        Shelf("day", "Everyday", "Medicines, your morning, bills, receipts and your car",
-            listOf("medreminder", "brief", "sorted", "receipts", "pricecheck", "wallet", "parked", "gpsdash")),
+        Shelf("day", "Everyday", "Medicines, your morning, bills, receipts, your car and old photos",
+            listOf("medreminder", "brief", "sorted", "receipts", "pricecheck", "wallet", "parked", "gpsdash", "memory")),
         Shelf("phone", "Phone", "Space, shrinking, battery, network and light",
             listOf("cleanup", "shrinkvideos", "shrinkphotos", "storage", "myphone", "network", "instruments", "flashlight", "quick")),
     )
@@ -49,7 +49,7 @@ object HomeShelves {
         "docs" to "Scan a document", "identify" to "What is this?", "procam" to "Take better photos",
         "codes" to "Scan a QR code", "scancsv" to "Copy a table", "colorvision" to "Tell colors apart",
         "media" to "Shrink or cut out", "scrubber" to "Hide faces and location", "stitch" to "Join screenshots",
-        "gifmaker" to "Make a GIF", "beatreel" to "Make a reel to the beat", "trailer" to "Make a movie trailer", "funny" to "Add a funny moment", "videofx" to "Add effects to a video", "post" to "Post a video to TikTok, Reels, Shorts", "memory" to "Find a photo",
+        "gifmaker" to "Make a GIF", "beatreel" to "Make a reel to the beat", "trailer" to "Make a movie trailer", "funny" to "Add a funny moment", "videofx" to "Add effects to a video", "post" to "Post to TikTok or Reels", "memory" to "Find a photo",
         "fileviewer" to "Open any file", "pdfpages" to "Reorder PDF pages", "pdfconvert" to "PDF to photos or text",
         "pdfprotect" to "Lock a PDF", "zipmaker" to "Zip files together", "converter" to "Change a file's format", "share" to "Send files nearby",
         "voice" to "Record and transcribe", "rest" to "Sleep sounds", "hearing" to "Hear better",
