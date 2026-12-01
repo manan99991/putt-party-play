@@ -10,9 +10,10 @@ final class AlertOverSheetTests: XCTestCase {
         app.launchArguments = ["-route", "paywall", "-uitest", "-openafter", "rest"]   // the paywall is a sheet
         app.launch()
         let marker = app.descendants(matching: .any)["current-page"].firstMatch
-        XCTAssertTrue(marker.waitForExistence(timeout: 30), "page marker missing")
-        let deadline = Date().addingTimeInterval(40)
-        while Date() < deadline, marker.label != "rest" { sleep(1) }
+        // The sheet hides the page marker behind it; it only shows once the alert has closed the sheet (fires at 6 s).
+        let deadline = Date().addingTimeInterval(60)
+        while Date() < deadline, !(marker.exists && marker.label == "rest") { sleep(1) }
+        XCTAssertTrue(marker.exists, "the sheet never closed, so the alert's page never showed")
         XCTAssertEqual(marker.label, "rest", "the alert's page didn't open")
         XCTAssertTrue(app.staticTexts["Sleep Sounds"].firstMatch.waitForExistence(timeout: 10), "Sleep Sounds isn't what's showing")
         XCTAssertFalse(app.buttons["paywall-close"].exists && app.buttons["paywall-close"].isHittable, "the sheet is still on top")
