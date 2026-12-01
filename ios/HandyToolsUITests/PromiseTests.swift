@@ -38,6 +38,8 @@ final class PromiseTests: XCTestCase {
         }
         // 30 Nov: the space under the categories holds helpers that aren't already above (nothing shown twice).
         XCTAssertTrue(any["home-autoruns"].firstMatch.exists, "Home has no way into the daily autoruns")
+        // The More power section sits under the categories: on a short screen it's a scroll away (and, being lazy, only drawn then).
+        for _ in 0..<2 where !any["more-identify"].firstMatch.exists { app.swipeUp() }
         let more = ["identify", "memory", "shield", "menu", "studio", "speechnotes", "celebrate", "fitit"].filter { any["more-\($0)"].firstMatch.exists }
         XCTAssertGreaterThanOrEqual(more.count, 6, "the More power section is missing")
         for id in more { XCTAssertFalse(any["popular-\(id)"].firstMatch.exists, "\(id) is on Home twice") }
@@ -65,7 +67,8 @@ final class PromiseTests: XCTestCase {
         // 25 Nov: the jobs that lived inside other tools got their own tiles (Photos +1, Documents +1, Audio 6 → 10 in place
         // of the Audio Editor menu, Words 6 → 7 in place of the Notes from speech menu).
         // 26 Nov: Video 5 → 8 (Beat Reel, Movie Trailer, Funny Moments).
-        let tabs = ["camera": 9, "photos": 9, "video": 8, "pdf": 10, "audio": 10, "words": 7, "day": 9, "phone": 5]
+        // 30 Nov: Phone 5 → 7 (Shrink Videos and Shrink Photos got their own tiles).
+        let tabs = ["camera": 9, "photos": 9, "video": 8, "pdf": 10, "audio": 10, "words": 7, "day": 9, "phone": 7]
         for (tab, count) in tabs.sorted(by: { $0.key < $1.key }) {
             let t = any["tab-\(tab)"].firstMatch
             XCTAssertTrue(t.waitForExistence(timeout: 10) && t.isHittable, "category \(tab) isn't on the Tools page without scrolling")
