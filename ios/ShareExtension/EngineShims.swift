@@ -73,3 +73,8 @@ extension Color {
         self.init(.sRGB, red: Double((hex >> 16) & 0xFF) / 255, green: Double((hex >> 8) & 0xFF) / 255, blue: Double(hex & 0xFF) / 255, opacity: 1)
     }
 }
+
+// The share sheet has no on-device model and no filler cleaner; Summarize there uses the built-in picker directly.
+enum SummaryEngine {
+    static func summarize(_ text: String, sentences count: Int) async -> [String] { TextTools.summarize(text, sentences: count) }
+}
