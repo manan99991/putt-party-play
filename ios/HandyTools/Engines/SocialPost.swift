@@ -126,6 +126,11 @@ enum SocialPost {
         return ([t] + (tags.isEmpty ? [] : [tags.joined(separator: " ")])).filter { !$0.isEmpty }.joined(separator: "\n\n")
     }
 
+    /// 1 Dec (Manan: "TikTok only opens the platform — the video is not displayed"): Instagram has a link that lands on its
+    /// new-post screen with the video picked. The other apps have no such link — their own links open the home feed — so
+    /// they take the video the way the phone intends: through the Share sheet, straight into the app's upload screen.
+    static func landsOnComposer(_ p: Platform) -> Bool { p.id == "reels" || p.id == "igpost" }
+
     /// Where to send the person: Instagram opens on the saved video, ready to post; the rest open the app.
     static func openURL(_ p: Platform, assetID: String?) -> URL? {
         if p.id == "reels" || p.id == "igpost", let id = assetID?.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) {

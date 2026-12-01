@@ -165,11 +165,15 @@ struct PostReadyCard: View {
                     }
                 }
                 Button { Task { await post() } } label: {
-                    Label("\(L("Open")) \(L(platform.name))", systemImage: "arrow.up.forward.app.fill").frame(maxWidth: .infinity)
+                    Label("\(L(SocialPost.landsOnComposer(platform) ? "Open" : "Send to")) \(L(platform.name))", systemImage: "arrow.up.forward.app.fill").frame(maxWidth: .infinity)
                 }.primaryButton().accessibilityIdentifier("post-open")
-                Text(L(parts.count > 1
-                       ? "Saves every part to Photos in order, copies your caption, and opens the app — add the parts one after another, paste the caption, tap Post."
-                       : "Saves it to Photos, copies your caption, and opens the app — pick the video if it asks, paste the caption, tap Post."))
+                Text(L(SocialPost.landsOnComposer(platform)
+                       ? (parts.count > 1
+                          ? "Saves every part to Photos in order, copies your caption, and opens the app — add the parts one after another, paste the caption, tap Post."
+                          : "Saves it to Photos, copies your caption, and opens the app — pick the video if it asks, paste the caption, tap Post.")
+                       : (parts.count > 1
+                          ? "Saves every part to Photos in order, copies your caption, and opens your Share sheet — tap the app, add the parts one after another, paste the caption, tap Post."
+                          : "Saves it to Photos, copies your caption, and opens your Share sheet — tap the app and your video is already in its upload screen. Paste the caption, tap Post.")))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                 if let note { Label(note, systemImage: "info.circle").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true) }
                 KeepShare(parts.map { KeepItem.file($0) }, lead: .share, tool: "Post a Video")
@@ -206,6 +210,9 @@ struct PostReadyCard: View {
         if !words.isEmpty { UIPasteboard.general.string = words }
         guard savedAll else { note = L("Tenzy isn't allowed to add to Photos, so share it from the button below instead."); return }
         note = L(words.isEmpty ? "Saved to Photos." : "Saved to Photos · caption copied — paste it in.")
+        // The apps with no new-post link (TikTok, YouTube, Facebook, X…) get the video through the Share sheet, which puts it
+        // in their upload screen — opening the app alone only showed its home feed.
+        guard SocialPost.landsOnComposer(platform) else { SharePresenter.present(parts); return }
         guard let target = SocialPost.openURL(platform, assetID: parts.count == 1 ? firstID : nil) else { return }
         if !(await UIApplication.shared.open(target)), let store = URL(string: platform.store) {
             note = "\(L(platform.name)) — \(L("isn't on this phone, so the App Store opens. The video is in Photos when you're ready."))"

@@ -1085,7 +1085,7 @@ struct SmartPostsReview: View {
                 HandyFlow(spacing: 6) {
                     ForEach(["reels", "tiktok", "shorts"], id: \.self) { id in
                         if let p = SocialPost.platform(id), let link = SocialPost.openURL(p, assetID: r.savedID) {
-                            Button { openURL(link) } label: { Label(p.name, systemImage: p.icon) }.secondaryButton()
+                            Button { if SocialPost.landsOnComposer(p) { openURL(link) } else { SharePresenter.present([url]) } } label: { Label(p.name, systemImage: p.icon) }.secondaryButton()
                         }
                     }
                 }

@@ -85,6 +85,10 @@ final class SocialPostTests: XCTestCase {
         XCTAssertEqual(SocialPost.caption("Hi", for: p("youtube")), "Hi")
         XCTAssertEqual(SocialPost.openURL(p("reels"), assetID: "ABC/L0/001")?.absoluteString, "instagram://library?LocalIdentifier=ABC/L0/001")
         XCTAssertEqual(SocialPost.openURL(p("tiktok"), assetID: "x")?.absoluteString, "tiktok://")
+        // Only Instagram has a link that lands on a new post with the video picked; every other platform takes the video
+        // through the Share sheet (1 Dec: "Open TikTok" only showed the feed).
+        XCTAssertEqual(SocialPost.platforms.filter(SocialPost.landsOnComposer).map(\.id), ["reels", "igpost"])
+        XCTAssertFalse(SocialPost.landsOnComposer(p("tiktok")))
     }
 
     func testTallLayoutKeepsTheWholePicture() {
