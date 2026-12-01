@@ -346,6 +346,11 @@ jobs:
             if [ -n "$ERRS" ] && ! echo "$ERRS" | grep -vqE "$INFRA"; then :
             elif [ -z "$ERRS" ] && [ -n "$STUCK" ]; then :
             elif [ -z "$ERRS" ] && [ -n "$LAST" ] && grep -qE "test runner crashed|encountered an error" test.log; then FAILED="$LAST"; STUCK=""
+            elif [ -z "$ERRS" ] && [ -z "$FAILED" ] && [ -z "$STUCK" ] && grep -q "TEST EXECUTE FAILED" test.log && ! grep -E "Executed [0-9]+ tests?, with" test.log | grep -qvE "with ([0-9]+ tests? skipped and )?0 failures"; then
+              # 1 Dec: a part reported "TEST EXECUTE FAILED" with every test passed (896 run, 0 failures). Nothing failed a
+              # check, so the whole part runs once more on a fresh simulator, and what xcodebuild objected to is printed.
+              xcrun xcresulttool get test-results summary --path TestResults.xcresult 2>&1 | head -60 || true
+              FAILED="$ONLY"; STUCK=""
             else break; fi
             FAILED="$FAILED $STUCK"; LAST="$FAILED"
             echo "::warning::try $round: the run couldn't check these (simulator/runner trouble); running $FAILED once more on a fresh simulator"

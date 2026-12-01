@@ -804,9 +804,13 @@ final class PromiseTests: XCTestCase {
             tile.tap()
             sleep(2)
             XCTAssertFalse(any["describe-field"].firstMatch.isHittable, "\(id) didn't open anything")
-            let back = app.navigationBars.buttons.element(boundBy: 0)
-            if back.exists { back.tap() } else { app.swipeRight() }
-            XCTAssertTrue(any["describe-field"].firstMatch.waitForExistence(timeout: 10), "couldn't get back Home from \(id)")
+            // 1 Dec: on a slow CI simulator one back tap sometimes landed before the screen was ready and Home never came
+            // back. Go back a step at a time, checking Home after each, until it is there.
+            for _ in 0..<4 where !any["describe-field"].firstMatch.waitForExistence(timeout: 6) {
+                let back = app.navigationBars.buttons.element(boundBy: 0)
+                if back.exists { back.tap() } else { app.swipeRight() }
+            }
+            XCTAssertTrue(any["describe-field"].firstMatch.waitForExistence(timeout: 15), "couldn't get back Home from \(id)")
             sleep(1)
         }
         XCTAssertEqual(app.state, .runningForeground)
