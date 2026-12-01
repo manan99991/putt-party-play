@@ -5,7 +5,7 @@ import XCTest
 /// simulated lock screen and is flaky there; this proves the same routing in milliseconds.
 @MainActor
 final class AlertOpensPageTests: XCTestCase {
-    private let pages = ["medreminder", "planner", "results", "shrinkvideos", "sensors"]
+    private let pages = ["medreminder", "planner", "results", "shrinkvideos", "sensors", "rest", "daydiary", "daydiary-record", "light", "gpsdash", "fileviewer"]
 
     /// Tenzy closed: the alert arrives before any screen exists, waits, then opens exactly that page once a screen listens.
     func testAlertFromClosedWaitsThenOpensItsPage() async {

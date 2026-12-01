@@ -735,6 +735,10 @@ struct HomeView: View {
                 HomePicks.noteUse(id)   // Home's twelve learn what this person really opens
                 // Settings is a tab now: going there (after a language change, say) lands on the tab, not a copy of it.
                 if id == "settings" { path = []; tab = .settings; return }
+                // 1 Dec: a tapped Sleep alert landed back on the tool being used — that tool had a sheet open, and the page
+                // changed underneath it. From outside the app (no "from"), close anything open on top first.
+                let fromInside = (n.userInfo?["from"] as? String) != nil
+                if !fromInside { showPaywall = false; OpenFromAlert.closeEverythingOnTop() }
                 if path.last == id { return }
                 if let from = n.userInfo?["from"] as? String, path.last == from { path.append(id) } else { path = [id] }
             }

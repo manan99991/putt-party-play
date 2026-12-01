@@ -1,3 +1,2 @@
-HandyToolsTests/SummaryQualityTests
-HandyToolsTests/SummaryEngineTests
-HandyToolsTests/ChainRunnerTests
+HandyToolsUITests/AlertOverSheetTests
+HandyToolsTests/AlertOpensPageTests

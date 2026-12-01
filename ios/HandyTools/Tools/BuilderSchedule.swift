@@ -83,6 +83,12 @@ final class ToolNotifications: NSObject, UNUserNotificationCenterDelegate {
     func install() {
         UNUserNotificationCenter.current().delegate = self
         UNUserNotificationCenter.current().setNotificationCategories([MedSchedule.registerCategory(), DayDiary.registerCategory(), DayDiary.savedCategoryDef(), ContactPlans.registerCategory()])
+        // UI tests (-openafter <page>): the alert's tap arrives 6 s after launch, while whatever the test opened (a sheet)
+        // is still showing — the case that landed a tapped Sleep alert back on the tool being used.
+        if Launch.uitest, let i = Launch.args.firstIndex(of: "-openafter"), Launch.args.indices.contains(i + 1) {
+            let page = Launch.args[i + 1]
+            DispatchQueue.main.asyncAfter(deadline: .now() + 6) { OpenFromAlert.go(page) }
+        }
         // UI tests (-sendalert <page>): an alert for that page in 12 s (after the test has closed Tenzy; a shorter wait fired while Tenzy was still open and showed no banner), to be tapped from the Lock Screen with Tenzy closed.
         if Launch.uitest, let i = Launch.args.firstIndex(of: "-sendalert"), Launch.args.indices.contains(i + 1) {
             let c = UNMutableNotificationContent()
@@ -277,6 +283,18 @@ enum OpenFromAlert {
     nonisolated static func go(_ page: String) {
         Task { @MainActor in
             if ready { NotificationCenter.default.post(name: .openTool, object: page) } else { pending = page }
+        }
+    }
+
+    /// Closes every sheet and full-screen panel that is open on top of the app, so the page an alert names is the one
+    /// that shows. Sheets belong to the tool that opened them and otherwise stay in front of the new page.
+    static func closeEverythingOnTop() {
+        for scene in UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }) {
+            for window in scene.windows {
+                if let root = window.rootViewController, root.presentedViewController != nil {
+                    root.dismiss(animated: false)
+                }
+            }
         }
     }
 
