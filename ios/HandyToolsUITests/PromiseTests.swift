@@ -664,6 +664,12 @@ final class PromiseTests: XCTestCase {
         if !(done.exists) {
             print("DIAG| navigation bars: " + app.navigationBars.allElementsBoundByIndex.map { "\($0.identifier) buttons=\($0.buttons.count) frame=\(Int($0.frame.minY))+\(Int($0.frame.height))" }.joined(separator: " | "))
         }
+        // 1 Dec: the page can settle a moment after the sheet goes, and the button may sit just off-screen where the test
+        // scrolled to reach it. Give it a few seconds and a scroll each way before calling it unreachable.
+        for step in 0..<6 where !(b.exists && b.isHittable) {
+            sleep(1)
+            if step == 2 { app.swipeUp() } else if step == 4 { app.swipeDown(); app.swipeDown() }
+        }
         let ok = done.exists && done.isHittable && b.exists && b.isHittable && mustSurvive.allSatisfy(\.exists)
         XCTAssertTrue(mustSurvive.allSatisfy(\.exists), "the result vanished after the Share sheet closed (\(id), round \(round))")
         XCTAssertTrue(b.exists && b.isHittable, "the page went blank after the Share sheet closed — \(id) can't be reached (round \(round))")

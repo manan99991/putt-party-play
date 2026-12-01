@@ -262,8 +262,10 @@ enum SmartRuns {
     static let samePictureDB = 38.0
 
     /// A smaller video is only offered when it saves real space: at least 20% and at least 10 MB.
-    static func worthIt(original: Int, smaller: Int) -> Bool {
-        smaller > 0 && smaller < original && Double(original - smaller) >= max(10_000_000, Double(original) * 0.2)
+    /// `minSaving` is 10 MB for real use; the UI test's short seeded clip passes a smaller one (a simulator can't make
+    /// a clip that heavy in reasonable time) — the export, the look-the-same check and the save all still run for real.
+    static func worthIt(original: Int, smaller: Int, minSaving: Int = 10_000_000) -> Bool {
+        smaller > 0 && smaller < original && Double(original - smaller) >= max(Double(minSaving), Double(original) * 0.2)
     }
 
     // MARK: habits
