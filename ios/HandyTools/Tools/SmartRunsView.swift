@@ -92,7 +92,7 @@ struct SmartRunsView: View {
         let key = "uitest.seededHeavy"
         guard !UserDefaults.standard.bool(forKey: key) else { return }
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("heavy-\(UUID().uuidString).mp4")
-        let w = 1920, h = 1080, fps: Int32 = 30, frames = 120
+        let w = 1920, h = 1080, fps: Int32 = 30, frames = 240
         guard let writer = try? AVAssetWriter(outputURL: url, fileType: .mp4) else { return }
         let input = AVAssetWriterInput(mediaType: .video, outputSettings: [
             AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: w, AVVideoHeightKey: h,
@@ -116,6 +116,13 @@ struct SmartRunsView: View {
                 let g = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [UIColor(hue: t, saturation: 0.6, brightness: 0.9, alpha: 1).cgColor,
                                                                                          UIColor(hue: 1 - t, saturation: 0.7, brightness: 0.5, alpha: 1).cgColor] as CFArray, locations: nil)!
                 ctx.drawLinearGradient(g, start: .zero, end: CGPoint(x: w, y: h), options: [])
+                // Film grain: a different scatter of small squares every frame, so the encoder can't squash it and the
+                // clip really is as heavy as a wasteful camera save (without it the 4 s clip came out at 5 MB).
+                var rng = SystemRandomNumberGenerator()
+                for _ in 0..<1400 {
+                    ctx.setFillColor(red: .random(in: 0...1, using: &rng), green: .random(in: 0...1, using: &rng), blue: .random(in: 0...1, using: &rng), alpha: 1)
+                    ctx.fill(CGRect(x: .random(in: 0..<CGFloat(w), using: &rng), y: .random(in: 0..<CGFloat(h), using: &rng), width: 14, height: 14))
+                }
                 for k in 0..<12 {
                     let x = CGFloat(w) * (0.5 + 0.4 * sin(t * 6.28 * 2 + CGFloat(k))), y = CGFloat(h) * (0.5 + 0.4 * cos(t * 6.28 + CGFloat(k) * 0.7))
                     ctx.setFillColor(UIColor(hue: CGFloat(k) / 12, saturation: 0.8, brightness: 1, alpha: 0.9).cgColor)

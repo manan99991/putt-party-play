@@ -645,6 +645,17 @@ final class PromiseTests: XCTestCase {
         XCTAssertTrue(opened, "\(id) didn't open the Share sheet (round \(round))")
         if close.exists && close.isHittable { close.tap() }
         else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.06)).tap() }
+        // 1 Dec: on the CI iPhone the first close tap sometimes didn't land (Done stayed covered). Try again a different way
+        // each time — the Close button by name, a swipe down on the sheet, a tap above it — before calling it stuck.
+        for attempt in 0..<3 where !sheet.waitForNonExistence(timeout: 6) {
+            print("DIAG| share sheet still open after close attempt \(attempt + 1) (\(id))")
+            switch attempt {
+            case 0: let c = app.buttons.matching(NSPredicate(format: "label IN {'Close','Dismiss','Done'} AND identifier != 'Done'")).firstMatch
+                    if c.exists && c.isHittable { c.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).swipeDown() }
+            case 1: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45)).press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.98)))
+            default: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.02)).tap()
+            }
+        }
         XCTAssertTrue(sheet.waitForNonExistence(timeout: 10), "the Share sheet didn't close (round \(round))")
         sleep(2)
         let after = XCTAttachment(screenshot: app.screenshot()); after.name = "\(id) round \(round) — after closing"; after.lifetime = .keepAlways; add(after)
