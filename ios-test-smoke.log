@@ -1,17 +1,5 @@
 == smoke (results)
-<unknown>:0: error: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1] : Failed to get background assertion for target app with pid 3906: Timed out while acquiring background assertion.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' failed (146.546 seconds).
-<unknown>:0: error: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2] : Failed to terminate com.tenzy.toolkit:11428: Failed to terminate com.tenzy.toolkit:0
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' failed (316.023 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' passed (205.623 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' passed (176.742 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' passed (194.139 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6]' passed (194.866 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' passed (218.596 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' passed (165.056 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' passed (0.258 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (40.906 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (31.306 seconds).
-	 Executed 11 tests, with 2 failures (0 unexpected) in 1690.059 (1690.165) seconds
-	 Executed 11 tests, with 2 failures (0 unexpected) in 1690.059 (1690.173) seconds
-	 Executed 11 tests, with 2 failures (0 unexpected) in 1690.059 (1690.177) seconds
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' passed (200.859 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 200.859 (200.891) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 200.859 (200.892) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 200.859 (200.898) seconds
