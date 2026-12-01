@@ -1,8 +1,7 @@
 Test Case '-[HandyToolsUITests.AlertOverSheetTests testAlertForSleepSoundsShowsItsPageOverAnOpenSheet]' started.
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/AlertOverSheetTests.swift:17: error: -[HandyToolsUITests.AlertOverSheetTests testAlertForSleepSoundsShowsItsPageOverAnOpenSheet] : XCTAssertTrue failed - no page marker after the alert. On screen: 4:| ; 1:| ; 1:| ; 1:| ; 1:| ; 1:| ; 21:_TtGC7SwiftUI32NavigationStackHosting| ; 1:| ; 24:Toolbar|Toolbar ; 9:BackButton|Back ; 1:| ; 1:| ; 1:| ; 1:| ; 43:|bg_rest_midnight_dark_page ; 46:| ; 1:| ; 1:| ; 1:| ; 1:| ; 1:|Vertical scroll bar, 4 pages ; 1:| ; 48:|Sleep Sounds, Rich sleep sounds you can mix — rain, waves, fire, birdsong, bowls and more — with a fading timer, a bedtime nudge, and a recorder that keeps only the noisy moments. ; 9:|How to use ; 48:|1 ; 48:|Tap a sound to play it — rain, waves, a campfire, birds, a singing bowl and more. ; 48:|2 ; 48:|Tap two or three to mix them and set each one's level, or tap a ready-made mix. ; 48:|3 ; 48:|Set a sleep timer so it fades out on its own. It keeps playing with the screen locked. ; 48:|4 ; 48:|Turn on the bedtime nudge once; every night it reminds you to wind down. ; 48:|5 ; 48:|Night recorder: start it, put the phone by the bed, and see in the morning when it was noisy. ; 37:| ; 48:|Your mix ; 48:|Pick up to three sounds ; 9:rest-play|Play ; 48:|Tap sounds below to layer them — rain with a crackling fire, waves with a breeze. Each gets its own level. ; 43:speaker.wave.1|Volume Low
-Test Case '-[HandyToolsUITests.AlertOverSheetTests testAlertForSleepSoundsShowsItsPageOverAnOpenSheet]' failed (65.424 seconds).
-	 Executed 1 test, with 1 failure (0 unexpected) in 65.424 (65.507) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 65.424 (65.508) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 65.424 (65.516) seconds
+Test Case '-[HandyToolsUITests.AlertOverSheetTests testAlertForSleepSoundsShowsItsPageOverAnOpenSheet]' passed (55.215 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 55.215 (55.260) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 55.215 (55.262) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 55.215 (55.269) seconds
 == main thread when stuck
 == crash reports
