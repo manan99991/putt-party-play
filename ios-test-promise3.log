@@ -1,22 +1,5 @@
 == promise3 (results)
-Test Case '-[HandyToolsUITests.PromiseTests testAppleContactCardAlwaysCloses]' passed (64.795 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testAudioToolsOfferMyVideos]' passed (134.695 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testBusinessMilesAndPriceListWork]' passed (89.713 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testBusinessTabShowsOnlyWhenOnAndItsJobsOpen]' passed (55.523 seconds).
-DIAG| Done buttons: 1 — ["(20.0, 6.0, 75.66666666666667, 44.0) hittable=true value=Optional(taps 0 touches 0)"]
-DIAG| nav bars: [] window=(0.0, 0.0, 466.0, 678.0)
-Test Case '-[HandyToolsUITests.PromiseTests testDoneStaysWhenTheResultIsScrolled]' passed (79.626 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testHomeCameraSuggestsWhatToDoWithThePicture]' passed (97.316 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOneScreenWithTwelveTools]' passed (87.335 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testIDCopyToolsFinishOnTheIDCopyScreen]' passed (63.603 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt]' passed (263.930 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testRunFromMyToolsStaysOpenAndComesBack]' passed (40.160 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testScamCheckLandsOnTheShieldVerdict]' passed (19.472 seconds).
-<unknown>:0: error: -[HandyToolsUITests.PromiseTests testSignaturePadWontSaveBlank] : Failed to get matching snapshot: Timed out while evaluating UI query.
-Test Case '-[HandyToolsUITests.PromiseTests testSignaturePadWontSaveBlank]' failed (272.583 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testSwipeAcrossPhotosPicksSeveral]' passed (60.232 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testWarrantyPhotosOpenOnReceiptsWithAllPhotosAtHand]' passed (25.207 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testWatchHowOpensTheFilms]' passed (32.762 seconds).
-	 Executed 15 tests, with 1 failure (0 unexpected) in 1386.952 (1387.060) seconds
-	 Executed 15 tests, with 1 failure (0 unexpected) in 1386.952 (1387.067) seconds
-	 Executed 15 tests, with 1 failure (0 unexpected) in 1386.952 (1387.069) seconds
+Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOneScreenWithTwelveTools]' passed (118.469 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 118.469 (118.507) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 118.469 (118.508) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 118.469 (118.513) seconds
