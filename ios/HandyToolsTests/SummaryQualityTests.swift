@@ -54,3 +54,16 @@ final class SummaryQualityTests: XCTestCase {
         XCTAssertEqual(TextTools.tidySpoken("Um, so, okay, the budget is approved for next quarter."), "The budget is approved for next quarter.")
     }
 }
+
+final class SummaryEngineTests: XCTestCase {
+    func testBuiltInRouteGivesRealSentencesFromARecordingFullOfFiller() async {
+        let s = await SummaryEngine.summarize(SummaryQualityTests.talk, sentences: 5)
+        XCTAssertEqual(s.count, 5)
+        XCTAssertTrue(s.allSatisfy { $0.split(separator: " ").count >= 6 }, "\(s)")
+        XCTAssertTrue(s.joined(separator: " ").lowercased().contains("scope"))
+    }
+    func testModelAnswerIsCutToTheRequestedSentences() {
+        let out = "Here you go:\n- The team agreed to freeze the scope on Friday.\n- New requests go into the next release.\n\n3. Zana sends the requirements."
+        XCTAssertEqual(SummaryEngine.clean(out, count: 2).count, 2)
+    }
+}

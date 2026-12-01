@@ -680,7 +680,7 @@ enum ChainRunner {
 
         case (.summarize, .text(let t)):
             let n = Int(step.settings["sentences"] ?? "") ?? 3
-            let s = TextTools.summarize(t, sentences: max(1, n))
+            let s = await SummaryEngine.summarize(t, sentences: max(1, n))
             return s.isEmpty ? .failure(.nothingFound(b)) : .success(.text(ChainText.summaryText(s, bullets: step.settings["format"] == "bullets")))
 
         case (.shrinkImage, .image(let img)):
