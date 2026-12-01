@@ -1,95 +1,19 @@
-2026-11-30 23:23:08.331343+0000 HandyTools[15334:51194] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
-2026-11-30 23:23:39.893790+0000 HandyTools[15334:51186] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNConnectionErrorDomain Code=1014 "LNConnectionErrorCodeOperationFailure" UserInfo={NSLocalizedDescription=LNConnectionErrorCodeOperationFailure}
-2026-11-30 23:26:56.709001+0000 HandyTools[15334:69119] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
-Test Case '-[HandyToolsTests.FaceFunTests testAFaceFromItsBoxAlone]' started.
-Test Case '-[HandyToolsTests.FaceFunTests testAFaceFromItsBoxAlone]' passed (0.032 seconds).
-Test Case '-[HandyToolsTests.FaceFunTests testAFaceIsReadFromItsPoints]' started.
-Test Case '-[HandyToolsTests.FaceFunTests testAFaceIsReadFromItsPoints]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.FaceFunTests testAShakyFinderIsSteadied]' started.
-Test Case '-[HandyToolsTests.FaceFunTests testAShakyFinderIsSteadied]' passed (0.007 seconds).
-Test Case '-[HandyToolsTests.FaceFunTests testATiltedHeadKeepsItsOwnUp]' started.
-Test Case '-[HandyToolsTests.FaceFunTests testATiltedHeadKeepsItsOwnUp]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.FaceFunTests testEveryEffectChangesTheFaceAndStickersLandWhereTheyBelong]' started.
-VIDEOFX|facefun-drawn|cone|head=11.5|corner=0.0
-VIDEOFX|facefun-drawn|egg|head=12.4|corner=0.0
-VIDEOFX|facefun-drawn|balloon|head=29.1|corner=0.0
-VIDEOFX|facefun-drawn|bighead|head=57.1|corner=0.0
-VIDEOFX|facefun-drawn|tinyhead|head=44.9|corner=0.0
-VIDEOFX|facefun-drawn|bigmouth|head=5.2|corner=0.0
-VIDEOFX|facefun-drawn|bigeyes|head=7.3|corner=0.0
-VIDEOFX|facefun-drawn|tinyface|head=13.2|corner=0.0
-VIDEOFX|facefun-drawn|squish|head=29.1|corner=0.0
-VIDEOFX|facefun-drawn|pinch|head=19.2|corner=0.0
-VIDEOFX|facefun-drawn|longchin|head=2.6|corner=0.0
-VIDEOFX|facefun-drawn|chipmunk|head=5.0|corner=0.0
-VIDEOFX|facefun-drawn|stretchy|head=19.9|corner=0.0
-VIDEOFX|facefun-drawn|wobbly|head=12.6|corner=0.0
-VIDEOFX|facefun-drawn|sunglasses|head=13.9|corner=0.0
-VIDEOFX|facefun-drawn|heartglasses|head=10.2|corner=0.0
-VIDEOFX|facefun-drawn|crown|head=18.8|corner=0.0
-VIDEOFX|facefun-drawn|moustache|head=6.3|corner=0.0
-VIDEOFX|facefun-drawn|dog|head=16.1|corner=0.0
-VIDEOFX|facefun-drawn|bunny|head=13.8|corner=0.0
-VIDEOFX|facefun-drawn|clown|head=1.6|corner=0.0
-VIDEOFX|facefun-drawn|halo|head=16.3|corner=0.0
-VIDEOFX|facefun-drawn|devil|head=3.9|corner=0.0
-VIDEOFX|facefun-drawn|partyhat|head=14.3|corner=0.0
-VIDEOFX|facefun-drawn|flowers|head=7.7|corner=0.0
-VIDEOFX|facefun-drawn|sunny|head=33.1|corner=4.7
-VIDEOFX|facefun-drawn|tacky|head=38.2|corner=29.6
-VIDEOFX|facefun-drawn|longlegs|head=52.4|corner=2.1
-VIDEOFX|facefun-drawn|tinybody|head=36.0|corner=10.0
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FaceFunTests.swift:207: error: -[HandyToolsTests.FaceFunTests testEveryEffectChangesTheFaceAndStickersLandWhereTheyBelong] : XCTAssertLessThan failed: ("4.896851851851852") is not less than ("3.0") - sunglasses reaches the mouth
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FaceFunTests.swift:207: error: -[HandyToolsTests.FaceFunTests testEveryEffectChangesTheFaceAndStickersLandWhereTheyBelong] : XCTAssertLessThan failed: ("4.896851851851852") is not less than ("3.0") - heartglasses reaches the mouth
-Test Case '-[HandyToolsTests.FaceFunTests testEveryEffectChangesTheFaceAndStickersLandWhereTheyBelong]' failed (30.800 seconds).
-Test Case '-[HandyToolsTests.FaceFunTests testEveryEffectOnRealFaces]' started.
-VIDEOFX|facefun-real|photo1|frame 900×900|faces 1|width 358|height 284|eyes 155|roll 0.00
-VIDEOFX|facefun-repeat|photo1|width 358|box 234,294 389×389
-VIDEOFX|facefun-repeat|photo1|width 358|box 234,294 389×389
-VIDEOFX|facefun-repeat|photo1|width 365|box 234,294 389×389
-VIDEOFX|facefun-repeat|photo1|width 359|box 234,294 389×389
-VIDEOFX|facefun-repeat|photo1|width 358|box 234,294 389×389
-VIDEOFX|facefun-repeat|photo1|width 358|box 234,294 389×389
-VIDEOFX|facefun-real|photo1|cone|faces=1|head=8.6|corner=0.0|262ms
-VIDEOFX|facefun-real|photo1|egg|faces=1|head=8.6|corner=0.0|151ms
-VIDEOFX|facefun-real|photo1|balloon|faces=1|head=29.1|corner=0.0|194ms
-VIDEOFX|facefun-real|photo1|bighead|faces=1|head=56.9|corner=0.0|159ms
-VIDEOFX|facefun-real|photo1|tinyhead|faces=1|head=36.4|corner=0.0|131ms
-VIDEOFX|facefun-real|photo1|bigmouth|faces=1|head=5.4|corner=0.0|187ms
-VIDEOFX|facefun-real|photo1|bigeyes|faces=1|head=2.6|corner=0.0|197ms
-VIDEOFX|facefun-real|photo1|tinyface|faces=1|head=14.7|corner=0.0|141ms
-VIDEOFX|facefun-real|photo1|squish|faces=1|head=26.4|corner=0.0|185ms
-VIDEOFX|facefun-real|photo1|pinch|faces=1|head=14.5|corner=0.0|188ms
-VIDEOFX|facefun-real|photo1|longchin|faces=1|head=3.2|corner=0.0|149ms
-VIDEOFX|facefun-real|photo1|chipmunk|faces=1|head=5.4|corner=0.0|138ms
-VIDEOFX|facefun-real|photo1|stretchy|faces=1|head=18.4|corner=0.0|140ms
-VIDEOFX|facefun-real|photo1|wobbly|faces=1|head=12.1|corner=0.0|206ms
-VIDEOFX|facefun-real|photo1|sunglasses|faces=1|head=5.5|corner=0.0|328ms
-VIDEOFX|facefun-real|photo1|heartglasses|faces=1|head=7.0|corner=0.0|291ms
-VIDEOFX|facefun-real|photo1|crown|faces=1|head=13.5|corner=0.0|243ms
-VIDEOFX|facefun-real|photo1|moustache|faces=1|head=3.7|corner=0.0|248ms
-VIDEOFX|facefun-real|photo1|dog|faces=1|head=24.2|corner=0.0|279ms
-VIDEOFX|facefun-real|photo1|bunny|faces=1|head=6.1|corner=0.0|245ms
-VIDEOFX|facefun-real|photo1|clown|faces=1|head=0.8|corner=0.0|231ms
-VIDEOFX|facefun-real|photo1|halo|faces=1|head=8.5|corner=0.0|191ms
-VIDEOFX|facefun-real|photo1|devil|faces=1|head=6.4|corner=0.0|98ms
-VIDEOFX|facefun-real|photo1|partyhat|faces=1|head=8.0|corner=0.0|182ms
-VIDEOFX|facefun-real|photo1|flowers|faces=1|head=5.8|corner=0.0|143ms
-VIDEOFX|facefun-real|photo1|sunny|faces=1|head=18.6|corner=10.5|166ms
-VIDEOFX|facefun-real|photo1|tacky|faces=1|head=20.0|corner=9.2|341ms
-VIDEOFX|facefun-real|photo1|longlegs|faces=1|head=0.0|corner=0.0|499ms
-VIDEOFX|facefun-real|photo1|tinybody|faces=1|head=30.5|corner=34.3|214ms
-VIDEOFX|studio-backdrop|photo1|behind=13908/13908|face=467/480
-Test Case '-[HandyToolsTests.FaceFunTests testEveryEffectOnRealFaces]' passed (24.537 seconds).
-Test Case '-[HandyToolsTests.FaceFunTests testStickersTurnWithTheHead]' started.
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FaceFunTests.swift:242: error: -[HandyToolsTests.FaceFunTests testStickersTurnWithTheHead] : XCTAssertLessThan failed: ("5.842881944444445") is not less than ("3.0")
-Test Case '-[HandyToolsTests.FaceFunTests testStickersTurnWithTheHead]' failed (1.212 seconds).
-Test Case '-[HandyToolsTests.FaceFunTests testTheListHasEveryGroupAndNoDoubles]' started.
-Test Case '-[HandyToolsTests.FaceFunTests testTheListHasEveryGroupAndNoDoubles]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.FaceFunTests testTheWarpKernelsAreInTheApp]' started.
-Test Case '-[HandyToolsTests.FaceFunTests testTheWarpKernelsAreInTheApp]' passed (0.000 seconds).
-	 Executed 9 tests, with 3 failures (0 unexpected) in 56.597 (56.616) seconds
-	 Executed 9 tests, with 3 failures (0 unexpected) in 56.597 (56.617) seconds
-	 Executed 9 tests, with 3 failures (0 unexpected) in 56.597 (56.619) seconds
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashing]' started.
+    t =     1.11s SMOKE studio
+    t =    38.07s SMOKE procam
+    t =    57.94s SMOKE video
+    t =    74.26s SMOKE formatfix
+    t =    91.91s SMOKE fitit
+    t =   116.54s SMOKE scrub
+    t =   132.82s SMOKE identify
+    t =   151.08s SMOKE stitch
+    t =   169.66s SMOKE qrwifi
+    t =   192.74s SMOKE cleaner
+    t =   212.21s SMOKE shrinkvideos
+    t =   230.23s SMOKE shrinkphotos
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashing]' exceeded execution time allowance of 4 minutes. The test may have hung; check Xcode's test report for additional diagnostics. If the test requires additional time, use -[XCTestCase executionTimeAllowance] or one of xcodebuild's command-line overrides.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ToolSmokeTests.swift:41: error: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashing] : Failed to terminate com.tenzy.toolkit:39848: Failed to terminate com.tenzy.toolkit:0
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.007) seconds
 == main thread when stuck
 == crash reports
