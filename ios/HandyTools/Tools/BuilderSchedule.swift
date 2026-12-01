@@ -87,6 +87,7 @@ final class ToolNotifications: NSObject, UNUserNotificationCenterDelegate {
         // is still showing — the case that landed a tapped Sleep alert back on the tool being used.
         if Launch.uitest, let i = Launch.args.firstIndex(of: "-openafter"), Launch.args.indices.contains(i + 1) {
             let page = Launch.args[i + 1]
+            OnboardingFlag.seen = true
             DispatchQueue.main.asyncAfter(deadline: .now() + 6) { OpenFromAlert.go(page) }
         }
         // UI tests (-sendalert <page>): an alert for that page in 12 s (after the test has closed Tenzy; a shorter wait fired while Tenzy was still open and showed no banner), to be tapped from the Lock Screen with Tenzy closed.

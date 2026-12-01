@@ -13,7 +13,8 @@ final class AlertOverSheetTests: XCTestCase {
         // The sheet hides the page marker behind it; it only shows once the alert has closed the sheet (fires at 6 s).
         let deadline = Date().addingTimeInterval(60)
         while Date() < deadline, !(marker.exists && marker.label == "rest") { sleep(1) }
-        XCTAssertTrue(marker.exists, "the sheet never closed, so the alert's page never showed")
+        let seen = app.descendants(matching: .any).allElementsBoundByIndex.prefix(40).map { "\($0.elementType.rawValue):\($0.identifier)|\($0.label)" }.joined(separator: " ; ")
+        XCTAssertTrue(marker.exists, "no page marker after the alert. On screen: \(seen)")
         XCTAssertEqual(marker.label, "rest", "the alert's page didn't open")
         XCTAssertTrue(app.staticTexts["Sleep Sounds"].firstMatch.waitForExistence(timeout: 10), "Sleep Sounds isn't what's showing")
         XCTAssertFalse(app.buttons["paywall-close"].exists && app.buttons["paywall-close"].isHittable, "the sheet is still on top")
