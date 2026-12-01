@@ -1,0 +1,42 @@
+Application, 0x106764dc0, pid: 20366, label: 'Tenzy' <App element pid: 20366>
+  Window (Main), 0x106767200, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 20366, elementOrHash.elementID: 4398219264.3>
+    Other, 0x106767340, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 20366, elementOrHash.elementID: 4447070208.4>
+      Other, 0x1067670c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 20366, elementOrHash.elementID: 4447071488.5>
+        Other, 0x106767700, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 20366, elementOrHash.elementID: 4398254592.6>
+          Other, 0x106767ac0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 20366, elementOrHash.elementID: 4473275488.7>
+            Other, 0x106767840, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 20366, elementOrHash.elementID: 4447003136.8>
+              Other, 0x1067675c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 20366, elementOrHash.elementID: 4474120256.9>
+                Other, 0x106767480, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 20366, elementOrHash.elementID: 4446970880.11>
+                  Other, 0x1067666c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 20366, elementOrHash.elementID: 4398223360.13>
+                    Other, 0x106767c00, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 20366, elementOrHash.elementID: 4473282208.14>
+                      Button, 0x106767d40, {{20.0, 6.0}, {75.7, 44.0}}, label: 'Done', value: taps 0 touches 0 <AX element pid: 20366, elementOrHash.elementID: 4473279968.17>
+                      ScrollView, 0x106767e80, {{0.0, 56.0}, {466.0, 622.0}} <AX element pid: 20366, elementOrHash.elementID: 4399781888.16>
+                        Other, 0x106764a00, {{0.0, 56.0}, {382.0, 478.0}} <AX element pid: 20366, elementOrHash.elementID: 4483312256.18>
+                          StaticText, 0x106766d00, {{19.5, 75.5}, {343.0, 209.0}}, label: 'Turn a photo of a table into a spreadsheet, Reads the printed text, then turns a list into a spreadsheet., Read text, Text to spreadsheet, Works best with a list or table — rows of items, like a menu or a receipt.' <AX element pid: 20366, elementOrHash.elementID: 4473277728.20>
+                            StaticText, 0x10a5db200, {{102.0, 92.0}, {230.0, 52.7}}, label: 'Turn a photo of a table into a spreadsheet' <AX element pid: 20366, elementOrHash.elementID: 4473275968.30>
+                            Image, 0x10a5db0c0, {{36.0, 112.0}, {52.0, 52.0}}, identifier: 'tablecells', label: 'Table' <AX element pid: 20366, elementOrHash.elementID: 4473274368.29>
+                            StaticText, 0x10a5dabc0, {{102.0, 147.7}, {230.0, 36.0}}, label: 'Reads the printed text, then turns a list into a spreadsheet.' <AX element pid: 20366, elementOrHash.elementID: 4473276128.31>
+                            StaticText, 0x10a5d8000, {{46.3, 200.7}, {76.0, 14.3}}, label: 'Read text' <AX element pid: 20366, elementOrHash.elementID: 4473276768.33>
+                            Image, 0x10a5db980, {{46.3, 202.0}, {11.7, 11.7}}, identifier: 'text.viewfinder', label: 'Text In A Viewfinder' <AX element pid: 20366, elementOrHash.elementID: 4473276608.32>
+                            Image, 0x10a5da1c0, {{138.3, 204.3}, {8.7, 7.3}}, identifier: 'arrow.right', label: 'Right' <AX element pid: 20366, elementOrHash.elementID: 4473276928.34>
+                            StaticText, 0x10a5daf80, {{163.3, 200.7}, {138.3, 14.3}}, label: 'Text to spreadsheet' <AX element pid: 20366, elementOrHash.elementID: 4473277248.36>
+                            Image, 0x10a5db700, {{163.3, 202.3}, {14.0, 11.0}}, identifier: 'tablecells', label: 'Table' <AX element pid: 20366, elementOrHash.elementID: 4473277088.35>
+                            Image, 0x10a5d9400, {{37.7, 233.0}, {15.3, 17.7}}, identifier: 'lightbulb.max', label: 'Light Bulb At Maximum Brightness' <AX element pid: 20366, elementOrHash.elementID: 4473277408.37>
+                            StaticText, 0x10a5d9540, {{37.7, 233.0}, {308.3, 35.1}}, label: 'Works best with a list or table — rows of items, like a menu or a receipt.' <AX element pid: 20366, elementOrHash.elementID: 4473277568.38>
+                          StaticText, 0x10a5d9680, {{100.0, 323.1}, {104.7, 20.3}}, identifier: 'run-busy-note', label: 'Working on it' <AX element pid: 20366, elementOrHash.elementID: 4473278048.21>
+                          StaticText, 0x10a5d97c0, {{100.0, 345.4}, {197.0, 15.7}}, identifier: 'run-busy-note', label: 'New picks wait until this is done.' <AX element pid: 20366, elementOrHash.elementID: 4473278208.22>
+                          ActivityIndicator, 0x10a5d9900, {{36.0, 384.0}, {310.0, 4.0}}, identifier: 'run-busy-note', label: 'Progress', value: 0% <AX element pid: 20366, elementOrHash.elementID: 4473278528.23>
+                            ProgressIndicator, 0x10a5d9a40, {{36.0, 374.0}, {310.0, 24.0}}, value: 0% <AX element pid: 20366, elementOrHash.elementID: 4782803456.39>
+                          StaticText, 0x10a5dad00, {{36.0, 394.1}, {67.7, 15.7}}, identifier: 'run-busy-note', label: 'Read text…' <AX element pid: 20366, elementOrHash.elementID: 4473276448.24>
+                          Image, 0x10a5db340, {{34.4, 415.1}, {17.5, 15.5}}, identifier: 'run-busy-note', label: 'Syncing' <AX element pid: 20366, elementOrHash.elementID: 4473279168.25>
+                          StaticText, 0x10a5da300, {{56.3, 415.7}, {58.3, 14.3}}, identifier: 'run-busy-note', label: 'Working…' <AX element pid: 20366, elementOrHash.elementID: 4473279328.26>
+                          Button, 0x10a5da800, {{36.0, 446.0}, {310.0, 52.0}}, identifier: 'run-busy-note', label: 'Stop' <AX element pid: 20366, elementOrHash.elementID: 4473281408.27>
+                            StaticText, 0x10a5da440, {{36.0, 446.0}, {310.0, 52.0}}, label: 'Stop' <AX element pid: 20366, elementOrHash.elementID: 4473279808.41>
+                            Image, 0x10a5d9b80, {{162.7, 465.3}, {13.3, 13.3}}, identifier: 'stop.fill', label: 'Stop' <AX element pid: 20366, elementOrHash.elementID: 4473274688.40>
+                        Other, 0x10a5d9cc0, {{433.0, 59.0}, {30.0, 560.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 20366, elementOrHash.elementID: 4446974976.19>
+                          Other, 0x10a5da940, {{460.0, 172.0}, {3.0, 444.0}} <AX element pid: 20366, elementOrHash.elementID: 4782249216.28>
+                        Other, 0x10a5d8780, {{433.0, 59.0}, {30.0, 560.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 20366, elementOrHash.elementID: 4446974976.19>
+                          Other, 0x10a5d83c0, {{460.0, 172.0}, {3.0, 444.0}} <AX element pid: 20366, elementOrHash.elementID: 4782249216.28>
+                      Other, 0x10a5daa80, {{191.0, 322.0}, {0.0, 0.0}} <AX element pid: 20366, elementOrHash.elementID: 4474124736.15>
+              Toolbar, 0x10a5d92c0, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar' <AX element pid: 20366, elementOrHash.elementID: 4483306496.10>
+                Other, 0x10a5d8b40, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 20366, elementOrHash.elementID: 4483307136.12>
