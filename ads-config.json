@@ -5,8 +5,8 @@
   "placements": {
     "break_hole": {
       "enabled": true,
-      "every": 10,
-      "minGapSec": 0,
+      "every": 5,
+      "minGapSec": 240,
       "maxPerSession": null,
       "graceHoles": 0,
       "skipAfterLoss": false
