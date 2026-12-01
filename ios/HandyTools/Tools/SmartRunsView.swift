@@ -85,18 +85,18 @@ struct SmartRunsView: View {
         }
     }
 
-    /// UI tests: a 4-second 1080p clip (30 Nov: was 12 s, drawn on the main thread — the page froze while it was made and the
+    /// UI tests: a 2-second 720p clip (1 Dec: was 4 s of 1080p; shrinking that starved the CI simulator and the test runner for 8+ minutes, and every test after it timed out too). Before: a 4-second 1080p clip (30 Nov: was 12 s, drawn on the main thread — the page froze while it was made and the
     /// test could not read the screen; it now draws off the main thread and the clip is a third of the work to shrink) saved wastefully (a very high H.264 bitrate), the way some cameras and apps
     /// save video — the case where HEVC saves a lot and looks the same.
     nonisolated static func seedHeavyVideo() async {
         let key = "uitest.seededHeavy"
         guard !UserDefaults.standard.bool(forKey: key) else { return }
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("heavy-\(UUID().uuidString).mp4")
-        let w = 1920, h = 1080, fps: Int32 = 30, frames = 120
+        let w = 1280, h = 720, fps: Int32 = 30, frames = 60
         guard let writer = try? AVAssetWriter(outputURL: url, fileType: .mp4) else { return }
         let input = AVAssetWriterInput(mediaType: .video, outputSettings: [
             AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: w, AVVideoHeightKey: h,
-            AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: 45_000_000, AVVideoMaxKeyFrameIntervalKey: 1,
+            AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: 30_000_000, AVVideoMaxKeyFrameIntervalKey: 1,
                                               AVVideoProfileLevelKey: AVVideoProfileLevelH264HighAutoLevel]])
         let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: input, sourcePixelBufferAttributes: [
             kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA, kCVPixelBufferWidthKey as String: w, kCVPixelBufferHeightKey as String: h])
