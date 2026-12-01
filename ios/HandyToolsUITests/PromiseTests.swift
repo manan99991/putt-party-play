@@ -1158,4 +1158,24 @@ final class PromiseTests: XCTestCase {
         XCTAssertTrue(use.waitForExistence(timeout: 5), "swiping across photos didn't pick any")
         XCTAssertTrue(use.label.contains("3"), "a swipe across three photos picked: \(use.label) — \(use.value as? String ?? "") (row x: \(row.prefix(3).map { Int($0.frame.midX) }))")
     }
+
+    /// Home fits the phone (Manan, 1 Dec): no scrolling — the last thing on it, the daily-autoruns card, is whole on the
+    /// screen above the tab bar the moment Home opens, and a drag up does not move anything.
+    func testHomeFitsOnOneScreenWithoutScrolling() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-route", "home", "-uitest"]
+        app.launch()
+        let any = app.descendants(matching: .any)
+        XCTAssertTrue(any["describe-field"].firstMatch.waitForExistence(timeout: 25))
+        let last = any["home-autoruns"].firstMatch
+        XCTAssertTrue(last.waitForExistence(timeout: 10), "the daily-autoruns card is missing from Home")
+        let screen = app.windows.firstMatch.frame
+        XCTAssertTrue(last.isHittable, "the daily-autoruns card is cut off — Home is taller than the screen")
+        XCTAssertLessThanOrEqual(last.frame.maxY, screen.maxY - 40, "the daily-autoruns card runs under the tab bar")
+        let before = last.frame
+        app.swipeUp()
+        sleep(1)
+        XCTAssertEqual(last.frame.minY, before.minY, accuracy: 1, "Home scrolled — it should fit the screen and stay put")
+    }
+
 }

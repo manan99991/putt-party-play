@@ -540,11 +540,13 @@ struct BuilderView: View {
     var body: some View {
         // Scrolls when the page is taller than the phone (small phones, big text), so nothing ever sits under the
         // clock or behind another button.
+        Group {
+        if case .home = face { homeBody } else {
         ScrollViewReader { proxy in
         ScrollView {
         VStack(alignment: .leading, spacing: shortScreen ? 10 : HandySpacing.s16) {
             switch face {
-            case .home: homeFace
+            case .home: homeFace()
             case .tools: toolsFace
             case .build: buildFace
             case .category(let id): categoryFace(id)
@@ -561,6 +563,8 @@ struct BuilderView: View {
         }
         }
         .scrollDismissesKeyboard(.interactively)
+        }
+        }
         .sheet(item: $editing, onDismiss: returnToMine) { c in
             NavigationStack {
                 ChainEditor(chain: c, hint: editHint, good: editGood, gaps: editGaps, ask: editAsk) { saved in
@@ -969,20 +973,41 @@ struct BuilderView: View {
     /// Home (Manan, 24 Nov: "this page is our face — wow and a powerful platform"): Tenzy's own hero with the say-it line
     /// inside it, then start with what you have, what today needs, the tools people reach for most, and the way to every
     /// tool. The category grid moved to its own Tools tab, which ends the doubles (Photo and Photos, PDF and Files).
-    private var homeFace: some View {
-        VStack(alignment: .leading, spacing: shortScreen ? 10 : HandySpacing.s12) {
-            brandHero
+    /// Home never scrolls (Manan, 1 Dec: "the home page has a scroll bar, that should not happen — adjust the display so it
+    /// fills the page without scrolling"). It is drawn at the roomiest of five sizes that fits the space the phone gives it,
+    /// so a big phone is filled and a smaller one is tightened. Only a phone too small for even the tightest size (or huge
+    /// text) scrolls, so nothing is ever cut off.
+    private var homeBody: some View {
+        let pad = { (v: AnyView) in v.frame(maxWidth: .infinity, alignment: .top).padding(.horizontal, HandySpacing.gutter).padding(.vertical, HandySpacing.s8) }
+        return ViewThatFits(in: .vertical) {
+            pad(AnyView(homeFace(1.1)))
+            pad(AnyView(homeFace(1.0)))
+            pad(AnyView(homeFace(0.94)))
+            pad(AnyView(homeFace(0.88)))
+            pad(AnyView(homeFace(0.82)))
+            ScrollView(.vertical, showsIndicators: false) { pad(AnyView(homeFace(0.82))) }
+                .scrollDismissesKeyboard(.interactively)
+        }
+        .frame(maxHeight: .infinity, alignment: .top)
+        .id("page-top")
+    }
+
+    /// `k` is how roomy Home is drawn (1 = as designed). Home must fit the phone with no scrolling, so it is drawn at the
+    /// roomiest size that fits (see `homeBody`); a phone too small even for the tightest falls back to scrolling.
+    private func homeFace(_ k: CGFloat = 1) -> some View {
+        VStack(alignment: .leading, spacing: (shortScreen ? 10 : HandySpacing.s12) * k) {
+            brandHero(k)
             readyNow
             if let b = builtIn { builtInCard(b) }
             if let r = setReminder { reminderCard(r) }
             if let note { Text(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
-            haveRow
+            haveRow(k)
             gettingReadyRow
             // For you now (audit decision 2): what today needs from Tenzy, from what the person already set up.
             if !shownCards.isEmpty { ForYouCards(cards: shownCards) { Task { await loadForYou() } } }
-            popularRow
-            browseCard
-            morePowerRow
+            popularRow(k)
+            browseCard(k)
+            morePowerRow(k)
         }
         .onAppear { refreshClipKind() }
         .onChange(of: scenePhase) { _, p in if p == .active { refreshClipKind(); Task { await loadForYou() } } }
@@ -991,10 +1016,10 @@ struct BuilderView: View {
     }
 
     /// The hero: the Tenzy mark and its promise on Tenzy's own gradient, and the say-it line right inside it.
-    private var brandHero: some View {
-        VStack(alignment: .leading, spacing: HandySpacing.s12) {
+    private func brandHero(_ k: CGFloat = 1) -> some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s12 * k) {
             HStack(spacing: HandySpacing.s12) {
-                TenzyMark(size: shortScreen ? 40 : 46)
+                TenzyMark(size: (shortScreen ? 40 : 46) * min(k, 1))
                 VStack(alignment: .leading, spacing: 2) {
                     Text(L("Let's make today easier")).font(.system(size: shortScreen ? 22 : 25, weight: .heavy)).foregroundStyle(.white)
                         .lineLimit(1).minimumScaleFactor(0.7).accessibilityAddTraits(.isHeader)
@@ -1008,14 +1033,14 @@ struct BuilderView: View {
             }
             sayField(onBrand: true)
         }
-        .padding(HandySpacing.s16)
+        .padding(HandySpacing.s16 * k)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background { BrandGround(symbol: "sparkles") }
     }
 
     /// Start with what you have: six tiles, one row — the thing you hold decides the tools offered.
-    private var haveRow: some View {
-        VStack(alignment: .leading, spacing: HandySpacing.s8) {
+    private func haveRow(_ k: CGFloat = 1) -> some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s8 * k) {
             SectionLabel(text: "Got something? Tenzy takes it from here", icon: "tray.and.arrow.down.fill")
             HStack(spacing: 6) {
                 // Our own photo grid: big tiles, tap or swipe a finger across to pick several (Manan, 22 Nov), originals kept.
@@ -1023,14 +1048,14 @@ struct BuilderView: View {
                     guard !files.isEmpty else { return }
                     gettingReady = true; note = nil
                     Task { await takePhotos(files, asked: files.count) }
-                }) { HaveChip(title: "Photo", icon: "photo.on.rectangle.angled", hex: 0xEC4899, height: shortScreen ? 46 : 50) }.buttonStyle(.plain).accessibilityIdentifier("have-photo")
-                PhotosPicker(selection: $anyPick, matching: .videos) { HaveChip(title: "Video", icon: "film", hex: 0x8B5CF6, height: shortScreen ? 46 : 50) }
+                }) { HaveChip(title: "Photo", icon: "photo.on.rectangle.angled", hex: 0xEC4899, height: max(44, (shortScreen ? 46 : 50) * k)) }.buttonStyle(.plain).accessibilityIdentifier("have-photo")
+                PhotosPicker(selection: $anyPick, matching: .videos) { HaveChip(title: "Video", icon: "film", hex: 0x8B5CF6, height: max(44, (shortScreen ? 46 : 50) * k)) }
                     .buttonStyle(.plain).accessibilityIdentifier("have-video")
-                Button { pickTypes = audioImportTypes; pickingAny = true } label: { HaveChip(title: "Audio", icon: "waveform", hex: 0xF59E0B, height: shortScreen ? 46 : 50) }
+                Button { pickTypes = audioImportTypes; pickingAny = true } label: { HaveChip(title: "Audio", icon: "waveform", hex: 0xF59E0B, height: max(44, (shortScreen ? 46 : 50) * k)) }
                     .buttonStyle(.plain).accessibilityIdentifier("have-audio")
-                Button { pickTypes = [.pdf]; pickingAny = true } label: { HaveChip(title: "PDF", icon: "doc.richtext", hex: 0xEF4444, height: shortScreen ? 46 : 50) }
+                Button { pickTypes = [.pdf]; pickingAny = true } label: { HaveChip(title: "PDF", icon: "doc.richtext", hex: 0xEF4444, height: max(44, (shortScreen ? 46 : 50) * k)) }
                     .buttonStyle(.plain).accessibilityIdentifier("have-pdf")
-                Button { pickTypes = [.item]; pickingAny = true } label: { HaveChip(title: "File", icon: "folder", hex: 0x3B82F6, height: shortScreen ? 46 : 50) }
+                Button { pickTypes = [.item]; pickingAny = true } label: { HaveChip(title: "File", icon: "folder", hex: 0x3B82F6, height: max(44, (shortScreen ? 46 : 50) * k)) }
                     .buttonStyle(.plain).accessibilityIdentifier("have-file")
                 pasteTile
             }
@@ -1051,25 +1076,25 @@ struct BuilderView: View {
 
     /// The twelve jobs on Home (HomePicks): the ones most people reach for first, then the ones this person really uses.
     static var popular: [String] { HomePicks.starters.map(\.id) }
-    private var popularRow: some View {
+    private func popularRow(_ k: CGFloat = 1) -> some View {
         let picks = HomePicks.current { id in
             TOOLS.first { $0.id == id }.map { t in (L(t.name), t.icon, HomeShelves.shelf(of: t.id)?.hex ?? 0x7B5CFF) }
         }
-        return VStack(alignment: .leading, spacing: HandySpacing.s8) {
+        return VStack(alignment: .leading, spacing: HandySpacing.s8 * k) {
             HStack(alignment: .firstTextBaseline) {
                 SectionLabel(text: "Most loved", icon: "heart.fill")
                 Spacer()
                 Text(L("Learns what you use")).font(.system(size: 11, weight: .medium)).foregroundStyle(HandyColor.textSecondary).lineLimit(1)
             }
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8 * k) {
                 ForEach(picks) { p in
                     if p.id == "myreminders" {
-                        NavigationLink(value: "myreminders") { HomePickTile(pick: p, locked: false, height: pickHeight) }
+                        NavigationLink(value: "myreminders") { HomePickTile(pick: p, locked: false, height: pickHeight(k)) }
                             .buttonStyle(.plain).accessibilityIdentifier("popular-\(p.id)")
                             .simultaneousGesture(TapGesture().onEnded { HomePicks.noteUse(p.id) })
                     } else {
                         Button { NotificationCenter.default.post(name: .openTool, object: p.id, userInfo: ["from": "builder"]) } label: {
-                            HomePickTile(pick: p, locked: !storeState.isPremium && (TOOLS.first { $0.id == p.id }?.pro ?? false), height: pickHeight)
+                            HomePickTile(pick: p, locked: !storeState.isPremium && (TOOLS.first { $0.id == p.id }?.pro ?? false), height: pickHeight(k))
                         }
                         .buttonStyle(.plain).accessibilityIdentifier("popular-\(p.id)")
                     }
@@ -1080,7 +1105,7 @@ struct BuilderView: View {
     /// Under the categories (Manan, 30 Nov: "empty space at the bottom — add good options that don't repeat"): eight helpers
     /// that aren't among Most loved and that people often don't know to look for, then the daily autoruns. Nothing shown
     /// here is shown above it.
-    private var morePowerRow: some View {
+    private func morePowerRow(_ k: CGFloat = 1) -> some View {
         let above = Set(HomePicks.current { id in TOOLS.first { $0.id == id }.map { t in (L(t.name), t.icon, HomeShelves.shelf(of: t.id)?.hex ?? 0x7B5CFF) } }.map(\.id))
         let more: [HomePicks.Pick] = [
             HomePicks.Pick(id: "identify", title: "What is it?", icon: "viewfinder.circle.fill", hex: 0x10B981),
@@ -1092,12 +1117,12 @@ struct BuilderView: View {
             HomePicks.Pick(id: "celebrate", title: "Video Studio", icon: "sparkles.tv.fill", hex: 0x7B5CFF),
             HomePicks.Pick(id: "fitit", title: "Shrink a file", icon: "square.resize.down", hex: 0x3B82F6),
         ].filter { pick in !above.contains(pick.id) && TOOLS.contains(where: { $0.id == pick.id }) }
-        return VStack(alignment: .leading, spacing: HandySpacing.s8) {
+        return VStack(alignment: .leading, spacing: HandySpacing.s8 * k) {
             SectionLabel(text: "More power", icon: "bolt.fill")
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8 * k) {
                 ForEach(more) { p in
                     Button { NotificationCenter.default.post(name: .openTool, object: p.id, userInfo: ["from": "builder"]) } label: {
-                        HomePickTile(pick: p, locked: !storeState.isPremium && (TOOLS.first { $0.id == p.id }?.pro ?? false), height: pickHeight)
+                        HomePickTile(pick: p, locked: !storeState.isPremium && (TOOLS.first { $0.id == p.id }?.pro ?? false), height: pickHeight(k))
                     }
                     .buttonStyle(.plain).accessibilityIdentifier("more-\(p.id)")
                 }
@@ -1114,23 +1139,23 @@ struct BuilderView: View {
                     Spacer(minLength: 0)
                     Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(HandyColor.textSecondary)
                 }
-                .padding(HandySpacing.s12)
+                .padding(.vertical, HandySpacing.s12 * min(k, 1)).padding(.horizontal, HandySpacing.s12)
                 .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
             }
             .buttonStyle(.plain).accessibilityIdentifier("home-autoruns")
         }
-        .padding(.bottom, HandySpacing.s16)
+        .padding(.bottom, HandySpacing.s8 * k)
     }
 
     /// Twelve tiles and the helpers all fit one screen without scrolling; short phones get shorter tiles.
-    private var pickHeight: CGFloat { shortScreen ? 56 : 60 }
+    private func pickHeight(_ k: CGFloat = 1) -> CGFloat { max(48, (shortScreen ? 56 : 60) * k) }
 
     /// Every tool, by what it works on: each category as a named button — its icon in its colour over a one-word name —
     /// that opens straight into that category, four across (Manan, 24 Nov: a row of bare coloured icons meant nothing
     /// to anyone). "See all" opens the Tools tab.
-    private var browseCard: some View {
-        VStack(alignment: .leading, spacing: HandySpacing.s8) {
+    private func browseCard(_ k: CGFloat = 1) -> some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s8 * k) {
             HStack {
                 SectionLabel(text: "All helpers", icon: "square.grid.2x2.fill")
                 Spacer()
@@ -1144,17 +1169,17 @@ struct BuilderView: View {
                 .buttonStyle(.plain).accessibilityIdentifier("home-browse")
             }
             // A plain grid (not lazy): all eight are always there, so none goes missing on a small phone.
-            Grid(horizontalSpacing: 6, verticalSpacing: 6) {
+            Grid(horizontalSpacing: 6, verticalSpacing: 6 * k) {
                 ForEach(Array(stride(from: 0, to: homeTabs.count, by: 4)), id: \.self) { start in
                     GridRow {
-                        ForEach(Array(homeTabs[start..<min(start + 4, homeTabs.count)])) { sh in categoryButton(sh) }
+                        ForEach(Array(homeTabs[start..<min(start + 4, homeTabs.count)])) { sh in categoryButton(sh, k) }
                     }
                 }
             }
         }
     }
 
-    private func categoryButton(_ sh: HomeShelves.Shelf) -> some View {
+    private func categoryButton(_ sh: HomeShelves.Shelf, _ k: CGFloat = 1) -> some View {
                     NavigationLink(value: "category-\(sh.id)") {
                         // One line: the category's icon in its colour beside its name — compact, so Home's twelve fit above.
                         HStack(spacing: 5) {
@@ -1164,7 +1189,7 @@ struct BuilderView: View {
                                 .lineLimit(1).minimumScaleFactor(0.7)
                         }
                         .padding(.horizontal, 4)
-                        .frame(maxWidth: .infinity, minHeight: shortScreen ? 38 : 40)
+                        .frame(maxWidth: .infinity, minHeight: max(38, (shortScreen ? 38 : 40) * k))
                         .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                         .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Color(hex: sh.hex).opacity(0.35), lineWidth: 1))
                         // How many helpers are inside, so nothing feels hidden (25 Nov redesign).
