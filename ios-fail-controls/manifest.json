@@ -5,13 +5,22 @@
         "configurationName" : "Test Scheme Action",
         "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
         "deviceName" : "iPhone Duo",
-        "exportedFileName" : "ACDF4210-46D2-465D-8A87-BA76467C7CA4.mp4",
+        "exportedFileName" : "2FBCC5B4-858F-41E5-8DCA-9E62383089F6.mp4",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Screen Recording 2026-11-29 at 11.51.40 PM.mp4",
-        "timestamp" : 1795996300.601
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-01 at 04.31.13 PM.mp4",
+        "timestamp" : 1796142673.325
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "BFA321D9-A9AF-4657-BFDB-114035F6BE30.txt",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "Spindump_0_8E1F1C2A-938B-48A6-BC6E-091F79BCC7A3.txt",
+        "timestamp" : 1796142746.927
       }
     ],
-    "testIdentifier" : "ToolControlsReachableTests/testNoToolControlIsCutOffAtTheRightEdge()",
-    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsUITests/ToolControlsReachableTests/testNoToolControlIsCutOffAtTheRightEdge"
+    "testIdentifier" : "ToolControlsReachableTests/testNoToolControlIsCutOffAtTheRightEdgePart4()",
+    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsUITests/ToolControlsReachableTests/testNoToolControlIsCutOffAtTheRightEdgePart4"
   }
 ]
