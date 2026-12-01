@@ -1,29 +1,5 @@
 == promise2 (results)
-Test Case '-[HandyToolsUITests.PromiseTests testBuildTabMakesToolsAndReminders]' passed (53.167 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testCelebrateOffersEveryFestivalAndTypedOnes]' passed (66.465 seconds).
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:1021: error: -[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame] : XCTAssertTrue failed - no smaller copy was made: Test run worked: no video from the last 24 hours could be made noticeably smaller without losing quality. [1 videos in the window (2 MB/2 s), 1 heavy | not worth it: 2078283 → 1093197 bytes]
-<unknown>:0: error: -[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame] : Failed to tap "smartrun-check-heavyVideos" Button: No matches found for first query match sequence: `Descendants matching type Button` -> `Elements matching predicate '"smartrun-check-heavyVideos" IN identifiers'`, given input App element pid: 6295
-Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' failed (139.535 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testHomeAndToolsTabsReachEveryTool]' passed (365.595 seconds).
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:845: error: -[HandyToolsUITests.PromiseTests testHomeCameraTakesAPhotoOrAVideo] : XCTAssertTrue failed
-<unknown>:0: error: -[HandyToolsUITests.PromiseTests testHomeCameraTakesAPhotoOrAVideo] : Failed to tap "homecam-video" Any: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"homecam-video" IN identifiers'`, given input App element pid: 15236
-Test Case '-[HandyToolsUITests.PromiseTests testHomeCameraTakesAPhotoOrAVideo]' failed (77.850 seconds).
-DIAG| after keep-share round 1: Done exists=true hittable=true; button hittable=true
-Test Case '-[HandyToolsUITests.PromiseTests testKeepShareKeepsDone]' passed (61.073 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testMadeCodesAreTestedOnTheFinish]' passed (69.942 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testMyDaySavesFirstThenOffersAShortMessage]' passed (42.666 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testPaperAutorunMakesOneSearchablePDFFromTwoPages]' passed (90.757 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testReceiptsAutorunReadsTodaysReceiptIntoTheSheet]' passed (50.164 seconds).
-DIAG| table first cells: ["Role", "Team", "Rate", "Openings", "Project Manager", "Salesforce", "$45", "1"]
-DIAG| after table-csv round 1: Done exists=true hittable=true; button hittable=true
-DIAG| after table-xlsx round 1: Done exists=true hittable=true; button hittable=true
-DIAG| after table-csv round 2: Done exists=true hittable=true; button hittable=true
-DIAG| after table-xlsx round 2: Done exists=true hittable=true; button hittable=true
-Test Case '-[HandyToolsUITests.PromiseTests testTableResultStaysOnScreenThroughTheShareSheet]' passed (108.120 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testTextToolsFinishOnTheTextScreen]' passed (22.702 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testVideoToolsCheckTheirPromiseOnTheFile]' passed (120.865 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testWatermarkToolsLetYouTypeYourOwnWords]' passed (47.751 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testWelcomeIsOneScreenAndOpensTheChosenTab]' passed (23.306 seconds).
-	 Executed 15 tests, with 4 failures (0 unexpected) in 1339.957 (1340.024) seconds
-	 Executed 15 tests, with 4 failures (0 unexpected) in 1339.957 (1340.033) seconds
-	 Executed 15 tests, with 4 failures (0 unexpected) in 1339.957 (1340.035) seconds
+Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' passed (160.208 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 160.208 (160.222) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 160.208 (160.224) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 160.208 (160.230) seconds
