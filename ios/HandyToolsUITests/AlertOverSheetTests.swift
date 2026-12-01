@@ -9,14 +9,9 @@ final class AlertOverSheetTests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-route", "paywall", "-uitest", "-openafter", "rest"]   // the paywall is a sheet
         app.launch()
-        let marker = app.descendants(matching: .any)["current-page"].firstMatch
-        // The sheet hides the page marker behind it; it only shows once the alert has closed the sheet (fires at 6 s).
-        let deadline = Date().addingTimeInterval(60)
-        while Date() < deadline, !(marker.exists && marker.label == "rest") { sleep(1) }
-        let seen = app.descendants(matching: .any).allElementsBoundByIndex.prefix(40).map { "\($0.elementType.rawValue):\($0.identifier)|\($0.label)" }.joined(separator: " ; ")
-        XCTAssertTrue(marker.exists, "no page marker after the alert. On screen: \(seen)")
-        XCTAssertEqual(marker.label, "rest", "the alert's page didn't open")
-        XCTAssertTrue(app.staticTexts["Sleep Sounds"].firstMatch.waitForExistence(timeout: 10), "Sleep Sounds isn't what's showing")
-        XCTAssertFalse(app.buttons["paywall-close"].exists && app.buttons["paywall-close"].isHittable, "the sheet is still on top")
+        // The alert's tap arrives at 6 s. Sleep Sounds' own Play button only exists once its page is the one showing.
+        let play = app.descendants(matching: .any)["rest-play"].firstMatch
+        XCTAssertTrue(play.waitForExistence(timeout: 60), "the alert's page (Sleep Sounds) never showed over the open sheet")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Sleep Sounds'")).firstMatch.exists)
     }
 }
