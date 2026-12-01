@@ -1,100 +1,67 @@
 Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' started.
 Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' exceeded execution time allowance of 4 minutes. The test may have hung; check Xcode's test report for additional diagnostics. If the test requires additional time, use -[XCTestCase executionTimeAllowance] or one of xcodebuild's command-line overrides.
 Test Case '-[HandyToolsUITests.PromiseTests testKeepShareKeepsDone]' started.
-    t =    23.07s         Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
-DIAG| share sheet still open after close attempt 1 (keep-share)
+    t =    29.11s         Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
+DIAG| share sheet still open after close attempt 2 (keep-share)
 DIAG| after keep-share round 1: Done exists=true hittable=true; button hittable=false
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:669: error: -[HandyToolsUITests.PromiseTests testKeepShareKeepsDone] : XCTAssertTrue failed - the page went blank after the Share sheet closed — keep-share can't be reached (round 1)
-Test Case '-[HandyToolsUITests.PromiseTests testKeepShareKeepsDone]' failed (62.228 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testKeepShareKeepsDone]' passed (88.319 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay]' started.
 DIAG| share sheet still open after close attempt 1 (table-csv)
 DIAG| after table-csv round 1: Done exists=true hittable=true; button hittable=false
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:669: error: -[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay] : XCTAssertTrue failed - the page went blank after the Share sheet closed — table-csv can't be reached (round 1)
-Test Case '-[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay]' failed (58.059 seconds).
-	 Executed 2 tests, with 2 failures (0 unexpected) in 120.288 (120.312) seconds
-	 Executed 2 tests, with 2 failures (0 unexpected) in 120.288 (120.317) seconds
-	 Executed 2 tests, with 2 failures (0 unexpected) in 120.288 (120.324) seconds
+Test Case '-[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay]' passed (85.934 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 174.253 (174.309) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 174.253 (174.317) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 174.253 (174.321) seconds
 == main thread when stuck
-HANG| 11:41:17 main thread busy in 119/144 samples
-HANG|     144 start  (in dyld)
-HANG|     144 start_sim  (in dyld_sim)
-HANG|     144 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  App.swift:0
-HANG|     144 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  /<compiler-generated>:0
-HANG|     144 static App.main()  (in SwiftUI)
-HANG|     144 runApp<A>(_:)  (in SwiftUI)
-HANG|     144 closure #1 in KitRendererCommon(_:)  (in SwiftUI)
-HANG|     144 UIApplicationMain  (in UIKitCore)
-HANG|     144 GSEventRunModal  (in GraphicsServices)
-HANG|     144 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation)
-HANG|     142 __CFRunLoopRun  (in CoreFoundation)
-HANG|     142 __CFRunLoopDoBlocks  (in CoreFoundation)
-HANG|     142 __CFRUNLOOP_IS_CALLING_OUT_TO_A_BLOCK__  (in CoreFoundation)
-HANG|     142 __XCTPerformOnMainRunLoop_block_invoke  (in XCTAutomationSupport)
-HANG|     142 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke  (in XCTAutomationSupport)
-HANG|     142 +[XCTRuntimeIssueContext captureIssuesWithContext:inScope:]  (in XCTAutomationSupport)
-HANG|     142 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke_2  (in XCTAutomationSupport)
-HANG|     142 -[XCTElementQuery _firstMatchingSnapshotForInput:transformersSubarrays:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport)
-HANG|     129 -[XCTElementQuery _firstMatchingSnapshotForInput:transformers:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport)
-HANG|     119 -[XCTFilteringTransformerIterator nextMatch]  (in XCTAutomationSupport)
-HANG|     119 -[NSComparisonPredicate evaluateWithObject:substitutionVariables:]  (in Foundation)
-HANG|     119 -[NSKeyPathExpression expressionValueWithObject:context:]  (in Foundation)
-HANG|     119 -[NSFunctionExpression expressionValueWithObject:context:]  (in Foundation)
-HANG|     119 -[NSObject(NSKeyValueCoding) valueForKey:]  (in Foundation)
-HANG| 11:42:13 main thread busy in 159/172 samples
-HANG|     172 start  (in dyld)
-HANG|     172 start_sim  (in dyld_sim)
-HANG|     172 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  App.swift:0
-HANG|     172 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  /<compiler-generated>:0
-HANG|     172 static App.main()  (in SwiftUI)
-HANG|     172 runApp<A>(_:)  (in SwiftUI)
-HANG|     172 closure #1 in KitRendererCommon(_:)  (in SwiftUI)
-HANG|     172 UIApplicationMain  (in UIKitCore)
-HANG|     172 GSEventRunModal  (in GraphicsServices)
-HANG|     172 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation)
-HANG|     172 __CFRunLoopRun  (in CoreFoundation)
-HANG|     172 __CFRunLoopDoBlocks  (in CoreFoundation)
-HANG|     172 __CFRUNLOOP_IS_CALLING_OUT_TO_A_BLOCK__  (in CoreFoundation)
-HANG|     172 __XCTPerformOnMainRunLoop_block_invoke  (in XCTAutomationSupport)
-HANG|     172 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke  (in XCTAutomationSupport)
-HANG|     172 +[XCTRuntimeIssueContext captureIssuesWithContext:inScope:]  (in XCTAutomationSupport)
-HANG|     172 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke_2  (in XCTAutomationSupport)
-HANG|     172 -[XCTElementQuery _firstMatchingSnapshotForInput:transformersSubarrays:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport)
-HANG|     160 -[XCTElementQuery _firstMatchingSnapshotForInput:transformers:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport)
-HANG|     160 -[XCTFilteringTransformerIterator nextMatch]  (in XCTAutomationSupport)
-HANG|     160 -[NSComparisonPredicate evaluateWithObject:substitutionVariables:]  (in Foundation)
-HANG|     160 -[NSKeyPathExpression expressionValueWithObject:context:]  (in Foundation)
-HANG|     160 -[NSFunctionExpression expressionValueWithObject:context:]  (in Foundation)
-HANG|     159 -[NSObject(NSKeyValueCoding) valueForKey:]  (in Foundation)
-HANG| 11:43:46 main thread busy in 64/100 samples
-HANG|     100 start  (in dyld)
-HANG|     100 start_sim  (in dyld_sim)
-HANG|     100 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  App.swift:0
-HANG|     100 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  /<compiler-generated>:0
-HANG|     100 static App.main()  (in SwiftUI)
-HANG|     100 runApp<A>(_:)  (in SwiftUI)
-HANG|     100 closure #1 in KitRendererCommon(_:)  (in SwiftUI)
-HANG|     100 UIApplicationMain  (in UIKitCore)
-HANG|     100 GSEventRunModal  (in GraphicsServices)
-HANG|     100 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation)
-HANG|      88 __CFRunLoopRun  (in CoreFoundation)
-HANG|      88 __CFRunLoopDoBlocks  (in CoreFoundation)
-HANG|      88 __CFRUNLOOP_IS_CALLING_OUT_TO_A_BLOCK__  (in CoreFoundation)
-HANG|      88 __XCTPerformOnMainRunLoop_block_invoke  (in XCTAutomationSupport)
-HANG|      88 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke  (in XCTAutomationSupport)
-HANG|      88 +[XCTRuntimeIssueContext captureIssuesWithContext:inScope:]  (in XCTAutomationSupport)
-HANG|      88 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke_2  (in XCTAutomationSupport)
-HANG|      88 -[XCTElementQuery _firstMatchingSnapshotForInput:transformersSubarrays:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport)
-HANG|      82 -[XCTElementQuery _firstMatchingSnapshotForInput:transformers:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport)
-HANG|      64 -[XCTFilteringTransformerIterator nextMatch]  (in XCTAutomationSupport)
-HANG| 11:44:35 main thread busy in 174/174 samples
-HANG|     174 start  (in dyld)
-HANG|     174 start_sim  (in dyld_sim)
-HANG|     174 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  App.swift:0
-HANG|     174 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  /<compiler-generated>:0
-HANG|     174 static App.main()  (in SwiftUI)
-HANG|     174 runApp<A>(_:)  (in SwiftUI)
-HANG|     174 closure #1 in KitRendererCommon(_:)  (in SwiftUI)
-HANG|     174 UIApplicationMain  (in UIKitCore)
-HANG|     174 GSEventRunModal  (in GraphicsServices)
-HANG|     174 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation)
+HANG| 12:29:11 main thread busy in 114/140 samples
+HANG|     140 start  (in dyld)
+HANG|     140 start_sim  (in dyld_sim)
+HANG|     140 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  App.swift:0
+HANG|     140 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  /<compiler-generated>:0
+HANG|     140 static App.main()  (in SwiftUI)
+HANG|     140 runApp<A>(_:)  (in SwiftUI)
+HANG|     140 closure #1 in KitRendererCommon(_:)  (in SwiftUI)
+HANG|     140 UIApplicationMain  (in UIKitCore)
+HANG|     140 GSEventRunModal  (in GraphicsServices)
+HANG|     140 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation)
+HANG|     140 __CFRunLoopRun  (in CoreFoundation)
+HANG|     140 __CFRunLoopDoBlocks  (in CoreFoundation)
+HANG|     140 __CFRUNLOOP_IS_CALLING_OUT_TO_A_BLOCK__  (in CoreFoundation)
+HANG|     140 __XCTPerformOnMainRunLoop_block_invoke  (in XCTAutomationSupport)
+HANG|     140 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke  (in XCTAutomationSupport)
+HANG|     140 +[XCTRuntimeIssueContext captureIssuesWithContext:inScope:]  (in XCTAutomationSupport)
+HANG|     140 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke_2  (in XCTAutomationSupport)
+HANG|     140 -[XCTElementQuery _firstMatchingSnapshotForInput:transformersSubarrays:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport)
+HANG|     124 -[XCTElementQuery _firstMatchingSnapshotForInput:transformers:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport)
+HANG|     114 -[XCTFilteringTransformerIterator nextMatch]  (in XCTAutomationSupport)
+HANG|     114 -[NSComparisonPredicate evaluateWithObject:substitutionVariables:]  (in Foundation)
+HANG|     114 -[NSKeyPathExpression expressionValueWithObject:context:]  (in Foundation)
+HANG|     114 -[NSFunctionExpression expressionValueWithObject:context:]  (in Foundation)
+HANG|     114 -[NSObject(NSKeyValueCoding) valueForKey:]  (in Foundation)
+HANG| 12:34:26 main thread busy in 135/211 samples
+HANG|     211 start  (in dyld)
+HANG|     211 start_sim  (in dyld_sim)
+HANG|     211 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  App.swift:0
+HANG|     211 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  /<compiler-generated>:0
+HANG|     211 static App.main()  (in SwiftUI)
+HANG|     211 runApp<A>(_:)  (in SwiftUI)
+HANG|     211 closure #1 in KitRendererCommon(_:)  (in SwiftUI)
+HANG|     211 UIApplicationMain  (in UIKitCore)
+HANG|     211 GSEventRunModal  (in GraphicsServices)
+HANG|     211 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation)
+HANG|     189 __CFRunLoopRun  (in CoreFoundation)
+HANG|     189 __CFRunLoopDoBlocks  (in CoreFoundation)
+HANG|     189 __CFRUNLOOP_IS_CALLING_OUT_TO_A_BLOCK__  (in CoreFoundation)
+HANG|     187 __XCTPerformOnMainRunLoop_block_invoke  (in XCTAutomationSupport)
+HANG|     182 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke  (in XCTAutomationSupport)
+HANG|     182 +[XCTRuntimeIssueContext captureIssuesWithContext:inScope:]  (in XCTAutomationSupport)
+HANG|     182 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke_2  (in XCTAutomationSupport)
+HANG|     182 -[XCTElementQuery _firstMatchingSnapshotForInput:transformersSubarrays:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport)
+HANG|     181 -[XCTElementQuery _firstMatchingSnapshotForInput:transformers:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport)
+HANG|     155 -[XCTFilteringTransformerIterator nextMatch]  (in XCTAutomationSupport)
+HANG|     136 -[NSComparisonPredicate evaluateWithObject:substitutionVariables:]  (in Foundation)
+HANG|     136 -[NSKeyPathExpression expressionValueWithObject:context:]  (in Foundation)
+HANG|     136 -[NSFunctionExpression expressionValueWithObject:context:]  (in Foundation)
+HANG|     135 -[NSObject(NSKeyValueCoding) valueForKey:]  (in Foundation)
+HANG|     135 _NSGetUnsignedLongLongValueWithMethod  (in Foundation)
 == crash reports
