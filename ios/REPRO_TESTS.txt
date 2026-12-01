@@ -1,1 +1,3 @@
-HandyToolsUITests/AlertOverSheetTests
+HandyToolsUITests/PromiseTests/testTableShareLinkTheOldWay
+HandyToolsUITests/PromiseTests/testKeepShareKeepsDone
+HandyToolsUITests/PromiseTests/testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame

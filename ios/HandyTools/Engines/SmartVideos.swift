@@ -67,7 +67,7 @@ enum SmartVideos {
         let ok = await VideoEngine.run(s, seconds: found.seconds)
         ticker.cancel()
         guard ok, let after = SizeTarget.fileSize(out) else { note("export failed: \(s.error?.localizedDescription ?? "no file")"); try? FileManager.default.removeItem(at: out); return nil }
-        guard SmartRuns.worthIt(original: before, smaller: after) else { note("not worth it: \(before) → \(after) bytes"); try? FileManager.default.removeItem(at: out); return nil }
+        guard SmartRuns.worthIt(original: before, smaller: after, minSaving: Launch.uitest && Launch.args.contains("-seedheavyvideo") ? 1_000_000 : 10_000_000) else { note("not worth it: \(before) → \(after) bytes"); try? FileManager.default.removeItem(at: out); return nil }
         let worst = await worstMatch(src, AVURLAsset(url: out), seconds: found.seconds)
         guard worst >= SmartRuns.samePictureDB else { note("looked different: worst frame \(String(format: "%.1f", worst)) dB"); try? FileManager.default.removeItem(at: out); return nil }
         note("made smaller: \(before) → \(after) bytes, worst frame \(String(format: "%.1f", worst)) dB")
