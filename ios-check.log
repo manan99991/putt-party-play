@@ -23,43 +23,43 @@ Fetching from https://github.com/tsolomko/SWCompression
 
 Fetching from https://github.com/tsolomko/BitByteData
 
-Fetching from https://github.com/vector-im/ogg-swift.git
-
 Fetching from https://github.com/vector-im/opus-swift
 
-Creating working copy of package ‘swift-ogg’
-
-Checking out main (a00a22b) of package ‘swift-ogg’
-
-Creating working copy of package ‘BitByteData’
-
-Checking out 2.0.4 of package ‘BitByteData’
-
-Creating working copy of package ‘SWCompression’
-
-Checking out 4.8.6 of package ‘SWCompression’
+Fetching from https://github.com/vector-im/ogg-swift.git
 
 Creating working copy of package ‘opus-swift’
 
 Checking out 0.8.4 of package ‘opus-swift’
 
+Creating working copy of package ‘swift-ogg’
+
+Checking out main (a00a22b) of package ‘swift-ogg’
+
+Creating working copy of package ‘SWCompression’
+
+Checking out 4.8.6 of package ‘SWCompression’
+
 Creating working copy of package ‘ogg-swift’
 
 Checking out 0.8.3 of package ‘ogg-swift’
+
+Creating working copy of package ‘BitByteData’
+
+Checking out 2.0.4 of package ‘BitByteData’
 
 
 Resolved source packages:
   Unrar: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar
   TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
-  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
-  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
-  YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
   SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
+  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
   SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
   YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
+  YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
+  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
 
-resolved source packages: Unrar, TFLite, StbVorbis, BitByteData, YbridOgg, SwiftOGG, SWCompression, YbridOpus
+resolved source packages: Unrar, TFLite, SwiftOGG, BitByteData, SWCompression, YbridOpus, YbridOgg, StbVorbis
 == build.log (errors)
-2026-12-01 07:04:51.215070+0000 HandyTools[17693:57019] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNConnectionErrorDomain Code=1014 "LNConnectionErrorCodeOperationFailure" UserInfo={NSLocalizedDescription=LNConnectionErrorCodeOperationFailure}
-2026-12-01 07:07:14.744005+0000 HandyTools[17693:72115] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105d9f3e0> connection from pid 17693 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105d9f3e0> connection from pid 17693 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
-2026-12-01 07:07:14.754481+0000 HandyTools[17693:72904] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105d9f8e0> connection from pid 17693 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105d9f8e0> connection from pid 17693 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+2026-12-01 07:29:27.287096+0000 HandyTools[16339:55927] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNConnectionErrorDomain Code=1014 "LNConnectionErrorCodeOperationFailure" UserInfo={NSLocalizedDescription=LNConnectionErrorCodeOperationFailure}
+*** If you believe this error represents a bug, please attach the result bundle at /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Logs/Test/Test-HandyTools-2026.12.01_07-16-27-+0000.xcresult
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/AlertOverSheetTests.swift:16: error: -[HandyToolsUITests.AlertOverSheetTests testAlertForSleepSoundsShowsItsPageOverAnOpenSheet] : XCTAssertTrue failed - the sheet never closed, so the alert's page never showed
