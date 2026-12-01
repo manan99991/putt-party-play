@@ -1,2 +1,3 @@
 HandyToolsTests/SummaryQualityTests
+HandyToolsTests/SummaryEngineTests
 HandyToolsTests/ChainRunnerTests
