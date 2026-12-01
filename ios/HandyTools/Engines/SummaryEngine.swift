@@ -32,7 +32,8 @@ enum SummaryEngine {
     /// Splits the model's answer into sentences, drops bullets and empty lines, and keeps at most `count` real ones.
     static func clean(_ out: String, count: Int) -> [String] {
         let lines = out.components(separatedBy: .newlines).map { $0.trimmingCharacters(in: CharacterSet(charactersIn: " *-•\t0123456789.)")) }.filter { !$0.isEmpty }
-        let sents = lines.flatMap { TextTools.sentences($0) }.filter { $0.split(separator: " ").count >= 4 }
-        return Array(sents.prefix(count))
+        var sents: [String] = []
+        for line in lines { for piece in TextTools.sentences(line) where piece.split(separator: " ").count >= 4 { sents.append(piece) } }
+        return Array(sents[0..<min(count, sents.count)])
     }
 }
