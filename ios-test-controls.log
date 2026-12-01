@@ -1,6 +1,1 @@
 == controls (results)
-<unknown>:0: error: -[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart4] : Failed to get background assertion for target app with pid 53585: Timed out while acquiring background assertion.
-Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart4]' failed (76.083 seconds).
-	 Executed 1 test, with 1 failure (0 unexpected) in 76.083 (76.193) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 76.083 (76.199) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 76.083 (76.205) seconds
