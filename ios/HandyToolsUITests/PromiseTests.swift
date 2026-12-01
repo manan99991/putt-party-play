@@ -1006,11 +1006,13 @@ final class PromiseTests: XCTestCase {
         XCTAssertTrue(any["seed-done"].firstMatch.waitForExistence(timeout: 180), "the test clip never reached the photo library")
         if !test.isHittable { app.swipeUp() }
         test.tap()
-        let check = any["smartrun-check-heavyVideos"].firstMatch
-        let note = any["smartruns-note"].firstMatch
+        // 1 Dec: asked of the whole screen ("any"), every 5 s poll walked a huge tree and the test runner spent the whole
+        // wait inside those queries (CI showed it busy in 114 of 140 samples). Ask for the exact kind of element instead.
+        let check = app.buttons["smartrun-check-heavyVideos"].firstMatch
+        let note = app.staticTexts["smartruns-note"].firstMatch
         // Making a 1080p clip smaller on a simulator is slow: wait for the result, or for the run to say why not.
         let deadline = Date().addingTimeInterval(600)
-        while Date() < deadline, !check.exists, !(note.exists && note.label.contains("Test run")) { sleep(5) }
+        while Date() < deadline, !check.exists, !(note.exists && note.label.contains("Test run")) { sleep(10) }
         XCTAssertTrue(check.exists, "no smaller copy was made: \(note.exists ? note.label : "no message")")
         // 30 Nov full run: one blind swipe could carry the button past the top (the page then drops it). Bring it into
         // view a step at a time, back down if it went past.
