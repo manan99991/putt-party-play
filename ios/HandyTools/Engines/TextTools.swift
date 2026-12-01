@@ -63,19 +63,57 @@ enum TextTools {
         return out
     }
 
-    /// Extractive summary: score sentences by content-word frequency, keep the top `count` in original order.
+    /// Extractive summary. Rebuilt 1 Dec after a 2,090-word recording came back as "Right. Right? Right? Um, you know." —
+    /// the old score was the AVERAGE frequency per word, so a one-word sentence of the most repeated word won. Now:
+    /// only full sentences are candidates, filler words never count as topics, a sentence scores by the distinct topic
+    /// words it carries (not an average), and a pick that repeats one already chosen is skipped.
     static func summarize(_ text: String, sentences count: Int = 3) -> [String] {
         let sents = sentences(text)
         guard sents.count > count else { return sents }
+        func wc(_ s: String) -> Int { s.split { $0.isWhitespace }.count }
+        // Candidates: real sentences. Speech is full of one-word replies ("Right?", "Okay.") that are never the point.
+        var minWords = 8
+        var pool = sents.indices.filter { wc(sents[$0]) >= minWords }
+        if pool.count < count { minWords = 5; pool = sents.indices.filter { wc(sents[$0]) >= minWords } }
+        if pool.count < count { pool = Array(sents.indices) }
         var freq: [String: Int] = [:]
         for w in words(text) { freq[w, default: 0] += 1 }
-        let scored = sents.enumerated().map { i, s -> (Int, Double) in
-            let ws = words(s); guard !ws.isEmpty else { return (i, 0) }
-            let score = ws.reduce(0.0) { $0 + Double(freq[$1] ?? 0) } / Double(ws.count) * (i == 0 ? 1.3 : 1.0)   // lead sentence bonus
-            return (i, score)
+        func topics(_ s: String) -> Set<String> { Set(words(s).filter { !fillers.contains($0) }) }
+        let maxF = Double(freq.values.max() ?? 1)
+        func score(_ i: Int) -> Double {
+            let t = topics(sents[i]); guard !t.isEmpty else { return 0 }
+            // A word said 40 times is a habit, not a topic: dampen with log so no word dominates.
+            let sum = t.reduce(0.0) { $0 + log(1 + Double(freq[$1] ?? 0)) / log(1 + maxF) }
+            let n = Double(wc(sents[i]))
+            let lengthFit = n > 45 ? 45 / n : 1            // rambling run-ons are poor summary lines
+            let lead = i < max(1, sents.count / 10) ? 1.15 : 1.0
+            return sum / sqrt(max(n, 1)) * lengthFit * lead
         }
-        let keep = Set(scored.sorted { $0.1 > $1.1 }.prefix(count).map(\.0))
-        return sents.enumerated().filter { keep.contains($0.offset) }.map(\.element)
+        var chosen: [Int] = []
+        for i in pool.sorted(by: { score($0) > score($1) }) {
+            if chosen.count == count { break }
+            let ti = topics(sents[i])
+            let repeats = chosen.contains { j in
+                let tj = topics(sents[j]); let inter = ti.intersection(tj).count
+                return Double(inter) / Double(max(1, min(ti.count, tj.count))) > 0.6 }
+            if !repeats { chosen.append(i) }
+        }
+        // Not enough distinct ones (very repetitive talk): top up with the best remaining.
+        for i in pool.sorted(by: { score($0) > score($1) }) where chosen.count < count && !chosen.contains(i) { chosen.append(i) }
+        return chosen.sorted().map { tidySpoken(sents[$0]) }
+    }
+
+    /// Words that are talk-habit, not subject matter.
+    static let fillers: Set<String> = ["right", "okay", "yeah", "know", "really", "going", "think", "said", "well", "actually", "basically", "kind", "mean", "stuff", "thing", "things", "something", "anyway", "anyways", "sorry", "thanks", "thank", "yes", "sure", "gonna", "want", "guys", "look", "maybe", "pretty", "much", "even", "back", "forth", "still", "want"]
+
+    /// Drops spoken throat-clearing from the front of a picked sentence ("Um, so, okay. …" → the sentence itself).
+    static func tidySpoken(_ s: String) -> String {
+        var t = s.trimmingCharacters(in: .whitespacesAndNewlines)
+        let lead = #"^((um+|uh+|er|ah|hmm|so|and|but|well|okay|ok|right|yeah|like|you know|i mean|basically|actually)[,\s]+)+"#
+        if let r = t.range(of: lead, options: [.regularExpression, .caseInsensitive]), t.distance(from: r.upperBound, to: t.endIndex) > 12 { t.removeSubrange(r) }
+        t = t.replacingOccurrences(of: #"\b(um+|uh+),?\s*"#, with: "", options: [.regularExpression, .caseInsensitive])
+        t = t.replacingOccurrences(of: #" {2,}"#, with: " ", options: .regularExpression)
+        return capitalizeSentences(t)
     }
 
     /// Lines that read like tasks ("need to", "remember to", "by Friday", imperative verbs).
