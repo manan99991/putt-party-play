@@ -838,11 +838,15 @@ final class PromiseTests: XCTestCase {
         XCTAssertTrue(suggested.waitForExistence(timeout: 25), "no photo options after taking a photo")
         let s1 = XCTAttachment(screenshot: app.screenshot()); s1.name = "after a photo"; s1.lifetime = .keepAlways; add(s1)
         // The sheet doesn't always go on the first swipe on a busy simulator; swipe again until Home is back.
-        for _ in 0..<4 where !cam.waitForExistence(timeout: 5) { app.swipeDown(velocity: .fast) }
-        XCTAssertTrue(cam.waitForExistence(timeout: 10), "the photo options didn't close")
+        // 1 Dec: the camera button also exists while the sheet is still open over Home, so "it exists" proved nothing and the
+        // next tap landed on the sheet. Wait until the sheet itself is gone and the button can really be tapped.
+        for _ in 0..<5 where any["guide-suggested"].firstMatch.exists { app.swipeDown(velocity: .fast); sleep(2) }
+        XCTAssertFalse(any["guide-suggested"].firstMatch.exists, "the photo options didn't close")
+        XCTAssertTrue(cam.waitForExistence(timeout: 15) && cam.isHittable, "Home's camera button isn't back")
         // A video.
         cam.tap()
-        XCTAssertTrue(any["homecam-video"].firstMatch.waitForExistence(timeout: 10))
+        XCTAssertTrue(any["homecam-shutter"].firstMatch.waitForExistence(timeout: 25), "the camera didn't open the second time")
+        XCTAssertTrue(any["homecam-video"].firstMatch.waitForExistence(timeout: 15))
         any["homecam-video"].firstMatch.tap()
         any["homecam-shutter"].firstMatch.tap()   // start
         sleep(1)
