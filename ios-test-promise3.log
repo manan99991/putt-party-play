@@ -1,5 +1,13 @@
 == promise3 (results)
-Test Case '-[HandyToolsUITests.PromiseTests testBusinessMilesAndPriceListWork]' passed (119.434 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 119.434 (119.487) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 119.434 (119.494) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 119.434 (119.498) seconds
+Test Case '-[HandyToolsUITests.PromiseTests testAppleContactCardAlwaysCloses]' passed (82.890 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testAudioToolsOfferMyVideos]' passed (122.232 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessMilesAndPriceListWork]' passed (73.619 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessTabShowsOnlyWhenOnAndItsJobsOpen]' passed (44.255 seconds).
+DIAG| Done buttons: 1 — ["(20.0, 6.0, 75.66666666666667, 44.0) hittable=true value=Optional(taps 0 touches 0)"]
+DIAG| nav bars: [] window=(0.0, 0.0, 466.0, 678.0)
+Test Case '-[HandyToolsUITests.PromiseTests testDoneStaysWhenTheResultIsScrolled]' passed (38.205 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHomeCameraSuggestsWhatToDoWithThePicture]' passed (69.611 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOneScreenWithTwelveTools]' passed (78.379 seconds).
+<unknown>:0: error: -[HandyToolsUITests.PromiseTests testIDCopyToolsFinishOnTheIDCopyScreen] : Failed to terminate com.tenzy.toolkit:18005: Failed to terminate com.tenzy.toolkit:0
+Test Case '-[HandyToolsUITests.PromiseTests testIDCopyToolsFinishOnTheIDCopyScreen]' failed (188.660 seconds).
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:1048: error: -[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt] : XCTAssertTrue failed - no clip was made ready: Test run worked: no clips from the last 24 hours between 4 seconds and 3 minutes.
