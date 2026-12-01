@@ -1,48 +1,220 @@
 Test Case '-[HandyToolsUITests.ResultPageTests testToolPages1]' started.
-RESULTPAGE studio: ok — 0 share button(s), 69s
-RESULTPAGE procam: ok — 0 share button(s), 54s
-RESULTPAGE video: ok — 0 share button(s), 53s
-RESULTPAGE formatfix: ok — 0 share button(s), 52s
-RESULTPAGE fitit: ok — 0 share button(s), 52s
-RESULTPAGE scrub: ok — 0 share button(s), 49s
+DIAG| studio step 3 start: Share sheet in tree=false
+DIAG| studio after swipe 1: Share sheet in tree=false
+DIAG| studio after swipe 2: Share sheet in tree=false
+DIAG| studio after swipe 3: Share sheet in tree=false
+DIAG| studio after the scroll rests: Share sheet in tree=false
+RESULTPAGE studio: ok — 0 share button(s), 79s
+DIAG| procam step 3 start: Share sheet in tree=false
+DIAG| procam after swipe 1: Share sheet in tree=false
+DIAG| procam after swipe 2: Share sheet in tree=false
+DIAG| procam after swipe 3: Share sheet in tree=false
+DIAG| procam after the scroll rests: Share sheet in tree=false
+RESULTPAGE procam: ok — 0 share button(s), 69s
+DIAG| video step 3 start: Share sheet in tree=false
+DIAG| video after swipe 1: Share sheet in tree=false
+DIAG| video after swipe 2: Share sheet in tree=false
+DIAG| video after swipe 3: Share sheet in tree=false
+DIAG| video after the scroll rests: Share sheet in tree=false
+RESULTPAGE video: ok — 0 share button(s), 73s
+DIAG| formatfix step 3 start: Share sheet in tree=false
+DIAG| formatfix after swipe 1: Share sheet in tree=false
+DIAG| formatfix after swipe 2: Share sheet in tree=false
+DIAG| formatfix after swipe 3: Share sheet in tree=false
+DIAG| formatfix after the scroll rests: Share sheet in tree=false
+RESULTPAGE formatfix: ok — 0 share button(s), 68s
+DIAG| fitit step 3 start: Share sheet in tree=false
+DIAG| fitit after swipe 1: Share sheet in tree=false
+DIAG| fitit after swipe 2: Share sheet in tree=false
+DIAG| fitit after swipe 3: Share sheet in tree=false
+DIAG| fitit after the scroll rests: Share sheet in tree=false
+RESULTPAGE fitit: ok — 0 share button(s), 69s
+DIAG| scrub step 3 start: Share sheet in tree=false
+DIAG| scrub after swipe 1: Share sheet in tree=false
+DIAG| scrub after swipe 2: Share sheet in tree=false
+DIAG| scrub after swipe 3: Share sheet in tree=false
+DIAG| scrub after the scroll rests: Share sheet in tree=false
+RESULTPAGE scrub: ok — 0 share button(s), 76s
 DIAG| identify share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
-RESULTPAGE identify: ok — 1 share button(s), 71s
-RESULTPAGE stitch: ok — 0 share button(s), 50s
-RESULTPAGE qrwifi: ok — 0 share button(s), 50s
-RESULTPAGE cleaner: ok — 0 share button(s), 50s
+DIAG| identify step 3 start: Share sheet in tree=false
+DIAG| identify after swipe 1: Share sheet in tree=false
+DIAG| identify after swipe 2: Share sheet in tree=false
+DIAG| identify after swipe 3: Share sheet in tree=false
+DIAG| identify after the scroll rests: Share sheet in tree=false
+RESULTPAGE identify: ok — 1 share button(s), 95s
+DIAG| stitch step 3 start: Share sheet in tree=false
+DIAG| stitch after swipe 1: Share sheet in tree=false
+DIAG| stitch after swipe 2: Share sheet in tree=false
+DIAG| stitch after swipe 3: Share sheet in tree=false
+DIAG| stitch after the scroll rests: Share sheet in tree=false
+RESULTPAGE stitch: ok — 0 share button(s), 67s
+DIAG| qrwifi step 3 start: Share sheet in tree=false
+DIAG| qrwifi after swipe 1: Share sheet in tree=false
+DIAG| qrwifi after swipe 2: Share sheet in tree=false
+DIAG| qrwifi after swipe 3: Share sheet in tree=false
+DIAG| qrwifi after the scroll rests: Share sheet in tree=false
+RESULTPAGE qrwifi: ok — 0 share button(s), 63s
+DIAG| cleaner step 3 start: Share sheet in tree=false
+DIAG| cleaner after swipe 1: Share sheet in tree=false
+DIAG| cleaner after swipe 2: Share sheet in tree=false
+DIAG| cleaner after swipe 3: Share sheet in tree=false
+DIAG| cleaner after the scroll rests: Share sheet in tree=false
+RESULTPAGE cleaner: ok — 0 share button(s), 64s
 RESULTPAGE scan: 'Export' opened no Share sheet
-RESULTPAGE scan: ok — 1 share button(s), 63s
-DIAG| datagrab share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
-RESULTPAGE datagrab: ok — 1 share button(s), 67s
-RESULTPAGE pdfredact: ok — 0 share button(s), 44s
-RESULTPAGE sorted: ok — 0 share button(s), 51s
-RESULTPAGE memory: ok — 0 share button(s), 50s
-RESULTPAGE warranty: FAILED — tapping 'Cancel' didn't leave the page — 0 share button(s), 61s
-RESULTPAGE textstudio: ok — 0 share button(s), 50s
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:159: error: -[HandyToolsUITests.ResultPageTests testToolPages1] : XCTAssertTrue failed - Result pages that broke:
-Test Case '-[HandyToolsUITests.ResultPageTests testToolPages1]' failed (963.103 seconds).
+DIAG| scan 'Export': Share sheet opened late (10–30 s after the tap)=false
+DIAG| scan step 3 start: Share sheet in tree=false
+DIAG| scan after swipe 1: Share sheet in tree=false
+DIAG| scan after swipe 2: Share sheet in tree=false
+DIAG| scan after swipe 3: Share sheet in tree=false
+DIAG| scan after the scroll rests: Share sheet in tree=false
+RESULTPAGE scan: ok — 1 share button(s), 142s
+DIAG| datagrab share sheet still up after ✕ at (9.0, 486.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
+DIAG| datagrab step 3 start: Share sheet in tree=false
+DIAG| datagrab after swipe 1: Share sheet in tree=false
+DIAG| datagrab after swipe 2: Share sheet in tree=false
+DIAG| datagrab after swipe 3: Share sheet in tree=false
+DIAG| datagrab after the scroll rests: Share sheet in tree=false
+RESULTPAGE datagrab: ok — 1 share button(s), 240s
+DIAG| pdfredact step 3 start: Share sheet in tree=false
+DIAG| pdfredact after swipe 1: Share sheet in tree=false
+DIAG| pdfredact after swipe 2: Share sheet in tree=false
+DIAG| pdfredact after swipe 3: Share sheet in tree=false
+DIAG| pdfredact after the scroll rests: Share sheet in tree=false
+RESULTPAGE pdfredact: ok — 0 share button(s), 58s
+DIAG| sorted step 3 start: Share sheet in tree=false
+DIAG| sorted after swipe 1: Share sheet in tree=false
+DIAG| sorted after swipe 2: Share sheet in tree=false
+DIAG| sorted after swipe 3: Share sheet in tree=false
+DIAG| sorted after the scroll rests: Share sheet in tree=false
+RESULTPAGE sorted: ok — 0 share button(s), 66s
+DIAG| memory step 3 start: Share sheet in tree=false
+DIAG| memory after swipe 1: Share sheet in tree=false
+DIAG| memory after swipe 2: Share sheet in tree=false
+DIAG| memory after swipe 3: Share sheet in tree=false
+DIAG| memory after the scroll rests: Share sheet in tree=false
+RESULTPAGE memory: ok — 0 share button(s), 61s
+DIAG| warranty step 3 start: Share sheet in tree=false
+DIAG| warranty after swipe 1: Share sheet in tree=false
+DIAG| warranty after swipe 2: Share sheet in tree=false
+DIAG| warranty after swipe 3: Share sheet in tree=false
+DIAG| warranty after the scroll rests: Share sheet in tree=false
+RESULTPAGE warranty: 'Cancel' closed the sheet and went back to the page underneath
+RESULTPAGE warranty: ok — 0 share button(s), 65s
+DIAG| textstudio step 3 start: Share sheet in tree=false
+DIAG| textstudio after swipe 1: Share sheet in tree=false
+DIAG| textstudio after swipe 2: Share sheet in tree=false
+DIAG| textstudio after swipe 3: Share sheet in tree=false
+DIAG| textstudio after the scroll rests: Share sheet in tree=false
+RESULTPAGE textstudio: ok — 0 share button(s), 62s
+Test Case '-[HandyToolsUITests.ResultPageTests testToolPages1]' passed (1478.977 seconds).
 Test Case '-[HandyToolsUITests.ResultPageTests testToolPages2]' started.
 DIAG| thinking share sheet still up after ✕ at (9.0, 501.0, 384.0, 364.0) hittable=true pageButtonHittable=false; its buttons: []
-RESULTPAGE thinking: ok — 1 share button(s), 87s
-RESULTPAGE medreminder: ok — 0 share button(s), 50s
-RESULTPAGE pricewatch: ok — 0 share button(s), 50s
-RESULTPAGE planner: ok — 0 share button(s), 50s
-RESULTPAGE brief: ok — 0 share button(s), 50s
-RESULTPAGE daydiary: ok — 0 share button(s), 50s
-RESULTPAGE untangle: ok — 0 share button(s), 50s
-RESULTPAGE menu: ok — 0 share button(s), 50s
-RESULTPAGE cards: ok — 0 share button(s), 50s
-RESULTPAGE pdfannotate: ok — 0 share button(s), 44s
-RESULTPAGE pdfconvert: ok — 0 share button(s), 53s
-RESULTPAGE pdfpages: ok — 0 share button(s), 51s
-RESULTPAGE pdfsign: ok — 0 share button(s), 50s
+DIAG| thinking step 3 start: Share sheet in tree=false
+DIAG| thinking after swipe 1: Share sheet in tree=false
+DIAG| thinking after swipe 2: Share sheet in tree=false
+DIAG| thinking after swipe 3: Share sheet in tree=false
+DIAG| thinking after the scroll rests: Share sheet in tree=false
+RESULTPAGE thinking: ok — 1 share button(s), 103s
+DIAG| medreminder step 3 start: Share sheet in tree=false
+DIAG| medreminder after swipe 1: Share sheet in tree=false
+DIAG| medreminder after swipe 2: Share sheet in tree=false
+DIAG| medreminder after swipe 3: Share sheet in tree=false
+DIAG| medreminder after the scroll rests: Share sheet in tree=false
+RESULTPAGE medreminder: ok — 0 share button(s), 59s
+DIAG| pricewatch step 3 start: Share sheet in tree=false
+DIAG| pricewatch after swipe 1: Share sheet in tree=false
+DIAG| pricewatch after swipe 2: Share sheet in tree=false
+DIAG| pricewatch after swipe 3: Share sheet in tree=false
+DIAG| pricewatch after the scroll rests: Share sheet in tree=false
+RESULTPAGE pricewatch: ok — 0 share button(s), 61s
+DIAG| planner step 3 start: Share sheet in tree=false
+DIAG| planner after swipe 1: Share sheet in tree=false
+DIAG| planner after swipe 2: Share sheet in tree=false
+DIAG| planner after swipe 3: Share sheet in tree=false
+DIAG| planner after the scroll rests: Share sheet in tree=false
+RESULTPAGE planner: ok — 0 share button(s), 60s
+DIAG| brief step 3 start: Share sheet in tree=false
+DIAG| brief after swipe 1: Share sheet in tree=false
+DIAG| brief after swipe 2: Share sheet in tree=false
+DIAG| brief after swipe 3: Share sheet in tree=false
+DIAG| brief after the scroll rests: Share sheet in tree=false
+RESULTPAGE brief: ok — 0 share button(s), 65s
+DIAG| daydiary step 3 start: Share sheet in tree=false
+DIAG| daydiary after swipe 1: Share sheet in tree=false
+DIAG| daydiary after swipe 2: Share sheet in tree=false
+DIAG| daydiary after swipe 3: Share sheet in tree=false
+DIAG| daydiary after the scroll rests: Share sheet in tree=false
+RESULTPAGE daydiary: ok — 0 share button(s), 60s
+DIAG| untangle step 3 start: Share sheet in tree=false
+DIAG| untangle after swipe 1: Share sheet in tree=false
+DIAG| untangle after swipe 2: Share sheet in tree=false
+DIAG| untangle after swipe 3: Share sheet in tree=false
+DIAG| untangle after the scroll rests: Share sheet in tree=false
+RESULTPAGE untangle: ok — 0 share button(s), 61s
+DIAG| menu step 3 start: Share sheet in tree=false
+DIAG| menu after swipe 1: Share sheet in tree=false
+DIAG| menu after swipe 2: Share sheet in tree=false
+DIAG| menu after swipe 3: Share sheet in tree=false
+DIAG| menu after the scroll rests: Share sheet in tree=false
+RESULTPAGE menu: ok — 0 share button(s), 61s
+DIAG| cards step 3 start: Share sheet in tree=false
+DIAG| cards after swipe 1: Share sheet in tree=false
+DIAG| cards after swipe 2: Share sheet in tree=false
+DIAG| cards after swipe 3: Share sheet in tree=false
+DIAG| cards after the scroll rests: Share sheet in tree=false
+RESULTPAGE cards: ok — 0 share button(s), 61s
+DIAG| pdfannotate step 3 start: Share sheet in tree=false
+DIAG| pdfannotate after swipe 1: Share sheet in tree=false
+DIAG| pdfannotate after swipe 2: Share sheet in tree=false
+DIAG| pdfannotate after swipe 3: Share sheet in tree=false
+DIAG| pdfannotate after the scroll rests: Share sheet in tree=false
+RESULTPAGE pdfannotate: ok — 0 share button(s), 55s
+DIAG| pdfconvert step 3 start: Share sheet in tree=false
+DIAG| pdfconvert after swipe 1: Share sheet in tree=false
+DIAG| pdfconvert after swipe 2: Share sheet in tree=false
+DIAG| pdfconvert after swipe 3: Share sheet in tree=false
+DIAG| pdfconvert after the scroll rests: Share sheet in tree=false
+RESULTPAGE pdfconvert: ok — 0 share button(s), 69s
+DIAG| pdfpages step 3 start: Share sheet in tree=false
+DIAG| pdfpages after swipe 1: Share sheet in tree=false
+DIAG| pdfpages after swipe 2: Share sheet in tree=false
+DIAG| pdfpages after swipe 3: Share sheet in tree=false
+DIAG| pdfpages after the scroll rests: Share sheet in tree=false
+RESULTPAGE pdfpages: ok — 0 share button(s), 63s
+DIAG| pdfsign step 3 start: Share sheet in tree=false
+DIAG| pdfsign after swipe 1: Share sheet in tree=false
+DIAG| pdfsign after swipe 2: Share sheet in tree=false
+DIAG| pdfsign after swipe 3: Share sheet in tree=false
+DIAG| pdfsign after the scroll rests: Share sheet in tree=false
+RESULTPAGE pdfsign: ok — 0 share button(s), 58s
 RESULTPAGE pdfprotect: 'DO NOT SHARE' opened no Share sheet
-RESULTPAGE pdfprotect: ok — 1 share button(s), 67s
-RESULTPAGE pdfsearchable: ok — 0 share button(s), 49s
-RESULTPAGE pdfform: ok — 0 share button(s), 50s
-RESULTPAGE zipmaker: ok — 0 share button(s), 49s
-Test Case '-[HandyToolsUITests.ResultPageTests testToolPages2]' passed (927.705 seconds).
-	 Executed 2 tests, with 1 failure (0 unexpected) in 1890.808 (1890.814) seconds
-	 Executed 2 tests, with 1 failure (0 unexpected) in 1890.808 (1890.820) seconds
-	 Executed 2 tests, with 1 failure (0 unexpected) in 1890.808 (1890.822) seconds
-** TEST EXECUTE FAILED **
+DIAG| pdfprotect 'DO NOT SHARE': Share sheet opened late (10–30 s after the tap)=false
+DIAG| pdfprotect step 3 start: Share sheet in tree=false
+DIAG| pdfprotect after swipe 1: Share sheet in tree=false
+DIAG| pdfprotect after swipe 2: Share sheet in tree=false
+DIAG| pdfprotect after swipe 3: Share sheet in tree=false
+DIAG| pdfprotect after the scroll rests: Share sheet in tree=false
+RESULTPAGE pdfprotect: ok — 1 share button(s), 99s
+DIAG| pdfsearchable step 3 start: Share sheet in tree=false
+DIAG| pdfsearchable after swipe 1: Share sheet in tree=false
+DIAG| pdfsearchable after swipe 2: Share sheet in tree=false
+DIAG| pdfsearchable after swipe 3: Share sheet in tree=false
+DIAG| pdfsearchable after the scroll rests: Share sheet in tree=false
+RESULTPAGE pdfsearchable: ok — 0 share button(s), 61s
+DIAG| pdfform step 3 start: Share sheet in tree=false
+DIAG| pdfform after swipe 1: Share sheet in tree=false
+DIAG| pdfform after swipe 2: Share sheet in tree=false
+DIAG| pdfform after swipe 3: Share sheet in tree=false
+DIAG| pdfform after the scroll rests: Share sheet in tree=false
+RESULTPAGE pdfform: ok — 0 share button(s), 56s
+DIAG| zipmaker step 3 start: Share sheet in tree=false
+DIAG| zipmaker after swipe 1: Share sheet in tree=false
+DIAG| zipmaker after swipe 2: Share sheet in tree=false
+DIAG| zipmaker after swipe 3: Share sheet in tree=false
+DIAG| zipmaker after the scroll rests: Share sheet in tree=false
+RESULTPAGE zipmaker: ok — 0 share button(s), 58s
+Test Case '-[HandyToolsUITests.ResultPageTests testToolPages2]' passed (1138.392 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 2617.369 (2617.452) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 2617.369 (2617.465) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 2617.369 (2617.467) seconds
+** TEST EXECUTE SUCCEEDED **
