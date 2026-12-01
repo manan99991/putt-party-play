@@ -1,12 +1,8 @@
 == promise3 (results)
-Test Case '-[HandyToolsUITests.PromiseTests testAppleContactCardAlwaysCloses]' passed (74.105 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testAudioToolsOfferMyVideos]' passed (133.549 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testBusinessMilesAndPriceListWork]' passed (259.855 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testBusinessTabShowsOnlyWhenOnAndItsJobsOpen]' passed (37.509 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testAppleContactCardAlwaysCloses]' passed (77.196 seconds).
 DIAG| Done buttons: 1 — ["(20.0, 6.0, 75.66666666666667, 44.0) hittable=true value=Optional(taps 0 touches 0)"]
 DIAG| nav bars: [] window=(0.0, 0.0, 466.0, 678.0)
-Test Case '-[HandyToolsUITests.PromiseTests testDoneStaysWhenTheResultIsScrolled]' passed (45.018 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testHomeCameraSuggestsWhatToDoWithThePicture]' passed (32.043 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOneScreenWithTwelveTools]' passed (82.704 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testIDCopyToolsFinishOnTheIDCopyScreen]' passed (47.684 seconds).
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:1052: error: -[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt] : XCTAssertTrue failed - no clip was made ready: Test run worked: no clips from the last 24 hours between 4 seconds and 3 minutes.
+Test Case '-[HandyToolsUITests.PromiseTests testDoneStaysWhenTheResultIsScrolled]' passed (35.861 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 113.057 (113.096) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 113.057 (113.097) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 113.057 (113.099) seconds
