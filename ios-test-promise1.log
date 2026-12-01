@@ -1,23 +1,20 @@
 == promise1 (results)
-Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' passed (99.876 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' passed (28.590 seconds).
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:809: error: -[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool] : XCTAssertTrue failed - couldn't get back Home from post
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:803: error: -[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool] : XCTAssertTrue failed - translate tile missing
-<unknown>:0: error: -[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool] : Failed to tap "popular-translate" Any: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"popular-translate" IN identifiers'`, given input App element pid: 7238
-Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' failed (286.952 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' passed (55.815 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' passed (36.196 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' passed (21.894 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' passed (19.870 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testInvoiceOpensFromBusinessMakesAPDFAndWaitsUntilPaid]' passed (33.772 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testPortalPDFShowsItsSizeCheck]' passed (34.755 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce]' passed (26.905 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testReceiptTestRunKeepsTheAppAnswering]' passed (55.275 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' passed (64.300 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' passed (164.053 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' passed (364.773 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' passed (32.530 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' passed (24.730 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' passed (18.944 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' passed (19.660 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testInvoiceOpensFromBusinessMakesAPDFAndWaitsUntilPaid]' passed (28.337 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testPortalPDFShowsItsSizeCheck]' passed (29.408 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce]' passed (27.400 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testReceiptTestRunKeepsTheAppAnswering]' passed (39.670 seconds).
 DIAG| after table-csv round 1: Done exists=true hittable=true; button hittable=true
-Test Case '-[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay]' passed (50.769 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testTappingNearAPhotosEdgePicksThatPhoto]' passed (128.107 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testVideoEffectsPreviewIsNeverABlackBox]' passed (63.474 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' passed (32.004 seconds).
-	 Executed 15 tests, with 3 failures (0 unexpected) in 974.253 (974.306) seconds
-	 Executed 15 tests, with 3 failures (0 unexpected) in 974.253 (974.307) seconds
-	 Executed 15 tests, with 3 failures (0 unexpected) in 974.253 (974.310) seconds
+Test Case '-[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay]' passed (65.473 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testTappingNearAPhotosEdgePicksThatPhoto]' passed (115.351 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testVideoEffectsPreviewIsNeverABlackBox]' passed (49.067 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' passed (20.330 seconds).
+	 Executed 15 tests, with 0 failures (0 unexpected) in 1064.027 (1064.088) seconds
+	 Executed 15 tests, with 0 failures (0 unexpected) in 1064.027 (1064.088) seconds
+	 Executed 15 tests, with 0 failures (0 unexpected) in 1064.027 (1064.090) seconds
