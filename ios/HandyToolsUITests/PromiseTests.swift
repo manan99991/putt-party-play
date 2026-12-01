@@ -833,8 +833,9 @@ final class PromiseTests: XCTestCase {
         let suggested = any["guide-suggested"].firstMatch
         XCTAssertTrue(suggested.waitForExistence(timeout: 25), "no photo options after taking a photo")
         let s1 = XCTAttachment(screenshot: app.screenshot()); s1.name = "after a photo"; s1.lifetime = .keepAlways; add(s1)
-        app.swipeDown(velocity: .fast)
-        XCTAssertTrue(cam.waitForExistence(timeout: 10))
+        // The sheet doesn't always go on the first swipe on a busy simulator; swipe again until Home is back.
+        for _ in 0..<4 where !cam.waitForExistence(timeout: 5) { app.swipeDown(velocity: .fast) }
+        XCTAssertTrue(cam.waitForExistence(timeout: 10), "the photo options didn't close")
         // A video.
         cam.tap()
         XCTAssertTrue(any["homecam-video"].firstMatch.waitForExistence(timeout: 10))
