@@ -9,8 +9,11 @@ import XCTest
 final class ToolControlsReachableTests: XCTestCase {
     override func setUp() { continueAfterFailure = true }
 
-    func testNoToolControlIsCutOffAtTheRightEdge() {
-        for id in ToolSmokeTests.toolIDs { XCTContext.runActivity(named: "REACH \(id)") { _ in
+    /// Each tool takes ~20 s to open and read, so walking all of them in one test ran past XCTest's 240 s
+    /// allowance and the runner killed the app ("Failed to terminate"). Ten tools per test stays under it.
+    private func check(_ range: Range<Int>) {
+        let ids = ToolSmokeTests.toolIDs
+        for id in ids[min(range.lowerBound, ids.count)..<min(range.upperBound, ids.count)] { XCTContext.runActivity(named: "REACH \(id)") { _ in
             let app = XCUIApplication()
             app.launchArguments = ["-route", id, "-uitest", "-sample"]
             app.launch()
@@ -39,6 +42,19 @@ final class ToolControlsReachableTests: XCTestCase {
             app.terminate()
         } }
     }
+
+    func testNoToolControlIsCutOffAtTheRightEdgePart1() { check(0..<8) }
+    func testNoToolControlIsCutOffAtTheRightEdgePart2() { check(8..<16) }
+    func testNoToolControlIsCutOffAtTheRightEdgePart3() { check(16..<24) }
+    func testNoToolControlIsCutOffAtTheRightEdgePart4() { check(24..<32) }
+    func testNoToolControlIsCutOffAtTheRightEdgePart5() { check(32..<40) }
+    func testNoToolControlIsCutOffAtTheRightEdgePart6() { check(40..<48) }
+    func testNoToolControlIsCutOffAtTheRightEdgePart7() { check(48..<56) }
+    func testNoToolControlIsCutOffAtTheRightEdgePart8() { check(56..<64) }
+    func testNoToolControlIsCutOffAtTheRightEdgePart9() { check(64..<72) }
+    func testNoToolControlIsCutOffAtTheRightEdgePart10() { check(72..<80) }
+    func testNoToolControlIsCutOffAtTheRightEdgePart11() { check(80..<88) }
+    func testNoToolControlIsCutOffAtTheRightEdgePart12() { check(88..<100) }
 
     /// Every button on the screen, as one snapshot holds them.
     private static func buttons(in s: XCUIElementSnapshot) -> [XCUIElementSnapshot] {

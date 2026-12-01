@@ -66,7 +66,7 @@ struct SmartRunsView: View {
         .task {
             if Launch.uitest, Launch.args.contains("-seedreceipt") { await Self.seedReceipt() }
             Self.seedDrives()
-            if Launch.uitest, Launch.args.contains("-seedheavyvideo") { await Self.seedHeavyVideo(); seeded = true }
+            if Launch.uitest, Launch.args.contains("-seedheavyvideo") { await Task.detached(priority: .utility) { await Self.seedHeavyVideo() }.value; seeded = true }
             if Launch.uitest, Launch.args.contains("-seedcard") { await Self.seedCard(); seeded = true }
             if Launch.uitest, Launch.args.contains("-seedpaper") { await Self.seedPaper(); seeded = true }
             await store.runDue()
@@ -85,13 +85,14 @@ struct SmartRunsView: View {
         }
     }
 
-    /// UI tests: a 12-second 1080p clip saved wastefully (a very high H.264 bitrate), the way some cameras and apps
+    /// UI tests: a 4-second 1080p clip (30 Nov: was 12 s, drawn on the main thread — the page froze while it was made and the
+    /// test could not read the screen; it now draws off the main thread and the clip is a third of the work to shrink) saved wastefully (a very high H.264 bitrate), the way some cameras and apps
     /// save video — the case where HEVC saves a lot and looks the same.
-    static func seedHeavyVideo() async {
+    nonisolated static func seedHeavyVideo() async {
         let key = "uitest.seededHeavy"
         guard !UserDefaults.standard.bool(forKey: key) else { return }
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("heavy-\(UUID().uuidString).mp4")
-        let w = 1920, h = 1080, fps: Int32 = 30, frames = 360
+        let w = 1920, h = 1080, fps: Int32 = 30, frames = 120
         guard let writer = try? AVAssetWriter(outputURL: url, fileType: .mp4) else { return }
         let input = AVAssetWriterInput(mediaType: .video, outputSettings: [
             AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: w, AVVideoHeightKey: h,
