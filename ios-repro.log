@@ -1,7 +1,21 @@
-Test Case '-[HandyToolsUITests.AlertOverSheetTests testAlertForSleepSoundsShowsItsPageOverAnOpenSheet]' started.
-Test Case '-[HandyToolsUITests.AlertOverSheetTests testAlertForSleepSoundsShowsItsPageOverAnOpenSheet]' passed (55.215 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 55.215 (55.260) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 55.215 (55.262) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 55.215 (55.269) seconds
+Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:997: error: -[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame] : XCTAssertTrue failed - no smaller copy was made: Test run worked: no video from the last 24 hours could be made noticeably smaller without losing quality. [1 videos in the window (5 MB/4 s), 1 heavy | not worth it: 5478020 → 2603628 bytes]
+Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' exceeded execution time allowance of 4 minutes. The test may have hung; check Xcode's test report for additional diagnostics. If the test requires additional time, use -[XCTestCase executionTimeAllowance] or one of xcodebuild's command-line overrides.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:1002: error: -[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame] : Failed to tap "smartrun-check-heavyVideos" Any: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"smartrun-check-heavyVideos" IN identifiers'`, given input App element pid: 35512
+Test Case '-[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt]' started.
+Test Case '-[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt]' passed (120.064 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay]' started.
+    t =    47.44s         Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:648: error: -[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay] : XCTAssertTrue failed - the Share sheet didn't close (round 1)
+DIAG| after table-csv round 1: Done exists=true hittable=false; button hittable=false
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:658: error: -[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay] : XCTAssertTrue failed - the page went blank after the Share sheet closed — table-csv can't be reached (round 1)
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:659: error: -[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay] : XCTAssertTrue failed - Done is gone after the Share sheet closed (table-csv, round 1)
+Test Case '-[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay]' failed (80.693 seconds).
+	 Executed 2 tests, with 3 failures (0 unexpected) in 200.757 (200.790) seconds
+Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart1]' started.
+Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart1]' passed (137.738 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 137.738 (137.742) seconds
+	 Executed 3 tests, with 3 failures (0 unexpected) in 338.495 (338.542) seconds
+	 Executed 3 tests, with 3 failures (0 unexpected) in 338.495 (338.546) seconds
 == main thread when stuck
 == crash reports
