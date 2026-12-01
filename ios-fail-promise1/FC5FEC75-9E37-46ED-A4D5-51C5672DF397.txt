@@ -1,0 +1,83 @@
+Application, 0x106eb8140, pid: 7238, label: 'Tenzy' <App element pid: 7238>
+  Window (Main), 0x106eb8280, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7238, elementOrHash.elementID: 4339433472.3>
+    Other, 0x106eb8500, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7238, elementOrHash.elementID: 4388481024.4>
+      Other, 0x106eb8640, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7238, elementOrHash.elementID: 4388482304.5>
+        Other, 0x106eb8780, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7238, elementOrHash.elementID: 4339468800.6>
+          Other, 0x106eb88c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7238, elementOrHash.elementID: 4724200768.7>
+            Other, 0x106eb8a00, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7238, elementOrHash.elementID: 4388429824.8>
+              Other, 0x106eb8b40, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7238, elementOrHash.elementID: 4415760448.9>
+                Other, 0x106eb8c80, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7238, elementOrHash.elementID: 4388390400.11>
+                  Other, 0x106eb8dc0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7238, elementOrHash.elementID: 4339439616.477>
+                    Other, 0x106eb8f00, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7238, elementOrHash.elementID: 4836452352.479>
+                      Image, 0x106eb9040, {{-119.0, 0.0}, {678.0, 678.0}}, label: 'bg_post_midnight_dark_page' <AX element pid: 7238, elementOrHash.elementID: 4836448352.481>
+                      ScrollView, 0x106eb9180, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7238, elementOrHash.elementID: 4341064704.482>
+                        Other, 0x106eb92c0, {{0.0, 24.0}, {382.0, 965.7}} <AX element pid: 7238, elementOrHash.elementID: 4726784640.485>
+                          StaticText, 0x106eb9400, {{19.5, 31.5}, {343.0, 134.0}}, label: 'Post a Video, Ready for TikTok, Reels, Shorts and more — the right shape, length and size, then straight into the app.' <AX element pid: 7238, elementOrHash.elementID: 4836455392.488>
+                            StaticText, 0x106eb9540, {{102.0, 48.0}, {127.3, 26.3}}, label: 'Post a Video' <AX element pid: 7238, elementOrHash.elementID: 4836455712.495>
+                            Image, 0x106eb9680, {{35.5, 72.2}, {53.0, 53.0}}, identifier: 'paperplane.circle.fill', label: 'Send' <AX element pid: 7238, elementOrHash.elementID: 4836443392.496>
+                            StaticText, 0x106eb97c0, {{102.0, 77.3}, {230.0, 71.7}}, label: 'Ready for TikTok, Reels, Shorts and more — the right shape, length and size, then straight into the app.' <AX element pid: 7238, elementOrHash.elementID: 4836455552.497>
+                          Other, 0x106eb9900, {{55.0, 208.0}, {271.5, 493.5}} <AX element pid: 7238, elementOrHash.elementID: 4836442112.489>
+                            Button, 0x106eb9a40, {{55.0, 208.0}, {86.7, 94.0}}, identifier: 'post-tiktok', label: 'TikTok', Selected <AX element pid: 7238, elementOrHash.elementID: 4836453952.498>
+                              Image, 0x106eb9b80, {{92.7, 236.3}, {11.7, 18.3}}, identifier: 'music.note', label: 'Song' <AX element pid: 7238, elementOrHash.elementID: 4836455232.517>
+                              StaticText, 0x106eb9cc0, {{79.5, 270.3}, {37.7, 14.3}}, label: 'TikTok' <AX element pid: 7238, elementOrHash.elementID: 4836442272.518>
+                            Button, 0x106eb9e00, {{148.2, 208.5}, {85.7, 93.0}}, identifier: 'post-reels', label: 'Instagram Reels' <AX element pid: 7238, elementOrHash.elementID: 4836454752.499>
+                              Image, 0x106eb9f40, {{179.7, 228.7}, {23.0, 19.0}}, identifier: 'play.rectangle.on.rectangle', label: 'Play Rectangle On In A Rectangle' <AX element pid: 7238, elementOrHash.elementID: 4836453792.519>
+                              StaticText, 0x106eba080, {{160.2, 263.2}, {61.7, 28.7}}, label: 'Instagram Reels' <AX element pid: 7238, elementOrHash.elementID: 4836453312.520>
+                            Button, 0x106eba1c0, {{240.8, 208.5}, {85.7, 93.0}}, identifier: 'post-stories', label: 'Instagram Stories' <AX element pid: 7238, elementOrHash.elementID: 4836454432.500>
+                              Image, 0x106eba300, {{274.3, 229.0}, {18.7, 18.7}}, identifier: 'circle.dashed', label: 'Circular Selection' <AX element pid: 7238, elementOrHash.elementID: 4836454592.521>
+                              StaticText, 0x106eba440, {{252.8, 263.2}, {61.7, 28.7}}, label: 'Instagram Stories' <AX element pid: 7238, elementOrHash.elementID: 4836454272.522>
+                            Button, 0x106eba580, {{55.5, 308.5}, {85.7, 93.0}}, identifier: 'post-igpost', label: 'Instagram post' <AX element pid: 7238, elementOrHash.elementID: 4836457792.501>
+                              Image, 0x106eba6c0, {{88.7, 329.0}, {19.3, 18.7}}, identifier: 'square.grid.3x3.fill', label: 'Square Grid 3x3, Filled' <AX element pid: 7238, elementOrHash.elementID: 4836457632.523>
+                              StaticText, 0x106eba800, {{67.5, 363.2}, {61.7, 28.7}}, label: 'Instagram post' <AX element pid: 7238, elementOrHash.elementID: 4836457952.524>
+                            Button, 0x106eba940, {{148.2, 308.5}, {85.7, 93.0}}, identifier: 'post-shorts', label: 'YouTube Shorts' <AX element pid: 7238, elementOrHash.elementID: 4836443232.502>
+                              Image, 0x106ebaa80, {{184.3, 327.3}, {13.7, 21.7}}, identifier: 'bolt.fill', label: 'Flash' <AX element pid: 7238, elementOrHash.elementID: 4836458112.525>
+                              StaticText, 0x106ebabc0, {{164.7, 363.2}, {52.7, 28.7}}, label: 'YouTube Shorts' <AX element pid: 7238, elementOrHash.elementID: 4836458272.526>
+                            Button, 0x106ebad00, {{240.8, 308.5}, {85.7, 93.0}}, identifier: 'post-youtube', label: 'YouTube' <AX element pid: 7238, elementOrHash.elementID: 4836447552.503>
+                              Image, 0x106ebae40, {{273.3, 337.0}, {21.0, 17.0}}, identifier: 'play.rectangle.fill', label: 'Slideshow' <AX element pid: 7238, elementOrHash.elementID: 4836454112.527>
+                              StaticText, 0x106ebaf80, {{259.0, 370.3}, {49.3, 14.3}}, label: 'YouTube' <AX element pid: 7238, elementOrHash.elementID: 4836453632.528>
+                            Button, 0x106ebb0c0, {{55.5, 408.5}, {85.7, 93.0}}, identifier: 'post-facebook', label: 'Facebook Reels' <AX element pid: 7238, elementOrHash.elementID: 4836457152.504>
+                              Image, 0x106ebb200, {{90.0, 429.7}, {17.0, 17.0}}, identifier: 'f.square.fill', label: 'Letter F In A Filled Square' <AX element pid: 7238, elementOrHash.elementID: 4836457312.529>
+                              StaticText, 0x106ebb340, {{68.7, 463.2}, {59.3, 28.7}}, label: 'Facebook Reels' <AX element pid: 7238, elementOrHash.elementID: 4836457472.530>
+                            Button, 0x106ebb480, {{148.2, 408.5}, {85.7, 93.0}}, identifier: 'post-fbpost', label: 'Facebook post' <AX element pid: 7238, elementOrHash.elementID: 4836453472.505>
+                              Image, 0x106ebb5c0, {{182.7, 429.7}, {17.0, 17.0}}, identifier: 'f.square', label: 'Letter F In A Square' <AX element pid: 7238, elementOrHash.elementID: 4836456992.531>
+                              StaticText, 0x106ebb700, {{161.3, 463.2}, {59.3, 28.7}}, label: 'Facebook post' <AX element pid: 7238, elementOrHash.elementID: 4836456512.532>
+                            Button, 0x106ebb840, {{240.8, 408.5}, {85.7, 93.0}}, identifier: 'post-snapchat', label: 'Snapchat' <AX element pid: 7238, elementOrHash.elementID: 4836452832.506>
+                              Image, 0x106ebb980, {{272.7, 436.7}, {22.0, 17.7}}, identifier: 'camera.fill', label: 'Camera' <AX element pid: 7238, elementOrHash.elementID: 4836453152.533>
+                              StaticText, 0x106ebbac0, {{256.2, 470.3}, {55.0, 14.3}}, label: 'Snapchat' <AX element pid: 7238, elementOrHash.elementID: 4836452992.534>
+                            Button, 0x106ebbc00, {{55.5, 508.5}, {85.7, 93.0}}, identifier: 'post-x', label: 'X' <AX element pid: 7238, elementOrHash.elementID: 4836452032.507>
+                              Image, 0x106ebbd40, {{91.0, 537.7}, {15.0, 15.0}}, identifier: 'xmark', label: 'Close' <AX element pid: 7238, elementOrHash.elementID: 4836452672.535>
+                              StaticText, 0x106ebbe80, {{94.0, 570.3}, {8.7, 14.3}}, label: 'X' <AX element pid: 7238, elementOrHash.elementID: 4836452512.536>
+                            Button, 0x1076f2f80, {{148.2, 508.5}, {85.7, 93.0}}, identifier: 'post-whatsapp', label: 'WhatsApp Status' <AX element pid: 7238, elementOrHash.elementID: 4836451552.508>
+                              Image, 0x1076f2080, {{181.7, 529.0}, {18.7, 18.7}}, identifier: 'circle.circle.fill', label: 'Circle Inside A Filled Circle' <AX element pid: 7238, elementOrHash.elementID: 4836452192.537>
+                              StaticText, 0x1076f21c0, {{159.3, 563.2}, {63.3, 28.7}}, label: 'WhatsApp Status' <AX element pid: 7238, elementOrHash.elementID: 4836451872.538>
+                            Button, 0x1076f2300, {{240.8, 508.5}, {85.7, 93.0}}, identifier: 'post-threads', label: 'Threads' <AX element pid: 7238, elementOrHash.elementID: 4836451392.509>
+                              Image, 0x1076f2440, {{274.3, 536.0}, {18.7, 19.0}}, identifier: 'at', label: 'Connect' <AX element pid: 7238, elementOrHash.elementID: 4836451712.539>
+                              StaticText, 0x1076f2580, {{259.8, 570.3}, {47.7, 14.3}}, label: 'Threads' <AX element pid: 7238, elementOrHash.elementID: 4836451232.540>
+                            Button, 0x1076f26c0, {{55.5, 608.5}, {85.7, 93.0}}, identifier: 'post-linkedin', label: 'LinkedIn' <AX element pid: 7238, elementOrHash.elementID: 4836444192.510>
+                              Image, 0x1076f2800, {{87.7, 636.3}, {21.7, 18.3}}, identifier: 'briefcase.fill', label: 'Briefcase' <AX element pid: 7238, elementOrHash.elementID: 4836447072.541>
+                              StaticText, 0x1076f2940, {{73.8, 670.3}, {49.0, 14.3}}, label: 'LinkedIn' <AX element pid: 7238, elementOrHash.elementID: 4836450912.542>
+                            Button, 0x1076f2a80, {{148.2, 608.5}, {85.7, 93.0}}, identifier: 'post-pinterest', label: 'Pinterest' <AX element pid: 7238, elementOrHash.elementID: 4836442912.511>
+                              Image, 0x1076f2bc0, {{184.0, 634.7}, {14.3, 21.7}}, identifier: 'pin.fill', label: 'Pin' <AX element pid: 7238, elementOrHash.elementID: 4836442752.543>
+                              StaticText, 0x1076f1f40, {{164.8, 670.3}, {52.3, 14.3}}, label: 'Pinterest' <AX element pid: 7238, elementOrHash.elementID: 4836443872.544>
+                          StaticText, 0x1076f1cc0, {{56.0, 717.0}, {270.0, 76.7}}, label: 'Pick a video. Tenzy makes it the right shape, length and size for where it's going, then opens the app with it ready to post.' <AX element pid: 7238, elementOrHash.elementID: 4836450752.490>
+                          Button, 0x1076f1e00, {{56.0, 809.7}, {270.0, 52.0}}, identifier: 'post-pick', label: 'Choose a video' <AX element pid: 7238, elementOrHash.elementID: 4836450432.491>
+                            StaticText, 0x1076f1a40, {{120.0, 826.0}, {144.2, 19.3}}, label: 'Choose a video' <AX element pid: 7238, elementOrHash.elementID: 4836450592.512>
+                            Image, 0x1076f1b80, {{120.0, 828.0}, {18.7, 15.0}}, identifier: 'film', label: 'Movie' <AX element pid: 7238, elementOrHash.elementID: 4836449312.513>
+                          Button, 0x1076f1680, {{56.0, 877.7}, {270.0, 52.0}}, identifier: 'tool-record', label: 'Record one now' <AX element pid: 7238, elementOrHash.elementID: 4836446272.492>
+                            StaticText, 0x1076f1900, {{56.0, 877.7}, {270.0, 52.0}}, label: 'Record one now' <AX element pid: 7238, elementOrHash.elementID: 4836449152.514>
+                            Image, 0x1076f17c0, {{117.0, 897.0}, {20.0, 13.3}}, identifier: 'video', label: 'Video' <AX element pid: 7238, elementOrHash.elementID: 4836448672.515>
+                        Other, 0x1076f12c0, {{433.0, 59.0}, {30.0, 560.0}}, label: 'Vertical scroll bar, 2 pages', value: 0% <AX element pid: 7238, elementOrHash.elementID: 4388306432.486>
+                          Other, 0x1076f1540, {{460.0, 57.7}, {3.0, 372.7}} <AX element pid: 7238, elementOrHash.elementID: 4413981568.493>
+                        Other, 0x1076f1400, {{433.0, 59.0}, {30.0, 560.0}}, label: 'Vertical scroll bar, 2 pages', value: 0% <AX element pid: 7238, elementOrHash.elementID: 4388306432.486>
+                          Other, 0x1076f1180, {{460.0, 57.7}, {3.0, 372.7}} <AX element pid: 7238, elementOrHash.elementID: 4413981568.493>
+                      Other, 0x1076f0dc0, {{191.0, 334.0}, {0.0, 0.0}} <AX element pid: 7238, elementOrHash.elementID: 4413990080.483>
+              Toolbar, 0x1076f1040, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar' <AX element pid: 7238, elementOrHash.elementID: 4424963072.10>
+                Other, 0x1076f0f00, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7238, elementOrHash.elementID: 4424963712.12>
+                  Other, 0x1076f0a00, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7238, elementOrHash.elementID: 4413993216.478>
+                    Other, 0x1076f0c80, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7238, elementOrHash.elementID: 4413990976.547>
+                      Other, 0x1076f0b40, {{0.0, 0.0}, {0.0, 0.0}} <AX element pid: 7238, elementOrHash.elementID: 4413983808.548>
+                        Other, 0x1076f0640, {{394.0, 174.0}, {48.0, 48.0}} <AX element pid: 7238, elementOrHash.elementID: 4388293120.549>
+                          Other, 0x1076f08c0, {{394.0, 174.0}, {48.0, 48.0}} <AX element pid: 7238, elementOrHash.elementID: 4413985152.550>
+                            Other, 0x1076f0780, {{399.0, 179.0}, {38.0, 38.0}} <AX element pid: 7238, elementOrHash.elementID: 4801594112.516>
+                              Other, 0x1076f0280, {{399.0, 179.0}, {38.0, 38.0}} <AX element pid: 7238, elementOrHash.elementID: 4388402688.545>
+                                Button, 0x1076f0500, {{399.0, 179.0}, {38.0, 38.0}}, identifier: 'BackButton' <AX element pid: 7238, elementOrHash.elementID: 4726792960.546>
