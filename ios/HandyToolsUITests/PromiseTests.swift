@@ -651,7 +651,7 @@ final class PromiseTests: XCTestCase {
             print("DIAG| share sheet still open after close attempt \(attempt + 1) (\(id))")
             switch attempt {
             case 0: let c = app.buttons.matching(NSPredicate(format: "label IN {'Close','Dismiss','Done'} AND identifier != 'Done'")).firstMatch
-                    if c.exists && c.isHittable { c.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).swipeDown() }
+                    if c.exists && c.isHittable { c.tap() } else { app.swipeDown() }
             case 1: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45)).press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.98)))
             default: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.02)).tap()
             }
