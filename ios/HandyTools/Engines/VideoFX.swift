@@ -15,7 +15,7 @@ enum VideoFX {
         let id: String, name: String, emoji: String
     }
 
-    struct Recipe: Equatable {
+    struct Recipe: Equatable, Codable {
         var look = "none"
         var light = "none"
         var motion = "none"

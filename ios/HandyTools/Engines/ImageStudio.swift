@@ -12,13 +12,18 @@ enum ImageStudio {
 
     /// Subject lifted off the background (alpha PNG), via Vision's foreground-instance mask, with a
     /// saliency fallback for subjects the instance model misses (flat graphics, low-texture photos).
-    static func cutout(_ image: UIImage) -> UIImage? {
+    /// `tidy`: when people are in the photo, keep only them and what is right on them or between them, so the sofa
+    /// they sit on or the room around them doesn't come along (the instance model lumps it all in as one "subject").
+    static func cutout(_ image: UIImage, tidy: Bool = true) -> UIImage? {
         guard let cg = image.normalizedUp().cgImage else { return nil }
         let handler = VNImageRequestHandler(cgImage: cg)
         let req = VNGenerateForegroundInstanceMaskRequest()
         if (try? handler.perform([req])) != nil, let res = req.results?.first, !res.allInstances.isEmpty {
-            if let mask = try? res.generateScaledMaskForImage(forInstances: res.allInstances, from: handler),
-               let clean = refinedCutout(cg, mask: CIImage(cvPixelBuffer: mask)), visibleShare(clean) >= 0.01 { return clean }
+            if let mask = try? res.generateScaledMaskForImage(forInstances: res.allInstances, from: handler) {
+                var m = CIImage(cvPixelBuffer: mask)
+                if tidy, let t = peopleOnly(cg, instanceMask: m) { m = t }
+                if let clean = refinedCutout(cg, mask: m), visibleShare(clean) >= 0.01 { return clean }
+            }
         }
         if let res = req.results?.first, !res.allInstances.isEmpty,
            let masked = try? res.generateMaskedImage(ofInstances: res.allInstances, from: handler, croppedToInstancesExtent: false) {
@@ -29,6 +34,46 @@ enum ImageStudio {
         // nothing found means a plain "couldn't find a subject" with what to try instead.
         guard let s = saliencyCutout(cg), visibleShare(s) >= 0.01 else { return nil }
         return s
+    }
+
+    /// The instance mask limited to the people in the photo: their own mask, grown a little (hair, fingers, what they
+    /// hold close) plus the gaps between them closed (a blanket across two laps). Nil when no person is found, or the
+    /// result would leave next to nothing — then the plain mask stands.
+    static func peopleOnly(_ cg: CGImage, instanceMask inst: CIImage) -> CIImage? {
+        let preq = VNGeneratePersonSegmentationRequest()
+        preq.qualityLevel = .balanced
+        guard (try? VNImageRequestHandler(cgImage: cg).perform([preq])) != nil,
+              let pb = preq.results?.first?.pixelBuffer else { return nil }
+        let target = inst.extent
+        guard target.width > 0, target.height > 0 else { return nil }
+        // Work small: a 640-point long edge is plenty for a grow/close, and keeps the big radii quick.
+        let k = min(1, 640 / max(target.width, target.height))
+        let w = (target.width * k).rounded(), h = (target.height * k).rounded()
+        let p0 = CIImage(cvPixelBuffer: pb)
+        let person = p0.transformed(by: CGAffineTransform(scaleX: w / p0.extent.width, y: h / p0.extent.height))
+            .applyingFilter("CIColorControls", parameters: [kCIInputContrastKey: 4, kCIInputBrightnessKey: -1.5])   // firm 0/1
+        let box = CGRect(x: 0, y: 0, width: w, height: h)
+        let S = min(w, h)
+        let grown = person.clampedToExtent().applyingFilter("CIMorphologyMaximum", parameters: [kCIInputRadiusKey: max(2, S * 0.05)]).cropped(to: box)
+        let closed = person.clampedToExtent().applyingFilter("CIMorphologyMaximum", parameters: [kCIInputRadiusKey: max(3, S * 0.12)]).cropped(to: box)
+            .clampedToExtent().applyingFilter("CIMorphologyMinimum", parameters: [kCIInputRadiusKey: max(3, S * 0.12)]).cropped(to: box)
+        let keepSmall = grown.applyingFilter("CIMaximumCompositing", parameters: [kCIInputBackgroundImageKey: closed])
+        let keep = keepSmall.transformed(by: CGAffineTransform(scaleX: target.width / w, y: target.height / h))
+            .transformed(by: CGAffineTransform(translationX: target.minX, y: target.minY)).cropped(to: target)
+        let out = inst.applyingFilter("CIMultiplyCompositing", parameters: [kCIInputBackgroundImageKey: keep]).cropped(to: target)
+        // Guard: did the people cover anything at all, and did the cut keep a sensible share of the original subject?
+        let ctx = CIContext()
+        func share(_ img: CIImage) -> Double {
+            let n = 32
+            var px = [UInt8](repeating: 0, count: n * n * 4)
+            let sm = img.transformed(by: CGAffineTransform(scaleX: CGFloat(n) / target.width, y: CGFloat(n) / target.height))
+            ctx.render(sm, toBitmap: &px, rowBytes: n * 4, bounds: CGRect(x: 0, y: 0, width: n, height: n), format: .RGBA8, colorSpace: CGColorSpaceCreateDeviceRGB())
+            var on = 0.0; for i in stride(from: 0, to: px.count, by: 4) { on += Double(px[i]) / 255 }
+            return on / Double(n * n)
+        }
+        let before = share(inst), after = share(out), personShare = share(keepSmall.transformed(by: CGAffineTransform(scaleX: target.width / w, y: target.height / h)).cropped(to: target))
+        guard personShare > 0.01, before > 0, after / before >= 0.15 else { return nil }
+        return out
     }
 
     /// How much of a cut-out is actually there (0 = fully see-through, 1 = solid), from a 64x64 look at its alpha.

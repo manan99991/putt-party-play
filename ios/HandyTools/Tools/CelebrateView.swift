@@ -95,6 +95,12 @@ struct CelebrateView: View {
     /// Where the finished video is being posted (a platform's id), once they tap one.
     @State private var postTo: String?
     @ObservedObject private var prog = RunProgress.shared
+    @Environment(\.scenePhase) private var phase
+    /// While the preview is being rebuilt for a changed effect: how far along (0…1), so the box says it is working.
+    @State private var previewProgress: Double?
+    @State private var previewGen = 0
+    /// The project's saved copy on disk (see CelebrateDraft), so leaving or closing the app loses nothing.
+    @State private var restored = false
 
     private let cols = [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)]
 
@@ -111,7 +117,14 @@ struct CelebrateView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
-        .onChange(of: recipe) { _, _ in schedulePreview() }
+        .onChange(of: recipe) { _, _ in schedulePreview(); saveDraft() }
+        .onChange(of: caption.text) { _, _ in saveDraft() }
+        .onChange(of: showWords) { _, _ in saveDraft() }
+        // Back from another app or the lock screen: the preview is rebuilt if it was cut short, and a finished export is picked up.
+        .onChange(of: phase) { _, p in
+            guard p == .active, source != nil, resultURL == nil else { return }
+            schedulePreview()
+        }
         .onChange(of: recipe.amount) { _, _ in scheduleThumbs() }
         .onChange(of: tab) { _, _ in scheduleThumbs() }
         .onReceive(NotificationCenter.default.publisher(for: .AVPlayerItemDidPlayToEndTime)) { n in
@@ -132,7 +145,7 @@ struct CelebrateView: View {
         }
         .onDisappear { player.pause(); previewTask?.cancel(); thumbTask?.cancel() }
         .handoff("celebrate") { p in adopt(p) }
-        .onAppear { if Launch.sample, source == nil { sample() } }
+        .onAppear { restoreDraft(); if Launch.sample, source == nil, !restored { sample() } }
         .finishes(working, tool: "Video Studio")
     }
 
@@ -555,6 +568,16 @@ struct CelebrateView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing).padding(8)
                 .accessibilityLabel(L(soundOn ? "Sound off" : "Sound on"))
                 .accessibilityIdentifier("celebrate-sound")
+                if let f = previewProgress {
+                    VStack {
+                        ToolProgressBar(value: f, label: "Updating the effects…", showsTime: false)
+                            .padding(10).background(.black.opacity(0.62), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                            .environment(\.colorScheme, .dark)
+                        Spacer()
+                    }
+                    .padding(8).allowsHitTesting(false)
+                    .accessibilityElement(children: .combine).accessibilityIdentifier("celebrate-updating")
+                }
                 if showWords, let img = Celebrate.captionImage(caption, frame: g.size) {
                     Image(uiImage: img)
                         .position(x: caption.center.x * g.size.width, y: caption.center.y * g.size.height)
@@ -710,11 +733,32 @@ struct CelebrateView: View {
         let secs = (try? await asset.load(.duration).seconds) ?? 1
         let frame = try? await gen.image(at: CMTime(seconds: min(1, secs / 3), preferredTimescale: 600)).image
         let spot = Celebrate.clearSpot(in: frame)
+        let kept = CelebrateDraft.keep(url)
         await MainActor.run {
-            source = url; aspect = shape; resultURL = nil; poster = frame; rolling = false; duration = max(1, secs); thumbs = [:]; beats = []
+            source = kept.map { CelebrateDraft.folder.appendingPathComponent($0) } ?? url; aspect = shape; resultURL = nil; poster = frame; rolling = false; duration = max(1, secs); thumbs = [:]; beats = []
             caption.center = spot
-            schedulePreview(); scheduleThumbs()
+            schedulePreview(); scheduleThumbs(); saveDraft()
             if recipe.motion == "pulse" { loadBeats() }
+        }
+    }
+
+    private func saveDraft(exporting: Bool? = nil) {
+        guard let s = source, resultURL == nil || exporting != nil, s.path.hasPrefix(CelebrateDraft.folder.path) else { return }
+        let was = CelebrateDraft.load()?.draft.exporting ?? false
+        CelebrateDraft.save(CelebrateDraft(sourceFile: s.lastPathComponent, recipe: recipe, captionText: caption.text, showWords: showWords,
+                                           themeID: theme.id, exporting: exporting ?? was))
+    }
+
+    /// Opening the tool again: put the saved project back, and if "Make my video" was running when the app went away,
+    /// run it again at once with its progress showing.
+    private func restoreDraft() {
+        guard source == nil, !restored, !Launch.uitest, let (d, video) = CelebrateDraft.load() else { return }
+        restored = true
+        recipe = d.recipe; caption.text = d.captionText; showWords = d.showWords
+        if let t = Celebrate.themes.first(where: { $0.id == d.themeID }) { theme = t }
+        Task {
+            await use(video)
+            if d.exporting { await MainActor.run { make() } }
         }
     }
 
@@ -785,13 +829,20 @@ struct CelebrateView: View {
         previewTask?.cancel()
         guard let url = source, resultURL == nil else { return }
         let r = recipe, b = beats
+        previewGen += 1
+        let gen = previewGen
+        previewProgress = 0.05
+        // Moves in honest steps (sound built, effects set up, picture ready), and creeps while waiting, so it never sits still.
+        func step(_ f: Double) { if gen == previewGen { previewProgress = max(previewProgress ?? 0, f) } }
+        func done() { if gen == previewGen { previewProgress = nil } }
         previewTask = Task {
             try? await Task.sleep(nanoseconds: 200_000_000)
             if Task.isCancelled { return }
             if liveFails {
                 // The old clip keeps playing while the new one is made, so the box never goes blank.
-                guard let clip = await VideoFX.previewClip(url, recipe: r, beats: b), !Task.isCancelled else { return }
+                guard let clip = await VideoFX.previewClip(url, recipe: r, beats: b), !Task.isCancelled else { await MainActor.run { done() }; return }
                 await MainActor.run {
+                    done()
                     guard !Task.isCancelled else { try? FileManager.default.removeItem(at: clip); return }
                     if let old = renderedClip { try? FileManager.default.removeItem(at: old) }
                     renderedClip = clip
@@ -802,8 +853,11 @@ struct CelebrateView: View {
                 return
             }
             // Picture and sound together: the music (and how much of the video's own sound stays) plays in the preview too.
+            await MainActor.run { step(0.15) }
             let built = await VideoSound.build(url, music: r.music, song: r.song, keep: r.keep)
+            await MainActor.run { step(0.4) }
             let comp = await VideoFX.composition(for: built.asset, recipe: r, caption: nil, beats: b.isEmpty ? built.beats : b)
+            await MainActor.run { step(0.6) }
             let next: AVPlayer? = await MainActor.run {
                 guard !Task.isCancelled else { return nil }
                 if let p = built.problem { errorText = p }
@@ -817,15 +871,17 @@ struct CelebrateView: View {
                 if at.isValid, at.seconds > 0 { n.seek(to: at, toleranceBefore: .zero, toleranceAfter: .zero) }
                 return n
             }
-            guard let next else { return }
+            guard let next else { await MainActor.run { done() }; return }
             // Wait (at most 5 s) for the new preview to be able to play; the old one keeps playing meanwhile.
-            for _ in 0..<100 {
+            for i in 0..<100 {
                 if Task.isCancelled { return }
+                if i % 4 == 0 { await MainActor.run { step(min(0.95, 0.6 + Double(i) * 0.0035)) } }
                 let st = await MainActor.run { next.currentItem?.status ?? .failed }
                 if st != .unknown { break }
                 try? await Task.sleep(nanoseconds: 50_000_000)
             }
             await MainActor.run {
+                done()
                 guard !Task.isCancelled else { return }
                 let old = player
                 next.isMuted = !soundOn
@@ -841,12 +897,14 @@ struct CelebrateView: View {
         guard let url = source else { return }
         player.pause(); working = true; errorText = nil
         RunProgress.shared.begin()
+        saveDraft(exporting: true)
         let r = recipe, c: Celebrate.Caption? = showWords && !caption.text.trimmingCharacters(in: .whitespaces).isEmpty ? caption : nil
         let name = resultTitle.drop { !$0.isLetter }
         runTask = Task {
             let out = await VideoFX.export(url, recipe: r, caption: c)
             await MainActor.run {
                 RunProgress.shared.end(); working = false
+                saveDraft(exporting: false)
                 if Task.isCancelled { errorText = "Stopped."; player.play(); return }
                 guard let out else { errorText = "Couldn't make the video — try again."; player.play(); return }
                 let named = FileManager.default.temporaryDirectory.appendingPathComponent("\(name.isEmpty ? "Tenzy" : String(name)) video.mp4")
@@ -861,6 +919,7 @@ struct CelebrateView: View {
         previewTask?.cancel(); runTask?.cancel(); thumbTask?.cancel(); player.pause(); player.replaceCurrentItem(with: nil)
         source = nil; resultURL = nil; errorText = nil; caption.text = ""; poster = nil; thumbs = [:]; postTo = nil
         if let old = renderedClip { try? FileManager.default.removeItem(at: old) }
-        renderedClip = nil
+        renderedClip = nil; previewProgress = nil
+        CelebrateDraft.clear()
     }
 }

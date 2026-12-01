@@ -25879,6 +25879,12 @@
   "pt": "Suave ou borrada",
   "zh": "模糊"
  },
+ "Updating the effects…": {
+  "de": "Effekte werden aktualisiert…", "es": "Actualizando los efectos…", "fr": "Mise à jour des effets…", "hi": "इफ़ेक्ट अपडेट हो रहे हैं…", "it": "Aggiornamento degli effetti…", "ja": "エフェクトを更新中…", "pt": "Atualizando os efeitos…", "zh": "正在更新特效…"
+ },
+ "Keep what's around them (sofa, blanket, room)": {
+  "de": "Umgebung behalten (Sofa, Decke, Raum)", "es": "Conservar lo que los rodea (sofá, manta, sala)", "fr": "Garder ce qui les entoure (canapé, plaid, pièce)", "hi": "उनके आसपास की चीज़ें रखें (सोफ़ा, कंबल, कमरा)", "it": "Mantieni ciò che li circonda (divano, coperta, stanza)", "ja": "周りも残す（ソファ、ブランケット、部屋）", "pt": "Manter o que está em volta (sofá, manta, sala)", "zh": "保留周围物品（沙发、毯子、房间）"
+ },
  "Soft shadow under it": {
   "de": "Weicher Schatten darunter",
   "es": "Sombra suave debajo",

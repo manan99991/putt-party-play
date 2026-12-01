@@ -19,13 +19,21 @@ struct CutoutResult: View {
     @State private var note: String?
     @State private var saved: String?
     @State private var compare = false
+    @State private var wide: UIImage?            // the cut with everything the phone found (sofa, room), when tidying removed some
+    @State private var keepAround = false
 
-    private var cut: UIImage { pick >= 0 && pick < subjects.count ? subjects[pick] : firstCut }
+    private var cut: UIImage {
+        if pick >= 0 && pick < subjects.count { return subjects[pick] }
+        return keepAround ? (wide ?? firstCut) : firstCut
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
             preview
             if let note { Label(note, systemImage: "exclamationmark.triangle.fill").font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true) }
+            if wide != nil {
+                Toggle(L("Keep what's around them (sofa, blanket, room)"), isOn: $keepAround).font(HandyFont.body).tint(HandyColor.accent)
+            }
             if subjects.count > 1 { subjectPicker }
             chips(L("Behind it"), CutoutStudio.Backdrop.allCases, selected: backdrop, label: { L($0.label) }) { backdrop = $0 }
             if backdrop == .colour { ColorPicker(L("Colour"), selection: $colour, supportsOpacity: false).font(HandyFont.caption) }
@@ -37,8 +45,14 @@ struct CutoutResult: View {
         .task {
             render()
             note = CutoutStudio.edgeNote(CutoutStudio.cutOffEdges(firstCut)).map(L)
-            if let o = original { let s = await Task.detached { CutoutStudio.subjects(o) }.value; subjects = s }
+            if let o = original {
+                let s = await Task.detached { CutoutStudio.subjects(o) }.value; subjects = s
+                // Was anything tidied away? Then offer the wider cut back, so nothing is lost.
+                let loose = await Task.detached { ImageStudio.cutout(o, tidy: false) }.value
+                if let loose, ImageStudio.visibleShare(loose) - ImageStudio.visibleShare(firstCut) > 0.02 { wide = loose }
+            }
         }
+        .onChange(of: keepAround) { _, _ in render(); note = CutoutStudio.edgeNote(CutoutStudio.cutOffEdges(cut)).map(L) }
         .onChange(of: pick) { _, _ in render(); note = CutoutStudio.edgeNote(CutoutStudio.cutOffEdges(cut)).map(L) }
         .onChange(of: backdrop) { _, _ in render() }
         .onChange(of: shadow) { _, _ in render() }
