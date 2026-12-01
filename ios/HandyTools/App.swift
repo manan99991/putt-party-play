@@ -1241,6 +1241,23 @@ struct ToolPage<Content: View>: View {
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { Diagnostics.shared.currentTool = title }
         .finishes(working, tool: title)
+        // Every tool, one rule: while it is working, the top of the page says so and shows how far along it is (a real
+        // fraction when the tool reports one, a moving bar when it can't know), so a busy tool never looks frozen.
+        .safeAreaInset(edge: .top, spacing: 0) {
+            if working { WorkingStrip().transition(.move(edge: .top).combined(with: .opacity)) }
+        }
+        .animation(.easeInOut(duration: 0.2), value: working)
+    }
+}
+
+/// The strip every ToolPage shows while its tool is working.
+private struct WorkingStrip: View {
+    @ObservedObject private var prog = RunProgress.shared
+    var body: some View {
+        ToolProgressBar(value: prog.fraction.flatMap { $0 > 0.001 ? $0 : nil }, label: "Working on it — you can leave Tenzy; it keeps going and will tell you when it's done.")
+            .padding(.horizontal, HandySpacing.gutter).padding(.vertical, 8)
+            .background(.regularMaterial)
+            .accessibilityElement(children: .combine).accessibilityIdentifier("tool-working")
     }
 }
 

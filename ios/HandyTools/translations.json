@@ -25885,6 +25885,9 @@
  "Keep what's around them (sofa, blanket, room)": {
   "de": "Umgebung behalten (Sofa, Decke, Raum)", "es": "Conservar lo que los rodea (sofá, manta, sala)", "fr": "Garder ce qui les entoure (canapé, plaid, pièce)", "hi": "उनके आसपास की चीज़ें रखें (सोफ़ा, कंबल, कमरा)", "it": "Mantieni ciò che li circonda (divano, coperta, stanza)", "ja": "周りも残す（ソファ、ブランケット、部屋）", "pt": "Manter o que está em volta (sofá, manta, sala)", "zh": "保留周围物品（沙发、毯子、房间）"
  },
+ "Working on it — you can leave Tenzy; it keeps going and will tell you when it's done.": {
+  "de": "Wird bearbeitet – du kannst Tenzy verlassen; es läuft weiter und meldet sich, wenn es fertig ist.", "es": "En ello: puedes salir de Tenzy; sigue trabajando y te avisará al terminar.", "fr": "En cours : vous pouvez quitter Tenzy, il continue et vous prévient à la fin.", "hi": "काम चल रहा है — आप Tenzy छोड़ सकते हैं; यह चलता रहेगा और पूरा होने पर बताएगा।", "it": "In corso: puoi uscire da Tenzy; continua e ti avvisa quando ha finito.", "ja": "処理中です。Tenzyを離れても続行し、完了したらお知らせします。", "pt": "Trabalhando: você pode sair do Tenzy; ele continua e avisa quando terminar.", "zh": "正在处理——你可以离开 Tenzy，它会继续运行，完成后通知你。"
+ },
  "Soft shadow under it": {
   "de": "Weicher Schatten darunter",
   "es": "Sombra suave debajo",
