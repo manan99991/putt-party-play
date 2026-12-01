@@ -1,67 +1,6 @@
 Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' started.
 Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' exceeded execution time allowance of 4 minutes. The test may have hung; check Xcode's test report for additional diagnostics. If the test requires additional time, use -[XCTestCase executionTimeAllowance] or one of xcodebuild's command-line overrides.
-Test Case '-[HandyToolsUITests.PromiseTests testKeepShareKeepsDone]' started.
-    t =    29.11s         Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
-DIAG| share sheet still open after close attempt 2 (keep-share)
-DIAG| after keep-share round 1: Done exists=true hittable=true; button hittable=false
-Test Case '-[HandyToolsUITests.PromiseTests testKeepShareKeepsDone]' passed (88.319 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay]' started.
-DIAG| share sheet still open after close attempt 1 (table-csv)
-DIAG| after table-csv round 1: Done exists=true hittable=true; button hittable=false
-Test Case '-[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay]' passed (85.934 seconds).
-	 Executed 2 tests, with 0 failures (0 unexpected) in 174.253 (174.309) seconds
-	 Executed 2 tests, with 0 failures (0 unexpected) in 174.253 (174.317) seconds
-	 Executed 2 tests, with 0 failures (0 unexpected) in 174.253 (174.321) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.011) seconds
 == main thread when stuck
-HANG| 12:29:11 main thread busy in 114/140 samples
-HANG|     140 start  (in dyld)
-HANG|     140 start_sim  (in dyld_sim)
-HANG|     140 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  App.swift:0
-HANG|     140 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  /<compiler-generated>:0
-HANG|     140 static App.main()  (in SwiftUI)
-HANG|     140 runApp<A>(_:)  (in SwiftUI)
-HANG|     140 closure #1 in KitRendererCommon(_:)  (in SwiftUI)
-HANG|     140 UIApplicationMain  (in UIKitCore)
-HANG|     140 GSEventRunModal  (in GraphicsServices)
-HANG|     140 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation)
-HANG|     140 __CFRunLoopRun  (in CoreFoundation)
-HANG|     140 __CFRunLoopDoBlocks  (in CoreFoundation)
-HANG|     140 __CFRUNLOOP_IS_CALLING_OUT_TO_A_BLOCK__  (in CoreFoundation)
-HANG|     140 __XCTPerformOnMainRunLoop_block_invoke  (in XCTAutomationSupport)
-HANG|     140 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke  (in XCTAutomationSupport)
-HANG|     140 +[XCTRuntimeIssueContext captureIssuesWithContext:inScope:]  (in XCTAutomationSupport)
-HANG|     140 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke_2  (in XCTAutomationSupport)
-HANG|     140 -[XCTElementQuery _firstMatchingSnapshotForInput:transformersSubarrays:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport)
-HANG|     124 -[XCTElementQuery _firstMatchingSnapshotForInput:transformers:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport)
-HANG|     114 -[XCTFilteringTransformerIterator nextMatch]  (in XCTAutomationSupport)
-HANG|     114 -[NSComparisonPredicate evaluateWithObject:substitutionVariables:]  (in Foundation)
-HANG|     114 -[NSKeyPathExpression expressionValueWithObject:context:]  (in Foundation)
-HANG|     114 -[NSFunctionExpression expressionValueWithObject:context:]  (in Foundation)
-HANG|     114 -[NSObject(NSKeyValueCoding) valueForKey:]  (in Foundation)
-HANG| 12:34:26 main thread busy in 135/211 samples
-HANG|     211 start  (in dyld)
-HANG|     211 start_sim  (in dyld_sim)
-HANG|     211 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  App.swift:0
-HANG|     211 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  /<compiler-generated>:0
-HANG|     211 static App.main()  (in SwiftUI)
-HANG|     211 runApp<A>(_:)  (in SwiftUI)
-HANG|     211 closure #1 in KitRendererCommon(_:)  (in SwiftUI)
-HANG|     211 UIApplicationMain  (in UIKitCore)
-HANG|     211 GSEventRunModal  (in GraphicsServices)
-HANG|     211 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation)
-HANG|     189 __CFRunLoopRun  (in CoreFoundation)
-HANG|     189 __CFRunLoopDoBlocks  (in CoreFoundation)
-HANG|     189 __CFRUNLOOP_IS_CALLING_OUT_TO_A_BLOCK__  (in CoreFoundation)
-HANG|     187 __XCTPerformOnMainRunLoop_block_invoke  (in XCTAutomationSupport)
-HANG|     182 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke  (in XCTAutomationSupport)
-HANG|     182 +[XCTRuntimeIssueContext captureIssuesWithContext:inScope:]  (in XCTAutomationSupport)
-HANG|     182 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke_2  (in XCTAutomationSupport)
-HANG|     182 -[XCTElementQuery _firstMatchingSnapshotForInput:transformersSubarrays:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport)
-HANG|     181 -[XCTElementQuery _firstMatchingSnapshotForInput:transformers:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport)
-HANG|     155 -[XCTFilteringTransformerIterator nextMatch]  (in XCTAutomationSupport)
-HANG|     136 -[NSComparisonPredicate evaluateWithObject:substitutionVariables:]  (in Foundation)
-HANG|     136 -[NSKeyPathExpression expressionValueWithObject:context:]  (in Foundation)
-HANG|     136 -[NSFunctionExpression expressionValueWithObject:context:]  (in Foundation)
-HANG|     135 -[NSObject(NSKeyValueCoding) valueForKey:]  (in Foundation)
-HANG|     135 _NSGetUnsignedLongLongValueWithMethod  (in Foundation)
 == crash reports
