@@ -1,0 +1,88 @@
+Application, 0x102f6b200, pid: 27008, label: 'Tenzy' <App element pid: 27008>
+  Window (Main), 0x106deee40, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 27008, elementOrHash.elementID: 4360404992.3>
+    Other, 0x106def480, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 27008, elementOrHash.elementID: 4409499136.4>
+      Other, 0x106def840, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 27008, elementOrHash.elementID: 4409500416.5>
+        Other, 0x106def700, {{-466.0, -678.0}, {1398.0, 2034.0}} <AX element pid: 27008, elementOrHash.elementID: 4746330752.49>
+        Other, 0x106dedcc0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 27008, elementOrHash.elementID: 4360489472.6>
+          Other, 0x106dede00, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 27008, elementOrHash.elementID: 4424850464.7>
+            Other, 0x106def980, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 27008, elementOrHash.elementID: 4409466368.8>
+              Other, 0x106dec000, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 27008, elementOrHash.elementID: 4424198208.9>
+                Other, 0x106dee440, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 27008, elementOrHash.elementID: 4409434624.11>
+                  Other, 0x106dec280, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 27008, elementOrHash.elementID: 4360409088.13>
+                    Other, 0x106dec140, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 27008, elementOrHash.elementID: 4424854144.14>
+                      Button, 0x106defc00, {{20.0, 6.0}, {75.7, 44.0}}, label: 'Done', value: taps 0 touches 0 <AX element pid: 27008, elementOrHash.elementID: 4424849344.15>
+                      ScrollView, 0x106dee300, {{0.0, 56.0}, {466.0, 622.0}} <AX element pid: 27008, elementOrHash.elementID: 4360050688.16>
+                        Other, 0x106decc80, {{0.0, 56.0}, {382.0, 598.7}} <AX element pid: 27008, elementOrHash.elementID: 4420843264.18>
+                          StaticText, 0x106deed00, {{19.5, 75.5}, {343.0, 194.7}}, label: 'Sign a form and send it, Adds your signature and marks, then makes a searchable PDF., Sign and stamp, Make a PDF, Works best with a clear, close photo.' <AX element pid: 27008, elementOrHash.elementID: 4424850784.20>
+                            StaticText, 0x106e6c000, {{102.0, 92.0}, {164.0, 52.7}}, label: 'Sign a form and send it' <AX element pid: 27008, elementOrHash.elementID: 4424849024.29>
+                            Image, 0x106e6c140, {{36.0, 112.0}, {52.0, 52.0}}, identifier: 'doc.richtext', label: 'Rich Text Document' <AX element pid: 27008, elementOrHash.elementID: 4424849984.30>
+                            StaticText, 0x106e6c280, {{102.0, 147.7}, {220.7, 36.0}}, label: 'Adds your signature and marks, then makes a searchable PDF.' <AX element pid: 27008, elementOrHash.elementID: 4424848864.31>
+                            StaticText, 0x106e6c3c0, {{46.3, 200.7}, {117.0, 14.7}}, label: 'Sign and stamp' <AX element pid: 27008, elementOrHash.elementID: 4424850144.32>
+                            Image, 0x106e6c500, {{46.3, 202.0}, {18.0, 13.3}}, identifier: 'signature', label: 'Signature' <AX element pid: 27008, elementOrHash.elementID: 4424849824.33>
+                            Image, 0x106e6c640, {{179.3, 204.7}, {8.7, 7.3}}, identifier: 'arrow.right', label: 'Right' <AX element pid: 27008, elementOrHash.elementID: 4424849184.34>
+                            StaticText, 0x106e6c780, {{204.3, 201.4}, {87.7, 14.3}}, label: 'Make a PDF' <AX element pid: 27008, elementOrHash.elementID: 4424849504.35>
+                            Image, 0x106e6c8c0, {{204.3, 201.7}, {10.3, 13.0}}, identifier: 'doc.richtext', label: 'Rich Text Document' <AX element pid: 27008, elementOrHash.elementID: 4424846464.36>
+                            Image, 0x106e6ca00, {{37.7, 234.3}, {15.3, 17.7}}, identifier: 'lightbulb.max', label: 'Light Bulb At Maximum Brightness' <AX element pid: 27008, elementOrHash.elementID: 4424849664.37>
+                            StaticText, 0x106e6cb40, {{37.7, 234.3}, {247.0, 19.4}}, label: 'Works best with a clear, close photo.' <AX element pid: 27008, elementOrHash.elementID: 4424850624.38>
+                          StaticText, 0x106e6cc80, {{32.0, 297.7}, {314.3, 31.3}}, label: 'This tool signs for you. Draw your signature once; it stays on this phone.' <AX element pid: 27008, elementOrHash.elementID: 4424851264.21>
+                          Button, 0x106e6cdc0, {{32.0, 337.0}, {318.0, 52.0}}, identifier: 'run-draw-signature', label: 'Draw my signature' <AX element pid: 27008, elementOrHash.elementID: 4424852384.22>
+                            StaticText, 0x106e6cf00, {{32.0, 337.0}, {318.0, 52.0}}, label: 'Draw my signature' <AX element pid: 27008, elementOrHash.elementID: 4424851424.39>
+                            Image, 0x106e6d040, {{104.0, 354.7}, {24.3, 17.7}}, identifier: 'signature', label: 'Signature' <AX element pid: 27008, elementOrHash.elementID: 4424851104.40>
+                          Image, 0x106e6d180, {{37.3, 435.0}, {13.0, 10.3}}, identifier: 'photo', label: 'Photo' <AX element pid: 27008, elementOrHash.elementID: 4424846944.23>
+                          StaticText, 0x106e6d2c0, {{57.7, 433.0}, {83.3, 14.3}}, label: 'START WITH' <AX element pid: 27008, elementOrHash.elementID: 4424850944.24>
+                          Button, 0x106e6d400, {{36.0, 459.3}, {310.0, 52.0}}, identifier: 'run-choose-photos', label: 'Choose photos' <AX element pid: 27008, elementOrHash.elementID: 4424852704.25>
+                            StaticText, 0x106e6d540, {{120.0, 475.7}, {144.2, 19.3}}, label: 'Choose photos' <AX element pid: 27008, elementOrHash.elementID: 4424853344.41>
+                            Image, 0x106e6d680, {{120.0, 477.0}, {20.0, 16.7}}, identifier: 'photo.on.rectangle', label: 'Photo On A Rectangle' <AX element pid: 27008, elementOrHash.elementID: 4424847104.42>
+                          Button, 0x106e6d7c0, {{36.0, 523.3}, {310.0, 52.0}}, identifier: 'run-pdf', label: 'Choose a PDF' <AX element pid: 27008, elementOrHash.elementID: 4424853024.26>
+                            StaticText, 0x106e6d900, {{36.0, 523.3}, {310.0, 52.0}}, label: 'Choose a PDF' <AX element pid: 27008, elementOrHash.elementID: 4424853184.43>
+                            Image, 0x106e6da40, {{127.7, 540.7}, {13.7, 17.3}}, identifier: 'doc.richtext', label: 'Rich Text Document' <AX element pid: 27008, elementOrHash.elementID: 4424852544.44>
+                          StaticText, 0x106e6db80, {{36.0, 587.4}, {302.3, 31.3}}, label: 'Pick or scan as many pages as you need. They all go into one PDF.' <AX element pid: 27008, elementOrHash.elementID: 4424853984.27>
+                        Other, 0x106e6dcc0, {{433.0, 59.0}, {30.0, 560.0}}, label: 'Vertical scroll bar, 2 pages', value: 0% <AX element pid: 27008, elementOrHash.elementID: 4409437184.19>
+                          Other, 0x106e6de00, {{460.0, 62.0}, {3.0, 544.7}} <AX element pid: 27008, elementOrHash.elementID: 4594045760.28>
+                        Other, 0x106e6df40, {{433.0, 59.0}, {30.0, 560.0}}, label: 'Vertical scroll bar, 2 pages', value: 0% <AX element pid: 27008, elementOrHash.elementID: 4409437184.19>
+                          Other, 0x106e6e080, {{460.0, 62.0}, {3.0, 544.7}} <AX element pid: 27008, elementOrHash.elementID: 4594045760.28>
+                      Other, 0x106e6e1c0, {{191.0, 322.0}, {0.0, 0.0}} <AX element pid: 27008, elementOrHash.elementID: 4424202688.17>
+              Toolbar, 0x106e6e300, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar' <AX element pid: 27008, elementOrHash.elementID: 4420836864.10>
+                Other, 0x106e6e440, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 27008, elementOrHash.elementID: 4420837504.12>
+    Other, 0x106e6e580, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 27008, elementOrHash.elementID: 4746337152.46>
+      Other, 0x106e6e6c0, {{-466.0, -678.0}, {1398.0, 2034.0}} <AX element pid: 27008, elementOrHash.elementID: 4746335872.47>
+      Other, 0x106e6e800, {{8.0, 8.0}, {450.0, 670.0}} <AX element pid: 27008, elementOrHash.elementID: 4746338432.48>
+        Other, 0x106e6e940, {{8.0, 8.0}, {450.0, 670.0}} <AX element pid: 27008, elementOrHash.elementID: 4409435648.50>
+          Other, 0x106e6ea80, {{8.0, 8.0}, {450.0, 670.0}} <AX element pid: 27008, elementOrHash.elementID: 4360416256.51>
+            Other, 0x106e6ebc0, {{8.0, 8.0}, {450.0, 670.0}} <AX element pid: 27008, elementOrHash.elementID: 4743928544.52>
+              Other, 0x106e6ed00, {{8.0, 8.0}, {450.0, 670.0}} <AX element pid: 27008, elementOrHash.elementID: 4409393664.53>
+                NavigationBar, 0x106e6ee40, {{8.0, 24.0}, {450.0, 58.0}}, identifier: 'Your signature' <AX element pid: 27008, elementOrHash.elementID: 4584566784.54>
+                  Other, 0x106e6ef80, {{28.0, 30.0}, {76.7, 36.0}} <AX element pid: 27008, elementOrHash.elementID: 4360497152.57>
+                    Other, 0x106e6f0c0, {{28.0, 30.0}, {76.7, 36.0}} <AX element pid: 27008, elementOrHash.elementID: 4743930144.61>
+                      Button, 0x106e6f200, {{28.0, 30.0}, {76.7, 36.0}}, label: 'Cancel' <AX element pid: 27008, elementOrHash.elementID: 4743929824.63>
+                  StaticText, 0x106e6f340, {{120.7, 37.7}, {115.3, 20.7}}, label: 'Your signature' <AX element pid: 27008, elementOrHash.elementID: 4409403392.58>
+                Other, 0x106e6f480, {{8.0, 8.0}, {450.0, 670.0}} <AX element pid: 27008, elementOrHash.elementID: 4422391936.55>
+                  Other, 0x106e6f5c0, {{8.0, 8.0}, {450.0, 670.0}} <AX element pid: 27008, elementOrHash.elementID: 4409398272.59>
+                    Other, 0x106e6f700, {{8.0, 8.0}, {450.0, 670.0}} <AX element pid: 27008, elementOrHash.elementID: 4360415232.62>
+                      Other, 0x106e6f840, {{8.0, 8.0}, {450.0, 670.0}} <AX element pid: 27008, elementOrHash.elementID: 4743932384.64>
+                        ScrollView, 0x106e6f980, {{8.0, 8.0}, {450.0, 670.0}} <AX element pid: 27008, elementOrHash.elementID: 4360056832.65>
+                          Other, 0x106e6fac0, {{8.0, 8.0}, {450.0, 670.0}} <AX element pid: 27008, elementOrHash.elementID: 4422391040.66>
+                            Other, 0x106e6fc00, {{8.0, 8.0}, {450.0, 114.0}} <AX element pid: 27008, elementOrHash.elementID: 4594048896.69>
+                          Other, 0x106e6fd40, {{8.0, 8.0}, {450.0, 670.0}} <AX element pid: 27008, elementOrHash.elementID: 4422390592.67>
+                          Other, 0x106e6fe80, {{8.0, 82.0}, {374.0, 514.3}} <AX element pid: 27008, elementOrHash.elementID: 4746347136.68>
+                            SegmentedControl, 0x106e54000, {{28.0, 102.0}, {334.0, 31.0}} <AX element pid: 27008, elementOrHash.elementID: 4584569088.70>
+                              Button, 0x106e54140, {{28.0, 102.0}, {167.0, 32.0}}, label: 'Draw', Selected <AX element pid: 27008, elementOrHash.elementID: 4584569856.83>
+                              Button, 0x106e54280, {{195.0, 102.0}, {167.0, 32.0}}, label: 'Type my name' <AX element pid: 27008, elementOrHash.elementID: 4408781312.84>
+                            StaticText, 0x106e543c0, {{28.0, 145.0}, {300.0, 31.3}}, label: 'Sign in the box with your finger. It's saved on this phone only.' <AX element pid: 27008, elementOrHash.elementID: 4743922464.71>
+                            StaticText, 0x106e54500, {{159.0, 288.2}, {72.0, 20.3}}, label: 'Sign here' <AX element pid: 27008, elementOrHash.elementID: 4743930624.72>
+                            Other, 0x106e54640, {{28.0, 188.3}, {334.0, 220.0}}, identifier: 'signature-pad', label: 'Signature pad' <AX element pid: 27008, elementOrHash.elementID: 4743922304.73>
+                            StaticText, 0x106e54780, {{46.0, 320.3}, {15.3, 24.0}}, label: '✕' <AX element pid: 27008, elementOrHash.elementID: 4743923264.74>
+                            Button, 0x106e548c0, {{24.5, 416.8}, {39.0, 39.0}}, identifier: 'ink-black', label: 'Black ink' <AX element pid: 27008, elementOrHash.elementID: 4743932864.91>
+                            Button, 0x106e54a00, {{67.5, 415.8}, {41.0, 41.0}}, identifier: 'ink-blue', label: 'Blue ink', Selected <AX element pid: 27008, elementOrHash.elementID: 4743933024.92>
+                            Button, 0x106e54b40, {{112.5, 416.8}, {39.0, 39.0}}, identifier: 'ink-navy', label: 'Navy ink' <AX element pid: 27008, elementOrHash.elementID: 4743931104.77>
+                            Button, 0x106e54c80, {{156.5, 416.8}, {39.0, 39.0}}, identifier: 'ink-red', label: 'Red ink' <AX element pid: 27008, elementOrHash.elementID: 4743931264.78>
+                            Button, 0x106e54dc0, {{200.5, 416.8}, {39.0, 39.0}}, identifier: 'ink-green', label: 'Green ink' <AX element pid: 27008, elementOrHash.elementID: 4743931424.79>
+                            Button, 0x106e54f00, {{340.7, 426.7}, {21.3, 19.7}}, label: 'Pen thickness' <AX element pid: 27008, elementOrHash.elementID: 4743931904.80>
+                              Button, 0x106e55040, {{340.7, 426.7}, {21.3, 19.7}} <AX element pid: 27008, elementOrHash.elementID: 4360508672.85>
+                                Image, 0x106e55180, {{343.0, 428.3}, {16.7, 16.3}}, identifier: 'lineweight', label: 'Edit Line' <AX element pid: 27008, elementOrHash.elementID: 4743931584.89>
+                            Button, 0x106e552c0, {{29.3, 476.5}, {66.7, 19.3}}, identifier: 'signature-clear', label: 'Clear' <AX element pid: 27008, elementOrHash.elementID: 4743932064.81>
+                              Image, 0x106e55400, {{29.3, 478.0}, {17.0, 17.0}}, identifier: 'eraser', label: 'Eraser' <AX element pid: 27008, elementOrHash.elementID: 4743931744.86>
+                              StaticText, 0x106e55540, {{29.3, 476.5}, {66.7, 19.3}}, label: 'Clear' <AX element pid: 27008, elementOrHash.elementID: 4743932224.87>
+                            Button, 0x106e55680, {{28.0, 524.3}, {334.0, 52.0}}, label: 'Sign in the box first', Disabled <AX element pid: 27008, elementOrHash.elementID: 4743932544.82>
+                Toolbar, 0x106e557c0, {{8.0, 8.0}, {450.0, 670.0}}, identifier: 'Toolbar', label: 'Toolbar' <AX element pid: 27008, elementOrHash.elementID: 4746354816.56>
+                  Other, 0x106e55900, {{8.0, 8.0}, {450.0, 670.0}} <AX element pid: 27008, elementOrHash.elementID: 4746356096.60>
