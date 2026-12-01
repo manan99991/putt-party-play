@@ -23,15 +23,15 @@ final class ToolSmokeTests: XCTestCase {
 
     override func setUp() { continueAfterFailure = true }
 
-    func testEveryToolOpensWithoutCrashing() {
-        for id in Self.toolIDs { XCTContext.runActivity(named: "SMOKE \(id)") { _ in
-            // The activity name lands in the test log's step lines, so a failure XCTest raises itself (23 Nov on iPad:
-            // "Failed to terminate", which names no tool) still says which tool was open. print() never reached the log.
+    /// Each tool takes ~18 s to open and read, so 80 tools in one test ran past XCTest's 240 s allowance and the
+    /// runner killed the app ("Failed to terminate") — a time-out, not a hang. Ten tools per test keeps each under it.
+    private func open(_ range: Range<Int>) {
+        let ids = Array(Self.toolIDs[min(range.lowerBound, Self.toolIDs.count)..<min(range.upperBound, Self.toolIDs.count)])
+        for id in ids { XCTContext.runActivity(named: "SMOKE \(id)") { _ in
             let app = XCUIApplication()
             app.launchArguments = ["-route", id, "-uitest"]
             app.launch()
             XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25), "\(id): did not reach foreground")
-            // Read the whole screen the way VoiceOver does (the 20 Nov crash came from exactly that), top and bottom.
             sleep(1)
             _ = app.debugDescription
             XCTAssertEqual(app.state, .runningForeground, "\(id): crashed on open")
@@ -41,6 +41,16 @@ final class ToolSmokeTests: XCTestCase {
             app.terminate()
         } }
     }
+
+    func testEveryToolOpensWithoutCrashingPart1() { open(0..<10) }
+    func testEveryToolOpensWithoutCrashingPart2() { open(10..<20) }
+    func testEveryToolOpensWithoutCrashingPart3() { open(20..<30) }
+    func testEveryToolOpensWithoutCrashingPart4() { open(30..<40) }
+    func testEveryToolOpensWithoutCrashingPart5() { open(40..<50) }
+    func testEveryToolOpensWithoutCrashingPart6() { open(50..<60) }
+    func testEveryToolOpensWithoutCrashingPart7() { open(60..<70) }
+    func testEveryToolOpensWithoutCrashingPart8() { open(70..<80) }
+    func testEveryToolOpensWithoutCrashingPart9() { open(80..<90) }
 
     func testHomePagesAndSearchRender() {
         let app = XCUIApplication()
