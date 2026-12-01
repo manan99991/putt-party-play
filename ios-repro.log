@@ -1,35 +1,41 @@
-2026-12-01 02:50:46.750828+0000 HandyTools[13217:46881] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
-2026-12-01 02:51:17.263180+0000 HandyTools[13217:46880] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNConnectionErrorDomain Code=1014 "LNConnectionErrorCodeOperationFailure" UserInfo={NSLocalizedDescription=LNConnectionErrorCodeOperationFailure}
-2026-12-01 02:52:17.170281+0000 HandyTools[13217:46884] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+2026-12-01 04:40:30.339676+0000 HandyTools[36321:100045] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNMetadataProviderErrorDomain Code=9004 "No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit" UserInfo={NSLocalizedDescription=No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit}
+2026-12-01 04:40:34.563820+0000 HandyTools[36321:100054] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-01 04:40:36.035804+0000 HandyTools[36321:100054] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
 Test Case '-[HandyToolsTests.ChainRunnerTests testEmptyTextStopsWithNamedBlock]' started.
-Test Case '-[HandyToolsTests.ChainRunnerTests testEmptyTextStopsWithNamedBlock]' passed (0.371 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testEmptyTextStopsWithNamedBlock]' passed (0.163 seconds).
 Test Case '-[HandyToolsTests.ChainRunnerTests testFullReceiptChainOnSampleImage]' started.
-2026-12-01 02:52:24.053642+0000 HandyTools[13217:53807] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x10213fa20> connection from pid 13217 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x10213fa20> connection from pid 13217 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
-2026-12-01 02:52:24.059853+0000 HandyTools[13217:53799] [UAFAssetManager] Failed to grant sandbox extension: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x10213fa20> connection from pid 13217 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x10213fa20> connection from pid 13217 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
-Test Case '-[HandyToolsTests.ChainRunnerTests testFullReceiptChainOnSampleImage]' passed (6.073 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testFullReceiptChainOnSampleImage]' passed (7.903 seconds).
 Test Case '-[HandyToolsTests.ChainRunnerTests testMismatchedStepsAreRejectedInPlainWords]' started.
-Test Case '-[HandyToolsTests.ChainRunnerTests testMismatchedStepsAreRejectedInPlainWords]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testMismatchedStepsAreRejectedInPlainWords]' passed (0.002 seconds).
 Test Case '-[HandyToolsTests.ChainRunnerTests testReceiptBlockProducesCSV]' started.
-Test Case '-[HandyToolsTests.ChainRunnerTests testReceiptBlockProducesCSV]' passed (0.058 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testReceiptBlockProducesCSV]' passed (0.056 seconds).
 Test Case '-[HandyToolsTests.ChainRunnerTests testRunnerRefusesInvalidChainWithoutRunning]' started.
-Test Case '-[HandyToolsTests.ChainRunnerTests testRunnerRefusesInvalidChainWithoutRunning]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testRunnerRefusesInvalidChainWithoutRunning]' passed (0.005 seconds).
 Test Case '-[HandyToolsTests.ChainRunnerTests testShrinkAndStripGiveJPEGFiles]' started.
-Test Case '-[HandyToolsTests.ChainRunnerTests testShrinkAndStripGiveJPEGFiles]' passed (0.205 seconds).
+2026-12-01 04:40:51.903673+0000 HandyTools[36321:100061] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x107a828a0> connection from pid 36321 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x107a828a0> connection from pid 36321 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+2026-12-01 04:40:51.940852+0000 HandyTools[36321:100054] [UAFAssetManager] Failed to grant sandbox extension: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x107a828a0> connection from pid 36321 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x107a828a0> connection from pid 36321 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+Test Case '-[HandyToolsTests.ChainRunnerTests testShrinkAndStripGiveJPEGFiles]' passed (4.875 seconds).
 Test Case '-[HandyToolsTests.ChainRunnerTests testSummarizeBlockRuns]' started.
-Test Case '-[HandyToolsTests.ChainRunnerTests testSummarizeBlockRuns]' passed (0.014 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testSummarizeBlockRuns]' passed (0.148 seconds).
 Test Case '-[HandyToolsTests.ChainRunnerTests testTemplatesAreValidAndCodable]' started.
-Test Case '-[HandyToolsTests.ChainRunnerTests testTemplatesAreValidAndCodable]' passed (0.012 seconds).
-	 Executed 8 tests, with 0 failures (0 unexpected) in 6.744 (6.786) seconds
+Test Case '-[HandyToolsTests.ChainRunnerTests testTemplatesAreValidAndCodable]' passed (0.015 seconds).
+	 Executed 8 tests, with 0 failures (0 unexpected) in 13.167 (13.179) seconds
+Test Case '-[HandyToolsTests.SummaryEngineTests testBuiltInRouteGivesRealSentencesFromARecordingFullOfFiller]' started.
+Test Case '-[HandyToolsTests.SummaryEngineTests testBuiltInRouteGivesRealSentencesFromARecordingFullOfFiller]' passed (3.788 seconds).
+Test Case '-[HandyToolsTests.SummaryEngineTests testModelAnswerIsCutToTheRequestedSentences]' started.
+Test Case '-[HandyToolsTests.SummaryEngineTests testModelAnswerIsCutToTheRequestedSentences]' passed (0.002 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 3.791 (3.944) seconds
 Test Case '-[HandyToolsTests.SummaryQualityTests testFillerNeverLeadsAPickedSentence]' started.
 Test Case '-[HandyToolsTests.SummaryQualityTests testFillerNeverLeadsAPickedSentence]' passed (0.001 seconds).
 Test Case '-[HandyToolsTests.SummaryQualityTests testFiveSentenceSummaryIsRealSentencesNotFiller]' started.
-Test Case '-[HandyToolsTests.SummaryQualityTests testFiveSentenceSummaryIsRealSentencesNotFiller]' passed (0.012 seconds).
+Test Case '-[HandyToolsTests.SummaryQualityTests testFiveSentenceSummaryIsRealSentencesNotFiller]' passed (0.019 seconds).
 Test Case '-[HandyToolsTests.SummaryQualityTests testOneAndThreeSentenceLengthsAreSubstantial]' started.
-Test Case '-[HandyToolsTests.SummaryQualityTests testOneAndThreeSentenceLengthsAreSubstantial]' passed (0.018 seconds).
+Test Case '-[HandyToolsTests.SummaryQualityTests testOneAndThreeSentenceLengthsAreSubstantial]' passed (0.024 seconds).
 Test Case '-[HandyToolsTests.SummaryQualityTests testRepeatedSentencesAreNotPickedTwice]' started.
-Test Case '-[HandyToolsTests.SummaryQualityTests testRepeatedSentencesAreNotPickedTwice]' passed (0.004 seconds).
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.035 (0.038) seconds
-	 Executed 12 tests, with 0 failures (0 unexpected) in 6.779 (6.825) seconds
-	 Executed 12 tests, with 0 failures (0 unexpected) in 6.779 (6.830) seconds
+Test Case '-[HandyToolsTests.SummaryQualityTests testRepeatedSentencesAreNotPickedTwice]' passed (0.007 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.051 (0.054) seconds
+	 Executed 14 tests, with 0 failures (0 unexpected) in 17.008 (17.179) seconds
+	 Executed 14 tests, with 0 failures (0 unexpected) in 17.008 (17.185) seconds
 == main thread when stuck
+never stuck
 == crash reports
