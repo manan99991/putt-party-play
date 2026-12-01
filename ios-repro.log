@@ -1,20 +1,8 @@
-2026-12-01 07:06:40.695797+0000 HandyTools[35751:96645] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNMetadataProviderErrorDomain Code=9004 "No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit" UserInfo={NSLocalizedDescription=No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit}
-2026-12-01 07:06:42.899838+0000 HandyTools[35751:96655] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
-2026-12-01 07:06:43.630003+0000 HandyTools[35751:96655] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
-Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' started.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' passed (7.795 seconds).
-Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' started.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (4.971 seconds).
-Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.036 seconds).
-	 Executed 3 tests, with 0 failures (0 unexpected) in 12.802 (12.990) seconds
-	 Executed 3 tests, with 0 failures (0 unexpected) in 12.802 (13.056) seconds
-	 Executed 3 tests, with 0 failures (0 unexpected) in 12.802 (13.062) seconds
 Test Case '-[HandyToolsUITests.AlertOverSheetTests testAlertForSleepSoundsShowsItsPageOverAnOpenSheet]' started.
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/AlertOverSheetTests.swift:13: error: -[HandyToolsUITests.AlertOverSheetTests testAlertForSleepSoundsShowsItsPageOverAnOpenSheet] : XCTAssertTrue failed - page marker missing
-Test Case '-[HandyToolsUITests.AlertOverSheetTests testAlertForSleepSoundsShowsItsPageOverAnOpenSheet]' failed (65.245 seconds).
-	 Executed 1 test, with 1 failure (0 unexpected) in 65.245 (65.256) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 65.245 (65.259) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 65.245 (65.260) seconds
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/AlertOverSheetTests.swift:16: error: -[HandyToolsUITests.AlertOverSheetTests testAlertForSleepSoundsShowsItsPageOverAnOpenSheet] : XCTAssertTrue failed - the sheet never closed, so the alert's page never showed
+Test Case '-[HandyToolsUITests.AlertOverSheetTests testAlertForSleepSoundsShowsItsPageOverAnOpenSheet]' failed (109.511 seconds).
+	 Executed 1 test, with 1 failure (0 unexpected) in 109.511 (109.544) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 109.511 (109.550) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 109.511 (109.566) seconds
 == main thread when stuck
 == crash reports
