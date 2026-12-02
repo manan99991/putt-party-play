@@ -1,5 +1,21 @@
 == promise3 (results)
-Test Case '-[HandyToolsUITests.PromiseTests testAppleContactCardAlwaysCloses]' passed (68.037 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 68.037 (68.140) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 68.037 (68.142) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 68.037 (68.145) seconds
+Test Case '-[HandyToolsUITests.PromiseTests testAppleContactCardAlwaysCloses]' passed (64.637 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testAudioToolsOfferMyVideos]' passed (141.307 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessMilesAndPriceListWork]' passed (78.921 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessTabShowsOnlyWhenOnAndItsJobsOpen]' passed (75.002 seconds).
+DIAG| Done buttons: 1 — ["(286.3333333333333, 6.0, 75.66666666666669, 44.0) hittable=true value=Optional(taps 0 touches 0)"]
+DIAG| nav bars: [] window=(0.0, 0.0, 466.0, 678.0)
+Test Case '-[HandyToolsUITests.PromiseTests testDoneStaysWhenTheResultIsScrolled]' passed (81.159 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHomeCameraSuggestsWhatToDoWithThePicture]' passed (37.397 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOneScreenWithTwelveTools]' passed (67.396 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testIDCopyToolsFinishOnTheIDCopyScreen]' passed (59.061 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt]' passed (121.134 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testRunFromMyToolsStaysOpenAndComesBack]' passed (30.899 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testScamCheckLandsOnTheShieldVerdict]' passed (21.258 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testSignaturePadWontSaveBlank]' passed (40.102 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testSwipeAcrossPhotosPicksSeveral]' passed (45.211 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testWarrantyPhotosOpenOnReceiptsWithAllPhotosAtHand]' passed (34.475 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testWatchHowOpensTheFilms]' passed (36.654 seconds).
+	 Executed 15 tests, with 0 failures (0 unexpected) in 934.612 (934.679) seconds
+	 Executed 15 tests, with 0 failures (0 unexpected) in 934.612 (934.680) seconds
+	 Executed 15 tests, with 0 failures (0 unexpected) in 934.612 (934.682) seconds
