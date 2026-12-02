@@ -173,7 +173,7 @@ struct ThinkingToolView: View {
                 if !output.isEmpty { textResult }
             }
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Done")) { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { dismiss() } } }
             .onAppear { if Launch.sample, input.isEmpty { input = tool.sample } }
         }
     }

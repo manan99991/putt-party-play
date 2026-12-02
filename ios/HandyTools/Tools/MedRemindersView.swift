@@ -436,7 +436,7 @@ private struct CareCard: View {
                         ShareLink(item: d.body) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton()
                         Spacer()
                     }.padding(HandySpacing.gutter)
-                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Done")) { composing = nil } } }
+                    .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { composing = nil } } }
                 }
             }
         }

@@ -157,7 +157,7 @@ struct VideoView: View {
             .sheet(isPresented: $posting) {
                 NavigationStack {
                     PostItView(startURL: src)
-                        .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Done")) { posting = false } } }
+                        .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { posting = false } } }
                 }
             }
             Text(L("Or send it in a chat or by email:")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)

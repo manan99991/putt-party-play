@@ -22,6 +22,7 @@ struct PinnedDone: ViewModifier {
         // underneath it.
         VStack(spacing: 0) {
                 HStack {
+                    Spacer(minLength: 0)
                     Button {
                         taps += 1
                         action()
@@ -38,7 +39,6 @@ struct PinnedDone: ViewModifier {
                     .buttonStyle(.plain)
                     .accessibilityLabel(L(title))
                     .accessibilityValue(Launch.uitest ? "taps \(taps) touches \(touches)" : "")
-                    Spacer(minLength: 0)
                 }
                 .padding(.horizontal, HandySpacing.gutter).padding(.vertical, 6)
                 .simultaneousGesture(DragGesture(minimumDistance: 0).onEnded { _ in if Launch.uitest { touches += 1 } })

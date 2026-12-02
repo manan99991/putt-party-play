@@ -55,7 +55,7 @@ struct UntangleView: View {
             if embedded { page }
             else {
                 NavigationStack {
-                    page.toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Done")) { speech.stop(); dismiss() } } }
+                    page.toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { speech.stop(); dismiss() } } }
                 }
             }
         }
@@ -70,7 +70,7 @@ struct UntangleView: View {
         .sheet(item: Binding(get: { thinkAbout.map(ThinkSeed.init) }, set: { thinkAbout = $0?.text })) { s in
             NavigationStack {
                 ThinkBoxView(seed: s.text)
-                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Done")) { thinkAbout = nil } } }
+                    .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { thinkAbout = nil } } }
             }
         }
     }
@@ -278,7 +278,7 @@ struct UntangleView: View {
                         .primaryButton().padding(HandySpacing.gutter).background(HandyColor.bg)
                     }
                     .navigationTitle(L("Your plan as a picture")).navigationBarTitleDisplayMode(.inline)
-                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Done")) { cardImage = nil } } }
+                    .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { cardImage = nil } } }
                 }
             }
         }

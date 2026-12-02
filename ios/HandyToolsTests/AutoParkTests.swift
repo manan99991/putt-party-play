@@ -163,4 +163,25 @@ final class AutoParkTests: XCTestCase {
         // A drive still going has no end yet.
         XCTAssertNil(R.lastDriveEnd(after: pin, activities: [(at(1000), .driving)]))
     }
+
+    // 30 Nov: the blue location arrow was on all day at home. At home and still, the session is let go.
+    func testHomeIsLearnedOnlyFromALongStillStretchAtNightWithAGoodFix() {
+        var cal = Calendar(identifier: .gregorian); cal.timeZone = TimeZone(identifier: "UTC")!
+        let night = Date(timeIntervalSince1970: 1_764_468_000 + 2 * 3600)   // 02:00 UTC
+        let noon = night.addingTimeInterval(10 * 3600)
+        let good = fix(0, 1, 30), rough = fix(0, 1, 400)
+        XCTAssertTrue(R.learnsHome(stillFor: 3700, now: night, fix: good, calendar: cal))
+        XCTAssertFalse(R.learnsHome(stillFor: 3700, now: noon, fix: good, calendar: cal), "an hour still at noon is work or a cafe, not home")
+        XCTAssertFalse(R.learnsHome(stillFor: 600, now: night, fix: good, calendar: cal), "ten minutes still isn't a night at home")
+        XCTAssertFalse(R.learnsHome(stillFor: 3700, now: night, fix: rough, calendar: cal), "a rough fix isn't trusted")
+        XCTAssertFalse(R.learnsHome(stillFor: 3700, now: night, fix: nil, calendar: cal))
+    }
+
+    func testTheSessionIsLetGoOnlyAtHomeWhenStillAndNotDriving() {
+        XCTAssertTrue(R.restsAtHome(tracking: false, stillFor: 25 * 60, distanceToHome: 40))
+        XCTAssertFalse(R.restsAtHome(tracking: true, stillFor: 25 * 60, distanceToHome: 40), "never in the middle of a drive")
+        XCTAssertFalse(R.restsAtHome(tracking: false, stillFor: 5 * 60, distanceToHome: 40), "not after a short stop")
+        XCTAssertFalse(R.restsAtHome(tracking: false, stillFor: 25 * 60, distanceToHome: 900), "away from home it keeps watching")
+        XCTAssertFalse(R.restsAtHome(tracking: false, stillFor: 25 * 60, distanceToHome: nil), "home not known yet: keep watching")
+    }
 }

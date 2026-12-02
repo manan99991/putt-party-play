@@ -23,7 +23,7 @@ struct FileReaderView: View {
             NavigationStack {
                 ScrollView { FileReaderView(url: i.url).padding(HandySpacing.gutter) }
                     .navigationTitle(i.url.lastPathComponent).navigationBarTitleDisplayMode(.inline)
-                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Done")) { inner = nil } }
+                    .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { inner = nil } }
                                ToolbarItem(placement: .primaryAction) { ShareLink(item: i.url) { Image(systemName: "square.and.arrow.up") } } }
             }
         }

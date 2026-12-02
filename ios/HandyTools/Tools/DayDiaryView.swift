@@ -245,7 +245,7 @@ struct DiaryReviewGate: View {
             }
             .navigationTitle(L(unlocked ? "My days" : "My Day is locked"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Done")) { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { dismiss() } } }
         }
         .onAppear { if store.hasPIN, store.useFaceID { faceID() } }
     }

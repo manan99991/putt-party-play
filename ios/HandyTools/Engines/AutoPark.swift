@@ -38,6 +38,30 @@ enum AutoParkRules {
 
     static func driving(motion: Motion, speed: Double) -> Bool { motion == .driving || speed >= carSpeed }
 
+    // MARK: Resting at home (30 Nov: the blue location arrow was on all day at home)
+    /// iPhone shows the blue arrow for as long as a background location session is held, even if the phone sits still.
+    /// So at home, where nothing needs watching, the session is let go; it comes back the moment Tenzy is opened, and
+    /// whenever the phone is away from home (where a drive can start).
+    static let restAfter: TimeInterval = 20 * 60
+    static let homeRadius = 150.0
+    /// Still this long during the night (1–5 am) at a good fix: that place is home.
+    static let homeLearnAfter: TimeInterval = 60 * 60
+
+    static func isNight(_ d: Date, calendar: Calendar = .current) -> Bool { (1...4).contains(calendar.component(.hour, from: d)) }
+
+    /// Is this place home? Learned from a long still stretch in the night, at a fix good enough to trust.
+    static func learnsHome(stillFor: TimeInterval, now: Date, fix: Fix?, calendar: Calendar = .current) -> Bool {
+        guard let fix, fix.accuracy >= 0, fix.accuracy <= 100 else { return false }
+        return stillFor >= homeLearnAfter && isNight(now, calendar: calendar)
+    }
+
+    /// Let go of the location session (and the arrow)? Only when not on a drive, the phone has been still for a while,
+    /// and the last good fix is at home.
+    static func restsAtHome(tracking: Bool, stillFor: TimeInterval, distanceToHome: Double?) -> Bool {
+        guard !tracking, stillFor >= restAfter, let d = distanceToHome else { return false }
+        return d <= homeRadius
+    }
+
     /// How far a drive went, in metres, along the GPS fixes taken during it (25 Nov, drives into the mileage log).
     /// Rough fixes (worse than 65 m) are left out, and a jump no car could make (faster than 70 m/s, 157 mph) is a bad
     /// reading, not distance. Straight lines between fixes taken every few metres follow the road closely.
@@ -180,6 +204,14 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
     private var stream: Task<Void, Never>?
     private var streamDriving: Bool?
     private var listening = false
+    /// At home with the session let go (the arrow gone). Cleared when Tenzy is opened or relaunched.
+    private var resting = false
+    private var restTask: Task<Void, Never>?
+    private static let homeKey = "autopark.home"
+    private static var home: (lat: Double, lng: Double)? {
+        get { (UserDefaults.standard.array(forKey: homeKey) as? [Double]).flatMap { $0.count == 2 ? ($0[0], $0[1]) : nil } }
+        set { UserDefaults.standard.set(newValue.map { [$0.lat, $0.lng] }, forKey: homeKey) }
+    }
     private var fixes: [AutoParkRules.Fix] = []
     private var drivingSince: Date?
     private var lastDriving: Date?
@@ -205,13 +237,57 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
         guard Self.isOn, !Launch.uitest, !Launch.screenshots else { return }
         // The sessions come first, before anything else, so a relaunch by iPhone keeps its location session.
         if service == nil { service = CLServiceSession(authorization: .whenInUse) }
-        guard allowed, !listening else { return }
+        guard allowed else { return }
+        if listening, !resting { return }
+        let wasResting = resting
+        resting = false
         listening = true
         if session == nil { session = CLBackgroundActivitySession() }
         lowPower()
-        startMotion()
+        if !wasResting { startMotion() }
         checkRecentDrive()
         catchUp()
+    }
+
+    /// At home and still for a while: let go of the session so iPhone drops the blue arrow. Nothing is lost that matters:
+    /// the motion chip keeps its seven-day history, and the next time Tenzy is opened it picks the drive up from there.
+    private func restAtHome() {
+        guard listening, !resting, !tracking, let home = Self.home, let last = fixes.last ?? FixLog.all().last else { return }
+        let still = motionNow == .still ? Date().timeIntervalSince(motionSince) : 0
+        let d = CLLocation(latitude: last.lat, longitude: last.lng).distance(from: CLLocation(latitude: home.lat, longitude: home.lng))
+        guard AutoParkRules.restsAtHome(tracking: tracking, stillFor: still, distanceToHome: d) else { return }
+        resting = true
+        stream?.cancel(); stream = nil; streamDriving = nil
+        session?.invalidate(); session = nil
+    }
+
+    /// Learn home from a long still stretch in the night, and check now and 20 minutes after the phone goes still.
+    private func watchRest() {
+        restTask?.cancel()
+        guard motionNow == .still else { return }
+        let since = motionSince
+        restTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: UInt64(AutoParkRules.restAfter * 1_000_000_000))
+            if Task.isCancelled { return }
+            await MainActor.run { self?.restCheck(since: since) }
+        }
+        if let f = fixes.last ?? FixLog.all().last,
+           AutoParkRules.learnsHome(stillFor: Date().timeIntervalSince(since), now: Date(), fix: f) { Self.home = (f.lat, f.lng) }
+    }
+
+    private func restCheck(since: Date) {
+        guard motionNow == .still, motionSince == since else { return }
+        let f = fixes.last ?? FixLog.all().last
+        if AutoParkRules.learnsHome(stillFor: Date().timeIntervalSince(since), now: Date(), fix: f), let f { Self.home = (f.lat, f.lng) }
+        restAtHome()
+        // Still at night and not yet home-learned: look again in half an hour.
+        if !resting, Self.home == nil, motionNow == .still {
+            restTask = Task { [weak self] in
+                try? await Task.sleep(nanoseconds: 30 * 60 * 1_000_000_000)
+                if Task.isCancelled { return }
+                await MainActor.run { self?.restCheck(since: since) }
+            }
+        }
     }
 
     /// The switch on Find my car: the While Using location prompt if it hasn't been asked yet, Motion & Fitness, and
@@ -226,7 +302,8 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
 
     func turnOff() {
         UserDefaults.standard.set(false, forKey: Self.onKey)
-        listening = false
+        listening = false; resting = false
+        restTask?.cancel(); restTask = nil
         stream?.cancel(); stream = nil; streamDriving = nil
         motion.stopActivityUpdates()
         session?.invalidate(); session = nil
@@ -281,7 +358,7 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
             MainActor.assumeIsolated {
                 guard let self, let a else { return }
                 let k = Self.kind(a)
-                if k != self.motionNow { self.motionNow = k; self.motionSince = a.startDate }
+                if k != self.motionNow { self.motionNow = k; self.motionSince = a.startDate; self.watchRest() }
                 self.evaluate()
             }
         }

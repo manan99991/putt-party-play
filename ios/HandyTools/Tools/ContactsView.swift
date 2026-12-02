@@ -102,7 +102,7 @@ struct ContactsView: View {
             NavigationStack {
                 ContactsTidySheet(group: g, onChanged: { scan() })
                     .navigationTitle(g.title).navigationBarTitleDisplayMode(.inline)
-                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Done")) { tidy = nil } } }
+                    .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { tidy = nil } } }
             }
         }
     }

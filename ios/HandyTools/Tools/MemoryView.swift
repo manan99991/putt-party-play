@@ -248,7 +248,7 @@ private struct MemoryImageViewer: View {
             .navigationTitle(MemoryEngine.dateString(entry.date))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button(L("Done")) { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { dismiss() } }
                 ToolbarItem(placement: .primaryAction) {
                     Button { Copier.copy(entry.text); ClipStore.add(entry.text) } label: { Image(systemName: "doc.on.doc").accessibilityLabel(L("Copy")) }
                         .disabled(entry.text.isEmpty)

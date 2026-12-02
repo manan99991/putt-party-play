@@ -47,7 +47,7 @@ struct PlannerView: View {
                 ScrollView { BoardReview(photo: box.image).padding(HandySpacing.gutter) }
                     .background(Ground())
                     .navigationTitle(L("From your photo")).navigationBarTitleDisplayMode(.inline)
-                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Done")) { reading = nil } } }
+                    .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { reading = nil } } }
             }
         }
         .fullScreenCover(isPresented: $camera) {

@@ -108,7 +108,7 @@ struct VideoFinishCard: View {
         .sheet(isPresented: $posting) {
             NavigationStack {
                 PostItView(startURL: url)
-                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Done")) { posting = false } } }
+                    .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { posting = false } } }
             }
         }
         .accessibilityElement(children: .contain)

@@ -52,7 +52,7 @@ struct UnzipView: View {
                         Spacer()
                     }
                     .padding(HandySpacing.gutter)
-                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Done")) { share = nil } } }
+                    .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { share = nil } } }
                 }
                 .presentationDetents([.medium])
             }

@@ -156,7 +156,10 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
 - Automatic parking (25 Nov, Manan: "build around existing permissions"): GPS Dashboard > "Save my spot automatically", **off by
   default**. Uses only When In Use location and Motion & Fitness (both already declared; the two usage strings now name this
   use) plus `UIBackgroundModes: location` and a `CLBackgroundActivitySession` started when the person switches it on (iPhone
-  shows the blue location indicator). **Never request Always location** for it. Cell-level accuracy off the road, full GPS only
+  shows the blue location indicator while the session is held). 30 Nov: the session is **let go while the phone rests at
+  home** (still 20+ min within 150 m of a home place learned from a night-time still stretch, stored on the phone only) so the
+  arrow is not shown all day; it returns when Tenzy is opened or relaunched, and the motion chip's history finds a drive made
+  meanwhile. Known limit without Always: a drive that starts at home while Tenzy is closed is only seen when Tenzy is next opened. **Never request Always location** for it. Cell-level accuracy off the road, full GPS only
   while the motion chip or speed says driving; the spot is saved on the phone when the person walks away (or after three minutes
   still), with a local notification and a "Not my car" undo. Nothing is uploaded, so App Privacy stays "Data Not Collected".
   Reviewer note explains it (BACKGROUND LOCATION). The privacy policy's parking line is live. Android port: same switch, foreground-service-free design to

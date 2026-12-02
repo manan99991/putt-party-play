@@ -65,7 +65,7 @@ struct MeasureARView: View {
         .sheet(isPresented: $showSensors) {
             NavigationStack {
                 InstrumentsView()
-                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Done")) { showSensors = false } } }
+                    .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { showSensors = false } } }
             }
         }
         .fullScreenCover(isPresented: $scanning) {
@@ -88,7 +88,7 @@ struct MeasureARView: View {
                 .background(HandyColor.bg)
                 .navigationTitle(m.name).navigationBarTitleDisplayMode(.inline)
                 .toolbar {
-                    ToolbarItem(placement: .cancellationAction) { Button(L("Done")) { viewing = nil } }
+                    ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { viewing = nil } }
                     ToolbarItem(placement: .primaryAction) { ShareLink(item: "\(m.name): \(m.value)") { Image(systemName: "square.and.arrow.up") } }
                 }
             }
@@ -102,7 +102,7 @@ struct MeasureARView: View {
                 .background(HandyColor.bg)
                 .navigationTitle(L("Measurement photo")).navigationBarTitleDisplayMode(.inline)
                 .toolbar {
-                    ToolbarItem(placement: .cancellationAction) { Button(L("Done")) { photo = nil } }
+                    ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { photo = nil } }
                     ToolbarItem(placement: .primaryAction) { ShareLink(item: p.url) { Image(systemName: "square.and.arrow.up") } }
                 }
             }

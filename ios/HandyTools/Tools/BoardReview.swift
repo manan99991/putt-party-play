@@ -60,7 +60,7 @@ struct BoardReview: View {
         }
         .task { if readNow { await read() } }
         .sheet(isPresented: $zoom) { ZoomPhoto(image: photo) }
-        .sheet(isPresented: $showPlanner) { NavigationStack { PlannerView().toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Done")) { showPlanner = false } } } } }
+        .sheet(isPresented: $showPlanner) { NavigationStack { PlannerView().toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { showPlanner = false } } } } }
     }
 
     /// Both reads start together (Manan, 22 Nov: "can both be triggered at the same time"). The quick one shows as
@@ -250,7 +250,7 @@ struct ZoomPhoto: View {
     var body: some View {
         NavigationStack {
             ScrollView([.horizontal, .vertical]) { Image(uiImage: image).resizable().scaledToFit().frame(minWidth: 380) }
-                .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Done")) { dismiss() } } }
+                .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { dismiss() } } }
         }
     }
 }
