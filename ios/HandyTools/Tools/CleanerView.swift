@@ -30,21 +30,43 @@ struct CleanerView: View {
     @State private var keepN = Int(AlertStore.rule(.screenshots)?.limit ?? 100)
     @State private var keepCustom = ""
     @State private var keepFavourites = true
+    // Screenshots can be looked at three ways; "No people" / "With people" come from an on-device face check.
+    private enum ShotView: Int, CaseIterable { case all, noPeople, withPeople }
+    @State private var shotView: ShotView = .all
+    @State private var hasPeople: [String: Bool] = [:]
+    @State private var peopleTask: Task<Void, Never>?
+    @State private var peopleChecking = false
 
     // MARK: derived
 
     private var groups: [[PhotoCleaner.Item]] { index.duplicates ?? [] }
     private var isScanning: Bool { cat == .duplicates ? (index.scanning && groups.isEmpty) : localScanning }
 
+    /// What the screenshots tab shows: everything, or only the ones without / with people (once checked).
+    private var shownItems: [PhotoCleaner.Item] {
+        guard cat == .screenshots else { return items }
+        switch shotView {
+        case .all: return items
+        case .noPeople: return items.filter { hasPeople[$0.id] == false }
+        case .withPeople: return items.filter { hasPeople[$0.id] == true }
+        }
+    }
+    private func shotCount(_ v: ShotView) -> Int {
+        switch v {
+        case .all: return items.count
+        case .noPeople: return items.filter { hasPeople[$0.id] == false }.count
+        case .withPeople: return items.filter { hasPeople[$0.id] == true }.count
+        }
+    }
     private var sortedItems: [PhotoCleaner.Item] {
-        sortBySize ? items.sorted { $0.bytes > $1.bytes } : items     // items arrive newest-first
+        sortBySize ? shownItems.sorted { $0.bytes > $1.bytes } : shownItems     // items arrive newest-first
     }
     private func groupBytes(_ g: [PhotoCleaner.Item]) -> Int64 { g.reduce(Int64(0)) { $0 + $1.bytes } }
     private var sortedGroups: [[PhotoCleaner.Item]] {
         sortBySize ? groups.sorted { groupBytes($0) > groupBytes($1) } : groups
     }
 
-    private var all: [PhotoCleaner.Item] { cat == .duplicates ? groups.flatMap { $0 } : items }
+    private var all: [PhotoCleaner.Item] { cat == .duplicates ? groups.flatMap { $0 } : shownItems }
     /// What a delete removes: exactly what's ticked. Tenzy suggests the extra copies; ticking every copy of a picture
     /// deletes every copy (Manan, 26 Nov: "they can delete every copy if they decide to choose all the copies").
     private var selectedItems: [PhotoCleaner.Item] { all.filter { selected.contains($0.id) } }
@@ -94,7 +116,8 @@ struct CleanerView: View {
                 if isScanning {
                     scanningView
                 } else {
-                    if cat == .screenshots && !items.isEmpty { keepNewestCard }
+                    if cat == .screenshots && !items.isEmpty { shotViewPicker }
+                    if cat == .screenshots && shotView == .all && !items.isEmpty { keepNewestCard }
                     content
                 }
                 if let note { Text(note).font(HandyFont.caption).foregroundStyle(HandyColor.accent) }
@@ -109,6 +132,7 @@ struct CleanerView: View {
             if authorized { CleanerIndex.shared.prewarm(); refreshForCat(); loadPlan() }
         }
         .onChange(of: index.duplicates) { _, _ in if cat == .duplicates { preselectDuplicateExtras() } }
+        .onDisappear { peopleTask?.cancel() }
     }
 
     // MARK: hero — the safe win, done for you
@@ -204,6 +228,57 @@ struct CleanerView: View {
         }
     }
 
+    // MARK: screenshots: all / no people / with people
+
+    private var shotViewPicker: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Picker(L("Show"), selection: $shotView) {
+                Text("\(L("All")) \(shotCount(.all))").tag(ShotView.all)
+                Text("\(L("No people")) \(peopleChecking ? "…" : "\(shotCount(.noPeople))")").tag(ShotView.noPeople)
+                Text("\(L("People")) \(peopleChecking ? "…" : "\(shotCount(.withPeople))")").tag(ShotView.withPeople)
+            }
+            .pickerStyle(.segmented)
+            .onChange(of: shotView) { _, _ in autoSelect() }
+            .accessibilityIdentifier("shot-view")
+            if peopleChecking {
+                let done = items.filter { hasPeople[$0.id] != nil }.count
+                HStack(spacing: 6) {
+                    ProgressView(value: Double(done), total: Double(max(1, items.count)))
+                    Text("\(L("Checking for people")) \(done)/\(items.count)").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                }
+            } else if shotView != .all {
+                Text(L(shotView == .noPeople ? "Screenshots with no faces — all ticked, ready to delete." : "Screenshots with people in them — all ticked, ready to delete."))
+                    .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+            }
+        }
+    }
+
+    /// Ticks what the current tab suggests clearing, so deleting is one tap: All → the screenshots older than your newest N;
+    /// No people / People → everything in that tab. Favourites stay unticked when "Never touch favourites" is on.
+    private func autoSelect() {
+        guard cat == .screenshots else { return }
+        let protect: (PhotoCleaner.Item) -> Bool = { keepFavourites && $0.asset.isFavorite }
+        switch shotView {
+        case .all: selected = Set(PhotoCleaner.beyondNewest(items, keep: keepN, protect: protect).map(\.id))
+        case .noPeople, .withPeople: selected = Set(shownItems.filter { !protect($0) }.map(\.id))
+        }
+    }
+
+    /// Checks the screenshots for faces in the background, newest first, filling the tabs as answers arrive.
+    private func startPeopleScan() {
+        peopleTask?.cancel()
+        let assets = items.map(\.asset)
+        guard !assets.isEmpty else { peopleChecking = false; return }
+        peopleChecking = true
+        peopleTask = Task {
+            for a in assets { if let c = await PeopleScan.shared.cached(a.localIdentifier) { hasPeople[a.localIdentifier] = c } }
+            await PeopleScan.shared.scan(assets) { id, has in hasPeople[id] = has }
+            if Task.isCancelled { return }
+            peopleChecking = false
+            if shotView != .all { autoSelect() }
+        }
+    }
+
     // MARK: keep only the newest screenshots
 
     /// The older screenshots past the newest `keepN` (items arrive newest first), favourites left alone if asked.
@@ -222,13 +297,14 @@ struct CleanerView: View {
             }
             HandyFlow(spacing: HandySpacing.s8) {
                 ForEach([50, 100, 200, 500], id: \.self) { n in
-                    HChip(text: "\(n)", selected: keepN == n && keepCustom.isEmpty) { keepN = n; keepCustom = "" }
+                    HChip(text: "\(n)", selected: keepN == n && keepCustom.isEmpty) { keepN = n; keepCustom = ""; autoSelect() }
                 }
                 TextField(L("Other"), text: $keepCustom).keyboardType(.numberPad).frame(width: 80).textFieldStyle(.handy)
-                    .onChange(of: keepCustom) { _, t in if let v = Int(t.filter(\.isNumber)), v >= 0 { keepN = v } }
+                    .onChange(of: keepCustom) { _, t in if let v = Int(t.filter(\.isNumber)), v >= 0 { keepN = v; autoSelect() } }
                     .accessibilityLabel(L("Another number to keep"))
             }
             Toggle(L("Never touch favourites"), isOn: $keepFavourites).font(HandyFont.caption).tint(HandyColor.accent)
+                .onChange(of: keepFavourites) { _, _ in autoSelect() }
             if older.isEmpty {
                 Label("\(L("You have")) \(items.count) \(L("screenshots — nothing older to clear."))", systemImage: "checkmark.seal.fill")
                     .font(HandyFont.caption).foregroundStyle(HandyColor.success).fixedSize(horizontal: false, vertical: true)
@@ -394,6 +470,7 @@ struct CleanerView: View {
     /// data — the cheap fetches run on demand; duplicates reuse the background scan if it's ready.
     private func refreshForCat() {
         selected = []
+        if cat != .screenshots { peopleTask?.cancel(); peopleChecking = false }
         note = nil
         switch cat {
         case .duplicates:
@@ -412,7 +489,11 @@ struct CleanerView: View {
             let found = await Task.detached(priority: .userInitiated) { () -> [PhotoCleaner.Item] in
                 c == .videos ? PhotoCleaner.videos(receivedOnly: recv) : PhotoCleaner.screenshots()
             }.value
-            await MainActor.run { if cat == c { items = found; localScanning = false } }
+            await MainActor.run {
+                guard cat == c else { return }
+                items = found; localScanning = false
+                if c == .screenshots { autoSelect(); startPeopleScan() }
+            }
         }
     }
 
@@ -433,8 +514,11 @@ struct CleanerView: View {
                 busy = false
                 guard ok else { note = "Nothing was deleted."; return }
                 items.removeAll { ids.contains($0.id) }
+                for id in ids { hasPeople[id] = nil }
+                Task { await PeopleScan.shared.forget(ids) }
                 CleanerIndex.shared.remove(ids: ids)
                 selected = []
+                if cat == .screenshots { autoSelect() }      // every tab shows what is left, with the next batch ticked
                 note = "Done — removed from your library."; DeletedNote.show(.photos)
                 HandyHaptics.success()
             }

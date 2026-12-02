@@ -25880,25 +25880,74 @@
   "zh": "模糊"
  },
  "Updating the effects…": {
-  "de": "Effekte werden aktualisiert…", "es": "Actualizando los efectos…", "fr": "Mise à jour des effets…", "hi": "इफ़ेक्ट अपडेट हो रहे हैं…", "it": "Aggiornamento degli effetti…", "ja": "エフェクトを更新中…", "pt": "Atualizando os efeitos…", "zh": "正在更新特效…"
+  "de": "Effekte werden aktualisiert…",
+  "es": "Actualizando los efectos…",
+  "fr": "Mise à jour des effets…",
+  "hi": "इफ़ेक्ट अपडेट हो रहे हैं…",
+  "it": "Aggiornamento degli effetti…",
+  "ja": "エフェクトを更新中…",
+  "pt": "Atualizando os efeitos…",
+  "zh": "正在更新特效…"
  },
  "Keep what's around them (sofa, blanket, room)": {
-  "de": "Umgebung behalten (Sofa, Decke, Raum)", "es": "Conservar lo que los rodea (sofá, manta, sala)", "fr": "Garder ce qui les entoure (canapé, plaid, pièce)", "hi": "उनके आसपास की चीज़ें रखें (सोफ़ा, कंबल, कमरा)", "it": "Mantieni ciò che li circonda (divano, coperta, stanza)", "ja": "周りも残す（ソファ、ブランケット、部屋）", "pt": "Manter o que está em volta (sofá, manta, sala)", "zh": "保留周围物品（沙发、毯子、房间）"
+  "de": "Umgebung behalten (Sofa, Decke, Raum)",
+  "es": "Conservar lo que los rodea (sofá, manta, sala)",
+  "fr": "Garder ce qui les entoure (canapé, plaid, pièce)",
+  "hi": "उनके आसपास की चीज़ें रखें (सोफ़ा, कंबल, कमरा)",
+  "it": "Mantieni ciò che li circonda (divano, coperta, stanza)",
+  "ja": "周りも残す（ソファ、ブランケット、部屋）",
+  "pt": "Manter o que está em volta (sofá, manta, sala)",
+  "zh": "保留周围物品（沙发、毯子、房间）"
  },
  "Working on it — you can leave Tenzy; it keeps going and will tell you when it's done.": {
-  "de": "Wird bearbeitet – du kannst Tenzy verlassen; es läuft weiter und meldet sich, wenn es fertig ist.", "es": "En ello: puedes salir de Tenzy; sigue trabajando y te avisará al terminar.", "fr": "En cours : vous pouvez quitter Tenzy, il continue et vous prévient à la fin.", "hi": "काम चल रहा है — आप Tenzy छोड़ सकते हैं; यह चलता रहेगा और पूरा होने पर बताएगा।", "it": "In corso: puoi uscire da Tenzy; continua e ti avvisa quando ha finito.", "ja": "処理中です。Tenzyを離れても続行し、完了したらお知らせします。", "pt": "Trabalhando: você pode sair do Tenzy; ele continua e avisa quando terminar.", "zh": "正在处理——你可以离开 Tenzy，它会继续运行，完成后通知你。"
+  "de": "Wird bearbeitet – du kannst Tenzy verlassen; es läuft weiter und meldet sich, wenn es fertig ist.",
+  "es": "En ello: puedes salir de Tenzy; sigue trabajando y te avisará al terminar.",
+  "fr": "En cours : vous pouvez quitter Tenzy, il continue et vous prévient à la fin.",
+  "hi": "काम चल रहा है — आप Tenzy छोड़ सकते हैं; यह चलता रहेगा और पूरा होने पर बताएगा।",
+  "it": "In corso: puoi uscire da Tenzy; continua e ti avvisa quando ha finito.",
+  "ja": "処理中です。Tenzyを離れても続行し、完了したらお知らせします。",
+  "pt": "Trabalhando: você pode sair do Tenzy; ele continua e avisa quando terminar.",
+  "zh": "正在处理——你可以离开 Tenzy，它会继续运行，完成后通知你。"
  },
  "Did it reach WhatsApp?": {
-  "de": "Ist es bei WhatsApp angekommen?", "es": "¿Llegó a WhatsApp?", "fr": "Est-ce bien arrivé sur WhatsApp ?", "hi": "क्या यह WhatsApp पर पहुँचा?", "it": "È arrivato su WhatsApp?", "ja": "WhatsAppに届きましたか？", "pt": "Chegou ao WhatsApp?", "zh": "WhatsApp 收到了吗？"
+  "de": "Ist es bei WhatsApp angekommen?",
+  "es": "¿Llegó a WhatsApp?",
+  "fr": "Est-ce bien arrivé sur WhatsApp ?",
+  "hi": "क्या यह WhatsApp पर पहुँचा?",
+  "it": "È arrivato su WhatsApp?",
+  "ja": "WhatsAppに届きましたか？",
+  "pt": "Chegou ao WhatsApp?",
+  "zh": "WhatsApp 收到了吗？"
  },
  "WhatsApp shows one grey tick while it hasn't gone through yet. If it didn't arrive, Tenzy can send it again.": {
-  "de": "WhatsApp zeigt einen grauen Haken, solange es nicht gesendet wurde. Kam es nicht an, sendet Tenzy es erneut.", "es": "WhatsApp muestra una marca gris mientras no se ha enviado. Si no llegó, Tenzy puede enviarlo de nuevo.", "fr": "WhatsApp affiche un seul coche gris tant que ce n'est pas parti. Si rien n'est arrivé, Tenzy peut le renvoyer.", "hi": "जब तक संदेश नहीं जाता, WhatsApp एक ग्रे टिक दिखाता है। न पहुँचा हो तो Tenzy इसे दोबारा भेज सकता है।", "it": "WhatsApp mostra una spunta grigia finché non è partito. Se non è arrivato, Tenzy può inviarlo di nuovo.", "ja": "未送信の間はWhatsAppにグレーのチェックが1つ表示されます。届いていなければTenzyが再送します。", "pt": "O WhatsApp mostra um tique cinza enquanto não foi enviado. Se não chegou, o Tenzy envia de novo.", "zh": "尚未发出时 WhatsApp 只显示一个灰色对勾。若未送达，Tenzy 可以重新发送。"
+  "de": "WhatsApp zeigt einen grauen Haken, solange es nicht gesendet wurde. Kam es nicht an, sendet Tenzy es erneut.",
+  "es": "WhatsApp muestra una marca gris mientras no se ha enviado. Si no llegó, Tenzy puede enviarlo de nuevo.",
+  "fr": "WhatsApp affiche un seul coche gris tant que ce n'est pas parti. Si rien n'est arrivé, Tenzy peut le renvoyer.",
+  "hi": "जब तक संदेश नहीं जाता, WhatsApp एक ग्रे टिक दिखाता है। न पहुँचा हो तो Tenzy इसे दोबारा भेज सकता है।",
+  "it": "WhatsApp mostra una spunta grigia finché non è partito. Se non è arrivato, Tenzy può inviarlo di nuovo.",
+  "ja": "未送信の間はWhatsAppにグレーのチェックが1つ表示されます。届いていなければTenzyが再送します。",
+  "pt": "O WhatsApp mostra um tique cinza enquanto não foi enviado. Se não chegou, o Tenzy envia de novo.",
+  "zh": "尚未发出时 WhatsApp 只显示一个灰色对勾。若未送达，Tenzy 可以重新发送。"
  },
  "It arrived": {
-  "de": "Es ist angekommen", "es": "Llegó", "fr": "C'est arrivé", "hi": "पहुँच गया", "it": "È arrivato", "ja": "届きました", "pt": "Chegou", "zh": "已收到"
+  "de": "Es ist angekommen",
+  "es": "Llegó",
+  "fr": "C'est arrivé",
+  "hi": "पहुँच गया",
+  "it": "È arrivato",
+  "ja": "届きました",
+  "pt": "Chegou",
+  "zh": "已收到"
  },
  "Send it again": {
-  "de": "Erneut senden", "es": "Enviar de nuevo", "fr": "Renvoyer", "hi": "दोबारा भेजें", "it": "Invia di nuovo", "ja": "もう一度送る", "pt": "Enviar de novo", "zh": "重新发送"
+  "de": "Erneut senden",
+  "es": "Enviar de nuevo",
+  "fr": "Renvoyer",
+  "hi": "दोबारा भेजें",
+  "it": "Invia di nuovo",
+  "ja": "もう一度送る",
+  "pt": "Enviar de novo",
+  "zh": "重新发送"
  },
  "Soft shadow under it": {
   "de": "Weicher Schatten darunter",
@@ -54659,5 +54708,55 @@
   "ja": "レシート、書類、移動、バックアップなど",
   "pt": "Recibos, papéis, trajetos, backups e mais",
   "zh": "收据、文件、行程、备份等"
+ },
+ "No people": {
+  "de": "Ohne Personen",
+  "es": "Sin personas",
+  "fr": "Sans personnes",
+  "hi": "बिना लोग",
+  "it": "Senza persone",
+  "ja": "人なし",
+  "pt": "Sem pessoas",
+  "zh": "无人物"
+ },
+ "People": {
+  "de": "Personen",
+  "es": "Personas",
+  "fr": "Personnes",
+  "hi": "लोग",
+  "it": "Persone",
+  "ja": "人あり",
+  "pt": "Pessoas",
+  "zh": "有人物"
+ },
+ "Checking for people": {
+  "de": "Suche nach Personen",
+  "es": "Buscando personas",
+  "fr": "Recherche de personnes",
+  "hi": "लोगों की जाँच हो रही है",
+  "it": "Controllo delle persone",
+  "ja": "人物を確認中",
+  "pt": "Procurando pessoas",
+  "zh": "正在检查人物"
+ },
+ "Screenshots with no faces — all ticked, ready to delete.": {
+  "de": "Screenshots ohne Gesichter – alle markiert, bereit zum Löschen.",
+  "es": "Capturas sin rostros: todas marcadas, listas para borrar.",
+  "fr": "Captures sans visages : toutes cochées, prêtes à supprimer.",
+  "hi": "बिना चेहरे वाले स्क्रीनशॉट — सभी चुने हुए, हटाने के लिए तैयार।",
+  "it": "Screenshot senza volti: tutti selezionati, pronti da eliminare.",
+  "ja": "顔のないスクリーンショット — すべて選択済み、削除できます。",
+  "pt": "Capturas sem rostos — todas marcadas, prontas para apagar.",
+  "zh": "没有人脸的截图 — 已全部勾选，可直接删除。"
+ },
+ "Screenshots with people in them — all ticked, ready to delete.": {
+  "de": "Screenshots mit Personen – alle markiert, bereit zum Löschen.",
+  "es": "Capturas con personas: todas marcadas, listas para borrar.",
+  "fr": "Captures avec des personnes : toutes cochées, prêtes à supprimer.",
+  "hi": "लोगों वाले स्क्रीनशॉट — सभी चुने हुए, हटाने के लिए तैयार।",
+  "it": "Screenshot con persone: tutti selezionati, pronti da eliminare.",
+  "ja": "人が写っているスクリーンショット — すべて選択済み、削除できます。",
+  "pt": "Capturas com pessoas — todas marcadas, prontas para apagar.",
+  "zh": "含有人物的截图 — 已全部勾选，可直接删除。"
  }
 }

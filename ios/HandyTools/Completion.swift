@@ -32,8 +32,8 @@ enum Completion {
         prime()
         let id = await beginBG()
         let out = await work()
-        let (active, line) = await MainActor.run { (UIApplication.shared.applicationState == .active, body(out)) }
-        if !active { notifyDone(tool, ok: ok(out), body: line, open: open) }
+        let (away, line) = await MainActor.run { (UIApplication.shared.applicationState == .background, body(out)) }
+        if away { notifyDone(tool, ok: ok(out), body: line, open: open) }
         await endBG(id)
         return out
     }
@@ -84,7 +84,9 @@ private struct FinishesModifier: ViewModifier {
             } else {
                 if bgId != .invalid { UIApplication.shared.endBackgroundTask(bgId); bgId = .invalid }
                 // Tapping it opens this tool, where the result is waiting.
-                if phase != .active { Completion.notifyDone(tool, open: TOOLS.first { $0.name == tool || $0.id == tool }?.id) }
+                // Only when the app is really away. iOS marks it "inactive" while its own sheets are up (the Delete-photos
+                // confirmation, a share sheet), and then the person is right here (2 Dec: six "Done — Cleaner" alerts while deleting).
+                if UIApplication.shared.applicationState == .background { Completion.notifyDone(tool, open: TOOLS.first { $0.name == tool || $0.id == tool }?.id) }
             }
         }
     }
