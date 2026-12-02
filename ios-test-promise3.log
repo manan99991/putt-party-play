@@ -1,8 +1,10 @@
 == promise3 (results)
-Test Case '-[HandyToolsUITests.PromiseTests testAppleContactCardAlwaysCloses]' passed (77.196 seconds).
+<unknown>:0: error: -[HandyToolsUITests.PromiseTests testAppleContactCardAlwaysCloses] : Failed to get background assertion for target app with pid 6044: Timed out while acquiring background assertion.
+Test Case '-[HandyToolsUITests.PromiseTests testAppleContactCardAlwaysCloses]' failed (295.976 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testAudioToolsOfferMyVideos]' passed (175.083 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessMilesAndPriceListWork]' passed (84.435 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessTabShowsOnlyWhenOnAndItsJobsOpen]' passed (66.450 seconds).
 DIAG| Done buttons: 1 — ["(20.0, 6.0, 75.66666666666667, 44.0) hittable=true value=Optional(taps 0 touches 0)"]
 DIAG| nav bars: [] window=(0.0, 0.0, 466.0, 678.0)
-Test Case '-[HandyToolsUITests.PromiseTests testDoneStaysWhenTheResultIsScrolled]' passed (35.861 seconds).
-	 Executed 2 tests, with 0 failures (0 unexpected) in 113.057 (113.096) seconds
-	 Executed 2 tests, with 0 failures (0 unexpected) in 113.057 (113.097) seconds
-	 Executed 2 tests, with 0 failures (0 unexpected) in 113.057 (113.099) seconds
+Test Case '-[HandyToolsUITests.PromiseTests testDoneStaysWhenTheResultIsScrolled]' passed (53.803 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHomeCameraSuggestsWhatToDoWithThePicture]' passed (50.606 seconds).
