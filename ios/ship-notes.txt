@@ -1,0 +1,1 @@
+2 Dec: shipped with Cleaner changes (no alerts while in app, preselected screenshots, No people / People tabs), Done on the right, location arrow released at home.
