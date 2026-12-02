@@ -1,23 +1,5 @@
 == promise3 (results)
-Test Case '-[HandyToolsUITests.PromiseTests testAppleContactCardAlwaysCloses]' passed (64.071 seconds).
-<unknown>:0: error: -[HandyToolsUITests.PromiseTests testAudioToolsOfferMyVideos] : Failed to get matching snapshots: Timed out while evaluating UI query.
-Test Case '-[HandyToolsUITests.PromiseTests testAudioToolsOfferMyVideos]' failed (440.524 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testBusinessMilesAndPriceListWork]' passed (98.601 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testBusinessTabShowsOnlyWhenOnAndItsJobsOpen]' passed (62.558 seconds).
-DIAG| Done buttons: 1 — ["(286.3333333333333, 6.0, 75.66666666666669, 44.0) hittable=true value=Optional(taps 0 touches 0)"]
-DIAG| nav bars: [] window=(0.0, 0.0, 466.0, 678.0)
-Test Case '-[HandyToolsUITests.PromiseTests testDoneStaysWhenTheResultIsScrolled]' passed (56.513 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testHomeCameraSuggestsWhatToDoWithThePicture]' passed (43.592 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOneScreenWithTwelveTools]' passed (70.426 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testIDCopyToolsFinishOnTheIDCopyScreen]' passed (72.935 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt]' passed (86.975 seconds).
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:122: error: -[HandyToolsUITests.PromiseTests testRunFromMyToolsStaysOpenAndComesBack] : XCTAssertTrue failed - Done after a run didn't come back to My tools
-Test Case '-[HandyToolsUITests.PromiseTests testRunFromMyToolsStaysOpenAndComesBack]' failed (37.644 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testScamCheckLandsOnTheShieldVerdict]' passed (21.040 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testSignaturePadWontSaveBlank]' passed (49.535 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testSwipeAcrossPhotosPicksSeveral]' passed (48.370 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testWarrantyPhotosOpenOnReceiptsWithAllPhotosAtHand]' passed (24.409 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testWatchHowOpensTheFilms]' passed (32.151 seconds).
-	 Executed 15 tests, with 2 failures (0 unexpected) in 1209.343 (1209.461) seconds
-	 Executed 15 tests, with 2 failures (0 unexpected) in 1209.343 (1209.466) seconds
-	 Executed 15 tests, with 2 failures (0 unexpected) in 1209.343 (1209.475) seconds
+Test Case '-[HandyToolsUITests.PromiseTests testAppleContactCardAlwaysCloses]' passed (68.037 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 68.037 (68.140) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 68.037 (68.142) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 68.037 (68.145) seconds
