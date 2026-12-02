@@ -134,8 +134,10 @@ final class PromiseTests: XCTestCase {
         XCTAssertTrue(any["foryou-action-car"].firstMatch.isHittable, "the card has no Directions button. The card as XCTest sees it: \(card.debugDescription.prefix(1500))")
         XCTAssertTrue(any["have-photo"].firstMatch.isHittable, "the card pushed start-with-what-you-have off screen")
         any["foryou-notnow-car"].firstMatch.tap()
-        sleep(1)
-        XCTAssertFalse(card.exists, "Not now didn't put the card away")
+        // The card goes once Home has re-read what is left, which can take a few seconds on a busy runner.
+        let gone = NSPredicate(format: "exists == false")
+        let wait = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: gone, object: card)], timeout: 10)
+        XCTAssertEqual(wait, .completed, "Not now didn't put the card away")
     }
 
     /// Audit decision 4 (23 Nov): one welcome screen; picking "Documents and PDFs" and Start lands on the Tools tab at
