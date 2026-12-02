@@ -1,17 +1,27 @@
 == promise1 (results)
-<unknown>:0: error: -[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact] : Failed to tap "smartrun-check-businessCards" Button: Timed out while evaluating UI query.
-Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' failed (366.272 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' passed (40.066 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' passed (353.228 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' passed (39.830 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' passed (29.628 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' passed (23.354 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' passed (22.491 seconds).
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:1173: error: -[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling] : XCTAssertTrue failed - the daily-autoruns card is cut off — Home is taller than the screen
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:1174: error: -[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling] : XCTAssertLessThanOrEqual failed: ("730.5") is greater than ("638.0") - the daily-autoruns card runs under the tab bar
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:1178: error: -[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling] : XCTAssertEqualWithAccuracy failed: ("516.1666870117188") is not equal to ("669.8333129882812") +/- ("1.0") - Home scrolled — it should fit the screen and stay put
-Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling]' failed (21.093 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testInvoiceOpensFromBusinessMakesAPDFAndWaitsUntilPaid]' passed (31.509 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testPortalPDFShowsItsSizeCheck]' passed (38.117 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce]' passed (27.196 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testReceiptTestRunKeepsTheAppAnswering]' passed (41.416 seconds).
+<unknown>:0: error: -[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact] : Failed to get matching snapshots: Timed out while evaluating UI query.
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' failed (344.549 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' passed (32.435 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' passed (325.642 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' passed (206.157 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' passed (112.011 seconds).
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:137: error: -[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway] : XCTAssertFalse failed - Not now didn't put the card away
+Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' failed (31.960 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' passed (27.363 seconds).
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:1175: error: -[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling] : XCTAssertTrue failed - the daily-autoruns card is cut off — Home is taller than the screen
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:1176: error: -[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling] : XCTAssertLessThanOrEqual failed: ("730.5") is greater than ("638.0") - the daily-autoruns card runs under the tab bar
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:1180: error: -[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling] : XCTAssertEqualWithAccuracy failed: ("516.1666870117188") is not equal to ("669.8333129882812") +/- ("1.0") - Home scrolled — it should fit the screen and stay put
+Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling]' failed (27.009 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testInvoiceOpensFromBusinessMakesAPDFAndWaitsUntilPaid]' passed (46.841 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testPortalPDFShowsItsSizeCheck]' passed (41.983 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce]' passed (34.699 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testReceiptTestRunKeepsTheAppAnswering]' passed (53.013 seconds).
+DIAG| share sheet still open after close attempt 1 (table-csv)
+DIAG| after table-csv round 1: Done exists=true hittable=true; button hittable=true
+Test Case '-[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay]' passed (59.072 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testTappingNearAPhotosEdgePicksThatPhoto]' passed (159.455 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testVideoEffectsPreviewIsNeverABlackBox]' passed (59.518 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' passed (27.775 seconds).
+	 Executed 16 tests, with 5 failures (0 unexpected) in 1589.482 (1589.556) seconds
+	 Executed 16 tests, with 5 failures (0 unexpected) in 1589.482 (1589.557) seconds
+	 Executed 16 tests, with 5 failures (0 unexpected) in 1589.482 (1589.564) seconds
