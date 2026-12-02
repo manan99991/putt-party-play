@@ -260,9 +260,23 @@ struct FormatFixView: View {
     }
     private static func imageIOData(_ img: UIImage, _ type: UTType) -> Data? {
         guard let cg = img.normalizedUp().cgImage else { return nil }
+        if type == .gif { return gifData(cg) }
         let out = NSMutableData()
         guard let dest = CGImageDestinationCreateWithData(out, type.identifier as CFString, 1, nil) else { return nil }
         CGImageDestinationAddImage(dest, cg, nil)
+        return CGImageDestinationFinalize(dest) ? out as Data : nil
+    }
+
+    /// A photo as a GIF that other apps accept. A bare one-frame GIF with no timing is not an animation, and WhatsApp
+    /// refuses it ("This item can't be shared", Manan's recording, 1 Dec). So it is written as a real looping GIF:
+    /// the same picture twice, a moment each, with the loop count set.
+    static func gifData(_ cg: CGImage) -> Data? {
+        let out = NSMutableData()
+        guard let dest = CGImageDestinationCreateWithData(out, UTType.gif.identifier as CFString, 2, nil) else { return nil }
+        CGImageDestinationSetProperties(dest, [kCGImagePropertyGIFDictionary as String: [kCGImagePropertyGIFLoopCount as String: 0]] as CFDictionary)
+        let frame: [String: Any] = [kCGImagePropertyGIFDictionary as String: [kCGImagePropertyGIFDelayTime as String: 1.0, kCGImagePropertyGIFUnclampedDelayTime as String: 1.0]]
+        CGImageDestinationAddImage(dest, cg, frame as CFDictionary)
+        CGImageDestinationAddImage(dest, cg, frame as CFDictionary)
         return CGImageDestinationFinalize(dest) ? out as Data : nil
     }
     private static func pdfData(_ img: UIImage) -> Data? {
