@@ -1,6 +1,5 @@
 == promise1 (results)
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:811: error: -[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool] : XCTAssertFalse failed - myreminders didn't open anything
-Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' failed (412.107 seconds).
-	 Executed 1 test, with 1 failure (0 unexpected) in 412.107 (412.140) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 412.107 (412.146) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 412.107 (412.168) seconds
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' passed (207.660 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 207.660 (207.707) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 207.660 (207.710) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 207.660 (207.712) seconds
