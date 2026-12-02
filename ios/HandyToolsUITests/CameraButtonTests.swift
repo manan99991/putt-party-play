@@ -76,6 +76,25 @@ final class CameraButtonTests: XCTestCase {
                       "the photo didn't reach the Scrubber — \(PromiseTests.onScreen(app))")
     }
 
+    /// 1 Dec (Manan: emoji never land on the face, Pixelate does nothing): pick Pixelate, then Emoji, make the copy, and the
+    /// finished picture must be on the screen — not just a Share button.
+    func testScrubberStylesAreChosenAndTheResultIsShown() {
+        let app = open("scrub")
+        tap(app, "tool-camera")
+        XCTAssertTrue(appears(app.buttons["Choose a different photo or video"].firstMatch, within: 30), "no photo in the Scrubber — \(PromiseTests.onScreen(app))")
+        for style in ["Pixelate", "Emoji"] {
+            let seg = app.buttons[style].firstMatch
+            XCTAssertTrue(appears(seg, within: 10), "no \(style) style — \(PromiseTests.onScreen(app))")
+            seg.tap()
+            XCTAssertTrue(seg.isSelected, "\(style) didn't become the chosen style")
+        }
+        let make = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Redact' OR label BEGINSWITH 'Make clean copy'")).firstMatch
+        XCTAssertTrue(appears(make, within: 20), "no make button — \(PromiseTests.onScreen(app))")
+        make.tap()
+        XCTAssertTrue(appears(app.images["scrub-result"].firstMatch.exists ? app.images["scrub-result"].firstMatch : app.descendants(matching: .any)["scrub-result"].firstMatch, within: 30),
+                      "the clean copy was made but never shown — \(PromiseTests.onScreen(app))")
+    }
+
     func testReadyToSendTakesAPhoto() {
         let app = open("shareready")
         tap(app, "tool-camera")
