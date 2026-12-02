@@ -988,11 +988,17 @@ struct BuilderView: View {
             // A short phone: the "More power" tiles step aside (the daily-autoruns card stays) before Home would scroll.
             pad(AnyView(homeFace(0.88, compact: true)))
             pad(AnyView(homeFace(0.8, compact: true)))
-            ScrollView(.vertical, showsIndicators: false) { pad(AnyView(homeFace(0.82))) }
+            // Still too tall (a small phone): the compact Home is shrunk to the space, down to 70%; only below that it scrolls.
+            ShrinkToFit(minScale: 0.7) { pad(AnyView(homeFace(0.8, compact: true))) }
                 .scrollDismissesKeyboard(.interactively)
         }
         .frame(maxHeight: .infinity, alignment: .top)
         .id("page-top")
+        // Once for Home, not once per size it is drawn at (switching sizes re-ran the load and could bring a dismissed card back).
+        .onAppear { refreshClipKind() }
+        .onChange(of: scenePhase) { _, p in if p == .active { refreshClipKind(); Task { await loadForYou() } } }
+        .task { await loadForYou() }
+        .onReceive(NotificationCenter.default.publisher(for: UIPasteboard.changedNotification)) { _ in refreshClipKind() }
     }
 
     /// `k` is how roomy Home is drawn (1 = as designed). Home must fit the phone with no scrolling, so it is drawn at the
@@ -1012,10 +1018,6 @@ struct BuilderView: View {
             browseCard(k)
             morePowerRow(k, compact: compact)
         }
-        .onAppear { refreshClipKind() }
-        .onChange(of: scenePhase) { _, p in if p == .active { refreshClipKind(); Task { await loadForYou() } } }
-        .task { await loadForYou() }
-        .onReceive(NotificationCenter.default.publisher(for: UIPasteboard.changedNotification)) { _ in refreshClipKind() }
     }
 
     /// The hero: the Tenzy mark and its promise on Tenzy's own gradient, and the say-it line right inside it.
@@ -4077,3 +4079,31 @@ private struct ResultFileMark: Equatable {
     }
 }
 private enum TempResultFiles { static var marks: [String: ResultFileMark] = [:] }
+
+
+/// Draws its content at the width of the space, then scales it down so its height fits too (never below `minScale`;
+/// below that it scrolls instead). Home uses it so a small phone shows all of Home without scrolling (1 Dec).
+struct ShrinkToFit<Content: View>: View {
+    let minScale: CGFloat
+    @ViewBuilder var content: () -> Content
+    @State private var natural: CGFloat = 0
+    private struct HeightKey: PreferenceKey {
+        static let defaultValue: CGFloat = 0
+        static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
+    }
+    var body: some View {
+        GeometryReader { g in
+            let s = natural > 0 ? max(minScale, min(1, g.size.height / natural)) : 1
+            ScrollView(.vertical, showsIndicators: false) {
+                content()
+                    .frame(width: g.size.width / s)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .background(GeometryReader { Color.clear.preference(key: HeightKey.self, value: $0.size.height) })
+                    .scaleEffect(s, anchor: .topLeading)
+                    .frame(width: g.size.width, height: natural * s, alignment: .topLeading)
+            }
+            .scrollDisabled(natural * s <= g.size.height + 1)
+            .onPreferenceChange(HeightKey.self) { natural = $0 }
+        }
+    }
+}
