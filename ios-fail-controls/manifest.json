@@ -5,12 +5,12 @@
         "configurationName" : "Test Scheme Action",
         "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
         "deviceName" : "iPhone Duo",
-        "exportedFileName" : "AE650E53-3C54-42B6-A45E-A91076B3B3FF.ips",
+        "exportedFileName" : "2F7A25B0-118B-4C0F-A7DA-9C1043E14FD3.ips",
         "isAssociatedWithFailure" : true,
-        "suggestedHumanReadableName" : "Crash Log 2026-12-02 at 06.22.33 AM.ips",
-        "timestamp" : 1796192553.237
+        "suggestedHumanReadableName" : "Crash Log 2026-12-02 at 10.27.31 AM.ips",
+        "timestamp" : 1796207251.621
       }
     ],
-    "testIdentifier" : "HandyToolsUITests-Runner (67616) encountered an error"
+    "testIdentifier" : "HandyToolsUITests-Runner (64198) encountered an error"
   }
 ]
