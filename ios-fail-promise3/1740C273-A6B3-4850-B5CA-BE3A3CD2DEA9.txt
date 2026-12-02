@@ -1,0 +1,33 @@
+Attributes: Button, 0x10603aa80, {{288.3, 240.7}, {61.7, 44.3}}, label: 'Run Shrink a photo to under 2 MB'
+Element subtree:
+ →Button, 0x10603aa80, {{288.3, 240.7}, {61.7, 44.3}}, label: 'Run Shrink a photo to under 2 MB'
+Path to element:
+ →Button, 0x10603aa80, {{288.3, 240.7}, {61.7, 44.3}}, label: 'Run Shrink a photo to under 2 MB'
+Query chain:
+ →Find: Target Application 'com.tenzy.toolkit'
+  Output: {
+    Application, 0x10f50c640, pid: 32301, label: 'Tenzy'
+  }
+  ↪︎Find: Descendants matching type Button
+    Output: {
+      Button, 0x10f50f340, {{6.0, 597.0}, {123.3, 45.0}}, identifier: 'builder-entry', label: 'Home'
+      Button, 0x10f50d680, {{129.3, 597.0}, {123.3, 45.0}}, identifier: 'mystuff-tab', label: 'My stuff', Selected
+      Button, 0x10f50db80, {{252.7, 597.0}, {123.3, 45.0}}, identifier: 'settings-tab', label: 'Settings'
+      Button, 0x1072c30c0, {{35.5, 120.7}, {77.0, 44.0}}, identifier: 'mine-mytools', label: '0, helpers'
+      Button, 0x1072c1a40, {{113.5, 120.7}, {77.0, 44.0}}, identifier: 'mine-automations', label: '0, autoruns on'
+      Button, 0x1072c2a80, {{191.5, 120.7}, {77.0, 44.0}}, identifier: 'mine-results', label: '6, results kept'
+      Button, 0x1072c1540, {{269.5, 120.7}, {76.7, 44.0}}, identifier: 'mine-sheets', label: '0, sheets'
+      Button, 0x1072c1cc0, {{19.5, 204.7}, {167.3, 154.3}}, identifier: 'mine-buildhelper', label: 'Build a helper, Start from one of ours or say what you need'
+      Button, 0x1072c1680, {{194.8, 204.7}, {167.7, 154.3}}, identifier: 'mine-smartruns', label: 'Set an autorun, Jobs Tenzy does for you each day, or a nudge at a time'
+      Button, 0x1072c1040, {{19.5, 375.0}, {343.0, 44.0}}, identifier: 'mine-recentlydeleted', label: 'Recently deleted'
+      Button, 0x1072c0780, {{19.5, 435.0}, {343.0, 101.0}}, identifier: 'auto-own', label: 'Build your own reminder, Say what and when — it reminds you, and can open the tool you need.'
+      Button, 0x10728abc0, {{19.5, 582.3}, {167.3, 156.0}}, identifier: 'auto-idea-med', label: 'Medicine reminders, A Taken button, refills, a nudge if you miss one, Switch on'
+      Button, 0x10728ae40, {{195.2, 582.3}, {167.3, 156.0}}, identifier: 'auto-idea-brief', label: 'A morning brief, Today's doses, bills, birthdays and weather in one note, Switch on'
+      Button, 0x10728b840, {{19.5, 746.3}, {167.3, 169.7}}, identifier: 'auto-idea-backup', label: 'Back up my contacts every month, A dated copy in Files, so a lost phone isn't lost contacts, Switch on'
+      Button, 0x10728b5c0, {{195.2, 746.3}, {167.3, 169.7}}, identifier: 'auto-idea-bday', label: 'Birthday reminders, A day early, with a wish ready to send, Switch on'
+      Button, 0x1072a0280, {{19.5, 924.0}, {167.3, 169.7}}, identifier: 'auto-idea-bills', label: 'Bill reminders, Snap a bill; get told before it's due, Switch on'
+      Button, 0x1072a0c80, {{195.2, 924.0}, {167.3, 169.7}}, identifier: 'auto-idea-smart', label: 'Tell me when my phone fills up, Screenshots piling up, space running low, big videos, Switch on'
+      Button, 0x10f50ebc0, {{19.5, 1101.7}, {167.3, 156.7}}, identifier: 'auto-idea-watch', label: 'Watch a price, Told when a price on a web page drops, Switch on'
+      Button, 0x10f50e800, {{195.2, 1101.7}, {167.3, 156.7}}, identifier: 'auto-idea-tools', label: 'Run one of my tools on a schedule, e.g. 'scan my receipts every Friday at 6', Switch on'
+    }
+    ↪︎Find: Elements matching predicate '"Run Shrink a photo to under 2 MB" IN identifiers'

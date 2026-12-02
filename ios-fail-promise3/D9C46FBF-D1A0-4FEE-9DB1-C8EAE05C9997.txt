@@ -1,0 +1,9 @@
+Attributes: Button, 0x10603aa80, {{288.3, 240.7}, {61.7, 44.3}}, label: 'Run Shrink a photo to under 2 MB'
+Element subtree:
+ →Button, 0x10603aa80, {{288.3, 240.7}, {61.7, 44.3}}, label: 'Run Shrink a photo to under 2 MB'
+Path to element:
+ →Button, 0x10603aa80, {{288.3, 240.7}, {61.7, 44.3}}, label: 'Run Shrink a photo to under 2 MB'
+Query chain:
+ →Find: Target Application 'com.tenzy.toolkit'
+  ↪︎Find: Descendants matching type Button
+    ↪︎Find: Elements matching predicate '"Run Shrink a photo to under 2 MB" IN identifiers'
