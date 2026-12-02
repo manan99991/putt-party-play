@@ -51,6 +51,7 @@ final class ScrubberStyleTests: XCTestCase {
         let saved = try XCTUnwrap(UIImage(data: try XCTUnwrap(Scrubber.render(photo(), rects: [face], style: .emoji, emoji: "🌸"))))
         let shown = Scrubber.redacted(photo(), rects: [face], style: .emoji, emoji: "🌸", maxSide: 100)
         XCTAssertEqual(shown.size.width, 100)
-        XCTAssertEqual(saved.size.width * saved.scale, 200, accuracy: 1)
+        let src = photo()
+        XCTAssertEqual(saved.size.width * saved.scale, src.size.width * src.scale, accuracy: 1, "the saved copy keeps the photo's full size")
     }
 }

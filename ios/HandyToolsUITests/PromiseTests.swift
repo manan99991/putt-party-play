@@ -39,8 +39,10 @@ final class PromiseTests: XCTestCase {
         // 30 Nov: the space under the categories holds helpers that aren't already above (nothing shown twice).
         XCTAssertTrue(any["home-autoruns"].firstMatch.exists, "Home has no way into the daily autoruns")
         // The More power section sits under the categories: on a short screen it's a scroll away (and, being lazy, only drawn then).
-        for _ in 0..<2 where !any["more-identify"].firstMatch.exists { app.swipeUp() }
-        let more = ["identify", "memory", "shield", "menu", "studio", "speechnotes", "celebrate", "fitit"].filter { any["more-\($0)"].firstMatch.exists }
+        let moreIDs = ["identify", "memory", "shield", "menu", "studio", "speechnotes", "celebrate", "fitit"]
+        // (Home fits without scrolling on most phones; on one too small for that it scrolls and the grid's second row is lazy.)
+        for _ in 0..<3 where moreIDs.filter({ any["more-\($0)"].firstMatch.exists }).count < 6 { app.swipeUp() }
+        let more = moreIDs.filter { any["more-\($0)"].firstMatch.exists }
         XCTAssertGreaterThanOrEqual(more.count, 6, "the More power section is missing")
         for id in more { XCTAssertFalse(any["popular-\(id)"].firstMatch.exists, "\(id) is on Home twice") }
         XCTAssertFalse(any["tab-camera"].firstMatch.exists, "the Tools page's grid is on Home")
