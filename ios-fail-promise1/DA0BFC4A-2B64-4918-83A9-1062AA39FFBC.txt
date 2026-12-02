@@ -1,0 +1,127 @@
+Application, 0x1097057c0, pid: 42397, label: 'Tenzy' <App element pid: 42397>
+  Window (Main), 0x109705b80, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4331241472.3>
+    Other, 0x109705cc0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4384444800.4>
+      Other, 0x109705e00, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4384445440.5>
+        Other, 0x109705f40, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4331275520.6>
+          Other, 0x109706080, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4789159328.7>
+            Other, 0x109705680, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4383956992.8>
+              Other, 0x109705400, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4764691840.9>
+                Other, 0x109705540, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4786902528.11>
+                  Other, 0x109705180, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4331250688.717>
+                    Other, 0x1097066c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4796688064.718>
+                      Image, 0x109706bc0, {{0.0, -80.0}, {466.0, 1010.0}}, label: 'bg_gpsdash_midnight_dark_page' <AX element pid: 42397, elementOrHash.elementID: 4794631104.719>
+                      ScrollView, 0x109707d40, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4865543168.720>
+                        Other, 0x1097052c0, {{0.0, 24.0}, {382.0, 2165.0}} <AX element pid: 42397, elementOrHash.elementID: 4788500224.724>
+                          StaticText, 0x109704f00, {{19.5, 31.5}, {343.0, 134.0}}, label: 'GPS Dashboard, Find your parked car, grab your exact location to share, and get a full driving dashboard — all from GPS.' <AX element pid: 42397, elementOrHash.elementID: 4794632064.727>
+                            StaticText, 0x109704dc0, {{102.0, 48.0}, {161.7, 26.3}}, label: 'GPS Dashboard' <AX element pid: 42397, elementOrHash.elementID: 4794642304.801>
+                            Image, 0x109704c80, {{36.0, 72.3}, {52.0, 52.3}}, label: 'ic_gpsdash_midnight' <AX element pid: 42397, elementOrHash.elementID: 4794633824.802>
+                            StaticText, 0x1097048c0, {{102.0, 77.3}, {230.0, 71.7}}, label: 'Find your parked car, grab your exact location to share, and get a full driving dashboard — all from GPS.' <AX element pid: 42397, elementOrHash.elementID: 4794640704.803>
+                          Button, 0x109704b40, {{32.0, 193.0}, {318.0, 19.3}}, label: 'How to use' <AX element pid: 42397, elementOrHash.elementID: 4794644544.728>
+                            Image, 0x109704a00, {{33.7, 195.0}, {8.7, 15.0}}, identifier: 'lightbulb.fill', label: 'Lightbulb' <AX element pid: 42397, elementOrHash.elementID: 4794643104.804>
+                            StaticText, 0x109704780, {{52.0, 193.0}, {84.3, 19.3}}, label: 'How to use' <AX element pid: 42397, elementOrHash.elementID: 4794633504.805>
+                            Image, 0x109704640, {{338.0, 199.7}, {10.7, 6.3}}, identifier: 'chevron.up', label: 'Go Up' <AX element pid: 42397, elementOrHash.elementID: 4794634944.806>
+                          StaticText, 0x109704500, {{37.0, 222.2}, {8.0, 14.3}}, label: '1' <AX element pid: 42397, elementOrHash.elementID: 4794634464.729>
+                          StaticText, 0x1097043c0, {{58.0, 220.3}, {244.0, 31.3}}, label: 'Allow location, then step outside for the best signal.' <AX element pid: 42397, elementOrHash.elementID: 4794630304.730>
+                          StaticText, 0x109704140, {{37.0, 261.5}, {8.0, 14.3}}, label: '2' <AX element pid: 42397, elementOrHash.elementID: 4794642464.731>
+                          StaticText, 0x109704000, {{58.0, 259.7}, {286.3, 31.3}}, label: 'Tap “Park here” when you leave the car — walk back to it any time.' <AX element pid: 42397, elementOrHash.elementID: 4794630464.732>
+                          StaticText, 0x109707840, {{37.0, 300.8}, {8.0, 14.3}}, label: '3' <AX element pid: 42397, elementOrHash.elementID: 4794639264.733>
+                          StaticText, 0x1097061c0, {{58.0, 299.0}, {286.7, 31.3}}, label: 'Paid parking? Set when the meter runs out and get a heads-up with the walk back.' <AX element pid: 42397, elementOrHash.elementID: 4794640864.734>
+                          StaticText, 0x109706300, {{37.0, 340.2}, {8.0, 14.3}}, label: '4' <AX element pid: 42397, elementOrHash.elementID: 4794646144.735>
+                          StaticText, 0x109706a80, {{58.0, 338.3}, {292.0, 31.3}}, label: 'Driving? Watch speed and your trip, set a speed warning, or flip on the windshield HUD.' <AX element pid: 42397, elementOrHash.elementID: 4794639904.736>
+                          StaticText, 0x109706940, {{20.0, 401.7}, {92.0, 20.3}}, label: 'Find my car' <AX element pid: 42397, elementOrHash.elementID: 4794638784.737>
+                          StaticText, 0x109706800, {{20.0, 424.0}, {284.3, 31.3}}, label: 'Drop a pin where you parked, then get walking directions back to it.' <AX element pid: 42397, elementOrHash.elementID: 4794645984.738>
+                          Button, 0x109706f80, {{36.0, 483.3}, {310.0, 52.0}}, label: 'Park here — remember this spot', Disabled <AX element pid: 42397, elementOrHash.elementID: 4794642944.739>
+                            Image, 0x109706d00, {{57.7, 499.7}, {16.7, 19.3}}, identifier: 'mappin.and.ellipse', label: 'Remove Map Pin', Disabled <AX element pid: 42397, elementOrHash.elementID: 4794634304.807>
+                            StaticText, 0x109706e40, {{57.7, 499.7}, {268.0, 20.0}}, label: 'Park here — remember this spot', Disabled <AX element pid: 42397, elementOrHash.elementID: 4794643744.808>
+                          StaticText, 0x1097070c0, {{36.0, 543.3}, {289.7, 31.3}}, label: 'Finding where you are now — step outside for a clearer signal.' <AX element pid: 42397, elementOrHash.elementID: 4794631264.740>
+                          Switch, 0x109707340, {{36.0, 618.7}, {310.0, 87.0}}, identifier: 'gps-autopark-switch', label: 'Save my spot automatically, When you stop driving and get out, Tenzy saves where you parked and tells you. Nothing to set up.', value: 0 <AX element pid: 42397, elementOrHash.elementID: 4794637824.741>
+                            StaticText, 0x109707200, {{38.0, 618.7}, {143.7, 38.3}}, label: 'Save my spot automatically' <AX element pid: 42397, elementOrHash.elementID: 4794641664.809>
+                            Image, 0x109707700, {{38.0, 621.7}, {28.7, 17.0}}, identifier: 'car.side.arrowtriangle.down.fill', label: 'Car Side View With A Downward Triangle Arrow, Filled' <AX element pid: 42397, elementOrHash.elementID: 4794643424.810>
+                            Switch, 0x109707480, {{285.0, 648.0}, {63.0, 28.0}}, value: 0 <AX element pid: 42397, elementOrHash.elementID: 4788496384.811>
+                            StaticText, 0x1097075c0, {{36.0, 659.0}, {241.0, 46.7}}, label: 'When you stop driving and get out, Tenzy saves where you parked and tells you. Nothing to set up.' <AX element pid: 42397, elementOrHash.elementID: 4794645824.812>
+                          StaticText, 0x109707e80, {{38.0, 749.7}, {187.0, 19.3}}, label: 'Other ways to save it' <AX element pid: 42397, elementOrHash.elementID: 4794631744.742>
+                          StaticText, 0x109707980, {{36.0, 777.0}, {250.0, 15.7}}, label: 'When you leave the car — automatically' <AX element pid: 42397, elementOrHash.elementID: 4794631424.743>
+                          StaticText, 0x109707ac0, {{42.7, 802.8}, {6.7, 15.7}}, label: '1' <AX element pid: 42397, elementOrHash.elementID: 4794639744.744>
+                          StaticText, 0x109707c00, {{64.0, 802.8}, {279.0, 46.7}}, label: 'Open Shortcuts and tap Automation at the bottom. Not "Describe a shortcut" — that can only use Apple's apps.' <AX element pid: 42397, elementOrHash.elementID: 4794631584.745>
+                          StaticText, 0x109704280, {{41.8, 859.7}, {8.3, 15.7}}, label: '2' <AX element pid: 42397, elementOrHash.elementID: 4794632224.746>
+                          StaticText, 0x109705040, {{64.0, 859.7}, {272.7, 46.7}}, label: 'Tap +, then Bluetooth (or CarPlay). Pick your car, choose Is Disconnected, then Run Immediately and Next.' <AX element pid: 42397, elementOrHash.elementID: 4794633184.747>
+                          StaticText, 0x109706580, {{41.7, 916.5}, {8.7, 15.7}}, label: '3' <AX element pid: 42397, elementOrHash.elementID: 4794645344.748>
+                          StaticText, 0x108425040, {{64.0, 916.5}, {282.0, 46.7}}, label: 'Tap New Blank Automation, then Add Action. Type Tenzy, pick Save Where I Parked, and tap Done.' <AX element pid: 42397, elementOrHash.elementID: 4794644224.749>
+                          StaticText, 0x108425f40, {{36.0, 975.2}, {240.7, 31.3}}, label: 'With a button — Control Center or the Lock Screen' <AX element pid: 42397, elementOrHash.elementID: 4794644384.750>
+                          StaticText, 0x108427480, {{42.7, 1016.7}, {6.7, 15.7}}, label: '1' <AX element pid: 42397, elementOrHash.elementID: 4794630624.751>
+                          StaticText, 0x108427980, {{64.0, 1016.7}, {260.0, 31.3}}, label: 'Swipe down from the top right, tap +, then Add a Control.' <AX element pid: 42397, elementOrHash.elementID: 4794641984.752>
+                          StaticText, 0x108425cc0, {{41.8, 1058.2}, {8.3, 15.7}}, label: '2' <AX element pid: 42397, elementOrHash.elementID: 4794639584.753>
+                          StaticText, 0x108425b80, {{64.0, 1058.2}, {282.0, 46.7}}, label: 'Search for Tenzy and tap Save where I parked. (On the Lock Screen: touch and hold it, tap Customize, then a button at the bottom.)' <AX element pid: 42397, elementOrHash.elementID: 4794639424.754>
+                          Button, 0x108427e80, {{36.0, 1113.0}, {164.7, 40.0}}, label: 'Open Shortcuts' <AX element pid: 42397, elementOrHash.elementID: 4794633344.755>
+                            Image, 0x108426080, {{53.7, 1125.3}, {15.3, 15.0}}, identifier: 'square.on.square', label: 'Tabs' <AX element pid: 42397, elementOrHash.elementID: 4794641824.813>
+                            StaticText, 0x108425e00, {{53.7, 1124.3}, {131.0, 17.0}}, label: 'Open Shortcuts' <AX element pid: 42397, elementOrHash.elementID: 4794632384.814>
+                          Button, 0x108427d40, {{208.7, 1113.0}, {112.0, 40.0}}, identifier: 'gps-autopark-test', label: 'Test run' <AX element pid: 42397, elementOrHash.elementID: 4794635744.756>
+                            StaticText, 0x108424000, {{226.0, 1124.3}, {78.7, 17.0}}, label: 'Test run' <AX element pid: 42397, elementOrHash.elementID: 4794634144.815>
+                            Image, 0x108427ac0, {{226.0, 1125.7}, {14.3, 14.3}}, identifier: 'play.circle', label: 'Play' <AX element pid: 42397, elementOrHash.elementID: 4794630144.816>
+                          StaticText, 0x1084261c0, {{36.0, 1160.8}, {284.3, 28.7}}, label: 'Test run does exactly what the automation does: saves where you are now.' <AX element pid: 42397, elementOrHash.elementID: 4794635904.757>
+                          StaticText, 0x108425540, {{20.0, 1225.5}, {91.7, 20.3}}, label: 'My location' <AX element pid: 42397, elementOrHash.elementID: 4794633024.758>
+                          StaticText, 0x108426440, {{20.0, 1247.8}, {317.7, 31.3}}, label: 'Your exact coordinates — copy them or text them to someone meeting you.' <AX element pid: 42397, elementOrHash.elementID: 4794634784.759>
+                          StaticText, 0x109634000, {{36.0, 1307.2}, {134.7, 15.7}}, label: 'Waiting for a GPS fix…' <AX element pid: 42397, elementOrHash.elementID: 4794633984.760>
+                          StaticText, 0x109634140, {{20.0, 1358.8}, {146.0, 20.3}}, label: 'Driving dashboard' <AX element pid: 42397, elementOrHash.elementID: 4794644704.761>
+                          StaticText, 0x109634280, {{20.0, 1381.2}, {328.7, 31.3}}, label: 'Live speed, heading, altitude and a trip computer. Tap HUD to reflect speed in your windshield at night.' <AX element pid: 42397, elementOrHash.elementID: 4794635264.762>
+                          StaticText, 0x1096343c0, {{142.7, 1440.5}, {57.0, 105.3}}, label: '0' <AX element pid: 42397, elementOrHash.elementID: 4794637984.763>
+                          StaticText, 0x109634500, {{205.7, 1508.8}, {33.7, 19.3}}, label: 'mph' <AX element pid: 42397, elementOrHash.elementID: 4794638624.764>
+                          SegmentedControl, 0x109634640, {{36.0, 1558.3}, {150.0, 31.0}} <AX element pid: 42397, elementOrHash.elementID: 4575891968.765>
+                            Button, 0x109634780, {{36.0, 1558.3}, {75.0, 32.0}}, label: 'mph', Selected <AX element pid: 42397, elementOrHash.elementID: 4575892736.817>
+                            Button, 0x1096348c0, {{111.0, 1558.3}, {75.0, 32.0}}, label: 'km/h' <AX element pid: 42397, elementOrHash.elementID: 4575894272.818>
+                          Button, 0x109634a00, {{274.7, 1554.0}, {71.3, 40.0}}, label: 'HUD' <AX element pid: 42397, elementOrHash.elementID: 4794642624.766>
+                            StaticText, 0x109634b40, {{298.7, 1565.3}, {31.3, 17.0}}, label: 'HUD' <AX element pid: 42397, elementOrHash.elementID: 4794645664.819>
+                            Image, 0x109634c80, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'car.windshield', label: 'car.windshield' <AX element pid: 42397, elementOrHash.elementID: 4794641024.820>
+                          StaticText, 0x109634dc0, {{37.7, 1637.8}, {139.3, 19.3}}, label: 'Speed warning' <AX element pid: 42397, elementOrHash.elementID: 4794646304.767>
+                          StaticText, 0x109634f00, {{321.7, 1637.8}, {24.3, 19.3}}, label: 'Off' <AX element pid: 42397, elementOrHash.elementID: 4794638464.768>
+                          Button, 0x109635040, {{35.2, 1664.6}, {54.8, 37.5}}, label: 'Off' <AX element pid: 42397, elementOrHash.elementID: 4794645024.769>
+                          Button, 0x109635180, {{96.8, 1664.8}, {50.3, 37.0}}, label: '25' <AX element pid: 42397, elementOrHash.elementID: 4794640224.770>
+                          Button, 0x1096352c0, {{154.2, 1664.8}, {50.7, 37.0}}, label: '35' <AX element pid: 42397, elementOrHash.elementID: 4794637024.771>
+                          Button, 0x109635400, {{211.8, 1664.8}, {51.0, 37.0}}, label: '45' <AX element pid: 42397, elementOrHash.elementID: 4794636544.772>
+                          Button, 0x109635540, {{269.8, 1664.8}, {50.7, 37.0}}, label: '55' <AX element pid: 42397, elementOrHash.elementID: 4794636384.773>
+                          Button, 0x109635680, {{35.5, 1708.8}, {51.0, 37.0}}, label: '65' <AX element pid: 42397, elementOrHash.elementID: 4794641344.774>
+                          Button, 0x1096357c0, {{93.5, 1708.8}, {49.7, 37.0}}, label: '75' <AX element pid: 42397, elementOrHash.elementID: 4794636704.775>
+                          StaticText, 0x109635900, {{36.0, 1753.2}, {294.7, 46.7}}, label: 'Chimes once when you go over, and the number turns red. Works while this screen or the HUD is open.' <AX element pid: 42397, elementOrHash.elementID: 4794638944.776>
+                          Button, 0x109635a40, {{36.0, 1808.0}, {234.7, 40.0}}, identifier: 'gps-speed-test', label: 'Test run — hear the chime' <AX element pid: 42397, elementOrHash.elementID: 4796684384.777>
+                            StaticText, 0x109635b80, {{54.0, 1819.3}, {200.7, 17.0}}, label: 'Test run — hear the chime' <AX element pid: 42397, elementOrHash.elementID: 4796689504.821>
+                            Image, 0x109635cc0, {{54.0, 1821.3}, {16.3, 12.7}}, identifier: 'speaker.wave.2', label: 'Volume High' <AX element pid: 42397, elementOrHash.elementID: 4796688704.822>
+                          Image, 0x109635e00, {{69.0, 1886.3}, {11.0, 14.3}}, identifier: 'location.north', label: 'Orient To Phone' <AX element pid: 42397, elementOrHash.elementID: 4796685024.778>
+                          Image, 0x109635f40, {{178.7, 1887.3}, {25.0, 12.3}}, identifier: 'mountain.2', label: 'Two Mountain Peaks' <AX element pid: 42397, elementOrHash.elementID: 4796684544.779>
+                          Image, 0x109636080, {{299.3, 1885.3}, {16.7, 16.7}}, identifier: 'scope', label: 'Scope Reticle' <AX element pid: 42397, elementOrHash.elementID: 4796682464.780>
+                          StaticText, 0x1096361c0, {{67.2, 1906.0}, {14.3, 19.3}}, label: '—' <AX element pid: 42397, elementOrHash.elementID: 4796685824.781>
+                          StaticText, 0x109636300, {{183.8, 1905.0}, {14.3, 19.3}}, label: '—' <AX element pid: 42397, elementOrHash.elementID: 4796679584.782>
+                          StaticText, 0x109636440, {{300.5, 1907.2}, {14.3, 19.3}}, label: '—' <AX element pid: 42397, elementOrHash.elementID: 4796691904.783>
+                          StaticText, 0x109636580, {{50.2, 1929.3}, {48.3, 14.3}}, label: 'Heading' <AX element pid: 42397, elementOrHash.elementID: 4796681024.784>
+                          StaticText, 0x1096366c0, {{168.2, 1928.3}, {45.7, 14.3}}, label: 'Altitude' <AX element pid: 42397, elementOrHash.elementID: 4796687744.785>
+                          StaticText, 0x109636800, {{289.8, 1930.5}, {35.7, 14.3}}, label: 'GPS ±' <AX element pid: 42397, elementOrHash.elementID: 4796685984.786>
+                          StaticText, 0x109636940, {{36.0, 1991.2}, {29.3, 19.3}}, label: 'Trip' <AX element pid: 42397, elementOrHash.elementID: 4796689024.787>
+                          Button, 0x109636a80, {{151.0, 1981.0}, {93.7, 40.0}}, label: 'Pause' <AX element pid: 42397, elementOrHash.elementID: 4796684064.788>
+                            Image, 0x109636bc0, {{168.7, 1994.7}, {9.3, 12.0}}, identifier: 'pause.fill', label: 'Pause' <AX element pid: 42397, elementOrHash.elementID: 4796689824.823>
+                            StaticText, 0x109636d00, {{168.7, 1992.3}, {60.0, 17.0}}, label: 'Pause' <AX element pid: 42397, elementOrHash.elementID: 4796691424.824>
+                          Button, 0x109636e40, {{252.7, 1981.0}, {93.3, 40.0}}, label: 'Reset' <AX element pid: 42397, elementOrHash.elementID: 4796685344.789>
+                            StaticText, 0x109636f80, {{270.0, 1993.0}, {60.0, 17.0}}, label: 'Reset' <AX element pid: 42397, elementOrHash.elementID: 4796688544.825>
+                            Image, 0x1096370c0, {{270.0, 1993.0}, {12.3, 15.0}}, identifier: 'arrow.counterclockwise', label: 'Counterclockwise Curved Arrow' <AX element pid: 42397, elementOrHash.elementID: 4796690624.826>
+                          StaticText, 0x109637200, {{58.6, 2036.8}, {26.3, 19.3}}, label: '0 ft' <AX element pid: 42397, elementOrHash.elementID: 4796681824.790>
+                          StaticText, 0x109637340, {{133.4, 2036.8}, {35.7, 19.3}}, label: '0:00' <AX element pid: 42397, elementOrHash.elementID: 4796690944.791>
+                          StaticText, 0x109637480, {{206.8, 2036.8}, {48.0, 19.3}}, label: '0 mph' <AX element pid: 42397, elementOrHash.elementID: 4796692224.792>
+                          StaticText, 0x1096375c0, {{286.2, 2036.8}, {48.0, 19.3}}, label: '0 mph' <AX element pid: 42397, elementOrHash.elementID: 4796688384.793>
+                          StaticText, 0x109637700, {{46.2, 2060.2}, {51.0, 14.3}}, label: 'Distance' <AX element pid: 42397, elementOrHash.elementID: 4796688224.794>
+                          StaticText, 0x109637840, {{130.1, 2060.2}, {42.3, 14.3}}, label: 'Moving' <AX element pid: 42397, elementOrHash.elementID: 4796682144.795>
+                          StaticText, 0x109637980, {{218.8, 2060.2}, {24.0, 14.3}}, label: 'Max' <AX element pid: 42397, elementOrHash.elementID: 4796685184.796>
+                          StaticText, 0x109637ac0, {{286.8, 2060.2}, {47.0, 14.3}}, label: 'Average' <AX element pid: 42397, elementOrHash.elementID: 4796682784.797>
+                          StaticText, 0x109637c00, {{20.0, 2110.5}, {332.3, 46.7}}, label: 'Speed comes from GPS, so it lags a second and reads low under trees or between tall buildings. Trip tracking pauses when you leave the app.' <AX element pid: 42397, elementOrHash.elementID: 4796684864.798>
+                        Other, 0x109637d40, {{432.7, 59.0}, {30.0, 560.0}}, label: 'Vertical scroll bar, 4 pages', value: 0% <AX element pid: 42397, elementOrHash.elementID: 4788694016.725>
+                          Other, 0x109637e80, {{459.7, 57.7}, {3.0, 171.7}} <AX element pid: 42397, elementOrHash.elementID: 4796676544.799>
+                        Other, 0x1096f8000, {{432.7, 59.0}, {30.0, 560.0}}, label: 'Vertical scroll bar, 4 pages', value: 0% <AX element pid: 42397, elementOrHash.elementID: 4788694016.725>
+                          Other, 0x1096f8140, {{459.7, 57.7}, {3.0, 171.7}} <AX element pid: 42397, elementOrHash.elementID: 4796676544.799>
+                      Other, 0x1096f8280, {{191.0, 334.0}, {0.0, 0.0}} <AX element pid: 42397, elementOrHash.elementID: 4796703488.721>
+              Toolbar, 0x1096f83c0, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar' <AX element pid: 42397, elementOrHash.elementID: 4759567360.10>
+                Other, 0x1096f8500, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4765368320.12>
+                  Other, 0x1096f8640, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4789718080.711>
+                    Other, 0x1096f8780, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4796989888.722>
+                      Other, 0x1096f88c0, {{0.0, 0.0}, {0.0, 0.0}} <AX element pid: 42397, elementOrHash.elementID: 4796989440.723>
+                        Other, 0x1096f8a00, {{394.0, 174.0}, {48.0, 48.0}} <AX element pid: 42397, elementOrHash.elementID: 4797225984.726>
+                          Other, 0x1096f8b40, {{394.0, 174.0}, {48.0, 48.0}} <AX element pid: 42397, elementOrHash.elementID: 4796999296.800>
+                            Other, 0x1096f8c80, {{399.0, 179.0}, {38.0, 38.0}} <AX element pid: 42397, elementOrHash.elementID: 4754021120.827>
+                              Other, 0x1096f8dc0, {{399.0, 179.0}, {38.0, 38.0}} <AX element pid: 42397, elementOrHash.elementID: 4796926464.828>
+                                Button, 0x1096f8f00, {{399.0, 179.0}, {38.0, 38.0}}, identifier: 'BackButton' <AX element pid: 42397, elementOrHash.elementID: 4789821568.829>

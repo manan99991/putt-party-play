@@ -1,0 +1,61 @@
+Application, 0x108425040, pid: 42397, label: 'Tenzy' <App element pid: 42397>
+  Window (Main), 0x108425680, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4331241472.3>
+    Other, 0x108425900, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4384444800.4>
+      Other, 0x108425a40, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4384445440.5>
+        Other, 0x1084257c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4331275520.6>
+          Other, 0x108425cc0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4789159328.7>
+            Other, 0x108425b80, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4383956992.8>
+              Other, 0x108425e00, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4764691840.9>
+                Other, 0x108426080, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4786902528.11>
+                  Other, 0x108426300, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4331248640.157>
+                    Other, 0x1084261c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4574200768.158>
+                      Image, 0x108425f40, {{0.0, -80.0}, {466.0, 1010.0}}, label: 'bg_scan_midnight_dark_page' <AX element pid: 42397, elementOrHash.elementID: 4765303424.159>
+                      ScrollView, 0x108426440, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4383187968.160>
+                        Other, 0x1084243c0, {{0.0, 24.0}, {382.0, 748.0}} <AX element pid: 42397, elementOrHash.elementID: 4789821568.166>
+                          StaticText, 0x109634000, {{19.5, 31.5}, {343.0, 116.3}}, label: 'Scan, Scan or import pages, clean them up, sign and fill, then export a searchable PDF that fits.' <AX element pid: 42397, elementOrHash.elementID: 4765302784.162>
+                            StaticText, 0x109634140, {{102.0, 48.0}, {51.7, 26.3}}, label: 'Scan' <AX element pid: 42397, elementOrHash.elementID: 4765312704.184>
+                            Image, 0x109634280, {{36.0, 63.7}, {52.0, 52.0}}, label: 'ic_scan_midnight' <AX element pid: 42397, elementOrHash.elementID: 4765304064.185>
+                            StaticText, 0x1096343c0, {{102.0, 77.3}, {230.0, 54.0}}, label: 'Scan or import pages, clean them up, sign and fill, then export a searchable PDF that fits.' <AX element pid: 42397, elementOrHash.elementID: 4765311264.163>
+                          Button, 0x109634500, {{32.0, 175.3}, {318.0, 19.3}}, label: 'How to use' <AX element pid: 42397, elementOrHash.elementID: 4765303584.169>
+                            Image, 0x109634640, {{33.7, 177.3}, {8.7, 15.0}}, identifier: 'lightbulb.fill', label: 'Lightbulb' <AX element pid: 42397, elementOrHash.elementID: 4765311744.186>
+                            StaticText, 0x109634780, {{52.0, 175.3}, {84.3, 19.3}}, label: 'How to use' <AX element pid: 42397, elementOrHash.elementID: 4765303104.187>
+                            Image, 0x1096348c0, {{338.0, 181.7}, {10.7, 6.3}}, identifier: 'chevron.up', label: 'Go Up' <AX element pid: 42397, elementOrHash.elementID: 4765311424.188>
+                          StaticText, 0x109634a00, {{37.0, 204.5}, {8.0, 14.3}}, label: '1' <AX element pid: 42397, elementOrHash.elementID: 4765303744.170>
+                          StaticText, 0x109634b40, {{58.0, 202.7}, {262.7, 15.7}}, label: 'Add pages with the camera or from Photos.' <AX element pid: 42397, elementOrHash.elementID: 4765304224.171>
+                          StaticText, 0x109634c80, {{37.0, 230.5}, {8.0, 14.3}}, label: '2' <AX element pid: 42397, elementOrHash.elementID: 4765303904.172>
+                          StaticText, 0x109634dc0, {{58.0, 228.7}, {265.3, 31.3}}, label: 'Pick a mode — clean up, sign or fill — and a filter like black & white.' <AX element pid: 42397, elementOrHash.elementID: 4765312864.173>
+                          StaticText, 0x109634f00, {{37.0, 269.8}, {8.0, 14.3}}, label: '3' <AX element pid: 42397, elementOrHash.elementID: 4765304864.174>
+                          StaticText, 0x109635040, {{58.0, 268.0}, {290.0, 31.3}}, label: 'Export as a PDF; set a size limit or split pages if you need.' <AX element pid: 42397, elementOrHash.elementID: 4765313024.175>
+                          Button, 0x109635180, {{20.0, 323.3}, {342.0, 52.0}}, label: 'Scan with the camera', Disabled <AX element pid: 42397, elementOrHash.elementID: 4765313184.176>
+                            StaticText, 0x1096352c0, {{97.7, 339.7}, {188.7, 19.3}}, label: 'Scan with the camera', Disabled <AX element pid: 42397, elementOrHash.elementID: 4765313344.189>
+                            Image, 0x109635400, {{97.7, 341.7}, {15.7, 15.7}}, identifier: 'doc.viewfinder', label: 'Document In A Viewfinder Frame', Disabled <AX element pid: 42397, elementOrHash.elementID: 4765312064.190>
+                          Button, 0x109635540, {{20.0, 387.3}, {342.0, 52.0}}, label: 'Choose photos of pages' <AX element pid: 42397, elementOrHash.elementID: 4765311904.177>
+                            StaticText, 0x109635680, {{20.0, 387.3}, {342.0, 52.0}}, label: 'Choose photos of pages' <AX element pid: 42397, elementOrHash.elementID: 4765313984.191>
+                            Image, 0x1096357c0, {{84.7, 404.7}, {21.0, 17.3}}, identifier: 'photo.on.rectangle.angled', label: 'Photo On An Angled Rectangle' <AX element pid: 42397, elementOrHash.elementID: 4765313824.192>
+                          Button, 0x109635900, {{20.0, 451.3}, {342.0, 52.0}}, label: 'Open a PDF (or several, to merge)' <AX element pid: 42397, elementOrHash.elementID: 4765313504.178>
+                            StaticText, 0x109635a40, {{20.0, 451.3}, {342.0, 52.0}}, label: 'Open a PDF (or several, to merge)' <AX element pid: 42397, elementOrHash.elementID: 4765314304.193>
+                            Image, 0x109635b80, {{52.7, 468.7}, {13.7, 17.3}}, identifier: 'doc.fill', label: 'Document' <AX element pid: 42397, elementOrHash.elementID: 4765314144.194>
+                          StaticText, 0x109635cc0, {{20.0, 515.3}, {335.7, 62.3}}, label: 'Auto-crop and flatten · enhance, grayscale or black-and-white · sign with a saved signature · type into form fields · copy the text · export a PDF you can search, under any size limit, or split.' <AX element pid: 42397, elementOrHash.elementID: 4765314784.179>
+                          StaticText, 0x109635e00, {{20.0, 589.7}, {93.0, 15.7}}, label: 'Also in this tool' <AX element pid: 42397, elementOrHash.elementID: 4765315584.180>
+                          Button, 0x109635f40, {{20.0, 613.3}, {342.0, 126.7}}, identifier: 'job-pdfsearchable', label: 'Make a PDF searchable, Already have a scanned PDF? Read every page so you can search, select and copy its words., A searchable PDF, with the text shown before you save' <AX element pid: 42397, elementOrHash.elementID: 4574200288.181>
+                            Image, 0x109636080, {{31.5, 624.8}, {41.0, 41.0}}, identifier: 'doc.text.magnifyingglass', label: 'Search Document' <AX element pid: 42397, elementOrHash.elementID: 4765314944.195>
+                            StaticText, 0x1096361c0, {{84.0, 625.3}, {175.3, 19.3}}, label: 'Make a PDF searchable' <AX element pid: 42397, elementOrHash.elementID: 4765315424.196>
+                            Image, 0x109636300, {{342.7, 630.3}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Forward' <AX element pid: 42397, elementOrHash.elementID: 4765316064.197>
+                            StaticText, 0x109636440, {{84.0, 648.7}, {227.7, 46.7}}, label: 'Already have a scanned PDF? Read every page so you can search, select and copy its words.' <AX element pid: 42397, elementOrHash.elementID: 4765314464.198>
+                            Image, 0x109636580, {{85.3, 701.3}, {11.3, 9.7}}, identifier: 'arrow.turn.down.right', label: 'Arrow Turning Down Then Right' <AX element pid: 42397, elementOrHash.elementID: 4765315104.199>
+                            StaticText, 0x1096366c0, {{85.3, 699.3}, {204.3, 28.7}}, label: 'A searchable PDF, with the text shown before you save' <AX element pid: 42397, elementOrHash.elementID: 4765315744.200>
+                        Other, 0x109636800, {{433.0, 59.0}, {30.0, 560.0}}, label: 'Vertical scroll bar, 2 pages', value: 0% <AX element pid: 42397, elementOrHash.elementID: 4789521408.167>
+                          Other, 0x109636940, {{460.0, 57.7}, {3.0, 473.3}} <AX element pid: 42397, elementOrHash.elementID: 4789418880.182>
+                        Other, 0x109636a80, {{433.0, 59.0}, {30.0, 560.0}}, label: 'Vertical scroll bar, 2 pages', value: 0% <AX element pid: 42397, elementOrHash.elementID: 4789521408.167>
+                          Other, 0x109636bc0, {{460.0, 57.7}, {3.0, 473.3}} <AX element pid: 42397, elementOrHash.elementID: 4789418880.182>
+                      Other, 0x109636d00, {{191.0, 334.0}, {0.0, 0.0}} <AX element pid: 42397, elementOrHash.elementID: 4796960256.161>
+              Toolbar, 0x109636e40, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar' <AX element pid: 42397, elementOrHash.elementID: 4759567360.10>
+                Other, 0x109636f80, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4765368320.12>
+                  Other, 0x1096370c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4789570624.149>
+                    Other, 0x109637200, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4789572864.164>
+                      Other, 0x109637340, {{0.0, 0.0}, {0.0, 0.0}} <AX element pid: 42397, elementOrHash.elementID: 4789573312.165>
+                        Other, 0x109637480, {{394.0, 174.0}, {48.0, 48.0}} <AX element pid: 42397, elementOrHash.elementID: 4796228608.168>
+                          Other, 0x1096375c0, {{394.0, 174.0}, {48.0, 48.0}} <AX element pid: 42397, elementOrHash.elementID: 4789573760.183>
+                            Other, 0x109637700, {{399.0, 179.0}, {38.0, 38.0}} <AX element pid: 42397, elementOrHash.elementID: 4767436544.201>
+                              Other, 0x109637840, {{399.0, 179.0}, {38.0, 38.0}} <AX element pid: 42397, elementOrHash.elementID: 4789533184.202>
+                                Button, 0x109637980, {{399.0, 179.0}, {38.0, 38.0}}, identifier: 'BackButton' <AX element pid: 42397, elementOrHash.elementID: 4797082240.203>

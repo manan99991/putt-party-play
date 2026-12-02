@@ -1,0 +1,38 @@
+Application, 0x109705900, pid: 42397, label: 'Tenzy' <App element pid: 42397>
+  Window (Main), 0x1097057c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4331241472.3>
+    Other, 0x109705b80, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4384444800.4>
+      Other, 0x109705cc0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4384445440.5>
+        Other, 0x109706080, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4331275520.6>
+          Other, 0x109705680, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4789159328.7>
+            Other, 0x109705400, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4383956992.8>
+              Other, 0x109705540, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4764691840.9>
+                Other, 0x109705180, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4786902528.11>
+                  Other, 0x1097066c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4331250688.895>
+                    Other, 0x109707d40, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4765312064.896>
+                      Image, 0x1097052c0, {{0.0, -80.0}, {466.0, 1010.0}}, label: 'bg_stitch_midnight_dark_page' <AX element pid: 42397, elementOrHash.elementID: 4765311424.897>
+                      ScrollView, 0x109706580, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4865543168.898>
+                        Other, 0x109705040, {{0.0, 24.0}, {382.0, 416.3}} <AX element pid: 42397, elementOrHash.elementID: 4796471552.904>
+                          StaticText, 0x109706940, {{19.5, 31.5}, {343.0, 116.3}}, label: 'Collage, Photos into one designed picture — sized for Stories, posts or wide.' <AX element pid: 42397, elementOrHash.elementID: 4765302944.900>
+                            StaticText, 0x109706a80, {{102.0, 48.0}, {78.0, 26.3}}, label: 'Collage' <AX element pid: 42397, elementOrHash.elementID: 4765303584.912>
+                            Image, 0x109706300, {{35.5, 63.2}, {53.0, 53.0}}, identifier: 'rectangle.3.group.fill', label: 'Rectangle 3 Group, Filled' <AX element pid: 42397, elementOrHash.elementID: 4765314944.913>
+                            StaticText, 0x1097061c0, {{102.0, 77.3}, {230.0, 54.0}}, label: 'Photos into one designed picture — sized for Stories, posts or wide.' <AX element pid: 42397, elementOrHash.elementID: 4765313984.901>
+                          Image, 0x109707840, {{171.0, 195.3}, {39.7, 39.7}}, identifier: 'square.grid.3x3.square', label: 'Square Grid 3x3 In A Square' <AX element pid: 42397, elementOrHash.elementID: 4765311744.907>
+                          StaticText, 0x109704000, {{68.8, 255.0}, {244.3, 57.3}}, label: 'Pick 2 to 12 photos — Grid, Hero, Mosaic or a photo strip, ready for Stories or a post.' <AX element pid: 42397, elementOrHash.elementID: 4765312704.908>
+                          Button, 0x109704140, {{56.0, 328.3}, {270.0, 52.0}}, label: 'Choose photos' <AX element pid: 42397, elementOrHash.elementID: 4765315904.909>
+                            Image, 0x1097043c0, {{119.3, 345.7}, {21.0, 17.3}}, identifier: 'photo.on.rectangle.angled', label: 'Photo On An Angled Rectangle' <AX element pid: 42397, elementOrHash.elementID: 4765313504.914>
+                            StaticText, 0x109704500, {{119.3, 345.0}, {145.2, 19.3}}, label: 'Choose photos' <AX element pid: 42397, elementOrHash.elementID: 4765314304.915>
+                        Other, 0x109704b40, {{433.0, 59.0}, {30.0, 560.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 42397, elementOrHash.elementID: 4789518848.905>
+                          Other, 0x109704640, {{460.0, 261.3}, {3.0, 359.0}} <AX element pid: 42397, elementOrHash.elementID: 4796708864.910>
+                        Other, 0x109704780, {{433.0, 59.0}, {30.0, 560.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 42397, elementOrHash.elementID: 4789518848.905>
+                          Other, 0x109704a00, {{460.0, 261.3}, {3.0, 359.0}} <AX element pid: 42397, elementOrHash.elementID: 4796708864.910>
+                      Other, 0x109704f00, {{191.0, 334.0}, {0.0, 0.0}} <AX element pid: 42397, elementOrHash.elementID: 4796700352.899>
+              Toolbar, 0x1097048c0, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar' <AX element pid: 42397, elementOrHash.elementID: 4759567360.10>
+                Other, 0x109704c80, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4765368320.12>
+                  Other, 0x109704dc0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4789714944.889>
+                    Other, 0x109706bc0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4789576448.902>
+                      Other, 0x109705a40, {{0.0, 0.0}, {0.0, 0.0}} <AX element pid: 42397, elementOrHash.elementID: 4789576896.903>
+                        Other, 0x108427c00, {{394.0, 174.0}, {48.0, 48.0}} <AX element pid: 42397, elementOrHash.elementID: 4383581696.906>
+                          Other, 0x108426e40, {{394.0, 174.0}, {48.0, 48.0}} <AX element pid: 42397, elementOrHash.elementID: 4789582272.911>
+                            Other, 0x1084270c0, {{399.0, 179.0}, {38.0, 38.0}} <AX element pid: 42397, elementOrHash.elementID: 4767438080.916>
+                              Other, 0x1084243c0, {{399.0, 179.0}, {38.0, 38.0}} <AX element pid: 42397, elementOrHash.elementID: 4789533696.917>
+                                Button, 0x108427200, {{399.0, 179.0}, {38.0, 38.0}}, identifier: 'BackButton' <AX element pid: 42397, elementOrHash.elementID: 4796480512.918>

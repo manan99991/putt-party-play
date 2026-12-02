@@ -1,0 +1,56 @@
+Application, 0x109637ac0, pid: 42397, label: 'Tenzy' <App element pid: 42397>
+  Window (Main), 0x109636f80, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4331241472.3>
+    Other, 0x1096370c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4384444800.4>
+      Other, 0x109637200, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4384445440.5>
+        Other, 0x109637340, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4331275520.6>
+          Other, 0x109637480, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4789159328.7>
+            Other, 0x1096375c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4383956992.8>
+              Other, 0x109637700, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4764691840.9>
+                Other, 0x109637840, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4786902528.11>
+                  Other, 0x109637980, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4331248640.224>
+                    Other, 0x109636d00, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4768206432.225>
+                      Image, 0x109636a80, {{0.0, -80.0}, {466.0, 1010.0}}, label: 'bg_cleaner_midnight_dark_page' <AX element pid: 42397, elementOrHash.elementID: 4768208992.226>
+                      ScrollView, 0x109636bc0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4383187968.227>
+                        Other, 0x109636800, {{0.0, 24.0}, {382.0, 758.0}} <AX element pid: 42397, elementOrHash.elementID: 4795687680.233>
+                          StaticText, 0x109635680, {{19.5, 31.5}, {343.0, 152.0}}, label: 'Cleaner, How much space you can free, biggest wins first — one tap clears it, keeping the best of every set. iPhone confirms every delete.' <AX element pid: 42397, elementOrHash.elementID: 4768209472.229>
+                            StaticText, 0x109635180, {{102.0, 48.0}, {80.0, 26.3}}, label: 'Cleaner' <AX element pid: 42397, elementOrHash.elementID: 4768208032.252>
+                            Image, 0x109635400, {{36.0, 81.3}, {52.0, 52.3}}, label: 'ic_cleaner_midnight' <AX element pid: 42397, elementOrHash.elementID: 4768211552.253>
+                            StaticText, 0x1096352c0, {{102.0, 77.3}, {227.7, 89.7}}, label: 'How much space you can free, biggest wins first — one tap clears it, keeping the best of every set. iPhone confirms every delete.' <AX element pid: 42397, elementOrHash.elementID: 4768208192.230>
+                          Button, 0x109635040, {{32.0, 211.0}, {318.0, 19.3}}, label: 'How to use' <AX element pid: 42397, elementOrHash.elementID: 4768209312.236>
+                            Image, 0x109634f00, {{33.7, 213.3}, {8.7, 15.0}}, identifier: 'lightbulb.fill', label: 'Lightbulb' <AX element pid: 42397, elementOrHash.elementID: 4768207392.254>
+                            StaticText, 0x109634dc0, {{52.0, 211.0}, {84.3, 19.3}}, label: 'How to use' <AX element pid: 42397, elementOrHash.elementID: 4768210112.255>
+                            Image, 0x109634c80, {{338.0, 217.7}, {10.7, 6.3}}, identifier: 'chevron.up', label: 'Go Up' <AX element pid: 42397, elementOrHash.elementID: 4768208512.256>
+                          StaticText, 0x109634b40, {{37.0, 240.2}, {8.0, 14.3}}, label: '1' <AX element pid: 42397, elementOrHash.elementID: 4768209952.237>
+                          StaticText, 0x109634a00, {{58.0, 238.3}, {262.7, 31.3}}, label: 'Open it and it finds the safe wins for you — duplicate copies you can clear in one tap.' <AX element pid: 42397, elementOrHash.elementID: 4768210592.238>
+                          StaticText, 0x109634500, {{37.0, 279.5}, {8.0, 14.3}}, label: '2' <AX element pid: 42397, elementOrHash.elementID: 4768206752.239>
+                          StaticText, 0x1096348c0, {{58.0, 277.7}, {287.7, 31.3}}, label: 'Below that, review screenshots and big videos; tap to pick, or Select + drag across a run.' <AX element pid: 42397, elementOrHash.elementID: 4768207872.240>
+                          StaticText, 0x109634780, {{37.0, 318.8}, {8.0, 14.3}}, label: '3' <AX element pid: 42397, elementOrHash.elementID: 4768209792.241>
+                          StaticText, 0x109634640, {{58.0, 317.0}, {278.3, 46.7}}, label: 'Delete when ready — iOS always asks you to confirm, and items go to Recently Deleted for 30 days.' <AX element pid: 42397, elementOrHash.elementID: 4768210432.242>
+                          StaticText, 0x109634000, {{36.0, 403.7}, {209.7, 15.7}}, label: 'Free on your phone now: 43.67 GB' <AX element pid: 42397, elementOrHash.elementID: 4768206592.243>
+                          StaticText, 0x1096343c0, {{37.0, 428.3}, {251.3, 31.4}}, label: 'Nothing safe to clear — your library's already tidy.' <AX element pid: 42397, elementOrHash.elementID: 4768203872.244>
+                          Button, 0x109634280, {{20.0, 487.7}, {342.0, 28.3}}, label: 'Notify me when it's time to clean up' <AX element pid: 42397, elementOrHash.elementID: 4768203552.245>
+                            StaticText, 0x109634140, {{20.0, 487.7}, {342.0, 28.3}}, label: 'Notify me when it's time to clean up' <AX element pid: 42397, elementOrHash.elementID: 4768207712.257>
+                            Image, 0x109637d40, {{21.7, 493.0}, {16.0, 17.7}}, identifier: 'bell.badge', label: 'Bell With A Notification Badge' <AX element pid: 42397, elementOrHash.elementID: 4768204832.258>
+                            Image, 0x109637e80, {{354.3, 496.0}, {7.0, 12.0}}, identifier: 'collapsed' <AX element pid: 42397, elementOrHash.elementID: 4768202912.259>
+                          SegmentedControl, 0x108426d00, {{20.0, 528.0}, {342.0, 31.0}} <AX element pid: 42397, elementOrHash.elementID: 4575893504.246>
+                            Button, 0x108426e40, {{20.0, 528.0}, {114.0, 32.0}}, label: 'Screenshots', Selected <AX element pid: 42397, elementOrHash.elementID: 4575888896.260>
+                            Button, 0x108427200, {{134.0, 528.0}, {114.0, 32.0}}, label: 'Large videos' <AX element pid: 42397, elementOrHash.elementID: 4575892736.261>
+                            Button, 0x1084270c0, {{248.0, 528.0}, {114.0, 32.0}}, label: 'Duplicates' <AX element pid: 42397, elementOrHash.elementID: 4575898880.262>
+                          Image, 0x108427340, {{179.3, 636.7}, {23.7, 29.0}}, identifier: 'sparkles', label: 'Sparkle' <AX element pid: 42397, elementOrHash.elementID: 4723639712.247>
+                          StaticText, 0x1084275c0, {{113.2, 699.1}, {155.7, 19.3}}, label: 'Nothing to clean here' <AX element pid: 42397, elementOrHash.elementID: 4723640992.248>
+                          StaticText, 0x108427700, {{122.5, 734.4}, {137.0, 15.7}}, label: 'No screenshots found.' <AX element pid: 42397, elementOrHash.elementID: 4723641632.249>
+                        Other, 0x108427480, {{433.0, 59.0}, {30.0, 560.0}}, label: 'Vertical scroll bar, 2 pages', value: 0% <AX element pid: 42397, elementOrHash.elementID: 4797219840.234>
+                          Other, 0x108427840, {{460.0, 57.7}, {3.0, 512.7}} <AX element pid: 42397, elementOrHash.elementID: 4788418560.250>
+                        Other, 0x108427ac0, {{433.0, 59.0}, {30.0, 560.0}}, label: 'Vertical scroll bar, 2 pages', value: 0% <AX element pid: 42397, elementOrHash.elementID: 4797219840.234>
+                          Other, 0x108427c00, {{460.0, 57.7}, {3.0, 512.7}} <AX element pid: 42397, elementOrHash.elementID: 4788418560.250>
+                      Other, 0x108427980, {{191.0, 334.0}, {0.0, 0.0}} <AX element pid: 42397, elementOrHash.elementID: 4796338112.228>
+              Toolbar, 0x108427d40, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar' <AX element pid: 42397, elementOrHash.elementID: 4759567360.10>
+                Other, 0x108427e80, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4765368320.12>
+                  Other, 0x108424000, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4796992128.218>
+                    Other, 0x108425040, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 42397, elementOrHash.elementID: 4788404672.231>
+                      Other, 0x108425680, {{0.0, 0.0}, {0.0, 0.0}} <AX element pid: 42397, elementOrHash.elementID: 4788404224.232>
+                        Other, 0x108425900, {{394.0, 174.0}, {48.0, 48.0}} <AX element pid: 42397, elementOrHash.elementID: 4383955456.235>
+                          Other, 0x108425a40, {{394.0, 174.0}, {48.0, 48.0}} <AX element pid: 42397, elementOrHash.elementID: 4788405568.251>
+                            Other, 0x1084257c0, {{399.0, 179.0}, {38.0, 38.0}} <AX element pid: 42397, elementOrHash.elementID: 4754014976.263>
+                              Other, 0x108425cc0, {{399.0, 179.0}, {38.0, 38.0}} <AX element pid: 42397, elementOrHash.elementID: 4796223488.264>
+                                Button, 0x108425b80, {{399.0, 179.0}, {38.0, 38.0}}, identifier: 'BackButton' <AX element pid: 42397, elementOrHash.elementID: 4796468992.265>
