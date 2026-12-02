@@ -5,12 +5,13 @@
         "configurationName" : "Test Scheme Action",
         "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
         "deviceName" : "iPhone Duo",
-        "exportedFileName" : "2F7A25B0-118B-4C0F-A7DA-9C1043E14FD3.ips",
-        "isAssociatedWithFailure" : true,
-        "suggestedHumanReadableName" : "Crash Log 2026-12-02 at 10.27.31 AM.ips",
-        "timestamp" : 1796207251.621
+        "exportedFileName" : "BFA971FF-DE99-4F4A-883A-60415B95F777.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-02 at 10.51.14 PM.mp4",
+        "timestamp" : 1796251874.504
       }
     ],
-    "testIdentifier" : "HandyToolsUITests-Runner (64198) encountered an error"
+    "testIdentifier" : "ToolControlsReachableTests/testNoToolControlIsCutOffAtTheRightEdgePart6()",
+    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsUITests/ToolControlsReachableTests/testNoToolControlIsCutOffAtTheRightEdgePart6"
   }
 ]
