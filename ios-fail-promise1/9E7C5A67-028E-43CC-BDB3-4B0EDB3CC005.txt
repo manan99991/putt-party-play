@@ -1,0 +1,195 @@
+Application, 0x108dd7340, pid: 7412, label: 'Tenzy' <App element pid: 7412>
+  Window (Main), 0x108dd6940, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4398350336.4>
+    Other, 0x108dd7700, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4447168512.5>
+      Other, 0x108dd7840, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4447169792.6>
+        Other, 0x108dd7980, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4398385664.7>
+          Other, 0x108dd7c00, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4851771552.8>
+            Other, 0x108dd7d40, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4446690816.9>
+              Other, 0x108dd7e80, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4831407488.10>
+                Other, 0x108dd4780, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4853601792.12>
+                  Other, 0x108dd48c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4398355456.272>
+                    Other, 0x108dd4a00, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4853833696.273>
+                      Image, 0x108dd4b40, {{0.0, -80.3}, {466.0, 1010.0}}, label: 'bg_contacts_midnight_dark_page' <AX element pid: 7412, elementOrHash.elementID: 4855765728.274>
+                      ScrollView, 0x108dd6440, {{0.0, 0.0}, {466.3, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4399752192.275>
+                        Other, 0x108dd43c0, {{0.0, 24.0}, {382.2, 2261.3}} <AX element pid: 7412, elementOrHash.elementID: 4854380288.279>
+                          StaticText, 0x108dd5e00, {{19.7, 31.5}, {343.3, 152.0}}, label: 'Contacts, Find anyone by what they have or what's missing, then send, save, back up or fix them together. Duplicates merged, backups on a schedule. All on your phone.' <AX element pid: 7412, elementOrHash.elementID: 4855764768.282>
+                            StaticText, 0x108dd5cc0, {{102.0, 48.0}, {94.0, 26.3}}, label: 'Contacts' <AX element pid: 7412, elementOrHash.elementID: 4855764128.317>
+                            Image, 0x108dd5b80, {{36.2, 81.3}, {52.0, 52.3}}, label: 'ic_contacts_midnight' <AX element pid: 7412, elementOrHash.elementID: 4855765248.318>
+                            StaticText, 0x108dd5a40, {{102.0, 77.3}, {230.3, 89.7}}, label: 'Find anyone by what they have or what's missing, then send, save, back up or fix them together. Duplicates merged, backups on a schedule. All on your phone.' <AX element pid: 7412, elementOrHash.elementID: 4855764288.319>
+                          Button, 0x108dd5900, {{32.2, 211.0}, {318.3, 19.3}}, label: 'How to use' <AX element pid: 7412, elementOrHash.elementID: 4855763808.283>
+                            Image, 0x108dd57c0, {{33.8, 213.3}, {8.7, 15.0}}, identifier: 'lightbulb.fill', label: 'Lightbulb' <AX element pid: 7412, elementOrHash.elementID: 4855765088.320>
+                            StaticText, 0x108dd5180, {{52.0, 211.0}, {84.3, 19.3}}, label: 'How to use' <AX element pid: 7412, elementOrHash.elementID: 4855763968.321>
+                            Image, 0x108dd5680, {{338.5, 217.7}, {10.7, 6.3}}, identifier: 'chevron.up', label: 'Go Up' <AX element pid: 7412, elementOrHash.elementID: 4855763328.322>
+                          StaticText, 0x108dd5540, {{37.0, 240.2}, {8.0, 14.3}}, label: '1' <AX element pid: 7412, elementOrHash.elementID: 4855774688.284>
+                          StaticText, 0x108dd5400, {{58.0, 238.3}, {276.3, 46.7}}, label: 'Find contacts that…: tap any box — No email, Has a company, No birthday… — to see just those people.' <AX element pid: 7412, elementOrHash.elementID: 4855763648.285>
+                          StaticText, 0x108dd6580, {{37.0, 294.8}, {8.0, 14.3}}, label: '2' <AX element pid: 7412, elementOrHash.elementID: 4855763168.286>
+                          StaticText, 0x108dd6300, {{58.0, 293.0}, {292.3, 46.7}}, label: 'They open all ticked: send them to someone, save a spreadsheet, back up, mark, group, fix or delete them together.' <AX element pid: 7412, elementOrHash.elementID: 4835883552.287>
+                          StaticText, 0x108dd4c80, {{37.0, 349.5}, {8.0, 14.3}}, label: '3' <AX element pid: 7412, elementOrHash.elementID: 4835883872.288>
+                          StaticText, 0x108dd6800, {{58.0, 347.7}, {288.7, 46.7}}, label: 'Clean up merges duplicates without losing a number. Back up keeps a copy on the schedule you pick.' <AX element pid: 7412, elementOrHash.elementID: 4835882592.289>
+                          Image, 0x108dd7480, {{34.2, 433.0}, {16.3, 16.7}}, identifier: 'magnifyingglass', label: 'Search' <AX element pid: 7412, elementOrHash.elementID: 4835882752.290>
+                          TextField, 0x108dd4140, {{60.5, 430.3}, {290.0, 22.0}}, identifier: 'book-search', placeholderValue: 'Search name, company, phone or email' <AX element pid: 7412, elementOrHash.elementID: 4945347840.291>
+                          Other, 0x107813c00, {{19.7, 476.3}, {343.3, 928.7}}, identifier: 'contacts-finder' <AX element pid: 7412, elementOrHash.elementID: 4831970080.292>
+                            StaticText, 0x107813ac0, {{20.0, 476.3}, {197.0, 26.3}}, label: 'Find contacts that…' <AX element pid: 7412, elementOrHash.elementID: 4835878752.323>
+                            StaticText, 0x1078135c0, {{323.7, 485.0}, {38.7, 15.7}}, label: '7 in all' <AX element pid: 7412, elementOrHash.elementID: 4835882432.324>
+                            StaticText, 0x107813480, {{20.0, 510.7}, {317.7, 31.3}}, label: 'Tap one to see just those people — then send, save, back up or fix them together.' <AX element pid: 7412, elementOrHash.elementID: 4835884032.325>
+                            Button, 0x107813700, {{19.7, 549.5}, {168.0, 53.0}}, identifier: 'find-noPhone', label: 'No phone number, 0', Disabled <AX element pid: 7412, elementOrHash.elementID: 4835878272.326>
+                              StaticText, 0x107813840, {{60.0, 552.7}, {64.0, 31.3}}, label: 'No phone number', Disabled <AX element pid: 7412, elementOrHash.elementID: 4835881472.368>
+                              Image, 0x107813d40, {{31.5, 572.0}, {19.3, 8.3}}, identifier: 'phone.down', label: 'Hang Up', Disabled <AX element pid: 7412, elementOrHash.elementID: 4835879392.369>
+                              StaticText, 0x107813980, {{60.0, 585.0}, {8.0, 14.3}}, label: '0', Disabled <AX element pid: 7412, elementOrHash.elementID: 4835879232.370>
+                            Button, 0x107812580, {{194.7, 549.5}, {168.3, 53.0}}, identifier: 'find-hasPhone', label: 'Has a phone number, 7' <AX element pid: 7412, elementOrHash.elementID: 4835877632.327>
+                              StaticText, 0x107810280, {{235.2, 552.7}, {81.7, 31.3}}, label: 'Has a phone number' <AX element pid: 7412, elementOrHash.elementID: 4835877952.371>
+                              Image, 0x107812d00, {{208.5, 568.3}, {15.3, 15.3}}, identifier: 'phone.fill', label: 'Call' <AX element pid: 7412, elementOrHash.elementID: 4835878912.372>
+                              StaticText, 0x107812f80, {{235.2, 585.0}, {8.0, 14.3}}, label: '7' <AX element pid: 7412, elementOrHash.elementID: 4835876672.373>
+                            Button, 0x107813340, {{19.7, 609.5}, {168.0, 53.0}}, identifier: 'find-noEmail', label: 'No email, 1' <AX element pid: 7412, elementOrHash.elementID: 4835876032.328>
+                              Image, 0x107813200, {{31.2, 628.0}, {22.7, 16.3}}, identifier: 'envelope.badge', label: 'Mark Unread' <AX element pid: 7412, elementOrHash.elementID: 4835878112.374>
+                              StaticText, 0x107812e40, {{60.0, 620.5}, {55.0, 15.7}}, label: 'No email' <AX element pid: 7412, elementOrHash.elementID: 4835877152.375>
+                              StaticText, 0x107810000, {{60.0, 637.2}, {8.0, 14.3}}, label: '1' <AX element pid: 7412, elementOrHash.elementID: 4835878432.376>
+                            Button, 0x107813e80, {{194.7, 609.5}, {168.3, 53.0}}, identifier: 'find-hasEmail', label: 'Has an email, 6' <AX element pid: 7412, elementOrHash.elementID: 4835876352.329>
+                              StaticText, 0x108efc000, {{235.2, 620.5}, {80.3, 15.7}}, label: 'Has an email' <AX element pid: 7412, elementOrHash.elementID: 4835875392.377>
+                              Image, 0x108efc140, {{206.5, 629.0}, {19.3, 14.0}}, identifier: 'envelope.fill', label: 'Get Mail' <AX element pid: 7412, elementOrHash.elementID: 4835874432.378>
+                              StaticText, 0x108efc280, {{235.2, 637.2}, {8.0, 14.3}}, label: '6' <AX element pid: 7412, elementOrHash.elementID: 4835876192.379>
+                            Button, 0x108efc3c0, {{19.7, 669.5}, {168.0, 53.0}}, identifier: 'find-noFirst', label: 'No first name, 0', Disabled <AX element pid: 7412, elementOrHash.elementID: 4835874592.330>
+                              Image, 0x108efc500, {{32.5, 688.3}, {17.3, 15.0}}, identifier: 'person.fill.questionmark', label: 'Person With A Question Mark, Filled', Disabled <AX element pid: 7412, elementOrHash.elementID: 4835876512.380>
+                              StaticText, 0x108efc640, {{60.0, 680.5}, {85.0, 15.7}}, label: 'No first name', Disabled <AX element pid: 7412, elementOrHash.elementID: 4835875712.381>
+                              StaticText, 0x108efc780, {{60.0, 697.2}, {8.0, 14.3}}, label: '0', Disabled <AX element pid: 7412, elementOrHash.elementID: 4835876992.382>
+                            Button, 0x108efc8c0, {{194.7, 669.5}, {168.3, 53.0}}, identifier: 'find-hasFirst', label: 'Has a first name, 7' <AX element pid: 7412, elementOrHash.elementID: 4835875232.331>
+                              StaticText, 0x108efca00, {{235.2, 680.5}, {102.3, 15.7}}, label: 'Has a first name' <AX element pid: 7412, elementOrHash.elementID: 4835875072.383>
+                              Image, 0x108efcb40, {{206.5, 689.0}, {19.3, 14.3}}, identifier: 'person.fill.checkmark', label: 'Filled Person With A Checkmark' <AX element pid: 7412, elementOrHash.elementID: 4835875872.384>
+                              StaticText, 0x108efcc80, {{235.2, 697.2}, {8.0, 14.3}}, label: '7' <AX element pid: 7412, elementOrHash.elementID: 4835874912.385>
+                            Button, 0x108efcdc0, {{19.7, 729.5}, {168.0, 53.0}}, identifier: 'find-noLast', label: 'No last name, 0', Disabled <AX element pid: 7412, elementOrHash.elementID: 4835884672.332>
+                              StaticText, 0x108efcf00, {{60.0, 740.5}, {82.3, 15.7}}, label: 'No last name', Disabled <AX element pid: 7412, elementOrHash.elementID: 4835884832.386>
+                              Image, 0x108efd040, {{32.5, 748.7}, {17.3, 15.0}}, identifier: 'person.fill.questionmark', label: 'Person With A Question Mark, Filled', Disabled <AX element pid: 7412, elementOrHash.elementID: 4835884512.387>
+                              StaticText, 0x108efd180, {{60.0, 757.2}, {8.0, 14.3}}, label: '0', Disabled <AX element pid: 7412, elementOrHash.elementID: 4835875552.388>
+                            Button, 0x108efd2c0, {{194.7, 729.5}, {168.3, 53.0}}, identifier: 'find-hasLast', label: 'Has a last name, 7' <AX element pid: 7412, elementOrHash.elementID: 4835880032.333>
+                              StaticText, 0x108efd400, {{235.2, 740.5}, {99.7, 15.7}}, label: 'Has a last name' <AX element pid: 7412, elementOrHash.elementID: 4835884352.389>
+                              Image, 0x108efd540, {{206.5, 749.0}, {19.3, 14.3}}, identifier: 'person.fill.checkmark', label: 'Filled Person With A Checkmark' <AX element pid: 7412, elementOrHash.elementID: 4835874112.390>
+                              StaticText, 0x108efd680, {{235.2, 757.2}, {8.0, 14.3}}, label: '7' <AX element pid: 7412, elementOrHash.elementID: 4835873952.391>
+                            Button, 0x108efd7c0, {{19.7, 789.5}, {168.0, 53.0}}, identifier: 'find-noCompany', label: 'No company, 4' <AX element pid: 7412, elementOrHash.elementID: 4835874752.334>
+                              Image, 0x108efd900, {{32.8, 808.0}, {16.3, 16.3}}, identifier: 'building.2.crop.circle', label: 'Business' <AX element pid: 7412, elementOrHash.elementID: 4835877472.392>
+                              StaticText, 0x108efda40, {{60.0, 800.5}, {79.0, 15.7}}, label: 'No company' <AX element pid: 7412, elementOrHash.elementID: 4835879552.393>
+                              StaticText, 0x108efdb80, {{60.0, 817.2}, {8.0, 14.3}}, label: '4' <AX element pid: 7412, elementOrHash.elementID: 4835877792.394>
+                            Button, 0x108efdcc0, {{194.7, 789.5}, {168.3, 53.0}}, identifier: 'find-company', label: 'Has a company, 3' <AX element pid: 7412, elementOrHash.elementID: 4835874272.335>
+                              Image, 0x108efde00, {{206.8, 805.3}, {17.7, 21.3}}, identifier: 'building.2.fill', label: 'Business' <AX element pid: 7412, elementOrHash.elementID: 4835882272.395>
+                              StaticText, 0x108efdf40, {{235.2, 800.5}, {96.3, 15.7}}, label: 'Has a company' <AX element pid: 7412, elementOrHash.elementID: 4835881952.396>
+                              StaticText, 0x108efe080, {{235.2, 817.2}, {8.0, 14.3}}, label: '3' <AX element pid: 7412, elementOrHash.elementID: 4835881632.397>
+                            Button, 0x108efe1c0, {{19.7, 849.5}, {168.0, 53.0}}, identifier: 'find-noPhoto', label: 'No photo, 7' <AX element pid: 7412, elementOrHash.elementID: 4835881792.336>
+                              Image, 0x108efe300, {{28.8, 867.3}, {20.3, 17.7}}, identifier: 'person.crop.circle.badge.questionmark', label: 'Person Cropped In A Circle With A Question Mark Badge' <AX element pid: 7412, elementOrHash.elementID: 4835882112.398>
+                              StaticText, 0x108efe440, {{60.0, 860.5}, {58.0, 15.7}}, label: 'No photo' <AX element pid: 7412, elementOrHash.elementID: 4835884192.399>
+                              StaticText, 0x108efe580, {{60.0, 877.2}, {8.0, 14.3}}, label: '7' <AX element pid: 7412, elementOrHash.elementID: 4835883072.400>
+                            Button, 0x108efe6c0, {{194.7, 849.5}, {168.3, 53.0}}, identifier: 'find-hasPhoto', label: 'Has a photo, 0', Disabled <AX element pid: 7412, elementOrHash.elementID: 4835880192.337>
+                              Image, 0x108efe800, {{208.2, 868.0}, {16.3, 16.3}}, identifier: 'person.crop.circle.fill', label: 'Account', Disabled <AX element pid: 7412, elementOrHash.elementID: 4835883712.401>
+                              StaticText, 0x108efe940, {{235.2, 860.5}, {75.7, 15.7}}, label: 'Has a photo', Disabled <AX element pid: 7412, elementOrHash.elementID: 4835883232.402>
+                              StaticText, 0x108efea80, {{235.2, 877.2}, {8.0, 14.3}}, label: '0', Disabled <AX element pid: 7412, elementOrHash.elementID: 4835882912.403>
+                            Button, 0x108efebc0, {{19.7, 909.5}, {168.0, 53.0}}, identifier: 'find-noBirthday', label: 'No birthday, 3' <AX element pid: 7412, elementOrHash.elementID: 4835880832.338>
+                              Image, 0x108efed00, {{33.2, 927.7}, {15.7, 17.0}}, identifier: 'gift', label: 'Gift' <AX element pid: 7412, elementOrHash.elementID: 4835880512.404>
+                              StaticText, 0x108efee40, {{60.0, 920.5}, {74.0, 15.7}}, label: 'No birthday' <AX element pid: 7412, elementOrHash.elementID: 4835877312.405>
+                              StaticText, 0x108efef80, {{60.0, 937.2}, {8.0, 14.3}}, label: '3' <AX element pid: 7412, elementOrHash.elementID: 4835879072.406>
+                            Button, 0x108eff0c0, {{194.7, 909.5}, {168.3, 53.0}}, identifier: 'find-birthday', label: 'Has a birthday, 4' <AX element pid: 7412, elementOrHash.elementID: 4835879712.339>
+                              Image, 0x108eff200, {{208.5, 927.7}, {15.7, 17.0}}, identifier: 'gift.fill', label: 'Gift' <AX element pid: 7412, elementOrHash.elementID: 4835876832.407>
+                              StaticText, 0x108eff340, {{235.2, 920.5}, {91.7, 15.7}}, label: 'Has a birthday' <AX element pid: 7412, elementOrHash.elementID: 4835880672.408>
+                              StaticText, 0x108eff480, {{235.2, 937.2}, {8.0, 14.3}}, label: '4' <AX element pid: 7412, elementOrHash.elementID: 4835879872.409>
+                            Button, 0x108eff5c0, {{19.7, 969.5}, {168.0, 53.0}}, identifier: 'find-noAddress', label: 'No address, 1' <AX element pid: 7412, elementOrHash.elementID: 4831977760.340>
+                              Image, 0x108eff700, {{33.5, 987.3}, {14.7, 17.7}}, identifier: 'mappin.slash', label: 'Remove Map Pin' <AX element pid: 7412, elementOrHash.elementID: 4835881152.410>
+                              StaticText, 0x108eff840, {{60.0, 980.5}, {71.7, 15.7}}, label: 'No address' <AX element pid: 7412, elementOrHash.elementID: 4835878592.411>
+                              StaticText, 0x108eff980, {{60.0, 997.2}, {8.0, 14.3}}, label: '1' <AX element pid: 7412, elementOrHash.elementID: 4835880352.412>
+                            Button, 0x108effac0, {{194.7, 969.5}, {168.3, 53.0}}, identifier: 'find-hasAddress', label: 'Has an address, 6' <AX element pid: 7412, elementOrHash.elementID: 4831981120.341>
+                              Image, 0x108effc00, {{207.8, 986.3}, {16.7, 19.3}}, identifier: 'mappin.and.ellipse', label: 'Remove Map Pin' <AX element pid: 7412, elementOrHash.elementID: 4831983360.413>
+                              StaticText, 0x108effd40, {{235.2, 980.5}, {97.3, 15.7}}, label: 'Has an address' <AX element pid: 7412, elementOrHash.elementID: 4831980960.414>
+                              StaticText, 0x108effe80, {{235.2, 997.2}, {8.0, 14.3}}, label: '6' <AX element pid: 7412, elementOrHash.elementID: 4831982880.415>
+                            Button, 0x108f80000, {{19.7, 1029.5}, {168.0, 53.0}}, identifier: 'find-noMobile', label: 'No mobile number, 4' <AX element pid: 7412, elementOrHash.elementID: 4831979840.342>
+                              StaticText, 0x108f80140, {{60.0, 1032.7}, {67.0, 31.3}}, label: 'No mobile number' <AX element pid: 7412, elementOrHash.elementID: 4831981920.416>
+                              Image, 0x108f80280, {{32.5, 1047.3}, {17.3, 17.7}}, identifier: 'iphone.slash', label: 'Iphone With A Diagonal Slash' <AX element pid: 7412, elementOrHash.elementID: 4831980800.417>
+                              StaticText, 0x108f803c0, {{60.0, 1065.0}, {8.0, 14.3}}, label: '4' <AX element pid: 7412, elementOrHash.elementID: 4831984960.418>
+                            Button, 0x108f80500, {{194.7, 1029.5}, {168.3, 53.0}}, identifier: 'find-mobile', label: 'Has a mobile number, 3' <AX element pid: 7412, elementOrHash.elementID: 4831970880.343>
+                              StaticText, 0x108f80640, {{235.2, 1032.7}, {84.7, 31.3}}, label: 'Has a mobile number' <AX element pid: 7412, elementOrHash.elementID: 4831979520.419>
+                              Image, 0x108f80780, {{210.5, 1047.3}, {11.3, 17.7}}, identifier: 'iphone', label: 'Iphone' <AX element pid: 7412, elementOrHash.elementID: 4831979680.420>
+                              StaticText, 0x108f808c0, {{235.2, 1065.0}, {8.0, 14.3}}, label: '3' <AX element pid: 7412, elementOrHash.elementID: 4831980480.421>
+                            Button, 0x108f80a00, {{19.7, 1089.5}, {168.0, 53.0}}, identifier: 'find-emailOnly', label: 'Only an email, 0', Disabled <AX element pid: 7412, elementOrHash.elementID: 4831978720.344>
+                              Image, 0x108f80b40, {{32.8, 1107.7}, {16.7, 16.7}}, identifier: 'at', label: 'Connect', Disabled <AX element pid: 7412, elementOrHash.elementID: 4831979360.422>
+                              StaticText, 0x108f80c80, {{60.0, 1100.5}, {85.0, 15.7}}, label: 'Only an email', Disabled <AX element pid: 7412, elementOrHash.elementID: 4831978880.423>
+                              StaticText, 0x108f80dc0, {{60.0, 1117.2}, {8.0, 14.3}}, label: '0', Disabled <AX element pid: 7412, elementOrHash.elementID: 4831984000.424>
+                            Button, 0x108f80f00, {{194.7, 1089.5}, {168.3, 53.0}}, identifier: 'find-phoneOnly', label: 'Only a phone number, 1' <AX element pid: 7412, elementOrHash.elementID: 4831970720.345>
+                              StaticText, 0x108f81040, {{235.2, 1092.7}, {86.0, 31.3}}, label: 'Only a phone number' <AX element pid: 7412, elementOrHash.elementID: 4831984480.425>
+                              Image, 0x108f81180, {{208.2, 1107.7}, {17.3, 17.0}}, identifier: 'phone.connection', label: 'Telephone With A Connection Indicator' <AX element pid: 7412, elementOrHash.elementID: 4831980320.426>
+                              StaticText, 0x108f812c0, {{235.2, 1125.0}, {8.0, 14.3}}, label: '1' <AX element pid: 7412, elementOrHash.elementID: 4831980000.427>
+                            StaticText, 0x108f81400, {{20.0, 1154.0}, {71.0, 15.7}}, label: 'Your marks' <AX element pid: 7412, elementOrHash.elementID: 4831969280.346>
+                            Button, 0x108f81540, {{19.7, 1177.2}, {109.7, 53.0}}, identifier: 'find-favorite', label: 'Favorites, 0', Disabled <AX element pid: 7412, elementOrHash.elementID: 4831984800.347>
+                              Image, 0x108f81680, {{33.2, 1196.3}, {16.0, 15.0}}, identifier: 'star.fill', label: 'Favorite', Disabled <AX element pid: 7412, elementOrHash.elementID: 4831980640.428>
+                              StaticText, 0x108f817c0, {{60.0, 1189.3}, {50.3, 13.3}}, label: 'Favorites', Disabled <AX element pid: 7412, elementOrHash.elementID: 4831978400.429>
+                              StaticText, 0x108f81900, {{60.0, 1203.7}, {8.0, 14.3}}, label: '0', Disabled <AX element pid: 7412, elementOrHash.elementID: 4831984640.430>
+                            Button, 0x108f81a40, {{136.3, 1177.2}, {109.7, 53.0}}, identifier: 'find-emergency', label: 'Emergency, 0', Disabled <AX element pid: 7412, elementOrHash.elementID: 4831984160.348>
+                              StaticText, 0x108f81b80, {{176.8, 1182.8}, {48.3, 26.3}}, label: 'Emergency', Disabled <AX element pid: 7412, elementOrHash.elementID: 4831981280.431>
+                              Image, 0x108f81cc0, {{149.5, 1196.7}, {16.7, 14.0}}, identifier: 'cross.case.fill', label: 'Medical Cross On A Case, Filled', Disabled <AX element pid: 7412, elementOrHash.elementID: 4831983680.432>
+                              StaticText, 0x108f81e00, {{176.8, 1210.2}, {8.0, 14.3}}, label: '0', Disabled <AX element pid: 7412, elementOrHash.elementID: 4831980160.433>
+                            Button, 0x108f81f40, {{253.0, 1177.2}, {110.0, 53.0}}, identifier: 'find-important', label: 'Important, 0', Disabled <AX element pid: 7412, elementOrHash.elementID: 4831985440.349>
+                              StaticText, 0x108f82080, {{293.6, 1182.8}, {49.7, 26.3}}, label: 'Important', Disabled <AX element pid: 7412, elementOrHash.elementID: 4831969920.434>
+                              Image, 0x108f821c0, {{267.5, 1196.7}, {14.3, 14.3}}, identifier: 'exclamationmark.circle.fill', label: 'Exclamation Mark In A Filled Circle', Disabled <AX element pid: 7412, elementOrHash.elementID: 4831982720.435>
+                              StaticText, 0x108f82300, {{293.6, 1210.2}, {8.0, 14.3}}, label: '0', Disabled <AX element pid: 7412, elementOrHash.elementID: 4831983200.436>
+                            StaticText, 0x108f82440, {{20.0, 1241.7}, {96.3, 15.7}}, label: 'Kind of contact' <AX element pid: 7412, elementOrHash.elementID: 4831971040.350>
+                            Button, 0x108f82580, {{19.7, 1264.8}, {109.7, 53.0}}, identifier: 'find-work', label: 'Work, 4' <AX element pid: 7412, elementOrHash.elementID: 4831971520.351>
+                              StaticText, 0x108f826c0, {{60.0, 1275.8}, {33.0, 15.7}}, label: 'Work' <AX element pid: 7412, elementOrHash.elementID: 4831985120.437>
+                              Image, 0x108f82800, {{32.8, 1284.3}, {16.7, 14.0}}, identifier: 'briefcase.fill', label: 'Briefcase' <AX element pid: 7412, elementOrHash.elementID: 4831970400.438>
+                              StaticText, 0x108f82940, {{60.0, 1292.5}, {8.0, 14.3}}, label: '4' <AX element pid: 7412, elementOrHash.elementID: 4831971360.439>
+                            Button, 0x108f82a80, {{136.3, 1264.8}, {109.7, 53.0}}, identifier: 'find-home', label: 'Home, 4' <AX element pid: 7412, elementOrHash.elementID: 4831969600.352>
+                              StaticText, 0x108f82bc0, {{176.8, 1275.8}, {37.3, 15.7}}, label: 'Home' <AX element pid: 7412, elementOrHash.elementID: 4831969440.440>
+                              Image, 0x108f82d00, {{149.2, 1284.0}, {17.0, 15.0}}, identifier: 'house.fill', label: 'Home' <AX element pid: 7412, elementOrHash.elementID: 4831970240.441>
+                              StaticText, 0x108f82e40, {{176.8, 1292.5}, {8.0, 14.3}}, label: '4' <AX element pid: 7412, elementOrHash.elementID: 4831971200.442>
+                            Button, 0x108f82f80, {{253.0, 1264.8}, {110.0, 53.0}}, identifier: 'find-social', label: 'Social media, 0', Disabled <AX element pid: 7412, elementOrHash.elementID: 4831982080.353>
+                              StaticText, 0x108f830c0, {{293.6, 1268.0}, {41.7, 31.3}}, label: 'Social media', Disabled <AX element pid: 7412, elementOrHash.elementID: 4831982400.443>
+                              Image, 0x108f83200, {{264.2, 1282.7}, {21.7, 17.3}}, identifier: 'bubble.left.and.bubble.right.fill', label: 'Conversation', Disabled <AX element pid: 7412, elementOrHash.elementID: 4831979200.444>
+                              StaticText, 0x108f83340, {{293.6, 1300.3}, {8.0, 14.3}}, label: '0', Disabled <AX element pid: 7412, elementOrHash.elementID: 4831970560.445>
+                            StaticText, 0x108f83480, {{20.0, 1329.3}, {134.3, 15.7}}, label: 'Groups and accounts' <AX element pid: 7412, elementOrHash.elementID: 4831978240.354>
+                            Button, 0x108f835c0, {{20.2, 1353.0}, {342.3, 52.0}}, label: 'A group, 2' <AX element pid: 7412, elementOrHash.elementID: 4831982240.355>
+                              Button, 0x108f83700, {{20.0, 1353.0}, {342.3, 52.0}} <AX element pid: 7412, elementOrHash.elementID: 4398412032.446>
+                                Image, 0x108f83840, {{27.5, 1371.0}, {31.3, 16.3}}, identifier: 'person.3.fill', label: 'Three People, Filled' <AX element pid: 7412, elementOrHash.elementID: 4831978080.448>
+                                StaticText, 0x108f83980, {{62.0, 1369.3}, {59.7, 19.3}}, label: 'A group' <AX element pid: 7412, elementOrHash.elementID: 4831983040.449>
+                                StaticText, 0x108f83ac0, {{323.7, 1371.2}, {8.0, 15.7}}, label: '2' <AX element pid: 7412, elementOrHash.elementID: 4831979040.450>
+                                Image, 0x108f83c00, {{341.2, 1373.3}, {8.0, 11.3}}, identifier: 'chevron.up.chevron.down', label: 'Up And Down Chevrons' <AX element pid: 7412, elementOrHash.elementID: 4831984320.451>
+                          Switch, 0x108f83d40, {{34.2, 1429.6}, {316.3, 38.3}}, label: 'Remind me the day before birthdays', value: 0 <AX element pid: 7412, elementOrHash.elementID: 4831981760.293>
+                            Image, 0x108f83e80, {{34.2, 1430.3}, {15.7, 17.0}}, identifier: 'gift', label: 'Gift' <AX element pid: 7412, elementOrHash.elementID: 4831983840.356>
+                            StaticText, 0x108f84000, {{34.2, 1429.6}, {174.2, 38.3}}, label: 'Remind me the day before birthdays' <AX element pid: 7412, elementOrHash.elementID: 4831981600.357>
+                            Switch, 0x108f84140, {{289.3, 1434.3}, {63.0, 28.0}}, value: 0 <AX element pid: 7412, elementOrHash.elementID: 4856333568.358>
+                          StaticText, 0x108f84280, {{32.0, 1476.0}, {306.7, 43.0}}, label: 'Uses the birthdays saved in your contacts. You get a nudge the day before, with their number so you can call or text.' <AX element pid: 7412, elementOrHash.elementID: 4831981440.294>
+                          StaticText, 0x108f843c0, {{20.0, 1551.0}, {88.0, 26.3}}, label: 'Clean up' <AX element pid: 7412, elementOrHash.elementID: 4853837696.295>
+                          StaticText, 0x108f84500, {{20.0, 1603.5}, {149.0, 15.7}}, label: '7 contacts · 0 duplicates' <AX element pid: 7412, elementOrHash.elementID: 4853833536.296>
+                          Button, 0x108f84640, {{283.5, 1602.3}, {78.8, 19.3}}, label: 'Rescan' <AX element pid: 7412, elementOrHash.elementID: 4853833856.297>
+                            Image, 0x108f84780, {{283.5, 1602.3}, {14.3, 17.3}}, identifier: 'arrow.clockwise', label: 'Refresh' <AX element pid: 7412, elementOrHash.elementID: 4853833376.359>
+                            StaticText, 0x108f848c0, {{283.5, 1602.3}, {78.8, 19.3}}, label: 'Rescan' <AX element pid: 7412, elementOrHash.elementID: 4853832256.360>
+                          StaticText, 0x108f84a00, {{20.0, 1645.3}, {150.3, 19.3}}, label: 'No duplicates found.' <AX element pid: 7412, elementOrHash.elementID: 4853834016.298>
+                          StaticText, 0x108f84b40, {{20.0, 1676.6}, {210.3, 15.7}}, label: 'No empty or nameless contacts. ✓' <AX element pid: 7412, elementOrHash.elementID: 4853835296.299>
+                          Button, 0x108f84c80, {{19.7, 1703.8}, {343.3, 77.7}}, identifier: 'move-contacts', label: 'Move contacts between accounts, Gmail, iCloud, your phone: copy or move in three taps.' <AX element pid: 7412, elementOrHash.elementID: 4853839456.300>
+                            StaticText, 0x108f84dc0, {{70.7, 1716.3}, {253.7, 19.3}}, label: 'Move contacts between accounts' <AX element pid: 7412, elementOrHash.elementID: 4853839296.361>
+                            Image, 0x108f84f00, {{34.5, 1729.7}, {26.0, 26.0}}, identifier: 'arrow.left.arrow.right.circle.fill', label: 'Left And Right Arrows In A Filled Circle' <AX element pid: 7412, elementOrHash.elementID: 4853839136.362>
+                            StaticText, 0x108f85040, {{70.7, 1737.6}, {248.7, 31.3}}, label: 'Gmail, iCloud, your phone: copy or move in three taps.' <AX element pid: 7412, elementOrHash.elementID: 4853827616.363>
+                            Image, 0x108f85180, {{340.8, 1735.3}, {8.3, 14.7}}, identifier: 'chevron.right', label: 'Forward' <AX element pid: 7412, elementOrHash.elementID: 4853827776.364>
+                          StaticText, 0x108f852c0, {{20.0, 1801.0}, {80.3, 26.3}}, label: 'Back up' <AX element pid: 7412, elementOrHash.elementID: 4853827296.301>
+                          StaticText, 0x108f85400, {{31.8, 1851.3}, {193.8, 19.3}}, label: 'Back up automatically' <AX element pid: 7412, elementOrHash.elementID: 4853828096.302>
+                          StaticText, 0x108f85540, {{316.0, 1853.8}, {34.3, 14.3}}, label: 'Never' <AX element pid: 7412, elementOrHash.elementID: 4853828256.303>
+                          StaticText, 0x108f85680, {{32.0, 1878.7}, {304.7, 46.7}}, label: 'Saves a dated copy to the Files app (and iCloud Drive if it's on) on the schedule you pick, so a lost phone never means lost contacts.' <AX element pid: 7412, elementOrHash.elementID: 4853829376.304>
+                          Button, 0x108f857c0, {{31.4, 1932.6}, {54.8, 37.5}}, label: 'Off' <AX element pid: 7412, elementOrHash.elementID: 4853828736.305>
+                          Button, 0x108f85900, {{93.0, 1932.8}, {81.0, 37.0}}, label: 'Weekly' <AX element pid: 7412, elementOrHash.elementID: 4853830656.306>
+                          Button, 0x108f85a40, {{181.0, 1932.8}, {86.7, 37.0}}, label: 'Monthly' <AX element pid: 7412, elementOrHash.elementID: 4853826656.307>
+                          Button, 0x108f85b80, {{31.7, 1976.8}, {95.3, 37.0}}, label: 'Quarterly' <AX element pid: 7412, elementOrHash.elementID: 4853828896.308>
+                          Button, 0x108f85cc0, {{134.0, 1976.8}, {73.7, 37.0}}, label: 'Yearly' <AX element pid: 7412, elementOrHash.elementID: 4853825696.309>
+                          Button, 0x108f85e00, {{32.2, 2021.3}, {318.3, 52.0}}, identifier: 'backup-now', label: 'Back up all 7 contacts now' <AX element pid: 7412, elementOrHash.elementID: 4853831136.310>
+                            Image, 0x108f85f40, {{80.5, 2038.7}, {13.7, 17.3}}, identifier: 'arrow.down.doc.fill', label: 'Next Page' <AX element pid: 7412, elementOrHash.elementID: 4853829216.365>
+                            StaticText, 0x108f86080, {{80.5, 2037.6}, {223.8, 19.3}}, label: 'Back up all 7 contacts now' <AX element pid: 7412, elementOrHash.elementID: 4853828416.366>
+                          StaticText, 0x108f861c0, {{20.0, 2105.3}, {168.0, 26.3}}, label: 'Recently deleted' <AX element pid: 7412, elementOrHash.elementID: 4853826816.311>
+                          StaticText, 0x108f86300, {{20.0, 2139.7}, {314.3, 31.3}}, label: 'Deleted contacts are kept for 30 days — Contacts › Recently deleted puts them back.' <AX element pid: 7412, elementOrHash.elementID: 4853830816.312>
+                          StaticText, 0x108f86440, {{20.0, 2179.0}, {215.3, 15.7}}, label: 'Nothing deleted in the last 30 days.' <AX element pid: 7412, elementOrHash.elementID: 4853827456.313>
+                          StaticText, 0x108f86580, {{20.0, 2206.7}, {342.3, 46.7}}, label: 'Everything runs on your phone; nothing is uploaded. Nothing is deleted for good: merged or deleted contacts are kept for 30 days.' <AX element pid: 7412, elementOrHash.elementID: 4853829536.314>
+                        Other, 0x108f866c0, {{349.5, 59.0}, {30.0, 560.0}}, label: 'Vertical scroll bar, 4 pages', value: 0% <AX element pid: 7412, elementOrHash.elementID: 4446279168.280>
+                          Other, 0x108f86800, {{376.5, 62.0}, {3.0, 168.0}} <AX element pid: 7412, elementOrHash.elementID: 4862058816.315>
+                        Other, 0x108f86940, {{349.5, 59.0}, {30.0, 560.0}}, label: 'Vertical scroll bar, 4 pages', value: 0% <AX element pid: 7412, elementOrHash.elementID: 4446279168.280>
+                          Other, 0x108f86a80, {{376.5, 62.0}, {3.0, 168.0}} <AX element pid: 7412, elementOrHash.elementID: 4862058816.315>
+                      Other, 0x108f86bc0, {{191.0, 334.0}, {0.0, 0.0}} <AX element pid: 7412, elementOrHash.elementID: 4862554368.276>
+              Toolbar, 0x108f86d00, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar' <AX element pid: 7412, elementOrHash.elementID: 4832215040.11>
+                Other, 0x108f86e40, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4832215680.13>
+                  Other, 0x108f86f80, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4862061056.266>
+                    Other, 0x108f870c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4862059264.277>
+                      Other, 0x108f87200, {{0.0, 0.0}, {0.0, 0.0}} <AX element pid: 7412, elementOrHash.elementID: 4862050752.278>
+                        Other, 0x108f87340, {{394.0, 174.0}, {48.0, 48.0}} <AX element pid: 7412, elementOrHash.elementID: 4856442368.281>
+                          Other, 0x108f87480, {{394.0, 174.0}, {48.0, 48.0}} <AX element pid: 7412, elementOrHash.elementID: 4862051200.316>
+                            Other, 0x108f875c0, {{399.0, 179.0}, {38.0, 38.0}} <AX element pid: 7412, elementOrHash.elementID: 4818065408.367>
+                              Other, 0x108f87700, {{399.0, 179.0}, {38.0, 38.0}} <AX element pid: 7412, elementOrHash.elementID: 4446285824.447>
+                                Button, 0x108f87840, {{399.0, 179.0}, {38.0, 38.0}}, identifier: 'BackButton' <AX element pid: 7412, elementOrHash.elementID: 4840000000.452>

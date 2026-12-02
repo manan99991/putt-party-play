@@ -1,0 +1,38 @@
+Application, 0x108f84a00, pid: 7412, label: 'Tenzy' <App element pid: 7412>
+  Window (Main), 0x108f85040, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4398350336.4>
+    Other, 0x108f86940, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4447168512.5>
+      Other, 0x108f86080, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4447169792.6>
+        Other, 0x108f85f40, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4398385664.7>
+          Other, 0x108f86580, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4851771552.8>
+            Other, 0x108f86800, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4446690816.9>
+              Other, 0x108f86d00, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4831407488.10>
+                Other, 0x108f87340, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4853601792.12>
+                  Other, 0x108f87480, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4398358528.892>
+                    Other, 0x108f87200, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4853829536.894>
+                      Image, 0x108f86bc0, {{0.0, -80.0}, {466.0, 1010.0}}, label: 'bg_scan_midnight_dark_page' <AX element pid: 7412, elementOrHash.elementID: 4853837376.896>
+                      ScrollView, 0x108f84640, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4905749504.897>
+                        Other, 0x108f84b40, {{0.0, 24.0}, {382.0, 405.0}} <AX element pid: 7412, elementOrHash.elementID: 4834245632.900>
+                          StaticText, 0x108f86300, {{19.5, 31.5}, {343.0, 116.3}}, label: 'Sign PDF, Add your signature, the date or text to any page — drag it where it goes.' <AX element pid: 7412, elementOrHash.elementID: 4853836096.903>
+                            StaticText, 0x108f848c0, {{102.0, 48.0}, {92.7, 26.3}}, label: 'Sign PDF' <AX element pid: 7412, elementOrHash.elementID: 4853838816.909>
+                            Image, 0x108f870c0, {{35.5, 63.2}, {53.0, 53.0}}, identifier: 'signature', label: 'Signature' <AX element pid: 7412, elementOrHash.elementID: 4853837216.910>
+                            StaticText, 0x108f84f00, {{102.0, 77.3}, {225.0, 54.0}}, label: 'Add your signature, the date or text to any page — drag it where it goes.' <AX element pid: 7412, elementOrHash.elementID: 4853840416.911>
+                          Image, 0x108f85900, {{158.7, 195.3}, {64.7, 47.3}}, identifier: 'signature', label: 'Signature' <AX element pid: 7412, elementOrHash.elementID: 4853839776.904>
+                          StaticText, 0x108f86f80, {{78.8, 262.7}, {224.3, 38.3}}, label: 'Choose a PDF, then drop your signature where it needs to go.' <AX element pid: 7412, elementOrHash.elementID: 4853832736.905>
+                          Button, 0x108f85540, {{56.0, 317.0}, {270.0, 52.0}}, label: 'Choose a PDF' <AX element pid: 7412, elementOrHash.elementID: 4853840096.906>
+                            Image, 0x108f85680, {{125.3, 335.3}, {18.3, 15.0}}, identifier: 'folder', label: 'Move' <AX element pid: 7412, elementOrHash.elementID: 4853826336.912>
+                            StaticText, 0x108f85180, {{125.3, 333.3}, {133.5, 19.3}}, label: 'Choose a PDF' <AX element pid: 7412, elementOrHash.elementID: 4853833696.913>
+                        Other, 0x108f857c0, {{433.0, 59.0}, {30.0, 560.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 7412, elementOrHash.elementID: 4446279680.901>
+                          Other, 0x108f85cc0, {{460.0, 272.7}, {3.0, 347.7}} <AX element pid: 7412, elementOrHash.elementID: 4855175744.907>
+                        Other, 0x108f85a40, {{433.0, 59.0}, {30.0, 560.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 7412, elementOrHash.elementID: 4446279680.901>
+                          Other, 0x108f85b80, {{460.0, 272.7}, {3.0, 347.7}} <AX element pid: 7412, elementOrHash.elementID: 4855175744.907>
+                      Other, 0x108f85e00, {{191.0, 334.0}, {0.0, 0.0}} <AX element pid: 7412, elementOrHash.elementID: 4855173952.898>
+              Toolbar, 0x108f87e80, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar' <AX element pid: 7412, elementOrHash.elementID: 4832215040.11>
+                Other, 0x108f84780, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4832215680.13>
+                  Other, 0x108f85400, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4855177984.893>
+                    Other, 0x108f87d40, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4862618112.895>
+                      Other, 0x108f84dc0, {{0.0, 0.0}, {0.0, 0.0}} <AX element pid: 7412, elementOrHash.elementID: 4862611840.899>
+                        Other, 0x108f86440, {{394.0, 174.0}, {48.0, 48.0}} <AX element pid: 7412, elementOrHash.elementID: 4862466560.902>
+                          Other, 0x108f861c0, {{394.0, 174.0}, {48.0, 48.0}} <AX element pid: 7412, elementOrHash.elementID: 4862617664.908>
+                            Other, 0x107813340, {{399.0, 179.0}, {38.0, 38.0}} <AX element pid: 7412, elementOrHash.elementID: 4640082944.914>
+                              Other, 0x107813c00, {{399.0, 179.0}, {38.0, 38.0}} <AX element pid: 7412, elementOrHash.elementID: 4446277632.915>
+                                Button, 0x107812e40, {{399.0, 179.0}, {38.0, 38.0}}, identifier: 'BackButton' <AX element pid: 7412, elementOrHash.elementID: 4834239872.916>

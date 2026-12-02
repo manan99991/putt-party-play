@@ -1,0 +1,50 @@
+Application, 0x108f84c80, pid: 7412, label: 'Tenzy' <App element pid: 7412>
+  Window (Main), 0x108f87700, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4398350336.4>
+    Other, 0x108f87840, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4447168512.5>
+      Other, 0x108f86e40, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4447169792.6>
+        Other, 0x108f87ac0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4398385664.7>
+          Other, 0x108f875c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4851771552.8>
+            Other, 0x108f84500, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4446690816.9>
+              Other, 0x108f86a80, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4831407488.10>
+                Other, 0x108f866c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4853601792.12>
+                  Other, 0x108f84140, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4398355456.937>
+                    Other, 0x108f843c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4853723968.938>
+                      Image, 0x108f84280, {{0.0, -80.0}, {466.0, 1010.0}}, label: 'bg_lens_midnight_dark_page' <AX element pid: 7412, elementOrHash.elementID: 4853715008.939>
+                      ScrollView, 0x108f84000, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4905749504.940>
+                        Other, 0x108f84a00, {{0.0, 24.0}, {382.0, 718.0}} <AX element pid: 7412, elementOrHash.elementID: 4840005120.944>
+                          StaticText, 0x108f87480, {{19.5, 31.5}, {343.0, 152.0}}, label: 'File Opener, Open almost any file — PDFs, Office & iWork docs, images, text, code, archives and more. You pick it, it opens; nothing leaves your phone.' <AX element pid: 7412, elementOrHash.elementID: 4853716608.947>
+                            StaticText, 0x108f87200, {{102.0, 48.0}, {117.0, 26.3}}, label: 'File Opener' <AX element pid: 7412, elementOrHash.elementID: 4853726528.962>
+                            Image, 0x108f85e00, {{36.0, 81.3}, {52.0, 52.3}}, label: 'ic_fileviewer_midnight' <AX element pid: 7412, elementOrHash.elementID: 4853723328.963>
+                            StaticText, 0x108f84640, {{102.0, 77.3}, {210.3, 89.7}}, label: 'Open almost any file — PDFs, Office & iWork docs, images, text, code, archives and more. You pick it, it opens; nothing leaves your phone.' <AX element pid: 7412, elementOrHash.elementID: 4853722048.964>
+                          Button, 0x108f85a40, {{32.0, 211.0}, {318.0, 19.3}}, label: 'How to use' <AX element pid: 7412, elementOrHash.elementID: 4853715168.948>
+                            Image, 0x108f85b80, {{33.7, 213.3}, {8.7, 15.0}}, identifier: 'lightbulb.fill', label: 'Lightbulb' <AX element pid: 7412, elementOrHash.elementID: 4853719488.965>
+                            StaticText, 0x108f857c0, {{52.0, 211.0}, {84.3, 19.3}}, label: 'How to use' <AX element pid: 7412, elementOrHash.elementID: 4853719008.966>
+                            Image, 0x108f85cc0, {{338.0, 217.7}, {10.7, 6.3}}, identifier: 'chevron.up', label: 'Go Up' <AX element pid: 7412, elementOrHash.elementID: 4853713408.967>
+                          StaticText, 0x108f84b40, {{37.0, 240.2}, {8.0, 14.3}}, label: '1' <AX element pid: 7412, elementOrHash.elementID: 4853717248.949>
+                          StaticText, 0x108f85540, {{58.0, 238.3}, {284.0, 46.7}}, label: 'Tap Choose a file and pick anything — from Files, iCloud or a download. Or, in any app, tap Share → Tenzy.' <AX element pid: 7412, elementOrHash.elementID: 4853722528.950>
+                          StaticText, 0x108f85180, {{37.0, 294.8}, {8.0, 14.3}}, label: '2' <AX element pid: 7412, elementOrHash.elementID: 4853720288.951>
+                          StaticText, 0x108f85680, {{58.0, 293.0}, {237.7, 31.3}}, label: 'It opens right here: read it, flip through pages, zoom.' <AX element pid: 7412, elementOrHash.elementID: 4853718688.952>
+                          StaticText, 0x108f86f80, {{37.0, 334.2}, {8.0, 14.3}}, label: '3' <AX element pid: 7412, elementOrHash.elementID: 4853711968.953>
+                          StaticText, 0x108f85900, {{58.0, 332.3}, {283.0, 31.3}}, label: 'Share or save it on. No permissions to grant — you chose the file.' <AX element pid: 7412, elementOrHash.elementID: 4853721408.954>
+                          Button, 0x108f86300, {{20.0, 387.7}, {342.0, 52.0}}, label: 'Choose a file' <AX element pid: 7412, elementOrHash.elementID: 4853726048.955>
+                            StaticText, 0x108f84f00, {{20.0, 387.7}, {342.0, 52.0}}, label: 'Choose a file' <AX element pid: 7412, elementOrHash.elementID: 4853719808.968>
+                            Image, 0x108f870c0, {{127.0, 404.0}, {18.0, 19.7}}, identifier: 'doc.badge.plus', label: 'Document With A Plus Badge' <AX element pid: 7412, elementOrHash.elementID: 4853724928.969>
+                          StaticText, 0x108f848c0, {{20.0, 451.7}, {326.7, 46.7}}, label: 'Works offline and on files other apps choke on — if something can't preview, you still get its details and a way to share it, never a dead end.' <AX element pid: 7412, elementOrHash.elementID: 4853713088.956>
+                          StaticText, 0x108f86bc0, {{34.0, 523.7}, {314.3, 23.0}}, label: 'Open any file in Tenzy, from anywhere' <AX element pid: 7412, elementOrHash.elementID: 4853715328.957>
+                          StaticText, 0x108f87c00, {{32.0, 556.0}, {317.0, 62.3}}, label: 'In Files, Downloads, Mail, Safari or a chat: tap the file, tap Share, then tap Tenzy. It opens right here. If Tenzy isn't in the row of apps, swipe to the end, tap More and switch it on.' <AX element pid: 7412, elementOrHash.elementID: 4853714368.958>
+                          StaticText, 0x107813ac0, {{32.0, 626.3}, {318.0, 71.7}}, label: 'PDF · Word · Excel · PowerPoint · Pages · Numbers · Keynote · EPUB · Kindle MOBI/AZW3 · FB2 · CBZ comics · EML emails · CSV/TSV · JSON · code · SQLite · ZIP/TAR/GZ/XZ · RAW · PSD · TGA · voice notes · audio · video' <AX element pid: 7412, elementOrHash.elementID: 4853722208.959>
+                        Other, 0x107813840, {{433.0, 59.0}, {30.0, 560.0}}, label: 'Vertical scroll bar, 2 pages', value: 0% <AX element pid: 7412, elementOrHash.elementID: 4446321664.945>
+                          Other, 0x107813340, {{460.0, 57.7}, {3.0, 491.7}} <AX element pid: 7412, elementOrHash.elementID: 4854960960.960>
+                        Other, 0x107813c00, {{433.0, 59.0}, {30.0, 560.0}}, label: 'Vertical scroll bar, 2 pages', value: 0% <AX element pid: 7412, elementOrHash.elementID: 4446321664.945>
+                          Other, 0x107812e40, {{460.0, 57.7}, {3.0, 491.7}} <AX element pid: 7412, elementOrHash.elementID: 4854960960.960>
+                      Other, 0x107810000, {{191.0, 334.0}, {0.0, 0.0}} <AX element pid: 7412, elementOrHash.elementID: 4855177536.941>
+              Toolbar, 0x107812580, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar' <AX element pid: 7412, elementOrHash.elementID: 4832215040.11>
+                Other, 0x107813200, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4832215680.13>
+                  Other, 0x107812d00, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4854963200.931>
+                    Other, 0x107812f80, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4862619456.942>
+                      Other, 0x107813700, {{0.0, 0.0}, {0.0, 0.0}} <AX element pid: 7412, elementOrHash.elementID: 4862608256.943>
+                        Other, 0x107810280, {{394.0, 174.0}, {48.0, 48.0}} <AX element pid: 7412, elementOrHash.elementID: 4854821888.946>
+                          Other, 0x1078135c0, {{394.0, 174.0}, {48.0, 48.0}} <AX element pid: 7412, elementOrHash.elementID: 4862616768.961>
+                            Other, 0x107813980, {{399.0, 179.0}, {38.0, 38.0}} <AX element pid: 7412, elementOrHash.elementID: 4640085248.970>
+                              Other, 0x107813480, {{399.0, 179.0}, {38.0, 38.0}} <AX element pid: 7412, elementOrHash.elementID: 4446309376.971>
+                                Button, 0x107813d40, {{399.0, 179.0}, {38.0, 38.0}}, identifier: 'BackButton' <AX element pid: 7412, elementOrHash.elementID: 4855059456.972>

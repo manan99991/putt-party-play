@@ -1,0 +1,63 @@
+Application, 0x108f86d00, pid: 7412, label: 'Tenzy' <App element pid: 7412>
+  Window (Main), 0x108f86f80, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4398350336.4>
+    Other, 0x108f870c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4447168512.5>
+      Other, 0x108f87200, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4447169792.6>
+        Other, 0x108f87340, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4398385664.7>
+          Other, 0x108f87480, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4851771552.8>
+            Other, 0x108f875c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4446690816.9>
+              NavigationBar, 0x108f87700, {{0.0, 24.0}, {466.0, 58.0}}, identifier: 'Build a reminder' <AX element pid: 7412, elementOrHash.elementID: 4446643968.466>
+                StaticText, 0x108f87840, {{20.0, 37.7}, {129.7, 20.7}}, label: 'Build a reminder' <AX element pid: 7412, elementOrHash.elementID: 4853599232.467>
+              Other, 0x108f86bc0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4831407488.10>
+                Other, 0x108f86940, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4853601792.12>
+                  Other, 0x108f86a80, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4398355456.478>
+                    Other, 0x108f866c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4640861280.479>
+                      ScrollView, 0x108f85400, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'reminder-maker' <AX element pid: 7412, elementOrHash.elementID: 4399752192.482>
+                        Other, 0x108f852c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4853438144.485>
+                          Other, 0x108f84c80, {{0.0, 0.0}, {466.0, 122.0}} <AX element pid: 7412, elementOrHash.elementID: 4853385408.490>
+                        Other, 0x108f85180, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4853437696.486>
+                        Other, 0x108f85040, {{0.0, 82.0}, {382.0, 730.0}} <AX element pid: 7412, elementOrHash.elementID: 4834230912.487>
+                          StaticText, 0x108f84f00, {{100.0, 118.0}, {177.0, 24.0}}, label: 'Your own reminder' <AX element pid: 7412, elementOrHash.elementID: 4640859200.491>
+                          StaticText, 0x108f84dc0, {{100.0, 145.0}, {218.7, 31.3}}, label: 'Say what and when. It can open the tool you need, ready to go.' <AX element pid: 7412, elementOrHash.elementID: 4640856640.492>
+                          StaticText, 0x108f84b40, {{20.0, 208.3}, {104.0, 19.3}}, label: 'Remind me to' <AX element pid: 7412, elementOrHash.elementID: 4640854560.493>
+                          TextField, 0x108f84a00, {{32.0, 247.7}, {318.0, 20.0}}, identifier: 'reminder-text', placeholderValue: 'e.g. Water the plants' <AX element pid: 7412, elementOrHash.elementID: 4399799296.494>
+                            Other, 0x108f84640, {{32.0, 254.7}, {318.0, 10.0}}, label: 'Horizontal scroll bar, 1 page', value: 0% <AX element pid: 7412, elementOrHash.elementID: 4853604864.513>
+                              Other, 0x108f848c0, {{35.0, 261.7}, {396.0, 3.0}} <AX element pid: 7412, elementOrHash.elementID: 4853447552.524>
+                          Button, 0x108f84780, {{19.5, 287.2}, {145.7, 37.0}}, label: 'Take out the bins' <AX element pid: 7412, elementOrHash.elementID: 4640860960.495>
+                          Button, 0x108f84500, {{170.2, 287.2}, {142.0, 37.0}}, label: 'Water the plants' <AX element pid: 7412, elementOrHash.elementID: 4640852480.496>
+                          Button, 0x108f843c0, {{19.5, 331.2}, {94.7, 37.0}}, label: 'Call Mum' <AX element pid: 7412, elementOrHash.elementID: 4640857120.497>
+                          Button, 0x108f84280, {{119.2, 331.2}, {112.7, 37.0}}, label: 'Pay the rent' <AX element pid: 7412, elementOrHash.elementID: 4640859040.498>
+                          Button, 0x108f84140, {{19.5, 375.2}, {146.7, 37.0}}, label: 'Take my vitamins' <AX element pid: 7412, elementOrHash.elementID: 4640859520.499>
+                          Button, 0x108f84000, {{171.2, 375.2}, {159.3, 37.0}}, label: 'Back up my photos' <AX element pid: 7412, elementOrHash.elementID: 4640856480.500>
+                          StaticText, 0x108f87c00, {{32.0, 439.7}, {44.0, 19.3}}, label: 'When' <AX element pid: 7412, elementOrHash.elementID: 4640852320.501>
+                          SegmentedControl, 0x108f87d40, {{32.0, 467.0}, {318.0, 31.0}}, identifier: 'reminder-how' <AX element pid: 7412, elementOrHash.elementID: 4818068480.502>
+                            Button, 0x108f87e80, {{32.0, 467.0}, {106.0, 32.0}}, label: 'Once' <AX element pid: 7412, elementOrHash.elementID: 4818064640.514>
+                            Button, 0x107813c00, {{138.0, 467.0}, {106.0, 32.0}}, label: 'Every day', Selected <AX element pid: 7412, elementOrHash.elementID: 4818067712.515>
+                            Button, 0x107813e80, {{244.0, 467.0}, {106.0, 32.0}}, label: 'Some days' <AX element pid: 7412, elementOrHash.elementID: 4818060032.516>
+                          StaticText, 0x107813340, {{32.0, 514.3}, {36.0, 19.3}}, label: 'Time' <AX element pid: 7412, elementOrHash.elementID: 4640858080.503>
+                          DatePicker, 0x107810000, {{263.7, 506.0}, {86.3, 36.0}} <AX element pid: 7412, elementOrHash.elementID: 4834230272.504>
+                            Button, 0x107812e40, {{263.7, 506.0}, {86.3, 36.0}}, label: 'Time Picker', value: 6:00 PM <AX element pid: 7412, elementOrHash.elementID: 4834239232.517>
+                          StaticText, 0x107813200, {{32.0, 550.0}, {129.3, 15.7}}, label: 'Every day at 6:00 PM' <AX element pid: 7412, elementOrHash.elementID: 4640860000.505>
+                          StaticText, 0x107812580, {{32.0, 605.7}, {164.7, 19.3}}, label: 'When you tap it, open' <AX element pid: 7412, elementOrHash.elementID: 4640859840.506>
+                          Button, 0x107812f80, {{32.0, 633.0}, {236.3, 34.3}}, identifier: 'reminder-opens', label: 'Tool, Nothing — just remind me' <AX element pid: 7412, elementOrHash.elementID: 4398408448.507>
+                            StaticText, 0x107812d00, {{43.7, 640.0}, {196.0, 20.3}}, label: 'Nothing — just remind me' <AX element pid: 7412, elementOrHash.elementID: 4862463488.518>
+                          Button, 0x107810280, {{20.0, 695.3}, {221.7, 52.0}}, identifier: 'reminder-save', label: 'Set reminder', Disabled <AX element pid: 7412, elementOrHash.elementID: 4640862880.508>
+                            Image, 0x107813700, {{70.3, 712.3}, {15.7, 18.0}}, identifier: 'bell.badge.fill', label: 'Bell With A Notification Badge, Filled', Disabled <AX element pid: 7412, elementOrHash.elementID: 4640862240.519>
+                            StaticText, 0x107813980, {{70.3, 712.3}, {122.8, 19.3}}, label: 'Set reminder', Disabled <AX element pid: 7412, elementOrHash.elementID: 4640857920.520>
+                          Button, 0x107813d40, {{249.7, 701.3}, {112.3, 40.0}}, label: 'Test run', Disabled <AX element pid: 7412, elementOrHash.elementID: 4640860320.509>
+                            StaticText, 0x107813840, {{266.7, 712.6}, {79.3, 17.0}}, label: 'Test run', Disabled <AX element pid: 7412, elementOrHash.elementID: 4640858240.521>
+                            Image, 0x107813480, {{266.7, 714.0}, {14.7, 14.7}}, identifier: 'paperplane', label: 'Send', Disabled <AX element pid: 7412, elementOrHash.elementID: 4640858720.522>
+                          StaticText, 0x1078135c0, {{20.0, 763.3}, {321.3, 28.7}}, label: 'Reminders come from iPhone itself, so they arrive even when Tenzy is closed.' <AX element pid: 7412, elementOrHash.elementID: 4640853920.510>
+                        Other, 0x107813ac0, {{433.0, 82.0}, {30.0, 537.0}}, label: 'Vertical scroll bar, 2 pages', value: 0% <AX element pid: 7412, elementOrHash.elementID: 4853600256.488>
+                          Other, 0x108dd4280, {{460.0, 85.0}, {3.0, 429.0}} <AX element pid: 7412, elementOrHash.elementID: 4853448000.511>
+                        Other, 0x108dd4500, {{433.0, 82.0}, {30.0, 537.0}}, label: 'Vertical scroll bar, 2 pages', value: 0% <AX element pid: 7412, elementOrHash.elementID: 4853600256.488>
+                          Other, 0x108dd4640, {{460.0, 85.0}, {3.0, 429.0}} <AX element pid: 7412, elementOrHash.elementID: 4853448000.511>
+              Toolbar, 0x108dd66c0, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar' <AX element pid: 7412, elementOrHash.elementID: 4832215040.11>
+                Other, 0x108dd6a80, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4832215680.13>
+                  Other, 0x108dd6bc0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4853388992.472>
+                    Other, 0x108dd6d00, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7412, elementOrHash.elementID: 4853384960.483>
+                      Other, 0x108dd6e40, {{0.0, 0.0}, {0.0, 0.0}} <AX element pid: 7412, elementOrHash.elementID: 4853386304.484>
+                        Other, 0x108dd6f80, {{394.0, 174.0}, {48.0, 48.0}} <AX element pid: 7412, elementOrHash.elementID: 4446294528.489>
+                          Other, 0x108dd70c0, {{394.0, 174.0}, {48.0, 48.0}} <AX element pid: 7412, elementOrHash.elementID: 4853385856.512>
+                            Other, 0x108dd75c0, {{399.0, 179.0}, {38.0, 38.0}} <AX element pid: 7412, elementOrHash.elementID: 4446648576.523>
+                              Other, 0x108dd7200, {{399.0, 179.0}, {38.0, 38.0}} <AX element pid: 7412, elementOrHash.elementID: 4853596672.525>
+                                Button, 0x108dd5f40, {{399.0, 179.0}, {38.0, 38.0}}, identifier: 'BackButton' <AX element pid: 7412, elementOrHash.elementID: 4840010240.526>
