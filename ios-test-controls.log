@@ -1,5 +1,6 @@
 == controls (results)
-Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart10]' passed (182.395 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 182.395 (182.444) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 182.395 (182.446) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 182.395 (182.449) seconds
+<unknown>:0: error: -[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart6] : Failed to terminate com.tenzy.toolkit:74887: Failed to terminate com.tenzy.toolkit:0
+Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart6]' failed (243.984 seconds).
+	 Executed 1 test, with 1 failure (0 unexpected) in 243.984 (244.050) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 243.984 (244.050) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 243.984 (244.052) seconds
