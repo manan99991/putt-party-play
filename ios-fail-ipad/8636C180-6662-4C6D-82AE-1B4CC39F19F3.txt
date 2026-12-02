@@ -1,0 +1,40 @@
+Failed to synthesize event: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: TextField, {{76.5, 148.0}, {528.0, 20.0}}, identifier: 'describe-field', placeholderValue: 'Say what you need…', value: Say what you need…
+Element debug description:
+Attributes: TextField, 0x1142ff480, {{76.5, 148.0}, {528.0, 20.0}}, identifier: 'describe-field', placeholderValue: 'Say what you need…', value: Say what you need…
+Element subtree:
+ →TextField, 0x1142ff480, {{76.5, 148.0}, {528.0, 20.0}}, identifier: 'describe-field', placeholderValue: 'Say what you need…', value: Say what you need…
+    Other, 0x1142ff200, {{76.5, 148.0}, {0.0, 0.0}}, identifier: '_UITextSelectionRangeAdjustmentContainerView'
+      Other, 0x1142ff840, {{76.5, 148.0}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading'
+        Other, 0x1142ff700, {{69.2, 134.5}, {16.5, 16.5}}
+        Other, 0x1142ff5c0, {{76.5, 148.0}, {2.0, 0.0}}
+      Other, 0x1142febc0, {{76.5, 148.0}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading'
+        Other, 0x1142ffe80, {{69.2, 134.5}, {16.5, 16.5}}
+        Other, 0x1142ff980, {{76.5, 148.0}, {2.0, 0.0}}
+    Other, 0x1142ffac0, {{76.5, 155.0}, {528.0, 10.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+      Other, 0x1142ffc00, {{79.5, 162.0}, {522.0, 3.0}}
+Path to element:
+ →Application, 0x1142fc640, pid: 59434, label: 'Tenzy'
+  ↳Window (Main), 0x1142fdcc0, {{0.0, 0.0}, {756.0, 1158.0}}
+   ↳Other, 0x1142fda40, {{0.0, 0.0}, {756.0, 1158.0}}
+    ↳Other, 0x1142fd540, {{0.0, 0.0}, {756.0, 1158.0}}
+     ↳Other, 0x1142fde00, {{0.0, 0.0}, {756.0, 1158.0}}
+      ↳Other, 0x1142fd900, {{0.0, 0.0}, {756.0, 1158.0}}
+       ↳Other, 0x1142fd7c0, {{0.0, 0.0}, {756.0, 1158.0}}
+        ↳Other, 0x1142fe440, {{0.0, 0.0}, {756.0, 1158.0}}
+         ↳Other, 0x1142fe080, {{0.0, 0.0}, {756.0, 1158.0}}
+          ↳Other, 0x1142fe1c0, {{0.0, 0.0}, {756.0, 1158.0}}
+           ↳Other, 0x1142fe300, {{0.0, 0.0}, {756.0, 1158.0}}
+            ↳TextField, 0x1142ff480, {{76.5, 148.0}, {528.0, 20.0}}, identifier: 'describe-field', placeholderValue: 'Say what you need…', value: Say what you need…
+Query chain:
+ →Find: Target Application 'com.tenzy.toolkit'
+  Output: {
+    Application, 0x1148dad00, pid: 59434, label: 'Tenzy'
+  }
+  ↪︎Find: Descendants matching type TextField
+    Output: {
+      TextField, 0x11491da40, {{76.5, 148.0}, {528.0, 20.0}}, identifier: 'describe-field', placeholderValue: 'Say what you need…', value: Say what you need…
+    }
+    ↪︎Find: First Match
+      Output: {
+        TextField, 0x1142fd680, {{76.5, 148.0}, {528.0, 20.0}}, identifier: 'describe-field', placeholderValue: 'Say what you need…', value: Say what you need…
+      }
