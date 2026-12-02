@@ -1,5 +1,9 @@
 == promise2 (results)
-Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' passed (160.208 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 160.208 (160.222) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 160.208 (160.224) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 160.208 (160.230) seconds
+Test Case '-[HandyToolsUITests.PromiseTests testBuildTabMakesToolsAndReminders]' passed (40.845 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testCelebrateOffersEveryFestivalAndTypedOnes]' passed (103.103 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' passed (333.223 seconds).
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:44: error: -[HandyToolsUITests.PromiseTests testHomeAndToolsTabsReachEveryTool] : XCTAssertGreaterThanOrEqual failed: ("4") is less than ("6") - the More power section is missing
+Test Case '-[HandyToolsUITests.PromiseTests testHomeAndToolsTabsReachEveryTool]' failed (141.747 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHomeCameraTakesAPhotoOrAVideo]' passed (70.574 seconds).
+DIAG| after keep-share round 1: Done exists=true hittable=true; button hittable=true
+Test Case '-[HandyToolsUITests.PromiseTests testKeepShareKeepsDone]' passed (48.873 seconds).
