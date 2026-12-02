@@ -1,13 +1,5 @@
 == controls (results)
-<unknown>:0: error: -[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart1] : Failed to terminate com.tenzy.toolkit:6990: Failed to terminate com.tenzy.toolkit:0
-Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart1]' failed (273.129 seconds).
-Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart10]' passed (153.184 seconds).
-Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart11]' passed (0.182 seconds).
-Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart12]' passed (0.126 seconds).
-Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart2]' passed (149.756 seconds).
-Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart3]' passed (149.738 seconds).
-Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart4]' passed (143.851 seconds).
-Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart5]' passed (151.294 seconds).
-Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart6]' passed (134.096 seconds).
-Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart7]' passed (152.550 seconds).
-Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart8]' passed (155.042 seconds).
+Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart3]' passed (231.551 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 231.551 (231.868) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 231.551 (231.869) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 231.551 (231.870) seconds
