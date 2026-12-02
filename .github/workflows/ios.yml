@@ -313,6 +313,9 @@ jobs:
           c.sort(key=lambda x:x["name"]); print(c[-1]["udid"] if c else "")')
           [ -n "$UDID" ] || { echo "::error::no $DEVICE simulator"; exit 1; }
           echo "simulator=$UDID part=${{ matrix.part }}"
+          # Typing tests failed with "no keyboard focus" (2 Dec): the simulator was using a hardware keyboard, so no on-screen
+          # keyboard came up. Switch it off before booting so typeText has a keyboard to type on.
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
           # Boot and pre-authorize so the live tests drive the real camera / mic / location paths with no prompt.
           # A boot that ends in status -1 (27 Nov, twice) left xcodebuild waiting on a dead simulator until the job timed
           # out. Check it really booted; if not, shut it down, wipe it and boot again (three tries), else fail fast.
