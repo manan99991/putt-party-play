@@ -361,8 +361,9 @@ enum StickerMotion: String, CaseIterable, Identifiable {
     }
 
     private static func encode(_ frames: [UIImage], type: UTType, container: CFString, loop: [String: Any], frame: [String: Any]) -> Data? {
-        let cgs = frames.compactMap(\.cgImage)
+        var cgs = frames.compactMap(\.cgImage)
         guard !cgs.isEmpty, cgs.count == frames.count else { return nil }
+        if cgs.count == 1, type == .gif { cgs.append(cgs[0]) }    // a one-frame GIF is refused by WhatsApp
         let data = NSMutableData()
         guard let dest = CGImageDestinationCreateWithData(data as CFMutableData, type.identifier as CFString, cgs.count, nil) else { return nil }
         CGImageDestinationSetProperties(dest, [container as String: loop] as CFDictionary)

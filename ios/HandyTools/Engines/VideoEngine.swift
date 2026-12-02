@@ -387,11 +387,12 @@ func tenzyGIFFromImageData(_ datas: [Data], delay: Double, maxDim: CGFloat) -> U
     return tenzyWriteGIF(frames: frames, delay: delay)
 }
 
-func tenzyWriteGIF(frames: [CGImage], delay: Double) -> URL? {
+func tenzyWriteGIF(frames fs: [CGImage], delay: Double) -> URL? {
+    let frames = fs.count == 1 ? [fs[0], fs[0]] : fs     // a one-frame GIF is refused by WhatsApp: always a real animation
     let url = VideoEngine.tempURL("gif")
     guard let dest = CGImageDestinationCreateWithURL(url as CFURL, UTType.gif.identifier as CFString, frames.count, nil) else { return nil }
     CGImageDestinationSetProperties(dest, [kCGImagePropertyGIFDictionary as String: [kCGImagePropertyGIFLoopCount as String: 0]] as CFDictionary)
-    let frameProps = [kCGImagePropertyGIFDictionary as String: [kCGImagePropertyGIFUnclampedDelayTime as String: delay]] as CFDictionary
+    let frameProps = [kCGImagePropertyGIFDictionary as String: [kCGImagePropertyGIFDelayTime as String: max(0.02, (delay * 100).rounded() / 100), kCGImagePropertyGIFUnclampedDelayTime as String: delay]] as CFDictionary
     for f in frames { CGImageDestinationAddImage(dest, f, frameProps) }
     return CGImageDestinationFinalize(dest) ? url : nil
 }

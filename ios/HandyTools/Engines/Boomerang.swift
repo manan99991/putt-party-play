@@ -236,8 +236,12 @@ enum Boomerang {
 }
 
 /// A looping GIF where every frame has its own time on screen (rounded to the hundredths GIFs store).
-func tenzyWriteGIF(frames: [CGImage], delays: [Double]) -> URL? {
-    guard !frames.isEmpty, frames.count == delays.count else { return nil }
+func tenzyWriteGIF(frames fs: [CGImage], delays ds: [Double]) -> URL? {
+    guard !fs.isEmpty, fs.count == ds.count else { return nil }
+    // One frame is a still picture in a GIF wrapper, which WhatsApp refuses ("This item can't be shared", 1 Dec):
+    // show it twice, so every GIF Tenzy makes is a real looping animation.
+    let frames = fs.count == 1 ? [fs[0], fs[0]] : fs
+    let delays = ds.count == 1 ? [max(ds[0], 0.5), max(ds[0], 0.5)] : ds
     let url = VideoEngine.tempURL("gif")
     guard let dest = CGImageDestinationCreateWithURL(url as CFURL, UTType.gif.identifier as CFString, frames.count, nil) else { return nil }
     CGImageDestinationSetProperties(dest, [kCGImagePropertyGIFDictionary as String: [kCGImagePropertyGIFLoopCount as String: 0]] as CFDictionary)
