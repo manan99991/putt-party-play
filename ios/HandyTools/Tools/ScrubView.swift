@@ -29,6 +29,8 @@ struct ScrubView: View {
     @State private var videoProgress = 0.0
     @State private var style: Scrubber.RedactStyle = .block
     @State private var emoji = "😎"
+    /// The photo as the clean copy will look (style, emoji and boxes applied), so what you pick is what you see.
+    @State private var shown: UIImage?
     private let emojiChoices = ["😎", "🙂", "🐵", "⭐️", "❤️", "🌸"]
 
     private var overQuota: Bool { !Usage.hasRoom("scrub", limit: Limits.freeScrubPerDay) }
@@ -73,6 +75,11 @@ struct ScrubView: View {
                 VStack(alignment: .leading, spacing: HandySpacing.s8) {
                     Label(L("Clean copy ready — no location, no metadata, redactions permanent."), systemImage: "checkmark.shield.fill")
                         .font(HandyFont.caption).foregroundStyle(HandyColor.success)
+                    if let img = UIImage(data: result) {
+                        Image(uiImage: img).resizable().scaledToFit().frame(maxHeight: 300).frame(maxWidth: .infinity)
+                            .clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
+                            .accessibilityLabel(L("The clean copy")).accessibilityIdentifier("scrub-result")
+                    }
                     KeepShare([.data(result, name: "Clean copy", ext: "jpg")], lead: .share, tool: "Privacy Scrubber")
                 }
             }
@@ -80,6 +87,7 @@ struct ScrubView: View {
         }
         .onAppear { if Launch.sample, original == nil, let d = SampleAssets.photo().jpegData(compressionQuality: 0.9) { originalData = d; original = UIImage(data: d); meta = Scrubber.metadata(in: d); if let img = original { let f = Scrubber.detect(img); boxes = f.faces.map { Box(rect: $0, kind: .face, on: true) } + f.text.map { Box(rect: $0.rect, kind: .text, on: $0.personal) } } } }
         .onChange(of: pickedItem) { _, item in load(item) }
+        .task(id: previewKey) { await refreshPreview() }
         .handoff("scrub") { p in
             if case .file(let d, _) = p { Task { await adopt(d) } }
             else if let img = ToolHandoff.image(p), let d = img.jpegData(compressionQuality: 0.95) { Task { await adopt(d) } }
@@ -88,6 +96,20 @@ struct ScrubView: View {
             guard let c = meta.coordinate else { mapImage = nil; return }
             mapImage = await Scrubber.mapSnapshot(c)
         }
+    }
+
+    // MARK: live preview
+
+    private var previewKey: String {
+        "\(original?.size.width ?? 0)-\(style.rawValue)-\(emoji)-" + boxes.map { "\($0.id.uuidString.prefix(4))\($0.on ? 1 : 0)" }.joined()
+    }
+    private func refreshPreview() async {
+        guard let o = original else { shown = nil; return }
+        let rects = boxes.filter { $0.on }.map { $0.rect }, st = style, em = emoji
+        try? await Task.sleep(nanoseconds: 80_000_000)
+        if Task.isCancelled { return }
+        let img = await Task.detached(priority: .userInitiated) { Scrubber.redacted(o, rects: rects, style: st, emoji: em, maxSide: 1000) }.value
+        if !Task.isCancelled { shown = img }
     }
 
     // MARK: pieces
@@ -116,11 +138,11 @@ struct ScrubView: View {
         GeometryReader { geo in
             let fit = fitRect(image: img.size, in: geo.size)
             ZStack(alignment: .topLeading) {
-                Image(uiImage: img).resizable().scaledToFit().frame(width: geo.size.width, height: geo.size.height)
+                Image(uiImage: shown ?? img).resizable().scaledToFit().frame(width: geo.size.width, height: geo.size.height)
                 ForEach(boxes) { b in
                     let r = denorm(b.rect, fit)
                     Rectangle()
-                        .fill(b.on ? Color.black.opacity(0.85) : Color.clear)
+                        .fill(Color.clear)
                         .overlay(Rectangle().stroke(b.on ? HandyColor.accent : HandyColor.textSecondary.opacity(0.6), style: StrokeStyle(lineWidth: 1.5, dash: b.on ? [] : [4, 3])))
                         .frame(width: r.width, height: r.height)
                         .offset(x: r.minX, y: r.minY)

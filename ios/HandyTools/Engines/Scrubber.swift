@@ -145,10 +145,22 @@ enum Scrubber {
     /// Hide `rects` (normalized, top-left origin) in the chosen style and return a FRESH JPEG with no
     /// metadata. The output never contains the covered pixels, whatever the style.
     static func render(_ image: UIImage, rects: [CGRect], style: RedactStyle = .block, emoji: String = "😎", quality: CGFloat = 0.92) -> Data? {
-        let base = image.normalizedUp()
+        redacted(image, rects: rects, style: style, emoji: emoji, maxSide: nil).jpegData(compressionQuality: quality)
+    }
+
+    /// The picture exactly as the clean copy will look — the same drawing as `render`, at a smaller size for the screen.
+    /// (The editor showed a black box whatever style was picked, so Pixelate and Emoji looked broken: 1 Dec.)
+    static func redacted(_ image: UIImage, rects: [CGRect], style: RedactStyle, emoji: String, maxSide: CGFloat?) -> UIImage {
+        var base = image.normalizedUp()
+        if let m = maxSide, max(base.size.width, base.size.height) * base.scale > m {
+            let k = m / (max(base.size.width, base.size.height) * base.scale)
+            let f = UIGraphicsImageRendererFormat.default(); f.scale = 1
+            let sz = CGSize(width: (base.size.width * base.scale * k).rounded(), height: (base.size.height * base.scale * k).rounded())
+            base = UIGraphicsImageRenderer(size: sz, format: f).image { _ in base.draw(in: CGRect(origin: .zero, size: sz)) }
+        }
         let size = CGSize(width: base.size.width * base.scale, height: base.size.height * base.scale)
         let fmt = UIGraphicsImageRendererFormat.default(); fmt.scale = 1
-        let out = UIGraphicsImageRenderer(size: size, format: fmt).image { ctx in
+        return UIGraphicsImageRenderer(size: size, format: fmt).image { ctx in
             base.draw(in: CGRect(origin: .zero, size: size))
             for r in rects {
                 let px = CGRect(x: r.minX * size.width, y: r.minY * size.height, width: r.width * size.width, height: r.height * size.height)
@@ -177,7 +189,6 @@ enum Scrubber {
                 }
             }
         }
-        return out.jpegData(compressionQuality: quality)
     }
 
     /// Face + personal-text rectangles (normalized, top-left origin) for one frame — the video path,
