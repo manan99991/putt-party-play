@@ -215,7 +215,16 @@ enum ChainMedia {
         reader.rate = rate
         if let voice, AVSpeechSynthesisVoice(identifier: voice) != nil { reader.voiceID = voice }
         reader.load(text)
-        return await reader.exportAudio()
+        // Never an endless "Working…": if the phone's voice never answers, the step ends with a plain reason after
+        // a time that scales with the text (about 0.4 s per word of speech to make, plus a minute's grace).
+        let limit = Double(60 + text.split(whereSeparator: \.isWhitespace).count)
+        return await withTaskGroup(of: URL?.self) { g in
+            g.addTask { @MainActor in await reader.exportAudio() }
+            g.addTask { try? await Task.sleep(nanoseconds: UInt64(limit * 1_000_000_000)); return nil }
+            let first = await g.next() ?? nil
+            g.cancelAll()
+            return first
+        }
     }
 
     /// The recording played faster (higher, like a chipmunk) or slower (deeper), as a .wav file. At most the first ten minutes.
@@ -461,6 +470,7 @@ final class Once<T>: @unchecked Sendable {
         waiting = c
         lock.unlock()
     }
+    var isFinished: Bool { lock.lock(); defer { lock.unlock() }; return done }
     func finish(_ v: T) {
         lock.lock()
         if done { lock.unlock(); return }
@@ -825,14 +835,27 @@ final class CaptionArt: @unchecked Sendable {
     static func run(_ text: String, from: String?, to: String) async -> String? {
         guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first(where: { $0.activationState == .foregroundActive }),
               var top = scene.keyWindow?.rootViewController else { return nil }
+        // A pair the phone can't translate at all fails now, not after minutes of "Working…" (1 Dec: a voice memo → Spanish
+        // sat at "Working…" after the words were written, and never gave a result).
+        if let from, from != to {
+            let st = await LanguageAvailability().status(from: Locale.Language(identifier: from), to: Locale.Language(identifier: to))
+            if st == .unsupported { return nil }
+        }
         while let next = top.presentedViewController { top = next }
         let result = Once<String?>()
+        let started = Once<Bool>()
         let config = TranslationSession.Configuration(source: from.map { Locale.Language(identifier: $0) }, target: Locale.Language(identifier: to))
-        let host = UIHostingController(rootView: TranslateProbe(text: text, config: config, result: result))
-        host.view.frame = CGRect(x: 0, y: 0, width: 1, height: 1)
-        host.view.alpha = 0.01
+        let host = UIHostingController(rootView: TranslateProbe(text: text, config: config, result: result, started: started))
+        // Full-screen and clear (not a 1-point, near-invisible view): the phone's "download this language" sheet needs a real
+        // view to come up from, and the translator won't start from one it treats as hidden. Touches pass straight through.
+        host.view.frame = top.view.bounds
+        host.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        host.view.backgroundColor = .clear
         host.view.isUserInteractionEnabled = false
         top.addChild(host); top.view.addSubview(host.view); host.didMove(toParent: top)
+        // If the translator hasn't even started within 12 s it never will from here; once it has started (it may be waiting for
+        // the person to allow a language download) it gets two minutes.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 12) { if !started.isFinished { result.finish(nil) } }
         DispatchQueue.main.asyncAfter(deadline: .now() + 120) { result.finish(nil) }
         let out = await withCheckedContinuation { result.wait($0) }
         host.willMove(toParent: nil); host.view.removeFromSuperview(); host.removeFromParent()
@@ -844,9 +867,11 @@ private struct TranslateProbe: View {
     let text: String
     let config: TranslationSession.Configuration
     let result: Once<String?>
+    let started: Once<Bool>
 
     var body: some View {
         Color.clear.translationTask(config) { session in
+            started.finish(true)
             let out = try? await session.translate(text)
             result.finish(out?.targetText)
         }
