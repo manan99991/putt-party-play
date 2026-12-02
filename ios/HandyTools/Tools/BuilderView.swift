@@ -4083,14 +4083,15 @@ private enum TempResultFiles { static var marks: [String: ResultFileMark] = [:] 
 
 /// Draws its content at the width of the space, then scales it down so its height fits too (never below `minScale`;
 /// below that it scrolls instead). Home uses it so a small phone shows all of Home without scrolling (1 Dec).
+private struct ShrinkHeightKey: PreferenceKey {
+    static let defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
+}
+
 struct ShrinkToFit<Content: View>: View {
     let minScale: CGFloat
     @ViewBuilder var content: () -> Content
     @State private var natural: CGFloat = 0
-    private struct HeightKey: PreferenceKey {
-        static let defaultValue: CGFloat = 0
-        static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
-    }
     var body: some View {
         GeometryReader { g in
             let s = natural > 0 ? max(minScale, min(1, g.size.height / natural)) : 1
@@ -4098,12 +4099,12 @@ struct ShrinkToFit<Content: View>: View {
                 content()
                     .frame(width: g.size.width / s)
                     .fixedSize(horizontal: false, vertical: true)
-                    .background(GeometryReader { Color.clear.preference(key: HeightKey.self, value: $0.size.height) })
+                    .background(GeometryReader { Color.clear.preference(key: ShrinkHeightKey.self, value: $0.size.height) })
                     .scaleEffect(s, anchor: .topLeading)
                     .frame(width: g.size.width, height: natural * s, alignment: .topLeading)
             }
             .scrollDisabled(natural * s <= g.size.height + 1)
-            .onPreferenceChange(HeightKey.self) { natural = $0 }
+            .onPreferenceChange(ShrinkHeightKey.self) { natural = $0 }
         }
     }
 }
