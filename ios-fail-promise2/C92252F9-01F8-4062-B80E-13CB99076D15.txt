@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'com.tenzy.toolkit'
+  ↪︎Find: Descendants matching type StaticText
+    ↪︎Find: Elements containing elements matching predicate 'label CONTAINS "Chase"'
+      ↪︎Find: First Match
