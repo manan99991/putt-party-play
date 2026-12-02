@@ -5,166 +5,25 @@
         "configurationName" : "Test Scheme Action",
         "deviceId" : "18E9A8EC-F30C-44F1-B882-EB7BEE46F2F5",
         "deviceName" : "iPad mini (A20 Pro)",
-        "exportedFileName" : "E7395EFB-585C-491B-A21F-7EA2A773FD67",
+        "exportedFileName" : "1D95A3AD-3B15-4D8A-9567-987B2DA13AA5",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "UI Snapshot 2026-12-02 at 02.43.13 AM",
-        "timestamp" : 1796179393.2
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-02 at 04.05.33 AM",
+        "timestamp" : 1796184333.603
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "18E9A8EC-F30C-44F1-B882-EB7BEE46F2F5",
         "deviceName" : "iPad mini (A20 Pro)",
-        "exportedFileName" : "4D6AE0F9-4791-4995-A07D-41EE4141E265",
+        "exportedFileName" : "D2DFA477-9E06-4927-8987-F9CB491782FC.mp4",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Synthesized Event 2026-12-02 at 02.43.14 AM",
-        "timestamp" : 1796179394.706
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-02 at 04.05.18 AM.mp4",
+        "timestamp" : 1796184318.926
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "18E9A8EC-F30C-44F1-B882-EB7BEE46F2F5",
         "deviceName" : "iPad mini (A20 Pro)",
-        "exportedFileName" : "36453E66-1B98-417B-915C-BADFDC63F8B1",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "UI Snapshot 2026-12-02 at 02.42.44 AM",
-        "timestamp" : 1796179364.024
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "18E9A8EC-F30C-44F1-B882-EB7BEE46F2F5",
-        "deviceName" : "iPad mini (A20 Pro)",
-        "exportedFileName" : "2FC1047A-4740-4907-B326-E6677F46665B",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Synthesized Event 2026-12-02 at 02.42.44 AM",
-        "timestamp" : 1796179364.496
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "18E9A8EC-F30C-44F1-B882-EB7BEE46F2F5",
-        "deviceName" : "iPad mini (A20 Pro)",
-        "exportedFileName" : "0814AC76-1365-44B8-BEFA-8A551D8FEF4F",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "UI Snapshot 2026-12-02 at 02.42.14 AM",
-        "timestamp" : 1796179334.124
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "18E9A8EC-F30C-44F1-B882-EB7BEE46F2F5",
-        "deviceName" : "iPad mini (A20 Pro)",
-        "exportedFileName" : "0F1973F0-6B35-4DE0-BB16-7713C7A973F1",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Synthesized Event 2026-12-02 at 02.42.14 AM",
-        "timestamp" : 1796179334.581
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "18E9A8EC-F30C-44F1-B882-EB7BEE46F2F5",
-        "deviceName" : "iPad mini (A20 Pro)",
-        "exportedFileName" : "295034A9-E6AC-4F7C-89DD-22B7502F266C",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "UI Snapshot 2026-12-02 at 02.41.46 AM",
-        "timestamp" : 1796179306.267
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "18E9A8EC-F30C-44F1-B882-EB7BEE46F2F5",
-        "deviceName" : "iPad mini (A20 Pro)",
-        "exportedFileName" : "FB8E0E87-43D0-48A4-B62A-24BB38536CDE",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Synthesized Event 2026-12-02 at 02.41.46 AM",
-        "timestamp" : 1796179306.724
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "18E9A8EC-F30C-44F1-B882-EB7BEE46F2F5",
-        "deviceName" : "iPad mini (A20 Pro)",
-        "exportedFileName" : "CE51A0E2-BD18-4787-9A14-68627E323931",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "UI Snapshot 2026-12-02 at 02.41.17 AM",
-        "timestamp" : 1796179277.521
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "18E9A8EC-F30C-44F1-B882-EB7BEE46F2F5",
-        "deviceName" : "iPad mini (A20 Pro)",
-        "exportedFileName" : "39CCBC2E-FB5B-43C8-8CFC-0CB21ED5E44F",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Synthesized Event 2026-12-02 at 02.41.17 AM",
-        "timestamp" : 1796179277.964
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "18E9A8EC-F30C-44F1-B882-EB7BEE46F2F5",
-        "deviceName" : "iPad mini (A20 Pro)",
-        "exportedFileName" : "B60E78CF-154F-4C00-B7F7-924155141446",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "UI Snapshot 2026-12-02 at 02.40.34 AM",
-        "timestamp" : 1796179234.889
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "18E9A8EC-F30C-44F1-B882-EB7BEE46F2F5",
-        "deviceName" : "iPad mini (A20 Pro)",
-        "exportedFileName" : "EB858B8E-555F-480C-A6CB-5AFDABE9281A",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Synthesized Event 2026-12-02 at 02.40.35 AM",
-        "timestamp" : 1796179235.328
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "18E9A8EC-F30C-44F1-B882-EB7BEE46F2F5",
-        "deviceName" : "iPad mini (A20 Pro)",
-        "exportedFileName" : "A9F3C613-079F-4142-8FA5-C8EE81070859",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "UI Snapshot 2026-12-02 at 02.40.08 AM",
-        "timestamp" : 1796179208.194
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "18E9A8EC-F30C-44F1-B882-EB7BEE46F2F5",
-        "deviceName" : "iPad mini (A20 Pro)",
-        "exportedFileName" : "C6488B6E-86C9-47BE-BDDC-55E39FE74D6B",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Synthesized Event 2026-12-02 at 02.40.08 AM",
-        "timestamp" : 1796179208.736
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "18E9A8EC-F30C-44F1-B882-EB7BEE46F2F5",
-        "deviceName" : "iPad mini (A20 Pro)",
-        "exportedFileName" : "153E38DE-A443-4F1E-B79B-5C5F79B6587A.mp4",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Screen Recording 2026-12-02 at 02.39.42 AM.mp4",
-        "timestamp" : 1796179182.324
-      }
-    ],
-    "testIdentifier" : "ToolSmokeTests/testEveryToolOpensWithoutCrashingPart7()",
-    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsUITests/ToolSmokeTests/testEveryToolOpensWithoutCrashingPart7"
-  },
-  {
-    "attachments" : [
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "18E9A8EC-F30C-44F1-B882-EB7BEE46F2F5",
-        "deviceName" : "iPad mini (A20 Pro)",
-        "exportedFileName" : "ACC2D3D6-C931-4E91-9464-83B4619E3840",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Synthesized Event 2026-12-02 at 02.50.26 AM",
-        "timestamp" : 1796179826.861
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "18E9A8EC-F30C-44F1-B882-EB7BEE46F2F5",
-        "deviceName" : "iPad mini (A20 Pro)",
-        "exportedFileName" : "8674F632-C31A-4141-9ABF-BC59BE78B0FB.mp4",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Screen Recording 2026-12-02 at 02.50.04 AM.mp4",
-        "timestamp" : 1796179804.9
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "18E9A8EC-F30C-44F1-B882-EB7BEE46F2F5",
-        "deviceName" : "iPad mini (A20 Pro)",
-        "exportedFileName" : "99A82D0A-7FDB-4FB5-A137-2FFD579D5847.txt",
+        "exportedFileName" : "6CC7A7D6-67BE-4B1C-B9E7-444F990D4933.txt",
         "isAssociatedWithFailure" : true,
         "suggestedHumanReadableName" : "Complete Issue Description.txt"
       },
@@ -172,19 +31,19 @@
         "configurationName" : "Test Scheme Action",
         "deviceId" : "18E9A8EC-F30C-44F1-B882-EB7BEE46F2F5",
         "deviceName" : "iPad mini (A20 Pro)",
-        "exportedFileName" : "37155166-7805-4B44-9F4F-9D47EE3BEAB2.txt",
+        "exportedFileName" : "844FCD6B-7102-4F8B-8F24-DD30D1C04A14.txt",
         "isAssociatedWithFailure" : true,
-        "suggestedHumanReadableName" : "App UI hierarchy for com.tenzy_0_0AD115BE-A43D-4E28-ADE8-A639C29125C0.toolkit",
-        "timestamp" : 1796179851.224
+        "suggestedHumanReadableName" : "App UI hierarchy for com.tenzy_0_5C6ED9A6-B144-4AED-B1F4-DEEAE355AD51.toolkit",
+        "timestamp" : 1796184355.102
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "18E9A8EC-F30C-44F1-B882-EB7BEE46F2F5",
         "deviceName" : "iPad mini (A20 Pro)",
-        "exportedFileName" : "0B3E225C-A3BB-4DD0-A794-66929609F9F9",
+        "exportedFileName" : "2192000D-90BA-4F61-AA7F-511C48C07C2B",
         "isAssociatedWithFailure" : true,
-        "suggestedHumanReadableName" : "UI Snapshot 2026-12-02 at 02.50.51 AM",
-        "timestamp" : 1796179851.224
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-02 at 04.05.55 AM",
+        "timestamp" : 1796184355.102
       }
     ],
     "testIdentifier" : "ToolSmokeTests/testHomePagesAndSearchRender()",
