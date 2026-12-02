@@ -25888,6 +25888,18 @@
  "Working on it — you can leave Tenzy; it keeps going and will tell you when it's done.": {
   "de": "Wird bearbeitet – du kannst Tenzy verlassen; es läuft weiter und meldet sich, wenn es fertig ist.", "es": "En ello: puedes salir de Tenzy; sigue trabajando y te avisará al terminar.", "fr": "En cours : vous pouvez quitter Tenzy, il continue et vous prévient à la fin.", "hi": "काम चल रहा है — आप Tenzy छोड़ सकते हैं; यह चलता रहेगा और पूरा होने पर बताएगा।", "it": "In corso: puoi uscire da Tenzy; continua e ti avvisa quando ha finito.", "ja": "処理中です。Tenzyを離れても続行し、完了したらお知らせします。", "pt": "Trabalhando: você pode sair do Tenzy; ele continua e avisa quando terminar.", "zh": "正在处理——你可以离开 Tenzy，它会继续运行，完成后通知你。"
  },
+ "Did it reach WhatsApp?": {
+  "de": "Ist es bei WhatsApp angekommen?", "es": "¿Llegó a WhatsApp?", "fr": "Est-ce bien arrivé sur WhatsApp ?", "hi": "क्या यह WhatsApp पर पहुँचा?", "it": "È arrivato su WhatsApp?", "ja": "WhatsAppに届きましたか？", "pt": "Chegou ao WhatsApp?", "zh": "WhatsApp 收到了吗？"
+ },
+ "WhatsApp shows one grey tick while it hasn't gone through yet. If it didn't arrive, Tenzy can send it again.": {
+  "de": "WhatsApp zeigt einen grauen Haken, solange es nicht gesendet wurde. Kam es nicht an, sendet Tenzy es erneut.", "es": "WhatsApp muestra una marca gris mientras no se ha enviado. Si no llegó, Tenzy puede enviarlo de nuevo.", "fr": "WhatsApp affiche un seul coche gris tant que ce n'est pas parti. Si rien n'est arrivé, Tenzy peut le renvoyer.", "hi": "जब तक संदेश नहीं जाता, WhatsApp एक ग्रे टिक दिखाता है। न पहुँचा हो तो Tenzy इसे दोबारा भेज सकता है।", "it": "WhatsApp mostra una spunta grigia finché non è partito. Se non è arrivato, Tenzy può inviarlo di nuovo.", "ja": "未送信の間はWhatsAppにグレーのチェックが1つ表示されます。届いていなければTenzyが再送します。", "pt": "O WhatsApp mostra um tique cinza enquanto não foi enviado. Se não chegou, o Tenzy envia de novo.", "zh": "尚未发出时 WhatsApp 只显示一个灰色对勾。若未送达，Tenzy 可以重新发送。"
+ },
+ "It arrived": {
+  "de": "Es ist angekommen", "es": "Llegó", "fr": "C'est arrivé", "hi": "पहुँच गया", "it": "È arrivato", "ja": "届きました", "pt": "Chegou", "zh": "已收到"
+ },
+ "Send it again": {
+  "de": "Erneut senden", "es": "Enviar de nuevo", "fr": "Renvoyer", "hi": "दोबारा भेजें", "it": "Invia di nuovo", "ja": "もう一度送る", "pt": "Enviar de novo", "zh": "重新发送"
+ },
  "Soft shadow under it": {
   "de": "Weicher Schatten darunter",
   "es": "Sombra suave debajo",
