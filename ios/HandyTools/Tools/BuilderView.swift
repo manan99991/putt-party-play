@@ -985,6 +985,9 @@ struct BuilderView: View {
             pad(AnyView(homeFace(0.94)))
             pad(AnyView(homeFace(0.88)))
             pad(AnyView(homeFace(0.82)))
+            // A short phone: the "More power" tiles step aside (the daily-autoruns card stays) before Home would scroll.
+            pad(AnyView(homeFace(0.88, compact: true)))
+            pad(AnyView(homeFace(0.8, compact: true)))
             ScrollView(.vertical, showsIndicators: false) { pad(AnyView(homeFace(0.82))) }
                 .scrollDismissesKeyboard(.interactively)
         }
@@ -994,7 +997,7 @@ struct BuilderView: View {
 
     /// `k` is how roomy Home is drawn (1 = as designed). Home must fit the phone with no scrolling, so it is drawn at the
     /// roomiest size that fits (see `homeBody`); a phone too small even for the tightest falls back to scrolling.
-    private func homeFace(_ k: CGFloat = 1) -> some View {
+    private func homeFace(_ k: CGFloat = 1, compact: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: (shortScreen ? 10 : HandySpacing.s12) * k) {
             brandHero(k)
             readyNow
@@ -1007,7 +1010,7 @@ struct BuilderView: View {
             if !shownCards.isEmpty { ForYouCards(cards: shownCards) { Task { await loadForYou() } } }
             popularRow(k)
             browseCard(k)
-            morePowerRow(k)
+            morePowerRow(k, compact: compact)
         }
         .onAppear { refreshClipKind() }
         .onChange(of: scenePhase) { _, p in if p == .active { refreshClipKind(); Task { await loadForYou() } } }
@@ -1105,7 +1108,7 @@ struct BuilderView: View {
     /// Under the categories (Manan, 30 Nov: "empty space at the bottom — add good options that don't repeat"): eight helpers
     /// that aren't among Most loved and that people often don't know to look for, then the daily autoruns. Nothing shown
     /// here is shown above it.
-    private func morePowerRow(_ k: CGFloat = 1) -> some View {
+    private func morePowerRow(_ k: CGFloat = 1, compact: Bool = false) -> some View {
         let above = Set(HomePicks.current { id in TOOLS.first { $0.id == id }.map { t in (L(t.name), t.icon, HomeShelves.shelf(of: t.id)?.hex ?? 0x7B5CFF) } }.map(\.id))
         let more: [HomePicks.Pick] = [
             HomePicks.Pick(id: "identify", title: "What is it?", icon: "viewfinder.circle.fill", hex: 0x10B981),
@@ -1118,9 +1121,9 @@ struct BuilderView: View {
             HomePicks.Pick(id: "fitit", title: "Shrink a file", icon: "square.resize.down", hex: 0x3B82F6),
         ].filter { pick in !above.contains(pick.id) && TOOLS.contains(where: { $0.id == pick.id }) }
         return VStack(alignment: .leading, spacing: HandySpacing.s8 * k) {
-            SectionLabel(text: "More power", icon: "bolt.fill")
+            if !compact { SectionLabel(text: "More power", icon: "bolt.fill") }
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8 * k) {
-                ForEach(more) { p in
+                ForEach(compact ? [] : more) { p in
                     Button { NotificationCenter.default.post(name: .openTool, object: p.id, userInfo: ["from": "builder"]) } label: {
                         HomePickTile(pick: p, locked: !storeState.isPremium && (TOOLS.first { $0.id == p.id }?.pro ?? false), height: pickHeight(k))
                     }
