@@ -73,7 +73,7 @@ import UIKit
     /// Words go in through WhatsApp's own link (WhatsApp sends them itself, in front); pictures and files go back through the
     /// Share sheet, and the words are also on the clipboard so a paste always works.
     private static func resend(_ items: [Any]) {
-        let text = items.compactMap { $0 as? String }.joined(separator: "\n\n")
+        let text = items.compactMap { $0 as? String }.joined(separator: "\n\n")   // (files and images go back through the sheet)
         let rest = items.filter { !($0 is String) }
         if !text.isEmpty { UIPasteboard.general.string = text }
         if rest.isEmpty, let url = whatsAppTextURL(text) {
