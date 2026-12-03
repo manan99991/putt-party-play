@@ -52,9 +52,18 @@ object Share {
                 i.setPackage(sms).putExtra("address", recipients.joinToString(";"))
                 if (!text.isNullOrEmpty()) i.putExtra("sms_body", text)
             }
-            "whatsapp" -> i.setPackage("com.whatsapp")
+            "whatsapp" -> {
+                // Plain WhatsApp, or WhatsApp Business when that's the one installed; neither means the share menu.
+                val pm = ctx.packageManager
+                val pkg = listOf("com.whatsapp", "com.whatsapp.w4b").firstOrNull { p -> runCatching { pm.getPackageInfo(p, 0) }.isSuccess } ?: return false
+                i.setPackage(pkg)
+            }
             else -> return false
         }
-        return try { ctx.startActivity(i); true } catch (_: Exception) { false }
+        return try {
+            ctx.startActivity(i)
+            if (kind == "whatsapp") ShareCheck.started(i)   // asks "did it arrive?" when the person comes back
+            true
+        } catch (_: Exception) { false }
     }
 }

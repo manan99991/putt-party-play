@@ -50,6 +50,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -59,6 +61,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -167,9 +179,12 @@ fun CleanupToolScreen() {
             c.items = kept
         }
         sessionTrash.addAll(items)
+        PeopleScan.forget(uris)
         selected = selected - uris
         status = "${items.size} moved to Trash · ${CleanupEngine.human(items.sumOf { it.size })} freed"
-        reviewing = null; tick++
+        // Screenshots stay open after a delete so every tab (All / No people / People) shows what's left.
+        if (reviewing != "shots") reviewing = null
+        tick++
         HandyHaptics.success(ctx)
         refreshTrash()
     }
@@ -253,7 +268,7 @@ fun CleanupToolScreen() {
                 mediaGranted, mediaDenied, settingsIntent, { mediaLauncher.launch(mediaPerms) },
                 scanning, phase, progress, scan, scanFailed, tick, reviewing, selected, status,
                 onScan = { runScan() }, onReview = { id -> reviewing = id; selected = category(id)?.items?.map { it.uri }?.toSet() ?: emptySet(); status = null },
-                onSelect = { sel -> selected = sel }, onBack = { reviewing = null }, onTrash = { moveToTrash() }
+                onSelect = { sel -> selected = sel }, onSet = { u, on -> selected = if (on) selected + u else selected - u }, onBack = { reviewing = null }, onTrash = { moveToTrash() }
             )
             1 -> ContactsTab(
                 contactsGranted, contactsDenied, settingsIntent, { contactsLauncher.launch(arrayOf(Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS)) },
@@ -304,7 +319,7 @@ private fun SpaceTab(
     granted: Boolean, denied: Boolean, settingsIntent: Intent, onAsk: () -> Unit,
     scanning: Boolean, phase: String, progress: Float, scan: CleanScan?, scanFailed: Boolean, tick: Int,
     reviewing: String?, selected: Set<Uri>, status: String?,
-    onScan: () -> Unit, onReview: (String) -> Unit, onSelect: (Set<Uri>) -> Unit, onBack: () -> Unit, onTrash: () -> Unit,
+    onScan: () -> Unit, onReview: (String) -> Unit, onSelect: (Set<Uri>) -> Unit, onSet: (Uri, Boolean) -> Unit, onBack: () -> Unit, onTrash: () -> Unit,
 ) {
     if (!granted) {
         if (denied) PermissionCard("Photos & videos", "Tenzy needs to see your photos and videos to find what you can free up.", false, settingsIntent, "Open settings", "Scanned on this phone only — nothing is uploaded.")
@@ -348,10 +363,12 @@ private fun SpaceTab(
                 }
             }
         }
+    } else if (cat.id == "shots") {
+        ShotsReview(cat.items, selected, onSelect, onSet, onTrash, onBack)
     } else {
         val items = cat.items
         val sel = items.filter { it.uri in selected }
-        SectionLabel("${cat.title} · ${items.size} items — tap to keep / select")
+        SectionLabel("${cat.title} · ${items.size} items — tap or hold and swipe to keep / select")
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             HChip("Select all", false) { onSelect(items.map { it.uri }.toSet()) }
             HChip("Keep all", false) { onSelect(emptySet()) }
@@ -363,7 +380,7 @@ private fun SpaceTab(
             }
         }
         Spacer(Modifier.height(10.dp))
-        ThumbGrid(items.take(GRID_CAP), selected, cat.grouped) { uri -> onSelect(if (uri in selected) selected - uri else selected + uri) }
+        ThumbGrid(items.take(GRID_CAP), selected, cat.grouped, onSet) { uri -> onSelect(if (uri in selected) selected - uri else selected + uri) }
         if (items.size > GRID_CAP) NoteText("Showing the first $GRID_CAP of ${items.size}; Select all still covers every one.")
         Spacer(Modifier.height(12.dp))
         HPrimaryButton(if (sel.isEmpty()) "Nothing selected" else "Move ${sel.size} to Trash · frees ${CleanupEngine.human(sel.sumOf { it.size })}", enabled = sel.isNotEmpty(), icon = Icons.Outlined.Delete) { onTrash() }
@@ -374,13 +391,96 @@ private fun SpaceTab(
 }
 
 @Composable
-private fun ThumbGrid(items: List<CleanItem>, selected: Set<Uri>, grouped: Boolean, onToggle: (Uri) -> Unit) {
-    items.chunked(3).forEach { row ->
-        Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            row.forEach { item -> Thumb(item, item.uri in selected, grouped, Modifier.weight(1f)) { onToggle(item.uri) } }
-            repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+private fun ThumbGrid(items: List<CleanItem>, selected: Set<Uri>, grouped: Boolean, onSet: (Uri, Boolean) -> Unit, onToggle: (Uri) -> Unit) {
+    // Hold a picture and slide across others to select (or un-select) them all in one stroke, like the iPhone.
+    val bounds = remember { mutableMapOf<Uri, Rect>() }
+    var origin by remember { mutableStateOf(Offset.Zero) }
+    val nowSelected by rememberUpdatedState(selected)
+    val nowSet by rememberUpdatedState(onSet)
+    val nowItems by rememberUpdatedState(items)
+    fun hit(p: Offset): Uri? { val g = p + origin; return nowItems.firstOrNull { bounds[it.uri]?.contains(g) == true }?.uri }
+    Column(Modifier.onGloballyPositioned { origin = it.positionInRoot() }.pointerInput(Unit) {
+        var mode = true
+        detectDragGesturesAfterLongPress(
+            onDragStart = { p -> hit(p)?.let { u -> mode = u !in nowSelected; nowSet(u, mode) } },
+            onDrag = { change, _ -> change.consume(); hit(change.position)?.let { u -> nowSet(u, mode) } },
+        )
+    }) {
+        items.chunked(3).forEach { row ->
+            Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                row.forEach { item ->
+                    Thumb(item, item.uri in selected, grouped, Modifier.weight(1f).onGloballyPositioned { bounds[item.uri] = it.boundsInRoot() }) { onToggle(item.uri) }
+                }
+                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+            }
         }
     }
+}
+
+/** Screenshots: All / No people / People tabs, with everything older than the newest N already selected. */
+@Composable
+private fun ShotsReview(all: List<CleanItem>, selected: Set<Uri>, onSelect: (Set<Uri>) -> Unit, onSet: (Uri, Boolean) -> Unit, onTrash: () -> Unit, onBack: () -> Unit) {
+    val ctx = LocalContext.current
+    val people = remember { mutableStateMapOf<Uri, Boolean>().also { m -> all.forEach { i -> PeopleScan.cached(i.uri)?.let { m[i.uri] = it } } } }
+    var checked by remember { mutableIntStateOf(all.count { it.uri in people }) }
+    var finished by remember { mutableStateOf(false) }
+    var view by remember { mutableStateOf(ShotView.ALL) }
+    var keep by remember { mutableIntStateOf(100) }
+    var custom by remember { mutableStateOf("") }
+    // A picture that can't be read never gets an answer, so "checking" ends when the scan does, not when every answer is in.
+    val checking = !finished && all.any { it.uri !in people.keys }
+
+    // Check each screenshot once, on the phone; tabs fill in as answers land.
+    LaunchedEffect(all.size) {
+        val todo = all.map { it.uri }.filter { it !in people }
+        finished = false
+        if (todo.isNotEmpty()) PeopleScan.scan(ctx, todo, { checked = all.size - (todo.size - it).coerceAtLeast(0) }) { u, r -> people[u] = r }
+        finished = true
+    }
+
+    val shown = ShotSelection.shown(all, view) { people[it.uri] }
+    val noPeople = ShotSelection.shown(all, ShotView.NO_PEOPLE) { people[it.uri] }.size
+    val withPeople = ShotSelection.shown(all, ShotView.PEOPLE) { people[it.uri] }.size
+    // Preselect the older ones again whenever the tab, the number to keep, the list, or the people answers change.
+    val settled = view == ShotView.ALL || !checking
+    LaunchedEffect(view, keep, all.size, settled) { if (settled) onSelect(ShotSelection.olderThanNewest(shown, keep).map { it.uri }.toSet()) }
+
+    val sel = shown.filter { it.uri in selected }
+    SectionLabel("Screenshots · ${all.size} — the older ones are already selected")
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        HChip("All ${all.size}", view == ShotView.ALL) { view = ShotView.ALL }
+        HChip("No people $noPeople", view == ShotView.NO_PEOPLE) { view = ShotView.NO_PEOPLE }
+        HChip("People $withPeople", view == ShotView.PEOPLE) { view = ShotView.PEOPLE }
+    }
+    if (checking) {
+        Spacer(Modifier.height(6.dp))
+        LinearProgressIndicator(progress = { if (all.isEmpty()) 1f else checked.toFloat() / all.size }, modifier = Modifier.fillMaxWidth())
+        NoteText("Checking for people on this phone · $checked of ${all.size}")
+    }
+    Spacer(Modifier.height(8.dp))
+    SectionLabel("Keep the newest")
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        listOf(100, 300, 500).forEach { n -> HChip("$n", keep == n && custom.isEmpty()) { custom = ""; keep = n } }
+        HChip("None", keep == 0 && custom.isEmpty()) { custom = ""; keep = 0 }
+    }
+    OutlinedTextField(
+        value = custom, onValueChange = { t -> custom = t.filter(Char::isDigit).take(5); ShotSelection.parseKeep(custom)?.let { keep = it } },
+        label = { Text(com.handytools.app.I18n.t("Or type a number")) }, singleLine = true,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+    )
+    Spacer(Modifier.height(8.dp))
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        HChip("Select all", false) { onSelect(shown.map { it.uri }.toSet()) }
+        HChip("Keep all", false) { onSelect(emptySet()) }
+    }
+    Spacer(Modifier.height(10.dp))
+    if (shown.isEmpty()) NoteText(if (all.isEmpty()) "No screenshots left." else if (checking) "Still checking…" else "Nothing in this tab.")
+    ThumbGrid(shown.take(GRID_CAP), selected, false, onSet) { uri -> onSelect(if (uri in selected) selected - uri else selected + uri) }
+    if (shown.size > GRID_CAP) NoteText("Showing the first $GRID_CAP of ${shown.size}; the selection still covers every one.")
+    Spacer(Modifier.height(12.dp))
+    HPrimaryButton(if (sel.isEmpty()) "Nothing selected" else "Move ${sel.size} to Trash · frees ${CleanupEngine.human(sel.sumOf { it.size })}", enabled = sel.isNotEmpty(), icon = Icons.Outlined.Delete) { onTrash() }
+    Spacer(Modifier.height(8.dp))
+    HSecondaryButton("← Back to categories") { onBack() }
 }
 
 @Composable

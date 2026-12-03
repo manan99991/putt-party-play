@@ -23,8 +23,15 @@ object GifEncoder {
     fun encode(frames: List<Bitmap>, delayCs: Int): ByteArray = encode(frames, List(frames.size) { delayCs })
 
     /** @param delaysCs each frame's own delay in centiseconds (1/100 s), one per frame. */
+    /**
+     * A one-picture GIF is a still: WhatsApp and some other apps treat it as a photo (or refuse it) instead of a
+     * looping animation. So a single frame is written twice — it looks the same but is a real two-frame, looping GIF.
+     */
+    internal fun playOrder(count: Int): List<Int> = if (count == 1) listOf(0, 0) else List(count) { it }
+
     fun encode(frames: List<Bitmap>, delaysCs: List<Int>): ByteArray {
         require(delaysCs.size == frames.size)
+        val order = playOrder(frames.size)
         val o = ByteArrayOutputStream()
         val w = frames[0].width; val h = frames[0].height
         o.write("GIF89a".toByteArray(Charsets.US_ASCII))
@@ -37,7 +44,8 @@ object GifEncoder {
         o.write("NETSCAPE2.0".toByteArray(Charsets.US_ASCII))
         o.write(byteArrayOf(0x03, 0x01, 0x00, 0x00, 0x00))
 
-        for ((n, f) in frames.withIndex()) {
+        for (n in order) {
+            val f = frames[n]
             o.write(byteArrayOf(0x21, 0xF9.toByte(), 0x04, 0x00)); writeShort(o, delaysCs[n]); o.write(0x00); o.write(0x00) // GCE
             o.write(0x2C); writeShort(o, 0); writeShort(o, 0); writeShort(o, w); writeShort(o, h); o.write(0x00) // image descriptor
             val px = IntArray(w * h)

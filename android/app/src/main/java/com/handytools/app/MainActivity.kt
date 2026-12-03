@@ -101,8 +101,14 @@ class MainActivity : ComponentActivity() {
         } catch (_: Throwable) { }
     }
 
+    override fun onPause() {
+        com.handytools.app.tools.ShareCheck.onPause()
+        super.onPause()
+    }
+
     override fun onResume() {
         super.onResume()
+        com.handytools.app.tools.ShareCheck.onResume()
         // Never over a CI screenshot or QA route: those runs must show the app's own screens.
         if (intent?.getStringExtra("route") == null) checkForUpdate()
     }
@@ -145,6 +151,7 @@ class MainActivity : ComponentActivity() {
                     com.handytools.app.ads.LocalRemoveAds provides { nav.navigate("paywall") },
                     LocalOpenTool provides { r: String -> openTool(r) }
                 ) {
+                com.handytools.app.tools.ShareCheckDialog()
                 // A warm deep link (route delivered via onNewIntent) navigates here. launchSingleTop
                 // avoids stacking duplicates when the same route is re-opened.
                 LaunchedEffect(pendingRoute) {
