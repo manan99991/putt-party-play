@@ -52,6 +52,15 @@ for item in fb["data"]:
     json.dump(meta, open(os.path.join(out, "feedback", f"{fid}.json"), "w"), indent=1)
     open(os.path.join(out, "feedback", f"{fid}.crash"), "w").write(text)
     summary.append(f"shared crash {meta['createdDate']} build {meta.get('build')} log {len(text)} chars")
+    # What crashed, without anything personal: the exception and the app's own frames on the crashed thread.
+    import re
+    exc = re.findall(r"^(Exception Type|Exception Reason|Termination Reason|Crashed Thread):.*$", text, re.M)
+    summary += ["    " + l for l in re.findall(r"^(?:Exception Type|Exception Reason|Termination Reason|Crashed Thread):.*$", text, re.M)[:4]]
+    m = re.search(r"^Thread \d+ Crashed.*?\n(.*?)\n\n", text, re.S | re.M)
+    if m:
+        frames = [l for l in m.group(1).splitlines() if "HandyTools" in l or "Tenzy" in l][:12]
+        summary += ["    " + re.sub(r"\s+", " ", f.strip()) for f in frames]
+    if meta.get("comment"): summary.append("    note: " + meta["comment"][:200])
 
 # 2. Crash signatures Apple collected from the newest builds (no tester action needed).
 sigs = []
@@ -66,6 +75,9 @@ for b in builds["data"]:
             entry["logs"] = logs
         sigs.append(entry)
     summary.append(f"build {ver}: {len(ds['data'])} crash signatures")
+    for sg in ds["data"]:
+        at = sg["attributes"]
+        summary.append(f"    {at.get('weight')} · {str(at.get('signature'))[:160]}")
 json.dump(sigs, open(os.path.join(out, "signatures.json"), "w"), indent=1)
 
 summary.insert(0, f"fetched {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}: {len(fb['data'])} shared crashes")
