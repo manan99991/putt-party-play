@@ -11,6 +11,9 @@ struct ComicStripView: View {
     @State private var canCartoon = true
     @State private var drawing = ""                     // "Drawing panel 2 of 3…"
     @State private var fellBack = false
+    /// One photo → a funny four-panel story starring that person (on by default).
+    @State private var storyMode = true
+    @State private var story: ComicStory.Story?
     @State private var words: [String] = []
     @State private var title = ""
     @State private var format: VideoFormat.Spec = VideoFormat.preset("portrait") ?? VideoFormat.presets[0]
@@ -67,6 +70,12 @@ struct ComicStripView: View {
                     }
                 }
             }
+            if photos.count == 1 {
+                HStack(spacing: HandySpacing.s8) {
+                    HChip(text: L("Funny story · 4 panels"), selected: storyMode) { storyMode.toggle(); ink(photos) }
+                    if storyMode { HChip(text: L("New story"), selected: false) { ink(photos) } }
+                }
+            }
             if !canCartoon || fellBack {
                 Text(L("Cartoon characters need Apple Intelligence turned on (Settings › Apple Intelligence & Siri). Comic ink works on every phone."))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
@@ -114,6 +123,7 @@ struct ComicStripView: View {
         inking = true; errorText = nil; resultURL = nil; fellBack = false
         photos = raw
         let chosen = look
+        if storyMode, raw.count == 1 { tellStory(raw[0], look: chosen); return }
         Task {
             var out: [UIImage] = []
             var missed = false
@@ -132,6 +142,43 @@ struct ComicStripView: View {
                 refresh()
             }
         }
+    }
+
+    /// A brand-new funny story each time: written first, then each panel drawn as its own scene with the same person.
+    private func tellStory(_ photo: UIImage, look chosen: CartoonMaker.Look) {
+        let last = story?.title
+        Task {
+            await MainActor.run { drawing = L("Writing a funny story…") }
+            let s = await ComicStory.write(previous: last)
+            var out: [UIImage] = []
+            var missed = false
+            for (i, p) in s.panels.enumerated() {
+                await MainActor.run { drawing = String(format: L("Drawing panel %d of %d…"), i + 1, s.panels.count) }
+                if chosen != .ink, let drawn = await CartoonMaker.draw(photo, look: chosen, hint: p.scene) { out.append(drawn); continue }
+                if chosen != .ink { missed = true }
+                // No cartoon drawing here: the inked photo, framed closer in each panel so the four still differ.
+                let zoom = [1.0, 0.8, 0.65, 0.9][i % 4]
+                let crop = ComicStripView.zoomed(photo, by: zoom)
+                if let inked = await Task.detached(priority: .userInitiated, operation: { ChainFun.art(crop, style: "comic", long: 1100) }).value { out.append(inked) }
+            }
+            await MainActor.run {
+                inking = false; drawing = ""; fellBack = missed
+                guard !out.isEmpty else { errorText = "Couldn't open that photo — try another."; return }
+                story = s
+                panels = out
+                words = s.panels.prefix(out.count).map(\.line)
+                title = s.title
+                refresh()
+            }
+        }
+    }
+
+    /// The middle of a photo, [k] of its size (1 = whole photo).
+    static func zoomed(_ img: UIImage, by k: Double) -> UIImage {
+        guard k < 1, let cg = img.cgImage else { return img }
+        let w = Double(cg.width) * k, h = Double(cg.height) * k
+        let r = CGRect(x: (Double(cg.width) - w) / 2, y: (Double(cg.height) - h) * 0.35, width: w, height: h)
+        return cg.cropping(to: r).map { UIImage(cgImage: $0) } ?? img
     }
 
     private func refresh() {

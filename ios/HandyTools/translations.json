@@ -54978,5 +54978,35 @@
   "ja": "コミック風",
   "pt": "Tinta de quadrinho",
   "zh": "漫画墨线"
+ },
+ "Funny story · 4 panels": {
+  "de": "Lustige Geschichte · 4 Bilder",
+  "es": "Historia divertida · 4 viñetas",
+  "fr": "Histoire drôle · 4 cases",
+  "hi": "मज़ेदार कहानी · 4 पैनल",
+  "it": "Storia buffa · 4 vignette",
+  "ja": "おもしろ4コマ",
+  "pt": "História engraçada · 4 quadros",
+  "zh": "搞笑故事 · 4 格"
+ },
+ "New story": {
+  "de": "Neue Geschichte",
+  "es": "Nueva historia",
+  "fr": "Nouvelle histoire",
+  "hi": "नई कहानी",
+  "it": "Nuova storia",
+  "ja": "別の話",
+  "pt": "Nova história",
+  "zh": "换个故事"
+ },
+ "Writing a funny story…": {
+  "de": "Schreibe eine lustige Geschichte…",
+  "es": "Escribiendo una historia divertida…",
+  "fr": "J'écris une histoire drôle…",
+  "hi": "मज़ेदार कहानी लिखी जा रही है…",
+  "it": "Scrivo una storia buffa…",
+  "ja": "おもしろい話を考えています…",
+  "pt": "Escrevendo uma história engraçada…",
+  "zh": "正在编一个搞笑故事…"
  }
 }
