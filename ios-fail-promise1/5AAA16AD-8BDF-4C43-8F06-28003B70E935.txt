@@ -1,1 +1,0 @@
-Failed to failed to compute hit point for Button, {{inf, inf}, {0.0, 0.0}}, identifier: 'first-try', label: 'See it work in 10 seconds': Activation point invalid and no suggested hit points based on element frame. (Underlying Error: Activation point invalid and no suggested hit points based on element frame)
