@@ -1,40 +1,40 @@
-    t =    17.27s     Find the "welcome-start" Any
-    t =    18.50s     Tap "welcome-documents" Any
-    t =    18.50s         Wait for com.tenzy.toolkit to idle
-    t =    18.53s         Find the "welcome-documents" Any
-    t =    19.08s         Check for interrupting elements affecting "welcome-documents" Button
-    t =    19.29s         Synthesize event
-    t =    19.65s         Wait for com.tenzy.toolkit to idle
-    t =    20.69s     Tap "welcome-start" Any
-    t =    20.69s         Wait for com.tenzy.toolkit to idle
-    t =    20.69s         Find the "welcome-start" Any
-    t =    21.12s         Check for interrupting elements affecting "welcome-start" Button
-    t =    21.47s         Synthesize event
-    t =    21.83s         Wait for com.tenzy.toolkit to idle
-    t =    22.16s     Waiting 15.0s for "home-tool-pdfsign" Any to exist
-    t =    23.19s         Checking `Expect predicate `existsNoRetry == 1` for object "home-tool-pdfsign" Any`
-    t =    23.19s             Checking existence of `"home-tool-pdfsign" Any`
-    t =    24.64s     Find the "home-tool-pdfsign" Any
-    t =    24.92s     Checking existence of `"Set up once" StaticText`
-    t =    24.96s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testWelcomeIsOneScreenAndOpensTheChosenTab]' passed (25.231 seconds).
-Test Suite 'PromiseTests' failed at 2026-12-04 21:58:08.452.
-	 Executed 15 tests, with 2 failures (0 unexpected) in 1854.576 (1854.642) seconds
-Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-04 21:58:08.459.
-	 Executed 15 tests, with 2 failures (0 unexpected) in 1854.576 (1854.649) seconds
-Test Suite 'Selected tests' failed at 2026-12-04 21:58:08.460.
-	 Executed 15 tests, with 2 failures (0 unexpected) in 1854.576 (1854.652) seconds
-2026-12-04 21:59:40.700 xcodebuild[2863:14994] [MT] IDETestOperationsObserverDebug: 1984.636 elapsed -- Testing started completed.
-2026-12-04 21:59:40.700 xcodebuild[2863:14994] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-04 21:59:40.700 xcodebuild[2863:14994] [MT] IDETestOperationsObserverDebug: 1984.636 sec, +1984.636 sec -- end
-
-Test session results, code coverage, and logs:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
-
-Failing tests:
-	PromiseTests.testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame()
-	PromiseTests.testHomeAndToolsTabsReachEveryTool()
-
-** TEST EXECUTE FAILED **
-
-Testing started
+    t =   127.00s Find the "home-tool-voicenotes" Button
+    t =   127.17s Find the "home-tool-meetingnotes" Button
+    t =   127.37s Find the "home-tool-seeread" Button
+    t =   127.61s Find the "home-tool-shield" Button
+    t =   127.84s Find the "home-tool-thinking" Button
+    t =   128.05s Find the "category-back" Any
+    t =   128.29s Tap "category-back" Button
+    t =   128.29s     Wait for com.tenzy.toolkit to idle
+    t =   128.29s     Find the "category-back" Button
+    t =   128.46s     Check for interrupting elements affecting "category-back" Button
+    t =   128.62s     Synthesize event
+    t =   128.96s     Wait for com.tenzy.toolkit to idle
+    t =   130.33s Tap "tab-phone" Any
+    t =   130.33s     Wait for com.tenzy.toolkit to idle
+    t =   130.34s     Find the "tab-phone" Any
+    t =   130.74s     Check for interrupting elements affecting "tab-phone" Button
+    t =   130.91s     Synthesize event
+    t =   131.23s     Wait for com.tenzy.toolkit to idle
+    t =   131.64s Waiting 10.0s for "category-page-phone" Any to exist
+    t =   132.64s     Checking `Expect predicate `existsNoRetry == 1` for object "category-page-phone" Any`
+    t =   132.64s         Checking existence of `"category-page-phone" Any`
+    t =   132.89s Find the "home-tool-contacts" Any
+    t =   133.35s Find the "home-tool-light" Any
+    t =   133.58s Tap "home-tool-light" Button
+    t =   133.58s     Wait for com.tenzy.toolkit to idle
+    t =   133.59s     Find the "home-tool-light" Button
+    t =   133.76s     Check for interrupting elements affecting "home-tool-light" Button
+    t =   133.91s     Synthesize event
+    t =   134.25s     Wait for com.tenzy.toolkit to idle
+    t =   137.64s Find the "home-tool-light" Button
+    t =   139.41s     Find the "home-tool-light" Button (retry 1)
+    t =   141.21s     Find the "home-tool-light" Button (retry 2)
+    t =   141.83s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testHomeAndToolsTabsReachEveryTool]' passed (142.159 seconds).
+Test Suite 'PromiseTests' failed at 2026-12-04 22:15:48.534.
+	 Executed 2 tests, with 1 failure (0 unexpected) in 472.706 (472.756) seconds
+Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-04 22:15:48.539.
+	 Executed 2 tests, with 1 failure (0 unexpected) in 472.706 (472.761) seconds
+Test Suite 'Selected tests' failed at 2026-12-04 22:15:48.540.
+	 Executed 2 tests, with 1 failure (0 unexpected) in 472.706 (472.763) seconds
