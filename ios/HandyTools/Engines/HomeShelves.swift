@@ -146,7 +146,7 @@ enum HomeShelves {
         "zipmaker": "Zip files together", "fileviewer": "Open any file", "pdfsearchable": "Make a PDF searchable",
         "audiostudio": "Edit a recording", "audioedit": "Trim a recording", "ringtone": "Make a ringtone",
         "audiomix": "Join clips or change speed", "audioclean": "Clean up a recording", "audiocompress": "Shrink a recording",
-        "audioconvert": "Change audio format", "audiotags": "Fix song info",
+        "audioconvert": "Change audio format", "audiotags": "Name a song or recording",
         "soundboard": "Change your voice", "audiolab": "Tune an instrument", "rest": "Sleep sounds",
         "textstudio": "Fix or rewrite text", "translate": "Translate anything", "speechnotes": "Notes from speech", "voicenotes": "Talk and take notes", "meetingnotes": "Notes from a meeting",
         "seeread": "Magnify and read aloud", "shield": "Is this a scam?", "thinking": "Think it through",

@@ -2,29 +2,34 @@ import SwiftUI
 import PhotosUI
 import UniformTypeIdentifiers
 
-/// Song Info & Cover — rename a song's title, artist and album and give it cover art, so it shows up
-/// properly in Music, Files, car stereos and players. MP3 tags are rewritten without touching the audio;
-/// M4A is re-wrapped with no quality loss; WAV/AIFF are saved as M4A (they can't carry tags) and the
-/// screen says so up front. A "how it will look" card previews the result before Save or Share.
+/// Name My Audio. 4 Dec rebuild (Manan: the blank tag form was "clearly useless… lacks the wow factor").
+/// Pick a file and Tenzy listens to it: a song is recognised (Shazam) and gets its real title, artist, album and the
+/// official cover; a voice note or meeting is named from what's said, with a cover drawn from its own waveform.
+/// You see the finished cover and name first, change anything with a tap, hear it, then save or share.
 struct AudioTagsView: View {
     @State private var sourceURL: URL?
     @State private var fileName = "Audio"
+    @State private var guess: AudioNamer.Guess?
     @State private var tags = AudioTags.Tags()
+    @State private var step = ""
+    @State private var started: Date?
+    @State private var editing = false
     @State private var artPick: PhotosPickerItem?
     @State private var working = false
     @State private var resultURL: URL?
-    @State private var resultTags = AudioTags.Tags()
     @State private var errorText: String?
     @State private var showFiles = false
+    @State private var job: Task<Void, Never>?
 
     var body: some View {
-        ToolPage(title: "Song Info & Cover",
-                 subtitle: "Set a song's title, artist, album and cover art.",
-                 working: working) {
-            VStack(alignment: .leading, spacing: HandySpacing.s16) {
+        ToolPage(title: "Name My Audio",
+                 subtitle: "Tenzy listens, then names it and gives it a cover.",
+                 working: working || (sourceURL != nil && guess == nil && errorText == nil)) {
+            VStack(spacing: HandySpacing.s16) {
                 if sourceURL == nil { pickCard }
-                else if let url = resultURL { result(url) }
-                else { editor }
+                else if let e = errorText, guess == nil { problem(e) }
+                else if guess == nil { listening }
+                else { found }
             }
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
@@ -36,146 +41,258 @@ struct AudioTagsView: View {
         .onChange(of: artPick) { _, item in
             guard let item else { return }
             Task {
-                let data = await item.loadData()
+                let data = try? await item.loadTransferable(type: Data.self)
                 let jpeg = data.flatMap { UIImage(data: $0) }.flatMap { AudioTags.coverJPEG(from: $0) }
-                await MainActor.run {
-                    if let jpeg { tags.artwork = jpeg } else { errorText = "Couldn't use that photo — try another." }
-                    artPick = nil
-                }
+                await MainActor.run { if let jpeg { tags.artwork = jpeg; resultURL = nil } }
             }
         }
+        .finishes(working, tool: "Name My Audio")
     }
+
+    // MARK: Pick
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "music.note.list").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
-            Text(L("Choose a song or recording to name it properly and give it cover art."))
+            HStack(spacing: -18) {
+                ForEach(Array([("Song", 0x8B5CF6), ("Voice note", 0xEA580C), ("Meeting", 0x0EA5E9)].enumerated()), id: \.offset) { i, s in
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .fill(LinearGradient(colors: [Color(hex: UInt32(s.1)), Color(hex: UInt32(s.1)).opacity(0.6)], startPoint: .topLeading, endPoint: .bottomTrailing))
+                        .frame(width: 84, height: 84)
+                        .overlay(alignment: .bottomLeading) {
+                            Text(L(s.0)).font(HandyFont.micro.weight(.bold)).foregroundStyle(.white).padding(8)
+                        }
+                        .rotationEffect(.degrees(Double(i - 1) * 8))
+                        .shadow(color: .black.opacity(0.15), radius: 6, y: 3)
+                }
+            }
+            .padding(.top, HandySpacing.s8)
+            .accessibilityHidden(true)
+            Text(L("Pick a song, voice note or recording. Tenzy listens to it, then fills in the name, artist and cover for you."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {
-                Label(L("Choose a file"), systemImage: "folder").frame(maxWidth: .infinity)
+                Label(L("Choose a song or recording"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .cardStyle(padding: HandySpacing.s16)
-        .frame(maxWidth: .infinity)
     }
 
-    private var editor: some View {
-        VStack(alignment: .leading, spacing: HandySpacing.s12) {
-            nowPlaying(tags)
-            PhotosPicker(selection: $artPick, matching: .images) {
-                Label(tags.artwork == nil ? L("Add cover art") : L("Change cover art"), systemImage: "photo").frame(maxWidth: .infinity)
-            }.secondaryButton()
-            if tags.artwork != nil {
-                Button(L("Remove cover art")) { tags.artwork = nil }.textButton().font(HandyFont.caption)
-            }
-            field("Title", $tags.title)
-            field("Artist", $tags.artist)
-            field("Album", $tags.album)
-            if let src = sourceURL, AudioTags.route(for: src) == .convert {
-                Label(L("This file type can't hold song info, so Tenzy saves a tagged M4A copy — it plays everywhere."),
-                      systemImage: "info.circle")
-                    .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-            }
-            if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
-            Button { run() } label: {
-                Label(L("Save song info"), systemImage: "checkmark").frame(maxWidth: .infinity)
-            }.primaryButton().disabled(working)
-            if working { ToolProgressBar(label: "Saving…") }
-            Button(L("Choose a different file")) { reset() }.textButton().font(HandyFont.caption)
-                .frame(maxWidth: .infinity)
-        }
-    }
+    // MARK: Listening
 
-    private func field(_ label: String, _ text: Binding<String>) -> some View {
-        VStack(alignment: .leading, spacing: HandySpacing.s4) {
-            Text(L(label)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-            TextField(L(label), text: text).textFieldStyle(.handy)
-        }
-    }
-
-    /// How the song will look in a player.
-    private func nowPlaying(_ t: AudioTags.Tags) -> some View {
-        HStack(spacing: HandySpacing.s12) {
-            Group {
-                if let d = t.artwork, let img = UIImage(data: d) {
-                    Image(uiImage: img).resizable().scaledToFill()
-                } else {
-                    ZStack {
-                        HandyColor.accent.opacity(0.15)
-                        Image(systemName: "music.note").font(.system(size: 28)).foregroundStyle(HandyColor.accent)
+    private var listening: some View {
+        VStack(spacing: HandySpacing.s16) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 22, style: .continuous).fill(HandyColor.accent.opacity(0.12))
+                TimelineView(.animation) { t in
+                    let p = t.date.timeIntervalSinceReferenceDate
+                    HStack(spacing: 5) {
+                        ForEach(0..<14, id: \.self) { i in
+                            Capsule().fill(HandyColor.accent)
+                                .frame(width: 6, height: 18 + 50 * abs(sin(p * 3 + Double(i) * 0.55)))
+                        }
                     }
                 }
             }
-            .frame(width: 72, height: 72)
-            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous)).contentShape(Rectangle())
-            VStack(alignment: .leading, spacing: 2) {
-                Text(t.title.isEmpty ? fileName : t.title).font(HandyFont.bodyStrong).lineLimit(1)
-                Text(t.artist.isEmpty ? L("Unknown artist") : t.artist).font(HandyFont.caption)
-                    .foregroundStyle(HandyColor.textSecondary).lineLimit(1)
-                if !t.album.isEmpty {
-                    Text(t.album).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).lineLimit(1)
+            .frame(width: 220, height: 220)
+            .accessibilityHidden(true)
+            Text(L(step.isEmpty ? "Listening…" : step)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
+            if let s = started {
+                TimelineView(.periodic(from: s, by: 1)) { t in
+                    Text("\(Int(t.date.timeIntervalSince(s))) s").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).monospacedDigit()
                 }
             }
-            Spacer(minLength: 0)
+            Text(fileName).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1).truncationMode(.middle)
         }
+        .frame(maxWidth: .infinity)
+        .cardStyle(padding: HandySpacing.s16)
+    }
+
+    private func problem(_ e: String) -> some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s12) {
+            Label(L(e), systemImage: "exclamationmark.triangle.fill")
+                .font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true)
+            Button(L("Pick another file")) { reset(); showFiles = true }.secondaryButton()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .cardStyle(padding: HandySpacing.s12)
     }
 
-    private func result(_ url: URL) -> some View {
-        VStack(spacing: HandySpacing.s8) {
-            Label(L("Saved — this is what players will show:"), systemImage: "checkmark.circle.fill")
-                .font(HandyFont.caption).foregroundStyle(HandyColor.success)
+    // MARK: Found
+
+    private var found: some View {
+        VStack(spacing: HandySpacing.s12) {
+            VStack(spacing: HandySpacing.s12) {
+                coverView.frame(width: 240, height: 240)
+                VStack(spacing: 4) {
+                    Text(tags.title.isEmpty ? fileName : tags.title)
+                        .font(HandyFont.title).foregroundStyle(HandyColor.textPrimary).multilineTextAlignment(.center)
+                        .accessibilityIdentifier("namer-title")
+                    if !tags.artist.isEmpty {
+                        Text(tags.artist).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.accent)
+                    }
+                    if !tags.album.isEmpty {
+                        Text(tags.album).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                    }
+                }
+                sourceBadge
+            }
+            .frame(maxWidth: .infinity)
+            .cardStyle(padding: HandySpacing.s16)
+
+            if editing { editCard }
+
+            if let url = resultURL {
+                VStack(alignment: .leading, spacing: HandySpacing.s8) {
+                    Label(L("Saved into the file. Play it, then keep or share it."), systemImage: "checkmark.circle.fill")
+                        .font(HandyFont.caption).foregroundStyle(HandyColor.success)
+                    AudioPlayBar(url: url)
+                    KeepShare(url, tool: "Audio tags")
+                }
                 .frame(maxWidth: .infinity, alignment: .leading)
-            nowPlaying(resultTags)
-            AudioPlayBar(url: url)
-            KeepShare(url, tool: "Audio tags")
-            Button(L("Keep editing")) { resultURL = nil }.textButton().font(HandyFont.caption)
+                .cardStyle(padding: HandySpacing.s12)
+            } else {
+                Button { save() } label: {
+                    Label(L("Use this name and cover"), systemImage: "checkmark").frame(maxWidth: .infinity)
+                }
+                .primaryButton().disabled(working)
+                .accessibilityIdentifier("namer-save")
+                if working { ToolProgressBar(value: 0.6, label: "Saving into the file…") }
+            }
+            HStack {
+                Button(L(editing ? "Done changing" : "Change something")) { withAnimation { editing.toggle() } }
+                    .textButton().font(HandyFont.caption)
+                Spacer()
+                Button(L("Pick another file")) { reset() }.textButton().font(HandyFont.caption)
+            }
         }
     }
 
-    // MARK: - Actions
+    private var coverView: some View {
+        ZStack {
+            if let d = tags.artwork, let img = UIImage(data: d) {
+                Image(uiImage: img).resizable().scaledToFill()
+            } else {
+                HandyColor.accent.opacity(0.15)
+                Image(systemName: "music.note").font(.system(size: 64)).foregroundStyle(HandyColor.accent)
+            }
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .shadow(color: .black.opacity(0.22), radius: 16, y: 8)
+        .accessibilityLabel(L("Cover art"))
+    }
+
+    @ViewBuilder private var sourceBadge: some View {
+        if let g = guess {
+            switch g.source {
+            case .song:
+                badge("Recognised as a song — real cover from Apple Music", icon: "shazam.logo")
+            case .speech:
+                VStack(spacing: 6) {
+                    badge("Named from what's said", icon: "text.bubble")
+                    if !g.heard.isEmpty {
+                        Text("“\(String(g.heard.prefix(110)))\(g.heard.count > 110 ? "…" : "")”")
+                            .font(HandyFont.micro).italic().foregroundStyle(HandyColor.textSecondary)
+                            .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+            case .date:
+                badge("No words or song found — named from when it was made", icon: "calendar")
+            }
+        }
+    }
+
+    private func badge(_ text: String, icon: String) -> some View {
+        Label(L(text), systemImage: icon)
+            .font(HandyFont.micro.weight(.semibold)).foregroundStyle(HandyColor.accent)
+            .padding(.horizontal, 10).padding(.vertical, 6)
+            .background(HandyColor.accent.opacity(0.12), in: Capsule())
+    }
+
+    private var editCard: some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            field("Name", $tags.title)
+            field("Artist", $tags.artist)
+            field("Album", $tags.album)
+            HStack(spacing: HandySpacing.s8) {
+                PhotosPicker(selection: $artPick, matching: .images) {
+                    Label(L("Cover from Photos"), systemImage: "photo").frame(maxWidth: .infinity)
+                }.secondaryButton()
+                Button { newCover() } label: {
+                    Label(L("New cover"), systemImage: "sparkles").frame(maxWidth: .infinity)
+                }.secondaryButton()
+            }
+        }
+        .onChange(of: tags.title) { _, _ in resultURL = nil }
+        .onChange(of: tags.artist) { _, _ in resultURL = nil }
+        .onChange(of: tags.album) { _, _ in resultURL = nil }
+        .cardStyle(padding: HandySpacing.s12)
+    }
+
+    private func field(_ label: String, _ text: Binding<String>) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(L(label)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+            TextField(L(label), text: text)
+                .font(HandyFont.body).padding(HandySpacing.s12)
+                .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
+        }
+    }
+
+    // MARK: Actions
 
     private func load(_ url: URL) {
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
         let local = FileManager.default.temporaryDirectory
-            .appendingPathComponent("atag-\(UUID().uuidString.prefix(6)).\(url.pathExtension.isEmpty ? "audio" : url.pathExtension)")
-        guard (try? FileManager.default.copyItem(at: url, to: local)) != nil else {
-            errorText = "Couldn't open that file."; return
-        }
-        sourceURL = local
+            .appendingPathComponent("atag-\(UUID().uuidString.prefix(6)).\(url.pathExtension.isEmpty ? "m4a" : url.pathExtension)")
+        job?.cancel()
         fileName = url.deletingPathExtension().lastPathComponent
-        resultURL = nil; errorText = nil; tags = AudioTags.Tags()
-        Task {
-            var t = await AudioTags.read(local)
-            if t.title.isEmpty { t.title = url.deletingPathExtension().lastPathComponent }
-            await MainActor.run { tags = t }
+        guess = nil; tags = AudioTags.Tags(); resultURL = nil; editing = false; step = ""
+        guard (try? FileManager.default.copyItem(at: url, to: local)) != nil else {
+            sourceURL = url
+            errorText = "Tenzy couldn't open that file. If it came from another app, save it to Files first and pick it from there."
+            return
         }
+        sourceURL = local; errorText = nil; started = Date()
+        let name = fileName
+        job = Task {
+            let g = await AudioNamer.guess(local, fileName: name) { s in Task { @MainActor in step = s } }
+            await MainActor.run {
+                guard sourceURL == local else { return }
+                guess = g; tags = g.tags; started = nil
+                HandyHaptics.success()
+            }
+        }
+    }
+
+    private func newCover() {
+        let sub = tags.artist.isEmpty ? AudioNamer.dayLine(Date()) : tags.artist
+        tags.artwork = AudioNamer.cover(title: tags.title.isEmpty ? fileName : tags.title, subtitle: sub, bars: [])
+        resultURL = nil
     }
 
     private func reset() {
-        sourceURL = nil; tags = AudioTags.Tags(); resultURL = nil; errorText = nil
+        job?.cancel()
+        sourceURL = nil; guess = nil; tags = AudioTags.Tags(); resultURL = nil; errorText = nil; editing = false; started = nil
     }
 
-    private func run() {
+    private func save() {
         guard let src = sourceURL else { return }
         working = true; errorText = nil
         let t = tags
-        let base = (t.title.isEmpty ? fileName : t.title).components(separatedBy: CharacterSet(charactersIn: "/\\:")).joined(separator: "-")
         Task {
-            let outcome = await AudioTags.write(src, tags: t)
-            var back = AudioTags.Tags()
-            if case .success(let u) = outcome { back = await AudioTags.read(u) }   // verify the REAL file
+            // Videos and formats that can't carry a name are turned into M4A first (AudioTags handles the rest).
+            var input = src
+            if AudioTags.route(for: src) == .convert,
+               case .success(let m4a) = await AudioEdit.edit(src, options: AudioEdit.Options(), format: .m4a) { input = m4a }
+            let outcome = await AudioTags.write(input, tags: t)
             await MainActor.run {
                 working = false
                 switch outcome {
                 case .success(let tmp):
-                    let named = FileManager.default.temporaryDirectory
-                        .appendingPathComponent("\(String(base.prefix(60))).\(tmp.pathExtension)")
+                    let named = FileManager.default.temporaryDirectory.appendingPathComponent("\(AudioNamer.fileName(t)).\(tmp.pathExtension)")
                     try? FileManager.default.removeItem(at: named)
                     resultURL = (try? FileManager.default.moveItem(at: tmp, to: named)) != nil ? named : tmp
-                    resultTags = back
                     HandyHaptics.success()
                 case .failure(let f):
                     errorText = f.message

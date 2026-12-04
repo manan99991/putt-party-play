@@ -55968,5 +55968,245 @@
   "ja": "このファイルにはTenzyが読める音声がありません。別の録音か、音声付きの動画をお試しください。",
   "pt": "Esse ficheiro não tem som que o Tenzy consiga ler. Experimente outra gravação ou um vídeo com som.",
   "zh": "该文件没有 Tenzy 能读取的声音。请换一段录音或有声音的视频。"
+ },
+ "Cover art": {
+  "de": "Cover",
+  "es": "Portada",
+  "fr": "Pochette",
+  "hi": "कवर आर्ट",
+  "it": "Copertina",
+  "ja": "カバーアート",
+  "pt": "Capa",
+  "zh": "封面"
+ },
+ "Cover from Photos": {
+  "de": "Cover aus Fotos",
+  "es": "Portada de Fotos",
+  "fr": "Pochette depuis Photos",
+  "hi": "Photos से कवर",
+  "it": "Copertina da Foto",
+  "ja": "写真からカバー",
+  "pt": "Capa das Fotos",
+  "zh": "从照片选封面"
+ },
+ "New cover": {
+  "de": "Neues Cover",
+  "es": "Nueva portada",
+  "fr": "Nouvelle pochette",
+  "hi": "नया कवर",
+  "it": "Nuova copertina",
+  "ja": "新しいカバー",
+  "pt": "Nova capa",
+  "zh": "新封面"
+ },
+ "Pick a song, voice note or recording. Tenzy listens to it, then fills in the name, artist and cover for you.": {
+  "de": "Wähle einen Song, eine Sprachnotiz oder Aufnahme. Tenzy hört zu und trägt Name, Künstler und Cover für dich ein.",
+  "es": "Elige una canción, nota de voz o grabación. Tenzy la escucha y rellena el nombre, artista y portada por ti.",
+  "fr": "Choisissez une chanson, un mémo vocal ou un enregistrement. Tenzy l’écoute et remplit le nom, l’artiste et la pochette pour vous.",
+  "hi": "कोई गाना, वॉइस नोट या रिकॉर्डिंग चुनें। Tenzy उसे सुनकर नाम, कलाकार और कवर खुद भर देता है।",
+  "it": "Scegli una canzone, una nota vocale o una registrazione. Tenzy la ascolta e compila nome, artista e copertina per te.",
+  "ja": "曲・ボイスメモ・録音を選んでください。Tenzyが聴いて、名前・アーティスト・カバーを入れます。",
+  "pt": "Escolha uma música, nota de voz ou gravação. O Tenzy ouve e preenche o nome, artista e capa por si.",
+  "zh": "选择一首歌、语音备忘或录音。Tenzy 会听一遍，然后帮你填好名称、艺人和封面。"
+ },
+ "Saved into the file. Play it, then keep or share it.": {
+  "de": "In der Datei gespeichert. Spiel sie ab, dann behalten oder teilen.",
+  "es": "Guardado en el archivo. Escúchalo y luego guárdalo o compártelo.",
+  "fr": "Enregistré dans le fichier. Écoutez-le, puis gardez-le ou partagez-le.",
+  "hi": "फ़ाइल में सेव हो गया। सुनें, फिर रखें या शेयर करें।",
+  "it": "Salvato nel file. Ascoltalo, poi tienilo o condividilo.",
+  "ja": "ファイルに保存しました。再生してから保存・共有できます。",
+  "pt": "Guardado no ficheiro. Ouça-o e depois guarde ou partilhe.",
+  "zh": "已写入文件。先播放，再保存或分享。"
+ },
+ "Use this name and cover": {
+  "de": "Diesen Namen und dieses Cover nehmen",
+  "es": "Usar este nombre y portada",
+  "fr": "Utiliser ce nom et cette pochette",
+  "hi": "यह नाम और कवर लगाएँ",
+  "it": "Usa questo nome e copertina",
+  "ja": "この名前とカバーにする",
+  "pt": "Usar este nome e capa",
+  "zh": "使用此名称和封面"
+ },
+ "Name My Audio": {
+  "de": "Audio benennen",
+  "es": "Nombrar mi audio",
+  "fr": "Nommer mon audio",
+  "hi": "मेरा ऑडियो नाम दें",
+  "it": "Dai un nome al mio audio",
+  "ja": "音声に名前をつける",
+  "pt": "Dar nome ao áudio",
+  "zh": "为音频命名"
+ },
+ "Tenzy listens, then names it and gives it a cover.": {
+  "de": "Tenzy hört zu, benennt es und gibt ihm ein Cover.",
+  "es": "Tenzy lo escucha, le pone nombre y portada.",
+  "fr": "Tenzy écoute, puis le nomme et lui donne une pochette.",
+  "hi": "Tenzy सुनता है, फिर नाम और कवर देता है।",
+  "it": "Tenzy ascolta, poi gli dà un nome e una copertina.",
+  "ja": "Tenzyが聴いて、名前とカバーをつけます。",
+  "pt": "O Tenzy ouve, dá-lhe um nome e uma capa.",
+  "zh": "Tenzy 先听，再命名并配上封面。"
+ },
+ "Listening for a song…": {
+  "de": "Suche nach einem Song …",
+  "es": "Buscando la canción…",
+  "fr": "Recherche d’une chanson…",
+  "hi": "गाना पहचाना जा रहा है…",
+  "it": "Cerco la canzone…",
+  "ja": "曲を探しています…",
+  "pt": "À procura da música…",
+  "zh": "正在识别歌曲…"
+ },
+ "Listening to what's said…": {
+  "de": "Höre, was gesagt wird …",
+  "es": "Escuchando lo que se dice…",
+  "fr": "Écoute de ce qui est dit…",
+  "hi": "क्या कहा गया है, सुना जा रहा है…",
+  "it": "Ascolto cosa viene detto…",
+  "ja": "話している内容を聞いています…",
+  "pt": "A ouvir o que é dito…",
+  "zh": "正在听内容…"
+ },
+ "Recognised as a song — real cover from Apple Music": {
+  "de": "Als Song erkannt – echtes Cover von Apple Music",
+  "es": "Reconocida como canción: portada real de Apple Music",
+  "fr": "Reconnue comme chanson — vraie pochette d’Apple Music",
+  "hi": "गाने के रूप में पहचाना — Apple Music का असली कवर",
+  "it": "Riconosciuta come canzone — copertina vera da Apple Music",
+  "ja": "曲として認識 — Apple Musicの公式カバー",
+  "pt": "Reconhecida como música — capa real da Apple Music",
+  "zh": "已识别为歌曲 — 来自 Apple Music 的正版封面"
+ },
+ "Named from what's said": {
+  "de": "Benannt nach dem Gesagten",
+  "es": "Nombrado según lo que se dice",
+  "fr": "Nommé d’après ce qui est dit",
+  "hi": "कही गई बात से नाम दिया",
+  "it": "Nome preso da ciò che si dice",
+  "ja": "話の内容から命名",
+  "pt": "Nome a partir do que é dito",
+  "zh": "根据内容命名"
+ },
+ "No words or song found — named from when it was made": {
+  "de": "Keine Worte oder Songs gefunden – nach dem Datum benannt",
+  "es": "No se encontraron palabras ni canción: nombrado por la fecha",
+  "fr": "Ni paroles ni chanson — nommé d’après la date",
+  "hi": "न शब्द मिले न गाना — बनने की तारीख से नाम दिया",
+  "it": "Nessuna parola o canzone — nome dalla data",
+  "ja": "言葉も曲も見つからず — 作成日から命名",
+  "pt": "Sem palavras nem música — nome pela data",
+  "zh": "未找到语音或歌曲 — 按日期命名"
+ },
+ "Done changing": {
+  "de": "Fertig",
+  "es": "Listo",
+  "fr": "Terminé",
+  "hi": "बदलाव पूरा",
+  "it": "Fatto",
+  "ja": "変更完了",
+  "pt": "Concluído",
+  "zh": "完成修改"
+ },
+ "Saving into the file…": {
+  "de": "Wird in die Datei gespeichert …",
+  "es": "Guardando en el archivo…",
+  "fr": "Enregistrement dans le fichier…",
+  "hi": "फ़ाइल में सेव हो रहा है…",
+  "it": "Salvataggio nel file…",
+  "ja": "ファイルに保存中…",
+  "pt": "A guardar no ficheiro…",
+  "zh": "正在写入文件…"
+ },
+ "Song": {
+  "de": "Song",
+  "es": "Canción",
+  "fr": "Chanson",
+  "hi": "गाना",
+  "it": "Canzone",
+  "ja": "曲",
+  "pt": "Música",
+  "zh": "歌曲"
+ },
+ "Meeting": {
+  "de": "Meeting",
+  "es": "Reunión",
+  "fr": "Réunion",
+  "hi": "मीटिंग",
+  "it": "Riunione",
+  "ja": "会議",
+  "pt": "Reunião",
+  "zh": "会议"
+ },
+ "Names a song or recording and gives it a cover": {
+  "de": "Benennt Songs und Aufnahmen und gibt ihnen ein Cover",
+  "es": "Nombra una canción o grabación y le pone portada",
+  "fr": "Nomme une chanson ou un enregistrement et lui donne une pochette",
+  "hi": "गाने या रिकॉर्डिंग को नाम और कवर देता है",
+  "it": "Dà nome e copertina a canzoni e registrazioni",
+  "ja": "曲や録音に名前とカバーをつけます",
+  "pt": "Dá nome e capa a músicas e gravações",
+  "zh": "为歌曲或录音命名并配封面"
+ },
+ "Name a song or recording": {
+  "de": "Song oder Aufnahme benennen",
+  "es": "Nombrar canción o grabación",
+  "fr": "Nommer une chanson",
+  "hi": "गाने या रिकॉर्डिंग को नाम दें",
+  "it": "Dai un nome a un audio",
+  "ja": "曲や録音に名前を",
+  "pt": "Dar nome a um áudio",
+  "zh": "为歌曲或录音命名"
+ },
+ "Voice recording": {
+  "de": "Sprachaufnahme",
+  "es": "Grabación de voz",
+  "fr": "Enregistrement vocal",
+  "hi": "वॉइस रिकॉर्डिंग",
+  "it": "Registrazione vocale",
+  "ja": "音声録音",
+  "pt": "Gravação de voz",
+  "zh": "语音录音"
+ },
+ "Recording": {
+  "de": "Aufnahme",
+  "es": "Grabación",
+  "fr": "Enregistrement",
+  "hi": "रिकॉर्डिंग",
+  "it": "Registrazione",
+  "ja": "録音",
+  "pt": "Gravação",
+  "zh": "录音"
+ },
+ "Artist": {
+  "de": "Künstler",
+  "es": "Artista",
+  "fr": "Artiste",
+  "hi": "कलाकार",
+  "it": "Artista",
+  "ja": "アーティスト",
+  "pt": "Artista",
+  "zh": "艺人"
+ },
+ "Album": {
+  "de": "Album",
+  "es": "Álbum",
+  "fr": "Album",
+  "hi": "एल्बम",
+  "it": "Album",
+  "ja": "アルバム",
+  "pt": "Álbum",
+  "zh": "专辑"
+ },
+ "Choose a song or recording": {
+  "de": "Song oder Aufnahme wählen",
+  "es": "Elegir canción o grabación",
+  "fr": "Choisir une chanson ou un enregistrement",
+  "hi": "गाना या रिकॉर्डिंग चुनें",
+  "it": "Scegli una canzone o registrazione",
+  "ja": "曲か録音を選ぶ",
+  "pt": "Escolher música ou gravação",
+  "zh": "选择歌曲或录音"
  }
 }
