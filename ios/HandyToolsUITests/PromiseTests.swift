@@ -38,25 +38,13 @@ final class PromiseTests: XCTestCase {
         }
         // 30 Nov: the space under the categories holds helpers that aren't already above (nothing shown twice).
         XCTAssertTrue(any["home-autoruns"].firstMatch.exists, "Home has no way into the daily autoruns")
-        // The More power section sits under the categories: on a short screen it's a scroll away (and, being lazy, only drawn then).
-        let moreIDs = ["identify", "memory", "shield", "menu", "studio", "speechnotes", "celebrate", "fitit"]
-        // (Home fits without scrolling on most phones; on one too small for that it scrolls and the grid's second row is lazy.)
-        for _ in 0..<3 where moreIDs.filter({ any["more-\($0)"].firstMatch.exists }).count < 6 { app.swipeUp() }
-        let more = moreIDs.filter { any["more-\($0)"].firstMatch.exists }
-        // (A short phone drops the tiles, not the autoruns card, so Home still fits without scrolling.)
-        XCTAssertTrue(more.isEmpty || more.count >= 6, "the More power section is half there: \(more)")
-        for id in more { XCTAssertFalse(any["popular-\(id)"].firstMatch.exists, "\(id) is on Home twice") }
+        // 4 Dec redesign: today's three job cards, and "All tools" opens every tool by group.
+        let cards = any.matching(NSPredicate(format: "identifier BEGINSWITH 'try-'")).allElementsBoundByIndex
+        XCTAssertGreaterThanOrEqual(cards.count, 1, "Home has no job cards")
         XCTAssertFalse(any["tab-camera"].firstMatch.exists, "the Tools page's grid is on Home")
-        // Home names every category (24 Nov: bare coloured icons meant nothing), and each opens its page.
-        for id in ["camera", "photos", "video", "pdf", "audio", "words", "day", "phone"] {
-            XCTAssertTrue(any["home-cat-\(id)"].firstMatch.exists, "Home has no named \(id) button")
-        }
-        let docs = any["home-cat-pdf"].firstMatch
-        if !docs.isHittable { app.swipeUp() }
-        XCTAssertTrue(docs.label.contains("Documents"), "the Documents button reads \(docs.label)")
-        docs.tap()
-        XCTAssertTrue(any["category-page-pdf"].firstMatch.waitForExistence(timeout: 10), "Home's Documents didn't open Documents")
-        any["category-back"].firstMatch.tap()
+        any["home-browse"].firstMatch.tap()
+        XCTAssertTrue(any["tab-camera"].firstMatch.waitForExistence(timeout: 10), "All tools didn't open every tool")
+        any["page-back"].firstMatch.tap()
         sleep(1)
         if !app.buttons["mystuff-tab"].firstMatch.isHittable { app.swipeDown() }
         // Three tabs (25 Nov): Home, My stuff, Settings. Every helper is on Home › See all.
@@ -779,13 +767,10 @@ final class PromiseTests: XCTestCase {
             XCTAssertTrue(onScreen(id), "\(id) isn't on the first screen")
         }
         XCTAssertFalse(any["describe-build"].exists, "a Make it button shows before anything is typed")
-        let tiles = ["scan", "cleaner", "contacts", "myreminders", "post", "translate", "gpsdash", "sticker", "collage", "pdfsign", "fileviewer", "vault"]
-        let missing = tiles.filter { !onScreen("popular-\($0)") }
-        XCTAssertEqual(missing, [], "Most loved tiles below the fold or missing")
-        let cats = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'home-cat-'")).allElementsBoundByIndex
-        XCTAssertEqual(cats.count, 8, "all eight helper groups")
-        let off = cats.filter { !(screen.contains(CGPoint(x: $0.frame.midX, y: $0.frame.maxY - 1)) && $0.isHittable) }.map(\.identifier)
-        XCTAssertEqual(off, [], "helper groups need a scroll")
+        let cards = any.matching(NSPredicate(format: "identifier BEGINSWITH 'try-'")).allElementsBoundByIndex.map(\.identifier)
+        XCTAssertFalse(cards.isEmpty, "no job cards on Home")
+        XCTAssertEqual(cards.filter { !onScreen($0) }, [], "job cards below the fold")
+        XCTAssertTrue(onScreen("home-autoruns"), "Working quietly card below the fold")
         // Typing: the mic becomes "Make it", the camera steps aside, and Make it works.
         let field = app.textFields["describe-field"].exists ? app.textFields["describe-field"] : app.textViews["describe-field"]
         field.tap()
@@ -803,8 +788,10 @@ final class PromiseTests: XCTestCase {
         app.launch()
         let any = app.descendants(matching: .any)
         XCTAssertTrue(any["describe-field"].firstMatch.waitForExistence(timeout: 25))
-        for id in ["scan", "cleaner", "contacts", "myreminders", "post", "translate", "gpsdash", "sticker", "collage", "pdfsign", "fileviewer", "vault"] {
-            let tile = any["popular-\(id)"].firstMatch
+        let ids = any.matching(NSPredicate(format: "identifier BEGINSWITH 'try-'")).allElementsBoundByIndex.map(\.identifier)
+        XCTAssertFalse(ids.isEmpty, "no job cards on Home")
+        for id in ids {
+            let tile = any[id].firstMatch
             XCTAssertTrue(tile.waitForExistence(timeout: 10), "\(id) tile missing")
             tile.tap()
             sleep(2)

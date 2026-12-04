@@ -54818,5 +54818,75 @@
   "ja": "語",
   "pt": "palavra",
   "zh": "个词"
+ },
+ "Give it anything. It does the rest.": {
+  "de": "Gib ihm alles. Den Rest erledigt es.",
+  "es": "Dale cualquier cosa. Hace el resto.",
+  "fr": "Donne-lui n'importe quoi. Il fait le reste.",
+  "hi": "कुछ भी दें। बाकी यह कर देगा।",
+  "it": "Dagli qualsiasi cosa. Al resto pensa lui.",
+  "ja": "何でも渡すだけ。あとはおまかせ。",
+  "pt": "Dê qualquer coisa. Ele faz o resto.",
+  "zh": "交给它任何东西，剩下的它来做。"
+ },
+ "Recently used": {
+  "de": "Zuletzt verwendet",
+  "es": "Usados recientemente",
+  "fr": "Utilisés récemment",
+  "hi": "हाल ही में इस्तेमाल",
+  "it": "Usati di recente",
+  "ja": "最近使ったもの",
+  "pt": "Usados recentemente",
+  "zh": "最近使用"
+ },
+ "Tools that do this": {
+  "de": "Tools, die das können",
+  "es": "Herramientas que lo hacen",
+  "fr": "Outils qui le font",
+  "hi": "यह करने वाले टूल",
+  "it": "Strumenti che lo fanno",
+  "ja": "これができるツール",
+  "pt": "Ferramentas que fazem isso",
+  "zh": "能做到的工具"
+ },
+ "Tools you made": {
+  "de": "Deine eigenen Tools",
+  "es": "Herramientas que creaste",
+  "fr": "Outils que tu as créés",
+  "hi": "आपके बनाए टूल",
+  "it": "Strumenti che hai creato",
+  "ja": "作ったツール",
+  "pt": "Ferramentas que você criou",
+  "zh": "你制作的工具"
+ },
+ "Try these right now": {
+  "de": "Probier das gleich aus",
+  "es": "Prueba esto ahora",
+  "fr": "Essaie ça maintenant",
+  "hi": "इन्हें अभी आज़माएँ",
+  "it": "Prova subito",
+  "ja": "今すぐ試す",
+  "pt": "Experimente agora",
+  "zh": "现在就试试"
+ },
+ "Working quietly for you": {
+  "de": "Arbeitet still für dich",
+  "es": "Trabajando en silencio para ti",
+  "fr": "Travaille discrètement pour toi",
+  "hi": "चुपचाप आपके लिए काम कर रहा है",
+  "it": "Lavora in silenzio per te",
+  "ja": "そっと働いています",
+  "pt": "Trabalhando em silêncio por você",
+  "zh": "默默为你工作"
+ },
+ "Receipts, drives, backups — done each day": {
+  "de": "Belege, Fahrten, Backups – jeden Tag erledigt",
+  "es": "Recibos, viajes, copias: cada día",
+  "fr": "Reçus, trajets, sauvegardes — chaque jour",
+  "hi": "रसीदें, ड्राइव, बैकअप — हर दिन",
+  "it": "Ricevute, viaggi, backup — ogni giorno",
+  "ja": "レシート・走行・バックアップを毎日",
+  "pt": "Recibos, viagens, backups — todo dia",
+  "zh": "收据、行程、备份——每天完成"
  }
 }

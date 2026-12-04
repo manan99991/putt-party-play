@@ -720,6 +720,21 @@ struct BuilderView: View {
                             }
                             .buttonStyle(.plain).accessibilityIdentifier("mine-build-own")
                         }
+                        // Recently used (Manan, 4 Dec): the tools opened last, newest first, one tap to go back to them.
+                        let recent = HomePicks.recent.compactMap { id in TOOLS.first { $0.id == id } }.prefix(5)
+                        if !selectingTools && !recent.isEmpty {
+                            Text(L("Recently used")).font(.system(size: 19, weight: .bold, design: .serif)).foregroundStyle(HandyColor.textPrimary)
+                                .padding(.top, 4).accessibilityAddTraits(.isHeader)
+                            ForEach(Array(recent)) { t in
+                                Button { fromMine { NotificationCenter.default.post(name: .openTool, object: t.id, userInfo: ["from": "builder"]) } } label: {
+                                    ActionRow(icon: t.icon, tint: Color(hex: HomeShelves.shelf(of: t.id)?.hex ?? 0x7B5CFF),
+                                              title: L(HomeShelves.jobName(t.id) ?? t.name), line: L(t.blurb))
+                                }
+                                .buttonStyle(.plain).accessibilityIdentifier("recent-\(t.id)")
+                            }
+                            Text(L("Tools you made")).font(.system(size: 19, weight: .bold, design: .serif)).foregroundStyle(HandyColor.textPrimary)
+                                .padding(.top, 4).accessibilityAddTraits(.isHeader)
+                        }
                         if mine.isEmpty {
                             Text(L("Nothing saved yet — the tools you build land here."))
                                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
@@ -1012,33 +1027,34 @@ struct BuilderView: View {
     /// `k` is how roomy Home is drawn (1 = as designed). Home must fit the phone with no scrolling, so it is drawn at the
     /// roomiest size that fits (see `homeBody`); a phone too small even for the tightest falls back to scrolling.
     private func homeFace(_ k: CGFloat = 1, compact: Bool = false) -> some View {
-        VStack(alignment: .leading, spacing: (shortScreen ? 10 : HandySpacing.s12) * k) {
+        VStack(alignment: .leading, spacing: (shortScreen ? 12 : 16) * k) {
             brandHero(k)
+            askMatches
             readyNow
             if let b = builtIn { builtInCard(b) }
             if let r = setReminder { reminderCard(r) }
             if let note { Text(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             haveRow(k)
             gettingReadyRow
-            // For you now (audit decision 2): what today needs from Tenzy, from what the person already set up.
-            if !shownCards.isEmpty { ForYouCards(cards: shownCards) { Task { await loadForYou() } } }
-            popularRow(k)
-            browseCard(k)
-            morePowerRow(k, compact: compact)
+            // For you now: what today needs from Tenzy (one card, so Home still fits one screen).
+            if !shownCards.isEmpty { ForYouCards(cards: Array(shownCards.prefix(1))) { Task { await loadForYou() } } }
+            tryRow(k, count: compact ? (shownCards.isEmpty ? 2 : 1) : (shownCards.isEmpty ? 3 : 2))
+            NavigationLink(value: "smartruns") { QuietCard(running: SmartRunStore.shared.plans.values.filter(\.on).count) }
+                .buttonStyle(.plain).accessibilityIdentifier("home-autoruns")
         }
     }
 
-    /// The hero: the Tenzy mark and its promise on Tenzy's own gradient, and the say-it line right inside it.
+    /// Light header (4 Dec redesign): the Tenzy mark and name, its promise, and the say-it box with its mic.
     private func brandHero(_ k: CGFloat = 1) -> some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12 * k) {
             HStack(spacing: HandySpacing.s12) {
-                TenzyMark(size: (shortScreen ? 40 : 46) * min(k, 1))
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(L("Let's make today easier")).font(.system(size: shortScreen ? 22 : 25, weight: .heavy)).foregroundStyle(.white)
-                        .lineLimit(1).minimumScaleFactor(0.7).accessibilityAddTraits(.isHeader)
-                    // The first-visit "See it work" takes the subtitle's place, so Home still fits one screen (28 Nov).
+                TenzyMark(size: (shortScreen ? 38 : 44) * min(k, 1))
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(verbatim: "Tenzy").font(.system(size: shortScreen ? 30 : 34, weight: .bold, design: .serif)).foregroundStyle(HandyColor.textPrimary)
+                        .lineLimit(1).accessibilityAddTraits(.isHeader)
+                    // The first-visit "See it work" takes the promise's place, so Home still fits one screen (28 Nov).
                     if offerFirstTry { firstTry } else {
-                        Text(L("Say it, or start with what you have.")).font(.system(size: 13, weight: .medium)).foregroundStyle(.white.opacity(0.88))
+                        Text(L("Give it anything. It does the rest.")).font(.system(size: 14, weight: .medium)).foregroundStyle(HandyColor.textSecondary)
                             .lineLimit(1).minimumScaleFactor(0.8)
                     }
                 }
@@ -1046,31 +1062,81 @@ struct BuilderView: View {
             }
             sayField(onBrand: true)
         }
-        .padding(HandySpacing.s16 * k)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background { BrandGround(symbol: "sparkles") }
     }
 
-    /// Start with what you have: six tiles, one row — the thing you hold decides the tools offered.
+    /// While words are typed or said: the tools that already do it, so the box finds any tool, not only builds new ones.
+    @ViewBuilder private var askMatches: some View {
+        let q = ask.trimmingCharacters(in: .whitespacesAndNewlines)
+        if q.count >= 3, !planning, builtIn == nil {
+            let hits = Array(searchTools(q).prefix(3))
+            if !hits.isEmpty {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(L("Tools that do this")).font(HandyFont.micro.weight(.semibold)).foregroundStyle(HandyColor.textSecondary)
+                    ForEach(hits) { t in
+                        Button { NotificationCenter.default.post(name: .openTool, object: t.id, userInfo: ["from": "builder"]); ask = "" } label: {
+                            ActionRow(icon: t.icon, tint: Color(hex: HomeShelves.shelf(of: t.id)?.hex ?? 0x7B5CFF),
+                                      title: L(HomeShelves.jobName(t.id) ?? t.name), line: L(t.blurb))
+                        }
+                        .buttonStyle(.plain).accessibilityIdentifier("ask-match-\(t.id)")
+                    }
+                }
+            }
+        }
+    }
+
+    /// Try these right now: today's jobs as rich cards (a new set every day), and the way to every tool.
+    private func tryRow(_ k: CGFloat = 1, count: Int) -> some View {
+        let picks = HomeStarters.today(count: count, known: { id in TOOLS.contains { $0.id == id } })
+        return VStack(alignment: .leading, spacing: HandySpacing.s8 * k) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(L("Try these right now")).font(.system(size: 21, weight: .bold, design: .serif)).foregroundStyle(HandyColor.textPrimary)
+                    .lineLimit(1).minimumScaleFactor(0.8).accessibilityAddTraits(.isHeader)
+                Spacer()
+                NavigationLink(value: "allhelpers") {
+                    HStack(spacing: 3) {
+                        Text(L("All tools")).font(.system(size: 14, weight: .semibold))
+                        Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold))
+                    }
+                    .foregroundStyle(HandyColor.accent).frame(minHeight: 36).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain).accessibilityIdentifier("home-browse")
+            }
+            VStack(spacing: 10 * k) {
+                ForEach(picks) { p in
+                    Button { NotificationCenter.default.post(name: .openTool, object: p.id, userInfo: ["from": "builder"]) } label: {
+                        TryCard(title: p.title, line: p.line, icon: p.icon, art: p.art, badge: p.badge, hex: p.hex, height: max(72, 86 * k))
+                    }
+                    .buttonStyle(.plain).accessibilityIdentifier("try-\(p.id)")
+                }
+            }
+        }
+    }
+
+    /// Start with what you have: five pastel tiles — the thing you hold decides the tools offered — and Paste beside the title.
     private func haveRow(_ k: CGFloat = 1) -> some View {
-        VStack(alignment: .leading, spacing: HandySpacing.s8 * k) {
-            SectionLabel(text: "Got something? Tenzy takes it from here", icon: "tray.and.arrow.down.fill")
-            HStack(spacing: 6) {
+        let h = max(70, (shortScreen ? 80 : 92) * k)
+        return VStack(alignment: .leading, spacing: HandySpacing.s8 * k) {
+            HStack {
+                Text(L("Start with what you have")).font(.system(size: 21, weight: .bold, design: .serif)).foregroundStyle(HandyColor.textPrimary)
+                    .lineLimit(1).minimumScaleFactor(0.8).accessibilityAddTraits(.isHeader)
+                Spacer(minLength: 6)
+                pasteTile
+            }
+            HStack(spacing: 8) {
                 // Our own photo grid: big tiles, tap or swipe a finger across to pick several (Manan, 22 Nov), originals kept.
                 SmartPhotoFilesButton(kind: .any, max: 20, picked: { files in
                     guard !files.isEmpty else { return }
                     gettingReady = true; note = nil
                     Task { await takePhotos(files, asked: files.count) }
-                }) { HaveChip(title: "Photo", icon: "photo.on.rectangle.angled", hex: 0xEC4899, height: max(44, (shortScreen ? 46 : 50) * k)) }.buttonStyle(.plain).accessibilityIdentifier("have-photo")
-                PhotosPicker(selection: $anyPick, matching: .videos) { HaveChip(title: "Video", icon: "film", hex: 0x8B5CF6, height: max(44, (shortScreen ? 46 : 50) * k)) }
+                }) { HaveTile(title: "Photo", icon: "photo.on.rectangle.angled", hex: 0xF97316, height: h) }.buttonStyle(.plain).accessibilityIdentifier("have-photo")
+                PhotosPicker(selection: $anyPick, matching: .videos) { HaveTile(title: "Video", icon: "play.fill", hex: 0xEC4899, height: h) }
                     .buttonStyle(.plain).accessibilityIdentifier("have-video")
-                Button { pickTypes = audioImportTypes; pickingAny = true } label: { HaveChip(title: "Audio", icon: "waveform", hex: 0xF59E0B, height: max(44, (shortScreen ? 46 : 50) * k)) }
-                    .buttonStyle(.plain).accessibilityIdentifier("have-audio")
-                Button { pickTypes = [.pdf]; pickingAny = true } label: { HaveChip(title: "PDF", icon: "doc.richtext", hex: 0xEF4444, height: max(44, (shortScreen ? 46 : 50) * k)) }
+                Button { pickTypes = [.pdf]; pickingAny = true } label: { HaveTile(title: "PDF", icon: "doc.richtext.fill", hex: 0x8B5CF6, height: h) }
                     .buttonStyle(.plain).accessibilityIdentifier("have-pdf")
-                Button { pickTypes = [.item]; pickingAny = true } label: { HaveChip(title: "File", icon: "folder", hex: 0x3B82F6, height: max(44, (shortScreen ? 46 : 50) * k)) }
+                Button { pickTypes = audioImportTypes; pickingAny = true } label: { HaveTile(title: "Audio", icon: "waveform", hex: 0x10B981, height: h) }
+                    .buttonStyle(.plain).accessibilityIdentifier("have-audio")
+                Button { pickTypes = [.item]; pickingAny = true } label: { HaveTile(title: "File", icon: "folder.fill", hex: 0x3B82F6, height: h) }
                     .buttonStyle(.plain).accessibilityIdentifier("have-file")
-                pasteTile
             }
         }
     }
@@ -1515,19 +1581,12 @@ struct BuilderView: View {
     /// Paste, shaped like its neighbours. The system paste control reads the clipboard with no "Allow Paste?" prompt and
     /// can never be refused — a custom button reading UIPasteboard asked every time, and dead-ended on "Don't Allow".
     private var pasteTile: some View {
-        // 30 Nov (Manan): the Paste tile was a different height from its five neighbours and its icon didn't show (the
-        // control's own icon was drawn teal on teal). It is now the same size and the same rounded shape as the others,
-        // filled edge to edge, with its clipboard icon and the word "Paste" in white.
-        let h: CGFloat = shortScreen ? 46 : 50
-        return PasteButton(supportedContentTypes: [.image, .url, .plainText]) { providers in pasteHome(providers) }
+        // 4 Dec: Paste sits beside "Start with what you have" as a small pill, so the five tiles stay one clean row.
+        PasteButton(supportedContentTypes: [.image, .url, .plainText]) { providers in pasteHome(providers) }
             .labelStyle(.titleAndIcon)
-            .buttonBorderShape(.roundedRectangle(radius: 18))
-            .controlSize(.mini)
-            .tint(Color(hex: 0x14B8A6).mix(with: .black, by: 0.25))
-            .frame(maxWidth: .infinity, minHeight: h, maxHeight: h)
-            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(.white.opacity(0.14), lineWidth: 1))
-            .shadow(color: Color(hex: 0x14B8A6).opacity(0.28), radius: 8, y: 4)
+            .buttonBorderShape(.capsule)
+            .controlSize(.small)
+            .tint(Color(hex: 0x14B8A6).mix(with: .black, by: 0.2))
             .accessibilityIdentifier("have-paste")
             .accessibilityHint(L(clipKind.map { "\($0) copied" } ?? "Nothing copied"))
     }

@@ -49,6 +49,18 @@ enum HomePicks {
     static func noteUse(_ id: String) {
         guard !id.isEmpty, id != "settings" else { return }
         var u = uses; u[id, default: 0] += 1; uses = u
+        recent = HomePicks.remember(id, in: recent)
+    }
+
+    private static let recentKey = "tenzy.home.recent"
+    /// The tools opened last, newest first (My stuff › Recently used). Kept on the phone only.
+    static var recent: [String] {
+        get { UserDefaults.standard.stringArray(forKey: recentKey) ?? [] }
+        set { UserDefaults.standard.set(newValue, forKey: recentKey) }
+    }
+    /// Puts [id] first, drops its older place, keeps the newest [limit].
+    static func remember(_ id: String, in list: [String], limit: Int = 8) -> [String] {
+        Array(([id] + list.filter { $0 != id }).prefix(limit))
     }
 
     /// The twelve to show: the starters, with any tool opened at least twice that isn't there taking the place of the
