@@ -1,28 +1,5 @@
 == promise1 (results)
-<unknown>:0: error: -[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact] : Failed to get matching snapshots: Timed out while evaluating UI query.
-Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' failed (262.654 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' passed (37.759 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' passed (121.095 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' passed (29.199 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' passed (43.816 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' passed (20.392 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' passed (22.449 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling]' passed (18.529 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testInvoiceOpensFromBusinessMakesAPDFAndWaitsUntilPaid]' passed (27.562 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testPortalPDFShowsItsSizeCheck]' passed (37.906 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce]' passed (27.046 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testReceiptTestRunKeepsTheAppAnswering]' passed (42.991 seconds).
-DIAG| share sheet still open after close attempt 1 (table-csv)
-DIAG| share sheet still open after close attempt 2 (table-csv)
-DIAG| share sheet still open after close attempt 3 (table-csv)
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:653: error: -[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay] : XCTAssertTrue failed - the Share sheet didn't close (round 1)
-DIAG| after table-csv round 1: Done exists=true hittable=false; button hittable=false
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:669: error: -[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay] : XCTAssertTrue failed - the page went blank after the Share sheet closed — table-csv can't be reached (round 1)
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:670: error: -[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay] : XCTAssertTrue failed - Done is gone after the Share sheet closed (table-csv, round 1)
-Test Case '-[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay]' failed (97.384 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testTappingNearAPhotosEdgePicksThatPhoto]' passed (242.511 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testVideoEffectsPreviewIsNeverABlackBox]' passed (63.087 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' passed (17.783 seconds).
-	 Executed 16 tests, with 4 failures (0 unexpected) in 1112.163 (1112.235) seconds
-	 Executed 16 tests, with 4 failures (0 unexpected) in 1112.163 (1112.236) seconds
-	 Executed 16 tests, with 4 failures (0 unexpected) in 1112.163 (1112.238) seconds
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' passed (146.489 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 146.489 (146.554) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 146.489 (146.558) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 146.489 (146.560) seconds
