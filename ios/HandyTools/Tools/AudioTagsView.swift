@@ -168,7 +168,7 @@ struct AudioTagsView: View {
 
     private var coverView: some View {
         ZStack {
-            if let d = tags.artwork, let img = UIImage(data: d) {
+            if let d = tags.artwork, let img = UIImage.downsampled(d, maxDimension: 720) {
                 Image(uiImage: img).resizable().scaledToFill()
             } else {
                 HandyColor.accent.opacity(0.15)

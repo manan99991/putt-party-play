@@ -122,8 +122,8 @@ struct HistoryView: View {
         let urls = RunHistory.urls(item)
         return VStack(alignment: .leading, spacing: HandySpacing.s8) {
             HStack(alignment: .top, spacing: HandySpacing.s12) {
-                if let first = urls.first, ["jpg", "jpeg", "png", "gif", "heic"].contains(first.pathExtension.lowercased()), let img = UIImage(contentsOfFile: first.path) {
-                    Image(uiImage: img).resizable().scaledToFill().frame(width: 56, height: 56).clipShape(RoundedRectangle(cornerRadius: 10)).contentShape(Rectangle())
+                if let first = urls.first, ["jpg", "jpeg", "png", "gif", "heic"].contains(first.pathExtension.lowercased()) {
+                    HistoryThumb(url: first).frame(width: 56, height: 56).clipShape(RoundedRectangle(cornerRadius: 10)).contentShape(Rectangle())
                 }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(item.tool).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
@@ -170,5 +170,22 @@ struct ToolLinkSheet: View {
         }
         .background(Ground())
         .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { dismiss() } } }
+    }
+}
+
+
+/// 4 Dec ("the app should never freeze"): each history card used to decode its full-size photo on the main thread,
+/// every time the list redrew. The thumbnail is now read at 56 pt from the file, in the background, once.
+private struct HistoryThumb: View {
+    let url: URL
+    @State private var img: UIImage?
+    var body: some View {
+        ZStack { HandyColor.surface; if let img { Image(uiImage: img).resizable().scaledToFill() } }
+            .task(id: url) {
+                img = await Task.detached(priority: .utility) { () -> UIImage? in
+                    guard let data = try? Data(contentsOf: url) else { return nil }
+                    return UIImage.downsampled(data, maxDimension: 168)
+                }.value
+            }
     }
 }

@@ -74,7 +74,9 @@ enum SmartVoice {
     }
 
     /// Writes up the memos saved in the window. `done`: memos already written up.
-    @MainActor static func gather(in window: DateInterval, done: Set<String>, progress: ((Double, String) -> Void)? = nil) async -> [Entry] {
+    /// 4 Dec ("the app should never freeze"): this used to run on the main thread, so copying a long memo and writing
+    /// it up held the screen. It runs in the background now; only the free-use count is checked on the main thread.
+    static func gather(in window: DateInterval, done: Set<String>, progress: ((Double, String) -> Void)? = nil) async -> [Entry] {
         guard let dir = folder else { return [] }
         let ok = dir.startAccessingSecurityScopedResource()
         defer { if ok { dir.stopAccessingSecurityScopedResource() } }
@@ -100,9 +102,10 @@ enum SmartVoice {
             let heard = await MeetingNotes.transcribe(local) { f in progress?((Double(i) + f * 0.8) / Double(max(1, todo.count)), label) }
             guard case .success(let h) = heard, h.text.split(separator: " ").count >= 3 else { continue }
             var d: MeetingDigest.Result?
-            if AIEngine.isAvailable, Usage.hasRoom("ai", limit: Limits.freeAiPerDay) {
+            let room = await MainActor.run { AIEngine.isAvailable && Usage.hasRoom("ai", limit: Limits.freeAiPerDay) }
+            if room {
                 d = await MeetingDigest.onDevice(h.text) { _, _ in }
-                if d != nil { _ = Usage.use("ai", limit: Limits.freeAiPerDay) }
+                if d != nil { _ = await MainActor.run { Usage.use("ai", limit: Limits.freeAiPerDay) } }
             }
             let r = d ?? MeetingDigest.builtIn(h.text)
             let base = (p.name as NSString).deletingPathExtension

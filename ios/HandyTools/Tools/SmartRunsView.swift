@@ -985,6 +985,10 @@ struct SmartCollageReview: View {
     @Environment(\.dismiss) private var dismiss
     @State private var busy = false
     @State private var saved = false
+    /// 4 Dec ("the app should never freeze"): the collage was read from disk and decoded inside the page's body, so
+    /// every redraw (five a second while a run reports progress) decoded the full-size picture again on the main
+    /// thread. It is decoded once, in the background, and kept.
+    @State private var shown: (file: String, img: UIImage)?
 
     var body: some View {
         ScrollView {
@@ -996,13 +1000,25 @@ struct SmartCollageReview: View {
                 Text(L("Today's collage")).font(HandyFont.display).accessibilityAddTraits(.isHeader)
                 if let r = store.collages.first {
                     let url = SmartCollage.folder.appendingPathComponent(r.file)
-                    if let img = UIImage(contentsOfFile: url.path) {
+                    let key = "\(r.file)|\(r.layout)"
+                    if let img = shown?.file == key ? shown?.img : nil {
                         Image(uiImage: img).resizable().scaledToFit()
                             .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous)).contentShape(Rectangle())
                             .shadow(color: .black.opacity(0.15), radius: 10, y: 4)
                             .accessibilityLabel("\(L("Collage of")) \(r.count) \(L("photos"))")
                             .accessibilityValue(Text(verbatim: Launch.uitest ? "\(Int(img.size.width))x\(Int(img.size.height)) \(r.count)" : ""))
                             .accessibilityIdentifier("smartcollage-image")
+                    }
+                    else {
+                        ZStack { HandyColor.surface; BusySpinner() }.frame(height: 280)
+                            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                            .task(id: key) {
+                                let img = await Task.detached(priority: .userInitiated) { () -> UIImage? in
+                                    guard let i = UIImage(contentsOfFile: url.path) else { return nil }
+                                    return i.preparingForDisplay() ?? i
+                                }.value
+                                if let img { shown = (key, img) }
+                            }
                     }
                     Text("\(r.count) \(L("photos — one per moment, sharpest first, faces kept in frame."))")
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
@@ -1246,14 +1262,23 @@ private struct PaperThumb: View {
 private struct PaperLook: View {
     let entry: SmartPapers.Entry
     @Environment(\.dismiss) private var dismiss
+    @State private var data: Data?
+    @State private var gone = false
     var body: some View {
         NavigationStack {
             Group {
-                if let d = try? Data(contentsOf: SmartPapers.folder.appendingPathComponent(entry.file)) { PDFPreview(data: d) }
-                else { EmptyState(icon: "doc", line: "This PDF is gone", sub: "Run the autorun again to make it.") }
+                // 4 Dec: read once in the background, not from disk on every redraw of the page.
+                if let d = data { PDFPreview(data: d) }
+                else if gone { EmptyState(icon: "doc", line: "This PDF is gone", sub: "Run the autorun again to make it.") }
+                else { BusySpinner() }
             }
             .navigationTitle(entry.title).navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { dismiss() }.accessibilityIdentifier("paperlook-done") } }
+        }
+        .task(id: entry.file) {
+            let url = SmartPapers.folder.appendingPathComponent(entry.file)
+            let d = await Task.detached(priority: .userInitiated) { try? Data(contentsOf: url) }.value
+            data = d; gone = d == nil
         }
         .accessibilityIdentifier("paperlook")
     }

@@ -159,7 +159,7 @@ import Photos
         case .heavyVideos:
             let have = Set(videos.map(\.id))
             SmartVideos.trail = []
-            let picks = SmartVideos.found(in: window).filter { !have.contains($0.0.id) }
+            let picks = await Task.detached(priority: .userInitiated) { SmartVideos.found(in: window) }.value.filter { !have.contains($0.0.id) }
             let heavy = SmartRuns.heavy(picks.map(\.0)).compactMap { f in picks.first { $0.0.id == f.id } }
             SmartVideos.note("\(picks.count) videos in the window (\(picks.map { "\($0.0.bytes / 1_000_000) MB/\(Int($0.0.seconds)) s" }.joined(separator: ", "))), \(heavy.count) heavy")
             for (i, (f, a)) in heavy.enumerated() {

@@ -1,27 +1,55 @@
 #!/bin/bash
 # 4 Dec: the app froze for 30 s+ during autorun tests, and the runner's "main thread busy" was being retried as
-# simulator trouble. This samples the app every few seconds and, whenever its main thread is busy rather than waiting
-# for input, keeps the main thread's call stack in hangs/ so the cause is read, not guessed.
+# simulator trouble. This samples the app every few seconds and, whenever its main thread is not waiting for input,
+# keeps the main thread's call stack in hangs/ and prints the app code it was in, so the cause is read, not guessed.
+#
+# 4 Dec, second pass: the first version counted a main thread waiting on a lock or semaphore as "idle", so a main
+# thread stuck waiting (the classic freeze) never showed, and the unit-test host (tests run on the main thread on
+# purpose) filled hangs/ instead. Now only the run loop waiting for events counts as idle, and the test host is skipped.
 mkdir -p hangs
 n=0
+prev=""
 while true; do
   pid=$(pgrep -f "HandyTools.app/HandyTools$" | head -1)
   if [ -n "$pid" ]; then
-    sample "$pid" 1 -mayDie -file /tmp/hs.txt >/dev/null 2>&1
-    if [ -s /tmp/hs.txt ] && python3 - /tmp/hs.txt <<'PY'
-import sys,re
+    # 1 s at 10 ms intervals: light enough not to slow the app it is watching.
+    sample "$pid" 1 10 -mayDie -file /tmp/hs.txt >/dev/null 2>&1
+    if [ -s /tmp/hs.txt ] && where=$(python3 - /tmp/hs.txt <<'PY'
+import sys,re,collections
 t=open(sys.argv[1],errors='ignore').read()
 m=re.search(r'\n(\s*\d+ Thread_\d+\s+DispatchQueue_1: com\.apple\.main-thread.*?)(?=\n\s*\d+ Thread_|\nTotal number in stack)',t,re.S)
 if not m: sys.exit(1)
-blk=m.group(1); total=int(blk.split()[0])
-idle=sum(int(x) for x in re.findall(r'\n\s*[+!:|\s]*(\d+) (?:mach_msg2_trap|__psynch_cvwait|__semwait_signal)',blk))
-sys.exit(0 if total>0 and idle < total*0.5 else 1)
+blk=m.group(1)
+if '_XCTestMain' in blk: sys.exit(1)          # unit tests run on the main thread by design
+total=int(blk.split()[0])
+idle=0
+for l in blk.split('\n'):
+    mm=re.match(r'^[\s+!:|]*(\d+) __CFRunLoopServiceMachPort',l)
+    if mm: idle+=int(mm.group(1))
+if total<=0 or idle>=total*0.5: sys.exit(1)
+c=collections.Counter()
+for l in blk.split('\n'):
+    mm=re.match(r'^[\s+!:|]*(\d+) (.+?)\s+\(in HandyTools[^)]*\)',l)
+    if not mm: continue
+    name=mm.group(2)
+    if re.search(r'thunk|partial apply|\$main|entry_point|App\.main|merged ',name): continue
+    c[name]=max(c[name],int(mm.group(1)))
+top=[k for k,_ in sorted(c.items(),key=lambda kv:-kv[1])][:4]
+print(f"{100*(total-idle)//total}% busy in: " + (" | ".join(top) if top else "system code only"))
 PY
+)
     then
+      # One busy second is a stutter (kept as SLOW| for reading); busy again on the next look, ~4 s later, is a freeze.
       n=$((n+1)); cp /tmp/hs.txt "hangs/hang-$(date +%H%M%S)-$n.txt"
-      echo "HANG| main thread busy at $(date +%T) (sample $n)"
-      [ $n -ge 40 ] && exit 0
+      if [ "$prev" = "$pid" ]; then echo "HANG| main thread stuck at $(date +%T) (sample $n): $where"
+      else echo "SLOW| main thread busy at $(date +%T) (sample $n): $where"; fi
+      prev=$pid
+      [ $n -ge 60 ] && exit 0
+    else
+      prev=""
     fi
+  else
+    prev=""
   fi
   sleep 3
 done

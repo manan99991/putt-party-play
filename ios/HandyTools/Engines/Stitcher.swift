@@ -221,11 +221,14 @@ enum Stitcher {
         let n = small.count
         if n <= 1 { return Array(0..<n) }
         let threshold = 10
-        // err[i][j] = how well i's bottom flows into j's top (lower is better; chrome left in, it's
-        // common to every shot so it only adds a constant and never flips the best pairing).
+        // err[i][j] = how well i's bottom flows into j's top (lower is better). 4 Dec: the shared bars are left out of
+        // the comparison. Leaving them in (as before) put j's status and app bars against i's page content, which
+        // swamped the real match, so two shots could come out in the wrong order and be joined with no overlap.
         var err = Array(repeating: Array(repeating: Int.max, count: n), count: n)
         for i in 0..<n { for j in 0..<n where i != j {
-            err[i][j] = overlapFit(small[i], small[j], header: 0, footer: 0).err
+            let h = min(commonTop(small[i], small[j]), small[i].rows / 4)
+            let f = min(commonBottom(small[i], small[j]), small[i].rows / 4)
+            err[i][j] = overlapFit(small[i], small[j], header: h, footer: f).err
         } }
         // Start at the image least likely to have anything above it (worst best-incoming score).
         var start = 0, worstIncoming = -1
