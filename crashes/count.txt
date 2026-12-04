@@ -1,4 +1,4 @@
-fetched 2026-12-04T01:25:09Z: 2 shared crashes
+fetched 2026-12-04T01:25:46Z: 2 shared crashes
 shared crash 2026-11-20T21:40:39.535Z build None log 50513 chars
     Exception Type:  EXC_BAD_ACCESS (SIGSEGV)
     Termination Reason: SIGNAL 11 Segmentation fault: 11
