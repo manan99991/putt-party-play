@@ -1,5 +1,6 @@
 == smoke (results)
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' passed (231.215 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 231.215 (231.227) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 231.215 (231.227) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 231.215 (231.229) seconds
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' passed (309.177 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' passed (277.852 seconds).
+<unknown>:0: error: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3] : Failed to terminate com.tenzy.toolkit:18488: Failed to terminate com.tenzy.toolkit:0
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' failed (212.080 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' passed (223.693 seconds).
