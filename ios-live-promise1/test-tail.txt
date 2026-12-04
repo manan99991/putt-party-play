@@ -1,40 +1,40 @@
-    t =   114.48s     Find the "finder-photo" Button
-    t =   114.60s     Find the "finder-photo" Button
-    t =   114.75s     Find the "finder-photo" Button
-    t =   114.96s     Find the "finder-photo" Button
-    t =   115.15s     Find the "finder-photo" Button
-    t =   115.41s     Tap "finder-photo" Button[0.50, 0.08]
-    t =   115.41s         Wait for com.tenzy.toolkit to idle
-    t =   115.42s         Find the "finder-photo" Button
-    t =   115.72s         Check for interrupting elements affecting "finder-photo" Button
-    t =   115.89s         Synthesize event
-    t =   115.89s             Find the "finder-photo" Button
-    t =   116.12s             Find the "finder-photo" Button
-    t =   116.34s             Find the "finder-photo" Button
-    t =   116.88s         Wait for com.tenzy.toolkit to idle
-    t =   117.03s     Find the "finder-photo" Button
-    t =   117.27s     Find the "finder-photo" Button
-    t =   117.49s     Find the "finder-photo" Button
-    t =   117.71s     Tap "finder-photo" Button[0.50, 0.92]
-    t =   117.71s         Wait for com.tenzy.toolkit to idle
-    t =   117.71s         Find the "finder-photo" Button
-    t =   117.99s         Check for interrupting elements affecting "finder-photo" Button
-    t =   118.25s         Synthesize event
-    t =   118.25s             Find the "finder-photo" Button
-    t =   118.51s             Find the "finder-photo" Button
-    t =   118.74s             Find the "finder-photo" Button
-    t =   119.27s         Wait for com.tenzy.toolkit to idle
-    t =   119.59s     Find the "finder-photo" Button
-    t =   120.07s     Get number of matches for: Elements matching predicate '"finder-photo" IN identifiers'
-    t =   120.49s     Find the "finder-photo" Button
-    t =   120.95s     Find the "finder-photo" Button
-    t =   122.71s     Find the "finder-photo" Button
-    t =   123.64s     Find the "finder-photo" Button
-    t =   124.30s     Find the "finder-photo" Button
-    t =   125.45s     Find the "finder-photo" Button
-    t =   125.94s     Find the "finder-photo" Button
-    t =   126.60s     Find the "finder-photo" Button
-    t =   126.88s     Find the "finder-photo" Button
-    t =   127.23s     Find the "finder-photo" Button
-    t =   127.85s     Find the "finder-photo" Button
-    t =   128.66s     Find the "finder-photo" Button
+Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' started.
+    t =     0.00s Start Test at 2026-12-04 23:41:20.673
+    t =     0.12s Set Up
+    t =     0.12s     Open com.tenzy.toolkit
+    t =     0.12s         Launch com.tenzy.toolkit
+    t =     0.12s             Terminate com.tenzy.toolkit:29726
+2026-12-04 23:41:21.963 xcodebuild[3539:16733] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-04 23:41:21.964 xcodebuild[3539:16733] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     3.68s             Setting up automation session
+    t =    25.28s             Wait for com.tenzy.toolkit to idle
+    t =    49.74s     Waiting 60.0s for "voice-finish" Any to exist
+    t =    50.82s         Checking `Expect predicate `existsNoRetry == 1` for object "voice-finish" Any`
+    t =    50.83s             Checking existence of `"voice-finish" Any`
+    t =    56.73s             Capturing element debug description
+    t =    56.83s         Checking `Expect predicate `existsNoRetry == 1` for object "voice-finish" Any`
+    t =    56.83s             Checking existence of `"voice-finish" Any`
+    t =    58.41s             Capturing element debug description
+    t =    58.83s         Checking `Expect predicate `existsNoRetry == 1` for object "voice-finish" Any`
+    t =    58.83s             Checking existence of `"voice-finish" Any`
+    t =    66.13s     Checking existence of `"voice-finish-original" Button`
+    t =    66.43s     Tap Button (First Match)
+    t =    66.43s         Wait for com.tenzy.toolkit to idle
+    t =    66.44s         Find the Button (First Match)
+    t =    67.22s         Check for interrupting elements affecting "🐻, Deep" Button
+    t =    67.47s         Synthesize event
+    t =    68.16s             Scroll element to visible
+    t =    68.20s             Find the "🐻, Deep" Button
+    t =    69.45s             Computed hit point {285.16666412353516, 702.83334350585938} after scrolling to visible
+    t =    69.86s         Wait for com.tenzy.toolkit to idle
+    t =    70.75s     Waiting 30.0s for "Deep voice" StaticText to exist
+    t =    71.82s         Checking `Expect predicate `existsNoRetry == 1` for object "Deep voice" StaticText`
+    t =    71.83s             Checking existence of `"Deep voice" StaticText`
+    t =    72.25s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' passed (73.765 seconds).
+Test Suite 'PromiseTests' failed at 2026-12-04 23:42:34.447.
+	 Executed 16 tests, with 1 failure (0 unexpected) in 1191.412 (1191.489) seconds
+Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-04 23:42:34.452.
+	 Executed 16 tests, with 1 failure (0 unexpected) in 1191.412 (1191.494) seconds
+Test Suite 'Selected tests' failed at 2026-12-04 23:42:34.452.
+	 Executed 16 tests, with 1 failure (0 unexpected) in 1191.412 (1191.499) seconds

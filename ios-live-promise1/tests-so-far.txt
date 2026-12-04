@@ -26,3 +26,8 @@ Test Case '-[HandyToolsUITests.PromiseTests testReceiptTestRunKeepsTheAppAnsweri
 Test Case '-[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay]' started.
 Test Case '-[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay]' passed (86.511 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testTappingNearAPhotosEdgePicksThatPhoto]' started.
+Test Case '-[HandyToolsUITests.PromiseTests testTappingNearAPhotosEdgePicksThatPhoto]' passed (138.211 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testVideoEffectsPreviewIsNeverABlackBox]' started.
+Test Case '-[HandyToolsUITests.PromiseTests testVideoEffectsPreviewIsNeverABlackBox]' passed (76.149 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' started.
+Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' passed (73.765 seconds).
