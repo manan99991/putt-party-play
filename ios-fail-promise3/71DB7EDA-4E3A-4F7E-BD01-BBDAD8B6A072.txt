@@ -1,4 +1,0 @@
-Query chain:
- →Find: Target Application 'com.tenzy.toolkit'
-  ↪︎Find: Descendants matching type Any
-    ↪︎Find: Elements matching predicate '"audio-from-videos" IN identifiers'
