@@ -55318,5 +55318,35 @@
   "ja": "無人島",
   "pt": "Ilha deserta",
   "zh": "荒岛"
+ },
+ "Write funny lines for me": {
+  "de": "Schreib mir lustige Sprüche",
+  "es": "Escríbeme frases graciosas",
+  "fr": "Écris-moi des phrases drôles",
+  "hi": "मेरे लिए मज़ेदार लाइनें लिखें",
+  "it": "Scrivimi frasi divertenti",
+  "ja": "おもしろい文を書いて",
+  "pt": "Escreva frases engraçadas",
+  "zh": "帮我写搞笑台词"
+ },
+ "New ideas": {
+  "de": "Neue Ideen",
+  "es": "Nuevas ideas",
+  "fr": "Nouvelles idées",
+  "hi": "नए आइडिया",
+  "it": "Nuove idee",
+  "ja": "別のアイデア",
+  "pt": "Novas ideias",
+  "zh": "换几个"
+ },
+ "Thinking of something funny…": {
+  "de": "Mir fällt gleich was Lustiges ein…",
+  "es": "Pensando algo gracioso…",
+  "fr": "Je cherche un truc drôle…",
+  "hi": "कुछ मज़ेदार सोच रहे हैं…",
+  "it": "Penso a qualcosa di buffo…",
+  "ja": "おもしろいのを考え中…",
+  "pt": "Pensando em algo engraçado…",
+  "zh": "正在想有趣的…"
  }
 }

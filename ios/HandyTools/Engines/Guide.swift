@@ -202,7 +202,7 @@ enum Guide {
     static let coveredBy: [String: String] = ["card-to-contact": "cards", "safe-to-share": "scrub", "photo-under-2mb": "fitit", "video-post": "post",
                                               "sticker": "sticker", "hide-sensitive": "scrub",
                                               "video-celebrate": "celebrate", "sticker-maker": "sticker",
-                                              "emoji-faces": "faceemoji", "what-is-this": "identify"]
+                                              "emoji-faces": "faceemoji", "what-is-this": "identify", "photo-comic": "comicstrip"]
 
     static func sort(kind: ChainKind, count: Int, tools: [String], chains: [Chain], voices: Bool) -> [(goal: String, options: [Option])] {
         var by: [String: [Option]] = [:]

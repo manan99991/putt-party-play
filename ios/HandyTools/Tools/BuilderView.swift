@@ -2762,6 +2762,8 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
     @State private var memeTop = ""
     @State private var watermarkWords = ""
     @State private var memeBottom = ""
+    @State private var memeIdeas: [MemeWriter.Lines] = []
+    @State private var memeWriting = false
     @State private var memeLoaded = false
     /// The photos picked for a meme are held so the caption can be typed in any order and re-applied
     /// without picking again — pick first or type first, then tap Make meme as many times as you like.
@@ -2822,6 +2824,15 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
 
     /// Draw the meme onto the photos held from the last pick, using whatever caption is typed right now.
     /// Lets the order be either way round and lets the caption be changed and re-applied with one tap.
+    private func suggestMemes() {
+        memeWriting = true
+        let photo = memePhotos.first ?? inputPhoto
+        Task {
+            let ideas = await MemeWriter.suggest(for: photo)
+            await MainActor.run { memeIdeas = ideas; memeWriting = false }
+        }
+    }
+
     private func makeMeme() {
         guard !memePhotos.isEmpty else { return }
         if memePhotos.count == 1 { go(.image(memePhotos[0])) }
@@ -2871,6 +2882,21 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 stampSetup
                 watermarkSetup
                 if hasMeme {
+                    // Funny lines written for this photo — tap one to use it, or type your own.
+                    Button { suggestMemes() } label: {
+                        Label(L(memeIdeas.isEmpty ? "Write funny lines for me" : "New ideas"), systemImage: "sparkles").frame(maxWidth: .infinity)
+                    }.secondaryButton().disabled(memeWriting).accessibilityIdentifier("run-meme-ideas")
+                    if memeWriting { ToolProgressBar(label: "Thinking of something funny…", showsTime: false) }
+                    ForEach(memeIdeas, id: \.self) { idea in
+                        Button { memeTop = idea.top; memeBottom = idea.bottom; if !memePhotos.isEmpty { makeMeme() } } label: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(idea.top).font(HandyFont.caption.weight(.heavy))
+                                Text(idea.bottom).font(HandyFont.caption.weight(.heavy)).foregroundStyle(HandyColor.accent)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading).padding(HandySpacing.s12)
+                            .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        }.buttonStyle(.plain)
+                    }
                     TextField(L("Top line"), text: $memeTop).padding(HandySpacing.s12).background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 12)).accessibilityIdentifier("run-meme-top")
                     TextField(L("Bottom line"), text: $memeBottom).padding(HandySpacing.s12).background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 12)).accessibilityIdentifier("run-meme-bottom")
                     if !memePhotos.isEmpty {
@@ -3765,7 +3791,9 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
             FunFinishCard(block: chain.steps.last!.block, original: inputPhoto, result: i,
                           look: chain.steps.last?.settings["style"] ?? chain.steps.last?.settings["emoji"]
                             ?? ([.emojiMosaic, .meme].contains(chain.steps.last!.block) ? "classic" : ""),
-                          settings: chain.steps.last?.settings ?? [:])
+                          // 4 Dec (Manan's recording): a meme's other looks failed — the words typed on this page weren't
+                          // passed on, so every look was asked for with no caption at all.
+                          settings: (chain.steps.last?.settings ?? [:]).merging(chain.steps.last?.block == .meme ? ["top": memeTop, "bottom": memeBottom] : [:]) { _, typed in typed })
         case .image(let i) where chain.steps.last?.block == .videoStill:
             // The sharpest frame, any other moment one slide away, then Photos / Copy / Share.
             StillFinishCard(video: inputVideo, image: i)
