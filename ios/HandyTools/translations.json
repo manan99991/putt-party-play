@@ -55348,5 +55348,85 @@
   "ja": "おもしろいのを考え中…",
   "pt": "Pensando em algo engraçado…",
   "zh": "正在想有趣的…"
+ },
+ "Pick a photo. Tenzy writes the jokes and shows it as six kinds of meme.": {
+  "de": "Wähle ein Foto. Tenzy schreibt die Witze und zeigt es als sechs Arten von Meme.",
+  "es": "Elige una foto. Tenzy escribe los chistes y la muestra en seis tipos de meme.",
+  "fr": "Choisis une photo. Tenzy écrit les blagues et la montre en six styles de mème.",
+  "hi": "एक फ़ोटो चुनें। Tenzy चुटकुले लिखता है और इसे छह तरह के मीम में दिखाता है।",
+  "it": "Scegli una foto. Tenzy scrive le battute e la mostra in sei tipi di meme.",
+  "ja": "写真を選ぶと、Tenzyがネタを書いて6種類のミームにします。",
+  "pt": "Escolha uma foto. O Tenzy escreve as piadas e mostra em seis tipos de meme.",
+  "zh": "选一张照片，Tenzy 写好笑话并做成六种表情包。"
+ },
+ "Funny captions written for your photo, in six meme looks.": {
+  "de": "Lustige Sprüche für dein Foto, in sechs Meme-Looks.",
+  "es": "Frases graciosas para tu foto, en seis estilos de meme.",
+  "fr": "Des légendes drôles pour ta photo, en six styles de mème.",
+  "hi": "आपकी फ़ोटो के लिए मज़ेदार कैप्शन, छह मीम लुक में।",
+  "it": "Didascalie divertenti per la tua foto, in sei stili meme.",
+  "ja": "写真に合うおもしろキャプションを6つのミーム風に。",
+  "pt": "Legendas engraçadas para sua foto, em seis estilos de meme.",
+  "zh": "为你的照片写搞笑配文，六种表情包样式。"
+ },
+ "Meme Maker": {
+  "de": "Meme-Macher",
+  "es": "Creador de memes",
+  "fr": "Créateur de mèmes",
+  "hi": "मीम मेकर",
+  "it": "Crea meme",
+  "ja": "ミームメーカー",
+  "pt": "Criador de memes",
+  "zh": "表情包制作"
+ },
+ "Caption bar": {
+  "de": "Textleiste",
+  "es": "Barra de texto",
+  "fr": "Bandeau de texte",
+  "hi": "कैप्शन पट्टी",
+  "it": "Barra testo",
+  "ja": "上部テキスト",
+  "pt": "Barra de legenda",
+  "zh": "顶部文字条"
+ },
+ "Breaking news": {
+  "de": "Eilmeldung",
+  "es": "Última hora",
+  "fr": "Flash info",
+  "hi": "ब्रेकिंग न्यूज़",
+  "it": "Ultim'ora",
+  "ja": "速報",
+  "pt": "Plantão",
+  "zh": "突发新闻"
+ },
+ "Poster": {
+  "de": "Poster",
+  "es": "Póster",
+  "fr": "Affiche",
+  "hi": "पोस्टर",
+  "it": "Poster",
+  "ja": "ポスター",
+  "pt": "Pôster",
+  "zh": "海报"
+ },
+ "Subtitles": {
+  "de": "Untertitel",
+  "es": "Subtítulos",
+  "fr": "Sous-titres",
+  "hi": "सबटाइटल",
+  "it": "Sottotitoli",
+  "ja": "字幕",
+  "pt": "Legendas",
+  "zh": "字幕"
+ },
+ "Polaroid": {
+  "de": "Polaroid",
+  "es": "Polaroid",
+  "fr": "Polaroid",
+  "hi": "पोलरॉइड",
+  "it": "Polaroid",
+  "ja": "ポラロイド",
+  "pt": "Polaroid",
+  "zh": "拍立得"
  }
 }

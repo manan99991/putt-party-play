@@ -38,7 +38,7 @@ enum HomeShelves {
               tools: ["scan", "identify", "procam", "measure", "qrwifi", "menu", "cards", "datagrab", "colorvision"]),
         Shelf(id: "photos", title: "Photos", line: "Fix, cut out, hide, join and find your photos",
               icon: "photo.on.rectangle.angled", hex: 0xEC4899,
-              tools: ["studio", "sticker", "collage", "comicstrip", "scrub", "faceemoji", "stitch", "formatfix", "memory"]),
+              tools: ["studio", "sticker", "collage", "comicstrip", "scenes", "meme", "scrub", "faceemoji", "stitch", "formatfix", "memory"]),
         Shelf(id: "video", title: "Video", line: "Shrink, trim, add effects, post, or make one from photos",
               icon: "film.fill", hex: 0x8B5CF6,
               tools: ["video", "beatreel", "trailer", "celebrate", "funny", "post", "animate", "fitit"]),

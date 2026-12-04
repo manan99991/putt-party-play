@@ -169,7 +169,7 @@ enum Guide {
         case "collage", "animate": return count > 1 ? "together" : "fun"
         case "celebrate": return "fun"
         case "comicstrip": return count > 1 ? "together" : "fun"
-        case "sticker", "faceemoji", "scenes": return "fun"
+        case "sticker", "faceemoji", "scenes", "meme": return "fun"
         case "scrub", "fitit": return "share"
         case "menu": return "read"
         case "identify": return "read"
@@ -202,7 +202,7 @@ enum Guide {
     static let coveredBy: [String: String] = ["card-to-contact": "cards", "safe-to-share": "scrub", "photo-under-2mb": "fitit", "video-post": "post",
                                               "sticker": "sticker", "hide-sensitive": "scrub",
                                               "video-celebrate": "celebrate", "sticker-maker": "sticker",
-                                              "emoji-faces": "faceemoji", "what-is-this": "identify", "photo-comic": "comicstrip"]
+                                              "emoji-faces": "faceemoji", "what-is-this": "identify", "photo-comic": "comicstrip", "meme": "meme"]
 
     static func sort(kind: ChainKind, count: Int, tools: [String], chains: [Chain], voices: Bool) -> [(goal: String, options: [Option])] {
         var by: [String: [Option]] = [:]
