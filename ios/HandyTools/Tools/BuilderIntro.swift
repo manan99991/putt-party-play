@@ -18,7 +18,7 @@ enum BuilderIntro {
     static let demoID = "share-shield"
 
     /// Starters for what the person has in hand. nil shows all of them.
-    static func starters(for kind: ChainKind?, in all: [Chain] = ChainTemplates.all) -> [Chain] {
+    static func starters(for kind: ChainKind?, in all: [Chain] = ChainTemplates.listed) -> [Chain] {
         guard let kind else { return all }
         return all.filter { ($0.steps.first?.block.takes ?? .image) == kind }
     }
@@ -33,7 +33,7 @@ enum BuilderIntro {
     }
 
     /// The template sheet's sections, by what you start with. Every starter is in exactly one.
-    static func sections(in all: [Chain] = ChainTemplates.all) -> [(title: String, kind: ChainKind, chains: [Chain])] {
+    static func sections(in all: [Chain] = ChainTemplates.listed) -> [(title: String, kind: ChainKind, chains: [Chain])] {
         let order: [(String, ChainKind)] = [("Photos & scans", .image), ("Text, links & messages", .text), ("Video", .video), ("Sound & voice", .audio), ("PDF", .pdf)]
         var out: [(title: String, kind: ChainKind, chains: [Chain])] = []
         for (title, kind) in order {

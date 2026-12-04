@@ -37,6 +37,7 @@ struct ThinkBoxView: View {
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
                 if talk.turns.isEmpty {
                     inputCard
+                    if !thinking { AlsoInThisTool(hub: "thinking") }
                     if !history.isEmpty, !thinking { historyCard }
                 } else { askedCard }
                 if thinking && talk.turns.isEmpty { ToolProgressBar(label: "Thinking it through…", showsTime: false) }

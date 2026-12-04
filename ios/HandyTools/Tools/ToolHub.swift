@@ -21,7 +21,13 @@ struct ToolHub: View {
             Job(id: "audioclean", title: "Make it clearer", line: "Remove hum and hiss, and bring a quiet recording up to an even volume.", gets: "A clearer recording, before and after to compare"),
         ]
         case "scan": return [Job(id: "pdfsearchable", title: "Make a PDF searchable", line: "Already have a scanned PDF? Read every page so you can search, select and copy its words.", gets: "A searchable PDF, with the text shown before you save")]
-        case "fitit": return [Job(id: "audiocompress", title: "Shrink a recording", line: "Make a voice memo or song small enough to email or message.", gets: "A smaller audio file, sizes shown before you choose")]
+        case "fitit": return [
+            Job(id: "shrinkphotos", title: "Shrink lots of photos", line: "Make many photos smaller at once, same picture.", gets: "Smaller copies, sizes shown before you save"),
+            Job(id: "shrinkvideos", title: "Shrink big videos", line: "Free space or send a long video, same picture.", gets: "A smaller video, played back before you save"),
+            Job(id: "audiocompress", title: "Shrink a recording", line: "Make a voice memo or song small enough to email or message.", gets: "A smaller audio file, sizes shown before you choose")]
+        case "celebrate": return [Job(id: "funny", title: "Funny moments", line: "A record scratch, a dramatic zoom or crickets on the funny bit.", gets: "A short clip with the sound and zoom on the moment")]
+        case "thinking": return [Job(id: "untangle", title: "Plan my day", line: "Your to-dos as a timed plan that fits how you feel today.", gets: "A plan with times, ticked off as you go")]
+        case "sorted": return [Job(id: "warranty", title: "Warranties and receipts", line: "File receipts and get warned before a warranty or return date ends.", gets: "Receipts kept with their end dates and a reminder")]
         case "scrub": return [Job(id: "faceemoji", title: "Cover faces with emoji", line: "Pick an emoji for each face, or leave a face showing.", gets: "A photo that's fun to share and keeps people private")]
         default: return []
         }

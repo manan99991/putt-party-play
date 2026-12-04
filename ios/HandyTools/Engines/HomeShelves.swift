@@ -26,6 +26,9 @@ enum HomeShelves {
     /// Tools that are only a menu of jobs (Audio Editor, Notes from Speech). Each of their jobs has its own tile, so a
     /// tile for the menu would repeat them; search still finds the menu.
     static let hubs: Set<String> = ["audiostudio", "speechnotes"]
+    /// 4 Dec audit (Manan: "yes to all"): jobs folded into another tool — they open from that tool's "Also in this tool",
+    /// and search still finds them — plus the two cut as weaker than what iPhone or another tool already does.
+    static let folded: Set<String> = ["shrinkphotos", "shrinkvideos", "audiocompress", "funny", "untangle", "warranty", "audioconvert", "light"]
     /// Business has its own page with no hero above the grid, so four rows of three fit there.
     static let maxBusinessTiles = 12
 
@@ -38,22 +41,22 @@ enum HomeShelves {
               tools: ["studio", "sticker", "collage", "comicstrip", "scrub", "faceemoji", "stitch", "formatfix", "memory"]),
         Shelf(id: "video", title: "Video", line: "Shrink, trim, add effects, post, or make one from photos",
               icon: "film.fill", hex: 0x8B5CF6,
-              tools: ["video", "beatreel", "trailer", "celebrate", "funny", "post", "animate", "fitit"]),
+              tools: ["video", "beatreel", "trailer", "celebrate", "post", "animate", "fitit"]),
         Shelf(id: "pdf", title: "Documents", line: "Sign, black out, fill, organize, lock and open files",
               icon: "doc.richtext.fill", hex: 0xEF4444,
               tools: ["pdfsign", "pdfredact", "pdfform", "pdfannotate", "pdfpages", "pdfconvert", "pdfprotect", "pdfsearchable", "zipmaker", "fileviewer"]),
         Shelf(id: "audio", title: "Audio", line: "Edit recordings, ringtones, song info, sounds to sleep to",
               icon: "waveform", hex: 0xF59E0B,
-              tools: ["audioedit", "ringtone", "audiomix", "audioclean", "audiocompress", "audioconvert", "audiotags", "soundboard", "audiolab", "rest"]),
+              tools: ["audioedit", "ringtone", "audiomix", "audioclean", "audiotags", "soundboard", "audiolab", "rest"]),
         Shelf(id: "words", title: "Words", line: "Write, translate, notes from speech, read aloud, spot scams, think",
               icon: "text.bubble.fill", hex: 0x22C55E,
               tools: ["textstudio", "translate", "voicenotes", "meetingnotes", "seeread", "shield", "thinking"]),
         Shelf(id: "day", title: "Everyday", line: "Medicine, plans, bills, moods, prices and receipts",
               icon: "sun.max.fill", hex: 0xF97316,
-              tools: ["medreminder", "untangle", "planner", "brief", "daydiary", "sorted", "warranty", "pricewatch", "pricecheck"]),
+              tools: ["medreminder", "planner", "brief", "daydiary", "sorted", "pricewatch", "pricecheck"]),
         Shelf(id: "phone", title: "Phone", line: "Your contacts, flashlight, speed, space and a private vault",
               icon: "iphone", hex: 0x14B8A6,
-              tools: ["contacts", "light", "cleaner", "shrinkvideos", "shrinkphotos", "gpsdash", "vault"]),
+              tools: ["contacts", "cleaner", "fitit", "gpsdash", "vault"]),
     ]
 
     /// Which section a ready-made flow sits under on Home › See all (Manan, 25 Nov: the map, then the ready-made flows of
@@ -82,7 +85,7 @@ enum HomeShelves {
         "where-i-am": "phone", "signature-contact": "phone", "card-to-contact": "phone",
     ]
     /// The ready-made flows of one section, in the order they're listed.
-    static func flows(_ shelf: String) -> [Chain] { ChainTemplates.all.filter { Self.shelf(ofFlow: $0) == shelf } }
+    static func flows(_ shelf: String) -> [Chain] { ChainTemplates.listed.filter { Self.shelf(ofFlow: $0) == shelf } }
 
     /// Tools Home opens straight from their own tile (no shelf needed).
     static let ownTiles: Set<String> = []

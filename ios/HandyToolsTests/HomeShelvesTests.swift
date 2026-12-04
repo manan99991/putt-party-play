@@ -13,10 +13,10 @@ final class HomeShelvesTests: XCTestCase {
         let tiled = Set(HomeShelves.all.flatMap(\.tools))
         // A tool made for running a business has its tile on the Business tab (shown to people who run one). A menu-only
         // hub has no tile because each of its jobs has one.
-        let missing = TOOLS.map(\.id).filter { !tiled.contains($0) && !HomeShelves.hubs.contains($0) && !HomeShelves.businessTools.contains($0) }
+        let missing = TOOLS.map(\.id).filter { !tiled.contains($0) && !HomeShelves.hubs.contains($0) && !HomeShelves.folded.contains($0) && !HomeShelves.businessTools.contains($0) }
         XCTAssertEqual(missing, [], "No tile on Home: \(missing)")
         // "Where is the icon for the 9 remaining tools?" (Manan, 24 Nov): the jobs inside another tool get tiles too.
-        for child in Tool.homes.keys { XCTAssertTrue(tiled.contains(child), "\(child) lives inside \(Tool.homes[child]!) and has no tile of its own") }
+        for child in Tool.homes.keys where !HomeShelves.folded.contains(child) { XCTAssertTrue(tiled.contains(child), "\(child) lives inside \(Tool.homes[child]!) and has no tile of its own") }
         for hub in HomeShelves.hubs {
             XCTAssertFalse(tiled.contains(hub), "\(hub) is only a menu; its jobs have tiles, so its own tile would repeat them")
             for j in ToolHub.jobs(hub) { XCTAssertTrue(tiled.contains(j.id), "\(hub)'s job \(j.id) has no tile") }

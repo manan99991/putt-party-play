@@ -110,6 +110,7 @@ struct CelebrateView: View {
                  working: working,
                  pinned: source != nil && resultURL == nil ? AnyView(pinnedPreview) : nil) {
             VStack(alignment: .leading, spacing: HandySpacing.s16) {
+                if source == nil && resultURL == nil { AlsoInThisTool(hub: "celebrate") }
                 if let url = resultURL { result(url) }
                 else if source == nil { pickCard }
                 else { editor }

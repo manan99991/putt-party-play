@@ -1008,6 +1008,14 @@ enum ResultScreens {
 
 /// Starter chains shipped inside the app. Users can run them, or copy one and edit it.
 enum ChainTemplates {
+    /// 4 Dec audit: ready-made tools that repeat a full tool or another ready-made one. They still run (old links,
+    /// Shortcuts, tests) but are never listed; the one that does the job better is shown instead.
+    static let retired: Set<String> = ["portal-photo", "id-copy-watermarked", "scam-check", "chat-scam", "scan-to-pdf", "photo-to-pdf",
+        "sign-and-send", "sign-to-english", "shelf-best-deal", "pdf-first-page", "voice-chipmunk", "voice-deep", "voice-helium", "voice-giant",
+        "voice-robot", "voice-alien", "voice-monster", "voice-walkie", "voice-cave", "voice-ghost", "voice-autotune", "voice-announcer",
+        "voice-radio", "voice-whisper"]
+    /// What lists show: everything but the retired ones.
+    static var listed: [Chain] { all.filter { !retired.contains($0.id) } }
     static let all: [Chain] = [
         Chain(id: "receipt-to-row", name: "Read a receipt into your expenses", steps: [
             ChainStep(block: .readText), ChainStep(block: .pullReceipt)]),
@@ -1201,7 +1209,7 @@ enum ChainStore {
     /// When the thing is text, link/phone/page tools are hidden unless the text actually has a link or number,
     /// so plain prose never offers a tool that would immediately dead-end with "didn't find one".
     static func offers(for kind: ChainKind, mine: [Chain], last: String?, text: String? = nil) -> [Chain] {
-        var all = (mine + ChainTemplates.all).filter { $0.problem(starting: kind) == nil && $0.unavailable == nil }
+        var all = (mine + ChainTemplates.listed).filter { $0.problem(starting: kind) == nil && $0.unavailable == nil }
         if kind == .text, let text { all = all.filter { fitsText($0, text) } }
         if let last, let i = all.firstIndex(where: { $0.id == last }) { all.insert(all.remove(at: i), at: 0) }
         return ChainSame.unique(all)   // the same tool saved twice (or copied from a ready-made) is offered once

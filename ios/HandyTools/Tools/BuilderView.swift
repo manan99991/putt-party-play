@@ -1658,7 +1658,7 @@ struct BuilderView: View {
         if q.count >= 3, builtIn == nil {
             let named = ReadyNow.kinds(in: q)
             let tools = Array(searchTools(q).filter { ReadyNow.fits(tool: $0.id, kinds: named) }.prefix(2))
-            let flows = Array(BuilderView.searchChains(q, in: mine + ChainTemplates.all)
+            let flows = Array(BuilderView.searchChains(q, in: mine + ChainTemplates.listed)
                 .filter { ReadyNow.fits(start: $0.steps.first?.block.takes, kinds: named) }.prefix(2))
             if !tools.isEmpty || !flows.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
