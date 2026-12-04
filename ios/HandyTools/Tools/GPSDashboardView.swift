@@ -443,8 +443,15 @@ struct GPSDashboardView: View {
                 if let autoTest {
                     Text(autoTest).font(HandyFont.caption).foregroundStyle(HandyColor.textPrimary).accessibilityIdentifier("gps-autopark-result")
                 }
-                Text(L("Uses the location and motion access Tenzy already has. iPhone shows a small blue location pill while it's on. Swiping Tenzy away pauses it until you open it again. Nothing leaves your phone."))
+                Text(L(auto.authorization == .authorizedAlways ? "Works quietly: no location arrow on screen, GPS only while you drive. Nothing leaves your phone." : "Allow location \u{201C}Always\u{201D} so it saves by itself without the location arrow showing. Until then, it picks up your last drive when you open Tenzy."))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                if autoOn && auto.authorization == .authorizedWhenInUse {
+                    // iPhone only shows its Always prompt once; after that, Settings is the way.
+                    Button { if let u = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(u) } } label: {
+                        Label(L("Allow Always in Settings"), systemImage: "location.fill").frame(maxWidth: .infinity)
+                    }
+                    .secondaryButton().accessibilityIdentifier("gps-autopark-always")
+                }
             }
         }
         .cardStyle()

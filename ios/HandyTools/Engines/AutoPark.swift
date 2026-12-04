@@ -236,15 +236,23 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
     func resume() {
         guard Self.isOn, !Launch.uitest, !Launch.screenshots else { return }
         // The sessions come first, before anything else, so a relaunch by iPhone keeps its location session.
-        if service == nil { service = CLServiceSession(authorization: .whenInUse) }
+        // 4 Dec (Manan: "the arrow can't show all the time — people will think it's eating battery"): no background
+        // session any more, so iPhone never shows the blue location pill. With Always, iPhone itself wakes Tenzy when
+        // the phone moves a few hundred metres or arrives somewhere (significant changes and visits — the cell radio,
+        // almost no battery, no pill); a drive is then followed with GPS until you get out, with the pill hidden. With
+        // only While Using, nothing runs in the background: the drive is picked up from the motion history when Tenzy
+        // is next opened.
         guard allowed else { return }
-        if listening, !resting { return }
-        let wasResting = resting
-        resting = false
+        if listening { checkRecentDrive(); catchUp(); return }
         listening = true
-        if session == nil { session = CLBackgroundActivitySession() }
-        lowPower()
-        if !wasResting { startMotion() }
+        lm.showsBackgroundLocationIndicator = false
+        lm.pausesLocationUpdatesAutomatically = false
+        if authorization == .authorizedAlways {
+            lm.allowsBackgroundLocationUpdates = true
+            lm.startMonitoringSignificantLocationChanges()
+            lm.startMonitoringVisits()
+        }
+        startMotion()
         checkRecentDrive()
         catchUp()
     }
@@ -252,7 +260,8 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
     /// At home and still for a while: let go of the session so iPhone drops the blue arrow. Nothing is lost that matters:
     /// the motion chip keeps its seven-day history, and the next time Tenzy is opened it picks the drive up from there.
     private func restAtHome() {
-        guard listening, !resting, !tracking, let home = Self.home, let last = fixes.last ?? FixLog.all().last else { return }
+        // 4 Dec: there is no background session to let go of any more; only drops a session if one was ever held.
+        guard session != nil, listening, !resting, !tracking, let home = Self.home, let last = fixes.last ?? FixLog.all().last else { return }
         let still = motionNow == .still ? Date().timeIntervalSince(motionSince) : 0
         let d = CLLocation(latitude: last.lat, longitude: last.lng).distance(from: CLLocation(latitude: home.lat, longitude: home.lng))
         guard AutoParkRules.restsAtHome(tracking: tracking, stillFor: still, distanceToHome: d) else { return }
@@ -295,6 +304,7 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
     func turnOn() {
         UserDefaults.standard.set(true, forKey: Self.onKey)
         if lm.authorizationStatus == .notDetermined { lm.requestWhenInUseAuthorization() }
+        else if lm.authorizationStatus == .authorizedWhenInUse { lm.requestAlwaysAuthorization() }
         askMotion()
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
         resume()
@@ -305,6 +315,8 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
         listening = false; resting = false
         restTask?.cancel(); restTask = nil
         stream?.cancel(); stream = nil; streamDriving = nil
+        lm.stopUpdatingLocation(); lm.stopMonitoringSignificantLocationChanges(); lm.stopMonitoringVisits()
+        lm.allowsBackgroundLocationUpdates = false
         motion.stopActivityUpdates()
         session?.invalidate(); session = nil
         service?.invalidate(); service = nil
@@ -336,19 +348,19 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
 
     /// Apple's live location stream (29 Nov rebuild: the older start/stop updates didn't bring Tenzy back after iPhone
     /// closed it, so a drive could pass unseen — Manan's pin stayed at the mall for five days).
+    /// GPS only during a drive (4 Dec): the classic updates, which with Always keep running in the background without
+    /// the blue pill (`showsBackgroundLocationIndicator` off). Away from the car nothing runs; iPhone's significant
+    /// changes and visits wake Tenzy instead.
     private func startStream(driving: Bool) {
         guard listening, streamDriving != driving else { return }
         streamDriving = driving
-        stream?.cancel()
-        let config: CLLocationUpdate.LiveConfiguration = driving ? .automotiveNavigation : .default
-        stream = Task { [weak self] in
-            do {
-                for try await u in CLLocationUpdate.liveUpdates(config) {
-                    if Task.isCancelled { break }
-                    guard let loc = u.location else { continue }
-                    await MainActor.run { self?.ingest([loc]) }
-                }
-            } catch {}
+        if driving {
+            lm.activityType = .automotiveNavigation
+            lm.desiredAccuracy = kCLLocationAccuracyBest
+            lm.distanceFilter = 5
+            lm.startUpdatingLocation()
+        } else {
+            lm.stopUpdatingLocation()
         }
     }
 
@@ -519,11 +531,38 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
         let s = manager.authorizationStatus, p = manager.accuracyAuthorization == .fullAccuracy
         Task { @MainActor in
             self.authorization = s; self.precise = p
-            self.resume()   // the person just allowed location after switching it on
+            // Step two of Apple's prompt: once While Using is allowed, ask once for Always (needed to work without the arrow).
+            if s == .authorizedWhenInUse, Self.isOn, !UserDefaults.standard.bool(forKey: "autopark.askedAlways") {
+                UserDefaults.standard.set(true, forKey: "autopark.askedAlways")
+                self.lm.requestAlwaysAuthorization()
+            }
+            if s == .authorizedAlways { self.listening = false }   // re-arm with iPhone's wake-ups
+            self.resume()
         }
     }
 
     nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {}
+
+    /// GPS during a drive, and the fixes iPhone hands over when it wakes Tenzy for a significant change.
+    nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        Task { @MainActor in
+            self.ingest(locations)
+            if !self.tracking { self.checkRecentDrive() }   // woken mid-drive: follow it from here
+        }
+    }
+
+    /// Arriving somewhere: iPhone's own visit point, kept as a fix at the arrival time so a drive that ended there
+    /// has a spot even if Tenzy was asleep when you got out.
+    nonisolated func locationManager(_ manager: CLLocationManager, didVisit visit: CLVisit) {
+        let arrived = visit.arrivalDate == .distantPast ? Date() : visit.arrivalDate
+        let f = AutoParkRules.Fix(lat: visit.coordinate.latitude, lng: visit.coordinate.longitude,
+                                  accuracy: visit.horizontalAccuracy, speed: 0, time: arrived)
+        Task { @MainActor in
+            guard Self.isOn else { return }
+            FixLog.add([f])
+            self.catchUp()
+        }
+    }
 }
 
 /// The last day of fixes from the automatic-parking stream, on disk (only while the switch is on), so the moment a

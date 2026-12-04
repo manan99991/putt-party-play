@@ -95,7 +95,7 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIRequiresFullScreen: true
         ITSAppUsesNonExemptEncryption: false
-        UIBackgroundModes: [audio, fetch, processing, location]   # audio: Rest keeps playing with the screen off · fetch: smart alert checks · processing: the photo index finishes while charging · location: "Save my spot automatically" (While Using + a background location session, only when switched on)
+        UIBackgroundModes: [audio, fetch, processing, location]   # audio: Rest keeps playing with the screen off · fetch: smart alert checks · processing: the photo index finishes while charging · location: "Save my spot automatically" (Always: significant changes + visits wake Tenzy, GPS only during a drive, no location pill)
         BGTaskSchedulerPermittedIdentifiers: [com.tenzy.toolkit.smartalerts, com.tenzy.toolkit.photoindex, com.tenzy.toolkit.smartruns]
         CFBundleURLTypes:
           - CFBundleURLName: com.tenzy.toolkit
@@ -243,6 +243,7 @@ targets:
         NSCameraUsageDescription: Lets you take a photo or record a video right inside a tool (Scan, Translate, Photo Studio and more), and powers Capture, Color Vision, the magnifier, mirror and light meter. Everything stays on your phone and is never uploaded.
         NSMicrophoneUsageDescription: Needed for the sound meter, the voice tools and the sound of videos you record in Tenzy. Everything stays on your phone; nothing is uploaded.
         NSAppleMusicUsageDescription: Lets you add a song from your Music app to a video you make. Songs are read on your phone and never uploaded.
+        NSLocationAlwaysAndWhenInUseUsageDescription: With Always, Tenzy saves where you parked by itself after each drive without keeping the location arrow on. iPhone wakes Tenzy only when you move a few hundred metres or arrive somewhere, and GPS runs only while you drive. It stays on your phone.
         NSLocationWhenInUseUsageDescription: Needed for the compass (true north), altitude, the GPS dashboard, saving where you parked (and, if you switch it on, saving it automatically when you stop driving), and to put where you are into a tool when you tap Location. It stays on your phone and is only shared if you send it.
         NSMotionUsageDescription: Needed for the level, barometer/altimeter and metal detector readings, and to tell when you stop driving so your parking spot saves by itself (only if you switch that on). It stays on your phone.
         NSSpeechRecognitionUsageDescription: Needed to transcribe your voice to text. Audio is processed on your phone and never uploaded.
