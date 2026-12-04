@@ -11,3 +11,13 @@ Test Case '-[HandyToolsUITests.PromiseTests testHomeAndToolsTabsReachEveryTool]'
 Test Case '-[HandyToolsUITests.PromiseTests testHomeCameraTakesAPhotoOrAVideo]' started.
 Test Case '-[HandyToolsUITests.PromiseTests testHomeCameraTakesAPhotoOrAVideo]' passed (74.979 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testKeepShareKeepsDone]' started.
+Test Case '-[HandyToolsUITests.PromiseTests testKeepShareKeepsDone]' passed (88.332 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testMadeCodesAreTestedOnTheFinish]' started.
+Test Case '-[HandyToolsUITests.PromiseTests testMadeCodesAreTestedOnTheFinish]' passed (47.877 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testMyDaySavesFirstThenOffersAShortMessage]' started.
+Test Case '-[HandyToolsUITests.PromiseTests testMyDaySavesFirstThenOffersAShortMessage]' passed (75.869 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testPaperAutorunMakesOneSearchablePDFFromTwoPages]' started.
+Test Case '-[HandyToolsUITests.PromiseTests testPaperAutorunMakesOneSearchablePDFFromTwoPages]' passed (96.600 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testReceiptsAutorunReadsTodaysReceiptIntoTheSheet]' started.
+Test Case '-[HandyToolsUITests.PromiseTests testReceiptsAutorunReadsTodaysReceiptIntoTheSheet]' passed (42.341 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testTableResultStaysOnScreenThroughTheShareSheet]' started.
