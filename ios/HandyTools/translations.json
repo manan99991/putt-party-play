@@ -54908,5 +54908,75 @@
   "ja": "絵文字でこの顔が変わります",
   "pt": "um emoji muda este rosto",
   "zh": "选一个表情更换这张脸"
+ },
+ "Allow Always in Settings": {
+  "de": "In Einstellungen „Immer“ erlauben",
+  "es": "Permitir «Siempre» en Ajustes",
+  "fr": "Autoriser « Toujours » dans Réglages",
+  "hi": "सेटिंग्स में 'हमेशा' चालू करें",
+  "it": "Consenti «Sempre» in Impostazioni",
+  "ja": "設定で「常に」を許可",
+  "pt": "Permitir «Sempre» nos Ajustes",
+  "zh": "在设置中允许“始终”"
+ },
+ "Cartoon characters need Apple Intelligence turned on (Settings › Apple Intelligence & Siri). Comic ink works on every phone.": {
+  "de": "Cartoonfiguren brauchen Apple Intelligence (Einstellungen › Apple Intelligence & Siri). Comic-Tinte geht auf jedem iPhone.",
+  "es": "Los personajes de dibujos necesitan Apple Intelligence activado (Ajustes › Apple Intelligence y Siri). La tinta de cómic funciona en cualquier iPhone.",
+  "fr": "Les personnages de dessin animé nécessitent Apple Intelligence (Réglages › Apple Intelligence et Siri). L'encre BD marche sur tout iPhone.",
+  "hi": "कार्टून किरदारों के लिए Apple Intelligence चालू होना चाहिए (सेटिंग्स › Apple Intelligence और Siri)। कॉमिक इंक हर फ़ोन पर चलता है।",
+  "it": "I personaggi cartoon richiedono Apple Intelligence attiva (Impostazioni › Apple Intelligence e Siri). L'inchiostro fumetto funziona su ogni iPhone.",
+  "ja": "キャラクター化にはApple Intelligenceが必要です（設定›Apple IntelligenceとSiri）。コミック風はどのiPhoneでも使えます。",
+  "pt": "Personagens de desenho precisam da Apple Intelligence ativada (Ajustes › Apple Intelligence e Siri). A tinta de quadrinho funciona em qualquer iPhone.",
+  "zh": "卡通人物需要开启 Apple 智能（设置 › Apple 智能与 Siri）。漫画墨线风格所有 iPhone 都能用。"
+ },
+ "Drawing panel %d of %d…": {
+  "de": "Zeichne Bild %d von %d…",
+  "es": "Dibujando viñeta %d de %d…",
+  "fr": "Dessin de la case %d sur %d…",
+  "hi": "पैनल %d / %d बन रहा है…",
+  "it": "Disegno vignetta %d di %d…",
+  "ja": "%d / %d コマを描いています…",
+  "pt": "Desenhando quadro %d de %d…",
+  "zh": "正在绘制第 %d / %d 格…"
+ },
+ "Drawing your cartoon…": {
+  "de": "Dein Cartoon wird gezeichnet…",
+  "es": "Dibujando tu caricatura…",
+  "fr": "Dessin de ton personnage…",
+  "hi": "आपका कार्टून बन रहा है…",
+  "it": "Disegno il tuo cartoon…",
+  "ja": "キャラクターを描いています…",
+  "pt": "Desenhando seu personagem…",
+  "zh": "正在绘制你的卡通形象…"
+ },
+ "Pick 1 to 4 photos. Tenzy turns the people into cartoon characters and you add what everyone's saying.": {
+  "de": "Wähle 1 bis 4 Fotos. Tenzy macht Cartoonfiguren daraus und du schreibst, was alle sagen.",
+  "es": "Elige de 1 a 4 fotos. Tenzy convierte a las personas en personajes de dibujos y tú añades lo que dicen.",
+  "fr": "Choisis 1 à 4 photos. Tenzy transforme les gens en personnages de dessin animé et tu ajoutes ce qu'ils disent.",
+  "hi": "1 से 4 फ़ोटो चुनें। Tenzy लोगों को कार्टून किरदार बना देता है और आप लिखें कि वे क्या कह रहे हैं।",
+  "it": "Scegli da 1 a 4 foto. Tenzy trasforma le persone in personaggi cartoon e tu aggiungi cosa dicono.",
+  "ja": "写真を1〜4枚選ぶと、Tenzyが人物をキャラクターにします。セリフを書き込みましょう。",
+  "pt": "Escolha de 1 a 4 fotos. O Tenzy transforma as pessoas em personagens de desenho e você escreve o que dizem.",
+  "zh": "选 1 到 4 张照片，Tenzy 把人物变成卡通角色，你来写台词。"
+ },
+ "Illustration": {
+  "de": "Illustration",
+  "es": "Ilustración",
+  "fr": "Illustration",
+  "hi": "इलस्ट्रेशन",
+  "it": "Illustrazione",
+  "ja": "イラスト",
+  "pt": "Ilustração",
+  "zh": "插画"
+ },
+ "Comic ink": {
+  "de": "Comic-Tinte",
+  "es": "Tinta de cómic",
+  "fr": "Encre BD",
+  "hi": "कॉमिक इंक",
+  "it": "Inchiostro fumetto",
+  "ja": "コミック風",
+  "pt": "Tinta de quadrinho",
+  "zh": "漫画墨线"
  }
 }

@@ -5,7 +5,12 @@ import PhotosUI
 /// framed like a newspaper strip, with an optional title. Square, Portrait or Story sized. On device.
 struct ComicStripView: View {
     @State private var picks: [PhotosPickerItem] = []
-    @State private var panels: [UIImage] = []           // already inked
+    @State private var panels: [UIImage] = []           // already drawn (cartoon or inked)
+    @State private var photos: [UIImage] = []           // the originals, so a new look redraws them
+    @State private var look: CartoonMaker.Look = .cartoon
+    @State private var canCartoon = true
+    @State private var drawing = ""                     // "Drawing panel 2 of 3…"
+    @State private var fellBack = false
     @State private var words: [String] = []
     @State private var title = ""
     @State private var format: VideoFormat.Spec = VideoFormat.preset("portrait") ?? VideoFormat.presets[0]
@@ -18,7 +23,7 @@ struct ComicStripView: View {
     private var formats: [VideoFormat.Spec] { VideoFormat.presets.filter { ["square", "portrait", "story"].contains($0.id) } }
 
     var body: some View {
-        ToolPage(title: "Comic Strip", subtitle: "Photos into inked comic panels with speech bubbles.", working: inking || working) {
+        ToolPage(title: "Comic Strip", subtitle: "Turn photos into cartoon characters with speech bubbles.", working: inking || working) {
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
                 if panels.isEmpty { pickCard } else { editor }
             }
@@ -26,18 +31,19 @@ struct ComicStripView: View {
             .padding(.vertical, HandySpacing.s12)
         }
         .onChange(of: picks) { _, items in load(items) }
+        .task { canCartoon = await CartoonMaker.available(); if !canCartoon { look = .ink } }
         .handoffPhotos("comicstrip") { imgs in ink(imgs.prefix(4).map { $0.resized(maxDimension: 1400).normalizedUp() }) }
     }
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
             Text("💥").font(.system(size: 52))
-            Text(L("Pick 1 to 4 photos. Tenzy inks them like a comic and you add what everyone's saying."))
+            Text(L("Pick 1 to 4 photos. Tenzy turns the people into cartoon characters and you add what everyone's saying."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             SmartPhotoButton(kind: .any, max: 4, picked: { imgs in ink(imgs.prefix(4).map { $0.resized(maxDimension: 1400).normalizedUp() }) }) {
                 Label(L("Choose photos"), systemImage: "photo.on.rectangle.angled").frame(maxWidth: .infinity)
             }.primaryButton()
-            if inking { ToolProgressBar(label: "Inking your panels…", showsTime: false) }
+            if inking { ToolProgressBar(label: drawing.isEmpty ? "Drawing your panels…" : drawing, showsTime: true) }
             if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .cardStyle(padding: HandySpacing.s16)
@@ -52,6 +58,19 @@ struct ComicStripView: View {
             }
             .aspectRatio(format.size.width / format.size.height, contentMode: .fit)
             .frame(maxWidth: .infinity, maxHeight: 420)
+            if inking { ToolProgressBar(label: drawing.isEmpty ? "Drawing your panels…" : drawing, showsTime: true) }
+            // The look: a real cartoon character (Apple's on-device model), an illustration, or Tenzy's comic ink.
+            HandyFlow(spacing: HandySpacing.s8) {
+                ForEach(CartoonMaker.Look.allCases) { l in
+                    if l == .ink || canCartoon {
+                        HChip(text: L(l.title), selected: look == l) { guard look != l else { return }; look = l; ink(photos) }
+                    }
+                }
+            }
+            if !canCartoon || fellBack {
+                Text(L("Cartoon characters need Apple Intelligence turned on (Settings › Apple Intelligence & Siri). Comic ink works on every phone."))
+                    .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+            }
             HandyFlow(spacing: HandySpacing.s8) {
                 ForEach(formats) { f in HChip(text: "\(f.name) · \(f.ratio)", selected: format == f) { format = f } }
             }
@@ -88,18 +107,28 @@ struct ComicStripView: View {
         }
     }
 
-    /// Ink the photos into panels (shared by picking here and a hand-off).
+    /// Draw the photos into panels (shared by picking here and a hand-off): cartoon characters when the phone can,
+    /// one panel at a time with its progress, else the inked comic look.
     private func ink(_ raw: [UIImage]) {
-        inking = true; errorText = nil; resultURL = nil
+        guard !raw.isEmpty else { return }
+        inking = true; errorText = nil; resultURL = nil; fellBack = false
+        photos = raw
+        let chosen = look
         Task {
-            let inked: [UIImage] = await Task.detached(priority: .userInitiated) {
-                raw.compactMap { ChainFun.art($0, style: "comic", long: 1100) }
-            }.value
+            var out: [UIImage] = []
+            var missed = false
+            for (i, photo) in raw.enumerated() {
+                await MainActor.run { drawing = raw.count > 1 ? String(format: L("Drawing panel %d of %d…"), i + 1, raw.count) : L("Drawing your cartoon…") }
+                if chosen != .ink, let drawn = await CartoonMaker.draw(photo, look: chosen) { out.append(drawn); continue }
+                if chosen != .ink { missed = true }
+                let inked = await Task.detached(priority: .userInitiated) { ChainFun.art(photo, style: "comic", long: 1100) }.value
+                if let inked { out.append(inked) }
+            }
             await MainActor.run {
-                inking = false
-                guard !inked.isEmpty else { errorText = "Couldn't open those photos — try others."; return }
-                panels = inked
-                words = Array(repeating: "", count: inked.count)
+                inking = false; drawing = ""; fellBack = missed
+                guard !out.isEmpty else { errorText = "Couldn't open those photos — try others."; return }
+                panels = out
+                if words.count != out.count { words = Array(repeating: "", count: out.count) }
                 refresh()
             }
         }
