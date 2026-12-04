@@ -332,6 +332,8 @@ jobs:
             [ "$try" = 3 ] && { echo "::error::the simulator wouldn't boot after three tries"; exit 1; }
           done
           for p in camera microphone photos location contacts; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
+          bash ../.github/tools/hangwatch.sh > hangwatch.log 2>&1 &
+          echo $! > hangwatch.pid
           xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$UDID" $ONLY \
             -resultBundlePath TestResults.xcresult \
             2>&1 | tee test.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (EXECUTE )?(SUCCEEDED|FAILED)|BUILD|WAIT\||DIAG\||PLANNER-CORPUS" || true
@@ -370,7 +372,14 @@ jobs:
               -resultBundlePath TestResults.xcresult 2>&1 | tee test.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (EXECUTE )?(SUCCEEDED|FAILED)|crashed" || true
           done
           grep -E "error:|Test Case .*failed|failed - " test.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
+          kill "$(cat hangwatch.pid)" 2>/dev/null || true
+          grep -c "HANG|" hangwatch.log 2>/dev/null | sed 's/^/HANG| samples with a busy main thread: /' || true
           grep -qE "TEST (EXECUTE )?SUCCEEDED" test.log || { echo "== last lines"; tail -60 test.log; exit 1; }
+      # The app's main thread stacks whenever it was busy (see .github/tools/hangwatch.sh) — published even on a pass.
+      - name: Publish main-thread hangs
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: '[ -d hangs ] && [ -n "$(ls hangs)" ] && bash ../.github/publish-log.sh "ios-hang-${{ matrix.part }}" hangs || echo "no hangs recorded"'
       # A failed UI test keeps its screenshots, so what the screen really showed can be looked at, not guessed.
       - name: Keep failure screenshots
         if: failure()
