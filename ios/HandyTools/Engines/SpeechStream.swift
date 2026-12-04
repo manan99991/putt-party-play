@@ -148,6 +148,10 @@ import AVFoundation
               let conv = AVAudioConverter(from: input, to: fmt) else { return false }
         let a = SpeechAnalyzer(modules: [t])
         let (stream, cont) = AsyncStream<AnalyzerInput>.makeStream()
+        // The words people use with Tenzy, so they're heard right in any accent ("PDF", "Excel", "WhatsApp", "receipt"…).
+        let context = AnalysisContext()
+        context.contextualStrings[.general] = SpeechStream.vocabulary
+        try? await a.setContext(context)
         do { try await a.start(inputSequence: stream) } catch { cont.finish(); return false }
         analyzer = a; feed = cont; converter = conv; target = fmt; onDevice = true
         generation += 1
@@ -179,6 +183,15 @@ import AVFoundation
         analyzer = nil
         reader?.cancel(); reader = nil
     }
+
+    /// The app's own words and the names of things people ask it to do, given to the transcriber as likely words.
+    static let vocabulary = ["Tenzy", "PDF", "PDFs", "Excel", "spreadsheet", "CSV", "WhatsApp", "iMessage", "Instagram", "TikTok",
+        "Reels", "YouTube Shorts", "Gmail", "Outlook", "iCloud", "Google Drive", "Dropbox", "receipt", "receipts", "invoice", "invoices",
+        "screenshot", "screenshots", "watermark", "passport photo", "QR code", "Wi-Fi", "ringtone", "GIF", "HEIC", "JPEG", "PNG",
+        "MP3", "M4A", "MOV", "MP4", "megabytes", "MB", "KB", "collage", "sticker", "meme", "cut-out", "remove background",
+        "transcribe", "translate", "summarize", "summarise", "to-do list", "reminder", "reminders", "calendar", "contacts", "vCard",
+        "business card", "mileage", "expense sheet", "every morning", "every evening", "every Monday", "last 24 hours", "today's date",
+        "email address", "phone number", "shrink", "compress", "redact", "blur faces", "strip location", "metadata", "autorun", "helper"]
 
     /// A mic buffer in the transcriber's format.
     nonisolated static func convert(_ b: AVAudioPCMBuffer, with c: AVAudioConverter, to f: AVAudioFormat) -> AVAudioPCMBuffer? {

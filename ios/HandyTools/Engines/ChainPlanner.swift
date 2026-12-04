@@ -9,7 +9,9 @@ import FoundationModels
 /// a description can never run anything that isn't already in the app.
 enum ChainPlanner {
     /// `guessed`: the words didn't say enough to be sure, so this is the closest sensible tool rather than an exact match.
-    struct Plan { let chain: Chain; let usedModel: Bool; var guessed = false }
+    struct Plan { let chain: Chain; let usedModel: Bool; var guessed = false; var cannotDo: [String] = [] }
+    /// What the model said it couldn't do on its last plan (shown with the request-it button).
+    @MainActor static var modelGaps: [String] = []
 
     /// The rules go first: they are the same on every phone and understand misspelt and half-finished requests. Only
     /// when they are unsure does the on-device model get a try, and if it has nothing either, the best guess is used.
@@ -29,7 +31,7 @@ enum ChainPlanner {
         if #available(iOS 26.0, *), var c = await modelPlan(PlannerWords.tidy(text)),
            !PlanCheck.startConflict(text, c), PlanCheck.score(text, c) >= (g.map { PlanCheck.score(text, $0.chain) } ?? Int.min) {
             c.name = ChainText.toolName(ask: text, chain: c)
-            return Plan(chain: c, usedModel: true)
+            return Plan(chain: c, usedModel: true, cannotDo: await MainActor.run { modelGaps })
         }
         #endif
         // A tool that starts from the wrong kind of thing is never offered as a guess: the person is told what can't be done.
@@ -458,17 +460,24 @@ enum ChainPlanner {
     @Generable struct PlannedChain {
         @Guide(description: "A short name for the tool, under 30 characters") var name: String
         @Guide(description: "The steps in order, at most 6", .count(1...6)) var steps: [PlannedStep]
+        @Guide(description: "How the result leaves the phone: share, mail, message, or none") var ending: String
+        @Guide(description: "Things the person asked for that no block can do, each in a few plain words; empty when everything is covered") var cannotDo: [String]
     }
 
     @available(iOS 26.0, *)
     private static func modelPlan(_ ask: String) async -> Chain? {
         guard case .available = SystemLanguageModel.default.availability else { return nil }
-        let list = Block.allCases.map { "\($0.rawValue): takes \($0.takes.label), gives \($0.gives.label)" }.joined(separator: "\n")
+        // 4 Dec (Manan: "a brain that knows what we can do"): every block with what it actually does, so the model maps the
+        // request to real capabilities, picks how it ends, and names honestly anything no block can do.
+        let list = Block.allCases.map { "\($0.rawValue): \($0.does) (takes \($0.takes.label), gives \($0.gives.label))" }.joined(separator: "\n")
         let session = LanguageModelSession(instructions: """
-        You design small tools for a phone app by chaining the app's built-in blocks. Use only these block ids, \
-        each step must be able to accept what the previous step gives:
+        You design small tools for a phone app by chaining the app's built-in blocks. People describe what they want in \
+        everyday words, sometimes long, rambling or with speech-to-text mistakes: work out what they really mean. \
+        Use only these block ids; each step must accept what the previous step gives:
         \(list)
-        Prefer the fewest steps. Never invent a block id.
+        Cover as much of the request as the blocks allow, in the fewest steps. Never invent a block id. If they want the \
+        result emailed or texted, set ending to mail or message. List in cannotDo anything they asked for that these \
+        blocks cannot do, in plain words.
         """)
         guard let out = try? await session.respond(to: ask, generating: PlannedChain.self).content else { return nil }
         var steps: [ChainStep] = []
@@ -484,7 +493,16 @@ enum ChainPlanner {
             }
             steps.append(st)
         }
-        return validated(Chain(id: UUID().uuidString, name: String(out.name.prefix(34)), steps: steps))
+        guard var c = validated(Chain(id: UUID().uuidString, name: String(out.name.prefix(34)), steps: steps)) else { return nil }
+        switch out.ending.lowercased() {
+        case "mail", "email": c.finish = ChainFinish(kind: .mail, to: "")
+        case "message", "text", "sms": c.finish = ChainFinish(kind: .message, to: "")
+        default: c.finish = ending(ask)
+        }
+        c.schedule = c.schedule ?? timing(ask)
+        let gaps = out.cannotDo.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+        await MainActor.run { modelGaps = gaps }
+        return c
     }
     #endif
 }

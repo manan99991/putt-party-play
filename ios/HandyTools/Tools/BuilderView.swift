@@ -1844,7 +1844,8 @@ struct BuilderView: View {
     /// Open the editor on a planned tool, with an honest note of what it covers and what it can't do.
     private func openPlanned(_ p: ChainPlanner.Plan, ask request: String) {
         let r = PlanCheck.report(request, p.chain)
-        editGood = r.good; editGaps = r.gaps; editAsk = request
+        // The model's own list of what it couldn't do joins the rules' list, each said once.
+        editGood = r.good; editGaps = r.gaps + p.cannotDo.filter { g in !r.gaps.contains { $0.lowercased() == g.lowercased() } }; editAsk = request
         // Said back before it's saved (28 Nov, Manan): what the request was read as, then the tool below it.
         let read = PlanCheck.understood(request)
         let guess = p.guessed ? "This is my best guess. Change, add or remove any step before you save." : nil
