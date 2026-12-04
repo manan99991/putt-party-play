@@ -169,7 +169,7 @@ enum Guide {
         case "collage", "animate": return count > 1 ? "together" : "fun"
         case "celebrate": return "fun"
         case "comicstrip": return count > 1 ? "together" : "fun"
-        case "sticker", "faceemoji": return "fun"
+        case "sticker", "faceemoji", "scenes": return "fun"
         case "scrub", "fitit": return "share"
         case "menu": return "read"
         case "identify": return "read"

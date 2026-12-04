@@ -55008,5 +55008,315 @@
   "ja": "おもしろい話を考えています…",
   "pt": "Escrevendo uma história engraçada…",
   "zh": "正在编一个搞笑故事…"
+ },
+ "Another one": {
+  "de": "Noch eins",
+  "es": "Otra",
+  "fr": "Une autre",
+  "hi": "एक और",
+  "it": "Un'altra",
+  "ja": "もう一枚",
+  "pt": "Outra",
+  "zh": "再来一张"
+ },
+ "Make it move": {
+  "de": "In Bewegung bringen",
+  "es": "Dale movimiento",
+  "fr": "Fais-la bouger",
+  "hi": "इसे चलाएँ",
+  "it": "Falla muovere",
+  "ja": "動かす",
+  "pt": "Dê movimento",
+  "zh": "让它动起来"
+ },
+ "Surprise me": {
+  "de": "Überrasch mich",
+  "es": "Sorpréndeme",
+  "fr": "Surprends-moi",
+  "hi": "सरप्राइज़ करें",
+  "it": "Sorprendimi",
+  "ja": "おまかせ",
+  "pt": "Me surpreenda",
+  "zh": "给我惊喜"
+ },
+ "This needs Apple Intelligence turned on (Settings › Apple Intelligence & Siri) on an iPhone 15 Pro or newer.": {
+  "de": "Dafür muss Apple Intelligence an sein (Einstellungen › Apple Intelligence & Siri), auf iPhone 15 Pro oder neuer.",
+  "es": "Necesita Apple Intelligence activado (Ajustes › Apple Intelligence y Siri) en un iPhone 15 Pro o posterior.",
+  "fr": "Nécessite Apple Intelligence activé (Réglages › Apple Intelligence et Siri) sur iPhone 15 Pro ou plus récent.",
+  "hi": "इसके लिए iPhone 15 Pro या नए पर Apple Intelligence चालू होना चाहिए (सेटिंग्स › Apple Intelligence और Siri)।",
+  "it": "Serve Apple Intelligence attiva (Impostazioni › Apple Intelligence e Siri) su iPhone 15 Pro o successivi.",
+  "ja": "iPhone 15 Pro以降でApple Intelligenceをオンにする必要があります（設定›Apple IntelligenceとSiri）。",
+  "pt": "Precisa da Apple Intelligence ativada (Ajustes › Apple Intelligence e Siri) num iPhone 15 Pro ou mais recente.",
+  "zh": "需要在 iPhone 15 Pro 或更新机型上开启 Apple 智能（设置 › Apple 智能与 Siri）。"
+ },
+ "Choose a photo of someone": {
+  "de": "Foto von jemandem wählen",
+  "es": "Elige una foto de alguien",
+  "fr": "Choisis une photo de quelqu'un",
+  "hi": "किसी की फ़ोटो चुनें",
+  "it": "Scegli la foto di qualcuno",
+  "ja": "人の写真を選ぶ",
+  "pt": "Escolha a foto de alguém",
+  "zh": "选一张人物照片"
+ },
+ "Drawing your scene…": {
+  "de": "Deine Szene wird gezeichnet…",
+  "es": "Dibujando tu escena…",
+  "fr": "Dessin de ta scène…",
+  "hi": "आपका सीन बन रहा है…",
+  "it": "Disegno la tua scena…",
+  "ja": "シーンを描いています…",
+  "pt": "Desenhando sua cena…",
+  "zh": "正在绘制你的场景…"
+ },
+ "Action": {
+  "de": "Action",
+  "es": "Acción",
+  "fr": "Action",
+  "hi": "एक्शन",
+  "it": "Azione",
+  "ja": "アクション",
+  "pt": "Ação",
+  "zh": "动作"
+ },
+ "Romantic": {
+  "de": "Romantisch",
+  "es": "Romántico",
+  "fr": "Romantique",
+  "hi": "रोमांटिक",
+  "it": "Romantico",
+  "ja": "ロマンチック",
+  "pt": "Romântico",
+  "zh": "浪漫"
+ },
+ "Scary": {
+  "de": "Gruselig",
+  "es": "Miedo",
+  "fr": "Effrayant",
+  "hi": "डरावना",
+  "it": "Pauroso",
+  "ja": "こわい",
+  "pt": "Assustador",
+  "zh": "恐怖"
+ },
+ "Famous": {
+  "de": "Berühmt",
+  "es": "Famoso",
+  "fr": "Célèbre",
+  "hi": "मशहूर",
+  "it": "Famoso",
+  "ja": "有名人",
+  "pt": "Famoso",
+  "zh": "成名"
+ },
+ "On the toilet": {
+  "de": "Auf dem Klo",
+  "es": "En el váter",
+  "fr": "Aux toilettes",
+  "hi": "टॉयलेट पर",
+  "it": "Sul water",
+  "ja": "トイレで",
+  "pt": "No banheiro",
+  "zh": "在马桶上"
+ },
+ "In jail": {
+  "de": "Im Knast",
+  "es": "En la cárcel",
+  "fr": "En prison",
+  "hi": "जेल में",
+  "it": "In prigione",
+  "ja": "刑務所で",
+  "pt": "Na cadeia",
+  "zh": "在监狱"
+ },
+ "Chased by a bull": {
+  "de": "Vom Stier gejagt",
+  "es": "Perseguido por un toro",
+  "fr": "Poursuivi par un taureau",
+  "hi": "सांड के पीछे पड़ने पर",
+  "it": "Inseguito da un toro",
+  "ja": "牛に追われる",
+  "pt": "Fugindo de um touro",
+  "zh": "被公牛追"
+ },
+ "Wanted poster": {
+  "de": "Steckbrief",
+  "es": "Cartel de se busca",
+  "fr": "Avis de recherche",
+  "hi": "वांटेड पोस्टर",
+  "it": "Manifesto ricercato",
+  "ja": "指名手配",
+  "pt": "Cartaz de procurado",
+  "zh": "通缉令"
+ },
+ "Sumo wrestler": {
+  "de": "Sumoringer",
+  "es": "Luchador de sumo",
+  "fr": "Lutteur de sumo",
+  "hi": "सूमो पहलवान",
+  "it": "Lottatore di sumo",
+  "ja": "力士",
+  "pt": "Lutador de sumô",
+  "zh": "相扑手"
+ },
+ "As a baby": {
+  "de": "Als Baby",
+  "es": "De bebé",
+  "fr": "En bébé",
+  "hi": "बच्चे के रूप में",
+  "it": "Da neonato",
+  "ja": "赤ちゃんに",
+  "pt": "Como bebê",
+  "zh": "变成宝宝"
+ },
+ "Flying a plane": {
+  "de": "Fliegt ein Flugzeug",
+  "es": "Pilotando un avión",
+  "fr": "Aux commandes d'un avion",
+  "hi": "हवाई जहाज़ उड़ाते",
+  "it": "Pilota un aereo",
+  "ja": "飛行機を操縦",
+  "pt": "Pilotando um avião",
+  "zh": "开飞机"
+ },
+ "This is fine": {
+  "de": "Alles gut",
+  "es": "Todo bien",
+  "fr": "Tout va bien",
+  "hi": "सब ठीक है",
+  "it": "Va tutto bene",
+  "ja": "大丈夫",
+  "pt": "Está tudo bem",
+  "zh": "没事的"
+ },
+ "Shark chase": {
+  "de": "Haijagd",
+  "es": "Persecución de tiburón",
+  "fr": "Poursuite de requin",
+  "hi": "शार्क से भागना",
+  "it": "Inseguito da uno squalo",
+  "ja": "サメから逃げる",
+  "pt": "Fugindo do tubarão",
+  "zh": "被鲨鱼追"
+ },
+ "Dinosaur run": {
+  "de": "Dino-Flucht",
+  "es": "Huida del dinosaurio",
+  "fr": "Fuite devant un dino",
+  "hi": "डायनासोर से भागना",
+  "it": "Fuga dal dinosauro",
+  "ja": "恐竜から逃げる",
+  "pt": "Fuga do dinossauro",
+  "zh": "躲恐龙"
+ },
+ "Superhero": {
+  "de": "Superheld",
+  "es": "Superhéroe",
+  "fr": "Super-héros",
+  "hi": "सुपरहीरो",
+  "it": "Supereroe",
+  "ja": "スーパーヒーロー",
+  "pt": "Super-herói",
+  "zh": "超级英雄"
+ },
+ "In space": {
+  "de": "Im Weltall",
+  "es": "En el espacio",
+  "fr": "Dans l'espace",
+  "hi": "अंतरिक्ष में",
+  "it": "Nello spazio",
+  "ja": "宇宙で",
+  "pt": "No espaço",
+  "zh": "在太空"
+ },
+ "Candlelit dinner": {
+  "de": "Candlelight-Dinner",
+  "es": "Cena con velas",
+  "fr": "Dîner aux chandelles",
+  "hi": "कैंडललाइट डिनर",
+  "it": "Cena a lume di candela",
+  "ja": "キャンドルディナー",
+  "pt": "Jantar à luz de velas",
+  "zh": "烛光晚餐"
+ },
+ "In Paris": {
+  "de": "In Paris",
+  "es": "En París",
+  "fr": "À Paris",
+  "hi": "पेरिस में",
+  "it": "A Parigi",
+  "ja": "パリで",
+  "pt": "Em Paris",
+  "zh": "在巴黎"
+ },
+ "The proposal": {
+  "de": "Der Antrag",
+  "es": "La propuesta",
+  "fr": "La demande",
+  "hi": "प्रपोज़",
+  "it": "La proposta",
+  "ja": "プロポーズ",
+  "pt": "O pedido",
+  "zh": "求婚"
+ },
+ "Haunted house": {
+  "de": "Spukhaus",
+  "es": "Casa encantada",
+  "fr": "Maison hantée",
+  "hi": "भूतिया घर",
+  "it": "Casa infestata",
+  "ja": "お化け屋敷",
+  "pt": "Casa assombrada",
+  "zh": "鬼屋"
+ },
+ "Vampire": {
+  "de": "Vampir",
+  "es": "Vampiro",
+  "fr": "Vampire",
+  "hi": "वैम्पायर",
+  "it": "Vampiro",
+  "ja": "吸血鬼",
+  "pt": "Vampiro",
+  "zh": "吸血鬼"
+ },
+ "Red carpet": {
+  "de": "Roter Teppich",
+  "es": "Alfombra roja",
+  "fr": "Tapis rouge",
+  "hi": "रेड कार्पेट",
+  "it": "Red carpet",
+  "ja": "レッドカーペット",
+  "pt": "Tapete vermelho",
+  "zh": "红毯"
+ },
+ "Rock star": {
+  "de": "Rockstar",
+  "es": "Estrella de rock",
+  "fr": "Rock star",
+  "hi": "रॉक स्टार",
+  "it": "Rockstar",
+  "ja": "ロックスター",
+  "pt": "Astro do rock",
+  "zh": "摇滚明星"
+ },
+ "Won the lottery": {
+  "de": "Lotto gewonnen",
+  "es": "Ganó la lotería",
+  "fr": "A gagné au loto",
+  "hi": "लॉटरी जीती",
+  "it": "Ha vinto alla lotteria",
+  "ja": "宝くじに当選",
+  "pt": "Ganhou na loteria",
+  "zh": "中彩票"
+ },
+ "Desert island": {
+  "de": "Einsame Insel",
+  "es": "Isla desierta",
+  "fr": "Île déserte",
+  "hi": "सुनसान टापू",
+  "it": "Isola deserta",
+  "ja": "無人島",
+  "pt": "Ilha deserta",
+  "zh": "荒岛"
  }
 }

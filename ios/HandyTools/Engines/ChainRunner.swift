@@ -1068,7 +1068,6 @@ enum ChainTemplates {
         Chain(id: "sticker-maker", name: "Turn a photo into a sticker", steps: [ChainStep(block: .sticker)]),
         Chain(id: "emoji-faces", name: "Put an emoji over every face", steps: [ChainStep(block: .emojiFaces, settings: ["emoji": ChainText.faceEmojis[0]])]),
         Chain(id: "meme", name: "Make a meme", steps: [ChainStep(block: .meme, settings: ["top": "", "bottom": ""])]),
-        Chain(id: "emoji-mosaic", name: "Turn a photo into emoji art", steps: [ChainStep(block: .emojiMosaic)]),
         Chain(id: "video-celebrate", name: "Decorate a video for a celebration", steps: [ChainStep(block: .videoCelebrate, settings: ["theme": "", "text": ""])], blurb: "The next festival coming up (or any you pick) — snow, fireworks, diyas, lanterns — with its greeting placed clear of faces."),
         Chain(id: "video-post", name: "Post a video to TikTok, Reels or Shorts", steps: [ChainStep(block: .postTo, settings: ["platform": "tiktok"])]),
         Chain(id: "video-boomerang", name: "Make a boomerang GIF from a video", steps: [ChainStep(block: .videoLoop, settings: ["style": "snap"])]),

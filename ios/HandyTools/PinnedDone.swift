@@ -22,7 +22,6 @@ struct PinnedDone: ViewModifier {
         // underneath it.
         VStack(spacing: 0) {
                 HStack {
-                    Spacer(minLength: 0)
                     Button {
                         taps += 1
                         action()
@@ -31,14 +30,19 @@ struct PinnedDone: ViewModifier {
                             if onScreen { NotificationCenter.default.post(name: .closeTopPage, object: nil) }
                         }
                     } label: {
-                        Text(L(title)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.accent)
-                            .padding(.horizontal, 18).frame(minHeight: 44)
-                            .background(.ultraThinMaterial, in: Capsule())
-                            .contentShape(Capsule())
+                        // 4 Dec (Manan: "one shows Done and the other a back arrow — be consistent"): the same round back
+                        // arrow as every tool page, top left. Still reads "Done" to VoiceOver and the UI tests.
+                        Image(systemName: "chevron.left").font(.system(size: 20, weight: .semibold)).foregroundStyle(HandyColor.textPrimary)
+                            .frame(width: 52, height: 52)
+                            .background(.regularMaterial, in: Circle())
+                            .overlay(Circle().stroke(HandyColor.border, lineWidth: 0.5))
+                            .shadow(color: .black.opacity(0.08), radius: 6, y: 2)
+                            .contentShape(Circle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(L(title))
                     .accessibilityValue(Launch.uitest ? "taps \(taps) touches \(touches)" : "")
+                    Spacer(minLength: 0)
                 }
                 .padding(.horizontal, HandySpacing.gutter).padding(.vertical, 6)
                 .simultaneousGesture(DragGesture(minimumDistance: 0).onEnded { _ in if Launch.uitest { touches += 1 } })

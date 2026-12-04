@@ -206,6 +206,7 @@ struct Tool: Identifiable {
     Tool(id: "animate",    name: "Animate",          blurb: "Turn photos into a video", icon: "play.rectangle.on.rectangle.fill",          page: 7, asset: "tool_studio", keywords: ["animate","animation","slideshow","reel","reels","tiktok","shorts","story","ken burns","polaroid","film strip","cube","boomerang","photo video","video from photos","montage","collage video"]),
     Tool(id: "collage",    name: "Collage",          blurb: "Lay photos out in one picture",   icon: "rectangle.3.group.fill",              page: 7, asset: "tool_stitch", keywords: ["collage","photo collage","grid","mosaic","photo strip","layout","combine photos","story collage","photo grid","moodboard"]),
     Tool(id: "faceemoji",  name: "Face Emoji",       blurb: "Hide faces with emoji",  icon: "face.smiling.inverse",                page: 7, asset: "tool_scrub", keywords: ["face emoji","emoji face","cover faces","hide faces","hide kids faces","kids","children","blur faces","privacy photo","emoji over face","sticker face"]),
+    Tool(id: "scenes",     name: "Put Me In…",       blurb: "Put anyone in a funny scene", icon: "theatermasks.fill", page: 7, keywords: ["put me in","scene","funny","cartoon","jail","plane","toilet","bull","superhero","romantic","scary","fire","astronaut","face swap","situation","prank"]),
     Tool(id: "comicstrip", name: "Comic Strip",      blurb: "Turn photos into a comic", icon: "text.bubble.fill", page: 7, asset: "tool_studio", keywords: ["comic","comic strip","cartoon","speech bubble","manga","panels","inked","funny","meme strip","storyboard"]),
     Tool(id: "sticker",    name: "Sticker Maker",    blurb: "Turn a photo into a sticker",       icon: "scissors",                            page: 7, asset: "tool_studio", keywords: ["sticker","sticker maker","make a sticker","stickers","cut out","imessage sticker","whatsapp sticker","cutout sticker","pet sticker"]),
     Tool(id: "audioconvert", name: "Audio Convert",  blurb: "Change a recording's file type",  icon: "arrow.left.arrow.right.circle.fill",                       page: 5, asset: "tool_audiolab", keywords: ["audio convert","audio converter","audio format","convert audio","extract audio","audio from video","video to audio","m4a","wav","aiff","caf","aac","mp3 to m4a","change audio format","sound file","audio file","music file"]),
@@ -452,6 +453,7 @@ struct ToolDestination: View {
         case "collage": CollageView()
         case "faceemoji": FaceEmojiView()
         case "comicstrip": ComicStripView()
+        case "scenes": SceneSwapView()
         case "sticker": StickerMakerView()
         case "medreminder": MedRemindersView()
         case "daydiary": DayDiaryView()
