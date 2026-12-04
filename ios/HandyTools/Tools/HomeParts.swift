@@ -62,10 +62,11 @@ struct TryCard: View {
         }
         .padding(.horizontal, HandySpacing.s12).padding(.vertical, 10)
         .frame(maxWidth: .infinity, minHeight: height, alignment: .leading)
-        .background(
-            LinearGradient(colors: [tint.opacity(0.12), tint.opacity(0.04)], startPoint: .leading, endPoint: .trailing)
-                .background(HandyColor.surface),
-            in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .background {
+            RoundedRectangle(cornerRadius: 20, style: .continuous).fill(HandyColor.surface)
+                .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .fill(LinearGradient(colors: [tint.opacity(0.12), tint.opacity(0.04)], startPoint: .leading, endPoint: .trailing)))
+        }
         .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(tint.opacity(0.18), lineWidth: 1))
         .shadow(color: .black.opacity(0.05), radius: 8, y: 3)
         .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
