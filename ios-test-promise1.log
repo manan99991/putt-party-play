@@ -1,24 +1,6 @@
 == promise1 (results)
-<unknown>:0: error: -[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact] : Failed to get matching snapshots: Timed out while evaluating UI query.
-Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' failed (264.180 seconds).
-<unknown>:0: error: -[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive] : Application 'com.tenzy.toolkit' does not have a process ID
-Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' failed (235.079 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' passed (105.039 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' passed (32.200 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' passed (23.823 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' passed (24.192 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' passed (23.158 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling]' passed (19.063 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testInvoiceOpensFromBusinessMakesAPDFAndWaitsUntilPaid]' passed (30.626 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testPortalPDFShowsItsSizeCheck]' passed (36.071 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce]' passed (27.835 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testReceiptTestRunKeepsTheAppAnswering]' passed (50.934 seconds).
-DIAG| share sheet still open after close attempt 1 (table-csv)
-DIAG| after table-csv round 1: Done exists=true hittable=true; button hittable=false
-Test Case '-[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay]' passed (71.749 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testTappingNearAPhotosEdgePicksThatPhoto]' passed (113.581 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testVideoEffectsPreviewIsNeverABlackBox]' passed (81.372 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' passed (20.406 seconds).
-	 Executed 16 tests, with 2 failures (0 unexpected) in 1159.306 (1159.368) seconds
-	 Executed 16 tests, with 2 failures (0 unexpected) in 1159.306 (1159.369) seconds
-	 Executed 16 tests, with 2 failures (0 unexpected) in 1159.306 (1159.371) seconds
+<unknown>:0: error: -[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact] : Failed to get matching snapshots: Unable to perform work on main run loop, process main thread busy for 30.0s
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' failed (260.251 seconds).
+	 Executed 1 test, with 1 failure (0 unexpected) in 260.251 (260.289) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 260.251 (260.290) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 260.251 (260.294) seconds
