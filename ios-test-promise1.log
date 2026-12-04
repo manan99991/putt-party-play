@@ -1,25 +1,27 @@
 == promise1 (results)
-<unknown>:0: error: -[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact] : Failed to get matching snapshots: Unable to perform work on main run loop, process main thread busy for 30.0s
-Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' failed (282.649 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' passed (39.279 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' passed (98.021 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' passed (198.419 seconds).
-<unknown>:0: error: -[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult] : Failed to failed to compute hit point for Button, {{inf, inf}, {0.0, 0.0}}, identifier: 'first-try', label: 'See it work in 10 seconds': Activation point invalid and no suggested hit points based on element frame. (Underlying Error: Activation point invalid and no suggested hit points based on element frame)
-Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' failed (83.870 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' passed (30.015 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' passed (27.151 seconds).
-<unknown>:0: error: -[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling] : Failed to determine hittability of "home-autoruns" Button: Activation point invalid and no suggested hit points based on element frame
-Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling]' failed (47.752 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testInvoiceOpensFromBusinessMakesAPDFAndWaitsUntilPaid]' passed (34.728 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testPortalPDFShowsItsSizeCheck]' passed (38.378 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce]' passed (28.121 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testReceiptTestRunKeepsTheAppAnswering]' passed (46.354 seconds).
+<unknown>:0: error: -[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact] : Failed to get matching snapshots: Timed out while evaluating UI query.
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' failed (395.502 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' passed (30.838 seconds).
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:795: error: -[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool] : XCTAssertTrue failed - try-pdfsign tile missing
+<unknown>:0: error: -[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool] : Failed to tap "try-pdfsign" Any: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"try-pdfsign" IN identifiers'`, given input App element pid: 11014
+Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' failed (60.002 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' passed (30.168 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' passed (28.187 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' passed (23.094 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' passed (22.255 seconds).
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:1165: error: -[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling] : XCTAssertTrue failed - the daily-autoruns card is cut off — Home is taller than the screen
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:1166: error: -[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling] : XCTAssertLessThanOrEqual failed: ("669.3333333333333") is greater than ("638.0") - the daily-autoruns card runs under the tab bar
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:1170: error: -[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling] : XCTAssertEqualWithAccuracy failed: ("507.6666666666666") is not equal to ("599.3333333333333") +/- ("1.0") - Home scrolled — it should fit the screen and stay put
+Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling]' failed (25.315 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testInvoiceOpensFromBusinessMakesAPDFAndWaitsUntilPaid]' passed (43.766 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testPortalPDFShowsItsSizeCheck]' passed (41.959 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce]' passed (32.427 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testReceiptTestRunKeepsTheAppAnswering]' passed (46.799 seconds).
 DIAG| after table-csv round 1: Done exists=true hittable=true; button hittable=true
-Test Case '-[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay]' passed (43.091 seconds).
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:587: error: -[HandyToolsUITests.PromiseTests testTappingNearAPhotosEdgePicksThatPhoto] : XCTAssertGreaterThanOrEqual failed: ("0") is less than ("6") - the six tall pictures should be on screen
-Test Case '-[HandyToolsUITests.PromiseTests testTappingNearAPhotosEdgePicksThatPhoto]' failed (28.032 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testVideoEffectsPreviewIsNeverABlackBox]' passed (40.741 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' passed (24.633 seconds).
-	 Executed 16 tests, with 4 failures (0 unexpected) in 1091.234 (1091.292) seconds
-	 Executed 16 tests, with 4 failures (0 unexpected) in 1091.234 (1091.297) seconds
-	 Executed 16 tests, with 4 failures (0 unexpected) in 1091.234 (1091.300) seconds
+Test Case '-[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay]' passed (79.996 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testTappingNearAPhotosEdgePicksThatPhoto]' passed (102.521 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testVideoEffectsPreviewIsNeverABlackBox]' passed (68.125 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' passed (23.109 seconds).
+	 Executed 16 tests, with 6 failures (0 unexpected) in 1054.062 (1054.105) seconds
+	 Executed 16 tests, with 6 failures (0 unexpected) in 1054.062 (1054.107) seconds
+	 Executed 16 tests, with 6 failures (0 unexpected) in 1054.062 (1054.109) seconds
