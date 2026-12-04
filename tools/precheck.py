@@ -187,7 +187,7 @@ for f, s in code.items():
     for m in re.finditer(r'\.handoff\("(\w+)"\)', s):
         tid = m.group(1)
         # Folded into another tool (4 Dec audit): reached from that tool's "Also in this tool", not offered on their own.
-        if tid not in offered and tid not in ("audiocompress", "audioconvert", "funny"):
+        if tid not in offered and tid not in ("funny",):
             bad.append(f"{os.path.basename(f)}: the {tid} tool takes a hand-off but ToolHandoff.tools never offers it")
 # A tool whose own picker opens videos must take a video handed over, and be offered for videos.
 app = open(os.path.join(ios, "HandyTools", "App.swift")).read()
@@ -198,8 +198,6 @@ for f, s in code.items():
         tid = view_id.get(v)
         # Soundboard on a video: "Give a video a funny voice" does it with every voice and puts the voice back on the video.
         if not tid or tid == "soundboard": continue
-        # Folded into another tool (4 Dec audit): Fit Under a Limit shrinks the sound, File Opener/Format Fixer convert it.
-        if tid in ("audiocompress", "audioconvert") and f'.handoff("{tid}")' in s: continue
         if f'.handoff("{tid}")' not in s:
             bad.append(f"{os.path.basename(f)}: {tid} opens videos from its own picker but can't take the video someone is already holding (.handoff)")
         elif tid not in lists.get("video", []):

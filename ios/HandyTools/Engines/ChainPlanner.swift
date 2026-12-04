@@ -350,7 +350,7 @@ enum ChainPlanner {
         // 4 Dec (Manan, by voice): "scan my photos from the last 24 hours, find the receipts, each receipt as one row in
         // an Excel file named with today's date, then email it" — receipts into rows is the expense sheet, not a table.
         if has(["expense sheet", "expense log", "ledger", "running list", "running sheet", "monthly sheet"])
-            || (has(["receipt"]) && has([" row", "excel", "spreadsheet", " sheet", "csv"])) {
+            || (has(["receipt"]) && has([" rows", "excel", "spreadsheet", " sheet", "csv"])) {
             if wantsPhotoInput || has(["receipt"]) { steps.append(ChainStep(block: .readText)) }
             steps.append(ChainStep(block: .expenseRow))
             steps.append(ChainStep(block: .addToList, settings: ["list": RunningList.defaultName]))

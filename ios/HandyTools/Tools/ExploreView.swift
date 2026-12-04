@@ -16,6 +16,7 @@ struct ExploreView: View {
         ("Help me think", 9),
         ("Reminders", 8),
         ("Animate & create", 7),
+        ("Fun with photos", 10),
         ("Scan, read & organize", 2),
         ("Everyday, sensors & accessibility", 3),
         ("Documents & PDF", 4),

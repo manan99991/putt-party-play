@@ -86,7 +86,7 @@ final class ChainRowTests: XCTestCase {
 
 final class ChainTemplateTests: XCTestCase {
     func testTwentyEightTemplatesAllValidAndUnique() {
-        XCTAssertEqual(ChainTemplates.all.count, 96)   // 26 Nov: + the four new voices
+        XCTAssertEqual(ChainTemplates.all.count, 95)   // 4 Dec: the emoji mosaic is gone (Put Me In… does that job)
         XCTAssertEqual(Set(ChainTemplates.all.map(\.id)).count, ChainTemplates.all.count)
     }
     func testShareRoundTripAndRejectsJunk() throws {
@@ -795,12 +795,12 @@ final class IntroTests: XCTestCase {
         XCTAssertFalse(video.isEmpty); XCTAssertTrue(video.allSatisfy { $0.steps.first?.block.takes == .video })
         let sound = BuilderIntro.starters(for: .audio), pdf = BuilderIntro.starters(for: .pdf)
         XCTAssertFalse(sound.isEmpty); XCTAssertFalse(pdf.isEmpty)
-        XCTAssertEqual(photo.count + text.count + video.count + sound.count + pdf.count, ChainTemplates.all.count)
-        XCTAssertEqual(BuilderIntro.starters(for: nil), ChainTemplates.all)
+        XCTAssertEqual(photo.count + text.count + video.count + sound.count + pdf.count, ChainTemplates.listed.count)
+        XCTAssertEqual(BuilderIntro.starters(for: nil), ChainTemplates.listed)
     }
     @MainActor func testTemplatesAreSentencesInSectionsWithFullJobsFirst() {
         let secs = BuilderIntro.sections()
-        XCTAssertEqual(secs.map { $0.chains.count }.reduce(0, +), ChainTemplates.all.count, "every starter sits in exactly one section")
+        XCTAssertEqual(secs.map { $0.chains.count }.reduce(0, +), ChainTemplates.listed.count, "every starter sits in exactly one section")
         for sec in secs {
             let jobs = sec.chains.map { $0.steps.count > 1 || $0.finish != nil }
             XCTAssertEqual(jobs, jobs.sorted { $0 && !$1 }, "\(sec.title): start-to-finish jobs come first")

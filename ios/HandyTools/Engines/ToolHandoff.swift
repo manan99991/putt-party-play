@@ -35,12 +35,12 @@ final class ToolHandoff {
         switch kind {
         case .pdf: return ["pdfsign", "pdfform", "pdfannotate", "pdfredact", "pdfpages", "pdfconvert", "pdfsearchable", "pdfprotect", "fitit", "zipmaker"]
         case .image, .photoFile: return ["scrub", "fitit", "studio", "sticker", "animate", "celebrate", "collage", "faceemoji", "comicstrip", "scenes", "meme", "menu", "cards", "identify", "scan"]
-        case .audio: return ["meetingnotes", "audioclean", "audioedit", "fitit", "audiomix", "audiotags", "zipmaker"]
+        case .audio: return ["meetingnotes", "audioclean", "audioedit", "audiocompress", "audiomix", "audiotags", "audioconvert", "zipmaker"]
         // Every tool that can work on a video, named as a video job (Guide.videoNames): edit it, make it stunning, send it,
         // join or speed it, take its sound out (MP3/M4A, ringtone, cleaned up, trimmed, small) and get its words. precheck
         // fails if a tool that opens videos is missing here. Soundboard is the one left out: on a video, "Give a video a
         // funny voice" does the same with every voice and puts the new voice back on the video.
-        case .video: return ["video", "post", "beatreel", "trailer", "celebrate", "fitit", "audiomix", "ringtone", "audioclean", "audioedit", "meetingnotes"]
+        case .video: return ["video", "post", "beatreel", "trailer", "celebrate", "fitit", "audiomix", "audioconvert", "ringtone", "audioclean", "audioedit", "audiocompress", "meetingnotes"]
         case .file: return ["fileviewer", "zipmaker"]
         case .text: return []
         }

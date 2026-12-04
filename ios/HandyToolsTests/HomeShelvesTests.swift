@@ -116,10 +116,10 @@ final class HomeShelvesTests: XCTestCase {
     /// section that exists, and the obvious ones are where a person would look for them.
     func testEveryReadyMadeFlowSitsUnderOneSection() {
         let ids = Set(HomeShelves.all.map(\.id))
-        for c in ChainTemplates.all {
+        for c in ChainTemplates.listed {
             XCTAssertTrue(ids.contains(HomeShelves.shelf(ofFlow: c)), "\(c.id) → \(HomeShelves.shelf(ofFlow: c)) isn't a section")
         }
-        XCTAssertEqual(HomeShelves.all.map { HomeShelves.flows($0.id).count }.reduce(0, +), ChainTemplates.all.count, "none listed twice or left out")
+        XCTAssertEqual(HomeShelves.all.map { HomeShelves.flows($0.id).count }.reduce(0, +), ChainTemplates.listed.count, "none listed twice or left out")
         func at(_ id: String) -> String? { ChainTemplates.all.first { $0.id == id }.map(HomeShelves.shelf(ofFlow:)) }
         XCTAssertEqual(at("receipt-run"), "day", "a receipt is the day's money, not the camera")
         XCTAssertEqual(at("video-email"), "video")

@@ -136,7 +136,7 @@ enum HomeShelves {
         "scan": "Scan a document", "identify": "What is this?", "procam": "Take better photos", "measure": "Measure a room",
         "qrwifi": "Scan a QR code", "menu": "Read a menu", "cards": "Save a business card",
         "datagrab": "Copy a table", "colorvision": "Tell colors apart",
-        "studio": "Fix a photo", "sticker": "Make a sticker", "collage": "Make a collage", "comicstrip": "Make a comic",
+        "studio": "Fix a photo", "sticker": "Make a sticker", "collage": "Make a collage", "comicstrip": "Make a comic", "scenes": "Put me in a scene", "meme": "Make a meme",
         "scrub": "Hide faces and location", "stitch": "Join screenshots", "formatfix": "Fix files that won't open",
         "memory": "Find a photo", "faceemoji": "Cover faces with emoji",
         "video": "Shrink or trim a video", "celebrate": "Add effects to a video", "post": "Size a video for social", "funny": "Add a funny moment", "beatreel": "Make a reel to the beat", "trailer": "Make a movie trailer",

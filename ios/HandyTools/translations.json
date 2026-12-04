@@ -55438,5 +55438,35 @@
   "ja": "写真に身分証が見つからないため、写真全体に入れました。カードを大きく写して撮ってください。",
   "pt": "Nenhum documento encontrado na foto, então a foto inteira foi marcada. Fotografe com o cartão ocupando quase todo o quadro.",
   "zh": "照片里没有找到证件，所以整张照片都加了标记。拍照时让证件占满画面。"
+ },
+ "Fun with photos": {
+  "de": "Spaß mit Fotos",
+  "es": "Diversión con fotos",
+  "fr": "Fun avec les photos",
+  "hi": "फ़ोटो के साथ मज़ा",
+  "it": "Divertiti con le foto",
+  "ja": "写真で遊ぼう",
+  "pt": "Diversão com fotos",
+  "zh": "照片趣玩"
+ },
+ "Put me in a scene": {
+  "de": "Mich in eine Szene setzen",
+  "es": "Ponme en una escena",
+  "fr": "Me mettre dans une scène",
+  "hi": "मुझे किसी दृश्य में डालें",
+  "it": "Mettimi in una scena",
+  "ja": "シーンに入れる",
+  "pt": "Me colocar numa cena",
+  "zh": "把我放进场景"
+ },
+ "Make a meme": {
+  "de": "Ein Meme machen",
+  "es": "Hacer un meme",
+  "fr": "Créer un mème",
+  "hi": "मीम बनाएं",
+  "it": "Crea un meme",
+  "ja": "ミームを作る",
+  "pt": "Criar um meme",
+  "zh": "做个表情包"
  }
 }

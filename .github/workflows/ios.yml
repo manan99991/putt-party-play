@@ -236,7 +236,7 @@ jobs:
             -only-testing:HandyToolsUITests/ToolFlowTests \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
             -skipPackagePluginValidation -skipMacroValidation \
-            2>&1 | tee flow.log | grep -E "Test Case .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)" || true
+            2>&1 | tee flow.log | grep -E "Test Case .*(passed|failed)|PLANNER-CORPUS|Executed .* test|TEST (SUCCEEDED|FAILED)" || true
           grep -E "Test Case .*failed|failed - " flow.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | sed 's/^/::warning::/' || true
       - name: Publish flow-test log
         if: always()
