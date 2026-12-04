@@ -2,10 +2,15 @@ import Foundation
 import Speech
 import AVFoundation
 
-/// Continuous on-device speech-to-text that runs for as long as you like: it quietly rolls the
-/// recognition request every ~50 s (Apple caps each one at a minute) and stitches the segments, so
-/// Live Captions and Voice → Notes never stop mid-sentence. Nothing leaves the phone when the
-/// language supports on-device recognition.
+/// Continuous on-device speech-to-text that runs for as long as you like. Every mic in Tenzy uses it (the Home ask box,
+/// Voice → Notes, Think it through, Translate, Live Captions, the run screen).
+///
+/// 4 Dec (Manan's recording: a minute of detailed instructions came back as just "Build"): it now listens with Apple's
+/// long-form live transcriber (SpeechAnalyzer + SpeechTranscriber, iOS 26) — the model behind Notes and Voice Memos —
+/// which keeps everything said, through pauses, for as long as you talk. Phones or languages it can't run on use the
+/// older recogniser, which rolls a fresh request on every pause; a late reply from the request it replaced used to cancel
+/// the new one, so whole stretches were lost — replies from an old request are now ignored. Nothing leaves the phone
+/// where on-device recognition exists.
 @MainActor final class SpeechStream: ObservableObject {
     @Published var live = ""              // current segment, updating as you speak
     @Published var committed: [String] = []   // finished segments
@@ -30,6 +35,17 @@ import AVFoundation
     private var rollTimer: Task<Void, Never>?
     private var tapInstalled = false
     private var watch: NSObjectProtocol?
+    /// Which older-recogniser request is current; replies from any earlier one are ignored.
+    private var segment = 0
+
+    // The long-form live transcriber (iOS 26).
+    private var analyzer: SpeechAnalyzer?
+    nonisolated(unsafe) private var feed: AsyncStream<AnalyzerInput>.Continuation?   // read by the realtime audio tap
+    nonisolated(unsafe) private var converter: AVAudioConverter?
+    nonisolated(unsafe) private var target: AVAudioFormat?
+    private var reader: Task<Void, Never>?
+    /// Bumped at every start and stop, so a result arriving after Stop never changes what was kept.
+    private var generation = 0
 
     /// "es" → es-MX on a Mexican phone, es-ES elsewhere; falls back to any region the recogniser offers.
     static func bestLocale(forLanguage code: String) -> Locale {
@@ -59,23 +75,16 @@ import AVFoundation
     }
 
     private func begin() {
-        recognizer = SFSpeechRecognizer(locale: locale)
-        guard let recognizer, recognizer.isAvailable else { errorText = "Speech recognition isn't available for this language right now."; return }
-        onDevice = recognizer.supportsOnDeviceRecognition
         let session = AVAudioSession.sharedInstance()
         // Does another app already hold audio (a call, a recorder, music)? Captured before we activate
         // so we can give an honest message if the mic never frees up.
         let otherAudioBusy = session.isOtherAudioPlaying
-        // Coexist with other audio instead of fighting for the session: .mixWithOthers lets captions
-        // run alongside a call that's on speaker (and never cuts the other app off), and we don't duck
-        // it — ducking would quiet the very audio we're trying to caption.
+        // Coexist with other audio instead of fighting for the session (.mixWithOthers), and don't duck it.
         try? session.setCategory(.playAndRecord, mode: .measurement, options: [.defaultToSpeaker, .allowBluetooth, .mixWithOthers])
         try? session.setActive(true, options: .notifyOthersOnDeactivation)
-        // The input node reports a 0 Hz format for a moment right after activation, and keeps doing so
-        // while another app owns the mic (e.g. a Teams/phone call). Wait briefly for it to come up
-        // rather than dead-ending on the first check — a transient should never make the user retry by hand.
         Task { @MainActor [weak self] in
             guard let self, !self.running else { return }
+            // The input reports 0 Hz for a moment after activation (and while a call owns the mic): wait briefly.
             let input = self.engine.inputNode
             var format = input.outputFormat(forBus: 0)
             var tries = 0
@@ -90,32 +99,105 @@ import AVFoundation
                     : "The microphone didn't start. Close anything else that might be using it (a call or recorder), then tap Start again."
                 return
             }
+            // The best engine first; the older recogniser only where it can't run.
+            let longForm = await self.startTranscriber(from: format)
+            if !longForm {
+                self.recognizer = SFSpeechRecognizer(locale: self.locale)
+                guard let r = self.recognizer, r.isAvailable else {
+                    self.errorText = "Speech recognition isn't available for this language right now."; return
+                }
+                self.onDevice = r.supportsOnDeviceRecognition
+            }
             if !self.tapInstalled {
-                input.installSendableTap(bufferSize: 1024, format: format) { [weak self] buffer, _ in
-                    self?.sink?.append(buffer)
+                input.installSendableTap(bufferSize: 2048, format: format) { [weak self] buffer, _ in
+                    guard let self else { return }
+                    if let feed = self.feed, let c = self.converter, let t = self.target {
+                        if let out = SpeechStream.convert(buffer, with: c, to: t) { feed.yield(AnalyzerInput(buffer: out)) }
+                    } else {
+                        self.sink?.append(buffer)
+                    }
                 }
                 self.tapInstalled = true
             }
             self.engine.prepare()
             do { try self.engine.start() } catch {
                 self.errorText = MicCheck.text(MicCheck.diagnose())
+                self.endTranscriber()
                 return
             }
             self.running = true
-            // A call coming in takes the microphone: stop cleanly and keep what was heard, instead of
-            // sitting on "Listening…" with nothing arriving.
+            // A call coming in takes the microphone: stop cleanly and keep what was heard.
             self.watch = MicCheck.watchInterruptions { [weak self] in
                 guard let self, self.running else { return }
                 self.stop()
                 self.errorText = "A call came in, so listening stopped. Everything heard before it is kept."
             }
-            self.newSegment()
+            if !longForm { self.newSegment() }
         }
+    }
+
+    /// Apple's long-form live transcriber: every word kept through pauses, the words updating as you speak. false when
+    /// this phone or language can't run it (the caller uses the older recogniser).
+    private func startTranscriber(from input: AVAudioFormat) async -> Bool {
+        guard SpeechTranscriber.isAvailable, let lang = await SpeechTranscriber.supportedLocale(equivalentTo: locale) else { return false }
+        let t = SpeechTranscriber(locale: lang, transcriptionOptions: [], reportingOptions: [.volatileResults], attributeOptions: [])
+        do {
+            if let req = try await AssetInventory.assetInstallationRequest(supporting: [t]) { try await req.downloadAndInstall() }
+        } catch { return false }
+        guard let fmt = await SpeechAnalyzer.bestAvailableAudioFormat(compatibleWith: [t]),
+              let conv = AVAudioConverter(from: input, to: fmt) else { return false }
+        let a = SpeechAnalyzer(modules: [t])
+        let (stream, cont) = AsyncStream<AnalyzerInput>.makeStream()
+        do { try await a.start(inputSequence: stream) } catch { cont.finish(); return false }
+        analyzer = a; feed = cont; converter = conv; target = fmt; onDevice = true
+        generation += 1
+        let gen = generation
+        reader = Task { [weak self] in
+            do {
+                for try await r in t.results {
+                    let text = String(r.text.characters)
+                    let final = r.isFinal
+                    await MainActor.run {
+                        guard let self, self.generation == gen else { return }
+                        if final {
+                            let s = text.trimmingCharacters(in: .whitespacesAndNewlines)
+                            if !s.isEmpty { self.committed.append(s) }
+                            self.live = ""
+                        } else {
+                            self.live = text   // the words so far, replaced as the transcriber firms them up
+                        }
+                    }
+                }
+            } catch {}
+        }
+        return true
+    }
+
+    private func endTranscriber() {
+        feed?.finish(); feed = nil; converter = nil; target = nil
+        if let a = analyzer { Task { try? await a.finalizeAndFinishThroughEndOfInput() } }
+        analyzer = nil
+        reader?.cancel(); reader = nil
+    }
+
+    /// A mic buffer in the transcriber's format.
+    nonisolated static func convert(_ b: AVAudioPCMBuffer, with c: AVAudioConverter, to f: AVAudioFormat) -> AVAudioPCMBuffer? {
+        let cap = AVAudioFrameCount(Double(b.frameLength) * f.sampleRate / max(b.format.sampleRate, 1) + 1024)
+        guard let out = AVAudioPCMBuffer(pcmFormat: f, frameCapacity: cap) else { return nil }
+        var given = false
+        var err: NSError?
+        c.convert(to: out, error: &err) { _, status in
+            if given { status.pointee = .noDataNow; return nil }
+            given = true; status.pointee = .haveData; return b
+        }
+        return err == nil && out.frameLength > 0 ? out : nil
     }
 
     private func newSegment() {
         guard let recognizer else { return }
         task?.cancel()
+        segment += 1
+        let mine = segment
         let req = SFSpeechAudioBufferRecognitionRequest()
         req.shouldReportPartialResults = true
         req.addsPunctuation = true
@@ -126,22 +208,21 @@ import AVFoundation
             let final = result?.isFinal ?? false
             let failed = error != nil
             Task { @MainActor in
-                guard let self else { return }
+                // A reply from a request that has since been replaced (its cancel arrives as an error) is ignored —
+                // it used to cancel the new request in turn, and the whole stretch after it was lost.
+                guard let self, mine == self.segment else { return }
                 if let text, !text.isEmpty { self.live = text }
-                // A segment ends on a natural pause (final) or an error (failed). Commit what we have
-                // and, while still running, immediately roll a fresh segment so a pause never kills
-                // capture — the already-committed text is kept, we just continue after it.
+                // A segment ends on a natural pause (final) or an error: keep what we have and roll a fresh one.
                 if final || failed { self.commitLive(); if self.running { self.newSegment() } }
             }
         }
         rollTimer?.cancel()
         rollTimer = Task { [weak self] in
             try? await Task.sleep(for: .seconds(50))
-            guard let self, !Task.isCancelled, self.running else { return }
-            self.request?.endAudio()   // the task will deliver a final result, then we start a fresh segment
+            guard let self, !Task.isCancelled, self.running, mine == self.segment else { return }
+            self.request?.endAudio()   // the task delivers a final result, then a fresh segment starts
             try? await Task.sleep(for: .milliseconds(400))
-            // If the final callback already rolled a new segment (it resets this timer), don't double it.
-            guard !Task.isCancelled else { return }
+            guard !Task.isCancelled, mine == self.segment else { return }
             if self.running { self.commitLive(); self.newSegment() }
         }
     }
@@ -155,6 +236,8 @@ import AVFoundation
     func stop(keepText: Bool = true) {
         if let watch { NotificationCenter.default.removeObserver(watch) }; watch = nil
         rollTimer?.cancel(); rollTimer = nil
+        generation += 1; segment += 1   // nothing arriving after Stop changes what's kept
+        endTranscriber()
         request?.endAudio(); task?.cancel(); task = nil; request = nil
         if engine.isRunning { engine.stop() }
         if tapInstalled { engine.inputNode.removeTap(onBus: 0); tapInstalled = false }
