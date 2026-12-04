@@ -1,0 +1,2 @@
+SLOW| main thread busy at 23:23:06 (sample 1): 100% busy in: _GLOBAL__sub_I_crc.cpp | __cxx_global_var_init | CallInitCRC::CallInitCRC() | __debug_blank_executor_main
+SLOW| main thread busy at 23:31:24 (sample 2): 66% busy in: closure #1 in TenzyApp.body.getter | closure #1 in closure #1 in TenzyApp.body.getter | View.task(name:priority:file:line:_:) | static String._createEmpty(withInitialCapacity:)
