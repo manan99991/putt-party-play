@@ -43,6 +43,8 @@ struct Given: Identifiable {
     var all: [ChainPayload] { [payload] + (moreFiles.count == more.count ? moreFiles : more.map { ChainPayload.image($0) }) }
     /// How many things were handed over.
     var count: Int { 1 + more.count }
+    /// The file's own name when it came from Files or another app ("Vacation.jpg"), shown on the file card.
+    var name: String? = nil
 
     /// Markup (HTML/XML) stripped down to its readable words, so a tool — and the chooser preview —
     /// gets the text a person would read, never a wall of tags. Plain text passes straight through.
@@ -64,6 +66,12 @@ struct Given: Identifiable {
 
     /// What a file from the Files app is, by its name. nil for a kind of file no tool takes.
     static func from(file url: URL) -> Given? {
+        guard var g = read(file: url) else { return nil }
+        g.name = url.lastPathComponent
+        return g
+    }
+
+    private static func read(file url: URL) -> Given? {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
         let ext = url.pathExtension.lowercased()
@@ -603,7 +611,7 @@ struct BuilderView: View {
             }
         }
         .sheet(item: $given) { g in
-            if GuideView.skip.contains("all") { Text(verbatim: "What do you want to do?") }   // UI tests only: is it the guide or the sheet?
+            if GuideView.skip.contains("all") { Text(verbatim: "What would you like to do?") }   // UI tests only: is it the guide or the sheet?
             else { GuideView(given: g, mine: mine) }
         }
         .sheet(item: $unzipping) { t in

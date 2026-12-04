@@ -54758,5 +54758,65 @@
   "ja": "人が写っているスクリーンショット — すべて選択済み、削除できます。",
   "pt": "Capturas com pessoas — todas marcadas, prontas para apagar.",
   "zh": "含有人物的截图 — 已全部勾选，可直接删除。"
+ },
+ "File options": {
+  "de": "Dateioptionen",
+  "es": "Opciones del archivo",
+  "fr": "Options du fichier",
+  "hi": "फ़ाइल विकल्प",
+  "it": "Opzioni file",
+  "ja": "ファイルのオプション",
+  "pt": "Opções do arquivo",
+  "zh": "文件选项"
+ },
+ "More options": {
+  "de": "Weitere Optionen",
+  "es": "Más opciones",
+  "fr": "Plus d'options",
+  "hi": "और विकल्प",
+  "it": "Altre opzioni",
+  "ja": "その他のオプション",
+  "pt": "Mais opções",
+  "zh": "更多选项"
+ },
+ "Opens the whole thing": {
+  "de": "Öffnet alles",
+  "es": "Lo abre completo",
+  "fr": "L'ouvre en entier",
+  "hi": "पूरा खोलता है",
+  "it": "Lo apre per intero",
+  "ja": "全体を開きます",
+  "pt": "Abre tudo",
+  "zh": "打开完整内容"
+ },
+ "Plays it": {
+  "de": "Spielt es ab",
+  "es": "Lo reproduce",
+  "fr": "Le lit",
+  "hi": "इसे चलाता है",
+  "it": "Lo riproduce",
+  "ja": "再生します",
+  "pt": "Reproduz",
+  "zh": "播放"
+ },
+ "What would you like to do?": {
+  "de": "Was möchtest du tun?",
+  "es": "¿Qué te gustaría hacer?",
+  "fr": "Que veux-tu faire ?",
+  "hi": "आप क्या करना चाहेंगे?",
+  "it": "Cosa vuoi fare?",
+  "ja": "何をしますか？",
+  "pt": "O que você gostaria de fazer?",
+  "zh": "你想做什么？"
+ },
+ "word": {
+  "de": "Wort",
+  "es": "palabra",
+  "fr": "mot",
+  "hi": "शब्द",
+  "it": "parola",
+  "ja": "語",
+  "pt": "palavra",
+  "zh": "个词"
  }
 }

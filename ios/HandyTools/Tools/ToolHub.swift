@@ -30,7 +30,7 @@ struct ToolHub: View {
     private var tool: Tool? { TOOLS.first { $0.id == id } }
 
     var body: some View {
-        ToolPage(title: tool?.name ?? "", subtitle: L("What do you want to do?")) {
+        ToolPage(title: tool?.name ?? "", subtitle: L("What would you like to do?")) {
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
                 ForEach(Self.jobs(id)) { j in ToolJobCard(job: j, big: true) }
             }
@@ -61,7 +61,10 @@ struct ToolJobCard: View {
                 Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(HandyColor.textSecondary).padding(.top, 4)
             }
             .multilineTextAlignment(.leading)
-            .cardStyle(padding: HandySpacing.s12)
+            // Same rows as File options: a calm surface card with a soft shadow.
+            .padding(.horizontal, HandySpacing.s16).padding(.vertical, HandySpacing.s12)
+            .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .shadow(color: .black.opacity(0.06), radius: 10, y: 3)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

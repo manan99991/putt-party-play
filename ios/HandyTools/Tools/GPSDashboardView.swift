@@ -100,7 +100,6 @@ struct GPSDashboardView: View {
             parkCard
             if parked != nil { meterCard }
             automaticCard
-            autoParkCard
 
             // 2) Your exact spot, to copy or send to someone.
             sectionHeader("My location", "Your exact coordinates — copy them or text them to someone meeting you.")
@@ -510,41 +509,6 @@ struct GPSDashboardView: View {
         autoNote = "Saved where you parked. Walk back to it any time from here."
     }
 
-    /// Save it without opening the app first: a button in Control Center or on the Lock Screen, or an automation that
-    /// runs when the phone leaves the car's Bluetooth. Steps in plain words, and a Test run that does the real thing.
-    private var autoParkCard: some View {
-        VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            Label(L("Other ways to save it"), systemImage: "bolt.car.fill").font(HandyFont.bodyStrong)
-            Text(L("When you leave the car — automatically")).font(HandyFont.caption.weight(.semibold)).foregroundStyle(HandyColor.textPrimary)
-            // 29 Nov (Manan's recording): Shortcuts' "Describe a shortcut" box can only use Apple's apps, and a plain
-            // shortcut never runs by itself — only an Automation does. The steps say so.
-            autoStep(1, "Open Shortcuts and tap Automation at the bottom. Not \"Describe a shortcut\" — that can only use Apple's apps.")
-            autoStep(2, "Tap +, then Bluetooth (or CarPlay). Pick your car, choose Is Disconnected, then Run Immediately and Next.")
-            autoStep(3, "Tap New Blank Automation, then Add Action. Type Tenzy, pick Save Where I Parked, and tap Done.")
-            Text(L("With a button — Control Center or the Lock Screen")).font(HandyFont.caption.weight(.semibold)).foregroundStyle(HandyColor.textPrimary).padding(.top, 4)
-            autoStep(1, "Swipe down from the top right, tap +, then Add a Control.")
-            autoStep(2, "Search for Tenzy and tap Save where I parked. (On the Lock Screen: touch and hold it, tap Customize, then a button at the bottom.)")
-            HStack(spacing: HandySpacing.s8) {
-                if let u = URL(string: "shortcuts://") {
-                    Button { UIApplication.shared.open(u) } label: { Label(L("Open Shortcuts"), systemImage: "square.on.square") }.compactButton()
-                }
-                Button {
-                    ParkNow.pending = true; savingSince = Date(); savingNow = true; autoNote = nil; gps.start()
-                } label: { Label(L("Test run"), systemImage: "play.circle") }
-                .compactButton().accessibilityIdentifier("gps-autopark-test")
-            }
-            Text(L("Test run does exactly what the automation does: saves where you are now.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
-        }
-        .cardStyle()
-    }
-
-    private func autoStep(_ n: Int, _ text: String) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: HandySpacing.s8) {
-            Text("\(n)").font(HandyFont.caption.weight(.bold)).foregroundStyle(.white)
-                .frame(width: 20, height: 20).background(HandyColor.accent, in: Circle())
-            Text(L(text)).font(HandyFont.caption).foregroundStyle(HandyColor.textPrimary).fixedSize(horizontal: false, vertical: true)
-        }
-    }
     private func walkBack(_ c: CLLocationCoordinate2D) {
         let item = MKMapItem(placemark: MKPlacemark(coordinate: c)); item.name = "Your car"
         item.openInMaps(launchOptions: [MKLaunchOptionsDirectionsModeKey: MKLaunchOptionsDirectionsModeWalking])

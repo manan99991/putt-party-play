@@ -79,7 +79,7 @@ final class HowToFilmTests: XCTestCase {
     func testFilmGotSomething() {
         app.launchArguments = ["-route", "home", "-uitest", "-givephotos", "1"]
         app.launch()
-        XCTAssertTrue(app.staticTexts["What do you want to do?"].waitForExistence(timeout: 90))
+        XCTAssertTrue(app.staticTexts["What would you like to do?"].waitForExistence(timeout: 90))
         sleep(2); mark("FILM-START"); sleep(5)
         // "Send it" (smaller, private, the right format) works on any photo; Privacy Scrubber is its first way.
         let send = app.buttons["goal-share"]

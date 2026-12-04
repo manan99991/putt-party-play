@@ -82,24 +82,36 @@ struct GuideView: View {
         }
     }
 
-    // MARK: step 1 — what do you want?
+    // MARK: step 1 — what would you like to do?
+
+    /// The first five jobs show; the rest sit behind "More options" so the page stays one clean screen.
+    @State private var showAllGoals = false
+    private static let firstRows = 5
 
     private var start: some View {
-        ScrollView {
+        // Tenzy's guess goes to the top of the list, so the likely job is the first row.
+        let ordered = goals.sorted { a, b in a.goal == guess?.goal && b.goal != guess?.goal }
+        let shown = showAllGoals || Self.skip.contains("allgoals") ? ordered : Array(ordered.prefix(Self.firstRows))
+        return ScrollView {
             VStack(alignment: .leading, spacing: HandySpacing.s16) {
-                if !Self.skip.contains("steps") { GuideSteps(step: 1) }
-                if !Self.skip.contains("header") { header }
-                justOpen
-                Text(L("What do you want to do?")).font(HandyFont.title)
+                if !Self.skip.contains("header") { fileCard }
+                Text(L("What would you like to do?")).font(HandyFont.title).padding(.top, 4)
                 if Self.skip.contains("suggest") { EmptyView() }
-                else if let s = suggested, let g = guess { suggestion(s, why: g.why) }
+                else if let s = suggested, let g = guess { suggestion(s, why: g.why, goal: g.goal) }
                 else if isPhoto && clues == nil { ToolProgressBar(label: "Looking at your photo…", showsTime: false) }
-                if !Self.skip.contains("grid") { LazyVGrid(columns: [GridItem(.flexible(), spacing: HandySpacing.s12), GridItem(.flexible(), spacing: HandySpacing.s12)], spacing: HandySpacing.s12) {
-                    ForEach(goals, id: \.goal) { g in
-                        Button { Diagnostics.shared.crumb("Guide: chose \(g.goal)"); path.append(.goal(g.goal)) } label: { GoalTile(goal: Guide.goal(g.goal, count: given.count), ways: g.options.count, highlighted: guess?.goal == g.goal) }
+                if !Self.skip.contains("grid") {
+                    VStack(spacing: HandySpacing.s12) {
+                        ForEach(shown, id: \.goal) { g in
+                            let goal = Guide.goal(g.goal, count: given.count)
+                            Button { Diagnostics.shared.crumb("Guide: chose \(g.goal)"); path.append(.goal(g.goal)) } label: {
+                                ActionRow(icon: goal.icon, tint: Guide.tint(g.goal), title: L(goal.title), line: L(goal.line))
+                            }
                             .buttonStyle(.plain).accessibilityIdentifier("goal-\(g.goal)")
+                        }
                     }
-                }
+                    if shown.count < ordered.count {
+                        MoreOptionsButton(count: ordered.count - shown.count) { withAnimation(.easeOut(duration: 0.2)) { showAllGoals = true } }
+                    }
                 }
                 if goals.isEmpty {
                     Text("No tool takes \(given.payload.kind.label) yet. Close this, tap Blank, and build one that starts with it.")
@@ -109,34 +121,41 @@ struct GuideView: View {
             .padding(HandySpacing.gutter)
         }
         .background(Ground())
-        .navigationTitle(L("What to do with it")).navigationBarTitleDisplayMode(.inline)
+        .navigationTitle(L("File options")).navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Close")) { dismiss() } } }
     }
 
-    // MARK: step 1 for a video — one screen, every job in plain words
+    // MARK: step 1 for a video — the same clean list, every job in plain words
 
     @State private var facts: VideoFacts?
     @State private var poster: UIImage?
+    @State private var showAllVideoJobs = false
     private var videoURL: URL? { if case .video(let u) = given.payload { return u }; return nil }
     private var hint: (goal: String, why: String)? { facts.map { Guide.videoHint(bytes: $0.bytes, seconds: $0.seconds, tall: $0.isTall) } }
 
     private var videoStart: some View {
-        let jobs = videoJobs
-        let grid = jobs.filter { $0.goal != "stunning" }
+        // The wow job first, then the job Tenzy thinks fits this clip, then the rest.
+        let jobs = videoJobs.sorted { a, b in
+            func rank(_ g: String) -> Int { g == "stunning" ? 0 : g == hint?.goal ? 1 : 2 }
+            return rank(a.goal) < rank(b.goal)
+        }
+        let shown = showAllVideoJobs ? jobs : Array(jobs.prefix(Self.firstRows))
         return ScrollView {
-            VStack(alignment: .leading, spacing: HandySpacing.s12) {
-                GuideSteps(step: 1)
-                videoHeader
-                Text(L("What do you want to do with it?")).font(HandyFont.title).padding(.top, 2)
-                if let hero = jobs.first(where: { $0.goal == "stunning" }) {
-                    Button { pick(hero.goal, hero.options) } label: { StunningCard(goal: Guide.videoGoal(hero.goal), suggested: hint?.goal == hero.goal) }
-                        .buttonStyle(.plain).accessibilityIdentifier("goal-stunning")
-                }
-                LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
-                    ForEach(grid, id: \.goal) { j in
-                        Button { pick(j.goal, j.options) } label: { VideoJobTile(goal: Guide.videoGoal(j.goal), suggested: hint?.goal == j.goal) }
-                            .buttonStyle(.plain).accessibilityIdentifier("goal-\(j.goal)")
+            VStack(alignment: .leading, spacing: HandySpacing.s16) {
+                videoCard
+                Text(L("What would you like to do?")).font(HandyFont.title).padding(.top, 4)
+                VStack(spacing: HandySpacing.s12) {
+                    ForEach(shown, id: \.goal) { j in
+                        let goal = Guide.videoGoal(j.goal)
+                        Button { pick(j.goal, j.options) } label: {
+                            ActionRow(icon: goal.icon, tint: j.goal == "stunning" ? Color(hex: 0xDB2777) : VideoTint.of(j.goal),
+                                      title: L(goal.title), line: L(goal.line), best: hint?.goal == j.goal ? L(hint?.why ?? "") : nil)
+                        }
+                        .buttonStyle(.plain).accessibilityIdentifier("goal-\(j.goal)")
                     }
+                }
+                if shown.count < jobs.count {
+                    MoreOptionsButton(count: jobs.count - shown.count) { withAnimation(.easeOut(duration: 0.2)) { showAllVideoJobs = true } }
                 }
             }
             .padding(.horizontal, HandySpacing.gutter).padding(.vertical, HandySpacing.s12)
@@ -158,110 +177,41 @@ struct GuideView: View {
         if options.count == 1, let o = options.first { open(o) } else { path.append(.goal(goal)) }
     }
 
-    /// The video itself: a frame to tap and watch, how long and big it is, and what Tenzy noticed.
-    private var videoHeader: some View {
-        HStack(spacing: HandySpacing.s12) {
-            Button {
-                if let u = ToolHandoff.fileURL(given.payload, name: "Video") { FileOpenInbox.shared.receive(u); path.append(.tool("fileviewer")) }
-            } label: {
-                ZStack {
-                    if let poster { Image(uiImage: poster).resizable().scaledToFill() } else { HandyColor.surface }
-                    Image(systemName: "play.fill").font(.system(size: 16, weight: .bold)).foregroundStyle(.white)
-                        .frame(width: 32, height: 32).background(.black.opacity(0.45), in: Circle())
-                }
-                .frame(width: 68, height: 68).clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous)).contentShape(Rectangle())
-            }
-            .buttonStyle(.plain).accessibilityLabel(L("Play it")).accessibilityIdentifier("guide-just-open")
-            VStack(alignment: .leading, spacing: 3) {
-                if let f = facts {
-                    Text([VideoFacts.clock(f.seconds), SizeTarget.format(f.bytes), L(f.isTall ? "Tall" : f.size.width > f.size.height ? "Sideways" : "Square"), f.hasSound ? nil : L("No sound")].compactMap { $0 }.joined(separator: " · "))
-                        .font(HandyFont.bodyStrong).lineLimit(1).minimumScaleFactor(0.8)
-                } else {
-                    Text(L(given.label)).font(HandyFont.bodyStrong)
-                }
-                if let h = hint {
-                    Label(L(h.why), systemImage: "sparkles").font(HandyFont.caption).foregroundStyle(HandyColor.accent)
-                        .lineLimit(2).fixedSize(horizontal: false, vertical: true)
-                } else {
-                    Text(L("Tap the picture to watch it")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                }
-            }
-            Spacer(minLength: 0)
+    /// The video itself: a frame to tap and watch, its name, how long and big it is.
+    private var videoCard: some View {
+        let meta = facts.map { f in
+            [VideoFacts.clock(f.seconds), SizeTarget.format(f.bytes), L(f.isTall ? "Tall" : f.size.width > f.size.height ? "Sideways" : "Square"), f.hasSound ? nil : L("No sound")]
+                .compactMap { $0 }.joined(separator: " · ")
+        } ?? L("Tap the picture to watch it")
+        return HeldFileCard(thumb: poster, symbol: "film.fill", tint: Color(hex: 0x0EA5E9), title: given.name ?? L("Your video"), meta: meta, plays: true) {
+            if let u = ToolHandoff.fileURL(given.payload, name: "Video") { FileOpenInbox.shared.receive(u); path.append(.tool("fileviewer")) }
         }
-        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("video-header")
     }
 
-    /// The thing that was handed over, so the person sees what they're working on.
-    @ViewBuilder private var header: some View {
-        if isPhoto {
-            HStack(spacing: HandySpacing.s8) {
-                ForEach(Array(previews.thumbs.prefix(4).enumerated()), id: \.offset) { i, t in
-                    ZStack {
-                        Image(uiImage: t).resizable().scaledToFill().frame(width: 64, height: 64).clipped().contentShape(Rectangle()).accessibilityHidden(true)
-                        if i == 3, given.count > 4 {
-                            Color.black.opacity(0.55)
-                            Text("+\(given.count - 3)").font(HandyFont.bodyStrong).foregroundStyle(.white)
-                        }
-                    }
-                    .frame(width: 64, height: 64)
-                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                }
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(L(given.label)).font(HandyFont.bodyStrong)
-                    Text(L(given.count > 1 ? "Every step works on all of them" : "Ready when you are")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                }
-                Spacer(minLength: 0)
-            }
-        } else {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(L(given.label)).font(HandyFont.bodyStrong).lineLimit(2).truncationMode(.middle)
-                if case .text(let t) = given.payload, !t.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                    Text(t).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(3)
-                }
-            }
-        }
+    /// The thing that was handed over: its picture, its name, its size and type. Tap it to read, play or scroll the
+    /// whole thing in File Opener — even when no other app on the phone opens it.
+    private var fileCard: some View {
+        let look = HeldFacts.symbol(given.payload)
+        let canOpen = !isPhoto && given.payload.kind != .text
+        return HeldFileCard(thumb: isPhoto ? previews.thumbs.first : nil, symbol: look.0, tint: look.1,
+                            title: given.name ?? L(given.label), meta: HeldFacts.meta(given.payload, count: given.count),
+                            extra: given.count - 1,
+                            onOpen: canOpen ? {
+                                if let url = ToolHandoff.fileURL(given.payload, name: "File") { FileOpenInbox.shared.receive(url); path.append(.tool("fileviewer")) }
+                            } : nil)
+        .accessibilityIdentifier(canOpen ? "guide-just-open" : "guide-file")
     }
 
-    /// First choice for any file, video or recording: just look at it — read the whole document, play the clip,
-    /// scroll the sheet — in File Opener, even when no other app on the phone opens it.
-    @ViewBuilder private var justOpen: some View {
-        if !isPhoto, given.payload.kind != .text, let url = ToolHandoff.fileURL(given.payload, name: "File") {
-            Button {
-                FileOpenInbox.shared.receive(url)
-                path.append(.tool("fileviewer"))
-            } label: {
-                HStack(spacing: HandySpacing.s12) {
-                    Image(systemName: "eye").font(.title3).foregroundStyle(HandyColor.accent).frame(width: 36)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(L("Just open it")).font(HandyFont.bodyStrong)
-                        Text(L("Read, play or scroll through the whole thing here — even when no other app opens it.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                    }
-                    Spacer(minLength: 0)
-                    Image(systemName: "chevron.right").foregroundStyle(HandyColor.textSecondary)
-                }
-                .padding(HandySpacing.s12).frame(maxWidth: .infinity, alignment: .leading)
-                .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-            }
-            .buttonStyle(.plain).accessibilityIdentifier("guide-just-open")
-        }
-    }
-
-    /// Tenzy's best guess, one tap from the result.
-    private func suggestion(_ o: Guide.Option, why: String) -> some View {
-        Button { open(o) } label: {
-            VStack(alignment: .leading, spacing: HandySpacing.s8) {
-                Label(L(why), systemImage: "sparkles").font(HandyFont.micro).foregroundStyle(HandyColor.accent)
-                OptionRow(option: o, kind: kind, count: given.count, preview: Self.skip.contains("preview") ? nil : previews.image(o), snippet: previews.snippet(o), big: true)
-            }
-            .padding(HandySpacing.s12)
-            .background(HandyColor.accentSoft, in: RoundedRectangle(cornerRadius: HandyRadius.card, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: HandyRadius.card, style: .continuous).stroke(HandyColor.accent.opacity(0.6), lineWidth: 1.5))
+    /// Tenzy's best guess, one tap from the result: a row like the rest, with why it fits and a preview when there is one.
+    private func suggestion(_ o: Guide.Option, why: String, goal: String) -> some View {
+        let g = Guide.goal(goal, count: given.count)
+        return Button { open(o) } label: {
+            ActionRow(icon: g.icon, tint: Guide.tint(goal), preview: Self.skip.contains("preview") ? nil : previews.image(o),
+                      title: Guide.title(o, count: given.count, kind: kind), line: previews.snippet(o).map { "\u{201C}\($0)\u{201D}" } ?? L(Guide.gets(o, kind: kind)),
+                      best: L(why))
         }
         .buttonStyle(.plain)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("\(L(why)). \(Guide.title(o, count: given.count, kind: kind))"))
-        .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier("guide-suggested")
         .accessibilityHint(L("Opens it straight away"))
     }
@@ -316,38 +266,9 @@ struct GuideSteps: View {
     }
 }
 
-/// The big card at the top for a video: the wow job.
-private struct StunningCard: View {
-    let goal: Guide.Goal
-    var suggested = false
-    var body: some View {
-        HStack(spacing: HandySpacing.s12) {
-            Image(systemName: goal.icon).font(.system(size: 24, weight: .semibold)).foregroundStyle(.white)
-                .frame(width: 52, height: 52).background(.white.opacity(0.2), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-            VStack(alignment: .leading, spacing: 3) {
-                Text(L(goal.title)).font(HandyFont.title).foregroundStyle(.white)
-                Text(L(goal.line)).font(HandyFont.caption).foregroundStyle(.white.opacity(0.9)).fixedSize(horizontal: false, vertical: true)
-            }
-            Spacer(minLength: 0)
-            Image(systemName: "chevron.right").font(.system(size: 15, weight: .bold)).foregroundStyle(.white.opacity(0.85))
-        }
-        .padding(HandySpacing.s16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(LinearGradient(colors: [Color(hex: 0x7C3AED), Color(hex: 0xDB2777), Color(hex: 0xF59E0B)], startPoint: .topLeading, endPoint: .bottomTrailing),
-                    in: RoundedRectangle(cornerRadius: HandyRadius.card, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: HandyRadius.card, style: .continuous).stroke(.white.opacity(suggested ? 0.9 : 0.15), lineWidth: suggested ? 2 : 1))
-        .shadow(color: Color(hex: 0xDB2777).opacity(0.35), radius: 14, y: 6)
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("\(L(goal.title)). \(L(goal.line))"))
-    }
-}
-
-/// One video job in the grid: a coloured picture, the job in a few words, and what it gets you.
-private struct VideoJobTile: View {
-    let goal: Guide.Goal
-    var suggested = false
-    static func tint(_ id: String) -> Color {
+/// The colour of each video job's icon.
+enum VideoTint {
+    static func of(_ id: String) -> Color {
         switch id {
         case "post": return Color(hex: 0xE1306C)
         case "cut": return Color(hex: 0x0EA5E9)
@@ -359,66 +280,6 @@ private struct VideoJobTile: View {
         case "photo": return Color(hex: 0x14B8A6)
         default: return Color(hex: 0x64748B)
         }
-    }
-    var body: some View {
-        HStack(alignment: .center, spacing: 10) {
-            Image(systemName: goal.icon)
-                .font(.system(size: 18, weight: .semibold)).foregroundStyle(.white)
-                .frame(width: 40, height: 40)
-                .background(LinearGradient(colors: [Self.tint(goal.id), Self.tint(goal.id).opacity(0.7)], startPoint: .topLeading, endPoint: .bottomTrailing),
-                            in: RoundedRectangle(cornerRadius: 11, style: .continuous))
-            VStack(alignment: .leading, spacing: 2) {
-                Text(L(goal.title)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
-                    .lineLimit(2).minimumScaleFactor(0.85).fixedSize(horizontal: false, vertical: true)
-                Text(L(goal.line)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
-                    .lineLimit(2).fixedSize(horizontal: false, vertical: true)
-            }
-            Spacer(minLength: 0)
-        }
-        .padding(.horizontal, 10).padding(.vertical, 12)
-        .frame(maxWidth: .infinity, minHeight: 82, alignment: .leading)
-        .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.card, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: HandyRadius.card, style: .continuous)
-            .stroke(suggested ? HandyColor.accent : HandyColor.border, lineWidth: suggested ? 1.5 : 1))
-        .overlay(alignment: .topTrailing) {
-            if suggested {
-                Image(systemName: "sparkles").font(.system(size: 10, weight: .bold)).foregroundStyle(HandyColor.onAccent)
-                    .padding(5).background(HandyColor.accent, in: Circle()).offset(x: 4, y: -4)
-                    .accessibilityHidden(true)
-            }
-        }
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("\(L(goal.title)). \(L(goal.line))\(suggested ? ". " + L("Suggested") : "")"))
-    }
-}
-
-private struct GoalTile: View {
-    let goal: Guide.Goal
-    let ways: Int
-    var highlighted = false
-    var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Image(systemName: goal.icon)
-                .font(.system(size: 20, weight: .semibold)).foregroundStyle(.white)
-                .frame(width: 42, height: 42)
-                .background(LinearGradient(colors: [Guide.tint(goal.id), Guide.tint(goal.id).opacity(0.7)], startPoint: .topLeading, endPoint: .bottomTrailing),
-                            in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-            Text(L(goal.title)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
-                .fixedSize(horizontal: false, vertical: true)
-            Text(L(goal.line)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 0)
-            Text("\(ways) \(L(ways == 1 ? "way" : "ways"))").font(HandyFont.micro).foregroundStyle(HandyColor.accent)
-        }
-        .frame(maxWidth: .infinity, minHeight: 150, alignment: .topLeading)
-        .padding(HandySpacing.s12)
-        .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.card, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: HandyRadius.card, style: .continuous)
-            .stroke(highlighted ? HandyColor.accent : HandyColor.border, lineWidth: highlighted ? 1.5 : 1))
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("\(L(goal.title)). \(L(goal.line)). \(ways) \(L(ways == 1 ? "way" : "ways"))"))
     }
 }
 
@@ -437,21 +298,20 @@ private struct GoalScreen: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
-                GuideSteps(step: 2)
                 Text(L(goal.title)).font(HandyFont.title)
                 Text(L(options.count == 1 ? "Here's the way to do it. Tap it to start." : "Pick one. Each shows what you'll get.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 ForEach(visible) { o in
                     Button { open(o) } label: {
                         OptionRow(option: o, kind: kind, count: count, preview: previews.image(o), snippet: previews.snippet(o))
-                            .cardStyle(padding: HandySpacing.s12)
+                            .padding(.horizontal, HandySpacing.s16).padding(.vertical, HandySpacing.s12)
+                            .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                            .shadow(color: .black.opacity(0.06), radius: 10, y: 3)
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("guide-\(o.id)")
                 }
                 if options.count > 3, !showAll {
-                    Button { showAll = true; previews.make(options, kind: kind) } label: {
-                        Label("\(L("More ways")) (\(options.count - 3))", systemImage: "chevron.down").frame(maxWidth: .infinity)
-                    }.secondaryButton().accessibilityIdentifier("guide-more")
+                    MoreOptionsButton(title: "More ways", id: "guide-more", count: options.count - 3) { showAll = true; previews.make(options, kind: kind) }
                 }
             }
             .padding(HandySpacing.gutter)
@@ -524,10 +384,9 @@ struct OptionRow: View {
         case .tool(let id):
             let t = TOOLS.first { $0.id == id }
             Image(systemName: t?.icon ?? "wrench.and.screwdriver.fill")
-                .font(.system(size: size * 0.46, weight: .semibold)).foregroundStyle(.white)
+                .font(.system(size: size * 0.42, weight: .semibold)).foregroundStyle(HandyColor.accent)
                 .frame(width: size, height: size)
-                .background(LinearGradient(colors: [HandyColor.accent, HandyColor.accent.opacity(0.7)], startPoint: .topLeading, endPoint: .bottomTrailing),
-                            in: RoundedRectangle(cornerRadius: size * 0.3, style: .continuous))
+                .background(HandyColor.accent.opacity(0.14), in: RoundedRectangle(cornerRadius: size * 0.3, style: .continuous))
                 .accessibilityHidden(true)
         case .voices:
             Text("🐿️").font(.system(size: size * 0.5)).frame(width: size, height: size)

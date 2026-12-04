@@ -208,8 +208,8 @@ final class CameraButtonTests: XCTestCase {
         let app = open("home")
         tap(app, "have-photo")
         tap(app, "finder-camera")
-        XCTAssertTrue(appears(app.staticTexts["What do you want to do?"].firstMatch, within: 40),
-                      "a photo taken from the picker didn't reach \"What do you want to do?\" — \(PromiseTests.onScreen(app))")
+        XCTAssertTrue(appears(app.staticTexts["What would you like to do?"].firstMatch, within: 40),
+                      "a photo taken from the picker didn't reach \"What would you like to do?\" — \(PromiseTests.onScreen(app))")
     }
 
     /// A ready-made helper that starts with a video: Record a video runs it.
