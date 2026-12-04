@@ -9,7 +9,19 @@
 mkdir -p hangs
 n=0
 prev=""
+last_pub=$(date +%s)
+# 4 Dec, third pass: a run whose Mac died mid-test left no log at all, so nobody could tell which test was running
+# or whether the app had frozen. Every 10 minutes, and straight after a freeze, a snapshot (the tests so far, the
+# freeze lines and their stacks) goes to ci-logs as ios-live-<part>, so the evidence survives a lost machine.
+snapshot() {
+  [ -n "$GITHUB_TOKEN" ] && [ -n "$HW_PART" ] || return 0
+  d=$(mktemp -d); mkdir -p "$d/hangs"
+  grep -E "Test Case|error:" test.log 2>/dev/null | tail -60 > "$d/tests-so-far.txt"; tail -40 test.log > "$d/test-tail.txt" 2>/dev/null
+  grep -E "^(HANG|SLOW)\|" hangwatch.log > "$d/freezes.txt" 2>/dev/null; cp hangs/* "$d/hangs/" 2>/dev/null
+  ( bash ../.github/publish-log.sh "ios-live-$HW_PART" "$d" >/dev/null 2>&1; rm -rf "$d" ) &
+}
 while true; do
+  [ $(( $(date +%s) - last_pub )) -ge 600 ] && { snapshot; last_pub=$(date +%s); }
   pid=$(pgrep -f "HandyTools.app/HandyTools$" | head -1)
   if [ -n "$pid" ]; then
     # 1 s at 10 ms intervals: light enough not to slow the app it is watching.
@@ -41,7 +53,7 @@ PY
     then
       # One busy second is a stutter (kept as SLOW| for reading); busy again on the next look, ~4 s later, is a freeze.
       n=$((n+1)); cp /tmp/hs.txt "hangs/hang-$(date +%H%M%S)-$n.txt"
-      if [ "$prev" = "$pid" ]; then echo "HANG| main thread stuck at $(date +%T) (sample $n): $where"
+      if [ "$prev" = "$pid" ]; then echo "HANG| main thread stuck at $(date +%T) (sample $n): $where"; snapshot; last_pub=$(date +%s)
       else echo "SLOW| main thread busy at $(date +%T) (sample $n): $where"; fi
       prev=$pid
       [ $n -ge 60 ] && exit 0

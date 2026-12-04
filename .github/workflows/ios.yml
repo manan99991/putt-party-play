@@ -296,7 +296,7 @@ jobs:
         run: mkdir -p DD/Build && tar -C DD/Build -xzf testbuild.tgz && ls DD/Build/Products/*.xctestrun
       - name: Test — ${{ matrix.part }} (gates the deploy)
         timeout-minutes: 80
-        env: { DEVICE: "${{ matrix.device }}", ONLY: "${{ matrix.only }}", SPLIT: "${{ matrix.split }}" }
+        env: { DEVICE: "${{ matrix.device }}", ONLY: "${{ matrix.only }}", SPLIT: "${{ matrix.split }}", HW_PART: "${{ matrix.part }}", GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
           set -o pipefail
           if [ -n "$SPLIT" ]; then
