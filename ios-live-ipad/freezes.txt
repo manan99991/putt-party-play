@@ -5,3 +5,5 @@ SLOW| main thread busy at 23:48:09 (sample 4): 100% busy in: closure #1 in FitSt
 HANG| main thread stuck at 23:48:14 (sample 5): 100% busy in: closure #1 in FitSteps.body.getter | closure #1 in closure #1 in FitSteps.body.getter | closure #2 in BuilderView.homeBody.getter | BuilderView.homeFace(_:compact:)
 HANG| main thread stuck at 23:48:21 (sample 6): 100% busy in: closure #1 in FitSteps.body.getter | closure #1 in closure #1 in FitSteps.body.getter | closure #2 in BuilderView.homeBody.getter | BuilderView.homeFace(_:compact:)
 HANG| main thread stuck at 23:48:40 (sample 7): 91% busy in: system code only
+SLOW| main thread busy at 23:48:50 (sample 8): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance BuilderView | closure #1 in FitSteps.body.getter | closure #1 in closure #1 in FitSteps.body.getter | closure #2 in BuilderView.homeBody.getter
+HANG| main thread stuck at 23:49:06 (sample 9): 100% busy in: closure #1 in FitSteps.body.getter | closure #1 in closure #1 in FitSteps.body.getter | closure #2 in BuilderView.homeBody.getter | BuilderView.homeFace(_:compact:)
