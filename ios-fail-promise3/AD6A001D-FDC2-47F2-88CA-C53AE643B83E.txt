@@ -1,5 +1,0 @@
-Query chain:
- →Find: Target Application 'com.tenzy.toolkit'
-  ↪︎Find: Descendants matching type Button
-    ↪︎Find: Elements matching predicate '"finder-photo" IN identifiers'
-      ↪︎Find: First Match

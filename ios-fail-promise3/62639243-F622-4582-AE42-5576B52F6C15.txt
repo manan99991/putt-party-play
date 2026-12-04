@@ -1,0 +1,4 @@
+Query chain:
+ →Find: Target Application 'com.tenzy.toolkit'
+  ↪︎Find: Descendants matching type Button
+    ↪︎Find: Elements matching predicate '"Continue" IN identifiers'
