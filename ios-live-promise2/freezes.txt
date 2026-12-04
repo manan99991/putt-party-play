@@ -1,0 +1,2 @@
+SLOW| main thread busy at 23:23:55 (sample 1): 100% busy in: system code only
+SLOW| main thread busy at 23:30:22 (sample 2): 81% busy in: system code only

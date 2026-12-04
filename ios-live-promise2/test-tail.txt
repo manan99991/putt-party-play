@@ -1,13 +1,40 @@
-Command line invocation:
-    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.2-arm64-x86_64.xctestrun -destination id=DCDCF35C-0201-463A-89F5-A1BD72100DF3 "-only-testing:HandyToolsUITests/PromiseTests/testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame" -resultBundlePath TestResults.xcresult
-
-Writing result bundle at path:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
-
-2026-12-04 22:26:09.350007+0000 HandyToolsUITests-Runner[79801:222272] [Default] Running tests...
-    t =      nans Interface orientation changed to Portrait
-Test Suite 'Selected tests' started at 2026-12-04 22:26:31.087.
-Test Suite 'HandyToolsUITests.xctest' started at 2026-12-04 22:26:31.099.
-Test Suite 'PromiseTests' started at 2026-12-04 22:26:31.101.
-Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' started.
-    t =     0.02s Start Test at 2026-12-04 22:26:31.126
+    t =    47.66s Swipe up Target Application 'com.tenzy.toolkit'
+    t =    47.66s     Wait for com.tenzy.toolkit to idle
+    t =    47.66s     Find the Target Application 'com.tenzy.toolkit'
+    t =    47.83s     Check for interrupting elements affecting "Tenzy" Application
+    t =    47.97s     Synthesize event
+    t =    48.46s     Wait for com.tenzy.toolkit to idle
+    t =    50.58s Tap "smartrun-test-heavyVideos" Button
+    t =    50.58s     Wait for com.tenzy.toolkit to idle
+    t =    50.60s     Find the "smartrun-test-heavyVideos" Button
+    t =    51.18s     Check for interrupting elements affecting "smartrun-test-heavyVideos" Button
+    t =    51.45s     Synthesize event
+    t =    51.53s         Scroll element to visible
+    t =    51.54s         Find the "smartrun-test-heavyVideos" Button
+    t =    52.00s         Computed hit point {201, 694} after scrolling to visible
+    t =    52.31s     Wait for com.tenzy.toolkit to idle
+    t =    52.33s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    53.18s Checking existence of `"smartruns-note" StaticText`
+    t =    63.99s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    70.90s Checking existence of `"smartruns-note" StaticText`
+    t =    85.26s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    87.13s Checking existence of `"smartruns-note" StaticText`
+    t =   103.02s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   106.59s Checking existence of `"smartruns-note" StaticText`
+    t =   121.02s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   124.79s Checking existence of `"smartruns-note" StaticText`
+    t =   137.69s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   139.55s Checking existence of `"smartruns-note" StaticText`
+    t =   151.14s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   153.08s Checking existence of `"smartruns-note" StaticText`
+    t =   166.55s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   178.90s Checking existence of `"smartruns-note" StaticText`
+    t =   202.05s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   202.79s Checking existence of `"smartruns-note" StaticText`
+    t =   215.85s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   218.16s Checking existence of `"smartruns-note" StaticText`
+    t =   232.10s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   233.03s Checking existence of `"smartruns-note" StaticText`
+    t =   245.39s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   276.44s Checking existence of `"smartrun-check-heavyVideos" Button` (retry 1)
+    t =   307.63s Checking existence of `"smartrun-check-heavyVideos" Button` (retry 2)
