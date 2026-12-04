@@ -1,40 +1,40 @@
-2026-12-04 21:45:37.081406+0000 HandyTools[4556:46990] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.RedactProofTests testFindsTheAccountNumberAndProvesItIsGone]' passed (15.396 seconds).
-Test Suite 'RedactProofTests' passed at 2026-12-04 21:45:46.685.
-	 Executed 1 test, with 0 failures (0 unexpected) in 15.396 (15.397) seconds
-Test Suite 'ReminderWordsTests' started at 2026-12-04 21:45:46.688.
-Test Case '-[HandyToolsTests.ReminderWordsTests testAOneOffAtATime]' started.
-Test Case '-[HandyToolsTests.ReminderWordsTests testAOneOffAtATime]' passed (0.022 seconds).
-Test Case '-[HandyToolsTests.ReminderWordsTests testInSomeMinutes]' started.
-Test Case '-[HandyToolsTests.ReminderWordsTests testInSomeMinutes]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.ReminderWordsTests testNeverInThePastAndAlwaysSays]' started.
-Test Case '-[HandyToolsTests.ReminderWordsTests testNeverInThePastAndAlwaysSays]' passed (0.017 seconds).
-Test Case '-[HandyToolsTests.ReminderWordsTests testOnlyRemindMeSentencesAreReminders]' started.
-Test Case '-[HandyToolsTests.ReminderWordsTests testOnlyRemindMeSentencesAreReminders]' passed (0.061 seconds).
-Test Case '-[HandyToolsTests.ReminderWordsTests testRepeats]' started.
-Test Case '-[HandyToolsTests.ReminderWordsTests testRepeats]' passed (0.007 seconds).
-Test Case '-[HandyToolsTests.ReminderWordsTests testTomorrowTonightAndADay]' started.
-Test Case '-[HandyToolsTests.ReminderWordsTests testTomorrowTonightAndADay]' passed (0.005 seconds).
-Test Suite 'ReminderWordsTests' passed at 2026-12-04 21:45:46.805.
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.113 (0.117) seconds
-Test Suite 'RestSoundsTests' started at 2026-12-04 21:45:46.806.
-Test Case '-[HandyToolsTests.RestSoundsTests testAFullMixStaysUnderControl]' started.
-Test Case '-[HandyToolsTests.RestSoundsTests testAFullMixStaysUnderControl]' passed (0.654 seconds).
-Test Case '-[HandyToolsTests.RestSoundsTests testAHeartBeatsOnceASecond]' started.
-Test Case '-[HandyToolsTests.RestSoundsTests testAHeartBeatsOnceASecond]' passed (0.288 seconds).
-Test Case '-[HandyToolsTests.RestSoundsTests testCricketsChirpHighFromTheFirstSecond]' started.
-Test Case '-[HandyToolsTests.RestSoundsTests testCricketsChirpHighFromTheFirstSecond]' passed (0.057 seconds).
-Test Case '-[HandyToolsTests.RestSoundsTests testEverySoundIsStereoLevelledAndNeverClips]' started.
-Test Case '-[HandyToolsTests.RestSoundsTests testEverySoundIsStereoLevelledAndNeverClips]' passed (6.043 seconds).
-Test Case '-[HandyToolsTests.RestSoundsTests testNatureIsWideStereoAndTheHeartSitsInTheMiddle]' started.
-Test Case '-[HandyToolsTests.RestSoundsTests testNatureIsWideStereoAndTheHeartSitsInTheMiddle]' passed (0.154 seconds).
-Test Case '-[HandyToolsTests.RestSoundsTests testShelvesAreWholeRowsAndMixesAreSmall]' started.
-Test Case '-[HandyToolsTests.RestSoundsTests testShelvesAreWholeRowsAndMixesAreSmall]' passed (0.048 seconds).
-Test Case '-[HandyToolsTests.RestSoundsTests testTheLastMixIsRemembered]' started.
-Test Case '-[HandyToolsTests.RestSoundsTests testTheLastMixIsRemembered]' passed (0.039 seconds).
-Test Case '-[HandyToolsTests.RestSoundsTests testTheTrainClicksOverTheJoints]' started.
-2026-12-04 21:45:54.110762+0000 HandyTools[4556:67092] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.RestSoundsTests testTheTrainClicksOverTheJoints]' passed (2.267 seconds).
-Test Case '-[HandyToolsTests.RestSoundsTests testTonesAreTonesAndNoiseIsNoise]' started.
-Test Case '-[HandyToolsTests.RestSoundsTests testTonesAreTonesAndNoiseIsNoise]' passed (1.148 seconds).
-Test Case '-[HandyToolsTests.RestSoundsTests testWavesSwellAndDrawBack]' started.
+    t =    21.99s         Waiting 1.0s for Alert to not exist
+    t =    22.99s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    22.99s                 Checking existence of `Alert`
+    t =    23.03s             Checking existence of `Alert`
+    t =    23.06s         Verifying handling...
+    t =    23.27s Confirmed successful handling of interrupting element
+    t =    23.27s     Synthesize event
+    t =    23.67s     Wait for com.tenzy.toolkit to idle
+    t =    23.68s Checking existence of `"reel-make" Button`
+    t =    26.91s Checking existence of `"reel-make" Button`
+    t =    29.69s Checking existence of `"reel-make" Button`
+    t =    30.88s Waiting 30.0s for "reel-style-party" Button to exist
+    t =    31.92s     Checking `Expect predicate `existsNoRetry == 1` for object "reel-style-party" Button`
+    t =    31.93s         Checking existence of `"reel-style-party" Button`
+    t =    32.89s Checking existence of `"reel-style-party" Button`
+    t =    34.10s Find the "reel-style-party" Button
+    t =    37.57s Tap "reel-style-party" Button
+    t =    37.57s     Wait for com.tenzy.toolkit to idle
+    t =    37.58s     Find the "reel-style-party" Button
+    t =    37.93s     Check for interrupting elements affecting "reel-style-party" Button
+    t =    38.06s     Synthesize event
+    t =    38.46s     Wait for com.tenzy.toolkit to idle
+    t =    38.47s Waiting 30.0s for "reel-make" Button to exist
+    t =    39.51s     Checking `Expect predicate `existsNoRetry == 1` for object "reel-make" Button`
+    t =    39.52s         Checking existence of `"reel-make" Button`
+    t =    39.72s Checking existence of `"reel-make" Button`
+    t =    39.99s Find the "reel-make" Button
+    t =    41.36s Tap "reel-make" Button
+    t =    41.36s     Wait for com.tenzy.toolkit to idle
+    t =    41.36s     Find the "reel-make" Button
+    t =    41.57s     Check for interrupting elements affecting "reel-make" Button
+    t =    41.68s     Synthesize event
+    t =    41.99s     Wait for com.tenzy.toolkit to idle
+    t =    42.02s Checking existence of `"reel-result" Any`
+WAIT|-[CameraButtonTests testBeatReelRecordsAClipAndCutsAReel]|2 s and still waiting
+    t =    54.40s Checking existence of `"reel-result" Any`
+    t =    65.31s Checking existence of `"reel-result" Any`
+    t =    78.07s Checking existence of `"reel-result" Any`
+WAIT|-[CameraButtonTests testBeatReelRecordsAClipAndCutsAReel]|37 s and still waiting
+    t =    89.21s Checking existence of `"reel-result" Any`
