@@ -26,6 +26,8 @@ final class ToolHandoff {
     }
 
     /// The waiting item for `tool`, removed so it's used once.
+    /// Something is waiting for [tool] (so a tool doesn't put back an old project over it).
+    func waiting(_ tool: String) -> Bool { pending[tool] != nil }
     func take(_ tool: String) -> ChainPayload? { more[tool] = nil; return pending.removeValue(forKey: tool) }
 
     /// Dedicated tools that open this kind of thing, best first. Only tools that accept a hand-off.

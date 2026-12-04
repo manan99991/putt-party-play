@@ -706,10 +706,19 @@ struct CelebrateView: View {
         }
     }
 
+    /// What was handed over replaces any saved project (4 Dec, Manan's recording: a photo sent here showed last
+    /// time's Independence Day video, with its caption, while the photo was still being turned into a clip).
     private func adopt(_ p: ChainPayload) {
+        restored = true
+        source = nil; poster = nil; resultURL = nil
+        recipe = VideoFX.vibes[0].recipe; caption.text = ""; showWords = false
+        CelebrateDraft.clear()
+        loading = 0.3
         Task {
-            if case .video(let u) = p { await use(u); return }
-            if let img = ToolHandoff.image(p), let v = await Celebrate.videoFromPhoto(img) { await use(v) }
+            if case .video(let u) = p { await MainActor.run { loading = nil }; await use(u); return }
+            let v: URL? = if let img = ToolHandoff.image(p) { await Celebrate.videoFromPhoto(img) } else { nil }
+            await MainActor.run { loading = nil }
+            if let v { await use(v) } else { await MainActor.run { errorText = "Couldn't turn that photo into a video — try another." } }
         }
     }
 
@@ -752,7 +761,7 @@ struct CelebrateView: View {
     /// Opening the tool again: put the saved project back, and if "Make my video" was running when the app went away,
     /// run it again at once with its progress showing.
     private func restoreDraft() {
-        guard source == nil, !restored, !Launch.uitest, let (d, video) = CelebrateDraft.load() else { return }
+        guard source == nil, !restored, !Launch.uitest, !ToolHandoff.shared.waiting("celebrate"), let (d, video) = CelebrateDraft.load() else { return }
         restored = true
         recipe = d.recipe; caption.text = d.captionText; showWords = d.showWords
         if let t = Celebrate.themes.first(where: { $0.id == d.themeID }) { theme = t }
