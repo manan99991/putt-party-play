@@ -55918,5 +55918,25 @@
   "ja": "保存する空き容量がありません。容量を空けて、もう一度お試しください。",
   "pt": "O telemóvel ficou sem espaço para o clipe. Liberte espaço e tente de novo.",
   "zh": "手机空间不足，无法保存片段。请清理空间后重试。"
+ },
+ "Your phone stopped making progress on this file. Tap Convert to try again.": {
+  "de": "Dein Handy kommt mit dieser Datei nicht weiter. Tippe erneut auf „Umwandeln“.",
+  "es": "Tu teléfono dejó de avanzar con este archivo. Toca Convertir para reintentar.",
+  "fr": "Votre téléphone n’avance plus sur ce fichier. Touchez Convertir pour réessayer.",
+  "hi": "आपका फ़ोन इस फ़ाइल पर आगे नहीं बढ़ रहा। फिर से कोशिश करने के लिए Convert दबाएँ।",
+  "it": "Il telefono non avanza più con questo file. Tocca Converti per riprovare.",
+  "ja": "このファイルの処理が止まりました。「変換」をもう一度タップしてください。",
+  "pt": "O telemóvel deixou de avançar neste ficheiro. Toque em Converter para tentar de novo.",
+  "zh": "手机处理此文件时停滞了。请再点“转换”重试。"
+ },
+ "Your phone stopped making progress on this file. Try again.": {
+  "de": "Dein Handy kommt mit dieser Datei nicht weiter. Versuche es erneut.",
+  "es": "Tu teléfono dejó de avanzar con este archivo. Inténtalo de nuevo.",
+  "fr": "Votre téléphone n’avance plus sur ce fichier. Réessayez.",
+  "hi": "आपका फ़ोन इस फ़ाइल पर आगे नहीं बढ़ रहा। फिर से कोशिश करें।",
+  "it": "Il telefono non avanza più con questo file. Riprova.",
+  "ja": "このファイルの処理が止まりました。もう一度お試しください。",
+  "pt": "O telemóvel deixou de avançar neste ficheiro. Tente de novo.",
+  "zh": "手机处理此文件时停滞了。请重试。"
  }
 }

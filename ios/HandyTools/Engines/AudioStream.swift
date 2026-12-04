@@ -133,4 +133,16 @@ enum AudioStream {
         let y = 0.9 + 0.1 * (over / (over + 0.1))
         return x < 0 ? -y : y
     }
+
+    /// Stall watch for long jobs (4 Dec): a big file is never stopped for taking long, only when it stops
+    /// moving. `beat()` on every bit of progress; `stalled(after:)` is true once nothing moved for that long.
+    final class Heartbeat: @unchecked Sendable {
+        private let lock = NSLock()
+        private var last = Date()
+        func beat() { lock.lock(); last = Date(); lock.unlock() }
+        func stalled(after seconds: TimeInterval) -> Bool {
+            lock.lock(); defer { lock.unlock() }
+            return Date().timeIntervalSince(last) > seconds
+        }
+    }
 }

@@ -12,7 +12,7 @@ enum AudioMix {
             case .noAudio: return "One of those files has no sound Tenzy can read."
             case .tooFew: return "Add at least two clips to join."
             case .cannotWrite: return "This phone couldn't save the audio — try again."
-            case .timedOut: return "That took too long and was stopped."
+            case .timedOut: return "Your phone stopped making progress on this file. Try again."
             }
         }
     }
@@ -63,7 +63,7 @@ enum AudioMix {
 
     /// Export a composition as M4A with pitch-preserving time stretching, reporting progress and never
     /// hanging (a hard timeout cancels it).
-    private static func export(_ asset: AVAsset, timeout: Double = 600,
+    private static func export(_ asset: AVAsset, timeout: Double = 120,
                                progress: ((Double) -> Void)?) async -> Result<URL, Failure> {
         guard let session = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetAppleM4A) else {
             return .failure(.cannotWrite)
@@ -82,9 +82,15 @@ enum AudioMix {
                 return -2
             }
             group.addTask {
-                try? await Task.sleep(nanoseconds: UInt64(timeout * 1_000_000_000))
-                if Task.isCancelled { return -2 }
-                session.cancelExport(); return -1
+                // Stops only when progress stalls for `timeout` seconds — never for a file being long.
+                var seen: Float = -1, since = Date()
+                while !Task.isCancelled {
+                    let now = session.progress
+                    if now != seen { seen = now; since = Date() }
+                    if Date().timeIntervalSince(since) > timeout { session.cancelExport(); return -1 }
+                    try? await Task.sleep(nanoseconds: 2_000_000_000)
+                }
+                return -2
             }
             var result = -2
             while let r = await group.next() {

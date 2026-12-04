@@ -80,7 +80,7 @@ enum AudioConvert {
             switch self {
             case .noAudioTrack: return "That file has no audio Tenzy can read."
             case .cannotWrite: return "This phone couldn't create that format."
-            case .timedOut: return "Converting took too long and was stopped."
+            case .timedOut: return "Your phone stopped making progress on this file. Tap Convert to try again."
             }
         }
     }
@@ -164,6 +164,7 @@ enum AudioConvert {
         guard reader.startReading(), writer.startWriting() else { return .failure(.cannotWrite) }
         writer.startSession(atSourceTime: .zero)
 
+        let beat = AudioStream.Heartbeat()
         let finished: Bool = await withTaskGroup(of: Bool.self) { group in
             group.addTask {
                 await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
@@ -178,6 +179,7 @@ enum AudioConvert {
                             guard let s = aOut.copyNextSampleBuffer(), aIn.append(s) else {
                                 aIn.markAsFinished(); writer.finishWriting { cont.resume() }; return
                             }
+                            beat.beat()
                             if durationSec > 0, let p = progress {
                                 p(min(0.99, CMSampleBufferGetPresentationTimeStamp(s).seconds / durationSec))
                             }
@@ -187,7 +189,11 @@ enum AudioConvert {
                 return writer.status == .completed
             }
             group.addTask {
-                try? await Task.sleep(nanoseconds: UInt64(timeout * 1_000_000_000))
+                // Stops only when the work stalls for `timeout` seconds — never for a file being long.
+                while !Task.isCancelled, !beat.stalled(after: timeout) {
+                    try? await Task.sleep(nanoseconds: 2_000_000_000)
+                }
+                if Task.isCancelled { return false }
                 reader.cancelReading(); writer.cancelWriting()
                 return false
             }
