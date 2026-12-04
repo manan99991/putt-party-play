@@ -1,40 +1,40 @@
-    t =    98.82s     Checking existence of `"chevron.left" Button`
-    t =    98.85s     Checking existence of `"keep-share" Button`
-    t =    98.95s     Find the "keep-share" Button
-    t =   100.13s     Checking existence of `"keep-share" Button`
-    t =   100.27s     Find the "keep-share" Button
-    t =   101.48s     Checking existence of `"keep-share" Button`
-    t =   101.58s     Find the "keep-share" Button
-    t =   102.72s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =   102.72s         Wait for com.tenzy.toolkit to idle
-    t =   102.72s         Find the Target Application 'com.tenzy.toolkit'
-    t =   102.76s         Check for interrupting elements affecting "Tenzy" Application
-    t =   102.83s         Synthesize event
-    t =   103.29s         Wait for com.tenzy.toolkit to idle
-    t =   104.45s     Checking existence of `"keep-share" Button`
-    t =   104.74s     Find the "keep-share" Button
-    t =   104.98s     Checking existence of `"keep-share" Button`
-    t =   105.13s     Find the "keep-share" Button
-    t =   105.32s     Checking existence of `"keep-share" Button`
-    t =   105.47s     Find the "keep-share" Button
-    t =   105.64s     Checking existence of `"chevron.left" Button`
-    t =   105.68s     Find the "chevron.left" Button
-    t =   105.75s     Checking existence of `"keep-share" Button`
-    t =   105.88s     Find the "keep-share" Button
-    t =   106.04s     Checking existence of `"code-finish" Any`
-    t =   106.18s     Checking existence of `"code-finish" Any`
-    t =   106.29s     Checking existence of `"keep-share" Button`
-    t =   106.43s     Find the "keep-share" Button
-    t =   106.58s     Checking existence of `"chevron.left" Button`
-    t =   106.64s     Find the "chevron.left" Button
-    t =   106.74s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testKeepShareKeepsDone]' passed (107.027 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testMadeCodesAreTestedOnTheFinish]' started.
-    t =     0.00s Start Test at 2026-12-04 21:46:01.822
-    t =     0.06s Set Up
-    t =     0.06s     Open com.tenzy.toolkit
-    t =     0.06s         Launch com.tenzy.toolkit
-    t =     0.06s             Terminate com.tenzy.toolkit:26051
-2026-12-04 21:46:02.940 xcodebuild[2863:14994] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-04 21:46:02.941 xcodebuild[2863:14994] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     9.54s             Setting up automation session
+    t =    74.81s     Waiting 120.0s for "video-speed-check" Any to exist
+    t =    75.85s         Checking `Expect predicate `existsNoRetry == 1` for object "video-speed-check" Any`
+    t =    75.86s             Checking existence of `"video-speed-check" Any`
+    t =    76.65s             Capturing element debug description
+    t =    76.85s         Checking `Expect predicate `existsNoRetry == 1` for object "video-speed-check" Any`
+    t =    76.85s             Checking existence of `"video-speed-check" Any`
+    t =    77.22s             Capturing element debug description
+    t =    77.83s         Checking `Expect predicate `existsNoRetry == 1` for object "video-speed-check" Any`
+    t =    77.83s             Checking existence of `"video-speed-check" Any`
+    t =    77.98s             Capturing element debug description
+    t =    78.83s         Checking `Expect predicate `existsNoRetry == 1` for object "video-speed-check" Any`
+    t =    78.83s             Checking existence of `"video-speed-check" Any`
+    t =    79.22s             Capturing element debug description
+    t =    79.82s         Checking `Expect predicate `existsNoRetry == 1` for object "video-speed-check" Any`
+    t =    79.82s             Checking existence of `"video-speed-check" Any`
+    t =    81.34s             Capturing element debug description
+    t =    81.86s         Checking `Expect predicate `existsNoRetry == 1` for object "video-speed-check" Any`
+    t =    81.94s             Checking existence of `"video-speed-check" Any`
+    t =    83.56s             Capturing element debug description
+    t =    83.85s         Checking `Expect predicate `existsNoRetry == 1` for object "video-speed-check" Any`
+    t =    83.85s             Checking existence of `"video-speed-check" Any`
+    t =    85.97s             Capturing element debug description
+    t =    86.82s         Checking `Expect predicate `existsNoRetry == 1` for object "video-speed-check" Any`
+    t =    86.82s             Checking existence of `"video-speed-check" Any`
+    t =    88.49s             Capturing element debug description
+    t =    88.81s         Checking `Expect predicate `existsNoRetry == 1` for object "video-speed-check" Any`
+    t =    88.81s             Checking existence of `"video-speed-check" Any`
+    t =    90.00s             Capturing element debug description
+    t =    90.84s         Checking `Expect predicate `existsNoRetry == 1` for object "video-speed-check" Any`
+    t =    90.84s             Checking existence of `"video-speed-check" Any`
+    t =    91.83s             Capturing element debug description
+    t =    92.82s         Checking `Expect predicate `existsNoRetry == 1` for object "video-speed-check" Any`
+    t =    92.82s             Checking existence of `"video-speed-check" Any`
+    t =    93.45s     Find the "video-speed-check" Any
+    t =    94.05s     Terminate com.tenzy.toolkit:44679
+    t =    95.06s     Open com.tenzy.toolkit
+    t =    95.06s         Launch com.tenzy.toolkit
+2026-12-04 21:56:16.140 xcodebuild[2863:14994] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-04 21:56:16.140 xcodebuild[2863:14994] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    96.45s             Setting up automation session
