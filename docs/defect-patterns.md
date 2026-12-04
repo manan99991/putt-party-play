@@ -63,6 +63,18 @@ offline, backgrounded. "Gracefully" is the bar: never a dead end, never a crash,
     background-mode over-claim; deletes via the system confirm; no copycat names/mascot/look of other
     apps; IAPs attached in the same submission. (Apply the Reckato rejection history before any submit.)
 
+## I. Never freeze (main thread stays free)
+23. Nothing slow on the main thread: no image decode/resize (`UIImage(contentsOfFile:)`, `Data(contentsOf:)`),
+    file reads, PDF building, video scans, ML, or network waits inside a view body, `.task` on a @MainActor
+    type, or a timer. Load once, off main (`Task.detached`), cache by key, show a placeholder meanwhile.
+24. Views must not redo work on every refresh: a progress tick (5 a second) re-runs `body`, so anything
+    loaded in `body` loads 5 times a second. Load in `.task(id:)` into `@State`.
+25. Thumbnails are downsampled to the size shown (`UIImage.downsampled(maxDimension:)`), never full size.
+26. No main-thread waits: no semaphores, `DispatchQueue.main.sync`, or locks held across slow work.
+27. Progress is throttled (ProgressGate, at most 5 updates a second) so the UI never drowns.
+28. CI proof: hangwatch samples the running app; busy 2 looks in a row = HANG = the run fails, with the
+    stack saved (ios-hang-<part> on ci-logs). A freeze is never retried away as "simulator trouble".
+
 ---
 
 ### Review-to-test traceability (already pinned in `ReviewRegressionTests.swift`)
