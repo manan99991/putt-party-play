@@ -13,6 +13,7 @@ struct VoicePickerView: View {
     @State private var player: AVAudioPlayer?
     @State private var source: URL?
     @State private var problem: String?
+    @State private var failed: Set<String> = []
 
     private var pickedName: String { L(ChainText.voices.first { $0.id == picked }?.name ?? "Chipmunk") }
 
@@ -30,7 +31,10 @@ struct VoicePickerView: View {
                 VStack(spacing: HandySpacing.s8) {
                     ForEach(ChainText.voices, id: \.id) { v in row(v.id, name: v.name) }
                 }
-                if let problem { Text(L(problem)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+                if let problem {
+                    Label(L(problem), systemImage: "exclamationmark.triangle.fill")
+                        .font(HandyFont.caption).foregroundStyle(HandyColor.amber)
+                }
             }
             .padding(HandySpacing.gutter)
         }
@@ -66,7 +70,8 @@ struct VoicePickerView: View {
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(L(name)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
-                    Text(L(look.line)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                    Text(L(failed.contains(id) ? "Didn't play — tap to try again" : look.line)).font(HandyFont.caption)
+                        .foregroundStyle(failed.contains(id) ? HandyColor.amber : HandyColor.textSecondary)
                 }
                 Spacer(minLength: 0)
                 if rendering == id { BusySpinner() }
@@ -92,7 +97,14 @@ struct VoicePickerView: View {
         switch payload {
         case .file(let d, let ext):
             let u = FileManager.default.temporaryDirectory.appendingPathComponent("voice-src-\(UUID().uuidString.prefix(6)).\(ext.isEmpty ? "m4a" : ext)")
-            if (try? d.write(to: u)) != nil { source = u } else { problem = "That recording couldn't be read. Try another one." }
+            guard (try? d.write(to: u)) != nil else { problem = "That recording couldn't be read. Try another one."; return }
+            // Videos and other formats become a plain WAV first, so every voice can be made from them.
+            Task {
+                let ready = await ChainMedia.voiceSource(u)
+                await MainActor.run {
+                    if let ready { source = ready } else { problem = "That file has no sound Tenzy can read. Try another recording, or a video with sound." }
+                }
+            }
         default:
             problem = "Pick a recording to change its voice."
         }
@@ -103,12 +115,12 @@ struct VoicePickerView: View {
         if playing == id { stop(); return }
         if let d = previews[id] { play(d, as: id); return }
         guard let src = source else { return }
-        rendering = id
+        rendering = id; failed.remove(id)
         Task {
             let d = await Task.detached(priority: .userInitiated) { ChainMedia.previewVoice(src, voice: id) }.value
             await MainActor.run {
                 if rendering == id { rendering = nil }
-                guard let d else { problem = "That voice couldn't be made from this recording."; return }
+                guard let d else { failed.insert(id); return }
                 previews[id] = d
                 if picked == id { play(d, as: id) }
             }

@@ -55938,5 +55938,35 @@
   "ja": "このファイルの処理が止まりました。もう一度お試しください。",
   "pt": "O telemóvel deixou de avançar neste ficheiro. Tente de novo.",
   "zh": "手机处理此文件时停滞了。请重试。"
+ },
+ "Recordings": {
+  "de": "Aufnahmen",
+  "es": "Grabaciones",
+  "fr": "Enregistrements",
+  "hi": "रिकॉर्डिंग",
+  "it": "Registrazioni",
+  "ja": "録音",
+  "pt": "Gravações",
+  "zh": "录音"
+ },
+ "Didn't play — tap to try again": {
+  "de": "Nicht abgespielt – zum erneuten Versuch tippen",
+  "es": "No se reprodujo; toca para reintentar",
+  "fr": "Lecture impossible — touchez pour réessayer",
+  "hi": "नहीं चला — फिर से कोशिश के लिए टैप करें",
+  "it": "Non riprodotto — tocca per riprovare",
+  "ja": "再生できませんでした。タップで再試行",
+  "pt": "Não tocou — toque para tentar de novo",
+  "zh": "未能播放，轻点重试"
+ },
+ "That file has no sound Tenzy can read. Try another recording, or a video with sound.": {
+  "de": "Diese Datei hat keinen Ton, den Tenzy lesen kann. Versuche eine andere Aufnahme oder ein Video mit Ton.",
+  "es": "Ese archivo no tiene sonido que Tenzy pueda leer. Prueba otra grabación o un vídeo con sonido.",
+  "fr": "Ce fichier n’a pas de son lisible par Tenzy. Essayez un autre enregistrement ou une vidéo avec du son.",
+  "hi": "उस फ़ाइल में ऐसी आवाज़ नहीं जिसे Tenzy पढ़ सके। दूसरी रिकॉर्डिंग या आवाज़ वाला वीडियो आज़माएँ।",
+  "it": "Quel file non ha audio che Tenzy possa leggere. Prova un’altra registrazione o un video con audio.",
+  "ja": "このファイルにはTenzyが読める音声がありません。別の録音か、音声付きの動画をお試しください。",
+  "pt": "Esse ficheiro não tem som que o Tenzy consiga ler. Experimente outra gravação ou um vídeo com som.",
+  "zh": "该文件没有 Tenzy 能读取的声音。请换一段录音或有声音的视频。"
  }
 }

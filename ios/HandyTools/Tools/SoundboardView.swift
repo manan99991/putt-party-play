@@ -191,7 +191,8 @@ struct SoundboardView: View {
         working = true
         Task {
             let data = await Task.detached(priority: .userInitiated) { () -> Data? in
-                ChainMedia.soundboardVoice(src, voice: id)
+                guard let ready = await ChainMedia.voiceSource(src) else { return nil }
+                return ChainMedia.soundboardVoice(ready, voice: id)
             }.value
             await MainActor.run {
                 working = false

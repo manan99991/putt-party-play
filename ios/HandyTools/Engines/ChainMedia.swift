@@ -99,8 +99,11 @@ enum ChainMedia {
             // Character voices (robot/alien/monster) pitch-shift without changing tempo via offline DSP; the classic
             // chipmunk/deep/giant/helium stay on the simple varispeed path. DSP falls back to varispeed on any failure.
             let voiceID = step.settings["voice"]
-            let wav = (voiceID.flatMap { id in characters[id].flatMap { revoiceDSP(url, $0, voice: id) } })
-                ?? revoice(url, rate: ChainText.voiceRate(voiceID))
+            guard let src = await voiceSource(url) else {
+                return .failure(.invalid("That file has no sound Tenzy can read. Try another recording, or a video with sound."))
+            }
+            let wav = (voiceID.flatMap { id in characters[id].flatMap { revoiceDSP(src, $0, voice: id) } })
+                ?? revoice(src, rate: ChainText.voiceRate(voiceID))
             guard let wav else {
                 return .failure(.invalid("Change the voice couldn't read that recording. Try another one."))
             }
@@ -304,7 +307,7 @@ enum ChainMedia {
     static func revoiceDSP(_ url: URL, _ c: VoiceCharacter, voice: String = "", maxSeconds: Double? = nil) -> Data? {
         guard let file = try? AVAudioFile(forReading: url) else { return nil }
         let format = file.processingFormat
-        guard format.sampleRate > 0, file.length > 0, file.length < Int64(format.sampleRate * 600) else { return nil }
+        guard format.sampleRate > 0, file.length > 0, file.length < Int64(format.sampleRate * 1800) else { return nil }
         // A preview renders just the opening seconds; the result renders it all.
         let inFrames = maxSeconds.map { min(file.length, Int64(format.sampleRate * $0)) } ?? file.length
         let rate = max(0.5, min(2, c.rate))
@@ -369,6 +372,14 @@ enum ChainMedia {
     /// device can't render the effect. Pure reuse of the proven voice-change path — no new DSP. Returns nil only
     /// when the audio itself can't be read at all.
     /// The opening seconds of a recording in a voice, for "hear it before you choose".
+    /// 4 Dec: the voice renderer opens plain audio files only, so the sound inside a video (or any format AVAudioFile can't
+    /// open) failed with "That voice couldn't be made". Everything is first turned into a plain WAV here, any length.
+    static func voiceSource(_ url: URL) async -> URL? {
+        if let f = try? AVAudioFile(forReading: url), f.length > 0 { return url }
+        guard case .success(let wav) = await AudioEdit.edit(url, options: AudioEdit.Options(), format: .wav) else { return nil }
+        return wav
+    }
+
     static func previewVoice(_ url: URL, voice: String, seconds: Double = 8) -> Data? {
         guard let c = characters[voice] else { return nil }
         return revoiceDSP(url, c, voice: voice, maxSeconds: seconds)
