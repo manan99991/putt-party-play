@@ -11,3 +11,9 @@ SLOW| main thread busy at 23:43:53 (sample 10): 87% busy in: protocol witness fo
 SLOW| main thread busy at 23:44:03 (sample 11): 100% busy in: system code only
 SLOW| main thread busy at 23:44:33 (sample 12): 83% busy in: system code only
 HANG| main thread stuck at 23:44:39 (sample 13): 83% busy in: system code only
+SLOW| main thread busy at 23:45:36 (sample 14): 73% busy in: system code only
+SLOW| main thread busy at 23:47:36 (sample 15): 50% busy in: system code only
+SLOW| main thread busy at 23:47:57 (sample 16): 70% busy in: system code only
+SLOW| main thread busy at 23:48:46 (sample 17): 100% busy in: closure #1 in FitSteps.body.getter | closure #1 in closure #1 in FitSteps.body.getter | closure #2 in BuilderView.homeBody.getter | BuilderView.homeFace(_:compact:)
+SLOW| main thread busy at 23:48:52 (sample 18): 100% busy in: system code only
+HANG| main thread stuck at 23:49:16 (sample 19): 100% busy in: closure #1 in FitSteps.body.getter | closure #1 in closure #1 in FitSteps.body.getter | closure #2 in BuilderView.homeBody.getter | BuilderView.homeFace(_:compact:)
