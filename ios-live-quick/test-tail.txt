@@ -1,40 +1,40 @@
-    t =     7.99s         Setting up automation session
-    t =    17.20s         Wait for com.tenzy.toolkit to idle
-<unknown>:0: warning: -[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing] :     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
-    t =    23.87s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    27.92s Get number of matches for: Descendants matching type Any
-    t =    33.87s Terminate com.tenzy.toolkit:76315
-    t =    35.90s Open com.tenzy.toolkit
-    t =    35.90s     Launch com.tenzy.toolkit
-2026-12-04 22:14:35.795 xcodebuild[2789:13623] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-04 22:14:35.798 xcodebuild[2789:13623] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    46.14s         Setting up automation session
-    t =    56.80s         Wait for com.tenzy.toolkit to idle
-    t =    63.96s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    67.96s Get number of matches for: Descendants matching type Any
-    t =    68.50s Terminate com.tenzy.toolkit:76685
-    t =    69.51s Open com.tenzy.toolkit
-    t =    69.51s     Launch com.tenzy.toolkit
-2026-12-04 22:15:09.175 xcodebuild[2789:13623] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-04 22:15:09.175 xcodebuild[2789:13623] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    71.39s         Setting up automation session
-    t =    79.76s         Wait for com.tenzy.toolkit to idle
-    t =    84.73s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    88.73s Get number of matches for: Descendants matching type Any
-    t =    88.98s Terminate com.tenzy.toolkit:78000
-    t =    90.02s Open com.tenzy.toolkit
-    t =    90.02s     Launch com.tenzy.toolkit
-2026-12-04 22:15:29.671 xcodebuild[2789:13623] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-04 22:15:29.671 xcodebuild[2789:13623] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    90.93s         Setting up automation session
-    t =    96.46s         Wait for com.tenzy.toolkit to idle
-    t =   100.41s Wait for com.tenzy.toolkit to become Running Foreground
-    t =   104.42s Get number of matches for: Descendants matching type Any
-    t =   104.87s Terminate com.tenzy.toolkit:78406
-    t =   105.93s Open com.tenzy.toolkit
-    t =   105.93s     Launch com.tenzy.toolkit
-2026-12-04 22:15:45.575 xcodebuild[2789:13623] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-04 22:15:45.575 xcodebuild[2789:13623] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   106.65s         Setting up automation session
-    t =   113.93s         Wait for com.tenzy.toolkit to idle
-    t =   118.94s Wait for com.tenzy.toolkit to become Running Foreground
+2026-12-04 23:34:14.960737+0000 HandyTools[5072:38918] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-04 23:34:14.962419+0000 HandyTools[5072:38918] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-04 23:34:14.963465+0000 HandyTools[5072:38918] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-04 23:34:14.965083+0000 HandyTools[5072:46409] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-04 23:34:14.965152+0000 HandyTools[5072:46409] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+Test Case '-[HandyToolsTests.EngineTests testAudioTagsWriteMP3AndM4AWithoutTouchingAudio]' passed (0.145 seconds).
+Test Case '-[HandyToolsTests.EngineTests testBusinessCardsReadMergeAndNeverMistakeAChat]' started.
+2026-12-04 23:34:15.442426+0000 HandyTools[5072:21837] The filter 'CIPortraitEffectSpillCorrection' is not implemented in the bundle at /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.4hK2zB/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/CoreImage/PortraitFilters.cifilter.
+Test Case '-[HandyToolsTests.EngineTests testBusinessCardsReadMergeAndNeverMistakeAChat]' passed (0.519 seconds).
+Test Case '-[HandyToolsTests.EngineTests testCameraReadsTheSceneAndCoaches]' started.
+Test Case '-[HandyToolsTests.EngineTests testCameraReadsTheSceneAndCoaches]' passed (0.897 seconds).
+Test Case '-[HandyToolsTests.EngineTests testCaptureFindsCodesInPhotosAndActionsInText]' started.
+2026-12-04 23:34:17.226313+0000 HandyTools[5072:38918] [ANMD] Timed out waiting for model to be loaded.
+2026-12-04 23:34:17.235777+0000 HandyTools[5072:38918] [Context] [PREFLIGHTING] context 0x15d951320: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
+2026-12-04 23:34:17.388120+0000 HandyTools[5072:28018] [e5rt] E5RT encountered an STL exception. msg = On-device compilation within a VM only supports CPU currently..
+2026-12-04 23:34:17.388922+0000 HandyTools[5072:28018] [Inference] e5rt_e5_compiler_compile failed: (11): OPERATION ERROR
+2026-12-04 23:34:17.390116+0000 HandyTools[5072:28018] [Inference] E5RTNetwork: unable to compile network: /var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.4hK2zB/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/Quagga.framework/Networks/anmd-model.espresso.net
+2026-12-04 23:34:17.396801+0000 HandyTools[5072:28018] [Context] [PREFLIGHTING] context 0x15d951320: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+Test Case '-[HandyToolsTests.EngineTests testCaptureFindsCodesInPhotosAndActionsInText]' passed (0.989 seconds).
+Test Case '-[HandyToolsTests.EngineTests testCaregiverFollowUpsSummaryAndSharing]' started.
+Test Case '-[HandyToolsTests.EngineTests testCaregiverFollowUpsSummaryAndSharing]' passed (0.015 seconds).
+Test Case '-[HandyToolsTests.EngineTests testCatalogIsConsistent]' started.
+Test Case '-[HandyToolsTests.EngineTests testCatalogIsConsistent]' passed (0.050 seconds).
+Test Case '-[HandyToolsTests.EngineTests testCelebrateFindsAnyCelebrationAndDecoratesEveryFrame]' started.
+2026-12-04 23:34:20.301084+0000 HandyTools[5072:28018] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-04 23:34:20.303375+0000 HandyTools[5072:28018] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-04 23:34:20.462471+0000 HandyTools[5072:28405] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-04 23:34:20.462738+0000 HandyTools[5072:28405] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-04 23:34:20.463259+0000 HandyTools[5072:28405] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-04 23:34:20.464382+0000 HandyTools[5072:28405] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-04 23:34:20.464496+0000 HandyTools[5072:28405] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-04 23:34:20.465257+0000 HandyTools[5072:28405] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
+2026-12-04 23:34:20.465486+0000 HandyTools[5072:28405] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-04 23:34:20.499915+0000 HandyTools[5072:46827] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+2026-12-04 23:34:21.276394+0000 HandyTools[5072:31069] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-04 23:34:22.147204+0000 HandyTools[5072:46552] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-04 23:34:22.465990+0000 HandyTools[5072:38919] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-04 23:34:27.389657+0000 HandyTools[5072:38919] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-04 23:34:27.390996+0000 HandyTools[5072:38919] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-04 23:34:36.193931+0000 HandyTools[5072:46552] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
