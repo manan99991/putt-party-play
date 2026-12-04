@@ -2761,6 +2761,9 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
     /// A meme's words can be typed fresh for each run.
     @State private var memeTop = ""
     @State private var watermarkWords = ""
+    /// The words the shown copy was really marked with (4 Dec: the card said one thing, the picture another).
+    @State private var markedWith = ""
+    @State private var remark: Task<Void, Never>?
     @State private var memeBottom = ""
     @State private var memeIdeas: [MemeWriter.Lines] = []
     @State private var memeWriting = false
@@ -2819,6 +2822,12 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         if hasWatermark {
             WatermarkWordsCard(words: $watermarkWords, storeKey: "tenzy.watermark.\(chain.id)",
                                fallback: chain.steps.first(where: { $0.block == .watermark })?.settings["text"] ?? "For verification only")
+                // New words after the copy is made: it is marked again with them (after a short pause while typing).
+                .onChange(of: watermarkWords) { _, w in
+                    remark?.cancel()
+                    guard result != nil, !busy, w != markedWith, let orig = originalPhoto else { return }
+                    remark = Task { try? await Task.sleep(nanoseconds: 900_000_000); if !Task.isCancelled { await MainActor.run { go(.file(orig, ext: "jpg")) } } }
+                }
         }
     }
 
@@ -3057,7 +3066,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                                    retake: { result = nil; passportSource = nil })
                 } else if let result, ResultScreens.screen(for: chain) == "ID copy" {
                     // Same finish on every door that makes an ID copy: the words on it, location gone, size, Photos / PDF.
-                    IDCopyResult(result: result, original: originalPhoto, words: watermarkWords, chain: chain,
+                    IDCopyResult(result: result, original: originalPhoto, words: markedWith, chain: chain,
                                  fileName: { ChainName.file(pattern: chain.fileName, tool: chain.name, ext: $0) })
                 } else if let result {
                     if let orig = originalPhoto, case .file(let d, let e) = result, ChainPayload.isPhoto(e) {
@@ -3975,6 +3984,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
 
     private func go(_ input: ChainPayload) {
         if needsSignatureFirst({ go(input) }) { return }
+        markedWith = watermarkWords
         runTask?.cancel()   // one job at a time: a new one replaces the old, so what's shown is always what was picked
         busy = true; result = nil; message = nil; report = nil; batch = []; outbox = nil; progressValue = 0; watchLine = nil
         // The photo as it came in, for the before/after on the finish. A picture handed over in memory (shared, pasted)

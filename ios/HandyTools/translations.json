@@ -55428,5 +55428,15 @@
   "ja": "ポラロイド",
   "pt": "Polaroid",
   "zh": "拍立得"
+ },
+ "No ID card found in this photo, so the whole photo was marked. Take the photo with the card filling most of the frame.": {
+  "de": "Kein Ausweis im Foto gefunden, daher wurde das ganze Foto markiert. Fotografiere die Karte möglichst bildfüllend.",
+  "es": "No se encontró un documento en esta foto, así que se marcó la foto entera. Haz la foto con la tarjeta ocupando casi todo el encuadre.",
+  "fr": "Aucune pièce d'identité trouvée, toute la photo a été marquée. Prends la carte en remplissant presque tout le cadre.",
+  "hi": "इस फ़ोटो में कोई ID कार्ड नहीं मिला, इसलिए पूरी फ़ोटो पर निशान लगा। कार्ड को फ़्रेम में बड़ा रखकर फ़ोटो लें।",
+  "it": "Nessun documento trovato nella foto, quindi è stata marcata tutta. Scatta con la carta che riempie quasi tutta l'inquadratura.",
+  "ja": "写真に身分証が見つからないため、写真全体に入れました。カードを大きく写して撮ってください。",
+  "pt": "Nenhum documento encontrado na foto, então a foto inteira foi marcada. Fotografe com o cartão ocupando quase todo o quadro.",
+  "zh": "照片里没有找到证件，所以整张照片都加了标记。拍照时让证件占满画面。"
  }
 }

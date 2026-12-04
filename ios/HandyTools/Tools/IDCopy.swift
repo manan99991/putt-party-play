@@ -39,6 +39,14 @@ struct WatermarkWordsCard: View {
     }
 }
 
+extension IDCopyCheck {
+    /// Whether the photo holds a card or page with clear edges (an ID, a passport page), on the phone.
+    static func hasCard(_ original: Data?) -> Bool {
+        guard let d = original, let cg = UIImage(data: d)?.normalizedUp().cgImage else { return true }
+        return PageFlatten.corners(cg) != nil
+    }
+}
+
 /// What the finished ID copy really is, read back from the file itself — nothing is assumed.
 enum IDCopyCheck {
     struct Facts: Equatable {
@@ -111,6 +119,9 @@ struct IDCopyResult: View {
                 preview(d, ext)
                 VStack(alignment: .leading, spacing: HandySpacing.s8) {
                     row(true, "\(L("Marked:")) “\(IDCopyCheck.line(words))”")
+                    if chain.id.hasPrefix("id-"), f.pages == nil, !IDCopyCheck.hasCard(original) {
+                        row(false, L("No ID card found in this photo, so the whole photo was marked. Take the photo with the card filling most of the frame."))
+                    }
                     if let p = f.pages {
                         row(true, chain.onePage == true && p == 1 ? L("Both sides on one page") : "PDF · \(p) \(L(p == 1 ? "page" : "pages"))")
                     } else {
@@ -155,16 +166,9 @@ struct IDCopyResult: View {
         if let u = write(d, ext) {
             KeepShare(u, lead: .share, tool: "ID copy")
         }
-        if !isPDF {
-            HStack(spacing: HandySpacing.s8) {
-                Button {
-                    Task { let ok = await PhotoSaver.save(d); saved = L(ok ? "Saved to Photos." : "Couldn't save — allow Tenzy to add photos in Settings.") }
-                } label: { Label(L("Save to Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity) }.secondaryButton()
-                if let img = UIImage(data: d), let u = write(IDCopyCheck.onePagePDF(img), "pdf") {
-                    ShareLink(item: u) { Label(L("As a PDF"), systemImage: "doc.richtext").frame(maxWidth: .infinity) }.secondaryButton()
-                }
-            }
-            if let saved { Text(saved).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+        // Share and Save to Photos are in the row above (4 Dec: Save to Photos was shown twice); a PDF is the one extra.
+        if !isPDF, let img = UIImage(data: d), let u = write(IDCopyCheck.onePagePDF(img), "pdf") {
+            ShareLink(item: u) { Label(L("As a PDF"), systemImage: "doc.richtext").frame(maxWidth: .infinity) }.secondaryButton()
         }
     }
 

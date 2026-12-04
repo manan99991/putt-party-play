@@ -913,7 +913,10 @@ enum ChainRunner {
         case (.watermark, .image(let img)):
             // The date is stamped at run time, so a copy made today can't be passed off later.
             let words = (step.settings["text"] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-            return .success(.image(ChainImage.watermark(img, text: ChainImage.watermarkLine(words, on: Date()))))
+            // An ID copy (4 Dec upgrade): the card is found in the photo, cut out and straightened first, so a picture
+            // of an ID lying on a table becomes a clean flat copy. No card found: the photo is marked as it is.
+            let base = step.settings["flatten"] == "yes" ? (PageFlatten.cropToPage(img) ?? img) : img
+            return .success(.image(ChainImage.watermark(base, text: ChainImage.watermarkLine(words, on: Date()))))
 
         case (.resizePhoto, .image(let img)):
             guard let px = ChainImage.pixels(step.settings["size"] ?? "") else { return .failure(.invalid("Exact pixel size needs a size like 600x600.")) }
@@ -1051,9 +1054,9 @@ enum ChainTemplates {
         Chain(id: "video-quiet", name: "Remove the sound from a video", steps: [ChainStep(block: .videoMute)]),
         Chain(id: "return-by", name: "Turn a receipt into a return-by reminder", steps: [ChainStep(block: .readText), ChainStep(block: .returnBy, settings: ["days": "30"])]),
         Chain(id: "wifi-sign", name: "Turn a Wi-Fi sign into a join code", steps: [ChainStep(block: .readText), ChainStep(block: .wifiQr)]),
-        Chain(id: "id-both-sides", name: "Put both sides of an ID on one page", steps: [ChainStep(block: .watermark, settings: ["text": "For verification only"])], combine: true, onePage: true),
+        Chain(id: "id-both-sides", name: "Put both sides of an ID on one page", steps: [ChainStep(block: .watermark, settings: ["text": "For verification only", "flatten": "yes"])], combine: true, onePage: true),
         Chain(id: "share-shield", name: "Hide, strip and shrink a photo to share", steps: [ChainStep(block: .hideSensitive), ChainStep(block: .stripLocation), ChainStep(block: .shrinkImage, settings: ["mb": "2"])]),
-        Chain(id: "id-copy-watermarked", name: "Watermark a copy of my ID", steps: [ChainStep(block: .watermark, settings: ["text": "For verification only"]), ChainStep(block: .stripLocation)]),
+        Chain(id: "id-copy-watermarked", name: "Watermark a copy of my ID", steps: [ChainStep(block: .watermark, settings: ["text": "For verification only", "flatten": "yes"]), ChainStep(block: .stripLocation)]),
         Chain(id: "portal-photo", name: "Passport photo: 35x45 mm under 50 KB", steps: [ChainStep(block: .resizePhoto, settings: ["size": "413x531"]), ChainStep(block: .shrinkImage, settings: ["mb": "0.05"])]),
         Chain(id: "memo-to-notes", name: "Turn a voice memo into written notes", steps: [ChainStep(block: .speechText), ChainStep(block: .cleanText)]),
         Chain(id: "memo-to-tasks", name: "Turn a meeting recording into tasks", steps: [ChainStep(block: .speechText), ChainStep(block: .actionItems)]),
@@ -1114,7 +1117,7 @@ enum ChainTemplates {
               blurb: "Adds your signature and today's date, makes one PDF of every page and keeps it small enough for any upload form."),
         Chain(id: "doc-portal", name: "Scan a document to a PDF under 1 MB", steps: [ChainStep(block: .photoPdf), ChainStep(block: .pdfShrink, settings: ["mb": "1"])], combine: true,
               blurb: "Turns photos of the pages into one searchable PDF that fits the 1 MB limit most websites set."),
-        Chain(id: "id-portal", name: "Watermark my ID and shrink it for upload", steps: [ChainStep(block: .watermark, settings: ["text": "For verification only"]), ChainStep(block: .stripLocation), ChainStep(block: .shrinkImage, settings: ["mb": "0.5"])],
+        Chain(id: "id-portal", name: "Watermark my ID and shrink it for upload", steps: [ChainStep(block: .watermark, settings: ["text": "For verification only", "flatten": "yes"]), ChainStep(block: .stripLocation), ChainStep(block: .shrinkImage, settings: ["mb": "0.5"])],
               blurb: "Stamps \u{201C}For verification only\u{201D} across it, removes where it was taken and makes it small enough to upload."),
         Chain(id: "reel-captions", name: "Make a captioned tall clip for Reels", steps: [ChainStep(block: .videoTrim, settings: ["side": "first", "secs": "60"]), ChainStep(block: .videoVertical), ChainStep(block: .videoCaptions)],
               blurb: "Keeps the first minute, crops it tall for Reels, Shorts and TikTok, and writes what's said on screen."),
