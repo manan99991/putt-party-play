@@ -1,17 +1,11 @@
 == smoke (results)
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' passed (202.669 seconds).
-<unknown>:0: error: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2] : Failed to launch <XCUIApplicationImpl: 0x10aa05c80 com.tenzy.toolkit at /Users/runner/work/putt-party-play/putt-party-play/ios/DD/Build/Products/Debug-iphonesimulator/HandyTools.app> via Xcode: Timed out while launching application via Xcode.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' failed (377.189 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' passed (290.244 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' passed (164.173 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' passed (184.988 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6]' passed (182.583 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' passed (184.192 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' passed (171.878 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' passed (0.211 seconds).
-<unknown>:0: error: -[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender] : Failed to failed to compute hit point for TextField, {{inf, inf}, {0.0, 0.0}}: Activation point invalid and no suggested hit points based on element frame. (Underlying Error: Activation point invalid and no suggested hit points based on element frame)
-Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' failed (33.844 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (32.921 seconds).
-	 Executed 11 tests, with 2 failures (0 unexpected) in 1824.892 (1824.912) seconds
-	 Executed 11 tests, with 2 failures (0 unexpected) in 1824.892 (1824.913) seconds
-	 Executed 11 tests, with 2 failures (0 unexpected) in 1824.892 (1824.915) seconds
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' passed (254.992 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' passed (284.435 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' passed (217.054 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' passed (267.226 seconds).
+<unknown>:0: error: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5] : Failed to terminate com.tenzy.toolkit:35152: Failed to terminate com.tenzy.toolkit:0
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' failed (291.417 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6]' passed (273.269 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' passed (203.577 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' passed (169.794 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' passed (0.141 seconds).
