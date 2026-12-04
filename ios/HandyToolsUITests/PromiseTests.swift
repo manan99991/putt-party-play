@@ -59,7 +59,8 @@ final class PromiseTests: XCTestCase {
         // of the Audio Editor menu, Words 6 → 7 in place of the Notes from speech menu).
         // 26 Nov: Video 5 → 8 (Beat Reel, Movie Trailer, Funny Moments).
         // 30 Nov: Phone 5 → 7 (Shrink Videos and Shrink Photos got their own tiles).
-        let tabs = ["camera": 9, "photos": 9, "video": 8, "pdf": 10, "audio": 10, "words": 7, "day": 9, "phone": 7]
+        // 4 Dec: Photos 9 → 11 (Put me in a scene and Make a meme got tiles); all 11 still fit without scrolling.
+        let tabs = ["camera": 9, "photos": 11, "video": 8, "pdf": 10, "audio": 10, "words": 7, "day": 9, "phone": 7]
         for (tab, count) in tabs.sorted(by: { $0.key < $1.key }) {
             let t = any["tab-\(tab)"].firstMatch
             XCTAssertTrue(t.waitForExistence(timeout: 10) && t.isHittable, "category \(tab) isn't on the Tools page without scrolling")

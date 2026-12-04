@@ -310,7 +310,12 @@ jobs:
           import json,sys,os
           d=json.load(sys.stdin)["devices"]; want=os.environ["DEVICE"]
           c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith(want)]
-          c.sort(key=lambda x:x["name"]); print(c[-1]["udid"] if c else "")')
+          # 4 Dec: plain name order picked a new foldable (a 466x678 window), so every fit-the-screen check failed.
+          # Prefer the phone the tests are written for (iPhone 17 Pro, then 16 Pro), never a Fold/Duo; iPad: the 13" Pro.
+          odd=lambda n:"Fold" in n or "Duo" in n
+          pref=lambda n:0 if n in ("iPhone 17 Pro","iPhone 16 Pro") or ("iPad Pro" in n and "13" in n) else 1
+          c.sort(key=lambda x:(odd(x["name"]), pref(x["name"]), x["name"]))
+          print(c[0]["udid"] if c else "")')
           [ -n "$UDID" ] || { echo "::error::no $DEVICE simulator"; exit 1; }
           echo "simulator=$UDID part=${{ matrix.part }}"
           # Typing tests failed with "no keyboard focus" (2 Dec): the simulator was using a hardware keyboard, so no on-screen
@@ -329,7 +334,7 @@ jobs:
           for p in camera microphone photos location contacts; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
           xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$UDID" $ONLY \
             -resultBundlePath TestResults.xcresult \
-            2>&1 | tee test.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (EXECUTE )?(SUCCEEDED|FAILED)|BUILD|WAIT\||DIAG\|" || true
+            2>&1 | tee test.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (EXECUTE )?(SUCCEEDED|FAILED)|BUILD|WAIT\||DIAG\||PLANNER-CORPUS" || true
           # 29 Nov (twice in one run): the simulator couldn't start or stop the app ("does not have a process ID",
           # "Failed to terminate") with no crash report — the test never got to check anything. Only when EVERY error is
           # that kind, the failed tests run once more on a fresh simulator. A test that checked something and failed is
