@@ -1,0 +1,40 @@
+2026-12-04 21:33:06.040570+0000 HandyTools[4556:36715] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-04 21:33:06.043305+0000 HandyTools[4556:36715] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-04 21:33:06.043599+0000 HandyTools[4556:36715] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-04 21:33:06.049463+0000 HandyTools[4556:40094] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-04 21:33:06.049597+0000 HandyTools[4556:40094] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+Test Case '-[HandyToolsTests.EngineTests testAudioEditFileTrimProducesPlayableShorterClip]' passed (0.206 seconds).
+Test Case '-[HandyToolsTests.EngineTests testAudioEditFindsDeadAirAndKeepsTheRest]' started.
+Test Case '-[HandyToolsTests.EngineTests testAudioEditFindsDeadAirAndKeepsTheRest]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.EngineTests testAudioEditFindsTheQuietEnds]' started.
+2026-12-04 21:33:06.229223+0000 HandyTools[4556:36827] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-04 21:33:06.229441+0000 HandyTools[4556:36827] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-04 21:33:06.229599+0000 HandyTools[4556:36827] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-04 21:33:06.229741+0000 HandyTools[4556:36827] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-04 21:33:06.232304+0000 HandyTools[4556:36827] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-04 21:33:06.232810+0000 HandyTools[4556:36827] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-04 21:33:06.243573+0000 HandyTools[4556:40095] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-04 21:33:06.243697+0000 HandyTools[4556:40095] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-04 21:33:06.263517+0000 HandyTools[4556:36715] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:8216
+Test Case '-[HandyToolsTests.EngineTests testAudioEditFindsTheQuietEnds]' passed (0.071 seconds).
+Test Case '-[HandyToolsTests.EngineTests testAudioEditHandlesRecordingsLongerThanHalfAnHour]' started.
+2026-12-04 21:33:09.957262+0000 HandyTools[4556:35601] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-04 21:33:10.002668+0000 HandyTools[4556:36715] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-04 21:33:10.003081+0000 HandyTools[4556:36715] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-04 21:33:10.003311+0000 HandyTools[4556:36715] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-04 21:33:10.003474+0000 HandyTools[4556:36715] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-04 21:33:10.008135+0000 HandyTools[4556:36715] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-04 21:33:10.008252+0000 HandyTools[4556:36715] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-04 21:33:10.041914+0000 HandyTools[4556:40099] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-04 21:33:10.042140+0000 HandyTools[4556:40099] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-04 21:33:15.400662+0000 HandyTools[4556:35601] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-04 21:33:15.499359+0000 HandyTools[4556:31325] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-04 21:33:15.581861+0000 HandyTools[4556:36827] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-04 21:33:17.813670+0000 HandyTools[4556:35601] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-04 21:33:19.325330+0000 HandyTools[4556:31325] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-04 21:35:21.220870+0000 HandyTools[4556:36827] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-04 21:35:29.228881+0000 HandyTools[4556:36827] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-04 21:35:30.540488+0000 HandyTools[4556:36827] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-04 21:35:31.134241+0000 HandyTools[4556:36827] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-04 21:35:31.307397+0000 HandyTools[4556:36827] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-04 21:35:31.653779+0000 HandyTools[4556:36827] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
