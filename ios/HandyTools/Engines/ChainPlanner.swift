@@ -79,6 +79,9 @@ enum ChainPlanner {
         let s = " " + clean + " "
         func has(_ words: [String]) -> Bool { words.contains { s.contains($0) } }
         if has(["email"]), !has(["email address", "emails", "email and phone", "find the email"]) { return ChainFinish(kind: .mail, to: "") }
+        // "…provide an email address and it will receive my file": an address to send TO, not one to find.
+        if has(["email address"]), has(["receive", "send it", "sent to", "send to", "email it", "emailed", "hit send", "mail it"]),
+           !has(["find the email", "pull out", "extract"]) { return ChainFinish(kind: .mail, to: "") }
         if has(["text it", "message it", "imessage", " sms", "by text", "as a message", "send a message"]) { return ChainFinish(kind: .message, to: "") }
         return nil
     }
@@ -342,7 +345,10 @@ enum ChainPlanner {
             has(["summar", "tl;dr", "tldr", "shorten", "gist", "key points"]) ? .summarize : nil
 
         // A running sheet: each receipt becomes one row added to the same list.
-        if has(["expense sheet", "expense log", "ledger", "running list", "running sheet", "monthly sheet"]) {
+        // 4 Dec (Manan, by voice): "scan my photos from the last 24 hours, find the receipts, each receipt as one row in
+        // an Excel file named with today's date, then email it" — receipts into rows is the expense sheet, not a table.
+        if has(["expense sheet", "expense log", "ledger", "running list", "running sheet", "monthly sheet"])
+            || (has(["receipt"]) && has([" row", "excel", "spreadsheet", " sheet", "csv"])) {
             if wantsPhotoInput || has(["receipt"]) { steps.append(ChainStep(block: .readText)) }
             steps.append(ChainStep(block: .expenseRow))
             steps.append(ChainStep(block: .addToList, settings: ["list": RunningList.defaultName]))

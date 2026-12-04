@@ -356,6 +356,14 @@ final class MoreBlocksTests: XCTestCase {
         XCTAssertEqual(ChainPlanner.keywordPlan("what plant is this")?.steps.map(\.block), [.identify])
         XCTAssertEqual(ChainPlanner.keywordPlan("describe this photo for me")?.steps.map(\.block), [.describe])
     }
+
+    /// Manan's spoken request, 4 Dec, word for word as the mic hears it.
+    func testPlannerReceiptsFromPhotosIntoExcelAndEmail() {
+        let ask = "I want to build a tool that can scan my photos in the last 24 hours, identify the receipts, and each receipt is entered as a single row into an Excel file, and that Excel file is created with today's date, and all I need to do is provide an email address, and that email address will receive my Excel file when I hit send or run on that tool"
+        let plan = ChainPlanner.keywordPlan(ask)
+        XCTAssertEqual(plan?.steps.map(\.block), [.readText, .expenseRow, .addToList], "receipts should become rows in a sheet")
+        XCTAssertEqual(plan?.finish?.kind, .mail, "it should end by emailing the sheet")
+    }
 }
 
 /// The builder's step list: start from what you have, then steps grouped by what you want.
