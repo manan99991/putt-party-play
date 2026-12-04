@@ -1,6 +1,25 @@
-fetched 2026-11-20T21:43:42Z: 2 shared crashes
+fetched 2026-12-04T01:25:09Z: 2 shared crashes
 shared crash 2026-11-20T21:40:39.535Z build None log 50513 chars
+    Exception Type:  EXC_BAD_ACCESS (SIGSEGV)
+    Termination Reason: SIGNAL 11 Segmentation fault: 11
+    5794 HandyTools 0x0000000102d96cf0 static TenzyApp.$main() + 52 (App.swift:0)
+    5795 HandyTools 0x0000000102d96cf0 main + 64
+    note: Crash
 shared crash 2026-10-19T03:30:18.429Z build None log 23866 chars
-build 1795209761: 0 crash signatures
-build 1795091041: 0 crash signatures
-build 1794942167: 0 crash signatures
+    Exception Type:  EXC_BREAKPOINT (SIGTRAP)
+    0 HandyTools 0x00000001044e4ee8 Swift runtime failure: Double value cannot be converted to Int because it is either infinite or NaN + 0 (/<compiler-generated>:0)
+    1 HandyTools 0x00000001044e4ee8 specialized static ProImage.shutterLabel(_:) + 408 (ProCamera.swift:241)
+    2 HandyTools 0x00000001044e7f44 static ProImage.shutterLabel(_:) + 4 (/<compiler-generated>:0)
+    3 HandyTools 0x00000001044e7f44 ProCameraView.readout.getter + 464 (ProCameraView.swift:97)
+    4 HandyTools 0x00000001044e79c0 closure #1 in closure #2 in closure #1 in closure #1 in ProCameraView.body.getter + 928 (ProCameraView.swift:48)
+    5 HandyTools 0x00000001044e7008 specialized closure #1 in HStack.init(alignment:spacing:content:) + 8 (/<compiler-generated>:0)
+    6 HandyTools 0x00000001044e7008 specialized _VariadicView.Tree.init(_:content:) + 44 (/<compiler-generated>:0)
+    7 HandyTools 0x00000001044e7008 specialized HStack.init(alignment:spacing:content:) + 56 (ProCameraView.swift:45)
+    8 HandyTools 0x00000001044e7008 closure #2 in closure #1 in closure #1 in ProCameraView.body.getter + 468
+    9 HandyTools 0x00000001044e6a04 specialized closure #1 in VStack.init(alignment:spacing:content:) + 8 (/<compiler-generated>:0)
+    10 HandyTools 0x00000001044e6a04 specialized _VariadicView.Tree.init(_:content:) + 36 (/<compiler-generated>:0)
+    11 HandyTools 0x00000001044e6a04 specialized VStack.init(alignment:spacing:content:) + 48 (ProCameraView.swift:44)
+    note: Kfodod
+build 1796252521: 0 crash signatures
+build 1796162879: 0 crash signatures
+build 1795942881: 0 crash signatures
