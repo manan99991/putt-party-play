@@ -6,3 +6,5 @@ SLOW| main thread busy at 23:34:13 (sample 5): 83% busy in: implicit closure #3 
 SLOW| main thread busy at 23:34:41 (sample 6): 100% busy in: closure #1 in FitSteps.body.getter | closure #1 in closure #1 in FitSteps.body.getter | closure #2 in BuilderView.homeBody.getter | BuilderView.homeFace(_:compact:)
 SLOW| main thread busy at 23:35:56 (sample 7): 67% busy in: system code only
 HANG| main thread stuck at 23:36:10 (sample 8): 72% busy in: system code only
+SLOW| main thread busy at 23:36:47 (sample 9): 94% busy in: closure #1 in closure #4 in BuilderView.homeBody.getter | BuilderView.loadForYou() | static ForYou.gather(now:cal:) | static DailyBrief.gather(for:cal:)
+HANG| main thread stuck at 23:37:22 (sample 10): 52% busy in: system code only

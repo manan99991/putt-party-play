@@ -22,3 +22,5 @@ Test Case '-[HandyToolsUITests.PromiseTests testPortalPDFShowsItsSizeCheck]' pas
 Test Case '-[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce]' started.
 Test Case '-[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce]' passed (29.460 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testReceiptTestRunKeepsTheAppAnswering]' started.
+Test Case '-[HandyToolsUITests.PromiseTests testReceiptTestRunKeepsTheAppAnswering]' passed (49.074 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay]' started.
