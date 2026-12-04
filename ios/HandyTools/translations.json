@@ -55468,5 +55468,455 @@
   "ja": "ミームを作る",
   "pt": "Criar um meme",
   "zh": "做个表情包"
+ },
+ "A short breath is kept.": {
+  "de": "Eine kurze Atempause bleibt.",
+  "es": "Se deja una breve pausa.",
+  "fr": "Une courte respiration est conservée.",
+  "hi": "एक छोटा ठहराव रखा जाता है।",
+  "it": "Resta una breve pausa.",
+  "ja": "短い間は残します。",
+  "pt": "Fica uma pequena pausa.",
+  "zh": "会保留短暂的停顿。"
+ },
+ "Any length. Stays on your phone.": {
+  "de": "Beliebige Länge. Bleibt auf deinem Handy.",
+  "es": "Cualquier duración. Se queda en tu teléfono.",
+  "fr": "Toute durée. Reste sur votre téléphone.",
+  "hi": "कितनी भी लंबाई। आपके फ़ोन पर ही रहता है।",
+  "it": "Qualsiasi durata. Resta sul tuo telefono.",
+  "ja": "長さは自由。端末内で完結します。",
+  "pt": "Qualquer duração. Fica no seu telemóvel.",
+  "zh": "任意长度，全程在手机上完成。"
+ },
+ "Brings it down": {
+  "de": "Senkt es um",
+  "es": "Lo baja",
+  "fr": "Le baisse de",
+  "hi": "इसे कम करता है",
+  "it": "Lo abbassa di",
+  "ja": "下げます",
+  "pt": "Baixa",
+  "zh": "降低"
+ },
+ "Change something": {
+  "de": "Etwas ändern",
+  "es": "Cambiar algo",
+  "fr": "Modifier quelque chose",
+  "hi": "कुछ बदलें",
+  "it": "Cambia qualcosa",
+  "ja": "設定を変える",
+  "pt": "Mudar algo",
+  "zh": "修改一下"
+ },
+ "Make the clip": {
+  "de": "Clip erstellen",
+  "es": "Crear el clip",
+  "fr": "Créer le clip",
+  "hi": "क्लिप बनाएँ",
+  "it": "Crea la clip",
+  "ja": "クリップを作る",
+  "pt": "Criar o clipe",
+  "zh": "生成片段"
+ },
+ "Makes it": {
+  "de": "Macht es",
+  "es": "Lo hace",
+  "fr": "Le rend",
+  "hi": "इसे बनाता है",
+  "it": "Lo rende",
+  "ja": "音量を",
+  "pt": "Torna-o",
+  "zh": "提升"
+ },
+ "New length": {
+  "de": "Neue Länge",
+  "es": "Nueva duración",
+  "fr": "Nouvelle durée",
+  "hi": "नई लंबाई",
+  "it": "Nuova durata",
+  "ja": "新しい長さ",
+  "pt": "Nova duração",
+  "zh": "新时长"
+ },
+ "Pick a recording, song or video. Tenzy trims the quiet ends for you, finds the long pauses and evens out the volume.": {
+  "de": "Wähle eine Aufnahme, einen Song oder ein Video. Tenzy schneidet stille Enden weg, findet lange Pausen und gleicht die Lautstärke aus.",
+  "es": "Elige una grabación, canción o vídeo. Tenzy recorta los extremos en silencio, encuentra las pausas largas e iguala el volumen.",
+  "fr": "Choisissez un enregistrement, une chanson ou une vidéo. Tenzy coupe les silences au début et à la fin, trouve les longues pauses et égalise le volume.",
+  "hi": "कोई रिकॉर्डिंग, गाना या वीडियो चुनें। Tenzy शुरू और अंत की चुप्पी हटाता है, लंबे ठहराव ढूँढता है और आवाज़ बराबर करता है।",
+  "it": "Scegli una registrazione, una canzone o un video. Tenzy taglia i silenzi agli estremi, trova le pause lunghe e uniforma il volume.",
+  "ja": "録音・曲・動画を選んでください。Tenzyが前後の無音を切り、長い間を見つけ、音量をそろえます。",
+  "pt": "Escolha uma gravação, música ou vídeo. O Tenzy corta o silêncio nas pontas, encontra pausas longas e iguala o volume.",
+  "zh": "选择录音、歌曲或视频。Tenzy 会剪掉首尾的静音、找出长停顿并平衡音量。"
+ },
+ "Pick another file": {
+  "de": "Andere Datei wählen",
+  "es": "Elegir otro archivo",
+  "fr": "Choisir un autre fichier",
+  "hi": "दूसरी फ़ाइल चुनें",
+  "it": "Scegli un altro file",
+  "ja": "別のファイルを選ぶ",
+  "pt": "Escolher outro ficheiro",
+  "zh": "选择其他文件"
+ },
+ "Skipped quiet:": {
+  "de": "Stille übersprungen:",
+  "es": "Silencio omitido:",
+  "fr": "Silence ignoré :",
+  "hi": "चुप्पी छोड़ी:",
+  "it": "Silenzio saltato:",
+  "ja": "無音をカット：",
+  "pt": "Silêncio ignorado:",
+  "zh": "已跳过静音："
+ },
+ "Start and end": {
+  "de": "Anfang und Ende",
+  "es": "Inicio y final",
+  "fr": "Début et fin",
+  "hi": "शुरुआत और अंत",
+  "it": "Inizio e fine",
+  "ja": "始まりと終わり",
+  "pt": "Início e fim",
+  "zh": "开头和结尾"
+ },
+ "The clean copy": {
+  "de": "Die saubere Kopie",
+  "es": "La copia limpia",
+  "fr": "La copie propre",
+  "hi": "साफ़ कॉपी",
+  "it": "La copia pulita",
+  "ja": "きれいなコピー",
+  "pt": "A cópia limpa",
+  "zh": "干净的副本"
+ },
+ "Waveform. Drag the handles to choose the part to keep.": {
+  "de": "Wellenform. Ziehe die Griffe, um den Teil zu wählen, den du behältst.",
+  "es": "Forma de onda. Arrastra los controles para elegir la parte que quieres conservar.",
+  "fr": "Forme d’onde. Faites glisser les poignées pour choisir la partie à garder.",
+  "hi": "वेवफ़ॉर्म। रखने वाला हिस्सा चुनने के लिए हैंडल खींचें।",
+  "it": "Forma d’onda. Trascina le maniglie per scegliere la parte da tenere.",
+  "ja": "波形。ハンドルをドラッグして残す部分を選びます。",
+  "pt": "Forma de onda. Arraste as alças para escolher a parte a manter.",
+  "zh": "波形。拖动手柄选择要保留的部分。"
+ },
+ "Your clip is ready. Play it, then save or share.": {
+  "de": "Dein Clip ist fertig. Spiel ihn ab, dann speichern oder teilen.",
+  "es": "Tu clip está listo. Escúchalo y luego guárdalo o compártelo.",
+  "fr": "Votre clip est prêt. Écoutez-le, puis enregistrez ou partagez.",
+  "hi": "आपकी क्लिप तैयार है। सुनें, फिर सेव या शेयर करें।",
+  "it": "La tua clip è pronta. Ascoltala, poi salvala o condividila.",
+  "ja": "クリップができました。再生してから保存・共有できます。",
+  "pt": "O seu clipe está pronto. Ouça-o e depois guarde ou partilhe.",
+  "zh": "片段已就绪。先播放，再保存或分享。"
+ },
+ "at the end": {
+  "de": "am Ende",
+  "es": "al final",
+  "fr": "à la fin",
+  "hi": "अंत में",
+  "it": "alla fine",
+  "ja": "終わり",
+  "pt": "no fim",
+  "zh": "结尾"
+ },
+ "at the start": {
+  "de": "am Anfang",
+  "es": "al inicio",
+  "fr": "au début",
+  "hi": "शुरुआत में",
+  "it": "all’inizio",
+  "ja": "始まり",
+  "pt": "no início",
+  "zh": "开头"
+ },
+ "louder, with peaks kept soft.": {
+  "de": "lauter, Spitzen bleiben weich.",
+  "es": "más alto, con los picos suavizados.",
+  "fr": "plus fort, avec des pics adoucis.",
+  "hi": "तेज़, और ऊँची आवाज़ें नरम रहती हैं।",
+  "it": "più forte, con i picchi ammorbiditi.",
+  "ja": "大きくし、ピークは柔らかく抑えます。",
+  "pt": "mais alto, com os picos suavizados.",
+  "zh": "更响亮，峰值保持柔和。"
+ },
+ "so it isn't harsh.": {
+  "de": "damit es nicht schrill klingt.",
+  "es": "para que no suene áspero.",
+  "fr": "pour qu’il ne soit pas agressif.",
+  "hi": "ताकि यह कर्कश न लगे।",
+  "it": "così non è aspro.",
+  "ja": "耳障りにならないようにします。",
+  "pt": "para não soar áspero.",
+  "zh": "避免刺耳。"
+ },
+ "Hard cut": {
+  "de": "Harter Schnitt",
+  "es": "Corte seco",
+  "fr": "Coupe nette",
+  "hi": "सीधा कट",
+  "it": "Taglio netto",
+  "ja": "カットのみ",
+  "pt": "Corte seco",
+  "zh": "直接切"
+ },
+ "Soft fade": {
+  "de": "Sanft",
+  "es": "Fundido suave",
+  "fr": "Fondu doux",
+  "hi": "हल्का फ़ेड",
+  "it": "Dissolvenza dolce",
+  "ja": "ソフト",
+  "pt": "Fade suave",
+  "zh": "柔和淡入淡出"
+ },
+ "Slow fade": {
+  "de": "Langsam",
+  "es": "Fundido lento",
+  "fr": "Fondu lent",
+  "hi": "धीमा फ़ेड",
+  "it": "Dissolvenza lenta",
+  "ja": "ゆっくり",
+  "pt": "Fade lento",
+  "zh": "缓慢淡入淡出"
+ },
+ "Cut long pauses": {
+  "de": "Lange Pausen schneiden",
+  "es": "Quitar pausas largas",
+  "fr": "Couper les longues pauses",
+  "hi": "लंबे ठहराव काटें",
+  "it": "Taglia le pause lunghe",
+  "ja": "長い間をカット",
+  "pt": "Cortar pausas longas",
+  "zh": "剪掉长停顿"
+ },
+ "No long pauses in this part.": {
+  "de": "Keine langen Pausen in diesem Teil.",
+  "es": "No hay pausas largas en esta parte.",
+  "fr": "Aucune longue pause dans cette partie.",
+  "hi": "इस हिस्से में कोई लंबा ठहराव नहीं।",
+  "it": "Nessuna pausa lunga in questa parte.",
+  "ja": "この範囲に長い間はありません。",
+  "pt": "Não há pausas longas nesta parte.",
+  "zh": "这部分没有长停顿。"
+ },
+ "pause": {
+  "de": "Pause",
+  "es": "pausa",
+  "fr": "pause",
+  "hi": "ठहराव",
+  "it": "pausa",
+  "ja": "か所の間",
+  "pt": "pausa",
+  "zh": "处停顿"
+ },
+ "pauses": {
+  "de": "Pausen",
+  "es": "pausas",
+  "fr": "pauses",
+  "hi": "ठहराव",
+  "it": "pause",
+  "ja": "か所の間",
+  "pt": "pausas",
+  "zh": "处停顿"
+ },
+ "saves": {
+  "de": "spart",
+  "es": "ahorra",
+  "fr": "gagne",
+  "hi": "बचत",
+  "it": "risparmia",
+  "ja": "短縮",
+  "pt": "poupa",
+  "zh": "节省"
+ },
+ "Already at a clear, steady level.": {
+  "de": "Schon klar und gleichmäßig.",
+  "es": "Ya tiene un nivel claro y estable.",
+  "fr": "Déjà à un niveau clair et régulier.",
+  "hi": "आवाज़ पहले से साफ़ और बराबर है।",
+  "it": "Già a un livello chiaro e stabile.",
+  "ja": "すでに聞きやすい音量です。",
+  "pt": "Já está num nível claro e estável.",
+  "zh": "音量已清晰稳定。"
+ },
+ "Small, plays everywhere.": {
+  "de": "Klein, läuft überall.",
+  "es": "Pequeño, se reproduce en todas partes.",
+  "fr": "Léger, lisible partout.",
+  "hi": "छोटी फ़ाइल, हर जगह चलती है।",
+  "it": "Leggero, si riproduce ovunque.",
+  "ja": "小さく、どこでも再生できます。",
+  "pt": "Pequeno, toca em todo o lado.",
+  "zh": "体积小，到处都能播放。"
+ },
+ "Full quality, larger file.": {
+  "de": "Volle Qualität, größere Datei.",
+  "es": "Calidad completa, archivo más grande.",
+  "fr": "Qualité maximale, fichier plus lourd.",
+  "hi": "पूरी गुणवत्ता, बड़ी फ़ाइल।",
+  "it": "Qualità piena, file più grande.",
+  "ja": "最高音質、ファイルは大きめ。",
+  "pt": "Qualidade total, ficheiro maior.",
+  "zh": "原始音质，文件较大。"
+ },
+ "Reading the sound…": {
+  "de": "Ton wird gelesen …",
+  "es": "Leyendo el sonido…",
+  "fr": "Lecture du son…",
+  "hi": "आवाज़ पढ़ी जा रही है…",
+  "it": "Lettura del suono…",
+  "ja": "音声を読み込み中…",
+  "pt": "A ler o som…",
+  "zh": "正在读取音频…"
+ },
+ "Making your clip…": {
+  "de": "Clip wird erstellt …",
+  "es": "Creando tu clip…",
+  "fr": "Création de votre clip…",
+  "hi": "आपकी क्लिप बन रही है…",
+  "it": "Creazione della clip…",
+  "ja": "クリップを作成中…",
+  "pt": "A criar o seu clipe…",
+  "zh": "正在生成片段…"
+ },
+ "Play the part you're keeping": {
+  "de": "Den behaltenen Teil abspielen",
+  "es": "Reproducir la parte que conservas",
+  "fr": "Écouter la partie gardée",
+  "hi": "रखा गया हिस्सा चलाएँ",
+  "it": "Riproduci la parte che tieni",
+  "ja": "残す部分を再生",
+  "pt": "Ouvir a parte que fica",
+  "zh": "播放保留的部分"
+ },
+ "Start earlier": {
+  "de": "Früher beginnen",
+  "es": "Empezar antes",
+  "fr": "Commencer plus tôt",
+  "hi": "पहले शुरू करें",
+  "it": "Inizia prima",
+  "ja": "開始を早める",
+  "pt": "Começar mais cedo",
+  "zh": "开头提前"
+ },
+ "Start later": {
+  "de": "Später beginnen",
+  "es": "Empezar después",
+  "fr": "Commencer plus tard",
+  "hi": "बाद में शुरू करें",
+  "it": "Inizia dopo",
+  "ja": "開始を遅らせる",
+  "pt": "Começar mais tarde",
+  "zh": "开头延后"
+ },
+ "End earlier": {
+  "de": "Früher enden",
+  "es": "Terminar antes",
+  "fr": "Finir plus tôt",
+  "hi": "पहले खत्म करें",
+  "it": "Termina prima",
+  "ja": "終了を早める",
+  "pt": "Terminar mais cedo",
+  "zh": "结尾提前"
+ },
+ "End later": {
+  "de": "Später enden",
+  "es": "Terminar después",
+  "fr": "Finir plus tard",
+  "hi": "बाद में खत्म करें",
+  "it": "Termina dopo",
+  "ja": "終了を遅らせる",
+  "pt": "Terminar mais tarde",
+  "zh": "结尾延后"
+ },
+ "pause cut": {
+  "de": "Pause geschnitten",
+  "es": "pausa quitada",
+  "fr": "pause coupée",
+  "hi": "ठहराव कटा",
+  "it": "pausa tagliata",
+  "ja": "か所の間をカット",
+  "pt": "pausa cortada",
+  "zh": "处停顿已剪"
+ },
+ "pauses cut": {
+  "de": "Pausen geschnitten",
+  "es": "pausas quitadas",
+  "fr": "pauses coupées",
+  "hi": "ठहराव कटे",
+  "it": "pause tagliate",
+  "ja": "か所の間をカット",
+  "pt": "pausas cortadas",
+  "zh": "处停顿已剪"
+ },
+ "Keep the part you want, cut the long pauses, make it sound even.": {
+  "de": "Behalte den Teil, den du willst, schneide lange Pausen, gleiche den Klang aus.",
+  "es": "Conserva la parte que quieres, quita las pausas largas, iguala el sonido.",
+  "fr": "Gardez la partie voulue, coupez les longues pauses, égalisez le son.",
+  "hi": "जो हिस्सा चाहिए रखें, लंबे ठहराव काटें, आवाज़ बराबर करें।",
+  "it": "Tieni la parte che vuoi, taglia le pause lunghe, uniforma il suono.",
+  "ja": "残したい部分を選び、長い間を切って、音量をそろえます。",
+  "pt": "Fique com a parte que quer, corte pausas longas, iguale o som.",
+  "zh": "保留想要的部分，剪掉长停顿，让音量更均匀。"
+ },
+ "Tenzy couldn't open that file. If it came from another app, save it to Files first and pick it from there.": {
+  "de": "Tenzy konnte die Datei nicht öffnen. Kommt sie aus einer anderen App, sichere sie zuerst in „Dateien“ und wähle sie dort.",
+  "es": "Tenzy no pudo abrir el archivo. Si viene de otra app, guárdalo primero en Archivos y elígelo desde allí.",
+  "fr": "Tenzy n’a pas pu ouvrir ce fichier. S’il vient d’une autre app, enregistrez-le d’abord dans Fichiers et choisissez-le là.",
+  "hi": "Tenzy वह फ़ाइल नहीं खोल सका। अगर यह किसी दूसरे ऐप से है, तो पहले Files में सेव करें और वहाँ से चुनें।",
+  "it": "Tenzy non è riuscito ad aprire il file. Se arriva da un’altra app, salvalo prima in File e sceglilo da lì.",
+  "ja": "Tenzyでファイルを開けませんでした。別のアプリから来た場合は、先に「ファイル」に保存してそこから選んでください。",
+  "pt": "O Tenzy não conseguiu abrir o ficheiro. Se veio de outra app, guarde-o primeiro em Ficheiros e escolha-o de lá.",
+  "zh": "Tenzy 无法打开该文件。如果它来自其他 App，请先存到“文件”再从那里选择。"
+ },
+ "That file has no sound Tenzy can read. Try another file, or a video with sound.": {
+  "de": "Diese Datei hat keinen Ton, den Tenzy lesen kann. Versuche eine andere Datei oder ein Video mit Ton.",
+  "es": "Ese archivo no tiene sonido que Tenzy pueda leer. Prueba otro archivo o un vídeo con sonido.",
+  "fr": "Ce fichier n’a pas de son lisible par Tenzy. Essayez un autre fichier ou une vidéo avec du son.",
+  "hi": "उस फ़ाइल में ऐसी आवाज़ नहीं जिसे Tenzy पढ़ सके। दूसरी फ़ाइल या आवाज़ वाला वीडियो आज़माएँ।",
+  "it": "Quel file non ha audio che Tenzy possa leggere. Prova un altro file o un video con audio.",
+  "ja": "このファイルにはTenzyが読める音声がありません。別のファイルか、音声付きの動画をお試しください。",
+  "pt": "Esse ficheiro não tem som que o Tenzy consiga ler. Experimente outro ficheiro ou um vídeo com som.",
+  "zh": "该文件没有 Tenzy 能读取的声音。请换一个文件或有声音的视频。"
+ },
+ "Tenzy couldn't read this file's sound. Try saving it again from the app it came from.": {
+  "de": "Tenzy konnte den Ton dieser Datei nicht lesen. Speichere sie erneut aus der App, aus der sie stammt.",
+  "es": "Tenzy no pudo leer el sonido de este archivo. Guárdalo de nuevo desde la app de origen.",
+  "fr": "Tenzy n’a pas pu lire le son de ce fichier. Réenregistrez-le depuis l’app d’origine.",
+  "hi": "Tenzy इस फ़ाइल की आवाज़ नहीं पढ़ सका। जिस ऐप से आई है, वहाँ से दोबारा सेव करें।",
+  "it": "Tenzy non è riuscito a leggere l’audio. Salvalo di nuovo dall’app di origine.",
+  "ja": "このファイルの音声を読めませんでした。元のアプリからもう一度保存してください。",
+  "pt": "O Tenzy não conseguiu ler o som deste ficheiro. Guarde-o de novo a partir da app de origem.",
+  "zh": "Tenzy 无法读取此文件的声音。请从原来的 App 重新保存。"
+ },
+ "Your phone ran out of room to save the clip. Free some space and tap Make the clip again.": {
+  "de": "Kein Platz mehr auf dem Handy für den Clip. Gib Speicher frei und tippe erneut auf „Clip erstellen“.",
+  "es": "Tu teléfono se quedó sin espacio para el clip. Libera espacio y vuelve a tocar Crear el clip.",
+  "fr": "Plus d’espace sur votre téléphone pour le clip. Libérez de la place et touchez à nouveau Créer le clip.",
+  "hi": "क्लिप सेव करने के लिए फ़ोन में जगह नहीं बची। कुछ जगह खाली करें और फिर से 'क्लिप बनाएँ' दबाएँ।",
+  "it": "Spazio esaurito per salvare la clip. Libera spazio e tocca di nuovo Crea la clip.",
+  "ja": "保存する空き容量がありません。容量を空けて、もう一度「クリップを作る」をタップしてください。",
+  "pt": "O telemóvel ficou sem espaço para o clipe. Liberte espaço e toque de novo em Criar o clipe.",
+  "zh": "手机空间不足，无法保存片段。请清理空间后再点“生成片段”。"
+ },
+ "Those settings leave nothing to keep. Drag the handles further apart.": {
+  "de": "Bei diesen Einstellungen bleibt nichts übrig. Ziehe die Griffe weiter auseinander.",
+  "es": "Con estos ajustes no queda nada. Separa más los controles.",
+  "fr": "Ces réglages ne laissent rien. Écartez davantage les poignées.",
+  "hi": "इन सेटिंग्स से कुछ नहीं बचता। हैंडल को और दूर खींचें।",
+  "it": "Con queste impostazioni non resta nulla. Allontana di più le maniglie.",
+  "ja": "この設定では何も残りません。ハンドルをもっと離してください。",
+  "pt": "Com estas definições não fica nada. Afaste mais as alças.",
+  "zh": "这些设置下没有可保留的内容。请把手柄拉得更开。"
+ },
+ "Your phone ran out of room to save the clip. Free some space and try again.": {
+  "de": "Kein Platz mehr auf dem Handy für den Clip. Gib Speicher frei und versuche es erneut.",
+  "es": "Tu teléfono se quedó sin espacio para el clip. Libera espacio e inténtalo de nuevo.",
+  "fr": "Plus d’espace sur votre téléphone pour le clip. Libérez de la place et réessayez.",
+  "hi": "क्लिप सेव करने के लिए फ़ोन में जगह नहीं बची। कुछ जगह खाली करके फिर कोशिश करें।",
+  "it": "Spazio esaurito per salvare la clip. Libera spazio e riprova.",
+  "ja": "保存する空き容量がありません。容量を空けて、もう一度お試しください。",
+  "pt": "O telemóvel ficou sem espaço para o clipe. Liberte espaço e tente de novo.",
+  "zh": "手机空间不足，无法保存片段。请清理空间后重试。"
  }
 }

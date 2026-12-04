@@ -3582,6 +3582,85 @@ final class EngineTests: XCTestCase {
         XCTAssertEqual(dur, 2.0, accuracy: 0.3, "trimming 0.5–2.5 s of a 3 s clip should leave ~2 s")
     }
 
+    /// Writes a mono 8 kHz file from a pattern of (seconds, amplitude) parts — 0 amplitude is silence. Written
+    /// a block at a time so a long file doesn't need to sit in memory.
+    private func makePatternFile(_ parts: [(Double, Float)], rate: Double = 8_000) throws -> URL {
+        let fmt = try XCTUnwrap(AVAudioFormat(standardFormatWithSampleRate: rate, channels: 1))
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("pat-\(UUID().uuidString.prefix(6)).caf")
+        let file = try AVAudioFile(forWriting: url, settings: fmt.settings)
+        let buf = try XCTUnwrap(AVAudioPCMBuffer(pcmFormat: fmt, frameCapacity: 8_000))
+        var phase = 0.0
+        for (secs, amp) in parts {
+            var left = Int(secs * rate)
+            while left > 0 {
+                let n = min(left, 8_000)
+                buf.frameLength = AVAudioFrameCount(n)
+                let ch = try XCTUnwrap(buf.floatChannelData?[0])
+                for i in 0..<n { ch[i] = Float(sin(phase)) * amp; phase += 2 * Double.pi * 300 / rate }
+                try file.write(from: buf)
+                left -= n
+            }
+        }
+        return url
+    }
+
+    /// 4 Dec: a 35-minute recording (longer than the old 30-minute refusal) must edit, not be turned away.
+    func testAudioEditHandlesRecordingsLongerThanHalfAnHour() async throws {
+        let src = try makePatternFile([(35 * 60, 0.3)])
+        defer { try? FileManager.default.removeItem(at: src) }
+        var o = AudioEdit.Options(); o.start = 60; o.end = 33 * 60; o.fadeIn = 0.4; o.fadeOut = 1.2
+        guard case .success(let out) = await AudioEdit.edit(src, options: o) else { return XCTFail("a 35-minute file was refused") }
+        defer { try? FileManager.default.removeItem(at: out) }
+        let dur = try await AVURLAsset(url: out).load(.duration).seconds
+        XCTAssertEqual(dur, 32 * 60, accuracy: 1, "kept 1:00–33:00 of a 35-minute clip")
+    }
+
+    /// The pause finder cuts the long gaps, leaves a short breath in each, and the file comes out that much shorter.
+    func testAudioEditCutsLongPausesButKeepsABreath() async throws {
+        // 2 s talk, 3 s quiet, 2 s talk, 2 s quiet, 2 s talk → two long pauses.
+        let src = try makePatternFile([(2, 0.3), (3, 0), (2, 0.3), (2, 0), (2, 0.3)])
+        defer { try? FileManager.default.removeItem(at: src) }
+        let maybe = await AudioEdit.analyze(src); let a = try XCTUnwrap(maybe)
+        XCTAssertEqual(a.duration, 11, accuracy: 0.1)
+        let p = a.pauses(from: 0, to: 11, keep: 0.3)
+        XCTAssertEqual(p.count, 2, "both long pauses found")
+        var o = AudioEdit.Options(); o.removeSilence = true; o.keepPause = 0.3
+        guard case .success(let out) = await AudioEdit.edit(src, options: o, analysis: a) else { return XCTFail("edit failed") }
+        defer { try? FileManager.default.removeItem(at: out) }
+        let dur = try await AVURLAsset(url: out).load(.duration).seconds
+        XCTAssertEqual(dur, 6 + 0.6, accuracy: 0.25, "6 s of talk plus two 0.3 s breaths")
+    }
+
+    /// Quiet at the ends is found so the screen opens already trimmed.
+    func testAudioEditFindsTheQuietEnds() async throws {
+        let src = try makePatternFile([(4, 0), (5, 0.3), (6, 0)])
+        defer { try? FileManager.default.removeItem(at: src) }
+        let maybe = await AudioEdit.analyze(src); let a = try XCTUnwrap(maybe)
+        let span = a.soundSpan()
+        XCTAssertEqual(span.start, 4 - 0.15, accuracy: 0.1, "starts just before the first sound")
+        XCTAssertEqual(span.end, 9 + 0.25, accuracy: 0.1, "ends just after the last sound")
+    }
+
+    /// A quiet recording is lifted to a clear level and nothing clips.
+    func testAudioEditEvensOutAQuietRecording() async throws {
+        let src = try makePatternFile([(4, 0.02)])
+        defer { try? FileManager.default.removeItem(at: src) }
+        let maybe = await AudioEdit.analyze(src); let a = try XCTUnwrap(maybe)
+        let g = a.boost(from: 0, to: 4)
+        XCTAssertGreaterThan(20 * log10(Double(g)), 8, "a very quiet clip gets a real lift")
+        var o = AudioEdit.Options(); o.normalize = true
+        guard case .success(let out) = await AudioEdit.edit(src, options: o, format: .wav, analysis: a) else { return XCTFail("edit failed") }
+        defer { try? FileManager.default.removeItem(at: out) }
+        let f = try AVAudioFile(forReading: out)
+        let buf = try XCTUnwrap(AVAudioPCMBuffer(pcmFormat: f.processingFormat, frameCapacity: AVAudioFrameCount(f.length)))
+        try f.read(into: buf)
+        let ch = try XCTUnwrap(buf.floatChannelData?[0])
+        var peak: Float = 0
+        for i in 0..<Int(buf.frameLength) { peak = max(peak, abs(ch[i])) }
+        XCTAssertGreaterThan(peak, 0.09, "the lifted clip is clearly louder than 0.02")
+        XCTAssertLessThanOrEqual(peak, 1.0, "nothing clips")
+    }
+
     /// Garbage input must fail cleanly with a human message, never crash or hang.
     func testAudioEditRejectsNonAudioGracefully() async throws {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("junk-\(UUID().uuidString.prefix(6)).caf")
@@ -3674,6 +3753,18 @@ final class EngineTests: XCTestCase {
         XCTAssertFalse(tracks.isEmpty, "cleaned output has no audio track")
         let dur = try await asset.load(.duration).seconds
         XCTAssertEqual(dur, 2.0, accuracy: 0.3, "cleanup keeps the clip length")
+    }
+
+    /// 4 Dec: Clean up audio streams too — a 35-minute recording is cleaned, not refused, and keeps its length.
+    func testAudioCleanHandlesRecordingsLongerThanHalfAnHour() async throws {
+        let src = try makePatternFile([(35 * 60, 0.05)])
+        defer { try? FileManager.default.removeItem(at: src) }
+        guard case .success(let out) = await AudioClean.clean(src, options: AudioClean.Options()) else {
+            return XCTFail("a 35-minute file was refused")
+        }
+        defer { try? FileManager.default.removeItem(at: out) }
+        let dur = try await AVURLAsset(url: out).load(.duration).seconds
+        XCTAssertEqual(dur, 35 * 60, accuracy: 1, "cleaned clip keeps its full length")
     }
 
     /// Garbage input must fail cleanly with a human message, never crash or hang.

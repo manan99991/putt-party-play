@@ -2,23 +2,17 @@ import Foundation
 import AVFoundation
 import Accelerate
 
-/// Audio editing on-device: trim to a slice, fade in / fade out, and auto-remove dead air (long silent
-/// gaps). Entirely on the phone, nothing uploaded. The source may be an audio file or a video (its audio
+/// Audio editing on-device: trim to a slice, fade the ends, cut long pauses ("dead air") and even out the
+/// volume. Entirely on the phone, nothing uploaded. The source may be an audio file or a video (its audio
 /// track is used), matching the other audio tools.
 ///
-/// Unlike `AudioConvert`, which streams the source straight through a decoder→encoder, editing needs
-/// random access to the samples (to cut gaps out of the middle and shape the edges), so the track is
-/// decoded to in-memory float PCM, processed, and written back out. A duration cap keeps that bounded so
-/// a huge file can never exhaust memory. Writing reuses `AVAudioFile`, which encodes AAC (M4A) or writes
-/// linear PCM (WAV) on the fly from a float buffer.
+/// 4 Dec rebuild: no length limit. A quick low-rate pass (`analyze`) builds the loudness envelope that drives
+/// the waveform, the pause finder and the volume match; the render then streams the slice through once,
+/// chunk by chunk (`AudioStream`), so an hour-long recording never has to fit in memory.
 ///
-/// The sample-level work (silence detection, segment keeping, fades) lives in small pure functions so it
-/// is unit-tested directly on buffers, without needing a real file.
+/// The sample-level helpers (fades, silence finding, keep segments, `process`) stay as small pure functions
+/// so they're unit-tested directly on buffers.
 enum AudioEdit {
-
-    /// Longest clip the editor will load into memory (30 minutes). Longer files are refused with a clear
-    /// message rather than risking an out-of-memory crash — honest about the on-device limit.
-    static let maxEditSeconds = 1800.0
 
     /// What to do to the clip. `end <= 0` (or past the clip) means "to the end".
     struct Options {
@@ -27,22 +21,131 @@ enum AudioEdit {
         var fadeIn: Double = 0          // seconds
         var fadeOut: Double = 0         // seconds
         var removeSilence: Bool = false
-        var silenceThresholdDB: Double = -40   // below this RMS a window counts as silent
+        var silenceThresholdDB: Double? = nil  // nil → fitted to the recording's own noise floor
         var minSilence: Double = 0.5           // only gaps at least this long are cut
+        var keepPause: Double = 0              // seconds of each cut gap left in, so speech still breathes
+        var normalize: Bool = false            // bring the voice to a steady, clear level
     }
 
     enum Failure: Error {
-        case noAudioTrack, cannotRead, cannotWrite, tooLong, empty
+        case noAudioTrack, cannotRead, cannotWrite, empty
 
         var message: String {
             switch self {
-            case .noAudioTrack: return "That file has no audio Tenzy can read."
-            case .cannotRead:   return "Tenzy couldn't read that audio."
-            case .cannotWrite:  return "This phone couldn't save the edited audio."
-            case .tooLong:      return "That clip is too long to edit on-device. Trim it in Video first, or pick a shorter file."
-            case .empty:        return "Those settings leave nothing to save — widen the range."
+            case .noAudioTrack: return "That file has no sound Tenzy can read. Try another file, or a video with sound."
+            case .cannotRead:   return "Tenzy couldn't read this file's sound. Try saving it again from the app it came from."
+            case .cannotWrite:  return "Your phone ran out of room to save the clip. Free some space and tap Make the clip again."
+            case .empty:        return "Those settings leave nothing to keep. Drag the handles further apart."
             }
         }
+    }
+
+    // MARK: - Analysis (one fast pass, drives the waveform, pauses and volume)
+
+    /// The loudness of the whole recording in 20 ms steps, read once at a low rate.
+    struct Analysis {
+        static let window = 0.02
+        let duration: Double
+        let env: [Float]          // RMS per 20 ms window (linear, mono)
+        let peak: Float           // loudest sample seen (mono, analysis rate)
+
+        private func dB(_ x: Float) -> Double { 20 * log10(Double(max(x, 1e-6))) }
+        private func idx(_ t: Double) -> Int { max(0, min(env.count, Int(t / Self.window))) }
+
+        /// Where "quiet" starts for this recording: just above its own background, never so high that soft
+        /// words count as silence. Falls back to -40 dBFS when the clip has no clear quiet stretches.
+        var quietDB: Double {
+            guard env.count > 10 else { return -40 }
+            let s = env.sorted()
+            let lo = dB(s[Int(Double(s.count) * 0.1)]), hi = dB(s[Int(Double(s.count) * 0.8)])
+            guard hi - lo >= 15 else { return -40 }
+            return min(-28, max(-55, min(lo + 8, hi - 14)))
+        }
+
+        /// Long pauses inside `from…to` (seconds), each shortened by `keep` so a natural breath stays.
+        func pauses(from: Double, to: Double, minSilence: Double = 0.5, keep: Double = 0.3,
+                    thresholdDB: Double? = nil) -> [Range<Double>] {
+            let thr = Float(pow(10, (thresholdDB ?? quietDB) / 20))
+            let a = idx(from), b = idx(to)
+            guard b > a else { return [] }
+            var out: [Range<Double>] = []
+            var w = a
+            while w < b {
+                guard env[w] < thr else { w += 1; continue }
+                var e = w
+                while e < b, env[e] < thr { e += 1 }
+                let lo = max(from, Double(w) * Self.window), hi = min(to, Double(e) * Self.window)
+                if hi - lo >= minSilence {
+                    let half = keep / 2
+                    if hi - lo - keep > 0.05 { out.append((lo + half)..<(hi - half)) }
+                }
+                w = e
+            }
+            return out
+        }
+
+        /// The stretch between the first and last real sound — what's left after skipping quiet ends.
+        /// Keeps a 0.15 s lead-in so the first word isn't clipped.
+        func soundSpan() -> (start: Double, end: Double) {
+            let thr = Float(pow(10, quietDB / 20))
+            guard let f = env.firstIndex(where: { $0 >= thr }), let l = env.lastIndex(where: { $0 >= thr }) else {
+                return (0, duration)
+            }
+            let s = max(0, Double(f) * Self.window - 0.15)
+            let e = min(duration, Double(l + 1) * Self.window + 0.25)
+            return e - s > 1 ? (s, e) : (0, duration)
+        }
+
+        /// Gain that brings the spoken / played parts of `from…to` to a clear, steady level (-20 dBFS RMS),
+        /// between -6 dB and +15 dB. 1 means "already right".
+        func boost(from: Double, to: Double) -> Float {
+            let thr = Float(pow(10, quietDB / 20))
+            var sum = 0.0, n = 0
+            for w in idx(from)..<max(idx(from), idx(to)) where env[w] >= thr { sum += Double(env[w] * env[w]); n += 1 }
+            guard n > 0 else { return 1 }
+            let level = 10 * log10(sum / Double(n))
+            var g = min(15, max(-6, -20 - level))
+            if abs(g) < 1 { g = 0 }
+            return Float(pow(10, g / 20))
+        }
+
+        /// `n` bar heights (0…1) for drawing the waveform.
+        func bars(_ n: Int) -> [Float] {
+            guard n > 0, !env.isEmpty else { return [Float](repeating: 0.04, count: max(0, n)) }
+            return (0..<n).map { i in
+                let a = i * env.count / n, b = max(a + 1, (i + 1) * env.count / n)
+                let m = env[a..<min(env.count, b)].max() ?? 0
+                return Float(max(0.04, min(1, (dB(m) + 55) / 55)))
+            }
+        }
+    }
+
+    /// Read the whole track once at 16 kHz mono and build its `Analysis`. Reports 0…1 progress.
+    static func analyze(_ src: URL, progress: ((Double) -> Void)? = nil) async -> Analysis? {
+        guard let info = await AudioStream.info(src) else { return nil }
+        let rate = 16_000.0, win = Int(rate * Analysis.window)
+        var env: [Float] = []
+        env.reserveCapacity(Int(info.duration / Analysis.window) + 8)
+        var acc: Float = 0, n = 0, peak: Float = 0
+        var lastTick = 0
+        let ok = await AudioStream.read(src, rate: rate, channels: 1) { chunk, first in
+            for x in chunk {
+                acc += x * x; n += 1
+                let a = abs(x); if a > peak { peak = a }
+                if n == win { env.append(sqrt(acc / Float(win))); acc = 0; n = 0 }
+            }
+            let at = first + chunk.count
+            if info.duration > 0, at - lastTick > Int(rate) * 20 {
+                lastTick = at
+                progress?(min(0.99, Double(at) / rate / info.duration))
+            }
+            return true
+        }
+        if n > 0 { env.append(sqrt(acc / Float(n))) }
+        guard ok, !env.isEmpty else { return nil }
+        progress?(1)
+        let dur = info.duration > 0 ? info.duration : Double(env.count) * Analysis.window
+        return Analysis(duration: dur, env: env, peak: peak)
     }
 
     // MARK: - Pure sample processing (unit-tested directly)
@@ -143,7 +246,9 @@ enum AudioEdit {
             let inv = 1 / Float(channels.count)
             for i in 0..<span { mono[i] *= inv }
             cut = silentRegions(mono, rate: rate,
-                                thresholdDB: options.silenceThresholdDB, minSilence: options.minSilence)
+                                thresholdDB: options.silenceThresholdDB ?? -40, minSilence: options.minSilence)
+            let half = Int(options.keepPause * rate / 2)
+            if half > 0 { cut = cut.compactMap { $0.count > 2 * half ? ($0.lowerBound + half)..<($0.upperBound - half) : nil } }
         }
         let kept = keepSegments(total: span, cut: cut)
 
@@ -160,134 +265,90 @@ enum AudioEdit {
         return out
     }
 
-    // MARK: - File level
+    // MARK: - File level (streaming, any length)
 
-    /// Decode the first audio track of `src` to interleaved float PCM, keeping its sample rate and (up to
-    /// stereo) channel count. Returns nil on any read failure or when there is no audio.
-    private static func readSamples(_ src: URL) async -> (samples: [Float], rate: Double, channels: Int)? {
-        let asset = AVURLAsset(url: src)
-        guard let track = try? await asset.loadTracks(withMediaType: .audio).first else { return nil }
-        var rate = 44_100.0
-        var channels = 2
-        if let desc = (try? await track.load(.formatDescriptions))?.first,
-           let asbd = CMAudioFormatDescriptionGetStreamBasicDescription(desc)?.pointee {
-            if asbd.mSampleRate > 0 { rate = asbd.mSampleRate }
-            if asbd.mChannelsPerFrame > 0 { channels = Int(asbd.mChannelsPerFrame) }
+    /// The source-time stretches to keep, in order: the slice minus any long pauses.
+    static func keepPlan(_ o: Options, duration: Double, analysis: Analysis?) -> [Range<Double>] {
+        let from = max(0, min(duration, o.start))
+        let to = (o.end <= 0 || o.end > duration) ? duration : max(from, o.end)
+        guard to > from else { return [] }
+        guard o.removeSilence, let a = analysis else { return [from..<to] }
+        var kept: [Range<Double>] = [], pos = from
+        for p in a.pauses(from: from, to: to, minSilence: o.minSilence, keep: o.keepPause,
+                          thresholdDB: o.silenceThresholdDB) {
+            if p.lowerBound > pos { kept.append(pos..<p.lowerBound) }
+            pos = max(pos, p.upperBound)
         }
-        channels = min(2, max(1, channels))
-
-        guard let reader = try? AVAssetReader(asset: asset) else { return nil }
-        let settings: [String: Any] = [
-            AVFormatIDKey: kAudioFormatLinearPCM,
-            AVLinearPCMBitDepthKey: 32,
-            AVLinearPCMIsFloatKey: true,
-            AVLinearPCMIsBigEndianKey: false,
-            AVLinearPCMIsNonInterleaved: false,
-            AVSampleRateKey: rate,
-            AVNumberOfChannelsKey: channels,
-        ]
-        let aOut = AVAssetReaderTrackOutput(track: track, outputSettings: settings)
-        aOut.alwaysCopiesSampleData = false
-        guard reader.canAdd(aOut) else { return nil }
-        reader.add(aOut)
-        guard reader.startReading() else { return nil }
-
-        var samples: [Float] = []
-        while reader.status == .reading, let sb = aOut.copyNextSampleBuffer() {
-            if let bb = CMSampleBufferGetDataBuffer(sb) {
-                let len = CMBlockBufferGetDataLength(bb)
-                if len > 0 {
-                    var data = Data(count: len)
-                    let status = data.withUnsafeMutableBytes { raw -> OSStatus in
-                        CMBlockBufferCopyDataBytes(bb, atOffset: 0, dataLength: len, destination: raw.baseAddress!)
-                    }
-                    if status == kCMBlockBufferNoErr {
-                        let floats = data.withUnsafeBytes { raw -> [Float] in
-                            Array(raw.bindMemory(to: Float.self))
-                        }
-                        samples.append(contentsOf: floats)
-                    }
-                }
-            }
-            CMSampleBufferInvalidate(sb)
-        }
-        guard reader.status == .completed, !samples.isEmpty else { return nil }
-        return (samples, rate, channels)
+        if pos < to { kept.append(pos..<to) }
+        return kept
     }
 
     /// Edit `src` per `options`, writing the result as `format` (M4A by default). Reports 0…1 `progress`.
+    /// Pass the `analysis` the screen already made to skip re-reading the file.
     static func edit(_ src: URL, options: Options,
                      format: AudioConvert.Format = .m4a,
+                     analysis: Analysis? = nil,
                      progress: ((Double) -> Void)? = nil) async -> Result<URL, Failure> {
-        let asset = AVURLAsset(url: src)
-        guard (try? await asset.loadTracks(withMediaType: .audio).first) != nil else {
-            return .failure(.noAudioTrack)
+        guard let info = await AudioStream.info(src) else { return .failure(.noAudioTrack) }
+        var a = analysis
+        let needs = options.removeSilence || options.normalize
+        let lead = (needs && a == nil) ? 0.3 : 0.0
+        if needs, a == nil {
+            a = await analyze(src) { p in progress?(p * lead) }
+            if a == nil { return .failure(.cannotRead) }
         }
-        let durationSec = (try? await asset.load(.duration))?.seconds ?? 0
-        if durationSec > maxEditSeconds { return .failure(.tooLong) }
+        let duration = info.duration > 0 ? info.duration : (a?.duration ?? 0)
+        guard duration > 0 else { return .failure(.noAudioTrack) }
 
-        progress?(0.05)
-        guard let read = await readSamples(src) else { return .failure(.cannotRead) }
-        progress?(0.5)
-
-        let frames = read.samples.count / read.channels
-        guard frames > 0 else { return .failure(.noAudioTrack) }
-        var channels = [[Float]](repeating: [Float](repeating: 0, count: frames), count: read.channels)
-        read.samples.withUnsafeBufferPointer { p in
-            for f in 0..<frames {
-                let base = f * read.channels
-                for c in 0..<read.channels { channels[c][f] = p[base + c] }
-            }
+        let rate = info.rate, ch = info.channels
+        let plan = keepPlan(options, duration: duration, analysis: a)
+        let segs: [Range<Int>] = plan.map { Int($0.lowerBound * rate)..<Int($0.upperBound * rate) }.filter { !$0.isEmpty }
+        let total = segs.reduce(0) { $0 + $1.count }
+        guard total > 0, let sliceA = segs.first?.lowerBound, let sliceB = segs.last?.upperBound else {
+            return .failure(.empty)
         }
-
-        let processed = process(channels: channels, rate: read.rate, options: options)
-        let outFrames = processed.first?.count ?? 0
-        guard outFrames > 0 else { return .failure(.empty) }
-        progress?(0.65)
+        let gain: Float = options.normalize ? (a?.boost(from: plan.first!.lowerBound, to: plan.last!.upperBound) ?? 1) : 1
+        let fi = Int(max(0, options.fadeIn) * rate), fo = Int(max(0, options.fadeOut) * rate)
+        let ramp = max(1, Int(0.006 * rate))     // 6 ms smoothing at every cut, so no clicks
 
         let out = VideoEngine.tempURL(format.ext)
-        let writeSettings: [String: Any]
-        if format.isPCM {
-            writeSettings = [
-                AVFormatIDKey: kAudioFormatLinearPCM,
-                AVSampleRateKey: read.rate,
-                AVNumberOfChannelsKey: read.channels,
-                AVLinearPCMBitDepthKey: 16,
-                AVLinearPCMIsFloatKey: false,
-                AVLinearPCMIsBigEndianKey: format.bigEndian,
-                AVLinearPCMIsNonInterleaved: false,
-            ]
-        } else {
-            writeSettings = [
-                AVFormatIDKey: kAudioFormatMPEG4AAC,
-                AVSampleRateKey: read.rate,
-                AVNumberOfChannelsKey: read.channels,
-                AVEncoderBitRateKey: AACRate.safe(read.channels >= 2 ? 128_000 : 96_000, sampleRate: Double(read.rate), channels: read.channels),
-            ]
-        }
-
-        guard let file = try? AVAudioFile(forWriting: out, settings: writeSettings) else {
-            return .failure(.cannotWrite)
-        }
-        let procFmt = file.processingFormat
-        guard let buf = AVAudioPCMBuffer(pcmFormat: procFmt, frameCapacity: AVAudioFrameCount(outFrames)),
-              let dst = buf.floatChannelData else {
-            return .failure(.cannotWrite)
-        }
-        buf.frameLength = AVAudioFrameCount(outFrames)
-        let bufChannels = Int(procFmt.channelCount)
-        for c in 0..<bufChannels {
-            let srcChannel = processed[min(c, processed.count - 1)]
-            srcChannel.withUnsafeBufferPointer { p in
-                if let base = p.baseAddress { dst[c].update(from: base, count: outFrames) }
+        guard let w = AudioStream.Writer(url: out, settings: AudioStream.settings(format, rate: rate, channels: ch),
+                                         channels: ch) else { return .failure(.cannotWrite) }
+        var si = 0, o = 0
+        var frame = [Float](repeating: 0, count: ch)
+        let span = Double(max(1, sliceB - sliceA))
+        var lastTick = 0
+        let ok = await AudioStream.read(src, rate: rate, channels: ch,
+                                        from: Double(sliceA) / rate, to: Double(sliceB) / rate + 0.05) { chunk, first in
+            let frames = chunk.count / ch
+            for k in 0..<frames {
+                let f = first + k
+                while si < segs.count, f >= segs[si].upperBound { si += 1 }
+                if si >= segs.count { return false }
+                let s = segs[si]
+                guard f >= s.lowerBound else { continue }
+                var g = gain
+                if fi > 0, o < fi { g *= Float(o) / Float(fi) }
+                if fo > 0, total - 1 - o < fo { g *= Float(total - 1 - o) / Float(fo) }
+                if si > 0, f - s.lowerBound < ramp { g *= Float(f - s.lowerBound) / Float(ramp) }
+                if si < segs.count - 1, s.upperBound - 1 - f < ramp { g *= Float(s.upperBound - 1 - f) / Float(ramp) }
+                for c in 0..<ch {
+                    let x = chunk[k * ch + c] * g
+                    frame[c] = gain > 1 ? AudioStream.soften(x) : x
+                }
+                frame.withUnsafeBufferPointer { w.push($0.baseAddress!) }
+                o += 1
             }
+            if first - lastTick > Int(rate) * 15 {
+                lastTick = first
+                progress?(lead + (1 - lead) * min(0.99, Double(first - sliceA) / span))
+            }
+            return true
         }
-        do {
-            try file.write(from: buf)
-        } catch {
-            try? FileManager.default.removeItem(at: out)
-            return .failure(.cannotWrite)
-        }
+        let written = w.finish()
+        guard ok else { try? FileManager.default.removeItem(at: out); return .failure(.cannotRead) }
+        guard written else { try? FileManager.default.removeItem(at: out); return .failure(.cannotWrite) }
+        guard o > 0 else { try? FileManager.default.removeItem(at: out); return .failure(.empty) }
         progress?(1)
         return .success(out)
     }

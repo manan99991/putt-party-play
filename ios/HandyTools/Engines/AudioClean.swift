@@ -12,10 +12,6 @@ import Accelerate
 /// plumbing (decode → process → encode) mirrors `AudioEdit` so it stays on proven ground.
 enum AudioClean {
 
-    /// Longest clip the tool will load into memory (30 minutes), matching `AudioEdit`. Longer files are
-    /// refused with a clear message rather than risking an out-of-memory crash.
-    static let maxSeconds = 1800.0
-
     /// What to tidy. All three are on by default — the common "just clean it up" case — and each can be
     /// turned off. `strength` (0…1) scales how hard the noise gate pushes down the quiet background.
     struct Options {
@@ -26,20 +22,60 @@ enum AudioClean {
     }
 
     enum Failure: Error {
-        case noAudioTrack, cannotRead, cannotWrite, tooLong, empty
+        case noAudioTrack, cannotRead, cannotWrite, empty
 
         var message: String {
             switch self {
-            case .noAudioTrack: return "That file has no audio Tenzy can read."
-            case .cannotRead:   return "Tenzy couldn't read that audio."
-            case .cannotWrite:  return "This phone couldn't save the cleaned-up audio."
-            case .tooLong:      return "That clip is too long to clean up on-device. Pick a shorter file."
+            case .noAudioTrack: return "That file has no sound Tenzy can read. Try another file, or a video with sound."
+            case .cannotRead:   return "Tenzy couldn't read this file's sound. Try saving it again from the app it came from."
+            case .cannotWrite:  return "Your phone ran out of room to save the clip. Free some space and try again."
             case .empty:        return "There's nothing to clean up in that clip."
             }
         }
     }
 
     // MARK: - Pure sample processing (unit-tested directly)
+
+    /// The high-pass as a running filter, so a long file can be fed through in chunks.
+    struct HighPassState {
+        let b0, b1, b2, a1, a2: Float
+        var x1: Float = 0, x2: Float = 0, y1: Float = 0, y2: Float = 0
+        let active: Bool
+        init(rate: Double, cutoff: Double = 90) {
+            active = rate > 0 && cutoff > 0 && cutoff < rate / 2
+            let w0 = 2 * Double.pi * cutoff / max(rate, 1)
+            let cosw = cos(w0), alpha = sin(w0) / (2 * 0.707), a0 = 1 + alpha
+            b0 = Float((1 + cosw) / 2 / a0); b1 = Float(-(1 + cosw) / a0); b2 = b0
+            a1 = Float(-2 * cosw / a0); a2 = Float((1 - alpha) / a0)
+        }
+        @inline(__always) mutating func run(_ x: Float) -> Float {
+            guard active else { return x }
+            let y = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2
+            x2 = x1; x1 = x; y2 = y1; y1 = y
+            return y
+        }
+    }
+
+    /// The noise gate as a running filter (same maths as `gate`).
+    struct GateState {
+        let thr, floorGain, atk, rel, smooth: Float
+        var env: Float = 0, gain: Float = 1
+        let active: Bool
+        init(rate: Double, floor: Float, strength: Double) {
+            active = rate > 0 && floor > 0 && strength > 0
+            thr = floor * Float(1 + 2 * strength); floorGain = Float(max(0, 1 - strength))
+            atk = Float(exp(-1.0 / (0.005 * max(rate, 1)))); rel = Float(exp(-1.0 / (0.08 * max(rate, 1))))
+            smooth = Float(exp(-1.0 / (0.02 * max(rate, 1))))
+        }
+        /// Gain for this moment, driven by the (mono) level `level`.
+        @inline(__always) mutating func gain(for level: Float) -> Float {
+            guard active else { return 1 }
+            let a = abs(level)
+            env = a > env ? (atk * env + (1 - atk) * a) : (rel * env + (1 - rel) * a)
+            gain = smooth * gain + (1 - smooth) * (env >= thr ? 1 : floorGain)
+            return gain
+        }
+    }
 
     /// Second-order (RBJ) high-pass biquad run in place. Removes slow rumble and the foundation of mains
     /// hum below `cutoff` Hz while leaving speech and music intact. A constant (DC) input decays to zero.
@@ -156,135 +192,98 @@ enum AudioClean {
         return out
     }
 
-    // MARK: - File level
-
-    /// Decode the first audio track of `src` to interleaved float PCM, keeping its sample rate and (up to
-    /// stereo) channel count. Returns nil on any read failure or when there is no audio.
-    private static func readSamples(_ src: URL) async -> (samples: [Float], rate: Double, channels: Int)? {
-        let asset = AVURLAsset(url: src)
-        guard let track = try? await asset.loadTracks(withMediaType: .audio).first else { return nil }
-        var rate = 44_100.0
-        var channels = 2
-        if let desc = (try? await track.load(.formatDescriptions))?.first,
-           let asbd = CMAudioFormatDescriptionGetStreamBasicDescription(desc)?.pointee {
-            if asbd.mSampleRate > 0 { rate = asbd.mSampleRate }
-            if asbd.mChannelsPerFrame > 0 { channels = Int(asbd.mChannelsPerFrame) }
-        }
-        channels = min(2, max(1, channels))
-
-        guard let reader = try? AVAssetReader(asset: asset) else { return nil }
-        let settings: [String: Any] = [
-            AVFormatIDKey: kAudioFormatLinearPCM,
-            AVLinearPCMBitDepthKey: 32,
-            AVLinearPCMIsFloatKey: true,
-            AVLinearPCMIsBigEndianKey: false,
-            AVLinearPCMIsNonInterleaved: false,
-            AVSampleRateKey: rate,
-            AVNumberOfChannelsKey: channels,
-        ]
-        let aOut = AVAssetReaderTrackOutput(track: track, outputSettings: settings)
-        aOut.alwaysCopiesSampleData = false
-        guard reader.canAdd(aOut) else { return nil }
-        reader.add(aOut)
-        guard reader.startReading() else { return nil }
-
-        var samples: [Float] = []
-        while reader.status == .reading, let sb = aOut.copyNextSampleBuffer() {
-            if let bb = CMSampleBufferGetDataBuffer(sb) {
-                let len = CMBlockBufferGetDataLength(bb)
-                if len > 0 {
-                    var data = Data(count: len)
-                    let status = data.withUnsafeMutableBytes { raw -> OSStatus in
-                        CMBlockBufferCopyDataBytes(bb, atOffset: 0, dataLength: len, destination: raw.baseAddress!)
-                    }
-                    if status == kCMBlockBufferNoErr {
-                        let floats = data.withUnsafeBytes { raw -> [Float] in
-                            Array(raw.bindMemory(to: Float.self))
-                        }
-                        samples.append(contentsOf: floats)
-                    }
-                }
-            }
-            CMSampleBufferInvalidate(sb)
-        }
-        guard reader.status == .completed, !samples.isEmpty else { return nil }
-        return (samples, rate, channels)
-    }
+    // MARK: - File level (streaming, any length)
 
     /// Clean up `src` per `options`, writing the result as `format` (M4A by default). Reports 0…1
-    /// `progress`. Entirely on-device.
+    /// `progress`. Entirely on-device, any length: one pass measures the background hiss, one filters to a
+    /// temporary file while measuring the new peak, and one sets the level while encoding.
     static func clean(_ src: URL, options: Options,
                       format: AudioConvert.Format = .m4a,
                       progress: ((Double) -> Void)? = nil) async -> Result<URL, Failure> {
-        let asset = AVURLAsset(url: src)
-        guard (try? await asset.loadTracks(withMediaType: .audio).first) != nil else {
-            return .failure(.noAudioTrack)
+        guard let info = await AudioStream.info(src) else { return .failure(.noAudioTrack) }
+        let rate = info.rate, ch = info.channels
+        let dur = max(1, info.duration)
+        var tick = 0
+        func report(_ base: Double, _ share: Double, _ frame: Int) {
+            if frame - tick > Int(rate) * 15 || frame < tick { tick = frame; progress?(base + share * min(0.99, Double(frame) / rate / dur)) }
         }
-        let durationSec = (try? await asset.load(.duration))?.seconds ?? 0
-        if durationSec > maxSeconds { return .failure(.tooLong) }
 
-        progress?(0.05)
-        guard let read = await readSamples(src) else { return .failure(.cannotRead) }
-        progress?(0.5)
-
-        let frames = read.samples.count / read.channels
-        guard frames > 0 else { return .failure(.empty) }
-        var channels = [[Float]](repeating: [Float](repeating: 0, count: frames), count: read.channels)
-        read.samples.withUnsafeBufferPointer { p in
-            for f in 0..<frames {
-                let base = f * read.channels
-                for c in 0..<read.channels { channels[c][f] = p[base + c] }
+        // 1 — background floor, from the quietest 20 ms windows of the (high-passed) mono mix.
+        var floor: Float = 0
+        if options.reduceNoise {
+            var hp = HighPassState(rate: 16_000)
+            var rms: [Float] = []; var acc: Float = 0, n = 0
+            let ok = await AudioStream.read(src, rate: 16_000, channels: 1) { chunk, first in
+                for x in chunk {
+                    let y = options.highPass ? hp.run(x) : x
+                    acc += y * y; n += 1
+                    if n == 320 { rms.append(sqrt(acc / 320)); acc = 0; n = 0 }
+                }
+                report(0, 0.25, Int(Double(first) * rate / 16_000))
+                return true
             }
+            guard ok else { return .failure(.cannotRead) }
+            if !rms.isEmpty { rms.sort(); floor = rms[max(0, min(rms.count - 1, Int(Double(rms.count) * 0.2)))] }
         }
 
-        let processed = clean(channels: channels, rate: read.rate, options: options)
-        let outFrames = processed.first?.count ?? 0
-        guard outFrames > 0 else { return .failure(.empty) }
-        progress?(0.65)
+        // 2 — filter into a float scratch file, tracking the peak for the level pass.
+        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("clean-\(UUID().uuidString).caf")
+        defer { try? FileManager.default.removeItem(at: scratch) }
+        let floatSettings: [String: Any] = [AVFormatIDKey: kAudioFormatLinearPCM, AVSampleRateKey: rate,
+                                            AVNumberOfChannelsKey: ch, AVLinearPCMBitDepthKey: 32,
+                                            AVLinearPCMIsFloatKey: true, AVLinearPCMIsNonInterleaved: false]
+        let base = options.reduceNoise ? 0.25 : 0.0
+        guard let tmp = AudioStream.Writer(url: scratch, settings: floatSettings, channels: ch) else { return .failure(.cannotWrite) }
+        var hps = (0..<ch).map { _ in HighPassState(rate: rate) }
+        var gate = GateState(rate: rate, floor: options.reduceNoise ? floor : 0, strength: options.strength)
+        var peak: Float = 0
+        var frame = [Float](repeating: 0, count: ch)
+        tick = 0
+        let ok2 = await AudioStream.read(src, rate: rate, channels: ch) { chunk, first in
+            for k in 0..<(chunk.count / ch) {
+                var mono: Float = 0
+                for c in 0..<ch {
+                    let x = chunk[k * ch + c]
+                    frame[c] = options.highPass ? hps[c].run(x) : x
+                    mono += frame[c]
+                }
+                let g = gate.gain(for: mono / Float(ch))
+                for c in 0..<ch { frame[c] *= g; peak = max(peak, abs(frame[c])) }
+                frame.withUnsafeBufferPointer { tmp.push($0.baseAddress!) }
+            }
+            report(base, 0.6 - base, first)
+            return true
+        }
+        guard tmp.finish() else { return .failure(.cannotWrite) }
+        guard ok2 else { return .failure(.cannotRead) }
+        guard tmp.framesWritten > 0 else { return .failure(.empty) }
 
+        // 3 — set the level (one shared gain, ≈ -1 dBFS peak, never more than +20 dB) and encode.
+        var gain: Float = 1
+        if options.normalize, peak > 1e-6 { gain = min(10, 0.891 / peak) }
         let out = VideoEngine.tempURL(format.ext)
-        let writeSettings: [String: Any]
-        if format.isPCM {
-            writeSettings = [
-                AVFormatIDKey: kAudioFormatLinearPCM,
-                AVSampleRateKey: read.rate,
-                AVNumberOfChannelsKey: read.channels,
-                AVLinearPCMBitDepthKey: 16,
-                AVLinearPCMIsFloatKey: false,
-                AVLinearPCMIsBigEndianKey: format.bigEndian,
-                AVLinearPCMIsNonInterleaved: false,
-            ]
-        } else {
-            writeSettings = [
-                AVFormatIDKey: kAudioFormatMPEG4AAC,
-                AVSampleRateKey: read.rate,
-                AVNumberOfChannelsKey: read.channels,
-                AVEncoderBitRateKey: AACRate.safe(read.channels >= 2 ? 128_000 : 96_000, sampleRate: Double(read.rate), channels: read.channels),
-            ]
-        }
-
-        guard let file = try? AVAudioFile(forWriting: out, settings: writeSettings) else {
+        guard let w = AudioStream.Writer(url: out, settings: AudioStream.settings(format, rate: rate, channels: ch), channels: ch),
+              let f = try? AVAudioFile(forReading: scratch, commonFormat: .pcmFormatFloat32, interleaved: false),
+              let buf = AVAudioPCMBuffer(pcmFormat: f.processingFormat, frameCapacity: 16_384),
+              let data = buf.floatChannelData else {
             return .failure(.cannotWrite)
         }
-        let procFmt = file.processingFormat
-        guard let buf = AVAudioPCMBuffer(pcmFormat: procFmt, frameCapacity: AVAudioFrameCount(outFrames)),
-              let dst = buf.floatChannelData else {
-            return .failure(.cannotWrite)
-        }
-        buf.frameLength = AVAudioFrameCount(outFrames)
-        let bufChannels = Int(procFmt.channelCount)
-        for c in 0..<bufChannels {
-            let srcChannel = processed[min(c, processed.count - 1)]
-            srcChannel.withUnsafeBufferPointer { p in
-                if let base = p.baseAddress { dst[c].update(from: base, count: outFrames) }
+        let total = Double(max(1, f.length))
+        let fch = Int(f.processingFormat.channelCount)
+        var done = 0
+        while f.framePosition < f.length {
+            if Task.isCancelled { try? FileManager.default.removeItem(at: out); return .failure(.cannotRead) }
+            do { try f.read(into: buf) } catch { break }
+            let n = Int(buf.frameLength)
+            if n == 0 { break }
+            for k in 0..<n {
+                for c in 0..<ch { frame[c] = data[min(c, fch - 1)][k] * gain }
+                frame.withUnsafeBufferPointer { w.push($0.baseAddress!) }
             }
+            done += n
+            if done % (16_384 * 40) < n { progress?(0.6 + 0.4 * min(0.99, Double(done) / total)) }
         }
-        do {
-            try file.write(from: buf)
-        } catch {
-            try? FileManager.default.removeItem(at: out)
-            return .failure(.cannotWrite)
-        }
+        guard w.finish() else { try? FileManager.default.removeItem(at: out); return .failure(.cannotWrite) }
         progress?(1)
         return .success(out)
     }
