@@ -1,5 +1,5 @@
 == promise3 (results)
-Test Case '-[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt]' passed (176.370 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 176.370 (176.400) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 176.370 (176.406) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 176.370 (176.411) seconds
+Test Case '-[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt]' passed (143.447 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 143.447 (143.470) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 143.447 (143.471) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 143.447 (143.476) seconds
