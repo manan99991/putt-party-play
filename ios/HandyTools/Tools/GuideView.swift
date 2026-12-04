@@ -43,8 +43,10 @@ struct GuideView: View {
         return keep + [(goal: "more", options: Array(rest))]
     }
     private func options(_ goal: String) -> [Guide.Option] {
-        if kind == .video { return videoJobs.first { $0.goal == goal }?.options ?? [] }
-        return goals.first { $0.goal == goal }?.options ?? []
+        let all = kind == .video ? (videoJobs.first { $0.goal == goal }?.options ?? []) : (goals.first { $0.goal == goal }?.options ?? [])
+        // Never the same job twice (4 Dec recording: "Turn a photo into emoji art" listed twice): the first, best one stays.
+        var seen = Set<String>()
+        return all.filter { seen.insert(Guide.title($0, count: given.count, kind: kind).lowercased()).inserted }
     }
     /// A video's ways, sorted into the jobs people think in (Guide.videoJobs) — the whole choice on one screen.
     private var videoJobs: [(goal: String, options: [Guide.Option])] {
