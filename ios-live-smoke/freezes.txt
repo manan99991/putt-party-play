@@ -3,3 +3,15 @@ SLOW| main thread busy at 23:40:23 (sample 2): 71% busy in: system code only
 SLOW| main thread busy at 23:40:53 (sample 3): 100% busy in: system code only
 SLOW| main thread busy at 23:41:13 (sample 4): 100% busy in: closure #1 in FitSteps.body.getter | closure #1 in closure #1 in FitSteps.body.getter | closure #2 in BuilderView.homeBody.getter | BuilderView.homeFace(_:compact:)
 SLOW| main thread busy at 23:42:12 (sample 5): 100% busy in: protocol witness for App.init() in conformance TenzyApp | TenzyApp.init() | static MainActor.assumeIsolated<A>(_:file:line:) | closure #1 in static MainActor.assumeIsolated<A>(_:file:line:)
+SLOW| main thread busy at 23:43:59 (sample 6): 100% busy in: closure #1 in FitSteps.body.getter | closure #1 in closure #1 in FitSteps.body.getter | closure #2 in BuilderView.homeBody.getter | BuilderView.homeFace(_:compact:)
+SLOW| main thread busy at 23:45:34 (sample 7): 68% busy in: system code only
+SLOW| main thread busy at 23:47:24 (sample 8): 54% busy in: system code only
+SLOW| main thread busy at 23:47:54 (sample 9): 83% busy in: closure #1 in FitSteps.body.getter | closure #1 in closure #1 in FitSteps.body.getter | closure #2 in BuilderView.homeBody.getter | BuilderView.homeFace(_:compact:)
+SLOW| main thread busy at 23:48:20 (sample 10): 100% busy in: system code only
+SLOW| main thread busy at 23:48:37 (sample 11): 100% busy in: system code only
+SLOW| main thread busy at 23:49:12 (sample 12): 100% busy in: system code only
+SLOW| main thread busy at 23:49:23 (sample 13): 100% busy in: system code only
+SLOW| main thread busy at 23:50:09 (sample 14): 53% busy in: system code only
+SLOW| main thread busy at 23:50:15 (sample 15): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance BuilderView | protocol witness for View.body.getter in conformance BuilderView | protocol witness for static View._makeViewList(view:inputs:) in conformance HomeView | BuilderView.body.getter
+SLOW| main thread busy at 23:50:31 (sample 16): 100% busy in: closure #1 in FitSteps.body.getter | closure #1 in closure #1 in FitSteps.body.getter | closure #2 in BuilderView.homeBody.getter | BuilderView.homeFace(_:compact:)
+SLOW| main thread busy at 23:52:03 (sample 17): 100% busy in: closure #1 in FitSteps.body.getter | closure #1 in closure #1 in FitSteps.body.getter | closure #2 in BuilderView.homeBody.getter | BuilderView.homeFace(_:compact:)
