@@ -3,10 +3,8 @@ import UIKit
 import UniformTypeIdentifiers
 
 /// Tenzy's own `ShareLink`. It looks and is called exactly like SwiftUI's (so every Share button in the app uses it),
-/// but opens the Share sheet through `SharePresenter`, which learns when the sheet handed the item to WhatsApp and then
-/// checks that it really arrived (see `ShareCheck`). Names declared in the app take precedence over SwiftUI's, so no
-/// call site changes. 1 Dec: items shared to WhatsApp from tools that used SwiftUI's own ShareLink sat unsent with one
-/// grey tick, and nothing in the app could notice — SwiftUI's version gives no word back.
+/// but opens the Share sheet through `SharePresenter`, which hands over steady copies of files (see `ShareCopies`) so the
+/// receiving app can finish sending. Names declared in the app take precedence over SwiftUI's, so no call site changes.
 struct ShareLink<Label: View>: View {
     private let items: [Any]
     private let subject: String?

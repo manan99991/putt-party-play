@@ -14,73 +14,61 @@ import UIKit
               let window = scene.keyWindow ?? scene.windows.first,
               var top = window.rootViewController else { return }
         while let next = top.presentedViewController, !next.isBeingDismissed { top = next }
+        // 4 Dec: every file goes out as Tenzy's own steady copy (see `ShareCopies`), so the app it went to can take as long as
+        // it needs to send it. No "did it arrive?" question afterwards — the file simply stays put until it has gone.
+        let items = items.map { item -> Any in (item as? URL).flatMap { $0.isFileURL ? ShareCopies.keep($0) : nil } ?? item }
         let vc = UIActivityViewController(activityItems: items, applicationActivities: nil)
         if let pop = vc.popoverPresentationController {   // iPad: point at the button that was tapped
             pop.sourceView = window
             pop.sourceRect = anchor ?? CGRect(x: window.bounds.midX, y: window.bounds.midY, width: 1, height: 1)
             pop.permittedArrowDirections = anchor == nil ? [] : .any
         }
-        // Which app took it? The Share sheet can say "handed over", never "delivered" — no app can see inside WhatsApp —
-        // so when it was WhatsApp, Tenzy asks afterwards and, if it didn't arrive, sends it again the other way.
-        vc.completionWithItemsHandler = { type, completed, _, _ in
-            guard completed, let t = type?.rawValue.lowercased(), t.contains("whatsapp") else { return }
-            Task { @MainActor in ShareCheck.handedToWhatsApp(items) }
-        }
         top.present(vc, animated: true)
     }
 }
 
-/// After a share to WhatsApp: a check that it really arrived, with the retry that works (1 Dec: shared items sat in WhatsApp
-/// with one grey tick and never landed; iOS tells an app only that the Share sheet finished, not that WhatsApp delivered).
-@MainActor enum ShareCheck {
-    private static var pending: [Any]?
-    private static var timer: Timer?
-    private static var observer: NSObjectProtocol?
+/// Steady copies of shared files. 1 Dec: a video shared to WhatsApp sat with one grey tick because WhatsApp uploads after
+/// the Share sheet closes, reading the file as it goes, and a tool could replace or tidy away its result file in the
+/// meantime. Shared files are cloned (instant on the phone's disk, no extra space until one changes) into a folder only
+/// this code touches, kept two days, then tidied.
+enum ShareCopies {
+    private static var root: URL {
+        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Outbox", isDirectory: true)
+    }
 
-    /// `wa.me`-style link that opens WhatsApp with the words typed in, ready to send (the app itself sends it, in front).
+    /// A copy of `url` that stays put; falls back to `url` itself if a copy can't be made.
+    static func keep(_ url: URL) -> URL {
+        let fm = FileManager.default
+        guard !url.path.hasPrefix(root.path), fm.fileExists(atPath: url.path) else { return url }
+        tidy()
+        let dir = root.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        let dest = dir.appendingPathComponent(url.lastPathComponent)
+        do {
+            try fm.createDirectory(at: dir, withIntermediateDirectories: true)
+            var r = URLResourceValues(); r.isExcludedFromBackup = true
+            var d = dir; try? d.setResourceValues(r)
+            try fm.copyItem(at: url, to: dest)
+            return dest
+        } catch { return url }
+    }
+
+    /// Drop copies older than two days.
+    static func tidy(now: Date = Date()) {
+        let fm = FileManager.default
+        guard let dirs = try? fm.contentsOfDirectory(at: root, includingPropertiesForKeys: [.creationDateKey]) else { return }
+        for d in dirs {
+            let made = (try? d.resourceValues(forKeys: [.creationDateKey]).creationDate) ?? .distantPast
+            if now.timeIntervalSince(made) > 2 * 86_400 { try? fm.removeItem(at: d) }
+        }
+    }
+}
+
+/// `whatsapp://send?text=` link that opens WhatsApp with the words typed in, ready to send.
+enum ShareCheck {
     static func whatsAppTextURL(_ text: String) -> URL? {
         var allowed = CharacterSet.urlQueryAllowed; allowed.remove(charactersIn: "&=+#?")
         guard let q = text.addingPercentEncoding(withAllowedCharacters: allowed), !text.isEmpty else { return nil }
         return URL(string: "whatsapp://send?text=" + q)
-    }
-
-    static func handedToWhatsApp(_ items: [Any]) {
-        pending = items
-        timer?.invalidate()
-        if let o = observer { NotificationCenter.default.removeObserver(o) }
-        // Ask when they come back from WhatsApp, or after a minute if they stayed here.
-        observer = NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { _ in
-            Task { @MainActor in ask() }
-        }
-        timer = Timer.scheduledTimer(withTimeInterval: 60, repeats: false) { _ in Task { @MainActor in ask() } }
-    }
-
-    private static func ask() {
-        guard let items = pending else { return }
-        pending = nil; timer?.invalidate()
-        if let o = observer { NotificationCenter.default.removeObserver(o); observer = nil }
-        guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first(where: { $0.activationState == .foregroundActive }),
-              var top = (scene.keyWindow ?? scene.windows.first)?.rootViewController else { return }
-        while let next = top.presentedViewController, !next.isBeingDismissed { top = next }
-        let a = UIAlertController(title: L("Did it reach WhatsApp?"),
-                                  message: L("WhatsApp shows one grey tick while it hasn't gone through yet. If it didn't arrive, Tenzy can send it again."),
-                                  preferredStyle: .alert)
-        a.addAction(UIAlertAction(title: L("It arrived"), style: .cancel))
-        a.addAction(UIAlertAction(title: L("Send it again"), style: .default) { _ in resend(items) })
-        top.present(a, animated: true)
-    }
-
-    /// Words go in through WhatsApp's own link (WhatsApp sends them itself, in front); pictures and files go back through the
-    /// Share sheet, and the words are also on the clipboard so a paste always works.
-    private static func resend(_ items: [Any]) {
-        let text = items.compactMap { $0 as? String }.joined(separator: "\n\n")   // (files and images go back through the sheet)
-        let rest = items.filter { !($0 is String) }
-        if !text.isEmpty { UIPasteboard.general.string = text }
-        if rest.isEmpty, let url = whatsAppTextURL(text) {
-            UIApplication.shared.open(url) { ok in if !ok { SharePresenter.present(items) } }
-        } else {
-            SharePresenter.present(items)
-        }
     }
 }
 
