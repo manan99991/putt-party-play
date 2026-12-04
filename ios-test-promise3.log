@@ -1,1 +1,26 @@
 == promise3 (results)
+Test Case '-[HandyToolsUITests.PromiseTests testAppleContactCardAlwaysCloses]' passed (105.140 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testAudioToolsOfferMyVideos]' passed (117.431 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessMilesAndPriceListWork]' passed (85.022 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessTabShowsOnlyWhenOnAndItsJobsOpen]' passed (103.283 seconds).
+DIAG| Done buttons: 1 — ["(20.0, 6.0, 52.0, 52.0) hittable=true value=Optional(taps 0 touches 0)"]
+DIAG| nav bars: [] window=(0.0, 0.0, 466.0, 678.0)
+Test Case '-[HandyToolsUITests.PromiseTests testDoneStaysWhenTheResultIsScrolled]' passed (245.699 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHomeCameraSuggestsWhatToDoWithThePicture]' passed (84.368 seconds).
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:767: error: -[HandyToolsUITests.PromiseTests testHomeFitsOneScreenWithTwelveTools] : XCTAssertTrue failed - describe-field isn't on the first screen
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:767: error: -[HandyToolsUITests.PromiseTests testHomeFitsOneScreenWithTwelveTools] : XCTAssertTrue failed - home-camera isn't on the first screen
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:767: error: -[HandyToolsUITests.PromiseTests testHomeFitsOneScreenWithTwelveTools] : XCTAssertTrue failed - have-photo isn't on the first screen
+<unknown>:0: error: -[HandyToolsUITests.PromiseTests testHomeFitsOneScreenWithTwelveTools] : Failed to determine hittability of "have-video" Button: Activation point invalid and no suggested hit points based on element frame
+Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOneScreenWithTwelveTools]' failed (36.900 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testIDCopyToolsFinishOnTheIDCopyScreen]' passed (67.821 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt]' passed (121.358 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testRunFromMyToolsStaysOpenAndComesBack]' passed (27.485 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testScamCheckLandsOnTheShieldVerdict]' passed (31.724 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testSignaturePadWontSaveBlank]' passed (42.925 seconds).
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:1139: error: -[HandyToolsUITests.PromiseTests testSwipeAcrossPhotosPicksSeveral] : XCTAssertTrue failed - the photo grid didn't open
+Test Case '-[HandyToolsUITests.PromiseTests testSwipeAcrossPhotosPicksSeveral]' failed (49.866 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testWarrantyPhotosOpenOnReceiptsWithAllPhotosAtHand]' passed (20.957 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testWatchHowOpensTheFilms]' passed (42.627 seconds).
+	 Executed 15 tests, with 5 failures (0 unexpected) in 1182.607 (1182.685) seconds
+	 Executed 15 tests, with 5 failures (0 unexpected) in 1182.607 (1182.688) seconds
+	 Executed 15 tests, with 5 failures (0 unexpected) in 1182.607 (1182.695) seconds
