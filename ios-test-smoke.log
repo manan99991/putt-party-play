@@ -1,17 +1,6 @@
 == smoke (results)
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' passed (251.806 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' passed (258.598 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' passed (241.413 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' passed (203.557 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' passed (212.390 seconds).
-<unknown>:0: error: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6] : Failed to terminate com.tenzy.toolkit:48840: Failed to terminate com.tenzy.toolkit:0
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6]' failed (329.434 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' passed (206.719 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' passed (160.212 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' passed (0.263 seconds).
-<unknown>:0: error: -[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender] : Failed to failed to compute hit point for TextField, {{inf, inf}, {0.0, 0.0}}: Activation point invalid and no suggested hit points based on element frame. (Underlying Error: Activation point invalid and no suggested hit points based on element frame)
-Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' failed (212.404 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (33.527 seconds).
-	 Executed 11 tests, with 2 failures (0 unexpected) in 2110.324 (2110.459) seconds
-	 Executed 11 tests, with 2 failures (0 unexpected) in 2110.324 (2110.460) seconds
-	 Executed 11 tests, with 2 failures (0 unexpected) in 2110.324 (2110.462) seconds
+<unknown>:0: error: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4] : Failed to terminate com.tenzy.toolkit:83313: Failed to terminate com.tenzy.toolkit:0
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' failed (321.855 seconds).
+	 Executed 1 test, with 1 failure (0 unexpected) in 321.855 (321.879) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 321.855 (321.886) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 321.855 (321.887) seconds
