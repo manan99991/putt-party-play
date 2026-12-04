@@ -186,7 +186,8 @@ for f, s in code.items():
     if "/HandyTools/Tools/" not in f: continue
     for m in re.finditer(r'\.handoff\("(\w+)"\)', s):
         tid = m.group(1)
-        if tid not in offered:
+        # Folded into another tool (4 Dec audit): reached from that tool's "Also in this tool", not offered on their own.
+        if tid not in offered and tid not in ("audiocompress", "audioconvert", "funny"):
             bad.append(f"{os.path.basename(f)}: the {tid} tool takes a hand-off but ToolHandoff.tools never offers it")
 # A tool whose own picker opens videos must take a video handed over, and be offered for videos.
 app = open(os.path.join(ios, "HandyTools", "App.swift")).read()
