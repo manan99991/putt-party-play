@@ -5,10 +5,168 @@
         "configurationName" : "Test Scheme Action",
         "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
         "deviceName" : "iPhone Duo",
-        "exportedFileName" : "6166E72F-AF36-4DA7-8BB0-D6F277AA279F.mp4",
+        "exportedFileName" : "2EA9D1DC-3F1E-4424-95C0-A45F3DC6079A",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Screen Recording 2026-12-04 at 03.54.58 AM.mp4",
-        "timestamp" : 1796356498.944
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-04 at 05.37.57 AM",
+        "timestamp" : 1796362677.717
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "087D7F5E-FB0A-41BF-A94F-2BD3EAD9C5F9",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-04 at 05.37.58 AM",
+        "timestamp" : 1796362678.123
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "3D40E6CC-0069-4FE7-8ED9-0EA16E7FA08B",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-04 at 05.37.54 AM",
+        "timestamp" : 1796362674.006
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "286BEF81-9F25-450D-A2C5-D5B0B398F018",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-04 at 05.37.54 AM",
+        "timestamp" : 1796362674.448
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "D63B806C-CEF9-4497-9CFC-5E54E6BE3075",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-04 at 05.37.50 AM",
+        "timestamp" : 1796362670.549
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "A29BEE1C-0B77-4270-A6FE-31FEA044442C",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-04 at 05.37.51 AM",
+        "timestamp" : 1796362671.175
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "118C735A-A3CD-4139-B583-FB3CEC7E6469.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-04 at 05.37.12 AM.mp4",
+        "timestamp" : 1796362632.06
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "1310CA26-A903-4682-AA8F-730B3DAA4855.txt",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "Spindump_0_95851CED-3398-47C6-ADB6-07D33AFDD45A.txt",
+        "timestamp" : 1796362901.359
+      }
+    ],
+    "testIdentifier" : "PromiseTests/testBusinessCardsAutorunSavesTheContact()",
+    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsUITests/PromiseTests/testBusinessCardsAutorunSavesTheContact"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "B3A645D0-C2FC-43CE-8965-92B2C046AB71.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "App UI hierarchy for com.tenzy_0_C2CA8ACE-5304-41A8-999F-58F6DE537E66.toolkit",
+        "timestamp" : 1796363324.826
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "709AD396-2437-425C-854F-351FCB751D92",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-04 at 05.48.44 AM",
+        "timestamp" : 1796363324.827
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "6B9D5762-42A4-4E11-A2D9-F6CCB48AA1DA.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "App UI hierarchy for com.tenzy_0_13B0D403-2CBC-4992-9EFA-A08C6D142D0E.toolkit",
+        "timestamp" : 1796363309.228
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "ABD9D1C0-E9BD-4BF5-9FDD-0E6D69FD3B95",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-04 at 05.48.29 AM",
+        "timestamp" : 1796363309.229
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "0E93E65A-1495-4FE8-9A7E-E12C2AC31485.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "App UI hierarchy for com.tenzy_0_65D9330A-78D9-441D-9573-06848D978108.toolkit",
+        "timestamp" : 1796363291.383
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "3AB090A5-D318-4864-9C03-81BA4DBB96F9",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-04 at 05.48.11 AM",
+        "timestamp" : 1796363291.383
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "B332D990-A67B-4C9E-94AE-D9CA2A6E2066.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-04 at 05.47.29 AM.mp4",
+        "timestamp" : 1796363249.642
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "5AAA16AD-8BDF-4C43-8F06-28003B70E935.txt",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "Complete Issue Description.txt"
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "CDC0804E-1DCA-488D-BA1D-D6447E22B768.txt",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "App UI hierarchy for com.tenzy_0_130B5EF0-96B5-41C3-B837-D7C9453298EE.toolkit",
+        "timestamp" : 1796363327.125
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
+        "deviceName" : "iPhone Duo",
+        "exportedFileName" : "D97EFC4F-A63C-4A2F-A6FE-169B17DF5B9E",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-04 at 05.48.47 AM",
+        "timestamp" : 1796363327.125
       }
     ],
     "testIdentifier" : "PromiseTests/testFirstMinuteDemoFinishesWithAResult()",
@@ -20,28 +178,28 @@
         "configurationName" : "Test Scheme Action",
         "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
         "deviceName" : "iPhone Duo",
-        "exportedFileName" : "C1ADD340-4031-42F4-9834-9698EDEFDC79.mp4",
+        "exportedFileName" : "1BD92AAE-CB45-4794-A655-9686C8726892.mp4",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Screen Recording 2026-12-04 at 03.58.27 AM.mp4",
-        "timestamp" : 1796356707.426
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-04 at 05.49.50 AM.mp4",
+        "timestamp" : 1796363390.561
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
         "deviceName" : "iPhone Duo",
-        "exportedFileName" : "65043F7D-1017-4DD8-83C2-6B568D9DDAF1.txt",
+        "exportedFileName" : "13EA67FF-C825-469B-80DE-82A346B0A458.txt",
         "isAssociatedWithFailure" : true,
-        "suggestedHumanReadableName" : "App UI hierarchy for com.tenzy_0_F67F8D4A-56E8-4E52-98C5-BA98CBEEB998.toolkit",
-        "timestamp" : 1796356737.005
+        "suggestedHumanReadableName" : "App UI hierarchy for com.tenzy_0_B283761F-FF60-4C16-A9D3-BEFFAEDE0ED1.toolkit",
+        "timestamp" : 1796363437.454
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
         "deviceName" : "iPhone Duo",
-        "exportedFileName" : "200A8736-2F20-4733-9B47-7FF71EDF3F81",
+        "exportedFileName" : "1CB45CF4-3D53-4816-9254-8F1DDCAA8DF1",
         "isAssociatedWithFailure" : true,
-        "suggestedHumanReadableName" : "UI Snapshot 2026-12-04 at 03.58.57 AM",
-        "timestamp" : 1796356737.005
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-04 at 05.50.37 AM",
+        "timestamp" : 1796363437.454
       }
     ],
     "testIdentifier" : "PromiseTests/testHomeFitsOnOneScreenWithoutScrolling()",
@@ -53,28 +211,28 @@
         "configurationName" : "Test Scheme Action",
         "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
         "deviceName" : "iPhone Duo",
-        "exportedFileName" : "EE841811-20DA-4657-B7C2-6BC654E4D528.png",
+        "exportedFileName" : "9AA135F2-7D94-4144-8372-73100CB26057.png",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "table-csv round 1 — after closing_0_A3B8DE58-D1CD-455C-BC1B-4C168F1B518F.png",
-        "timestamp" : 1796356976.846
+        "suggestedHumanReadableName" : "table-csv round 1 — after closing_0_5A4BDD2F-6455-4BD9-A0B2-B0DB4BBF9BD4.png",
+        "timestamp" : 1796363625.401
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
         "deviceName" : "iPhone Duo",
-        "exportedFileName" : "0D6F094E-9392-4065-B858-0052D365EAE4.png",
+        "exportedFileName" : "520DAFF9-A2E5-40CA-8ED5-7F30A9316849.png",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "table-csv round 1 — share open_0_B4C45937-6BEE-44CE-AAC1-669134C378AC.png",
-        "timestamp" : 1796356965.026
+        "suggestedHumanReadableName" : "table-csv round 1 — share open_0_1944724B-C885-432C-BFA4-7218D28B7E31.png",
+        "timestamp" : 1796363616.221
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
         "deviceName" : "iPhone Duo",
-        "exportedFileName" : "5082E95E-2FF5-4893-AC35-F1F9171704F8.png",
+        "exportedFileName" : "311BC3BA-0035-4C67-BA69-E54B66F7F0B4.png",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "table result_0_A5965356-DE0C-46D7-B88B-8DCB94C2B401.png",
-        "timestamp" : 1796356941.981
+        "suggestedHumanReadableName" : "table result_0_8552BB44-FFA3-4174-9C6B-41995D1EC270.png",
+        "timestamp" : 1796363604.866
       }
     ],
     "testIdentifier" : "PromiseTests/testTableShareLinkTheOldWay()",
@@ -86,280 +244,37 @@
         "configurationName" : "Test Scheme Action",
         "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
         "deviceName" : "iPhone Duo",
-        "exportedFileName" : "EEBEEEA6-4668-4A5F-B367-2E0CB80D2642.txt",
+        "exportedFileName" : "DC0C7355-516D-4EE9-A9A9-6215FAC4AD63",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "App UI hierarchy for com.tenzy_0_08B2F934-BD9B-4224-97A6-3F84C7AE3E02.toolkit",
-        "timestamp" : 1796357053.078
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-04 at 05.54.10 AM",
+        "timestamp" : 1796363650.367
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
         "deviceName" : "iPhone Duo",
-        "exportedFileName" : "35BF89BF-848D-4DED-90DC-84112E70F8A8",
+        "exportedFileName" : "C7A9A956-8721-4363-8F6E-3B9A504411D0.txt",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "UI Snapshot 2026-12-04 at 04.04.13 AM",
-        "timestamp" : 1796357053.079
+        "suggestedHumanReadableName" : "App UI hierarchy for com.tenzy_0_2D593514-1A4E-4A39-A9B4-F9F9FFF742DE.toolkit",
+        "timestamp" : 1796363645.903
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
         "deviceName" : "iPhone Duo",
-        "exportedFileName" : "4FB1F8CE-D60D-433B-8D50-D0D7A466D6AC.txt",
+        "exportedFileName" : "08DE6F19-043A-4DD3-9CFC-CAC610D65A02",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"finder-photo\" Button`_0_5F9ABF8F-70E8-4C52-82CE-D7105C262156.txt",
-        "timestamp" : 1796357051.453
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-04 at 05.54.05 AM",
+        "timestamp" : 1796363645.903
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
         "deviceName" : "iPhone Duo",
-        "exportedFileName" : "F2F035FD-82CC-4FB4-8C98-E2D3373A6A3F.txt",
+        "exportedFileName" : "EA20A54B-BAB6-4436-BAFC-D95A5E8D6845.mp4",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"finder-photo\" Button`_0_5E68EA2A-1ED0-48D1-A3BE-562F4858CDD3.txt",
-        "timestamp" : 1796357050.658
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
-        "deviceName" : "iPhone Duo",
-        "exportedFileName" : "E3B2C8E7-BD32-419D-B28D-2EF9246D472F.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"finder-photo\" Button`_0_A0C6A289-B002-479B-A644-CF8AA6541ECB.txt",
-        "timestamp" : 1796357049.771
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
-        "deviceName" : "iPhone Duo",
-        "exportedFileName" : "09EBD525-228B-46E3-8E90-CA0096B4B7A8.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"finder-photo\" Button`_0_A5A47827-9EB5-4DF1-9653-1CC4494F1525.txt",
-        "timestamp" : 1796357048.705
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
-        "deviceName" : "iPhone Duo",
-        "exportedFileName" : "F89B90B2-0623-4240-89A5-E2164ACD6B3F.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"finder-photo\" Button`_0_00DD8B3A-E7B7-4901-BBB0-5F9F0103B941.txt",
-        "timestamp" : 1796357047.704
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
-        "deviceName" : "iPhone Duo",
-        "exportedFileName" : "630EC345-C718-47DC-951E-068557ABD34B.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"finder-photo\" Button`_0_828AF1A1-44D2-4737-B010-415B2CE095F0.txt",
-        "timestamp" : 1796357046.149
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
-        "deviceName" : "iPhone Duo",
-        "exportedFileName" : "CE865727-675B-4C2C-A517-B5E235523A93.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"finder-photo\" Button`_0_5987BD09-4153-453F-8CF2-7560E27082AB.txt",
-        "timestamp" : 1796357044.768
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
-        "deviceName" : "iPhone Duo",
-        "exportedFileName" : "FAE81BF3-5FF6-49D5-9FD9-E7A91589D04B.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"finder-photo\" Button`_0_5A8F69F4-A1CF-48E0-B515-094C05144553.txt",
-        "timestamp" : 1796357043.263
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
-        "deviceName" : "iPhone Duo",
-        "exportedFileName" : "69BD445E-0D87-4FF9-AB29-0B77FF78DA9B.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"finder-photo\" Button`_0_C10297B3-80FC-481C-B542-48F045FC3A37.txt",
-        "timestamp" : 1796357041.827
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
-        "deviceName" : "iPhone Duo",
-        "exportedFileName" : "AEEA16A9-6B76-4908-AD26-5DE1BD3C3439.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"finder-photo\" Button`_0_EC9B3B11-2ABC-44C1-9008-B228F69F5D33.txt",
-        "timestamp" : 1796357040.755
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
-        "deviceName" : "iPhone Duo",
-        "exportedFileName" : "A502AC9F-E768-4CB3-B945-4A5022237466.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"finder-photo\" Button`_0_B9236266-7A1A-40E9-94A2-454819EBEFCE.txt",
-        "timestamp" : 1796357039.575
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
-        "deviceName" : "iPhone Duo",
-        "exportedFileName" : "FC40573F-3F6E-4807-B24B-ABC08B9E6FAE.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"finder-photo\" Button`_0_FB5879C8-499D-43E2-8058-493826F2BAAA.txt",
-        "timestamp" : 1796357038.603
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
-        "deviceName" : "iPhone Duo",
-        "exportedFileName" : "1A5FD7D7-04E2-4754-BE54-0B077F5BEF04.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"finder-photo\" Button`_0_641562B8-EE7A-418E-A1AC-ACEBA31A3875.txt",
-        "timestamp" : 1796357037.682
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
-        "deviceName" : "iPhone Duo",
-        "exportedFileName" : "5F3091B7-2235-4A78-8B49-5004FF16FE56.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"finder-photo\" Button`_0_4FB1E581-73EA-44A9-93C5-17F5F39BCCE9.txt",
-        "timestamp" : 1796357036.994
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
-        "deviceName" : "iPhone Duo",
-        "exportedFileName" : "EEBF1CBE-B0AB-4750-B73B-345482064BBA.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"finder-photo\" Button`_0_223362A9-4076-4589-B78C-DA85E759C3D4.txt",
-        "timestamp" : 1796357035.627
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
-        "deviceName" : "iPhone Duo",
-        "exportedFileName" : "67CF24F5-2DDD-4179-B70C-0FACDF0D7026.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"finder-photo\" Button`_0_3F3D218B-E9FA-448E-BF88-6BB76A3C2770.txt",
-        "timestamp" : 1796357034.518
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
-        "deviceName" : "iPhone Duo",
-        "exportedFileName" : "51510326-80B6-4C27-8EF6-70E176725A4C.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"finder-photo\" Button`_0_A1A867F9-6228-4D45-A31F-B6C3DA4E03EE.txt",
-        "timestamp" : 1796357033.776
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
-        "deviceName" : "iPhone Duo",
-        "exportedFileName" : "4A7CB668-5148-42E4-A0EF-EF61B06AF167.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"finder-photo\" Button`_0_213EE513-DEC9-45BF-9461-25C27794F5D5.txt",
-        "timestamp" : 1796357032.674
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
-        "deviceName" : "iPhone Duo",
-        "exportedFileName" : "55A3905B-9F5D-4740-BD85-6D55FE797866.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"finder-photo\" Button`_0_59046211-3B77-4246-8881-7B66ED5CD48B.txt",
-        "timestamp" : 1796357031.497
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
-        "deviceName" : "iPhone Duo",
-        "exportedFileName" : "702E31AC-15F9-4067-9368-F14438407E7B.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"finder-photo\" Button`_0_DD23D4AF-06AF-4501-8160-115AD4D6B104.txt",
-        "timestamp" : 1796357030.614
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
-        "deviceName" : "iPhone Duo",
-        "exportedFileName" : "81B1708E-A01E-4627-8898-2B7DB0577F8E.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"finder-photo\" Button`_0_62D65482-2EC0-4856-BB4F-9C707051F0E1.txt",
-        "timestamp" : 1796357029.386
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
-        "deviceName" : "iPhone Duo",
-        "exportedFileName" : "2FA6A8E5-3FAC-454B-BCB7-C04DD8997CF7.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"finder-photo\" Button`_0_ECEDA5EB-E0CE-4646-9089-2456748E4AD9.txt",
-        "timestamp" : 1796357028.545
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
-        "deviceName" : "iPhone Duo",
-        "exportedFileName" : "A05C9034-DA43-419A-ABAA-6B241DFD88AD.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"finder-photo\" Button`_0_91A1A5B5-5151-4A64-A0DA-D6F09D573AAB.txt",
-        "timestamp" : 1796357027.569
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
-        "deviceName" : "iPhone Duo",
-        "exportedFileName" : "96F5F6C7-F589-4D19-A9C9-7F3CBABBBE2F.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"finder-photo\" Button`_0_FB0B46FF-E59D-4057-AF35-C41F6DC024C7.txt",
-        "timestamp" : 1796357026.57
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
-        "deviceName" : "iPhone Duo",
-        "exportedFileName" : "6D9FD4D2-C31A-4A9A-9AD0-403F96FB4194.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"finder-photo\" Button`_0_FDE6921F-ED0D-4DAD-BA88-55DEA43FE772.txt",
-        "timestamp" : 1796357025.479
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
-        "deviceName" : "iPhone Duo",
-        "exportedFileName" : "F600641A-C9E8-44AD-8C3E-8A6E16C5B917.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"finder-photo\" Button`_0_FC55E004-296B-4FC7-929E-7A2CE96C7CED.txt",
-        "timestamp" : 1796357025.127
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
-        "deviceName" : "iPhone Duo",
-        "exportedFileName" : "C7149783-A758-4A37-B6DF-BEC448E8D3D2.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"finder-photo\" Button`_0_433D1ED7-DB79-4866-8CD6-D3BAB93C565F.txt",
-        "timestamp" : 1796357023.291
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
-        "deviceName" : "iPhone Duo",
-        "exportedFileName" : "F22DCFD7-0088-4884-A8F9-40DA54659CA2",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Synthesized Event 2026-12-04 at 04.03.37 AM",
-        "timestamp" : 1796357017.155
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
-        "deviceName" : "iPhone Duo",
-        "exportedFileName" : "DBE9436F-7B59-44C4-ABD5-A73ABA2318A0.mp4",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Screen Recording 2026-12-04 at 04.03.04 AM.mp4",
-        "timestamp" : 1796356984.19
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-04 at 05.53.48 AM.mp4",
+        "timestamp" : 1796363628.968
       }
     ],
     "testIdentifier" : "PromiseTests/testTappingNearAPhotosEdgePicksThatPhoto()",
