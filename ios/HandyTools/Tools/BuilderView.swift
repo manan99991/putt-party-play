@@ -1008,18 +1008,11 @@ struct BuilderView: View {
     /// text) scrolls, so nothing is ever cut off.
     private var homeBody: some View {
         let pad = { (v: AnyView) in v.frame(maxWidth: .infinity, alignment: .top).padding(.horizontal, HandySpacing.gutter).padding(.vertical, HandySpacing.s8) }
-        return ViewThatFits(in: .vertical) {
-            pad(AnyView(homeFace(1.1)))
-            pad(AnyView(homeFace(1.0)))
-            pad(AnyView(homeFace(0.94)))
-            pad(AnyView(homeFace(0.88)))
-            pad(AnyView(homeFace(0.82)))
-            // A short phone: the "More power" tiles step aside (the daily-autoruns card stays) before Home would scroll.
-            pad(AnyView(homeFace(0.88, compact: true)))
-            pad(AnyView(homeFace(0.8, compact: true)))
-            // Still too tall (a small phone): the compact Home is shrunk to the space, down to 70%; only below that it scrolls.
-            ShrinkToFit(minScale: 0.7) { pad(AnyView(homeFace(0.8, compact: true))) }
-                .scrollDismissesKeyboard(.interactively)
+        // One Home, never several drawn copies (4 Dec: ViewThatFits kept a hidden copy of every size, so a tap or the
+        // keyboard could land on a copy that isn't on screen, and the say-it box lost focus when the keyboard switched sizes).
+        return FitSteps(steps: [(1.1, false), (1.0, false), (0.94, false), (0.88, false), (0.82, false), (0.88, true), (0.8, true)],
+                        minScale: 0.7, resetKey: "\(ask.isEmpty)|\(shownCards.count)|\(builtIn != nil)|\(note ?? "")") { k, compact in
+            pad(AnyView(homeFace(k, compact: compact)))
         }
         .frame(maxHeight: .infinity, alignment: .top)
         .id("page-top")
@@ -1593,6 +1586,7 @@ struct BuilderView: View {
             .buttonBorderShape(.capsule)
             .controlSize(.small)
             .tint(Color(hex: 0x14B8A6).mix(with: .black, by: 0.2))
+            .fixedSize().layoutPriority(1)
             .accessibilityIdentifier("have-paste")
             .accessibilityHint(L(clipKind.map { "\($0) copied" } ?? "Nothing copied"))
     }
@@ -1636,17 +1630,17 @@ struct BuilderView: View {
                     Image(systemName: "play.circle.fill").font(.system(size: 14, weight: .semibold)).accessibilityHidden(true)
                     Text(L("See it work in 10 seconds")).font(.system(size: 13, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.75)
                 }
-                .foregroundStyle(.white)
+                .foregroundStyle(HandyColor.accent)
                 .padding(.horizontal, 12)
                 .frame(minHeight: 28)
-                .background(.white.opacity(0.18), in: Capsule())
-                .overlay(Capsule().stroke(.white.opacity(0.3), lineWidth: 1))
+                .background(HandyColor.accent.opacity(0.12), in: Capsule())
+                .overlay(Capsule().stroke(HandyColor.accent.opacity(0.3), lineWidth: 1))
                 .contentShape(Capsule())
             }
             .buttonStyle(.plain).accessibilityIdentifier("first-try")
             .accessibilityHint(L("Hide private details, remove location, shrink — on a sample"))
             Button { withAnimation { triedFirst = true } } label: {
-                Image(systemName: "xmark").font(.system(size: 10, weight: .bold)).foregroundStyle(.white.opacity(0.8)).frame(width: 32, height: 28)
+                Image(systemName: "xmark").font(.system(size: 10, weight: .bold)).foregroundStyle(HandyColor.textSecondary).frame(width: 32, height: 28)
             }
             .buttonStyle(.plain).accessibilityLabel(L("Not now"))
         }
@@ -4198,6 +4192,46 @@ private enum TempResultFiles { static var marks: [String: ResultFileMark] = [:] 
 private struct ShrinkHeightKey: PreferenceKey {
     static let defaultValue: CGFloat = 0
     static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
+}
+
+/// Draws its content once, at the roomiest of `steps` whose height fits the space; below the last step it scales the
+/// content down (never under `minScale`, then it scrolls). Unlike ViewThatFits it keeps one copy with one identity, so
+/// a field keeps its focus while the keyboard changes the space, and nothing hidden can be tapped.
+struct FitSteps<Content: View>: View {
+    let steps: [(CGFloat, Bool)]
+    let minScale: CGFloat
+    /// When this changes (new content above the fold), sizing starts again from the roomiest step.
+    var resetKey = ""
+    @ViewBuilder var content: (CGFloat, Bool) -> Content
+    @State private var step = 0
+    @State private var natural: CGFloat = 0
+    @State private var room: CGFloat = 0
+    var body: some View {
+        GeometryReader { g in
+            let i = min(step, steps.count - 1)
+            let last = i == steps.count - 1
+            let s = last && natural > 0 ? max(minScale, min(1, g.size.height / natural)) : 1
+            ScrollView(.vertical, showsIndicators: false) {
+                content(steps[i].0, steps[i].1)
+                    .frame(width: g.size.width / s)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .background(GeometryReader { Color.clear.preference(key: ShrinkHeightKey.self, value: $0.size.height) })
+                    .scaleEffect(s, anchor: .topLeading)
+                    .frame(width: g.size.width, height: natural * s, alignment: .topLeading)
+            }
+            .scrollDisabled(natural * s <= g.size.height + 1)
+            .scrollDismissesKeyboard(.interactively)
+            .onPreferenceChange(ShrinkHeightKey.self) { h in natural = h; settle(g.size.height) }
+            .onChange(of: g.size.height, initial: true) { _, r in
+                if r > room + 1 { step = 0 }
+                room = r; settle(r)
+            }
+            .onChange(of: resetKey) { step = 0 }
+        }
+    }
+    private func settle(_ r: CGFloat) {
+        if natural > r + 1, step < steps.count - 1 { step += 1 }
+    }
 }
 
 struct ShrinkToFit<Content: View>: View {
