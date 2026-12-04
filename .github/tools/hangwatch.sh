@@ -22,7 +22,9 @@ snapshot() {
 }
 while true; do
   [ $(( $(date +%s) - last_pub )) -ge 600 ] && { snapshot; last_pub=$(date +%s); }
-  pid=$(pgrep -f "HandyTools.app/HandyTools$" | head -1)
+  # 4 Dec, fourth pass: UI tests launch the app with arguments ("-route smartruns -uitest"), so a pattern ending at
+  # the app's name never matched it and every UI-test freeze went unseen. Match the app with or without arguments.
+  pid=$(pgrep -f "HandyTools\.app/HandyTools( |$)" | head -1)
   if [ -n "$pid" ]; then
     # 1 s at 10 ms intervals: light enough not to slow the app it is watching.
     sample "$pid" 1 10 -mayDie -file /tmp/hs.txt >/dev/null 2>&1

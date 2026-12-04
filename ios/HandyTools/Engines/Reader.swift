@@ -5,7 +5,9 @@ import UIKit
 
 /// The phone's installed voices, read once per launch. 4 Dec: listing them is slow (seconds on a first call), and the
 /// reader asked for the list again for every sentence on the main thread, so turning an article into audio froze the
-/// app for 30 s (ResultPageTests, listen-later). The list is read off the main thread at launch and kept.
+/// app for 30 s (ResultPageTests, listen-later). The list is read the first time a voice is needed and kept.
+/// Not read at launch: 4 Dec, warming it while the app started left the trailer narrator silent (TrailerTests), and
+/// an empty list (speech not ready yet) is never kept, so a later call asks again.
 enum VoiceList {
     private static let lock = NSLock()
     private static var cached: [AVSpeechSynthesisVoice]?
@@ -13,10 +15,9 @@ enum VoiceList {
         lock.lock(); defer { lock.unlock() }
         if let c = cached { return c }
         let v = AVSpeechSynthesisVoice.speechVoices()
-        cached = v
+        if !v.isEmpty { cached = v }
         return v
     }
-    static func warm() { Task.detached(priority: .utility) { _ = all } }
 }
 
 /// Sentence-by-sentence reader: plays a document aloud with the current sentence exposed for

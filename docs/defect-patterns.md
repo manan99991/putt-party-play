@@ -74,10 +74,15 @@ offline, backgrounded. "Gracefully" is the bar: never a dead end, never a crash,
 27. Progress is throttled (ProgressGate, at most 5 updates a second) so the UI never drowns.
 28. CI proof: hangwatch samples the running app; busy 2 looks in a row = HANG = the run fails, with the
     stack saved (ios-hang-<part> on ci-logs). A freeze is never retried away as "simulator trouble".
-    Every job that drives the app (tests AND realinput) runs the watcher.
+    Every job that drives the app (tests AND realinput) runs the watcher, and the watcher must find the app however
+    it was launched: UI tests pass arguments (`-route … -uitest`), and a match anchored at the app's name missed
+    every UI-test freeze until 4 Dec. A "main thread busy" with an empty freeze list means the watcher is blind, not
+    that the app is fine.
 29. System lists are read once, off main, and kept: installed voices (`VoiceList.all`), fonts, calendars,
     photo albums. Never ask for one per item in a loop (4 Dec: the reader read the voice list per sentence on
-    main → listen-later froze 30 s in ResultPageTests), and never inside a view body.
+    main → listen-later froze 30 s in ResultPageTests), and never inside a view body. Read it the first time it is
+    needed, not during app launch (4 Dec: warming the voice list at launch left the trailer narrator silent), and
+    never keep an empty list.
 
 ---
 

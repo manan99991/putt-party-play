@@ -25,7 +25,6 @@ struct TenzyApp: App {
         MemoryIndex.registerBackground()      // the photo index finishes overnight while the phone charges
         SmartRunWorker.registerBackground()   // smart autoruns: today's receipts and the rest, done ahead of their time
         ScreenshotDemo.seed()                 // store screenshots only (-screenshots -demo)
-        VoiceList.warm()                      // read the installed voices once, off the main thread (a slow call)
         MainActor.assumeIsolated { AutoPark.shared.resume() }   // automatic parking, when switched on (also when iPhone relaunches Tenzy for it)
     }
     @Environment(\.scenePhase) private var phase
