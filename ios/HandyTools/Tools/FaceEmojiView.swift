@@ -39,6 +39,8 @@ struct FaceEmojiView: View {
     @State private var pick: PhotosPickerItem?
     @State private var covers: [FaceCover] = []
     @State private var current = FaceEmoji.palette[0]
+    /// The face last tapped: picking an emoji changes just that one. With none, it changes every covered face.
+    @State private var focused: UUID?
     @State private var scale: Double = 1.15
     @State private var addMode = false
     @State private var finding = false
@@ -85,6 +87,10 @@ struct FaceEmojiView: View {
                             ZStack {
                                 if let e = c.emoji {
                                     Text(e).font(.system(size: max(r.width, r.height) * 1.2 * scale))
+                                    if focused == c.id {
+                                        Circle().stroke(HandyColor.accent, lineWidth: 3).shadow(radius: 2)
+                                            .frame(width: max(r.width, r.height) * 1.25 * scale, height: max(r.width, r.height) * 1.25 * scale)
+                                    }
                                 } else {
                                     RoundedRectangle(cornerRadius: 6).stroke(Color.white, style: StrokeStyle(lineWidth: 2, dash: [5, 4]))
                                         .shadow(radius: 2)
@@ -110,12 +116,14 @@ struct FaceEmojiView: View {
             let shown = covers.filter { $0.emoji == nil }.count
             Text(finding ? L("Finding faces…")
                  : (covers.isEmpty ? L("No faces found — turn on 'Add by tapping' and tap where a face is.")
-                    : "\(covers.count - shown) \(L("covered")) · \(shown) \(L("showing")) — \(L("tap a face to change it"))"))
+                    : "\(covers.count - shown) \(L("covered")) · \(shown) \(L("showing")) — \(L(focused == nil ? "an emoji changes all" : "an emoji changes this face"))"))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
 
             HandyFlow(spacing: 6) {
                     ForEach(FaceEmoji.palette, id: \.self) { e in
-                        Button { current = e } label: {
+                        // 4 Dec (Manan): tapping an emoji changes the faces straight away — the tapped face if one is
+                        // picked, otherwise every covered face.
+                        Button { choose(e) } label: {
                             Text(e).font(.system(size: 28)).frame(width: 44, height: 44)
                                 .background(current == e ? HandyColor.accent.opacity(0.2) : Color.clear, in: RoundedRectangle(cornerRadius: 10))
                                 .overlay(RoundedRectangle(cornerRadius: 10).stroke(current == e ? HandyColor.accent : Color.clear, lineWidth: 2))
@@ -129,7 +137,7 @@ struct FaceEmojiView: View {
             HStack(spacing: HandySpacing.s8) {
                 Button(L("Cover all")) { for i in covers.indices { covers[i].emoji = covers[i].emoji ?? current }; resultURL = nil }
                     .buttonStyle(.bordered).font(HandyFont.caption)
-                Button(L("Same emoji on all")) { for i in covers.indices where covers[i].emoji != nil { covers[i].emoji = current }; resultURL = nil }
+                Button(L("Same emoji on all")) { focused = nil; for i in covers.indices where covers[i].emoji != nil { covers[i].emoji = current }; resultURL = nil }
                     .buttonStyle(.bordered).font(HandyFont.caption)
                 Toggle(L("Add by tapping"), isOn: $addMode).toggleStyle(.button).font(HandyFont.caption)
             }
@@ -155,7 +163,23 @@ struct FaceEmojiView: View {
         else if covers[i].emoji != current { covers[i].emoji = current }
         else if covers[i].manual { covers.remove(at: i) }
         else { covers[i].emoji = nil }
+        focused = covers.indices.contains(i) && covers[i].id == c.id && covers[i].emoji != nil ? c.id : nil
         resultURL = nil
+    }
+
+    /// An emoji from the row: the picked face takes it, or every covered face when none is picked (nothing covered yet:
+    /// it covers them all).
+    private func choose(_ e: String) {
+        current = e
+        if let f = focused, let i = covers.firstIndex(where: { $0.id == f }), covers[i].emoji != nil {
+            covers[i].emoji = e
+        } else {
+            focused = nil
+            let anyCovered = covers.contains { $0.emoji != nil }
+            for i in covers.indices where covers[i].emoji != nil || !anyCovered { covers[i].emoji = e }
+        }
+        resultURL = nil
+        HandyHaptics.light()
     }
 
     private func add(at p: CGPoint) {

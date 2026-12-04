@@ -54888,5 +54888,25 @@
   "ja": "レシート・走行・バックアップを毎日",
   "pt": "Recibos, viagens, backups — todo dia",
   "zh": "收据、行程、备份——每天完成"
+ },
+ "an emoji changes all": {
+  "de": "ein Emoji ändert alle",
+  "es": "un emoji cambia todas",
+  "fr": "un emoji les change toutes",
+  "hi": "एक इमोजी सब बदलता है",
+  "it": "un'emoji le cambia tutte",
+  "ja": "絵文字で全部変わります",
+  "pt": "um emoji muda todas",
+  "zh": "选一个表情全部更换"
+ },
+ "an emoji changes this face": {
+  "de": "ein Emoji ändert dieses Gesicht",
+  "es": "un emoji cambia esta cara",
+  "fr": "un emoji change ce visage",
+  "hi": "एक इमोजी यह चेहरा बदलता है",
+  "it": "un'emoji cambia questo volto",
+  "ja": "絵文字でこの顔が変わります",
+  "pt": "um emoji muda este rosto",
+  "zh": "选一个表情更换这张脸"
  }
 }
