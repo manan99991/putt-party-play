@@ -727,7 +727,7 @@ struct BuilderView: View {
                                 .padding(.top, 4).accessibilityAddTraits(.isHeader)
                             ForEach(Array(recent)) { t in
                                 Button { fromMine { NotificationCenter.default.post(name: .openTool, object: t.id, userInfo: ["from": "builder"]) } } label: {
-                                    ActionRow(icon: t.icon, tint: Color(hex: HomeShelves.shelf(of: t.id)?.hex ?? 0x7B5CFF),
+                                    ActionRow(icon: t.icon, tint: Color(hex: HomeShelves.shelf(of: t.id)?.hex ?? 0x7B5CFF), art: ToolArt.image(t.id),
                                               title: L(HomeShelves.jobName(t.id) ?? t.name), line: L(t.blurb))
                                 }
                                 .buttonStyle(.plain).accessibilityIdentifier("recent-\(t.id)")
@@ -1074,7 +1074,7 @@ struct BuilderView: View {
                     Text(L("Tools that do this")).font(HandyFont.micro.weight(.semibold)).foregroundStyle(HandyColor.textSecondary)
                     ForEach(hits) { t in
                         Button { NotificationCenter.default.post(name: .openTool, object: t.id, userInfo: ["from": "builder"]); ask = "" } label: {
-                            ActionRow(icon: t.icon, tint: Color(hex: HomeShelves.shelf(of: t.id)?.hex ?? 0x7B5CFF),
+                            ActionRow(icon: t.icon, tint: Color(hex: HomeShelves.shelf(of: t.id)?.hex ?? 0x7B5CFF), art: ToolArt.image(t.id),
                                       title: L(HomeShelves.jobName(t.id) ?? t.name), line: L(t.blurb))
                         }
                         .buttonStyle(.plain).accessibilityIdentifier("ask-match-\(t.id)")
@@ -1104,7 +1104,7 @@ struct BuilderView: View {
             VStack(spacing: 10 * k) {
                 ForEach(picks) { p in
                     Button { NotificationCenter.default.post(name: .openTool, object: p.id, userInfo: ["from": "builder"]) } label: {
-                        TryCard(title: p.title, line: p.line, icon: p.icon, art: p.art, badge: p.badge, hex: p.hex, height: max(72, 86 * k))
+                        TryCard(id: p.id, title: p.title, line: p.line, icon: p.icon, art: p.art, badge: p.badge, hex: p.hex, height: max(72, 86 * k))
                     }
                     .buttonStyle(.plain).accessibilityIdentifier("try-\(p.id)")
                 }
@@ -1128,14 +1128,14 @@ struct BuilderView: View {
                     guard !files.isEmpty else { return }
                     gettingReady = true; note = nil
                     Task { await takePhotos(files, asked: files.count) }
-                }) { HaveTile(title: "Photo", icon: "photo.on.rectangle.angled", hex: 0xF97316, height: h) }.buttonStyle(.plain).accessibilityIdentifier("have-photo")
-                PhotosPicker(selection: $anyPick, matching: .videos) { HaveTile(title: "Video", icon: "play.fill", hex: 0xEC4899, height: h) }
+                }) { HaveTile(kind: "photo", title: "Photo", icon: "photo.on.rectangle.angled", hex: 0xF97316, height: h) }.buttonStyle(.plain).accessibilityIdentifier("have-photo")
+                PhotosPicker(selection: $anyPick, matching: .videos) { HaveTile(kind: "video", title: "Video", icon: "play.fill", hex: 0xEC4899, height: h) }
                     .buttonStyle(.plain).accessibilityIdentifier("have-video")
-                Button { pickTypes = [.pdf]; pickingAny = true } label: { HaveTile(title: "PDF", icon: "doc.richtext.fill", hex: 0x8B5CF6, height: h) }
+                Button { pickTypes = [.pdf]; pickingAny = true } label: { HaveTile(kind: "pdf", title: "PDF", icon: "doc.richtext.fill", hex: 0x8B5CF6, height: h) }
                     .buttonStyle(.plain).accessibilityIdentifier("have-pdf")
-                Button { pickTypes = audioImportTypes; pickingAny = true } label: { HaveTile(title: "Audio", icon: "waveform", hex: 0x10B981, height: h) }
+                Button { pickTypes = audioImportTypes; pickingAny = true } label: { HaveTile(kind: "audio", title: "Audio", icon: "waveform", hex: 0x10B981, height: h) }
                     .buttonStyle(.plain).accessibilityIdentifier("have-audio")
-                Button { pickTypes = [.item]; pickingAny = true } label: { HaveTile(title: "File", icon: "folder.fill", hex: 0x3B82F6, height: h) }
+                Button { pickTypes = [.item]; pickingAny = true } label: { HaveTile(kind: "file", title: "File", icon: "folder.fill", hex: 0x3B82F6, height: h) }
                     .buttonStyle(.plain).accessibilityIdentifier("have-file")
             }
         }

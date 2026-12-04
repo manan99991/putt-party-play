@@ -5,6 +5,8 @@ import SwiftUI
 
 /// One "Start with what you have" tile: a pastel square, a white circle with the coloured icon, the word under it.
 struct HaveTile: View {
+    /// The file kind's picture ("photo", "pdf"…); its symbol when there is none.
+    var kind = ""
     let title: String
     let icon: String
     let hex: UInt32
@@ -12,10 +14,16 @@ struct HaveTile: View {
     var body: some View {
         let tint = Color(hex: hex)
         VStack(spacing: 7) {
-            Image(systemName: icon).font(.system(size: 19, weight: .semibold)).foregroundStyle(tint)
-                .frame(width: 44, height: 44).background(Color.white.opacity(0.92), in: Circle())
-                .shadow(color: tint.opacity(0.18), radius: 4, y: 2)
-                .accessibilityHidden(true)
+            Group {
+                if let art = ToolArt.have(kind) {
+                    Image(uiImage: art).resizable().scaledToFit().frame(width: 46, height: 46)
+                } else {
+                    Image(systemName: icon).font(.system(size: 19, weight: .semibold)).foregroundStyle(tint)
+                        .frame(width: 44, height: 44).background(Color.white.opacity(0.92), in: Circle())
+                        .shadow(color: tint.opacity(0.18), radius: 4, y: 2)
+                }
+            }
+            .accessibilityHidden(true)
             Text(L(title)).font(.system(size: 13, weight: .semibold)).foregroundStyle(HandyColor.textPrimary)
                 .lineLimit(1).minimumScaleFactor(0.75)
         }
@@ -28,6 +36,8 @@ struct HaveTile: View {
 
 /// A job card: coloured icon, the job, one plain line, and a small picture of it on the right.
 struct TryCard: View {
+    /// The tool it opens, for its illustrated picture.
+    var id = ""
     let title: String
     let line: String
     let icon: String
@@ -48,16 +58,22 @@ struct TryCard: View {
                     .lineLimit(2).fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
-            // The picture: the thing itself, big and soft, with its sign on the corner.
-            ZStack(alignment: .bottomTrailing) {
-                Image(systemName: art).font(.system(size: 36, weight: .regular)).foregroundStyle(tint.opacity(0.75))
-                    .frame(width: 62, height: 58)
-                Image(systemName: badge).font(.system(size: 15, weight: .bold)).foregroundStyle(.white)
-                    .frame(width: 26, height: 26).background(tint, in: Circle())
-                    .overlay(Circle().stroke(.white, lineWidth: 2))
+            // The picture: the drawn story of the job; the symbol and its sign when there is no drawing yet.
+            Group {
+                if let pic = ToolArt.image(id) {
+                    Image(uiImage: pic).resizable().scaledToFit().frame(width: 72, height: 72)
+                } else {
+                    ZStack(alignment: .bottomTrailing) {
+                        Image(systemName: art).font(.system(size: 36, weight: .regular)).foregroundStyle(tint.opacity(0.75))
+                            .frame(width: 62, height: 58)
+                        Image(systemName: badge).font(.system(size: 15, weight: .bold)).foregroundStyle(.white)
+                            .frame(width: 26, height: 26).background(tint, in: Circle())
+                            .overlay(Circle().stroke(.white, lineWidth: 2))
+                    }
+                    .frame(width: 66, height: 62)
+                    .background(Circle().fill(tint.opacity(0.10)).frame(width: 64, height: 64))
+                }
             }
-            .frame(width: 66, height: 62)
-            .background(Circle().fill(tint.opacity(0.10)).frame(width: 64, height: 64))
             .accessibilityHidden(true)
         }
         .padding(.horizontal, HandySpacing.s12).padding(.vertical, 10)

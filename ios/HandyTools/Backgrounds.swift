@@ -123,7 +123,9 @@ struct ToolIconBadge: View {
             }
     }
     @ViewBuilder private var icon: some View {
-        if let n = TenzyArt.iconName(id: id, theme: theme.current) {
+        if let art = ToolArt.image(id) {
+            Image(uiImage: art).resizable().scaledToFit().frame(width: size, height: size).accessibilityHidden(true)
+        } else if let n = TenzyArt.iconName(id: id, theme: theme.current) {
             Image(n).resizable().scaledToFit().frame(width: size, height: size).accessibilityHidden(true)
         } else {
             // No drawn art for this tool yet: its own symbol on a glowing tile in the tool family's colour,

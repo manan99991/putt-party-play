@@ -72,6 +72,8 @@ struct ActionRow: View {
     var icon = "wand.and.stars"
     var tint = HandyColor.accent
     var preview: UIImage? = nil
+    /// The tool's illustrated picture, shown whole on the soft tile (preview wins when both are set).
+    var art: UIImage? = nil
     let title: String
     let line: String
     /// Tenzy's best guess for this file: a small "Best match" note and an accent outline.
@@ -82,6 +84,9 @@ struct ActionRow: View {
             ZStack {
                 if let preview {
                     Image(uiImage: preview).resizable().scaledToFill().frame(width: 52, height: 52).clipped().contentShape(Rectangle()).accessibilityHidden(true)
+                } else if let art {
+                    tint.opacity(0.10)
+                    Image(uiImage: art).resizable().scaledToFit().padding(4).accessibilityHidden(true)
                 } else {
                     tint.opacity(0.14)
                     Image(systemName: icon).font(.system(size: 23, weight: .semibold)).foregroundStyle(tint).accessibilityHidden(true)
@@ -163,4 +168,11 @@ enum HeldFacts {
         default: return ("doc.fill", Color(hex: 0x64748B))
         }
     }
+}
+
+/// The illustrated pictures (4 Dec, soft 3D set): "art-<tool id>" for a tool or job, "have-<kind>" for a file type.
+/// nil when a tool has no drawn picture yet, so callers fall back to its symbol.
+enum ToolArt {
+    static func image(_ id: String) -> UIImage? { UIImage(named: "art-\(id)") }
+    static func have(_ kind: String) -> UIImage? { UIImage(named: "have-\(kind)") }
 }
