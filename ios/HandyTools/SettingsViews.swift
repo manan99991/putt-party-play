@@ -235,6 +235,11 @@ struct SettingsView: View {
                                         RoundedRectangle(cornerRadius: 9, style: .continuous)
                                             .fill(LinearGradient(colors: th.swatch, startPoint: .topLeading, endPoint: .bottomTrailing))
                                             .frame(width: 40, height: 40)
+                                            .overlay {
+                                                if let art = UIImage(named: "art-theme-\(th.rawValue == "warmPaper" ? "warm" : th.rawValue)") {
+                                                    Image(uiImage: art).resizable().scaledToFit().padding(3).accessibilityHidden(true)
+                                                }
+                                            }
                                             .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
                                         VStack(alignment: .leading, spacing: 2) {
                                             HStack(spacing: 6) {
@@ -360,13 +365,20 @@ struct SettingsView: View {
 }
 
 private struct SettingsRow: View {
+    /// The drawn picture for each row, by its symbol (4 Dec art set).
+    static let art = ["lock": "art-set-privacy", "book": "art-ui-welcome", "play.rectangle.fill": "art-set-help", "envelope": "art-set-feedback",
+                      "star": "art-set-rate", "info.circle": "art-set-about", "ladybug": "art-set-diagnostics"]
     let icon: String, title: String, sub: String
     let action: () -> Void
     var body: some View {
         Button(action: action) {
             VStack(spacing: 0) {
                 HStack(spacing: HandySpacing.s16) {
-                    Image(systemName: icon).font(.system(size: 20)).foregroundStyle(HandyColor.accent).frame(width: 24)
+                    if let art = UIImage(named: Self.art[icon] ?? "") {
+                        Image(uiImage: art).resizable().scaledToFit().frame(width: 34, height: 34).accessibilityHidden(true)
+                    } else {
+                        Image(systemName: icon).font(.system(size: 20)).foregroundStyle(HandyColor.accent).frame(width: 34)
+                    }
                     VStack(alignment: .leading, spacing: 2) {
                         Text(title).font(HandyFont.body).foregroundStyle(HandyColor.textPrimary).lineLimit(1)
                         Text(sub).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.85)   // one line (Manan, 26 Nov)

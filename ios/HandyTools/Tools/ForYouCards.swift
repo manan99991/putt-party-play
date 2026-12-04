@@ -17,10 +17,16 @@ struct ForYouCards: View {
 
     private func card(_ c: ForYou.Card, primary: Bool) -> some View {
         HStack(spacing: 12) {
-            Image(systemName: c.icon).font(.system(size: 16, weight: .bold)).foregroundStyle(.white)
-                .frame(width: 36, height: 36)
-                .background(Color(hex: c.hex), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-                .accessibilityHidden(true)
+            Group {
+                if let art = UIImage(named: ForYouCards.art(c.kind)) {
+                    Image(uiImage: art).resizable().scaledToFit().frame(width: 44, height: 44)
+                } else {
+                    Image(systemName: c.icon).font(.system(size: 16, weight: .bold)).foregroundStyle(.white)
+                        .frame(width: 36, height: 36)
+                        .background(Color(hex: c.hex), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                }
+            }
+            .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(L(c.title)).font(.system(size: 15, weight: .semibold)).foregroundStyle(HandyColor.textPrimary)
                     .lineLimit(1).minimumScaleFactor(0.85)
@@ -67,6 +73,23 @@ struct ForYouCards: View {
             let store = MedStore.shared
             if let m = store.meds.first(where: { $0.id == id }) { store.setTaken(m, at: at, true); HandyHaptics.success() }
             changed()
+        }
+    }
+}
+
+extension ForYouCards {
+    /// Each card's drawn picture (4 Dec art set).
+    static func art(_ k: ForYou.Kind) -> String {
+        switch k {
+        case .dose: return "art-fy-dose"
+        case .car: return "art-gpsdash"
+        case .bill: return "art-fy-bill"
+        case .invoice: return "art-fy-invoice"
+        case .birthday: return "art-fy-birthday"
+        case .space: return "art-cleaner"
+        case .screenshots: return "art-fy-screenshots"
+        case .contactsBackup: return "art-contacts"
+        case .autorun: return "art-fy-autorun"
         }
     }
 }

@@ -379,9 +379,13 @@ struct EmptyState: View {
     var sub: String? = nil
     var body: some View {
         VStack(spacing: HandySpacing.s16) {
-            ZStack {
-                Circle().fill(HandyColor.accentSoft).frame(width: 64, height: 64)
-                Image(systemName: icon).font(.system(size: 26)).foregroundStyle(HandyColor.accent)
+            if let art = UIImage(named: "art-ui-empty") {
+                Image(uiImage: art).resizable().scaledToFit().frame(width: 96, height: 96).accessibilityHidden(true)
+            } else {
+                ZStack {
+                    Circle().fill(HandyColor.accentSoft).frame(width: 64, height: 64)
+                    Image(systemName: icon).font(.system(size: 26)).foregroundStyle(HandyColor.accent)
+                }
             }
             Text(line).font(HandyFont.body)
             if let sub { Text(sub).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }

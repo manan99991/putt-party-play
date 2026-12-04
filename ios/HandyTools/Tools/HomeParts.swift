@@ -97,9 +97,15 @@ struct QuietCard: View {
     let running: Int
     var body: some View {
         HStack(spacing: HandySpacing.s12) {
-            Image(systemName: "bolt.badge.clock.fill").font(.system(size: 19, weight: .semibold)).foregroundStyle(Color(hex: 0xF97316))
-                .frame(width: 46, height: 46).background(Color(hex: 0xF97316).opacity(0.14), in: Circle())
-                .accessibilityHidden(true)
+            Group {
+                if let art = UIImage(named: "art-ui-automations") {
+                    Image(uiImage: art).resizable().scaledToFit().frame(width: 50, height: 50)
+                } else {
+                    Image(systemName: "bolt.badge.clock.fill").font(.system(size: 19, weight: .semibold)).foregroundStyle(Color(hex: 0xF97316))
+                        .frame(width: 46, height: 46).background(Color(hex: 0xF97316).opacity(0.14), in: Circle())
+                }
+            }
+            .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(L("Working quietly for you")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
                     .lineLimit(1).minimumScaleFactor(0.8)

@@ -701,10 +701,16 @@ struct BuilderView: View {
                         if !selectingTools {
                             Button { fromMine { editHint = nil; editing = Chain(id: UUID().uuidString, name: "", steps: []) } } label: {
                                 HStack(spacing: HandySpacing.s12) {
-                                    Image(systemName: "wand.and.stars").font(.system(size: 22, weight: .bold)).foregroundStyle(.white)
-                                        .frame(width: 48, height: 48)
-                                        .background(.white.opacity(0.18), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                                        .accessibilityHidden(true)
+                                    Group {
+                                        if let art = UIImage(named: "art-ui-build") {
+                                            Image(uiImage: art).resizable().scaledToFit().padding(3)
+                                        } else {
+                                            Image(systemName: "wand.and.stars").font(.system(size: 22, weight: .bold)).foregroundStyle(.white)
+                                        }
+                                    }
+                                    .frame(width: 48, height: 48)
+                                    .background(.white.opacity(0.18), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                                    .accessibilityHidden(true)
                                     VStack(alignment: .leading, spacing: 3) {
                                         Text(L("Build my own tool")).font(HandyFont.bodyStrong).foregroundStyle(.white)
                                         Text(L("Start from a photo, a PDF, a video, a recording, text — or a reminder."))
