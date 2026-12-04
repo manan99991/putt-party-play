@@ -1,0 +1,71 @@
+Application, 0x106dd75c0, pid: 19814, label: 'Tenzy' <App element pid: 19814>
+  Window (Main), 0x106dd6a80, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 19814, elementOrHash.elementID: 4402216960.4>
+    Other, 0x106dd6bc0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 19814, elementOrHash.elementID: 4451166848.5>
+      Other, 0x106dd6d00, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 19814, elementOrHash.elementID: 4451168128.6>
+        Other, 0x106dd6e40, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 19814, elementOrHash.elementID: 4402252288.7>
+          Other, 0x106dd6f80, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 19814, elementOrHash.elementID: 4808503328.8>
+            Other, 0x106dd70c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 19814, elementOrHash.elementID: 4450821632.9>
+              Other, 0x106dd7200, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 19814, elementOrHash.elementID: 4633158848.10>
+                Other, 0x106dd7340, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 19814, elementOrHash.elementID: 4451175936.12>
+                  Other, 0x106dd7480, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 19814, elementOrHash.elementID: 4402217984.14>
+                    Other, 0x106dd5f40, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 19814, elementOrHash.elementID: 4464192448.15>
+                      TextField, 0x106dd4a00, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'describe-field' <AX element pid: 19814, elementOrHash.elementID: 4403980800.315>
+                      Button, 0x106dd48c0, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'have-paste', label: 'Paste' <AX element pid: 19814, elementOrHash.elementID: 4808302720.316>
+                      Other, 0x106dd57c0, {{0.0, 0.0}, {8.0, 8.0}}, identifier: 'current-page', label: 'home' <AX element pid: 19814, elementOrHash.elementID: 4464188288.18>
+                      Other, 0x106dd5900, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 19814, elementOrHash.elementID: 4452675296.19>
+                      StaticText, 0x106dd5a40, {{68.4, 8.0}, {85.0, 36.0}}, label: 'Tenzy' <AX element pid: 19814, elementOrHash.elementID: 4464181888.317>
+                      Image, 0x106dd5b80, {{18.8, 21.1}, {38.8, 38.8}}, identifier: 'sparkles', label: 'Sparkle' <AX element pid: 19814, elementOrHash.elementID: 4464188448.318>
+                      Button, 0x106dd5680, {{68.3, 45.0}, {204.7, 28.0}}, identifier: 'first-try', label: 'See it work in 10 seconds' <AX element pid: 19814, elementOrHash.elementID: 4464192928.319>
+                        StaticText, 0x106dd6080, {{68.3, 45.0}, {204.7, 28.0}}, label: 'See it work in 10 seconds' <AX element pid: 19814, elementOrHash.elementID: 4464189888.335>
+                        Image, 0x106dd4640, {{81.7, 52.0}, {14.3, 14.3}}, identifier: 'play.circle.fill', label: 'Play' <AX element pid: 19814, elementOrHash.elementID: 4464195808.336>
+                      Button, 0x106dd5e00, {{291.0, 55.0}, {8.3, 8.3}}, identifier: 'xmark', label: 'Not now' <AX element pid: 19814, elementOrHash.elementID: 4464194208.320>
+                      Button, 0x106dd5cc0, {{256.0, 88.7}, {40.0, 40.0}}, identifier: 'describe-mic', label: 'Speak' <AX element pid: 19814, elementOrHash.elementID: 4464185248.321>
+                      Button, 0x106dd5400, {{310.0, 82.7}, {52.0, 52.0}}, identifier: 'home-camera', label: 'Camera' <AX element pid: 19814, elementOrHash.elementID: 4464184448.322>
+                      Image, 0x106dd7d40, {{35.3, 100.0}, {14.0, 17.0}}, identifier: 'sparkles', label: 'Sparkle' <AX element pid: 19814, elementOrHash.elementID: 4464191488.323>
+                      StaticText, 0x106dd5540, {{20.0, 144.2}, {256.7, 25.3}}, label: 'Start with what you have' <AX element pid: 19814, elementOrHash.elementID: 4464191328.324>
+                      Button, 0x106dd52c0, {{20.0, 176.0}, {62.0, 70.0}}, identifier: 'have-photo', label: 'Photo' <AX element pid: 19814, elementOrHash.elementID: 4464187328.325>
+                        StaticText, 0x106dd5040, {{20.0, 176.0}, {62.0, 70.0}}, label: 'Photo' <AX element pid: 19814, elementOrHash.elementID: 4464196928.337>
+                        Image, 0x106dd6800, {{28.0, 176.7}, {46.0, 46.0}} <AX element pid: 19814, elementOrHash.elementID: 4464189408.338>
+                      Button, 0x106dd61c0, {{90.0, 176.0}, {62.0, 70.0}}, identifier: 'have-video', label: 'Video' <AX element pid: 19814, elementOrHash.elementID: 4464183488.326>
+                        StaticText, 0x106dd4b40, {{90.0, 176.0}, {62.0, 70.0}}, label: 'Video' <AX element pid: 19814, elementOrHash.elementID: 4464188928.339>
+                        Image, 0x106dd6580, {{98.0, 176.7}, {46.0, 46.0}} <AX element pid: 19814, elementOrHash.elementID: 4464196128.340>
+                      Button, 0x106dd7840, {{160.0, 176.0}, {62.0, 70.0}}, identifier: 'have-pdf', label: 'PDF' <AX element pid: 19814, elementOrHash.elementID: 4464187008.327>
+                        StaticText, 0x106dd7c00, {{160.0, 176.0}, {62.0, 70.0}}, label: 'PDF' <AX element pid: 19814, elementOrHash.elementID: 4464186848.341>
+                        Image, 0x106dd7700, {{168.0, 176.7}, {46.0, 46.0}} <AX element pid: 19814, elementOrHash.elementID: 4464192768.342>
+                      Button, 0x106dd6440, {{230.0, 176.0}, {62.0, 70.0}}, identifier: 'have-audio', label: 'Audio' <AX element pid: 19814, elementOrHash.elementID: 4464183328.328>
+                        StaticText, 0x105c2f840, {{230.0, 176.0}, {62.0, 70.0}}, label: 'Audio' <AX element pid: 19814, elementOrHash.elementID: 4464185408.343>
+                        Image, 0x105c2f480, {{238.0, 176.7}, {46.0, 46.0}} <AX element pid: 19814, elementOrHash.elementID: 4464187648.344>
+                      Button, 0x105c2ee40, {{300.0, 176.0}, {62.0, 70.0}}, identifier: 'have-file', label: 'File' <AX element pid: 19814, elementOrHash.elementID: 4464195328.329>
+                        StaticText, 0x105c2f0c0, {{300.0, 176.0}, {62.0, 70.0}}, label: 'File' <AX element pid: 19814, elementOrHash.elementID: 4464190208.345>
+                        Image, 0x105c2f200, {{308.0, 176.7}, {46.0, 46.0}} <AX element pid: 19814, elementOrHash.elementID: 4464193248.346>
+                      StaticText, 0x105c2f340, {{20.0, 258.0}, {201.7, 25.3}}, label: 'Try these right now' <AX element pid: 19814, elementOrHash.elementID: 4464183968.330>
+                      Button, 0x105c2f5c0, {{295.0, 255.7}, {67.0, 36.0}}, identifier: 'home-browse', label: 'All tools' <AX element pid: 19814, elementOrHash.elementID: 4464191968.331>
+                        StaticText, 0x105c2f700, {{295.0, 265.0}, {54.3, 17.0}}, label: 'All tools' <AX element pid: 19814, elementOrHash.elementID: 4464190048.347>
+                        Image, 0x105c2c000, {{354.7, 268.0}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward' <AX element pid: 19814, elementOrHash.elementID: 4464192288.348>
+                      Button, 0x105c2fe80, {{20.0, 298.0}, {342.0, 92.0}}, identifier: 'try-shield', label: 'Is this message a scam?. Paste a text or link, know if it's safe' <AX element pid: 19814, elementOrHash.elementID: 4464184608.332>
+                        Image, 0x105c2fc00, {{278.0, 308.0}, {72.0, 72.0}} <AX element pid: 19814, elementOrHash.elementID: 4464189728.349>
+                        Image, 0x105c2f980, {{32.0, 319.0}, {50.0, 50.0}}, identifier: 'shield.lefthalf.filled', label: 'Shield With The Left Half Filled' <AX element pid: 19814, elementOrHash.elementID: 4464181728.350>
+                        StaticText, 0x105c2fd40, {{94.0, 318.3}, {158.7, 16.0}}, label: 'Is this message a scam?' <AX element pid: 19814, elementOrHash.elementID: 4464194368.351>
+                        StaticText, 0x105c2fac0, {{94.0, 338.3}, {154.3, 31.3}}, label: 'Paste a text or link, know if it's safe' <AX element pid: 19814, elementOrHash.elementID: 4464196448.352>
+                      Button, 0x106fd8000, {{20.0, 398.0}, {342.0, 92.0}}, identifier: 'try-memory', label: 'Find any photo. Describe it: “dog on the beach”' <AX element pid: 19814, elementOrHash.elementID: 4464184768.333>
+                        Image, 0x106fd8140, {{278.0, 408.0}, {72.0, 72.0}} <AX element pid: 19814, elementOrHash.elementID: 4464194848.353>
+                        Image, 0x106fd8280, {{32.0, 419.0}, {50.0, 50.0}}, identifier: 'magnifyingglass', label: 'Search' <AX element pid: 19814, elementOrHash.elementID: 4464186688.354>
+                        StaticText, 0x106fd83c0, {{94.0, 416.1}, {128.3, 20.3}}, label: 'Find any photo' <AX element pid: 19814, elementOrHash.elementID: 4464188768.355>
+                        StaticText, 0x106fd8500, {{94.0, 440.4}, {123.3, 31.3}}, label: 'Describe it: “dog on the beach”' <AX element pid: 19814, elementOrHash.elementID: 4464195648.356>
+                      Button, 0x106fd8640, {{20.0, 499.7}, {342.0, 70.0}}, identifier: 'home-autoruns', label: 'Working quietly for you. Off' <AX element pid: 19814, elementOrHash.elementID: 4464191808.334>
+                        Image, 0x106fd8780, {{32.0, 509.7}, {50.0, 50.0}} <AX element pid: 19814, elementOrHash.elementID: 4464189568.357>
+                        StaticText, 0x106fd88c0, {{94.0, 517.9}, {170.3, 18.7}}, label: 'Working quietly for you' <AX element pid: 19814, elementOrHash.elementID: 4464194528.358>
+                        StaticText, 0x106fd8a00, {{299.0, 527.4}, {19.3, 14.3}}, label: 'Off' <AX element pid: 19814, elementOrHash.elementID: 4464193088.359>
+                        Image, 0x106fd8b40, {{342.7, 529.0}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward' <AX element pid: 19814, elementOrHash.elementID: 4464195008.360>
+                        StaticText, 0x106fd8c80, {{94.0, 538.5}, {166.0, 12.7}}, label: 'Set once — Tenzy does it every day' <AX element pid: 19814, elementOrHash.elementID: 4464188608.361>
+                      Button, 0x106fd8dc0, {{6.0, 597.0}, {123.3, 45.0}}, identifier: 'builder-entry', label: 'Home', Selected <AX element pid: 19814, elementOrHash.elementID: 4644972064.38>
+                        Image, 0x106fd8f00, {{56.7, 602.3}, {22.0, 19.3}}, identifier: 'house.fill', label: 'Home' <AX element pid: 19814, elementOrHash.elementID: 4644976864.68>
+                        StaticText, 0x106fd9040, {{52.7, 630.0}, {30.0, 12.0}}, label: 'Home' <AX element pid: 19814, elementOrHash.elementID: 4644971104.69>
+                      Button, 0x106fd9180, {{129.3, 597.0}, {123.3, 45.0}}, identifier: 'mystuff-tab', label: 'My stuff' <AX element pid: 19814, elementOrHash.elementID: 4644973184.39>
+                        Image, 0x106fd92c0, {{180.3, 604.3}, {21.3, 15.7}}, identifier: 'tray.full.fill', label: 'Inbox Full' <AX element pid: 19814, elementOrHash.elementID: 4644972704.70>
+                        StaticText, 0x106fd9400, {{170.0, 630.0}, {42.0, 12.0}}, label: 'My stuff' <AX element pid: 19814, elementOrHash.elementID: 4644976064.71>
+                      Button, 0x106fd9540, {{252.7, 597.0}, {123.3, 45.0}}, identifier: 'settings-tab', label: 'Settings' <AX element pid: 19814, elementOrHash.elementID: 4464187168.40>
+                        Image, 0x106fd9680, {{305.0, 602.7}, {19.0, 19.0}}, identifier: 'gearshape.fill', label: 'Gear Shape, Filled' <AX element pid: 19814, elementOrHash.elementID: 4644977184.72>
+                        StaticText, 0x106fd97c0, {{293.2, 630.0}, {42.3, 12.0}}, label: 'Settings' <AX element pid: 19814, elementOrHash.elementID: 4464193408.73>
+              Toolbar, 0x106fd9900, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar' <AX element pid: 19814, elementOrHash.elementID: 4639453056.11>
+                Other, 0x106fd9a40, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 19814, elementOrHash.elementID: 4639453696.13>
