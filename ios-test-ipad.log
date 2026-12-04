@@ -1,5 +1,5 @@
 == ipad (results)
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' passed (230.188 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 230.188 (230.221) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 230.188 (230.221) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 230.188 (230.232) seconds
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' passed (251.616 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 251.616 (251.677) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 251.616 (251.684) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 251.616 (251.692) seconds
