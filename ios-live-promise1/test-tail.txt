@@ -1,0 +1,40 @@
+Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' started.
+    t =     0.00s Start Test at 2026-12-04 21:36:22.579
+    t =     0.04s Set Up
+    t =     0.04s Open com.tenzy.toolkit
+    t =     0.04s     Launch com.tenzy.toolkit
+    t =     0.04s         Terminate com.tenzy.toolkit:17780
+2026-12-04 21:36:23.657 xcodebuild[2911:15263] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-04 21:36:23.657 xcodebuild[2911:15263] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.77s         Setting up automation session
+    t =     8.78s         Wait for com.tenzy.toolkit to idle
+    t =    13.21s Waiting 60.0s for "fun-finish" Any to exist
+    t =    14.23s     Checking `Expect predicate `existsNoRetry == 1` for object "fun-finish" Any`
+    t =    14.24s         Checking existence of `"fun-finish" Any`
+    t =    16.90s         Capturing element debug description
+    t =    17.22s     Checking `Expect predicate `existsNoRetry == 1` for object "fun-finish" Any`
+    t =    17.22s         Checking existence of `"fun-finish" Any`
+    t =    17.57s Checking existence of `Button (First Match)`
+    t =    17.83s Checking existence of `Button (First Match)`
+    t =    18.07s Tap Button (First Match)
+    t =    18.07s     Wait for com.tenzy.toolkit to idle
+    t =    18.09s     Find the Button (First Match)
+    t =    18.31s     Check for interrupting elements affecting "fun-looks" Button
+    t =    18.42s     Synthesize event
+    t =    18.55s         Scroll element to visible
+    t =    18.55s         Find the "fun-looks" Button
+    t =    18.72s         Computed hit point {169.66666412353516, 705.16665649414062} after scrolling to visible
+    t =    19.03s     Wait for com.tenzy.toolkit to idle
+    t =    19.03s Checking existence of `"fun-finish" Any`
+    t =    19.47s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' passed (19.805 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling]' started.
+    t =     0.00s Start Test at 2026-12-04 21:36:42.386
+    t =     0.04s Set Up
+    t =     0.04s Open com.tenzy.toolkit
+    t =     0.04s     Launch com.tenzy.toolkit
+    t =     0.04s         Terminate com.tenzy.toolkit:18323
+2026-12-04 21:36:43.488 xcodebuild[2911:15263] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-04 21:36:43.488 xcodebuild[2911:15263] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.07s         Setting up automation session
+    t =     9.21s         Wait for com.tenzy.toolkit to idle
