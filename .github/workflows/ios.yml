@@ -458,7 +458,7 @@ jobs:
       # still fails (each tool's time is in its TOOLINPUT line).
       - name: Real files through every tool (gates the upload)
         timeout-minutes: 100
-        env: { ONLY: "${{ matrix.only }}" }
+        env: { ONLY: "${{ matrix.only }}", HW_PART: "realinput-${{ matrix.part }}", HW_LOG: realinput.log, GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
           set -o pipefail
           UDID=$(xcrun simctl list devices available -j | python3 -c '
@@ -476,9 +476,19 @@ jobs:
             [ "$try" = 3 ] && { echo "::error::the simulator wouldn't boot after three tries"; exit 1; }
           done
           for p in camera microphone photos location; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
+          # 4 Dec: a result page froze for 30 s here (the voice list read per sentence) and nothing said where. The same
+          # freeze watcher as the tests job now runs here too: its stacks go to ci-logs as ios-hang-realinput-<part>.
+          bash ../.github/tools/hangwatch.sh > hangwatch.log 2>&1 &
+          echo $! > hangwatch.pid
           xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$UDID" \
             $ONLY \
             2>&1 | tee realinput.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (EXECUTE )?(SUCCEEDED|FAILED)|REALINPUT|TOOLINPUT|RESULTPAGE|WAYSOUT\||DIAG\|" || true
+          kill "$(cat hangwatch.pid)" 2>/dev/null || true
+          grep "^SLOW|" hangwatch.log 2>/dev/null | head -10 | sed 's/^SLOW| /::warning::The app stuttered — /' || true
+          if grep -q "^HANG|" hangwatch.log 2>/dev/null; then
+            grep "^HANG|" hangwatch.log | head -20 | sed 's/^HANG| /::error::The app froze — /'
+            exit 1
+          fi
           grep -qE "TEST (EXECUTE )?SUCCEEDED" realinput.log
       - name: Publish log
         if: always()
@@ -488,7 +498,9 @@ jobs:
           grep -E "error:|Test Case|Executed|TEST (EXECUTE )?(SUCCEEDED|FAILED)|REALINPUT|TOOLINPUT|RESULTPAGE|WAYSOUT\||DIAG\||failed -" ios/realinput.log 2>/dev/null | head -400 > ios-realinput-${{ matrix.part }}.log || true
           # Any crash during the real-file run: the symbol summary only (no screen content), so a "closed" is diagnosable.
           { ls -t ~/Library/Logs/DiagnosticReports/HandyTools-* 2>/dev/null | head -3 | xargs -r python3 tools/ips_summary.py; } >> ios-realinput-${{ matrix.part }}.log 2>&1 || true
+          grep -E "^(HANG|SLOW)\|" ios/hangwatch.log >> ios-realinput-${{ matrix.part }}.log 2>/dev/null || true
           bash .github/publish-log.sh ios-realinput-${{ matrix.part }} ios-realinput-${{ matrix.part }}.log || true
+          [ -n "$(ls ios/hangs 2>/dev/null)" ] && bash .github/publish-log.sh ios-hang-realinput-${{ matrix.part }} ios/hangs || true
 
   testflight:
     # 29 Nov (Manan: faster turnaround, same quality): TestFlight goes to Manan's own phone once the build and the

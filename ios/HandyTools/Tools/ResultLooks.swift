@@ -57,9 +57,18 @@ struct ResultLooksRow: View {
     @State private var busy: String?
     @State private var started = Date()
     @State private var note: String?
+    // 4 Dec: worked out once off the main thread, not in body — the voice choices read the phone's voice list and
+    // guess the text's language, and body re-runs on every tick of the timer below.
+    @State private var groups: [ResultLooks.Group] = []
 
     var body: some View {
-        let groups = ResultLooks.groups(chain, text: text)
+        content.task(id: "\(chain.id)|\(chain.steps.count)|\(text ?? "")") {
+            let c = chain, t = text
+            groups = await Task.detached(priority: .userInitiated) { ResultLooks.groups(c, text: t) }.value
+        }
+    }
+
+    @ViewBuilder private var content: some View {
         if !groups.isEmpty {
             VStack(alignment: .leading, spacing: HandySpacing.s8) {
                 ForEach(groups) { g in
@@ -101,7 +110,7 @@ struct ResultLooksRow: View {
         var next = chain
         next.steps[g.step].settings[g.key] = id
         // Choices made earlier on this result stay.
-        for other in ResultLooks.groups(chain, text: text) where other.id != g.id {
+        for other in groups where other.id != g.id {
             if let v = picked[other.id] { next.steps[other.step].settings[other.key] = v }
         }
         busy = "\(g.id)=\(id)"; started = Date(); note = nil

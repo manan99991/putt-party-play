@@ -16,7 +16,7 @@ last_pub=$(date +%s)
 snapshot() {
   [ -n "$GITHUB_TOKEN" ] && [ -n "$HW_PART" ] || return 0
   d=$(mktemp -d); mkdir -p "$d/hangs"
-  grep -E "Test Case|error:" test.log 2>/dev/null | tail -60 > "$d/tests-so-far.txt"; tail -40 test.log > "$d/test-tail.txt" 2>/dev/null
+  grep -E "Test Case|error:" "${HW_LOG:-test.log}" 2>/dev/null | tail -60 > "$d/tests-so-far.txt"; tail -40 "${HW_LOG:-test.log}" > "$d/test-tail.txt" 2>/dev/null
   grep -E "^(HANG|SLOW)\|" hangwatch.log > "$d/freezes.txt" 2>/dev/null; cp hangs/* "$d/hangs/" 2>/dev/null
   ( bash ../.github/publish-log.sh "ios-live-$HW_PART" "$d" >/dev/null 2>&1; rm -rf "$d" ) &
 }

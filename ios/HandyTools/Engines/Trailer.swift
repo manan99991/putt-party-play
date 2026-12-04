@@ -196,7 +196,7 @@ enum Trailer {
         let base = String(lang.prefix(2))
         // The richest voice installed for it (the phone's own accent wins a tie), else the system's choice.
         func rank(_ v: AVSpeechSynthesisVoice) -> Int { v.quality.rawValue * 2 + (v.language == lang ? 1 : 0) }
-        return AVSpeechSynthesisVoice.speechVoices().filter { $0.language.hasPrefix(base) }.max { rank($0) < rank($1) }
+        return VoiceList.all.filter { $0.language.hasPrefix(base) }.max { rank($0) < rank($1) }
             ?? AVSpeechSynthesisVoice(language: lang) ?? AVSpeechSynthesisVoice(language: "en-US")
     }
 

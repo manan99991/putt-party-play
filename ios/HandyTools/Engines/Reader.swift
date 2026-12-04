@@ -3,6 +3,22 @@ import AVFoundation
 import PDFKit
 import UIKit
 
+/// The phone's installed voices, read once per launch. 4 Dec: listing them is slow (seconds on a first call), and the
+/// reader asked for the list again for every sentence on the main thread, so turning an article into audio froze the
+/// app for 30 s (ResultPageTests, listen-later). The list is read off the main thread at launch and kept.
+enum VoiceList {
+    private static let lock = NSLock()
+    private static var cached: [AVSpeechSynthesisVoice]?
+    static var all: [AVSpeechSynthesisVoice] {
+        lock.lock(); defer { lock.unlock() }
+        if let c = cached { return c }
+        let v = AVSpeechSynthesisVoice.speechVoices()
+        cached = v
+        return v
+    }
+    static func warm() { Task.detached(priority: .utility) { _ = all } }
+}
+
 /// Sentence-by-sentence reader: plays a document aloud with the current sentence exposed for
 /// highlighting, skips, speed/voice control, and can render the whole thing to an audio file.
 @MainActor final class Reader: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
@@ -33,7 +49,10 @@ import UIKit
         sentences = TextTools.sentences(text).flatMap { Self.split(longSentence: $0) }
         index = 0
         documentLanguage = NLLanguageGuess.documentLanguage(text)
+        documentVoice = nil
     }
+    /// The voice for the whole document, chosen once — not once per sentence.
+    private var documentVoice: AVSpeechSynthesisVoice?
 
     /// Keep utterances under ~300 chars so the highlight moves and the engine never chokes.
     static func split(longSentence s: String, max: Int = 300) -> [String] {
@@ -71,7 +90,10 @@ import UIKit
         u.rate = rate
         // A hand-picked voice wins; otherwise the best natural voice for the ONE document language.
         if let id = voiceID, let v = AVSpeechSynthesisVoice(identifier: id) { u.voice = v }
-        else { u.voice = Reader.bestVoice(forLanguage: documentLanguage) }
+        else {
+            if documentVoice == nil { documentVoice = Reader.bestVoice(forLanguage: documentLanguage) }
+            u.voice = documentVoice
+        }
         return u
     }
 
@@ -81,7 +103,7 @@ import UIKit
     static func bestVoice(forLanguage lang: String) -> AVSpeechSynthesisVoice? {
         let base = String(lang.prefix(2))
         let region = Locale.current.region?.identifier
-        let candidates = AVSpeechSynthesisVoice.speechVoices().filter { $0.language.hasPrefix(base) }
+        let candidates = VoiceList.all.filter { $0.language.hasPrefix(base) }
         let natural = candidates
             .filter { $0.quality == .enhanced || $0.quality == .premium }
             .sorted { a, b in
@@ -99,7 +121,7 @@ import UIKit
     /// so the UI can nudge the user to download one when everything on the phone is still robotic.
     static var hasNaturalVoice: Bool {
         let base = String((Locale.preferredLanguages.first ?? "en").prefix(2))
-        return AVSpeechSynthesisVoice.speechVoices().contains {
+        return VoiceList.all.contains {
             $0.language.hasPrefix(base) && ($0.quality == .enhanced || $0.quality == .premium)
         }
     }
@@ -113,7 +135,7 @@ import UIKit
 
     /// Voices for the picker: enhanced/premium first, then by language name.
     static func voices(for language: String?) -> [AVSpeechSynthesisVoice] {
-        AVSpeechSynthesisVoice.speechVoices()
+        VoiceList.all
             .filter { language == nil || $0.language.hasPrefix(language!) }
             .sorted { a, b in a.quality.rawValue != b.quality.rawValue ? a.quality.rawValue > b.quality.rawValue : a.name < b.name }
     }
