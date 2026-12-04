@@ -8,3 +8,7 @@ SLOW| main thread busy at 23:35:56 (sample 7): 67% busy in: system code only
 HANG| main thread stuck at 23:36:10 (sample 8): 72% busy in: system code only
 SLOW| main thread busy at 23:36:47 (sample 9): 94% busy in: closure #1 in closure #4 in BuilderView.homeBody.getter | BuilderView.loadForYou() | static ForYou.gather(now:cal:) | static DailyBrief.gather(for:cal:)
 HANG| main thread stuck at 23:37:22 (sample 10): 52% busy in: system code only
+SLOW| main thread busy at 23:37:56 (sample 11): 90% busy in: system code only
+SLOW| main thread busy at 23:38:31 (sample 12): 93% busy in: system code only
+SLOW| main thread busy at 23:38:46 (sample 13): 58% busy in: system code only
+HANG| main thread stuck at 23:39:01 (sample 14): 59% busy in: system code only
