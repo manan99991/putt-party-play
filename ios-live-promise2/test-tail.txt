@@ -1,40 +1,13 @@
-    t =   127.00s Find the "home-tool-voicenotes" Button
-    t =   127.17s Find the "home-tool-meetingnotes" Button
-    t =   127.37s Find the "home-tool-seeread" Button
-    t =   127.61s Find the "home-tool-shield" Button
-    t =   127.84s Find the "home-tool-thinking" Button
-    t =   128.05s Find the "category-back" Any
-    t =   128.29s Tap "category-back" Button
-    t =   128.29s     Wait for com.tenzy.toolkit to idle
-    t =   128.29s     Find the "category-back" Button
-    t =   128.46s     Check for interrupting elements affecting "category-back" Button
-    t =   128.62s     Synthesize event
-    t =   128.96s     Wait for com.tenzy.toolkit to idle
-    t =   130.33s Tap "tab-phone" Any
-    t =   130.33s     Wait for com.tenzy.toolkit to idle
-    t =   130.34s     Find the "tab-phone" Any
-    t =   130.74s     Check for interrupting elements affecting "tab-phone" Button
-    t =   130.91s     Synthesize event
-    t =   131.23s     Wait for com.tenzy.toolkit to idle
-    t =   131.64s Waiting 10.0s for "category-page-phone" Any to exist
-    t =   132.64s     Checking `Expect predicate `existsNoRetry == 1` for object "category-page-phone" Any`
-    t =   132.64s         Checking existence of `"category-page-phone" Any`
-    t =   132.89s Find the "home-tool-contacts" Any
-    t =   133.35s Find the "home-tool-light" Any
-    t =   133.58s Tap "home-tool-light" Button
-    t =   133.58s     Wait for com.tenzy.toolkit to idle
-    t =   133.59s     Find the "home-tool-light" Button
-    t =   133.76s     Check for interrupting elements affecting "home-tool-light" Button
-    t =   133.91s     Synthesize event
-    t =   134.25s     Wait for com.tenzy.toolkit to idle
-    t =   137.64s Find the "home-tool-light" Button
-    t =   139.41s     Find the "home-tool-light" Button (retry 1)
-    t =   141.21s     Find the "home-tool-light" Button (retry 2)
-    t =   141.83s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testHomeAndToolsTabsReachEveryTool]' passed (142.159 seconds).
-Test Suite 'PromiseTests' failed at 2026-12-04 22:15:48.534.
-	 Executed 2 tests, with 1 failure (0 unexpected) in 472.706 (472.756) seconds
-Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-04 22:15:48.539.
-	 Executed 2 tests, with 1 failure (0 unexpected) in 472.706 (472.761) seconds
-Test Suite 'Selected tests' failed at 2026-12-04 22:15:48.540.
-	 Executed 2 tests, with 1 failure (0 unexpected) in 472.706 (472.763) seconds
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.2-arm64-x86_64.xctestrun -destination id=DCDCF35C-0201-463A-89F5-A1BD72100DF3 "-only-testing:HandyToolsUITests/PromiseTests/testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame" -resultBundlePath TestResults.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
+
+2026-12-04 22:26:09.350007+0000 HandyToolsUITests-Runner[79801:222272] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-04 22:26:31.087.
+Test Suite 'HandyToolsUITests.xctest' started at 2026-12-04 22:26:31.099.
+Test Suite 'PromiseTests' started at 2026-12-04 22:26:31.101.
+Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' started.
+    t =     0.02s Start Test at 2026-12-04 22:26:31.126
