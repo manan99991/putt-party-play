@@ -14,3 +14,5 @@ SLOW| main thread busy at 01:12:14 (sample 13): 75% busy in: system code only
 HANG| main thread stuck at 01:12:22 (sample 14): 52% busy in: system code only
 SLOW| main thread busy at 01:13:59 (sample 15): 95% busy in: system code only
 HANG| main thread stuck at 01:14:39 (sample 16): 100% busy in: system code only
+SLOW| main thread busy at 01:17:20 (sample 17): 100% busy in: system code only
+HANG| main thread stuck at 01:18:21 (sample 18): 100% busy in: system code only

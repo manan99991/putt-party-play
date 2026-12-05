@@ -1,40 +1,40 @@
-    t =   177.20s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-tab-background" Button`
-    t =   177.20s         Checking existence of `"fx-tab-background" Button`
-    t =   177.88s Checking existence of `"fx-tab-background" Button`
-    t =   179.67s Checking existence of `"fx-tab-background" Button`
-    t =   180.71s Find the "fx-tab-background" Button
-    t =   182.72s Tap "fx-tab-background" Button
-    t =   182.73s     Wait for com.tenzy.toolkit to idle
-    t =   182.74s     Find the "fx-tab-background" Button
-    t =   183.46s     Check for interrupting elements affecting "fx-tab-background" Button
-    t =   183.73s     Synthesize event
-    t =   184.15s     Wait for com.tenzy.toolkit to idle
-    t =   184.15s Waiting 10.0s for "fx-background-photo" Any to exist
-    t =   185.20s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-background-photo" Any`
-    t =   185.20s         Checking existence of `"fx-background-photo" Any`
-    t =   187.90s Waiting 4.0s for "celebrate-make" Button to exist
-    t =   188.98s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-make" Button`
-    t =   188.98s         Checking existence of `"celebrate-make" Button`
-    t =   192.08s     Checking existence of `"celebrate-make" Button`
-    t =   194.09s Checking existence of `"celebrate-make" Button`
-    t =   196.27s Checking existence of `"celebrate-make" Button`
-    t =   198.71s Find the "celebrate-make" Button
-    t =   201.43s Find the "celebrate-make" Button
-    t =   202.92s Find the Window (First Match)
-    t =   203.10s Swipe up Target Application 'com.tenzy.toolkit'
-    t =   203.10s     Wait for com.tenzy.toolkit to idle
-    t =   203.11s     Find the Target Application 'com.tenzy.toolkit'
-    t =   203.46s     Check for interrupting elements affecting "Tenzy" Application
-    t =   203.64s     Synthesize event
-    t =   204.11s     Wait for com.tenzy.toolkit to idle
-    t =   204.85s Checking existence of `"celebrate-make" Button`
-    t =   206.08s Find the "celebrate-make" Button
-    t =   208.17s Tap "celebrate-make" Button
-    t =   208.17s     Wait for com.tenzy.toolkit to idle
-    t =   208.19s     Find the "celebrate-make" Button
-    t =   209.23s     Check for interrupting elements affecting "celebrate-make" Button
-    t =   209.36s     Synthesize event
-    t =   209.77s     Wait for com.tenzy.toolkit to idle
-    t =   209.78s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|7 s and still waiting
-    t =   227.45s Checking existence of `"studio-post" Any`
+    t =     0.01s Start Test at 2026-12-05 01:16:30.052
+    t =     0.28s Set Up
+    t =     0.29s Open com.tenzy.toolkit
+    t =     0.29s     Launch com.tenzy.toolkit
+    t =     0.29s         Terminate com.tenzy.toolkit:76649
+2026-12-05 01:16:31.545 xcodebuild[7842:28683] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 01:16:31.546 xcodebuild[7842:28683] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     6.52s         Setting up automation session
+    t =    18.75s         Wait for com.tenzy.toolkit to idle
+<unknown>:0: warning: -[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing] :     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    31.33s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    35.34s Get number of matches for: Descendants matching type Any
+    t =    35.65s Terminate com.tenzy.toolkit:85765
+    t =    36.75s Open com.tenzy.toolkit
+    t =    36.75s     Launch com.tenzy.toolkit
+2026-12-05 01:17:07.070 xcodebuild[7842:28683] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 01:17:07.070 xcodebuild[7842:28683] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    39.42s         Setting up automation session
+    t =    51.40s         Wait for com.tenzy.toolkit to idle
+    t =    63.11s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    67.12s Get number of matches for: Descendants matching type Any
+    t =    71.17s Terminate com.tenzy.toolkit:86814
+    t =    72.21s Open com.tenzy.toolkit
+    t =    72.21s     Launch com.tenzy.toolkit
+2026-12-05 01:17:42.272 xcodebuild[7842:28683] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 01:17:42.272 xcodebuild[7842:28683] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    74.03s         Setting up automation session
+    t =    82.26s         Wait for com.tenzy.toolkit to idle
+    t =    87.85s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    91.87s Get number of matches for: Descendants matching type Any
+    t =    92.07s Terminate com.tenzy.toolkit:87805
+    t =    93.08s Open com.tenzy.toolkit
+    t =    93.08s     Launch com.tenzy.toolkit
+2026-12-05 01:18:03.133 xcodebuild[7842:28683] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 01:18:03.133 xcodebuild[7842:28683] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    94.48s         Setting up automation session
+    t =   101.39s         Wait for com.tenzy.toolkit to idle
+    t =   106.33s Wait for com.tenzy.toolkit to become Running Foreground
+    t =   110.33s Get number of matches for: Descendants matching type Any
+    t =   110.94s Terminate com.tenzy.toolkit:88193
