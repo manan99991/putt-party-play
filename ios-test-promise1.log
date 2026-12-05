@@ -1,24 +1,26 @@
 == promise1 (results)
-Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' passed (126.945 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' passed (34.866 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' passed (78.004 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' passed (23.157 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' passed (21.385 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' passed (15.851 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' passed (13.032 seconds).
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:1175: error: -[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling] : XCTAssertEqualWithAccuracy failed: ("697.6666666666666") is not equal to ("703.6666666666666") +/- ("1.0") - Home scrolled — it should fit the screen and stay put
-Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling]' failed (16.300 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testInvoiceOpensFromBusinessMakesAPDFAndWaitsUntilPaid]' passed (20.417 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testPortalPDFShowsItsSizeCheck]' passed (56.153 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce]' passed (24.761 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testReceiptTestRunKeepsTheAppAnswering]' passed (30.902 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' passed (81.885 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' passed (15.282 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' passed (122.944 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' passed (19.066 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' passed (28.016 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' passed (12.783 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' passed (15.376 seconds).
+DIAG| home before swipe: card (20.0, 741.6666666666666, 362.0, 70.0) top (58.666666666666664, 159.0, 209.33333333333334, 20.0) window (0.0, 0.0, 402.0, 874.0) fit step=0 scale=nil natural=757 shown=757 room=725 refits=0
+DIAG| home after swipe: card (20.0, 709.0, 362.0, 70.0) top (58.666666666666664, 126.33333333333333, 209.33333333333334, 19.999999999999986) fit step=0 scale=nil natural=757 shown=757 room=725 refits=0
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:1182: error: -[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling] : XCTAssertEqualWithAccuracy failed: ("709.0") is not equal to ("741.6666666666666") +/- ("1.0") - Home scrolled — it should fit the screen and stay put
+Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling]' failed (23.884 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testInvoiceOpensFromBusinessMakesAPDFAndWaitsUntilPaid]' passed (33.637 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testPortalPDFShowsItsSizeCheck]' passed (46.170 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce]' passed (25.029 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testReceiptTestRunKeepsTheAppAnswering]' passed (39.331 seconds).
 DIAG| share sheet for table-csv took 4.1 s (opened: true)
 DIAG| share sheet still open after close attempt 1 (table-csv)
 DIAG| after table-csv round 1: Done exists=true hittable=true; button hittable=false
-Test Case '-[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay]' passed (43.001 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testTappingNearAPhotosEdgePicksThatPhoto]' passed (61.313 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testVideoEffectsPreviewIsNeverABlackBox]' passed (50.122 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' passed (17.433 seconds).
-	 Executed 16 tests, with 1 failure (0 unexpected) in 633.643 (633.684) seconds
-	 Executed 16 tests, with 1 failure (0 unexpected) in 633.643 (633.685) seconds
-	 Executed 16 tests, with 1 failure (0 unexpected) in 633.643 (633.686) seconds
+Test Case '-[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay]' passed (47.679 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testTappingNearAPhotosEdgePicksThatPhoto]' passed (75.441 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testVideoEffectsPreviewIsNeverABlackBox]' passed (94.078 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' passed (25.017 seconds).
+	 Executed 16 tests, with 1 failure (0 unexpected) in 705.617 (705.657) seconds
+	 Executed 16 tests, with 1 failure (0 unexpected) in 705.617 (705.658) seconds
+	 Executed 16 tests, with 1 failure (0 unexpected) in 705.617 (705.659) seconds
