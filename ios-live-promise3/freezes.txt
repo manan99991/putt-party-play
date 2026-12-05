@@ -7,3 +7,5 @@ SLOW| main thread busy at 00:43:23 (sample 6): 96% busy in: system code only
 SLOW| main thread busy at 00:52:49 (sample 7): 100% busy in: protocol witness for Layout.sizeThatFits(proposal:subviews:cache:) in conformance HandyFlow | HandyFlow.sizeThatFits(proposal:subviews:cache:) | HandyFlow.layout(_:maxW:)
 SLOW| main thread busy at 00:53:39 (sample 8): 95% busy in: system code only
 SLOW| main thread busy at 00:54:30 (sample 9): 89% busy in: system code only
+SLOW| main thread busy at 01:05:36 (sample 10): 100% busy in: system code only
+HANG| main thread stuck at 01:06:22 (sample 11): 86% busy in: system code only
