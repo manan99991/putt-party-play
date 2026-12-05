@@ -1,2 +1,7 @@
 == promise3 (results)
-Test Case '-[HandyToolsUITests.PromiseTests testAppleContactCardAlwaysCloses]' passed (104.073 seconds).
+<unknown>:0: error: -[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt] : Failed to get matching snapshots: Unable to perform work on main run loop, process main thread busy for 30.0s
+Test Case '-[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt]' failed (346.288 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testRunFromMyToolsStaysOpenAndComesBack]' passed (41.462 seconds).
+	 Executed 2 tests, with 1 failure (0 unexpected) in 387.750 (387.782) seconds
+	 Executed 2 tests, with 1 failure (0 unexpected) in 387.750 (387.787) seconds
+	 Executed 2 tests, with 1 failure (0 unexpected) in 387.750 (387.794) seconds
