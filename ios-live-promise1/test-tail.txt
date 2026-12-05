@@ -1,40 +1,40 @@
-    t =    43.47s         Capturing element debug description
-    t =    44.30s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-preview" Any`
-    t =    44.30s         Checking existence of `"celebrate-preview" Any`
-    t =    44.39s         Capturing element debug description
-    t =    45.34s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-preview" Any`
-    t =    45.35s         Checking existence of `"celebrate-preview" Any`
-    t =    45.76s         Capturing element debug description
-    t =    46.38s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-preview" Any`
-    t =    46.38s         Checking existence of `"celebrate-preview" Any`
-    t =    46.49s         Capturing element debug description
-    t =    47.31s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-preview" Any`
-    t =    47.31s         Checking existence of `"celebrate-preview" Any`
-    t =    47.39s         Capturing element debug description
-    t =    48.32s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-preview" Any`
-    t =    48.33s         Checking existence of `"celebrate-preview" Any`
-    t =    48.45s         Capturing element debug description
-    t =    49.38s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-preview" Any`
-    t =    49.38s         Checking existence of `"celebrate-preview" Any`
-    t =    49.48s         Capturing element debug description
-    t =    50.32s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-preview" Any`
-    t =    50.32s         Checking existence of `"celebrate-preview" Any`
-    t =    50.63s         Capturing element debug description
-    t =    51.34s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-preview" Any`
-    t =    51.34s         Checking existence of `"celebrate-preview" Any`
-    t =    51.47s         Capturing element debug description
-    t =    52.29s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-preview" Any`
-    t =    52.29s         Checking existence of `"celebrate-preview" Any`
-    t =    52.42s         Capturing element debug description
-    t =    53.36s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-preview" Any`
-    t =    53.36s         Checking existence of `"celebrate-preview" Any`
-    t =    53.50s         Capturing element debug description
-    t =    54.29s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-preview" Any`
-    t =    54.29s         Checking existence of `"celebrate-preview" Any`
-    t =    54.39s         Capturing element debug description
-    t =    55.31s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-preview" Any`
-    t =    55.32s         Checking existence of `"celebrate-preview" Any`
-    t =    55.52s         Capturing element debug description
-    t =    56.36s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-preview" Any`
-    t =    56.36s         Checking existence of `"celebrate-preview" Any`
-    t =    56.47s         Capturing element debug description
+    t =   559.27s     Synthesize event
+    t =   559.70s     Wait for com.tenzy.toolkit to idle
+    t =   560.18s Find the "smartrun-check-businessCards" Any
+    t =   561.27s     Find the "smartrun-check-businessCards" Any (retry 1)
+    t =   562.37s     Find the "smartrun-check-businessCards" Any (retry 2)
+    t =   562.45s Swipe up Target Application 'com.tenzy.toolkit'
+    t =   562.45s     Wait for com.tenzy.toolkit to idle
+    t =   562.45s     Find the Target Application 'com.tenzy.toolkit'
+    t =   562.48s     Check for interrupting elements affecting "Tenzy" Application
+    t =   562.51s     Synthesize event
+    t =   562.93s     Wait for com.tenzy.toolkit to idle
+    t =   563.41s Find the "smartrun-check-businessCards" Any
+    t =   564.50s     Find the "smartrun-check-businessCards" Any (retry 1)
+    t =   565.60s     Find the "smartrun-check-businessCards" Any (retry 2)
+    t =   565.69s Swipe up Target Application 'com.tenzy.toolkit'
+    t =   565.69s     Wait for com.tenzy.toolkit to idle
+    t =   565.69s     Find the Target Application 'com.tenzy.toolkit'
+    t =   565.72s     Check for interrupting elements affecting "Tenzy" Application
+    t =   565.75s     Synthesize event
+    t =   566.17s     Wait for com.tenzy.toolkit to idle
+    t =   566.66s Find the "smartrun-check-businessCards" Any
+    t =   567.77s     Find the "smartrun-check-businessCards" Any (retry 1)
+    t =   568.86s     Find the "smartrun-check-businessCards" Any (retry 2)
+    t =   568.95s Swipe up Target Application 'com.tenzy.toolkit'
+    t =   568.95s     Wait for com.tenzy.toolkit to idle
+    t =   568.96s     Find the Target Application 'com.tenzy.toolkit'
+    t =   568.98s     Check for interrupting elements affecting "Tenzy" Application
+    t =   569.01s     Synthesize event
+    t =   569.43s     Wait for com.tenzy.toolkit to idle
+    t =   569.92s Find the "smartrun-check-businessCards" Any
+    t =   571.00s     Find the "smartrun-check-businessCards" Any (retry 1)
+    t =   572.07s     Find the "smartrun-check-businessCards" Any (retry 2)
+    t =   572.15s Swipe up Target Application 'com.tenzy.toolkit'
+    t =   572.15s     Wait for com.tenzy.toolkit to idle
+    t =   572.15s     Find the Target Application 'com.tenzy.toolkit'
+    t =   572.18s     Check for interrupting elements affecting "Tenzy" Application
+    t =   572.21s     Synthesize event
+    t =   572.63s     Wait for com.tenzy.toolkit to idle
+    t =   573.11s Find the "smartrun-check-businessCards" Any
+    t =   574.19s     Find the "smartrun-check-businessCards" Any (retry 1)
