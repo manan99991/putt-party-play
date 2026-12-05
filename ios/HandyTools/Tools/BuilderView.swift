@@ -4278,16 +4278,20 @@ struct FitSteps<Content: View>: View {
             .onPreferenceChange(ShrinkHeightKey.self) { h in
                 guard abs(h - natural) > 0.5 else { return }
                 natural = h
+                // The room from state, not from `g`: this closure can hold an old `g` (5 Dec, from the test's own readout:
+                // natural 757 in 725 of room, still on the first step, because the height it saw was stale and settle
+                // did nothing), and nothing else came along to make it step down.
+                let roomNow = room > 0 ? room : g.size.height
                 // Content that grew after the scale was set (a card or the mic arriving late) would leave Home a few
                 // points too tall and scrolling: measure again at scale 1, a bounded number of times so it can't cycle.
-                if let sc = scale, natural * sc > g.size.height + 1, sc > minScale, refits < 6 {
+                if let sc = scale, natural * sc > roomNow + 1, sc > minScale, refits < 6 {
                     // Only ever shrinks: a smaller scale lays out wider, which can only get shorter, so this settles in a
                     // step or two and can't swing back and forth. Set directly (a nil scale waits for a re-measure that
                     // never comes if nothing rewraps).
-                    refits += 1; scale = max(minScale, min(sc, g.size.height / natural) - 0.005)
+                    refits += 1; scale = max(minScale, min(sc, roomNow / natural) - 0.005)
                     return
                 }
-                settle(g.size.height)
+                settle(roomNow)
             }
             .onChange(of: g.size.height, initial: true) { _, r in
                 let grew = room > 0 && r > room + 1   // the first measure is not "growing"

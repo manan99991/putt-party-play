@@ -109,6 +109,10 @@ offline, backgrounded. "Gracefully" is the bar: never a dead end, never a crash,
 35. UI tests launch the app through `XCUIApplication.tenzy()`, which turns off Xcode's log mirroring (5 Dec: each screen
     read wrote a log line per attribute, so reading a busy screen took over a minute and tests failed with "Timed out
     while evaluating UI query" — a test-tool cost, not something a person sees). Never `XCUIApplication()` directly.
+36. Never read a `GeometryReader` size inside `onPreferenceChange` (or any callback closure): the closure can hold an old
+    proxy. Keep the size in `@State` from `onChange(of: g.size…, initial: true)` and read that (5 Dec: Home sat on its
+    roomiest step, 757 pt tall in 725 pt of room, and scrolled, because the fit logic saw a stale height and did nothing).
+    When a layout test fails, make the view say why (a UI-test-only readout of its state) before guessing at a fix.
 
 ---
 
