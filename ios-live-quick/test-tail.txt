@@ -1,40 +1,40 @@
-    t =   132.66s Checking existence of `"fx-music-file" Button`
-    t =   133.52s Waiting 4.0s for "fx-tab-background" Button to exist
-    t =   134.60s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-tab-background" Button`
-    t =   134.61s         Checking existence of `"fx-tab-background" Button`
-    t =   135.31s Checking existence of `"fx-tab-background" Button`
-    t =   135.82s Checking existence of `"fx-tab-background" Button`
-    t =   136.13s Find the "fx-tab-background" Button
-    t =   137.47s Tap "fx-tab-background" Button
-    t =   137.48s     Wait for com.tenzy.toolkit to idle
-    t =   137.48s     Find the "fx-tab-background" Button
-    t =   138.19s     Check for interrupting elements affecting "fx-tab-background" Button
-    t =   138.98s     Synthesize event
-    t =   139.44s     Wait for com.tenzy.toolkit to idle
-    t =   139.47s Waiting 10.0s for "fx-background-photo" Any to exist
-    t =   140.57s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-background-photo" Any`
-    t =   140.59s         Checking existence of `"fx-background-photo" Any`
-    t =   148.65s Waiting 4.0s for "celebrate-make" Button to exist
-    t =   149.72s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-make" Button`
-    t =   149.72s         Checking existence of `"celebrate-make" Button`
-    t =   152.31s Checking existence of `"celebrate-make" Button`
-    t =   153.31s Checking existence of `"celebrate-make" Button`
-    t =   154.36s Find the "celebrate-make" Button
-    t =   155.73s Find the "celebrate-make" Button
-    t =   157.42s Find the Window (First Match)
-    t =   157.44s Swipe up Target Application 'com.tenzy.toolkit'
-    t =   157.44s     Wait for com.tenzy.toolkit to idle
-    t =   157.49s     Find the Target Application 'com.tenzy.toolkit'
-    t =   157.60s     Check for interrupting elements affecting "Tenzy" Application
-    t =   157.83s     Synthesize event
-    t =   158.39s     Wait for com.tenzy.toolkit to idle
-    t =   159.11s Checking existence of `"celebrate-make" Button`
-    t =   160.14s Find the "celebrate-make" Button
-    t =   162.48s Tap "celebrate-make" Button
-    t =   162.48s     Wait for com.tenzy.toolkit to idle
-    t =   162.49s     Find the "celebrate-make" Button
-    t =   163.42s     Check for interrupting elements affecting "celebrate-make" Button
-    t =   163.73s     Synthesize event
-    t =   164.15s     Wait for com.tenzy.toolkit to idle
-    t =   164.17s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|4 s and still waiting
+    t =   129.79s     Check for interrupting elements affecting "goal-read" Button
+    t =   130.02s     Synthesize event
+    t =   130.36s     Wait for com.tenzy.toolkit to idle
+    t =   133.89s Waiting 8.0s for Any (First Match) to exist
+    t =   134.98s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   134.99s         Checking existence of `Any (First Match)`
+    t =   135.36s Tap Any (First Match)
+    t =   135.37s     Wait for com.tenzy.toolkit to idle
+    t =   135.38s     Find the Any (First Match)
+    t =   135.68s     Check for interrupting elements affecting "guide-tool-menu" Button
+    t =   135.91s     Synthesize event
+    t =   136.24s     Wait for com.tenzy.toolkit to idle
+    t =   142.49s Checking existence of `Button (First Match)`
+    t =   142.88s Find the Button (First Match)
+    t =   143.36s Tap "BackButton" Button
+    t =   143.36s     Wait for com.tenzy.toolkit to idle
+    t =   143.37s     Find the "BackButton" Button
+    t =   143.93s     Check for interrupting elements affecting "BackButton" Button
+    t =   144.42s     Synthesize event
+    t =   144.84s     Wait for com.tenzy.toolkit to idle
+    t =   146.28s Checking existence of `Button (First Match)`
+    t =   146.52s Find the Button (First Match)
+    t =   146.71s Tap "BackButton" Button
+    t =   146.71s     Wait for com.tenzy.toolkit to idle
+    t =   146.72s     Find the "BackButton" Button
+    t =   146.89s     Check for interrupting elements affecting "BackButton" Button
+    t =   147.08s     Synthesize event
+    t =   147.49s     Wait for com.tenzy.toolkit to idle
+<unknown>:0: warning: -[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp] : [Internal] Thread running at User-initiated quality-of-service class waiting on a lower QoS thread running at Default quality-of-service class. Investigate ways to avoid priority inversions
+    t =   148.91s Tear Down
+Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' passed (149.384 seconds).
+Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' started.
+    t =     0.00s Start Test at 2026-12-05 02:54:21.325
+    t =     0.08s Set Up
+    t =     0.08s Open com.tenzy.toolkit
+    t =     0.08s     Launch com.tenzy.toolkit
+    t =     0.08s         Terminate com.tenzy.toolkit:81996
+2026-12-05 02:54:32.485 xcodebuild[3139:15577] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 02:54:32.486 xcodebuild[3139:15577] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    13.24s         Setting up automation session
