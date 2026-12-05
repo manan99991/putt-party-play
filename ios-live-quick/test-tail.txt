@@ -1,40 +1,40 @@
-    t =   129.79s     Check for interrupting elements affecting "goal-read" Button
-    t =   130.02s     Synthesize event
-    t =   130.36s     Wait for com.tenzy.toolkit to idle
-    t =   133.89s Waiting 8.0s for Any (First Match) to exist
-    t =   134.98s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =   134.99s         Checking existence of `Any (First Match)`
-    t =   135.36s Tap Any (First Match)
-    t =   135.37s     Wait for com.tenzy.toolkit to idle
-    t =   135.38s     Find the Any (First Match)
-    t =   135.68s     Check for interrupting elements affecting "guide-tool-menu" Button
-    t =   135.91s     Synthesize event
-    t =   136.24s     Wait for com.tenzy.toolkit to idle
-    t =   142.49s Checking existence of `Button (First Match)`
-    t =   142.88s Find the Button (First Match)
-    t =   143.36s Tap "BackButton" Button
-    t =   143.36s     Wait for com.tenzy.toolkit to idle
-    t =   143.37s     Find the "BackButton" Button
-    t =   143.93s     Check for interrupting elements affecting "BackButton" Button
-    t =   144.42s     Synthesize event
-    t =   144.84s     Wait for com.tenzy.toolkit to idle
-    t =   146.28s Checking existence of `Button (First Match)`
-    t =   146.52s Find the Button (First Match)
-    t =   146.71s Tap "BackButton" Button
-    t =   146.71s     Wait for com.tenzy.toolkit to idle
-    t =   146.72s     Find the "BackButton" Button
-    t =   146.89s     Check for interrupting elements affecting "BackButton" Button
-    t =   147.08s     Synthesize event
-    t =   147.49s     Wait for com.tenzy.toolkit to idle
-<unknown>:0: warning: -[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp] : [Internal] Thread running at User-initiated quality-of-service class waiting on a lower QoS thread running at Default quality-of-service class. Investigate ways to avoid priority inversions
-    t =   148.91s Tear Down
-Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' passed (149.384 seconds).
-Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' started.
-    t =     0.00s Start Test at 2026-12-05 02:54:21.325
-    t =     0.08s Set Up
-    t =     0.08s Open com.tenzy.toolkit
-    t =     0.08s     Launch com.tenzy.toolkit
-    t =     0.08s         Terminate com.tenzy.toolkit:81996
-2026-12-05 02:54:32.485 xcodebuild[3139:15577] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-05 02:54:32.486 xcodebuild[3139:15577] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    13.24s         Setting up automation session
+2026-12-05 03:49:46.194169+0000 HandyTools[9026:55976] [UAFAssetManager] Failed to grant sandbox extension: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
+2026-12-05 03:49:46.216958+0000 HandyTools[9026:55976] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguistic2026-12-05 03:49:46.227027+0000 HandyTools[9026:31261] Lexicon creation for pt_PT failed: Error Domain=com.apple.Lexicon.ErrorDomain Code=0 "Could not determine the location of the base unigrams file, or one was not provided." UserInfo={NSLocalizedDescription=Could not determine the location of the base unigrams file, or one was not provided.}
+data failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
+2026-12-05 03:49:46.243638+0000 HandyTools[9026:66337] [UAFAssetManager] Failed to grant sandbox extension: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
+2026-12-05 03:49:46.246371+0000 HandyTools[9026:55976] Lexicon creation for pt_PT failed: Error Domain=com.apple.Lexicon.ErrorDomain Code=0 "Could not determine the location of the base unigrams file, or one was not provided." UserInfo={NSLocalizedDescription=Could not determine the location of the base unigrams file, or one was not provided.}
+2026-12-05 03:49:46.246555+0000 HandyTools[9026:63907] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
+2026-12-05 03:49:46.246809+0000 HandyTools[9026:55976] [UAFAssetManager] Failed to grant sandbox extension: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
+Test Case '-[HandyToolsTests.MenuBoardTests testANumberInADishNameIsNotItsPrice]' passed (0.384 seconds).
+Test Case '-[HandyToolsTests.MenuBoardTests testASlopedMenuBoardReadsEveryDishAndItsPrice]' started.
+Test Case '-[HandyToolsTests.MenuBoardTests testASlopedMenuBoardReadsEveryDishAndItsPrice]' passed (0.189 seconds).
+Test Case '-[HandyToolsTests.MenuBoardTests testASteakhouseMenuKeepsEachDishWithItsOwnPriceAndWords]' started.
+Test Case '-[HandyToolsTests.MenuBoardTests testASteakhouseMenuKeepsEachDishWithItsOwnPriceAndWords]' passed (0.117 seconds).
+Test Case '-[HandyToolsTests.MenuBoardTests testCommonPriceMisreadsAreFixed]' started.
+Test Case '-[HandyToolsTests.MenuBoardTests testCommonPriceMisreadsAreFixed]' passed (0.083 seconds).
+Test Case '-[HandyToolsTests.MenuBoardTests testEveryChineseDishHasAnEnglishName]' started.
+Test Case '-[HandyToolsTests.MenuBoardTests testEveryChineseDishHasAnEnglishName]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.MenuBoardTests testManansMenuBoardAndSteakhouse]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/MenuBoardTests.swift:174: -[HandyToolsTests.MenuBoardTests testManansMenuBoardAndSteakhouse] : Test skipped - private photos not decrypted
+Test Case '-[HandyToolsTests.MenuBoardTests testManansMenuBoardAndSteakhouse]' skipped (0.003 seconds).
+Test Case '-[HandyToolsTests.MenuBoardTests testMisreadMenuWordsAreFixedAndRealWordsLeftAlone]' started.
+Test Case '-[HandyToolsTests.MenuBoardTests testMisreadMenuWordsAreFixedAndRealWordsLeftAlone]' passed (0.029 seconds).
+Test Case '-[HandyToolsTests.MenuBoardTests testSectionsAndNotesOnABoard]' started.
+Test Case '-[HandyToolsTests.MenuBoardTests testSectionsAndNotesOnABoard]' passed (0.019 seconds).
+Test Suite 'MenuBoardTests' passed at 2026-12-05 03:49:46.713.
+	 Executed 8 tests, with 1 test skipped and 0 failures (0 unexpected) in 0.825 (0.830) seconds
+Test Suite 'MobiHuffTests' started at 2026-12-05 03:49:46.713.
+Test Case '-[HandyToolsTests.MobiHuffTests testDamagedTablesAreRefused]' started.
+Test Case '-[HandyToolsTests.MobiHuffTests testDamagedTablesAreRefused]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.MobiHuffTests testDictionaryCompressedTextUnpacks]' started.
+Test Case '-[HandyToolsTests.MobiHuffTests testDictionaryCompressedTextUnpacks]' passed (0.001 seconds).
+Test Suite 'MobiHuffTests' passed at 2026-12-05 03:49:46.716.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'MoreBlocksTests' started at 2026-12-05 03:49:46.717.
+Test Case '-[HandyToolsTests.MoreBlocksTests testBestDealRanksByUnitPrice]' started.
+Test Case '-[HandyToolsTests.MoreBlocksTests testBestDealRanksByUnitPrice]' passed (0.009 seconds).
+Test Case '-[HandyToolsTests.MoreBlocksTests testCleanLinksStripsTrackingAndKeepsTheRest]' started.
+Test Case '-[HandyToolsTests.MoreBlocksTests testCleanLinksStripsTrackingAndKeepsTheRest]' passed (0.014 seconds).
+Test Case '-[HandyToolsTests.MoreBlocksTests testNewBlocksChainCorrectly]' started.
+Test Case '-[HandyToolsTests.MoreBlocksTests testNewBlocksChainCorrectly]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.MoreBlocksTests testPhotoToPdfGivesAPdfFile]' started.
