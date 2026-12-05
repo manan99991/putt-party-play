@@ -368,7 +368,7 @@ enum PassportPhoto {
         let marks = VNDetectFaceLandmarksRequest(); marks.revision = VNDetectFaceLandmarksRequestRevision3
         marks.inputFaceObservations = [main]
         let quality = VNDetectFaceCaptureQualityRequest(); quality.inputFaceObservations = [main]
-        try? handler.perform([marks, quality])
+        for r in [marks, quality] as [VNRequest] { try? handler.perform([r]) }   // each on its own: one failing model must not blank the rest
         let obs = marks.results?.first ?? main
         let size = CGSize(width: W, height: H)
         let bb = main.boundingBox

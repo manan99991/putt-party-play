@@ -28,7 +28,7 @@ enum PassportCheck {
         let marks = VNDetectFaceLandmarksRequest(); marks.revision = VNDetectFaceLandmarksRequestRevision3
         marks.inputFaceObservations = [face]
         let quality = VNDetectFaceCaptureQualityRequest(); quality.inputFaceObservations = [face]
-        try? handler.perform([marks, quality])
+        for r in [marks, quality] as [VNRequest] { try? handler.perform([r]) }   // each on its own: one failing model must not blank the rest
         let lm = marks.results?.first
         let angles = lm ?? face
         func deg(_ n: NSNumber?) -> Double { abs((n?.doubleValue ?? 0) * 180 / .pi) }

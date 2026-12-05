@@ -398,7 +398,7 @@ enum Guide {
             let codes = VNDetectBarcodesRequest()
             let kinds = VNClassifyImageRequest()
             let h = VNImageRequestHandler(cgImage: cg, orientation: .up)
-            try? h.perform([faces, text, codes, kinds])
+            for r in [faces, text, codes, kinds] as [VNRequest] { try? h.perform([r]) }   // each on its own: one failing model must not blank the rest
             c.labels = (kinds.results ?? []).filter { $0.confidence > 0.3 }.prefix(10).map { $0.identifier.lowercased().replacingOccurrences(of: "_", with: " ") }
             c.faces = faces.results?.count ?? 0
             c.text = (text.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")

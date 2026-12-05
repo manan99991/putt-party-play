@@ -198,7 +198,7 @@ enum Scrubber {
         let fr = VNDetectFaceRectanglesRequest(); fr.revision = VNDetectFaceRectanglesRequestRevision3
         let hr = VNDetectHumanRectanglesRequest(); hr.upperBodyOnly = true
         let tr = VNRecognizeTextRequest(); tr.recognitionLevel = .fast; tr.usesLanguageCorrection = false
-        try? handler.perform([fr, hr, tr])
+        for r in [fr, hr, tr] as [VNRequest] { try? handler.perform([r]) }   // each on its own: one failing model must not blank the rest
         var rects = (fr.results ?? []).map { flip($0.boundingBox).insetBy(dx: -$0.boundingBox.width * 0.12, dy: -$0.boundingBox.height * 0.14) }
         for h in (hr.results ?? []) {   // same body-detection safety net as the photo path
             let body = flip(h.boundingBox)

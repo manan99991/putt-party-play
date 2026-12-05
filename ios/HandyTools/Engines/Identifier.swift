@@ -250,7 +250,7 @@ enum Identifier {
     private static func peopleCoverage(_ cg: CGImage) -> CGFloat {
         let faces = VNDetectFaceRectanglesRequest()
         let bodies = VNDetectHumanRectanglesRequest()
-        try? VNImageRequestHandler(cgImage: cg, orientation: .up).perform([faces, bodies])
+        do { let one = VNImageRequestHandler(cgImage: cg, orientation: .up); for r in [faces, bodies] as [VNRequest] { try? one.perform([r]) } }   // each on its own: one failing model must not blank the rest
         func cover(_ boxes: [CGRect]) -> CGFloat { min(1, boxes.reduce(0) { $0 + $1.width * $1.height }) }
         let faceCover = cover((faces.results ?? []).map { $0.boundingBox })
         let bodyCover = cover((bodies.results ?? []).map { $0.boundingBox })

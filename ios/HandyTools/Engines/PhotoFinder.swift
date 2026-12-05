@@ -157,7 +157,7 @@ enum PhotoFinder {
     private static var cacheURL: URL {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        return dir.appendingPathComponent("photo-finder-v3.json")   // v3: dense pages (menu boards) read at 1,600 px
+        return dir.appendingPathComponent("photo-finder-v4.json")   // v4: readings that lost their text to a failed classifier are redone
     }
     static func loadCache() -> [String: Seen] {
         (try? Data(contentsOf: cacheURL)).flatMap { try? JSONDecoder().decode([String: Seen].self, from: $0) } ?? [:]
@@ -213,7 +213,10 @@ enum PhotoFinder {
             let face = VNDetectFaceRectanglesRequest()
             let code = VNDetectBarcodesRequest()
             let handler = VNImageRequestHandler(cgImage: cg, options: [:])
-            try? handler.perform([cls, lines, face, code])
+            // Each look on its own (5 Dec): one batch meant that when the scene classifier couldn't load its model (it can't
+            // in the simulator, and can fail on a phone short of memory), the text, face and code looks came back empty
+            // too, so a business card or receipt photo scored zero and the autoruns found nothing.
+            for r in [cls, lines, face, code] as [VNRequest] { try? handler.perform([r]) }
             let labels = (cls.results ?? []).filter { $0.confidence > 0.25 }.prefix(12).map { $0.identifier.lowercased().replacingOccurrences(of: "_", with: " ") }
             // Only photos with real writing on them are read word by word — carefully, in whatever language it's in
             // (a Chinese menu read by the quick English-only pass came back empty).

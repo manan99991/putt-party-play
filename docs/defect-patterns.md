@@ -118,6 +118,9 @@ offline, backgrounded. "Gracefully" is the bar: never a dead end, never a crash,
 38. Test machines keep state now (Manan's Mac mini runs the tests, 5 Dec): every test part erases its simulator first, and
     no test may rely on "once per install" seeding or a previous part's data. The freeze checker counts a HANG only when
     the main thread never waited for input in two looks in a row; a launch's first 5 s is the simulator, not the app.
+39. Never hand several Vision requests to one `perform([...])`: if one model can't load (the scene classifier can't in
+    the simulator, and can fail on a phone short of memory) the call throws and the others come back empty too. Run each
+    on its own (5 Dec: business-card and receipt photos scored zero because the text read was lost with the classifier).
 
 ---
 

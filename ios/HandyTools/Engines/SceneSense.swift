@@ -416,7 +416,7 @@ enum SceneSense {
             let classify = VNClassifyImageRequest()
             let faces = VNDetectFaceRectanglesRequest()
             let text = VNDetectTextRectanglesRequest()
-            try? VNImageRequestHandler(cgImage: tCG, options: [:]).perform([classify, faces, text])
+            do { let one = VNImageRequestHandler(cgImage: tCG, options: [:]); for r in [classify, faces, text] as [VNRequest] { try? one.perform([r]) } }   // each on its own: one failing model must not blank the rest
             let lines = text.results?.count ?? 0
             var labels: [String: Float] = [:]
             for o in (classify.results ?? []).prefix(40) where o.confidence > 0.15 { labels[o.identifier.lowercased()] = o.confidence }
