@@ -5,3 +5,5 @@ SLOW| main thread busy at 01:26:50 (sample 4): 100% busy in: protocol witness fo
 SLOW| main thread busy at 01:26:59 (sample 5): 100% busy in: closure #1 in FitSteps.body.getter | closure #1 in closure #1 in FitSteps.body.getter | closure #2 in BuilderView.homeBody.getter | BuilderView.homeFace(_:compact:)
 SLOW| main thread busy at 01:27:57 (sample 6): 100% busy in: system code only
 HANG| main thread stuck at 01:28:13 (sample 7): 99% busy in: system code only
+SLOW| main thread busy at 01:28:20 (sample 8): 100% busy in: closure #1 in FitSteps.body.getter | closure #1 in closure #1 in FitSteps.body.getter | closure #2 in BuilderView.homeBody.getter | BuilderView.homeFace(_:compact:)
+HANG| main thread stuck at 01:28:36 (sample 9): 62% busy in: system code only
