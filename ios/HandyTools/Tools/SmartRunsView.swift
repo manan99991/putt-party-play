@@ -214,6 +214,14 @@ struct SmartRunsView: View {
     }
 
     /// UI tests: a real-looking shop receipt saved to the library (taken now), so a Test run has something to read.
+    /// UI tests only: what the library held when a Test run found nothing, so a failure says why.
+    static func photoTrail() -> String {
+        let o = PHFetchOptions(); o.predicate = NSPredicate(format: "creationDate >= %@", Date().addingTimeInterval(-86_400) as NSDate)
+        let day = PHAsset.fetchAssets(with: .image, options: o).count, all = PHAsset.fetchAssets(with: .image, options: nil).count
+        let d = UserDefaults.standard
+        return " [uitest: auth=\(PHPhotoLibrary.authorizationStatus(for: .readWrite).rawValue) photos24h=\(day) all=\(all) seededCard=\(d.bool(forKey: "uitest.seededCard")) seededReceipt=\(d.bool(forKey: "uitest.seededReceipt"))]"
+    }
+
     static func seedReceipt() async {
         let key = "uitest.seededReceipt"
         guard !UserDefaults.standard.bool(forKey: key) else { return }
@@ -410,6 +418,13 @@ struct SmartRunsView: View {
             HandyHaptics.success(); return
         }
         guard await photosOK() else { return }
+        // UI tests: put the sample photo in now that Photos is allowed (5 Dec: on a fresh simulator the seed on opening
+        // ran before the permission and quietly saved nothing, so the Test run found nothing).
+        if Launch.uitest {
+            if Launch.args.contains("-seedcard") { await Self.seedCard() }
+            if Launch.args.contains("-seedreceipt") { await Self.seedReceipt() }
+            if Launch.args.contains("-seedpaper") { await Self.seedPaper() }
+        }
         let before = store.waitingCount(k)
         await store.run(k, test: true)
         let found = store.waitingCount(k) - before
@@ -420,6 +435,7 @@ struct SmartRunsView: View {
         } else if k == .businessCards {
             note = found > 0 ? "\(L("Test run found")) \(found) \(L(found == 1 ? "business card" : "business cards")). \(L("Check them before they're saved."))"
                              : L("Test run worked: no business cards in your photos from the last 24 hours.")
+                               + (Launch.uitest ? Self.photoTrail() : "")
         } else if k == .weekFilm {
             note = found > 0 ? L("Test run made this week's film from the last seven days. Tap Check to watch it.")
                              : L("Test run worked: the last seven days need at least five good moments — photos of people or clips — across two days.")
@@ -440,6 +456,7 @@ struct SmartRunsView: View {
         } else {
             note = found > 0 ? "\(L("Test run found")) \(found) \(L(found == 1 ? "receipt" : "receipts")). \(L("Check them before they're added."))"
                              : L("Test run worked: no receipts in your photos or PDFs from the last 24 hours.")
+                               + (Launch.uitest ? Self.photoTrail() : "")
         }
         HandyHaptics.success()
     }

@@ -4310,6 +4310,16 @@ struct FitSteps<Content: View>: View {
                 }
             }
             .onChange(of: resetKey) { restart() }
+            .onChange(of: step) { _, _ in
+                // Two steps can lay out to the same height (spacing that bottoms out), and then no new height arrives to
+                // move the fit on: 5 Dec, Home sat on step 2 at 731 pt in 725 and scrolled. If the height hasn't changed
+                // shortly after a step, look again.
+                let seen = natural
+                Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(150))
+                    if natural == seen { settle(room > 0 ? room : seen) }
+                }
+            }
         }
     }
     private func restart() { step = 0; scale = nil; refits = 0 }
