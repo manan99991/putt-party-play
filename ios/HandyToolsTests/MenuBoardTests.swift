@@ -213,4 +213,33 @@ final class MenuBoardTests: XCTestCase {
             XCTAssertGreaterThanOrEqual(found, 0.8, "\(file): missed \(missed)")
         }
     }
+
+    /// 5 Dec, Manan's photo of a Hong Kong seafood board: dish cards (Chinese name + price badge over two lines of
+    /// English) in staggered columns with photos between, no clean gutter. It came back as "ala 88", "Bit 08" and
+    /// "black beans sauce ginger & onion spring" — the two columns' English glued together.
+    func testBilingualDishCardsReadOneDishEach() {
+        func b(_ t: String, _ x: CGFloat, _ y: CGFloat, _ w: CGFloat) -> MenuReader.Box {
+            MenuReader.Box(text: t, rect: CGRect(x: x / 1300, y: y / 956, width: w / 1300, height: 24 / 956), confidence: 0.9)
+        }
+        let boxes = [
+            b("蒜香蒸開邊蝦", 452, 158, 165), b("88", 603, 166, 32), b("Steamed fresh", 452, 186, 130), b("shrimp with garlic", 452, 212, 172),
+            b("椒鹽開邊蝦", 690, 170, 120), b("Saute ed shrimp", 690, 200, 152), b("with pepper salt", 690, 226, 152),
+            b("豉油皇開邊蝦", 252, 312, 135), b("Saute ed shrimp", 262, 340, 142), b("with soya sauce", 262, 366, 138),
+            b("薑蔥蒸鮮田雞", 632, 312, 135), b("Steamed frog with", 630, 340, 172), b("ginger & onion spring", 630, 366, 206),
+            b("豉汁蒸大鱔", 262, 456, 115), b("108", 383, 452, 34), b("Steamed Eel with", 262, 485, 152), b("black beans sauce", 262, 511, 166),
+            b("椒鹽大鮮魷", 648, 474, 115), b("78", 773, 466, 30), b("Deep fried squid", 648, 503, 152), b("with pepper salt", 648, 529, 152),
+            b("椒鹽田雞", 447, 596, 92), b("Deep fried frog", 447, 624, 150), b("with pepper salt", 447, 650, 152),
+            b("椒鹽鱔件", 660, 618, 92), b("Deep fried Eel", 660, 646, 138), b("with pepper salt", 660, 672, 152),
+            b("椒鹽白飯魚", 568, 742, 115), b("Deep fried noodle fish", 568, 768, 182), b("with pepper salt", 568, 794, 140),
+            b("10% Service Charge", 820, 806, 220), b("10% 服務費", 820, 834, 120),
+        ]
+        let items = MenuReader.parse(MenuReader.lines(from: boxes)).filter { !$0.note }
+        let names = items.map(\.name)
+        XCTAssertEqual(items.count, 9, "\(names)")
+        XCTAssertTrue(names.contains { $0.hasPrefix("Steamed fresh shrimp with garlic") }, "\(names)")
+        XCTAssertTrue(names.contains("Steamed frog with ginger & onion spring"), "\(names)")
+        XCTAssertFalse(names.contains { $0.contains("Service") }, "\(names)")
+        XCTAssertEqual(items.first { $0.name.hasPrefix("Steamed Eel") }?.price, 108, "\(names)")
+        XCTAssertEqual(items.first { $0.name.hasPrefix("Steamed fresh shrimp") }?.price, 88, "\(names)")
+    }
 }

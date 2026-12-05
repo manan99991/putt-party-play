@@ -285,7 +285,77 @@ enum MenuReader {
             parts[pi].text = ""
         }
         parts = parts.filter { !$0.text.isEmpty }
+        if let cards = dishCards(parts) { return cards }
         return xyCut(parts).flatMap(rows)
+    }
+
+    /// Picture menus laid out as dish cards — a name (often Chinese, with a price badge) over one to three lines of
+    /// English — scattered in staggered columns with photos between them. 5 Dec (Manan's photo of a Hong Kong seafood
+    /// board): there's no clean gutter between the columns, so the row-by-row read glued the left card's English to
+    /// the right card's ("black beans sauce ginger & onion spring") and lost the dish names. Here the writing is
+    /// grouped by what sits together, each card becomes one dish line ("Steamed fresh shrimp with garlic 88"), and
+    /// the cards are read row by row. nil when the page isn't laid out that way.
+    /// Starts each line made from a dish card: that line is one whole dish, never a heading or a description.
+    static let cardMark = "\u{2063}"
+
+    static func dishCards(_ parts: [Box]) -> [String]? {
+        guard parts.count >= 6 else { return nil }
+        let hs = parts.map(lineHeight).sorted()
+        let h = hs[hs.count / 2]
+        // Join pieces that sit together: stacked lines that overlap sideways, or pieces side by side on one row.
+        var parent = Array(parts.indices)
+        func root(_ i: Int) -> Int { var i = i; while parent[i] != i { parent[i] = parent[parent[i]]; i = parent[i] }; return i }
+        for a in parts.indices { for b in parts.indices where b > a {
+            let p = parts[a].rect, q = parts[b].rect
+            let vGap = max(q.minY - p.maxY, p.minY - q.maxY)
+            let xOverlap = min(p.maxX, q.maxX) - max(p.minX, q.minX)
+            let hGap = max(q.minX - p.maxX, p.minX - q.maxX)
+            let stacked = vGap < 0.9 * h && (xOverlap > 0.25 * min(p.width, q.width) || abs(p.minX - q.minX) < 1.5 * h)
+            let beside = sameRow(parts[a], parts[b]) && hGap < 1.2 * h
+            if stacked || beside { parent[root(a)] = root(b) }
+        } }
+        var groups: [Int: [Box]] = [:]
+        for i in parts.indices { groups[root(i), default: []].append(parts[i]) }
+        let blocks = Array(groups.values)
+        func latin(_ s: String) -> Bool { s.filter { $0.isASCII && $0.isLetter }.count >= 3 }
+        // A bilingual card: two to five rows, one in the menu's own script (Chinese, Thai…) and one in Latin letters.
+        // An English-only menu keeps the usual read, where a dish's second line is its description.
+        let cards = blocks.filter { b in
+            let rowCount = rows(b).count
+            return rowCount >= 2 && rowCount <= 5 && b.contains { latin($0.text) && cjkShare($0.text) < 0.3 }
+                && b.contains { $0.text.contains { ch in ch.isLetter && !ch.isASCII } && !latin($0.text) }
+        }
+        let inCards = cards.reduce(0) { $0 + $1.count }
+        guard cards.count >= 4, Double(inCards) >= 0.6 * Double(parts.count) else { return nil }
+        // Read the cards the way a person does: xy-cut over each card's outline, so rows of cards go left to right.
+        let outlines = blocks.map { b -> Box in
+            let r = b.dropFirst().reduce(b[0].rect) { $0.union($1.rect) }
+            return Box(text: "dish card", rect: r)   // any words: an empty piece would be read as a stray mark
+        }
+        let ordered = xyCut(outlines).flatMap { part in part.compactMap { o in blocks.first { b in b.dropFirst().reduce(b[0].rect) { $0.union($1.rect) } == o.rect } } }
+        var out: [String] = []
+        for b in ordered {
+            let lines = rows(b)
+            var price: String?
+            var english: [String] = [], other: [String] = []
+            for l in lines {
+                var text = l
+                if let p = splitPrice(l) {
+                    if price == nil { price = p.shown }
+                    text = p.name
+                }
+                let t = text.trimmingCharacters(in: .whitespaces)
+                guard !t.isEmpty else { continue }
+                if latin(t) && cjkShare(t) < 0.3 { english.append(t) } else { other.append(t) }
+            }
+            // A bilingual card is named by its English; a card with no English keeps its own name.
+            let name = (english.isEmpty ? other : english).joined(separator: " ")
+            guard !name.isEmpty else { continue }
+            // Not dishes: "10% Service Charge", and a lone stray word (a watermark, a sign) with no price.
+            if name.contains("%") || (price == nil && lines.count == 1 && !name.contains(" ")) { continue }
+            out.append(cardMark + " " + (price.map { "\(name) \($0)" } ?? name))
+        }
+        return out
     }
 
     /// Pieces on the same row, joined left to right; rows top to bottom.
@@ -715,6 +785,11 @@ enum MenuReader {
         for raw in rawLines {
             let line = cleanName(raw.trimmingCharacters(in: .whitespacesAndNewlines))
             guard line.count >= 2 || (line.count == 1 && line.first.map(isCJK) == true), !isJunk(line) else { continue }
+            if raw.hasPrefix(cardMark), splitPrice(line, strict: strict) == nil {
+                items.append(Item(section: section, name: line, detail: "", price: nil, priceText: "", flags: []))
+                heading = nil; headingRun = false
+                continue
+            }
             let cjk = cjkShare(line) > 0.5
             if cjk, splitPrice(line, strict: strict) == nil {
                 let core = line.trimmingCharacters(in: CharacterSet(charactersIn: "()（）[]【】 "))

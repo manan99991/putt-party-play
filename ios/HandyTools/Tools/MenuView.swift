@@ -169,12 +169,15 @@ struct MenuView: View {
         // Apple's translation when it's done; until then (or offline, or with the language not downloaded) a plain
         // English name built from the menu words, so the person always knows what they're looking at.
         let english = translated[item.id] ?? (MenuReader.needsTranslation([item.name]) ? MenuReader.gloss(item.name) : nil)
-        let foreign = english != nil && MenuReader.needsTranslation([item.name])
+        // 5 Dec (Manan): dishes still in Chinese while the rest were English. A dish in a script the person can't
+        // read never leads with that script: "Translating…" while it's being done, then how it's said (pinyin).
+        let foreign = MenuReader.needsTranslation([item.name])
+        let title = english ?? (translating ? L("Translating…") : (item.name.applyingTransform(.toLatin, reverse: false) ?? item.name))
         return VStack(alignment: .leading, spacing: 4) {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 2) {
                     // A menu in a script the person can't read leads with the translation; the original stays below to point at.
-                    Text(foreign ? (english ?? item.name) : item.name).font(HandyFont.bodyStrong)
+                    Text(foreign ? title : item.name).font(HandyFont.bodyStrong).foregroundStyle(foreign && english == nil && translating ? HandyColor.textSecondary : HandyColor.textPrimary)
                     if foreign { Text(item.name).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
                 }
                 Spacer()
@@ -279,6 +282,15 @@ struct MenuView: View {
                       n >= 1, n <= part.count else { continue }
                 let name = t[t.index(after: dot)...].trimmingCharacters(in: .whitespaces)
                 if !name.isEmpty, !MenuReader.needsTranslation([name]) { got[part[n - 1].id] = name }
+            }
+        }
+        // Anything the batch missed gets its own short ask, so no dish is left untranslated.
+        for it in missing.filter({ got[$0.id] == nil }).prefix(40) {
+            if let one = try? await AIEngine.run(
+                instructions: "Translate this restaurant dish name into \(lang): short and plain, what the dish is and its main ingredients. Reply with the name only.",
+                prompt: it.name, timeout: 20) {
+                let t = one.split(whereSeparator: \.isNewline).first.map { $0.trimmingCharacters(in: CharacterSet(charactersIn: " .\"'")) } ?? ""
+                if !t.isEmpty, t.count < 80, !MenuReader.needsTranslation([t]) { got[it.id] = t }
             }
         }
         await MainActor.run {

@@ -1,4 +1,5 @@
 import SwiftUI
+import ImagePlayground
 
 /// Put Me In… (Manan, 4 Dec: emoji art was "useless" — "put a person in a plane, on a toilet, in jail, running from a
 /// bull, romantic, scary, standing in fire"). Pick a photo of someone and a situation; Apple's on-device image model draws
@@ -51,7 +52,8 @@ struct SceneSwapView: View {
     @State private var resultURL: URL?
     @State private var working = false
     @State private var notReady: String?
-    @Environment(\.scenePhase) private var phase
+    @State private var showPlayground = false
+    @Environment(\.supportsImagePlayground) private var supportsPlayground
     @State private var errorText: String?
 
     var body: some View {
@@ -89,8 +91,15 @@ struct SceneSwapView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
-        .task { notReady = await CartoonMaker.readiness() }
-        .onChange(of: phase) { _, p in if p == .active { Task { notReady = await CartoonMaker.readiness() } } }
+        .onAppear { notReady = supportsPlayground ? nil : "This needs Apple Intelligence on an iPhone 15 Pro or newer." }
+        // 5 Dec: Apple switched off ImageCreator (drawing without the sheet) in iOS 27 — it's why this page said
+        // "turn on Apple Intelligence" on Manan's phone. Apple's own Image Playground sheet is the supported way.
+        .imagePlaygroundSheet(isPresented: $showPlayground,
+                              concepts: scene.map { [.text("cartoon of this person \($0.prompt)")] } ?? [],
+                              sourceImage: photo.map { Image(uiImage: $0) },
+                              onCompletion: { url in got(url) },
+                              onCancellation: { working = false })
+        .imagePlaygroundGenerationStyle(look == .illustration ? .illustration : .animation, in: [.animation, .illustration])
         .handoffPhotos("scenes") { imgs in if let i = imgs.first { take(i) } }
     }
 
@@ -130,23 +139,23 @@ struct SceneSwapView: View {
     }
 
     private func draw() {
-        guard let p = photo, let s = scene, !working else { return }
+        guard photo != nil, let _ = scene, !working else { return }
+        guard supportsPlayground else { errorText = notReady; return }
         working = true; errorText = nil
-        let l = look
-        Task {
-            let img = await CartoonMaker.draw(p, look: l, hint: s.prompt)
-            await MainActor.run {
-                working = false
-                guard let img else {
-                    errorText = notReady ?? "Couldn't draw that one — try another scene or a clearer photo of a face."; return
-                }
-                result = img
-                let u = FileManager.default.temporaryDirectory.appendingPathComponent("Tenzy \(s.name).png")
-                try? FileManager.default.removeItem(at: u)
-                resultURL = (img.pngData().flatMap { try? $0.write(to: u) }) != nil ? u : nil
-                HandyHaptics.success()
-            }
+        showPlayground = true
+    }
+
+    private func got(_ url: URL) {
+        working = false
+        guard let img = UIImage(contentsOfFile: url.path) else {
+            errorText = "Couldn't draw that one — try another scene or a clearer photo of a face."; return
         }
+        result = img
+        let name = scene?.name ?? "Scene"
+        let u = FileManager.default.temporaryDirectory.appendingPathComponent("Tenzy \(name).png")
+        try? FileManager.default.removeItem(at: u)
+        resultURL = (img.pngData().flatMap { try? $0.write(to: u) }) != nil ? u : nil   // Apple's file is temporary
+        HandyHaptics.success()
     }
 
     /// The picture to Video Studio, which turns it into a moving clip with music and motion.

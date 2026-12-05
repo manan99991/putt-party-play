@@ -127,6 +127,8 @@ offline, backgrounded. "Gracefully" is the bar: never a dead end, never a crash,
 43. An "unavailable" message must name the real cause, re-check when the app returns from Settings, and never disable the controls on a guess. 5 Dec: Put Me In said "turn on Apple Intelligence" on a phone that had it on — it only accepted two Image Playground styles and swallowed ImageCreator's error.
 44. No system calls (permission status, file reads) in a @State default — it re-runs every time the parent redraws. Read it once in .task. 5 Dec: ContactsView's CNContactStore status check inside FitSteps froze the main thread.
 45. Core Image rendering for a live view runs on its own queue, one frame at a time, skipping frames while busy — never in MTKView.draw on the main thread. 5 Dec: MetalImageView held the main thread 100% in CI.
+46. iOS 27 removed ImageCreator (drawing pictures without Apple's sheet). Use Apple's Image Playground sheet; never call ImageCreator on iOS 27+. 5 Dec: Put Me In said "turn on Apple Intelligence" on a phone that had it on.
+47. Menus: a dish in a script the reader can't read never shows that script as its name — "Translating…" while it's being done, then pinyin/latin if every translation fails, with each leftover retried on its own. Bilingual dish-card menus (photos between staggered columns) are read card by card, not row by row.
     find (iCloud and privacy-protected folders stall it). 5 Dec: one cleanup sat 90 min and cancelled a whole test part.
 
 ---

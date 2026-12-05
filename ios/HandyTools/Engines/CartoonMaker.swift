@@ -19,6 +19,7 @@ enum CartoonMaker {
     /// "turn it on" — we only accepted the Animation/Illustration styles and hid the real cause. Any style Apple offers
     /// will do, and the message says what's actually missing.
     static func readiness() async -> String? {
+        if #available(iOS 27, *) { return "Apple turned off this kind of drawing in iOS 27." }   // ImageCreator is gone
         do {
             let c = try await ImageCreator()
             if !c.availableStyles.isEmpty { return nil }
@@ -35,6 +36,7 @@ enum CartoonMaker {
 
     /// One panel. nil when the phone can't draw it (the caller falls back to the inked look).
     static func draw(_ photo: UIImage, look: Look, hint: String = "") async -> UIImage? {
+        if #available(iOS 27, *) { return nil }   // ImageCreator stops working in iOS 27 — callers use the inked look
         guard look != .ink, let cg = photo.resized(maxDimension: 1024).cgImage,
               let creator = try? await ImageCreator() else { return nil }
         let want: ImagePlaygroundStyle = look == .illustration ? .illustration : .animation
