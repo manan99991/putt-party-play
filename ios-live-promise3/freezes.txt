@@ -4,3 +4,6 @@ SLOW| main thread busy at 00:41:50 (sample 3): 88% busy in: system code only
 SLOW| main thread busy at 00:42:29 (sample 4): 97% busy in: closure #5 in closure #11 in ChainRunView.runBody.getter | ChainRunView.go(_:) | static ToolHandoff.image(_:) | UIImage.__allocating_init(data:)
 SLOW| main thread busy at 00:42:55 (sample 5): 75% busy in: closure #2 in ChainRunView.runMany(count:noun:before:load:) | closure #1 in ChainRunView.runBatch(count:load:) | closure #1 in closure #5 in closure #11 in ChainRunView.runBody.getter | static SampleAssets.photo(_:)
 SLOW| main thread busy at 00:43:23 (sample 6): 96% busy in: system code only
+SLOW| main thread busy at 00:52:49 (sample 7): 100% busy in: protocol witness for Layout.sizeThatFits(proposal:subviews:cache:) in conformance HandyFlow | HandyFlow.sizeThatFits(proposal:subviews:cache:) | HandyFlow.layout(_:maxW:)
+SLOW| main thread busy at 00:53:39 (sample 8): 95% busy in: system code only
+SLOW| main thread busy at 00:54:30 (sample 9): 89% busy in: system code only

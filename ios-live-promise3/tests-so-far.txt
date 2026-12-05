@@ -23,3 +23,10 @@ Test Case '-[HandyToolsUITests.PromiseTests testRunFromMyToolsStaysOpenAndComesB
 Test Case '-[HandyToolsUITests.PromiseTests testScamCheckLandsOnTheShieldVerdict]' started.
 Test Case '-[HandyToolsUITests.PromiseTests testScamCheckLandsOnTheShieldVerdict]' passed (38.586 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testSignaturePadWontSaveBlank]' started.
+Test Case '-[HandyToolsUITests.PromiseTests testSignaturePadWontSaveBlank]' passed (77.627 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testSwipeAcrossPhotosPicksSeveral]' started.
+Test Case '-[HandyToolsUITests.PromiseTests testSwipeAcrossPhotosPicksSeveral]' passed (48.968 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testWarrantyPhotosOpenOnReceiptsWithAllPhotosAtHand]' started.
+Test Case '-[HandyToolsUITests.PromiseTests testWarrantyPhotosOpenOnReceiptsWithAllPhotosAtHand]' passed (36.035 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testWatchHowOpensTheFilms]' started.
+Test Case '-[HandyToolsUITests.PromiseTests testWatchHowOpensTheFilms]' passed (32.153 seconds).

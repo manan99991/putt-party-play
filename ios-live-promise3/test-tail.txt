@@ -1,40 +1,40 @@
-2026-12-05 00:48:00.729 xcodebuild[2991:15582] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-05 00:48:00.731 xcodebuild[2991:15582] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     6.88s         Setting up automation session
-    t =    17.91s         Wait for com.tenzy.toolkit to idle
-    t =    23.23s Waiting 20.0s for "mine-mytools" Any to exist
-    t =    24.27s     Checking `Expect predicate `existsNoRetry == 1` for object "mine-mytools" Any`
-    t =    24.28s         Checking existence of `"mine-mytools" Any`
-    t =    43.71s         Capturing element debug description
-    t =    43.81s     Checking existence of `"mine-mytools" Any`
-    t =    74.90s     Checking existence of `"mine-mytools" Any` (retry 1)
-    t =   106.08s     Checking existence of `"mine-mytools" Any` (retry 2)
-<unknown>:0: error: -[HandyToolsUITests.PromiseTests testRunFromMyToolsStaysOpenAndComesBack] : Failed to get matching snapshots: Timed out while evaluating UI query.
-    t =   221.86s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testRunFromMyToolsStaysOpenAndComesBack]' failed (227.060 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testScamCheckLandsOnTheShieldVerdict]' started.
-    t =     0.00s Start Test at 2026-12-05 00:51:45.163
-    t =     0.13s Set Up
-    t =     0.14s     Open com.tenzy.toolkit
-    t =     0.14s         Launch com.tenzy.toolkit
-    t =     0.14s             Terminate com.tenzy.toolkit:25090
-2026-12-05 00:51:46.519 xcodebuild[2991:15582] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-05 00:51:46.520 xcodebuild[2991:15582] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     5.55s             Setting up automation session
-    t =    18.19s             Wait for com.tenzy.toolkit to idle
-    t =    26.27s     Waiting 30.0s for "scam-verdict" Any to exist
-    t =    27.29s         Checking `Expect predicate `existsNoRetry == 1` for object "scam-verdict" Any`
-    t =    27.29s             Checking existence of `"scam-verdict" Any`
-    t =    31.76s     Checking existence of `"What to do" StaticText`
-    t =    33.43s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testScamCheckLandsOnTheShieldVerdict]' passed (38.586 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testSignaturePadWontSaveBlank]' started.
-    t =     0.00s Start Test at 2026-12-05 00:52:23.752
-    t =     0.06s Set Up
-    t =     0.06s     Open com.tenzy.toolkit
-    t =     0.06s         Launch com.tenzy.toolkit
-    t =     0.06s             Terminate com.tenzy.toolkit:27094
-2026-12-05 00:52:24.889 xcodebuild[2991:15582] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-05 00:52:24.889 xcodebuild[2991:15582] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     2.74s             Setting up automation session
-    t =    11.17s             Wait for com.tenzy.toolkit to idle
+    t =    23.35s     Tap "howto-set-an-autorun" Button
+    t =    23.35s         Wait for com.tenzy.toolkit to idle
+    t =    23.35s         Find the "howto-set-an-autorun" Button
+    t =    23.48s         Check for interrupting elements affecting "howto-set-an-autorun" Button
+    t =    23.62s         Synthesize event
+    t =    23.97s         Wait for com.tenzy.toolkit to idle
+    t =    24.95s     Waiting 10.0s for "howto-done" Button to exist
+    t =    26.02s         Checking `Expect predicate `existsNoRetry == 1` for object "howto-done" Button`
+    t =    26.02s             Checking existence of `"howto-done" Button`
+    t =    29.28s     Tap "howto-done" Button
+    t =    29.28s         Wait for com.tenzy.toolkit to idle
+    t =    29.29s         Find the "howto-done" Button
+    t =    29.46s         Check for interrupting elements affecting "howto-done" Button
+    t =    29.60s         Synthesize event
+    t =    29.94s         Wait for com.tenzy.toolkit to idle
+    t =    30.67s     Waiting 5.0s for "howto-got-something" Button to exist
+    t =    31.72s         Checking `Expect predicate `existsNoRetry == 1` for object "howto-got-something" Button`
+    t =    31.73s             Checking existence of `"howto-got-something" Button`
+    t =    31.86s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testWatchHowOpensTheFilms]' passed (32.153 seconds).
+Test Suite 'PromiseTests' failed at 2026-12-05 00:55:38.551.
+	 Executed 15 tests, with 2 failures (0 unexpected) in 1329.023 (1329.091) seconds
+Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-05 00:55:38.574.
+	 Executed 15 tests, with 2 failures (0 unexpected) in 1329.023 (1329.114) seconds
+Test Suite 'Selected tests' failed at 2026-12-05 00:55:38.574.
+	 Executed 15 tests, with 2 failures (0 unexpected) in 1329.023 (1329.116) seconds
+2026-12-05 00:56:34.275 xcodebuild[2991:15582] [MT] IDETestOperationsObserverDebug: 1424.113 elapsed -- Testing started completed.
+2026-12-05 00:56:34.276 xcodebuild[2991:15582] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-05 00:56:34.276 xcodebuild[2991:15582] [MT] IDETestOperationsObserverDebug: 1424.113 sec, +1424.113 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
+
+Failing tests:
+	PromiseTests.testReadyToPostMakesATallClipAndSavesIt()
+	PromiseTests.testRunFromMyToolsStaysOpenAndComesBack()
+
+** TEST EXECUTE FAILED **
+
+Testing started
