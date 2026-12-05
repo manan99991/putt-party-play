@@ -1,40 +1,40 @@
-    t =     0.05s Set Up
-    t =     0.05s Open com.tenzy.toolkit
-    t =     0.05s     Launch com.tenzy.toolkit
-    t =     0.05s         Terminate com.tenzy.toolkit:39058
-2026-12-05 04:12:11.148 xcodebuild[23687:63741] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-05 04:12:11.149 xcodebuild[23687:63741] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     4.19s         Setting up automation session
-    t =    12.17s         Wait for com.tenzy.toolkit to idle
-    t =    19.86s Waiting 30.0s for "code-tested" Any to exist
-    t =    20.90s     Checking `Expect predicate `existsNoRetry == 1` for object "code-tested" Any`
-    t =    20.90s         Checking existence of `"code-tested" Any`
-    t =    22.57s         Capturing element debug description
-    t =    22.88s     Checking `Expect predicate `existsNoRetry == 1` for object "code-tested" Any`
-    t =    22.88s         Checking existence of `"code-tested" Any`
-    t =    23.01s         Capturing element debug description
-    t =    23.95s     Checking `Expect predicate `existsNoRetry == 1` for object "code-tested" Any`
-    t =    23.95s         Checking existence of `"code-tested" Any`
-    t =    24.06s Find the "code-tested" Any
-    t =    24.19s Terminate com.tenzy.toolkit:41234
-    t =    25.24s Open com.tenzy.toolkit
-    t =    25.24s     Launch com.tenzy.toolkit
-2026-12-05 04:12:35.691 xcodebuild[23687:63741] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-05 04:12:35.691 xcodebuild[23687:63741] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    29.03s         Setting up automation session
-    t =    37.02s         Wait for com.tenzy.toolkit to idle
-    t =    41.95s Waiting 30.0s for "code-tested" Any to exist
-    t =    43.03s     Checking `Expect predicate `existsNoRetry == 1` for object "code-tested" Any`
-    t =    43.04s         Checking existence of `"code-tested" Any`
-    t =    43.35s Find the "code-tested" Any
-    t =    43.48s Terminate com.tenzy.toolkit:41785
-    t =    50.04s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testMadeCodesAreTestedOnTheFinish]' passed (63.324 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testMyDaySavesFirstThenOffersAShortMessage]' started.
-    t =     0.00s Start Test at 2026-12-05 04:13:13.386
-    t =     0.05s Set Up
-    t =     0.05s Open com.tenzy.toolkit
-    t =     0.06s     Launch com.tenzy.toolkit
-2026-12-05 04:13:13.523 xcodebuild[23687:63741] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-05 04:13:13.530 xcodebuild[23687:63741] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    12.67s         Setting up automation session
+    t =     9.61s     Synthesize event
+    t =     9.90s     Wait for com.tenzy.toolkit to idle
+    t =     9.90s Waiting 5.0s for "celebrate-type" TextField to exist
+    t =    10.94s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-type" TextField`
+    t =    10.94s         Checking existence of `"celebrate-type" TextField`
+    t =    10.99s Tap "celebrate-type" TextField
+    t =    10.99s     Wait for com.tenzy.toolkit to idle
+    t =    11.00s     Find the "celebrate-type" TextField
+    t =    11.03s     Check for interrupting elements affecting "celebrate-type" TextField
+    t =    11.06s     Synthesize event
+    t =    11.35s     Wait for com.tenzy.toolkit to idle
+    t =    11.65s Type 'Feliz Navidad
+' into "celebrate-type" TextField
+    t =    11.65s     Wait for com.tenzy.toolkit to idle
+    t =    12.04s     Find the "celebrate-type" TextField
+    t =    12.12s     Check for interrupting elements affecting "celebrate-type" TextField
+    t =    12.17s     Synthesize event
+    t =    12.60s     Wait for com.tenzy.toolkit to idle
+    t =    12.87s Waiting 5.0s for "celebrate-caption" Any to exist
+    t =    13.91s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-caption" Any`
+    t =    13.91s         Checking existence of `"celebrate-caption" Any`
+    t =    13.93s Tap "fx-tab-words" Button
+    t =    13.93s     Wait for com.tenzy.toolkit to idle
+    t =    13.93s     Find the "fx-tab-words" Button
+    t =    13.98s     Check for interrupting elements affecting "fx-tab-words" Button
+    t =    14.01s     Synthesize event
+    t =    14.31s     Wait for com.tenzy.toolkit to idle
+    t =    14.32s Waiting 5.0s for "celebrate-words" Any to exist
+    t =    15.36s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-words" Any`
+    t =    15.36s         Checking existence of `"celebrate-words" Any`
+    t =    15.39s Find the "celebrate-words" Any
+    t =    15.41s Checking existence of `"celebrate-make" Button`
+    t =    15.44s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testCelebrateOffersEveryFestivalAndTypedOnes]' passed (15.691 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' started.
+    t =     0.00s Start Test at 2026-12-04 23:58:10.565
+    t =     0.01s Set Up
+    t =     0.01s Open com.tenzy.toolkit
+    t =     0.01s     Launch com.tenzy.toolkit
+    t =     0.01s         Terminate com.tenzy.toolkit:14842

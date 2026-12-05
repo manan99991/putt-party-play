@@ -1,1 +1,2 @@
-SLOW| main thread busy at 04:09:57 (sample 1): 91% busy in: system code only
+SLOW| main thread busy at 23:58:07 (sample 1): 60% busy in: protocol witness for View.body.getter in conformance ToolPage<A> | ToolPage.body.getter | closure #1 in ToolPage.body.getter | ScrollView.init(_:content:)
+HANG| main thread stuck at 23:58:10 (sample 2): 60% busy in: protocol witness for View.body.getter in conformance ToolPage<A> | ToolPage.body.getter | closure #1 in ToolPage.body.getter | ScrollView.init(_:content:)
