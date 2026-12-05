@@ -1,6 +1,37 @@
 == promise2 (results)
-<unknown>:0: error: -[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame] : Failed to get matching snapshots: Unable to perform work on main run loop, process main thread busy for 30.0s
-Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' failed (286.676 seconds).
-	 Executed 1 test, with 1 failure (0 unexpected) in 286.676 (286.692) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 286.676 (286.704) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 286.676 (286.711) seconds
+Test Case '-[HandyToolsUITests.PromiseTests testBuildTabMakesToolsAndReminders]' passed (62.754 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testCelebrateOffersEveryFestivalAndTypedOnes]' passed (81.996 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' passed (264.895 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHomeAndToolsTabsReachEveryTool]' passed (99.121 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHomeCameraTakesAPhotoOrAVideo]' passed (54.568 seconds).
+DIAG| share sheet for keep-share took 4.1 s (opened: true)
+DIAG| share sheet still open after close attempt 1 (keep-share)
+DIAG| after keep-share round 1: Done exists=true hittable=true; button hittable=false
+Test Case '-[HandyToolsUITests.PromiseTests testKeepShareKeepsDone]' passed (64.172 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testMadeCodesAreTestedOnTheFinish]' passed (44.558 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testMyDaySavesFirstThenOffersAShortMessage]' passed (43.741 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testPaperAutorunMakesOneSearchablePDFFromTwoPages]' passed (72.983 seconds).
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:948: error: -[HandyToolsUITests.PromiseTests testReceiptsAutorunReadsTodaysReceiptIntoTheSheet] : XCTAssertEqual failed: ("Optional("0")") is not equal to ("Optional("1")") - the receipts autorun didn't switch on (value 0) — on screen: smartruns — Smart autoruns / Tenzy does the end-of-day jobs for you, on your phone. You look it over, then it's done. / Money & paperwork / Today's receipts into my expense sheet / Finds the receipts you photographed or saved as PDFs today and adds each one to your expense sheet — shop, date, total, tax — after you look them over. / Today's paper into searchable PDFs / Turns the letters, bills and forms you photographed today into clean, flat PDFs you can search — pages taken together become one file, named from what it says. / Today's drives into my mileage log / Lists the drives your phone noticed today — when, from where to where, how far. Tap which were for work and they go into your mileage log with the IRS rate. / Uses Find my car's drive detection — switching this on turns it on. / Nudge me about overdue invoices / When an invoice passes its pay-by day, a reminder email is ready — the invoice attached, the right tone for how late it is. You read it and tap Send. / Business cards into my contacts / Reads the business cards you photographed today and turns each into a contact, skipping anyone you already have.
+Test Case '-[HandyToolsUITests.PromiseTests testReceiptsAutorunReadsTodaysReceiptIntoTheSheet]' failed (60.582 seconds).
+DIAG| table first cells: ["Role", "Team", "Rate", "Openings", "Project Manager", "Salesforce", "$45", "1"]
+DIAG| share sheet for table-csv took 2.1 s (opened: true)
+DIAG| share sheet still open after close attempt 1 (table-csv)
+DIAG| after table-csv round 1: Done exists=true hittable=true; button hittable=false
+DIAG| share sheet for table-xlsx took 1.2 s (opened: true)
+DIAG| share sheet still open after close attempt 1 (table-xlsx)
+DIAG| after table-xlsx round 1: Done exists=true hittable=true; button hittable=false
+DIAG| share sheet for table-csv took 1.1 s (opened: true)
+DIAG| share sheet still open after close attempt 1 (table-csv)
+DIAG| after table-csv round 2: Done exists=true hittable=true; button hittable=false
+DIAG| share sheet for table-xlsx took 1.3 s (opened: true)
+DIAG| share sheet still open after close attempt 1 (table-xlsx)
+DIAG| share sheet still open after close attempt 2 (table-xlsx)
+DIAG| after table-xlsx round 2: Done exists=true hittable=true; button hittable=true
+Test Case '-[HandyToolsUITests.PromiseTests testTableResultStaysOnScreenThroughTheShareSheet]' passed (134.888 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testTextToolsFinishOnTheTextScreen]' passed (23.432 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testVideoToolsCheckTheirPromiseOnTheFile]' passed (65.918 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testWatermarkToolsLetYouTypeYourOwnWords]' passed (37.752 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testWelcomeIsOneScreenAndOpensTheChosenTab]' passed (18.002 seconds).
+	 Executed 15 tests, with 1 failure (0 unexpected) in 1129.363 (1129.474) seconds
+	 Executed 15 tests, with 1 failure (0 unexpected) in 1129.363 (1129.480) seconds
+	 Executed 15 tests, with 1 failure (0 unexpected) in 1129.363 (1129.487) seconds
