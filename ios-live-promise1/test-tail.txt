@@ -1,40 +1,40 @@
-    t =    19.33s     Checking `Expect predicate `existsNoRetry == 1` for object "first-try" Any`
-    t =    19.33s         Checking existence of `"first-try" Any`
-    t =    19.61s Tap "first-try" Any
-    t =    19.61s     Wait for com.tenzy.toolkit to idle
-    t =    19.62s     Find the "first-try" Any
-    t =    19.70s     Check for interrupting elements affecting "first-try" Button
-    t =    19.76s     Synthesize event
-    t =    20.16s     Wait for com.tenzy.toolkit to idle
-    t =    20.83s Waiting 90.0s for "Your result" StaticText to exist
-    t =    21.88s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
-    t =    21.89s         Checking existence of `"Your result" StaticText`
-    t =    22.06s         Capturing element debug description
-    t =    22.86s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
-    t =    22.87s         Checking existence of `"Your result" StaticText`
-    t =    23.01s         Capturing element debug description
-    t =    23.88s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
-    t =    23.89s         Checking existence of `"Your result" StaticText`
-    t =    24.13s         Capturing element debug description
-    t =    24.87s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
-    t =    24.87s         Checking existence of `"Your result" StaticText`
-    t =    24.95s         Capturing element debug description
-    t =    25.83s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
-    t =    25.84s         Checking existence of `"Your result" StaticText`
-    t =    25.98s         Capturing element debug description
-    t =    26.85s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
-    t =    26.85s         Checking existence of `"Your result" StaticText`
-    t =    27.03s         Capturing element debug description
-    t =    27.84s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
-    t =    27.84s         Checking existence of `"Your result" StaticText`
-    t =    28.26s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' passed (29.004 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' started.
-    t =     0.00s Start Test at 2026-12-05 19:50:01.523
-    t =     0.07s Set Up
-    t =     0.07s Open com.tenzy.toolkit
-    t =     0.07s     Launch com.tenzy.toolkit
-    t =     0.07s         Terminate com.tenzy.toolkit:15201
-2026-12-05 19:50:02.672 xcodebuild[7322:26944] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-05 19:50:02.672 xcodebuild[7322:26944] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     2.55s         Setting up automation session
+    t =    20.48s Waiting 60.0s for "voice-finish" Any to exist
+    t =    21.49s     Checking `Expect predicate `existsNoRetry == 1` for object "voice-finish" Any`
+    t =    21.49s         Checking existence of `"voice-finish" Any`
+    t =    22.93s         Capturing element debug description
+    t =    23.55s     Checking `Expect predicate `existsNoRetry == 1` for object "voice-finish" Any`
+    t =    23.56s         Checking existence of `"voice-finish" Any`
+    t =    23.98s Checking existence of `"voice-finish-original" Button`
+    t =    24.17s Tap Button (First Match)
+    t =    24.17s     Wait for com.tenzy.toolkit to idle
+    t =    24.20s     Find the Button (First Match)
+    t =    24.30s     Check for interrupting elements affecting "🐻, Deep" Button
+    t =    24.43s     Synthesize event
+    t =    24.70s         Scroll element to visible
+    t =    24.72s         Find the "🐻, Deep" Button
+    t =    24.86s         Computed hit point {285.16666412353516, 702.83334350585938} after scrolling to visible
+    t =    25.18s     Wait for com.tenzy.toolkit to idle
+    t =    25.42s Waiting 30.0s for "Deep voice" StaticText to exist
+    t =    26.47s     Checking `Expect predicate `existsNoRetry == 1` for object "Deep voice" StaticText`
+    t =    26.47s         Checking existence of `"Deep voice" StaticText`
+    t =    26.83s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' passed (29.164 seconds).
+Test Suite 'PromiseTests' failed at 2026-12-05 19:57:39.083.
+	 Executed 16 tests, with 1 failure (0 unexpected) in 994.521 (994.597) seconds
+Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-05 19:57:39.085.
+	 Executed 16 tests, with 1 failure (0 unexpected) in 994.521 (994.599) seconds
+Test Suite 'Selected tests' failed at 2026-12-05 19:57:39.086.
+	 Executed 16 tests, with 1 failure (0 unexpected) in 994.521 (994.603) seconds
+2026-12-05 19:58:25.633 xcodebuild[7322:26944] [MT] IDETestOperationsObserverDebug: 1079.098 elapsed -- Testing started completed.
+2026-12-05 19:58:25.634 xcodebuild[7322:26944] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-05 19:58:25.634 xcodebuild[7322:26944] [MT] IDETestOperationsObserverDebug: 1079.098 sec, +1079.098 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
+
+Failing tests:
+	PromiseTests.testBusinessCardsAutorunSavesTheContact()
+
+** TEST EXECUTE FAILED **
+
+Testing started
