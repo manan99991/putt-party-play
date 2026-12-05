@@ -1,60 +1,60 @@
-Test Case '-[HandyToolsTests.VideoTests testSizeLimitSetting]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.VideoTests testStepsChainOnlyWhereTheKindsMeet]' started.
-Test Case '-[HandyToolsTests.VideoTests testStepsChainOnlyWhereTheKindsMeet]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.VideoTests testVideoStartersAreValidAndSurviveCopying]' started.
-Test Case '-[HandyToolsTests.VideoTests testVideoStartersAreValidAndSurviveCopying]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.VideoTests testVideoStepsOnlyFitAVideoAndSayWhatTheyGive]' started.
-Test Case '-[HandyToolsTests.VideoTests testVideoStepsOnlyFitAVideoAndSayWhatTheyGive]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.VoiceFXTests testAutoTuneLandsOnNotes]' started.
-Test Case '-[HandyToolsTests.VoiceFXTests testAutoTuneLandsOnNotes]' passed (1.030 seconds).
-Test Case '-[HandyToolsTests.VoiceFXTests testEveryVoiceIsItsOwnSound]' started.
-Test Case '-[HandyToolsTests.VoiceFXTests testEveryVoiceIsItsOwnSound]' passed (4.040 seconds).
-Test Case '-[HandyToolsTests.VoiceFXTests testTheNewVoicesDoWhatTheySay]' started.
-Test Case '-[HandyToolsTests.VoiceFXTests testTheNewVoicesDoWhatTheySay]' passed (1.902 seconds).
-Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' started.
-Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' passed (0.115 seconds).
-Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' started.
-Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' started.
-Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' started.
-Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' started.
-Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.129 seconds).
-Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
-Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.022 seconds).
-Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
-Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.002 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testAVideoHelperRunsOnAClipItRecorded]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testAVideoHelperRunsOnAClipItRecorded]' passed (50.319 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testBeatReelRecordsAClipAndCutsAReel]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testBeatReelRecordsAClipAndCutsAReel]' passed (93.636 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testCelebrateRecordsAClip]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testCelebrateRecordsAClip]' passed (26.249 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testFitUnderALimitTakesAPhoto]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testFitUnderALimitTakesAPhoto]' passed (22.735 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]' passed (46.207 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]' passed (227.659 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testPhotoStudioTakesAPhoto]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testPhotoStudioTakesAPhoto]' passed (28.338 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testPostItRecordsAClip]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testPostItRecordsAClip]' passed (37.186 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testPriceCheckReadsAShelfPhoto]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testPriceCheckReadsAShelfPhoto]' passed (22.459 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testPrivacyScrubberTakesAPhoto]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testPrivacyScrubberTakesAPhoto]' passed (17.763 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testReadyToSendTakesAPhoto]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testReadyToSendTakesAPhoto]' passed (25.122 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testScrubberStylesAreChosenAndTheResultIsShown]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testScrubberStylesAreChosenAndTheResultIsShown]' passed (23.657 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testThePhotoPickerTakesAPhoto]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testThePhotoPickerTakesAPhoto]' passed (26.018 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testTranslateReadsAPhotoItTook]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testTranslateReadsAPhotoItTook]' passed (26.932 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testVideoRecordsAClip]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testVideoRecordsAClip]' passed (27.139 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]' passed (239.927 seconds).
-Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' started.
+2026-12-05 21:36:59.783530+0000 HandyTools[10837:59307] [ImageManager] [RM]: 1-1013-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-05 21:36:59.789647+0000 HandyTools[10837:59307] [ImageManager] [RM]: 1-1015-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-05 21:36:59.795556+0000 HandyTools[10837:59307] [ImageManager] [RM]: 1-1017-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-05 21:36:59.803971+0000 HandyTools[10837:59307] [ImageManager] [RM]: 1-1019-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-05 21:36:59.812587+0000 HandyTools[10837:59307] [ImageManager] [RM]: 1-1021-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-05 21:36:59.822097+0000 HandyTools[10837:59307] [ImageManager] [RM]: 1-1023-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-05 21:36:59.828534+0000 HandyTools[10837:59307] [ImageManager] [RM]: 1-1025-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-05 21:36:59.834699+0000 HandyTools[10837:59307] [ImageManager] [RM]: 1-1027-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-05 21:36:59.839975+0000 HandyTools[10837:59307] [ImageManager] [RM]: 1-1029-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-05 21:36:59.847535+0000 HandyTools[10837:59307] [ImageManager] [RM]: 1-1031-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-05 21:36:59.861264+0000 HandyTools[10837:59307] [ImageManager] [RM]: 1-1033-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-05 21:36:59.867352+0000 HandyTools[10837:59307] [ImageManager] [RM]: 1-1035-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-05 21:36:59.874071+0000 HandyTools[10837:59307] [ImageManager] [RM]: 1-1037-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-05 21:36:59.880744+0000 HandyTools[10837:59307] [ImageManager] [RM]: 1-1039-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-05 21:36:59.888421+0000 HandyTools[10837:59307] [ImageManager] [RM]: 1-1041-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+unrecognised property key2026-12-05 21:37:00.138790+0000 HandyTools[10837:59307] [ImageManager] [RM]: 1-1043-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-05 21:37:00.177108+0000 HandyTools[10837:59307] [ImageManager] [RM]: 1-1045-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-05 21:37:00.201095+0000 HandyTools[10837:59307] [ImageManager] [RM]: 1-1047-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-05 21:37:00.232544+0000 HandyTools[10837:59307] [ImageManager] [RM]: 1-1049-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+2026-12-05 21:37:00.264909+0000 HandyTools[10837:59307] [ImageManager] [RM]: 1-1051-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
+Test Case '-[HandyToolsTests.CleanerDuplicatesTests testTwoCopiesOfAnOlderClipBehind500NewerPhotosAreFound]' passed (24.767 seconds).
+Test Case '-[HandyToolsTests.CleanerPlanTests testBurstKeepsYourPickThenFavouriteThenIPhonesPickThenCover]' started.
+Test Case '-[HandyToolsTests.CleanerPlanTests testBurstKeepsYourPickThenFavouriteThenIPhonesPickThenCover]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.CleanerPlanTests testPlanDropsEmptyRowsAndPutsTheBiggestFirst]' started.
+Test Case '-[HandyToolsTests.CleanerPlanTests testPlanDropsEmptyRowsAndPutsTheBiggestFirst]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.CombineTests testCombineFlagSurvivesSavingAndOldToolsLoadWithoutIt]' started.
+Test Case '-[HandyToolsTests.CombineTests testCombineFlagSurvivesSavingAndOldToolsLoadWithoutIt]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.CombineTests testPicturesBecomeOnePdfWithAPageEach]' started.
+Test Case '-[HandyToolsTests.CombineTests testPicturesBecomeOnePdfWithAPageEach]' passed (0.030 seconds).
+Test Case '-[HandyToolsTests.CombineTests testSavedPhotosCombineToo]' started.
+Test Case '-[HandyToolsTests.CombineTests testSavedPhotosCombineToo]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.CombineTests testSeparatePdfsAreJoinedInOrder]' started.
+Test Case '-[HandyToolsTests.CombineTests testSeparatePdfsAreJoinedInOrder]' passed (5.027 seconds).
+Test Case '-[HandyToolsTests.CombineTests testTextOrMixedResultsAreLeftSeparate]' started.
+Test Case '-[HandyToolsTests.CombineTests testTextOrMixedResultsAreLeftSeparate]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.ContactDeleteTests testADeletedContactIsReallyGoneAndKept]' started.
+Test Case '-[HandyToolsTests.ContactDeleteTests testADeletedContactIsReallyGoneAndKept]' passed (1.928 seconds).
+Test Case '-[HandyToolsTests.ContactFinderTests testEveryPairSplitsEveryone]' started.
+Test Case '-[HandyToolsTests.ContactFinderTests testEveryPairSplitsEveryone]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.ContactFinderTests testWhatEachFinds]' started.
+Test Case '-[HandyToolsTests.ContactFinderTests testWhatEachFinds]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.ContactsBinTests testAKeptCardIsListedAndAnOldOneIsCleared]' started.
+Test Case '-[HandyToolsTests.ContactsBinTests testAKeptCardIsListedAndAnOldOneIsCleared]' passed (0.078 seconds).
+Test Case '-[HandyToolsTests.ContactsTransferTests testPlanSkipsPeopleAlreadyThereAndDuplicatesInsideTheBatch]' started.
+Test Case '-[HandyToolsTests.ContactsTransferTests testPlanSkipsPeopleAlreadyThereAndDuplicatesInsideTheBatch]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.ContactsTransferTests testSamePersonAcrossAccountsIsRecognised]' started.
+Test Case '-[HandyToolsTests.ContactsTransferTests testSamePersonAcrossAccountsIsRecognised]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.CutoutStudioTests testRunsOffTheEdgeIsSaidOnlyWhenItDoes]' started.
+Test Case '-[HandyToolsTests.CutoutStudioTests testRunsOffTheEdgeIsSaidOnlyWhenItDoes]' passed (0.154 seconds).
+Test Case '-[HandyToolsTests.CutoutStudioTests testShapesComeOutTheRightProportions]' started.
+Test Case '-[HandyToolsTests.CutoutStudioTests testShapesComeOutTheRightProportions]' passed (0.264 seconds).
+Test Case '-[HandyToolsTests.DeletedNoteTests testSnoozeLastsAMonth]' started.
+Test Case '-[HandyToolsTests.DeletedNoteTests testSnoozeLastsAMonth]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.EmptyCutoutTests testAnEmptyCutoutCountsAsNothing]' started.
+Test Case '-[HandyToolsTests.EmptyCutoutTests testAnEmptyCutoutCountsAsNothing]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.EmptyCutoutTests testASubjectCountsAsThere]' started.
+Test Case '-[HandyToolsTests.EmptyCutoutTests testASubjectCountsAsThere]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.EngineTests testAChangingClockDoesntHideTheRepeatedHeader]' started.
+Test Case '-[HandyToolsTests.EngineTests testAChangingClockDoesntHideTheRepeatedHeader]' passed (1.108 seconds).
+Test Case '-[HandyToolsTests.EngineTests testAnimateLooksAndPrintableFlipbook]' started.

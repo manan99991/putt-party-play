@@ -1,40 +1,40 @@
-    t =   216.21s     Checking `Expect predicate `existsNoRetry == 1` for object "post-tiktok" Button`
-    t =   216.21s         Checking existence of `"post-tiktok" Button`
-    t =   216.28s Checking existence of `"post-tiktok" Button`
-    t =   216.33s Checking existence of `"post-tiktok" Button`
-    t =   216.37s Find the "post-tiktok" Button
-    t =   217.46s Tap "post-tiktok" Button
-    t =   217.46s     Wait for com.tenzy.toolkit to idle
-    t =   217.47s     Find the "post-tiktok" Button
-    t =   217.51s     Check for interrupting elements affecting "post-tiktok" Button
-    t =   217.59s     Synthesize event
-    t =   217.91s     Wait for com.tenzy.toolkit to idle
-    t =   217.91s Checking existence of `"post-open" Button`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
-    t =   227.96s Checking existence of `"post-open" Button`
-    t =   238.06s Checking existence of `"post-open" Button`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|found after 20 s
-    t =   238.22s Tear Down
-Test Case '-[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]' passed (239.927 seconds).
-Test Suite 'CameraButtonTests' passed at 2026-12-05 20:18:42.257.
-	 Executed 16 tests, with 0 failures (0 unexpected) in 941.348 (941.427) seconds
-Test Suite 'LiveToolTests' started at 2026-12-05 20:18:42.259.
-Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' started.
-    t =     0.00s Start Test at 2026-12-05 20:18:42.260
-    t =     0.07s Set Up
-    t =     0.08s Open com.tenzy.toolkit
-    t =     0.08s     Launch com.tenzy.toolkit
-    t =     0.08s         Terminate com.tenzy.toolkit:65773
-2026-12-05 20:18:43.831 xcodebuild[6269:24505] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-05 20:18:43.831 xcodebuild[6269:24505] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     2.93s         Setting up automation session
-    t =    11.36s         Wait for com.tenzy.toolkit to idle
-<unknown>:0: warning: -[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing] :     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
-    t =    18.31s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    22.34s Get number of matches for: Descendants matching type Any
-    t =    22.45s Terminate com.tenzy.toolkit:71559
-    t =    23.48s Open com.tenzy.toolkit
-    t =    23.48s     Launch com.tenzy.toolkit
-2026-12-05 20:19:05.761 xcodebuild[6269:24505] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-05 20:19:05.761 xcodebuild[6269:24505] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    24.46s         Setting up automation session
+Test Case '-[HandyToolsTests.ContactFinderTests testWhatEachFinds]' started.
+Test Case '-[HandyToolsTests.ContactFinderTests testWhatEachFinds]' passed (0.003 seconds).
+Test Suite 'ContactFinderTests' passed at 2026-12-05 21:37:07.825.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.013 (0.015) seconds
+Test Suite 'ContactsBinTests' started at 2026-12-05 21:37:07.825.
+Test Case '-[HandyToolsTests.ContactsBinTests testAKeptCardIsListedAndAnOldOneIsCleared]' started.
+Test Case '-[HandyToolsTests.ContactsBinTests testAKeptCardIsListedAndAnOldOneIsCleared]' passed (0.078 seconds).
+Test Suite 'ContactsBinTests' passed at 2026-12-05 21:37:07.903.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.078 (0.079) seconds
+Test Suite 'ContactsTransferTests' started at 2026-12-05 21:37:07.904.
+Test Case '-[HandyToolsTests.ContactsTransferTests testPlanSkipsPeopleAlreadyThereAndDuplicatesInsideTheBatch]' started.
+Test Case '-[HandyToolsTests.ContactsTransferTests testPlanSkipsPeopleAlreadyThereAndDuplicatesInsideTheBatch]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.ContactsTransferTests testSamePersonAcrossAccountsIsRecognised]' started.
+Test Case '-[HandyToolsTests.ContactsTransferTests testSamePersonAcrossAccountsIsRecognised]' passed (0.001 seconds).
+Test Suite 'ContactsTransferTests' passed at 2026-12-05 21:37:07.907.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'CutoutStudioTests' started at 2026-12-05 21:37:07.975.
+Test Case '-[HandyToolsTests.CutoutStudioTests testRunsOffTheEdgeIsSaidOnlyWhenItDoes]' started.
+Test Case '-[HandyToolsTests.CutoutStudioTests testRunsOffTheEdgeIsSaidOnlyWhenItDoes]' passed (0.154 seconds).
+Test Case '-[HandyToolsTests.CutoutStudioTests testShapesComeOutTheRightProportions]' started.
+Test Case '-[HandyToolsTests.CutoutStudioTests testShapesComeOutTheRightProportions]' passed (0.264 seconds).
+Test Suite 'CutoutStudioTests' passed at 2026-12-05 21:37:08.394.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.418 (0.419) seconds
+Test Suite 'DeletedNoteTests' started at 2026-12-05 21:37:08.394.
+Test Case '-[HandyToolsTests.DeletedNoteTests testSnoozeLastsAMonth]' started.
+Test Case '-[HandyToolsTests.DeletedNoteTests testSnoozeLastsAMonth]' passed (0.004 seconds).
+Test Suite 'DeletedNoteTests' passed at 2026-12-05 21:37:08.400.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'EmptyCutoutTests' started at 2026-12-05 21:37:08.400.
+Test Case '-[HandyToolsTests.EmptyCutoutTests testAnEmptyCutoutCountsAsNothing]' started.
+Test Case '-[HandyToolsTests.EmptyCutoutTests testAnEmptyCutoutCountsAsNothing]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.EmptyCutoutTests testASubjectCountsAsThere]' started.
+Test Case '-[HandyToolsTests.EmptyCutoutTests testASubjectCountsAsThere]' passed (0.004 seconds).
+Test Suite 'EmptyCutoutTests' passed at 2026-12-05 21:37:08.466.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.006 (0.066) seconds
+Test Suite 'EngineTests' started at 2026-12-05 21:37:08.467.
+Test Case '-[HandyToolsTests.EngineTests testAChangingClockDoesntHideTheRepeatedHeader]' started.
+Test Case '-[HandyToolsTests.EngineTests testAChangingClockDoesntHideTheRepeatedHeader]' passed (1.108 seconds).
+Test Case '-[HandyToolsTests.EngineTests testAnimateLooksAndPrintableFlipbook]' started.
+2026-12-05 21:37:09.579420+0000 HandyTools[10837:59307] [ServerBag] Checked bag access permission -- allowed? NO {hasMachAccess: YES, hasEntitlements: NO}
