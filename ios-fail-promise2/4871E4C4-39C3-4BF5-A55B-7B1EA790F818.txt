@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'com.tenzy.toolkit'
+  ↪︎Find: Descendants matching type Any
+    ↪︎Find: Elements matching predicate '"homecam-shutter" IN identifiers'
+      ↪︎Find: First Match
