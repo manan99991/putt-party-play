@@ -1,16 +1,5 @@
 == ipad (results)
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' passed (196.427 seconds).
-<unknown>:0: error: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2] : Failed to terminate com.tenzy.toolkit:16787: Failed to terminate com.tenzy.toolkit:0
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' failed (238.250 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' passed (146.205 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' passed (149.137 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' passed (178.054 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6]' passed (210.173 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' passed (229.810 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' passed (209.286 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' passed (24.485 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (45.807 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (38.225 seconds).
-	 Executed 11 tests, with 1 failure (0 unexpected) in 1665.859 (1665.910) seconds
-	 Executed 11 tests, with 1 failure (0 unexpected) in 1665.859 (1665.945) seconds
-	 Executed 11 tests, with 1 failure (0 unexpected) in 1665.859 (1665.954) seconds
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' passed (244.796 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 244.796 (244.827) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 244.796 (244.831) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 244.796 (244.835) seconds
