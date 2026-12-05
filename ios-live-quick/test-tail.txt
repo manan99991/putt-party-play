@@ -1,40 +1,40 @@
-Test Suite 'SameToolOnceTests' passed at 2026-12-05 00:50:53.404.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.009 (0.011) seconds
-Test Suite 'SampleInputsTests' started at 2026-12-05 00:50:53.419.
-Test Case '-[HandyToolsTests.SampleInputsTests testDefaultSampleVideoStaysSilent]' started.
-2026-12-05 00:50:53.435764+0000 HandyTools[9676:110073] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-05 00:50:53.441366+0000 HandyTools[9676:110073] [] (Fig) signalled err=-12900 at <>:2705
-Test Case '-[HandyToolsTests.SampleInputsTests testDefaultSampleVideoStaysSilent]' passed (0.798 seconds).
-Test Case '-[HandyToolsTests.SampleInputsTests testSamplePhotoCarriesALocation]' started.
-Test Case '-[HandyToolsTests.SampleInputsTests testSamplePhotoCarriesALocation]' passed (0.055 seconds).
-Test Case '-[HandyToolsTests.SampleInputsTests testSampleVideoWithSoundHasAnAudioTrack]' started.
-2026-12-05 00:50:54.279321+0000 HandyTools[9676:110073] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-05 00:50:54.280302+0000 HandyTools[9676:110073] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-05 00:50:54.935400+0000 HandyTools[9676:101119] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-05 00:50:54.936418+0000 HandyTools[9676:101119] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-05 00:50:55.238002+0000 HandyTools[9676:101119] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-05 00:50:55.238564+0000 HandyTools[9676:101119] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-05 00:50:55.333705+0000 HandyTools[9676:101119] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-05 00:50:55.333890+0000 HandyTools[9676:101119] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-05 00:50:55.334012+0000 HandyTools[9676:101119] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-05 00:50:55.334074+0000 HandyTools[9676:101119] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-05 00:50:55.378361+0000 HandyTools[9676:101119] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-05 00:50:55.381002+0000 HandyTools[9676:101119] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 00:50:55.381344+0000 HandyTools[9676:101119] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 00:50:55.393859+0000 HandyTools[9676:101119] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-05 00:50:55.395430+0000 HandyTools[9676:110259] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-05 00:50:55.395540+0000 HandyTools[9676:110259] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-05 00:50:55.964459+0000 HandyTools[9676:101119] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 00:50:56.215930+0000 HandyTools[9676:101119] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 00:50:56.331762+0000 HandyTools[9676:101119] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.SampleInputsTests testSampleVideoWithSoundHasAnAudioTrack]' passed (2.281 seconds).
-Test Suite 'SampleInputsTests' passed at 2026-12-05 00:50:56.558.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 3.134 (3.139) seconds
-Test Suite 'SampleJobTests' started at 2026-12-05 00:50:56.559.
-Test Case '-[HandyToolsTests.SampleJobTests testBusinessCardBecomesAContactWithThePhoneAndEmail]' started.
-2026-12-05 00:50:57.845143+0000 HandyTools[9676:101121] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 00:50:58.779124+0000 HandyTools[9676:110073] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.SampleJobTests testBusinessCardBecomesAContactWithThePhoneAndEmail]' passed (6.136 seconds).
-Test Case '-[HandyToolsTests.SampleJobTests testPosterBecomesAnEventOnItsDay]' started.
-2026-12-05 00:51:02.787866+0000 HandyTools[9676:110073] [] CVPixelBufferCreate returned err -6680. width 124, height 162, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-05 00:51:02.788176+0000 HandyTools[9676:110073] [] CVPixelBufferCreate returned err -6680. width 124, height 162, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+    t =    29.93s Checking existence of `Button (First Match)`
+    t =    30.87s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testFitUnderALimitTakesAPhoto]' passed (31.571 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]' started.
+    t =     0.00s Start Test at 2026-12-05 01:00:37.637
+    t =     0.04s Set Up
+    t =     0.05s Open com.tenzy.toolkit
+    t =     0.05s     Launch com.tenzy.toolkit
+    t =     0.05s         Terminate com.tenzy.toolkit:57273
+2026-12-05 01:00:38.706 xcodebuild[7842:28683] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 01:00:38.706 xcodebuild[7842:28683] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.84s         Setting up automation session
+    t =    10.09s         Wait for com.tenzy.toolkit to idle
+    t =    14.72s Waiting 30.0s for "tool-record" Button to exist
+    t =    15.77s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-record" Button`
+    t =    15.77s         Checking existence of `"tool-record" Button`
+    t =    16.13s Checking existence of `"tool-record" Button`
+    t =    16.39s Find the "tool-record" Button
+    t =    18.18s Tap "tool-record" Button
+    t =    18.18s     Wait for com.tenzy.toolkit to idle
+    t =    18.19s     Find the "tool-record" Button
+    t =    18.38s     Check for interrupting elements affecting "tool-record" Button
+    t =    18.43s     Synthesize event
+    t =    18.78s     Wait for com.tenzy.toolkit to idle
+    t =    18.83s Checking existence of `"funny-kind-scratch" Button`
+    t =    21.15s Checking existence of `"funny-kind-scratch" Button`
+    t =    23.53s Checking existence of `"funny-kind-scratch" Button`
+    t =    23.74s Waiting 30.0s for "funny-make" Button to exist
+    t =    24.79s     Checking `Expect predicate `existsNoRetry == 1` for object "funny-make" Button`
+    t =    24.79s         Checking existence of `"funny-make" Button`
+    t =    24.89s Checking existence of `"funny-make" Button`
+    t =    25.02s Find the "funny-make" Button
+    t =    26.20s Tap "funny-make" Button
+    t =    26.20s     Wait for com.tenzy.toolkit to idle
+    t =    26.21s     Find the "funny-make" Button
+    t =    26.28s     Check for interrupting elements affecting "funny-make" Button
+    t =    26.38s     Synthesize event
+    t =    26.71s     Wait for com.tenzy.toolkit to idle
+    t =    26.74s Checking existence of `"funny-result" Any`
+WAIT|-[CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]|1 s and still waiting
