@@ -1,40 +1,40 @@
-    t =    67.96s Find the Any (Element at index 1)
-    t =    68.01s Find the Any (Element at index 2)
-    t =    68.05s Find the Any (Element at index 3)
-    t =    68.12s Find the Any (Element at index 4)
-    t =    68.20s Find the Any (Element at index 5)
-    t =    68.28s Find the Any (Element at index 6)
-    t =    68.35s Find the Any (Element at index 7)
-    t =    68.41s Find the Any (Element at index 8)
-    t =    68.48s Find the Any (Element at index 9)
-    t =    68.53s Find the Any (Element at index 10)
-    t =    68.58s Find the Window (First Match)
-    t =    68.58s Find the "home-tool-studio" Button
-    t =    68.63s Find the "home-tool-sticker" Button
-    t =    68.66s Find the "home-tool-collage" Button
-    t =    68.70s Find the "home-tool-comicstrip" Button
-    t =    68.73s Find the "home-tool-scenes" Button
-    t =    68.78s Find the "home-tool-meme" Button
-    t =    68.82s Find the "home-tool-scrub" Button
-    t =    68.86s Find the "home-tool-faceemoji" Button
-    t =    68.91s Find the "home-tool-stitch" Button
-    t =    68.96s Find the "home-tool-formatfix" Button
-    t =    69.02s Find the "home-tool-memory" Button
-    t =    69.07s Find the "category-back" Any
-    t =    69.14s Tap "category-back" Button
-    t =    69.14s     Wait for com.tenzy.toolkit to idle
-    t =    69.15s     Find the "category-back" Button
-    t =    69.17s     Check for interrupting elements affecting "category-back" Button
-    t =    69.23s     Synthesize event
-    t =    69.55s     Wait for com.tenzy.toolkit to idle
-    t =    70.92s Waiting 10.0s for "tab-video" Any to exist
-    t =    71.97s     Checking `Expect predicate `existsNoRetry == 1` for object "tab-video" Any`
-    t =    71.97s         Checking existence of `"tab-video" Any`
-    t =    72.05s Find the "tab-video" Any
-    t =    72.15s Tap "tab-video" Button
-    t =    72.15s     Wait for com.tenzy.toolkit to idle
-    t =    72.15s     Find the "tab-video" Button
-    t =    72.24s     Check for interrupting elements affecting "tab-video" Button
-    t =    72.31s     Synthesize event
-    t =    72.62s     Wait for com.tenzy.toolkit to idle
-    t =    73.02s Waiting 10.0s for "category-page-video" Any to exist
+    t =    48.03s         Checking existence of `"video-speed-check" Any`
+    t =    48.43s         Capturing element debug description
+    t =    48.94s     Checking `Expect predicate `existsNoRetry == 1` for object "video-speed-check" Any`
+    t =    48.94s         Checking existence of `"video-speed-check" Any`
+    t =    48.99s Find the "video-speed-check" Any
+    t =    49.04s Terminate com.tenzy.toolkit:42723
+    t =    50.09s Open com.tenzy.toolkit
+    t =    50.09s     Launch com.tenzy.toolkit
+2026-12-05 20:16:42.303 xcodebuild[10150:35088] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 20:16:42.303 xcodebuild[10150:35088] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    51.40s         Setting up automation session
+    t =    56.20s         Wait for com.tenzy.toolkit to idle
+    t =    59.70s Waiting 120.0s for "video-size-check" Any to exist
+    t =    60.77s     Checking `Expect predicate `existsNoRetry == 1` for object "video-size-check" Any`
+    t =    60.77s         Checking existence of `"video-size-check" Any`
+    t =    61.27s         Capturing element debug description
+    t =    61.78s     Checking `Expect predicate `existsNoRetry == 1` for object "video-size-check" Any`
+    t =    61.78s         Checking existence of `"video-size-check" Any`
+    t =    61.84s         Capturing element debug description
+    t =    62.70s     Checking `Expect predicate `existsNoRetry == 1` for object "video-size-check" Any`
+    t =    62.70s         Checking existence of `"video-size-check" Any`
+    t =    62.75s         Capturing element debug description
+    t =    63.77s     Checking `Expect predicate `existsNoRetry == 1` for object "video-size-check" Any`
+    t =    63.77s         Checking existence of `"video-size-check" Any`
+    t =    63.81s         Capturing element debug description
+    t =    64.71s     Checking `Expect predicate `existsNoRetry == 1` for object "video-size-check" Any`
+    t =    64.71s         Checking existence of `"video-size-check" Any`
+    t =    64.79s Find the "video-size-check" Any
+    t =    64.84s Terminate com.tenzy.toolkit:43588
+    t =    65.85s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testVideoToolsCheckTheirPromiseOnTheFile]' passed (65.918 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testWatermarkToolsLetYouTypeYourOwnWords]' started.
+    t =     0.00s Start Test at 2026-12-05 20:16:58.133
+    t =     0.04s Set Up
+    t =     0.05s Open com.tenzy.toolkit
+    t =     0.05s     Launch com.tenzy.toolkit
+2026-12-05 20:16:58.183 xcodebuild[10150:35088] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 20:16:58.183 xcodebuild[10150:35088] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.73s         Setting up automation session
+    t =     7.46s         Wait for com.tenzy.toolkit to idle
