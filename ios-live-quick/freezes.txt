@@ -1,1 +1,0 @@
-SLOW| main thread busy at 04:12:14 (sample 2): 78% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance BusySpinner

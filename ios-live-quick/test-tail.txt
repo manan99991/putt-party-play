@@ -1,40 +1,40 @@
-    t =   213.31s     Synthesize event
-    t =   213.67s     Wait for com.tenzy.toolkit to idle
-    t =   213.67s Checking existence of `"post-open" Button`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
-    t =   223.76s Checking existence of `"post-open" Button`
-    t =   233.95s Checking existence of `"post-open" Button`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|found after 20 s
-    t =   234.16s Tear Down
-Test Case '-[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]' passed (236.183 seconds).
-Test Suite 'CameraButtonTests' failed at 2026-12-05 04:19:24.075.
-	 Executed 16 tests, with 1 failure (0 unexpected) in 1000.366 (1000.404) seconds
-Test Suite 'LiveToolTests' started at 2026-12-05 04:19:24.079.
-Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' started.
-    t =     0.00s Start Test at 2026-12-05 04:19:24.082
-    t =     0.12s Set Up
-    t =     0.14s Open com.tenzy.toolkit
-    t =     0.14s     Launch com.tenzy.toolkit
-    t =     0.14s         Terminate com.tenzy.toolkit:67407
-2026-12-05 04:19:25.319 xcodebuild[7584:27185] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-05 04:19:25.319 xcodebuild[7584:27185] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     2.80s         Setting up automation session
-    t =    12.40s         Wait for com.tenzy.toolkit to idle
-<unknown>:0: warning: -[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing] :     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
-    t =    19.68s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    23.69s Get number of matches for: Descendants matching type Any
-    t =    24.18s Terminate com.tenzy.toolkit:73524
-    t =    25.21s Open com.tenzy.toolkit
-2026-12-05 04:19:49.291 xcodebuild[7584:27185] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-05 04:19:49.291 xcodebuild[7584:27185] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    25.21s     Launch com.tenzy.toolkit
-    t =    26.18s         Setting up automation session
-    t =    34.49s         Wait for com.tenzy.toolkit to idle
-    t =    40.22s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    44.22s Get number of matches for: Descendants matching type Any
-    t =    44.79s Terminate com.tenzy.toolkit:74389
-    t =    45.80s Open com.tenzy.toolkit
-    t =    45.80s     Launch com.tenzy.toolkit
-2026-12-05 04:20:09.909 xcodebuild[7584:27185] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-05 04:20:09.909 xcodebuild[7584:27185] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    46.86s         Setting up automation session
+2026-12-05 04:58:26.054177+0000 HandyTools[8084:49649] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-05 04:58:26.054280+0000 HandyTools[8084:49649] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-05 04:58:26.060832+0000 HandyTools[8084:56018] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-05 04:58:26.060962+0000 HandyTools[8084:56018] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-05 04:58:26.095875+0000 HandyTools[8084:53385] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:8216
+2026-12-05 04:58:26.109155+0000 HandyTools[8084:55475] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-05 04:58:26.109310+0000 HandyTools[8084:55475] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-05 04:58:26.128618+0000 HandyTools[8084:55475] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-05 04:58:26.128730+0000 HandyTools[8084:55475] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-05 04:58:26.128979+0000 HandyTools[8084:55475] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-05 04:58:26.129029+0000 HandyTools[8084:55475] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-05 04:58:26.134055+0000 HandyTools[8084:56018] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-05 04:58:26.134227+0000 HandyTools[8084:56018] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-05 04:58:26.150775+0000 HandyTools[8084:56102] [] (Fig) signalled err=-12482 at <>:125
+2026-12-05 04:58:26.150950+0000 HandyTools[8084:56102] [] (Fig) signalled err=-12482 at <>:125
+Test Case '-[HandyToolsTests.EngineTests testRingtoneStartsOnTheBestPartAndReadsTheSong]' passed (0.238 seconds).
+Test Case '-[HandyToolsTests.EngineTests testRoomMathWhatToBuyAndSavedMeasurements]' started.
+Test Case '-[HandyToolsTests.EngineTests testRoomMathWhatToBuyAndSavedMeasurements]' passed (0.021 seconds).
+Test Case '-[HandyToolsTests.EngineTests testRoutePlanLinksPlacesAndOrders]' started.
+Test Case '-[HandyToolsTests.EngineTests testRoutePlanLinksPlacesAndOrders]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.EngineTests testRoutePlanNeverGuessesANameAndStaysGraceful]' started.
+Test Case '-[HandyToolsTests.EngineTests testRoutePlanNeverGuessesANameAndStaysGraceful]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.EngineTests testRoutePlanRoutesEmailAndCallTasksToTheRightApp]' started.
+Test Case '-[HandyToolsTests.EngineTests testRoutePlanRoutesEmailAndCallTasksToTheRightApp]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSalePriceAndSplitTheBill]' started.
+Test Case '-[HandyToolsTests.EngineTests testSalePriceAndSplitTheBill]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSavedSignatureRoundTrips]' started.
+Test Case '-[HandyToolsTests.EngineTests testSavedSignatureRoundTrips]' passed (0.761 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScamAnalyzerCatchesClassicsAndClearsNormalText]' started.
+Test Case '-[HandyToolsTests.EngineTests testScamAnalyzerCatchesClassicsAndClearsNormalText]' passed (0.034 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanCleanupProducesDocumentLooks]' started.
+Test Case '-[HandyToolsTests.EngineTests testScanCleanupProducesDocumentLooks]' passed (0.287 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanNonSearchablePDFHasNoText]' started.
+2026-12-05 04:58:27.458920+0000 HandyTools[8084:29400] [] CVPixelBufferCreate returned err -6680. width 640, height 200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.EngineTests testScanNonSearchablePDFHasNoText]' passed (0.104 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanPDFIsSearchableAndKeepsPageCount]' started.
+2026-12-05 04:58:31.838435+0000 HandyTools[8084:29400] [] CVPixelBufferCreate returned err -6680. width 640, height 200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-05 04:58:31.843187+0000 HandyTools[8084:29400] [] CVPixelBufferCreate returned err -6680. width 640, height 200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.EngineTests testScanPDFIsSearchableAndKeepsPageCount]' passed (4.397 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanPDFUnderLimitKeepsTextLayer]' started.
