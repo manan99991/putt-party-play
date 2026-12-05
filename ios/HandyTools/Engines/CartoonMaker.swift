@@ -13,9 +13,24 @@ enum CartoonMaker {
     }
 
     /// Whether this phone can draw cartoon characters right now (Apple Intelligence on and its image model ready).
-    static func available() async -> Bool {
-        guard let c = try? await ImageCreator() else { return false }
-        return c.availableStyles.contains(.animation) || c.availableStyles.contains(.illustration)
+    static func available() async -> Bool { await readiness() == nil }
+
+    /// nil when ready, otherwise the plain reason. 5 Dec: Manan's iPhone has Apple Intelligence on, yet the page said
+    /// "turn it on" — we only accepted the Animation/Illustration styles and hid the real cause. Any style Apple offers
+    /// will do, and the message says what's actually missing.
+    static func readiness() async -> String? {
+        do {
+            let c = try await ImageCreator()
+            if !c.availableStyles.isEmpty { return nil }
+            return "Apple's image model is still downloading to this iPhone. Leave it on Wi-Fi and charging, then come back."
+        } catch {
+            let why = "\(error)"
+            await MainActor.run { Diagnostics.shared.crumb("ImageCreator: \(why)") }
+            if why.localizedCaseInsensitiveContains("notSupported") {
+                return "This iPhone can't draw these scenes — Apple's image model needs an iPhone 15 Pro or newer."
+            }
+            return "Apple's image model isn't ready. Check that the Image Playground app is installed (free in the App Store) and Apple Intelligence is on, then come back."
+        }
     }
 
     /// One panel. nil when the phone can't draw it (the caller falls back to the inked look).

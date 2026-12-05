@@ -359,7 +359,9 @@ enum Animate {
         /// boomerang — don't get a second one).
         private var drifting = false
         /// Each photo's subject, lifted off its background and laid out like its canvas (for the pop-out).
-        private struct Subject { let image: CGImage; let center: CGPoint }
+        /// `shadow`: the subject's soft shadow, blurred ONCE per photo. 5 Dec (Manan's recording): blurring a full
+        /// 1080×1920 shadow on every frame took a photo of a person past 40 s in Video Studio — it looked frozen.
+        private struct Subject { let image: CGImage; let center: CGPoint; let shadow: CGImage? }
         private var subjects: [Int: Subject] = [:]
         private var noSubject: Set<Int> = []
 
@@ -862,8 +864,11 @@ enum Animate {
                                 y: rect.minY + sub.center.y / size.height * rect.height)
                 let r = CGRect(x: c.x - (c.x - rect.minX) * k, y: c.y - (c.y - rect.minY) * k + size.height * 0.008 * pop,
                                width: rect.width * k, height: rect.height * k)
-                ctx.setShadow(offset: CGSize(width: 0, height: -size.width * 0.014 * pop), blur: size.width * 0.05 * pop,
-                              color: UIColor(white: 0, alpha: 0.55 * pop).cgColor)
+                if let sh = sub.shadow {
+                    ctx.saveGState(); ctx.setAlpha(alpha * pop)
+                    ctx.draw(sh, in: r.offsetBy(dx: 0, dy: -size.width * 0.014 * pop))
+                    ctx.restoreGState()
+                }
                 ctx.draw(sub.image, in: r)
             }
             ctx.restoreGState()
@@ -910,7 +915,15 @@ enum Animate {
             guard let laid, let c = Animate.alphaCentre(laid) else { noSubject.insert(j); return nil }
             // Centre in the frame's y-up space; skip subjects that barely show in this crop.
             guard c.share > 0.02 else { noSubject.insert(j); return nil }
-            let s = Subject(image: laid, center: CGPoint(x: c.x * size.width, y: (1 - c.y) * size.height))
+            // Shadow only: draw the cut far off to the left and throw its shadow back onto the canvas.
+            let far = size.width * 3
+            let shadow = UIGraphicsImageRenderer(size: size, format: fmt).image { r in
+                r.cgContext.translateBy(x: 0, y: size.height); r.cgContext.scaleBy(x: 1, y: -1)   // CGImage draws y-up
+                r.cgContext.setShadow(offset: CGSize(width: far, height: 0), blur: size.width * 0.05,
+                                      color: UIColor(white: 0, alpha: 0.55).cgColor)
+                r.cgContext.draw(laid, in: CGRect(x: -far, y: 0, width: size.width, height: size.height))
+            }.cgImage
+            let s = Subject(image: laid, center: CGPoint(x: c.x * size.width, y: (1 - c.y) * size.height), shadow: shadow)
             subjects[j] = s
             return s
         }

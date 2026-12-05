@@ -1042,9 +1042,9 @@ enum Celebrate {
     }
 
     /// A still photo as a short, gently moving video, so it can be decorated like any clip.
-    static func videoFromPhoto(_ photo: UIImage) async -> URL? {
+    static func videoFromPhoto(_ photo: UIImage, progress: ((Double) -> Void)? = nil) async -> URL? {
         var s = Animate.settings(for: [photo], style: .kenBurns)
         s.pace = .relaxed
-        return await Animate.render([photo.resized(maxDimension: 1440).normalizedUp()], settings: s)
+        return await Animate.render([photo.resized(maxDimension: 1440).normalizedUp()], settings: s, progress: progress)
     }
 }

@@ -683,8 +683,8 @@ struct CelebrateView: View {
                 return
             }
             if let d = await item.loadData(), let img = UIImage(data: d) {
-                await MainActor.run { loading = 0.5 }
-                let v = await Celebrate.videoFromPhoto(img)
+                await MainActor.run { loading = 0.05 }
+                let v = await Celebrate.videoFromPhoto(img, progress: { f in Task { @MainActor in loading = 0.05 + 0.95 * f } })
                 await MainActor.run { loading = nil }
                 if let v { await use(v) } else { await MainActor.run { errorText = "Couldn't turn that photo into a video — try another." } }
                 return
@@ -698,9 +698,9 @@ struct CelebrateView: View {
         switch t {
         case .video(let u): Task { await use(u) }
         case .photo(let img):
-            loading = 0.5
+            loading = 0.05
             Task {
-                let v = await Celebrate.videoFromPhoto(img)
+                let v = await Celebrate.videoFromPhoto(img, progress: { f in Task { @MainActor in loading = 0.05 + 0.95 * f } })
                 await MainActor.run { loading = nil }
                 if let v { await use(v) } else { await MainActor.run { errorText = "Couldn't turn that photo into a video — try another." } }
             }
@@ -717,7 +717,7 @@ struct CelebrateView: View {
         loading = 0.3
         Task {
             if case .video(let u) = p { await MainActor.run { loading = nil }; await use(u); return }
-            let v: URL? = if let img = ToolHandoff.image(p) { await Celebrate.videoFromPhoto(img) } else { nil }
+            let v: URL? = if let img = ToolHandoff.image(p) { await Celebrate.videoFromPhoto(img, progress: { f in Task { @MainActor in loading = 0.05 + 0.95 * f } }) } else { nil }
             await MainActor.run { loading = nil }
             if let v { await use(v) } else { await MainActor.run { errorText = "Couldn't turn that photo into a video — try another." } }
         }

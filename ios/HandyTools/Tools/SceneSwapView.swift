@@ -50,14 +50,15 @@ struct SceneSwapView: View {
     @State private var result: UIImage?
     @State private var resultURL: URL?
     @State private var working = false
-    @State private var canDraw = true
+    @State private var notReady: String?
+    @Environment(\.scenePhase) private var phase
     @State private var errorText: String?
 
     var body: some View {
         ToolPage(title: "Put Me In…", subtitle: "Put anyone in a funny scene — a plane, jail, a bull chase.", working: working) {
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
-                if !canDraw {
-                    Text(L("This needs Apple Intelligence turned on (Settings › Apple Intelligence & Siri) on an iPhone 15 Pro or newer."))
+                if let why = notReady {
+                    Text(L(why))
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).cardStyle(padding: HandySpacing.s12)
                 }
                 photoRow
@@ -73,13 +74,13 @@ struct SceneSwapView: View {
                                         .overlay(Capsule().stroke(scene == s ? HandyColor.accent : HandyColor.border, lineWidth: scene == s ? 1.5 : 1))
                                         .foregroundStyle(HandyColor.textPrimary)
                                 }
-                                .buttonStyle(.plain).disabled(working || !canDraw).accessibilityIdentifier("scene-\(s.id)")
+                                .buttonStyle(.plain).disabled(working).accessibilityIdentifier("scene-\(s.id)")
                             }
                         }
                     }
                     Button { scene = Self.all.filter { $0 != scene }.randomElement(); draw() } label: {
                         Label(L("Surprise me"), systemImage: "dice.fill").frame(maxWidth: .infinity)
-                    }.secondaryButton().disabled(working || !canDraw)
+                    }.secondaryButton().disabled(working)
                 }
                 if working { ToolProgressBar(label: "Drawing your scene…", showsTime: true) }
                 if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
@@ -88,7 +89,8 @@ struct SceneSwapView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
-        .task { canDraw = await CartoonMaker.available() }
+        .task { notReady = await CartoonMaker.readiness() }
+        .onChange(of: phase) { _, p in if p == .active { Task { notReady = await CartoonMaker.readiness() } } }
         .handoffPhotos("scenes") { imgs in if let i = imgs.first { take(i) } }
     }
 
@@ -135,7 +137,9 @@ struct SceneSwapView: View {
             let img = await CartoonMaker.draw(p, look: l, hint: s.prompt)
             await MainActor.run {
                 working = false
-                guard let img else { errorText = "Couldn't draw that one — try another scene or a clearer photo of a face."; return }
+                guard let img else {
+                    errorText = notReady ?? "Couldn't draw that one — try another scene or a clearer photo of a face."; return
+                }
                 result = img
                 let u = FileManager.default.temporaryDirectory.appendingPathComponent("Tenzy \(s.name).png")
                 try? FileManager.default.removeItem(at: u)
