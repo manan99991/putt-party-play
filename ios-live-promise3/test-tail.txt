@@ -1,40 +1,40 @@
-    t =    52.36s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-build" Any`
-    t =    52.36s         Checking existence of `"describe-build" Any`
-    t =    56.63s         Capturing element debug description
-    t =    56.63s     Checking existence of `"describe-build" Any`
-    t =    62.48s Find the "describe-build" Any
-    t =    65.39s Checking existence of `"home-camera" Any`
-    t =    65.75s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOneScreenWithTwelveTools]' passed (66.174 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testIDCopyToolsFinishOnTheIDCopyScreen]' started.
-    t =     0.00s Start Test at 2026-12-05 02:25:52.718
-    t =     0.07s Set Up
-    t =     0.07s Open com.tenzy.toolkit
-    t =     0.07s     Launch com.tenzy.toolkit
-    t =     0.07s         Terminate com.tenzy.toolkit:36880
-2026-12-05 02:25:54.802 xcodebuild[21408:61101] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-05 02:25:54.802 xcodebuild[21408:61101] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     5.84s         Setting up automation session
-    t =    11.64s         Wait for com.tenzy.toolkit to idle
-    t =    16.54s Waiting 60.0s for "idcopy-result" Any to exist
-    t =    17.57s     Checking `Expect predicate `existsNoRetry == 1` for object "idcopy-result" Any`
-    t =    17.58s         Checking existence of `"idcopy-result" Any`
-    t =    20.03s         Capturing element debug description
-    t =    20.55s     Checking `Expect predicate `existsNoRetry == 1` for object "idcopy-result" Any`
-    t =    20.55s         Checking existence of `"idcopy-result" Any`
-    t =    20.82s Checking existence of `StaticText (First Match)`
-    t =    21.13s Checking existence of `Button (First Match)`
-    t =    21.38s Terminate com.tenzy.toolkit:39067
-    t =    22.43s Open com.tenzy.toolkit
-    t =    22.43s     Launch com.tenzy.toolkit
-2026-12-05 02:26:15.171 xcodebuild[21408:61101] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-05 02:26:15.171 xcodebuild[21408:61101] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    23.24s         Setting up automation session
-    t =    28.74s         Wait for com.tenzy.toolkit to idle
-    t =    32.17s Waiting 60.0s for "idcopy-result" Any to exist
-    t =    33.23s     Checking `Expect predicate `existsNoRetry == 1` for object "idcopy-result" Any`
-    t =    33.23s         Checking existence of `"idcopy-result" Any`
-    t =    33.49s Checking existence of `StaticText (First Match)`
-    t =    33.66s Checking existence of `Button (First Match)`
-    t =    33.76s Checking existence of `StaticText (First Match)`
-    t =    33.92s Terminate com.tenzy.toolkit:39563
+    t =    54.88s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    60.94s Checking existence of `"smartruns-note" Any`
+    t =    66.20s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    76.06s Checking existence of `"smartruns-note" Any`
+    t =    81.40s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    81.88s Checking existence of `"smartruns-note" Any`
+    t =    87.19s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    87.57s Checking existence of `"smartruns-note" Any`
+    t =    92.98s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    97.37s Checking existence of `"smartruns-note" Any`
+    t =   102.73s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =   102.90s Checking existence of `"smartruns-note" Any`
+    t =   108.11s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =   108.29s Checking existence of `"smartruns-note" Any`
+    t =   113.47s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =   114.74s Checking existence of `"smartruns-note" Any`
+    t =   119.98s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =   120.30s Checking existence of `"smartruns-note" Any`
+    t =   125.58s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =   125.80s Checking existence of `"smartruns-note" Any`
+    t =   131.03s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =   131.17s Checking existence of `"smartruns-note" Any`
+    t =   136.30s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =   136.50s Checking existence of `"smartruns-note" Any`
+    t =   141.64s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =   142.02s Checking existence of `"smartruns-note" Any`
+    t =   147.16s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =   147.51s Checking existence of `"smartruns-note" Any`
+    t =   152.67s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =   152.84s Checking existence of `"smartruns-note" Any`
+    t =   157.98s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =   158.13s Checking existence of `"smartruns-note" Any`
+    t =   163.29s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =   163.86s Checking existence of `"smartruns-note" Any`
+    t =   169.16s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =   169.39s Checking existence of `"smartruns-note" Any`
+    t =   174.57s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =   174.78s Checking existence of `"smartruns-note" Any`
+    t =   179.99s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =   180.15s Checking existence of `"smartruns-note" Any`
