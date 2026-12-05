@@ -1,1 +1,2 @@
 SLOW| main thread busy at 00:37:10 (sample 1): 100% busy in: system code only
+SLOW| main thread busy at 01:30:35 (sample 4): 90% busy in: closure #1 in closure #4 in BuilderView.homeBody.getter | BuilderView.loadForYou() | static ForYou.gather(now:cal:) | static DailyBrief.gather(for:cal:)
