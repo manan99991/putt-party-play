@@ -16,3 +16,7 @@ SLOW| main thread busy at 01:13:59 (sample 15): 95% busy in: system code only
 HANG| main thread stuck at 01:14:39 (sample 16): 100% busy in: system code only
 SLOW| main thread busy at 01:17:20 (sample 17): 100% busy in: system code only
 HANG| main thread stuck at 01:18:21 (sample 18): 100% busy in: system code only
+SLOW| main thread busy at 01:19:50 (sample 19): 100% busy in: closure #1 in FitSteps.body.getter | closure #1 in closure #1 in FitSteps.body.getter | closure #2 in BuilderView.homeBody.getter | BuilderView.homeFace(_:compact:)
+SLOW| main thread busy at 01:21:38 (sample 20): 100% busy in: system code only
+SLOW| main thread busy at 01:22:33 (sample 21): 95% busy in: system code only
+HANG| main thread stuck at 01:22:43 (sample 22): 96% busy in: system code only
