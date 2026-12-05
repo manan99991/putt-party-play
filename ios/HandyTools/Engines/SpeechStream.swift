@@ -27,6 +27,18 @@ import AVFoundation
 
     var transcript: String { (committed + [live]).filter { !$0.isEmpty }.joined(separator: "\n") }
 
+    /// Whether this phone can turn speech in this language into text on the phone. Making a recogniser is a slow system
+    /// call, so ask once per language, never on the main thread, and keep the answer (rule 29 in docs/defect-patterns.md).
+    nonisolated static func canDictateOnDevice(_ localeID: String) -> Bool {
+        dictateLock.lock(); defer { dictateLock.unlock() }
+        if let known = dictateKnown[localeID] { return known }
+        let ok = SFSpeechRecognizer(locale: Locale(identifier: localeID))?.supportsOnDeviceRecognition ?? false
+        dictateKnown[localeID] = ok
+        return ok
+    }
+    nonisolated(unsafe) private static var dictateKnown: [String: Bool] = [:]
+    nonisolated private static let dictateLock = NSLock()
+
     private let engine = AVAudioEngine()
     private var recognizer: SFSpeechRecognizer?
     private var request: SFSpeechAudioBufferRecognitionRequest? { didSet { sink = request } }

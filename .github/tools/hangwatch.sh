@@ -41,6 +41,20 @@ for l in blk.split('\n'):
     mm=re.match(r'^[\s+!:|]*(\d+) __CFRunLoopServiceMachPort',l)
     if mm: idle+=int(mm.group(1))
 if total<=0 or idle>=total*0.5: sys.exit(1)
+def most(pat):
+    n=0
+    for l in blk.split('\n'):
+        mm=re.match(r'^[\s+!:|]*(\d+) '+pat,l)
+        if mm: n=max(n,int(mm.group(1)))
+    return n
+busy=total-idle
+# 5 Dec: two kinds of "busy" are not the app. (1) The UI-test framework evaluating a query runs on the app's main thread
+# (__XCTPerformOnMainRunLoop); a person's phone never runs it. (2) A cold start in the simulator, loading libraries under
+# Xcode's main-thread checker (dyld initialisers). Both are kept and labelled so they are seen, but neither is a freeze.
+if max(most(r'__XCTPerformOnMainRunLoop_block_invoke'),most(r'.*_accessibilityUserTestingSnapshot'))>=busy*0.5:
+    print("TEST|UI test reading the screen (XCTest query), not app code"); sys.exit(0)
+if max(most(r'dyld4::Loader::runInitializersBottomUp'),most(r'__library_initializer'),most(r'.*_accessibilityInit\]'),most(r'dyld4::prepare'),most(r'map_images'))>=busy*0.5:
+    print("TEST|cold start loading libraries in the simulator, not app code"); sys.exit(0)
 c=collections.Counter()
 for l in blk.split('\n'):
     mm=re.match(r'^[\s+!:|]*(\d+) (.+?)\s+\(in HandyTools[^)]*\)',l)
@@ -55,9 +69,10 @@ PY
     then
       # One busy second is a stutter (kept as SLOW| for reading); busy again on the next look, ~4 s later, is a freeze.
       n=$((n+1)); cp /tmp/hs.txt "hangs/hang-$(date +%H%M%S)-$n.txt"
-      if [ "$prev" = "$pid" ]; then echo "HANG| main thread stuck at $(date +%T) (sample $n): $where"; snapshot; last_pub=$(date +%s)
+      if [ "${where#TEST|}" != "$where" ]; then echo "NOTE| main thread busy at $(date +%T) (sample $n): ${where#TEST|}"; prev=""
+      elif [ "$prev" = "$pid" ]; then echo "HANG| main thread stuck at $(date +%T) (sample $n): $where"; snapshot; last_pub=$(date +%s)
       else echo "SLOW| main thread busy at $(date +%T) (sample $n): $where"; fi
-      prev=$pid
+      [ "${where#TEST|}" = "$where" ] && prev=$pid
       [ $n -ge 60 ] && exit 0
     else
       prev=""

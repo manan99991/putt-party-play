@@ -442,8 +442,19 @@ private struct LiveScanner: UIViewControllerRepresentable {
 /// in plain words, and an Open button that becomes "Open anyway" when something looks off.
 struct LinkSafetyPanel: View {
     let url: URL
+    /// Worked out off the main thread once per address (5 Dec: the check ran in body on every redraw and froze the screen).
+    @State private var checked: ScamAnalyzer.LinkVerdict?
     var body: some View {
-        let v = ScamAnalyzer.verdict(for: url)
+        Group {
+            if let v = checked { panel(v) }
+            else { ProgressView().frame(maxWidth: .infinity, minHeight: 60) }
+        }
+        .task(id: url) {
+            let u = url
+            checked = await Task.detached(priority: .userInitiated) { ScamAnalyzer.remembered(for: u) }.value
+        }
+    }
+    @ViewBuilder private func panel(_ v: ScamAnalyzer.LinkVerdict) -> some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(L("Goes to")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)

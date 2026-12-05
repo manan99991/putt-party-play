@@ -377,6 +377,7 @@ jobs:
           grep -E "error:|Test Case .*failed|failed - " test.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
           kill "$(cat hangwatch.pid)" 2>/dev/null || true
           grep "^SLOW|" hangwatch.log 2>/dev/null | head -10 | sed 's/^SLOW| /::warning::The app stuttered — /' || true
+          grep "^NOTE|" hangwatch.log 2>/dev/null | head -5 | sed 's/^NOTE| /::notice::Not the app (test tool or simulator start) — /' || true
           # The app must never freeze: any sample of a stuck main thread fails the part, with the code it was in.
           if grep -q "^HANG|" hangwatch.log 2>/dev/null; then
             grep "^HANG|" hangwatch.log | head -20 | sed 's/^HANG| /::error::The app froze — /'
@@ -485,6 +486,7 @@ jobs:
             2>&1 | tee realinput.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (EXECUTE )?(SUCCEEDED|FAILED)|REALINPUT|TOOLINPUT|RESULTPAGE|WAYSOUT\||DIAG\|" || true
           kill "$(cat hangwatch.pid)" 2>/dev/null || true
           grep "^SLOW|" hangwatch.log 2>/dev/null | head -10 | sed 's/^SLOW| /::warning::The app stuttered — /' || true
+          grep "^NOTE|" hangwatch.log 2>/dev/null | head -5 | sed 's/^NOTE| /::notice::Not the app (test tool or simulator start) — /' || true
           if grep -q "^HANG|" hangwatch.log 2>/dev/null; then
             grep "^HANG|" hangwatch.log | head -20 | sed 's/^HANG| /::error::The app froze — /'
             exit 1

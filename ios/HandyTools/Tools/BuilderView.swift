@@ -470,7 +470,9 @@ struct BuilderView: View {
     @State private var ask = ""
     /// The ask box's mic: say what you want instead of typing it (on the phone only).
     @StateObject private var askVoice = SpeechStream()
-    private var canDictate: Bool { SFSpeechRecognizer(locale: askVoice.locale)?.supportsOnDeviceRecognition ?? false }
+    /// 5 Dec (Home froze in every test group, stack in sayField → canDictate): this made a speech recogniser, a slow
+    /// system call, on every redraw of Home. It is now worked out once per language, off the main thread, and kept.
+    @State private var canDictate = false
     @State private var planning = false
     @State private var sheets: [RunningList.Sheet] = RunningList.all()
     @State private var showSheets = false
@@ -1011,7 +1013,7 @@ struct BuilderView: View {
         // One Home, never several drawn copies (4 Dec: ViewThatFits kept a hidden copy of every size, so a tap or the
         // keyboard could land on a copy that isn't on screen, and the say-it box lost focus when the keyboard switched sizes).
         return FitSteps(steps: [(1.1, false), (1.0, false), (0.94, false), (0.88, false), (0.82, false), (0.88, true), (0.8, true)],
-                        minScale: 0.7, resetKey: "\(ask.isEmpty)|\(shownCards.count)|\(builtIn != nil)|\(note ?? "")") { k, compact in
+                        minScale: 0.7, resetKey: "\(ask.isEmpty)|\(shownCards.count)|\(builtIn != nil)|\(note ?? "")|\(canDictate)") { k, compact in
             pad(AnyView(homeFace(k, compact: compact)))
         }
         .frame(maxHeight: .infinity, alignment: .top)
@@ -1020,6 +1022,10 @@ struct BuilderView: View {
         .onAppear { refreshClipKind() }
         .onChange(of: scenePhase) { _, p in if p == .active { refreshClipKind(); Task { await loadForYou() } } }
         .task { await loadForYou() }
+        .task(id: askVoice.locale.identifier) {
+            let id = askVoice.locale.identifier
+            canDictate = await Task.detached(priority: .utility) { SpeechStream.canDictateOnDevice(id) }.value
+        }
         .onReceive(NotificationCenter.default.publisher(for: UIPasteboard.changedNotification)) { _ in refreshClipKind() }
     }
 
@@ -4005,13 +4011,12 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         busy = true; result = nil; message = nil; report = nil; batch = []; outbox = nil; progressValue = 0; watchLine = nil
         // The photo as it came in, for the before/after on the finish. A picture handed over in memory (shared, pasted)
         // is kept as a JPEG of the same pixels.
-        if case .file(let d, let e) = input, ChainPayload.isPhoto(e) { originalPhoto = d }
-        else if case .image(let img) = input { originalPhoto = img.jpegData(compressionQuality: 0.95) }
-        else { originalPhoto = nil }
-        passportSource = chain.steps.last?.block == .passportPhoto ? ToolHandoff.image(input) : nil
-        inputPhoto = ToolHandoff.image(input)
+        // Decoding and re-encoding the photo happens off the main thread at the start of the run (5 Dec: three decodes and
+        // a JPEG encode here froze the screen the moment Run was tapped, stack in go → ToolHandoff.image).
+        originalPhoto = nil; inputPhoto = nil; passportSource = nil; boardSource = nil
+        let wantsPassport = chain.steps.last?.block == .passportPhoto
+        let wantsBoard = chain.steps.map(\.block) == [.readText, .actionItems] && chain.finish == nil
         if case .video(let u) = input { inputVideo = u } else { inputVideo = nil }
-        boardSource = chain.steps.map(\.block) == [.readText, .actionItems] && chain.finish == nil ? ToolHandoff.image(input) : nil
         // A spoken recording is transcribed on the phone — that takes roughly as long as the clip, so
         // say what's happening rather than showing a bare spinner on a long meeting recording.
         if case let .file(_, ext) = input, ["m4a", "mp3", "wav", "aiff", "aifc", "caf", "aac", "m4b", "flac", "ogg"].contains(ext.lowercased()) {
@@ -4022,6 +4027,16 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         let multiStep = tool.steps.count > 1
         let name = chain.name
         runTask = Task {
+            let (pic, original) = await Task.detached(priority: .userInitiated) { () -> (UIImage?, Data?) in
+                let pic = ToolHandoff.image(input)
+                if case .file(let d, let e) = input, ChainPayload.isPhoto(e) { return (pic, d) }
+                if case .image(let img) = input { return (pic, img.jpegData(compressionQuality: 0.95)) }
+                return (pic, nil)
+            }.value
+            if Task.isCancelled { return }
+            originalPhoto = original; inputPhoto = pic
+            passportSource = wantsPassport ? pic : nil
+            boardSource = wantsBoard ? pic : nil
             // Completion keeps the job alive if the user switches away and notifies them when it's done.
             let rep = await Completion.run(name, ok: { $0.completed || $0.result != nil }, body: { ChainRunView.notificationLine($0) }, open: "results") {
                 await ChainRunner.runReport(tool, input: input)
@@ -4238,6 +4253,7 @@ struct FitSteps<Content: View>: View {
     /// The last step's scale; nil until a measure at scale 1 has been taken.
     @State private var scale: CGFloat?
     @State private var regrow = 0
+    @State private var refits = 0
     var body: some View {
         GeometryReader { g in
             let i = min(step, steps.count - 1)
@@ -4254,7 +4270,15 @@ struct FitSteps<Content: View>: View {
             .scrollDismissesKeyboard(.interactively)
             .onPreferenceChange(ShrinkHeightKey.self) { h in
                 guard abs(h - natural) > 0.5 else { return }
-                natural = h; settle(g.size.height)
+                natural = h
+                // Content that grew after the scale was set (a card or the mic arriving late) would leave Home a few
+                // points too tall and scrolling: measure again at scale 1, a bounded number of times so it can't cycle.
+                if let sc = scale, natural * sc > g.size.height + 1, sc > minScale, refits < 3 {
+                    // Set directly (dropping to nil would wait for a re-measure that never comes if nothing rewraps).
+                    refits += 1; scale = max(minScale, g.size.height / natural)
+                    return
+                }
+                settle(g.size.height)
             }
             .onChange(of: g.size.height, initial: true) { _, r in
                 let grew = room > 0 && r > room + 1   // the first measure is not "growing"
@@ -4274,7 +4298,7 @@ struct FitSteps<Content: View>: View {
             .onChange(of: resetKey) { restart() }
         }
     }
-    private func restart() { step = 0; scale = nil }
+    private func restart() { step = 0; scale = nil; refits = 0 }
     private func settle(_ r: CGFloat) {
         guard natural > 0, r > 0 else { return }
         if step < steps.count - 1 {

@@ -96,6 +96,17 @@ offline, backgrounded. "Gracefully" is the bar: never a dead end, never a crash,
     memoise per screen (5 Dec: SmartPapersReview copied each PDF in body to feed ShareLink; GuideView re-sorted every
     tool and flow on every redraw).
 
+33. No system object is made inside a computed property a view reads: `SFSpeechRecognizer(...)`, `CNContactStore()`,
+    `EKEventStore()`, `AVAudioSession` queries, a link/scam check, a drawn sample image. A `var x: Bool { … }` on a view
+    runs on every redraw (5 Dec: Home's `canDictate` made a speech recogniser per redraw to decide whether to show the
+    mic, an XPC round trip each time, and it was the HANG in every test group). Work it out once in `.task(id:)`, off
+    main, keep it in `@State`, and keep a per-key memo in the engine (`SpeechStream.canDictateOnDevice`,
+    `ScamAnalyzer.remembered`, `SampleAssets.photo`).
+34. Read the freeze report, don't count it. The checker now separates the app's own work (SLOW/HANG, which fail the run)
+    from the UI-test framework reading the screen (XCTest queries and accessibility snapshots run on the app's main
+    thread) and simulator cold-start loading (NOTE). Before 5 Dec those were reported as "system code only" freezes and
+    hid the real one. A HANG that names only system code still counts: follow the heaviest path to the last app frame.
+
 ---
 
 ### Review-to-test traceability (already pinned in `ReviewRegressionTests.swift`)

@@ -742,8 +742,8 @@ struct CelebrateView: View {
         gen.appliesPreferredTrackTransform = true; gen.maximumSize = CGSize(width: 360, height: 360)
         let secs = (try? await asset.load(.duration).seconds) ?? 1
         let frame = try? await gen.image(at: CMTime(seconds: min(1, secs / 3), preferredTimescale: 600)).image
-        let spot = Celebrate.clearSpot(in: frame)
-        let kept = CelebrateDraft.keep(url)
+        // Off the main thread (5 Dec: finding the caption spot and copying the video froze the screen after a take).
+        let (spot, kept) = await Task.detached(priority: .userInitiated) { (Celebrate.clearSpot(in: frame), CelebrateDraft.keep(url)) }.value
         await MainActor.run {
             source = kept.map { CelebrateDraft.folder.appendingPathComponent($0) } ?? url; aspect = shape; resultURL = nil; poster = frame; rolling = false; duration = max(1, secs); thumbs = [:]; beats = []
             caption.center = spot

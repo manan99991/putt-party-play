@@ -117,7 +117,7 @@ struct QRPreviewSheet: View {
 
             if let url = content.url {
                 // Checked on the phone before anything opens: who really owns the site, and any warning signs.
-                let v = ScamAnalyzer.verdict(for: url)
+                let v = ScamAnalyzer.remembered(for: url)
                 VStack(alignment: .leading, spacing: 4) {
                     Label("\(L("Goes to")) \(v.owner)", systemImage: v.risky ? "exclamationmark.triangle.fill" : (v.knownSafe ? "checkmark.shield.fill" : "globe"))
                         .font(HandyFont.bodyStrong).foregroundStyle(v.risky ? HandyColor.danger : (v.knownSafe ? HandyColor.success : HandyColor.textPrimary))

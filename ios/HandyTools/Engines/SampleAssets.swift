@@ -6,7 +6,20 @@ import UniformTypeIdentifiers
 /// Deterministic sample inputs for UI tests and screenshots (`-sample` launch flag): a photo with a
 /// face-like subject and text, a pair of overlapping screenshots, a receipt, a short movie.
 enum SampleAssets {
+    /// Drawn once per size and kept (5 Dec: tests froze because the camera button and batch runs redrew a 1200×1600
+    /// photo on the main thread every time a screen refreshed).
     static func photo(_ size: CGSize = CGSize(width: 1200, height: 1600)) -> UIImage {
+        let key = "\(Int(size.width))x\(Int(size.height))"
+        photoLock.lock(); defer { photoLock.unlock() }
+        if let p = photoMemo[key] { return p }
+        let p = drawPhoto(size)
+        if photoMemo.count > 40 { photoMemo.removeAll() }
+        photoMemo[key] = p
+        return p
+    }
+    nonisolated(unsafe) private static var photoMemo: [String: UIImage] = [:]
+    private static let photoLock = NSLock()
+    private static func drawPhoto(_ size: CGSize) -> UIImage {
         let fmt = UIGraphicsImageRendererFormat.default(); fmt.scale = 1
         return UIGraphicsImageRenderer(size: size, format: fmt).image { c in
             let cg = c.cgContext

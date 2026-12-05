@@ -198,6 +198,20 @@ extension ScamAnalyzer {
         var risky: Bool { !issues.isEmpty }
     }
 
+    /// The verdict, worked out once per address and kept (5 Dec: LinkSafetyPanel and the QR preview ran the full check in
+    /// their view body, on every redraw). Views call this; it is safe off the main thread.
+    static func remembered(for url: URL) -> LinkVerdict {
+        let key = url.absoluteString
+        verdictLock.lock()
+        if let v = verdictMemo[key] { verdictLock.unlock(); return v }
+        verdictLock.unlock()
+        let v = verdict(for: url)
+        verdictLock.lock(); if verdictMemo.count > 200 { verdictMemo.removeAll() }; verdictMemo[key] = v; verdictLock.unlock()
+        return v
+    }
+    nonisolated(unsafe) private static var verdictMemo: [String: LinkVerdict] = [:]
+    private static let verdictLock = NSLock()
+
     static func verdict(for url: URL) -> LinkVerdict {
         let host = url.host?.lowercased() ?? ""
         let labels = host.split(separator: ".").map(String.init)
