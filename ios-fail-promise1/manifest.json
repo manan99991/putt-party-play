@@ -5,149 +5,77 @@
         "configurationName" : "Test Scheme Action",
         "deviceId" : "DCDCF35C-0201-463A-89F5-A1BD72100DF3",
         "deviceName" : "iPhone 17",
-        "exportedFileName" : "AC4216C1-7C9E-4AC4-9ADE-0497DD0CB48E.txt",
+        "exportedFileName" : "F2C8B275-0786-423A-9608-0EB0FE820662",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"describe-field\" Any`_0_03F7C258-9290-4C05-8BA4-01AABD146944.txt",
-        "timestamp" : 1796426804.037
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-05 at 12.35.02 AM",
+        "timestamp" : 1796430902.829
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "DCDCF35C-0201-463A-89F5-A1BD72100DF3",
         "deviceName" : "iPhone 17",
-        "exportedFileName" : "4C8447AB-1B22-4510-A7E7-F29ADB13A716",
+        "exportedFileName" : "4D50E829-0CE1-4C3E-9434-C0936E7722FD",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "UI Snapshot 2026-12-04 at 11.26.19 PM",
-        "timestamp" : 1796426779.805
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-05 at 12.35.03 AM",
+        "timestamp" : 1796430903.201
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "DCDCF35C-0201-463A-89F5-A1BD72100DF3",
         "deviceName" : "iPhone 17",
-        "exportedFileName" : "82792354-7E16-400B-80B2-5E72DB6151F8",
+        "exportedFileName" : "80E202AE-CE10-482F-93B3-CAA0A6E83223",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Synthesized Event 2026-12-04 at 11.26.20 PM",
-        "timestamp" : 1796426780.226
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-05 at 12.34.57 AM",
+        "timestamp" : 1796430897.006
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "DCDCF35C-0201-463A-89F5-A1BD72100DF3",
         "deviceName" : "iPhone 17",
-        "exportedFileName" : "D68AE935-E7AB-42C5-88CB-5D42B98F5051",
+        "exportedFileName" : "4BEFB5B6-5DB7-419E-937F-B017DAF53BFF",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "UI Snapshot 2026-12-04 at 11.26.05 PM",
-        "timestamp" : 1796426765.39
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-05 at 12.34.57 AM",
+        "timestamp" : 1796430897.572
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "DCDCF35C-0201-463A-89F5-A1BD72100DF3",
         "deviceName" : "iPhone 17",
-        "exportedFileName" : "04B52CA6-75D2-422A-B961-1F9B6DCFEB80",
+        "exportedFileName" : "DB5DC319-3DC7-49F8-A67A-7C61D1C6A587",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Synthesized Event 2026-12-04 at 11.26.05 PM",
-        "timestamp" : 1796426765.712
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-05 at 12.34.52 AM",
+        "timestamp" : 1796430892.081
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "DCDCF35C-0201-463A-89F5-A1BD72100DF3",
         "deviceName" : "iPhone 17",
-        "exportedFileName" : "C87C3C62-A923-43FE-AF41-3E7643E0E20E.txt",
+        "exportedFileName" : "9E757FE9-1BDB-4A16-997D-DE0A25E0DCF2",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "App UI hierarchy for com.tenzy_0_0F966A0F-697B-4C0A-960F-065BCF99C33B.toolkit",
-        "timestamp" : 1796426765.265
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-05 at 12.34.52 AM",
+        "timestamp" : 1796430892.704
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "DCDCF35C-0201-463A-89F5-A1BD72100DF3",
         "deviceName" : "iPhone 17",
-        "exportedFileName" : "A277BA1F-3AEB-49DB-A10D-906EEDFCC38C",
+        "exportedFileName" : "C3F8E357-D15F-420D-B452-E5EC0B4299B4.mp4",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "UI Snapshot 2026-12-04 at 11.26.05 PM",
-        "timestamp" : 1796426765.266
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-05 at 12.34.06 AM.mp4",
+        "timestamp" : 1796430846.273
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "DCDCF35C-0201-463A-89F5-A1BD72100DF3",
         "deviceName" : "iPhone 17",
-        "exportedFileName" : "87EA4B06-2423-4607-A648-5F634326EFED.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"describe-field\" Any`_0_2A843EA1-017C-402A-AEA2-F1167BA8D3B7.txt",
-        "timestamp" : 1796426764.99
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "DCDCF35C-0201-463A-89F5-A1BD72100DF3",
-        "deviceName" : "iPhone 17",
-        "exportedFileName" : "578558CB-66DA-4748-8A10-1ACC1D4B9374.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"describe-field\" Any`_0_23C4CBEB-00EF-4BC5-975C-A4C8ED70F54F.txt",
-        "timestamp" : 1796426764.059
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "DCDCF35C-0201-463A-89F5-A1BD72100DF3",
-        "deviceName" : "iPhone 17",
-        "exportedFileName" : "F8E636ED-5AF8-482D-9F4E-C5EA06FD284D.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"describe-field\" Any`_0_24F5FAF7-2107-4D20-988D-5F6DACD4A145.txt",
-        "timestamp" : 1796426763.093
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "DCDCF35C-0201-463A-89F5-A1BD72100DF3",
-        "deviceName" : "iPhone 17",
-        "exportedFileName" : "67DA8C74-BEB7-4AE3-BE67-A89A5249EF4F.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"describe-field\" Any`_0_6344A410-656B-4672-A545-DEF96C7605E9.txt",
-        "timestamp" : 1796426762
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "DCDCF35C-0201-463A-89F5-A1BD72100DF3",
-        "deviceName" : "iPhone 17",
-        "exportedFileName" : "AA08F1B4-B9A4-4F59-9AE7-C038F8B28CCE.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"describe-field\" Any`_0_B71B982E-AEB7-42FE-A450-2FC50316BC06.txt",
-        "timestamp" : 1796426761.016
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "DCDCF35C-0201-463A-89F5-A1BD72100DF3",
-        "deviceName" : "iPhone 17",
-        "exportedFileName" : "5C9604E9-D534-4737-B9B4-3493F62647C0.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"describe-field\" Any`_0_55F494B2-B8F3-4FC9-BAD5-6D35395DF193.txt",
-        "timestamp" : 1796426760.291
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "DCDCF35C-0201-463A-89F5-A1BD72100DF3",
-        "deviceName" : "iPhone 17",
-        "exportedFileName" : "E3AC5E41-A893-45B0-89D8-A060B6509820",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Synthesized Event 2026-12-04 at 11.25.46 PM",
-        "timestamp" : 1796426746.954
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "DCDCF35C-0201-463A-89F5-A1BD72100DF3",
-        "deviceName" : "iPhone 17",
-        "exportedFileName" : "1F3AB855-CC2C-4C48-9CFF-BF417F674F50.mp4",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Screen Recording 2026-12-04 at 11.25.28 PM.mp4",
-        "timestamp" : 1796426728.656
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "DCDCF35C-0201-463A-89F5-A1BD72100DF3",
-        "deviceName" : "iPhone 17",
-        "exportedFileName" : "4D3C31AF-4EF5-4067-A089-33848C350204.txt",
+        "exportedFileName" : "4048A723-BA0A-4B28-9CAC-6E1249F5A3DE.txt",
         "isAssociatedWithFailure" : true,
-        "suggestedHumanReadableName" : "Spindump_0_61AFE202-D6B6-49E0-83CF-64A7ABB8AFC7.txt",
-        "timestamp" : 1796427088.337
+        "suggestedHumanReadableName" : "Spindump_0_9D43646B-4896-4409-989A-F00DA8A5265D.txt",
+        "timestamp" : 1796431140.848
       }
     ],
-    "testIdentifier" : "PromiseTests/testEveryHomeTileOpensItsTool()",
-    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsUITests/PromiseTests/testEveryHomeTileOpensItsTool"
+    "testIdentifier" : "PromiseTests/testBusinessCardsAutorunSavesTheContact()",
+    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsUITests/PromiseTests/testBusinessCardsAutorunSavesTheContact"
   },
   {
     "attachments" : [
@@ -155,28 +83,61 @@
         "configurationName" : "Test Scheme Action",
         "deviceId" : "DCDCF35C-0201-463A-89F5-A1BD72100DF3",
         "deviceName" : "iPhone 17",
-        "exportedFileName" : "0C120FE6-202F-4530-B59D-F810BA1855AE.png",
+        "exportedFileName" : "A6C1359C-8C60-4E5C-B9EC-7F74CD67292E",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "table-csv round 1 — after closing_0_7C24C900-DA30-420D-AE05-F5A6175BE8BF.png",
-        "timestamp" : 1796427449.839
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-05 at 12.45.51 AM",
+        "timestamp" : 1796431551.034
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "DCDCF35C-0201-463A-89F5-A1BD72100DF3",
         "deviceName" : "iPhone 17",
-        "exportedFileName" : "BE1D0EFF-5568-411D-8FA5-E63047B1C4A3.png",
+        "exportedFileName" : "4012CF25-C352-4546-B678-CDB6428E5F26",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "table-csv round 1 — share open_0_BD584ADA-3DB0-486E-B5D1-49C2C580A99B.png",
-        "timestamp" : 1796427428.254
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-05 at 12.45.51 AM",
+        "timestamp" : 1796431551.515
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "DCDCF35C-0201-463A-89F5-A1BD72100DF3",
         "deviceName" : "iPhone 17",
-        "exportedFileName" : "F8584C45-48E1-493E-B77A-05E68625C672.png",
+        "exportedFileName" : "1BB9318A-E80C-4C54-8BD5-139D5743F83C.mp4",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "table result_0_0A60F4CE-0EEF-49BD-A316-5C35E6424101.png",
-        "timestamp" : 1796427405.868
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-05 at 12.45.11 AM.mp4",
+        "timestamp" : 1796431511.093
+      }
+    ],
+    "testIdentifier" : "PromiseTests/testHomeFitsOnOneScreenWithoutScrolling()",
+    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsUITests/PromiseTests/testHomeFitsOnOneScreenWithoutScrolling"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DCDCF35C-0201-463A-89F5-A1BD72100DF3",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "BAC45D4B-225C-4CFA-86E5-962F62FE8644.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "table-csv round 1 — after closing_0_FA189CD6-406B-4F3F-8BFA-86482E61C8C5.png",
+        "timestamp" : 1796431831.999
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DCDCF35C-0201-463A-89F5-A1BD72100DF3",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "B0EF4CD8-E358-4840-8395-79BC5700095A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "table-csv round 1 — share open_0_B2723072-BE72-435B-B28A-7971BC666FDE.png",
+        "timestamp" : 1796431810.807
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DCDCF35C-0201-463A-89F5-A1BD72100DF3",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "FC4C2F71-494F-4B8F-A8DC-14ADB6E28843.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "table result_0_51A8E2C6-FC0E-4B5C-90E1-ECBB1E9EDF03.png",
+        "timestamp" : 1796431798.762
       }
     ],
     "testIdentifier" : "PromiseTests/testTableShareLinkTheOldWay()",
