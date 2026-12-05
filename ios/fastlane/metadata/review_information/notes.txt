@@ -16,7 +16,7 @@ PERMISSIONS (all processed on-device; nothing is uploaded)
 - Photos: Cleaner, Photo Studio, Privacy Scrubber, Search My Photos and autoruns the user switches on read photos on-device only.
 - Media & Apple Music: Animate's "Add music" lists songs on the phone that aren't copy-protected, to put under a video. Read on-device.
 - Motion: the level, compass and sensors inside Measure; telling when a drive ends for automatic parking (if switched on).
-- Location (When In Use only, never Always): compass, altitude, GPS Dashboard, parked car, Morning Summary weather (WeatherKit), travel times (Apple Maps), arrival reminders (iOS).
+- Location (When In Use): compass, altitude, GPS Dashboard, parked car, Morning Summary weather (WeatherKit), travel times (Apple Maps), arrival reminders (iOS). Always is asked only for one opt-in feature, below.
 - Speech Recognition: Voice to Notes, Translate's voice mode and the voice-memo autorun transcribe on-device.
 - Background audio: Rest plays sleep sounds (or listens for snoring), only after the user taps start.
 - Face ID: unlocks the private Vault.
@@ -25,7 +25,7 @@ PERMISSIONS (all processed on-device; nothing is uploaded)
 - Network: See & Read, "Read the page at a link" and Price Watch fetch only pages the user gives.
 - Calendar: plans open the system's own event editor (EKEventEditViewController); nothing is read.
 
-BACKGROUND LOCATION: only for GPS Dashboard > "Save my spot automatically", off by default. The user switches it on in the app; Tenzy then keeps a When In Use background session (CLBackgroundActivitySession, blue indicator shown). Cell-level accuracy off the road, GPS only while driving; when the user gets out, the spot is saved on the phone with a notification. Nothing is uploaded. To test: GPS Dashboard > switch on > Test run.
+BACKGROUND LOCATION (Always): only for GPS Dashboard > Find my car > "Save my spot automatically", off by default. Tenzy never asks for Always at launch or anywhere else: only when the user switches that on, iOS first asks While Using, then Always once (the purpose string says why). With Always, iPhone wakes Tenzy on significant location changes and visits, GPS runs only while driving, and when the user parks the spot is saved on the phone with a notification. No location indicator is held, nothing is uploaded. If Always is declined, nothing runs in the background and Tenzy does not ask again; the user saves the spot with one tap instead. To test: GPS Dashboard > Find my car > switch on "Save my spot automatically" > Test run.
 OUTSIDE THE APP: Controls and the Shortcuts action "Save Where I Parked" (CarPlay/Bluetooth automation) open Tenzy and work in the foreground. The parking meter is a local Live Activity.
 
 No ads, no advertising SDK, no IDFA, no ATT prompt. AI tools use Apple's Foundation Models on supported devices and fall back elsewhere. No data is collected; everything runs on the device.

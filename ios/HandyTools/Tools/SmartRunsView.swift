@@ -370,8 +370,12 @@ struct SmartRunsView: View {
                 note = L("Tenzy needs Contacts access to back them up — allow it in Settings › Apps › Tenzy › Contacts."); return
             }
         } else if on, k == .drives {
-            // Drives come from Find my car's drive detection: switching this on switches that on too.
-            if !AutoPark.isOn { AutoPark.shared.turnOn() }
+            // Drives come from Find my car's drive detection. The Always location prompt is only ever shown from Find my
+            // car's own switch (Manan, 5 Dec; App Review), so here we point there instead of asking.
+            if !AutoPark.isOn {
+                note = L("Drives come from Find my car. Switch on “Save my spot automatically” in GPS Dashboard first.")
+                return
+            }
         } else if on {
             guard await photosOK() else { return }
             let granted = (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge])) ?? false
