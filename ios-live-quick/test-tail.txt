@@ -1,40 +1,40 @@
-    t =    24.34s     Wait for com.tenzy.toolkit to idle
-    t =    24.63s     Find the "trailer-title" TextField
-    t =    24.81s     Check for interrupting elements affecting "trailer-title" TextField
-    t =    24.90s     Synthesize event
-    t =    25.34s     Wait for com.tenzy.toolkit to idle
-    t =    25.50s Waiting 30.0s for "trailer-make" Button to exist
-    t =    26.58s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-make" Button`
-    t =    26.58s         Checking existence of `"trailer-make" Button`
-    t =    26.63s Checking existence of `"trailer-make" Button`
-    t =    26.67s Find the "trailer-make" Button
-    t =    27.76s Tap "trailer-make" Button
-    t =    27.76s     Wait for com.tenzy.toolkit to idle
-    t =    27.77s     Find the "trailer-make" Button
-    t =    27.83s     Check for interrupting elements affecting "trailer-make" Button
-    t =    27.89s     Synthesize event
-    t =    28.23s     Wait for com.tenzy.toolkit to idle
-    t =    28.28s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|0 s and still waiting
-    t =    38.55s Checking existence of `"trailer-result" Any`
-    t =    48.70s Checking existence of `"trailer-result" Any`
-    t =    58.91s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|30 s and still waiting
-    t =    69.23s Checking existence of `"trailer-result" Any`
-    t =    79.39s Checking existence of `"trailer-result" Any`
-    t =    89.57s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|61 s and still waiting
-    t =    99.75s Checking existence of `"trailer-result" Any`
-    t =   109.84s Checking existence of `"trailer-result" Any`
-    t =   120.07s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|91 s and still waiting
-    t =   130.22s Checking existence of `"trailer-result" Any`
-    t =   140.40s Checking existence of `"trailer-result" Any`
-    t =   150.55s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|122 s and still waiting
-    t =   160.72s Checking existence of `"trailer-result" Any`
-    t =   170.85s Checking existence of `"trailer-result" Any`
-    t =   181.02s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|152 s and still waiting
-    t =   191.16s Checking existence of `"trailer-result" Any`
-    t =   201.33s Checking existence of `"trailer-result" Any`
+    t =   213.31s     Synthesize event
+    t =   213.67s     Wait for com.tenzy.toolkit to idle
+    t =   213.67s Checking existence of `"post-open" Button`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
+    t =   223.76s Checking existence of `"post-open" Button`
+    t =   233.95s Checking existence of `"post-open" Button`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|found after 20 s
+    t =   234.16s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]' passed (236.183 seconds).
+Test Suite 'CameraButtonTests' failed at 2026-12-05 04:19:24.075.
+	 Executed 16 tests, with 1 failure (0 unexpected) in 1000.366 (1000.404) seconds
+Test Suite 'LiveToolTests' started at 2026-12-05 04:19:24.079.
+Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' started.
+    t =     0.00s Start Test at 2026-12-05 04:19:24.082
+    t =     0.12s Set Up
+    t =     0.14s Open com.tenzy.toolkit
+    t =     0.14s     Launch com.tenzy.toolkit
+    t =     0.14s         Terminate com.tenzy.toolkit:67407
+2026-12-05 04:19:25.319 xcodebuild[7584:27185] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 04:19:25.319 xcodebuild[7584:27185] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.80s         Setting up automation session
+    t =    12.40s         Wait for com.tenzy.toolkit to idle
+<unknown>:0: warning: -[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing] :     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    19.68s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    23.69s Get number of matches for: Descendants matching type Any
+    t =    24.18s Terminate com.tenzy.toolkit:73524
+    t =    25.21s Open com.tenzy.toolkit
+2026-12-05 04:19:49.291 xcodebuild[7584:27185] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 04:19:49.291 xcodebuild[7584:27185] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    25.21s     Launch com.tenzy.toolkit
+    t =    26.18s         Setting up automation session
+    t =    34.49s         Wait for com.tenzy.toolkit to idle
+    t =    40.22s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    44.22s Get number of matches for: Descendants matching type Any
+    t =    44.79s Terminate com.tenzy.toolkit:74389
+    t =    45.80s Open com.tenzy.toolkit
+    t =    45.80s     Launch com.tenzy.toolkit
+2026-12-05 04:20:09.909 xcodebuild[7584:27185] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 04:20:09.909 xcodebuild[7584:27185] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    46.86s         Setting up automation session
