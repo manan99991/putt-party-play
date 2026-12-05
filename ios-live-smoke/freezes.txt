@@ -1,3 +1,0 @@
-SLOW| main thread busy at 00:35:45 (sample 1): 100% busy in: system code only
-SLOW| main thread busy at 00:51:32 (sample 2): 55% busy in: closure #1 in FitSteps.body.getter | closure #1 in closure #1 in FitSteps.body.getter | closure #2 in BuilderView.homeBody.getter | BuilderView.homeFace(_:compact:)
-SLOW| main thread busy at 00:51:50 (sample 3): 100% busy in: destroy for FitSteps | __swift_closure_destructor.106 | outlined consume of StateObject<SpeechStream>.Storage | SpeechStream.__deallocating_deinit
