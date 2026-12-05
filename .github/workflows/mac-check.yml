@@ -7,8 +7,12 @@ on:
 jobs:
   check:
     runs-on: [self-hosted, tenzy-mac]
-    timeout-minutes: 10
+    timeout-minutes: 120
     steps:
+      - name: Get the iPhone simulator (once)
+        run: |
+          xcodebuild -runFirstLaunch || true
+          xcrun simctl list runtimes | grep -q iOS || xcodebuild -downloadPlatform iOS
       - name: What this Mac has
         run: |
           sw_vers; uname -m; sysctl -n hw.memsize
