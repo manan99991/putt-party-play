@@ -77,9 +77,9 @@ private struct HowToPlayer: View {
             }
             .padding(HandySpacing.s16).accessibilityIdentifier("howto-done")
         }
-        .onAppear {
+        .task {
             guard let u = video.url else { return }
-            let p = AVPlayer(url: u); p.isMuted = true; player = p; p.play()
+            let p = await AVPlayer.loaded(u); p.isMuted = true; player = p; p.play()
         }
         .onDisappear { player?.pause() }
     }

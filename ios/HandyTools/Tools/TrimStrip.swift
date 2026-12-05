@@ -148,7 +148,7 @@ struct PartPicker: View {
             }
         }
         .cardStyle(padding: HandySpacing.s12)
-        .onAppear { player = AVPlayer(url: url) }
+        .task { player = await AVPlayer.loaded(url) }
         .onChange(of: end) { _, v in if v - start > maxSeconds { start = max(0, v - maxSeconds) } }
         .onChange(of: start) { _, v in if end - v > maxSeconds { end = min(length, v + maxSeconds) } }
         .onDisappear { player?.pause() }

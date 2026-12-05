@@ -113,6 +113,11 @@ offline, backgrounded. "Gracefully" is the bar: never a dead end, never a crash,
     proxy. Keep the size in `@State` from `onChange(of: g.size…, initial: true)` and read that (5 Dec: Home sat on its
     roomiest step, 757 pt tall in 725 pt of room, and scrolled, because the fit logic saw a stale height and did nothing).
     When a layout test fails, make the view say why (a UI-test-only readout of its state) before guessing at a fix.
+37. A view that shows a clip gets its player from `await AVPlayer.loaded(url)`, never `AVPlayer(url:)` in onAppear/task
+    (5 Dec: 87% of a second on the main thread each time the video result card appeared).
+38. Test machines keep state now (Manan's Mac mini runs the tests, 5 Dec): every test part erases its simulator first, and
+    no test may rely on "once per install" seeding or a previous part's data. The freeze checker counts a HANG only when
+    the main thread never waited for input in two looks in a row; a launch's first 5 s is the simulator, not the app.
 
 ---
 

@@ -53,6 +53,15 @@ busy=total-idle
 # Xcode's main-thread checker (dyld initialisers). Both are kept and labelled so they are seen, but neither is a freeze.
 if max(most(r'__XCTPerformOnMainRunLoop_block_invoke'),most(r'.*_accessibilityUserTestingSnapshot'))>=busy*0.5:
     print("TEST|UI test reading the screen (XCTest query), not app code"); sys.exit(0)
+# 5 Dec (Mac mini): the first seconds after a launch are the simulator loading the app under the debugger, however the
+# stack reads (accessibility bundles, dyld notifying the debugger). Judge by the report's own launch time.
+import datetime
+def ts(k):
+    mm=re.search(k+r':\s+(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d+)',t)
+    return datetime.datetime.strptime(mm.group(1),'%Y-%m-%d %H:%M:%S.%f') if mm else None
+a,b=ts('Launch Time'),ts('Date/Time')
+if a and b and (b-a).total_seconds()<5:
+    print("TEST|cold start loading libraries in the simulator, not app code"); sys.exit(0)
 if max(most(r'dyld4::Loader::runInitializersBottomUp'),most(r'__library_initializer'),most(r'.*_accessibilityInit\]'),most(r'dyld4::prepare'),most(r'map_images'))>=busy*0.5:
     print("TEST|cold start loading libraries in the simulator, not app code"); sys.exit(0)
 c=collections.Counter()
@@ -63,16 +72,21 @@ for l in blk.split('\n'):
     if re.search(r'thunk|partial apply|\$main|entry_point|App\.main|merged ',name): continue
     c[name]=max(c[name],int(mm.group(1)))
 top=[k for k,_ in sorted(c.items(),key=lambda kv:-kv[1])][:4]
-print(f"{100*(total-idle)//total}% busy in: " + (" | ".join(top) if top else "system code only"))
+# 5 Dec: a frozen main thread never gets back to waiting for input. One that still waits for input part of each
+# second is answering taps (the test tool tapping fast keeps it ~60% busy) — a stutter worth reading, not a freeze.
+hot="HOT|" if busy>=total*0.9 else ""
+print(hot+f"{100*(total-idle)//total}% busy in: " + (" | ".join(top) if top else "system code only"))
 PY
 )
     then
       # One busy second is a stutter (kept as SLOW| for reading); busy again on the next look, ~4 s later, is a freeze.
       n=$((n+1)); cp /tmp/hs.txt "hangs/hang-$(date +%H%M%S)-$n.txt"
+      hot=""; [ "${where#HOT|}" != "$where" ] && { hot=1; where=${where#HOT|}; }
       if [ "${where#TEST|}" != "$where" ]; then echo "NOTE| main thread busy at $(date +%T) (sample $n): ${where#TEST|}"; prev=""
-      elif [ "$prev" = "$pid" ]; then echo "HANG| main thread stuck at $(date +%T) (sample $n): $where"; snapshot; last_pub=$(date +%s)
+      elif [ -n "$hot" ] && [ "$prev" = "$pid" ]; then echo "HANG| main thread stuck at $(date +%T) (sample $n): $where"; snapshot; last_pub=$(date +%s)
       else echo "SLOW| main thread busy at $(date +%T) (sample $n): $where"; fi
-      [ "${where#TEST|}" = "$where" ] && prev=$pid
+      # Only a fully stuck second counts toward a freeze; two in a row (~4 s) is a HANG.
+      if [ -n "$hot" ] && [ "${where#TEST|}" = "$where" ]; then prev=$pid; else prev=""; fi
       [ $n -ge 60 ] && exit 0
     else
       prev=""

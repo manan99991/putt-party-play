@@ -194,7 +194,7 @@ struct PostReadyCard: View {
         RunProgress.shared.end(); working = false
         guard !out.isEmpty else { problem = "That couldn't be made from this video — try another."; return }
         parts = out
-        player = AVPlayer(url: out[0]); player?.play()
+        player = await AVPlayer.loaded(out[0]); player?.play()
         HandyHaptics.success()
     }
 

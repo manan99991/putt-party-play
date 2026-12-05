@@ -114,7 +114,11 @@ struct VideoFinishCard: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("video-finish")
         .task(id: url) {
-            player?.pause(); player = AVPlayer(url: url)   // always the video this card is about
+            // Always the video this card is about. Its tracks are read off the main thread first (5 Dec: AVPlayer(url:)
+            // made straight away held the main thread most of a second each time this card appeared).
+            let p = await AVPlayer.loaded(url)
+            if Task.isCancelled { return }
+            player?.pause(); player = p
             facts = await VideoFacts.read(url)
             if let source { before = await VideoFacts.read(source) }
         }
@@ -418,5 +422,15 @@ struct SpeedFinishCard: View {
                 if let out { url = out; rate = r } else { problem = "That speed couldn't be made from this video." }
             }
         }
+    }
+}
+
+extension AVPlayer {
+    /// A player whose video has been read off the main thread first. `AVPlayer(url:)` made in a view's appear/task held
+    /// the main thread most of a second (5 Dec, the freeze checker on the Mac mini). Use this wherever a view shows a clip.
+    @MainActor static func loaded(_ url: URL) async -> AVPlayer {
+        let asset = AVURLAsset(url: url)
+        _ = try? await asset.load(.duration, .tracks)
+        return AVPlayer(playerItem: AVPlayerItem(asset: asset))
     }
 }

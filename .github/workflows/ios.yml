@@ -218,6 +218,9 @@ jobs:
           d=json.load(sys.stdin)["devices"]
           c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
           c.sort(key=lambda x:(x["name"] not in ("iPhone 18 Pro","iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])')
+          # 5 Dec: on the Mac mini the simulator keeps the last part's app, photos and settings (GitHub's Macs started
+          # empty), so a once-only seed was a day old and the receipts test found nothing. Start every part clean.
+          [ -n "$UDID" ] && { xcrun simctl shutdown "$UDID" 2>/dev/null || true; xcrun simctl erase "$UDID" || true; }
           # A boot that ends in status -1 (27 Nov, twice) left xcodebuild waiting on a dead simulator until the job timed
           # out. Check it really booted; if not, shut it down, wipe it and boot again (three tries), else fail fast.
           for try in 1 2 3; do
@@ -316,6 +319,9 @@ jobs:
           pref=lambda n:0 if n in ("iPhone 18 Pro","iPhone 17 Pro","iPhone 16 Pro") or ("iPad Pro" in n and "13" in n) else 1
           c.sort(key=lambda x:(odd(x["name"]), pref(x["name"]), x["name"]))
           print(c[0]["udid"] if c else "")')
+          # 5 Dec: on the Mac mini the simulator keeps the last part's app, photos and settings (GitHub's Macs started
+          # empty), so a once-only seed was a day old and the receipts test found nothing. Start every part clean.
+          [ -n "$UDID" ] && { xcrun simctl shutdown "$UDID" 2>/dev/null || true; xcrun simctl erase "$UDID" || true; }
           [ -n "$UDID" ] || { echo "::error::no $DEVICE simulator"; exit 1; }
           echo "simulator=$UDID part=${{ matrix.part }}"
           # Typing tests failed with "no keyboard focus" (2 Dec): the simulator was using a hardware keyboard, so no on-screen
@@ -467,6 +473,9 @@ jobs:
           d=json.load(sys.stdin)["devices"]
           c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
           c.sort(key=lambda x:(x["name"] not in ("iPhone 18 Pro","iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])')
+          # 5 Dec: on the Mac mini the simulator keeps the last part's app, photos and settings (GitHub's Macs started
+          # empty), so a once-only seed was a day old and the receipts test found nothing. Start every part clean.
+          [ -n "$UDID" ] && { xcrun simctl shutdown "$UDID" 2>/dev/null || true; xcrun simctl erase "$UDID" || true; }
           # A boot that ends in status -1 (27 Nov, twice) left xcodebuild waiting on a dead simulator until the job timed
           # out. Check it really booted; if not, shut it down, wipe it and boot again (three tries), else fail fast.
           for try in 1 2 3; do

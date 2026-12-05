@@ -348,7 +348,7 @@ private struct VideoResultPreview: View {
                 Color.clear.frame(height: 1)
             }
         }
-        .onAppear { if player == nil { player = AVPlayer(url: url) } }
+        .task { if player == nil { let p = await AVPlayer.loaded(url); if player == nil { player = p } } }
         .onDisappear { player?.pause() }
     }
 }
