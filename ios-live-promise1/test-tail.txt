@@ -1,40 +1,40 @@
-    t =    19.04s Find the "finder-photo" Button
-    t =    19.15s Find the "finder-photo" Button
-    t =    19.28s Find the "finder-photo" Button
-    t =    19.39s Find the "finder-photo" Button
-    t =    19.50s Find the "finder-photo" Button
-    t =    19.63s Find the "finder-photo" Button
-    t =    19.72s Find the "finder-photo" Button
-    t =    19.86s Find the "finder-photo" Button
-    t =    19.99s Find the "finder-photo" Button
-    t =    21.14s Checking `Expect predicate `value BEGINSWITH "loaded"` for object "finder-photo" Button`
-    t =    21.14s     Find the "finder-photo" Button
-    t =    21.26s Find the "finder-photo" Button
-    t =    22.42s Checking `Expect predicate `value BEGINSWITH "loaded"` for object "finder-photo" Button`
-    t =    22.42s     Find the "finder-photo" Button
-    t =    22.56s Find the "finder-photo" Button
-    t =    23.71s Checking `Expect predicate `value BEGINSWITH "loaded"` for object "finder-photo" Button`
-    t =    23.72s     Find the "finder-photo" Button
-    t =    23.84s Find the "finder-photo" Button
-    t =    25.02s Checking `Expect predicate `value BEGINSWITH "loaded"` for object "finder-photo" Button`
-    t =    25.02s     Find the "finder-photo" Button
-    t =    25.16s Find the "finder-photo" Button
-    t =    26.29s Checking `Expect predicate `value BEGINSWITH "loaded"` for object "finder-photo" Button`
-    t =    26.29s     Find the "finder-photo" Button
-    t =    26.41s Find the "finder-photo" Button
-    t =    27.55s Checking `Expect predicate `value BEGINSWITH "loaded"` for object "finder-photo" Button`
-    t =    27.55s     Find the "finder-photo" Button
-    t =    27.65s Find the "finder-photo" Button
-    t =    27.77s Find the "finder-photo" Button
-    t =    27.94s Find the "finder-photo" Button
-    t =    28.12s Tap "finder-photo" Button[0.50, 0.92]
-    t =    28.12s     Wait for com.tenzy.toolkit to idle
-    t =    28.13s     Find the "finder-photo" Button
-    t =    28.31s     Check for interrupting elements affecting "finder-photo" Button
-    t =    28.43s     Synthesize event
-    t =    28.43s         Find the "finder-photo" Button
-    t =    28.58s         Find the "finder-photo" Button
-    t =    28.72s         Find the "finder-photo" Button
-    t =    29.22s     Wait for com.tenzy.toolkit to idle
-    t =    30.10s Find the "finder-photo" Button
-    t =    30.27s Get number of matches for: Elements matching predicate '"finder-photo" IN identifiers'
+    t =    43.47s         Capturing element debug description
+    t =    44.30s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-preview" Any`
+    t =    44.30s         Checking existence of `"celebrate-preview" Any`
+    t =    44.39s         Capturing element debug description
+    t =    45.34s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-preview" Any`
+    t =    45.35s         Checking existence of `"celebrate-preview" Any`
+    t =    45.76s         Capturing element debug description
+    t =    46.38s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-preview" Any`
+    t =    46.38s         Checking existence of `"celebrate-preview" Any`
+    t =    46.49s         Capturing element debug description
+    t =    47.31s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-preview" Any`
+    t =    47.31s         Checking existence of `"celebrate-preview" Any`
+    t =    47.39s         Capturing element debug description
+    t =    48.32s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-preview" Any`
+    t =    48.33s         Checking existence of `"celebrate-preview" Any`
+    t =    48.45s         Capturing element debug description
+    t =    49.38s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-preview" Any`
+    t =    49.38s         Checking existence of `"celebrate-preview" Any`
+    t =    49.48s         Capturing element debug description
+    t =    50.32s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-preview" Any`
+    t =    50.32s         Checking existence of `"celebrate-preview" Any`
+    t =    50.63s         Capturing element debug description
+    t =    51.34s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-preview" Any`
+    t =    51.34s         Checking existence of `"celebrate-preview" Any`
+    t =    51.47s         Capturing element debug description
+    t =    52.29s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-preview" Any`
+    t =    52.29s         Checking existence of `"celebrate-preview" Any`
+    t =    52.42s         Capturing element debug description
+    t =    53.36s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-preview" Any`
+    t =    53.36s         Checking existence of `"celebrate-preview" Any`
+    t =    53.50s         Capturing element debug description
+    t =    54.29s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-preview" Any`
+    t =    54.29s         Checking existence of `"celebrate-preview" Any`
+    t =    54.39s         Capturing element debug description
+    t =    55.31s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-preview" Any`
+    t =    55.32s         Checking existence of `"celebrate-preview" Any`
+    t =    55.52s         Capturing element debug description
+    t =    56.36s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-preview" Any`
+    t =    56.36s         Checking existence of `"celebrate-preview" Any`
+    t =    56.47s         Capturing element debug description
