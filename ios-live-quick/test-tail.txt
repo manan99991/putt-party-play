@@ -1,40 +1,40 @@
-    t =    54.05s     Wait for com.tenzy.toolkit to idle
-    t =    54.05s     Find the "fx-music-synth-party" Button
-    t =    54.07s     Check for interrupting elements affecting "fx-music-synth-party" Button
-    t =    54.10s     Synthesize event
-    t =    54.39s     Wait for com.tenzy.toolkit to idle
-    t =    54.40s Waiting 10.0s for "fx-music-mix" Slider to exist
-    t =    55.46s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-music-mix" Slider`
-    t =    55.46s         Checking existence of `"fx-music-mix" Slider`
-    t =    55.47s Checking existence of `"fx-music-file" Button`
-    t =    55.49s Waiting 4.0s for "fx-tab-background" Button to exist
-    t =    56.53s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-tab-background" Button`
-    t =    56.53s         Checking existence of `"fx-tab-background" Button`
-    t =    56.54s Checking existence of `"fx-tab-background" Button`
-    t =    56.55s Checking existence of `"fx-tab-background" Button`
-    t =    56.56s Find the "fx-tab-background" Button
-    t =    57.59s Tap "fx-tab-background" Button
-    t =    57.59s     Wait for com.tenzy.toolkit to idle
-    t =    57.59s     Find the "fx-tab-background" Button
-    t =    57.60s     Check for interrupting elements affecting "fx-tab-background" Button
-    t =    57.63s     Synthesize event
-    t =    57.92s     Wait for com.tenzy.toolkit to idle
-    t =    57.93s Waiting 10.0s for "fx-background-photo" Any to exist
-    t =    58.98s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-background-photo" Any`
-    t =    58.98s         Checking existence of `"fx-background-photo" Any`
-    t =    59.01s Waiting 4.0s for "celebrate-make" Button to exist
-    t =    60.06s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-make" Button`
-    t =    60.06s         Checking existence of `"celebrate-make" Button`
-    t =    60.07s Checking existence of `"celebrate-make" Button`
-    t =    60.09s Checking existence of `"celebrate-make" Button`
-    t =    60.10s Find the "celebrate-make" Button
-    t =    60.13s Find the "celebrate-make" Button
-    t =    60.14s Find the Window (First Match)
-    t =    60.15s Swipe up Target Application 'com.tenzy.toolkit'
-    t =    60.15s     Wait for com.tenzy.toolkit to idle
-    t =    60.15s     Find the Target Application 'com.tenzy.toolkit'
-    t =    60.17s     Check for interrupting elements affecting "Tenzy" Application
-    t =    60.19s     Synthesize event
-    t =    60.62s     Wait for com.tenzy.toolkit to idle
-    t =    61.33s Checking existence of `"celebrate-make" Button`
-    t =    61.35s Find the "celebrate-make" Button
+    t =    55.25s Checking existence of `"fx-music-file" Button`
+    t =    55.26s Waiting 4.0s for "fx-tab-background" Button to exist
+    t =    56.29s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-tab-background" Button`
+    t =    56.29s         Checking existence of `"fx-tab-background" Button`
+    t =    56.30s Checking existence of `"fx-tab-background" Button`
+    t =    56.31s Checking existence of `"fx-tab-background" Button`
+    t =    56.32s Find the "fx-tab-background" Button
+    t =    57.34s Tap "fx-tab-background" Button
+    t =    57.34s     Wait for com.tenzy.toolkit to idle
+    t =    57.34s     Find the "fx-tab-background" Button
+    t =    57.36s     Check for interrupting elements affecting "fx-tab-background" Button
+    t =    57.38s     Synthesize event
+    t =    57.67s     Wait for com.tenzy.toolkit to idle
+    t =    57.67s Waiting 10.0s for "fx-background-photo" Any to exist
+    t =    58.72s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-background-photo" Any`
+    t =    58.72s         Checking existence of `"fx-background-photo" Any`
+    t =    58.74s Waiting 4.0s for "celebrate-make" Button to exist
+    t =    59.79s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-make" Button`
+    t =    59.79s         Checking existence of `"celebrate-make" Button`
+    t =    59.81s Checking existence of `"celebrate-make" Button`
+    t =    59.84s Checking existence of `"celebrate-make" Button`
+    t =    59.86s Find the "celebrate-make" Button
+    t =    59.90s Find the "celebrate-make" Button
+    t =    59.92s Find the Window (First Match)
+    t =    59.92s Swipe up Target Application 'com.tenzy.toolkit'
+    t =    59.92s     Wait for com.tenzy.toolkit to idle
+    t =    59.92s     Find the Target Application 'com.tenzy.toolkit'
+    t =    59.94s     Check for interrupting elements affecting "Tenzy" Application
+    t =    59.96s     Synthesize event
+    t =    60.38s     Wait for com.tenzy.toolkit to idle
+    t =    61.08s Checking existence of `"celebrate-make" Button`
+    t =    61.10s Find the "celebrate-make" Button
+    t =    62.13s Tap "celebrate-make" Button
+    t =    62.13s     Wait for com.tenzy.toolkit to idle
+    t =    62.33s     Find the "celebrate-make" Button
+    t =    62.35s     Check for interrupting elements affecting "celebrate-make" Button
+    t =    62.37s     Synthesize event
+    t =    62.66s     Wait for com.tenzy.toolkit to idle
+    t =    62.67s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
