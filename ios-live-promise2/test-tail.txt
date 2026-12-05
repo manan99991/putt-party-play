@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsUITests.PromiseTests testTextToolsFinishOnTheTextScreen]' started.
-    t =     0.00s Start Test at 2026-12-05 17:48:19.871
-    t =     0.05s Set Up
-    t =     0.05s Open com.tenzy.toolkit
-    t =     0.05s     Launch com.tenzy.toolkit
-    t =     0.05s         Terminate com.tenzy.toolkit:41732
-2026-12-05 17:48:20.975 xcodebuild[15836:46869] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-05 17:48:20.976 xcodebuild[15836:46869] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     3.14s         Setting up automation session
-    t =    13.08s         Wait for com.tenzy.toolkit to idle
-    t =    17.94s Waiting 60.0s for "text-finish" Any to exist
-    t =    18.96s     Checking `Expect predicate `existsNoRetry == 1` for object "text-finish" Any`
-    t =    18.96s         Checking existence of `"text-finish" Any`
-    t =    19.51s         Capturing element debug description
-    t =    19.94s     Checking `Expect predicate `existsNoRetry == 1` for object "text-finish" Any`
-    t =    19.95s         Checking existence of `"text-finish" Any`
-    t =    20.10s         Capturing element debug description
-    t =    21.04s     Checking `Expect predicate `existsNoRetry == 1` for object "text-finish" Any`
-    t =    21.04s         Checking existence of `"text-finish" Any`
-    t =    21.25s         Capturing element debug description
-    t =    21.99s     Checking `Expect predicate `existsNoRetry == 1` for object "text-finish" Any`
-    t =    21.99s         Checking existence of `"text-finish" Any`
-    t =    22.13s         Capturing element debug description
-    t =    22.99s     Checking `Expect predicate `existsNoRetry == 1` for object "text-finish" Any`
-    t =    22.99s         Checking existence of `"text-finish" Any`
-    t =    23.14s         Capturing element debug description
-    t =    24.03s     Checking `Expect predicate `existsNoRetry == 1` for object "text-finish" Any`
-    t =    24.03s         Checking existence of `"text-finish" Any`
-    t =    24.38s         Capturing element debug description
-    t =    25.01s     Checking `Expect predicate `existsNoRetry == 1` for object "text-finish" Any`
-    t =    25.02s         Checking existence of `"text-finish" Any`
-    t =    25.15s Checking existence of `"text-shorter" Any`
-    t =    25.28s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testTextToolsFinishOnTheTextScreen]' passed (25.760 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testVideoToolsCheckTheirPromiseOnTheFile]' started.
-    t =     0.00s Start Test at 2026-12-05 17:48:45.632
-    t =     0.07s Set Up
-    t =     0.08s Open com.tenzy.toolkit
-    t =     0.08s     Launch com.tenzy.toolkit
-    t =     0.08s         Terminate com.tenzy.toolkit:45945
+    t =    64.43s Checking existence of `"smartruns-note" StaticText`
+2026-12-05 18:39:48.014 xcodebuild[2644:13758] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
+Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (at 1080p) (01E8CDC5-5D5B-4877-AC03-8F3E70B51FA2) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p: SimDeviceType : Apple TV 4K (3rd generation) (at 1080p) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
+)
+Object:   <DVTiPhoneSimulator: 0x7bfbd93c00>
+Method:   -nativeArchitecture
+Thread:   <_NSMainThread: 0x104730d90>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+2026-12-05 18:39:48.014 xcodebuild[2644:13758] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
+Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (3E0EB87A-738B-4E40-95F0-910D629CAC8D) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K: SimDeviceType : Apple TV 4K (3rd generation) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
+)
+Object:   <DVTiPhoneSimulator: 0x7bfbd93a00>
+Method:   -nativeArchitecture
+Thread:   <_NSMainThread: 0x104730d90>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+    t =    74.54s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    74.78s Checking existence of `"smartruns-note" StaticText`
+    t =    84.97s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    85.22s Checking existence of `"smartruns-note" StaticText`
+    t =    95.52s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    95.80s Checking existence of `"smartruns-note" StaticText`
+    t =   106.11s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   106.34s Checking existence of `"smartruns-note" StaticText`
+    t =   116.61s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   116.86s Checking existence of `"smartruns-note" StaticText`
+    t =   127.13s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   127.34s Checking existence of `"smartruns-note" StaticText`
+    t =   137.62s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   137.76s Checking existence of `"smartruns-note" StaticText`
+    t =   147.92s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   149.40s Checking existence of `"smartruns-note" StaticText`
+    t =   159.54s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   159.63s Checking existence of `"smartruns-note" StaticText`
+    t =   169.72s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   169.89s Checking existence of `"smartruns-note" StaticText`
+    t =   180.11s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   180.44s Checking existence of `"smartruns-note" StaticText`
+    t =   190.70s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   221.76s Checking existence of `"smartrun-check-heavyVideos" Button` (retry 1)
+    t =   252.82s Checking existence of `"smartrun-check-heavyVideos" Button` (retry 2)
