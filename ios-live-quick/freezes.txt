@@ -1,3 +1,5 @@
 SLOW| main thread busy at 00:57:22 (sample 1): 100% busy in: system code only
 SLOW| main thread busy at 01:00:09 (sample 2): 100% busy in: closure #1 in CelebrateView.tookWithCamera(_:) | CelebrateView.use(_:) | static Celebrate.clearSpot(in:) | protocol witness for View.body.getter in conformance ToolPage<A>
 SLOW| main thread busy at 01:00:40 (sample 3): 100% busy in: system code only
+SLOW| main thread busy at 01:02:02 (sample 4): 76% busy in: system code only
+HANG| main thread stuck at 01:02:57 (sample 5): 77% busy in: system code only
