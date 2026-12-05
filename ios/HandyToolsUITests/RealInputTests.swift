@@ -18,7 +18,7 @@ final class RealInputTests: XCTestCase {
         "qr-safe", "sign-to-english", "page-to-pdf", "page-summary", "listen-later", "pdf-email",
         "pdf-join", "pdf-first-page", "video-story", "video-gif", "video-words", "photo-collage",
         "where-i-am", "photos-gif", "photos-flipbook", "sticker-maker", "emoji-faces", "meme",
-        "video-celebrate", "video-post", "video-boomerang", "video-slowmo", "video-fast", "photo-sketch",
+        "video-celebrate", "video-post", "video-boomerang", "video-fast", "photo-sketch",
         "photo-comic", "voice-chipmunk", "voice-deep", "voice-helium", "voice-giant", "voice-robot",
         "voice-alien", "voice-monster", "voice-walkie", "voice-cave", "voice-ghost", "voice-autotune", "voice-announcer",
         "voice-radio", "voice-whisper", "video-voice",

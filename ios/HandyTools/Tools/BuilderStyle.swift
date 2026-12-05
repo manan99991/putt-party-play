@@ -137,7 +137,7 @@ extension Block {
         case .emojiFaces: return "Puts an emoji over every face. Handy for posting a photo without showing who is in it."
         case .meme: return "Big white words across the top and bottom of the photo."
         case .emojiMosaic: return "Rebuilds the photo out of hundreds of emojis. Zoom in to see them."
-        case .videoSpeed: return "Slow motion, or two or four times faster. Comes out without sound."
+        case .videoSpeed: return "Any speed on one bar, from 10× slower to 100× faster. Sound stays natural up to 4×."
         case .videoLoop: return "The liveliest moment, looped with a twist — Snap, Stutter, Slingshot, Dramatic zoom, Echo trail or Mirror twins."
         case .postTo: return "The right shape, length and size for TikTok, Reels, Stories, Shorts, YouTube, Facebook, Snapchat, X or WhatsApp Status — then it opens that app with the video ready."
         case .videoCelebrate: return "Snow, fireworks, diyas, lanterns — any of 50 celebrations, or one you type — with the greeting placed clear of faces."

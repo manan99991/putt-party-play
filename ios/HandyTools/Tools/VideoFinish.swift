@@ -364,27 +364,58 @@ struct SpeedFinishCard: View {
     @State private var busy: Double?
     @State private var problem: String?
     @ObservedObject private var prog = RunProgress.shared
-    static let rates: [Double] = [0.25, 0.5, 0.75, 1.5, 2, 4]
+    @State private var bar: Double?
+    @State private var sourceSeconds: Double = 0
+
+    /// One speed bar (Manan, 5 Dec): the middle is the video as recorded, right is faster up to 100×, left is slower
+    /// down to 10× (slower than that is just still frames). The bar moves in even steps on a log scale and lands on
+    /// round speeds (1.5×, 2×, 3×…), and the clip is remade when you let go.
+    static let niceRates: [Double] = [0.1, 0.125, 0.2, 0.25, 1.0 / 3, 0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12, 16, 20, 25, 32, 40, 50, 64, 80, 100]
+    static func rate(at p: Double) -> Double {
+        let raw = p >= 0 ? pow(100, p / 100) : pow(10, p / 100)
+        return niceRates.min { abs(log($0) - log(raw)) < abs(log($1) - log(raw)) } ?? 1
+    }
+    static func position(of r: Double) -> Double { r >= 1 ? 100 * log(r) / log(100) : 100 * log(r) / log(10) }
+    static func words(_ r: Double) -> String {
+        if r == 1 { return L("Normal speed") }
+        let n = r > 1 ? r : 1 / r
+        let shown = n == n.rounded() ? String(Int(n)) : n.formatted(.number.precision(.fractionLength(0...2)))
+        return "\(shown)× \(L(r > 1 ? "faster" : "slower"))"
+    }
+
+    private var speedBar: some View {
+        let shown = Self.rate(at: bar ?? Self.position(of: rate))
+        return VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(Self.words(shown)).font(HandyFont.bodyStrong).monospacedDigit()
+                Spacer()
+                if sourceSeconds > 0 {
+                    Text("\(L("Plays in")) \(VideoFacts.clock(sourceSeconds / shown))").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).monospacedDigit()
+                }
+            }
+            Slider(value: Binding(get: { bar ?? Self.position(of: rate) }, set: { bar = $0 }), in: -100...100) { editing in
+                if !editing, let p = bar { change(Self.rate(at: p)) }
+            }
+            .tint(HandyColor.accent).disabled(busy != nil)
+            .accessibilityIdentifier("speed-bar")
+            .accessibilityValue(Self.words(shown))
+            HStack {
+                Text(L("10× slower")); Spacer()
+                Button(L("Normal")) { bar = 0; change(1) }.font(HandyFont.caption.weight(.semibold)).disabled(busy != nil)
+                Spacer(); Text(L("100× faster"))
+            }.font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+            if shown < 0.25 || shown > 4 {
+                Text(L("At this speed the clip plays without sound.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+            }
+        }
+        .task { if let s = source, let d = try? await AVURLAsset(url: s).load(.duration) { sourceSeconds = d.seconds } }
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            VideoFinishCard(url: url, source: source, promise: { var p = VideoPromise(); p.speed = rate > 1 ? "fast" : "slow"; return p }()).id(url)
+            VideoFinishCard(url: url, source: source, promise: { var p = VideoPromise(); p.speed = rate > 1 ? "fast" : (rate < 1 ? "slow" : nil); return p }()).id(url)
             if source != nil {
-                Text(L("Try another speed — sound stays natural")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                HandyFlow(spacing: 8) {
-                        ForEach(Self.rates, id: \.self) { r in
-                            Button { change(r) } label: {
-                                HStack(spacing: 4) {
-                                    if busy == r { ProgressView().controlSize(.mini) }
-                                    Text(r < 1 ? "\(r.formatted())× \(L("slow"))" : "\(r.formatted())×").font(HandyFont.caption)
-                                }
-                                .padding(.horizontal, 12).padding(.vertical, 8)
-                                .background(rate == r ? HandyColor.accent : HandyColor.surface, in: Capsule())
-                                .foregroundStyle(rate == r ? Color.white : HandyColor.textPrimary)
-                            }.buttonStyle(.plain).disabled(busy != nil)
-                        }
-                    }
-                .accessibilityIdentifier("speed-choices")
+                speedBar
                 if rate < 1 {
                     // The slow-mo ramp phones do: normal, then the busiest moment slowed right down, then normal.
                     Button { slowMoment() } label: {
@@ -414,11 +445,12 @@ struct SpeedFinishCard: View {
 
     private func change(_ r: Double) {
         guard r != rate, let s = source else { return }
+        if r == 1 { url = s; rate = 1; bar = nil; return }   // the video as recorded
         busy = r; problem = nil
         Task {
             let out = await ChainMedia.respeed(s, rate: r)
             await MainActor.run {
-                busy = nil
+                busy = nil; bar = nil
                 if let out { url = out; rate = r } else { problem = "That speed couldn't be made from this video." }
             }
         }

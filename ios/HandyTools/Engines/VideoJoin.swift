@@ -25,7 +25,9 @@ enum VideoJoin {
     /// One MP4 from `sources` in order, at `rate` (1 = as recorded). nil if a clip has no picture or the phone can't export.
     static func join(_ sources: [URL], rate: Double = 1, progress: ((Double) -> Void)? = nil) async -> URL? {
         guard !sources.isEmpty else { return nil }
-        let r = min(4, max(0.25, rate))
+        // 5 Dec (Manan): any speed on one bar, 10× slower to 100× faster. Sound stays natural from ¼× to 4×; beyond
+        // that it's only noise, so the clip plays silent.
+        let r = min(100, max(0.1, rate))
         let comp = AVMutableComposition()
         guard let vt = comp.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid),
               let at = comp.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid) else { return nil }
@@ -50,6 +52,7 @@ enum VideoJoin {
             parts.append(Part(start: cursor, duration: dur, natural: natural, transform: t))
             cursor = cursor + dur
         }
+        if anySound, r < 0.25 || r > 4 { anySound = false }
         if !anySound { comp.removeTrack(at) }
         let total = cursor
         if r != 1 {

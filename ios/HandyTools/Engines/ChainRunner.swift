@@ -1082,8 +1082,8 @@ enum ChainTemplates {
         Chain(id: "video-celebrate", name: "Decorate a video for a celebration", steps: [ChainStep(block: .videoCelebrate, settings: ["theme": "", "text": ""])], blurb: "The next festival coming up (or any you pick) — snow, fireworks, diyas, lanterns — with its greeting placed clear of faces."),
         Chain(id: "video-post", name: "Post a video to TikTok, Reels or Shorts", steps: [ChainStep(block: .postTo, settings: ["platform": "tiktok"])]),
         Chain(id: "video-boomerang", name: "Make a boomerang GIF from a video", steps: [ChainStep(block: .videoLoop, settings: ["style": "snap"])]),
-        Chain(id: "video-slowmo", name: "Slow a video down", steps: [ChainStep(block: .videoSpeed, settings: ["speed": "slow"])]),
-        Chain(id: "video-fast", name: "Speed a video up", steps: [ChainStep(block: .videoSpeed, settings: ["speed": "fast"])]),
+        // 5 Dec (Manan): "Slow a video down" and "Speed a video up" are one tool with one speed bar.
+        Chain(id: "video-fast", name: "Change video speed", steps: [ChainStep(block: .videoSpeed, settings: ["speed": "fast"])]),
         Chain(id: "photo-sketch", name: "Turn a photo into a pencil sketch", steps: [ChainStep(block: .artFilter, settings: ["style": "sketch"])]),
         Chain(id: "photo-comic", name: "Turn a photo into a comic", steps: [ChainStep(block: .artFilter, settings: ["style": "comic"])]),
         Chain(id: "voice-chipmunk", name: "Make a recording sound like a chipmunk", steps: [ChainStep(block: .voiceChange, settings: ["voice": "chipmunk"])]),
@@ -1584,7 +1584,10 @@ enum ChainText {
 
     /// Speeds "Slow it down or speed it up" offers.
     static let speeds: [(id: String, name: String, rate: Double)] = [("slow", "Slow motion", 0.5), ("fast", "2x faster", 2), ("faster", "4x faster", 4)]
-    static func speedRate(_ setting: String?) -> Double { speeds.first { $0.id == setting }?.rate ?? 0.5 }
+    static func speedRate(_ setting: String?) -> Double {
+        if let s = setting, let v = Double(s), v > 0 { return min(100, max(0.1, v)) }   // a number from the speed bar
+        return speeds.first { $0.id == setting }?.rate ?? 2
+    }
 
     /// The order a loop plays its frames in. "reverse" plays them backwards; anything else is a boomerang: forwards,
     /// then back again without repeating the two end frames, so the loop has no stutter.

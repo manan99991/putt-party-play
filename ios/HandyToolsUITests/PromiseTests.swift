@@ -337,7 +337,7 @@ final class PromiseTests: XCTestCase {
     /// (The sample movie has no sound track, so muting is checked on real clips in QA, not here.)
     /// "Video tools finish on the same screen as the Video tool, with each promise checked on the file."
     func testVideoToolsCheckTheirPromiseOnTheFile() {
-        for (id, check, says) in [("video-fast", "video-speed-check", "faster"), ("video-slowmo", "video-speed-check", "slower"), ("video-chat", "video-size-check", "Under")] {
+        for (id, check, says) in [("video-fast", "video-speed-check", "faster"), ("video-chat", "video-size-check", "Under")] {
             let app = XCUIApplication.tenzy()
             app.launchArguments = ["-route", "run-\(id)", "-uitest", "-sample"]
             app.launch()

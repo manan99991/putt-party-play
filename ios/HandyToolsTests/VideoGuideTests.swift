@@ -21,7 +21,7 @@ final class VideoGuideTests: XCTestCase {
         XCTAssertEqual(job("chain-video-chat"), "send")
         XCTAssertEqual(job("chain-video-email"), "send")
         XCTAssertEqual(job("chain-video-still"), "photo")
-        XCTAssertEqual(job("chain-video-slowmo"), "speed")
+        XCTAssertEqual(job("chain-video-fast"), "speed")
         XCTAssertEqual(job("chain-video-words"), "words")
         XCTAssertEqual(job("chain-video-quiet"), "sound")
         XCTAssertEqual(job("chain-reel-captions"), "post")
