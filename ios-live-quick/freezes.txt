@@ -1,1 +1,0 @@
-SLOW| main thread busy at 19:18:52 (sample 2): 54% busy in: protocol witness for View.body.getter in conformance BusySpinner | BusySpinner.body.getter | closure #1 in BusySpinner.body.getter | lazy protocol witness table accessor for type PeriodicTimelineSchedule and conformance PeriodicTimelineSchedule
