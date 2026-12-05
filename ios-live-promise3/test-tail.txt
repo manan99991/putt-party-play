@@ -1,40 +1,40 @@
-Object:   <DVTiPhoneSimulator: 0x750bedec00>
-Method:   -nativeArchitecture
-Thread:   <_NSMainThread: 0x104e44de0>{number = 1, name = main}
-Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
-2026-12-05 05:30:32.899 xcodebuild[26432:86158] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
-Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (3E0EB87A-738B-4E40-95F0-910D629CAC8D) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K: SimDeviceType : Apple TV 4K (3rd generation) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
-)
-Object:   <DVTiPhoneSimulator: 0x750bedea00>
-Method:   -nativeArchitecture
-Thread:   <_NSMainThread: 0x104e44de0>{number = 1, name = main}
-Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
-2026-12-05 05:30:32.915 xcodebuild[26432:86158] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
-Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (at 1080p) (01E8CDC5-5D5B-4877-AC03-8F3E70B51FA2) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p: SimDeviceType : Apple TV 4K (3rd generation) (at 1080p) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
-)
-Object:   <DVTiPhoneSimulator: 0x750bedec00>
-Method:   -nativeArchitecture
-Thread:   <_NSMainThread: 0x104e44de0>{number = 1, name = main}
-Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
-2026-12-05 05:30:32.917 xcodebuild[26432:86158] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
-Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (3E0EB87A-738B-4E40-95F0-910D629CAC8D) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K: SimDeviceType : Apple TV 4K (3rd generation) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
-)
-Object:   <DVTiPhoneSimulator: 0x750bedea00>
-Method:   -nativeArchitecture
-Thread:   <_NSMainThread: 0x104e44de0>{number = 1, name = main}
-Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
-2026-12-05 05:30:49.120375+0000 HandyToolsUITests-Runner[27678:89258] [Default] Running tests...
-    t =      nans Interface orientation changed to Portrait
-Test Suite 'Selected tests' started at 2026-12-05 05:30:57.878.
-Test Suite 'HandyToolsUITests.xctest' started at 2026-12-05 05:30:57.879.
-Test Suite 'PromiseTests' started at 2026-12-05 05:30:57.879.
-Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOneScreenWithTwelveTools]' started.
-    t =     0.03s Start Test at 2026-12-05 05:30:57.905
-    t =     0.73s Set Up
-    t =     0.73s Open com.tenzy.toolkit
-    t =     0.73s     Launch com.tenzy.toolkit
-2026-12-05 05:30:59.379 xcodebuild[26432:86158] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-05 05:30:59.379 xcodebuild[26432:86158] [MT] IDELaunchParametersSnapshot: no debugger version
-objc[27678]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.AqSbAY/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a0d8398) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.AqSbAY/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10a22c310). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
-    t =     6.15s         Setting up automation session
-    t =    13.72s         Wait for com.tenzy.toolkit to idle
+    t =    19.77s Checking existence of `"howto-got-something" Button`
+    t =    19.81s Tap "howto-set-an-autorun" Button
+    t =    19.81s     Wait for com.tenzy.toolkit to idle
+    t =    19.81s     Find the "howto-set-an-autorun" Button
+    t =    19.85s     Check for interrupting elements affecting "howto-set-an-autorun" Button
+    t =    19.88s     Synthesize event
+    t =    20.17s     Wait for com.tenzy.toolkit to idle
+    t =    20.51s Waiting 10.0s for "howto-done" Button to exist
+    t =    21.56s     Checking `Expect predicate `existsNoRetry == 1` for object "howto-done" Button`
+    t =    21.57s         Checking existence of `"howto-done" Button`
+    t =    24.63s Tap "howto-done" Button
+    t =    24.63s     Wait for com.tenzy.toolkit to idle
+    t =    24.65s     Find the "howto-done" Button
+    t =    24.73s     Check for interrupting elements affecting "howto-done" Button
+    t =    24.76s     Synthesize event
+    t =    25.05s     Wait for com.tenzy.toolkit to idle
+    t =    25.76s Waiting 5.0s for "howto-got-something" Button to exist
+    t =    26.84s     Checking `Expect predicate `existsNoRetry == 1` for object "howto-got-something" Button`
+    t =    26.84s         Checking existence of `"howto-got-something" Button`
+    t =    26.89s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testWatchHowOpensTheFilms]' passed (27.162 seconds).
+Test Suite 'PromiseTests' passed at 2026-12-05 03:58:19.330.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 242.701 (243.028) seconds
+Test Suite 'HandyToolsUITests.xctest' passed at 2026-12-05 03:58:19.332.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 242.701 (243.030) seconds
+Test Suite 'Selected tests' passed at 2026-12-05 03:58:19.332.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 242.701 (243.032) seconds
+2026-12-05 03:58:30.941 xcodebuild[29465:1240827] [MT] IDETestOperationsObserverDebug: 581.714 elapsed -- Testing started completed.
+2026-12-05 03:58:30.941 xcodebuild[29465:1240827] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-05 03:58:30.941 xcodebuild[29465:1240827] [MT] IDETestOperationsObserverDebug: 581.715 sec, +581.714 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/TestResults.xcresult
+
+Failing tests:
+	PromiseTests.testHomeFitsOneScreenWithTwelveTools()
+
+** TEST EXECUTE FAILED **
+
+Testing started
