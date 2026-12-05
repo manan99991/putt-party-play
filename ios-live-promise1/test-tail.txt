@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' started.
-    t =     0.00s Start Test at 2026-12-04 23:41:20.673
-    t =     0.12s Set Up
-    t =     0.12s     Open com.tenzy.toolkit
-    t =     0.12s         Launch com.tenzy.toolkit
-    t =     0.12s             Terminate com.tenzy.toolkit:29726
-2026-12-04 23:41:21.963 xcodebuild[3539:16733] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-04 23:41:21.964 xcodebuild[3539:16733] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     3.68s             Setting up automation session
-    t =    25.28s             Wait for com.tenzy.toolkit to idle
-    t =    49.74s     Waiting 60.0s for "voice-finish" Any to exist
-    t =    50.82s         Checking `Expect predicate `existsNoRetry == 1` for object "voice-finish" Any`
-    t =    50.83s             Checking existence of `"voice-finish" Any`
-    t =    56.73s             Capturing element debug description
-    t =    56.83s         Checking `Expect predicate `existsNoRetry == 1` for object "voice-finish" Any`
-    t =    56.83s             Checking existence of `"voice-finish" Any`
-    t =    58.41s             Capturing element debug description
-    t =    58.83s         Checking `Expect predicate `existsNoRetry == 1` for object "voice-finish" Any`
-    t =    58.83s             Checking existence of `"voice-finish" Any`
-    t =    66.13s     Checking existence of `"voice-finish-original" Button`
-    t =    66.43s     Tap Button (First Match)
-    t =    66.43s         Wait for com.tenzy.toolkit to idle
-    t =    66.44s         Find the Button (First Match)
-    t =    67.22s         Check for interrupting elements affecting "🐻, Deep" Button
-    t =    67.47s         Synthesize event
-    t =    68.16s             Scroll element to visible
-    t =    68.20s             Find the "🐻, Deep" Button
-    t =    69.45s             Computed hit point {285.16666412353516, 702.83334350585938} after scrolling to visible
-    t =    69.86s         Wait for com.tenzy.toolkit to idle
-    t =    70.75s     Waiting 30.0s for "Deep voice" StaticText to exist
-    t =    71.82s         Checking `Expect predicate `existsNoRetry == 1` for object "Deep voice" StaticText`
-    t =    71.83s             Checking existence of `"Deep voice" StaticText`
-    t =    72.25s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' passed (73.765 seconds).
-Test Suite 'PromiseTests' failed at 2026-12-04 23:42:34.447.
-	 Executed 16 tests, with 1 failure (0 unexpected) in 1191.412 (1191.489) seconds
-Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-04 23:42:34.452.
-	 Executed 16 tests, with 1 failure (0 unexpected) in 1191.412 (1191.494) seconds
-Test Suite 'Selected tests' failed at 2026-12-04 23:42:34.452.
-	 Executed 16 tests, with 1 failure (0 unexpected) in 1191.412 (1191.499) seconds
+    t =    30.42s Find the "smartdrive-miles" TextField
+    t =    30.48s Tap "smartdrive-business" Any
+    t =    30.48s     Wait for com.tenzy.toolkit to idle
+    t =    30.49s     Find the "smartdrive-business" Any
+    t =    30.55s     Check for interrupting elements affecting "smartdrive-business" Button
+    t =    30.68s     Synthesize event
+    t =    31.10s     Wait for com.tenzy.toolkit to idle
+    t =    31.12s Find the "smartdrives-log" Any
+    t =    32.13s Tap "smartdrives-log" Button
+    t =    32.13s     Wait for com.tenzy.toolkit to idle
+    t =    32.14s     Find the "smartdrives-log" Button
+    t =    32.80s     Check for interrupting elements affecting "smartdrives-log" Button
+    t =    33.80s     Synthesize event
+    t =    34.18s     Wait for com.tenzy.toolkit to idle
+    t =    34.20s Waiting 5.0s for StaticText (First Match) to exist
+    t =    35.24s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    35.24s         Checking existence of `StaticText (First Match)`
+    t =    35.53s Get number of matches for: Elements matching predicate '"smartdrive-card" IN identifiers'
+    t =    35.63s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' passed (36.052 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' started.
+    t =     0.00s Start Test at 2026-12-05 00:39:52.412
+    t =     0.04s Set Up
+    t =     0.04s Open com.tenzy.toolkit
+    t =     0.04s     Launch com.tenzy.toolkit
+    t =     0.04s         Terminate com.tenzy.toolkit:22247
+2026-12-05 00:39:53.558 xcodebuild[11739:37655] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 00:39:53.558 xcodebuild[11739:37655] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     3.29s         Setting up automation session
+    t =    10.65s         Wait for com.tenzy.toolkit to idle
+    t =    15.47s Waiting 25.0s for "describe-field" Any to exist
+    t =    16.52s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
+    t =    16.53s         Checking existence of `"describe-field" Any`
+    t =    18.98s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "try-"'
+    t =    19.49s Find the Any (Element at index 0)
+    t =    19.65s Find the Any (Element at index 1)
+    t =    19.90s Find the Any (Element at index 2)
+    t =    20.19s Waiting 10.0s for "try-memory" Any to exist
+    t =    21.23s     Checking `Expect predicate `existsNoRetry == 1` for object "try-memory" Any`
+    t =    21.23s         Checking existence of `"try-memory" Any`
