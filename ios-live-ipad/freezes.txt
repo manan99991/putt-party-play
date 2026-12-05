@@ -14,3 +14,5 @@ SLOW| main thread busy at 01:31:04 (sample 13): 65% busy in: system code only
 SLOW| main thread busy at 01:32:57 (sample 14): 100% busy in: system code only
 SLOW| main thread busy at 01:33:16 (sample 15): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance HomeView
 HANG| main thread stuck at 01:33:26 (sample 16): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance HomeView
+SLOW| main thread busy at 01:34:51 (sample 17): 100% busy in: system code only
+HANG| main thread stuck at 01:35:03 (sample 18): 100% busy in: system code only
