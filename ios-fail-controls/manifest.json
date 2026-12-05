@@ -3,15 +3,15 @@
     "attachments" : [
       {
         "configurationName" : "Test Scheme Action",
-        "deviceId" : "0D5C9B06-7721-4C15-BCC5-1D98B26761ED",
-        "deviceName" : "iPhone Duo",
-        "exportedFileName" : "BFA971FF-DE99-4F4A-883A-60415B95F777.mp4",
+        "deviceId" : "DCDCF35C-0201-463A-89F5-A1BD72100DF3",
+        "deviceName" : "iPhone 17",
+        "exportedFileName" : "75004FD2-8EF8-44E0-B029-9192855D2FEC.mp4",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Screen Recording 2026-12-02 at 10.51.14 PM.mp4",
-        "timestamp" : 1796251874.504
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-05 at 12.52.58 AM.mp4",
+        "timestamp" : 1796431978.284
       }
     ],
-    "testIdentifier" : "ToolControlsReachableTests/testNoToolControlIsCutOffAtTheRightEdgePart6()",
-    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsUITests/ToolControlsReachableTests/testNoToolControlIsCutOffAtTheRightEdgePart6"
+    "testIdentifier" : "ToolControlsReachableTests/testNoToolControlIsCutOffAtTheRightEdgePart8()",
+    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsUITests/ToolControlsReachableTests/testNoToolControlIsCutOffAtTheRightEdgePart8"
   }
 ]
