@@ -1,0 +1,220 @@
+Analysis of sampling HandyTools (pid 12073) every 10 milliseconds
+Process:         HandyTools [12073]
+Path:            /Users/USER/Library/Developer/CoreSimulator/Devices/D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34/data/Containers/Bundle/Application/B1E876AB-1F31-4D22-9E6F-6171A8AFB12A/HandyTools.app/HandyTools
+Load Address:    0x104c58000
+Identifier:      HandyTools
+Version:         ???
+Code Type:       ARM64
+Platform:        iOS Simulator
+Parent Process:  launchd_sim [8369]
+Target Type:     live task
+
+Date/Time:       2026-12-05 18:19:36.952 +0000
+Launch Time:     2026-12-05 18:19:30.888 +0000
+OS Version:      macOS 27.0.1 (26A434)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         13.3M
+Physical footprint (peak):  13.3M
+Idle exit:                  untracked
+----
+
+Call graph:
+    8 Thread_39027   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 8 start  (in dyld) + 6688  [0x104ddde80]
+    +   8 start_sim  (in dyld_sim) + 20  [0x104f28350]
+    +     8 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  [0x115d28688]
+    +       8 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  [0x115ccaa0c]
+    +         8 static App.main()  (in SwiftUI) + 148  [0x1c9b09750]
+    +           8 runApp<A>(_:)  (in SwiftUI) + 204  [0x1c9d8b784]
+    +             8 closure #1 in KitRendererCommon(_:)  (in SwiftUI) + 164  [0x1c9d8b908]
+    +               8 UIApplicationMain  (in UIKitCore) + 124  [0x1c5535e30]
+    +                 8 -[UIApplication _run]  (in UIKitCore) + 92  [0x1c48e3140]
+    +                   8 -[UIApplication(UIKitApplicationAccessibility) _accessibilityInit]  (in UIKitCore) + 112  [0x1c3c0cb4c]
+    +                     8 -[UIApplication(UIKitApplicationAccessibility) _updateApplicationAccessibility]  (in UIKitCore) + 76  [0x1c3c0c928]
+    +                       8 -[UIApplication(UIKitApplicationAccessibility) _accessibilityBundlePrincipalClass]  (in UIKitCore) + 80  [0x1c3c0c7b4]
+    +                         3 -[NSBundle loadAndReturnError:]  (in Foundation) + 336  [0x1c04ce94c]
+    +                         ! 1 _NSFrameworkPathFromLibraryPath  (in Foundation) + 48  [0x1c04ce4e4]
+    +                         ! : 1 -[NSString(NSPathUtilities) _stringByResolvingSymlinksInPathUsingCache:]  (in Foundation) + 124  [0x1c0590f14]
+    +                         ! :   1 _NSResolveSymlinksInPathUsingCache  (in Foundation) + 604  [0x1c058d05c]
+    +                         ! :     1 CFDictionaryGetValueIfPresent  (in CoreFoundation) + 152  [0x1c0195618]
+    +                         ! :       1 ___CFBasicHashFindBucket_Linear  (in CoreFoundation) + 104  [0x1c02ba628]
+    +                         ! :         1 _hashCString2  (in Foundation) + 136  [0x1c0592248]
+    +                         ! :           1 _NSConvertToASCIIorUnicode2  (in Foundation) + 548  [0x1c05daf5c]
+    +                         ! :             1 __CFStringDecodeByteStream3  (in CoreFoundation) + 2160  [0x1c022cb48]
+    +                         ! :               1 __CFFromUTF8  (in CoreFoundation) + 460  [0x1c016936c]
+    +                         ! 1 _NSFrameworkPathFromLibraryPath  (in Foundation) + 308  [0x1c04ce5e8]
+    +                         ! : 1 stat  (in libsystem_kernel.dylib) + 8  [0x104cf792c]
+    +                         ! 1 _NSFrameworkPathFromLibraryPath  (in Foundation) + 328  [0x1c04ce5fc]
+    +                         !   1 access  (in libsystem_kernel.dylib) + 8  [0x104ced54c]
+    +                         3 -[NSBundle loadAndReturnError:]  (in Foundation) + 376  [0x1c04ce974]
+    +                         ! 3 -[NSBundle _initWithPath:unique:options:]  (in Foundation) + 176  [0x1c04cf7ac]
+    +                         !   2 -[NSPathStore2 _stringByResolvingSymlinksInPathUsingCache:]  (in Foundation) + 132  [0x1c058fc08]
+    +                         !   : 1 _NSResolveSymlinksInPathUsingCache  (in Foundation) + 176  [0x1c058ceb0]
+    +                         !   : | 1 @objc NSString.__swiftFillFileSystemRepresentation(pointer:maxLength:)  (in Foundation) + 48  [0x1c0b15618]
+    +                         !   : |   1 NSString.__swiftFillFileSystemRepresentation(pointer:maxLength:)  (in Foundation) + 1288  [0x1c0b154e8]
+    +                         !   : |     1 String.init(_cocoaString:)  (in libswiftCore.dylib) + 24  [0x1c183b9b4]
+    +                         !   : |       1 _bridgeCocoaString(_:)  (in libswiftCore.dylib) + 76  [0x1c183b77c]
+    +                         !   : |         1 -[NSPlaceholderString initWithString:]  (in Foundation) + 788  [0x1c05d8ce0]
+    +                         !   : |           1 __CFStringCreateImmutableFunnel3  (in CoreFoundation) + 1292  [0x1c020a45c]
+    +                         !   : |             1 __xzm_xzone_free_to_freelist_chunk  (in libsystem_malloc.dylib) + 700  [0x1c00debf0]
+    +                         !   : |               1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 12  [0x1c00c2f68]
+    +                         !   : |                 1 madvise  (in libsystem_kernel.dylib) + 8  [0x104cef54c]
+    +                         !   : 1 _NSResolveSymlinksInPathUsingCache  (in Foundation) + 604  [0x1c058d05c]
+    +                         !   :   1 CFDictionaryGetValueIfPresent  (in CoreFoundation) + 152  [0x1c0195618]
+    +                         !   :     1 ___CFBasicHashFindBucket_Linear  (in CoreFoundation) + 104  [0x1c02ba628]
+    +                         !   :       1 _hashCString2  (in Foundation) + 136  [0x1c0592248]
+    +                         !   :         1 _NSConvertToASCIIorUnicode2  (in Foundation) + 548  [0x1c05daf5c]
+    +                         !   :           1 __CFStringDecodeByteStream3  (in CoreFoundation) + 2160  [0x1c022cb48]
+    +                         !   :             1 __CFFromUTF8  (in CoreFoundation) + 480  [0x1c0169380]
+    +                         !   1 -[NSPathStore2 _stringByResolvingSymlinksInPathUsingCache:]  (in Foundation) + 148  [0x1c058fc18]
+    +                         !     1 _NSStandardizePathUsingCache  (in Foundation) + 1208  [0x1c058d81c]
+    +                         !       1 _pathHasDotDot  (in Foundation) + 188  [0x1c058de84]
+    +                         2 -[NSBundle loadAndReturnError:]  (in Foundation) + 540  [0x1c04cea18]
+    +                           2 objc_enumerateClasses  (in libobjc.A.dylib) + 220  [0x1c00657cc]
+    +                             2 dyld4::APIs::dyld_image_header_containing_address(void const*)  (in dyld_sim) + 60  [0x104f1f6c0]
+    +                               2 dyld4::APIs::findImageMappedAt(void const*, mach_o::UnsafeHeader const**, bool*, char const**, void const**, unsigned long long*, unsigned char*, dyld4::Loader const**)  (in dyld_sim) + 528  [0x104f1f464]
+    +                                 2 dyld4::RuntimeLocks::withLoadersReadLock(void () block_pointer)  (in dyld_sim) + 60  [0x104f2efdc]
+    +                                   2 invocation function for block in dyld4::APIs::findImageMappedAt(void const*, mach_o::UnsafeHeader const**, bool*, char const**, void const**, unsigned long long*, unsigned char*, dyld4::Loader const**)  (in dyld_sim) + 124  [0x104f1f5b8]
+    +                                     2 dyld4::JustInTimeLoader::contains(dyld4::RuntimeState&, void const*, void const**, unsigned long long*, unsigned char*) const  (in dyld_sim) + 208  [0x104f3722c]
+    +                                       2 mach_o::UnsafeHeader::forEachSegment(void (mach_o::UnsafeHeader::SegmentInfo const&, bool&) block_pointer) const  (in dyld_sim) + 100  [0x104f60d04]
+    +                                         2 mach_o::UnsafeHeader::forEachLoadCommand(void (load_command const*, bool&) block_pointer) const  (in dyld_sim) + 168,176  [0x104f5ea5c,0x104f5ea64]
+    8 Thread_39399
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39400
+    + 8 thread_start  (in libsystem_pthread.dylib) + 0  [0x104d5da80]
+    8 Thread_39401
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39404
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39412
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39413
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39424
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39425
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39426
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39427
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39428
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39429
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39430
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39431
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39432
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39433
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39434
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39435
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39436
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39437
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39438
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39439
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39440
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39441
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39442
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39443
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39444
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39445
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39446
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39447
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39448
+    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+    8 Thread_39449
+      8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+        8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+          8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104cee68c]
+
+Total number in stack (recursive counted multiple, when >=5):
+        31       __workq_kernreturn  (in libsystem_kernel.dylib) + 0  [0x104cee684]
+        31       _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x104d5ecc8]
+        31       start_wqthread  (in libsystem_pthread.dylib) + 8  [0x104d5da7c]
+
+Sort by top of stack, same collapsed (when >= 5):
+        __workq_kernreturn  (in libsystem_kernel.dylib)        248
+        thread_start  (in libsystem_pthread.dylib)        8
+
+Binary images description not available
+
