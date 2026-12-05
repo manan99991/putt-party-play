@@ -1,0 +1,4 @@
+SLOW| main thread busy at 00:35:29 (sample 1): 100% busy in: protocol witness for App.init() in conformance TenzyApp | TenzyApp.init() | Diagnostics.start() | static Diagnostics.appLine()
+SLOW| main thread busy at 00:37:32 (sample 2): 100% busy in: system code only
+SLOW| main thread busy at 00:41:50 (sample 3): 88% busy in: system code only
+SLOW| main thread busy at 00:42:29 (sample 4): 97% busy in: closure #5 in closure #11 in ChainRunView.runBody.getter | ChainRunView.go(_:) | static ToolHandoff.image(_:) | UIImage.__allocating_init(data:)

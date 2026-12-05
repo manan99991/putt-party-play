@@ -1,0 +1,40 @@
+    t =    54.39s Checking existence of `"home-camera" Any`
+    t =    54.63s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOneScreenWithTwelveTools]' passed (55.332 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testIDCopyToolsFinishOnTheIDCopyScreen]' started.
+    t =     0.00s Start Test at 2026-12-05 00:41:46.897
+    t =     0.06s Set Up
+    t =     0.06s Open com.tenzy.toolkit
+    t =     0.06s     Launch com.tenzy.toolkit
+    t =     0.07s         Terminate com.tenzy.toolkit:12245
+2026-12-05 00:41:48.199 xcodebuild[2991:15582] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 00:41:48.199 xcodebuild[2991:15582] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     3.66s         Setting up automation session
+    t =    11.88s         Wait for com.tenzy.toolkit to idle
+    t =    19.40s Waiting 60.0s for "idcopy-result" Any to exist
+    t =    20.44s     Checking `Expect predicate `existsNoRetry == 1` for object "idcopy-result" Any`
+    t =    20.44s         Checking existence of `"idcopy-result" Any`
+    t =    22.75s         Capturing element debug description
+    t =    23.41s     Checking `Expect predicate `existsNoRetry == 1` for object "idcopy-result" Any`
+    t =    23.41s         Checking existence of `"idcopy-result" Any`
+    t =    24.12s         Capturing element debug description
+    t =    24.44s     Checking `Expect predicate `existsNoRetry == 1` for object "idcopy-result" Any`
+    t =    24.44s         Checking existence of `"idcopy-result" Any`
+    t =    24.94s         Capturing element debug description
+    t =    25.46s     Checking `Expect predicate `existsNoRetry == 1` for object "idcopy-result" Any`
+    t =    25.46s         Checking existence of `"idcopy-result" Any`
+    t =    26.35s Checking existence of `StaticText (First Match)`
+    t =    27.30s Checking existence of `Button (First Match)`
+    t =    28.28s Terminate com.tenzy.toolkit:13758
+    t =    29.31s Open com.tenzy.toolkit
+    t =    29.31s     Launch com.tenzy.toolkit
+2026-12-05 00:42:16.221 xcodebuild[2991:15582] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 00:42:16.221 xcodebuild[2991:15582] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    30.11s         Setting up automation session
+    t =    36.96s         Wait for com.tenzy.toolkit to idle
+    t =    41.14s Waiting 60.0s for "idcopy-result" Any to exist
+    t =    42.15s     Checking `Expect predicate `existsNoRetry == 1` for object "idcopy-result" Any`
+    t =    42.15s         Checking existence of `"idcopy-result" Any`
+    t =    43.62s Checking existence of `StaticText (First Match)`
+    t =    44.74s Checking existence of `Button (First Match)`
+    t =    46.07s Checking existence of `StaticText (First Match)`
