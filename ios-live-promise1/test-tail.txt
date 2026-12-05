@@ -1,40 +1,40 @@
-    t =    24.89s         Checking existence of `"Your result" StaticText`
-    t =    25.09s         Capturing element debug description
-    t =    25.92s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
-    t =    25.93s         Checking existence of `"Your result" StaticText`
-    t =    26.49s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' passed (26.906 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' started.
-    t =     0.00s Start Test at 2026-12-05 02:23:19.421
-    t =     0.06s Set Up
-    t =     0.07s Open com.tenzy.toolkit
-    t =     0.07s     Launch com.tenzy.toolkit
-    t =     0.07s         Terminate com.tenzy.toolkit:22990
-2026-12-05 02:23:20.571 xcodebuild[9160:31988] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-05 02:23:20.571 xcodebuild[9160:31988] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     1.94s         Setting up automation session
-    t =    12.63s         Wait for com.tenzy.toolkit to idle
-    t =    16.30s Waiting 20.0s for "foryou-car" Any to exist
-    t =    17.34s     Checking `Expect predicate `existsNoRetry == 1` for object "foryou-car" Any`
-    t =    17.34s         Checking existence of `"foryou-car" Any`
-    t =    18.46s Find the "foryou-action-car" Any
-    t =    19.30s Find the "have-photo" Any
-    t =    19.68s Tap "foryou-notnow-car" Any
-    t =    19.68s     Wait for com.tenzy.toolkit to idle
-    t =    19.69s     Find the "foryou-notnow-car" Any
-    t =    20.43s     Check for interrupting elements affecting "foryou-notnow-car" Button
-    t =    21.04s     Synthesize event
-    t =    21.41s     Wait for com.tenzy.toolkit to idle
-    t =    22.43s Checking `Expect predicate `exists == 0` for object "foryou-car" Any`
-    t =    22.44s     Checking existence of `"foryou-car" Any`
-    t =    23.02s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' passed (23.277 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' started.
-    t =     0.00s Start Test at 2026-12-05 02:23:42.699
-    t =     0.08s Set Up
-    t =     0.08s Open com.tenzy.toolkit
-    t =     0.08s     Launch com.tenzy.toolkit
-    t =     0.08s         Terminate com.tenzy.toolkit:23739
-2026-12-05 02:23:43.913 xcodebuild[9160:31988] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-05 02:23:43.913 xcodebuild[9160:31988] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     2.87s         Setting up automation session
+    t =    49.76s         Find the "finder-photo" Button
+    t =    50.31s     Wait for com.tenzy.toolkit to idle
+    t =    51.92s Find the "finder-photo" Button
+    t =    52.47s Get number of matches for: Elements matching predicate '"finder-photo" IN identifiers'
+    t =    52.65s Find the "finder-photo" Button
+    t =    52.82s Find the "finder-photo" Button
+    t =    52.98s Find the "finder-photo" Button
+    t =    53.13s Find the "finder-photo" Button
+    t =    53.27s Find the "finder-photo" Button
+    t =    53.43s Find the "finder-photo" Button
+    t =    53.58s Find the "finder-photo" Button
+    t =    53.71s Find the "finder-photo" Button
+    t =    53.85s Find the "finder-photo" Button
+    t =    53.99s Find the "finder-photo" Button
+    t =    54.15s Find the "finder-photo" Button
+    t =    54.32s Find the "finder-photo" Button
+    t =    54.44s Find the "finder-photo" Button
+    t =    54.60s Find the "finder-photo" Button
+    t =    54.78s Tap "finder-photo" Button[0.50, 0.92]
+    t =    54.78s     Wait for com.tenzy.toolkit to idle
+    t =    54.79s     Find the "finder-photo" Button
+    t =    54.93s     Check for interrupting elements affecting "finder-photo" Button
+    t =    55.01s     Synthesize event
+    t =    55.01s         Find the "finder-photo" Button
+    t =    55.18s         Find the "finder-photo" Button
+    t =    55.34s         Find the "finder-photo" Button
+    t =    55.91s     Wait for com.tenzy.toolkit to idle
+    t =    56.24s Find the "finder-photo" Button
+    t =    56.45s Find the "finder-photo" Button
+    t =    56.60s Find the "finder-photo" Button
+    t =    56.82s Tap "finder-photo" Button[0.50, 0.08]
+    t =    56.82s     Wait for com.tenzy.toolkit to idle
+    t =    56.83s     Find the "finder-photo" Button
+    t =    56.97s     Check for interrupting elements affecting "finder-photo" Button
+    t =    57.16s     Synthesize event
+    t =    57.16s         Find the "finder-photo" Button
+    t =    57.50s         Find the "finder-photo" Button
+    t =    57.75s         Find the "finder-photo" Button
+    t =    58.35s     Wait for com.tenzy.toolkit to idle
+    t =    58.37s Find the "finder-photo" Button
