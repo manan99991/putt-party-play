@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.PricingTests testHomesFrontRowIsMostlyFreeAndSaysWhichArePro]' started.
-Test Case '-[HandyToolsTests.PricingTests testHomesFrontRowIsMostlyFreeAndSaysWhichArePro]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.PricingTests testMostToolsArePro]' started.
-Test Case '-[HandyToolsTests.PricingTests testMostToolsArePro]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.PricingTests testTheFreeToolsPeopleAlreadyHadStayFree]' started.
-Test Case '-[HandyToolsTests.PricingTests testTheFreeToolsPeopleAlreadyHadStayFree]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.PricingTests testThePurchaseTermsSayEverythingAppleRequires]' started.
-Test Case '-[HandyToolsTests.PricingTests testThePurchaseTermsSayEverythingAppleRequires]' passed (0.001 seconds).
-Test Suite 'PricingTests' passed at 2026-12-05 02:23:51.803.
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.072 (0.074) seconds
-Test Suite 'PrivatePhotoAccuracyTests' started at 2026-12-05 02:23:51.803.
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreRead]' started.
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PrivatePhotoAccuracyTests.swift:27: -[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreRead] : Test skipped - private photos not decrypted — runs in the accuracy job
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreRead]' skipped (0.003 seconds).
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreUnderstood]' started.
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PrivatePhotoAccuracyTests.swift:27: -[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreUnderstood] : Test skipped - private photos not decrypted — runs in the accuracy job
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreUnderstood]' skipped (0.002 seconds).
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testMenus]' started.
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PrivatePhotoAccuracyTests.swift:27: -[HandyToolsTests.PrivatePhotoAccuracyTests testMenus] : Test skipped - private photos not decrypted — runs in the accuracy job
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testMenus]' skipped (0.002 seconds).
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testPosters]' started.
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PrivatePhotoAccuracyTests.swift:27: -[HandyToolsTests.PrivatePhotoAccuracyTests testPosters] : Test skipped - private photos not decrypted — runs in the accuracy job
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testPosters]' skipped (0.002 seconds).
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testReceipts]' started.
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PrivatePhotoAccuracyTests.swift:27: -[HandyToolsTests.PrivatePhotoAccuracyTests testReceipts] : Test skipped - private photos not decrypted — runs in the accuracy job
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testReceipts]' skipped (0.003 seconds).
-Test Suite 'PrivatePhotoAccuracyTests' passed at 2026-12-05 02:23:51.832.
-	 Executed 5 tests, with 5 tests skipped and 0 failures (0 unexpected) in 0.011 (0.030) seconds
-Test Suite 'ProStepTests' started at 2026-12-05 02:23:51.833.
-Test Case '-[HandyToolsTests.ProStepTests testAToolNeedsProOnlyIfItUsesAProStep]' started.
-Test Case '-[HandyToolsTests.ProStepTests testAToolNeedsProOnlyIfItUsesAProStep]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.ProStepTests testBasicStepsAreFreeAndTheRestArePro]' started.
-Test Case '-[HandyToolsTests.ProStepTests testBasicStepsAreFreeAndTheRestArePro]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.ProStepTests testDescribedToolsGetCleanNames]' started.
-Test Case '-[HandyToolsTests.ProStepTests testDescribedToolsGetCleanNames]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.ProStepTests testEveryBlockDeliversOrFailsGracefullyNeverDeadEnds]' started.
-2026-12-05 02:23:51.966052+0000 HandyTools[4714:60493] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 02:23:52.067155+0000 HandyTools[4714:60493] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 02:23:53.307988+0000 HandyTools[4714:60493] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 02:23:59.129015+0000 HandyTools[4714:64276] [] CVPixelBufferCreate returned err -6680. width 900, height 1500, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+<unknown>:0: warning: -[HandyToolsUITests.CameraButtonTests testBeatReelRecordsAClipAndCutsAReel] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
+    t =    38.65s Waiting 30.0s for "reel-style-party" Button to exist
+    t =    39.69s     Checking `Expect predicate `existsNoRetry == 1` for object "reel-style-party" Button`
+    t =    39.69s         Checking existence of `"reel-style-party" Button`
+    t =    39.82s Checking existence of `"reel-style-party" Button`
+    t =    39.98s Find the "reel-style-party" Button
+    t =    41.17s Tap "reel-style-party" Button
+    t =    41.17s     Wait for com.tenzy.toolkit to idle
+    t =    41.18s     Find the "reel-style-party" Button
+    t =    41.28s     Check for interrupting elements affecting "reel-style-party" Button
+    t =    41.37s     Synthesize event
+    t =    41.76s     Wait for com.tenzy.toolkit to idle
+    t =    41.76s Waiting 30.0s for "reel-make" Button to exist
+    t =    42.80s     Checking `Expect predicate `existsNoRetry == 1` for object "reel-make" Button`
+    t =    42.80s         Checking existence of `"reel-make" Button`
+    t =    42.93s Checking existence of `"reel-make" Button`
+    t =    43.09s Find the "reel-make" Button
+    t =    44.26s Tap "reel-make" Button
+    t =    44.26s     Wait for com.tenzy.toolkit to idle
+    t =    44.27s     Find the "reel-make" Button
+    t =    44.91s     Check for interrupting elements affecting "reel-make" Button
+    t =    44.98s     Synthesize event
+    t =    45.32s     Wait for com.tenzy.toolkit to idle
+    t =    45.46s Checking existence of `"reel-result" Any`
+WAIT|-[CameraButtonTests testBeatReelRecordsAClipAndCutsAReel]|1 s and still waiting
+    t =    56.68s Checking existence of `"reel-result" Any`
+    t =    68.23s Checking existence of `"reel-result" Any`
+    t =    78.77s Checking existence of `"reel-result" Any`
+WAIT|-[CameraButtonTests testBeatReelRecordsAClipAndCutsAReel]|found after 33 s
+    t =    79.16s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testBeatReelRecordsAClipAndCutsAReel]' passed (79.623 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testCelebrateRecordsAClip]' started.
+    t =     0.00s Start Test at 2026-12-05 02:34:04.937
+    t =     0.04s Set Up
+    t =     0.04s Open com.tenzy.toolkit
+    t =     0.04s     Launch com.tenzy.toolkit
+    t =     0.04s         Terminate com.tenzy.toolkit:43229
+2026-12-05 02:34:05.992 xcodebuild[3139:15577] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 02:34:05.992 xcodebuild[3139:15577] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.48s         Setting up automation session
