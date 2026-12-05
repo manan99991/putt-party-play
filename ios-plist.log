@@ -1,4 +1,4 @@
-=== /Users/mananshah/Library/Developer/Xcode/DerivedData/HandyTools-gcrkulujtpwtjycnrolggmkpmgrh/Build/Products/Debug-iphonesimulator/HandyTools.app/Info.plist ===
+=== /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyTools.app/Info.plist ===
       "CFBundleURLSchemes" => [
   "NSAppleMusicUsageDescription" => "Lets you add a song from your Music app to a video you make. Songs are read on your phone and never uploaded."
   "NSCalendarsWriteOnlyAccessUsageDescription" => "Needed so Tenzy can add the events it reads from your posters and invites straight to your calendar when you tap Add all. It only adds; it never reads your calendar."
