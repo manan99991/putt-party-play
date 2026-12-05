@@ -1,0 +1,157 @@
+Application, 0x114b6cdc0, pid: 15457, label: 'Tenzy' <App element pid: 15457>
+  Window (Main), 0x114b6cf00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15457, elementOrHash.elementID: 4406673408.4>
+    Other, 0x114b6d180, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15457, elementOrHash.elementID: 4455584768.5>
+      Other, 0x114b6d2c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15457, elementOrHash.elementID: 4455586048.6>
+        Other, 0x114b6d400, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15457, elementOrHash.elementID: 4406726400.7>
+          Other, 0x114b6d540, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15457, elementOrHash.elementID: 4649101312.8>
+            Other, 0x114b6d680, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15457, elementOrHash.elementID: 4455532544.9>
+              Other, 0x114b6d7c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15457, elementOrHash.elementID: 4457649856.10>
+                Other, 0x114b6d900, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15457, elementOrHash.elementID: 4455348736.12>
+                  Other, 0x114b6da40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15457, elementOrHash.elementID: 4406686720.14>
+                    Other, 0x114b6db80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15457, elementOrHash.elementID: 4634683392.15>
+                      Other, 0x114b6dcc0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'smartruns' <AX element pid: 15457, elementOrHash.elementID: 4649103552.16>
+                      ScrollView, 0x114b6de00, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'smartruns' <AX element pid: 15457, elementOrHash.elementID: 4408137728.17>
+                        Other, 0x114b6df40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15457, elementOrHash.elementID: 4457655680.18>
+                          Other, 0x114b6e080, {{0.0, 0.0}, {402.0, 102.0}} <AX element pid: 15457, elementOrHash.elementID: 4648596608.22>
+                        Other, 0x114b6e1c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15457, elementOrHash.elementID: 4457655232.19>
+                        Other, 0x114b6e300, {{0.0, 62.0}, {402.0, 3847.7}} <AX element pid: 15457, elementOrHash.elementID: 4467089536.20>
+                          Button, 0x114b6e440, {{20.0, 82.0}, {58.0, 19.3}}, identifier: 'page-back', label: 'Back' <AX element pid: 15457, elementOrHash.elementID: 4649104032.23>
+                            StaticText, 0x114b6e580, {{20.0, 82.0}, {58.0, 19.3}}, label: 'Back' <AX element pid: 15457, elementOrHash.elementID: 4649103872.94>
+                            Image, 0x114b6e6c0, {{21.0, 84.3}, {8.3, 14.3}}, identifier: 'chevron.left', label: 'Back' <AX element pid: 15457, elementOrHash.elementID: 4649103712.95>
+                          StaticText, 0x114b6e800, {{20.0, 117.3}, {245.3, 40.7}}, label: 'Smart autoruns' <AX element pid: 15457, elementOrHash.elementID: 4649104192.24>
+                          StaticText, 0x114b6e940, {{20.0, 162.0}, {353.0, 38.3}}, label: 'Tenzy does the end-of-day jobs for you, on your phone. You look it over, then it's done.' <AX element pid: 15457, elementOrHash.elementID: 4649104352.25>
+                          StaticText, 0x114b6ea80, {{20.0, 224.3}, {159.3, 20.3}}, label: 'Money & paperwork' <AX element pid: 15457, elementOrHash.elementID: 4649104512.26>
+                          StaticText, 0x114b6ebc0, {{88.0, 276.7}, {188.3, 38.3}}, label: 'Today's receipts into my expense sheet' <AX element pid: 15457, elementOrHash.elementID: 4649104832.27>
+                          StaticText, 0x114b6ed00, {{88.0, 318.0}, {278.0, 62.3}}, label: 'Finds the receipts you photographed or saved as PDFs today and adds each one to your expense sheet — shop, date, total, tax — after you look them over.' <AX element pid: 15457, elementOrHash.elementID: 4649104992.28>
+                          Switch, 0x114b6ee40, {{36.0, 392.3}, {330.0, 28.0}}, identifier: 'smartrun-on-receipts', label: 'Do this for me', value: 1 <AX element pid: 15457, elementOrHash.elementID: 4649105632.29>
+                            StaticText, 0x114b6ef80, {{36.0, 396.7}, {105.7, 19.3}}, label: 'Do this for me' <AX element pid: 15457, elementOrHash.elementID: 4649105152.96>
+                            Switch, 0x114b6f0c0, {{305.0, 392.3}, {63.0, 28.0}}, value: 1 <AX element pid: 15457, elementOrHash.elementID: 4467090816.97>
+                          SegmentedControl, 0x114b6f200, {{36.0, 432.3}, {330.0, 31.0}} <AX element pid: 15457, elementOrHash.elementID: 4644332544.162>
+                            Button, 0x114b6f340, {{36.0, 432.3}, {165.0, 32.0}}, label: 'Once a day', Selected <AX element pid: 15457, elementOrHash.elementID: 4644333312.167>
+                            Button, 0x114b6f480, {{201.0, 432.3}, {165.0, 32.0}}, label: 'Twice a day' <AX element pid: 15457, elementOrHash.elementID: 4644334080.168>
+                          StaticText, 0x114b6f5c0, {{36.0, 483.7}, {36.0, 19.3}}, label: 'Time' <AX element pid: 15457, elementOrHash.elementID: 4985815200.163>
+                          DatePicker, 0x114b6f700, {{279.7, 475.3}, {86.3, 36.0}} <AX element pid: 15457, elementOrHash.elementID: 4643922688.164>
+                            Button, 0x114b6f840, {{279.7, 475.3}, {86.3, 36.0}}, label: 'Time Picker', value: 8:00 PM <AX element pid: 15457, elementOrHash.elementID: 4643925248.169>
+                          StaticText, 0x114b6f980, {{36.0, 523.3}, {51.3, 15.7}}, label: '8:00 PM' <AX element pid: 15457, elementOrHash.elementID: 4985815520.165>
+                          Button, 0x114b6fac0, {{38.0, 563.3}, {257.0, 19.3}}, identifier: 'smartrun-folder', label: 'Also read PDFs from a folder…' <AX element pid: 15457, elementOrHash.elementID: 4649106112.30>
+                            StaticText, 0x114b6fc00, {{38.0, 563.3}, {257.0, 19.3}}, label: 'Also read PDFs from a folder…' <AX element pid: 15457, elementOrHash.elementID: 4649105952.98>
+                            Image, 0x114b6fd40, {{38.0, 565.3}, {18.3, 15.0}}, identifier: 'folder', label: 'Move' <AX element pid: 15457, elementOrHash.elementID: 4649105792.99>
+                          Button, 0x114b6fe80, {{36.0, 607.0}, {330.0, 52.0}}, identifier: 'smartrun-test-receipts', label: 'Test run' <AX element pid: 15457, elementOrHash.elementID: 4649106592.31>
+                            StaticText, 0x1131266c0, {{36.0, 607.0}, {330.0, 52.0}}, label: 'Test run' <AX element pid: 15457, elementOrHash.elementID: 4649106432.100>
+                            Image, 0x114b68000, {{158.0, 625.0}, {16.3, 16.3}}, identifier: 'play.circle', label: 'Play' <AX element pid: 15457, elementOrHash.elementID: 4649106272.101>
+                          StaticText, 0x114b68140, {{37.0, 671.0}, {303.3, 31.3}}, identifier: 'smartruns-note', label: 'Test run worked: no receipts in your photos or PDFs from the last 24 hours.' <AX element pid: 15457, elementOrHash.elementID: 4985831200.170>
+                          StaticText, 0x114b68280, {{88.0, 750.3}, {270.3, 19.3}}, label: 'Today's paper into searchable PDFs' <AX element pid: 15457, elementOrHash.elementID: 4649106912.32>
+                          StaticText, 0x114b683c0, {{88.0, 772.7}, {277.0, 62.3}}, label: 'Turns the letters, bills and forms you photographed today into clean, flat PDFs you can search — pages taken together become one file, named from what it says.' <AX element pid: 15457, elementOrHash.elementID: 4649107072.33>
+                          Switch, 0x114b68500, {{36.0, 847.0}, {330.0, 28.0}}, identifier: 'smartrun-on-paperPDFs', label: 'Do this for me', value: 0 <AX element pid: 15457, elementOrHash.elementID: 4457434240.34>
+                            StaticText, 0x114b68640, {{36.0, 851.3}, {105.7, 19.3}}, label: 'Do this for me' <AX element pid: 15457, elementOrHash.elementID: 4649107232.102>
+                            Switch, 0x114b68780, {{305.0, 847.0}, {63.0, 28.0}}, value: 0 <AX element pid: 15457, elementOrHash.elementID: 4633182208.103>
+                          Button, 0x114b688c0, {{36.0, 887.0}, {161.0, 52.0}}, identifier: 'smartrun-test-paperPDFs', label: 'Test run' <AX element pid: 15457, elementOrHash.elementID: 4457442720.35>
+                            StaticText, 0x114b68a00, {{36.0, 887.0}, {161.0, 52.0}}, label: 'Test run' <AX element pid: 15457, elementOrHash.elementID: 4457442880.104>
+                            Image, 0x114b68b40, {{73.7, 905.0}, {16.3, 16.3}}, identifier: 'play.circle', label: 'Play' <AX element pid: 15457, elementOrHash.elementID: 4457443040.105>
+                          Button, 0x114b68c80, {{205.0, 887.0}, {161.0, 52.0}}, identifier: 'smartrun-check-paperPDFs', label: 'Check 1' <AX element pid: 15457, elementOrHash.elementID: 4457442400.36>
+                          StaticText, 0x114b68dc0, {{88.0, 987.0}, {259.7, 19.3}}, label: 'Today's drives into my mileage log' <AX element pid: 15457, elementOrHash.elementID: 4457442560.37>
+                          StaticText, 0x114b68f00, {{88.0, 1009.3}, {268.7, 62.3}}, label: 'Lists the drives your phone noticed today — when, from where to where, how far. Tap which were for work and they go into your mileage log with the IRS rate.' <AX element pid: 15457, elementOrHash.elementID: 4457439360.38>
+                          Switch, 0x114b69040, {{36.0, 1083.7}, {330.0, 28.0}}, identifier: 'smartrun-on-drives', label: 'Do this for me', value: 0 <AX element pid: 15457, elementOrHash.elementID: 4457440640.39>
+                            StaticText, 0x114b69180, {{36.0, 1088.0}, {105.7, 19.3}}, label: 'Do this for me' <AX element pid: 15457, elementOrHash.elementID: 4457440000.106>
+                            Switch, 0x114b692c0, {{305.0, 1083.7}, {63.0, 28.0}}, value: 0 <AX element pid: 15457, elementOrHash.elementID: 4633188608.107>
+                          StaticText, 0x114b69400, {{36.0, 1123.7}, {318.3, 28.7}}, label: 'Uses Find my car's drive detection — switching this on turns it on.' <AX element pid: 15457, elementOrHash.elementID: 4457440800.40>
+                          Button, 0x114b69540, {{36.0, 1164.3}, {330.0, 52.0}}, identifier: 'smartrun-test-drives', label: 'Test run' <AX element pid: 15457, elementOrHash.elementID: 4457441440.41>
+                            StaticText, 0x114b69680, {{36.0, 1164.3}, {330.0, 52.0}}, label: 'Test run' <AX element pid: 15457, elementOrHash.elementID: 4457441280.108>
+                            Image, 0x114b697c0, {{158.0, 1182.3}, {16.3, 16.3}}, identifier: 'play.circle', label: 'Play' <AX element pid: 15457, elementOrHash.elementID: 4457440960.109>
+                          StaticText, 0x114b69900, {{88.0, 1264.3}, {256.0, 19.3}}, label: 'Nudge me about overdue invoices' <AX element pid: 15457, elementOrHash.elementID: 4457441760.42>
+                          StaticText, 0x114b69a40, {{88.0, 1286.7}, {275.7, 62.3}}, label: 'When an invoice passes its pay-by day, a reminder email is ready — the invoice attached, the right tone for how late it is. You read it and tap Send.' <AX element pid: 15457, elementOrHash.elementID: 4457441600.43>
+                          Switch, 0x114b69b80, {{36.0, 1361.0}, {330.0, 28.0}}, identifier: 'smartrun-on-overdueInvoices', label: 'Do this for me', value: 0 <AX element pid: 15457, elementOrHash.elementID: 4457444640.44>
+                            StaticText, 0x114b69cc0, {{36.0, 1365.3}, {105.7, 19.3}}, label: 'Do this for me' <AX element pid: 15457, elementOrHash.elementID: 4457441920.110>
+                            Switch, 0x114b69e00, {{305.0, 1361.0}, {63.0, 28.0}}, value: 0 <AX element pid: 15457, elementOrHash.elementID: 4633195008.111>
+                          Button, 0x114b69f40, {{36.0, 1401.0}, {330.0, 52.0}}, identifier: 'smartrun-test-overdueInvoices', label: 'Test run' <AX element pid: 15457, elementOrHash.elementID: 4470145824.45>
+                            StaticText, 0x114b6a080, {{36.0, 1401.0}, {330.0, 52.0}}, label: 'Test run' <AX element pid: 15457, elementOrHash.elementID: 4457445920.112>
+                            Image, 0x114b6a1c0, {{158.0, 1419.0}, {16.3, 16.3}}, identifier: 'play.circle', label: 'Play' <AX element pid: 15457, elementOrHash.elementID: 4457446720.113>
+                          StaticText, 0x114b6a300, {{88.0, 1501.0}, {244.3, 19.3}}, label: 'Business cards into my contacts' <AX element pid: 15457, elementOrHash.elementID: 4470146784.46>
+                          StaticText, 0x114b6a440, {{88.0, 1523.3}, {276.7, 46.7}}, label: 'Reads the business cards you photographed today and turns each into a contact, skipping anyone you already have.' <AX element pid: 15457, elementOrHash.elementID: 4470145664.47>
+                          Switch, 0x114b6a580, {{36.0, 1582.0}, {330.0, 28.0}}, identifier: 'smartrun-on-businessCards', label: 'Do this for me', value: 0 <AX element pid: 15457, elementOrHash.elementID: 4470148864.48>
+                            StaticText, 0x114b6a6c0, {{36.0, 1586.3}, {105.7, 19.3}}, label: 'Do this for me' <AX element pid: 15457, elementOrHash.elementID: 4470148384.114>
+                            Switch, 0x114b6a800, {{305.0, 1582.0}, {63.0, 28.0}}, value: 0 <AX element pid: 15457, elementOrHash.elementID: 4633824384.115>
+                          Button, 0x114b6a940, {{36.0, 1622.0}, {330.0, 52.0}}, identifier: 'smartrun-test-businessCards', label: 'Test run' <AX element pid: 15457, elementOrHash.elementID: 4470150784.49>
+                            StaticText, 0x114b6aa80, {{36.0, 1622.0}, {330.0, 52.0}}, label: 'Test run' <AX element pid: 15457, elementOrHash.elementID: 4470150464.116>
+                            Image, 0x114b6abc0, {{158.0, 1640.0}, {16.3, 16.3}}, identifier: 'play.circle', label: 'Play' <AX element pid: 15457, elementOrHash.elementID: 4470149504.117>
+                          StaticText, 0x114b6ad00, {{88.0, 1722.0}, {238.0, 19.3}}, label: 'Voice memos into written notes' <AX element pid: 15457, elementOrHash.elementID: 4470153184.50>
+                          StaticText, 0x114b6ae40, {{88.0, 1744.3}, {271.3, 77.7}}, label: 'Listens to the voice memos you saved today — on your phone, nothing sent anywhere — and writes each one up: what it's about, the key points, and the to-dos with who and when, ready for Reminders.' <AX element pid: 15457, elementOrHash.elementID: 4470153344.51>
+                          Switch, 0x114b6af80, {{36.0, 1834.0}, {330.0, 28.0}}, identifier: 'smartrun-on-voiceNotes', label: 'Do this for me', value: 0 <AX element pid: 15457, elementOrHash.elementID: 4470155104.52>
+                            StaticText, 0x114b6b0c0, {{36.0, 1838.3}, {105.7, 19.3}}, label: 'Do this for me' <AX element pid: 15457, elementOrHash.elementID: 4470153824.118>
+                            Switch, 0x114b6b200, {{305.0, 1834.0}, {63.0, 28.0}}, value: 0 <AX element pid: 15457, elementOrHash.elementID: 4633830784.119>
+                          Button, 0x114b6b340, {{38.0, 1886.3}, {315.0, 19.3}}, identifier: 'smartrun-memofolder', label: 'Choose the folder your memos go in…' <AX element pid: 15457, elementOrHash.elementID: 4470157504.53>
+                            StaticText, 0x114b6b480, {{38.0, 1886.3}, {315.0, 19.3}}, label: 'Choose the folder your memos go in…' <AX element pid: 15457, elementOrHash.elementID: 4470157344.120>
+                            Image, 0x114b6b5c0, {{38.0, 1888.3}, {18.3, 15.0}}, identifier: 'folder', label: 'Move' <AX element pid: 15457, elementOrHash.elementID: 4470156384.121>
+                          StaticText, 0x114b6b700, {{36.0, 1930.0}, {323.3, 43.0}}, label: 'In Voice Memos, tap ••• › Share › Save to Files and pick this folder. Any recorder app that saves to Files works too.' <AX element pid: 15457, elementOrHash.elementID: 4470158144.54>
+                          Button, 0x114b6b840, {{36.0, 1985.0}, {330.0, 52.0}}, identifier: 'smartrun-test-voiceNotes', label: 'Test run' <AX element pid: 15457, elementOrHash.elementID: 4470160704.55>
+                            StaticText, 0x114b6b980, {{36.0, 1985.0}, {330.0, 52.0}}, label: 'Test run' <AX element pid: 15457, elementOrHash.elementID: 4470159264.122>
+                            Image, 0x114b6bac0, {{158.0, 2003.0}, {16.3, 16.3}}, identifier: 'play.circle', label: 'Play' <AX element pid: 15457, elementOrHash.elementID: 4470159104.123>
+                          StaticText, 0x114b6bc00, {{20.0, 2077.0}, {128.3, 20.3}}, label: 'Photos & videos' <AX element pid: 15457, elementOrHash.elementID: 4467493056.56>
+                          StaticText, 0x114b6bd40, {{88.0, 2129.3}, {263.0, 19.3}}, label: 'Make today's heavy videos smaller' <AX element pid: 15457, elementOrHash.elementID: 4467493216.57>
+                          StaticText, 0x114b6be80, {{88.0, 2151.7}, {278.0, 62.3}}, label: 'Re-saves today's big videos in a smaller format that looks the same, checks every one frame by frame, and shows how much space you'd get back.' <AX element pid: 15457, elementOrHash.elementID: 4467493536.58>
+                          Switch, 0x113094000, {{36.0, 2226.0}, {330.0, 28.0}}, identifier: 'smartrun-on-heavyVideos', label: 'Do this for me', value: 0 <AX element pid: 15457, elementOrHash.elementID: 4467494976.59>
+                            StaticText, 0x113094140, {{36.0, 2230.3}, {105.7, 19.3}}, label: 'Do this for me' <AX element pid: 15457, elementOrHash.elementID: 4467494176.124>
+                            Switch, 0x113094280, {{305.0, 2226.0}, {63.0, 28.0}}, value: 0 <AX element pid: 15457, elementOrHash.elementID: 4634656768.125>
+                          Button, 0x1130943c0, {{36.0, 2266.0}, {161.0, 52.0}}, identifier: 'smartrun-test-heavyVideos', label: 'Test run' <AX element pid: 15457, elementOrHash.elementID: 4467495776.60>
+                            StaticText, 0x113094500, {{36.0, 2266.0}, {161.0, 52.0}}, label: 'Test run' <AX element pid: 15457, elementOrHash.elementID: 4467495456.126>
+                            Image, 0x113094640, {{73.7, 2284.0}, {16.3, 16.3}}, identifier: 'play.circle', label: 'Play' <AX element pid: 15457, elementOrHash.elementID: 4467495136.127>
+                          Button, 0x113094780, {{205.0, 2266.0}, {161.0, 52.0}}, identifier: 'smartrun-check-heavyVideos', label: 'Check 1' <AX element pid: 15457, elementOrHash.elementID: 4467495296.61>
+                          StaticText, 0x1130948c0, {{88.0, 2366.0}, {229.3, 38.3}}, label: 'Get today's best videos ready to post' <AX element pid: 15457, elementOrHash.elementID: 4467495936.62>
+                          StaticText, 0x113094a00, {{88.0, 2407.3}, {278.0, 46.7}}, label: 'Picks today's best clips, gives them your look and the tall size Reels, TikTok and Shorts want, ready for you to watch and post.' <AX element pid: 15457, elementOrHash.elementID: 4467496736.63>
+                          Switch, 0x113094b40, {{36.0, 2466.0}, {330.0, 28.0}}, identifier: 'smartrun-on-readyToPost', label: 'Do this for me', value: 0 <AX element pid: 15457, elementOrHash.elementID: 4467497216.64>
+                            StaticText, 0x113094c80, {{36.0, 2470.3}, {105.7, 19.3}}, label: 'Do this for me' <AX element pid: 15457, elementOrHash.elementID: 4467496416.128>
+                            Switch, 0x113094dc0, {{305.0, 2466.0}, {63.0, 28.0}}, value: 0 <AX element pid: 15457, elementOrHash.elementID: 4634663168.129>
+                          StaticText, 0x113094f00, {{36.0, 2506.0}, {56.7, 15.7}}, label: 'Your look' <AX element pid: 15457, elementOrHash.elementID: 4467497376.65>
+                          Button, 0x113095040, {{35.2, 2532.9}, {90.2, 37.5}}, identifier: 'smartpost-look-vivid', label: '🌈 Vivid' <AX element pid: 15457, elementOrHash.elementID: 4467497536.66>
+                          Button, 0x113095180, {{130.2, 2533.2}, {104.0, 37.0}}, identifier: 'smartpost-look-golden', label: '🌅 Golden' <AX element pid: 15457, elementOrHash.elementID: 4467497856.67>
+                          Button, 0x1130952c0, {{239.2, 2533.2}, {123.3, 37.0}}, identifier: 'smartpost-look-cinema', label: '🎬 Cinematic' <AX element pid: 15457, elementOrHash.elementID: 4467498016.68>
+                          Button, 0x113095400, {{35.5, 2577.2}, {107.7, 37.0}}, identifier: 'smartpost-look-dream', label: '☁️ Dreamy' <AX element pid: 15457, elementOrHash.elementID: 4467498816.69>
+                          Button, 0x113095540, {{148.2, 2577.2}, {123.0, 37.0}}, identifier: 'smartpost-look-moon', label: '🌙 Moonlight' <AX element pid: 15457, elementOrHash.elementID: 4467498336.70>
+                          Button, 0x113095680, {{35.5, 2621.2}, {146.3, 37.0}}, identifier: 'smartpost-look-noir', label: '🖤 Black & white' <AX element pid: 15457, elementOrHash.elementID: 4467498976.71>
+                          Button, 0x1130957c0, {{186.8, 2621.2}, {108.3, 37.0}}, identifier: 'smartpost-look-none', label: '⚪️ Original' <AX element pid: 15457, elementOrHash.elementID: 4467499776.72>
+                          Button, 0x113095900, {{36.0, 2669.7}, {330.0, 52.0}}, identifier: 'smartrun-test-readyToPost', label: 'Test run' <AX element pid: 15457, elementOrHash.elementID: 4467501056.73>
+                            StaticText, 0x113095a40, {{36.0, 2669.7}, {330.0, 52.0}}, label: 'Test run' <AX element pid: 15457, elementOrHash.elementID: 4467499936.130>
+                            Image, 0x113095b80, {{158.0, 2687.7}, {16.3, 16.3}}, identifier: 'play.circle', label: 'Play' <AX element pid: 15457, elementOrHash.elementID: 4467499296.131>
+                          StaticText, 0x113095cc0, {{88.0, 2769.7}, {227.3, 19.3}}, label: 'Today's photos as one collage' <AX element pid: 15457, elementOrHash.elementID: 4467501376.74>
+                          StaticText, 0x113095e00, {{88.0, 2792.0}, {274.0, 46.7}}, label: 'Picks the best photos of the people you took today — sharp, no repeats — and lays them out as one beautiful picture to keep or send.' <AX element pid: 15457, elementOrHash.elementID: 4467501536.75>
+                          Switch, 0x113095f40, {{36.0, 2850.7}, {330.0, 28.0}}, identifier: 'smartrun-on-dayCollage', label: 'Do this for me', value: 0 <AX element pid: 15457, elementOrHash.elementID: 4467502336.76>
+                            StaticText, 0x113096080, {{36.0, 2855.0}, {105.7, 19.3}}, label: 'Do this for me' <AX element pid: 15457, elementOrHash.elementID: 4467501856.132>
+                            Switch, 0x1130961c0, {{305.0, 2850.7}, {63.0, 28.0}}, value: 0 <AX element pid: 15457, elementOrHash.elementID: 4634669568.133>
+                          Button, 0x113096300, {{36.0, 2890.7}, {330.0, 52.0}}, identifier: 'smartrun-test-dayCollage', label: 'Test run' <AX element pid: 15457, elementOrHash.elementID: 4467502656.77>
+                            StaticText, 0x113096440, {{36.0, 2890.7}, {330.0, 52.0}}, label: 'Test run' <AX element pid: 15457, elementOrHash.elementID: 4467502816.134>
+                            Image, 0x113096580, {{158.0, 2908.7}, {16.3, 16.3}}, identifier: 'play.circle', label: 'Play' <AX element pid: 15457, elementOrHash.elementID: 4467502496.135>
+                          StaticText, 0x1130966c0, {{88.0, 2990.7}, {201.3, 19.3}}, label: 'My week, as one short film' <AX element pid: 15457, elementOrHash.elementID: 4467503136.78>
+                          StaticText, 0x113096800, {{88.0, 3013.0}, {276.3, 77.7}}, label: 'Once a week, picks the best moments — sharp photos of your people, the liveliest seconds of your clips — and cuts them into one tall film, day by day, with a title. Watch it, add your music, keep it.' <AX element pid: 15457, elementOrHash.elementID: 4467503456.79>
+                          Switch, 0x113096940, {{36.0, 3102.7}, {330.0, 28.0}}, identifier: 'smartrun-on-weekFilm', label: 'Do this for me', value: 0 <AX element pid: 15457, elementOrHash.elementID: 4467503616.80>
+                            StaticText, 0x113096a80, {{36.0, 3107.0}, {105.7, 19.3}}, label: 'Do this for me' <AX element pid: 15457, elementOrHash.elementID: 4467503296.136>
+                            Switch, 0x113096bc0, {{305.0, 3102.7}, {63.0, 28.0}}, value: 0 <AX element pid: 15457, elementOrHash.elementID: 4643916928.137>
+                          Button, 0x113096d00, {{36.0, 3142.7}, {330.0, 52.0}}, identifier: 'smartrun-test-weekFilm', label: 'Test run' <AX element pid: 15457, elementOrHash.elementID: 4467503936.81>
+                            StaticText, 0x113096e40, {{36.0, 3142.7}, {330.0, 52.0}}, label: 'Test run' <AX element pid: 15457, elementOrHash.elementID: 4467504256.138>
+                            Image, 0x113096f80, {{158.0, 3160.7}, {16.3, 16.3}}, identifier: 'play.circle', label: 'Play' <AX element pid: 15457, elementOrHash.elementID: 4467504096.139>
+                          StaticText, 0x1130970c0, {{20.0, 3234.7}, {198.7, 20.3}}, label: 'Looking after your phone' <AX element pid: 15457, elementOrHash.elementID: 4467504576.82>
+                          StaticText, 0x113097200, {{88.0, 3287.0}, {245.0, 38.3}}, label: 'Tidy up screenshots, duplicates and bursts' <AX element pid: 15457, elementOrHash.elementID: 4467504896.83>
+                          StaticText, 0x113097340, {{88.0, 3328.3}, {278.0, 77.7}}, label: 'Finds old screenshots you won't need, copies of the same photo and the hidden extra frames of bursts — keeping receipts, tickets, codes, favourites and the best copy — and shows how much space they'd free.' <AX element pid: 15457, elementOrHash.elementID: 4467504416.84>
+                          Switch, 0x113097480, {{36.0, 3418.0}, {330.0, 28.0}}, identifier: 'smartrun-on-tidyPhotos', label: 'Do this for me', value: 0 <AX element pid: 15457, elementOrHash.elementID: 4467505216.85>
+                            StaticText, 0x1130975c0, {{36.0, 3422.3}, {105.7, 19.3}}, label: 'Do this for me' <AX element pid: 15457, elementOrHash.elementID: 4467505536.140>
+                            Switch, 0x113097700, {{305.0, 3418.0}, {63.0, 28.0}}, value: 0 <AX element pid: 15457, elementOrHash.elementID: 4643923328.141>
+                          Button, 0x113097840, {{36.0, 3458.0}, {330.0, 52.0}}, identifier: 'smartrun-test-tidyPhotos', label: 'Test run' <AX element pid: 15457, elementOrHash.elementID: 4467496096.86>
+                            StaticText, 0x113097980, {{36.0, 3458.0}, {330.0, 52.0}}, label: 'Test run' <AX element pid: 15457, elementOrHash.elementID: 4467495616.142>
+                            Image, 0x113097ac0, {{158.0, 3476.0}, {16.3, 16.3}}, identifier: 'play.circle', label: 'Play' <AX element pid: 15457, elementOrHash.elementID: 4467505056.143>
+                          StaticText, 0x113097c00, {{88.0, 3558.0}, {247.3, 19.3}}, label: 'Back up my contacts every week' <AX element pid: 15457, elementOrHash.elementID: 4634688512.87>
+                          StaticText, 0x113097d40, {{88.0, 3580.3}, {277.3, 62.3}}, label: 'Saves a copy of every contact to Files each week and tells you if anyone has disappeared since the last copy — one tap brings back a contact deleted by mistake.' <AX element pid: 15457, elementOrHash.elementID: 4634673792.88>
+                          Switch, 0x113097e80, {{36.0, 3654.7}, {330.0, 28.0}}, identifier: 'smartrun-on-contactsBackup', label: 'Do this for me', value: 0 <AX element pid: 15457, elementOrHash.elementID: 4634675552.89>
+                            StaticText, 0x109754000, {{36.0, 3659.0}, {105.7, 19.3}}, label: 'Do this for me' <AX element pid: 15457, elementOrHash.elementID: 4634673952.144>
+                            Switch, 0x109754140, {{305.0, 3654.7}, {63.0, 28.0}}, value: 0 <AX element pid: 15457, elementOrHash.elementID: 4644929536.145>
+                          Button, 0x109754280, {{36.0, 3694.7}, {330.0, 52.0}}, identifier: 'smartrun-test-contactsBackup', label: 'Test run' <AX element pid: 15457, elementOrHash.elementID: 4634678752.90>
+                            StaticText, 0x1097543c0, {{36.0, 3694.7}, {330.0, 52.0}}, label: 'Test run' <AX element pid: 15457, elementOrHash.elementID: 4634677792.146>
+                            Image, 0x109754500, {{158.0, 3712.7}, {16.3, 16.3}}, identifier: 'play.circle', label: 'Play' <AX element pid: 15457, elementOrHash.elementID: 4634675712.147>
+                          Button, 0x109754640, {{20.0, 3778.7}, {362.0, 52.0}}, identifier: 'smartruns-reminder', label: 'Or a simple reminder at a time you pick' <AX element pid: 15457, elementOrHash.elementID: 4634680992.91>
+                            StaticText, 0x109754780, {{20.0, 3778.7}, {362.0, 52.0}}, label: 'Or a simple reminder at a time you pick' <AX element pid: 15457, elementOrHash.elementID: 4634680032.148>
+                            Image, 0x1097548c0, {{21.7, 3796.0}, {16.0, 17.7}}, identifier: 'bell.badge', label: 'Bell With A Notification Badge' <AX element pid: 15457, elementOrHash.elementID: 4634678912.149>
+                          StaticText, 0x109754a00, {{20.0, 3846.7}, {336.7, 43.0}}, label: 'iPhone decides when apps may work in the background, usually overnight while charging. If the work isn't done by your time, tapping the notification finishes it.' <AX element pid: 15457, elementOrHash.elementID: 4634681152.92>
+                        Other, 0x109754b40, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Vertical scroll bar, 5 pages', value: 0% <AX element pid: 15457, elementOrHash.elementID: 4455277056.21>
+                          Other, 0x109754c80, {{396.0, 65.0}, {3.0, 172.0}} <AX element pid: 15457, elementOrHash.elementID: 4648596160.93>
+                        Other, 0x109754dc0, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Vertical scroll bar, 5 pages', value: 0% <AX element pid: 15457, elementOrHash.elementID: 4455277056.21>
+                          Other, 0x109754f00, {{396.0, 65.0}, {3.0, 172.0}} <AX element pid: 15457, elementOrHash.elementID: 4648596160.93>
+              Toolbar, 0x109755040, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar' <AX element pid: 15457, elementOrHash.elementID: 4455533056.11>
+                Other, 0x109755180, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15457, elementOrHash.elementID: 4455291136.13>
