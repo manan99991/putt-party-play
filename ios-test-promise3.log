@@ -1,5 +1,2 @@
 == promise3 (results)
-Test Case '-[HandyToolsUITests.PromiseTests testIDCopyToolsFinishOnTheIDCopyScreen]' passed (144.568 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 144.568 (144.614) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 144.568 (144.616) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 144.568 (144.631) seconds
+Test Case '-[HandyToolsUITests.PromiseTests testAppleContactCardAlwaysCloses]' passed (104.073 seconds).
