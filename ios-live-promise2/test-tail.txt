@@ -1,40 +1,40 @@
-    t =    37.82s Get all elements bound by index for: Descendants matching type StaticText
-    t =    37.98s Find the StaticText (Element at index 0)
-    t =    38.10s Find the StaticText (Element at index 1)
-    t =    38.20s Find the StaticText (Element at index 2)
-    t =    38.34s Find the StaticText (Element at index 3)
-    t =    38.49s Find the StaticText (Element at index 4)
-    t =    38.58s Find the StaticText (Element at index 5)
-    t =    38.68s Find the StaticText (Element at index 6)
-    t =    38.77s Find the StaticText (Element at index 7)
-    t =    38.90s Find the StaticText (Element at index 8)
-    t =    39.06s Find the StaticText (Element at index 9)
-    t =    39.23s Find the StaticText (Element at index 10)
-    t =    39.38s Find the StaticText (Element at index 11)
-    t =    39.66s Find the StaticText (Element at index 12)
-    t =    39.86s Find the StaticText (Element at index 13)
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:941: error: -[HandyToolsUITests.PromiseTests testReceiptsAutorunReadsTodaysReceiptIntoTheSheet] : XCTAssertEqual failed: ("XCTWaiterResult(rawValue: 2)") is not equal to ("XCTWaiterResult(rawValue: 1)") - the receipts autorun didn't switch on (value 0) — on screen: smartruns — Smart autoruns / Tenzy does the end-of-day jobs for you, on your phone. You look it over, then it's done. / Money & paperwork / Today's receipts into my expense sheet / Finds the receipts you photographed or saved as PDFs today and adds each one to your expense sheet — shop, date, total, tax — after you look them over. / Today's paper into searchable PDFs / Turns the letters, bills and forms you photographed today into clean, flat PDFs you can search — pages taken together become one file, named from what it says. / Today's drives into my mileage log / Lists the drives your phone noticed today — when, from where to where, how far. Tap which were for work and they go into your mileage log with the IRS rate. / Uses Find my car's drive detection — switching this on turns it on. / Nudge me about overdue invoices / When an invoice passes its pay-by day, a reminder email is ready — the invoice attached, the right tone for how late it is. You read it and tap Send. / Business cards into my contacts / Reads the business cards you photographed today and turns each into a contact, skipping anyone you already have.
-    t =    40.11s Waiting 10.0s for "smartrun-test-receipts" Any to exist
-    t =    41.16s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-test-receipts" Any`
-    t =    41.21s         Checking existence of `"smartrun-test-receipts" Any`
-    t =    41.47s Tap "smartrun-test-receipts" Any
-    t =    41.47s     Wait for com.tenzy.toolkit to idle
-    t =    41.48s     Find the "smartrun-test-receipts" Any
-    t =    41.94s     Check for interrupting elements affecting "smartrun-test-receipts" Button
-    t =    42.75s     Synthesize event
-    t =    43.22s     Wait for com.tenzy.toolkit to idle
-    t =    43.45s Waiting 120.0s for "smartrun-check-receipts" Any to exist
-    t =    44.49s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
-    t =    44.49s         Checking existence of `"smartrun-check-receipts" Any`
-    t =    46.42s         Capturing element debug description
-    t =    46.51s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
-    t =    46.51s         Checking existence of `"smartrun-check-receipts" Any`
-    t =    48.36s         Capturing element debug description
-    t =    48.47s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
-    t =    48.47s         Checking existence of `"smartrun-check-receipts" Any`
-    t =    49.77s         Capturing element debug description
-    t =    50.52s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
-    t =    50.52s         Checking existence of `"smartrun-check-receipts" Any`
-    t =    55.69s         Capturing element debug description
-    t =    56.53s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
-    t =    56.53s         Checking existence of `"smartrun-check-receipts" Any`
+    t =    33.44s         Find the "homecam-close" Any
+    t =    33.49s         Check for interrupting elements affecting "homecam-close" Button
+    t =    33.61s         Synthesize event
+    t =    33.93s         Wait for com.tenzy.toolkit to idle
+    t =    34.28s     Waiting 10.0s for "home-camera" Button to exist
+    t =    35.34s         Checking `Expect predicate `existsNoRetry == 1` for object "home-camera" Button`
+    t =    35.34s             Checking existence of `"home-camera" Button`
+    t =    35.44s     Tap "home-camera" Button
+    t =    35.44s         Wait for com.tenzy.toolkit to idle
+    t =    35.44s         Find the "home-camera" Button
+    t =    35.58s         Check for interrupting elements affecting "home-camera" Button
+    t =    35.72s         Synthesize event
+    t =    36.04s         Wait for com.tenzy.toolkit to idle
+    t =    36.40s     Waiting 10.0s for "homecam-shutter" Any to exist
+    t =    37.46s         Checking `Expect predicate `existsNoRetry == 1` for object "homecam-shutter" Any`
+    t =    37.46s             Checking existence of `"homecam-shutter" Any`
+    t =    37.61s     Tap "homecam-shutter" Any
+    t =    37.61s         Wait for com.tenzy.toolkit to idle
+    t =    37.63s         Find the "homecam-shutter" Any
+    t =    37.77s         Check for interrupting elements affecting "homecam-shutter" Button
+    t =    37.99s         Synthesize event
+    t =    38.31s         Wait for com.tenzy.toolkit to idle
+    t =    38.83s     Waiting 25.0s for "guide-suggested" Any to exist
+    t =    39.88s         Checking `Expect predicate `existsNoRetry == 1` for object "guide-suggested" Any`
+    t =    39.88s             Checking existence of `"guide-suggested" Any`
+    t =    42.24s             Capturing element debug description
+    t =    42.84s         Checking `Expect predicate `existsNoRetry == 1` for object "guide-suggested" Any`
+    t =    42.84s             Checking existence of `"guide-suggested" Any`
+    t =    47.24s             Capturing element debug description
+    t =    47.86s         Checking `Expect predicate `existsNoRetry == 1` for object "guide-suggested" Any`
+    t =    47.86s             Checking existence of `"guide-suggested" Any`
+    t =    48.41s     Find the Target Application 'com.tenzy.toolkit'
+    t =    48.88s Added attachment named 'after a photo'
+    t =    48.88s     Checking existence of `"guide-suggested" Any`
+    t =    49.31s     Swipe down Target Application 'com.tenzy.toolkit'
+    t =    49.31s         Wait for com.tenzy.toolkit to idle
+    t =    49.32s         Find the Target Application 'com.tenzy.toolkit'
+    t =    49.40s         Check for interrupting elements affecting "Tenzy" Application
+    t =    49.50s         Synthesize event
+    t =    49.91s         Wait for com.tenzy.toolkit to idle
