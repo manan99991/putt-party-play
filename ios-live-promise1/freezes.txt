@@ -1,10 +1,1 @@
-SLOW| main thread busy at 00:34:35 (sample 1): 100% busy in: system code only
-SLOW| main thread busy at 00:40:55 (sample 2): 80% busy in: closure #1 in FitSteps.body.getter | closure #1 in closure #1 in FitSteps.body.getter | closure #2 in BuilderView.homeBody.getter | BuilderView.homeFace(_:compact:)
-HANG| main thread stuck at 00:41:37 (sample 3): 55% busy in: system code only
-HANG| main thread stuck at 00:42:12 (sample 4): 100% busy in: system code only
-SLOW| main thread busy at 00:45:15 (sample 5): 100% busy in: closure #1 in FitSteps.body.getter | closure #1 in closure #1 in FitSteps.body.getter | closure #2 in BuilderView.homeBody.getter | BuilderView.homeFace(_:compact:)
-SLOW| main thread busy at 00:49:47 (sample 6): 87% busy in: system code only
-SLOW| main thread busy at 00:50:17 (sample 7): 59% busy in: system code only
-SLOW| main thread busy at 00:51:08 (sample 8): 85% busy in: system code only
-SLOW| main thread busy at 00:51:30 (sample 9): 77% busy in: system code only
-HANG| main thread stuck at 00:51:51 (sample 10): 70% busy in: system code only
+SLOW| main thread busy at 02:21:58 (sample 3): 87% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance ContactsView | protocol witness for View.body.getter in conformance ContactsBookView | ContactsBookView.body.getter | __swift_instantiateConcreteTypeFromMangledNameV2
