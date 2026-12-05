@@ -1,40 +1,40 @@
-    t =    27.02s         Find the "protect-noprint" Switch
-    t =    27.08s         Find the "protect-noprint" Switch
-    t =    27.44s     Wait for com.tenzy.toolkit to idle
-    t =    28.76s Find the "protect-noprint" Switch
-    t =    28.85s Find the "protect-noprint" Switch
-    t =    28.89s Waiting 5.0s for "protect-run" Button to exist
-    t =    29.94s     Checking `Expect predicate `existsNoRetry == 1` for object "protect-run" Button`
-    t =    29.94s         Checking existence of `"protect-run" Button`
-    t =    30.00s Find the "protect-run" Button
-    t =    30.08s Tap "protect-run" Button
-    t =    30.08s     Wait for com.tenzy.toolkit to idle
-    t =    30.08s     Find the "protect-run" Button
-    t =    30.13s     Check for interrupting elements affecting "protect-run" Button
-    t =    30.19s     Synthesize event
-    t =    30.51s     Wait for com.tenzy.toolkit to idle
-    t =    30.62s Waiting 30.0s for "protect-checks" Any to exist
-    t =    31.67s     Checking `Expect predicate `existsNoRetry == 1` for object "protect-checks" Any`
-    t =    31.67s         Checking existence of `"protect-checks" Any`
-    t =    31.73s Checking existence of `"Printing is blocked" StaticText`
-    t =    31.77s Checking existence of `Any (First Match)`
-    t =    31.81s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce]' passed (42.353 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testReceiptTestRunKeepsTheAppAnswering]' started.
-    t =     0.01s Start Test at 2026-12-05 18:22:39.167
-    t =     0.08s Set Up
-    t =     0.08s Open com.tenzy.toolkit
-    t =     0.08s     Launch com.tenzy.toolkit
-    t =     0.08s         Terminate com.tenzy.toolkit:14860
-2026-12-05 18:22:42.765 xcodebuild[5034:23499] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-05 18:22:42.766 xcodebuild[5034:23499] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     4.97s         Setting up automation session
-    t =    11.61s         Wait for com.tenzy.toolkit to idle
-    t =    15.44s Waiting 30.0s for "smartrun-on-receipts" Any to exist
-    t =    16.46s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-on-receipts" Any`
-    t =    16.46s         Checking existence of `"smartrun-on-receipts" Any`
-    t =    20.69s Find the "smartrun-on-receipts" Any
-    t =    20.76s Tap "smartrun-on-receipts" Switch[0.93, 0.50]
-    t =    20.77s     Wait for com.tenzy.toolkit to idle
-    t =    20.77s     Find the "smartrun-on-receipts" Switch
-    t =    20.83s     Check for interrupting elements affecting "smartrun-on-receipts" Switch
+    t =    19.33s     Checking `Expect predicate `existsNoRetry == 1` for object "first-try" Any`
+    t =    19.33s         Checking existence of `"first-try" Any`
+    t =    19.61s Tap "first-try" Any
+    t =    19.61s     Wait for com.tenzy.toolkit to idle
+    t =    19.62s     Find the "first-try" Any
+    t =    19.70s     Check for interrupting elements affecting "first-try" Button
+    t =    19.76s     Synthesize event
+    t =    20.16s     Wait for com.tenzy.toolkit to idle
+    t =    20.83s Waiting 90.0s for "Your result" StaticText to exist
+    t =    21.88s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
+    t =    21.89s         Checking existence of `"Your result" StaticText`
+    t =    22.06s         Capturing element debug description
+    t =    22.86s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
+    t =    22.87s         Checking existence of `"Your result" StaticText`
+    t =    23.01s         Capturing element debug description
+    t =    23.88s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
+    t =    23.89s         Checking existence of `"Your result" StaticText`
+    t =    24.13s         Capturing element debug description
+    t =    24.87s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
+    t =    24.87s         Checking existence of `"Your result" StaticText`
+    t =    24.95s         Capturing element debug description
+    t =    25.83s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
+    t =    25.84s         Checking existence of `"Your result" StaticText`
+    t =    25.98s         Capturing element debug description
+    t =    26.85s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
+    t =    26.85s         Checking existence of `"Your result" StaticText`
+    t =    27.03s         Capturing element debug description
+    t =    27.84s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
+    t =    27.84s         Checking existence of `"Your result" StaticText`
+    t =    28.26s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' passed (29.004 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' started.
+    t =     0.00s Start Test at 2026-12-05 19:50:01.523
+    t =     0.07s Set Up
+    t =     0.07s Open com.tenzy.toolkit
+    t =     0.07s     Launch com.tenzy.toolkit
+    t =     0.07s         Terminate com.tenzy.toolkit:15201
+2026-12-05 19:50:02.672 xcodebuild[7322:26944] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 19:50:02.672 xcodebuild[7322:26944] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.55s         Setting up automation session
