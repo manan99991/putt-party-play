@@ -37,7 +37,7 @@ jobs:
       - name: Install XcodeGen + generate + resolve
         run: |
           set -o pipefail
-          { bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools; } 2>&1 | tee setup.log
+          { { xcrun metal -v >/dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain; } && bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools; } 2>&1 | tee setup.log
       - name: Build (simulator, unsigned)
         run: |
           set -o pipefail
@@ -179,7 +179,7 @@ jobs:
       - name: Generate project
         run: |
           set -o pipefail
-          { bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools; } 2>&1 | tail -3
+          { { xcrun metal -v >/dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain; } && bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools; } 2>&1 | tail -3
       - name: Build the app and its tests once, for every test job
         run: |
           set -o pipefail
@@ -209,7 +209,7 @@ jobs:
       - name: Install XcodeGen + generate + resolve
         run: |
           set -o pipefail
-          { bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools; } 2>&1 | tee setup.log
+          { { xcrun metal -v >/dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain; } && bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools; } 2>&1 | tee setup.log
       - name: ToolFlowTests (informational — never gates the deploy)
         run: |
           set -o pipefail
