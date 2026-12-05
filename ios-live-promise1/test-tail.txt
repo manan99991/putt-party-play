@@ -1,13 +1,3 @@
-    t =    69.96s         Checking existence of `"describe-field" Any`
-    t =    71.15s         Capturing element debug description
-    t =    71.96s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
-    t =    71.96s         Checking existence of `"describe-field" Any`
-    t =    74.59s         Capturing element debug description
-    t =    74.92s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
-    t =    74.92s         Checking existence of `"describe-field" Any`
-    t =    75.23s         Capturing element debug description
-    t =    75.23s     Checking existence of `"describe-field" Any`
-    t =    77.79s Collecting debug information to assist test failure triage
     t =    77.79s     Requesting snapshot of accessibility hierarchy for app with pid 22674
     t =    77.89s Checking existence of `Button (Element at index 0)`
     t =    77.96s Tap Button (Element at index 0)
@@ -38,3 +28,13 @@
     t =    94.17s     Synthesize event
     t =    94.71s     Wait for com.tenzy.toolkit to idle
     t =    98.18s Find the "describe-field" Any
+    t =   111.24s     Find the "describe-field" Any (retry 1)
+    t =   119.06s     Find the "describe-field" Any (retry 2)
+    t =   122.37s Waiting 6.0s for "describe-field" Any to exist
+    t =   123.42s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
+    t =   123.43s         Checking existence of `"describe-field" Any`
+    t =   127.55s         Capturing element debug description
+    t =   128.37s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
+    t =   128.37s         Checking existence of `"describe-field" Any`
+    t =   128.67s         Capturing element debug description
+    t =   128.67s     Checking existence of `"describe-field" Any`
