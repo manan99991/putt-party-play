@@ -1,40 +1,40 @@
-2026-12-05 03:49:46.194169+0000 HandyTools[9026:55976] [UAFAssetManager] Failed to grant sandbox extension: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
-2026-12-05 03:49:46.216958+0000 HandyTools[9026:55976] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguistic2026-12-05 03:49:46.227027+0000 HandyTools[9026:31261] Lexicon creation for pt_PT failed: Error Domain=com.apple.Lexicon.ErrorDomain Code=0 "Could not determine the location of the base unigrams file, or one was not provided." UserInfo={NSLocalizedDescription=Could not determine the location of the base unigrams file, or one was not provided.}
-data failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
-2026-12-05 03:49:46.243638+0000 HandyTools[9026:66337] [UAFAssetManager] Failed to grant sandbox extension: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
-2026-12-05 03:49:46.246371+0000 HandyTools[9026:55976] Lexicon creation for pt_PT failed: Error Domain=com.apple.Lexicon.ErrorDomain Code=0 "Could not determine the location of the base unigrams file, or one was not provided." UserInfo={NSLocalizedDescription=Could not determine the location of the base unigrams file, or one was not provided.}
-2026-12-05 03:49:46.246555+0000 HandyTools[9026:63907] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
-2026-12-05 03:49:46.246809+0000 HandyTools[9026:55976] [UAFAssetManager] Failed to grant sandbox extension: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
-Test Case '-[HandyToolsTests.MenuBoardTests testANumberInADishNameIsNotItsPrice]' passed (0.384 seconds).
-Test Case '-[HandyToolsTests.MenuBoardTests testASlopedMenuBoardReadsEveryDishAndItsPrice]' started.
-Test Case '-[HandyToolsTests.MenuBoardTests testASlopedMenuBoardReadsEveryDishAndItsPrice]' passed (0.189 seconds).
-Test Case '-[HandyToolsTests.MenuBoardTests testASteakhouseMenuKeepsEachDishWithItsOwnPriceAndWords]' started.
-Test Case '-[HandyToolsTests.MenuBoardTests testASteakhouseMenuKeepsEachDishWithItsOwnPriceAndWords]' passed (0.117 seconds).
-Test Case '-[HandyToolsTests.MenuBoardTests testCommonPriceMisreadsAreFixed]' started.
-Test Case '-[HandyToolsTests.MenuBoardTests testCommonPriceMisreadsAreFixed]' passed (0.083 seconds).
-Test Case '-[HandyToolsTests.MenuBoardTests testEveryChineseDishHasAnEnglishName]' started.
-Test Case '-[HandyToolsTests.MenuBoardTests testEveryChineseDishHasAnEnglishName]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.MenuBoardTests testManansMenuBoardAndSteakhouse]' started.
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/MenuBoardTests.swift:174: -[HandyToolsTests.MenuBoardTests testManansMenuBoardAndSteakhouse] : Test skipped - private photos not decrypted
-Test Case '-[HandyToolsTests.MenuBoardTests testManansMenuBoardAndSteakhouse]' skipped (0.003 seconds).
-Test Case '-[HandyToolsTests.MenuBoardTests testMisreadMenuWordsAreFixedAndRealWordsLeftAlone]' started.
-Test Case '-[HandyToolsTests.MenuBoardTests testMisreadMenuWordsAreFixedAndRealWordsLeftAlone]' passed (0.029 seconds).
-Test Case '-[HandyToolsTests.MenuBoardTests testSectionsAndNotesOnABoard]' started.
-Test Case '-[HandyToolsTests.MenuBoardTests testSectionsAndNotesOnABoard]' passed (0.019 seconds).
-Test Suite 'MenuBoardTests' passed at 2026-12-05 03:49:46.713.
-	 Executed 8 tests, with 1 test skipped and 0 failures (0 unexpected) in 0.825 (0.830) seconds
-Test Suite 'MobiHuffTests' started at 2026-12-05 03:49:46.713.
-Test Case '-[HandyToolsTests.MobiHuffTests testDamagedTablesAreRefused]' started.
-Test Case '-[HandyToolsTests.MobiHuffTests testDamagedTablesAreRefused]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.MobiHuffTests testDictionaryCompressedTextUnpacks]' started.
-Test Case '-[HandyToolsTests.MobiHuffTests testDictionaryCompressedTextUnpacks]' passed (0.001 seconds).
-Test Suite 'MobiHuffTests' passed at 2026-12-05 03:49:46.716.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
-Test Suite 'MoreBlocksTests' started at 2026-12-05 03:49:46.717.
-Test Case '-[HandyToolsTests.MoreBlocksTests testBestDealRanksByUnitPrice]' started.
-Test Case '-[HandyToolsTests.MoreBlocksTests testBestDealRanksByUnitPrice]' passed (0.009 seconds).
-Test Case '-[HandyToolsTests.MoreBlocksTests testCleanLinksStripsTrackingAndKeepsTheRest]' started.
-Test Case '-[HandyToolsTests.MoreBlocksTests testCleanLinksStripsTrackingAndKeepsTheRest]' passed (0.014 seconds).
-Test Case '-[HandyToolsTests.MoreBlocksTests testNewBlocksChainCorrectly]' started.
-Test Case '-[HandyToolsTests.MoreBlocksTests testNewBlocksChainCorrectly]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.MoreBlocksTests testPhotoToPdfGivesAPdfFile]' started.
+2026-12-05 03:57:07.681145+0000 HandyTools[9026:97622] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-05 03:57:07.689612+0000 HandyTools[9026:97622] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-05 03:57:08.486345+0000 HandyTools[9026:97622] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-05 03:57:08.486600+0000 HandyTools[9026:97622] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-05 03:57:09.665617+0000 HandyTools[9026:97622] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-05 03:57:09.676608+0000 HandyTools[9026:97622] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-05 03:57:11.494735+0000 HandyTools[9026:95855] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 03:57:12.164856+0000 HandyTools[9026:95855] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 03:57:12.311312+0000 HandyTools[9026:97496] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 03:57:18.136480+0000 HandyTools[9026:97496] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 03:57:23.446633+0000 HandyTools[9026:94052] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 03:57:23.575083+0000 HandyTools[9026:94052] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 03:57:23.639957+0000 HandyTools[9026:96090] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 03:57:24.367720+0000 HandyTools[9026:95855] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 03:59:16.418898+0000 HandyTools[9026:96090] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 03:59:16.628429+0000 HandyTools[9026:96090] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-05 03:59:16.630011+0000 HandyTools[9026:96090] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-05 03:59:16.635852+0000 HandyTools[9026:96090] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-05 03:59:16.639533+0000 HandyTools[9026:96090] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-05 03:59:16.642947+0000 HandyTools[9026:96090] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-05 03:59:16.646575+0000 HandyTools[9026:96090] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
+2026-12-05 03:59:16.647318+0000 HandyTools[9026:96090] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-05 03:59:16.777882+0000 HandyTools[9026:106725] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+2026-12-05 03:59:28.095662+0000 HandyTools[9026:97289] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 03:59:28.157625+0000 HandyTools[9026:97289] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 03:59:28.252602+0000 HandyTools[9026:97288] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 03:59:29.174859+0000 HandyTools[9026:107860] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 03:59:30.707799+0000 HandyTools[9026:97289] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 03:59:34.941143+0000 HandyTools[9026:97496] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 03:59:35.058574+0000 HandyTools[9026:96090] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 03:59:36.892973+0000 HandyTools[9026:96090] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 03:59:36.974976+0000 HandyTools[9026:97497] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 03:59:37.000437+0000 HandyTools[9026:97497] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 03:59:37.802063+0000 HandyTools[9026:97496] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 03:59:44.024409+0000 HandyTools[9026:97289] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 03:59:44.332363+0000 HandyTools[9026:95855] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 03:59:44.565332+0000 HandyTools[9026:97288] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 03:59:47.756872+0000 HandyTools[9026:96090] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 03:59:48.592065+0000 HandyTools[9026:97496] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 03:59:48.657330+0000 HandyTools[9026:97497] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload

@@ -1,60 +1,60 @@
-Test Case '-[HandyToolsTests.MedCareMessageTests testTheUpdateIsNeverEmpty]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.MeetingDigestTests testCleaningKeepsTheMeaning]' started.
-Test Case '-[HandyToolsTests.MeetingDigestTests testCleaningKeepsTheMeaning]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.MeetingDigestTests testDecisionsArePickedOut]' started.
-2026-12-05 03:49:45.607142+0000 HandyTools[9026:63907] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
-Test Case '-[HandyToolsTests.MeetingDigestTests testDecisionsArePickedOut]' passed (0.168 seconds).
-Test Case '-[HandyToolsTests.MeetingDigestTests testFillerAndSmallTalkNeverBecomeAPoint]' started.
-Test Case '-[HandyToolsTests.MeetingDigestTests testFillerAndSmallTalkNeverBecomeAPoint]' passed (0.156 seconds).
-Test Case '-[HandyToolsTests.MeetingDigestTests testOnlyRealCommitmentsBecomeToDos]' started.
-Test Case '-[HandyToolsTests.MeetingDigestTests testOnlyRealCommitmentsBecomeToDos]' passed (0.040 seconds).
-Test Case '-[HandyToolsTests.MeetingDigestTests testPartsFitTheModel]' started.
-Test Case '-[HandyToolsTests.MeetingDigestTests testPartsFitTheModel]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.MeetingDigestTests testReadingTheModelsNotes]' started.
-Test Case '-[HandyToolsTests.MeetingDigestTests testReadingTheModelsNotes]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.MeetingDigestTests testTheEmailIsCrisp]' started.
-Test Case '-[HandyToolsTests.MeetingDigestTests testTheEmailIsCrisp]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.MeetingDigestTests testTheNarratorReadsWordsNotSymbols]' started.
-Test Case '-[HandyToolsTests.MeetingDigestTests testTheNarratorReadsWordsNotSymbols]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.MeetingDigestTests testTheSameTaskTwiceIsKeptOnce]' started.
-Test Case '-[HandyToolsTests.MeetingDigestTests testTheSameTaskTwiceIsKeptOnce]' passed (0.019 seconds).
-Test Case '-[HandyToolsTests.MeetingRemindersTests testWhoAndWhenComeWithEachToDo]' started.
-Test Case '-[HandyToolsTests.MeetingRemindersTests testWhoAndWhenComeWithEachToDo]' passed (0.013 seconds).
-Test Case '-[HandyToolsTests.MenuBoardTests testANumberInADishNameIsNotItsPrice]' started.
-2026-12-05 03:49:45.985065+0000 HandyTools[9026:55976] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
-2026-12-05 03:49:46.001061+0000 HandyTools[9026:63907] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
-2026-12-05 03:49:46.073382+0000 HandyTools[9026:66320] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
-2026-12-05 03:49:46.091403+0000 HandyTools[9026:55976] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
-2026-12-05 03:49:46.103058+0000 HandyTools[9026:63907] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
-2026-12-05 03:49:46.117232+0000 HandyTools[9026:66337] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
-2026-12-05 03:49:46.124081+0000 HandyTools[9026:66337] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAsset2026-12-05 03:49:46.149239+0000 HandyTools[9026:31261] Lexicon creation for de failed: Error Domain=com.apple.Lexicon.ErrorDomain Code=0 "Could not determine the location of the base unigrams file, or one was not provided." UserInfo={NSLocalizedDescription=Could not determine the location of the base unigrams file, or one was not provided.}
-2026-12-05 03:49:46.162514+0000 HandyTools[9026:66337] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
-2026-12-05 03:49:46.177276+0000 HandyTools[9026:66337] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
-data failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
-2026-12-05 03:49:46.246555+0000 HandyTools[9026:63907] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
-Test Case '-[HandyToolsTests.MenuBoardTests testANumberInADishNameIsNotItsPrice]' passed (0.384 seconds).
-Test Case '-[HandyToolsTests.MenuBoardTests testASlopedMenuBoardReadsEveryDishAndItsPrice]' started.
-Test Case '-[HandyToolsTests.MenuBoardTests testASlopedMenuBoardReadsEveryDishAndItsPrice]' passed (0.189 seconds).
-Test Case '-[HandyToolsTests.MenuBoardTests testASteakhouseMenuKeepsEachDishWithItsOwnPriceAndWords]' started.
-Test Case '-[HandyToolsTests.MenuBoardTests testASteakhouseMenuKeepsEachDishWithItsOwnPriceAndWords]' passed (0.117 seconds).
-Test Case '-[HandyToolsTests.MenuBoardTests testCommonPriceMisreadsAreFixed]' started.
-Test Case '-[HandyToolsTests.MenuBoardTests testCommonPriceMisreadsAreFixed]' passed (0.083 seconds).
-Test Case '-[HandyToolsTests.MenuBoardTests testEveryChineseDishHasAnEnglishName]' started.
-Test Case '-[HandyToolsTests.MenuBoardTests testEveryChineseDishHasAnEnglishName]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.MenuBoardTests testManansMenuBoardAndSteakhouse]' started.
-Test Case '-[HandyToolsTests.MenuBoardTests testManansMenuBoardAndSteakhouse]' skipped (0.003 seconds).
-Test Case '-[HandyToolsTests.MenuBoardTests testMisreadMenuWordsAreFixedAndRealWordsLeftAlone]' started.
-Test Case '-[HandyToolsTests.MenuBoardTests testMisreadMenuWordsAreFixedAndRealWordsLeftAlone]' passed (0.029 seconds).
-Test Case '-[HandyToolsTests.MenuBoardTests testSectionsAndNotesOnABoard]' started.
-Test Case '-[HandyToolsTests.MenuBoardTests testSectionsAndNotesOnABoard]' passed (0.019 seconds).
-Test Case '-[HandyToolsTests.MobiHuffTests testDamagedTablesAreRefused]' started.
-Test Case '-[HandyToolsTests.MobiHuffTests testDamagedTablesAreRefused]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.MobiHuffTests testDictionaryCompressedTextUnpacks]' started.
-Test Case '-[HandyToolsTests.MobiHuffTests testDictionaryCompressedTextUnpacks]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.MoreBlocksTests testBestDealRanksByUnitPrice]' started.
-Test Case '-[HandyToolsTests.MoreBlocksTests testBestDealRanksByUnitPrice]' passed (0.009 seconds).
-Test Case '-[HandyToolsTests.MoreBlocksTests testCleanLinksStripsTrackingAndKeepsTheRest]' started.
-Test Case '-[HandyToolsTests.MoreBlocksTests testCleanLinksStripsTrackingAndKeepsTheRest]' passed (0.014 seconds).
-Test Case '-[HandyToolsTests.MoreBlocksTests testNewBlocksChainCorrectly]' started.
-Test Case '-[HandyToolsTests.MoreBlocksTests testNewBlocksChainCorrectly]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.MoreBlocksTests testPhotoToPdfGivesAPdfFile]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testDetailsFindsLinksEmailsPhonesOnce]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.TextBlockTests testLongDigitRunIsNotAPhone]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testLongDigitRunIsNotAPhone]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.TextBlockTests testNewBlocksSurviveShareImport]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testNewBlocksSurviveShareImport]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.TextBlockTests testPlannerFindsDetails]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testPlannerFindsDetails]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.TextBlockTests testPlannerPhotoOfTableToSpreadsheet]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testPlannerPhotoOfTableToSpreadsheet]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.TextBlockTests testPlannerTidyThenSummarize]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testPlannerTidyThenSummarize]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.TextBlockTests testSpreadsheetBlockGivesCSVFile]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testSpreadsheetBlockGivesCSVFile]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.TextBlockTests testTemplatesStillValidWithNewBlocks]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testTemplatesStillValidWithNewBlocks]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.TextBlockTests testTidyBlockStopsOnBlank]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testTidyBlockStopsOnBlank]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.TextBlockTests testTidyCollapsesSpacesGapsAndRepeats]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testTidyCollapsesSpacesGapsAndRepeats]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.TextBlockTests testTidyOfBlankIsEmpty]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testTidyOfBlankIsEmpty]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.TextBlockTests testTidyThenDetailsChainValid]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testTidyThenDetailsChainValid]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.TextBlockTests testTidyUpPhotoIsNotTextTidying]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testTidyUpPhotoIsNotTextTidying]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.ThinkLeakTests testAChoreThePersonMentionedIsKept]' started.
+Test Case '-[HandyToolsTests.ThinkLeakTests testAChoreThePersonMentionedIsKept]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.ThinkLeakTests testCopiedExampleChoresAreDropped]' started.
+Test Case '-[HandyToolsTests.ThinkLeakTests testCopiedExampleChoresAreDropped]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ToolCatalogCoverageTests testSmokeTestOpensEveryTool]' started.
+Test Case '-[HandyToolsTests.ToolCatalogCoverageTests testSmokeTestOpensEveryTool]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testAnimationStylesContactSheet]' started.
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testAnimationStylesContactSheet]' skipped (0.051 seconds).
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testAudioToolsGiveTheRightLengthAndFormat]' started.
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testAudioToolsGiveTheRightLengthAndFormat]' skipped (0.004 seconds).
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testCutoutLiftsAPersonCleanly]' started.
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testCutoutLiftsAPersonCleanly]' passed (0.015 seconds).
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testFitItLandsUnderTheLimitAndKeepsThePhotoUsable]' started.
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testFitItLandsUnderTheLimitAndKeepsThePhotoUsable]' skipped (0.001 seconds).
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testIdentifyNamesWrittenThingsByKind]' started.
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testIdentifyNamesWrittenThingsByKind]' skipped (0.003 seconds).
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testPassportPhotosMeetEachCountrysRules]' started.
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testPassportPhotosMeetEachCountrysRules]' skipped (0.001 seconds).
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testPDFToolsKeepEveryPageAndDoWhatTheySay]' started.
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testPDFToolsKeepEveryPageAndDoWhatTheySay]' skipped (0.017 seconds).
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testPhotoFlowsDeliverWhatTheySay]' started.
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testPhotoFlowsDeliverWhatTheySay]' skipped (0.004 seconds).
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testProfilePictureCentresTheFace]' started.
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testProfilePictureCentresTheFace]' skipped (0.012 seconds).
+Test Case '-[HandyToolsTests.ToughPhotoTests testCORDReceipts]' started.
+Test Case '-[HandyToolsTests.ToughPhotoTests testCORDReceipts]' skipped (0.006 seconds).
+Test Case '-[HandyToolsTests.ToughPhotoTests testGeneratedCardsUnderTrouble]' started.
+Test Case '-[HandyToolsTests.ToughPhotoTests testGeneratedCardsUnderTrouble]' skipped (0.019 seconds).
+Test Case '-[HandyToolsTests.ToughPhotoTests testGeneratedPostersUnderTrouble]' started.
+Test Case '-[HandyToolsTests.ToughPhotoTests testGeneratedPostersUnderTrouble]' skipped (0.005 seconds).
+Test Case '-[HandyToolsTests.ToughPhotoTests testHandwritingIsRead]' started.
+Test Case '-[HandyToolsTests.ToughPhotoTests testHandwritingIsRead]' skipped (0.011 seconds).
+Test Case '-[HandyToolsTests.ToughPhotoTests testMyPhotosSurviveCameraTrouble]' started.
+Test Case '-[HandyToolsTests.ToughPhotoTests testMyPhotosSurviveCameraTrouble]' skipped (0.001 seconds).
+Test Case '-[HandyToolsTests.TrailerTests testATrailerIsReallyMade]' started.
