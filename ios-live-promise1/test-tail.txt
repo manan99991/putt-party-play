@@ -1,40 +1,40 @@
-    t =   400.26s Find the "smartrun-check-businessCards" Any
-    t =   401.34s     Find the "smartrun-check-businessCards" Any (retry 1)
-2026-12-05 03:03:45.732302-0600 HandyToolsUITests-Runner[9796:1000991] [Default] Running tests...
-    t =      nans Interface orientation changed to Portrait
-
-Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
-
-Test Suite 'Selected tests' started at 2026-12-05 03:03:49.098.
-Test Suite 'HandyToolsUITests.xctest' started at 2026-12-05 03:03:49.099.
-Test Suite 'PromiseTests' started at 2026-12-05 03:03:49.099.
-Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' started.
-    t =     0.01s Start Test at 2026-12-05 03:03:49.113
-    t =     0.54s Set Up
-    t =     0.54s Open com.tenzy.toolkit
-    t =     0.54s     Launch com.tenzy.toolkit
-2026-12-05 03:03:49.646 xcodebuild[5922:953665] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-05 03:03:49.646 xcodebuild[5922:953665] [MT] IDELaunchParametersSnapshot: no debugger version
-objc[9796]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.WNjjQs/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10220c310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.WNjjQs/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10201c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
-    t =    11.85s         Setting up automation session
-    t =    16.11s         Wait for com.tenzy.toolkit to idle
-    t =    18.76s Waiting 20.0s for "smartdrive-card" Any to exist
-    t =    19.78s     Checking `Expect predicate `existsNoRetry == 1` for object "smartdrive-card" Any`
-    t =    19.78s         Checking existence of `"smartdrive-card" Any`
-    t =    20.03s Get number of matches for: Elements matching predicate '"smartdrive-card" IN identifiers'
-    t =    20.14s Get all elements bound by index for: Elements matching predicate '"smartdrive-miles" IN identifiers'
-    t =    20.21s Find the "smartdrive-miles" TextField
-    t =    20.24s Find the "smartdrive-miles" TextField
-    t =    20.27s Tap "smartdrive-business" Any
-    t =    20.27s     Wait for com.tenzy.toolkit to idle
-    t =    20.28s     Find the "smartdrive-business" Any
-    t =    20.30s     Check for interrupting elements affecting "smartdrive-business" Button
-    t =    20.35s     Synthesize event
-    t =    20.94s     Wait for com.tenzy.toolkit to idle
-    t =    21.66s Find the "smartdrives-log" Any
-    t =    21.72s Tap "smartdrives-log" Button
-    t =    21.72s     Wait for com.tenzy.toolkit to idle
-    t =    21.73s     Find the "smartdrives-log" Button
-    t =    21.75s     Check for interrupting elements affecting "smartdrives-log" Button
-    t =    21.87s     Synthesize event
-    t =    22.19s     Wait for com.tenzy.toolkit to idle
+    t =    13.81s             Wait for com.apple.springboard to idle
+    t =    13.81s             Find the "Allow" Button
+    t =    13.85s             Check for interrupting elements affecting "Allow" Button
+    t =    13.90s             Synthesize event
+    t =    14.22s             Wait for com.apple.springboard to idle
+    t =    14.50s         Waiting 1.0s for Alert to not exist
+    t =    15.51s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    15.51s                 Checking existence of `Alert`
+    t =    15.53s             Checking existence of `Alert`
+    t =    15.56s         Verifying handling...
+    t =    15.60s Confirmed successful handling of interrupting element
+    t =    15.60s     Synthesize event
+    t =    15.69s         Scroll element to visible
+    t =    15.70s         Find the "full-size" Button
+    t =    15.75s         Computed hit point {354, 700} after scrolling to visible
+    t =    16.03s     Wait for com.tenzy.toolkit to idle
+    t =    16.40s Waiting 10.0s for "viewer-done" Button to exist
+    t =    17.47s     Checking `Expect predicate `existsNoRetry == 1` for object "viewer-done" Button`
+    t =    17.47s         Checking existence of `"viewer-done" Button`
+    t =    17.57s Checking existence of `Button (First Match)`
+    t =    17.60s Tap "viewer-done" Button
+    t =    17.60s     Wait for com.tenzy.toolkit to idle
+    t =    17.61s     Find the "viewer-done" Button
+    t =    17.67s     Check for interrupting elements affecting "viewer-done" Button
+    t =    17.72s     Synthesize event
+    t =    18.04s     Wait for com.tenzy.toolkit to idle
+    t =    18.41s Waiting 10.0s for "viewer-done" Button to not exist
+    t =    19.47s     Checking `Expect predicate `existsNoRetry == 0` for object "viewer-done" Button`
+    t =    19.47s         Checking existence of `"viewer-done" Button`
+    t =    19.52s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' passed (19.867 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' started.
+    t =     0.00s Start Test at 2026-12-05 17:40:24.259
+    t =     0.07s Set Up
+    t =     0.08s Open com.tenzy.toolkit
+    t =     0.08s     Launch com.tenzy.toolkit
+    t =     0.08s         Terminate com.tenzy.toolkit:25397
+2026-12-05 17:40:25.761 xcodebuild[14199:45474] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 17:40:25.761 xcodebuild[14199:45474] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     3.03s         Setting up automation session

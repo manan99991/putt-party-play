@@ -1,3 +1,10 @@
 Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' started.
-/Users/mananshah/actions-runner/_work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:1089: error: -[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact] : XCTAssertTrue failed - the card wasn't read: Test run worked: no business cards in your photos from the last 24 hours. [uitest: auth=3 photos24h=1 all=7 seededCard=true seededReceipt=false]
+<unknown>:0: error: -[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact] : Failed to get matching snapshots: Timed out while evaluating UI query.
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' failed (254.706 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' started.
+Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' passed (25.820 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' started.
+Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' passed (88.213 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' started.
+Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' passed (19.867 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' started.
