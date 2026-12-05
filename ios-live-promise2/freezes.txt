@@ -1,0 +1,2 @@
+SLOW| main thread busy at 02:33:29 (sample 4): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance PaperThumb | protocol witness for static View._makeViewList(view:inputs:) in conformance SmartPapersReview | protocol witness for View.body.getter in conformance PaperThumb | PaperThumb.body.getter
+SLOW| main thread busy at 02:33:37 (sample 5): 100% busy in: system code only
