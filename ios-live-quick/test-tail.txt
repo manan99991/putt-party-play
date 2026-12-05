@@ -1,40 +1,40 @@
-2026-12-05 05:08:06.732801+0000 HandyTools[8084:101959] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 05:08:08.341679+0000 HandyTools[8084:102087] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 05:08:08.341791+0000 HandyTools[8084:101959] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 05:08:08.355565+0000 HandyTools[8084:101959] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 05:08:08.493861+0000 HandyTools[8084:85360] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 05:08:09.496478+0000 HandyTools[8084:101959] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 05:08:09.497358+0000 HandyTools[8084:101959] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 05:08:10.981109+0000 HandyTools[8084:101959] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 05:08:10.981318+0000 HandyTools[8084:101959] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 05:08:12.294980+0000 HandyTools[8084:101959] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 05:08:12.296534+0000 HandyTools[8084:101959] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 05:08:14.319478+0000 HandyTools[8084:101959] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 05:08:14.320286+0000 HandyTools[8084:101959] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 05:08:14.586514+0000 HandyTools[8084:99742] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 05:08:14.887189+0000 HandyTools[8084:85360] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 05:08:15.088851+0000 HandyTools[8084:102087] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 05:08:15.437975+0000 HandyTools[8084:101959] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 05:08:15.438182+0000 HandyTools[8084:101959] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 05:08:16.355202+0000 HandyTools[8084:101959] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 05:08:16.362045+0000 HandyTools[8084:101959] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 05:08:17.607810+0000 HandyTools[8084:101894] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 05:08:22.670175+0000 HandyTools[8084:97691] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-05 05:08:22.670981+0000 HandyTools[8084:97691] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-05 05:08:22.673756+0000 HandyTools[8084:97691] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-05 05:08:22.675218+0000 HandyTools[8084:97691] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 05:08:22.675404+0000 HandyTools[8084:97691] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 05:08:22.676294+0000 HandyTools[8084:97691] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
-2026-12-05 05:08:22.676546+0000 HandyTools[8084:97691] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-05 05:08:22.707704+0000 HandyTools[8084:106411] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
-2026-12-05 05:08:23.017034+0000 HandyTools[8084:85360] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 05:08:23.082941+0000 HandyTools[8084:85360] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 05:08:23.144578+0000 HandyTools[8084:99742] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 05:08:24.693317+0000 HandyTools[8084:97691] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 05:08:24.723823+0000 HandyTools[8084:85360] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 05:08:25.390706+0000 HandyTools[8084:102087] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 05:08:26.163669+0000 HandyTools[8084:99742] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 05:08:30.769270+0000 HandyTools[8084:99742] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 05:08:30.857048+0000 HandyTools[8084:99742] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 05:08:30.979500+0000 HandyTools[8084:101894] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 05:08:32.403256+0000 HandyTools[8084:99742] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+    t =     9.89s Waiting 30.0s for "tool-record" Button to exist
+    t =    10.94s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-record" Button`
+    t =    10.94s         Checking existence of `"tool-record" Button`
+    t =    11.31s Checking existence of `"tool-record" Button`
+    t =    11.35s Find the "tool-record" Button
+    t =    11.68s Swipe up Target Application 'com.tenzy.toolkit'
+    t =    11.68s     Wait for com.tenzy.toolkit to idle
+    t =    11.68s     Find the Target Application 'com.tenzy.toolkit'
+    t =    11.74s     Check for interrupting elements affecting "Tenzy" Application
+    t =    11.78s     Synthesize event
+    t =    12.21s     Wait for com.tenzy.toolkit to idle
+    t =    12.89s Checking existence of `"tool-record" Button`
+    t =    13.12s Find the "tool-record" Button
+    t =    14.16s Tap "tool-record" Button
+    t =    14.16s     Wait for com.tenzy.toolkit to idle
+    t =    14.16s     Find the "tool-record" Button
+    t =    14.18s     Check for interrupting elements affecting "tool-record" Button
+    t =    14.24s     Synthesize event
+    t =    14.56s     Wait for com.tenzy.toolkit to idle
+    t =    14.88s Checking existence of `"Your video" StaticText`
+    t =    16.94s Checking existence of `"Your video" StaticText`
+    t =    18.99s Checking existence of `"Your video" StaticText`
+<unknown>:0: warning: -[HandyToolsUITests.CameraButtonTests testPostItRecordsAClip] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
+    t =    19.01s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testPostItRecordsAClip]' passed (19.244 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPriceCheckReadsAShelfPhoto]' started.
+    t =     0.00s Start Test at 2026-12-05 05:18:26.846
+    t =     0.03s Set Up
+    t =     0.03s Open com.tenzy.toolkit
+    t =     0.03s     Launch com.tenzy.toolkit
+    t =     0.03s         Terminate com.tenzy.toolkit:53518
+2026-12-05 05:18:27.921 xcodebuild[7454:27103] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 05:18:27.922 xcodebuild[7454:27103] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.81s         Setting up automation session
+    t =     6.38s         Wait for com.tenzy.toolkit to idle
+    t =     9.45s Waiting 30.0s for "tool-camera" Button to exist
+    t =    10.50s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-camera" Button`
+    t =    10.50s         Checking existence of `"tool-camera" Button`
+    t =    10.58s Checking existence of `"tool-camera" Button`
+    t =    10.63s Find the "tool-camera" Button
