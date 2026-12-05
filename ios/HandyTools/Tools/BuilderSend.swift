@@ -25,6 +25,13 @@ struct Outbox: Equatable {
         }
     }
 
+    /// `make` off the main thread. It copies whole videos and encodes photos, so a run never calls `make` on main
+    /// (5 Dec: ChainRunView.go → MainActor.run → Outbox.make froze the heavy-video autorun in PromiseTests; a Task
+    /// started from a view runs on main, so "before MainActor.run" is not enough — it has to be detached).
+    static func made(_ p: ChainPayload, named: String? = nil, tool: String = "") async -> Outbox? {
+        await Task.detached(priority: .userInitiated) { make(p, named: named, tool: tool) }.value
+    }
+
     static func mime(_ url: URL) -> String {
         UTType(filenameExtension: url.pathExtension)?.preferredMIMEType ?? "application/octet-stream"
     }

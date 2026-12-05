@@ -83,6 +83,18 @@ offline, backgrounded. "Gracefully" is the bar: never a dead end, never a crash,
     main → listen-later froze 30 s in ResultPageTests), and never inside a view body. Read it the first time it is
     needed, not during app launch (4 Dec: warming the voice list at launch left the trailer narrator silent), and
     never keep an empty list.
+30. A `Task { }` started from a view runs ON MAIN. Wrapping the UI update in `MainActor.run` does not make the rest of
+    it background work. File writes, video copies, PDF building and photo encode/decode inside such a Task go through
+    `Task.detached` (5 Dec: `Outbox.make` copied a whole video on main at the end of every run, invoices built their
+    PDF on main, the batch runner wrote every result on main).
+31. A layout that measures itself must never feed its own measure. Work out a scale from a measure taken at scale 1,
+    then hold it; change it only when the space or the content really changes, and ignore sub-point jitter (5 Dec:
+    Home's FitSteps derived its scale from a height measured at the scaled width, so text rewrapped, the height moved,
+    the scale moved, and Home re-laid itself out forever: HANG in every promise part). Restart sizing once the space
+    has stopped changing (debounce the keyboard animation), never on every frame.
+32. Nothing in a view body writes or copies files, and nothing is worked out from a whole catalogue on each redraw:
+    memoise per screen (5 Dec: SmartPapersReview copied each PDF in body to feed ShareLink; GuideView re-sorted every
+    tool and flow on every redraw).
 
 ---
 

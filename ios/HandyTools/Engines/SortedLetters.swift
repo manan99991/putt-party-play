@@ -142,13 +142,17 @@ enum SortedLetters {
 /// The saved letters, kept privately in the app's own storage.
 @MainActor final class SortedStore: ObservableObject {
     @Published private(set) var items: [SortedLetters.Item] = []
-    private static var url: URL {
+    nonisolated private static var url: URL {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir.appendingPathComponent("tenzy-sorted.json")
     }
-    init() {
-        if let d = try? Data(contentsOf: Self.url), let v = try? JSONDecoder().decode([SortedLetters.Item].self, from: d) { items = v }
+    init() { items = Self.readItems() }
+    /// The saved letters, read and decoded wherever it's called. Home's For-you load calls it off main (5 Dec: reading
+    /// it on main inside DailyBrief.gather stuttered Home in PromiseTests).
+    nonisolated static func readItems() -> [SortedLetters.Item] {
+        guard let d = try? Data(contentsOf: url), let v = try? JSONDecoder().decode([SortedLetters.Item].self, from: d) else { return [] }
+        return v
     }
     func save(_ i: SortedLetters.Item) {
         if let k = items.firstIndex(where: { $0.id == i.id }) { items[k] = i } else { items.append(i) }

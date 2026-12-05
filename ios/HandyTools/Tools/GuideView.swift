@@ -13,15 +13,18 @@ struct GuideView: View {
     @State private var path: [Stop] = []
     @State private var clues: Guide.Clues?
     @StateObject private var previews = GuidePreviews()
+    /// The lists below are worked out once per Guide, not on every redraw (5 Dec: GuideView.body was caught busy on
+    /// main in PromiseTests; it re-sorted every flow and tool each time anything on the page changed).
+    @StateObject private var memo = GuideMemo()
 
     enum Stop: Hashable { case goal(String), tool(String), chain(String), voices }
 
     private var kind: ChainKind { given.payload.kind == .photoFile ? .image : given.payload.kind }
     private var isPhoto: Bool { kind == .image }
-    private var photos: [UIImage] { (ToolHandoff.image(given.payload).map { [$0] } ?? []) + given.more }
 
     /// Ready-made flows and the person's own that take this kind of thing (same rules the old list used).
-    private var chains: [Chain] {
+    private var chains: [Chain] { memo.chains ?? memo.keep(chains: workOutChains()) }
+    private func workOutChains() -> [Chain] {
         let text: String? = { if case .text(let t) = given.payload { return t } else { return nil } }()
         let offers = ChainStore.offers(for: kind, mine: mine, last: nil, text: text)
         if given.label == "A link" {
@@ -35,7 +38,8 @@ struct GuideView: View {
     private var tools: [String] { ToolHandoff.tools(for: given.payload.kind).filter { id in TOOLS.contains { $0.id == id } } }
 
     /// Goals with what's in them — never more than six on the screen (the rest fold into "Something else").
-    private var goals: [(goal: String, options: [Guide.Option])] {
+    private var goals: [(goal: String, options: [Guide.Option])] { memo.goals ?? memo.keep(goals: workOutGoals()) }
+    private func workOutGoals() -> [(goal: String, options: [Guide.Option])] {
         let all = Guide.sort(kind: kind, count: given.count, tools: tools, chains: chains, voices: kind == .audio)
         guard all.count > 6 else { return all }
         let keep = Array(all.prefix(5))
@@ -49,7 +53,8 @@ struct GuideView: View {
         return all.filter { seen.insert(Guide.title($0, count: given.count, kind: kind).lowercased()).inserted }
     }
     /// A video's ways, sorted into the jobs people think in (Guide.videoJobs) — the whole choice on one screen.
-    private var videoJobs: [(goal: String, options: [Guide.Option])] {
+    private var videoJobs: [(goal: String, options: [Guide.Option])] { memo.videoJobs ?? memo.keep(videoJobs: workOutVideoJobs()) }
+    private func workOutVideoJobs() -> [(goal: String, options: [Guide.Option])] {
         Guide.videoJobs(Guide.sort(kind: .video, count: 1, tools: tools, chains: chains, voices: false).flatMap(\.options))
     }
 
@@ -75,8 +80,12 @@ struct GuideView: View {
         .task {
             Diagnostics.shared.crumb("Guide: \(given.label)")
             guard !Self.skip.contains("task") else { return }
-            guard isPhoto, let first = photos.first else { return }
-            previews.prepare(photos: photos)
+            guard isPhoto else { return }
+            // The photo is decoded and shrunk off main; only the small copies come back.
+            let payload = given.payload, more = given.more
+            let all = await Task.detached(priority: .userInitiated) { (ToolHandoff.image(payload).map { [$0] } ?? []) + more }.value
+            guard let first = all.first else { return }
+            await previews.prepare(photos: all)
             let file: Data? = { if case .file(let d, _) = given.payload { return d } else { return nil } }()
             let c = await Guide.clues(first, count: given.count, file: file)
             clues = c
@@ -410,10 +419,12 @@ struct OptionRow: View {
     func image(_ o: Guide.Option) -> UIImage? { images[o.id] }
     func snippet(_ o: Guide.Option) -> String? { texts[o.id] }
 
-    func prepare(photos: [UIImage]) {
+    func prepare(photos: [UIImage]) async {
         guard thumbs.isEmpty, !photos.isEmpty else { return }
-        thumbs = photos.prefix(4).map { $0.resized(maxDimension: 240) }
-        small = photos.first?.resized(maxDimension: 480)
+        let (t, sm) = await Task.detached(priority: .userInitiated) {
+            (photos.prefix(4).map { $0.resized(maxDimension: 240) }, photos.first?.resized(maxDimension: 480))
+        }.value
+        thumbs = t; small = sm
     }
 
     func make(_ options: [Guide.Option], kind: ChainKind) {
@@ -460,3 +471,12 @@ struct OptionRow: View {
     }
 }
 
+/// Holds GuideView's worked-out lists for the life of one Guide. Not @Published: filling it must not redraw.
+final class GuideMemo: ObservableObject {
+    var chains: [Chain]?
+    var goals: [(goal: String, options: [Guide.Option])]?
+    var videoJobs: [(goal: String, options: [Guide.Option])]?
+    func keep(chains c: [Chain]) -> [Chain] { chains = c; return c }
+    func keep(goals g: [(goal: String, options: [Guide.Option])]) -> [(goal: String, options: [Guide.Option])] { goals = g; return g }
+    func keep(videoJobs v: [(goal: String, options: [Guide.Option])]) -> [(goal: String, options: [Guide.Option])] { videoJobs = v; return v }
+}

@@ -3413,6 +3413,9 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         let tool = runChain
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("tenzy-batch-\(UUID().uuidString)")
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let fileName = chain.fileName, toolName = chain.name
+        // This Task runs on main (it is started from the view), so every step that writes files, encodes or
+        // decodes pictures goes through Task.detached (5 Dec: batch runs and autoruns froze Home in PromiseTests).
         runTask = Task {
             var out: [BatchItem] = []
             var kept: [ChainPayload] = []      // only held when everything is going into one PDF
@@ -3424,7 +3427,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 switch await ChainRunner.runKeepingBest(tool, input: item) {
                 case .done(let p):
                     if combine || collage || gif || versus || flipbook { kept.append(p) }
-                    var made = BatchItem.make(n: i + 1, payload: p, in: dir, named: chain.fileName, tool: chain.name)
+                    var made = await Task.detached(priority: .userInitiated) { BatchItem.make(n: i + 1, payload: p, in: dir, named: fileName, tool: toolName) }.value
                     // "4.8 MB → 1.9 MB": what it was and what it is now.
                     if let was = before(i), let u = made.url, let now = SizeTarget.fileSize(u) { made.summary = "\(SizeTarget.format(was)) → \(SizeTarget.format(now))" }
                     out.append(made)
@@ -3432,7 +3435,8 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                     // Best-effort: deliver how far it got (e.g. the text it read) and say what the last
                     // step needs, instead of throwing it all away with a dead-end error.
                     if combine || collage || gif || versus || flipbook { kept.append(p) }
-                    out.append(BatchItem.make(n: i + 1, payload: p, in: dir, named: chain.fileName, tool: chain.name, hint: ChainRunView.bestEffortNote(f)))
+                    let hint = ChainRunView.bestEffortNote(f)
+                    out.append(await Task.detached(priority: .userInitiated) { BatchItem.make(n: i + 1, payload: p, in: dir, named: fileName, tool: toolName, hint: hint) }.value)
                 case .failed(let f): out.append(BatchItem(n: i + 1, note: ChainRunView.words(f)))
                 }
             }
@@ -3455,15 +3459,18 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                     await MainActor.run { collagePhotos = kept2; runSerial += 1 }
                     let url = FileManager.default.temporaryDirectory.appendingPathComponent(ChainName.file(pattern: chain.fileName, tool: chain.name, ext: "mp4"))
                     if (try? data.write(to: url)) != nil {
+                        let box = await Outbox.made(.video(url), named: chain.fileName, tool: chain.name)
                         await MainActor.run {
                             busy = false; progress = ""; result = .video(url)
-                            finished(Outbox.make(.video(url), named: chain.fileName, tool: chain.name))
+                            finished(box)
                         }
                         return
                     }
                 }
-                if let one = ChainCombine.beforeAfter(kept) {
-                    await MainActor.run { busy = false; progress = ""; result = one; finished(Outbox.make(one, named: chain.fileName, tool: chain.name)) }
+                let pair = kept
+                if let one = await Task.detached(priority: .userInitiated, operation: { ChainCombine.beforeAfter(pair) }).value {
+                    let box = await Outbox.made(one, named: chain.fileName, tool: chain.name)
+                    await MainActor.run { busy = false; progress = ""; result = one; finished(box) }
                     return
                 }
                 await MainActor.run { busy = false; progress = ""; message = "Couldn't build the before and after from those two photos." }
@@ -3477,7 +3484,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                     return nil
                 }
                 // The same engine and real page curl as the Animate tool, shaped to the photos.
-                let small = imgs.map { $0.resized(maxDimension: 1440).normalizedUp() }
+                let small = await Task.detached(priority: .userInitiated) { imgs.map { $0.resized(maxDimension: 1440).normalizedUp() } }.value
                 await MainActor.run { RunProgress.shared.begin(); progress = "Turning the pages…" }
                 var made: URL?
                 if imgs.count >= 2 {
@@ -3490,9 +3497,10 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                     let url = FileManager.default.temporaryDirectory.appendingPathComponent(ChainName.file(pattern: chain.fileName, tool: chain.name, ext: "mp4"))
                     try? FileManager.default.removeItem(at: url)
                     let final = (try? FileManager.default.moveItem(at: made, to: url)) != nil ? url : made
+                    let box = await Outbox.made(.video(final), named: chain.fileName, tool: chain.name)
                     await MainActor.run {
                         busy = false; progress = ""; animPhotos = small; result = .video(final)
-                        finished(Outbox.make(.video(final), named: chain.fileName, tool: chain.name))
+                        finished(box)
                     }
                     return
                 }
@@ -3500,13 +3508,18 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 return
             }
             let pdfSize: DocEngine.PageSize = { switch chain.steps.first(where: { $0.block == .photoPdf })?.settings["pagesize"] { case "a4": return .a4; case "letter": return .letter; default: return .auto } }()
-            if let one = gif ? ChainCombine.oneGif(kept) : collage ? ChainCombine.onePicture(kept) : combine ? ChainCombine.onePDF(kept, onePage: chain.onePage == true, pageSize: pdfSize) : nil {
+            let onePage = chain.onePage == true, keptNow = kept
+            let joined: ChainPayload? = await Task.detached(priority: .userInitiated) {
+                gif ? ChainCombine.oneGif(keptNow) : collage ? ChainCombine.onePicture(keptNow) : combine ? ChainCombine.onePDF(keptNow, onePage: onePage, pageSize: pdfSize) : nil
+            }.value
+            if let one = joined {
                 let skipped = out.filter { $0.note != nil }.count
-                let pics = collage || gif ? (ChainCombine.images(kept) ?? []) : []
+                let pics = collage || gif ? (await Task.detached(priority: .userInitiated) { ChainCombine.images(keptNow) ?? [] }.value) : []
+                let box = await Outbox.made(one, named: chain.fileName, tool: chain.name)
                 await MainActor.run {
                     busy = false; progress = ""; result = one; collagePhotos = pics
                     if skipped > 0 { message = "\(skipped) of \(count) couldn't be used and were left out." }
-                    finished(Outbox.make(one, named: chain.fileName, tool: chain.name))
+                    finished(box)
                 }
                 return
             }
@@ -3586,6 +3599,12 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
     }
 
     /// Called when a run finishes: get the result ready to send and, if the tool ends in an email or a message, open it.
+    /// The result's outbox, made off main (see `Outbox.made`); nil when there is no result.
+    private static func outbox(_ p: ChainPayload?, named: String?, tool: String) async -> Outbox? {
+        guard let p else { return nil }
+        return await Outbox.made(p, named: named, tool: tool)
+    }
+
     private func finished(_ box: Outbox?) {
         outbox = box
         // Kept so the result is still there after this screen is closed. Copied off the main thread: a video can be large.
@@ -3911,9 +3930,11 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         busy = true; progress = "Hiding faces and personal text…"
         Task {
             let r = await ChainRunner.apply(ChainStep(block: .hideSensitive), to: .file(d, ext: e))
+            let made: ChainPayload? = { if case .success(let p) = r { return p }; return nil }()
+            let box = await Self.outbox(made, named: chain.fileName, tool: chain.name)
             await MainActor.run {
                 busy = false; progress = ""
-                if case .success(let p) = r { result = p; finished(Outbox.make(p, named: chain.fileName, tool: chain.name)) }
+                if case .success(let p) = r { result = p; finished(box) }
                 else { message = "Couldn't cover them on this photo. Try the Hide faces tool for more control." }
             }
         }
@@ -4006,6 +4027,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 await ChainRunner.runReport(tool, input: input)
             }
             if Task.isCancelled { return }   // stopped: leave the screen as Stop left it
+            let box = await Self.outbox(rep.result, named: chain.fileName, tool: chain.name)
             await MainActor.run {
                 busy = false
                 // Show the step-by-step story for a multi-step flow, so the person sees exactly what ran,
@@ -4017,7 +4039,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                     result = p
                     message = rep.stopper.map(ChainRunView.bestEffortNote)   // best-effort note if a step couldn't finish
                     if case .text(let t) = p { watchLine = ToolWatch.check(chain, text: t, notify: false) }
-                    finished(Outbox.make(p, named: chain.fileName, tool: chain.name))
+                    finished(box)
                 } else if let f = rep.stopper {
                     message = ChainRunView.words(f)
                 }
@@ -4197,6 +4219,13 @@ private struct ShrinkHeightKey: PreferenceKey {
 /// Draws its content once, at the roomiest of `steps` whose height fits the space; below the last step it scales the
 /// content down (never under `minScale`, then it scrolls). Unlike ViewThatFits it keeps one copy with one identity, so
 /// a field keeps its focus while the keyboard changes the space, and nothing hidden can be tapped.
+///
+/// 5 Dec (Home froze 30 s+ in PromiseTests, stack in FitSteps.body → homeFace): the scale was worked out from the
+/// height measured at the scaled width, and the scaled width came from the scale. Narrower text wraps taller, taller
+/// shrinks the scale, a smaller scale draws wider and shorter, and round it went, re-laying out Home forever. Now the
+/// scale is worked out once, from a measure taken at scale 1, and held; a new measure only moves it when the space or
+/// the content really changes. Growing room (the keyboard going away) restarts sizing once it has stopped moving,
+/// not on every frame of the animation.
 struct FitSteps<Content: View>: View {
     let steps: [(CGFloat, Bool)]
     let minScale: CGFloat
@@ -4206,11 +4235,13 @@ struct FitSteps<Content: View>: View {
     @State private var step = 0
     @State private var natural: CGFloat = 0
     @State private var room: CGFloat = 0
+    /// The last step's scale; nil until a measure at scale 1 has been taken.
+    @State private var scale: CGFloat?
+    @State private var regrow = 0
     var body: some View {
         GeometryReader { g in
             let i = min(step, steps.count - 1)
-            let last = i == steps.count - 1
-            let s = last && natural > 0 ? max(minScale, min(1, g.size.height / natural)) : 1
+            let s = scale ?? 1
             ScrollView(.vertical, showsIndicators: false) {
                 content(steps[i].0, steps[i].1)
                     .frame(width: g.size.width / s)
@@ -4221,36 +4252,39 @@ struct FitSteps<Content: View>: View {
             }
             .scrollDisabled(natural * s <= g.size.height + 1)
             .scrollDismissesKeyboard(.interactively)
-            .onPreferenceChange(ShrinkHeightKey.self) { h in natural = h; settle(g.size.height) }
-            .onChange(of: g.size.height, initial: true) { _, r in
-                if r > room + 1 { step = 0 }
-                room = r; settle(r)
+            .onPreferenceChange(ShrinkHeightKey.self) { h in
+                guard abs(h - natural) > 0.5 else { return }
+                natural = h; settle(g.size.height)
             }
-            .onChange(of: resetKey) { step = 0 }
+            .onChange(of: g.size.height, initial: true) { _, r in
+                let grew = room > 0 && r > room + 1   // the first measure is not "growing"
+                room = r
+                if grew {
+                    regrow += 1
+                    let mine = regrow
+                    Task { @MainActor in
+                        try? await Task.sleep(for: .milliseconds(200))
+                        if mine == regrow { restart() }
+                    }
+                } else {
+                    // Less room at the last step: a scale above 1's measure is stale, so drop it and re-measure at 1.
+                    if let sc = scale, sc < 1 { scale = nil } else { scale = nil; settle(r) }
+                }
+            }
+            .onChange(of: resetKey) { restart() }
         }
     }
+    private func restart() { step = 0; scale = nil }
     private func settle(_ r: CGFloat) {
-        if natural > r + 1, step < steps.count - 1 { step += 1 }
+        guard natural > 0, r > 0 else { return }
+        if step < steps.count - 1 {
+            if natural > r + 1 { step += 1 }
+            return
+        }
+        // Last step: set the scale only from a scale-1 measure, so the scale never feeds its own measure.
+        if scale == nil {
+            scale = natural > r + 1 ? max(minScale, r / natural) : 1
+        }
     }
 }
 
-struct ShrinkToFit<Content: View>: View {
-    let minScale: CGFloat
-    @ViewBuilder var content: () -> Content
-    @State private var natural: CGFloat = 0
-    var body: some View {
-        GeometryReader { g in
-            let s = natural > 0 ? max(minScale, min(1, g.size.height / natural)) : 1
-            ScrollView(.vertical, showsIndicators: false) {
-                content()
-                    .frame(width: g.size.width / s)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .background(GeometryReader { Color.clear.preference(key: ShrinkHeightKey.self, value: $0.size.height) })
-                    .scaleEffect(s, anchor: .topLeading)
-                    .frame(width: g.size.width, height: natural * s, alignment: .topLeading)
-            }
-            .scrollDisabled(natural * s <= g.size.height + 1)
-            .onPreferenceChange(ShrinkHeightKey.self) { natural = $0 }
-        }
-    }
-}

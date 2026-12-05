@@ -57,7 +57,7 @@ enum DailyBrief {
         var f = Facts()
         f.doses = MedSchedule.today(MedStore.shared.meds, now: day, cal: cal).map { ($0.med.name, $0.at) }
         let horizon = cal.date(byAdding: .day, value: 3, to: cal.startOfDay(for: day)) ?? day
-        f.due = SortedStore().items.filter { !$0.done }.compactMap { i in i.due.flatMap { $0 <= horizon ? (i.title, $0, i.amount) : nil } }
+        f.due = await Task.detached(priority: .utility) { SortedStore.readItems() }.value.filter { !$0.done }.compactMap { i in i.due.flatMap { $0 <= horizon ? (i.title, $0, i.amount) : nil } }
         if CNContactStore.authorizationStatus(for: .contacts) == .authorized {
             let people = await Task.detached(priority: .utility) { ContactBook.load().people }.value
             for (p, date) in ContactBook.upcoming(people, now: day, limit: 6, cal: cal) {

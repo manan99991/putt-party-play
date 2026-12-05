@@ -31,6 +31,7 @@ struct InvoiceView: View {
     @State private var dueIn: DueIn = .twoWeeks
     @State private var lines: [Draft] = [Draft()]
     @State private var notes = ""
+    @State private var making = false
     @State private var ready: Invoice.Doc?
     @State private var readyURL: URL?
     @State private var readyPage: UIImage?
@@ -289,21 +290,37 @@ struct InvoiceView: View {
 
     private func make() {
         let d = doc()
-        guard canMake, let url = InvoiceStore.file(for: d) else { return }
-        book.add(d)
-        HandyHaptics.success()
-        readyPage = Self.firstPage(url)
-        withAnimation { ready = d; readyURL = url }
-        to = ""; lines = [Draft()]; notes = ""
+        guard canMake, !making else { return }
+        making = true
+        Task {
+            // The PDF and its first-page picture are built off main; the page only waits for the result.
+            let made = await Task.detached(priority: .userInitiated) { () -> (URL, UIImage?)? in
+                guard let url = InvoiceStore.file(for: d) else { return nil }
+                return (url, Self.firstPage(url))
+            }.value
+            making = false
+            guard let (url, page) = made else { return }
+            book.add(d)
+            HandyHaptics.success()
+            readyPage = page
+            withAnimation { ready = d; readyURL = url }
+            to = ""; lines = [Draft()]; notes = ""
+        }
     }
 
     private func show(_ d: Invoice.Doc) {
-        guard let url = InvoiceStore.file(for: d) else { return }
-        readyPage = Self.firstPage(url)
-        withAnimation { ready = d; readyURL = url }
+        Task {
+            let made = await Task.detached(priority: .userInitiated) { () -> (URL, UIImage?)? in
+                guard let url = InvoiceStore.file(for: d) else { return nil }
+                return (url, Self.firstPage(url))
+            }.value
+            guard let (url, page) = made else { return }
+            readyPage = page
+            withAnimation { ready = d; readyURL = url }
+        }
     }
 
-    private static func firstPage(_ url: URL) -> UIImage? {
+    nonisolated private static func firstPage(_ url: URL) -> UIImage? {
         guard let page = PDFDocument(url: url)?.page(at: 0) else { return nil }
         let box = page.bounds(for: .mediaBox)
         return page.thumbnail(of: CGSize(width: box.width * 1.5, height: box.height * 1.5), for: .mediaBox)

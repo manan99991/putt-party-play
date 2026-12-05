@@ -1141,6 +1141,9 @@ struct SmartPapersReview: View {
     @State private var exportIDs: [String] = []
     @State private var busy: String?
     @State private var done: String?
+    /// Each paper's share copy, made off main once per paper (5 Dec: the body copied every PDF on each redraw to
+    /// feed ShareLink, and SmartPapersReview.body was caught busy on main in PromiseTests).
+    @State private var shareCopies: [String: URL] = [:]
 
     private var waiting: [SmartPapers.Entry] { store.papers.filter { !$0.saved && !$0.file.isEmpty } }
 
@@ -1170,6 +1173,12 @@ struct SmartPapersReview: View {
         .toolbar(.hidden, for: .navigationBar)
         .accessibilityIdentifier("smartpapers")
         .sheet(item: $looking) { e in PaperLook(entry: e) }
+        .task(id: waiting.map { "\($0.id)|\($0.fileName)" }) {
+            let list = waiting
+            shareCopies = await Task.detached(priority: .utility) {
+                Dictionary(list.compactMap { e in SmartPapers.named(e).map { (e.id, $0) } }, uniquingKeysWith: { a, _ in a })
+            }.value
+        }
         .sheet(isPresented: Binding(get: { !exporting.isEmpty }, set: { if !$0 { exporting = [] } })) {
             FilesExporter(urls: exporting) { ok in
                 if ok {
@@ -1216,7 +1225,7 @@ struct SmartPapersReview: View {
                 }.primaryButton().accessibilityIdentifier("smartpaper-save")
             }
             HStack(spacing: HandySpacing.s16) {
-                if let u = SmartPapers.named(e) {
+                if let u = shareCopies[e.id] {
                     ShareLink(item: u) { Label(L("Share"), systemImage: "square.and.arrow.up") }.font(HandyFont.caption)
                 }
                 if let n = next {

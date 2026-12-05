@@ -235,7 +235,9 @@ final class InvoiceStore: ObservableObject {
     }
 
     /// Writes the PDF to a temporary file named for sending.
-    static func file(for d: Invoice.Doc) -> URL? {
+    /// Builds and writes the PDF. `nonisolated` so the views can do it off main (5 Dec: making an invoice on main
+    /// stuttered the app in PromiseTests).
+    nonisolated static func file(for d: Invoice.Doc) -> URL? {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("Invoices", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         let u = dir.appendingPathComponent(Invoice.fileName(d))
