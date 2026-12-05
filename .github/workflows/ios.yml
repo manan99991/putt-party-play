@@ -573,7 +573,7 @@ jobs:
     # 2 Dec: Manan said yes to shipping once with the known simulator-hang failures. That only works when the commit also says
     # Ship-Anyway=YES; without it the tests still gate the upload exactly as before.
     if: "${{ !cancelled() && needs.build.result == 'success' && contains(github.event.head_commit.message, 'Ship-Build=YES') && (needs.tests.result == 'success' || contains(github.event.head_commit.message, 'Ship-Anyway=YES')) }}"
-    runs-on: xcode-27
+    runs-on: xcode-27   # TestFlight upload (needs build + the 7 test groups green)
     concurrency: { group: ios-release, cancel-in-progress: false }   # signing: one at a time (shared cert cache)
     defaults:
       run: { working-directory: ios }
