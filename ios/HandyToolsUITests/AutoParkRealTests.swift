@@ -5,7 +5,7 @@ import XCTest
 /// show the car at home (the garage entrance), saved by itself — never the mall.
 final class AutoParkRealTests: XCTestCase {
     func testAfterTenzyWasClosedTheDriveHomeIsCaughtUp() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "gpsdash", "-uitest", "-autoparkfake"]
         app.launch()
         let sb = XCUIApplication(bundleIdentifier: "com.apple.springboard")

@@ -14,7 +14,7 @@ final class ScreenshotTests: XCTestCase {
             try? png.write(to: URL(fileURLWithPath: dir).appendingPathComponent("\(mode)-\(name).png"))
         }
         for r in routes.split(separator: " ").map(String.init) {
-            let app = XCUIApplication()
+            let app = XCUIApplication.tenzy()
             app.launchArguments = ["-screenshots", "-uitest", "-sample", "-route", r]
             app.launch()
             guard app.wait(for: .runningForeground, timeout: 30) else { continue }

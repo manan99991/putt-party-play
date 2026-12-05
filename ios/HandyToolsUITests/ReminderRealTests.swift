@@ -15,7 +15,7 @@ final class ReminderRealTests: XCTestCase {
     /// Opens a page the way a test does and answers any permission prompt with Allow.
     @discardableResult
     private func open(_ route: String, extra: [String] = [], wait: Int = 8) -> XCUIApplication {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.terminate(); sleep(1)   // 29 Nov: a launch straight after the last one had "no process ID"
         app.launchArguments = ["-route", route, "-uitest", "-sample"] + extra
         app.launch()
@@ -71,7 +71,7 @@ final class ReminderRealTests: XCTestCase {
             // The system starts Tenzy itself after a tap, which this test's own app object doesn't follow: stop whatever copy
             // is running through a fresh one, so the next alert fires while Tenzy is really closed.
             XCUIApplication(bundleIdentifier: "com.tenzy.toolkit").terminate(); sleep(1)
-            let app = XCUIApplication()
+            let app = XCUIApplication.tenzy()
             app.launchArguments = ["-uitest", "-sendalert", page]
             app.launch()
             _ = app.wait(for: .runningForeground, timeout: 30)

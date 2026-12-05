@@ -5,7 +5,7 @@ import XCTest
 /// makes the translator never answer, so this is the real freeze, with a 6-second limit instead of 75.
 final class TranslateNeverFreezesTests: XCTestCase {
     func testAStuckTranslationStopsWaitingAndOffersTryAgain() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.terminate(); sleep(1)
         app.launchArguments = ["-route", "translate", "-uitest", "-sample", "-stalltranslate"]
         app.launch()

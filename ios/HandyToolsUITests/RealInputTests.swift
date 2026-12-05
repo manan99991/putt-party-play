@@ -37,7 +37,7 @@ final class RealInputTests: XCTestCase {
         continueAfterFailure = true
         var crashed: [String] = [], blank: [String] = [], stuck: [String] = []
         for id in ids {
-            let app = XCUIApplication()
+            let app = XCUIApplication.tenzy()
             app.launchArguments = ["-route", "run-\(id)", "-uitest", "-sample"]
             app.launch()
             guard app.wait(for: .runningForeground, timeout: 30) else { crashed.append("\(id) (didn't open)"); continue }

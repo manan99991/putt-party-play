@@ -28,7 +28,7 @@ final class ToolSmokeTests: XCTestCase {
     private func open(_ range: Range<Int>) {
         let ids = Array(Self.toolIDs[min(range.lowerBound, Self.toolIDs.count)..<min(range.upperBound, Self.toolIDs.count)])
         for id in ids { XCTContext.runActivity(named: "SMOKE \(id)") { _ in
-            let app = XCUIApplication()
+            let app = XCUIApplication.tenzy()
             app.launchArguments = ["-route", id, "-uitest"]
             app.launch()
             XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25), "\(id): did not reach foreground")
@@ -53,7 +53,7 @@ final class ToolSmokeTests: XCTestCase {
     func testEveryToolOpensWithoutCrashingPart9() { open(80..<90) }
 
     func testHomePagesAndSearchRender() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "home", "-uitest"]
         app.launch()
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25))
@@ -67,7 +67,7 @@ final class ToolSmokeTests: XCTestCase {
     }
 
     func testPaywallAndSettingsRender() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         for route in ["paywall", "settings"] {
             app.launchArguments = ["-route", route, "-uitest"]
             app.launch()

@@ -47,7 +47,7 @@ final class ResultPageTests: XCTestCase {
             let noScroll = entry.hasPrefix("noscroll:")
             let route = noScroll ? String(entry.dropFirst("noscroll:".count)) : entry
             let began = Date()
-            let app = XCUIApplication()
+            let app = XCUIApplication.tenzy()
             app.launchArguments = ["-route", route, "-uitest", "-sample"]
             app.launch()
             guard app.wait(for: .runningForeground, timeout: 30) else { problems.append("\(route): didn't open"); continue }
@@ -299,7 +299,7 @@ final class ResultPageTests: XCTestCase {
         let routes = ["run-video-chat", "run-photo-to-pdf", "run-receipt-to-row", "run-meeting-email", "speechnotes", "warranty",
                       "brief", "pdfsign", "sticker", "collage", "smartruns", "allhelpers", "mytools", "readymade", "settings"]
         for route in routes {
-            let app = XCUIApplication()
+            let app = XCUIApplication.tenzy()
             app.launchArguments = ["-route", route, "-uitest", "-sample"]
             app.launch()
             guard app.wait(for: .runningForeground, timeout: 30) else { continue }

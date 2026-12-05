@@ -106,6 +106,9 @@ offline, backgrounded. "Gracefully" is the bar: never a dead end, never a crash,
     from the UI-test framework reading the screen (XCTest queries and accessibility snapshots run on the app's main
     thread) and simulator cold-start loading (NOTE). Before 5 Dec those were reported as "system code only" freezes and
     hid the real one. A HANG that names only system code still counts: follow the heaviest path to the last app frame.
+35. UI tests launch the app through `XCUIApplication.tenzy()`, which turns off Xcode's log mirroring (5 Dec: each screen
+    read wrote a log line per attribute, so reading a busy screen took over a minute and tests failed with "Timed out
+    while evaluating UI query" — a test-tool cost, not something a person sees). Never `XCUIApplication()` directly.
 
 ---
 

@@ -5,7 +5,7 @@ import XCTest
 /// so each test proves the tool actually received it and moved on — not just that a button exists.
 final class CameraButtonTests: XCTestCase {
     private func open(_ route: String) -> XCUIApplication {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", route, "-uitest", "-fakecamera"]
         app.launch()
         return app

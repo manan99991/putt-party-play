@@ -18,7 +18,7 @@ final class InstructionTests: XCTestCase {
 
     /// Tenzy must have been opened once so iPhone knows its actions.
     private func openTenzyOnce() {
-        let t = XCUIApplication()
+        let t = XCUIApplication.tenzy()
         t.launchArguments = ["-route", "gpsdash", "-uitest"]
         t.launch()
         _ = t.wait(for: .runningForeground, timeout: 30)

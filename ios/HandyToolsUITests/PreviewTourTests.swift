@@ -7,7 +7,7 @@ final class PreviewTourTests: XCTestCase {
     func testStoreVideoTour() throws {
         let mode = ProcessInfo.processInfo.environment["PREVIEW_TOUR"] ?? ""
         try XCTSkipUnless(mode == "1" || mode == "warm", "only for the store video")
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "home", "-uitest", "-resetfirsttry"]
         app.launch()
         let any = app.descendants(matching: .any)

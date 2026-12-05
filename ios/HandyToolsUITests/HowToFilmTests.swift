@@ -10,7 +10,7 @@ final class HowToFilmTests: XCTestCase {
     override func setUpWithError() throws {
         try XCTSkipUnless(ProcessInfo.processInfo.environment["HOWTO_FILM"] == "1", "only for the how-to videos")
         continueAfterFailure = true
-        app = XCUIApplication()
+        app = XCUIApplication.tenzy()
         addUIInterruptionMonitor(withDescription: "permission") { alert in
             for b in ["Allow", "Allow While Using App", "OK", "Allow Full Access"] where alert.buttons[b].exists { alert.buttons[b].tap(); return true }
             return false

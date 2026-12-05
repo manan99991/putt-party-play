@@ -10,7 +10,7 @@ final class PromoFilmTests: XCTestCase {
     override func setUpWithError() throws {
         try XCTSkipUnless(ProcessInfo.processInfo.environment["PROMO_FILM"] == "1", "only for the promo film")
         continueAfterFailure = true
-        app = XCUIApplication()
+        app = XCUIApplication.tenzy()
         addUIInterruptionMonitor(withDescription: "permission") { alert in
             for b in ["Allow", "Allow While Using App", "OK", "Allow Full Access"] where alert.buttons[b].exists { alert.buttons[b].tap(); return true }
             return false

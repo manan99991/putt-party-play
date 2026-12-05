@@ -6,7 +6,7 @@ final class AlertOverSheetTests: XCTestCase {
     override func setUp() { continueAfterFailure = false }
 
     func testAlertForSleepSoundsShowsItsPageOverAnOpenSheet() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "paywall", "-uitest", "-openafter", "rest"]   // the paywall is a sheet
         app.launch()
         // The alert's tap arrives at 6 s. Sleep Sounds' own Play button only exists once its page is the one showing.

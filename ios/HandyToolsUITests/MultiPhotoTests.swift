@@ -8,7 +8,7 @@ final class MultiPhotoTests: XCTestCase {
 
     override func setUp() {
         continueAfterFailure = false
-        app = XCUIApplication()
+        app = XCUIApplication.tenzy()
         addUIInterruptionMonitor(withDescription: "system alert") { alert in
             for label in ["Allow", "OK", "Allow While Using App", "Allow Once", "Allow Full Access"] where alert.buttons[label].exists { alert.buttons[label].tap(); return true }
             return false

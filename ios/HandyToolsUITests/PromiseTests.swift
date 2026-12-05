@@ -5,7 +5,7 @@ import XCTest
 /// Add a line here every time a feature is announced as done.
 final class PromiseTests: XCTestCase {
     private func open(_ chainID: String) -> XCUIApplication {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "run-\(chainID)", "-uitest"]
         app.launch()
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25))
@@ -14,7 +14,7 @@ final class PromiseTests: XCTestCase {
 
     /// "See it work in 10 seconds" (the first-minute demo) must finish on its result, never close the app.
     func testFirstMinuteDemoFinishesWithAResult() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "home", "-uitest", "-resetfirsttry"]
         app.launch()
         let start = app.descendants(matching: .any)["first-try"]
@@ -28,7 +28,7 @@ final class PromiseTests: XCTestCase {
     /// Photo and Photos, PDF and Files); the Tools tab shows every category, and tapping one opens its page with every one
     /// of its tools on screen — the flashlight and Contacts too — and a tool opens from its tile.
     func testHomeAndToolsTabsReachEveryTool() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "home", "-uitest"]
         app.launch()
         let any = app.descendants(matching: .any)
@@ -94,7 +94,7 @@ final class PromiseTests: XCTestCase {
     /// "Every built tool closes instead of running" (user, Nov 22): My stuff › My tools › Run must stay on the run
     /// screen, and Done must land back on My tools — not close everything.
     func testRunFromMyToolsStaysOpenAndComesBack() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "mystuff", "-uitest", "-seedtool"]
         app.launch()
         let entry = app.descendants(matching: .any)["mine-mytools"].firstMatch
@@ -114,7 +114,7 @@ final class PromiseTests: XCTestCase {
     /// Audit decision 2 (23 Nov): a parked car shows a "For you now" card on Home with Directions, start with what you
     /// have stays on screen with it, and Not now puts the card away.
     func testForYouCardShowsTheCarAndNotNowPutsItAway() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "home", "-uitest", "-seedcar"]
         app.launch()
         let any = app.descendants(matching: .any)
@@ -132,7 +132,7 @@ final class PromiseTests: XCTestCase {
     /// Audit decision 4 (23 Nov): one welcome screen; picking "Documents and PDFs" and Start lands on the Tools tab at
     /// Documents with its tools on screen, with no permission page in between.
     func testWelcomeIsOneScreenAndOpensTheChosenTab() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-uitest", "-resetwelcome"]
         app.launch()
         let any = app.descendants(matching: .any)
@@ -151,7 +151,7 @@ final class PromiseTests: XCTestCase {
     /// Business (Manan, 23 Nov): no Business tab until the person says they run a business; with it on, the tab is
     /// there, every job is on screen without scrolling, and a job opens its ready-made tool.
     func testBusinessTabShowsOnlyWhenOnAndItsJobsOpen() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "home", "-uitest"]
         app.launch()
         let any = app.descendants(matching: .any)
@@ -181,7 +181,7 @@ final class PromiseTests: XCTestCase {
     /// Business (23 Nov): Send an invoice opens Invoices & Quotes from the Business tab; a filled-in invoice makes a PDF
     /// with a Send button, then waits in the unpaid list until Paid takes it off.
     func testInvoiceOpensFromBusinessMakesAPDFAndWaitsUntilPaid() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "tools", "-uitest", "-sample", "-tenzy.business", "YES"]
         app.launch()
         let any = app.descendants(matching: .any)
@@ -211,7 +211,7 @@ final class PromiseTests: XCTestCase {
     /// Build tab (24 Nov): New tool, New reminder, Ready-made and My tools are all there. Ready-made opens the list, and
     /// Done lands back on Build, never a blank page; New reminder opens the reminder maker.
     func testBuildTabMakesToolsAndReminders() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "build", "-uitest"]
         app.launch()
         let any = app.descendants(matching: .any)
@@ -231,7 +231,7 @@ final class PromiseTests: XCTestCase {
     /// Business (24 Nov): Business Miles adds a drive and the rough deduction goes up; Price List makes a PDF shown before
     /// Send; and Invoices & Quotes fills a line from the price list in one tap.
     func testBusinessMilesAndPriceListWork() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "mileage", "-uitest", "-sample"]
         app.launch()
         let any = app.descendants(matching: .any)
@@ -272,7 +272,7 @@ final class PromiseTests: XCTestCase {
     /// Gold Book review, 24 Nov: Video Effects' preview showed a black box on the build machine. Says what the box was
     /// showing over the first seconds (still frame, video rolling, player state), so the fix is chosen from facts.
     func testVideoEffectsPreviewIsNeverABlackBox() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "celebrate", "-uitest", "-sample"]
         app.launch()
         let box = app.descendants(matching: .any)["celebrate-preview"].firstMatch
@@ -312,7 +312,7 @@ final class PromiseTests: XCTestCase {
     /// the same on every ID-copy tool. Runs each on a sample photo and checks the finished screen.
     func testIDCopyToolsFinishOnTheIDCopyScreen() {
         for id in ["id-copy-watermarked", "id-portal", "id-both-sides"] {
-            let app = XCUIApplication()
+            let app = XCUIApplication.tenzy()
             app.launchArguments = ["-route", "run-\(id)", "-uitest", "-sample"]
             app.launch()
             let done = app.descendants(matching: .any)["idcopy-result"]
@@ -328,7 +328,7 @@ final class PromiseTests: XCTestCase {
 
     /// "Portal PDFs say whether they're under the size the site needs" — checked on the finished file.
     func testPortalPDFShowsItsSizeCheck() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "run-doc-portal", "-uitest", "-sample"]
         app.launch()
         XCTAssertTrue(app.descendants(matching: .any)["pdf-size-check"].waitForExistence(timeout: 90), "doc-portal: no size check on the finished PDF")
@@ -338,7 +338,7 @@ final class PromiseTests: XCTestCase {
     /// "Video tools finish on the same screen as the Video tool, with each promise checked on the file."
     func testVideoToolsCheckTheirPromiseOnTheFile() {
         for (id, check, says) in [("video-fast", "video-speed-check", "faster"), ("video-slowmo", "video-speed-check", "slower"), ("video-chat", "video-size-check", "Under")] {
-            let app = XCUIApplication()
+            let app = XCUIApplication.tenzy()
             app.launchArguments = ["-route", "run-\(id)", "-uitest", "-sample"]
             app.launch()
             let row = app.descendants(matching: .any).matching(identifier: check).firstMatch
@@ -350,7 +350,7 @@ final class PromiseTests: XCTestCase {
 
     /// "Scam checks give the same verdict everywhere" — the ready-made check lands on Message Shield's verdict card.
     func testScamCheckLandsOnTheShieldVerdict() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "run-scam-check", "-uitest", "-sample"]
         app.launch()
         XCTAssertTrue(app.descendants(matching: .any)["scam-verdict"].waitForExistence(timeout: 30), "scam-check: not on the verdict card")
@@ -359,7 +359,7 @@ final class PromiseTests: XCTestCase {
 
     /// "Voice tools: compare with your original and switch voice without starting over" — on the finished screen.
     func testVoiceToolsLetYouSwitchVoiceOnTheResult() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "run-voice-robot", "-uitest", "-sample"]
         app.launch()
         XCTAssertTrue(app.descendants(matching: .any)["voice-finish"].waitForExistence(timeout: 60), "voice-robot: not on the voice finish")
@@ -371,7 +371,7 @@ final class PromiseTests: XCTestCase {
     /// "Every code is tested before you share it" — the made code is read back and says what it does.
     func testMadeCodesAreTestedOnTheFinish() {
         for id in ["text-to-qr", "whatsapp-no-save"] {
-            let app = XCUIApplication()
+            let app = XCUIApplication.tenzy()
             app.launchArguments = ["-route", "run-\(id)", "-uitest", "-sample"]
             app.launch()
             let tested = app.descendants(matching: .any).matching(identifier: "code-tested").firstMatch
@@ -384,7 +384,7 @@ final class PromiseTests: XCTestCase {
     /// "Audio tools take the sound from my videos, not only from Files" (Join & Speed opened Files only).
     func testAudioToolsOfferMyVideos() {
         for id in ["audiomix", "audioclean", "audiocompress", "audioconvert", "audioedit", "meetingnotes", "soundboard"] {
-            let app = XCUIApplication()
+            let app = XCUIApplication.tenzy()
             app.launchArguments = ["-route", id, "-uitest"]
             app.launch()
             XCTAssertTrue(app.descendants(matching: .any)["audio-from-videos"].waitForExistence(timeout: 15), "\(id): no way to pick from my videos")
@@ -394,7 +394,7 @@ final class PromiseTests: XCTestCase {
 
     /// "Fun photos: try other looks on the result, copy into a chat" — same finish on every fun ready-made tool.
     func testFunPhotoFinishOffersOtherLooks() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "run-photo-sketch", "-uitest", "-sample"]
         app.launch()
         XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "fun-finish").firstMatch.waitForExistence(timeout: 60), "photo-sketch: not on the fun finish")
@@ -406,7 +406,7 @@ final class PromiseTests: XCTestCase {
 
     /// "Text results read well and say how much shorter" — same finish for summaries, translations, tidied text.
     func testTextToolsFinishOnTheTextScreen() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "run-short-summary", "-uitest", "-sample"]
         app.launch()
         XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "text-finish").firstMatch.waitForExistence(timeout: 60), "short-summary: not on the text finish")
@@ -440,7 +440,7 @@ final class PromiseTests: XCTestCase {
     /// "Watermark and lock at the same time" — Protect PDF does watermark + password + no printing in one go, and the
     /// finished screen shows each one checked on the saved file.
     func testProtectPDFDoesEverythingAtOnce() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "pdfprotect", "-uitest", "-sample"]
         app.launch()
         let make = app.buttons["protect-make"]
@@ -467,7 +467,7 @@ final class PromiseTests: XCTestCase {
     /// Celebrate: a photo becomes a video with the celebration on it; picking a festival changes the words; typing any
     /// celebration (in another language) picks the right one.
     func testCelebrateOffersEveryFestivalAndTypedOnes() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "celebrate", "-uitest", "-sample"]
         app.launch()
         let preview = app.descendants(matching: .any).matching(identifier: "celebrate-preview").firstMatch
@@ -491,7 +491,7 @@ final class PromiseTests: XCTestCase {
     /// "Edit everything in Contacts" opens Apple's own card, which on iOS 26 shows only "Edit" and no way out.
     /// Tenzy's Close strip must be there, and must bring you back — before and after going into Edit.
     func testAppleContactCardAlwaysCloses() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "contacts", "-uitest"]
         app.launch()
         let box = app.buttons["find-hasPhone"]
@@ -518,7 +518,7 @@ final class PromiseTests: XCTestCase {
     /// "Give them a preview when they click on the image… review each image… save it or share it. This applies to all
     /// the tools" (Manan, 22 Nov): a finished photo opens full screen with Save / Share, and Done brings you back.
     func testFinishedPhotoOpensFullSizeAndCloses() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "run-photo-under-2mb", "-uitest", "-sample"]
         app.launch()
         let open = app.buttons["full-size"].firstMatch
@@ -538,7 +538,7 @@ final class PromiseTests: XCTestCase {
     /// My Day as a flow (Manan, 22 Nov): tap Good → the day is saved → "Record a short message" or "That's all".
     /// Finishing without a message still keeps the day; "Oops" flips it.
     func testMyDaySavesFirstThenOffersAShortMessage() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "daydiary", "-uitest"]
         app.launch()
         let good = app.buttons["Good day"]
@@ -559,7 +559,7 @@ final class PromiseTests: XCTestCase {
     /// "Click on photos… show only the photos related to warranty and receipts… they can still access all the photos"
     /// (Manan, 22 Nov): Warranty's From Photos opens the smart picker on receipts, with All photos always there.
     func testWarrantyPhotosOpenOnReceiptsWithAllPhotosAtHand() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "warranty", "-uitest"]
         app.launch()
         let from = app.buttons["warranty-from-photos"]
@@ -575,7 +575,7 @@ final class PromiseTests: XCTestCase {
     /// part of the picture underneath still took taps. Every tap must pick exactly the photo under the finger: near the
     /// bottom edge, near the top edge, on tall pictures.
     func testTappingNearAPhotosEdgePicksThatPhoto() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "home", "-uitest", "-seedtall"]
         app.launch()
         let tile = app.descendants(matching: .any)["have-photo"].firstMatch
@@ -676,7 +676,7 @@ final class PromiseTests: XCTestCase {
     }
 
     private func openTableResult(_ extra: [String] = []) -> (XCUIApplication, XCUIElement, XCUIElement) {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "run-table-to-sheet", "-uitest", "-sample"] + extra
         app.launch()
         let card = app.descendants(matching: .any)["table-finish"].firstMatch
@@ -744,7 +744,7 @@ final class PromiseTests: XCTestCase {
         shareAndClose(app, "table-csv", round: 1, mustSurvive: [card, grid])
     }
     func testKeepShareKeepsDone() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "run-text-to-qr", "-uitest", "-sample"]
         app.launch()
         let share = app.buttons["keep-share"].firstMatch
@@ -756,7 +756,7 @@ final class PromiseTests: XCTestCase {
     /// tiles and all eight helper groups are on one screen with no scrolling; the box has the mic inside, and there is
     /// no grey button that can't be tapped — the "Make it" arrow appears only once words are typed.
     func testHomeFitsOneScreenWithTwelveTools() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "home", "-uitest"]
         app.launch()
         let any = app.descendants(matching: .any)
@@ -788,7 +788,7 @@ final class PromiseTests: XCTestCase {
 
     /// Each Most loved tile opens its tool (or the reminders), and Back comes home.
     func testEveryHomeTileOpensItsTool() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "home", "-uitest"]
         app.launch()
         let any = app.descendants(matching: .any)
@@ -816,7 +816,7 @@ final class PromiseTests: XCTestCase {
     /// The Home camera (28 Nov): one button for a photo or a video. A photo shows what Tenzy can do with a photo; a video,
     /// what it can do with a video. Close never strands you.
     func testHomeCameraTakesAPhotoOrAVideo() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "home", "-uitest", "-homecam"]
         app.launch()
         let any = app.descendants(matching: .any)
@@ -857,7 +857,7 @@ final class PromiseTests: XCTestCase {
 
     /// 26 Nov: Settings › Help › Watch how lists the three films, opens one full screen, and Done comes back.
     func testWatchHowOpensTheFilms() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "settings", "-uitest"]
         app.launch()
         let row = app.buttons["settings-watchhow"]
@@ -897,7 +897,7 @@ final class PromiseTests: XCTestCase {
     /// 26 Nov: the second how-to film froze — the app stopped answering at the end of a receipts Test run, with the
     /// switch tapped but not on. The same steps as the film: the app must keep answering and the receipt must be found.
     func testReceiptTestRunKeepsTheAppAnswering() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "smartruns", "-uitest", "-seedreceipt"]
         addUIInterruptionMonitor(withDescription: "permission") { alert in
             for b in ["Allow", "Allow While Using App", "OK", "Allow Full Access"] where alert.buttons[b].exists { alert.buttons[b].tap(); return true }
@@ -926,7 +926,7 @@ final class PromiseTests: XCTestCase {
     /// Smart autorun, receipts (25 Nov): switched on and Test run on a real receipt photo taken today, it finds and reads
     /// it — shop, total — waits for a look, and Add puts exactly one correct row into this month's expense sheet.
     func testReceiptsAutorunReadsTodaysReceiptIntoTheSheet() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "smartruns", "-uitest", "-seedreceipt"]
         addUIInterruptionMonitor(withDescription: "notifications") { alert in
             for b in ["Allow", "Allow Full Access", "OK"] where alert.buttons[b].exists { alert.buttons[b].tap(); return true }
@@ -966,7 +966,7 @@ final class PromiseTests: XCTestCase {
 
     /// 25 Nov: the Home camera. A picture of a receipt opens "what to do with it" with the receipt job suggested first.
     func testHomeCameraSuggestsWhatToDoWithThePicture() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "home", "-uitest", "-camerasample"]
         app.launch()
         let cam = app.descendants(matching: .any)["home-camera"].firstMatch
@@ -981,7 +981,7 @@ final class PromiseTests: XCTestCase {
     /// Smart autorun, drives (25 Nov): today's two drives wait for a look; marking the first as Business logs exactly that
     /// one in Business Miles with its miles, and the personal one is left out.
     func testDrivesAutorunLogsTheWorkDrive() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "smartdrives", "-uitest", "-seeddrives"]
         app.launch()
         let any = app.descendants(matching: .any)
@@ -1003,7 +1003,7 @@ final class PromiseTests: XCTestCase {
     /// copy passes the frame-by-frame "looks the same" check, it's saved to Photos, and the originals are only offered
     /// for deletion after that.
     func testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "smartruns", "-uitest", "-seedheavyvideo"]
         app.launch()
         let any = app.descendants(matching: .any)
@@ -1037,7 +1037,7 @@ final class PromiseTests: XCTestCase {
     /// Smart autorun, ready to post (25 Nov): today's clip comes out tall 9:16 with the chosen look, plays in place, and
     /// Save puts it in Photos with the apps to post from one tap away.
     func testReadyToPostMakesATallClipAndSavesIt() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "smartruns", "-uitest", "-seedheavyvideo"]
         app.launch()
         let any = app.descendants(matching: .any)
@@ -1066,7 +1066,7 @@ final class PromiseTests: XCTestCase {
     /// Smart autorun, business cards (25 Nov): a card photographed today is read into a contact (name, company, phone,
     /// email) and Save adds exactly that one to Contacts.
     func testBusinessCardsAutorunSavesTheContact() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "smartruns", "-uitest", "-seedcard"]
         addUIInterruptionMonitor(withDescription: "contacts") { alert in
             for b in ["Allow", "OK", "Allow Full Access"] where alert.buttons[b].exists { alert.buttons[b].tap(); return true }
@@ -1100,7 +1100,7 @@ final class PromiseTests: XCTestCase {
     /// Paper into PDFs (26 Nov): a two-page lease photographed on a desk, seconds apart, becomes ONE two-page searchable
     /// PDF named "Residential Lease Agreement", and every page can be looked through before saving.
     func testPaperAutorunMakesOneSearchablePDFFromTwoPages() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "smartruns", "-uitest", "-seedpaper"]
         app.launch()
         let any = app.descendants(matching: .any)
@@ -1134,7 +1134,7 @@ final class PromiseTests: XCTestCase {
     /// "Just swiping the finger lets select multiple files" (Manan, 22 Nov): Home › Photo opens Tenzy's own grid, and a
     /// sideways swipe across the first row ticks every photo it passes over.
     func testSwipeAcrossPhotosPicksSeveral() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "home", "-uitest"]
         app.launch()
         let tile = app.descendants(matching: .any)["have-photo"].firstMatch
@@ -1159,7 +1159,7 @@ final class PromiseTests: XCTestCase {
     /// Home fits the phone (Manan, 1 Dec): no scrolling — the last thing on it, the daily-autoruns card, is whole on the
     /// screen above the tab bar the moment Home opens, and a drag up does not move anything.
     func testHomeFitsOnOneScreenWithoutScrolling() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "home", "-uitest"]
         app.launch()
         let any = app.descendants(matching: .any)

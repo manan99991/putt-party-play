@@ -22,7 +22,7 @@ final class ToolRealInputTests: XCTestCase {
         var crashed: [String] = []
         for id in Self.tools {
             let began = Date()   // 23 Nov: the run timed out after soundboard; each line now says how long its tool took
-            let app = XCUIApplication()
+            let app = XCUIApplication.tenzy()
             app.launchArguments = ["-route", id, "-uitest", "-sample"]
             app.launch()
             guard app.wait(for: .runningForeground, timeout: 30) else { crashed.append("\(id) (didn't open)"); continue }

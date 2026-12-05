@@ -26,7 +26,7 @@ final class LiveToolTests: XCTestCase {
 
     func testHardwareToolsOpenLiveWithoutCrashing() {
         for id in Self.hardwareToolIDs {
-            let app = XCUIApplication()
+            let app = XCUIApplication.tenzy()
             app.launchArguments = ["-route", id, "-uitest", "-live"]
             app.launch()
             XCTAssertTrue(app.wait(for: .runningForeground, timeout: 30), "\(id): did not reach foreground")
@@ -42,7 +42,7 @@ final class LiveToolTests: XCTestCase {
     /// Actually PLAY a sleep sound — this starts the AVAudioSourceNode render callback that crashed
     /// on device (the render path that opening the screen alone never exercises).
     func testPlayingASleepSoundDoesNotCrash() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "rest", "-uitest", "-live"]
         app.launch()
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 30), "rest did not reach foreground")

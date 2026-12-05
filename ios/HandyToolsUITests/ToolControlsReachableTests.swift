@@ -14,7 +14,7 @@ final class ToolControlsReachableTests: XCTestCase {
     private func check(_ range: Range<Int>) {
         let ids = ToolSmokeTests.toolIDs
         for id in ids[min(range.lowerBound, ids.count)..<min(range.upperBound, ids.count)] { XCTContext.runActivity(named: "REACH \(id)") { _ in
-            let app = XCUIApplication()
+            let app = XCUIApplication.tenzy()
             app.launchArguments = ["-route", id, "-uitest", "-sample"]
             app.launch()
             XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25), "\(id): did not open")
