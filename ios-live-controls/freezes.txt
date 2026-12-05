@@ -1,0 +1,2 @@
+SLOW| main thread busy at 00:44:19 (sample 1): 100% busy in: protocol witness for App.init() in conformance TenzyApp | TenzyApp.init() | static MainActor.assumeIsolated<A>(_:file:line:) | closure #1 in static MainActor.assumeIsolated<A>(_:file:line:)
+HANG| main thread stuck at 00:44:25 (sample 2): 100% busy in: protocol witness for App.init() in conformance TenzyApp | TenzyApp.init() | static MainActor.assumeIsolated<A>(_:file:line:) | closure #1 in static MainActor.assumeIsolated<A>(_:file:line:)
