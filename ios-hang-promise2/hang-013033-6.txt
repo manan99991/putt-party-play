@@ -1,605 +1,575 @@
-Analysis of sampling HandyTools (pid 39371) every 10 milliseconds
-Process:         HandyTools [39371]
-Path:            /Users/USER/Library/Developer/CoreSimulator/Devices/DCDCF35C-0201-463A-89F5-A1BD72100DF3/data/Containers/Bundle/Application/E21E75FA-685D-4044-A1FE-20D029759F69/HandyTools.app/HandyTools
-Load Address:    0x104c30000
+Analysis of sampling HandyTools (pid 51254) every 10 milliseconds
+Process:         HandyTools [51254]
+Path:            /Users/USER/Library/Developer/CoreSimulator/Devices/DCDCF35C-0201-463A-89F5-A1BD72100DF3/data/Containers/Bundle/Application/B6C73973-198D-47B9-9031-9A170DC12125/HandyTools.app/HandyTools
+Load Address:    0x100e80000
 Identifier:      com.tenzy.toolkit
 Version:         1.2.65 (1)
 Code Type:       ARM64
 Platform:        iOS Simulator
-Parent Process:  launchd_sim [2494]
+Parent Process:  launchd_sim [13497]
 Target Type:     live task (Roots Present)
 
-Date/Time:       2026-12-04 23:47:32.473 +0000
-Launch Time:     2026-12-04 23:44:38.343 +0000
+Date/Time:       2026-12-05 01:30:22.601 +0000
+Launch Time:     2026-12-05 01:29:54.642 +0000
 OS Version:      macOS 27.0.1 (26A434)
 Report Version:  7
 Analysis Tool:   /usr/bin/sample
 
-Physical footprint:         137.7M
-Physical footprint (peak):  138.8M
+Physical footprint:         72.3M
+Physical footprint (peak):  72.5M
 Idle exit:                  untracked
 ----
 
 Call graph:
-    79 Thread_111453   DispatchQueue_1: com.apple.main-thread  (serial)
-    + 79 start  (in dyld) + 6688  [0x104cf1e80]
-    +   79 start_sim  (in dyld_sim) + 20  [0x104ee8350]
-    +     79 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  [0x115d14688]
-    +       79 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  [0x115cb6a0c]
-    +         79 static App.main()  (in SwiftUI) + 148  [0x1c9b09750]
-    +           79 runApp<A>(_:)  (in SwiftUI) + 204  [0x1c9d8b784]
-    +             79 closure #1 in KitRendererCommon(_:)  (in SwiftUI) + 164  [0x1c9d8b908]
-    +               79 UIApplicationMain  (in UIKitCore) + 124  [0x1c5535e30]
-    +                 79 GSEventRunModal  (in GraphicsServices) + 116  [0x2219199ac]
-    +                   79 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x1c01de040]
-    +                     40 __CFRunLoopRun  (in CoreFoundation) + 2296  [0x1c01e368c]
-    +                     ! 40 __CFRunLoopDoBlocks  (in CoreFoundation) + 340  [0x1c01e3d04]
-    +                     !   40 __CFRUNLOOP_IS_CALLING_OUT_TO_A_BLOCK__  (in CoreFoundation) + 20  [0x1c01e4578]
-    +                     !     39 __XCTPerformOnMainRunLoop_block_invoke  (in XCTAutomationSupport) + 368  [0x1098def80]
-    +                     !     : 38 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke  (in XCTAutomationSupport) + 156  [0x1098c27c0]
-    +                     !     : | 38 +[XCTRuntimeIssueContext captureIssuesWithContext:inScope:]  (in XCTAutomationSupport) + 176  [0x1098cbf40]
-    +                     !     : |   38 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke_2  (in XCTAutomationSupport) + 304  [0x1098c2914]
-    +                     !     : |     38 -[XCTElementQuery _firstMatchingSnapshotForInput:transformersSubarrays:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport) + 256  [0x1098c2f4c]
-    +                     !     : |       37 -[XCTElementQuery _firstMatchingSnapshotForInput:transformers:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport) + 764  [0x1098c3530]
-    +                     !     : |       + 34 -[XCTFilteringTransformerIterator nextMatch]  (in XCTAutomationSupport) + 136  [0x1098bc92c]
-    +                     !     : |       + ! 22 -[NSComparisonPredicate evaluateWithObject:substitutionVariables:]  (in Foundation) + 300  [0x1c04df000]
-    +                     !     : |       + ! : 22 -[NSKeyPathExpression expressionValueWithObject:context:]  (in Foundation) + 216  [0x1c052fa90]
-    +                     !     : |       + ! :   22 -[NSFunctionExpression expressionValueWithObject:context:]  (in Foundation) + 2172  [0x1c0516aa0]
-    +                     !     : |       + ! :     22 -[NSObject(NSKeyValueCoding) valueForKey:]  (in Foundation) + 260  [0x1c053bfc4]
-    +                     !     : |       + ! :       8 -[XCElementSnapshot identifiers]  (in XCTAutomationSupport) + 152  [0x1098d3538]
-    +                     !     : |       + ! :       | 8 -[XCElementSnapshot label]  (in XCTAutomationSupport) + 76  [0x1098d7e1c]
-    +                     !     : |       + ! :       |   5 -[XCElementSnapshot _fetchSimpleValueForKey:]  (in XCTAutomationSupport) + 244  [0x1098d5a88]
-    +                     !     : |       + ! :       |   + 5 -[XCTAutomationSession attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 76  [0x1098e5b7c]
-    +                     !     : |       + ! :       |   +   3 -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 328  [0x1098beef0]
-    +                     !     : |       + ! :       |   +   ! 3 -[XCTAccessibilityFramework attributes:forElement:error:]  (in XCTAutomationSupport) + 128  [0x1098bff84]
-    +                     !     : |       + ! :       |   +   !   3 AXUIElementCopyMultipleAttributeValues  (in AXRuntime) + 548  [0x1d165164c]
-    +                     !     : |       + ! :       |   +   !     3 _AXXMIGCopyMultipleAttributeValues  (in AXRuntime) + 668  [0x1d1657f1c]
-    +                     !     : |       + ! :       |   +   !       3 _handleNonMainThreadCallback  (in AXRuntime) + 52  [0x1d1657b98]
-    +                     !     : |       + ! :       |   +   !         3 ___AXXMIGCopyMultipleAttributeValues_block_invoke  (in AXRuntime) + 60  [0x1d1658058]
-    +                     !     : |       + ! :       |   +   !           3 _copyMultipleAttributeValuesCallback  (in UIAccessibility) + 604  [0x1f022c5a8]
-    +                     !     : |       + ! :       |   +   !             3 -[NSObject(AXPrivCategory) _iosAccessibilityAttributeValue:]  (in UIAccessibility) + 1544  [0x1f0250898]
-    +                     !     : |       + ! :       |   +   !               3 -[NSObject(AXPrivCategory) _accessibilityProcessedLabelAttribute]  (in UIAccessibility) + 28  [0x1f024b3dc]
-    +                     !     : |       + ! :       |   +   !                 3 -[AccessibilityNodeAccessibility _accessibilityAXAttributedLabel]  (in SwiftUI) + 68  [0x1c8c14f3c]
-    +                     !     : |       + ! :       |   +   !                   3 -[NSObject(AXPrivCategory) _accessibilityAXAttributedLabel]  (in UIAccessibility) + 160  [0x1f024be94]
-    +                     !     : |       + ! :       |   +   !                     3 -[NSObject(AXPrivCategory) _accessibilityPotentiallyAttributedValueForNonAttributedSelector:attributedSelector:]  (in UIAccessibility) + 236  [0x1f024bcf4]
-    +                     !     : |       + ! :       |   +   !                       3 @objc AccessibilityNode.accessibilityLabel.getter  (in SwiftUI) + 60  [0x1c9ca93bc]
-    +                     !     : |       + ! :       |   +   !                         3 specialized AccessibilityNode.resolvedPlainTexts(_:separator:)  (in SwiftUI) + 464  [0x1c9f21008]
-    +                     !     : |       + ! :       |   +   !                           3 static AccessibilityCore.textsResolvedToPlainText(_:in:options:idiom:separator:)  (in SwiftUICore) + 140  [0x1c6eba818]
-    +                     !     : |       + ! :       |   +   !                             3 static AccessibilityCore.textResolvedToPlainText(_:in:options:idiom:)  (in SwiftUICore) + 348  [0x1c6eb9800]
-    +                     !     : |       + ! :       |   +   !                               3 specialized Text.resolve<A>(into:in:with:)  (in SwiftUICore) + 236  [0x1c6ebca40]
-    +                     !     : |       + ! :       |   +   !                                 3 AccessibilityImageLabel.SystemSymbolTextStorage.resolve<A>(into:in:with:)  (in SwiftUICore) + 104  [0x1c79805c8]
-    +                     !     : |       + ! :       |   +   !                                   3 specialized static AccessibilityCore.description(for:in:)  (in SwiftUICore) + 264  [0x1c781faf4]
-    +                     !     : |       + ! :       |   +   !                                     3 AXSwiftUIDescriptionForSymbolName  (in SwiftUICore) + 264  [0x1c6db87cc]
-    +                     !     : |       + ! :       |   +   !                                       2 AXSSAccessibilityDescriptionForSymbolName  (in AccessibilitySharedSupport) + 268  [0x1fd2bc314]
-    +                     !     : |       + ! :       |   +   !                                       : 2 AXNSLocalizedStringForLocale  (in libAccessibility.dylib) + 144  [0x1d1639b40]
-    +                     !     : |       + ! :       |   +   !                                       :   1 AXLocalizedStringForLocale  (in libAccessibility.dylib) + 104  [0x1d1639be4]
-    +                     !     : |       + ! :       |   +   !                                       :   | 1 AXLocalizationForLocale  (in libAccessibility.dylib) + 136  [0x1d1639d14]
-    +                     !     : |       + ! :       |   +   !                                       :   |   1 +[NSBundle preferredLocalizationsFromArray:forPreferences:]  (in Foundation) + 24  [0x1c04d0888]
-    +                     !     : |       + ! :       |   +   !                                       :   |     1 CFBundleCopyLocalizationsForPreferences  (in CoreFoundation) + 180  [0x1c01f5760]
-    +                     !     : |       + ! :       |   +   !                                       :   |       1 _CFBundleCopyLocalizationsForPreferences  (in CoreFoundation) + 72  [0x1c01f5858]
-    +                     !     : |       + ! :       |   +   !                                       :   |         1 _CFBundleCopyPreferredLanguagesInList  (in CoreFoundation) + 140  [0x1c01f5bc0]
-    +                     !     : |       + ! :       |   +   !                                       :   |           1 _CFBundleCreateMutableArrayOfFallbackLanguages  (in CoreFoundation) + 312  [0x1c01f6d44]
-    +                     !     : |       + ! :       |   +   !                                       :   |             1 ualoc_localizationsToUse  (in libicucore.A.dylib) + 840  [0x1d139db20]
-    +                     !     : |       + ! :       |   +   !                                       :   |               1 ???  (in libicucore.A.dylib)  load address 0x1d1349000 + 0x5466c  [0x1d139d66c]
-    +                     !     : |       + ! :       |   +   !                                       :   |                 1 uloc_minimizeSubtags  (in libicucore.A.dylib) + 88  [0x1d136c560]
-    +                     !     : |       + ! :       |   +   !                                       :   |                   1 ulocimp_minimizeSubtags(char const*, icu::ByteSink&, bool, UErrorCode&)  (in libicucore.A.dylib) + 716  [0x1d136c92c]
-    +                     !     : |       + ! :       |   +   !                                       :   |                     1 ???  (in libicucore.A.dylib)  load address 0x1d1349000 + 0x241f0  [0x1d136d1f0]
-    +                     !     : |       + ! :       |   +   !                                       :   |                       1 ulocimp_getLanguage(std::basic_string_view<char>, UErrorCode&)  (in libicucore.A.dylib) + 160  [0x1d13de634]
-    +                     !     : |       + ! :       |   +   !                                       :   |                         1 ulocimp_getSubtags(std::basic_string_view<char>, icu::ByteSink*, icu::ByteSink*, icu::ByteSink*, icu::ByteSink*, char const**, UErrorCode&)  (in libicucore.A.dylib) + 40  [0x1d13dea64]
-    +                     !     : |       + ! :       |   +   !                                       :   1 AXLocalizedStringForLocale  (in libAccessibility.dylib) + 192  [0x1d1639c3c]
-    +                     !     : |       + ! :       |   +   !                                       :     1 CFBundleCopyLocalizedStringForLocalization  (in CoreFoundation) + 216  [0x1c02bf1a4]
-    +                     !     : |       + ! :       |   +   !                                       :       1 _CFBundleCopyLocalizedStringForLocalizationTableURLAndMarkdownOption  (in CoreFoundation) + 1164  [0x1c02c0a50]
-    +                     !     : |       + ! :       |   +   !                                       :         1 _CFStringCreateByParsingMarkdownAndInflectingIfNeeded  (in CoreFoundation) + 40  [0x1c0221da0]
-    +                     !     : |       + ! :       |   +   !                                       :           1 CFBundleGetIdentifier  (in CoreFoundation) + 164  [0x1c02fdec4]
-    +                     !     : |       + ! :       |   +   !                                       :             1 -[__NSDictionaryM objectForKey:]  (in CoreFoundation) + 160  [0x1c02f4c80]
-    +                     !     : |       + ! :       |   +   !                                       :               1 -[__NSCFString isEqual:]  (in CoreFoundation) + 168  [0x1c01b20f8]
-    +                     !     : |       + ! :       |   +   !                                       :                 1 __CFStringEqual  (in CoreFoundation) + 348  [0x1c0208b7c]
-    +                     !     : |       + ! :       |   +   !                                       :                   1 _platform_memcmp  (in libsystem_platform.dylib) + 0  [0x105861010]
-    +                     !     : |       + ! :       |   +   !                                       1 AXSSAccessibilityDescriptionForSymbolName  (in AccessibilitySharedSupport) + 348  [0x1fd2bc364]
-    +                     !     : |       + ! :       |   +   !                                         1 AXNSLocalizedStringForLocale  (in libAccessibility.dylib) + 144  [0x1d1639b40]
-    +                     !     : |       + ! :       |   +   !                                           1 AXLocalizedStringForLocale  (in libAccessibility.dylib) + 136  [0x1d1639c04]
-    +                     !     : |       + ! :       |   +   !                                             1 CFBundleCopyLocalizedStringForLocalization  (in CoreFoundation) + 216  [0x1c02bf1a4]
-    +                     !     : |       + ! :       |   +   !                                               1 _CFBundleCopyLocalizedStringForLocalizationAndTableURL  (in CoreFoundation) + 136  [0x1c02c16a8]
-    +                     !     : |       + ! :       |   +   !                                                 1 _CFBundleCopyLocalizedStringForLocalizationTableURLAndMarkdownOption  (in CoreFoundation) + 372  [0x1c02c0738]
-    +                     !     : |       + ! :       |   +   !                                                   1 _copyStringTable  (in CoreFoundation) + 908  [0x1c02c10c4]
-    +                     !     : |       + ! :       |   +   !                                                     1 _loadStringsFromData  (in CoreFoundation) + 320  [0x1c02c33e0]
-    +                     !     : |       + ! :       |   +   !                                                       1 __CFBundleCreateStringsFromPlistData  (in CoreFoundation) + 112  [0x1c02c36e4]
-    +                     !     : |       + ! :       |   +   !                                                         1 _CFPropertyListCreateFiltered  (in CoreFoundation) + 156  [0x1c01d4e98]
-    +                     !     : |       + ! :       |   +   !                                                           1 __CFDataGetBinaryPlistTopLevelInfo  (in CoreFoundation) + 164  [0x1c018ad78]
-    +                     !     : |       + ! :       |   +   !                                                             1 __CFBinaryPlistGetTopLevelInfo  (in CoreFoundation) + 424  [0x1c0163d3c]
-    +                     !     : |       + ! :       |   +   1 -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 232  [0x1098bee90]
-    +                     !     : |       + ! :       |   +   ! 1 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
-    +                     !     : |       + ! :       |   +   !   1 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
-    +                     !     : |       + ! :       |   +   !     1 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
-    +                     !     : |       + ! :       |   +   !       1 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
-    +                     !     : |       + ! :       |   +   !         1 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
-    +                     !     : |       + ! :       |   +   !           1 writev  (in libsystem_kernel.dylib) + 8  [0x1050fc5fc]
-    +                     !     : |       + ! :       |   +   1 -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 480  [0x1098bef88]
-    +                     !     : |       + ! :       |   +     1 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
-    +                     !     : |       + ! :       |   +       1 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
-    +                     !     : |       + ! :       |   +         1 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
-    +                     !     : |       + ! :       |   +           1 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
-    +                     !     : |       + ! :       |   +             1 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
-    +                     !     : |       + ! :       |   +               1 writev  (in libsystem_kernel.dylib) + 8  [0x1050fc5fc]
-    +                     !     : |       + ! :       |   3 -[XCElementSnapshot _fetchSimpleValueForKey:]  (in XCTAutomationSupport) + 588  [0x1098d5be0]
-    +                     !     : |       + ! :       |     3 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
-    +                     !     : |       + ! :       |       3 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
-    +                     !     : |       + ! :       |         3 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
-    +                     !     : |       + ! :       |           3 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
-    +                     !     : |       + ! :       |             3 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
-    +                     !     : |       + ! :       |               3 writev  (in libsystem_kernel.dylib) + 8  [0x1050fc5fc]
-    +                     !     : |       + ! :       8 -[XCElementSnapshot identifiers]  (in XCTAutomationSupport) + 312  [0x1098d35d8]
-    +                     !     : |       + ! :       | 6 -[XCElementSnapshot placeholderValue]  (in XCTAutomationSupport) + 108  [0x1098d7be0]
-    +                     !     : |       + ! :       | + 5 -[XCElementSnapshot _fetchSimpleValueForKey:]  (in XCTAutomationSupport) + 244  [0x1098d5a88]
-    +                     !     : |       + ! :       | + ! 5 -[XCTAutomationSession attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 76  [0x1098e5b7c]
-    +                     !     : |       + ! :       | + !   3 -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 232  [0x1098bee90]
-    +                     !     : |       + ! :       | + !   : 3 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
-    +                     !     : |       + ! :       | + !   :   3 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
-    +                     !     : |       + ! :       | + !   :     3 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
-    +                     !     : |       + ! :       | + !   :       3 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
-    +                     !     : |       + ! :       | + !   :         3 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
-    +                     !     : |       + ! :       | + !   :           3 writev  (in libsystem_kernel.dylib) + 8  [0x1050fc5fc]
-    +                     !     : |       + ! :       | + !   1 -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 328  [0x1098beef0]
-    +                     !     : |       + ! :       | + !   : 1 -[XCTAccessibilityFramework attributes:forElement:error:]  (in XCTAutomationSupport) + 128  [0x1098bff84]
-    +                     !     : |       + ! :       | + !   :   1 AXUIElementCopyMultipleAttributeValues  (in AXRuntime) + 548  [0x1d165164c]
-    +                     !     : |       + ! :       | + !   :     1 _AXXMIGCopyMultipleAttributeValues  (in AXRuntime) + 556  [0x1d1657eac]
-    +                     !     : |       + ! :       | + !   :       1 AXUnserializeCFType3  (in AXRuntime) + 116  [0x1d168e0bc]
-    +                     !     : |       + ! :       | + !   :         1 -[NSData(NSData) initWithBytesNoCopy:length:freeWhenDone:]  (in Foundation) + 0  [0x1c04eb600]
-    +                     !     : |       + ! :       | + !   1 -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 480  [0x1098bef88]
-    +                     !     : |       + ! :       | + !     1 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
-    +                     !     : |       + ! :       | + !       1 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
-    +                     !     : |       + ! :       | + !         1 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
-    +                     !     : |       + ! :       | + !           1 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
-    +                     !     : |       + ! :       | + !             1 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
-    +                     !     : |       + ! :       | + !               1 writev  (in libsystem_kernel.dylib) + 8  [0x1050fc5fc]
-    +                     !     : |       + ! :       | + 1 -[XCElementSnapshot _fetchSimpleValueForKey:]  (in XCTAutomationSupport) + 588  [0x1098d5be0]
-    +                     !     : |       + ! :       | +   1 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
-    +                     !     : |       + ! :       | +     1 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
-    +                     !     : |       + ! :       | +       1 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
-    +                     !     : |       + ! :       | +         1 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
-    +                     !     : |       + ! :       | +           1 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
-    +                     !     : |       + ! :       | +             1 writev  (in libsystem_kernel.dylib) + 8  [0x1050fc5fc]
-    +                     !     : |       + ! :       | 2 -[XCElementSnapshot placeholderValue]  (in XCTAutomationSupport) + 56  [0x1098d7bac]
-    +                     !     : |       + ! :       |   2 -[XCElementSnapshot value]  (in XCTAutomationSupport) + 192  [0x1098d7870]
-    +                     !     : |       + ! :       |     1 -[XCElementSnapshot _fetchSimpleValueForKey:]  (in XCTAutomationSupport) + 244  [0x1098d5a88]
-    +                     !     : |       + ! :       |     ! 1 -[XCTAutomationSession attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 76  [0x1098e5b7c]
-    +                     !     : |       + ! :       |     !   1 -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 480  [0x1098bef88]
-    +                     !     : |       + ! :       |     !     1 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
-    +                     !     : |       + ! :       |     !       1 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
-    +                     !     : |       + ! :       |     !         1 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
-    +                     !     : |       + ! :       |     !           1 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
-    +                     !     : |       + ! :       |     !             1 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
-    +                     !     : |       + ! :       |     !               1 writev  (in libsystem_kernel.dylib) + 8  [0x1050fc5fc]
-    +                     !     : |       + ! :       |     1 -[XCElementSnapshot _fetchSimpleValueForKey:]  (in XCTAutomationSupport) + 588  [0x1098d5be0]
-    +                     !     : |       + ! :       |       1 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
-    +                     !     : |       + ! :       |         1 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
-    +                     !     : |       + ! :       |           1 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
-    +                     !     : |       + ! :       |             1 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
-    +                     !     : |       + ! :       |               1 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
-    +                     !     : |       + ! :       |                 1 writev  (in libsystem_kernel.dylib) + 8  [0x1050fc5fc]
-    +                     !     : |       + ! :       3 -[XCElementSnapshot identifiers]  (in XCTAutomationSupport) + 248  [0x1098d3598]
-    +                     !     : |       + ! :       | 2 -[XCElementSnapshot elementType]  (in XCTAutomationSupport) + 868  [0x1098d647c]
-    +                     !     : |       + ! :       | + 2 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
-    +                     !     : |       + ! :       | +   2 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
-    +                     !     : |       + ! :       | +     2 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
-    +                     !     : |       + ! :       | +       2 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
-    +                     !     : |       + ! :       | +         2 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
-    +                     !     : |       + ! :       | +           2 writev  (in libsystem_kernel.dylib) + 8  [0x1050fc5fc]
-    +                     !     : |       + ! :       | 1 -[XCElementSnapshot elementType]  (in XCTAutomationSupport) + 180  [0x1098d61cc]
-    +                     !     : |       + ! :       |   1 -[XCTAutomationSession attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 76  [0x1098e5b7c]
-    +                     !     : |       + ! :       |     1 -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 232  [0x1098bee90]
-    +                     !     : |       + ! :       |       1 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
-    +                     !     : |       + ! :       |         1 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
-    +                     !     : |       + ! :       |           1 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
-    +                     !     : |       + ! :       |             1 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
-    +                     !     : |       + ! :       |               1 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
-    +                     !     : |       + ! :       |                 1 writev  (in libsystem_kernel.dylib) + 8  [0x1050fc5fc]
-    +                     !     : |       + ! :       3 -[XCElementSnapshot identifiers]  (in XCTAutomationSupport) + 468  [0x1098d3674]
-    +                     !     : |       + ! :         3 -[XCElementSnapshot identifier]  (in XCTAutomationSupport) + 64  [0x1098d7f58]
-    +                     !     : |       + ! :           2 -[XCElementSnapshot _fetchSimpleValueForKey:]  (in XCTAutomationSupport) + 244  [0x1098d5a88]
-    +                     !     : |       + ! :           + 2 -[XCTAutomationSession attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 76  [0x1098e5b7c]
-    +                     !     : |       + ! :           +   2 -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 232  [0x1098bee90]
-    +                     !     : |       + ! :           +     2 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
-    +                     !     : |       + ! :           +       2 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
-    +                     !     : |       + ! :           +         1 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
-    +                     !     : |       + ! :           +         ! 1 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
-    +                     !     : |       + ! :           +         !   1 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
-    +                     !     : |       + ! :           +         !     1 writev  (in libsystem_kernel.dylib) + 8  [0x1050fc5fc]
-    +                     !     : |       + ! :           +         1 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7648  [0x1cfbcd524]
-    +                     !     : |       + ! :           +           1 _os_log_impl_stream  (in libsystem_trace.dylib) + 524  [0x1cfbcf174]
-    +                     !     : |       + ! :           +             1 _os_activity_stream_reflect  (in libsystem_trace.dylib) + 540  [0x1cfbbd124]
-    +                     !     : |       + ! :           +               1 dispatch_block_perform  (in libdispatch.dylib) + 112  [0x1e6420484]
-    +                     !     : |       + ! :           +                 1 _dispatch_block_invoke_direct  (in libdispatch.dylib) + 376  [0x1e642060c]
-    +                     !     : |       + ! :           +                   1 _dispatch_client_callout  (in libdispatch.dylib) + 12  [0x1e6435fb8]
-    +                     !     : |       + ! :           +                     1 ___os_activity_stream_reflect_block_invoke_2  (in libsystem_trace.dylib) + 36  [0x1cfbbe5b8]
-    +                     !     : |       + ! :           +                       1 _xpc_pipe_simpleroutine  (in libxpc.dylib) + 136  [0x1c012d208]
-    +                     !     : |       + ! :           +                         1 _xpc_send_serializer  (in libxpc.dylib) + 124  [0x1c012d518]
-    +                     !     : |       + ! :           +                           1 _xpc_pipe_mach_msg  (in libxpc.dylib) + 52  [0x1c012dc4c]
-    +                     !     : |       + ! :           +                             1 mach_msg  (in libsystem_kernel.dylib) + 20  [0x1050f8edc]
-    +                     !     : |       + ! :           +                               1 mach_msg_overwrite  (in libsystem_kernel.dylib) + 484  [0x105100c58]
-    +                     !     : |       + ! :           +                                 1 mach_msg2_internal  (in libsystem_kernel.dylib) + 72  [0x10510a0e4]
-    +                     !     : |       + ! :           +                                   1 mach_msg2_trap  (in libsystem_kernel.dylib) + 8  [0x1050f8b5c]
-    +                     !     : |       + ! :           1 -[XCElementSnapshot _fetchSimpleValueForKey:]  (in XCTAutomationSupport) + 588  [0x1098d5be0]
-    +                     !     : |       + ! :             1 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
-    +                     !     : |       + ! :               1 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
-    +                     !     : |       + ! :                 1 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
-    +                     !     : |       + ! :                   1 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
-    +                     !     : |       + ! :                     1 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
-    +                     !     : |       + ! :                       1 writev  (in libsystem_kernel.dylib) + 8  [0x1050fc5fc]
-    +                     !     : |       + ! 12 -[NSComparisonPredicate evaluateWithObject:substitutionVariables:]  (in Foundation) + 276  [0x1c04defe8]
-    +                     !     : |       + !   12 -[NSKeyPathExpression expressionValueWithObject:context:]  (in Foundation) + 216  [0x1c052fa90]
-    +                     !     : |       + !     12 -[NSFunctionExpression expressionValueWithObject:context:]  (in Foundation) + 2172  [0x1c0516aa0]
-    +                     !     : |       + !       12 -[NSObject(NSKeyValueCoding) valueForKey:]  (in Foundation) + 260  [0x1c053bfc4]
-    +                     !     : |       + !         12 _NSGetUnsignedLongLongValueWithMethod  (in Foundation) + 72  [0x1c0536b78]
-    +                     !     : |       + !           7 -[XCElementSnapshot elementType]  (in XCTAutomationSupport) + 180  [0x1098d61cc]
-    +                     !     : |       + !           | 7 -[XCTAutomationSession attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 76  [0x1098e5b7c]
-    +                     !     : |       + !           |   5 -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 232  [0x1098bee90]
-    +                     !     : |       + !           |   + 5 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
-    +                     !     : |       + !           |   +   5 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
-    +                     !     : |       + !           |   +     5 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
-    +                     !     : |       + !           |   +       5 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
-    +                     !     : |       + !           |   +         5 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
-    +                     !     : |       + !           |   +           5 writev  (in libsystem_kernel.dylib) + 8  [0x1050fc5fc]
-    +                     !     : |       + !           |   2 -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 480  [0x1098bef88]
-    +                     !     : |       + !           |     2 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
-    +                     !     : |       + !           |       2 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
-    +                     !     : |       + !           |         2 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
-    +                     !     : |       + !           |           2 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
-    +                     !     : |       + !           |             2 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
-    +                     !     : |       + !           |               2 writev  (in libsystem_kernel.dylib) + 8  [0x1050fc5fc]
-    +                     !     : |       + !           5 -[XCElementSnapshot elementType]  (in XCTAutomationSupport) + 868  [0x1098d647c]
-    +                     !     : |       + !             5 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
-    +                     !     : |       + !               5 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
-    +                     !     : |       + !                 5 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
-    +                     !     : |       + !                   5 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
-    +                     !     : |       + !                     5 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
-    +                     !     : |       + !                       5 writev  (in libsystem_kernel.dylib) + 8  [0x1050fc5fc]
-    +                     !     : |       + 2 -[XCTFilteringTransformerIterator nextMatch]  (in XCTAutomationSupport) + 52  [0x1098bc8d8]
-    +                     !     : |       + ! 2 -[XCTElementSnapshotDescendantsEnumerator nextObject]  (in XCTAutomationSupport) + 120  [0x1098dd6d8]
-    +                     !     : |       + !   2 -[XCElementSnapshot childEnumerator]  (in XCTAutomationSupport) + 16  [0x1098da6e0]
-    +                     !     : |       + !     2 -[XCElementSnapshot children]  (in XCTAutomationSupport) + 116  [0x1098d871c]
-    +                     !     : |       + !       1 -[XCElementSnapshot _fetchSimpleValueForKey:]  (in XCTAutomationSupport) + 244  [0x1098d5a88]
-    +                     !     : |       + !       : 1 -[XCTAutomationSession attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 76  [0x1098e5b7c]
-    +                     !     : |       + !       :   1 -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 328  [0x1098beef0]
-    +                     !     : |       + !       :     1 -[XCTAccessibilityFramework attributes:forElement:error:]  (in XCTAutomationSupport) + 128  [0x1098bff84]
-    +                     !     : |       + !       :       1 AXUIElementCopyMultipleAttributeValues  (in AXRuntime) + 548  [0x1d165164c]
-    +                     !     : |       + !       :         1 _AXXMIGCopyMultipleAttributeValues  (in AXRuntime) + 668  [0x1d1657f1c]
-    +                     !     : |       + !       :           1 _handleNonMainThreadCallback  (in AXRuntime) + 52  [0x1d1657b98]
-    +                     !     : |       + !       :             1 ___AXXMIGCopyMultipleAttributeValues_block_invoke  (in AXRuntime) + 60  [0x1d1658058]
-    +                     !     : |       + !       :               1 _copyMultipleAttributeValuesCallback  (in UIAccessibility) + 604  [0x1f022c5a8]
-    +                     !     : |       + !       :                 1 -[NSObject(AXPrivCategory) _iosAccessibilityAttributeValue:]  (in UIAccessibility) + 5160  [0x1f02516b8]
-    +                     !     : |       + !       :                   1 -[AccessibilityNodeAccessibility automationElements]  (in SwiftUI) + 180  [0x1c8c14784]
-    +                     !     : |       + !       :                     1 -[NSArray sortedArrayUsingSelector:]  (in CoreFoundation) + 140  [0x1c027d0a0]
-    +                     !     : |       + !       :                       1 -[NSArray sortedArrayFromRange:options:usingComparator:]  (in CoreFoundation) + 624  [0x1c027c8fc]
-    +                     !     : |       + !       :                         1 CFSortIndexes  (in CoreFoundation) + 240  [0x1c01fa5a4]
-    +                     !     : |       + !       :                           1 __CFSimpleMergeSort  (in CoreFoundation) + 232  [0x1c01faaf4]
-    +                     !     : |       + !       :                             1 __CFSimpleMergeSort  (in CoreFoundation) + 232  [0x1c01faaf4]
-    +                     !     : |       + !       :                               1 __CFSimpleMergeSort  (in CoreFoundation) + 232  [0x1c01faaf4]
-    +                     !     : |       + !       :                                 1 __CFSimpleMergeSort  (in CoreFoundation) + 232  [0x1c01faaf4]
-    +                     !     : |       + !       :                                   1 __CFSimpleMergeSort  (in CoreFoundation) + 88  [0x1c01faa64]
-    +                     !     : |       + !       :                                     1 -[NSObject(AXPrivCategory) accessibilityCompareGeometry:]  (in UIAccessibility) + 868  [0x1f025d7e4]
-    +                     !     : |       + !       :                                       1 _scrollParentForComparingGeometryOfView  (in UIAccessibility) + 156  [0x1f025e778]
-    +                     !     : |       + !       :                                         1 -[NSObject(AXPrivCategory) _accessibilityScrollParent]  (in UIAccessibility) + 116  [0x1f0242950]
-    +                     !     : |       + !       :                                           1 -[NSObject(AXPrivCategory) _accessibilityIterateScrollParentsUsingBlock:includeSelf:]  (in UIAccessibility) + 276  [0x1f02402ac]
-    +                     !     : |       + !       :                                             1 __54-[NSObject(AXPrivCategory) _accessibilityScrollParent]_block_invoke  (in UIAccessibility) + 44  [0x1f02429cc]
-    +                     !     : |       + !       :                                               1 -[UIScrollViewAccessibility _accessibilityIsScrollAncestor]  (in UIKit) + 112  [0x1c8d25780]
-    +                     !     : |       + !       :                                                 1 objc_msgSend$_accessibilityScrollingEnabled  (in UIKit) + 0  [0x1c8e029e0]
-    +                     !     : |       + !       1 -[XCElementSnapshot _fetchSimpleValueForKey:]  (in XCTAutomationSupport) + 588  [0x1098d5be0]
-    +                     !     : |       + !         1 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
-    +                     !     : |       + !           1 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
-    +                     !     : |       + !             1 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
-    +                     !     : |       + !               1 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
-    +                     !     : |       + !                 1 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
-    +                     !     : |       + !                   1 writev  (in libsystem_kernel.dylib) + 8  [0x1050fc5fc]
-    +                     !     : |       + 1 -[XCTFilteringTransformerIterator nextMatch]  (in XCTAutomationSupport) + 160  [0x1098bc944]
-    +                     !     : |       +   1 -[XCTElementSnapshotDescendantsEnumerator nextObject]  (in XCTAutomationSupport) + 120  [0x1098dd6d8]
-    +                     !     : |       +     1 -[XCElementSnapshot childEnumerator]  (in XCTAutomationSupport) + 16  [0x1098da6e0]
-    +                     !     : |       +       1 -[XCElementSnapshot children]  (in XCTAutomationSupport) + 116  [0x1098d871c]
-    +                     !     : |       +         1 -[XCElementSnapshot _fetchSimpleValueForKey:]  (in XCTAutomationSupport) + 244  [0x1098d5a88]
-    +                     !     : |       +           1 -[XCTAutomationSession attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 76  [0x1098e5b7c]
-    +                     !     : |       +             1 -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 232  [0x1098bee90]
-    +                     !     : |       +               1 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
-    +                     !     : |       +                 1 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
-    +                     !     : |       +                   1 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
-    +                     !     : |       +                     1 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
-    +                     !     : |       +                       1 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
-    +                     !     : |       +                         1 writev  (in libsystem_kernel.dylib) + 8  [0x1050fc5fc]
-    +                     !     : |       1 -[XCTElementQuery _firstMatchingSnapshotForInput:transformers:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport) + 448  [0x1098c33f4]
-    +                     !     : |         1 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
-    +                     !     : |           1 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
-    +                     !     : |             1 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
-    +                     !     : |               1 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
-    +                     !     : |                 1 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
-    +                     !     : |                   1 writev  (in libsystem_kernel.dylib) + 8  [0x1050fc5fc]
-    +                     !     : 1 __62-[XCTAutomationSession attributesForElement:attributes:reply:]_block_invoke.283  (in XCTAutomationSupport) + 68  [0x1098e3cdc]
-    +                     !     :   1 -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 480  [0x1098bef88]
-    +                     !     :     1 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
-    +                     !     :       1 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
-    +                     !     :         1 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
-    +                     !     :           1 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 364  [0x1cfbcf334]
-    +                     !     :             1 os_trace_blob_add_localtime  (in libsystem_trace.dylib) + 84  [0x1cfbc2834]
-    +                     !     :               1 localtime_r  (in libsystem_c.dylib) + 48  [0x1c827352c]
-    +                     !     :                 1 tzsetwall_basic  (in libsystem_c.dylib) + 72  [0x1c8271644]
-    +                     !     :                   1 notify_check_tz  (in libsystem_c.dylib) + 40  [0x1c8271abc]
-    +                     !     :                     1 notify_check  (in libsystem_notify.dylib) + 792  [0x25dd0a798]
-    +                     !     :                       1 mach_msg  (in libsystem_kernel.dylib) + 20  [0x1050f8edc]
-    +                     !     :                         1 mach_msg_overwrite  (in libsystem_kernel.dylib) + 484  [0x105100c58]
-    +                     !     :                           1 mach_msg2_internal  (in libsystem_kernel.dylib) + 72  [0x10510a0e4]
-    +                     !     :                             1 mach_msg2_trap  (in libsystem_kernel.dylib) + 8  [0x1050f8b5c]
-    +                     !     1 __XCTPerformOnMainRunLoop_block_invoke  (in XCTAutomationSupport) + 116  [0x1098dee84]
-    +                     !       1 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
-    +                     !         1 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
-    +                     !           1 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
-    +                     !             1 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
-    +                     !               1 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
-    +                     !                 1 writev  (in libsystem_kernel.dylib) + 8  [0x1050fc5fc]
-    +                     39 __CFRunLoopRun  (in CoreFoundation) + 1100  [0x1c01e31e0]
-    +                       39 __CFRunLoopServiceMachPort  (in CoreFoundation) + 156  [0x1c01e4010]
-    +                         39 mach_msg  (in libsystem_kernel.dylib) + 20  [0x1050f8edc]
-    +                           39 mach_msg_overwrite  (in libsystem_kernel.dylib) + 484  [0x105100c58]
-    +                             39 mach_msg2_internal  (in libsystem_kernel.dylib) + 72  [0x10510a0e4]
-    +                               39 mach_msg2_trap  (in libsystem_kernel.dylib) + 8  [0x1050f8b5c]
-    79 Thread_112437
-    + 79 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x105169a7c]
-    +   79 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10516acc8]
-    +     79 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1050fa68c]
-    79 Thread_112438
-    + 79 thread_start  (in libsystem_pthread.dylib) + 8  [0x105169a88]
-    +   79 _pthread_start  (in libsystem_pthread.dylib) + 104  [0x10516e680]
-    +     79 __NSThread__start__  (in Foundation) + 716  [0x1c05e452c]
-    +       79 thunk for @escaping @callee_guaranteed @Sendable () -> ()  (in HandyTools.debug.dylib) + 48  [0x115bcae74]
-    +         79 partial apply for closure #1 in Diagnostics.startCrumbThread()  (in HandyTools.debug.dylib) + 0  [0x116db15f8]
-    79 Thread_112444
-    + 79 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x105169a7c]
-    +   79 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10516acc8]
-    +     79 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1050fa68c]
-    79 Thread_112445
-    + 79 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x105169a7c]
-    +   79 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10516acc8]
-    +     79 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1050fa68c]
-    79 Thread_112464
-    + 79 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x105169a7c]
-    +   79 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10516acc8]
-    +     79 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1050fa68c]
-    79 Thread_112465
-    + 79 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x105169a7c]
-    +   79 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10516acc8]
-    +     79 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1050fa68c]
-    79 Thread_112472
-    + 79 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x105169a7c]
-    +   79 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10516acc8]
-    +     79 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1050fa68c]
-    79 Thread_112473
-    + 79 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x105169a7c]
-    +   79 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10516acc8]
-    +     79 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1050fa68c]
-    79 Thread_112474   DispatchQueue_95: AXBinaryMonitorQueue  (serial)
-    + 79 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x105169a7c]
-    +   79 _pthread_wqthread  (in libsystem_pthread.dylib) + 288  [0x10516ac7c]
-    +     79 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 692  [0x1e642f71c]
-    +       79 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 288  [0x1e642ffd4]
-    +         79 _dispatch_lane_invoke  (in libdispatch.dylib) + 396  [0x1e64250c8]
-    +           79 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 984  [0x1e6424600]
-    +             79 _dispatch_client_callout  (in libdispatch.dylib) + 12  [0x1e6435fb8]
-    +               79 _dispatch_call_block_and_release  (in libdispatch.dylib) + 24  [0x1e641b6a0]
-    +                 79 __52-[AXBinaryMonitor _processLoadedImagesMatchingName:]_block_invoke  (in AXCoreUtilities) + 28  [0x1c8853b5c]
-    +                   79 -[AXBinaryMonitor _loadedImagePathsMatchingName:]  (in AXCoreUtilities) + 164  [0x1c8853a1c]
-    +                     79 -[NSString rangeOfString:options:range:locale:]  (in Foundation) + 264  [0x1c05d31c8]
-    +                       79 CFStringFindWithOptionsAndLocale  (in CoreFoundation) + 2896  [0x1c02159ac]
-    79 Thread_112475
-    + 79 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x105169a7c]
-    +   79 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10516acc8]
-    +     79 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1050fa68c]
-    79 Thread_112476
-    + 79 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x105169a7c]
-    +   79 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10516acc8]
-    +     79 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1050fa68c]
-    79 Thread_112478
-    + 79 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x105169a7c]
-    +   79 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10516acc8]
-    +     79 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1050fa68c]
-    79 Thread_112479
-    + 79 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x105169a7c]
-    +   79 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10516acc8]
-    +     79 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1050fa68c]
-    79 Thread_112480
-    + 79 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x105169a7c]
-    +   79 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10516acc8]
-    +     79 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1050fa68c]
-    79 Thread_112481
-    + 79 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x105169a7c]
-    +   79 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10516acc8]
-    +     79 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1050fa68c]
-    79 Thread_112482
-    + 79 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x105169a7c]
-    +   79 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10516acc8]
-    +     79 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1050fa68c]
-    79 Thread_113552
-    + 79 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x105169a7c]
-    +   79 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10516acc8]
-    +     79 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1050fa68c]
-    79 Thread_113557
-    + 79 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x105169a7c]
-    +   79 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10516acc8]
-    +     79 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1050fa68c]
-    79 Thread_113558
-    + 79 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x105169a7c]
-    +   79 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10516acc8]
-    +     79 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1050fa68c]
-    79 Thread_113561
-    + 79 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x105169a7c]
-    +   79 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10516acc8]
-    +     79 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1050fa68c]
-    79 Thread_113571
-    + 79 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x105169a7c]
-    +   79 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10516acc8]
-    +     79 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1050fa68c]
-    79 Thread_113572
-    + 79 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x105169a7c]
-    +   79 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10516acc8]
-    +     79 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1050fa68c]
-    43 Thread_112462   DispatchQueue_106: com.apple.dt.xctautomationsupport.automation-session  (serial)
-    + 43 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x105169a7c]
-    +   43 _pthread_wqthread  (in libsystem_pthread.dylib) + 288  [0x10516ac7c]
-    +     43 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 692  [0x1e642f71c]
-    +       43 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 288  [0x1e642ffd4]
-    +         43 _dispatch_lane_invoke  (in libdispatch.dylib) + 396  [0x1e64250c8]
-    +           43 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 984  [0x1e6424600]
-    +             43 _dispatch_client_callout  (in libdispatch.dylib) + 12  [0x1e6435fb8]
-    +               43 _dispatch_call_block_and_release  (in libdispatch.dylib) + 24  [0x1e641b6a0]
-    +                 42 __51-[XCTAutomationSession fetchMatchesForQuery:reply:]_block_invoke  (in XCTAutomationSupport) + 72  [0x1098e3840]
-    +                 ! 42 -[XCTElementQueryProcessor fetchMatchesForQuery:clientCapabilities:reply:]  (in XCTAutomationSupport) + 388  [0x1098c44fc]
-    +                 !   42 +[XCTRuntimeIssueContext captureIssuesWithContext:inScope:]  (in XCTAutomationSupport) + 176  [0x1098cbf40]
-    +                 !     42 __74-[XCTElementQueryProcessor fetchMatchesForQuery:clientCapabilities:reply:]_block_invoke  (in XCTAutomationSupport) + 88  [0x1098c4c10]
-    +                 !       42 -[XCTElementQuery matchingSnapshotsWithRelatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport) + 204  [0x1098c1d64]
-    +                 !         39 -[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport) + 1220  [0x1098c2258]
-    +                 !         : 38 XCTPerformOnMainRunLoop  (in XCTAutomationSupport) + 788  [0x1098decd8]
-    +                 !         : | 38 interposed_dispatch_semaphore_wait  (in libRPAC.dylib) + 124  [0x1052344d4]
-    +                 !         : |   38 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 72  [0x1e641d384]
-    +                 !         : |     38 _dispatch_sema4_timedwait  (in libdispatch.dylib) + 60  [0x1e6450934]
-    +                 !         : |       38 semaphore_timedwait_trap  (in libsystem_kernel.dylib) + 8  [0x1050f8af0]
-    +                 !         : 1 XCTPerformOnMainRunLoop  (in XCTAutomationSupport) + 624  [0x1098dec34]
-    +                 !         :   1 interposed_dispatch_semaphore_wait  (in libRPAC.dylib) + 124  [0x1052344d4]
-    +                 !         :     1 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 72  [0x1e641d384]
-    +                 !         :       1 _dispatch_sema4_timedwait  (in libdispatch.dylib) + 60  [0x1e6450934]
-    +                 !         :         1 semaphore_timedwait_trap  (in libsystem_kernel.dylib) + 8  [0x1050f8af0]
-    +                 !         2 -[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport) + 2340  [0x1098c26b8]
-    +                 !         : 2 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
-    +                 !         :   2 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
-    +                 !         :     2 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
-    +                 !         :       2 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
-    +                 !         :         2 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
-    +                 !         :           2 writev  (in libsystem_kernel.dylib) + 8  [0x1050fc5fc]
-    +                 !         1 -[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport) + 2280  [0x1098c267c]
-    +                 !           1 -[XCElementSnapshot _recursiveDescriptionWithIndent:includeAccessibilityElement:includingPointers:currentDepth:]  (in XCTAutomationSupport) + 640  [0x1098d94ec]
-    +                 !             1 -[XCElementSnapshot _recursiveDescriptionWithIndent:includeAccessibilityElement:includingPointers:currentDepth:]  (in XCTAutomationSupport) + 640  [0x1098d94ec]
-    +                 !               1 -[XCElementSnapshot _recursiveDescriptionWithIndent:includeAccessibilityElement:includingPointers:currentDepth:]  (in XCTAutomationSupport) + 640  [0x1098d94ec]
-    +                 !                 1 -[XCElementSnapshot _recursiveDescriptionWithIndent:includeAccessibilityElement:includingPointers:currentDepth:]  (in XCTAutomationSupport) + 640  [0x1098d94ec]
-    +                 !                   1 -[XCElementSnapshot _recursiveDescriptionWithIndent:includeAccessibilityElement:includingPointers:currentDepth:]  (in XCTAutomationSupport) + 640  [0x1098d94ec]
-    +                 !                     1 -[XCElementSnapshot _recursiveDescriptionWithIndent:includeAccessibilityElement:includingPointers:currentDepth:]  (in XCTAutomationSupport) + 640  [0x1098d94ec]
-    +                 !                       1 -[XCElementSnapshot _recursiveDescriptionWithIndent:includeAccessibilityElement:includingPointers:currentDepth:]  (in XCTAutomationSupport) + 640  [0x1098d94ec]
-    +                 !                         1 -[XCElementSnapshot _recursiveDescriptionWithIndent:includeAccessibilityElement:includingPointers:currentDepth:]  (in XCTAutomationSupport) + 640  [0x1098d94ec]
-    +                 !                           1 -[XCElementSnapshot _recursiveDescriptionWithIndent:includeAccessibilityElement:includingPointers:currentDepth:]  (in XCTAutomationSupport) + 640  [0x1098d94ec]
-    +                 !                             1 -[XCElementSnapshot _recursiveDescriptionWithIndent:includeAccessibilityElement:includingPointers:currentDepth:]  (in XCTAutomationSupport) + 640  [0x1098d94ec]
-    +                 !                               1 -[XCElementSnapshot _recursiveDescriptionWithIndent:includeAccessibilityElement:includingPointers:currentDepth:]  (in XCTAutomationSupport) + 640  [0x1098d94ec]
-    +                 !                                 1 -[XCElementSnapshot _recursiveDescriptionWithIndent:includeAccessibilityElement:includingPointers:currentDepth:]  (in XCTAutomationSupport) + 640  [0x1098d94ec]
-    +                 !                                   1 -[XCElementSnapshot _recursiveDescriptionWithIndent:includeAccessibilityElement:includingPointers:currentDepth:]  (in XCTAutomationSupport) + 380  [0x1098d93e8]
-    +                 !                                     1 -[__NSCFString appendFormat:]  (in CoreFoundation) + 104  [0x1c01b2780]
-    +                 !                                       1 _CFStringAppendFormatAndArgumentsAux2  (in CoreFoundation) + 72  [0x1c0220cc0]
-    +                 !                                         1 __CFStringAppendFormatCore  (in CoreFoundation) + 10356  [0x1c020d82c]
-    +                 !                                           1 CFStringAppend  (in CoreFoundation) + 380  [0x1c021c744]
-    +                 !                                             1 __CFStringChangeSizeMultiple  (in CoreFoundation) + 1680  [0x1c0223b20]
-    +                 1 __62-[XCTAutomationSession attributesForElement:attributes:reply:]_block_invoke  (in XCTAutomationSupport) + 260  [0x1098e3ac0]
-    +                   1 XCTPerformOnMainRunLoop  (in XCTAutomationSupport) + 788  [0x1098decd8]
-    +                     1 interposed_dispatch_semaphore_wait  (in libRPAC.dylib) + 124  [0x1052344d4]
-    +                       1 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 72  [0x1e641d384]
-    +                         1 _dispatch_sema4_timedwait  (in libdispatch.dylib) + 60  [0x1e6450934]
-    +                           1 semaphore_timedwait_trap  (in libsystem_kernel.dylib) + 8  [0x1050f8af0]
-    36 Thread_112462
-      35 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x105169a7c]
-      ! 35 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10516acc8]
-      !   35 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1050fa68c]
-      1 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x105169a74]
+    70 Thread_137694   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 70 start  (in dyld) + 6688  [0x101095e80]
+    +   70 start_sim  (in dyld_sim) + 20  [0x100f4c350]
+    +     70 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  [0x111f80688]
+    +       70 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  [0x111f22a0c]
+    +         70 static App.main()  (in SwiftUI) + 148  [0x1c9b09750]
+    +           70 runApp<A>(_:)  (in SwiftUI) + 204  [0x1c9d8b784]
+    +             70 closure #1 in KitRendererCommon(_:)  (in SwiftUI) + 164  [0x1c9d8b908]
+    +               70 UIApplicationMain  (in UIKitCore) + 124  [0x1c5535e30]
+    +                 70 GSEventRunModal  (in GraphicsServices) + 116  [0x2219199ac]
+    +                   70 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x1c01de040]
+    +                     68 __CFRunLoopRun  (in CoreFoundation) + 2296  [0x1c01e368c]
+    +                     ! 68 __CFRunLoopDoBlocks  (in CoreFoundation) + 340  [0x1c01e3d04]
+    +                     !   68 __CFRUNLOOP_IS_CALLING_OUT_TO_A_BLOCK__  (in CoreFoundation) + 20  [0x1c01e4578]
+    +                     !     68 __XCTPerformOnMainRunLoop_block_invoke  (in XCTAutomationSupport) + 368  [0x10574ef80]
+    +                     !       68 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke  (in XCTAutomationSupport) + 156  [0x1057327c0]
+    +                     !         68 +[XCTRuntimeIssueContext captureIssuesWithContext:inScope:]  (in XCTAutomationSupport) + 176  [0x10573bf40]
+    +                     !           68 __90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke_2  (in XCTAutomationSupport) + 304  [0x105732914]
+    +                     !             68 -[XCTElementQuery _firstMatchingSnapshotForInput:transformersSubarrays:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport) + 256  [0x105732f4c]
+    +                     !               61 -[XCTElementQuery _firstMatchingSnapshotForInput:transformers:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport) + 764  [0x105733530]
+    +                     !               : 40 -[XCTFilteringTransformerIterator nextMatch]  (in XCTAutomationSupport) + 136  [0x10572c92c]
+    +                     !               : | 40 -[NSComparisonPredicate evaluateWithObject:substitutionVariables:]  (in Foundation) + 300  [0x1c04df000]
+    +                     !               : |   40 -[NSKeyPathExpression expressionValueWithObject:context:]  (in Foundation) + 216  [0x1c052fa90]
+    +                     !               : |     40 -[NSFunctionExpression expressionValueWithObject:context:]  (in Foundation) + 2172  [0x1c0516aa0]
+    +                     !               : |       40 -[NSObject(NSKeyValueCoding) valueForKey:]  (in Foundation) + 260  [0x1c053bfc4]
+    +                     !               : |         14 -[XCElementSnapshot identifiers]  (in XCTAutomationSupport) + 152  [0x105743538]
+    +                     !               : |         + 14 -[XCElementSnapshot label]  (in XCTAutomationSupport) + 76  [0x105747e1c]
+    +                     !               : |         +   10 -[XCElementSnapshot _fetchSimpleValueForKey:]  (in XCTAutomationSupport) + 588  [0x105745be0]
+    +                     !               : |         +   ! 10 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
+    +                     !               : |         +   !   10 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
+    +                     !               : |         +   !     10 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
+    +                     !               : |         +   !       10 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
+    +                     !               : |         +   !         10 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
+    +                     !               : |         +   !           10 writev  (in libsystem_kernel.dylib) + 8  [0x1013285fc]
+    +                     !               : |         +   3 -[XCElementSnapshot _fetchSimpleValueForKey:]  (in XCTAutomationSupport) + 244  [0x105745a88]
+    +                     !               : |         +   ! 3 -[XCTAutomationSession attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 76  [0x105755b7c]
+    +                     !               : |         +   !   2 -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 328  [0x10572eef0]
+    +                     !               : |         +   !   : 2 -[XCTAccessibilityFramework attributes:forElement:error:]  (in XCTAutomationSupport) + 128  [0x10572ff84]
+    +                     !               : |         +   !   :   2 AXUIElementCopyMultipleAttributeValues  (in AXRuntime) + 548  [0x1d165164c]
+    +                     !               : |         +   !   :     2 _AXXMIGCopyMultipleAttributeValues  (in AXRuntime) + 668  [0x1d1657f1c]
+    +                     !               : |         +   !   :       2 _handleNonMainThreadCallback  (in AXRuntime) + 52  [0x1d1657b98]
+    +                     !               : |         +   !   :         2 ___AXXMIGCopyMultipleAttributeValues_block_invoke  (in AXRuntime) + 60  [0x1d1658058]
+    +                     !               : |         +   !   :           2 _copyMultipleAttributeValuesCallback  (in UIAccessibility) + 604  [0x1f022c5a8]
+    +                     !               : |         +   !   :             2 -[NSObject(AXPrivCategory) _iosAccessibilityAttributeValue:]  (in UIAccessibility) + 1544  [0x1f0250898]
+    +                     !               : |         +   !   :               2 -[NSObject(AXPrivCategory) _accessibilityProcessedLabelAttribute]  (in UIAccessibility) + 28  [0x1f024b3dc]
+    +                     !               : |         +   !   :                 2 -[AccessibilityNodeAccessibility _accessibilityAXAttributedLabel]  (in SwiftUI) + 68  [0x1c8c14f3c]
+    +                     !               : |         +   !   :                   2 -[NSObject(AXPrivCategory) _accessibilityAXAttributedLabel]  (in UIAccessibility) + 160  [0x1f024be94]
+    +                     !               : |         +   !   :                     2 -[NSObject(AXPrivCategory) _accessibilityPotentiallyAttributedValueForNonAttributedSelector:attributedSelector:]  (in UIAccessibility) + 236  [0x1f024bcf4]
+    +                     !               : |         +   !   :                       2 @objc AccessibilityNode.accessibilityLabel.getter  (in SwiftUI) + 60  [0x1c9ca93bc]
+    +                     !               : |         +   !   :                         2 specialized AccessibilityNode.resolvedPlainTexts(_:separator:)  (in SwiftUI) + 464  [0x1c9f21008]
+    +                     !               : |         +   !   :                           2 static AccessibilityCore.textsResolvedToPlainText(_:in:options:idiom:separator:)  (in SwiftUICore) + 140  [0x1c6eba818]
+    +                     !               : |         +   !   :                             2 static AccessibilityCore.textResolvedToPlainText(_:in:options:idiom:)  (in SwiftUICore) + 348  [0x1c6eb9800]
+    +                     !               : |         +   !   :                               2 specialized Text.resolve<A>(into:in:with:)  (in SwiftUICore) + 236  [0x1c6ebca40]
+    +                     !               : |         +   !   :                                 2 AccessibilityImageLabel.SystemSymbolTextStorage.resolve<A>(into:in:with:)  (in SwiftUICore) + 104  [0x1c79805c8]
+    +                     !               : |         +   !   :                                   2 specialized static AccessibilityCore.description(for:in:)  (in SwiftUICore) + 264  [0x1c781faf4]
+    +                     !               : |         +   !   :                                     2 AXSwiftUIDescriptionForSymbolName  (in SwiftUICore) + 264  [0x1c6db87cc]
+    +                     !               : |         +   !   :                                       2 AXSSAccessibilityDescriptionForSymbolName  (in AccessibilitySharedSupport) + 200  [0x1fd2bc2d0]
+    +                     !               : |         +   !   :                                         2 AXNSLocalizedStringForLocale  (in libAccessibility.dylib) + 144  [0x1d1639b40]
+    +                     !               : |         +   !   :                                           1 AXLocalizedStringForLocale  (in libAccessibility.dylib) + 104  [0x1d1639be4]
+    +                     !               : |         +   !   :                                           | 1 AXLocalizationForLocale  (in libAccessibility.dylib) + 136  [0x1d1639d14]
+    +                     !               : |         +   !   :                                           |   1 +[NSBundle preferredLocalizationsFromArray:forPreferences:]  (in Foundation) + 24  [0x1c04d0888]
+    +                     !               : |         +   !   :                                           |     1 CFBundleCopyLocalizationsForPreferences  (in CoreFoundation) + 180  [0x1c01f5760]
+    +                     !               : |         +   !   :                                           |       1 _CFBundleCopyLocalizationsForPreferences  (in CoreFoundation) + 72  [0x1c01f5858]
+    +                     !               : |         +   !   :                                           |         1 _CFBundleCopyPreferredLanguagesInList  (in CoreFoundation) + 140  [0x1c01f5bc0]
+    +                     !               : |         +   !   :                                           |           1 _CFBundleCreateMutableArrayOfFallbackLanguages  (in CoreFoundation) + 368  [0x1c01f6d7c]
+    +                     !               : |         +   !   :                                           |             1 -[__NSArrayM insertObject:atIndex:]  (in CoreFoundation) + 332  [0x1c015bda8]
+    +                     !               : |         +   !   :                                           |               1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 0  [0x1c00da748]
+    +                     !               : |         +   !   :                                           1 AXLocalizedStringForLocale  (in libAccessibility.dylib) + 136  [0x1d1639c04]
+    +                     !               : |         +   !   :                                             1 CFBundleCopyLocalizedStringForLocalization  (in CoreFoundation) + 216  [0x1c02bf1a4]
+    +                     !               : |         +   !   :                                               1 _CFBundleCopyLocalizedStringForLocalizationAndTableURL  (in CoreFoundation) + 136  [0x1c02c16a8]
+    +                     !               : |         +   !   :                                                 1 _CFBundleCopyLocalizedStringForLocalizationTableURLAndMarkdownOption  (in CoreFoundation) + 372  [0x1c02c0738]
+    +                     !               : |         +   !   :                                                   1 _copyStringTable  (in CoreFoundation) + 596  [0x1c02c0f8c]
+    +                     !               : |         +   !   :                                                     1 _CFBundleGetStringsSources  (in CoreFoundation) + 2264  [0x1c02bff90]
+    +                     !               : |         +   !   :                                                       1 _CFBundleLoadNonLocTableData  (in CoreFoundation) + 164  [0x1c02c01d0]
+    +                     !               : |         +   !   :                                                         1 _CFBundleCreateMappedOrLoadedPlistData  (in CoreFoundation) + 44  [0x1c016a5a4]
+    +                     !               : |         +   !   :                                                           1 _CFBundleResourceURLIsSafeForMapping  (in CoreFoundation) + 132  [0x1c016a530]
+    +                     !               : |         +   !   :                                                             1 statfs  (in libsystem_kernel.dylib) + 8  [0x101332eb4]
+    +                     !               : |         +   !   1 -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 480  [0x10572ef88]
+    +                     !               : |         +   !     1 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
+    +                     !               : |         +   !       1 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
+    +                     !               : |         +   !         1 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
+    +                     !               : |         +   !           1 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
+    +                     !               : |         +   !             1 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
+    +                     !               : |         +   !               1 writev  (in libsystem_kernel.dylib) + 8  [0x1013285fc]
+    +                     !               : |         +   1 -[XCElementSnapshot _fetchSimpleValueForKey:]  (in XCTAutomationSupport) + 368  [0x105745b04]
+    +                     !               : |         +     1 _XCTASLog  (in XCTAutomationSupport) + 92  [0x1057517d4]
+    +                     !               : |         +       1 _CFStringCreateWithFormatAndArgumentsAux2  (in CoreFoundation) + 40  [0x1c020e400]
+    +                     !               : |         +         1 _CFStringCreateWithFormatAndArgumentsReturningMetadata  (in CoreFoundation) + 180  [0x1c020e4c0]
+    +                     !               : |         +           1 __CFStringAppendFormatCore  (in CoreFoundation) + 9928  [0x1c020d680]
+    +                     !               : |         +             1 __CFSTRING_IS_CALLING_OUT_TO_AN_OBJECT_FORMAT_ARGUMENT_WITH_LOCALE__  (in CoreFoundation) + 24  [0x1c02253f4]
+    +                     !               : |         +               1 _NSDescriptionWithLocaleFunc  (in Foundation) + 76  [0x1c05d8e44]
+    +                     !               : |         +                 1 -[XCElementSnapshot descriptionIncludingPointers:]  (in XCTAutomationSupport) + 176  [0x105748c60]
+    +                     !               : |         +                   1 +[NSString stringWithFormat:]  (in Foundation) + 64  [0x1c05d23b8]
+    +                     !               : |         +                     1 _CFStringCreateWithFormatAndArgumentsAux2  (in CoreFoundation) + 40  [0x1c020e400]
+    +                     !               : |         +                       1 _CFStringCreateWithFormatAndArgumentsReturningMetadata  (in CoreFoundation) + 180  [0x1c020e4c0]
+    +                     !               : |         +                         1 __CFStringAppendFormatCore  (in CoreFoundation) + 9928  [0x1c020d680]
+    +                     !               : |         +                           1 __CFSTRING_IS_CALLING_OUT_TO_AN_OBJECT_FORMAT_ARGUMENT_WITH_LOCALE__  (in CoreFoundation) + 24  [0x1c02253f4]
+    +                     !               : |         +                             1 _NSDescriptionWithLocaleFunc  (in Foundation) + 76  [0x1c05d8e44]
+    +                     !               : |         +                               1 -[XCAccessibilityElement description]  (in XCTAutomationSupport) + 272  [0x10573d150]
+    +                     !               : |         +                                 1 +[NSString stringWithFormat:]  (in Foundation) + 64  [0x1c05d23b8]
+    +                     !               : |         +                                   1 _CFStringCreateWithFormatAndArgumentsAux2  (in CoreFoundation) + 40  [0x1c020e400]
+    +                     !               : |         +                                     1 _CFStringCreateWithFormatAndArgumentsReturningMetadata  (in CoreFoundation) + 180  [0x1c020e4c0]
+    +                     !               : |         +                                       1 __CFStringAppendFormatCore  (in CoreFoundation) + 6968  [0x1c020caf0]
+    +                     !               : |         +                                         1 xzm_malloc_zone_malloc_type_calloc_tc  (in libsystem_malloc.dylib) + 20  [0x1c00e0364]
+    +                     !               : |         8 -[XCElementSnapshot identifiers]  (in XCTAutomationSupport) + 248  [0x105743598]
+    +                     !               : |         + 5 -[XCElementSnapshot elementType]  (in XCTAutomationSupport) + 868  [0x10574647c]
+    +                     !               : |         + ! 5 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
+    +                     !               : |         + !   5 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
+    +                     !               : |         + !     4 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
+    +                     !               : |         + !     : 4 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
+    +                     !               : |         + !     :   4 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
+    +                     !               : |         + !     :     4 writev  (in libsystem_kernel.dylib) + 8  [0x1013285fc]
+    +                     !               : |         + !     1 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7648  [0x1cfbcd524]
+    +                     !               : |         + !       1 _os_log_impl_stream  (in libsystem_trace.dylib) + 524  [0x1cfbcf174]
+    +                     !               : |         + !         1 _os_activity_stream_reflect  (in libsystem_trace.dylib) + 480  [0x1cfbbd0e8]
+    +                     !               : |         + !           1 _os_activity_stream_entry_encode  (in libsystem_trace.dylib) + 632  [0x1cfbbdbd0]
+    +                     !               : |         + !             1 _os_activity_stream_entry_encode_v2  (in libsystem_trace.dylib) + 1144  [0x1cfbbe43c]
+    +                     !               : |         + !               1 _os_activity_stream_entry_encode_persona  (in libsystem_trace.dylib) + 92  [0x1cfbbe680]
+    +                     !               : |         + !                 1 xpc_dictionary_set_int64  (in libxpc.dylib) + 32  [0x1c011a8d4]
+    +                     !               : |         + !                   1 xpc_int64_create  (in libxpc.dylib) + 20  [0x1c011d918]
+    +                     !               : |         + !                     1 _xpc_int64_create_tagged  (in libxpc.dylib) + 44  [0x1c011d970]
+    +                     !               : |         + 3 -[XCElementSnapshot elementType]  (in XCTAutomationSupport) + 180  [0x1057461cc]
+    +                     !               : |         +   3 -[XCTAutomationSession attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 76  [0x105755b7c]
+    +                     !               : |         +     2 -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 232  [0x10572ee90]
+    +                     !               : |         +     : 2 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
+    +                     !               : |         +     :   2 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
+    +                     !               : |         +     :     2 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
+    +                     !               : |         +     :       2 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
+    +                     !               : |         +     :         2 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
+    +                     !               : |         +     :           2 writev  (in libsystem_kernel.dylib) + 8  [0x1013285fc]
+    +                     !               : |         +     1 -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 328  [0x10572eef0]
+    +                     !               : |         +       1 -[XCTAccessibilityFramework attributes:forElement:error:]  (in XCTAutomationSupport) + 128  [0x10572ff84]
+    +                     !               : |         +         1 AXUIElementCopyMultipleAttributeValues  (in AXRuntime) + 548  [0x1d165164c]
+    +                     !               : |         +           1 _AXXMIGCopyMultipleAttributeValues  (in AXRuntime) + 668  [0x1d1657f1c]
+    +                     !               : |         +             1 _handleNonMainThreadCallback  (in AXRuntime) + 52  [0x1d1657b98]
+    +                     !               : |         +               1 ___AXXMIGCopyMultipleAttributeValues_block_invoke  (in AXRuntime) + 60  [0x1d1658058]
+    +                     !               : |         +                 1 _copyMultipleAttributeValuesCallback  (in UIAccessibility) + 604  [0x1f022c5a8]
+    +                     !               : |         +                   1 -[NSObject(AXPrivCategory) _iosAccessibilityAttributeValue:]  (in UIAccessibility) + 9420  [0x1f025275c]
+    +                     !               : |         +                     1 @objc AccessibilityNode.accessibilityTraits.getter  (in SwiftUI) + 28  [0x1c9ca933c]
+    +                     !               : |         +                       1 AccessibilityNode.resolvedTraits.getter  (in SwiftUI) + 1012  [0x1c9f14d34]
+    +                     !               : |         +                         1 AccessibilityProperties.traits.getter  (in SwiftUICore) + 0  [0x1c70386f8]
+    +                     !               : |         7 -[XCElementSnapshot identifiers]  (in XCTAutomationSupport) + 468  [0x105743674]
+    +                     !               : |         + 7 -[XCElementSnapshot identifier]  (in XCTAutomationSupport) + 64  [0x105747f58]
+    +                     !               : |         +   4 -[XCElementSnapshot _fetchSimpleValueForKey:]  (in XCTAutomationSupport) + 244  [0x105745a88]
+    +                     !               : |         +   ! 4 -[XCTAutomationSession attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 76  [0x105755b7c]
+    +                     !               : |         +   !   4 -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 232  [0x10572ee90]
+    +                     !               : |         +   !     4 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
+    +                     !               : |         +   !       4 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
+    +                     !               : |         +   !         4 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
+    +                     !               : |         +   !           4 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
+    +                     !               : |         +   !             4 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
+    +                     !               : |         +   !               4 writev  (in libsystem_kernel.dylib) + 8  [0x1013285fc]
+    +                     !               : |         +   3 -[XCElementSnapshot _fetchSimpleValueForKey:]  (in XCTAutomationSupport) + 588  [0x105745be0]
+    +                     !               : |         +     3 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
+    +                     !               : |         +       3 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
+    +                     !               : |         +         3 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
+    +                     !               : |         +           3 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
+    +                     !               : |         +             3 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
+    +                     !               : |         +               3 writev  (in libsystem_kernel.dylib) + 8  [0x1013285fc]
+    +                     !               : |         6 -[XCElementSnapshot identifiers]  (in XCTAutomationSupport) + 312  [0x1057435d8]
+    +                     !               : |         + 3 -[XCElementSnapshot placeholderValue]  (in XCTAutomationSupport) + 56  [0x105747bac]
+    +                     !               : |         + ! 3 -[XCElementSnapshot value]  (in XCTAutomationSupport) + 192  [0x105747870]
+    +                     !               : |         + !   3 -[XCElementSnapshot _fetchSimpleValueForKey:]  (in XCTAutomationSupport) + 244  [0x105745a88]
+    +                     !               : |         + !     3 -[XCTAutomationSession attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 76  [0x105755b7c]
+    +                     !               : |         + !       2 -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 480  [0x10572ef88]
+    +                     !               : |         + !       : 2 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
+    +                     !               : |         + !       :   2 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
+    +                     !               : |         + !       :     2 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
+    +                     !               : |         + !       :       2 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
+    +                     !               : |         + !       :         2 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
+    +                     !               : |         + !       :           2 writev  (in libsystem_kernel.dylib) + 8  [0x1013285fc]
+    +                     !               : |         + !       1 -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 232  [0x10572ee90]
+    +                     !               : |         + !         1 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
+    +                     !               : |         + !           1 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
+    +                     !               : |         + !             1 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
+    +                     !               : |         + !               1 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
+    +                     !               : |         + !                 1 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
+    +                     !               : |         + !                   1 writev  (in libsystem_kernel.dylib) + 8  [0x1013285fc]
+    +                     !               : |         + 3 -[XCElementSnapshot placeholderValue]  (in XCTAutomationSupport) + 108  [0x105747be0]
+    +                     !               : |         +   2 -[XCElementSnapshot _fetchSimpleValueForKey:]  (in XCTAutomationSupport) + 588  [0x105745be0]
+    +                     !               : |         +   : 2 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
+    +                     !               : |         +   :   2 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
+    +                     !               : |         +   :     2 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
+    +                     !               : |         +   :       2 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
+    +                     !               : |         +   :         2 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
+    +                     !               : |         +   :           2 writev  (in libsystem_kernel.dylib) + 8  [0x1013285fc]
+    +                     !               : |         +   1 -[XCElementSnapshot _fetchSimpleValueForKey:]  (in XCTAutomationSupport) + 244  [0x105745a88]
+    +                     !               : |         +     1 -[XCTAutomationSession attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 76  [0x105755b7c]
+    +                     !               : |         +       1 -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 232  [0x10572ee90]
+    +                     !               : |         +         1 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
+    +                     !               : |         +           1 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
+    +                     !               : |         +             1 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
+    +                     !               : |         +               1 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
+    +                     !               : |         +                 1 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
+    +                     !               : |         +                   1 writev  (in libsystem_kernel.dylib) + 8  [0x1013285fc]
+    +                     !               : |         5 -[XCElementSnapshot identifiers]  (in XCTAutomationSupport) + 264  [0x1057435a8]
+    +                     !               : |           5 -[XCElementSnapshot truncatedValueString]  (in XCTAutomationSupport) + 52  [0x105747738]
+    +                     !               : |             5 -[XCElementSnapshot value]  (in XCTAutomationSupport) + 192  [0x105747870]
+    +                     !               : |               3 -[XCElementSnapshot _fetchSimpleValueForKey:]  (in XCTAutomationSupport) + 244  [0x105745a88]
+    +                     !               : |               ! 3 -[XCTAutomationSession attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 76  [0x105755b7c]
+    +                     !               : |               !   2 -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 232  [0x10572ee90]
+    +                     !               : |               !   : 2 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
+    +                     !               : |               !   :   2 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
+    +                     !               : |               !   :     2 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
+    +                     !               : |               !   :       2 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
+    +                     !               : |               !   :         2 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
+    +                     !               : |               !   :           2 writev  (in libsystem_kernel.dylib) + 8  [0x1013285fc]
+    +                     !               : |               !   1 -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 480  [0x10572ef88]
+    +                     !               : |               !     1 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
+    +                     !               : |               !       1 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
+    +                     !               : |               !         1 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7648  [0x1cfbcd524]
+    +                     !               : |               !           1 _os_log_impl_stream  (in libsystem_trace.dylib) + 524  [0x1cfbcf174]
+    +                     !               : |               !             1 _os_activity_stream_reflect  (in libsystem_trace.dylib) + 540  [0x1cfbbd124]
+    +                     !               : |               !               1 dispatch_block_perform  (in libdispatch.dylib) + 112  [0x1e6420484]
+    +                     !               : |               !                 1 _dispatch_block_invoke_direct  (in libdispatch.dylib) + 376  [0x1e642060c]
+    +                     !               : |               !                   1 _dispatch_client_callout  (in libdispatch.dylib) + 12  [0x1e6435fb8]
+    +                     !               : |               !                     1 ___os_activity_stream_reflect_block_invoke_2  (in libsystem_trace.dylib) + 36  [0x1cfbbe5b8]
+    +                     !               : |               !                       1 _xpc_pipe_simpleroutine  (in libxpc.dylib) + 136  [0x1c012d208]
+    +                     !               : |               !                         1 _xpc_send_serializer  (in libxpc.dylib) + 124  [0x1c012d518]
+    +                     !               : |               !                           1 _xpc_pipe_mach_msg  (in libxpc.dylib) + 52  [0x1c012dc4c]
+    +                     !               : |               !                             1 mach_msg  (in libsystem_kernel.dylib) + 20  [0x101324edc]
+    +                     !               : |               !                               1 mach_msg_overwrite  (in libsystem_kernel.dylib) + 484  [0x10132cc58]
+    +                     !               : |               !                                 1 mach_msg2_internal  (in libsystem_kernel.dylib) + 72  [0x1013360e4]
+    +                     !               : |               !                                   1 mach_msg2_trap  (in libsystem_kernel.dylib) + 8  [0x101324b5c]
+    +                     !               : |               1 -[XCElementSnapshot _fetchSimpleValueForKey:]  (in XCTAutomationSupport) + 128  [0x105745a14]
+    +                     !               : |               ! 1 -[__NSFrozenDictionaryM objectForKeyedSubscript:]  (in CoreFoundation) + 92  [0x1c02f8740]
+    +                     !               : |               !   1 objc_msgSend$hash  (in CoreFoundation) + 0  [0x1c04af8c0]
+    +                     !               : |               1 -[XCElementSnapshot _fetchSimpleValueForKey:]  (in XCTAutomationSupport) + 588  [0x105745be0]
+    +                     !               : |                 1 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
+    +                     !               : |                   1 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
+    +                     !               : |                     1 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
+    +                     !               : |                       1 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
+    +                     !               : |                         1 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
+    +                     !               : |                           1 writev  (in libsystem_kernel.dylib) + 8  [0x1013285fc]
+    +                     !               : 21 -[XCTFilteringTransformerIterator nextMatch]  (in XCTAutomationSupport) + 52  [0x10572c8d8]
+    +                     !               :   21 -[XCTElementSnapshotDescendantsEnumerator nextObject]  (in XCTAutomationSupport) + 120  [0x10574d6d8]
+    +                     !               :     21 -[XCElementSnapshot childEnumerator]  (in XCTAutomationSupport) + 16  [0x10574a6e0]
+    +                     !               :       21 -[XCElementSnapshot children]  (in XCTAutomationSupport) + 116  [0x10574871c]
+    +                     !               :         14 -[XCElementSnapshot _fetchSimpleValueForKey:]  (in XCTAutomationSupport) + 244  [0x105745a88]
+    +                     !               :         + 14 -[XCTAutomationSession attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 76  [0x105755b7c]
+    +                     !               :         +   7 -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 480  [0x10572ef88]
+    +                     !               :         +   ! 7 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
+    +                     !               :         +   !   7 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
+    +                     !               :         +   !     7 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
+    +                     !               :         +   !       7 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
+    +                     !               :         +   !         7 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
+    +                     !               :         +   !           7 writev  (in libsystem_kernel.dylib) + 8  [0x1013285fc]
+    +                     !               :         +   6 -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 328  [0x10572eef0]
+    +                     !               :         +   ! 6 -[XCTAccessibilityFramework attributes:forElement:error:]  (in XCTAutomationSupport) + 128  [0x10572ff84]
+    +                     !               :         +   !   6 AXUIElementCopyMultipleAttributeValues  (in AXRuntime) + 548  [0x1d165164c]
+    +                     !               :         +   !     6 _AXXMIGCopyMultipleAttributeValues  (in AXRuntime) + 668  [0x1d1657f1c]
+    +                     !               :         +   !       6 _handleNonMainThreadCallback  (in AXRuntime) + 52  [0x1d1657b98]
+    +                     !               :         +   !         6 ___AXXMIGCopyMultipleAttributeValues_block_invoke  (in AXRuntime) + 60  [0x1d1658058]
+    +                     !               :         +   !           6 _copyMultipleAttributeValuesCallback  (in UIAccessibility) + 604  [0x1f022c5a8]
+    +                     !               :         +   !             6 -[NSObject(AXPrivCategory) _iosAccessibilityAttributeValue:]  (in UIAccessibility) + 5160  [0x1f02516b8]
+    +                     !               :         +   !               4 -[AccessibilityNodeAccessibility automationElements]  (in SwiftUI) + 160  [0x1c8c14770]
+    +                     !               :         +   !               : 4 @objc AccessibilityNode.accessibilityUserInputLabels.getter  (in SwiftUI) + 40  [0x1c9cab640]
+    +                     !               :         +   !               :   4 AccessibilityNode.automationElements.getter  (in SwiftUI) + 348  [0x1c9cab7dc]
+    +                     !               :         +   !               :     4 AccessibilityNode.supplementaryLinkElements.getter  (in SwiftUI) + 132  [0x1c9f16178]
+    +                     !               :         +   !               :       4 AccessibilityNode.linkRotor.getter  (in SwiftUI) + 856  [0x1c9f15db4]
+    +                     !               :         +   !               :         4 specialized AccessibilityNode.resolvedAttributedTexts(_:options:separator:)  (in SwiftUI) + 1200  [0x1c9f20ab0]
+    +                     !               :         +   !               :           4 static AccessibilityCore.textsResolvedToAttributedText(_:in:options:idiom:separator:)  (in SwiftUICore) + 216  [0x1c6ebbe08]
+    +                     !               :         +   !               :             3 static AccessibilityCore.textResolvedToAttributedText(_:in:options:idiom:)  (in SwiftUICore) + 700  [0x1c6eb9f30]
+    +                     !               :         +   !               :             | 1 specialized Text.resolve<A>(into:in:with:)  (in SwiftUICore) + 240  [0x1c6ebcb94]
+    +                     !               :         +   !               :             | + 1 <deduplicated_symbol>  (in SwiftUICore) + 0  [0x1c6db9eb4]
+    +                     !               :         +   !               :             | 1 specialized Text.resolve<A>(into:in:with:)  (in SwiftUICore) + 268  [0x1c6ebcbb0]
+    +                     !               :         +   !               :             | + 1 specialized Text.Storage.resolve<A>(into:in:with:)  (in SwiftUICore) + 232  [0x1c6ebd830]
+    +                     !               :         +   !               :             | +   1 specialized Text.Resolved.append<A>(_:in:with:isUniqueSizeVariant:)  (in SwiftUICore) + 360  [0x1c6ebd2f0]
+    +                     !               :         +   !               :             | +     1 Text.Style.nsAttributes(content:environment:includeDefaultAttributes:with:properties:)  (in SwiftUICore) + 1040  [0x1c723fb44]
+    +                     !               :         +   !               :             | +       1 specialized PropertyList.subscript.getter  (in SwiftUICore) + 64  [0x1c7658fc4]
+    +                     !               :         +   !               :             | +         1 find(_:key:filter:)  (in SwiftUICore) + 164  [0x1c78b636c]
+    +                     !               :         +   !               :             | +           1 closure #6 in find(_:key:filter:)  (in SwiftUICore) + 44  [0x1c78b9ce4]
+    +                     !               :         +   !               :             | 1 specialized Text.resolve<A>(into:in:with:)  (in SwiftUICore) + 344  [0x1c6ebcbfc]
+    +                     !               :         +   !               :             |   1 specialized Text.Storage.resolve<A>(into:in:with:)  (in SwiftUICore) + 232  [0x1c6ebd830]
+    +                     !               :         +   !               :             |     1 specialized Text.Resolved.append<A>(_:in:with:isUniqueSizeVariant:)  (in SwiftUICore) + 360  [0x1c6ebd2f0]
+    +                     !               :         +   !               :             |       1 Text.Style.nsAttributes(content:environment:includeDefaultAttributes:with:properties:)  (in SwiftUICore) + 6560  [0x1c72410d4]
+    +                     !               :         +   !               :             |         1 Text.Style.resolveAccessibilityTextAttributes(into:environment:)  (in SwiftUICore) + 232  [0x1c6ebc65c]
+    +                     !               :         +   !               :             |           1 specialized static SwiftUIAccessibilityTextResolver.resolveDefaultAttributes(_:environment:)  (in SwiftUI) + 552  [0x1c9d468b4]
+    +                     !               :         +   !               :             |             1 Color.Resolved.accessibilityName(in:)  (in SwiftUICore) + 1236  [0x1c73ae338]
+    +                     !               :         +   !               :             |               1 _LocalizeString  (in SwiftUICore) + 128  [0x1c6db3040]
+    +                     !               :         +   !               :             |                 1 -[NSBundleAccessibility localizedStringForKey:value:table:]  (in UIAccessibility) + 116  [0x1f02804b0]
+    +                     !               :         +   !               :             |                   1 -[NSBundle localizedStringForKey:value:table:]  (in Foundation) + 52  [0x1c04ce278]
+    +                     !               :         +   !               :             |                     1 CFBundleCopyLocalizedStringForLocalization  (in CoreFoundation) + 216  [0x1c02bf1a4]
+    +                     !               :         +   !               :             |                       1 _CFBundleCopyLocalizedStringForLocalizationTableURLAndMarkdownOption  (in CoreFoundation) + 1176  [0x1c02c0a5c]
+    +                     !               :         +   !               :             |                         1 CFRelease  (in CoreFoundation) + 80  [0x1c01e69d4]
+    +                     !               :         +   !               :             1 static AccessibilityCore.textResolvedToAttributedText(_:in:options:idiom:)  (in SwiftUICore) + 2516  [0x1c6eba648]
+    +                     !               :         +   !               :               1 static AccessibilityCore.resolveAttributedTextAttributes(in:environment:options:)  (in SwiftUICore) + 712  [0x1c6ebacb8]
+    +                     !               :         +   !               :                 1 -[NSAttributedString attributedSubstringFromRange:]  (in Foundation) + 100  [0x1c04c3230]
+    +                     !               :         +   !               :                   1 -[NSConcreteAttributedString initWithAttributedString:]  (in Foundation) + 68  [0x1c04c4bdc]
+    +                     !               :         +   !               :                     1 -[NSConcreteAttributedString initWithString:]  (in Foundation) + 180  [0x1c04c49fc]
+    +                     !               :         +   !               :                       1 __CFStringCreateImmutableFunnel3  (in CoreFoundation) + 2576  [0x1c020a960]
+    +                     !               :         +   !               :                         1 _platform_memmove  (in libsystem_platform.dylib) + 224  [0x101a8fc20]
+    +                     !               :         +   !               1 -[UIViewAccessibility automationElements]  (in UIKit) + 40  [0x1c8d9fda8]
+    +                     !               :         +   !               : 1 -[NSObject(AXPrivCategory) _accessibilityHasOrderedChildren]  (in UIAccessibility) + 40  [0x1f0242f48]
+    +                     !               :         +   !               :   1 -[NSObjectAccessibility accessibilityElementCount]  (in UIAccessibility) + 64  [0x1f0268490]
+    +                     !               :         +   !               :     1 -[NSObject(AXPrivCategory) _accessibilityElements]  (in UIAccessibility) + 52  [0x1f0243790]
+    +                     !               :         +   !               :       1 -[NSObjectAccessibility accessibilityElements]  (in UIAccessibility) + 52  [0x1f0269c10]
+    +                     !               :         +   !               :         1 thunk for @escaping @callee_guaranteed () -> (@owned [Any]?)  (in SwiftUI) + 24  [0x1c9cb2710]
+    +                     !               :         +   !               :           1 closure #1 in AccessibilityNode.applyChildren(to:)  (in SwiftUI) + 60  [0x1c9cb296c]
+    +                     !               :         +   !               :             1 @objc AccessibilityNode.accessibilityElements.getter  (in SwiftUI) + 32  [0x1c9cab40c]
+    +                     !               :         +   !               :               1 specialized static AccessibilityCore.queryChildren(element:options:)  (in SwiftUI) + 844  [0x1ca40dfe8]
+    +                     !               :         +   !               :                 1 Array<A>.sorted(with:explicitPriorityOnly:parentVisibility:)  (in SwiftUI) + 260  [0x1c9a1ffa4]
+    +                     !               :         +   !               :                   1 specialized MutableCollection<>.sort(by:)  (in SwiftUI) + 108  [0x1ca0d7e10]
+    +                     !               :         +   !               :                     1 specialized UnsafeMutableBufferPointer._stableSortImpl(by:)  (in SwiftUI) + 216  [0x1ca0e2af8]
+    +                     !               :         +   !               :                       1 specialized closure #1 in UnsafeMutableBufferPointer._stableSortImpl(by:)  (in SwiftUI) + 256  [0x1ca0e3cf8]
+    +                     !               :         +   !               :                         1 partial apply for closure #1 in Array<A>.sorted(with:explicitPriorityOnly:parentVisibility:)  (in SwiftUI) + 40  [0x1c9a22ef8]
+    +                     !               :         +   !               :                           1 specialized static AccessibilityCore.sorted(lhs:rhs:with:explicitPriorityOnly:parentVisibility:cache:)  (in SwiftUI) + 1140  [0x1c9a23380]
+    +                     !               :         +   !               :                             1 AccessibilityGeometryStorage.frame.getter  (in SwiftUICore) + 324  [0x1c795ae88]
+    +                     !               :         +   !               :                               1 UpdateGroup.end()  (in SwiftUICore) + 128  [0x1c71ac28c]
+    +                     !               :         +   !               :                                 1 UpdateGroup.dispatchActions()  (in SwiftUICore) + 112  [0x1c71ad0c4]
+    +                     !               :         +   !               1 -[UIViewAccessibility automationElements]  (in UIKit) + 88  [0x1c8d9fdd8]
+    +                     !               :         +   !                 1 -[NSObjectAccessibility automationElements]  (in UIAccessibility) + 124  [0x1f0269d38]
+    +                     !               :         +   !                   1 -[NSObject(UIAccessibilityAutomation) _accessibilityBaseImplementationUserTestingChildren]  (in UIAccessibility) + 412  [0x1f027e104]
+    +                     !               :         +   !                     1 -[NSObject(AXPrivCategory) accessibilityEnumerateContainerElementsUsingBlock:]  (in UIAccessibility) + 60  [0x1f0243320]
+    +                     !               :         +   !                       1 -[NSObject(AXPrivCategory) accessibilityEnumerateContainerElementsWithOptions:usingBlock:]  (in UIAccessibility) + 388  [0x1f02430ec]
+    +                     !               :         +   !                         1 -[NSObjectAccessibility accessibilityElementAtIndex:]  (in UIAccessibility) + 24  [0x1f02684f4]
+    +                     !               :         +   !                           1 -[NSObject(AXPrivCategory) _accessibilityElements]  (in UIAccessibility) + 52  [0x1f0243790]
+    +                     !               :         +   !                             1 -[NSObjectAccessibility accessibilityElements]  (in UIAccessibility) + 52  [0x1f0269c10]
+    +                     !               :         +   !                               1 thunk for @escaping @callee_guaranteed () -> (@owned [Any]?)  (in SwiftUI) + 24  [0x1c9cb2710]
+    +                     !               :         +   !                                 1 closure #1 in AccessibilityNode.applyChildren(to:)  (in SwiftUI) + 60  [0x1c9cb296c]
+    +                     !               :         +   !                                   1 @objc AccessibilityNode.accessibilityElements.getter  (in SwiftUI) + 32  [0x1c9cab40c]
+    +                     !               :         +   !                                     1 specialized static AccessibilityCore.queryChildren(element:options:)  (in SwiftUI) + 844  [0x1ca40dfe8]
+    +                     !               :         +   !                                       1 Array<A>.sorted(with:explicitPriorityOnly:parentVisibility:)  (in SwiftUI) + 260  [0x1c9a1ffa4]
+    +                     !               :         +   !                                         1 specialized MutableCollection<>.sort(by:)  (in SwiftUI) + 108  [0x1ca0d7e10]
+    +                     !               :         +   !                                           1 specialized UnsafeMutableBufferPointer._stableSortImpl(by:)  (in SwiftUI) + 216  [0x1ca0e2af8]
+    +                     !               :         +   !                                             1 specialized closure #1 in UnsafeMutableBufferPointer._stableSortImpl(by:)  (in SwiftUI) + 256  [0x1ca0e3cf8]
+    +                     !               :         +   !                                               1 partial apply for closure #1 in Array<A>.sorted(with:explicitPriorityOnly:parentVisibility:)  (in SwiftUI) + 40  [0x1c9a22ef8]
+    +                     !               :         +   !                                                 1 specialized static AccessibilityCore.sorted(lhs:rhs:with:explicitPriorityOnly:parentVisibility:cache:)  (in SwiftUI) + 1588  [0x1c9a23540]
+    +                     !               :         +   !                                                   1 AccessibilityNode.contentFrame(with:)  (in SwiftUI) + 392  [0x1c9f18ef4]
+    +                     !               :         +   !                                                     1 AccessibilityNode.contentPath.getter  (in SwiftUI) + 448  [0x1c9f185cc]
+    +                     !               :         +   !                                                       1 swift_retain  (in libswiftCore.dylib) + 16  [0x1c15ddf00]
+    +                     !               :         +   1 -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 232  [0x10572ee90]
+    +                     !               :         +     1 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
+    +                     !               :         +       1 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
+    +                     !               :         +         1 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
+    +                     !               :         +           1 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
+    +                     !               :         +             1 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
+    +                     !               :         +               1 writev  (in libsystem_kernel.dylib) + 8  [0x1013285fc]
+    +                     !               :         7 -[XCElementSnapshot _fetchSimpleValueForKey:]  (in XCTAutomationSupport) + 588  [0x105745be0]
+    +                     !               :           7 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
+    +                     !               :             7 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
+    +                     !               :               7 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
+    +                     !               :                 7 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
+    +                     !               :                   7 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
+    +                     !               :                     7 writev  (in libsystem_kernel.dylib) + 8  [0x1013285fc]
+    +                     !               4 -[XCTElementQuery _firstMatchingSnapshotForInput:transformers:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport) + 1092  [0x105733678]
+    +                     !               : 4 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
+    +                     !               :   4 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
+    +                     !               :     4 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
+    +                     !               :       4 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
+    +                     !               :         4 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
+    +                     !               :           4 writev  (in libsystem_kernel.dylib) + 8  [0x1013285fc]
+    +                     !               3 -[XCTElementQuery _firstMatchingSnapshotForInput:transformers:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport) + 964  [0x1057335f8]
+    +                     !                 3 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
+    +                     !                   3 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
+    +                     !                     2 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7648  [0x1cfbcd524]
+    +                     !                     | 2 _os_log_impl_stream  (in libsystem_trace.dylib) + 524  [0x1cfbcf174]
+    +                     !                     |   1 _os_activity_stream_reflect  (in libsystem_trace.dylib) + 480  [0x1cfbbd0e8]
+    +                     !                     |   + 1 _os_activity_stream_entry_encode  (in libsystem_trace.dylib) + 632  [0x1cfbbdbd0]
+    +                     !                     |   +   1 _os_activity_stream_entry_encode_v2  (in libsystem_trace.dylib) + 1144  [0x1cfbbe43c]
+    +                     !                     |   +     1 _os_activity_stream_entry_encode_persona  (in libsystem_trace.dylib) + 92  [0x1cfbbe680]
+    +                     !                     |   +       1 xpc_dictionary_set_int64  (in libxpc.dylib) + 56  [0x1c011a8ec]
+    +                     !                     |   +         1 _xpc_dictionary_insert  (in libxpc.dylib) + 480  [0x1c0119c1c]
+    +                     !                     |   +           1 _xpc_alloc_typed  (in libxpc.dylib) + 48  [0x1c0105950]
+    +                     !                     |   +             1 _xzm_malloc_tc  (in libsystem_malloc.dylib) + 4  [0x1c00e100c]
+    +                     !                     |   1 _os_activity_stream_reflect  (in libsystem_trace.dylib) + 540  [0x1cfbbd124]
+    +                     !                     |     1 dispatch_block_perform  (in libdispatch.dylib) + 112  [0x1e6420484]
+    +                     !                     |       1 _dispatch_block_invoke_direct  (in libdispatch.dylib) + 376  [0x1e642060c]
+    +                     !                     |         1 _dispatch_client_callout  (in libdispatch.dylib) + 12  [0x1e6435fb8]
+    +                     !                     |           1 ___os_activity_stream_reflect_block_invoke_2  (in libsystem_trace.dylib) + 36  [0x1cfbbe5b8]
+    +                     !                     |             1 _xpc_pipe_simpleroutine  (in libxpc.dylib) + 136  [0x1c012d208]
+    +                     !                     |               1 _xpc_send_serializer  (in libxpc.dylib) + 124  [0x1c012d518]
+    +                     !                     |                 1 _xpc_pipe_mach_msg  (in libxpc.dylib) + 52  [0x1c012dc4c]
+    +                     !                     |                   1 mach_msg  (in libsystem_kernel.dylib) + 20  [0x101324edc]
+    +                     !                     |                     1 mach_msg_overwrite  (in libsystem_kernel.dylib) + 484  [0x10132cc58]
+    +                     !                     |                       1 mach_msg2_internal  (in libsystem_kernel.dylib) + 72  [0x1013360e4]
+    +                     !                     |                         1 mach_msg2_trap  (in libsystem_kernel.dylib) + 8  [0x101324b5c]
+    +                     !                     1 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
+    +                     !                       1 _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
+    +                     !                         1 _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
+    +                     !                           1 writev  (in libsystem_kernel.dylib) + 8  [0x1013285fc]
+    +                     2 __CFRunLoopRun  (in CoreFoundation) + 1100  [0x1c01e31e0]
+    +                       2 __CFRunLoopServiceMachPort  (in CoreFoundation) + 156  [0x1c01e4010]
+    +                         2 mach_msg  (in libsystem_kernel.dylib) + 20  [0x101324edc]
+    +                           2 mach_msg_overwrite  (in libsystem_kernel.dylib) + 484  [0x10132cc58]
+    +                             2 mach_msg2_internal  (in libsystem_kernel.dylib) + 72  [0x1013360e4]
+    +                               2 mach_msg2_trap  (in libsystem_kernel.dylib) + 8  [0x101324b5c]
+    70 Thread_138479: Tenzy: Home · —
+    + 70 thread_start  (in libsystem_pthread.dylib) + 8  [0x101395a88]
+    +   70 _pthread_start  (in libsystem_pthread.dylib) + 104  [0x10139a680]
+    +     70 __NSThread__start__  (in Foundation) + 716  [0x1c05e452c]
+    +       70 thunk for @escaping @callee_guaranteed @Sendable () -> ()  (in HandyTools.debug.dylib) + 48  [0x111e36e74]
+    +         70 closure #1 in Diagnostics.startCrumbThread()  (in HandyTools.debug.dylib) + 796  [0x113020204]
+    +           70 interposed_dispatch_semaphore_wait  (in libRPAC.dylib) + 124  [0x1014604d4]
+    +             70 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 128  [0x1e641d3bc]
+    +               70 _dispatch_sema4_wait  (in libdispatch.dylib) + 24  [0x1e641cd60]
+    +                 70 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x101324ad8]
+    70 Thread_138500
+    + 70 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x101395a7c]
+    +   70 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x101396cc8]
+    +     70 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x10132668c]
+    70 Thread_138503
+    + 70 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x101395a7c]
+    +   70 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x101396cc8]
+    +     70 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x10132668c]
+    70 Thread_138506   DispatchQueue_95: AXBinaryMonitorQueue  (serial)
+    + 70 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x101395a7c]
+    +   70 _pthread_wqthread  (in libsystem_pthread.dylib) + 288  [0x101396c7c]
+    +     70 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 692  [0x1e642f71c]
+    +       70 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 288  [0x1e642ffd4]
+    +         70 _dispatch_lane_invoke  (in libdispatch.dylib) + 396  [0x1e64250c8]
+    +           70 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 984  [0x1e6424600]
+    +             70 _dispatch_client_callout  (in libdispatch.dylib) + 12  [0x1e6435fb8]
+    +               70 _dispatch_call_block_and_release  (in libdispatch.dylib) + 24  [0x1e641b6a0]
+    +                 70 __52-[AXBinaryMonitor _processLoadedImagesMatchingName:]_block_invoke  (in AXCoreUtilities) + 28  [0x1c8853b5c]
+    +                   70 -[AXBinaryMonitor _loadedImagePathsMatchingName:]  (in AXCoreUtilities) + 164  [0x1c8853a1c]
+    +                     70 -[NSString rangeOfString:options:range:locale:]  (in Foundation) + 264  [0x1c05d31c8]
+    +                       70 CFStringFindWithOptionsAndLocale  (in CoreFoundation) + 2896  [0x1c02159ac]
+    69 Thread_138505   DispatchQueue_108: com.apple.dt.xctautomationsupport.automation-session  (serial)
+    + 69 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x101395a7c]
+    +   69 _pthread_wqthread  (in libsystem_pthread.dylib) + 288  [0x101396c7c]
+    +     69 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 692  [0x1e642f71c]
+    +       69 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 288  [0x1e642ffd4]
+    +         69 _dispatch_lane_invoke  (in libdispatch.dylib) + 396  [0x1e64250c8]
+    +           69 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 984  [0x1e6424600]
+    +             69 _dispatch_client_callout  (in libdispatch.dylib) + 12  [0x1e6435fb8]
+    +               69 _dispatch_call_block_and_release  (in libdispatch.dylib) + 24  [0x1e641b6a0]
+    +                 69 __51-[XCTAutomationSession fetchMatchesForQuery:reply:]_block_invoke  (in XCTAutomationSupport) + 72  [0x105753840]
+    +                   69 -[XCTElementQueryProcessor fetchMatchesForQuery:clientCapabilities:reply:]  (in XCTAutomationSupport) + 388  [0x1057344fc]
+    +                     69 +[XCTRuntimeIssueContext captureIssuesWithContext:inScope:]  (in XCTAutomationSupport) + 176  [0x10573bf40]
+    +                       69 __74-[XCTElementQueryProcessor fetchMatchesForQuery:clientCapabilities:reply:]_block_invoke  (in XCTAutomationSupport) + 88  [0x105734c10]
+    +                         69 -[XCTElementQuery matchingSnapshotsWithRelatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport) + 204  [0x105731d64]
+    +                           68 -[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport) + 1220  [0x105732258]
+    +                           ! 68 XCTPerformOnMainRunLoop  (in XCTAutomationSupport) + 788  [0x10574ecd8]
+    +                           !   68 interposed_dispatch_semaphore_wait  (in libRPAC.dylib) + 124  [0x1014604d4]
+    +                           !     68 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 72  [0x1e641d384]
+    +                           !       68 _dispatch_sema4_timedwait  (in libdispatch.dylib) + 60  [0x1e6450934]
+    +                           !         68 semaphore_timedwait_trap  (in libsystem_kernel.dylib) + 8  [0x101324af0]
+    +                           1 -[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]  (in XCTAutomationSupport) + 1984  [0x105732554]
+    +                             1 -[XCElementSnapshot _recursiveDescriptionWithIndent:includeAccessibilityElement:includingPointers:currentDepth:]  (in XCTAutomationSupport) + 640  [0x1057494ec]
+    +                               1 -[XCElementSnapshot _recursiveDescriptionWithIndent:includeAccessibilityElement:includingPointers:currentDepth:]  (in XCTAutomationSupport) + 640  [0x1057494ec]
+    +                                 1 -[XCElementSnapshot _recursiveDescriptionWithIndent:includeAccessibilityElement:includingPointers:currentDepth:]  (in XCTAutomationSupport) + 640  [0x1057494ec]
+    +                                   1 -[XCElementSnapshot _recursiveDescriptionWithIndent:includeAccessibilityElement:includingPointers:currentDepth:]  (in XCTAutomationSupport) + 640  [0x1057494ec]
+    +                                     1 -[XCElementSnapshot _recursiveDescriptionWithIndent:includeAccessibilityElement:includingPointers:currentDepth:]  (in XCTAutomationSupport) + 640  [0x1057494ec]
+    +                                       1 -[XCElementSnapshot _recursiveDescriptionWithIndent:includeAccessibilityElement:includingPointers:currentDepth:]  (in XCTAutomationSupport) + 640  [0x1057494ec]
+    +                                         1 -[XCElementSnapshot _recursiveDescriptionWithIndent:includeAccessibilityElement:includingPointers:currentDepth:]  (in XCTAutomationSupport) + 640  [0x1057494ec]
+    +                                           1 -[XCElementSnapshot _recursiveDescriptionWithIndent:includeAccessibilityElement:includingPointers:currentDepth:]  (in XCTAutomationSupport) + 640  [0x1057494ec]
+    +                                             1 -[XCElementSnapshot _recursiveDescriptionWithIndent:includeAccessibilityElement:includingPointers:currentDepth:]  (in XCTAutomationSupport) + 248  [0x105749364]
+    +                                               1 +[NSString stringWithFormat:]  (in Foundation) + 64  [0x1c05d23b8]
+    +                                                 1 _CFStringCreateWithFormatAndArgumentsAux2  (in CoreFoundation) + 40  [0x1c020e400]
+    +                                                   1 _CFStringCreateWithFormatAndArgumentsReturningMetadata  (in CoreFoundation) + 180  [0x1c020e4c0]
+    +                                                     1 __CFStringAppendFormatCore  (in CoreFoundation) + 8032  [0x1c020cf18]
+    +                                                       1 __CFStringAppendBytes  (in CoreFoundation) + 220  [0x1c021cc2c]
+    +                                                         1 __CF_IS_OBJC  (in CoreFoundation) + 8  [0x1c01e5418]
+    1 Thread_138505
+      1 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x101395a7c]
+        1 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x101396cc8]
+          1 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x10132668c]
 
 Total number in stack (recursive counted multiple, when >=5):
-        23       start_wqthread  (in libsystem_pthread.dylib) + 8  [0x105169a7c]
-        21       __workq_kernreturn  (in libsystem_kernel.dylib) + 0  [0x1050fa684]
-        21       _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
-        21       _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
-        21       _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
-        21       _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10516acc8]
-        20       _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
-        20       _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
-        20       writev  (in libsystem_kernel.dylib) + 0  [0x1050fc5f4]
-        12       -[XCElementSnapshot _recursiveDescriptionWithIndent:includeAccessibilityElement:includingPointers:currentDepth:]  (in XCTAutomationSupport) + 640  [0x1098d94ec]
-        8       -[XCTAutomationSession attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 76  [0x1098e5b7c]
-        6       -[XCElementSnapshot _fetchSimpleValueForKey:]  (in XCTAutomationSupport) + 244  [0x1098d5a88]
-        6       -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 232  [0x1098bee90]
-        5       -[XCElementSnapshot _fetchSimpleValueForKey:]  (in XCTAutomationSupport) + 588  [0x1098d5be0]
-        5       -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 480  [0x1098bef88]
+        18       _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
+        18       _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
+        17       _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7540  [0x1cfbcd4b8]
+        17       _os_log_impl_mirror_to_stderr  (in libsystem_trace.dylib) + 552  [0x1cfbcf3f0]
+        17       _os_trace_writev  (in libsystem_trace.dylib) + 92  [0x1cfbd0978]
+        17       writev  (in libsystem_kernel.dylib) + 0  [0x1013285f4]
+        8       -[XCElementSnapshot _recursiveDescriptionWithIndent:includeAccessibilityElement:includingPointers:currentDepth:]  (in XCTAutomationSupport) + 640  [0x1057494ec]
+        7       -[XCTAutomationSession attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 76  [0x105755b7c]
+        6       -[XCElementSnapshot _fetchSimpleValueForKey:]  (in XCTAutomationSupport) + 244  [0x105745a88]
+        6       -[XCTAccessibilityFramework attributesForElement:attributes:error:]  (in XCTAutomationSupport) + 232  [0x10572ee90]
+        5       -[XCElementSnapshot _fetchSimpleValueForKey:]  (in XCTAutomationSupport) + 588  [0x105745be0]
+        5       start_wqthread  (in libsystem_pthread.dylib) + 8  [0x101395a7c]
 
 Sort by top of stack, same collapsed (when >= 5):
-        __workq_kernreturn  (in libsystem_kernel.dylib)        1615
-        CFStringFindWithOptionsAndLocale  (in CoreFoundation)        79
-        partial apply for closure #1 in Diagnostics.startCrumbThread()  (in HandyTools.debug.dylib)        79
-        mach_msg2_trap  (in libsystem_kernel.dylib)        41
-        semaphore_timedwait_trap  (in libsystem_kernel.dylib)        40
-        writev  (in libsystem_kernel.dylib)        35
+        __workq_kernreturn  (in libsystem_kernel.dylib)        141
+        CFStringFindWithOptionsAndLocale  (in CoreFoundation)        70
+        semaphore_wait_trap  (in libsystem_kernel.dylib)        70
+        semaphore_timedwait_trap  (in libsystem_kernel.dylib)        68
+        writev  (in libsystem_kernel.dylib)        53
 
 Binary Images:
-       0x104c30000 -        0x104c3347f +com.tenzy.toolkit (1.2.65 - 1) <B2F68127-B98E-3023-8E18-48E6494D71B7> /Users/*/Library/Developer/CoreSimulator/Devices/DCDCF35C-0201-463A-89F5-A1BD72100DF3/data/Containers/Bundle/Application/E21E75FA-685D-4044-A1FE-20D029759F69/HandyTools.app/HandyTools
-       0x104c40000 -        0x104ca7ffb +im.vector.opus-swift (0.8.0 - 3) <E09E77E8-EB16-301D-9A57-F0136F3B06D9> /Users/*/YbridOpus.framework/YbridOpus
-       0x104cc0000 -        0x104d7f6e3  dyld (1.0.0 - 27062) <D341DDCB-7969-3A9C-8E03-0CF4751398A9> /usr/lib/dyld
-       0x104e70000 -        0x104e77ffb +im.vector.ogg-swift (0.8.0 - 7) <4C0A4D5D-4A3D-31FD-A1A2-5F6F4FCB3266> /Users/*/YbridOgg.framework/YbridOgg
-       0x104e88000 -        0x104e93d38  com.apple.Translation-SwiftUI (1.0 - 389.1) <81D21A34-FBDE-3A68-8819-23B716DAE4DC> /var/run/*/_Translation_SwiftUI.framework/_Translation_SwiftUI
-       0x104ed8000 -        0x104f3114b +dyld_sim (27062) <6FAE6738-0877-3F55-80B9-6AE42FCB8606> /var/run/*/dyld_sim
-       0x104fa4000 -        0x104fe7647 +libMainThreadChecker.dylib (64578.57.1) <E40A186A-8D7D-3029-B5CD-D42C967992C0> /var/run/*/libMainThreadChecker.dylib
-       0x1050f8000 -        0x1051343fb  libsystem_kernel.dylib (13432.1.9) <B07862D0-C2DE-3AED-898C-88190E38064E> /usr/lib/system/libsystem_kernel.dylib
-       0x105168000 -        0x1051742cb  libsystem_pthread.dylib (553.0.1) <08833BEC-E49C-31B7-85FD-6EF2BAC2B425> /usr/lib/system/libsystem_pthread.dylib
-       0x1051ac000 -        0x1052453af +libRPAC.dylib (106) <9E5E76D4-EE4A-351C-BC5D-23A660225F0E> /var/run/*/libRPAC.dylib
-       0x105860000 -        0x105869273  libsystem_platform.dylib (402.0.1.0.1) <284A4CD2-A934-3BA7-9277-47F5EF53D245> /usr/lib/system/libsystem_platform.dylib
-       0x105920000 -        0x10599631a  com.apple.RoomPlan (2.17 - 15) <86352758-A1C6-3D2E-B9B0-A70EE871F549> /var/run/*/RoomPlan.framework/RoomPlan
-       0x105a50000 -        0x105a599dd  com.apple.TranslationAPISupport (1.0 - 389.1) <BDAECC53-C68E-39BE-AF22-CCD9778D904F> /var/run/*/TranslationAPISupport.framework/TranslationAPISupport
-       0x1063c4000 -        0x1063cc03f +libobjc-trampolines.dylib (973.1) <12C7EC97-B630-3C56-B481-4EDB0606935E> /var/run/*/libobjc-trampolines.dylib
-       0x109390000 -        0x1093971d3  com.apple.dt.AutomationMode (1.0 - 1) <275724A0-CE39-3DB8-92AA-49D66B9FF9E6> /var/run/*/AutomationMode.framework/AutomationMode
-       0x1093b0000 -        0x1093b9d57  com.apple.dt.XCTestSupport (27.0 - 25207.1) <E43E5A14-C8CD-3287-810D-06F6B10E8694> /var/run/*/XCTestSupport.framework/XCTestSupport
-       0x10984c000 -        0x1098724d2  com.apple.dt.instruments.DTXConnectionServices (16.0 - 64578.160.1) <D411386A-2BA7-3C14-81E5-0E104131B552> /var/run/*/DTXConnectionServices.framework/DTXConnectionServices
-       0x1098b8000 -        0x10990c16f  com.apple.dt.XCTAutomationSupport (27.0 - 25207.1) <14BC2A20-5679-339C-BA39-69C8AB78B5CA> /var/run/*/XCTAutomationSupport.framework/XCTAutomationSupport
-       0x109a0c000 -        0x109a4401d  com.apple.accessibility.AccessibilityAudit (1.0 - 192.4) <03D9C233-0F23-35AD-810B-5FCDCCD4DC7B> /var/run/*/AccessibilityAudit.framework/AccessibilityAudit
-       0x109b68000 -        0x109bd569a  com.apple.UIUnderstanding (1.0 - 1) <B3568A35-F3BB-3D68-8A2B-0EBD292BDD19> /var/run/*/UIUnderstanding.framework/UIUnderstanding
-       0x109d68000 -        0x109d6b425  com.apple.RealityKit.axbundle (1.0 - 1.0) <55F922E0-BCF7-30E2-A661-E155A25E6FA5> /var/run/*/RealityKit
-       0x109da0000 -        0x109da2ab7  com.apple.GeoServices.axbundle (1.0 - 1.0) <CF5A5CB9-008F-3C41-8CC3-41000D91D06E> /var/run/*/GeoServices
-       0x109e6c000 -        0x109e7f079  com.apple.MapKitFramework.axbundle (1.0 - 1.0) <83973633-3462-384C-8016-EF9B81B16F63> /var/run/*/MapKitFramework
-       0x109f24000 -        0x109f2b1de  com.apple.CameraEditKitFramework.axbundle (1.0 - 1.0) <B9E9E5A3-E128-3CE6-850E-11F5CA8FE1F9> /var/run/*/CameraEditKitFramework
-       0x109f44000 -        0x109f45934  com.apple.StoreKitFramework.axbundle (1.0 - 1.0) <1ED239D4-DA65-3653-894E-51DD28746C00> /var/run/*/StoreKitFramework
-       0x109f58000 -        0x109f59420  com.apple.IntentsUI.axbundle (1.0 - 1.0) <87118679-61ED-3851-BE50-DBC5C4E3EEA8> /var/run/*/IntentsUI
-       0x109f6c000 -        0x109f6dbb2  com.apple.AuthenticationServices.axbundle (1.0 - 1.0) <3BBE022D-3286-31BE-B4BF-E3F563874BF0> /var/run/*/AuthenticationServices
-       0x109f8c000 -        0x109f9226a  com.apple.VisionKitCore.axbundle (1.0 - 1.0) <147E8D9B-C53A-3D2F-8DD5-055CD6685301> /var/run/*/VisionKitCore
-       0x10a400000 -        0x10a4055d8  com.apple.LinkPresentation.axbundle (1.0 - 1.0) <51B1A5EF-0E3F-3FE1-BE63-3B53B3694989> /var/run/*/LinkPresentation
-       0x10a41c000 -        0x10a41da81  com.apple.FrontBoard.axbundle (1.0 - 1.0) <08BB1BF8-708C-336E-B389-57F1BBCE0B63> /var/run/*/FrontBoard
-       0x10a430000 -        0x10a431912  com.apple.ARKit.axbundle (1.0 - 1.0) <A5253D10-0FD2-35E9-8A3B-0C19910AFAD0> /var/run/*/ARKit
-       0x10acf0000 -        0x10acf163d  com.apple.FeedbackCore.axbundle (1.0 - 1.0) <9099C86B-52CE-364A-9B0D-8E7C69D43292> /var/run/*/FeedbackCore
-       0x10ad08000 -        0x10ad36167  com.apple.gpusw.MetalSerializer (1.0 - 1) <4719323B-FB04-3FEA-8D65-FA7B607660A6> /var/run/*/MetalSerializer.framework/MetalSerializer
-       0x10ad98000 -        0x10adcc63e  com.apple.MTLSimDriver (382.5.3 - 382.5.3) <85A81F07-9E63-379D-8907-1BBECA30922E> /var/run/*/MTLSimDriver.framework/MTLSimDriver
-       0x10afc4000 -        0x10afca8ea  com.apple.QuickLook.axbundle (1.0 - 1.0) <9FAB3883-FCEF-38C7-B698-5813C0BEDFF3> /var/run/*/QuickLook
-       0x10afe8000 -        0x10afea5ae  com.apple.PrintKitUI.axbundle (1.0 - 1.0) <09216497-E65C-38FA-BA39-D4EA27EB1E30> /var/run/*/PrintKitUI
-       0x114bbc000 -        0x114bbd605  com.apple.AssistantServices.axbundle (1.0 - 1.0) <2D712CDD-711C-3CF4-A86F-3669611051E0> /var/run/*/AssistantServices
-       0x114be8000 -        0x114beb03d  com.apple.SpriteKit.axbundle (1.0 - 1.0) <CEEE1797-2566-3E94-B045-F9909892E303> /var/run/*/SpriteKit
-       0x115000000 -        0x11500aad2  com.apple.SafariServices.axbundle (1.0 - 1.0) <B8C5F61C-CDE7-3D64-A1B0-5A541B2039BE> /var/run/*/SafariServices
-       0x115034000 -        0x11503a3ee  com.apple.WebKit.axbundle (1.0 - 1.0) <D14B4DEF-5DD1-3B15-897F-D9E21A513A04> /var/run/*/WebKit
-       0x115074000 -        0x1150794cc  com.apple.TelephonyUIFramework.axbundle (1.0 - 1.0) <DD39E328-9376-3B57-8785-5C007FDB3F78> /var/run/*/TelephonyUIFramework
-       0x115094000 -        0x11509534e  com.apple.iTunesStoreFramework.axbundle (1.0 - 1.0) <DEBE6A25-AB91-3789-B3CC-395AB4644D60> /var/run/*/iTunesStoreFramework
-       0x1150b8000 -        0x1150becfd  com.apple.MediaPlayerFramework.axbundle (1.0 - 1.0) <417CD1C5-3852-3EC7-B1F4-8634CBB71191> /var/run/*/MediaPlayerFramework
-       0x1150dc000 -        0x1150e476f  com.apple.WebKitLegacy.axbundle (1.0 - 1.0) <F47086E4-0725-3FBD-B531-2BC4571A5EF8> /var/run/*/WebKitLegacy
-       0x115100000 -        0x1151035be  com.apple.TemplateKit.axbundle (1.0 - 1.0) <3E0F36A9-E403-3D4F-9915-025E5991B1F3> /var/run/*/TemplateKit
-       0x115118000 -        0x115119e4b  com.apple.BaseBoardUI.axbundle (1.0 - 1.0) <1BA7352D-71E8-3D41-83D3-9322A8285D69> /var/run/*/BaseBoardUI
-       0x11512c000 -        0x11512e2da  com.apple.ProxCardKit.axbundle (1.0 - 1.0) <51F1CAE1-375F-38E4-BF5B-E2720B3AF51D> /var/run/*/ProxCardKit
-       0x11521c000 -        0x11521d391  com.apple.MapKitSwiftUI.axbundle (1.0 - 1.0) <16762A5D-71B7-32A8-9193-9BA27E6463D7> /var/run/*/MapKitSwiftUI
-       0x115244000 -        0x1152604d5  com.apple.WebCore.axbundle (1.0 - 1.0) <EE91877E-2B02-33D7-9055-A7857ADBEBF1> /var/run/*/WebCore
-       0x115294000 -        0x115295db8  com.apple.SafariSharedUI.axbundle (1.0 - 1.0) <68098615-59AE-30F7-B24F-008B0208CF10> /var/run/*/SafariSharedUI
-       0x1152a8000 -        0x1152ac98b  com.apple.PhotosFramework.axbundle (1.0 - 1.0) <1AFCCD90-4124-38C3-B81A-9C1678171DD4> /var/run/*/PhotosFramework
-       0x1152c4000 -        0x1152c5e18  com.apple.PhotoLibraryServices.axbundle (1.0 - 1.0) <E55C4B0A-CAD4-3785-BEFC-CBA81E2B7F42> /var/run/*/PhotoLibraryServices
-       0x1152d8000 -        0x1152d9400  com.apple.SearchFoundation.axbundle (1.0 - 1.0) <44D5E974-3D41-3AED-9EEB-59A4CAE36EF1> /var/run/*/SearchFoundation
-       0x1152ec000 -        0x1152edefa  com.apple.RealityFoundation.axbundle (1.0 - 1.0) <CB7D035D-A9BB-32AF-AB7B-EE6B736B81FD> /var/run/*/RealityFoundation
-       0x115300000 -        0x115306159  com.apple.SpringBoardFoundation.axbundle (1.0 - 1.0) <CDB127A2-1159-31BA-9265-7BC667264821> /var/run/*/SpringBoardFoundation
-       0x115320000 -        0x115321a5a  com.apple.HelpKit.axbundle (1.0 - 1.0) <216FA574-F3C6-3DF7-877E-7822E57F3ECC> /var/run/*/HelpKit
-       0x115334000 -        0x115337477  com.apple.SceneKit.axbundle (1.0 - 1.0) <353940D7-4C0E-35AA-A9FF-03BBE93030B7> /var/run/*/SceneKit
-       0x11534c000 -        0x11534d255  com.apple.DocumentManager.axbundle (1.0 - 1.0) <31BFC0D1-F9F4-3E14-8E1A-EC68235B9229> /var/run/*/DocumentManager
-       0x115360000 -        0x115361f0f  com.apple.accessibility.SiriUICore (1.0 - 1) <658552CF-E279-3C12-9073-DC80B6F90D35> /var/run/*/SiriUICore
-       0x115374000 -        0x11537588f  com.apple.WebUI.axbundle (1.0 - 1.0) <CE671A25-9654-328C-9DDC-4018863DEEA3> /var/run/*/WebUI
-       0x115388000 -        0x11538982a  com.apple.CoverSheetKit.axbundle (1.0 - 1.0) <252EE6AA-4A94-37F0-8140-8C7A9FA93389> /var/run/*/CoverSheetKit
-       0x11539c000 -        0x11539da47  com.apple.SocialLayer.axbundle (1.0 - 1.0) <0FCA8F68-0D50-3424-ADDD-93C79C010C71> /var/run/*/SocialLayer
-       0x1153b0000 -        0x1153b1779  com.apple.SharedWithYouFramework.axbundle (1.0 - 1.0) <2DCEEF34-1A61-3E48-AD04-52CEAC3000A9> /var/run/*/SharedWithYouFramework
-       0x115ba8000 -        0x115baa437  com.apple.SocialFramework.axbundle (1.0 - 1.0) <70876E0D-E3DB-3C2F-90F2-3A8843723C63> /var/run/*/SocialFramework
-       0x115bc4000 -        0x1194c9e0b +HandyTools.debug.dylib (0) <E5AE4D56-2FFE-366F-8071-24E1E1BB0919> /Users/*/Library/Developer/CoreSimulator/Devices/DCDCF35C-0201-463A-89F5-A1BD72100DF3/data/Containers/Bundle/Application/E21E75FA-685D-4044-A1FE-20D029759F69/HandyTools.app/HandyTools.debug.dylib
-       0x11e3e0000 -        0x11e3e2d2d  com.apple.SharingUI.axbundle (1.0 - 1.0) <F9B1A141-2CA8-3128-90AA-EDF25BE422B2> /var/run/*/SharingUI
-       0x11ec00000 -        0x11ec09539  com.apple.PhotoLibraryFramework.axbundle (1.0 - 1.0) <D3025C19-646E-30AA-B9F5-9441E0B75323> /var/run/*/PhotoLibraryFramework
-       0x11ec2c000 -        0x11ec370d2  com.apple.AnnotationKit.axbundle (1.0 - 1.0) <A2BA53BF-3AF4-3682-B17F-C72916C84AA4> /var/run/*/AnnotationKit
-       0x11ec74000 -        0x11ec79296  com.apple.FileProviderOverride (4838.0.125 - 4838.0.125) <A73ED3A0-7555-3FD7-8FA4-32C325A7CA9F> /var/run/*/FileProvider.framework/OverrideBundles/FileProviderOverride.bundle/FileProviderOverride
-       0x11ec8c000 -        0x11ec8f1fa  com.apple.icloud.drive.fileprovider.override (1.0 - 5168.0.55) <F7655D9C-FE45-347E-B686-E23D82835906> /var/run/*/FileProvider.framework/OverrideBundles/iCloudDriveFileProviderOverride.bundle/iCloudDriveFileProviderOverride
-       0x11ed50000 -        0x11ee11c3d +libAppleEXR.dylib (1006) <20A54E6C-5790-34CF-8F16-C23F9DC7B9FF> /var/run/*/libAppleEXR.dylib
-       0x11eff4000 -        0x11f2730fc  com.apple.RawCamera.bundle (9.50.0 - 1821.22.1) <CF899DBA-B043-3E01-9CAB-CB37FD30A2AC> /var/run/*/RawCamera.bundle/RawCamera
-       0x1226fc000 -        0x1227115b5  com.apple.MobileSafariFramework.axbundle (1.0 - 1.0) <DB6B5013-3D91-3FA1-ADC7-DF49BBE9648D> /var/run/*/MobileSafariFramework
+       0x100e80000 -        0x100e8347f +com.tenzy.toolkit (1.2.65 - 1) <B2F68127-B98E-3023-8E18-48E6494D71B7> /Users/*/Library/Developer/CoreSimulator/Devices/DCDCF35C-0201-463A-89F5-A1BD72100DF3/data/Containers/Bundle/Application/B6C73973-198D-47B9-9031-9A170DC12125/HandyTools.app/HandyTools
+       0x100e90000 -        0x100ef7ffb +im.vector.opus-swift (0.8.0 - 3) <E09E77E8-EB16-301D-9A57-F0136F3B06D9> /Users/*/YbridOpus.framework/YbridOpus
+       0x100f10000 -        0x100f17ffb +im.vector.ogg-swift (0.8.0 - 7) <4C0A4D5D-4A3D-31FD-A1A2-5F6F4FCB3266> /Users/*/YbridOgg.framework/YbridOgg
+       0x100f3c000 -        0x100f9514b +dyld_sim (27062) <6FAE6738-0877-3F55-80B9-6AE42FCB8606> /var/run/*/dyld_sim
+       0x101030000 -        0x10103bd38  com.apple.Translation-SwiftUI (1.0 - 389.1) <81D21A34-FBDE-3A68-8819-23B716DAE4DC> /var/run/*/_Translation_SwiftUI.framework/_Translation_SwiftUI
+       0x101064000 -        0x1011236e3  dyld (1.0.0 - 27062) <D341DDCB-7969-3A9C-8E03-0CF4751398A9> /usr/lib/dyld
+       0x1011d0000 -        0x101213647 +libMainThreadChecker.dylib (64578.57.1) <E40A186A-8D7D-3029-B5CD-D42C967992C0> /var/run/*/libMainThreadChecker.dylib
+       0x101324000 -        0x1013603fb  libsystem_kernel.dylib (13432.1.9) <B07862D0-C2DE-3AED-898C-88190E38064E> /usr/lib/system/libsystem_kernel.dylib
+       0x101394000 -        0x1013a02cb  libsystem_pthread.dylib (553.0.1) <08833BEC-E49C-31B7-85FD-6EF2BAC2B425> /usr/lib/system/libsystem_pthread.dylib
+       0x1013d8000 -        0x1014713af +libRPAC.dylib (106) <9E5E76D4-EE4A-351C-BC5D-23A660225F0E> /var/run/*/libRPAC.dylib
+       0x101a8c000 -        0x101a95273  libsystem_platform.dylib (402.0.1.0.1) <284A4CD2-A934-3BA7-9277-47F5EF53D245> /usr/lib/system/libsystem_platform.dylib
+       0x101b4c000 -        0x101bc231a  com.apple.RoomPlan (2.17 - 15) <86352758-A1C6-3D2E-B9B0-A70EE871F549> /var/run/*/RoomPlan.framework/RoomPlan
+       0x101c98000 -        0x101ca003f +libobjc-trampolines.dylib (973.1) <12C7EC97-B630-3C56-B481-4EDB0606935E> /var/run/*/libobjc-trampolines.dylib
+       0x101cbc000 -        0x101cc59dd  com.apple.TranslationAPISupport (1.0 - 389.1) <BDAECC53-C68E-39BE-AF22-CCD9778D904F> /var/run/*/TranslationAPISupport.framework/TranslationAPISupport
+       0x102750000 -        0x1027571d3  com.apple.dt.AutomationMode (1.0 - 1) <275724A0-CE39-3DB8-92AA-49D66B9FF9E6> /var/run/*/AutomationMode.framework/AutomationMode
+       0x102798000 -        0x1027a1d57  com.apple.dt.XCTestSupport (27.0 - 25207.1) <E43E5A14-C8CD-3287-810D-06F6B10E8694> /var/run/*/XCTestSupport.framework/XCTestSupport
+       0x105688000 -        0x10568aab7  com.apple.GeoServices.axbundle (1.0 - 1.0) <CF5A5CB9-008F-3C41-8CC3-41000D91D06E> /var/run/*/GeoServices
+       0x1056bc000 -        0x1056e24d2  com.apple.dt.instruments.DTXConnectionServices (16.0 - 64578.160.1) <D411386A-2BA7-3C14-81E5-0E104131B552> /var/run/*/DTXConnectionServices.framework/DTXConnectionServices
+       0x105728000 -        0x10577c16f  com.apple.dt.XCTAutomationSupport (27.0 - 25207.1) <14BC2A20-5679-339C-BA39-69C8AB78B5CA> /var/run/*/XCTAutomationSupport.framework/XCTAutomationSupport
+       0x105c9c000 -        0x105cd401d  com.apple.accessibility.AccessibilityAudit (1.0 - 192.4) <03D9C233-0F23-35AD-810B-5FCDCCD4DC7B> /var/run/*/AccessibilityAudit.framework/AccessibilityAudit
+       0x105df8000 -        0x105e6569a  com.apple.UIUnderstanding (1.0 - 1) <B3568A35-F3BB-3D68-8A2B-0EBD292BDD19> /var/run/*/UIUnderstanding.framework/UIUnderstanding
+       0x106480000 -        0x1064871de  com.apple.CameraEditKitFramework.axbundle (1.0 - 1.0) <B9E9E5A3-E128-3CE6-850E-11F5CA8FE1F9> /var/run/*/CameraEditKitFramework
+       0x1064a0000 -        0x1064a1934  com.apple.StoreKitFramework.axbundle (1.0 - 1.0) <1ED239D4-DA65-3653-894E-51DD28746C00> /var/run/*/StoreKitFramework
+       0x106520000 -        0x106533079  com.apple.MapKitFramework.axbundle (1.0 - 1.0) <83973633-3462-384C-8016-EF9B81B16F63> /var/run/*/MapKitFramework
+       0x110554000 -        0x11058863e  com.apple.MTLSimDriver (382.5.3 - 382.5.3) <85A81F07-9E63-379D-8907-1BBECA30922E> /var/run/*/MTLSimDriver.framework/MTLSimDriver
+       0x1105e4000 -        0x110612167  com.apple.gpusw.MetalSerializer (1.0 - 1) <4719323B-FB04-3FEA-8D65-FA7B607660A6> /var/run/*/MetalSerializer.framework/MetalSerializer
+       0x111b28000 -        0x111b29420  com.apple.IntentsUI.axbundle (1.0 - 1.0) <87118679-61ED-3851-BE50-DBC5C4E3EEA8> /var/run/*/IntentsUI
+       0x111b3c000 -        0x111b3dbb2  com.apple.AuthenticationServices.axbundle (1.0 - 1.0) <3BBE022D-3286-31BE-B4BF-E3F563874BF0> /var/run/*/AuthenticationServices
+       0x111b5c000 -        0x111b6226a  com.apple.VisionKitCore.axbundle (1.0 - 1.0) <147E8D9B-C53A-3D2F-8DD5-055CD6685301> /var/run/*/VisionKitCore
+       0x111b7c000 -        0x111b815d8  com.apple.LinkPresentation.axbundle (1.0 - 1.0) <51B1A5EF-0E3F-3FE1-BE63-3B53B3694989> /var/run/*/LinkPresentation
+       0x111b98000 -        0x111b99a81  com.apple.FrontBoard.axbundle (1.0 - 1.0) <08BB1BF8-708C-336E-B389-57F1BBCE0B63> /var/run/*/FrontBoard
+       0x111bbc000 -        0x111bc28ea  com.apple.QuickLook.axbundle (1.0 - 1.0) <9FAB3883-FCEF-38C7-B698-5813C0BEDFF3> /var/run/*/QuickLook
+       0x111be0000 -        0x111be1912  com.apple.ARKit.axbundle (1.0 - 1.0) <A5253D10-0FD2-35E9-8A3B-0C19910AFAD0> /var/run/*/ARKit
+       0x111bf4000 -        0x111bf563d  com.apple.FeedbackCore.axbundle (1.0 - 1.0) <9099C86B-52CE-364A-9B0D-8E7C69D43292> /var/run/*/FeedbackCore
+       0x111c0c000 -        0x111c0e5ae  com.apple.PrintKitUI.axbundle (1.0 - 1.0) <09216497-E65C-38FA-BA39-D4EA27EB1E30> /var/run/*/PrintKitUI
+       0x111c34000 -        0x111c495b5  com.apple.MobileSafariFramework.axbundle (1.0 - 1.0) <DB6B5013-3D91-3FA1-ADC7-DF49BBE9648D> /var/run/*/MobileSafariFramework
+       0x111c88000 -        0x111c89605  com.apple.AssistantServices.axbundle (1.0 - 1.0) <2D712CDD-711C-3CF4-A86F-3669611051E0> /var/run/*/AssistantServices
+       0x111c9c000 -        0x111c9d34e  com.apple.iTunesStoreFramework.axbundle (1.0 - 1.0) <DEBE6A25-AB91-3789-B3CC-395AB4644D60> /var/run/*/iTunesStoreFramework
+       0x111cbc000 -        0x111cc6ad2  com.apple.SafariServices.axbundle (1.0 - 1.0) <B8C5F61C-CDE7-3D64-A1B0-5A541B2039BE> /var/run/*/SafariServices
+       0x111cf0000 -        0x111cf63ee  com.apple.WebKit.axbundle (1.0 - 1.0) <D14B4DEF-5DD1-3B15-897F-D9E21A513A04> /var/run/*/WebKit
+       0x111d10000 -        0x111d1303d  com.apple.SpriteKit.axbundle (1.0 - 1.0) <CEEE1797-2566-3E94-B045-F9909892E303> /var/run/*/SpriteKit
+       0x111d28000 -        0x111d2d4cc  com.apple.TelephonyUIFramework.axbundle (1.0 - 1.0) <DD39E328-9376-3B57-8785-5C007FDB3F78> /var/run/*/TelephonyUIFramework
+       0x111d48000 -        0x111d49e4b  com.apple.BaseBoardUI.axbundle (1.0 - 1.0) <1BA7352D-71E8-3D41-83D3-9322A8285D69> /var/run/*/BaseBoardUI
+       0x111d6c000 -        0x111d72cfd  com.apple.MediaPlayerFramework.axbundle (1.0 - 1.0) <417CD1C5-3852-3EC7-B1F4-8634CBB71191> /var/run/*/MediaPlayerFramework
+       0x111d90000 -        0x111d9876f  com.apple.WebKitLegacy.axbundle (1.0 - 1.0) <F47086E4-0725-3FBD-B531-2BC4571A5EF8> /var/run/*/WebKitLegacy
+       0x111db4000 -        0x111db75be  com.apple.TemplateKit.axbundle (1.0 - 1.0) <3E0F36A9-E403-3D4F-9915-025E5991B1F3> /var/run/*/TemplateKit
+       0x111dcc000 -        0x111dcd391  com.apple.MapKitSwiftUI.axbundle (1.0 - 1.0) <16762A5D-71B7-32A8-9193-9BA27E6463D7> /var/run/*/MapKitSwiftUI
+       0x111de4000 -        0x111de62da  com.apple.ProxCardKit.axbundle (1.0 - 1.0) <51F1CAE1-375F-38E4-BF5B-E2720B3AF51D> /var/run/*/ProxCardKit
+       0x111dfc000 -        0x111dfddb8  com.apple.SafariSharedUI.axbundle (1.0 - 1.0) <68098615-59AE-30F7-B24F-008B0208CF10> /var/run/*/SafariSharedUI
+       0x111e10000 -        0x111e11e18  com.apple.PhotoLibraryServices.axbundle (1.0 - 1.0) <E55C4B0A-CAD4-3785-BEFC-CBA81E2B7F42> /var/run/*/PhotoLibraryServices
+       0x111e30000 -        0x11574438f +HandyTools.debug.dylib (0) <E0AB920B-CF7B-36E3-BDF3-61726DE8869A> /Users/*/Library/Developer/CoreSimulator/Devices/DCDCF35C-0201-463A-89F5-A1BD72100DF3/data/Containers/Bundle/Application/B6C73973-198D-47B9-9031-9A170DC12125/HandyTools.app/HandyTools.debug.dylib
+       0x122630000 -        0x122631400  com.apple.SearchFoundation.axbundle (1.0 - 1.0) <44D5E974-3D41-3AED-9EEB-59A4CAE36EF1> /var/run/*/SearchFoundation
+       0x122648000 -        0x12264b425  com.apple.RealityKit.axbundle (1.0 - 1.0) <55F922E0-BCF7-30E2-A661-E155A25E6FA5> /var/run/*/RealityKit
+       0x122660000 -        0x12266498b  com.apple.PhotosFramework.axbundle (1.0 - 1.0) <1AFCCD90-4124-38C3-B81A-9C1678171DD4> /var/run/*/PhotosFramework
+       0x12269c000 -        0x1226b84d5  com.apple.WebCore.axbundle (1.0 - 1.0) <EE91877E-2B02-33D7-9055-A7857ADBEBF1> /var/run/*/WebCore
+       0x1226ec000 -        0x1226edefa  com.apple.RealityFoundation.axbundle (1.0 - 1.0) <CB7D035D-A9BB-32AF-AB7B-EE6B736B81FD> /var/run/*/RealityFoundation
+       0x122700000 -        0x122701a5a  com.apple.HelpKit.axbundle (1.0 - 1.0) <216FA574-F3C6-3DF7-877E-7822E57F3ECC> /var/run/*/HelpKit
+       0x122720000 -        0x122726159  com.apple.SpringBoardFoundation.axbundle (1.0 - 1.0) <CDB127A2-1159-31BA-9265-7BC667264821> /var/run/*/SpringBoardFoundation
+       0x122740000 -        0x122741255  com.apple.DocumentManager.axbundle (1.0 - 1.0) <31BFC0D1-F9F4-3E14-8E1A-EC68235B9229> /var/run/*/DocumentManager
+       0x122758000 -        0x12275b477  com.apple.SceneKit.axbundle (1.0 - 1.0) <353940D7-4C0E-35AA-A9FF-03BBE93030B7> /var/run/*/SceneKit
+       0x122770000 -        0x122771f0f  com.apple.accessibility.SiriUICore (1.0 - 1) <658552CF-E279-3C12-9073-DC80B6F90D35> /var/run/*/SiriUICore
+       0x122784000 -        0x12278588f  com.apple.WebUI.axbundle (1.0 - 1.0) <CE671A25-9654-328C-9DDC-4018863DEEA3> /var/run/*/WebUI
+       0x122798000 -        0x12279982a  com.apple.CoverSheetKit.axbundle (1.0 - 1.0) <252EE6AA-4A94-37F0-8140-8C7A9FA93389> /var/run/*/CoverSheetKit
+       0x1227ac000 -        0x1227ada47  com.apple.SocialLayer.axbundle (1.0 - 1.0) <0FCA8F68-0D50-3424-ADDD-93C79C010C71> /var/run/*/SocialLayer
+       0x1227c0000 -        0x1227c1779  com.apple.SharedWithYouFramework.axbundle (1.0 - 1.0) <2DCEEF34-1A61-3E48-AD04-52CEAC3000A9> /var/run/*/SharedWithYouFramework
+       0x12327c000 -        0x123285539  com.apple.PhotoLibraryFramework.axbundle (1.0 - 1.0) <D3025C19-646E-30AA-B9F5-9441E0B75323> /var/run/*/PhotoLibraryFramework
+       0x1232a8000 -        0x1232b30d2  com.apple.AnnotationKit.axbundle (1.0 - 1.0) <A2BA53BF-3AF4-3682-B17F-C72916C84AA4> /var/run/*/AnnotationKit
+       0x1232d8000 -        0x1232da437  com.apple.SocialFramework.axbundle (1.0 - 1.0) <70876E0D-E3DB-3C2F-90F2-3A8843723C63> /var/run/*/SocialFramework
        0x1c0058000 -        0x1c0092b0b +libobjc.A.dylib (973.1) <BE39D4B4-E739-3435-A06F-6BA0855C8458> /Volumes/*/libobjc.A.dylib
        0x1c0093000 -        0x1c0093e6f +libobjcMsgSend.dylib (973.1) <4B26CB30-9249-35DA-8B1D-EA06587D2E51> /Volumes/*/libobjcMsgSend.dylib
        0x1c0094000 -        0x1c00b2f53 +libdyld.dylib (27062) <26BF0332-DBD3-381A-A6A8-F37828E4D574> /Volumes/*/libdyld.dylib
@@ -659,7 +629,6 @@ Binary Images:
        0x1caa0a000 -        0x1cab49593 +CoreUtils (900.58) <11CB5956-EF39-32C6-BD2E-D3EE3A253573> /Volumes/*/CoreUtils.framework/CoreUtils
        0x1cab4a000 -        0x1cac6d1af +ChronoServices (749.0.2) <F4B56003-EDA9-3EAD-9F9B-BE39688A3E3E> /Volumes/*/ChronoServices.framework/ChronoServices
        0x1cac6e000 -        0x1cae7cbcf +DesignLibrary (8.0.84.1.103) <4C701D35-FA1D-3920-8611-C230CEC53CAD> /Volumes/*/DesignLibrary.framework/DesignLibrary
-       0x1cae7d000 -        0x1cae85017 +TextInputUI (3048) <21291E60-F7E1-30E2-9468-F54AFF7AB228> /Volumes/*/TextInputUI
        0x1cae86000 -        0x1caed6f5f +RunningBoardServices (1080) <B08D2CFC-3162-39AC-92AB-0FD4D965F599> /Volumes/*/RunningBoardServices.framework/RunningBoardServices
        0x1caed8000 -        0x1cb430ceb +AppleMediaServices (10.0.60.2.4) <07DDA970-34B9-3B1C-ADC9-4BF26FCC47E8> /Volumes/*/AppleMediaServices.framework/AppleMediaServices
        0x1cb431000 -        0x1cb77ebcb +CFNetwork (3896.100.1.2.1) <DEA675C8-69EC-3F33-8C59-4AE8F4ACFA2E> /Volumes/*/CFNetwork.framework/CFNetwork
@@ -685,7 +654,6 @@ Binary Images:
        0x1d16ab000 -        0x1d1774ecb +BaseBoard (827) <0EEB2DC1-47BB-3648-84FD-ED0C171B8E41> /Volumes/*/BaseBoard.framework/BaseBoard
        0x1d1775000 -        0x1d180efdf +BoardServices (827) <FAEC8C54-514B-3909-9F43-A4829F7381C3> /Volumes/*/BoardServices.framework/BoardServices
        0x1d1811000 -        0x1d181e1fb +WritingTools (149.104) <CDDD5CCC-47EF-3DF0-92DD-49E9F734CF0C> /Volumes/*/WritingTools.framework/WritingTools
-       0x1d181f000 -        0x1d1945627 +TextInputUI (9127.0.84.1.113) <B4A7BC66-DA17-3344-901D-A677E52BD032> /Volumes/*/TextInputUI.framework/TextInputUI
        0x1d1a0a000 -        0x1d1aba42f +Combine (3023) <5C1767B6-4ACA-3ADE-8B70-A84DB311720D> /Volumes/*/Combine.framework/Combine
        0x1d1abb000 -        0x1d206e0b7 +HealthKit (7027.0.72.2.7) <F6DE83F6-FFA0-3A01-9508-FD4FFC8FC06A> /Volumes/*/HealthKit.framework/HealthKit
        0x1d206f000 -        0x1d209a717 +PairedDeviceRegistry (1075.1.4) <FC933A40-699D-378A-A419-513A466286B6> /Volumes/*/PairedDeviceRegistry.framework/PairedDeviceRegistry
@@ -930,7 +898,6 @@ Binary Images:
        0x1fa51c000 -        0x1fa59e42b +ClockKit (2483.523.0.4) <354670FC-86A0-39C9-A04E-944D57A0D2CF> /Volumes/*/ClockKit.framework/ClockKit
        0x1fa59f000 -        0x1fa7171db +TeaFoundation (1478.1) <5F93979C-E571-3DB6-85F5-ADC9DCF5769C> /Volumes/*/TeaFoundation.framework/TeaFoundation
        0x1fc049000 -        0x1fc0671df +libswiftCoreLocation.dylib (57) <C1CDAC6C-9EAC-3248-A444-8734D4317287> /Volumes/*/libswiftCoreLocation.dylib
-       0x1fc068000 -        0x1fc10300b +SharingUI (2131.10.1.2.11) <4316415F-412E-3B04-8D2A-E6DC54052DB5> /Volumes/*/SharingUI.framework/SharingUI
        0x1fc104000 -        0x1fc114ae3 +Symbols (204) <B7C9BAF5-1CDD-3C32-8AA0-B4EBC89EA9FC> /Volumes/*/Symbols.framework/Symbols
        0x1fc118000 -        0x1fc4f21cb +PencilKit (616.100) <7C881CF1-5EAE-340F-981D-BC9FB36EA6E3> /Volumes/*/PencilKit.framework/PencilKit
        0x1fc748000 -        0x1fc96d69b +WeatherDaemon (1454.1) <D9C6233A-AFAD-3958-BC66-5387CB21DE8E> /Volumes/*/WeatherDaemon.framework/WeatherDaemon
@@ -939,7 +906,6 @@ Binary Images:
        0x1fca30000 -        0x1fcb707a7 +CoreSymbolication (64578.82.1) <13248E3A-A627-38F8-8005-6A815D4BA4E0> /Volumes/*/CoreSymbolication.framework/CoreSymbolication
        0x1fcb71000 -        0x1fcd06fa7 +ReplicatorEngine (176) <6AB2B2BE-95B3-3BC1-865A-BEA2C1F0CA89> /Volumes/*/ReplicatorEngine.framework/ReplicatorEngine
        0x1fcd07000 -        0x1fcd1ae03 +AudioAnalytics (300) <C6E25A2D-D92D-3FE4-8410-E93E7A8491D1> /Volumes/*/AudioAnalytics.framework/AudioAnalytics
-       0x1fcd1b000 -        0x1fcd6595b +SetupAssistant (5411.101) <EEB6043A-2FB8-30AE-9713-DB4C4B287CEE> /Volumes/*/SetupAssistant.framework/SetupAssistant
        0x1fcd66000 -        0x1fce2e5a3 +TipsCore (866) <61681912-EC54-33CF-A189-36986FE85346> /Volumes/*/TipsCore.framework/TipsCore
        0x1fced0000 -        0x1fcfa897b +PegasusKit (3600.56.26.11.2) <21E677FC-8475-31A8-9FC9-6E46BF5C82C0> /Volumes/*/PegasusKit.framework/PegasusKit
        0x1fcfa9000 -        0x1fd04284b +SPOwner (449.30.6.14.26) <7EFA4F77-D970-31B1-AF8A-6DC458C004C3> /Volumes/*/SPOwner.framework/SPOwner
@@ -966,7 +932,6 @@ Binary Images:
        0x1fed7a000 -        0x1fee3eb93 +DeviceConfiguration (29.2.6) <7FE72004-D67B-3CA0-ACD1-5103DC4B902E> /Volumes/*/DeviceConfiguration.framework/DeviceConfiguration
        0x1ff17d000 -        0x1ff22609b +HMFoundation (1493.1.5.1.1) <F87C6DA3-DB88-34CF-B06B-6C609C5E637D> /Volumes/*/HMFoundation.framework/HMFoundation
        0x1ff2c5000 -        0x1ff3011d7 +BannerKit (169.0.2) <CF872162-28DF-378E-8F2C-A0A516E905D2> /Volumes/*/BannerKit.framework/BannerKit
-       0x1ff334000 -        0x1ff3ab247 +CallIntelligence (153.100.1.2.29) <BE848051-E502-3A21-8D66-4E5CEDC5E044> /Volumes/*/CallIntelligence.framework/CallIntelligence
        0x1ff3af000 -        0x1ff4352ef +EmailFoundation (3901.100.1.2.14) <1008A5FE-6D32-3D59-936A-49885746D5C4> /Volumes/*/EmailFoundation.framework/EmailFoundation
        0x1ffc96000 -        0x1ffd2dbc7 +CalendarDaemon (1246) <5EAE67D1-9AC2-3753-9622-CED9976ABD1E> /Volumes/*/CalendarDaemon.framework/CalendarDaemon
        0x1ffd2e000 -        0x1ffe5254b +Email (3901.100.1.2.14) <564E3BB2-A36B-381F-9DB2-C3BC4B9D13AD> /Volumes/*/Email.framework/Email
@@ -1013,7 +978,6 @@ Binary Images:
        0x2085d7000 -        0x208887947 +CopresenceCore (303.100.1) <997D16A8-2697-38F3-9FBA-E929CF5C2726> /Volumes/*/CopresenceCore.framework/CopresenceCore
        0x208888000 -        0x2089b359f +GameController (14.0.24) <03F0974A-B763-3847-BF09-A98458C53177> /Volumes/*/GameController.framework/GameController
        0x2089b4000 -        0x208a3780f +GameControllerFoundation (14.0.24) <334A1ECD-B9E5-3603-AE5F-90D662B30371> /Volumes/*/GameControllerFoundation.framework/GameControllerFoundation
-       0x208a38000 -        0x208a7027f +AutoFillUI (113) <F20017EA-106B-354A-B4AA-826871323209> /Volumes/*/AutoFillUI.framework/AutoFillUI
        0x208a71000 -        0x208a9c667 +RemoteTextInput (179) <5C42EF4E-C63F-3A19-9532-CB4A44187F4D> /Volumes/*/RemoteTextInput.framework/RemoteTextInput
        0x208a9d000 -        0x208b2bb5b +VectorSearch (53) <8F339C1B-2E29-31AA-804B-ED1188282550> /Volumes/*/VectorSearch.framework/VectorSearch
        0x208b2c000 -        0x208bf19f7 +ManagedSettings (304.2.7) <DD3729B8-E13C-3C7C-8C95-10B18504E24F> /Volumes/*/ManagedSettings.framework/ManagedSettings
@@ -1057,7 +1021,6 @@ Binary Images:
        0x21132f000 -        0x2114c35bb +LocalAuthenticationCore (2319.0.63) <A1B45331-95ED-3855-801D-09E3136445E5> /Volumes/*/LocalAuthenticationCore.framework/LocalAuthenticationCore
        0x2114c4000 -        0x2114f82fb +BiomeStorage (250.0.0.3) <23867156-BEA3-3A32-9FC1-F299205CB1F9> /Volumes/*/BiomeStorage.framework/BiomeStorage
        0x211577000 -        0x2115acc53 +CoreServicesStore (1517.0.1) <968404D7-CDA2-38EA-B3A1-F84087E96634> /Volumes/*/CoreServicesStore.framework/CoreServicesStore
-       0x2115ad000 -        0x2115ca5eb +WebPrivacy (58) <86CB655E-5B87-3FE7-A465-FC7D59134206> /Volumes/*/WebPrivacy.framework/WebPrivacy
        0x2115cd000 -        0x211914867 +EmailDaemon (3901.100.1.2.14) <B9309EED-FB0E-37B1-8F91-59C81893DCD8> /Volumes/*/EmailDaemon.framework/EmailDaemon
        0x211a50000 -        0x211a886f7 +libsystem_containermanager.dylib (833.0.8.0.1) <061AE9E3-059B-3341-80AE-3B9076733C6C> /Volumes/*/libsystem_containermanager.dylib
        0x211a89000 -        0x211b8ea67 +CoreBluetooth (2700.51.1.3) <49D562E8-B9DA-3667-9431-2CD85668B88C> /Volumes/*/CoreBluetooth.framework/CoreBluetooth
@@ -1081,7 +1044,6 @@ Binary Images:
        0x2172e3000 -        0x217310be3 +OctagonTrust (62460.2.3) <41AF8DE7-C057-3222-9D5B-02735567DF05> /Volumes/*/OctagonTrust.framework/OctagonTrust
        0x217315000 -        0x21750bed7 +DesktopServicesPriv (1857) <FA176426-853F-38D9-A499-110524E52AC0> /Volumes/*/DesktopServicesPriv.framework/DesktopServicesPriv
        0x21b235000 -        0x21b274a9f +QuickLookThumbnailing (218) <0E167085-FB5D-3BD5-9E10-6286FA05E17D> /Volumes/*/QuickLookThumbnailing.framework/QuickLookThumbnailing
-       0x21b275000 -        0x21b34a067 +CommunicationsUICore (153.100.1.2.29) <B614E0CF-9AEB-3529-B97E-D3C0B1A45EE0> /Volumes/*/CommunicationsUICore.framework/CommunicationsUICore
        0x21b354000 -        0x21b36bd87 +SharedWithYouCore (217.100.1) <BD66E54D-EE0B-378A-85D1-97D1552A25AE> /Volumes/*/SharedWithYouCore.framework/SharedWithYouCore
        0x21d274000 -        0x21d3bc77b +ManagedBackgroundAssetsHelper (2.0.35.1) <3C4B5F39-E53E-3D19-89EA-57CD15E37A10> /Volumes/*/ManagedBackgroundAssetsHelper.framework/ManagedBackgroundAssetsHelper
        0x21e11e000 -        0x21e15636f +WebUI (625.1.29.10.29) <6EE6B2C1-E3A6-3071-8014-E5C31F097CC4> /Volumes/*/WebUI.framework/WebUI
@@ -1279,7 +1241,6 @@ Binary Images:
        0x24ae33000 -        0x24ae85c5b +AssistantActionSuggestion (671.0.2.0.1) <ED51654A-E95A-375E-8C95-FB1856CE162B> /Volumes/*/AssistantActionSuggestion.framework/AssistantActionSuggestion
        0x24aeac000 -        0x24aeb5157 +AudioDataAnalysis (881.117.20) <52FD6205-2EFB-36AC-A47D-E191D1A3EC25> /Volumes/*/AudioDataAnalysis.framework/AudioDataAnalysis
        0x24aeb6000 -        0x24af924b3 +AuthenticationServicesCore (625.1.29.10.29) <4987129D-338D-3B90-A939-E59060EAD14B> /Volumes/*/AuthenticationServicesCore.framework/AuthenticationServicesCore
-       0x24af93000 -        0x24af9e0cb +AutoFillCore (43) <58EDBB6C-EB78-3812-984F-E34627725A99> /Volumes/*/AutoFillCore.framework/AutoFillCore
        0x24af9f000 -        0x24afa456f +AutoUnlock (2131.10.1.2.11) <0A7EA384-D9A2-3476-989D-E663CF03D9A0> /Volumes/*/AutoUnlock.framework/AutoUnlock
        0x24afa5000 -        0x24afa757f +AvailabilityKit (154.100.1) <26476705-8BB1-3DBA-BC5B-FDCBE5CFFEC8> /Volumes/*/AvailabilityKit.framework/AvailabilityKit
        0x24afe9000 -        0x24afee003 +BiomeSync (250.0.0.3) <BE72321F-F3F5-366E-B55C-95ED1035C2AA> /Volumes/*/BiomeSync.framework/BiomeSync
@@ -1373,7 +1334,6 @@ Binary Images:
        0x24d2ab000 -        0x24d2b8e67 +EnhancedLoggingState (105) <9935F64B-D2AE-39B3-B6C3-9AA68B62C31A> /Volumes/*/EnhancedLoggingState.framework/EnhancedLoggingState
        0x24d4a7000 -        0x24d4a75f7 +FTAWD (1138.100.1) <F7CCE5D9-FBF2-3983-9A76-C5EAA968EB44> /Volumes/*/FTAWD.framework/FTAWD
        0x24d4a8000 -        0x24d4aab23 +FTClientServices (2003.100.1.2.1) <34BEAFD7-919A-3DDF-BA14-67CFA58EF2DF> /Volumes/*/FTClientServices.framework/FTClientServices
-       0x24d4ab000 -        0x24d4b5e67 +FaceTimeFeatureControl (153.100.1.2.29) <9791F844-B459-3845-98B4-8DC350E1CF02> /Volumes/*/FaceTimeFeatureControl.framework/FaceTimeFeatureControl
        0x24d4b6000 -        0x24d4b6fef +FaceTimeNameUtility (1620.100.1.2.24) <21D9B32B-3D6C-3177-97EC-9C0A4FD0605D> /Volumes/*/FaceTimeNameUtility.framework/FaceTimeNameUtility
        0x24d4bc000 -        0x24d4bc9ff +FeatureFlags (108) <8FB51120-2A7F-3C2A-ADB1-79F21E2BCA81> /Volumes/*/FeatureFlags.framework/FeatureFlags
        0x24d4bd000 -        0x24d4cc643 +FeatureFlagsSupport (108) <271277C5-4F50-3A81-B063-11F8987B14A4> /Volumes/*/FeatureFlagsSupport.framework/FeatureFlagsSupport
@@ -1512,7 +1472,6 @@ Binary Images:
        0x2572d3000 -        0x2572e5503 +ServicesAnalyticsKit (3.0.59) <1908F519-287C-37DC-BF20-C7003D3EA62E> /Volumes/*/ServicesAnalyticsKit.framework/ServicesAnalyticsKit
        0x2572e6000 -        0x257307d0b +SessionAssertion (312.100) <5EE0E1F0-757A-3FA4-B5BA-AF8776612A1E> /Volumes/*/SessionAssertion.framework/SessionAssertion
        0x25735a000 -        0x25736e73b +SettingsFoundation (2027.0.1) <A6452E41-4121-3F27-A89D-D2F372B0208B> /Volumes/*/SettingsFoundation.framework/SettingsFoundation
-       0x25736f000 -        0x257387447 +SetupAssistantSupport (567.101) <4B870E31-8A3A-3B38-94C1-BDFE005B4F9D> /Volumes/*/SetupAssistantSupport.framework/SetupAssistantSupport
        0x2573b5000 -        0x2573e1c2b +SetupKit (900.58) <319C2F57-C785-3920-8CE4-57A3F4692E51> /Volumes/*/SetupKit.framework/SetupKit
        0x257488000 -        0x2574a472f +SharedWebCredentials (1036.2) <3511EC63-20D6-328D-BE09-D3D106661C08> /Volumes/*/SharedWebCredentials.framework/SharedWebCredentials
        0x2574a5000 -        0x2574c28bf +ShazamCore (427.0.48) <FCF5D416-7D8E-3574-B743-9B634C0E6B35> /Volumes/*/ShazamCore.framework/ShazamCore
