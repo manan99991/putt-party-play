@@ -36,7 +36,11 @@ enum HomeStarters {
                       calendar: Calendar = .current) -> [Starter] {
         let list = pool.filter { known($0.id) && !skip.contains($0.id) }
         guard !list.isEmpty else { return [] }
-        let day = calendar.ordinality(of: .day, in: .era, for: date) ?? 0
+        // The calendar day number, counted from the date's own year/month/day so the picks stay the same all day in
+        // every time zone (5 Dec: ordinality(of:in: .era) flipped at UTC midnight on a Central-time Mac).
+        let ymd = calendar.dateComponents([.year, .month, .day], from: date)
+        var utc = Calendar(identifier: .gregorian); utc.timeZone = TimeZone(identifier: "UTC")!
+        let day = utc.date(from: ymd).map { Int($0.timeIntervalSince1970 / 86_400) } ?? 0
         let start = (day * count) % list.count
         return (0..<min(count, list.count)).map { list[(start + $0) % list.count] }
     }
