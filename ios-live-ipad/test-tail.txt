@@ -1,17 +1,3 @@
-    t =     2.83s                 Setting up automation session
-    t =    12.01s                 Wait for com.tenzy.toolkit to idle
-<unknown>:0: warning: -[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender] : Update the Info.plist: 1) `UIRequiresFullScreen` will soon be ignored. 2) Support for all orientations will soon be required.
-    t =    18.51s         Wait for com.tenzy.toolkit to become Running Foreground
-    t =    18.52s         Waiting 10.0s for TextField (First Match) to exist
-    t =    19.57s             Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
-    t =    19.57s                 Checking existence of `TextField (First Match)`
-    t =    21.45s         Tap TextField (First Match)
-    t =    21.45s             Wait for com.tenzy.toolkit to idle
-    t =    21.75s             Find the TextField (First Match)
-    t =    21.93s             Check for interrupting elements affecting "describe-field" TextField
-    t =    22.41s                 Wait for com.apple.springboard to idle
-    t =    22.48s             Synthesize event
-    t =    23.26s             Wait for com.tenzy.toolkit to idle
     t =    35.67s         Type 'pdf' into "describe-field" TextField
     t =    35.67s             Wait for com.tenzy.toolkit to idle
     t =    39.43s             Find the "describe-field" TextField
@@ -38,3 +24,17 @@ Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-05 18:52:40.934.
 	 Executed 11 tests, with 2 failures (0 unexpected) in 2536.429 (2536.606) seconds
 Test Suite 'Selected tests' failed at 2026-12-05 18:52:40.934.
 	 Executed 11 tests, with 2 failures (0 unexpected) in 2536.429 (2536.610) seconds
+2026-12-05 18:54:23.541 xcodebuild[5323:22999] [MT] IDETestOperationsObserverDebug: 2694.601 elapsed -- Testing started completed.
+2026-12-05 18:54:23.541 xcodebuild[5323:22999] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-05 18:54:23.541 xcodebuild[5323:22999] [MT] IDETestOperationsObserverDebug: 2694.603 sec, +2694.603 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
+
+Failing tests:
+	ToolSmokeTests.testEveryToolOpensWithoutCrashingPart8()
+	ToolSmokeTests.testPaywallAndSettingsRender()
+
+** TEST EXECUTE FAILED **
+
+Testing started
