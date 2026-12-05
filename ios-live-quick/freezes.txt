@@ -3,3 +3,12 @@ SLOW| main thread busy at 01:00:09 (sample 2): 100% busy in: closure #1 in Celeb
 SLOW| main thread busy at 01:00:40 (sample 3): 100% busy in: system code only
 SLOW| main thread busy at 01:02:02 (sample 4): 76% busy in: system code only
 HANG| main thread stuck at 01:02:57 (sample 5): 77% busy in: system code only
+SLOW| main thread busy at 01:07:06 (sample 6): 100% busy in: system code only
+SLOW| main thread busy at 01:08:09 (sample 7): 95% busy in: system code only
+SLOW| main thread busy at 01:08:49 (sample 8): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance HomeView | implicit closure #2 in implicit closure #1 in variable initialization expression of TenzyApp._theme | ThemeManager.shared.unsafeMutableAddressor | one-time initialization function for shared
+SLOW| main thread busy at 01:09:26 (sample 9): 82% busy in: closure #1 in ScrubView.canvas(_:) | closure #1 in CameraButton.body.getter | static SampleAssets.photo(_:) | closure #1 in closure #1 in closure #1 in ScrubView.body.getter
+SLOW| main thread busy at 01:09:47 (sample 10): 78% busy in: closure #1 in FitSteps.body.getter | closure #1 in closure #1 in FitSteps.body.getter | closure #2 in BuilderView.homeBody.getter | BuilderView.homeFace(_:compact:)
+SLOW| main thread busy at 01:11:30 (sample 11): 97% busy in: system code only
+SLOW| main thread busy at 01:11:55 (sample 12): 92% busy in: system code only
+SLOW| main thread busy at 01:12:14 (sample 13): 75% busy in: system code only
+HANG| main thread stuck at 01:12:22 (sample 14): 52% busy in: system code only
