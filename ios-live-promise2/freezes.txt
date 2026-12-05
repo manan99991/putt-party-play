@@ -1,0 +1,2 @@
+SLOW| main thread busy at 18:54:30 (sample 1): 88% busy in: protocol witness for UIViewRepresentable.makeUIView(context:) in conformance PDFPreview | PDFPreview.makeUIView(context:) | PDFView.__allocating_init() | @nonobjc PDFView.init()
+SLOW| main thread busy at 18:54:47 (sample 2): 100% busy in: system code only
