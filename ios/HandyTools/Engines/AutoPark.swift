@@ -404,9 +404,11 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
     private func endDrive() {
         // A real drive (two minutes or more) goes into the drives list, for the mileage autorun.
         if tracking, let start = drivingSince, let last = lastDriving, last.timeIntervalSince(start) >= AutoParkRules.minDrive,
-           let from = route.first, let to = route.last {
-            DriveStore.add(DriveStore.Drive(start: start, end: last, fromLat: from.lat, fromLng: from.lng, toLat: to.lat, toLng: to.lng,
-                                            metres: AutoParkRules.driveMetres(route)))
+           route.count >= 2, let from = route.first, let to = route.last,
+           case let drive = DriveStore.Drive(start: start, end: last, fromLat: from.lat, fromLng: from.lng, toLat: to.lat, toLng: to.lng,
+                                             metres: AutoParkRules.driveMetres(route)),
+           DriveStore.isRealDrive(drive) {   // never a "drive" that starts and ends in the same place
+            DriveStore.add(drive)
             Task { @MainActor in await SmartRunAlerts.ready(.drives, count: SmartRunStore.shared.waitingCount(.drives)) }
         }
         FixLog.flush()

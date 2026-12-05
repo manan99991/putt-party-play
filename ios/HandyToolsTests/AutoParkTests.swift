@@ -184,4 +184,17 @@ final class AutoParkTests: XCTestCase {
         XCTAssertFalse(R.restsAtHome(tracking: false, stillFor: 25 * 60, distanceToHome: 900), "away from home it keeps watching")
         XCTAssertFalse(R.restsAtHome(tracking: false, stillFor: 25 * 60, distanceToHome: nil), "home not known yet: keep watching")
     }
+
+    /// 5 Dec (Manan): drives were logged that began and ended at the same address. A drive must end 400 m away, or be
+    /// a round trip of a mile or more.
+    func testADriveThatEndsWhereItStartedIsNotLogged() {
+        func d(_ toLat: Double, _ metres: Double) -> DriveStore.Drive {
+            DriveStore.Drive(start: Date(), end: Date(), fromLat: 41.7508, fromLng: -88.1535, toLat: toLat, toLng: -88.1535, metres: metres)
+        }
+        XCTAssertFalse(DriveStore.isRealDrive(d(41.7508, 350)), "jitter in place")
+        XCTAssertFalse(DriveStore.isRealDrive(d(41.7510, 900)), "same spot, under a mile")
+        XCTAssertTrue(DriveStore.isRealDrive(d(41.7858, 6760)), "a real drive across town")
+        XCTAssertTrue(DriveStore.isRealDrive(d(41.7508, 8000)), "out and back home: a round trip")
+        XCTAssertEqual(DriveStore.kept([d(41.7508, 350), d(41.7858, 6760)], now: Date()).count, 1)
+    }
 }
