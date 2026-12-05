@@ -1,40 +1,40 @@
-    t =    88.60s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =    88.80s Checking existence of `"smartruns-note" StaticText`
-    t =    99.00s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =    99.14s Checking existence of `"smartruns-note" StaticText`
-    t =   109.34s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   109.49s Checking existence of `"smartruns-note" StaticText`
-    t =   119.70s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   119.86s Checking existence of `"smartruns-note" StaticText`
-    t =   130.06s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   130.21s Checking existence of `"smartruns-note" StaticText`
-    t =   140.41s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   140.68s Checking existence of `"smartruns-note" StaticText`
-    t =   150.89s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   151.06s Checking existence of `"smartruns-note" StaticText`
-    t =   161.27s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   192.33s Checking existence of `"smartrun-check-heavyVideos" Button` (retry 1)
-    t =   223.36s Checking existence of `"smartrun-check-heavyVideos" Button` (retry 2)
-<unknown>:0: error: -[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame] : Failed to get matching snapshots: Timed out while evaluating UI query.
-    t =   311.99s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' failed (324.234 seconds).
-Test Suite 'PromiseTests' failed at 2026-12-05 19:14:04.243.
-	 Executed 1 test, with 1 failure (0 unexpected) in 324.234 (324.294) seconds
-Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-05 19:14:04.244.
-	 Executed 1 test, with 1 failure (0 unexpected) in 324.234 (324.295) seconds
-Test Suite 'Selected tests' failed at 2026-12-05 19:14:04.244.
-	 Executed 1 test, with 1 failure (0 unexpected) in 324.234 (324.309) seconds
-2026-12-05 19:14:21.933441+0000 HandyToolsUITests-Runner[48834:138808] [Default] Xcode took 17.67 seconds to acknowledge that testing finished.
-2026-12-05 19:15:17.477 xcodebuild[47066:133769] [MT] IDETestOperationsObserverDebug: 434.492 elapsed -- Testing started completed.
-2026-12-05 19:15:17.491 xcodebuild[47066:133769] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-05 19:15:17.491 xcodebuild[47066:133769] [MT] IDETestOperationsObserverDebug: 434.492 sec, +434.492 sec -- end
-
-Test session results, code coverage, and logs:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
-
-Failing tests:
-	PromiseTests.testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame()
-
-** TEST EXECUTE FAILED **
-
-Testing started
+    t =    35.71s         Capturing element debug description
+    t =    36.36s     Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
+    t =    36.36s         Checking existence of `"seed-done" Any`
+    t =    36.41s Find the "smartrun-test-heavyVideos" Any
+    t =    36.78s Swipe up Target Application 'com.tenzy.toolkit'
+    t =    36.78s     Wait for com.tenzy.toolkit to idle
+    t =    36.78s     Find the Target Application 'com.tenzy.toolkit'
+    t =    36.90s     Check for interrupting elements affecting "Tenzy" Application
+    t =    37.11s     Synthesize event
+    t =    37.76s     Wait for com.tenzy.toolkit to idle
+    t =    39.86s Tap "smartrun-test-heavyVideos" Button
+    t =    39.86s     Wait for com.tenzy.toolkit to idle
+    t =    39.87s     Find the "smartrun-test-heavyVideos" Button
+    t =    39.98s     Check for interrupting elements affecting "smartrun-test-heavyVideos" Button
+    t =    41.77s     Synthesize event
+    t =    41.84s         Scroll element to visible
+    t =    41.85s         Find the "smartrun-test-heavyVideos" Button
+    t =    42.00s         Computed hit point {201, 694} after scrolling to visible
+    t =    42.30s     Wait for com.tenzy.toolkit to idle
+    t =    42.37s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    42.59s Checking existence of `"smartruns-note" StaticText`
+    t =    52.84s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    53.03s Checking existence of `"smartruns-note" StaticText`
+    t =    63.29s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    63.48s Checking existence of `"smartruns-note" StaticText`
+    t =    73.68s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    73.84s Checking existence of `"smartruns-note" StaticText`
+    t =    84.04s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    84.34s Checking existence of `"smartruns-note" StaticText`
+    t =    94.60s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    94.81s Checking existence of `"smartruns-note" StaticText`
+    t =   105.10s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   105.36s Checking existence of `"smartruns-note" StaticText`
+    t =   115.64s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   115.80s Checking existence of `"smartruns-note" StaticText`
+    t =   125.99s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   126.17s Checking existence of `"smartruns-note" StaticText`
+    t =   136.39s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   167.42s Checking existence of `"smartrun-check-heavyVideos" Button` (retry 1)
+    t =   198.46s Checking existence of `"smartrun-check-heavyVideos" Button` (retry 2)
