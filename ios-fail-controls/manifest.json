@@ -3,15 +3,24 @@
     "attachments" : [
       {
         "configurationName" : "Test Scheme Action",
-        "deviceId" : "DCDCF35C-0201-463A-89F5-A1BD72100DF3",
-        "deviceName" : "iPhone 17",
-        "exportedFileName" : "75004FD2-8EF8-44E0-B029-9192855D2FEC.mp4",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "B342F81D-E6F5-4565-BE21-497AB0A022C0.txt",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Screen Recording 2026-12-05 at 12.52.58 AM.mp4",
-        "timestamp" : 1796431978.284
+        "suggestedHumanReadableName" : "Spindump_0_08C67D85-C778-49CF-95C0-C94F011C475E.txt",
+        "timestamp" : 1796505106.123
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "8D950333-D24B-433F-B8A1-4FA63B8A7436.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-05 at 09.08.04 PM.mp4",
+        "timestamp" : 1796504884.436
       }
     ],
-    "testIdentifier" : "ToolControlsReachableTests/testNoToolControlIsCutOffAtTheRightEdgePart8()",
-    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsUITests/ToolControlsReachableTests/testNoToolControlIsCutOffAtTheRightEdgePart8"
+    "testIdentifier" : "ToolControlsReachableTests/testNoToolControlIsCutOffAtTheRightEdgePart3()",
+    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsUITests/ToolControlsReachableTests/testNoToolControlIsCutOffAtTheRightEdgePart3"
   }
 ]
