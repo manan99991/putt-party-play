@@ -122,6 +122,7 @@ offline, backgrounded. "Gracefully" is the bar: never a dead end, never a crash,
     the simulator, and can fail on a phone short of memory) the call throws and the others come back empty too. Run each
     on its own (5 Dec: business-card and receipt photos scored zero because the text read was lost with the classifier).
 40. Every CI housekeeping step on the Mac has a short time limit and can't fail the run: never walk ~/Library with du or
+41. Live progress (RunProgress, a store's progress) is observed only by the small view that draws it, never by a whole page. 5 Dec: the Build page observed RunProgress, so every 0.3 s tick of any export — even an autorun shrinking a video on another page — redrew the whole Build page, and on GitHub's slower Macs the main thread stayed busy 30 s+ (heavy-video autorun test, 3 tries).
     find (iCloud and privacy-protected folders stall it). 5 Dec: one cleanup sat 90 min and cancelled a whole test part.
 
 ---

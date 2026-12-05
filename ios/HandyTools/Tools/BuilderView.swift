@@ -2741,7 +2741,6 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
     @State private var mergedPDF: URL?
     @State private var progress = ""
     @State private var progressValue: Double = 0   // 0 = indeterminate
-    @ObservedObject private var runProgress = RunProgress.shared   // live fraction from deep engine work (transcription)
     @State private var outbox: Outbox?
     @State private var sending = false
     @State private var scanning = false
@@ -3032,8 +3031,10 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                     RunningOnVideoCard(url: v, goal: chain.name)
                 }
                 if busy {
-                    WorkingCard(tint: heroBlock.tint, icon: heroBlock.icon,
-                                value: runProgress.fraction ?? (progressValue > 0 ? progressValue : nil),
+                    // 5 Dec: the live fraction is read inside LiveWorkingCard, not here. Observed by BuilderView itself, every
+                    // 0.3 s tick of ANY export (an autorun shrinking a video, too) redrew the whole Build page, and on a slow
+                    // phone the main thread stayed busy for 30 s+.
+                    LiveWorkingCard(tint: heroBlock.tint, icon: heroBlock.icon, fallback: progressValue > 0 ? progressValue : nil,
                                 label: progress.isEmpty ? chain.steps.first.map { "\($0.block.title)…" } ?? "" : progress,
                                 note: "New picks wait until this is done.") {
                         runTask?.cancel(); runTask = nil
@@ -4336,3 +4337,17 @@ struct FitSteps<Content: View>: View {
     }
 }
 
+
+/// The Build page's working card, watching the engines' live progress by itself so a tick redraws only this card.
+private struct LiveWorkingCard: View {
+    var tint: Color
+    var icon: String
+    var fallback: Double?
+    var label: String
+    var note: String? = nil
+    var stop: (() -> Void)? = nil
+    @ObservedObject private var runProgress = RunProgress.shared
+    var body: some View {
+        WorkingCard(tint: tint, icon: icon, value: runProgress.fraction ?? fallback, label: label, note: note, stop: stop)
+    }
+}
