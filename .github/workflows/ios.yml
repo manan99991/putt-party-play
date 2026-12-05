@@ -296,6 +296,10 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: testbuild, path: ios }
       - name: Mac housekeeping (disk)
+        # 5 Dec: "du ~/Library/*" walked into iCloud/protected folders and sat for 90 min, so the whole part was
+        # cancelled with no test run. Cleanup is best-effort: never let it hold a part for more than a few minutes.
+        timeout-minutes: 5
+        continue-on-error: true
         run: |
           # 5 Dec: the Mac mini's disk filled mid-run and the runner itself crashed. Say what's using it, and clear
           # simulator and Xcode leftovers whenever less than 40 GB is free.
@@ -303,7 +307,6 @@ jobs:
           AVAIL=$(df -g / | awk 'NR==2{print $4}')
           if [ "${AVAIL:-999}" -lt 40 ]; then
             echo "::warning::only ${AVAIL} GB free on the Mac — clearing simulator and Xcode leftovers"
-            du -sh ~/Library/* /private/var/vm 2>/dev/null | sort -h | tail -8 || true
             xcrun simctl delete unavailable || true
             rm -rf ~/Library/Developer/Xcode/DerivedData ~/Library/Caches/com.apple.dt.* ~/Library/Logs/CoreSimulator/* 2>/dev/null || true
             df -h / | tail -1
@@ -476,6 +479,10 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: testbuild, path: ios }
       - name: Mac housekeeping (disk)
+        # 5 Dec: "du ~/Library/*" walked into iCloud/protected folders and sat for 90 min, so the whole part was
+        # cancelled with no test run. Cleanup is best-effort: never let it hold a part for more than a few minutes.
+        timeout-minutes: 5
+        continue-on-error: true
         run: |
           # 5 Dec: the Mac mini's disk filled mid-run and the runner itself crashed. Say what's using it, and clear
           # simulator and Xcode leftovers whenever less than 40 GB is free.
@@ -483,7 +490,6 @@ jobs:
           AVAIL=$(df -g / | awk 'NR==2{print $4}')
           if [ "${AVAIL:-999}" -lt 40 ]; then
             echo "::warning::only ${AVAIL} GB free on the Mac — clearing simulator and Xcode leftovers"
-            du -sh ~/Library/* /private/var/vm 2>/dev/null | sort -h | tail -8 || true
             xcrun simctl delete unavailable || true
             rm -rf ~/Library/Developer/Xcode/DerivedData ~/Library/Caches/com.apple.dt.* ~/Library/Logs/CoreSimulator/* 2>/dev/null || true
             df -h / | tail -1

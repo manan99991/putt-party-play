@@ -121,6 +121,8 @@ offline, backgrounded. "Gracefully" is the bar: never a dead end, never a crash,
 39. Never hand several Vision requests to one `perform([...])`: if one model can't load (the scene classifier can't in
     the simulator, and can fail on a phone short of memory) the call throws and the others come back empty too. Run each
     on its own (5 Dec: business-card and receipt photos scored zero because the text read was lost with the classifier).
+40. Every CI housekeeping step on the Mac has a short time limit and can't fail the run: never walk ~/Library with du or
+    find (iCloud and privacy-protected folders stall it). 5 Dec: one cleanup sat 90 min and cancelled a whole test part.
 
 ---
 
