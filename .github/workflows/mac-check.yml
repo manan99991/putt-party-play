@@ -7,18 +7,41 @@ on:
 jobs:
   check:
     runs-on: [self-hosted, tenzy-mac]
-    timeout-minutes: 120
+    timeout-minutes: 30
     steps:
-      - name: Get the iPhone simulator (once)
+      # 5 Dec: the Mac mini's disk hit 1 GB free mid-run and the runner crashed. Find what is using it.
+      # Every step is short and best-effort: a hung du must never hold the Mac.
+      - name: Disk overview
+        timeout-minutes: 3
+        continue-on-error: true
         run: |
-          xcodebuild -runFirstLaunch || true
-          xcrun simctl list runtimes | grep -q iOS || xcodebuild -downloadPlatform iOS
-      - name: What this Mac has
+          df -h / /System/Volumes/Data 2>/dev/null
+          tmutil listlocalsnapshots / 2>/dev/null | head || true
+          xcrun simctl runtime list 2>/dev/null || true
+          ls -d /Applications/Xcode*.app 2>/dev/null
+          ls ~ ; ls ~/Library/Developer 2>/dev/null
+          ps -axo pid,etime,command | grep -iE "Runner.Listener|xcodebuild|Simulator|unity" | grep -v grep | head -20 || true
+      - name: Biggest folders in home (outside Library)
+        timeout-minutes: 6
+        continue-on-error: true
         run: |
-          sw_vers; uname -m; sysctl -n hw.memsize
-          df -h / | tail -1
-          xcode-select -p || true
-          xcodebuild -version || echo "NO XCODE"
-          xcrun simctl list runtimes || true
-          xcrun simctl list devices available | head -40 || true
-          which brew ruby fastlane xcodegen python3 || true
+          cd ~
+          for d in $(ls -A | grep -vE '^(Library|\.Trash)$'); do du -xsk "$d" 2>/dev/null; done | sort -n | tail -15 | awk '{printf "%.1f GB  %s\n",$1/1048576,$2}'
+      - name: Biggest folders in ~/Library (skipping iCloud and protected ones)
+        timeout-minutes: 8
+        continue-on-error: true
+        run: |
+          cd ~/Library
+          for d in Developer Caches Logs "Application Support" Containers "Group Containers" Android Unity; do
+            [ -d "$d" ] && du -xsk "$d" 2>/dev/null
+          done | sort -n | awk -F'\t' '{printf "%.1f GB  %s\n",$1/1048576,$2}'
+          du -xsk ~/Library/Developer/* ~/Library/Caches/* 2>/dev/null | sort -n | tail -12 | awk -F'\t' '{printf "%.1f GB  %s\n",$1/1048576,$2}'
+      - name: Big system-side folders
+        timeout-minutes: 6
+        continue-on-error: true
+        run: |
+          for d in /Library/Developer /Applications /private/var/vm /private/var/folders /Users/Shared /opt/homebrew; do
+            [ -d "$d" ] && du -xsk "$d" 2>/dev/null
+          done | sort -n | awk -F'\t' '{printf "%.1f GB  %s\n",$1/1048576,$2}'
+          du -xsk /Library/Developer/CoreSimulator/* /Library/Developer/CoreSimulator/Volumes/* 2>/dev/null | sort -n | tail -10 | awk -F'\t' '{printf "%.1f GB  %s\n",$1/1048576,$2}'
+          find /private/var/folders -maxdepth 4 -size +1G 2>/dev/null | head -10 || true
