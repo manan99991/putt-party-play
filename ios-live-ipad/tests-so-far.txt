@@ -18,3 +18,7 @@ Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingP
 Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' started.
 Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' passed (44.446 seconds).
 Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' started.
+Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (334.187 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' started.
+<unknown>:0: error: -[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender] : Failed to launch <XCUIApplicationImpl: 0x105de0880 com.tenzy.toolkit at /Users/runner/work/putt-party-play/putt-party-play/ios/DD/Build/Products/Debug-iphonesimulator/HandyTools.app> via Xcode: Timed out while launching application via Xcode.
+Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' failed (311.786 seconds).
