@@ -37,20 +37,22 @@ enum AutomationGroups {
     static func isOneOff(_ id: String) -> Bool { id.contains("test") || id.hasPrefix("med-snooze") || id.hasPrefix("done-") }
 
     /// What can be set up next, each one tap to the tool that does it. Shown only for what isn't set yet.
+    /// Most powerful first (Manan, 5 Dec): a new person sees the eight that do the most for them — the brief that
+    /// pulls it all together, their own tools on a schedule, the phone watching itself — then the everyday ones.
     static let ideas: [(key: String, title: String, detail: String, icon: String, tool: String)] = [
-        ("med", "Medicine reminders", "A Taken button, refills, a nudge if you miss one", "pills.fill", "medreminder"),
         ("brief", "A morning brief", "Today's doses, bills, birthdays and weather in one note", "sun.max.fill", "brief"),
-        ("backup", "Back up my contacts every month", "A dated copy in Files, so a lost phone isn't lost contacts", "person.crop.circle.badge.checkmark", "contacts"),
-        ("bday", "Birthday reminders", "A day early, with a wish ready to send", "gift.fill", "contacts"),
-        ("bills", "Bill reminders", "Snap a bill; get told before it's due", "doc.text.fill", "sorted"),
-        ("smart", "Tell me when my phone fills up", "Screenshots piling up, space running low, big videos", "iphone.gen3", "cleaner"),
-        ("watch", "Watch a price", "Told when a price on a web page drops", "bell.badge.fill", "pricewatch"),
         ("tools", "Run one of my tools on a schedule", "e.g. 'scan my receipts every Friday at 6'", "square.stack.3d.up.fill", "builder"),
-        ("rest", "A bedtime nudge", "A wind-down reminder at the same time each night", "moon.zzz.fill", "rest"),
+        ("smart", "Tell me when my phone fills up", "Screenshots piling up, space running low, big videos", "iphone.gen3", "cleaner"),
+        ("bills", "Bill reminders", "Snap a bill; get told before it's due", "doc.text.fill", "sorted"),
+        ("med", "Medicine reminders", "A Taken button, refills, a nudge if you miss one", "pills.fill", "medreminder"),
+        ("bday", "Birthday reminders", "A day early, with a wish ready to send", "gift.fill", "contacts"),
         ("warranty", "Before a return or warranty ends", "Snap the receipt; told before the last day", "shield.lefthalf.filled", "warranty"),
         ("vault", "Before an ID or passport expires", "Told months ahead, so renewing is never a rush", "lock.doc.fill", "vault"),
-        ("diary", "An evening mood check-in", "One tap a day; see your good and bad weeks", "book.closed.fill", "daydiary"),
+        ("backup", "Back up my contacts every month", "A dated copy in Files, so a lost phone isn't lost contacts", "person.crop.circle.badge.checkmark", "contacts"),
+        ("watch", "Watch a price", "Told when a price on a web page drops", "bell.badge.fill", "pricewatch"),
         ("planner", "A plan for my day", "Each morning: what's on, what's due, what to do first", "list.bullet.clipboard", "planner"),
+        ("diary", "An evening mood check-in", "One tap a day; see your good and bad weeks", "book.closed.fill", "daydiary"),
+        ("rest", "A bedtime nudge", "A wind-down reminder at the same time each night", "moon.zzz.fill", "rest"),
     ]
 
     /// The tiles shown: what isn't set yet, eight at most and always an even number, so the two-column grid has no
