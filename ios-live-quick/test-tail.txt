@@ -1,40 +1,40 @@
-    t =    62.12s     Find the "goal-fun" Button
-    t =    63.18s     Check for interrupting elements affecting "goal-fun" Button
-    t =    63.46s     Synthesize event
-    t =    63.79s     Wait for com.tenzy.toolkit to idle
-    t =    67.30s Waiting 8.0s for Any (First Match) to exist
-<unknown>:0: warning: -[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp] : [Internal] Thread running at User-initiated quality-of-service class waiting on a lower QoS thread running at Utility quality-of-service class. Investigate ways to avoid priority inversions
-    t =    68.36s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =    68.36s         Checking existence of `Any (First Match)`
-    t =    68.86s Tap Any (First Match)
-    t =    68.86s     Wait for com.tenzy.toolkit to idle
-    t =    68.89s     Find the Any (First Match)
-    t =    69.61s     Check for interrupting elements affecting "guide-tool-sticker" Button
-    t =    70.03s     Synthesize event
-    t =    70.42s     Wait for com.tenzy.toolkit to idle
-    t =    76.67s Checking existence of `Button (First Match)`
-    t =    77.12s Find the Button (First Match)
-    t =    77.72s Tap "BackButton" Button
-    t =    77.72s     Wait for com.tenzy.toolkit to idle
-    t =    77.73s     Find the "BackButton" Button
-    t =    78.41s     Check for interrupting elements affecting "BackButton" Button
-    t =    78.63s     Synthesize event
-    t =    78.98s     Wait for com.tenzy.toolkit to idle
-    t =    80.35s Checking existence of `Button (First Match)`
-    t =    80.61s Find the Button (First Match)
-    t =    80.88s Tap "BackButton" Button
-    t =    80.88s     Wait for com.tenzy.toolkit to idle
-    t =    80.88s     Find the "BackButton" Button
-    t =    81.02s     Check for interrupting elements affecting "BackButton" Button
-    t =    81.14s     Synthesize event
-    t =    81.46s     Wait for com.tenzy.toolkit to idle
-    t =    82.85s Find the "goal-share" Any
-    t =    84.05s Waiting 10.0s for "goal-share" Button to exist
-    t =    85.10s     Checking `Expect predicate `existsNoRetry == 1` for object "goal-share" Button`
-    t =    85.10s         Checking existence of `"goal-share" Button`
-    t =    85.69s Tap "goal-share" Button
-    t =    85.69s     Wait for com.tenzy.toolkit to idle
-    t =    85.69s     Find the "goal-share" Button
-    t =    86.15s     Check for interrupting elements affecting "goal-share" Button
-    t =    86.30s     Synthesize event
-    t =    86.60s     Wait for com.tenzy.toolkit to idle
+Test Case '-[HandyToolsTests.PricingTests testHomesFrontRowIsMostlyFreeAndSaysWhichArePro]' started.
+Test Case '-[HandyToolsTests.PricingTests testHomesFrontRowIsMostlyFreeAndSaysWhichArePro]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.PricingTests testMostToolsArePro]' started.
+Test Case '-[HandyToolsTests.PricingTests testMostToolsArePro]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.PricingTests testTheFreeToolsPeopleAlreadyHadStayFree]' started.
+Test Case '-[HandyToolsTests.PricingTests testTheFreeToolsPeopleAlreadyHadStayFree]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.PricingTests testThePurchaseTermsSayEverythingAppleRequires]' started.
+Test Case '-[HandyToolsTests.PricingTests testThePurchaseTermsSayEverythingAppleRequires]' passed (0.001 seconds).
+Test Suite 'PricingTests' passed at 2026-12-05 02:23:51.803.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.072 (0.074) seconds
+Test Suite 'PrivatePhotoAccuracyTests' started at 2026-12-05 02:23:51.803.
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreRead]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PrivatePhotoAccuracyTests.swift:27: -[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreRead] : Test skipped - private photos not decrypted — runs in the accuracy job
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreRead]' skipped (0.003 seconds).
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreUnderstood]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PrivatePhotoAccuracyTests.swift:27: -[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreUnderstood] : Test skipped - private photos not decrypted — runs in the accuracy job
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreUnderstood]' skipped (0.002 seconds).
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testMenus]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PrivatePhotoAccuracyTests.swift:27: -[HandyToolsTests.PrivatePhotoAccuracyTests testMenus] : Test skipped - private photos not decrypted — runs in the accuracy job
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testMenus]' skipped (0.002 seconds).
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testPosters]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PrivatePhotoAccuracyTests.swift:27: -[HandyToolsTests.PrivatePhotoAccuracyTests testPosters] : Test skipped - private photos not decrypted — runs in the accuracy job
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testPosters]' skipped (0.002 seconds).
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testReceipts]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PrivatePhotoAccuracyTests.swift:27: -[HandyToolsTests.PrivatePhotoAccuracyTests testReceipts] : Test skipped - private photos not decrypted — runs in the accuracy job
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testReceipts]' skipped (0.003 seconds).
+Test Suite 'PrivatePhotoAccuracyTests' passed at 2026-12-05 02:23:51.832.
+	 Executed 5 tests, with 5 tests skipped and 0 failures (0 unexpected) in 0.011 (0.030) seconds
+Test Suite 'ProStepTests' started at 2026-12-05 02:23:51.833.
+Test Case '-[HandyToolsTests.ProStepTests testAToolNeedsProOnlyIfItUsesAProStep]' started.
+Test Case '-[HandyToolsTests.ProStepTests testAToolNeedsProOnlyIfItUsesAProStep]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ProStepTests testBasicStepsAreFreeAndTheRestArePro]' started.
+Test Case '-[HandyToolsTests.ProStepTests testBasicStepsAreFreeAndTheRestArePro]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ProStepTests testDescribedToolsGetCleanNames]' started.
+Test Case '-[HandyToolsTests.ProStepTests testDescribedToolsGetCleanNames]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ProStepTests testEveryBlockDeliversOrFailsGracefullyNeverDeadEnds]' started.
+2026-12-05 02:23:51.966052+0000 HandyTools[4714:60493] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 02:23:52.067155+0000 HandyTools[4714:60493] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 02:23:53.307988+0000 HandyTools[4714:60493] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 02:23:59.129015+0000 HandyTools[4714:64276] [] CVPixelBufferCreate returned err -6680. width 900, height 1500, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
