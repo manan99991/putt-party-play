@@ -1,40 +1,40 @@
-2026-12-05 19:20:02.586 xcodebuild[7129:25815] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-05 19:20:02.586 xcodebuild[7129:25815] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     2.04s         Setting up automation session
-    t =     6.93s         Wait for com.tenzy.toolkit to idle
-    t =     9.70s Waiting 30.0s for "Photo" Button to exist
-    t =    10.74s     Checking `Expect predicate `existsNoRetry == 1` for object "Photo" Button`
-    t =    10.74s         Checking existence of `"Photo" Button`
-    t =    10.80s Tap "Photo" Button
-    t =    10.80s     Wait for com.tenzy.toolkit to idle
-    t =    10.81s     Find the "Photo" Button
-    t =    10.83s     Check for interrupting elements affecting "Photo" Button
-    t =    10.88s     Synthesize event
-    t =    11.23s     Wait for com.tenzy.toolkit to idle
-    t =    11.23s Waiting 30.0s for "tool-camera" Button to exist
-    t =    12.26s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-camera" Button`
-    t =    12.27s         Checking existence of `"tool-camera" Button`
-    t =    12.29s Checking existence of `"tool-camera" Button`
-    t =    12.31s Find the "tool-camera" Button
-    t =    13.34s Tap "tool-camera" Button
-    t =    13.34s     Wait for com.tenzy.toolkit to idle
-    t =    13.34s     Find the "tool-camera" Button
-    t =    13.36s     Check for interrupting elements affecting "tool-camera" Button
-    t =    13.39s     Synthesize event
-    t =    13.72s     Wait for com.tenzy.toolkit to idle
-    t =    13.72s Checking existence of `"Original text" Button`
-    t =    13.80s Checking existence of `"Original text" StaticText`
-    t =    13.87s Checking existence of `"No text found in that photo." StaticText`
-    t =    15.96s Checking existence of `"Original text" Button`
-    t =    16.32s Tear Down
-Test Case '-[HandyToolsUITests.CameraButtonTests testTranslateReadsAPhotoItTook]' passed (18.993 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testVideoRecordsAClip]' started.
-    t =     0.00s Start Test at 2026-12-05 19:20:20.528
-    t =     0.04s Set Up
-    t =     0.04s Open com.tenzy.toolkit
-    t =     0.04s     Launch com.tenzy.toolkit
-    t =     0.04s         Terminate com.tenzy.toolkit:69077
-2026-12-05 19:20:23.579 xcodebuild[7129:25815] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-05 19:20:23.579 xcodebuild[7129:25815] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     3.99s         Setting up automation session
-    t =     8.75s         Wait for com.tenzy.toolkit to idle
+    t =    36.69s Waiting 90.0s for "What would you like to do?" StaticText to exist
+    t =    37.79s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    37.79s         Checking existence of `"What would you like to do?" StaticText`
+    t =    42.27s Terminate com.tenzy.toolkit:89306
+    t =    43.30s Open com.tenzy.toolkit
+    t =    43.30s     Launch com.tenzy.toolkit
+2026-12-05 19:29:13.723 xcodebuild[7129:25815] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 19:29:13.724 xcodebuild[7129:25815] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    45.00s         Setting up automation session
+    t =    51.00s         Wait for com.tenzy.toolkit to idle
+    t =    55.30s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    55.31s Waiting 90.0s for "What would you like to do?" StaticText to exist
+    t =    56.33s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    56.33s         Checking existence of `"What would you like to do?" StaticText`
+    t =    61.28s Terminate com.tenzy.toolkit:89706
+    t =    62.30s Open com.tenzy.toolkit
+    t =    62.30s     Launch com.tenzy.toolkit
+2026-12-05 19:29:32.727 xcodebuild[7129:25815] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 19:29:32.727 xcodebuild[7129:25815] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    63.34s         Setting up automation session
+    t =    71.94s         Wait for com.tenzy.toolkit to idle
+    t =    75.43s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    75.43s Waiting 90.0s for "What would you like to do?" StaticText to exist
+    t =    76.53s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    76.53s         Checking existence of `"What would you like to do?" StaticText`
+    t =    78.26s         Capturing element debug description
+    t =    78.48s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    78.48s         Checking existence of `"What would you like to do?" StaticText`
+    t =    78.61s         Capturing element debug description
+    t =    79.46s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    79.46s         Checking existence of `"What would you like to do?" StaticText`
+    t =    84.85s Terminate com.tenzy.toolkit:90238
+    t =    85.90s Tear Down
+Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' passed (86.046 seconds).
+Test Suite 'MultiPhotoTests' passed at 2026-12-05 19:29:56.455.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 203.335 (203.339) seconds
+Test Suite 'HandyToolsUITests.xctest' passed at 2026-12-05 19:29:56.461.
+	 Executed 21 tests, with 0 failures (0 unexpected) in 1291.314 (1291.365) seconds
+Test Suite 'Selected tests' passed at 2026-12-05 19:29:56.462.
+	 Executed 21 tests, with 0 failures (0 unexpected) in 1291.314 (1291.373) seconds
