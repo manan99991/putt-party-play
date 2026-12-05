@@ -1,40 +1,40 @@
-<unknown>:0: warning: -[HandyToolsUITests.CameraButtonTests testBeatReelRecordsAClipAndCutsAReel] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
-    t =    38.65s Waiting 30.0s for "reel-style-party" Button to exist
-    t =    39.69s     Checking `Expect predicate `existsNoRetry == 1` for object "reel-style-party" Button`
-    t =    39.69s         Checking existence of `"reel-style-party" Button`
-    t =    39.82s Checking existence of `"reel-style-party" Button`
-    t =    39.98s Find the "reel-style-party" Button
-    t =    41.17s Tap "reel-style-party" Button
-    t =    41.17s     Wait for com.tenzy.toolkit to idle
-    t =    41.18s     Find the "reel-style-party" Button
-    t =    41.28s     Check for interrupting elements affecting "reel-style-party" Button
-    t =    41.37s     Synthesize event
-    t =    41.76s     Wait for com.tenzy.toolkit to idle
-    t =    41.76s Waiting 30.0s for "reel-make" Button to exist
-    t =    42.80s     Checking `Expect predicate `existsNoRetry == 1` for object "reel-make" Button`
-    t =    42.80s         Checking existence of `"reel-make" Button`
-    t =    42.93s Checking existence of `"reel-make" Button`
-    t =    43.09s Find the "reel-make" Button
-    t =    44.26s Tap "reel-make" Button
-    t =    44.26s     Wait for com.tenzy.toolkit to idle
-    t =    44.27s     Find the "reel-make" Button
-    t =    44.91s     Check for interrupting elements affecting "reel-make" Button
-    t =    44.98s     Synthesize event
-    t =    45.32s     Wait for com.tenzy.toolkit to idle
-    t =    45.46s Checking existence of `"reel-result" Any`
-WAIT|-[CameraButtonTests testBeatReelRecordsAClipAndCutsAReel]|1 s and still waiting
-    t =    56.68s Checking existence of `"reel-result" Any`
-    t =    68.23s Checking existence of `"reel-result" Any`
-    t =    78.77s Checking existence of `"reel-result" Any`
-WAIT|-[CameraButtonTests testBeatReelRecordsAClipAndCutsAReel]|found after 33 s
-    t =    79.16s Tear Down
-Test Case '-[HandyToolsUITests.CameraButtonTests testBeatReelRecordsAClipAndCutsAReel]' passed (79.623 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testCelebrateRecordsAClip]' started.
-    t =     0.00s Start Test at 2026-12-05 02:34:04.937
-    t =     0.04s Set Up
-    t =     0.04s Open com.tenzy.toolkit
-    t =     0.04s     Launch com.tenzy.toolkit
-    t =     0.04s         Terminate com.tenzy.toolkit:43229
-2026-12-05 02:34:05.992 xcodebuild[3139:15577] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-05 02:34:05.992 xcodebuild[3139:15577] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     2.48s         Setting up automation session
+    t =   132.66s Checking existence of `"fx-music-file" Button`
+    t =   133.52s Waiting 4.0s for "fx-tab-background" Button to exist
+    t =   134.60s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-tab-background" Button`
+    t =   134.61s         Checking existence of `"fx-tab-background" Button`
+    t =   135.31s Checking existence of `"fx-tab-background" Button`
+    t =   135.82s Checking existence of `"fx-tab-background" Button`
+    t =   136.13s Find the "fx-tab-background" Button
+    t =   137.47s Tap "fx-tab-background" Button
+    t =   137.48s     Wait for com.tenzy.toolkit to idle
+    t =   137.48s     Find the "fx-tab-background" Button
+    t =   138.19s     Check for interrupting elements affecting "fx-tab-background" Button
+    t =   138.98s     Synthesize event
+    t =   139.44s     Wait for com.tenzy.toolkit to idle
+    t =   139.47s Waiting 10.0s for "fx-background-photo" Any to exist
+    t =   140.57s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-background-photo" Any`
+    t =   140.59s         Checking existence of `"fx-background-photo" Any`
+    t =   148.65s Waiting 4.0s for "celebrate-make" Button to exist
+    t =   149.72s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-make" Button`
+    t =   149.72s         Checking existence of `"celebrate-make" Button`
+    t =   152.31s Checking existence of `"celebrate-make" Button`
+    t =   153.31s Checking existence of `"celebrate-make" Button`
+    t =   154.36s Find the "celebrate-make" Button
+    t =   155.73s Find the "celebrate-make" Button
+    t =   157.42s Find the Window (First Match)
+    t =   157.44s Swipe up Target Application 'com.tenzy.toolkit'
+    t =   157.44s     Wait for com.tenzy.toolkit to idle
+    t =   157.49s     Find the Target Application 'com.tenzy.toolkit'
+    t =   157.60s     Check for interrupting elements affecting "Tenzy" Application
+    t =   157.83s     Synthesize event
+    t =   158.39s     Wait for com.tenzy.toolkit to idle
+    t =   159.11s Checking existence of `"celebrate-make" Button`
+    t =   160.14s Find the "celebrate-make" Button
+    t =   162.48s Tap "celebrate-make" Button
+    t =   162.48s     Wait for com.tenzy.toolkit to idle
+    t =   162.49s     Find the "celebrate-make" Button
+    t =   163.42s     Check for interrupting elements affecting "celebrate-make" Button
+    t =   163.73s     Synthesize event
+    t =   164.15s     Wait for com.tenzy.toolkit to idle
+    t =   164.17s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|4 s and still waiting
