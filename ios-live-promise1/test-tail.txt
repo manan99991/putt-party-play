@@ -1,40 +1,40 @@
-    t =    77.79s     Requesting snapshot of accessibility hierarchy for app with pid 22674
-    t =    77.89s Checking existence of `Button (Element at index 0)`
-    t =    77.96s Tap Button (Element at index 0)
-    t =    77.96s     Wait for com.tenzy.toolkit to idle
-    t =    77.96s     Find the Button (Element at index 0)
-    t =    78.17s     Check for interrupting elements affecting "BackButton" Button
-    t =    78.39s     Synthesize event
-    t =    78.76s     Wait for com.tenzy.toolkit to idle
-    t =    79.40s Waiting 6.0s for "describe-field" Any to exist
-    t =    80.44s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
-    t =    80.44s         Checking existence of `"describe-field" Any`
-    t =    81.17s Waiting 6.0s for "describe-field" Any to exist
-    t =    82.20s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
-    t =    82.21s         Checking existence of `"describe-field" Any`
-    t =    83.42s Waiting 6.0s for "describe-field" Any to exist
-    t =    84.47s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
-    t =    84.48s         Checking existence of `"describe-field" Any`
-    t =    85.26s Waiting 15.0s for "describe-field" Any to exist
-    t =    86.27s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
-    t =    86.28s         Checking existence of `"describe-field" Any`
-    t =    88.32s Waiting 10.0s for "try-contacts" Any to exist
-    t =    89.37s     Checking `Expect predicate `existsNoRetry == 1` for object "try-contacts" Any`
-    t =    89.37s         Checking existence of `"try-contacts" Any`
-    t =    91.03s Tap "try-contacts" Any
-    t =    91.03s     Wait for com.tenzy.toolkit to idle
-    t =    91.04s     Find the "try-contacts" Any
-    t =    92.63s     Check for interrupting elements affecting "try-contacts" Button
-    t =    94.17s     Synthesize event
-    t =    94.71s     Wait for com.tenzy.toolkit to idle
-    t =    98.18s Find the "describe-field" Any
-    t =   111.24s     Find the "describe-field" Any (retry 1)
-    t =   119.06s     Find the "describe-field" Any (retry 2)
-    t =   122.37s Waiting 6.0s for "describe-field" Any to exist
-    t =   123.42s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
-    t =   123.43s         Checking existence of `"describe-field" Any`
-    t =   127.55s         Capturing element debug description
-    t =   128.37s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
-    t =   128.37s         Checking existence of `"describe-field" Any`
-    t =   128.67s         Capturing element debug description
-    t =   128.67s     Checking existence of `"describe-field" Any`
+    t =    56.64s Tap "finder-photo" Button[0.50, 0.08]
+    t =    56.64s     Wait for com.tenzy.toolkit to idle
+    t =    56.65s     Find the "finder-photo" Button
+    t =    56.82s     Check for interrupting elements affecting "finder-photo" Button
+    t =    56.92s     Synthesize event
+    t =    56.92s         Find the "finder-photo" Button
+    t =    57.19s         Find the "finder-photo" Button
+    t =    57.44s         Find the "finder-photo" Button
+    t =    57.90s     Wait for com.tenzy.toolkit to idle
+    t =    57.96s Find the "finder-photo" Button
+    t =    58.39s Get number of matches for: Elements matching predicate '"finder-photo" IN identifiers'
+    t =    58.84s Find the "finder-photo" Button
+    t =    59.12s Find the "finder-photo" Button
+    t =    59.35s Find the "finder-photo" Button
+    t =    59.62s Find the "finder-photo" Button
+    t =    59.96s Find the "finder-photo" Button
+    t =    60.25s Find the "finder-photo" Button
+    t =    62.14s Find the "finder-photo" Button
+    t =    62.32s Find the "finder-photo" Button
+    t =    62.45s Find the "finder-photo" Button
+    t =    62.62s Find the "finder-photo" Button
+    t =    62.83s Find the "finder-photo" Button
+    t =    63.22s Find the "finder-photo" Button
+    t =    63.45s Find the "finder-photo" Button
+    t =    63.65s Find the "finder-photo" Button
+    t =    63.88s Tap "finder-photo" Button[0.50, 0.08]
+    t =    63.88s     Wait for com.tenzy.toolkit to idle
+    t =    63.90s     Find the "finder-photo" Button
+    t =    64.25s     Check for interrupting elements affecting "finder-photo" Button
+    t =    64.43s     Synthesize event
+    t =    64.43s         Find the "finder-photo" Button
+    t =    65.30s         Find the "finder-photo" Button
+    t =    65.47s         Find the "finder-photo" Button
+    t =    65.91s     Wait for com.tenzy.toolkit to idle
+    t =    65.96s Find the "finder-photo" Button
+    t =    66.30s Find the "finder-photo" Button
+    t =    66.54s Find the "finder-photo" Button
+    t =    66.78s Tap "finder-photo" Button[0.50, 0.92]
+    t =    66.78s     Wait for com.tenzy.toolkit to idle
+    t =    66.78s     Find the "finder-photo" Button
