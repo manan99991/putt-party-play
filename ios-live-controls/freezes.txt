@@ -1,0 +1,2 @@
+SLOW| main thread busy at 21:23:26 (sample 13): 100% busy in: @objc MetalImageView.draw(in:) | MetalImageView.draw(in:)
+HANG| main thread stuck at 21:23:30 (sample 14): 100% busy in: @objc MetalImageView.draw(in:) | MetalImageView.draw(in:)
