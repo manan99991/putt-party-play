@@ -3,3 +3,5 @@ SLOW| main thread busy at 01:26:10 (sample 2): 92% busy in: system code only
 SLOW| main thread busy at 01:27:06 (sample 3): 80% busy in: protocol witness for View.body.getter in conformance LinkSafetyPanel | LinkSafetyPanel.body.getter | static ScamAnalyzer.verdict(for:) | static ScamAnalyzer.linkChecks(in:)
 SLOW| main thread busy at 01:29:04 (sample 4): 96% busy in: system code only
 HANG| main thread stuck at 01:29:11 (sample 5): 100% busy in: system code only
+SLOW| main thread busy at 01:30:33 (sample 6): 97% busy in: system code only
+HANG| main thread stuck at 01:30:50 (sample 7): 78% busy in: system code only
