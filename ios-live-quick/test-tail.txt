@@ -1,40 +1,40 @@
-2026-12-05 19:48:42.344255+0000 HandyTools[7881:52339] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 19:48:42.468155+0000 HandyTools[7881:47647] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.EngineTests testCelebrateFindsAnyCelebrationAndDecoratesEveryFrame]' passed (27.124 seconds).
-Test Case '-[HandyToolsTests.EngineTests testCollageLayoutsTileTheCanvasExactly]' started.
-Test Case '-[HandyToolsTests.EngineTests testCollageLayoutsTileTheCanvasExactly]' passed (0.038 seconds).
-Test Case '-[HandyToolsTests.EngineTests testColorTypeCheckPairsFoolOnlyTheirOwnEye]' started.
-Test Case '-[HandyToolsTests.EngineTests testColorTypeCheckPairsFoolOnlyTheirOwnEye]' passed (0.063 seconds).
-Test Case '-[HandyToolsTests.EngineTests testColorVisionHighlightCubeKeepsTargetGreysRest]' started.
-Test Case '-[HandyToolsTests.EngineTests testColorVisionHighlightCubeKeepsTargetGreysRest]' passed (0.016 seconds).
-Test Case '-[HandyToolsTests.EngineTests testColorVisionMatricesBehave]' started.
-Test Case '-[HandyToolsTests.EngineTests testColorVisionMatricesBehave]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.EngineTests testColorVisionNamesAndAverage]' started.
-Test Case '-[HandyToolsTests.EngineTests testColorVisionNamesAndAverage]' passed (0.094 seconds).
-Test Case '-[HandyToolsTests.EngineTests testComicStripInksPanelsAndLaysThemOut]' started.
-2026-12-05 19:48:44.386298+0000 HandyTools[7881:44867] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 19:48:44.943930+0000 HandyTools[7881:41262] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.EngineTests testComicStripInksPanelsAndLaysThemOut]' passed (1.796 seconds).
-Test Case '-[HandyToolsTests.EngineTests testContactsBackupDueLogic]' started.
-Test Case '-[HandyToolsTests.EngineTests testContactsBackupDueLogic]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.EngineTests testContactsCategorize]' started.
-Test Case '-[HandyToolsTests.EngineTests testContactsCategorize]' passed (0.006 seconds).
-Test Case '-[HandyToolsTests.EngineTests testContactsCountryCodeAndBackupReminder]' started.
-Test Case '-[HandyToolsTests.EngineTests testContactsCountryCodeAndBackupReminder]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.EngineTests testContactsProSearchesFiltersExportsAndPlans]' started.
-Test Case '-[HandyToolsTests.EngineTests testContactsProSearchesFiltersExportsAndPlans]' passed (0.007 seconds).
-Test Case '-[HandyToolsTests.EngineTests testCrossfadeHalfwayIsAMixOfBothPhotos]' started.
-Test Case '-[HandyToolsTests.EngineTests testCrossfadeHalfwayIsAMixOfBothPhotos]' passed (0.287 seconds).
-Test Case '-[HandyToolsTests.EngineTests testCutoutEdgesArePulledInAndFeathered]' started.
-Test Case '-[HandyToolsTests.EngineTests testCutoutEdgesArePulledInAndFeathered]' passed (0.154 seconds).
-Test Case '-[HandyToolsTests.EngineTests testDailyBriefSaysWhatMattersToday]' started.
-Test Case '-[HandyToolsTests.EngineTests testDailyBriefSaysWhatMattersToday]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.EngineTests testDataGrabReceiptCardEventTable]' started.
-Test Case '-[HandyToolsTests.EngineTests testDataGrabReceiptCardEventTable]' passed (0.091 seconds).
-Test Case '-[HandyToolsTests.EngineTests testDescribeItBuildsWhatWasAskedOrSaysWhatsMissing]' started.
-Test Case '-[HandyToolsTests.EngineTests testDescribeItBuildsWhatWasAskedOrSaysWhatsMissing]' passed (0.334 seconds).
-Test Case '-[HandyToolsTests.EngineTests testDuplicateHashSeparatesDifferentDocuments]' started.
-Test Case '-[HandyToolsTests.EngineTests testDuplicateHashSeparatesDifferentDocuments]' passed (0.006 seconds).
-Test Case '-[HandyToolsTests.EngineTests testEnhanceProducesAValidImageBothModes]' started.
-Test Case '-[HandyToolsTests.EngineTests testEnhanceProducesAValidImageBothModes]' passed (0.657 seconds).
-Test Case '-[HandyToolsTests.EngineTests testEveryAnimationHasRealInBetweenFramesAndTheCurlTurnsLikeABook]' started.
+2026-12-05 19:58:23.727428+0000 HandyTools[7881:100653] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
+2026-12-05 19:58:23.982301+0000 HandyTools[7881:96186] [AVAB]          AVAudioBuffer.mm:291   mBuffers[0].mDataByteSize (0) should be non-zero
+2026-12-05 19:58:24.100591+0000 HandyTools[7881:100653] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
+2026-12-05 19:58:24.316286+0000 HandyTools[7881:96857] [AVAB]          AVAudioBuffer.mm:291   mBuffers[0].mDataByteSize (0) should be non-zero
+2026-12-05 19:58:24.382765+0000 HandyTools[7881:96857] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
+2026-12-05 19:58:24.630021+0000 HandyTools[7881:100642] [AVAB]          AVAudioBuffer.mm:291   mBuffers[0].mDataByteSize (0) should be non-zero
+2026-12-05 19:58:25.170533+0000 HandyTools[7881:96857] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-05 19:58:25.170850+0000 HandyTools[7881:96857] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-05 19:58:25.177247+0000 HandyTools[7881:96857] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-05 19:58:25.177491+0000 HandyTools[7881:96857] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-05 19:58:25.194454+0000 HandyTools[7881:96857] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-05 19:58:25.194712+0000 HandyTools[7881:96857] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-05 19:58:25.194918+0000 HandyTools[7881:96857] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-05 19:58:25.195031+0000 HandyTools[7881:96857] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-05 19:58:25.197289+0000 HandyTools[7881:96857] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-05 19:58:25.200154+0000 HandyTools[7881:96857] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-05 19:58:25.200459+0000 HandyTools[7881:96857] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-05 19:58:25.212461+0000 HandyTools[7881:96857] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-05 19:58:25.213680+0000 HandyTools[7881:101941] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-05 19:58:25.213766+0000 HandyTools[7881:101941] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-05 19:58:32.514204+0000 HandyTools[7881:100653] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 19:58:32.639025+0000 HandyTools[7881:100654] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 19:58:32.788132+0000 HandyTools[7881:100654] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 19:58:34.224855+0000 HandyTools[7881:101954] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-05 19:58:34.225853+0000 HandyTools[7881:101954] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-05 19:58:34.824654+0000 HandyTools[7881:100642] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 19:58:39.300673+0000 HandyTools[7881:101954] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-05 19:58:39.300887+0000 HandyTools[7881:101954] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-05 19:58:42.666110+0000 HandyTools[7881:100642] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 19:58:42.844147+0000 HandyTools[7881:100638] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 19:58:42.957678+0000 HandyTools[7881:100654] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 19:58:46.007648+0000 HandyTools[7881:101954] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-05 19:58:46.009416+0000 HandyTools[7881:101954] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-05 19:58:48.275486+0000 HandyTools[7881:100638] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 19:58:48.467103+0000 HandyTools[7881:100638] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 19:58:49.100214+0000 HandyTools[7881:101954] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-05 19:58:49.100949+0000 HandyTools[7881:101954] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-05 19:58:52.940539+0000 HandyTools[7881:96186] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 19:58:57.121530+0000 HandyTools[7881:101954] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-05 19:58:57.144259+0000 HandyTools[7881:101954] [] (Fig) signalled err=-12900 at <>:1250
