@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt]' passed (95.164 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testRunFromMyToolsStaysOpenAndComesBack]' started.
-    t =     0.00s Start Test at 2026-12-05 05:20:39.546
-    t =     0.06s Set Up
-    t =     0.07s             Open com.tenzy.toolkit
-    t =     0.07s                 Launch com.tenzy.toolkit
-    t =     0.07s                     Terminate com.tenzy.toolkit:13663
-2026-12-05 05:20:40.716 xcodebuild[3888:17513] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-05 05:20:40.716 xcodebuild[3888:17513] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     2.44s                     Setting up automation session
-    t =    11.95s                     Wait for com.tenzy.toolkit to idle
-    t =    16.17s             Waiting 20.0s for "mine-mytools" Any to exist
-    t =    17.22s                 Checking `Expect predicate `existsNoRetry == 1` for object "mine-mytools" Any`
-    t =    17.23s                     Checking existence of `"mine-mytools" Any`
-    t =    17.65s             Tap "mine-mytools" Any
-    t =    17.65s                 Wait for com.tenzy.toolkit to idle
-    t =    17.76s                 Find the "mine-mytools" Any
-    t =    17.89s                 Check for interrupting elements affecting "mine-mytools" Button
-    t =    18.50s                 Synthesize event
-    t =    18.97s                 Wait for com.tenzy.toolkit to idle
-    t =    21.31s             Waiting 20.0s for "Run Shrink a photo to under 2 MB" Button to exist
-    t =    22.36s                 Checking `Expect predicate `existsNoRetry == 1` for object "Run Shrink a photo to under 2 MB" Button`
-    t =    22.36s                     Checking existence of `"Run Shrink a photo to under 2 MB" Button`
-    t =    22.63s             Tap "Run Shrink a photo to under 2 MB" Button
-    t =    22.63s                 Wait for com.tenzy.toolkit to idle
-    t =    22.74s                 Find the "Run Shrink a photo to under 2 MB" Button
-    t =    22.84s                 Check for interrupting elements affecting "Run Shrink a photo to under 2 MB" Button
-    t =    22.92s                 Synthesize event
-    t =    23.23s                 Wait for com.tenzy.toolkit to idle
-    t =    26.83s             Checking existence of `"Shrink a photo to under 2 MB" StaticText`
-    t =    26.92s             Checking existence of `"Run Shrink a photo to under 2 MB" Button`
-    t =    26.98s             Tap "Done" Button
-    t =    26.98s                 Wait for com.tenzy.toolkit to idle
-    t =    26.98s                 Find the "Done" Button
-    t =    27.01s                 Check for interrupting elements affecting "chevron.left" Button
-    t =    27.06s                 Synthesize event
-    t =    27.36s                 Wait for com.tenzy.toolkit to idle
-    t =    27.78s             Waiting 10.0s for "Run Shrink a photo to under 2 MB" Button to exist
-    t =    28.83s                 Checking `Expect predicate `existsNoRetry == 1` for object "Run Shrink a photo to under 2 MB" Button`
-    t =    28.83s                     Checking existence of `"Run Shrink a photo to under 2 MB" Button`
+Object:   <DVTiPhoneSimulator: 0x750bedec00>
+Method:   -nativeArchitecture
+Thread:   <_NSMainThread: 0x104e44de0>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+2026-12-05 05:30:32.899 xcodebuild[26432:86158] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
+Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (3E0EB87A-738B-4E40-95F0-910D629CAC8D) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K: SimDeviceType : Apple TV 4K (3rd generation) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
+)
+Object:   <DVTiPhoneSimulator: 0x750bedea00>
+Method:   -nativeArchitecture
+Thread:   <_NSMainThread: 0x104e44de0>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+2026-12-05 05:30:32.915 xcodebuild[26432:86158] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
+Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (at 1080p) (01E8CDC5-5D5B-4877-AC03-8F3E70B51FA2) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p: SimDeviceType : Apple TV 4K (3rd generation) (at 1080p) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
+)
+Object:   <DVTiPhoneSimulator: 0x750bedec00>
+Method:   -nativeArchitecture
+Thread:   <_NSMainThread: 0x104e44de0>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+2026-12-05 05:30:32.917 xcodebuild[26432:86158] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
+Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (3E0EB87A-738B-4E40-95F0-910D629CAC8D) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K: SimDeviceType : Apple TV 4K (3rd generation) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
+)
+Object:   <DVTiPhoneSimulator: 0x750bedea00>
+Method:   -nativeArchitecture
+Thread:   <_NSMainThread: 0x104e44de0>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+2026-12-05 05:30:49.120375+0000 HandyToolsUITests-Runner[27678:89258] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-05 05:30:57.878.
+Test Suite 'HandyToolsUITests.xctest' started at 2026-12-05 05:30:57.879.
+Test Suite 'PromiseTests' started at 2026-12-05 05:30:57.879.
+Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOneScreenWithTwelveTools]' started.
+    t =     0.03s Start Test at 2026-12-05 05:30:57.905
+    t =     0.73s Set Up
+    t =     0.73s Open com.tenzy.toolkit
+    t =     0.73s     Launch com.tenzy.toolkit
+2026-12-05 05:30:59.379 xcodebuild[26432:86158] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 05:30:59.379 xcodebuild[26432:86158] [MT] IDELaunchParametersSnapshot: no debugger version
+objc[27678]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.AqSbAY/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a0d8398) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.AqSbAY/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10a22c310). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     6.15s         Setting up automation session
+    t =    13.72s         Wait for com.tenzy.toolkit to idle
