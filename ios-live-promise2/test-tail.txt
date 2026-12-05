@@ -1,40 +1,40 @@
-    t =    46.57s Waiting 6.0s for "ActivityListView" Other to not exist
-    t =    47.64s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
-    t =    47.64s         Checking existence of `"ActivityListView" Other`
-    t =    47.84s         Capturing element debug description
-    t =    48.57s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
-    t =    48.57s         Checking existence of `"ActivityListView" Other`
-    t =    48.65s         Capturing element debug description
-    t =    49.62s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
-    t =    49.62s         Checking existence of `"ActivityListView" Other`
-    t =    49.75s         Capturing element debug description
-    t =    50.60s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
-    t =    50.60s         Checking existence of `"ActivityListView" Other`
-    t =    50.64s         Capturing element debug description
-    t =    51.60s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
-    t =    51.60s         Checking existence of `"ActivityListView" Other`
-    t =    51.68s         Capturing element debug description
-    t =    52.57s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
-    t =    52.57s         Checking existence of `"ActivityListView" Other`
-    t =    52.65s         Capturing element debug description
-    t =    52.65s     Checking existence of `"ActivityListView" Other`
-    t =    52.71s Collecting debug information to assist test failure triage
-    t =    52.71s     Requesting snapshot of accessibility hierarchy for app with pid 30720
-DIAG| share sheet still open after close attempt 1 (table-csv)
-    t =    52.89s Checking existence of `Button (First Match)`
-    t =    52.90s Find the Button (First Match)
-    t =    52.94s Swipe down Target Application 'com.tenzy.toolkit'
-    t =    52.94s     Wait for com.tenzy.toolkit to idle
-    t =    52.94s     Find the Target Application 'com.tenzy.toolkit'
-    t =    53.00s     Check for interrupting elements affecting "Tenzy" Application
-    t =    53.08s     Synthesize event
-    t =    53.52s     Wait for com.tenzy.toolkit to idle
-    t =    54.49s Waiting 6.0s for "ActivityListView" Other to not exist
-    t =    55.53s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
-    t =    55.53s         Checking existence of `"ActivityListView" Other`
-    t =    55.61s Waiting 6.0s for "ActivityListView" Other to not exist
-    t =    56.65s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
-    t =    56.65s         Checking existence of `"ActivityListView" Other`
-    t =    56.74s Waiting 10.0s for "ActivityListView" Other to not exist
-    t =    57.78s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
-    t =    57.78s         Checking existence of `"ActivityListView" Other`
+    t =    16.68s         Checking existence of `"welcome-documents" Any`
+    t =    17.06s Find the "welcome-start" Any
+    t =    17.34s Tap "welcome-documents" Any
+    t =    17.34s     Wait for com.tenzy.toolkit to idle
+    t =    17.35s     Find the "welcome-documents" Any
+    t =    17.37s     Check for interrupting elements affecting "welcome-documents" Button
+    t =    18.22s     Synthesize event
+    t =    18.55s     Wait for com.tenzy.toolkit to idle
+    t =    27.04s Tap "welcome-start" Any
+    t =    27.04s     Wait for com.tenzy.toolkit to idle
+    t =    27.07s     Find the "welcome-start" Any
+    t =    27.20s     Check for interrupting elements affecting "welcome-start" Button
+    t =    27.63s     Synthesize event
+    t =    28.10s     Wait for com.tenzy.toolkit to idle
+    t =    28.62s Waiting 15.0s for "home-tool-pdfsign" Any to exist
+    t =    29.66s     Checking `Expect predicate `existsNoRetry == 1` for object "home-tool-pdfsign" Any`
+    t =    29.66s         Checking existence of `"home-tool-pdfsign" Any`
+    t =    30.77s Find the "home-tool-pdfsign" Any
+    t =    31.00s Checking existence of `"Set up once" StaticText`
+    t =    31.06s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testWelcomeIsOneScreenAndOpensTheChosenTab]' passed (31.313 seconds).
+Test Suite 'PromiseTests' failed at 2026-12-05 19:00:43.479.
+	 Executed 15 tests, with 1 failure (0 unexpected) in 1459.130 (1459.165) seconds
+Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-05 19:00:43.484.
+	 Executed 15 tests, with 1 failure (0 unexpected) in 1459.130 (1459.169) seconds
+Test Suite 'Selected tests' failed at 2026-12-05 19:00:43.485.
+	 Executed 15 tests, with 1 failure (0 unexpected) in 1459.130 (1459.171) seconds
+2026-12-05 19:01:35.828 xcodebuild[2644:13758] [MT] IDETestOperationsObserverDebug: 1547.203 elapsed -- Testing started completed.
+2026-12-05 19:01:35.829 xcodebuild[2644:13758] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-05 19:01:35.829 xcodebuild[2644:13758] [MT] IDETestOperationsObserverDebug: 1547.204 sec, +1547.204 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
+
+Failing tests:
+	PromiseTests.testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame()
+
+** TEST EXECUTE FAILED **
+
+Testing started
