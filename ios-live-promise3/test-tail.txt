@@ -1,40 +1,40 @@
-    t =    54.88s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    60.94s Checking existence of `"smartruns-note" Any`
-    t =    66.20s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    76.06s Checking existence of `"smartruns-note" Any`
-    t =    81.40s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    81.88s Checking existence of `"smartruns-note" Any`
-    t =    87.19s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    87.57s Checking existence of `"smartruns-note" Any`
-    t =    92.98s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    97.37s Checking existence of `"smartruns-note" Any`
-    t =   102.73s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =   102.90s Checking existence of `"smartruns-note" Any`
-    t =   108.11s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =   108.29s Checking existence of `"smartruns-note" Any`
-    t =   113.47s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =   114.74s Checking existence of `"smartruns-note" Any`
-    t =   119.98s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =   120.30s Checking existence of `"smartruns-note" Any`
-    t =   125.58s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =   125.80s Checking existence of `"smartruns-note" Any`
-    t =   131.03s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =   131.17s Checking existence of `"smartruns-note" Any`
-    t =   136.30s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =   136.50s Checking existence of `"smartruns-note" Any`
-    t =   141.64s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =   142.02s Checking existence of `"smartruns-note" Any`
-    t =   147.16s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =   147.51s Checking existence of `"smartruns-note" Any`
-    t =   152.67s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =   152.84s Checking existence of `"smartruns-note" Any`
-    t =   157.98s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =   158.13s Checking existence of `"smartruns-note" Any`
-    t =   163.29s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =   163.86s Checking existence of `"smartruns-note" Any`
-    t =   169.16s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =   169.39s Checking existence of `"smartruns-note" Any`
-    t =   174.57s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =   174.78s Checking existence of `"smartruns-note" Any`
-    t =   179.99s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =   180.15s Checking existence of `"smartruns-note" Any`
+Test Case '-[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt]' passed (95.164 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testRunFromMyToolsStaysOpenAndComesBack]' started.
+    t =     0.00s Start Test at 2026-12-05 05:20:39.546
+    t =     0.06s Set Up
+    t =     0.07s             Open com.tenzy.toolkit
+    t =     0.07s                 Launch com.tenzy.toolkit
+    t =     0.07s                     Terminate com.tenzy.toolkit:13663
+2026-12-05 05:20:40.716 xcodebuild[3888:17513] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 05:20:40.716 xcodebuild[3888:17513] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.44s                     Setting up automation session
+    t =    11.95s                     Wait for com.tenzy.toolkit to idle
+    t =    16.17s             Waiting 20.0s for "mine-mytools" Any to exist
+    t =    17.22s                 Checking `Expect predicate `existsNoRetry == 1` for object "mine-mytools" Any`
+    t =    17.23s                     Checking existence of `"mine-mytools" Any`
+    t =    17.65s             Tap "mine-mytools" Any
+    t =    17.65s                 Wait for com.tenzy.toolkit to idle
+    t =    17.76s                 Find the "mine-mytools" Any
+    t =    17.89s                 Check for interrupting elements affecting "mine-mytools" Button
+    t =    18.50s                 Synthesize event
+    t =    18.97s                 Wait for com.tenzy.toolkit to idle
+    t =    21.31s             Waiting 20.0s for "Run Shrink a photo to under 2 MB" Button to exist
+    t =    22.36s                 Checking `Expect predicate `existsNoRetry == 1` for object "Run Shrink a photo to under 2 MB" Button`
+    t =    22.36s                     Checking existence of `"Run Shrink a photo to under 2 MB" Button`
+    t =    22.63s             Tap "Run Shrink a photo to under 2 MB" Button
+    t =    22.63s                 Wait for com.tenzy.toolkit to idle
+    t =    22.74s                 Find the "Run Shrink a photo to under 2 MB" Button
+    t =    22.84s                 Check for interrupting elements affecting "Run Shrink a photo to under 2 MB" Button
+    t =    22.92s                 Synthesize event
+    t =    23.23s                 Wait for com.tenzy.toolkit to idle
+    t =    26.83s             Checking existence of `"Shrink a photo to under 2 MB" StaticText`
+    t =    26.92s             Checking existence of `"Run Shrink a photo to under 2 MB" Button`
+    t =    26.98s             Tap "Done" Button
+    t =    26.98s                 Wait for com.tenzy.toolkit to idle
+    t =    26.98s                 Find the "Done" Button
+    t =    27.01s                 Check for interrupting elements affecting "chevron.left" Button
+    t =    27.06s                 Synthesize event
+    t =    27.36s                 Wait for com.tenzy.toolkit to idle
+    t =    27.78s             Waiting 10.0s for "Run Shrink a photo to under 2 MB" Button to exist
+    t =    28.83s                 Checking `Expect predicate `existsNoRetry == 1` for object "Run Shrink a photo to under 2 MB" Button`
+    t =    28.83s                     Checking existence of `"Run Shrink a photo to under 2 MB" Button`
