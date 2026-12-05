@@ -6,7 +6,7 @@ import MessageUI
 /// Contacts cleanup — back up to a .vcf, find duplicates, and merge them without losing a number.
 /// Everything runs on-device. A merge is permanent (iOS has no contacts trash), so backup comes first.
 struct ContactsView: View {
-    @State private var authorized = ContactsEngine.authorized()
+    @State private var authorized = false   // read in .task: a @State default is re-run on every redraw (5 Dec CI freeze)
     @State private var report: ContactsReport?
     @State private var scanning = false
     @State private var busy = false
@@ -62,6 +62,7 @@ struct ContactsView: View {
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
         .task {
+            authorized = ContactsEngine.authorized()
             if let d = ContactsBackup.takeRequestedSchedule() {
                 if !(await NotifyPermission.ensure()) { notifOff = true }
                 autoBackup.setEvery(days: d)

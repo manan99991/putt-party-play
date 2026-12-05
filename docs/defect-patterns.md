@@ -125,6 +125,8 @@ offline, backgrounded. "Gracefully" is the bar: never a dead end, never a crash,
 41. Live progress (RunProgress, a store's progress) is observed only by the small view that draws it, never by a whole page. 5 Dec: the Build page observed RunProgress, so every 0.3 s tick of any export — even an autorun shrinking a video on another page — redrew the whole Build page, and on GitHub's slower Macs the main thread stayed busy 30 s+ (heavy-video autorun test, 3 tries).
 42. Never blur (setShadow, CIGaussianBlur) a full-frame layer per frame in a video renderer — bake it once per photo and draw the baked image. 5 Dec: Animate's subject pop-out blurred a 1080×1920 shadow on every frame, so a photo of a person in Video Studio sat at "Getting it ready… 50%" for 40 s+ (bar also lied: fixed 0.5, no real progress). Any long render passes real progress to its bar.
 43. An "unavailable" message must name the real cause, re-check when the app returns from Settings, and never disable the controls on a guess. 5 Dec: Put Me In said "turn on Apple Intelligence" on a phone that had it on — it only accepted two Image Playground styles and swallowed ImageCreator's error.
+44. No system calls (permission status, file reads) in a @State default — it re-runs every time the parent redraws. Read it once in .task. 5 Dec: ContactsView's CNContactStore status check inside FitSteps froze the main thread.
+45. Core Image rendering for a live view runs on its own queue, one frame at a time, skipping frames while busy — never in MTKView.draw on the main thread. 5 Dec: MetalImageView held the main thread 100% in CI.
     find (iCloud and privacy-protected folders stall it). 5 Dec: one cleanup sat 90 min and cancelled a whole test part.
 
 ---

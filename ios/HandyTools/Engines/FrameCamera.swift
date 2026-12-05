@@ -101,17 +101,28 @@ final class MetalImageView: MTKView, MTKViewDelegate {
 
     func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) {}
 
+    /// 5 Dec (CI freeze, 100% main in MetalImageView.draw): Core Image work now runs on its own queue, one frame
+    /// at a time — a frame that arrives while one is still rendering is simply skipped. The main thread only hands over.
+    private let renderQueue = DispatchQueue(label: "tenzy.metalimage", qos: .userInitiated)
+    private var rendering = false
+
     func draw(in view: MTKView) {
-        guard let img = image, let ctx = ciContext, let q = queue, let drawable = currentDrawable, let cb = q.makeCommandBuffer() else { return }
+        guard !rendering, let img = image, let ctx = ciContext, let q = queue else { return }
         let bounds = CGRect(origin: .zero, size: drawableSize)
-        guard img.extent.width > 0, img.extent.height > 0, bounds.width > 0 else { return }
-        let scale = fit ? min(bounds.width / img.extent.width, bounds.height / img.extent.height) : max(bounds.width / img.extent.width, bounds.height / img.extent.height)
-        var out = img.transformed(by: CGAffineTransform(scaleX: scale, y: scale))
-        out = out.transformed(by: CGAffineTransform(translationX: (bounds.width - out.extent.width) / 2 - out.extent.minX, y: (bounds.height - out.extent.height) / 2 - out.extent.minY))
-        if fit { out = out.composited(over: CIImage(color: .black).cropped(to: bounds)) }   // letterbox bars
-        ctx.render(out, to: drawable.texture, commandBuffer: cb, bounds: bounds, colorSpace: CGColorSpaceCreateDeviceRGB())
-        cb.present(drawable)
-        cb.commit()
+        guard img.extent.width > 0, img.extent.height > 0, bounds.width > 0, let layer = layer as? CAMetalLayer else { return }
+        let fit = self.fit
+        rendering = true
+        renderQueue.async { [weak self] in
+            defer { DispatchQueue.main.async { guard let self else { return }; self.rendering = false; if self.image !== img { self.setNeedsDisplay() } } }
+            guard let drawable = layer.nextDrawable(), let cb = q.makeCommandBuffer() else { return }
+            let scale = fit ? min(bounds.width / img.extent.width, bounds.height / img.extent.height) : max(bounds.width / img.extent.width, bounds.height / img.extent.height)
+            var out = img.transformed(by: CGAffineTransform(scaleX: scale, y: scale))
+            out = out.transformed(by: CGAffineTransform(translationX: (bounds.width - out.extent.width) / 2 - out.extent.minX, y: (bounds.height - out.extent.height) / 2 - out.extent.minY))
+            if fit { out = out.composited(over: CIImage(color: .black).cropped(to: bounds)) }   // letterbox bars
+            ctx.render(out, to: drawable.texture, commandBuffer: cb, bounds: bounds, colorSpace: CGColorSpaceCreateDeviceRGB())
+            cb.present(drawable)
+            cb.commit()
+        }
     }
 
     /// Snapshot of what's on screen (the processed frame), for saving/sharing.
