@@ -1,0 +1,20 @@
+name: Mac check
+on:
+  push:
+    branches: [handytools]
+    paths: [".github/workflows/mac-check.yml"]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 10
+    steps:
+      - name: What this Mac has
+        run: |
+          sw_vers; uname -m; sysctl -n hw.memsize
+          df -h / | tail -1
+          xcode-select -p || true
+          xcodebuild -version || echo "NO XCODE"
+          xcrun simctl list runtimes || true
+          xcrun simctl list devices available | head -40 || true
+          which brew ruby fastlane xcodegen python3 || true
