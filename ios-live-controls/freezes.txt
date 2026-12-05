@@ -1,2 +1,0 @@
-SLOW| main thread busy at 04:02:57 (sample 1): 100% busy in: protocol witness for View.body.getter in conformance BuilderView | BuilderView.body.getter | L(_:) | Localizer.shared.unsafeMutableAddressor
-SLOW| main thread busy at 04:16:40 (sample 7): 100% busy in: protocol witness for App.init() in conformance TenzyApp | TenzyApp.init() | Diagnostics.start() | static Diagnostics.appLine()
