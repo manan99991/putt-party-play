@@ -23,7 +23,7 @@ concurrency:
 jobs:
   build:
     if: "${{ !contains(github.event.head_commit.message, 'Ship-Store=YES') && !contains(github.event.head_commit.message, 'Ship-Stage=YES') }}"
-    runs-on: xcode-27
+    runs-on: [self-hosted, tenzy-mac]   # 5 Dec: Manan's Mac mini (M4), not GitHub's shared Macs
     defaults:
       run: { working-directory: ios }
     steps:
@@ -31,13 +31,13 @@ jobs:
       - name: Select newest Xcode
         run: |
           ls /Applications | grep -i xcode
-          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+          export DEVELOPER_DIR="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"; echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
           xcodebuild -version
           xcodebuild -showsdks | grep -i ios
       - name: Install XcodeGen + generate + resolve
         run: |
           set -o pipefail
-          { brew install xcodegen && xcodegen generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools; } 2>&1 | tee setup.log
+          { bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools; } 2>&1 | tee setup.log
       - name: Build (simulator, unsigned)
         run: |
           set -o pipefail
@@ -83,7 +83,7 @@ jobs:
           import json,sys
           d=json.load(sys.stdin)["devices"]
           c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone 17 Pro") or x["name"].startswith("iPhone 16 Pro") or x["name"].startswith("iPhone")]
-          c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"]))
+          c.sort(key=lambda x:(x["name"] not in ("iPhone 18 Pro","iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"]))
           print(c[0]["udid"]); print(c[0]["name"], file=sys.stderr)')
           xcrun simctl boot "$UDID" || true
           t 300 xcrun simctl bootstatus "$UDID" -b
@@ -168,18 +168,18 @@ jobs:
   # job downloads the build and only runs tests.
   testbuild:
     if: "${{ !contains(github.event.head_commit.message, 'Ship-Store=YES') && !contains(github.event.head_commit.message, 'Ship-Stage=YES') }}"
-    runs-on: xcode-27
+    runs-on: [self-hosted, tenzy-mac]   # 5 Dec: Manan's Mac mini (M4), not GitHub's shared Macs
     timeout-minutes: 60
     defaults:
       run: { working-directory: ios }
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
-      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+      - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
       - name: Generate project
         run: |
           set -o pipefail
-          { brew install xcodegen && xcodegen generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools; } 2>&1 | tail -3
+          { bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools; } 2>&1 | tail -3
       - name: Build the app and its tests once, for every test job
         run: |
           set -o pipefail
@@ -200,16 +200,16 @@ jobs:
     # congested. Run it manually from the Actions tab (workflow_dispatch) when you want the flow pass.
     if: "${{ github.event_name == 'workflow_dispatch' }}"
     continue-on-error: true
-    runs-on: xcode-27
+    runs-on: [self-hosted, tenzy-mac]   # 5 Dec: Manan's Mac mini (M4), not GitHub's shared Macs
     defaults:
       run: { working-directory: ios }
     steps:
       - uses: actions/checkout@v4
-      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+      - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
       - name: Install XcodeGen + generate + resolve
         run: |
           set -o pipefail
-          { brew install xcodegen && xcodegen generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools; } 2>&1 | tee setup.log
+          { bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools; } 2>&1 | tee setup.log
       - name: ToolFlowTests (informational — never gates the deploy)
         run: |
           set -o pipefail
@@ -217,7 +217,7 @@ jobs:
           import json,sys
           d=json.load(sys.stdin)["devices"]
           c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
-          c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])')
+          c.sort(key=lambda x:(x["name"] not in ("iPhone 18 Pro","iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])')
           # A boot that ends in status -1 (27 Nov, twice) left xcodebuild waiting on a dead simulator until the job timed
           # out. Check it really booted; if not, shut it down, wipe it and boot again (three tries), else fail fast.
           for try in 1 2 3; do
@@ -254,7 +254,7 @@ jobs:
   tests:
     needs: [testbuild]
     if: "${{ !contains(github.event.head_commit.message, 'Ship-Store=YES') && !contains(github.event.head_commit.message, 'Ship-Stage=YES') }}"
-    runs-on: xcode-27
+    runs-on: [self-hosted, tenzy-mac]   # 5 Dec: Manan's Mac mini (M4), not GitHub's shared Macs
     timeout-minutes: 90
     strategy:
       fail-fast: false
@@ -289,7 +289,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
-      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+      - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
       - uses: actions/download-artifact@v4
         with: { name: testbuild, path: ios }
       - name: Unpack the shared build
@@ -313,7 +313,7 @@ jobs:
           # 4 Dec: plain name order picked a new foldable (a 466x678 window), so every fit-the-screen check failed.
           # Prefer the phone the tests are written for (iPhone 17 Pro, then 16 Pro), never a Fold/Duo; iPad: the 13" Pro.
           odd=lambda n:"Fold" in n or "Duo" in n
-          pref=lambda n:0 if n in ("iPhone 17 Pro","iPhone 16 Pro") or ("iPad Pro" in n and "13" in n) else 1
+          pref=lambda n:0 if n in ("iPhone 18 Pro","iPhone 17 Pro","iPhone 16 Pro") or ("iPad Pro" in n and "13" in n) else 1
           c.sort(key=lambda x:(odd(x["name"]), pref(x["name"]), x["name"]))
           print(c[0]["udid"] if c else "")')
           [ -n "$UDID" ] || { echo "::error::no $DEVICE simulator"; exit 1; }
@@ -421,7 +421,7 @@ jobs:
     # ~30-40 min; a run whose quick tests fail doesn't spend an hour of Macs on this.
     needs: [testbuild, tests]
     if: "${{ !contains(github.event.head_commit.message, 'Ship-Store=YES') && !contains(github.event.head_commit.message, 'Ship-Stage=YES') }}"
-    runs-on: xcode-27
+    runs-on: [self-hosted, tenzy-mac]   # 5 Dec: Manan's Mac mini (M4), not GitHub's shared Macs
     timeout-minutes: 120
     strategy:
       fail-fast: false
@@ -449,7 +449,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
-      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+      - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
       - uses: actions/download-artifact@v4
         with: { name: testbuild, path: ios }
       - name: Unpack the shared build
@@ -466,7 +466,7 @@ jobs:
           import json,sys
           d=json.load(sys.stdin)["devices"]
           c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
-          c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])')
+          c.sort(key=lambda x:(x["name"] not in ("iPhone 18 Pro","iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])')
           # A boot that ends in status -1 (27 Nov, twice) left xcodebuild waiting on a dead simulator until the job timed
           # out. Check it really booted; if not, shut it down, wipe it and boot again (three tries), else fail fast.
           for try in 1 2 3; do
@@ -528,7 +528,7 @@ jobs:
       TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
     steps:
       - uses: actions/checkout@v4
-      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+      - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
       - run: brew install xcodegen
       - name: Inject team id + generate + stamp build number
         run: |
