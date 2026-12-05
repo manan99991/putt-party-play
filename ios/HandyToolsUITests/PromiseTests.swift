@@ -929,7 +929,7 @@ final class PromiseTests: XCTestCase {
         let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "smartruns", "-uitest", "-seedreceipt"]
         addUIInterruptionMonitor(withDescription: "notifications") { alert in
-            for b in ["Allow", "Allow Full Access", "OK"] where alert.buttons[b].exists { alert.buttons[b].tap(); return true }
+            for b in ["Allow", "Allow Full Access", "Allow Access to All Photos", "OK"] where alert.buttons[b].exists { alert.buttons[b].tap(); return true }
             return false
         }
         app.launch()
@@ -937,12 +937,15 @@ final class PromiseTests: XCTestCase {
         let on = any["smartrun-on-receipts"].firstMatch
         XCTAssertTrue(on.waitForExistence(timeout: 20), "the autoruns page didn't open")
         if (on.value as? String) != "1" { on.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap() }
-        sleep(1)
-        app.staticTexts["Smart autoruns"].firstMatch.tap()   // a harmless tap lets the monitor answer a permission alert
-        // 29 Nov: switching on asks for notifications; the switch shows on once that prompt is answered, which the
-        // monitor does on the harmless tap — so wait for it rather than read it the same instant.
-        let switchedOn = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == '1'"), object: on)
-        XCTAssertEqual(XCTWaiter().wait(for: [switchedOn], timeout: 8), .completed,
+        // Switching on asks for Photos and then for notifications — two alerts, one after the other (5 Dec: one harmless
+        // tap answered only the first, so the switch never came on). Each harmless tap lets the monitor answer whichever
+        // alert is up; keep going until the switch shows on.
+        let deadline = Date().addingTimeInterval(20)
+        while (on.value as? String) != "1" && Date() < deadline {
+            sleep(1)
+            app.staticTexts["Smart autoruns"].firstMatch.tap()
+        }
+        XCTAssertEqual(on.value as? String, "1",
                        "the receipts autorun didn't switch on (value \(on.value ?? "nil")) — \(Self.onScreen(app))")
         let test = any["smartrun-test-receipts"].firstMatch
         XCTAssertTrue(test.waitForExistence(timeout: 10))
@@ -1169,9 +1172,13 @@ final class PromiseTests: XCTestCase {
         let screen = app.windows.firstMatch.frame
         XCTAssertTrue(last.isHittable, "the daily-autoruns card is cut off — Home is taller than the screen")
         XCTAssertLessThanOrEqual(last.frame.maxY, screen.maxY - 40, "the daily-autoruns card runs under the tab bar")
+        let fit = any["fitsteps"].firstMatch
+        let top = any["describe-field"].firstMatch
+        print("DIAG| home before swipe: card \(last.frame) top \(top.frame) window \(screen) fit \(fit.exists ? (fit.value as? String ?? "?") : "none")")
         let before = last.frame
         app.swipeUp()
         sleep(1)
+        print("DIAG| home after swipe: card \(last.frame) top \(top.frame) fit \(fit.exists ? (fit.value as? String ?? "?") : "none")")
         XCTAssertEqual(last.frame.minY, before.minY, accuracy: 1, "Home scrolled — it should fit the screen and stay put")
     }
 

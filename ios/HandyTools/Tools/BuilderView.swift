@@ -4268,6 +4268,13 @@ struct FitSteps<Content: View>: View {
             }
             .scrollDisabled(natural * s <= g.size.height + 1)
             .scrollDismissesKeyboard(.interactively)
+            .overlay(alignment: .topLeading) {
+                // UI tests only: how the fit was worked out, so a Home that scrolls says why.
+                if Launch.uitest {
+                    Text(verbatim: " ").font(.system(size: 1)).opacity(0.01).accessibilityIdentifier("fitsteps")
+                        .accessibilityValue("step=\(step) scale=\(scale.map { String(format: "%.3f", $0) } ?? "nil") natural=\(Int(natural)) shown=\(Int(natural * s)) room=\(Int(g.size.height)) refits=\(refits)")
+                }
+            }
             .onPreferenceChange(ShrinkHeightKey.self) { h in
                 guard abs(h - natural) > 0.5 else { return }
                 natural = h

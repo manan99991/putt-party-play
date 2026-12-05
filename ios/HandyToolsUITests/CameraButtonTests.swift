@@ -90,6 +90,10 @@ final class CameraButtonTests: XCTestCase {
         }
         let make = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Redact' OR label BEGINSWITH 'Make clean copy'")).firstMatch
         XCTAssertTrue(appears(make, within: 20), "no make button — \(PromiseTests.onScreen(app))")
+        // The button stays off while faces and text are still being found (5 Dec: on a slow runner the tap landed while
+        // it was off and did nothing), so wait for it to come on.
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isEnabled == true"), object: make)
+        XCTAssertEqual(XCTWaiter().wait(for: [ready], timeout: 60), .completed, "the make button never came on — \(PromiseTests.onScreen(app))")
         make.tap()
         XCTAssertTrue(appears(app.images["scrub-result"].firstMatch.exists ? app.images["scrub-result"].firstMatch : app.descendants(matching: .any)["scrub-result"].firstMatch, within: 30),
                       "the clean copy was made but never shown — \(PromiseTests.onScreen(app))")
