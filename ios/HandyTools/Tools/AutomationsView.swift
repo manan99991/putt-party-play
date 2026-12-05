@@ -47,7 +47,18 @@ enum AutomationGroups {
         ("watch", "Watch a price", "Told when a price on a web page drops", "bell.badge.fill", "pricewatch"),
         ("tools", "Run one of my tools on a schedule", "e.g. 'scan my receipts every Friday at 6'", "square.stack.3d.up.fill", "builder"),
         ("rest", "A bedtime nudge", "A wind-down reminder at the same time each night", "moon.zzz.fill", "rest"),
+        ("warranty", "Before a return or warranty ends", "Snap the receipt; told before the last day", "shield.lefthalf.filled", "warranty"),
+        ("vault", "Before an ID or passport expires", "Told months ahead, so renewing is never a rush", "lock.doc.fill", "vault"),
+        ("diary", "An evening mood check-in", "One tap a day; see your good and bad weeks", "book.closed.fill", "daydiary"),
+        ("planner", "A plan for my day", "Each morning: what's on, what's due, what to do first", "list.bullet.clipboard", "planner"),
     ]
+
+    /// The tiles shown: what isn't set yet, eight at most and always an even number, so the two-column grid has no
+    /// gap (Manan, 5 Dec: seven tiles left a hole and looked unfinished).
+    static func shown(excluding set: Set<String>) -> [(key: String, title: String, detail: String, icon: String, tool: String)] {
+        let open = Array(ideas.filter { !set.contains($0.key) }.prefix(8))
+        return open.count % 2 == 0 ? open : Array(open.dropLast())
+    }
 }
 
 struct AutomationsView: View {
@@ -95,7 +106,7 @@ struct AutomationsView: View {
                     .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                 }.buttonStyle(.plain).accessibilityIdentifier("auto-own")
                 // 2. Ready-made ones, one tap to switch on (only the ones not set yet).
-                let ideas = AutomationGroups.ideas.filter { !Set(rows.map(\.group.key)).contains($0.key) }
+                let ideas = AutomationGroups.shown(excluding: Set(rows.map(\.group.key)))
                 if !ideas.isEmpty {
                     SectionLabel(text: L("Switch one on"), icon: "plus.circle.fill")
                     LazyVGrid(columns: [GridItem(.flexible(), spacing: HandySpacing.s8), GridItem(.flexible(), spacing: HandySpacing.s8)], spacing: HandySpacing.s8) {

@@ -29,4 +29,13 @@ final class AutomationGroupsTests: XCTestCase {
         let ids = Set(TOOLS.map(\.id) + ["builder"])
         for i in AutomationGroups.ideas { XCTAssertTrue(ids.contains(i.tool), i.tool) }
     }
+
+    /// 5 Dec (Manan): seven tiles left a hole in the two-column grid. Always an even number, eight at most.
+    func testSwitchOneOnAlwaysFillsTheGrid() {
+        for set in [Set<String>(), ["backup", "rest"], ["med"], ["med", "brief", "bday"], Set(AutomationGroups.ideas.map(\.key))] {
+            let n = AutomationGroups.shown(excluding: set).count
+            XCTAssertEqual(n % 2, 0, "\(set)"); XCTAssertLessThanOrEqual(n, 8)
+        }
+        XCTAssertEqual(AutomationGroups.shown(excluding: ["backup", "rest"]).count, 8)
+    }
 }
