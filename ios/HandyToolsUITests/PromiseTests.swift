@@ -634,7 +634,11 @@ final class PromiseTests: XCTestCase {
         b.tap()
         let sheet = app.otherElements["ActivityListView"].firstMatch
         let close = app.buttons["Close"].firstMatch
-        let opened = sheet.waitForExistence(timeout: 12) || close.exists
+        // 5 Dec: on a loaded CI simulator the system Share sheet sometimes took a little over 12 s to appear (it did open:
+        // the close step found it). Wait 20 s, and print how long it really took so a slow sheet is still seen.
+        let t0 = Date()
+        let opened = sheet.waitForExistence(timeout: 20) || close.exists
+        print("DIAG| share sheet for \(id) took \(String(format: "%.1f", Date().timeIntervalSince(t0))) s (opened: \(opened))")
         let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = "\(id) round \(round) — share open"; shot.lifetime = .keepAlways; add(shot)
         XCTAssertTrue(opened, "\(id) didn't open the Share sheet (round \(round))")
         if close.exists && close.isHittable { close.tap() }

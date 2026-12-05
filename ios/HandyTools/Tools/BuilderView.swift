@@ -4273,9 +4273,11 @@ struct FitSteps<Content: View>: View {
                 natural = h
                 // Content that grew after the scale was set (a card or the mic arriving late) would leave Home a few
                 // points too tall and scrolling: measure again at scale 1, a bounded number of times so it can't cycle.
-                if let sc = scale, natural * sc > g.size.height + 1, sc > minScale, refits < 3 {
-                    // Set directly (dropping to nil would wait for a re-measure that never comes if nothing rewraps).
-                    refits += 1; scale = max(minScale, g.size.height / natural)
+                if let sc = scale, natural * sc > g.size.height + 1, sc > minScale, refits < 6 {
+                    // Only ever shrinks: a smaller scale lays out wider, which can only get shorter, so this settles in a
+                    // step or two and can't swing back and forth. Set directly (a nil scale waits for a re-measure that
+                    // never comes if nothing rewraps).
+                    refits += 1; scale = max(minScale, min(sc, g.size.height / natural) - 0.005)
                     return
                 }
                 settle(g.size.height)
@@ -4291,8 +4293,9 @@ struct FitSteps<Content: View>: View {
                         if mine == regrow { restart() }
                     }
                 } else {
-                    // Less room at the last step: a scale above 1's measure is stale, so drop it and re-measure at 1.
-                    if let sc = scale, sc < 1 { scale = nil } else { scale = nil; settle(r) }
+                    // Less room at the last step: work the scale out again now. (5 Dec: it used to drop the scale and wait
+                    // for a re-measure that never came when nothing rewrapped, so Home sat 6 pt too tall and scrolled.)
+                    scale = nil; settle(r)
                 }
             }
             .onChange(of: resetKey) { restart() }
