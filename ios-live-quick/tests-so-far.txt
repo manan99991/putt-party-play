@@ -1,25 +1,3 @@
-Test Case '-[HandyToolsTests.VideoGuideTests testEveryJobReadsPlainly]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.VideoGuideTests testEveryWayHasOneJob]' started.
-Test Case '-[HandyToolsTests.VideoGuideTests testEveryWayHasOneJob]' passed (0.035 seconds).
-Test Case '-[HandyToolsTests.VideoGuideTests testTheHintFitsTheVideo]' started.
-Test Case '-[HandyToolsTests.VideoGuideTests testTheHintFitsTheVideo]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.VideoProTests testAClipComesOutFinishedAtTheSameLength]' started.
-Test Case '-[HandyToolsTests.VideoProTests testAClipComesOutFinishedAtTheSameLength]' passed (1.316 seconds).
-Test Case '-[HandyToolsTests.VideoProTests testAFrameIsLevelledWithoutLeavingTheFrame]' started.
-Test Case '-[HandyToolsTests.VideoProTests testAFrameIsLevelledWithoutLeavingTheFrame]' passed (0.059 seconds).
-Test Case '-[HandyToolsTests.VideoSoundTests testAShortSongIsRepeatedToTheEndOfTheVideo]' started.
-Test Case '-[HandyToolsTests.VideoSoundTests testAShortSongIsRepeatedToTheEndOfTheVideo]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.VideoSoundTests testEveryMusicChoiceHasAShortName]' started.
-Test Case '-[HandyToolsTests.VideoSoundTests testEveryMusicChoiceHasAShortName]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.VideoSoundTests testMusicIsUnderTheWholeVideoAndNoSoundHasNone]' started.
-Test Case '-[HandyToolsTests.VideoSoundTests testMusicIsUnderTheWholeVideoAndNoSoundHasNone]' passed (26.372 seconds).
-Test Case '-[HandyToolsTests.VideoSoundTests testOwnPhotoIsReadForTheBackdrop]' started.
-Test Case '-[HandyToolsTests.VideoSoundTests testOwnPhotoIsReadForTheBackdrop]' passed (0.343 seconds).
-Test Case '-[HandyToolsTests.VideoSoundTests testTheMixSliderIsBothFullInTheMiddle]' started.
-Test Case '-[HandyToolsTests.VideoSoundTests testTheMixSliderIsBothFullInTheMiddle]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.VideoTests testDescribeItUnderstandsVideoJobs]' started.
-Test Case '-[HandyToolsTests.VideoTests testDescribeItUnderstandsVideoJobs]' passed (0.081 seconds).
-Test Case '-[HandyToolsTests.VideoTests testSizeLimitSetting]' started.
 Test Case '-[HandyToolsTests.VideoTests testSizeLimitSetting]' passed (0.001 seconds).
 Test Case '-[HandyToolsTests.VideoTests testStepsChainOnlyWhereTheKindsMeet]' started.
 Test Case '-[HandyToolsTests.VideoTests testStepsChainOnlyWhereTheKindsMeet]' passed (0.002 seconds).
@@ -58,3 +36,25 @@ Test Case '-[HandyToolsUITests.CameraButtonTests testFitUnderALimitTakesAPhoto]'
 Test Case '-[HandyToolsUITests.CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]' started.
 Test Case '-[HandyToolsUITests.CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]' passed (46.207 seconds).
 Test Case '-[HandyToolsUITests.CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]' passed (227.659 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPhotoStudioTakesAPhoto]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testPhotoStudioTakesAPhoto]' passed (28.338 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPostItRecordsAClip]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testPostItRecordsAClip]' passed (37.186 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPriceCheckReadsAShelfPhoto]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testPriceCheckReadsAShelfPhoto]' passed (22.459 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPrivacyScrubberTakesAPhoto]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testPrivacyScrubberTakesAPhoto]' passed (17.763 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testReadyToSendTakesAPhoto]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testReadyToSendTakesAPhoto]' passed (25.122 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testScrubberStylesAreChosenAndTheResultIsShown]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testScrubberStylesAreChosenAndTheResultIsShown]' passed (23.657 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testThePhotoPickerTakesAPhoto]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testThePhotoPickerTakesAPhoto]' passed (26.018 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testTranslateReadsAPhotoItTook]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testTranslateReadsAPhotoItTook]' passed (26.932 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testVideoRecordsAClip]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testVideoRecordsAClip]' passed (27.139 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]' passed (239.927 seconds).
+Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' started.

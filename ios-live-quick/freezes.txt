@@ -1,1 +1,2 @@
 SLOW| main thread busy at 20:07:42 (sample 1): 100% busy in: system code only
+SLOW| main thread busy at 20:13:24 (sample 3): 58% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance KeepShare | protocol witness for static View._makeViewList(view:inputs:) in conformance WorkingStrip
