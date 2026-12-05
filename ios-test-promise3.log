@@ -1,21 +1,21 @@
 == promise3 (results)
-Test Case '-[HandyToolsUITests.PromiseTests testAppleContactCardAlwaysCloses]' passed (64.468 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testAudioToolsOfferMyVideos]' passed (113.523 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testBusinessMilesAndPriceListWork]' passed (63.535 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testBusinessTabShowsOnlyWhenOnAndItsJobsOpen]' passed (39.623 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testAppleContactCardAlwaysCloses]' passed (89.840 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testAudioToolsOfferMyVideos]' passed (169.524 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessMilesAndPriceListWork]' passed (72.964 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessTabShowsOnlyWhenOnAndItsJobsOpen]' passed (38.319 seconds).
 DIAG| Done buttons: 1 — ["(20.0, 68.0, 52.0, 52.0) hittable=true value=Optional(taps 0 touches 0)"]
 DIAG| nav bars: [] window=(0.0, 0.0, 402.0, 874.0)
-Test Case '-[HandyToolsUITests.PromiseTests testDoneStaysWhenTheResultIsScrolled]' passed (51.666 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testHomeCameraSuggestsWhatToDoWithThePicture]' passed (28.353 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOneScreenWithTwelveTools]' passed (53.952 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testIDCopyToolsFinishOnTheIDCopyScreen]' passed (59.070 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt]' passed (225.760 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testRunFromMyToolsStaysOpenAndComesBack]' passed (31.011 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testScamCheckLandsOnTheShieldVerdict]' passed (17.095 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testSignaturePadWontSaveBlank]' passed (32.322 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testSwipeAcrossPhotosPicksSeveral]' passed (24.398 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testWarrantyPhotosOpenOnReceiptsWithAllPhotosAtHand]' passed (22.188 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testWatchHowOpensTheFilms]' passed (34.219 seconds).
-	 Executed 15 tests, with 0 failures (0 unexpected) in 861.183 (861.280) seconds
-	 Executed 15 tests, with 0 failures (0 unexpected) in 861.183 (861.281) seconds
-	 Executed 15 tests, with 0 failures (0 unexpected) in 861.183 (861.284) seconds
+Test Case '-[HandyToolsUITests.PromiseTests testDoneStaysWhenTheResultIsScrolled]' passed (33.624 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHomeCameraSuggestsWhatToDoWithThePicture]' passed (32.978 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOneScreenWithTwelveTools]' passed (39.964 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testIDCopyToolsFinishOnTheIDCopyScreen]' passed (58.425 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt]' passed (174.028 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testRunFromMyToolsStaysOpenAndComesBack]' passed (34.695 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testScamCheckLandsOnTheShieldVerdict]' passed (16.613 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testSignaturePadWontSaveBlank]' passed (47.968 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testSwipeAcrossPhotosPicksSeveral]' passed (31.957 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testWarrantyPhotosOpenOnReceiptsWithAllPhotosAtHand]' passed (28.027 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testWatchHowOpensTheFilms]' passed (46.975 seconds).
+	 Executed 15 tests, with 0 failures (0 unexpected) in 915.900 (915.938) seconds
+	 Executed 15 tests, with 0 failures (0 unexpected) in 915.900 (915.947) seconds
+	 Executed 15 tests, with 0 failures (0 unexpected) in 915.900 (915.953) seconds
