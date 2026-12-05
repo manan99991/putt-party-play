@@ -1,40 +1,40 @@
-    t =    55.25s Checking existence of `"fx-music-file" Button`
-    t =    55.26s Waiting 4.0s for "fx-tab-background" Button to exist
-    t =    56.29s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-tab-background" Button`
-    t =    56.29s         Checking existence of `"fx-tab-background" Button`
-    t =    56.30s Checking existence of `"fx-tab-background" Button`
-    t =    56.31s Checking existence of `"fx-tab-background" Button`
-    t =    56.32s Find the "fx-tab-background" Button
-    t =    57.34s Tap "fx-tab-background" Button
-    t =    57.34s     Wait for com.tenzy.toolkit to idle
-    t =    57.34s     Find the "fx-tab-background" Button
-    t =    57.36s     Check for interrupting elements affecting "fx-tab-background" Button
-    t =    57.38s     Synthesize event
-    t =    57.67s     Wait for com.tenzy.toolkit to idle
-    t =    57.67s Waiting 10.0s for "fx-background-photo" Any to exist
-    t =    58.72s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-background-photo" Any`
-    t =    58.72s         Checking existence of `"fx-background-photo" Any`
-    t =    58.74s Waiting 4.0s for "celebrate-make" Button to exist
-    t =    59.79s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-make" Button`
-    t =    59.79s         Checking existence of `"celebrate-make" Button`
-    t =    59.81s Checking existence of `"celebrate-make" Button`
-    t =    59.84s Checking existence of `"celebrate-make" Button`
-    t =    59.86s Find the "celebrate-make" Button
-    t =    59.90s Find the "celebrate-make" Button
-    t =    59.92s Find the Window (First Match)
-    t =    59.92s Swipe up Target Application 'com.tenzy.toolkit'
-    t =    59.92s     Wait for com.tenzy.toolkit to idle
-    t =    59.92s     Find the Target Application 'com.tenzy.toolkit'
-    t =    59.94s     Check for interrupting elements affecting "Tenzy" Application
-    t =    59.96s     Synthesize event
-    t =    60.38s     Wait for com.tenzy.toolkit to idle
-    t =    61.08s Checking existence of `"celebrate-make" Button`
-    t =    61.10s Find the "celebrate-make" Button
-    t =    62.13s Tap "celebrate-make" Button
-    t =    62.13s     Wait for com.tenzy.toolkit to idle
-    t =    62.33s     Find the "celebrate-make" Button
-    t =    62.35s     Check for interrupting elements affecting "celebrate-make" Button
-    t =    62.37s     Synthesize event
-    t =    62.66s     Wait for com.tenzy.toolkit to idle
-    t =    62.67s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
+2026-12-05 18:13:25.541814+0000 HandyTools[8063:34514] [] CVPixelBufferCreate returned err -6680. width 1120, height 1400, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-05 18:13:25.613688+0000 HandyTools[8063:34514] [] CVPixelBufferCreate returned err -6680. width 1120, height 1400, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-05 18:13:25.685893+0000 HandyTools[8063:34514] [] CVPixelBufferCreate returned err -6680. width 1120, height 1400, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-05 18:13:25.752424+0000 HandyTools[8063:34514] [] CVPixelBufferCreate returned err -6680. width 960, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-05 18:13:25.810834+0000 HandyTools[8063:34514] [] CVPixelBufferCreate returned err -6680. width 960, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-05 18:13:25.856557+0000 HandyTools[8063:34514] [] CVPixelBufferCreate returned err -6680. width 960, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-05 18:13:25.900704+0000 HandyTools[8063:34514] [] CVPixelBufferCreate returned err -6680. width 800, height 1000, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-05 18:13:25.938602+0000 HandyTools[8063:34514] [] CVPixelBufferCreate returned err -6680. width 800, height 1000, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-05 18:13:25.967714+0000 HandyTools[8063:34514] [] CVPixelBufferCreate returned err -6680. width 800, height 1000, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.EngineTests testScanPDFUnderLimitKeepsTextLayer]' passed (14.506 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanRotationKeepsStampsAndInkInPlace]' started.
+Test Case '-[HandyToolsTests.EngineTests testScanRotationKeepsStampsAndInkInPlace]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanSplitRangesAndEveryPage]' started.
+Test Case '-[HandyToolsTests.EngineTests testScanSplitRangesAndEveryPage]' passed (0.073 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSceneComposerSpeaksConcretely]' started.
+Test Case '-[HandyToolsTests.EngineTests testSceneComposerSpeaksConcretely]' passed (2.777 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScrubberBlocksPixelsAndDropsMetadata]' started.
+2026-12-05 18:13:29.184126+0000 HandyTools[8063:34514] [] CVPixelBufferCreate returned err -6680. width 400, height 300, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.EngineTests testScrubberBlocksPixelsAndDropsMetadata]' passed (0.168 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScrubberClassifiesPersonalTextForAutoHiding]' started.
+Test Case '-[HandyToolsTests.EngineTests testScrubberClassifiesPersonalTextForAutoHiding]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSearchRanksTheObviousToolFirst]' started.
+Test Case '-[HandyToolsTests.EngineTests testSearchRanksTheObviousToolFirst]' passed (0.494 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSensorMathConversions]' started.
+Test Case '-[HandyToolsTests.EngineTests testSensorMathConversions]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.EngineTests testShutterLabelNeverTrapsOnInvalidExposure]' started.
+Test Case '-[HandyToolsTests.EngineTests testShutterLabelNeverTrapsOnInvalidExposure]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSignPDFStampsAndKeepsOriginalText]' started.
+Test Case '-[HandyToolsTests.EngineTests testSignPDFStampsAndKeepsOriginalText]' passed (0.033 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSizeParserHandlesMultipacksAndJunk]' started.
+Test Case '-[HandyToolsTests.EngineTests testSizeParserHandlesMultipacksAndJunk]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetImageIsFastAndOffMainForBigPhoto]' started.
+2026-12-05 18:13:37.951609+0000 HandyTools[8063:68774] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 18:13:38.147942+0000 HandyTools[8063:68774] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 18:13:38.282891+0000 HandyTools[8063:51078] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 18:13:44.765486+0000 HandyTools[8063:67122] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 18:13:44.884503+0000 HandyTools[8063:51078] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-05 18:13:45.380762+0000 HandyTools[8063:51078] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetImageIsFastAndOffMainForBigPhoto]' passed (20.710 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetImageLandsUnderLimit]' started.
