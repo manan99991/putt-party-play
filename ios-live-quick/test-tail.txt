@@ -1,40 +1,40 @@
-2026-12-05 19:58:23.727428+0000 HandyTools[7881:100653] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
-2026-12-05 19:58:23.982301+0000 HandyTools[7881:96186] [AVAB]          AVAudioBuffer.mm:291   mBuffers[0].mDataByteSize (0) should be non-zero
-2026-12-05 19:58:24.100591+0000 HandyTools[7881:100653] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
-2026-12-05 19:58:24.316286+0000 HandyTools[7881:96857] [AVAB]          AVAudioBuffer.mm:291   mBuffers[0].mDataByteSize (0) should be non-zero
-2026-12-05 19:58:24.382765+0000 HandyTools[7881:96857] [VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID. Using fallback voices.
-2026-12-05 19:58:24.630021+0000 HandyTools[7881:100642] [AVAB]          AVAudioBuffer.mm:291   mBuffers[0].mDataByteSize (0) should be non-zero
-2026-12-05 19:58:25.170533+0000 HandyTools[7881:96857] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-05 19:58:25.170850+0000 HandyTools[7881:96857] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-05 19:58:25.177247+0000 HandyTools[7881:96857] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-05 19:58:25.177491+0000 HandyTools[7881:96857] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-05 19:58:25.194454+0000 HandyTools[7881:96857] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-05 19:58:25.194712+0000 HandyTools[7881:96857] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-05 19:58:25.194918+0000 HandyTools[7881:96857] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-05 19:58:25.195031+0000 HandyTools[7881:96857] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-05 19:58:25.197289+0000 HandyTools[7881:96857] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-05 19:58:25.200154+0000 HandyTools[7881:96857] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 19:58:25.200459+0000 HandyTools[7881:96857] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 19:58:25.212461+0000 HandyTools[7881:96857] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-05 19:58:25.213680+0000 HandyTools[7881:101941] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-05 19:58:25.213766+0000 HandyTools[7881:101941] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-05 19:58:32.514204+0000 HandyTools[7881:100653] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 19:58:32.639025+0000 HandyTools[7881:100654] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 19:58:32.788132+0000 HandyTools[7881:100654] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 19:58:34.224855+0000 HandyTools[7881:101954] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 19:58:34.225853+0000 HandyTools[7881:101954] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 19:58:34.824654+0000 HandyTools[7881:100642] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 19:58:39.300673+0000 HandyTools[7881:101954] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 19:58:39.300887+0000 HandyTools[7881:101954] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 19:58:42.666110+0000 HandyTools[7881:100642] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 19:58:42.844147+0000 HandyTools[7881:100638] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 19:58:42.957678+0000 HandyTools[7881:100654] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 19:58:46.007648+0000 HandyTools[7881:101954] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 19:58:46.009416+0000 HandyTools[7881:101954] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 19:58:48.275486+0000 HandyTools[7881:100638] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 19:58:48.467103+0000 HandyTools[7881:100638] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 19:58:49.100214+0000 HandyTools[7881:101954] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 19:58:49.100949+0000 HandyTools[7881:101954] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 19:58:52.940539+0000 HandyTools[7881:96186] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-05 19:58:57.121530+0000 HandyTools[7881:101954] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-05 19:58:57.144259+0000 HandyTools[7881:101954] [] (Fig) signalled err=-12900 at <>:1250
+    t =    23.34s Checking existence of `"trailer-title" TextField`
+<unknown>:0: warning: -[HandyToolsUITests.CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
+    t =    23.40s Tap "trailer-title" TextField
+    t =    23.40s     Wait for com.tenzy.toolkit to idle
+    t =    23.40s     Find the "trailer-title" TextField
+    t =    23.42s     Check for interrupting elements affecting "trailer-title" TextField
+    t =    23.47s     Synthesize event
+    t =    23.78s     Wait for com.tenzy.toolkit to idle
+    t =    27.41s Type 'The Test
+' into "trailer-title" TextField
+    t =    27.41s     Wait for com.tenzy.toolkit to idle
+    t =    27.69s     Find the "trailer-title" TextField
+    t =    27.91s     Check for interrupting elements affecting "trailer-title" TextField
+    t =    28.06s     Synthesize event
+    t =    28.47s     Wait for com.tenzy.toolkit to idle
+    t =    28.58s Waiting 30.0s for "trailer-make" Button to exist
+    t =    29.64s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-make" Button`
+    t =    29.64s         Checking existence of `"trailer-make" Button`
+    t =    29.70s Checking existence of `"trailer-make" Button`
+    t =    29.75s Find the "trailer-make" Button
+    t =    30.81s Tap "trailer-make" Button
+    t =    30.81s     Wait for com.tenzy.toolkit to idle
+    t =    30.81s     Find the "trailer-make" Button
+    t =    30.85s     Check for interrupting elements affecting "trailer-make" Button
+    t =    30.89s     Synthesize event
+    t =    31.24s     Wait for com.tenzy.toolkit to idle
+    t =    31.27s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|0 s and still waiting
+    t =    41.50s Checking existence of `"trailer-result" Any`
+    t =    51.68s Checking existence of `"trailer-result" Any`
+    t =    61.81s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|30 s and still waiting
+    t =    72.00s Checking existence of `"trailer-result" Any`
+    t =    82.20s Checking existence of `"trailer-result" Any`
+    t =    92.37s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|61 s and still waiting
+    t =   102.55s Checking existence of `"trailer-result" Any`
+    t =   112.70s Checking existence of `"trailer-result" Any`
+    t =   122.86s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|91 s and still waiting
