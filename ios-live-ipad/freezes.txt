@@ -7,3 +7,10 @@ SLOW| main thread busy at 01:27:57 (sample 6): 100% busy in: system code only
 HANG| main thread stuck at 01:28:13 (sample 7): 99% busy in: system code only
 SLOW| main thread busy at 01:28:20 (sample 8): 100% busy in: closure #1 in FitSteps.body.getter | closure #1 in closure #1 in FitSteps.body.getter | closure #2 in BuilderView.homeBody.getter | BuilderView.homeFace(_:compact:)
 HANG| main thread stuck at 01:28:36 (sample 9): 62% busy in: system code only
+SLOW| main thread busy at 01:29:26 (sample 10): 98% busy in: system code only
+SLOW| main thread busy at 01:29:49 (sample 11): 58% busy in: system code only
+SLOW| main thread busy at 01:30:12 (sample 12): 100% busy in: system code only
+SLOW| main thread busy at 01:31:04 (sample 13): 65% busy in: system code only
+SLOW| main thread busy at 01:32:57 (sample 14): 100% busy in: system code only
+SLOW| main thread busy at 01:33:16 (sample 15): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance HomeView
+HANG| main thread stuck at 01:33:26 (sample 16): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance HomeView
