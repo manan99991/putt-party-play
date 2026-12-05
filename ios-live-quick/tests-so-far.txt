@@ -1,60 +1,60 @@
-Test Case '-[HandyToolsTests.ReviewRegressionTests testRichDocumentReadsItsWords]' passed (0.112 seconds).
-Test Case '-[HandyToolsTests.ReviewRegressionTests testSummaryFormatBulletsVsParagraph]' started.
-Test Case '-[HandyToolsTests.ReviewRegressionTests testSummaryFormatBulletsVsParagraph]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingActionPayloads]' started.
-Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingActionPayloads]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingActionsCalendarBundle]' started.
-Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingActionsCalendarBundle]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingActionsRoutesTasksToTheRightApps]' started.
-Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingActionsRoutesTasksToTheRightApps]' passed (0.008 seconds).
-Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingContactMapping]' started.
-Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingContactMapping]' passed (0.007 seconds).
-Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingEngineStructuresADump]' started.
-Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingEngineStructuresADump]' passed (0.010 seconds).
-Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingFrenchParsing]' started.
-Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingFrenchParsing]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingMindPromptsAndOptions]' started.
-Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingMindPromptsAndOptions]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingReminderFieldMapping]' started.
-Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingReminderFieldMapping]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingSpanishParsing]' started.
-Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingSpanishParsing]' passed (0.007 seconds).
-Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingUrgencyAdaptsToTheTask]' started.
-Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingUrgencyAdaptsToTheTask]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.ReviewRegressionTests testTranscriptionFailureMessagesAreHonest]' started.
-Test Case '-[HandyToolsTests.ReviewRegressionTests testTranscriptionFailureMessagesAreHonest]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.ReviewRegressionTests testTravelItineraryIsNotAScam]' started.
-Test Case '-[HandyToolsTests.ReviewRegressionTests testTravelItineraryIsNotAScam]' passed (0.036 seconds).
-Test Case '-[HandyToolsTests.ReviewRegressionTests testUnknownFileStillGetsTheGenericMessage]' started.
-Test Case '-[HandyToolsTests.ReviewRegressionTests testUnknownFileStillGetsTheGenericMessage]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.ReviewRegressionTests testXlsxInlineStringAndEntitiesDecode]' started.
-Test Case '-[HandyToolsTests.ReviewRegressionTests testXlsxInlineStringAndEntitiesDecode]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.ReviewRegressionTests testXlsxSheetReadsItsCells]' started.
-Test Case '-[HandyToolsTests.ReviewRegressionTests testXlsxSheetReadsItsCells]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.ReviewRegressionTests testZipArchiveGetsASpecificMessage]' started.
-Test Case '-[HandyToolsTests.ReviewRegressionTests testZipArchiveGetsASpecificMessage]' passed (0.014 seconds).
-Test Case '-[HandyToolsTests.RunningListTests testBlankLinesAndEmptyInputs]' started.
-Test Case '-[HandyToolsTests.RunningListTests testBlankLinesAndEmptyInputs]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.RunningListTests testExpenseRowIsHeaderPlusOneRow]' started.
-Test Case '-[HandyToolsTests.RunningListTests testExpenseRowIsHeaderPlusOneRow]' passed (0.027 seconds).
-Test Case '-[HandyToolsTests.RunningListTests testFirstRowsKeepTheirHeaderLaterRowsDontRepeatIt]' started.
-Test Case '-[HandyToolsTests.RunningListTests testFirstRowsKeepTheirHeaderLaterRowsDontRepeatIt]' passed (0.008 seconds).
-Test Case '-[HandyToolsTests.RunningListTests testMonthTokenInSheetName]' started.
-Test Case '-[HandyToolsTests.RunningListTests testMonthTokenInSheetName]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.RunningListTests testOnlyAReceiptBecomesAnExpense]' started.
-Test Case '-[HandyToolsTests.RunningListTests testOnlyAReceiptBecomesAnExpense]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.RunningListTests testPreviewNeverSavesButARealRunDoes]' started.
-Test Case '-[HandyToolsTests.RunningListTests testPreviewNeverSavesButARealRunDoes]' passed (0.034 seconds).
-Test Case '-[HandyToolsTests.RunningListTests testReceiptRunStarterChainsAndPlannerFindsIt]' started.
-Test Case '-[HandyToolsTests.RunningListTests testReceiptRunStarterChainsAndPlannerFindsIt]' passed (0.028 seconds).
-Test Case '-[HandyToolsTests.RunningListTests testStrayTextNeverBecomesRowsAndOldStrayLinesAreCleaned]' started.
-Test Case '-[HandyToolsTests.RunningListTests testStrayTextNeverBecomesRowsAndOldStrayLinesAreCleaned]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.RunningListTests testTheSameReceiptScannedTwiceIsKeptOnce]' started.
-Test Case '-[HandyToolsTests.RunningListTests testTheSameReceiptScannedTwiceIsKeptOnce]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.SameToolOnceTests testCopiesOfOneToolAreOfferedOnce]' started.
-Test Case '-[HandyToolsTests.SameToolOnceTests testCopiesOfOneToolAreOfferedOnce]' passed (0.014 seconds).
-Test Case '-[HandyToolsTests.SampleInputsTests testDefaultSampleVideoStaysSilent]' started.
-Test Case '-[HandyToolsTests.SampleInputsTests testDefaultSampleVideoStaysSilent]' passed (0.670 seconds).
-Test Case '-[HandyToolsTests.SampleInputsTests testSamplePhotoCarriesALocation]' started.
-Test Case '-[HandyToolsTests.SampleInputsTests testSamplePhotoCarriesALocation]' passed (0.061 seconds).
-Test Case '-[HandyToolsTests.SampleInputsTests testSampleVideoWithSoundHasAnAudioTrack]' started.
+Test Case '-[HandyToolsTests.AudioNamerTests testEveryRecordingGetsASquareCover]' passed (0.024 seconds).
+Test Case '-[HandyToolsTests.AudioNamerTests testFileNameReadsLikeAMusicLibrary]' started.
+Test Case '-[HandyToolsTests.AudioNamerTests testFileNameReadsLikeAMusicLibrary]' passed (0.020 seconds).
+Test Case '-[HandyToolsTests.AudioNamerTests testMachineMadeNamesAreSpotted]' started.
+Test Case '-[HandyToolsTests.AudioNamerTests testMachineMadeNamesAreSpotted]' passed (0.012 seconds).
+Test Case '-[HandyToolsTests.AudioNamerTests testOpeningWordsMakeAShortTitle]' started.
+Test Case '-[HandyToolsTests.AudioNamerTests testOpeningWordsMakeAShortTitle]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testADriveAfterThePinWasSavedMakesItOutOfDate]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testADriveAfterThePinWasSavedMakesItOutOfDate]' passed (0.047 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testADrivesLengthFollowsItsFixes]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testADrivesLengthFollowsItsFixes]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testARoughFixNeverBeatsAGoodOne]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testARoughFixNeverBeatsAGoodOne]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testAShortShuffleIsNotADrive]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testAShortShuffleIsNotADrive]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testAWalkAfterARealDriveIsParking]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testAWalkAfterARealDriveIsParking]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testCatchUpFindsTheDriveThatEndedWhileTenzyWasClosed]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testCatchUpFindsTheDriveThatEndedWhileTenzyWasClosed]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testDrivesKeptAndWaiting]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testDrivesKeptAndWaiting]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testFastIsACarWhateverTheChipSays]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testFastIsACarWhateverTheChipSays]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testHomeIsLearnedOnlyFromALongStillStretchAtNightWithAGoodFix]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testHomeIsLearnedOnlyFromALongStillStretchAtNightWithAGoodFix]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testInAGarageARoughSpotNearHomeBeatsTheOldPin]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testInAGarageARoughSpotNearHomeBeatsTheOldPin]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testNoDriveNoParking]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testNoDriveNoParking]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testNothingGoodEnoughMeansKeepListening]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testNothingGoodEnoughMeansKeepListening]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testOnlyTheLastFiveMinutesAreKept]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testOnlyTheLastFiveMinutesAreKept]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testRedLightsAndTrafficJamsAreNeverParking]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testRedLightsAndTrafficJamsAreNeverParking]' passed (0.008 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testRoughFixesAndGlitchesAddNoMiles]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testRoughFixesAndGlitchesAddNoMiles]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testSittingInTheCarThenParkingCountsAfterThreeMinutes]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testSittingInTheCarThenParkingCountsAfterThreeMinutes]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testTheSessionIsLetGoOnlyAtHomeWhenStillAndNotDriving]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testTheSessionIsLetGoOnlyAtHomeWhenStillAndNotDriving]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testTheSpotIsWhereYouGotOut]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testTheSpotIsWhereYouGotOut]' passed (0.040 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testTheStretchBeforeGPSCountsOnlyBeyondItsUncertainty]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testTheStretchBeforeGPSCountsOnlyBeyondItsUncertainty]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testUndergroundGarageUsesTheEntrance]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testUndergroundGarageUsesTheEntrance]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testUnsureMotionReadingsAreIgnored]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testUnsureMotionReadingsAreIgnored]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.AutomationGroupsTests testAnUnknownReminderFallsBackToItsOpenHint]' started.
+Test Case '-[HandyToolsTests.AutomationGroupsTests testAnUnknownReminderFallsBackToItsOpenHint]' passed (0.008 seconds).
+Test Case '-[HandyToolsTests.AutomationGroupsTests testEachToolsRemindersLandInItsGroup]' started.
+Test Case '-[HandyToolsTests.AutomationGroupsTests testEachToolsRemindersLandInItsGroup]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.AutomationGroupsTests testEveryIdeaOpensARealTool]' started.
+Test Case '-[HandyToolsTests.AutomationGroupsTests testEveryIdeaOpensARealTool]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AutomationGroupsTests testTestRunsAndSnoozesAreNotShownAsAutomations]' started.
+Test Case '-[HandyToolsTests.AutomationGroupsTests testTestRunsAndSnoozesAreNotShownAsAutomations]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.BeatReelTests testAPortraitAndALandscapeClipBothFillTheTallFrame]' started.
+Test Case '-[HandyToolsTests.BeatReelTests testAPortraitAndALandscapeClipBothFillTheTallFrame]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.BeatReelTests testAReelIsReallyMade]' started.
