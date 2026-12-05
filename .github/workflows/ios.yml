@@ -295,6 +295,19 @@ jobs:
       - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
       - uses: actions/download-artifact@v4
         with: { name: testbuild, path: ios }
+      - name: Mac housekeeping (disk)
+        run: |
+          # 5 Dec: the Mac mini's disk filled mid-run and the runner itself crashed. Say what's using it, and clear
+          # simulator and Xcode leftovers whenever less than 40 GB is free.
+          df -h / | tail -1
+          AVAIL=$(df -g / | awk 'NR==2{print $4}')
+          if [ "${AVAIL:-999}" -lt 40 ]; then
+            echo "::warning::only ${AVAIL} GB free on the Mac — clearing simulator and Xcode leftovers"
+            du -sh ~/Library/* /private/var/vm 2>/dev/null | sort -h | tail -8 || true
+            xcrun simctl delete unavailable || true
+            rm -rf ~/Library/Developer/Xcode/DerivedData ~/Library/Caches/com.apple.dt.* ~/Library/Logs/CoreSimulator/* 2>/dev/null || true
+            df -h / | tail -1
+          fi
       - name: Unpack the shared build
         run: mkdir -p DD/Build && tar -C DD/Build -xzf testbuild.tgz && ls DD/Build/Products/*.xctestrun
       - name: Test — ${{ matrix.part }} (gates the deploy)
@@ -462,6 +475,19 @@ jobs:
       - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
       - uses: actions/download-artifact@v4
         with: { name: testbuild, path: ios }
+      - name: Mac housekeeping (disk)
+        run: |
+          # 5 Dec: the Mac mini's disk filled mid-run and the runner itself crashed. Say what's using it, and clear
+          # simulator and Xcode leftovers whenever less than 40 GB is free.
+          df -h / | tail -1
+          AVAIL=$(df -g / | awk 'NR==2{print $4}')
+          if [ "${AVAIL:-999}" -lt 40 ]; then
+            echo "::warning::only ${AVAIL} GB free on the Mac — clearing simulator and Xcode leftovers"
+            du -sh ~/Library/* /private/var/vm 2>/dev/null | sort -h | tail -8 || true
+            xcrun simctl delete unavailable || true
+            rm -rf ~/Library/Developer/Xcode/DerivedData ~/Library/Caches/com.apple.dt.* ~/Library/Logs/CoreSimulator/* 2>/dev/null || true
+            df -h / | tail -1
+          fi
       - name: Unpack the shared build
         run: mkdir -p DD/Build && tar -C DD/Build -xzf testbuild.tgz && ls DD/Build/Products/*.xctestrun
       # 23 Nov: 105 min stopped it mid-run with nothing wrong. Measured alone, every tool took 30-61 s (66 tools, 40 min);
