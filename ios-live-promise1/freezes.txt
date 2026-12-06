@@ -1,2 +1,0 @@
-SLOW| main thread busy at 12:27:20 (sample 1): 81% busy in: protocol witness for static PreferenceKey.reduce(value:nextValue:) in conformance CellFrames | static CellFrames.reduce(value:nextValue:) | Dictionary.merge<A>(_:uniquingKeysWith:)
-SLOW| main thread busy at 12:53:58 (sample 3): 80% busy in: system code only

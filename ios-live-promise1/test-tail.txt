@@ -1,40 +1,40 @@
-    t =    17.29s         Wait for com.tenzy.toolkit to idle
-    t =    28.26s Waiting 60.0s for "smartrun-test-businessCards" Any to exist
-    t =    29.26s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-test-businessCards" Any`
-    t =    29.26s         Checking existence of `"smartrun-test-businessCards" Any`
-    t =    29.65s Waiting 60.0s for "seed-done" Any to exist
-    t =    30.69s     Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
-    t =    30.69s         Checking existence of `"seed-done" Any`
-    t =    30.75s Find the "smartrun-test-businessCards" Any
-    t =    31.13s Swipe up Target Application 'com.tenzy.toolkit'
-    t =    31.13s     Wait for com.tenzy.toolkit to idle
-    t =    31.13s     Find the Target Application 'com.tenzy.toolkit'
-    t =    31.51s     Check for interrupting elements affecting "Tenzy" Application
-    t =    31.67s     Synthesize event
-    t =    32.26s     Wait for com.tenzy.toolkit to idle
-    t =    34.39s Find the "smartrun-test-businessCards" Button
-    t =    34.56s Swipe up Target Application 'com.tenzy.toolkit'
-    t =    34.56s     Wait for com.tenzy.toolkit to idle
-    t =    34.56s     Find the Target Application 'com.tenzy.toolkit'
-    t =    34.69s     Check for interrupting elements affecting "Tenzy" Application
-    t =    34.82s     Synthesize event
-    t =    35.26s     Wait for com.tenzy.toolkit to idle
-    t =    40.72s Find the "smartrun-test-businessCards" Button
-    t =    41.03s Tap "smartrun-test-businessCards" Button
-    t =    41.04s     Wait for com.tenzy.toolkit to idle
-    t =    41.04s     Find the "smartrun-test-businessCards" Button
-    t =    41.13s     Check for interrupting elements affecting "smartrun-test-businessCards" Button
-    t =    41.29s     Synthesize event
-    t =    41.67s     Wait for com.tenzy.toolkit to idle
-    t =    41.82s Checking existence of `"smartrun-check-businessCards" Any`
-    t =    42.25s Checking existence of `"smartruns-note" Any`
-    t =    45.56s Checking existence of `"smartrun-check-businessCards" Any`
-    t =    46.05s Checking existence of `"smartruns-note" Any`
-    t =    49.47s Checking existence of `"smartrun-check-businessCards" Any`
-    t =    49.97s Checking existence of `"smartruns-note" Any`
-    t =    53.46s Checking existence of `"smartrun-check-businessCards" Any`
-<unknown>:0: warning: -[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact] : [Internal] Thread running at User-initiated quality-of-service class waiting on a lower QoS thread running at Utility quality-of-service class. Investigate ways to avoid priority inversions
-    t =    54.36s Checking existence of `"smartruns-note" Any`
-    t =    57.79s Checking existence of `"smartrun-check-businessCards" Any`
-    t =    58.35s Checking existence of `"smartruns-note" Any`
-    t =    61.74s Checking existence of `"smartrun-check-businessCards" Any`
+2026-12-06 15:26:47.790 xcodebuild[8070:28970] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 15:26:47.791 xcodebuild[8070:28970] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     9.48s         Setting up automation session
+    t =    18.83s         Wait for com.tenzy.toolkit to idle
+    t =    25.46s Waiting 20.0s for "smartdrive-card" Any to exist
+    t =    26.53s     Checking `Expect predicate `existsNoRetry == 1` for object "smartdrive-card" Any`
+    t =    26.53s         Checking existence of `"smartdrive-card" Any`
+    t =    26.89s Get number of matches for: Elements matching predicate '"smartdrive-card" IN identifiers'
+    t =    27.19s Get all elements bound by index for: Elements matching predicate '"smartdrive-miles" IN identifiers'
+    t =    27.23s Find the "smartdrive-miles" TextField
+    t =    27.27s Find the "smartdrive-miles" TextField
+    t =    27.30s Tap "smartdrive-business" Any
+    t =    27.30s     Wait for com.tenzy.toolkit to idle
+    t =    27.31s     Find the "smartdrive-business" Any
+    t =    27.35s     Check for interrupting elements affecting "smartdrive-business" Button
+    t =    27.49s     Synthesize event
+    t =    27.96s     Wait for com.tenzy.toolkit to idle
+    t =    28.01s Find the "smartdrives-log" Any
+    t =    28.06s Tap "smartdrives-log" Button
+    t =    28.06s     Wait for com.tenzy.toolkit to idle
+    t =    28.08s     Find the "smartdrives-log" Button
+    t =    28.11s     Check for interrupting elements affecting "smartdrives-log" Button
+    t =    28.17s     Synthesize event
+    t =    28.48s     Wait for com.tenzy.toolkit to idle
+    t =    28.71s Waiting 5.0s for StaticText (First Match) to exist
+    t =    29.77s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    29.77s         Checking existence of `StaticText (First Match)`
+    t =    29.88s Get number of matches for: Elements matching predicate '"smartdrive-card" IN identifiers'
+    t =    29.92s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' passed (30.172 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' started.
+    t =     0.00s Start Test at 2026-12-06 15:27:11.812
+    t =     0.03s Set Up
+    t =     0.04s Open com.tenzy.toolkit
+    t =     0.04s     Launch com.tenzy.toolkit
+    t =     0.04s         Terminate com.tenzy.toolkit:18771
+2026-12-06 15:27:12.999 xcodebuild[8070:28970] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 15:27:12.999 xcodebuild[8070:28970] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     3.13s         Setting up automation session
+    t =    10.84s         Wait for com.tenzy.toolkit to idle
