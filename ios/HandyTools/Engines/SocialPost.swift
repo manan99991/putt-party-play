@@ -131,6 +131,13 @@ enum SocialPost {
     /// they take the video the way the phone intends: through the Share sheet, straight into the app's upload screen.
     static func landsOnComposer(_ p: Platform) -> Bool { p.id == "reels" || p.id == "igpost" }
 
+    /// Is the platform's app on this phone? (Only answerable for the schemes listed in Info.plist.) TikTok answers to
+    /// either of its two schemes depending on the version.
+    @MainActor static func installed(_ p: Platform) -> Bool {
+        let schemes = p.id == "tiktok" ? ["tiktok://", "snssdk1233://"] : [p.app]
+        return schemes.contains { URL(string: $0).map { UIApplication.shared.canOpenURL($0) } ?? false }
+    }
+
     /// Where to send the person: Instagram opens on the saved video, ready to post; the rest open the app.
     static func openURL(_ p: Platform, assetID: String?) -> URL? {
         if p.id == "reels" || p.id == "igpost", let id = assetID?.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) {

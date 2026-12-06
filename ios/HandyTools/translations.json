@@ -61398,5 +61398,55 @@
   "ja": "この言語にまだ対応していない",
   "pt": "ela ainda não suporta este idioma",
   "zh": "它还不支持这种语言"
+ },
+ "Keep it in Photos": {
+  "de": "In Fotos behalten",
+  "es": "Guardarlo en Fotos",
+  "fr": "Le garder dans Photos",
+  "hi": "इसे Photos में रखें",
+  "it": "Tienilo in Foto",
+  "ja": "写真に保存しておく",
+  "pt": "Guardar em Fotos",
+  "zh": "保存在照片中"
+ },
+ "Post it somewhere else?": {
+  "de": "Woanders posten?",
+  "es": "¿Publicarlo en otro sitio?",
+  "fr": "Le publier ailleurs ?",
+  "hi": "कहीं और पोस्ट करें?",
+  "it": "Pubblicarlo altrove?",
+  "ja": "別の場所に投稿しますか？",
+  "pt": "Publicar noutro lugar?",
+  "zh": "发布到别处？"
+ },
+ "Post on": {
+  "de": "Posten auf",
+  "es": "Publicar en",
+  "fr": "Publier sur",
+  "hi": "पोस्ट करें:",
+  "it": "Pubblica su",
+  "ja": "投稿先:",
+  "pt": "Publicar no",
+  "zh": "发布到"
+ },
+ "Your video is ready. Get the app and come back, or keep the video in Photos and post it later.": {
+  "de": "Dein Video ist fertig. Hol dir die App und komm zurück, oder behalte das Video in Fotos und poste es später.",
+  "es": "Tu vídeo está listo. Descarga la app y vuelve, o guarda el vídeo en Fotos y publícalo más tarde.",
+  "fr": "Ta vidéo est prête. Installe l'app et reviens, ou garde la vidéo dans Photos pour la publier plus tard.",
+  "hi": "आपका वीडियो तैयार है। ऐप लें और वापस आएँ, या वीडियो को Photos में रखें और बाद में पोस्ट करें।",
+  "it": "Il tuo video è pronto. Scarica l'app e torna, oppure tieni il video in Foto e pubblicalo più tardi.",
+  "ja": "動画の準備ができました。アプリを入れて戻るか、写真に保存してあとで投稿できます。",
+  "pt": "O teu vídeo está pronto. Instala a app e volta, ou guarda o vídeo em Fotos e publica mais tarde.",
+  "zh": "视频已准备好。安装应用后回来，或先保存在照片中稍后发布。"
+ },
+ "isn't on this phone": {
+  "de": "ist nicht auf diesem Handy",
+  "es": "no está en este teléfono",
+  "fr": "n'est pas sur ce téléphone",
+  "hi": "इस फ़ोन पर नहीं है",
+  "it": "non è su questo telefono",
+  "ja": "はこの電話に入っていません",
+  "pt": "não está neste telemóvel",
+  "zh": "未安装在此手机上"
  }
 }

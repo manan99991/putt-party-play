@@ -35,6 +35,19 @@ final class CameraButtonTests: XCTestCase {
         b.tap()
     }
 
+    /// 6 Dec (Manan's recording): the platform is picked on the first screen, so once a video is chosen Post a Video
+    /// goes straight to making it for that platform — never a second "Where is it going?" grid or an extra
+    /// "Get it ready" tap — and ends on one "Post on <app>" button.
+    func testPostAVideoGoesStraightToThePlatformPicked() {
+        let app = XCUIApplication.tenzy()
+        app.launchArguments = ["-route", "post", "-uitest", "-sample"]
+        app.launch()
+        let open = app.buttons["post-open"].firstMatch
+        XCTAssertTrue(appears(open, within: 120), "the chosen video never got ready for the platform picked — \(PromiseTests.onScreen(app))")
+        XCTAssertFalse(app.buttons["post-make"].firstMatch.exists, "it asked again where the video is going")
+        XCTAssertTrue(open.label.contains("Post on"), "the main button doesn't say where it posts: \(open.label)")
+    }
+
     func testPhotoStudioTakesAPhoto() {
         let app = open("studio")
         tap(app, "tool-camera")

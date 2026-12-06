@@ -28,6 +28,7 @@ struct PostItView: View {
             .padding(.horizontal, HandySpacing.gutter).padding(.vertical, HandySpacing.s12)
         }
         .onChange(of: pick) { _, item in if let item { load(item) } }
+        .onChange(of: platformID) { _, _ in if source != nil, making == nil { making = platform } }
         .handoff("post") { p in if case .video(let u) = p { Task { await use(u) } } }
         .task {
             if let p = startPlatform, SocialPost.platform(p) != nil { platformID = p }
@@ -70,11 +71,11 @@ struct PostItView: View {
                     Spacer(minLength: 0)
                     PhotosPicker(selection: $pick, matching: .videos) { Text(L("Change")) }.font(HandyFont.caption)
                 }
-                Text(L("Where is it going?")).font(HandyFont.title)
+                Text(L("Post it somewhere else?")).font(HandyFont.title)
                 platformGrid
                 plan
                 Button { making = platform } label: {
-                    Label("\(L("Get it ready for")) \(L(platform.name))", systemImage: "sparkles").frame(maxWidth: .infinity)
+                    Label("\(L("Post on")) \(L(platform.name))", systemImage: "sparkles").frame(maxWidth: .infinity)
                 }.primaryButton().accessibilityIdentifier("post-make")
             }
         }
@@ -115,7 +116,9 @@ struct PostItView: View {
     private func use(_ u: URL) async {
         let f = await VideoFacts.read(u)
         let img = await VideoEngine.thumbnail(u, at: min(1, (f?.seconds ?? 0) / 3), maxDim: 240)
-        await MainActor.run { source = u; facts = f; poster = img; making = nil }
+        // 6 Dec (Manan): the platform was already picked on the first screen, so a chosen video goes straight to being
+        // made for it — no second "Where is it going?" and no extra "Get it ready" tap.
+        await MainActor.run { source = u; facts = f; poster = img; making = platform }
     }
 }
 
@@ -134,6 +137,9 @@ struct PostReadyCard: View {
     @State private var note: String?
     @State private var player: AVPlayer?
     @ObservedObject private var prog = RunProgress.shared
+    /// Re-checked whenever Tenzy comes back to the front, so installing the app from the App Store flips this card at once.
+    @State private var installed = true
+    @Environment(\.scenePhase) private var phase
 
     var body: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
@@ -164,8 +170,27 @@ struct PostReadyCard: View {
                         Text("\(L("Adds")) \(platform.tags.joined(separator: " "))").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                     }
                 }
+                if !installed {
+                    // 6 Dec (Manan): the app isn't on the phone — say so plainly before anything is tapped, and offer the
+                    // two sensible ways on: get the app, or keep the ready video in Photos for later.
+                    VStack(alignment: .leading, spacing: 8) {
+                        Label("\(L(platform.name)) \(L("isn't on this phone"))", systemImage: "exclamationmark.circle.fill")
+                            .font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
+                        Text(L("Your video is ready. Get the app and come back, or keep the video in Photos and post it later."))
+                            .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                        Button { if let u = URL(string: platform.store) { UIApplication.shared.open(u) } } label: {
+                            Label("\(L("Get")) \(L(platform.name))", systemImage: "arrow.down.app.fill").frame(maxWidth: .infinity)
+                        }.primaryButton().accessibilityIdentifier("post-getapp")
+                        Button { Task { await keepInPhotos() } } label: {
+                            Label(L("Keep it in Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity)
+                        }.secondaryButton().accessibilityIdentifier("post-keep")
+                    }
+                    .padding(HandySpacing.s12)
+                    .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .accessibilityElement(children: .contain).accessibilityIdentifier("post-notinstalled")
+                } else {
                 Button { Task { await post() } } label: {
-                    Label("\(L(SocialPost.landsOnComposer(platform) ? "Open" : "Send to")) \(L(platform.name))", systemImage: "arrow.up.forward.app.fill").frame(maxWidth: .infinity)
+                    Label("\(L("Post on")) \(L(platform.name))", systemImage: "arrow.up.forward.app.fill").frame(maxWidth: .infinity)
                 }.primaryButton().accessibilityIdentifier("post-open")
                 Text(L(SocialPost.landsOnComposer(platform)
                        ? (parts.count > 1
@@ -175,6 +200,7 @@ struct PostReadyCard: View {
                           ? "Saves every part to Photos in order, copies your caption, and opens your Share sheet — tap the app, add the parts one after another, paste the caption, tap Post."
                           : "Saves it to Photos, copies your caption, and opens your Share sheet — tap the app and your video is already in its upload screen. Paste the caption, tap Post.")))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                }
                 if let note { Label(note, systemImage: "info.circle").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true) }
                 KeepShare(parts.map { KeepItem.file($0) }, lead: .share, tool: "Post a Video")
                 if let another { Button(L("Post it somewhere else")) { player?.pause(); another() }.textButton().frame(maxWidth: .infinity) }
@@ -182,7 +208,8 @@ struct PostReadyCard: View {
         }
         .cardStyle(padding: HandySpacing.s12)
         .accessibilityElement(children: .contain).accessibilityIdentifier("post-ready")
-        .task { await make() }
+        .task { installed = Launch.uitest || SocialPost.installed(platform); await make() }
+        .onChange(of: phase) { _, p in if p == .active { installed = Launch.uitest || SocialPost.installed(platform) } }
         .onDisappear { player?.pause() }
     }
 
@@ -195,6 +222,14 @@ struct PostReadyCard: View {
         guard !out.isEmpty else { problem = "That couldn't be made from this video — try another."; return }
         parts = out
         player = await AVPlayer.loaded(out[0]); player?.play()
+        HandyHaptics.success()
+    }
+
+    @MainActor private func keepInPhotos() async {
+        for u in parts { if !(await SocialPost.saveToPhotos(u)).ok { note = L("Tenzy isn't allowed to add to Photos, so share it from the button below instead."); return } }
+        let words = SocialPost.caption(caption, for: platform)
+        if !words.isEmpty { UIPasteboard.general.string = words }
+        note = L(words.isEmpty ? "Saved to Photos." : "Saved to Photos · caption copied — paste it in.")
         HandyHaptics.success()
     }
 
