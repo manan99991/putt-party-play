@@ -1,0 +1,1 @@
+SLOW| main thread busy at 09:29:20 (sample 2): 86% busy in: closure #1 in ScrubView.canvas(_:)

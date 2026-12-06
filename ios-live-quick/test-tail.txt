@@ -1,40 +1,40 @@
-2026-12-06 09:20:19.276373+0000 HandyTools[7533:107426] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-06 09:20:19.279774+0000 HandyTools[7533:107426] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 09:20:19.282782+0000 HandyTools[7533:107426] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 09:20:19.283664+0000 HandyTools[7533:107426] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 09:20:19.292876+0000 HandyTools[7533:107426] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-06 09:20:19.294320+0000 HandyTools[7533:109620] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 09:20:19.294768+0000 HandyTools[7533:109620] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 09:20:20.203053+0000 HandyTools[7533:109813] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 09:20:20.203164+0000 HandyTools[7533:109813] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 09:20:20.649375+0000 HandyTools[7533:102687] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 09:20:20.650262+0000 HandyTools[7533:102687] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 09:20:20.693171+0000 HandyTools[7533:102687] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 09:20:20.695324+0000 HandyTools[7533:102687] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 09:20:20.707242+0000 HandyTools[7533:102687] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 09:20:20.707451+0000 HandyTools[7533:102687] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 09:20:20.717948+0000 HandyTools[7533:102687] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 09:20:20.718060+0000 HandyTools[7533:102687] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 09:20:20.731400+0000 HandyTools[7533:102687] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-06 09:20:20.731525+0000 HandyTools[7533:102687] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-06 09:20:20.731644+0000 HandyTools[7533:102687] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-06 09:20:20.731703+0000 HandyTools[7533:102687] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-06 09:20:20.735817+0000 HandyTools[7533:102687] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 09:20:20.739052+0000 HandyTools[7533:102687] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 09:20:20.739298+0000 HandyTools[7533:102687] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 09:20:20.740054+0000 HandyTools[7533:102687] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-06 09:20:20.748275+0000 HandyTools[7533:109621] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 09:20:20.748535+0000 HandyTools[7533:109621] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 09:20:20.749037+0000 HandyTools[7533:109621] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 09:20:20.749116+0000 HandyTools[7533:109621] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 09:20:20.752291+0000 HandyTools[7533:109621] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 09:20:20.752431+0000 HandyTools[7533:109621] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 09:20:20.766102+0000 HandyTools[7533:109897] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
-2026-12-06 09:20:24.070686+0000 HandyTools[7533:110333] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 09:20:24.071013+0000 HandyTools[7533:110333] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 09:20:24.106826+0000 HandyTools[7533:110343] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 09:20:24.107086+0000 HandyTools[7533:110343] [] (Fig) signalled err=-12900 at <>:1250
-Test Case '-[HandyToolsTests.SynthTests testARecordScratchFreezeIsReallyMade]' passed (6.394 seconds).
-Test Case '-[HandyToolsTests.SynthTests testEveryEffectIsItsOwnSound]' started.
-Test Case '-[HandyToolsTests.SynthTests testEveryEffectIsItsOwnSound]' passed (0.982 seconds).
-Test Case '-[HandyToolsTests.SynthTests testEveryStyleHitsItsBarsAndNeverClips]' started.
+    t =     0.05s         Terminate com.tenzy.toolkit:63366
+2026-12-06 09:29:56.858 xcodebuild[6200:25050] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 09:29:56.858 xcodebuild[6200:25050] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.79s         Setting up automation session
+    t =     9.90s         Wait for com.tenzy.toolkit to idle
+    t =    13.89s Waiting 30.0s for "have-photo" Button to exist
+    t =    14.93s     Checking `Expect predicate `existsNoRetry == 1` for object "have-photo" Button`
+    t =    14.93s         Checking existence of `"have-photo" Button`
+    t =    15.52s Checking existence of `"have-photo" Button`
+    t =    15.66s Find the "have-photo" Button
+    t =    16.93s Tap "have-photo" Button
+    t =    16.93s     Wait for com.tenzy.toolkit to idle
+    t =    16.94s     Find the "have-photo" Button
+    t =    17.00s     Check for interrupting elements affecting "have-photo" Button
+    t =    17.10s     Synthesize event
+    t =    17.41s     Wait for com.tenzy.toolkit to idle
+    t =    19.09s Waiting 30.0s for "finder-camera" Button to exist
+    t =    20.11s     Checking `Expect predicate `existsNoRetry == 1` for object "finder-camera" Button`
+    t =    20.11s         Checking existence of `"finder-camera" Button`
+    t =    20.18s Checking existence of `"finder-camera" Button`
+    t =    20.23s Find the "finder-camera" Button
+    t =    21.29s Tap "finder-camera" Button
+    t =    21.30s     Wait for com.tenzy.toolkit to idle
+    t =    21.30s     Find the "finder-camera" Button
+    t =    21.35s     Check for interrupting elements affecting "finder-camera" Button
+    t =    21.48s     Synthesize event
+    t =    21.80s     Wait for com.tenzy.toolkit to idle
+    t =    22.29s Checking existence of `"What would you like to do?" StaticText`
+    t =    24.47s Checking existence of `"What would you like to do?" StaticText`
+    t =    24.60s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testThePhotoPickerTakesAPhoto]' passed (25.295 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testTranslateReadsAPhotoItTook]' started.
+    t =     0.00s Start Test at 2026-12-06 09:30:21.063
+    t =     0.04s Set Up
+    t =     0.04s Open com.tenzy.toolkit
+    t =     0.04s     Launch com.tenzy.toolkit
+    t =     0.04s         Terminate com.tenzy.toolkit:63904
+2026-12-06 09:30:22.143 xcodebuild[6200:25050] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 09:30:22.143 xcodebuild[6200:25050] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.07s         Setting up automation session
