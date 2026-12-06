@@ -1,60 +1,60 @@
-Test Case '-[HandyToolsTests.VoiceFXTests testEveryVoiceIsItsOwnSound]' started.
-Test Case '-[HandyToolsTests.VoiceFXTests testEveryVoiceIsItsOwnSound]' passed (3.544 seconds).
-Test Case '-[HandyToolsTests.VoiceFXTests testTheNewVoicesDoWhatTheySay]' started.
-Test Case '-[HandyToolsTests.VoiceFXTests testTheNewVoicesDoWhatTheySay]' passed (1.604 seconds).
-Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' started.
-Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' passed (0.083 seconds).
-Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' started.
-Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' started.
-Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' started.
-Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' started.
-Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.112 seconds).
-Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
-Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.026 seconds).
-Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
-Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.003 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testAVideoHelperRunsOnAClipItRecorded]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testAVideoHelperRunsOnAClipItRecorded]' passed (46.610 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testBeatReelRecordsAClipAndCutsAReel]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testBeatReelRecordsAClipAndCutsAReel]' passed (93.826 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testCelebrateRecordsAClip]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testCelebrateRecordsAClip]' passed (27.083 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testFitUnderALimitTakesAPhoto]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testFitUnderALimitTakesAPhoto]' passed (23.117 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]' passed (34.805 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]' passed (229.647 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testPhotoStudioTakesAPhoto]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testPhotoStudioTakesAPhoto]' passed (27.593 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testPostItRecordsAClip]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testPostItRecordsAClip]' passed (25.614 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testPriceCheckReadsAShelfPhoto]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testPriceCheckReadsAShelfPhoto]' passed (24.416 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testPrivacyScrubberTakesAPhoto]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testPrivacyScrubberTakesAPhoto]' passed (16.514 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testReadyToSendTakesAPhoto]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testReadyToSendTakesAPhoto]' passed (18.298 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testScrubberStylesAreChosenAndTheResultIsShown]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testScrubberStylesAreChosenAndTheResultIsShown]' passed (26.452 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testThePhotoPickerTakesAPhoto]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testThePhotoPickerTakesAPhoto]' passed (24.953 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testTranslateReadsAPhotoItTook]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testTranslateReadsAPhotoItTook]' passed (24.153 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testVideoRecordsAClip]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testVideoRecordsAClip]' passed (25.653 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]' started.
-Test Case '-[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]' passed (230.593 seconds).
-Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' started.
-Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' passed (169.798 seconds).
-Test Case '-[HandyToolsUITests.LiveToolTests testPlayingASleepSoundDoesNotCrash]' started.
-Test Case '-[HandyToolsUITests.LiveToolTests testPlayingASleepSoundDoesNotCrash]' passed (26.162 seconds).
-Test Case '-[HandyToolsUITests.MultiPhotoTests testAPhotoHandedToTheScrubberShowsUp]' started.
-Test Case '-[HandyToolsUITests.MultiPhotoTests testAPhotoHandedToTheScrubberShowsUp]' passed (25.011 seconds).
-Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' started.
-Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' passed (112.663 seconds).
-Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' started.
-Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' passed (94.628 seconds).
+Test Case '-[HandyToolsTests.SmartWeekTests testTheWeekIsToldDayByDay]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.SocialPostTests testARealClipBecomesTall]' started.
+Test Case '-[HandyToolsTests.SocialPostTests testARealClipBecomesTall]' passed (2.108 seconds).
+Test Case '-[HandyToolsTests.SocialPostTests testCaptionAndLinks]' started.
+Test Case '-[HandyToolsTests.SocialPostTests testCaptionAndLinks]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.SocialPostTests testEveryDestinationIsSetUpRight]' started.
+Test Case '-[HandyToolsTests.SocialPostTests testEveryDestinationIsSetUpRight]' passed (0.012 seconds).
+Test Case '-[HandyToolsTests.SocialPostTests testTallLayoutKeepsTheWholePicture]' started.
+Test Case '-[HandyToolsTests.SocialPostTests testTallLayoutKeepsTheWholePicture]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.SocialPostTests testThePlanFitsThePlatform]' started.
+Test Case '-[HandyToolsTests.SocialPostTests testThePlanFitsThePlatform]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.SortedTwoRemindersTests testMonthsAddUpWhatsDue]' started.
+Test Case '-[HandyToolsTests.SortedTwoRemindersTests testMonthsAddUpWhatsDue]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.SortedTwoRemindersTests testThreeDaysBeforeAndAgainOnTheDay]' started.
+Test Case '-[HandyToolsTests.SortedTwoRemindersTests testThreeDaysBeforeAndAgainOnTheDay]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.StampAndNameTests testDateOnlyStampChangesThePageAndKeepsItsSize]' started.
+Test Case '-[HandyToolsTests.StampAndNameTests testDateOnlyStampChangesThePageAndKeepsItsSize]' passed (1.038 seconds).
+Test Case '-[HandyToolsTests.StampAndNameTests testFileNames]' started.
+Test Case '-[HandyToolsTests.StampAndNameTests testFileNames]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.StampAndNameTests testPlanRoundTripsAndStandardIsSignaturePlusDate]' started.
+Test Case '-[HandyToolsTests.StampAndNameTests testPlanRoundTripsAndStandardIsSignaturePlusDate]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.StampAndNameTests testPlanSkipsRubbishClampsToThePageAndCountsAMarkOnce]' started.
+Test Case '-[HandyToolsTests.StampAndNameTests testPlanSkipsRubbishClampsToThePageAndCountsAMarkOnce]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.StampAndNameTests testSignAndSendStarterIsWiredForPaperwork]' started.
+Test Case '-[HandyToolsTests.StampAndNameTests testSignAndSendStarterIsWiredForPaperwork]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.StampAndNameTests testStampWithNothingTurnedOnSaysSo]' started.
+Test Case '-[HandyToolsTests.StampAndNameTests testStampWithNothingTurnedOnSaysSo]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.StampAndNameTests testTurningMarksOnAndOffAndMoving]' started.
+Test Case '-[HandyToolsTests.StampAndNameTests testTurningMarksOnAndOffAndMoving]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.StickerMotionTests testEveryMoveLoopsWithNoSeam]' started.
+Test Case '-[HandyToolsTests.StickerMotionTests testEveryMoveLoopsWithNoSeam]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.StickerMotionTests testEveryMoveMovesStaysInsideAndKeepsCornersClear]' started.
+Test Case '-[HandyToolsTests.StickerMotionTests testEveryMoveMovesStaysInsideAndKeepsCornersClear]' passed (4.918 seconds).
+Test Case '-[HandyToolsTests.StickerMotionTests testFilesPlayAsLoops]' started.
+Test Case '-[HandyToolsTests.StickerMotionTests testFilesPlayAsLoops]' passed (0.186 seconds).
+Test Case '-[HandyToolsTests.StrongPasswordTests testPasswordsAreWordsAndDigitsAndDiffer]' started.
+Test Case '-[HandyToolsTests.StrongPasswordTests testPasswordsAreWordsAndDigitsAndDiffer]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.StudioTests testListingPhotoIsSquareWhiteAndFilledToTheMarketsRule]' started.
+Test Case '-[HandyToolsTests.StudioTests testListingPhotoIsSquareWhiteAndFilledToTheMarketsRule]' passed (0.448 seconds).
+Test Case '-[HandyToolsTests.StudioTests testOpaqueBoundsFindsTheProduct]' started.
+Test Case '-[HandyToolsTests.StudioTests testOpaqueBoundsFindsTheProduct]' passed (0.028 seconds).
+Test Case '-[HandyToolsTests.StudioTests testWhatChangedIsMeasured]' started.
+Test Case '-[HandyToolsTests.StudioTests testWhatChangedIsMeasured]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.SummaryEngineTests testBuiltInRouteGivesRealSentencesFromARecordingFullOfFiller]' started.
+Test Case '-[HandyToolsTests.SummaryEngineTests testBuiltInRouteGivesRealSentencesFromARecordingFullOfFiller]' passed (1.727 seconds).
+Test Case '-[HandyToolsTests.SummaryEngineTests testModelAnswerIsCutToTheRequestedSentences]' started.
+Test Case '-[HandyToolsTests.SummaryEngineTests testModelAnswerIsCutToTheRequestedSentences]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.SummaryQualityTests testFillerNeverLeadsAPickedSentence]' started.
+Test Case '-[HandyToolsTests.SummaryQualityTests testFillerNeverLeadsAPickedSentence]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.SummaryQualityTests testFiveSentenceSummaryIsRealSentencesNotFiller]' started.
+Test Case '-[HandyToolsTests.SummaryQualityTests testFiveSentenceSummaryIsRealSentencesNotFiller]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.SummaryQualityTests testOneAndThreeSentenceLengthsAreSubstantial]' started.
+Test Case '-[HandyToolsTests.SummaryQualityTests testOneAndThreeSentenceLengthsAreSubstantial]' passed (0.013 seconds).
+Test Case '-[HandyToolsTests.SummaryQualityTests testRepeatedSentencesAreNotPickedTwice]' started.
+Test Case '-[HandyToolsTests.SummaryQualityTests testRepeatedSentencesAreNotPickedTwice]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.SynthTests testARecordScratchFreezeIsReallyMade]' started.
+Test Case '-[HandyToolsTests.SynthTests testARecordScratchFreezeIsReallyMade]' passed (2.935 seconds).
+Test Case '-[HandyToolsTests.SynthTests testEveryEffectIsItsOwnSound]' started.
+Test Case '-[HandyToolsTests.SynthTests testEveryEffectIsItsOwnSound]' passed (0.657 seconds).
+Test Case '-[HandyToolsTests.SynthTests testEveryStyleHitsItsBarsAndNeverClips]' started.

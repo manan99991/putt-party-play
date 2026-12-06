@@ -1,40 +1,40 @@
-    t =    44.00s Terminate com.tenzy.toolkit:77698
-    t =    45.03s Open com.tenzy.toolkit
-    t =    45.03s     Launch com.tenzy.toolkit
-2026-12-06 05:48:34.536 xcodebuild[3708:16856] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 05:48:34.536 xcodebuild[3708:16856] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    45.76s         Setting up automation session
-    t =    53.67s         Wait for com.tenzy.toolkit to idle
-    t =    58.80s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    58.80s Waiting 90.0s for "What would you like to do?" StaticText to exist
-    t =    59.82s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
-    t =    59.82s         Checking existence of `"What would you like to do?" StaticText`
-    t =    66.25s Terminate com.tenzy.toolkit:78259
-    t =    67.31s Open com.tenzy.toolkit
-    t =    67.32s     Launch com.tenzy.toolkit
-2026-12-06 05:48:56.842 xcodebuild[3708:16856] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 05:48:56.842 xcodebuild[3708:16856] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    68.34s         Setting up automation session
-    t =    76.20s         Wait for com.tenzy.toolkit to idle
-    t =    82.46s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    82.47s Waiting 90.0s for "What would you like to do?" StaticText to exist
-    t =    83.54s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
-    t =    83.54s         Checking existence of `"What would you like to do?" StaticText`
-    t =    85.23s         Capturing element debug description
-    t =    85.54s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
-    t =    85.55s         Checking existence of `"What would you like to do?" StaticText`
-    t =    85.62s         Capturing element debug description
-    t =    86.47s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
-    t =    86.47s         Checking existence of `"What would you like to do?" StaticText`
-    t =    88.00s         Capturing element debug description
-    t =    88.52s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
-    t =    88.52s         Checking existence of `"What would you like to do?" StaticText`
-    t =    93.37s Terminate com.tenzy.toolkit:78928
-    t =    94.46s Tear Down
-Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' passed (94.628 seconds).
-Test Suite 'MultiPhotoTests' passed at 2026-12-06 05:49:24.131.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 232.301 (232.307) seconds
-Test Suite 'HandyToolsUITests.xctest' passed at 2026-12-06 05:49:24.132.
-	 Executed 21 tests, with 0 failures (0 unexpected) in 1327.589 (1327.669) seconds
-Test Suite 'Selected tests' passed at 2026-12-06 05:49:24.132.
-	 Executed 21 tests, with 0 failures (0 unexpected) in 1327.589 (1327.676) seconds
+2026-12-06 06:20:23.066996+0000 HandyTools[16642:109148] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 06:20:23.067078+0000 HandyTools[16642:109148] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 06:20:23.067570+0000 HandyTools[16642:109148] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-06 06:20:23.068437+0000 HandyTools[16642:111145] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 06:20:23.068507+0000 HandyTools[16642:111145] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 06:20:23.946917+0000 HandyTools[16642:111181] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 06:20:23.947049+0000 HandyTools[16642:111181] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 06:20:24.119082+0000 HandyTools[16642:109149] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 06:20:24.119349+0000 HandyTools[16642:109149] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 06:20:24.135739+0000 HandyTools[16642:109149] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 06:20:24.135825+0000 HandyTools[16642:109149] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 06:20:24.140611+0000 HandyTools[16642:109149] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 06:20:24.140684+0000 HandyTools[16642:109149] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 06:20:24.143096+0000 HandyTools[16642:109149] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 06:20:24.143166+0000 HandyTools[16642:109149] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 06:20:24.150043+0000 HandyTools[16642:109149] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-06 06:20:24.150148+0000 HandyTools[16642:109149] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-06 06:20:24.150230+0000 HandyTools[16642:109149] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-06 06:20:24.150290+0000 HandyTools[16642:109149] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-06 06:20:24.151650+0000 HandyTools[16642:109149] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 06:20:24.152362+0000 HandyTools[16642:109149] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 06:20:24.152456+0000 HandyTools[16642:109149] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 06:20:24.152925+0000 HandyTools[16642:109149] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-06 06:20:24.156611+0000 HandyTools[16642:111147] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 06:20:24.156695+0000 HandyTools[16642:111147] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 06:20:24.156783+0000 HandyTools[16642:111147] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 06:20:24.156838+0000 HandyTools[16642:111147] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 06:20:24.158781+0000 HandyTools[16642:111147] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 06:20:24.158857+0000 HandyTools[16642:111147] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 06:20:24.167085+0000 HandyTools[16642:111197] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+2026-12-06 06:20:25.389369+0000 HandyTools[16642:111249] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 06:20:25.389494+0000 HandyTools[16642:111249] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 06:20:25.404774+0000 HandyTools[16642:111256] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 06:20:25.404878+0000 HandyTools[16642:111256] [] (Fig) signalled err=-12900 at <>:1250
+Test Case '-[HandyToolsTests.SynthTests testARecordScratchFreezeIsReallyMade]' passed (2.935 seconds).
+Test Case '-[HandyToolsTests.SynthTests testEveryEffectIsItsOwnSound]' started.
+Test Case '-[HandyToolsTests.SynthTests testEveryEffectIsItsOwnSound]' passed (0.657 seconds).
+Test Case '-[HandyToolsTests.SynthTests testEveryStyleHitsItsBarsAndNeverClips]' started.
+2026-12-06 06:20:27.001233+0000 HandyTools[16642:84018] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 06:20:27.049557+0000 HandyTools[16642:109147] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
