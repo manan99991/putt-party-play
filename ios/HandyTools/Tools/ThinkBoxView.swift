@@ -275,6 +275,19 @@ struct ThinkBoxView: View {
                 }
             }
 
+            if latest, a.engine == .builtIn, let why = talk.whyNoModel {
+                // Never pass the quick built-in answer off as the real one: say why, and offer the real one again.
+                VStack(alignment: .leading, spacing: 8) {
+                    Label(L("This is the quick answer, not Apple's AI"), systemImage: "exclamationmark.triangle.fill")
+                        .font(HandyFont.bodyStrong).foregroundStyle(HandyColor.amber)
+                    Text("\(L("Apple's AI didn't answer because")) \(L(why)).").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Button { thinking = true; Task { await talk.retryLast(); thinking = false } } label: {
+                        Label(L("Try again with Apple's AI"), systemImage: "arrow.clockwise").frame(maxWidth: .infinity)
+                    }.primaryButton().disabled(thinking).accessibilityIdentifier("think-retry")
+                }
+                .frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s16)
+            }
             VStack(alignment: .leading, spacing: 4) {
                 if let c = a.caution { Text(L(c)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
                 Text(L(a.engine.note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)

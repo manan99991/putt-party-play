@@ -681,6 +681,7 @@ struct HomeView: View {
                 case "results": HistoryView().toolbarRole(.editor)   // a finished-job notification lands here
                 case "sheets": SheetsView().toolbarRole(.editor)   // My stuff › Sheets
                 case "recentlydeleted": RecentlyDeletedView().toolbarRole(.editor)   // My stuff › Recently deleted (30 days)
+                case "answercheck": AnswerCheckView()                // TestFlight: grade Think it through on the phone
                 case "smartruns": SmartRunsView()                     // My stuff › Set an autorun, and its notifications
                 case "smartreceipts": SmartReceiptsReview()           // the receipts an autorun found, waiting for a look
                 case "smartdrives": SmartDrivesReview()               // the drives an autorun found, waiting for a look

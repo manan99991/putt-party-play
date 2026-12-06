@@ -61178,5 +61178,225 @@
   "ja": "ガソリンスタンド",
   "pt": "Posto de gasolina",
   "zh": "加油站"
+ },
+ "Answer check": {
+  "de": "Antwort-Check",
+  "es": "Revisión de respuestas",
+  "fr": "Contrôle des réponses",
+  "hi": "जवाब जाँच",
+  "it": "Controllo risposte",
+  "ja": "回答チェック",
+  "pt": "Verificação de respostas",
+  "zh": "回答检查"
+ },
+ "Apple's AI didn't answer because": {
+  "de": "Apples KI hat nicht geantwortet, weil",
+  "es": "La IA de Apple no respondió porque",
+  "fr": "L'IA d'Apple n'a pas répondu car",
+  "hi": "Apple की AI ने जवाब नहीं दिया क्योंकि",
+  "it": "L'IA di Apple non ha risposto perché",
+  "ja": "AppleのAIが答えなかった理由：",
+  "pt": "A IA da Apple não respondeu porque",
+  "zh": "Apple 的 AI 没有回答，原因是"
+ },
+ "Checking": {
+  "de": "Prüfe",
+  "es": "Revisando",
+  "fr": "Vérification",
+  "hi": "जाँच रहे हैं",
+  "it": "Controllo",
+  "ja": "チェック中",
+  "pt": "Verificando",
+  "zh": "正在检查"
+ },
+ "Grade Think it through on this iPhone": {
+  "de": "Durchdenken auf diesem iPhone bewerten",
+  "es": "Evalúa Piénsalo en este iPhone",
+  "fr": "Évaluer Réfléchis-y sur cet iPhone",
+  "hi": "इस iPhone पर Think it through जाँचें",
+  "it": "Valuta Pensaci su questo iPhone",
+  "ja": "この iPhone で「よく考える」を採点",
+  "pt": "Avaliar Pense nisso neste iPhone",
+  "zh": "在这台 iPhone 上评估“想清楚”"
+ },
+ "Runs 25 real questions through Think it through on this iPhone and grades every answer. Takes a few minutes; keep Tenzy open.": {
+  "de": "Stellt 25 echte Fragen an Durchdenken auf diesem iPhone und bewertet jede Antwort. Dauert ein paar Minuten; lass Tenzy offen.",
+  "es": "Pasa 25 preguntas reales por Piénsalo en este iPhone y evalúa cada respuesta. Tarda unos minutos; deja Tenzy abierto.",
+  "fr": "Pose 25 vraies questions à Réfléchis-y sur cet iPhone et note chaque réponse. Quelques minutes ; garde Tenzy ouvert.",
+  "hi": "इस iPhone पर 25 असली सवाल पूछकर हर जवाब जाँचता है। कुछ मिनट लगते हैं; Tenzy खुला रखें।",
+  "it": "Fa 25 domande vere a Pensaci su questo iPhone e valuta ogni risposta. Qualche minuto; tieni Tenzy aperto.",
+  "ja": "この iPhone で実際の質問25問を「よく考える」に投げ、回答を採点します。数分かかります。Tenzy は開いたままに。",
+  "pt": "Faz 25 perguntas reais ao Pense nisso neste iPhone e avalia cada resposta. Leva alguns minutos; mantenha o Tenzy aberto.",
+  "zh": "在这台 iPhone 上用 25 个真实问题测试“想清楚”，并给每个回答打分。需要几分钟，请保持 Tenzy 打开。"
+ },
+ "Share the report": {
+  "de": "Bericht teilen",
+  "es": "Compartir el informe",
+  "fr": "Partager le rapport",
+  "hi": "रिपोर्ट शेयर करें",
+  "it": "Condividi il report",
+  "ja": "レポートを共有",
+  "pt": "Compartilhar o relatório",
+  "zh": "分享报告"
+ },
+ "Testing": {
+  "de": "Testen",
+  "es": "Pruebas",
+  "fr": "Tests",
+  "hi": "टेस्टिंग",
+  "it": "Test",
+  "ja": "テスト",
+  "pt": "Testes",
+  "zh": "测试"
+ },
+ "This is the quick answer, not Apple's AI": {
+  "de": "Das ist die Schnellantwort, nicht Apples KI",
+  "es": "Esta es la respuesta rápida, no la IA de Apple",
+  "fr": "C'est la réponse rapide, pas l'IA d'Apple",
+  "hi": "यह त्वरित जवाब है, Apple की AI नहीं",
+  "it": "Questa è la risposta rapida, non l'IA di Apple",
+  "ja": "これは簡易回答で、AppleのAIではありません",
+  "pt": "Esta é a resposta rápida, não a IA da Apple",
+  "zh": "这是快速回答，不是 Apple 的 AI"
+ },
+ "Try again with Apple's AI": {
+  "de": "Erneut mit Apples KI versuchen",
+  "es": "Reintentar con la IA de Apple",
+  "fr": "Réessayer avec l'IA d'Apple",
+  "hi": "Apple की AI से फिर कोशिश करें",
+  "it": "Riprova con l'IA di Apple",
+  "ja": "AppleのAIでもう一度",
+  "pt": "Tentar de novo com a IA da Apple",
+  "zh": "用 Apple 的 AI 再试一次"
+ },
+ "answers meet the bar": {
+  "de": "Antworten erfüllen den Maßstab",
+  "es": "respuestas cumplen el listón",
+  "fr": "réponses au niveau",
+  "hi": "जवाब मानक पर खरे",
+  "it": "risposte all'altezza",
+  "ja": "件が基準を満たしています",
+  "pt": "respostas atendem ao padrão",
+  "zh": "个回答达标"
+ },
+ "Run the answer check": {
+  "de": "Antwort-Check starten",
+  "es": "Iniciar la revisión",
+  "fr": "Lancer le contrôle",
+  "hi": "जवाब जाँच चलाएँ",
+  "it": "Avvia il controllo",
+  "ja": "回答チェックを実行",
+  "pt": "Executar a verificação",
+  "zh": "运行回答检查"
+ },
+ "Run it again": {
+  "de": "Noch einmal starten",
+  "es": "Ejecutar de nuevo",
+  "fr": "Relancer",
+  "hi": "फिर से चलाएँ",
+  "it": "Eseguilo di nuovo",
+  "ja": "もう一度実行",
+  "pt": "Executar de novo",
+  "zh": "再运行一次"
+ },
+ "Good": {
+  "de": "Gut",
+  "es": "Bien",
+  "fr": "Bien",
+  "hi": "अच्छा",
+  "it": "Bene",
+  "ja": "良い",
+  "pt": "Bom",
+  "zh": "良好"
+ },
+ "took too long": {
+  "de": "es zu lange gedauert hat",
+  "es": "tardó demasiado",
+  "fr": "c'était trop long",
+  "hi": "बहुत देर लगी",
+  "it": "ci ha messo troppo",
+  "ja": "時間がかかりすぎた",
+  "pt": "demorou demais",
+  "zh": "耗时太长"
+ },
+ "it didn't answer": {
+  "de": "sie nicht geantwortet hat",
+  "es": "no respondió",
+  "fr": "elle n'a pas répondu",
+  "hi": "उसने जवाब नहीं दिया",
+  "it": "non ha risposto",
+  "ja": "応答がなかった",
+  "pt": "ela não respondeu",
+  "zh": "它没有回应"
+ },
+ "the question was too long for it — try a shorter version": {
+  "de": "die Frage zu lang war – versuch eine kürzere Fassung",
+  "es": "la pregunta era demasiado larga: prueba una versión más corta",
+  "fr": "la question était trop longue – essaie plus court",
+  "hi": "सवाल बहुत लंबा था — छोटा करके पूछें",
+  "it": "la domanda era troppo lunga: prova una versione più breve",
+  "ja": "質問が長すぎた — 短くしてみてください",
+  "pt": "a pergunta era longa demais — tente uma versão mais curta",
+  "zh": "问题太长——试试更短的说法"
+ },
+ "Apple's safety filter stopped it — try wording it differently": {
+  "de": "Apples Sicherheitsfilter sie gestoppt hat – formuliere es anders",
+  "es": "el filtro de seguridad de Apple lo detuvo: prueba a decirlo de otra forma",
+  "fr": "le filtre de sécurité d'Apple l'a bloquée – reformule",
+  "hi": "Apple के सुरक्षा फ़िल्टर ने रोका — अलग शब्दों में पूछें",
+  "it": "il filtro di sicurezza di Apple l'ha fermata: prova a riformulare",
+  "ja": "Appleの安全フィルターが止めた — 言い方を変えてみてください",
+  "pt": "o filtro de segurança da Apple bloqueou — tente outras palavras",
+  "zh": "被 Apple 的安全过滤拦下了——换个说法试试"
+ },
+ "Apple's AI model is still downloading — leave the phone on Wi-Fi and charging": {
+  "de": "Apples KI-Modell noch geladen wird – lass das Handy im WLAN und am Ladegerät",
+  "es": "el modelo de IA de Apple aún se está descargando: deja el móvil con wifi y cargando",
+  "fr": "le modèle d'IA d'Apple se télécharge encore – laisse le téléphone en Wi-Fi et en charge",
+  "hi": "Apple का AI मॉडल अभी डाउनलोड हो रहा है — फ़ोन Wi-Fi और चार्जिंग पर रखें",
+  "it": "il modello di IA di Apple si sta ancora scaricando: lascia il telefono in Wi-Fi e in carica",
+  "ja": "AppleのAIモデルをまだダウンロード中 — Wi-Fiにつないで充電しておいてください",
+  "pt": "o modelo de IA da Apple ainda está baixando — deixe o telefone no Wi-Fi e carregando",
+  "zh": "Apple 的 AI 模型还在下载——请连上 Wi-Fi 并充电"
+ },
+ "Apple Intelligence is switched off in Settings": {
+  "de": "Apple Intelligence in den Einstellungen aus ist",
+  "es": "Apple Intelligence está desactivado en Ajustes",
+  "fr": "Apple Intelligence est désactivé dans Réglages",
+  "hi": "Settings में Apple Intelligence बंद है",
+  "it": "Apple Intelligence è disattivato in Impostazioni",
+  "ja": "設定でApple Intelligenceがオフになっている",
+  "pt": "o Apple Intelligence está desligado nos Ajustes",
+  "zh": "设置中关闭了 Apple 智能"
+ },
+ "this iPhone can't run Apple's AI": {
+  "de": "dieses iPhone Apples KI nicht ausführen kann",
+  "es": "este iPhone no puede usar la IA de Apple",
+  "fr": "cet iPhone ne peut pas faire tourner l'IA d'Apple",
+  "hi": "यह iPhone Apple की AI नहीं चला सकता",
+  "it": "questo iPhone non può usare l'IA di Apple",
+  "ja": "この iPhone ではAppleのAIを使えない",
+  "pt": "este iPhone não roda a IA da Apple",
+  "zh": "这台 iPhone 无法运行 Apple 的 AI"
+ },
+ "it was busy — try again in a moment": {
+  "de": "sie beschäftigt war – versuch es gleich noch einmal",
+  "es": "estaba ocupada: inténtalo en un momento",
+  "fr": "elle était occupée – réessaie dans un instant",
+  "hi": "वह व्यस्त थी — थोड़ी देर में फिर कोशिश करें",
+  "it": "era occupata: riprova tra poco",
+  "ja": "混み合っていた — 少し待ってもう一度",
+  "pt": "ela estava ocupada — tente de novo daqui a pouco",
+  "zh": "它正忙——稍后再试"
+ },
+ "it doesn't support this language yet": {
+  "de": "sie diese Sprache noch nicht unterstützt",
+  "es": "aún no admite este idioma",
+  "fr": "elle ne gère pas encore cette langue",
+  "hi": "वह अभी यह भाषा नहीं समझती",
+  "it": "non supporta ancora questa lingua",
+  "ja": "この言語にまだ対応していない",
+  "pt": "ela ainda não suporta este idioma",
+  "zh": "它还不支持这种语言"
  }
 }

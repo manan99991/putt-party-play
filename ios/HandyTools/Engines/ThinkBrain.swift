@@ -145,7 +145,20 @@ enum ThinkBrain {
         if worry >= 2 || (worry == 1 && !doing) { return .worry }
         if asking { return .question }
         if has(t, #"\b(idea|brainstorm|plan (a|an|my)|start (a|an)|launch|name for)\b"#) { return .idea }
-        return .tasks
+        // Only a real list is a to-do list. A sentence about what they want ("I want to take my son out tonight…")
+        // is never chopped into "tasks" (5 Dec, Manan: the same mistake, again) — it's a question for the model.
+        let words = t.split(separator: " ").count
+        let startsWithVerb = has(t, #"^("# + taskVerbs.joined(separator: "|") + #")\b"#)
+        return looksLikeList(t) || count(t, taskVerbs) >= 2 || (words <= 8 && startsWithVerb) ? .tasks : .question
+    }
+
+    /// Several short items — one per line, or three or more separated by commas or semicolons — or said to be a list.
+    static func looksLikeList(_ t: String) -> Bool {
+        if has(t, #"^(to ?do|todo|my list|list:|things to do)"#) { return true }
+        let lines = t.split(whereSeparator: \.isNewline).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+        if lines.count >= 2, lines.allSatisfy({ $0.split(separator: " ").count <= 10 }) { return true }
+        let parts = t.split(whereSeparator: { ",;".contains($0) }).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+        return parts.count >= 3 && parts.allSatisfy { $0.split(separator: " ").count <= 7 }
     }
 
     /// 5 Dec (Manan): "find live games I can take my son to and a nice restaurant" came back as a one-item to-do
@@ -377,7 +390,7 @@ enum ThinkBrain {
                           recommendation: "Pick one place from each list below; the drive times are from where you are now. Tap one to open it in Maps.",
                           followUps: [], places: qs)
         case .question, .message, .prep, .idea, .recipe, .estimate:
-            return Answer(kind: k, understood: "\(k.label).",
+            return Answer(kind: k, understood: "You asked: \u{201C}\(String(text.prefix(160)))\(text.count > 160 ? "…" : "")\u{201D}",
                           headline: "This one needs Apple Intelligence",
                           sections: [Section(title: "Why", bullets: [
                             "Explaining, rewording and planning something new need a language model. Tenzy uses Apple's, which runs on iPhone 15 Pro and newer with Apple Intelligence turned on — free and private."])],
@@ -556,6 +569,11 @@ enum ThinkBrain {
 
     @MainActor final class Conversation: ObservableObject {
         @Published private(set) var turns: [Turn] = []
+        /// Why Apple's model didn't answer the last ask, in plain words — shown on the answer with Try again, so a
+        /// built-in answer is never passed off as the real thing (5 Dec, Manan: every ask came back built-in and we
+        /// couldn't tell why).
+        @Published private(set) var whyNoModel: String?
+        static var lastFailure: String?
         private var session: AnyObject?
         private var engine: Engine = .builtIn
         private var saved = UUID()
@@ -593,10 +611,12 @@ enum ThinkBrain {
             guard !t.isEmpty else { return }
             defer { keep() }
             if ThinkBrain.needsSupport(t) { turns.append(Turn(asked: t, answer: ThinkBrain.builtIn(t))); return }
+            whyNoModel = nil; Self.lastFailure = nil
             if let a = await askModel(t) { turns.append(Turn(asked: t, answer: a)); return }
             #if canImport(FoundationModels)
             if #available(iOS 26.0, *), let a = await Self.askLite(t, earlier: turns.map(\.asked)) { turns.append(Turn(asked: t, answer: a)); return }
             #endif
+            whyNoModel = Self.lastFailure ?? (AIEngine.isAvailable ? "it didn't answer" : nil)
             // No model: a follow-up is answered from everything said so far.
             let all = (turns.map(\.asked) + [t]).joined(separator: ", ")
             turns.append(Turn(asked: t, answer: ThinkBrain.builtIn(turns.isEmpty ? t : all)))
@@ -624,12 +644,12 @@ enum ThinkBrain {
                         defer { g.cancelAll() }
                         return try await g.next() ?? nil
                     }
-                    guard let r else { Diagnostics.shared.crumb("Think: model timed out"); return nil }
+                    guard let r else { Diagnostics.shared.crumb("Think: model timed out"); Self.lastFailure = "took too long"; return nil }
                     var a = ThinkBrain.answer(from: r, engine: engine, asked: text)
                     if ThinkBrain.isPlaces(text) { a.kind = .places; a.places = ThinkBrain.placeQueries(text); a.options = [] }
                     return a
                 } catch {
-                    Diagnostics.shared.crumb("Think: model failed — \(error)")
+                    Diagnostics.shared.crumb("Think: model failed — \(error)"); Self.lastFailure = Self.plain(error)
                     // The cloud was unreachable or over today's limit, or a long conversation filled the model's
                     // memory: start once more on a fresh on-phone session, told what was said before.
                     guard !retried, let fresh = Self.phoneSession() else { return nil }
@@ -640,6 +660,27 @@ enum ThinkBrain {
             }
             #endif
             return nil
+        }
+
+        /// Ask the last question again (Try again on a built-in answer).
+        func retryLast() async {
+            guard let last = turns.last else { return }
+            turns.removeLast()
+            session = nil
+            await ask(last.asked)
+        }
+
+        /// The model's error in words a person can act on.
+        static func plain(_ e: Any) -> String {
+            let d = "\(e)".lowercased()
+            if d.contains("exceededcontextwindow") || d.contains("context") { return "the question was too long for it — try a shorter version" }
+            if d.contains("guardrail") { return "Apple's safety filter stopped it — try wording it differently" }
+            if d.contains("assetsunavailable") || d.contains("modelnotready") || d.contains("notready") { return "Apple's AI model is still downloading — leave the phone on Wi-Fi and charging" }
+            if d.contains("appleintelligencenotenabled") { return "Apple Intelligence is switched off in Settings" }
+            if d.contains("devicenoteligible") { return "this iPhone can't run Apple's AI" }
+            if d.contains("ratelimit") || d.contains("concurrent") { return "it was busy — try again in a moment" }
+            if d.contains("unsupportedlanguage") || d.contains("locale") { return "it doesn't support this language yet" }
+            return "it gave an error (\(String(d.prefix(60))))"
         }
 
         #if canImport(FoundationModels)
@@ -664,14 +705,14 @@ enum ThinkBrain {
                 if k == .places { a.places = ThinkBrain.placeQueries(text) }
                 return a
             } catch {
-                Diagnostics.shared.crumb("Think: lite answer failed too — \(error)")
+                Diagnostics.shared.crumb("Think: lite answer failed too — \(error)"); lastFailure = plain(error)
                 return nil
             }
         }
         @available(iOS 26.0, *)
         private static func phoneSession() -> LanguageModelSession? {
             let avail = SystemLanguageModel.default.availability
-            guard case .available = avail else { Diagnostics.shared.crumb("Think: model not available — \(avail)"); return nil }
+            guard case .available = avail else { Diagnostics.shared.crumb("Think: model not available — \(avail)"); lastFailure = plain(avail); return nil }
             return LanguageModelSession { ThinkBrain.instructions }
         }
         @available(iOS 26.0, *)

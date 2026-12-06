@@ -3915,4 +3915,18 @@ final class EngineTests: XCTestCase {
                        "the pictures I've taken, the tool can scan them and push it into the sheet")
         XCTAssertEqual(SpeechStream.tidy("Um I had had enough. Bye bye."), "I had had enough. Bye bye.")
     }
+
+    /// 5 Dec (Manan): a sentence about what someone wants is never chopped into a to-do list, and the answer check
+    /// flags any answer that does.
+    func testProseIsNeverAToDoListAndTheCheckCatchesIt() {
+        XCTAssertNotEqual(ThinkBrain.kind(of: "I want to take my son out tonight and need the best option for us"), .tasks)
+        XCTAssertNotEqual(ThinkBrain.kind(of: "I've been thinking about whether we can afford a bigger house next year"), .tasks)
+        XCTAssertEqual(ThinkBrain.kind(of: "call the dentist, pick up dry cleaning, email Sam about the invoice, pay rent friday"), .tasks)
+        XCTAssertEqual(ThinkBrain.kind(of: "email the landlord"), .tasks)
+        let c = AnswerCheckView.cases[1]
+        let quick = ThinkBrain.builtIn(c.ask)
+        XCTAssertTrue(AnswerCheckView.grade(quick, c).contains("not Apple's AI"))
+        let chopped = ThinkBrain.Answer(kind: .tasks, understood: "", headline: "Your list", steps: [ThinkBrain.Step(text: "Should I take the job offer in Austin or stay at my current job?", minutes: nil)], engine: .phone)
+        XCTAssertTrue(AnswerCheckView.grade(chopped, c).contains("repeats the question as steps"))
+    }
 }

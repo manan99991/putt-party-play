@@ -314,6 +314,16 @@ struct SettingsView: View {
                         }
                         SettingsRow(icon: "info.circle", title: "About", sub: "Version \(version) · Made by a Dad") { showAbout = true }
                     }
+                    if AppEnv.isTestBuild {
+                        Section(L("Testing")) {
+                            NavigationLink(value: "answercheck") {
+                                Label { VStack(alignment: .leading, spacing: 2) {
+                                    Text(L("Answer check")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).lineLimit(1)
+                                    Text(L("Grade Think it through on this iPhone")).lineLimit(1).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                                } } icon: { Image(systemName: "checkmark.seal").foregroundStyle(HandyColor.accent) }
+                            }.accessibilityIdentifier("settings-answercheck")
+                        }
+                    }
                     #if DEBUG
                     if devUnlocked {
                         Section(L("Developer")) {
