@@ -1,0 +1,59 @@
+# The Mac check's twin on a cloud Mac (6 Dec: the Mac mini's disk filled with a macOS update). Same list, same renders.
+# Quick check on the Mac mini (6 Dec): runs only the tests listed in .github/mac-check.txt, so a fix is proven in
+# minutes instead of waiting on the full cloud run. Push the test list to the mac-check branch to start it.
+# It cleans up after itself every time (5 Dec: the Mac's disk filled up and the runner stopped).
+name: cloud-check
+on:
+  push:
+    branches: [cloud-check]
+concurrency: { group: cloud-check, cancel-in-progress: true }
+permissions: { contents: write }
+jobs:
+  check:
+    runs-on: xcode-27
+    timeout-minutes: 120
+    defaults:
+      run: { working-directory: ios }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
+      - name: Generate project
+        run: |
+          set -o pipefail
+          { xcrun metal -v >/dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain; } && brew install xcodegen >/dev/null && xcodegen generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj
+      - name: Run the listed tests
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          set -o pipefail
+          ONLY=$(grep -v '^\s*#' ../.github/cloud-check.txt | grep -v '^\s*$' | sed 's/^/-only-testing:/' | tr '\n' ' ')
+          [ -n "$ONLY" ] || { echo "::error::no tests listed in .github/mac-check.txt"; exit 1; }
+          echo "running: $ONLY"
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)["devices"]
+          c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
+          c.sort(key=lambda x:(x["name"] not in ("iPhone 18 Pro","iPhone 17 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])')
+          xcrun simctl shutdown "$UDID" 2>/dev/null || true; xcrun simctl erase "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
+          for p in camera microphone photos location; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
+          # The same freeze watcher as the full run: whenever the app's main thread is busy, its stack is kept.
+          bash ../.github/tools/hangwatch.sh > hangwatch.log 2>&1 & echo $! > hangwatch.pid
+          xcodebuild test -project HandyTools.xcodeproj -scheme HandyTools -destination "id=$UDID" -derivedDataPath DD $ONLY \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation \
+            2>&1 | tee check.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)|DIAG\|" || true
+          grep -E "error: -\[|Test Case .*failed" check.log | sort -u | head -20 | sed 's/^/::error::/' || true
+          kill "$(cat hangwatch.pid)" 2>/dev/null || true
+          grep -E "^(HANG|SLOW|NOTE)\|" hangwatch.log | head -20 || true
+          [ -d hangs ] && [ -n "$(ls hangs)" ] && bash ../.github/publish-log.sh cloud-hangs hangs || echo "no busy main thread recorded"
+          # Renders a test made for people to look at (6 Dec: Animate's 3D styles) are published to ci-logs.
+          if [ -d ~/tenzy-renders ] && [ -n "$(ls ~/tenzy-renders)" ]; then bash ../.github/publish-log.sh cloud-renders ~/tenzy-renders || true; fi
+          rm -rf ~/tenzy-renders
+          grep -q "TEST SUCCEEDED" check.log
+      - name: Clean up
+        if: always()
+        run: |
+          rm -rf DD 2>/dev/null || true
+          xcrun simctl shutdown all 2>/dev/null || true
+          df -h ~ | tail -1
