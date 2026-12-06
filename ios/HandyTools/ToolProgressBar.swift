@@ -80,7 +80,12 @@ struct ToolProgressBar: View {
     static let shared = RunProgress()
     @Published var fraction: Double? = nil
     func begin() { fraction = 0.0001 }
-    func set(_ f: Double) { fraction = max(fraction ?? 0, min(1, f)) }   // only ever moves forward
+    /// Only ever moves forward, and only publishes a whole-percent change (6 Dec: it re-published the same value
+    /// every 0.3 s, redrawing every page that shows the bar).
+    func set(_ f: Double) {
+        let n = max(fraction ?? 0, min(1, f))
+        if fraction == nil || (n * 100).rounded() != ((fraction ?? 0) * 100).rounded() { fraction = n }
+    }
     func end() { fraction = nil }
 }
 

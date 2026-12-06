@@ -23,7 +23,13 @@ import Photos
     @Published private(set) var memos: [SmartVoice.Entry] = []             // voice memos written up, newest first
     @Published var tidy: [SmartTidy.Group] = []                             // what could go, waiting for a look
     @Published var working: SmartRuns.Kind?
-    @Published var progress: (share: Double, what: String) = (0, "")
+    /// 6 Dec (CI: the heavy-videos run left the page too busy to answer for 30 s, three runs in a row): progress lived
+    /// on this store, so every tick re-drew the whole autoruns page with all twelve autoruns. It lives in its own small
+    /// meter now; only the working card watches it, and it only changes when the percent or the words do.
+    var progress: (share: Double, what: String) {
+        get { (RunMeter.shared.share, RunMeter.shared.what) }
+        set { RunMeter.shared.show(newValue.share, newValue.what) }
+    }
 
     /// 30 Nov (full test run: the autoruns page stopped answering while a run worked): the engines report progress
     /// for every frame or photo, and each report re-drew this whole page on the main thread. Reports now pass at most
@@ -535,6 +541,19 @@ extension DateFormatter {
     static let posixDay: DateFormatter = { let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd"; return f }()
 }
 
+
+/// The working card's bar and words, apart from the store so a tick never re-draws the whole autoruns page.
+@MainActor final class RunMeter: ObservableObject {
+    static let shared = RunMeter()
+    @Published private(set) var share: Double = 0
+    @Published private(set) var what: String = ""
+    func show(_ s: Double, _ w: String) {
+        let s = min(1, max(0, s))
+        if w != what { what = w }
+        // Whole percents only: a bar can't show less, and each change is a redraw.
+        if (s * 100).rounded() != (share * 100).rounded() || (s == 0) != (share == 0) { share = s }
+    }
+}
 
 /// Lets a progress report through at most every 0.2 s, and always the finishing one.
 final class ProgressGate: @unchecked Sendable {

@@ -246,20 +246,7 @@ struct SmartRunsView: View {
     }
 
     private func workingCard(_ k: SmartRuns.Kind) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack { BusySpinner(); Text(L(store.progress.what)).font(HandyFont.caption) }
-            ProgressView(value: store.progress.share).tint(HandyColor.accent)
-            if let s = store.started {
-                TimelineView(.periodic(from: s, by: 1)) { ctx in
-                    let gone = ctx.date.timeIntervalSince(s)
-                    let left = store.progress.share > 0.05 ? gone / store.progress.share - gone : nil
-                    Text(left.map { "\(L("About")) \(Int($0.rounded(.up)))s \(L("left"))" } ?? "\(Int(gone))s")
-                        .font(HandyFont.micro.monospacedDigit()).foregroundStyle(HandyColor.textSecondary)
-                }
-            }
-        }
-        .cardStyle(padding: HandySpacing.s12)
-        .accessibilityIdentifier("smartrun-working")
+        SmartRunWorkingCard(started: store.started)
     }
 
     private func card(_ k: SmartRuns.Kind) -> some View {
@@ -1560,5 +1547,28 @@ struct SmartMemosReview: View {
         }
         .cardStyle(padding: HandySpacing.s12)
         .accessibilityElement(children: .contain).accessibilityIdentifier("smartmemo-card")
+    }
+}
+
+
+/// The bar, words and time left while an autorun works. It watches only the meter, so the rest of the page stays still.
+private struct SmartRunWorkingCard: View {
+    let started: Date?
+    @ObservedObject private var meter = RunMeter.shared
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack { BusySpinner(); Text(L(meter.what)).font(HandyFont.caption) }
+            ProgressView(value: meter.share).tint(HandyColor.accent)
+            if let s = started {
+                TimelineView(.periodic(from: s, by: 1)) { ctx in
+                    let gone = ctx.date.timeIntervalSince(s)
+                    let left = meter.share > 0.05 ? gone / meter.share - gone : nil
+                    Text(left.map { "\(L("About")) \(Int($0.rounded(.up)))s \(L("left"))" } ?? "\(Int(gone))s")
+                        .font(HandyFont.micro.monospacedDigit()).foregroundStyle(HandyColor.textSecondary)
+                }
+            }
+        }
+        .cardStyle(padding: HandySpacing.s12)
+        .accessibilityIdentifier("smartrun-working")
     }
 }
