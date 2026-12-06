@@ -1,40 +1,40 @@
-    t =   129.22s Checking existence of `"trailer-result" Any`
-    t =   139.45s Checking existence of `"trailer-result" Any`
-    t =   149.62s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|121 s and still waiting
-    t =   159.79s Checking existence of `"trailer-result" Any`
-    t =   169.95s Checking existence of `"trailer-result" Any`
-    t =   180.13s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|152 s and still waiting
-    t =   190.33s Checking existence of `"trailer-result" Any`
-    t =   200.47s Checking existence of `"trailer-result" Any`
-    t =   210.55s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|182 s and still waiting
-    t =   220.69s Checking existence of `"trailer-result" Any`
-    t =   230.78s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|found after 203 s
-    t =   230.86s Tear Down
-Test Case '-[HandyToolsUITests.CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]' passed (233.059 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testPhotoStudioTakesAPhoto]' started.
-    t =     0.00s Start Test at 2026-12-06 06:30:21.068
-    t =     0.09s Set Up
-    t =     0.10s Open com.tenzy.toolkit
-    t =     0.10s     Launch com.tenzy.toolkit
-    t =     0.10s         Terminate com.tenzy.toolkit:56426
-2026-12-06 06:30:22.307 xcodebuild[16412:48772] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 06:30:22.307 xcodebuild[16412:48772] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     2.13s         Setting up automation session
-    t =     9.17s         Wait for com.tenzy.toolkit to idle
-    t =    12.62s Waiting 30.0s for "tool-camera" Button to exist
-    t =    13.62s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-camera" Button`
-    t =    13.62s         Checking existence of `"tool-camera" Button`
-    t =    13.76s Checking existence of `"tool-camera" Button`
-    t =    13.80s Find the "tool-camera" Button
-    t =    14.94s Tap "tool-camera" Button
-    t =    14.94s     Wait for com.tenzy.toolkit to idle
-    t =    14.94s     Find the "tool-camera" Button
-    t =    14.96s     Check for interrupting elements affecting "tool-camera" Button
-    t =    14.99s     Synthesize event
-    t =    15.31s     Wait for com.tenzy.toolkit to idle
-    t =    15.36s Checking existence of `Button (First Match)`
-    t =    15.45s Tear Down
+    t =    16.96s     Find the "guide-tool-scrub" Any
+    t =    17.14s     Check for interrupting elements affecting "guide-tool-scrub" Button
+    t =    17.27s     Synthesize event
+    t =    17.59s     Wait for com.tenzy.toolkit to idle
+    t =    18.16s Waiting 8.0s for "Choose a different photo or video" Button to exist
+    t =    19.23s     Checking `Expect predicate `existsNoRetry == 1` for object "Choose a different photo or video" Button`
+    t =    19.23s         Checking existence of `"Choose a different photo or video" Button`
+    t =    19.41s Tear Down
+Test Case '-[HandyToolsUITests.MultiPhotoTests testAPhotoHandedToTheScrubberShowsUp]' passed (20.024 seconds).
+Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' started.
+    t =     0.00s Start Test at 2026-12-06 06:40:21.064
+    t =     0.07s Set Up
+    t =     0.07s Open com.tenzy.toolkit
+    t =     0.07s     Launch com.tenzy.toolkit
+    t =     0.07s         Terminate com.tenzy.toolkit:87603
+2026-12-06 06:40:22.198 xcodebuild[16412:48772] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 06:40:22.198 xcodebuild[16412:48772] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.07s         Setting up automation session
+    t =     8.19s         Wait for com.tenzy.toolkit to idle
+    t =    11.39s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    11.40s Waiting 90.0s for "What would you like to do?" StaticText to exist
+    t =    12.40s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    12.41s         Checking existence of `"What would you like to do?" StaticText`
+    t =    17.77s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "goal-"'
+    t =    17.84s Find the Any (Element at index 0)
+    t =    17.94s Find the Any (Element at index 1)
+    t =    18.01s Find the Any (Element at index 2)
+    t =    18.07s Find the Any (Element at index 3)
+    t =    18.12s Find the Any (Element at index 4)
+    t =    18.16s Find the "goal-together" Any
+    t =    18.34s Waiting 10.0s for "goal-together" Button to exist
+    t =    19.36s     Checking `Expect predicate `existsNoRetry == 1` for object "goal-together" Button`
+    t =    19.36s         Checking existence of `"goal-together" Button`
+    t =    19.46s Tap "goal-together" Button
+    t =    19.46s     Wait for com.tenzy.toolkit to idle
+    t =    19.46s     Find the "goal-together" Button
+    t =    19.55s     Check for interrupting elements affecting "goal-together" Button
+    t =    19.68s     Synthesize event
+    t =    19.98s     Wait for com.tenzy.toolkit to idle
+    t =    23.52s Waiting 8.0s for Any (First Match) to exist
