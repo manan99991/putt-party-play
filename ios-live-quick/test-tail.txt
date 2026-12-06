@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.AutoParkTests testOnlyTheLastFiveMinutesAreKept]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.AutoParkTests testRedLightsAndTrafficJamsAreNeverParking]' started.
-Test Case '-[HandyToolsTests.AutoParkTests testRedLightsAndTrafficJamsAreNeverParking]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.AutoParkTests testRoughFixesAndGlitchesAddNoMiles]' started.
-Test Case '-[HandyToolsTests.AutoParkTests testRoughFixesAndGlitchesAddNoMiles]' passed (0.000 seconds).
-Test Case '-[HandyToolsTests.AutoParkTests testSittingInTheCarThenParkingCountsAfterThreeMinutes]' started.
-Test Case '-[HandyToolsTests.AutoParkTests testSittingInTheCarThenParkingCountsAfterThreeMinutes]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.AutoParkTests testTheSessionIsLetGoOnlyAtHomeWhenStillAndNotDriving]' started.
-Test Case '-[HandyToolsTests.AutoParkTests testTheSessionIsLetGoOnlyAtHomeWhenStillAndNotDriving]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.AutoParkTests testTheSpotIsWhereYouGotOut]' started.
-Test Case '-[HandyToolsTests.AutoParkTests testTheSpotIsWhereYouGotOut]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.AutoParkTests testTheStretchBeforeGPSCountsOnlyBeyondItsUncertainty]' started.
-Test Case '-[HandyToolsTests.AutoParkTests testTheStretchBeforeGPSCountsOnlyBeyondItsUncertainty]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.AutoParkTests testUndergroundGarageUsesTheEntrance]' started.
-Test Case '-[HandyToolsTests.AutoParkTests testUndergroundGarageUsesTheEntrance]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.AutoParkTests testUnsureMotionReadingsAreIgnored]' started.
-Test Case '-[HandyToolsTests.AutoParkTests testUnsureMotionReadingsAreIgnored]' passed (0.001 seconds).
-Test Suite 'AutoParkTests' passed at 2026-12-06 22:31:50.458.
-	 Executed 22 tests, with 0 failures (0 unexpected) in 0.030 (0.050) seconds
-Test Suite 'AutomationGroupsTests' started at 2026-12-06 22:31:50.458.
-Test Case '-[HandyToolsTests.AutomationGroupsTests testAnUnknownReminderFallsBackToItsOpenHint]' started.
-Test Case '-[HandyToolsTests.AutomationGroupsTests testAnUnknownReminderFallsBackToItsOpenHint]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.AutomationGroupsTests testEachToolsRemindersLandInItsGroup]' started.
-Test Case '-[HandyToolsTests.AutomationGroupsTests testEachToolsRemindersLandInItsGroup]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.AutomationGroupsTests testEveryIdeaOpensARealTool]' started.
-Test Case '-[HandyToolsTests.AutomationGroupsTests testEveryIdeaOpensARealTool]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.AutomationGroupsTests testSwitchOneOnAlwaysFillsTheGrid]' started.
-Test Case '-[HandyToolsTests.AutomationGroupsTests testSwitchOneOnAlwaysFillsTheGrid]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.AutomationGroupsTests testTestRunsAndSnoozesAreNotShownAsAutomations]' started.
-Test Case '-[HandyToolsTests.AutomationGroupsTests testTestRunsAndSnoozesAreNotShownAsAutomations]' passed (0.000 seconds).
-Test Suite 'AutomationGroupsTests' passed at 2026-12-06 22:31:50.474.
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.006 (0.016) seconds
-Test Suite 'BeatReelTests' started at 2026-12-06 22:31:50.474.
-Test Case '-[HandyToolsTests.BeatReelTests testAPortraitAndALandscapeClipBothFillTheTallFrame]' started.
-Test Case '-[HandyToolsTests.BeatReelTests testAPortraitAndALandscapeClipBothFillTheTallFrame]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.BeatReelTests testAReelIsReallyMade]' started.
-2026-12-06 22:31:50.485257+0000 HandyTools[8627:31972] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 22:31:50.488181+0000 HandyTools[8627:31972] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 22:31:51.290281+0000 HandyTools[8627:52223] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 22:31:51.291340+0000 HandyTools[8627:52223] [] (Fig) signalled err=-12900 at <>:2705
+Test Case '-[HandyToolsTests.VideoFXTests testLooksGrowWithHowMuch]' passed (0.017 seconds).
+Test Case '-[HandyToolsTests.VideoFXTests testMotionNeverShowsAnEdge]' started.
+Test Case '-[HandyToolsTests.VideoFXTests testMotionNeverShowsAnEdge]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.VideoFXTests testWordsArriveAndSettle]' started.
+Test Case '-[HandyToolsTests.VideoFXTests testWordsArriveAndSettle]' passed (0.001 seconds).
+Test Suite 'VideoFXTests' passed at 2026-12-06 22:42:00.100.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 3.500 (3.503) seconds
+Test Suite 'VideoFunTests' started at 2026-12-06 22:42:00.100.
+Test Case '-[HandyToolsTests.VideoFunTests testABigHeadChangesTheFaceAndNothingFarFromIt]' started.
+Test Case '-[HandyToolsTests.VideoFunTests testABigHeadChangesTheFaceAndNothingFarFromIt]' passed (1.042 seconds).
+Test Case '-[HandyToolsTests.VideoFunTests testRealPeopleGetTheirBackgroundAndFunnyFace]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/VideoFunTests.swift:77: -[HandyToolsTests.VideoFunTests testRealPeopleGetTheirBackgroundAndFunnyFace] : Test skipped - private photos not decrypted
+Test Case '-[HandyToolsTests.VideoFunTests testRealPeopleGetTheirBackgroundAndFunnyFace]' skipped (0.013 seconds).
+Test Case '-[HandyToolsTests.VideoFunTests testVHSKeepsAllThreeColours]' started.
+Test Case '-[HandyToolsTests.VideoFunTests testVHSKeepsAllThreeColours]' passed (0.160 seconds).
+Test Suite 'VideoFunTests' passed at 2026-12-06 22:42:01.316.
+	 Executed 3 tests, with 1 test skipped and 0 failures (0 unexpected) in 1.215 (1.216) seconds
+Test Suite 'VideoGuideTests' started at 2026-12-06 22:42:01.316.
+Test Case '-[HandyToolsTests.VideoGuideTests testEveryJobReadsPlainly]' started.
+Test Case '-[HandyToolsTests.VideoGuideTests testEveryJobReadsPlainly]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.VideoGuideTests testEveryWayHasOneJob]' started.
+Test Case '-[HandyToolsTests.VideoGuideTests testEveryWayHasOneJob]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.VideoGuideTests testTheHintFitsTheVideo]' started.
+Test Case '-[HandyToolsTests.VideoGuideTests testTheHintFitsTheVideo]' passed (0.001 seconds).
+Test Suite 'VideoGuideTests' passed at 2026-12-06 22:42:01.321.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'VideoProTests' started at 2026-12-06 22:42:01.322.
+Test Case '-[HandyToolsTests.VideoProTests testAClipComesOutFinishedAtTheSameLength]' started.
+2026-12-06 22:42:01.323406+0000 HandyTools[38812:150876] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 22:42:01.324184+0000 HandyTools[38812:150876] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 22:42:01.470558+0000 HandyTools[38812:164064] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 22:42:01.470797+0000 HandyTools[38812:164064] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 22:42:01.539531+0000 HandyTools[38812:159735] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 22:42:01.539758+0000 HandyTools[38812:159735] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 22:42:01.540163+0000 HandyTools[38812:159735] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 22:42:01.540745+0000 HandyTools[38812:159735] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 22:42:01.540830+0000 HandyTools[38812:159735] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 22:42:01.541402+0000 HandyTools[38812:159735] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
+2026-12-06 22:42:01.541704+0000 HandyTools[38812:159735] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-06 22:42:01.557389+0000 HandyTools[38812:164076] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
