@@ -265,7 +265,9 @@ jobs:
     if: "${{ !contains(github.event.head_commit.message, 'Ship-Store=YES') && !contains(github.event.head_commit.message, 'Ship-Stage=YES') }}"
     # 5 Dec: back on GitHub's Macs (parallel, ~1 h for everything, nothing for Manan to restart). The Mac mini ran parts
     # one at a time (~5 h) and stalled when its disk filled. Set the repo variable IOS_RUNNER=mac to use it again.
-    runs-on: ${{ vars.IOS_RUNNER == 'mac' && fromJSON('["self-hosted","tenzy-mac"]') || 'xcode-27' }}
+    # 6 Dec: promise2 (heavy video, receipts) runs on the Mac mini. GitHub's Macs encode video in software and starve
+    # the app's main thread for 30 s+; the Mac mini runs the same tests in ~40 s with no stall.
+    runs-on: ${{ (matrix.runner == 'mac' || vars.IOS_RUNNER == 'mac') && fromJSON('["self-hosted","tenzy-mac"]') || 'xcode-27' }}
     timeout-minutes: 90
     strategy:
       fail-fast: false
@@ -289,6 +291,7 @@ jobs:
           - part: promise2
             device: iPhone
             split: "PromiseTests 2 3"
+            runner: mac
           - part: promise3
             device: iPhone
             split: "PromiseTests 3 3"
