@@ -1,40 +1,40 @@
-    t =    18.29s Find the "protect-noprint" Switch
-    t =    18.35s Find the "protect-noprint" Switch
-    t =    18.42s Find the "protect-noprint" Switch
-    t =    18.49s Tap "protect-noprint" Switch[0.93, 0.50]
-    t =    18.49s     Wait for com.tenzy.toolkit to idle
-    t =    18.50s     Find the "protect-noprint" Switch
-    t =    18.55s     Check for interrupting elements affecting "protect-noprint" Switch
-    t =    18.61s     Synthesize event
-    t =    18.62s         Find the "protect-noprint" Switch
-    t =    18.70s         Find the "protect-noprint" Switch
-    t =    18.76s         Find the "protect-noprint" Switch
-    t =    19.11s     Wait for com.tenzy.toolkit to idle
-    t =    20.43s Find the "protect-noprint" Switch
-    t =    20.51s Find the "protect-noprint" Switch
-    t =    20.56s Waiting 5.0s for "protect-run" Button to exist
-    t =    21.60s     Checking `Expect predicate `existsNoRetry == 1` for object "protect-run" Button`
-    t =    21.60s         Checking existence of `"protect-run" Button`
-    t =    21.68s Find the "protect-run" Button
-    t =    21.73s Tap "protect-run" Button
-    t =    21.73s     Wait for com.tenzy.toolkit to idle
-    t =    21.73s     Find the "protect-run" Button
-    t =    21.79s     Check for interrupting elements affecting "protect-run" Button
-    t =    21.84s     Synthesize event
-    t =    22.16s     Wait for com.tenzy.toolkit to idle
-    t =    22.33s Waiting 30.0s for "protect-checks" Any to exist
-    t =    23.35s     Checking `Expect predicate `existsNoRetry == 1` for object "protect-checks" Any`
-    t =    23.35s         Checking existence of `"protect-checks" Any`
-    t =    23.44s Checking existence of `"Printing is blocked" StaticText`
-    t =    23.48s Checking existence of `Any (First Match)`
-    t =    23.52s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce]' passed (23.790 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testReceiptTestRunKeepsTheAppAnswering]' started.
-    t =     0.00s Start Test at 2026-12-06 05:14:23.256
-    t =     0.06s Set Up
-    t =     0.06s Open com.tenzy.toolkit
-    t =     0.06s     Launch com.tenzy.toolkit
-    t =     0.06s         Terminate com.tenzy.toolkit:14239
-2026-12-06 05:14:24.509 xcodebuild[4628:20082] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 05:14:24.509 xcodebuild[4628:20082] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     1.86s         Setting up automation session
+    t =    32.09s     Wait for com.tenzy.toolkit to idle
+    t =    32.10s     Find the Target Application 'com.tenzy.toolkit'
+    t =    32.16s     Check for interrupting elements affecting "Tenzy" Application
+    t =    32.24s     Synthesize event
+    t =    32.24s         Find the Target Application 'com.tenzy.toolkit'
+    t =    32.35s         Find the Target Application 'com.tenzy.toolkit'
+    t =    32.39s         Find the Target Application 'com.tenzy.toolkit'
+    t =    32.73s     Wait for com.tenzy.toolkit to idle
+    t =    32.74s Waiting 6.0s for "ActivityListView" Other to not exist
+    t =    33.77s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =    33.78s         Checking existence of `"ActivityListView" Other`
+    t =    34.10s         Capturing element debug description
+    t =    34.76s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =    34.76s         Checking existence of `"ActivityListView" Other`
+    t =    34.87s         Capturing element debug description
+    t =    35.75s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =    35.75s         Checking existence of `"ActivityListView" Other`
+    t =    35.82s         Capturing element debug description
+    t =    36.75s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =    36.75s         Checking existence of `"ActivityListView" Other`
+    t =    36.83s         Capturing element debug description
+    t =    37.75s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =    37.75s         Checking existence of `"ActivityListView" Other`
+    t =    37.89s         Capturing element debug description
+    t =    38.74s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =    38.74s         Checking existence of `"ActivityListView" Other`
+    t =    38.99s         Capturing element debug description
+    t =    38.99s     Checking existence of `"ActivityListView" Other`
+    t =    39.16s Collecting debug information to assist test failure triage
+    t =    39.16s     Requesting snapshot of accessibility hierarchy for app with pid 35564
+DIAG| share sheet still open after close attempt 1 (table-csv)
+    t =    39.53s Checking existence of `Button (First Match)`
+    t =    39.67s Find the Button (First Match)
+    t =    39.73s Swipe down Target Application 'com.tenzy.toolkit'
+    t =    39.73s     Wait for com.tenzy.toolkit to idle
+    t =    39.74s     Find the Target Application 'com.tenzy.toolkit'
+    t =    39.84s     Check for interrupting elements affecting "Tenzy" Application
+    t =    39.98s     Synthesize event
+    t =    40.45s     Wait for com.tenzy.toolkit to idle
+    t =    41.41s Waiting 6.0s for "ActivityListView" Other to not exist
