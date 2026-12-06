@@ -51,6 +51,17 @@ enum VoiceList {
         index = 0
         documentLanguage = NLLanguageGuess.documentLanguage(text)
         documentVoice = nil
+        // The phone's voice list is slow to load the first time (seconds on some devices). Load it in the
+        // background now so pressing Play or making audio never freezes the screen while it loads.
+        Task.detached(priority: .userInitiated) { _ = VoiceList.all }
+    }
+
+    /// Picks the document's voice off the main thread, so the first lookup of the phone's voices can't freeze the screen.
+    private func prepareVoice() async {
+        guard voiceID == nil, documentVoice == nil else { return }
+        let lang = documentLanguage
+        let id = await Task.detached(priority: .userInitiated) { Reader.bestVoice(forLanguage: lang)?.identifier }.value
+        if documentVoice == nil, let id { documentVoice = AVSpeechSynthesisVoice(identifier: id) }
     }
     /// The voice for the whole document, chosen once — not once per sentence.
     private var documentVoice: AVSpeechSynthesisVoice?
@@ -74,7 +85,7 @@ enum VoiceList {
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: [])
         try? AVAudioSession.sharedInstance().setActive(true)
         playing = true
-        speakCurrent()
+        Task { @MainActor in await self.prepareVoice(); self.speakCurrent() }
     }
     func pause() { synth.stopSpeaking(at: .word); playing = false }
     func stop() { synth.stopSpeaking(at: .immediate); playing = false }
@@ -149,6 +160,7 @@ enum VoiceList {
     func exportAudio() async -> URL? {
         guard !sentences.isEmpty else { return nil }
         exporting = true; defer { exporting = false }
+        await prepareVoice()
         let sink = WriteSink(url: VideoEngine.tempURL("caf"))
         let writer = AVSpeechSynthesizer()
         for s in sentences {
