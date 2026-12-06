@@ -1,1 +1,4 @@
 SLOW| main thread busy at 12:28:59 (sample 6): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance HomeView | implicit closure #2 in implicit closure #1 in variable initialization expression of TenzyApp._store | StoreManager.shared.unsafeMutableAddressor | one-time initialization function for shared
+SLOW| main thread busy at 12:32:44 (sample 10): 100% busy in: implicit closure #2 in implicit closure #1 in variable initialization expression of TenzyApp._store | StoreManager.shared.unsafeMutableAddressor | one-time initialization function for shared | StoreManager.__allocating_init()
+SLOW| main thread busy at 12:34:29 (sample 12): 100% busy in: closure #5 in BuilderView.homeBody.getter | BuilderView.loadForYou() | static ForYou.gather(now:cal:) | static DailyBrief.gather(for:cal:)
+SLOW| main thread busy at 12:34:44 (sample 13): 96% busy in: system code only
