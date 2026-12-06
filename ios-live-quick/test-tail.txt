@@ -1,40 +1,40 @@
-2026-12-06 20:32:56.122111+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.153224+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.153362+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.191389+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.191920+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.236584+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.236865+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.281000+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.281124+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.325454+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.325808+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.377847+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.378037+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.414889+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.415094+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.432690+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.432915+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.451175+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.451344+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.466406+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.466513+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.489138+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.489393+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.512093+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.512227+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.537802+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.537976+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.565203+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.565423+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.594742+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.594906+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.621944+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.622259+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.652039+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.652157+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.693804+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.694033+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 20:32:56.848517+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 20:32:56.851230+0000 HandyTools[14949:74686] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 20:32:57.254975+0000 HandyTools[14949:74685] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 20:42:18.319773+0000 HandyTools[14949:107878] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 20:42:18.490826+0000 HandyTools[14949:121542] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 20:42:18.576500+0000 HandyTools[14949:107878] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.VoiceFXTests testTheNewVoicesDoWhatTheySay]' passed (1.694 seconds).
+Test Suite 'VoiceFXTests' passed at 2026-12-06 20:42:18.638.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 5.880 (5.883) seconds
+Test Suite 'VorbisAudioTests' started at 2026-12-06 20:42:18.639.
+Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' started.
+2026-12-06 20:42:18.728422+0000 HandyTools[14949:52893] Does not look like an opus file.
+2026-12-06 20:42:18.753235+0000 HandyTools[14949:52893] Does not look like an opus file.
+Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' passed (0.133 seconds).
+Test Suite 'VorbisAudioTests' passed at 2026-12-06 20:42:18.773.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.133 (0.135) seconds
+Test Suite 'WarpPunchTests' started at 2026-12-06 20:42:18.774.
+Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' started.
+Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' passed (0.011 seconds).
+Test Suite 'WarpPunchTests' passed at 2026-12-06 20:42:18.787.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.011 (0.013) seconds
+Test Suite 'WifiTests' started at 2026-12-06 20:42:18.788.
+Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' started.
+Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' started.
+Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' started.
+Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.080 seconds).
+Test Suite 'WifiTests' passed at 2026-12-06 20:42:18.878.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.086 (0.090) seconds
+Test Suite 'WorkClockTests' started at 2026-12-06 20:42:18.879.
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.017 seconds).
+Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.003 seconds).
+Test Suite 'WorkClockTests' passed at 2026-12-06 20:42:18.902.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.021 (0.023) seconds
+Test Suite 'HandyToolsTests.xctest' passed at 2026-12-06 20:42:18.904.
+	 Executed 821 tests, with 31 tests skipped and 0 failures (0 unexpected) in 961.849 (967.010) seconds
+Test Suite 'Selected tests' passed at 2026-12-06 20:42:19.071.
+	 Executed 821 tests, with 31 tests skipped and 0 failures (0 unexpected) in 961.849 (967.181) seconds
+2026-12-06 20:42:38.709789+0000 HandyToolsUITests-Runner[44649:127929] [Default] Running tests...
+objc[44649]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.VOIPnO/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x105840398) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.VOIPnO/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x105978310). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
