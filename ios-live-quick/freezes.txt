@@ -1,3 +1,1 @@
-SLOW| main thread busy at 18:15:36 (sample 2): 100% busy in: system code only
-SLOW| main thread busy at 18:22:05 (sample 3): 100% busy in: closure #1 in FitSteps.body.getter | closure #1 in closure #1 in FitSteps.body.getter | protocol witness for View.body.getter in conformance BuilderView | BuilderView.body.getter
-SLOW| main thread busy at 18:22:25 (sample 4): 67% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance KeepShare | protocol witness for View.body.getter in conformance ShareLink<A> | ShareLink.body.getter | lazy protocol witness table accessor for type CGRect and conformance CGRect
+SLOW| main thread busy at 20:13:44 (sample 1): 100% busy in: system code only

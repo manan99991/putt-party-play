@@ -1,40 +1,40 @@
-    t =    88.96s Waiting 10.0s for "fx-background-photo" Any to exist
-    t =    89.97s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-background-photo" Any`
-    t =    89.98s         Checking existence of `"fx-background-photo" Any`
-    t =    90.13s Waiting 4.0s for "celebrate-make" Button to exist
-    t =    91.21s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-make" Button`
-    t =    91.21s         Checking existence of `"celebrate-make" Button`
-    t =    91.38s Checking existence of `"celebrate-make" Button`
-    t =    91.49s Checking existence of `"celebrate-make" Button`
-    t =    91.56s Find the "celebrate-make" Button
-    t =    91.66s Find the "celebrate-make" Button
-    t =    91.72s Find the Window (First Match)
-    t =    91.75s Swipe up Target Application 'com.tenzy.toolkit'
-    t =    91.75s     Wait for com.tenzy.toolkit to idle
-    t =    91.76s     Find the Target Application 'com.tenzy.toolkit'
-    t =    91.83s     Check for interrupting elements affecting "Tenzy" Application
-    t =    91.89s     Synthesize event
-    t =    92.32s     Wait for com.tenzy.toolkit to idle
-    t =    93.04s Checking existence of `"celebrate-make" Button`
-    t =    93.15s Find the "celebrate-make" Button
-    t =    94.31s Tap "celebrate-make" Button
-    t =    94.31s     Wait for com.tenzy.toolkit to idle
-    t =    94.32s     Find the "celebrate-make" Button
-    t =    94.44s     Check for interrupting elements affecting "celebrate-make" Button
-    t =    94.53s     Synthesize event
-    t =    94.87s     Wait for com.tenzy.toolkit to idle
-    t =    94.91s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
-    t =   105.27s Checking existence of `"studio-post" Any`
-    t =   115.61s Checking existence of `"studio-post" Any`
-    t =   126.19s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|31 s and still waiting
-    t =   136.49s Checking existence of `"studio-post" Any`
-    t =   146.85s Checking existence of `"studio-post" Any`
-    t =   157.19s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|62 s and still waiting
-    t =   167.63s Checking existence of `"studio-post" Any`
-    t =   177.98s Checking existence of `"studio-post" Any`
-    t =   188.34s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|93 s and still waiting
-    t =   198.69s Checking existence of `"studio-post" Any`
+Test Case '-[HandyToolsTests.BeatReelTests testAPortraitAndALandscapeClipBothFillTheTallFrame]' started.
+Test Case '-[HandyToolsTests.BeatReelTests testAPortraitAndALandscapeClipBothFillTheTallFrame]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.BeatReelTests testAReelIsReallyMade]' started.
+2026-12-06 20:19:12.150825+0000 HandyTools[4970:39127] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 20:19:12.153117+0000 HandyTools[4970:39127] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 20:19:14.013396+0000 HandyTools[4970:31565] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 20:19:14.016520+0000 HandyTools[4970:31565] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 20:19:17.347109+0000 HandyTools[4970:31561] [carc] Invalidation handler: Connection cannot be formed.
+2026-12-06 20:19:18.948429+0000 HandyTools[4970:33474] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 20:19:18.951646+0000 HandyTools[4970:33474] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 20:19:19.208453+0000 HandyTools[4970:31565] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-06 20:19:19.208673+0000 HandyTools[4970:31565] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-06 20:19:19.209399+0000 HandyTools[4970:31565] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-06 20:19:19.209681+0000 HandyTools[4970:31565] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-06 20:19:19.421267+0000 HandyTools[4970:33474] [AQ]        LoudnessManager.mm:1767  ReadPListFile: unable to open stream for LoudnessManager plist
+2026-12-06 20:19:19.421451+0000 HandyTools[4970:33474] [AQ]        LoudnessManager.mm:1268  GetHardwarePlatformKey: cannot get acoustic ID
+2026-12-06 20:19:19.798323+0000 HandyTools[4970:33474] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 20:19:19.816247+0000 HandyTools[4970:33474] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 20:19:19.951016+0000 HandyTools[4970:33474] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-06 20:19:19.951333+0000 HandyTools[4970:33474] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-06 20:19:19.951606+0000 HandyTools[4970:33474] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-06 20:19:19.951752+0000 HandyTools[4970:33474] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-06 20:19:20.002900+0000 HandyTools[4970:33474] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 20:19:20.029469+0000 HandyTools[4970:33474] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 20:19:20.031212+0000 HandyTools[4970:33474] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 20:19:20.033263+0000 HandyTools[4970:33474] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-06 20:19:20.043841+0000 HandyTools[4970:42287] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 20:19:20.044148+0000 HandyTools[4970:42287] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 20:19:44.153324+0000 HandyTools[4970:39127] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 20:19:51.734471+0000 HandyTools[4970:39127] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 20:19:53.877755+0000 HandyTools[4970:39127] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 20:21:24.350534+0000 HandyTools[4970:33474] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 20:21:57.070959+0000 HandyTools[4970:43662] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 20:21:58.535245+0000 HandyTools[4970:33474] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 20:22:22.317439+0000 HandyTools[4970:39464] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 20:22:22.562819+0000 HandyTools[4970:39464] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 20:22:22.564197+0000 HandyTools[4970:39464] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 20:22:22.812425+0000 HandyTools[4970:33474] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 20:22:23.358742+0000 HandyTools[4970:39464] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 20:22:23.875039+0000 HandyTools[4970:42479] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
