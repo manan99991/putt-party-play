@@ -61008,5 +61008,175 @@
   "ja": "（名前なし）",
   "pt": "(sem nome)",
   "zh": "（无名称）"
+ },
+ "Tap one to see the closest places in Maps, with directions.": {
+  "de": "Tippe auf eins, um die nächsten Orte in Karten zu sehen, mit Route.",
+  "es": "Toca uno para ver los sitios más cercanos en Mapas, con indicaciones.",
+  "fr": "Touche-en un pour voir les lieux les plus proches dans Plans, avec l'itinéraire.",
+  "hi": "मैप्स में सबसे पास की जगहें और रास्ता देखने के लिए किसी एक पर टैप करें।",
+  "it": "Toccane uno per vedere i posti più vicini in Mappe, con indicazioni.",
+  "ja": "タップすると近くの場所と経路をマップで表示します。",
+  "pt": "Toque num para ver os lugares mais próximos no Mapas, com rotas.",
+  "zh": "点一个，在地图中查看最近的地方和路线。"
+ },
+ "Sports bar": {
+  "de": "Sportsbar",
+  "es": "Bar deportivo",
+  "fr": "Bar sportif",
+  "hi": "स्पोर्ट्स बार",
+  "it": "Bar sportivo",
+  "ja": "スポーツバー",
+  "pt": "Bar esportivo",
+  "zh": "体育酒吧"
+ },
+ "Stadium": {
+  "de": "Stadion",
+  "es": "Estadio",
+  "fr": "Stade",
+  "hi": "स्टेडियम",
+  "it": "Stadio",
+  "ja": "スタジアム",
+  "pt": "Estádio",
+  "zh": "体育场"
+ },
+ "Restaurant": {
+  "de": "Restaurant",
+  "es": "Restaurante",
+  "fr": "Restaurant",
+  "hi": "रेस्टोरेंट",
+  "it": "Ristorante",
+  "ja": "レストラン",
+  "pt": "Restaurante",
+  "zh": "餐厅"
+ },
+ "Vegetarian restaurant": {
+  "de": "Vegetarisches Restaurant",
+  "es": "Restaurante vegetariano",
+  "fr": "Restaurant végétarien",
+  "hi": "शाकाहारी रेस्टोरेंट",
+  "it": "Ristorante vegetariano",
+  "ja": "ベジタリアンレストラン",
+  "pt": "Restaurante vegetariano",
+  "zh": "素食餐厅"
+ },
+ "Family fun": {
+  "de": "Familienspaß",
+  "es": "Diversión en familia",
+  "fr": "Sorties en famille",
+  "hi": "परिवार के साथ मस्ती",
+  "it": "Divertimento in famiglia",
+  "ja": "家族で楽しめる場所",
+  "pt": "Diversão em família",
+  "zh": "亲子游玩"
+ },
+ "Coffee": {
+  "de": "Kaffee",
+  "es": "Café",
+  "fr": "Café",
+  "hi": "कॉफ़ी",
+  "it": "Caffè",
+  "ja": "カフェ",
+  "pt": "Café",
+  "zh": "咖啡"
+ },
+ "Park": {
+  "de": "Park",
+  "es": "Parque",
+  "fr": "Parc",
+  "hi": "पार्क",
+  "it": "Parco",
+  "ja": "公園",
+  "pt": "Parque",
+  "zh": "公园"
+ },
+ "Movie theater": {
+  "de": "Kino",
+  "es": "Cine",
+  "fr": "Cinéma",
+  "hi": "सिनेमा हॉल",
+  "it": "Cinema",
+  "ja": "映画館",
+  "pt": "Cinema",
+  "zh": "电影院"
+ },
+ "Museum": {
+  "de": "Museum",
+  "es": "Museo",
+  "fr": "Musée",
+  "hi": "संग्रहालय",
+  "it": "Museo",
+  "ja": "博物館",
+  "pt": "Museu",
+  "zh": "博物馆"
+ },
+ "Zoo": {
+  "de": "Zoo",
+  "es": "Zoo",
+  "fr": "Zoo",
+  "hi": "चिड़ियाघर",
+  "it": "Zoo",
+  "ja": "動物園",
+  "pt": "Zoológico",
+  "zh": "动物园"
+ },
+ "Bowling": {
+  "de": "Bowling",
+  "es": "Bolera",
+  "fr": "Bowling",
+  "hi": "बॉलिंग",
+  "it": "Bowling",
+  "ja": "ボウリング",
+  "pt": "Boliche",
+  "zh": "保龄球"
+ },
+ "Arcade": {
+  "de": "Spielhalle",
+  "es": "Salón recreativo",
+  "fr": "Salle d'arcade",
+  "hi": "आर्केड",
+  "it": "Sala giochi",
+  "ja": "ゲームセンター",
+  "pt": "Fliperama",
+  "zh": "游戏厅"
+ },
+ "Live music": {
+  "de": "Livemusik",
+  "es": "Música en directo",
+  "fr": "Musique live",
+  "hi": "लाइव संगीत",
+  "it": "Musica dal vivo",
+  "ja": "ライブ音楽",
+  "pt": "Música ao vivo",
+  "zh": "现场音乐"
+ },
+ "Grocery store": {
+  "de": "Supermarkt",
+  "es": "Supermercado",
+  "fr": "Épicerie",
+  "hi": "किराना दुकान",
+  "it": "Alimentari",
+  "ja": "スーパー",
+  "pt": "Mercado",
+  "zh": "杂货店"
+ },
+ "Pharmacy": {
+  "de": "Apotheke",
+  "es": "Farmacia",
+  "fr": "Pharmacie",
+  "hi": "फ़ार्मेसी",
+  "it": "Farmacia",
+  "ja": "薬局",
+  "pt": "Farmácia",
+  "zh": "药店"
+ },
+ "Gas station": {
+  "de": "Tankstelle",
+  "es": "Gasolinera",
+  "fr": "Station-service",
+  "hi": "पेट्रोल पंप",
+  "it": "Distributore",
+  "ja": "ガソリンスタンド",
+  "pt": "Posto de gasolina",
+  "zh": "加油站"
  }
 }
