@@ -1,2 +1,3 @@
 SLOW| main thread busy at 10:52:01 (sample 1): 100% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:)
 SLOW| main thread busy at 11:03:45 (sample 2): 100% busy in: system code only
+SLOW| main thread busy at 11:21:49 (sample 3): 93% busy in: closure #1 in ShareFilesButton.body.getter | static SharePresenter.present(_:from:)
