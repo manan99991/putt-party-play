@@ -1,40 +1,40 @@
-    t =     0.14s Set Up
-    t =     0.14s Open com.tenzy.toolkit
-    t =     0.14s     Launch com.tenzy.toolkit
-    t =     0.14s         Terminate com.tenzy.toolkit:52390
-2026-12-06 20:51:46.759 xcodebuild[4151:19101] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 20:51:46.759 xcodebuild[4151:19101] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    11.20s         Setting up automation session
-    t =    20.46s         Wait for com.tenzy.toolkit to idle
-    t =    32.49s Waiting 30.0s for "tool-camera" Button to exist
-    t =    33.54s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-camera" Button`
-    t =    33.54s         Checking existence of `"tool-camera" Button`
-    t =    34.55s Checking existence of `"tool-camera" Button`
-    t =    34.61s Find the "tool-camera" Button
-    t =    36.55s Tap "tool-camera" Button
-    t =    36.55s     Wait for com.tenzy.toolkit to idle
-    t =    36.56s     Find the "tool-camera" Button
-    t =    36.60s     Check for interrupting elements affecting "tool-camera" Button
-    t =    36.81s     Synthesize event
-    t =    37.20s     Wait for com.tenzy.toolkit to idle
-    t =    37.99s Checking existence of `Button (First Match)`
-    t =    38.06s Tear Down
-Test Case '-[HandyToolsUITests.CameraButtonTests testPhotoStudioTakesAPhoto]' passed (39.032 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testPostAVideoGoesStraightToThePlatformPicked]' started.
-    t =     0.00s Start Test at 2026-12-06 20:52:24.019
-    t =     0.09s Set Up
-    t =     0.09s Open com.tenzy.toolkit
-    t =     0.09s     Launch com.tenzy.toolkit
-    t =     0.10s         Terminate com.tenzy.toolkit:60477
-2026-12-06 20:52:25.222 xcodebuild[4151:19101] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 20:52:25.222 xcodebuild[4151:19101] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     2.87s         Setting up automation session
-    t =    13.95s         Wait for com.tenzy.toolkit to idle
-    t =    19.95s Checking existence of `"post-open" Button`
-    t =    23.43s Checking existence of `"post-open" Button`
-    t =    25.59s Checking existence of `"post-open" Button`
-    t =    27.64s Checking existence of `"post-open" Button`
-    t =    29.70s Checking existence of `"post-open" Button`
-    t =    31.72s Checking existence of `"post-open" Button`
-    t =    33.78s Checking existence of `"post-open" Button`
-    t =    35.82s Checking existence of `"post-open" Button`
+    t =   100.54s Swipe up Target Application 'com.tenzy.toolkit'
+    t =   100.54s     Wait for com.tenzy.toolkit to idle
+    t =   100.55s     Find the Target Application 'com.tenzy.toolkit'
+    t =   100.70s     Check for interrupting elements affecting "Tenzy" Application
+    t =   100.77s     Synthesize event
+    t =   101.23s     Wait for com.tenzy.toolkit to idle
+    t =   101.98s Checking existence of `"celebrate-make" Button`
+    t =   102.19s Find the "celebrate-make" Button
+    t =   103.38s Tap "celebrate-make" Button
+    t =   103.38s     Wait for com.tenzy.toolkit to idle
+    t =   103.39s     Find the "celebrate-make" Button
+    t =   103.47s     Check for interrupting elements affecting "celebrate-make" Button
+    t =   103.54s     Synthesize event
+    t =   103.96s     Wait for com.tenzy.toolkit to idle
+    t =   104.24s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
+    t =   114.73s Checking existence of `"studio-post" Any`
+    t =   125.20s Checking existence of `"studio-post" Any`
+    t =   135.62s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|31 s and still waiting
+    t =   145.96s Checking existence of `"studio-post" Any`
+    t =   156.26s Checking existence of `"studio-post" Any`
+    t =   166.52s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|62 s and still waiting
+    t =   176.88s Checking existence of `"studio-post" Any`
+    t =   187.12s Checking existence of `"studio-post" Any`
+    t =   197.36s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|93 s and still waiting
+    t =   207.70s Checking existence of `"studio-post" Any`
+    t =   218.04s Checking existence of `"studio-post" Any`
+    t =   228.26s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|124 s and still waiting
+    t =   238.49s Checking existence of `"studio-post" Any`
+    t =   248.83s Checking existence of `"studio-post" Any`
+    t =   259.10s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|155 s and still waiting
+    t =   269.38s Checking existence of `"studio-post" Any`
+    t =   279.73s Checking existence of `"studio-post" Any`
+    t =   290.23s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|186 s and still waiting
