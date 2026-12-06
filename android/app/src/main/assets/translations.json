@@ -24738,5 +24738,45 @@
   "ja": "SNSに投稿",
   "pt": "Postar nas redes",
   "zh": "发布到社交应用"
+ },
+ "Share the GIF": {
+  "de": "GIF teilen",
+  "es": "Compartir el GIF",
+  "fr": "Partager le GIF",
+  "hi": "GIF शेयर करें",
+  "it": "Condividi la GIF",
+  "ja": "GIFを共有",
+  "pt": "Compartilhar o GIF",
+  "zh": "分享 GIF"
+ },
+ "Making GIF…": {
+  "de": "GIF wird erstellt …",
+  "es": "Creando GIF…",
+  "fr": "Création du GIF…",
+  "hi": "GIF बन रहा है…",
+  "it": "Creazione GIF…",
+  "ja": "GIFを作成中…",
+  "pt": "Criando GIF…",
+  "zh": "正在制作GIF…"
+ },
+ "Also make a GIF (for chats)": {
+  "de": "Auch ein GIF erstellen (für Chats)",
+  "es": "Crear también un GIF (para chats)",
+  "fr": "Créer aussi un GIF (pour les discussions)",
+  "hi": "GIF भी बनाएँ (चैट के लिए)",
+  "it": "Crea anche una GIF (per le chat)",
+  "ja": "GIFも作る（チャット用）",
+  "pt": "Criar também um GIF (para conversas)",
+  "zh": "同时生成GIF（用于聊天）"
+ },
+ "Couldn't make the GIF. The video is still ready to share.": {
+  "de": "Das GIF konnte nicht erstellt werden. Das Video ist trotzdem bereit zum Teilen.",
+  "es": "No se pudo crear el GIF. El vídeo sigue listo para compartir.",
+  "fr": "Impossible de créer le GIF. La vidéo reste prête à partager.",
+  "hi": "GIF नहीं बन सका। वीडियो अब भी शेयर के लिए तैयार है।",
+  "it": "Impossibile creare la GIF. Il video è comunque pronto da condividere.",
+  "ja": "GIFを作れませんでした。動画はそのまま共有できます。",
+  "pt": "Não foi possível criar o GIF. O vídeo continua pronto para compartilhar.",
+  "zh": "无法制作 GIF。视频仍可分享。"
  }
 }

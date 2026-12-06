@@ -28,6 +28,7 @@ final class Stage3D {
         camera.camera?.wantsHDR = true
         // Fixed exposure: every frame of a video is lit the same (auto exposure drifts per snapshot and blew bright scenes out).
         camera.camera?.wantsExposureAdaptation = false
+        camera.camera?.zNear = 0.05                              // nothing close to the lens is clipped away
         camera.camera?.exposureOffset = -0.35
         camera.camera?.bloomThreshold = 0.9
         camera.camera?.bloomIntensity = 0.25
@@ -827,8 +828,11 @@ final class Stage3D {
         let handler = VNImageRequestHandler(cgImage: cg)
         guard (try? handler.perform([req])) != nil, let r = req.results?.first,
               let maskPB = try? r.generateScaledMaskForImage(forInstances: r.allInstances, from: handler) else { return (nil, img) }
-        let src = CIImage(cgImage: cg), mask = CIImage(cvPixelBuffer: maskPB)
-        let ci = CIContext()
+        let src = CIImage(cgImage: cg)
+        // The mask is plain coverage, not a colour picture: read it with no colour space (as sRGB it asks the GPU for a
+        // one-channel sRGB format some GPUs don't have — the simulator's Metal stops on it).
+        let mask = CIImage(cvPixelBuffer: maskPB, options: [.colorSpace: NSNull()])
+        let ci = CIContext(options: [.workingColorSpace: CGColorSpace(name: CGColorSpace.extendedLinearSRGB)!])
         // Tiny or near-full masks aren't a subject worth lifting.
         let cover = mask.applyingFilter("CIAreaAverage", parameters: [kCIInputExtentKey: CIVector(cgRect: mask.extent)])
         var px = [UInt8](repeating: 0, count: 4)
@@ -920,7 +924,7 @@ final class Stage3D {
             // Warm film light: blooms of orange and rose burning across the frame, brightest mid-change.
             let i = Float(sin(.pi * v))
             leak.opacity = CGFloat(min(1, i * 1.25))
-            leak.position = SCNVector3(-0.5 + 1.0 * Float(v), 0.06 * sin(Float(t)), -1)
+            leak.position = SCNVector3(-0.75 + 1.5 * Float(v), 0.09 * sin(Float(t)), -1.6)
             leak.eulerAngles.z = 0.4 * Float(v) - 0.2
             camera.camera?.bloomIntensity = CGFloat(0.6 * i)
         }
@@ -937,7 +941,7 @@ final class Stage3D {
                 c.cgContext.drawRadialGradient(g, startCenter: pt, startRadius: 0, endCenter: pt, endRadius: r, options: [])
             }
         }
-        let plane = SCNPlane(width: 1.1, height: 1.1)
+        let plane = SCNPlane(width: 1.8, height: 1.8)
         let m = SCNMaterial(); m.diffuse.contents = img; m.lightingModel = .constant; m.blendMode = .screen
         m.readsFromDepthBuffer = false; m.writesToDepthBuffer = false
         plane.materials = [m]
@@ -980,6 +984,9 @@ final class Stage3D {
             n.position = SCNVector3(r * cos(a), Float(h / 2) + r * sin(a) * 0.8, 2 - rnd() * (Float(images.count) * gap + 4))
             tunnel.addChildNode(n)
         }
+        let travel = SCNLight(); travel.type = .omni; travel.intensity = 1100; travel.color = UIColor(red: 1, green: 0.96, blue: 0.9, alpha: 1)
+        travel.attenuationStartDistance = 2; travel.attenuationEndDistance = 9
+        let lamp = SCNNode(); lamp.light = travel; lamp.position = SCNVector3(-0.8, 1.2, 0.5); camera.addChildNode(lamp)
         camera.camera?.fieldOfView = 40
         camera.camera?.motionBlurIntensity = style == .whoosh ? 0.6 : 0.3
         camera.camera?.wantsDepthOfField = false
@@ -1103,6 +1110,23 @@ final class Stage3D {
         return m
     }
 
+    /** A flat glowing band through a closed loop of points. */
+    static func ribbon(_ pts: [SCNVector3], width: Float, material: SCNMaterial) -> SCNGeometry {
+        var v: [SCNVector3] = [], idx: [Int32] = []
+        for i in 0..<pts.count {
+            let a = pts[i], b = pts[(i + 1) % pts.count]
+            let dx = b.x - a.x, dy = b.y - a.y, l = max(1e-5, sqrt(dx * dx + dy * dy))
+            let nx = -dy / l * width / 2, ny = dx / l * width / 2
+            let s = Int32(v.count)
+            v += [SCNVector3(a.x - nx, a.y - ny, 0), SCNVector3(a.x + nx, a.y + ny, 0), SCNVector3(b.x - nx, b.y - ny, 0), SCNVector3(b.x + nx, b.y + ny, 0)]
+            idx += [s, s + 2, s + 1, s + 1, s + 2, s + 3]
+        }
+        let g = SCNGeometry(sources: [SCNGeometrySource(vertices: v)], elements: [SCNGeometryElement(indices: idx, primitiveType: .triangles)])
+        material.isDoubleSided = true
+        g.materials = [material]
+        return g
+    }
+
     /** A heart outline (in a unit box, centred) for the Heart style's opening and its glowing rim. */
     private static func heartPath(_ s: CGFloat) -> UIBezierPath {
         let p = UIBezierPath()
@@ -1169,10 +1193,16 @@ final class Stage3D {
                     rim = SCNNode(geometry: tor); rim.eulerAngles.x = .pi / 2
                     rim.position = SCNVector3(0, h / 2 + 0.02, 0.02)
                 } else {
-                    let path = Stage3D.heartPath(CGFloat(scale))
-                    let ring = UIBezierPath(cgPath: path.cgPath.copy(strokingWithWidth: 0.035, lineCap: .round, lineJoin: .round, miterLimit: 2))
-                    let shp = SCNShape(path: ring, extrusionDepth: 0.04); shp.materials = [glow]
-                    rim = SCNNode(geometry: shp)
+                    // Trace the heart's edge: from the middle, outward along each direction until leaving it.
+                    let unit = Stage3D.heartPath(1)
+                    var pts: [SCNVector3] = []
+                    for i in 0..<120 {
+                        let th = Double(i) / 120 * 2 * .pi
+                        var lo = 0.0, hi = 1.0
+                        for _ in 0..<18 { let m = (lo + hi) / 2; if unit.contains(CGPoint(x: cos(th) * m, y: sin(th) * m)) { lo = m } else { hi = m } }
+                        pts.append(SCNVector3(Float(cos(th) * lo) * scale, Float(sin(th) * lo) * scale, 0))
+                    }
+                    rim = SCNNode(geometry: Stage3D.ribbon(pts, width: 0.035, material: glow))
                     rim.position = SCNVector3(0, h / 2 + 0.02 - 0.02 * h, 0.03)
                 }
                 cardB.addChildNode(rim)
@@ -1236,7 +1266,7 @@ final class Stage3D {
         switch p { case .hold(let kk, _): k = kk; v = 0; case .move(let kk, let vv): k = kk; v = vv }
         let nx = min(images.count - 1, k + 1)
         let barV = Float(v) * 1.08 - 0.04                    // the bar's place, top to bottom of the photo
-        let a = sheetMaterial(k, ratio: cw / ch, gloss: true), b = sheetMaterial(nx, ratio: cw / ch, gloss: true)
+        let a = sheetMaterial(k, ratio: cw / ch, gloss: false), b = sheetMaterial(nx, ratio: cw / ch, gloss: false)
         let geo = sheet(w: w, h: h, cols: 1, rows: 200, a: a, b: b, move: { _, _ in SCNVector3Zero }, pick: { _, vv in v > 0 && vv < barV ? 1 : 0 })
         let photoNode = SCNNode(geometry: geo); photoNode.eulerAngles.x = -.pi / 2; photoNode.position = SCNVector3(0, 0.125, 0)
         bed.addChildNode(photoNode)
@@ -1245,7 +1275,7 @@ final class Stage3D {
             let gm = SCNMaterial(); gm.lightingModel = .constant; gm.diffuse.contents = UIColor.black
             gm.emission.contents = UIColor(red: 0.75, green: 1, blue: 0.85, alpha: 1); bar.materials = [gm]
             let bn = SCNNode(geometry: bar); bn.position = SCNVector3(0, 0.13, -h / 2 + barV * h)
-            let light = SCNLight(); light.type = .omni; light.color = UIColor(red: 0.7, green: 1, blue: 0.85, alpha: 1); light.intensity = 900
+            let light = SCNLight(); light.type = .omni; light.color = UIColor(red: 0.7, green: 1, blue: 0.85, alpha: 1); light.intensity = 450
             light.attenuationStartDistance = 0.05; light.attenuationEndDistance = 0.9
             bn.light = light
             bed.addChildNode(bn)

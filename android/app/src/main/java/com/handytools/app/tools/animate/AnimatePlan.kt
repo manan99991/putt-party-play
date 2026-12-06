@@ -36,7 +36,8 @@ object AnimatePlan {
         DUST("dust", "Dust", "Crumbles away like dust", Group.FUN);
 
         /** Drawn as a real lit 3D scene (camera, lights, shadows, solid objects) rather than a flat transition. */
-        val is3D get() = this in setOf(CUBE, FLIPBOOK, CARD_FLIP, DOORS, CAROUSEL, POLAROID)
+        val is3D get() = this in setOf(CUBE, FLIPBOOK, CARD_FLIP, DOORS, CAROUSEL, POLAROID, PAGE_TURN, SHATTER, FILM_STRIP, FOLD,
+            PIXELATE, BLINDS, KEN_BURNS, CROSSFADE, WHOOSH, ZOOM_PULSE, SLIDE, LIGHT_LEAK, RIPPLE, SWIRL, IRIS, HEART, DUST, GLITCH, COPY_MACHINE)
 
         companion object { fun of(id: String) = entries.firstOrNull { it.id == id } }
     }
