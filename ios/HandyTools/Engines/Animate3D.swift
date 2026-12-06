@@ -828,8 +828,11 @@ final class Stage3D {
         let handler = VNImageRequestHandler(cgImage: cg)
         guard (try? handler.perform([req])) != nil, let r = req.results?.first,
               let maskPB = try? r.generateScaledMaskForImage(forInstances: r.allInstances, from: handler) else { return (nil, img) }
-        let src = CIImage(cgImage: cg), mask = CIImage(cvPixelBuffer: maskPB)
-        let ci = CIContext()
+        let src = CIImage(cgImage: cg)
+        // The mask is plain coverage, not a colour picture: read it with no colour space (as sRGB it asks the GPU for a
+        // one-channel sRGB format some GPUs don't have — the simulator's Metal stops on it).
+        let mask = CIImage(cvPixelBuffer: maskPB, options: [.colorSpace: NSNull()])
+        let ci = CIContext(options: [.workingColorSpace: CGColorSpace(name: CGColorSpace.extendedLinearSRGB)!])
         // Tiny or near-full masks aren't a subject worth lifting.
         let cover = mask.applyingFilter("CIAreaAverage", parameters: [kCIInputExtentKey: CIVector(cgRect: mask.extent)])
         var px = [UInt8](repeating: 0, count: 4)
