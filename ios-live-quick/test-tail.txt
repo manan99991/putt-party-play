@@ -1,40 +1,40 @@
-2026-12-06 20:42:18.319773+0000 HandyTools[14949:107878] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 20:42:18.490826+0000 HandyTools[14949:121542] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 20:42:18.576500+0000 HandyTools[14949:107878] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.VoiceFXTests testTheNewVoicesDoWhatTheySay]' passed (1.694 seconds).
-Test Suite 'VoiceFXTests' passed at 2026-12-06 20:42:18.638.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 5.880 (5.883) seconds
-Test Suite 'VorbisAudioTests' started at 2026-12-06 20:42:18.639.
-Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' started.
-2026-12-06 20:42:18.728422+0000 HandyTools[14949:52893] Does not look like an opus file.
-2026-12-06 20:42:18.753235+0000 HandyTools[14949:52893] Does not look like an opus file.
-Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' passed (0.133 seconds).
-Test Suite 'VorbisAudioTests' passed at 2026-12-06 20:42:18.773.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.133 (0.135) seconds
-Test Suite 'WarpPunchTests' started at 2026-12-06 20:42:18.774.
-Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' started.
-Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' passed (0.011 seconds).
-Test Suite 'WarpPunchTests' passed at 2026-12-06 20:42:18.787.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.011 (0.013) seconds
-Test Suite 'WifiTests' started at 2026-12-06 20:42:18.788.
-Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' started.
-Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' started.
-Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' started.
-Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.080 seconds).
-Test Suite 'WifiTests' passed at 2026-12-06 20:42:18.878.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.086 (0.090) seconds
-Test Suite 'WorkClockTests' started at 2026-12-06 20:42:18.879.
-Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
-Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.017 seconds).
-Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
-Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.003 seconds).
-Test Suite 'WorkClockTests' passed at 2026-12-06 20:42:18.902.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.021 (0.023) seconds
-Test Suite 'HandyToolsTests.xctest' passed at 2026-12-06 20:42:18.904.
-	 Executed 821 tests, with 31 tests skipped and 0 failures (0 unexpected) in 961.849 (967.010) seconds
-Test Suite 'Selected tests' passed at 2026-12-06 20:42:19.071.
-	 Executed 821 tests, with 31 tests skipped and 0 failures (0 unexpected) in 961.849 (967.181) seconds
-2026-12-06 20:42:38.709789+0000 HandyToolsUITests-Runner[44649:127929] [Default] Running tests...
-objc[44649]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.VOIPnO/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x105840398) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.VOIPnO/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x105978310). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     0.14s Set Up
+    t =     0.14s Open com.tenzy.toolkit
+    t =     0.14s     Launch com.tenzy.toolkit
+    t =     0.14s         Terminate com.tenzy.toolkit:52390
+2026-12-06 20:51:46.759 xcodebuild[4151:19101] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 20:51:46.759 xcodebuild[4151:19101] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    11.20s         Setting up automation session
+    t =    20.46s         Wait for com.tenzy.toolkit to idle
+    t =    32.49s Waiting 30.0s for "tool-camera" Button to exist
+    t =    33.54s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-camera" Button`
+    t =    33.54s         Checking existence of `"tool-camera" Button`
+    t =    34.55s Checking existence of `"tool-camera" Button`
+    t =    34.61s Find the "tool-camera" Button
+    t =    36.55s Tap "tool-camera" Button
+    t =    36.55s     Wait for com.tenzy.toolkit to idle
+    t =    36.56s     Find the "tool-camera" Button
+    t =    36.60s     Check for interrupting elements affecting "tool-camera" Button
+    t =    36.81s     Synthesize event
+    t =    37.20s     Wait for com.tenzy.toolkit to idle
+    t =    37.99s Checking existence of `Button (First Match)`
+    t =    38.06s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testPhotoStudioTakesAPhoto]' passed (39.032 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPostAVideoGoesStraightToThePlatformPicked]' started.
+    t =     0.00s Start Test at 2026-12-06 20:52:24.019
+    t =     0.09s Set Up
+    t =     0.09s Open com.tenzy.toolkit
+    t =     0.09s     Launch com.tenzy.toolkit
+    t =     0.10s         Terminate com.tenzy.toolkit:60477
+2026-12-06 20:52:25.222 xcodebuild[4151:19101] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 20:52:25.222 xcodebuild[4151:19101] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.87s         Setting up automation session
+    t =    13.95s         Wait for com.tenzy.toolkit to idle
+    t =    19.95s Checking existence of `"post-open" Button`
+    t =    23.43s Checking existence of `"post-open" Button`
+    t =    25.59s Checking existence of `"post-open" Button`
+    t =    27.64s Checking existence of `"post-open" Button`
+    t =    29.70s Checking existence of `"post-open" Button`
+    t =    31.72s Checking existence of `"post-open" Button`
+    t =    33.78s Checking existence of `"post-open" Button`
+    t =    35.82s Checking existence of `"post-open" Button`
