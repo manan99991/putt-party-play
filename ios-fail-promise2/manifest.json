@@ -5,184 +5,358 @@
         "configurationName" : "Test Scheme Action",
         "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
         "deviceName" : "iPhone 18 Pro",
-        "exportedFileName" : "C0904323-E25B-4D0B-B970-12A3AAD7307D",
+        "exportedFileName" : "A1128131-1160-4DD2-A2A3-5761612E197D.png",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "UI Snapshot 2026-12-06 at 07.02.55 AM",
-        "timestamp" : 1796540575.271
+        "suggestedHumanReadableName" : "after a video_0_66A3D289-CDAC-4C43-AEF0-B9AD1C71B717.png",
+        "timestamp" : 1796548293.049
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
         "deviceName" : "iPhone 18 Pro",
-        "exportedFileName" : "9C816455-B2D5-4313-944C-52B884CC6D58",
+        "exportedFileName" : "7B98A20B-F6A7-4A9E-AB62-4227432019EA.txt",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Synthesized Event 2026-12-06 at 07.02.55 AM",
-        "timestamp" : 1796540575.742
+        "suggestedHumanReadableName" : "Debug description for `\"video-header\" Any`_0_BB752488-2CB2-4C57-9DAA-5BD6E3245378.txt",
+        "timestamp" : 1796548291.035
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
         "deviceName" : "iPhone 18 Pro",
-        "exportedFileName" : "DC315368-6F30-4585-8F99-4A1137AE6B1D",
+        "exportedFileName" : "75899233-87D7-44C4-982E-BB8D335A07E0.txt",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "UI Snapshot 2026-12-06 at 07.02.52 AM",
-        "timestamp" : 1796540572.355
+        "suggestedHumanReadableName" : "Debug description for `\"video-header\" Any`_0_9A5B021A-8627-4668-8B81-0C0F79E9B46F.txt",
+        "timestamp" : 1796548289.903
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
         "deviceName" : "iPhone 18 Pro",
-        "exportedFileName" : "487CBD06-1C8A-44F4-8D40-605970BEC8C7",
+        "exportedFileName" : "DCC0DAB1-D04E-497F-A2B7-61D0D6B56134.txt",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Synthesized Event 2026-12-06 at 07.02.52 AM",
-        "timestamp" : 1796540572.963
+        "suggestedHumanReadableName" : "Debug description for `\"video-header\" Any`_0_6F8546AC-D7E3-483D-92C4-6303630F87E5.txt",
+        "timestamp" : 1796548288.906
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
         "deviceName" : "iPhone 18 Pro",
-        "exportedFileName" : "75F98EE8-E336-41D5-A1AF-FFA70A6F8968.txt",
+        "exportedFileName" : "F786B725-79AC-4D92-B685-61EAF79763C4.txt",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"seed-done\" Any`_0_6D6B1638-26C5-44FB-9C0C-5326B2F930A5.txt",
-        "timestamp" : 1796540570.966
+        "suggestedHumanReadableName" : "Debug description for `\"video-header\" Any`_0_6A848A45-B3DF-4AD4-AD95-9AD2D9B6B735.txt",
+        "timestamp" : 1796548288.101
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
         "deviceName" : "iPhone 18 Pro",
-        "exportedFileName" : "92CAF245-F215-460E-AE20-3117E483599D.txt",
+        "exportedFileName" : "B8227175-94B1-4933-8877-91D2FB18CBEF.txt",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"seed-done\" Any`_0_AA4AFE34-5551-4E28-A1C9-D5D1F9B161B8.txt",
-        "timestamp" : 1796540569.886
+        "suggestedHumanReadableName" : "Debug description for `\"video-header\" Any`_0_2D083D1F-4C4B-4AB4-96E5-3F1DE320B006.txt",
+        "timestamp" : 1796548286.874
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
         "deviceName" : "iPhone 18 Pro",
-        "exportedFileName" : "91945D1F-2494-4ACC-8FF6-CF6A1D843BB1.txt",
+        "exportedFileName" : "1A43A8A9-D33E-4D2E-8F63-441495C88E6A.txt",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"seed-done\" Any`_0_BA98853E-D7C8-48E0-8C36-51104EC69D0C.txt",
-        "timestamp" : 1796540568.659
+        "suggestedHumanReadableName" : "Debug description for `\"video-header\" Any`_0_8245B94C-857F-42B1-B588-5A9D244E92B8.txt",
+        "timestamp" : 1796548285.947
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
         "deviceName" : "iPhone 18 Pro",
-        "exportedFileName" : "11F492E3-E076-4CCC-BE80-106DF467630F.txt",
+        "exportedFileName" : "9178F241-1769-47DE-9EAE-71217D7253EE.txt",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"seed-done\" Any`_0_CC647B01-ADF5-42BA-A52C-D3283A983DA5.txt",
-        "timestamp" : 1796540566.893
+        "suggestedHumanReadableName" : "Debug description for `\"video-header\" Any`_0_A78D9A40-DA8A-4B0E-A7E7-57DC3FEFB6BA.txt",
+        "timestamp" : 1796548284.923
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
         "deviceName" : "iPhone 18 Pro",
-        "exportedFileName" : "09B1BD16-488B-4548-92CC-72E6F6EE4DFE.txt",
+        "exportedFileName" : "654ADC61-6DCB-4FF9-8BBC-1DBDC45A406F",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"seed-done\" Any`_0_F5C5EF7B-0C39-4D78-BC3E-8B41576CA2AD.txt",
-        "timestamp" : 1796540566.007
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-06 at 09.11.23 AM",
+        "timestamp" : 1796548283.356
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
         "deviceName" : "iPhone 18 Pro",
-        "exportedFileName" : "44DD36F3-5024-48C3-985D-8E03FCBACBBF.txt",
+        "exportedFileName" : "8D99ECFF-086D-4ADC-B8EF-B19F31F6D851",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"seed-done\" Any`_0_3E69BEAB-9B04-4342-B28A-F392468E424A.txt",
-        "timestamp" : 1796540565.009
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-06 at 09.11.23 AM",
+        "timestamp" : 1796548283.668
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
         "deviceName" : "iPhone 18 Pro",
-        "exportedFileName" : "9CBCDA68-4D4D-4566-A81C-5EAF46BBC80A.txt",
+        "exportedFileName" : "21E0C950-F082-496D-843B-0A1AD7967695",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"seed-done\" Any`_0_F45603C5-AC35-4BB2-95A8-6FCEE84EEEC2.txt",
-        "timestamp" : 1796540563.856
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-06 at 09.11.21 AM",
+        "timestamp" : 1796548281.898
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
         "deviceName" : "iPhone 18 Pro",
-        "exportedFileName" : "989BDF5F-0578-4D3D-9118-2BF8002DEBE9.txt",
+        "exportedFileName" : "410C69B2-FE9F-471E-8515-5B0F21166F90",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"seed-done\" Any`_0_2FF70E43-822F-479F-9D92-B8C2AD613329.txt",
-        "timestamp" : 1796540563
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-06 at 09.11.22 AM",
+        "timestamp" : 1796548282.228
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
         "deviceName" : "iPhone 18 Pro",
-        "exportedFileName" : "A1037F12-0864-4CBF-B4BD-AEE79F9D82CE.txt",
+        "exportedFileName" : "3EA8C73E-3F56-4081-BD75-592D9A65B7E0",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"seed-done\" Any`_0_5E509150-EE05-4A80-84B2-8A7F2C1B32A3.txt",
-        "timestamp" : 1796540561.994
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-06 at 09.11.21 AM",
+        "timestamp" : 1796548281.373
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
         "deviceName" : "iPhone 18 Pro",
-        "exportedFileName" : "B044C1E1-A47E-498D-9D54-9A6218A88C14.txt",
+        "exportedFileName" : "ED974D10-AC66-4B5A-9F82-3559E29F10FE",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"seed-done\" Any`_0_A7B21768-2805-49EE-A386-BA0C953D5E28.txt",
-        "timestamp" : 1796540560.938
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-06 at 09.11.21 AM",
+        "timestamp" : 1796548281.7
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
         "deviceName" : "iPhone 18 Pro",
-        "exportedFileName" : "B63B7300-354B-4992-8500-B6047187506D.txt",
+        "exportedFileName" : "7463FB5E-1A74-4A7B-8521-5F7736D81DF2",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"seed-done\" Any`_0_96919B30-6D63-479C-A843-36B43E3A59FE.txt",
-        "timestamp" : 1796540559.821
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-06 at 09.11.18 AM",
+        "timestamp" : 1796548278.34
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
         "deviceName" : "iPhone 18 Pro",
-        "exportedFileName" : "84E06F7D-8DF5-44AF-9D65-FE1732E38612.txt",
+        "exportedFileName" : "FEBEC8AA-50FB-47B5-AE93-2337693A076E",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"seed-done\" Any`_0_D80CA1E2-A6AE-4834-AB69-99E0FA6BE3CF.txt",
-        "timestamp" : 1796540558.936
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-06 at 09.11.18 AM",
+        "timestamp" : 1796548278.648
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
         "deviceName" : "iPhone 18 Pro",
-        "exportedFileName" : "87FCC61D-B185-43CC-BFBE-355B8E6E9586.txt",
+        "exportedFileName" : "1F2C777E-EE06-456F-8D45-C6352A495D7E",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"seed-done\" Any`_0_BAFF875D-38C8-4784-B8DC-B195282FD489.txt",
-        "timestamp" : 1796540557.861
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-06 at 09.11.11 AM",
+        "timestamp" : 1796548271.64
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
         "deviceName" : "iPhone 18 Pro",
-        "exportedFileName" : "79E139F0-BCDB-4542-B549-628ADAA35776.txt",
+        "exportedFileName" : "0513FB0D-C67D-49F7-BDC8-6AA5AF84AB92",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `\"seed-done\" Any`_0_E4FFACB6-CAAB-4189-8AD3-7B1D86DD724F.txt",
-        "timestamp" : 1796540557.008
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-06 at 09.11.12 AM",
+        "timestamp" : 1796548272.097
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
         "deviceName" : "iPhone 18 Pro",
-        "exportedFileName" : "ADB725A9-C58A-4F03-B50E-95EA8B855FAC.mp4",
+        "exportedFileName" : "8B87A6AF-DA2D-4106-90C7-32E3CAEA5180.png",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Screen Recording 2026-12-06 at 07.01.43 AM.mp4",
-        "timestamp" : 1796540503.772
+        "suggestedHumanReadableName" : "after a photo_0_4406A9D7-2D94-4517-8BC0-39BA0F57D83F.png",
+        "timestamp" : 1796548271.191
       },
       {
         "configurationName" : "Test Scheme Action",
         "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
         "deviceName" : "iPhone 18 Pro",
-        "exportedFileName" : "C7DC8AA2-1611-4E74-B1AC-9D5F91028AA4.txt",
-        "isAssociatedWithFailure" : true,
-        "suggestedHumanReadableName" : "Spindump_0_E377DAB7-F7FD-4636-ACC8-A3022B7B1392.txt",
-        "timestamp" : 1796540798.388
+        "exportedFileName" : "C85400E1-754B-40B5-8EEB-4281775B3D21.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "App UI hierarchy for com.tenzy_0_04D76BF4-3A28-4E7A-9FBC-342578D29344.toolkit",
+        "timestamp" : 1796548269.126
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "664B40F0-519D-41FC-BBDD-161CBA1CB76B",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-12-06 at 09.11.09 AM",
+        "timestamp" : 1796548269.127
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "A46CFD67-2F44-4AC8-93CE-AE1A2298145E.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `\"guide-suggested\" Any`_0_55ECF5D1-BCB7-4AD7-953C-D061D2A32759.txt",
+        "timestamp" : 1796548220.637
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "C82845D4-CACC-4295-8002-059D2A76B4D6",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-06 at 09.09.53 AM",
+        "timestamp" : 1796548193.301
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "FA58D0CC-9AB9-4F78-A43C-FE3CDEBA2930",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-06 at 09.09.41 AM",
+        "timestamp" : 1796548181.881
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "EB66E631-288F-4589-87CD-8CA133D14F4E",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-06 at 09.09.39 AM",
+        "timestamp" : 1796548179.29
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "1652D2F2-246A-4453-84D5-7AD5E8B267AE",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-06 at 09.09.34 AM",
+        "timestamp" : 1796548174.389
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "72A9769B-4F64-44DC-A9ED-07FA8B35137D.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-06 at 09.08.46 AM.mp4",
+        "timestamp" : 1796548126.704
       }
     ],
-    "testIdentifier" : "PromiseTests/testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame()",
-    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsUITests/PromiseTests/testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame"
+    "testIdentifier" : "PromiseTests/testHomeCameraTakesAPhotoOrAVideo()",
+    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsUITests/PromiseTests/testHomeCameraTakesAPhotoOrAVideo"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "8D8B01F6-3F0D-4E60-91CD-416E4735BCED.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "keep-share round 1 — after closing_0_E8E0D97B-4D57-4709-8F4B-B853E8478DA5.png",
+        "timestamp" : 1796548371.808
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "739D31A5-F0A4-4C8D-A6FD-7BC2E1EEC58B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "keep-share round 1 — share open_0_51987586-2E64-4F60-B475-3D851E43D496.png",
+        "timestamp" : 1796548356.016
+      }
+    ],
+    "testIdentifier" : "PromiseTests/testKeepShareKeepsDone()",
+    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsUITests/PromiseTests/testKeepShareKeepsDone"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "A4F1B215-1611-44EA-BD5F-6E9EC3CA9E9D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "table-xlsx round 2 — after closing_0_B030EF77-0577-459E-87E1-E639C59E51E6.png",
+        "timestamp" : 1796548849.329
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "A1962F0E-33E8-4957-B484-E8501D4AB3FC.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "table-xlsx round 2 — share open_0_A5D5AF4C-6435-4471-A0B5-AB4172AFFEA1.png",
+        "timestamp" : 1796548827.357
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "E012F992-4DCF-44B4-9ABC-F3B4A0804541.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "table-csv round 2 — after closing_0_F4024546-98FF-4B96-B529-DF29C0903F56.png",
+        "timestamp" : 1796548817.121
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "FB1597ED-775A-4726-B0D8-8F976A7F95B0.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "table-csv round 2 — share open_0_8D0D674F-7F34-4D5B-AB4A-A627732847DD.png",
+        "timestamp" : 1796548801.984
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "83E02A16-57B1-4922-92F1-8FF0D5FA4C31.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "table-xlsx round 1 — after closing_0_23596F47-6EF0-48A2-A390-0CD5884DBFE5.png",
+        "timestamp" : 1796548796.584
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "7BDE78DC-2280-4288-9D12-9A3A61BE99E3.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "table-xlsx round 1 — share open_0_66E42A26-8F98-4B2B-B76F-DD4837BF7BD4.png",
+        "timestamp" : 1796548773.78
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "A2CD759F-1A1F-4FB5-A77F-96C9DBE02D70.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "table-csv round 1 — after closing_0_7B46BC8A-B198-4811-A0C8-8291A6705071.png",
+        "timestamp" : 1796548763.048
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "0C868697-06DA-42B8-B4C2-8CC1270B84F5.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "table-csv round 1 — share open_0_56337B8B-8EE0-4140-8802-69B94D4AFA66.png",
+        "timestamp" : 1796548747.896
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "92C0D8C6-A266-4A5D-B516-2A1CE91FDCCC.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "table result_0_1A0AB7AA-2DCF-4A76-83E0-6D06169E67A1.png",
+        "timestamp" : 1796548731.363
+      }
+    ],
+    "testIdentifier" : "PromiseTests/testTableResultStaysOnScreenThroughTheShareSheet()",
+    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsUITests/PromiseTests/testTableResultStaysOnScreenThroughTheShareSheet"
   }
 ]
