@@ -1,40 +1,40 @@
-    t =    57.98s         Find the "smartrun-test-heavyVideos" Button
-    t =    58.11s         Computed hit point {201, 694} after scrolling to visible
-    t =    58.42s     Wait for com.tenzy.toolkit to idle
-    t =    58.44s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =    58.63s Checking existence of `"smartruns-note" StaticText`
-    t =    68.91s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =    69.10s Checking existence of `"smartruns-note" StaticText`
-    t =    79.40s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =    79.73s Checking existence of `"smartruns-note" StaticText`
-    t =    90.19s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =    90.55s Checking existence of `"smartruns-note" StaticText`
-    t =   100.78s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   101.02s Checking existence of `"smartruns-note" StaticText`
-    t =   111.22s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   111.40s Checking existence of `"smartruns-note" StaticText`
-    t =   121.63s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   121.82s Checking existence of `"smartruns-note" StaticText`
-    t =   132.08s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   132.31s Checking existence of `"smartruns-note" StaticText`
-    t =   142.51s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   142.72s Checking existence of `"smartruns-note" StaticText`
-    t =   153.02s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   153.39s Checking existence of `"smartruns-note" StaticText`
-    t =   163.73s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   163.95s Checking existence of `"smartruns-note" StaticText`
-    t =   174.19s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   174.41s Checking existence of `"smartruns-note" StaticText`
-    t =   184.72s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   184.93s Checking existence of `"smartruns-note" StaticText`
-    t =   195.16s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   195.59s Checking existence of `"smartruns-note" StaticText`
-    t =   205.81s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   206.03s Checking existence of `"smartruns-note" StaticText`
-    t =   216.27s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   216.65s Checking existence of `"smartruns-note" StaticText`
-    t =   226.91s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   227.15s Checking existence of `"smartruns-note" StaticText`
-    t =   237.39s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   268.46s Checking existence of `"smartrun-check-heavyVideos" Button` (retry 1)
-    t =   299.50s Checking existence of `"smartrun-check-heavyVideos" Button` (retry 2)
+    t =   109.05s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =   109.05s         Checking existence of `"ActivityListView" Other`
+    t =   109.14s         Capturing element debug description
+    t =   110.07s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =   110.07s         Checking existence of `"ActivityListView" Other`
+    t =   110.17s         Capturing element debug description
+    t =   111.07s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =   111.07s         Checking existence of `"ActivityListView" Other`
+    t =   111.17s         Capturing element debug description
+    t =   112.07s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =   112.07s         Checking existence of `"ActivityListView" Other`
+    t =   112.16s         Capturing element debug description
+    t =   113.07s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =   113.07s         Checking existence of `"ActivityListView" Other`
+    t =   113.19s         Capturing element debug description
+    t =   114.03s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =   114.03s         Checking existence of `"ActivityListView" Other`
+    t =   114.10s         Capturing element debug description
+    t =   114.10s     Checking existence of `"ActivityListView" Other`
+    t =   114.17s Collecting debug information to assist test failure triage
+    t =   114.17s     Requesting snapshot of accessibility hierarchy for app with pid 33258
+DIAG| share sheet still open after close attempt 1 (table-xlsx)
+    t =   114.34s Checking existence of `Button (First Match)`
+    t =   114.35s Find the Button (First Match)
+    t =   114.40s Swipe down Target Application 'com.tenzy.toolkit'
+    t =   114.40s     Wait for com.tenzy.toolkit to idle
+    t =   114.40s     Find the Target Application 'com.tenzy.toolkit'
+    t =   114.48s     Check for interrupting elements affecting "Tenzy" Application
+    t =   114.56s     Synthesize event
+    t =   115.00s     Wait for com.tenzy.toolkit to idle
+    t =   115.01s Waiting 6.0s for "ActivityListView" Other to not exist
+    t =   116.04s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =   116.04s         Checking existence of `"ActivityListView" Other`
+    t =   116.15s         Capturing element debug description
+    t =   117.07s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =   117.07s         Checking existence of `"ActivityListView" Other`
+    t =   117.18s         Capturing element debug description
+    t =   118.01s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =   118.02s         Checking existence of `"ActivityListView" Other`
+    t =   118.10s         Capturing element debug description
