@@ -1,40 +1,40 @@
-    t =    43.44s Find the "fx-funny-sunglasses" Button
-    t =    43.49s Find the Window (First Match)
-    t =    43.50s Swipe down Target Application 'com.tenzy.toolkit'
-    t =    43.50s     Wait for com.tenzy.toolkit to idle
-    t =    43.50s     Find the Target Application 'com.tenzy.toolkit'
-    t =    43.55s     Check for interrupting elements affecting "Tenzy" Application
-    t =    43.60s     Synthesize event
-    t =    44.03s     Wait for com.tenzy.toolkit to idle
-    t =    44.03s Checking existence of `"fx-funny-sunglasses" Button`
-    t =    44.06s Find the "fx-funny-sunglasses" Button
-    t =    44.13s Find the "fx-funny-sunglasses" Button
-    t =    44.19s Find the Window (First Match)
-    t =    44.20s Swipe down Target Application 'com.tenzy.toolkit'
-    t =    44.20s     Wait for com.tenzy.toolkit to idle
-    t =    44.21s     Find the Target Application 'com.tenzy.toolkit'
-    t =    44.25s     Check for interrupting elements affecting "Tenzy" Application
-    t =    44.29s     Synthesize event
-    t =    44.72s     Wait for com.tenzy.toolkit to idle
-    t =    44.72s Checking existence of `"fx-funny-sunglasses" Button`
-    t =    44.75s Find the "fx-funny-sunglasses" Button
-    t =    44.83s Find the "fx-funny-sunglasses" Button
-    t =    44.87s Find the Window (First Match)
-    t =    44.87s Swipe down Target Application 'com.tenzy.toolkit'
-    t =    44.87s     Wait for com.tenzy.toolkit to idle
-    t =    44.88s     Find the Target Application 'com.tenzy.toolkit'
-    t =    44.92s     Check for interrupting elements affecting "Tenzy" Application
-    t =    44.96s     Synthesize event
-    t =    45.39s     Wait for com.tenzy.toolkit to idle
-    t =    45.39s Checking existence of `"fx-funny-sunglasses" Button`
-    t =    45.42s Find the "fx-funny-sunglasses" Button
-    t =    46.51s Tap "fx-funny-sunglasses" Button
-    t =    46.51s     Wait for com.tenzy.toolkit to idle
-    t =    46.51s     Find the "fx-funny-sunglasses" Button
-    t =    46.54s     Check for interrupting elements affecting "fx-funny-sunglasses" Button
-    t =    46.59s     Synthesize event
-    t =    46.63s         Scroll element to visible
-    t =    46.64s         Find the "fx-funny-sunglasses" Button
-    t =    46.69s         Computed hit point {185, 583.829833984375} after scrolling to visible
-    t =    46.98s     Wait for com.tenzy.toolkit to idle
-    t =    46.99s Waiting 4.0s for "fx-tab-music" Button to exist
+2026-12-06 17:55:04.815163+0000 HandyTools[5147:35953] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+Test Case '-[HandyToolsTests.EngineTests testAudioCleanFileProducesPlayableResult]' passed (0.716 seconds).
+Test Case '-[HandyToolsTests.EngineTests testAudioCleanGateAttenuatesQuietKeepsLoud]' started.
+Test Case '-[HandyToolsTests.EngineTests testAudioCleanGateAttenuatesQuietKeepsLoud]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.EngineTests testAudioCleanHandlesRecordingsLongerThanHalfAnHour]' started.
+2026-12-06 17:55:08.120101+0000 HandyTools[5147:34913] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-06 17:55:08.120368+0000 HandyTools[5147:34913] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-06 17:55:08.120520+0000 HandyTools[5147:34913] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-06 17:55:08.120581+0000 HandyTools[5147:34913] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-06 17:55:08.123522+0000 HandyTools[5147:34913] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 17:55:08.123645+0000 HandyTools[5147:34913] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 17:55:08.126038+0000 HandyTools[5147:35949] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 17:55:08.126319+0000 HandyTools[5147:35949] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 17:55:09.971335+0000 HandyTools[5147:32444] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-06 17:55:09.971567+0000 HandyTools[5147:32444] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-06 17:55:09.971720+0000 HandyTools[5147:32444] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-06 17:55:09.971795+0000 HandyTools[5147:32444] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-06 17:55:09.976055+0000 HandyTools[5147:32444] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 17:55:09.976231+0000 HandyTools[5147:32444] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 17:55:09.981899+0000 HandyTools[5147:35953] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 17:55:09.982025+0000 HandyTools[5147:35953] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 17:55:11.727402+0000 HandyTools[5147:33579] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 17:55:11.916090+0000 HandyTools[5147:31464] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 17:55:11.987586+0000 HandyTools[5147:34913] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 17:55:13.008018+0000 HandyTools[5147:31449] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 17:55:13.378119+0000 HandyTools[5147:28022] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 17:55:20.847318+0000 HandyTools[5147:32469] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 17:55:21.489158+0000 HandyTools[5147:32469] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 17:55:21.596110+0000 HandyTools[5147:34913] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 17:55:22.130377+0000 HandyTools[5147:32469] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 17:55:27.340042+0000 HandyTools[5147:33579] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 17:55:27.429021+0000 HandyTools[5147:34913] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 17:55:28.059481+0000 HandyTools[5147:34913] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 17:55:28.969092+0000 HandyTools[5147:33579] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 17:55:34.128953+0000 HandyTools[5147:33579] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 17:55:34.214671+0000 HandyTools[5147:33579] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 17:55:34.274644+0000 HandyTools[5147:34913] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 17:55:34.951116+0000 HandyTools[5147:34913] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 17:55:35.567397+0000 HandyTools[5147:33579] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 17:55:35.656453+0000 HandyTools[5147:34913] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
