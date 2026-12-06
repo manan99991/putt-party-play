@@ -1,33 +1,33 @@
-    t =    15.80s         Checking existence of `"welcome-documents" Any`
-    t =    16.02s Find the "welcome-start" Any
-    t =    16.16s Tap "welcome-documents" Any
-    t =    16.16s     Wait for com.tenzy.toolkit to idle
-    t =    16.16s     Find the "welcome-documents" Any
-    t =    16.19s     Check for interrupting elements affecting "welcome-documents" Button
-    t =    16.38s     Synthesize event
-    t =    16.69s     Wait for com.tenzy.toolkit to idle
-    t =    21.04s Tap "welcome-start" Any
-    t =    21.04s     Wait for com.tenzy.toolkit to idle
-    t =    21.15s     Find the "welcome-start" Any
-    t =    21.21s     Check for interrupting elements affecting "welcome-start" Button
-    t =    21.39s     Synthesize event
-    t =    21.71s     Wait for com.tenzy.toolkit to idle
-    t =    21.95s Waiting 15.0s for "home-tool-pdfsign" Any to exist
-    t =    23.00s     Checking `Expect predicate `existsNoRetry == 1` for object "home-tool-pdfsign" Any`
-    t =    23.00s         Checking existence of `"home-tool-pdfsign" Any`
-    t =    24.13s Find the "home-tool-pdfsign" Any
-    t =    24.19s Checking existence of `"Set up once" StaticText`
-    t =    24.21s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testWelcomeIsOneScreenAndOpensTheChosenTab]' passed (24.485 seconds).
-Test Suite 'PromiseTests' failed at 2026-12-06 06:35:57.846.
-	 Executed 15 tests, with 1 failure (0 unexpected) in 1391.221 (1391.268) seconds
-Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-06 06:35:57.851.
-	 Executed 15 tests, with 1 failure (0 unexpected) in 1391.221 (1391.273) seconds
-Test Suite 'Selected tests' failed at 2026-12-06 06:35:57.851.
-	 Executed 15 tests, with 1 failure (0 unexpected) in 1391.221 (1391.274) seconds
-2026-12-06 06:37:22.512 xcodebuild[6380:25349] [MT] IDETestOperationsObserverDebug: 1506.537 elapsed -- Testing started completed.
-2026-12-06 06:37:22.512 xcodebuild[6380:25349] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-06 06:37:22.512 xcodebuild[6380:25349] [MT] IDETestOperationsObserverDebug: 1506.540 sec, +1506.540 sec -- end
+    t =   105.29s Checking existence of `"smartruns-note" StaticText`
+    t =   115.54s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   115.78s Checking existence of `"smartruns-note" StaticText`
+    t =   126.01s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   126.23s Checking existence of `"smartruns-note" StaticText`
+    t =   136.49s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   136.67s Checking existence of `"smartruns-note" StaticText`
+    t =   146.86s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   147.05s Checking existence of `"smartruns-note" StaticText`
+    t =   157.27s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   157.46s Checking existence of `"smartruns-note" StaticText`
+    t =   167.68s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   167.87s Checking existence of `"smartruns-note" StaticText`
+    t =   178.08s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   178.24s Checking existence of `"smartruns-note" StaticText`
+    t =   188.44s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   219.50s Checking existence of `"smartrun-check-heavyVideos" Button` (retry 1)
+    t =   250.52s Checking existence of `"smartrun-check-heavyVideos" Button` (retry 2)
+<unknown>:0: error: -[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame] : Failed to get matching snapshots: Timed out while evaluating UI query.
+    t =   334.11s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' failed (335.597 seconds).
+Test Suite 'PromiseTests' failed at 2026-12-06 06:50:27.983.
+	 Executed 1 test, with 1 failure (0 unexpected) in 335.597 (335.628) seconds
+Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-06 06:50:27.984.
+	 Executed 1 test, with 1 failure (0 unexpected) in 335.597 (335.630) seconds
+Test Suite 'Selected tests' failed at 2026-12-06 06:50:27.985.
+	 Executed 1 test, with 1 failure (0 unexpected) in 335.597 (335.638) seconds
+2026-12-06 06:52:34.228 xcodebuild[42629:126406] [MT] IDETestOperationsObserverDebug: 516.060 elapsed -- Testing started completed.
+2026-12-06 06:52:34.228 xcodebuild[42629:126406] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-06 06:52:34.228 xcodebuild[42629:126406] [MT] IDETestOperationsObserverDebug: 516.061 sec, +516.061 sec -- end
 
 Test session results, code coverage, and logs:
 	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
