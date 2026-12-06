@@ -1,40 +1,40 @@
-    t =    20.76s     Synthesize event
-    t =    20.97s         Scroll element to visible
-    t =    20.99s         Find the "protect-make" Button
-    t =    21.16s         Computed hit point {201, 694} after scrolling to visible
-    t =    21.47s     Wait for com.tenzy.toolkit to idle
-    t =    21.61s Waiting 5.0s for "protect-noprint" Switch to exist
-    t =    22.64s     Checking `Expect predicate `existsNoRetry == 1` for object "protect-noprint" Switch`
-    t =    22.64s         Checking existence of `"protect-noprint" Switch`
-    t =    22.74s Find the "protect-noprint" Switch
-    t =    23.02s Swipe up Target Application 'com.tenzy.toolkit'
-    t =    23.02s     Wait for com.tenzy.toolkit to idle
-    t =    23.02s     Find the Target Application 'com.tenzy.toolkit'
-    t =    23.07s     Check for interrupting elements affecting "Tenzy" Application
-    t =    23.13s     Synthesize event
-    t =    23.56s     Wait for com.tenzy.toolkit to idle
-    t =    24.27s Find the "protect-noprint" Switch
-    t =    24.37s Find the "protect-noprint" Switch
-    t =    24.45s Find the "protect-noprint" Switch
-    t =    24.53s Find the "protect-noprint" Switch
-    t =    24.61s Find the "protect-noprint" Switch
-    t =    24.69s Tap "protect-noprint" Switch[0.93, 0.50]
-    t =    24.69s     Wait for com.tenzy.toolkit to idle
-    t =    24.69s     Find the "protect-noprint" Switch
-    t =    24.75s     Check for interrupting elements affecting "protect-noprint" Switch
-    t =    24.81s     Synthesize event
-    t =    24.81s         Find the "protect-noprint" Switch
-    t =    24.87s         Find the "protect-noprint" Switch
-    t =    24.93s         Find the "protect-noprint" Switch
-    t =    25.29s     Wait for com.tenzy.toolkit to idle
-    t =    26.62s Find the "protect-noprint" Switch
-    t =    26.72s Find the "protect-noprint" Switch
-    t =    26.78s Waiting 5.0s for "protect-run" Button to exist
-    t =    27.82s     Checking `Expect predicate `existsNoRetry == 1` for object "protect-run" Button`
-    t =    27.82s         Checking existence of `"protect-run" Button`
-    t =    27.89s Find the "protect-run" Button
-    t =    27.94s Tap "protect-run" Button
-    t =    27.94s     Wait for com.tenzy.toolkit to idle
-    t =    27.95s     Find the "protect-run" Button
-    t =    28.01s     Check for interrupting elements affecting "protect-run" Button
-    t =    28.08s     Synthesize event
+    t =    24.71s         Capturing element debug description
+    t =    25.61s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-preview" Any`
+    t =    25.61s         Checking existence of `"celebrate-preview" Any`
+    t =    27.05s Find the "celebrate-preview" Any
+VIDEOFX| 1s: poster true loading false rendered true rolling false playing true item true status 2 wait - err AVFoundationErrorDomain -11800 NSOSStatusErrorDomain -12784 log - size 1080 t 0.0
+    t =    28.12s Find the "celebrate-preview" Other
+    t =    29.16s Find the "celebrate-preview" Other
+VIDEOFX| 3s: poster true loading false rendered true rolling false playing true item true status 2 wait - err AVFoundationErrorDomain -11800 NSOSStatusErrorDomain -12784 log - size 1080 t 0.0
+    t =    30.20s Find the "celebrate-preview" Other
+    t =    31.25s Find the "celebrate-preview" Other
+    t =    32.29s Find the "celebrate-preview" Other
+VIDEOFX| 6s: poster true loading false rendered true rolling false playing true item true status 2 wait - err AVFoundationErrorDomain -11800 NSOSStatusErrorDomain -12784 log - size 1080 t 0.0
+    t =    33.33s Find the "celebrate-preview" Other
+    t =    34.38s Find the "celebrate-preview" Other
+    t =    35.43s Find the "celebrate-preview" Other
+    t =    36.48s Find the "celebrate-preview" Other
+VIDEOFX| 10s: poster true loading false rendered true rolling false playing true item true status 2 wait - err AVFoundationErrorDomain -11800 NSOSStatusErrorDomain -12784 log - size 1080 t 0.0
+    t =    37.57s Find the "celebrate-preview" Other
+    t =    38.62s Find the "celebrate-preview" Other
+    t =    39.72s Find the "celebrate-preview" Other
+    t =    40.75s Find the "celebrate-preview" Other
+    t =    41.80s Find the "celebrate-preview" Other
+    t =    42.84s Find the "celebrate-preview" Other
+    t =    43.87s Find the "celebrate-preview" Other
+    t =    44.91s Find the "celebrate-preview" Other
+    t =    45.93s Find the "celebrate-preview" Other
+    t =    46.99s Find the "celebrate-preview" Other
+VIDEOFX| 20s: poster true loading false rendered true rolling true playing true item true status 1 wait - err - log - size 1024 t 1.0
+VIDEOFX| moving at 20s: poster true loading false rendered true rolling true playing true item true status 1 wait - err - log - size 1024 t 1.0
+    t =    47.02s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testVideoEffectsPreviewIsNeverABlackBox]' passed (47.310 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' started.
+    t =     0.00s Start Test at 2026-12-06 03:33:07.004
+    t =     0.04s Set Up
+    t =     0.04s Open com.tenzy.toolkit
+    t =     0.04s     Launch com.tenzy.toolkit
+    t =     0.05s         Terminate com.tenzy.toolkit:34128
+2026-12-06 03:33:08.082 xcodebuild[14165:43732] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 03:33:08.082 xcodebuild[14165:43732] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.63s         Setting up automation session
