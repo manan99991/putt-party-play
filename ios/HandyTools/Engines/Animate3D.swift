@@ -652,10 +652,14 @@ final class Stage3D {
         cardB.childNodes.forEach { $0.removeFromParentNode() }
         let k: Int, v: Double
         switch p { case .hold(let kk, _): k = kk; v = 0; case .move(let kk, let vv): k = kk; v = vv }
-        if case .hold = p, k == images.count - 1 {
-            // The last photo just rests whole.
-            if shardsFor != k { makeShards(k) }
-        } else if shardsFor != k { makeShards(k) }
+        if case .hold = p {
+            // Resting: one whole photo, no cracks.
+            shards.isHidden = true
+            let whole = slab(k, w: w, h: h, thick: 0.03); whole.position = SCNVector3(0, Float(h / 2 + 0.02), 0.005)
+            cardB.addChildNode(whole); frameCamera(height: h, width: w, extra: 0, t: t); return
+        }
+        shards.isHidden = false
+        if shardsFor != k { makeShards(k) }
         let next = slab(min(images.count - 1, k + 1), w: w, h: h, thick: 0.03)
         next.position = SCNVector3(0, Float(h / 2 + 0.02), Float(-0.5 + 0.48 * Stage3D.ease(min(1, v * 1.3))))
         if case .move = p { cardB.addChildNode(next) }
@@ -733,6 +737,10 @@ final class Stage3D {
             let next = slab(min(images.count - 1, k + 1), w: w, h: h, thick: 0.03)
             next.position = SCNVector3(0, Float(h / 2 + 0.02), -0.35 + 0.35 * e)
             cardB.addChildNode(next)
+        }
+        if case .hold = p {
+            let whole = slab(k, w: w, h: h, thick: 0.03); whole.position = SCNVector3(0, Float(h / 2 + 0.02), 0.03)
+            cardA.addChildNode(whole); frameCamera(height: h, width: w, extra: 0, t: t); return
         }
         let panels = 4
         let pw = Float(w) / Float(panels)
