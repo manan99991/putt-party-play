@@ -1,40 +1,40 @@
-    t =    27.74s     Check for interrupting elements affecting "BackButton" Button
-    t =    27.80s     Synthesize event
-    t =    28.13s     Wait for com.tenzy.toolkit to idle
-    t =    28.71s Waiting 6.0s for "describe-field" Any to exist
-    t =    29.97s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
-    t =    29.97s         Checking existence of `"describe-field" Any`
-    t =    30.18s Waiting 6.0s for "describe-field" Any to exist
-    t =    31.28s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
-    t =    31.28s         Checking existence of `"describe-field" Any`
-    t =    31.37s Waiting 6.0s for "describe-field" Any to exist
-    t =    32.45s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
-    t =    32.45s         Checking existence of `"describe-field" Any`
-    t =    32.52s Waiting 15.0s for "describe-field" Any to exist
-    t =    33.57s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
-    t =    33.57s         Checking existence of `"describe-field" Any`
-    t =    34.67s Waiting 10.0s for "try-shield" Any to exist
-    t =    35.68s     Checking `Expect predicate `existsNoRetry == 1` for object "try-shield" Any`
-    t =    35.68s         Checking existence of `"try-shield" Any`
-    t =    35.80s Tap "try-shield" Any
-    t =    35.80s     Wait for com.tenzy.toolkit to idle
-    t =    35.81s     Find the "try-shield" Any
-    t =    35.86s     Check for interrupting elements affecting "try-shield" Button
-    t =    35.96s     Synthesize event
-    t =    36.29s     Wait for com.tenzy.toolkit to idle
-    t =    38.53s Find the "describe-field" Any
-    t =    39.65s     Find the "describe-field" Any (retry 1)
-    t =    40.74s     Find the "describe-field" Any (retry 2)
-    t =    40.85s Waiting 6.0s for "describe-field" Any to exist
-    t =    41.93s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
-    t =    41.94s         Checking existence of `"describe-field" Any`
-    t =    42.03s         Capturing element debug description
-    t =    42.86s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
-    t =    42.86s         Checking existence of `"describe-field" Any`
-    t =    42.94s         Capturing element debug description
-    t =    43.87s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
-    t =    43.87s         Checking existence of `"describe-field" Any`
-    t =    43.96s         Capturing element debug description
-    t =    44.85s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
-    t =    44.86s         Checking existence of `"describe-field" Any`
-    t =    44.94s         Capturing element debug description
+    t =    26.70s     Wait for com.tenzy.toolkit to idle
+    t =    26.77s Find the "smartdrives-log" Any
+    t =    26.81s Tap "smartdrives-log" Button
+    t =    26.81s     Wait for com.tenzy.toolkit to idle
+    t =    26.82s     Find the "smartdrives-log" Button
+    t =    26.86s     Check for interrupting elements affecting "smartdrives-log" Button
+    t =    26.97s     Synthesize event
+    t =    27.30s     Wait for com.tenzy.toolkit to idle
+    t =    27.31s Waiting 5.0s for StaticText (First Match) to exist
+    t =    28.37s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    28.37s         Checking existence of `StaticText (First Match)`
+    t =    28.40s Get number of matches for: Elements matching predicate '"smartdrive-card" IN identifiers'
+    t =    28.43s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' passed (28.868 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' started.
+    t =     0.00s Start Test at 2026-12-06 22:34:00.175
+    t =     0.07s Set Up
+    t =     0.08s Open com.tenzy.toolkit
+    t =     0.08s     Launch com.tenzy.toolkit
+    t =     0.08s         Terminate com.tenzy.toolkit:15405
+2026-12-06 22:34:01.347 xcodebuild[7371:27200] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 22:34:01.347 xcodebuild[7371:27200] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     3.34s         Setting up automation session
+    t =    11.44s         Wait for com.tenzy.toolkit to idle
+    t =    15.50s Waiting 25.0s for "describe-field" Any to exist
+    t =    16.55s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
+    t =    16.55s         Checking existence of `"describe-field" Any`
+    t =    17.06s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "try-"'
+    t =    17.32s Find the Any (Element at index 0)
+    t =    17.38s Find the Any (Element at index 1)
+    t =    17.43s Find the Any (Element at index 2)
+    t =    17.47s Waiting 10.0s for "try-pdfsign" Any to exist
+    t =    18.49s     Checking `Expect predicate `existsNoRetry == 1` for object "try-pdfsign" Any`
+    t =    18.49s         Checking existence of `"try-pdfsign" Any`
+    t =    18.56s Tap "try-pdfsign" Any
+    t =    18.56s     Wait for com.tenzy.toolkit to idle
+    t =    18.56s     Find the "try-pdfsign" Any
+    t =    18.65s     Check for interrupting elements affecting "try-pdfsign" Button
+    t =    18.73s     Synthesize event
+    t =    19.11s     Wait for com.tenzy.toolkit to idle
