@@ -1,40 +1,40 @@
-2026-12-06 17:55:04.815163+0000 HandyTools[5147:35953] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanFileProducesPlayableResult]' passed (0.716 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanGateAttenuatesQuietKeepsLoud]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanGateAttenuatesQuietKeepsLoud]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanHandlesRecordingsLongerThanHalfAnHour]' started.
-2026-12-06 17:55:08.120101+0000 HandyTools[5147:34913] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-06 17:55:08.120368+0000 HandyTools[5147:34913] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-06 17:55:08.120520+0000 HandyTools[5147:34913] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-06 17:55:08.120581+0000 HandyTools[5147:34913] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-06 17:55:08.123522+0000 HandyTools[5147:34913] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 17:55:08.123645+0000 HandyTools[5147:34913] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 17:55:08.126038+0000 HandyTools[5147:35949] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 17:55:08.126319+0000 HandyTools[5147:35949] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 17:55:09.971335+0000 HandyTools[5147:32444] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-06 17:55:09.971567+0000 HandyTools[5147:32444] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-06 17:55:09.971720+0000 HandyTools[5147:32444] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-06 17:55:09.971795+0000 HandyTools[5147:32444] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-06 17:55:09.976055+0000 HandyTools[5147:32444] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 17:55:09.976231+0000 HandyTools[5147:32444] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 17:55:09.981899+0000 HandyTools[5147:35953] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 17:55:09.982025+0000 HandyTools[5147:35953] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 17:55:11.727402+0000 HandyTools[5147:33579] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 17:55:11.916090+0000 HandyTools[5147:31464] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 17:55:11.987586+0000 HandyTools[5147:34913] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 17:55:13.008018+0000 HandyTools[5147:31449] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 17:55:13.378119+0000 HandyTools[5147:28022] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 17:55:20.847318+0000 HandyTools[5147:32469] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 17:55:21.489158+0000 HandyTools[5147:32469] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 17:55:21.596110+0000 HandyTools[5147:34913] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 17:55:22.130377+0000 HandyTools[5147:32469] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 17:55:27.340042+0000 HandyTools[5147:33579] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 17:55:27.429021+0000 HandyTools[5147:34913] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 17:55:28.059481+0000 HandyTools[5147:34913] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 17:55:28.969092+0000 HandyTools[5147:33579] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 17:55:34.128953+0000 HandyTools[5147:33579] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 17:55:34.214671+0000 HandyTools[5147:33579] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 17:55:34.274644+0000 HandyTools[5147:34913] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 17:55:34.951116+0000 HandyTools[5147:34913] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 17:55:35.567397+0000 HandyTools[5147:33579] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 17:55:35.656453+0000 HandyTools[5147:34913] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 18:05:29.412016+0000 HandyTools[5147:84242] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 18:05:29.427231+0000 HandyTools[5147:84250] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 18:05:29.427522+0000 HandyTools[5147:84250] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 18:05:29.439566+0000 HandyTools[5147:84257] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 18:05:29.439843+0000 HandyTools[5147:84257] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 18:05:29.455320+0000 HandyTools[5147:84265] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 18:05:29.455693+0000 HandyTools[5147:84265] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 18:05:29.469162+0000 HandyTools[5147:84272] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 18:05:29.469292+0000 HandyTools[5147:84272] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 18:05:29.483655+0000 HandyTools[5147:84279] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 18:05:29.484129+0000 HandyTools[5147:84279] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 18:05:29.498619+0000 HandyTools[5147:84286] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 18:05:29.498974+0000 HandyTools[5147:84286] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 18:05:29.517434+0000 HandyTools[5147:84293] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 18:05:29.517710+0000 HandyTools[5147:84293] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 18:05:29.526990+0000 HandyTools[5147:84301] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 18:05:29.527239+0000 HandyTools[5147:84301] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 18:05:29.537654+0000 HandyTools[5147:84308] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 18:05:29.537796+0000 HandyTools[5147:84308] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 18:05:29.549256+0000 HandyTools[5147:84315] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 18:05:29.549426+0000 HandyTools[5147:84315] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 18:05:29.686866+0000 HandyTools[5147:77449] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 18:05:29.687352+0000 HandyTools[5147:77449] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 18:05:29.688008+0000 HandyTools[5147:77449] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 18:05:29.690752+0000 HandyTools[5147:77449] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 18:05:29.690921+0000 HandyTools[5147:77449] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 18:05:29.692674+0000 HandyTools[5147:77449] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
+2026-12-06 18:05:29.692936+0000 HandyTools[5147:77449] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-06 18:05:29.757578+0000 HandyTools[5147:84337] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+2026-12-06 18:05:32.761577+0000 HandyTools[5147:82519] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 18:05:32.854904+0000 HandyTools[5147:77449] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 18:05:32.912586+0000 HandyTools[5147:82519] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 18:05:33.627004+0000 HandyTools[5147:77449] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 18:05:33.627232+0000 HandyTools[5147:77449] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 18:05:33.627598+0000 HandyTools[5147:77449] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 18:05:33.628217+0000 HandyTools[5147:77449] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 18:05:33.628292+0000 HandyTools[5147:77449] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 18:05:33.628652+0000 HandyTools[5147:77449] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-06 18:05:37.645062+0000 HandyTools[5147:77449] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 18:05:38.222990+0000 HandyTools[5147:56177] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
