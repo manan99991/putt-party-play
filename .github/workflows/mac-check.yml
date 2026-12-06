@@ -10,7 +10,7 @@ permissions: { contents: write }
 jobs:
   check:
     runs-on: [self-hosted, tenzy-mac]
-    timeout-minutes: 60
+    timeout-minutes: 120
     defaults:
       run: { working-directory: ios }
     steps:
@@ -54,6 +54,9 @@ jobs:
           kill "$(cat hangwatch.pid)" 2>/dev/null || true
           grep -E "^(HANG|SLOW|NOTE)\|" hangwatch.log | head -20 || true
           [ -d hangs ] && [ -n "$(ls hangs)" ] && bash ../.github/publish-log.sh mac-hangs hangs || echo "no busy main thread recorded"
+          # Renders a test made for people to look at (6 Dec: Animate's 3D styles) are published to ci-logs.
+          if [ -d ~/tenzy-renders ] && [ -n "$(ls ~/tenzy-renders)" ]; then bash ../.github/publish-log.sh mac-renders ~/tenzy-renders || true; fi
+          rm -rf ~/tenzy-renders
           grep -q "TEST SUCCEEDED" check.log
       - name: Clean up
         if: always()

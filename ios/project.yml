@@ -91,6 +91,10 @@ targets:
       properties:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleDisplayName: Tenzy
+        # 6 Dec (Manan: "I just installed TikTok and it isn't in the list"): iOS only lets an app ask "is TikTok on this
+        # phone?" for the apps it names here. Post a Video uses it to say "not installed — get it, or keep it in Photos"
+        # BEFORE the person taps, instead of a Share sheet without the app in it.
+        LSApplicationQueriesSchemes: [tiktok, snssdk1233, instagram, instagram-stories, youtube, fb, snapchat, twitter, whatsapp, barcelona, linkedin, pinterest]
         # 5 Dec (Manan): iPhone's own buttons and prompts (Paste, permission dialogs) showed English in a Spanish Tenzy:
         # the app has to declare the languages it speaks for iOS to use them.
         CFBundleLocalizations: [en, es, fr, de, it, pt, hi, ja, zh-Hans]

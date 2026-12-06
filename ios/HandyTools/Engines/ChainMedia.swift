@@ -416,6 +416,24 @@ enum ChainMedia {
         return CGRect(x: ((s.width - w) / 2).rounded(.down), y: ((s.height - h) / 2).rounded(.down), width: w, height: h)
     }
 
+    /// The video with what's said in it written on screen, line by line as it's spoken (the same captions as the
+    /// "Add captions" step). A plain reason instead when there's no sound or no words were heard.
+    static func captioned(_ url: URL) async -> Result<URL, String> {
+        guard let sound = await VideoEngine.extractAudio(url) else { return .failure("No sound in this video, so no captions.") }
+        defer { try? FileManager.default.removeItem(at: sound) }
+        switch await Transcriber.listen(to: sound, detect: true) {
+        case .failure: return .failure("Captions couldn't hear the words in this video.")
+        case .success(let heard):
+            let lines = ChainText.captionLines(heard.words)
+            guard !lines.isEmpty else { return .failure("No words heard in this video, so no captions.") }
+            let art = CaptionArt(lines: lines)
+            guard let out = await reframe(url, size: { $0 }, change: { frame, time in art.draw(over: frame, at: time) }) else {
+                return .failure("Captions couldn't be added on this phone.")
+            }
+            return .success(out)
+        }
+    }
+
     /// Re-saves the video with every frame passed through `change`, at the frame size `size` returns. The new file
     /// carries no location or camera details. nil when this phone's encoder can't do it.
     private static func reframe(_ url: URL, size: (CGSize) -> CGSize, change: @escaping (CIImage, Double) -> CIImage) async -> URL? {

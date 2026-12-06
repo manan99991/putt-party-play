@@ -61398,5 +61398,235 @@
   "ja": "この言語にまだ対応していない",
   "pt": "ela ainda não suporta este idioma",
   "zh": "它还不支持这种语言"
+ },
+ "Keep it in Photos": {
+  "de": "In Fotos behalten",
+  "es": "Guardarlo en Fotos",
+  "fr": "Le garder dans Photos",
+  "hi": "इसे Photos में रखें",
+  "it": "Tienilo in Foto",
+  "ja": "写真に保存しておく",
+  "pt": "Guardar em Fotos",
+  "zh": "保存在照片中"
+ },
+ "Post it somewhere else?": {
+  "de": "Woanders posten?",
+  "es": "¿Publicarlo en otro sitio?",
+  "fr": "Le publier ailleurs ?",
+  "hi": "कहीं और पोस्ट करें?",
+  "it": "Pubblicarlo altrove?",
+  "ja": "別の場所に投稿しますか？",
+  "pt": "Publicar noutro lugar?",
+  "zh": "发布到别处？"
+ },
+ "Post on": {
+  "de": "Posten auf",
+  "es": "Publicar en",
+  "fr": "Publier sur",
+  "hi": "पोस्ट करें:",
+  "it": "Pubblica su",
+  "ja": "投稿先:",
+  "pt": "Publicar no",
+  "zh": "发布到"
+ },
+ "Your video is ready. Get the app and come back, or keep the video in Photos and post it later.": {
+  "de": "Dein Video ist fertig. Hol dir die App und komm zurück, oder behalte das Video in Fotos und poste es später.",
+  "es": "Tu vídeo está listo. Descarga la app y vuelve, o guarda el vídeo en Fotos y publícalo más tarde.",
+  "fr": "Ta vidéo est prête. Installe l'app et reviens, ou garde la vidéo dans Photos pour la publier plus tard.",
+  "hi": "आपका वीडियो तैयार है। ऐप लें और वापस आएँ, या वीडियो को Photos में रखें और बाद में पोस्ट करें।",
+  "it": "Il tuo video è pronto. Scarica l'app e torna, oppure tieni il video in Foto e pubblicalo più tardi.",
+  "ja": "動画の準備ができました。アプリを入れて戻るか、写真に保存してあとで投稿できます。",
+  "pt": "O teu vídeo está pronto. Instala a app e volta, ou guarda o vídeo em Fotos e publica mais tarde.",
+  "zh": "视频已准备好。安装应用后回来，或先保存在照片中稍后发布。"
+ },
+ "isn't on this phone": {
+  "de": "ist nicht auf diesem Handy",
+  "es": "no está en este teléfono",
+  "fr": "n'est pas sur ce téléphone",
+  "hi": "इस फ़ोन पर नहीं है",
+  "it": "non è su questo telefono",
+  "ja": "はこの電話に入っていません",
+  "pt": "não está neste telemóvel",
+  "zh": "未安装在此手机上"
+ },
+ "Social Video": {
+  "de": "Social-Video",
+  "es": "Vídeo social",
+  "fr": "Vidéo sociale",
+  "hi": "सोशल वीडियो",
+  "it": "Video social",
+  "ja": "SNS動画",
+  "pt": "Vídeo social",
+  "zh": "社交视频"
+ },
+ "One video, ready for every app you post on": {
+  "de": "Ein Video, bereit für jede App, in der du postest",
+  "es": "Un vídeo, listo para cada app donde publicas",
+  "fr": "Une vidéo, prête pour chaque app où tu publies",
+  "hi": "एक वीडियो, हर उस ऐप के लिए तैयार जहाँ आप पोस्ट करते हैं",
+  "it": "Un video, pronto per ogni app su cui pubblichi",
+  "ja": "1本の動画を、投稿するすべてのアプリ向けに",
+  "pt": "Um vídeo, pronto para cada app onde publicas",
+  "zh": "一个视频，适配你发布的每个应用"
+ },
+ "One video, ready for every app you post on — the right shape, length and size, with captions.": {
+  "de": "Ein Video, bereit für jede App, in der du postest – richtiges Format, richtige Länge und Größe, mit Untertiteln.",
+  "es": "Un vídeo, listo para cada app donde publicas: la forma, duración y tamaño correctos, con subtítulos.",
+  "fr": "Une vidéo, prête pour chaque app où tu publies : bon format, bonne durée et bonne taille, avec sous-titres.",
+  "hi": "एक वीडियो, हर ऐप के लिए तैयार — सही आकार, लंबाई और साइज़, कैप्शन के साथ।",
+  "it": "Un video, pronto per ogni app su cui pubblichi: forma, durata e dimensioni giuste, con sottotitoli.",
+  "ja": "1本の動画を、投稿するすべてのアプリ向けに。形・長さ・サイズを合わせ、字幕付きで。",
+  "pt": "Um vídeo, pronto para cada app onde publicas — a forma, duração e tamanho certos, com legendas.",
+  "zh": "一个视频，适配你发布的每个应用——尺寸、时长和大小都合适，还带字幕。"
+ },
+ "Captions": {
+  "de": "Untertitel",
+  "es": "Subtítulos",
+  "fr": "Sous-titres",
+  "hi": "कैप्शन",
+  "it": "Sottotitoli",
+  "ja": "字幕",
+  "pt": "Legendas",
+  "zh": "字幕"
+ },
+ "Couldn't be made for": {
+  "de": "Konnte nicht erstellt werden für",
+  "es": "No se pudo hacer para",
+  "fr": "N'a pas pu être fait pour",
+  "hi": "इसके लिए नहीं बन सका:",
+  "it": "Non è stato possibile farlo per",
+  "ja": "作成できませんでした:",
+  "pt": "Não foi possível fazer para",
+  "zh": "无法为以下应用制作："
+ },
+ "Cover": {
+  "de": "Titelbild",
+  "es": "Portada",
+  "fr": "Couverture",
+  "hi": "कवर",
+  "it": "Copertina",
+  "ja": "カバー",
+  "pt": "Capa",
+  "zh": "封面"
+ },
+ "Making it for": {
+  "de": "Wird erstellt für",
+  "es": "Preparándolo para",
+  "fr": "Préparation pour",
+  "hi": "इसके लिए बना रहे हैं:",
+  "it": "Lo prepariamo per",
+  "ja": "作成中:",
+  "pt": "A preparar para",
+  "zh": "正在为以下应用制作："
+ },
+ "Pick one or more": {
+  "de": "Wähle eine oder mehrere",
+  "es": "Elige una o varias",
+  "fr": "Choisis-en une ou plusieurs",
+  "hi": "एक या अधिक चुनें",
+  "it": "Scegline una o più",
+  "ja": "1つ以上選んでください",
+  "pt": "Escolhe uma ou mais",
+  "zh": "选择一个或多个"
+ },
+ "What's said, written on screen": {
+  "de": "Was gesagt wird, auf dem Bildschirm",
+  "es": "Lo que se dice, escrito en pantalla",
+  "fr": "Ce qui est dit, écrit à l'écran",
+  "hi": "जो कहा गया, स्क्रीन पर लिखा",
+  "it": "Ciò che si dice, scritto sullo schermo",
+  "ja": "話した言葉を画面に表示",
+  "pt": "O que é dito, escrito no ecrã",
+  "zh": "把说的话显示在屏幕上"
+ },
+ "Writing what's said on screen…": {
+  "de": "Das Gesagte wird eingeblendet…",
+  "es": "Escribiendo lo que se dice en pantalla…",
+  "fr": "Écriture de ce qui est dit à l'écran…",
+  "hi": "जो कहा गया उसे स्क्रीन पर लिख रहे हैं…",
+  "it": "Scrivo sullo schermo ciò che si dice…",
+  "ja": "話した言葉を画面に書き込み中…",
+  "pt": "A escrever no ecrã o que é dito…",
+  "zh": "正在把说的话写到屏幕上…"
+ },
+ "parts, in order — post them one after another": {
+  "de": "Teile, in Reihenfolge – poste sie nacheinander",
+  "es": "partes, en orden: publícalas una tras otra",
+  "fr": "parties, dans l'ordre — publie-les l'une après l'autre",
+  "hi": "हिस्से, क्रम में — एक के बाद एक पोस्ट करें",
+  "it": "parti, in ordine: pubblicale una dopo l'altra",
+  "ja": "パート（順番どおり）— 順に投稿してください",
+  "pt": "partes, por ordem — publica-as uma a seguir à outra",
+  "zh": "段，按顺序——依次发布"
+ },
+ "No sound in this video, so no captions.": {
+  "de": "Dieses Video hat keinen Ton, daher keine Untertitel.",
+  "es": "Este vídeo no tiene sonido, así que no hay subtítulos.",
+  "fr": "Cette vidéo n'a pas de son, donc pas de sous-titres.",
+  "hi": "इस वीडियो में आवाज़ नहीं है, इसलिए कैप्शन नहीं।",
+  "it": "Questo video non ha audio, quindi niente sottotitoli.",
+  "ja": "この動画には音声がないため、字幕はありません。",
+  "pt": "Este vídeo não tem som, por isso não há legendas.",
+  "zh": "这个视频没有声音，所以没有字幕。"
+ },
+ "Captions couldn't hear the words in this video.": {
+  "de": "Die Wörter in diesem Video waren nicht zu verstehen.",
+  "es": "No se entendieron las palabras de este vídeo.",
+  "fr": "Les mots de cette vidéo n'ont pas pu être entendus.",
+  "hi": "इस वीडियो के शब्द सुनाई नहीं दिए।",
+  "it": "Non si sono capite le parole in questo video.",
+  "ja": "この動画の言葉を聞き取れませんでした。",
+  "pt": "Não foi possível ouvir as palavras deste vídeo.",
+  "zh": "听不清这个视频里的话。"
+ },
+ "No words heard in this video, so no captions.": {
+  "de": "In diesem Video wurden keine Wörter erkannt, daher keine Untertitel.",
+  "es": "No se oyeron palabras en este vídeo, así que no hay subtítulos.",
+  "fr": "Aucun mot entendu dans cette vidéo, donc pas de sous-titres.",
+  "hi": "इस वीडियो में कोई शब्द नहीं सुने गए, इसलिए कैप्शन नहीं।",
+  "it": "Nessuna parola sentita in questo video, quindi niente sottotitoli.",
+  "ja": "この動画では言葉が聞き取れなかったため、字幕はありません。",
+  "pt": "Não se ouviram palavras neste vídeo, por isso não há legendas.",
+  "zh": "这个视频里没听到说话，所以没有字幕。"
+ },
+ "Captions couldn't be added on this phone.": {
+  "de": "Untertitel konnten auf diesem Handy nicht hinzugefügt werden.",
+  "es": "No se pudieron añadir subtítulos en este teléfono.",
+  "fr": "Impossible d'ajouter des sous-titres sur ce téléphone.",
+  "hi": "इस फ़ोन पर कैप्शन नहीं जोड़े जा सके।",
+  "it": "Non è stato possibile aggiungere sottotitoli su questo telefono.",
+  "ja": "この電話では字幕を追加できませんでした。",
+  "pt": "Não foi possível adicionar legendas neste telemóvel.",
+  "zh": "这部手机无法添加字幕。"
+ },
+ "Apple draws each cartoon in its own window — tap Create there, then Done. Until then the panel shows the comic ink look.": {
+  "de": "Apple zeichnet jeden Cartoon in einem eigenen Fenster – tippe dort auf „Erstellen“, dann auf „Fertig“. Bis dahin zeigt das Feld den Comic-Tinten-Look.",
+  "es": "Apple dibuja cada caricatura en su propia ventana: toca Crear y luego Listo. Mientras tanto, la viñeta se ve con el estilo de tinta de cómic.",
+  "fr": "Apple dessine chaque personnage dans sa propre fenêtre — touche Créer, puis OK. En attendant, la case garde le style encre de BD.",
+  "hi": "Apple हर कार्टून अपनी अलग विंडो में बनाता है — वहाँ Create, फिर Done पर टैप करें। तब तक पैनल कॉमिक इंक लुक में दिखेगा।",
+  "it": "Apple disegna ogni personaggio nella sua finestra: tocca Crea, poi Fine. Fino ad allora la vignetta mostra lo stile inchiostro da fumetto.",
+  "ja": "Appleが各キャラクターを専用の画面で描きます。そこで「作成」、次に「完了」をタップ。それまではコミックインク風で表示されます。",
+  "pt": "A Apple desenha cada personagem na sua própria janela — toca em Criar e depois em OK. Até lá, a vinheta mostra o estilo de tinta de banda desenhada.",
+  "zh": "Apple 会在单独的窗口里画出每个卡通形象——在那里轻点“创建”，然后点“完成”。在此之前，该格显示漫画墨线效果。"
+ },
+ "Draw panel %d of %d as a cartoon": {
+  "de": "Feld %d von %d als Cartoon zeichnen",
+  "es": "Dibujar la viñeta %d de %d como caricatura",
+  "fr": "Dessiner la case %d sur %d en dessin animé",
+  "hi": "पैनल %d / %d को कार्टून बनाएँ",
+  "it": "Disegna la vignetta %d di %d come cartone",
+  "ja": "コマ %d/%d をキャラクターに描く",
+  "pt": "Desenhar a vinheta %d de %d como desenho",
+  "zh": "把第 %d 格（共 %d 格）画成卡通"
+ },
+ "Draw the cartoon": {
+  "de": "Cartoon zeichnen",
+  "es": "Dibujar la caricatura",
+  "fr": "Dessiner le personnage",
+  "hi": "कार्टून बनाएँ",
+  "it": "Disegna il cartone",
+  "ja": "キャラクターを描く",
+  "pt": "Desenhar o desenho",
+  "zh": "画出卡通形象"
  }
 }

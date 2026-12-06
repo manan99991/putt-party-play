@@ -1,5 +1,6 @@
 import SwiftUI
 import PhotosUI
+import ImagePlayground
 
 /// Comic Strip — pick 1 to 4 photos; each becomes an inked comic panel with a speech bubble you type,
 /// framed like a newspaper strip, with an optional title. Square, Portrait or Story sized. On device.
@@ -11,6 +12,15 @@ struct ComicStripView: View {
     @State private var canCartoon = true
     @State private var drawing = ""                     // "Drawing panel 2 of 3…"
     @State private var fellBack = false
+    /// 6 Dec (Manan: "Apple Intelligence is on, so why is this not working?"): iOS 27 removed the quiet way to draw
+    /// (ImageCreator). Apple's own drawing sheet does it now — the person taps Create — so each panel waiting for its
+    /// cartoon is drawn there, one after another, starting by itself.
+    @Environment(\.supportsImagePlayground) private var supportsPlayground
+    @State private var waiting: [Int] = []          // panels still to be drawn in Apple's sheet
+    @State private var sheetPanel: Int?
+    @State private var showSheet = false
+    @State private var whyNot: String?
+    private var usesSheet: Bool { if #available(iOS 27, *) { return true }; return false }
     /// One photo → a funny four-panel story starring that person (on by default).
     @State private var storyMode = true
     @State private var story: ComicStory.Story?
@@ -34,7 +44,14 @@ struct ComicStripView: View {
             .padding(.vertical, HandySpacing.s12)
         }
         .onChange(of: picks) { _, items in load(items) }
-        .task { canCartoon = await CartoonMaker.available(); if !canCartoon { look = .ink } }
+        .task {
+            if usesSheet { canCartoon = supportsPlayground; whyNot = supportsPlayground ? nil : "Cartoon characters need Apple Intelligence on this iPhone (Settings › Apple Intelligence & Siri) and Apple's Image Playground app. Comic ink works on every phone." }
+            else { whyNot = await CartoonMaker.readiness(); canCartoon = whyNot == nil }
+            if !canCartoon { look = .ink }
+        }
+        .imagePlaygroundSheet(isPresented: $showSheet, concepts: sheetConcepts, sourceImage: sheetPhoto.map { Image(uiImage: $0) },
+                              onCompletion: { url in drewInSheet(url) }, onCancellation: { sheetPanel = nil })
+        .imagePlaygroundGenerationStyle(look == .illustration ? .illustration : .animation, in: [.animation, .illustration])
         .handoffPhotos("comicstrip") { imgs in ink(imgs.prefix(4).map { $0.resized(maxDimension: 1400).normalizedUp() }) }
     }
 
@@ -76,9 +93,16 @@ struct ComicStripView: View {
                     if storyMode { HChip(text: L("New story"), selected: false) { ink(photos) } }
                 }
             }
-            if !canCartoon || fellBack {
-                Text(L("Cartoon characters need Apple Intelligence turned on (Settings › Apple Intelligence & Siri). Comic ink works on every phone."))
-                    .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+            if look != .ink, canCartoon, let next = waiting.first {
+                Button { openSheet(next) } label: {
+                    Label(panels.count > 1 ? String(format: L("Draw panel %d of %d as a cartoon"), next + 1, panels.count) : L("Draw the cartoon"),
+                          systemImage: "wand.and.stars").frame(maxWidth: .infinity)
+                }.primaryButton().accessibilityIdentifier("comic-draw-apple")
+                Text(L("Apple draws each cartoon in its own window — tap Create there, then Done. Until then the panel shows the comic ink look."))
+                    .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+            }
+            if let whyNot, !canCartoon || fellBack {
+                Text(L(whyNot)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             }
             HandyFlow(spacing: HandySpacing.s8) {
                 ForEach(formats) { f in HChip(text: "\(f.name) · \(f.ratio)", selected: format == f) { format = f } }
@@ -130,7 +154,7 @@ struct ComicStripView: View {
             for (i, photo) in raw.enumerated() {
                 await MainActor.run { drawing = raw.count > 1 ? String(format: L("Drawing panel %d of %d…"), i + 1, raw.count) : L("Drawing your cartoon…") }
                 if chosen != .ink, let drawn = await CartoonMaker.draw(photo, look: chosen) { out.append(drawn); continue }
-                if chosen != .ink { missed = true }
+                if chosen != .ink, !usesSheet { missed = true }
                 let inked = await Task.detached(priority: .userInitiated) { ChainFun.art(photo, style: "comic", long: 1100) }.value
                 if let inked { out.append(inked) }
             }
@@ -140,6 +164,7 @@ struct ComicStripView: View {
                 panels = out
                 if words.count != out.count { words = Array(repeating: "", count: out.count) }
                 refresh()
+                queueSheet(chosen, count: out.count)
             }
         }
     }
@@ -155,7 +180,7 @@ struct ComicStripView: View {
             for (i, p) in s.panels.enumerated() {
                 await MainActor.run { drawing = String(format: L("Drawing panel %d of %d…"), i + 1, s.panels.count) }
                 if chosen != .ink, let drawn = await CartoonMaker.draw(photo, look: chosen, hint: p.scene) { out.append(drawn); continue }
-                if chosen != .ink { missed = true }
+                if chosen != .ink, !usesSheet { missed = true }
                 // No cartoon drawing here: the inked photo, framed closer in each panel so the four still differ.
                 let zoom = [1.0, 0.8, 0.65, 0.9][i % 4]
                 let crop = ComicStripView.zoomed(photo, by: zoom)
@@ -169,8 +194,36 @@ struct ComicStripView: View {
                 words = s.panels.prefix(out.count).map(\.line)
                 title = s.title
                 refresh()
+                queueSheet(chosen, count: out.count)
             }
         }
+    }
+
+    // MARK: Apple's drawing sheet (iOS 27)
+
+    private var sheetPhoto: UIImage? { sheetPanel.flatMap { i in photos.indices.contains(i) ? photos[i] : photos.first } }
+    private var sheetConcepts: [ImagePlaygroundConcept] {
+        guard let i = sheetPanel else { return [] }
+        let scene = story.flatMap { s in s.panels.indices.contains(i) ? s.panels[i].scene : nil } ?? ""
+        return [.text(scene.isEmpty ? "a friendly cartoon character, same pose and outfit" : "cartoon character, \(scene)")]
+    }
+
+    private func queueSheet(_ chosen: CartoonMaker.Look, count: Int) {
+        guard usesSheet, chosen != .ink, canCartoon, count > 0 else { waiting = []; return }
+        waiting = Array(0..<count)
+        openSheet(0)
+    }
+
+    private func openSheet(_ i: Int) { sheetPanel = i; showSheet = true }
+
+    private func drewInSheet(_ url: URL) {
+        guard let i = sheetPanel else { return }
+        let img = (try? Data(contentsOf: url)).flatMap(UIImage.init(data:))
+        sheetPanel = nil
+        if let img, panels.indices.contains(i) { panels[i] = img; refresh() }
+        waiting.removeAll { $0 == i }
+        // The next panel opens by itself, so a four-panel strip is four taps of Create, nothing more.
+        if let next = waiting.first { Task { try? await Task.sleep(nanoseconds: 600_000_000); await MainActor.run { openSheet(next) } } }
     }
 
     /// The middle of a photo, [k] of its size (1 = whole photo).

@@ -373,8 +373,20 @@ enum Animate {
 
         /// One finished frame: the style's picture, moving all the time, pushed on every beat, then the finish —
         /// a soft vignette, fine film grain, and a fade up from black at the start and down at the end.
+        /// Real 3D scenes (Stage3D) for the styles that have moved there; made on first use.
+        private var stage: Stage3D?
+        private var triedStage = false
+
         func draw(style: Style, frame i: Int, timeline tl: Timeline, in ctx: CGContext) {
             now = Double(i) / Double(tl.fps); line = tl
+            if Stage3D.handles(style) {
+                if !triedStage { triedStage = true; stage = Stage3D(style: style, images: images, size: size) }
+                if let stage {
+                    stage.draw(frame: i, timeline: tl, in: ctx)
+                    finish(i, tl, ctx)
+                    return
+                }
+            }
             drifting = ![.kenBurns, .boomerang, .filmStrip, .polaroid, .carousel].contains(style)
             ctx.setFillColor(UIColor(white: 0.06, alpha: 1).cgColor); ctx.fill(full)
             let push = Animate.push(at: now, timeline: tl)
