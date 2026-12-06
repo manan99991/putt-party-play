@@ -213,7 +213,8 @@ final class Stage3D {
         scene.background.contents = UIColor(red: 0.35, green: 0.24, blue: 0.16, alpha: 1)
         scene.lightingEnvironment.contents = Stage3D.gradient(top: UIColor(white: 1, alpha: 1), bottom: UIColor(red: 0.5, green: 0.36, blue: 0.25, alpha: 1))
         scene.lightingEnvironment.intensity = 0.45
-        light(.spot, 1050, color: UIColor(red: 1, green: 0.95, blue: 0.86, alpha: 1), at: SCNVector3(-1.6, 3.6, 1.4), look: SCNVector3(0, 0, 0), shadows: true)
+        light(.spot, 1050, color: UIColor(red: 1, green: 0.95, blue: 0.86, alpha: 1), at: SCNVector3(1.3, 3.4, 2.2), look: SCNVector3(-0.1, 0, 0), shadows: true)
+        light(.omni, 220, color: UIColor(red: 1, green: 0.93, blue: 0.85, alpha: 1), at: SCNVector3(-2.2, 1.6, 0.8))
         light(.ambient, 90, color: UIColor(red: 1, green: 0.9, blue: 0.8, alpha: 1), at: SCNVector3Zero)
         camera.camera?.fieldOfView = 38
         camera.camera?.wantsDepthOfField = true
@@ -418,7 +419,7 @@ final class Stage3D {
         let n = max(3, images.count)
         let r = Float(Double(w) * 0.62 / sin(.pi / Double(n))) + 0.2
         for j in 0..<images.count {
-            let c = slab(j, w: w * 0.9, h: h * 0.9, thick: 0.025)
+            let c = slab(j, w: w * 0.9, h: h * 0.9, thick: 0.025, back: (j + images.count / 2) % images.count)
             let a = Float(j) * 2 * .pi / Float(n)
             c.position = SCNVector3(r * sin(a), Float(h * 0.45 + 0.05), r * cos(a))
             c.eulerAngles.y = a
@@ -493,9 +494,14 @@ final class Stage3D {
             let s = spot(j)
             let n = slab(j, w: w, h: h, thick: 0.012, border: true)
             let land = 1 - pow(1 - fall, 3)
-            n.eulerAngles = SCNVector3(-.pi / 2 + Float(0.9 * (1 - land)), s.a + Float(1.2 * (1 - land)), Float(0.5 * (1 - land)))
-            n.position = SCNVector3(s.x * Float(land), Float(0.006 + 0.012 * Double(j)) + Float(2.2 * (1 - land)), s.z * Float(land) + Float(0.4 * (1 - land)))
-            pile.addChildNode(n)
+            let up = Float(1 - land)
+            let side: Float = j % 2 == 0 ? 1 : -1
+            n.eulerAngles = SCNVector3(-.pi / 2 + 0.6 * up, 0, 0.35 * up * side)
+            let holder = SCNNode()
+            holder.eulerAngles.y = s.a + 0.9 * up * side
+            holder.position = SCNVector3(s.x * Float(land) + 0.9 * up * side, Float(0.006 + 0.012 * Double(j)) + 1.1 * up, s.z * Float(land) - 0.3 * up)
+            holder.addChildNode(n)
+            pile.addChildNode(holder)
         }
         let vfov = 40.0 * Double.pi / 180
         let need = max(Double(h) / 0.72, Double(w) / 0.78 / Double(size.width / size.height))
@@ -516,18 +522,25 @@ final class Stage3D {
         }
     }
 
-    /// Wood: random fibres stretched along the grain, tinted warm, with darker growth bands. Made once.
+    /// Wood: a walnut tabletop — fibres along the grain, darker growth bands that wander. Drawn pixel by pixel in
+    /// sRGB (a Core Image version came out pale grey once lit). Made once per scene.
     static func wood() -> UIImage {
-        let ci = CIContext()
-        let s = CGRect(x: 0, y: 0, width: 1024, height: 1024)
-        var img = CIFilter(name: "CIRandomGenerator")!.outputImage!.cropped(to: CGRect(x: 0, y: 0, width: 1024, height: 40))
-        img = img.transformed(by: CGAffineTransform(scaleX: 1, y: 26)).cropped(to: s)
-        img = img.applyingFilter("CIColorControls", parameters: [kCIInputSaturationKey: 0, kCIInputContrastKey: 0.5])
-        img = img.applyingFilter("CIGaussianBlur", parameters: [kCIInputRadiusKey: 1.6]).cropped(to: s)
-        let tint = img.applyingFilter("CIColorMatrix", parameters: [
-            "inputRVector": CIVector(x: 0.30, y: 0, z: 0, w: 0), "inputGVector": CIVector(x: 0.22, y: 0, z: 0, w: 0),
-            "inputBVector": CIVector(x: 0.15, y: 0, z: 0, w: 0), "inputBiasVector": CIVector(x: 0.55, y: 0.38, z: 0.24, w: 1)])
-        guard let cg = ci.createCGImage(tint.transformed(by: CGAffineTransform(rotationAngle: .pi / 2).translatedBy(x: 0, y: -1024)), from: s) else { return UIImage() }
+        let n = 512
+        var px = [UInt8](repeating: 255, count: n * n * 4)
+        var rng = SystemRandomNumberGenerator()
+        let rows = (0..<n).map { _ in Float.random(in: 0...1, using: &rng) }
+        for y in 0..<n {
+            let f = (rows[y] + rows[(y + 1) % n] + rows[(y + n - 1) % n]) / 3
+            for x in 0..<n {
+                let band = 0.5 + 0.5 * sin(Float(y) * 0.045 + 3 * sin(Float(x) * 0.006 + Float(y) * 0.002))
+                let g = min(1, max(0, 0.55 + 0.25 * f + 0.2 * band + 0.06 * (Float.random(in: 0...1, using: &rng) - 0.5)))
+                let o = (y * n + x) * 4
+                px[o] = UInt8(255 * (0.50 * g + 0.04)); px[o + 1] = UInt8(255 * (0.31 * g + 0.02)); px[o + 2] = UInt8(255 * (0.18 * g + 0.01))
+            }
+        }
+        let ctx = CGContext(data: &px, width: n, height: n, bitsPerComponent: 8, bytesPerRow: n * 4,
+                            space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)
+        guard let cg = ctx?.makeImage() else { return UIImage() }
         return UIImage(cgImage: cg)
     }
 
