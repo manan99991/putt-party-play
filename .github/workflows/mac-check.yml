@@ -21,6 +21,8 @@ jobs:
           xcrun simctl delete unavailable 2>/dev/null || true
           df -h ~ | tail -1
           FREE=$(df -g ~ | tail -1 | awk '{print $4}')
+          # What's using the space (measured only; nothing here is removed).
+          if [ "$FREE" -lt 25 ]; then du -sh ~/actions-runner/_work/*/*/ios/DD ~/actions-runner/_work ~/Library/Developer/* ~/Library/Developer/CoreSimulator/* ~/Library/Developer/Xcode/* ~/Library/Caches ~/tenzy-renders 2>/dev/null | sort -h | tail -20; fi
           [ "$FREE" -ge 25 ] || { echo "::error::only ${FREE} GB free on the Mac mini"; exit 1; }
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
