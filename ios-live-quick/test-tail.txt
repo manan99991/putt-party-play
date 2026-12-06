@@ -1,40 +1,40 @@
-    t =    44.89s     Wait for com.tenzy.toolkit to idle
-    t =    44.89s Checking existence of `"fx-funny-sunglasses" Button`
-    t =    44.93s Find the "fx-funny-sunglasses" Button
-    t =    45.01s Find the "fx-funny-sunglasses" Button
-    t =    45.05s Find the Window (First Match)
-    t =    45.06s Swipe down Target Application 'com.tenzy.toolkit'
-    t =    45.06s     Wait for com.tenzy.toolkit to idle
-    t =    45.06s     Find the Target Application 'com.tenzy.toolkit'
-    t =    45.10s     Check for interrupting elements affecting "Tenzy" Application
-    t =    45.18s     Synthesize event
-    t =    45.60s     Wait for com.tenzy.toolkit to idle
-    t =    45.61s Checking existence of `"fx-funny-sunglasses" Button`
-    t =    45.63s Find the "fx-funny-sunglasses" Button
-    t =    45.71s Find the "fx-funny-sunglasses" Button
-    t =    45.75s Find the Window (First Match)
-    t =    45.75s Swipe down Target Application 'com.tenzy.toolkit'
-    t =    45.75s     Wait for com.tenzy.toolkit to idle
-    t =    45.75s     Find the Target Application 'com.tenzy.toolkit'
-    t =    45.79s     Check for interrupting elements affecting "Tenzy" Application
-    t =    45.83s     Synthesize event
-    t =    46.25s     Wait for com.tenzy.toolkit to idle
-    t =    46.26s Checking existence of `"fx-funny-sunglasses" Button`
-    t =    46.29s Find the "fx-funny-sunglasses" Button
-    t =    46.37s Find the "fx-funny-sunglasses" Button
-    t =    46.41s Find the Window (First Match)
-    t =    46.42s Swipe down Target Application 'com.tenzy.toolkit'
-    t =    46.42s     Wait for com.tenzy.toolkit to idle
-    t =    46.42s     Find the Target Application 'com.tenzy.toolkit'
-    t =    46.45s     Check for interrupting elements affecting "Tenzy" Application
-    t =    46.50s     Synthesize event
-    t =    46.92s     Wait for com.tenzy.toolkit to idle
-    t =    46.93s Checking existence of `"fx-funny-sunglasses" Button`
-    t =    46.96s Find the "fx-funny-sunglasses" Button
-    t =    47.03s Find the "fx-funny-sunglasses" Button
-    t =    47.06s Find the Window (First Match)
-    t =    47.07s Swipe down Target Application 'com.tenzy.toolkit'
-    t =    47.07s     Wait for com.tenzy.toolkit to idle
-    t =    47.07s     Find the Target Application 'com.tenzy.toolkit'
-    t =    47.11s     Check for interrupting elements affecting "Tenzy" Application
-    t =    47.15s     Synthesize event
+Test Case '-[HandyToolsTests.EngineTests testScanSplitRangesAndEveryPage]' started.
+Test Case '-[HandyToolsTests.EngineTests testScanSplitRangesAndEveryPage]' passed (0.040 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSceneComposerSpeaksConcretely]' started.
+2026-12-06 05:19:26.835038+0000 HandyTools[5009:51523] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
+2026-12-06 05:19:26.837615+0000 HandyTools[5009:42843] [UAFAssetManager] Failed to grant sandbox extension: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
+2026-12-06 05:19:26.846562+0000 HandyTools[5009:42843] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
+2026-12-06 05:19:26.847356+0000 HandyTools[5009:42843] [UAFAssetManager] Failed to grant sandbox extension: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
+Test Case '-[HandyToolsTests.EngineTests testSceneComposerSpeaksConcretely]' passed (1.202 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScrubberBlocksPixelsAndDropsMetadata]' started.
+2026-12-06 05:19:26.975062+0000 HandyTools[5009:20729] [] CVPixelBufferCreate returned err -6680. width 400, height 300, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.EngineTests testScrubberBlocksPixelsAndDropsMetadata]' passed (0.078 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScrubberClassifiesPersonalTextForAutoHiding]' started.
+Test Case '-[HandyToolsTests.EngineTests testScrubberClassifiesPersonalTextForAutoHiding]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSearchRanksTheObviousToolFirst]' started.
+Test Case '-[HandyToolsTests.EngineTests testSearchRanksTheObviousToolFirst]' passed (0.307 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSensorMathConversions]' started.
+Test Case '-[HandyToolsTests.EngineTests testSensorMathConversions]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.EngineTests testShutterLabelNeverTrapsOnInvalidExposure]' started.
+Test Case '-[HandyToolsTests.EngineTests testShutterLabelNeverTrapsOnInvalidExposure]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSignPDFStampsAndKeepsOriginalText]' started.
+Test Case '-[HandyToolsTests.EngineTests testSignPDFStampsAndKeepsOriginalText]' passed (0.025 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSizeParserHandlesMultipacksAndJunk]' started.
+Test Case '-[HandyToolsTests.EngineTests testSizeParserHandlesMultipacksAndJunk]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetImageIsFastAndOffMainForBigPhoto]' started.
+2026-12-06 05:19:30.549634+0000 HandyTools[5009:34330] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 05:19:30.593698+0000 HandyTools[5009:34330] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 05:19:30.639208+0000 HandyTools[5009:28917] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 05:19:31.070924+0000 HandyTools[5009:28917] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 05:19:35.683432+0000 HandyTools[5009:28917] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 05:19:36.477727+0000 HandyTools[5009:28917] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 05:19:36.674369+0000 HandyTools[5009:28917] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetImageIsFastAndOffMainForBigPhoto]' passed (13.615 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetImageLandsUnderLimit]' started.
+2026-12-06 05:19:41.617319+0000 HandyTools[5009:46765] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 05:19:41.699946+0000 HandyTools[5009:46765] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 05:19:41.742076+0000 HandyTools[5009:51523] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 05:19:42.309650+0000 HandyTools[5009:46765] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 05:19:43.090354+0000 HandyTools[5009:51523] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetImageLandsUnderLimit]' passed (5.003 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetPDFLandsUnderLimit]' started.
