@@ -1,40 +1,40 @@
-    t =    18.52s     Wait for com.tenzy.toolkit to idle
-    t =    18.79s Waiting 5.0s for StaticText (First Match) to exist
-    t =    19.83s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
-    t =    19.83s         Checking existence of `StaticText (First Match)`
-    t =    19.91s Terminate com.tenzy.toolkit:46383
-    t =    20.97s Open com.tenzy.toolkit
-    t =    20.97s     Launch com.tenzy.toolkit
-2026-12-06 08:01:15.245 xcodebuild[16803:50890] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 08:01:15.245 xcodebuild[16803:50890] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    22.17s         Setting up automation session
-    t =    29.70s         Wait for com.tenzy.toolkit to idle
-    t =    33.94s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    33.94s Waiting 10.0s for "run-watermark-words" TextField to exist
-    t =    35.00s     Checking `Expect predicate `existsNoRetry == 1` for object "run-watermark-words" TextField`
-    t =    35.00s         Checking existence of `"run-watermark-words" TextField`
-    t =    35.32s Tap "run-watermark-words" TextField
-    t =    35.32s     Wait for com.tenzy.toolkit to idle
-    t =    35.32s     Find the "run-watermark-words" TextField
-    t =    35.36s     Check for interrupting elements affecting "run-watermark-words" TextField
-    t =    35.44s     Synthesize event
-    t =    35.76s     Wait for com.tenzy.toolkit to idle
-    t =    36.69s Type ' Chase' into "run-watermark-words" TextField
-    t =    36.69s     Wait for com.tenzy.toolkit to idle
-    t =    37.02s     Find the "run-watermark-words" TextField
-    t =    37.16s     Check for interrupting elements affecting "run-watermark-words" TextField
-    t =    37.21s     Synthesize event
-    t =    37.54s     Wait for com.tenzy.toolkit to idle
-    t =    37.54s Waiting 5.0s for StaticText (First Match) to exist
-    t =    38.59s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
-    t =    38.60s         Checking existence of `StaticText (First Match)`
-    t =    38.71s Terminate com.tenzy.toolkit:46992
-    t =    39.79s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testWatermarkToolsLetYouTypeYourOwnWords]' passed (39.857 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testWelcomeIsOneScreenAndOpensTheChosenTab]' started.
-    t =     0.00s Start Test at 2026-12-06 08:01:34.124
-    t =     0.07s Set Up
-    t =     0.07s Open com.tenzy.toolkit
-    t =     0.07s     Launch com.tenzy.toolkit
-2026-12-06 08:01:34.213 xcodebuild[16803:50890] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 08:01:34.213 xcodebuild[16803:50890] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    39.43s         Checking existence of `"seed-done" Any`
+    t =    39.82s         Capturing element debug description
+    t =    40.42s     Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
+    t =    40.42s         Checking existence of `"seed-done" Any`
+    t =    40.79s         Capturing element debug description
+    t =    41.42s     Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
+    t =    41.44s         Checking existence of `"seed-done" Any`
+    t =    41.70s         Capturing element debug description
+    t =    42.43s     Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
+    t =    42.43s         Checking existence of `"seed-done" Any`
+    t =    42.61s         Capturing element debug description
+    t =    43.45s     Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
+    t =    43.45s         Checking existence of `"seed-done" Any`
+    t =    43.48s Find the "smartrun-test-heavyVideos" Any
+    t =    43.67s Swipe up Target Application 'com.tenzy.toolkit'
+    t =    43.67s     Wait for com.tenzy.toolkit to idle
+    t =    43.67s     Find the Target Application 'com.tenzy.toolkit'
+    t =    43.74s     Check for interrupting elements affecting "Tenzy" Application
+    t =    43.87s     Synthesize event
+    t =    44.48s     Wait for com.tenzy.toolkit to idle
+    t =    46.59s Tap "smartrun-test-heavyVideos" Button
+    t =    46.59s     Wait for com.tenzy.toolkit to idle
+    t =    46.59s     Find the "smartrun-test-heavyVideos" Button
+    t =    46.64s     Check for interrupting elements affecting "smartrun-test-heavyVideos" Button
+    t =    46.72s     Synthesize event
+    t =    46.75s         Scroll element to visible
+    t =    46.75s         Find the "smartrun-test-heavyVideos" Button
+    t =    46.83s         Computed hit point {201, 694} after scrolling to visible
+    t =    47.11s     Wait for com.tenzy.toolkit to idle
+    t =    47.12s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    47.23s Checking existence of `"smartruns-note" StaticText`
+    t =    57.34s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    57.44s Checking existence of `"smartruns-note" StaticText`
+    t =    67.54s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    67.62s Checking existence of `"smartruns-note" StaticText`
+    t =    77.74s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    77.84s Checking existence of `"smartruns-note" StaticText`
+    t =    87.96s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    88.05s Checking existence of `"smartruns-note" StaticText`
+    t =    98.15s Checking existence of `"smartrun-check-heavyVideos" Button`
