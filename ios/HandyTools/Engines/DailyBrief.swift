@@ -55,7 +55,12 @@ enum DailyBrief {
 
     @MainActor static func gather(for day: Date, cal: Calendar = .current) async -> Facts {
         var f = Facts()
-        f.doses = MedSchedule.today(MedStore.shared.meds, now: day, cal: cal).map { ($0.med.name, $0.at) }
+        // 6 Dec (again): the hang watch still caught Home's main thread 100% busy inside this function, so the dose
+        // schedule and the alert-rule read now run off the main thread too; only the plain list of meds is read here.
+        let meds = MedStore.shared.meds
+        f.doses = await Task.detached(priority: .utility) { () -> [(name: String, time: Date)] in
+            MedSchedule.today(meds, now: day, cal: cal).map { ($0.med.name, $0.at) }
+        }.value
         let horizon = cal.date(byAdding: .day, value: 3, to: cal.startOfDay(for: day)) ?? day
         // 6 Dec: the app froze on Home with the main thread 100% busy in here (CI hang watch). Every bit of real
         // work, the sorting and the birthday maths included, now runs off the main thread; only the results come back.
@@ -72,7 +77,7 @@ enum DailyBrief {
                 return out
             }.value
         }
-        if let rule = AlertStore.rule(.screenshots), rule.on {
+        if let rule = await Task.detached(priority: .utility, operation: { AlertStore.rule(.screenshots) }).value, rule.on {
             f.screenshotLimit = Int(rule.limit)
             f.screenshots = await Task.detached(priority: .utility) { SmartAlerts.read(.screenshots) }.value.map { Int($0) }
         }
