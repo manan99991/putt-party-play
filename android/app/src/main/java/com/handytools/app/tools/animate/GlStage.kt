@@ -216,7 +216,7 @@ class GlStage(val width: Int, val height: Int) {
     // MARK: textures
 
     private val textures = HashMap<String, Int>()
-    fun texture(key: String, make: () -> Bitmap, repeat: Boolean = false): Int {
+    fun texture(key: String, repeat: Boolean = false, make: () -> Bitmap): Int {
         textures[key]?.let { return it }
         val bmp = make()
         val t = IntArray(1); glGenTextures(1, t, 0)

@@ -120,7 +120,7 @@ class Stage3D(private val style: Style, private val photos: List<Bitmap>, privat
     }
 
     private fun woodTable(size: Float, repeat: Float) {
-        val tex = gl.texture("wood", { wood() }, repeat = true)
+        val tex = gl.texture("wood", repeat = true) { wood() }
         gl.items.add(Item(GlStage.plane(size, size), Mat(tex = tex, rough = 0.55f, uv = floatArrayOf(repeat, repeat, 0f, 0f), castsShadow = false), M.model(0f, 0f, 0f)))
     }
 
@@ -278,7 +278,7 @@ class Stage3D(private val style: Style, private val photos: List<Bitmap>, privat
         val left = max(0, n - k)
         val thick = (0.05 + 0.17 * left / max(1, n)).toFloat()
         // The block of paper still to flip, its sides lined sheet by sheet, and the metal clip on the spine.
-        val edges = Mat(tex = gl.texture("edges", { pageEdges() }), rough = 0.9f)
+        val edges = Mat(tex = gl.texture("edges") { pageEdges() }, rough = 0.9f)
         val top = color(0.96f, 0.95f, 0.92f, 0.9f)
         box(pageW, thick, pageD, listOf(edges, edges, edges, edges, top, edges), M.model(spine + pageW / 2, thick / 2, 0f))
         val metal = color(0.12f, 0.12f, 0.13f, 0.35f)
