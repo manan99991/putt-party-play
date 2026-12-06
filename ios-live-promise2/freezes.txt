@@ -1,0 +1,3 @@
+SLOW| main thread busy at 07:52:16 (sample 1): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance ToolDestination | protocol witness for View.body.getter in conformance ToolPage<A> | ToolPage.body.getter | closure #1 in ToolPage.body.getter
+SLOW| main thread busy at 07:56:52 (sample 4): 69% busy in: protocol witness for static View._makeView(view:inputs:) in conformance PaperLook
+SLOW| main thread busy at 08:00:26 (sample 5): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance ChainRunView | closure #1 in closure #1 in closure #1 in FitSteps.body.getter | protocol witness for View.body.getter in conformance ChainRunView | ChainRunView.body.getter

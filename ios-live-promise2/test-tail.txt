@@ -1,40 +1,40 @@
-    t =    85.97s     Wait for com.tenzy.toolkit to idle
-    t =    86.38s Waiting 10.0s for "category-page-video" Any to exist
-    t =    87.41s     Checking `Expect predicate `existsNoRetry == 1` for object "category-page-video" Any`
-    t =    87.42s         Checking existence of `"category-page-video" Any`
-    t =    87.44s Get number of matches for: Elements matching predicate 'identifier BEGINSWITH "home-tool-"'
-    t =    87.49s Find the Any (Element at index 0)
-    t =    87.53s Find the Any (Element at index 1)
-    t =    87.58s Find the Any (Element at index 2)
-    t =    87.63s Find the Any (Element at index 3)
-    t =    87.69s Find the Any (Element at index 4)
-    t =    87.76s Find the Any (Element at index 5)
-    t =    87.81s Find the Any (Element at index 6)
-    t =    87.84s Find the Any (Element at index 7)
-    t =    87.89s Find the Window (First Match)
-    t =    87.90s Find the "home-tool-video" Button
-    t =    87.95s Find the "home-tool-beatreel" Button
-    t =    88.00s Find the "home-tool-trailer" Button
-    t =    88.05s Find the "home-tool-celebrate" Button
-    t =    88.11s Find the "home-tool-funny" Button
-    t =    88.15s Find the "home-tool-post" Button
-    t =    88.22s Find the "home-tool-animate" Button
-    t =    88.25s Find the "home-tool-fitit" Button
-    t =    88.30s Find the "category-back" Any
-    t =    88.36s Tap "category-back" Button
-    t =    88.36s     Wait for com.tenzy.toolkit to idle
-    t =    88.36s     Find the "category-back" Button
-    t =    88.44s     Check for interrupting elements affecting "category-back" Button
-    t =    88.51s     Synthesize event
-    t =    88.83s     Wait for com.tenzy.toolkit to idle
-    t =    90.21s Waiting 10.0s for "tab-words" Any to exist
-    t =    91.23s     Checking `Expect predicate `existsNoRetry == 1` for object "tab-words" Any`
-    t =    91.23s         Checking existence of `"tab-words" Any`
-    t =    91.27s Find the "tab-words" Any
-    t =    91.31s Tap "tab-words" Button
-    t =    91.31s     Wait for com.tenzy.toolkit to idle
-    t =    91.32s     Find the "tab-words" Button
-    t =    91.35s     Check for interrupting elements affecting "tab-words" Button
-    t =    91.42s     Synthesize event
-    t =    91.74s     Wait for com.tenzy.toolkit to idle
-    t =    92.12s Waiting 10.0s for "category-page-words" Any to exist
+    t =    18.52s     Wait for com.tenzy.toolkit to idle
+    t =    18.79s Waiting 5.0s for StaticText (First Match) to exist
+    t =    19.83s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    19.83s         Checking existence of `StaticText (First Match)`
+    t =    19.91s Terminate com.tenzy.toolkit:46383
+    t =    20.97s Open com.tenzy.toolkit
+    t =    20.97s     Launch com.tenzy.toolkit
+2026-12-06 08:01:15.245 xcodebuild[16803:50890] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 08:01:15.245 xcodebuild[16803:50890] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    22.17s         Setting up automation session
+    t =    29.70s         Wait for com.tenzy.toolkit to idle
+    t =    33.94s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    33.94s Waiting 10.0s for "run-watermark-words" TextField to exist
+    t =    35.00s     Checking `Expect predicate `existsNoRetry == 1` for object "run-watermark-words" TextField`
+    t =    35.00s         Checking existence of `"run-watermark-words" TextField`
+    t =    35.32s Tap "run-watermark-words" TextField
+    t =    35.32s     Wait for com.tenzy.toolkit to idle
+    t =    35.32s     Find the "run-watermark-words" TextField
+    t =    35.36s     Check for interrupting elements affecting "run-watermark-words" TextField
+    t =    35.44s     Synthesize event
+    t =    35.76s     Wait for com.tenzy.toolkit to idle
+    t =    36.69s Type ' Chase' into "run-watermark-words" TextField
+    t =    36.69s     Wait for com.tenzy.toolkit to idle
+    t =    37.02s     Find the "run-watermark-words" TextField
+    t =    37.16s     Check for interrupting elements affecting "run-watermark-words" TextField
+    t =    37.21s     Synthesize event
+    t =    37.54s     Wait for com.tenzy.toolkit to idle
+    t =    37.54s Waiting 5.0s for StaticText (First Match) to exist
+    t =    38.59s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    38.60s         Checking existence of `StaticText (First Match)`
+    t =    38.71s Terminate com.tenzy.toolkit:46992
+    t =    39.79s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testWatermarkToolsLetYouTypeYourOwnWords]' passed (39.857 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testWelcomeIsOneScreenAndOpensTheChosenTab]' started.
+    t =     0.00s Start Test at 2026-12-06 08:01:34.124
+    t =     0.07s Set Up
+    t =     0.07s Open com.tenzy.toolkit
+    t =     0.07s     Launch com.tenzy.toolkit
+2026-12-06 08:01:34.213 xcodebuild[16803:50890] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 08:01:34.213 xcodebuild[16803:50890] [MT] IDELaunchParametersSnapshot: no debugger version
