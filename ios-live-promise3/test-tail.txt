@@ -1,20 +1,40 @@
-Command line invocation:
-    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.2-arm64-x86_64.xctestrun -destination id=D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34 "-only-testing:HandyToolsUITests/PromiseTests/testReadyToPostMakesATallClipAndSavesIt" -resultBundlePath TestResults.xcresult
-
-Writing result bundle at path:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
-
-2026-12-06 18:26:38.316984+0000 HandyToolsUITests-Runner[39180:120512] [Default] Running tests...
-    t =      nans Interface orientation changed to Portrait
-Test Suite 'Selected tests' started at 2026-12-06 18:27:02.683.
-Test Suite 'HandyToolsUITests.xctest' started at 2026-12-06 18:27:02.693.
-Test Suite 'PromiseTests' started at 2026-12-06 18:27:02.694.
-Test Case '-[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt]' started.
-    t =     0.04s Start Test at 2026-12-06 18:27:02.736
-    t =     1.57s Set Up
-    t =     1.59s Open com.tenzy.toolkit
-    t =     1.59s     Launch com.tenzy.toolkit
-2026-12-06 18:27:06.107 xcodebuild[37725:115825] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 18:27:06.107 xcodebuild[37725:115825] [MT] IDELaunchParametersSnapshot: no debugger version
-objc[39180]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.mMgDaQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x105840398) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.mMgDaQ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1059cc310). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
-    t =    13.56s         Setting up automation session
+    t =    43.89s     Find the Target Application 'com.tenzy.toolkit'
+    t =    44.00s     Check for interrupting elements affecting "Tenzy" Application
+    t =    44.11s     Synthesize event
+    t =    44.56s     Wait for com.tenzy.toolkit to idle
+    t =    46.87s Find the "smartrun-test-readyToPost" Button
+    t =    46.97s Swipe up Target Application 'com.tenzy.toolkit'
+    t =    46.97s     Wait for com.tenzy.toolkit to idle
+    t =    46.97s     Find the Target Application 'com.tenzy.toolkit'
+    t =    47.05s     Check for interrupting elements affecting "Tenzy" Application
+    t =    47.37s     Synthesize event
+    t =    47.80s     Wait for com.tenzy.toolkit to idle
+    t =    49.90s Find the "smartrun-test-readyToPost" Button
+    t =    50.03s Swipe up Target Application 'com.tenzy.toolkit'
+    t =    50.03s     Wait for com.tenzy.toolkit to idle
+    t =    50.03s     Find the Target Application 'com.tenzy.toolkit'
+    t =    50.10s     Check for interrupting elements affecting "Tenzy" Application
+    t =    50.17s     Synthesize event
+    t =    50.59s     Wait for com.tenzy.toolkit to idle
+    t =    52.71s Find the "smartrun-test-readyToPost" Button
+    t =    52.79s Tap "smartrun-test-readyToPost" Button
+    t =    52.79s     Wait for com.tenzy.toolkit to idle
+    t =    52.79s     Find the "smartrun-test-readyToPost" Button
+    t =    52.84s     Check for interrupting elements affecting "smartrun-test-readyToPost" Button
+    t =    52.91s     Synthesize event
+    t =    53.21s     Wait for com.tenzy.toolkit to idle
+    t =    53.22s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    53.44s Checking existence of `"smartruns-note" Any`
+    t =    58.69s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    58.86s Checking existence of `"smartruns-note" Any`
+    t =    64.05s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    64.38s Checking existence of `"smartruns-note" Any`
+    t =    69.52s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    69.71s Checking existence of `"smartruns-note" Any`
+    t =    74.86s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    75.17s Checking existence of `"smartruns-note" Any`
+    t =    80.49s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    80.67s Checking existence of `"smartruns-note" Any`
+    t =    85.82s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    86.08s Checking existence of `"smartruns-note" Any`
+    t =    91.34s Checking existence of `"smartrun-check-readyToPost" Any`
