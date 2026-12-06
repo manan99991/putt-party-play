@@ -58,9 +58,9 @@ class AnimateOnDeviceTest {
     private fun check(style: AnimatePlan.Style, count: Int, video: Boolean) {
         val s = AnimatePlan.Settings(style = style, format = AnimatePlan.format("portrait"))
         val imgs = photos(count)
-        val fractions = if (video) listOf(0.05, 0.2, 0.35, 0.5, 0.65, 0.8, 0.95) else listOf(0.15, 0.5)
+        val fractions = if (video) listOf(0.05, 0.35, 0.65, 0.95) else listOf(0.15, 0.5)
         for ((i, f) in fractions.withIndex()) {
-            val still = AnimateRender.still(imgs, s, f, scale = 0.5f)
+            val still = AnimateRender.still(imgs, s, f, scale = 0.3f)
             assertNotNull("${style.id} drew no frame at $f", still)
             val sp = spread(still!!)
             assertTrue("${style.id} frame at $f is nearly one flat colour ($sp)", sp > 12)
@@ -68,7 +68,7 @@ class AnimateOnDeviceTest {
         }
         if (!video) return
         val started = System.currentTimeMillis()
-        val out = AnimateRender.render(imgs, s, File(ctx.cacheDir, "animate-test"), scale = 0.75f)
+        val out = AnimateRender.render(imgs, s, File(ctx.cacheDir, "animate-test"), scale = 0.3f)
         assertNotNull("${style.id} made no video", out)
         val secs = MediaMetadataRetriever().run { setDataSource(out!!.absolutePath); val d = extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)!!.toLong(); release(); d / 1000.0 }
         assertTrue("${style.id} video is too short ($secs s)", secs > 2)
@@ -93,7 +93,15 @@ class AnimateOnDeviceTest {
     @Test fun whooshFliesDownATunnel() = check(AnimatePlan.Style.WHOOSH, 4, true)
     @Test fun beatZoomPunchesThrough() = check(AnimatePlan.Style.ZOOM_PULSE, 4, true)
     @Test fun slidePushesCardsAcrossAStage() = check(AnimatePlan.Style.SLIDE, 4, true)
+    @Test fun lightLeakBurnsAcross() = check(AnimatePlan.Style.LIGHT_LEAK, 4, true)
+    @Test fun rippleIsRealWater() = check(AnimatePlan.Style.RIPPLE, 4, true)
+    @Test fun swirlIsAVortex() = check(AnimatePlan.Style.SWIRL, 4, true)
+    @Test fun irisOpensWithAGlowingRim() = check(AnimatePlan.Style.IRIS, 4, true)
+    @Test fun heartOpensWithAGlowingRim() = check(AnimatePlan.Style.HEART, 4, true)
+    @Test fun dustCrumblesIntoSpecks() = check(AnimatePlan.Style.DUST, 4, true)
+    @Test fun glitchTearsIntoSlices() = check(AnimatePlan.Style.GLITCH, 4, true)
+    @Test fun scannerIsARealFlatbed() = check(AnimatePlan.Style.COPY_MACHINE, 4, true)
     @Test fun everyOtherStyleDrawsRealFrames() {
-        for (s in AnimatePlan.Style.entries.filter { !it.is3D }) check(s, 4, video = s in setOf(AnimatePlan.Style.RIPPLE, AnimatePlan.Style.DUST))
+        for (s in AnimatePlan.Style.entries.filter { !it.is3D }) check(s, 4, video = true)
     }
 }

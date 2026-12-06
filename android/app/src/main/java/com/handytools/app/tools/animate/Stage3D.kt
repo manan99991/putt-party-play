@@ -32,6 +32,7 @@ class Stage3D(private val style: Style, private val photos: List<Bitmap>, privat
         val t = frame.toDouble() / tl.fps
         val p = AnimatePlan.phase(frame, tl)
         gl.items.clear()
+        gl.exposure = 1f
         when (style) {
             Style.CUBE -> cube(p, t)
             Style.CARD_FLIP -> cardFlip(p, t)
@@ -44,7 +45,9 @@ class Stage3D(private val style: Style, private val photos: List<Bitmap>, privat
             Style.FOLD -> fold(p, t)
             Style.PIXELATE -> tiles(p, t, 7, false)
             Style.BLINDS -> tiles(p, t, 9, true)
-            Style.KEN_BURNS, Style.CROSSFADE -> photo3D(frame, tl)
+            Style.KEN_BURNS, Style.CROSSFADE, Style.LIGHT_LEAK -> photo3D(frame, tl)
+            Style.RIPPLE, Style.SWIRL, Style.IRIS, Style.HEART, Style.DUST, Style.GLITCH -> surfaceSheet(p, t)
+            Style.COPY_MACHINE -> scanner(p, t)
             Style.WHOOSH, Style.ZOOM_PULSE -> tunnel(p, t)
             Style.SLIDE -> slide(p, t)
             else -> flipbook(p, t)
@@ -55,9 +58,9 @@ class Stage3D(private val style: Style, private val photos: List<Bitmap>, privat
     private fun build() {
         when (style) {
             Style.CUBE, Style.CARD_FLIP, Style.DOORS, Style.CAROUSEL, Style.SHATTER, Style.FILM_STRIP, Style.FOLD,
-            Style.PIXELATE, Style.BLINDS, Style.SLIDE -> studio()
+            Style.PIXELATE, Style.BLINDS, Style.SLIDE, Style.RIPPLE, Style.SWIRL, Style.IRIS, Style.HEART, Style.DUST, Style.GLITCH, Style.COPY_MACHINE -> studio()
             Style.WHOOSH, Style.ZOOM_PULSE -> { studio(); gl.floorMat = null; gl.bgTop = floatArrayOf(0.02f, 0.02f, 0.04f); gl.bgBottom = floatArrayOf(0.01f, 0.01f, 0.02f); gl.fovDeg = 40f }
-            Style.KEN_BURNS, Style.CROSSFADE -> { gl.floorMat = null; gl.bgTop = floatArrayOf(0f, 0f, 0f); gl.bgBottom = floatArrayOf(0f, 0f, 0f); gl.fovDeg = 34f; gl.vignette = 0.3f }
+            Style.KEN_BURNS, Style.CROSSFADE, Style.LIGHT_LEAK -> { gl.floorMat = null; gl.bgTop = floatArrayOf(0f, 0f, 0f); gl.bgBottom = floatArrayOf(0f, 0f, 0f); gl.fovDeg = 34f; gl.vignette = 0.3f }
             else -> table()
         }
     }
@@ -530,7 +533,8 @@ class Stage3D(private val style: Style, private val photos: List<Bitmap>, privat
         // Drawn in order. Ken Burns: this photo, then the next fading in over it. Crossfade: the next (waiting behind),
         // then this one drifting toward you and melting away.
         for (j in if (cross) showing.reversed() else showing) {
-            val alpha = if (cross) (if (j == k) 1 - e else 1f) else if (j == k) 1f else e
+            val leakSwap = ((v - 0.36) / 0.28).coerceIn(0.0, 1.0).toFloat()
+            val alpha = if (cross) (if (j == k) 1 - e else 1f) else if (j == k) 1f else if (style == Style.LIGHT_LEAK) leakSwap else e
             val zOff = if (cross) (if (j == k) 0.7f * e else -0.6f * (1 - e)) else 0f
             val l = layers(j)
             gl.items.add(Item(GlStage.plane(ww, hh), Mat(tex = l.bg, unlit = true, castsShadow = false, color = floatArrayOf(1f, 1f, 1f, alpha)),
@@ -541,6 +545,13 @@ class Stage3D(private val style: Style, private val photos: List<Bitmap>, privat
         val a = pose(k); val b = pose(min(n - 1, k + 1))
         val x = a[0] + (b[0] - a[0]) * e; val y = a[1] + (b[1] - a[1]) * e; val d = a[2] + (b[2] - a[2]) * e
         gl.lookAt(floatArrayOf(x, y, d), floatArrayOf(x * 0.35f, y * 0.35f, 0f))
+        if (style == Style.LIGHT_LEAK && v > 0) {
+            // Warm film light: blooms of orange and rose burning across, brightest mid-change.
+            val i = min(1f, sin(PI * v).toFloat() * 1.25f)
+            gl.items.add(Item(GlStage.plane(1.1f, 1.1f), Mat(tex = leakTexture(), unlit = true, castsShadow = false, color = floatArrayOf(1f, 1f, 1f, i)),
+                M.model(x * 0.65f - 0.5f + v.toFloat(), y * 0.65f, d - 1.2f, rx = (PI / 2).toFloat(), rz = 0.4f * v.toFloat() - 0.2f)))
+            gl.exposure = 1f + 0.15f * i
+        }
     }
 
     // MARK: Whoosh and Beat zoom — photos hang one behind another down a dark tunnel of light streaks; the camera
@@ -592,6 +603,184 @@ class Stage3D(private val style: Style, private val photos: List<Bitmap>, privat
         if (p is Phase.Move) slab(min(n - 1, p.k + 1), cw, ch, 0.035f, M.model(push * (1 - e), ch / 2 + 0.02f + 0.06f * lean, -0.25f * lean, ry = -0.55f * (1 - e), rz = 0.05f * lean))
         frameCamera(ch, cw, 0.5 * lean, t)
     }
+
+
+    // MARK: Living surfaces — the photo as a finely divided sheet rebuilt every frame: it ripples like water, twists
+    // into a vortex, opens through a glowing iris or heart, crumbles to dust, or tears apart into slices.
+
+    /** One sheet over a w×h photo: `move` bends each point (u, v down → offset); `pick` says which photo each cell
+     *  shows (0 this, 1 next, -1 none); with `cell` every cell is loose (offset, scale) — for dust and glitch. */
+    private fun sheet(w: Float, h: Float, cols: Int, rows: Int, a: Mat, b: Mat, model: FloatArray,
+                      move: (Float, Float) -> FloatArray = { _, _ -> floatArrayOf(0f, 0f, 0f) },
+                      cell: ((Float, Float) -> FloatArray)? = null, pick: (Float, Float) -> Int) {
+        val outA = ArrayList<Float>(); val outB = ArrayList<Float>()
+        fun put(o: ArrayList<Float>, p: FloatArray, n: FloatArray, u: Float, v: Float) { o.add(p[0]); o.add(p[1]); o.add(p[2]); o.add(n[0]); o.add(n[1]); o.add(n[2]); o.add(u); o.add(v) }
+        if (cell == null) {
+            val g = Array((rows + 1) * (cols + 1)) { i -> val r = i / (cols + 1); val c = i % (cols + 1)
+                val u = c.toFloat() / cols; val v = r.toFloat() / rows; val d = move(u, v)
+                floatArrayOf((u - 0.5f) * w + d[0], (0.5f - v) * h + d[1], d[2]) }
+            fun at(r: Int, c: Int) = g[r.coerceIn(0, rows) * (cols + 1) + c.coerceIn(0, cols)]
+            val nrm = Array(g.size) { i -> val r = i / (cols + 1); val c = i % (cols + 1)
+                val dx = at(r, c + 1).zip(at(r, c - 1)) { x, y -> x - y }; val dy = at(r - 1, c).zip(at(r + 1, c)) { x, y -> x - y }
+                var nx = dx[1] * dy[2] - dx[2] * dy[1]; var ny = dx[2] * dy[0] - dx[0] * dy[2]; var nz = dx[0] * dy[1] - dx[1] * dy[0]
+                val l = max(1e-6f, sqrt(nx * nx + ny * ny + nz * nz)); nx /= l; ny /= l; nz /= l
+                floatArrayOf(nx, ny, nz) }
+            for (r in 0 until rows) for (c in 0 until cols) {
+                val which = pick((c + 0.5f) / cols, (r + 0.5f) / rows); if (which < 0) continue
+                val o = if (which == 0) outA else outB
+                for ((rr, cc) in listOf(r to c, r + 1 to c, r to c + 1, r to c + 1, r + 1 to c, r + 1 to c + 1)) {
+                    val i = rr * (cols + 1) + cc; put(o, g[i], nrm[i], cc.toFloat() / cols, rr.toFloat() / rows)
+                }
+            }
+        } else {
+            val up = floatArrayOf(0f, 0f, 1f)
+            for (r in 0 until rows) for (c in 0 until cols) {
+                val u0 = c.toFloat() / cols; val v0 = r.toFloat() / rows; val u1 = (c + 1f) / cols; val v1 = (r + 1f) / rows
+                val which = pick((u0 + u1) / 2, (v0 + v1) / 2); if (which < 0) continue
+                val m = cell((u0 + u1) / 2, (v0 + v1) / 2); val sc = m[3]; if (sc <= 0.01f) continue
+                val cx = ((u0 + u1) / 2 - 0.5f) * w; val cy = (0.5f - (v0 + v1) / 2) * h
+                val o = if (which == 0) outA else outB
+                for ((u, v) in listOf(u0 to v0, u0 to v1, u1 to v0, u1 to v0, u0 to v1, u1 to v1)) {
+                    val x = (u - 0.5f) * w; val y = (0.5f - v) * h
+                    put(o, floatArrayOf(cx + (x - cx) * sc + m[0], cy + (y - cy) * sc + m[1], m[2]), up, u, v)
+                }
+            }
+        }
+        if (outA.isNotEmpty()) gl.items.add(Item(GlStage.mesh(outA.toFloatArray()), a, model))
+        if (outB.isNotEmpty()) gl.items.add(Item(GlStage.mesh(outB.toFloatArray()), b, model))
+    }
+
+    /** A glowing ribbon through points (x, y) in the sheet's plane, a hair in front of it. */
+    private fun ribbon(pts: List<FloatArray>, width: Float, glow: Mat, model: FloatArray) {
+        val v = ArrayList<Float>()
+        for (i in pts.indices) {
+            val p0 = pts[i]; val p1 = pts[(i + 1) % pts.size]
+            val dx = p1[0] - p0[0]; val dy = p1[1] - p0[1]; val l = max(1e-5f, sqrt(dx * dx + dy * dy))
+            val nx = -dy / l * width / 2; val ny = dx / l * width / 2
+            val q = listOf(floatArrayOf(p0[0] - nx, p0[1] - ny), floatArrayOf(p0[0] + nx, p0[1] + ny), floatArrayOf(p1[0] - nx, p1[1] - ny), floatArrayOf(p1[0] + nx, p1[1] + ny))
+            for (j in intArrayOf(0, 2, 1, 1, 2, 3)) { v.add(q[j][0]); v.add(q[j][1]); v.add(0.02f); v.add(0f); v.add(0f); v.add(1f); v.add(0f); v.add(0f) }
+        }
+        gl.items.add(Item(GlStage.mesh(v.toFloatArray()), glow, model))
+    }
+
+    /** Inside the heart (x right, y up, about ±0.6). */
+    private fun inHeart(x: Float, y: Float): Boolean { val xx = x * 1.6f; val yy = y * 1.6f + 0.15f; val q = xx * xx + yy * yy - 1; return q * q * q - xx * xx * yy * yy * yy <= 0 }
+
+    private fun surfaceSheet(p: Phase, t: Double) {
+        val (cw, ch) = cardSize
+        val w = cw; val h = ch
+        val k = p.k; val v = (p as? Phase.Move)?.v ?: 0.0
+        val nx = min(n - 1, k + 1)
+        val fv = v.toFloat(); val e = AnimatePlan.ease(v).toFloat()
+        val gloss = style == Style.RIPPLE
+        val a = Mat(tex = photo(k, cw / ch), rough = if (gloss) 0.12f else 0.45f); val b = Mat(tex = photo(nx, cw / ch), rough = if (gloss) 0.12f else 0.45f)
+        val model = M.model(0f, h / 2 + 0.02f, 0f)
+        val aspect = w / h
+        fun dist(u: Float, vv: Float, cu: Float = 0.5f, cv: Float = 0.5f) = sqrt(((u - cu) * aspect).pow(2) + (vv - cv).pow(2)) * h
+        when (style) {
+            Style.RIPPLE -> {
+                val r0 = fv * 1.35f * max(w, h); val amp = 0.09f * (1 - 0.5f * fv); val idle = (0.012 * sin(t * 1.3)).toFloat()
+                sheet(w, h, 80, 106, a, b, model, move = { u, vv ->
+                    val d = dist(u, vv, 0.5f, 0.45f)
+                    val z = if (v > 0) amp * sin(16 * (d - r0)) * exp(-4.5f * abs(d - r0)) + 0.02f * sin(30 * d - t.toFloat() * 6) * exp(-2 * d) * fv
+                        else idle * sin(6 * d - t.toFloat() * 2)
+                    floatArrayOf(0f, 0f, z)
+                }, pick = { u, vv -> if (v > 0 && dist(u, vv, 0.5f, 0.45f) < r0) 1 else 0 })
+            }
+            Style.SWIRL -> {
+                val s = sin(PI * v).toFloat(); val rmax = 0.62f * sqrt(w * w + h * h)
+                sheet(w, h, 72, 98, a, b, model, move = { u, vv ->
+                    val x = (u - 0.5f) * w; val y = (0.5f - vv) * h
+                    val f = max(0f, 1 - sqrt(x * x + y * y) / rmax); val ang = s * 7 * f * f
+                    floatArrayOf(x * cos(ang) - y * sin(ang) - x, x * sin(ang) + y * cos(ang) - y, -1.1f * s * f * f)
+                }, pick = { _, _ -> if (v >= 0.5) 1 else 0 })
+            }
+            Style.IRIS, Style.HEART -> {
+                if (v > 0) slab(nx, cw, ch, 0.02f, M.model(0f, ch / 2 + 0.02f, -0.12f))
+                val scale = e * 2.3f * max(w, h)
+                sheet(w, h, 110, 146, a, b, model, pick = { u, vv ->
+                    if (v <= 0) 0
+                    else if (style == Style.IRIS) (if (dist(u, vv) < scale * 0.5f) -1 else 0)
+                    else (if (inHeart((u - 0.5f) * w / max(0.001f, scale), (0.52f - vv) * h / max(0.001f, scale))) -1 else 0)
+                })
+                if (v > 0 && v < 1) {
+                    val glow = if (style == Style.HEART) Mat(color = floatArrayOf(1f, 0.45f, 0.6f, 1f), unlit = true, castsShadow = false)
+                        else Mat(color = floatArrayOf(1f, 0.88f, 0.6f, 1f), unlit = true, castsShadow = false)
+                    val pts = (0 until 96).map { i ->
+                        val th = i / 96.0 * 2 * PI
+                        if (style == Style.IRIS) floatArrayOf((cos(th) * scale * 0.5).toFloat(), (sin(th) * scale * 0.5).toFloat())
+                        else { // walk out from the middle until leaving the heart
+                            var lo = 0f; var hi = 1f
+                            repeat(18) { val m = (lo + hi) / 2; if (inHeart((cos(th) * m).toFloat(), (sin(th) * m).toFloat())) lo = m else hi = m }
+                            floatArrayOf((cos(th) * lo).toFloat() * scale, (sin(th) * lo).toFloat() * scale - 0.02f * h)
+                        }
+                    }
+                    ribbon(pts, 0.035f, glow, model)
+                    gl.exposure = 1f + 0.25f * sin(PI * v).toFloat()
+                }
+            }
+            Style.DUST -> {
+                if (v > 0) slab(nx, cw, ch, 0.02f, M.model(0f, ch / 2 + 0.02f, -0.15f))
+                fun noise(x: Float, y: Float): Float { val q = sin(x * 127.1f + y * 311.7f) * 43758.547f; return q - floor(q) }
+                sheet(w, h, 60, 80, a, b, model, cell = { u, vv ->
+                    val nn = noise(u, vv); val start = u * 0.6f + nn * 0.25f
+                    val q = ((fv * 1.5f - start) / 0.55f).coerceIn(0f, 1f)
+                    if (q <= 0f) floatArrayOf(0f, 0f, 0f, 1f)
+                    else floatArrayOf((0.6f + nn) * q * q * 1.4f, (0.3f + noise(vv, u) * 0.8f) * q * 1.1f, (nn - 0.3f) * q * 0.9f, 1 - q * 0.9f)
+                }, pick = { _, _ -> 0 })
+            }
+            else -> { // glitch
+                val k2 = sin(PI * v).toFloat()
+                fun hash(x: Float): Float { val y = sin(x * 12.9898f) * 43758.547f; return y - floor(y) }
+                val tick = (t * 18).toInt().toFloat()
+                sheet(w, h, 2, 40, a, b, model, cell = { _, vv ->
+                    val row = floor(vv * 40)
+                    val jump = if (hash(row + tick) > 0.6f) (hash(row * 3 + tick) - 0.5f) * 0.5f * k2 else 0f
+                    floatArrayOf(jump * w, 0f, hash(row + tick * 7) * 0.12f * k2, 1f)
+                }, pick = { u, vv ->
+                    val row = floor(vv * 40)
+                    val flip = hash(row * 5 + tick + floor(u * 2)) < k2 * 0.45f
+                    if ((v >= 0.5) != flip) 1 else 0
+                })
+            }
+        }
+        frameCamera(ch, cw, if (style == Style.SWIRL) 0.4 * sin(PI * v) else 0.15 * sin(PI * v), t)
+    }
+
+    // MARK: Scanner — the photo lies on a flatbed's glass; a bright light bar sweeps under it, leaving the next photo
+
+    private fun scanner(p: Phase, t: Double) {
+        val (cw, ch) = cardSize
+        val k = p.k; val v = (p as? Phase.Move)?.v ?: 0.0
+        val body = Mat(color = floatArrayOf(0.16f, 0.16f, 0.17f, 1f), rough = 0.35f)
+        box(cw + 0.36f, 0.12f, ch + 0.5f, List(6) { body }, M.model(0f, 0.06f, 0f))
+        val barV = v.toFloat() * 1.08f - 0.04f
+        val a = Mat(tex = photo(k, cw / ch), rough = 0.12f); val b = Mat(tex = photo(min(n - 1, k + 1), cw / ch), rough = 0.12f)
+        // Lying flat on the glass: the sheet turned face up.
+        sheet(cw, ch, 1, 200, a, b, M.model(0f, 0.125f, 0f, rx = (-PI / 2).toFloat()), pick = { _, vv -> if (v > 0 && vv < barV) 1 else 0 })
+        if (v > 0 && v < 1) {
+            val glow = Mat(color = floatArrayOf(0.8f, 1f, 0.88f, 1f), unlit = true, castsShadow = false)
+            box(cw + 0.2f, 0.02f, 0.05f, List(6) { glow }, M.model(0f, 0.13f, -ch / 2 + barV * ch))
+            gl.exposure = 1.1f
+        }
+        val vfov = Math.toRadians(34.0)
+        val need = max(ch / 0.8, cw / 0.82 / frameAspect)
+        val dist = need / 2 / tan(vfov / 2)
+        val drift = 0.05 * sin(t * 0.5)
+        gl.lookAt(floatArrayOf(drift.toFloat(), (dist * 0.9).toFloat(), (dist * 0.42).toFloat()), floatArrayOf(0f, 0.12f, 0.02f))
+    }
+
+    // MARK: Light leak — warm film light burning across the 3D photos, the photos swapping under its brightest moment
+
+    private fun leakTexture(): Int = gl.texture("leak") {
+        val b = Bitmap.createBitmap(512, 512, Bitmap.Config.ARGB_8888); val c = Canvas(b)
+        for ((x, y, r, col) in listOf(Quad(190f, 210f, 260f, 0xFFFF8C26.toInt()), Quad(350f, 325f, 210f, 0xFFFF4059.toInt()), Quad(280f, 130f, 150f, 0xFFFFE680.toInt()))) {
+            val p = Paint(Paint.ANTI_ALIAS_FLAG); p.shader = android.graphics.RadialGradient(x, y, r, col, col and 0x00ffffff, android.graphics.Shader.TileMode.CLAMP)
+            c.drawCircle(x, y, r, p)
+        }
+        b
+    }
+    private data class Quad(val x: Float, val y: Float, val r: Float, val col: Int)
 
     companion object {
         fun rgb(r: Float, g: Float, b: Float) = android.graphics.Color.rgb((r * 255).toInt(), (g * 255).toInt(), (b * 255).toInt())
