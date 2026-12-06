@@ -1,0 +1,1 @@
+SLOW| main thread busy at 17:15:40 (sample 1): 80% busy in: protocol witness for View.body.getter in conformance BuilderView | BuilderView.body.getter | Group.init(content:) | closure #1 in BuilderView.body.getter
