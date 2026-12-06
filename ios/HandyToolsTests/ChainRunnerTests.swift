@@ -86,7 +86,7 @@ final class ChainRowTests: XCTestCase {
 
 final class ChainTemplateTests: XCTestCase {
     func testTwentyEightTemplatesAllValidAndUnique() {
-        XCTAssertEqual(ChainTemplates.all.count, 95)   // 4 Dec: the emoji mosaic is gone (Put Me In… does that job)
+        XCTAssertEqual(ChainTemplates.all.count, 94)   // 6 Dec: slow-mo merged into "Change video speed" (one speed bar)
         XCTAssertEqual(Set(ChainTemplates.all.map(\.id)).count, ChainTemplates.all.count)
     }
     func testShareRoundTripAndRejectsJunk() throws {
