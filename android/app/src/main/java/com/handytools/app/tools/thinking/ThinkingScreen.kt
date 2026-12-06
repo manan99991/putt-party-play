@@ -60,14 +60,20 @@ fun ThinkingScreen() {
     // asking the person to run it again.
     var tasks by remember { mutableStateOf<List<ThinkingEngine.Task>>(emptyList()) }
     var places by remember { mutableStateOf<List<String>>(emptyList()) }
+    var question by remember { mutableStateOf(false) }
 
-    fun recompute() {
+    fun recompute(forceList: Boolean = false) {
+        question = false
         val now = System.currentTimeMillis()
         // Looking for somewhere to go isn't a to-do list (5 Dec): the places, searched near you in Maps.
         if (com.handytools.app.tools.builder.ThinkingPlaces.isPlaces(dump)) {
             places = com.handytools.app.tools.builder.ThinkingPlaces.queries(dump); tasks = emptyList(); return
         }
         places = emptyList()
+        // 6 Dec (Manan): a question or a plan is never chopped into a to-do list.
+        if (!forceList && !com.handytools.app.tools.builder.ThinkingPlaces.isTaskList(dump)) {
+            question = true; tasks = emptyList(); return
+        }
         tasks = if (tab == 0) ThinkingEngine.clearMyHead(dump, now) else ThinkingEngine.myDay(dump, now)
     }
 
@@ -98,6 +104,15 @@ fun ThinkingScreen() {
             places.firstNotNullOfOrNull { com.handytools.app.tools.builder.ThinkingPlaces.listingsUrl(it) }?.let { u ->
                 HSecondaryButton(com.handytools.app.I18n.t("What's on today"), modifier = Modifier.fillMaxWidth()) { open(ctx, u) }
             }
+        }
+
+        if (question) {
+            Spacer(Modifier.size(16.dp))
+            Text(com.handytools.app.I18n.t("This reads like a question or a plan"), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+            Text(com.handytools.app.I18n.t("So Tenzy won't chop it into a to-do list. Thought-through answers with options come to Android in the next update."),
+                color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall)
+            Spacer(Modifier.size(8.dp))
+            HSecondaryButton("Make it a to-do list anyway", modifier = Modifier.fillMaxWidth()) { recompute(forceList = true) }
         }
 
         if (tasks.isNotEmpty()) {

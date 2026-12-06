@@ -23788,5 +23788,35 @@
   "ja": "一致するメモなし：",
   "pt": "Nenhuma nota para",
   "zh": "没有匹配的笔记："
+ },
+ "This reads like a question or a plan": {
+  "de": "Das klingt nach einer Frage oder einem Plan",
+  "es": "Esto parece una pregunta o un plan",
+  "fr": "Cela ressemble à une question ou à un projet",
+  "hi": "यह एक सवाल या योजना जैसा लगता है",
+  "it": "Sembra una domanda o un piano",
+  "ja": "これは質問か計画のようです",
+  "pt": "Isto parece uma pergunta ou um plano",
+  "zh": "这看起来像一个问题或计划"
+ },
+ "So Tenzy won't chop it into a to-do list. Thought-through answers with options come to Android in the next update.": {
+  "de": "Tenzy macht daraus keine To-do-Liste. Durchdachte Antworten mit Optionen kommen mit dem nächsten Android-Update.",
+  "es": "Tenzy no lo convertirá en una lista de tareas. Las respuestas pensadas con opciones llegan a Android en la próxima actualización.",
+  "fr": "Tenzy ne le découpe pas en liste de tâches. Les réponses réfléchies avec des options arrivent sur Android à la prochaine mise à jour.",
+  "hi": "Tenzy इसे काम की सूची में नहीं तोड़ेगा। विकल्पों वाले सोचे-समझे जवाब अगले Android अपडेट में आएँगे।",
+  "it": "Tenzy non lo spezzerà in una lista di cose da fare. Le risposte ragionate con opzioni arrivano su Android con il prossimo aggiornamento.",
+  "ja": "Tenzyはこれをやることリストに分割しません。選択肢付きのじっくり考えた回答は次のAndroidアップデートで追加されます。",
+  "pt": "O Tenzy não vai transformar isto numa lista de tarefas. Respostas pensadas com opções chegam ao Android na próxima atualização.",
+  "zh": "Tenzy 不会把它拆成待办清单。带选项的深思熟虑的回答将在下次 Android 更新中推出。"
+ },
+ "Make it a to-do list anyway": {
+  "de": "Trotzdem als To-do-Liste",
+  "es": "Convertirlo en lista igualmente",
+  "fr": "En faire quand même une liste",
+  "hi": "फिर भी काम की सूची बनाएँ",
+  "it": "Fanne comunque una lista",
+  "ja": "それでもリストにする",
+  "pt": "Fazer lista mesmo assim",
+  "zh": "仍然做成待办清单"
  }
 }

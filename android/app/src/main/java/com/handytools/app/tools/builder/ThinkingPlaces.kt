@@ -39,6 +39,25 @@ object ThinkingPlaces {
         return queries(text).isNotEmpty() && ask.containsMatchIn(text) && verbs < 2
     }
 
+
+    /** 6 Dec (Manan): a sentence must never be chopped into a to-do list. Only a real list counts: several short
+     * lines, three or more short comma pieces, a "to do:" lead, two or more task verbs, or a short line that starts
+     * with one ("call the dentist"). Same rule as iOS ThinkBrain.kind. */
+    fun isTaskList(text: String): Boolean {
+        val t = text.trim().lowercase()
+        if (t.isEmpty()) return false
+        if (Regex("""^(to ?do|todo|my list|list:|things to do)""").containsMatchIn(t)) return true
+        val lines = t.lines().map { it.trim() }.filter { it.isNotEmpty() }
+        if (lines.size >= 2 && lines.all { it.split(" ").size <= 10 }) return true
+        val parts = t.split(',', ';').map { it.trim() }.filter { it.isNotEmpty() }
+        if (parts.size >= 3 && parts.all { it.split(" ").size <= 7 }) return true
+        val verbs = taskVerbs.count { Regex("""\b""" + Regex.escape(it)).containsMatchIn(t) }
+        if (verbs >= 2) return true
+        val words = t.split(Regex("""\s+""")).size
+        val startsWithVerb = Regex("""^(""" + taskVerbs.joinToString("|") { Regex.escape(it) } + """)\b""").containsMatchIn(t)
+        return words <= 8 && startsWithVerb
+    }
+
     /** Maps searches around wherever the phone is. */
     fun mapsUri(query: String): String = "geo:0,0?q=" + java.net.URLEncoder.encode(query, "UTF-8")
 
