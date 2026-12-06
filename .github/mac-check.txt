@@ -1,1 +1,1 @@
-HandyToolsUITests/PromiseTests/testVideoEffectsPreviewIsNeverABlackBox
+HandyToolsUITests/PromiseTests/testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame

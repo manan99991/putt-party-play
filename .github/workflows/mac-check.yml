@@ -6,6 +6,7 @@ on:
   push:
     branches: [mac-check]
 concurrency: { group: mac-check, cancel-in-progress: true }
+permissions: { contents: write }
 jobs:
   check:
     runs-on: [self-hosted, tenzy-mac]
@@ -29,6 +30,7 @@ jobs:
           set -o pipefail
           { xcrun metal -v >/dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain; } && bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj
       - name: Run the listed tests
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
           set -o pipefail
           ONLY=$(grep -v '^\s*#' ../.github/mac-check.txt | grep -v '^\s*$' | sed 's/^/-only-testing:/' | tr '\n' ' ')
@@ -43,10 +45,15 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
           defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
           for p in camera microphone photos location; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
+          # The same freeze watcher as the full run: whenever the app's main thread is busy, its stack is kept.
+          bash ../.github/tools/hangwatch.sh > hangwatch.log 2>&1 & echo $! > hangwatch.pid
           xcodebuild test -project HandyTools.xcodeproj -scheme HandyTools -destination "id=$UDID" -derivedDataPath DD $ONLY \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation \
             2>&1 | tee check.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)|DIAG\|" || true
           grep -E "error: -\[|Test Case .*failed" check.log | sort -u | head -20 | sed 's/^/::error::/' || true
+          kill "$(cat hangwatch.pid)" 2>/dev/null || true
+          grep -E "^(HANG|SLOW|NOTE)\|" hangwatch.log | head -20 || true
+          [ -d hangs ] && [ -n "$(ls hangs)" ] && bash ../.github/publish-log.sh mac-hangs hangs || echo "no busy main thread recorded"
           grep -q "TEST SUCCEEDED" check.log
       - name: Clean up
         if: always()
