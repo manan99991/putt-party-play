@@ -1,40 +1,21 @@
-    t =    55.88s         Checking existence of `"seed-done" Any`
-    t =    56.00s Find the "smartrun-test-heavyVideos" Any
-    t =    56.28s Swipe up Target Application 'com.tenzy.toolkit'
-    t =    56.28s     Wait for com.tenzy.toolkit to idle
-    t =    56.28s     Find the Target Application 'com.tenzy.toolkit'
-    t =    56.39s     Check for interrupting elements affecting "Tenzy" Application
-    t =    56.54s     Synthesize event
-    t =    57.21s     Wait for com.tenzy.toolkit to idle
-    t =    59.32s Tap "smartrun-test-heavyVideos" Button
-    t =    59.32s     Wait for com.tenzy.toolkit to idle
-    t =    59.33s     Find the "smartrun-test-heavyVideos" Button
-    t =    59.43s     Check for interrupting elements affecting "smartrun-test-heavyVideos" Button
-    t =    59.61s     Synthesize event
-    t =    59.66s         Scroll element to visible
-    t =    59.67s         Find the "smartrun-test-heavyVideos" Button
-    t =    59.80s         Computed hit point {201, 694} after scrolling to visible
-    t =    60.10s     Wait for com.tenzy.toolkit to idle
-    t =    60.12s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =    60.34s Checking existence of `"smartruns-note" StaticText`
-    t =    70.61s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =    70.80s Checking existence of `"smartruns-note" StaticText`
-    t =    81.01s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =    81.20s Checking existence of `"smartruns-note" StaticText`
-    t =    91.38s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =    91.78s Checking existence of `"smartruns-note" StaticText`
-    t =   102.03s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   102.37s Checking existence of `"smartruns-note" StaticText`
-    t =   112.60s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   112.82s Checking existence of `"smartruns-note" StaticText`
-    t =   122.92s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   123.01s Checking existence of `"smartruns-note" StaticText`
-    t =   133.14s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   133.34s Checking existence of `"smartruns-note" StaticText`
-    t =   143.64s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   143.94s Checking existence of `"smartruns-note" StaticText`
-    t =   154.16s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   154.35s Checking existence of `"smartruns-note" StaticText`
-    t =   164.64s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   195.70s Checking existence of `"smartrun-check-heavyVideos" Button` (retry 1)
-    t =   226.74s Checking existence of `"smartrun-check-heavyVideos" Button` (retry 2)
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.2-arm64-x86_64.xctestrun -destination id=D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34 "-only-testing:HandyToolsUITests/PromiseTests/testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame" -resultBundlePath TestResults.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
+
+2026-12-06 13:46:10.657801+0000 HandyToolsUITests-Runner[64909:184133] [Default] Running tests...
+objc[64909]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.KiTXXs/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x108208398) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.KiTXXs/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10909c310). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-06 13:46:22.860.
+Test Suite 'HandyToolsUITests.xctest' started at 2026-12-06 13:46:22.864.
+Test Suite 'PromiseTests' started at 2026-12-06 13:46:22.864.
+Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' started.
+    t =     0.01s Start Test at 2026-12-06 13:46:22.872
+    t =     1.17s Set Up
+    t =     1.18s Open com.tenzy.toolkit
+    t =     1.18s     Launch com.tenzy.toolkit
+2026-12-06 13:46:25.838 xcodebuild[63723:181329] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 13:46:25.840 xcodebuild[63723:181329] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    11.58s         Setting up automation session
+    t =    19.77s         Wait for com.tenzy.toolkit to idle
