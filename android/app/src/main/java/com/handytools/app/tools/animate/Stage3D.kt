@@ -584,6 +584,9 @@ class Stage3D(private val style: Style, private val photos: List<Bitmap>, privat
         gl.fovDeg = 40f + (if (style == Style.WHOOSH) 22f else 18f) * bump
         gl.exposure = if (style == Style.ZOOM_PULSE) 1f + 2.5f * max(0.0, 1 - abs(v - 0.35) * 4).pow(2).toFloat() else 1f
         val wob = (sin(t * 0.7) * 0.05).toFloat()
+        // The key light travels with the camera, so every photo down the tunnel is lit as you reach it.
+        gl.keyPos = floatArrayOf(-1.6f, ch + 2.2f, z + 1.2f); gl.keyAt = floatArrayOf(0f, ch / 2, z - rest)
+        gl.rimPos = floatArrayOf(2f, ch, z - rest - 1f)
         gl.lookAt(floatArrayOf(wob, ch / 2 + 0.25f * bump, z), floatArrayOf(wob, ch / 2, z - rest))
         if (style == Style.WHOOSH && bump > 0f) {
             // Bank into the turn: roll the view about its own axis.
