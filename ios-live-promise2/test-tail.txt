@@ -1,40 +1,40 @@
-    t =    45.84s         Checking existence of `"video-size-check" Any`
-    t =    45.97s Find the "video-size-check" Any
-    t =    46.17s Terminate com.tenzy.toolkit:84350
-    t =    47.20s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testVideoToolsCheckTheirPromiseOnTheFile]' passed (47.259 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testWatermarkToolsLetYouTypeYourOwnWords]' started.
-    t =     0.00s Start Test at 2026-12-06 00:29:54.013
-    t =     0.06s Set Up
-    t =     0.07s Open com.tenzy.toolkit
-    t =     0.07s     Launch com.tenzy.toolkit
-2026-12-06 00:29:54.084 xcodebuild[62747:149358] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 00:29:54.084 xcodebuild[62747:149358] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     0.96s         Setting up automation session
-    t =     8.93s         Wait for com.tenzy.toolkit to idle
-    t =    13.47s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    13.47s Waiting 10.0s for "run-watermark-words" TextField to exist
-    t =    14.54s     Checking `Expect predicate `existsNoRetry == 1` for object "run-watermark-words" TextField`
-    t =    14.54s         Checking existence of `"run-watermark-words" TextField`
-    t =    14.94s Tap "run-watermark-words" TextField
-    t =    14.94s     Wait for com.tenzy.toolkit to idle
-    t =    14.98s     Find the "run-watermark-words" TextField
-    t =    15.06s     Check for interrupting elements affecting "run-watermark-words" TextField
-    t =    15.14s     Synthesize event
-    t =    15.50s     Wait for com.tenzy.toolkit to idle
-    t =    18.17s Type ' Chase' into "run-watermark-words" TextField
-    t =    18.17s     Wait for com.tenzy.toolkit to idle
-    t =    18.53s     Find the "run-watermark-words" TextField
-    t =    18.73s     Check for interrupting elements affecting "run-watermark-words" TextField
-    t =    18.78s     Synthesize event
-    t =    19.11s     Wait for com.tenzy.toolkit to idle
-    t =    19.29s Waiting 5.0s for StaticText (First Match) to exist
-    t =    20.34s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
-    t =    20.34s         Checking existence of `StaticText (First Match)`
-    t =    20.45s Terminate com.tenzy.toolkit:84892
-    t =    21.48s Open com.tenzy.toolkit
-    t =    21.48s     Launch com.tenzy.toolkit
-2026-12-06 00:30:15.511 xcodebuild[62747:149358] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 00:30:15.511 xcodebuild[62747:149358] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    22.79s         Setting up automation session
-    t =    30.17s         Wait for com.tenzy.toolkit to idle
+    t =    52.43s Find the "tab-pdf" Any
+    t =    52.48s Tap "tab-pdf" Button
+    t =    52.48s     Wait for com.tenzy.toolkit to idle
+    t =    52.48s     Find the "tab-pdf" Button
+    t =    52.52s     Check for interrupting elements affecting "tab-pdf" Button
+    t =    52.58s     Synthesize event
+    t =    52.91s     Wait for com.tenzy.toolkit to idle
+    t =    53.28s Waiting 10.0s for "category-page-pdf" Any to exist
+    t =    54.33s     Checking `Expect predicate `existsNoRetry == 1` for object "category-page-pdf" Any`
+    t =    54.33s         Checking existence of `"category-page-pdf" Any`
+    t =    54.36s Get number of matches for: Elements matching predicate 'identifier BEGINSWITH "home-tool-"'
+    t =    54.41s Find the Any (Element at index 0)
+    t =    54.48s Find the Any (Element at index 1)
+    t =    54.53s Find the Any (Element at index 2)
+    t =    54.59s Find the Any (Element at index 3)
+    t =    54.64s Find the Any (Element at index 4)
+    t =    54.70s Find the Any (Element at index 5)
+    t =    54.75s Find the Any (Element at index 6)
+    t =    54.80s Find the Any (Element at index 7)
+    t =    54.84s Find the Any (Element at index 8)
+    t =    54.88s Find the Any (Element at index 9)
+    t =    54.92s Find the Window (First Match)
+    t =    54.93s Find the "home-tool-pdfsign" Button
+    t =    54.96s Find the "home-tool-pdfredact" Button
+    t =    55.00s Find the "home-tool-pdfform" Button
+    t =    55.03s Find the "home-tool-pdfannotate" Button
+    t =    55.07s Find the "home-tool-pdfpages" Button
+    t =    55.11s Find the "home-tool-pdfconvert" Button
+    t =    55.14s Find the "home-tool-pdfprotect" Button
+    t =    55.18s Find the "home-tool-pdfsearchable" Button
+    t =    55.22s Find the "home-tool-zipmaker" Button
+    t =    55.25s Find the "home-tool-fileviewer" Button
+    t =    55.30s Find the "category-back" Any
+    t =    55.33s Tap "category-back" Button
+    t =    55.33s     Wait for com.tenzy.toolkit to idle
+    t =    55.34s     Find the "category-back" Button
+    t =    55.35s     Check for interrupting elements affecting "category-back" Button
+    t =    55.41s     Synthesize event
+    t =    55.70s     Wait for com.tenzy.toolkit to idle
+    t =    57.07s Waiting 10.0s for "tab-phone" Any to exist

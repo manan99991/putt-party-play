@@ -1,3 +1,1 @@
-SLOW| main thread busy at 00:20:07 (sample 1): 100% busy in: system code only
-SLOW| main thread busy at 00:20:49 (sample 2): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance GuideView | protocol witness for View.body.getter in conformance GuideView | GuideView.body.getter | closure #1 in GuideView.body.getter
-SLOW| main thread busy at 00:27:19 (sample 3): 94% busy in: closure #1 in ShareFilesButton.body.getter | static SharePresenter.present(_:from:)
+SLOW| main thread busy at 00:57:33 (sample 1): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance HomeView
