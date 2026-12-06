@@ -1,1 +1,4 @@
 Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages3]' started.
+<unknown>:0: error: -[HandyToolsUITests.ResultPageTests testFlowResultPages3] : Failed to get matching snapshots: Unable to perform work on main run loop, process main thread busy for 30.0s
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages3]' failed (1095.151 seconds).
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages4]' started.
