@@ -61598,5 +61598,35 @@
   "ja": "この電話では字幕を追加できませんでした。",
   "pt": "Não foi possível adicionar legendas neste telemóvel.",
   "zh": "这部手机无法添加字幕。"
+ },
+ "Apple draws each cartoon in its own window — tap Create there, then Done. Until then the panel shows the comic ink look.": {
+  "de": "Apple zeichnet jeden Cartoon in einem eigenen Fenster – tippe dort auf „Erstellen“, dann auf „Fertig“. Bis dahin zeigt das Feld den Comic-Tinten-Look.",
+  "es": "Apple dibuja cada caricatura en su propia ventana: toca Crear y luego Listo. Mientras tanto, la viñeta se ve con el estilo de tinta de cómic.",
+  "fr": "Apple dessine chaque personnage dans sa propre fenêtre — touche Créer, puis OK. En attendant, la case garde le style encre de BD.",
+  "hi": "Apple हर कार्टून अपनी अलग विंडो में बनाता है — वहाँ Create, फिर Done पर टैप करें। तब तक पैनल कॉमिक इंक लुक में दिखेगा।",
+  "it": "Apple disegna ogni personaggio nella sua finestra: tocca Crea, poi Fine. Fino ad allora la vignetta mostra lo stile inchiostro da fumetto.",
+  "ja": "Appleが各キャラクターを専用の画面で描きます。そこで「作成」、次に「完了」をタップ。それまではコミックインク風で表示されます。",
+  "pt": "A Apple desenha cada personagem na sua própria janela — toca em Criar e depois em OK. Até lá, a vinheta mostra o estilo de tinta de banda desenhada.",
+  "zh": "Apple 会在单独的窗口里画出每个卡通形象——在那里轻点“创建”，然后点“完成”。在此之前，该格显示漫画墨线效果。"
+ },
+ "Draw panel %d of %d as a cartoon": {
+  "de": "Feld %d von %d als Cartoon zeichnen",
+  "es": "Dibujar la viñeta %d de %d como caricatura",
+  "fr": "Dessiner la case %d sur %d en dessin animé",
+  "hi": "पैनल %d / %d को कार्टून बनाएँ",
+  "it": "Disegna la vignetta %d di %d come cartone",
+  "ja": "コマ %d/%d をキャラクターに描く",
+  "pt": "Desenhar a vinheta %d de %d como desenho",
+  "zh": "把第 %d 格（共 %d 格）画成卡通"
+ },
+ "Draw the cartoon": {
+  "de": "Cartoon zeichnen",
+  "es": "Dibujar la caricatura",
+  "fr": "Dessiner le personnage",
+  "hi": "कार्टून बनाएँ",
+  "it": "Disegna il cartone",
+  "ja": "キャラクターを描く",
+  "pt": "Desenhar o desenho",
+  "zh": "画出卡通形象"
  }
 }
