@@ -1,0 +1,3 @@
+HandyToolsTests/Animate3DTests
+HandyToolsTests/EngineTests/testEveryAnimationHasRealInBetweenFramesAndTheCurlTurnsLikeABook
+HandyToolsTests/EngineTests/testAnimateRendersEveryStyleAtTheRealFormat
