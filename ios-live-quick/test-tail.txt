@@ -1,40 +1,40 @@
-    t =    15.47s     Wait for com.tenzy.toolkit to idle
-    t =    15.51s     Find the "Pixelate" Button
-    t =    15.62s     Check for interrupting elements affecting "Pixelate" Button
-    t =    15.75s     Synthesize event
-    t =    16.29s     Wait for com.tenzy.toolkit to idle
-    t =    17.83s Find the "Pixelate" Button
-    t =    17.89s Checking existence of `"Emoji" Button`
-    t =    17.94s Tap "Emoji" Button
-    t =    17.94s     Wait for com.tenzy.toolkit to idle
-    t =    17.95s     Find the "Emoji" Button
-    t =    18.02s     Check for interrupting elements affecting "Emoji" Button
-    t =    18.06s     Synthesize event
-    t =    18.40s     Wait for com.tenzy.toolkit to idle
-    t =    19.91s Find the "Emoji" Button
-    t =    19.97s Checking existence of `Button (First Match)`
-    t =    21.01s Checking `Expect predicate `isEnabled == 1` for object Button (First Match)`
-    t =    21.02s     Find the Button (First Match)
-    t =    21.07s Tap "Redact & make clean copy" Button
-    t =    21.07s     Wait for com.tenzy.toolkit to idle
-    t =    21.08s     Find the "Redact & make clean copy" Button
-    t =    21.13s     Check for interrupting elements affecting "Redact & make clean copy" Button
-    t =    21.20s     Synthesize event
-    t =    21.23s         Scroll element to visible
-    t =    21.26s         Find the "Redact & make clean copy" Button
-    t =    21.32s         Computed hit point {202.08334350585938, 725.98501586914062} after scrolling to visible
-    t =    21.62s     Wait for com.tenzy.toolkit to idle
-    t =    21.63s Checking existence of `"scrub-result" Image`
-    t =    21.67s Checking existence of `"scrub-result" Image`
-    t =    21.74s Tear Down
-Test Case '-[HandyToolsUITests.CameraButtonTests testScrubberStylesAreChosenAndTheResultIsShown]' passed (22.089 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testThePhotoPickerTakesAPhoto]' started.
-    t =     0.00s Start Test at 2026-12-06 08:08:54.781
-    t =     0.06s Set Up
-    t =     0.06s Open com.tenzy.toolkit
-    t =     0.06s     Launch com.tenzy.toolkit
-    t =     0.06s         Terminate com.tenzy.toolkit:75373
-2026-12-06 08:08:55.917 xcodebuild[21091:57210] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 08:08:55.918 xcodebuild[21091:57210] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     2.41s         Setting up automation session
-    t =     9.23s         Wait for com.tenzy.toolkit to idle
+    t =    85.46s     Wait for com.tenzy.toolkit to idle
+    t =    85.47s     Find the Any (First Match)
+    t =    85.64s     Check for interrupting elements affecting "guide-tool-scan" Button
+    t =    85.77s     Synthesize event
+    t =    86.09s     Wait for com.tenzy.toolkit to idle
+    t =    92.52s Checking existence of `Button (First Match)`
+    t =    92.55s Find the Button (First Match)
+    t =    92.65s Tap "BackButton" Button
+    t =    92.65s     Wait for com.tenzy.toolkit to idle
+    t =    92.65s     Find the "BackButton" Button
+    t =    92.68s     Check for interrupting elements affecting "BackButton" Button
+    t =    92.78s     Synthesize event
+    t =    93.09s     Wait for com.tenzy.toolkit to idle
+    t =    94.49s Checking existence of `Button (First Match)`
+    t =    94.52s Find the Button (First Match)
+    t =    94.56s Tap "BackButton" Button
+    t =    94.56s     Wait for com.tenzy.toolkit to idle
+    t =    94.56s     Find the "BackButton" Button
+    t =    94.58s     Check for interrupting elements affecting "BackButton" Button
+    t =    94.63s     Synthesize event
+    t =    94.95s     Wait for com.tenzy.toolkit to idle
+    t =    96.34s Find the "goal-read" Any
+    t =    96.53s Waiting 10.0s for "goal-read" Button to exist
+    t =    97.58s     Checking `Expect predicate `existsNoRetry == 1` for object "goal-read" Button`
+    t =    97.58s         Checking existence of `"goal-read" Button`
+    t =    97.73s Tap "goal-read" Button
+    t =    97.73s     Wait for com.tenzy.toolkit to idle
+    t =    97.73s     Find the "goal-read" Button
+    t =    97.93s     Check for interrupting elements affecting "goal-read" Button
+    t =    98.03s     Synthesize event
+    t =    98.35s     Wait for com.tenzy.toolkit to idle
+    t =   101.73s Waiting 8.0s for Any (First Match) to exist
+    t =   102.78s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   102.78s         Checking existence of `Any (First Match)`
+    t =   102.83s Tap Any (First Match)
+    t =   102.83s     Wait for com.tenzy.toolkit to idle
+    t =   102.84s     Find the Any (First Match)
+    t =   102.91s     Check for interrupting elements affecting "guide-tool-menu" Button
+    t =   102.99s     Synthesize event
+    t =   103.31s     Wait for com.tenzy.toolkit to idle
