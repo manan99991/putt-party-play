@@ -27,6 +27,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.material.icons.outlined.ViewInAr
 import androidx.compose.material.icons.outlined.IosShare
 import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.VideoLibrary
@@ -169,13 +170,17 @@ val TOOLS = listOf(
         listOf("storage","space","full","breakdown","disk","gb","files","photos","videos","folders","largest","clean"),
         about = "A clear map of what's using your space — photos, videos, the biggest folders and largest files — so you know what to clear.",
         tint = Color(0xFF10B981), vicon = Icons.Outlined.PieChart),
+    HTool("animate", "Animate", "Photos → a 3D video", 0, 0,
+        listOf("animate","animation","slideshow","photo video","3d","cube","flipbook","flip book","polaroid","carousel","card flip","doors","ken burns","page turn","photos to video","montage","memories"),
+        about = "Pick photos and a style and Tenzy makes a video: a real 3D cube turning, a flipbook riffling on a table, cards flipping, doors opening, Polaroids dropping onto a pile — or one of 20 smooth and fun transitions. Made on your phone.",
+        tint = Color(0xFF6366F1), vicon = Icons.Outlined.ViewInAr),
     HTool("gifmaker", "GIF Maker", "Video → looping GIF", 0, 0,
         listOf("gif","video","animation","loop","convert","share","clip","meme"),
         about = "Pick a short video and Tenzy turns it into a smooth looping GIF, made on your phone.",
         tint = Color(0xFFDB2777), vicon = Icons.Outlined.Gif),
-    HTool("post", "Post a Video", "The right shape for TikTok, Reels, Shorts", 0, 0,
+    HTool("post", "Social Video", "One video, ready for every app you post on", 0, 0,
         listOf("post it","post","tiktok","instagram","reels","reel","stories","story","youtube","shorts","facebook","snapchat","whatsapp status","linkedin","threads","pinterest","share video","upload","social"),
-        about = "Pick a video and where it's going. Tenzy makes it the right shape, length and size for TikTok, Instagram, YouTube, Facebook, Snapchat, WhatsApp, X, Threads, LinkedIn or Pinterest, then opens that app on it, with your caption copied.",
+        about = "Pick every app you post on and a video. Tenzy makes it the right shape, length and size for TikTok, Instagram, YouTube, Facebook, Snapchat, WhatsApp, X, Threads, LinkedIn or Pinterest, then opens that app on it, with your caption copied.",
         tint = Color(0xFFE1306C), vicon = Icons.Outlined.IosShare),
     HTool("beatreel", "Beat Reel", "Clips cut to the beat", 0, 0,
         listOf("reel","reels","beat","music video","montage","tiktok","shorts","highlights","slideshow","music","combine videos","join videos","edit"),

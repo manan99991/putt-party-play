@@ -23818,5 +23818,925 @@
   "ja": "それでもリストにする",
   "pt": "Fazer lista mesmo assim",
   "zh": "仍然做成待办清单"
+ },
+ "3D": {
+  "de": "3D",
+  "es": "3D",
+  "fr": "3D",
+  "hi": "3D",
+  "it": "3D",
+  "ja": "3D",
+  "pt": "3D",
+  "zh": "3D"
+ },
+ "3D cube": {
+  "de": "3D-Würfel",
+  "es": "Cubo 3D",
+  "fr": "Cube 3D",
+  "hi": "3D क्यूब",
+  "it": "Cubo 3D",
+  "ja": "3Dキューブ",
+  "pt": "Cubo 3D",
+  "zh": "3D立方体"
+ },
+ "A circle opens onto the next photo": {
+  "de": "Ein Kreis öffnet sich zum nächsten Foto",
+  "es": "Un círculo se abre a la siguiente foto",
+  "fr": "Un cercle s'ouvre sur la photo suivante",
+  "hi": "एक घेरा खुलकर अगली फ़ोटो दिखाता है",
+  "it": "Un cerchio si apre sulla foto successiva",
+  "ja": "円が開いて次の写真へ",
+  "pt": "Um círculo se abre para a próxima foto",
+  "zh": "一个圆圈展开显出下一张"
+ },
+ "A heart opens onto the next photo": {
+  "de": "Ein Herz öffnet sich zum nächsten Foto",
+  "es": "Un corazón se abre a la siguiente foto",
+  "fr": "Un cœur s'ouvre sur la photo suivante",
+  "hi": "एक दिल खुलकर अगली फ़ोटो दिखाता है",
+  "it": "Un cuore si apre sulla foto successiva",
+  "ja": "ハートが開いて次の写真へ",
+  "pt": "Um coração se abre para a próxima foto",
+  "zh": "一颗爱心展开显出下一张"
+ },
+ "A light bar sweeps the next photo in": {
+  "de": "Ein Lichtbalken holt das nächste Foto herein",
+  "es": "Una barra de luz trae la siguiente foto",
+  "fr": "Une barre lumineuse fait entrer la photo suivante",
+  "hi": "रोशनी की पट्टी अगली फ़ोटो लाती है",
+  "it": "Una barra di luce porta la foto successiva",
+  "ja": "光のバーが次の写真を運んでくる",
+  "pt": "Uma barra de luz traz a próxima foto",
+  "zh": "一道光扫过，换成下一张"
+ },
+ "A ripple spreads like a drop in water": {
+  "de": "Eine Welle breitet sich aus wie ein Tropfen im Wasser",
+  "es": "Una onda se expande como una gota en el agua",
+  "fr": "Une onde se propage comme une goutte dans l'eau",
+  "hi": "पानी में बूँद की तरह लहर फैलती है",
+  "it": "Un'onda si allarga come una goccia nell'acqua",
+  "ja": "水滴のように波紋が広がる",
+  "pt": "Uma ondulação se espalha como uma gota na água",
+  "zh": "像水滴一样泛起涟漪"
+ },
+ "A strip of film rolls past": {
+  "de": "Ein Filmstreifen rollt vorbei",
+  "es": "Pasa una tira de película",
+  "fr": "Une pellicule défile",
+  "hi": "फ़िल्म की पट्टी गुज़रती है",
+  "it": "Scorre una pellicola",
+  "ja": "フィルムが流れていく",
+  "pt": "Um rolo de filme passa",
+  "zh": "一条胶片滚过"
+ },
+ "Animate": {
+  "de": "Animieren",
+  "es": "Animar",
+  "fr": "Animer",
+  "hi": "एनिमेट",
+  "it": "Anima",
+  "ja": "アニメート",
+  "pt": "Animar",
+  "zh": "动画"
+ },
+ "Back-and-forth loop — great for bursts": {
+  "de": "Hin-und-her-Schleife – ideal für Serienbilder",
+  "es": "Bucle de ida y vuelta: ideal para ráfagas",
+  "fr": "Boucle aller-retour – idéale pour les rafales",
+  "hi": "आगे-पीछे लूप — बर्स्ट फ़ोटो के लिए बढ़िया",
+  "it": "Loop avanti e indietro: ottimo per le raffiche",
+  "ja": "往復ループ — 連写にぴったり",
+  "pt": "Loop de ida e volta — ótimo para rajadas",
+  "zh": "来回循环——适合连拍"
+ },
+ "Beat zoom": {
+  "de": "Beat-Zoom",
+  "es": "Zoom al ritmo",
+  "fr": "Zoom rythmé",
+  "hi": "बीट ज़ूम",
+  "it": "Zoom a ritmo",
+  "ja": "ビートズーム",
+  "pt": "Zoom no ritmo",
+  "zh": "节拍缩放"
+ },
+ "Blinds": {
+  "de": "Jalousie",
+  "es": "Persianas",
+  "fr": "Stores",
+  "hi": "ब्लाइंड्स",
+  "it": "Veneziane",
+  "ja": "ブラインド",
+  "pt": "Persianas",
+  "zh": "百叶窗"
+ },
+ "Boomerang": {
+  "de": "Boomerang",
+  "es": "Bumerán",
+  "fr": "Boomerang",
+  "hi": "बूमरैंग",
+  "it": "Boomerang",
+  "ja": "ブーメラン",
+  "pt": "Bumerangue",
+  "zh": "回旋"
+ },
+ "Breaks into pieces": {
+  "de": "Zerbricht in Stücke",
+  "es": "Se rompe en pedazos",
+  "fr": "Se brise en morceaux",
+  "hi": "टुकड़ों में टूटता है",
+  "it": "Si rompe in pezzi",
+  "ja": "粉々に砕ける",
+  "pt": "Quebra em pedaços",
+  "zh": "碎成碎片"
+ },
+ "Breaks into pixels and back": {
+  "de": "Zerfällt in Pixel und zurück",
+  "es": "Se rompe en píxeles y vuelve",
+  "fr": "Se décompose en pixels puis revient",
+  "hi": "पिक्सेल में बिखरकर वापस आता है",
+  "it": "Si scompone in pixel e torna",
+  "ja": "ピクセルに崩れて戻る",
+  "pt": "Vira pixels e volta",
+  "zh": "碎成像素再复原"
+ },
+ "Card flip": {
+  "de": "Karte umdrehen",
+  "es": "Voltear carta",
+  "fr": "Carte retournée",
+  "hi": "कार्ड पलट",
+  "it": "Carta girata",
+  "ja": "カードめくり",
+  "pt": "Virar carta",
+  "zh": "翻牌"
+ },
+ "Carousel": {
+  "de": "Karussell",
+  "es": "Carrusel",
+  "fr": "Carrousel",
+  "hi": "कैरोसेल",
+  "it": "Carosello",
+  "ja": "カルーセル",
+  "pt": "Carrossel",
+  "zh": "旋转木马"
+ },
+ "Choose different photos": {
+  "de": "Andere Fotos wählen",
+  "es": "Elegir otras fotos",
+  "fr": "Choisir d'autres photos",
+  "hi": "दूसरी फ़ोटो चुनें",
+  "it": "Scegli altre foto",
+  "ja": "別の写真を選ぶ",
+  "pt": "Escolher outras fotos",
+  "zh": "选择其他照片"
+ },
+ "Crossfade": {
+  "de": "Überblenden",
+  "es": "Fundido",
+  "fr": "Fondu enchaîné",
+  "hi": "क्रॉसफ़ेड",
+  "it": "Dissolvenza",
+  "ja": "クロスフェード",
+  "pt": "Transição suave",
+  "zh": "交叉淡化"
+ },
+ "Crumbles away like dust": {
+  "de": "Zerfällt wie Staub",
+  "es": "Se deshace como polvo",
+  "fr": "S'effrite comme de la poussière",
+  "hi": "धूल की तरह बिखर जाता है",
+  "it": "Si sbriciola come polvere",
+  "ja": "ちりのように崩れる",
+  "pt": "Desfaz-se como poeira",
+  "zh": "像尘埃一样散去"
+ },
+ "Digital glitch cuts": {
+  "de": "Digitale Glitch-Schnitte",
+  "es": "Cortes con glitch digital",
+  "fr": "Coupes glitch numériques",
+  "hi": "डिजिटल ग्लिच कट",
+  "it": "Tagli glitch digitali",
+  "ja": "デジタルグリッチのカット",
+  "pt": "Cortes com glitch digital",
+  "zh": "数字故障风切换"
+ },
+ "Doors": {
+  "de": "Türen",
+  "es": "Puertas",
+  "fr": "Portes",
+  "hi": "दरवाज़े",
+  "it": "Porte",
+  "ja": "ドア",
+  "pt": "Portas",
+  "zh": "门"
+ },
+ "Dust": {
+  "de": "Staub",
+  "es": "Polvo",
+  "fr": "Poussière",
+  "hi": "धूल",
+  "it": "Polvere",
+  "ja": "ちり",
+  "pt": "Poeira",
+  "zh": "尘散"
+ },
+ "Each photo flips over like a card": {
+  "de": "Jedes Foto dreht sich wie eine Karte um",
+  "es": "Cada foto se voltea como una carta",
+  "fr": "Chaque photo se retourne comme une carte",
+  "hi": "हर फ़ोटो कार्ड की तरह पलटती है",
+  "it": "Ogni foto si gira come una carta",
+  "ja": "写真がカードのように裏返る",
+  "pt": "Cada foto vira como uma carta",
+  "zh": "每张照片像卡片一样翻转"
+ },
+ "Each photo is a page you turn, curl and shadow": {
+  "de": "Jedes Foto ist eine Seite, die du umblätterst – mit Wölbung und Schatten",
+  "es": "Cada foto es una página que pasas, con doblez y sombra",
+  "fr": "Chaque photo est une page qui se tourne, avec courbure et ombre",
+  "hi": "हर फ़ोटो एक पन्ना है जो मुड़कर पलटता है, परछाईं के साथ",
+  "it": "Ogni foto è una pagina che giri, con piega e ombra",
+  "ja": "写真ごとにページがめくれ、影も付きます",
+  "pt": "Cada foto é uma página que vira, com dobra e sombra",
+  "zh": "每张照片都像书页一样翻过，带卷曲和阴影"
+ },
+ "Each photo pushes the last away": {
+  "de": "Jedes Foto schiebt das vorige weg",
+  "es": "Cada foto empuja a la anterior",
+  "fr": "Chaque photo pousse la précédente",
+  "hi": "हर फ़ोटो पिछले को धकेलती है",
+  "it": "Ogni foto spinge via la precedente",
+  "ja": "写真が前の写真を押し出す",
+  "pt": "Cada foto empurra a anterior",
+  "zh": "每张照片把上一张推走"
+ },
+ "Fill the frame": {
+  "de": "Bild ausfüllen",
+  "es": "Llenar el encuadre",
+  "fr": "Remplir le cadre",
+  "hi": "फ़्रेम भरें",
+  "it": "Riempi l'inquadratura",
+  "ja": "画面いっぱい",
+  "pt": "Preencher o quadro",
+  "zh": "铺满画面"
+ },
+ "Film strip": {
+  "de": "Filmstreifen",
+  "es": "Tira de película",
+  "fr": "Pellicule",
+  "hi": "फ़िल्म स्ट्रिप",
+  "it": "Pellicola",
+  "ja": "フィルムストリップ",
+  "pt": "Rolo de filme",
+  "zh": "胶片"
+ },
+ "Flipbook": {
+  "de": "Daumenkino",
+  "es": "Folioscopio",
+  "fr": "Folioscope",
+  "hi": "फ़्लिपबुक",
+  "it": "Flipbook",
+  "ja": "パラパラ漫画",
+  "pt": "Flipbook",
+  "zh": "翻页书"
+ },
+ "Fold": {
+  "de": "Falten",
+  "es": "Plegar",
+  "fr": "Pliage",
+  "hi": "मोड़",
+  "it": "Piega",
+  "ja": "折りたたみ",
+  "pt": "Dobrar",
+  "zh": "折叠"
+ },
+ "Folds away like a paper fan": {
+  "de": "Faltet sich weg wie ein Papierfächer",
+  "es": "Se pliega como un abanico de papel",
+  "fr": "Se replie comme un éventail en papier",
+  "hi": "कागज़ के पंखे की तरह मुड़ जाता है",
+  "it": "Si ripiega come un ventaglio di carta",
+  "ja": "紙の扇のように折りたたまれる",
+  "pt": "Dobra como um leque de papel",
+  "zh": "像纸扇一样折叠收起"
+ },
+ "Fun": {
+  "de": "Spaß",
+  "es": "Divertido",
+  "fr": "Fun",
+  "hi": "मज़ेदार",
+  "it": "Divertente",
+  "ja": "楽しい",
+  "pt": "Divertido",
+  "zh": "趣味"
+ },
+ "Glitch": {
+  "de": "Glitch",
+  "es": "Glitch",
+  "fr": "Glitch",
+  "hi": "ग्लिच",
+  "it": "Glitch",
+  "ja": "グリッチ",
+  "pt": "Glitch",
+  "zh": "故障风"
+ },
+ "Heart": {
+  "de": "Herz",
+  "es": "Corazón",
+  "fr": "Cœur",
+  "hi": "दिल",
+  "it": "Cuore",
+  "ja": "ハート",
+  "pt": "Coração",
+  "zh": "爱心"
+ },
+ "Iris": {
+  "de": "Iris",
+  "es": "Iris",
+  "fr": "Iris",
+  "hi": "आइरिस",
+  "it": "Iride",
+  "ja": "アイリス",
+  "pt": "Íris",
+  "zh": "圆形展开"
+ },
+ "Ken Burns": {
+  "de": "Ken Burns",
+  "es": "Ken Burns",
+  "fr": "Ken Burns",
+  "hi": "केन बर्न्स",
+  "it": "Ken Burns",
+  "ja": "ケン・バーンズ",
+  "pt": "Ken Burns",
+  "zh": "Ken Burns"
+ },
+ "Light leak": {
+  "de": "Lichteinfall",
+  "es": "Fuga de luz",
+  "fr": "Fuite de lumière",
+  "hi": "लाइट लीक",
+  "it": "Light leak",
+  "ja": "光漏れ",
+  "pt": "Vazamento de luz",
+  "zh": "漏光"
+ },
+ "Made on your phone — nothing is uploaded.": {
+  "de": "Auf deinem Handy erstellt – nichts wird hochgeladen.",
+  "es": "Hecho en tu teléfono: no se sube nada.",
+  "fr": "Créé sur ton téléphone — rien n'est envoyé.",
+  "hi": "आपके फ़ोन पर बना — कुछ भी अपलोड नहीं होता।",
+  "it": "Creato sul tuo telefono: non viene caricato nulla.",
+  "ja": "スマホの中で作成 — 何もアップロードされません。",
+  "pt": "Feito no seu celular — nada é enviado.",
+  "zh": "在你的手机上制作——不会上传任何内容。"
+ },
+ "Make the video": {
+  "de": "Video erstellen",
+  "es": "Hacer el vídeo",
+  "fr": "Créer la vidéo",
+  "hi": "वीडियो बनाएँ",
+  "it": "Crea il video",
+  "ja": "動画を作る",
+  "pt": "Fazer o vídeo",
+  "zh": "制作视频"
+ },
+ "Opens like double doors onto the next photo": {
+  "de": "Öffnet sich wie eine Flügeltür zum nächsten Foto",
+  "es": "Se abre como puertas dobles a la siguiente foto",
+  "fr": "S'ouvre comme une double porte sur la photo suivante",
+  "hi": "दोहरे दरवाज़े की तरह खुलकर अगली फ़ोटो दिखाता है",
+  "it": "Si apre come una doppia porta sulla foto successiva",
+  "ja": "両開きの扉のように次の写真へ",
+  "pt": "Abre como portas duplas para a próxima foto",
+  "zh": "像双开门一样打开，露出下一张"
+ },
+ "Pace": {
+  "de": "Tempo",
+  "es": "Ritmo",
+  "fr": "Rythme",
+  "hi": "रफ़्तार",
+  "it": "Ritmo",
+  "ja": "テンポ",
+  "pt": "Ritmo",
+  "zh": "节奏"
+ },
+ "Page turn": {
+  "de": "Umblättern",
+  "es": "Pasar página",
+  "fr": "Page tournée",
+  "hi": "पन्ना पलटना",
+  "it": "Pagina che gira",
+  "ja": "ページめくり",
+  "pt": "Virar página",
+  "zh": "翻页"
+ },
+ "Pages riffle past with a real page curl": {
+  "de": "Seiten blättern mit echter Seitenwölbung vorbei",
+  "es": "Las páginas pasan con un doblez real",
+  "fr": "Les pages défilent avec une vraie page qui se courbe",
+  "hi": "असली मुड़ते पन्नों के साथ पन्ने फड़फड़ाते हैं",
+  "it": "Le pagine scorrono con una vera piega",
+  "ja": "本物のようにページがめくれてパラパラ",
+  "pt": "As páginas passam com uma dobra real",
+  "zh": "页面带着真实卷曲快速翻过"
+ },
+ "Paper & film": {
+  "de": "Papier & Film",
+  "es": "Papel y película",
+  "fr": "Papier et pellicule",
+  "hi": "कागज़ और फ़िल्म",
+  "it": "Carta e pellicola",
+  "ja": "紙とフィルム",
+  "pt": "Papel e filme",
+  "zh": "纸张与胶片"
+ },
+ "Photos ride round on a 3D carousel": {
+  "de": "Fotos drehen sich auf einem 3D-Karussell",
+  "es": "Las fotos giran en un carrusel 3D",
+  "fr": "Les photos tournent sur un carrousel 3D",
+  "hi": "फ़ोटो 3D कैरोसेल पर घूमती हैं",
+  "it": "Le foto girano su un carosello 3D",
+  "ja": "写真が3Dカルーセルで回る",
+  "pt": "As fotos giram num carrossel 3D",
+  "zh": "照片在 3D 旋转木马上转动"
+ },
+ "Photos turn like a spinning cube": {
+  "de": "Fotos drehen sich wie ein Würfel",
+  "es": "Las fotos giran como un cubo",
+  "fr": "Les photos tournent comme un cube",
+  "hi": "फ़ोटो घूमते क्यूब की तरह मुड़ती हैं",
+  "it": "Le foto girano come un cubo",
+  "ja": "写真が回転する立方体のように切り替わる",
+  "pt": "Fotos giram como um cubo",
+  "zh": "照片像立方体一样旋转"
+ },
+ "Photos → a 3D video": {
+  "de": "Fotos → ein 3D-Video",
+  "es": "Fotos → un vídeo en 3D",
+  "fr": "Photos → une vidéo 3D",
+  "hi": "फ़ोटो → 3D वीडियो",
+  "it": "Foto → un video 3D",
+  "ja": "写真 → 3D動画",
+  "pt": "Fotos → um vídeo em 3D",
+  "zh": "照片 → 3D 视频"
+ },
+ "Pick photos — any number — and Tenzy turns them into a video: a real 3D cube, a flipbook on a table, cards flipping over, and more.": {
+  "de": "Wähle Fotos – beliebig viele – und Tenzy macht daraus ein Video: ein echter 3D-Würfel, ein Daumenkino auf dem Tisch, umklappende Karten und mehr.",
+  "es": "Elige fotos —las que quieras— y Tenzy las convierte en un vídeo: un cubo 3D real, un folioscopio sobre una mesa, cartas que se dan la vuelta y más.",
+  "fr": "Choisis des photos — autant que tu veux — et Tenzy en fait une vidéo : un vrai cube 3D, un flipbook sur une table, des cartes qui se retournent, et plus encore.",
+  "hi": "फ़ोटो चुनें — जितनी चाहें — और Tenzy उन्हें वीडियो में बदल देता है: असली 3D क्यूब, मेज़ पर फ़्लिपबुक, पलटते कार्ड और भी बहुत कुछ।",
+  "it": "Scegli le foto — quante vuoi — e Tenzy le trasforma in un video: un vero cubo 3D, un flipbook su un tavolo, carte che si girano e altro.",
+  "ja": "写真を選ぶだけ（何枚でも）。Tenzyが動画にします：本物の3Dキューブ、テーブルの上のパラパラ漫画、裏返るカードなど。",
+  "pt": "Escolha fotos — quantas quiser — e o Tenzy transforma em um vídeo: um cubo 3D de verdade, um flipbook sobre a mesa, cartas virando e mais.",
+  "zh": "选择照片（多少张都行），Tenzy 会把它们变成视频：真正的 3D 立方体、桌上的翻页书、翻转的卡片等等。"
+ },
+ "Pixelate": {
+  "de": "Verpixeln",
+  "es": "Pixelar",
+  "fr": "Pixeliser",
+  "hi": "पिक्सेल",
+  "it": "Pixel",
+  "ja": "ピクセル",
+  "pt": "Pixelar",
+  "zh": "像素化"
+ },
+ "Polaroid stack": {
+  "de": "Polaroid-Stapel",
+  "es": "Pila de Polaroid",
+  "fr": "Pile de Polaroid",
+  "hi": "पोलरॉइड ढेर",
+  "it": "Pila di Polaroid",
+  "ja": "ポラロイドの山",
+  "pt": "Pilha de Polaroids",
+  "zh": "拍立得叠放"
+ },
+ "Portrait post": {
+  "de": "Hochformat-Beitrag",
+  "es": "Publicación vertical",
+  "fr": "Publication portrait",
+  "hi": "पोर्ट्रेट पोस्ट",
+  "it": "Post verticale",
+  "ja": "縦長の投稿",
+  "pt": "Post retrato",
+  "zh": "竖版帖子"
+ },
+ "Prints drop onto a pile": {
+  "de": "Abzüge fallen auf einen Stapel",
+  "es": "Las fotos caen sobre una pila",
+  "fr": "Les tirages tombent sur une pile",
+  "hi": "प्रिंट एक ढेर पर गिरते हैं",
+  "it": "Le stampe cadono su una pila",
+  "ja": "プリントが山に落ちてくる",
+  "pt": "Fotos caem numa pilha",
+  "zh": "照片落成一叠"
+ },
+ "Punchy zoom cuts with a flash": {
+  "de": "Knackige Zoom-Schnitte mit Blitz",
+  "es": "Cortes con zoom enérgico y destello",
+  "fr": "Coupes zoomées percutantes avec flash",
+  "hi": "फ़्लैश के साथ दमदार ज़ूम कट",
+  "it": "Tagli con zoom deciso e flash",
+  "ja": "フラッシュ付きの勢いあるズームカット",
+  "pt": "Cortes com zoom e flash",
+  "zh": "带闪光的强力缩放切换"
+ },
+ "Quick": {
+  "de": "Schnell",
+  "es": "Rápido",
+  "fr": "Rapide",
+  "hi": "तेज़",
+  "it": "Veloce",
+  "ja": "速め",
+  "pt": "Rápido",
+  "zh": "快"
+ },
+ "Reels · TikTok · Shorts": {
+  "de": "Reels · TikTok · Shorts",
+  "es": "Reels · TikTok · Shorts",
+  "fr": "Reels · TikTok · Shorts",
+  "hi": "Reels · TikTok · Shorts",
+  "it": "Reels · TikTok · Shorts",
+  "ja": "リール・TikTok・ショート",
+  "pt": "Reels · TikTok · Shorts",
+  "zh": "Reels · TikTok · Shorts"
+ },
+ "Relaxed": {
+  "de": "Gemütlich",
+  "es": "Relajado",
+  "fr": "Détendu",
+  "hi": "आराम से",
+  "it": "Rilassato",
+  "ja": "ゆっくり",
+  "pt": "Tranquilo",
+  "zh": "舒缓"
+ },
+ "Ripple": {
+  "de": "Welle",
+  "es": "Onda",
+  "fr": "Ondulation",
+  "hi": "लहर",
+  "it": "Onda",
+  "ja": "波紋",
+  "pt": "Ondulação",
+  "zh": "涟漪"
+ },
+ "Save to Photos": {
+  "de": "In Fotos sichern",
+  "es": "Guardar en Fotos",
+  "fr": "Enregistrer dans Photos",
+  "hi": "फ़ोटो में सेव करें",
+  "it": "Salva in Foto",
+  "ja": "写真に保存",
+  "pt": "Salvar em Fotos",
+  "zh": "存到照片"
+ },
+ "Scanner": {
+  "de": "Scanner",
+  "es": "Escáner",
+  "fr": "Scanner",
+  "hi": "स्कैनर",
+  "it": "Scanner",
+  "ja": "スキャナー",
+  "pt": "Scanner",
+  "zh": "扫描仪"
+ },
+ "Shape": {
+  "de": "Format",
+  "es": "Forma",
+  "fr": "Format",
+  "hi": "आकार",
+  "it": "Formato",
+  "ja": "形",
+  "pt": "Formato",
+  "zh": "形状"
+ },
+ "Share or post": {
+  "de": "Teilen oder posten",
+  "es": "Compartir o publicar",
+  "fr": "Partager ou publier",
+  "hi": "शेयर या पोस्ट करें",
+  "it": "Condividi o pubblica",
+  "ja": "共有・投稿",
+  "pt": "Compartilhar ou postar",
+  "zh": "分享或发布"
+ },
+ "Shatter": {
+  "de": "Zersplittern",
+  "es": "Romper",
+  "fr": "Éclats",
+  "hi": "टुकड़े",
+  "it": "Frantumi",
+  "ja": "粉砕",
+  "pt": "Estilhaçar",
+  "zh": "碎裂"
+ },
+ "Show whole photo": {
+  "de": "Ganzes Foto zeigen",
+  "es": "Mostrar la foto entera",
+  "fr": "Afficher la photo entière",
+  "hi": "पूरी फ़ोटो दिखाएँ",
+  "it": "Mostra tutta la foto",
+  "ja": "写真全体を表示",
+  "pt": "Mostrar a foto inteira",
+  "zh": "显示整张照片"
+ },
+ "Slats swipe across": {
+  "de": "Lamellen wischen hinüber",
+  "es": "Las lamas se deslizan",
+  "fr": "Des lamelles balaient l'image",
+  "hi": "पट्टियाँ सरकती हैं",
+  "it": "Le lamelle scorrono",
+  "ja": "スラットが横切る",
+  "pt": "Lâminas deslizam",
+  "zh": "百叶条横扫而过"
+ },
+ "Slide": {
+  "de": "Schieben",
+  "es": "Deslizar",
+  "fr": "Glissement",
+  "hi": "स्लाइड",
+  "it": "Scorrimento",
+  "ja": "スライド",
+  "pt": "Deslizar",
+  "zh": "滑动"
+ },
+ "Slow cinematic pan and zoom": {
+  "de": "Langsamer, filmischer Schwenk und Zoom",
+  "es": "Paneo y zoom lentos y cinematográficos",
+  "fr": "Panoramique et zoom lents, façon cinéma",
+  "hi": "धीमा सिनेमाई पैन और ज़ूम",
+  "it": "Panoramica e zoom lenti, da cinema",
+  "ja": "映画のようなゆっくりパンとズーム",
+  "pt": "Pan e zoom lentos, cinematográficos",
+  "zh": "缓慢的电影感平移与缩放"
+ },
+ "Smooth": {
+  "de": "Sanft",
+  "es": "Suave",
+  "fr": "Fluide",
+  "hi": "स्मूद",
+  "it": "Fluido",
+  "ja": "なめらか",
+  "pt": "Suave",
+  "zh": "流畅"
+ },
+ "Soft dissolve between photos": {
+  "de": "Weiches Überblenden zwischen Fotos",
+  "es": "Fundido suave entre fotos",
+  "fr": "Fondu doux entre les photos",
+  "hi": "फ़ोटो के बीच हल्का घुलना",
+  "it": "Dissolvenza morbida tra le foto",
+  "ja": "写真の間をやわらかく溶け合わせる",
+  "pt": "Dissolução suave entre fotos",
+  "zh": "照片间柔和溶解"
+ },
+ "Square post": {
+  "de": "Quadratischer Beitrag",
+  "es": "Publicación cuadrada",
+  "fr": "Publication carrée",
+  "hi": "चौकोर पोस्ट",
+  "it": "Post quadrato",
+  "ja": "正方形の投稿",
+  "pt": "Post quadrado",
+  "zh": "方形帖子"
+ },
+ "Swirl": {
+  "de": "Wirbel",
+  "es": "Remolino",
+  "fr": "Tourbillon",
+  "hi": "भँवर",
+  "it": "Vortice",
+  "ja": "渦",
+  "pt": "Redemoinho",
+  "zh": "漩涡"
+ },
+ "Turn photos into a 3D video": {
+  "de": "Fotos in ein 3D-Video verwandeln",
+  "es": "Convierte fotos en un vídeo en 3D",
+  "fr": "Transformer des photos en vidéo 3D",
+  "hi": "फ़ोटो को 3D वीडियो में बदलें",
+  "it": "Trasforma le foto in un video 3D",
+  "ja": "写真を3D動画にする",
+  "pt": "Transforme fotos em um vídeo em 3D",
+  "zh": "把照片变成 3D 视频"
+ },
+ "Twists into the next photo": {
+  "de": "Dreht sich ins nächste Foto",
+  "es": "Gira hacia la siguiente foto",
+  "fr": "Tourbillonne vers la photo suivante",
+  "hi": "घूमकर अगली फ़ोटो में बदलता है",
+  "it": "Si attorciglia nella foto successiva",
+  "ja": "渦を巻いて次の写真へ",
+  "pt": "Gira para a próxima foto",
+  "zh": "旋转进入下一张"
+ },
+ "Warm film light washes between photos": {
+  "de": "Warmes Filmlicht zwischen den Fotos",
+  "es": "Luz cálida de película entre fotos",
+  "fr": "Une lumière chaude de pellicule passe entre les photos",
+  "hi": "फ़ोटो के बीच गर्म फ़िल्मी रोशनी",
+  "it": "Luce calda da pellicola tra le foto",
+  "ja": "写真の間に温かいフィルムの光",
+  "pt": "Luz quente de filme entre as fotos",
+  "zh": "照片之间掠过温暖的胶片光"
+ },
+ "Whoosh": {
+  "de": "Wusch",
+  "es": "Zas",
+  "fr": "Whoosh",
+  "hi": "फ़र्राटा",
+  "it": "Whoosh",
+  "ja": "ビュン",
+  "pt": "Zum",
+  "zh": "嗖"
+ },
+ "YouTube (wide)": {
+  "de": "YouTube (Querformat)",
+  "es": "YouTube (horizontal)",
+  "fr": "YouTube (paysage)",
+  "hi": "YouTube (चौड़ा)",
+  "it": "YouTube (orizzontale)",
+  "ja": "YouTube（横長）",
+  "pt": "YouTube (horizontal)",
+  "zh": "YouTube（横屏）"
+ },
+ "Zooms through with motion blur": {
+  "de": "Zoomt mit Bewegungsunschärfe hindurch",
+  "es": "Atraviesa con zoom y desenfoque",
+  "fr": "Zoom à travers avec flou de mouvement",
+  "hi": "मोशन ब्लर के साथ ज़ूम करता है",
+  "it": "Zoom con sfocatura di movimento",
+  "ja": "モーションブラーでズームして抜ける",
+  "pt": "Atravessa com zoom e desfoque",
+  "zh": "带动态模糊的穿越缩放"
+ },
+ "photo": {
+  "de": "Foto",
+  "es": "foto",
+  "fr": "photo",
+  "hi": "फ़ोटो",
+  "it": "foto",
+  "ja": "枚の写真",
+  "pt": "foto",
+  "zh": "张照片"
+ },
+ "Couldn't save it. Try sharing it instead.": {
+  "de": "Konnte nicht gespeichert werden. Teile es stattdessen.",
+  "es": "No se pudo guardar. Prueba a compartirlo.",
+  "fr": "Impossible de l'enregistrer. Essaie plutôt de le partager.",
+  "hi": "सेव नहीं हो सका। इसके बजाय शेयर करके देखें।",
+  "it": "Impossibile salvarlo. Prova a condividerlo.",
+  "ja": "保存できませんでした。共有してみてください。",
+  "pt": "Não foi possível salvar. Tente compartilhar.",
+  "zh": "无法保存。试试分享吧。"
+ },
+ "Get": {
+  "de": "Hol dir",
+  "es": "Conseguir",
+  "fr": "Installer",
+  "hi": "डाउनलोड करें:",
+  "it": "Scarica",
+  "ja": "入手：",
+  "pt": "Baixar",
+  "zh": "获取"
+ },
+ "Get a video ready for social apps": {
+  "de": "Ein Video für Social Apps vorbereiten",
+  "es": "Prepara un vídeo para redes sociales",
+  "fr": "Préparer une vidéo pour les réseaux sociaux",
+  "hi": "सोशल ऐप्स के लिए वीडियो तैयार करें",
+  "it": "Prepara un video per i social",
+  "ja": "SNS用に動画を準備",
+  "pt": "Prepare um vídeo para as redes sociais",
+  "zh": "为社交应用准备视频"
+ },
+ "Get the app and come back — your video stays ready. Or keep the video in your videos and post it later.": {
+  "de": "Hol dir die App und komm zurück – dein Video bleibt bereit. Oder speichere es in deinen Videos und poste es später.",
+  "es": "Consigue la app y vuelve: tu vídeo sigue listo. O guárdalo en tus vídeos y publícalo después.",
+  "fr": "Installe l'appli et reviens — ta vidéo reste prête. Ou garde-la dans tes vidéos pour la publier plus tard.",
+  "hi": "ऐप लें और वापस आएँ — आपका वीडियो तैयार रहेगा। या वीडियो अपने वीडियो में रखें और बाद में पोस्ट करें।",
+  "it": "Scarica l'app e torna qui: il video resta pronto. Oppure tienilo nei tuoi video e pubblicalo dopo.",
+  "ja": "アプリを入れて戻ってきてください。動画は準備したままです。または動画を保存して後で投稿できます。",
+  "pt": "Baixe o app e volte — seu vídeo continua pronto. Ou guarde o vídeo nos seus vídeos e poste depois.",
+  "zh": "先安装应用再回来——视频会一直准备好。也可以把视频保存到你的视频里，稍后发布。"
+ },
+ "Getting it ready for every app you picked": {
+  "de": "Wird für jede gewählte App vorbereitet",
+  "es": "Preparándolo para cada app elegida",
+  "fr": "Préparation pour chaque appli choisie",
+  "hi": "आपके चुने हर ऐप के लिए तैयार हो रहा है",
+  "it": "Lo sto preparando per ogni app scelta",
+  "ja": "選んだすべてのアプリ用に準備中",
+  "pt": "Preparando para cada app escolhido",
+  "zh": "正在为你选的每个应用做准备"
+ },
+ "Keep it in my videos": {
+  "de": "In meinen Videos speichern",
+  "es": "Guardarlo en mis vídeos",
+  "fr": "Garder dans mes vidéos",
+  "hi": "मेरे वीडियो में रखें",
+  "it": "Tienilo nei miei video",
+  "ja": "動画に保存",
+  "pt": "Guardar nos meus vídeos",
+  "zh": "保存到我的视频"
+ },
+ "One video, ready for every app you post on": {
+  "de": "Ein Video, bereit für jede App, in der du postest",
+  "es": "Un vídeo, listo para cada app donde publicas",
+  "fr": "Une vidéo, prête pour chaque app où tu publies",
+  "hi": "एक वीडियो, हर उस ऐप के लिए तैयार जहाँ आप पोस्ट करते हैं",
+  "it": "Un video, pronto per ogni app su cui pubblichi",
+  "ja": "1本の動画を、投稿するすべてのアプリ向けに",
+  "pt": "Um vídeo, pronto para cada app onde publicas",
+  "zh": "一个视频，适配你发布的每个应用"
+ },
+ "Pick or record a video. Tenzy makes it the right shape, length and size for every app you picked, then opens the app with it ready to post.": {
+  "de": "Wähle oder nimm ein Video auf. Tenzy bringt es für jede gewählte App in die richtige Form, Länge und Größe und öffnet die App mit dem Video, bereit zum Posten.",
+  "es": "Elige o graba un vídeo. Tenzy lo deja con la forma, duración y tamaño correctos para cada app elegida y abre la app con él listo para publicar.",
+  "fr": "Choisis ou filme une vidéo. Tenzy lui donne le bon format, la bonne durée et la bonne taille pour chaque appli choisie, puis ouvre l'appli avec la vidéo prête à publier.",
+  "hi": "वीडियो चुनें या रिकॉर्ड करें। Tenzy उसे आपके चुने हर ऐप के लिए सही आकार, लंबाई और साइज़ का बनाता है, फिर ऐप को पोस्ट के लिए तैयार वीडियो के साथ खोलता है।",
+  "it": "Scegli o registra un video. Tenzy lo prepara con forma, durata e dimensioni giuste per ogni app scelta, poi apre l'app con il video pronto da pubblicare.",
+  "ja": "動画を選ぶか撮影してください。選んだアプリごとに最適な形・長さ・サイズにして、投稿できる状態でアプリを開きます。",
+  "pt": "Escolha ou grave um vídeo. O Tenzy deixa no formato, duração e tamanho certos para cada app escolhido e abre o app com ele pronto para postar.",
+  "zh": "选择或录制一个视频。Tenzy 会为你选的每个应用调整好形状、时长和大小，然后打开应用，视频已准备好发布。"
+ },
+ "Post on": {
+  "de": "Posten auf",
+  "es": "Publicar en",
+  "fr": "Publier sur",
+  "hi": "पोस्ट करें:",
+  "it": "Pubblica su",
+  "ja": "投稿先:",
+  "pt": "Publicar no",
+  "zh": "发布到"
+ },
+ "Saved to your videos (Movies/Tenzy).": {
+  "de": "In deinen Videos gespeichert (Movies/Tenzy).",
+  "es": "Guardado en tus vídeos (Movies/Tenzy).",
+  "fr": "Enregistré dans tes vidéos (Movies/Tenzy).",
+  "hi": "आपके वीडियो में सेव हो गया (Movies/Tenzy)।",
+  "it": "Salvato nei tuoi video (Movies/Tenzy).",
+  "ja": "動画に保存しました（Movies/Tenzy）。",
+  "pt": "Salvo nos seus vídeos (Movies/Tenzy).",
+  "zh": "已保存到你的视频（Movies/Tenzy）。"
+ },
+ "Social Video": {
+  "de": "Social-Video",
+  "es": "Vídeo social",
+  "fr": "Vidéo sociale",
+  "hi": "सोशल वीडियो",
+  "it": "Video social",
+  "ja": "SNS動画",
+  "pt": "Vídeo social",
+  "zh": "社交视频"
+ },
+ "Where do you post? Pick every app — it's remembered.": {
+  "de": "Wo postest du? Wähle alle Apps – Tenzy merkt sie sich.",
+  "es": "¿Dónde publicas? Elige todas tus apps: se recuerdan.",
+  "fr": "Où publies-tu ? Choisis toutes tes applis — c'est mémorisé.",
+  "hi": "आप कहाँ पोस्ट करते हैं? हर ऐप चुनें — याद रखा जाता है।",
+  "it": "Dove pubblichi? Scegli tutte le app: vengono ricordate.",
+  "ja": "どこに投稿しますか？アプリをすべて選んでください（記憶されます）。",
+  "pt": "Onde você posta? Escolha todos os apps — fica salvo.",
+  "zh": "你在哪里发布？选好所有应用——会记住的。"
+ },
+ "isn't on this phone.": {
+  "de": "ist nicht auf diesem Handy.",
+  "es": "no está en este teléfono.",
+  "fr": "n'est pas sur ce téléphone.",
+  "hi": "इस फ़ोन पर नहीं है।",
+  "it": "non è su questo telefono.",
+  "ja": "はこのスマホに入っていません。",
+  "pt": "não está neste celular.",
+  "zh": "不在这部手机上。"
+ },
+ "Caption copied — paste it in, then tap Post.": {
+  "de": "Bildunterschrift kopiert – einfügen und auf Posten tippen.",
+  "es": "Texto copiado: pégalo y toca Publicar.",
+  "fr": "Légende copiée — colle-la, puis touche Publier.",
+  "hi": "कैप्शन कॉपी हो गया — पेस्ट करें, फिर पोस्ट दबाएँ।",
+  "it": "Didascalia copiata: incollala e tocca Pubblica.",
+  "ja": "キャプションをコピーしました。貼り付けて投稿をタップ。",
+  "pt": "Legenda copiada — cole e toque em Postar.",
+  "zh": "文案已复制——粘贴后点发布。"
+ },
+ "Opened — pick the video if it asks.": {
+  "de": "Geöffnet – wähle das Video, falls gefragt.",
+  "es": "Abierto: elige el vídeo si te lo pide.",
+  "fr": "Ouvert — choisis la vidéo si on te le demande.",
+  "hi": "खुल गया — पूछे तो वीडियो चुनें।",
+  "it": "Aperto: scegli il video se te lo chiede.",
+  "ja": "開きました。求められたら動画を選んでください。",
+  "pt": "Aberto — escolha o vídeo se pedir.",
+  "zh": "已打开——如有提示请选择视频。"
+ },
+ "That app didn't open — share it from the button below instead.": {
+  "de": "Die App hat sich nicht geöffnet – teile es über die Taste unten.",
+  "es": "La app no se abrió: compártelo con el botón de abajo.",
+  "fr": "L'appli ne s'est pas ouverte — partage avec le bouton ci-dessous.",
+  "hi": "वह ऐप नहीं खुला — नीचे वाले बटन से शेयर करें।",
+  "it": "L'app non si è aperta: condividi con il pulsante qui sotto.",
+  "ja": "アプリが開きませんでした。下のボタンから共有してください。",
+  "pt": "O app não abriu — compartilhe pelo botão abaixo.",
+  "zh": "该应用未能打开——请用下面的按钮分享。"
  }
 }

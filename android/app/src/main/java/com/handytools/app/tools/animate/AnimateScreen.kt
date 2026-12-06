@@ -1,0 +1,163 @@
+package com.handytools.app.tools.animate
+
+import android.graphics.Bitmap
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.handytools.app.I18n
+import com.handytools.app.tools.Share
+import com.handytools.app.tools.animate.AnimatePlan.Settings
+import com.handytools.app.tools.autoruns.ReadyToPost
+import com.handytools.app.tools.studio.ResultPlayer
+import com.handytools.app.ui.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+
+/**
+ * Animate: pick photos, pick a style, get a video. The 3D styles are real lit scenes drawn on the phone's GPU (a
+ * turning cube, a flipbook on a table, cards, doors, a carousel, Polaroids dropping on a table); the others are
+ * GPU transitions. Everything is made on the phone; nothing is uploaded.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun AnimateScreen() {
+    val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var photos by remember { mutableStateOf<List<Bitmap>>(emptyList()) }
+    var settings by remember { mutableStateOf(Settings()) }
+    var preview by remember { mutableStateOf<Bitmap?>(null) }
+    var progress by remember { mutableStateOf<Double?>(null) }
+    var video by remember { mutableStateOf<File?>(null) }
+    var status by remember { mutableStateOf<String?>(null) }
+    var cancel by remember { mutableStateOf(false) }
+
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(80)) { uris: List<Uri> ->
+        if (uris.isNotEmpty()) scope.launch {
+            status = null; video = null
+            val loaded = withContext(Dispatchers.IO) { AnimateRender.load(ctx, uris) }
+            if (loaded.isEmpty()) { status = "Couldn't open those photos."; return@launch }
+            photos = loaded
+            settings = settings.copy(style = AnimatePlan.suggestedStyle(loaded.size))
+        }
+    }
+
+    // A live still of the chosen look, redrawn shortly after anything changes.
+    LaunchedEffect(photos, settings) {
+        if (photos.isEmpty()) return@LaunchedEffect
+        delay(150)
+        preview = withContext(Dispatchers.Default) { AnimateRender.still(photos, settings, if (settings.style.is3D) 0.3 else 0.12, scale = 0.35f) }
+    }
+
+    fun make() {
+        video = null; status = null; cancel = false; progress = 0.0
+        scope.launch {
+            val out = withContext(Dispatchers.Default) {
+                AnimateRender.render(photos, settings, File(ctx.cacheDir, "animate"), cancelled = { cancel }) { p -> progress = p }
+            }
+            progress = null
+            if (out == null) status = if (cancel) null else "Couldn't make the video on this phone. Try fewer photos or a smaller shape."
+            else { video = out; HandyHaptics.success(ctx) }
+        }
+    }
+
+    PowerToolPage("animate") {
+        if (photos.isEmpty()) {
+            Text(I18n.t("Pick photos — any number — and Tenzy turns them into a video: a real 3D cube, a flipbook on a table, cards flipping over, and more."),
+                color = Handy.palette.textSecondary, fontSize = 14.sp)
+            Spacer(Modifier.size(14.dp))
+            HPrimaryButton(I18n.t("Choose photos"), Modifier.fillMaxWidth().testTag("animate-pick")) {
+                picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+            }
+            status?.let { Spacer(Modifier.size(10.dp)); Text(I18n.t(it), color = Handy.palette.textSecondary, fontSize = 13.sp) }
+            return@PowerToolPage
+        }
+
+        preview?.let {
+            Image(it.asImageBitmap(), I18n.t("Preview"), contentScale = ContentScale.Fit,
+                modifier = Modifier.fillMaxWidth().heightIn(max = 340.dp).clip(RoundedCornerShape(14.dp)).testTag("animate-preview"))
+            Spacer(Modifier.size(6.dp))
+        }
+        val tl = AnimatePlan.timeline(AnimatePlan.sequence(photos.size, settings).size, settings)
+        Text("${photos.size} ${I18n.t(if (photos.size == 1) "photo" else "photos")} · ${"%.0f".format(tl.seconds)} s",
+            color = Handy.palette.textSecondary, fontSize = 12.sp)
+
+        for (g in AnimatePlan.Group.entries) {
+            Spacer(Modifier.size(12.dp))
+            Text(I18n.t(g.title), color = Handy.palette.textSecondary, fontSize = 13.sp)
+            Spacer(Modifier.size(6.dp))
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                AnimatePlan.Style.entries.filter { it.group == g }.forEach { s ->
+                    Box(Modifier.testTag("animate-style-${s.id}")) {
+                        HChip(I18n.t(s.title), s == settings.style) { settings = settings.copy(style = s); video = null }
+                    }
+                }
+            }
+        }
+        Text(I18n.t(settings.style.blurb), color = Handy.palette.textSecondary, fontSize = 12.sp, modifier = Modifier.padding(top = 6.dp))
+
+        Spacer(Modifier.size(12.dp))
+        Text(I18n.t("Shape"), color = Handy.palette.textSecondary, fontSize = 13.sp)
+        Spacer(Modifier.size(6.dp))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            AnimatePlan.FORMATS.forEach { f -> HChip("${I18n.t(f.name)} · ${f.ratio}", f == settings.format) { settings = settings.copy(format = f); video = null } }
+        }
+        Spacer(Modifier.size(12.dp))
+        Text(I18n.t("Pace"), color = Handy.palette.textSecondary, fontSize = 13.sp)
+        Spacer(Modifier.size(6.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            AnimatePlan.Pace.entries.forEach { p -> HChip(I18n.t(p.title), p == settings.pace) { settings = settings.copy(pace = p); video = null } }
+        }
+        if (!settings.style.is3D) {
+            Spacer(Modifier.size(12.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                AnimatePlan.Framing.entries.forEach { f -> HChip(I18n.t(f.title), f == settings.framing) { settings = settings.copy(framing = f); video = null } }
+            }
+        }
+
+        Spacer(Modifier.size(16.dp))
+        val p = progress
+        if (p != null) {
+            LinearProgressIndicator(progress = { p.toFloat() }, modifier = Modifier.fillMaxWidth())
+            Spacer(Modifier.size(8.dp))
+            HSecondaryButton(I18n.t("Stop")) { cancel = true }
+        } else {
+            HPrimaryButton(I18n.t("Make the video"), Modifier.fillMaxWidth().testTag("animate-make")) { make() }
+            Spacer(Modifier.size(8.dp))
+            HSecondaryButton(I18n.t("Choose different photos")) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+        }
+        status?.let { Spacer(Modifier.size(10.dp)); Text(I18n.t(it), color = Handy.palette.textSecondary, fontSize = 13.sp) }
+
+        video?.let { f ->
+            Spacer(Modifier.size(16.dp))
+            ResultPlayer(f, "animate-result")
+            Spacer(Modifier.size(10.dp))
+            HPrimaryButton(I18n.t("Save to Photos"), Modifier.fillMaxWidth().testTag("animate-save")) {
+                val ok = ReadyToPost.saveVideo(ctx, f, "Tenzy ${settings.style.title} ${System.currentTimeMillis() / 1000}.mp4", System.currentTimeMillis()) != null
+                status = if (ok) "Saved to your videos (Movies/Tenzy)." else "Couldn't save it. Try Share instead."
+                if (ok) HandyHaptics.success(ctx)
+            }
+            Spacer(Modifier.size(8.dp))
+            HSecondaryButton(I18n.t("Share or post")) { Share.file(ctx, f, "video/mp4") }
+        }
+        Spacer(Modifier.size(16.dp))
+        Text(I18n.t("Made on your phone — nothing is uploaded."), color = Handy.palette.textSecondary, fontSize = 12.sp)
+    }
+}

@@ -73,4 +73,8 @@ final class Animate3DTests: XCTestCase {
     func testTheDoorsReallySwingOpen() async throws { try await check(.doors, count: 4, format: "portrait") }
     func testTheCarouselIsARealRingOfPhotos() async throws { try await check(.carousel, count: 6, format: "portrait") }
     func testThePolaroidsDropOntoARealTable() async throws { try await check(.polaroid, count: 5, format: "portrait") }
+    func testThePageTurnIsARealAlbum() async throws { try await check(.pageTurn, count: 5, format: "portrait") }
+    func testTheShatterBreaksIntoRealShards() async throws { try await check(.shatter, count: 4, format: "portrait") }
+    func testTheFilmStripIsARealCurvedStrip() async throws { try await check(.filmStrip, count: 5, format: "portrait") }
+    func testTheFoldIsARealAccordion() async throws { try await check(.fold, count: 4, format: "portrait") }
 }

@@ -1,5 +1,6 @@
 package com.handytools.app.tools.postit
 
+import android.content.Context
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -8,27 +9,18 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -41,74 +33,99 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import com.handytools.app.I18n
 import com.handytools.app.tools.Share
 import com.handytools.app.tools.studio.ResultPlayer
-import com.handytools.app.ui.HPrimaryButton
-import com.handytools.app.ui.HSecondaryButton
-import com.handytools.app.ui.HTextButton
-import com.handytools.app.ui.Handy
-import com.handytools.app.ui.HandyTokens
-import com.handytools.app.ui.PowerToolPage
+import com.handytools.app.ui.*
 import kotlinx.coroutines.launch
 import java.io.File
 
-/** Post a Video: pick where it's going, see exactly what will be done, watch the result, then one tap into that app. */
+/**
+ * Social Video (6 Dec, the iPhone's merged "Post a Video" + "Make a social video"): pick every app you post on once
+ * (it's remembered), pick or record a video, and it's made ready for all of them at once — apps that need the same
+ * work share one version. Then, per app: watch it, add a caption, and "Post on TikTok" opens that app on the video.
+ * An app that isn't on the phone says so, and offers to get it or keep the video in your videos instead.
+ */
 @Composable
 fun PostItScreen() {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
+    val prefs = remember { ctx.getSharedPreferences("post", Context.MODE_PRIVATE) }
+    var chosenIds by remember { mutableStateOf(PostIt.chosen(prefs.getString("platforms", "tiktok") ?: "tiktok").map { it.id }) }
     var source by remember { mutableStateOf<Uri?>(null) }
-    var facts by remember { mutableStateOf<PostIt.Facts?>(null) }
-    var platformId by rememberSaveable { mutableStateOf("tiktok") }
-    var parts by remember { mutableStateOf<List<File>>(emptyList()) }
+    var made by remember { mutableStateOf<Map<String, List<File>>>(emptyMap()) }
+    var showing by rememberSaveable { mutableStateOf<String?>(null) }
     var working by remember { mutableStateOf(false) }
     var step by remember { mutableStateOf("") }
     var problem by remember { mutableStateOf<String?>(null) }
     var caption by rememberSaveable { mutableStateOf("") }
     var note by remember { mutableStateOf<String?>(null) }
-    val platform = PostIt.platform(platformId) ?: PostIt.platforms[0]
+    var installedTick by remember { mutableStateOf(0) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { installedTick++ }   // they may have just installed the app
 
-    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u ->
-        if (u != null) {
-            source = u; facts = PostIt.facts(ctx, u); parts = emptyList(); problem = null; note = null
-            if (facts == null) problem = "That video couldn't be read — try another."
+    val chosen = chosenIds.mapNotNull { PostIt.platform(it) }
+
+    fun makeAll() {
+        val u = source ?: return
+        if (working) return
+        val f = PostIt.facts(ctx, u) ?: run { problem = "That video couldn't be read — try another."; return }
+        working = true; problem = null; note = null; step = ""
+        scope.launch {
+            val out = HashMap(made)
+            val todo = chosen.filter { it.id !in out }
+            for (g in PostIt.groups(todo, f.seconds, f.bytes, f.width, f.height)) {
+                val parts = runCatching { PostIt.prepare(ctx, u, g[0]) { step = it } }.getOrDefault(emptyList())
+                if (parts.isNotEmpty()) g.forEach { out[it.id] = parts }
+            }
+            made = out
+            working = false
+            if (chosen.none { it.id in out }) problem = "That couldn't be made from this video — try another."
+            if (showing == null || showing !in out) showing = chosen.firstOrNull { it.id in out }?.id
         }
     }
 
-    fun make() {
-        val u = source ?: return
-        if (working) return
-        working = true; problem = null; step = ""; note = null
-        scope.launch {
-            val out = runCatching { PostIt.prepare(ctx, u, platform) { step = it } }.getOrDefault(emptyList())
-            working = false
-            if (out.isEmpty()) problem = "That couldn't be made from this video — try another." else parts = out
-        }
+    fun use(u: Uri) { source = u; made = emptyMap(); showing = null; makeAll() }
+
+    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> if (u != null) use(u) }
+    val camera = rememberCamera(video = true) { use(it) }
+
+    fun toggle(id: String) {
+        val next = if (id in chosenIds) chosenIds - id else chosenIds + id
+        if (next.isEmpty()) return                     // always at least one
+        chosenIds = next
+        prefs.edit().putString("platforms", next.joinToString(",")).apply()
+        if (source != null && id in next && id !in made) makeAll()
+        if (showing !in next) showing = next.firstOrNull { it in made }
     }
 
     PowerToolPage("post") {
-        // Where it's going: every place laid out at once, three to a row, no sideways scrolling.
-        Text(I18n.t("Where will you post it?"), style = MaterialTheme.typography.titleMedium)
+        Text(I18n.t("Where do you post? Pick every app — it's remembered."), style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(HandyTokens.Space8))
         PostIt.platforms.chunked(3).forEach { row ->
             Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 row.forEach { p ->
-                    val on = p.id == platformId
-                    Column(
-                        Modifier.weight(1f).height(92.dp).clip(RoundedCornerShape(14.dp))
-                            .background(if (on) Handy.palette.accentSoft else MaterialTheme.colorScheme.surface)
-                            .border(BorderStroke(if (on) 2.dp else 1.dp, if (on) Handy.palette.accent else Handy.palette.border), RoundedCornerShape(14.dp))
-                            .clickable(enabled = !working) { if (platformId != p.id) { platformId = p.id; parts = emptyList(); problem = null; note = null } }
-                            .testTag("post-${p.id}").semantics { selected = on; contentDescription = p.name }
-                            .padding(6.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
-                    ) {
-                        Box(Modifier.size(38.dp).clip(RoundedCornerShape(11.dp)).background(Color(p.tint)), contentAlignment = Alignment.Center) {
-                            Text(p.name.first().toString(), color = Color.White, fontSize = 18.sp)
+                    val on = p.id in chosenIds
+                    Box(Modifier.weight(1f)) {
+                        Column(
+                            Modifier.fillMaxWidth().height(if (source == null) 92.dp else 74.dp).clip(RoundedCornerShape(14.dp))
+                                .background(if (on) Handy.palette.accentSoft else MaterialTheme.colorScheme.surface)
+                                .border(BorderStroke(if (on) 2.dp else 1.dp, if (on) Handy.palette.accent else Handy.palette.border), RoundedCornerShape(14.dp))
+                                .clickable(enabled = !working) { toggle(p.id) }
+                                .testTag("post-${p.id}").semantics { selected = on; contentDescription = p.name }
+                                .padding(6.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+                        ) {
+                            Box(Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).background(Color(p.tint)), contentAlignment = Alignment.Center) {
+                                Text(p.name.first().toString(), color = Color.White, fontSize = 16.sp)
+                            }
+                            Spacer(Modifier.height(4.dp))
+                            Text(I18n.t(p.name), style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center, maxLines = 2)
                         }
-                        Spacer(Modifier.height(4.dp))
-                        Text(I18n.t(p.name), style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center, maxLines = 2)
+                        if (on) Box(Modifier.align(Alignment.TopEnd).padding(5.dp).size(18.dp).clip(CircleShape).background(Handy.palette.accent), contentAlignment = Alignment.Center) {
+                            Icon(Icons.Filled.Check, null, tint = Color.White, modifier = Modifier.size(12.dp))
+                        }
                     }
                 }
                 repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
@@ -116,69 +133,77 @@ fun PostItScreen() {
         }
         Spacer(Modifier.height(HandyTokens.Space8))
 
-        val src = source
-        if (src == null) {
-            Text(I18n.t("Pick a video. Tenzy makes it the right shape, length and size for where it's going, then opens the app with it ready to post."),
+        if (source == null) {
+            Text(I18n.t("Pick or record a video. Tenzy makes it the right shape, length and size for every app you picked, then opens the app with it ready to post."),
                 style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
             Spacer(Modifier.height(HandyTokens.Space12))
             HPrimaryButton(I18n.t("Choose a video"), Modifier.testTag("post-pick")) { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)) }
+            Spacer(Modifier.height(8.dp))
+            HSecondaryButton(I18n.t("Record one now"), Modifier.testTag("post-record")) { camera() }
             problem?.let { Spacer(Modifier.height(8.dp)); Text(I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
             return@PowerToolPage
         }
 
-        // What it will do, in plain words, before anything is made.
-        val f = facts
-        if (f != null && parts.isEmpty() && !working) {
-            val plan = PostIt.plan(platform, f.seconds, f.bytes, f.width, f.height)
-            Column(Modifier.fillMaxWidth().testTag("post-plan")) {
-                Text("${I18n.t(platform.name)} · ${platform.ratio}", style = MaterialTheme.typography.titleSmall)
-                plan.steps.forEach { Text("• ${planLine(it)}", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
-            }
-            Spacer(Modifier.height(HandyTokens.Space12))
-            HPrimaryButton("${I18n.t("Get it ready for")} ${I18n.t(platform.name)}", Modifier.testTag("post-make")) { make() }
-            HTextButton(I18n.t("Choose a different video"), Modifier.fillMaxWidth()) { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)) }
-        }
         if (working) {
-            Text("${I18n.t("Getting it ready for")} ${I18n.t(platform.name)}", style = MaterialTheme.typography.titleSmall)
+            Text(I18n.t("Getting it ready for every app you picked"), style = MaterialTheme.typography.titleSmall)
             Spacer(Modifier.height(6.dp))
             LinearProgressIndicator(Modifier.fillMaxWidth())
             Text(I18n.t(step.ifEmpty { "Getting it ready…" }), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            Spacer(Modifier.height(12.dp))
         }
         problem?.let {
-            Spacer(Modifier.height(8.dp))
             Text(I18n.t(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
-            if (!working && parts.isEmpty() && facts != null) HSecondaryButton(I18n.t("Try again")) { make() }
+            if (!working) { HSecondaryButton(I18n.t("Try again")) { makeAll() } }
         }
 
-        // Ready: watch it, add a caption, one tap into the app.
-        if (parts.isNotEmpty()) {
-            Text("${I18n.t("Ready for")} ${I18n.t(platform.name)}" + if (parts.size > 1) " · ${parts.size} ${I18n.t("parts, in order")}" else "",
+        val p = chosen.firstOrNull { it.id == showing }
+        val parts = p?.let { made[it.id] }.orEmpty()
+        if (p != null && parts.isNotEmpty()) {
+            // One chip per app that's ready; tap to see (and post) that app's version.
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                chosen.filter { it.id in made }.take(4).forEach { q -> Box(Modifier.testTag("post-show-${q.id}")) { HChip(I18n.t(q.name), q.id == p.id) { showing = q.id; note = null } } }
+            }
+            if (chosen.count { it.id in made } > 4) Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                chosen.filter { it.id in made }.drop(4).take(4).forEach { q -> Box(Modifier.testTag("post-show-${q.id}")) { HChip(I18n.t(q.name), q.id == p.id) { showing = q.id; note = null } } }
+            }
+            Spacer(Modifier.height(HandyTokens.Space8))
+            Text("${I18n.t("Ready for")} ${I18n.t(p.name)} · ${p.ratio}" + if (parts.size > 1) " · ${parts.size} ${I18n.t("parts, in order")}" else "",
                 style = MaterialTheme.typography.titleSmall, color = Handy.palette.accent)
             Spacer(Modifier.height(HandyTokens.Space8))
-            ResultPlayer(parts[0], "post-preview")
+            key(parts[0].path) { ResultPlayer(parts[0], "post-preview") }
             Spacer(Modifier.height(HandyTokens.Space12))
             OutlinedTextField(caption, { caption = it }, Modifier.fillMaxWidth().testTag("post-caption"), minLines = 1, maxLines = 4,
                 label = { Text(I18n.t("Caption (copied for you)")) }, placeholder = { Text(I18n.t("Say something about it…")) })
-            if (platform.tags.isNotEmpty()) Text("${I18n.t("Adds")} ${platform.tags.joinToString(" ")}", style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
+            if (p.tags.isNotEmpty()) Text("${I18n.t("Adds")} ${p.tags.joinToString(" ")}", style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
             Spacer(Modifier.height(HandyTokens.Space12))
-            HPrimaryButton("${I18n.t("Open")} ${I18n.t(platform.name)}", Modifier.testTag("post-open")) {
-                val words = PostIt.copyCaption(ctx, caption, platform)
-                note = when (PostIt.send(ctx, parts, platform, words)) {
-                    PostIt.Sent.OPENED -> if (words.isEmpty()) "Opened — pick the video if it asks." else "Caption copied — paste it in, then tap Post."
-                    PostIt.Sent.STORE -> "${platform.name} isn't on this phone, so its Play Store page opens. Your video is ready when you're back."
-                    PostIt.Sent.FAILED -> "That app didn't open — share it from the button below instead."
+            val installed = remember(p.id, installedTick) { PostIt.installed(ctx, p) }
+            if (installed) {
+                HPrimaryButton("${I18n.t("Post on")} ${I18n.t(p.name)}", Modifier.testTag("post-open")) {
+                    val words = PostIt.copyCaption(ctx, caption, p)
+                    note = when (PostIt.send(ctx, parts, p, words)) {
+                        PostIt.Sent.OPENED -> if (words.isEmpty()) "Opened — pick the video if it asks." else "Caption copied — paste it in, then tap Post."
+                        else -> "That app didn't open — share it from the button below instead."
+                    }
+                }
+            } else {
+                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surface)
+                    .border(BorderStroke(1.dp, Handy.palette.border), RoundedCornerShape(14.dp)).padding(14.dp).testTag("post-missing")) {
+                    Text("${I18n.t(p.name)} ${I18n.t("isn't on this phone.")}", style = MaterialTheme.typography.titleSmall)
+                    Text(I18n.t("Get the app and come back — your video stays ready. Or keep the video in your videos and post it later."),
+                        style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                    Spacer(Modifier.height(10.dp))
+                    HPrimaryButton("${I18n.t("Get")} ${I18n.t(p.name)}", Modifier.testTag("post-getapp")) { PostIt.getApp(ctx, p) }
+                    Spacer(Modifier.height(6.dp))
+                    HSecondaryButton(I18n.t("Keep it in my videos"), Modifier.testTag("post-keep")) {
+                        val n = PostIt.keep(ctx, parts, p)
+                        note = if (n == parts.size) "Saved to your videos (Movies/Tenzy)." else "Couldn't save it. Try sharing it instead."
+                    }
                 }
             }
             note?.let { Spacer(Modifier.height(6.dp)); Text(I18n.t(it), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
             Spacer(Modifier.height(4.dp))
-            Text(I18n.t(if (parts.size > 1) "Opens the app with every part, in order — add them one after another, paste the caption, tap Post."
-                else "Opens the app with your video, copies your caption — pick the video if it asks, paste the caption, tap Post."),
-                style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
             HSecondaryButton(I18n.t("Share another way"), Modifier.testTag("post-share")) { Share.files(ctx, parts, "video/mp4") }
-            HTextButton(I18n.t("Post it somewhere else"), Modifier.fillMaxWidth()) { parts = emptyList(); note = null }
+            HTextButton(I18n.t("Choose a different video"), Modifier.fillMaxWidth()) { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)) }
         }
     }
 }
-
-/** A plan line from the engine (English, with the platform name and numbers filled in) in the person's language. */
-private fun planLine(s: String): String = I18n.t(s)
