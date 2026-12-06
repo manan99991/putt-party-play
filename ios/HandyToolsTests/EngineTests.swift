@@ -3898,4 +3898,21 @@ final class EngineTests: XCTestCase {
         XCTAssertEqual(ThinkBrain.kind(of: second), .places)
         XCTAssertEqual(ThinkBrain.placeQueries(second), ["Sports bar", "Stadium", "Vegetarian restaurant", "Family fun"])
     }
+
+    /// 5 Dec (Manan): this said "can't do yet: running on a schedule" — it's exactly the receipts autorun.
+    func testReceiptsEveryDayOpensTheReceiptsAutorun() {
+        let ask = "I want to make sure that every time, after 24 hours, the pictures that I've taken, um, the tool can scan those pictures in the 24 hours, identify the receipts, and take each receipt and all the expenses from that receipt, uh, clearly understand the data from that receipt and push it into, into today's, Um, expenses sheet that has been created."
+        let b = PlanCheck.builtIn(ask)
+        XCTAssertEqual(b?.id, "smartruns"); XCTAssertEqual(b?.autorun, "receipts")
+        XCTAssertEqual(PlanCheck.builtIn("add every receipt to my expense sheet each evening")?.autorun, "receipts")
+        XCTAssertNil(PlanCheck.builtIn("add every receipt to my expense sheet"), "one at a time stays a custom tool")
+        XCTAssertEqual(ChainPlanner.timing("run it every 24 hours")?.hour, 19)
+    }
+
+    /// 5 Dec (Manan): dictation should read like typing — no "um", no "into, into".
+    func testDictationLosesFillersAndStumbles() {
+        XCTAssertEqual(SpeechStream.tidy("the pictures I've taken, um, the tool can scan them and push it into, into the sheet"),
+                       "the pictures I've taken, the tool can scan them and push it into the sheet")
+        XCTAssertEqual(SpeechStream.tidy("Um I had had enough. Bye bye."), "I had had enough. Bye bye.")
+    }
 }

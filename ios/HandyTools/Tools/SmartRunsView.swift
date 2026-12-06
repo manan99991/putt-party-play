@@ -11,6 +11,9 @@ import PDFKit
 /// day and the time, and Test run shows exactly what it would do right now. What it finds waits here for a look —
 /// nothing is added, sent or deleted without the person seeing it first.
 struct SmartRunsView: View {
+    /// An autorun to switch on as soon as this opens — set when "Build a helper" hands over a request that an
+    /// autorun already does (5 Dec, Manan: "every 24 hours scan my photos for receipts into today's expense sheet").
+    @MainActor static var switchOn: SmartRuns.Kind?
     @ObservedObject private var store = SmartRunStore.shared
     @Environment(\.dismiss) private var dismiss
     @State private var pickingFolder = false
@@ -64,6 +67,7 @@ struct SmartRunsView: View {
         .toolbar(.hidden, for: .navigationBar)
         .accessibilityIdentifier("smartruns")
         .task {
+            if let k = Self.switchOn { Self.switchOn = nil; if !store.plan(k).on { await turn(k, on: true) } }
             if Launch.uitest, Launch.args.contains("-seedreceipt") { await Self.seedReceipt() }
             Self.seedDrives()
             if Launch.uitest, Launch.args.contains("-seedheavyvideo") { await Task.detached(priority: .utility) { await Self.seedHeavyVideo() }.value; seeded = true }

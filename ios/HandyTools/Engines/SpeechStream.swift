@@ -12,6 +12,18 @@ import AVFoundation
 /// the new one, so whole stretches were lost — replies from an old request are now ignored. Nothing leaves the phone
 /// where on-device recognition exists.
 @MainActor final class SpeechStream: ObservableObject {
+    /// Spoken words, cleaned up to read like typing: fillers ("um", "uh", "erm") out, a word said twice in a row once.
+    /// 5 Dec (Manan): "push it into, into today's, Um, expenses sheet". Pure.
+    nonisolated static func tidy(_ t: String) -> String {
+        var s = t.replacingOccurrences(of: #"(?i)\b(um+|uh+|uhm|erm+|hmm+)\b[,.]?\s*"#, with: "", options: .regularExpression)
+        // A stumble is a word, a comma, the same word ("into, into"); "had had" or "bye bye" are meant.
+        s = s.replacingOccurrences(of: #"(?i)\b(\w+),\s+\1\b"#, with: "$1", options: .regularExpression)
+        s = s.replacingOccurrences(of: #"\s+([,.?!])"#, with: "$1", options: .regularExpression)
+        s = s.replacingOccurrences(of: #"\s{2,}"#, with: " ", options: .regularExpression)
+        s = s.replacingOccurrences(of: #",\s*,"#, with: ",", options: .regularExpression)
+        return s.trimmingCharacters(in: .whitespaces)
+    }
+
     @Published var live = ""              // current segment, updating as you speak
     @Published var committed: [String] = []   // finished segments
     @Published var running = false

@@ -149,6 +149,8 @@ enum PlanCheck {
         var days: Int? = nil
         var action: String? = nil
         var offerBuild = true
+        /// An autorun to switch on (SmartRuns.Kind raw value) when this opens My stuff › autoruns.
+        var autorun: String? = nil
     }
 
     static func builtIn(_ ask: String) -> BuiltIn? {
@@ -175,6 +177,19 @@ enum PlanCheck {
             return BuiltIn(id: "contacts", name: "Contacts backup",
                            why: "Backs up all your contacts \(when) to Files, then reminds you so you can email yourself the copy in one tap. (iPhone apps can't send email on their own, so the last tap is yours.)",
                            days: d, action: d == nil ? "Set up contacts backup" : "Back up \(when)", offerBuild: false)
+        }
+        // 5 Dec (Manan): "every 24 hours, scan the pictures I've taken, find the receipts and push each one into today's
+        // expenses sheet" — said it "can't run on a schedule". That's exactly the receipts autorun: it looks through the
+        // day's photos and PDFs each evening, picks out receipts and adds them after a quick look.
+        let receipts = has(["receipt", "expense", "bill i paid", "bills i paid"])
+        let sheet = has(["sheet", "spreadsheet", "expense", "excel", "csv", "log", "track"])
+        let onItsOwn = n.contains(.schedule) || has(["24 hours", "every day", "each day", "daily", "every night", "every evening", "each night", "each evening",
+                                                    "automatically", "on its own", "by itself", "pictures i've taken", "pictures i took",
+                                                    "photos i've taken", "photos i took", "camera roll"])
+        if receipts, sheet, onItsOwn {
+            return BuiltIn(id: "smartruns", name: "Today's receipts into my expense sheet",
+                           why: "Every evening Tenzy looks through the photos and PDFs you took that day, picks out the receipts, and adds each one to that month's expense sheet — shop, date, items, total and tax — after you give them a quick look.",
+                           action: "Switch it on", autorun: "receipts")
         }
         if has(["medicine", "medication", "meds", " pill", "pills", "dose", "tablet"]), n.contains(.reminders) || has(["take my", "schedule"]) {
             return BuiltIn(id: "medreminder", name: "Med Reminders", why: "Reminds you at each dose time, with Taken / Snooze right from the alert, and keeps a log.")

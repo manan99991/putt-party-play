@@ -99,7 +99,9 @@ enum ChainPlanner {
         else if has(["every night", "each night", "nightly", "at night", "before bed"]) { hour = 21 }
         else if has(["every morning", "each morning", "mornings", "in the morning"]) { hour = 8 }
         else if has(["every afternoon", "each afternoon", "afternoons"]) { hour = 14 }
-        else if has(["every day", "each day", " daily ", "everyday"]) { hour = 9 }
+        else if has(["every day", "each day", " daily ", "everyday", "once a day"]) { hour = 9 }
+        // "every 24 hours", "after 24 hours": once a day, at the end of it (5 Dec, Manan's receipts request).
+        else if s.range(of: #"(every|after|each) (24|twenty[- ]four) ?hours?"#, options: .regularExpression) != nil { hour = 19 }
         let dayNames = [("sunday", 1), ("monday", 2), ("tuesday", 3), ("wednesday", 4), ("thursday", 5), ("friday", 6), ("saturday", 7)]
         var days: [Int] = []
         if has(["weekday", "workday", "work day"]) { days = [2, 3, 4, 5, 6] }

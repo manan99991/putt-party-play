@@ -1819,6 +1819,8 @@ struct BuilderView: View {
         .onChange(of: askVoice.live) { _, _ in
             if askVoice.running { ask = (askVoice.committed + [askVoice.live]).filter { !$0.isEmpty }.joined(separator: " ") }
         }
+        // When they stop talking: the "um"s, "uh"s and stumbles ("into, into") come out, so the request reads cleanly.
+        .onChange(of: askVoice.running) { _, on in if !on { ask = SpeechStream.tidy(ask) } }
         .onDisappear { if askVoice.running { askVoice.stop() } }
     }
 
@@ -1906,6 +1908,7 @@ struct BuilderView: View {
             Button {
                 let id = b.id; builtIn = nil
                 if id == "contacts", let d = b.days { ContactsBackup.requestSchedule(days: d) }
+                if id == "smartruns", let k = b.autorun.flatMap(SmartRuns.Kind.init(rawValue:)) { SmartRunsView.switchOn = k }
                 NotificationCenter.default.post(name: .openTool, object: id, userInfo: ["from": "builder"])
             } label: {
                 Label(b.action.map { L($0) } ?? "\(L("Open")) \(L(b.name))", systemImage: "arrow.right.circle.fill").frame(maxWidth: .infinity)
