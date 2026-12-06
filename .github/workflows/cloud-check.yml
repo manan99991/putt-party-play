@@ -50,7 +50,7 @@ jobs:
           # Renders a test made for people to look at (6 Dec: Animate's 3D styles) are published to ci-logs.
           if [ -d ~/tenzy-renders ] && [ -n "$(ls ~/tenzy-renders)" ]; then bash ../.github/publish-log.sh cloud-renders ~/tenzy-renders || true; fi
           rm -rf ~/tenzy-renders
-          grep -q "TEST SUCCEEDED" check.log
+          grep -q "TEST SUCCEEDED" check.log || { echo "---- end of the test log"; grep -v "LNConnection\|AppShortcut" check.log | tail -80; exit 1; }
       - name: Clean up
         if: always()
         run: |
