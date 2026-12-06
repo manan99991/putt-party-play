@@ -57,13 +57,20 @@ enum DailyBrief {
         var f = Facts()
         f.doses = MedSchedule.today(MedStore.shared.meds, now: day, cal: cal).map { ($0.med.name, $0.at) }
         let horizon = cal.date(byAdding: .day, value: 3, to: cal.startOfDay(for: day)) ?? day
-        f.due = await Task.detached(priority: .utility) { SortedStore.readItems() }.value.filter { !$0.done }.compactMap { i in i.due.flatMap { $0 <= horizon ? (i.title, $0, i.amount) : nil } }
+        // 6 Dec: the app froze on Home with the main thread 100% busy in here (CI hang watch). Every bit of real
+        // work, the sorting and the birthday maths included, now runs off the main thread; only the results come back.
+        f.due = await Task.detached(priority: .utility) { () -> [(title: String, date: Date, amount: String?)] in
+            SortedStore.readItems().filter { !$0.done }.compactMap { i in i.due.flatMap { $0 <= horizon ? (i.title, $0, i.amount) : nil } }
+        }.value
         if CNContactStore.authorizationStatus(for: .contacts) == .authorized {
-            let people = await Task.detached(priority: .utility) { ContactBook.load().people }.value
-            for (p, date) in ContactBook.upcoming(people, now: day, limit: 6, cal: cal) {
-                if cal.isDate(date, inSameDayAs: day) { f.birthdays.append((p.name, true)) }
-                else if let t = cal.date(byAdding: .day, value: 1, to: day), cal.isDate(date, inSameDayAs: t) { f.birthdays.append((p.name, false)) }
-            }
+            f.birthdays = await Task.detached(priority: .utility) { () -> [(name: String, today: Bool)] in
+                var out: [(name: String, today: Bool)] = []
+                for (p, date) in ContactBook.upcoming(ContactBook.load().people, now: day, limit: 6, cal: cal) {
+                    if cal.isDate(date, inSameDayAs: day) { out.append((p.name, true)) }
+                    else if let t = cal.date(byAdding: .day, value: 1, to: day), cal.isDate(date, inSameDayAs: t) { out.append((p.name, false)) }
+                }
+                return out
+            }.value
         }
         if let rule = AlertStore.rule(.screenshots), rule.on {
             f.screenshotLimit = Int(rule.limit)

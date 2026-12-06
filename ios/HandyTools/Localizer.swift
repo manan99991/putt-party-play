@@ -21,7 +21,15 @@ final class Localizer {
     ]
 
     /// The phone's own top language, two letters.
+    /// 6 Dec: picking a language writes AppleLanguages for this app, and from then on iPhone reports that choice as
+    /// "the phone's language" — so going back to Phone language stayed on the old pick (German stuck in a test). The
+    /// phone's real language is kept from before the first override and used while the override is in place.
+    static let phoneKey = "app.language.phone"
+    private static var overridden: Bool {
+        (UserDefaults.standard.persistentDomain(forName: Bundle.main.bundleIdentifier ?? "") ?? [:])["AppleLanguages"] != nil
+    }
     static var phoneLanguage: String {
+        if overridden, let saved = UserDefaults.standard.string(forKey: phoneKey), !saved.isEmpty { return saved }
         let pref = Locale.preferredLanguages.first ?? "en"
         return String(pref.split(whereSeparator: { $0 == "-" || $0 == "_" }).first ?? "en").lowercased()
     }
@@ -53,6 +61,7 @@ final class Localizer {
     /// Switch language now ("" = follow the phone). The app's root redraws itself from the saved choice.
     func use(_ code: String) {
         let c = Self.choices.contains { $0.code == code } ? code : ""
+        if !Self.overridden { UserDefaults.standard.set(Self.phoneLanguage, forKey: Self.phoneKey) }
         lock.lock(); current = c.isEmpty ? Self.phoneLanguage : c; lock.unlock()
         UserDefaults.standard.set(c, forKey: Self.key)
         // iPhone's own buttons and prompts (Paste, permission dialogs) follow this from the next launch.

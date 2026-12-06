@@ -37,6 +37,18 @@ final class LanguageTests: XCTestCase {
         XCTAssertEqual(Localizer.chosen, "")
     }
 
+    /// 6 Dec: German, then "Phone language", stayed German (iPhone reported the app's own pick as the phone's language).
+    func testPhoneLanguageComesBackAfterAPick() {
+        let before = UserDefaults.standard.string(forKey: Localizer.key)
+        defer { Localizer.shared.use(before ?? "") }
+        Localizer.shared.use("")
+        let phone = Localizer.shared.language
+        Localizer.shared.use(phone == "de" ? "fr" : "de")
+        XCTAssertNotEqual(Localizer.shared.language, phone)
+        Localizer.shared.use("")
+        XCTAssertEqual(Localizer.shared.language, phone, "Phone language didn't go back to the phone's")
+    }
+
     func testEveryChoiceIsTranslated() throws {
         let url = try XCTUnwrap(Bundle.main.url(forResource: "translations", withExtension: "json"))
         let table = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: [String: String]])

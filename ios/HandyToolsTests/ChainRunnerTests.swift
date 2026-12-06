@@ -1341,7 +1341,8 @@ final class FunStepTests: XCTestCase {
         XCTAssertEqual(ChainText.faceEmoji(nil), ChainText.faceEmojis[0]); XCTAssertEqual(ChainText.faceEmoji("x"), ChainText.faceEmojis[0]); XCTAssertEqual(ChainText.faceEmoji("🤖"), "🤖")
         XCTAssertEqual(ChainText.memeText("  when it\nworks   first time "), "WHEN IT WORKS FIRST TIME")
         XCTAssertEqual(ChainText.memeText("   "), ""); XCTAssertEqual(ChainText.memeText(String(repeating: "ab ", count: 100)).count, 120)
-        XCTAssertEqual(ChainText.speedRate("slow"), 0.5); XCTAssertEqual(ChainText.speedRate("fast"), 2); XCTAssertEqual(ChainText.speedRate("faster"), 4); XCTAssertEqual(ChainText.speedRate(nil), 0.5)
+        XCTAssertEqual(ChainText.speedRate("slow"), 0.5); XCTAssertEqual(ChainText.speedRate("fast"), 2); XCTAssertEqual(ChainText.speedRate("faster"), 4); XCTAssertEqual(ChainText.speedRate(nil), 2)   // 5 Dec: one speed tool, plain default is 2x
+        XCTAssertEqual(ChainText.speedRate("0.1"), 0.1); XCTAssertEqual(ChainText.speedRate("100"), 100); XCTAssertEqual(ChainText.speedRate("500"), 100)
         XCTAssertEqual(ChainText.loopOrder(4, style: "boomerang"), [0, 1, 2, 3, 2, 1]); XCTAssertEqual(ChainText.loopOrder(4, style: nil), [0, 1, 2, 3, 2, 1])
         XCTAssertEqual(ChainText.loopOrder(4, style: "reverse"), [3, 2, 1, 0])
         XCTAssertEqual(ChainText.loopOrder(2, style: "boomerang"), [0, 1]); XCTAssertEqual(ChainText.loopOrder(1, style: "boomerang"), [0]); XCTAssertEqual(ChainText.loopOrder(0, style: "reverse"), [])
