@@ -1,40 +1,40 @@
-    t =    46.61s     Check for interrupting elements affecting "Tenzy" Application
-    t =    46.81s     Synthesize event
-    t =    47.44s     Wait for com.tenzy.toolkit to idle
-    t =    50.17s Find the "smartrun-test-businessCards" Button
-    t =    51.02s Swipe up Target Application 'com.tenzy.toolkit'
-    t =    51.02s     Wait for com.tenzy.toolkit to idle
-    t =    51.27s     Find the Target Application 'com.tenzy.toolkit'
-    t =    51.40s     Check for interrupting elements affecting "Tenzy" Application
-    t =    51.48s     Synthesize event
-    t =    51.94s     Wait for com.tenzy.toolkit to idle
-    t =    54.03s Find the "smartrun-test-businessCards" Button
-    t =    54.15s Tap "smartrun-test-businessCards" Button
-    t =    54.15s     Wait for com.tenzy.toolkit to idle
-    t =    54.15s     Find the "smartrun-test-businessCards" Button
-    t =    54.21s     Check for interrupting elements affecting "smartrun-test-businessCards" Button
-    t =    54.32s     Synthesize event
-    t =    54.65s     Wait for com.tenzy.toolkit to idle
-    t =    54.66s Checking existence of `"smartrun-check-businessCards" Any`
-    t =    55.01s Checking existence of `"smartruns-note" Any`
-    t =    58.40s Checking existence of `"smartrun-check-businessCards" Any`
-    t =    59.79s Checking existence of `"smartruns-note" Any`
-    t =    63.10s Checking existence of `"smartrun-check-businessCards" Any`
-    t =    63.58s Checking existence of `"smartruns-note" Any`
-    t =    67.03s Checking existence of `"smartrun-check-businessCards" Any`
-    t =    67.40s Checking existence of `"smartruns-note" Any`
-    t =    70.77s Checking existence of `"smartrun-check-businessCards" Any`
+    t =    17.29s         Wait for com.tenzy.toolkit to idle
+    t =    28.26s Waiting 60.0s for "smartrun-test-businessCards" Any to exist
+    t =    29.26s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-test-businessCards" Any`
+    t =    29.26s         Checking existence of `"smartrun-test-businessCards" Any`
+    t =    29.65s Waiting 60.0s for "seed-done" Any to exist
+    t =    30.69s     Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
+    t =    30.69s         Checking existence of `"seed-done" Any`
+    t =    30.75s Find the "smartrun-test-businessCards" Any
+    t =    31.13s Swipe up Target Application 'com.tenzy.toolkit'
+    t =    31.13s     Wait for com.tenzy.toolkit to idle
+    t =    31.13s     Find the Target Application 'com.tenzy.toolkit'
+    t =    31.51s     Check for interrupting elements affecting "Tenzy" Application
+    t =    31.67s     Synthesize event
+    t =    32.26s     Wait for com.tenzy.toolkit to idle
+    t =    34.39s Find the "smartrun-test-businessCards" Button
+    t =    34.56s Swipe up Target Application 'com.tenzy.toolkit'
+    t =    34.56s     Wait for com.tenzy.toolkit to idle
+    t =    34.56s     Find the Target Application 'com.tenzy.toolkit'
+    t =    34.69s     Check for interrupting elements affecting "Tenzy" Application
+    t =    34.82s     Synthesize event
+    t =    35.26s     Wait for com.tenzy.toolkit to idle
+    t =    40.72s Find the "smartrun-test-businessCards" Button
+    t =    41.03s Tap "smartrun-test-businessCards" Button
+    t =    41.04s     Wait for com.tenzy.toolkit to idle
+    t =    41.04s     Find the "smartrun-test-businessCards" Button
+    t =    41.13s     Check for interrupting elements affecting "smartrun-test-businessCards" Button
+    t =    41.29s     Synthesize event
+    t =    41.67s     Wait for com.tenzy.toolkit to idle
+    t =    41.82s Checking existence of `"smartrun-check-businessCards" Any`
+    t =    42.25s Checking existence of `"smartruns-note" Any`
+    t =    45.56s Checking existence of `"smartrun-check-businessCards" Any`
+    t =    46.05s Checking existence of `"smartruns-note" Any`
+    t =    49.47s Checking existence of `"smartrun-check-businessCards" Any`
+    t =    49.97s Checking existence of `"smartruns-note" Any`
+    t =    53.46s Checking existence of `"smartrun-check-businessCards" Any`
 <unknown>:0: warning: -[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact] : [Internal] Thread running at User-initiated quality-of-service class waiting on a lower QoS thread running at Utility quality-of-service class. Investigate ways to avoid priority inversions
-    t =    71.50s Checking existence of `"smartruns-note" Any`
-    t =    75.66s Checking existence of `"smartrun-check-businessCards" Any`
-    t =   106.72s Checking existence of `"smartrun-check-businessCards" Any` (retry 1)
-    t =   137.75s Checking existence of `"smartrun-check-businessCards" Any` (retry 2)
-<unknown>:0: error: -[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact] : Failed to get matching snapshots: Unable to perform work on main run loop, process main thread busy for 30.0s
-    t =   279.67s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' failed (282.241 seconds).
-Test Suite 'PromiseTests' failed at 2026-12-06 12:43:20.415.
-	 Executed 1 test, with 1 failure (0 unexpected) in 282.241 (282.265) seconds
-Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-06 12:43:20.415.
-	 Executed 1 test, with 1 failure (0 unexpected) in 282.241 (282.266) seconds
-Test Suite 'Selected tests' failed at 2026-12-06 12:43:20.416.
-	 Executed 1 test, with 1 failure (0 unexpected) in 282.241 (282.271) seconds
+    t =    54.36s Checking existence of `"smartruns-note" Any`
+    t =    57.79s Checking existence of `"smartrun-check-businessCards" Any`
+    t =    58.35s Checking existence of `"smartruns-note" Any`
+    t =    61.74s Checking existence of `"smartrun-check-businessCards" Any`
