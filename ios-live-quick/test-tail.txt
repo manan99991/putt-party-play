@@ -1,40 +1,40 @@
-    t =    85.46s     Wait for com.tenzy.toolkit to idle
-    t =    85.47s     Find the Any (First Match)
-    t =    85.64s     Check for interrupting elements affecting "guide-tool-scan" Button
-    t =    85.77s     Synthesize event
-    t =    86.09s     Wait for com.tenzy.toolkit to idle
-    t =    92.52s Checking existence of `Button (First Match)`
-    t =    92.55s Find the Button (First Match)
-    t =    92.65s Tap "BackButton" Button
-    t =    92.65s     Wait for com.tenzy.toolkit to idle
-    t =    92.65s     Find the "BackButton" Button
-    t =    92.68s     Check for interrupting elements affecting "BackButton" Button
-    t =    92.78s     Synthesize event
-    t =    93.09s     Wait for com.tenzy.toolkit to idle
-    t =    94.49s Checking existence of `Button (First Match)`
-    t =    94.52s Find the Button (First Match)
-    t =    94.56s Tap "BackButton" Button
-    t =    94.56s     Wait for com.tenzy.toolkit to idle
-    t =    94.56s     Find the "BackButton" Button
-    t =    94.58s     Check for interrupting elements affecting "BackButton" Button
-    t =    94.63s     Synthesize event
-    t =    94.95s     Wait for com.tenzy.toolkit to idle
-    t =    96.34s Find the "goal-read" Any
-    t =    96.53s Waiting 10.0s for "goal-read" Button to exist
-    t =    97.58s     Checking `Expect predicate `existsNoRetry == 1` for object "goal-read" Button`
-    t =    97.58s         Checking existence of `"goal-read" Button`
-    t =    97.73s Tap "goal-read" Button
-    t =    97.73s     Wait for com.tenzy.toolkit to idle
-    t =    97.73s     Find the "goal-read" Button
-    t =    97.93s     Check for interrupting elements affecting "goal-read" Button
-    t =    98.03s     Synthesize event
-    t =    98.35s     Wait for com.tenzy.toolkit to idle
-    t =   101.73s Waiting 8.0s for Any (First Match) to exist
-    t =   102.78s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =   102.78s         Checking existence of `Any (First Match)`
-    t =   102.83s Tap Any (First Match)
-    t =   102.83s     Wait for com.tenzy.toolkit to idle
-    t =   102.84s     Find the Any (First Match)
-    t =   102.91s     Check for interrupting elements affecting "guide-tool-menu" Button
-    t =   102.99s     Synthesize event
-    t =   103.31s     Wait for com.tenzy.toolkit to idle
+Test Case '-[HandyToolsTests.EngineTests testAudioEditFadesRampTheEdgesToSilence]' started.
+Test Case '-[HandyToolsTests.EngineTests testAudioEditFadesRampTheEdgesToSilence]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.EngineTests testAudioEditFileTrimProducesPlayableShorterClip]' started.
+2026-12-06 09:10:06.490130+0000 HandyTools[7533:53114] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-06 09:10:06.490214+0000 HandyTools[7533:53114] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-06 09:10:06.490268+0000 HandyTools[7533:53114] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-06 09:10:06.490311+0000 HandyTools[7533:53114] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-06 09:10:06.492319+0000 HandyTools[7533:53114] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 09:10:06.492458+0000 HandyTools[7533:53114] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 09:10:06.496268+0000 HandyTools[7533:56447] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 09:10:06.496361+0000 HandyTools[7533:56447] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+Test Case '-[HandyToolsTests.EngineTests testAudioEditFileTrimProducesPlayableShorterClip]' passed (0.133 seconds).
+Test Case '-[HandyToolsTests.EngineTests testAudioEditFindsDeadAirAndKeepsTheRest]' started.
+Test Case '-[HandyToolsTests.EngineTests testAudioEditFindsDeadAirAndKeepsTheRest]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.EngineTests testAudioEditFindsTheQuietEnds]' started.
+2026-12-06 09:10:06.624611+0000 HandyTools[7533:46991] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-06 09:10:06.624702+0000 HandyTools[7533:46991] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-06 09:10:06.625341+0000 HandyTools[7533:46991] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-06 09:10:06.625398+0000 HandyTools[7533:46991] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-06 09:10:06.626636+0000 HandyTools[7533:46991] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 09:10:06.626702+0000 HandyTools[7533:46991] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 09:10:06.628054+0000 HandyTools[7533:56494] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 09:10:06.628128+0000 HandyTools[7533:56494] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 09:10:06.684741+0000 HandyTools[7533:51416] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:8088
+2026-12-06 09:10:06.685674+0000 HandyTools[7533:51416] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:4546
+Test Case '-[HandyToolsTests.EngineTests testAudioEditFindsTheQuietEnds]' passed (0.095 seconds).
+Test Case '-[HandyToolsTests.EngineTests testAudioEditHandlesRecordingsLongerThanHalfAnHour]' started.
+2026-12-06 09:10:09.840533+0000 HandyTools[7533:51416] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-06 09:10:09.840656+0000 HandyTools[7533:51416] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-06 09:10:09.840731+0000 HandyTools[7533:51416] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-06 09:10:09.840776+0000 HandyTools[7533:51416] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-06 09:10:09.843305+0000 HandyTools[7533:51416] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 09:10:09.843614+0000 HandyTools[7533:51416] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 09:10:09.846099+0000 HandyTools[7533:56494] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 09:10:09.846229+0000 HandyTools[7533:56494] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 09:10:11.509678+0000 HandyTools[7533:55740] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 09:10:11.603273+0000 HandyTools[7533:53114] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 09:10:11.703176+0000 HandyTools[7533:53114] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 09:10:13.273048+0000 HandyTools[7533:53114] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 09:10:13.820974+0000 HandyTools[7533:53114] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
