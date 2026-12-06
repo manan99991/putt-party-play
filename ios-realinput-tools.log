@@ -1,74 +1,81 @@
 Test Case '-[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen]' started.
-TOOLINPUT studio: ok 53s
-TOOLINPUT procam: ok 38s
-TOOLINPUT video: ok 42s
-TOOLINPUT formatfix: ok 41s
-TOOLINPUT fitit: ok 42s
-TOOLINPUT scrub: ok 39s
-TOOLINPUT identify: ok 39s
-TOOLINPUT stitch: ok 35s
-TOOLINPUT qrwifi: ok 42s
-TOOLINPUT cleaner: ok 30s
-TOOLINPUT scan: ok 39s
-TOOLINPUT datagrab: ok 34s
-TOOLINPUT pdfredact: ok 32s
-TOOLINPUT sorted: ok 35s
-TOOLINPUT memory: ok 32s
-TOOLINPUT warranty: ok 34s
-TOOLINPUT textstudio: ok 32s
-TOOLINPUT thinking: ok 48s
-TOOLINPUT medreminder: ok 45s
-TOOLINPUT pricewatch: ok 137s
-TOOLINPUT planner: ok 33s
-TOOLINPUT brief: ok 34s
-TOOLINPUT daydiary: ok 39s
-TOOLINPUT untangle: ok 35s
-TOOLINPUT menu: ok 36s
-TOOLINPUT cards: ok 35s
-TOOLINPUT pdfannotate: ok 33s
-TOOLINPUT pdfconvert: ok 38s
-TOOLINPUT pdfpages: ok 34s
-TOOLINPUT pdfsign: ok 34s
-TOOLINPUT pdfprotect: ok 38s
-TOOLINPUT pdfsearchable: ok 33s
-TOOLINPUT pdfform: ok 34s
-TOOLINPUT zipmaker: ok 32s
+TOOLINPUT studio: ok 55s
+TOOLINPUT procam: ok 36s
+TOOLINPUT video: ok 35s
+TOOLINPUT formatfix: ok 39s
+TOOLINPUT fitit: ok 48s
+TOOLINPUT scrub: ok 46s
+TOOLINPUT identify: ok 42s
+TOOLINPUT stitch: ok 39s
+TOOLINPUT qrwifi: ok 35s
+TOOLINPUT cleaner: ok 39s
+TOOLINPUT scan: ok 37s
+TOOLINPUT datagrab: ok 62s
+TOOLINPUT pdfredact: ok 44s
+TOOLINPUT sorted: ok 91s
+TOOLINPUT memory: ok 44s
+TOOLINPUT warranty: ok 40s
+TOOLINPUT textstudio: ok 36s
+TOOLINPUT thinking: ok 44s
+TOOLINPUT medreminder: ok 41s
+TOOLINPUT pricewatch: ok 37s
+TOOLINPUT planner: ok 35s
+TOOLINPUT brief: ok 40s
+TOOLINPUT daydiary: ok 38s
+TOOLINPUT untangle: ok 39s
+TOOLINPUT menu: ok 37s
+TOOLINPUT cards: ok 39s
+TOOLINPUT pdfannotate: ok 36s
+TOOLINPUT pdfconvert: ok 39s
+TOOLINPUT pdfpages: ok 47s
+TOOLINPUT pdfsign: ok 36s
+TOOLINPUT pdfprotect: ok 35s
+TOOLINPUT pdfsearchable: ok 34s
+TOOLINPUT pdfform: ok 35s
+TOOLINPUT zipmaker: ok 30s
 TOOLINPUT celebrate: ok 40s
 TOOLINPUT animate: ok 32s
-TOOLINPUT collage: ok 31s
-TOOLINPUT faceemoji: ok 33s
-TOOLINPUT comicstrip: ok 34s
-TOOLINPUT sticker: ok 35s
-TOOLINPUT audioconvert: ok 36s
-TOOLINPUT audiocompress: ok 33s
-TOOLINPUT ringtone: ok 31s
+TOOLINPUT collage: ok 37s
+TOOLINPUT faceemoji: ok 31s
+TOOLINPUT comicstrip: ok 38s
+TOOLINPUT sticker: ok 37s
+TOOLINPUT audioconvert: ok 37s
+TOOLINPUT audiocompress: ok 32s
+TOOLINPUT ringtone: ok 33s
 TOOLINPUT audioedit: ok 31s
-TOOLINPUT audiomix: ok 34s
-TOOLINPUT audiotags: ok 32s
-TOOLINPUT audioclean: ok 30s
-TOOLINPUT meetingnotes: ok 31s
-TOOLINPUT soundboard: ok 30s
-TOOLINPUT translate: ok 32s
-TOOLINPUT voicenotes: ok 32s
-TOOLINPUT shield: ok 40s
-TOOLINPUT contacts: ok 35s
-TOOLINPUT light: ok 37s
-TOOLINPUT measure: ok 35s
-TOOLINPUT gpsdash: ok 41s
-TOOLINPUT audiolab: ok 32s
-TOOLINPUT rest: ok 40s
-TOOLINPUT seeread: ok 32s
-TOOLINPUT colorvision: ok 35s
+TOOLINPUT audiomix: ok 35s
+TOOLINPUT audiotags: ok 35s
+TOOLINPUT audioclean: ok 36s
+TOOLINPUT meetingnotes: ok 36s
+TOOLINPUT soundboard: ok 28s
+TOOLINPUT translate: ok 36s
+TOOLINPUT voicenotes: ok 36s
+TOOLINPUT shield: ok 38s
+TOOLINPUT contacts: ok 33s
+TOOLINPUT light: ok 38s
+TOOLINPUT measure: ok 33s
+TOOLINPUT gpsdash: ok 43s
+TOOLINPUT audiolab: ok 47s
+TOOLINPUT rest: ok 47s
+TOOLINPUT seeread: ok 36s
+TOOLINPUT colorvision: ok 39s
 TOOLINPUT fileviewer: ok 33s
-TOOLINPUT pricecheck: ok 33s
-TOOLINPUT vault: ok 31s
-TOOLINPUT speechnotes: ok 33s
-TOOLINPUT audiostudio: ok 35s
-TOOLINPUT invoice: ok 36s
-TOOLINPUT mileage: ok 30s
-TOOLINPUT pricelist: ok 31s
-Test Case '-[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen]' passed (2647.799 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 2647.799 (2647.825) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 2647.799 (2647.834) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 2647.799 (2647.837) seconds
+TOOLINPUT pricecheck: ok 36s
+TOOLINPUT vault: ok 30s
+TOOLINPUT speechnotes: ok 31s
+TOOLINPUT audiostudio: ok 32s
+TOOLINPUT invoice: ok 37s
+TOOLINPUT mileage: ok 33s
+TOOLINPUT pricelist: ok 37s
+Test Case '-[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen]' passed (2791.111 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 2791.111 (2791.157) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 2791.111 (2791.163) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 2791.111 (2791.170) seconds
 ** TEST EXECUTE SUCCEEDED **
+SLOW| main thread busy at 16:21:18 (sample 3): 100% busy in: closure #5 in BuilderView.homeBody.getter | BuilderView.loadForYou() | static ForYou.gather(now:cal:) | static DailyBrief.gather(for:cal:)
+SLOW| main thread busy at 16:24:40 (sample 5): 100% busy in: closure #4 in PDFConvertView.body.getter | PDFConvertView.loadSample() | static DocEngine.recognize(_:) | static DocEngine.enhanced(_:)
+SLOW| main thread busy at 16:27:20 (sample 6): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance BuilderView | protocol witness for static View._makeViewList(view:inputs:) in conformance HomeView | protocol witness for static View._makeView(view:inputs:) in conformance TenzyBackdrop | protocol witness for App.body.getter in conformance TenzyApp
+SLOW| main thread busy at 16:32:03 (sample 8): 54% busy in: system code only
+SLOW| main thread busy at 16:35:42 (sample 10): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance HomeView
+SLOW| main thread busy at 16:43:23 (sample 13): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance BuilderView | protocol witness for static View._makeViewList(view:inputs:) in conformance HomeView | protocol witness for View.body.getter in conformance BuilderView | protocol witness for ObservableObject.objectWillChange.getter in conformance SpeechStream
+SLOW| main thread busy at 16:49:35 (sample 16): 100% busy in: closure #5 in BuilderView.homeBody.getter | BuilderView.loadForYou() | static ForYou.gather(now:cal:) | static DailyBrief.gather(for:cal:)
