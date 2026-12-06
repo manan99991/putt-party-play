@@ -1,0 +1,21 @@
+# Read-only look at what fills the Mac mini's disk (6 Dec). Measures only; removes nothing.
+name: mac-disk
+on:
+  push:
+    branches: [mac-disk]
+jobs:
+  look:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 15
+    steps:
+      - name: Measure
+        run: |
+          df -h / /System/Volumes/Data /System/Volumes/VM 2>/dev/null
+          echo "--- local snapshots"; tmutil listlocalsnapshots / 2>/dev/null | head -20 || true
+          echo "--- swap"; sysctl vm.swapusage || true
+          echo "--- biggest"
+          for d in /System/Volumes/VM /private/var/folders /private/var/tmp /private/tmp /Library/Developer /Library/Updates /Users/Shared "$HOME"/Library/Containers "$HOME"/Library/Application\ Support "$HOME"/Library/Logs "$HOME"/Library/Mobile\ Documents /Applications "$HOME"/Documents "$HOME"/Desktop "$HOME"/actions-runner; do
+            timeout 60 du -sh "$d" 2>/dev/null || echo "(couldn't measure $d)"
+          done | sort -h | tail -20
+          echo "--- newest big files (last 2 hours, over 500 MB)"
+          timeout 120 find /private/var/folders /private/tmp "$HOME" -xdev -type f -size +500M -mmin -120 -exec ls -lh {} + 2>/dev/null | awk '{print $5, $9}' | head -20 || true
