@@ -1,40 +1,40 @@
-2026-12-06 07:58:44.645655+0000 HandyTools[21984:125082] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 07:58:45.097812+0000 HandyTools[21984:127306] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-06 07:58:45.098051+0000 HandyTools[21984:127306] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-06 07:58:45.098277+0000 HandyTools[21984:127306] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-06 07:58:45.098427+0000 HandyTools[21984:127306] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-06 07:58:45.115570+0000 HandyTools[21984:127306] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 07:58:45.115729+0000 HandyTools[21984:127306] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 07:58:45.130249+0000 HandyTools[21984:127306] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 07:58:45.130395+0000 HandyTools[21984:127306] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 07:58:45.138963+0000 HandyTools[21984:141813] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 07:58:45.139150+0000 HandyTools[21984:141813] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 07:58:45.139325+0000 HandyTools[21984:141813] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 07:58:45.139607+0000 HandyTools[21984:141813] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 07:58:45.167966+0000 HandyTools[21984:128259] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:8088
-Test Case '-[HandyToolsTests.VideoSoundTests testMusicIsUnderTheWholeVideoAndNoSoundHasNone]' passed (8.962 seconds).
-Test Case '-[HandyToolsTests.VideoSoundTests testOwnPhotoIsReadForTheBackdrop]' started.
-Test Case '-[HandyToolsTests.VideoSoundTests testOwnPhotoIsReadForTheBackdrop]' passed (0.118 seconds).
-Test Case '-[HandyToolsTests.VideoSoundTests testTheMixSliderIsBothFullInTheMiddle]' started.
-Test Case '-[HandyToolsTests.VideoSoundTests testTheMixSliderIsBothFullInTheMiddle]' passed (0.001 seconds).
-Test Suite 'VideoSoundTests' passed at 2026-12-06 07:58:45.301.
-	 Executed 5 tests, with 0 failures (0 unexpected) in 9.087 (9.091) seconds
-Test Suite 'VideoTests' started at 2026-12-06 07:58:45.302.
-Test Case '-[HandyToolsTests.VideoTests testDescribeItUnderstandsVideoJobs]' started.
-Test Case '-[HandyToolsTests.VideoTests testDescribeItUnderstandsVideoJobs]' passed (0.061 seconds).
-Test Case '-[HandyToolsTests.VideoTests testSizeLimitSetting]' started.
-Test Case '-[HandyToolsTests.VideoTests testSizeLimitSetting]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.VideoTests testStepsChainOnlyWhereTheKindsMeet]' started.
-Test Case '-[HandyToolsTests.VideoTests testStepsChainOnlyWhereTheKindsMeet]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.VideoTests testVideoStartersAreValidAndSurviveCopying]' started.
-Test Case '-[HandyToolsTests.VideoTests testVideoStartersAreValidAndSurviveCopying]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.VideoTests testVideoStepsOnlyFitAVideoAndSayWhatTheyGive]' started.
-Test Case '-[HandyToolsTests.VideoTests testVideoStepsOnlyFitAVideoAndSayWhatTheyGive]' passed (0.001 seconds).
-Test Suite 'VideoTests' passed at 2026-12-06 07:58:45.375.
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.069 (0.073) seconds
-Test Suite 'VoiceFXTests' started at 2026-12-06 07:58:45.375.
-Test Case '-[HandyToolsTests.VoiceFXTests testAutoTuneLandsOnNotes]' started.
-2026-12-06 07:58:45.667824+0000 HandyTools[21984:125082] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 07:58:45.668008+0000 HandyTools[21984:125082] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-Test Case '-[HandyToolsTests.VoiceFXTests testAutoTuneLandsOnNotes]' passed (0.775 seconds).
-Test Case '-[HandyToolsTests.VoiceFXTests testEveryVoiceIsItsOwnSound]' started.
+    t =    15.47s     Wait for com.tenzy.toolkit to idle
+    t =    15.51s     Find the "Pixelate" Button
+    t =    15.62s     Check for interrupting elements affecting "Pixelate" Button
+    t =    15.75s     Synthesize event
+    t =    16.29s     Wait for com.tenzy.toolkit to idle
+    t =    17.83s Find the "Pixelate" Button
+    t =    17.89s Checking existence of `"Emoji" Button`
+    t =    17.94s Tap "Emoji" Button
+    t =    17.94s     Wait for com.tenzy.toolkit to idle
+    t =    17.95s     Find the "Emoji" Button
+    t =    18.02s     Check for interrupting elements affecting "Emoji" Button
+    t =    18.06s     Synthesize event
+    t =    18.40s     Wait for com.tenzy.toolkit to idle
+    t =    19.91s Find the "Emoji" Button
+    t =    19.97s Checking existence of `Button (First Match)`
+    t =    21.01s Checking `Expect predicate `isEnabled == 1` for object Button (First Match)`
+    t =    21.02s     Find the Button (First Match)
+    t =    21.07s Tap "Redact & make clean copy" Button
+    t =    21.07s     Wait for com.tenzy.toolkit to idle
+    t =    21.08s     Find the "Redact & make clean copy" Button
+    t =    21.13s     Check for interrupting elements affecting "Redact & make clean copy" Button
+    t =    21.20s     Synthesize event
+    t =    21.23s         Scroll element to visible
+    t =    21.26s         Find the "Redact & make clean copy" Button
+    t =    21.32s         Computed hit point {202.08334350585938, 725.98501586914062} after scrolling to visible
+    t =    21.62s     Wait for com.tenzy.toolkit to idle
+    t =    21.63s Checking existence of `"scrub-result" Image`
+    t =    21.67s Checking existence of `"scrub-result" Image`
+    t =    21.74s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testScrubberStylesAreChosenAndTheResultIsShown]' passed (22.089 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testThePhotoPickerTakesAPhoto]' started.
+    t =     0.00s Start Test at 2026-12-06 08:08:54.781
+    t =     0.06s Set Up
+    t =     0.06s Open com.tenzy.toolkit
+    t =     0.06s     Launch com.tenzy.toolkit
+    t =     0.06s         Terminate com.tenzy.toolkit:75373
+2026-12-06 08:08:55.917 xcodebuild[21091:57210] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 08:08:55.918 xcodebuild[21091:57210] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.41s         Setting up automation session
+    t =     9.23s         Wait for com.tenzy.toolkit to idle
