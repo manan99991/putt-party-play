@@ -1,40 +1,40 @@
-    t =    71.77s     Synthesize event
-    t =    71.81s         Scroll element to visible
-    t =    71.84s         Find the "smartrun-test-heavyVideos" Button
-    t =    71.99s         Computed hit point {201, 694} after scrolling to visible
-    t =    72.28s     Wait for com.tenzy.toolkit to idle
-    t =    72.33s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =    72.62s Checking existence of `"smartruns-note" StaticText`
-    t =    82.85s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =    83.06s Checking existence of `"smartruns-note" StaticText`
-    t =    93.26s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =    93.48s Checking existence of `"smartruns-note" StaticText`
-    t =   103.80s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   104.27s Checking existence of `"smartruns-note" StaticText`
-    t =   114.81s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   115.22s Checking existence of `"smartruns-note" StaticText`
-    t =   125.46s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   125.93s Checking existence of `"smartruns-note" StaticText`
-    t =   136.19s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   136.46s Checking existence of `"smartruns-note" StaticText`
-    t =   146.80s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   146.99s Checking existence of `"smartruns-note" StaticText`
-    t =   157.23s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   157.40s Checking existence of `"smartruns-note" StaticText`
-    t =   167.60s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   167.80s Checking existence of `"smartruns-note" StaticText`
-    t =   178.01s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =   209.13s Checking existence of `"smartrun-check-heavyVideos" Button` (retry 1)
-    t =   240.15s Checking existence of `"smartrun-check-heavyVideos" Button` (retry 2)
-<unknown>:0: error: -[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame] : Failed to get matching snapshots: Unable to perform work on main run loop, process main thread busy for 30.0s
-    t =   404.27s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' failed (405.164 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testHomeAndToolsTabsReachEveryTool]' started.
-    t =     0.00s Start Test at 2026-12-06 14:08:48.226
-    t =     0.15s Set Up
-    t =     0.15s Open com.tenzy.toolkit
-    t =     0.15s     Launch com.tenzy.toolkit
-    t =     0.15s         Terminate com.tenzy.toolkit:10105
-2026-12-06 14:08:52.832 xcodebuild[6051:24458] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 14:08:52.833 xcodebuild[6051:24458] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     9.20s         Setting up automation session
+    t =    96.55s Checking existence of `"Close" Button`
+    t =    96.68s Tap Target Application 'com.tenzy.toolkit'[0.50, 0.06]
+    t =    96.68s     Wait for com.tenzy.toolkit to idle
+    t =    96.68s     Find the Target Application 'com.tenzy.toolkit'
+    t =    96.77s     Check for interrupting elements affecting "Tenzy" Application
+    t =    96.85s     Synthesize event
+    t =    96.86s         Find the Target Application 'com.tenzy.toolkit'
+    t =    96.93s         Find the Target Application 'com.tenzy.toolkit'
+    t =    96.99s         Find the Target Application 'com.tenzy.toolkit'
+    t =    97.36s     Wait for com.tenzy.toolkit to idle
+    t =    97.36s Waiting 6.0s for "ActivityListView" Other to not exist
+    t =    98.40s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =    98.40s         Checking existence of `"ActivityListView" Other`
+    t =    98.53s         Capturing element debug description
+    t =    99.36s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =    99.37s         Checking existence of `"ActivityListView" Other`
+    t =    99.48s         Capturing element debug description
+    t =   100.41s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =   100.41s         Checking existence of `"ActivityListView" Other`
+    t =   100.51s         Capturing element debug description
+    t =   101.43s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =   101.43s         Checking existence of `"ActivityListView" Other`
+    t =   101.53s         Capturing element debug description
+    t =   102.37s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =   102.37s         Checking existence of `"ActivityListView" Other`
+    t =   102.47s         Capturing element debug description
+    t =   103.36s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =   103.37s         Checking existence of `"ActivityListView" Other`
+    t =   103.47s         Capturing element debug description
+    t =   103.47s     Checking existence of `"ActivityListView" Other`
+    t =   103.56s Collecting debug information to assist test failure triage
+    t =   103.56s     Requesting snapshot of accessibility hierarchy for app with pid 28720
+DIAG| share sheet still open after close attempt 1 (table-csv)
+    t =   103.73s Checking existence of `Button (First Match)`
+    t =   103.75s Find the Button (First Match)
+    t =   103.81s Swipe down Target Application 'com.tenzy.toolkit'
+    t =   103.81s     Wait for com.tenzy.toolkit to idle
+    t =   103.82s     Find the Target Application 'com.tenzy.toolkit'
+    t =   103.91s     Check for interrupting elements affecting "Tenzy" Application
+    t =   104.02s     Synthesize event
