@@ -13,6 +13,8 @@ struct AnimateView: View {
     @State private var settings = Animate.Settings()
     @State private var styleTouched = false
     @State private var previewURL: URL?
+    /// The first look of the chosen style, drawn off the main thread (3D styles build a whole scene to draw it).
+    @State private var stillImage: UIImage?
     @State private var previewing = false
     @State private var previewTask: Task<Void, Never>?
     @State private var player = AVPlayer()
@@ -181,7 +183,7 @@ struct AnimateView: View {
                 RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).fill(Color.black)
                 if previewURL != nil {
                     VideoPlayer(player: player).disabled(true)
-                } else if let still = Animate.still(animPhotos, settings: settings, at: 0.1) {
+                } else if let still = stillImage {
                     Image(uiImage: still).resizable().scaledToFit()
                 }
                 if previewing {
@@ -302,6 +304,9 @@ struct AnimateView: View {
         previewTask = Task {
             try? await Task.sleep(nanoseconds: 350_000_000)
             if Task.isCancelled { return }
+            let first = await Task.detached(priority: .userInitiated) { Animate.still(imgs, settings: s, at: 0.1) }.value
+            if Task.isCancelled { return }
+            await MainActor.run { stillImage = first }
             let url = await Task.detached(priority: .userInitiated) {
                 await Animate.render(imgs, settings: s, scale: 0.4, fps: 24)
             }.value
