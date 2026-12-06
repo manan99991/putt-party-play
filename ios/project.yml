@@ -91,6 +91,9 @@ targets:
       properties:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleDisplayName: Tenzy
+        # 5 Dec (Manan): iPhone's own buttons and prompts (Paste, permission dialogs) showed English in a Spanish Tenzy:
+        # the app has to declare the languages it speaks for iOS to use them.
+        CFBundleLocalizations: [en, es, fr, de, it, pt, hi, ja, zh-Hans]
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIRequiresFullScreen: true

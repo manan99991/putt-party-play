@@ -220,6 +220,18 @@ for f, s in code.items():
                 bad.append(f"{os.path.relpath(f, ios)}:{j + 1}: a scaledToFill picture is clipped but not .contentShape(...) — taps on its cut-off part land on the next item")
             break
 
+# 5 Dec (Manan): Home showed English in a Spanish Tenzy — strings kept in data (title:, line:, name: …) never reached
+# translations.json because only L("…") literals were checked. Those are flagged too.
+_data_miss = set()
+for f, s in code.items():
+    if "/HandyTools/" not in f or any(x in f for x in ("XLSXWriter", "Sample", "Seed", "Diagnostics")): continue
+    for m in re.finditer(r'\b(title|line|name|subtitle|detail|why|blurb|label|hint|caption|headline|tip|note|placeholder|desc|understood|recommendation|greeting)\s*:\s*"((?:[^"\\]|\\.){3,})"', s):
+        v = m.group(2)
+        if "\\(" in v or not re.search(r"[A-Za-z]{3}", v) or re.match(r"^[a-z0-9_.\-]+$", v) or v.startswith("http"): continue
+        if re.match(r"^CI[A-Z]", v) or re.match(r"^[A-Za-z]+(-[A-Za-z]+)+$", v): continue
+        rv = re.sub(r"\\u\{([0-9A-Fa-f]+)\}", lambda x: chr(int(x.group(1), 16)), v.replace('\\"', '"'))
+        if rv not in tr and v not in tr: _data_miss.add(rv)
+if _data_miss: print(f"! {len(_data_miss)} on-screen strings in data without translations:", "; ".join(sorted(_data_miss)[:10]))
 for b in bad: print("✗", b)
 if miss: print(f"! {len(miss)} strings without translations (run the translation pass):", "; ".join(sorted(miss)[:15]), "…" if len(miss) > 15 else "")
 print("precheck:", "FAILED" if bad else "ok", f"({len(files)} files)")

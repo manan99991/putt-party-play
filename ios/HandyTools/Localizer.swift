@@ -55,6 +55,9 @@ final class Localizer {
         let c = Self.choices.contains { $0.code == code } ? code : ""
         lock.lock(); current = c.isEmpty ? Self.phoneLanguage : c; lock.unlock()
         UserDefaults.standard.set(c, forKey: Self.key)
+        // iPhone's own buttons and prompts (Paste, permission dialogs) follow this from the next launch.
+        if c.isEmpty { UserDefaults.standard.removeObject(forKey: "AppleLanguages") }
+        else { UserDefaults.standard.set([c == "zh" ? "zh-Hans" : c], forKey: "AppleLanguages") }
     }
 
     /// Dates, times and numbers in the language the app is showing, with the phone's region (so "8:00 PM" becomes
