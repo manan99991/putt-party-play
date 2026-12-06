@@ -1,40 +1,40 @@
-    t =    26.43s     Checking existence of `"howto-got-something" Button`
-    t =    26.52s     Tap "howto-set-an-autorun" Button
-    t =    26.52s         Wait for com.tenzy.toolkit to idle
-    t =    26.53s         Find the "howto-set-an-autorun" Button
-    t =    26.64s         Check for interrupting elements affecting "howto-set-an-autorun" Button
-    t =    26.71s         Synthesize event
-    t =    27.03s         Wait for com.tenzy.toolkit to idle
-    t =    28.06s     Waiting 10.0s for "howto-done" Button to exist
-    t =    29.14s         Checking `Expect predicate `existsNoRetry == 1` for object "howto-done" Button`
-    t =    29.14s             Checking existence of `"howto-done" Button`
-    t =    32.31s     Tap "howto-done" Button
-    t =    32.32s         Wait for com.tenzy.toolkit to idle
-    t =    32.32s         Find the "howto-done" Button
-    t =    32.51s         Check for interrupting elements affecting "howto-done" Button
-    t =    32.67s         Synthesize event
-    t =    33.02s         Wait for com.tenzy.toolkit to idle
-    t =    33.75s     Waiting 5.0s for "howto-got-something" Button to exist
-    t =    34.80s         Checking `Expect predicate `existsNoRetry == 1` for object "howto-got-something" Button`
-    t =    34.81s             Checking existence of `"howto-got-something" Button`
-    t =    34.97s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testWatchHowOpensTheFilms]' passed (35.311 seconds).
-Test Suite 'PromiseTests' failed at 2026-12-06 05:02:05.432.
-	 Executed 15 tests, with 1 failure (0 unexpected) in 772.772 (772.853) seconds
-Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-06 05:02:05.440.
-	 Executed 15 tests, with 1 failure (0 unexpected) in 772.772 (772.862) seconds
-Test Suite 'Selected tests' failed at 2026-12-06 05:02:05.441.
-	 Executed 15 tests, with 1 failure (0 unexpected) in 772.772 (772.863) seconds
-2026-12-06 05:02:58.068 xcodebuild[2904:14443] [MT] IDETestOperationsObserverDebug: 851.182 elapsed -- Testing started completed.
-2026-12-06 05:02:58.068 xcodebuild[2904:14443] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-06 05:02:58.068 xcodebuild[2904:14443] [MT] IDETestOperationsObserverDebug: 851.182 sec, +851.182 sec -- end
-
-Test session results, code coverage, and logs:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
-
-Failing tests:
-	PromiseTests.testAudioToolsOfferMyVideos()
-
-** TEST EXECUTE FAILED **
-
-Testing started
+    t =   139.35s Checking existence of `"smartruns-note" Any`
+    t =   144.65s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =   144.96s Checking existence of `"smartruns-note" Any`
+    t =   150.28s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =   150.59s Checking existence of `"smartruns-note" Any`
+    t =   155.84s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =   156.10s Checking existence of `"smartruns-note" Any`
+    t =   161.32s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =   161.51s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =   161.58s Find the "smartrun-check-readyToPost" Any
+    t =   161.76s Tap "smartrun-check-readyToPost" Button
+    t =   161.76s     Wait for com.tenzy.toolkit to idle
+    t =   161.76s     Find the "smartrun-check-readyToPost" Button
+    t =   161.82s     Check for interrupting elements affecting "smartrun-check-readyToPost" Button
+    t =   162.11s     Synthesize event
+    t =   162.55s     Wait for com.tenzy.toolkit to idle
+    t =   164.57s Waiting 10.0s for "smartpost-player" Any to exist
+    t =   165.60s     Checking `Expect predicate `existsNoRetry == 1` for object "smartpost-player" Any`
+    t =   165.62s         Checking existence of `"smartpost-player" Any`
+    t =   165.69s Find the "smartpost-player" Any
+    t =   165.72s Tap "smartpost-save" Any
+    t =   165.72s     Wait for com.tenzy.toolkit to idle
+    t =   165.73s     Find the "smartpost-save" Any
+    t =   165.75s     Check for interrupting elements affecting "smartpost-save" Button
+    t =   165.86s     Synthesize event
+    t =   166.18s     Wait for com.tenzy.toolkit to idle
+    t =   166.34s Waiting 30.0s for "In Photos — open the app to post it" StaticText to exist
+    t =   167.43s     Checking `Expect predicate `existsNoRetry == 1` for object "In Photos — open the app to post it" StaticText`
+    t =   167.43s         Checking existence of `"In Photos — open the app to post it" StaticText`
+    t =   167.50s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt]' passed (168.541 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testRunFromMyToolsStaysOpenAndComesBack]' started.
+    t =     0.00s Start Test at 2026-12-06 06:47:19.193
+    t =     0.08s Set Up
+    t =     0.08s Open com.tenzy.toolkit
+    t =     0.08s     Launch com.tenzy.toolkit
+    t =     0.08s         Terminate com.tenzy.toolkit:25291
+2026-12-06 06:47:20.467 xcodebuild[13752:43448] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 06:47:20.468 xcodebuild[13752:43448] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.88s         Setting up automation session
