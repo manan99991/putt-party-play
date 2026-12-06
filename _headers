@@ -1,0 +1,6 @@
+/*
+  Access-Control-Allow-Origin: *
+/packs/index.json
+  Cache-Control: no-cache
+/packs/*/manifest.json
+  Cache-Control: no-cache
