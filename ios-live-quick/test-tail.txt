@@ -1,40 +1,40 @@
-    t =    71.65s     Wait for com.tenzy.toolkit to idle
-    t =    71.66s     Find the "fx-tab-background" Button
-    t =    71.69s     Check for interrupting elements affecting "fx-tab-background" Button
-    t =    71.77s     Synthesize event
-    t =    72.09s     Wait for com.tenzy.toolkit to idle
-    t =    72.10s Waiting 10.0s for "fx-background-photo" Any to exist
-    t =    73.15s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-background-photo" Any`
-    t =    73.15s         Checking existence of `"fx-background-photo" Any`
-    t =    73.30s Waiting 4.0s for "celebrate-make" Button to exist
-    t =    74.34s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-make" Button`
-    t =    74.34s         Checking existence of `"celebrate-make" Button`
-    t =    74.42s Checking existence of `"celebrate-make" Button`
-    t =    74.46s Checking existence of `"celebrate-make" Button`
-    t =    74.50s Find the "celebrate-make" Button
-    t =    74.57s Find the "celebrate-make" Button
-    t =    74.61s Find the Window (First Match)
-    t =    74.62s Swipe up Target Application 'com.tenzy.toolkit'
-    t =    74.62s     Wait for com.tenzy.toolkit to idle
-    t =    74.62s     Find the Target Application 'com.tenzy.toolkit'
-    t =    74.66s     Check for interrupting elements affecting "Tenzy" Application
-    t =    74.70s     Synthesize event
-    t =    75.14s     Wait for com.tenzy.toolkit to idle
-    t =    75.85s Checking existence of `"celebrate-make" Button`
-    t =    75.89s Find the "celebrate-make" Button
-    t =    77.00s Tap "celebrate-make" Button
-    t =    77.00s     Wait for com.tenzy.toolkit to idle
-    t =    77.12s     Find the "celebrate-make" Button
-    t =    77.19s     Check for interrupting elements affecting "celebrate-make" Button
-    t =    77.26s     Synthesize event
-    t =    77.60s     Wait for com.tenzy.toolkit to idle
-    t =    77.63s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
-    t =    87.92s Checking existence of `"studio-post" Any`
-    t =    98.13s Checking existence of `"studio-post" Any`
-    t =   108.31s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|30 s and still waiting
-    t =   118.56s Checking existence of `"studio-post" Any`
-    t =   128.69s Checking existence of `"studio-post" Any`
-    t =   138.83s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|61 s and still waiting
+2026-12-06 15:37:33.928427+0000 HandyTools[5247:77624] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 15:37:33.928542+0000 HandyTools[5247:77624] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 15:37:33.932502+0000 HandyTools[5247:77631] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 15:37:33.932611+0000 HandyTools[5247:77631] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 15:37:33.937515+0000 HandyTools[5247:77638] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 15:37:33.937630+0000 HandyTools[5247:77638] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 15:37:33.943531+0000 HandyTools[5247:77645] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 15:37:33.943624+0000 HandyTools[5247:77645] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 15:37:33.949006+0000 HandyTools[5247:77652] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 15:37:33.949105+0000 HandyTools[5247:77652] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 15:37:33.953567+0000 HandyTools[5247:77659] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 15:37:33.953677+0000 HandyTools[5247:77659] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 15:37:33.958763+0000 HandyTools[5247:77666] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 15:37:33.958859+0000 HandyTools[5247:77666] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 15:37:33.964380+0000 HandyTools[5247:77673] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 15:37:33.964473+0000 HandyTools[5247:77673] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 15:37:33.971167+0000 HandyTools[5247:77680] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 15:37:33.971262+0000 HandyTools[5247:77680] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 15:37:33.975152+0000 HandyTools[5247:77687] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 15:37:33.975264+0000 HandyTools[5247:77687] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 15:37:33.980714+0000 HandyTools[5247:77694] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 15:37:33.980821+0000 HandyTools[5247:77694] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 15:37:33.986725+0000 HandyTools[5247:77701] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 15:37:33.986832+0000 HandyTools[5247:77701] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 15:37:34.075050+0000 HandyTools[5247:54003] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 15:37:34.092528+0000 HandyTools[5247:70439] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 15:37:34.092794+0000 HandyTools[5247:70439] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 15:37:34.093341+0000 HandyTools[5247:70439] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 15:37:34.100105+0000 HandyTools[5247:70439] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 15:37:34.100239+0000 HandyTools[5247:70439] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 15:37:34.100769+0000 HandyTools[5247:70439] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
+2026-12-06 15:37:34.100988+0000 HandyTools[5247:70439] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-06 15:37:34.152934+0000 HandyTools[5247:77718] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+2026-12-06 15:37:34.513203+0000 HandyTools[5247:39075] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 15:37:37.014861+0000 HandyTools[5247:64966] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 15:37:37.015036+0000 HandyTools[5247:64966] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 15:37:37.015447+0000 HandyTools[5247:64966] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 15:37:37.016412+0000 HandyTools[5247:64966] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 15:37:37.016486+0000 HandyTools[5247:64966] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 15:37:37.017045+0000 HandyTools[5247:64966] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
