@@ -1,40 +1,40 @@
-    t =     0.00s Start Test at 2026-12-06 06:32:50.008
-    t =     0.18s Set Up
-    t =     0.18s Open com.tenzy.toolkit
-    t =     0.18s     Launch com.tenzy.toolkit
-    t =     0.18s         Terminate com.tenzy.toolkit:30945
-2026-12-06 06:32:52.374 xcodebuild[6380:25349] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 06:32:52.376 xcodebuild[6380:25349] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     8.24s         Setting up automation session
-    t =    18.04s         Wait for com.tenzy.toolkit to idle
-    t =    25.19s Waiting 60.0s for "text-finish" Any to exist
-    t =    26.20s     Checking `Expect predicate `existsNoRetry == 1` for object "text-finish" Any`
-    t =    26.21s         Checking existence of `"text-finish" Any`
-    t =    26.76s         Capturing element debug description
-    t =    27.20s     Checking `Expect predicate `existsNoRetry == 1` for object "text-finish" Any`
-    t =    27.20s         Checking existence of `"text-finish" Any`
-    t =    27.36s         Capturing element debug description
-    t =    28.24s     Checking `Expect predicate `existsNoRetry == 1` for object "text-finish" Any`
-    t =    28.24s         Checking existence of `"text-finish" Any`
-    t =    28.36s         Capturing element debug description
-    t =    29.25s     Checking `Expect predicate `existsNoRetry == 1` for object "text-finish" Any`
-    t =    29.25s         Checking existence of `"text-finish" Any`
-    t =    29.42s         Capturing element debug description
-    t =    30.27s     Checking `Expect predicate `existsNoRetry == 1` for object "text-finish" Any`
-    t =    30.27s         Checking existence of `"text-finish" Any`
-    t =    30.49s         Capturing element debug description
-    t =    31.28s     Checking `Expect predicate `existsNoRetry == 1` for object "text-finish" Any`
-    t =    31.28s         Checking existence of `"text-finish" Any`
-    t =    31.41s Checking existence of `"text-shorter" Any`
-    t =    31.63s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testTextToolsFinishOnTheTextScreen]' passed (32.126 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testVideoToolsCheckTheirPromiseOnTheFile]' started.
-    t =     0.00s Start Test at 2026-12-06 06:33:22.139
-    t =     0.06s Set Up
-    t =     0.06s Open com.tenzy.toolkit
-    t =     0.06s     Launch com.tenzy.toolkit
-    t =     0.06s         Terminate com.tenzy.toolkit:32514
-2026-12-06 06:33:23.303 xcodebuild[6380:25349] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 06:33:23.303 xcodebuild[6380:25349] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     3.38s         Setting up automation session
-    t =    12.31s         Wait for com.tenzy.toolkit to idle
+    t =    15.80s         Checking existence of `"welcome-documents" Any`
+    t =    16.02s Find the "welcome-start" Any
+    t =    16.16s Tap "welcome-documents" Any
+    t =    16.16s     Wait for com.tenzy.toolkit to idle
+    t =    16.16s     Find the "welcome-documents" Any
+    t =    16.19s     Check for interrupting elements affecting "welcome-documents" Button
+    t =    16.38s     Synthesize event
+    t =    16.69s     Wait for com.tenzy.toolkit to idle
+    t =    21.04s Tap "welcome-start" Any
+    t =    21.04s     Wait for com.tenzy.toolkit to idle
+    t =    21.15s     Find the "welcome-start" Any
+    t =    21.21s     Check for interrupting elements affecting "welcome-start" Button
+    t =    21.39s     Synthesize event
+    t =    21.71s     Wait for com.tenzy.toolkit to idle
+    t =    21.95s Waiting 15.0s for "home-tool-pdfsign" Any to exist
+    t =    23.00s     Checking `Expect predicate `existsNoRetry == 1` for object "home-tool-pdfsign" Any`
+    t =    23.00s         Checking existence of `"home-tool-pdfsign" Any`
+    t =    24.13s Find the "home-tool-pdfsign" Any
+    t =    24.19s Checking existence of `"Set up once" StaticText`
+    t =    24.21s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testWelcomeIsOneScreenAndOpensTheChosenTab]' passed (24.485 seconds).
+Test Suite 'PromiseTests' failed at 2026-12-06 06:35:57.846.
+	 Executed 15 tests, with 1 failure (0 unexpected) in 1391.221 (1391.268) seconds
+Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-06 06:35:57.851.
+	 Executed 15 tests, with 1 failure (0 unexpected) in 1391.221 (1391.273) seconds
+Test Suite 'Selected tests' failed at 2026-12-06 06:35:57.851.
+	 Executed 15 tests, with 1 failure (0 unexpected) in 1391.221 (1391.274) seconds
+2026-12-06 06:37:22.512 xcodebuild[6380:25349] [MT] IDETestOperationsObserverDebug: 1506.537 elapsed -- Testing started completed.
+2026-12-06 06:37:22.512 xcodebuild[6380:25349] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-06 06:37:22.512 xcodebuild[6380:25349] [MT] IDETestOperationsObserverDebug: 1506.540 sec, +1506.540 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
+
+Failing tests:
+	PromiseTests.testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame()
+
+** TEST EXECUTE FAILED **
+
+Testing started
