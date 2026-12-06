@@ -1,40 +1,40 @@
-    t =    17.02s         Checking existence of `"welcome-documents" Any`
-    t =    17.15s Find the "welcome-start" Any
-    t =    17.27s Tap "welcome-documents" Any
-    t =    17.27s     Wait for com.tenzy.toolkit to idle
-    t =    17.27s     Find the "welcome-documents" Any
-    t =    17.30s     Check for interrupting elements affecting "welcome-documents" Button
-    t =    17.59s     Synthesize event
-    t =    17.89s     Wait for com.tenzy.toolkit to idle
-    t =    19.36s Tap "welcome-start" Any
-    t =    19.36s     Wait for com.tenzy.toolkit to idle
-    t =    19.37s     Find the "welcome-start" Any
-    t =    19.48s     Check for interrupting elements affecting "welcome-start" Button
-    t =    19.86s     Synthesize event
-    t =    20.23s     Wait for com.tenzy.toolkit to idle
-    t =    20.89s Waiting 15.0s for "home-tool-pdfsign" Any to exist
-    t =    21.94s     Checking `Expect predicate `existsNoRetry == 1` for object "home-tool-pdfsign" Any`
-    t =    21.94s         Checking existence of `"home-tool-pdfsign" Any`
-    t =    23.10s Find the "home-tool-pdfsign" Any
-    t =    23.22s Checking existence of `"Set up once" StaticText`
-    t =    23.26s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testWelcomeIsOneScreenAndOpensTheChosenTab]' passed (23.554 seconds).
-Test Suite 'PromiseTests' failed at 2026-12-06 13:19:55.031.
-	 Executed 15 tests, with 1 failure (0 unexpected) in 1407.421 (1407.519) seconds
-Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-06 13:19:55.035.
-	 Executed 15 tests, with 1 failure (0 unexpected) in 1407.421 (1407.523) seconds
-Test Suite 'Selected tests' failed at 2026-12-06 13:19:55.035.
-	 Executed 15 tests, with 1 failure (0 unexpected) in 1407.421 (1407.525) seconds
-2026-12-06 13:23:42.615 xcodebuild[5972:24086] [MT] IDETestOperationsObserverDebug: 1667.454 elapsed -- Testing started completed.
-2026-12-06 13:23:42.616 xcodebuild[5972:24086] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-06 13:23:42.616 xcodebuild[5972:24086] [MT] IDETestOperationsObserverDebug: 1667.455 sec, +1667.455 sec -- end
-
-Test session results, code coverage, and logs:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
-
-Failing tests:
-	PromiseTests.testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame()
-
-** TEST EXECUTE FAILED **
-
-Testing started
+    t =    55.88s         Checking existence of `"seed-done" Any`
+    t =    56.00s Find the "smartrun-test-heavyVideos" Any
+    t =    56.28s Swipe up Target Application 'com.tenzy.toolkit'
+    t =    56.28s     Wait for com.tenzy.toolkit to idle
+    t =    56.28s     Find the Target Application 'com.tenzy.toolkit'
+    t =    56.39s     Check for interrupting elements affecting "Tenzy" Application
+    t =    56.54s     Synthesize event
+    t =    57.21s     Wait for com.tenzy.toolkit to idle
+    t =    59.32s Tap "smartrun-test-heavyVideos" Button
+    t =    59.32s     Wait for com.tenzy.toolkit to idle
+    t =    59.33s     Find the "smartrun-test-heavyVideos" Button
+    t =    59.43s     Check for interrupting elements affecting "smartrun-test-heavyVideos" Button
+    t =    59.61s     Synthesize event
+    t =    59.66s         Scroll element to visible
+    t =    59.67s         Find the "smartrun-test-heavyVideos" Button
+    t =    59.80s         Computed hit point {201, 694} after scrolling to visible
+    t =    60.10s     Wait for com.tenzy.toolkit to idle
+    t =    60.12s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    60.34s Checking existence of `"smartruns-note" StaticText`
+    t =    70.61s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    70.80s Checking existence of `"smartruns-note" StaticText`
+    t =    81.01s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    81.20s Checking existence of `"smartruns-note" StaticText`
+    t =    91.38s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    91.78s Checking existence of `"smartruns-note" StaticText`
+    t =   102.03s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   102.37s Checking existence of `"smartruns-note" StaticText`
+    t =   112.60s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   112.82s Checking existence of `"smartruns-note" StaticText`
+    t =   122.92s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   123.01s Checking existence of `"smartruns-note" StaticText`
+    t =   133.14s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   133.34s Checking existence of `"smartruns-note" StaticText`
+    t =   143.64s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   143.94s Checking existence of `"smartruns-note" StaticText`
+    t =   154.16s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   154.35s Checking existence of `"smartruns-note" StaticText`
+    t =   164.64s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   195.70s Checking existence of `"smartrun-check-heavyVideos" Button` (retry 1)
+    t =   226.74s Checking existence of `"smartrun-check-heavyVideos" Button` (retry 2)
