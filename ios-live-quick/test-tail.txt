@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.VideoFXTests testLooksGrowWithHowMuch]' passed (0.017 seconds).
-Test Case '-[HandyToolsTests.VideoFXTests testMotionNeverShowsAnEdge]' started.
-Test Case '-[HandyToolsTests.VideoFXTests testMotionNeverShowsAnEdge]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.VideoFXTests testWordsArriveAndSettle]' started.
-Test Case '-[HandyToolsTests.VideoFXTests testWordsArriveAndSettle]' passed (0.001 seconds).
-Test Suite 'VideoFXTests' passed at 2026-12-06 22:42:00.100.
-	 Executed 7 tests, with 0 failures (0 unexpected) in 3.500 (3.503) seconds
-Test Suite 'VideoFunTests' started at 2026-12-06 22:42:00.100.
-Test Case '-[HandyToolsTests.VideoFunTests testABigHeadChangesTheFaceAndNothingFarFromIt]' started.
-Test Case '-[HandyToolsTests.VideoFunTests testABigHeadChangesTheFaceAndNothingFarFromIt]' passed (1.042 seconds).
-Test Case '-[HandyToolsTests.VideoFunTests testRealPeopleGetTheirBackgroundAndFunnyFace]' started.
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/VideoFunTests.swift:77: -[HandyToolsTests.VideoFunTests testRealPeopleGetTheirBackgroundAndFunnyFace] : Test skipped - private photos not decrypted
-Test Case '-[HandyToolsTests.VideoFunTests testRealPeopleGetTheirBackgroundAndFunnyFace]' skipped (0.013 seconds).
-Test Case '-[HandyToolsTests.VideoFunTests testVHSKeepsAllThreeColours]' started.
-Test Case '-[HandyToolsTests.VideoFunTests testVHSKeepsAllThreeColours]' passed (0.160 seconds).
-Test Suite 'VideoFunTests' passed at 2026-12-06 22:42:01.316.
-	 Executed 3 tests, with 1 test skipped and 0 failures (0 unexpected) in 1.215 (1.216) seconds
-Test Suite 'VideoGuideTests' started at 2026-12-06 22:42:01.316.
-Test Case '-[HandyToolsTests.VideoGuideTests testEveryJobReadsPlainly]' started.
-Test Case '-[HandyToolsTests.VideoGuideTests testEveryJobReadsPlainly]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.VideoGuideTests testEveryWayHasOneJob]' started.
-Test Case '-[HandyToolsTests.VideoGuideTests testEveryWayHasOneJob]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.VideoGuideTests testTheHintFitsTheVideo]' started.
-Test Case '-[HandyToolsTests.VideoGuideTests testTheHintFitsTheVideo]' passed (0.001 seconds).
-Test Suite 'VideoGuideTests' passed at 2026-12-06 22:42:01.321.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
-Test Suite 'VideoProTests' started at 2026-12-06 22:42:01.322.
-Test Case '-[HandyToolsTests.VideoProTests testAClipComesOutFinishedAtTheSameLength]' started.
-2026-12-06 22:42:01.323406+0000 HandyTools[38812:150876] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 22:42:01.324184+0000 HandyTools[38812:150876] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 22:42:01.470558+0000 HandyTools[38812:164064] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 22:42:01.470797+0000 HandyTools[38812:164064] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 22:42:01.539531+0000 HandyTools[38812:159735] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 22:42:01.539758+0000 HandyTools[38812:159735] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 22:42:01.540163+0000 HandyTools[38812:159735] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 22:42:01.540745+0000 HandyTools[38812:159735] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 22:42:01.540830+0000 HandyTools[38812:159735] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 22:42:01.541402+0000 HandyTools[38812:159735] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
-2026-12-06 22:42:01.541704+0000 HandyTools[38812:159735] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-06 22:42:01.557389+0000 HandyTools[38812:164076] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+    t =    61.55s Waiting 4.0s for "fx-tab-background" Button to exist
+    t =    62.58s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-tab-background" Button`
+    t =    62.58s         Checking existence of `"fx-tab-background" Button`
+    t =    62.61s Checking existence of `"fx-tab-background" Button`
+    t =    62.64s Checking existence of `"fx-tab-background" Button`
+    t =    62.67s Find the "fx-tab-background" Button
+    t =    63.72s Tap "fx-tab-background" Button
+    t =    63.72s     Wait for com.tenzy.toolkit to idle
+    t =    63.72s     Find the "fx-tab-background" Button
+    t =    63.74s     Check for interrupting elements affecting "fx-tab-background" Button
+    t =    63.80s     Synthesize event
+    t =    64.10s     Wait for com.tenzy.toolkit to idle
+    t =    64.11s Waiting 10.0s for "fx-background-photo" Any to exist
+    t =    65.17s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-background-photo" Any`
+    t =    65.17s         Checking existence of `"fx-background-photo" Any`
+    t =    65.28s Waiting 4.0s for "celebrate-make" Button to exist
+    t =    66.30s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-make" Button`
+    t =    66.30s         Checking existence of `"celebrate-make" Button`
+    t =    66.34s Checking existence of `"celebrate-make" Button`
+    t =    66.39s Checking existence of `"celebrate-make" Button`
+    t =    66.44s Find the "celebrate-make" Button
+    t =    66.52s Find the "celebrate-make" Button
+    t =    66.57s Find the Window (First Match)
+    t =    66.58s Swipe up Target Application 'com.tenzy.toolkit'
+    t =    66.58s     Wait for com.tenzy.toolkit to idle
+    t =    66.59s     Find the Target Application 'com.tenzy.toolkit'
+    t =    66.63s     Check for interrupting elements affecting "Tenzy" Application
+    t =    66.69s     Synthesize event
+    t =    67.18s     Wait for com.tenzy.toolkit to idle
+    t =    67.92s Checking existence of `"celebrate-make" Button`
+    t =    67.98s Find the "celebrate-make" Button
+    t =    69.07s Tap "celebrate-make" Button
+    t =    69.07s     Wait for com.tenzy.toolkit to idle
+    t =    69.18s     Find the "celebrate-make" Button
+    t =    69.22s     Check for interrupting elements affecting "celebrate-make" Button
+    t =    69.28s     Synthesize event
+    t =    69.64s     Wait for com.tenzy.toolkit to idle
+    t =    69.72s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
+    t =    80.06s Checking existence of `"studio-post" Any`
