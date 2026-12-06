@@ -1,0 +1,40 @@
+    t =   137.52s     Checking existence of `"Don't Save" Button`
+    t =   137.59s     Checking existence of `"Don't Save" Button`
+    t =   137.66s     Waiting 10.0s for "BackButton" Button to not exist
+    t =   138.71s         Checking `Expect predicate `existsNoRetry == 0` for object "BackButton" Button`
+    t =   138.71s             Checking existence of `"BackButton" Button`
+    t =   138.75s     Waiting 10.0s for Any (First Match) to exist
+    t =   139.80s         Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   139.81s             Checking existence of `Any (First Match)`
+RESULTPAGE thinking: ok — 1 share button(s), 139s
+    t =   139.84s     Terminate com.tenzy.toolkit:10002
+    t =   145.86s     Open com.tenzy.toolkit
+    t =   145.86s         Launch com.tenzy.toolkit
+2026-12-06 16:47:54.638 xcodebuild[2930:15369] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 16:47:54.640 xcodebuild[2930:15369] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   149.20s             Setting up automation session
+    t =   158.78s             Wait for com.tenzy.toolkit to idle
+    t =   164.25s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =   166.26s     Checking existence of `"Allow" Button`
+    t =   166.41s     Tap "Allow" Button
+    t =   166.41s         Wait for com.apple.springboard to idle
+    t =   166.44s         Find the "Allow" Button
+    t =   166.50s         Check for interrupting elements affecting "Allow" Button
+    t =   166.63s         Synthesize event
+    t =   167.06s         Wait for com.apple.springboard to idle
+    t =   169.39s     Checking existence of `"Allow" Button`
+    t =   169.43s     Checking existence of `"OK" Button`
+    t =   169.48s     Checking existence of `"Allow Full Access" Button`
+    t =   169.52s     Checking existence of `"Allow While Using App" Button`
+    t =   171.58s     Checking existence of `"Allow" Button`
+    t =   171.63s     Checking existence of `"OK" Button`
+    t =   171.67s     Checking existence of `"Allow Full Access" Button`
+    t =   171.72s     Checking existence of `"Allow While Using App" Button`
+    t =   173.79s     Checking existence of `"Allow" Button`
+    t =   173.83s     Checking existence of `"OK" Button`
+    t =   173.88s     Checking existence of `"Allow Full Access" Button`
+    t =   173.93s     Checking existence of `"Allow While Using App" Button`
+    t =   175.99s     Checking existence of `"Allow" Button`
+    t =   176.06s     Checking existence of `"OK" Button`
+    t =   176.10s     Checking existence of `"Allow Full Access" Button`
+    t =   176.17s     Checking existence of `"Allow While Using App" Button`
