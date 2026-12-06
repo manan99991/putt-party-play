@@ -1,40 +1,40 @@
-
-Writing result bundle at path:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
-
-2026-12-06 03:31:59.548050+0000 HandyToolsUITests-Runner[45857:134887] [Default] Running tests...
-    t =      nans Interface orientation changed to Portrait
-Test Suite 'Selected tests' started at 2026-12-06 03:32:18.335.
-Test Suite 'HandyToolsUITests.xctest' started at 2026-12-06 03:32:18.336.
-Test Suite 'ToolControlsReachableTests' started at 2026-12-06 03:32:18.337.
-Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart4]' started.
-    t =     0.07s Start Test at 2026-12-06 03:32:18.407
-    t =     1.53s Set Up
-    t =     1.53s REACH daydiary
-    t =     1.54s     Open com.tenzy.toolkit
-    t =     1.54s         Launch com.tenzy.toolkit
-2026-12-06 03:32:24.523 xcodebuild[44468:131500] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 03:32:24.523 xcodebuild[44468:131500] [MT] IDELaunchParametersSnapshot: no debugger version
-objc[45857]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.NrShE2/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1024f4398) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.NrShE2/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x103394310). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
-<unknown>:0: error: -[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart4] : Failed to get background assertion for target app with pid 46474: Timed out while acquiring background assertion.
-    t =    75.26s Tear Down
-Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart4]' failed (76.787 seconds).
-Test Suite 'ToolControlsReachableTests' failed at 2026-12-06 03:33:35.195.
-	 Executed 1 test, with 1 failure (0 unexpected) in 76.787 (76.858) seconds
-Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-06 03:33:35.196.
-	 Executed 1 test, with 1 failure (0 unexpected) in 76.787 (76.860) seconds
-Test Suite 'Selected tests' failed at 2026-12-06 03:33:35.197.
-	 Executed 1 test, with 1 failure (0 unexpected) in 76.787 (76.862) seconds
-2026-12-06 03:34:25.170 xcodebuild[44468:131500] [MT] IDETestOperationsObserverDebug: 177.814 elapsed -- Testing started completed.
-2026-12-06 03:34:25.170 xcodebuild[44468:131500] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-06 03:34:25.170 xcodebuild[44468:131500] [MT] IDETestOperationsObserverDebug: 177.814 sec, +177.814 sec -- end
-
-Test session results, code coverage, and logs:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
-
-Failing tests:
-	ToolControlsReachableTests.testNoToolControlIsCutOffAtTheRightEdgePart4()
-
-** TEST EXECUTE FAILED **
-
-Testing started
+    t =    38.06s     Open com.tenzy.toolkit
+    t =    38.06s         Launch com.tenzy.toolkit
+2026-12-06 04:53:56.593 xcodebuild[20217:56288] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 04:53:56.593 xcodebuild[20217:56288] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    38.28s             Setting up automation session
+    t =    42.00s             Wait for com.tenzy.toolkit to idle
+    t =    44.73s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =    44.73s     Find the Target Application 'com.tenzy.toolkit'
+    t =    45.04s     Terminate com.tenzy.toolkit:47507
+    t =    46.11s REACH contacts
+    t =    46.11s     Open com.tenzy.toolkit
+    t =    46.11s         Launch com.tenzy.toolkit
+2026-12-06 04:54:04.647 xcodebuild[20217:56288] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 04:54:04.647 xcodebuild[20217:56288] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    46.33s             Setting up automation session
+    t =    50.15s             Wait for com.tenzy.toolkit to idle
+    t =    53.04s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =    53.04s     Find the Target Application 'com.tenzy.toolkit'
+    t =    54.71s     Terminate com.tenzy.toolkit:48412
+    t =    55.80s REACH light
+2026-12-06 04:54:14.333 xcodebuild[20217:56288] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 04:54:14.333 xcodebuild[20217:56288] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    55.80s     Open com.tenzy.toolkit
+    t =    55.80s         Launch com.tenzy.toolkit
+    t =    56.08s             Setting up automation session
+    t =    59.59s             Wait for com.tenzy.toolkit to idle
+    t =    62.30s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =    62.30s     Find the Target Application 'com.tenzy.toolkit'
+    t =    62.60s     Terminate com.tenzy.toolkit:48527
+    t =    63.61s Tear Down
+Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart7]' passed (63.707 seconds).
+Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart8]' started.
+    t =     0.00s Start Test at 2026-12-06 04:54:22.241
+    t =     0.02s Set Up
+    t =     0.02s REACH measure
+    t =     0.02s     Open com.tenzy.toolkit
+    t =     0.02s         Launch com.tenzy.toolkit
+2026-12-06 04:54:22.359 xcodebuild[20217:56288] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 04:54:22.359 xcodebuild[20217:56288] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.40s             Setting up automation session
