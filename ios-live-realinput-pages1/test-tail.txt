@@ -1,40 +1,40 @@
-    t =   491.50s Checking existence of `Button (Element at index 0)`
-    t =   491.76s Find the Button (Element at index 0)
-    t =   491.84s Find the "chevron.left" Button
-    t =   492.11s Find the "chevron.left" Button
-    t =   492.55s Find the "chevron.left" Button
-    t =   492.63s Checking existence of `"ActivityListView" Other`
-    t =   493.92s Checking existence of `"ActivityListView" Other`
-    t =   494.46s Tap "chevron.left" Button[0.50, 0.50]
-    t =   494.46s     Wait for com.tenzy.toolkit to idle
-    t =   494.83s     Find the "chevron.left" Button
-    t =   495.11s     Check for interrupting elements affecting "chevron.left" Button
-    t =   496.16s     Synthesize event
-    t =   496.41s         Find the "chevron.left" Button
-    t =   497.23s         Find the "chevron.left" Button
-    t =   498.06s         Find the "chevron.left" Button
-    t =   498.98s     Wait for com.tenzy.toolkit to idle
-    t =   501.21s Checking existence of `"Leave" Button`
-    t =   501.75s Checking existence of `"Leave" Button`
-    t =   502.18s Checking existence of `"Discard" Button`
-    t =   502.36s Checking existence of `"Discard" Button`
-    t =   502.41s Checking existence of `"Close" Button`
-    t =   502.55s Checking existence of `"Close" Button`
-    t =   502.68s Checking existence of `"Don't Save" Button`
-    t =   502.92s Checking existence of `"Don't Save" Button`
-    t =   503.20s Waiting 10.0s for "chevron.left" Button to not exist
-    t =   504.28s     Checking `Expect predicate `existsNoRetry == 0` for object "chevron.left" Button`
-    t =   504.28s         Checking existence of `"chevron.left" Button`
-    t =   504.34s Waiting 10.0s for Any (First Match) to exist
-    t =   505.46s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =   505.47s         Checking existence of `Any (First Match)`
-RESULTPAGE run-whiteboard-to-tasks: ok — 0 share button(s), 93s
-    t =   505.51s Terminate com.tenzy.toolkit:13367
-<unknown>:0: error: -[HandyToolsUITests.ResultPageTests testFlowResultPages1] : Failed to terminate com.tenzy.toolkit:13367: Failed to terminate com.tenzy.toolkit:0
-    t =   566.59s Tear Down
-Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages1]' failed (569.803 seconds).
-Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages2]' started.
-    t =     0.01s Start Test at 2026-12-06 16:12:16.821
-    t =     0.16s Set Up
-    t =     0.17s     Open com.tenzy.toolkit
-    t =     0.17s         Launch com.tenzy.toolkit
+    t =   597.09s     Checking existence of `"ActivityListView" Other`
+    t =   597.16s     Find the "ActivityListView" Other
+    t =   597.23s     Checking existence of `"ActivityListView" Other`
+    t =   597.28s     Find the "ActivityListView" Other
+    t =   597.36s     Checking existence of `"ActivityListView" Other`
+    t =   597.41s     Find the "ActivityListView" Other
+    t =   597.47s     Find the "ActivityListView" Other
+    t =   597.51s     Find the "ActivityListView" Other
+    t =   597.57s     Find the "Share as CSV" Button
+    t =   597.60s     Get all elements bound by index for: Descendants matching type Button
+DIAG| run-receipt-run share sheet still up after ✕ at (9.0, 323.0, 384.0, 377.0) hittable=true pageButtonHittable=false; its buttons: []
+    t =   597.72s     Find the "ActivityListView" Other
+    t =   597.76s     Find the Target Application 'com.tenzy.toolkit'
+    t =   597.79s     Tap Target Application 'com.tenzy.toolkit'[0.00, 0.00] -> (341.7, 283.0)
+    t =   597.79s         Wait for com.tenzy.toolkit to idle
+    t =   597.80s         Find the Target Application 'com.tenzy.toolkit'
+    t =   598.02s         Check for interrupting elements affecting "Tenzy" Application
+    t =   598.17s         Synthesize event
+    t =   598.17s             Find the Target Application 'com.tenzy.toolkit'
+    t =   598.26s             Find the Target Application 'com.tenzy.toolkit'
+    t =   598.31s             Find the Target Application 'com.tenzy.toolkit'
+    t =   598.66s         Wait for com.tenzy.toolkit to idle
+    t =   601.05s     Checking existence of `"ActivityListView" Other`
+    t =   601.09s     Checking existence of `"ActivityListView" Other`
+    t =   601.14s     Checking existence of `"ActivityListView" Other`
+    t =   603.18s     Checking existence of `"Share as CSV" Button`
+    t =   603.21s     Find the Window (First Match)
+    t =   603.22s     Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
+    t =   603.27s     Checking existence of `Button (Element at index 0)`
+    t =   603.30s     Find the Button (Element at index 0)
+    t =   603.35s     Find the "chevron.left" Button
+    t =   603.39s     Find the "chevron.left" Button
+    t =   603.43s     Checking existence of `"ActivityListView" Other`
+DIAG| run-receipt-run step 3 start: Share sheet in tree=false
+    t =   603.47s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =   603.47s         Wait for com.tenzy.toolkit to idle
+    t =   603.47s         Find the Target Application 'com.tenzy.toolkit'
+    t =   603.50s         Check for interrupting elements affecting "Tenzy" Application
+    t =   603.53s         Synthesize event
+    t =   603.96s         Wait for com.tenzy.toolkit to idle
