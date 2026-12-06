@@ -23,13 +23,9 @@ Fetching from https://github.com/tsolomko/SWCompression
 
 Fetching from https://github.com/tsolomko/BitByteData
 
-Fetching from https://github.com/vector-im/ogg-swift.git
-
 Fetching from https://github.com/vector-im/opus-swift
 
-Creating working copy of package ‘ogg-swift’
-
-Checking out 0.8.3 of package ‘ogg-swift’
+Fetching from https://github.com/vector-im/ogg-swift.git
 
 Creating working copy of package ‘swift-ogg’
 
@@ -38,6 +34,10 @@ Checking out main (a00a22b) of package ‘swift-ogg’
 Creating working copy of package ‘SWCompression’
 
 Checking out 4.8.6 of package ‘SWCompression’
+
+Creating working copy of package ‘ogg-swift’
+
+Checking out 0.8.3 of package ‘ogg-swift’
 
 Creating working copy of package ‘opus-swift’
 
@@ -49,16 +49,17 @@ Checking out 2.0.4 of package ‘BitByteData’
 
 
 Resolved source packages:
+  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
+  Unrar: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar
+  TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
+  YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
+  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
   SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
   SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
   YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
-  YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
-  Unrar: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar
-  TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
-  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
-  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
 
-resolved source packages: SWCompression, SwiftOGG, YbridOpus, YbridOgg, Unrar, TFLite, StbVorbis, BitByteData
+resolved source packages: StbVorbis, Unrar, TFLite, YbridOgg, BitByteData, SWCompression, SwiftOGG, YbridOpus
 == build.log (errors)
-2026-12-06 12:09:12.567827+0000 HandyTools[15683:47573] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNConnectionErrorDomain Code=1014 "LNConnectionErrorCodeOperationFailure" UserInfo={NSLocalizedDescription=LNConnectionErrorCodeOperationFailure}
-2026-12-06 12:12:29.038107+0000 HandyTools[15683:66693] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x107134a00> connection from pid 15683 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x107134a00> connection from pid 15683 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Reader.swift:63:73: error: main actor-isolated static method 'bestVoice(forLanguage:)' cannot be called from outside of the actor
+    |                                                                         `- error: main actor-isolated static method 'bestVoice(forLanguage:)' cannot be called from outside of the actor
+** TEST FAILED **
