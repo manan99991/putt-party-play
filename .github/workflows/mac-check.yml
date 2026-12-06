@@ -10,7 +10,7 @@ permissions: { contents: write }
 jobs:
   check:
     runs-on: [self-hosted, tenzy-mac]
-    timeout-minutes: 60
+    timeout-minutes: 120
     defaults:
       run: { working-directory: ios }
     steps:
