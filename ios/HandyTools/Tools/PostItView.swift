@@ -281,7 +281,7 @@ struct SocialReadyCard: View {
             for k in 1...4 { if let im = await VideoEngine.thumbnail(first, at: ff.seconds * Double(k) / 5, maxDim: 360) { imgs.append(im) } }
             frames = imgs
         }
-        if !platforms.contains(where: { $0.id == showing && out.contains { v in v.apps.contains($0) } }), let p = out.first?.apps.first { showing = p.id }
+        if !platforms.contains(where: { p in p.id == showing && out.contains { v in v.apps.contains(p) } }), let p = out.first?.apps.first { showing = p.id }
         await play()
         HandyHaptics.success()
     }
