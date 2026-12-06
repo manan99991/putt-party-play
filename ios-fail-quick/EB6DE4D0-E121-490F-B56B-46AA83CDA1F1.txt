@@ -1,7 +1,0 @@
-XCTAssertTrue failed - Hallo Priya,
-
-Dies ist eine letzte Erinnerung: Rechnung INV-0042 über $1,250.00, fällig am September 10, 2026, ist nach 76 Tagen noch unbezahlt. Bitte veranlasse die Zahlung diese Woche oder antworte, falls es ein Problem gibt.
-
-Die Rechnung ist angehängt.
-
-Manan Shah
