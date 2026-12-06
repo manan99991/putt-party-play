@@ -1,40 +1,40 @@
-    t =   368.52s Checking existence of `Button (Element at index 0)`
-    t =   368.59s Find the Button (Element at index 0)
-    t =   368.65s Find the "keep-share" Button
-    t =   368.72s Checking existence of `"keep-share" Button`
-    t =   368.75s Find the "keep-share" Button
-    t =   368.82s Swipe up Target Application 'com.tenzy.toolkit'
-    t =   368.82s     Wait for com.tenzy.toolkit to idle
-    t =   368.83s     Find the Target Application 'com.tenzy.toolkit'
-    t =   368.87s     Check for interrupting elements affecting "Tenzy" Application
-    t =   368.92s     Synthesize event
-    t =   369.35s     Wait for com.tenzy.toolkit to idle
-    t =   370.96s Find the "keep-share" Button
-    t =   371.03s Find the "keep-share" Button
-    t =   371.09s Find the "keep-share" Button
-    t =   371.15s Tap "keep-share" Button[0.50, 0.50]
-    t =   371.15s     Wait for com.tenzy.toolkit to idle
-    t =   371.16s     Find the "keep-share" Button
-    t =   371.19s     Check for interrupting elements affecting "keep-share" Button
-    t =   371.25s     Synthesize event
-    t =   371.26s         Find the "keep-share" Button
-    t =   371.32s         Find the "keep-share" Button
-    t =   371.39s         Find the "keep-share" Button
-    t =   371.75s     Wait for com.tenzy.toolkit to idle
-    t =   372.51s Waiting 10.0s for "ActivityListView" Other to exist
-    t =   373.57s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
-    t =   373.57s         Checking existence of `"ActivityListView" Other`
-    t =   373.71s Find the "ActivityListView" Other
-    t =   373.86s Checking existence of `"Close" Button`
-    t =   374.06s Tap Target Application 'com.tenzy.toolkit'[0.50, 0.06]
-    t =   374.06s     Wait for com.tenzy.toolkit to idle
-    t =   374.07s     Find the Target Application 'com.tenzy.toolkit'
-    t =   374.18s     Check for interrupting elements affecting "Tenzy" Application
-    t =   374.28s     Synthesize event
-    t =   374.30s         Find the Target Application 'com.tenzy.toolkit'
-    t =   374.39s         Find the Target Application 'com.tenzy.toolkit'
-    t =   374.48s         Find the Target Application 'com.tenzy.toolkit'
-    t =   374.89s     Wait for com.tenzy.toolkit to idle
-    t =   375.33s Checking existence of `"ActivityListView" Other`
-    t =   376.49s Checking existence of `"ActivityListView" Other`
-    t =   377.62s Checking existence of `"ActivityListView" Other`
+    t =   928.13s Find the "chevron.left" Button
+    t =   928.19s Find the "chevron.left" Button
+    t =   928.25s Checking existence of `"ActivityListView" Other`
+    t =   928.29s Checking existence of `"ActivityListView" Other`
+    t =   928.36s Tap "chevron.left" Button[0.50, 0.50]
+    t =   928.36s     Wait for com.tenzy.toolkit to idle
+    t =   928.36s     Find the "chevron.left" Button
+    t =   928.42s     Check for interrupting elements affecting "chevron.left" Button
+    t =   928.48s     Synthesize event
+    t =   928.48s         Find the "chevron.left" Button
+    t =   928.53s         Find the "chevron.left" Button
+    t =   928.60s         Find the "chevron.left" Button
+    t =   928.94s     Wait for com.tenzy.toolkit to idle
+    t =   930.20s Checking existence of `"Leave" Button`
+    t =   930.31s Checking existence of `"Leave" Button`
+    t =   930.39s Checking existence of `"Discard" Button`
+    t =   930.45s Checking existence of `"Discard" Button`
+    t =   930.51s Checking existence of `"Close" Button`
+    t =   930.55s Checking existence of `"Close" Button`
+    t =   930.60s Checking existence of `"Don't Save" Button`
+    t =   930.64s Checking existence of `"Don't Save" Button`
+    t =   930.72s Waiting 10.0s for "chevron.left" Button to not exist
+    t =   931.75s     Checking `Expect predicate `existsNoRetry == 0` for object "chevron.left" Button`
+    t =   931.75s         Checking existence of `"chevron.left" Button`
+    t =   931.82s Waiting 10.0s for Any (First Match) to exist
+    t =   932.85s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   932.85s         Checking existence of `Any (First Match)`
+RESULTPAGE run-signature-contact: ok — 1 share button(s), 60s
+    t =   932.89s Terminate com.tenzy.toolkit:81212
+    t =   934.32s Tear Down
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages6]' passed (936.172 seconds).
+Test Suite 'ResultPageTests' passed at 2026-12-06 16:41:55.830.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 2366.901 (2366.942) seconds
+Test Suite 'HandyToolsUITests.xctest' passed at 2026-12-06 16:41:55.836.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 2366.901 (2366.949) seconds
+Test Suite 'Selected tests' passed at 2026-12-06 16:41:55.836.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 2366.901 (2366.951) seconds
+2026-12-06 16:42:37.123 xcodebuild[7882:28786] [MT] IDETestOperationsObserverDebug: 2443.462 elapsed -- Testing started completed.
+2026-12-06 16:42:37.123 xcodebuild[7882:28786] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-06 16:42:37.123 xcodebuild[7882:28786] [MT] IDETestOperationsObserverDebug: 2443.462 sec, +2443.462 sec -- end
