@@ -1,40 +1,40 @@
-2026-12-06 00:18:11.476241+0000 HandyTools[5420:37734] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 00:18:11.496179+0000 HandyTools[5420:37734] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 00:18:11.496294+0000 HandyTools[5420:37734] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 00:18:11.516439+0000 HandyTools[5420:37734] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 00:18:11.516542+0000 HandyTools[5420:37734] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 00:18:11.537256+0000 HandyTools[5420:37734] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 00:18:11.537369+0000 HandyTools[5420:37734] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 00:18:11.560524+0000 HandyTools[5420:37734] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 00:18:11.560637+0000 HandyTools[5420:37734] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 00:18:11.670310+0000 HandyTools[5420:37734] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 00:18:11.671278+0000 HandyTools[5420:37734] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 00:18:12.213301+0000 HandyTools[5420:61540] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 00:18:12.213709+0000 HandyTools[5420:61540] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 00:18:12.214977+0000 HandyTools[5420:61540] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 00:18:12.216687+0000 HandyTools[5420:61540] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 00:18:12.216875+0000 HandyTools[5420:61540] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 00:18:12.217498+0000 HandyTools[5420:61540] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
-2026-12-06 00:18:12.217700+0000 HandyTools[5420:61540] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-06 00:18:12.231558+0000 HandyTools[5420:64785] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
-2026-12-06 00:18:13.044629+0000 HandyTools[5420:57583] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 00:18:13.045502+0000 HandyTools[5420:57583] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 00:18:13.625381+0000 HandyTools[5420:61540] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 00:18:13.625585+0000 HandyTools[5420:61540] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 00:18:13.626032+0000 HandyTools[5420:61540] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 00:18:13.626704+0000 HandyTools[5420:61540] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 00:18:13.626795+0000 HandyTools[5420:61540] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 00:18:13.627164+0000 HandyTools[5420:61540] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
-2026-12-06 00:18:13.627294+0000 HandyTools[5420:61540] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-06 00:18:13.647449+0000 HandyTools[5420:65196] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
-2026-12-06 00:18:14.356770+0000 HandyTools[5420:49180] [Context] [PREFLIGHTING] context 0x121394f00: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-06 00:18:14.560104+0000 HandyTools[5420:61539] [Unknown process name] CGImageCreateMaskFromAlpha: Unsupported bitsPerComponent (8, must be 8) or bitsPerPixel (16, must be 32)
-2026-12-06 00:18:14.587063+0000 HandyTools[5420:61539] [Unknown process name] CGImageCreateMaskFromAlpha: Unsupported bitsPerComponent (8, must be 8) or bitsPerPixel (16, must be 32)
-2026-12-06 00:18:14.614513+0000 HandyTools[5420:61539] [Unknown process name] CGImageCreateMaskFromAlpha: Unsupported bitsPerComponent (8, must be 8) or bitsPerPixel (16, must be 32)
-2026-12-06 00:18:14.647550+0000 HandyTools[5420:61539] [Unknown process name] CGImageCreateMaskFromAlpha: Unsupported bitsPerComponent (8, must be 8) or bitsPerPixel (16, must be 32)
-2026-12-06 00:18:17.728149+0000 HandyTools[5420:46569] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 00:18:17.966864+0000 HandyTools[5420:57583] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 00:18:17.967579+0000 HandyTools[5420:57583] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 00:18:18.331194+0000 HandyTools[5420:61540] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 00:18:23.095037+0000 HandyTools[5420:61539] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 00:18:23.104315+0000 HandyTools[5420:61539] [] (Fig) signalled err=-12900 at <>:2705
+    t =    14.33s Waiting 30.0s for "tool-record" Button to exist
+    t =    15.38s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-record" Button`
+    t =    15.38s         Checking existence of `"tool-record" Button`
+    t =    15.94s Checking existence of `"tool-record" Button`
+    t =    16.06s Find the "tool-record" Button
+    t =    17.34s Tap "tool-record" Button
+    t =    17.35s     Wait for com.tenzy.toolkit to idle
+    t =    17.35s     Find the "tool-record" Button
+    t =    17.39s     Check for interrupting elements affecting "tool-record" Button
+    t =    17.44s     Synthesize event
+    t =    17.75s     Wait for com.tenzy.toolkit to idle
+    t =    17.77s Checking existence of `"funny-kind-scratch" Button`
+    t =    19.87s Checking existence of `"funny-kind-scratch" Button`
+    t =    19.92s Waiting 30.0s for "funny-make" Button to exist
+    t =    20.97s     Checking `Expect predicate `existsNoRetry == 1` for object "funny-make" Button`
+    t =    20.97s         Checking existence of `"funny-make" Button`
+    t =    21.07s Checking existence of `"funny-make" Button`
+    t =    21.12s Find the "funny-make" Button
+    t =    22.21s Tap "funny-make" Button
+    t =    22.21s     Wait for com.tenzy.toolkit to idle
+    t =    22.22s     Find the "funny-make" Button
+    t =    22.28s     Check for interrupting elements affecting "funny-make" Button
+    t =    22.36s     Synthesize event
+    t =    22.68s     Wait for com.tenzy.toolkit to idle
+    t =    22.70s Checking existence of `"funny-result" Any`
+WAIT|-[CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]|0 s and still waiting
+    t =    33.17s Checking existence of `"funny-result" Any`
+WAIT|-[CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]|found after 10 s
+    t =    33.28s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]' passed (34.023 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]' started.
+    t =     0.00s Start Test at 2026-12-06 00:28:13.071
+    t =     0.11s Set Up
+    t =     0.13s Open com.tenzy.toolkit
+    t =     0.13s     Launch com.tenzy.toolkit
+    t =     0.13s         Terminate com.tenzy.toolkit:43014
+2026-12-06 00:28:14.784 xcodebuild[4348:19533] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 00:28:14.788 xcodebuild[4348:19533] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     3.35s         Setting up automation session
+    t =    10.67s         Wait for com.tenzy.toolkit to idle
