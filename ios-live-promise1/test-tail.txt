@@ -1,40 +1,40 @@
-    t =    26.70s     Wait for com.tenzy.toolkit to idle
-    t =    26.77s Find the "smartdrives-log" Any
-    t =    26.81s Tap "smartdrives-log" Button
-    t =    26.81s     Wait for com.tenzy.toolkit to idle
-    t =    26.82s     Find the "smartdrives-log" Button
-    t =    26.86s     Check for interrupting elements affecting "smartdrives-log" Button
-    t =    26.97s     Synthesize event
-    t =    27.30s     Wait for com.tenzy.toolkit to idle
-    t =    27.31s Waiting 5.0s for StaticText (First Match) to exist
-    t =    28.37s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
-    t =    28.37s         Checking existence of `StaticText (First Match)`
-    t =    28.40s Get number of matches for: Elements matching predicate '"smartdrive-card" IN identifiers'
-    t =    28.43s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' passed (28.868 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' started.
-    t =     0.00s Start Test at 2026-12-06 22:34:00.175
-    t =     0.07s Set Up
-    t =     0.08s Open com.tenzy.toolkit
-    t =     0.08s     Launch com.tenzy.toolkit
-    t =     0.08s         Terminate com.tenzy.toolkit:15405
-2026-12-06 22:34:01.347 xcodebuild[7371:27200] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 22:34:01.347 xcodebuild[7371:27200] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     3.34s         Setting up automation session
-    t =    11.44s         Wait for com.tenzy.toolkit to idle
-    t =    15.50s Waiting 25.0s for "describe-field" Any to exist
-    t =    16.55s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
-    t =    16.55s         Checking existence of `"describe-field" Any`
-    t =    17.06s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "try-"'
-    t =    17.32s Find the Any (Element at index 0)
-    t =    17.38s Find the Any (Element at index 1)
-    t =    17.43s Find the Any (Element at index 2)
-    t =    17.47s Waiting 10.0s for "try-pdfsign" Any to exist
-    t =    18.49s     Checking `Expect predicate `existsNoRetry == 1` for object "try-pdfsign" Any`
-    t =    18.49s         Checking existence of `"try-pdfsign" Any`
-    t =    18.56s Tap "try-pdfsign" Any
-    t =    18.56s     Wait for com.tenzy.toolkit to idle
-    t =    18.56s     Find the "try-pdfsign" Any
-    t =    18.65s     Check for interrupting elements affecting "try-pdfsign" Button
-    t =    18.73s     Synthesize event
-    t =    19.11s     Wait for com.tenzy.toolkit to idle
+    t =    19.87s         Capturing element debug description
+    t =    19.97s     Checking `Expect predicate `existsNoRetry == 1` for object "voice-finish" Any`
+    t =    19.97s         Checking existence of `"voice-finish" Any`
+    t =    20.19s         Capturing element debug description
+    t =    20.92s     Checking `Expect predicate `existsNoRetry == 1` for object "voice-finish" Any`
+    t =    20.92s         Checking existence of `"voice-finish" Any`
+    t =    21.54s Checking existence of `"voice-finish-original" Button`
+    t =    21.65s Tap Button (First Match)
+    t =    21.65s     Wait for com.tenzy.toolkit to idle
+    t =    21.65s     Find the Button (First Match)
+    t =    21.74s     Check for interrupting elements affecting "🐻, Deep" Button
+    t =    21.85s     Synthesize event
+    t =    22.15s         Scroll element to visible
+    t =    22.16s         Find the "🐻, Deep" Button
+    t =    22.35s         Computed hit point {285.16666412353516, 702.83334350585938} after scrolling to visible
+    t =    22.65s     Wait for com.tenzy.toolkit to idle
+    t =    22.76s Waiting 30.0s for "Deep voice" StaticText to exist
+    t =    23.80s     Checking `Expect predicate `existsNoRetry == 1` for object "Deep voice" StaticText`
+    t =    23.80s         Checking existence of `"Deep voice" StaticText`
+    t =    23.88s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' passed (24.171 seconds).
+Test Suite 'PromiseTests' failed at 2026-12-06 22:42:53.870.
+	 Executed 16 tests, with 1 failure (0 unexpected) in 1050.472 (1050.561) seconds
+Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-06 22:42:53.870.
+	 Executed 16 tests, with 1 failure (0 unexpected) in 1050.472 (1050.562) seconds
+Test Suite 'Selected tests' failed at 2026-12-06 22:42:53.871.
+	 Executed 16 tests, with 1 failure (0 unexpected) in 1050.472 (1050.563) seconds
+2026-12-06 22:43:47.511 xcodebuild[7371:27200] [MT] IDETestOperationsObserverDebug: 1155.630 elapsed -- Testing started completed.
+2026-12-06 22:43:47.511 xcodebuild[7371:27200] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-06 22:43:47.511 xcodebuild[7371:27200] [MT] IDETestOperationsObserverDebug: 1155.630 sec, +1155.630 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
+
+Failing tests:
+	PromiseTests.testBusinessCardsAutorunSavesTheContact()
+
+** TEST EXECUTE FAILED **
+
+Testing started
