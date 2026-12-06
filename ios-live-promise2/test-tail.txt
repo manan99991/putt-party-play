@@ -1,40 +1,40 @@
-    t =    39.43s         Checking existence of `"seed-done" Any`
-    t =    39.82s         Capturing element debug description
-    t =    40.42s     Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
-    t =    40.42s         Checking existence of `"seed-done" Any`
-    t =    40.79s         Capturing element debug description
-    t =    41.42s     Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
-    t =    41.44s         Checking existence of `"seed-done" Any`
-    t =    41.70s         Capturing element debug description
-    t =    42.43s     Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
-    t =    42.43s         Checking existence of `"seed-done" Any`
-    t =    42.61s         Capturing element debug description
-    t =    43.45s     Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
-    t =    43.45s         Checking existence of `"seed-done" Any`
-    t =    43.48s Find the "smartrun-test-heavyVideos" Any
-    t =    43.67s Swipe up Target Application 'com.tenzy.toolkit'
-    t =    43.67s     Wait for com.tenzy.toolkit to idle
-    t =    43.67s     Find the Target Application 'com.tenzy.toolkit'
-    t =    43.74s     Check for interrupting elements affecting "Tenzy" Application
-    t =    43.87s     Synthesize event
-    t =    44.48s     Wait for com.tenzy.toolkit to idle
-    t =    46.59s Tap "smartrun-test-heavyVideos" Button
-    t =    46.59s     Wait for com.tenzy.toolkit to idle
-    t =    46.59s     Find the "smartrun-test-heavyVideos" Button
-    t =    46.64s     Check for interrupting elements affecting "smartrun-test-heavyVideos" Button
-    t =    46.72s     Synthesize event
-    t =    46.75s         Scroll element to visible
-    t =    46.75s         Find the "smartrun-test-heavyVideos" Button
-    t =    46.83s         Computed hit point {201, 694} after scrolling to visible
-    t =    47.11s     Wait for com.tenzy.toolkit to idle
-    t =    47.12s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =    47.23s Checking existence of `"smartruns-note" StaticText`
-    t =    57.34s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =    57.44s Checking existence of `"smartruns-note" StaticText`
-    t =    67.54s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =    67.62s Checking existence of `"smartruns-note" StaticText`
-    t =    77.74s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =    77.84s Checking existence of `"smartruns-note" StaticText`
-    t =    87.96s Checking existence of `"smartrun-check-heavyVideos" Button`
-    t =    88.05s Checking existence of `"smartruns-note" StaticText`
-    t =    98.15s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    41.81s     Checking `Expect predicate `existsNoRetry == 1` for object "home-camera" Any`
+    t =    41.81s         Checking existence of `"home-camera" Any`
+    t =    42.65s Tap "home-camera" Any
+    t =    42.65s     Wait for com.tenzy.toolkit to idle
+    t =    43.01s     Find the "home-camera" Any
+    t =    43.96s     Check for interrupting elements affecting "home-camera" Button
+    t =    45.66s     Synthesize event
+    t =    47.79s     Wait for com.tenzy.toolkit to idle
+    t =    48.09s Waiting 10.0s for "homecam-shutter" Any to exist
+    t =    49.09s     Checking `Expect predicate `existsNoRetry == 1` for object "homecam-shutter" Any`
+    t =    49.10s         Checking existence of `"homecam-shutter" Any`
+    t =    49.85s Checking existence of `"homecam-photo" Any`
+    t =    50.27s Checking existence of `"homecam-video" Any`
+    t =    50.50s Tap "homecam-close" Any
+    t =    50.50s     Wait for com.tenzy.toolkit to idle
+    t =    50.82s     Find the "homecam-close" Any
+    t =    51.41s     Check for interrupting elements affecting "homecam-close" Button
+    t =    52.05s     Synthesize event
+    t =    52.69s     Wait for com.tenzy.toolkit to idle
+    t =    52.85s Waiting 10.0s for "home-camera" Button to exist
+    t =    53.92s     Checking `Expect predicate `existsNoRetry == 1` for object "home-camera" Button`
+    t =    53.93s         Checking existence of `"home-camera" Button`
+    t =    54.23s Tap "home-camera" Button
+    t =    54.24s     Wait for com.tenzy.toolkit to idle
+    t =    54.52s     Find the "home-camera" Button
+    t =    54.87s     Check for interrupting elements affecting "home-camera" Button
+    t =    54.94s     Synthesize event
+    t =    55.28s     Wait for com.tenzy.toolkit to idle
+    t =    55.65s Waiting 10.0s for "homecam-shutter" Any to exist
+    t =    56.79s     Checking `Expect predicate `existsNoRetry == 1` for object "homecam-shutter" Any`
+    t =    56.79s         Checking existence of `"homecam-shutter" Any`
+    t =    56.96s Tap "homecam-shutter" Any
+    t =    56.96s     Wait for com.tenzy.toolkit to idle
+    t =    57.00s     Find the "homecam-shutter" Any
+    t =    57.05s     Check for interrupting elements affecting "homecam-shutter" Button
+    t =    64.66s     Synthesize event
+    t =    66.79s     Wait for com.tenzy.toolkit to idle
+    t =    68.62s Waiting 25.0s for "guide-suggested" Any to exist
+    t =    69.68s     Checking `Expect predicate `existsNoRetry == 1` for object "guide-suggested" Any`
+    t =    69.68s         Checking existence of `"guide-suggested" Any`
