@@ -235,6 +235,49 @@ enum SocialPost {
         return await VideoEngine.run(s, seconds: f.seconds) ? out : nil
     }
 
+    // MARK: - Several apps at once (6 Dec: Post a Video and Make a social video became one tool)
+
+    /// What actually gets done to the video for an app — two apps with the same work share one file.
+    struct Work: Hashable {
+        let makeTall: Bool, keepSeconds: Double?, parts: [Double]?, underBytes: Int?
+        init(_ p: Plan) { makeTall = p.makeTall; keepSeconds = p.keepSeconds; parts = p.parts?.flatMap { [$0.lowerBound, $0.upperBound] }; underBytes = p.underBytes }
+    }
+
+    /// The chosen apps grouped by the work their version needs, in the order they were chosen. A short tall clip for
+    /// TikTok, Reels and Shorts is made once, not three times. Pure.
+    static func groups(_ ps: [Platform], seconds: Double, bytes: Int, size: CGSize) -> [[Platform]] {
+        var order: [Work] = [], by: [Work: [Platform]] = [:]
+        for p in ps {
+            let w = Work(plan(p, seconds: seconds, bytes: bytes, size: size))
+            if by[w] == nil { order.append(w) }
+            by[w, default: []].append(p)
+        }
+        return order.map { by[$0]! }
+    }
+
+    /// The order the chosen app ids are kept in ("tiktok,reels"): known ids only, no repeats, never empty. Pure.
+    static func chosen(_ stored: String) -> [Platform] {
+        var seen = Set<String>()
+        let ps = stored.split(separator: ",").map(String.init).filter { seen.insert($0).inserted }.compactMap(platform)
+        return ps.isEmpty ? [platforms[0]] : ps
+    }
+
+    /// The video with a still cover shown first for half a second (most apps use the opening frame as the cover).
+    /// The picture fills the frame, centred. nil when this phone's encoder can't make it.
+    static func withCover(_ url: URL, cover: UIImage) async -> URL? {
+        guard let f = await VideoFacts.read(url), f.size.width > 0, let cg = cover.cgImage else { return nil }
+        let size = Animate.evenSize(f.size)
+        let fill = max(size.width / CGFloat(cg.width), size.height / CGFloat(cg.height))
+        let w = CGFloat(cg.width) * fill, h = CGFloat(cg.height) * fill
+        let rect = CGRect(x: (size.width - w) / 2, y: (size.height - h) / 2, width: w, height: h)
+        guard let still = await Animate.encode(size: size, fps: 30, frameCount: 15, bitRate: 8_000_000, progress: nil, draw: { _, ctx in
+            ctx.setFillColor(UIColor.black.cgColor); ctx.fill(CGRect(origin: .zero, size: size))
+            ctx.draw(cg, in: rect)
+        }) else { return nil }
+        defer { try? FileManager.default.removeItem(at: still) }
+        return await VideoJoin.join([still, url])
+    }
+
     /// Into Photos (the apps pick from there); returns the new item's id, for Instagram.
     static func saveToPhotos(_ url: URL) async -> (ok: Bool, id: String?) {
         let status = await PHPhotoLibrary.requestAuthorization(for: .addOnly)

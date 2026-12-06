@@ -40,12 +40,22 @@ final class CameraButtonTests: XCTestCase {
     /// "Get it ready" tap — and ends on one "Post on <app>" button.
     func testPostAVideoGoesStraightToThePlatformPicked() {
         let app = XCUIApplication.tenzy()
-        app.launchArguments = ["-route", "post", "-uitest", "-sample"]
+        // Two apps picked (remembered from last time): one video comes out ready for both.
+        app.launchArguments = ["-route", "post", "-uitest", "-sample", "-post.platforms", "tiktok,stories"]
         app.launch()
         let open = app.buttons["post-open"].firstMatch
         XCTAssertTrue(appears(open, within: 120), "the chosen video never got ready for the platform picked — \(PromiseTests.onScreen(app))")
         XCTAssertFalse(app.buttons["post-make"].firstMatch.exists, "it asked again where the video is going")
-        XCTAssertTrue(open.label.contains("Post on"), "the main button doesn't say where it posts: \(open.label)")
+        XCTAssertTrue(open.label.contains("Post on TikTok"), "the main button doesn't say where it posts: \(open.label)")
+        let stories = app.buttons["post-show-stories"].firstMatch
+        XCTAssertTrue(stories.exists, "the second app's version isn't offered — \(PromiseTests.onScreen(app))")
+        stories.tap()
+        XCTAssertTrue(appears(app.buttons["post-open"].firstMatch, within: 10) && app.buttons["post-open"].firstMatch.label.contains("Instagram Stories"),
+                      "switching to Stories didn't switch the post button")
+        XCTAssertTrue(app.descendants(matching: .any)["post-cover"].firstMatch.exists, "no way to pick the cover")
+        let cover = app.buttons["post-cover-1"].firstMatch
+        if cover.exists { cover.tap() }
+        XCTAssertTrue(appears(app.buttons["post-open"].firstMatch, within: 60), "picking a cover broke the result")
     }
 
     func testPhotoStudioTakesAPhoto() {

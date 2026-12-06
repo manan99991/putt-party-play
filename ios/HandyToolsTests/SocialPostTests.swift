@@ -112,4 +112,36 @@ final class SocialPostTests: XCTestCase {
         XCTAssertTrue(facts.isTall, "\(facts.size)")
         XCTAssertEqual(facts.seconds, 2, accuracy: 0.3)
     }
+
+    /// 6 Dec (Social Video, several apps at once): apps that need the same work share one file, in the order picked.
+    func testAppsWithTheSameNeedsShareOneVersion() {
+        // A 20 s sideways clip: TikTok, Reels and Shorts all need it tall and nothing cut — one version.
+        let g = SocialPost.groups([p("tiktok"), p("reels"), p("shorts")], seconds: 20, bytes: 5_000_000, size: CGSize(width: 1920, height: 1080))
+        XCTAssertEqual(g.map { $0.map(\.id) }, [["tiktok", "reels", "shorts"]])
+        // A 5-minute tall clip: TikTok and YouTube take it as it is (one shared file), Reels keeps its liveliest part,
+        // Stories splits it into pieces.
+        let long = SocialPost.groups([p("tiktok"), p("reels"), p("stories"), p("youtube")], seconds: 300, bytes: 50_000_000, size: CGSize(width: 1080, height: 1920))
+        XCTAssertEqual(long.map { $0.map(\.id) }, [["tiktok", "youtube"], ["reels"], ["stories"]])
+    }
+
+    /// The remembered choice: known apps only, no repeats, never none.
+    func testTheChosenAppsAreCleanAndNeverEmpty() {
+        XCTAssertEqual(SocialPost.chosen("tiktok,reels,tiktok,nope").map(\.id), ["tiktok", "reels"])
+        XCTAssertEqual(SocialPost.chosen("").map(\.id), ["tiktok"])
+        XCTAssertEqual(SocialPost.chosen("nope").map(\.id), ["tiktok"])
+    }
+
+    /// A real clip with a cover: half a second longer, starts on the still, same shape.
+    func testACoverIsShownFirst() async throws {
+        let made = await SampleAssets.movie(seconds: 2, size: CGSize(width: 640, height: 360))
+        let src = try XCTUnwrap(made)
+        let img = await VideoEngine.thumbnail(src, at: 1, maxDim: 360)
+        let cover = try XCTUnwrap(img)
+        let out = await SocialPost.withCover(src, cover: cover)
+        let u = try XCTUnwrap(out, "no video came out with a cover")
+        let read = await VideoFacts.read(u)
+        let f = try XCTUnwrap(read)
+        XCTAssertEqual(f.seconds, 2.5, accuracy: 0.2)
+        XCTAssertEqual(f.size.width / f.size.height, 640.0 / 360.0, accuracy: 0.02)
+    }
 }
