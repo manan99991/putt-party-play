@@ -1,40 +1,40 @@
-    t =    17.75s                     Find the "protect-make" Button
-    t =    17.90s                     Computed hit point {201, 694} after scrolling to visible
-    t =    18.20s                 Wait for com.tenzy.toolkit to idle
-    t =    18.21s             Waiting 5.0s for "protect-noprint" Switch to exist
-    t =    19.27s                 Checking `Expect predicate `existsNoRetry == 1` for object "protect-noprint" Switch`
-    t =    19.27s                     Checking existence of `"protect-noprint" Switch`
-    t =    19.41s             Find the "protect-noprint" Switch
-    t =    19.58s             Swipe up Target Application 'com.tenzy.toolkit'
-    t =    19.59s                 Wait for com.tenzy.toolkit to idle
-    t =    19.59s                 Find the Target Application 'com.tenzy.toolkit'
-    t =    19.66s                 Check for interrupting elements affecting "Tenzy" Application
-    t =    19.72s                 Synthesize event
-    t =    20.17s                 Wait for com.tenzy.toolkit to idle
-    t =    20.86s             Find the "protect-noprint" Switch
-    t =    21.03s             Find the "protect-noprint" Switch
-    t =    21.14s             Find the "protect-noprint" Switch
-    t =    21.43s             Find the "protect-noprint" Switch
-    t =    21.53s             Find the "protect-noprint" Switch
-    t =    21.62s             Tap "protect-noprint" Switch[0.93, 0.50]
-    t =    21.62s                 Wait for com.tenzy.toolkit to idle
-    t =    21.63s                 Find the "protect-noprint" Switch
-    t =    21.68s                 Check for interrupting elements affecting "protect-noprint" Switch
-    t =    21.73s                 Synthesize event
-    t =    21.73s                     Find the "protect-noprint" Switch
-    t =    21.80s                     Find the "protect-noprint" Switch
-    t =    21.87s                     Find the "protect-noprint" Switch
-    t =    22.25s                 Wait for com.tenzy.toolkit to idle
-    t =    23.57s             Find the "protect-noprint" Switch
-    t =    23.70s             Find the "protect-noprint" Switch
-    t =    23.78s             Waiting 5.0s for "protect-run" Button to exist
-    t =    24.81s                 Checking `Expect predicate `existsNoRetry == 1` for object "protect-run" Button`
-    t =    24.81s                     Checking existence of `"protect-run" Button`
-    t =    24.88s             Find the "protect-run" Button
-    t =    24.98s             Tap "protect-run" Button
-    t =    24.98s                 Wait for com.tenzy.toolkit to idle
-    t =    24.98s                 Find the "protect-run" Button
-    t =    25.04s                 Check for interrupting elements affecting "protect-run" Button
-    t =    25.10s                 Synthesize event
-    t =    25.43s                 Wait for com.tenzy.toolkit to idle
-    t =    25.58s             Waiting 30.0s for "protect-checks" Any to exist
+    t =    18.65s             Waiting 60.0s for "voice-finish" Any to exist
+    t =    19.69s                 Checking `Expect predicate `existsNoRetry == 1` for object "voice-finish" Any`
+    t =    19.70s                     Checking existence of `"voice-finish" Any`
+    t =    20.48s                     Capturing element debug description
+    t =    20.68s                 Checking `Expect predicate `existsNoRetry == 1` for object "voice-finish" Any`
+    t =    20.68s                     Checking existence of `"voice-finish" Any`
+    t =    21.34s             Checking existence of `"voice-finish-original" Button`
+    t =    21.55s             Tap Button (First Match)
+    t =    21.55s                 Wait for com.tenzy.toolkit to idle
+    t =    21.56s                 Find the Button (First Match)
+    t =    21.69s                 Check for interrupting elements affecting "🐻, Deep" Button
+    t =    21.80s                 Synthesize event
+    t =    22.04s                     Scroll element to visible
+    t =    22.06s                     Find the "🐻, Deep" Button
+    t =    22.22s                     Computed hit point {285.16666412353516, 702.83334350585938} after scrolling to visible
+    t =    22.55s                 Wait for com.tenzy.toolkit to idle
+    t =    22.62s             Waiting 30.0s for "Deep voice" StaticText to exist
+    t =    23.68s                 Checking `Expect predicate `existsNoRetry == 1` for object "Deep voice" StaticText`
+    t =    23.68s                     Checking existence of `"Deep voice" StaticText`
+    t =    23.81s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' passed (24.239 seconds).
+Test Suite 'PromiseTests' failed at 2026-12-06 09:41:37.840.
+	 Executed 16 tests, with 1 failure (0 unexpected) in 920.663 (920.738) seconds
+Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-06 09:41:37.841.
+	 Executed 16 tests, with 1 failure (0 unexpected) in 920.663 (920.739) seconds
+Test Suite 'Selected tests' failed at 2026-12-06 09:41:37.841.
+	 Executed 16 tests, with 1 failure (0 unexpected) in 920.663 (920.744) seconds
+2026-12-06 09:43:01.149 xcodebuild[8854:31478] [MT] IDETestOperationsObserverDebug: 1055.732 elapsed -- Testing started completed.
+2026-12-06 09:43:01.149 xcodebuild[8854:31478] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-06 09:43:01.149 xcodebuild[8854:31478] [MT] IDETestOperationsObserverDebug: 1055.733 sec, +1055.733 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
+
+Failing tests:
+	PromiseTests.testFinishedPhotoOpensFullSizeAndCloses()
+
+** TEST EXECUTE FAILED **
+
+Testing started
