@@ -1,6 +1,40 @@
-Command line invocation:
-    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.2-arm64-x86_64.xctestrun -destination id=D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34 "-only-testing:HandyToolsUITests/PromiseTests/testReadyToPostMakesATallClipAndSavesIt" "-only-testing:HandyToolsUITests/PromiseTests/testRunFromMyToolsStaysOpenAndComesBack" -resultBundlePath TestResults.xcresult
+    t =    38.63s     Checking `Expect predicate `existsNoRetry == 1` for object "Run Shrink a photo to under 2 MB" Button`
+    t =    38.63s         Checking existence of `"Run Shrink a photo to under 2 MB" Button`
+    t =    38.96s Tap "Run Shrink a photo to under 2 MB" Button
+    t =    38.96s     Wait for com.tenzy.toolkit to idle
+    t =    38.97s     Find the "Run Shrink a photo to under 2 MB" Button
+    t =    39.12s     Check for interrupting elements affecting "Run Shrink a photo to under 2 MB" Button
+    t =    39.21s     Synthesize event
+    t =    39.52s     Wait for com.tenzy.toolkit to idle
+    t =    43.15s Checking existence of `"Shrink a photo to under 2 MB" StaticText`
+    t =    43.29s Checking existence of `"Run Shrink a photo to under 2 MB" Button`
+    t =    43.40s Tap "Done" Button
+    t =    43.40s     Wait for com.tenzy.toolkit to idle
+    t =    43.41s     Find the "Done" Button
+    t =    43.45s     Check for interrupting elements affecting "chevron.left" Button
+    t =    43.56s     Synthesize event
+    t =    43.87s     Wait for com.tenzy.toolkit to idle
+    t =    44.35s Waiting 10.0s for "Run Shrink a photo to under 2 MB" Button to exist
+    t =    45.41s     Checking `Expect predicate `existsNoRetry == 1` for object "Run Shrink a photo to under 2 MB" Button`
+    t =    45.42s         Checking existence of `"Run Shrink a photo to under 2 MB" Button`
+    t =    45.62s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testRunFromMyToolsStaysOpenAndComesBack]' passed (45.990 seconds).
+Test Suite 'PromiseTests' failed at 2026-12-06 09:38:00.775.
+	 Executed 2 tests, with 1 failure (0 unexpected) in 418.586 (418.629) seconds
+Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-06 09:38:00.781.
+	 Executed 2 tests, with 1 failure (0 unexpected) in 418.586 (418.635) seconds
+Test Suite 'Selected tests' failed at 2026-12-06 09:38:00.782.
+	 Executed 2 tests, with 1 failure (0 unexpected) in 418.586 (418.642) seconds
+2026-12-06 09:39:02.875 xcodebuild[36967:112056] [MT] IDETestOperationsObserverDebug: 548.972 elapsed -- Testing started completed.
+2026-12-06 09:39:02.877 xcodebuild[36967:112056] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-06 09:39:02.877 xcodebuild[36967:112056] [MT] IDETestOperationsObserverDebug: 548.972 sec, +548.972 sec -- end
 
-Writing result bundle at path:
+Test session results, code coverage, and logs:
 	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
 
+Failing tests:
+	PromiseTests.testReadyToPostMakesATallClipAndSavesIt()
+
+** TEST EXECUTE FAILED **
+
+Testing started
