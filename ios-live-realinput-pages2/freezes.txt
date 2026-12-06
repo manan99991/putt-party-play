@@ -10,3 +10,4 @@ HANG| main thread stuck at 16:59:37 (sample 9): 100% busy in: closure #1 in clos
 HANG| main thread stuck at 17:00:17 (sample 10): 100% busy in: closure #1 in closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:) | static Reader.bestVoice(forLanguage:)
 HANG| main thread stuck at 17:00:54 (sample 11): 100% busy in: closure #1 in closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:) | static Reader.bestVoice(forLanguage:)
 HANG| main thread stuck at 17:01:39 (sample 12): 100% busy in: closure #1 in closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:) | static Reader.bestVoice(forLanguage:)
+HANG| main thread stuck at 17:02:34 (sample 13): 100% busy in: closure #1 in closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:) | static Reader.bestVoice(forLanguage:)
