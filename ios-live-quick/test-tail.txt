@@ -1,40 +1,40 @@
-2026-12-06 03:43:36.049709+0000 HandyTools[25805:71223] [] CVPixelBufferCreate returned err -6680. width 800, height 1000, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-Test Case '-[HandyToolsTests.EngineTests testScanPDFUnderLimitKeepsTextLayer]' passed (10.850 seconds).
-Test Case '-[HandyToolsTests.EngineTests testScanRotationKeepsStampsAndInkInPlace]' started.
-Test Case '-[HandyToolsTests.EngineTests testScanRotationKeepsStampsAndInkInPlace]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.EngineTests testScanSplitRangesAndEveryPage]' started.
-Test Case '-[HandyToolsTests.EngineTests testScanSplitRangesAndEveryPage]' passed (0.050 seconds).
-Test Case '-[HandyToolsTests.EngineTests testSceneComposerSpeaksConcretely]' started.
-2026-12-06 03:43:36.544895+0000 HandyTools[25805:97162] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 03:43:36.613536+0000 HandyTools[25805:92114] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 03:43:36.674028+0000 HandyTools[25805:97162] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 03:43:37.652233+0000 HandyTools[25805:92114] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.EngineTests testSceneComposerSpeaksConcretely]' passed (1.892 seconds).
-Test Case '-[HandyToolsTests.EngineTests testScrubberBlocksPixelsAndDropsMetadata]' started.
-2026-12-06 03:43:38.192100+0000 HandyTools[25805:71223] [] CVPixelBufferCreate returned err -6680. width 400, height 300, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-Test Case '-[HandyToolsTests.EngineTests testScrubberBlocksPixelsAndDropsMetadata]' passed (0.134 seconds).
-Test Case '-[HandyToolsTests.EngineTests testScrubberClassifiesPersonalTextForAutoHiding]' started.
-Test Case '-[HandyToolsTests.EngineTests testScrubberClassifiesPersonalTextForAutoHiding]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.EngineTests testSearchRanksTheObviousToolFirst]' started.
-Test Case '-[HandyToolsTests.EngineTests testSearchRanksTheObviousToolFirst]' passed (0.326 seconds).
-Test Case '-[HandyToolsTests.EngineTests testSensorMathConversions]' started.
-Test Case '-[HandyToolsTests.EngineTests testSensorMathConversions]' passed (0.010 seconds).
-Test Case '-[HandyToolsTests.EngineTests testShutterLabelNeverTrapsOnInvalidExposure]' started.
-Test Case '-[HandyToolsTests.EngineTests testShutterLabelNeverTrapsOnInvalidExposure]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.EngineTests testSignPDFStampsAndKeepsOriginalText]' started.
-Test Case '-[HandyToolsTests.EngineTests testSignPDFStampsAndKeepsOriginalText]' passed (0.037 seconds).
-Test Case '-[HandyToolsTests.EngineTests testSizeParserHandlesMultipacksAndJunk]' started.
-Test Case '-[HandyToolsTests.EngineTests testSizeParserHandlesMultipacksAndJunk]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.EngineTests testSizeTargetImageIsFastAndOffMainForBigPhoto]' started.
-2026-12-06 03:43:38.607372+0000 HandyTools[25805:94610] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 03:43:38.718221+0000 HandyTools[25805:97162] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 03:43:42.851732+0000 HandyTools[25805:90660] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 03:43:42.935652+0000 HandyTools[25805:94610] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 03:43:43.589133+0000 HandyTools[25805:94610] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 03:43:51.305794+0000 HandyTools[25805:97162] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 03:43:51.387763+0000 HandyTools[25805:94610] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 03:43:51.560446+0000 HandyTools[25805:92114] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 03:43:53.957495+0000 HandyTools[25805:84801] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.EngineTests testSizeTargetImageIsFastAndOffMainForBigPhoto]' passed (15.577 seconds).
-Test Case '-[HandyToolsTests.EngineTests testSizeTargetImageLandsUnderLimit]' started.
-2026-12-06 03:43:54.240606+0000 HandyTools[25805:84801] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+    t =    13.39s         Checking existence of `"tool-record" Button`
+    t =    13.52s Checking existence of `"tool-record" Button`
+    t =    13.55s Find the "tool-record" Button
+    t =    14.67s Tap "tool-record" Button
+    t =    14.67s     Wait for com.tenzy.toolkit to idle
+    t =    14.67s     Find the "tool-record" Button
+    t =    14.69s     Check for interrupting elements affecting "tool-record" Button
+    t =    14.70s         Wait for com.apple.springboard to idle
+    t =    14.77s     Found 1 interrupting element:
+    t =    14.77s         Find the "“Tenzy” Would Like to Send You Notifications" Alert
+    t =    14.80s "“Tenzy” Would Like to Send You Notifications" Alert from Application 'com.apple.springboard'
+    t =    14.80s     Invoking UI interruption monitors for "“Tenzy” Would Like to Send You Notifications" Alert from Application 'com.apple.springboard'
+    t =    14.80s         Find the "“Tenzy” Would Like to Send You Notifications" Alert
+    t =    14.83s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    14.86s         Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
+    t =    14.90s         Checking existence of `"Allow" Button`
+    t =    14.93s Default interruption handler attempting to dismiss alert by tapping "Allow" Button.
+    t =    14.93s         Tap "Allow" Button
+    t =    14.93s             Wait for com.apple.springboard to idle
+    t =    14.93s             Find the "Allow" Button
+    t =    14.97s             Check for interrupting elements affecting "Allow" Button
+    t =    15.02s             Synthesize event
+    t =    15.36s             Wait for com.apple.springboard to idle
+    t =    15.60s         Waiting 1.0s for Alert to not exist
+    t =    16.61s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    16.61s                 Checking existence of `Alert`
+    t =    16.64s             Checking existence of `Alert`
+    t =    16.66s         Verifying handling...
+    t =    16.68s Confirmed successful handling of interrupting element
+    t =    16.69s     Synthesize event
+    t =    17.00s     Wait for com.tenzy.toolkit to idle
+    t =    17.01s Checking existence of `"reel-make" Button`
+    t =    19.03s Checking existence of `"reel-make" Button`
+    t =    21.06s Checking existence of `"reel-make" Button`
+<unknown>:0: warning: -[HandyToolsUITests.CameraButtonTests testBeatReelRecordsAClipAndCutsAReel] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
+    t =    21.09s Waiting 30.0s for "reel-style-party" Button to exist
+    t =    22.14s     Checking `Expect predicate `existsNoRetry == 1` for object "reel-style-party" Button`
+    t =    22.14s         Checking existence of `"reel-style-party" Button`
+    t =    22.16s Checking existence of `"reel-style-party" Button`
+    t =    22.18s Find the "reel-style-party" Button
