@@ -1,40 +1,40 @@
-2026-12-06 15:34:34.297 xcodebuild[8070:28970] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     2.01s         Setting up automation session
-    t =     7.15s         Wait for com.tenzy.toolkit to idle
-    t =    10.11s Waiting 60.0s for "voice-finish" Any to exist
-    t =    11.15s     Checking `Expect predicate `existsNoRetry == 1` for object "voice-finish" Any`
-    t =    11.15s         Checking existence of `"voice-finish" Any`
-    t =    11.36s Checking existence of `"voice-finish-original" Button`
-    t =    11.41s Tap Button (First Match)
-    t =    11.41s     Wait for com.tenzy.toolkit to idle
-    t =    11.41s     Find the Button (First Match)
-    t =    11.45s     Check for interrupting elements affecting "🐻, Deep" Button
-    t =    11.49s     Synthesize event
-    t =    11.62s         Scroll element to visible
-    t =    11.63s         Find the "🐻, Deep" Button
-    t =    11.69s         Computed hit point {285.16666412353516, 702.83334350585938} after scrolling to visible
-    t =    11.99s     Wait for com.tenzy.toolkit to idle
-    t =    12.04s Waiting 30.0s for "Deep voice" StaticText to exist
-    t =    13.07s     Checking `Expect predicate `existsNoRetry == 1` for object "Deep voice" StaticText`
-    t =    13.07s         Checking existence of `"Deep voice" StaticText`
-    t =    13.16s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' passed (13.549 seconds).
-Test Suite 'PromiseTests' failed at 2026-12-06 15:34:46.791.
-	 Executed 16 tests, with 1 failure (0 unexpected) in 977.297 (977.324) seconds
-Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-06 15:34:46.792.
-	 Executed 16 tests, with 1 failure (0 unexpected) in 977.297 (977.325) seconds
-Test Suite 'Selected tests' failed at 2026-12-06 15:34:46.792.
-	 Executed 16 tests, with 1 failure (0 unexpected) in 977.297 (977.329) seconds
-2026-12-06 15:35:42.085 xcodebuild[8070:28970] [MT] IDETestOperationsObserverDebug: 1069.291 elapsed -- Testing started completed.
-2026-12-06 15:35:42.085 xcodebuild[8070:28970] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-06 15:35:42.085 xcodebuild[8070:28970] [MT] IDETestOperationsObserverDebug: 1069.291 sec, +1069.291 sec -- end
-
-Test session results, code coverage, and logs:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
-
-Failing tests:
-	PromiseTests.testBusinessCardsAutorunSavesTheContact()
-
-** TEST EXECUTE FAILED **
-
-Testing started
+    t =    22.86s     Wait for com.tenzy.toolkit to idle
+    t =    24.86s Find the "smartrun-on-receipts" Switch
+RECEIPTRUN| switch 1 before Test run
+    t =    24.93s Waiting 10.0s for "smartrun-test-receipts" Any to exist
+    t =    25.98s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-test-receipts" Any`
+    t =    25.98s         Checking existence of `"smartrun-test-receipts" Any`
+    t =    26.06s Tap "smartrun-test-receipts" Any
+    t =    26.06s     Wait for com.tenzy.toolkit to idle
+    t =    26.06s     Find the "smartrun-test-receipts" Any
+    t =    26.13s     Check for interrupting elements affecting "smartrun-test-receipts" Button
+    t =    26.25s     Synthesize event
+    t =    26.58s     Wait for com.tenzy.toolkit to idle
+    t =    26.59s Waiting 120.0s for "smartrun-check-receipts" Any to exist
+    t =    27.65s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
+    t =    27.65s         Checking existence of `"smartrun-check-receipts" Any`
+    t =    28.03s         Capturing element debug description
+    t =    28.66s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
+    t =    28.66s         Checking existence of `"smartrun-check-receipts" Any`
+    t =    29.00s         Capturing element debug description
+    t =    29.63s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
+    t =    29.63s         Checking existence of `"smartrun-check-receipts" Any`
+    t =    29.94s         Capturing element debug description
+    t =    30.70s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
+    t =    30.70s         Checking existence of `"smartrun-check-receipts" Any`
+    t =    31.05s         Capturing element debug description
+    t =    31.67s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
+    t =    31.67s         Checking existence of `"smartrun-check-receipts" Any`
+    t =    32.00s         Capturing element debug description
+    t =    32.63s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
+    t =    32.63s         Checking existence of `"smartrun-check-receipts" Any`
+    t =    32.94s         Capturing element debug description
+    t =    33.66s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
+    t =    33.66s         Checking existence of `"smartrun-check-receipts" Any`
+    t =    34.04s         Capturing element debug description
+    t =    34.67s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
+    t =    34.67s         Checking existence of `"smartrun-check-receipts" Any`
+    t =    34.94s         Capturing element debug description
+    t =    35.68s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
+    t =    35.68s         Checking existence of `"smartrun-check-receipts" Any`
+    t =    35.97s         Capturing element debug description
