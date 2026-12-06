@@ -1,40 +1,40 @@
-    t =    52.77s Checking existence of `"table-csv" Button`
-    t =    52.85s Find the "table-csv" Button
-    t =    52.94s Checking existence of `"table-csv" Button`
-    t =    53.00s Find the "table-csv" Button
-    t =    53.09s Checking existence of `"chevron.left" Button`
-    t =    53.11s Find the "chevron.left" Button
-    t =    53.14s Checking existence of `"table-csv" Button`
-    t =    53.20s Find the "table-csv" Button
-    t =    53.30s Checking existence of `"table-finish" Any`
-    t =    53.37s Checking existence of `"table-grid" Any`
-    t =    53.48s Checking existence of `"table-finish" Any`
-    t =    53.54s Checking existence of `"table-grid" Any`
-    t =    53.66s Checking existence of `"table-csv" Button`
-    t =    53.75s Find the "table-csv" Button
-    t =    53.83s Checking existence of `"chevron.left" Button`
-    t =    53.84s Find the "chevron.left" Button
-    t =    53.90s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay]' passed (55.162 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testTappingNearAPhotosEdgePicksThatPhoto]' started.
-    t =     0.00s Start Test at 2026-12-06 08:31:32.464
-    t =     0.07s Set Up
-    t =     0.08s Open com.tenzy.toolkit
-    t =     0.08s     Launch com.tenzy.toolkit
-    t =     0.08s         Terminate com.tenzy.toolkit:32142
-2026-12-06 08:31:35.132 xcodebuild[23359:65026] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 08:31:35.133 xcodebuild[23359:65026] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     5.12s         Setting up automation session
-    t =    11.95s         Wait for com.tenzy.toolkit to idle
-    t =    15.50s Waiting 20.0s for "have-photo" Any to exist
-    t =    16.52s     Checking `Expect predicate `existsNoRetry == 1` for object "have-photo" Any`
-    t =    16.52s         Checking existence of `"have-photo" Any`
-    t =    16.89s Tap "have-photo" Any
-    t =    16.89s     Wait for com.tenzy.toolkit to idle
-    t =    16.92s     Find the "have-photo" Any
-    t =    16.98s     Check for interrupting elements affecting "have-photo" Button
-    t =    17.20s     Synthesize event
-    t =    17.67s     Wait for com.tenzy.toolkit to idle
-    t =    18.15s Waiting 30.0s for "finder-photo" Button to exist
-    t =    19.16s     Checking `Expect predicate `existsNoRetry == 1` for object "finder-photo" Button`
-    t =    19.16s         Checking existence of `"finder-photo" Button`
+    t =    17.75s                     Find the "protect-make" Button
+    t =    17.90s                     Computed hit point {201, 694} after scrolling to visible
+    t =    18.20s                 Wait for com.tenzy.toolkit to idle
+    t =    18.21s             Waiting 5.0s for "protect-noprint" Switch to exist
+    t =    19.27s                 Checking `Expect predicate `existsNoRetry == 1` for object "protect-noprint" Switch`
+    t =    19.27s                     Checking existence of `"protect-noprint" Switch`
+    t =    19.41s             Find the "protect-noprint" Switch
+    t =    19.58s             Swipe up Target Application 'com.tenzy.toolkit'
+    t =    19.59s                 Wait for com.tenzy.toolkit to idle
+    t =    19.59s                 Find the Target Application 'com.tenzy.toolkit'
+    t =    19.66s                 Check for interrupting elements affecting "Tenzy" Application
+    t =    19.72s                 Synthesize event
+    t =    20.17s                 Wait for com.tenzy.toolkit to idle
+    t =    20.86s             Find the "protect-noprint" Switch
+    t =    21.03s             Find the "protect-noprint" Switch
+    t =    21.14s             Find the "protect-noprint" Switch
+    t =    21.43s             Find the "protect-noprint" Switch
+    t =    21.53s             Find the "protect-noprint" Switch
+    t =    21.62s             Tap "protect-noprint" Switch[0.93, 0.50]
+    t =    21.62s                 Wait for com.tenzy.toolkit to idle
+    t =    21.63s                 Find the "protect-noprint" Switch
+    t =    21.68s                 Check for interrupting elements affecting "protect-noprint" Switch
+    t =    21.73s                 Synthesize event
+    t =    21.73s                     Find the "protect-noprint" Switch
+    t =    21.80s                     Find the "protect-noprint" Switch
+    t =    21.87s                     Find the "protect-noprint" Switch
+    t =    22.25s                 Wait for com.tenzy.toolkit to idle
+    t =    23.57s             Find the "protect-noprint" Switch
+    t =    23.70s             Find the "protect-noprint" Switch
+    t =    23.78s             Waiting 5.0s for "protect-run" Button to exist
+    t =    24.81s                 Checking `Expect predicate `existsNoRetry == 1` for object "protect-run" Button`
+    t =    24.81s                     Checking existence of `"protect-run" Button`
+    t =    24.88s             Find the "protect-run" Button
+    t =    24.98s             Tap "protect-run" Button
+    t =    24.98s                 Wait for com.tenzy.toolkit to idle
+    t =    24.98s                 Find the "protect-run" Button
+    t =    25.04s                 Check for interrupting elements affecting "protect-run" Button
+    t =    25.10s                 Synthesize event
+    t =    25.43s                 Wait for com.tenzy.toolkit to idle
+    t =    25.58s             Waiting 30.0s for "protect-checks" Any to exist
