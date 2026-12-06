@@ -936,14 +936,29 @@ final class PromiseTests: XCTestCase {
         let any = app.descendants(matching: .any)
         let on = any["smartrun-on-receipts"].firstMatch
         XCTAssertTrue(on.waitForExistence(timeout: 20), "the autoruns page didn't open")
-        if (on.value as? String) != "1" { on.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap() }
-        // Switching on asks for Photos and then for notifications — two alerts, one after the other (5 Dec: one harmless
-        // tap answered only the first, so the switch never came on). Each harmless tap lets the monitor answer whichever
-        // alert is up; keep going until the switch shows on.
-        let deadline = Date().addingTimeInterval(20)
+        // 6 Dec (failed twice in a row on CI): the first tap could land while the page was still settling, and the old
+        // loop only ever tapped the title after that, so the switch was never tapped again. Now: wait for the page to
+        // settle, answer iPhone's Photos / notifications alerts directly on the home screen, and tap the switch again
+        // only when no alert is up and nothing happened for a while.
+        sleep(3)
+        let sb = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        var lastTap = Date.distantPast
+        let deadline = Date().addingTimeInterval(45)
         while (on.value as? String) != "1" && Date() < deadline {
+            let alert = sb.alerts.firstMatch
+            if alert.exists {
+                if let b = ["Allow", "Allow Full Access", "Allow Access to All Photos", "OK"].first(where: { alert.buttons[$0].exists }) {
+                    alert.buttons[b].tap()
+                }
+                lastTap = Date()
+            } else if Date().timeIntervalSince(lastTap) > 8 {
+                if !on.isHittable { app.swipeUp(velocity: .slow) }
+                on.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
+                lastTap = Date()
+            } else {
+                app.staticTexts["Smart autoruns"].firstMatch.tap()  // lets the interruption monitor answer an in-app alert
+            }
             sleep(1)
-            app.staticTexts["Smart autoruns"].firstMatch.tap()
         }
         XCTAssertEqual(on.value as? String, "1",
                        "the receipts autorun didn't switch on (value \(on.value ?? "nil")) — \(Self.onScreen(app))")
