@@ -1,19 +1,19 @@
 Test Case '-[HandyToolsUITests.PromiseTests testAppleContactCardAlwaysCloses]' started.
-Test Case '-[HandyToolsUITests.PromiseTests testAppleContactCardAlwaysCloses]' passed (97.370 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testAppleContactCardAlwaysCloses]' passed (96.132 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testAudioToolsOfferMyVideos]' started.
-Test Case '-[HandyToolsUITests.PromiseTests testAudioToolsOfferMyVideos]' passed (97.117 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testAudioToolsOfferMyVideos]' passed (89.797 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testBusinessMilesAndPriceListWork]' started.
-Test Case '-[HandyToolsUITests.PromiseTests testBusinessMilesAndPriceListWork]' passed (67.176 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessMilesAndPriceListWork]' passed (43.824 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testBusinessTabShowsOnlyWhenOnAndItsJobsOpen]' started.
-Test Case '-[HandyToolsUITests.PromiseTests testBusinessTabShowsOnlyWhenOnAndItsJobsOpen]' passed (49.340 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessTabShowsOnlyWhenOnAndItsJobsOpen]' passed (29.425 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testDoneStaysWhenTheResultIsScrolled]' started.
-Test Case '-[HandyToolsUITests.PromiseTests testDoneStaysWhenTheResultIsScrolled]' passed (36.233 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testDoneStaysWhenTheResultIsScrolled]' passed (44.436 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testHomeCameraSuggestsWhatToDoWithThePicture]' started.
-Test Case '-[HandyToolsUITests.PromiseTests testHomeCameraSuggestsWhatToDoWithThePicture]' passed (42.027 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHomeCameraSuggestsWhatToDoWithThePicture]' passed (15.381 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOneScreenWithTwelveTools]' started.
-Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOneScreenWithTwelveTools]' passed (24.195 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOneScreenWithTwelveTools]' passed (30.321 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testIDCopyToolsFinishOnTheIDCopyScreen]' started.
-Test Case '-[HandyToolsUITests.PromiseTests testIDCopyToolsFinishOnTheIDCopyScreen]' passed (62.527 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testIDCopyToolsFinishOnTheIDCopyScreen]' passed (70.404 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt]' started.
-Test Case '-[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt]' passed (113.994 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt]' passed (103.452 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testRunFromMyToolsStaysOpenAndComesBack]' started.
