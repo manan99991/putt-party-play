@@ -1,40 +1,40 @@
-    t =    73.90s     Check for interrupting elements affecting "Tenzy" Application
-    t =    74.04s     Synthesize event
-    t =    74.52s     Wait for com.tenzy.toolkit to idle
-    t =    75.24s Checking existence of `"celebrate-make" Button`
-    t =    75.34s Find the "celebrate-make" Button
-    t =    76.44s Tap "celebrate-make" Button
-    t =    76.44s     Wait for com.tenzy.toolkit to idle
-    t =    76.48s     Find the "celebrate-make" Button
-    t =    76.56s     Check for interrupting elements affecting "celebrate-make" Button
-    t =    76.66s     Synthesize event
-    t =    76.99s     Wait for com.tenzy.toolkit to idle
-    t =    77.01s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
-    t =    87.23s Checking existence of `"studio-post" Any`
-    t =    97.41s Checking existence of `"studio-post" Any`
-    t =   107.59s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|30 s and still waiting
-    t =   117.84s Checking existence of `"studio-post" Any`
-    t =   128.02s Checking existence of `"studio-post" Any`
-    t =   138.24s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|61 s and still waiting
-    t =   148.45s Checking existence of `"studio-post" Any`
-    t =   158.78s Checking existence of `"studio-post" Any`
-    t =   168.96s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|found after 92 s
-    t =   169.04s Checking existence of `"video-finish" Any`
-    t =   169.07s Waiting 4.0s for "post-tiktok" Button to exist
-    t =   170.11s     Checking `Expect predicate `existsNoRetry == 1` for object "post-tiktok" Button`
-    t =   170.11s         Checking existence of `"post-tiktok" Button`
-    t =   170.18s Checking existence of `"post-tiktok" Button`
-    t =   170.21s Checking existence of `"post-tiktok" Button`
-    t =   170.26s Find the "post-tiktok" Button
-    t =   171.35s Tap "post-tiktok" Button
-    t =   171.35s     Wait for com.tenzy.toolkit to idle
-    t =   171.35s     Find the "post-tiktok" Button
-    t =   171.38s     Check for interrupting elements affecting "post-tiktok" Button
-    t =   171.46s     Synthesize event
-    t =   171.82s     Wait for com.tenzy.toolkit to idle
-    t =   171.84s Checking existence of `"post-open" Button`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
+2026-12-06 00:18:11.476241+0000 HandyTools[5420:37734] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 00:18:11.496179+0000 HandyTools[5420:37734] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 00:18:11.496294+0000 HandyTools[5420:37734] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 00:18:11.516439+0000 HandyTools[5420:37734] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 00:18:11.516542+0000 HandyTools[5420:37734] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 00:18:11.537256+0000 HandyTools[5420:37734] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 00:18:11.537369+0000 HandyTools[5420:37734] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 00:18:11.560524+0000 HandyTools[5420:37734] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 00:18:11.560637+0000 HandyTools[5420:37734] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 00:18:11.670310+0000 HandyTools[5420:37734] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 00:18:11.671278+0000 HandyTools[5420:37734] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 00:18:12.213301+0000 HandyTools[5420:61540] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 00:18:12.213709+0000 HandyTools[5420:61540] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 00:18:12.214977+0000 HandyTools[5420:61540] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 00:18:12.216687+0000 HandyTools[5420:61540] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 00:18:12.216875+0000 HandyTools[5420:61540] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 00:18:12.217498+0000 HandyTools[5420:61540] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
+2026-12-06 00:18:12.217700+0000 HandyTools[5420:61540] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-06 00:18:12.231558+0000 HandyTools[5420:64785] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+2026-12-06 00:18:13.044629+0000 HandyTools[5420:57583] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 00:18:13.045502+0000 HandyTools[5420:57583] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 00:18:13.625381+0000 HandyTools[5420:61540] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 00:18:13.625585+0000 HandyTools[5420:61540] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 00:18:13.626032+0000 HandyTools[5420:61540] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 00:18:13.626704+0000 HandyTools[5420:61540] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 00:18:13.626795+0000 HandyTools[5420:61540] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 00:18:13.627164+0000 HandyTools[5420:61540] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
+2026-12-06 00:18:13.627294+0000 HandyTools[5420:61540] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-06 00:18:13.647449+0000 HandyTools[5420:65196] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+2026-12-06 00:18:14.356770+0000 HandyTools[5420:49180] [Context] [PREFLIGHTING] context 0x121394f00: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-06 00:18:14.560104+0000 HandyTools[5420:61539] [Unknown process name] CGImageCreateMaskFromAlpha: Unsupported bitsPerComponent (8, must be 8) or bitsPerPixel (16, must be 32)
+2026-12-06 00:18:14.587063+0000 HandyTools[5420:61539] [Unknown process name] CGImageCreateMaskFromAlpha: Unsupported bitsPerComponent (8, must be 8) or bitsPerPixel (16, must be 32)
+2026-12-06 00:18:14.614513+0000 HandyTools[5420:61539] [Unknown process name] CGImageCreateMaskFromAlpha: Unsupported bitsPerComponent (8, must be 8) or bitsPerPixel (16, must be 32)
+2026-12-06 00:18:14.647550+0000 HandyTools[5420:61539] [Unknown process name] CGImageCreateMaskFromAlpha: Unsupported bitsPerComponent (8, must be 8) or bitsPerPixel (16, must be 32)
+2026-12-06 00:18:17.728149+0000 HandyTools[5420:46569] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 00:18:17.966864+0000 HandyTools[5420:57583] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 00:18:17.967579+0000 HandyTools[5420:57583] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 00:18:18.331194+0000 HandyTools[5420:61540] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 00:18:23.095037+0000 HandyTools[5420:61539] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 00:18:23.104315+0000 HandyTools[5420:61539] [] (Fig) signalled err=-12900 at <>:2705
