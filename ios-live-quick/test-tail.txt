@@ -1,40 +1,40 @@
-    t =    16.96s     Find the "guide-tool-scrub" Any
-    t =    17.14s     Check for interrupting elements affecting "guide-tool-scrub" Button
-    t =    17.27s     Synthesize event
-    t =    17.59s     Wait for com.tenzy.toolkit to idle
-    t =    18.16s Waiting 8.0s for "Choose a different photo or video" Button to exist
-    t =    19.23s     Checking `Expect predicate `existsNoRetry == 1` for object "Choose a different photo or video" Button`
-    t =    19.23s         Checking existence of `"Choose a different photo or video" Button`
-    t =    19.41s Tear Down
-Test Case '-[HandyToolsUITests.MultiPhotoTests testAPhotoHandedToTheScrubberShowsUp]' passed (20.024 seconds).
-Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' started.
-    t =     0.00s Start Test at 2026-12-06 06:40:21.064
-    t =     0.07s Set Up
-    t =     0.07s Open com.tenzy.toolkit
-    t =     0.07s     Launch com.tenzy.toolkit
-    t =     0.07s         Terminate com.tenzy.toolkit:87603
-2026-12-06 06:40:22.198 xcodebuild[16412:48772] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 06:40:22.198 xcodebuild[16412:48772] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     2.07s         Setting up automation session
-    t =     8.19s         Wait for com.tenzy.toolkit to idle
-    t =    11.39s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    11.40s Waiting 90.0s for "What would you like to do?" StaticText to exist
-    t =    12.40s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
-    t =    12.41s         Checking existence of `"What would you like to do?" StaticText`
-    t =    17.77s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "goal-"'
-    t =    17.84s Find the Any (Element at index 0)
-    t =    17.94s Find the Any (Element at index 1)
-    t =    18.01s Find the Any (Element at index 2)
-    t =    18.07s Find the Any (Element at index 3)
-    t =    18.12s Find the Any (Element at index 4)
-    t =    18.16s Find the "goal-together" Any
-    t =    18.34s Waiting 10.0s for "goal-together" Button to exist
-    t =    19.36s     Checking `Expect predicate `existsNoRetry == 1` for object "goal-together" Button`
-    t =    19.36s         Checking existence of `"goal-together" Button`
-    t =    19.46s Tap "goal-together" Button
-    t =    19.46s     Wait for com.tenzy.toolkit to idle
-    t =    19.46s     Find the "goal-together" Button
-    t =    19.55s     Check for interrupting elements affecting "goal-together" Button
-    t =    19.68s     Synthesize event
-    t =    19.98s     Wait for com.tenzy.toolkit to idle
-    t =    23.52s Waiting 8.0s for Any (First Match) to exist
+2026-12-06 07:48:28.275398+0000 HandyTools[21984:83536] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 07:48:28.309497+0000 HandyTools[21984:69944] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:8216
+2026-12-06 07:48:28.334526+0000 HandyTools[21984:69944] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 07:48:28.335477+0000 HandyTools[21984:69944] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 07:48:28.352300+0000 HandyTools[21984:69944] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-06 07:48:28.352641+0000 HandyTools[21984:69944] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-06 07:48:28.352757+0000 HandyTools[21984:69944] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-06 07:48:28.352816+0000 HandyTools[21984:69944] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-06 07:48:28.381643+0000 HandyTools[21984:83533] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 07:48:28.381830+0000 HandyTools[21984:83533] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-06 07:48:28.439405+0000 HandyTools[21984:83945] [] (Fig) signalled err=-12482 at <>:125
+2026-12-06 07:48:28.439768+0000 HandyTools[21984:83945] [] (Fig) signalled err=-12482 at <>:125
+Test Case '-[HandyToolsTests.EngineTests testRingtoneStartsOnTheBestPartAndReadsTheSong]' passed (0.306 seconds).
+Test Case '-[HandyToolsTests.EngineTests testRoomMathWhatToBuyAndSavedMeasurements]' started.
+Test Case '-[HandyToolsTests.EngineTests testRoomMathWhatToBuyAndSavedMeasurements]' passed (0.043 seconds).
+Test Case '-[HandyToolsTests.EngineTests testRoutePlanLinksPlacesAndOrders]' started.
+Test Case '-[HandyToolsTests.EngineTests testRoutePlanLinksPlacesAndOrders]' passed (0.041 seconds).
+Test Case '-[HandyToolsTests.EngineTests testRoutePlanNeverGuessesANameAndStaysGraceful]' started.
+Test Case '-[HandyToolsTests.EngineTests testRoutePlanNeverGuessesANameAndStaysGraceful]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.EngineTests testRoutePlanRoutesEmailAndCallTasksToTheRightApp]' started.
+Test Case '-[HandyToolsTests.EngineTests testRoutePlanRoutesEmailAndCallTasksToTheRightApp]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSalePriceAndSplitTheBill]' started.
+Test Case '-[HandyToolsTests.EngineTests testSalePriceAndSplitTheBill]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSavedSignatureRoundTrips]' started.
+Test Case '-[HandyToolsTests.EngineTests testSavedSignatureRoundTrips]' passed (0.949 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScamAnalyzerCatchesClassicsAndClearsNormalText]' started.
+Test Case '-[HandyToolsTests.EngineTests testScamAnalyzerCatchesClassicsAndClearsNormalText]' passed (0.038 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanCleanupProducesDocumentLooks]' started.
+Test Case '-[HandyToolsTests.EngineTests testScanCleanupProducesDocumentLooks]' passed (0.726 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanNonSearchablePDFHasNoText]' started.
+2026-12-06 07:48:30.491691+0000 HandyTools[21984:62323] [] CVPixelBufferCreate returned err -6680. width 640, height 200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.EngineTests testScanNonSearchablePDFHasNoText]' passed (0.197 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanPDFIsSearchableAndKeepsPageCount]' started.
+2026-12-06 07:48:36.619284+0000 HandyTools[21984:82429] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 07:48:37.378001+0000 HandyTools[21984:82429] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 07:48:37.390560+0000 HandyTools[21984:62323] [] CVPixelBufferCreate returned err -6680. width 640, height 200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-06 07:48:37.406263+0000 HandyTools[21984:62323] [] CVPixelBufferCreate returned err -6680. width 640, height 200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.EngineTests testScanPDFIsSearchableAndKeepsPageCount]' passed (6.934 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanPDFUnderLimitKeepsTextLayer]' started.
+2026-12-06 07:48:37.673525+0000 HandyTools[21984:69944] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload

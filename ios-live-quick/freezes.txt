@@ -1,7 +1,0 @@
-SLOW| main thread busy at 06:25:09 (sample 1): 66% busy in: closure #1 in closure #1 in BeatReelView.body.getter
-SLOW| main thread busy at 06:25:35 (sample 2): 61% busy in: closure #5 in BuilderView.homeBody.getter | BuilderView.loadForYou() | static ForYou.gather(now:cal:) | closure #1 in closure #4 in BuilderView.homeBody.getter
-SLOW| main thread busy at 06:30:33 (sample 5): 100% busy in: protocol witness for View.body.getter in conformance BuilderView | closure #1 in FitSteps.body.getter | protocol witness for static View._makeViewList(view:inputs:) in conformance BuilderView | BuilderView.body.getter
-SLOW| main thread busy at 06:31:25 (sample 6): 65% busy in: closure #1 in CameraButton.body.getter | static SampleAssets.photo(_:) | static SampleAssets.drawPhoto(_:) | closure #1 in closure #1 in closure #1 in ComparePanel.body.getter
-SLOW| main thread busy at 06:37:40 (sample 11): 100% busy in: closure #1 in closure #1 in Tuner.start() | Tuner.begin()
-SLOW| main thread busy at 06:38:43 (sample 13): 100% busy in: closure #5 in BuilderView.homeBody.getter | BuilderView.loadForYou() | static ForYou.gather(now:cal:) | static DailyBrief.gather(for:cal:)
-SLOW| main thread busy at 06:40:16 (sample 15): 100% busy in: closure #1 in FitSteps.body.getter | closure #1 in closure #1 in FitSteps.body.getter | protocol witness for static View._makeViewList(view:inputs:) in conformance TenzyMark
