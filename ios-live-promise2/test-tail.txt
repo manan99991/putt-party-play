@@ -1,40 +1,40 @@
-    t =   137.45s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testTableResultStaysOnScreenThroughTheShareSheet]' passed (138.256 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testTextToolsFinishOnTheTextScreen]' started.
-    t =     0.00s Start Test at 2026-12-06 03:23:00.861
-    t =     0.14s Set Up
-    t =     0.15s Open com.tenzy.toolkit
-    t =     0.15s     Launch com.tenzy.toolkit
-    t =     0.15s         Terminate com.tenzy.toolkit:33179
-2026-12-06 03:23:02.400 xcodebuild[5439:22198] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 03:23:02.400 xcodebuild[5439:22198] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     4.24s         Setting up automation session
-    t =    13.51s         Wait for com.tenzy.toolkit to idle
-    t =    19.57s Waiting 60.0s for "text-finish" Any to exist
-    t =    20.59s     Checking `Expect predicate `existsNoRetry == 1` for object "text-finish" Any`
-    t =    20.60s         Checking existence of `"text-finish" Any`
-    t =    20.91s         Capturing element debug description
-    t =    21.61s     Checking `Expect predicate `existsNoRetry == 1` for object "text-finish" Any`
-    t =    21.61s         Checking existence of `"text-finish" Any`
-    t =    21.68s         Capturing element debug description
-    t =    22.63s     Checking `Expect predicate `existsNoRetry == 1` for object "text-finish" Any`
-    t =    22.63s         Checking existence of `"text-finish" Any`
-    t =    22.71s         Capturing element debug description
-    t =    23.64s     Checking `Expect predicate `existsNoRetry == 1` for object "text-finish" Any`
-    t =    23.64s         Checking existence of `"text-finish" Any`
-    t =    23.69s         Capturing element debug description
-    t =    24.63s     Checking `Expect predicate `existsNoRetry == 1` for object "text-finish" Any`
-    t =    24.63s         Checking existence of `"text-finish" Any`
-    t =    24.74s Checking existence of `"text-shorter" Any`
-    t =    24.81s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testTextToolsFinishOnTheTextScreen]' passed (25.220 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testVideoToolsCheckTheirPromiseOnTheFile]' started.
-    t =     0.00s Start Test at 2026-12-06 03:23:26.082
-    t =     0.05s Set Up
-    t =     0.05s Open com.tenzy.toolkit
-    t =     0.05s     Launch com.tenzy.toolkit
-    t =     0.05s         Terminate com.tenzy.toolkit:37470
-2026-12-06 03:23:27.180 xcodebuild[5439:22198] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 03:23:27.180 xcodebuild[5439:22198] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     1.86s         Setting up automation session
-    t =     7.75s         Wait for com.tenzy.toolkit to idle
+    t =    91.99s Find the "category-back" Any
+    t =    92.04s Tap "category-back" Button
+    t =    92.04s     Wait for com.tenzy.toolkit to idle
+    t =    92.05s     Find the "category-back" Button
+    t =    92.09s     Check for interrupting elements affecting "category-back" Button
+    t =    92.17s     Synthesize event
+    t =    92.48s     Wait for com.tenzy.toolkit to idle
+    t =    93.84s Tap "tab-phone" Any
+    t =    93.84s     Wait for com.tenzy.toolkit to idle
+    t =    93.84s     Find the "tab-phone" Any
+    t =    93.93s     Check for interrupting elements affecting "tab-phone" Button
+    t =    94.00s     Synthesize event
+    t =    94.31s     Wait for com.tenzy.toolkit to idle
+    t =    94.70s Waiting 10.0s for "category-page-phone" Any to exist
+    t =    95.71s     Checking `Expect predicate `existsNoRetry == 1` for object "category-page-phone" Any`
+    t =    95.71s         Checking existence of `"category-page-phone" Any`
+    t =    95.74s Find the "home-tool-contacts" Any
+    t =    95.84s Find the "home-tool-light" Any
+    t =    95.92s Tap "home-tool-light" Button
+    t =    95.92s     Wait for com.tenzy.toolkit to idle
+    t =    95.92s     Find the "home-tool-light" Button
+    t =    95.99s     Check for interrupting elements affecting "home-tool-light" Button
+    t =    96.16s     Synthesize event
+    t =    96.47s     Wait for com.tenzy.toolkit to idle
+    t =   101.31s Find the "home-tool-light" Button
+    t =   102.55s     Find the "home-tool-light" Button (retry 1)
+    t =   103.75s     Find the "home-tool-light" Button (retry 2)
+    t =   104.05s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testHomeAndToolsTabsReachEveryTool]' passed (104.806 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHomeCameraTakesAPhotoOrAVideo]' started.
+    t =     0.00s Start Test at 2026-12-06 04:57:42.859
+    t =     0.04s Set Up
+    t =     0.04s Open com.tenzy.toolkit
+    t =     0.04s     Launch com.tenzy.toolkit
+    t =     0.04s         Terminate com.tenzy.toolkit:30630
+2026-12-06 04:57:44.007 xcodebuild[20928:59589] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 04:57:44.007 xcodebuild[20928:59589] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     3.56s         Setting up automation session
+    t =     9.58s         Wait for com.tenzy.toolkit to idle
+    t =    13.12s Waiting 25.0s for "home-camera" Any to exist
