@@ -1,40 +1,40 @@
-    t =   100.54s Swipe up Target Application 'com.tenzy.toolkit'
-    t =   100.54s     Wait for com.tenzy.toolkit to idle
-    t =   100.55s     Find the Target Application 'com.tenzy.toolkit'
-    t =   100.70s     Check for interrupting elements affecting "Tenzy" Application
-    t =   100.77s     Synthesize event
-    t =   101.23s     Wait for com.tenzy.toolkit to idle
-    t =   101.98s Checking existence of `"celebrate-make" Button`
-    t =   102.19s Find the "celebrate-make" Button
-    t =   103.38s Tap "celebrate-make" Button
-    t =   103.38s     Wait for com.tenzy.toolkit to idle
-    t =   103.39s     Find the "celebrate-make" Button
-    t =   103.47s     Check for interrupting elements affecting "celebrate-make" Button
-    t =   103.54s     Synthesize event
-    t =   103.96s     Wait for com.tenzy.toolkit to idle
-    t =   104.24s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
-    t =   114.73s Checking existence of `"studio-post" Any`
-    t =   125.20s Checking existence of `"studio-post" Any`
-    t =   135.62s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|31 s and still waiting
-    t =   145.96s Checking existence of `"studio-post" Any`
-    t =   156.26s Checking existence of `"studio-post" Any`
-    t =   166.52s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|62 s and still waiting
-    t =   176.88s Checking existence of `"studio-post" Any`
-    t =   187.12s Checking existence of `"studio-post" Any`
-    t =   197.36s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|93 s and still waiting
-    t =   207.70s Checking existence of `"studio-post" Any`
-    t =   218.04s Checking existence of `"studio-post" Any`
-    t =   228.26s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|124 s and still waiting
-    t =   238.49s Checking existence of `"studio-post" Any`
-    t =   248.83s Checking existence of `"studio-post" Any`
-    t =   259.10s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|155 s and still waiting
-    t =   269.38s Checking existence of `"studio-post" Any`
-    t =   279.73s Checking existence of `"studio-post" Any`
-    t =   290.23s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|186 s and still waiting
+Test Case '-[HandyToolsTests.AutoParkTests testOnlyTheLastFiveMinutesAreKept]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testRedLightsAndTrafficJamsAreNeverParking]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testRedLightsAndTrafficJamsAreNeverParking]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testRoughFixesAndGlitchesAddNoMiles]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testRoughFixesAndGlitchesAddNoMiles]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testSittingInTheCarThenParkingCountsAfterThreeMinutes]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testSittingInTheCarThenParkingCountsAfterThreeMinutes]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testTheSessionIsLetGoOnlyAtHomeWhenStillAndNotDriving]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testTheSessionIsLetGoOnlyAtHomeWhenStillAndNotDriving]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testTheSpotIsWhereYouGotOut]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testTheSpotIsWhereYouGotOut]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testTheStretchBeforeGPSCountsOnlyBeyondItsUncertainty]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testTheStretchBeforeGPSCountsOnlyBeyondItsUncertainty]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testUndergroundGarageUsesTheEntrance]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testUndergroundGarageUsesTheEntrance]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AutoParkTests testUnsureMotionReadingsAreIgnored]' started.
+Test Case '-[HandyToolsTests.AutoParkTests testUnsureMotionReadingsAreIgnored]' passed (0.001 seconds).
+Test Suite 'AutoParkTests' passed at 2026-12-06 22:31:50.458.
+	 Executed 22 tests, with 0 failures (0 unexpected) in 0.030 (0.050) seconds
+Test Suite 'AutomationGroupsTests' started at 2026-12-06 22:31:50.458.
+Test Case '-[HandyToolsTests.AutomationGroupsTests testAnUnknownReminderFallsBackToItsOpenHint]' started.
+Test Case '-[HandyToolsTests.AutomationGroupsTests testAnUnknownReminderFallsBackToItsOpenHint]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.AutomationGroupsTests testEachToolsRemindersLandInItsGroup]' started.
+Test Case '-[HandyToolsTests.AutomationGroupsTests testEachToolsRemindersLandInItsGroup]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AutomationGroupsTests testEveryIdeaOpensARealTool]' started.
+Test Case '-[HandyToolsTests.AutomationGroupsTests testEveryIdeaOpensARealTool]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AutomationGroupsTests testSwitchOneOnAlwaysFillsTheGrid]' started.
+Test Case '-[HandyToolsTests.AutomationGroupsTests testSwitchOneOnAlwaysFillsTheGrid]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AutomationGroupsTests testTestRunsAndSnoozesAreNotShownAsAutomations]' started.
+Test Case '-[HandyToolsTests.AutomationGroupsTests testTestRunsAndSnoozesAreNotShownAsAutomations]' passed (0.000 seconds).
+Test Suite 'AutomationGroupsTests' passed at 2026-12-06 22:31:50.474.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.006 (0.016) seconds
+Test Suite 'BeatReelTests' started at 2026-12-06 22:31:50.474.
+Test Case '-[HandyToolsTests.BeatReelTests testAPortraitAndALandscapeClipBothFillTheTallFrame]' started.
+Test Case '-[HandyToolsTests.BeatReelTests testAPortraitAndALandscapeClipBothFillTheTallFrame]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.BeatReelTests testAReelIsReallyMade]' started.
+2026-12-06 22:31:50.485257+0000 HandyTools[8627:31972] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 22:31:50.488181+0000 HandyTools[8627:31972] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 22:31:51.290281+0000 HandyTools[8627:52223] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 22:31:51.291340+0000 HandyTools[8627:52223] [] (Fig) signalled err=-12900 at <>:2705
