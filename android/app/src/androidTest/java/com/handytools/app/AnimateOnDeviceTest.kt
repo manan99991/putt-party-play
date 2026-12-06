@@ -56,7 +56,7 @@ class AnimateOnDeviceTest {
     }
 
     private fun check(style: AnimatePlan.Style, count: Int, video: Boolean) {
-        val s = AnimatePlan.Settings(style = style, format = AnimatePlan.format("portrait"))
+        val s = AnimatePlan.Settings(style = style, format = AnimatePlan.format("portrait"), fadeIn = false)   // the opening fade from black is on purpose
         val imgs = photos(count)
         val fractions = if (video) listOf(0.05, 0.35, 0.65, 0.95) else listOf(0.15, 0.5)
         for ((i, f) in fractions.withIndex()) {
