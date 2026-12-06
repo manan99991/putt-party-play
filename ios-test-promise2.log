@@ -1,6 +1,5 @@
 == promise2 (results)
-<unknown>:0: error: -[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame] : Failed to get matching snapshots: Timed out while evaluating UI query.
-Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' failed (299.459 seconds).
-	 Executed 1 test, with 1 failure (0 unexpected) in 299.459 (299.491) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 299.459 (299.492) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 299.459 (299.507) seconds
+Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' passed (161.448 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 161.448 (161.482) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 161.448 (161.490) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 161.448 (161.492) seconds
