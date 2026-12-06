@@ -1,0 +1,2 @@
+SLOW| main thread busy at 02:23:27 (sample 1): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance BuilderView | protocol witness for static View._makeViewList(view:inputs:) in conformance HomeView | protocol witness for static View._makeViewList(view:inputs:) in conformance TenzyTabBar | protocol witness for static View._makeView(view:inputs:) in conformance TenzyBackdrop
+SLOW| main thread busy at 02:29:37 (sample 2): 69% busy in: system code only

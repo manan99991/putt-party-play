@@ -1,40 +1,40 @@
-VIDEOFX| effects: frames 0 screen false status 2 t 0.00 wait AVPlayerWaitingWhileEvaluatingBufferingRateReason err AVFoundationErrorDomain -11800 An unknown error occurred (-12784) under NSOSStatusErrorDomain -12784 log -
-2026-12-06 02:19:43.429895+0000 HandyTools[10549:118097] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22728
-VIDEOFX| effects on screen: frames 0 screen true status 2 t 0.00 wait AVPlayerWaitingWhileEvaluatingBufferingRateReason err AVFoundationErrorDomain -11800 An unknown error occurred (-12784) under NSOSStatusErrorDomain -12784 log -
-VIDEOFX| live works: false on screen: false
-2026-12-06 02:19:43.609793+0000 HandyTools[10549:118040] [] <<<< IQ-Table >>>> signalled err=-16280 at <>:380
-2026-12-06 02:19:43.628078+0000 HandyTools[10549:117637] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 02:19:43.630266+0000 HandyTools[10549:117637] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 02:19:43.632460+0000 HandyTools[10549:117637] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 02:19:43.632828+0000 HandyTools[10549:117637] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 02:19:43.634280+0000 HandyTools[10549:117637] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
-2026-12-06 02:19:43.635101+0000 HandyTools[10549:117637] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-06 02:19:43.651873+0000 HandyTools[10549:118573] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
-2026-12-06 02:19:49.243018+0000 HandyTools[10549:103958] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 02:19:49.756514+0000 HandyTools[10549:44109] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 02:19:49.912329+0000 HandyTools[10549:117637] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 02:19:52.759475+0000 HandyTools[10549:117922] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-VIDEOFX| clip: size (1024.0, 1280.0) seconds 7.0
-2026-12-06 02:19:56.544319+0000 HandyTools[10549:119936] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22728
-2026-12-06 02:19:56.549556+0000 HandyTools[10549:119936] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 02:19:56.549941+0000 HandyTools[10549:119936] [] (Fig) signalled err=-12900 at <>:1250
-VIDEOFX| rendered clip on screen: frames 8 screen true status 1 t 1.50 wait - err - 0 - under - 0 log -
-Test Case '-[HandyToolsTests.VideoFXPlaybackTests testPreviewPlaysWithTheEffectsOn]' passed (31.183 seconds).
-Test Suite 'VideoFXPlaybackTests' passed at 2026-12-06 02:19:58.181.
-	 Executed 1 test, with 0 failures (0 unexpected) in 31.183 (31.185) seconds
-Test Suite 'VideoFXTests' started at 2026-12-06 02:19:58.182.
-Test Case '-[HandyToolsTests.VideoFXTests testAVibeMakesARealVideo]' started.
-2026-12-06 02:19:58.190461+0000 HandyTools[10549:106493] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 02:19:58.191442+0000 HandyTools[10549:119934] [] <<<< VRP >>>> signalled err=-12852 at <>:2588
-2026-12-06 02:19:58.193580+0000 HandyTools[10549:119934] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22728
-2026-12-06 02:19:58.195199+0000 HandyTools[10549:119934] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 02:19:58.195456+0000 HandyTools[10549:119934] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 02:19:58.195541+0000 HandyTools[10549:106493] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 02:19:58.688098+0000 HandyTools[10549:117923] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 02:19:58.688569+0000 HandyTools[10549:117923] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 02:19:58.689828+0000 HandyTools[10549:117923] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 02:19:58.691929+0000 HandyTools[10549:117923] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 02:19:58.692233+0000 HandyTools[10549:117923] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 02:19:58.692998+0000 HandyTools[10549:117923] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
-2026-12-06 02:19:58.693201+0000 HandyTools[10549:117923] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-06 02:19:58.698817+0000 HandyTools[10549:120014] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+    t =    14.83s     Synthesize event
+    t =    15.13s     Wait for com.tenzy.toolkit to idle
+    t =    15.29s Checking existence of `StaticText (First Match)`
+    t =    17.51s Checking existence of `StaticText (First Match)`
+    t =    19.57s Checking existence of `StaticText (First Match)`
+    t =    19.60s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testPriceCheckReadsAShelfPhoto]' passed (21.141 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPrivacyScrubberTakesAPhoto]' started.
+    t =     0.00s Start Test at 2026-12-06 02:29:36.114
+    t =     0.04s Set Up
+    t =     0.04s Open com.tenzy.toolkit
+    t =     0.04s     Launch com.tenzy.toolkit
+    t =     0.04s         Terminate com.tenzy.toolkit:60195
+2026-12-06 02:29:40.215 xcodebuild[9134:31637] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 02:29:40.215 xcodebuild[9134:31637] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     5.31s         Setting up automation session
+    t =    10.84s         Wait for com.tenzy.toolkit to idle
+    t =    14.60s Waiting 30.0s for "tool-camera" Button to exist
+    t =    15.65s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-camera" Button`
+    t =    15.66s         Checking existence of `"tool-camera" Button`
+    t =    16.08s Checking existence of `"tool-camera" Button`
+    t =    16.12s Find the "tool-camera" Button
+    t =    17.43s Tap "tool-camera" Button
+    t =    17.43s     Wait for com.tenzy.toolkit to idle
+    t =    17.43s     Find the "tool-camera" Button
+    t =    17.47s     Check for interrupting elements affecting "tool-camera" Button
+    t =    17.53s     Synthesize event
+    t =    17.85s     Wait for com.tenzy.toolkit to idle
+    t =    17.91s Checking existence of `"Choose a different photo or video" Button`
+    t =    18.06s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testPrivacyScrubberTakesAPhoto]' passed (18.362 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testReadyToSendTakesAPhoto]' started.
+    t =     0.00s Start Test at 2026-12-06 02:29:54.476
+    t =     0.05s Set Up
+    t =     0.05s Open com.tenzy.toolkit
+    t =     0.05s     Launch com.tenzy.toolkit
+    t =     0.05s         Terminate com.tenzy.toolkit:61148
+2026-12-06 02:29:55.593 xcodebuild[9134:31637] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 02:29:55.593 xcodebuild[9134:31637] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.81s         Setting up automation session
