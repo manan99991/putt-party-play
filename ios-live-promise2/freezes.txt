@@ -1,1 +1,0 @@
-SLOW| main thread busy at 01:44:07 (sample 1): 83% busy in: implicit closure #2 in implicit closure #1 in variable initialization expression of HomeCameraView._cam | ProCameraController.__allocating_init() | @objc ProCameraController.init() | ProCameraController.init()
