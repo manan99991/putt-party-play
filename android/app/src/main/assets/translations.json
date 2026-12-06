@@ -24509,16 +24509,6 @@
   "pt": "Redemoinho",
   "zh": "漩涡"
  },
- "Turn photos into a 3D video": {
-  "de": "Fotos in ein 3D-Video verwandeln",
-  "es": "Convierte fotos en un vídeo en 3D",
-  "fr": "Transformer des photos en vidéo 3D",
-  "hi": "फ़ोटो को 3D वीडियो में बदलें",
-  "it": "Trasforma le foto in un video 3D",
-  "ja": "写真を3D動画にする",
-  "pt": "Transforme fotos em um vídeo em 3D",
-  "zh": "把照片变成 3D 视频"
- },
  "Twists into the next photo": {
   "de": "Dreht sich ins nächste Foto",
   "es": "Gira hacia la siguiente foto",
@@ -24598,16 +24588,6 @@
   "ja": "入手：",
   "pt": "Baixar",
   "zh": "获取"
- },
- "Get a video ready for social apps": {
-  "de": "Ein Video für Social Apps vorbereiten",
-  "es": "Prepara un vídeo para redes sociales",
-  "fr": "Préparer une vidéo pour les réseaux sociaux",
-  "hi": "सोशल ऐप्स के लिए वीडियो तैयार करें",
-  "it": "Prepara un video per i social",
-  "ja": "SNS用に動画を準備",
-  "pt": "Prepare um vídeo para as redes sociais",
-  "zh": "为社交应用准备视频"
  },
  "Get the app and come back — your video stays ready. Or keep the video in your videos and post it later.": {
   "de": "Hol dir die App und komm zurück – dein Video bleibt bereit. Oder speichere es in deinen Videos und poste es später.",
@@ -24738,5 +24718,25 @@
   "ja": "アプリが開きませんでした。下のボタンから共有してください。",
   "pt": "O app não abriu — compartilhe pelo botão abaixo.",
   "zh": "该应用未能打开——请用下面的按钮分享。"
+ },
+ "Photos to 3D video": {
+  "de": "Fotos als 3D-Video",
+  "es": "Fotos a vídeo 3D",
+  "fr": "Photos en vidéo 3D",
+  "hi": "फ़ोटो से 3D वीडियो",
+  "it": "Foto in video 3D",
+  "ja": "写真を3D動画に",
+  "pt": "Fotos em vídeo 3D",
+  "zh": "照片转3D视频"
+ },
+ "Post to social apps": {
+  "de": "In sozialen Apps posten",
+  "es": "Publicar en redes",
+  "fr": "Publier sur les réseaux",
+  "hi": "सोशल ऐप्स पर पोस्ट",
+  "it": "Pubblica sui social",
+  "ja": "SNSに投稿",
+  "pt": "Postar nas redes",
+  "zh": "发布到社交应用"
  }
 }

@@ -1,13 +1,14 @@
 import SceneKit
 import UIKit
 import CoreImage
+import Vision
 
 /// Real 3D for Animate (6 Dec, Manan: "We are asking for 3D cube to be rendered like an actual 3D cube, not just the
 /// effect" — and the flipbook "like a hand on top of a stack of cards, the images being flipped"). Each style here is an
 /// actual scene drawn by Apple's 3D renderer on the phone: a camera, lights, soft shadows, solid objects with thickness.
 /// Free, on device, nothing uploaded. The 2D painter keeps every other style until it moves here too.
 final class Stage3D {
-    static func handles(_ s: Animate.Style) -> Bool { [.cube, .flipbook, .cardFlip, .doors, .carousel, .polaroid, .pageTurn, .shatter, .filmStrip, .fold].contains(s) }
+    static func handles(_ s: Animate.Style) -> Bool { [.cube, .flipbook, .cardFlip, .doors, .carousel, .polaroid, .pageTurn, .shatter, .filmStrip, .fold, .pixelate, .blinds, .kenBurns].contains(s) }
 
     let style: Animate.Style
     let images: [UIImage]
@@ -40,8 +41,9 @@ final class Stage3D {
         case .carousel: buildStudio(); buildCarousel()
         case .polaroid: buildPolaroids()
         case .pageTurn: buildAlbum()
-        case .shatter, .fold: buildStudio(); buildCards(); scene.rootNode.addChildNode(shards)
+        case .shatter, .fold, .pixelate, .blinds: buildStudio(); buildCards(); scene.rootNode.addChildNode(shards)
         case .filmStrip: buildStudio(); scene.rootNode.addChildNode(strip)
+        case .kenBurns: scene.background.contents = UIColor.black; scene.rootNode.addChildNode(layers); camera.camera?.wantsDepthOfField = true; camera.camera?.fStop = 4; camera.camera?.fieldOfView = 34; camera.camera?.exposureOffset = 0; camera.camera?.bloomIntensity = 0
         default: buildFlipbook()
         }
     }
@@ -60,6 +62,9 @@ final class Stage3D {
         case .shatter: updateShatter(ph, t: t)
         case .filmStrip: updateFilm(ph, t: t)
         case .fold: updateFold(ph, t: t)
+        case .kenBurns: updatePhoto3D(i, tl: tl)
+        case .pixelate: updateTiles(ph, t: t, cols: 7, slats: false)
+        case .blinds: updateTiles(ph, t: t, cols: 9, slats: true)
         default: updateFlipbook(ph, t: t)
         }
         let img = renderer.snapshot(atTime: t, with: size, antialiasingMode: .multisampling4X)
@@ -749,6 +754,138 @@ final class Stage3D {
             x += cos(a) * pw; z -= sin(a) * pw
         }
         frameCamera(height: h, width: w, extra: 0.2 * sin(.pi * Double(v)), t: t)
+    }
+
+
+    // MARK: Tiles and blinds — the photo is a wall of solid tiles (or slats) that turn over one after another,
+    // each carrying its piece of the next photo on the back.
+
+    private func updateTiles(_ p: Animate.Phase, t: Double, cols: Int, slats: Bool) {
+        let (w, h) = cardSize
+        cardA.childNodes.forEach { $0.removeFromParentNode() }
+        let k: Int, v: Double
+        switch p { case .hold(let kk, _): k = kk; v = 0; case .move(let kk, let vv): k = kk; v = vv }
+        if case .hold = p {
+            // Resting: one whole photo, no seams.
+            let whole = slab(k, w: w, h: h, thick: 0.03); whole.position = SCNVector3(0, Float(h / 2 + 0.02), 0)
+            cardA.addChildNode(whole); frameCamera(height: h, width: w, extra: 0, t: t); return
+        }
+        let rows = slats ? 1 : max(1, Int((Double(cols) * Double(h / w)).rounded()))
+        let tw = w / CGFloat(cols), th = h / CGFloat(rows)
+        let depth = slats ? 0.02 : tw * 0.55
+        let a = photo(k, ratio: w / h), b = photo(min(images.count - 1, k + 1), ratio: w / h)
+        let side = SCNMaterial(); side.diffuse.contents = UIColor(white: 0.12, alpha: 1); side.lightingModel = .physicallyBased; side.roughness.contents = 0.4
+        for r in 0..<rows { for c in 0..<cols {
+            func tile(_ img: UIImage) -> SCNMaterial {
+                let m = SCNMaterial(); m.diffuse.contents = img; m.lightingModel = .physicallyBased; m.roughness.contents = 0.4
+                m.diffuse.contentsTransform = SCNMatrix4Mult(SCNMatrix4MakeScale(1 / Float(cols), 1 / Float(rows), 1),
+                                                             SCNMatrix4MakeTranslation(Float(c) / Float(cols), Float(r) / Float(rows), 0))
+                return m
+            }
+            let box = SCNBox(width: tw * 0.985, height: th * (slats ? 1 : 0.985), length: depth, chamferRadius: slats ? 0.002 : min(0.01, tw * 0.05))
+            box.materials = [tile(a), side, tile(b), side, side, side]
+            let n = SCNNode(geometry: box); n.castsShadow = true
+            // A wave of turns from the top-left corner (left to right for slats).
+            let order = slats ? Double(c) / Double(cols) : (Double(c) + Double(r)) / Double(cols + rows)
+            let q = max(0, min(1, (v * 1.7 - order * 0.7)))
+            let e = Stage3D.ease(q)
+            n.position = SCNVector3(Float(-w / 2 + tw * (CGFloat(c) + 0.5)), Float(h - th * (CGFloat(r) + 0.5) + 0.02), Float(depth / 2) + Float(sin(.pi * q) * (slats ? 0.08 : 0.25)))
+            n.eulerAngles.y = Float(.pi * e)
+            if !slats { n.eulerAngles.x = Float(0.25 * sin(.pi * q)) }
+            cardA.addChildNode(n)
+        } }
+        frameCamera(height: h, width: w, extra: 0.3 * sin(.pi * v), t: t)
+    }
+
+
+    // MARK: Ken Burns as 3D photos — the subject is lifted off its background onto its own layer, and the camera
+    // drifts and pushes in, so the subject separates from the scene behind it (parallax), crossfading photo to photo.
+
+    private let layers = SCNNode()
+    private var photoLayers: [Int: SCNNode] = [:]
+
+    /** The subject cut out (nil when Vision finds none) and the background with the subject's place softly filled. */
+    private static func split(_ img: UIImage) -> (fg: UIImage?, bg: UIImage) {
+        guard let cg = img.cgImage else { return (nil, img) }
+        let req = VNGenerateForegroundInstanceMaskRequest()
+        let handler = VNImageRequestHandler(cgImage: cg)
+        guard (try? handler.perform([req])) != nil, let r = req.results?.first,
+              let maskPB = try? r.generateScaledMaskForImage(forInstances: r.allInstances, from: handler) else { return (nil, img) }
+        let src = CIImage(cgImage: cg), mask = CIImage(cvPixelBuffer: maskPB)
+        let ci = CIContext()
+        // Tiny or near-full masks aren't a subject worth lifting.
+        let cover = mask.applyingFilter("CIAreaAverage", parameters: [kCIInputExtentKey: CIVector(cgRect: mask.extent)])
+        var px = [UInt8](repeating: 0, count: 4)
+        ci.render(cover, toBitmap: &px, rowBytes: 4, bounds: CGRect(x: 0, y: 0, width: 1, height: 1), format: .RGBA8, colorSpace: nil)
+        let share = Double(px[0]) / 255
+        guard share > 0.04, share < 0.8 else { return (nil, img) }
+        let cut = src.applyingFilter("CIBlendWithMask", parameters: [kCIInputBackgroundImageKey: CIImage.empty(), kCIInputMaskImageKey: mask])
+        let wide = mask.applyingFilter("CIMorphologyMaximum", parameters: [kCIInputRadiusKey: max(8, src.extent.width / 60)])
+            .applyingFilter("CIGaussianBlur", parameters: [kCIInputRadiusKey: 12]).cropped(to: src.extent)
+        let blurred = src.clampedToExtent().applyingFilter("CIGaussianBlur", parameters: [kCIInputRadiusKey: src.extent.width / 25]).cropped(to: src.extent)
+        let filled = blurred.applyingFilter("CIBlendWithMask", parameters: [kCIInputBackgroundImageKey: src, kCIInputMaskImageKey: wide])
+        guard let fgCG = ci.createCGImage(cut, from: src.extent, format: .RGBA8, colorSpace: CGColorSpaceCreateDeviceRGB()),
+              let bgCG = ci.createCGImage(filled, from: src.extent) else { return (nil, img) }
+        return (UIImage(cgImage: fgCG), UIImage(cgImage: bgCG))
+    }
+
+    private func photoLayer(_ j: Int, dist: Float) -> SCNNode {
+        if let n = photoLayers[j] { return n }
+        if photoLayers.count > 3, let far = photoLayers.keys.max(by: { abs($0 - j) < abs($1 - j) }) { photoLayers[far]?.removeFromParentNode(); photoLayers[far] = nil }
+        let fa = size.width / size.height
+        let H = 2 * CGFloat(dist) * tan(17 * .pi / 180) * 1.16, W = H * fa
+        let framed = photo(j, ratio: fa, long: 1600)
+        let parts = Stage3D.split(framed)
+        let group = SCNNode()
+        func plane(_ img: UIImage, _ w: CGFloat, _ h: CGFloat, z: Float) -> SCNNode {
+            let p = SCNPlane(width: w, height: h)
+            let m = SCNMaterial(); m.diffuse.contents = img; m.lightingModel = .constant; m.isDoubleSided = false
+            m.transparencyMode = .aOne; m.writesToDepthBuffer = z == 0
+            p.materials = [m]
+            let n = SCNNode(geometry: p); n.position = SCNVector3(0, 0, z); return n
+        }
+        group.addChildNode(plane(parts.bg, W, H, z: 0))
+        if let fg = parts.fg {
+            // The subject floats forward; scaled so it lines up exactly with its place from the starting view.
+            let z: Float = 0.45
+            let s = CGFloat((dist - z) / dist)
+            let f = plane(fg, W * s, H * s, z: z); f.renderingOrder = 5
+            group.addChildNode(f)
+        }
+        layers.addChildNode(group)
+        photoLayers[j] = group
+        return group
+    }
+
+    private func updatePhoto3D(_ i: Int, tl: Animate.Timeline) {
+        let t = Double(i) / Double(tl.fps)
+        let seg = tl.hold + tl.trans
+        let dist: Float = 4
+        let ph = Animate.phase(frame: i, in: tl)
+        let k: Int, v: Double
+        switch ph { case .hold(let kk, _): k = kk; v = 0; case .move(let kk, let vv): k = kk; v = vv }
+        let showing = v > 0 ? [k, min(images.count - 1, k + 1)] : [k]
+        for (j, n) in photoLayers where !showing.contains(j) { n.isHidden = true; _ = j }
+        // Each photo's own camera move over its time on screen: a push in and a sideways drift, alternating direction.
+        func pose(_ j: Int) -> (x: Float, y: Float, d: Float) {
+            let life = Float(max(0, min(1, (t - Double(j) * seg + (j > 0 ? tl.trans : 0)) / (seg + tl.trans))))
+            let dir: Float = j % 2 == 0 ? 1 : -1
+            return (dir * (-0.22 + 0.44 * life), 0.06 * sin(Float(j) * 1.7) * (1 - 2 * life), dist * (1 - 0.14 * life))
+        }
+        let e = Float(Stage3D.ease(v))
+        for j in showing {
+            let n = photoLayer(j, dist: dist)
+            n.isHidden = false
+            // The next photo fades in over this one (drawn after it, a hair in front).
+            n.opacity = j == k ? 1 : CGFloat(e)
+            n.position.z = j == k ? 0 : 0.002
+            n.childNodes.forEach { $0.renderingOrder = (j == k ? 0 : 10) + ($0.position.z > 0.1 ? 5 : 0) }
+        }
+        let a = pose(k), b = pose(min(images.count - 1, k + 1))
+        let x = a.x + (b.x - a.x) * e, y = a.y + (b.y - a.y) * e, d = a.d + (b.d - a.d) * e
+        camera.position = SCNVector3(x, y, d)
+        camera.look(at: SCNVector3(x * 0.35, y * 0.35, 0))
+        camera.camera?.focusDistance = CGFloat(d - 0.45)
     }
 
     // MARK: textures
