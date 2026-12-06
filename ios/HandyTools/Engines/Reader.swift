@@ -112,7 +112,7 @@ enum VoiceList {
     /// The most natural installed voice for a language: enhanced/premium first (what people mean by
     /// "not robotic"), preferring the device's own region, and only falling back to the system
     /// default voice (Samantha etc.) — never a novelty voice like "Bubbles" — if none are downloaded.
-    static func bestVoice(forLanguage lang: String) -> AVSpeechSynthesisVoice? {
+    nonisolated static func bestVoice(forLanguage lang: String) -> AVSpeechSynthesisVoice? {
         let base = String(lang.prefix(2))
         let region = Locale.current.region?.identifier
         let candidates = VoiceList.all.filter { $0.language.hasPrefix(base) }
