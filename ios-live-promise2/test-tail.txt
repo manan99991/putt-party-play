@@ -1,40 +1,40 @@
-    t =    52.70s         Checking existence of `"smartrun-check-receipts" Any`
-    t =    53.93s         Capturing element debug description
-    t =    54.75s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
-    t =    54.89s         Checking existence of `"smartrun-check-receipts" Any`
-    t =    55.58s         Capturing element debug description
-    t =    56.67s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
-    t =    56.67s         Checking existence of `"smartrun-check-receipts" Any`
-    t =    56.74s Tap "smartrun-check-receipts" Any
-    t =    56.74s     Wait for com.tenzy.toolkit to idle
-    t =    56.74s     Find the "smartrun-check-receipts" Any
-    t =    56.82s     Check for interrupting elements affecting "smartrun-check-receipts" Button
-    t =    56.94s     Synthesize event
-    t =    57.27s     Wait for com.tenzy.toolkit to idle
-    t =    57.54s Waiting 10.0s for "smartreceipt-card" Any to exist
-    t =    58.62s     Checking `Expect predicate `existsNoRetry == 1` for object "smartreceipt-card" Any`
-    t =    58.62s         Checking existence of `"smartreceipt-card" Any`
-    t =    58.66s Checking existence of `TextField (First Match)`
-    t =    58.70s Checking existence of `TextField (First Match)`
-    t =    58.73s Waiting 5.0s for "smartreceipts-add" Any to exist
-    t =    59.79s     Checking `Expect predicate `existsNoRetry == 1` for object "smartreceipts-add" Any`
-    t =    59.79s         Checking existence of `"smartreceipts-add" Any`
-    t =    59.82s Tap "smartreceipts-add" Any
-    t =    59.82s     Wait for com.tenzy.toolkit to idle
-    t =    59.82s     Find the "smartreceipts-add" Any
-    t =    59.84s     Check for interrupting elements affecting "smartreceipts-add" Button
-    t =    59.88s     Synthesize event
-    t =    60.18s     Wait for com.tenzy.toolkit to idle
-    t =    60.18s Waiting 5.0s for StaticText (First Match) to exist
-    t =    61.25s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
-    t =    61.25s         Checking existence of `StaticText (First Match)`
-    t =    61.31s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testReceiptsAutorunReadsTodaysReceiptIntoTheSheet]' passed (62.881 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testTableResultStaysOnScreenThroughTheShareSheet]' started.
-    t =     0.00s Start Test at 2026-12-06 10:58:45.417
-    t =     0.11s Set Up
-    t =     0.11s Open com.tenzy.toolkit
-    t =     0.11s     Launch com.tenzy.toolkit
-    t =     0.11s         Terminate com.tenzy.toolkit:36091
-2026-12-06 10:58:59.065 xcodebuild[4776:21387] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 10:58:59.538 xcodebuild[4776:21387] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    17.00s         Tap "welcome-documents" Any
+    t =    17.00s             Wait for com.tenzy.toolkit to idle
+    t =    17.00s             Find the "welcome-documents" Any
+    t =    17.03s             Check for interrupting elements affecting "welcome-documents" Button
+    t =    17.74s             Synthesize event
+    t =    18.10s             Wait for com.tenzy.toolkit to idle
+    t =    19.95s         Tap "welcome-start" Any
+    t =    19.95s             Wait for com.tenzy.toolkit to idle
+    t =    20.07s             Find the "welcome-start" Any
+    t =    20.11s             Check for interrupting elements affecting "welcome-start" Button
+    t =    20.39s             Synthesize event
+    t =    20.69s             Wait for com.tenzy.toolkit to idle
+    t =    21.11s         Waiting 15.0s for "home-tool-pdfsign" Any to exist
+    t =    22.17s             Checking `Expect predicate `existsNoRetry == 1` for object "home-tool-pdfsign" Any`
+    t =    22.17s                 Checking existence of `"home-tool-pdfsign" Any`
+    t =    24.33s         Find the "home-tool-pdfsign" Any
+    t =    24.41s         Checking existence of `"Set up once" StaticText`
+    t =    24.44s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testWelcomeIsOneScreenAndOpensTheChosenTab]' passed (24.761 seconds).
+Test Suite 'PromiseTests' failed at 2026-12-06 11:04:13.525.
+	 Executed 15 tests, with 3 failures (0 unexpected) in 1370.087 (1370.171) seconds
+Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-06 11:04:13.532.
+	 Executed 15 tests, with 3 failures (0 unexpected) in 1370.087 (1370.178) seconds
+Test Suite 'Selected tests' failed at 2026-12-06 11:04:13.532.
+	 Executed 15 tests, with 3 failures (0 unexpected) in 1370.087 (1370.181) seconds
+2026-12-06 11:05:36.007 xcodebuild[4776:21387] [MT] IDETestOperationsObserverDebug: 1488.818 elapsed -- Testing started completed.
+2026-12-06 11:05:36.007 xcodebuild[4776:21387] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-06 11:05:36.007 xcodebuild[4776:21387] [MT] IDETestOperationsObserverDebug: 1488.818 sec, +1488.818 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
+
+Failing tests:
+	PromiseTests.testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame()
+	PromiseTests.testPaperAutorunMakesOneSearchablePDFFromTwoPages()
+	PromiseTests.testTableResultStaysOnScreenThroughTheShareSheet()
+
+** TEST EXECUTE FAILED **
+
+Testing started
