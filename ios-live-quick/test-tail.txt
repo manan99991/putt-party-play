@@ -1,40 +1,40 @@
-    t =    14.33s Waiting 30.0s for "tool-record" Button to exist
-    t =    15.38s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-record" Button`
-    t =    15.38s         Checking existence of `"tool-record" Button`
-    t =    15.94s Checking existence of `"tool-record" Button`
-    t =    16.06s Find the "tool-record" Button
-    t =    17.34s Tap "tool-record" Button
-    t =    17.35s     Wait for com.tenzy.toolkit to idle
-    t =    17.35s     Find the "tool-record" Button
-    t =    17.39s     Check for interrupting elements affecting "tool-record" Button
-    t =    17.44s     Synthesize event
-    t =    17.75s     Wait for com.tenzy.toolkit to idle
-    t =    17.77s Checking existence of `"funny-kind-scratch" Button`
-    t =    19.87s Checking existence of `"funny-kind-scratch" Button`
-    t =    19.92s Waiting 30.0s for "funny-make" Button to exist
-    t =    20.97s     Checking `Expect predicate `existsNoRetry == 1` for object "funny-make" Button`
-    t =    20.97s         Checking existence of `"funny-make" Button`
-    t =    21.07s Checking existence of `"funny-make" Button`
-    t =    21.12s Find the "funny-make" Button
-    t =    22.21s Tap "funny-make" Button
-    t =    22.21s     Wait for com.tenzy.toolkit to idle
-    t =    22.22s     Find the "funny-make" Button
-    t =    22.28s     Check for interrupting elements affecting "funny-make" Button
-    t =    22.36s     Synthesize event
-    t =    22.68s     Wait for com.tenzy.toolkit to idle
-    t =    22.70s Checking existence of `"funny-result" Any`
-WAIT|-[CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]|0 s and still waiting
-    t =    33.17s Checking existence of `"funny-result" Any`
-WAIT|-[CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]|found after 10 s
-    t =    33.28s Tear Down
-Test Case '-[HandyToolsUITests.CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]' passed (34.023 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]' started.
-    t =     0.00s Start Test at 2026-12-06 00:28:13.071
-    t =     0.11s Set Up
-    t =     0.13s Open com.tenzy.toolkit
-    t =     0.13s     Launch com.tenzy.toolkit
-    t =     0.13s         Terminate com.tenzy.toolkit:43014
-2026-12-06 00:28:14.784 xcodebuild[4348:19533] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 00:28:14.788 xcodebuild[4348:19533] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     3.35s         Setting up automation session
-    t =    10.67s         Wait for com.tenzy.toolkit to idle
+Test Case '-[HandyToolsTests.FinishFactsTests testAutoTranscriptionTriesEachOfThePersonsLanguages]' passed (0.234 seconds).
+Test Case '-[HandyToolsTests.FinishFactsTests testBusiestMomentIsWhereTheFramesChangeMost]' started.
+Test Case '-[HandyToolsTests.FinishFactsTests testBusiestMomentIsWhereTheFramesChangeMost]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.FinishFactsTests testEachFinishedScreenIsWhereItsJobLands]' started.
+Test Case '-[HandyToolsTests.FinishFactsTests testEachFinishedScreenIsWhereItsJobLands]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.FinishFactsTests testFinishedJobNotificationSaysWhatCameOut]' started.
+Test Case '-[HandyToolsTests.FinishFactsTests testFinishedJobNotificationSaysWhatCameOut]' passed (0.011 seconds).
+Test Case '-[HandyToolsTests.FinishFactsTests testGIFFactsReadFramesAndLoop]' started.
+Test Case '-[HandyToolsTests.FinishFactsTests testGIFFactsReadFramesAndLoop]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.FinishFactsTests testIDCopyFactsSeeNoLocationInARedrawnPhotoAndCheckTheLimit]' started.
+Test Case '-[HandyToolsTests.FinishFactsTests testIDCopyFactsSeeNoLocationInARedrawnPhotoAndCheckTheLimit]' passed (0.011 seconds).
+Test Case '-[HandyToolsTests.FinishFactsTests testMutingAVideoIsQuickAndKeepsThePicture]' started.
+2026-12-06 01:01:53.137950+0000 HandyTools[4045:45532] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 01:01:53.139936+0000 HandyTools[4045:45532] [] (Fig) signalled err=-12900 at <>:2705
+Test Case '-[HandyToolsTests.FinishFactsTests testMutingAVideoIsQuickAndKeepsThePicture]' passed (2.018 seconds).
+Test Case '-[HandyToolsTests.FinishFactsTests testPDFFactsCountPagesAndSearchableWords]' started.
+Test Case '-[HandyToolsTests.FinishFactsTests testPDFFactsCountPagesAndSearchableWords]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.FinishFactsTests testSampleToneIsAPlayableWav]' started.
+Test Case '-[HandyToolsTests.FinishFactsTests testSampleToneIsAPlayableWav]' passed (0.020 seconds).
+Test Case '-[HandyToolsTests.FinishFactsTests testSpeedingUpKeepsTheVideoAndHalvesTheLength]' started.
+2026-12-06 01:01:55.185856+0000 HandyTools[4045:46080] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 01:01:55.187329+0000 HandyTools[4045:46080] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 01:02:06.824106+0000 HandyTools[4045:44240] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 01:02:06.826789+0000 HandyTools[4045:44240] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 01:02:06.829069+0000 HandyTools[4045:44240] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 01:02:06.838333+0000 HandyTools[4045:44240] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 01:02:06.838483+0000 HandyTools[4045:44240] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 01:02:06.839817+0000 HandyTools[4045:44240] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+Test Case '-[HandyToolsTests.FinishFactsTests testSpeedingUpKeepsTheVideoAndHalvesTheLength]' passed (13.172 seconds).
+Test Case '-[HandyToolsTests.FinishFactsTests testVideoJoinTurnsClipsUprightAndKeepsThemVideos]' started.
+2026-12-06 01:02:08.359501+0000 HandyTools[4045:45532] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 01:02:08.361039+0000 HandyTools[4045:45532] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 01:02:09.461034+0000 HandyTools[4045:45532] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 01:02:09.461909+0000 HandyTools[4045:45532] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 01:02:10.456261+0000 HandyTools[4045:46683] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 01:02:10.456481+0000 HandyTools[4045:46683] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 01:02:10.456953+0000 HandyTools[4045:46683] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 01:02:10.457656+0000 HandyTools[4045:46683] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 01:02:10.457742+0000 HandyTools[4045:46683] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 01:02:10.458162+0000 HandyTools[4045:46683] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048

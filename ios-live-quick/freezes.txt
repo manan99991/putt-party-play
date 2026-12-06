@@ -1,1 +1,0 @@
-SLOW| main thread busy at 00:27:45 (sample 1): 83% busy in: protocol witness for Layout.sizeThatFits(proposal:subviews:cache:) in conformance HandyFlow | HandyFlow.sizeThatFits(proposal:subviews:cache:) | HandyFlow.layout(_:maxW:) | protocol witness for View.body.getter in conformance ToolPage<A>
