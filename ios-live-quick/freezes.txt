@@ -1,1 +1,6 @@
 SLOW| main thread busy at 05:30:55 (sample 2): 55% busy in: system code only
+SLOW| main thread busy at 05:44:24 (sample 6): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance HomeView | protocol witness for ObservableObject.objectWillChange.getter in conformance StoreManager | protocol witness for App.body.getter in conformance TenzyApp | TenzyApp.body.getter
+SLOW| main thread busy at 05:44:44 (sample 7): 100% busy in: closure #1 in FitSteps.body.getter | closure #1 in closure #1 in FitSteps.body.getter | closure #2 in BuilderView.homeBody.getter | BuilderView.homeFace(_:compact:)
+SLOW| main thread busy at 05:45:32 (sample 8): 100% busy in: closure #1 in RestView.soundTile(_:) | closure #1 in closure #1 in RestView.soundTile(_:) | NoisePlayer.toggle(_:) | NoisePlayer.start()
+SLOW| main thread busy at 05:46:15 (sample 9): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance BuilderView | protocol witness for static View._makeViewList(view:inputs:) in conformance HomeView | associated type witness table accessor for View.Body : View in BuilderView | ???
+SLOW| main thread busy at 05:47:23 (sample 10): 54% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance BlockBadge
