@@ -1,6 +1,40 @@
 == promise2 (results)
+Test Case '-[HandyToolsUITests.PromiseTests testBuildTabMakesToolsAndReminders]' passed (41.170 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testCelebrateOffersEveryFestivalAndTypedOnes]' passed (71.863 seconds).
 <unknown>:0: error: -[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame] : Failed to get matching snapshots: Unable to perform work on main run loop, process main thread busy for 30.0s
-Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' failed (324.416 seconds).
-	 Executed 1 test, with 1 failure (0 unexpected) in 324.416 (324.425) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 324.416 (324.434) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 324.416 (324.439) seconds
+Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' failed (405.164 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHomeAndToolsTabsReachEveryTool]' passed (101.164 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHomeCameraTakesAPhotoOrAVideo]' passed (56.035 seconds).
+DIAG| share sheet for keep-share took 6.3 s (opened: true)
+DIAG| share sheet still open after close attempt 1 (keep-share)
+DIAG| after keep-share round 1: Done exists=true hittable=true; button hittable=false
+Test Case '-[HandyToolsUITests.PromiseTests testKeepShareKeepsDone]' passed (63.860 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testMadeCodesAreTestedOnTheFinish]' passed (61.320 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testMyDaySavesFirstThenOffersAShortMessage]' passed (39.562 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testPaperAutorunMakesOneSearchablePDFFromTwoPages]' passed (103.569 seconds).
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:969: error: -[HandyToolsUITests.PromiseTests testReceiptsAutorunReadsTodaysReceiptIntoTheSheet] : XCTAssertTrue failed - Test run didn't find today's receipt photo
+<unknown>:0: error: -[HandyToolsUITests.PromiseTests testReceiptsAutorunReadsTodaysReceiptIntoTheSheet] : Failed to tap "smartrun-check-receipts" Any: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"smartrun-check-receipts" IN identifiers'`, given input App element pid: 27266
+Test Case '-[HandyToolsUITests.PromiseTests testReceiptsAutorunReadsTodaysReceiptIntoTheSheet]' failed (172.723 seconds).
+DIAG| table first cells: ["Role", "Team", "Rate", "Openings", "Project Manager", "Salesforce", "$45", "1"]
+DIAG| share sheet for table-csv took 2.2 s (opened: true)
+DIAG| share sheet still open after close attempt 1 (table-csv)
+DIAG| after table-csv round 1: Done exists=true hittable=true; button hittable=false
+DIAG| share sheet for table-xlsx took 1.2 s (opened: true)
+DIAG| share sheet still open after close attempt 1 (table-xlsx)
+DIAG| share sheet still open after close attempt 2 (table-xlsx)
+DIAG| after table-xlsx round 1: Done exists=true hittable=true; button hittable=true
+DIAG| share sheet for table-csv took 1.2 s (opened: true)
+DIAG| share sheet still open after close attempt 1 (table-csv)
+DIAG| after table-csv round 2: Done exists=true hittable=true; button hittable=false
+DIAG| share sheet for table-xlsx took 2.3 s (opened: true)
+DIAG| share sheet still open after close attempt 1 (table-xlsx)
+DIAG| share sheet still open after close attempt 2 (table-xlsx)
+DIAG| after table-xlsx round 2: Done exists=true hittable=true; button hittable=true
+Test Case '-[HandyToolsUITests.PromiseTests testTableResultStaysOnScreenThroughTheShareSheet]' passed (164.863 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testTextToolsFinishOnTheTextScreen]' passed (80.302 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testVideoToolsCheckTheirPromiseOnTheFile]' passed (84.772 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testWatermarkToolsLetYouTypeYourOwnWords]' passed (50.739 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testWelcomeIsOneScreenAndOpensTheChosenTab]' passed (25.466 seconds).
+	 Executed 15 tests, with 3 failures (0 unexpected) in 1522.572 (1522.633) seconds
+	 Executed 15 tests, with 3 failures (0 unexpected) in 1522.572 (1522.645) seconds
+	 Executed 15 tests, with 3 failures (0 unexpected) in 1522.572 (1522.647) seconds
