@@ -1,40 +1,40 @@
-2026-12-06 02:09:38.916622+0000 HandyTools[10549:58631] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-06 02:09:38.916825+0000 HandyTools[10549:58631] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-06 02:09:38.917186+0000 HandyTools[10549:58631] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-06 02:09:38.918568+0000 HandyTools[10549:58631] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-06 02:09:38.929796+0000 HandyTools[10549:62138] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 02:09:38.929954+0000 HandyTools[10549:62138] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 02:09:39.273656+0000 HandyTools[10549:62249] [] (Fig) signalled err=-12482 at <>:125
-2026-12-06 02:09:39.277964+0000 HandyTools[10549:62249] [] (Fig) signalled err=-12482 at <>:125
-Test Case '-[HandyToolsTests.EngineTests testRingtoneStartsOnTheBestPartAndReadsTheSong]' passed (2.881 seconds).
-Test Case '-[HandyToolsTests.EngineTests testRoomMathWhatToBuyAndSavedMeasurements]' started.
-Test Case '-[HandyToolsTests.EngineTests testRoomMathWhatToBuyAndSavedMeasurements]' passed (0.024 seconds).
-Test Case '-[HandyToolsTests.EngineTests testRoutePlanLinksPlacesAndOrders]' started.
-Test Case '-[HandyToolsTests.EngineTests testRoutePlanLinksPlacesAndOrders]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.EngineTests testRoutePlanNeverGuessesANameAndStaysGraceful]' started.
-Test Case '-[HandyToolsTests.EngineTests testRoutePlanNeverGuessesANameAndStaysGraceful]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.EngineTests testRoutePlanRoutesEmailAndCallTasksToTheRightApp]' started.
-Test Case '-[HandyToolsTests.EngineTests testRoutePlanRoutesEmailAndCallTasksToTheRightApp]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.EngineTests testSalePriceAndSplitTheBill]' started.
-Test Case '-[HandyToolsTests.EngineTests testSalePriceAndSplitTheBill]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.EngineTests testSavedSignatureRoundTrips]' started.
-Test Case '-[HandyToolsTests.EngineTests testSavedSignatureRoundTrips]' passed (0.626 seconds).
-Test Case '-[HandyToolsTests.EngineTests testScamAnalyzerCatchesClassicsAndClearsNormalText]' started.
-Test Case '-[HandyToolsTests.EngineTests testScamAnalyzerCatchesClassicsAndClearsNormalText]' passed (0.058 seconds).
-Test Case '-[HandyToolsTests.EngineTests testScanCleanupProducesDocumentLooks]' started.
-Test Case '-[HandyToolsTests.EngineTests testScanCleanupProducesDocumentLooks]' passed (0.320 seconds).
-Test Case '-[HandyToolsTests.EngineTests testScanNonSearchablePDFHasNoText]' started.
-2026-12-06 02:09:40.524918+0000 HandyTools[10549:35591] [] CVPixelBufferCreate returned err -6680. width 640, height 200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-Test Case '-[HandyToolsTests.EngineTests testScanNonSearchablePDFHasNoText]' passed (0.126 seconds).
-Test Case '-[HandyToolsTests.EngineTests testScanPDFIsSearchableAndKeepsPageCount]' started.
-2026-12-06 02:09:45.795690+0000 HandyTools[10549:35591] [] CVPixelBufferCreate returned err -6680. width 640, height 200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-06 02:09:45.800658+0000 HandyTools[10549:35591] [] CVPixelBufferCreate returned err -6680. width 640, height 200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-Test Case '-[HandyToolsTests.EngineTests testScanPDFIsSearchableAndKeepsPageCount]' passed (5.284 seconds).
-Test Case '-[HandyToolsTests.EngineTests testScanPDFUnderLimitKeepsTextLayer]' started.
-2026-12-06 02:09:49.685175+0000 HandyTools[10549:62219] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 02:09:50.320836+0000 HandyTools[10549:62219] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-06 02:09:56.058405+0000 HandyTools[10549:35591] [] CVPixelBufferCreate returned err -6680. width 1280, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-06 02:09:56.148828+0000 HandyTools[10549:35591] [] CVPixelBufferCreate returned err -6680. width 1280, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-06 02:09:56.237257+0000 HandyTools[10549:35591] [] CVPixelBufferCreate returned err -6680. width 1280, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-06 02:09:56.381911+0000 HandyTools[10549:35591] [] CVPixelBufferCreate returned err -6680. width 1280, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-06 02:09:56.470867+0000 HandyTools[10549:35591] [] CVPixelBufferCreate returned err -6680. width 1280, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+VIDEOFX| effects: frames 0 screen false status 2 t 0.00 wait AVPlayerWaitingWhileEvaluatingBufferingRateReason err AVFoundationErrorDomain -11800 An unknown error occurred (-12784) under NSOSStatusErrorDomain -12784 log -
+2026-12-06 02:19:43.429895+0000 HandyTools[10549:118097] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22728
+VIDEOFX| effects on screen: frames 0 screen true status 2 t 0.00 wait AVPlayerWaitingWhileEvaluatingBufferingRateReason err AVFoundationErrorDomain -11800 An unknown error occurred (-12784) under NSOSStatusErrorDomain -12784 log -
+VIDEOFX| live works: false on screen: false
+2026-12-06 02:19:43.609793+0000 HandyTools[10549:118040] [] <<<< IQ-Table >>>> signalled err=-16280 at <>:380
+2026-12-06 02:19:43.628078+0000 HandyTools[10549:117637] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 02:19:43.630266+0000 HandyTools[10549:117637] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 02:19:43.632460+0000 HandyTools[10549:117637] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 02:19:43.632828+0000 HandyTools[10549:117637] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 02:19:43.634280+0000 HandyTools[10549:117637] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
+2026-12-06 02:19:43.635101+0000 HandyTools[10549:117637] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-06 02:19:43.651873+0000 HandyTools[10549:118573] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+2026-12-06 02:19:49.243018+0000 HandyTools[10549:103958] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 02:19:49.756514+0000 HandyTools[10549:44109] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 02:19:49.912329+0000 HandyTools[10549:117637] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 02:19:52.759475+0000 HandyTools[10549:117922] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+VIDEOFX| clip: size (1024.0, 1280.0) seconds 7.0
+2026-12-06 02:19:56.544319+0000 HandyTools[10549:119936] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22728
+2026-12-06 02:19:56.549556+0000 HandyTools[10549:119936] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 02:19:56.549941+0000 HandyTools[10549:119936] [] (Fig) signalled err=-12900 at <>:1250
+VIDEOFX| rendered clip on screen: frames 8 screen true status 1 t 1.50 wait - err - 0 - under - 0 log -
+Test Case '-[HandyToolsTests.VideoFXPlaybackTests testPreviewPlaysWithTheEffectsOn]' passed (31.183 seconds).
+Test Suite 'VideoFXPlaybackTests' passed at 2026-12-06 02:19:58.181.
+	 Executed 1 test, with 0 failures (0 unexpected) in 31.183 (31.185) seconds
+Test Suite 'VideoFXTests' started at 2026-12-06 02:19:58.182.
+Test Case '-[HandyToolsTests.VideoFXTests testAVibeMakesARealVideo]' started.
+2026-12-06 02:19:58.190461+0000 HandyTools[10549:106493] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 02:19:58.191442+0000 HandyTools[10549:119934] [] <<<< VRP >>>> signalled err=-12852 at <>:2588
+2026-12-06 02:19:58.193580+0000 HandyTools[10549:119934] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22728
+2026-12-06 02:19:58.195199+0000 HandyTools[10549:119934] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 02:19:58.195456+0000 HandyTools[10549:119934] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 02:19:58.195541+0000 HandyTools[10549:106493] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 02:19:58.688098+0000 HandyTools[10549:117923] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 02:19:58.688569+0000 HandyTools[10549:117923] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 02:19:58.689828+0000 HandyTools[10549:117923] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-06 02:19:58.691929+0000 HandyTools[10549:117923] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 02:19:58.692233+0000 HandyTools[10549:117923] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-06 02:19:58.692998+0000 HandyTools[10549:117923] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
+2026-12-06 02:19:58.693201+0000 HandyTools[10549:117923] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-06 02:19:58.698817+0000 HandyTools[10549:120014] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
