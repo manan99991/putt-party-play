@@ -1,40 +1,6 @@
-    t =    20.00s         Find the "settings-watchhow" Button
-    t =    21.15s         Find the "settings-watchhow" Button
-    t =    21.35s         Find the "settings-watchhow" Button
-    t =    21.55s         Tap "settings-watchhow" Button
-    t =    21.55s             Wait for com.tenzy.toolkit to idle
-    t =    21.56s             Find the "settings-watchhow" Button
-    t =    21.65s             Check for interrupting elements affecting "settings-watchhow" Button
-    t =    21.72s             Synthesize event
-    t =    22.07s             Wait for com.tenzy.toolkit to idle
-    t =    22.44s         Waiting 10.0s for "howto-say-what-you-need" Button to exist
-    t =    23.50s             Checking `Expect predicate `existsNoRetry == 1` for object "howto-say-what-you-need" Button`
-    t =    23.50s                 Checking existence of `"howto-say-what-you-need" Button`
-    t =    23.64s         Checking existence of `"howto-set-an-autorun" Button`
-    t =    23.75s         Checking existence of `"howto-got-something" Button`
-    t =    23.87s         Tap "howto-set-an-autorun" Button
-    t =    23.87s             Wait for com.tenzy.toolkit to idle
-    t =    23.88s             Find the "howto-set-an-autorun" Button
-    t =    24.04s             Check for interrupting elements affecting "howto-set-an-autorun" Button
-    t =    24.16s             Synthesize event
-    t =    24.49s             Wait for com.tenzy.toolkit to idle
-    t =    25.74s         Waiting 10.0s for "howto-done" Button to exist
-    t =    26.82s             Checking `Expect predicate `existsNoRetry == 1` for object "howto-done" Button`
-    t =    26.82s                 Checking existence of `"howto-done" Button`
-    t =    30.10s         Tap "howto-done" Button
-    t =    30.10s             Wait for com.tenzy.toolkit to idle
-    t =    30.11s             Find the "howto-done" Button
-    t =    30.31s             Check for interrupting elements affecting "howto-done" Button
-    t =    30.43s             Synthesize event
-    t =    30.77s             Wait for com.tenzy.toolkit to idle
-    t =    31.53s         Waiting 5.0s for "howto-got-something" Button to exist
-    t =    32.56s             Checking `Expect predicate `existsNoRetry == 1` for object "howto-got-something" Button`
-    t =    32.56s                 Checking existence of `"howto-got-something" Button`
-    t =    32.74s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testWatchHowOpensTheFilms]' passed (33.023 seconds).
-Test Suite 'PromiseTests' failed at 2026-12-06 09:19:26.505.
-	 Executed 15 tests, with 2 failures (0 unexpected) in 1179.897 (1179.980) seconds
-Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-06 09:19:26.512.
-	 Executed 15 tests, with 2 failures (0 unexpected) in 1179.897 (1179.987) seconds
-Test Suite 'Selected tests' failed at 2026-12-06 09:19:26.512.
-	 Executed 15 tests, with 2 failures (0 unexpected) in 1179.897 (1179.990) seconds
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.2-arm64-x86_64.xctestrun -destination id=D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34 "-only-testing:HandyToolsUITests/PromiseTests/testReadyToPostMakesATallClipAndSavesIt" "-only-testing:HandyToolsUITests/PromiseTests/testRunFromMyToolsStaysOpenAndComesBack" -resultBundlePath TestResults.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
+
