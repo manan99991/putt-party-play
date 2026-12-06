@@ -1,40 +1,40 @@
-    t =    35.69s     Wait for com.tenzy.toolkit to idle
-    t =    35.70s     Find the Target Application 'com.tenzy.toolkit'
-    t =    35.77s     Check for interrupting elements affecting "Tenzy" Application
-    t =    35.84s     Synthesize event
-    t =    36.28s     Wait for com.tenzy.toolkit to idle
-    t =    38.41s Find the "smartrun-test-readyToPost" Button
-    t =    38.59s Swipe up Target Application 'com.tenzy.toolkit'
-    t =    38.59s     Wait for com.tenzy.toolkit to idle
-    t =    38.60s     Find the Target Application 'com.tenzy.toolkit'
-    t =    38.68s     Check for interrupting elements affecting "Tenzy" Application
-    t =    38.79s     Synthesize event
-    t =    39.23s     Wait for com.tenzy.toolkit to idle
-    t =    41.41s Find the "smartrun-test-readyToPost" Button
-    t =    41.62s Tap "smartrun-test-readyToPost" Button
-    t =    41.62s     Wait for com.tenzy.toolkit to idle
-    t =    41.62s     Find the "smartrun-test-readyToPost" Button
-    t =    41.78s     Check for interrupting elements affecting "smartrun-test-readyToPost" Button
-    t =    42.05s     Synthesize event
-    t =    42.37s     Wait for com.tenzy.toolkit to idle
-    t =    42.69s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    43.10s Checking existence of `"smartruns-note" Any`
-    t =    48.41s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    48.97s Checking existence of `"smartruns-note" Any`
-    t =    54.33s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    54.77s Checking existence of `"smartruns-note" Any`
-    t =    60.10s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    60.59s Checking existence of `"smartruns-note" Any`
-    t =    66.12s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    66.68s Checking existence of `"smartruns-note" Any`
-    t =    71.98s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    72.32s Checking existence of `"smartruns-note" Any`
-    t =    77.63s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    78.16s Checking existence of `"smartruns-note" Any`
-    t =    83.51s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    83.92s Checking existence of `"smartruns-note" Any`
-    t =    89.18s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    89.52s Checking existence of `"smartruns-note" Any`
-    t =    94.81s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    95.12s Checking existence of `"smartruns-note" Any`
-    t =   100.38s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    22.43s Find the "settings-watchhow" Button
+    t =    23.57s Find the "settings-watchhow" Button
+    t =    23.75s Find the "settings-watchhow" Button
+    t =    23.97s Tap "settings-watchhow" Button
+    t =    23.97s     Wait for com.tenzy.toolkit to idle
+    t =    23.97s     Find the "settings-watchhow" Button
+    t =    24.06s     Check for interrupting elements affecting "settings-watchhow" Button
+    t =    24.16s     Synthesize event
+    t =    24.48s     Wait for com.tenzy.toolkit to idle
+    t =    24.75s Waiting 10.0s for "howto-say-what-you-need" Button to exist
+    t =    25.78s     Checking `Expect predicate `existsNoRetry == 1` for object "howto-say-what-you-need" Button`
+    t =    25.78s         Checking existence of `"howto-say-what-you-need" Button`
+    t =    25.97s Checking existence of `"howto-set-an-autorun" Button`
+    t =    26.11s Checking existence of `"howto-got-something" Button`
+    t =    26.22s Tap "howto-set-an-autorun" Button
+    t =    26.22s     Wait for com.tenzy.toolkit to idle
+    t =    26.23s     Find the "howto-set-an-autorun" Button
+    t =    26.37s     Check for interrupting elements affecting "howto-set-an-autorun" Button
+    t =    26.46s     Synthesize event
+    t =    26.79s     Wait for com.tenzy.toolkit to idle
+    t =    28.31s Waiting 10.0s for "howto-done" Button to exist
+    t =    29.38s     Checking `Expect predicate `existsNoRetry == 1` for object "howto-done" Button`
+    t =    29.39s         Checking existence of `"howto-done" Button`
+    t =    32.62s Tap "howto-done" Button
+    t =    32.64s     Wait for com.tenzy.toolkit to idle
+    t =    32.65s     Find the "howto-done" Button
+    t =    32.92s     Check for interrupting elements affecting "howto-done" Button
+    t =    33.09s     Synthesize event
+    t =    33.45s     Wait for com.tenzy.toolkit to idle
+    t =    34.19s Waiting 5.0s for "howto-got-something" Button to exist
+    t =    35.27s     Checking `Expect predicate `existsNoRetry == 1` for object "howto-got-something" Button`
+    t =    35.27s         Checking existence of `"howto-got-something" Button`
+    t =    35.44s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testWatchHowOpensTheFilms]' passed (35.802 seconds).
+Test Suite 'PromiseTests' failed at 2026-12-06 18:16:03.233.
+	 Executed 15 tests, with 1 failure (0 unexpected) in 1126.789 (1126.884) seconds
+Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-06 18:16:03.235.
+	 Executed 15 tests, with 1 failure (0 unexpected) in 1126.789 (1126.887) seconds
+Test Suite 'Selected tests' failed at 2026-12-06 18:16:03.237.
+	 Executed 15 tests, with 1 failure (0 unexpected) in 1126.789 (1126.891) seconds
