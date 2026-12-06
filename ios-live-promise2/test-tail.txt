@@ -1,21 +1,40 @@
-Command line invocation:
-    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.2-arm64-x86_64.xctestrun -destination id=D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34 "-only-testing:HandyToolsUITests/PromiseTests/testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame" -resultBundlePath TestResults.xcresult
-
-Writing result bundle at path:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
-
-2026-12-06 13:46:10.657801+0000 HandyToolsUITests-Runner[64909:184133] [Default] Running tests...
-objc[64909]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.KiTXXs/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x108208398) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.KiTXXs/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10909c310). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
-    t =      nans Interface orientation changed to Portrait
-Test Suite 'Selected tests' started at 2026-12-06 13:46:22.860.
-Test Suite 'HandyToolsUITests.xctest' started at 2026-12-06 13:46:22.864.
-Test Suite 'PromiseTests' started at 2026-12-06 13:46:22.864.
-Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' started.
-    t =     0.01s Start Test at 2026-12-06 13:46:22.872
-    t =     1.17s Set Up
-    t =     1.18s Open com.tenzy.toolkit
-    t =     1.18s     Launch com.tenzy.toolkit
-2026-12-06 13:46:25.838 xcodebuild[63723:181329] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 13:46:25.840 xcodebuild[63723:181329] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    11.58s         Setting up automation session
-    t =    19.77s         Wait for com.tenzy.toolkit to idle
+    t =    71.77s     Synthesize event
+    t =    71.81s         Scroll element to visible
+    t =    71.84s         Find the "smartrun-test-heavyVideos" Button
+    t =    71.99s         Computed hit point {201, 694} after scrolling to visible
+    t =    72.28s     Wait for com.tenzy.toolkit to idle
+    t =    72.33s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    72.62s Checking existence of `"smartruns-note" StaticText`
+    t =    82.85s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    83.06s Checking existence of `"smartruns-note" StaticText`
+    t =    93.26s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    93.48s Checking existence of `"smartruns-note" StaticText`
+    t =   103.80s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   104.27s Checking existence of `"smartruns-note" StaticText`
+    t =   114.81s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   115.22s Checking existence of `"smartruns-note" StaticText`
+    t =   125.46s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   125.93s Checking existence of `"smartruns-note" StaticText`
+    t =   136.19s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   136.46s Checking existence of `"smartruns-note" StaticText`
+    t =   146.80s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   146.99s Checking existence of `"smartruns-note" StaticText`
+    t =   157.23s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   157.40s Checking existence of `"smartruns-note" StaticText`
+    t =   167.60s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   167.80s Checking existence of `"smartruns-note" StaticText`
+    t =   178.01s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   209.13s Checking existence of `"smartrun-check-heavyVideos" Button` (retry 1)
+    t =   240.15s Checking existence of `"smartrun-check-heavyVideos" Button` (retry 2)
+<unknown>:0: error: -[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame] : Failed to get matching snapshots: Unable to perform work on main run loop, process main thread busy for 30.0s
+    t =   404.27s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' failed (405.164 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHomeAndToolsTabsReachEveryTool]' started.
+    t =     0.00s Start Test at 2026-12-06 14:08:48.226
+    t =     0.15s Set Up
+    t =     0.15s Open com.tenzy.toolkit
+    t =     0.15s     Launch com.tenzy.toolkit
+    t =     0.15s         Terminate com.tenzy.toolkit:10105
+2026-12-06 14:08:52.832 xcodebuild[6051:24458] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 14:08:52.833 xcodebuild[6051:24458] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     9.20s         Setting up automation session
