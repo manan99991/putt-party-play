@@ -1,40 +1,40 @@
-    t =     2.19s         Setting up automation session
-    t =     9.78s         Wait for com.tenzy.toolkit to idle
-    t =    12.97s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    12.97s Waiting 90.0s for "What would you like to do?" StaticText to exist
-    t =    14.00s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
-    t =    14.00s         Checking existence of `"What would you like to do?" StaticText`
-    t =    17.35s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "goal-"'
-    t =    17.44s Find the Any (Element at index 0)
-    t =    17.54s Find the Any (Element at index 1)
-    t =    17.61s Find the Any (Element at index 2)
-    t =    17.65s Find the Any (Element at index 3)
-    t =    17.71s Find the Any (Element at index 4)
-    t =    17.77s Find the "goal-together" Any
-    t =    18.01s Waiting 10.0s for "goal-together" Button to exist
-    t =    19.04s     Checking `Expect predicate `existsNoRetry == 1` for object "goal-together" Button`
-    t =    19.04s         Checking existence of `"goal-together" Button`
-    t =    19.28s Tap "goal-together" Button
-    t =    19.28s     Wait for com.tenzy.toolkit to idle
-    t =    19.28s     Find the "goal-together" Button
-    t =    19.44s     Check for interrupting elements affecting "goal-together" Button
-    t =    19.55s     Synthesize event
-    t =    19.86s     Wait for com.tenzy.toolkit to idle
-    t =    23.35s Waiting 8.0s for Any (First Match) to exist
-    t =    24.37s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =    24.37s         Checking existence of `Any (First Match)`
-    t =    24.46s Tap Any (First Match)
-    t =    24.46s     Wait for com.tenzy.toolkit to idle
-    t =    24.47s     Find the Any (First Match)
-    t =    24.55s     Check for interrupting elements affecting "guide-tool-animate" Button
-    t =    24.65s     Synthesize event
-    t =    24.97s     Wait for com.tenzy.toolkit to idle
-    t =    32.12s Checking existence of `Button (First Match)`
-    t =    32.18s Find the Button (First Match)
-    t =    32.25s Tap "BackButton" Button
-    t =    32.25s     Wait for com.tenzy.toolkit to idle
-    t =    32.26s     Find the "BackButton" Button
-    t =    32.31s     Check for interrupting elements affecting "BackButton" Button
-    t =    32.46s     Synthesize event
-    t =    32.79s     Wait for com.tenzy.toolkit to idle
-    t =    34.26s Checking existence of `Button (First Match)`
+Test Case '-[HandyToolsTests.EngineTests testSalePriceAndSplitTheBill]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSavedSignatureRoundTrips]' started.
+2026-12-06 12:18:58.216515+0000 HandyTools[6154:49265] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.EngineTests testSavedSignatureRoundTrips]' passed (0.749 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScamAnalyzerCatchesClassicsAndClearsNormalText]' started.
+2026-12-06 12:18:58.343444+0000 HandyTools[6154:47655] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.EngineTests testScamAnalyzerCatchesClassicsAndClearsNormalText]' passed (0.031 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanCleanupProducesDocumentLooks]' started.
+Test Case '-[HandyToolsTests.EngineTests testScanCleanupProducesDocumentLooks]' passed (0.244 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanNonSearchablePDFHasNoText]' started.
+2026-12-06 12:18:58.713681+0000 HandyTools[6154:23925] [] CVPixelBufferCreate returned err -6680. width 640, height 200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.EngineTests testScanNonSearchablePDFHasNoText]' passed (0.112 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanPDFIsSearchableAndKeepsPageCount]' started.
+2026-12-06 12:18:59.000628+0000 HandyTools[6154:48322] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 12:18:59.461533+0000 HandyTools[6154:48322] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 12:19:04.902166+0000 HandyTools[6154:23925] [] CVPixelBufferCreate returned err -6680. width 640, height 200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-06 12:19:04.907069+0000 HandyTools[6154:23925] [] CVPixelBufferCreate returned err -6680. width 640, height 200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.EngineTests testScanPDFIsSearchableAndKeepsPageCount]' passed (6.215 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanPDFUnderLimitKeepsTextLayer]' started.
+2026-12-06 12:19:15.810783+0000 HandyTools[6154:23925] [] CVPixelBufferCreate returned err -6680. width 1280, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-06 12:19:15.884258+0000 HandyTools[6154:23925] [] CVPixelBufferCreate returned err -6680. width 1280, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-06 12:19:15.959371+0000 HandyTools[6154:23925] [] CVPixelBufferCreate returned err -6680. width 1280, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-06 12:19:16.061873+0000 HandyTools[6154:23925] [] CVPixelBufferCreate returned err -6680. width 1280, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-06 12:19:16.137044+0000 HandyTools[6154:23925] [] CVPixelBufferCreate returned err -6680. width 1280, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-06 12:19:16.249000+0000 HandyTools[6154:23925] [] CVPixelBufferCreate returned err -6680. width 1280, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-06 12:19:16.349598+0000 HandyTools[6154:23925] [] CVPixelBufferCreate returned err -6680. width 1120, height 1400, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-06 12:19:16.433297+0000 HandyTools[6154:23925] [] CVPixelBufferCreate returned err -6680. width 1120, height 1400, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-06 12:19:16.492098+0000 HandyTools[6154:23925] [] CVPixelBufferCreate returned err -6680. width 1120, height 1400, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-06 12:19:16.545499+0000 HandyTools[6154:23925] [] CVPixelBufferCreate returned err -6680. width 960, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-06 12:19:16.602574+0000 HandyTools[6154:23925] [] CVPixelBufferCreate returned err -6680. width 960, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-06 12:19:16.652326+0000 HandyTools[6154:23925] [] CVPixelBufferCreate returned err -6680. width 960, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-06 12:19:16.699329+0000 HandyTools[6154:23925] [] CVPixelBufferCreate returned err -6680. width 800, height 1000, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-06 12:19:16.734014+0000 HandyTools[6154:23925] [] CVPixelBufferCreate returned err -6680. width 800, height 1000, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-06 12:19:16.768707+0000 HandyTools[6154:23925] [] CVPixelBufferCreate returned err -6680. width 800, height 1000, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.EngineTests testScanPDFUnderLimitKeepsTextLayer]' passed (11.907 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanRotationKeepsStampsAndInkInPlace]' started.
+Test Case '-[HandyToolsTests.EngineTests testScanRotationKeepsStampsAndInkInPlace]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanSplitRangesAndEveryPage]' started.
+Test Case '-[HandyToolsTests.EngineTests testScanSplitRangesAndEveryPage]' passed (0.066 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSceneComposerSpeaksConcretely]' started.

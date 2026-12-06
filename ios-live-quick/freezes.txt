@@ -1,3 +1,0 @@
-SLOW| main thread busy at 09:29:20 (sample 2): 86% busy in: closure #1 in ScrubView.canvas(_:)
-SLOW| main thread busy at 09:36:50 (sample 4): 100% busy in: closure #1 in closure #1 in closure #1 in FitSteps.body.getter | protocol witness for static View._makeViewList(view:inputs:) in conformance ToolDestination | protocol witness for View.body.getter in conformance HaveTile | HaveTile.body.getter
-SLOW| main thread busy at 09:37:52 (sample 5): 97% busy in: closure #1 in closure #4 in BuilderView.homeBody.getter | BuilderView.loadForYou() | static ForYou.gather(now:cal:) | static DailyBrief.gather(for:cal:)
