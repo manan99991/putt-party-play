@@ -1,40 +1,40 @@
-    t =    74.72s     Wait for com.tenzy.toolkit to idle
-    t =    74.72s     Find the "goal-doc" Button
-    t =    74.88s     Check for interrupting elements affecting "goal-doc" Button
-    t =    74.99s     Synthesize event
-    t =    75.29s     Wait for com.tenzy.toolkit to idle
-    t =    78.72s Waiting 8.0s for Any (First Match) to exist
-    t =    79.75s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =    79.75s         Checking existence of `Any (First Match)`
-    t =    79.84s Tap Any (First Match)
-    t =    79.84s     Wait for com.tenzy.toolkit to idle
-    t =    79.84s     Find the Any (First Match)
-    t =    79.98s     Check for interrupting elements affecting "guide-tool-scan" Button
-    t =    80.08s     Synthesize event
-    t =    80.38s     Wait for com.tenzy.toolkit to idle
-    t =    86.87s Checking existence of `Button (First Match)`
-    t =    86.91s Find the Button (First Match)
-    t =    87.00s Tap "BackButton" Button
-    t =    87.00s     Wait for com.tenzy.toolkit to idle
-    t =    87.00s     Find the "BackButton" Button
-    t =    87.03s     Check for interrupting elements affecting "BackButton" Button
-    t =    87.14s     Synthesize event
-    t =    87.46s     Wait for com.tenzy.toolkit to idle
-    t =    88.87s Checking existence of `Button (First Match)`
-    t =    88.89s Find the Button (First Match)
-    t =    88.94s Tap "BackButton" Button
-    t =    88.94s     Wait for com.tenzy.toolkit to idle
-    t =    88.95s     Find the "BackButton" Button
-    t =    88.98s     Check for interrupting elements affecting "BackButton" Button
-    t =    89.04s     Synthesize event
-    t =    89.36s     Wait for com.tenzy.toolkit to idle
-    t =    90.69s Find the "goal-read" Any
-    t =    90.90s Waiting 10.0s for "goal-read" Button to exist
-    t =    91.95s     Checking `Expect predicate `existsNoRetry == 1` for object "goal-read" Button`
-    t =    91.95s         Checking existence of `"goal-read" Button`
-    t =    92.13s Tap "goal-read" Button
-    t =    92.13s     Wait for com.tenzy.toolkit to idle
-    t =    92.13s     Find the "goal-read" Button
-    t =    92.29s     Check for interrupting elements affecting "goal-read" Button
-    t =    92.38s     Synthesize event
-    t =    92.69s     Wait for com.tenzy.toolkit to idle
+2026-12-06 03:43:36.049709+0000 HandyTools[25805:71223] [] CVPixelBufferCreate returned err -6680. width 800, height 1000, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.EngineTests testScanPDFUnderLimitKeepsTextLayer]' passed (10.850 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanRotationKeepsStampsAndInkInPlace]' started.
+Test Case '-[HandyToolsTests.EngineTests testScanRotationKeepsStampsAndInkInPlace]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanSplitRangesAndEveryPage]' started.
+Test Case '-[HandyToolsTests.EngineTests testScanSplitRangesAndEveryPage]' passed (0.050 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSceneComposerSpeaksConcretely]' started.
+2026-12-06 03:43:36.544895+0000 HandyTools[25805:97162] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 03:43:36.613536+0000 HandyTools[25805:92114] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 03:43:36.674028+0000 HandyTools[25805:97162] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 03:43:37.652233+0000 HandyTools[25805:92114] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.EngineTests testSceneComposerSpeaksConcretely]' passed (1.892 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScrubberBlocksPixelsAndDropsMetadata]' started.
+2026-12-06 03:43:38.192100+0000 HandyTools[25805:71223] [] CVPixelBufferCreate returned err -6680. width 400, height 300, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.EngineTests testScrubberBlocksPixelsAndDropsMetadata]' passed (0.134 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScrubberClassifiesPersonalTextForAutoHiding]' started.
+Test Case '-[HandyToolsTests.EngineTests testScrubberClassifiesPersonalTextForAutoHiding]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSearchRanksTheObviousToolFirst]' started.
+Test Case '-[HandyToolsTests.EngineTests testSearchRanksTheObviousToolFirst]' passed (0.326 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSensorMathConversions]' started.
+Test Case '-[HandyToolsTests.EngineTests testSensorMathConversions]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.EngineTests testShutterLabelNeverTrapsOnInvalidExposure]' started.
+Test Case '-[HandyToolsTests.EngineTests testShutterLabelNeverTrapsOnInvalidExposure]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSignPDFStampsAndKeepsOriginalText]' started.
+Test Case '-[HandyToolsTests.EngineTests testSignPDFStampsAndKeepsOriginalText]' passed (0.037 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSizeParserHandlesMultipacksAndJunk]' started.
+Test Case '-[HandyToolsTests.EngineTests testSizeParserHandlesMultipacksAndJunk]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetImageIsFastAndOffMainForBigPhoto]' started.
+2026-12-06 03:43:38.607372+0000 HandyTools[25805:94610] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 03:43:38.718221+0000 HandyTools[25805:97162] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 03:43:42.851732+0000 HandyTools[25805:90660] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 03:43:42.935652+0000 HandyTools[25805:94610] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 03:43:43.589133+0000 HandyTools[25805:94610] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 03:43:51.305794+0000 HandyTools[25805:97162] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 03:43:51.387763+0000 HandyTools[25805:94610] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 03:43:51.560446+0000 HandyTools[25805:92114] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-06 03:43:53.957495+0000 HandyTools[25805:84801] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetImageIsFastAndOffMainForBigPhoto]' passed (15.577 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetImageLandsUnderLimit]' started.
+2026-12-06 03:43:54.240606+0000 HandyTools[25805:84801] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
