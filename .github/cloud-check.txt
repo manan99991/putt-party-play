@@ -1,1 +1,2 @@
 HandyToolsTests/EngineTests/testAnimateRendersEveryStyleAtTheRealFormat
+HandyToolsTests/Animate3DTests
