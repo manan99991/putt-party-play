@@ -1,6 +1,40 @@
-Command line invocation:
-    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.2-arm64-x86_64.xctestrun -destination id=D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34 "-only-testing:HandyToolsUITests/PromiseTests/testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame" -resultBundlePath TestResults.xcresult
-
-Writing result bundle at path:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
-
+    t =    57.98s         Find the "smartrun-test-heavyVideos" Button
+    t =    58.11s         Computed hit point {201, 694} after scrolling to visible
+    t =    58.42s     Wait for com.tenzy.toolkit to idle
+    t =    58.44s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    58.63s Checking existence of `"smartruns-note" StaticText`
+    t =    68.91s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    69.10s Checking existence of `"smartruns-note" StaticText`
+    t =    79.40s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    79.73s Checking existence of `"smartruns-note" StaticText`
+    t =    90.19s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =    90.55s Checking existence of `"smartruns-note" StaticText`
+    t =   100.78s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   101.02s Checking existence of `"smartruns-note" StaticText`
+    t =   111.22s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   111.40s Checking existence of `"smartruns-note" StaticText`
+    t =   121.63s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   121.82s Checking existence of `"smartruns-note" StaticText`
+    t =   132.08s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   132.31s Checking existence of `"smartruns-note" StaticText`
+    t =   142.51s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   142.72s Checking existence of `"smartruns-note" StaticText`
+    t =   153.02s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   153.39s Checking existence of `"smartruns-note" StaticText`
+    t =   163.73s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   163.95s Checking existence of `"smartruns-note" StaticText`
+    t =   174.19s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   174.41s Checking existence of `"smartruns-note" StaticText`
+    t =   184.72s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   184.93s Checking existence of `"smartruns-note" StaticText`
+    t =   195.16s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   195.59s Checking existence of `"smartruns-note" StaticText`
+    t =   205.81s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   206.03s Checking existence of `"smartruns-note" StaticText`
+    t =   216.27s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   216.65s Checking existence of `"smartruns-note" StaticText`
+    t =   226.91s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   227.15s Checking existence of `"smartruns-note" StaticText`
+    t =   237.39s Checking existence of `"smartrun-check-heavyVideos" Button`
+    t =   268.46s Checking existence of `"smartrun-check-heavyVideos" Button` (retry 1)
+    t =   299.50s Checking existence of `"smartrun-check-heavyVideos" Button` (retry 2)
