@@ -1,3 +1,30 @@
 [
-
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "5E6266F3-6384-4A2F-B981-65275A226D14.txt",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "Complete Issue Description.txt"
+      }
+    ],
+    "testIdentifier" : "InvoiceTests/testThePDFHoldsWhatWasTyped()",
+    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsTests/InvoiceTests/testThePDFHoldsWhatWasTyped"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "E73C6508-7475-4D5F-B453-44A7DF0BAF5F.txt",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "Complete Issue Description.txt"
+      }
+    ],
+    "testIdentifier" : "SmartInvoicesTests/testTheReminderQuotesTheInvoiceExactly()",
+    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsTests/SmartInvoicesTests/testTheReminderQuotesTheInvoiceExactly"
+  }
 ]

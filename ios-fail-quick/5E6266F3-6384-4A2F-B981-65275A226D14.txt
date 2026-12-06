@@ -1,0 +1,15 @@
+XCTAssertTrue failed - the PDF is missing "INVOICE". It reads: RECHNUNG
+INV-0001 · Nov 23, 2026
+VON
+Rivera Home Repair
+RECHNUNG AN
+Jordan Lee
+14 Maple Ave
+Beschreibung Menge Preis Betrag
+Fix kitchen faucet 1 $120.00 $120.00
+Replacement cartridge 2 $18.50 $37.00
+Zwischensumme $157.00
+Steuer (10%) $15.70
+Gesamt $172.70
+NOTIZEN
+Thank you
