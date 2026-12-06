@@ -1,40 +1,40 @@
-2026-12-06 12:29:16.019784+0000 HandyTools[6154:96659] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-06 12:29:16.020753+0000 HandyTools[6154:110713] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 12:29:16.022646+0000 HandyTools[6154:110713] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 12:29:16.049019+0000 HandyTools[6154:112030] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
-2026-12-06 12:29:17.305849+0000 HandyTools[6154:94680] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-06 12:29:17.306065+0000 HandyTools[6154:94680] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-06 12:29:17.306201+0000 HandyTools[6154:94680] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-06 12:29:17.306310+0000 HandyTools[6154:94680] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-06 12:29:17.319414+0000 HandyTools[6154:94680] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 12:29:17.319702+0000 HandyTools[6154:94680] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 12:29:17.327780+0000 HandyTools[6154:94680] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 12:29:17.328014+0000 HandyTools[6154:94680] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 12:29:17.338974+0000 HandyTools[6154:110316] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 12:29:17.339120+0000 HandyTools[6154:110316] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 12:29:17.339712+0000 HandyTools[6154:110316] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 12:29:17.339913+0000 HandyTools[6154:110316] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 12:29:17.364458+0000 HandyTools[6154:96659] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:8216
-VIDEOFX|studio-music|0.148 0.149 0.145 0.191 0.276 0.269 0.275 0.253 0.163
-2026-12-06 12:29:17.382000+0000 HandyTools[6154:110320] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 12:29:17.382599+0000 HandyTools[6154:110320] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 12:29:17.383349+0000 HandyTools[6154:110320] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 12:29:17.384248+0000 HandyTools[6154:110320] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 12:29:17.384340+0000 HandyTools[6154:110320] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 12:29:17.385113+0000 HandyTools[6154:110320] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-06 12:29:17.398720+0000 HandyTools[6154:112082] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
-2026-12-06 12:29:18.891186+0000 HandyTools[6154:94680] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 12:29:18.891463+0000 HandyTools[6154:94680] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 12:29:18.892818+0000 HandyTools[6154:94680] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 12:29:18.892898+0000 HandyTools[6154:94680] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 12:29:18.904081+0000 HandyTools[6154:94680] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-06 12:29:18.904186+0000 HandyTools[6154:94680] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-06 12:29:18.904258+0000 HandyTools[6154:94680] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-06 12:29:18.904301+0000 HandyTools[6154:94680] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-06 12:29:18.905032+0000 HandyTools[6154:94680] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-06 12:29:18.905694+0000 HandyTools[6154:94680] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 12:29:18.905776+0000 HandyTools[6154:94680] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-06 12:29:18.906626+0000 HandyTools[6154:94680] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-06 12:29:18.907375+0000 HandyTools[6154:110713] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 12:29:18.907442+0000 HandyTools[6154:110713] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-06 12:29:18.924078+0000 HandyTools[6154:112110] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+    t =    71.65s     Wait for com.tenzy.toolkit to idle
+    t =    71.66s     Find the "fx-tab-background" Button
+    t =    71.69s     Check for interrupting elements affecting "fx-tab-background" Button
+    t =    71.77s     Synthesize event
+    t =    72.09s     Wait for com.tenzy.toolkit to idle
+    t =    72.10s Waiting 10.0s for "fx-background-photo" Any to exist
+    t =    73.15s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-background-photo" Any`
+    t =    73.15s         Checking existence of `"fx-background-photo" Any`
+    t =    73.30s Waiting 4.0s for "celebrate-make" Button to exist
+    t =    74.34s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-make" Button`
+    t =    74.34s         Checking existence of `"celebrate-make" Button`
+    t =    74.42s Checking existence of `"celebrate-make" Button`
+    t =    74.46s Checking existence of `"celebrate-make" Button`
+    t =    74.50s Find the "celebrate-make" Button
+    t =    74.57s Find the "celebrate-make" Button
+    t =    74.61s Find the Window (First Match)
+    t =    74.62s Swipe up Target Application 'com.tenzy.toolkit'
+    t =    74.62s     Wait for com.tenzy.toolkit to idle
+    t =    74.62s     Find the Target Application 'com.tenzy.toolkit'
+    t =    74.66s     Check for interrupting elements affecting "Tenzy" Application
+    t =    74.70s     Synthesize event
+    t =    75.14s     Wait for com.tenzy.toolkit to idle
+    t =    75.85s Checking existence of `"celebrate-make" Button`
+    t =    75.89s Find the "celebrate-make" Button
+    t =    77.00s Tap "celebrate-make" Button
+    t =    77.00s     Wait for com.tenzy.toolkit to idle
+    t =    77.12s     Find the "celebrate-make" Button
+    t =    77.19s     Check for interrupting elements affecting "celebrate-make" Button
+    t =    77.26s     Synthesize event
+    t =    77.60s     Wait for com.tenzy.toolkit to idle
+    t =    77.63s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
+    t =    87.92s Checking existence of `"studio-post" Any`
+    t =    98.13s Checking existence of `"studio-post" Any`
+    t =   108.31s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|30 s and still waiting
+    t =   118.56s Checking existence of `"studio-post" Any`
+    t =   128.69s Checking existence of `"studio-post" Any`
+    t =   138.83s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|61 s and still waiting
