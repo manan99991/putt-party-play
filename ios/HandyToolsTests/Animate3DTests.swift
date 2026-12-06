@@ -80,4 +80,16 @@ final class Animate3DTests: XCTestCase {
     func testPixelateIsAWallOfTurningTiles() async throws { try await check(.pixelate, count: 4, format: "portrait") }
     func testTheBlindsAreRealSlats() async throws { try await check(.blinds, count: 4, format: "portrait") }
     func testKenBurnsIsA3DPhoto() async throws { try await check(.kenBurns, count: 4, format: "portrait") }
+    func testCrossfadeDissolvesThroughDepth() async throws { try await check(.crossfade, count: 4, format: "portrait") }
+    func testLightLeakBurnsAcross() async throws { try await check(.lightLeak, count: 4, format: "portrait") }
+    func testWhooshFliesDownATunnel() async throws { try await check(.whoosh, count: 4, format: "portrait") }
+    func testBeatZoomPunchesThrough() async throws { try await check(.zoomPulse, count: 4, format: "portrait") }
+    func testSlidePushesCardsAcrossAStage() async throws { try await check(.slide, count: 4, format: "portrait") }
+    func testRippleIsRealWater() async throws { try await check(.ripple, count: 4, format: "portrait") }
+    func testSwirlIsAVortex() async throws { try await check(.swirl, count: 4, format: "portrait") }
+    func testIrisOpensWithAGlowingRim() async throws { try await check(.iris, count: 4, format: "portrait") }
+    func testHeartOpensWithAGlowingRim() async throws { try await check(.heart, count: 4, format: "portrait") }
+    func testDustCrumblesIntoSpecks() async throws { try await check(.dust, count: 4, format: "portrait") }
+    func testGlitchTearsIntoSlices() async throws { try await check(.glitch, count: 4, format: "portrait") }
+    func testScannerIsARealFlatbed() async throws { try await check(.copyMachine, count: 4, format: "portrait") }
 }

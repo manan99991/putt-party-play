@@ -8,7 +8,7 @@ import Vision
 /// actual scene drawn by Apple's 3D renderer on the phone: a camera, lights, soft shadows, solid objects with thickness.
 /// Free, on device, nothing uploaded. The 2D painter keeps every other style until it moves here too.
 final class Stage3D {
-    static func handles(_ s: Animate.Style) -> Bool { [.cube, .flipbook, .cardFlip, .doors, .carousel, .polaroid, .pageTurn, .shatter, .filmStrip, .fold, .pixelate, .blinds, .kenBurns].contains(s) }
+    static func handles(_ s: Animate.Style) -> Bool { [.cube, .flipbook, .cardFlip, .doors, .carousel, .polaroid, .pageTurn, .shatter, .filmStrip, .fold, .pixelate, .blinds, .kenBurns, .crossfade, .lightLeak, .whoosh, .zoomPulse, .slide, .ripple, .swirl, .iris, .heart, .dust, .glitch, .copyMachine].contains(s) }
 
     let style: Animate.Style
     let images: [UIImage]
@@ -43,7 +43,11 @@ final class Stage3D {
         case .pageTurn: buildAlbum()
         case .shatter, .fold, .pixelate, .blinds: buildStudio(); buildCards(); scene.rootNode.addChildNode(shards)
         case .filmStrip: buildStudio(); scene.rootNode.addChildNode(strip)
-        case .kenBurns: scene.background.contents = UIColor.black; scene.rootNode.addChildNode(layers); camera.camera?.wantsDepthOfField = true; camera.camera?.fStop = 4; camera.camera?.fieldOfView = 34; camera.camera?.exposureOffset = 0; camera.camera?.bloomIntensity = 0
+        case .whoosh, .zoomPulse: buildTunnel()
+        case .slide: buildStudio(); buildCards()
+        case .ripple, .swirl, .iris, .heart, .dust, .glitch: buildStudio(); buildCards(); scene.rootNode.addChildNode(surface)
+        case .copyMachine: buildScanner()
+        case .kenBurns, .crossfade, .lightLeak: if style == .lightLeak { buildLeak() }; scene.background.contents = UIColor.black; scene.rootNode.addChildNode(layers); camera.camera?.wantsDepthOfField = true; camera.camera?.fStop = 4; camera.camera?.fieldOfView = 34; camera.camera?.exposureOffset = 0; camera.camera?.bloomIntensity = 0
         default: buildFlipbook()
         }
     }
@@ -62,7 +66,11 @@ final class Stage3D {
         case .shatter: updateShatter(ph, t: t)
         case .filmStrip: updateFilm(ph, t: t)
         case .fold: updateFold(ph, t: t)
-        case .kenBurns: updatePhoto3D(i, tl: tl)
+        case .kenBurns, .crossfade, .lightLeak: updatePhoto3D(i, tl: tl)
+        case .whoosh, .zoomPulse: updateTunnel(ph, t: t)
+        case .slide: updateSlide(ph, t: t)
+        case .ripple, .swirl, .iris, .heart, .dust, .glitch: updateSurface(ph, t: t)
+        case .copyMachine: updateScanner(ph, t: t)
         case .pixelate: updateTiles(ph, t: t, cols: 7, slats: false)
         case .blinds: updateTiles(ph, t: t, cols: 9, slats: true)
         default: updateFlipbook(ph, t: t)
@@ -848,7 +856,7 @@ final class Stage3D {
         func plane(_ img: UIImage, _ w: CGFloat, _ h: CGFloat, z: Float) -> SCNNode {
             let p = SCNPlane(width: w, height: h)
             let m = SCNMaterial(); m.diffuse.contents = img; m.lightingModel = .constant; m.isDoubleSided = false
-            m.transparencyMode = .aOne; m.writesToDepthBuffer = z == 0
+            m.transparencyMode = .aOne; m.writesToDepthBuffer = false
             p.materials = [m]
             let n = SCNNode(geometry: p); n.position = SCNVector3(0, 0, z); return n
         }
@@ -884,16 +892,371 @@ final class Stage3D {
         for j in showing {
             let n = photoLayer(j, dist: dist)
             n.isHidden = false
-            // The next photo fades in over this one (drawn after it, a hair in front).
-            n.opacity = j == k ? 1 : CGFloat(e)
-            n.position.z = j == k ? 0 : 0.002
-            n.childNodes.forEach { $0.renderingOrder = (j == k ? 0 : 10) + ($0.position.z > 0.1 ? 5 : 0) }
+            switch style {
+            case .crossfade:
+                // A dissolve through depth: this photo drifts toward you and melts away, the next waits behind it.
+                n.opacity = j == k ? CGFloat(1 - e) : 1
+                n.position.z = j == k ? 0.7 * e : -0.6 * (1 - e)
+                n.childNodes.forEach { $0.renderingOrder = (j == k ? 10 : 0) + ($0.position.z > 0.1 ? 5 : 0) }
+            case .lightLeak:
+                // The photos swap under the brightest moment of the light.
+                let q = Float(max(0, min(1, (v - 0.36) / 0.28)))
+                n.opacity = j == k ? 1 : CGFloat(q)
+                n.position.z = j == k ? 0 : 0.002
+                n.childNodes.forEach { $0.renderingOrder = (j == k ? 0 : 10) + ($0.position.z > 0.1 ? 5 : 0) }
+            default:
+                // The next photo fades in over this one (drawn after it, a hair in front).
+                n.opacity = j == k ? 1 : CGFloat(e)
+                n.position.z = j == k ? 0 : 0.002
+                n.childNodes.forEach { $0.renderingOrder = (j == k ? 0 : 10) + ($0.position.z > 0.1 ? 5 : 0) }
+            }
         }
         let a = pose(k), b = pose(min(images.count - 1, k + 1))
         let x = a.x + (b.x - a.x) * e, y = a.y + (b.y - a.y) * e, d = a.d + (b.d - a.d) * e
         camera.position = SCNVector3(x, y, d)
         camera.look(at: SCNVector3(x * 0.35, y * 0.35, 0))
         camera.camera?.focusDistance = CGFloat(d - 0.45)
+        if let leak = leakNode {
+            // Warm film light: blooms of orange and rose burning across the frame, brightest mid-change.
+            let i = Float(sin(.pi * v))
+            leak.opacity = CGFloat(min(1, i * 1.25))
+            leak.position = SCNVector3(-0.5 + 1.0 * Float(v), 0.06 * sin(Float(t)), -1)
+            leak.eulerAngles.z = 0.4 * Float(v) - 0.2
+            camera.camera?.bloomIntensity = CGFloat(0.6 * i)
+        }
+    }
+
+    private var leakNode: SCNNode?
+    private func buildLeak() {
+        let img = UIGraphicsImageRenderer(size: CGSize(width: 1024, height: 1024)).image { c in
+            let cs = CGColorSpaceCreateDeviceRGB()
+            for (pt, r, col) in [(CGPoint(x: 380, y: 420), 520.0, UIColor(red: 1, green: 0.55, blue: 0.15, alpha: 1)),
+                                 (CGPoint(x: 700, y: 650), 420.0, UIColor(red: 1, green: 0.25, blue: 0.35, alpha: 1)),
+                                 (CGPoint(x: 560, y: 260), 300.0, UIColor(red: 1, green: 0.9, blue: 0.5, alpha: 1))] {
+                let g = CGGradient(colorsSpace: cs, colors: [col.cgColor, col.withAlphaComponent(0).cgColor] as CFArray, locations: [0, 1])!
+                c.cgContext.drawRadialGradient(g, startCenter: pt, startRadius: 0, endCenter: pt, endRadius: r, options: [])
+            }
+        }
+        let plane = SCNPlane(width: 1.1, height: 1.1)
+        let m = SCNMaterial(); m.diffuse.contents = img; m.lightingModel = .constant; m.blendMode = .screen
+        m.readsFromDepthBuffer = false; m.writesToDepthBuffer = false
+        plane.materials = [m]
+        let n = SCNNode(geometry: plane); n.renderingOrder = 100; n.opacity = 0
+        camera.addChildNode(n)
+        leakNode = n
+    }
+
+    // MARK: Whoosh and Beat zoom — the photos hang one behind another down a dark tunnel of light streaks, and the
+    // camera flies through each to the next (Whoosh glides with motion blur; Beat zoom punches through with a flash).
+
+    private let tunnel = SCNNode()
+    private let gap: Float = 3.2
+    private func buildTunnel() {
+        buildStudio()
+        scene.rootNode.childNodes.filter { $0.geometry is SCNFloor }.forEach { $0.removeFromParentNode() }
+        scene.background.contents = UIColor(red: 0.02, green: 0.02, blue: 0.04, alpha: 1)
+        scene.rootNode.addChildNode(tunnel)
+        let (w, h) = cardSize
+        for j in 0..<images.count {
+            let c = slab(j, w: w, h: h, thick: 0.03)
+            let side: Float = j % 2 == 0 ? 1 : -1
+            c.position = SCNVector3(0.0, Float(h / 2), -Float(j) * gap)
+            c.eulerAngles = SCNVector3(0, 0.06 * side, 0.03 * side)
+            tunnel.addChildNode(c)
+        }
+        // Streaks of light along the walls, to feel the speed.
+        var seed: UInt64 = 99
+        func rnd() -> Float { seed = seed &* 6364136223846793005 &+ 1442695040888963407; return Float(seed >> 33) / Float(1 << 31) }
+        let glow = SCNMaterial(); glow.lightingModel = .constant; glow.emission.contents = UIColor(red: 0.55, green: 0.75, blue: 1, alpha: 1)
+        glow.diffuse.contents = UIColor.black
+        let warm = SCNMaterial(); warm.lightingModel = .constant; warm.emission.contents = UIColor(red: 1, green: 0.7, blue: 0.4, alpha: 1)
+        warm.diffuse.contents = UIColor.black
+        for s in 0..<Int(Float(images.count) * 26) {
+            let a = rnd() * 2 * .pi, r = 1.6 + rnd() * 1.4
+            let len = 0.3 + rnd() * 1.4
+            let b = SCNBox(width: 0.012, height: 0.012, length: CGFloat(len), chamferRadius: 0)
+            b.materials = [s % 3 == 0 ? warm : glow]
+            let n = SCNNode(geometry: b)
+            n.position = SCNVector3(r * cos(a), Float(h / 2) + r * sin(a) * 0.8, 2 - rnd() * (Float(images.count) * gap + 4))
+            tunnel.addChildNode(n)
+        }
+        camera.camera?.fieldOfView = 40
+        camera.camera?.motionBlurIntensity = style == .whoosh ? 0.6 : 0.3
+        camera.camera?.wantsDepthOfField = false
+        camera.camera?.bloomIntensity = 0.5; camera.camera?.bloomThreshold = 0.6
+    }
+
+    private func updateTunnel(_ p: Animate.Phase, t: Double) {
+        let (w, h) = cardSize
+        let k: Int, v: Double
+        switch p { case .hold(let kk, _): k = kk; v = 0; case .move(let kk, let vv): k = kk; v = vv }
+        let vfov = 40.0 * Double.pi / 180
+        let rest = Float(max(Double(h) / 0.8, Double(w) / 0.82 / Double(size.width / size.height)) / 2 / tan(vfov / 2))
+        // Whoosh glides (ease), Beat zoom punches (fast start, overshoot settle).
+        let e: Float = style == .whoosh ? Float(Stage3D.ease(v)) : Float(1 - pow(1 - v, 4))
+        let z = -(Float(k) + e) * gap + rest
+        let wobble = Float(sin(t * 0.7) * 0.05)
+        let roll = style == .whoosh ? Float(sin(.pi * v) * 0.35) : 0
+        camera.position = SCNVector3(wobble, Float(h / 2) + Float(sin(.pi * v) * 0.25), z)
+        camera.look(at: SCNVector3(0, Float(h / 2), z - rest))
+        camera.eulerAngles.z += roll
+        if style == .zoomPulse {
+            let flash = Float(pow(max(0, 1 - abs(v - 0.35) * 4), 2))
+            camera.camera?.exposureOffset = CGFloat(-0.35 + 2.2 * flash)
+            camera.camera?.fieldOfView = CGFloat(40 + 18 * sin(.pi * v))
+        } else {
+            camera.camera?.fieldOfView = CGFloat(40 + 22 * sin(.pi * v))
+        }
+    }
+
+    // MARK: Slide — photo cards on a glossy floor: the next one slides in and pushes the last off the stage
+
+    private func updateSlide(_ p: Animate.Phase, t: Double) {
+        let (w, h) = cardSize
+        cardA.childNodes.forEach { $0.removeFromParentNode() }; cardB.childNodes.forEach { $0.removeFromParentNode() }
+        let k: Int, v: Double
+        switch p { case .hold(let kk, _): k = kk; v = 0; case .move(let kk, let vv): k = kk; v = vv }
+        let e = Float(Stage3D.ease(v))
+        let push = Float(w) * 1.18
+        let cur = slab(k, w: w, h: h, thick: 0.035)
+        let lean = Float(sin(.pi * v))
+        cur.position = SCNVector3(-push * e, Float(h / 2 + 0.02) + 0.06 * lean, -0.25 * lean)
+        cur.eulerAngles = SCNVector3(0, 0.55 * e, -0.05 * lean)
+        cardA.addChildNode(cur)
+        if case .move = p {
+            let next = slab(min(images.count - 1, k + 1), w: w, h: h, thick: 0.035)
+            next.position = SCNVector3(push * (1 - e), Float(h / 2 + 0.02) + 0.06 * lean, -0.25 * lean)
+            next.eulerAngles = SCNVector3(0, -0.55 * (1 - e), 0.05 * lean)
+            cardB.addChildNode(next)
+        }
+        frameCamera(height: h, width: w, extra: 0.5 * Double(lean), t: t)
+    }
+
+
+    // MARK: Living surfaces — the photo as a finely divided sheet rebuilt every frame: it ripples like water, twists
+    // into a vortex, opens through a glowing iris or heart, crumbles to dust, or tears apart into colour layers.
+
+    private let surface = SCNNode()
+    private var glowNode: SCNNode?
+
+    /// One sheet: `cols`×`rows` cells over a w×h photo. `move` bends each point (u, v down → offset); `pick` says which
+    /// photo each cell shows (0 this one, 1 the next, -1 none); `loose` gives every cell its own corners (for dust).
+    private func sheet(w: Float, h: Float, cols: Int, rows: Int, a: SCNMaterial, b: SCNMaterial, loose: Bool = false,
+                       cellMove: ((Float, Float) -> (SCNVector3, Float))? = nil,
+                       move: (Float, Float) -> SCNVector3, pick: (Float, Float) -> Int) -> SCNGeometry {
+        var verts: [SCNVector3] = [], uvs: [CGPoint] = [], norms: [SCNVector3] = []
+        var ia: [Int32] = [], ib: [Int32] = []
+        func pos(_ u: Float, _ v: Float) -> SCNVector3 {
+            let d = move(u, v); return SCNVector3((u - 0.5) * w + d.x, (0.5 - v) * h + d.y, d.z)
+        }
+        func normal(_ p0: SCNVector3, _ p1: SCNVector3, _ p2: SCNVector3) -> SCNVector3 {
+            let a = SCNVector3(p1.x - p0.x, p1.y - p0.y, p1.z - p0.z), b = SCNVector3(p2.x - p0.x, p2.y - p0.y, p2.z - p0.z)
+            var n = SCNVector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x)
+            let l = max(1e-6, sqrt(n.x * n.x + n.y * n.y + n.z * n.z)); n = SCNVector3(n.x / l, n.y / l, n.z / l)
+            return n
+        }
+        if !loose {
+            var grid = [SCNVector3](); grid.reserveCapacity((cols + 1) * (rows + 1))
+            for r in 0...rows { for c in 0...cols { grid.append(pos(Float(c) / Float(cols), Float(r) / Float(rows))) } }
+            for r in 0...rows { for c in 0...cols {
+                let i = r * (cols + 1) + c
+                let l = grid[r * (cols + 1) + max(0, c - 1)], rr = grid[r * (cols + 1) + min(cols, c + 1)]
+                let up = grid[max(0, r - 1) * (cols + 1) + c], dn = grid[min(rows, r + 1) * (cols + 1) + c]
+                verts.append(grid[i]); uvs.append(CGPoint(x: CGFloat(c) / CGFloat(cols), y: CGFloat(r) / CGFloat(rows)))
+                norms.append(normal(grid[i], SCNVector3(grid[i].x + rr.x - l.x, grid[i].y + rr.y - l.y, grid[i].z + rr.z - l.z),
+                                    SCNVector3(grid[i].x + up.x - dn.x, grid[i].y + up.y - dn.y, grid[i].z + up.z - dn.z)))
+            } }
+            for r in 0..<rows { for c in 0..<cols {
+                let which = pick((Float(c) + 0.5) / Float(cols), (Float(r) + 0.5) / Float(rows))
+                if which < 0 { continue }
+                let i0 = Int32(r * (cols + 1) + c), i1 = i0 + 1, i2 = i0 + Int32(cols + 1), i3 = i2 + 1
+                let q: [Int32] = [i0, i2, i1, i1, i2, i3]
+                if which == 0 { ia += q } else { ib += q }
+            } }
+        } else {
+            for r in 0..<rows { for c in 0..<cols {
+                let u0 = Float(c) / Float(cols), v0 = Float(r) / Float(rows), u1 = Float(c + 1) / Float(cols), v1 = Float(r + 1) / Float(rows)
+                let which = pick((u0 + u1) / 2, (v0 + v1) / 2)
+                if which < 0 { continue }
+                let (shift, scale) = cellMove?((u0 + u1) / 2, (v0 + v1) / 2) ?? (SCNVector3Zero, 1)
+                if scale <= 0.01 { continue }
+                let cx = ((u0 + u1) / 2 - 0.5) * w, cy = (0.5 - (v0 + v1) / 2) * h
+                let base = Int32(verts.count)
+                for (u, v) in [(u0, v0), (u1, v0), (u0, v1), (u1, v1)] {
+                    let x = (u - 0.5) * w, y = (0.5 - v) * h
+                    verts.append(SCNVector3(cx + (x - cx) * scale + shift.x, cy + (y - cy) * scale + shift.y, shift.z))
+                    uvs.append(CGPoint(x: CGFloat(u), y: CGFloat(v))); norms.append(SCNVector3(0, 0, 1))
+                }
+                let q: [Int32] = [base, base + 2, base + 1, base + 1, base + 2, base + 3]
+                if which == 0 { ia += q } else { ib += q }
+            } }
+        }
+        let g = SCNGeometry(sources: [SCNGeometrySource(vertices: verts), SCNGeometrySource(normals: norms), SCNGeometrySource(textureCoordinates: uvs)],
+                            elements: [SCNGeometryElement(indices: ia, primitiveType: .triangles), SCNGeometryElement(indices: ib, primitiveType: .triangles)])
+        g.materials = [a, b]
+        return g
+    }
+
+    private func sheetMaterial(_ j: Int, ratio: CGFloat, gloss: Bool) -> SCNMaterial {
+        let m = SCNMaterial(); m.diffuse.contents = photo(j, ratio: ratio); m.lightingModel = .physicallyBased
+        m.roughness.contents = gloss ? 0.12 : 0.45; m.metalness.contents = gloss ? 0.15 : 0; m.isDoubleSided = true
+        return m
+    }
+
+    /** A heart outline (in a unit box, centred) for the Heart style's opening and its glowing rim. */
+    private static func heartPath(_ s: CGFloat) -> UIBezierPath {
+        let p = UIBezierPath()
+        p.move(to: CGPoint(x: 0, y: -0.42 * s))
+        p.addCurve(to: CGPoint(x: -0.5 * s, y: 0.18 * s), controlPoint1: CGPoint(x: -0.12 * s, y: -0.22 * s), controlPoint2: CGPoint(x: -0.5 * s, y: -0.12 * s))
+        p.addCurve(to: CGPoint(x: 0, y: 0.2 * s), controlPoint1: CGPoint(x: -0.5 * s, y: 0.5 * s), controlPoint2: CGPoint(x: -0.08 * s, y: 0.48 * s))
+        p.addCurve(to: CGPoint(x: 0.5 * s, y: 0.18 * s), controlPoint1: CGPoint(x: 0.08 * s, y: 0.48 * s), controlPoint2: CGPoint(x: 0.5 * s, y: 0.5 * s))
+        p.addCurve(to: CGPoint(x: 0, y: -0.42 * s), controlPoint1: CGPoint(x: 0.5 * s, y: -0.12 * s), controlPoint2: CGPoint(x: 0.12 * s, y: -0.22 * s))
+        p.close()
+        return p
+    }
+
+    private func updateSurface(_ p: Animate.Phase, t: Double) {
+        let (cw, ch) = cardSize
+        let w = Float(cw), h = Float(ch)
+        cardB.childNodes.forEach { $0.removeFromParentNode() }
+        glowNode?.removeFromParentNode(); glowNode = nil
+        let k: Int, v: Double
+        switch p { case .hold(let kk, _): k = kk; v = 0; case .move(let kk, let vv): k = kk; v = vv }
+        let nx = min(images.count - 1, k + 1)
+        let fv = Float(v), e = Float(Stage3D.ease(v))
+        let a = sheetMaterial(k, ratio: cw / ch, gloss: style == .ripple), b = sheetMaterial(nx, ratio: cw / ch, gloss: style == .ripple)
+        let aspect = w / h
+        func dist(_ u: Float, _ vv: Float, _ cu: Float = 0.5, _ cv: Float = 0.5) -> Float { sqrt(pow((u - cu) * aspect, 2) + pow(vv - cv, 2)) * h }
+        var geo: SCNGeometry
+        switch style {
+        case .ripple:
+            // Water: a ring of waves spreads from where the drop lands; inside the ring, the next photo.
+            let R = fv * 1.35 * max(w, h), amp: Float = 0.09 * (1 - 0.5 * fv)
+            let idle = Float(0.012 * sin(t * 1.3))
+            geo = sheet(w: w, h: h, cols: 90, rows: 120, a: a, b: b, move: { u, vv in
+                let d = dist(u, vv, 0.5, 0.45)
+                let wave = v > 0 ? amp * sin(16 * (d - R)) * exp(-4.5 * abs(d - R)) + 0.02 * sin(30 * d - Float(t) * 6) * exp(-2 * d) * fv : idle * sin(6 * d - Float(t) * 2)
+                return SCNVector3(0, 0, wave)
+            }, pick: { u, vv in v > 0 && dist(u, vv, 0.5, 0.45) < R ? 1 : 0 })
+        case .swirl:
+            // A vortex: the photo twists and sinks into a funnel, and comes back up as the next one.
+            let s = Float(sin(.pi * v)), rmax = 0.62 * sqrt(w * w + h * h)
+            geo = sheet(w: w, h: h, cols: 80, rows: 110, a: a, b: b, move: { u, vv in
+                let x = (u - 0.5) * w, y = (0.5 - vv) * h
+                let rr = sqrt(x * x + y * y), f = max(0, 1 - rr / rmax)
+                let ang = s * 7 * f * f
+                let nxp = x * cos(ang) - y * sin(ang), nyp = x * sin(ang) + y * cos(ang)
+                return SCNVector3(nxp - x, nyp - y, -1.1 * s * f * f)
+            }, pick: { _, _ in v >= 0.5 ? 1 : 0 })
+        case .iris, .heart:
+            // The photo opens from the middle through a shape whose rim glows; the next photo waits just behind.
+            let next = slab(nx, w: cw, h: ch, thick: 0.02); next.position = SCNVector3(0, Float(ch / 2 + 0.02), -0.12)
+            if v > 0 { cardB.addChildNode(next) }
+            let scale = e * 2.3 * max(w, h)
+            let heart = Stage3D.heartPath(1)
+            geo = sheet(w: w, h: h, cols: 120, rows: 160, a: a, b: b, move: { _, _ in SCNVector3Zero }, pick: { u, vv in
+                guard v > 0 else { return 0 }
+                if self.style == .iris { return dist(u, vv) < scale * 0.5 ? -1 : 0 }
+                let x = CGFloat((u - 0.5) * w / max(0.001, scale)), y = CGFloat((0.52 - vv) * h / max(0.001, scale))
+                return heart.contains(CGPoint(x: x, y: y)) ? -1 : 0
+            })
+            if v > 0 && v < 1 {
+                let glow = SCNMaterial(); glow.lightingModel = .constant; glow.diffuse.contents = UIColor.black
+                glow.emission.contents = style == .heart ? UIColor(red: 1, green: 0.35, blue: 0.5, alpha: 1) : UIColor(red: 1, green: 0.85, blue: 0.55, alpha: 1)
+                let rim: SCNNode
+                if style == .iris {
+                    let tor = SCNTorus(ringRadius: CGFloat(scale * 0.5), pipeRadius: 0.018); tor.materials = [glow]
+                    rim = SCNNode(geometry: tor); rim.eulerAngles.x = .pi / 2
+                    rim.position = SCNVector3(0, h / 2 + 0.02, 0.02)
+                } else {
+                    let path = Stage3D.heartPath(CGFloat(scale))
+                    let ring = UIBezierPath(cgPath: path.cgPath.copy(strokingWithWidth: 0.035, lineCap: .round, lineJoin: .round, miterLimit: 2))
+                    let shp = SCNShape(path: ring, extrusionDepth: 0.04); shp.materials = [glow]
+                    rim = SCNNode(geometry: shp)
+                    rim.position = SCNVector3(0, h / 2 + 0.02 - 0.02 * h, 0.03)
+                }
+                cardB.addChildNode(rim)
+                camera.camera?.bloomIntensity = CGFloat(0.4 + 0.8 * sin(.pi * v))
+            }
+        case .dust:
+            // The photo crumbles from the left into specks that drift up and away, the next photo behind it.
+            let next = slab(nx, w: cw, h: ch, thick: 0.02); next.position = SCNVector3(0, Float(ch / 2 + 0.02), -0.15)
+            if v > 0 { cardB.addChildNode(next) }
+            func noise(_ u: Float, _ vv: Float) -> Float { let x = sin(u * 127.1 + vv * 311.7) * 43758.5453; return x - floor(x) }
+            geo = sheet(w: w, h: h, cols: 64, rows: 86, a: a, b: b, loose: true, cellMove: { u, vv in
+                let n = noise(u, vv)
+                let start = u * 0.6 + n * 0.25
+                let q = max(0, min(1, (fv * 1.5 - start) / 0.55))
+                guard q > 0 else { return (SCNVector3Zero, 1) }
+                return (SCNVector3((0.6 + n) * q * q * 1.4, (0.3 + noise(vv, u) * 0.8) * q * 1.1, (n - 0.3) * q * 0.9), 1 - q * 0.9)
+            }, move: { _, _ in SCNVector3Zero }, pick: { _, _ in 0 })
+        default:
+            // Glitch: the picture tears into slices that jump sideways, with the next photo flickering through.
+            let k2 = Float(sin(.pi * v))
+            func hash(_ x: Float) -> Float { let y = sin(x * 12.9898) * 43758.5453; return y - floor(y) }
+            let tick = Float(Int(t * 18))
+            geo = sheet(w: w, h: h, cols: 2, rows: 40, a: a, b: b, loose: true, cellMove: { u, vv in
+                let row = floor(vv * 40)
+                let jump = hash(row + tick) > 0.6 ? (hash(row * 3 + tick) - 0.5) * 0.5 * k2 : 0
+                return (SCNVector3(jump * w, 0, hash(row + tick * 7) * 0.12 * k2), 1.0)
+            }, move: { _, _ in SCNVector3Zero }, pick: { u, vv in
+                let row = floor(vv * 40)
+                let flip = hash(row * 5 + tick + floor(u * 2)) < k2 * 0.45
+                return (v >= 0.5) != flip ? 1 : 0
+            })
+            camera.camera?.colorFringeStrength = CGFloat(4 * k2); camera.camera?.colorFringeIntensity = CGFloat(k2)
+        }
+        let node = SCNNode(geometry: geo); node.castsShadow = true
+        node.position = SCNVector3(0, h / 2 + 0.02, 0)
+        surface.childNodes.forEach { $0.removeFromParentNode() }
+        surface.addChildNode(node)
+        frameCamera(height: ch, width: cw, extra: style == .swirl ? 0.4 * Double(sin(.pi * v)) : 0.15 * Double(sin(.pi * v)), t: t)
+    }
+
+    // MARK: Scanner — the photo lies on a flatbed's glass; a bright light bar sweeps under it, leaving the next photo
+
+    private let bed = SCNNode()
+    private func buildScanner() {
+        buildStudio()
+        let (cw, ch) = cardSize
+        let body = SCNBox(width: cw + 0.36, height: 0.12, length: ch + 0.5, chamferRadius: 0.04)
+        let bm = SCNMaterial(); bm.diffuse.contents = UIColor(white: 0.16, alpha: 1); bm.lightingModel = .physicallyBased; bm.roughness.contents = 0.35; bm.metalness.contents = 0.4
+        body.materials = [bm]
+        let b = SCNNode(geometry: body); b.position = SCNVector3(0, 0.06, 0); b.castsShadow = true
+        scene.rootNode.addChildNode(b)
+        scene.rootNode.addChildNode(bed)
+        camera.camera?.bloomIntensity = 0.9; camera.camera?.bloomThreshold = 0.7
+    }
+
+    private func updateScanner(_ p: Animate.Phase, t: Double) {
+        let (cw, ch) = cardSize
+        let w = Float(cw), h = Float(ch)
+        bed.childNodes.forEach { $0.removeFromParentNode() }
+        let k: Int, v: Double
+        switch p { case .hold(let kk, _): k = kk; v = 0; case .move(let kk, let vv): k = kk; v = vv }
+        let nx = min(images.count - 1, k + 1)
+        let barV = Float(v) * 1.08 - 0.04                    // the bar's place, top to bottom of the photo
+        let a = sheetMaterial(k, ratio: cw / ch, gloss: true), b = sheetMaterial(nx, ratio: cw / ch, gloss: true)
+        let geo = sheet(w: w, h: h, cols: 1, rows: 200, a: a, b: b, move: { _, _ in SCNVector3Zero }, pick: { _, vv in v > 0 && vv < barV ? 1 : 0 })
+        let photoNode = SCNNode(geometry: geo); photoNode.eulerAngles.x = -.pi / 2; photoNode.position = SCNVector3(0, 0.125, 0)
+        bed.addChildNode(photoNode)
+        if v > 0 && v < 1 {
+            let bar = SCNBox(width: cw + 0.2, height: 0.02, length: 0.05, chamferRadius: 0.01)
+            let gm = SCNMaterial(); gm.lightingModel = .constant; gm.diffuse.contents = UIColor.black
+            gm.emission.contents = UIColor(red: 0.75, green: 1, blue: 0.85, alpha: 1); bar.materials = [gm]
+            let bn = SCNNode(geometry: bar); bn.position = SCNVector3(0, 0.13, -h / 2 + barV * h)
+            let light = SCNLight(); light.type = .omni; light.color = UIColor(red: 0.7, green: 1, blue: 0.85, alpha: 1); light.intensity = 900
+            light.attenuationStartDistance = 0.05; light.attenuationEndDistance = 0.9
+            bn.light = light
+            bed.addChildNode(bn)
+        }
+        let vfov = 34.0 * Double.pi / 180
+        let need = max(Double(ch) / 0.8, Double(cw) / 0.82 / Double(size.width / size.height))
+        let dist = need / 2 / tan(vfov / 2)
+        let drift = 0.05 * sin(t * 0.5)
+        camera.position = SCNVector3(Float(drift), Float(dist * 0.9), Float(dist * 0.42))
+        camera.look(at: SCNVector3(0, 0.12, 0.02))
+        camera.camera?.focusDistance = CGFloat(dist)
     }
 
     // MARK: textures

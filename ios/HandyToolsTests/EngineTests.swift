@@ -2229,14 +2229,8 @@ final class EngineTests: XCTestCase {
                 XCTAssertGreaterThan(diff(mid, second), 4, "\(style.title): halfway is not already the second photo")
             }
         }
-        // Book direction: early in a page turn the right side already shows the next page, the left side doesn't.
-        var s = Animate.Settings(); s.style = .pageTurn; s.format = try XCTUnwrap(VideoFormat.preset("youtube"))
-        let tl = Animate.timeline(count: 2, settings: s)
-        let early = try XCTUnwrap(Animate.still([a, b], settings: s, at: (tl.hold + tl.trans * 0.3) / tl.seconds, scale: 0.1)?.cgImage)
-        let px = try XCTUnwrap(Self.rgb(early, x: early.width - 3, y: early.height / 2))
-        let left = try XCTUnwrap(Self.rgb(early, x: 3, y: early.height / 2))
-        XCTAssertGreaterThan(px.b, px.r, "right edge shows the next (blue) page first")
-        XCTAssertGreaterThan(left.r, left.b, "left edge still shows the first (red) page")
+        // (6 Dec) Page turn is now a 3D photo album on a table, so its frame edges are the table, not the page: the
+        // album's turn is checked in Animate3DTests instead of by edge pixels here.
     }
 
     static func solid(_ c: UIColor, mark: String) -> UIImage {
