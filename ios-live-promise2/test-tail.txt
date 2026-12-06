@@ -1,40 +1,6 @@
-    t =    33.48s     Wait for com.tenzy.toolkit to idle
-    t =    33.48s     Find the "table-csv" Button
-    t =    33.53s     Check for interrupting elements affecting "table-csv" Button
-    t =    33.59s     Synthesize event
-    t =    33.90s     Wait for com.tenzy.toolkit to idle
-    t =    35.48s Waiting 20.0s for "ActivityListView" Other to exist
-    t =    36.54s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
-    t =    36.54s         Checking existence of `"ActivityListView" Other`
-    t =    36.75s         Capturing element debug description
-    t =    37.50s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
-    t =    37.50s         Checking existence of `"ActivityListView" Other`
-    t =    37.59s         Capturing element debug description
-    t =    38.55s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
-    t =    38.55s         Checking existence of `"ActivityListView" Other`
-    t =    38.67s         Capturing element debug description
-    t =    39.49s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
-    t =    39.50s         Checking existence of `"ActivityListView" Other`
-DIAG| share sheet for table-csv took 4.2 s (opened: true)
-    t =    39.67s Find the Target Application 'com.tenzy.toolkit'
-    t =    40.02s Added attachment named 'table-csv round 1 — share open'
-    t =    40.03s Checking existence of `"Close" Button`
-    t =    40.14s Tap Target Application 'com.tenzy.toolkit'[0.50, 0.06]
-    t =    40.15s     Wait for com.tenzy.toolkit to idle
-    t =    40.15s     Find the Target Application 'com.tenzy.toolkit'
-    t =    40.20s     Check for interrupting elements affecting "Tenzy" Application
-    t =    40.28s     Synthesize event
-    t =    40.30s         Find the Target Application 'com.tenzy.toolkit'
-    t =    40.34s         Find the Target Application 'com.tenzy.toolkit'
-    t =    40.46s         Find the Target Application 'com.tenzy.toolkit'
-    t =    40.84s     Wait for com.tenzy.toolkit to idle
-    t =    40.85s Waiting 6.0s for "ActivityListView" Other to not exist
-    t =    41.90s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
-    t =    41.90s         Checking existence of `"ActivityListView" Other`
-    t =    42.04s         Capturing element debug description
-    t =    42.89s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
-    t =    42.89s         Checking existence of `"ActivityListView" Other`
-    t =    42.99s         Capturing element debug description
-    t =    43.89s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
-    t =    43.90s         Checking existence of `"ActivityListView" Other`
-    t =    43.96s         Capturing element debug description
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.2-arm64-x86_64.xctestrun -destination id=D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34 "-only-testing:HandyToolsUITests/PromiseTests/testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame" -resultBundlePath TestResults.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
+
