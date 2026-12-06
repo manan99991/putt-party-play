@@ -76,4 +76,19 @@ class PostItTest {
     @Test fun clockReadsPlainly() {
         assertEquals("45 s", PostIt.clock(45.0)); assertEquals("1:05", PostIt.clock(65.0)); assertEquals("9:55", PostIt.clock(595.0))
     }
+
+    @Test fun appsWithTheSameNeedsShareOneVersion() {
+        // A 4-minute landscape clip: all three tall apps make it tall; Shorts and Reels also cut it to 3 min (one version).
+        val ps = listOf("tiktok", "shorts", "reels", "youtube").map { PostIt.platform(it)!! }
+        val g = PostIt.groups(ps, 240.0, 50_000_000L, 1920, 1080).map { grp -> grp.map { it.id } }
+        org.junit.Assert.assertEquals(listOf(listOf("tiktok"), listOf("shorts", "reels"), listOf("youtube")), g)
+        // A short tall clip needs nothing for any tall app: one version for all.
+        val g2 = PostIt.groups(listOf("tiktok", "reels", "shorts").map { PostIt.platform(it)!! }, 20.0, 5_000_000L, 1080, 1920)
+        org.junit.Assert.assertEquals(1, g2.size)
+    }
+
+    @Test fun theChosenAppsAreCleanAndNeverEmpty() {
+        org.junit.Assert.assertEquals(listOf("tiktok", "stories"), PostIt.chosen("tiktok, stories,tiktok,nope").map { it.id })
+        org.junit.Assert.assertEquals(listOf("tiktok"), PostIt.chosen("").map { it.id })
+    }
 }

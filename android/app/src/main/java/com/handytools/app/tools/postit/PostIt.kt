@@ -102,6 +102,19 @@ object PostIt {
         return if (plan.nothingToChange) plan.copy(steps = listOf("Already the right shape, length and size for ${p.name}")) else plan
     }
 
+    /** Apps that need exactly the same work share one made version (TikTok and Shorts, say), in the order picked. */
+    fun groups(ps: List<Platform>, seconds: Double, bytes: Long, width: Int, height: Int): List<List<Platform>> {
+        val out = LinkedHashMap<Plan, MutableList<Platform>>()
+        for (p in ps) out.getOrPut(plan(p, seconds, bytes, width, height).copy(steps = emptyList())) { mutableListOf() }.add(p)
+        return out.values.toList()
+    }
+
+    /** The apps someone picked, from the saved comma list: known ones only, no repeats, never none (TikTok). */
+    fun chosen(stored: String): List<Platform> {
+        val ps = stored.split(',').map { it.trim() }.distinct().mapNotNull { platform(it) }
+        return ps.ifEmpty { listOf(platforms[0]) }
+    }
+
     fun clock(s: Double): String { val t = Math.round(s).toInt(); return if (t < 60) "$t s" else "%d:%02d".format(t / 60, t % 60) }
 
     /** The words to paste: the person's caption, then the platform's tags that aren't already in it. */
@@ -173,6 +186,18 @@ object PostIt {
         val words = caption(caption, p)
         if (words.isNotEmpty()) (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager)?.setPrimaryClip(ClipData.newPlainText("caption", words))
         return words
+    }
+
+    /** Opens the app's Play Store page. */
+    fun getApp(ctx: Context, p: Platform): Boolean {
+        val market = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${p.pkg}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        val web = Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=${p.pkg}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        return runCatching { ctx.startActivity(market) }.isSuccess || runCatching { ctx.startActivity(web) }.isSuccess
+    }
+
+    /** Keeps the made video (every part) in the phone's videos. How many were saved. */
+    fun keep(ctx: Context, parts: List<File>, p: Platform): Int = parts.withIndex().count { (i, f) ->
+        com.handytools.app.tools.autoruns.ReadyToPost.saveVideo(ctx, f, "Tenzy ${p.name}${if (parts.size > 1) " part ${i + 1}" else ""} ${System.currentTimeMillis() / 1000}.mp4", System.currentTimeMillis()) != null
     }
 
     enum class Sent { OPENED, STORE, FAILED }
