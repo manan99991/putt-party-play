@@ -173,7 +173,14 @@ import Photos
                 let label = "\(L("Making video")) \(i + 1)/\(heavy.count)"
                 progress = (Double(i) / Double(max(1, heavy.count)), label)
                 let report = reporter()
-                if let r = await SmartVideos.shrink(f, a, progress: { p in report((Double(i) + p) / Double(max(1, heavy.count)), label) }) {
+                // 6 Dec: making a video smaller is background work. Run at a low priority so the encoder never crowds out the
+                // screen (cloud test phones have few cores and no hardware encoder; the page stopped answering for 30 s while
+                // it ran at the caller's priority). Same result, the page just stays smooth.
+                let n = Double(max(1, heavy.count))
+                let made = await Task.detached(priority: .utility) {
+                    await SmartVideos.shrink(f, a, progress: { p in report((Double(i) + p) / n, label) })
+                }.value
+                if let r = made {
                     videos.append(r); saveVideos()
                 }
             }
