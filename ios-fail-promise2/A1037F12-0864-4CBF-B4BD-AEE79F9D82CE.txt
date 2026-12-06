@@ -1,5 +1,5 @@
 Query chain:
  →Find: Target Application 'com.tenzy.toolkit'
   ↪︎Find: Descendants matching type Any
-    ↪︎Find: Elements matching predicate '"smartrun-check-receipts" IN identifiers'
+    ↪︎Find: Elements matching predicate '"seed-done" IN identifiers'
       ↪︎Find: First Match
