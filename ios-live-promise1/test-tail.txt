@@ -1,40 +1,40 @@
-    t =    32.09s     Wait for com.tenzy.toolkit to idle
-    t =    32.10s     Find the Target Application 'com.tenzy.toolkit'
-    t =    32.16s     Check for interrupting elements affecting "Tenzy" Application
-    t =    32.24s     Synthesize event
-    t =    32.24s         Find the Target Application 'com.tenzy.toolkit'
-    t =    32.35s         Find the Target Application 'com.tenzy.toolkit'
-    t =    32.39s         Find the Target Application 'com.tenzy.toolkit'
-    t =    32.73s     Wait for com.tenzy.toolkit to idle
-    t =    32.74s Waiting 6.0s for "ActivityListView" Other to not exist
-    t =    33.77s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
-    t =    33.78s         Checking existence of `"ActivityListView" Other`
-    t =    34.10s         Capturing element debug description
-    t =    34.76s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
-    t =    34.76s         Checking existence of `"ActivityListView" Other`
-    t =    34.87s         Capturing element debug description
-    t =    35.75s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
-    t =    35.75s         Checking existence of `"ActivityListView" Other`
-    t =    35.82s         Capturing element debug description
-    t =    36.75s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
-    t =    36.75s         Checking existence of `"ActivityListView" Other`
-    t =    36.83s         Capturing element debug description
-    t =    37.75s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
-    t =    37.75s         Checking existence of `"ActivityListView" Other`
-    t =    37.89s         Capturing element debug description
-    t =    38.74s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
-    t =    38.74s         Checking existence of `"ActivityListView" Other`
-    t =    38.99s         Capturing element debug description
-    t =    38.99s     Checking existence of `"ActivityListView" Other`
-    t =    39.16s Collecting debug information to assist test failure triage
-    t =    39.16s     Requesting snapshot of accessibility hierarchy for app with pid 35564
-DIAG| share sheet still open after close attempt 1 (table-csv)
-    t =    39.53s Checking existence of `Button (First Match)`
-    t =    39.67s Find the Button (First Match)
-    t =    39.73s Swipe down Target Application 'com.tenzy.toolkit'
-    t =    39.73s     Wait for com.tenzy.toolkit to idle
-    t =    39.74s     Find the Target Application 'com.tenzy.toolkit'
-    t =    39.84s     Check for interrupting elements affecting "Tenzy" Application
-    t =    39.98s     Synthesize event
-    t =    40.45s     Wait for com.tenzy.toolkit to idle
-    t =    41.41s Waiting 6.0s for "ActivityListView" Other to not exist
+    t =    52.77s Checking existence of `"table-csv" Button`
+    t =    52.85s Find the "table-csv" Button
+    t =    52.94s Checking existence of `"table-csv" Button`
+    t =    53.00s Find the "table-csv" Button
+    t =    53.09s Checking existence of `"chevron.left" Button`
+    t =    53.11s Find the "chevron.left" Button
+    t =    53.14s Checking existence of `"table-csv" Button`
+    t =    53.20s Find the "table-csv" Button
+    t =    53.30s Checking existence of `"table-finish" Any`
+    t =    53.37s Checking existence of `"table-grid" Any`
+    t =    53.48s Checking existence of `"table-finish" Any`
+    t =    53.54s Checking existence of `"table-grid" Any`
+    t =    53.66s Checking existence of `"table-csv" Button`
+    t =    53.75s Find the "table-csv" Button
+    t =    53.83s Checking existence of `"chevron.left" Button`
+    t =    53.84s Find the "chevron.left" Button
+    t =    53.90s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay]' passed (55.162 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testTappingNearAPhotosEdgePicksThatPhoto]' started.
+    t =     0.00s Start Test at 2026-12-06 08:31:32.464
+    t =     0.07s Set Up
+    t =     0.08s Open com.tenzy.toolkit
+    t =     0.08s     Launch com.tenzy.toolkit
+    t =     0.08s         Terminate com.tenzy.toolkit:32142
+2026-12-06 08:31:35.132 xcodebuild[23359:65026] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 08:31:35.133 xcodebuild[23359:65026] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     5.12s         Setting up automation session
+    t =    11.95s         Wait for com.tenzy.toolkit to idle
+    t =    15.50s Waiting 20.0s for "have-photo" Any to exist
+    t =    16.52s     Checking `Expect predicate `existsNoRetry == 1` for object "have-photo" Any`
+    t =    16.52s         Checking existence of `"have-photo" Any`
+    t =    16.89s Tap "have-photo" Any
+    t =    16.89s     Wait for com.tenzy.toolkit to idle
+    t =    16.92s     Find the "have-photo" Any
+    t =    16.98s     Check for interrupting elements affecting "have-photo" Button
+    t =    17.20s     Synthesize event
+    t =    17.67s     Wait for com.tenzy.toolkit to idle
+    t =    18.15s Waiting 30.0s for "finder-photo" Button to exist
+    t =    19.16s     Checking `Expect predicate `existsNoRetry == 1` for object "finder-photo" Button`
+    t =    19.16s         Checking existence of `"finder-photo" Button`
