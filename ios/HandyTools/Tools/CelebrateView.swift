@@ -74,6 +74,9 @@ struct CelebrateView: View {
     /// This phone's player couldn't run the effects live (any video composition failed, -11800/-12784, on the build
     /// machine while the saved video played). Then the preview is a quick rendered copy with the effects on.
     @State private var liveFails = false
+    /// 6 Dec: the made-ahead clip can fail to decode too (CI run 47622463061: AVFoundation -11800/-12784, the box
+    /// stuck on the still for good). It is made again, up to twice, instead of giving up after one try.
+    @State private var clipTries = 0
     /// The rendered copy now playing, removed when the next one replaces it.
     @State private var renderedClip: URL?
     @State private var duration: Double = 4
@@ -137,7 +140,10 @@ struct CelebrateView: View {
         .onReceive(previewTick) { _ in
             guard source != nil, resultURL == nil else { return }
             let item = player.currentItem
-            if item?.status == .failed, !liveFails { liveFails = true; schedulePreview() }
+            if item?.status == .failed {
+                if !liveFails { liveFails = true; schedulePreview() }
+                else if previewProgress == nil, clipTries < 2 { clipTries += 1; schedulePreview() }
+            }
             if !rolling, player.timeControlStatus == .playing, player.currentTime().seconds > 0.25,
                (item?.presentationSize.width ?? 0) > 0 { rolling = true }
             if Launch.uitest {
