@@ -1,1 +1,0 @@
-XCTAssertTrue failed - no video options after filming — on screen: no known page — Pro camera / HD · 30 / Tap to start, tap again to stop /   / Home / My stuff / Settings / Tenzy / Start with what you have / Try these right now / See it work in 10 seconds / Photo / Video / PDF
