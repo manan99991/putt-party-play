@@ -82,7 +82,18 @@ class AnimateOnDeviceTest {
     @Test fun theDoorsReallySwingOpen() = check(AnimatePlan.Style.DOORS, 4, true)
     @Test fun theCarouselIsARealRingOfPhotos() = check(AnimatePlan.Style.CAROUSEL, 6, true)
     @Test fun thePolaroidsDropOntoARealTable() = check(AnimatePlan.Style.POLAROID, 5, true)
+    @Test fun thePageTurnIsARealAlbum() = check(AnimatePlan.Style.PAGE_TURN, 5, true)
+    @Test fun theShatterBreaksIntoRealShards() = check(AnimatePlan.Style.SHATTER, 4, true)
+    @Test fun theFilmStripIsARealCurvedStrip() = check(AnimatePlan.Style.FILM_STRIP, 5, true)
+    @Test fun theFoldIsARealAccordion() = check(AnimatePlan.Style.FOLD, 4, true)
+    @Test fun pixelateIsAWallOfTurningTiles() = check(AnimatePlan.Style.PIXELATE, 4, true)
+    @Test fun theBlindsAreRealSlats() = check(AnimatePlan.Style.BLINDS, 4, true)
+    @Test fun kenBurnsIsA3DPhoto() = check(AnimatePlan.Style.KEN_BURNS, 4, true)
+    @Test fun crossfadeDissolvesThroughDepth() = check(AnimatePlan.Style.CROSSFADE, 4, true)
+    @Test fun whooshFliesDownATunnel() = check(AnimatePlan.Style.WHOOSH, 4, true)
+    @Test fun beatZoomPunchesThrough() = check(AnimatePlan.Style.ZOOM_PULSE, 4, true)
+    @Test fun slidePushesCardsAcrossAStage() = check(AnimatePlan.Style.SLIDE, 4, true)
     @Test fun everyOtherStyleDrawsRealFrames() {
-        for (s in AnimatePlan.Style.entries.filter { !it.is3D }) check(s, 4, video = s in setOf(AnimatePlan.Style.KEN_BURNS, AnimatePlan.Style.SHATTER, AnimatePlan.Style.PAGE_TURN))
+        for (s in AnimatePlan.Style.entries.filter { !it.is3D }) check(s, 4, video = s in setOf(AnimatePlan.Style.RIPPLE, AnimatePlan.Style.DUST))
     }
 }

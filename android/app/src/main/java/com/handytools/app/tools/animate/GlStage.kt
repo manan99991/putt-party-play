@@ -26,6 +26,8 @@ class GlStage(val width: Int, val height: Int) {
         var rough: Float = 0.5f,
         var uv: FloatArray = floatArrayOf(1f, 1f, 0f, 0f),   // scale x, y, offset x, y
         var castsShadow: Boolean = true,
+        /** Shown as it is, unlit (a photo layer, a light streak). */
+        var unlit: Boolean = false,
     )
 
     class Item(val mesh: Mesh, val mat: Mat, val model: FloatArray)
@@ -184,9 +186,13 @@ class GlStage(val width: Int, val height: Int) {
         glUniform1f(lit.u("uAlpha"), alpha)
         glUniform1f(lit.u("uFloor"), floor)
         glUniform1f(lit.u("uUseTex"), if (mat.tex != 0) 1f else 0f)
+        glUniform1f(lit.u("uUnlit"), if (mat.unlit) 1f else 0f)
         glActiveTexture(GL_TEXTURE0); glBindTexture(GL_TEXTURE_2D, mat.tex)
         bindMesh(lit, mesh)
+        val photoLayer = mat.unlit && mat.tex != 0
+        if (photoLayer) glDisable(GL_DEPTH_TEST)          // photo layers stack in the order they're given
         glDrawArrays(GL_TRIANGLES, 0, mesh.count)
+        if (photoLayer) glEnable(GL_DEPTH_TEST)
     }
 
     private fun drawScreen(mode: Int, top: FloatArray, bottom: FloatArray, amount: Float) {
@@ -306,12 +312,13 @@ in vec3 vW; in vec3 vN; in vec2 vUV; in vec4 vL;
 uniform sampler2D uTex; uniform float uUseTex; uniform vec4 uColor; uniform float uRough; uniform float uAlpha;
 uniform sampler2DShadow uShadow; uniform float uTexel; uniform float uUseShadow; uniform float uFloor;
 uniform vec3 uKeyPos; uniform vec3 uKeyDir; uniform vec3 uKeyCol; uniform vec3 uRimPos; uniform vec3 uRimCol;
-uniform vec3 uSkyTop; uniform vec3 uSkyBot; uniform vec3 uCam; uniform float uExposure;
+uniform vec3 uSkyTop; uniform vec3 uSkyBot; uniform vec3 uCam; uniform float uExposure; uniform float uUnlit;
 out vec4 o;
 vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }
 vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14), 0.0, 1.0); }
 void main(){
   vec4 tex = uUseTex > 0.5 ? texture(uTex, vUV) : vec4(1.0);
+  if (uUnlit > 0.5) { if (tex.a < 0.02) discard; o = vec4(min(vec3(1.0), tex.rgb * uColor.rgb * uExposure), tex.a * uColor.a * uAlpha); return; }
   vec3 base = lin(tex.rgb) * lin(uColor.rgb);
   vec3 N = normalize(vN); if (!gl_FrontFacing) N = -N;
   vec3 V = normalize(uCam - vW);
