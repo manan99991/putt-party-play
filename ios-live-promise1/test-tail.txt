@@ -1,40 +1,40 @@
-    t =    22.86s     Wait for com.tenzy.toolkit to idle
-    t =    24.86s Find the "smartrun-on-receipts" Switch
-RECEIPTRUN| switch 1 before Test run
-    t =    24.93s Waiting 10.0s for "smartrun-test-receipts" Any to exist
-    t =    25.98s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-test-receipts" Any`
-    t =    25.98s         Checking existence of `"smartrun-test-receipts" Any`
-    t =    26.06s Tap "smartrun-test-receipts" Any
-    t =    26.06s     Wait for com.tenzy.toolkit to idle
-    t =    26.06s     Find the "smartrun-test-receipts" Any
-    t =    26.13s     Check for interrupting elements affecting "smartrun-test-receipts" Button
-    t =    26.25s     Synthesize event
-    t =    26.58s     Wait for com.tenzy.toolkit to idle
-    t =    26.59s Waiting 120.0s for "smartrun-check-receipts" Any to exist
-    t =    27.65s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
-    t =    27.65s         Checking existence of `"smartrun-check-receipts" Any`
-    t =    28.03s         Capturing element debug description
-    t =    28.66s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
-    t =    28.66s         Checking existence of `"smartrun-check-receipts" Any`
-    t =    29.00s         Capturing element debug description
-    t =    29.63s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
-    t =    29.63s         Checking existence of `"smartrun-check-receipts" Any`
-    t =    29.94s         Capturing element debug description
-    t =    30.70s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
-    t =    30.70s         Checking existence of `"smartrun-check-receipts" Any`
-    t =    31.05s         Capturing element debug description
-    t =    31.67s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
-    t =    31.67s         Checking existence of `"smartrun-check-receipts" Any`
-    t =    32.00s         Capturing element debug description
-    t =    32.63s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
-    t =    32.63s         Checking existence of `"smartrun-check-receipts" Any`
-    t =    32.94s         Capturing element debug description
-    t =    33.66s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
-    t =    33.66s         Checking existence of `"smartrun-check-receipts" Any`
-    t =    34.04s         Capturing element debug description
-    t =    34.67s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
-    t =    34.67s         Checking existence of `"smartrun-check-receipts" Any`
-    t =    34.94s         Capturing element debug description
-    t =    35.68s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
-    t =    35.68s         Checking existence of `"smartrun-check-receipts" Any`
-    t =    35.97s         Capturing element debug description
+    t =    25.73s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' passed (32.041 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling]' started.
+    t =     0.00s Start Test at 2026-12-06 19:49:12.324
+    t =     0.10s Set Up
+    t =     0.10s Open com.tenzy.toolkit
+    t =     0.10s     Launch com.tenzy.toolkit
+    t =     0.10s         Terminate com.tenzy.toolkit:12709
+2026-12-06 19:49:15.702 xcodebuild[2974:14977] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 19:49:15.711 xcodebuild[2974:14977] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     5.79s         Setting up automation session
+    t =    16.47s         Wait for com.tenzy.toolkit to idle
+    t =    22.14s Waiting 25.0s for "describe-field" Any to exist
+    t =    23.20s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
+    t =    23.24s         Checking existence of `"describe-field" Any`
+    t =    23.75s Waiting 10.0s for "home-autoruns" Any to exist
+    t =    24.83s     Checking `Expect predicate `existsNoRetry == 1` for object "home-autoruns" Any`
+    t =    24.83s         Checking existence of `"home-autoruns" Any`
+    t =    25.13s Find the Window (First Match)
+    t =    25.28s Find the "home-autoruns" Any
+    t =    25.66s Find the "home-autoruns" Button
+    t =    25.80s Find the "home-autoruns" Button
+    t =    26.03s Find the "describe-field" Any
+    t =    26.12s Checking existence of `"fitsteps" Any`
+    t =    26.22s Find the "fitsteps" Any
+DIAG| home before swipe: card (20.0, 692.3333333333334, 362.0, 70.0) top (58.666666666666664, 156.33333333333331, 209.33333333333334, 20.00000000000003) window (0.0, 0.0, 402.0, 874.0) fit step=3 scale=nil natural=708 shown=708 room=725 refits=0
+    t =    26.26s Find the "home-autoruns" Button
+    t =    26.41s Swipe up Target Application 'com.tenzy.toolkit'
+    t =    26.41s     Wait for com.tenzy.toolkit to idle
+    t =    26.42s     Find the Target Application 'com.tenzy.toolkit'
+    t =    26.55s     Check for interrupting elements affecting "Tenzy" Application
+    t =    26.76s     Synthesize event
+    t =    27.31s     Wait for com.tenzy.toolkit to idle
+    t =    28.42s Find the "home-autoruns" Button
+    t =    28.75s Find the "describe-field" TextField
+    t =    28.82s Checking existence of `"fitsteps" StaticText`
+    t =    28.86s Find the "fitsteps" StaticText
+DIAG| home after swipe: card (20.0, 692.3333333333334, 362.0, 70.0) top (58.666666666666664, 156.33333333333331, 209.33333333333334, 20.00000000000003) fit step=3 scale=nil natural=708 shown=708 room=725 refits=0
+    t =    28.89s Find the "home-autoruns" Button
+    t =    29.04s Tear Down
