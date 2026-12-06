@@ -1,47 +1,56 @@
-name: Mac check
+# Quick check on the Mac mini (6 Dec): runs only the tests listed in .github/mac-check.txt, so a fix is proven in
+# minutes instead of waiting on the full cloud run. Push the test list to the mac-check branch to start it.
+# It cleans up after itself every time (5 Dec: the Mac's disk filled up and the runner stopped).
+name: mac-check
 on:
   push:
-    branches: [handytools]
-    paths: [".github/workflows/mac-check.yml"]
-  workflow_dispatch:
+    branches: [mac-check]
+concurrency: { group: mac-check, cancel-in-progress: true }
 jobs:
   check:
     runs-on: [self-hosted, tenzy-mac]
-    timeout-minutes: 30
+    timeout-minutes: 60
+    defaults:
+      run: { working-directory: ios }
     steps:
-      # 5 Dec: the Mac mini's disk hit 1 GB free mid-run and the runner crashed. Find what is using it.
-      # Every step is short and best-effort: a hung du must never hold the Mac.
-      - name: Disk overview
-        timeout-minutes: 3
-        continue-on-error: true
+      - name: Room on the disk first
+        working-directory: /
         run: |
-          df -h / /System/Volumes/Data 2>/dev/null
-          tmutil listlocalsnapshots / 2>/dev/null | head || true
-          xcrun simctl runtime list 2>/dev/null || true
-          ls -d /Applications/Xcode*.app 2>/dev/null
-          ls ~ ; ls ~/Library/Developer 2>/dev/null
-          ps -axo pid,etime,command | grep -iE "Runner.Listener|xcodebuild|Simulator|unity" | grep -v grep | head -20 || true
-      - name: Biggest folders in home (outside Library)
-        timeout-minutes: 6
-        continue-on-error: true
+          rm -rf ~/Library/Developer/Xcode/DerivedData/* 2>/dev/null || true
+          xcrun simctl delete unavailable 2>/dev/null || true
+          df -h ~ | tail -1
+          FREE=$(df -g ~ | tail -1 | awk '{print $4}')
+          [ "$FREE" -ge 25 ] || { echo "::error::only ${FREE} GB free on the Mac mini"; exit 1; }
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
+      - name: Generate project
         run: |
-          cd ~
-          for d in $(ls -A | grep -vE '^(Library|\.Trash)$'); do du -xsk "$d" 2>/dev/null; done | sort -n | tail -15 | awk '{printf "%.1f GB  %s\n",$1/1048576,$2}'
-      - name: Biggest folders in ~/Library (skipping iCloud and protected ones)
-        timeout-minutes: 8
-        continue-on-error: true
+          set -o pipefail
+          { xcrun metal -v >/dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain; } && bash "$GITHUB_WORKSPACE/.github/tools/xcodegen.sh" generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj
+      - name: Run the listed tests
         run: |
-          cd ~/Library
-          for d in Developer Caches Logs "Application Support" Containers "Group Containers" Android Unity; do
-            [ -d "$d" ] && du -xsk "$d" 2>/dev/null
-          done | sort -n | awk -F'\t' '{printf "%.1f GB  %s\n",$1/1048576,$2}'
-          du -xsk ~/Library/Developer/* ~/Library/Caches/* 2>/dev/null | sort -n | tail -12 | awk -F'\t' '{printf "%.1f GB  %s\n",$1/1048576,$2}'
-      - name: Big system-side folders
-        timeout-minutes: 6
-        continue-on-error: true
+          set -o pipefail
+          ONLY=$(grep -v '^\s*#' ../.github/mac-check.txt | grep -v '^\s*$' | sed 's/^/-only-testing:/' | tr '\n' ' ')
+          [ -n "$ONLY" ] || { echo "::error::no tests listed in .github/mac-check.txt"; exit 1; }
+          echo "running: $ONLY"
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin)["devices"]
+          c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
+          c.sort(key=lambda x:(x["name"] not in ("iPhone 18 Pro","iPhone 17 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])')
+          xcrun simctl shutdown "$UDID" 2>/dev/null || true; xcrun simctl erase "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
+          for p in camera microphone photos location; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
+          xcodebuild test -project HandyTools.xcodeproj -scheme HandyTools -destination "id=$UDID" -derivedDataPath DD $ONLY \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -skipPackagePluginValidation -skipMacroValidation \
+            2>&1 | tee check.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)|DIAG\|" || true
+          grep -E "error: -\[|Test Case .*failed" check.log | sort -u | head -20 | sed 's/^/::error::/' || true
+          grep -q "TEST SUCCEEDED" check.log
+      - name: Clean up
+        if: always()
         run: |
-          for d in /Library/Developer /Applications /private/var/vm /private/var/folders /Users/Shared /opt/homebrew; do
-            [ -d "$d" ] && du -xsk "$d" 2>/dev/null
-          done | sort -n | awk -F'\t' '{printf "%.1f GB  %s\n",$1/1048576,$2}'
-          du -xsk /Library/Developer/CoreSimulator/* /Library/Developer/CoreSimulator/Volumes/* 2>/dev/null | sort -n | tail -10 | awk -F'\t' '{printf "%.1f GB  %s\n",$1/1048576,$2}'
-          find /private/var/folders -maxdepth 4 -size +1G 2>/dev/null | head -10 || true
+          rm -rf DD 2>/dev/null || true
+          xcrun simctl shutdown all 2>/dev/null || true
+          df -h ~ | tail -1

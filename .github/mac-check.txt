@@ -1,0 +1,2 @@
+# One test per line (Target/Class/method or Target/Class). Push to the mac-check branch to run them on the Mac mini.
+HandyToolsUITests/PromiseTests/testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame
