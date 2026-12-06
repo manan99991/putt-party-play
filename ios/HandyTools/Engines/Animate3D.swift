@@ -25,6 +25,10 @@ final class Stage3D {
         renderer.autoenablesDefaultLighting = false
         camera.camera = SCNCamera()
         camera.camera?.wantsHDR = true
+        // Fixed exposure: every frame of a video is lit the same (auto exposure drifts per snapshot and blew bright scenes out).
+        camera.camera?.wantsExposureAdaptation = false
+        camera.camera?.exposureOffset = -0.35
+        camera.camera?.bloomThreshold = 0.9
         camera.camera?.bloomIntensity = 0.25
         camera.camera?.vignettingIntensity = 0.35
         camera.camera?.vignettingPower = 0.8
@@ -208,9 +212,9 @@ final class Stage3D {
 
         scene.background.contents = UIColor(red: 0.35, green: 0.24, blue: 0.16, alpha: 1)
         scene.lightingEnvironment.contents = Stage3D.gradient(top: UIColor(white: 1, alpha: 1), bottom: UIColor(red: 0.5, green: 0.36, blue: 0.25, alpha: 1))
-        scene.lightingEnvironment.intensity = 1.0
-        light(.spot, 1700, color: UIColor(red: 1, green: 0.95, blue: 0.86, alpha: 1), at: SCNVector3(-1.6, 3.6, 1.4), look: SCNVector3(0, 0, 0), shadows: true)
-        light(.ambient, 160, color: UIColor(red: 1, green: 0.9, blue: 0.8, alpha: 1), at: SCNVector3Zero)
+        scene.lightingEnvironment.intensity = 0.45
+        light(.spot, 1050, color: UIColor(red: 1, green: 0.95, blue: 0.86, alpha: 1), at: SCNVector3(-1.6, 3.6, 1.4), look: SCNVector3(0, 0, 0), shadows: true)
+        light(.ambient, 90, color: UIColor(red: 1, green: 0.9, blue: 0.8, alpha: 1), at: SCNVector3Zero)
         camera.camera?.fieldOfView = 38
         camera.camera?.wantsDepthOfField = true
         camera.camera?.fStop = 3.2
@@ -273,7 +277,7 @@ final class Stage3D {
         case .move(let kk, let vv): k = kk; v = vv
         }
         let left = max(0, n - k)
-        let thick = Float(0.035 + 0.11 * Double(left) / Double(max(1, n)))
+        let thick = Float(0.05 + 0.17 * Double(left) / Double(max(1, n)))
         block.scale = SCNVector3(1, thick / 0.1, 1)
         block.position = SCNVector3(spine + pageW / 2, thick / 2, 0)
         if let clip = scene.rootNode.childNode(withName: "clip", recursively: false) { clip.position = SCNVector3(spine, thick / 2 + 0.01, 0) }
@@ -288,12 +292,17 @@ final class Stage3D {
             let e = Stage3D.ease(v)
             pages.addChildNode(pageNode(k, angle: e * (.pi - 0.14), curl: sin(.pi * v) * 0.95, y0: top + 0.003))
         }
-        // Camera: high over the table, a slow handheld drift.
-        let drift = Float(sin(t * 0.8) * 0.03)
-        let fitW = Float(max(1, (Double(pageW) * 2.3) / Double(size.width / size.height) / 1.6))
-        camera.position = SCNVector3(0.05 + drift, 2.15 * fitW, 1.05 * fitW + drift)
-        camera.look(at: SCNVector3(0.05, 0, 0.06))
-        camera.camera?.focusDistance = CGFloat(sqrt(pow(2.15 * fitW, 2) + pow(1.05 * fitW, 2)))
+        // Camera: close in on the stack from the front, low enough that the block's paper edges and the
+        // turning page's curl read as solid; the page swings out of frame to the left. A slow handheld drift.
+        let drift = Float(sin(t * 0.8) * 0.025)
+        let span = 2 * tan(19 * Double.pi / 180)                       // visible size per unit of distance (38° fov)
+        let frameAspect = Double(size.width / size.height)
+        let d = Float(max(1.45 / (span * frameAspect), Double(pageD) * 1.45 / span))
+        let elev: Float = 0.92                                          // ~53° above the table
+        let target = SCNVector3(spine + pageW * 0.42, thick * 0.6, 0.04)
+        camera.position = SCNVector3(target.x + 0.12 + drift, target.y + d * sin(elev), target.z + d * cos(elev) + drift)
+        camera.look(at: target)
+        camera.camera?.focusDistance = CGFloat(d)
         if let h = handNode {
             // The thumb presses down as each page lets go.
             let press = Float(sin(.pi * v) * 0.02)
