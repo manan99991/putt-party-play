@@ -1,40 +1,40 @@
-    t =  1163.63s     Wait for com.tenzy.toolkit to idle
-    t =  1164.12s Swipe down Target Application 'com.tenzy.toolkit'
-    t =  1164.12s     Wait for com.tenzy.toolkit to idle
-    t =  1164.12s     Find the Target Application 'com.tenzy.toolkit'
-    t =  1164.19s     Check for interrupting elements affecting "Tenzy" Application
-    t =  1164.23s     Synthesize event
-    t =  1164.68s     Wait for com.tenzy.toolkit to idle
-    t =  1165.17s Swipe down Target Application 'com.tenzy.toolkit'
-    t =  1165.17s     Wait for com.tenzy.toolkit to idle
-    t =  1165.18s     Find the Target Application 'com.tenzy.toolkit'
-    t =  1165.22s     Check for interrupting elements affecting "Tenzy" Application
-    t =  1165.26s     Synthesize event
-    t =  1165.70s     Wait for com.tenzy.toolkit to idle
-    t =  1167.19s Get all elements bound by index for: Elements matching predicate '(label CONTAINS[c] "share" AND (NOT label CONTAINS[c] "shareable")) OR identifier CONTAINS[c] "share" OR label CONTAINS[c] "CSV" OR label CONTAINS[c] "Numbers" OR label CONTAINS[c] "Excel" OR label CONTAINS[c] "Export" OR label BEGINSWITH[c] "Send" OR identifier CONTAINS[c] "csv" OR identifier CONTAINS[c] "xlsx"'
-    t =  1167.24s Checking existence of `"ActivityListView" Other`
-DIAG| translate step 3 start: Share sheet in tree=false
-    t =  1167.31s Swipe up Target Application 'com.tenzy.toolkit'
-    t =  1167.31s     Wait for com.tenzy.toolkit to idle
-    t =  1167.31s     Find the Target Application 'com.tenzy.toolkit'
-    t =  1167.34s     Check for interrupting elements affecting "Tenzy" Application
-    t =  1167.38s     Synthesize event
-    t =  1167.81s     Wait for com.tenzy.toolkit to idle
-    t =  1168.30s Checking existence of `"ActivityListView" Other`
-DIAG| translate after swipe 1: Share sheet in tree=false
-    t =  1168.36s Swipe up Target Application 'com.tenzy.toolkit'
-    t =  1168.36s     Wait for com.tenzy.toolkit to idle
-    t =  1168.36s     Find the Target Application 'com.tenzy.toolkit'
-    t =  1168.39s     Check for interrupting elements affecting "Tenzy" Application
-    t =  1168.42s     Synthesize event
-    t =  1168.85s     Wait for com.tenzy.toolkit to idle
-    t =  1169.35s Checking existence of `"ActivityListView" Other`
-DIAG| translate after swipe 2: Share sheet in tree=false
-    t =  1169.46s Swipe up Target Application 'com.tenzy.toolkit'
-    t =  1169.46s     Wait for com.tenzy.toolkit to idle
-    t =  1169.46s     Find the Target Application 'com.tenzy.toolkit'
-    t =  1169.49s     Check for interrupting elements affecting "Tenzy" Application
-    t =  1169.53s     Synthesize event
-    t =  1169.98s     Wait for com.tenzy.toolkit to idle
-    t =  1170.45s Checking existence of `"ActivityListView" Other`
-DIAG| translate after swipe 3: Share sheet in tree=false
+    t =   511.02s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
+    t =   511.20s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
+    t =   511.34s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
+    t =   511.48s Get all elements bound by index for: Descendants matching type Button
+    t =   511.61s Checking existence of `Button (Element at index 0)`
+    t =   511.69s Find the Button (Element at index 0)
+    t =   511.88s Find the "BackButton" Button
+    t =   511.98s Find the "BackButton" Button
+    t =   512.08s Checking existence of `"ActivityListView" Other`
+    t =   512.29s Checking existence of `"ActivityListView" Other`
+    t =   512.51s Tap "BackButton" Button[0.50, 0.50]
+    t =   512.51s     Wait for com.tenzy.toolkit to idle
+    t =   512.51s     Find the "BackButton" Button
+    t =   512.64s     Check for interrupting elements affecting "BackButton" Button
+    t =   512.81s     Synthesize event
+    t =   512.82s         Find the "BackButton" Button
+    t =   512.92s         Find the "BackButton" Button
+    t =   513.04s         Find the "BackButton" Button
+    t =   513.44s     Wait for com.tenzy.toolkit to idle
+    t =   515.32s Checking existence of `"Leave" Button`
+    t =   515.49s Checking existence of `"Leave" Button`
+    t =   515.54s Checking existence of `"Discard" Button`
+    t =   515.58s Checking existence of `"Discard" Button`
+    t =   515.64s Checking existence of `"Close" Button`
+    t =   515.72s Checking existence of `"Close" Button`
+    t =   515.78s Checking existence of `"Don't Save" Button`
+    t =   515.82s Checking existence of `"Don't Save" Button`
+    t =   515.87s Waiting 10.0s for "BackButton" Button to not exist
+    t =   516.90s     Checking `Expect predicate `existsNoRetry == 0` for object "BackButton" Button`
+    t =   516.90s         Checking existence of `"BackButton" Button`
+    t =   516.93s Waiting 10.0s for Any (First Match) to exist
+    t =   517.97s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   517.97s         Checking existence of `Any (First Match)`
+RESULTPAGE rest: ok — 0 share button(s), 87s
+    t =   518.00s Terminate com.tenzy.toolkit:55054
+    t =   519.10s Open com.tenzy.toolkit
+    t =   519.10s     Launch com.tenzy.toolkit
+2026-12-06 17:27:33.951 xcodebuild[3712:17264] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 17:27:33.951 xcodebuild[3712:17264] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   520.45s         Setting up automation session
