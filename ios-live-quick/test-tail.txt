@@ -1,40 +1,40 @@
-    t =    21.49s Checking existence of `"trailer-title" TextField`
-    t =    23.58s Checking existence of `"trailer-title" TextField`
-    t =    26.22s Checking existence of `"trailer-title" TextField`
-<unknown>:0: warning: -[HandyToolsUITests.CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
-    t =    26.50s Tap "trailer-title" TextField
-    t =    26.50s     Wait for com.tenzy.toolkit to idle
-    t =    26.50s     Find the "trailer-title" TextField
-    t =    26.53s     Check for interrupting elements affecting "trailer-title" TextField
-    t =    26.58s     Synthesize event
-    t =    26.89s     Wait for com.tenzy.toolkit to idle
-    t =    33.19s Type 'The Test
-' into "trailer-title" TextField
-    t =    33.20s     Wait for com.tenzy.toolkit to idle
-    t =    33.58s     Find the "trailer-title" TextField
-    t =    33.84s     Check for interrupting elements affecting "trailer-title" TextField
-    t =    33.98s     Synthesize event
-    t =    34.37s     Wait for com.tenzy.toolkit to idle
-    t =    34.46s Waiting 30.0s for "trailer-make" Button to exist
-    t =    35.52s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-make" Button`
-    t =    35.52s         Checking existence of `"trailer-make" Button`
-    t =    35.57s Checking existence of `"trailer-make" Button`
-    t =    35.60s Find the "trailer-make" Button
-    t =    36.65s Tap "trailer-make" Button
-    t =    36.66s     Wait for com.tenzy.toolkit to idle
-    t =    36.66s     Find the "trailer-make" Button
-    t =    36.70s     Check for interrupting elements affecting "trailer-make" Button
-    t =    36.74s     Synthesize event
-    t =    37.06s     Wait for com.tenzy.toolkit to idle
-    t =    37.14s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|0 s and still waiting
-    t =    47.34s Checking existence of `"trailer-result" Any`
-    t =    57.52s Checking existence of `"trailer-result" Any`
-    t =    67.68s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|30 s and still waiting
-    t =    77.85s Checking existence of `"trailer-result" Any`
-    t =    87.99s Checking existence of `"trailer-result" Any`
-    t =    98.19s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|61 s and still waiting
-    t =   108.50s Checking existence of `"trailer-result" Any`
-    t =   118.68s Checking existence of `"trailer-result" Any`
+    t =    88.96s Waiting 10.0s for "fx-background-photo" Any to exist
+    t =    89.97s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-background-photo" Any`
+    t =    89.98s         Checking existence of `"fx-background-photo" Any`
+    t =    90.13s Waiting 4.0s for "celebrate-make" Button to exist
+    t =    91.21s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-make" Button`
+    t =    91.21s         Checking existence of `"celebrate-make" Button`
+    t =    91.38s Checking existence of `"celebrate-make" Button`
+    t =    91.49s Checking existence of `"celebrate-make" Button`
+    t =    91.56s Find the "celebrate-make" Button
+    t =    91.66s Find the "celebrate-make" Button
+    t =    91.72s Find the Window (First Match)
+    t =    91.75s Swipe up Target Application 'com.tenzy.toolkit'
+    t =    91.75s     Wait for com.tenzy.toolkit to idle
+    t =    91.76s     Find the Target Application 'com.tenzy.toolkit'
+    t =    91.83s     Check for interrupting elements affecting "Tenzy" Application
+    t =    91.89s     Synthesize event
+    t =    92.32s     Wait for com.tenzy.toolkit to idle
+    t =    93.04s Checking existence of `"celebrate-make" Button`
+    t =    93.15s Find the "celebrate-make" Button
+    t =    94.31s Tap "celebrate-make" Button
+    t =    94.31s     Wait for com.tenzy.toolkit to idle
+    t =    94.32s     Find the "celebrate-make" Button
+    t =    94.44s     Check for interrupting elements affecting "celebrate-make" Button
+    t =    94.53s     Synthesize event
+    t =    94.87s     Wait for com.tenzy.toolkit to idle
+    t =    94.91s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
+    t =   105.27s Checking existence of `"studio-post" Any`
+    t =   115.61s Checking existence of `"studio-post" Any`
+    t =   126.19s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|31 s and still waiting
+    t =   136.49s Checking existence of `"studio-post" Any`
+    t =   146.85s Checking existence of `"studio-post" Any`
+    t =   157.19s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|62 s and still waiting
+    t =   167.63s Checking existence of `"studio-post" Any`
+    t =   177.98s Checking existence of `"studio-post" Any`
+    t =   188.34s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|93 s and still waiting
+    t =   198.69s Checking existence of `"studio-post" Any`
