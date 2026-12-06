@@ -1,1 +1,1 @@
-HandyToolsUITests/PromiseTests/testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame
+HandyToolsUITests/PromiseTests/testHomeCameraTakesAPhotoOrAVideo
