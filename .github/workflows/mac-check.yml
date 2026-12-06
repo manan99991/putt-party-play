@@ -22,8 +22,9 @@ jobs:
           df -h ~ | tail -1
           FREE=$(df -g ~ | tail -1 | awk '{print $4}')
           # What's using the space (measured only; nothing here is removed).
-          if [ "$FREE" -lt 25 ]; then du -sh ~/actions-runner/_work/*/*/ios/DD ~/actions-runner/_work ~/Library/Developer/* ~/Library/Developer/CoreSimulator/* ~/Library/Developer/Xcode/* ~/Library/Caches ~/tenzy-renders 2>/dev/null | sort -h | tail -20; fi
-          [ "$FREE" -ge 25 ] || { echo "::error::only ${FREE} GB free on the Mac mini"; exit 1; }
+          if [ "$FREE" -lt 30 ]; then du -sh /Applications/Xcode*.app /Library/Developer/CoreSimulator/Volumes/* ~/Downloads ~/Movies ~/Pictures ~/actions-runner/_work/*/*/ios/DD ~/actions-runner/_work ~/Library/Developer/* ~/Library/Developer/CoreSimulator/* ~/Library/Developer/Xcode/* ~/Library/Caches ~/tenzy-renders 2>/dev/null | sort -h | tail -20; fi
+          # 12 GB is room for one test build (removed again when it ends).
+          [ "$FREE" -ge 12 ] || { echo "::error::only ${FREE} GB free on the Mac mini"; exit 1; }
       - uses: actions/checkout@v4
         with: { fetch-depth: 1 }
       - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
