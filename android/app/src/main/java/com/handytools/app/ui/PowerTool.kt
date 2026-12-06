@@ -184,6 +184,7 @@ fun toolTint(route: String): Color = when (route) {
     "storage" -> Color(0xFF059669)      // emerald
     "parked" -> Color(0xFF16A34A)       // green
     "gifmaker" -> Color(0xFFA855F7)     // purple
+    "animate" -> Color(0xFF6366F1)      // indigo
     "invoice" -> Color(0xFF4338CA)      // indigo
     else -> HandyColors.Accent
 }

@@ -27,6 +27,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.material.icons.outlined.ViewInAr
 import androidx.compose.material.icons.outlined.IosShare
 import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.VideoLibrary
@@ -169,6 +170,10 @@ val TOOLS = listOf(
         listOf("storage","space","full","breakdown","disk","gb","files","photos","videos","folders","largest","clean"),
         about = "A clear map of what's using your space — photos, videos, the biggest folders and largest files — so you know what to clear.",
         tint = Color(0xFF10B981), vicon = Icons.Outlined.PieChart),
+    HTool("animate", "Animate", "Photos → a 3D video", 0, 0,
+        listOf("animate","animation","slideshow","photo video","3d","cube","flipbook","flip book","polaroid","carousel","card flip","doors","ken burns","page turn","photos to video","montage","memories"),
+        about = "Pick photos and a style and Tenzy makes a video: a real 3D cube turning, a flipbook riffling on a table, cards flipping, doors opening, Polaroids dropping onto a pile — or one of 20 smooth and fun transitions. Made on your phone.",
+        tint = Color(0xFF6366F1), vicon = Icons.Outlined.ViewInAr),
     HTool("gifmaker", "GIF Maker", "Video → looping GIF", 0, 0,
         listOf("gif","video","animation","loop","convert","share","clip","meme"),
         about = "Pick a short video and Tenzy turns it into a smooth looping GIF, made on your phone.",
