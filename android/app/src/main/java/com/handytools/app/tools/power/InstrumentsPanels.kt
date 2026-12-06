@@ -188,7 +188,7 @@ internal fun AltitudePanel() {
             if (best != null) {
                 ref = best; prefs.altRef = best
                 HandyHaptics.medium(ctx)
-                Toast.makeText(ctx, "Reference set — gains show from here", Toast.LENGTH_SHORT).show()
+                Toast.makeText(ctx, com.handytools.app.I18n.t("Reference set — gains show from here"), Toast.LENGTH_SHORT).show()
             }
         }
         if (!ref.isNaN()) HTextButton("Clear reference") { ref = Float.NaN; prefs.altRef = Float.NaN }
@@ -345,7 +345,7 @@ internal fun RulerPanel() {
                 HPrimaryButton("Done", Modifier.weight(1f)) {
                     prefs.rulerFactor = factor; calibrating = false
                     HandyHaptics.medium(ctx)
-                    Toast.makeText(ctx, "Ruler calibrated", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(ctx, com.handytools.app.I18n.t("Ruler calibrated"), Toast.LENGTH_SHORT).show()
                 }
                 HSecondaryButton("Reset", Modifier.weight(1f)) { factor = 1f; prefs.rulerFactor = 1f }
             }
@@ -439,7 +439,7 @@ internal fun MagnifierPanel() {
                     if (frozen != null) frozen = null
                     else {
                         val b = previewView.bitmap
-                        if (b == null) Toast.makeText(ctx, "Camera is still starting — try again", Toast.LENGTH_SHORT).show()
+                        if (b == null) Toast.makeText(ctx, com.handytools.app.I18n.t("Camera is still starting — try again"), Toast.LENGTH_SHORT).show()
                         else { frozen = b; HandyHaptics.light(ctx) }
                     }
                 }
@@ -447,7 +447,7 @@ internal fun MagnifierPanel() {
             Spacer(Modifier.height(8.dp))
             HPrimaryButton("Save frame") {
                 val b = frozen ?: previewView.bitmap
-                if (b == null) Toast.makeText(ctx, "Nothing to save yet", Toast.LENGTH_SHORT).show()
+                if (b == null) Toast.makeText(ctx, com.handytools.app.I18n.t("Nothing to save yet"), Toast.LENGTH_SHORT).show()
                 else scope.launch {
                     val ok = instrSaveBitmap(ctx, b, "Magnifier")
                     if (ok) HandyHaptics.success(ctx)

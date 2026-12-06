@@ -76,7 +76,7 @@ fun TextToolsScreen() {
             HSecondaryButton("Copy", modifier = Modifier.weight(1f)) {
                 val cb = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                 cb.setPrimaryClip(ClipData.newPlainText(com.handytools.app.I18n.t("text"), text))
-                Toast.makeText(ctx, "Copied", Toast.LENGTH_SHORT).show()
+                Toast.makeText(ctx, com.handytools.app.I18n.t("Copied"), Toast.LENGTH_SHORT).show()
             }
             HSecondaryButton("Share", modifier = Modifier.weight(1f)) { Share.text(ctx, text) }
         }

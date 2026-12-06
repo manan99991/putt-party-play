@@ -383,7 +383,7 @@ fun VoiceToolScreen() {
 
     fun copyText(t: String) {
         (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText(com.handytools.app.I18n.t("note"), t))
-        Toast.makeText(ctx, "Copied", Toast.LENGTH_SHORT).show()
+        Toast.makeText(ctx, com.handytools.app.I18n.t("Copied"), Toast.LENGTH_SHORT).show()
     }
 
     fun shareAudio(f: File) {
@@ -549,7 +549,7 @@ fun VoiceToolScreen() {
         }
         val visible = if (query.isBlank()) notes else notes.filter { it.title.contains(query, true) || it.transcript.contains(query, true) }
         if (notes.isEmpty()) Text(com.handytools.app.I18n.t("No notes yet."), color = Handy.palette.textSecondary, modifier = Modifier.padding(10.dp))
-        else if (visible.isEmpty()) Text("No notes match \"$query\".", color = Handy.palette.textSecondary, modifier = Modifier.padding(10.dp))
+        else if (visible.isEmpty()) Text(com.handytools.app.I18n.t("No notes match") + " \"$query\".", color = Handy.palette.textSecondary, modifier = Modifier.padding(10.dp))
         else Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             visible.forEach { n ->
                 val isCurrent = savedId == n.id

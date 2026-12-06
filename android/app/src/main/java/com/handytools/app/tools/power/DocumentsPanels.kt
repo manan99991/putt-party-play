@@ -244,7 +244,7 @@ internal fun DocFinderPanel(st: DocFinderState) {
 
     fun addSources(list: List<FinderSource>) {
         val fresh = list.filter { s -> st.sources.none { it.uri == s.uri } }
-        if (fresh.isEmpty()) { Toast.makeText(ctx, "Already added", Toast.LENGTH_SHORT).show(); return }
+        if (fresh.isEmpty()) { Toast.makeText(ctx, com.handytools.app.I18n.t("Already added"), Toast.LENGTH_SHORT).show(); return }
         st.sources += fresh
         WordFinder.saveSources(ctx, st.sources.toList())
         reindex(force = true)
@@ -269,7 +269,7 @@ internal fun DocFinderPanel(st: DocFinderState) {
     fun openDoc(uri: Uri) {
         try {
             ctx.startActivity(Intent(Intent.ACTION_VIEW).setData(uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK))
-        } catch (_: Exception) { Toast.makeText(ctx, "No app on this phone can open that file.", Toast.LENGTH_SHORT).show() }
+        } catch (_: Exception) { Toast.makeText(ctx, com.handytools.app.I18n.t("No app on this phone can open that file."), Toast.LENGTH_SHORT).show() }
     }
 
     OutlinedTextField(
@@ -344,7 +344,7 @@ internal fun DocFinderPanel(st: DocFinderState) {
                         HChip("Save", false) {
                             st.saved.add(0, SavedPassage(hit.doc.name, hit.doc.uri.toString(), hit.snippet))
                             WordFinder.saveSaved(ctx, st.saved.toList())
-                            Toast.makeText(ctx, "Passage saved", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(ctx, com.handytools.app.I18n.t("Passage saved"), Toast.LENGTH_SHORT).show()
                         }
                     }
                 }

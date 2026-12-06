@@ -1127,7 +1127,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
                 Text(r.text, style = MaterialTheme.typography.bodyMedium)
                 HSecondaryButton("Copy") {
                     (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText(com.handytools.app.I18n.t("Tenzy"), r.text))
-                    if (android.os.Build.VERSION.SDK_INT < 33) android.widget.Toast.makeText(ctx, "Copied", android.widget.Toast.LENGTH_SHORT).show()
+                    if (android.os.Build.VERSION.SDK_INT < 33) android.widget.Toast.makeText(ctx, com.handytools.app.I18n.t("Copied"), android.widget.Toast.LENGTH_SHORT).show()
                 }
             }
             is Payload.Pic -> {
@@ -1144,7 +1144,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
                 val from = source
                 if (chain.versus && joined.size == 2) {
                     // Before and after: side by side, one above the other, or half and half.
-                    Text("Try another layout", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                    Text(com.handytools.app.I18n.t("Try another layout"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                     ChoiceChips(TextTidy.REVEAL_STYLES, look) { id ->
                         if (restyling || id == look) return@ChoiceChips
                         restyling = true
@@ -1155,7 +1155,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
                     }
                 } else if (chain.collage && joined.size > 1) {
                     // A collage: the same photos in another layout.
-                    Text("Try another layout", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                    Text(com.handytools.app.I18n.t("Try another layout"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                     ChoiceChips(TextTidy.COLLAGE_LOOKS, look) { id ->
                         if (restyling || id == look) return@ChoiceChips
                         restyling = true
@@ -1179,7 +1179,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
                             restyling = false
                         }
                     }
-                    if (restyling) Text("Making that look…", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                    if (restyling) Text(com.handytools.app.I18n.t("Making that look…"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 }
                 HPrimaryButton("Save or share") {
                     val f = File(ctx.cacheDir, TextTidy.fileName(chain.fileName, chain.name, ext = "jpg")).also { it.writeBytes(MediaEngine.jpeg(r.bmp, 92)) }
@@ -1195,7 +1195,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
                 if (r.ext.equals("gif", ignoreCase = true)) GifView(r.bytes, Modifier.fillMaxWidth().heightIn(max = 320.dp))
                 if (r.ext.equals("gif", ignoreCase = true) && chain.gif && joined.size > 1) {
                     // Photos played as a GIF: slow, fast, back and forth or fading, one tap away on the same photos.
-                    Text("Try another look", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                    Text(com.handytools.app.I18n.t("Try another look"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                     ChoiceChips(TextTidy.GIF_LOOKS, look) { id ->
                         if (restyling || id == look) return@ChoiceChips
                         restyling = true
@@ -1205,7 +1205,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
                             restyling = false
                         }
                     }
-                    if (restyling) Text("Making that look…", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                    if (restyling) Text(com.handytools.app.I18n.t("Making that look…"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
                 }
                 Text("${r.bytes.size / 1024} KB · ${r.ext.uppercase()}", style = MaterialTheme.typography.bodySmall)
                 HPrimaryButton("Save or share") {
@@ -1297,7 +1297,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
             val texts = ok.mapNotNull { b -> b.text?.let { "$noun ${b.n}\n$it" } }
             if (texts.isNotEmpty()) HSecondaryButton("Copy all text") {
                 (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText(com.handytools.app.I18n.t("Tenzy"), texts.joinToString("\n\n")))
-                if (android.os.Build.VERSION.SDK_INT < 33) android.widget.Toast.makeText(ctx, "Copied", android.widget.Toast.LENGTH_SHORT).show()
+                if (android.os.Build.VERSION.SDK_INT < 33) android.widget.Toast.makeText(ctx, com.handytools.app.I18n.t("Copied"), android.widget.Toast.LENGTH_SHORT).show()
             }
         }
         HSecondaryButton("Done") { onDone() }

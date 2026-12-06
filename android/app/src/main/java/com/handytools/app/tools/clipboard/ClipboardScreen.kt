@@ -84,7 +84,7 @@ fun ClipboardScreen() {
                 HCard(Modifier.fillMaxWidth().handyListEnter(i, reduceMotion), onClick = {
                     (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager)
                         .setPrimaryClip(ClipData.newPlainText(com.handytools.app.I18n.t("Tenzy"), c.text))
-                    android.widget.Toast.makeText(ctx, "Copied — paste it anywhere", android.widget.Toast.LENGTH_SHORT).show()
+                    android.widget.Toast.makeText(ctx, com.handytools.app.I18n.t("Copied — paste it anywhere"), android.widget.Toast.LENGTH_SHORT).show()
                 }) {
                     Text((if (c.pinned) "📌 " else "") + c.text, Modifier.padding(14.dp), maxLines = 3, style = MaterialTheme.typography.bodyLarge)
                 }

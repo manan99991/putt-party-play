@@ -147,7 +147,7 @@ fun FlashlightToolScreen() {
     fun flashMorse(msg: String) {
         val code = FlMorse.encode(msg)
         morseCode = code
-        if (code.isBlank()) { Toast.makeText(ctx, "Nothing to flash — letters and numbers only", Toast.LENGTH_SHORT).show(); return }
+        if (code.isBlank()) { Toast.makeText(ctx, com.handytools.app.I18n.t("Nothing to flash — letters and numbers only"), Toast.LENGTH_SHORT).show(); return }
         morseJob?.cancel()
         stopPattern()
         morseJob = scope.launch {
@@ -235,7 +235,7 @@ fun FlashlightToolScreen() {
                 )
                 HPrimaryButton("Flash", Modifier.width(96.dp)) {
                     val m = morseText.trim()
-                    if (m.isEmpty()) Toast.makeText(ctx, "Type a message", Toast.LENGTH_SHORT).show() else flashMorse(m)
+                    if (m.isEmpty()) Toast.makeText(ctx, com.handytools.app.I18n.t("Type a message"), Toast.LENGTH_SHORT).show() else flashMorse(m)
                 }
             }
             InstrBar(morseProgress)
@@ -310,7 +310,7 @@ private fun MirrorView() {
             val preview = Preview.Builder().build().also { it.surfaceProvider = previewView.surfaceProvider }
             p.unbindAll()
             val cam = runCatching { p.bindToLifecycle(lifecycle, CameraSelector.DEFAULT_FRONT_CAMERA, preview) }.getOrNull()
-            if (cam == null) { Toast.makeText(ctx, "No front camera on this phone", Toast.LENGTH_SHORT).show(); return@addListener }
+            if (cam == null) { Toast.makeText(ctx, com.handytools.app.I18n.t("No front camera on this phone"), Toast.LENGTH_SHORT).show(); return@addListener }
             camera = cam
             maxZoom = (cam.cameraInfo.zoomState.value?.maxZoomRatio ?: 3f).coerceAtLeast(1.01f)
             cam.cameraControl.setZoomRatio(zoom.coerceIn(1f, maxZoom))

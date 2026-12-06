@@ -282,7 +282,7 @@ private fun shareSheet(ctx: Context, uri: Uri?, mime: String) {
         val i = Intent(Intent.ACTION_SEND).setType(mime.ifBlank { "*/*" })
             .putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         ctx.startActivity(Intent.createChooser(i, "Send").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-    } catch (_: Exception) { Toast.makeText(ctx, "Nothing on this phone can take that file.", Toast.LENGTH_SHORT).show() }
+    } catch (_: Exception) { Toast.makeText(ctx, com.handytools.app.I18n.t("Nothing on this phone can take that file."), Toast.LENGTH_SHORT).show() }
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -351,7 +351,7 @@ private fun ShareQrPanel(st: ShareQrState) {
             }
             HSecondaryButton("Share", Modifier.weight(1f)) {
                 val f = ShareEngine.pngFile(ctx, bmp, "Tenzy-QR")
-                if (f != null) Share.file(ctx, f, "image/png") else Toast.makeText(ctx, "Couldn't write the image.", Toast.LENGTH_SHORT).show()
+                if (f != null) Share.file(ctx, f, "image/png") else Toast.makeText(ctx, com.handytools.app.I18n.t("Couldn't write the image."), Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -444,20 +444,20 @@ private fun ShareScanResult(d: QrDecoded) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         if (safe) HPrimaryButton("Open link", Modifier.weight(1f)) { openLink(ctx, d.raw) }
                         else HSecondaryButton("Open anyway", Modifier.weight(1f)) { openLink(ctx, d.raw) }
-                        HSecondaryButton("Copy", Modifier.weight(1f)) { ShareEngine.copy(ctx, "Link", d.raw); Toast.makeText(ctx, "Copied", Toast.LENGTH_SHORT).show() }
+                        HSecondaryButton("Copy", Modifier.weight(1f)) { ShareEngine.copy(ctx, "Link", d.raw); Toast.makeText(ctx, com.handytools.app.I18n.t("Copied"), Toast.LENGTH_SHORT).show() }
                     }
                 }
                 QrKind.WIFI -> {
                     val creds = ShareEngine.parseWifi(d.raw)
                     if (creds == null) {
                         Text(com.handytools.app.I18n.t("Couldn't read the network details from this code."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(bottom = 10.dp))
-                        HSecondaryButton("Copy") { ShareEngine.copy(ctx, "Code", d.raw); Toast.makeText(ctx, "Copied", Toast.LENGTH_SHORT).show() }
+                        HSecondaryButton("Copy") { ShareEngine.copy(ctx, "Code", d.raw); Toast.makeText(ctx, com.handytools.app.I18n.t("Copied"), Toast.LENGTH_SHORT).show() }
                     } else {
                         Text("${creds.ssid}  ·  ${if (creds.password.isBlank()) "open network" else creds.security}", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(bottom = 10.dp))
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             HPrimaryButton("Join network", Modifier.weight(1f)) { joinStatus = ShareEngine.joinWifi(ctx, creds) }
                             HSecondaryButton("Copy password", Modifier.weight(1f), enabled = creds.password.isNotBlank()) {
-                                ShareEngine.copy(ctx, "Wi-Fi password", creds.password); Toast.makeText(ctx, "Password copied", Toast.LENGTH_SHORT).show()
+                                ShareEngine.copy(ctx, "Wi-Fi password", creds.password); Toast.makeText(ctx, com.handytools.app.I18n.t("Password copied"), Toast.LENGTH_SHORT).show()
                             }
                         }
                         joinStatus?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 8.dp)) }
@@ -470,14 +470,14 @@ private fun ShareScanResult(d: QrDecoded) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         HPrimaryButton("Insert contact", Modifier.weight(1f)) {
                             try { ctx.startActivity(ShareEngine.insertContactIntent(c).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-                            catch (_: Exception) { Toast.makeText(ctx, "No contacts app found — details copied instead.", Toast.LENGTH_SHORT).show(); ShareEngine.copy(ctx, "Contact", d.raw) }
+                            catch (_: Exception) { Toast.makeText(ctx, com.handytools.app.I18n.t("No contacts app found — details copied instead."), Toast.LENGTH_SHORT).show(); ShareEngine.copy(ctx, "Contact", d.raw) }
                         }
-                        HSecondaryButton("Copy", Modifier.weight(1f)) { ShareEngine.copy(ctx, "Contact", d.raw); Toast.makeText(ctx, "Copied", Toast.LENGTH_SHORT).show() }
+                        HSecondaryButton("Copy", Modifier.weight(1f)) { ShareEngine.copy(ctx, "Contact", d.raw); Toast.makeText(ctx, com.handytools.app.I18n.t("Copied"), Toast.LENGTH_SHORT).show() }
                     }
                 }
                 QrKind.TEXT, QrKind.BARCODE -> {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        HPrimaryButton("Copy", Modifier.weight(1f)) { ShareEngine.copy(ctx, "Code", d.raw); Toast.makeText(ctx, "Copied", Toast.LENGTH_SHORT).show() }
+                        HPrimaryButton("Copy", Modifier.weight(1f)) { ShareEngine.copy(ctx, "Code", d.raw); Toast.makeText(ctx, com.handytools.app.I18n.t("Copied"), Toast.LENGTH_SHORT).show() }
                         HSecondaryButton(if (d.kind == QrKind.BARCODE) "Look it up" else "Share", Modifier.weight(1f)) {
                             if (d.kind == QrKind.BARCODE) openLink(ctx, "https://www.google.com/search?q=" + Uri.encode(d.raw)) else Share.text(ctx, d.raw)
                         }
@@ -491,7 +491,7 @@ private fun ShareScanResult(d: QrDecoded) {
 private fun openLink(ctx: android.content.Context, url: String) {
     val u = if (url.startsWith("http", ignoreCase = true)) url else "https://$url"
     try { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(u)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-    catch (_: Exception) { Toast.makeText(ctx, "No browser found — link copied.", Toast.LENGTH_SHORT).show(); ShareEngine.copy(ctx, "Link", u) }
+    catch (_: Exception) { Toast.makeText(ctx, com.handytools.app.I18n.t("No browser found — link copied."), Toast.LENGTH_SHORT).show(); ShareEngine.copy(ctx, "Link", u) }
 }
 
 /** CameraX preview + ML Kit barcode analysis (same recipe as the QR tool). Unbinds when it leaves the screen. */

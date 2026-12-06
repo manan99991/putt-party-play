@@ -25,7 +25,7 @@ object QuickActions {
 
     fun toggleFlashlight(ctx: Context): Boolean {
         val cm = ctx.getSystemService(Context.CAMERA_SERVICE) as CameraManager
-        val id = torchCameraId(cm) ?: run { Toast.makeText(ctx, "No flash on this device", Toast.LENGTH_SHORT).show(); return false }
+        val id = torchCameraId(cm) ?: run { Toast.makeText(ctx, com.handytools.app.I18n.t("No flash on this device"), Toast.LENGTH_SHORT).show(); return false }
         torchOn = !torchOn
         runCatching { cm.setTorchMode(id, torchOn) }.onFailure { torchOn = false }
         return torchOn

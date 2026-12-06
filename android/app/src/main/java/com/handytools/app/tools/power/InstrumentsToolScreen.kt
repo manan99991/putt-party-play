@@ -232,7 +232,7 @@ private fun LevelPanel() {
                 offRoll = rawRoll; offPitch = rawPitch; offBar = rawBar
                 prefs.levelOffRoll = rawRoll; prefs.levelOffPitch = rawPitch; prefs.levelOffBar = rawBar
                 HandyHaptics.medium(ctx)
-                Toast.makeText(ctx, "Zeroed to current angle", Toast.LENGTH_SHORT).show()
+                Toast.makeText(ctx, com.handytools.app.I18n.t("Zeroed to current angle"), Toast.LENGTH_SHORT).show()
             }
         }
         if (offRoll != 0f || offPitch != 0f || offBar != 0f) {
@@ -381,7 +381,7 @@ private fun SoundPanel() {
     fun start() {
         peak = 0; sum = 0; n = 0
         running = meter.start()
-        if (!running) Toast.makeText(ctx, "Couldn't open the microphone", Toast.LENGTH_SHORT).show()
+        if (!running) Toast.makeText(ctx, com.handytools.app.I18n.t("Couldn't open the microphone"), Toast.LENGTH_SHORT).show()
     }
     val permLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
         granted = ok; denied = !ok

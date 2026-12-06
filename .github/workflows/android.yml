@@ -130,6 +130,9 @@ jobs:
         run: |
           echo "$PLAY_JSON" > "$GITHUB_WORKSPACE/play-key.json"
           export SUPPLY_JSON_KEY_PATH="$GITHUB_WORKSPACE/play-key.json"
+          # "Ship-Track=internal" in the commit sends the bundle to internal testing (the TestFlight of Play), not production.
+          if echo "${{ github.event.head_commit.message }}" | grep -q "Ship-Track=internal"; then export SUPPLY_TRACK=internal; fi
+          echo "Play track: ${SUPPLY_TRACK:-production}"
           # The runner's gems can land outside PATH (23 Nov: "fastlane: command not found"), so put both gem bin
           # folders on PATH and fail loudly if fastlane still isn't there.
           gem install fastlane --no-document --quiet --user-install || sudo gem install fastlane --no-document --quiet

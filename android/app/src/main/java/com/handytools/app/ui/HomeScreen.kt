@@ -403,7 +403,7 @@ fun HomeScreen(onOpen: (String) -> Unit) {
                     Spacer(Modifier.height(HandyTokens.Space48))
                     Icon(Icons.Outlined.Search, null, tint = Handy.palette.textSecondary, modifier = Modifier.size(36.dp))
                     Spacer(Modifier.height(HandyTokens.Space8))
-                    Text("No tools match \"$query\"", color = Handy.palette.textSecondary)
+                    Text(com.handytools.app.I18n.t("No tools match") + " \"$query\"", color = Handy.palette.textSecondary)
                 }
             } else {
                 // Fit every tool on one page: size each card so all rows land inside the viewport (no

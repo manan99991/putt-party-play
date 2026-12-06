@@ -90,7 +90,7 @@ fun PowerToolPage(
                 Spacer(Modifier.width(10.dp))
             }
             Text(
-                tool.name, color = MaterialTheme.colorScheme.onBackground,
+                com.handytools.app.I18n.t(tool.name), color = MaterialTheme.colorScheme.onBackground,
                 style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold, maxLines = 1
             )
         }

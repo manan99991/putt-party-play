@@ -32,7 +32,7 @@ class AskDictation(private val ctx: Context, private val onText: (String) -> Uni
         r.setRecognitionListener(object : RecognitionListener {
             private fun words(b: Bundle?) = b?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()?.takeIf { it.isNotBlank() }
             override fun onPartialResults(b: Bundle?) { words(b)?.let(onText) }
-            override fun onResults(b: Bundle?) { words(b)?.let(onText); main.post { stop() } }
+            override fun onResults(b: Bundle?) { words(b)?.let { onText(com.handytools.app.tools.builder.SpeechTidy.tidy(it)) }; main.post { stop() } }
             override fun onError(error: Int) { main.post { stop() } }
             override fun onReadyForSpeech(params: Bundle?) {}
             override fun onBeginningOfSpeech() {}

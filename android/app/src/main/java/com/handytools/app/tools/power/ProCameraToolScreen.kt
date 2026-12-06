@@ -153,8 +153,8 @@ fun ProCameraToolScreen() {
         }
         val output = ImageCapture.OutputFileOptions.Builder(ctx.contentResolver, MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values).build()
         imageCapture.takePicture(output, ContextCompat.getMainExecutor(ctx), object : ImageCapture.OnImageSavedCallback {
-            override fun onImageSaved(result: ImageCapture.OutputFileResults) { Toast.makeText(ctx, "Saved to Pictures/Tenzy", Toast.LENGTH_SHORT).show() }
-            override fun onError(exc: ImageCaptureException) { Toast.makeText(ctx, "Couldn't save that shot.", Toast.LENGTH_SHORT).show() }
+            override fun onImageSaved(result: ImageCapture.OutputFileResults) { Toast.makeText(ctx, com.handytools.app.I18n.t("Saved to Pictures/Tenzy"), Toast.LENGTH_SHORT).show() }
+            override fun onError(exc: ImageCaptureException) { Toast.makeText(ctx, com.handytools.app.I18n.t("Couldn't save that shot."), Toast.LENGTH_SHORT).show() }
         })
     }
 

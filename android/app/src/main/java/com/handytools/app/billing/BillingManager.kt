@@ -139,7 +139,7 @@ class BillingManager(private val ctx: Context) : PurchasesUpdatedListener {
     fun launchPurchase(activity: Activity, yearlyPlan: Boolean = true) {
         val pd = (if (yearlyPlan) _yearly.value else _monthly.value) ?: run {
             start()
-            android.widget.Toast.makeText(ctx, "Couldn't reach Google Play. Check your connection and tap again.", android.widget.Toast.LENGTH_LONG).show()
+            android.widget.Toast.makeText(ctx, com.handytools.app.I18n.t("Couldn't reach Google Play. Check your connection and tap again."), android.widget.Toast.LENGTH_LONG).show()
             return
         }
         val offerToken = offerOf(pd)?.offerToken ?: return

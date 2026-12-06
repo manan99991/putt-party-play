@@ -59,9 +59,15 @@ fun ThinkingScreen() {
     // The tasks of the last "Think it through" — kept so switching tabs re-lays the same dump without
     // asking the person to run it again.
     var tasks by remember { mutableStateOf<List<ThinkingEngine.Task>>(emptyList()) }
+    var places by remember { mutableStateOf<List<String>>(emptyList()) }
 
     fun recompute() {
         val now = System.currentTimeMillis()
+        // Looking for somewhere to go isn't a to-do list (5 Dec): the places, searched near you in Maps.
+        if (com.handytools.app.tools.builder.ThinkingPlaces.isPlaces(dump)) {
+            places = com.handytools.app.tools.builder.ThinkingPlaces.queries(dump); tasks = emptyList(); return
+        }
+        places = emptyList()
         tasks = if (tab == 0) ThinkingEngine.clearMyHead(dump, now) else ThinkingEngine.myDay(dump, now)
     }
 
@@ -76,6 +82,23 @@ fun ThinkingScreen() {
         )
         Spacer(Modifier.size(12.dp))
         HPrimaryButton(if (tab == 0) "Clear my head" else "Lay out my day", modifier = Modifier.fillMaxWidth(), enabled = dump.isNotBlank()) { recompute() }
+
+        if (places.isNotEmpty()) {
+            Spacer(Modifier.size(16.dp))
+            Text(com.handytools.app.I18n.t("Near you right now"), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+            Text(com.handytools.app.I18n.t("Tap one to see the closest places in Maps, with directions."),
+                color = Handy.palette.textSecondary, style = MaterialTheme.typography.bodySmall)
+            Spacer(Modifier.size(8.dp))
+            for (q in places) {
+                HSecondaryButton(com.handytools.app.I18n.t(q), modifier = Modifier.fillMaxWidth()) {
+                    open(ctx, com.handytools.app.tools.builder.ThinkingPlaces.mapsUri(q))
+                }
+                Spacer(Modifier.size(6.dp))
+            }
+            places.firstNotNullOfOrNull { com.handytools.app.tools.builder.ThinkingPlaces.listingsUrl(it) }?.let { u ->
+                HSecondaryButton(com.handytools.app.I18n.t("What's on today"), modifier = Modifier.fillMaxWidth()) { open(ctx, u) }
+            }
+        }
 
         if (tasks.isNotEmpty()) {
             Spacer(Modifier.size(16.dp))
@@ -131,7 +154,7 @@ private fun TaskRow(ctx: Context, t: ThinkingEngine.Task) {
                 if (p.isCall) {
                     HChip(if (tel != null) "Call" else "Find number", false) {
                         if (tel != null) open(ctx, tel)
-                        else Toast.makeText(ctx, "No number in this task — add one to call in a tap", Toast.LENGTH_SHORT).show()
+                        else Toast.makeText(ctx, com.handytools.app.I18n.t("No number in this task — add one to call in a tap"), Toast.LENGTH_SHORT).show()
                     }
                 }
                 p.phone?.let { phone ->
@@ -148,9 +171,9 @@ private fun TaskRow(ctx: Context, t: ThinkingEngine.Task) {
 
 /** Open a geo:/tel: hand-off, honestly reporting when no app can take it rather than failing silently. */
 private fun open(ctx: Context, url: String) {
-    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-    if (intent.resolveActivity(ctx.packageManager) != null) ctx.startActivity(intent)
-    else Toast.makeText(ctx, "No app on this phone can open that", Toast.LENGTH_SHORT).show()
+    // No resolveActivity check: on Android 11+ it says "nothing" for maps and web links unless they're declared.
+    try { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+    catch (_: android.content.ActivityNotFoundException) { Toast.makeText(ctx, com.handytools.app.I18n.t("No app on this phone can open that"), Toast.LENGTH_SHORT).show() }
 }
 
 /** Open the contact editor prefilled (the person confirms + saves) — no permission needed. */
@@ -162,14 +185,14 @@ private fun addContact(ctx: Context, f: ThinkingContacts.Field) {
         f.email?.let { putExtra(android.provider.ContactsContract.Intents.Insert.EMAIL, it) }
     }
     if (intent.resolveActivity(ctx.packageManager) != null) ctx.startActivity(intent)
-    else Toast.makeText(ctx, "No contacts app to open", Toast.LENGTH_SHORT).show()
+    else Toast.makeText(ctx, com.handytools.app.I18n.t("No contacts app to open"), Toast.LENGTH_SHORT).show()
 }
 
 /** Build one .ics holding every dated task and hand it to the calendar — the whole plan in a tap. */
 private fun addToCalendar(ctx: Context, tasks: List<ThinkingEngine.Task>) {
     val events = tasks.mapNotNull { t -> t.due?.let { Triple(t.text.replaceFirstChar { c -> c.uppercase() }, it, t.actions.place ?: "") } }
     if (events.isEmpty()) {
-        Toast.makeText(ctx, "No dated steps to add", Toast.LENGTH_SHORT).show()
+        Toast.makeText(ctx, com.handytools.app.I18n.t("No dated steps to add"), Toast.LENGTH_SHORT).show()
         return
     }
     val ics = ThinkingActions.icsCalendar(events)

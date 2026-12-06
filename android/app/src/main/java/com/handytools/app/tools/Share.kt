@@ -62,7 +62,7 @@ object Share {
         }
         return try {
             ctx.startActivity(i)
-            if (kind == "whatsapp") ShareCheck.started(i)   // asks "did it arrive?" when the person comes back
+            // No "did it arrive?" prompt after WhatsApp: the share just delivers (standing rule, 5 Dec).
             true
         } catch (_: Exception) { false }
     }

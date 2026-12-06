@@ -120,7 +120,7 @@ object ClipboardOverlay {
         panel?.hide()
         (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager)
             .setPrimaryClip(ClipData.newPlainText(com.handytools.app.I18n.t("Tenzy"), text))
-        Toast.makeText(ctx, "Copied — long-press the field and tap Paste", Toast.LENGTH_SHORT).show()
+        Toast.makeText(ctx, com.handytools.app.I18n.t("Copied — long-press the field and tap Paste"), Toast.LENGTH_SHORT).show()
     }
 
     /** Pull whatever is on the clipboard right now into the stack (via the transparent grabber). */
@@ -132,7 +132,7 @@ object ClipboardOverlay {
     private fun copyAll(ctx: Context) {
         scope.launch {
             val all = withContext(Dispatchers.IO) { HandyApp.instance.db.clips().allOnce() }
-            if (all.isEmpty()) { Toast.makeText(ctx, "Nothing to copy yet", Toast.LENGTH_SHORT).show(); return@launch }
+            if (all.isEmpty()) { Toast.makeText(ctx, com.handytools.app.I18n.t("Nothing to copy yet"), Toast.LENGTH_SHORT).show(); return@launch }
             val joined = all.joinToString("\n") { it.text }
             (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText(com.handytools.app.I18n.t("Tenzy"), joined))
             Toast.makeText(ctx, "${all.size} items copied, ready to paste", Toast.LENGTH_SHORT).show()

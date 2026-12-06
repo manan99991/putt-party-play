@@ -4780,14 +4780,14 @@
   "zh": "未找到行。"
  },
  "No sheets yet. Run \"Receipt into this month's expense sheet\" and it appears here.": {
-  "de": "Noch keine Tabellen. Führe „Beleg in die Ausgabentabelle dieses Monats“ aus, und sie erscheint hier.",
+  "de": "Noch keine Tabellen. Starte „Beleg in die Ausgabenliste dieses Monats“, dann erscheint sie hier.",
   "es": "Aún no hay hojas. Ejecuta «Recibo a la hoja de gastos de este mes» y aparecerá aquí.",
-  "fr": "Aucune feuille pour l'instant. Lancez « Reçu dans la feuille de dépenses du mois » et elle apparaîtra ici.",
-  "hi": "अभी कोई शीट नहीं। «इस महीने की व्यय शीट में रसीद» चलाएं और यह यहां दिखेगी।",
-  "it": "Ancora nessun foglio. Esegui «Scontrino nel foglio spese di questo mese» e apparirà qui.",
-  "ja": "まだシートがありません。「レシートを今月の経費シートへ」を実行すると、ここに表示されます。",
-  "pt": "Ainda sem folhas. Executa «Recibo para a folha de despesas deste mês» e aparece aqui.",
-  "zh": "暂无表格。运行「将收据加入本月支出表」后它会出现在这里。"
+  "fr": "Aucune feuille pour l'instant. Lance « Reçu dans la feuille de dépenses du mois » et elle apparaîtra ici.",
+  "hi": "अभी कोई शीट नहीं। \"रसीद इस महीने की खर्च शीट में\" चलाएँ, यह यहाँ दिखेगी।",
+  "it": "Ancora nessun foglio. Avvia «Scontrino nel foglio spese di questo mese» e apparirà qui.",
+  "ja": "まだシートがありません。「レシートを今月の経費シートへ」を実行するとここに表示されます。",
+  "pt": "Ainda não há planilhas. Rode «Recibo na planilha de despesas deste mês» e ela aparece aqui.",
+  "zh": "还没有表格。运行“收据记入本月支出表”后会显示在这里。"
  },
  "None requested.": {
   "de": "Keine angefordert.",
@@ -5570,14 +5570,14 @@
   "zh": "捏合缩放，拖动平移。"
  },
  "Pings every address on your Wi-Fi to list the phones, laptops, TVs and smart-home gadgets connected to it — a quick \"who's on my network\". Runs on-device over the local network only.": {
-  "de": "Pingt jede Adresse in deinem WLAN an, um die verbundenen Handys, Laptops, Fernseher und Smart-Home-Geräte aufzulisten — ein schnelles \"wer ist in meinem Netzwerk\". Läuft auf dem Gerät, nur über das lokale Netzwerk.",
-  "es": "Hace ping a cada dirección de tu Wi-Fi para listar los teléfonos, portátiles, televisores y dispositivos domésticos inteligentes conectados — un rápido \"quién está en mi red\". Se ejecuta en el dispositivo, solo por la red local.",
-  "fr": "Envoie un ping à chaque adresse de votre Wi-Fi pour lister les téléphones, ordinateurs, téléviseurs et objets connectés qui y sont — un rapide \"qui est sur mon réseau\". S'exécute sur l'appareil, uniquement sur le réseau local.",
-  "hi": "आपके Wi-Fi के हर पते को पिंग करके उससे जुड़े फ़ोन, लैपटॉप, टीवी और स्मार्ट-होम उपकरणों की सूची बनाता है — एक त्वरित \"मेरे नेटवर्क पर कौन है\"। केवल स्थानीय नेटवर्क पर, डिवाइस पर चलता है।",
-  "it": "Esegue il ping di ogni indirizzo sulla tua Wi-Fi per elencare telefoni, portatili, TV e dispositivi smart-home collegati — un rapido \"chi è sulla mia rete\". Gira sul dispositivo, solo sulla rete locale.",
-  "ja": "Wi-Fi上のすべてのアドレスにpingを送り、接続中のスマホ・ノートPC・テレビ・スマート家電を一覧します — 手早く\"ネットワークに誰がいるか\"を確認。端末内でローカルネットワークのみ使用します。",
-  "pt": "Faz ping a cada endereço na tua Wi-Fi para listar os telemóveis, portáteis, TVs e aparelhos de casa inteligente ligados — um rápido \"quem está na minha rede\". Corre no dispositivo, apenas pela rede local.",
-  "zh": "对你 Wi-Fi 上的每个地址发送 ping，列出连接其上的手机、笔记本、电视和智能家居设备 — 快速查看\"谁在我的网络上\"。仅在本地网络上于设备端运行。"
+  "de": "Fragt jede Adresse in deinem WLAN ab und listet verbundene Handys, Laptops, TVs und Smart-Home-Geräte – ein schnelles „Wer ist in meinem Netz?“. Läuft nur im lokalen Netz auf dem Gerät.",
+  "es": "Sondea cada dirección de tu wifi para listar los móviles, portátiles, teles y aparatos domóticos conectados: un rápido «¿quién está en mi red?». Solo en la red local, en el dispositivo.",
+  "fr": "Interroge chaque adresse de ton Wi-Fi pour lister téléphones, ordinateurs, TV et objets connectés – un rapide « qui est sur mon réseau ». Uniquement sur le réseau local, sur l'appareil.",
+  "hi": "आपके Wi-Fi के हर पते को पिंग करके जुड़े फ़ोन, लैपटॉप, टीवी और स्मार्ट-होम गैजेट दिखाता है — फ़टाफ़ट \"मेरे नेटवर्क पर कौन है\"। सिर्फ़ लोकल नेटवर्क पर, डिवाइस पर ही।",
+  "it": "Interroga ogni indirizzo del tuo Wi-Fi per elencare telefoni, portatili, TV e dispositivi smart connessi: un rapido «chi c'è sulla mia rete». Solo sulla rete locale, sul dispositivo.",
+  "ja": "Wi-Fiの全アドレスに問い合わせ、つながっているスマホ・PC・テレビ・スマート家電を一覧に。手早く「誰がつながってる？」。ローカルネットワーク内だけで端末上で実行。",
+  "pt": "Testa cada endereço do seu Wi-Fi para listar celulares, notebooks, TVs e aparelhos de casa inteligente conectados — um rápido «quem está na minha rede». Só na rede local, no aparelho.",
+  "zh": "逐个探测Wi-Fi上的地址，列出已连接的手机、电脑、电视和智能家居设备——快速看看“谁在我的网络上”。仅在本地网络、在设备上运行。"
  },
  "Place signature": {
   "de": "Unterschrift platzieren",
@@ -20350,14 +20350,14 @@
   "zh": "竖屏 9:16——点“分享”，选择 TikTok、Instagram 或 YouTube。"
  },
  "Tenzy finds every face on every frame, right on your phone. \"How much\" takes each one from gentle to wild.": {
-  "de": "Tenzy findet jedes Gesicht in jedem Bild, direkt auf deinem Handy. Mit „Wie viel“ geht jeder Effekt von sanft bis wild.",
-  "es": "Tenzy encuentra cada cara en cada fotograma, en tu teléfono. «Cuánto» lleva cada efecto de suave a salvaje.",
-  "fr": "Tenzy trouve chaque visage sur chaque image, directement sur votre téléphone. « Combien » fait passer chaque effet de doux à délirant.",
-  "hi": "Tenzy हर फ़्रेम में हर चेहरा आपके फ़ोन पर ही ढूँढ़ता है। \"कितना\" से हर इफ़ेक्ट हल्के से धमाकेदार तक जाता है।",
-  "it": "Tenzy trova ogni volto in ogni fotogramma, direttamente sul telefono. «Quanto» porta ogni effetto da delicato a scatenato.",
-  "ja": "Tenzyがスマホ上ですべてのフレームの顔を見つけます。「量」で控えめから大胆まで調整できます。",
-  "pt": "O Tenzy encontra cada rosto em cada quadro, direto no seu celular. \"Quanto\" leva cada efeito de suave a exagerado.",
-  "zh": "Tenzy 在你的手机上找到每一帧里的每张脸。“多少”可把每个效果从轻微调到夸张。"
+  "de": "Tenzy findet jedes Gesicht in jedem Bild, direkt auf dem Handy. „Wie stark“ reicht von sanft bis wild.",
+  "es": "Tenzy encuentra cada cara en cada fotograma, en tu móvil. «Cuánto» va de suave a salvaje.",
+  "fr": "Tenzy trouve chaque visage sur chaque image, directement sur ton téléphone. « Intensité » va de doux à déchaîné.",
+  "hi": "Tenzy हर फ़्रेम में हर चेहरा ढूँढता है, आपके फ़ोन पर ही। \"कितना\" हल्के से ज़बरदस्त तक जाता है।",
+  "it": "Tenzy trova ogni volto in ogni fotogramma, direttamente sul telefono. «Quanto» va da delicato a scatenato.",
+  "ja": "Tenzyは全フレームの顔を端末内で検出。「強さ」で控えめから派手まで。",
+  "pt": "O Tenzy encontra cada rosto em cada quadro, no seu telefone. «Quanto» vai de suave a radical.",
+  "zh": "Tenzy 在手机上找出每一帧的每张脸。“强度”从轻柔到夸张。"
  },
  "Tenzy finds the person on every frame and changes only what's behind them.": {
   "de": "Tenzy findet die Person in jedem Bild und ändert nur, was hinter ihr ist.",
@@ -21108,5 +21108,2685 @@
   "ja": "このシートを削除しますか？「最近削除した項目」に30日間残ります。",
   "pt": "Apagar esta folha? Vai para Apagados recentemente durante 30 dias.",
   "zh": "删除此表格？它会在“最近删除”中保留 30 天。"
+ },
+ "Tap one to see the closest places in Maps, with directions.": {
+  "de": "Tippe auf eins, um die nächsten Orte in Karten zu sehen, mit Route.",
+  "es": "Toca uno para ver los sitios más cercanos en Mapas, con indicaciones.",
+  "fr": "Touche-en un pour voir les lieux les plus proches dans Plans, avec l'itinéraire.",
+  "hi": "मैप्स में सबसे पास की जगहें और रास्ता देखने के लिए किसी एक पर टैप करें।",
+  "it": "Toccane uno per vedere i posti più vicini in Mappe, con indicazioni.",
+  "ja": "タップすると近くの場所と経路をマップで表示します。",
+  "pt": "Toque num para ver os lugares mais próximos no Mapas, com rotas.",
+  "zh": "点一个，在地图中查看最近的地方和路线。"
+ },
+ "Sports bar": {
+  "de": "Sportsbar",
+  "es": "Bar deportivo",
+  "fr": "Bar sportif",
+  "hi": "स्पोर्ट्स बार",
+  "it": "Bar sportivo",
+  "ja": "スポーツバー",
+  "pt": "Bar esportivo",
+  "zh": "体育酒吧"
+ },
+ "Stadium": {
+  "de": "Stadion",
+  "es": "Estadio",
+  "fr": "Stade",
+  "hi": "स्टेडियम",
+  "it": "Stadio",
+  "ja": "スタジアム",
+  "pt": "Estádio",
+  "zh": "体育场"
+ },
+ "Restaurant": {
+  "de": "Restaurant",
+  "es": "Restaurante",
+  "fr": "Restaurant",
+  "hi": "रेस्टोरेंट",
+  "it": "Ristorante",
+  "ja": "レストラン",
+  "pt": "Restaurante",
+  "zh": "餐厅"
+ },
+ "Vegetarian restaurant": {
+  "de": "Vegetarisches Restaurant",
+  "es": "Restaurante vegetariano",
+  "fr": "Restaurant végétarien",
+  "hi": "शाकाहारी रेस्टोरेंट",
+  "it": "Ristorante vegetariano",
+  "ja": "ベジタリアンレストラン",
+  "pt": "Restaurante vegetariano",
+  "zh": "素食餐厅"
+ },
+ "Family fun": {
+  "de": "Familienspaß",
+  "es": "Diversión en familia",
+  "fr": "Sorties en famille",
+  "hi": "परिवार के साथ मस्ती",
+  "it": "Divertimento in famiglia",
+  "ja": "家族で楽しめる場所",
+  "pt": "Diversão em família",
+  "zh": "亲子游玩"
+ },
+ "Coffee": {
+  "de": "Kaffee",
+  "es": "Café",
+  "fr": "Café",
+  "hi": "कॉफ़ी",
+  "it": "Caffè",
+  "ja": "カフェ",
+  "pt": "Café",
+  "zh": "咖啡"
+ },
+ "Park": {
+  "de": "Park",
+  "es": "Parque",
+  "fr": "Parc",
+  "hi": "पार्क",
+  "it": "Parco",
+  "ja": "公園",
+  "pt": "Parque",
+  "zh": "公园"
+ },
+ "Movie theater": {
+  "de": "Kino",
+  "es": "Cine",
+  "fr": "Cinéma",
+  "hi": "सिनेमा हॉल",
+  "it": "Cinema",
+  "ja": "映画館",
+  "pt": "Cinema",
+  "zh": "电影院"
+ },
+ "Museum": {
+  "de": "Museum",
+  "es": "Museo",
+  "fr": "Musée",
+  "hi": "संग्रहालय",
+  "it": "Museo",
+  "ja": "博物館",
+  "pt": "Museu",
+  "zh": "博物馆"
+ },
+ "Zoo": {
+  "de": "Zoo",
+  "es": "Zoo",
+  "fr": "Zoo",
+  "hi": "चिड़ियाघर",
+  "it": "Zoo",
+  "ja": "動物園",
+  "pt": "Zoológico",
+  "zh": "动物园"
+ },
+ "Bowling": {
+  "de": "Bowling",
+  "es": "Bolera",
+  "fr": "Bowling",
+  "hi": "बॉलिंग",
+  "it": "Bowling",
+  "ja": "ボウリング",
+  "pt": "Boliche",
+  "zh": "保龄球"
+ },
+ "Arcade": {
+  "de": "Spielhalle",
+  "es": "Salón recreativo",
+  "fr": "Salle d'arcade",
+  "hi": "आर्केड",
+  "it": "Sala giochi",
+  "ja": "ゲームセンター",
+  "pt": "Fliperama",
+  "zh": "游戏厅"
+ },
+ "Live music": {
+  "de": "Livemusik",
+  "es": "Música en directo",
+  "fr": "Musique live",
+  "hi": "लाइव संगीत",
+  "it": "Musica dal vivo",
+  "ja": "ライブ音楽",
+  "pt": "Música ao vivo",
+  "zh": "现场音乐"
+ },
+ "Grocery store": {
+  "de": "Supermarkt",
+  "es": "Supermercado",
+  "fr": "Épicerie",
+  "hi": "किराना दुकान",
+  "it": "Alimentari",
+  "ja": "スーパー",
+  "pt": "Mercado",
+  "zh": "杂货店"
+ },
+ "Pharmacy": {
+  "de": "Apotheke",
+  "es": "Farmacia",
+  "fr": "Pharmacie",
+  "hi": "फ़ार्मेसी",
+  "it": "Farmacia",
+  "ja": "薬局",
+  "pt": "Farmácia",
+  "zh": "药店"
+ },
+ "Gas station": {
+  "de": "Tankstelle",
+  "es": "Gasolinera",
+  "fr": "Station-service",
+  "hi": "पेट्रोल पंप",
+  "it": "Distributore",
+  "ja": "ガソリンスタンド",
+  "pt": "Posto de gasolina",
+  "zh": "加油站"
+ },
+ "Near you right now": {
+  "de": "Gerade in deiner Nähe",
+  "es": "Cerca de ti ahora mismo",
+  "fr": "Près de toi en ce moment",
+  "hi": "अभी आपके पास",
+  "it": "Vicino a te adesso",
+  "ja": "今いる場所の近く",
+  "pt": "Perto de você agora",
+  "zh": "你附近"
+ },
+ "What's on today": {
+  "de": "Was heute läuft",
+  "es": "Qué hay hoy",
+  "fr": "Au programme aujourd'hui",
+  "hi": "आज क्या चल रहा है",
+  "it": "Cosa c'è oggi",
+  "ja": "今日の予定",
+  "pt": "O que há hoje",
+  "zh": "今天有什么"
+ },
+ "1 year (warranty)": {
+  "de": "1 Jahr (Garantie)",
+  "es": "1 año (garantía)",
+  "fr": "1 an (garantie)",
+  "hi": "1 साल (वारंटी)",
+  "it": "1 anno (garanzia)",
+  "ja": "1年（保証）",
+  "pt": "1 ano (garantia)",
+  "zh": "1年（保修）"
+ },
+ "30 days (return)": {
+  "de": "30 Tage (Rückgabe)",
+  "es": "30 días (devolución)",
+  "fr": "30 jours (retour)",
+  "hi": "30 दिन (रिटर्न)",
+  "it": "30 giorni (reso)",
+  "ja": "30日（返品）",
+  "pt": "30 dias (devolução)",
+  "zh": "30天（退货）"
+ },
+ "4 copies": {
+  "de": "4 Kopien",
+  "es": "4 copias",
+  "fr": "4 copies",
+  "hi": "4 कॉपियाँ",
+  "it": "4 copie",
+  "ja": "4枚",
+  "pt": "4 cópias",
+  "zh": "4份"
+ },
+ "6 copies": {
+  "de": "6 Kopien",
+  "es": "6 copias",
+  "fr": "6 copies",
+  "hi": "6 कॉपियाँ",
+  "it": "6 copie",
+  "ja": "6枚",
+  "pt": "6 cópias",
+  "zh": "6份"
+ },
+ "AFTER": {
+  "de": "NACHHER",
+  "es": "DESPUÉS",
+  "fr": "APRÈS",
+  "hi": "बाद में",
+  "it": "DOPO",
+  "ja": "アフター",
+  "pt": "DEPOIS",
+  "zh": "之后"
+ },
+ "Add a card": {
+  "de": "Karte hinzufügen",
+  "es": "Añadir tarjeta",
+  "fr": "Ajouter une carte",
+  "hi": "कार्ड जोड़ें",
+  "it": "Aggiungi carta",
+  "ja": "カードを追加",
+  "pt": "Adicionar cartão",
+  "zh": "添加卡片"
+ },
+ "Add another option": {
+  "de": "Weitere Option hinzufügen",
+  "es": "Añadir otra opción",
+  "fr": "Ajouter une option",
+  "hi": "एक और विकल्प जोड़ें",
+  "it": "Aggiungi un'altra opzione",
+  "ja": "選択肢を追加",
+  "pt": "Adicionar outra opção",
+  "zh": "再加一个选项"
+ },
+ "Add contact": {
+  "de": "Kontakt hinzufügen",
+  "es": "Añadir contacto",
+  "fr": "Ajouter le contact",
+  "hi": "कॉन्टैक्ट जोड़ें",
+  "it": "Aggiungi contatto",
+  "ja": "連絡先に追加",
+  "pt": "Adicionar contato",
+  "zh": "添加联系人"
+ },
+ "Add dated steps to Calendar": {
+  "de": "Datierte Schritte zum Kalender hinzufügen",
+  "es": "Añadir pasos con fecha al calendario",
+  "fr": "Ajouter les étapes datées au calendrier",
+  "hi": "तारीख वाले कदम कैलेंडर में जोड़ें",
+  "it": "Aggiungi i passi con data al calendario",
+  "ja": "日付つきの手順をカレンダーへ",
+  "pt": "Adicionar etapas com data à agenda",
+  "zh": "把有日期的步骤加到日历"
+ },
+ "Add files": {
+  "de": "Dateien hinzufügen",
+  "es": "Añadir archivos",
+  "fr": "Ajouter des fichiers",
+  "hi": "फ़ाइलें जोड़ें",
+  "it": "Aggiungi file",
+  "ja": "ファイルを追加",
+  "pt": "Adicionar arquivos",
+  "zh": "添加文件"
+ },
+ "Add folder": {
+  "de": "Ordner hinzufügen",
+  "es": "Añadir carpeta",
+  "fr": "Ajouter un dossier",
+  "hi": "फ़ोल्डर जोड़ें",
+  "it": "Aggiungi cartella",
+  "ja": "フォルダを追加",
+  "pt": "Adicionar pasta",
+  "zh": "添加文件夹"
+ },
+ "Add to home screen": {
+  "de": "Zum Startbildschirm hinzufügen",
+  "es": "Añadir a la pantalla de inicio",
+  "fr": "Ajouter à l'écran d'accueil",
+  "hi": "होम स्क्रीन पर जोड़ें",
+  "it": "Aggiungi alla schermata Home",
+  "ja": "ホーム画面に追加",
+  "pt": "Adicionar à tela inicial",
+  "zh": "添加到主屏幕"
+ },
+ "Adds": {
+  "de": "Fügt hinzu",
+  "es": "Añade",
+  "fr": "Ajoute",
+  "hi": "जोड़ता है",
+  "it": "Aggiunge",
+  "ja": "追加",
+  "pt": "Adiciona",
+  "zh": "添加"
+ },
+ "Allow": {
+  "de": "Erlauben",
+  "es": "Permitir",
+  "fr": "Autoriser",
+  "hi": "अनुमति दें",
+  "it": "Consenti",
+  "ja": "許可",
+  "pt": "Permitir",
+  "zh": "允许"
+ },
+ "Allow access": {
+  "de": "Zugriff erlauben",
+  "es": "Permitir acceso",
+  "fr": "Autoriser l'accès",
+  "hi": "एक्सेस दें",
+  "it": "Consenti l'accesso",
+  "ja": "アクセスを許可",
+  "pt": "Permitir acesso",
+  "zh": "允许访问"
+ },
+ "Allow camera": {
+  "de": "Kamera erlauben",
+  "es": "Permitir cámara",
+  "fr": "Autoriser l'appareil photo",
+  "hi": "कैमरा की अनुमति दें",
+  "it": "Consenti fotocamera",
+  "ja": "カメラを許可",
+  "pt": "Permitir câmera",
+  "zh": "允许使用相机"
+ },
+ "Allow location": {
+  "de": "Standort erlauben",
+  "es": "Permitir ubicación",
+  "fr": "Autoriser la localisation",
+  "hi": "लोकेशन की अनुमति दें",
+  "it": "Consenti posizione",
+  "ja": "位置情報を許可",
+  "pt": "Permitir localização",
+  "zh": "允许使用位置"
+ },
+ "Allow microphone": {
+  "de": "Mikrofon erlauben",
+  "es": "Permitir micrófono",
+  "fr": "Autoriser le micro",
+  "hi": "माइक्रोफ़ोन की अनुमति दें",
+  "it": "Consenti microfono",
+  "ja": "マイクを許可",
+  "pt": "Permitir microfone",
+  "zh": "允许使用麦克风"
+ },
+ "Allow photo access": {
+  "de": "Fotozugriff erlauben",
+  "es": "Permitir acceso a fotos",
+  "fr": "Autoriser l'accès aux photos",
+  "hi": "फ़ोटो एक्सेस दें",
+  "it": "Consenti accesso alle foto",
+  "ja": "写真へのアクセスを許可",
+  "pt": "Permitir acesso às fotos",
+  "zh": "允许访问照片"
+ },
+ "Already added": {
+  "de": "Bereits hinzugefügt",
+  "es": "Ya añadido",
+  "fr": "Déjà ajouté",
+  "hi": "पहले से जुड़ा है",
+  "it": "Già aggiunto",
+  "ja": "追加済み",
+  "pt": "Já adicionado",
+  "zh": "已添加"
+ },
+ "Amplify what's around you": {
+  "de": "Verstärke, was um dich herum ist",
+  "es": "Amplifica lo que te rodea",
+  "fr": "Amplifie ce qui t'entoure",
+  "hi": "आसपास की आवाज़ बढ़ाएँ",
+  "it": "Amplifica ciò che ti circonda",
+  "ja": "周りの音を大きく",
+  "pt": "Amplifique o que está ao redor",
+  "zh": "放大周围的声音"
+ },
+ "Ask your screenshots": {
+  "de": "Frag deine Screenshots",
+  "es": "Pregunta a tus capturas",
+  "fr": "Interroge tes captures",
+  "hi": "अपने स्क्रीनशॉट से पूछें",
+  "it": "Chiedi ai tuoi screenshot",
+  "ja": "スクショに聞く",
+  "pt": "Pergunte aos seus prints",
+  "zh": "问问你的截图"
+ },
+ "Audio only · M4A": {
+  "de": "Nur Audio · M4A",
+  "es": "Solo audio · M4A",
+  "fr": "Audio seul · M4A",
+  "hi": "केवल ऑडियो · M4A",
+  "it": "Solo audio · M4A",
+  "ja": "音声のみ・M4A",
+  "pt": "Só áudio · M4A",
+  "zh": "仅音频 · M4A"
+ },
+ "Bar": {
+  "de": "Balken",
+  "es": "Barra",
+  "fr": "Barre",
+  "hi": "बार",
+  "it": "Barra",
+  "ja": "バー",
+  "pt": "Barra",
+  "zh": "条形"
+ },
+ "Best value per unit": {
+  "de": "Bester Preis pro Einheit",
+  "es": "Mejor precio por unidad",
+  "fr": "Meilleur prix à l'unité",
+  "hi": "प्रति यूनिट सबसे अच्छी कीमत",
+  "it": "Miglior prezzo per unità",
+  "ja": "単価でお得を比較",
+  "pt": "Melhor preço por unidade",
+  "zh": "单价最划算"
+ },
+ "Blur & strip data": {
+  "de": "Unkenntlich machen & Daten entfernen",
+  "es": "Difuminar y quitar datos",
+  "fr": "Flouter et retirer les données",
+  "hi": "धुंधला करें और डेटा हटाएँ",
+  "it": "Sfoca e rimuovi dati",
+  "ja": "ぼかしとデータ削除",
+  "pt": "Desfocar e remover dados",
+  "zh": "模糊并清除数据"
+ },
+ "Bubble": {
+  "de": "Blase",
+  "es": "Burbuja",
+  "fr": "Bulle",
+  "hi": "बबल",
+  "it": "Bolla",
+  "ja": "吹き出し",
+  "pt": "Balão",
+  "zh": "气泡"
+ },
+ "Burst (3 shots)": {
+  "de": "Serie (3 Aufnahmen)",
+  "es": "Ráfaga (3 fotos)",
+  "fr": "Rafale (3 photos)",
+  "hi": "बर्स्ट (3 शॉट)",
+  "it": "Raffica (3 scatti)",
+  "ja": "連写（3枚）",
+  "pt": "Sequência (3 fotos)",
+  "zh": "连拍（3张）"
+ },
+ "Calibrate here": {
+  "de": "Hier kalibrieren",
+  "es": "Calibrar aquí",
+  "fr": "Calibrer ici",
+  "hi": "यहाँ कैलिब्रेट करें",
+  "it": "Calibra qui",
+  "ja": "ここで校正",
+  "pt": "Calibrar aqui",
+  "zh": "在此校准"
+ },
+ "Calibrate with a card": {
+  "de": "Mit einer Karte kalibrieren",
+  "es": "Calibrar con una tarjeta",
+  "fr": "Calibrer avec une carte",
+  "hi": "कार्ड से कैलिब्रेट करें",
+  "it": "Calibra con una carta",
+  "ja": "カードで校正",
+  "pt": "Calibrar com um cartão",
+  "zh": "用卡片校准"
+ },
+ "Camera is still starting — try again": {
+  "de": "Kamera startet noch – versuch es noch einmal",
+  "es": "La cámara aún se está iniciando: inténtalo de nuevo",
+  "fr": "L'appareil photo démarre encore – réessaie",
+  "hi": "कैमरा अभी शुरू हो रहा है — फिर कोशिश करें",
+  "it": "La fotocamera si sta ancora avviando: riprova",
+  "ja": "カメラを起動中です。もう一度お試しください",
+  "pt": "A câmera ainda está iniciando — tente de novo",
+  "zh": "相机还在启动——请重试"
+ },
+ "Caption (copied for you)": {
+  "de": "Bildunterschrift (für dich kopiert)",
+  "es": "Pie de foto (copiado)",
+  "fr": "Légende (copiée pour toi)",
+  "hi": "कैप्शन (आपके लिए कॉपी हुआ)",
+  "it": "Didascalia (copiata per te)",
+  "ja": "キャプション（コピー済み）",
+  "pt": "Legenda (copiada para você)",
+  "zh": "配文（已为你复制）"
+ },
+ "Capture": {
+  "de": "Erfassen",
+  "es": "Capturar",
+  "fr": "Capturer",
+  "hi": "कैप्चर",
+  "it": "Cattura",
+  "ja": "キャプチャ",
+  "pt": "Capturar",
+  "zh": "捕捉"
+ },
+ "Change file": {
+  "de": "Datei ändern",
+  "es": "Cambiar archivo",
+  "fr": "Changer de fichier",
+  "hi": "फ़ाइल बदलें",
+  "it": "Cambia file",
+  "ja": "ファイルを変更",
+  "pt": "Trocar arquivo",
+  "zh": "更换文件"
+ },
+ "Check link": {
+  "de": "Link prüfen",
+  "es": "Comprobar enlace",
+  "fr": "Vérifier le lien",
+  "hi": "लिंक जाँचें",
+  "it": "Controlla link",
+  "ja": "リンクを確認",
+  "pt": "Verificar link",
+  "zh": "检查链接"
+ },
+ "Check number": {
+  "de": "Nummer prüfen",
+  "es": "Comprobar número",
+  "fr": "Vérifier le numéro",
+  "hi": "नंबर जाँचें",
+  "it": "Controlla numero",
+  "ja": "番号を確認",
+  "pt": "Verificar número",
+  "zh": "检查号码"
+ },
+ "Checkbox ✓": {
+  "de": "Kontrollkästchen ✓",
+  "es": "Casilla ✓",
+  "fr": "Case à cocher ✓",
+  "hi": "चेकबॉक्स ✓",
+  "it": "Casella ✓",
+  "ja": "チェックボックス ✓",
+  "pt": "Caixa de seleção ✓",
+  "zh": "复选框 ✓"
+ },
+ "Choose a file": {
+  "de": "Datei auswählen",
+  "es": "Elegir un archivo",
+  "fr": "Choisir un fichier",
+  "hi": "एक फ़ाइल चुनें",
+  "it": "Scegli un file",
+  "ja": "ファイルを選択",
+  "pt": "Escolher um arquivo",
+  "zh": "选择文件"
+ },
+ "Choose photo": {
+  "de": "Foto auswählen",
+  "es": "Elegir foto",
+  "fr": "Choisir une photo",
+  "hi": "फ़ोटो चुनें",
+  "it": "Scegli foto",
+  "ja": "写真を選択",
+  "pt": "Escolher foto",
+  "zh": "选择照片"
+ },
+ "Choose several photos (batch)": {
+  "de": "Mehrere Fotos auswählen (Stapel)",
+  "es": "Elegir varias fotos (lote)",
+  "fr": "Choisir plusieurs photos (lot)",
+  "hi": "कई फ़ोटो चुनें (बैच)",
+  "it": "Scegli più foto (gruppo)",
+  "ja": "複数の写真を選択（一括）",
+  "pt": "Escolher várias fotos (lote)",
+  "zh": "选择多张照片（批量）"
+ },
+ "Clean & change text": {
+  "de": "Text bereinigen & ändern",
+  "es": "Limpiar y cambiar texto",
+  "fr": "Nettoyer et modifier le texte",
+  "hi": "टेक्स्ट साफ़ करें और बदलें",
+  "it": "Pulisci e modifica testo",
+  "ja": "文章を整えて変換",
+  "pt": "Limpar e mudar texto",
+  "zh": "清理和修改文字"
+ },
+ "Clear history": {
+  "de": "Verlauf löschen",
+  "es": "Borrar historial",
+  "fr": "Effacer l'historique",
+  "hi": "इतिहास साफ़ करें",
+  "it": "Cancella cronologia",
+  "ja": "履歴を消去",
+  "pt": "Limpar histórico",
+  "zh": "清除记录"
+ },
+ "Clear list": {
+  "de": "Liste leeren",
+  "es": "Vaciar lista",
+  "fr": "Vider la liste",
+  "hi": "सूची साफ़ करें",
+  "it": "Svuota elenco",
+  "ja": "リストを消去",
+  "pt": "Limpar lista",
+  "zh": "清空列表"
+ },
+ "Clear my brush strokes": {
+  "de": "Meine Pinselstriche löschen",
+  "es": "Borrar mis trazos",
+  "fr": "Effacer mes coups de pinceau",
+  "hi": "मेरे ब्रश स्ट्रोक मिटाएँ",
+  "it": "Cancella le mie pennellate",
+  "ja": "ブラシの線を消す",
+  "pt": "Apagar meus traços",
+  "zh": "清除我的笔刷"
+ },
+ "Clear pin": {
+  "de": "Markierung entfernen",
+  "es": "Quitar marcador",
+  "fr": "Retirer l'épingle",
+  "hi": "पिन हटाएँ",
+  "it": "Rimuovi segnaposto",
+  "ja": "ピンを消去",
+  "pt": "Remover marcador",
+  "zh": "清除标记"
+ },
+ "Clear reference": {
+  "de": "Referenz löschen",
+  "es": "Borrar referencia",
+  "fr": "Effacer la référence",
+  "hi": "रेफ़रेंस हटाएँ",
+  "it": "Cancella riferimento",
+  "ja": "基準を消去",
+  "pt": "Limpar referência",
+  "zh": "清除参考"
+ },
+ "Compress": {
+  "de": "Komprimieren",
+  "es": "Comprimir",
+  "fr": "Compresser",
+  "hi": "कंप्रेस करें",
+  "it": "Comprimi",
+  "ja": "圧縮",
+  "pt": "Comprimir",
+  "zh": "压缩"
+ },
+ "Convert anything": {
+  "de": "Alles umwandeln",
+  "es": "Convierte lo que sea",
+  "fr": "Convertis n'importe quoi",
+  "hi": "कुछ भी बदलें",
+  "it": "Converti qualsiasi cosa",
+  "ja": "何でも変換",
+  "pt": "Converta qualquer coisa",
+  "zh": "万物转换"
+ },
+ "Copied": {
+  "de": "Kopiert",
+  "es": "Copiado",
+  "fr": "Copié",
+  "hi": "कॉपी हुआ",
+  "it": "Copiato",
+  "ja": "コピーしました",
+  "pt": "Copiado",
+  "zh": "已复制"
+ },
+ "Copied — long-press the field and tap Paste": {
+  "de": "Kopiert – Feld lange drücken und Einfügen tippen",
+  "es": "Copiado: mantén pulsado el campo y toca Pegar",
+  "fr": "Copié – appuie longuement sur le champ et touche Coller",
+  "hi": "कॉपी हुआ — फ़ील्ड को देर तक दबाएँ और पेस्ट टैप करें",
+  "it": "Copiato: tieni premuto il campo e tocca Incolla",
+  "ja": "コピーしました。欄を長押しして貼り付け",
+  "pt": "Copiado — toque e segure o campo e toque em Colar",
+  "zh": "已复制——长按输入框，点粘贴"
+ },
+ "Copied — paste it anywhere": {
+  "de": "Kopiert – überall einfügen",
+  "es": "Copiado: pégalo donde quieras",
+  "fr": "Copié – colle-le où tu veux",
+  "hi": "कॉपी हुआ — कहीं भी पेस्ट करें",
+  "it": "Copiato: incollalo dove vuoi",
+  "ja": "コピーしました。どこにでも貼り付けOK",
+  "pt": "Copiado — cole onde quiser",
+  "zh": "已复制——可粘贴到任何地方"
+ },
+ "Copied — paste it into your feedback email": {
+  "de": "Kopiert – in deine Feedback-E-Mail einfügen",
+  "es": "Copiado: pégalo en tu correo de comentarios",
+  "fr": "Copié – colle-le dans ton e-mail de retour",
+  "hi": "कॉपी हुआ — अपनी फ़ीडबैक ईमेल में पेस्ट करें",
+  "it": "Copiato: incollalo nella tua email di feedback",
+  "ja": "コピーしました。フィードバックのメールに貼り付けて",
+  "pt": "Copiado — cole no seu e-mail de feedback",
+  "zh": "已复制——粘贴到反馈邮件里"
+ },
+ "Copy / Share": {
+  "de": "Kopieren / Teilen",
+  "es": "Copiar / Compartir",
+  "fr": "Copier / Partager",
+  "hi": "कॉपी / शेयर",
+  "it": "Copia / Condividi",
+  "ja": "コピー／共有",
+  "pt": "Copiar / Compartilhar",
+  "zh": "复制/分享"
+ },
+ "Copy all": {
+  "de": "Alles kopieren",
+  "es": "Copiar todo",
+  "fr": "Tout copier",
+  "hi": "सब कॉपी करें",
+  "it": "Copia tutto",
+  "ja": "すべてコピー",
+  "pt": "Copiar tudo",
+  "zh": "全部复制"
+ },
+ "Copy all text": {
+  "de": "Gesamten Text kopieren",
+  "es": "Copiar todo el texto",
+  "fr": "Copier tout le texte",
+  "hi": "सारा टेक्स्ट कॉपी करें",
+  "it": "Copia tutto il testo",
+  "ja": "テキストをすべてコピー",
+  "pt": "Copiar todo o texto",
+  "zh": "复制全部文字"
+ },
+ "Copy log": {
+  "de": "Protokoll kopieren",
+  "es": "Copiar registro",
+  "fr": "Copier le journal",
+  "hi": "लॉग कॉपी करें",
+  "it": "Copia registro",
+  "ja": "ログをコピー",
+  "pt": "Copiar registro",
+  "zh": "复制日志"
+ },
+ "Copy summary": {
+  "de": "Zusammenfassung kopieren",
+  "es": "Copiar resumen",
+  "fr": "Copier le résumé",
+  "hi": "सारांश कॉपी करें",
+  "it": "Copia riepilogo",
+  "ja": "要約をコピー",
+  "pt": "Copiar resumo",
+  "zh": "复制摘要"
+ },
+ "Copy text": {
+  "de": "Text kopieren",
+  "es": "Copiar texto",
+  "fr": "Copier le texte",
+  "hi": "टेक्स्ट कॉपी करें",
+  "it": "Copia testo",
+  "ja": "テキストをコピー",
+  "pt": "Copiar texto",
+  "zh": "复制文字"
+ },
+ "Copy translation": {
+  "de": "Übersetzung kopieren",
+  "es": "Copiar traducción",
+  "fr": "Copier la traduction",
+  "hi": "अनुवाद कॉपी करें",
+  "it": "Copia traduzione",
+  "ja": "翻訳をコピー",
+  "pt": "Copiar tradução",
+  "zh": "复制译文"
+ },
+ "Couldn't open the microphone": {
+  "de": "Mikrofon konnte nicht geöffnet werden",
+  "es": "No se pudo abrir el micrófono",
+  "fr": "Impossible d'ouvrir le micro",
+  "hi": "माइक्रोफ़ोन नहीं खुल सका",
+  "it": "Impossibile aprire il microfono",
+  "ja": "マイクを開けませんでした",
+  "pt": "Não foi possível abrir o microfone",
+  "zh": "无法打开麦克风"
+ },
+ "Couldn't reach Google Play. Check your connection and tap again.": {
+  "de": "Google Play nicht erreichbar. Prüfe die Verbindung und tippe noch einmal.",
+  "es": "No se pudo conectar con Google Play. Revisa la conexión y vuelve a tocar.",
+  "fr": "Impossible de joindre Google Play. Vérifie ta connexion et touche à nouveau.",
+  "hi": "Google Play तक नहीं पहुँच सके। कनेक्शन जाँचें और फिर टैप करें।",
+  "it": "Impossibile raggiungere Google Play. Controlla la connessione e tocca di nuovo.",
+  "ja": "Google Playに接続できません。接続を確認してもう一度タップしてください。",
+  "pt": "Não foi possível acessar o Google Play. Verifique a conexão e toque de novo.",
+  "zh": "无法连接Google Play。请检查网络后再点一次。"
+ },
+ "Couldn't save that shot.": {
+  "de": "Diese Aufnahme konnte nicht gespeichert werden.",
+  "es": "No se pudo guardar esa foto.",
+  "fr": "Impossible d'enregistrer cette photo.",
+  "hi": "वह शॉट सेव नहीं हो सका।",
+  "it": "Impossibile salvare lo scatto.",
+  "ja": "写真を保存できませんでした。",
+  "pt": "Não foi possível salvar a foto.",
+  "zh": "无法保存这张照片。"
+ },
+ "Couldn't write the image.": {
+  "de": "Bild konnte nicht geschrieben werden.",
+  "es": "No se pudo guardar la imagen.",
+  "fr": "Impossible d'écrire l'image.",
+  "hi": "इमेज लिखी नहीं जा सकी।",
+  "it": "Impossibile scrivere l'immagine.",
+  "ja": "画像を書き込めませんでした。",
+  "pt": "Não foi possível gravar a imagem.",
+  "zh": "无法写入图片。"
+ },
+ "Device info at a glance": {
+  "de": "Geräteinfos auf einen Blick",
+  "es": "Información del dispositivo de un vistazo",
+  "fr": "Infos de l'appareil en un coup d'œil",
+  "hi": "डिवाइस की जानकारी एक नज़र में",
+  "it": "Info dispositivo a colpo d'occhio",
+  "ja": "端末情報をひと目で",
+  "pt": "Informações do aparelho num relance",
+  "zh": "设备信息一目了然"
+ },
+ "Download": {
+  "de": "Herunterladen",
+  "es": "Descargar",
+  "fr": "Télécharger",
+  "hi": "डाउनलोड",
+  "it": "Scarica",
+  "ja": "ダウンロード",
+  "pt": "Baixar",
+  "zh": "下载"
+ },
+ "Everything else": {
+  "de": "Alles andere",
+  "es": "Todo lo demás",
+  "fr": "Tout le reste",
+  "hi": "बाकी सब",
+  "it": "Tutto il resto",
+  "ja": "その他すべて",
+  "pt": "Todo o resto",
+  "zh": "其他所有"
+ },
+ "Fetch": {
+  "de": "Abrufen",
+  "es": "Obtener",
+  "fr": "Récupérer",
+  "hi": "लाएँ",
+  "it": "Recupera",
+  "ja": "取得",
+  "pt": "Buscar",
+  "zh": "获取"
+ },
+ "Find numbers & emails": {
+  "de": "Nummern & E-Mails finden",
+  "es": "Buscar números y correos",
+  "fr": "Trouver numéros et e-mails",
+  "hi": "नंबर और ईमेल खोजें",
+  "it": "Trova numeri ed email",
+  "ja": "番号とメールを探す",
+  "pt": "Encontrar números e e-mails",
+  "zh": "查找号码和邮箱"
+ },
+ "Flash": {
+  "de": "Blitz",
+  "es": "Flash",
+  "fr": "Flash",
+  "hi": "फ़्लैश",
+  "it": "Flash",
+  "ja": "フラッシュ",
+  "pt": "Flash",
+  "zh": "闪光灯"
+ },
+ "Free space & tidy": {
+  "de": "Speicher freigeben & aufräumen",
+  "es": "Liberar espacio y ordenar",
+  "fr": "Libérer de l'espace et ranger",
+  "hi": "जगह खाली करें और साफ़ करें",
+  "it": "Libera spazio e riordina",
+  "ja": "空き容量と整理",
+  "pt": "Liberar espaço e organizar",
+  "zh": "释放空间并整理"
+ },
+ "Free up photo space": {
+  "de": "Fotospeicher freigeben",
+  "es": "Liberar espacio de fotos",
+  "fr": "Libérer de l'espace photos",
+  "hi": "फ़ोटो की जगह खाली करें",
+  "it": "Libera spazio foto",
+  "ja": "写真の容量を空ける",
+  "pt": "Liberar espaço de fotos",
+  "zh": "释放照片空间"
+ },
+ "Full page": {
+  "de": "Ganze Seite",
+  "es": "Página completa",
+  "fr": "Page entière",
+  "hi": "पूरा पेज",
+  "it": "Pagina intera",
+  "ja": "ページ全体",
+  "pt": "Página inteira",
+  "zh": "整页"
+ },
+ "Get it ready for": {
+  "de": "Fertig machen für",
+  "es": "Prepararlo para",
+  "fr": "Le préparer pour",
+  "hi": "इसके लिए तैयार करें",
+  "it": "Preparalo per",
+  "ja": "次の用に準備",
+  "pt": "Preparar para",
+  "zh": "准备用于"
+ },
+ "Getting it ready for": {
+  "de": "Wird vorbereitet für",
+  "es": "Preparándolo para",
+  "fr": "Préparation pour",
+  "hi": "इसके लिए तैयार हो रहा है",
+  "it": "Lo preparo per",
+  "ja": "準備中：",
+  "pt": "Preparando para",
+  "zh": "正在准备用于"
+ },
+ "Gist": {
+  "de": "Kernaussage",
+  "es": "Lo esencial",
+  "fr": "L'essentiel",
+  "hi": "सार",
+  "it": "In breve",
+  "ja": "要点",
+  "pt": "Essencial",
+  "zh": "要点"
+ },
+ "Go to Redact": {
+  "de": "Zu Schwärzen",
+  "es": "Ir a Tachar",
+  "fr": "Aller à Caviarder",
+  "hi": "रिडैक्ट पर जाएँ",
+  "it": "Vai a Oscura",
+  "ja": "黒塗りへ",
+  "pt": "Ir para Tarjar",
+  "zh": "前往涂黑"
+ },
+ "Go to Shrink": {
+  "de": "Zu Verkleinern",
+  "es": "Ir a Reducir",
+  "fr": "Aller à Réduire",
+  "hi": "श्रिंक पर जाएँ",
+  "it": "Vai a Riduci",
+  "ja": "縮小へ",
+  "pt": "Ir para Reduzir",
+  "zh": "前往压缩"
+ },
+ "Index my screenshots": {
+  "de": "Meine Screenshots indizieren",
+  "es": "Indexar mis capturas",
+  "fr": "Indexer mes captures",
+  "hi": "मेरे स्क्रीनशॉट इंडेक्स करें",
+  "it": "Indicizza i miei screenshot",
+  "ja": "スクショを索引化",
+  "pt": "Indexar meus prints",
+  "zh": "为我的截图建立索引"
+ },
+ "Initials": {
+  "de": "Initialen",
+  "es": "Iniciales",
+  "fr": "Initiales",
+  "hi": "आद्याक्षर",
+  "it": "Iniziali",
+  "ja": "イニシャル",
+  "pt": "Iniciais",
+  "zh": "首字母"
+ },
+ "Insert contact": {
+  "de": "Kontakt einfügen",
+  "es": "Insertar contacto",
+  "fr": "Insérer un contact",
+  "hi": "कॉन्टैक्ट डालें",
+  "it": "Inserisci contatto",
+  "ja": "連絡先を挿入",
+  "pt": "Inserir contato",
+  "zh": "插入联系人"
+ },
+ "Join network": {
+  "de": "Netzwerk beitreten",
+  "es": "Unirse a la red",
+  "fr": "Rejoindre le réseau",
+  "hi": "नेटवर्क से जुड़ें",
+  "it": "Connettiti alla rete",
+  "ja": "ネットワークに接続",
+  "pt": "Entrar na rede",
+  "zh": "加入网络"
+ },
+ "Keep all": {
+  "de": "Alle behalten",
+  "es": "Conservar todo",
+  "fr": "Tout garder",
+  "hi": "सब रखें",
+  "it": "Tieni tutto",
+  "ja": "すべて残す",
+  "pt": "Manter tudo",
+  "zh": "全部保留"
+ },
+ "Keep best": {
+  "de": "Bestes behalten",
+  "es": "Conservar el mejor",
+  "fr": "Garder le meilleur",
+  "hi": "सबसे अच्छा रखें",
+  "it": "Tieni il migliore",
+  "ja": "ベストを残す",
+  "pt": "Manter o melhor",
+  "zh": "保留最好的"
+ },
+ "Keep both": {
+  "de": "Beide behalten",
+  "es": "Conservar ambos",
+  "fr": "Garder les deux",
+  "hi": "दोनों रखें",
+  "it": "Tieni entrambi",
+  "ja": "両方残す",
+  "pt": "Manter os dois",
+  "zh": "两个都保留"
+ },
+ "Library": {
+  "de": "Mediathek",
+  "es": "Fototeca",
+  "fr": "Photothèque",
+  "hi": "लाइब्रेरी",
+  "it": "Libreria",
+  "ja": "ライブラリ",
+  "pt": "Biblioteca",
+  "zh": "图库"
+ },
+ "Make QR": {
+  "de": "QR erstellen",
+  "es": "Crear QR",
+  "fr": "Créer un QR",
+  "hi": "QR बनाएँ",
+  "it": "Crea QR",
+  "ja": "QRを作成",
+  "pt": "Criar QR",
+  "zh": "生成二维码"
+ },
+ "Make sense of it": {
+  "de": "Verstehen",
+  "es": "Entenderlo",
+  "fr": "Y voir clair",
+  "hi": "इसे समझें",
+  "it": "Capirci qualcosa",
+  "ja": "意味をつかむ",
+  "pt": "Entender",
+  "zh": "弄明白"
+ },
+ "Making that look…": {
+  "de": "Look wird erstellt…",
+  "es": "Aplicando ese estilo…",
+  "fr": "Création du style…",
+  "hi": "वह लुक बन रहा है…",
+  "it": "Creo quello stile…",
+  "ja": "そのルックを作成中…",
+  "pt": "Criando esse visual…",
+  "zh": "正在生成该风格…"
+ },
+ "Manual ISO & shutter": {
+  "de": "Manuelle ISO & Belichtung",
+  "es": "ISO y obturador manuales",
+  "fr": "ISO et obturateur manuels",
+  "hi": "मैनुअल ISO और शटर",
+  "it": "ISO e otturatore manuali",
+  "ja": "ISOとシャッターを手動で",
+  "pt": "ISO e obturador manuais",
+  "zh": "手动ISO和快门"
+ },
+ "Merge → one PDF": {
+  "de": "Zusammenführen → ein PDF",
+  "es": "Unir → un PDF",
+  "fr": "Fusionner → un PDF",
+  "hi": "जोड़ें → एक PDF",
+  "it": "Unisci → un PDF",
+  "ja": "結合 → 1つのPDF",
+  "pt": "Juntar → um PDF",
+  "zh": "合并 → 一个PDF"
+ },
+ "MP4 video": {
+  "de": "MP4-Video",
+  "es": "Vídeo MP4",
+  "fr": "Vidéo MP4",
+  "hi": "MP4 वीडियो",
+  "it": "Video MP4",
+  "ja": "MP4動画",
+  "pt": "Vídeo MP4",
+  "zh": "MP4视频"
+ },
+ "Muted MP4": {
+  "de": "MP4 ohne Ton",
+  "es": "MP4 sin sonido",
+  "fr": "MP4 sans son",
+  "hi": "बिना आवाज़ वाला MP4",
+  "it": "MP4 senza audio",
+  "ja": "無音のMP4",
+  "pt": "MP4 sem som",
+  "zh": "无声MP4"
+ },
+ "New alarm": {
+  "de": "Neuer Wecker",
+  "es": "Nueva alarma",
+  "fr": "Nouvelle alarme",
+  "hi": "नया अलार्म",
+  "it": "Nuova sveglia",
+  "ja": "新しいアラーム",
+  "pt": "Novo alarme",
+  "zh": "新闹钟"
+ },
+ "Next ›": {
+  "de": "Weiter ›",
+  "es": "Siguiente ›",
+  "fr": "Suivant ›",
+  "hi": "आगे ›",
+  "it": "Avanti ›",
+  "ja": "次へ ›",
+  "pt": "Próximo ›",
+  "zh": "下一步 ›"
+ },
+ "No app on this phone can open that": {
+  "de": "Keine App auf diesem Handy kann das öffnen",
+  "es": "Ninguna app de este móvil puede abrir eso",
+  "fr": "Aucune appli de ce téléphone ne peut ouvrir ça",
+  "hi": "इस फ़ोन का कोई ऐप इसे नहीं खोल सकता",
+  "it": "Nessuna app del telefono può aprirlo",
+  "ja": "これを開けるアプリがありません",
+  "pt": "Nenhum app deste telefone abre isso",
+  "zh": "手机上没有能打开它的应用"
+ },
+ "No app on this phone can open that file.": {
+  "de": "Keine App auf diesem Handy kann diese Datei öffnen.",
+  "es": "Ninguna app de este móvil puede abrir ese archivo.",
+  "fr": "Aucune appli de ce téléphone ne peut ouvrir ce fichier.",
+  "hi": "इस फ़ोन का कोई ऐप वह फ़ाइल नहीं खोल सकता।",
+  "it": "Nessuna app del telefono può aprire quel file.",
+  "ja": "このファイルを開けるアプリがありません。",
+  "pt": "Nenhum app deste telefone abre esse arquivo.",
+  "zh": "手机上没有能打开该文件的应用。"
+ },
+ "No browser found — link copied.": {
+  "de": "Kein Browser gefunden – Link kopiert.",
+  "es": "No hay navegador: enlace copiado.",
+  "fr": "Aucun navigateur – lien copié.",
+  "hi": "कोई ब्राउज़र नहीं मिला — लिंक कॉपी हुआ।",
+  "it": "Nessun browser: link copiato.",
+  "ja": "ブラウザがありません。リンクをコピーしました。",
+  "pt": "Nenhum navegador — link copiado.",
+  "zh": "未找到浏览器——已复制链接。"
+ },
+ "No contacts app found — details copied instead.": {
+  "de": "Keine Kontakte-App – Details stattdessen kopiert.",
+  "es": "No hay app de contactos: se copiaron los datos.",
+  "fr": "Aucune appli de contacts – détails copiés à la place.",
+  "hi": "कोई कॉन्टैक्ट ऐप नहीं — जानकारी कॉपी कर दी।",
+  "it": "Nessuna app contatti: dati copiati.",
+  "ja": "連絡先アプリがありません。内容をコピーしました。",
+  "pt": "Nenhum app de contatos — dados copiados.",
+  "zh": "未找到通讯录应用——已改为复制信息。"
+ },
+ "No contacts app to open": {
+  "de": "Keine Kontakte-App zum Öffnen",
+  "es": "No hay app de contactos",
+  "fr": "Aucune appli de contacts à ouvrir",
+  "hi": "खोलने के लिए कोई कॉन्टैक्ट ऐप नहीं",
+  "it": "Nessuna app contatti da aprire",
+  "ja": "開ける連絡先アプリがありません",
+  "pt": "Nenhum app de contatos para abrir",
+  "zh": "没有可打开的通讯录应用"
+ },
+ "No dated steps to add": {
+  "de": "Keine datierten Schritte zum Hinzufügen",
+  "es": "No hay pasos con fecha que añadir",
+  "fr": "Aucune étape datée à ajouter",
+  "hi": "जोड़ने को कोई तारीख वाला कदम नहीं",
+  "it": "Nessun passo con data da aggiungere",
+  "ja": "追加する日付つきの手順はありません",
+  "pt": "Nenhuma etapa com data para adicionar",
+  "zh": "没有可添加的有日期步骤"
+ },
+ "No flash on this device": {
+  "de": "Kein Blitz an diesem Gerät",
+  "es": "Este dispositivo no tiene flash",
+  "fr": "Pas de flash sur cet appareil",
+  "hi": "इस डिवाइस में फ़्लैश नहीं है",
+  "it": "Nessun flash su questo dispositivo",
+  "ja": "この端末にはフラッシュがありません",
+  "pt": "Sem flash neste aparelho",
+  "zh": "此设备没有闪光灯"
+ },
+ "No front camera on this phone": {
+  "de": "Keine Frontkamera an diesem Handy",
+  "es": "Este móvil no tiene cámara frontal",
+  "fr": "Pas de caméra avant sur ce téléphone",
+  "hi": "इस फ़ोन में फ़्रंट कैमरा नहीं है",
+  "it": "Nessuna fotocamera frontale",
+  "ja": "この端末には前面カメラがありません",
+  "pt": "Sem câmera frontal neste telefone",
+  "zh": "此手机没有前置摄像头"
+ },
+ "No line breaks": {
+  "de": "Keine Zeilenumbrüche",
+  "es": "Sin saltos de línea",
+  "fr": "Sans retours à la ligne",
+  "hi": "लाइन ब्रेक नहीं",
+  "it": "Senza a capo",
+  "ja": "改行なし",
+  "pt": "Sem quebras de linha",
+  "zh": "去掉换行"
+ },
+ "No number in this task — add one to call in a tap": {
+  "de": "Keine Nummer in dieser Aufgabe – füge eine hinzu, um mit einem Tipp anzurufen",
+  "es": "No hay número en esta tarea: añade uno para llamar con un toque",
+  "fr": "Pas de numéro dans cette tâche – ajoutes-en un pour appeler en un toucher",
+  "hi": "इस काम में कोई नंबर नहीं — एक टैप में कॉल के लिए जोड़ें",
+  "it": "Nessun numero in questa attività: aggiungine uno per chiamare con un tocco",
+  "ja": "このタスクに番号がありません。追加すればワンタップで電話できます",
+  "pt": "Sem número nesta tarefa — adicione um para ligar num toque",
+  "zh": "此任务没有号码——添加后一点即可拨打"
+ },
+ "No text found on screen": {
+  "de": "Kein Text auf dem Bildschirm gefunden",
+  "es": "No se encontró texto en pantalla",
+  "fr": "Aucun texte trouvé à l'écran",
+  "hi": "स्क्रीन पर कोई टेक्स्ट नहीं मिला",
+  "it": "Nessun testo sullo schermo",
+  "ja": "画面に文字が見つかりません",
+  "pt": "Nenhum texto encontrado na tela",
+  "zh": "屏幕上没有找到文字"
+ },
+ "Nothing on this phone can take that file.": {
+  "de": "Nichts auf diesem Handy kann diese Datei annehmen.",
+  "es": "Nada en este móvil puede recibir ese archivo.",
+  "fr": "Rien sur ce téléphone ne peut prendre ce fichier.",
+  "hi": "इस फ़ोन पर कुछ भी वह फ़ाइल नहीं ले सकता।",
+  "it": "Niente sul telefono può ricevere quel file.",
+  "ja": "このファイルを受け取れるアプリがありません。",
+  "pt": "Nada neste telefone aceita esse arquivo.",
+  "zh": "手机上没有能接收该文件的应用。"
+ },
+ "Nothing to copy yet": {
+  "de": "Noch nichts zum Kopieren",
+  "es": "Aún no hay nada que copiar",
+  "fr": "Rien à copier pour l'instant",
+  "hi": "अभी कॉपी करने को कुछ नहीं",
+  "it": "Ancora niente da copiare",
+  "ja": "まだコピーするものがありません",
+  "pt": "Nada para copiar ainda",
+  "zh": "还没有可复制的内容"
+ },
+ "Nothing to flash — letters and numbers only": {
+  "de": "Nichts zum Blinken – nur Buchstaben und Zahlen",
+  "es": "Nada que emitir: solo letras y números",
+  "fr": "Rien à émettre – lettres et chiffres uniquement",
+  "hi": "फ़्लैश करने को कुछ नहीं — केवल अक्षर और अंक",
+  "it": "Niente da lampeggiare: solo lettere e numeri",
+  "ja": "点滅させる文字がありません（英数字のみ）",
+  "pt": "Nada para piscar — só letras e números",
+  "zh": "没有可闪的内容——仅限字母和数字"
+ },
+ "Nothing to save yet": {
+  "de": "Noch nichts zum Speichern",
+  "es": "Aún no hay nada que guardar",
+  "fr": "Rien à enregistrer pour l'instant",
+  "hi": "अभी सेव करने को कुछ नहीं",
+  "it": "Ancora niente da salvare",
+  "ja": "まだ保存するものがありません",
+  "pt": "Nada para salvar ainda",
+  "zh": "还没有可保存的内容"
+ },
+ "One-tap handy actions": {
+  "de": "Praktische Aktionen mit einem Tipp",
+  "es": "Acciones útiles con un toque",
+  "fr": "Actions pratiques en un toucher",
+  "hi": "एक टैप वाले काम",
+  "it": "Azioni utili con un tocco",
+  "ja": "ワンタップの便利アクション",
+  "pt": "Ações úteis num toque",
+  "zh": "一键便捷操作"
+ },
+ "Open & read any file type": {
+  "de": "Jeden Dateityp öffnen & lesen",
+  "es": "Abre y lee cualquier tipo de archivo",
+  "fr": "Ouvre et lis tout type de fichier",
+  "hi": "कोई भी फ़ाइल खोलें और पढ़ें",
+  "it": "Apri e leggi qualsiasi file",
+  "ja": "どんなファイルも開いて読む",
+  "pt": "Abra e leia qualquer tipo de arquivo",
+  "zh": "打开并阅读任何文件"
+ },
+ "Open Flashlight": {
+  "de": "Taschenlampe öffnen",
+  "es": "Abrir Linterna",
+  "fr": "Ouvrir Lampe",
+  "hi": "फ़्लैशलाइट खोलें",
+  "it": "Apri Torcia",
+  "ja": "ライトを開く",
+  "pt": "Abrir Lanterna",
+  "zh": "打开手电筒"
+ },
+ "Open Wi-Fi settings": {
+  "de": "WLAN-Einstellungen öffnen",
+  "es": "Abrir ajustes de wifi",
+  "fr": "Ouvrir les réglages Wi-Fi",
+  "hi": "Wi-Fi सेटिंग खोलें",
+  "it": "Apri impostazioni Wi-Fi",
+  "ja": "Wi-Fi設定を開く",
+  "pt": "Abrir configurações de Wi-Fi",
+  "zh": "打开Wi-Fi设置"
+ },
+ "Open a file": {
+  "de": "Datei öffnen",
+  "es": "Abrir un archivo",
+  "fr": "Ouvrir un fichier",
+  "hi": "एक फ़ाइल खोलें",
+  "it": "Apri un file",
+  "ja": "ファイルを開く",
+  "pt": "Abrir um arquivo",
+  "zh": "打开文件"
+ },
+ "Open anyway": {
+  "de": "Trotzdem öffnen",
+  "es": "Abrir igualmente",
+  "fr": "Ouvrir quand même",
+  "hi": "फिर भी खोलें",
+  "it": "Apri comunque",
+  "ja": "それでも開く",
+  "pt": "Abrir mesmo assim",
+  "zh": "仍然打开"
+ },
+ "Open location settings": {
+  "de": "Standorteinstellungen öffnen",
+  "es": "Abrir ajustes de ubicación",
+  "fr": "Ouvrir les réglages de localisation",
+  "hi": "लोकेशन सेटिंग खोलें",
+  "it": "Apri impostazioni posizione",
+  "ja": "位置情報の設定を開く",
+  "pt": "Abrir configurações de localização",
+  "zh": "打开位置设置"
+ },
+ "Open map": {
+  "de": "Karte öffnen",
+  "es": "Abrir mapa",
+  "fr": "Ouvrir la carte",
+  "hi": "नक्शा खोलें",
+  "it": "Apri mappa",
+  "ja": "地図を開く",
+  "pt": "Abrir mapa",
+  "zh": "打开地图"
+ },
+ "Or type a number": {
+  "de": "Oder Nummer eingeben",
+  "es": "O escribe un número",
+  "fr": "Ou tape un numéro",
+  "hi": "या नंबर टाइप करें",
+  "it": "O digita un numero",
+  "ja": "または番号を入力",
+  "pt": "Ou digite um número",
+  "zh": "或输入号码"
+ },
+ "PDF → images": {
+  "de": "PDF → Bilder",
+  "es": "PDF → imágenes",
+  "fr": "PDF → images",
+  "hi": "PDF → इमेज",
+  "it": "PDF → immagini",
+  "ja": "PDF → 画像",
+  "pt": "PDF → imagens",
+  "zh": "PDF → 图片"
+ },
+ "Paper → table, bills & more": {
+  "de": "Papier → Tabelle, Rechnungen & mehr",
+  "es": "Papel → tabla, facturas y más",
+  "fr": "Papier → tableau, factures et plus",
+  "hi": "कागज़ → टेबल, बिल और भी",
+  "it": "Carta → tabella, bollette e altro",
+  "ja": "紙 → 表、請求書など",
+  "pt": "Papel → tabela, contas e mais",
+  "zh": "纸张 → 表格、账单等"
+ },
+ "Passage saved": {
+  "de": "Abschnitt gespeichert",
+  "es": "Fragmento guardado",
+  "fr": "Passage enregistré",
+  "hi": "अंश सेव हुआ",
+  "it": "Brano salvato",
+  "ja": "文章を保存しました",
+  "pt": "Trecho salvo",
+  "zh": "段落已保存"
+ },
+ "Password copied": {
+  "de": "Passwort kopiert",
+  "es": "Contraseña copiada",
+  "fr": "Mot de passe copié",
+  "hi": "पासवर्ड कॉपी हुआ",
+  "it": "Password copiata",
+  "ja": "パスワードをコピーしました",
+  "pt": "Senha copiada",
+  "zh": "密码已复制"
+ },
+ "Paste from clipboard": {
+  "de": "Aus Zwischenablage einfügen",
+  "es": "Pegar del portapapeles",
+  "fr": "Coller depuis le presse-papiers",
+  "hi": "क्लिपबोर्ड से पेस्ट करें",
+  "it": "Incolla dagli appunti",
+  "ja": "クリップボードから貼り付け",
+  "pt": "Colar da área de transferência",
+  "zh": "从剪贴板粘贴"
+ },
+ "Photo → table / CSV": {
+  "de": "Foto → Tabelle / CSV",
+  "es": "Foto → tabla / CSV",
+  "fr": "Photo → tableau / CSV",
+  "hi": "फ़ोटो → टेबल / CSV",
+  "it": "Foto → tabella / CSV",
+  "ja": "写真 → 表／CSV",
+  "pt": "Foto → tabela / CSV",
+  "zh": "照片 → 表格/CSV"
+ },
+ "Pick a video. Tenzy makes it the right shape, length and size for where it's going, then opens the app with it ready to post.": {
+  "de": "Wähle ein Video. Tenzy bringt es in die passende Form, Länge und Größe und öffnet die App, bereit zum Posten.",
+  "es": "Elige un vídeo. Tenzy le da la forma, duración y tamaño adecuados para su destino y abre la app lista para publicar.",
+  "fr": "Choisis une vidéo. Tenzy lui donne la bonne forme, durée et taille, puis ouvre l'appli prête à publier.",
+  "hi": "एक वीडियो चुनें। Tenzy उसे सही आकार, लंबाई और साइज़ में बनाता है, फिर पोस्ट के लिए तैयार ऐप खोलता है।",
+  "it": "Scegli un video. Tenzy gli dà forma, durata e dimensione giuste e apre l'app pronta per pubblicarlo.",
+  "ja": "動画を選ぶと、投稿先に合った形・長さ・サイズにして、投稿できる状態でアプリを開きます。",
+  "pt": "Escolha um vídeo. O Tenzy deixa no formato, duração e tamanho certos e abre o app pronto para postar.",
+  "zh": "选一个视频。Tenzy 按目的地调好画幅、时长和大小，再打开应用，准备发布。"
+ },
+ "Pick photos": {
+  "de": "Fotos auswählen",
+  "es": "Elegir fotos",
+  "fr": "Choisir des photos",
+  "hi": "फ़ोटो चुनें",
+  "it": "Scegli foto",
+  "ja": "写真を選ぶ",
+  "pt": "Escolher fotos",
+  "zh": "选择照片"
+ },
+ "Play video": {
+  "de": "Video abspielen",
+  "es": "Reproducir vídeo",
+  "fr": "Lire la vidéo",
+  "hi": "वीडियो चलाएँ",
+  "it": "Riproduci video",
+  "ja": "動画を再生",
+  "pt": "Reproduzir vídeo",
+  "zh": "播放视频"
+ },
+ "Post a Video": {
+  "de": "Video posten",
+  "es": "Publicar un vídeo",
+  "fr": "Publier une vidéo",
+  "hi": "वीडियो पोस्ट करें",
+  "it": "Pubblica un video",
+  "ja": "動画を投稿",
+  "pt": "Postar um vídeo",
+  "zh": "发布视频"
+ },
+ "Post it somewhere else": {
+  "de": "Woanders posten",
+  "es": "Publicarlo en otro sitio",
+  "fr": "Le publier ailleurs",
+  "hi": "कहीं और पोस्ट करें",
+  "it": "Pubblicalo altrove",
+  "ja": "別の場所に投稿",
+  "pt": "Postar em outro lugar",
+  "zh": "发到别处"
+ },
+ "Print · 300 dpi": {
+  "de": "Druck · 300 dpi",
+  "es": "Impresión · 300 ppp",
+  "fr": "Impression · 300 ppp",
+  "hi": "प्रिंट · 300 dpi",
+  "it": "Stampa · 300 dpi",
+  "ja": "印刷・300dpi",
+  "pt": "Impressão · 300 dpi",
+  "zh": "打印 · 300 dpi"
+ },
+ "QR, Wi-Fi & file transfer": {
+  "de": "QR, WLAN & Dateiübertragung",
+  "es": "QR, wifi y envío de archivos",
+  "fr": "QR, Wi-Fi et transfert de fichiers",
+  "hi": "QR, Wi-Fi और फ़ाइल ट्रांसफ़र",
+  "it": "QR, Wi-Fi e trasferimento file",
+  "ja": "QR・Wi-Fi・ファイル転送",
+  "pt": "QR, Wi-Fi e envio de arquivos",
+  "zh": "二维码、Wi-Fi和文件传输"
+ },
+ "Quick Buttons": {
+  "de": "Schnellknöpfe",
+  "es": "Botones rápidos",
+  "fr": "Boutons rapides",
+  "hi": "क्विक बटन",
+  "it": "Pulsanti rapidi",
+  "ja": "クイックボタン",
+  "pt": "Botões rápidos",
+  "zh": "快捷按钮"
+ },
+ "Read aloud & gist": {
+  "de": "Vorlesen & Kernaussage",
+  "es": "Leer en voz alta y lo esencial",
+  "fr": "Lecture à voix haute et l'essentiel",
+  "hi": "ज़ोर से पढ़ें और सार",
+  "it": "Leggi ad alta voce e in breve",
+  "ja": "読み上げと要点",
+  "pt": "Ler em voz alta e essencial",
+  "zh": "朗读与要点"
+ },
+ "Read another tag": {
+  "de": "Weiteren Tag lesen",
+  "es": "Leer otra etiqueta",
+  "fr": "Lire une autre puce",
+  "hi": "एक और टैग पढ़ें",
+  "it": "Leggi un altro tag",
+  "ja": "別のタグを読む",
+  "pt": "Ler outra tag",
+  "zh": "读取另一个标签"
+ },
+ "Ready for": {
+  "de": "Bereit für",
+  "es": "Listo para",
+  "fr": "Prêt pour",
+  "hi": "इसके लिए तैयार",
+  "it": "Pronto per",
+  "ja": "準備完了：",
+  "pt": "Pronto para",
+  "zh": "已准备好用于"
+ },
+ "Receipts": {
+  "de": "Belege",
+  "es": "Recibos",
+  "fr": "Reçus",
+  "hi": "रसीदें",
+  "it": "Scontrini",
+  "ja": "レシート",
+  "pt": "Recibos",
+  "zh": "收据"
+ },
+ "Record, transcribe & trim": {
+  "de": "Aufnehmen, abschreiben & kürzen",
+  "es": "Grabar, transcribir y recortar",
+  "fr": "Enregistrer, transcrire et couper",
+  "hi": "रिकॉर्ड, ट्रांसक्राइब और ट्रिम",
+  "it": "Registra, trascrivi e taglia",
+  "ja": "録音・書き起こし・トリム",
+  "pt": "Gravar, transcrever e cortar",
+  "zh": "录音、转写和剪辑"
+ },
+ "Reference set — gains show from here": {
+  "de": "Referenz gesetzt – Zuwächse ab hier",
+  "es": "Referencia fijada: los cambios se miden desde aquí",
+  "fr": "Référence définie – les gains partent d'ici",
+  "hi": "रेफ़रेंस सेट — बदलाव यहाँ से दिखेंगे",
+  "it": "Riferimento impostato: le variazioni partono da qui",
+  "ja": "基準を設定しました。ここからの増減を表示",
+  "pt": "Referência definida — ganhos a partir daqui",
+  "zh": "已设参考点——从这里开始显示变化"
+ },
+ "Refresh": {
+  "de": "Aktualisieren",
+  "es": "Actualizar",
+  "fr": "Actualiser",
+  "hi": "रीफ़्रेश",
+  "it": "Aggiorna",
+  "ja": "更新",
+  "pt": "Atualizar",
+  "zh": "刷新"
+ },
+ "Remind": {
+  "de": "Erinnern",
+  "es": "Recordar",
+  "fr": "Rappeler",
+  "hi": "याद दिलाएँ",
+  "it": "Ricorda",
+  "ja": "リマインド",
+  "pt": "Lembrar",
+  "zh": "提醒"
+ },
+ "Remove page": {
+  "de": "Seite entfernen",
+  "es": "Quitar página",
+  "fr": "Retirer la page",
+  "hi": "पेज हटाएँ",
+  "it": "Rimuovi pagina",
+  "ja": "ページを削除",
+  "pt": "Remover página",
+  "zh": "删除页面"
+ },
+ "Reset zero": {
+  "de": "Null zurücksetzen",
+  "es": "Poner a cero",
+  "fr": "Remettre à zéro",
+  "hi": "ज़ीरो रीसेट करें",
+  "it": "Azzera",
+  "ja": "ゼロに戻す",
+  "pt": "Zerar",
+  "zh": "归零"
+ },
+ "Restore all": {
+  "de": "Alle wiederherstellen",
+  "es": "Restaurar todo",
+  "fr": "Tout restaurer",
+  "hi": "सब वापस लाएँ",
+  "it": "Ripristina tutto",
+  "ja": "すべて復元",
+  "pt": "Restaurar tudo",
+  "zh": "全部恢复"
+ },
+ "Reverse": {
+  "de": "Umkehren",
+  "es": "Invertir",
+  "fr": "Inverser",
+  "hi": "उलटा करें",
+  "it": "Inverti",
+  "ja": "逆再生",
+  "pt": "Inverter",
+  "zh": "倒放"
+ },
+ "Review": {
+  "de": "Prüfen",
+  "es": "Revisar",
+  "fr": "Vérifier",
+  "hi": "समीक्षा करें",
+  "it": "Rivedi",
+  "ja": "確認",
+  "pt": "Revisar",
+  "zh": "查看"
+ },
+ "Rotate 180°": {
+  "de": "180° drehen",
+  "es": "Girar 180°",
+  "fr": "Pivoter de 180°",
+  "hi": "180° घुमाएँ",
+  "it": "Ruota di 180°",
+  "ja": "180°回転",
+  "pt": "Girar 180°",
+  "zh": "旋转180°"
+ },
+ "Rotate 90°": {
+  "de": "90° drehen",
+  "es": "Girar 90°",
+  "fr": "Pivoter de 90°",
+  "hi": "90° घुमाएँ",
+  "it": "Ruota di 90°",
+  "ja": "90°回転",
+  "pt": "Girar 90°",
+  "zh": "旋转90°"
+ },
+ "Ruler calibrated": {
+  "de": "Lineal kalibriert",
+  "es": "Regla calibrada",
+  "fr": "Règle calibrée",
+  "hi": "रूलर कैलिब्रेट हुआ",
+  "it": "Righello calibrato",
+  "ja": "定規を校正しました",
+  "pt": "Régua calibrada",
+  "zh": "尺子已校准"
+ },
+ "Save & find your car": {
+  "de": "Auto speichern & finden",
+  "es": "Guarda y encuentra tu coche",
+  "fr": "Enregistre et retrouve ta voiture",
+  "hi": "अपनी कार सेव करें और खोजें",
+  "it": "Salva e ritrova l'auto",
+  "ja": "駐車位置を保存して探す",
+  "pt": "Salve e encontre seu carro",
+  "zh": "记录并找到你的车"
+ },
+ "Save & share": {
+  "de": "Speichern & teilen",
+  "es": "Guardar y compartir",
+  "fr": "Enregistrer et partager",
+  "hi": "सेव और शेयर",
+  "it": "Salva e condividi",
+  "ja": "保存して共有",
+  "pt": "Salvar e compartilhar",
+  "zh": "保存并分享"
+ },
+ "Save & share .csv": {
+  "de": ".csv speichern & teilen",
+  "es": "Guardar y compartir .csv",
+  "fr": "Enregistrer et partager le .csv",
+  "hi": ".csv सेव और शेयर",
+  "it": "Salva e condividi .csv",
+  "ja": ".csvを保存して共有",
+  "pt": "Salvar e compartilhar .csv",
+  "zh": "保存并分享 .csv"
+ },
+ "Save & share corrected": {
+  "de": "Korrigiert speichern & teilen",
+  "es": "Guardar y compartir corregido",
+  "fr": "Enregistrer et partager la version corrigée",
+  "hi": "सुधारा हुआ सेव और शेयर",
+  "it": "Salva e condividi corretto",
+  "ja": "修正版を保存して共有",
+  "pt": "Salvar e compartilhar corrigido",
+  "zh": "保存并分享修正版"
+ },
+ "Save frame": {
+  "de": "Bild speichern",
+  "es": "Guardar fotograma",
+  "fr": "Enregistrer l'image",
+  "hi": "फ़्रेम सेव करें",
+  "it": "Salva fotogramma",
+  "ja": "フレームを保存",
+  "pt": "Salvar quadro",
+  "zh": "保存画面"
+ },
+ "Save image": {
+  "de": "Bild speichern",
+  "es": "Guardar imagen",
+  "fr": "Enregistrer l'image",
+  "hi": "इमेज सेव करें",
+  "it": "Salva immagine",
+  "ja": "画像を保存",
+  "pt": "Salvar imagem",
+  "zh": "保存图片"
+ },
+ "Save this spot": {
+  "de": "Diesen Ort speichern",
+  "es": "Guardar este sitio",
+  "fr": "Enregistrer cet endroit",
+  "hi": "यह जगह सेव करें",
+  "it": "Salva questo posto",
+  "ja": "この場所を保存",
+  "pt": "Salvar este lugar",
+  "zh": "保存此位置"
+ },
+ "Save to gallery": {
+  "de": "In Galerie speichern",
+  "es": "Guardar en la galería",
+  "fr": "Enregistrer dans la galerie",
+  "hi": "गैलरी में सेव करें",
+  "it": "Salva in galleria",
+  "ja": "ギャラリーに保存",
+  "pt": "Salvar na galeria",
+  "zh": "保存到图库"
+ },
+ "Save what I just copied": {
+  "de": "Speichern, was ich gerade kopiert habe",
+  "es": "Guardar lo que acabo de copiar",
+  "fr": "Enregistrer ce que je viens de copier",
+  "hi": "जो अभी कॉपी किया उसे सेव करें",
+  "it": "Salva ciò che ho appena copiato",
+  "ja": "今コピーしたものを保存",
+  "pt": "Salvar o que acabei de copiar",
+  "zh": "保存刚复制的内容"
+ },
+ "Saved to Pictures/Tenzy": {
+  "de": "In Bilder/Tenzy gespeichert",
+  "es": "Guardado en Imágenes/Tenzy",
+  "fr": "Enregistré dans Images/Tenzy",
+  "hi": "Pictures/Tenzy में सेव हुआ",
+  "it": "Salvato in Immagini/Tenzy",
+  "ja": "Pictures/Tenzyに保存しました",
+  "pt": "Salvo em Imagens/Tenzy",
+  "zh": "已保存到 Pictures/Tenzy"
+ },
+ "Say something about it…": {
+  "de": "Sag etwas dazu…",
+  "es": "Di algo sobre ello…",
+  "fr": "Dis quelque chose à ce sujet…",
+  "hi": "इसके बारे में कुछ कहें…",
+  "it": "Di' qualcosa al riguardo…",
+  "ja": "ひとこと添えて…",
+  "pt": "Diga algo sobre isso…",
+  "zh": "说点什么…"
+ },
+ "Scan & make codes": {
+  "de": "Codes scannen & erstellen",
+  "es": "Escanear y crear códigos",
+  "fr": "Scanner et créer des codes",
+  "hi": "कोड स्कैन करें और बनाएँ",
+  "it": "Scansiona e crea codici",
+  "ja": "コードを読み取り・作成",
+  "pt": "Ler e criar códigos",
+  "zh": "扫码与生成码"
+ },
+ "Scan from image": {
+  "de": "Aus Bild scannen",
+  "es": "Escanear desde imagen",
+  "fr": "Scanner depuis une image",
+  "hi": "इमेज से स्कैन करें",
+  "it": "Scansiona da immagine",
+  "ja": "画像から読み取る",
+  "pt": "Ler de uma imagem",
+  "zh": "从图片扫描"
+ },
+ "Scan my contacts": {
+  "de": "Meine Kontakte scannen",
+  "es": "Revisar mis contactos",
+  "fr": "Analyser mes contacts",
+  "hi": "मेरे कॉन्टैक्ट स्कैन करें",
+  "it": "Analizza i miei contatti",
+  "ja": "連絡先をスキャン",
+  "pt": "Analisar meus contatos",
+  "zh": "扫描我的联系人"
+ },
+ "Scan, OCR, sign & merge": {
+  "de": "Scannen, Texterkennung, unterschreiben & zusammenführen",
+  "es": "Escanear, OCR, firmar y unir",
+  "fr": "Scanner, OCR, signer et fusionner",
+  "hi": "स्कैन, OCR, हस्ताक्षर और जोड़ें",
+  "it": "Scansiona, OCR, firma e unisci",
+  "ja": "スキャン・文字認識・署名・結合",
+  "pt": "Digitalizar, OCR, assinar e juntar",
+  "zh": "扫描、识别、签名与合并"
+ },
+ "See what's filling your phone": {
+  "de": "Sieh, was dein Handy füllt",
+  "es": "Mira qué llena tu móvil",
+  "fr": "Vois ce qui remplit ton téléphone",
+  "hi": "देखें फ़ोन किससे भर रहा है",
+  "it": "Guarda cosa riempie il telefono",
+  "ja": "何が容量を使っているか見る",
+  "pt": "Veja o que está enchendo seu telefone",
+  "zh": "看看是什么占满了手机"
+ },
+ "Select all": {
+  "de": "Alle auswählen",
+  "es": "Seleccionar todo",
+  "fr": "Tout sélectionner",
+  "hi": "सब चुनें",
+  "it": "Seleziona tutto",
+  "ja": "すべて選択",
+  "pt": "Selecionar tudo",
+  "zh": "全选"
+ },
+ "Send another way (AirDrop, Nearby Share…)": {
+  "de": "Anders senden (AirDrop, Nearby Share…)",
+  "es": "Enviar de otra forma (AirDrop, Nearby Share…)",
+  "fr": "Envoyer autrement (AirDrop, Nearby Share…)",
+  "hi": "दूसरे तरीके से भेजें (AirDrop, Nearby Share…)",
+  "it": "Invia in un altro modo (AirDrop, Nearby Share…)",
+  "ja": "別の方法で送る（AirDrop、ニアバイシェアなど）",
+  "pt": "Enviar de outro jeito (AirDrop, Nearby Share…)",
+  "zh": "用其他方式发送（AirDrop、附近分享…）"
+ },
+ "Send another way (share sheet)": {
+  "de": "Anders senden (Teilen-Menü)",
+  "es": "Enviar de otra forma (menú compartir)",
+  "fr": "Envoyer autrement (menu de partage)",
+  "hi": "दूसरे तरीके से भेजें (शेयर शीट)",
+  "it": "Invia in un altro modo (menu condividi)",
+  "ja": "別の方法で送る（共有メニュー）",
+  "pt": "Enviar de outro jeito (menu compartilhar)",
+  "zh": "用其他方式发送（分享菜单）"
+ },
+ "Sensors & meters": {
+  "de": "Sensoren & Messgeräte",
+  "es": "Sensores y medidores",
+  "fr": "Capteurs et mesures",
+  "hi": "सेंसर और मीटर",
+  "it": "Sensori e misuratori",
+  "ja": "センサーと計測",
+  "pt": "Sensores e medidores",
+  "zh": "传感器与仪表"
+ },
+ "Sentence case": {
+  "de": "Satzanfang groß",
+  "es": "Tipo oración",
+  "fr": "Majuscule en début de phrase",
+  "hi": "वाक्य केस",
+  "it": "Maiuscola iniziale",
+  "ja": "文頭のみ大文字",
+  "pt": "Tipo frase",
+  "zh": "句首大写"
+ },
+ "Set current as reference": {
+  "de": "Aktuellen Wert als Referenz",
+  "es": "Fijar el actual como referencia",
+  "fr": "Définir l'actuel comme référence",
+  "hi": "अभी वाले को रेफ़रेंस बनाएँ",
+  "it": "Imposta l'attuale come riferimento",
+  "ja": "現在値を基準に",
+  "pt": "Definir atual como referência",
+  "zh": "把当前设为参考"
+ },
+ "Share GIF": {
+  "de": "GIF teilen",
+  "es": "Compartir GIF",
+  "fr": "Partager le GIF",
+  "hi": "GIF शेयर करें",
+  "it": "Condividi GIF",
+  "ja": "GIFを共有",
+  "pt": "Compartilhar GIF",
+  "zh": "分享GIF"
+ },
+ "Share another way": {
+  "de": "Anders teilen",
+  "es": "Compartir de otra forma",
+  "fr": "Partager autrement",
+  "hi": "दूसरे तरीके से शेयर करें",
+  "it": "Condividi in un altro modo",
+  "ja": "別の方法で共有",
+  "pt": "Compartilhar de outro jeito",
+  "zh": "用其他方式分享"
+ },
+ "Share image": {
+  "de": "Bild teilen",
+  "es": "Compartir imagen",
+  "fr": "Partager l'image",
+  "hi": "इमेज शेयर करें",
+  "it": "Condividi immagine",
+  "ja": "画像を共有",
+  "pt": "Compartilhar imagem",
+  "zh": "分享图片"
+ },
+ "Share this Wi-Fi as QR": {
+  "de": "Dieses WLAN als QR teilen",
+  "es": "Compartir este wifi como QR",
+  "fr": "Partager ce Wi-Fi en QR",
+  "hi": "यह Wi-Fi QR से शेयर करें",
+  "it": "Condividi questo Wi-Fi come QR",
+  "ja": "このWi-FiをQRで共有",
+  "pt": "Compartilhar este Wi-Fi como QR",
+  "zh": "用二维码分享此Wi-Fi"
+ },
+ "Sharp · 200 dpi": {
+  "de": "Scharf · 200 dpi",
+  "es": "Nítido · 200 ppp",
+  "fr": "Net · 200 ppp",
+  "hi": "साफ़ · 200 dpi",
+  "it": "Nitido · 200 dpi",
+  "ja": "高精細・200dpi",
+  "pt": "Nítido · 200 dpi",
+  "zh": "清晰 · 200 dpi"
+ },
+ "Shrink, cut out, redact": {
+  "de": "Verkleinern, ausschneiden, schwärzen",
+  "es": "Reducir, recortar, tachar",
+  "fr": "Réduire, détourer, caviarder",
+  "hi": "छोटा करें, काटें, छिपाएँ",
+  "it": "Riduci, ritaglia, oscura",
+  "ja": "縮小・切り抜き・黒塗り",
+  "pt": "Reduzir, recortar, tarjar",
+  "zh": "压缩、抠图、涂黑"
+ },
+ "Single": {
+  "de": "Einzeln",
+  "es": "Individual",
+  "fr": "Unique",
+  "hi": "एक",
+  "it": "Singola",
+  "ja": "1枚",
+  "pt": "Única",
+  "zh": "单张"
+ },
+ "Sleep sounds & timer": {
+  "de": "Schlafgeräusche & Timer",
+  "es": "Sonidos para dormir y temporizador",
+  "fr": "Sons pour dormir et minuteur",
+  "hi": "नींद की आवाज़ें और टाइमर",
+  "it": "Suoni per dormire e timer",
+  "ja": "睡眠サウンドとタイマー",
+  "pt": "Sons para dormir e timer",
+  "zh": "助眠声音与定时器"
+ },
+ "Snap a bill → calendar": {
+  "de": "Rechnung fotografieren → Kalender",
+  "es": "Foto de factura → calendario",
+  "fr": "Photo d'une facture → calendrier",
+  "hi": "बिल की फ़ोटो → कैलेंडर",
+  "it": "Foto della bolletta → calendario",
+  "ja": "請求書を撮る → カレンダー",
+  "pt": "Foto da conta → agenda",
+  "zh": "拍账单 → 日历"
+ },
+ "Speed, Wi-Fi & devices": {
+  "de": "Tempo, WLAN & Geräte",
+  "es": "Velocidad, wifi y dispositivos",
+  "fr": "Débit, Wi-Fi et appareils",
+  "hi": "स्पीड, Wi-Fi और डिवाइस",
+  "it": "Velocità, Wi-Fi e dispositivi",
+  "ja": "速度・Wi-Fi・機器",
+  "pt": "Velocidade, Wi-Fi e aparelhos",
+  "zh": "网速、Wi-Fi和设备"
+ },
+ "Speed, heading & altitude": {
+  "de": "Geschwindigkeit, Richtung & Höhe",
+  "es": "Velocidad, rumbo y altitud",
+  "fr": "Vitesse, cap et altitude",
+  "hi": "गति, दिशा और ऊँचाई",
+  "it": "Velocità, direzione e altitudine",
+  "ja": "速度・方位・高度",
+  "pt": "Velocidade, direção e altitude",
+  "zh": "速度、方向和海拔"
+ },
+ "Split pages": {
+  "de": "Seiten teilen",
+  "es": "Dividir páginas",
+  "fr": "Séparer les pages",
+  "hi": "पेज अलग करें",
+  "it": "Dividi pagine",
+  "ja": "ページを分割",
+  "pt": "Dividir páginas",
+  "zh": "拆分页面"
+ },
+ "Spot scams & bad links": {
+  "de": "Betrug & gefährliche Links erkennen",
+  "es": "Detecta estafas y enlaces peligrosos",
+  "fr": "Repère arnaques et liens douteux",
+  "hi": "स्कैम और खराब लिंक पहचानें",
+  "it": "Riconosci truffe e link pericolosi",
+  "ja": "詐欺や危ないリンクを見抜く",
+  "pt": "Identifique golpes e links ruins",
+  "zh": "识别诈骗和恶意链接"
+ },
+ "Standard · 150 dpi": {
+  "de": "Standard · 150 dpi",
+  "es": "Estándar · 150 ppp",
+  "fr": "Standard · 150 ppp",
+  "hi": "स्टैंडर्ड · 150 dpi",
+  "it": "Standard · 150 dpi",
+  "ja": "標準・150dpi",
+  "pt": "Padrão · 150 dpi",
+  "zh": "标准 · 150 dpi"
+ },
+ "Start floating button": {
+  "de": "Schwebenden Knopf starten",
+  "es": "Iniciar botón flotante",
+  "fr": "Lancer le bouton flottant",
+  "hi": "फ़्लोटिंग बटन शुरू करें",
+  "it": "Avvia pulsante mobile",
+  "ja": "フローティングボタンを開始",
+  "pt": "Iniciar botão flutuante",
+  "zh": "启动悬浮按钮"
+ },
+ "Start text grabber": {
+  "de": "Textgreifer starten",
+  "es": "Iniciar captura de texto",
+  "fr": "Lancer la capture de texte",
+  "hi": "टेक्स्ट ग्रैबर शुरू करें",
+  "it": "Avvia cattura testo",
+  "ja": "テキスト取得を開始",
+  "pt": "Iniciar captura de texto",
+  "zh": "启动文字抓取"
+ },
+ "Stitch shots into one": {
+  "de": "Aufnahmen zu einem Bild zusammenfügen",
+  "es": "Unir capturas en una",
+  "fr": "Assembler les captures en une",
+  "hi": "शॉट्स को एक में जोड़ें",
+  "it": "Unisci gli scatti in uno",
+  "ja": "スクショを1枚につなげる",
+  "pt": "Juntar prints em um",
+  "zh": "把截图拼成一张"
+ },
+ "Stop sharing": {
+  "de": "Teilen beenden",
+  "es": "Dejar de compartir",
+  "fr": "Arrêter le partage",
+  "hi": "शेयर करना बंद करें",
+  "it": "Interrompi condivisione",
+  "ja": "共有を停止",
+  "pt": "Parar de compartilhar",
+  "zh": "停止分享"
+ },
+ "Stopwatch": {
+  "de": "Stoppuhr",
+  "es": "Cronómetro",
+  "fr": "Chronomètre",
+  "hi": "स्टॉपवॉच",
+  "it": "Cronometro",
+  "ja": "ストップウォッチ",
+  "pt": "Cronômetro",
+  "zh": "秒表"
+ },
+ "Strings": {
+  "de": "Saiten",
+  "es": "Cuerdas",
+  "fr": "Cordes",
+  "hi": "तार",
+  "it": "Corde",
+  "ja": "弦",
+  "pt": "Cordas",
+  "zh": "琴弦"
+ },
+ "Tell colours apart": {
+  "de": "Farben unterscheiden",
+  "es": "Distinguir colores",
+  "fr": "Distinguer les couleurs",
+  "hi": "रंगों में फ़र्क करें",
+  "it": "Distingui i colori",
+  "ja": "色を見分ける",
+  "pt": "Distinguir cores",
+  "zh": "区分颜色"
+ },
+ "Text / link": {
+  "de": "Text / Link",
+  "es": "Texto / enlace",
+  "fr": "Texte / lien",
+  "hi": "टेक्स्ट / लिंक",
+  "it": "Testo / link",
+  "ja": "テキスト／リンク",
+  "pt": "Texto / link",
+  "zh": "文字/链接"
+ },
+ "Text, camera & conversation": {
+  "de": "Text, Kamera & Gespräch",
+  "es": "Texto, cámara y conversación",
+  "fr": "Texte, appareil photo et conversation",
+  "hi": "टेक्स्ट, कैमरा और बातचीत",
+  "it": "Testo, fotocamera e conversazione",
+  "ja": "テキスト・カメラ・会話",
+  "pt": "Texto, câmera e conversa",
+  "zh": "文字、相机和对话"
+ },
+ "The rest of the toolbox": {
+  "de": "Der Rest des Werkzeugkastens",
+  "es": "El resto de la caja de herramientas",
+  "fr": "Le reste de la boîte à outils",
+  "hi": "बाकी टूलबॉक्स",
+  "it": "Il resto della cassetta degli attrezzi",
+  "ja": "その他のツール",
+  "pt": "O resto da caixa de ferramentas",
+  "zh": "工具箱里的其他工具"
+ },
+ "The right shape for TikTok, Reels, Shorts": {
+  "de": "Das richtige Format für TikTok, Reels, Shorts",
+  "es": "El formato justo para TikTok, Reels y Shorts",
+  "fr": "Le bon format pour TikTok, Reels, Shorts",
+  "hi": "TikTok, Reels, Shorts के लिए सही आकार",
+  "it": "Il formato giusto per TikTok, Reels, Shorts",
+  "ja": "TikTok・リール・ショートに合う形",
+  "pt": "O formato certo para TikTok, Reels, Shorts",
+  "zh": "适合TikTok、Reels、Shorts的画幅"
+ },
+ "Timer": {
+  "de": "Timer",
+  "es": "Temporizador",
+  "fr": "Minuteur",
+  "hi": "टाइमर",
+  "it": "Timer",
+  "ja": "タイマー",
+  "pt": "Timer",
+  "zh": "计时器"
+ },
+ "Title Case": {
+  "de": "Großschreibung Am Wortanfang",
+  "es": "Mayúscula En Cada Palabra",
+  "fr": "Majuscule À Chaque Mot",
+  "hi": "टाइटल केस",
+  "it": "Iniziali Maiuscole",
+  "ja": "単語の頭を大文字",
+  "pt": "Maiúscula Em Cada Palavra",
+  "zh": "每词首字母大写"
+ },
+ "Torch, patterns, Morse & more": {
+  "de": "Lampe, Muster, Morse & mehr",
+  "es": "Linterna, patrones, Morse y más",
+  "fr": "Lampe, motifs, Morse et plus",
+  "hi": "टॉर्च, पैटर्न, मोर्स और भी",
+  "it": "Torcia, sequenze, Morse e altro",
+  "ja": "ライト・パターン・モールスなど",
+  "pt": "Lanterna, padrões, Morse e mais",
+  "zh": "手电、闪烁模式、摩斯码等"
+ },
+ "Transcript": {
+  "de": "Abschrift",
+  "es": "Transcripción",
+  "fr": "Transcription",
+  "hi": "ट्रांसक्रिप्ट",
+  "it": "Trascrizione",
+  "ja": "書き起こし",
+  "pt": "Transcrição",
+  "zh": "文字稿"
+ },
+ "Trim": {
+  "de": "Kürzen",
+  "es": "Recortar",
+  "fr": "Couper",
+  "hi": "ट्रिम",
+  "it": "Taglia",
+  "ja": "トリム",
+  "pt": "Cortar",
+  "zh": "剪辑"
+ },
+ "Trim spaces": {
+  "de": "Leerzeichen entfernen",
+  "es": "Quitar espacios",
+  "fr": "Supprimer les espaces",
+  "hi": "खाली जगह हटाएँ",
+  "it": "Togli spazi",
+  "ja": "空白を削除",
+  "pt": "Remover espaços",
+  "zh": "去掉空格"
+ },
+ "Try 480p": {
+  "de": "480p versuchen",
+  "es": "Probar 480p",
+  "fr": "Essayer en 480p",
+  "hi": "480p आज़माएँ",
+  "it": "Prova 480p",
+  "ja": "480pで試す",
+  "pt": "Tentar 480p",
+  "zh": "试试480p"
+ },
+ "Try again": {
+  "de": "Erneut versuchen",
+  "es": "Reintentar",
+  "fr": "Réessayer",
+  "hi": "फिर कोशिश करें",
+  "it": "Riprova",
+  "ja": "もう一度",
+  "pt": "Tentar de novo",
+  "zh": "重试"
+ },
+ "Try another layout": {
+  "de": "Anderes Layout versuchen",
+  "es": "Probar otro diseño",
+  "fr": "Essayer une autre mise en page",
+  "hi": "दूसरा लेआउट आज़माएँ",
+  "it": "Prova un altro layout",
+  "ja": "別のレイアウトを試す",
+  "pt": "Tentar outro layout",
+  "zh": "换个版式"
+ },
+ "Try another look": {
+  "de": "Anderen Look versuchen",
+  "es": "Probar otro estilo",
+  "fr": "Essayer un autre style",
+  "hi": "दूसरा लुक आज़माएँ",
+  "it": "Prova un altro stile",
+  "ja": "別のルックを試す",
+  "pt": "Tentar outro visual",
+  "zh": "换个风格"
+ },
+ "Turn on location": {
+  "de": "Standort einschalten",
+  "es": "Activar ubicación",
+  "fr": "Activer la localisation",
+  "hi": "लोकेशन चालू करें",
+  "it": "Attiva posizione",
+  "ja": "位置情報をオン",
+  "pt": "Ativar localização",
+  "zh": "打开定位"
+ },
+ "Type a message": {
+  "de": "Nachricht eingeben",
+  "es": "Escribe un mensaje",
+  "fr": "Tape un message",
+  "hi": "मैसेज टाइप करें",
+  "it": "Scrivi un messaggio",
+  "ja": "メッセージを入力",
+  "pt": "Digite uma mensagem",
+  "zh": "输入消息"
+ },
+ "UPPERCASE": {
+  "de": "GROSSBUCHSTABEN",
+  "es": "MAYÚSCULAS",
+  "fr": "MAJUSCULES",
+  "hi": "अपरकेस",
+  "it": "MAIUSCOLO",
+  "ja": "すべて大文字",
+  "pt": "MAIÚSCULAS",
+  "zh": "全部大写"
+ },
+ "Untangle a task, plan your day": {
+  "de": "Aufgaben entwirren, Tag planen",
+  "es": "Desenreda tareas y planifica tu día",
+  "fr": "Démêle tes tâches, planifie ta journée",
+  "hi": "काम सुलझाएँ, दिन प्लान करें",
+  "it": "Sbroglia i compiti, pianifica la giornata",
+  "ja": "タスクを整理して1日を計画",
+  "pt": "Desenrole tarefas e planeje o dia",
+  "zh": "理清任务，规划一天"
+ },
+ "Video → looping GIF": {
+  "de": "Video → Endlos-GIF",
+  "es": "Vídeo → GIF en bucle",
+  "fr": "Vidéo → GIF en boucle",
+  "hi": "वीडियो → लूपिंग GIF",
+  "it": "Video → GIF in loop",
+  "ja": "動画 → ループGIF",
+  "pt": "Vídeo → GIF em loop",
+  "zh": "视频 → 循环GIF"
+ },
+ "Warranties & receipts": {
+  "de": "Garantien & Belege",
+  "es": "Garantías y recibos",
+  "fr": "Garanties et reçus",
+  "hi": "वारंटी और रसीदें",
+  "it": "Garanzie e scontrini",
+  "ja": "保証とレシート",
+  "pt": "Garantias e recibos",
+  "zh": "保修与收据"
+ },
+ "Where will you post it?": {
+  "de": "Wo postest du es?",
+  "es": "¿Dónde lo vas a publicar?",
+  "fr": "Où vas-tu le publier ?",
+  "hi": "आप इसे कहाँ पोस्ट करेंगे?",
+  "it": "Dove lo pubblicherai?",
+  "ja": "どこに投稿しますか？",
+  "pt": "Onde você vai postar?",
+  "zh": "你要发到哪里？"
+ },
+ "Wi-Fi login": {
+  "de": "WLAN-Anmeldung",
+  "es": "Acceso wifi",
+  "fr": "Connexion Wi-Fi",
+  "hi": "Wi-Fi लॉगिन",
+  "it": "Accesso Wi-Fi",
+  "ja": "Wi-Fiログイン",
+  "pt": "Login do Wi-Fi",
+  "zh": "Wi-Fi登录"
+ },
+ "Wi-Fi settings": {
+  "de": "WLAN-Einstellungen",
+  "es": "Ajustes de wifi",
+  "fr": "Réglages Wi-Fi",
+  "hi": "Wi-Fi सेटिंग",
+  "it": "Impostazioni Wi-Fi",
+  "ja": "Wi-Fi設定",
+  "pt": "Configurações de Wi-Fi",
+  "zh": "Wi-Fi设置"
+ },
+ "Your day · ": {
+  "de": "Dein Tag ·",
+  "es": "Tu día ·",
+  "fr": "Ta journée ·",
+  "hi": "आपका दिन ·",
+  "it": "La tua giornata ·",
+  "ja": "あなたの1日・",
+  "pt": "Seu dia ·",
+  "zh": "你的一天 ·"
+ },
+ "Zeroed to current angle": {
+  "de": "Auf aktuellen Winkel genullt",
+  "es": "Puesto a cero en el ángulo actual",
+  "fr": "Remis à zéro sur l'angle actuel",
+  "hi": "अभी के कोण पर शून्य किया",
+  "it": "Azzerato sull'angolo attuale",
+  "ja": "現在の角度をゼロに",
+  "pt": "Zerado no ângulo atual",
+  "zh": "已按当前角度归零"
+ },
+ "parts, in order": {
+  "de": "Teile, in Reihenfolge",
+  "es": "partes, en orden",
+  "fr": "parties, dans l'ordre",
+  "hi": "हिस्से, क्रम में",
+  "it": "parti, in ordine",
+  "ja": "パート（順番どおり）",
+  "pt": "partes, em ordem",
+  "zh": "部分，按顺序"
+ },
+ "‹ Prev": {
+  "de": "‹ Zurück",
+  "es": "‹ Anterior",
+  "fr": "‹ Précédent",
+  "hi": "‹ पिछला",
+  "it": "‹ Indietro",
+  "ja": "‹ 前へ",
+  "pt": "‹ Anterior",
+  "zh": "‹ 上一步"
+ },
+ "← Back to categories": {
+  "de": "← Zurück zu den Kategorien",
+  "es": "← Volver a categorías",
+  "fr": "← Retour aux catégories",
+  "hi": "← श्रेणियों पर वापस",
+  "it": "← Torna alle categorie",
+  "ja": "← カテゴリに戻る",
+  "pt": "← Voltar às categorias",
+  "zh": "← 返回分类"
+ },
+ "↗  Open with": {
+  "de": "↗  Öffnen mit",
+  "es": "↗  Abrir con",
+  "fr": "↗  Ouvrir avec",
+  "hi": "↗  इससे खोलें",
+  "it": "↗  Apri con",
+  "ja": "↗  このアプリで開く",
+  "pt": "↗  Abrir com",
+  "zh": "↗  打开方式"
+ },
+ "↻ Re-index": {
+  "de": "↻ Neu indizieren",
+  "es": "↻ Reindexar",
+  "fr": "↻ Réindexer",
+  "hi": "↻ फिर से इंडेक्स करें",
+  "it": "↻ Reindicizza",
+  "ja": "↻ 再索引",
+  "pt": "↻ Reindexar",
+  "zh": "↻ 重新索引"
+ },
+ "↻ Rotate": {
+  "de": "↻ Drehen",
+  "es": "↻ Girar",
+  "fr": "↻ Pivoter",
+  "hi": "↻ घुमाएँ",
+  "it": "↻ Ruota",
+  "ja": "↻ 回転",
+  "pt": "↻ Girar",
+  "zh": "↻ 旋转"
+ },
+ "⇪  Share": {
+  "de": "⇪  Teilen",
+  "es": "⇪  Compartir",
+  "fr": "⇪  Partager",
+  "hi": "⇪  शेयर",
+  "it": "⇪  Condividi",
+  "ja": "⇪  共有",
+  "pt": "⇪  Compartilhar",
+  "zh": "⇪  分享"
+ },
+ "⛔ Block": {
+  "de": "⛔ Blockieren",
+  "es": "⛔ Bloquear",
+  "fr": "⛔ Bloquer",
+  "hi": "⛔ ब्लॉक करें",
+  "it": "⛔ Blocca",
+  "ja": "⛔ ブロック",
+  "pt": "⛔ Bloquear",
+  "zh": "⛔ 拦截"
+ },
+ "✉️ No email found — copy card text": {
+  "de": "✉️ Keine E-Mail gefunden – Kartentext kopieren",
+  "es": "✉️ No se encontró correo: copia el texto de la tarjeta",
+  "fr": "✉️ Aucun e-mail trouvé – copie le texte de la carte",
+  "hi": "✉️ कोई ईमेल नहीं मिला — कार्ड का टेक्स्ट कॉपी करें",
+  "it": "✉️ Nessuna email trovata: copia il testo del biglietto",
+  "ja": "✉️ メールが見つかりません。名刺の文字をコピー",
+  "pt": "✉️ Nenhum e-mail encontrado — copie o texto do cartão",
+  "zh": "✉️ 未找到邮箱——复制名片文字"
+ },
+ "＋ Add files": {
+  "de": "＋ Dateien hinzufügen",
+  "es": "＋ Añadir archivos",
+  "fr": "＋ Ajouter des fichiers",
+  "hi": "＋ फ़ाइलें जोड़ें",
+  "it": "＋ Aggiungi file",
+  "ja": "＋ ファイルを追加",
+  "pt": "＋ Adicionar arquivos",
+  "zh": "＋ 添加文件"
+ },
+ "＋ Add folder": {
+  "de": "＋ Ordner hinzufügen",
+  "es": "＋ Añadir carpeta",
+  "fr": "＋ Ajouter un dossier",
+  "hi": "＋ फ़ोल्डर जोड़ें",
+  "it": "＋ Aggiungi cartella",
+  "ja": "＋ フォルダを追加",
+  "pt": "＋ Adicionar pasta",
+  "zh": "＋ 添加文件夹"
+ },
+ "＋ Pick PDFs": {
+  "de": "＋ PDFs auswählen",
+  "es": "＋ Elegir PDF",
+  "fr": "＋ Choisir des PDF",
+  "hi": "＋ PDF चुनें",
+  "it": "＋ Scegli PDF",
+  "ja": "＋ PDFを選ぶ",
+  "pt": "＋ Escolher PDFs",
+  "zh": "＋ 选择PDF"
+ },
+ "🌐 Translate this": {
+  "de": "🌐 Das übersetzen",
+  "es": "🌐 Traducir esto",
+  "fr": "🌐 Traduire ceci",
+  "hi": "🌐 इसका अनुवाद करें",
+  "it": "🌐 Traduci questo",
+  "ja": "🌐 これを翻訳",
+  "pt": "🌐 Traduzir isto",
+  "zh": "🌐 翻译这个"
+ },
+ "🎨 Colour lamp": {
+  "de": "🎨 Farblampe",
+  "es": "🎨 Lámpara de color",
+  "fr": "🎨 Lampe de couleur",
+  "hi": "🎨 रंगीन लैंप",
+  "it": "🎨 Lampada colorata",
+  "ja": "🎨 カラーランプ",
+  "pt": "🎨 Lâmpada colorida",
+  "zh": "🎨 彩色灯"
+ },
+ "👤 Save to Contacts": {
+  "de": "👤 In Kontakten sichern",
+  "es": "👤 Guardar en Contactos",
+  "fr": "👤 Enregistrer dans Contacts",
+  "hi": "👤 कॉन्टैक्ट में सेव करें",
+  "it": "👤 Salva nei Contatti",
+  "ja": "👤 連絡先に保存",
+  "pt": "👤 Salvar nos Contatos",
+  "zh": "👤 存到通讯录"
+ },
+ "📄 Save as PDF": {
+  "de": "📄 Als PDF speichern",
+  "es": "📄 Guardar como PDF",
+  "fr": "📄 Enregistrer en PDF",
+  "hi": "📄 PDF के रूप में सेव करें",
+  "it": "📄 Salva come PDF",
+  "ja": "📄 PDFで保存",
+  "pt": "📄 Salvar como PDF",
+  "zh": "📄 存为PDF"
+ },
+ "📅 Add to calendar": {
+  "de": "📅 Zum Kalender hinzufügen",
+  "es": "📅 Añadir al calendario",
+  "fr": "📅 Ajouter au calendrier",
+  "hi": "📅 कैलेंडर में जोड़ें",
+  "it": "📅 Aggiungi al calendario",
+  "ja": "📅 カレンダーに追加",
+  "pt": "📅 Adicionar à agenda",
+  "zh": "📅 添加到日历"
+ },
+ "📅 Set return / warranty reminder": {
+  "de": "📅 Rückgabe-/Garantie-Erinnerung setzen",
+  "es": "📅 Recordatorio de devolución / garantía",
+  "fr": "📅 Rappel de retour / garantie",
+  "hi": "📅 रिटर्न / वारंटी रिमाइंडर लगाएँ",
+  "it": "📅 Promemoria reso / garanzia",
+  "ja": "📅 返品・保証のリマインダー",
+  "pt": "📅 Lembrete de devolução / garantia",
+  "zh": "📅 设置退货/保修提醒"
+ },
+ "📊 Export items to spreadsheet (CSV)": {
+  "de": "📊 Artikel als Tabelle exportieren (CSV)",
+  "es": "📊 Exportar artículos a hoja de cálculo (CSV)",
+  "fr": "📊 Exporter les articles en tableur (CSV)",
+  "hi": "📊 सामान स्प्रेडशीट में निर्यात करें (CSV)",
+  "it": "📊 Esporta articoli in foglio (CSV)",
+  "ja": "📊 品目を表に書き出し（CSV）",
+  "pt": "📊 Exportar itens para planilha (CSV)",
+  "zh": "📊 导出项目到表格（CSV）"
+ },
+ "📋 Copy all text": {
+  "de": "📋 Gesamten Text kopieren",
+  "es": "📋 Copiar todo el texto",
+  "fr": "📋 Copier tout le texte",
+  "hi": "📋 सारा टेक्स्ट कॉपी करें",
+  "it": "📋 Copia tutto il testo",
+  "ja": "📋 テキストをすべてコピー",
+  "pt": "📋 Copiar todo o texto",
+  "zh": "📋 复制全部文字"
+ },
+ "📞 No phone number found — copy card text": {
+  "de": "📞 Keine Telefonnummer gefunden – Kartentext kopieren",
+  "es": "📞 No se encontró teléfono: copia el texto de la tarjeta",
+  "fr": "📞 Aucun numéro trouvé – copie le texte de la carte",
+  "hi": "📞 कोई फ़ोन नंबर नहीं मिला — कार्ड का टेक्स्ट कॉपी करें",
+  "it": "📞 Nessun numero trovato: copia il testo del biglietto",
+  "ja": "📞 電話番号が見つかりません。名刺の文字をコピー",
+  "pt": "📞 Nenhum telefone encontrado — copie o texto do cartão",
+  "zh": "📞 未找到电话——复制名片文字"
+ },
+ "📤 Share event": {
+  "de": "📤 Termin teilen",
+  "es": "📤 Compartir evento",
+  "fr": "📤 Partager l'événement",
+  "hi": "📤 इवेंट शेयर करें",
+  "it": "📤 Condividi evento",
+  "ja": "📤 予定を共有",
+  "pt": "📤 Compartilhar evento",
+  "zh": "📤 分享活动"
+ },
+ "📤 Share photo": {
+  "de": "📤 Foto teilen",
+  "es": "📤 Compartir foto",
+  "fr": "📤 Partager la photo",
+  "hi": "📤 फ़ोटो शेयर करें",
+  "it": "📤 Condividi foto",
+  "ja": "📤 写真を共有",
+  "pt": "📤 Compartilhar foto",
+  "zh": "📤 分享照片"
+ },
+ "🔍 Start": {
+  "de": "🔍 Start",
+  "es": "🔍 Empezar",
+  "fr": "🔍 Démarrer",
+  "hi": "🔍 शुरू करें",
+  "it": "🔍 Avvia",
+  "ja": "🔍 開始",
+  "pt": "🔍 Iniciar",
+  "zh": "🔍 开始"
+ },
+ "🖥 Screen light": {
+  "de": "🖥 Bildschirmlicht",
+  "es": "🖥 Luz de pantalla",
+  "fr": "🖥 Lumière d'écran",
+  "hi": "🖥 स्क्रीन लाइट",
+  "it": "🖥 Luce dello schermo",
+  "ja": "🖥 画面ライト",
+  "pt": "🖥 Luz da tela",
+  "zh": "🖥 屏幕补光"
+ },
+ "🖼 From image": {
+  "de": "🖼 Aus Bild",
+  "es": "🖼 Desde imagen",
+  "fr": "🖼 Depuis une image",
+  "hi": "🖼 इमेज से",
+  "it": "🖼 Da immagine",
+  "ja": "🖼 画像から",
+  "pt": "🖼 De uma imagem",
+  "zh": "🖼 从图片"
+ },
+ "🖼 Library": {
+  "de": "🖼 Mediathek",
+  "es": "🖼 Fototeca",
+  "fr": "🖼 Photothèque",
+  "hi": "🖼 लाइब्रेरी",
+  "it": "🖼 Libreria",
+  "ja": "🖼 ライブラリ",
+  "pt": "🖼 Biblioteca",
+  "zh": "🖼 图库"
+ },
+ "🖼 Photo": {
+  "de": "🖼 Foto",
+  "es": "🖼 Foto",
+  "fr": "🖼 Photo",
+  "hi": "🖼 फ़ोटो",
+  "it": "🖼 Foto",
+  "ja": "🖼 写真",
+  "pt": "🖼 Foto",
+  "zh": "🖼 照片"
+ },
+ "🗺️ No venue found — search the flyer text in Maps": {
+  "de": "🗺️ Kein Ort gefunden – Flyertext in Karten suchen",
+  "es": "🗺️ No se encontró el lugar: busca el texto del cartel en Mapas",
+  "fr": "🗺️ Aucun lieu trouvé – cherche le texte du flyer dans Plans",
+  "hi": "🗺️ कोई जगह नहीं मिली — फ़्लायर का टेक्स्ट मैप्स में खोजें",
+  "it": "🗺️ Nessun luogo trovato: cerca il testo del volantino in Mappe",
+  "ja": "🗺️ 会場が見つかりません。チラシの文字を地図で検索",
+  "pt": "🗺️ Nenhum local encontrado — pesquise o texto do folheto no Mapas",
+  "zh": "🗺️ 未找到地点——在地图中搜索传单文字"
+ },
+ "🚩 Report": {
+  "de": "🚩 Melden",
+  "es": "🚩 Denunciar",
+  "fr": "🚩 Signaler",
+  "hi": "🚩 रिपोर्ट करें",
+  "it": "🚩 Segnala",
+  "ja": "🚩 報告",
+  "pt": "🚩 Denunciar",
+  "zh": "🚩 举报"
+ },
+ "🧾 Save receipt + total": {
+  "de": "🧾 Beleg + Summe speichern",
+  "es": "🧾 Guardar recibo + total",
+  "fr": "🧾 Enregistrer le reçu + total",
+  "hi": "🧾 रसीद + कुल सेव करें",
+  "it": "🧾 Salva scontrino + totale",
+  "ja": "🧾 レシートと合計を保存",
+  "pt": "🧾 Salvar recibo + total",
+  "zh": "🧾 保存收据和总额"
+ },
+ "No tools match": {
+  "de": "Keine Werkzeuge für",
+  "es": "Ninguna herramienta coincide con",
+  "fr": "Aucun outil pour",
+  "hi": "कोई टूल मेल नहीं खाता:",
+  "it": "Nessuno strumento per",
+  "ja": "一致するツールなし：",
+  "pt": "Nenhuma ferramenta para",
+  "zh": "没有匹配的工具："
+ },
+ "No notes match": {
+  "de": "Keine Notizen für",
+  "es": "Ninguna nota coincide con",
+  "fr": "Aucune note pour",
+  "hi": "कोई नोट मेल नहीं खाता:",
+  "it": "Nessuna nota per",
+  "ja": "一致するメモなし：",
+  "pt": "Nenhuma nota para",
+  "zh": "没有匹配的笔记："
  }
 }

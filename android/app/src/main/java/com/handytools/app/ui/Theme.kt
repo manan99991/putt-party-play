@@ -342,7 +342,7 @@ fun HPrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean
         )
     ) {
         if (icon != null) { Icon(icon, null, Modifier.size(20.dp)); Spacer(Modifier.width(HandyTokens.Space8)) }
-        Text(text, style = MaterialTheme.typography.labelLarge)
+        Text(com.handytools.app.I18n.t(text), style = MaterialTheme.typography.labelLarge)
     }
 }
 
@@ -354,7 +354,7 @@ fun HSecondaryButton(text: String, modifier: Modifier = Modifier, enabled: Boole
         modifier = modifier.fillMaxWidth().height(HandyTokens.PrimaryButtonHeight).semantics { contentDescription = text },
         border = BorderStroke(1.5.dp, Handy.palette.border),
         colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface)
-    ) { Text(text, style = MaterialTheme.typography.labelLarge) }
+    ) { Text(com.handytools.app.I18n.t(text), style = MaterialTheme.typography.labelLarge) }
 }
 
 /** Text: no chrome, accent label, 44dp. */
@@ -504,7 +504,7 @@ fun HChip(text: String, selected: Boolean, leading: ImageVector? = null, onClick
     val ctx: Context = LocalContext.current
     FilterChip(
         selected = selected, onClick = { HandyHaptics.light(ctx); onClick() },
-        label = { Text(text, style = MaterialTheme.typography.labelMedium.copy(fontSize = 14.sp), maxLines = 1, softWrap = false) },
+        label = { Text(com.handytools.app.I18n.t(text), style = MaterialTheme.typography.labelMedium.copy(fontSize = 14.sp), maxLines = 1, softWrap = false) },
         leadingIcon = leading?.let { { Icon(it, null, Modifier.size(17.dp)) } },
         // clearAndSetSemantics collapses the chip to one node that actually carries the name + selected
         // state in the accessibility tree (a child-level contentDescription wasn't surfacing, so screen

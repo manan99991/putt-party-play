@@ -174,8 +174,8 @@ private fun MapRow(name: String, blurb: String, pro: Boolean = false, onClick: (
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(Modifier.weight(1f)) {
-            Text(name, style = MaterialTheme.typography.bodyLarge)
-            Text(blurb, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            Text(com.handytools.app.I18n.t(name), style = MaterialTheme.typography.bodyLarge)
+            Text(com.handytools.app.I18n.t(blurb), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
         if (pro) {
             Text(com.handytools.app.I18n.t("PRO"), color = HandyColors.OnAccent, style = MaterialTheme.typography.labelSmall,
@@ -214,7 +214,7 @@ private fun AboutDialog(onDismiss: () -> Unit) {
             TextButton(onClick = {
                 val cb = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
                 cb?.setPrimaryClip(ClipData.newPlainText(com.handytools.app.I18n.t("Tenzy"), details))
-                Toast.makeText(ctx, "Copied — paste it into your feedback email", Toast.LENGTH_SHORT).show()
+                Toast.makeText(ctx, com.handytools.app.I18n.t("Copied — paste it into your feedback email"), Toast.LENGTH_SHORT).show()
             }) { Text(com.handytools.app.I18n.t("Copy details")) }
         }
     )
