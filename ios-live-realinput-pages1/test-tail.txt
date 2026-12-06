@@ -1,0 +1,40 @@
+    t =   491.50s Checking existence of `Button (Element at index 0)`
+    t =   491.76s Find the Button (Element at index 0)
+    t =   491.84s Find the "chevron.left" Button
+    t =   492.11s Find the "chevron.left" Button
+    t =   492.55s Find the "chevron.left" Button
+    t =   492.63s Checking existence of `"ActivityListView" Other`
+    t =   493.92s Checking existence of `"ActivityListView" Other`
+    t =   494.46s Tap "chevron.left" Button[0.50, 0.50]
+    t =   494.46s     Wait for com.tenzy.toolkit to idle
+    t =   494.83s     Find the "chevron.left" Button
+    t =   495.11s     Check for interrupting elements affecting "chevron.left" Button
+    t =   496.16s     Synthesize event
+    t =   496.41s         Find the "chevron.left" Button
+    t =   497.23s         Find the "chevron.left" Button
+    t =   498.06s         Find the "chevron.left" Button
+    t =   498.98s     Wait for com.tenzy.toolkit to idle
+    t =   501.21s Checking existence of `"Leave" Button`
+    t =   501.75s Checking existence of `"Leave" Button`
+    t =   502.18s Checking existence of `"Discard" Button`
+    t =   502.36s Checking existence of `"Discard" Button`
+    t =   502.41s Checking existence of `"Close" Button`
+    t =   502.55s Checking existence of `"Close" Button`
+    t =   502.68s Checking existence of `"Don't Save" Button`
+    t =   502.92s Checking existence of `"Don't Save" Button`
+    t =   503.20s Waiting 10.0s for "chevron.left" Button to not exist
+    t =   504.28s     Checking `Expect predicate `existsNoRetry == 0` for object "chevron.left" Button`
+    t =   504.28s         Checking existence of `"chevron.left" Button`
+    t =   504.34s Waiting 10.0s for Any (First Match) to exist
+    t =   505.46s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   505.47s         Checking existence of `Any (First Match)`
+RESULTPAGE run-whiteboard-to-tasks: ok — 0 share button(s), 93s
+    t =   505.51s Terminate com.tenzy.toolkit:13367
+<unknown>:0: error: -[HandyToolsUITests.ResultPageTests testFlowResultPages1] : Failed to terminate com.tenzy.toolkit:13367: Failed to terminate com.tenzy.toolkit:0
+    t =   566.59s Tear Down
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages1]' failed (569.803 seconds).
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages2]' started.
+    t =     0.01s Start Test at 2026-12-06 16:12:16.821
+    t =     0.16s Set Up
+    t =     0.17s     Open com.tenzy.toolkit
+    t =     0.17s         Launch com.tenzy.toolkit
