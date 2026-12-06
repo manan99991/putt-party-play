@@ -195,6 +195,8 @@ struct ThinkBoxView: View {
                 }.frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s16)
             }
 
+            if let qs = a.places, !qs.isEmpty { ThinkPlaces(queries: qs, asked: talk.turns.indices.contains(index) ? talk.turns[index].asked : "") }
+
             if !a.options.isEmpty { decisionBoard(index: index, start: a.options) }
 
             if !a.steps.isEmpty {
@@ -453,5 +455,62 @@ struct ThinkBoxView: View {
         if !a.options.isEmpty { out.append("") }
         if !a.recommendation.isEmpty { out += ["What I'd do: \(a.recommendation)"] }
         return out.joined(separator: "\n").trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+}
+
+
+/// "Find live games and a nice restaurant": the closest few of each, with drive time, a tap opens Apple Maps.
+/// Games and shows change every day, so their card also links to today's listings.
+private struct ThinkPlaces: View {
+    let queries: [String]
+    let asked: String
+    @StateObject private var near = NearbyPlaces()
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s12) {
+            if near.denied {
+                Text(L("Allow location for Tenzy to see what's near you — or open Maps, which searches around you."))
+                    .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+            }
+            ForEach(queries, id: \.self) { q in
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack {
+                        Text(L(q)).font(HandyFont.bodyStrong)
+                        Spacer()
+                        if let u = NearbyPlaces.mapsURL(q) { Link(destination: u) { Label(L("Open Maps"), systemImage: "map") }.font(HandyFont.caption) }
+                    }
+                    if near.looking.contains(q) {
+                        HStack { BusySpinner(); Text(L("Looking near you…")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+                    } else if let found = near.places[q] {
+                        if found.isEmpty { Text(L("Nothing close by — try Open Maps for a wider search.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+                        ForEach(found) { pl in
+                            Button { pl.item.openInMaps() } label: {
+                                HStack(alignment: .firstTextBaseline) {
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(pl.name).font(HandyFont.body).foregroundStyle(HandyColor.textPrimary)
+                                        if !pl.address.isEmpty { Text(pl.address).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+                                    }
+                                    Spacer()
+                                    if let m = pl.driveMinutes { Text("\(m) \(L("min"))").font(HandyFont.caption).monospacedDigit().foregroundStyle(HandyColor.accent) }
+                                }
+                            }.buttonStyle(.plain)
+                        }
+                    }
+                    if ["Sports bar", "Stadium", "Live music"].contains(q), let u = Self.listings(q, asked: asked) {
+                        Link(destination: u) { Label(L("What's on today"), systemImage: "calendar") }.font(HandyFont.caption)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s16)
+            }
+        }
+        .accessibilityIdentifier("think-places")
+        .onAppear { for q in queries { near.find(q) } }
+    }
+
+    static func listings(_ q: String, asked: String) -> URL? {
+        let what = q == "Live music" ? "live music near me today" : "live games near me today"
+        var c = URLComponents(string: "https://www.google.com/search")
+        c?.queryItems = [URLQueryItem(name: "q", value: what)]
+        return c?.url
     }
 }

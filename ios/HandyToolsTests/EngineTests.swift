@@ -3883,4 +3883,19 @@ final class EngineTests: XCTestCase {
         defer { try? FileManager.default.removeItem(at: url) }
         XCTAssertNil(ChainMedia.soundboardVoice(url, voice: "robot"), "garbage input should return nil, not crash")
     }
+
+    /// 5 Dec (Manan's recording): looking for somewhere to go came back as a one-item to-do list and a decision board.
+    func testLookingForPlacesFindsThemNearby() {
+        let ask = "I need some help today to find live games that I can take my son out and the nice restaurant aswell"
+        XCTAssertEqual(ThinkBrain.kind(of: ask), .places)
+        let a = ThinkBrain.builtIn(ask)
+        XCTAssertEqual(a.places, ["Sports bar", "Stadium", "Restaurant", "Family fun"])
+        XCTAssertTrue(a.options.isEmpty)
+        XCTAssertEqual(ThinkBrain.kind(of: "Call mom, buy groceries and pay rent today"), .tasks)
+        XCTAssertEqual(ThinkBrain.kind(of: "Where can I get good coffee near me?"), .places)
+        XCTAssertEqual(ThinkBrain.builtIn("email the landlord").followUps, ["Plan my day around this"])
+        let second = "I need to take my son out for a live event today. I'm close to Lanefield, but I can travel to Chicago. I want you to give me some good recommendation options for games that are happening tonight, and also a nice vegetarian restaurant close by. I want you to think it through all and give me the best option."
+        XCTAssertEqual(ThinkBrain.kind(of: second), .places)
+        XCTAssertEqual(ThinkBrain.placeQueries(second), ["Sports bar", "Stadium", "Vegetarian restaurant", "Family fun"])
+    }
 }

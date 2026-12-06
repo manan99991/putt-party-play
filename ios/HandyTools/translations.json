@@ -56208,5 +56208,95 @@
   "ja": "曲か録音を選ぶ",
   "pt": "Escolher música ou gravação",
   "zh": "选择歌曲或录音"
+ },
+ "100× faster": {
+  "de": "100× schneller",
+  "es": "100× más rápido",
+  "fr": "100× plus rapide",
+  "hi": "100× तेज़",
+  "it": "100× più veloce",
+  "ja": "100倍速",
+  "pt": "100× mais rápido",
+  "zh": "快100倍"
+ },
+ "10× slower": {
+  "de": "10× langsamer",
+  "es": "10× más lento",
+  "fr": "10× plus lent",
+  "hi": "10× धीमा",
+  "it": "10× più lento",
+  "ja": "10倍スロー",
+  "pt": "10× mais lento",
+  "zh": "慢10倍"
+ },
+ "Normal speed": {
+  "de": "Normale Geschwindigkeit",
+  "es": "Velocidad normal",
+  "fr": "Vitesse normale",
+  "hi": "सामान्य गति",
+  "it": "Velocità normale",
+  "ja": "通常の速さ",
+  "pt": "Velocidade normal",
+  "zh": "正常速度"
+ },
+ "At this speed the clip plays without sound.": {
+  "de": "Bei dieser Geschwindigkeit läuft der Clip ohne Ton.",
+  "es": "A esta velocidad el clip se reproduce sin sonido.",
+  "fr": "À cette vitesse, le clip est lu sans son.",
+  "hi": "इस गति पर क्लिप बिना आवाज़ के चलेगी।",
+  "it": "A questa velocità il clip è senza audio.",
+  "ja": "この速さでは音声なしで再生されます。",
+  "pt": "Nesta velocidade o clipe toca sem som.",
+  "zh": "在这个速度下，视频将无声播放。"
+ },
+ "Allow location for Tenzy to see what's near you — or open Maps, which searches around you.": {
+  "de": "Erlaube Tenzy den Standort, um zu sehen, was in deiner Nähe ist – oder öffne Karten, das um dich herum sucht.",
+  "es": "Permite la ubicación para que Tenzy vea lo que hay cerca, o abre Mapas, que busca a tu alrededor.",
+  "fr": "Autorise la localisation pour que Tenzy voie ce qui est près de toi, ou ouvre Plans, qui cherche autour de toi.",
+  "hi": "आपके पास क्या है यह देखने के लिए Tenzy को लोकेशन की अनुमति दें — या मैप्स खोलें, जो आपके आसपास खोजता है।",
+  "it": "Consenti la posizione a Tenzy per vedere cosa c'è vicino, oppure apri Mappe, che cerca intorno a te.",
+  "ja": "位置情報を許可すると近くの場所が表示されます。またはマップを開いて周辺を検索できます。",
+  "pt": "Permita a localização para o Tenzy ver o que há por perto, ou abra o Mapas, que pesquisa à sua volta.",
+  "zh": "允许 Tenzy 使用位置来查看附近的地方，或打开地图在你周围搜索。"
+ },
+ "Drives come from Find my car. Switch on “Save my spot automatically” in GPS Dashboard first.": {
+  "de": "Fahrten kommen von „Mein Auto finden“. Schalte zuerst „Parkplatz automatisch speichern“ im GPS-Dashboard ein.",
+  "es": "Los trayectos vienen de Encontrar mi coche. Activa primero «Guardar mi sitio automáticamente» en el panel GPS.",
+  "fr": "Les trajets viennent de Retrouver ma voiture. Active d'abord « Enregistrer ma place automatiquement » dans le tableau de bord GPS.",
+  "hi": "ड्राइव 'मेरी कार ढूँढें' से आती हैं। पहले GPS डैशबोर्ड में 'मेरी जगह अपने आप सेव करें' चालू करें।",
+  "it": "I viaggi arrivano da Trova la mia auto. Attiva prima «Salva il posto automaticamente» nel cruscotto GPS.",
+  "ja": "ドライブは「車を探す」から記録されます。先にGPSダッシュボードで「駐車場所を自動保存」をオンにしてください。",
+  "pt": "As viagens vêm de Encontrar o meu carro. Ative primeiro «Guardar o meu lugar automaticamente» no painel GPS.",
+  "zh": "行程来自“找我的车”。请先在 GPS 仪表板中打开“自动保存停车位置”。"
+ },
+ "Looking near you…": {
+  "de": "Suche in deiner Nähe…",
+  "es": "Buscando cerca de ti…",
+  "fr": "Recherche près de toi…",
+  "hi": "आपके पास खोज रहे हैं…",
+  "it": "Cerco vicino a te…",
+  "ja": "近くを検索中…",
+  "pt": "A procurar perto de si…",
+  "zh": "正在附近搜索…"
+ },
+ "Nothing close by — try Open Maps for a wider search.": {
+  "de": "Nichts in der Nähe – öffne Karten für eine größere Suche.",
+  "es": "Nada cerca: prueba Abrir Mapas para buscar más lejos.",
+  "fr": "Rien à proximité : essaie Ouvrir Plans pour chercher plus loin.",
+  "hi": "पास में कुछ नहीं — बड़ी खोज के लिए मैप्स खोलें।",
+  "it": "Niente qui vicino: prova Apri Mappe per cercare più lontano.",
+  "ja": "近くに見つかりません。「マップを開く」で広く検索してください。",
+  "pt": "Nada perto: experimente Abrir Mapas para procurar mais longe.",
+  "zh": "附近没有找到，试试打开地图扩大搜索范围。"
+ },
+ "What's on today": {
+  "de": "Was heute läuft",
+  "es": "Qué hay hoy",
+  "fr": "Au programme aujourd'hui",
+  "hi": "आज क्या चल रहा है",
+  "it": "Cosa c'è oggi",
+  "ja": "今日の予定",
+  "pt": "O que há hoje",
+  "zh": "今天有什么"
  }
 }

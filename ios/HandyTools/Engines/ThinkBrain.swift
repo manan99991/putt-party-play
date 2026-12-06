@@ -14,7 +14,7 @@ import FoundationModels
 enum ThinkBrain {
 
     enum Kind: String, CaseIterable, Equatable, Codable {
-        case worry, decision, tasks, question, message, prep, idea, recipe, judge, estimate
+        case worry, decision, tasks, question, message, prep, idea, recipe, judge, estimate, places
         var label: String {
             switch self {
             case .worry: return "Something weighing on you"
@@ -27,6 +27,7 @@ enum ThinkBrain {
             case .recipe: return "A meal from what you have"
             case .judge: return "How a message comes across"
             case .estimate: return "How long it will take"
+            case .places: return "Places near you"
             }
         }
         var icon: String {
@@ -41,6 +42,7 @@ enum ThinkBrain {
             case .recipe: return "fork.knife"
             case .judge: return "eye"
             case .estimate: return "hourglass"
+            case .places: return "mappin.and.ellipse"
             }
         }
     }
@@ -73,6 +75,7 @@ enum ThinkBrain {
         var tone: String?               // how they sound — "stressed", "in a hurry" — and the answer matches it
         var variants: [Variant] = []    // a message in several tones: warmer, more professional, shorter, firmer
         var options: [Option] = []      // a decision: each choice with its pros and cons, weighed
+        var places: [String]? = nil     // things to find nearby ("sports bar", "restaurant"), searched in Apple Maps
     }
     /// One choice in a decision. Each pro and con carries a weight (1 small, 2 medium, 3 big) the person can change;
     /// the lean is worked out from the weights, so the answer moves when what matters to them moves.
@@ -130,6 +133,7 @@ enum ThinkBrain {
             || has(t, #"\b(he|she|they|my (boss|manager|partner|wife|husband|friend|mum|mom|dad|landlord|client)) (said|wrote|texted|replied|messaged|sent)\b.{0,20}[:\"“]"#) { return .judge }
         if has(t, #"^(please\s+)?(re-?word|rewrite|rephrase|reply to|respond to|make (this|it) (sound|more|less|shorter|nicer|polite)|fix (this|my) (message|email|text)|write (a|an|me a) (message|email|text|note|reply))"#)
             || has(t, #"^(hi|hey|hello|dear)\b.{25,}"#) { return .message }
+        if isPlaces(t) { return .places }
         if has(t, #"^how long (will|does|would|should|do|might)|\bhow long (it|this|that) (will|would)? ?take|\bestimate (how long|the time)|\bhow much time\b"#) { return .estimate }
         if has(t, #"\bshould i\b|\bor not\b|\bvs\.?\b|\bversus\b|which (one|is better|should)|\bdecid|\bchoose between\b|\bworth it\b|\bpros and cons\b"#) { return .decision }
         if has(t, #"(what (can|should) i (cook|make)|recipe|dinner (idea|with)|i have .*(eggs|chicken|rice|pasta|potato|tofu|beans|spinach|onion))"#) { return .recipe }
@@ -142,6 +146,36 @@ enum ThinkBrain {
         if asking { return .question }
         if has(t, #"\b(idea|brainstorm|plan (a|an|my)|start (a|an)|launch|name for)\b"#) { return .idea }
         return .tasks
+    }
+
+    /// 5 Dec (Manan): "find live games I can take my son to and a nice restaurant" came back as a one-item to-do
+    /// list and a decision board. Looking for somewhere to go is its own kind: the places, searched near them.
+    static let placeTable: [(pattern: String, queries: [String])] = [
+        (#"\b(live )?(games?|match(es)?|sports?|baseball|basketball|football|soccer|hockey|cricket)\b"#, ["Sports bar", "Stadium"]),
+        (#"\b(vegetarian|vegan|veggie)\b.{0,30}\b(restaurants?|food|place|dinner|lunch)\b"#, ["Vegetarian restaurant"]),
+        (#"\b(restaurants?|dinner|lunch|brunch|somewhere to eat|place to eat|food)\b"#, ["Restaurant"]),
+        (#"\b(coffee|cafe|café)\b"#, ["Coffee"]),
+        (#"\b(parks?|playgrounds?|trails?|hike|hiking)\b"#, ["Park"]),
+        (#"\b(movies?|cinema|film)\b"#, ["Movie theater"]),
+        (#"\b(museums?|zoo|aquarium)\b"#, ["Museum", "Zoo"]),
+        (#"\b(bowling|arcade|trampoline|mini ?golf|go ?karts?|laser tag)\b"#, ["Bowling", "Arcade"]),
+        (#"\b(live music|concerts?|gigs?|shows?)\b"#, ["Live music"]),
+        (#"\b(kids?|son|daughter|children|family|toddler)\b.{0,40}\b(fun|out|play|activit|things to do)|\bthings to do\b"#, ["Family fun"]),
+        (#"\b(grocer|supermarket)"#, ["Grocery store"]),
+        (#"\b(pharmacy|chemist)\b"#, ["Pharmacy"]),
+        (#"\b(gas station|petrol|fuel)\b"#, ["Gas station"]),
+    ]
+    static func placeQueries(_ t: String) -> [String] {
+        var out: [String] = []
+        for row in placeTable where has(t, row.pattern) { for q in row.queries where !out.contains(q) { out.append(q) } }
+        if out.contains("Vegetarian restaurant") { out.removeAll { $0 == "Restaurant" } }   // they said what kind
+        return Array(out.prefix(5))
+    }
+    static func isPlaces(_ t: String) -> Bool {
+        !placeQueries(t).isEmpty
+            && has(t, #"\b(find|look(ing)? for|search|where (can|could|should|to|is)|near( me| by|by)?|around (here|me)|take (my|the|our) |go out|outing|day out|places? to|things to do|recommend)"#)
+            // A to-do list that happens to say "groceries" or "dinner" stays a list.
+            && count(t, taskVerbs) < 2
     }
 
     /// Words that mean the person may be thinking of ending their life or hurting themselves.
@@ -301,8 +335,9 @@ enum ThinkBrain {
             return Answer(kind: .tasks, understood: "\(tasks.count) thing\(tasks.count == 1 ? "" : "s") to get done.",
                           headline: "Your list, tidied",
                           steps: tasks.map { Step(text: $0.text.prefix(1).uppercased() + $0.text.dropFirst(), minutes: nil) },
-                          recommendation: "Do the quickest one first — it gets you moving.",
-                          followUps: ["Which of these should I do first?", "Plan my day around these"])
+                          recommendation: tasks.count > 1 ? "Do the quickest one first — it gets you moving." : "Give it a time today, so it happens.",
+                          // "Which first?" means nothing with one thing on the list (5 Dec, Manan's recording).
+                          followUps: tasks.count > 1 ? ["Which of these should I do first?", "Plan my day around these"] : ["Plan my day around this"])
         case .judge:
             let quoted = text.range(of: #"[:"“](.+)$"#, options: .regularExpression).map { String(text[$0]).trimmingCharacters(in: CharacterSet(charactersIn: ":\"“” ")) } ?? text
             let read = reading(of: quoted)
@@ -332,6 +367,15 @@ enum ThinkBrain {
                           recommendation: "Weigh each side below — tap a point to make it matter more or less, and add your own. The lean updates as you go.",
                           followUps: ["What are the pros and cons?", "What would change your answer?"],
                           options: decisionOptions(text))
+        case .places:
+            let qs = placeQueries(text)
+            let names = qs.map { $0.lowercased() }
+            return Answer(kind: .places, understood: "You're looking for \(names.joined(separator: ", ")) near you.",
+                          headline: "Near you right now",
+                          sections: has(text, #"\b(live )?(games?|match(es)?|sports?)\b"#) ? [Section(title: "Today's games", bullets: [
+                            "Sports bars show the big games on their screens; a stadium or arena has its own schedule. Tap a place to see its hours, or check today's listings below."])] : [],
+                          recommendation: "Pick one place from each list below; the drive times are from where you are now. Tap one to open it in Maps.",
+                          followUps: [], places: qs)
         case .question, .message, .prep, .idea, .recipe, .estimate:
             return Answer(kind: k, understood: "\(k.label).",
                           headline: "This one needs Apple Intelligence",
@@ -444,6 +488,22 @@ enum ThinkBrain {
     }
 
     #if canImport(FoundationModels)
+    /// The lighter answer, when the full one doesn't fit the on-phone model (5 Dec: Manan's iPhone has Apple
+    /// Intelligence, yet every real ask came back as the built-in answer — the full answer, with message variants and a
+    /// weighted board, can run past the on-phone model's room, and then nothing came back at all).
+    @available(iOS 26.0, *)
+    @Generable struct AILite {
+        @Guide(description: "One of: worry, decision, tasks, question, message, prep, idea, recipe, judge, estimate, places") var kind: String
+        @Guide(description: "One warm sentence showing you understood exactly what they need") var understood: String
+        @Guide(description: "The best option or core answer in under 8 words") var headline: String
+        @Guide(description: "2 to 4 sections: the options with their pros and cons, the plan, and what to watch for") var sections: [AISection]
+        @Guide(description: "3 to 6 concrete next actions in order, with minutes") var steps: [AIStep]
+        @Guide(description: "The bottom line: what to do, and why, in two sentences") var recommendation: String
+        @Guide(description: "2 short follow-up questions in their voice") var followUps: [String]
+    }
+    static let liteInstructions = """
+    You are a sharp, practical helper. Work out what the person actually needs and solve it: give real options, the pros     and cons of each for their situation, a clear best choice, and a step-by-step plan. Plain words, specific to what     they wrote, never generic. Never split their words into a to-do list. If they want places or events, suggest the     kinds of places and how to pick, and say plainly that the app shows the real places near them below.
+    """
     @available(iOS 26.0, *)
     @Generable struct AISection {
         @Guide(description: "A short title, 2 to 5 words") var title: String
@@ -456,7 +516,7 @@ enum ThinkBrain {
     }
     @available(iOS 26.0, *)
     @Generable struct AIAnswer {
-        @Guide(description: "One of: worry, decision, tasks, question, message, prep, idea, recipe, judge, estimate") var kind: String
+        @Guide(description: "One of: worry, decision, tasks, question, message, prep, idea, recipe, judge, estimate, places (looking for somewhere to go)") var kind: String
         @Guide(description: "One warm, specific sentence showing you understood, in their own terms") var understood: String
         @Guide(description: "The core of the answer in under 8 words") var headline: String
         @Guide(description: "2 to 4 sections that untangle the situation") var sections: [AISection]
@@ -534,6 +594,9 @@ enum ThinkBrain {
             defer { keep() }
             if ThinkBrain.needsSupport(t) { turns.append(Turn(asked: t, answer: ThinkBrain.builtIn(t))); return }
             if let a = await askModel(t) { turns.append(Turn(asked: t, answer: a)); return }
+            #if canImport(FoundationModels)
+            if #available(iOS 26.0, *), let a = await Self.askLite(t, earlier: turns.map(\.asked)) { turns.append(Turn(asked: t, answer: a)); return }
+            #endif
             // No model: a follow-up is answered from everything said so far.
             let all = (turns.map(\.asked) + [t]).joined(separator: ", ")
             turns.append(Turn(asked: t, answer: ThinkBrain.builtIn(turns.isEmpty ? t : all)))
@@ -561,9 +624,12 @@ enum ThinkBrain {
                         defer { g.cancelAll() }
                         return try await g.next() ?? nil
                     }
-                    guard let r else { return nil }
-                    return ThinkBrain.answer(from: r, engine: engine, asked: text)
+                    guard let r else { Diagnostics.shared.crumb("Think: model timed out"); return nil }
+                    var a = ThinkBrain.answer(from: r, engine: engine, asked: text)
+                    if ThinkBrain.isPlaces(text) { a.kind = .places; a.places = ThinkBrain.placeQueries(text); a.options = [] }
+                    return a
                 } catch {
+                    Diagnostics.shared.crumb("Think: model failed — \(error)")
                     // The cloud was unreachable or over today's limit, or a long conversation filled the model's
                     // memory: start once more on a fresh on-phone session, told what was said before.
                     guard !retried, let fresh = Self.phoneSession() else { return nil }
@@ -578,8 +644,34 @@ enum ThinkBrain {
 
         #if canImport(FoundationModels)
         @available(iOS 26.0, *)
-        private static func phoneSession() -> LanguageModelSession? {
+        static func askLite(_ text: String, earlier: [String]) async -> Answer? {
             guard case .available = SystemLanguageModel.default.availability else { return nil }
+            let session = LanguageModelSession { ThinkBrain.liteInstructions }
+            let prompt = (earlier.isEmpty ? "" : "Earlier they said:\n" + earlier.map { "- \($0)" }.joined(separator: "\n") + "\n\n") + "What they wrote:\n\(text)"
+            do {
+                let r = try await withThrowingTaskGroup(of: AILite?.self) { g in
+                    g.addTask { try await session.respond(to: prompt, generating: AILite.self).content }
+                    g.addTask { try await Task.sleep(nanoseconds: 90_000_000_000); return nil }
+                    defer { g.cancelAll() }
+                    return try await g.next() ?? nil
+                }
+                guard let r else { return nil }
+                let k: Kind = ThinkBrain.isPlaces(text) ? .places : (Kind(rawValue: r.kind.lowercased().trimmingCharacters(in: .whitespaces)) ?? ThinkBrain.kind(of: text))
+                var a = Answer(kind: k, understood: r.understood, headline: r.headline,
+                               sections: r.sections.map { Section(title: $0.title, bullets: $0.bullets) }.filter { !$0.bullets.isEmpty },
+                               steps: r.steps.map { Step(text: $0.text, minutes: $0.minutes > 0 ? $0.minutes : nil) },
+                               recommendation: r.recommendation, followUps: Array(r.followUps.prefix(3)), engine: .phone)
+                if k == .places { a.places = ThinkBrain.placeQueries(text) }
+                return a
+            } catch {
+                Diagnostics.shared.crumb("Think: lite answer failed too — \(error)")
+                return nil
+            }
+        }
+        @available(iOS 26.0, *)
+        private static func phoneSession() -> LanguageModelSession? {
+            let avail = SystemLanguageModel.default.availability
+            guard case .available = avail else { Diagnostics.shared.crumb("Think: model not available — \(avail)"); return nil }
             return LanguageModelSession { ThinkBrain.instructions }
         }
         @available(iOS 26.0, *)
