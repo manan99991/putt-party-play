@@ -1,40 +1,40 @@
-    t =    19.87s         Capturing element debug description
-    t =    19.97s     Checking `Expect predicate `existsNoRetry == 1` for object "voice-finish" Any`
-    t =    19.97s         Checking existence of `"voice-finish" Any`
-    t =    20.19s         Capturing element debug description
-    t =    20.92s     Checking `Expect predicate `existsNoRetry == 1` for object "voice-finish" Any`
-    t =    20.92s         Checking existence of `"voice-finish" Any`
-    t =    21.54s Checking existence of `"voice-finish-original" Button`
-    t =    21.65s Tap Button (First Match)
-    t =    21.65s     Wait for com.tenzy.toolkit to idle
-    t =    21.65s     Find the Button (First Match)
-    t =    21.74s     Check for interrupting elements affecting "🐻, Deep" Button
-    t =    21.85s     Synthesize event
-    t =    22.15s         Scroll element to visible
-    t =    22.16s         Find the "🐻, Deep" Button
-    t =    22.35s         Computed hit point {285.16666412353516, 702.83334350585938} after scrolling to visible
-    t =    22.65s     Wait for com.tenzy.toolkit to idle
-    t =    22.76s Waiting 30.0s for "Deep voice" StaticText to exist
-    t =    23.80s     Checking `Expect predicate `existsNoRetry == 1` for object "Deep voice" StaticText`
-    t =    23.80s         Checking existence of `"Deep voice" StaticText`
-    t =    23.88s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' passed (24.171 seconds).
-Test Suite 'PromiseTests' failed at 2026-12-06 22:42:53.870.
-	 Executed 16 tests, with 1 failure (0 unexpected) in 1050.472 (1050.561) seconds
-Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-06 22:42:53.870.
-	 Executed 16 tests, with 1 failure (0 unexpected) in 1050.472 (1050.562) seconds
-Test Suite 'Selected tests' failed at 2026-12-06 22:42:53.871.
-	 Executed 16 tests, with 1 failure (0 unexpected) in 1050.472 (1050.563) seconds
-2026-12-06 22:43:47.511 xcodebuild[7371:27200] [MT] IDETestOperationsObserverDebug: 1155.630 elapsed -- Testing started completed.
-2026-12-06 22:43:47.511 xcodebuild[7371:27200] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-06 22:43:47.511 xcodebuild[7371:27200] [MT] IDETestOperationsObserverDebug: 1155.630 sec, +1155.630 sec -- end
+    t =   109.21s     Synthesize event
+    t =   109.58s     Wait for com.tenzy.toolkit to idle
+    t =   110.35s Waiting 10.0s for "smartcard-name" TextField to exist
+    t =   111.43s     Checking `Expect predicate `existsNoRetry == 1` for object "smartcard-name" TextField`
+    t =   111.43s         Checking existence of `"smartcard-name" TextField`
+    t =   111.47s Find the "smartcard-name" TextField
+    t =   111.49s Checking existence of `StaticText (First Match)`
+    t =   111.51s Checking existence of `StaticText (First Match)`
+    t =   111.54s Tap "smartcards-save" Any
+    t =   111.54s     Wait for com.tenzy.toolkit to idle
+    t =   111.54s     Find the "smartcards-save" Any
+    t =   111.58s     Check for interrupting elements affecting "smartcards-save" Button
+    t =   111.68s     Synthesize event
+    t =   111.99s     Wait for com.tenzy.toolkit to idle
+    t =   112.00s Tap "Today's business cards" StaticText
+    t =   112.00s     Wait for com.tenzy.toolkit to idle
+    t =   112.01s     Find the "Today's business cards" StaticText
+    t =   112.73s     Check for interrupting elements affecting "Today's business cards" StaticText
+    t =   113.11s     Synthesize event
+    t =   113.42s     Wait for com.tenzy.toolkit to idle
+    t =   113.43s Waiting 15.0s for StaticText (First Match) to exist
+    t =   114.50s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   114.50s         Checking existence of `StaticText (First Match)`
+    t =   114.52s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' passed (116.442 seconds).
+Test Suite 'PromiseTests' passed at 2026-12-06 22:53:00.652.
+	 Executed 1 test, with 0 failures (0 unexpected) in 116.442 (116.480) seconds
+Test Suite 'HandyToolsUITests.xctest' passed at 2026-12-06 22:53:00.653.
+	 Executed 1 test, with 0 failures (0 unexpected) in 116.442 (116.482) seconds
+Test Suite 'Selected tests' passed at 2026-12-06 22:53:00.654.
+	 Executed 1 test, with 0 failures (0 unexpected) in 116.442 (116.496) seconds
+2026-12-06 22:54:35.944 xcodebuild[41643:123293] [MT] IDETestOperationsObserverDebug: 254.277 elapsed -- Testing started completed.
+2026-12-06 22:54:35.944 xcodebuild[41643:123293] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-06 22:54:35.944 xcodebuild[41643:123293] [MT] IDETestOperationsObserverDebug: 254.277 sec, +254.277 sec -- end
 
 Test session results, code coverage, and logs:
 	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
 
-Failing tests:
-	PromiseTests.testBusinessCardsAutorunSavesTheContact()
+** TEST EXECUTE SUCCEEDED **
 
-** TEST EXECUTE FAILED **
-
-Testing started
