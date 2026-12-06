@@ -258,7 +258,7 @@ struct SocialReadyCard: View {
             step = L("Writing what's said on screen…")
             switch await ChainMedia.captioned(source) {
             case .success(let u): src = u
-            case .failure(let why): captionNote = why
+            case .failure(let no): captionNote = no.why
             }
         }
         guard let f = await VideoFacts.read(src) else { problem = "That couldn't be made from this video — try another."; return }
