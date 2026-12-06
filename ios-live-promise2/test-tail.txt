@@ -1,40 +1,40 @@
-    t =    67.24s Get number of matches for: Elements matching predicate 'identifier BEGINSWITH "home-tool-"'
-    t =    67.30s Find the Any (Element at index 0)
-    t =    67.39s Find the Any (Element at index 1)
-    t =    67.46s Find the Any (Element at index 2)
-    t =    67.55s Find the Any (Element at index 3)
-    t =    67.63s Find the Any (Element at index 4)
-    t =    67.70s Find the Any (Element at index 5)
-    t =    67.76s Find the Any (Element at index 6)
-    t =    67.83s Find the Window (First Match)
-    t =    67.85s Find the "home-tool-textstudio" Button
-    t =    67.90s Find the "home-tool-translate" Button
-    t =    67.94s Find the "home-tool-voicenotes" Button
-    t =    68.00s Find the "home-tool-meetingnotes" Button
-    t =    68.04s Find the "home-tool-seeread" Button
-    t =    68.11s Find the "home-tool-shield" Button
-    t =    68.18s Find the "home-tool-thinking" Button
-    t =    68.23s Find the "category-back" Any
-    t =    68.29s Tap "category-back" Button
-    t =    68.29s     Wait for com.tenzy.toolkit to idle
-    t =    68.30s     Find the "category-back" Button
-    t =    68.32s     Check for interrupting elements affecting "category-back" Button
-    t =    68.40s     Synthesize event
-    t =    68.71s     Wait for com.tenzy.toolkit to idle
-    t =    70.08s Tap "tab-phone" Any
-    t =    70.08s     Wait for com.tenzy.toolkit to idle
-    t =    70.08s     Find the "tab-phone" Any
-    t =    70.13s     Check for interrupting elements affecting "tab-phone" Button
-    t =    70.22s     Synthesize event
-    t =    70.54s     Wait for com.tenzy.toolkit to idle
-    t =    70.93s Waiting 10.0s for "category-page-phone" Any to exist
-    t =    71.94s     Checking `Expect predicate `existsNoRetry == 1` for object "category-page-phone" Any`
-    t =    71.94s         Checking existence of `"category-page-phone" Any`
-    t =    71.99s Find the "home-tool-contacts" Any
-    t =    72.07s Find the "home-tool-light" Any
-    t =    72.14s Tap "home-tool-light" Button
-    t =    72.14s     Wait for com.tenzy.toolkit to idle
-    t =    72.15s     Find the "home-tool-light" Button
-    t =    72.20s     Check for interrupting elements affecting "home-tool-light" Button
-    t =    72.27s     Synthesize event
-    t =    72.57s     Wait for com.tenzy.toolkit to idle
+    t =    52.70s         Checking existence of `"smartrun-check-receipts" Any`
+    t =    53.93s         Capturing element debug description
+    t =    54.75s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
+    t =    54.89s         Checking existence of `"smartrun-check-receipts" Any`
+    t =    55.58s         Capturing element debug description
+    t =    56.67s     Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-check-receipts" Any`
+    t =    56.67s         Checking existence of `"smartrun-check-receipts" Any`
+    t =    56.74s Tap "smartrun-check-receipts" Any
+    t =    56.74s     Wait for com.tenzy.toolkit to idle
+    t =    56.74s     Find the "smartrun-check-receipts" Any
+    t =    56.82s     Check for interrupting elements affecting "smartrun-check-receipts" Button
+    t =    56.94s     Synthesize event
+    t =    57.27s     Wait for com.tenzy.toolkit to idle
+    t =    57.54s Waiting 10.0s for "smartreceipt-card" Any to exist
+    t =    58.62s     Checking `Expect predicate `existsNoRetry == 1` for object "smartreceipt-card" Any`
+    t =    58.62s         Checking existence of `"smartreceipt-card" Any`
+    t =    58.66s Checking existence of `TextField (First Match)`
+    t =    58.70s Checking existence of `TextField (First Match)`
+    t =    58.73s Waiting 5.0s for "smartreceipts-add" Any to exist
+    t =    59.79s     Checking `Expect predicate `existsNoRetry == 1` for object "smartreceipts-add" Any`
+    t =    59.79s         Checking existence of `"smartreceipts-add" Any`
+    t =    59.82s Tap "smartreceipts-add" Any
+    t =    59.82s     Wait for com.tenzy.toolkit to idle
+    t =    59.82s     Find the "smartreceipts-add" Any
+    t =    59.84s     Check for interrupting elements affecting "smartreceipts-add" Button
+    t =    59.88s     Synthesize event
+    t =    60.18s     Wait for com.tenzy.toolkit to idle
+    t =    60.18s Waiting 5.0s for StaticText (First Match) to exist
+    t =    61.25s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    61.25s         Checking existence of `StaticText (First Match)`
+    t =    61.31s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testReceiptsAutorunReadsTodaysReceiptIntoTheSheet]' passed (62.881 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testTableResultStaysOnScreenThroughTheShareSheet]' started.
+    t =     0.00s Start Test at 2026-12-06 10:58:45.417
+    t =     0.11s Set Up
+    t =     0.11s Open com.tenzy.toolkit
+    t =     0.11s     Launch com.tenzy.toolkit
+    t =     0.11s         Terminate com.tenzy.toolkit:36091
+2026-12-06 10:58:59.065 xcodebuild[4776:21387] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 10:58:59.538 xcodebuild[4776:21387] [MT] IDELaunchParametersSnapshot: no debugger version
