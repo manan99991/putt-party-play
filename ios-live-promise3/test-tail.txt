@@ -1,40 +1,40 @@
-    t =    42.56s     Wait for com.tenzy.toolkit to idle
-    t =    44.67s Find the "smartrun-test-readyToPost" Button
-    t =    44.82s Swipe up Target Application 'com.tenzy.toolkit'
-    t =    44.82s     Wait for com.tenzy.toolkit to idle
-    t =    44.82s     Find the Target Application 'com.tenzy.toolkit'
-    t =    44.89s     Check for interrupting elements affecting "Tenzy" Application
-    t =    44.96s     Synthesize event
-    t =    45.40s     Wait for com.tenzy.toolkit to idle
-    t =    47.51s Find the "smartrun-test-readyToPost" Button
-    t =    47.77s Swipe up Target Application 'com.tenzy.toolkit'
-    t =    47.77s     Wait for com.tenzy.toolkit to idle
-    t =    47.78s     Find the Target Application 'com.tenzy.toolkit'
-    t =    47.89s     Check for interrupting elements affecting "Tenzy" Application
-    t =    48.07s     Synthesize event
-    t =    48.52s     Wait for com.tenzy.toolkit to idle
-    t =    51.86s Find the "smartrun-test-readyToPost" Button
-    t =    52.08s Tap "smartrun-test-readyToPost" Button
-    t =    52.08s     Wait for com.tenzy.toolkit to idle
-    t =    52.08s     Find the "smartrun-test-readyToPost" Button
-    t =    52.20s     Check for interrupting elements affecting "smartrun-test-readyToPost" Button
-    t =    52.34s     Synthesize event
-    t =    52.67s     Wait for com.tenzy.toolkit to idle
-    t =    52.78s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    53.33s Checking existence of `"smartruns-note" Any`
-    t =    58.67s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    58.89s Checking existence of `"smartruns-note" Any`
-    t =    64.07s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    64.60s Checking existence of `"smartruns-note" Any`
-    t =    69.90s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    70.24s Checking existence of `"smartruns-note" Any`
-    t =    75.59s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    76.15s Checking existence of `"smartruns-note" Any`
-    t =    81.66s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    82.03s Checking existence of `"smartruns-note" Any`
-    t =    87.37s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    87.71s Checking existence of `"smartruns-note" Any`
-    t =    92.99s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    93.30s Checking existence of `"smartruns-note" Any`
-    t =    98.63s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =   129.66s Checking existence of `"smartrun-check-readyToPost" Any` (retry 1)
+2026-12-06 12:20:08.022 xcodebuild[7858:28645] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    34.00s         Setting up automation session
+    t =    39.77s         Wait for com.tenzy.toolkit to idle
+    t =    42.74s Waiting 60.0s for "idcopy-result" Any to exist
+    t =    43.82s     Checking `Expect predicate `existsNoRetry == 1` for object "idcopy-result" Any`
+    t =    43.82s         Checking existence of `"idcopy-result" Any`
+    t =    44.29s Checking existence of `StaticText (First Match)`
+    t =    44.37s Checking existence of `Button (First Match)`
+    t =    44.43s Checking existence of `StaticText (First Match)`
+    t =    44.51s Terminate com.tenzy.toolkit:21906
+    t =    45.52s Open com.tenzy.toolkit
+    t =    45.52s     Launch com.tenzy.toolkit
+2026-12-06 12:20:20.814 xcodebuild[7858:28645] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 12:20:20.815 xcodebuild[7858:28645] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    46.99s         Setting up automation session
+    t =    52.27s         Wait for com.tenzy.toolkit to idle
+    t =    55.54s Waiting 60.0s for "idcopy-result" Any to exist
+    t =    56.56s     Checking `Expect predicate `existsNoRetry == 1` for object "idcopy-result" Any`
+    t =    56.56s         Checking existence of `"idcopy-result" Any`
+    t =    57.06s         Capturing element debug description
+    t =    57.60s     Checking `Expect predicate `existsNoRetry == 1` for object "idcopy-result" Any`
+    t =    57.60s         Checking existence of `"idcopy-result" Any`
+    t =    57.66s         Capturing element debug description
+    t =    58.55s     Checking `Expect predicate `existsNoRetry == 1` for object "idcopy-result" Any`
+    t =    58.55s         Checking existence of `"idcopy-result" Any`
+    t =    58.70s Checking existence of `StaticText (First Match)`
+    t =    58.83s Checking existence of `Button (First Match)`
+    t =    58.93s Terminate com.tenzy.toolkit:22207
+    t =    59.95s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testIDCopyToolsFinishOnTheIDCopyScreen]' passed (60.086 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt]' started.
+    t =     0.00s Start Test at 2026-12-06 12:20:35.334
+    t =     0.07s Set Up
+    t =     0.07s Open com.tenzy.toolkit
+    t =     0.07s     Launch com.tenzy.toolkit
+2026-12-06 12:20:35.415 xcodebuild[7858:28645] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 12:20:35.415 xcodebuild[7858:28645] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.53s         Setting up automation session
+    t =     7.26s         Wait for com.tenzy.toolkit to idle
+    t =    11.70s Waiting 60.0s for "smartrun-test-readyToPost" Any to exist
