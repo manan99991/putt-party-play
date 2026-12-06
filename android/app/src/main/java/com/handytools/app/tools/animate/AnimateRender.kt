@@ -103,6 +103,31 @@ object AnimateRender {
         } catch (e: Throwable) { android.util.Log.e("Animate", "still failed", e); null } finally { egl.release() }
     }
 
+    /** A small looping GIF of a finished video (chats and email show GIFs where they won't play video): up to 8 s
+     *  at 12 frames a second, 360 pixels across. Null if it couldn't be made. */
+    fun gif(video: File, dir: File): File? = runCatching {
+        val r = android.media.MediaMetadataRetriever()
+        try {
+            r.setDataSource(video.absolutePath)
+            val ms = r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: return null
+            val span = min(ms, 8000L)
+            val frames = ArrayList<Bitmap>()
+            var t = 0L
+            while (t < span) {
+                r.getFrameAtTime(t * 1000, android.media.MediaMetadataRetriever.OPTION_CLOSEST)?.let { b ->
+                    val w = 360; val h = AnimatePlan.even((360f / b.width * b.height).toInt())
+                    frames += Bitmap.createScaledBitmap(b, w, h, true).also { if (it !== b) b.recycle() }
+                }
+                t += 1000L / 12
+            }
+            if (frames.isEmpty()) return null
+            val bytes = com.handytools.app.tools.gifmaker.GifEncoder.encode(frames, 8)
+            frames.forEach { it.recycle() }
+            dir.mkdirs()
+            File(dir, "animate-${System.nanoTime()}.gif").also { it.writeBytes(bytes) }
+        } finally { r.release() }
+    }.getOrNull()
+
     /** Renders the whole video to an MP4 in `dir`. Returns null if the phone's encoder couldn't make it. */
     fun render(photos: List<Bitmap>, s: AnimatePlan.Settings, dir: File, scale: Float = 1f, fps: Int = 30,
                cancelled: () -> Boolean = { false }, progress: (Double) -> Unit = {}): File? {

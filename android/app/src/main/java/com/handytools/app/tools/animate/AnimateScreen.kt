@@ -48,6 +48,8 @@ fun AnimateScreen() {
     var video by remember { mutableStateOf<File?>(null) }
     var status by remember { mutableStateOf<String?>(null) }
     var cancel by remember { mutableStateOf(false) }
+    var gif by remember { mutableStateOf<File?>(null) }
+    var makingGif by remember { mutableStateOf(false) }
 
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(80)) { uris: List<Uri> ->
         if (uris.isNotEmpty()) scope.launch {
@@ -67,7 +69,7 @@ fun AnimateScreen() {
     }
 
     fun make() {
-        video = null; status = null; cancel = false; progress = 0.0
+        video = null; gif = null; status = null; cancel = false; progress = 0.0
         scope.launch {
             val out = withContext(Dispatchers.Default) {
                 AnimateRender.render(photos, settings, File(ctx.cacheDir, "animate"), cancelled = { cancel }) { p -> progress = p }
@@ -156,6 +158,20 @@ fun AnimateScreen() {
             }
             Spacer(Modifier.size(8.dp))
             HSecondaryButton(I18n.t("Share or post")) { Share.file(ctx, f, "video/mp4") }
+            Spacer(Modifier.size(8.dp))
+            val g = gif
+            if (g != null && g.exists()) {
+                HSecondaryButton(I18n.t("Share the GIF"), Modifier.testTag("animate-gif-share")) { Share.file(ctx, g, "image/gif") }
+            } else {
+                HSecondaryButton(I18n.t(if (makingGif) "Making GIF…" else "Also make a GIF (for chats)"), Modifier.testTag("animate-gif"), enabled = !makingGif) {
+                    makingGif = true
+                    scope.launch {
+                        gif = withContext(Dispatchers.IO) { AnimateRender.gif(f, File(ctx.cacheDir, "animate")) }
+                        makingGif = false
+                        if (gif == null) status = "Couldn't make the GIF. The video is still ready to share."
+                    }
+                }
+            }
         }
         Spacer(Modifier.size(16.dp))
         Text(I18n.t("Made on your phone — nothing is uploaded."), color = Handy.palette.textSecondary, fontSize = 12.sp)
