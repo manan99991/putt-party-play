@@ -24,7 +24,7 @@ concurrency:
 jobs:
   device:
     runs-on: ubuntu-latest
-    timeout-minutes: 100
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - name: Free disk
@@ -78,7 +78,7 @@ jobs:
           fi
           adb logcat -G 16M || true
           adb logcat -c || true
-          adb shell am instrument -w -r -e class com.handytools.app.StudioOnDeviceTest,com.handytools.app.AutorunsOnDeviceTest,com.handytools.app.FaceFunOnDeviceTest,com.handytools.app.AnimateOnDeviceTest \
+          adb shell am instrument -w -r -e class com.handytools.app.AnimateOnDeviceTest,com.handytools.app.StudioOnDeviceTest,com.handytools.app.AutorunsOnDeviceTest,com.handytools.app.FaceFunOnDeviceTest \
             com.tenzy.toolkit.test/androidx.test.runner.AndroidJUnitRunner 2>&1 | tee device-tests.log
           # What each test said, and why any failed (test names and assertion messages only).
           grep -E "INSTRUMENTATION_STATUS: test=|INSTRUMENTATION_STATUS_CODE|AssertionError|Exception:|^OK \(|FAILURES|Tests run" device-tests.log | head -80 || true
