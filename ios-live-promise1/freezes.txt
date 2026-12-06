@@ -1,1 +1,0 @@
-SLOW| main thread busy at 00:18:12 (sample 5): 87% busy in: closure #5 in BuilderView.homeBody.getter | BuilderView.loadForYou() | static ForYou.gather(now:cal:) | protocol witness for View.body.getter in conformance SmartPhotoFilesButton<A>

@@ -1,40 +1,40 @@
-VIDEOFX| 10s: poster true loading false rendered true rolling false playing true item true status 2 wait - err AVFoundationErrorDomain -11800 NSOSStatusErrorDomain -12784 log - size 1080 t 0.0
-    t =    34.00s Find the "celebrate-preview" Other
-    t =    35.03s Find the "celebrate-preview" Other
-VIDEOFX| moving at 12s: poster true loading false rendered true rolling true playing true item true status 1 wait - err - log - size 1024 t 0.8
-    t =    35.05s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testVideoEffectsPreviewIsNeverABlackBox]' passed (35.310 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' started.
-    t =     0.00s Start Test at 2026-12-06 00:18:30.101
-    t =     0.04s Set Up
-    t =     0.04s Open com.tenzy.toolkit
-    t =     0.04s     Launch com.tenzy.toolkit
-    t =     0.04s         Terminate com.tenzy.toolkit:30050
-2026-12-06 00:18:31.207 xcodebuild[12530:40586] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 00:18:31.207 xcodebuild[12530:40586] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     2.12s         Setting up automation session
-    t =     6.95s         Wait for com.tenzy.toolkit to idle
-    t =    10.35s Waiting 60.0s for "voice-finish" Any to exist
-    t =    11.35s     Checking `Expect predicate `existsNoRetry == 1` for object "voice-finish" Any`
-    t =    11.35s         Checking existence of `"voice-finish" Any`
-    t =    11.61s Checking existence of `"voice-finish-original" Button`
-    t =    11.70s Tap Button (First Match)
-    t =    11.70s     Wait for com.tenzy.toolkit to idle
-    t =    11.70s     Find the Button (First Match)
-    t =    11.74s     Check for interrupting elements affecting "🐻, Deep" Button
-    t =    11.82s     Synthesize event
-    t =    12.03s         Scroll element to visible
-    t =    12.04s         Find the "🐻, Deep" Button
-    t =    12.10s         Computed hit point {285.16666412353516, 702.83334350585938} after scrolling to visible
-    t =    12.39s     Wait for com.tenzy.toolkit to idle
-    t =    12.56s Waiting 30.0s for "Deep voice" StaticText to exist
-    t =    13.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Deep voice" StaticText`
-    t =    13.60s         Checking existence of `"Deep voice" StaticText`
-    t =    13.67s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' passed (13.932 seconds).
-Test Suite 'PromiseTests' passed at 2026-12-06 00:18:44.033.
-	 Executed 16 tests, with 0 failures (0 unexpected) in 538.765 (538.794) seconds
-Test Suite 'HandyToolsUITests.xctest' passed at 2026-12-06 00:18:44.034.
-	 Executed 16 tests, with 0 failures (0 unexpected) in 538.765 (538.795) seconds
-Test Suite 'Selected tests' passed at 2026-12-06 00:18:44.034.
-	 Executed 16 tests, with 0 failures (0 unexpected) in 538.765 (538.800) seconds
+    t =    12.86s Find the "protect-noprint" Switch
+    t =    12.91s Find the "protect-noprint" Switch
+    t =    12.96s Tap "protect-noprint" Switch[0.93, 0.50]
+    t =    12.96s     Wait for com.tenzy.toolkit to idle
+    t =    12.96s     Find the "protect-noprint" Switch
+    t =    12.99s     Check for interrupting elements affecting "protect-noprint" Switch
+    t =    13.03s     Synthesize event
+    t =    13.03s         Find the "protect-noprint" Switch
+    t =    13.06s         Find the "protect-noprint" Switch
+    t =    13.10s         Find the "protect-noprint" Switch
+    t =    13.42s     Wait for com.tenzy.toolkit to idle
+    t =    14.72s Find the "protect-noprint" Switch
+    t =    14.76s Find the "protect-noprint" Switch
+    t =    14.80s Waiting 5.0s for "protect-run" Button to exist
+    t =    15.82s     Checking `Expect predicate `existsNoRetry == 1` for object "protect-run" Button`
+    t =    15.82s         Checking existence of `"protect-run" Button`
+    t =    15.88s Find the "protect-run" Button
+    t =    15.92s Tap "protect-run" Button
+    t =    15.92s     Wait for com.tenzy.toolkit to idle
+    t =    15.92s     Find the "protect-run" Button
+    t =    15.95s     Check for interrupting elements affecting "protect-run" Button
+    t =    15.98s     Synthesize event
+    t =    16.28s     Wait for com.tenzy.toolkit to idle
+    t =    16.29s Waiting 30.0s for "protect-checks" Any to exist
+    t =    17.33s     Checking `Expect predicate `existsNoRetry == 1` for object "protect-checks" Any`
+    t =    17.33s         Checking existence of `"protect-checks" Any`
+    t =    17.36s Checking existence of `"Printing is blocked" StaticText`
+    t =    17.38s Checking existence of `Any (First Match)`
+    t =    17.40s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce]' passed (17.666 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testReceiptTestRunKeepsTheAppAnswering]' started.
+    t =     0.00s Start Test at 2026-12-06 01:03:22.076
+    t =     0.03s Set Up
+    t =     0.03s Open com.tenzy.toolkit
+    t =     0.03s     Launch com.tenzy.toolkit
+    t =     0.03s         Terminate com.tenzy.toolkit:31708
+2026-12-06 01:03:23.112 xcodebuild[15728:47349] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 01:03:23.113 xcodebuild[15728:47349] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.61s         Setting up automation session
+    t =     6.61s         Wait for com.tenzy.toolkit to idle
