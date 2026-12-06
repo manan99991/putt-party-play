@@ -1,24 +1,21 @@
 Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' started.
-<unknown>:0: error: -[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact] : Failed to get matching snapshots: Timed out while evaluating UI query.
-Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' failed (251.694 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' passed (157.972 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' started.
-Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' passed (26.967 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' passed (24.748 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' started.
-Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' passed (72.123 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' passed (82.909 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' started.
-Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' passed (19.404 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' passed (23.102 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' started.
-Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' passed (21.402 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' passed (34.131 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' started.
-Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' passed (12.794 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' passed (21.010 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' started.
-Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' passed (12.617 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' passed (17.825 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling]' started.
-Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling]' passed (13.474 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling]' passed (17.155 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testInvoiceOpensFromBusinessMakesAPDFAndWaitsUntilPaid]' started.
-Test Case '-[HandyToolsUITests.PromiseTests testInvoiceOpensFromBusinessMakesAPDFAndWaitsUntilPaid]' passed (18.431 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testInvoiceOpensFromBusinessMakesAPDFAndWaitsUntilPaid]' passed (27.862 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testPortalPDFShowsItsSizeCheck]' started.
-Test Case '-[HandyToolsUITests.PromiseTests testPortalPDFShowsItsSizeCheck]' passed (19.203 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testPortalPDFShowsItsSizeCheck]' passed (33.594 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce]' started.
-Test Case '-[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce]' passed (17.666 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testReceiptTestRunKeepsTheAppAnswering]' started.

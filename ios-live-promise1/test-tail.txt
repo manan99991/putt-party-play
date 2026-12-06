@@ -1,40 +1,40 @@
-    t =    12.86s Find the "protect-noprint" Switch
-    t =    12.91s Find the "protect-noprint" Switch
-    t =    12.96s Tap "protect-noprint" Switch[0.93, 0.50]
-    t =    12.96s     Wait for com.tenzy.toolkit to idle
-    t =    12.96s     Find the "protect-noprint" Switch
-    t =    12.99s     Check for interrupting elements affecting "protect-noprint" Switch
-    t =    13.03s     Synthesize event
-    t =    13.03s         Find the "protect-noprint" Switch
-    t =    13.06s         Find the "protect-noprint" Switch
-    t =    13.10s         Find the "protect-noprint" Switch
-    t =    13.42s     Wait for com.tenzy.toolkit to idle
-    t =    14.72s Find the "protect-noprint" Switch
-    t =    14.76s Find the "protect-noprint" Switch
-    t =    14.80s Waiting 5.0s for "protect-run" Button to exist
-    t =    15.82s     Checking `Expect predicate `existsNoRetry == 1` for object "protect-run" Button`
-    t =    15.82s         Checking existence of `"protect-run" Button`
-    t =    15.88s Find the "protect-run" Button
-    t =    15.92s Tap "protect-run" Button
-    t =    15.92s     Wait for com.tenzy.toolkit to idle
-    t =    15.92s     Find the "protect-run" Button
-    t =    15.95s     Check for interrupting elements affecting "protect-run" Button
-    t =    15.98s     Synthesize event
-    t =    16.28s     Wait for com.tenzy.toolkit to idle
-    t =    16.29s Waiting 30.0s for "protect-checks" Any to exist
-    t =    17.33s     Checking `Expect predicate `existsNoRetry == 1` for object "protect-checks" Any`
-    t =    17.33s         Checking existence of `"protect-checks" Any`
-    t =    17.36s Checking existence of `"Printing is blocked" StaticText`
-    t =    17.38s Checking existence of `Any (First Match)`
-    t =    17.40s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce]' passed (17.666 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testReceiptTestRunKeepsTheAppAnswering]' started.
-    t =     0.00s Start Test at 2026-12-06 01:03:22.076
-    t =     0.03s Set Up
-    t =     0.03s Open com.tenzy.toolkit
-    t =     0.03s     Launch com.tenzy.toolkit
-    t =     0.03s         Terminate com.tenzy.toolkit:31708
-2026-12-06 01:03:23.112 xcodebuild[15728:47349] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 01:03:23.113 xcodebuild[15728:47349] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     1.61s         Setting up automation session
-    t =     6.61s         Wait for com.tenzy.toolkit to idle
+    t =    20.76s     Synthesize event
+    t =    20.97s         Scroll element to visible
+    t =    20.99s         Find the "protect-make" Button
+    t =    21.16s         Computed hit point {201, 694} after scrolling to visible
+    t =    21.47s     Wait for com.tenzy.toolkit to idle
+    t =    21.61s Waiting 5.0s for "protect-noprint" Switch to exist
+    t =    22.64s     Checking `Expect predicate `existsNoRetry == 1` for object "protect-noprint" Switch`
+    t =    22.64s         Checking existence of `"protect-noprint" Switch`
+    t =    22.74s Find the "protect-noprint" Switch
+    t =    23.02s Swipe up Target Application 'com.tenzy.toolkit'
+    t =    23.02s     Wait for com.tenzy.toolkit to idle
+    t =    23.02s     Find the Target Application 'com.tenzy.toolkit'
+    t =    23.07s     Check for interrupting elements affecting "Tenzy" Application
+    t =    23.13s     Synthesize event
+    t =    23.56s     Wait for com.tenzy.toolkit to idle
+    t =    24.27s Find the "protect-noprint" Switch
+    t =    24.37s Find the "protect-noprint" Switch
+    t =    24.45s Find the "protect-noprint" Switch
+    t =    24.53s Find the "protect-noprint" Switch
+    t =    24.61s Find the "protect-noprint" Switch
+    t =    24.69s Tap "protect-noprint" Switch[0.93, 0.50]
+    t =    24.69s     Wait for com.tenzy.toolkit to idle
+    t =    24.69s     Find the "protect-noprint" Switch
+    t =    24.75s     Check for interrupting elements affecting "protect-noprint" Switch
+    t =    24.81s     Synthesize event
+    t =    24.81s         Find the "protect-noprint" Switch
+    t =    24.87s         Find the "protect-noprint" Switch
+    t =    24.93s         Find the "protect-noprint" Switch
+    t =    25.29s     Wait for com.tenzy.toolkit to idle
+    t =    26.62s Find the "protect-noprint" Switch
+    t =    26.72s Find the "protect-noprint" Switch
+    t =    26.78s Waiting 5.0s for "protect-run" Button to exist
+    t =    27.82s     Checking `Expect predicate `existsNoRetry == 1` for object "protect-run" Button`
+    t =    27.82s         Checking existence of `"protect-run" Button`
+    t =    27.89s Find the "protect-run" Button
+    t =    27.94s Tap "protect-run" Button
+    t =    27.94s     Wait for com.tenzy.toolkit to idle
+    t =    27.95s     Find the "protect-run" Button
+    t =    28.01s     Check for interrupting elements affecting "protect-run" Button
+    t =    28.08s     Synthesize event
