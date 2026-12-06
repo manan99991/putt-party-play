@@ -1,1 +1,0 @@
-SLOW| main thread busy at 19:45:33 (sample 2): 75% busy in: closure #2 in ChainRunView.go(_:) | static Completion.run<A>(_:ok:body:open:work:) | static Completion.endBG(_:) | closure #6 in closure #11 in ChainRunView.runBody.getter

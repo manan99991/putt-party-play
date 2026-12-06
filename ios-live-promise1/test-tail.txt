@@ -1,40 +1,40 @@
-    t =    25.73s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' passed (32.041 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling]' started.
-    t =     0.00s Start Test at 2026-12-06 19:49:12.324
-    t =     0.10s Set Up
-    t =     0.10s Open com.tenzy.toolkit
-    t =     0.10s     Launch com.tenzy.toolkit
-    t =     0.10s         Terminate com.tenzy.toolkit:12709
-2026-12-06 19:49:15.702 xcodebuild[2974:14977] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 19:49:15.711 xcodebuild[2974:14977] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     5.79s         Setting up automation session
-    t =    16.47s         Wait for com.tenzy.toolkit to idle
-    t =    22.14s Waiting 25.0s for "describe-field" Any to exist
-    t =    23.20s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
-    t =    23.24s         Checking existence of `"describe-field" Any`
-    t =    23.75s Waiting 10.0s for "home-autoruns" Any to exist
-    t =    24.83s     Checking `Expect predicate `existsNoRetry == 1` for object "home-autoruns" Any`
-    t =    24.83s         Checking existence of `"home-autoruns" Any`
-    t =    25.13s Find the Window (First Match)
-    t =    25.28s Find the "home-autoruns" Any
-    t =    25.66s Find the "home-autoruns" Button
-    t =    25.80s Find the "home-autoruns" Button
-    t =    26.03s Find the "describe-field" Any
-    t =    26.12s Checking existence of `"fitsteps" Any`
-    t =    26.22s Find the "fitsteps" Any
-DIAG| home before swipe: card (20.0, 692.3333333333334, 362.0, 70.0) top (58.666666666666664, 156.33333333333331, 209.33333333333334, 20.00000000000003) window (0.0, 0.0, 402.0, 874.0) fit step=3 scale=nil natural=708 shown=708 room=725 refits=0
-    t =    26.26s Find the "home-autoruns" Button
-    t =    26.41s Swipe up Target Application 'com.tenzy.toolkit'
-    t =    26.41s     Wait for com.tenzy.toolkit to idle
-    t =    26.42s     Find the Target Application 'com.tenzy.toolkit'
-    t =    26.55s     Check for interrupting elements affecting "Tenzy" Application
-    t =    26.76s     Synthesize event
-    t =    27.31s     Wait for com.tenzy.toolkit to idle
-    t =    28.42s Find the "home-autoruns" Button
-    t =    28.75s Find the "describe-field" TextField
-    t =    28.82s Checking existence of `"fitsteps" StaticText`
-    t =    28.86s Find the "fitsteps" StaticText
-DIAG| home after swipe: card (20.0, 692.3333333333334, 362.0, 70.0) top (58.666666666666664, 156.33333333333331, 209.33333333333334, 20.00000000000003) fit step=3 scale=nil natural=708 shown=708 room=725 refits=0
-    t =    28.89s Find the "home-autoruns" Button
-    t =    29.04s Tear Down
+    t =    27.74s     Check for interrupting elements affecting "BackButton" Button
+    t =    27.80s     Synthesize event
+    t =    28.13s     Wait for com.tenzy.toolkit to idle
+    t =    28.71s Waiting 6.0s for "describe-field" Any to exist
+    t =    29.97s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
+    t =    29.97s         Checking existence of `"describe-field" Any`
+    t =    30.18s Waiting 6.0s for "describe-field" Any to exist
+    t =    31.28s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
+    t =    31.28s         Checking existence of `"describe-field" Any`
+    t =    31.37s Waiting 6.0s for "describe-field" Any to exist
+    t =    32.45s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
+    t =    32.45s         Checking existence of `"describe-field" Any`
+    t =    32.52s Waiting 15.0s for "describe-field" Any to exist
+    t =    33.57s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
+    t =    33.57s         Checking existence of `"describe-field" Any`
+    t =    34.67s Waiting 10.0s for "try-shield" Any to exist
+    t =    35.68s     Checking `Expect predicate `existsNoRetry == 1` for object "try-shield" Any`
+    t =    35.68s         Checking existence of `"try-shield" Any`
+    t =    35.80s Tap "try-shield" Any
+    t =    35.80s     Wait for com.tenzy.toolkit to idle
+    t =    35.81s     Find the "try-shield" Any
+    t =    35.86s     Check for interrupting elements affecting "try-shield" Button
+    t =    35.96s     Synthesize event
+    t =    36.29s     Wait for com.tenzy.toolkit to idle
+    t =    38.53s Find the "describe-field" Any
+    t =    39.65s     Find the "describe-field" Any (retry 1)
+    t =    40.74s     Find the "describe-field" Any (retry 2)
+    t =    40.85s Waiting 6.0s for "describe-field" Any to exist
+    t =    41.93s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
+    t =    41.94s         Checking existence of `"describe-field" Any`
+    t =    42.03s         Capturing element debug description
+    t =    42.86s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
+    t =    42.86s         Checking existence of `"describe-field" Any`
+    t =    42.94s         Capturing element debug description
+    t =    43.87s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
+    t =    43.87s         Checking existence of `"describe-field" Any`
+    t =    43.96s         Capturing element debug description
+    t =    44.85s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
+    t =    44.86s         Checking existence of `"describe-field" Any`
+    t =    44.94s         Capturing element debug description
