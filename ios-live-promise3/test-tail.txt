@@ -1,40 +1,40 @@
-    t =     0.04s Set Up
-    t =     0.04s Open com.tenzy.toolkit
-    t =     0.04s     Launch com.tenzy.toolkit
-    t =     0.04s         Terminate com.tenzy.toolkit:30291
-2026-12-06 03:18:39.774 xcodebuild[5678:23258] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 03:18:39.774 xcodebuild[5678:23258] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     2.11s         Setting up automation session
-    t =    11.09s         Wait for com.tenzy.toolkit to idle
-    t =    15.74s Waiting 15.0s for "warranty-from-photos" Button to exist
-    t =    16.76s     Checking `Expect predicate `existsNoRetry == 1` for object "warranty-from-photos" Button`
-    t =    16.76s         Checking existence of `"warranty-from-photos" Button`
-    t =    17.29s Tap "warranty-from-photos" Button
-    t =    17.29s     Wait for com.tenzy.toolkit to idle
-    t =    17.33s     Find the "warranty-from-photos" Button
-    t =    17.38s     Check for interrupting elements affecting "warranty-from-photos" Button
-    t =    17.45s     Synthesize event
-    t =    17.85s     Wait for com.tenzy.toolkit to idle
-    t =    18.59s Waiting 10.0s for "Receipts and warranty cards" StaticText to exist
-    t =    19.65s     Checking `Expect predicate `existsNoRetry == 1` for object "Receipts and warranty cards" StaticText`
-    t =    19.65s         Checking existence of `"Receipts and warranty cards" StaticText`
-    t =    19.72s Checking existence of `"finder-all" Button`
-    t =    19.78s Tap "Cancel" Button
-    t =    19.78s     Wait for com.tenzy.toolkit to idle
-    t =    19.79s     Find the "Cancel" Button
-    t =    19.83s     Check for interrupting elements affecting "Cancel" Button
-    t =    19.90s     Synthesize event
-    t =    20.21s     Wait for com.tenzy.toolkit to idle
-    t =    20.69s Waiting 10.0s for "warranty-from-photos" Button to exist
-    t =    21.72s     Checking `Expect predicate `existsNoRetry == 1` for object "warranty-from-photos" Button`
-    t =    21.72s         Checking existence of `"warranty-from-photos" Button`
-    t =    21.75s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testWarrantyPhotosOpenOnReceiptsWithAllPhotosAtHand]' passed (22.325 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testWatchHowOpensTheFilms]' started.
-    t =     0.00s Start Test at 2026-12-06 03:19:00.998
-    t =     0.05s Set Up
-    t =     0.05s Open com.tenzy.toolkit
-    t =     0.05s     Launch com.tenzy.toolkit
-    t =     0.05s         Terminate com.tenzy.toolkit:30825
-2026-12-06 03:19:02.065 xcodebuild[5678:23258] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-06 03:19:02.065 xcodebuild[5678:23258] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    31.35s         Synthesize event
+    t =    31.79s         Wait for com.tenzy.toolkit to idle
+    t =    33.92s     Find the "smartrun-test-readyToPost" Button
+    t =    34.19s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =    34.19s         Wait for com.tenzy.toolkit to idle
+    t =    34.19s         Find the Target Application 'com.tenzy.toolkit'
+    t =    34.27s         Check for interrupting elements affecting "Tenzy" Application
+    t =    34.36s         Synthesize event
+    t =    34.81s         Wait for com.tenzy.toolkit to idle
+    t =    37.01s     Find the "smartrun-test-readyToPost" Button
+    t =    37.16s     Tap "smartrun-test-readyToPost" Button
+    t =    37.16s         Wait for com.tenzy.toolkit to idle
+    t =    37.17s         Find the "smartrun-test-readyToPost" Button
+    t =    37.33s         Check for interrupting elements affecting "smartrun-test-readyToPost" Button
+    t =    37.62s         Synthesize event
+    t =    37.95s         Wait for com.tenzy.toolkit to idle
+    t =    37.99s     Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    38.72s     Checking existence of `"smartruns-note" Any`
+    t =    44.05s     Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    44.76s     Checking existence of `"smartruns-note" Any`
+    t =    50.35s     Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    50.77s     Checking existence of `"smartruns-note" Any`
+    t =    56.17s     Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    56.56s     Checking existence of `"smartruns-note" Any`
+    t =    62.16s     Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    62.71s     Checking existence of `"smartruns-note" Any`
+    t =    67.99s     Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    68.80s     Checking existence of `"smartruns-note" Any`
+    t =    74.20s     Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    75.94s     Checking existence of `"smartruns-note" Any`
+    t =    81.34s     Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    81.91s     Checking existence of `"smartruns-note" Any`
+    t =    87.33s     Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    87.70s     Checking existence of `"smartruns-note" Any`
+    t =    93.04s     Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    93.43s     Checking existence of `"smartruns-note" Any`
+    t =    98.72s     Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    99.07s     Checking existence of `"smartruns-note" Any`
+    t =   104.42s     Checking existence of `"smartrun-check-readyToPost" Any`
+    t =   104.78s     Checking existence of `"smartruns-note" Any`
