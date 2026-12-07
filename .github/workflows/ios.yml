@@ -285,9 +285,13 @@ jobs:
           - part: controls
             device: iPhone
             only: "-only-testing:HandyToolsUITests/ToolControlsReachableTests"
+          # 7 Dec (Manan: yes to the Mac): promise1 and promise3 hold the other video-heavy tests (Video Studio preview,
+          # Ready to Post), which failed again and again on GitHub's Macs and passed on the Mac mini; and GitHub's Macs
+          # were often not given at all. The three promise parts run on the Mac mini, the other four stay on GitHub.
           - part: promise1
             device: iPhone
             split: "PromiseTests 1 3"
+            runner: mac
           - part: promise2
             device: iPhone
             split: "PromiseTests 2 3"
@@ -295,6 +299,7 @@ jobs:
           - part: promise3
             device: iPhone
             split: "PromiseTests 3 3"
+            runner: mac
           - part: ipad
             device: iPad
             only: "-only-testing:HandyToolsUITests/ToolSmokeTests"
