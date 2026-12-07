@@ -1,40 +1,40 @@
-    t =    18.52s Waiting 20.0s for "mine-mytools" Any to exist
-    t =    19.57s     Checking `Expect predicate `existsNoRetry == 1` for object "mine-mytools" Any`
-    t =    19.57s         Checking existence of `"mine-mytools" Any`
-    t =    19.83s Tap "mine-mytools" Any
-    t =    19.83s     Wait for com.tenzy.toolkit to idle
-    t =    19.90s     Find the "mine-mytools" Any
-    t =    19.95s     Check for interrupting elements affecting "mine-mytools" Button
-    t =    20.04s     Synthesize event
-    t =    20.48s     Wait for com.tenzy.toolkit to idle
-    t =    22.42s Waiting 20.0s for "Run Shrink a photo to under 2 MB" Button to exist
-    t =    23.47s     Checking `Expect predicate `existsNoRetry == 1` for object "Run Shrink a photo to under 2 MB" Button`
-    t =    23.47s         Checking existence of `"Run Shrink a photo to under 2 MB" Button`
-    t =    23.70s Tap "Run Shrink a photo to under 2 MB" Button
-    t =    23.70s     Wait for com.tenzy.toolkit to idle
-    t =    23.71s     Find the "Run Shrink a photo to under 2 MB" Button
-    t =    23.79s     Check for interrupting elements affecting "Run Shrink a photo to under 2 MB" Button
-    t =    23.86s     Synthesize event
-    t =    24.17s     Wait for com.tenzy.toolkit to idle
-    t =    27.79s Checking existence of `"Shrink a photo to under 2 MB" StaticText`
-    t =    27.87s Checking existence of `"Run Shrink a photo to under 2 MB" Button`
-    t =    27.93s Tap "Done" Button
-    t =    27.93s     Wait for com.tenzy.toolkit to idle
-    t =    27.94s     Find the "Done" Button
-    t =    27.97s     Check for interrupting elements affecting "chevron.left" Button
-    t =    28.04s     Synthesize event
-    t =    28.36s     Wait for com.tenzy.toolkit to idle
-    t =    28.79s Waiting 10.0s for "Run Shrink a photo to under 2 MB" Button to exist
-    t =    29.84s     Checking `Expect predicate `existsNoRetry == 1` for object "Run Shrink a photo to under 2 MB" Button`
-    t =    29.85s         Checking existence of `"Run Shrink a photo to under 2 MB" Button`
-    t =    30.08s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testRunFromMyToolsStaysOpenAndComesBack]' passed (30.440 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testScamCheckLandsOnTheShieldVerdict]' started.
-    t =     0.00s Start Test at 2026-12-07 04:53:02.012
-    t =     0.07s Set Up
-    t =     0.07s Open com.tenzy.toolkit
-    t =     0.07s     Launch com.tenzy.toolkit
-    t =     0.07s         Terminate com.tenzy.toolkit:17736
-2026-12-07 04:53:03.099 xcodebuild[2931:14763] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 04:53:03.099 xcodebuild[2931:14763] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     2.28s         Setting up automation session
+    t =     0.00s Start Test at 2026-12-07 07:54:04.875
+    t =     0.14s Set Up
+    t =     0.15s         Open com.tenzy.toolkit
+    t =     0.15s             Launch com.tenzy.toolkit
+    t =     0.15s                 Terminate com.tenzy.toolkit:14334
+2026-12-07 07:54:08.141 xcodebuild[6859:25329] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 07:54:08.144 xcodebuild[6859:25329] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     7.98s                 Setting up automation session
+    t =    19.35s                 Wait for com.tenzy.toolkit to idle
+    t =    25.85s         Waiting 60.0s for "smartrun-test-readyToPost" Any to exist
+    t =    26.90s             Checking `Expect predicate `existsNoRetry == 1` for object "smartrun-test-readyToPost" Any`
+    t =    26.90s                 Checking existence of `"smartrun-test-readyToPost" Any`
+    t =    27.45s         Waiting 180.0s for "seed-done" Any to exist
+    t =    28.49s             Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
+    t =    28.50s                 Checking existence of `"seed-done" Any`
+    t =    28.98s                 Capturing element debug description
+    t =    29.49s             Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
+    t =    29.49s                 Checking existence of `"seed-done" Any`
+    t =    29.73s                 Capturing element debug description
+    t =    30.47s             Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
+    t =    30.47s                 Checking existence of `"seed-done" Any`
+    t =    30.74s                 Capturing element debug description
+    t =    31.47s             Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
+    t =    31.47s                 Checking existence of `"seed-done" Any`
+    t =    31.80s                 Capturing element debug description
+    t =    32.54s             Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
+    t =    32.54s                 Checking existence of `"seed-done" Any`
+    t =    32.76s                 Capturing element debug description
+    t =    33.48s             Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
+    t =    33.48s                 Checking existence of `"seed-done" Any`
+    t =    33.75s                 Capturing element debug description
+    t =    34.45s             Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
+    t =    34.45s                 Checking existence of `"seed-done" Any`
+    t =    34.73s                 Capturing element debug description
+    t =    35.46s             Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
+    t =    35.46s                 Checking existence of `"seed-done" Any`
+    t =    35.66s                 Capturing element debug description
+    t =    36.49s             Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
+    t =    36.49s                 Checking existence of `"seed-done" Any`
+    t =    36.86s                 Capturing element debug description
