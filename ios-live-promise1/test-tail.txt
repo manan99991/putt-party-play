@@ -1,40 +1,40 @@
-    t =    13.32s     Find the Button (First Match)
-    t =    13.35s     Check for interrupting elements affecting "fun-looks" Button
-    t =    13.50s     Synthesize event
-    t =    13.70s         Scroll element to visible
-    t =    13.71s         Find the "fun-looks" Button
-    t =    13.89s         Computed hit point {169.66666412353516, 705.16665649414062} after scrolling to visible
-    t =    14.18s     Wait for com.tenzy.toolkit to idle
-    t =    14.20s Checking existence of `"fun-finish" Any`
-    t =    14.23s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' passed (14.752 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling]' started.
-    t =     0.00s Start Test at 2026-12-07 00:28:12.061
-    t =     0.03s Set Up
-    t =     0.03s Open com.tenzy.toolkit
-    t =     0.03s     Launch com.tenzy.toolkit
-    t =     0.03s         Terminate com.tenzy.toolkit:15116
-2026-12-07 00:28:13.110 xcodebuild[3432:16629] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 00:28:13.110 xcodebuild[3432:16629] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     1.73s         Setting up automation session
-    t =     7.04s         Wait for com.tenzy.toolkit to idle
-    t =    10.11s Waiting 25.0s for "describe-field" Any to exist
-    t =    11.17s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
-    t =    11.17s         Checking existence of `"describe-field" Any`
-    t =    11.43s Waiting 10.0s for "home-autoruns" Any to exist
-    t =    12.49s     Checking `Expect predicate `existsNoRetry == 1` for object "home-autoruns" Any`
-    t =    12.49s         Checking existence of `"home-autoruns" Any`
-    t =    12.61s Find the Window (First Match)
-    t =    12.69s Find the "home-autoruns" Any
-    t =    12.98s Find the "home-autoruns" Button
-    t =    13.05s Find the "home-autoruns" Button
-    t =    13.32s Find the "describe-field" Any
-    t =    13.39s Checking existence of `"fitsteps" Any`
-    t =    13.42s Find the "fitsteps" Any
-DIAG| home before swipe: card (20.0, 692.3333333333334, 362.0, 70.0) top (58.666666666666664, 156.33333333333331, 209.33333333333334, 20.00000000000003) window (0.0, 0.0, 402.0, 874.0) fit step=3 scale=nil natural=708 shown=708 room=725 refits=0
-    t =    13.44s Find the "home-autoruns" Button
-    t =    13.51s Swipe up Target Application 'com.tenzy.toolkit'
-    t =    13.51s     Wait for com.tenzy.toolkit to idle
-    t =    13.52s     Find the Target Application 'com.tenzy.toolkit'
-    t =    13.57s     Check for interrupting elements affecting "Tenzy" Application
-    t =    13.64s     Synthesize event
+    t =    75.75s     Check for interrupting elements affecting "first-try" Button
+    t =    75.94s     Synthesize event
+    t =    76.39s     Wait for com.tenzy.toolkit to idle
+    t =    77.51s Waiting 90.0s for "Your result" StaticText to exist
+    t =    78.51s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
+    t =    78.52s         Checking existence of `"Your result" StaticText`
+    t =    81.17s         Capturing element debug description
+    t =    81.59s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
+    t =    81.59s         Checking existence of `"Your result" StaticText`
+    t =    82.00s         Capturing element debug description
+    t =    82.55s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
+    t =    82.55s         Checking existence of `"Your result" StaticText`
+    t =    82.74s         Capturing element debug description
+    t =    83.52s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
+    t =    83.52s         Checking existence of `"Your result" StaticText`
+    t =    83.71s         Capturing element debug description
+    t =    84.53s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
+    t =    84.53s         Checking existence of `"Your result" StaticText`
+    t =    84.69s         Capturing element debug description
+    t =    85.51s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
+    t =    85.51s         Checking existence of `"Your result" StaticText`
+    t =    85.64s         Capturing element debug description
+    t =    86.53s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
+    t =    86.53s         Checking existence of `"Your result" StaticText`
+    t =    86.65s         Capturing element debug description
+    t =    87.52s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
+    t =    87.52s         Checking existence of `"Your result" StaticText`
+    t =    87.65s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' passed (88.227 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' started.
+    t =     0.00s Start Test at 2026-12-07 01:48:55.301
+    t =     0.13s Set Up
+    t =     0.14s Open com.tenzy.toolkit
+    t =     0.14s     Launch com.tenzy.toolkit
+    t =     0.14s         Terminate com.tenzy.toolkit:20104
+2026-12-07 01:48:56.504 xcodebuild[6035:24266] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 01:48:56.504 xcodebuild[6035:24266] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.99s         Setting up automation session
+    t =     8.22s         Wait for com.tenzy.toolkit to idle
+    t =    11.28s Waiting 20.0s for "foryou-car" Any to exist

@@ -1,0 +1,1 @@
+SLOW| main thread busy at 01:44:59 (sample 1): 85% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance ToolDestination | type metadata accessor for ColorVisionView | type metadata completion function for ColorVisionView | type metadata accessor for LazyState<AVSpeechSynthesizer>
