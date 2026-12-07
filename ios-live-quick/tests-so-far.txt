@@ -1,60 +1,60 @@
-2026-12-07 06:35:57.287605+0000 HandyTools[6261:95685] [ImageManager] [RM]: 1-1017-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-07 06:35:57.294793+0000 HandyTools[6261:95685] [ImageManager] [RM]: 1-1019-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-07 06:35:57.300733+0000 HandyTools[6261:95685] [ImageManager] [RM]: 1-1021-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-07 06:35:57.307625+0000 HandyTools[6261:95685] [ImageManager] [RM]: 1-1023-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-07 06:35:57.314019+0000 HandyTools[6261:95685] [ImageManager] [RM]: 1-1025-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-07 06:35:57.319926+0000 HandyTools[6261:95685] [ImageManager] [RM]: 1-1027-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-07 06:35:57.326509+0000 HandyTools[6261:95685] [ImageManager] [RM]: 1-1029-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-07 06:35:57.355722+0000 HandyTools[6261:95685] [ImageManager] [RM]: 1-1031-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-07 06:35:57.367548+0000 HandyTools[6261:95685] [ImageManager] [RM]: 1-1033-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-07 06:35:57.378892+0000 HandyTools[6261:95685] [ImageManager] [RM]: 1-1035-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-07 06:35:57.392175+0000 HandyTools[6261:95685] [ImageManager] [RM]: 1-1037-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-07 06:35:57.400848+0000 HandyTools[6261:95685] [ImageManager] [RM]: 1-1039-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-07 06:35:57.411136+0000 HandyTools[6261:95685] [ImageManager] [RM]: 1-1041-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-unrecognised property key2026-12-07 06:35:57.614291+0000 HandyTools[6261:95685] [ImageManager] [RM]: 1-1043-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-07 06:35:57.648578+0000 HandyTools[6261:95685] [ImageManager] [RM]: 1-1045-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-07 06:35:57.669138+0000 HandyTools[6261:95685] [ImageManager] [RM]: 1-1047-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-07 06:35:57.708058+0000 HandyTools[6261:95685] [ImageManager] [RM]: 1-1049-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-07 06:35:57.733155+0000 HandyTools[6261:95685] [ImageManager] [RM]: 1-1051-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-Test Case '-[HandyToolsTests.CleanerDuplicatesTests testTwoCopiesOfAnOlderClipBehind500NewerPhotosAreFound]' passed (23.958 seconds).
-Test Case '-[HandyToolsTests.CleanerPlanTests testBurstKeepsYourPickThenFavouriteThenIPhonesPickThenCover]' started.
-Test Case '-[HandyToolsTests.CleanerPlanTests testBurstKeepsYourPickThenFavouriteThenIPhonesPickThenCover]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.CleanerPlanTests testPlanDropsEmptyRowsAndPutsTheBiggestFirst]' started.
-Test Case '-[HandyToolsTests.CleanerPlanTests testPlanDropsEmptyRowsAndPutsTheBiggestFirst]' passed (0.016 seconds).
-Test Case '-[HandyToolsTests.CombineTests testCombineFlagSurvivesSavingAndOldToolsLoadWithoutIt]' started.
-Test Case '-[HandyToolsTests.CombineTests testCombineFlagSurvivesSavingAndOldToolsLoadWithoutIt]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.CombineTests testPicturesBecomeOnePdfWithAPageEach]' started.
-Test Case '-[HandyToolsTests.CombineTests testPicturesBecomeOnePdfWithAPageEach]' passed (0.041 seconds).
-Test Case '-[HandyToolsTests.CombineTests testSavedPhotosCombineToo]' started.
-Test Case '-[HandyToolsTests.CombineTests testSavedPhotosCombineToo]' passed (0.012 seconds).
-Test Case '-[HandyToolsTests.CombineTests testSeparatePdfsAreJoinedInOrder]' started.
-Test Case '-[HandyToolsTests.CombineTests testSeparatePdfsAreJoinedInOrder]' passed (5.702 seconds).
-Test Case '-[HandyToolsTests.CombineTests testTextOrMixedResultsAreLeftSeparate]' started.
-Test Case '-[HandyToolsTests.CombineTests testTextOrMixedResultsAreLeftSeparate]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.ContactDeleteTests testADeletedContactIsReallyGoneAndKept]' started.
-Test Case '-[HandyToolsTests.ContactDeleteTests testADeletedContactIsReall2026-12-07 06:36:09.270621+0000 HandyTools[6261:97658] [ServerBag] Checked bag access permission -- allowed? NO {hasMachAccess: YES, hasEntitlements: NO}
-Test Case '-[HandyToolsTests.ContactFinderTests testEveryPairSplitsEveryone]' started.
-Test Case '-[HandyToolsTests.ContactFinderTests testEveryPairSplitsEveryone]' passed (0.014 seconds).
-Test Case '-[HandyToolsTests.ContactFinderTests testWhatEachFinds]' started.
-Test Case '-[HandyToolsTests.ContactFinderTests testWhatEachFinds]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.ContactsBinTests testAKeptCardIsListedAndAnOldOneIsCleared]' started.
-Test Case '-[HandyToolsTests.ContactsBinTests testAKeptCardIsListedAndAnOldOneIsCleared]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.ContactsTransferTests testPlanSkipsPeopleAlreadyThereAndDuplicatesInsideTheBatch]' started.
-Test Case '-[HandyToolsTests.ContactsTransferTests testPlanSkipsPeopleAlreadyThereAndDuplicatesInsideTheBatch]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.ContactsTransferTests testSamePersonAcrossAccountsIsRecognised]' started.
-Test Case '-[HandyToolsTests.ContactsTransferTests testSamePersonAcrossAccountsIsRecognised]' passed (0.010 seconds).
-Test Case '-[HandyToolsTests.CutoutStudioTests testRunsOffTheEdgeIsSaidOnlyWhenItDoes]' started.
-Test Case '-[HandyToolsTests.CutoutStudioTests testRunsOffTheEdgeIsSaidOnlyWhenItDoes]' passed (0.175 seconds).
-Test Case '-[HandyToolsTests.CutoutStudioTests testShapesComeOutTheRightProportions]' started.
-Test Case '-[HandyToolsTests.CutoutStudioTests testShapesComeOutTheRightProportions]' passed (0.261 seconds).
-Test Case '-[HandyToolsTests.DeletedNoteTests testSnoozeLastsAMonth]' started.
-Test Case '-[HandyToolsTests.DeletedNoteTests testSnoozeLastsAMonth]' passed (0.056 seconds).
-Test Case '-[HandyToolsTests.EmptyCutoutTests testAnEmptyCutoutCountsAsNothing]' started.
-Test Case '-[HandyToolsTests.EmptyCutoutTests testAnEmptyCutoutCountsAsNothing]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.EmptyCutoutTests testASubjectCountsAsThere]' started.
-Test Case '-[HandyToolsTests.EmptyCutoutTests testASubjectCountsAsThere]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAChangingClockDoesntHideTheRepeatedHeader]' started.
-Test Case '-[HandyToolsTests.EngineTests testAChangingClockDoesntHideTheRepeatedHeader]' passed (1.194 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAnimateLooksAndPrintableFlipbook]' started.
-Test Case '-[HandyToolsTests.EngineTests testAnimateLooksAndPrintableFlipbook]' passed (25.519 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAnimateRendersEveryStyleAtTheRealFormat]' started.
+Test Case '-[HandyToolsTests.ProStepTests testRunReportTellsTheWholeStory]' passed (0.497 seconds).
+Test Case '-[HandyToolsTests.RarTests testCompressedFileComesOutWholeAndChecked]' started.
+Test Case '-[HandyToolsTests.RarTests testCompressedFileComesOutWholeAndChecked]' passed (0.054 seconds).
+Test Case '-[HandyToolsTests.RarTests testDamagedFileIsNotHandedBack]' started.
+Test Case '-[HandyToolsTests.RarTests testDamagedFileIsNotHandedBack]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.RarTests testLockedArchiveSaysSo]' started.
+Test Case '-[HandyToolsTests.RarTests testLockedArchiveSaysSo]' passed (0.014 seconds).
+Test Case '-[HandyToolsTests.RarTests testRarListsAndOpensItsFiles]' started.
+Test Case '-[HandyToolsTests.RarTests testRarListsAndOpensItsFiles]' passed (0.008 seconds).
+Test Case '-[HandyToolsTests.RatingAskTests testAsksAfterAFewKeptResultsOverTwoDays]' started.
+Test Case '-[HandyToolsTests.RatingAskTests testAsksAfterAFewKeptResultsOverTwoDays]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.RatingAskTests testNeverOnTheFirstDay]' started.
+Test Case '-[HandyToolsTests.RatingAskTests testNeverOnTheFirstDay]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.RatingAskTests testNeverOnTheFirstFewResults]' started.
+Test Case '-[HandyToolsTests.RatingAskTests testNeverOnTheFirstFewResults]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.RatingAskTests testNotAgainForTwoMonths]' started.
+Test Case '-[HandyToolsTests.RatingAskTests testNotAgainForTwoMonths]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.ReadyNowKindTests testAPhotoRequestNeverOffersAnAudioTool]' started.
+Test Case '-[HandyToolsTests.ReadyNowKindTests testAPhotoRequestNeverOffersAnAudioTool]' passed (0.031 seconds).
+Test Case '-[HandyToolsTests.ReadyNowKindTests testFlowsStartWithWhatWasNamed]' started.
+Test Case '-[HandyToolsTests.ReadyNowKindTests testFlowsStartWithWhatWasNamed]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.ReadyNowKindTests testNamesTheKind]' started.
+Test Case '-[HandyToolsTests.ReadyNowKindTests testNamesTheKind]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.ReadyNowTests testTypingANeedFindsTheReadyMadeToolAndTheTool]' started.
+Test Case '-[HandyToolsTests.ReadyNowTests testTypingANeedFindsTheReadyMadeToolAndTheTool]' passed (0.055 seconds).
+Test Case '-[HandyToolsTests.RealInputCoverageTests testRealInputTestListsEveryReadyMadeFlow]' started.
+Test Case '-[HandyToolsTests.RealInputCoverageTests testRealInputTestListsEveryReadyMadeFlow]' passed (0.015 seconds).
+Test Case '-[HandyToolsTests.RealPeopleTests testAFaceOnAStatueLosesTheEffectAndTheChildKeepsIt]' started.
+Test Case '-[HandyToolsTests.RealPeopleTests testAFaceOnAStatueLosesTheEffectAndTheChildKeepsIt]' passed (0.146 seconds).
+Test Case '-[HandyToolsTests.RealPeopleTests testAPersonAndAStatueNeitherOnPersonDropsBoth]' started.
+Test Case '-[HandyToolsTests.RealPeopleTests testAPersonAndAStatueNeitherOnPersonDropsBoth]' passed (0.021 seconds).
+Test Case '-[HandyToolsTests.RealPeopleTests testNoPersonInThePictureLeavesTheFacesAlone]' started.
+Test Case '-[HandyToolsTests.RealPeopleTests testNoPersonInThePictureLeavesTheFacesAlone]' passed (0.043 seconds).
+Test Case '-[HandyToolsTests.RealPhotoAccuracyTests testReceiptsReadLikeTheOfficialAnswers]' started.
+Test Case '-[HandyToolsTests.RealPhotoAccuracyTests testReceiptsReadLikeTheOfficialAnswers]' skipped (0.009 seconds).
+Test Case '-[HandyToolsTests.ReceiptDateOCRTests testDateWithALookAlikeLetterIsStillRead]' started.
+Test Case '-[HandyToolsTests.ReceiptDateOCRTests testDateWithALookAlikeLetterIsStillRead]' passed (0.025 seconds).
+Test Case '-[HandyToolsTests.RedactProofTests testFindsTheAccountNumberAndProvesItIsGone]' started.
+Test Case '-[HandyToolsTests.RedactProofTests testFindsTheAccountNumberAndProvesItIsGone]' passed (17.291 seconds).
+Test Case '-[HandyToolsTests.ReminderWordsTests testAOneOffAtATime]' started.
+Test Case '-[HandyToolsTests.ReminderWordsTests testAOneOffAtATime]' passed (0.029 seconds).
+Test Case '-[HandyToolsTests.ReminderWordsTests testInSomeMinutes]' started.
+Test Case '-[HandyToolsTests.ReminderWordsTests testInSomeMinutes]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.ReminderWordsTests testNeverInThePastAndAlwaysSays]' started.
+Test Case '-[HandyToolsTests.ReminderWordsTests testNeverInThePastAndAlwaysSays]' passed (0.035 seconds).
+Test Case '-[HandyToolsTests.ReminderWordsTests testOnlyRemindMeSentencesAreReminders]' started.
+Test Case '-[HandyToolsTests.ReminderWordsTests testOnlyRemindMeSentencesAreReminders]' passed (0.068 seconds).
+Test Case '-[HandyToolsTests.ReminderWordsTests testRepeats]' started.
+Test Case '-[HandyToolsTests.ReminderWordsTests testRepeats]' passed (0.008 seconds).
+Test Case '-[HandyToolsTests.ReminderWordsTests testTomorrowTonightAndADay]' started.
+Test Case '-[HandyToolsTests.ReminderWordsTests testTomorrowTonightAndADay]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.RestSoundsTests testAFullMixStaysUnderControl]' started.
+Test Case '-[HandyToolsTests.RestSoundsTests testAFullMixStaysUnderControl]' passed (0.690 seconds).
+Test Case '-[HandyToolsTests.RestSoundsTests testAHeartBeatsOnceASecond]' started.
+Test Case '-[HandyToolsTests.RestSoundsTests testAHeartBeatsOnceASecond]' passed (0.254 seconds).
+Test Case '-[HandyToolsTests.RestSoundsTests testCricketsChirpHighFromTheFirstSecond]' started.
+Test Case '-[HandyToolsTests.RestSoundsTests testCricketsChirpHighFromTheFirstSecond]' passed (0.074 seconds).
+Test Case '-[HandyToolsTests.RestSoundsTests testEverySoundIsStereoLevelledAndNeverClips]' started.
+Test Case '-[HandyToolsTests.RestSoundsTests testEverySoundIsStereoLevelledAndNeverClips]' passed (5.380 seconds).
+Test Case '-[HandyToolsTests.RestSoundsTests testNatureIsWideStereoAndTheHeartSitsInTheMiddle]' started.
