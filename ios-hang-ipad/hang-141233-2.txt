@@ -1,0 +1,69 @@
+Analysis of sampling HandyTools (pid 18862) every 10 milliseconds
+Process:         HandyTools [18862]
+Path:            /Users/USER/Library/Developer/CoreSimulator/Devices/760CA44B-81E9-469B-A521-59C04A04030A/data/Containers/Bundle/Application/7775E337-C2C8-45A7-98D2-5376357513F0/HandyTools.app/HandyTools
+Load Address:    0x104998000
+Identifier:      HandyTools
+Version:         ???
+Code Type:       ARM64
+Platform:        iOS Simulator
+Parent Process:  launchd_sim [1680]
+Target Type:     live task
+
+Date/Time:       2026-12-07 14:12:30.626 +0000
+Launch Time:     2026-12-07 14:12:23.012 +0000
+OS Version:      macOS 27.0.1 (26A434)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         5878K
+Physical footprint (peak):  5878K
+Idle exit:                  untracked
+----
+
+Call graph:
+    76 Thread_62585   DispatchQueue_1: com.apple.main-thread  (serial)
+      76 start  (in dyld) + 6596  [0x104c39e24]
+        76 dyld4::start(dyld4::KernelArgs*, void*, void*, unsigned long long)::$_1::operator()() const  (in dyld) + 320  [0x104c3aa84]
+          76 dyld4::prepare(dyld4::APIs&, mach_o::UnsafeHeader const*)  (in dyld) + 352  [0x104c3ac00]
+            76 dyld4::prepareSim(dyld4::RuntimeState&, char const*)  (in dyld) + 1380  [0x104c3ca98]
+              76 _dyld_sim_prepare  (in dyld_sim) + 900  [0x104a642c0]
+                76 dyld4::prepare(dyld4::APIs&, mach_o::UnsafeHeader const*)  (in dyld_sim) + 2768  [0x104a64e78]
+                  76 dyld4::APIs::runAllInitializersForMain()  (in dyld_sim) + 92  [0x104a5faf4]
+                    76 dyld4::JustInTimeLoader::runInitializers(dyld4::RuntimeState&) const  (in dyld_sim) + 32  [0x104a7522c]
+                      76 dyld4::Loader::findAndRunAllInitializers(dyld4::RuntimeState&) const  (in dyld_sim) + 180  [0x104a7a890]
+                        76 mach_o::Image::forEachInitializer(void (unsigned int) block_pointer) const  (in dyld_sim) + 180  [0x104a94c40]
+                          76 mach_o::Header::forEachSection(void (mach_o::Header::SectionInfo const&, bool&) block_pointer) const  (in dyld_sim) + 100  [0x104a8fcac]
+                            76 mach_o::Header::forEachLoadCommand(void (mach_o::Header::LoadCommandInfo const&, bool&) block_pointer, mach_o::Error*) const  (in dyld_sim) + 196  [0x104a8c214]
+                              76 invocation function for block in mach_o::Header::forEachSection(void (mach_o::Header::SectionInfo const&, bool&) block_pointer) const  (in dyld_sim) + 128  [0x104a91dbc]
+                                76 mach_o::Header::parse_segment_command<true>(mach_o::Header::LoadCommandInfo const&, unsigned short, void (mach_o::Header::SegmentInfo const&, mach_o::Header::SectionInfo const&) block_pointer, mach_o::Error*) const  (in dyld_sim) + 580  [0x104a8d670]
+                                  76 invocation function for block in mach_o::Image::forEachInitializer(void (unsigned int) block_pointer) const  (in dyld_sim) + 76  [0x104a94cf4]
+                                    76 invocation function for block in dyld4::Loader::findAndRunAllInitializers(dyld4::RuntimeState&) const::$_0::operator()() const  (in dyld_sim) + 252  [0x104a7e93c]
+                                      76 libSystem_initializer  (in libSystem.B.dylib) + 300  [0x25cae6194]
+                                        76 libdispatch_init  (in libdispatch.dylib) + 376  [0x1e64519cc]
+                                          76 _os_object_init  (in libdispatch.dylib) + 20  [0x1e641c1c8]
+                                            76 _objc_init  (in libobjc.A.dylib) + 728  [0x1c007b87c]
+                                              76 _dyld_objc_register_callbacks  (in libdyld.dylib) + 72  [0x1c00961a0]
+                                                76 dyld4::RuntimeState::setObjCNotifiers(dyld4::ReadOnlyCallback<void (*)(char const*, mach_header const*)>, dyld4::ReadOnlyCallback<void (*)(mach_header const*, void*, mach_header const*, void const*)>, dyld4::ReadOnlyCallback<void (*)(_dyld_objc_notify_mapped_info const*)>, dyld4::ReadOnlyCallback<void (*)(unsigned int, _dyld_objc_notify_mapped_info const*, void (unsigned int) block_pointer)>)  (in dyld_sim) + 176  [0x104a70438]
+                                                  76 dyld4::RuntimeLocks::withLoadersReadLock(void () block_pointer)  (in dyld_sim) + 60  [0x104a6afdc]
+                                                    76 invocation function for block in dyld4::RuntimeState::setObjCNotifiers(dyld4::ReadOnlyCallback<void (*)(char const*, mach_header const*)>, dyld4::ReadOnlyCallback<void (*)(mach_header const*, void*, mach_header const*, void const*)>, dyld4::ReadOnlyCallback<void (*)(_dyld_objc_notify_mapped_info const*)>, dyld4::ReadOnlyCallback<void (*)(unsigned int, _dyld_objc_notify_mapped_info const*, void (unsigned int) block_pointer)>)::$_0::operator()() const  (in dyld_sim) + 804  [0x104a715c0]
+                                                      76 map_images  (in libobjc.A.dylib) + 72  [0x1c0060d84]
+                                                        33 map_images_nolock  (in libobjc.A.dylib) + 2528  [0x1c007a1d8]
+                                                        + 33 __sel_registerName(char const*, bool, bool)  (in libobjc.A.dylib) + 44  [0x1c0077618]
+                                                        +   33 dyld4::APIs::_dyld_get_objc_selector(char const*)  (in dyld_sim) + 52  [0x104a5e264]
+                                                        +     27 objc::StringHashTable::tryGetIndex(char const*) const  (in dyld_sim) + 128,100  [0x104a609fc,0x104a609e0]
+                                                        +     6 objc::StringHashTable::tryGetIndex(char const*) const  (in dyld_sim) + 148  [0x104a60a10]
+                                                        +       6 strcmp  (in dyld_sim) + 4  [0x104a83640]
+                                                        26 map_images_nolock  (in libobjc.A.dylib) + 2796  [0x1c007a2e4]
+                                                        + 26 readClass(objc_class*, bool, bool)  (in libobjc.A.dylib) + 48,84,...  [0x1c0060268,0x1c006028c,...]
+                                                        17 map_images_nolock  (in libobjc.A.dylib) + 2780  [0x1c007a2d4]
+
+Total number in stack (recursive counted multiple, when >=5):
+
+Sort by top of stack, same collapsed (when >= 5):
+        objc::StringHashTable::tryGetIndex(char const*) const  (in dyld_sim)        27
+        readClass(objc_class*, bool, bool)  (in libobjc.A.dylib)        26
+        map_images_nolock  (in libobjc.A.dylib)        17
+        strcmp  (in dyld_sim)        6
+
+Binary images description not available
+
