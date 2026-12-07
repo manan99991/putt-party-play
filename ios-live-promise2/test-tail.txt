@@ -1,40 +1,40 @@
-    t =    97.60s Find the "chevron.left" Button
-    t =    97.61s Waiting 5.0s for "table-show-all" Button to exist
-    t =    98.64s     Checking `Expect predicate `existsNoRetry == 1` for object "table-show-all" Button`
-    t =    98.64s         Checking existence of `"table-show-all" Button`
-    t =    98.68s Tap "table-show-all" Button
-    t =    98.68s     Wait for com.tenzy.toolkit to idle
-    t =    98.68s     Find the "table-show-all" Button
-    t =    98.70s     Check for interrupting elements affecting "table-show-all" Button
-    t =    98.72s     Synthesize event
-    t =    99.02s     Wait for com.tenzy.toolkit to idle
-    t =    99.02s Waiting 5.0s for "$64" StaticText to exist
-    t =   100.04s     Checking `Expect predicate `existsNoRetry == 1` for object "$64" StaticText`
-    t =   100.04s         Checking existence of `"$64" StaticText`
-    t =   100.13s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testTableResultStaysOnScreenThroughTheShareSheet]' passed (100.430 seconds).
+    t =   102.13s Checking existence of `"chevron.left" Button`
+    t =   102.14s Find the "chevron.left" Button
+    t =   102.16s Checking existence of `"table-xlsx" Button`
+    t =   102.18s Find the "table-xlsx" Button
+    t =   102.22s Checking existence of `"table-finish" Any`
+    t =   102.25s Checking existence of `"table-grid" StaticText`
+    t =   102.29s Checking existence of `"table-finish" Any`
+    t =   102.32s Checking existence of `"table-grid" StaticText`
+    t =   102.36s Checking existence of `"table-xlsx" Button`
+    t =   102.37s Find the "table-xlsx" Button
+    t =   102.40s Checking existence of `"chevron.left" Button`
+    t =   102.41s Find the "chevron.left" Button
+    t =   102.42s Waiting 5.0s for "table-show-all" Button to exist
+    t =   103.45s     Checking `Expect predicate `existsNoRetry == 1` for object "table-show-all" Button`
+    t =   103.45s         Checking existence of `"table-show-all" Button`
+    t =   103.48s Tap "table-show-all" Button
+    t =   103.48s     Wait for com.tenzy.toolkit to idle
+    t =   103.48s     Find the "table-show-all" Button
+    t =   103.50s     Check for interrupting elements affecting "table-show-all" Button
+    t =   103.53s     Synthesize event
+    t =   103.82s     Wait for com.tenzy.toolkit to idle
+    t =   103.82s Waiting 5.0s for "$64" StaticText to exist
+    t =   104.85s     Checking `Expect predicate `existsNoRetry == 1` for object "$64" StaticText`
+    t =   104.85s         Checking existence of `"$64" StaticText`
+    t =   104.89s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testTableResultStaysOnScreenThroughTheShareSheet]' passed (105.181 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testTextToolsFinishOnTheTextScreen]' started.
-    t =     0.00s Start Test at 2026-12-07 01:51:07.219
-    t =     0.03s Set Up
-    t =     0.04s Open com.tenzy.toolkit
-    t =     0.04s     Launch com.tenzy.toolkit
-    t =     0.04s         Terminate com.tenzy.toolkit:43787
-2026-12-07 01:51:08.345 xcodebuild[40226:5322423] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 01:51:08.345 xcodebuild[40226:5322423] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     1.55s         Setting up automation session
-    t =     5.57s         Wait for com.tenzy.toolkit to idle
-    t =     9.75s Waiting 60.0s for "text-finish" Any to exist
-    t =    10.81s     Checking `Expect predicate `existsNoRetry == 1` for object "text-finish" Any`
-    t =    10.81s         Checking existence of `"text-finish" Any`
-    t =    11.00s         Capturing element debug description
-    t =    11.83s     Checking `Expect predicate `existsNoRetry == 1` for object "text-finish" Any`
-    t =    11.83s         Checking existence of `"text-finish" Any`
-    t =    11.86s Checking existence of `"text-shorter" Any`
-    t =    11.89s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testTextToolsFinishOnTheTextScreen]' passed (12.100 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testVideoToolsCheckTheirPromiseOnTheFile]' started.
-    t =     0.00s Start Test at 2026-12-07 01:51:19.320
+    t =     0.00s Start Test at 2026-12-07 03:25:23.948
     t =     0.02s Set Up
     t =     0.02s Open com.tenzy.toolkit
     t =     0.02s     Launch com.tenzy.toolkit
-    t =     0.02s         Terminate com.tenzy.toolkit:45145
+    t =     0.02s         Terminate com.tenzy.toolkit:38812
+2026-12-07 03:25:25.065 xcodebuild[30148:5615556] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 03:25:25.065 xcodebuild[30148:5615556] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.54s         Setting up automation session
+    t =     6.07s         Wait for com.tenzy.toolkit to idle
+    t =    10.18s Waiting 60.0s for "text-finish" Any to exist
+    t =    11.23s     Checking `Expect predicate `existsNoRetry == 1` for object "text-finish" Any`
+    t =    11.23s         Checking existence of `"text-finish" Any`
+    t =    11.48s         Capturing element debug description
