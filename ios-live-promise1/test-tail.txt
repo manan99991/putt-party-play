@@ -1,40 +1,40 @@
-    t =   109.21s     Synthesize event
-    t =   109.58s     Wait for com.tenzy.toolkit to idle
-    t =   110.35s Waiting 10.0s for "smartcard-name" TextField to exist
-    t =   111.43s     Checking `Expect predicate `existsNoRetry == 1` for object "smartcard-name" TextField`
-    t =   111.43s         Checking existence of `"smartcard-name" TextField`
-    t =   111.47s Find the "smartcard-name" TextField
-    t =   111.49s Checking existence of `StaticText (First Match)`
-    t =   111.51s Checking existence of `StaticText (First Match)`
-    t =   111.54s Tap "smartcards-save" Any
-    t =   111.54s     Wait for com.tenzy.toolkit to idle
-    t =   111.54s     Find the "smartcards-save" Any
-    t =   111.58s     Check for interrupting elements affecting "smartcards-save" Button
-    t =   111.68s     Synthesize event
-    t =   111.99s     Wait for com.tenzy.toolkit to idle
-    t =   112.00s Tap "Today's business cards" StaticText
-    t =   112.00s     Wait for com.tenzy.toolkit to idle
-    t =   112.01s     Find the "Today's business cards" StaticText
-    t =   112.73s     Check for interrupting elements affecting "Today's business cards" StaticText
-    t =   113.11s     Synthesize event
-    t =   113.42s     Wait for com.tenzy.toolkit to idle
-    t =   113.43s Waiting 15.0s for StaticText (First Match) to exist
-    t =   114.50s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
-    t =   114.50s         Checking existence of `StaticText (First Match)`
-    t =   114.52s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' passed (116.442 seconds).
-Test Suite 'PromiseTests' passed at 2026-12-06 22:53:00.652.
-	 Executed 1 test, with 0 failures (0 unexpected) in 116.442 (116.480) seconds
-Test Suite 'HandyToolsUITests.xctest' passed at 2026-12-06 22:53:00.653.
-	 Executed 1 test, with 0 failures (0 unexpected) in 116.442 (116.482) seconds
-Test Suite 'Selected tests' passed at 2026-12-06 22:53:00.654.
-	 Executed 1 test, with 0 failures (0 unexpected) in 116.442 (116.496) seconds
-2026-12-06 22:54:35.944 xcodebuild[41643:123293] [MT] IDETestOperationsObserverDebug: 254.277 elapsed -- Testing started completed.
-2026-12-06 22:54:35.944 xcodebuild[41643:123293] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-06 22:54:35.944 xcodebuild[41643:123293] [MT] IDETestOperationsObserverDebug: 254.277 sec, +254.277 sec -- end
-
-Test session results, code coverage, and logs:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
-
-** TEST EXECUTE SUCCEEDED **
-
+    t =    13.32s     Find the Button (First Match)
+    t =    13.35s     Check for interrupting elements affecting "fun-looks" Button
+    t =    13.50s     Synthesize event
+    t =    13.70s         Scroll element to visible
+    t =    13.71s         Find the "fun-looks" Button
+    t =    13.89s         Computed hit point {169.66666412353516, 705.16665649414062} after scrolling to visible
+    t =    14.18s     Wait for com.tenzy.toolkit to idle
+    t =    14.20s Checking existence of `"fun-finish" Any`
+    t =    14.23s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' passed (14.752 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling]' started.
+    t =     0.00s Start Test at 2026-12-07 00:28:12.061
+    t =     0.03s Set Up
+    t =     0.03s Open com.tenzy.toolkit
+    t =     0.03s     Launch com.tenzy.toolkit
+    t =     0.03s         Terminate com.tenzy.toolkit:15116
+2026-12-07 00:28:13.110 xcodebuild[3432:16629] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 00:28:13.110 xcodebuild[3432:16629] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.73s         Setting up automation session
+    t =     7.04s         Wait for com.tenzy.toolkit to idle
+    t =    10.11s Waiting 25.0s for "describe-field" Any to exist
+    t =    11.17s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
+    t =    11.17s         Checking existence of `"describe-field" Any`
+    t =    11.43s Waiting 10.0s for "home-autoruns" Any to exist
+    t =    12.49s     Checking `Expect predicate `existsNoRetry == 1` for object "home-autoruns" Any`
+    t =    12.49s         Checking existence of `"home-autoruns" Any`
+    t =    12.61s Find the Window (First Match)
+    t =    12.69s Find the "home-autoruns" Any
+    t =    12.98s Find the "home-autoruns" Button
+    t =    13.05s Find the "home-autoruns" Button
+    t =    13.32s Find the "describe-field" Any
+    t =    13.39s Checking existence of `"fitsteps" Any`
+    t =    13.42s Find the "fitsteps" Any
+DIAG| home before swipe: card (20.0, 692.3333333333334, 362.0, 70.0) top (58.666666666666664, 156.33333333333331, 209.33333333333334, 20.00000000000003) window (0.0, 0.0, 402.0, 874.0) fit step=3 scale=nil natural=708 shown=708 room=725 refits=0
+    t =    13.44s Find the "home-autoruns" Button
+    t =    13.51s Swipe up Target Application 'com.tenzy.toolkit'
+    t =    13.51s     Wait for com.tenzy.toolkit to idle
+    t =    13.52s     Find the Target Application 'com.tenzy.toolkit'
+    t =    13.57s     Check for interrupting elements affecting "Tenzy" Application
+    t =    13.64s     Synthesize event
