@@ -1,0 +1,1 @@
+SLOW| main thread busy at 23:11:29 (sample 7): 95% busy in: closure #6 in closure #11 in ChainRunView.runBody.getter | ChainRunView.feedSample() | closure #6 in ChainRunView.feedSample() | static SampleAssets.paper(for:)
