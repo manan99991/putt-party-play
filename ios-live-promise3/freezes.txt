@@ -1,0 +1,1 @@
+SLOW| main thread busy at 12:20:10 (sample 1): 92% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance CameraButton<A> | protocol witness for static View._makeView(view:inputs:) in conformance SmartPhotoPicker | protocol witness for View.body.getter in conformance BuilderView | BuilderView.body.getter
