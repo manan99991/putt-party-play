@@ -1,0 +1,1 @@
+SLOW| main thread busy at 09:32:39 (sample 1): 75% busy in: closure #5 in BuilderView.homeBody.getter | BuilderView.loadForYou() | static ForYou.cards(_:hidden:off:cal:)
