@@ -47,7 +47,7 @@ for l in blk.split('\n'):
 ours=0
 for l in blk.split('\n'):
     mm=re.match(r'^[\s+!:|]*(\d+) (.+?)\s+\(in HandyTools[^)]*\)',l)
-    if mm and not re.search(r'thunk|partial apply|\$main|entry_point|App\.main|merged |protocol witness|\.body\.getter|_makeView',mm.group(2)):
+    if mm and not re.search(r'thunk|partial apply|\$main|entry_point|executor_main|App\.main|merged |protocol witness|\.body\.getter|_makeView',mm.group(2)):
         ours=max(ours,int(mm.group(1)))
 if total>0 and ours>=total*0.9: idle=0
 if total<=0 or idle>=total*0.5: sys.exit(1)
@@ -79,12 +79,17 @@ for l in blk.split('\n'):
     mm=re.match(r'^[\s+!:|]*(\d+) (.+?)\s+\(in HandyTools[^)]*\)',l)
     if not mm: continue
     name=mm.group(2)
-    if re.search(r'thunk|partial apply|\$main|entry_point|App\.main|merged ',name): continue
+    if re.search(r'thunk|partial apply|\$main|entry_point|executor_main|App\.main|merged ',name): continue
     c[name]=max(c[name],int(mm.group(1)))
 top=[k for k,_ in sorted(c.items(),key=lambda kv:-kv[1])][:4]
 # 7 Dec: on a loaded cloud Mac the simulator was still starting the app 11 s after launch (dyld, UIKit building its
 # keyboard-shortcut menu, Swift's first protocol lookups) with no Tenzy code on the stack, and that failed a run whose
 # tests had all passed. Busy with no app code in the first 30 s is start-up; anything with app code still counts.
+# 7 Dec (run 47881019001, quick, every test passed): 18-29 s after a launch on a loaded cloud Mac the debug build's
+# loader (__debug_blank_executor_main → dlsym) and then the first screen held the main thread, with our code in 1 of 49
+# samples. In the first 45 s, busy with our code in under a fifth of it is the app still starting.
+if a and b and (b-a).total_seconds()<45 and (not c or max(c.values())<busy*0.2):
+    print("TEST|cold start in the simulator (loader and first screen, little app code), not app code"); sys.exit(0)
 if not top and a and b and (b-a).total_seconds()<30:
     print("TEST|cold start in the simulator (no app code on the main thread), not app code"); sys.exit(0)
 # 7 Dec (smoke): 7 s after launch the system was building the app's menus (LaunchServices), and the only app frames
