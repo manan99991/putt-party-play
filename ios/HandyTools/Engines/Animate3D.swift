@@ -984,9 +984,9 @@ final class Stage3D {
             n.position = SCNVector3(r * cos(a), Float(h / 2) + r * sin(a) * 0.8, 2 - rnd() * (Float(images.count) * gap + 4))
             tunnel.addChildNode(n)
         }
-        let travel = SCNLight(); travel.type = .omni; travel.intensity = 1100; travel.color = UIColor(red: 1, green: 0.96, blue: 0.9, alpha: 1)
+        let travel = SCNLight(); travel.type = .omni; travel.intensity = 260; travel.color = UIColor(red: 1, green: 0.96, blue: 0.9, alpha: 1)
         travel.attenuationStartDistance = 2; travel.attenuationEndDistance = 9
-        let lamp = SCNNode(); lamp.light = travel; lamp.position = SCNVector3(-0.8, 1.2, 0.5); camera.addChildNode(lamp)
+        let lamp = SCNNode(); lamp.light = travel; lamp.position = SCNVector3(-1.4, 1.6, 1.2); camera.addChildNode(lamp)
         camera.camera?.fieldOfView = 40
         camera.camera?.motionBlurIntensity = style == .whoosh ? 0.6 : 0.3
         camera.camera?.wantsDepthOfField = false
@@ -1185,8 +1185,9 @@ final class Stage3D {
                 return heart.contains(CGPoint(x: x, y: y)) ? -1 : 0
             })
             if v > 0 && v < 1 {
-                let glow = SCNMaterial(); glow.lightingModel = .constant; glow.diffuse.contents = UIColor.black
-                glow.emission.contents = style == .heart ? UIColor(red: 1, green: 0.35, blue: 0.5, alpha: 1) : UIColor(red: 1, green: 0.85, blue: 0.55, alpha: 1)
+                let glow = SCNMaterial(); glow.lightingModel = .constant
+                let rimColor = style == .heart ? UIColor(red: 1, green: 0.42, blue: 0.62, alpha: 1) : UIColor(red: 1, green: 0.88, blue: 0.6, alpha: 1)
+                glow.diffuse.contents = rimColor; glow.emission.contents = rimColor
                 let rim: SCNNode
                 if style == .iris {
                     let tor = SCNTorus(ringRadius: CGFloat(scale * 0.5), pipeRadius: 0.018); tor.materials = [glow]
@@ -1202,7 +1203,7 @@ final class Stage3D {
                         for _ in 0..<18 { let m = (lo + hi) / 2; if unit.contains(CGPoint(x: cos(th) * m, y: sin(th) * m)) { lo = m } else { hi = m } }
                         pts.append(SCNVector3(Float(cos(th) * lo) * scale, Float(sin(th) * lo) * scale, 0))
                     }
-                    rim = SCNNode(geometry: Stage3D.ribbon(pts, width: 0.035, material: glow))
+                    rim = SCNNode(geometry: Stage3D.ribbon(pts, width: 0.05, material: glow))
                     rim.position = SCNVector3(0, h / 2 + 0.02 - 0.02 * h, 0.03)
                 }
                 cardB.addChildNode(rim)
@@ -1273,11 +1274,9 @@ final class Stage3D {
         if v > 0 && v < 1 {
             let bar = SCNBox(width: cw + 0.2, height: 0.02, length: 0.05, chamferRadius: 0.01)
             let gm = SCNMaterial(); gm.lightingModel = .constant; gm.diffuse.contents = UIColor.black
-            gm.emission.contents = UIColor(red: 0.75, green: 1, blue: 0.85, alpha: 1); bar.materials = [gm]
+            gm.emission.contents = UIColor(red: 0.75, green: 1, blue: 0.85, alpha: 1); gm.diffuse.contents = UIColor(red: 0.75, green: 1, blue: 0.85, alpha: 1)
+            bar.materials = [gm]
             let bn = SCNNode(geometry: bar); bn.position = SCNVector3(0, 0.13, -h / 2 + barV * h)
-            let light = SCNLight(); light.type = .omni; light.color = UIColor(red: 0.7, green: 1, blue: 0.85, alpha: 1); light.intensity = 450
-            light.attenuationStartDistance = 0.05; light.attenuationEndDistance = 0.9
-            bn.light = light
             bed.addChildNode(bn)
         }
         let vfov = 34.0 * Double.pi / 180
