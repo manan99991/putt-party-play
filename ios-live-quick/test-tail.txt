@@ -1,40 +1,40 @@
-2026-12-07 20:52:17.809361+0000 HandyTools[4464:143839] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:17.809477+0000 HandyTools[4464:143839] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:17.821651+0000 HandyTools[4464:143846] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:17.821754+0000 HandyTools[4464:143846] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:17.842444+0000 HandyTools[4464:143855] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:17.842692+0000 HandyTools[4464:143855] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:17.865376+0000 HandyTools[4464:143862] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:17.865532+0000 HandyTools[4464:143862] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:17.888867+0000 HandyTools[4464:143869] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:17.889157+0000 HandyTools[4464:143869] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:17.914048+0000 HandyTools[4464:143882] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:17.914169+0000 HandyTools[4464:143882] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:17.935611+0000 HandyTools[4464:143891] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:17.935908+0000 HandyTools[4464:143891] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:17.956356+0000 HandyTools[4464:143900] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:17.956497+0000 HandyTools[4464:143900] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:17.974516+0000 HandyTools[4464:143907] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:17.974640+0000 HandyTools[4464:143907] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:17.993647+0000 HandyTools[4464:143915] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:17.993763+0000 HandyTools[4464:143915] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:18.011907+0000 HandyTools[4464:143922] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:18.012024+0000 HandyTools[4464:143922] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:18.016641+0000 HandyTools[4464:143929] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:18.016748+0000 HandyTools[4464:143929] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:18.024780+0000 HandyTools[4464:143936] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:18.024892+0000 HandyTools[4464:143936] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:18.030930+0000 HandyTools[4464:143943] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:18.031043+0000 HandyTools[4464:143943] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:18.038947+0000 HandyTools[4464:143950] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:18.039069+0000 HandyTools[4464:143950] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:18.050488+0000 HandyTools[4464:143957] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:18.050692+0000 HandyTools[4464:143957] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:18.519693+0000 HandyTools[4464:139576] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 20:52:18.523453+0000 HandyTools[4464:139576] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 20:52:19.677312+0000 HandyTools[4464:142953] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 20:52:19.677979+0000 HandyTools[4464:142953] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 20:52:19.678691+0000 HandyTools[4464:142953] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 20:52:19.679864+0000 HandyTools[4464:142953] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:19.679975+0000 HandyTools[4464:142953] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 20:52:19.680759+0000 HandyTools[4464:142953] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+    t =    21.04s     Wait for com.tenzy.toolkit to idle
+    t =    21.10s Checking existence of `"celebrate-preview" Any`
+    t =    23.56s Checking existence of `"celebrate-preview" Any`
+    t =    25.71s Checking existence of `"celebrate-preview" Any`
+    t =    27.87s Checking existence of `"celebrate-preview" Any`
+    t =    28.02s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testCelebrateRecordsAClip]' passed (29.394 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testFitUnderALimitTakesAPhoto]' started.
+    t =     0.00s Start Test at 2026-12-07 21:02:04.602
+    t =     0.05s Set Up
+    t =     0.05s Open com.tenzy.toolkit
+    t =     0.05s     Launch com.tenzy.toolkit
+    t =     0.05s         Terminate com.tenzy.toolkit:74620
+2026-12-07 21:02:05.687 xcodebuild[2976:14940] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:02:05.687 xcodebuild[2976:14940] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     3.14s         Setting up automation session
+    t =    12.85s         Wait for com.tenzy.toolkit to idle
+    t =    17.39s Waiting 30.0s for "tool-camera" Button to exist
+    t =    18.42s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-camera" Button`
+    t =    18.42s         Checking existence of `"tool-camera" Button`
+    t =    19.13s Checking existence of `"tool-camera" Button`
+    t =    19.20s Find the "tool-camera" Button
+    t =    20.48s Tap "tool-camera" Button
+    t =    20.48s     Wait for com.tenzy.toolkit to idle
+    t =    20.49s     Find the "tool-camera" Button
+    t =    20.52s     Check for interrupting elements affecting "tool-camera" Button
+    t =    20.65s     Synthesize event
+    t =    20.97s     Wait for com.tenzy.toolkit to idle
+    t =    21.41s Checking existence of `Button (First Match)`
+    t =    21.66s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testFitUnderALimitTakesAPhoto]' passed (22.384 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]' started.
+    t =     0.00s Start Test at 2026-12-07 21:02:26.987
+    t =     0.03s Set Up
+    t =     0.04s Open com.tenzy.toolkit
+    t =     0.04s     Launch com.tenzy.toolkit
+    t =     0.04s         Terminate com.tenzy.toolkit:75481
+2026-12-07 21:02:28.047 xcodebuild[2976:14940] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:02:28.048 xcodebuild[2976:14940] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.28s         Setting up automation session
