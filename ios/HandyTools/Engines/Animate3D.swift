@@ -824,6 +824,11 @@ final class Stage3D {
     /** The subject cut out (nil when Vision finds none) and the background with the subject's place softly filled. */
     private static func split(_ img: UIImage) -> (fg: UIImage?, bg: UIImage) {
         guard let cg = img.cgImage else { return (nil, img) }
+        #if targetEnvironment(simulator)
+        // The simulator's GPU stops on Vision's subject request (an unsupported one-channel sRGB format): there the
+        // photo stays one layer. Real iPhones lift the subject.
+        return (nil, img)
+        #endif
         let req = VNGenerateForegroundInstanceMaskRequest()
         let handler = VNImageRequestHandler(cgImage: cg)
         guard (try? handler.perform([req])) != nil, let r = req.results?.first,
