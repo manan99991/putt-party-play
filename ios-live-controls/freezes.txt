@@ -1,0 +1,1 @@
+SLOW| main thread busy at 13:15:52 (sample 4): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance HomeView | protocol witness for App.body.getter in conformance TenzyApp | TenzyApp.body.getter | __swift_instantiateConcreteTypeFromMangledNameV2
