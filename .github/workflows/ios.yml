@@ -3,7 +3,7 @@ name: iOS
 on:
   push:
     branches: [handytools]
-    paths: ["ios/**", ".github/workflows/ios.yml"]
+    paths: ["ios/**", ".github/workflows/ios.yml", ".github/tools/**"]   # 7 Dec: the freeze watcher lives in .github/tools
   workflow_dispatch:
 
 permissions:
