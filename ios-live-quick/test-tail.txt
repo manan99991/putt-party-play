@@ -1,40 +1,40 @@
-    t =   100.37s     Wait for com.tenzy.toolkit to idle
-    t =   106.56s Checking existence of `Button (First Match)`
-    t =   106.65s Find the Button (First Match)
-    t =   106.77s Tap "BackButton" Button
-    t =   106.77s     Wait for com.tenzy.toolkit to idle
-    t =   106.80s     Find the "BackButton" Button
-    t =   106.85s     Check for interrupting elements affecting "BackButton" Button
-    t =   107.02s     Synthesize event
-    t =   107.39s     Wait for com.tenzy.toolkit to idle
-    t =   108.81s Checking existence of `Button (First Match)`
-    t =   108.88s Find the Button (First Match)
-    t =   108.96s Tap "BackButton" Button
-    t =   108.96s     Wait for com.tenzy.toolkit to idle
-    t =   108.97s     Find the "BackButton" Button
-    t =   109.03s     Check for interrupting elements affecting "BackButton" Button
-    t =   109.15s     Synthesize event
-    t =   109.49s     Wait for com.tenzy.toolkit to idle
-<unknown>:0: warning: -[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp] : [Internal] Thread running at User-initiated quality-of-service class waiting on a lower QoS thread running at Default quality-of-service class. Investigate ways to avoid priority inversions
-    t =   110.95s Tear Down
-Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' passed (113.309 seconds).
-Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' started.
-    t =     0.02s Start Test at 2026-12-07 19:12:31.625
-    t =     0.26s Set Up
-    t =     0.26s Open com.tenzy.toolkit
-    t =     0.26s     Launch com.tenzy.toolkit
-    t =     0.26s         Terminate com.tenzy.toolkit:93451
-2026-12-07 19:12:33.290 xcodebuild[3383:16680] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 19:12:33.290 xcodebuild[3383:16680] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    14.15s         Setting up automation session
-    t =    31.93s         Wait for com.tenzy.toolkit to idle
-    t =    42.46s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    42.46s Waiting 90.0s for "What would you like to do?" StaticText to exist
-    t =    43.53s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
-    t =    43.54s         Checking existence of `"What would you like to do?" StaticText`
-    t =    50.40s Terminate com.tenzy.toolkit:97429
-    t =    51.50s Open com.tenzy.toolkit
-    t =    51.50s     Launch com.tenzy.toolkit
-2026-12-07 19:13:23.126 xcodebuild[3383:16680] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 19:13:23.127 xcodebuild[3383:16680] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    54.51s         Setting up automation session
+RENDER|dust|11.2 s of video in 28.9 s
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (34.727 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
+2026-12-07 20:24:38.298825+0000 HandyTools[4464:29158] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 20:24:38.303171+0000 HandyTools[4464:29158] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|glitch|8.9 s of video in 22.3 s
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (25.103 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
+2026-12-07 20:25:04.579315+0000 HandyTools[4464:29158] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 20:25:04.582224+0000 HandyTools[4464:29158] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|heart|10.6 s of video in 17.4 s
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (21.447 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
+2026-12-07 20:25:25.545079+0000 HandyTools[4464:28396] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 20:25:25.553007+0000 HandyTools[4464:28396] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|iris|10.1 s of video in 17.2 s
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (20.760 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
+2026-12-07 20:25:52.489822+0000 HandyTools[4464:28202] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 20:25:52.493804+0000 HandyTools[4464:28202] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|kenBurns|10.1 s of video in 20.4 s
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (30.014 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
+2026-12-07 20:26:28.134516+0000 HandyTools[4464:28201] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 20:26:28.149818+0000 HandyTools[4464:28201] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|lightLeak|11.2 s of video in 22.2 s
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (37.491 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
+2026-12-07 20:26:54.708793+0000 HandyTools[4464:37449] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 20:26:54.715602+0000 HandyTools[4464:37449] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|pixelate|10.1 s of video in 19.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (23.899 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
+2026-12-07 20:27:17.254164+0000 HandyTools[4464:29158] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 20:27:17.257066+0000 HandyTools[4464:29158] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|ripple|11.2 s of video in 50.5 s
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' passed (53.464 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' started.
+2026-12-07 20:28:10.434119+0000 HandyTools[4464:28396] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 20:28:10.437266+0000 HandyTools[4464:28396] [] (Fig) signalled err=-12900 at <>:2705
