@@ -183,15 +183,18 @@ enum ForYou {
         if let k = SmartRuns.suggested(toolDays: days, found: [:], on: on, hidden: autorunsPutOff).first(where: SmartRunStore.built.contains) {
             f.autorun = (k, k.habitTools.reduce(into: Set<Int>()) { $0.formUnion(days[$1] ?? []) }.count)
         }
-        if CNContactStore.authorizationStatus(for: .contacts) == .authorized {
+        do {   // 7 Dec: the permission check itself can block on first use, so it runs off the main thread with the count
             f.contactCount = await Task.detached(priority: .utility) { () -> Int? in
+                guard CNContactStore.authorizationStatus(for: .contacts) == .authorized else { return nil }
                 let r = CNContactFetchRequest(keysToFetch: [CNContactIdentifierKey as CNKeyDescriptor])
                 var n = 0
                 do { try CNContactStore().enumerateContacts(with: r) { _, _ in n += 1 } } catch { return nil }
                 return n
             }.value
-            let t = UserDefaults.standard.double(forKey: "contacts.backup.last")
-            f.lastContactsBackup = t > 0 ? Date(timeIntervalSince1970: t) : nil
+            if f.contactCount != nil {
+                let t = UserDefaults.standard.double(forKey: "contacts.backup.last")
+                f.lastContactsBackup = t > 0 ? Date(timeIntervalSince1970: t) : nil
+            }
         }
         return f
     }

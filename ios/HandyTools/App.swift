@@ -1,6 +1,7 @@
 import SwiftUI
 import StoreKit
 import UIKit
+import Contacts
 
 @main
 struct TenzyApp: App {
@@ -26,6 +27,9 @@ struct TenzyApp: App {
         SmartRunWorker.registerBackground()   // smart autoruns: today's receipts and the rest, done ahead of their time
         ScreenshotDemo.seed()                 // store screenshots only (-screenshots -demo)
         MainActor.assumeIsolated { AutoPark.shared.resume() }   // automatic parking, when switched on (also when iPhone relaunches Tenzy for it)
+        // 7 Dec: the first contacts permission check sets up the system's permission cache and can block for seconds
+        // (the hang watch caught Home stuck there). Do that first check now, off the main thread, so later ones are quick.
+        Task.detached(priority: .utility) { _ = CNContactStore.authorizationStatus(for: .contacts) }
     }
     @Environment(\.scenePhase) private var phase
 

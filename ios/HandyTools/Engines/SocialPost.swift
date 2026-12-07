@@ -221,8 +221,13 @@ enum SocialPost {
                 CGAffineTransform(scaleX: r.width / s.width, y: r.height / s.height).concatenating(CGAffineTransform(translationX: r.minX, y: r.minY))
             }
             let out = CGRect(origin: .zero, size: lay.out)
-            let back = src.clampedToExtent().transformed(by: place(lay.fill))
-                .applyingGaussianBlur(sigma: Double(lay.out.width) * 0.045)
+            // 7 Dec: a ~50 px blur over a full 1080×1920 frame, every frame, starved the phone (and failed the test run).
+            // The background is a soft blur anyway, so it's blurred at a quarter size and scaled back up: same look,
+            // about a sixteenth of the work.
+            let q: CGFloat = 0.25
+            let back = src.clampedToExtent().transformed(by: place(lay.fill).concatenating(CGAffineTransform(scaleX: q, y: q)))
+                .applyingGaussianBlur(sigma: Double(lay.out.width * q) * 0.045)
+                .transformed(by: CGAffineTransform(scaleX: 1 / q, y: 1 / q))
                 .applyingFilter("CIColorControls", parameters: [kCIInputBrightnessKey: -0.12, kCIInputSaturationKey: 1.1])
                 .cropped(to: out)
             let front = src.transformed(by: place(lay.fit))

@@ -67,8 +67,11 @@ enum DailyBrief {
         f.due = await Task.detached(priority: .utility) { () -> [(title: String, date: Date, amount: String?)] in
             SortedStore.readItems().filter { !$0.done }.compactMap { i in i.due.flatMap { $0 <= horizon ? (i.title, $0, i.amount) : nil } }
         }.value
-        if CNContactStore.authorizationStatus(for: .contacts) == .authorized {
+        // 7 Dec: the hang watch caught Home stuck in the contacts permission check itself (its first call sets up the
+        // system's permission cache and can wait on the loader), so that check runs off the main thread too.
+        do {
             f.birthdays = await Task.detached(priority: .utility) { () -> [(name: String, today: Bool)] in
+                guard CNContactStore.authorizationStatus(for: .contacts) == .authorized else { return [] }
                 var out: [(name: String, today: Bool)] = []
                 for (p, date) in ContactBook.upcoming(ContactBook.load().people, now: day, limit: 6, cal: cal) {
                     if cal.isDate(date, inSameDayAs: day) { out.append((p.name, true)) }
