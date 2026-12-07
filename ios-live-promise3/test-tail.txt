@@ -1,40 +1,40 @@
-    t =    21.16s         Capturing element debug description
-    t =    21.64s     Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
-    t =    21.64s         Checking existence of `"seed-done" Any`
-    t =    22.04s         Capturing element debug description
-    t =    22.64s     Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
-    t =    22.64s         Checking existence of `"seed-done" Any`
-    t =    22.98s         Capturing element debug description
-    t =    23.61s     Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
-    t =    23.61s         Checking existence of `"seed-done" Any`
-    t =    23.93s         Capturing element debug description
-    t =    24.64s     Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
-    t =    24.64s         Checking existence of `"seed-done" Any`
-    t =    25.03s         Capturing element debug description
-    t =    25.67s     Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
-    t =    25.67s         Checking existence of `"seed-done" Any`
-    t =    25.98s         Capturing element debug description
-    t =    26.60s     Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
-    t =    26.61s         Checking existence of `"seed-done" Any`
-    t =    26.93s         Capturing element debug description
-    t =    27.64s     Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
-    t =    27.64s         Checking existence of `"seed-done" Any`
-    t =    27.98s         Capturing element debug description
-    t =    28.60s     Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
-    t =    28.60s         Checking existence of `"seed-done" Any`
-    t =    28.98s         Capturing element debug description
-    t =    29.61s     Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
-    t =    29.61s         Checking existence of `"seed-done" Any`
-    t =    29.99s         Capturing element debug description
-    t =    30.61s     Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
-    t =    30.62s         Checking existence of `"seed-done" Any`
-    t =    30.98s         Capturing element debug description
-    t =    31.62s     Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
-    t =    31.62s         Checking existence of `"seed-done" Any`
-    t =    32.01s         Capturing element debug description
-    t =    32.64s     Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
-    t =    32.64s         Checking existence of `"seed-done" Any`
-    t =    32.95s         Capturing element debug description
-    t =    33.66s     Checking `Expect predicate `existsNoRetry == 1` for object "seed-done" Any`
-    t =    33.66s         Checking existence of `"seed-done" Any`
-    t =    34.01s         Capturing element debug description
+    t =    23.72s Swipe up Target Application 'com.tenzy.toolkit'
+    t =    23.72s     Wait for com.tenzy.toolkit to idle
+    t =    23.73s     Find the Target Application 'com.tenzy.toolkit'
+    t =    23.81s     Check for interrupting elements affecting "Tenzy" Application
+    t =    23.90s     Synthesize event
+    t =    24.34s     Wait for com.tenzy.toolkit to idle
+    t =    26.48s Find the "smartrun-test-readyToPost" Button
+    t =    26.68s Swipe up Target Application 'com.tenzy.toolkit'
+    t =    26.68s     Wait for com.tenzy.toolkit to idle
+    t =    26.68s     Find the Target Application 'com.tenzy.toolkit'
+    t =    26.81s     Check for interrupting elements affecting "Tenzy" Application
+    t =    27.23s     Synthesize event
+    t =    27.68s     Wait for com.tenzy.toolkit to idle
+    t =    29.89s Find the "smartrun-test-readyToPost" Button
+    t =    30.06s Tap "smartrun-test-readyToPost" Button
+    t =    30.06s     Wait for com.tenzy.toolkit to idle
+    t =    30.07s     Find the "smartrun-test-readyToPost" Button
+    t =    30.28s     Check for interrupting elements affecting "smartrun-test-readyToPost" Button
+    t =    30.58s     Synthesize event
+    t =    30.92s     Wait for com.tenzy.toolkit to idle
+    t =    30.93s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    31.29s Checking existence of `"smartruns-note" Any`
+    t =    36.58s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    36.88s Checking existence of `"smartruns-note" Any`
+    t =    42.22s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    42.56s Checking existence of `"smartruns-note" Any`
+    t =    47.80s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    48.37s Checking existence of `"smartruns-note" Any`
+    t =    53.73s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    53.95s Checking existence of `"smartruns-note" Any`
+    t =    59.20s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    59.65s Checking existence of `"smartruns-note" Any`
+    t =    64.96s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    65.47s Checking existence of `"smartruns-note" Any`
+    t =    70.92s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    71.29s Checking existence of `"smartruns-note" Any`
+    t =    76.61s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    76.96s Checking existence of `"smartruns-note" Any`
+    t =    82.29s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    82.54s Checking existence of `"smartruns-note" Any`
