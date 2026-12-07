@@ -72,6 +72,11 @@ for l in blk.split('\n'):
     if re.search(r'thunk|partial apply|\$main|entry_point|App\.main|merged ',name): continue
     c[name]=max(c[name],int(mm.group(1)))
 top=[k for k,_ in sorted(c.items(),key=lambda kv:-kv[1])][:4]
+# 7 Dec: on a loaded cloud Mac the simulator was still starting the app 11 s after launch (dyld, UIKit building its
+# keyboard-shortcut menu, Swift's first protocol lookups) with no Tenzy code on the stack, and that failed a run whose
+# tests had all passed. Busy with no app code in the first 30 s is start-up; anything with app code still counts.
+if not top and a and b and (b-a).total_seconds()<30:
+    print("TEST|cold start in the simulator (no app code on the main thread), not app code"); sys.exit(0)
 # 5 Dec: a frozen main thread never gets back to waiting for input. One that still waits for input part of each
 # second is answering taps (the test tool tapping fast keeps it ~60% busy) — a stutter worth reading, not a freeze.
 hot="HOT|" if busy>=total*0.9 else ""

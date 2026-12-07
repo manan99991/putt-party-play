@@ -1,4 +1,5 @@
 import XCTest
+import AVFoundation
 @testable import HandyTools
 
 /// Sleep sounds: every sound is real stereo, levelled, never clips, and actually sounds like what it says —
@@ -132,5 +133,28 @@ final class RestSoundsTests: XCTestCase {
         XCTAssertEqual(NoisePlayer.decode("x,99:0.5,4:2.0,4:0.3,11:0.5,13:0.5,1:0.5").map(\.kind), [.rain, .campfire, .train])
         XCTAssertEqual(NoisePlayer.decode("4:2.0").first?.level, 1)
         XCTAssertTrue(NoisePlayer.decode("").isEmpty)
+    }
+
+    /// 7 Dec: the engine now starts off the main thread. A Stop tapped while it's still starting must win, and a plain
+    /// start must still end up playing — without the tap ever waiting on the audio session.
+    @MainActor func testStopDuringStartWinsAndStartStillPlays() {
+        let p = NoisePlayer()
+        p.toggle(.brown)
+        p.stop()
+        let settle = expectation(description: "settle")
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { settle.fulfill() }
+        wait(for: [settle], timeout: 5)
+        XCTAssertFalse(p.playing, "a Stop tapped while starting must leave it stopped")
+
+        let t0 = Date()
+        p.playPause()
+        XCTAssertLessThan(Date().timeIntervalSince(t0), 0.05, "starting must not hold up the tap")
+        let on = expectation(description: "on")
+        func poll(_ n: Int) { if p.playing || n == 0 { on.fulfill() } else { DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { poll(n - 1) } } }
+        poll(50)
+        wait(for: [on], timeout: 8)
+        // A simulator with no audio output can't start the engine; where it can, the start must land.
+        if AVAudioSession.sharedInstance().currentRoute.outputs.isEmpty == false { XCTAssertTrue(p.playing, "a start must end up playing") }
+        p.stop()
     }
 }

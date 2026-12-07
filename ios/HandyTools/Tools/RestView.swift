@@ -436,7 +436,6 @@ private struct RestStars: View {
     }
     private let shared = Shared()
     private let engine = AVAudioEngine()
-    private var node: AVAudioSourceNode?
     private var timer: Task<Void, Never>?
 
     init() { shared.master = Float(volume); sync() }
@@ -504,57 +503,82 @@ private struct RestStars: View {
 
     // MARK: playback
 
+    // 7 Dec: turning the audio session on and starting the engine block for a moment (longer on a busy phone), and they
+    // ran on the main thread, so the first tap on a sound tile froze the screen. They now run on their own queue; the
+    // screen only learns the result. `gen` makes a Stop tapped while starting win over the start that's finishing.
+    private let audioQ = DispatchQueue(label: "tenzy.rest.noise", qos: .userInitiated)
+    private var qNode: AVAudioSourceNode?          // touched only on audioQ
+    private var starting = false
+    private var gen = 0
+
     func start() {
-        if playing || layers.isEmpty { return }
-        let session = AVAudioSession.sharedInstance()
-        // Take over "now playing" (no mixWithOthers) so the sound appears on the Lock Screen and
-        // Control Center with a stop control — otherwise you can't turn it off after walking away.
-        try? session.setCategory(.playback, mode: .default)
-        try? session.setActive(true)
-        let hwRate = engine.outputNode.outputFormat(forBus: 0).sampleRate
-        let rate = hwRate > 0 ? hwRate : 44_100   // hardware can report 0 before the route is ready
-        guard let fmt = AVAudioFormat(standardFormatWithSampleRate: rate, channels: 2) else { return }
-        let sh = shared
-        sh.fade = 1
-        let n = AVAudioSourceNode(format: fmt) { _, _, frames, abl -> OSStatus in
-            let bufs = UnsafeMutableAudioBufferListPointer(abl)
-            guard bufs.count >= 2, let l = bufs[0].mData?.assumingMemoryBound(to: Float.self), let r = bufs[1].mData?.assumingMemoryBound(to: Float.self) else { return noErr }
-            let slots = sh.n
-            // A slot changes sound only once its old sound has faded out.
-            for s in 0..<slots where sh.sounding[s] != sh.kinds[s] && sh.current[s] < 0.0005 {
-                sh.sounding[s] = sh.kinds[s]
-                if sh.kinds[s] >= 0 { sh.states[s].reset() }
-            }
-            let g = sh.master * sh.fade
-            for i in 0..<Int(frames) {
-                var L: Float = 0, R: Float = 0
-                for s in 0..<slots {
-                    let playingKind = sh.sounding[s]
-                    guard playingKind >= 0, let k = NoiseSynth.Kind(rawValue: Int(playingKind)) else { continue }
-                    let target: Float = sh.kinds[s] == playingKind ? sh.gains[s] : 0
-                    sh.current[s] += (target - sh.current[s]) * 0.0004        // ~50 ms glide: no clicks
-                    let f = sh.states[s].frame(k, sampleRate: rate)
-                    L += f.0 * sh.current[s]; R += f.1 * sh.current[s]
+        if playing || starting || layers.isEmpty { return }
+        starting = true
+        let g = gen
+        let sh = shared, engine = engine
+        audioQ.async { [weak self] in
+            let session = AVAudioSession.sharedInstance()
+            // Take over "now playing" (no mixWithOthers) so the sound appears on the Lock Screen and
+            // Control Center with a stop control — otherwise you can't turn it off after walking away.
+            try? session.setCategory(.playback, mode: .default)
+            try? session.setActive(true)
+            let hwRate = engine.outputNode.outputFormat(forBus: 0).sampleRate
+            let rate = hwRate > 0 ? hwRate : 44_100   // hardware can report 0 before the route is ready
+            var running = false
+            if let fmt = AVAudioFormat(standardFormatWithSampleRate: rate, channels: 2) {
+                sh.fade = 1
+                let n = AVAudioSourceNode(format: fmt) { _, _, frames, abl -> OSStatus in
+                    let bufs = UnsafeMutableAudioBufferListPointer(abl)
+                    guard bufs.count >= 2, let l = bufs[0].mData?.assumingMemoryBound(to: Float.self), let r = bufs[1].mData?.assumingMemoryBound(to: Float.self) else { return noErr }
+                    let slots = sh.n
+                    // A slot changes sound only once its old sound has faded out.
+                    for s in 0..<slots where sh.sounding[s] != sh.kinds[s] && sh.current[s] < 0.0005 {
+                        sh.sounding[s] = sh.kinds[s]
+                        if sh.kinds[s] >= 0 { sh.states[s].reset() }
+                    }
+                    let g = sh.master * sh.fade
+                    for i in 0..<Int(frames) {
+                        var L: Float = 0, R: Float = 0
+                        for s in 0..<slots {
+                            let playingKind = sh.sounding[s]
+                            guard playingKind >= 0, let k = NoiseSynth.Kind(rawValue: Int(playingKind)) else { continue }
+                            let target: Float = sh.kinds[s] == playingKind ? sh.gains[s] : 0
+                            sh.current[s] += (target - sh.current[s]) * 0.0004        // ~50 ms glide: no clicks
+                            let f = sh.states[s].frame(k, sampleRate: rate)
+                            L += f.0 * sh.current[s]; R += f.1 * sh.current[s]
+                        }
+                        l[i] = tanhf(L) * g; r[i] = tanhf(R) * g
+                    }
+                    return noErr
                 }
-                l[i] = tanhf(L) * g; r[i] = tanhf(R) * g
+                engine.attach(n); engine.connect(n, to: engine.mainMixerNode, format: fmt)
+                self?.qNode = n
+                try? engine.start()
+                running = engine.isRunning
             }
-            return noErr
+            DispatchQueue.main.async {
+                guard let self else { return }
+                self.starting = false
+                guard g == self.gen else { return }        // stopped while starting: stop() already undid it
+                self.playing = running
+                if running { self.wireRemoteCommands(); self.updateNowPlaying() }
+                if running && self.timerMinutes > 0 { self.setTimer(minutes: self.timerMinutes) }
+            }
         }
-        engine.attach(n); engine.connect(n, to: engine.mainMixerNode, format: fmt); node = n
-        try? engine.start()
-        playing = engine.isRunning
-        if playing { wireRemoteCommands(); updateNowPlaying() }
-        if timerMinutes > 0 { setTimer(minutes: timerMinutes) }
     }
 
     func stop() {
+        gen += 1
         timer?.cancel(); timer = nil; remaining = nil
-        engine.stop(); if let n = node { engine.detach(n); node = nil }
-        // start the next play fresh: every slot fades in from silence
-        for s in 0..<shared.n { shared.sounding[s] = -1; shared.current[s] = 0 }
         playing = false
         MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
-        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        let engine = engine, sh = shared
+        audioQ.async { [weak self] in
+            engine.stop(); if let n = self?.qNode { engine.detach(n); self?.qNode = nil }
+            // start the next play fresh (once the audio thread has stopped): every slot fades in from silence
+            for s in 0..<sh.n { sh.sounding[s] = -1; sh.current[s] = 0 }
+            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        }
     }
 
     // MARK: Lock Screen / Control Center
