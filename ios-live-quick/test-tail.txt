@@ -1,40 +1,40 @@
-    t =    35.41s     Wait for com.tenzy.toolkit to idle
-    t =    35.42s     Find the "reel-style-party" Button
-    t =    35.46s     Check for interrupting elements affecting "reel-style-party" Button
-    t =    35.53s     Synthesize event
-    t =    35.83s     Wait for com.tenzy.toolkit to idle
-    t =    35.84s Waiting 30.0s for "reel-make" Button to exist
-    t =    36.90s     Checking `Expect predicate `existsNoRetry == 1` for object "reel-make" Button`
-    t =    36.90s         Checking existence of `"reel-make" Button`
-    t =    36.93s Checking existence of `"reel-make" Button`
-    t =    36.96s Find the "reel-make" Button
-    t =    38.03s Tap "reel-make" Button
-    t =    38.04s     Wait for com.tenzy.toolkit to idle
-    t =    38.04s     Find the "reel-make" Button
-    t =    38.12s     Check for interrupting elements affecting "reel-make" Button
-    t =    38.17s     Synthesize event
-    t =    38.52s     Wait for com.tenzy.toolkit to idle
-    t =    38.56s Checking existence of `"reel-result" Any`
-WAIT|-[CameraButtonTests testBeatReelRecordsAClipAndCutsAReel]|0 s and still waiting
-    t =    48.78s Checking existence of `"reel-result" Any`
-    t =    58.96s Checking existence of `"reel-result" Any`
-    t =    69.10s Checking existence of `"reel-result" Any`
-WAIT|-[CameraButtonTests testBeatReelRecordsAClipAndCutsAReel]|30 s and still waiting
-    t =    79.48s Checking existence of `"reel-result" Any`
-    t =    89.67s Checking existence of `"reel-result" Any`
-    t =    99.87s Checking existence of `"reel-result" Any`
-WAIT|-[CameraButtonTests testBeatReelRecordsAClipAndCutsAReel]|62 s and still waiting
-    t =   110.69s Checking existence of `"reel-result" Any`
-    t =   120.80s Checking existence of `"reel-result" Any`
-WAIT|-[CameraButtonTests testBeatReelRecordsAClipAndCutsAReel]|found after 82 s
-    t =   120.86s Tear Down
-Test Case '-[HandyToolsUITests.CameraButtonTests testBeatReelRecordsAClipAndCutsAReel]' passed (121.432 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testCelebrateRecordsAClip]' started.
-    t =     0.00s Start Test at 2026-12-07 14:42:02.498
-    t =     0.06s Set Up
-    t =     0.06s Open com.tenzy.toolkit
-    t =     0.06s     Launch com.tenzy.toolkit
-    t =     0.06s         Terminate com.tenzy.toolkit:56737
-2026-12-07 14:42:03.986 xcodebuild[2994:15456] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 14:42:03.987 xcodebuild[2994:15456] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     2.55s         Setting up automation session
+    t =     0.06s         Terminate com.tenzy.toolkit:75635
+2026-12-07 14:51:38.684 xcodebuild[2994:15456] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 14:51:38.684 xcodebuild[2994:15456] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     7.90s         Setting up automation session
+    t =    14.63s         Wait for com.tenzy.toolkit to idle
+    t =    20.03s Waiting 30.0s for "Photo" Button to exist
+    t =    21.11s     Checking `Expect predicate `existsNoRetry == 1` for object "Photo" Button`
+    t =    21.11s         Checking existence of `"Photo" Button`
+    t =    22.80s Tap "Photo" Button
+    t =    22.80s     Wait for com.tenzy.toolkit to idle
+    t =    22.97s     Find the "Photo" Button
+    t =    23.01s     Check for interrupting elements affecting "Photo" Button
+    t =    23.54s     Synthesize event
+    t =    23.96s     Wait for com.tenzy.toolkit to idle
+    t =    24.01s Waiting 30.0s for "tool-camera" Button to exist
+    t =    25.04s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-camera" Button`
+    t =    25.04s         Checking existence of `"tool-camera" Button`
+    t =    25.08s Checking existence of `"tool-camera" Button`
+    t =    25.12s Find the "tool-camera" Button
+    t =    26.19s Tap "tool-camera" Button
+    t =    26.20s     Wait for com.tenzy.toolkit to idle
+    t =    26.20s     Find the "tool-camera" Button
+    t =    26.22s     Check for interrupting elements affecting "tool-camera" Button
+    t =    26.28s     Synthesize event
+    t =    26.60s     Wait for com.tenzy.toolkit to idle
+    t =    26.71s Checking existence of `"Original text" Button`
+    t =    26.84s Checking existence of `"Original text" StaticText`
+    t =    26.95s Checking existence of `"No text found in that photo." StaticText`
+    t =    29.02s Checking existence of `"Original text" Button`
+    t =    29.23s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testTranslateReadsAPhotoItTook]' passed (37.680 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testVideoRecordsAClip]' started.
+    t =     0.00s Start Test at 2026-12-07 14:52:15.255
+    t =     0.05s Set Up
+    t =     0.05s Open com.tenzy.toolkit
+    t =     0.05s     Launch com.tenzy.toolkit
+    t =     0.05s         Terminate com.tenzy.toolkit:76790
+2026-12-07 14:52:17.386 xcodebuild[2994:15456] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 14:52:17.386 xcodebuild[2994:15456] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.83s         Setting up automation session
