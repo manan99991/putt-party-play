@@ -117,7 +117,8 @@ object FaceFun {
         return when (id) {
             // 29 Nov reel: the whole head scaled evenly (the shader lays only the head over the picture), not bulged.
             "bighead" -> { val k = s(1.45f, 1.75f) * (1 + 0.04f * sin(t * 3)); val head = max(f.width, f.height) * 0.95f
-                listOf(scale(f.point(c, up = f.height * 0.12f), head * (1 + k) * 0.95f, k, 0.55f)) }
+                // The stretch reaches twice the head at most (6 Dec): further, it bent the room behind them, out to the corners.
+                listOf(scale(f.point(c, up = f.height * 0.12f), head * min(2f, (1 + k) * 0.95f), k, 0.55f)) }
             "tinyhead" -> listOf(bulge(f.point(c, up = f.height * 0.12f), f.width * 1.2f, f.height * 1.4f, r, -s(0.85f, 1.2f), -s(0.85f, 1.2f)))
             "balloon" -> { val p = s(0.62f, 0.86f) * (1 + 0.06f * sin(t * 2.4f)); listOf(bulge(f.point(c, up = f.height * 0.05f), f.width * 1.08f, f.height * 1.22f, r, p, p)) }
             "cone" -> listOf(Bend(2, floatArrayOf(f.brow.x, f.brow.y, f.height * 0.98f, f.width * 0.56f), floatArrayOf(r, s(0.5f, 1f), s(0.6f, 1f))))
