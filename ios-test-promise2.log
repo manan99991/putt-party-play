@@ -1,37 +1,5 @@
 == promise2 (results)
-Test Case '-[HandyToolsUITests.PromiseTests testBuildTabMakesToolsAndReminders]' passed (32.041 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testCelebrateOffersEveryFestivalAndTypedOnes]' passed (41.152 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' passed (39.935 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testHomeAndToolsTabsReachEveryTool]' passed (62.183 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testHomeCameraTakesAPhotoOrAVideo]' passed (29.587 seconds).
-DIAG| share sheet for keep-share took 3.1 s (opened: true)
-DIAG| share sheet still open after close attempt 1 (keep-share)
-DIAG| after keep-share round 1: Done exists=true hittable=true; button hittable=false
-Test Case '-[HandyToolsUITests.PromiseTests testKeepShareKeepsDone]' passed (39.125 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testMadeCodesAreTestedOnTheFinish]' passed (21.021 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testMyDaySavesFirstThenOffersAShortMessage]' passed (24.321 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testPaperAutorunMakesOneSearchablePDFFromTwoPages]' passed (25.010 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testReceiptsAutorunReadsTodaysReceiptIntoTheSheet]' passed (22.933 seconds).
-DIAG| table first cells: ["Role", "Team", "Rate", "Openings", "Project Manager", "Salesforce", "$45", "1"]
-DIAG| share sheet for table-csv took 1.1 s (opened: true)
-DIAG| share sheet still open after close attempt 1 (table-csv)
-DIAG| after table-csv round 1: Done exists=true hittable=true; button hittable=false
-DIAG| share sheet for table-xlsx took 1.0 s (opened: true)
-DIAG| share sheet still open after close attempt 1 (table-xlsx)
-DIAG| share sheet still open after close attempt 2 (table-xlsx)
-DIAG| after table-xlsx round 1: Done exists=true hittable=true; button hittable=true
-DIAG| share sheet for table-csv took 1.1 s (opened: true)
-DIAG| share sheet still open after close attempt 1 (table-csv)
-DIAG| after table-csv round 2: Done exists=true hittable=true; button hittable=false
-DIAG| share sheet for table-xlsx took 1.1 s (opened: true)
-DIAG| share sheet still open after close attempt 1 (table-xlsx)
-DIAG| share sheet still open after close attempt 2 (table-xlsx)
-DIAG| after table-xlsx round 2: Done exists=true hittable=true; button hittable=true
-Test Case '-[HandyToolsUITests.PromiseTests testTableResultStaysOnScreenThroughTheShareSheet]' passed (102.147 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testTextToolsFinishOnTheTextScreen]' passed (10.634 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testVideoToolsCheckTheirPromiseOnTheFile]' passed (19.464 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testWatermarkToolsLetYouTypeYourOwnWords]' passed (22.956 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testWelcomeIsOneScreenAndOpensTheChosenTab]' passed (11.859 seconds).
-	 Executed 15 tests, with 0 failures (0 unexpected) in 504.367 (504.423) seconds
-	 Executed 15 tests, with 0 failures (0 unexpected) in 504.367 (504.427) seconds
-	 Executed 15 tests, with 0 failures (0 unexpected) in 504.367 (504.429) seconds
+Test Case '-[HandyToolsUITests.PromiseTests testHomeAndToolsTabsReachEveryTool]' passed (66.657 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 66.657 (66.708) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 66.657 (66.708) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 66.657 (66.710) seconds
