@@ -1,1 +1,0 @@
-SLOW| main thread busy at 02:25:24 (sample 1): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance ResultViewer | protocol witness for View.body.getter in conformance PhotoResultInsight | PhotoResultInsight.body.getter | closure #1 in PhotoResultInsight.body.getter
