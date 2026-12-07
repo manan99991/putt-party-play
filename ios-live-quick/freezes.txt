@@ -1,7 +1,0 @@
-SLOW| main thread busy at 09:55:20 (sample 1): 100% busy in: closure #5 in BuilderView.homeBody.getter | BuilderView.loadForYou() | static ForYou.gather(now:cal:) | static DailyBrief.gather(for:cal:)
-HANG| main thread stuck at 09:55:26 (sample 2): 100% busy in: closure #5 in BuilderView.homeBody.getter | BuilderView.loadForYou() | static ForYou.gather(now:cal:) | static DailyBrief.gather(for:cal:)
-SLOW| main thread busy at 10:00:51 (sample 3): 100% busy in: system code only
-SLOW| main thread busy at 10:01:14 (sample 5): 65% busy in: closure #1 in CameraButton.body.getter | implicit closure #2 in implicit closure #1 in closure #1 in closure #1 in StudioView.body.getter | StudioView.tookPhoto(_:) | static SampleAssets.photo(_:)
-SLOW| main thread busy at 10:02:50 (sample 8): 57% busy in: closure #1 in closure #4 in BuilderView.homeBody.getter | BuilderView.loadForYou() | static ForYou.gather(now:cal:) | static DailyBrief.gather(for:cal:)
-SLOW| main thread busy at 10:09:36 (sample 9): 51% busy in: protocol witness for View.body.getter in conformance SocialReadyCard | SocialReadyCard.body.getter | closure #1 in SocialReadyCard.body.getter | SocialReadyCard.ready.getter
-SLOW| main thread busy at 10:11:12 (sample 10): 100% busy in: protocol witness for View.body.getter in conformance BuilderView | protocol witness for static View._makeViewList(view:inputs:) in conformance BuilderView | BuilderView.body.getter | L(_:)
