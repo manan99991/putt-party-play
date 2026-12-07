@@ -453,7 +453,14 @@ final class PromiseTests: XCTestCase {
         noPrint.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
         // A tap on a switch sometimes lands while the page is still settling after the scroll (27 Nov, flows run):
         // if it didn't take, tap the switch itself once more. It still has to end up on.
-        if (noPrint.value as? String) != "1" { sleep(1); noPrint.switches.firstMatch.exists ? noPrint.switches.firstMatch.tap() : noPrint.tap() }
+        // 7 Dec (run 47801693143): one more tap wasn't always enough on a loaded build machine, and the value was read
+        // straight after the tap, before the switch had redrawn. Up to three taps, each given a moment to show.
+        for _ in 0..<3 {
+            let on = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == '1'"), object: noPrint)
+            if XCTWaiter().wait(for: [on], timeout: 2) == .completed { break }
+            if !noPrint.isHittable { app.swipeUp() }
+            noPrint.switches.firstMatch.exists ? noPrint.switches.firstMatch.tap() : noPrint.tap()
+        }
         XCTAssertEqual(noPrint.value as? String, "1", "block printing didn't switch on")
         let run = app.buttons["protect-run"]
         XCTAssertTrue(run.waitForExistence(timeout: 5)); XCTAssertTrue(run.isEnabled, "can't run with watermark + password")
