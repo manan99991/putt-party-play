@@ -1,40 +1,40 @@
-    t =    21.04s     Wait for com.tenzy.toolkit to idle
-    t =    21.10s Checking existence of `"celebrate-preview" Any`
-    t =    23.56s Checking existence of `"celebrate-preview" Any`
-    t =    25.71s Checking existence of `"celebrate-preview" Any`
-    t =    27.87s Checking existence of `"celebrate-preview" Any`
-    t =    28.02s Tear Down
-Test Case '-[HandyToolsUITests.CameraButtonTests testCelebrateRecordsAClip]' passed (29.394 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testFitUnderALimitTakesAPhoto]' started.
-    t =     0.00s Start Test at 2026-12-07 21:02:04.602
-    t =     0.05s Set Up
-    t =     0.05s Open com.tenzy.toolkit
-    t =     0.05s     Launch com.tenzy.toolkit
-    t =     0.05s         Terminate com.tenzy.toolkit:74620
-2026-12-07 21:02:05.687 xcodebuild[2976:14940] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 21:02:05.687 xcodebuild[2976:14940] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     3.14s         Setting up automation session
-    t =    12.85s         Wait for com.tenzy.toolkit to idle
-    t =    17.39s Waiting 30.0s for "tool-camera" Button to exist
-    t =    18.42s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-camera" Button`
-    t =    18.42s         Checking existence of `"tool-camera" Button`
-    t =    19.13s Checking existence of `"tool-camera" Button`
-    t =    19.20s Find the "tool-camera" Button
-    t =    20.48s Tap "tool-camera" Button
-    t =    20.48s     Wait for com.tenzy.toolkit to idle
-    t =    20.49s     Find the "tool-camera" Button
-    t =    20.52s     Check for interrupting elements affecting "tool-camera" Button
-    t =    20.65s     Synthesize event
-    t =    20.97s     Wait for com.tenzy.toolkit to idle
-    t =    21.41s Checking existence of `Button (First Match)`
-    t =    21.66s Tear Down
-Test Case '-[HandyToolsUITests.CameraButtonTests testFitUnderALimitTakesAPhoto]' passed (22.384 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]' started.
-    t =     0.00s Start Test at 2026-12-07 21:02:26.987
-    t =     0.03s Set Up
-    t =     0.04s Open com.tenzy.toolkit
-    t =     0.04s     Launch com.tenzy.toolkit
-    t =     0.04s         Terminate com.tenzy.toolkit:75481
-2026-12-07 21:02:28.047 xcodebuild[2976:14940] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 21:02:28.048 xcodebuild[2976:14940] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     2.28s         Setting up automation session
+    t =    47.78s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-funny-crown" Button`
+    t =    47.79s         Checking existence of `"fx-funny-crown" Button`
+    t =    47.87s Waiting 4.0s for "fx-group-Moods" Button to exist
+    t =    48.92s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-group-Moods" Button`
+    t =    48.92s         Checking existence of `"fx-group-Moods" Button`
+    t =    48.99s Checking existence of `"fx-group-Moods" Button`
+    t =    49.08s Checking existence of `"fx-group-Moods" Button`
+    t =    49.17s Find the "fx-group-Moods" Button
+    t =    50.30s Tap "fx-group-Moods" Button
+    t =    50.30s     Wait for com.tenzy.toolkit to idle
+    t =    50.32s     Find the "fx-group-Moods" Button
+    t =    50.45s     Check for interrupting elements affecting "fx-group-Moods" Button
+    t =    50.62s     Synthesize event
+    t =    50.99s     Wait for com.tenzy.toolkit to idle
+    t =    51.06s Waiting 10.0s for "fx-funny-tacky" Button to exist
+    t =    52.13s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-funny-tacky" Button`
+    t =    52.14s         Checking existence of `"fx-funny-tacky" Button`
+    t =    52.25s Waiting 4.0s for "fx-group-Body" Button to exist
+    t =    53.30s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-group-Body" Button`
+    t =    53.30s         Checking existence of `"fx-group-Body" Button`
+    t =    53.36s Checking existence of `"fx-group-Body" Button`
+    t =    53.42s Checking existence of `"fx-group-Body" Button`
+    t =    53.52s Find the "fx-group-Body" Button
+    t =    54.64s Tap "fx-group-Body" Button
+    t =    54.65s     Wait for com.tenzy.toolkit to idle
+    t =    54.65s     Find the "fx-group-Body" Button
+    t =    54.71s     Check for interrupting elements affecting "fx-group-Body" Button
+    t =    54.77s     Synthesize event
+    t =    55.09s     Wait for com.tenzy.toolkit to idle
+    t =    55.10s Waiting 10.0s for "fx-funny-longlegs" Button to exist
+    t =    56.15s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-funny-longlegs" Button`
+    t =    56.15s         Checking existence of `"fx-funny-longlegs" Button`
+    t =    56.26s Checking existence of `"fx-funny-bald" Button`
+    t =    56.42s Checking existence of `"fx-funny-alien" Button`
+    t =    56.62s Checking existence of `"fx-funny-zombie" Button`
+    t =    56.79s Checking existence of `"fx-funny-robot" Button`
+    t =    56.90s Checking existence of `"fx-funny-glow" Button`
+    t =    57.00s Checking existence of `"fx-funny-beautiful" Button`
+    t =    57.11s Checking existence of `"fx-funny-wholesome" Button`
+    t =    57.26s Waiting 4.0s for "fx-group-Stickers" Button to exist
