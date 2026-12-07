@@ -1,3 +1,13 @@
+# What to try in this TestFlight build (7 Dec, build 1796682585)
+
+1. **Smart autoruns › Receipts › Test run** — finishes in well under a minute, even with photos stored in iCloud.
+2. **Smart autoruns › Ready to Post › Test run** — no freeze while it sets up the "clips are ready" alert.
+3. **Home** — opens with no stall (the birthdays check no longer holds the screen).
+4. **Rest › tap a sound tile** — it starts and stops at once.
+5. **Video Studio** — the preview box always moves (if a clip can't play, it loops the effects instead).
+
+---
+
 # What to try in this TestFlight build (6–7 Dec)
 
 1. **Animate — every style is real 3D now.** Pick 4–6 photos (include one with people) and try:
