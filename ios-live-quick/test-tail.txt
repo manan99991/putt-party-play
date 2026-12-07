@@ -1,40 +1,40 @@
-2026-12-07 06:46:52.804970+0000 HandyTools[6261:133776] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-07 06:46:52.872375+0000 HandyTools[6261:133776] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-07 06:46:54.170511+0000 HandyTools[6261:142977] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-07 06:46:54.322945+0000 HandyTools[6261:142977] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-07 06:47:01.236855+0000 HandyTools[6261:133776] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-07 06:47:01.455012+0000 HandyTools[6261:145950] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-07 06:47:01.680757+0000 HandyTools[6261:145402] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-07 06:47:02.303216+0000 HandyTools[6261:133776] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-07 06:47:04.829931+0000 HandyTools[6261:142975] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-07 06:47:04.927701+0000 HandyTools[6261:145402] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-07 06:47:05.033169+0000 HandyTools[6261:142975] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-07 06:47:05.113929+0000 HandyTools[6261:142975] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.RedactProofTests testFindsTheAccountNumberAndProvesItIsGone]' passed (17.291 seconds).
-Test Suite 'RedactProofTests' passed at 2026-12-07 06:47:09.617.
-	 Executed 1 test, with 0 failures (0 unexpected) in 17.291 (17.292) seconds
-Test Suite 'ReminderWordsTests' started at 2026-12-07 06:47:09.618.
-Test Case '-[HandyToolsTests.ReminderWordsTests testAOneOffAtATime]' started.
-Test Case '-[HandyToolsTests.ReminderWordsTests testAOneOffAtATime]' passed (0.029 seconds).
-Test Case '-[HandyToolsTests.ReminderWordsTests testInSomeMinutes]' started.
-Test Case '-[HandyToolsTests.ReminderWordsTests testInSomeMinutes]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.ReminderWordsTests testNeverInThePastAndAlwaysSays]' started.
-Test Case '-[HandyToolsTests.ReminderWordsTests testNeverInThePastAndAlwaysSays]' passed (0.035 seconds).
-Test Case '-[HandyToolsTests.ReminderWordsTests testOnlyRemindMeSentencesAreReminders]' started.
-Test Case '-[HandyToolsTests.ReminderWordsTests testOnlyRemindMeSentencesAreReminders]' passed (0.068 seconds).
-Test Case '-[HandyToolsTests.ReminderWordsTests testRepeats]' started.
-Test Case '-[HandyToolsTests.ReminderWordsTests testRepeats]' passed (0.008 seconds).
-Test Case '-[HandyToolsTests.ReminderWordsTests testTomorrowTonightAndADay]' started.
-Test Case '-[HandyToolsTests.ReminderWordsTests testTomorrowTonightAndADay]' passed (0.002 seconds).
-Test Suite 'ReminderWordsTests' passed at 2026-12-07 06:47:09.771.
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.144 (0.154) seconds
-Test Suite 'RestSoundsTests' started at 2026-12-07 06:47:09.772.
-Test Case '-[HandyToolsTests.RestSoundsTests testAFullMixStaysUnderControl]' started.
-Test Case '-[HandyToolsTests.RestSoundsTests testAFullMixStaysUnderControl]' passed (0.690 seconds).
-Test Case '-[HandyToolsTests.RestSoundsTests testAHeartBeatsOnceASecond]' started.
-Test Case '-[HandyToolsTests.RestSoundsTests testAHeartBeatsOnceASecond]' passed (0.254 seconds).
-Test Case '-[HandyToolsTests.RestSoundsTests testCricketsChirpHighFromTheFirstSecond]' started.
-Test Case '-[HandyToolsTests.RestSoundsTests testCricketsChirpHighFromTheFirstSecond]' passed (0.074 seconds).
-Test Case '-[HandyToolsTests.RestSoundsTests testEverySoundIsStereoLevelledAndNeverClips]' started.
-Test Case '-[HandyToolsTests.RestSoundsTests testEverySoundIsStereoLevelledAndNeverClips]' passed (5.380 seconds).
-Test Case '-[HandyToolsTests.RestSoundsTests testNatureIsWideStereoAndTheHeartSitsInTheMiddle]' started.
+    t =    78.64s Checking existence of `"reel-result" Any`
+    t =    88.80s Checking existence of `"reel-result" Any`
+WAIT|-[CameraButtonTests testBeatReelRecordsAClipAndCutsAReel]|found after 61 s
+    t =    88.90s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testBeatReelRecordsAClipAndCutsAReel]' passed (89.929 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testCelebrateRecordsAClip]' started.
+    t =     0.00s Start Test at 2026-12-07 06:56:53.109
+    t =     0.08s Set Up
+    t =     0.09s Open com.tenzy.toolkit
+    t =     0.09s     Launch com.tenzy.toolkit
+    t =     0.09s         Terminate com.tenzy.toolkit:71572
+2026-12-07 06:56:54.846 xcodebuild[4894:21172] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 06:56:54.846 xcodebuild[4894:21172] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     4.50s         Setting up automation session
+    t =    12.81s         Wait for com.tenzy.toolkit to idle
+    t =    16.86s Waiting 30.0s for "tool-record" Button to exist
+    t =    17.92s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-record" Button`
+    t =    17.92s         Checking existence of `"tool-record" Button`
+    t =    18.15s Checking existence of `"tool-record" Button`
+    t =    18.23s Find the "tool-record" Button
+    t =    19.43s Tap "tool-record" Button
+    t =    19.43s     Wait for com.tenzy.toolkit to idle
+    t =    19.44s     Find the "tool-record" Button
+    t =    19.49s     Check for interrupting elements affecting "tool-record" Button
+    t =    19.56s     Synthesize event
+    t =    19.91s     Wait for com.tenzy.toolkit to idle
+    t =    19.92s Checking existence of `"celebrate-preview" Any`
+    t =    22.14s Checking existence of `"celebrate-preview" Any`
+    t =    24.29s Checking existence of `"celebrate-preview" Any`
+    t =    26.39s Checking existence of `"celebrate-preview" Any`
+    t =    26.46s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testCelebrateRecordsAClip]' passed (26.926 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testFitUnderALimitTakesAPhoto]' started.
+    t =     0.00s Start Test at 2026-12-07 06:57:20.035
+    t =     0.09s Set Up
+    t =     0.09s Open com.tenzy.toolkit
+    t =     0.09s     Launch com.tenzy.toolkit
+    t =     0.09s         Terminate com.tenzy.toolkit:74219
+2026-12-07 06:57:21.933 xcodebuild[4894:21172] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 06:57:21.933 xcodebuild[4894:21172] [MT] IDELaunchParametersSnapshot: no debugger version
