@@ -76,6 +76,8 @@ struct CelebrateView: View {
     @State private var liveFails = false
     /// 6 Dec: the made-ahead clip can fail to decode too (CI run 47622463061: AVFoundation -11800/-12784, the box
     /// stuck on the still for good). It is made again, up to twice, instead of giving up after one try.
+    /// 7 Dec: run 47796360702 failed it twice more on the same player. A player whose item failed can keep a broken
+    /// decoder, so each retry now plays on a fresh player, and there are up to four tries.
     @State private var clipTries = 0
     /// The rendered copy now playing, removed when the next one replaces it.
     @State private var renderedClip: URL?
@@ -142,7 +144,7 @@ struct CelebrateView: View {
             let item = player.currentItem
             if item?.status == .failed {
                 if !liveFails { liveFails = true; schedulePreview() }
-                else if previewProgress == nil, clipTries < 2 { clipTries += 1; schedulePreview() }
+                else if previewProgress == nil, clipTries < 4 { clipTries += 1; schedulePreview() }
             }
             if !rolling, player.timeControlStatus == .playing, player.currentTime().seconds > 0.25,
                (item?.presentationSize.width ?? 0) > 0 { rolling = true }
@@ -862,6 +864,8 @@ struct CelebrateView: View {
                     guard !Task.isCancelled else { try? FileManager.default.removeItem(at: clip); return }
                     if let old = renderedClip { try? FileManager.default.removeItem(at: old) }
                     renderedClip = clip
+                    // After a failure, a new player rather than the one whose decoder failed.
+                    if player.currentItem?.status == .failed { player.pause(); player.replaceCurrentItem(with: nil); player = AVPlayer() }
                     player.replaceCurrentItem(with: AVPlayerItem(url: clip))
                     player.isMuted = !soundOn
                     player.play()
