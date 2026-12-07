@@ -483,7 +483,17 @@ enum SmartRunWorker {
 enum SmartRunAlerts {
     static func id(_ k: SmartRuns.Kind, _ n: Int) -> String { "smartrun.\(k.rawValue).\(n)" }
 
+    /// 7 Dec (CI run 47831666763, promise3, three tries out of three): the main thread sat 30 s+ inside this function,
+    /// in a reply it was waiting for from the system's notification service (`UNUserNotificationCenter`), so Ready to
+    /// Post's test run never finished. What the notifications say is worked out here; talking to the notification
+    /// service happens off the main thread, and nothing waits for it — a slow notification service can delay an alert,
+    /// never the app.
     @MainActor static func schedule(_ k: SmartRuns.Kind, _ p: SmartRuns.Plan, waiting: Int) async {
+        let tidyBytes = k == .tidyPhotos ? SmartRunStore.shared.tidy.reduce(Int64(0)) { $0 + $1.bytes } : 0
+        Task.detached(priority: .utility) { await post(k, p, waiting: waiting, tidyBytes: tidyBytes) }
+    }
+
+    private static func post(_ k: SmartRuns.Kind, _ p: SmartRuns.Plan, waiting: Int, tidyBytes: Int64) async {
         let c = UNUserNotificationCenter.current()
         c.removePendingNotificationRequests(withIdentifiers: (0..<2).map { id(k, $0) })
         guard p.on else { return }
@@ -494,7 +504,7 @@ enum SmartRunAlerts {
             body.title = L(k.title)
             switch k {
             case .tidyPhotos:
-                let bytes = SmartRunStore.shared.tidy.reduce(Int64(0)) { $0 + $1.bytes }
+                let bytes = tidyBytes
                 body.body = waiting > 0 ? "\(waiting) \(L("photos you won't miss could free")) \(PhotoCleaner.format(bytes)). \(L("Nothing goes until you say."))"
                                         : L("Tap and Tenzy finds old screenshots, duplicates and extra burst frames you won't miss.")
             case .overdueInvoices:

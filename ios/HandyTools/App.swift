@@ -2,6 +2,7 @@ import SwiftUI
 import StoreKit
 import UIKit
 import Contacts
+import UserNotifications
 
 @main
 struct TenzyApp: App {
@@ -30,6 +31,8 @@ struct TenzyApp: App {
         // 7 Dec: the first contacts permission check sets up the system's permission cache and can block for seconds
         // (the hang watch caught Home stuck there). Do that first check now, off the main thread, so later ones are quick.
         Task.detached(priority: .utility) { _ = CNContactStore.authorizationStatus(for: .contacts) }
+        // 7 Dec: the first talk with the notification service can wait on it; done here, off the main thread.
+        Task.detached(priority: .utility) { _ = await UNUserNotificationCenter.current().notificationSettings() }
     }
     @Environment(\.scenePhase) private var phase
 
