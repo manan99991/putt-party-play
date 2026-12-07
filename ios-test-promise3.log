@@ -1,5 +1,6 @@
 == promise3 (results)
-Test Case '-[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt]' passed (85.088 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 85.088 (85.098) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 85.088 (85.101) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 85.088 (85.106) seconds
+<unknown>:0: error: -[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt] : Failed to get matching snapshots: Unable to perform work on main run loop, process main thread busy for 30.0s
+Test Case '-[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt]' failed (220.001 seconds).
+	 Executed 1 test, with 1 failure (0 unexpected) in 220.001 (220.015) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 220.001 (220.039) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 220.001 (220.049) seconds
