@@ -277,20 +277,22 @@ final class PromiseTests: XCTestCase {
         app.launch()
         let box = app.descendants(matching: .any)["celebrate-preview"].firstMatch
         // Making the sample photo into a video takes a while on the build machine (the Celebrate test waits 90 s too).
-        guard box.waitForExistence(timeout: 90) else {
-            print("VIDEOFX| never appeared; on screen: \(app.debugDescription.prefix(3000))")
+        // 7 Dec (run 47868611573): once not within 90 s on a machine short of runners, with the app not frozen (the
+        // watcher saw it idle). 150 s, and what was on screen goes to the run's log (DIAG| lines are kept).
+        guard box.waitForExistence(timeout: 150) else {
+            print("DIAG| VIDEOFX never appeared; on screen: \(app.debugDescription.prefix(3000))")
             XCTFail("no preview"); return
         }
         var last = ""
         for s in 1...30 {
             sleep(1)
             last = (box.value as? String) ?? "-"
-            if [1, 3, 6, 10, 20, 30].contains(s) { print("VIDEOFX| \(s)s: \(last)") }
+            if [1, 3, 6, 10, 20, 30].contains(s) { print("DIAG| VIDEOFX \(s)s: \(last)") }
             // Every second the box shows something: the moving video, a still frame, or (only in the first few seconds,
             // while the first frame is made) a spinner saying the preview is coming. Never a silent black box.
             let showing = last.contains("poster true") || last.contains("rolling true") || (s <= 5 && last.contains("loading true"))
             XCTAssertTrue(showing, "\(s)s: the box shows nothing (no video, no still, no 'getting ready'): \(last)")
-            if last.contains("rolling true") { print("VIDEOFX| moving at \(s)s: \(last)"); break }
+            if last.contains("rolling true") { print("DIAG| VIDEOFX moving at \(s)s: \(last)"); break }
         }
         XCTAssertTrue(last.contains("rolling true"), "the preview never showed the effects moving: \(last)")
     }
