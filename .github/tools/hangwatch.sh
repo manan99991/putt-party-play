@@ -77,6 +77,12 @@ top=[k for k,_ in sorted(c.items(),key=lambda kv:-kv[1])][:4]
 # tests had all passed. Busy with no app code in the first 30 s is start-up; anything with app code still counts.
 if not top and a and b and (b-a).total_seconds()<30:
     print("TEST|cold start in the simulator (no app code on the main thread), not app code"); sys.exit(0)
+# 7 Dec (smoke): 7 s after launch the system was building the app's menus (LaunchServices), and the only app frames
+# were SwiftUI drawing the first screen (body getters, type metadata). In the first 20 s that is start-up, not a freeze;
+# any app frame doing real work (a function of ours, not view plumbing) still counts.
+plumbing=re.compile(r'protocol witness for|type metadata|instantiateConcreteType|\.body\.getter|_makeView|View\.init\(\)|\._[A-Za-z]+\.init$|^outlined |objectWillChange')
+if top and a and b and (b-a).total_seconds()<20 and all(plumbing.search(k) for k in c):
+    print("TEST|cold start in the simulator (first screen being drawn), not app code"); sys.exit(0)
 # 5 Dec: a frozen main thread never gets back to waiting for input. One that still waits for input part of each
 # second is answering taps (the test tool tapping fast keeps it ~60% busy) — a stutter worth reading, not a freeze.
 hot="HOT|" if busy>=total*0.9 else ""
