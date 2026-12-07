@@ -1,40 +1,40 @@
-    t =   139.77s Checking existence of `"smartruns-note" Any`
-    t =   140.26s Find the "smartruns-note" Any
-    t =   140.63s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =   140.86s Find the "smartrun-check-readyToPost" Any
-    t =   141.17s Tap "smartrun-check-readyToPost" Button
-    t =   141.17s     Wait for com.tenzy.toolkit to idle
-    t =   141.17s     Find the "smartrun-check-readyToPost" Button
-    t =   141.34s     Check for interrupting elements affecting "smartrun-check-readyToPost" Button
-    t =   141.70s     Synthesize event
-    t =   142.27s     Wait for com.tenzy.toolkit to idle
-    t =   145.18s Waiting 10.0s for "smartpost-player" Any to exist
-    t =   146.20s     Checking `Expect predicate `existsNoRetry == 1` for object "smartpost-player" Any`
-    t =   146.20s         Checking existence of `"smartpost-player" Any`
-    t =   146.30s Find the "smartpost-player" Any
-    t =   146.36s Tap "smartpost-save" Any
-    t =   146.36s     Wait for com.tenzy.toolkit to idle
-    t =   146.37s     Find the "smartpost-save" Any
-    t =   146.40s     Check for interrupting elements affecting "smartpost-save" Button
-    t =   146.46s     Synthesize event
-    t =   146.82s     Wait for com.tenzy.toolkit to idle
-    t =   147.03s Waiting 30.0s for "In Photos — open the app to post it" StaticText to exist
-    t =   148.11s     Checking `Expect predicate `existsNoRetry == 1` for object "In Photos — open the app to post it" StaticText`
-    t =   148.11s         Checking existence of `"In Photos — open the app to post it" StaticText`
-    t =   148.22s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt]' passed (149.973 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testScamCheckLandsOnTheShieldVerdict]' started.
-    t =     0.00s Start Test at 2026-12-07 02:47:34.155
-    t =     0.15s Set Up
-    t =     0.15s Open com.tenzy.toolkit
-    t =     0.15s     Launch com.tenzy.toolkit
-    t =     0.15s         Terminate com.tenzy.toolkit:40539
-2026-12-07 02:47:35.683 xcodebuild[37951:115583] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 02:47:35.694 xcodebuild[37951:115583] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     4.69s         Setting up automation session
-    t =    16.60s         Wait for com.tenzy.toolkit to idle
-    t =    22.45s Waiting 30.0s for "scam-verdict" Any to exist
-    t =    23.59s     Checking `Expect predicate `existsNoRetry == 1` for object "scam-verdict" Any`
-    t =    23.59s         Checking existence of `"scam-verdict" Any`
-    t =    24.46s Checking existence of `"What to do" StaticText`
-    t =    24.60s Tear Down
+    t =    40.85s Find the "smartrun-test-readyToPost" Any
+    t =    41.15s Swipe up Target Application 'com.tenzy.toolkit'
+    t =    41.15s     Wait for com.tenzy.toolkit to idle
+    t =    41.16s     Find the Target Application 'com.tenzy.toolkit'
+    t =    41.24s     Check for interrupting elements affecting "Tenzy" Application
+    t =    41.37s     Synthesize event
+    t =    41.83s     Wait for com.tenzy.toolkit to idle
+    t =    43.88s Find the "smartrun-test-readyToPost" Button
+    t =    44.06s Swipe up Target Application 'com.tenzy.toolkit'
+    t =    44.06s     Wait for com.tenzy.toolkit to idle
+    t =    44.06s     Find the Target Application 'com.tenzy.toolkit'
+    t =    44.16s     Check for interrupting elements affecting "Tenzy" Application
+    t =    44.28s     Synthesize event
+    t =    44.72s     Wait for com.tenzy.toolkit to idle
+    t =    46.83s Find the "smartrun-test-readyToPost" Button
+    t =    46.97s Swipe up Target Application 'com.tenzy.toolkit'
+    t =    46.97s     Wait for com.tenzy.toolkit to idle
+    t =    46.98s     Find the Target Application 'com.tenzy.toolkit'
+    t =    47.05s     Check for interrupting elements affecting "Tenzy" Application
+    t =    47.14s     Synthesize event
+    t =    47.57s     Wait for com.tenzy.toolkit to idle
+    t =    49.76s Find the "smartrun-test-readyToPost" Button
+    t =    49.93s Tap "smartrun-test-readyToPost" Button
+    t =    49.93s     Wait for com.tenzy.toolkit to idle
+    t =    49.94s     Find the "smartrun-test-readyToPost" Button
+    t =    50.06s     Check for interrupting elements affecting "smartrun-test-readyToPost" Button
+    t =    50.18s     Synthesize event
+    t =    50.50s     Wait for com.tenzy.toolkit to idle
+    t =    50.57s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    51.08s Checking existence of `"smartruns-note" Any`
+    t =    56.46s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    56.90s Checking existence of `"smartruns-note" Any`
+    t =    62.18s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    62.49s Checking existence of `"smartruns-note" Any`
+    t =    67.69s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    67.90s Checking existence of `"smartruns-note" Any`
+    t =    73.08s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    73.53s Checking existence of `"smartruns-note" Any`
+    t =    78.86s Checking existence of `"smartrun-check-readyToPost" Any`
+    t =    79.13s Checking existence of `"smartruns-note" Any`
