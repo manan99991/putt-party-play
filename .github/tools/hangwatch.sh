@@ -40,6 +40,16 @@ idle=0
 for l in blk.split('\n'):
     mm=re.match(r'^[\s+!:|]*(\d+) __CFRunLoopServiceMachPort',l)
     if mm: idle+=int(mm.group(1))
+# 7 Dec (run 47831666763): the main thread sat 30 s+ in our SmartRunAlerts.schedule, blocked on a reply from the
+# notification service, and was never reported: a main thread waiting inside a run-loop callback can show the run
+# loop's own wait frame too, so it counted as idle. Our own code holding the main thread for the whole second is a
+# freeze however the frames below it read, so it is judged before the idle rule.
+ours=0
+for l in blk.split('\n'):
+    mm=re.match(r'^[\s+!:|]*(\d+) (.+?)\s+\(in HandyTools[^)]*\)',l)
+    if mm and not re.search(r'thunk|partial apply|\$main|entry_point|App\.main|merged |protocol witness|\.body\.getter|_makeView',mm.group(2)):
+        ours=max(ours,int(mm.group(1)))
+if total>0 and ours>=total*0.9: idle=0
 if total<=0 or idle>=total*0.5: sys.exit(1)
 def most(pat):
     n=0
