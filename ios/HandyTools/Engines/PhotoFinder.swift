@@ -203,11 +203,40 @@ enum PhotoFinder {
         }
     }
 
+    /// 7 Dec (Manan: a receipts test run took over 2 minutes for 23 photos): the autoruns read each photo one after
+    /// another, each waiting on Photos (often fetching from iCloud) and then Vision. This reads the ones not already in
+    /// the photo index four at a time, saves what it learned, and reports "Looking at photo 7 of 23" as each one lands.
+    /// The callers then find every quick read in the cache and only do the slow full read on the few that matter.
+    static func readAll(_ assets: [PHAsset], progress: ((Double, String) -> Void)? = nil) async -> [String: Seen] {
+        var cache = loadCache()
+        let todo = assets.filter { a in
+            guard let s = cache[a.localIdentifier] else { return true }
+            return s.modified != (a.modificationDate?.timeIntervalSince1970 ?? 0)
+        }
+        let total = assets.count
+        var looked = total - todo.count
+        progress?(Double(looked) / Double(max(1, total)), "\(L("Looking at photo")) \(min(total, looked + 1)) \(L("of")) \(total)")
+        guard !todo.isEmpty else { return cache }
+        await withTaskGroup(of: (String, Seen?).self) { group in
+            var next = 0
+            while next < min(4, todo.count) { let a = todo[next]; next += 1; group.addTask { (a.localIdentifier, await read(a)) } }
+            while let (id, seen) = await group.next() {
+                if let seen { cache[id] = seen }
+                looked += 1
+                progress?(Double(looked) / Double(max(1, total)), "\(L("Looking at photo")) \(min(total, looked + 1)) \(L("of")) \(total)")
+                if Task.isCancelled { group.cancelAll(); continue }
+                if next < todo.count { let a = todo[next]; next += 1; group.addTask { (a.localIdentifier, await read(a)) } }
+            }
+        }
+        saveCache(cache)
+        return cache
+    }
+
     /// Read one photo: labels, a fast text pass, faces, codes. Small image, one handler — about 0.1 s on a phone.
     static func read(_ a: PHAsset) async -> Seen? {
         guard let img = await image(a, side: 720), let cg = img.cgImage else { return nil }
         let shot = a.mediaSubtypes.contains(.photoScreenshot)
-        let quick = await Task.detached(priority: .utility) { () -> (labels: [String], text: String, faces: Int, codes: Int, dense: Bool) in
+        let quick = await Task.detached(priority: .userInitiated) { () -> (labels: [String], text: String, faces: Int, codes: Int, dense: Bool) in
             let cls = VNClassifyImageRequest()
             let lines = VNDetectTextRectanglesRequest()      // where writing is, in any script — cheap
             let face = VNDetectFaceRectanglesRequest()

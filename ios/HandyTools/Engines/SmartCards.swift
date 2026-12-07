@@ -56,11 +56,11 @@ enum SmartCards {
         let r = PHAsset.fetchAssets(with: .image, options: o)
         var assets: [PHAsset] = []
         r.enumerateObjects { a, _, _ in assets.append(a) }
-        var cache = PhotoFinder.loadCache()
+        var cache = await PhotoFinder.readAll(assets) { f, m in progress?(0.7 * f, m) }
         var out: [Entry] = []
         for (i, a) in assets.enumerated() {
             if Task.isCancelled { break }
-            progress?(Double(i) / Double(max(1, assets.count)), "\(L("Looking at photo")) \(i + 1)/\(assets.count)")
+            progress?(0.7 + 0.3 * Double(i) / Double(max(1, assets.count)), L("Reading the cards"))
             let seen: PhotoFinder.Seen?
             if let s = cache[a.localIdentifier], s.modified == (a.modificationDate?.timeIntervalSince1970 ?? 0) { seen = s }
             else { seen = await PhotoFinder.read(a); if let seen { cache[a.localIdentifier] = seen } }

@@ -61628,5 +61628,25 @@
   "ja": "キャラクターを描く",
   "pt": "Desenhar o desenho",
   "zh": "画出卡通形象"
+ },
+ "Reading a receipt": {
+  "de": "Beleg wird gelesen",
+  "es": "Leyendo un recibo",
+  "fr": "Lecture d’un reçu",
+  "hi": "रसीद पढ़ रहे हैं",
+  "it": "Leggo uno scontrino",
+  "ja": "レシートを読み取り中",
+  "pt": "A ler um recibo",
+  "zh": "正在读取收据"
+ },
+ "Reading the cards": {
+  "de": "Karten werden gelesen",
+  "es": "Leyendo las tarjetas",
+  "fr": "Lecture des cartes",
+  "hi": "कार्ड पढ़ रहे हैं",
+  "it": "Leggo i biglietti",
+  "ja": "名刺を読み取り中",
+  "pt": "A ler os cartões",
+  "zh": "正在读取名片"
  }
 }

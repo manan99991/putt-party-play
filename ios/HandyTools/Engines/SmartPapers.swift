@@ -126,12 +126,12 @@ enum SmartPapers {
         var assets: [PHAsset] = []
         r.enumerateObjects { a, _, _ in if !skip.contains(a.localIdentifier) { assets.append(a) } }
         trail = ["\(assets.count) photos in the window"]
-        var cache = PhotoFinder.loadCache()
+        var cache = await PhotoFinder.readAll(assets) { f, m in progress?(0.25 * f, m) }
         var found: [(id: String, taken: Date, text: String)] = []
         var byID: [String: PHAsset] = [:]
         for (i, a) in assets.enumerated() {
             if Task.isCancelled { break }
-            progress?(0.4 * Double(i) / Double(max(1, assets.count)), "\(L("Looking at photo")) \(i + 1)/\(assets.count)")
+            progress?(0.25 + 0.15 * Double(i) / Double(max(1, assets.count)), "\(L("Looking at photo")) \(i + 1)/\(assets.count)")
             let seen: PhotoFinder.Seen?
             if let s = cache[a.localIdentifier], s.modified == (a.modificationDate?.timeIntervalSince1970 ?? 0) { seen = s }
             else { seen = await PhotoFinder.read(a); if let seen { cache[a.localIdentifier] = seen } }

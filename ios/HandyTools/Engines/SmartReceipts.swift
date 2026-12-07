@@ -187,17 +187,19 @@ enum SmartReceipts {
         found.enumerateObjects { a, _, _ in assets.append(a) }
         let pdfs = pdfFiles(in: window)
         let total = Double(max(1, assets.count + pdfs.count))
-        var cache = PhotoFinder.loadCache()
+        // The quick look at every photo, four at a time, is most of the work: 70% of the bar.
+        let share = 0.7 * Double(assets.count) / total
+        var cache = await PhotoFinder.readAll(assets) { f, m in progress?(f * share, m) }
         var done = 0.0
         for a in assets {
             if Task.isCancelled { break }
-            progress?(done / total, "Looking at photo \(Int(done) + 1) of \(Int(total))")
             done += 1
             // The quick read (cached by the photo index) decides whether it's worth a full read.
             let seen: PhotoFinder.Seen?
             if let s = cache[a.localIdentifier], s.modified == (a.modificationDate?.timeIntervalSince1970 ?? 0) { seen = s }
             else { seen = await PhotoFinder.read(a); if let seen { cache[a.localIdentifier] = seen } }
             guard let seen, PhotoFinder.score(seen, for: .receipt) >= PhotoFinder.threshold else { continue }
+            progress?(share + (1 - share) * (done - 1) / total, L("Reading a receipt"))
             guard let img = await PhotoFinder.image(a, side: 3000) else { continue }
             let text = await Task.detached(priority: .userInitiated) { ChainText.documentText(img) }.value
             guard DataGrab.looksLikeReceipt(text) else { continue }
@@ -210,7 +212,7 @@ enum SmartReceipts {
         PhotoFinder.saveCache(cache)
         for p in pdfs {
             if Task.isCancelled { break }
-            progress?(done / total, "Reading \(p.lastPathComponent)")
+            progress?(share + (1 - share) * done / total, "Reading \(p.lastPathComponent)")
             done += 1
             out += await readPDF(p)
         }
