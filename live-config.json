@@ -2,12 +2,88 @@
   "_readme": "Mini Golf Guardians live switches, read by the game (tools/engine3d/ops-boot.js) at most every refreshMin minutes, cached, works offline. Can only make things SAFER: close worlds/holes ('closed card' instead of a crash), switch off a guardian fight kind or a mechanic (closes the holes that use it), a banner, an update nudge for builds older than minBuild, crash uploading off. Holes are 'world/slot' ('3/5'; Pro tees '1h/4'). Full guide: docs/OPS-RUNBOOK.md",
   "schema": 1,
   "refreshMin": 5,
-  "closed": { "worlds": [], "holes": [] },
+  "closed": {
+    "worlds": [],
+    "holes": []
+  },
   "fights": [],
   "mechanics": [],
   "closedText": "",
   "banner": null,
   "minBuild": "",
-  "update": { "text": "A new version of Mini Golf Guardians is ready.", "ios": "", "android": "" },
-  "report": { "enabled": true, "sample": 1 }
+  "update": {
+    "text": "A new version of Mini Golf Guardians is ready.",
+    "ios": "",
+    "android": ""
+  },
+  "report": {
+    "enabled": true,
+    "sample": 1
+  },
+  "grow": {
+    "_readme": "The growing loop's kill switches (tools/engine3d/grow-core.js sw(); docs/GROWING-LOOP.md). on:false = the whole loop off (no home strip, no season XP, no chests, no event card, no ghost); each other key turns one part off. Saved progress is kept; switching back on resumes it. ghosts = the see-through best-round ball on hole pages (off until the owner tries it). The leaderboard is lb.enabled below.",
+    "on": true,
+    "season": true,
+    "chests": true,
+    "looks": true,
+    "events": true,
+    "ghosts": false
+  },
+  "events": {
+    "_readme": "Weekend events (tools/engine3d/events.js, docs/GROWING-LOOP.md): Fri-Sun on the player's day. weekend.rotate = one per weekend in turn (xp = season XP x1-3, coins = bonus per featured hole 0-100, holes = featured holes 1-5, chal = {ev: par|hole|birdie, n} -> a silver chest + 2 gems). list = dated events (from/to, at most 4 days, may name a world) and win over the rotation. Remove 'weekend' or set on:false to switch off.",
+    "weekend": {
+      "on": true,
+      "worlds": [
+        1,
+        2,
+        3
+      ],
+      "rotate": [
+        {
+          "id": "double-xp",
+          "title": "Double XP Weekend",
+          "text": "Every hole and challenge gives double season XP.",
+          "xp": 2,
+          "holes": 3
+        },
+        {
+          "id": "golden-greens",
+          "title": "Golden Greens",
+          "text": "Bonus coins on the featured holes.",
+          "coins": 40,
+          "holes": 3
+        },
+        {
+          "id": "par-patrol",
+          "title": "Par Patrol",
+          "text": "Make par on the featured holes to win a Silver chest.",
+          "holes": 5,
+          "chal": {
+            "ev": "par",
+            "n": 3
+          }
+        },
+        {
+          "id": "birdie-bash",
+          "title": "Birdie Bash",
+          "text": "Birdies on featured holes win a chest. Season XP x1.5.",
+          "xp": 1.5,
+          "holes": 4,
+          "chal": {
+            "ev": "birdie",
+            "n": 2
+          }
+        }
+      ]
+    },
+    "list": []
+  },
+  "lb": {
+    "_readme": "Weekly leaderboard per world (tools/engine3d/leaderboard.js). Turn on ONLY after the rules in docs/ops/rtdb-rules.json are published and Anonymous sign-in is enabled (docs/GROWING-LOOP.md).",
+    "enabled": false
+  },
+  "shop": {
+    "_readme": "The shop layout (tools/engine3d/store.js open, owner 6 Dec 'clear marketplace'): v3 = one screen with tabs Coins · Gems · Worlds · Plus · Looks · Power-ups. v3:false = the 2 Dec layout (same cards, old tab row) without an app update.",
+    "v3": true
+  }
 }
