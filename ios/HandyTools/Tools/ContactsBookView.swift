@@ -497,6 +497,7 @@ struct ContactResultsView: View {
             // Only "Deleted" when it's really gone; a card left in an account that refused is named (29 Nov).
             note = ContactDelete.note(out)
             if out.deleted > 0 { DeletedNote.show(.contacts) }
+            ContactDelete.watch(out.gone)   // 7 Dec: say so if the account puts them back
             NotificationCenter.default.post(name: .contactsBinChanged, object: nil)
             Task { await reload() }
         } catch { note = "Couldn't delete — some accounts (like a work directory) don't allow it." }

@@ -402,6 +402,7 @@ private struct ContactsTidySheet: View {
             let out = try? await Task.detached { try ContactDelete.delete(ids) }.value
             await MainActor.run {
                 busy = false; NotificationCenter.default.post(name: .contactsBinChanged, object: nil)
+                if let out { ContactDelete.watch(out.gone) }   // 7 Dec: say so if an account puts them back
                 // Only gone when it's really gone (29 Nov: a "deleted" contact came back).
                 if let out, out.stillThere.isEmpty { HandyHaptics.success(); DeletedNote.show(.contacts); onChanged(); dismiss() }
                 else { failNote = out.map(ContactDelete.note) ?? "Couldn't delete these. Nothing was changed."; onChanged() }

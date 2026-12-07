@@ -61648,5 +61648,55 @@
   "ja": "名刺を読み取り中",
   "pt": "A ler os cartões",
   "zh": "正在读取名片"
+ },
+ "A contact": {
+  "de": "Ein Kontakt",
+  "es": "Un contacto",
+  "fr": "Un contact",
+  "hi": "एक संपर्क",
+  "it": "Un contatto",
+  "ja": "連絡先",
+  "pt": "Um contacto",
+  "zh": "一个联系人"
+ },
+ "came back — it was put back by": {
+  "de": "ist wieder da – zurückgelegt von",
+  "es": "ha vuelto: lo restauró",
+  "fr": "est revenu — remis par",
+  "hi": "वापस आ गया — इसे वापस रखा",
+  "it": "è tornato: l'ha rimesso",
+  "ja": "が戻りました。戻したのは",
+  "pt": "voltou — foi reposto por",
+  "zh": "又出现了——放回它的是"
+ },
+ "Delete it there too, or it keeps coming back.": {
+  "de": "Lösche ihn auch dort, sonst kommt er immer wieder.",
+  "es": "Elimínalo también allí o seguirá volviendo.",
+  "fr": "Supprimez-le aussi là-bas, sinon il reviendra.",
+  "hi": "इसे वहाँ भी हटाएँ, वरना यह लौटता रहेगा।",
+  "it": "Eliminalo anche lì, altrimenti continuerà a tornare.",
+  "ja": "そちらでも削除しないと、また戻ります。",
+  "pt": "Apague-o também lá, ou continuará a voltar.",
+  "zh": "也请在那里删除，否则它会一直回来。"
+ },
+ "For Gmail: contacts.google.com": {
+  "de": "Für Gmail: contacts.google.com",
+  "es": "Para Gmail: contacts.google.com",
+  "fr": "Pour Gmail : contacts.google.com",
+  "hi": "Gmail के लिए: contacts.google.com",
+  "it": "Per Gmail: contacts.google.com",
+  "ja": "Gmail の場合: contacts.google.com",
+  "pt": "Para o Gmail: contacts.google.com",
+  "zh": "Gmail：contacts.google.com"
+ },
+ "the account it's saved in": {
+  "de": "das Konto, in dem er gespeichert ist",
+  "es": "la cuenta donde está guardado",
+  "fr": "le compte où il est enregistré",
+  "hi": "वह खाता जिसमें यह सहेजा है",
+  "it": "l'account in cui è salvato",
+  "ja": "保存先のアカウント",
+  "pt": "a conta onde está guardado",
+  "zh": "保存它的账户"
  }
 }
