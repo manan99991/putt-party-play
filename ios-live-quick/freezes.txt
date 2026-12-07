@@ -1,0 +1,2 @@
+SLOW| main thread busy at 19:06:56 (sample 2): 91% busy in: system code only
+SLOW| main thread busy at 19:07:42 (sample 3): 100% busy in: closure #1 in closure #1 in Tuner.start() | Tuner.begin()
