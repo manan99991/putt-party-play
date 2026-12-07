@@ -1,40 +1,40 @@
-RENDER|crossfade|10.1 s of video in 26.5 s
-Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (40.671 seconds).
+RENDER|zoomPulse|8.9 s of video in 103.7 s
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (114.778 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
+2026-12-07 12:13:24.923507+0000 HandyTools[4487:30807] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 12:13:24.925761+0000 HandyTools[4487:30807] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|crossfade|10.1 s of video in 21.1 s
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (31.516 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
-2026-12-07 11:42:32.629881+0000 HandyTools[3769:35259] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 11:42:32.634970+0000 HandyTools[3769:35259] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|dust|11.2 s of video in 21.3 s
-Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (27.640 seconds).
+2026-12-07 12:13:53.157376+0000 HandyTools[4487:30272] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 12:13:53.166480+0000 HandyTools[4487:30272] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|dust|11.2 s of video in 24.5 s
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (31.608 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
-2026-12-07 11:42:56.696217+0000 HandyTools[3769:35176] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 11:42:56.698243+0000 HandyTools[3769:35176] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|glitch|8.9 s of video in 13.3 s
-Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (15.922 seconds).
+2026-12-07 12:14:20.407896+0000 HandyTools[4487:26943] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 12:14:20.411576+0000 HandyTools[4487:26943] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|glitch|8.9 s of video in 15.2 s
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (17.964 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
-2026-12-07 11:43:13.792596+0000 HandyTools[3769:35259] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 11:43:13.801555+0000 HandyTools[3769:35259] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|heart|10.6 s of video in 36.0 s
-Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (39.879 seconds).
+2026-12-07 12:14:39.575370+0000 HandyTools[4487:26950] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 12:14:39.578442+0000 HandyTools[4487:26950] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|heart|10.6 s of video in 20.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (24.522 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
-2026-12-07 11:43:53.031106+0000 HandyTools[3769:35176] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 11:43:53.034642+0000 HandyTools[3769:35176] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|iris|10.1 s of video in 20.8 s
-Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (24.050 seconds).
+2026-12-07 12:15:03.956125+0000 HandyTools[4487:30880] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 12:15:03.960255+0000 HandyTools[4487:30880] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|iris|10.1 s of video in 20.2 s
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (24.025 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
-2026-12-07 11:44:22.623795+0000 HandyTools[3769:35601] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 11:44:22.628634+0000 HandyTools[3769:35601] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|kenBurns|10.1 s of video in 44.3 s
-Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (53.011 seconds).
+2026-12-07 12:15:34.529227+0000 HandyTools[4487:36169] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 12:15:34.537581+0000 HandyTools[4487:36169] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|kenBurns|10.1 s of video in 16.2 s
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (26.785 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
-2026-12-07 11:45:17.961021+0000 HandyTools[3769:18331] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 11:45:17.969120+0000 HandyTools[3769:18331] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|lightLeak|11.2 s of video in 32.7 s
-Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (43.791 seconds).
+2026-12-07 12:16:05.144298+0000 HandyTools[4487:30272] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 12:16:05.149310+0000 HandyTools[4487:30272] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|lightLeak|11.2 s of video in 23.0 s
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (37.145 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
-2026-12-07 11:45:55.189458+0000 HandyTools[3769:18331] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 11:45:55.195014+0000 HandyTools[3769:18331] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|pixelate|10.1 s of video in 23.8 s
-Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (28.289 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
-2026-12-07 11:46:21.916626+0000 HandyTools[3769:37018] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 11:46:21.918821+0000 HandyTools[3769:37018] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 12:16:33.768303+0000 HandyTools[4487:36600] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 12:16:33.775899+0000 HandyTools[4487:36600] [] (Fig) signalled err=-12900 at <>:2705
