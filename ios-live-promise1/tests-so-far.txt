@@ -1,12 +1,11 @@
 Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' started.
 <unknown>:0: error: -[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact] : Failed to get matching snapshots: Timed out while evaluating UI query.
-Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' failed (327.858 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' failed (276.608 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' started.
-Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' passed (52.807 seconds).
+<unknown>:0: error: -[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive] : Failed to terminate com.tenzy.toolkit:5583: Failed to terminate com.tenzy.toolkit:0
+Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' failed (145.938 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' started.
-Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' passed (85.825 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' passed (91.627 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' started.
-Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' passed (94.690 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' passed (29.735 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' started.
-Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' passed (88.227 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' started.

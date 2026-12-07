@@ -1,40 +1,40 @@
-    t =    75.75s     Check for interrupting elements affecting "first-try" Button
-    t =    75.94s     Synthesize event
-    t =    76.39s     Wait for com.tenzy.toolkit to idle
-    t =    77.51s Waiting 90.0s for "Your result" StaticText to exist
-    t =    78.51s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
-    t =    78.52s         Checking existence of `"Your result" StaticText`
-    t =    81.17s         Capturing element debug description
-    t =    81.59s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
-    t =    81.59s         Checking existence of `"Your result" StaticText`
-    t =    82.00s         Capturing element debug description
-    t =    82.55s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
-    t =    82.55s         Checking existence of `"Your result" StaticText`
-    t =    82.74s         Capturing element debug description
-    t =    83.52s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
-    t =    83.52s         Checking existence of `"Your result" StaticText`
-    t =    83.71s         Capturing element debug description
-    t =    84.53s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
-    t =    84.53s         Checking existence of `"Your result" StaticText`
-    t =    84.69s         Capturing element debug description
-    t =    85.51s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
-    t =    85.51s         Checking existence of `"Your result" StaticText`
-    t =    85.64s         Capturing element debug description
-    t =    86.53s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
-    t =    86.53s         Checking existence of `"Your result" StaticText`
-    t =    86.65s         Capturing element debug description
-    t =    87.52s     Checking `Expect predicate `existsNoRetry == 1` for object "Your result" StaticText`
-    t =    87.52s         Checking existence of `"Your result" StaticText`
-    t =    87.65s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' passed (88.227 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' started.
-    t =     0.00s Start Test at 2026-12-07 01:48:55.301
-    t =     0.13s Set Up
-    t =     0.14s Open com.tenzy.toolkit
-    t =     0.14s     Launch com.tenzy.toolkit
-    t =     0.14s         Terminate com.tenzy.toolkit:20104
-2026-12-07 01:48:56.504 xcodebuild[6035:24266] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 01:48:56.504 xcodebuild[6035:24266] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     2.99s         Setting up automation session
-    t =     8.22s         Wait for com.tenzy.toolkit to idle
-    t =    11.28s Waiting 20.0s for "foryou-car" Any to exist
+    t =    19.44s                         Wait for com.apple.springboard to idle
+    t =    19.44s                         Find the "Allow" Button
+    t =    19.51s                         Check for interrupting elements affecting "Allow" Button
+    t =    19.57s                         Synthesize event
+    t =    20.12s                         Wait for com.apple.springboard to idle
+    t =    20.38s                     Waiting 1.0s for Alert to not exist
+    t =    21.38s                         Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    21.39s                             Checking existence of `Alert`
+    t =    21.43s                         Checking existence of `Alert`
+    t =    21.47s                     Verifying handling...
+    t =    21.65s Confirmed successful handling of interrupting element
+    t =    21.66s                 Synthesize event
+    t =    22.23s                     Scroll element to visible
+    t =    22.26s                     Find the "full-size" Button
+    t =    22.40s                     Computed hit point {354, 700} after scrolling to visible
+    t =    22.70s                 Wait for com.tenzy.toolkit to idle
+    t =    24.24s             Waiting 10.0s for "viewer-done" Button to exist
+    t =    25.30s                 Checking `Expect predicate `existsNoRetry == 1` for object "viewer-done" Button`
+    t =    25.30s                     Checking existence of `"viewer-done" Button`
+    t =    25.59s             Checking existence of `Button (First Match)`
+    t =    25.62s             Tap "viewer-done" Button
+    t =    25.62s                 Wait for com.tenzy.toolkit to idle
+    t =    25.62s                 Find the "viewer-done" Button
+    t =    25.69s                 Check for interrupting elements affecting "viewer-done" Button
+    t =    25.75s                 Synthesize event
+    t =    26.07s                 Wait for com.tenzy.toolkit to idle
+    t =    26.49s             Waiting 10.0s for "viewer-done" Button to not exist
+    t =    27.56s                 Checking `Expect predicate `existsNoRetry == 0` for object "viewer-done" Button`
+    t =    27.57s                     Checking existence of `"viewer-done" Button`
+    t =    27.61s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' passed (29.735 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' started.
+    t =     0.00s Start Test at 2026-12-07 02:25:20.643
+    t =     0.06s Set Up
+    t =     0.07s             Open com.tenzy.toolkit
+    t =     0.07s                 Launch com.tenzy.toolkit
+    t =     0.07s                     Terminate com.tenzy.toolkit:14188
+2026-12-07 02:25:21.776 xcodebuild[4141:18955] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 02:25:21.776 xcodebuild[4141:18955] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.29s                     Setting up automation session
