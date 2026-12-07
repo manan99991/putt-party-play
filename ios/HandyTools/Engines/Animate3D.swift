@@ -110,8 +110,8 @@ final class Stage3D {
             c.cgContext.restoreGState()
         }
         if textures.count > 24 { textures.removeAll() }
-        textures[key] = img
-        return img
+        let rgbImg = Stage3D.rgb(img); textures[key] = rgbImg
+        return rgbImg
     }
 
     private func light(_ type: SCNLight.LightType, _ intensity: CGFloat, color: UIColor = .white, at p: SCNVector3, look: SCNVector3 = SCNVector3Zero, shadows: Bool = false) {
@@ -495,8 +495,8 @@ final class Stage3D {
             UIColor(red: 0.97, green: 0.96, blue: 0.94, alpha: 1).setFill(); c.fill(CGRect(origin: .zero, size: size))
             ph.draw(in: inner)
         }
-        textures[key] = img
-        return img
+        let rgbImg = Stage3D.rgb(img); textures[key] = rgbImg
+        return rgbImg
     }
 
     private func updatePolaroids(_ p: Animate.Phase, t: Double, tl: Animate.Timeline) {
@@ -703,8 +703,8 @@ final class Stage3D {
             UIColor(red: 1, green: 0.6, blue: 0.2, alpha: 0.75).setFill()
             ("\(j + 1)A" as NSString).draw(at: CGPoint(x: H * 0.05, y: H * 0.085), withAttributes: [.font: UIFont.monospacedSystemFont(ofSize: H * 0.03, weight: .bold), .foregroundColor: UIColor(red: 1, green: 0.62, blue: 0.2, alpha: 0.8)])
         }
-        textures[key] = img
-        return img
+        let rgbImg = Stage3D.rgb(img); textures[key] = rgbImg
+        return rgbImg
     }
 
     private func updateFilm(_ p: Animate.Phase, t: Double) {
@@ -1295,6 +1295,17 @@ final class Stage3D {
     }
 
     // MARK: textures
+
+    /// The picture as full-colour RGB. A picture with only greys can come out as a one-channel image, which becomes a
+    /// one-channel sRGB texture some GPUs don't support (black-and-white photos, scans, text).
+    static func rgb(_ img: UIImage) -> UIImage {
+        guard let cg = img.cgImage else { return img }
+        if cg.colorSpace?.model == .rgb && cg.bitsPerPixel >= 24 { return img }
+        guard let ctx = CGContext(data: nil, width: cg.width, height: cg.height, bitsPerComponent: 8, bytesPerRow: 0,
+                                  space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return img }
+        ctx.draw(cg, in: CGRect(x: 0, y: 0, width: cg.width, height: cg.height))
+        return ctx.makeImage().map { UIImage(cgImage: $0, scale: img.scale, orientation: img.imageOrientation) } ?? img
+    }
 
     static func gradient(top: UIColor, bottom: UIColor) -> UIImage {
         let s = CGSize(width: 8, height: 256)
