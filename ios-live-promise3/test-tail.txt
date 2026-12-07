@@ -1,40 +1,40 @@
-    t =    58.61s     Synthesize event
-    t =    59.07s     Wait for com.tenzy.toolkit to idle
-    t =    61.16s Find the "smartrun-test-readyToPost" Button
-    t =    61.33s Swipe up Target Application 'com.tenzy.toolkit'
-    t =    61.34s     Wait for com.tenzy.toolkit to idle
-    t =    61.34s     Find the Target Application 'com.tenzy.toolkit'
-    t =    61.40s     Check for interrupting elements affecting "Tenzy" Application
-    t =    61.47s     Synthesize event
-    t =    61.92s     Wait for com.tenzy.toolkit to idle
-    t =    64.03s Find the "smartrun-test-readyToPost" Button
-    t =    64.22s Tap "smartrun-test-readyToPost" Button
-    t =    64.22s     Wait for com.tenzy.toolkit to idle
-    t =    64.23s     Find the "smartrun-test-readyToPost" Button
-    t =    64.30s     Check for interrupting elements affecting "smartrun-test-readyToPost" Button
-    t =    64.44s     Synthesize event
-    t =    64.76s     Wait for com.tenzy.toolkit to idle
-    t =    67.55s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    68.03s Checking existence of `"smartruns-note" Any`
-    t =    73.36s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    73.70s Checking existence of `"smartruns-note" Any`
-    t =    79.10s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    79.55s Checking existence of `"smartruns-note" Any`
-    t =    84.84s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    85.32s Checking existence of `"smartruns-note" Any`
-    t =    90.70s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    90.94s Checking existence of `"smartruns-note" Any`
-    t =    96.13s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    96.42s Checking existence of `"smartruns-note" Any`
-    t =   101.84s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =   102.22s Checking existence of `"smartruns-note" Any`
-    t =   107.44s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =   107.74s Checking existence of `"smartruns-note" Any`
-    t =   112.96s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =   113.17s Checking existence of `"smartruns-note" Any`
-    t =   118.42s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =   118.72s Checking existence of `"smartruns-note" Any`
-    t =   123.87s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =   124.11s Checking existence of `"smartruns-note" Any`
-    t =   129.31s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =   160.34s Checking existence of `"smartrun-check-readyToPost" Any` (retry 1)
+    t =    18.52s Waiting 20.0s for "mine-mytools" Any to exist
+    t =    19.57s     Checking `Expect predicate `existsNoRetry == 1` for object "mine-mytools" Any`
+    t =    19.57s         Checking existence of `"mine-mytools" Any`
+    t =    19.83s Tap "mine-mytools" Any
+    t =    19.83s     Wait for com.tenzy.toolkit to idle
+    t =    19.90s     Find the "mine-mytools" Any
+    t =    19.95s     Check for interrupting elements affecting "mine-mytools" Button
+    t =    20.04s     Synthesize event
+    t =    20.48s     Wait for com.tenzy.toolkit to idle
+    t =    22.42s Waiting 20.0s for "Run Shrink a photo to under 2 MB" Button to exist
+    t =    23.47s     Checking `Expect predicate `existsNoRetry == 1` for object "Run Shrink a photo to under 2 MB" Button`
+    t =    23.47s         Checking existence of `"Run Shrink a photo to under 2 MB" Button`
+    t =    23.70s Tap "Run Shrink a photo to under 2 MB" Button
+    t =    23.70s     Wait for com.tenzy.toolkit to idle
+    t =    23.71s     Find the "Run Shrink a photo to under 2 MB" Button
+    t =    23.79s     Check for interrupting elements affecting "Run Shrink a photo to under 2 MB" Button
+    t =    23.86s     Synthesize event
+    t =    24.17s     Wait for com.tenzy.toolkit to idle
+    t =    27.79s Checking existence of `"Shrink a photo to under 2 MB" StaticText`
+    t =    27.87s Checking existence of `"Run Shrink a photo to under 2 MB" Button`
+    t =    27.93s Tap "Done" Button
+    t =    27.93s     Wait for com.tenzy.toolkit to idle
+    t =    27.94s     Find the "Done" Button
+    t =    27.97s     Check for interrupting elements affecting "chevron.left" Button
+    t =    28.04s     Synthesize event
+    t =    28.36s     Wait for com.tenzy.toolkit to idle
+    t =    28.79s Waiting 10.0s for "Run Shrink a photo to under 2 MB" Button to exist
+    t =    29.84s     Checking `Expect predicate `existsNoRetry == 1` for object "Run Shrink a photo to under 2 MB" Button`
+    t =    29.85s         Checking existence of `"Run Shrink a photo to under 2 MB" Button`
+    t =    30.08s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testRunFromMyToolsStaysOpenAndComesBack]' passed (30.440 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testScamCheckLandsOnTheShieldVerdict]' started.
+    t =     0.00s Start Test at 2026-12-07 04:53:02.012
+    t =     0.07s Set Up
+    t =     0.07s Open com.tenzy.toolkit
+    t =     0.07s     Launch com.tenzy.toolkit
+    t =     0.07s         Terminate com.tenzy.toolkit:17736
+2026-12-07 04:53:03.099 xcodebuild[2931:14763] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 04:53:03.099 xcodebuild[2931:14763] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.28s         Setting up automation session
