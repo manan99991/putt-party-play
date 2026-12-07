@@ -1,5 +1,31 @@
 == promise1 (results)
-Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' passed (133.518 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 133.518 (133.574) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 133.518 (133.584) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 133.518 (133.590) seconds
+<unknown>:0: error: -[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact] : Failed to get matching snapshots: Timed out while evaluating UI query.
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' failed (567.799 seconds).
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:1013: error: -[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive] : XCTAssertTrue failed - Log button: Done — all personal
+Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' failed (48.952 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' passed (81.207 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' passed (36.541 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' passed (33.143 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' passed (24.215 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' passed (15.879 seconds).
+DIAG| home before swipe: card (20.0, 692.3333333333334, 362.0, 70.0) top (58.666666666666664, 156.33333333333331, 257.3333333333333, 20.00000000000003) window (0.0, 0.0, 402.0, 874.0) fit step=3 scale=nil natural=708 shown=708 room=725 refits=0
+DIAG| home after swipe: card (20.0, 692.3333333333334, 362.0, 70.0) top (58.666666666666664, 156.33333333333331, 257.3333333333333, 20.00000000000003) fit step=3 scale=nil natural=708 shown=708 room=725 refits=0
+Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling]' passed (21.681 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testInvoiceOpensFromBusinessMakesAPDFAndWaitsUntilPaid]' passed (33.982 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testPortalPDFShowsItsSizeCheck]' passed (37.065 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce]' passed (29.742 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testReceiptTestRunKeepsTheAppAnswering]' passed (51.126 seconds).
+DIAG| share sheet for table-csv took 5.1 s (opened: true)
+DIAG| share sheet still open after close attempt 1 (table-csv)
+DIAG| share sheet still open after close attempt 2 (table-csv)
+DIAG| share sheet still open after close attempt 3 (table-csv)
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:657: error: -[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay] : XCTAssertTrue failed - the Share sheet didn't close (round 1)
+DIAG| after table-csv round 1: Done exists=true hittable=false; button hittable=false
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:673: error: -[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay] : XCTAssertTrue failed - the page went blank after the Share sheet closed — table-csv can't be reached (round 1)
+Test Case '-[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay]' failed (84.908 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testTappingNearAPhotosEdgePicksThatPhoto]' passed (97.296 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testVideoEffectsPreviewIsNeverABlackBox]' passed (111.172 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' passed (29.132 seconds).
+	 Executed 16 tests, with 4 failures (0 unexpected) in 1303.841 (1303.902) seconds
+	 Executed 16 tests, with 4 failures (0 unexpected) in 1303.841 (1303.905) seconds
+	 Executed 16 tests, with 4 failures (0 unexpected) in 1303.841 (1303.908) seconds
