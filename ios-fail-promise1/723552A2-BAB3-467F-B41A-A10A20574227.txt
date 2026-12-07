@@ -1,0 +1,53 @@
+Application, 0x1074066c0, pid: 14868, label: 'Tenzy' <App element pid: 14868>
+  Window (Main), 0x107407ac0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14868, elementOrHash.elementID: 4373021696.4>
+    Other, 0x107406a80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14868, elementOrHash.elementID: 4374317568.5>
+      Other, 0x107407e80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14868, elementOrHash.elementID: 4374350336.6>
+        Other, 0x107407340, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14868, elementOrHash.elementID: 4373020672.7>
+          Other, 0x107407200, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14868, elementOrHash.elementID: 4610052800.8>
+            Other, 0x1074075c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14868, elementOrHash.elementID: 4374322176.9>
+              NavigationBar, 0x107407840, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting' <AX element pid: 14868, elementOrHash.elementID: 4421329920.10>
+                Button, 0x107405f40, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back' <AX element pid: 14868, elementOrHash.elementID: 4921841984.13>
+              Other, 0x107405a40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14868, elementOrHash.elementID: 4423785920.11>
+                Other, 0x1074070c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14868, elementOrHash.elementID: 4614971264.14>
+                  Other, 0x107407480, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14868, elementOrHash.elementID: 4372974208.16>
+                    Other, 0x107405cc0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14868, elementOrHash.elementID: 4610060800.17>
+                      Image, 0x107406080, {{-5.0, 0.0}, {412.0, 893.0}}, label: 'bg_studio_midnight_dark_page' <AX element pid: 14868, elementOrHash.elementID: 4610063360.18>
+                      ScrollView, 0x107406d00, {{-5.0, 0.0}, {412.0, 874.0}} <AX element pid: 14868, elementOrHash.elementID: 4372656128.19>
+                        Other, 0x107406bc0, {{-5.0, 0.0}, {412.0, 874.0}} <AX element pid: 14868, elementOrHash.elementID: 4423793984.21>
+                          Other, 0x107407d40, {{-5.0, 0.0}, {412.0, 156.0}} <AX element pid: 14868, elementOrHash.elementID: 4614972608.25>
+                        Other, 0x107407c00, {{-5.0, 0.0}, {412.0, 874.0}} <AX element pid: 14868, elementOrHash.elementID: 4423793536.22>
+                        Other, 0x1074048c0, {{-5.0, 116.0}, {412.0, 678.0}} <AX element pid: 14868, elementOrHash.elementID: 4421665792.23>
+                          StaticText, 0x1074061c0, {{14.5, 123.5}, {373.0, 116.3}}, label: 'Video Studio, Funny faces, a new background, music, looks and words — then save it or post it anywhere.' <AX element pid: 14868, elementOrHash.elementID: 4610053920.26>
+                            StaticText, 0x107406940, {{97.0, 140.0}, {131.0, 26.3}}, label: 'Video Studio' <AX element pid: 14868, elementOrHash.elementID: 4610053600.39>
+                            Image, 0x107407980, {{31.0, 155.7}, {52.0, 52.0}} <AX element pid: 14868, elementOrHash.elementID: 4610053120.40>
+                            StaticText, 0x107c3fc00, {{97.0, 169.3}, {260.0, 54.0}}, label: 'Funny faces, a new background, music, looks and words — then save it or post it anywhere.' <AX element pid: 14868, elementOrHash.elementID: 4610053760.41>
+                          StaticText, 0x107c3ee40, {{35.0, 267.3}, {93.0, 15.7}}, label: 'Also in this tool' <AX element pid: 14868, elementOrHash.elementID: 4610054240.27>
+                          Button, 0x107c3c000, {{35.0, 291.0}, {332.0, 111.3}}, identifier: 'job-funny', label: 'Funny moments, A record scratch, a dramatic zoom or crickets on the funny bit., A short clip with the sound and zoom on the moment' <AX element pid: 14868, elementOrHash.elementID: 4610056640.28>
+                            Image, 0x107c3d400, {{51.0, 303.0}, {40.0, 40.0}} <AX element pid: 14868, elementOrHash.elementID: 4610054400.42>
+                            StaticText, 0x107c3e580, {{103.0, 303.0}, {121.3, 19.3}}, label: 'Funny moments' <AX element pid: 14868, elementOrHash.elementID: 4610055200.43>
+                            Image, 0x107c3ed00, {{343.7, 308.0}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Forward' <AX element pid: 14868, elementOrHash.elementID: 4610055680.44>
+                            StaticText, 0x107c3fd40, {{103.0, 326.3}, {212.3, 31.3}}, label: 'A record scratch, a dramatic zoom or crickets on the funny bit.' <AX element pid: 14868, elementOrHash.elementID: 4610054720.45>
+                            Image, 0x107c3fe80, {{104.3, 363.7}, {11.3, 9.7}}, identifier: 'arrow.turn.down.right', label: 'Arrow Turning Down Then Right' <AX element pid: 14868, elementOrHash.elementID: 4610055360.46>
+                            StaticText, 0x107c3f480, {{104.3, 361.7}, {203.7, 28.7}}, label: 'A short clip with the sound and zoom on the moment' <AX element pid: 14868, elementOrHash.elementID: 4610056480.47>
+                          StaticText, 0x107c3d040, {{60.0, 442.3}, {34.0, 36.0}}, label: '🎬' <AX element pid: 14868, elementOrHash.elementID: 4610057760.29>
+                          StaticText, 0x107c3e940, {{122.0, 442.3}, {34.0, 36.0}}, label: '🌅' <AX element pid: 14868, elementOrHash.elementID: 4610057920.30>
+                          StaticText, 0x107c3e440, {{184.0, 442.3}, {34.0, 36.0}}, label: '🪩' <AX element pid: 14868, elementOrHash.elementID: 4610058080.31>
+                          StaticText, 0x107c3db80, {{246.0, 442.3}, {34.0, 36.0}}, label: '☁️' <AX element pid: 14868, elementOrHash.elementID: 4610058240.32>
+                          StaticText, 0x107c3d180, {{308.0, 442.3}, {34.0, 36.0}}, label: '💖' <AX element pid: 14868, elementOrHash.elementID: 4610058560.33>
+                          StaticText, 0x107c3c8c0, {{51.0, 502.3}, {300.0, 95.7}}, label: 'Pick a video or a photo. Give it a whole vibe in one tap — Cinematic, Golden hour, Party, Retro VHS — or build your own with looks, light, motion, sparkle and words. Any festival too.' <AX element pid: 14868, elementOrHash.elementID: 4610058880.34>
+                          Button, 0x107c3e300, {{51.0, 614.0}, {300.0, 52.0}}, identifier: 'celebrate-pick', label: 'Choose a video or photo' <AX element pid: 14868, elementOrHash.elementID: 4610059360.35>
+                            StaticText, 0x107c3f5c0, {{94.7, 630.6}, {214.3, 19.3}}, label: 'Choose a video or photo' <AX element pid: 14868, elementOrHash.elementID: 4610059200.48>
+                            Image, 0x107c3c3c0, {{94.7, 631.3}, {21.0, 17.3}}, identifier: 'photo.on.rectangle.angled', label: 'Photo On An Angled Rectangle' <AX element pid: 14868, elementOrHash.elementID: 4610059040.49>
+                          Button, 0x107c3d7c0, {{51.0, 682.0}, {146.0, 52.0}}, identifier: 'tool-record', label: 'Record' <AX element pid: 14868, elementOrHash.elementID: 4610059840.36>
+                            StaticText, 0x107c3d540, {{51.0, 682.0}, {146.0, 52.0}}, label: 'Record' <AX element pid: 14868, elementOrHash.elementID: 4610059680.50>
+                            Image, 0x107c3fac0, {{83.7, 701.3}, {20.0, 13.3}}, identifier: 'video', label: 'Video' <AX element pid: 14868, elementOrHash.elementID: 4610059520.51>
+                          Button, 0x107c3da40, {{205.0, 682.0}, {146.0, 52.0}}, identifier: 'tool-camera', label: 'Take a photo' <AX element pid: 14868, elementOrHash.elementID: 4610060480.37>
+                            StaticText, 0x107c3cf00, {{205.0, 682.0}, {146.0, 52.0}}, label: 'Take a photo' <AX element pid: 14868, elementOrHash.elementID: 4610060000.52>
+                            Image, 0x107c3f200, {{216.0, 700.0}, {19.7, 15.3}}, identifier: 'camera', label: 'Camera' <AX element pid: 14868, elementOrHash.elementID: 4610060160.53>
+                        Other, 0x107c3c780, {{374.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 14868, elementOrHash.elementID: 4421670400.24>
+                          Other, 0x107c3e1c0, {{401.0, 165.0}, {3.0, 644.0}} <AX element pid: 14868, elementOrHash.elementID: 4614972160.38>
+                        Other, 0x107c3e080, {{374.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 14868, elementOrHash.elementID: 4421670400.24>
+                          Other, 0x107c3ea80, {{401.0, 165.0}, {3.0, 644.0}} <AX element pid: 14868, elementOrHash.elementID: 4614972160.38>
+                      Other, 0x107c3df40, {{201.0, 478.0}, {0.0, 0.0}} <AX element pid: 14868, elementOrHash.elementID: 4614963200.20>
+              Toolbar, 0x107c3f340, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar' <AX element pid: 14868, elementOrHash.elementID: 4374322688.12>
+                Other, 0x107c3c640, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14868, elementOrHash.elementID: 4374323200.15>
