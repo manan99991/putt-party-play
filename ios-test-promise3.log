@@ -1,5 +1,6 @@
 == promise3 (results)
-Test Case '-[HandyToolsUITests.PromiseTests testIDCopyToolsFinishOnTheIDCopyScreen]' passed (130.376 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 130.376 (130.420) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 130.376 (130.427) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 130.376 (130.432) seconds
+<unknown>:0: error: -[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt] : Failed to get matching snapshots: Timed out while evaluating UI query.
+Test Case '-[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt]' failed (223.901 seconds).
+	 Executed 1 test, with 1 failure (0 unexpected) in 223.901 (223.917) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 223.901 (223.924) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 223.901 (223.930) seconds
