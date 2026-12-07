@@ -1,40 +1,40 @@
-RENDER|dust|11.2 s of video in 28.9 s
-Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (34.727 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
-2026-12-07 20:24:38.298825+0000 HandyTools[4464:29158] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 20:24:38.303171+0000 HandyTools[4464:29158] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|glitch|8.9 s of video in 22.3 s
-Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (25.103 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
-2026-12-07 20:25:04.579315+0000 HandyTools[4464:29158] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 20:25:04.582224+0000 HandyTools[4464:29158] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|heart|10.6 s of video in 17.4 s
-Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (21.447 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
-2026-12-07 20:25:25.545079+0000 HandyTools[4464:28396] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 20:25:25.553007+0000 HandyTools[4464:28396] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|iris|10.1 s of video in 17.2 s
-Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (20.760 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
-2026-12-07 20:25:52.489822+0000 HandyTools[4464:28202] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 20:25:52.493804+0000 HandyTools[4464:28202] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|kenBurns|10.1 s of video in 20.4 s
-Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (30.014 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
-2026-12-07 20:26:28.134516+0000 HandyTools[4464:28201] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 20:26:28.149818+0000 HandyTools[4464:28201] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|lightLeak|11.2 s of video in 22.2 s
-Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (37.491 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
-2026-12-07 20:26:54.708793+0000 HandyTools[4464:37449] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 20:26:54.715602+0000 HandyTools[4464:37449] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|pixelate|10.1 s of video in 19.6 s
-Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (23.899 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
-2026-12-07 20:27:17.254164+0000 HandyTools[4464:29158] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 20:27:17.257066+0000 HandyTools[4464:29158] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|ripple|11.2 s of video in 50.5 s
-Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' passed (53.464 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' started.
-2026-12-07 20:28:10.434119+0000 HandyTools[4464:28396] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 20:28:10.437266+0000 HandyTools[4464:28396] [] (Fig) signalled err=-12900 at <>:2705
+Test Case '-[HandyToolsTests.EngineTests testExcelWorkbookKeepsNumbersAsNumbers]' started.
+Test Case '-[HandyToolsTests.EngineTests testExcelWorkbookKeepsNumbersAsNumbers]' passed (0.031 seconds).
+Test Case '-[HandyToolsTests.EngineTests testFaceEmojiCoversOnlyChosenFacesAndMergesDetections]' started.
+Test Case '-[HandyToolsTests.EngineTests testFaceEmojiCoversOnlyChosenFacesAndMergesDetections]' passed (1.444 seconds).
+Test Case '-[HandyToolsTests.EngineTests testFileKindClassifier]' started.
+Test Case '-[HandyToolsTests.EngineTests testFileKindClassifier]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.EngineTests testFillFormWritesRealFields]' started.
+2026-12-07 20:41:06.455072+0000 HandyTools[4464:19296] CoreText note: Client requested name ".SFUI-Regular", it will get TimesNewRomanPSMT rather than the intended font. All system UI font access should be through proper APIs such as CTFontCreateUIFontForLanguage() or +[UIFont systemFontOfSize:].
+2026-12-07 20:41:06.455426+0000 HandyTools[4464:19296] CoreText note: Set a breakpoint on CTFontLogSystemFontNameRequest to debug.
+Test Case '-[HandyToolsTests.EngineTests testFillFormWritesRealFields]' passed (0.413 seconds).
+Test Case '-[HandyToolsTests.EngineTests testFitItKnowsWhereThingsAreGoing]' started.
+Test Case '-[HandyToolsTests.EngineTests testFitItKnowsWhereThingsAreGoing]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.EngineTests testFlashlightMorseSirenAndShortcut]' started.
+Test Case '-[HandyToolsTests.EngineTests testFlashlightMorseSirenAndShortcut]' passed (0.046 seconds).
+Test Case '-[HandyToolsTests.EngineTests testGeoFormatting]' started.
+Test Case '-[HandyToolsTests.EngineTests testGeoFormatting]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.EngineTests testGifFromPhotosHasEveryFrame]' started.
+2026-12-07 20:41:06.664056+0000 HandyTools[4464:19296] [] CVPixelBufferCreate returned err -6680. width 120, height 120, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-07 20:41:06.666940+0000 HandyTools[4464:19296] [] CVPixelBufferCreate returned err -6680. width 120, height 120, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-07 20:41:06.667493+0000 HandyTools[4464:19296] [] CVPixelBufferCreate returned err -6680. width 120, height 120, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.EngineTests testGifFromPhotosHasEveryFrame]' passed (0.025 seconds).
+Test Case '-[HandyToolsTests.EngineTests testGlossaryFindsTermsAndRedFlags]' started.
+Test Case '-[HandyToolsTests.EngineTests testGlossaryFindsTermsAndRedFlags]' passed (0.033 seconds).
+Test Case '-[HandyToolsTests.EngineTests testIdentifierCleansLabels]' started.
+Test Case '-[HandyToolsTests.EngineTests testIdentifierCleansLabels]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.EngineTests testKeepOnlyMyNewestScreenshots]' started.
+Test Case '-[HandyToolsTests.EngineTests testKeepOnlyMyNewestScreenshots]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.EngineTests testLabelDecodeFlagsAndServingMath]' started.
+Test Case '-[HandyToolsTests.EngineTests testLabelDecodeFlagsAndServingMath]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.EngineTests testLightPanelFindsTheReceiptInADarkScreenshot]' started.
+Test Case '-[HandyToolsTests.EngineTests testLightPanelFindsTheReceiptInADarkScreenshot]' passed (0.171 seconds).
+Test Case '-[HandyToolsTests.EngineTests testLinkCleanerStripsTrackingAndUnwrapsRedirects]' started.
+Test Case '-[HandyToolsTests.EngineTests testLinkCleanerStripsTrackingAndUnwrapsRedirects]' passed (0.020 seconds).
+Test Case '-[HandyToolsTests.EngineTests testLongScreenshotFindsTheLatestScrollAndCutsPages]' started.
+Test Case '-[HandyToolsTests.EngineTests testLongScreenshotFindsTheLatestScrollAndCutsPages]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.EngineTests testLookingForPlacesFindsThemNearby]' started.
+Test Case '-[HandyToolsTests.EngineTests testLookingForPlacesFindsThemNearby]' passed (0.044 seconds).
+Test Case '-[HandyToolsTests.EngineTests testMagnifierPipelineKeepsExtentAndAppliesLooks]' started.
+Test Case '-[HandyToolsTests.EngineTests testMagnifierPipelineKeepsExtentAndAppliesLooks]' passed (0.224 seconds).
+Test Case '-[HandyToolsTests.EngineTests testMakeSearchableAddsRealTextLayer]' started.
