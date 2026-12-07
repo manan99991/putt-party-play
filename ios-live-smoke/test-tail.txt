@@ -1,40 +1,40 @@
-2026-12-07 11:36:57.358 xcodebuild[3204:15904] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    76.05s             Setting up automation session
-    t =    84.52s             Wait for com.tenzy.toolkit to idle
-    t =    89.53s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =    90.54s     Requesting snapshot of accessibility hierarchy for app with pid 28119
-    t =    91.86s     Requesting snapshot of accessibility hierarchy for app with pid 28119
-    t =    92.07s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =    92.07s         Wait for com.tenzy.toolkit to idle
-    t =    92.07s         Find the Target Application 'com.tenzy.toolkit'
-    t =    92.17s         Check for interrupting elements affecting "Tenzy" Application
-    t =    92.28s         Synthesize event
-    t =    92.73s         Wait for com.tenzy.toolkit to idle
-    t =    94.82s     Requesting snapshot of accessibility hierarchy for app with pid 28119
-    t =    95.45s     Requesting snapshot of accessibility hierarchy for app with pid 28119
-    t =    95.66s     Terminate com.tenzy.toolkit:28119
-    t =    96.74s SMOKE light
-    t =    96.74s     Open com.tenzy.toolkit
-    t =    96.74s         Launch com.tenzy.toolkit
-2026-12-07 11:37:18.969 xcodebuild[3204:15904] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 11:37:18.969 xcodebuild[3204:15904] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    97.37s             Setting up automation session
-    t =   105.03s             Wait for com.tenzy.toolkit to idle
-    t =   108.78s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =   109.79s     Requesting snapshot of accessibility hierarchy for app with pid 28687
-    t =   110.57s     Requesting snapshot of accessibility hierarchy for app with pid 28687
-    t =   110.68s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =   110.68s         Wait for com.tenzy.toolkit to idle
-    t =   110.68s         Find the Target Application 'com.tenzy.toolkit'
-    t =   110.73s         Check for interrupting elements affecting "Tenzy" Application
-    t =   110.80s         Synthesize event
-    t =   111.24s         Wait for com.tenzy.toolkit to idle
-    t =   113.36s     Requesting snapshot of accessibility hierarchy for app with pid 28687
-    t =   113.84s     Requesting snapshot of accessibility hierarchy for app with pid 28687
-    t =   113.95s     Terminate com.tenzy.toolkit:28687
-    t =   115.04s SMOKE measure
-    t =   115.04s     Open com.tenzy.toolkit
-    t =   115.04s         Launch com.tenzy.toolkit
-2026-12-07 11:37:37.487 xcodebuild[3204:15904] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 11:37:37.487 xcodebuild[3204:15904] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   115.87s             Setting up automation session
+2026-12-07 11:46:58.451 xcodebuild[3204:15904] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.99s         Setting up automation session
+    t =     9.37s         Wait for com.tenzy.toolkit to idle
+    t =    15.11s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    15.12s Waiting 10.0s for TextField (First Match) to exist
+    t =    16.17s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    16.18s         Checking existence of `TextField (First Match)`
+    t =    16.83s Tap TextField (First Match)
+    t =    16.83s     Wait for com.tenzy.toolkit to idle
+    t =    16.91s     Find the TextField (First Match)
+    t =    17.06s     Check for interrupting elements affecting "describe-field" TextField
+    t =    17.24s     Synthesize event
+    t =    17.75s     Wait for com.tenzy.toolkit to idle
+    t =    28.53s Type 'pdf' into "describe-field" TextField
+    t =    28.53s     Wait for com.tenzy.toolkit to idle
+    t =    33.33s     Find the "describe-field" TextField
+    t =    37.50s     Check for interrupting elements affecting "describe-field" TextField
+    t =    37.93s     Synthesize event
+    t =    38.28s     Wait for com.tenzy.toolkit to idle
+    t =    38.95s Terminate com.tenzy.toolkit:47089
+    t =    41.03s Tear Down
+Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (41.206 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' started.
+    t =     0.00s Start Test at 2026-12-07 11:47:39.556
+    t =     0.07s Set Up
+    t =     0.07s Open com.tenzy.toolkit
+    t =     0.07s     Launch com.tenzy.toolkit
+2026-12-07 11:47:39.636 xcodebuild[3204:15904] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 11:47:39.637 xcodebuild[3204:15904] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.23s         Setting up automation session
+    t =    10.80s         Wait for com.tenzy.toolkit to idle
+    t =    14.56s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    14.57s Get number of matches for: Descendants matching type Any
+    t =    15.06s Terminate com.tenzy.toolkit:48123
+    t =    16.08s Open com.tenzy.toolkit
+    t =    16.08s     Launch com.tenzy.toolkit
+2026-12-07 11:47:55.693 xcodebuild[3204:15904] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 11:47:55.693 xcodebuild[3204:15904] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    17.48s         Setting up automation session
+    t =    27.13s         Wait for com.tenzy.toolkit to idle
