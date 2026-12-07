@@ -1,0 +1,2 @@
+SLOW| main thread busy at 12:20:42 (sample 2): 100% busy in: protocol witness for App.init() in conformance TenzyApp | TenzyApp.init() | Diagnostics.start() | static Diagnostics.deviceLine()
+HANG| main thread stuck at 12:20:51 (sample 3): 100% busy in: protocol witness for App.init() in conformance TenzyApp | TenzyApp.init() | Diagnostics.start() | static Diagnostics.deviceLine()
