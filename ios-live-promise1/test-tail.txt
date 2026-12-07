@@ -1,40 +1,40 @@
-    t =    21.16s             Wait for com.apple.springboard to idle
-    t =    21.16s             Find the "Allow" Button
-    t =    21.22s             Check for interrupting elements affecting "Allow" Button
-    t =    21.28s             Synthesize event
-    t =    21.65s             Wait for com.apple.springboard to idle
-    t =    22.01s         Waiting 1.0s for Alert to not exist
-    t =    23.01s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
-    t =    23.01s                 Checking existence of `Alert`
-    t =    23.05s             Checking existence of `Alert`
-    t =    23.09s         Verifying handling...
-    t =    23.25s Confirmed successful handling of interrupting element
-    t =    23.25s     Synthesize event
-    t =    23.83s         Scroll element to visible
-    t =    23.85s         Find the "full-size" Button
-    t =    24.15s         Computed hit point {354, 700} after scrolling to visible
-    t =    24.45s     Wait for com.tenzy.toolkit to idle
-    t =    25.36s Waiting 10.0s for "viewer-done" Button to exist
-    t =    26.44s     Checking `Expect predicate `existsNoRetry == 1` for object "viewer-done" Button`
-    t =    26.44s         Checking existence of `"viewer-done" Button`
-    t =    26.61s Checking existence of `Button (First Match)`
-    t =    26.65s Tap "viewer-done" Button
-    t =    26.65s     Wait for com.tenzy.toolkit to idle
-    t =    26.65s     Find the "viewer-done" Button
-    t =    26.70s     Check for interrupting elements affecting "viewer-done" Button
-    t =    26.79s     Synthesize event
-    t =    27.13s     Wait for com.tenzy.toolkit to idle
-    t =    27.49s Waiting 10.0s for "viewer-done" Button to not exist
-    t =    28.53s     Checking `Expect predicate `existsNoRetry == 0` for object "viewer-done" Button`
-    t =    28.53s         Checking existence of `"viewer-done" Button`
-    t =    28.62s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' passed (29.182 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' started.
-    t =     0.00s Start Test at 2026-12-07 12:12:32.373
-    t =     0.07s Set Up
-    t =     0.07s Open com.tenzy.toolkit
-    t =     0.07s     Launch com.tenzy.toolkit
-    t =     0.07s         Terminate com.tenzy.toolkit:10888
-2026-12-07 12:12:33.520 xcodebuild[2814:14528] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 12:12:33.520 xcodebuild[2814:14528] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     3.95s         Setting up automation session
+    t =    80.94s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
+    t =    80.94s         Checking existence of `"describe-field" Any`
+    t =    81.68s         Capturing element debug description
+    t =    82.71s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
+    t =    82.71s         Checking existence of `"describe-field" Any`
+    t =    83.97s         Capturing element debug description
+    t =    83.97s     Checking existence of `"describe-field" Any`
+    t =    85.97s Collecting debug information to assist test failure triage
+    t =    85.97s     Requesting snapshot of accessibility hierarchy for app with pid 6294
+    t =    86.09s Checking existence of `Button (Element at index 0)`
+    t =    86.13s Tap Button (Element at index 0)
+    t =    86.13s     Wait for com.tenzy.toolkit to idle
+    t =    86.14s     Find the Button (Element at index 0)
+    t =    86.18s     Check for interrupting elements affecting "BackButton" Button
+    t =    86.25s     Synthesize event
+    t =    86.66s     Wait for com.tenzy.toolkit to idle
+    t =    87.22s Waiting 6.0s for "describe-field" Any to exist
+    t =    88.26s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
+    t =    88.27s         Checking existence of `"describe-field" Any`
+    t =    89.26s Waiting 6.0s for "describe-field" Any to exist
+    t =    90.33s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
+    t =    90.33s         Checking existence of `"describe-field" Any`
+    t =    90.48s Waiting 6.0s for "describe-field" Any to exist
+    t =    91.52s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
+    t =    91.53s         Checking existence of `"describe-field" Any`
+    t =    96.76s         Capturing element debug description
+    t =    96.77s     Checking existence of `"describe-field" Any`
+    t =   100.80s Waiting 15.0s for "describe-field" Any to exist
+    t =   101.85s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
+    t =   101.85s         Checking existence of `"describe-field" Any`
+    t =   105.45s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' passed (111.595 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' started.
+    t =     0.09s Start Test at 2026-12-07 13:05:41.439
+    t =     4.53s Set Up
+    t =     4.83s Open com.tenzy.toolkit
+    t =     4.83s     Launch com.tenzy.toolkit
+    t =     4.83s         Terminate com.tenzy.toolkit:6294
+2026-12-07 13:06:01.886 xcodebuild[2884:15032] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 13:06:02.053 xcodebuild[2884:15032] [MT] IDELaunchParametersSnapshot: no debugger version

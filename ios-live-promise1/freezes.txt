@@ -1,1 +1,0 @@
-SLOW| main thread busy at 12:12:39 (sample 1): 85% busy in: protocol witness for View.body.getter in conformance ResultViewer | ResultViewer.body.getter | closure #1 in ResultViewer.body.getter | closure #1 in closure #1 in ResultViewer.body.getter
