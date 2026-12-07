@@ -1,6 +1,6 @@
 == promise3 (results)
-Test Case '-[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt]' passed (149.973 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testScamCheckLandsOnTheShieldVerdict]' passed (37.562 seconds).
-	 Executed 2 tests, with 0 failures (0 unexpected) in 187.535 (187.627) seconds
-	 Executed 2 tests, with 0 failures (0 unexpected) in 187.535 (187.818) seconds
-	 Executed 2 tests, with 0 failures (0 unexpected) in 187.535 (187.827) seconds
+<unknown>:0: error: -[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt] : Failed to get matching snapshots: Unable to perform work on main run loop, process main thread busy for 30.0s
+Test Case '-[HandyToolsUITests.PromiseTests testReadyToPostMakesATallClipAndSavesIt]' failed (270.652 seconds).
+	 Executed 1 test, with 1 failure (0 unexpected) in 270.652 (270.692) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 270.652 (270.703) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 270.652 (270.719) seconds
