@@ -1,40 +1,40 @@
-    t =    13.31s         Capturing element debug description
-    t =    14.24s     Checking `Expect predicate `existsNoRetry == 1` for object "text-finish" Any`
-    t =    14.25s         Checking existence of `"text-finish" Any`
-    t =    14.27s Checking existence of `"text-shorter" Any`
-    t =    14.32s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testTextToolsFinishOnTheTextScreen]' passed (14.560 seconds).
+    t =   102.72s     Find the "table-show-all" Button
+    t =   102.73s     Check for interrupting elements affecting "table-show-all" Button
+    t =   102.76s     Synthesize event
+    t =   103.06s     Wait for com.tenzy.toolkit to idle
+    t =   103.23s Waiting 5.0s for "$64" StaticText to exist
+    t =   104.25s     Checking `Expect predicate `existsNoRetry == 1` for object "$64" StaticText`
+    t =   104.25s         Checking existence of `"$64" StaticText`
+    t =   104.33s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testTableResultStaysOnScreenThroughTheShareSheet]' passed (104.681 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testTextToolsFinishOnTheTextScreen]' started.
+    t =     0.00s Start Test at 2026-12-07 05:21:20.776
+    t =     0.05s Set Up
+    t =     0.05s Open com.tenzy.toolkit
+    t =     0.05s     Launch com.tenzy.toolkit
+    t =     0.05s         Terminate com.tenzy.toolkit:57983
+2026-12-07 05:21:21.942 xcodebuild[49724:5989427] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 05:21:21.942 xcodebuild[49724:5989427] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.59s         Setting up automation session
+    t =     6.13s         Wait for com.tenzy.toolkit to idle
+    t =    10.56s Waiting 60.0s for "text-finish" Any to exist
+    t =    11.60s     Checking `Expect predicate `existsNoRetry == 1` for object "text-finish" Any`
+    t =    11.60s         Checking existence of `"text-finish" Any`
+    t =    11.71s         Capturing element debug description
+    t =    12.65s     Checking `Expect predicate `existsNoRetry == 1` for object "text-finish" Any`
+    t =    12.66s         Checking existence of `"text-finish" Any`
+    t =    12.68s         Capturing element debug description
+    t =    13.62s     Checking `Expect predicate `existsNoRetry == 1` for object "text-finish" Any`
+    t =    13.62s         Checking existence of `"text-finish" Any`
+    t =    13.65s Checking existence of `"text-shorter" Any`
+    t =    13.69s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testTextToolsFinishOnTheTextScreen]' passed (13.925 seconds).
 Test Case '-[HandyToolsUITests.PromiseTests testVideoToolsCheckTheirPromiseOnTheFile]' started.
-    t =     0.00s Start Test at 2026-12-07 04:59:12.382
-    t =     0.02s Set Up
+    t =     0.00s Start Test at 2026-12-07 05:21:34.701
+    t =     0.01s Set Up
     t =     0.02s Open com.tenzy.toolkit
     t =     0.02s     Launch com.tenzy.toolkit
-    t =     0.02s         Terminate com.tenzy.toolkit:34273
-2026-12-07 04:59:13.479 xcodebuild[23525:5908633] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 04:59:13.479 xcodebuild[23525:5908633] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     1.53s         Setting up automation session
-    t =     6.11s         Wait for com.tenzy.toolkit to idle
-    t =    10.56s Waiting 120.0s for "video-speed-check" Any to exist
-    t =    11.62s     Checking `Expect predicate `existsNoRetry == 1` for object "video-speed-check" Any`
-    t =    11.62s         Checking existence of `"video-speed-check" Any`
-    t =    11.92s         Capturing element debug description
-<unknown>:0: warning: -[HandyToolsUITests.PromiseTests testVideoToolsCheckTheirPromiseOnTheFile] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
-    t =    12.63s     Checking `Expect predicate `existsNoRetry == 1` for object "video-speed-check" Any`
-    t =    12.63s         Checking existence of `"video-speed-check" Any`
-    t =    12.86s         Capturing element debug description
-    t =    13.58s     Checking `Expect predicate `existsNoRetry == 1` for object "video-speed-check" Any`
-    t =    13.58s         Checking existence of `"video-speed-check" Any`
-    t =    13.79s         Capturing element debug description
-    t =    14.61s     Checking `Expect predicate `existsNoRetry == 1` for object "video-speed-check" Any`
-    t =    14.61s         Checking existence of `"video-speed-check" Any`
-    t =    14.67s Find the "video-speed-check" Any
-    t =    14.74s Terminate com.tenzy.toolkit:34634
-    t =    15.76s Open com.tenzy.toolkit
-    t =    15.76s     Launch com.tenzy.toolkit
-2026-12-07 04:59:28.170 xcodebuild[23525:5908633] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 04:59:28.170 xcodebuild[23525:5908633] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    16.41s         Setting up automation session
-    t =    20.86s         Wait for com.tenzy.toolkit to idle
-    t =    25.67s Waiting 120.0s for "video-size-check" Any to exist
-    t =    26.73s     Checking `Expect predicate `existsNoRetry == 1` for object "video-size-check" Any`
-    t =    26.73s         Checking existence of `"video-size-check" Any`
+    t =     0.02s         Terminate com.tenzy.toolkit:60431
+2026-12-07 05:21:35.769 xcodebuild[49724:5989427] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 05:21:35.769 xcodebuild[49724:5989427] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.50s         Setting up automation session
