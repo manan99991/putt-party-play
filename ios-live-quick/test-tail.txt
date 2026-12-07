@@ -1,40 +1,40 @@
-2026-12-07 14:31:34.592264+0000 HandyTools[4190:116535] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 14:31:34.599862+0000 HandyTools[4190:116543] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 14:31:34.599969+0000 HandyTools[4190:116543] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 14:31:34.607549+0000 HandyTools[4190:116550] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 14:31:34.607687+0000 HandyTools[4190:116550] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 14:31:34.618237+0000 HandyTools[4190:116557] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 14:31:34.618400+0000 HandyTools[4190:116557] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 14:31:35.170431+0000 HandyTools[4190:112436] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 14:31:35.171810+0000 HandyTools[4190:112436] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 14:31:36.497493+0000 HandyTools[4190:100867] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 14:31:36.497760+0000 HandyTools[4190:100867] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 14:31:36.498714+0000 HandyTools[4190:100867] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 14:31:36.501077+0000 HandyTools[4190:100867] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 14:31:36.501389+0000 HandyTools[4190:100867] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-07 14:31:36.501939+0000 HandyTools[4190:100867] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-07 14:31:40.650957+0000 HandyTools[4190:115388] [] CVPixelBufferCreate returned err -6680. width 900, height 1500, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-07 14:31:40.722176+0000 HandyTools[4190:115388] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 14:31:40.724009+0000 HandyTools[4190:115388] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 14:31:41.650212+0000 HandyTools[4190:106288] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-07 14:31:41.944138+0000 HandyTools[4190:115386] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-07 14:31:42.038436+0000 HandyTools[4190:115388] [Unknown process name] CGImageCreateMaskFromAlpha: Unsupported bitsPerComponent (8, must be 8) or bitsPerPixel (16, must be 32)
-2026-12-07 14:31:42.198702+0000 HandyTools[4190:100867] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-07 14:31:45.947276+0000 HandyTools[4190:115387] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-07 14:31:46.573938+0000 HandyTools[4190:115387] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-07 14:31:46.627332+0000 HandyTools[4190:115387] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-07 14:31:46.946777+0000 HandyTools[4190:100867] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-07 14:31:46.951081+0000 HandyTools[4190:100867] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.ProStepTests testEveryTemplateDeliversOnGoodInput]' passed (69.344 seconds).
-Test Case '-[HandyToolsTests.ProStepTests testEveryTemplateIsGracefulOnEmptyInput]' started.
-2026-12-07 14:31:59.462148+0000 HandyTools[4190:106290] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-07 14:31:59.620772+0000 HandyTools[4190:106288] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-07 14:31:59.704244+0000 HandyTools[4190:115386] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-07 14:32:00.106558+0000 HandyTools[4190:115386] [General] Nil tableMap buffer in extractTableBoxes.
-2026-12-07 14:32:02.123904+0000 HandyTools[4190:106290] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-07 14:32:03.388088+0000 HandyTools[4190:107490] [] CVPixelBufferCreate returned err -6680. width 3, height 3, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-07 14:32:03.388342+0000 HandyTools[4190:107490] [] CVPixelBufferCreate returned err -6680. width 3, height 3, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-07 14:32:04.444340+0000 HandyTools[4190:107490] [] CVPixelBufferCreate returned err -6680. width 3, height 3, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-07 14:32:04.444502+0000 HandyTools[4190:107490] [] CVPixelBufferCreate returned err -6680. width 3, height 3, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-07 14:32:07.492607+0000 HandyTools[4190:115387] [General] Nil tableMap buffer in extractTableBoxes.
-2026-12-07 14:32:07.929487+0000 HandyTools[4190:106288] [Context] [PREFLIGHTING] context 0x1391a1620: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+    t =    35.41s     Wait for com.tenzy.toolkit to idle
+    t =    35.42s     Find the "reel-style-party" Button
+    t =    35.46s     Check for interrupting elements affecting "reel-style-party" Button
+    t =    35.53s     Synthesize event
+    t =    35.83s     Wait for com.tenzy.toolkit to idle
+    t =    35.84s Waiting 30.0s for "reel-make" Button to exist
+    t =    36.90s     Checking `Expect predicate `existsNoRetry == 1` for object "reel-make" Button`
+    t =    36.90s         Checking existence of `"reel-make" Button`
+    t =    36.93s Checking existence of `"reel-make" Button`
+    t =    36.96s Find the "reel-make" Button
+    t =    38.03s Tap "reel-make" Button
+    t =    38.04s     Wait for com.tenzy.toolkit to idle
+    t =    38.04s     Find the "reel-make" Button
+    t =    38.12s     Check for interrupting elements affecting "reel-make" Button
+    t =    38.17s     Synthesize event
+    t =    38.52s     Wait for com.tenzy.toolkit to idle
+    t =    38.56s Checking existence of `"reel-result" Any`
+WAIT|-[CameraButtonTests testBeatReelRecordsAClipAndCutsAReel]|0 s and still waiting
+    t =    48.78s Checking existence of `"reel-result" Any`
+    t =    58.96s Checking existence of `"reel-result" Any`
+    t =    69.10s Checking existence of `"reel-result" Any`
+WAIT|-[CameraButtonTests testBeatReelRecordsAClipAndCutsAReel]|30 s and still waiting
+    t =    79.48s Checking existence of `"reel-result" Any`
+    t =    89.67s Checking existence of `"reel-result" Any`
+    t =    99.87s Checking existence of `"reel-result" Any`
+WAIT|-[CameraButtonTests testBeatReelRecordsAClipAndCutsAReel]|62 s and still waiting
+    t =   110.69s Checking existence of `"reel-result" Any`
+    t =   120.80s Checking existence of `"reel-result" Any`
+WAIT|-[CameraButtonTests testBeatReelRecordsAClipAndCutsAReel]|found after 82 s
+    t =   120.86s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testBeatReelRecordsAClipAndCutsAReel]' passed (121.432 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testCelebrateRecordsAClip]' started.
+    t =     0.00s Start Test at 2026-12-07 14:42:02.498
+    t =     0.06s Set Up
+    t =     0.06s Open com.tenzy.toolkit
+    t =     0.06s     Launch com.tenzy.toolkit
+    t =     0.06s         Terminate com.tenzy.toolkit:56737
+2026-12-07 14:42:03.986 xcodebuild[2994:15456] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 14:42:03.987 xcodebuild[2994:15456] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.55s         Setting up automation session
