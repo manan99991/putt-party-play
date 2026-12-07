@@ -1,0 +1,1 @@
+SLOW| main thread busy at 15:58:05 (sample 1): 50% busy in: protocol witness for static View._makeView(view:inputs:) in conformance SignaturePadSheet | protocol witness for View.body.getter in conformance SignaturePadSheet | SignaturePadSheet.body.getter | closure #1 in SignaturePadSheet.body.getter

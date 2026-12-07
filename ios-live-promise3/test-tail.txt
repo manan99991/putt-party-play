@@ -1,40 +1,40 @@
-    t =    23.72s Swipe up Target Application 'com.tenzy.toolkit'
-    t =    23.72s     Wait for com.tenzy.toolkit to idle
-    t =    23.73s     Find the Target Application 'com.tenzy.toolkit'
-    t =    23.81s     Check for interrupting elements affecting "Tenzy" Application
-    t =    23.90s     Synthesize event
-    t =    24.34s     Wait for com.tenzy.toolkit to idle
-    t =    26.48s Find the "smartrun-test-readyToPost" Button
-    t =    26.68s Swipe up Target Application 'com.tenzy.toolkit'
-    t =    26.68s     Wait for com.tenzy.toolkit to idle
-    t =    26.68s     Find the Target Application 'com.tenzy.toolkit'
-    t =    26.81s     Check for interrupting elements affecting "Tenzy" Application
-    t =    27.23s     Synthesize event
-    t =    27.68s     Wait for com.tenzy.toolkit to idle
-    t =    29.89s Find the "smartrun-test-readyToPost" Button
-    t =    30.06s Tap "smartrun-test-readyToPost" Button
-    t =    30.06s     Wait for com.tenzy.toolkit to idle
-    t =    30.07s     Find the "smartrun-test-readyToPost" Button
-    t =    30.28s     Check for interrupting elements affecting "smartrun-test-readyToPost" Button
-    t =    30.58s     Synthesize event
-    t =    30.92s     Wait for com.tenzy.toolkit to idle
-    t =    30.93s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    31.29s Checking existence of `"smartruns-note" Any`
-    t =    36.58s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    36.88s Checking existence of `"smartruns-note" Any`
-    t =    42.22s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    42.56s Checking existence of `"smartruns-note" Any`
-    t =    47.80s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    48.37s Checking existence of `"smartruns-note" Any`
-    t =    53.73s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    53.95s Checking existence of `"smartruns-note" Any`
-    t =    59.20s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    59.65s Checking existence of `"smartruns-note" Any`
-    t =    64.96s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    65.47s Checking existence of `"smartruns-note" Any`
-    t =    70.92s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    71.29s Checking existence of `"smartruns-note" Any`
-    t =    76.61s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    76.96s Checking existence of `"smartruns-note" Any`
-    t =    82.29s Checking existence of `"smartrun-check-readyToPost" Any`
-    t =    82.54s Checking existence of `"smartruns-note" Any`
+    t =    18.65s Checking existence of `"howto-got-something" Button`
+    t =    18.76s Tap "howto-set-an-autorun" Button
+    t =    18.76s     Wait for com.tenzy.toolkit to idle
+    t =    18.77s     Find the "howto-set-an-autorun" Button
+    t =    18.94s     Check for interrupting elements affecting "howto-set-an-autorun" Button
+    t =    19.92s     Synthesize event
+    t =    22.51s     Wait for com.tenzy.toolkit to idle
+    t =    23.84s Waiting 10.0s for "howto-done" Button to exist
+    t =    24.93s     Checking `Expect predicate `existsNoRetry == 1` for object "howto-done" Button`
+    t =    24.93s         Checking existence of `"howto-done" Button`
+    t =    28.48s Tap "howto-done" Button
+    t =    28.48s     Wait for com.tenzy.toolkit to idle
+    t =    28.57s     Find the "howto-done" Button
+    t =    29.62s     Check for interrupting elements affecting "howto-done" Button
+    t =    31.15s     Synthesize event
+    t =    34.60s     Wait for com.tenzy.toolkit to idle
+    t =    34.98s Waiting 5.0s for "howto-got-something" Button to exist
+    t =    36.35s     Checking `Expect predicate `existsNoRetry == 1` for object "howto-got-something" Button`
+    t =    36.43s         Checking existence of `"howto-got-something" Button`
+    t =    36.59s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testWatchHowOpensTheFilms]' passed (42.659 seconds).
+Test Suite 'PromiseTests' failed at 2026-12-07 15:59:37.834.
+	 Executed 15 tests, with 1 failure (0 unexpected) in 931.528 (931.747) seconds
+Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-07 15:59:37.922.
+	 Executed 15 tests, with 1 failure (0 unexpected) in 931.528 (931.837) seconds
+Test Suite 'Selected tests' failed at 2026-12-07 15:59:37.923.
+	 Executed 15 tests, with 1 failure (0 unexpected) in 931.528 (931.838) seconds
+2026-12-07 16:02:15.603 xcodebuild[2746:14187] [MT] IDETestOperationsObserverDebug: 1126.374 elapsed -- Testing started completed.
+2026-12-07 16:02:15.603 xcodebuild[2746:14187] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-07 16:02:15.603 xcodebuild[2746:14187] [MT] IDETestOperationsObserverDebug: 1126.374 sec, +1126.374 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
+
+Failing tests:
+	PromiseTests.testReadyToPostMakesATallClipAndSavesIt()
+
+** TEST EXECUTE FAILED **
+
+Testing started
