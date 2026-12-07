@@ -1,0 +1,1 @@
+SLOW| main thread busy at 11:32:19 (sample 5): 88% busy in: closure #5 in BuilderView.homeBody.getter | BuilderView.loadForYou() | static ForYou.gather(now:cal:) | static DailyBrief.gather(for:cal:)
