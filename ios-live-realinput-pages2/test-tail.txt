@@ -1,40 +1,40 @@
-    t =  1178.30s     Check for interrupting elements affecting "Tenzy" Application
-    t =  1178.37s     Synthesize event
-    t =  1178.82s     Wait for com.tenzy.toolkit to idle
-    t =  1179.30s Checking existence of `"ActivityListView" Other`
-DIAG| run-voice-chipmunk after swipe 3: Share sheet in tree=false
-    t =  1182.43s Checking existence of `"ActivityListView" Other`
-DIAG| run-voice-chipmunk after the scroll rests: Share sheet in tree=false
-    t =  1182.60s Find the Window (First Match)
-    t =  1182.63s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
-    t =  1182.73s Checking existence of `Button (Element at index 0)`
-    t =  1182.86s Find the Button (Element at index 0)
-    t =  1182.96s Find the "chevron.left" Button
-    t =  1183.13s Find the "chevron.left" Button
-    t =  1183.22s Find the Window (First Match)
-    t =  1183.24s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
-    t =  1183.32s Checking existence of `Button (Element at index 0)`
-    t =  1183.38s Find the Button (Element at index 0)
-    t =  1183.45s Find the "chevron.left" Button
-    t =  1183.56s Find the "chevron.left" Button
-    t =  1183.64s Find the "chevron.left" Button
-    t =  1183.73s Checking existence of `"ActivityListView" Other`
-    t =  1183.85s Checking existence of `"ActivityListView" Other`
-    t =  1184.03s Tap "chevron.left" Button[0.50, 0.50]
-    t =  1184.03s     Wait for com.tenzy.toolkit to idle
-    t =  1184.04s     Find the "chevron.left" Button
-    t =  1184.12s     Check for interrupting elements affecting "chevron.left" Button
-    t =  1184.19s     Synthesize event
-    t =  1184.20s         Find the "chevron.left" Button
-    t =  1184.28s         Find the "chevron.left" Button
-    t =  1184.36s         Find the "chevron.left" Button
-    t =  1184.75s     Wait for com.tenzy.toolkit to idle
-    t =  1186.00s Checking existence of `"Leave" Button`
-    t =  1186.09s Checking existence of `"Leave" Button`
-    t =  1186.14s Checking existence of `"Discard" Button`
-    t =  1186.19s Checking existence of `"Discard" Button`
-    t =  1186.23s Checking existence of `"Close" Button`
-    t =  1186.29s Checking existence of `"Close" Button`
-    t =  1186.34s Checking existence of `"Don't Save" Button`
-    t =  1186.40s Checking existence of `"Don't Save" Button`
-    t =  1186.51s Waiting 10.0s for "chevron.left" Button to not exist
+    t =   494.70s Checking existence of `"Discard" Button`
+    t =   494.77s Checking existence of `"Close" Button`
+    t =   494.85s Checking existence of `"Close" Button`
+    t =   494.91s Checking existence of `"Don't Save" Button`
+    t =   494.97s Checking existence of `"Don't Save" Button`
+    t =   495.03s Waiting 10.0s for "chevron.left" Button to not exist
+    t =   496.07s     Checking `Expect predicate `existsNoRetry == 0` for object "chevron.left" Button`
+    t =   496.07s         Checking existence of `"chevron.left" Button`
+    t =   496.11s Waiting 10.0s for Any (First Match) to exist
+    t =   497.14s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   497.14s         Checking existence of `Any (First Match)`
+RESULTPAGE run-page-summary: ok — 0 share button(s), 56s
+    t =   497.17s Terminate com.tenzy.toolkit:15795
+    t =   498.21s Open com.tenzy.toolkit
+    t =   498.21s     Launch com.tenzy.toolkit
+2026-12-07 21:44:08.320 xcodebuild[2697:13522] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:44:08.320 xcodebuild[2697:13522] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   499.68s         Setting up automation session
+    t =   509.74s         Wait for com.tenzy.toolkit to idle
+    t =   513.36s Wait for com.tenzy.toolkit to become Running Foreground
+    t =   515.37s Checking existence of `"Allow" Button`
+    t =   515.47s Checking existence of `"OK" Button`
+    t =   515.54s Checking existence of `"Allow Full Access" Button`
+    t =   515.63s Checking existence of `"Allow While Using App" Button`
+    t =   515.70s Checking existence of `"run-busy-note" Any`
+    t =   519.43s Checking existence of `"Allow" Button`
+    t =   519.49s Checking existence of `"OK" Button`
+    t =   519.55s Checking existence of `"Allow Full Access" Button`
+    t =   519.61s Checking existence of `"Allow While Using App" Button`
+    t =   519.67s Checking existence of `"run-busy-note" Any`
+    t =   521.72s Checking existence of `"Allow" Button`
+    t =   521.79s Checking existence of `"OK" Button`
+    t =   521.84s Checking existence of `"Allow Full Access" Button`
+    t =   521.90s Checking existence of `"Allow While Using App" Button`
+    t =   521.95s Checking existence of `"run-busy-note" Any`
+    t =   524.00s Checking existence of `"Allow" Button`
+    t =   524.08s Checking existence of `"OK" Button`
+    t =   524.15s Checking existence of `"Allow Full Access" Button`
+    t =   524.22s Checking existence of `"Allow While Using App" Button`
+    t =   524.28s Checking existence of `"run-busy-note" Any`
