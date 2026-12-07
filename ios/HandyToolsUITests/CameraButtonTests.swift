@@ -109,7 +109,9 @@ final class CameraButtonTests: XCTestCase {
             let seg = app.buttons[style].firstMatch
             XCTAssertTrue(appears(seg, within: 10), "no \(style) style — \(PromiseTests.onScreen(app))")
             seg.tap()
-            XCTAssertTrue(seg.isSelected, "\(style) didn't become the chosen style")
+            // 7 Dec: read straight after the tap, a busy runner hadn't redrawn yet. Wait for it to show as chosen.
+            let picked = expectation(for: NSPredicate(format: "isSelected == true"), evaluatedWith: seg)
+            XCTAssertEqual(XCTWaiter().wait(for: [picked], timeout: 10), .completed, "\(style) didn't become the chosen style")
         }
         let make = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Redact' OR label BEGINSWITH 'Make clean copy'")).firstMatch
         XCTAssertTrue(appears(make, within: 20), "no make button — \(PromiseTests.onScreen(app))")
@@ -226,8 +228,10 @@ final class CameraButtonTests: XCTestCase {
     func testPostItRecordsAClip() {
         let app = open("post")
         tap(app, "tool-record")
-        XCTAssertTrue(appears(app.staticTexts["Your video"].firstMatch, within: 60),
-                      "the recorded clip didn't open in Post it — \(PromiseTests.onScreen(app))")
+        // 7 Dec: Post it is now Social Video — a recorded clip goes straight to being made for the apps picked
+        // (the "post-ready" card); the old "Your video" heading no longer exists.
+        XCTAssertTrue(appears(app.descendants(matching: .any)["post-ready"].firstMatch, within: 120),
+                      "the recorded clip didn't open in Social Video — \(PromiseTests.onScreen(app))")
     }
 
     /// The smart photo picker (every tool that opens it: receipts, cards, menus, "Got something? Photo"…).
