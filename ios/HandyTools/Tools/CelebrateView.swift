@@ -79,6 +79,11 @@ struct CelebrateView: View {
     /// 7 Dec: run 47796360702 failed it twice more on the same player. A player whose item failed can keep a broken
     /// decoder, so each retry now plays on a fresh player, and there are up to four tries.
     @State private var clipTries = 0
+    /// 7 Dec: on the build machine even the rendered copy kept failing to decode after four fresh tries. Then the
+    /// preview becomes a flipbook: frames of the effects drawn from the still, played on a loop, so the box still shows
+    /// the look moving instead of standing on one frame. Cleared when the effects change or a video plays again.
+    @State private var flip: [CGImage] = []
+    @State private var flipTask: Task<Void, Never>?
     /// The rendered copy now playing, removed when the next one replaces it.
     @State private var renderedClip: URL?
     @State private var duration: Double = 4
@@ -123,7 +128,7 @@ struct CelebrateView: View {
             .padding(.horizontal, HandySpacing.gutter)
             .padding(.vertical, HandySpacing.s12)
         }
-        .onChange(of: recipe) { _, _ in schedulePreview(); saveDraft() }
+        .onChange(of: recipe) { _, _ in clearFlip(); schedulePreview(); saveDraft() }
         .onChange(of: caption.text) { _, _ in saveDraft() }
         .onChange(of: showWords) { _, _ in saveDraft() }
         // Back from another app or the lock screen: the preview is rebuilt if it was cut short, and a finished export is picked up.
@@ -144,15 +149,21 @@ struct CelebrateView: View {
             let item = player.currentItem
             if item?.status == .failed {
                 if !liveFails { liveFails = true; schedulePreview() }
-                else if previewProgress == nil, clipTries < 4 { clipTries += 1; schedulePreview() }
+                else if previewProgress == nil, clipTries < 4 {
+                    // The flipbook is drawn straight away, so the box moves while the clip is tried again.
+                    clipTries += 1; if flip.isEmpty, flipTask == nil { makeFlip() }; schedulePreview()
+                }
+                else if previewProgress == nil, flip.isEmpty, flipTask == nil { makeFlip() }
             }
-            if !rolling, player.timeControlStatus == .playing, player.currentTime().seconds > 0.25,
-               (item?.presentationSize.width ?? 0) > 0 { rolling = true }
+            if player.timeControlStatus == .playing, player.currentTime().seconds > 0.25, (item?.presentationSize.width ?? 0) > 0 {
+                rolling = true
+                if !flip.isEmpty { flip = [] }        // the real video plays again: the flipbook steps aside
+            }
             if Launch.uitest {
-                probe = "poster \(poster != nil) loading \(poster == nil && !rolling) rendered \(liveFails) rolling \(rolling) playing \(player.timeControlStatus == .playing) item \(item != nil) status \(item?.status.rawValue ?? -1) wait \(player.reasonForWaitingToPlay?.rawValue ?? "-") err \((item?.error as NSError?).map { e in "\(e.domain) \(e.code) \((e.userInfo[NSUnderlyingErrorKey] as? NSError).map { "\($0.domain) \($0.code)" } ?? "-")" } ?? "-") log \(item?.errorLog()?.events.last.map { "\($0.errorDomain) \($0.errorStatusCode)" } ?? "-") size \(Int(item?.presentationSize.width ?? 0)) t \(String(format: "%.1f", player.currentTime().seconds))"
+                probe = "flip \(flip.count) poster \(poster != nil) loading \(poster == nil && !rolling) rendered \(liveFails) rolling \(rolling) playing \(player.timeControlStatus == .playing) item \(item != nil) status \(item?.status.rawValue ?? -1) wait \(player.reasonForWaitingToPlay?.rawValue ?? "-") err \((item?.error as NSError?).map { e in "\(e.domain) \(e.code) \((e.userInfo[NSUnderlyingErrorKey] as? NSError).map { "\($0.domain) \($0.code)" } ?? "-")" } ?? "-") log \(item?.errorLog()?.events.last.map { "\($0.errorDomain) \($0.errorStatusCode)" } ?? "-") size \(Int(item?.presentationSize.width ?? 0)) t \(String(format: "%.1f", player.currentTime().seconds))"
             }
         }
-        .onDisappear { player.pause(); previewTask?.cancel(); thumbTask?.cancel() }
+        .onDisappear { player.pause(); previewTask?.cancel(); thumbTask?.cancel(); flipTask?.cancel() }
         .handoff("celebrate") { p in adopt(p) }
         .onAppear { restoreDraft(); if Launch.sample, source == nil, !restored { sample() } }
         .finishes(working, tool: "Video Studio")
@@ -556,6 +567,14 @@ struct CelebrateView: View {
             ZStack {
                 Color.black
                 VideoPlayer(player: player).disabled(true)
+                if !flip.isEmpty {
+                    // The flipbook fallback (see `flip`): 12 frames a second, on a loop.
+                    TimelineView(.animation(minimumInterval: 1.0 / 12)) { ctx in
+                        Image(decorative: flip[Int(ctx.date.timeIntervalSinceReferenceDate * 12) % flip.count], scale: 1)
+                            .resizable().scaledToFit()
+                    }
+                    .allowsHitTesting(false)
+                }
                 if !rolling, let p = poster {
                     Image(decorative: p, scale: 1).resizable().scaledToFit().allowsHitTesting(false)
                 } else if !rolling {
@@ -840,6 +859,38 @@ struct CelebrateView: View {
         var x = bx - side / 2, y = by - side * 0.55
         x = min(max(0, x), W - side); y = min(max(0, y), H - side)
         return cg.cropping(to: CGRect(x: x, y: y, width: side, height: side).integral)
+    }
+
+    /// Draws the flipbook from the still: 24 moments across the clip, each with the effects on, off the main thread.
+    private func makeFlip() {
+        guard let p = poster else { return }
+        let r = recipe, d = duration, b = beats
+        flipTask = Task {
+            let frames: [CGImage] = await Task.detached(priority: .userInitiated) {
+                // A phone-sized copy of the still, so 24 frames stay light.
+                let src = CIImage(cgImage: p)
+                let k = min(1, 720 / max(src.extent.width, src.extent.height))
+                guard let small = VideoFX.context.createCGImage(src.transformed(by: CGAffineTransform(scaleX: k, y: k)), from: src.transformed(by: CGAffineTransform(scaleX: k, y: k)).extent) else { return [] }
+                var out: [CGImage] = []
+                for i in 0..<24 {
+                    if Task.isCancelled { return [] }
+                    if let f = VideoFX.still(small, recipe: r, t: d * Double(i) / 24, duration: d, beats: b)?.cgImage { out.append(f) }
+                }
+                return out
+            }.value
+            await MainActor.run {
+                flipTask = nil
+                // Only while the video still isn't playing.
+                guard !Task.isCancelled, frames.count > 1, player.timeControlStatus != .playing || player.currentItem?.status != .readyToPlay else { return }
+                flip = frames; rolling = true
+            }
+        }
+    }
+
+    private func clearFlip() {
+        flipTask?.cancel(); flipTask = nil
+        guard !flip.isEmpty else { return }
+        flip = []; rolling = false; clipTries = 0
     }
 
     /// Rebuild the live preview (debounced) whenever the recipe changes, carrying on from the same moment.
