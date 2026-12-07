@@ -1,40 +1,40 @@
-    t =   102.13s Checking existence of `"chevron.left" Button`
-    t =   102.14s Find the "chevron.left" Button
-    t =   102.16s Checking existence of `"table-xlsx" Button`
-    t =   102.18s Find the "table-xlsx" Button
-    t =   102.22s Checking existence of `"table-finish" Any`
-    t =   102.25s Checking existence of `"table-grid" StaticText`
-    t =   102.29s Checking existence of `"table-finish" Any`
-    t =   102.32s Checking existence of `"table-grid" StaticText`
-    t =   102.36s Checking existence of `"table-xlsx" Button`
-    t =   102.37s Find the "table-xlsx" Button
-    t =   102.40s Checking existence of `"chevron.left" Button`
-    t =   102.41s Find the "chevron.left" Button
-    t =   102.42s Waiting 5.0s for "table-show-all" Button to exist
-    t =   103.45s     Checking `Expect predicate `existsNoRetry == 1` for object "table-show-all" Button`
-    t =   103.45s         Checking existence of `"table-show-all" Button`
-    t =   103.48s Tap "table-show-all" Button
-    t =   103.48s     Wait for com.tenzy.toolkit to idle
-    t =   103.48s     Find the "table-show-all" Button
-    t =   103.50s     Check for interrupting elements affecting "table-show-all" Button
-    t =   103.53s     Synthesize event
-    t =   103.82s     Wait for com.tenzy.toolkit to idle
-    t =   103.82s Waiting 5.0s for "$64" StaticText to exist
-    t =   104.85s     Checking `Expect predicate `existsNoRetry == 1` for object "$64" StaticText`
-    t =   104.85s         Checking existence of `"$64" StaticText`
-    t =   104.89s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testTableResultStaysOnScreenThroughTheShareSheet]' passed (105.181 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testTextToolsFinishOnTheTextScreen]' started.
-    t =     0.00s Start Test at 2026-12-07 03:25:23.948
-    t =     0.02s Set Up
-    t =     0.02s Open com.tenzy.toolkit
-    t =     0.02s     Launch com.tenzy.toolkit
-    t =     0.02s         Terminate com.tenzy.toolkit:38812
-2026-12-07 03:25:25.065 xcodebuild[30148:5615556] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 03:25:25.065 xcodebuild[30148:5615556] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     1.54s         Setting up automation session
-    t =     6.07s         Wait for com.tenzy.toolkit to idle
-    t =    10.18s Waiting 60.0s for "text-finish" Any to exist
-    t =    11.23s     Checking `Expect predicate `existsNoRetry == 1` for object "text-finish" Any`
-    t =    11.23s         Checking existence of `"text-finish" Any`
-    t =    11.48s         Capturing element debug description
+    t =    77.55s Checking existence of `"table-csv" Button`
+    t =    77.57s Find the "table-csv" Button
+    t =    77.60s Checking existence of `"chevron.left" Button`
+    t =    77.60s Find the "chevron.left" Button
+    t =    77.62s Waiting 15.0s for "table-xlsx" Button to exist
+    t =    78.66s     Checking `Expect predicate `existsNoRetry == 1` for object "table-xlsx" Button`
+    t =    78.66s         Checking existence of `"table-xlsx" Button`
+    t =    78.69s Find the "table-xlsx" Button
+    t =    78.74s Tap "table-xlsx" Button
+    t =    78.74s     Wait for com.tenzy.toolkit to idle
+    t =    78.74s     Find the "table-xlsx" Button
+    t =    78.76s     Check for interrupting elements affecting "table-xlsx" Button
+    t =    78.78s     Synthesize event
+    t =    79.08s     Wait for com.tenzy.toolkit to idle
+    t =    79.51s Waiting 20.0s for "ActivityListView" Other to exist
+    t =    80.54s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
+    t =    80.54s         Checking existence of `"ActivityListView" Other`
+DIAG| share sheet for table-xlsx took 1.1 s (opened: true)
+    t =    80.57s Find the Target Application 'com.tenzy.toolkit'
+    t =    80.70s Added attachment named 'table-xlsx round 2 — share open'
+    t =    80.71s Checking existence of `"Close" Button`
+    t =    80.75s Tap Target Application 'com.tenzy.toolkit'[0.50, 0.06]
+    t =    80.75s     Wait for com.tenzy.toolkit to idle
+    t =    80.75s     Find the Target Application 'com.tenzy.toolkit'
+    t =    80.79s     Check for interrupting elements affecting "Tenzy" Application
+    t =    80.82s     Synthesize event
+    t =    80.82s         Find the Target Application 'com.tenzy.toolkit'
+    t =    80.85s         Find the Target Application 'com.tenzy.toolkit'
+    t =    80.89s         Find the Target Application 'com.tenzy.toolkit'
+    t =    81.20s     Wait for com.tenzy.toolkit to idle
+    t =    81.20s Waiting 6.0s for "ActivityListView" Other to not exist
+    t =    82.26s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =    82.26s         Checking existence of `"ActivityListView" Other`
+    t =    82.31s         Capturing element debug description
+    t =    83.26s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =    83.26s         Checking existence of `"ActivityListView" Other`
+    t =    83.32s         Capturing element debug description
+    t =    84.24s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =    84.25s         Checking existence of `"ActivityListView" Other`
+    t =    84.30s         Capturing element debug description
