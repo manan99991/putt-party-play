@@ -1,3 +1,5 @@
 SLOW| main thread busy at 06:58:35 (sample 1): 75% busy in: system code only
 SLOW| main thread busy at 07:03:56 (sample 2): 100% busy in: closure #1 in closure #1 in closure #1 in FitSteps.body.getter | protocol witness for static View._makeViewList(view:inputs:) in conformance ToolDestination | type metadata accessor for ColorVisionView | type metadata completion function for ColorVisionView
 SLOW| main thread busy at 07:04:11 (sample 3): 79% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance SocialReadyCard | protocol witness for View.body.getter in conformance SocialReadyCard | SocialReadyCard.body.getter | closure #1 in SocialReadyCard.body.getter
+SLOW| main thread busy at 07:13:05 (sample 4): 100% busy in: system code only
+HANG| main thread stuck at 07:13:22 (sample 5): 100% busy in: system code only
