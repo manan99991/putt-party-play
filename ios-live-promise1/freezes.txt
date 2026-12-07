@@ -1,0 +1,1 @@
+SLOW| main thread busy at 13:14:42 (sample 2): 100% busy in: closure #1 in closure #1 in closure #1 in FitSteps.body.getter | closure #1 in FitSteps.body.getter | closure #1 in closure #1 in FitSteps.body.getter | protocol witness for static View._makeViewList(view:inputs:) in conformance SmartPhotoFilesButton<A>

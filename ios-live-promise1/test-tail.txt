@@ -1,40 +1,40 @@
-    t =    80.94s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
-    t =    80.94s         Checking existence of `"describe-field" Any`
-    t =    81.68s         Capturing element debug description
-    t =    82.71s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
-    t =    82.71s         Checking existence of `"describe-field" Any`
-    t =    83.97s         Capturing element debug description
-    t =    83.97s     Checking existence of `"describe-field" Any`
-    t =    85.97s Collecting debug information to assist test failure triage
-    t =    85.97s     Requesting snapshot of accessibility hierarchy for app with pid 6294
-    t =    86.09s Checking existence of `Button (Element at index 0)`
-    t =    86.13s Tap Button (Element at index 0)
-    t =    86.13s     Wait for com.tenzy.toolkit to idle
-    t =    86.14s     Find the Button (Element at index 0)
-    t =    86.18s     Check for interrupting elements affecting "BackButton" Button
-    t =    86.25s     Synthesize event
-    t =    86.66s     Wait for com.tenzy.toolkit to idle
-    t =    87.22s Waiting 6.0s for "describe-field" Any to exist
-    t =    88.26s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
-    t =    88.27s         Checking existence of `"describe-field" Any`
-    t =    89.26s Waiting 6.0s for "describe-field" Any to exist
-    t =    90.33s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
-    t =    90.33s         Checking existence of `"describe-field" Any`
-    t =    90.48s Waiting 6.0s for "describe-field" Any to exist
-    t =    91.52s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
-    t =    91.53s         Checking existence of `"describe-field" Any`
-    t =    96.76s         Capturing element debug description
-    t =    96.77s     Checking existence of `"describe-field" Any`
-    t =   100.80s Waiting 15.0s for "describe-field" Any to exist
-    t =   101.85s     Checking `Expect predicate `existsNoRetry == 1` for object "describe-field" Any`
-    t =   101.85s         Checking existence of `"describe-field" Any`
-    t =   105.45s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' passed (111.595 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' started.
-    t =     0.09s Start Test at 2026-12-07 13:05:41.439
-    t =     4.53s Set Up
-    t =     4.83s Open com.tenzy.toolkit
-    t =     4.83s     Launch com.tenzy.toolkit
-    t =     4.83s         Terminate com.tenzy.toolkit:6294
-2026-12-07 13:06:01.886 xcodebuild[2884:15032] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 13:06:02.053 xcodebuild[2884:15032] [MT] IDELaunchParametersSnapshot: no debugger version
+VIDEOFX| 6s: poster true loading false rendered true rolling false playing true item true status 2 wait - err AVFoundationErrorDomain -11800 NSOSStatusErrorDomain -12784 log - size 1080 t 0.0
+    t =    55.46s         Find the "celebrate-preview" Other
+    t =    56.51s         Find the "celebrate-preview" Other
+    t =    57.56s         Find the "celebrate-preview" Other
+    t =    58.60s         Find the "celebrate-preview" Other
+VIDEOFX| 10s: poster true loading false rendered true rolling false playing true item true status 2 wait - err AVFoundationErrorDomain -11800 NSOSStatusErrorDomain -12784 log - size 1080 t 0.0
+    t =    59.65s         Find the "celebrate-preview" Other
+    t =    60.69s         Find the "celebrate-preview" Other
+    t =    61.74s         Find the "celebrate-preview" Other
+    t =    62.79s         Find the "celebrate-preview" Other
+    t =    63.85s         Find the "celebrate-preview" Other
+    t =    64.91s         Find the "celebrate-preview" Other
+    t =    65.95s         Find the "celebrate-preview" Other
+    t =    67.05s         Find the "celebrate-preview" Other
+    t =    68.11s         Find the "celebrate-preview" Other
+    t =    69.16s         Find the "celebrate-preview" Other
+VIDEOFX| 20s: poster true loading false rendered true rolling false playing true item true status 2 wait - err AVFoundationErrorDomain -11800 NSOSStatusErrorDomain -12784 log - size 1080 t 0.0
+    t =    70.20s         Find the "celebrate-preview" Other
+    t =    71.25s         Find the "celebrate-preview" Other
+    t =    72.28s         Find the "celebrate-preview" Other
+    t =    73.32s         Find the "celebrate-preview" Other
+    t =    74.37s         Find the "celebrate-preview" Other
+    t =    75.43s         Find the "celebrate-preview" Other
+    t =    76.47s         Find the "celebrate-preview" Other
+    t =    77.52s         Find the "celebrate-preview" Other
+    t =    78.55s         Find the "celebrate-preview" Other
+    t =    79.59s         Find the "celebrate-preview" Other
+VIDEOFX| 30s: poster true loading false rendered true rolling false playing true item true status 2 wait - err AVFoundationErrorDomain -11800 NSOSStatusErrorDomain -12784 log - size 1080 t 0.0
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:295: error: -[HandyToolsUITests.PromiseTests testVideoEffectsPreviewIsNeverABlackBox] : XCTAssertTrue failed - the preview never showed the effects moving: poster true loading false rendered true rolling false playing true item true status 2 wait - err AVFoundationErrorDomain -11800 NSOSStatusErrorDomain -12784 log - size 1080 t 0.0
+    t =    79.68s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testVideoEffectsPreviewIsNeverABlackBox]' failed (80.419 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' started.
+    t =     0.00s Start Test at 2026-12-07 13:20:16.507
+    t =     0.13s Set Up
+    t =     0.14s         Open com.tenzy.toolkit
+    t =     0.14s             Launch com.tenzy.toolkit
+    t =     0.14s                 Terminate com.tenzy.toolkit:18768
+2026-12-07 13:20:17.820 xcodebuild[2884:15032] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 13:20:17.820 xcodebuild[2884:15032] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     7.03s                 Setting up automation session
