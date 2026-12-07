@@ -1,2 +1,0 @@
-SLOW| main thread busy at 04:49:46 (sample 1): 100% busy in: system code only
-SLOW| main thread busy at 05:01:12 (sample 7): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance BuilderView | protocol witness for static View._makeViewList(view:inputs:) in conformance HomeView | base witness table accessor for Equatable in ChainKind | lazy protocol witness table accessor for type ChainKind and conformance ChainKind

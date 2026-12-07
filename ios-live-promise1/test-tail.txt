@@ -1,40 +1,40 @@
-    t =    16.99s             Waiting 60.0s for "voice-finish" Any to exist
-    t =    18.01s                 Checking `Expect predicate `existsNoRetry == 1` for object "voice-finish" Any`
-    t =    18.02s                     Checking existence of `"voice-finish" Any`
-    t =    19.02s                     Capturing element debug description
-    t =    20.08s                 Checking `Expect predicate `existsNoRetry == 1` for object "voice-finish" Any`
-    t =    20.08s                     Checking existence of `"voice-finish" Any`
-    t =    20.34s             Checking existence of `"voice-finish-original" Button`
-    t =    20.43s             Tap Button (First Match)
-    t =    20.43s                 Wait for com.tenzy.toolkit to idle
-    t =    20.43s                 Find the Button (First Match)
-    t =    20.50s                 Check for interrupting elements affecting "🐻, Deep" Button
-    t =    20.58s                 Synthesize event
-    t =    21.19s                     Scroll element to visible
-    t =    21.21s                     Find the "🐻, Deep" Button
-    t =    21.33s                     Computed hit point {285.16666412353516, 702.83334350585938} after scrolling to visible
-    t =    21.63s                 Wait for com.tenzy.toolkit to idle
-    t =    21.90s             Waiting 30.0s for "Deep voice" StaticText to exist
-    t =    22.93s                 Checking `Expect predicate `existsNoRetry == 1` for object "Deep voice" StaticText`
-    t =    22.93s                     Checking existence of `"Deep voice" StaticText`
-    t =    23.02s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' passed (23.468 seconds).
-Test Suite 'PromiseTests' failed at 2026-12-07 05:02:19.774.
-	 Executed 16 tests, with 1 failure (0 unexpected) in 826.493 (826.583) seconds
-Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-07 05:02:19.774.
-	 Executed 16 tests, with 1 failure (0 unexpected) in 826.493 (826.584) seconds
-Test Suite 'Selected tests' failed at 2026-12-07 05:02:19.775.
-	 Executed 16 tests, with 1 failure (0 unexpected) in 826.493 (826.587) seconds
-2026-12-07 05:03:09.894 xcodebuild[10419:34514] [MT] IDETestOperationsObserverDebug: 911.012 elapsed -- Testing started completed.
-2026-12-07 05:03:09.894 xcodebuild[10419:34514] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-07 05:03:09.894 xcodebuild[10419:34514] [MT] IDETestOperationsObserverDebug: 911.012 sec, +911.012 sec -- end
-
-Test session results, code coverage, and logs:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
-
-Failing tests:
-	PromiseTests.testFinishedPhotoOpensFullSizeAndCloses()
-
-** TEST EXECUTE FAILED **
-
-Testing started
+    t =    25.40s         Checking existence of `"foryou-car" Any`
+    t =    27.17s         Capturing element debug description
+    t =    27.40s     Checking `Expect predicate `existsNoRetry == 1` for object "foryou-car" Any`
+    t =    27.40s         Checking existence of `"foryou-car" Any`
+    t =    28.01s         Capturing element debug description
+    t =    28.40s     Checking `Expect predicate `existsNoRetry == 1` for object "foryou-car" Any`
+    t =    28.40s         Checking existence of `"foryou-car" Any`
+    t =    28.65s         Capturing element debug description
+    t =    29.37s     Checking `Expect predicate `existsNoRetry == 1` for object "foryou-car" Any`
+    t =    29.37s         Checking existence of `"foryou-car" Any`
+    t =    29.53s         Capturing element debug description
+    t =    30.37s     Checking `Expect predicate `existsNoRetry == 1` for object "foryou-car" Any`
+    t =    30.37s         Checking existence of `"foryou-car" Any`
+    t =    30.47s         Capturing element debug description
+    t =    31.42s     Checking `Expect predicate `existsNoRetry == 1` for object "foryou-car" Any`
+    t =    31.42s         Checking existence of `"foryou-car" Any`
+    t =    31.60s Find the "foryou-action-car" Any
+    t =    33.63s Find the "have-photo" Any
+    t =    33.70s Tap "foryou-notnow-car" Any
+    t =    33.70s     Wait for com.tenzy.toolkit to idle
+    t =    33.71s     Find the "foryou-notnow-car" Any
+    t =    33.81s     Check for interrupting elements affecting "foryou-notnow-car" Button
+    t =    34.09s     Synthesize event
+    t =    34.40s     Wait for com.tenzy.toolkit to idle
+    t =    35.45s Checking `Expect predicate `exists == 0` for object "foryou-car" Any`
+    t =    35.45s     Checking existence of `"foryou-car" Any`
+    t =    35.52s     Capturing element debug description
+    t =    36.45s Checking `Expect predicate `exists == 0` for object "foryou-car" Any`
+    t =    36.45s     Checking existence of `"foryou-car" Any`
+    t =    36.57s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' passed (36.844 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' started.
+    t =     0.00s Start Test at 2026-12-07 08:29:23.440
+    t =     0.05s Set Up
+    t =     0.06s Open com.tenzy.toolkit
+    t =     0.06s     Launch com.tenzy.toolkit
+    t =     0.06s         Terminate com.tenzy.toolkit:31349
+2026-12-07 08:29:24.539 xcodebuild[17970:52503] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 08:29:24.539 xcodebuild[17970:52503] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    10.44s         Setting up automation session
