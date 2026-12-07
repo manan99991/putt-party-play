@@ -1,40 +1,40 @@
-    t =   532.98s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
-    t =   533.00s Get all elements bound by index for: Descendants matching type Button
-    t =   533.02s Checking existence of `Button (Element at index 0)`
-    t =   533.05s Find the Button (Element at index 0)
-    t =   533.10s Find the "BackButton" Button
-    t =   533.13s Find the "BackButton" Button
-    t =   533.15s Checking existence of `"ActivityListView" Other`
-    t =   533.20s Checking existence of `"ActivityListView" Other`
-    t =   533.24s Tap "BackButton" Button[0.50, 0.50]
-    t =   533.24s     Wait for com.tenzy.toolkit to idle
-    t =   533.24s     Find the "BackButton" Button
-    t =   533.26s     Check for interrupting elements affecting "BackButton" Button
-    t =   533.29s     Synthesize event
-    t =   533.30s         Find the "BackButton" Button
-    t =   533.32s         Find the "BackButton" Button
-    t =   533.36s         Find the "BackButton" Button
-    t =   533.70s     Wait for com.tenzy.toolkit to idle
-    t =   535.42s Checking existence of `"Leave" Button`
-    t =   535.53s Checking existence of `"Leave" Button`
-    t =   535.57s Checking existence of `"Discard" Button`
-    t =   535.61s Checking existence of `"Discard" Button`
-    t =   535.64s Checking existence of `"Close" Button`
-    t =   535.71s Checking existence of `"Close" Button`
-    t =   535.76s Checking existence of `"Don't Save" Button`
-    t =   535.80s Checking existence of `"Don't Save" Button`
-    t =   535.85s Waiting 10.0s for "BackButton" Button to not exist
-    t =   536.89s     Checking `Expect predicate `existsNoRetry == 0` for object "BackButton" Button`
-    t =   536.89s         Checking existence of `"BackButton" Button`
-    t =   536.94s Waiting 10.0s for Any (First Match) to exist
-    t =   537.97s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =   537.97s         Checking existence of `Any (First Match)`
-RESULTPAGE daydiary: ok — 0 share button(s), 59s
-    t =   538.01s Terminate com.tenzy.toolkit:56548
-    t =   539.03s Open com.tenzy.toolkit
-    t =   539.03s     Launch com.tenzy.toolkit
-2026-12-07 23:04:38.857 xcodebuild[2594:13693] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 23:04:38.858 xcodebuild[2594:13693] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   541.27s         Setting up automation session
-    t =   548.95s         Wait for com.tenzy.toolkit to idle
-    t =   552.79s Wait for com.tenzy.toolkit to become Running Foreground
+DIAG| pdfform after swipe 3: Share sheet in tree=false
+    t =  1156.15s Checking existence of `"ActivityListView" Other`
+DIAG| pdfform after the scroll rests: Share sheet in tree=false
+    t =  1156.22s Find the Window (First Match)
+    t =  1156.24s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
+    t =  1156.27s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
+    t =  1156.30s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
+    t =  1156.32s Get all elements bound by index for: Descendants matching type Button
+    t =  1156.34s Checking existence of `Button (Element at index 0)`
+    t =  1156.35s Find the Button (Element at index 0)
+    t =  1156.40s Find the "BackButton" Button
+    t =  1156.43s Find the Window (First Match)
+    t =  1156.45s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
+    t =  1156.47s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
+    t =  1156.49s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
+    t =  1156.51s Get all elements bound by index for: Descendants matching type Button
+    t =  1156.53s Checking existence of `Button (Element at index 0)`
+    t =  1156.55s Find the Button (Element at index 0)
+    t =  1156.59s Find the "BackButton" Button
+    t =  1156.62s Find the "BackButton" Button
+    t =  1156.65s Checking existence of `"ActivityListView" Other`
+    t =  1156.70s Checking existence of `"ActivityListView" Other`
+    t =  1156.75s Tap "BackButton" Button[0.50, 0.50]
+    t =  1156.75s     Wait for com.tenzy.toolkit to idle
+    t =  1156.76s     Find the "BackButton" Button
+    t =  1156.79s     Check for interrupting elements affecting "BackButton" Button
+    t =  1156.83s     Synthesize event
+    t =  1156.83s         Find the "BackButton" Button
+    t =  1156.86s         Find the "BackButton" Button
+    t =  1156.89s         Find the "BackButton" Button
+    t =  1157.21s     Wait for com.tenzy.toolkit to idle
+    t =  1158.92s Checking existence of `"Leave" Button`
+    t =  1159.06s Checking existence of `"Leave" Button`
+    t =  1159.11s Checking existence of `"Discard" Button`
+    t =  1159.15s Checking existence of `"Discard" Button`
+    t =  1159.21s Checking existence of `"Close" Button`
+    t =  1159.25s Checking existence of `"Close" Button`
+    t =  1159.29s Checking existence of `"Don't Save" Button`
+    t =  1159.34s Checking existence of `"Don't Save" Button`
+    t =  1159.39s Waiting 10.0s for "BackButton" Button to not exist
