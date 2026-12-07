@@ -1,3 +1,2 @@
-SLOW| main thread busy at 06:50:55 (sample 1): 100% busy in: closure #3 in closure #1 in closure #1 in closure #1 in closure #25 in BuilderView.body.getter | _ArrayProtocol.filter<A>(_:) | closure #1 in closure #3 in closure #1 in closure #1 in closure #1 in closure #25 in BuilderView.body.getter | Chain.unavailable.getter
-SLOW| main thread busy at 06:55:59 (sample 3): 100% busy in: key path setter for EnvironmentValues.toolID : EnvironmentValues | EnvironmentValues.toolID.setter | protocol witness for static View._makeViewList(view:inputs:) in conformance ToolHero<A> | closure #2 in DayDiaryView.body.getter
-SLOW| main thread busy at 06:59:09 (sample 6): 59% busy in: closure #5 in BuilderView.homeBody.getter | BuilderView.loadForYou() | static ForYou.gather(now:cal:) | InvoiceStore.docs.getter
+SLOW| main thread busy at 10:50:51 (sample 1): 74% busy in: closure #1 in TenzyApp.body.getter | ThemeManager.current.getter | closure #2 in StoreManager.().init() | StoreManager.load()
+SLOW| main thread busy at 10:56:18 (sample 3): 65% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:)
