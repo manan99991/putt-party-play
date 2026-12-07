@@ -1,28 +1,28 @@
 == promise1 (results)
 <unknown>:0: error: -[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact] : Failed to get matching snapshots: Timed out while evaluating UI query.
-Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' failed (276.608 seconds).
-<unknown>:0: error: -[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive] : Failed to terminate com.tenzy.toolkit:5583: Failed to terminate com.tenzy.toolkit:0
-Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' failed (145.938 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' passed (91.627 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' passed (29.735 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' passed (29.112 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' passed (20.969 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' passed (24.018 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' failed (267.058 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' passed (71.090 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' passed (84.434 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' passed (28.328 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' passed (50.344 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' passed (21.888 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' passed (33.001 seconds).
 DIAG| home before swipe: card (20.0, 692.3333333333334, 362.0, 70.0) top (58.666666666666664, 156.33333333333331, 209.33333333333334, 20.00000000000003) window (0.0, 0.0, 402.0, 874.0) fit step=3 scale=nil natural=708 shown=708 room=725 refits=0
 DIAG| home after swipe: card (20.0, 692.3333333333334, 362.0, 70.0) top (58.666666666666664, 156.33333333333331, 209.33333333333334, 20.00000000000003) fit step=3 scale=nil natural=708 shown=708 room=725 refits=0
-Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling]' passed (23.204 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testInvoiceOpensFromBusinessMakesAPDFAndWaitsUntilPaid]' passed (29.676 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testPortalPDFShowsItsSizeCheck]' passed (45.398 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce]' passed (36.126 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testReceiptTestRunKeepsTheAppAnswering]' passed (40.544 seconds).
-DIAG| share sheet for table-csv took 6.2 s (opened: true)
+Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling]' passed (20.850 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testInvoiceOpensFromBusinessMakesAPDFAndWaitsUntilPaid]' passed (29.076 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testPortalPDFShowsItsSizeCheck]' passed (90.664 seconds).
+<unknown>:0: error: -[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce] : Failed to get launch progress for <XCUIApplicationImpl: 0x1055d6780 com.tenzy.toolkit at /Users/runner/work/putt-party-play/putt-party-play/ios/DD/Build/Products/Debug-iphonesimulator/HandyTools.app>: Timed out while requesting launch progress.
+Test Case '-[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce]' failed (271.865 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testReceiptTestRunKeepsTheAppAnswering]' passed (55.891 seconds).
+DIAG| share sheet for table-csv took 4.4 s (opened: true)
 DIAG| share sheet still open after close attempt 1 (table-csv)
 DIAG| after table-csv round 1: Done exists=true hittable=true; button hittable=false
-Test Case '-[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay]' passed (66.246 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testTappingNearAPhotosEdgePicksThatPhoto]' passed (86.511 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay]' passed (53.459 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testTappingNearAPhotosEdgePicksThatPhoto]' passed (95.252 seconds).
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:295: error: -[HandyToolsUITests.PromiseTests testVideoEffectsPreviewIsNeverABlackBox] : XCTAssertTrue failed - the preview never showed the effects moving: poster true loading false rendered true rolling false playing true item true status 2 wait - err AVFoundationErrorDomain -11800 NSOSStatusErrorDomain -12784 log - size 1080 t 0.0
-Test Case '-[HandyToolsUITests.PromiseTests testVideoEffectsPreviewIsNeverABlackBox]' failed (87.237 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' passed (30.645 seconds).
-	 Executed 16 tests, with 3 failures (0 unexpected) in 1063.593 (1063.759) seconds
-	 Executed 16 tests, with 3 failures (0 unexpected) in 1063.593 (1063.760) seconds
-	 Executed 16 tests, with 3 failures (0 unexpected) in 1063.593 (1063.763) seconds
+Test Case '-[HandyToolsUITests.PromiseTests testVideoEffectsPreviewIsNeverABlackBox]' failed (142.100 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' passed (38.453 seconds).
+	 Executed 16 tests, with 3 failures (0 unexpected) in 1353.753 (1353.862) seconds
+	 Executed 16 tests, with 3 failures (0 unexpected) in 1353.753 (1353.863) seconds
+	 Executed 16 tests, with 3 failures (0 unexpected) in 1353.753 (1353.865) seconds
