@@ -280,9 +280,13 @@ class Stage3D(private val style: Style, private val photos: List<Bitmap>, privat
                 val u = k.toFloat() / segs
                 floatArrayOf(xs[k] + nx * lift, ys[k] + ny * lift, z, nx, ny, 0f, if (front) u else 1 - u, if (z < 0) 0f else 1f).copyInto(v, o); o += 8
             }
-            for (k in 0 until segs) { put(k, z0); put(k, z1); put(k + 1, z0); put(k + 1, z0); put(k, z1); put(k + 1, z1) }
-            val mat = if (front) Mat(tex = photo(j, pageW / pageD, 900, paper = true), rough = 0.85f)
-                else back?.let { Mat(tex = photo(it, pageW / pageD, 900, paper = true), rough = 0.85f) } ?: color(0.94f, 0.93f, 0.9f, 0.85f)
+            // Front faces up (counter-clockwise seen from above); the back is wound the other way, facing down.
+            for (k in 0 until segs) {
+                if (front) { put(k, z0); put(k, z1); put(k + 1, z0); put(k + 1, z0); put(k, z1); put(k + 1, z1) }
+                else { put(k, z0); put(k + 1, z0); put(k, z1); put(k + 1, z0); put(k + 1, z1); put(k, z1) }
+            }
+            val mat = (if (front) Mat(tex = photo(j, pageW / pageD, 900, paper = true), rough = 0.85f)
+                else back?.let { Mat(tex = photo(it, pageW / pageD, 900, paper = true), rough = 0.85f) } ?: color(0.94f, 0.93f, 0.9f, 0.85f)).also { it.oneSided = true }
             gl.items.add(Item(GlStage.mesh(v), mat, M.model(0f, 0f, 0f)))
         }
     }

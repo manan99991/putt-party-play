@@ -56,9 +56,12 @@ class AnimateOnDeviceTest {
     }
 
     private fun check(style: AnimatePlan.Style, count: Int, video: Boolean) {
-        val s = AnimatePlan.Settings(style = style, format = AnimatePlan.format("portrait"))
+        val s = AnimatePlan.Settings(style = style, format = AnimatePlan.format("portrait"), fadeIn = false)   // the opening fade from black is on purpose
         val imgs = photos(count)
-        val fractions = if (video) listOf(0.05, 0.35, 0.65, 0.95) else listOf(0.15, 0.5)
+        // A resting moment, then the middle of the first three changes — where the style actually shows.
+        val tl = AnimatePlan.timeline(AnimatePlan.sequence(count, s).size, s)
+        val mid = { k: Int -> ((k + 1) * tl.hold + (k + 0.5) * tl.trans) / tl.seconds }
+        val fractions = (if (video) listOf(0.03, mid(0), mid(1), mid(2)) else listOf(0.03, mid(0))).map { it.coerceIn(0.0, 0.99) }
         for ((i, f) in fractions.withIndex()) {
             val still = AnimateRender.still(imgs, s, f, scale = 0.3f)
             assertNotNull("${style.id} drew no frame at $f", still)

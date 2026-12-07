@@ -28,6 +28,8 @@ class GlStage(val width: Int, val height: Int) {
         var castsShadow: Boolean = true,
         /** Shown as it is, unlit (a photo layer, a light streak). */
         var unlit: Boolean = false,
+        /** Seen from its front only (a page: its photo mustn't show through the paper from behind). */
+        var oneSided: Boolean = false,
     )
 
     class Item(val mesh: Mesh, val mat: Mat, val model: FloatArray)
@@ -146,7 +148,9 @@ class GlStage(val width: Int, val height: Int) {
             setLights(mirror = true)
             val flip = FloatArray(16); Matrix.setIdentityM(flip, 0); Matrix.scaleM(flip, 0, 1f, -1f, 1f)
             glUniform1f(lit.u("uUseShadow"), 0f)
+            glFrontFace(GL_CW)
             for (it in items) { val m = FloatArray(16); Matrix.multiplyMM(m, 0, flip, 0, it.model, 0); drawItem(it.mesh, it.mat, m, 1f, 0f) }
+            glFrontFace(GL_CCW)
             setLights(mirror = false)
             glUniform1f(lit.u("uUseShadow"), 1f)
             glClear(GL_DEPTH_BUFFER_BIT)
@@ -191,7 +195,9 @@ class GlStage(val width: Int, val height: Int) {
         bindMesh(lit, mesh)
         val photoLayer = mat.unlit && mat.tex != 0
         if (photoLayer) glDisable(GL_DEPTH_TEST)          // photo layers stack in the order they're given
+        if (mat.oneSided) { glEnable(GL_CULL_FACE); glCullFace(GL_BACK) }
         glDrawArrays(GL_TRIANGLES, 0, mesh.count)
+        if (mat.oneSided) glDisable(GL_CULL_FACE)
         if (photoLayer) glEnable(GL_DEPTH_TEST)
     }
 
