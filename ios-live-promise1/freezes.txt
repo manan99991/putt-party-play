@@ -1,1 +1,2 @@
-SLOW| main thread busy at 14:03:44 (sample 1): 100% busy in: protocol witness for static Layout._makeLayoutView(root:inputs:body:) in conformance HandyFlow | closure #2 in closure #1 in ContactsBookView.finder.getter | closure #1 in closure #2 in closure #1 in ContactsBookView.finder.getter | ContactsBookView.finderButton(_:missing:small:)
+SLOW| main thread busy at 17:15:22 (sample 1): 89% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance PDFFactsRows | protocol witness for View.body.getter in conformance PDFFactsRows | PDFFactsRows.body.getter | closure #1 in PDFFactsRows.body.getter
+SLOW| main thread busy at 17:16:08 (sample 2): 92% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:)

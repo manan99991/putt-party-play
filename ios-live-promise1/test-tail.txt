@@ -1,40 +1,40 @@
-    t =     0.19s     Launch com.tenzy.toolkit
-    t =     0.19s         Terminate com.tenzy.toolkit:9814
-2026-12-07 14:07:27.970 xcodebuild[3167:15587] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 14:07:27.973 xcodebuild[3167:15587] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    15.10s         Setting up automation session
-    t =    18.63s         Wait for com.tenzy.toolkit to idle
-    t =    23.49s Waiting 20.0s for "foryou-car" Any to exist
-    t =    24.54s     Checking `Expect predicate `existsNoRetry == 1` for object "foryou-car" Any`
-    t =    24.54s         Checking existence of `"foryou-car" Any`
-    t =    25.16s         Capturing element debug description
-    t =    25.57s     Checking `Expect predicate `existsNoRetry == 1` for object "foryou-car" Any`
-    t =    25.57s         Checking existence of `"foryou-car" Any`
-    t =    25.78s         Capturing element debug description
-    t =    26.50s     Checking `Expect predicate `existsNoRetry == 1` for object "foryou-car" Any`
-    t =    26.50s         Checking existence of `"foryou-car" Any`
-    t =    26.73s         Capturing element debug description
-    t =    27.58s     Checking `Expect predicate `existsNoRetry == 1` for object "foryou-car" Any`
-    t =    27.58s         Checking existence of `"foryou-car" Any`
-    t =    27.95s Find the "foryou-action-car" Any
-    t =    28.33s Find the "have-photo" Any
-    t =    28.50s Tap "foryou-notnow-car" Any
-    t =    28.50s     Wait for com.tenzy.toolkit to idle
-    t =    28.50s     Find the "foryou-notnow-car" Any
-    t =    28.66s     Check for interrupting elements affecting "foryou-notnow-car" Button
-    t =    28.87s     Synthesize event
-    t =    29.19s     Wait for com.tenzy.toolkit to idle
-    t =    30.27s Checking `Expect predicate `exists == 0` for object "foryou-car" Any`
-    t =    30.27s     Checking existence of `"foryou-car" Any`
-    t =    30.64s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' passed (32.154 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' started.
-    t =     0.00s Start Test at 2026-12-07 14:07:55.840
-    t =     0.09s Set Up
-    t =     0.09s Open com.tenzy.toolkit
-    t =     0.09s     Launch com.tenzy.toolkit
-    t =     0.09s         Terminate com.tenzy.toolkit:10152
-2026-12-07 14:07:56.982 xcodebuild[3167:15587] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 14:07:56.982 xcodebuild[3167:15587] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    22.53s         Setting up automation session
-    t =    29.66s         Wait for com.tenzy.toolkit to idle
+    t =    19.09s     Wait for com.tenzy.toolkit to idle
+    t =    19.09s     Find the "table-csv" Button
+    t =    19.13s     Check for interrupting elements affecting "table-csv" Button
+    t =    19.19s     Synthesize event
+    t =    19.50s     Wait for com.tenzy.toolkit to idle
+    t =    21.00s Waiting 20.0s for "ActivityListView" Other to exist
+    t =    22.02s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
+    t =    22.03s         Checking existence of `"ActivityListView" Other`
+    t =    22.12s         Capturing element debug description
+    t =    23.04s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
+    t =    23.04s         Checking existence of `"ActivityListView" Other`
+    t =    23.10s         Capturing element debug description
+    t =    24.04s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
+    t =    24.04s         Checking existence of `"ActivityListView" Other`
+    t =    24.21s         Capturing element debug description
+    t =    25.01s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
+    t =    25.01s         Checking existence of `"ActivityListView" Other`
+DIAG| share sheet for table-csv took 4.2 s (opened: true)
+    t =    25.23s Find the Target Application 'com.tenzy.toolkit'
+    t =    26.20s Added attachment named 'table-csv round 1 — share open'
+    t =    26.20s Checking existence of `"Close" Button`
+    t =    26.36s Tap Target Application 'com.tenzy.toolkit'[0.50, 0.06]
+    t =    26.36s     Wait for com.tenzy.toolkit to idle
+    t =    26.36s     Find the Target Application 'com.tenzy.toolkit'
+    t =    26.44s     Check for interrupting elements affecting "Tenzy" Application
+    t =    26.53s     Synthesize event
+    t =    26.53s         Find the Target Application 'com.tenzy.toolkit'
+    t =    26.61s         Find the Target Application 'com.tenzy.toolkit'
+    t =    26.67s         Find the Target Application 'com.tenzy.toolkit'
+    t =    27.02s     Wait for com.tenzy.toolkit to idle
+    t =    27.02s Waiting 6.0s for "ActivityListView" Other to not exist
+    t =    28.06s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =    28.06s         Checking existence of `"ActivityListView" Other`
+    t =    28.12s         Capturing element debug description
+    t =    29.04s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =    29.04s         Checking existence of `"ActivityListView" Other`
+    t =    29.14s         Capturing element debug description
+    t =    30.09s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =    30.09s         Checking existence of `"ActivityListView" Other`
+    t =    30.17s         Capturing element debug description
