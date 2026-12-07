@@ -1,40 +1,40 @@
-    t =    77.55s Checking existence of `"table-csv" Button`
-    t =    77.57s Find the "table-csv" Button
-    t =    77.60s Checking existence of `"chevron.left" Button`
-    t =    77.60s Find the "chevron.left" Button
-    t =    77.62s Waiting 15.0s for "table-xlsx" Button to exist
-    t =    78.66s     Checking `Expect predicate `existsNoRetry == 1` for object "table-xlsx" Button`
-    t =    78.66s         Checking existence of `"table-xlsx" Button`
-    t =    78.69s Find the "table-xlsx" Button
-    t =    78.74s Tap "table-xlsx" Button
-    t =    78.74s     Wait for com.tenzy.toolkit to idle
-    t =    78.74s     Find the "table-xlsx" Button
-    t =    78.76s     Check for interrupting elements affecting "table-xlsx" Button
-    t =    78.78s     Synthesize event
-    t =    79.08s     Wait for com.tenzy.toolkit to idle
-    t =    79.51s Waiting 20.0s for "ActivityListView" Other to exist
-    t =    80.54s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
-    t =    80.54s         Checking existence of `"ActivityListView" Other`
-DIAG| share sheet for table-xlsx took 1.1 s (opened: true)
-    t =    80.57s Find the Target Application 'com.tenzy.toolkit'
-    t =    80.70s Added attachment named 'table-xlsx round 2 — share open'
-    t =    80.71s Checking existence of `"Close" Button`
-    t =    80.75s Tap Target Application 'com.tenzy.toolkit'[0.50, 0.06]
-    t =    80.75s     Wait for com.tenzy.toolkit to idle
-    t =    80.75s     Find the Target Application 'com.tenzy.toolkit'
-    t =    80.79s     Check for interrupting elements affecting "Tenzy" Application
-    t =    80.82s     Synthesize event
-    t =    80.82s         Find the Target Application 'com.tenzy.toolkit'
-    t =    80.85s         Find the Target Application 'com.tenzy.toolkit'
-    t =    80.89s         Find the Target Application 'com.tenzy.toolkit'
-    t =    81.20s     Wait for com.tenzy.toolkit to idle
-    t =    81.20s Waiting 6.0s for "ActivityListView" Other to not exist
-    t =    82.26s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
-    t =    82.26s         Checking existence of `"ActivityListView" Other`
-    t =    82.31s         Capturing element debug description
-    t =    83.26s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
-    t =    83.26s         Checking existence of `"ActivityListView" Other`
-    t =    83.32s         Capturing element debug description
-    t =    84.24s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
-    t =    84.25s         Checking existence of `"ActivityListView" Other`
-    t =    84.30s         Capturing element debug description
+    t =    13.31s         Capturing element debug description
+    t =    14.24s     Checking `Expect predicate `existsNoRetry == 1` for object "text-finish" Any`
+    t =    14.25s         Checking existence of `"text-finish" Any`
+    t =    14.27s Checking existence of `"text-shorter" Any`
+    t =    14.32s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testTextToolsFinishOnTheTextScreen]' passed (14.560 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testVideoToolsCheckTheirPromiseOnTheFile]' started.
+    t =     0.00s Start Test at 2026-12-07 04:59:12.382
+    t =     0.02s Set Up
+    t =     0.02s Open com.tenzy.toolkit
+    t =     0.02s     Launch com.tenzy.toolkit
+    t =     0.02s         Terminate com.tenzy.toolkit:34273
+2026-12-07 04:59:13.479 xcodebuild[23525:5908633] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 04:59:13.479 xcodebuild[23525:5908633] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.53s         Setting up automation session
+    t =     6.11s         Wait for com.tenzy.toolkit to idle
+    t =    10.56s Waiting 120.0s for "video-speed-check" Any to exist
+    t =    11.62s     Checking `Expect predicate `existsNoRetry == 1` for object "video-speed-check" Any`
+    t =    11.62s         Checking existence of `"video-speed-check" Any`
+    t =    11.92s         Capturing element debug description
+<unknown>:0: warning: -[HandyToolsUITests.PromiseTests testVideoToolsCheckTheirPromiseOnTheFile] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
+    t =    12.63s     Checking `Expect predicate `existsNoRetry == 1` for object "video-speed-check" Any`
+    t =    12.63s         Checking existence of `"video-speed-check" Any`
+    t =    12.86s         Capturing element debug description
+    t =    13.58s     Checking `Expect predicate `existsNoRetry == 1` for object "video-speed-check" Any`
+    t =    13.58s         Checking existence of `"video-speed-check" Any`
+    t =    13.79s         Capturing element debug description
+    t =    14.61s     Checking `Expect predicate `existsNoRetry == 1` for object "video-speed-check" Any`
+    t =    14.61s         Checking existence of `"video-speed-check" Any`
+    t =    14.67s Find the "video-speed-check" Any
+    t =    14.74s Terminate com.tenzy.toolkit:34634
+    t =    15.76s Open com.tenzy.toolkit
+    t =    15.76s     Launch com.tenzy.toolkit
+2026-12-07 04:59:28.170 xcodebuild[23525:5908633] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 04:59:28.170 xcodebuild[23525:5908633] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    16.41s         Setting up automation session
+    t =    20.86s         Wait for com.tenzy.toolkit to idle
+    t =    25.67s Waiting 120.0s for "video-size-check" Any to exist
+    t =    26.73s     Checking `Expect predicate `existsNoRetry == 1` for object "video-size-check" Any`
+    t =    26.73s         Checking existence of `"video-size-check" Any`
