@@ -1,20 +1,24 @@
-2026-12-07 03:28:33.739312+0000 HandyTools[5135:23472] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNMetadataProviderErrorDomain Code=9004 "No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit" UserInfo={NSLocalizedDescription=No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit}
+2026-12-07 04:40:22.198476+0000 HandyTools[6368:25422] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNMetadataProviderErrorDomain Code=9004 "No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit" UserInfo={NSLocalizedDescription=No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit}
 Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' started.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' passed (10.894 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' passed (11.207 seconds).
 Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' started.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (2.187 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (2.099 seconds).
 Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
 Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.024 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (279.298 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (187.419 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (30.546 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (28.732 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (33.613 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (26.875 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (19.923 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (19.730 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (27.531 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (20.305 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (28.658 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (21.871 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (52.725 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (35.346 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.

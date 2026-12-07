@@ -1,0 +1,148 @@
+Analysis of sampling HandyTools (pid 6368) every 10 milliseconds
+Process:         HandyTools [6368]
+Path:            /Users/USER/Library/Developer/CoreSimulator/Devices/D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34/data/Containers/Bundle/Application/EC4E0FE2-C1FA-4D0E-9DF5-7C3224FDD0E0/HandyTools.app/HandyTools
+Load Address:    0x102160000
+Identifier:      HandyTools
+Version:         ???
+Code Type:       ARM64
+Platform:        iOS Simulator
+Parent Process:  launchd_sim [4065]
+Target Type:     live task
+
+Date/Time:       2026-12-07 04:40:12.338 +0000
+Launch Time:     2026-12-07 04:40:09.417 +0000
+OS Version:      macOS 27.0.1 (26A434)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         9542K
+Physical footprint (peak):  9542K
+Idle exit:                  untracked
+----
+
+Call graph:
+    11 Thread_24600   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 11 start  (in dyld) + 6688  [0x102399e80]
+    +   11 start_sim  (in dyld_sim) + 20  [0x10222c350]
+    +     6 __debug_blank_executor_main  (in HandyTools) + 776  [0x102160bb8]
+    +     ! 6 dyld4::APIs::dlsym(void*, char const*)  (in dyld_sim) + 592  [0x102224904]
+    +     !   6 dyld4::RuntimeLocks::withLoadersReadLock(void () block_pointer)  (in dyld_sim) + 60  [0x102232fdc]
+    +     !     6 invocation function for block in dyld4::APIs::dlsym(void*, char const*)  (in dyld_sim) + 156  [0x102225014]
+    +     !       6 dyld4::Loader::hasExportedSymbol(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::ExportedSymbolMode, dyld4::Loader::ResolverMode, dyld4::Loader::ResolvedSymbol*, bool, dyld3::Array<dyld4::Loader const*>*) const  (in dyld_sim) + 624  [0x102243f30]
+    +     !         6 mach_o::ExportsTrie::hasExportedSymbol(CString, mach_o::Symbol&, bool) const  (in dyld_sim) + 44  [0x102250ae8]
+    +     !           6 mach_o::GenericTrie::find(CString, bool) const  (in dyld_sim) + 100  [0x1022504f4]
+    +     5 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  [0x11349d9d8]
+    +       5 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  [0x11343f828]
+    +         5 static App.main()  (in SwiftUI) + 132  [0x1c9b09740]
+    +           5 protocol witness for App.init() in conformance TenzyApp  (in HandyTools.debug.dylib) + 12  [0x11343f854]
+    +             2 TenzyApp.init()  (in HandyTools.debug.dylib) + 136  [0x113438998]
+    +             : 2 property wrapper backing initializer of TenzyApp.store  (in HandyTools.debug.dylib) + 60  [0x113435ea0]
+    +             :   2 type metadata accessor for StoreManager  (in HandyTools.debug.dylib) + 64  [0x115b3159c]
+    +             :     2 swift_getSingletonMetadata  (in libswiftCore.dylib) + 796  [0x1c15ea854]
+    +             :       2 swift::MetadataCacheEntryBase<(anonymous namespace)::SingletonMetadataCacheEntry, int>::doInitialization(swift::MetadataWaitQueue::Worker&, swift::MetadataRequest)  (in libswiftCore.dylib) + 272  [0x1c15ff58c]
+    +             :         2 type metadata completion function for StoreManager  (in HandyTools.debug.dylib) + 28  [0x115b3bd28]
+    +             :           2 type metadata accessor for Published<Product?>  (in HandyTools.debug.dylib) + 68  [0x115b3beac]
+    +             :             2 __swift_instantiateConcreteTypeFromMangledNameAbstractV2  (in HandyTools.debug.dylib) + 96  [0x11331a060]
+    +             :               2 swift_getTypeByMangledNameInContextInMetadataStateImpl(unsigned long, char const*, unsigned long, swift::TargetContextDescriptor<swift::InProcess> const*, void const* const*)  (in libswiftCore.dylib) + 152  [0x1c160a4c0]
+    +             :                 2 swift_getTypeByMangledName  (in libswiftCore.dylib) + 272  [0x1c1609e88]
+    +             :                   1 swift_getTypeByMangledNameImpl(swift::MetadataRequest, __swift::__runtime::llvm::StringRef, void const* const*, std::function<void const* (unsigned int, unsigned int)>, std::function<swift::TargetWitnessTable<swift::InProcess> const* (swift::TargetMetadata<swift::InProcess> const*, unsigned int)>)  (in libswiftCore.dylib) + 500  [0x1c160f820]
+    +             :                   | 1 swift::Demangle::__runtime::Demangler::demangleType(__swift::__runtime::llvm::StringRef, std::function<swift::Demangle::__runtime::Node* (swift::Demangle::__runtime::SymbolicReferenceKind, swift::Demangle::__runtime::Directness, int, void const*)>)  (in libswiftCore.dylib) + 228  [0x1c16372bc]
+    +             :                   |   1 swift::Demangle::__runtime::Demangler::demangleSymbolicReference(unsigned char)  (in libswiftCore.dylib) + 352  [0x1c163c0a0]
+    +             :                   |     1 swift::ResolveAsSymbolicReference::operator()(swift::Demangle::__runtime::SymbolicReferenceKind, swift::Demangle::__runtime::Directness, int, void const*)  (in libswiftCore.dylib) + 152  [0x1c1607bd4]
+    +             :                   1 swift_getTypeByMangledNameImpl(swift::MetadataRequest, __swift::__runtime::llvm::StringRef, void const* const*, std::function<void const* (unsigned int, unsigned int)>, std::function<swift::TargetWitnessTable<swift::InProcess> const* (swift::TargetMetadata<swift::InProcess> const*, unsigned int)>)  (in libswiftCore.dylib) + 1020  [0x1c160fa28]
+    +             :                     1 swift_getTypeByMangledNode  (in libswiftCore.dylib) + 272  [0x1c160b8b4]
+    +             :                       1 swift_getTypeByMangledNodeImpl(swift::MetadataRequest, swift::Demangle::__runtime::Demangler&, swift::Demangle::__runtime::Node*, void const* const*, std::function<void const* (unsigned int, unsigned int)>, std::function<swift::TargetWitnessTable<swift::InProcess> const* (swift::TargetMetadata<swift::InProcess> const*, unsigned int)>)  (in libswiftCore.dylib) + 580  [0x1c160f228]
+    +             :                         1 swift::Demangle::__runtime::TypeDecoder<(anonymous namespace)::DecodedMetadataBuilder>::decodeMangledType(swift::Demangle::__runtime::Node*, unsigned int, bool, bool)  (in libswiftCore.dylib) + 912  [0x1c16133dc]
+    +             :                           1 swift::Demangle::__runtime::TypeDecoder<(anonymous namespace)::DecodedMetadataBuilder>::decodeGenericArgs(swift::Demangle::__runtime::Node*, unsigned int, __swift::__runtime::llvm::SmallVectorImpl<swift::MetadataPackOrValue>&)  (in libswiftCore.dylib) + 448  [0x1c1618d90]
+    +             :                             1 swift::Demangle::__runtime::TypeDecoder<(anonymous namespace)::DecodedMetadataBuilder>::decodeMangledType(swift::Demangle::__runtime::Node*, unsigned int, bool, bool)  (in libswiftCore.dylib) + 6728  [0x1c1614a94]
+    +             :                               1 (anonymous namespace)::DecodedMetadataBuilder::createBoundGenericType(swift::TargetContextDescriptor<swift::InProcess> const*, __swift::__runtime::llvm::ArrayRef<swift::MetadataPackOrValue>, swift::MetadataPackOrValue) const  (in libswiftCore.dylib) + 520  [0x1c161912c]
+    +             :                                 1 ???  (in StoreKit)  load address 0x1e65f8000 + 0xff890  [0x1e66f7890]
+    +             :                                   1 swift_getSingletonMetadata  (in libswiftCore.dylib) + 796  [0x1c15ea854]
+    +             :                                     1 swift::MetadataCacheEntryBase<(anonymous namespace)::SingletonMetadataCacheEntry, int>::doInitialization(swift::MetadataWaitQueue::Worker&, swift::MetadataRequest)  (in libswiftCore.dylib) + 272  [0x1c15ff58c]
+    +             :                                       1 ???  (in StoreKit)  load address 0x1e65f8000 + 0xffbf4  [0x1e66f7bf4]
+    +             :                                         1 ???  (in StoreKit)  load address 0x1e65f8000 + 0x3292c  [0x1e662a92c]
+    +             2 TenzyApp.init()  (in HandyTools.debug.dylib) + 1076  [0x113438d44]
+    +             : 1 ToolNotifications.install()  (in HandyTools.debug.dylib) + 488  [0x113a61c44]
+    +             : | 1 static MedSchedule.registerCategory()  (in HandyTools.debug.dylib) + 64  [0x114bab0ac]
+    +             : |   1 type metadata accessor for UNNotificationAction  (in HandyTools.debug.dylib) + 0  [0x1142e6ce4]
+    +             : 1 ToolNotifications.install()  (in HandyTools.debug.dylib) + 3252  [0x113a62710]
+    +             :   1 Task<>.init(name:priority:operation:)  (in HandyTools.debug.dylib) + 324  [0x11332a7a4]
+    +             :     1 swift_getMainExecutorTm  (in libswift_Concurrency.dylib) + 16  [0x1c159d070]
+    +             :       1 swift_createDefaultExecutorsOnce  (in libswift_Concurrency.dylib) + 32  [0x1c1561d04]
+    +             :         1 _dispatch_once_callout  (in libdispatch.dylib) + 28  [0x1e641dfa0]
+    +             :           1 _dispatch_client_callout  (in libdispatch.dylib) + 12  [0x1e6435fb8]
+    +             :             1 swift_createDefaultExecutors  (in libswift_Concurrency.dylib) + 236  [0x1c1594688]
+    +             :               1 _dispatch_once_callout  (in libdispatch.dylib) + 28  [0x1e641dfa0]
+    +             :                 1 _dispatch_client_callout  (in libdispatch.dylib) + 12  [0x1e6435fb8]
+    +             :                   1 one-time initialization function for handle  (in libswift_Concurrency.dylib) + 20  [0x1c159c684]
+    +             :                     1 dyld4::APIs::dlopen_from(char const*, int, void*)  (in dyld_sim) + 344  [0x10222414c]
+    +             :                       1 dyld4::APIs::dlopen_from(char const*, int, void*)::$_0::operator()() const  (in dyld_sim) + 184  [0x102228ed0]
+    +             :                         1 dyld4::APIs::dlopen_from(char const*, int, void*)::$_0::operator()() const::'lambda'()::operator()() const  (in dyld_sim) + 276  [0x10222973c]
+    +             :                           1 dyld4::Loader::getLoader(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&, bool)  (in dyld_sim) + 900  [0x102240320]
+    +             :                             1 dyld4::Loader::forEachPath(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&, void (char const*, dyld4::ProcessConfig::PathOverrides::Type, bool&) block_pointer)  (in dyld_sim) + 308  [0x10223fbdc]
+    +             :                               1 dyld4::ProcessConfig::PathOverrides::forEachPathVariant(CString, mach_o::Platform, bool, bool, bool&, void (char const*, dyld4::ProcessConfig::PathOverrides::Type, bool&) block_pointer) const  (in dyld_sim) + 400  [0x102232180]
+    +             :                                 1 dyld4::ProcessConfig::PathOverrides::forEachInColonList(CString, CString, bool&, void (std::basic_string_view<char>, bool&) block_pointer)  (in dyld_sim) + 144  [0x1022310a0]
+    +             :                                   1 invocation function for block in dyld4::ProcessConfig::PathOverrides::forEachPathVariant(CString, mach_o::Platform, bool, bool, bool&, void (char const*, dyld4::ProcessConfig::PathOverrides::Type, bool&) block_pointer) const  (in dyld_sim) + 136  [0x102232aa4]
+    +             :                                     1 dyld4::Loader::forEachResolvedAtPathVar(dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&, dyld4::ProcessConfig::PathOverrides::Type, bool&, void (char const*, dyld4::ProcessConfig::PathOverrides::Type, bool&) block_pointer)  (in dyld_sim) + 468  [0x10223ff5c]
+    +             :                                       1 invocation function for block in dyld4::Loader::getLoader(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&, bool)  (in dyld_sim) + 264  [0x1022407d8]
+    +             :                                         1 dyld4::JustInTimeLoader::matchesPath(dyld4::RuntimeState const&, char const*) const  (in dyld_sim) + 72  [0x10223b2f8]
+    +             :                                           1 mach_o::Image::makeFromDyldMapped(mach_header const*)  (in dyld_sim) + 188  [0x10225ac6c]
+    +             :                                             1 mach_o::Header::forEachSegment(void (mach_o::Header::SegmentInfo const&, bool&) block_pointer) const  (in dyld_sim) + 100  [0x102257d64]
+    +             :                                               1 mach_o::Header::forEachLoadCommand(void (mach_o::Header::LoadCommandInfo const&, bool&) block_pointer, mach_o::Error*) const  (in dyld_sim) + 196  [0x102254214]
+    +             :                                                 1 invocation function for block in mach_o::Header::forEachSegment(void (mach_o::Header::SegmentInfo const&, bool&) block_pointer) const  (in dyld_sim) + 84  [0x102259cdc]
+    +             :                                                   1 mach_o::Header::parse_segment_command<true>(mach_o::Header::LoadCommandInfo const&, unsigned short, void (mach_o::Header::SegmentInfo const&, mach_o::Header::SectionInfo const&) block_pointer, mach_o::Error*) const  (in dyld_sim) + 340  [0x102255580]
+    +             1 TenzyApp.init()  (in HandyTools.debug.dylib) + 1028  [0x113438d14]
+    +               1 Diagnostics.start()  (in HandyTools.debug.dylib) + 540  [0x114560984]
+    +                 1 static Diagnostics.deviceLine()  (in HandyTools.debug.dylib) + 160  [0x114561b30]
+    +                   1 -[UIDevice systemVersion]  (in UIKitCore) + 24  [0x1c442dd24]
+    +                     1 -[UIDevice _deviceInfoForKey:]  (in UIKitCore) + 20  [0x1c442dbd0]
+    +                       1 ???  (in libMobileGestalt.dylib)  load address 0x1e717d000 + 0x19548  [0x1e7196548]
+    +                         1 ???  (in libMobileGestalt.dylib)  load address 0x1e717d000 + 0x2ab34  [0x1e71a7b34]
+    +                           1 _dispatch_once_callout  (in libdispatch.dylib) + 28  [0x1e641dfa0]
+    +                             1 _dispatch_client_callout  (in libdispatch.dylib) + 12  [0x1e6435fb8]
+    +                               1 ???  (in libMobileGestalt.dylib)  load address 0x1e717d000 + 0x2a43c  [0x1e71a743c]
+    +                                 1 ???  (in libMobileGestalt.dylib)  load address 0x1e717d000 + 0x2a9bc  [0x1e71a79bc]
+    +                                   1 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
+    +                                     1 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
+    +                                       1 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7648  [0x1cfbcd524]
+    +                                         1 _os_log_impl_stream  (in libsystem_trace.dylib) + 524  [0x1cfbcf174]
+    +                                           1 _os_activity_stream_reflect  (in libsystem_trace.dylib) + 628  [0x1cfbbd17c]
+    +                                             1 _dispatch_once_callout  (in libdispatch.dylib) + 28  [0x1e641dfa0]
+    +                                               1 _dispatch_client_callout  (in libdispatch.dylib) + 12  [0x1e6435fb8]
+    +                                                 1 ___os_activity_stream_reflect_block_invoke  (in libsystem_trace.dylib) + 52  [0x1cfbbe554]
+    +                                                   1 localtime_r  (in libsystem_c.dylib) + 48  [0x1c827352c]
+    +                                                     1 tzsetwall_basic  (in libsystem_c.dylib) + 340  [0x1c8271750]
+    +                                                       1 tzload  (in libsystem_c.dylib) + 416  [0x1c8272008]
+    +                                                         1 open$NOCANCEL  (in libsystem_kernel.dylib) + 72  [0x1024e86e8]
+    +                                                           1 __open_nocancel  (in libsystem_kernel.dylib) + 8  [0x1024d56e0]
+    2 Thread_25394   DispatchQueue_31: tenzy.watchdog  (serial)
+    + 2 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x102545a7c]
+    +   2 _pthread_wqthread  (in libsystem_pthread.dylib) + 288  [0x102546c7c]
+    +     2 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 692  [0x1e642f71c]
+    +       2 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 288  [0x1e642ffd4]
+    +         2 _dispatch_lane_invoke  (in libdispatch.dylib) + 396  [0x1e64250c8]
+    +           2 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 984  [0x1e6424600]
+    +             2 _dispatch_client_callout  (in libdispatch.dylib) + 12  [0x1e6435fb8]
+    +               2 _dispatch_call_block_and_release  (in libdispatch.dylib) + 24  [0x1e641b6a0]
+    +                 2 thunk for @escaping @callee_guaranteed @Sendable () -> ()  (in HandyTools.debug.dylib) + 48  [0x113316f24]
+    +                   2 closure #1 in Diagnostics.startHangMonitor()  (in HandyTools.debug.dylib) + 1012  [0x1145652c8]
+    +                     2 OS_dispatch_semaphore.wait(wallTimeout:)  (in libswiftDispatch.dylib) + 20  [0x1d160bd64]
+    +                       2 interposed_dispatch_semaphore_wait  (in libRPAC.dylib) + 124  [0x1026104d4]
+    +                         2 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 72  [0x1e641d384]
+    +                           2 _dispatch_sema4_timedwait  (in libdispatch.dylib) + 60  [0x1e6450934]
+    +                             2 semaphore_timedwait_trap  (in libsystem_kernel.dylib) + 8  [0x1024d4af0]
+    2 Thread_25395
+    + 2 thread_start  (in libsystem_pthread.dylib) + 0  [0x102545a80]
+    1 Thread_25412
+      1 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x102545a7c]
+        1 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x102546cc8]
+          1 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1024d668c]
+
+Total number in stack (recursive counted multiple, when >=5):
+        5       _dispatch_client_callout  (in libdispatch.dylib) + 12  [0x1e6435fb8]
+
+Sort by top of stack, same collapsed (when >= 5):
+        mach_o::GenericTrie::find(CString, bool) const  (in dyld_sim)        6
+
+Binary images description not available
+

@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (2.187 seconds).
-Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.024 seconds).
-Test Suite 'AlertOpensPageTests' passed at 2026-12-07 03:29:50.562.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 13.105 (13.128) seconds
-Test Suite 'Animate3DTests' started at 2026-12-07 03:29:50.562.
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
-2026-12-07 03:29:56.578707+0000 HandyTools[5135:28358] [general] NSPredicate: -[NSPredicate copy] called on a predicate that has _evaluationBlocked set. The resulting copy will drop _evaluationBlocked.
-2026-12-07 03:30:02.714738+0000 HandyTools[5135:28355] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 03:30:02.824328+0000 HandyTools[5135:28355] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|zoomPulse|8.9 s of video in 268.1 s
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (279.298 seconds).
+RENDER|zoomPulse|8.9 s of video in 162.9 s
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (187.419 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
-2026-12-07 03:34:37.203097+0000 HandyTools[5135:28360] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 03:34:37.211405+0000 HandyTools[5135:28360] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|crossfade|10.1 s of video in 23.2 s
-Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (30.546 seconds).
+2026-12-07 04:45:16.111029+0000 HandyTools[6368:35839] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 04:45:16.128004+0000 HandyTools[6368:35839] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|crossfade|10.1 s of video in 18.3 s
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (28.732 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
-2026-12-07 03:35:05.006420+0000 HandyTools[5135:28360] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 03:35:05.008285+0000 HandyTools[5135:28360] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|dust|11.2 s of video in 28.9 s
-Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (33.613 seconds).
+2026-12-07 04:45:39.798271+0000 HandyTools[6368:37623] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 04:45:39.802329+0000 HandyTools[6368:37623] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|dust|11.2 s of video in 21.5 s
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (26.875 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
-2026-12-07 03:35:36.767067+0000 HandyTools[5135:35534] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 03:35:36.770999+0000 HandyTools[5135:35534] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|glitch|8.9 s of video in 17.1 s
-Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (19.923 seconds).
+2026-12-07 04:46:03.724897+0000 HandyTools[6368:33714] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 04:46:03.726483+0000 HandyTools[6368:33714] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|glitch|8.9 s of video in 17.3 s
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (19.730 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
-2026-12-07 03:35:56.960577+0000 HandyTools[5135:32405] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 03:35:56.963852+0000 HandyTools[5135:32405] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|heart|10.6 s of video in 24.5 s
-Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (27.531 seconds).
+2026-12-07 04:46:24.244755+0000 HandyTools[6368:33054] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 04:46:24.249123+0000 HandyTools[6368:33054] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|heart|10.6 s of video in 17.0 s
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (20.305 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
-2026-12-07 03:36:24.428985+0000 HandyTools[5135:28225] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 03:36:24.431257+0000 HandyTools[5135:28225] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|iris|10.1 s of video in 25.6 s
-Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (28.658 seconds).
+2026-12-07 04:46:44.808347+0000 HandyTools[6368:37623] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 04:46:44.812940+0000 HandyTools[6368:37623] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|iris|10.1 s of video in 18.3 s
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (21.871 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
-2026-12-07 03:36:57.446236+0000 HandyTools[5135:28834] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-07 03:36:57.448801+0000 HandyTools[5135:28834] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 04:47:11.640421+0000 HandyTools[6368:37623] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 04:47:11.643065+0000 HandyTools[6368:37623] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|kenBurns|10.1 s of video in 44.2 s
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (52.725 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
+2026-12-07 04:48:07.173385+0000 HandyTools[6368:33054] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 04:48:07.177370+0000 HandyTools[6368:33054] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|lightLeak|11.2 s of video in 24.0 s
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (35.346 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
+2026-12-07 04:48:34.899585+0000 HandyTools[6368:35615] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 04:48:34.903638+0000 HandyTools[6368:35615] [] (Fig) signalled err=-12900 at <>:2705
