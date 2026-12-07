@@ -1,0 +1,2 @@
+SLOW| main thread busy at 09:55:20 (sample 1): 100% busy in: closure #5 in BuilderView.homeBody.getter | BuilderView.loadForYou() | static ForYou.gather(now:cal:) | static DailyBrief.gather(for:cal:)
+HANG| main thread stuck at 09:55:26 (sample 2): 100% busy in: closure #5 in BuilderView.homeBody.getter | BuilderView.loadForYou() | static ForYou.gather(now:cal:) | static DailyBrief.gather(for:cal:)
