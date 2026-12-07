@@ -27,10 +27,6 @@ Fetching from https://github.com/vector-im/ogg-swift.git
 
 Fetching from https://github.com/vector-im/opus-swift
 
-Creating working copy of package ‘opus-swift’
-
-Checking out 0.8.4 of package ‘opus-swift’
-
 Creating working copy of package ‘BitByteData’
 
 Checking out 2.0.4 of package ‘BitByteData’
@@ -39,27 +35,31 @@ Creating working copy of package ‘ogg-swift’
 
 Checking out 0.8.3 of package ‘ogg-swift’
 
-Creating working copy of package ‘SWCompression’
+Creating working copy of package ‘opus-swift’
 
-Checking out 4.8.6 of package ‘SWCompression’
+Checking out 0.8.4 of package ‘opus-swift’
 
 Creating working copy of package ‘swift-ogg’
 
 Checking out main (a00a22b) of package ‘swift-ogg’
 
+Creating working copy of package ‘SWCompression’
+
+Checking out 4.8.6 of package ‘SWCompression’
+
 
 Resolved source packages:
-  TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
-  Unrar: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar
-  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
-  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
-  SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
   YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
+  SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
+  Unrar: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar
   YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
+  StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
+  TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
   SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
+  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
 
-resolved source packages: TFLite, Unrar, StbVorbis, BitByteData, SWCompression, YbridOgg, YbridOpus, SwiftOGG
+resolved source packages: YbridOgg, SWCompression, Unrar, YbridOpus, StbVorbis, TFLite, SwiftOGG, BitByteData
 == build.log (errors)
-2026-12-06 22:22:27.993184+0000 HandyTools[21255:66095] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNConnectionErrorDomain Code=1014 "LNConnectionErrorCodeOperationFailure" UserInfo={NSLocalizedDescription=LNConnectionErrorCodeOperationFailure}
-2026-12-06 22:36:09.350583+0000 HandyTools[21255:101424] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x106cd5d60> connection from pid 21255 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x106cd5d60> connection from pid 21255 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
-2026-12-06 22:36:09.402325+0000 HandyTools[21255:78713] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x106cd5220> connection from pid 21255 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x106cd5220> connection from pid 21255 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+2026-12-07 02:07:34.485153+0000 HandyTools[17818:57218] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNConnectionErrorDomain Code=1014 "LNConnectionErrorCodeOperationFailure" UserInfo={NSLocalizedDescription=LNConnectionErrorCodeOperationFailure}
+2026-12-07 02:27:47.851589+0000 HandyTools[17818:129452] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x107994aa0> connection from pid 17818 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x107994aa0> connection from pid 17818 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+2026-12-07 02:27:47.866968+0000 HandyTools[17818:129452] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x107994be0> connection from pid 17818 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x107994be0> connection from pid 17818 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
