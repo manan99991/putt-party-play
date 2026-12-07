@@ -1,40 +1,40 @@
-    t =    13.98s Waiting 20.0s for "mine-mytools" Any to exist
-    t =    15.02s     Checking `Expect predicate `existsNoRetry == 1` for object "mine-mytools" Any`
-    t =    15.02s         Checking existence of `"mine-mytools" Any`
-    t =    15.28s Tap "mine-mytools" Any
-    t =    15.28s     Wait for com.tenzy.toolkit to idle
-    t =    15.44s     Find the "mine-mytools" Any
-    t =    15.51s     Check for interrupting elements affecting "mine-mytools" Button
-    t =    15.68s     Synthesize event
-    t =    16.10s     Wait for com.tenzy.toolkit to idle
-    t =    17.98s Waiting 20.0s for "Run Shrink a photo to under 2 MB" Button to exist
-    t =    19.05s     Checking `Expect predicate `existsNoRetry == 1` for object "Run Shrink a photo to under 2 MB" Button`
-    t =    19.05s         Checking existence of `"Run Shrink a photo to under 2 MB" Button`
-    t =    19.31s Tap "Run Shrink a photo to under 2 MB" Button
-    t =    19.31s     Wait for com.tenzy.toolkit to idle
-    t =    19.32s     Find the "Run Shrink a photo to under 2 MB" Button
-    t =    19.40s     Check for interrupting elements affecting "Run Shrink a photo to under 2 MB" Button
-    t =    19.48s     Synthesize event
-    t =    19.80s     Wait for com.tenzy.toolkit to idle
-    t =    23.40s Checking existence of `"Shrink a photo to under 2 MB" StaticText`
-    t =    23.50s Checking existence of `"Run Shrink a photo to under 2 MB" Button`
-    t =    23.57s Tap "Done" Button
-    t =    23.57s     Wait for com.tenzy.toolkit to idle
-    t =    23.58s     Find the "Done" Button
-    t =    23.61s     Check for interrupting elements affecting "chevron.left" Button
-    t =    23.78s     Synthesize event
-    t =    24.10s     Wait for com.tenzy.toolkit to idle
-    t =    24.59s Waiting 10.0s for "Run Shrink a photo to under 2 MB" Button to exist
-    t =    25.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Run Shrink a photo to under 2 MB" Button`
-    t =    25.64s         Checking existence of `"Run Shrink a photo to under 2 MB" Button`
-    t =    25.76s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testRunFromMyToolsStaysOpenAndComesBack]' passed (26.031 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testScamCheckLandsOnTheShieldVerdict]' started.
-    t =     0.00s Start Test at 2026-12-07 10:52:18.685
-    t =     0.04s Set Up
-    t =     0.05s Open com.tenzy.toolkit
-    t =     0.05s     Launch com.tenzy.toolkit
-    t =     0.05s         Terminate com.tenzy.toolkit:12688
-2026-12-07 10:52:19.777 xcodebuild[2949:14939] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 10:52:19.777 xcodebuild[2949:14939] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     2.19s         Setting up automation session
+    t =    19.75s Find the StaticText (Element at index 11)
+    t =    19.79s Find the StaticText (Element at index 12)
+    t =    19.85s Find the StaticText (Element at index 13)
+    t =    19.92s Find the StaticText (Element at index 14)
+    t =    19.99s Find the StaticText (Element at index 15)
+    t =    20.08s Find the StaticText (Element at index 16)
+    t =    20.16s Find the StaticText (Element at index 17)
+    t =    20.22s Find the StaticText (Element at index 18)
+    t =    20.30s Find the StaticText (Element at index 19)
+    t =    20.37s Find the StaticText (Element at index 20)
+    t =    20.43s Find the StaticText (Element at index 21)
+    t =    20.49s Find the StaticText (Element at index 22)
+    t =    20.57s Find the StaticText (Element at index 23)
+    t =    20.64s Find the StaticText (Element at index 24)
+    t =    20.72s Find the StaticText (Element at index 25)
+    t =    20.80s Find the StaticText (Element at index 26)
+    t =    20.89s Find the StaticText (Element at index 27)
+    t =    20.98s Find the StaticText (Element at index 28)
+    t =    21.06s Find the StaticText (Element at index 29)
+    t =    21.15s Find the StaticText (Element at index 30)
+    t =    21.23s Find the StaticText (Element at index 31)
+    t =    21.33s Find the StaticText (Element at index 32)
+    t =    21.41s Find the StaticText (Element at index 33)
+    t =    21.50s Find the StaticText (Element at index 34)
+    t =    21.57s Find the StaticText (Element at index 35)
+    t =    21.65s Find the StaticText (Element at index 36)
+    t =    21.72s Find the StaticText (Element at index 37)
+    t =    21.81s Find the StaticText (Element at index 38)
+    t =    21.88s Find the StaticText (Element at index 39)
+    t =    21.96s Tear Down
+Test Case '-[HandyToolsUITests.PromiseTests testHomeCameraSuggestsWhatToDoWithThePicture]' passed (23.059 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOneScreenWithTwelveTools]' started.
+    t =     0.00s Start Test at 2026-12-07 11:16:29.337
+    t =     0.06s Set Up
+    t =     0.06s Open com.tenzy.toolkit
+    t =     0.06s     Launch com.tenzy.toolkit
+    t =     0.06s         Terminate com.tenzy.toolkit:12939
+2026-12-07 11:16:30.502 xcodebuild[2789:13618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 11:16:30.502 xcodebuild[2789:13618] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.17s         Setting up automation session
