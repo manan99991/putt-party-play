@@ -1,40 +1,40 @@
-    t =    28.06s     Launch com.tenzy.toolkit
-2026-12-07 15:00:28.351 xcodebuild[2994:15456] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 15:00:28.351 xcodebuild[2994:15456] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    29.17s         Setting up automation session
-    t =    36.58s         Wait for com.tenzy.toolkit to idle
-    t =    41.59s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    45.60s Get number of matches for: Descendants matching type Any
-    t =    45.94s Terminate com.tenzy.toolkit:88377
-    t =    46.98s Open com.tenzy.toolkit
-    t =    46.98s     Launch com.tenzy.toolkit
-2026-12-07 15:00:47.254 xcodebuild[2994:15456] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 15:00:47.254 xcodebuild[2994:15456] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    48.06s         Setting up automation session
-    t =    55.83s         Wait for com.tenzy.toolkit to idle
-    t =    60.24s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    64.25s Get number of matches for: Descendants matching type Any
-    t =    65.17s Terminate com.tenzy.toolkit:88936
-    t =    66.19s Open com.tenzy.toolkit
-    t =    66.20s     Launch com.tenzy.toolkit
-2026-12-07 15:01:06.476 xcodebuild[2994:15456] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 15:01:06.476 xcodebuild[2994:15456] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   122.19s         Setting up automation session
-    t =   131.31s         Wait for com.tenzy.toolkit to idle
-    t =   136.82s Wait for com.tenzy.toolkit to become Running Foreground
-    t =   140.82s Get number of matches for: Descendants matching type Any
-    t =   141.85s Terminate com.tenzy.toolkit:89381
-    t =   142.87s Open com.tenzy.toolkit
-    t =   142.87s     Launch com.tenzy.toolkit
-2026-12-07 15:02:23.153 xcodebuild[2994:15456] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 15:02:23.153 xcodebuild[2994:15456] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   144.55s         Setting up automation session
-    t =   152.19s         Wait for com.tenzy.toolkit to idle
-    t =   156.44s Wait for com.tenzy.toolkit to become Running Foreground
-    t =   160.45s Get number of matches for: Descendants matching type Any
-    t =   160.66s Terminate com.tenzy.toolkit:92632
-    t =   161.75s Open com.tenzy.toolkit
-    t =   161.75s     Launch com.tenzy.toolkit
-2026-12-07 15:02:42.027 xcodebuild[2994:15456] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 15:02:42.027 xcodebuild[2994:15456] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   162.59s         Setting up automation session
+2026-12-07 17:10:11.286780+0000 HandyTools[4724:20271] [API] cannot add handler to 0 from 0 - dropping
+2026-12-07 17:10:11.345531+0000 HandyTools[4724:20271] [API] cannot add handler to 0 from 0 - dropping
+2026-12-07 17:10:11.392775+0000 HandyTools[4724:20271] [API] cannot add handler to 0 from 0 - dropping
+2026-12-07 17:10:11.417573+0000 HandyTools[4724:20271] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-07 17:10:11.516472+0000 HandyTools[4724:20271] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-07 17:10:12.907663+0000 HandyTools[4724:20271] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-07 17:10:12.951319+0000 HandyTools[4724:20271] [API] cannot add handler to 0 from 0 - dropping
+2026-12-07 17:10:12.955989+0000 HandyTools[4724:20271] [API] cannot add handler to 0 from 0 - dropping
+2026-12-07 17:10:13.041851+0000 HandyTools[4724:20271] [API] cannot add handler to 0 from 0 - dropping
+2026-12-07 17:10:13.042163+0000 HandyTools[4724:20271] [API] cannot add handler to 0 from 0 - dropping
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (11.077 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.142 seconds).
+Test Suite 'AlertOpensPageTests' passed at 2026-12-07 17:10:13.208.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 56.307 (56.340) seconds
+Test Suite 'Animate3DTests' started at 2026-12-07 17:10:13.209.
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
+2026-12-07 17:11:48.331508+0000 HandyTools[4724:31054] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 17:11:48.536182+0000 HandyTools[4724:31054] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 17:12:16.666230+0000 HandyTools[4724:30387] [general] NSPredicate: -[NSPredicate copy] called on a predicate that has _evaluationBlocked set. The resulting copy will drop _evaluationBlocked.
+RENDER|zoomPulse|8.9 s of video in 134.3 s
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (175.491 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
+2026-12-07 17:13:24.416922+0000 HandyTools[4724:31307] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 17:13:24.427090+0000 HandyTools[4724:31307] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|crossfade|10.1 s of video in 72.9 s
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (88.611 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
+2026-12-07 17:14:45.569181+0000 HandyTools[4724:31307] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 17:14:45.582734+0000 HandyTools[4724:31307] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|dust|11.2 s of video in 27.0 s
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (35.293 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
+2026-12-07 17:15:15.971231+0000 HandyTools[4724:31307] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 17:15:15.977976+0000 HandyTools[4724:31307] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|glitch|8.9 s of video in 14.0 s
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (17.394 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
+2026-12-07 17:15:34.862820+0000 HandyTools[4724:33061] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 17:15:34.867357+0000 HandyTools[4724:33061] [] (Fig) signalled err=-12900 at <>:2705
