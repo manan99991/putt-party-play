@@ -1,40 +1,40 @@
-    t =   157.96s Get number of matches for: Descendants matching type Any
-    t =   158.10s Terminate com.tenzy.toolkit:91096
-    t =   159.11s Tear Down
-Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' passed (159.661 seconds).
-Test Case '-[HandyToolsUITests.LiveToolTests testPlayingASleepSoundDoesNotCrash]' started.
-    t =     0.00s Start Test at 2026-12-07 19:09:56.454
-    t =     0.05s Set Up
-    t =     0.05s Open com.tenzy.toolkit
-    t =     0.05s     Launch com.tenzy.toolkit
-2026-12-07 19:09:56.555 xcodebuild[3383:16680] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 19:09:56.555 xcodebuild[3383:16680] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     1.34s         Setting up automation session
-    t =     8.36s         Wait for com.tenzy.toolkit to idle
-    t =    12.08s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    12.09s Waiting 12.0s for Button (First Match) to exist
-    t =    13.13s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
-    t =    13.13s         Checking existence of `Button (First Match)`
-    t =    13.89s Tap Button (First Match)
-    t =    13.89s     Wait for com.tenzy.toolkit to idle
-    t =    14.08s     Find the Button (First Match)
-    t =    14.13s     Check for interrupting elements affecting "Rain" Button
-    t =    14.31s     Synthesize event
-    t =    14.47s         Scroll element to visible
-    t =    14.48s         Find the "Rain" Button
-    t =    14.58s         Computed hit point {77.499999999999986, 674} after scrolling to visible
-    t =    14.88s     Wait for com.tenzy.toolkit to idle
-    t =    18.20s Terminate com.tenzy.toolkit:91850
-    t =    19.27s Tear Down
-Test Case '-[HandyToolsUITests.LiveToolTests testPlayingASleepSoundDoesNotCrash]' passed (19.304 seconds).
-Test Suite 'LiveToolTests' passed at 2026-12-07 19:10:15.757.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 178.965 (178.967) seconds
-Test Suite 'MultiPhotoTests' started at 2026-12-07 19:10:15.759.
-Test Case '-[HandyToolsUITests.MultiPhotoTests testAPhotoHandedToTheScrubberShowsUp]' started.
-    t =     0.00s Start Test at 2026-12-07 19:10:15.761
-    t =     0.05s Set Up
-    t =     0.05s Open com.tenzy.toolkit
-    t =     0.05s     Launch com.tenzy.toolkit
-2026-12-07 19:10:15.825 xcodebuild[3383:16680] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 19:10:15.825 xcodebuild[3383:16680] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     0.81s         Setting up automation session
+    t =   100.37s     Wait for com.tenzy.toolkit to idle
+    t =   106.56s Checking existence of `Button (First Match)`
+    t =   106.65s Find the Button (First Match)
+    t =   106.77s Tap "BackButton" Button
+    t =   106.77s     Wait for com.tenzy.toolkit to idle
+    t =   106.80s     Find the "BackButton" Button
+    t =   106.85s     Check for interrupting elements affecting "BackButton" Button
+    t =   107.02s     Synthesize event
+    t =   107.39s     Wait for com.tenzy.toolkit to idle
+    t =   108.81s Checking existence of `Button (First Match)`
+    t =   108.88s Find the Button (First Match)
+    t =   108.96s Tap "BackButton" Button
+    t =   108.96s     Wait for com.tenzy.toolkit to idle
+    t =   108.97s     Find the "BackButton" Button
+    t =   109.03s     Check for interrupting elements affecting "BackButton" Button
+    t =   109.15s     Synthesize event
+    t =   109.49s     Wait for com.tenzy.toolkit to idle
+<unknown>:0: warning: -[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp] : [Internal] Thread running at User-initiated quality-of-service class waiting on a lower QoS thread running at Default quality-of-service class. Investigate ways to avoid priority inversions
+    t =   110.95s Tear Down
+Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' passed (113.309 seconds).
+Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' started.
+    t =     0.02s Start Test at 2026-12-07 19:12:31.625
+    t =     0.26s Set Up
+    t =     0.26s Open com.tenzy.toolkit
+    t =     0.26s     Launch com.tenzy.toolkit
+    t =     0.26s         Terminate com.tenzy.toolkit:93451
+2026-12-07 19:12:33.290 xcodebuild[3383:16680] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:12:33.290 xcodebuild[3383:16680] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    14.15s         Setting up automation session
+    t =    31.93s         Wait for com.tenzy.toolkit to idle
+    t =    42.46s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    42.46s Waiting 90.0s for "What would you like to do?" StaticText to exist
+    t =    43.53s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    43.54s         Checking existence of `"What would you like to do?" StaticText`
+    t =    50.40s Terminate com.tenzy.toolkit:97429
+    t =    51.50s Open com.tenzy.toolkit
+    t =    51.50s     Launch com.tenzy.toolkit
+2026-12-07 19:13:23.126 xcodebuild[3383:16680] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:13:23.127 xcodebuild[3383:16680] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    54.51s         Setting up automation session
