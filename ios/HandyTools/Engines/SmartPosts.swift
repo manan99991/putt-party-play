@@ -49,7 +49,9 @@ enum SmartPosts {
 
     /// The best clips of the window: the newest eight real clips, ranked by how sharp they are, best three kept.
     static func best(in window: DateInterval, limit: Int = 3) async -> [(SmartRuns.Found, PHAsset)] {
-        let all = SmartVideos.found(in: window)
+        // 7 Dec: the freeze watcher caught this on the main thread (the autoruns page calls it from there). Listing the
+        // day's videos and scoring frames are background work, as in the heavy-video autorun.
+        let all = await Task.detached(priority: .userInitiated) { SmartVideos.found(in: window) }.value
         let picks = SmartRuns.postPicks(all.map(\.0), limit: 8)
         var scored: [((SmartRuns.Found, PHAsset), Double)] = []
         for f in picks {
@@ -58,7 +60,8 @@ enum SmartPosts {
             g.appliesPreferredTrackTransform = true
             g.maximumSize = CGSize(width: 480, height: 480)
             guard let cg = try? await g.image(at: CMTime(seconds: f.seconds / 2, preferredTimescale: 600)).image else { continue }
-            scored.append((pair, sharpness(Stitcher.grayscale(UIImage(cgImage: cg), width: 240))))
+            let score = await Task.detached(priority: .userInitiated) { SmartPosts.sharpness(Stitcher.grayscale(UIImage(cgImage: cg), width: 240)) }.value
+            scored.append((pair, score))
         }
         return scored.sorted { $0.1 > $1.1 }.prefix(limit).map(\.0)
     }
