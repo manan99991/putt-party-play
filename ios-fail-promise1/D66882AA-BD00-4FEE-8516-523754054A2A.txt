@@ -1,0 +1,176 @@
+Application, 0x10af78dc0, pid: 24831, label: 'Tenzy' <App element pid: 24831>
+  Window (Main), 0x10af78f00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 24831, elementOrHash.elementID: 4335567872.3>
+    Other, 0x10af79040, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 24831, elementOrHash.elementID: 4826977088.111>
+    Other, 0x10af79180, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 24831, elementOrHash.elementID: 4336830976.4>
+      Other, 0x10af792c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 24831, elementOrHash.elementID: 4383931392.5>
+        Other, 0x10af79400, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 24831, elementOrHash.elementID: 4335566848.6>
+          Other, 0x10af79540, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 24831, elementOrHash.elementID: 4738504000.7>
+            Other, 0x10af79680, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 24831, elementOrHash.elementID: 4336835584.8>
+              Other, 0x10af797c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 24831, elementOrHash.elementID: 4386348480.9>
+                Other, 0x10af79900, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 24831, elementOrHash.elementID: 4577827392.11>
+                  Other, 0x10af79a40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 24831, elementOrHash.elementID: 4335520384.13>
+                    Other, 0x10af79b80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 24831, elementOrHash.elementID: 4738507520.14>
+                      Button, 0x10af79cc0, {{20.0, 68.0}, {52.0, 52.0}}, identifier: 'chevron.left', label: 'Done', value: taps 0 touches 0 <AX element pid: 24831, elementOrHash.elementID: 4738507360.15>
+                      ScrollView, 0x10af78a00, {{0.0, 126.0}, {402.0, 748.0}} <AX element pid: 24831, elementOrHash.elementID: 4335215616.16>
+                        Other, 0x10af78640, {{0.0, -407.7}, {402.0, 1247.7}} <AX element pid: 24831, elementOrHash.elementID: 4384146944.18>
+                          StaticText, 0x10af78780, {{19.5, -388.2}, {363.0, 209.0}}, label: 'Turn a photo of a table into a spreadsheet, Reads the printed text, then turns a list into a spreadsheet., Read text, Text to spreadsheet, Works best with a list or table — rows of items, like a menu or a receipt.' <AX element pid: 24831, elementOrHash.elementID: 4738505280.20>
+                            StaticText, 0x10af78500, {{102.0, -371.7}, {232.7, 52.7}}, label: 'Turn a photo of a table into a spreadsheet' <AX element pid: 24831, elementOrHash.elementID: 4738500800.29>
+                            Image, 0x10af78280, {{36.0, -351.7}, {52.0, 52.0}}, identifier: 'tablecells', label: 'Table' <AX element pid: 24831, elementOrHash.elementID: 4738503200.30>
+                            StaticText, 0x10af783c0, {{102.0, -316.0}, {245.7, 36.0}}, label: 'Reads the printed text, then turns a list into a spreadsheet.' <AX element pid: 24831, elementOrHash.elementID: 4738503840.31>
+                            StaticText, 0x10af78000, {{46.3, -263.0}, {76.0, 14.3}}, label: 'Read text' <AX element pid: 24831, elementOrHash.elementID: 4738504320.32>
+                            Image, 0x10af78140, {{46.3, -261.7}, {11.7, 11.7}}, identifier: 'text.viewfinder', label: 'Text In A Viewfinder' <AX element pid: 24831, elementOrHash.elementID: 4738504160.33>
+                            Image, 0x10af79f40, {{138.3, -259.3}, {8.7, 7.3}}, identifier: 'arrow.right', label: 'Right' <AX element pid: 24831, elementOrHash.elementID: 4738504480.34>
+                            StaticText, 0x10af7a080, {{163.3, -263.0}, {138.3, 14.3}}, label: 'Text to spreadsheet' <AX element pid: 24831, elementOrHash.elementID: 4738504800.35>
+                            Image, 0x10af7a1c0, {{163.3, -261.3}, {14.0, 11.0}}, identifier: 'tablecells', label: 'Table' <AX element pid: 24831, elementOrHash.elementID: 4738504640.36>
+                            Image, 0x10af7a300, {{37.7, -230.7}, {15.3, 17.7}}, identifier: 'lightbulb.max', label: 'Light Bulb At Maximum Brightness' <AX element pid: 24831, elementOrHash.elementID: 4738504960.37>
+                            StaticText, 0x10af7a440, {{37.7, -230.7}, {310.7, 35.1}}, label: 'Works best with a list or table — rows of items, like a menu or a receipt.' <AX element pid: 24831, elementOrHash.elementID: 4738505120.38>
+                          Image, 0x10af7a580, {{37.3, -145.7}, {13.0, 10.3}}, identifier: 'photo', label: 'Photo' <AX element pid: 24831, elementOrHash.elementID: 4738514080.43>
+                          StaticText, 0x10af7a6c0, {{57.7, -147.6}, {83.3, 14.3}}, label: 'START WITH' <AX element pid: 24831, elementOrHash.elementID: 4738514240.44>
+                          Button, 0x10af7a800, {{36.0, -121.3}, {330.0, 52.0}}, identifier: 'run-choose-photos', label: 'Choose photos' <AX element pid: 24831, elementOrHash.elementID: 4738514720.45>
+                            StaticText, 0x10af7a940, {{130.0, -105.0}, {144.2, 19.3}}, label: 'Choose photos' <AX element pid: 24831, elementOrHash.elementID: 4738514560.55>
+                            Image, 0x10af7aa80, {{130.0, -103.7}, {20.0, 16.7}}, identifier: 'photo.on.rectangle', label: 'Photo On A Rectangle' <AX element pid: 24831, elementOrHash.elementID: 4738514400.56>
+                          Button, 0x10af7abc0, {{36.0, -57.3}, {330.0, 52.0}}, identifier: 'run-pdf', label: 'Choose a PDF' <AX element pid: 24831, elementOrHash.elementID: 4386381152.46>
+                            StaticText, 0x10af7bc00, {{36.0, -57.3}, {330.0, 52.0}}, label: 'Choose a PDF' <AX element pid: 24831, elementOrHash.elementID: 4579426944.57>
+                            Image, 0x10af7bd40, {{137.7, -40.0}, {13.7, 17.3}}, identifier: 'doc.richtext', label: 'Rich Text Document' <AX element pid: 24831, elementOrHash.elementID: 4579429344.58>
+                          StaticText, 0x10af7be80, {{36.0, 6.7}, {294.0, 31.3}}, label: 'Pick one, or up to 20 at once. Each one gets the same steps.' <AX element pid: 24831, elementOrHash.elementID: 4335197696.47>
+                          StaticText, 0x10af1a6c0, {{22.0, 72.0}, {120.0, 22.0}}, identifier: 'run-result', label: 'Your result' <AX element pid: 24831, elementOrHash.elementID: 4574940288.48>
+                            Image, 0x10af1a440, {{22.0, 72.0}, {22.0, 22.0}}, identifier: 'checkmark.circle.fill', label: 'Selected', Selected <AX element pid: 24831, elementOrHash.elementID: 4335192736.59>
+                            StaticText, 0x10af1a580, {{56.0, 72.9}, {86.0, 20.3}}, label: 'Your result' <AX element pid: 24831, elementOrHash.elementID: 4574937888.60>
+                          StaticText, 0x10af19040, {{34.0, 124.1}, {161.3, 19.3}}, identifier: 'run-steplog', label: 'Here's what it did' <AX element pid: 24831, elementOrHash.elementID: 4574952928.49>
+                          Image, 0x10af1a800, {{33.3, 152.7}, {17.0, 17.0}}, identifier: 'run-steplog', label: 'Selected', Selected <AX element pid: 24831, elementOrHash.elementID: 4574938528.50>
+                          StaticText, 0x10af19540, {{59.7, 151.4}, {206.0, 15.7}}, identifier: 'run-steplog', label: 'Read text — reads the printed text' <AX element pid: 24831, elementOrHash.elementID: 4934795264.51>
+                          Image, 0x10af1a1c0, {{33.3, 180.3}, {17.0, 17.0}}, identifier: 'run-steplog', label: 'Selected', Selected <AX element pid: 24831, elementOrHash.elementID: 4934795424.52>
+                          StaticText, 0x10af19cc0, {{59.7, 179.1}, {242.7, 31.3}}, identifier: 'run-steplog', label: 'Text to spreadsheet — turns a list into a spreadsheet' <AX element pid: 24831, elementOrHash.elementID: 4934795584.53>
+                          Other, 0x10af188c0, {{19.5, 237.8}, {363.0, 582.7}}, identifier: 'table-finish' <AX element pid: 24831, elementOrHash.elementID: 4934803264.54>
+                            StaticText, 0x10af1b340, {{34.0, 250.4}, {180.7, 19.3}}, label: '20 rows · 4 columns' <AX element pid: 24831, elementOrHash.elementID: 4934795904.61>
+                            Image, 0x10af18780, {{34.0, 252.3}, {18.7, 15.0}}, identifier: 'tablecells', label: 'Table' <AX element pid: 24831, elementOrHash.elementID: 4934795744.62>
+                            StaticText, 0x10af19f40, {{38.0, 293.9}, {27.7, 15.7}}, identifier: 'table-grid', label: 'Role' <AX element pid: 24831, elementOrHash.elementID: 4934796064.63>
+                            StaticText, 0x10af1af80, {{122.5, 293.9}, {34.0, 15.7}}, identifier: 'table-grid', label: 'Team' <AX element pid: 24831, elementOrHash.elementID: 4934796224.64>
+                            StaticText, 0x10af1b200, {{207.0, 293.9}, {29.0, 15.7}}, identifier: 'table-grid', label: 'Rate' <AX element pid: 24831, elementOrHash.elementID: 4934796384.65>
+                            StaticText, 0x10af1b0c0, {{291.5, 293.9}, {60.3, 15.7}}, identifier: 'table-grid', label: 'Openings' <AX element pid: 24831, elementOrHash.elementID: 4934796544.66>
+                            StaticText, 0x10af1ae40, {{38.0, 326.7}, {53.3, 31.3}}, identifier: 'table-grid', label: 'Project Manager' <AX element pid: 24831, elementOrHash.elementID: 4934796704.67>
+                            StaticText, 0x10af18500, {{122.5, 334.6}, {64.0, 15.7}}, identifier: 'table-grid', label: 'Salesforce' <AX element pid: 24831, elementOrHash.elementID: 4934796864.68>
+                            StaticText, 0x10af18dc0, {{207.0, 334.6}, {24.7, 15.7}}, identifier: 'table-grid', label: '$45' <AX element pid: 24831, elementOrHash.elementID: 4934797024.69>
+                            StaticText, 0x10af192c0, {{291.5, 334.6}, {6.0, 15.7}}, identifier: 'table-grid', label: '1' <AX element pid: 24831, elementOrHash.elementID: 4934797184.70>
+                            StaticText, 0x10af1b980, {{38.0, 368.1}, {55.3, 31.3}}, identifier: 'table-grid', label: 'AEP Architect' <AX element pid: 24831, elementOrHash.elementID: 4934797344.71>
+                            StaticText, 0x10af18140, {{122.5, 375.9}, {51.3, 15.7}}, identifier: 'table-grid', label: 'Platform' <AX element pid: 24831, elementOrHash.elementID: 4934797504.72>
+                            StaticText, 0x10af1b5c0, {{207.0, 375.9}, {24.7, 15.7}}, identifier: 'table-grid', label: '$46' <AX element pid: 24831, elementOrHash.elementID: 4934797664.73>
+                            StaticText, 0x10af183c0, {{291.5, 375.9}, {8.0, 15.7}}, identifier: 'table-grid', label: '2' <AX element pid: 24831, elementOrHash.elementID: 4934797824.74>
+                            StaticText, 0x10a436f80, {{38.0, 409.4}, {53.3, 31.3}}, identifier: 'table-grid', label: 'QA Engineer' <AX element pid: 24831, elementOrHash.elementID: 4934797984.75>
+                            StaticText, 0x10aefdb80, {{122.5, 417.2}, {49.0, 15.7}}, identifier: 'table-grid', label: 'Support' <AX element pid: 24831, elementOrHash.elementID: 4934798144.76>
+                            StaticText, 0x10aefcb40, {{207.0, 417.2}, {24.0, 15.7}}, identifier: 'table-grid', label: '$47' <AX element pid: 24831, elementOrHash.elementID: 4934798304.77>
+                            StaticText, 0x10aefcc80, {{291.5, 417.2}, {8.3, 15.7}}, identifier: 'table-grid', label: '3' <AX element pid: 24831, elementOrHash.elementID: 4934798464.78>
+                            StaticText, 0x10aefcdc0, {{38.0, 450.7}, {53.3, 31.3}}, identifier: 'table-grid', label: 'Data Engineer' <AX element pid: 24831, elementOrHash.elementID: 4934798624.79>
+                            StaticText, 0x10aefcf00, {{122.5, 458.6}, {60.7, 15.7}}, identifier: 'table-grid', label: 'Marketing' <AX element pid: 24831, elementOrHash.elementID: 4934798784.80>
+                            StaticText, 0x10aefd040, {{207.0, 458.6}, {24.7, 15.7}}, identifier: 'table-grid', label: '$48' <AX element pid: 24831, elementOrHash.elementID: 4934798944.81>
+                            StaticText, 0x10aefd180, {{291.5, 458.6}, {6.0, 15.7}}, identifier: 'table-grid', label: '1' <AX element pid: 24831, elementOrHash.elementID: 4934799104.82>
+                            StaticText, 0x10aefd2c0, {{38.0, 492.1}, {53.3, 31.3}}, identifier: 'table-grid', label: 'Release Manager' <AX element pid: 24831, elementOrHash.elementID: 4934799264.83>
+                            StaticText, 0x10aefd400, {{122.5, 499.9}, {55.3, 15.7}}, identifier: 'table-grid', label: 'Analytics' <AX element pid: 24831, elementOrHash.elementID: 4934799424.84>
+                            StaticText, 0x10aefd540, {{207.0, 499.9}, {24.7, 15.7}}, identifier: 'table-grid', label: '$49' <AX element pid: 24831, elementOrHash.elementID: 4934799584.85>
+                            StaticText, 0x10aefd680, {{291.5, 499.9}, {8.0, 15.7}}, identifier: 'table-grid', label: '2' <AX element pid: 24831, elementOrHash.elementID: 4934799744.86>
+                            StaticText, 0x10aefd7c0, {{38.0, 533.4}, {53.3, 31.3}}, identifier: 'table-grid', label: 'Project Manager' <AX element pid: 24831, elementOrHash.elementID: 4934799904.87>
+                            StaticText, 0x10aefd900, {{122.5, 541.2}, {64.0, 15.7}}, identifier: 'table-grid', label: 'Salesforce' <AX element pid: 24831, elementOrHash.elementID: 4934800064.88>
+                            StaticText, 0x10aefda40, {{207.0, 541.2}, {24.3, 15.7}}, identifier: 'table-grid', label: '$50' <AX element pid: 24831, elementOrHash.elementID: 4934800224.89>
+                            StaticText, 0x10aefe6c0, {{291.5, 541.2}, {8.3, 15.7}}, identifier: 'table-grid', label: '3' <AX element pid: 24831, elementOrHash.elementID: 4934800384.90>
+                            StaticText, 0x10aefe800, {{38.0, 574.7}, {55.3, 31.3}}, identifier: 'table-grid', label: 'AEP Architect' <AX element pid: 24831, elementOrHash.elementID: 4934800544.91>
+                            StaticText, 0x10aefe940, {{122.5, 582.6}, {51.3, 15.7}}, identifier: 'table-grid', label: 'Platform' <AX element pid: 24831, elementOrHash.elementID: 4934800704.92>
+                            StaticText, 0x10aefebc0, {{207.0, 582.6}, {22.3, 15.7}}, identifier: 'table-grid', label: '$51' <AX element pid: 24831, elementOrHash.elementID: 4934800864.93>
+                            StaticText, 0x10aefed00, {{291.5, 582.6}, {6.0, 15.7}}, identifier: 'table-grid', label: '1' <AX element pid: 24831, elementOrHash.elementID: 4934801024.94>
+                            StaticText, 0x10aefee40, {{38.0, 616.1}, {53.3, 31.3}}, identifier: 'table-grid', label: 'QA Engineer' <AX element pid: 24831, elementOrHash.elementID: 4934801184.95>
+                            StaticText, 0x10aefef80, {{122.5, 623.9}, {49.0, 15.7}}, identifier: 'table-grid', label: 'Support' <AX element pid: 24831, elementOrHash.elementID: 4934801344.96>
+                            StaticText, 0x10aeff0c0, {{207.0, 623.9}, {24.0, 15.7}}, identifier: 'table-grid', label: '$52' <AX element pid: 24831, elementOrHash.elementID: 4934801504.97>
+                            StaticText, 0x10aeff200, {{291.5, 623.9}, {8.0, 15.7}}, identifier: 'table-grid', label: '2' <AX element pid: 24831, elementOrHash.elementID: 4934801664.98>
+                            Button, 0x10aeff340, {{138.0, 664.4}, {127.7, 15.7}}, identifier: 'table-show-all', label: 'Show all 20 rows' <AX element pid: 24831, elementOrHash.elementID: 4934802144.99>
+                              StaticText, 0x10aeff480, {{138.0, 664.4}, {127.7, 15.7}}, label: 'Show all 20 rows' <AX element pid: 24831, elementOrHash.elementID: 4934801984.103>
+                              Image, 0x10aeff5c0, {{138.0, 669.0}, {11.7, 6.7}}, identifier: 'chevron.down', label: 'Go Down' <AX element pid: 24831, elementOrHash.elementID: 4934801824.104>
+                            Button, 0x10aeff840, {{32.0, 692.0}, {338.0, 52.0}}, identifier: 'table-xlsx', label: 'Open in Numbers or Excel' <AX element pid: 24831, elementOrHash.elementID: 4934805024.100>
+                              Image, 0x10aeff980, {{90.3, 710.3}, {23.0, 16.7}}, identifier: 'tablecells.badge.ellipsis', label: 'Edit Table' <AX element pid: 24831, elementOrHash.elementID: 4934804704.105>
+                              StaticText, 0x10aeffac0, {{90.3, 707.8}, {223.5, 19.3}}, label: 'Open in Numbers or Excel' <AX element pid: 24831, elementOrHash.elementID: 4934804864.106>
+                            Button, 0x10aeffe80, {{32.0, 756.0}, {165.0, 52.0}}, label: 'Copy (pastes as a table)' <AX element pid: 24831, elementOrHash.elementID: 4934803104.101>
+                              StaticText, 0x10aeffd40, {{32.0, 756.0}, {165.0, 52.0}}, label: 'Copy (pastes as a table)' <AX element pid: 24831, elementOrHash.elementID: 4934802944.107>
+                              Image, 0x10aeffc00, {{39.3, 763.3}, {16.7, 20.3}}, identifier: 'doc.on.doc', label: 'Copy' <AX element pid: 24831, elementOrHash.elementID: 4934802784.108>
+                            Button, 0x10aeff700, {{205.0, 756.0}, {165.0, 52.0}}, identifier: 'table-csv', label: 'CSV' <AX element pid: 24831, elementOrHash.elementID: 4934804544.102>
+                              StaticText, 0x10aefea80, {{205.0, 756.0}, {165.0, 52.0}}, label: 'CSV' <AX element pid: 24831, elementOrHash.elementID: 4934804384.109>
+                              Image, 0x10aefca00, {{260.0, 772.3}, {14.3, 19.7}}, identifier: 'square.and.arrow.up', label: 'Share' <AX element pid: 24831, elementOrHash.elementID: 4934804064.110>
+                        Other, 0x10af74000, {{369.0, 126.0}, {30.0, 686.0}}, label: 'Vertical scroll bar, 2 pages', value: 100% <AX element pid: 24831, elementOrHash.elementID: 4384160256.19>
+                          Other, 0x10af74140, {{396.0, 412.0}, {3.0, 397.0}} <AX element pid: 24831, elementOrHash.elementID: 4577828736.28>
+                        Other, 0x10af74280, {{369.0, 126.0}, {30.0, 686.0}}, label: 'Vertical scroll bar, 2 pages', value: 100% <AX element pid: 24831, elementOrHash.elementID: 4384160256.19>
+                          Other, 0x10af743c0, {{396.0, 412.0}, {3.0, 397.0}} <AX element pid: 24831, elementOrHash.elementID: 4577828736.28>
+                      Other, 0x10af74500, {{201.0, 451.0}, {0.0, 0.0}} <AX element pid: 24831, elementOrHash.elementID: 4386356096.17>
+              Toolbar, 0x10af74640, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar' <AX element pid: 24831, elementOrHash.elementID: 4336836096.10>
+                Other, 0x10af74780, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 24831, elementOrHash.elementID: 4336836608.12>
+    Other, 0x10af748c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 24831, elementOrHash.elementID: 4384022528.112>
+      Other, 0x10af74a00, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'PopoverDismissRegion', label: 'dismiss popup' <AX element pid: 24831, elementOrHash.elementID: 4825550592.113>
+      Popover, 0x10af74b40, {{9.0, 379.0}, {384.0, 377.0}} <AX element pid: 24831, elementOrHash.elementID: 4825558272.114>
+        Other, 0x10af74c80, {{9.0, 379.0}, {384.0, 377.0}} <AX element pid: 24831, elementOrHash.elementID: 4825558912.115>
+          Other, 0x10af74dc0, {{9.0, 379.0}, {384.0, 377.0}} <AX element pid: 24831, elementOrHash.elementID: 4384023040.116>
+            Other, 0x10af74f00, {{9.0, 379.0}, {384.0, 377.0}} <AX element pid: 24831, elementOrHash.elementID: 4825559552.117>
+              Other, 0x10af75040, {{9.0, 379.0}, {384.0, 377.0}} <AX element pid: 24831, elementOrHash.elementID: 4826978432.118>
+                Other, 0x10af75180, {{9.0, 379.0}, {384.0, 377.0}} <AX element pid: 24831, elementOrHash.elementID: 4826978880.119>
+                  Other, 0x10af752c0, {{9.0, 379.0}, {0.0, 0.0}} <AX element pid: 24831, elementOrHash.elementID: 4826979328.120>
+                    Other, 0x10af75400, {{9.0, 379.0}, {384.0, 377.0}} <AX element pid: 24831, elementOrHash.elementID: 4384023552.121>
+                      Other, 0x10af75540, {{9.0, 379.0}, {384.0, 377.0}} <AX element pid: 24831, elementOrHash.elementID: 4826979776.122>
+                        Other, 0x10af75680, {{9.0, 379.0}, {384.0, 377.0}} <AX element pid: 24831, elementOrHash.elementID: 4576875008.123>
+                          Other, 0x10af757c0, {{9.0, 379.0}, {384.0, 377.0}} <AX element pid: 24831, elementOrHash.elementID: 4826977984.124>
+                            Other, 0x10af75900, {{9.0, 379.0}, {384.0, 377.0}}, identifier: 'ActivityListView' <AX element pid: 24831, elementOrHash.elementID: 4577831872.125>
+                              Other, 0x10af75a40, {{9.0, 379.0}, {384.0, 377.0}}, identifier: 'ShareSheet.RemoteContainerView' <AX element pid: 24831, elementOrHash.elementID: 4577832320.126>
+                                Other, 0x10af75b80, {{9.0, 379.0}, {384.0, 377.0}} <AX element pid: 24831, elementOrHash.elementID: 4384016384.127>
+                                  Other, 0x10af75cc0, {{9.0, 379.0}, {384.0, 377.0}} <AX element pid: 24831, elementOrHash.elementID: 4384016896.128>
+                                    Other, 0x10af75e00, {{0.0, 0.0}, {384.0, 377.0}} <AX element pid: 24831, elementOrHash.elementID: 1925144837634166628.9999>
+                                      Other, 0x10af75f40, {{0.0, 0.0}, {384.0, 377.0}} <AX element pid: 25480, elementOrHash.elementID: 4328192512.4>
+                                        Other, 0x10af76080, {{0.0, 0.0}, {384.0, 377.0}} <AX element pid: 25480, elementOrHash.elementID: 4374284160.5>
+                                          Other, 0x10af761c0, {{0.0, 0.0}, {384.0, 377.0}} <AX element pid: 25480, elementOrHash.elementID: 4328039616.6>
+                                            Other, 0x10af76300, {{0.0, 0.0}, {384.0, 377.0}} <AX element pid: 25480, elementOrHash.elementID: 4328187392.7>
+                                              NavigationBar, 0x10af76440, {{0.0, 0.0}, {384.0, 107.7}}, identifier: 'UIActivityContentView' <AX element pid: 25480, elementOrHash.elementID: 4370785280.8>
+                                                Image, 0x10af76580, {{27.7, 28.0}, {64.0, 64.0}}, identifier: 'doc', label: 'document' <AX element pid: 25480, elementOrHash.elementID: 4374289920.11>
+                                                Other, 0x10af766c0, {{106.7, 49.7}, {249.7, 20.0}}, identifier: 'LP.CaptionBar.BottomCaption', label: 'Table.csv' <AX element pid: 25480, elementOrHash.elementID: 4374288640.12>
+                                              Other, 0x10af76800, {{0.0, 0.0}, {384.0, 377.0}} <AX element pid: 25480, elementOrHash.elementID: 4328036928.9>
+                                                Other, 0x10af76940, {{0.0, 0.0}, {384.0, 377.0}} <AX element pid: 25480, elementOrHash.elementID: 4328040960.13>
+                                                  Other, 0x10af76a80, {{0.0, 0.0}, {384.0, 377.0}}, identifier: 'shareSheet.activity.contentView' <AX element pid: 25480, elementOrHash.elementID: 4328030656.15>
+                                                    CollectionView, 0x10af76bc0, {{0.0, 0.0}, {384.0, 377.0}}, identifier: 'activityCollectionView' <AX element pid: 25480, elementOrHash.elementID: 4325638144.16>
+                                                      Other, 0x10af76d00, {{0.0, 0.0}, {384.0, 377.0}} <AX element pid: 25480, elementOrHash.elementID: 4328032448.18>
+                                                        Other, 0x10af76e40, {{0.0, 0.0}, {384.0, 147.7}} <AX element pid: 25480, elementOrHash.elementID: 4328041856.23>
+                                                      Other, 0x10af76f80, {{0.0, 0.0}, {384.0, 377.0}} <AX element pid: 25480, elementOrHash.elementID: 4328031552.19>
+                                                      ScrollView, 0x10af770c0, {{19.7, 107.7}, {344.7, 121.0}} <AX element pid: 25480, elementOrHash.elementID: 4327459328.20>
+                                                        Cell, 0x10af77200, {{19.7, 107.7}, {82.0, 120.3}}, identifier: 'shareCell', label: 'Reminders' <AX element pid: 25480, elementOrHash.elementID: 4311991792.24>
+                                                          Other, 0x10af77340, {{19.7, 107.7}, {82.0, 120.3}} <AX element pid: 25480, elementOrHash.elementID: 4376039808.29>
+                                                            Other, 0x10af77480, {{19.7, 197.7}, {82.0, 14.3}} <AX element pid: 25480, elementOrHash.elementID: 4374291200.34>
+                                                              StaticText, 0x10af775c0, {{19.7, 197.7}, {82.0, 14.3}}, identifier: 'cellTitleLabel', label: 'Reminders' <AX element pid: 25480, elementOrHash.elementID: 4376040256.46>
+                                                              StaticText, 0x10af77700, {{19.7, 197.7}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc' <AX element pid: 25480, elementOrHash.elementID: 4376040704.47>
+                                                              Other, 0x10af77840, {{19.7, 197.7}, {82.0, 14.3}} <AX element pid: 25480, elementOrHash.elementID: 4376041600.48>
+                                                            Image, 0x10af77980, {{27.7, 123.7}, {66.0, 66.0}}, identifier: 'activityImageView' <AX element pid: 25480, elementOrHash.elementID: 4374294400.35>
+                                                        Cell, 0x10af77ac0, {{107.3, 107.7}, {82.0, 120.3}}, identifier: 'shareCell', label: 'Tenzy' <AX element pid: 25480, elementOrHash.elementID: 4312015856.25>
+                                                          Other, 0x10af77c00, {{107.3, 107.7}, {82.0, 120.3}} <AX element pid: 25480, elementOrHash.elementID: 4376042944.30>
+                                                            Other, 0x10af77d40, {{107.3, 197.7}, {82.0, 14.3}} <AX element pid: 25480, elementOrHash.elementID: 4371168256.36>
+                                                              StaticText, 0x10af77e80, {{107.3, 197.7}, {82.0, 14.3}}, identifier: 'cellTitleLabel', label: 'Tenzy' <AX element pid: 25480, elementOrHash.elementID: 4376043392.49>
+                                                              StaticText, 0x10af80000, {{107.3, 197.7}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc' <AX element pid: 25480, elementOrHash.elementID: 4376043840.50>
+                                                              Other, 0x10af80140, {{107.3, 197.7}, {82.0, 14.3}} <AX element pid: 25480, elementOrHash.elementID: 4376044736.51>
+                                                            Image, 0x10af80280, {{115.3, 123.7}, {66.0, 66.0}}, identifier: 'activityImageView' <AX element pid: 25480, elementOrHash.elementID: 4376674304.37>
+                                                        Cell, 0x10af803c0, {{195.0, 107.7}, {82.0, 120.3}}, identifier: 'shareCell', label: 'More' <AX element pid: 25480, elementOrHash.elementID: 4376725248.26>
+                                                          Other, 0x10af80500, {{195.0, 107.7}, {82.0, 120.3}} <AX element pid: 25480, elementOrHash.elementID: 4376049664.31>
+                                                            Other, 0x10af80640, {{195.0, 197.7}, {82.0, 14.3}} <AX element pid: 25480, elementOrHash.elementID: 4376676224.38>
+                                                              StaticText, 0x10af80780, {{195.0, 197.7}, {82.0, 14.3}}, identifier: 'cellTitleLabel', label: 'More' <AX element pid: 25480, elementOrHash.elementID: 4376050112.52>
+                                                              StaticText, 0x10af808c0, {{195.0, 197.7}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc' <AX element pid: 25480, elementOrHash.elementID: 4376050560.53>
+                                                              Other, 0x10af80a00, {{195.0, 197.7}, {82.0, 14.3}} <AX element pid: 25480, elementOrHash.elementID: 4328039168.54>
+                                                            Image, 0x10af80b40, {{203.0, 123.7}, {66.0, 66.0}}, identifier: 'activityImageView' <AX element pid: 25480, elementOrHash.elementID: 4376678144.39>
+                                                      ScrollView, 0x10af80c80, {{19.7, 229.7}, {344.7, 134.3}} <AX element pid: 25480, elementOrHash.elementID: 4327464448.21>
+                                                        Cell, 0x10af80dc0, {{19.7, 229.7}, {82.0, 134.3}}, identifier: 'actionGroupCell', label: 'Copy' <AX element pid: 25480, elementOrHash.elementID: 4376723456.27>
+                                                          Other, 0x10af80f00, {{19.7, 229.7}, {82.0, 134.3}} <AX element pid: 25480, elementOrHash.elementID: 4376046976.32>
+                                                            Other, 0x10af81040, {{19.7, 317.7}, {82.0, 14.3}} <AX element pid: 25480, elementOrHash.elementID: 4376676864.40>
+                                                              StaticText, 0x10af81180, {{19.7, 317.7}, {82.0, 14.3}}, identifier: 'cellTitleLabel', label: 'Copy' <AX element pid: 25480, elementOrHash.elementID: 4376047424.55>
+                                                              StaticText, 0x10af812c0, {{19.7, 317.7}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc' <AX element pid: 25480, elementOrHash.elementID: 4376047872.56>
+                                                              Other, 0x10af81400, {{19.7, 317.7}, {82.0, 14.3}} <AX element pid: 25480, elementOrHash.elementID: 4376048768.57>
+                                                            Other, 0x10af81540, {{27.7, 245.7}, {66.0, 66.0}} <AX element pid: 25480, elementOrHash.elementID: 4376675584.41>
+                                                            Image, 0x10af81680, {{44.7, 259.7}, {32.0, 38.0}}, identifier: 'activityImageView', label: 'copy' <AX element pid: 25480, elementOrHash.elementID: 4376677504.42>
+                                                        Cell, 0x10af817c0, {{107.3, 229.7}, {82.0, 134.3}}, identifier: 'actionGroupCell', label: 'Save to Files' <AX element pid: 25480, elementOrHash.elementID: 4376726144.28>
+                                                          Other, 0x10af81900, {{107.3, 229.7}, {82.0, 134.3}} <AX element pid: 25480, elementOrHash.elementID: 4376838592.33>
+                                                            Other, 0x10af81a40, {{107.3, 317.7}, {82.0, 14.3}} <AX element pid: 25480, elementOrHash.elementID: 4376679424.43>
+                                                              StaticText, 0x10af81b80, {{107.3, 317.7}, {82.0, 14.3}}, identifier: 'cellTitleLabel', label: 'Save to Files' <AX element pid: 25480, elementOrHash.elementID: 4376839040.58>
+                                                              StaticText, 0x10af81cc0, {{107.3, 317.7}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc' <AX element pid: 25480, elementOrHash.elementID: 4376839488.59>
+                                                              Other, 0x10af81e00, {{107.3, 317.7}, {82.0, 14.3}} <AX element pid: 25480, elementOrHash.elementID: 4376840384.60>
+                                                            Other, 0x10af81f40, {{115.3, 245.7}, {66.0, 66.0}} <AX element pid: 25480, elementOrHash.elementID: 4376678784.44>
+                                                            Image, 0x10af82080, {{126.7, 257.0}, {43.3, 43.3}}, identifier: 'activityImageView' <AX element pid: 25480, elementOrHash.elementID: 4376680064.45>
+                                                      Other, 0x10af821c0, {{27.7, 228.7}, {328.7, 1.0}}, identifier: 'collectionView.footerView' <AX element pid: 25480, elementOrHash.elementID: 4371453440.22>
+                                                    Other, 0x10af82300, {{27.7, 107.7}, {328.7, 1.0}} <AX element pid: 25480, elementOrHash.elementID: 4328032896.17>
+                                              Toolbar, 0x10af82440, {{0.0, 0.0}, {384.0, 377.0}}, identifier: 'Toolbar', label: 'Toolbar' <AX element pid: 25480, elementOrHash.elementID: 4328190464.10>
+                                                Other, 0x10af82580, {{0.0, 0.0}, {384.0, 377.0}} <AX element pid: 25480, elementOrHash.elementID: 4328190976.14>
