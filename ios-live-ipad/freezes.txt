@@ -1,1 +1,0 @@
-SLOW| main thread busy at 20:41:12 (sample 6): 100% busy in: protocol witness for App.init() in conformance TenzyApp | TenzyApp.init() | static MainActor.assumeIsolated<A>(_:file:line:) | closure #1 in static MainActor.assumeIsolated<A>(_:file:line:)
