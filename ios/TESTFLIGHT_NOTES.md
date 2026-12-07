@@ -1,3 +1,20 @@
+# What to try in this TestFlight build (6–7 Dec)
+
+1. **Animate — every style is real 3D now.** Pick 4–6 photos (include one with people) and try:
+   3D cube, Flipbook, Page turn, Polaroid stack, Card flip, Doors, Carousel, Film strip, Fold, Shatter,
+   Ripple, Swirl, Iris, Heart, Dust, Glitch, Scanner, Whoosh, Beat zoom, Slide, Crossfade, Light leak, Pixelate,
+   Blinds. **Ken Burns** lifts the person off the background so they float in front as the camera moves — check
+   it on a photo of people. Boomerang is unchanged.
+2. **Animate › Also make a GIF** — the GIF keeps the 3D look.
+3. **Social Video** (replaces "Post a Video" and "Make a social video"): pick every app you post on once
+   (it's remembered), pick or record a video. It's made for all of them at once; tap each app's chip to see its
+   version, pick a cover frame, then **Post on TikTok** (or the app you picked). An app that isn't installed says
+   so, with "Get the app" or "Keep it in Photos".
+4. **Comic Strip** — with Apple Intelligence on, each panel is drawn as a cartoon (one panel at a time).
+5. **Read Aloud and Home** — no pause when opening them (two freezes fixed).
+
+---
+
 # What to try in this TestFlight build (27 Nov, evening)
 
 New: **Try another look** — every tool that makes something now lets you remake it a different way and keep the best:
