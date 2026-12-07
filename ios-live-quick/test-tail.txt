@@ -1,40 +1,40 @@
-    t =    61.55s Waiting 4.0s for "fx-tab-background" Button to exist
-    t =    62.58s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-tab-background" Button`
-    t =    62.58s         Checking existence of `"fx-tab-background" Button`
-    t =    62.61s Checking existence of `"fx-tab-background" Button`
-    t =    62.64s Checking existence of `"fx-tab-background" Button`
-    t =    62.67s Find the "fx-tab-background" Button
-    t =    63.72s Tap "fx-tab-background" Button
-    t =    63.72s     Wait for com.tenzy.toolkit to idle
-    t =    63.72s     Find the "fx-tab-background" Button
-    t =    63.74s     Check for interrupting elements affecting "fx-tab-background" Button
-    t =    63.80s     Synthesize event
-    t =    64.10s     Wait for com.tenzy.toolkit to idle
-    t =    64.11s Waiting 10.0s for "fx-background-photo" Any to exist
-    t =    65.17s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-background-photo" Any`
-    t =    65.17s         Checking existence of `"fx-background-photo" Any`
-    t =    65.28s Waiting 4.0s for "celebrate-make" Button to exist
-    t =    66.30s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-make" Button`
-    t =    66.30s         Checking existence of `"celebrate-make" Button`
-    t =    66.34s Checking existence of `"celebrate-make" Button`
-    t =    66.39s Checking existence of `"celebrate-make" Button`
-    t =    66.44s Find the "celebrate-make" Button
-    t =    66.52s Find the "celebrate-make" Button
-    t =    66.57s Find the Window (First Match)
-    t =    66.58s Swipe up Target Application 'com.tenzy.toolkit'
-    t =    66.58s     Wait for com.tenzy.toolkit to idle
-    t =    66.59s     Find the Target Application 'com.tenzy.toolkit'
-    t =    66.63s     Check for interrupting elements affecting "Tenzy" Application
-    t =    66.69s     Synthesize event
-    t =    67.18s     Wait for com.tenzy.toolkit to idle
-    t =    67.92s Checking existence of `"celebrate-make" Button`
-    t =    67.98s Find the "celebrate-make" Button
-    t =    69.07s Tap "celebrate-make" Button
-    t =    69.07s     Wait for com.tenzy.toolkit to idle
-    t =    69.18s     Find the "celebrate-make" Button
-    t =    69.22s     Check for interrupting elements affecting "celebrate-make" Button
-    t =    69.28s     Synthesize event
-    t =    69.64s     Wait for com.tenzy.toolkit to idle
-    t =    69.72s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
-    t =    80.06s Checking existence of `"studio-post" Any`
+Test Suite 'AlertOpensPageTests' passed at 2026-12-07 02:41:02.818.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 24.291 (24.305) seconds
+Test Suite 'Animate3DTests' started at 2026-12-07 02:41:02.822.
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
+2026-12-07 02:41:02.825237+0000 HandyTools[4088:18464] [API] cannot add handler to 0 from 0 - dropping
+2026-12-07 02:41:02.825529+0000 HandyTools[4088:18464] [API] cannot add handler to 0 from 0 - dropping
+2026-12-07 02:41:02.851932+0000 HandyTools[4088:18464] [API] cannot add handler to 0 from 0 - dropping
+2026-12-07 02:41:02.853485+0000 HandyTools[4088:18464] [API] cannot add handler to 0 from 0 - dropping
+2026-12-07 02:41:20.893241+0000 HandyTools[4088:22024] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 02:41:21.108124+0000 HandyTools[4088:22024] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|zoomPulse|8.9 s of video in 301.3 s
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (316.688 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
+2026-12-07 02:46:29.761191+0000 HandyTools[4088:22018] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 02:46:29.779607+0000 HandyTools[4088:22018] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|crossfade|10.1 s of video in 40.4 s
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (50.834 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
+2026-12-07 02:47:15.948920+0000 HandyTools[4088:24322] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 02:47:15.951529+0000 HandyTools[4088:24322] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|dust|11.2 s of video in 16.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (22.403 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
+2026-12-07 02:47:35.595616+0000 HandyTools[4088:22023] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 02:47:35.601073+0000 HandyTools[4088:22023] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|glitch|8.9 s of video in 11.2 s
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (14.055 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
+2026-12-07 02:47:50.129502+0000 HandyTools[4088:22018] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 02:47:50.136407+0000 HandyTools[4088:22018] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|heart|10.6 s of video in 19.4 s
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (22.722 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
+2026-12-07 02:48:13.290226+0000 HandyTools[4088:22018] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 02:48:13.294650+0000 HandyTools[4088:22018] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|iris|10.1 s of video in 24.9 s
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (28.696 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
+2026-12-07 02:48:46.671937+0000 HandyTools[4088:22018] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 02:48:46.675755+0000 HandyTools[4088:22018] [] (Fig) signalled err=-12900 at <>:2705
