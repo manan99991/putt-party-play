@@ -1,40 +1,40 @@
-    t =    37.98s     Check for interrupting elements affecting "BackButton" Button
-    t =    38.08s     Synthesize event
-    t =    38.47s     Wait for com.tenzy.toolkit to idle
-    t =    39.85s Find the "goal-fun" Any
-    t =    40.10s Waiting 10.0s for "goal-fun" Button to exist
-    t =    41.15s     Checking `Expect predicate `existsNoRetry == 1` for object "goal-fun" Button`
-    t =    41.15s         Checking existence of `"goal-fun" Button`
-    t =    41.26s Tap "goal-fun" Button
-    t =    41.26s     Wait for com.tenzy.toolkit to idle
-    t =    41.26s     Find the "goal-fun" Button
-    t =    41.40s     Check for interrupting elements affecting "goal-fun" Button
-    t =    41.49s     Synthesize event
-    t =    41.84s     Wait for com.tenzy.toolkit to idle
-    t =    45.23s Waiting 8.0s for Any (First Match) to exist
-    t =    46.28s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =    46.28s         Checking existence of `Any (First Match)`
-    t =    46.34s Tap Any (First Match)
-    t =    46.34s     Wait for com.tenzy.toolkit to idle
-    t =    46.34s     Find the Any (First Match)
-    t =    46.48s     Check for interrupting elements affecting "guide-tool-sticker" Button
-    t =    46.58s     Synthesize event
-    t =    46.88s     Wait for com.tenzy.toolkit to idle
-    t =    53.07s Checking existence of `Button (First Match)`
-    t =    53.13s Find the Button (First Match)
-    t =    53.30s Tap "BackButton" Button
-    t =    53.30s     Wait for com.tenzy.toolkit to idle
-    t =    53.37s     Find the "BackButton" Button
-    t =    53.45s     Check for interrupting elements affecting "BackButton" Button
-    t =    53.57s     Synthesize event
-    t =    53.96s     Wait for com.tenzy.toolkit to idle
-    t =    55.33s Checking existence of `Button (First Match)`
-    t =    55.35s Find the Button (First Match)
-    t =    55.41s Tap "BackButton" Button
-    t =    55.41s     Wait for com.tenzy.toolkit to idle
-    t =    55.41s     Find the "BackButton" Button
-    t =    55.44s     Check for interrupting elements affecting "BackButton" Button
-    t =    55.50s     Synthesize event
-    t =    55.80s     Wait for com.tenzy.toolkit to idle
-    t =    57.18s Find the "goal-share" Any
-    t =    57.37s Waiting 10.0s for "goal-share" Button to exist
+2026-12-07 09:26:19.601234+0000 HandyTools[3775:23996] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 09:26:19.611001+0000 HandyTools[3775:23996] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|lightLeak|11.2 s of video in 17.0 s
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (29.121 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
+2026-12-07 09:26:40.996187+0000 HandyTools[3775:38955] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 09:26:41.008002+0000 HandyTools[3775:38955] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|pixelate|10.1 s of video in 17.0 s
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (21.427 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
+2026-12-07 09:27:00.638540+0000 HandyTools[3775:23996] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 09:27:00.640797+0000 HandyTools[3775:23996] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|ripple|11.2 s of video in 61.0 s
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' passed (63.706 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' started.
+2026-12-07 09:28:04.287261+0000 HandyTools[3775:18969] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 09:28:04.288792+0000 HandyTools[3775:18969] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|copyMachine|11.2 s of video in 40.4 s
+Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' passed (43.014 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' started.
+2026-12-07 09:28:47.929245+0000 HandyTools[3775:32859] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 09:28:47.933938+0000 HandyTools[3775:32859] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|slide|9.5 s of video in 16.8 s
+Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' passed (20.047 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' started.
+2026-12-07 09:29:08.096249+0000 HandyTools[3775:38955] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 09:29:08.107020+0000 HandyTools[3775:38955] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|swirl|10.6 s of video in 17.3 s
+Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' passed (20.596 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' started.
+2026-12-07 09:29:28.400578+0000 HandyTools[3775:47600] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 09:29:28.404304+0000 HandyTools[3775:47600] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|blinds|10.1 s of video in 14.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' passed (17.607 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' started.
+2026-12-07 09:29:45.143860+0000 HandyTools[3775:32859] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-07 09:29:45.146130+0000 HandyTools[3775:32859] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|cardFlip|10.6 s of video in 11.0 s
+Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' passed (13.182 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' started.
