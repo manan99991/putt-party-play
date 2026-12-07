@@ -1,14 +1,14 @@
 {
-  "_readme": "Mini Golf Guardians ad settings, read by the game at launch (3 s timeout, cached). Can only make ads RARER or OFF: every >= 5, caps <= shipped caps. Kill switch: \"enabled\": false. networks.order: which ad network plays first (re-order or drop only; the app build decides which exist). privacy.personalisedAllowed false = no personalised ads for anyone. Full guide: docs/ADS.md",
+  "_readme": "Mini Golf Guardians ad settings, read by the game at launch (3 s timeout, cached). Can only make ads RARER or OFF: every >= 10, caps <= shipped caps. Kill switch: \"enabled\": false. networks.order: which ad network plays first (re-order or drop only; the app build decides which exist). privacy.personalisedAllowed false = no personalised ads for anyone. Full guide: docs/ADS.md",
   "schema": 1,
   "enabled": true,
   "placements": {
     "break_hole": {
       "enabled": true,
       "every": 5,
-      "minGapSec": 0,
-      "maxPerSession": null,
-      "graceHoles": 0,
+      "minGapSec": 360,
+      "maxPerSession": 4,
+      "graceHoles": 10,
       "skipAfterLoss": false
     },
     "reward_coins": {
@@ -23,7 +23,7 @@
     },
     "reward_mulligan": {
       "enabled": true,
-      "perDay": 10,
+      "perDay": null,
       "perSession": null
     },
     "reward_free_entry": {
