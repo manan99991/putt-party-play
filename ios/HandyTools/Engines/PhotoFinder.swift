@@ -177,14 +177,29 @@ enum PhotoFinder {
         return out
     }
 
-    static func image(_ a: PHAsset, side: CGFloat) async -> UIImage? {
+    /// 7 Dec (Manan: a receipts test run sat on "photo 7 of 23" for 4 minutes): a photo kept only in iCloud can be asked
+    /// for and never answered (no network, a stalled download), and this waited forever, so the whole run hung. Now a
+    /// photo that hasn't arrived in `wait` seconds is given up on (the request is cancelled) and the run moves on.
+    static func image(_ a: PHAsset, side: CGFloat, wait: Double = 20) async -> UIImage? {
         let opt = PHImageRequestOptions()
         opt.deliveryMode = .highQualityFormat; opt.resizeMode = .fast; opt.isNetworkAccessAllowed = true; opt.isSynchronous = false
-        return await withCheckedContinuation { cont in
-            var done = false
-            PHImageManager.default().requestImage(for: a, targetSize: CGSize(width: side, height: side), contentMode: .aspectFit, options: opt) { im, info in
-                if (info?[PHImageResultIsDegradedKey] as? Bool) == true { return }
-                if !done { done = true; cont.resume(returning: im) }
+        final class Once: @unchecked Sendable {
+            private let lock = NSLock(); private var cont: CheckedContinuation<UIImage?, Never>?
+            var request: PHImageRequestID = PHInvalidImageRequestID
+            private var _rough: UIImage?   // the low-res stand-in Photos shows first; better than nothing if the real one never comes
+            var rough: UIImage? { get { lock.lock(); defer { lock.unlock() }; return _rough } set { lock.lock(); _rough = newValue; lock.unlock() } }
+            init(_ c: CheckedContinuation<UIImage?, Never>) { cont = c }
+            func finish(_ im: UIImage?) { lock.lock(); let c = cont; cont = nil; lock.unlock(); c?.resume(returning: im) }
+        }
+        return await withCheckedContinuation { (c: CheckedContinuation<UIImage?, Never>) in
+            let once = Once(c)
+            once.request = PHImageManager.default().requestImage(for: a, targetSize: CGSize(width: side, height: side), contentMode: .aspectFit, options: opt) { im, info in
+                if (info?[PHImageResultIsDegradedKey] as? Bool) == true { once.rough = im; return }
+                once.finish(im)
+            }
+            DispatchQueue.global().asyncAfter(deadline: .now() + wait) {
+                once.finish(once.rough)
+                PHImageManager.default().cancelImageRequest(once.request)
             }
         }
     }
