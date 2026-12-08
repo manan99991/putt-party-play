@@ -1,1 +1,1 @@
-SLOW| main thread busy at 03:21:55 (sample 6): 100% busy in: closure #1 in closure #1 in Tuner.start() | Tuner.begin()
+SLOW| main thread busy at 07:55:27 (sample 1): 100% busy in: protocol witness for View.body.getter in conformance HomeView | HomeView.body.getter | closure #1 in HomeView.body.getter | closure #1 in closure #1 in HomeView.body.getter
