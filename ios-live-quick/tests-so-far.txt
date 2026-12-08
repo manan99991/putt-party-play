@@ -33,3 +33,14 @@ Test Case '-[HandyToolsUITests.CameraButtonTests testTranslateReadsAPhotoItTook]
 Test Case '-[HandyToolsUITests.CameraButtonTests testVideoRecordsAClip]' started.
 Test Case '-[HandyToolsUITests.CameraButtonTests testVideoRecordsAClip]' passed (51.725 seconds).
 Test Case '-[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]' passed (331.486 seconds).
+Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' started.
+Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' passed (209.731 seconds).
+Test Case '-[HandyToolsUITests.LiveToolTests testPlayingASleepSoundDoesNotCrash]' started.
+Test Case '-[HandyToolsUITests.LiveToolTests testPlayingASleepSoundDoesNotCrash]' passed (28.291 seconds).
+Test Case '-[HandyToolsUITests.MultiPhotoTests testAPhotoHandedToTheScrubberShowsUp]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/MultiPhotoTests.swift:49: error: -[HandyToolsUITests.MultiPhotoTests testAPhotoHandedToTheScrubberShowsUp] : XCTAssertTrue failed - no Privacy Scrubber under Send it: ["guide-tool-sticker", "guide-tool-animate", "guide-tool-celebrate", "guide-more"]
+Test Case '-[HandyToolsUITests.MultiPhotoTests testAPhotoHandedToTheScrubberShowsUp]' failed (30.716 seconds).
+Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' started.
+Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' passed (111.490 seconds).
+Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' started.
