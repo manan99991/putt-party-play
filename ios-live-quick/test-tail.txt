@@ -1,40 +1,40 @@
-    t =   291.14s     Synthesize event
-    t =   291.49s     Wait for com.tenzy.toolkit to idle
-    t =   291.49s Checking existence of `"post-open" Button`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
-    t =   301.54s Checking existence of `"post-open" Button`
-<unknown>:0: warning: -[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|found after 10 s
-    t =   301.92s Tear Down
-Test Case '-[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]' passed (303.834 seconds).
-Test Suite 'CameraButtonTests' passed at 2026-12-08 12:27:43.091.
-	 Executed 17 tests, with 0 failures (0 unexpected) in 1101.299 (1101.330) seconds
-Test Suite 'LiveToolTests' started at 2026-12-08 12:27:43.101.
-Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' started.
-    t =     0.00s Start Test at 2026-12-08 12:27:43.105
-    t =     0.13s Set Up
-    t =     0.14s Open com.tenzy.toolkit
-    t =     0.14s     Launch com.tenzy.toolkit
-    t =     0.14s         Terminate com.tenzy.toolkit:89504
-2026-12-08 12:27:44.386 xcodebuild[2913:15168] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-08 12:27:44.388 xcodebuild[2913:15168] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    29.87s         Setting up automation session
-    t =    45.84s         Wait for com.tenzy.toolkit to idle
-<unknown>:0: warning: -[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing] :     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
-    t =    54.48s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    58.50s Get number of matches for: Descendants matching type Any
-    t =    59.27s Terminate com.tenzy.toolkit:95668
-    t =    60.35s Open com.tenzy.toolkit
-    t =    60.35s     Launch com.tenzy.toolkit
-2026-12-08 12:28:43.549 xcodebuild[2913:15168] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-08 12:28:43.550 xcodebuild[2913:15168] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    62.98s         Setting up automation session
-    t =    72.69s         Wait for com.tenzy.toolkit to idle
-    t =    78.07s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    82.08s Get number of matches for: Descendants matching type Any
-    t =    82.54s Terminate com.tenzy.toolkit:97283
-    t =    83.58s Open com.tenzy.toolkit
-    t =    83.58s     Launch com.tenzy.toolkit
-2026-12-08 12:29:06.714 xcodebuild[2913:15168] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-08 12:29:06.714 xcodebuild[2913:15168] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    84.61s         Setting up automation session
+RENDER|zoomPulse|8.9 s of video in 30.1 s
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (43.694 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
+2026-12-08 18:45:17.240141+0000 HandyTools[3868:28833] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 18:45:17.244093+0000 HandyTools[3868:28833] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|crossfade|10.1 s of video in 36.4 s
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (45.159 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
+2026-12-08 18:45:57.718956+0000 HandyTools[3868:28837] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 18:45:57.721716+0000 HandyTools[3868:28837] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|dust|11.2 s of video in 33.8 s
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (37.985 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
+2026-12-08 18:46:35.250139+0000 HandyTools[3868:29362] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 18:46:35.255940+0000 HandyTools[3868:29362] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|glitch|8.9 s of video in 38.8 s
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (42.478 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
+2026-12-08 18:47:17.920178+0000 HandyTools[3868:33277] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 18:47:17.929211+0000 HandyTools[3868:33277] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|heart|10.6 s of video in 91.4 s
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (95.287 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
+2026-12-08 18:48:52.167987+0000 HandyTools[3868:28839] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 18:48:52.170654+0000 HandyTools[3868:28839] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|iris|10.1 s of video in 22.9 s
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (25.748 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
+2026-12-08 18:49:24.415524+0000 HandyTools[3868:28839] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 18:49:24.429616+0000 HandyTools[3868:28839] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|kenBurns|10.1 s of video in 18.9 s
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (28.342 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
+2026-12-08 18:49:56.894286+0000 HandyTools[3868:28839] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 18:49:56.897134+0000 HandyTools[3868:28839] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|lightLeak|11.2 s of video in 40.7 s
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (54.247 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
+2026-12-08 18:50:41.216086+0000 HandyTools[3868:33277] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 18:50:41.218261+0000 HandyTools[3868:33277] [] (Fig) signalled err=-12900 at <>:2705
