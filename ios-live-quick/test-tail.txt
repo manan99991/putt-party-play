@@ -1,40 +1,40 @@
-RENDER|swirl|10.6 s of video in 32.1 s
-Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' passed (34.958 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' started.
-2026-12-08 08:06:51.096940+0000 HandyTools[6795:64291] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-08 08:06:51.100000+0000 HandyTools[6795:64291] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|blinds|10.1 s of video in 24.6 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' passed (29.009 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' started.
-2026-12-08 08:07:19.260281+0000 HandyTools[6795:70786] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-08 08:07:19.286773+0000 HandyTools[6795:70786] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|cardFlip|10.6 s of video in 32.7 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' passed (36.320 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' started.
-2026-12-08 08:07:59.522199+0000 HandyTools[6795:64291] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-08 08:07:59.529692+0000 HandyTools[6795:64291] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|carousel|15.5 s of video in 46.4 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' passed (53.863 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' started.
-2026-12-08 08:08:50.320459+0000 HandyTools[6795:68725] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-08 08:08:50.326521+0000 HandyTools[6795:68725] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|cube|16.3 s of video in 32.9 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' passed (37.428 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' started.
-2026-12-08 08:09:28.882931+0000 HandyTools[6795:80193] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-08 08:09:28.953886+0000 HandyTools[6795:80193] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|doors|11.2 s of video in 166.3 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' passed (171.800 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' started.
-2026-12-08 08:12:30.693606+0000 HandyTools[6795:80193] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-08 08:12:30.714732+0000 HandyTools[6795:80193] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|filmStrip|12.0 s of video in 33.5 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' passed (48.992 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFlipbookIsARealStackOfPagesTurning]' started.
-2026-12-08 08:13:14.597556+0000 HandyTools[6795:92579] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-08 08:13:14.603297+0000 HandyTools[6795:92579] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|flipbook|6.8 s of video in 12.7 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheFlipbookIsARealStackOfPagesTurning]' passed (23.188 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFoldIsARealAccordion]' started.
-2026-12-08 08:13:31.939400+0000 HandyTools[6795:80193] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-08 08:13:31.943711+0000 HandyTools[6795:80193] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 08:23:25.828012+0000 HandyTools[6795:26828] [] CVPixelBufferCreate returned err -6680. width 1280, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-08 08:23:25.953091+0000 HandyTools[6795:26828] [] CVPixelBufferCreate returned err -6680. width 1280, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-08 08:23:26.053943+0000 HandyTools[6795:26828] [] CVPixelBufferCreate returned err -6680. width 1280, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-08 08:23:26.145522+0000 HandyTools[6795:26828] [] CVPixelBufferCreate returned err -6680. width 1280, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-08 08:23:26.220891+0000 HandyTools[6795:26828] [] CVPixelBufferCreate returned err -6680. width 1120, height 1400, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-08 08:23:26.287945+0000 HandyTools[6795:26828] [] CVPixelBufferCreate returned err -6680. width 1120, height 1400, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-08 08:23:26.361175+0000 HandyTools[6795:26828] [] CVPixelBufferCreate returned err -6680. width 1120, height 1400, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-08 08:23:26.415199+0000 HandyTools[6795:26828] [] CVPixelBufferCreate returned err -6680. width 960, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-08 08:23:26.473450+0000 HandyTools[6795:26828] [] CVPixelBufferCreate returned err -6680. width 960, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-08 08:23:26.512024+0000 HandyTools[6795:26828] [] CVPixelBufferCreate returned err -6680. width 960, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-08 08:23:26.542781+0000 HandyTools[6795:26828] [] CVPixelBufferCreate returned err -6680. width 800, height 1000, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-08 08:23:26.577653+0000 HandyTools[6795:26828] [] CVPixelBufferCreate returned err -6680. width 800, height 1000, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-08 08:23:26.611331+0000 HandyTools[6795:26828] [] CVPixelBufferCreate returned err -6680. width 800, height 1000, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.EngineTests testScanPDFUnderLimitKeepsTextLayer]' passed (13.161 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanRotationKeepsStampsAndInkInPlace]' started.
+Test Case '-[HandyToolsTests.EngineTests testScanRotationKeepsStampsAndInkInPlace]' passed (0.009 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScanSplitRangesAndEveryPage]' started.
+Test Case '-[HandyToolsTests.EngineTests testScanSplitRangesAndEveryPage]' passed (0.044 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSceneComposerSpeaksConcretely]' started.
+2026-12-08 08:23:28.736756+0000 HandyTools[6795:142416] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
+2026-12-08 08:23:28.738013+0000 HandyTools[6795:145415] [UAFAssetManager] Failed to grant sandbox extension: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
+Test Case '-[HandyToolsTests.EngineTests testSceneComposerSpeaksConcretely]' passed (2.044 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScrubberBlocksPixelsAndDropsMetadata]' started.
+2026-12-08 08:23:28.886800+0000 HandyTools[6795:26828] [] CVPixelBufferCreate returned err -6680. width 400, height 300, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.EngineTests testScrubberBlocksPixelsAndDropsMetadata]' passed (0.131 seconds).
+Test Case '-[HandyToolsTests.EngineTests testScrubberClassifiesPersonalTextForAutoHiding]' started.
+Test Case '-[HandyToolsTests.EngineTests testScrubberClassifiesPersonalTextForAutoHiding]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSearchRanksTheObviousToolFirst]' started.
+Test Case '-[HandyToolsTests.EngineTests testSearchRanksTheObviousToolFirst]' passed (0.350 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSensorMathConversions]' started.
+Test Case '-[HandyToolsTests.EngineTests testSensorMathConversions]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.EngineTests testShutterLabelNeverTrapsOnInvalidExposure]' started.
+Test Case '-[HandyToolsTests.EngineTests testShutterLabelNeverTrapsOnInvalidExposure]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSignPDFStampsAndKeepsOriginalText]' started.
+Test Case '-[HandyToolsTests.EngineTests testSignPDFStampsAndKeepsOriginalText]' passed (0.031 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSizeParserHandlesMultipacksAndJunk]' started.
+Test Case '-[HandyToolsTests.EngineTests testSizeParserHandlesMultipacksAndJunk]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetImageIsFastAndOffMainForBigPhoto]' started.
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetImageIsFastAndOffMainForBigPhoto]' passed (16.970 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetImageLandsUnderLimit]' started.
