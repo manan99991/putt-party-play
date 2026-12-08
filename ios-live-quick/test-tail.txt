@@ -1,40 +1,40 @@
-	 Executed 3 tests, with 0 failures (0 unexpected) in 9.923 (9.947) seconds
-Test Suite 'Animate3DTests' started at 2026-12-08 11:30:42.216.
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
-2026-12-08 11:30:53.798795+0000 HandyTools[4127:19347] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-08 11:30:53.979920+0000 HandyTools[4127:19347] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|zoomPulse|8.9 s of video in 21.6 s
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (31.937 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
-2026-12-08 11:31:26.248131+0000 HandyTools[4127:28642] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-08 11:31:26.254697+0000 HandyTools[4127:28642] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|crossfade|10.1 s of video in 26.4 s
-Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (38.535 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
-2026-12-08 11:32:02.605025+0000 HandyTools[4127:19347] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-08 11:32:02.611596+0000 HandyTools[4127:19347] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|dust|11.2 s of video in 20.3 s
-Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (30.251 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
-2026-12-08 11:32:25.520620+0000 HandyTools[4127:29458] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-08 11:32:25.523017+0000 HandyTools[4127:29458] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|glitch|8.9 s of video in 19.5 s
-Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (22.196 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
-2026-12-08 11:32:49.529169+0000 HandyTools[4127:30200] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-08 11:32:49.534027+0000 HandyTools[4127:30200] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|heart|10.6 s of video in 26.0 s
-Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (30.491 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
-2026-12-08 11:33:19.934326+0000 HandyTools[4127:19358] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-08 11:33:19.939945+0000 HandyTools[4127:19358] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|iris|10.1 s of video in 70.1 s
-Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (74.483 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
-2026-12-08 11:34:39.271909+0000 HandyTools[4127:19358] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-08 11:34:39.275516+0000 HandyTools[4127:19358] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|kenBurns|10.1 s of video in 41.1 s
-Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (50.285 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
-2026-12-08 11:35:43.371042+0000 HandyTools[4127:29113] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-08 11:35:43.373618+0000 HandyTools[4127:29113] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 11:48:14.197379+0000 HandyTools[4127:62858] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 11:48:14.328081+0000 HandyTools[4127:80199] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 11:48:14.329974+0000 HandyTools[4127:80199] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 11:48:14.598171+0000 HandyTools[4127:62858] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 11:48:16.625265+0000 HandyTools[4127:80199] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 11:48:16.626361+0000 HandyTools[4127:80199] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 11:48:18.990263+0000 HandyTools[4127:80199] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 11:48:18.991403+0000 HandyTools[4127:80199] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 11:48:20.741982+0000 HandyTools[4127:62858] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 11:48:20.847987+0000 HandyTools[4127:62858] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 11:48:22.284490+0000 HandyTools[4127:80199] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 11:48:22.286681+0000 HandyTools[4127:80199] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 11:48:22.708614+0000 HandyTools[4127:74024] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 11:48:22.818687+0000 HandyTools[4127:62858] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 11:48:23.751034+0000 HandyTools[4127:54804] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 11:48:25.007928+0000 HandyTools[4127:80199] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 11:48:25.013252+0000 HandyTools[4127:80199] [] (Fig) signalled err=-12900 at <>:1250
+Test Case '-[HandyToolsTests.BeatReelTests testAReelIsReallyMade]' passed (24.743 seconds).
+Test Case '-[HandyToolsTests.BeatReelTests testThePlanCutsOnTheBeat]' started.
+Test Case '-[HandyToolsTests.BeatReelTests testThePlanCutsOnTheBeat]' passed (0.004 seconds).
+Test Suite 'BeatReelTests' passed at 2026-12-08 11:48:27.404.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 24.751 (24.756) seconds
+Test Suite 'BirthdayWishTests' started at 2026-12-08 11:48:27.419.
+Test Case '-[HandyToolsTests.BirthdayWishTests testWishUsesTheirNameAndTheMilestone]' started.
+Test Case '-[HandyToolsTests.BirthdayWishTests testWishUsesTheirNameAndTheMilestone]' passed (0.027 seconds).
+Test Suite 'BirthdayWishTests' passed at 2026-12-08 11:48:27.447.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.027 (0.028) seconds
+Test Suite 'BlockGoalTests' started at 2026-12-08 11:48:27.447.
+Test Case '-[HandyToolsTests.BlockGoalTests testEveryBlockHasAKnownGoal]' started.
+Test Case '-[HandyToolsTests.BlockGoalTests testEveryBlockHasAKnownGoal]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.BlockGoalTests testPhotoStartOffersOnlyPhotoStepsGrouped]' started.
+Test Case '-[HandyToolsTests.BlockGoalTests testPhotoStartOffersOnlyPhotoStepsGrouped]' passed (0.028 seconds).
+Test Case '-[HandyToolsTests.BlockGoalTests testTextStartOffersOnlyTextSteps]' started.
+Test Case '-[HandyToolsTests.BlockGoalTests testTextStartOffersOnlyTextSteps]' passed (0.001 seconds).
+Test Suite 'BlockGoalTests' passed at 2026-12-08 11:48:27.484.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.034 (0.036) seconds
+Test Suite 'BoomerangTests' started at 2026-12-08 11:48:27.484.
+Test Case '-[HandyToolsTests.BoomerangTests testEveryStyleIsAValidLoop]' started.
+Test Case '-[HandyToolsTests.BoomerangTests testEveryStyleIsAValidLoop]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.BoomerangTests testEveryStyleMakesAGIF]' started.
