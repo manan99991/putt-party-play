@@ -1,40 +1,40 @@
-    t =    21.61s Waiting 30.0s for "tool-record" Button to exist
-    t =    22.67s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-record" Button`
-    t =    22.67s         Checking existence of `"tool-record" Button`
-    t =    23.19s Checking existence of `"tool-record" Button`
-    t =    23.26s Find the "tool-record" Button
-    t =    24.57s Tap "tool-record" Button
-    t =    24.57s     Wait for com.tenzy.toolkit to idle
-    t =    24.57s     Find the "tool-record" Button
-    t =    24.61s     Check for interrupting elements affecting "tool-record" Button
-    t =    24.69s     Synthesize event
-    t =    25.03s     Wait for com.tenzy.toolkit to idle
-    t =    25.05s Checking existence of `"funny-kind-scratch" Button`
-    t =    27.13s Checking existence of `"funny-kind-scratch" Button`
-    t =    29.17s Checking existence of `"funny-kind-scratch" Button`
-    t =    29.26s Waiting 30.0s for "funny-make" Button to exist
-    t =    30.30s     Checking `Expect predicate `existsNoRetry == 1` for object "funny-make" Button`
-    t =    30.30s         Checking existence of `"funny-make" Button`
-    t =    30.37s Checking existence of `"funny-make" Button`
-    t =    30.42s Find the "funny-make" Button
-    t =    31.50s Tap "funny-make" Button
-    t =    31.51s     Wait for com.tenzy.toolkit to idle
-    t =    31.51s     Find the "funny-make" Button
-    t =    31.56s     Check for interrupting elements affecting "funny-make" Button
-    t =    31.67s     Synthesize event
-    t =    31.98s     Wait for com.tenzy.toolkit to idle
-    t =    32.11s Checking existence of `"funny-result" Any`
-WAIT|-[CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]|0 s and still waiting
-    t =    42.69s Checking existence of `"funny-result" Any`
-WAIT|-[CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]|found after 10 s
-    t =    42.80s Tear Down
-Test Case '-[HandyToolsUITests.CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]' passed (43.229 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]' started.
-    t =     0.00s Start Test at 2026-12-08 03:07:08.512
-    t =     0.08s Set Up
-    t =     0.09s Open com.tenzy.toolkit
-    t =     0.09s     Launch com.tenzy.toolkit
-    t =     0.09s         Terminate com.tenzy.toolkit:76389
-2026-12-08 03:07:10.665 xcodebuild[2853:14643] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-08 03:07:10.667 xcodebuild[2853:14643] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     3.91s         Setting up automation session
+    t =    73.24s Find the "fx-tab-music" Button
+    t =    73.30s Find the Window (First Match)
+    t =    73.32s Swipe down Target Application 'com.tenzy.toolkit'
+    t =    73.32s     Wait for com.tenzy.toolkit to idle
+    t =    73.32s     Find the Target Application 'com.tenzy.toolkit'
+    t =    73.38s     Check for interrupting elements affecting "Tenzy" Application
+    t =    73.46s     Synthesize event
+    t =    73.91s     Wait for com.tenzy.toolkit to idle
+    t =    73.91s Checking existence of `"fx-tab-music" Button`
+    t =    73.97s Find the "fx-tab-music" Button
+    t =    74.11s Find the "fx-tab-music" Button
+    t =    74.17s Find the Window (First Match)
+    t =    74.20s Swipe down Target Application 'com.tenzy.toolkit'
+    t =    74.20s     Wait for com.tenzy.toolkit to idle
+    t =    74.20s     Find the Target Application 'com.tenzy.toolkit'
+    t =    74.28s     Check for interrupting elements affecting "Tenzy" Application
+    t =    74.38s     Synthesize event
+    t =    74.81s     Wait for com.tenzy.toolkit to idle
+    t =    74.82s Checking existence of `"fx-tab-music" Button`
+    t =    74.90s Find the "fx-tab-music" Button
+    t =    75.08s Find the "fx-tab-music" Button
+    t =    75.17s Find the Window (First Match)
+    t =    75.20s Swipe down Target Application 'com.tenzy.toolkit'
+    t =    75.20s     Wait for com.tenzy.toolkit to idle
+    t =    75.21s     Find the Target Application 'com.tenzy.toolkit'
+    t =    75.29s     Check for interrupting elements affecting "Tenzy" Application
+    t =    75.38s     Synthesize event
+    t =    75.83s     Wait for com.tenzy.toolkit to idle
+    t =    75.83s Checking existence of `"fx-tab-music" Button`
+    t =    75.88s Find the "fx-tab-music" Button
+    t =    76.06s Find the "fx-tab-music" Button
+    t =    76.18s Find the Window (First Match)
+    t =    76.21s Swipe down Target Application 'com.tenzy.toolkit'
+    t =    76.21s     Wait for com.tenzy.toolkit to idle
+    t =    76.23s     Find the Target Application 'com.tenzy.toolkit'
+    t =    76.33s     Check for interrupting elements affecting "Tenzy" Application
+    t =    76.44s     Synthesize event
+    t =    76.93s     Wait for com.tenzy.toolkit to idle
+    t =    76.94s Checking existence of `"fx-tab-music" Button`
+    t =    76.99s Find the "fx-tab-music" Button
