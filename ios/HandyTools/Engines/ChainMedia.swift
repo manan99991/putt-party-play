@@ -221,13 +221,8 @@ enum ChainMedia {
         // Never an endless "Working…": if the phone's voice never answers, the step ends with a plain reason after
         // a time that scales with the text (about 0.4 s per word of speech to make, plus a minute's grace).
         let limit = Double(60 + text.split(whereSeparator: \.isWhitespace).count)
-        return await withTaskGroup(of: URL?.self) { g in
-            g.addTask { @MainActor in await reader.exportAudio() }
-            g.addTask { try? await Task.sleep(nanoseconds: UInt64(limit * 1_000_000_000)); return nil }
-            let first = await g.next() ?? nil
-            g.cancelAll()
-            return first
-        }
+        // Deadline (NeverFreeze.swift), not a task group: a task group waits for its stuck child, so this limit never fired (8 Dec).
+        return (await Deadline.run(limit) { @MainActor in await reader.exportAudio() }) ?? nil
     }
 
     /// The recording played faster (higher, like a chipmunk) or slower (deeper), as a .wav file. At most the first ten minutes.

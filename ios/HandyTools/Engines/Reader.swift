@@ -60,7 +60,11 @@ enum VoiceList {
     private func prepareVoice() async {
         guard voiceID == nil, documentVoice == nil else { return }
         let lang = documentLanguage
-        let id = await Task.detached(priority: .userInitiated) { Reader.bestVoice(forLanguage: lang)?.identifier }.value
+        // The voice list can be slow to answer; after 15 s the phone's default voice for the language is used instead.
+        let t0 = Date()
+        // Deadline (NeverFreeze.swift) returns on time even if the list never answers; a task group would wait (8 Dec).
+        let id = (await Deadline.run(15) { Reader.bestVoice(forLanguage: lang)?.identifier }) ?? nil
+        print("DIAG| read-aloud voice: \(id ?? "default") in \(Int(Date().timeIntervalSince(t0)))s")
         if documentVoice == nil, let id { documentVoice = AVSpeechSynthesisVoice(identifier: id) }
     }
     /// The voice for the whole document, chosen once — not once per sentence.
@@ -163,7 +167,10 @@ enum VoiceList {
         await prepareVoice()
         let sink = WriteSink(url: VideoEngine.tempURL("caf"))
         let writer = AVSpeechSynthesizer()
+        let t0 = Date()
+        var spoken = 0
         for s in sentences {
+            if Task.isCancelled { break }
             let u = utterance(s)
             sink.resumed = false
             let ok: Bool = await withCheckedContinuation { cont in
@@ -180,11 +187,17 @@ enum VoiceList {
                 gate.asyncAfter(deadline: .now() + 25) { finish(false) }
             }
             if !ok { break }
+            spoken += 1
         }
+        let seconds = sink.file.map { Double($0.length) / max(1, $0.fileFormat.sampleRate) } ?? 0
         sink.file = nil
+        print("DIAG| read-aloud speech: \(spoken)/\(sentences.count) sentences, \(Int(seconds))s of audio in \(Int(Date().timeIntervalSince(t0)))s")
         guard FileManager.default.fileExists(atPath: sink.url.path) else { return nil }
-        if let m4a = await VideoEngine.extractAudio(sink.url) { return m4a }
-        return sink.url
+        // The smaller .m4a is nicer to share, but if the phone's converter stalls the .caf is kept: it plays everywhere.
+        let t1 = Date()
+        let m4a = (await Deadline.run(20 + seconds / 10) { await VideoEngine.extractAudio(sink.url) }) ?? nil
+        print("DIAG| read-aloud m4a: \(m4a == nil ? "kept caf" : "ok") in \(Int(Date().timeIntervalSince(t1)))s")
+        return m4a ?? sink.url
     }
 }
 

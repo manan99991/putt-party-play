@@ -1,4 +1,5 @@
 Das bisher größte Tenzy.
+• Video Studio: lustige Gesichtseffekte, neue Hintergründe und Musik, dazu die Zeitmaschine: mach aus jedem Clip einen Stummfilm der 1920er, ein WANTED-Plakat aus dem Wilden Westen, 80er-VHS, Eilmeldung und mehr
 • Eine einfachere App: Start, Meine Sachen und Einstellungen. Sag im Frage-Feld, was du brauchst (oder tippe aufs Mikrofon), oder gib Tenzy ein Foto
 • Autoruns: Ein- oder zweimal am Tag bereitet Tenzy die schwere Arbeit zum Prüfen vor, etwa die heutigen Belege in deiner Ausgabenliste, große Videos kleiner gemacht, die Fotos der Woche als kurzer Film oder eine wöchentliche Kopie deiner Kontakte
 • Werkzeuge heißen jetzt Helfer, und „Alle zeigen“ zeigt für jeden Bereich die fertigen Helfer

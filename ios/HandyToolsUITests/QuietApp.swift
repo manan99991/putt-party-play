@@ -13,4 +13,23 @@ extension XCUIApplication {
         app.launchEnvironment["OS_ACTIVITY_DT_MODE"] = "NO"
         return app
     }
+
+    /// Closes the app between tools in the long real-file loops. 8 Dec: on a busy build machine the simulator
+    /// sometimes can't stop the app in time ("Failed to terminate com.tenzy.toolkit"), after every tool had already
+    /// passed (runs 47905138432, 47967958930). That is the machine, not the app, so it is noted, not counted, and the
+    /// next launch decides: if the app then doesn't open, the loop still records it as a failure.
+    func closeBetweenTools() {
+        let options = XCTExpectedFailure.Options(); options.isStrict = false
+        XCTExpectFailure("the simulator was slow to stop the app", options: options) { terminate() }
+        if state != .notRunning {
+            print("DIAG| app still \(state.rawValue) after terminate; waiting")
+            _ = wait(for: .notRunning, timeout: 20)
+        }
+    }
+
+    /// Launches for the next tool; a "Failed to terminate" left over from the last one is noted, not counted.
+    func launchForNextTool() {
+        let options = XCTExpectedFailure.Options(); options.isStrict = false
+        XCTExpectFailure("the simulator was slow to stop the previous app", options: options) { launch() }
+    }
 }
