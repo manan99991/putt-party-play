@@ -1,0 +1,4 @@
+SLOW| main thread busy at 10:06:54 (sample 1): 100% busy in: closure #1 in closure #1 in closure #1 in FitSteps.body.getter | closure #1 in FitSteps.body.getter | closure #1 in closure #1 in FitSteps.body.getter | closure #2 in BuilderView.homeBody.getter
+SLOW| main thread busy at 10:08:19 (sample 2): 100% busy in: closure #1 in closure #1 in static Deadline.run<A>(_:_:) | closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:)
+HANG| main thread stuck at 10:08:39 (sample 3): 100% busy in: closure #1 in closure #1 in static Deadline.run<A>(_:_:) | closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:)
+HANG| main thread stuck at 10:08:51 (sample 4): 100% busy in: closure #1 in closure #1 in static Deadline.run<A>(_:_:) | closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:)
