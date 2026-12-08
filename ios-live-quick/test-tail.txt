@@ -1,40 +1,40 @@
-2026-12-08 11:48:14.197379+0000 HandyTools[4127:62858] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-08 11:48:14.328081+0000 HandyTools[4127:80199] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 11:48:14.329974+0000 HandyTools[4127:80199] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 11:48:14.598171+0000 HandyTools[4127:62858] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-08 11:48:16.625265+0000 HandyTools[4127:80199] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 11:48:16.626361+0000 HandyTools[4127:80199] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 11:48:18.990263+0000 HandyTools[4127:80199] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 11:48:18.991403+0000 HandyTools[4127:80199] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 11:48:20.741982+0000 HandyTools[4127:62858] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-08 11:48:20.847987+0000 HandyTools[4127:62858] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-08 11:48:22.284490+0000 HandyTools[4127:80199] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 11:48:22.286681+0000 HandyTools[4127:80199] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 11:48:22.708614+0000 HandyTools[4127:74024] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-08 11:48:22.818687+0000 HandyTools[4127:62858] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-08 11:48:23.751034+0000 HandyTools[4127:54804] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-08 11:48:25.007928+0000 HandyTools[4127:80199] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 11:48:25.013252+0000 HandyTools[4127:80199] [] (Fig) signalled err=-12900 at <>:1250
-Test Case '-[HandyToolsTests.BeatReelTests testAReelIsReallyMade]' passed (24.743 seconds).
-Test Case '-[HandyToolsTests.BeatReelTests testThePlanCutsOnTheBeat]' started.
-Test Case '-[HandyToolsTests.BeatReelTests testThePlanCutsOnTheBeat]' passed (0.004 seconds).
-Test Suite 'BeatReelTests' passed at 2026-12-08 11:48:27.404.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 24.751 (24.756) seconds
-Test Suite 'BirthdayWishTests' started at 2026-12-08 11:48:27.419.
-Test Case '-[HandyToolsTests.BirthdayWishTests testWishUsesTheirNameAndTheMilestone]' started.
-Test Case '-[HandyToolsTests.BirthdayWishTests testWishUsesTheirNameAndTheMilestone]' passed (0.027 seconds).
-Test Suite 'BirthdayWishTests' passed at 2026-12-08 11:48:27.447.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.027 (0.028) seconds
-Test Suite 'BlockGoalTests' started at 2026-12-08 11:48:27.447.
-Test Case '-[HandyToolsTests.BlockGoalTests testEveryBlockHasAKnownGoal]' started.
-Test Case '-[HandyToolsTests.BlockGoalTests testEveryBlockHasAKnownGoal]' passed (0.006 seconds).
-Test Case '-[HandyToolsTests.BlockGoalTests testPhotoStartOffersOnlyPhotoStepsGrouped]' started.
-Test Case '-[HandyToolsTests.BlockGoalTests testPhotoStartOffersOnlyPhotoStepsGrouped]' passed (0.028 seconds).
-Test Case '-[HandyToolsTests.BlockGoalTests testTextStartOffersOnlyTextSteps]' started.
-Test Case '-[HandyToolsTests.BlockGoalTests testTextStartOffersOnlyTextSteps]' passed (0.001 seconds).
-Test Suite 'BlockGoalTests' passed at 2026-12-08 11:48:27.484.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.034 (0.036) seconds
-Test Suite 'BoomerangTests' started at 2026-12-08 11:48:27.484.
-Test Case '-[HandyToolsTests.BoomerangTests testEveryStyleIsAValidLoop]' started.
-Test Case '-[HandyToolsTests.BoomerangTests testEveryStyleIsAValidLoop]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.BoomerangTests testEveryStyleMakesAGIF]' started.
+Test Case '-[HandyToolsTests.PricingTests testThePurchaseTermsSayEverythingAppleRequires]' passed (0.001 seconds).
+Test Suite 'PricingTests' passed at 2026-12-08 11:58:15.031.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.103 (0.121) seconds
+Test Suite 'PrivatePhotoAccuracyTests' started at 2026-12-08 11:58:15.031.
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreRead]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PrivatePhotoAccuracyTests.swift:27: -[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreRead] : Test skipped - private photos not decrypted — runs in the accuracy job
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreRead]' skipped (0.005 seconds).
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreUnderstood]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PrivatePhotoAccuracyTests.swift:27: -[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreUnderstood] : Test skipped - private photos not decrypted — runs in the accuracy job
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreUnderstood]' skipped (0.003 seconds).
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testMenus]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PrivatePhotoAccuracyTests.swift:27: -[HandyToolsTests.PrivatePhotoAccuracyTests testMenus] : Test skipped - private photos not decrypted — runs in the accuracy job
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testMenus]' skipped (0.002 seconds).
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testPosters]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PrivatePhotoAccuracyTests.swift:27: -[HandyToolsTests.PrivatePhotoAccuracyTests testPosters] : Test skipped - private photos not decrypted — runs in the accuracy job
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testPosters]' skipped (0.003 seconds).
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testReceipts]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PrivatePhotoAccuracyTests.swift:27: -[HandyToolsTests.PrivatePhotoAccuracyTests testReceipts] : Test skipped - private photos not decrypted — runs in the accuracy job
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testReceipts]' skipped (0.005 seconds).
+Test Suite 'PrivatePhotoAccuracyTests' passed at 2026-12-08 11:58:15.053.
+	 Executed 5 tests, with 5 tests skipped and 0 failures (0 unexpected) in 0.018 (0.022) seconds
+Test Suite 'ProStepTests' started at 2026-12-08 11:58:15.054.
+Test Case '-[HandyToolsTests.ProStepTests testAToolNeedsProOnlyIfItUsesAProStep]' started.
+Test Case '-[HandyToolsTests.ProStepTests testAToolNeedsProOnlyIfItUsesAProStep]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.ProStepTests testBasicStepsAreFreeAndTheRestArePro]' started.
+Test Case '-[HandyToolsTests.ProStepTests testBasicStepsAreFreeAndTheRestArePro]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ProStepTests testDescribedToolsGetCleanNames]' started.
+Test Case '-[HandyToolsTests.ProStepTests testDescribedToolsGetCleanNames]' passed (0.017 seconds).
+Test Case '-[HandyToolsTests.ProStepTests testEveryBlockDeliversOrFailsGracefullyNeverDeadEnds]' started.
+2026-12-08 11:58:16.877380+0000 HandyTools[4127:125094] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 11:58:17.139425+0000 HandyTools[4127:125094] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 11:58:17.549199+0000 HandyTools[4127:125094] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 11:58:17.711164+0000 HandyTools[4127:121748] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 11:58:26.397858+0000 HandyTools[4127:94759] [] CVPixelBufferCreate returned err -6680. width 900, height 1500, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-08 11:58:28.678973+0000 HandyTools[4127:94759] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
+2026-12-08 11:58:28.680014+0000 HandyTools[4127:94759] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
+2026-12-08 11:58:28.761537+0000 HandyTools[4127:94759] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 11:58:28.766115+0000 HandyTools[4127:94759] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 11:58:31.524243+0000 HandyTools[4127:127043] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 11:58:31.525573+0000 HandyTools[4127:127043] [] (Fig) signalled err=-12900 at <>:2705
