@@ -183,6 +183,9 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
     static let shared = AutoPark()
     static let onKey = "autopark.on"
     static let lastKey = "autopark.last"
+    /// The moment you got out for the last drive already handled, so a later catch-up never saves (and announces) it again.
+    static let handledKey = "autopark.handledEnd"
+    static var handledEnd: Date? { UserDefaults.standard.object(forKey: handledKey) as? Date }
 
     /// Following a drive with GPS turned up.
     @Published private(set) var tracking = false
@@ -432,12 +435,12 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
             waitingForSpot = motionNow == .walking ? motionSince : (lastDriving ?? now)
         }
         if let stop = waitingForSpot {
-            if let s = AutoParkRules.spot(stop: stop, fixes: fixes) { save(s); return }
+            if let s = AutoParkRules.spot(stop: stop, fixes: fixes) { save(s, stop: stop); return }
             // Nothing good enough yet: keep listening a minute and a half. Then a rough spot near here beats keeping the
             // old pin from before this drive (29 Nov: home garage, pin stayed at the mall 12 km away for five days); with
             // no fix at all, the old pin is marked out of date so Find my car doesn't point at it.
             if now.timeIntervalSince(stop) > 90 {
-                if let r = AutoParkRules.roughSpot(stop: stop, fixes: fixes) { save(r) } else { ParkStore.markMoved(at: stop); endDrive() }
+                if let r = AutoParkRules.roughSpot(stop: stop, fixes: fixes) { save(r, stop: stop) } else { Self.handled(stop); ParkStore.markMoved(at: stop); endDrive() }
                 return
             }
         }
@@ -447,7 +450,11 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
         if let s = trackingSince, now.timeIntervalSince(s) > 3 * 3600 { endDrive() }
     }
 
-    private func save(_ f: AutoParkRules.Fix) {
+    private func save(_ f: AutoParkRules.Fix, stop: Date) {
+        Self.handled(stop)
+        // 8 Dec (Manan: three "Car parked" alerts for one 9:29 park): the pin's time is the fix's, which can be a minute
+        // before you got out, so each catch-up found the same drive again. Same spot and time as the saved pin = nothing new.
+        if Self.alreadySaved(f) { endDrive(); return }
         ParkStore.keepPrevious()
         ParkStore.save(CLLocationCoordinate2D(latitude: f.lat, longitude: f.lng), at: f.time)   // when you parked, not when it was worked out
         ParkStore.setAuto(accuracy: f.accuracy)
@@ -457,6 +464,16 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
         endDrive()
     }
 
+    static func handled(_ stop: Date) {
+        if handledEnd.map({ stop > $0 }) ?? true { UserDefaults.standard.set(stop, forKey: handledKey) }
+    }
+
+    /// The saved automatic pin is already this spot: within two minutes and 60 m.
+    static func alreadySaved(_ f: AutoParkRules.Fix) -> Bool {
+        guard let at = ParkStore.date(), let c = ParkStore.load(), abs(at.timeIntervalSince(f.time)) < 120 else { return false }
+        return AutoParkRules.metres(f, AutoParkRules.Fix(lat: c.latitude, lng: c.longitude, accuracy: 0, speed: 0, time: at)) < 60
+    }
+
     static func notify(at: Date, test: Bool = false) {
         let c = UNMutableNotificationContent()
         let time = at.formatted(date: .omitted, time: .shortened)
@@ -464,7 +481,7 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
         c.body = String(format: L("Saved where you parked at %@. Tap to see it and walk back."), time)
         c.sound = .default
         c.userInfo = ["open": "gpsdash"]
-        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "autopark-\(UUID().uuidString)", content: c,
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: test ? "autopark-test-\(UUID().uuidString)" : "autopark-\(Int(at.timeIntervalSince1970 / 60))", content: c,
                                                                      trigger: UNTimeIntervalNotificationTrigger(timeInterval: test ? 5 : 1, repeats: false)))
     }
 
@@ -489,7 +506,7 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
         let history: [(start: Date, motion: AutoParkRules.Motion)] = [(now.addingTimeInterval(-1800), .driving), (now.addingTimeInterval(-600), .walking), (now.addingTimeInterval(-300), .still)]
         guard let end = AutoParkRules.lastDriveEnd(after: ParkStore.date() ?? .distantPast, activities: history) else { return }
         let log = FixLog.all()
-        if let s = AutoParkRules.spot(stop: end, fixes: log) ?? AutoParkRules.roughSpot(stop: end, fixes: log) { save(s) } else { ParkStore.markMoved(at: end) }
+        if let s = AutoParkRules.spot(stop: end, fixes: log) ?? AutoParkRules.roughSpot(stop: end, fixes: log) { save(s, stop: end) } else { ParkStore.markMoved(at: end) }
     }
 
     /// Every fix from the stream: kept in memory for the spot, and in the fix log on disk so a relaunch or the
@@ -511,17 +528,19 @@ final class AutoPark: NSObject, ObservableObject, CLLocationManagerDelegate {
     func catchUp() {
         if Launch.uitest, Launch.args.contains("-autoparkfake") { fakeCatchUp(); return }
         guard Self.isOn, !Launch.uitest, CMMotionActivityManager.isActivityAvailable(), Self.motionAllowed, !tracking else { return }
-        let pinAt = ParkStore.date() ?? Date().addingTimeInterval(-7 * 86_400)
-        let from = max(pinAt, Date().addingTimeInterval(-7 * 86_400))
+        let pinAt = max(ParkStore.date() ?? .distantPast, Self.handledEnd ?? .distantPast, Date().addingTimeInterval(-7 * 86_400))
+        let from = pinAt
         motion.queryActivityStarting(from: from, to: Date(), to: .main) { [weak self] acts, _ in
             MainActor.assumeIsolated {
                 guard let self, let acts else { return }
                 let list = acts.map { (start: $0.startDate, motion: Self.kind($0)) }
                 guard let end = AutoParkRules.lastDriveEnd(after: pinAt, activities: list) else { return }
                 let log = FixLog.all()
+                guard end > (Self.handledEnd ?? .distantPast) else { return }   // another catch-up got here first
                 if let s = AutoParkRules.spot(stop: end, fixes: log) ?? AutoParkRules.roughSpot(stop: end, fixes: log) {
-                    self.save(s)
+                    self.save(s, stop: end)
                 } else {
+                    Self.handled(end)
                     ParkStore.markMoved(at: end)
                     NotificationCenter.default.post(name: ParkNow.saved, object: nil)
                 }

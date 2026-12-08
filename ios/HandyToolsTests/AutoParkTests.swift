@@ -164,6 +164,21 @@ final class AutoParkTests: XCTestCase {
         XCTAssertNil(R.lastDriveEnd(after: pin, activities: [(at(1000), .driving)]))
     }
 
+    // 8 Dec (three "Car parked" alerts for one 9:29 park): the pin carries the time of its fix, which in a garage is the
+    // entrance, before you got out. Counting from the pin finds the same drive again on every catch-up; counting from the
+    // moment already handled finds nothing, so the spot is saved and announced once.
+    func testACatchUpNeverSavesTheSameParkTwice() {
+        let acts: [(start: Date, motion: R.Motion)] = [(at(1000), .driving), (at(2500), .walking)]
+        let pinFix = R.spot(stop: at(2500), fixes: [fix(2400, 1, 40)])!
+        XCTAssertLessThan(pinFix.time, at(2500))                                     // pinned before getting out
+        XCTAssertEqual(R.lastDriveEnd(after: pinFix.time, activities: acts), at(2500))  // the old way: found again
+        let handled = at(2500)
+        XCTAssertNil(R.lastDriveEnd(after: max(pinFix.time, handled), activities: acts))
+        // The next real drive is still caught.
+        let next = acts + [(at(9000), .driving), (at(9900), .walking)]
+        XCTAssertEqual(R.lastDriveEnd(after: max(pinFix.time, handled), activities: next), at(9900))
+    }
+
     // 30 Nov: the blue location arrow was on all day at home. At home and still, the session is let go.
     func testHomeIsLearnedOnlyFromALongStillStretchAtNightWithAGoodFix() {
         var cal = Calendar(identifier: .gregorian); cal.timeZone = TimeZone(identifier: "UTC")!
