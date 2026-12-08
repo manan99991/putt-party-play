@@ -569,7 +569,10 @@ enum TimeMachine {
         }
     }
 
-    /// LIVE, top left, in a red box; the dot blinks.
+    /// The words under LIVE that mark a Breaking News video as a joke.
+    static let parodyTag = "PARODY"
+
+    /// LIVE, top left, in a red box; the dot blinks. PARODY under it.
     static func liveBug(size: CGSize, dot: Bool) -> CIImage? {
         render(size) { c in
             let s = min(size.width, size.height)
@@ -583,6 +586,10 @@ enum TimeMachine {
             }
             draw("LIVE", in: CGRect(x: box.minX + s * 0.05, y: box.minY, width: box.width - s * 0.06, height: box.height),
                  font: .systemFont(ofSize: s * 0.042, weight: .heavy), color: .white, align: .center, kern: s * 0.003)
+            // 8 Dec (Manan: yes): the video says plainly it's a joke, so nobody takes it for real news.
+            let sh = NSShadow(); sh.shadowColor = UIColor(white: 0, alpha: 0.8); sh.shadowOffset = CGSize(width: s * 0.003, height: s * 0.003); sh.shadowBlurRadius = s * 0.005
+            draw(parodyTag, in: CGRect(x: box.minX, y: box.maxY + s * 0.008, width: box.width, height: s * 0.04),
+                 font: .systemFont(ofSize: s * 0.028, weight: .heavy), color: .white, align: .center, shadow: sh, kern: s * 0.004)
         }
     }
 

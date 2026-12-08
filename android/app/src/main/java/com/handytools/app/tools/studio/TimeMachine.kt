@@ -432,7 +432,14 @@ object TimeMachine {
         if (dot) { p.color = Color.WHITE; val d = s * 0.022f; c.drawOval(box.left + s * 0.022f, box.centerY() - d / 2, box.left + s * 0.022f + d, box.centerY() + d / 2, p) }
         drawText(c, "LIVE", RectF(box.left + s * 0.05f, box.top, box.right - s * 0.01f, box.bottom),
             TextPaint(Paint.ANTI_ALIAS_FLAG).apply { typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD); color = Color.WHITE; letterSpacing = 0.06f }, s * 0.042f)
+        // 8 Dec (Manan: yes): the video says plainly it's a joke, so nobody takes it for real news.
+        drawText(c, PARODY_TAG, RectF(box.left, box.bottom + s * 0.008f, box.right, box.bottom + s * 0.048f),
+            TextPaint(Paint.ANTI_ALIAS_FLAG).apply { typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD); color = Color.WHITE; letterSpacing = 0.1f
+                setShadowLayer(s * 0.005f, s * 0.003f, s * 0.003f, Color.argb(205, 0, 0, 0)) }, s * 0.028f)
     }
+
+    /** The words under LIVE that mark a Breaking News video as a joke. */
+    const val PARODY_TAG = "PARODY"
 
     fun newsBanner(w: Int, h: Int): Bitmap = bitmap(w, h) { c, p ->
         val s = min(w, h).toFloat()
