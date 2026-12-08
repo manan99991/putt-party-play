@@ -1,27 +1,16 @@
 Test Case '-[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen]' started.
-TOOLINPUT studio: ok 58s
-TOOLINPUT procam: ok 40s
-TOOLINPUT video: ok 39s
-TOOLINPUT formatfix: ok 44s
-TOOLINPUT fitit: ok 39s
-TOOLINPUT scrub: ok 42s
-TOOLINPUT identify: ok 81s
-TOOLINPUT stitch: ok 52s
+TOOLINPUT studio: ok 66s
+TOOLINPUT procam: ok 37s
+TOOLINPUT video: ok 36s
+TOOLINPUT formatfix: ok 37s
+TOOLINPUT fitit: ok 35s
+TOOLINPUT scrub: ok 44s
+TOOLINPUT identify: ok 47s
+TOOLINPUT stitch: ok 44s
 TOOLINPUT qrwifi: ok 37s
-TOOLINPUT cleaner: ok 38s
-TOOLINPUT scan: ok 42s
-TOOLINPUT datagrab: ok 38s
-TOOLINPUT pdfredact: ok 39s
-TOOLINPUT sorted: ok 40s
-TOOLINPUT memory: ok 35s
-TOOLINPUT warranty: ok 40s
-TOOLINPUT textstudio: ok 37s
-TOOLINPUT thinking: ok 45s
-TOOLINPUT medreminder: ok 432s
-TOOLINPUT pricewatch: ok 93s
-<unknown>:0: error: -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen] : Failed to terminate com.tenzy.toolkit:36347: Failed to terminate com.tenzy.toolkit:0
-Test Case '-[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen]' failed (1443.167 seconds).
-	 Executed 1 test, with 1 failure (0 unexpected) in 1443.167 (1443.177) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 1443.167 (1443.182) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 1443.167 (1443.187) seconds
+<unknown>:0: error: -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen] : Failed to terminate com.tenzy.toolkit:14192: Failed to terminate com.tenzy.toolkit:0
+Test Case '-[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen]' failed (522.956 seconds).
+	 Executed 1 test, with 1 failure (0 unexpected) in 522.956 (522.977) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 522.956 (522.987) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 522.956 (522.989) seconds
 ** TEST EXECUTE FAILED **
