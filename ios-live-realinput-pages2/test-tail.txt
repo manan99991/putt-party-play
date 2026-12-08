@@ -1,4 +1,3 @@
-2026-12-08 10:07:15.753 xcodebuild[2719:14465] [MT] IDELaunchParametersSnapshot: no debugger version
     t =   517.62s         Setting up automation session
     t =   527.82s         Wait for com.tenzy.toolkit to idle
     t =   533.66s Wait for com.tenzy.toolkit to become Running Foreground
@@ -38,3 +37,4 @@
     t =   550.90s Checking existence of `"Allow While Using App" Button`
     t =   551.12s Checking existence of `"run-busy-note" Any`
     t =   582.19s Checking existence of `"run-busy-note" Any` (retry 1)
+    t =   613.22s Checking existence of `"run-busy-note" Any` (retry 2)
