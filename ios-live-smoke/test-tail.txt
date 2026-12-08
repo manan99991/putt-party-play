@@ -1,40 +1,40 @@
-
-Writing result bundle at path:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
-
-2026-12-08 03:13:03.510966+0000 HandyToolsUITests-Runner[57749:168536] [Default] Running tests...
-    t =      nans Interface orientation changed to Portrait
-Test Suite 'Selected tests' started at 2026-12-08 03:13:16.521.
-Test Suite 'HandyToolsUITests.xctest' started at 2026-12-08 03:13:16.528.
-Test Suite 'ToolSmokeTests' started at 2026-12-08 03:13:16.529.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' started.
-    t =     0.06s Start Test at 2026-12-08 03:13:16.584
-    t =     1.10s Set Up
-    t =     1.10s SMOKE seeread
-    t =     1.11s     Open com.tenzy.toolkit
-    t =     1.11s         Launch com.tenzy.toolkit
-2026-12-08 03:13:20.083 xcodebuild[56092:164164] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-08 03:13:20.083 xcodebuild[56092:164164] [MT] IDELaunchParametersSnapshot: no debugger version
-objc[57749]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.KSgv7n/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x107f7c398) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.KSgv7n/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10849c310). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
-<unknown>:0: error: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7] : Failed to get background assertion for target app with pid 58590: Timed out while acquiring background assertion.
-    t =    82.02s Tear Down
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' failed (83.198 seconds).
-Test Suite 'ToolSmokeTests' failed at 2026-12-08 03:14:39.782.
-	 Executed 1 test, with 1 failure (0 unexpected) in 83.198 (83.254) seconds
-Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-08 03:14:39.784.
-	 Executed 1 test, with 1 failure (0 unexpected) in 83.198 (83.256) seconds
-Test Suite 'Selected tests' failed at 2026-12-08 03:14:39.785.
-	 Executed 1 test, with 1 failure (0 unexpected) in 83.198 (83.264) seconds
-2026-12-08 03:15:48.548 xcodebuild[56092:164164] [MT] IDETestOperationsObserverDebug: 202.101 elapsed -- Testing started completed.
-2026-12-08 03:15:48.548 xcodebuild[56092:164164] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-08 03:15:48.548 xcodebuild[56092:164164] [MT] IDETestOperationsObserverDebug: 202.103 sec, +202.103 sec -- end
-
-Test session results, code coverage, and logs:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
-
-Failing tests:
-	ToolSmokeTests.testEveryToolOpensWithoutCrashingPart7()
-
-** TEST EXECUTE FAILED **
-
-Testing started
+2026-12-08 08:05:01.445 xcodebuild[10438:36475] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    38.01s             Setting up automation session
+    t =    48.22s             Wait for com.tenzy.toolkit to idle
+    t =    52.35s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =    53.36s     Requesting snapshot of accessibility hierarchy for app with pid 22494
+    t =    56.32s     Requesting snapshot of accessibility hierarchy for app with pid 22494
+    t =    56.39s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =    56.39s         Wait for com.tenzy.toolkit to idle
+    t =    56.40s         Find the Target Application 'com.tenzy.toolkit'
+    t =    56.42s         Check for interrupting elements affecting "Tenzy" Application
+    t =    56.60s         Synthesize event
+    t =    57.05s         Wait for com.tenzy.toolkit to idle
+    t =    57.06s     Requesting snapshot of accessibility hierarchy for app with pid 22494
+    t =    57.26s     Requesting snapshot of accessibility hierarchy for app with pid 22494
+    t =    57.32s     Terminate com.tenzy.toolkit:22494
+    t =    58.38s SMOKE brief
+    t =    58.38s     Open com.tenzy.toolkit
+    t =    58.38s         Launch com.tenzy.toolkit
+2026-12-08 08:05:22.634 xcodebuild[10438:36475] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 08:05:22.635 xcodebuild[10438:36475] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    60.00s             Setting up automation session
+    t =    70.53s             Wait for com.tenzy.toolkit to idle
+    t =    75.00s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =    76.01s     Requesting snapshot of accessibility hierarchy for app with pid 23109
+    t =    76.63s     Requesting snapshot of accessibility hierarchy for app with pid 23109
+    t =    76.69s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =    76.69s         Wait for com.tenzy.toolkit to idle
+    t =    76.69s         Find the Target Application 'com.tenzy.toolkit'
+    t =    76.73s         Check for interrupting elements affecting "Tenzy" Application
+    t =    76.79s         Synthesize event
+    t =    77.22s         Wait for com.tenzy.toolkit to idle
+    t =    77.71s     Requesting snapshot of accessibility hierarchy for app with pid 23109
+    t =    78.07s     Requesting snapshot of accessibility hierarchy for app with pid 23109
+    t =    78.14s     Terminate com.tenzy.toolkit:23109
+    t =    79.16s SMOKE daydiary
+    t =    79.16s     Open com.tenzy.toolkit
+    t =    79.16s         Launch com.tenzy.toolkit
+2026-12-08 08:05:43.396 xcodebuild[10438:36475] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 08:05:43.396 xcodebuild[10438:36475] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    80.33s             Setting up automation session
