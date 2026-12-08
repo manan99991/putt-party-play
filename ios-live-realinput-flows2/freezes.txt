@@ -2,4 +2,3 @@ SLOW| main thread busy at 09:40:32 (sample 3): 100% busy in: closure #1 in closu
 HANG| main thread stuck at 09:40:45 (sample 4): 100% busy in: closure #1 in closure #1 in static Deadline.run<A>(_:_:) | closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:)
 HANG| main thread stuck at 09:40:56 (sample 5): 100% busy in: closure #1 in closure #1 in static Deadline.run<A>(_:_:) | closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:)
 HANG| main thread stuck at 09:41:03 (sample 6): 100% busy in: closure #1 in closure #1 in static Deadline.run<A>(_:_:) | closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:)
-HANG| main thread stuck at 09:41:11 (sample 7): 100% busy in: closure #1 in closure #1 in static Deadline.run<A>(_:_:) | closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:)
