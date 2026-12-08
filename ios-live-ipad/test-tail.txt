@@ -1,40 +1,14 @@
-    t =    38.83s         Type 'pdf' into "describe-field" TextField
-    t =    38.83s             Wait for com.tenzy.toolkit to idle
-    t =    38.85s             Find the "describe-field" TextField
-    t =    45.03s             Check for interrupting elements affecting "describe-field" TextField
-    t =    45.42s                 Wait for com.apple.springboard to idle
-    t =    45.54s             Synthesize event
-    t =    45.83s             Wait for com.tenzy.toolkit to idle
-    t =    46.15s         Terminate com.tenzy.toolkit:37126
-    t =    49.22s Tear Down
-Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (49.324 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' started.
-    t =     0.00s Start Test at 2026-12-08 19:12:19.139
-    t =     0.06s Set Up
-    t =     0.06s         Open com.tenzy.toolkit
-    t =     0.06s             Launch com.tenzy.toolkit
-2026-12-08 19:12:19.212 xcodebuild[2926:16357] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-08 19:12:19.212 xcodebuild[2926:16357] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     2.72s                 Setting up automation session
-    t =    10.22s                 Wait for com.tenzy.toolkit to idle
-<unknown>:0: warning: -[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender] : Update the Info.plist: 1) `UIRequiresFullScreen` will soon be ignored. 2) Support for all orientations will soon be required.
-    t =    13.78s         Wait for com.tenzy.toolkit to become Running Foreground
-    t =    13.78s         Get number of matches for: Descendants matching type Any
-    t =    14.14s         Terminate com.tenzy.toolkit:38160
-    t =    15.23s         Open com.tenzy.toolkit
-    t =    15.23s             Launch com.tenzy.toolkit
-2026-12-08 19:12:34.370 xcodebuild[2926:16357] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-08 19:12:34.370 xcodebuild[2926:16357] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    16.95s                 Setting up automation session
-    t =    24.38s                 Wait for com.tenzy.toolkit to idle
-    t =    28.20s         Wait for com.tenzy.toolkit to become Running Foreground
-    t =    28.20s         Get number of matches for: Descendants matching type Any
-    t =    28.86s         Terminate com.tenzy.toolkit:38237
-    t =    29.90s Tear Down
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (30.065 seconds).
-Test Suite 'ToolSmokeTests' failed at 2026-12-08 19:12:49.205.
-	 Executed 11 tests, with 1 failure (0 unexpected) in 1659.029 (1659.109) seconds
-Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-08 19:12:49.209.
-	 Executed 11 tests, with 1 failure (0 unexpected) in 1659.029 (1659.115) seconds
-Test Suite 'Selected tests' failed at 2026-12-08 19:12:49.210.
-	 Executed 11 tests, with 1 failure (0 unexpected) in 1659.029 (1659.118) seconds
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.2-arm64-x86_64.xctestrun -destination id=760CA44B-81E9-469B-A521-59C04A04030A "-only-testing:HandyToolsUITests/ToolSmokeTests/testEveryToolOpensWithoutCrashingPart2" -resultBundlePath TestResults.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
+
+2026-12-08 19:48:24.131838+0000 HandyToolsUITests-Runner[56229:179113] [Default] Running tests...
+2026-12-08 19:48:24.468466+0000 HandyToolsUITests-Runner[56229:179113] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-08 19:48:36.142.
+Test Suite 'HandyToolsUITests.xctest' started at 2026-12-08 19:48:36.148.
+Test Suite 'ToolSmokeTests' started at 2026-12-08 19:48:36.148.
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' started.
+    t =     0.02s Start Test at 2026-12-08 19:48:36.171
