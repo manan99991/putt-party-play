@@ -1,40 +1,40 @@
-2026-12-08 02:57:12.661284+0000 HandyTools[4075:151270] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-08 02:57:12.663237+0000 HandyTools[4075:151270] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 02:57:12.663534+0000 HandyTools[4075:151270] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 02:57:12.665213+0000 HandyTools[4075:151270] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-Test Case '-[HandyToolsTests.SocialPostTests testACoverIsShownFirst]' passed (1.523 seconds).
-Test Case '-[HandyToolsTests.SocialPostTests testAppsWithTheSameNeedsShareOneVersion]' started.
-Test Case '-[HandyToolsTests.SocialPostTests testAppsWithTheSameNeedsShareOneVersion]' passed (0.604 seconds).
-Test Case '-[HandyToolsTests.SocialPostTests testARealClipBecomesTall]' started.
-2026-12-08 02:57:13.965440+0000 HandyTools[4075:126430] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-08 02:57:13.966854+0000 HandyTools[4075:126430] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-08 02:57:14.506866+0000 HandyTools[4075:151269] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-08 02:57:14.507236+0000 HandyTools[4075:151269] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-08 02:57:14.507950+0000 HandyTools[4075:151269] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-08 02:57:14.508945+0000 HandyTools[4075:151269] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 02:57:14.509048+0000 HandyTools[4075:151269] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 02:57:14.510479+0000 HandyTools[4075:151269] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
-2026-12-08 02:57:14.510634+0000 HandyTools[4075:151269] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-08 02:57:14.552485+0000 HandyTools[4075:153863] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
-Test Case '-[HandyToolsTests.SocialPostTests testARealClipBecomesTall]' passed (2.930 seconds).
-Test Case '-[HandyToolsTests.SocialPostTests testCaptionAndLinks]' started.
-Test Case '-[HandyToolsTests.SocialPostTests testCaptionAndLinks]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.SocialPostTests testEveryDestinationIsSetUpRight]' started.
-Test Case '-[HandyToolsTests.SocialPostTests testEveryDestinationIsSetUpRight]' passed (0.047 seconds).
-Test Case '-[HandyToolsTests.SocialPostTests testTallLayoutKeepsTheWholePicture]' started.
-Test Case '-[HandyToolsTests.SocialPostTests testTallLayoutKeepsTheWholePicture]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.SocialPostTests testTheChosenAppsAreCleanAndNeverEmpty]' started.
-Test Case '-[HandyToolsTests.SocialPostTests testTheChosenAppsAreCleanAndNeverEmpty]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.SocialPostTests testThePlanFitsThePlatform]' started.
-Test Case '-[HandyToolsTests.SocialPostTests testThePlanFitsThePlatform]' passed (0.001 seconds).
-Test Suite 'SocialPostTests' passed at 2026-12-08 02:57:16.949.
-	 Executed 8 tests, with 0 failures (0 unexpected) in 5.110 (5.116) seconds
-Test Suite 'SortedTwoRemindersTests' started at 2026-12-08 02:57:16.950.
-Test Case '-[HandyToolsTests.SortedTwoRemindersTests testMonthsAddUpWhatsDue]' started.
-Test Case '-[HandyToolsTests.SortedTwoRemindersTests testMonthsAddUpWhatsDue]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.SortedTwoRemindersTests testThreeDaysBeforeAndAgainOnTheDay]' started.
-Test Case '-[HandyToolsTests.SortedTwoRemindersTests testThreeDaysBeforeAndAgainOnTheDay]' passed (0.004 seconds).
-Test Suite 'SortedTwoRemindersTests' passed at 2026-12-08 02:57:16.962.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.009 (0.012) seconds
-Test Suite 'StampAndNameTests' started at 2026-12-08 02:57:16.962.
-Test Case '-[HandyToolsTests.StampAndNameTests testDateOnlyStampChangesThePageAndKeepsItsSize]' started.
+    t =    21.61s Waiting 30.0s for "tool-record" Button to exist
+    t =    22.67s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-record" Button`
+    t =    22.67s         Checking existence of `"tool-record" Button`
+    t =    23.19s Checking existence of `"tool-record" Button`
+    t =    23.26s Find the "tool-record" Button
+    t =    24.57s Tap "tool-record" Button
+    t =    24.57s     Wait for com.tenzy.toolkit to idle
+    t =    24.57s     Find the "tool-record" Button
+    t =    24.61s     Check for interrupting elements affecting "tool-record" Button
+    t =    24.69s     Synthesize event
+    t =    25.03s     Wait for com.tenzy.toolkit to idle
+    t =    25.05s Checking existence of `"funny-kind-scratch" Button`
+    t =    27.13s Checking existence of `"funny-kind-scratch" Button`
+    t =    29.17s Checking existence of `"funny-kind-scratch" Button`
+    t =    29.26s Waiting 30.0s for "funny-make" Button to exist
+    t =    30.30s     Checking `Expect predicate `existsNoRetry == 1` for object "funny-make" Button`
+    t =    30.30s         Checking existence of `"funny-make" Button`
+    t =    30.37s Checking existence of `"funny-make" Button`
+    t =    30.42s Find the "funny-make" Button
+    t =    31.50s Tap "funny-make" Button
+    t =    31.51s     Wait for com.tenzy.toolkit to idle
+    t =    31.51s     Find the "funny-make" Button
+    t =    31.56s     Check for interrupting elements affecting "funny-make" Button
+    t =    31.67s     Synthesize event
+    t =    31.98s     Wait for com.tenzy.toolkit to idle
+    t =    32.11s Checking existence of `"funny-result" Any`
+WAIT|-[CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]|0 s and still waiting
+    t =    42.69s Checking existence of `"funny-result" Any`
+WAIT|-[CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]|found after 10 s
+    t =    42.80s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]' passed (43.229 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]' started.
+    t =     0.00s Start Test at 2026-12-08 03:07:08.512
+    t =     0.08s Set Up
+    t =     0.09s Open com.tenzy.toolkit
+    t =     0.09s     Launch com.tenzy.toolkit
+    t =     0.09s         Terminate com.tenzy.toolkit:76389
+2026-12-08 03:07:10.665 xcodebuild[2853:14643] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 03:07:10.667 xcodebuild[2853:14643] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     3.91s         Setting up automation session
