@@ -1,40 +1,40 @@
-    t =    72.43s Find the "fx-tab-music" Button
-    t =    73.56s Tap "fx-tab-music" Button
-    t =    73.56s     Wait for com.tenzy.toolkit to idle
-    t =    73.56s     Find the "fx-tab-music" Button
-    t =    73.61s     Check for interrupting elements affecting "fx-tab-music" Button
-    t =    73.70s     Synthesize event
-    t =    73.78s         Scroll element to visible
-    t =    73.79s         Find the "fx-tab-music" Button
-    t =    73.86s         Computed hit point {214.25, 533.99301147460938} after scrolling to visible
-    t =    74.17s     Wait for com.tenzy.toolkit to idle
-    t =    74.19s Waiting 4.0s for "fx-music-synth-party" Button to exist
-    t =    75.22s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-music-synth-party" Button`
-    t =    75.22s         Checking existence of `"fx-music-synth-party" Button`
-    t =    75.33s Checking existence of `"fx-music-synth-party" Button`
-    t =    75.44s Checking existence of `"fx-music-synth-party" Button`
-    t =    75.51s Find the "fx-music-synth-party" Button
-    t =    76.59s Tap "fx-music-synth-party" Button
-    t =    76.59s     Wait for com.tenzy.toolkit to idle
-    t =    76.60s     Find the "fx-music-synth-party" Button
-    t =    76.64s     Check for interrupting elements affecting "fx-music-synth-party" Button
-    t =    76.72s     Synthesize event
-    t =    77.03s     Wait for com.tenzy.toolkit to idle
-<unknown>:0: warning: -[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost] : [Internal] Thread running at User-interactive quality-of-service class waiting on a lower QoS thread running at Utility quality-of-service class. Investigate ways to avoid priority inversions
-    t =    77.41s Waiting 10.0s for "fx-music-mix" Slider to exist
-    t =    78.45s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-music-mix" Slider`
-    t =    78.45s         Checking existence of `"fx-music-mix" Slider`
-    t =    78.53s Checking existence of `"fx-music-file" Button`
-    t =    78.59s Waiting 4.0s for "fx-tab-background" Button to exist
-    t =    79.66s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-tab-background" Button`
-    t =    79.66s         Checking existence of `"fx-tab-background" Button`
-    t =    79.70s Checking existence of `"fx-tab-background" Button`
-    t =    79.74s Checking existence of `"fx-tab-background" Button`
-    t =    79.78s Find the "fx-tab-background" Button
-    t =    80.85s Tap "fx-tab-background" Button
-    t =    80.85s     Wait for com.tenzy.toolkit to idle
-    t =    80.86s     Find the "fx-tab-background" Button
-    t =    80.89s     Check for interrupting elements affecting "fx-tab-background" Button
-    t =    80.99s     Synthesize event
-    t =    81.33s     Wait for com.tenzy.toolkit to idle
-    t =    81.35s Waiting 10.0s for "fx-background-photo" Any to exist
+    t =   104.25s     Wait for com.tenzy.toolkit to idle
+    t =   110.35s Checking existence of `Button (First Match)`
+    t =   110.42s Find the Button (First Match)
+    t =   110.50s Tap "BackButton" Button
+    t =   110.50s     Wait for com.tenzy.toolkit to idle
+    t =   110.50s     Find the "BackButton" Button
+    t =   110.56s     Check for interrupting elements affecting "BackButton" Button
+    t =   110.77s     Synthesize event
+    t =   111.12s     Wait for com.tenzy.toolkit to idle
+    t =   112.52s Checking existence of `Button (First Match)`
+    t =   112.54s Find the Button (First Match)
+    t =   112.60s Tap "BackButton" Button
+    t =   112.60s     Wait for com.tenzy.toolkit to idle
+    t =   112.60s     Find the "BackButton" Button
+    t =   112.62s     Check for interrupting elements affecting "BackButton" Button
+    t =   112.70s     Synthesize event
+    t =   113.00s     Wait for com.tenzy.toolkit to idle
+<unknown>:0: warning: -[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp] : [Internal] Thread running at User-initiated quality-of-service class waiting on a lower QoS thread running at Default quality-of-service class. Investigate ways to avoid priority inversions
+    t =   114.38s Tear Down
+Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' passed (115.110 seconds).
+Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' started.
+    t =     0.00s Start Test at 2026-12-08 19:53:11.261
+    t =     0.12s Set Up
+    t =     0.13s Open com.tenzy.toolkit
+    t =     0.13s     Launch com.tenzy.toolkit
+    t =     0.13s         Terminate com.tenzy.toolkit:99375
+2026-12-08 19:53:12.461 xcodebuild[3057:15767] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 19:53:12.469 xcodebuild[3057:15767] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     4.30s         Setting up automation session
+    t =    16.34s         Wait for com.tenzy.toolkit to idle
+    t =    25.21s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    25.21s Waiting 90.0s for "What would you like to do?" StaticText to exist
+    t =    26.25s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    26.25s         Checking existence of `"What would you like to do?" StaticText`
+    t =    31.97s Terminate com.tenzy.toolkit:3652
+    t =    32.99s Open com.tenzy.toolkit
+    t =    32.99s     Launch com.tenzy.toolkit
+2026-12-08 19:53:44.265 xcodebuild[3057:15767] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 19:53:44.265 xcodebuild[3057:15767] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    46.16s         Setting up automation session
