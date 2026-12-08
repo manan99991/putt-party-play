@@ -1,40 +1,40 @@
-2026-12-08 08:23:25.828012+0000 HandyTools[6795:26828] [] CVPixelBufferCreate returned err -6680. width 1280, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-08 08:23:25.953091+0000 HandyTools[6795:26828] [] CVPixelBufferCreate returned err -6680. width 1280, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-08 08:23:26.053943+0000 HandyTools[6795:26828] [] CVPixelBufferCreate returned err -6680. width 1280, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-08 08:23:26.145522+0000 HandyTools[6795:26828] [] CVPixelBufferCreate returned err -6680. width 1280, height 1600, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-08 08:23:26.220891+0000 HandyTools[6795:26828] [] CVPixelBufferCreate returned err -6680. width 1120, height 1400, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-08 08:23:26.287945+0000 HandyTools[6795:26828] [] CVPixelBufferCreate returned err -6680. width 1120, height 1400, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-08 08:23:26.361175+0000 HandyTools[6795:26828] [] CVPixelBufferCreate returned err -6680. width 1120, height 1400, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-08 08:23:26.415199+0000 HandyTools[6795:26828] [] CVPixelBufferCreate returned err -6680. width 960, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-08 08:23:26.473450+0000 HandyTools[6795:26828] [] CVPixelBufferCreate returned err -6680. width 960, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-08 08:23:26.512024+0000 HandyTools[6795:26828] [] CVPixelBufferCreate returned err -6680. width 960, height 1200, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-08 08:23:26.542781+0000 HandyTools[6795:26828] [] CVPixelBufferCreate returned err -6680. width 800, height 1000, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-08 08:23:26.577653+0000 HandyTools[6795:26828] [] CVPixelBufferCreate returned err -6680. width 800, height 1000, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-08 08:23:26.611331+0000 HandyTools[6795:26828] [] CVPixelBufferCreate returned err -6680. width 800, height 1000, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-Test Case '-[HandyToolsTests.EngineTests testScanPDFUnderLimitKeepsTextLayer]' passed (13.161 seconds).
-Test Case '-[HandyToolsTests.EngineTests testScanRotationKeepsStampsAndInkInPlace]' started.
-Test Case '-[HandyToolsTests.EngineTests testScanRotationKeepsStampsAndInkInPlace]' passed (0.009 seconds).
-Test Case '-[HandyToolsTests.EngineTests testScanSplitRangesAndEveryPage]' started.
-Test Case '-[HandyToolsTests.EngineTests testScanSplitRangesAndEveryPage]' passed (0.044 seconds).
-Test Case '-[HandyToolsTests.EngineTests testSceneComposerSpeaksConcretely]' started.
-2026-12-08 08:23:28.736756+0000 HandyTools[6795:142416] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
-2026-12-08 08:23:28.738013+0000 HandyTools[6795:145415] [UAFAssetManager] Failed to grant sandbox extension: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
-Test Case '-[HandyToolsTests.EngineTests testSceneComposerSpeaksConcretely]' passed (2.044 seconds).
-Test Case '-[HandyToolsTests.EngineTests testScrubberBlocksPixelsAndDropsMetadata]' started.
-2026-12-08 08:23:28.886800+0000 HandyTools[6795:26828] [] CVPixelBufferCreate returned err -6680. width 400, height 300, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-Test Case '-[HandyToolsTests.EngineTests testScrubberBlocksPixelsAndDropsMetadata]' passed (0.131 seconds).
-Test Case '-[HandyToolsTests.EngineTests testScrubberClassifiesPersonalTextForAutoHiding]' started.
-Test Case '-[HandyToolsTests.EngineTests testScrubberClassifiesPersonalTextForAutoHiding]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.EngineTests testSearchRanksTheObviousToolFirst]' started.
-Test Case '-[HandyToolsTests.EngineTests testSearchRanksTheObviousToolFirst]' passed (0.350 seconds).
-Test Case '-[HandyToolsTests.EngineTests testSensorMathConversions]' started.
-Test Case '-[HandyToolsTests.EngineTests testSensorMathConversions]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.EngineTests testShutterLabelNeverTrapsOnInvalidExposure]' started.
-Test Case '-[HandyToolsTests.EngineTests testShutterLabelNeverTrapsOnInvalidExposure]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.EngineTests testSignPDFStampsAndKeepsOriginalText]' started.
-Test Case '-[HandyToolsTests.EngineTests testSignPDFStampsAndKeepsOriginalText]' passed (0.031 seconds).
-Test Case '-[HandyToolsTests.EngineTests testSizeParserHandlesMultipacksAndJunk]' started.
-Test Case '-[HandyToolsTests.EngineTests testSizeParserHandlesMultipacksAndJunk]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.EngineTests testSizeTargetImageIsFastAndOffMainForBigPhoto]' started.
-Test Case '-[HandyToolsTests.EngineTests testSizeTargetImageIsFastAndOffMainForBigPhoto]' passed (16.970 seconds).
-Test Case '-[HandyToolsTests.EngineTests testSizeTargetImageLandsUnderLimit]' started.
+2026-12-08 08:33:17.042107+0000 HandyTools[6795:188248] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 08:33:17.119201+0000 HandyTools[6795:188186] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 08:33:18.369576+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 08:33:18.369839+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 08:33:20.108721+0000 HandyTools[6795:188186] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 08:33:20.547011+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 08:33:20.548419+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 08:33:22.937638+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 08:33:22.938254+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 08:33:24.932716+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 08:33:24.933259+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 08:33:26.254069+0000 HandyTools[6795:192878] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 08:33:26.340313+0000 HandyTools[6795:188186] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 08:33:26.421902+0000 HandyTools[6795:189994] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 08:33:28.906118+0000 HandyTools[6795:188328] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 08:33:29.293782+0000 HandyTools[6795:188328] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 08:33:33.935444+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 08:33:33.936745+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 08:33:35.187275+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 08:33:35.188098+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 08:33:37.100920+0000 HandyTools[6795:169852] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 08:33:37.201947+0000 HandyTools[6795:169852] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 08:33:37.206501+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 08:33:37.206743+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 08:33:37.400429+0000 HandyTools[6795:189994] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 08:33:38.580659+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 08:33:38.582204+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 08:33:39.513253+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 08:33:39.518398+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 08:33:40.836404+0000 HandyTools[6795:169852] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 08:33:40.872139+0000 HandyTools[6795:169852] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 08:33:40.992157+0000 HandyTools[6795:188328] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 08:33:41.225659+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 08:33:41.226567+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 08:33:41.463652+0000 HandyTools[6795:169852] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 08:33:41.511586+0000 HandyTools[6795:192878] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 08:33:43.314176+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 08:33:43.314492+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 08:33:46.222132+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 08:33:46.222608+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
