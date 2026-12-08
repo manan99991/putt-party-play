@@ -1,1 +1,64 @@
-(no log file produced)
+[07:26:45]: [33mGet started using a Gemfile for fastlane https://docs.fastlane.tools/getting-started/ios/setup/#use-a-gemfile[0m
+[07:26:45]: fastlane 2.242.0 (Ruby 3.3.8, gem)
+[07:26:46]: [32m------------------------------[0m
+[07:26:46]: [32m--- Step: default_platform ---[0m
+[07:26:46]: [32m------------------------------[0m
+[07:26:46]: [32mDriving the lane 'android listing' 🚀[0m
+[07:26:46]: [32m--------------------[0m
+[07:26:46]: [32m--- Step: supply ---[0m
+[07:26:46]: [32m--------------------[0m
+
++------------------------------------------------------------------------------------------------------+
+|                                      [32mSummary for supply 2.242.0[0m                                      |
++------------------------------------+-----------------------------------------------------------------+
+| track                              | internal                                                        |
+| skip_upload_apk                    | true                                                            |
+| skip_upload_aab                    | true                                                            |
+| skip_upload_metadata               | false                                                           |
+| skip_upload_changelogs             | false                                                           |
+| skip_upload_images                 | false                                                           |
+| skip_upload_screenshots            | false                                                           |
+| changes_not_sent_for_review        | true                                                            |
+| version_code                       | 378                                                             |
+| release_status                     | completed                                                       |
+| package_name                       | com.tenzy.toolkit                                               |
+| metadata_path                      | ./fastlane/metadata/android                                     |
+| json_key                           | /home/runner/work/putt-party-play/putt-party-play/play-key.json |
+| sync_image_upload                  | false                                                           |
+| track_promote_release_status       | completed                                                       |
+| track_promote_force                | false                                                           |
+| validate_only                      | false                                                           |
+| check_superseded_tracks            | false                                                           |
+| timeout                            | 300                                                             |
+| deactivate_on_promote              | true                                                            |
+| rescue_changes_not_sent_for_review | true                                                            |
+| ack_bundle_installation_warning    | false                                                           |
++------------------------------------+-----------------------------------------------------------------+
+
+[07:26:47]: Preparing uploads for language 'en-US'...
+[07:26:47]: ⬆️ Uploading image file ./fastlane/metadata/android/en-US/images/featureGraphic.png...
+[07:26:50]: ⬆️ Uploading image file ./fastlane/metadata/android/en-US/images/icon.png...
+[07:26:52]: ⬆️  Uploading screenshot ./fastlane/metadata/android/en-US/images/phoneScreenshots/01_fileviewer.png...
+[07:26:54]: ⬆️  Uploading screenshot ./fastlane/metadata/android/en-US/images/phoneScreenshots/02_docs.png...
+[07:26:56]: ⬆️  Uploading screenshot ./fastlane/metadata/android/en-US/images/phoneScreenshots/03_converter.png...
+[07:26:58]: ⬆️  Uploading screenshot ./fastlane/metadata/android/en-US/images/phoneScreenshots/04_scrubber.png...
+[07:27:01]: ⬆️  Uploading screenshot ./fastlane/metadata/android/en-US/images/phoneScreenshots/05_media.png...
+[07:27:03]: ⬆️  Uploading screenshot ./fastlane/metadata/android/en-US/images/phoneScreenshots/06_cleanup.png...
+[07:27:05]: ⬆️  Uploading screenshot ./fastlane/metadata/android/en-US/images/phoneScreenshots/07_instruments.png...
+[07:27:08]: ⬆️  Uploading screenshot ./fastlane/metadata/android/en-US/images/phoneScreenshots/08_safety.png...
+[07:27:10]: Updating changelog for '378' and language 'en-US' to default changelog...
+[07:27:10]: Uploaded all items for language 'en-US'... (23.4262026 secs)
+[07:27:11]: Uploading all changes to Google Play...
+[07:27:14]: [32mSuccessfully finished the upload to Google Play[0m
+[07:27:14]: [32mListing pushed and release 378 rolled out to internal testers[0m
+
++---------------------------------------+
+|           [32mfastlane summary[0m            |
++------+------------------+-------------+
+| Step | Action           | Time (in s) |
++------+------------------+-------------+
+| 1    | default_platform | 0           |
+| 2    | supply           | 28          |
++------+------------------+-------------+
+
+[07:27:14]: [32mfastlane.tools finished successfully 🎉[0m
