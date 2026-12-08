@@ -1,40 +1,40 @@
-    t =   572.50s Find the "chevron.left" Button
-    t =   572.64s Find the "chevron.left" Button
-    t =   572.68s Checking existence of `Button (Element at index 1)`
-    t =   572.71s Find the Button (Element at index 1)
-    t =   572.77s Checking existence of `Button (Element at index 2)`
-    t =   572.81s Find the Button (Element at index 2)
-    t =   572.85s Checking existence of `Button (Element at index 3)`
-    t =   572.89s Find the Button (Element at index 3)
-    t =   572.93s Checking existence of `Button (Element at index 4)`
-    t =   572.96s Find the Button (Element at index 4)
-    t =   573.00s Checking existence of `Button (Element at index 5)`
-    t =   573.05s Find the Button (Element at index 5)
-    t =   573.10s Checking existence of `Button (Element at index 6)`
-    t =   573.13s Find the Button (Element at index 6)
-    t =   573.17s Checking existence of `Button (Element at index 7)`
-    t =   573.22s Find the Button (Element at index 7)
-    t =   573.26s Checking existence of `Button (Element at index 8)`
-    t =   573.30s Find the Button (Element at index 8)
-    t =   573.35s Checking existence of `Button (Element at index 9)`
-    t =   573.39s Find the Button (Element at index 9)
-    t =   573.43s Checking existence of `Button (Element at index 10)`
-    t =   573.48s Find the Button (Element at index 10)
-    t =   573.51s Checking existence of `Button (Element at index 11)`
-    t =   573.55s Find the Button (Element at index 11)
-    t =   573.60s Checking existence of `Button (Element at index 12)`
-    t =   573.64s Find the Button (Element at index 12)
-    t =   573.69s Find the "chevron.left" Button
-    t =   573.73s Find the "chevron.left" Button
-    t =   573.77s Find the Window (First Match)
-    t =   573.78s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
-    t =   573.85s Checking existence of `Button (Element at index 0)`
-    t =   573.90s Find the Button (Element at index 0)
-    t =   573.96s Find the "chevron.left" Button
-    t =   574.02s Find the "chevron.left" Button
-    t =   574.06s Swipe up Target Application 'com.tenzy.toolkit'
-    t =   574.07s     Wait for com.tenzy.toolkit to idle
-    t =   574.07s     Find the Target Application 'com.tenzy.toolkit'
-    t =   574.10s     Check for interrupting elements affecting "Tenzy" Application
-    t =   574.15s     Synthesize event
-    t =   574.59s     Wait for com.tenzy.toolkit to idle
+    t =  1122.06s Checking existence of `Button (Element at index 0)`
+    t =  1122.12s Find the Button (Element at index 0)
+    t =  1122.20s Find the "chevron.left" Button
+    t =  1122.25s Find the "chevron.left" Button
+    t =  1122.31s Find the "chevron.left" Button
+    t =  1122.35s Checking existence of `"ActivityListView" Other`
+    t =  1122.42s Checking existence of `"ActivityListView" Other`
+    t =  1122.51s Tap "chevron.left" Button[0.50, 0.50]
+    t =  1122.51s     Wait for com.tenzy.toolkit to idle
+    t =  1122.52s     Find the "chevron.left" Button
+    t =  1122.57s     Check for interrupting elements affecting "chevron.left" Button
+    t =  1122.64s     Synthesize event
+    t =  1122.65s         Find the "chevron.left" Button
+    t =  1122.71s         Find the "chevron.left" Button
+    t =  1122.77s         Find the "chevron.left" Button
+    t =  1123.18s     Wait for com.tenzy.toolkit to idle
+    t =  1124.41s Checking existence of `"Leave" Button`
+    t =  1124.48s Checking existence of `"Leave" Button`
+    t =  1124.53s Checking existence of `"Discard" Button`
+    t =  1124.56s Checking existence of `"Discard" Button`
+    t =  1124.61s Checking existence of `"Close" Button`
+    t =  1124.65s Checking existence of `"Close" Button`
+    t =  1124.69s Checking existence of `"Don't Save" Button`
+    t =  1124.73s Checking existence of `"Don't Save" Button`
+    t =  1124.78s Waiting 10.0s for "chevron.left" Button to not exist
+    t =  1125.81s     Checking `Expect predicate `existsNoRetry == 0` for object "chevron.left" Button`
+    t =  1125.81s         Checking existence of `"chevron.left" Button`
+    t =  1125.86s Waiting 10.0s for Any (First Match) to exist
+    t =  1126.88s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =  1126.88s         Checking existence of `Any (First Match)`
+RESULTPAGE run-voice-giant: ok — 1 share button(s), 59s
+    t =  1126.90s Terminate com.tenzy.toolkit:70909
+    t =  1128.13s Tear Down
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages4]' passed (1130.506 seconds).
+Test Suite 'ResultPageTests' passed at 2026-12-08 07:24:33.267.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 2345.821 (2345.861) seconds
+Test Suite 'HandyToolsUITests.xctest' passed at 2026-12-08 07:24:33.274.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 2345.821 (2345.868) seconds
+Test Suite 'Selected tests' passed at 2026-12-08 07:24:33.274.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 2345.821 (2345.870) seconds
