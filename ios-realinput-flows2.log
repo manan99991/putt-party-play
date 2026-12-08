@@ -41,15 +41,15 @@ REALINPUT reel-captions: result (run-result)
 REALINPUT video-minute-email: result (run-result)
 REALINPUT pdf-summary: result (run-result)
 REALINPUT pdf-english: result (run-result)
-REALINPUT pdf-listen: result (run-result)
-<unknown>:0: error: -[HandyToolsUITests.RealInputTests testSecondHalfOfFlowsRunOnRealFiles] : Failed to terminate com.tenzy.toolkit:35983: Failed to terminate com.tenzy.toolkit:0
-Test Case '-[HandyToolsUITests.RealInputTests testSecondHalfOfFlowsRunOnRealFiles]' failed (1583.611 seconds).
-	 Executed 1 test, with 1 failure (0 unexpected) in 1583.611 (1583.641) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 1583.611 (1583.650) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 1583.611 (1583.654) seconds
+REALINPUT pdf-listen: STILL WORKING after 150 s
+REALINPUT page-listen: result (run-steplog)
+REALINPUT whiteboard-email: result (run-result)
+REALINPUT chat-scam: result (run-result)
+REALINPUT rewrite-clear: result (run-result)
+REALINPUT signature-contact: result (run-result)
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/RealInputTests.swift:86: error: -[HandyToolsUITests.RealInputTests testSecondHalfOfFlowsRunOnRealFiles] : XCTAssertTrue failed - Never finished: pdf-listen
+Test Case '-[HandyToolsUITests.RealInputTests testSecondHalfOfFlowsRunOnRealFiles]' failed (1808.585 seconds).
+	 Executed 1 test, with 1 failure (0 unexpected) in 1808.585 (1808.627) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 1808.585 (1808.641) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 1808.585 (1808.644) seconds
 ** TEST EXECUTE FAILED **
-SLOW| main thread busy at 17:06:19 (sample 2): 100% busy in: closure #5 in BuilderView.homeBody.getter | BuilderView.loadForYou() | static ForYou.gather(now:cal:) | static DailyBrief.gather(for:cal:)
-HANG| main thread stuck at 17:06:26 (sample 3): 100% busy in: closure #5 in BuilderView.homeBody.getter | BuilderView.loadForYou() | static ForYou.gather(now:cal:) | static DailyBrief.gather(for:cal:)
-SLOW| main thread busy at 17:07:57 (sample 5): 100% busy in: closure #1 in closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:) | static Reader.bestVoice(forLanguage:)
-HANG| main thread stuck at 17:08:30 (sample 6): 100% busy in: closure #1 in closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:) | static Reader.bestVoice(forLanguage:)
-HANG| main thread stuck at 17:11:27 (sample 7): 100% busy in: closure #1 in closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:) | static Reader.bestVoice(forLanguage:)
