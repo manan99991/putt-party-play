@@ -4,106 +4,106 @@ DIAG| celebrate after swipe 1: Share sheet in tree=false
 DIAG| celebrate after swipe 2: Share sheet in tree=false
 DIAG| celebrate after swipe 3: Share sheet in tree=false
 DIAG| celebrate after the scroll rests: Share sheet in tree=false
-RESULTPAGE celebrate: ok — 0 share button(s), 90s
+RESULTPAGE celebrate: ok — 0 share button(s), 87s
 DIAG| animate step 3 start: Share sheet in tree=false
 DIAG| animate after swipe 1: Share sheet in tree=false
 DIAG| animate after swipe 2: Share sheet in tree=false
 DIAG| animate after swipe 3: Share sheet in tree=false
 DIAG| animate after the scroll rests: Share sheet in tree=false
-RESULTPAGE animate: ok — 0 share button(s), 68s
+RESULTPAGE animate: ok — 0 share button(s), 67s
 DIAG| collage step 3 start: Share sheet in tree=false
 DIAG| collage after swipe 1: Share sheet in tree=false
 DIAG| collage after swipe 2: Share sheet in tree=false
 DIAG| collage after swipe 3: Share sheet in tree=false
 DIAG| collage after the scroll rests: Share sheet in tree=false
-RESULTPAGE collage: ok — 0 share button(s), 74s
+RESULTPAGE collage: ok — 0 share button(s), 70s
 DIAG| faceemoji step 3 start: Share sheet in tree=false
 DIAG| faceemoji after swipe 1: Share sheet in tree=false
 DIAG| faceemoji after swipe 2: Share sheet in tree=false
 DIAG| faceemoji after swipe 3: Share sheet in tree=false
 DIAG| faceemoji after the scroll rests: Share sheet in tree=false
-RESULTPAGE faceemoji: ok — 0 share button(s), 67s
+RESULTPAGE faceemoji: ok — 0 share button(s), 65s
 DIAG| comicstrip step 3 start: Share sheet in tree=false
 DIAG| comicstrip after swipe 1: Share sheet in tree=false
 DIAG| comicstrip after swipe 2: Share sheet in tree=false
 DIAG| comicstrip after swipe 3: Share sheet in tree=false
 DIAG| comicstrip after the scroll rests: Share sheet in tree=false
-RESULTPAGE comicstrip: ok — 0 share button(s), 65s
+RESULTPAGE comicstrip: ok — 0 share button(s), 123s
 DIAG| sticker step 3 start: Share sheet in tree=false
 DIAG| sticker after swipe 1: Share sheet in tree=false
 DIAG| sticker after swipe 2: Share sheet in tree=false
 DIAG| sticker after swipe 3: Share sheet in tree=false
 DIAG| sticker after the scroll rests: Share sheet in tree=false
-RESULTPAGE sticker: ok — 0 share button(s), 61s
+RESULTPAGE sticker: ok — 0 share button(s), 68s
 DIAG| audioconvert step 3 start: Share sheet in tree=false
 DIAG| audioconvert after swipe 1: Share sheet in tree=false
 DIAG| audioconvert after swipe 2: Share sheet in tree=false
 DIAG| audioconvert after swipe 3: Share sheet in tree=false
 DIAG| audioconvert after the scroll rests: Share sheet in tree=false
-RESULTPAGE audioconvert: ok — 0 share button(s), 65s
+RESULTPAGE audioconvert: ok — 0 share button(s), 66s
 DIAG| audiocompress step 3 start: Share sheet in tree=false
 DIAG| audiocompress after swipe 1: Share sheet in tree=false
 DIAG| audiocompress after swipe 2: Share sheet in tree=false
 DIAG| audiocompress after swipe 3: Share sheet in tree=false
 DIAG| audiocompress after the scroll rests: Share sheet in tree=false
-RESULTPAGE audiocompress: ok — 0 share button(s), 60s
+RESULTPAGE audiocompress: ok — 0 share button(s), 72s
 DIAG| ringtone step 3 start: Share sheet in tree=false
 DIAG| ringtone after swipe 1: Share sheet in tree=false
 DIAG| ringtone after swipe 2: Share sheet in tree=false
 DIAG| ringtone after swipe 3: Share sheet in tree=false
 DIAG| ringtone after the scroll rests: Share sheet in tree=false
-RESULTPAGE ringtone: ok — 0 share button(s), 79s
+RESULTPAGE ringtone: ok — 0 share button(s), 67s
 DIAG| audioedit step 3 start: Share sheet in tree=false
 DIAG| audioedit after swipe 1: Share sheet in tree=false
 DIAG| audioedit after swipe 2: Share sheet in tree=false
 DIAG| audioedit after swipe 3: Share sheet in tree=false
 DIAG| audioedit after the scroll rests: Share sheet in tree=false
-RESULTPAGE audioedit: ok — 0 share button(s), 70s
+RESULTPAGE audioedit: ok — 0 share button(s), 59s
 DIAG| audiomix step 3 start: Share sheet in tree=false
 DIAG| audiomix after swipe 1: Share sheet in tree=false
 DIAG| audiomix after swipe 2: Share sheet in tree=false
 DIAG| audiomix after swipe 3: Share sheet in tree=false
 DIAG| audiomix after the scroll rests: Share sheet in tree=false
-RESULTPAGE audiomix: ok — 0 share button(s), 65s
+RESULTPAGE audiomix: ok — 0 share button(s), 61s
 DIAG| audiotags step 3 start: Share sheet in tree=false
 DIAG| audiotags after swipe 1: Share sheet in tree=false
 DIAG| audiotags after swipe 2: Share sheet in tree=false
 DIAG| audiotags after swipe 3: Share sheet in tree=false
 DIAG| audiotags after the scroll rests: Share sheet in tree=false
-RESULTPAGE audiotags: ok — 0 share button(s), 64s
+RESULTPAGE audiotags: ok — 0 share button(s), 65s
 DIAG| audioclean step 3 start: Share sheet in tree=false
 DIAG| audioclean after swipe 1: Share sheet in tree=false
 DIAG| audioclean after swipe 2: Share sheet in tree=false
 DIAG| audioclean after swipe 3: Share sheet in tree=false
 DIAG| audioclean after the scroll rests: Share sheet in tree=false
-RESULTPAGE audioclean: ok — 0 share button(s), 118s
+RESULTPAGE audioclean: ok — 0 share button(s), 59s
 DIAG| meetingnotes step 3 start: Share sheet in tree=false
 DIAG| meetingnotes after swipe 1: Share sheet in tree=false
 DIAG| meetingnotes after swipe 2: Share sheet in tree=false
 DIAG| meetingnotes after swipe 3: Share sheet in tree=false
 DIAG| meetingnotes after the scroll rests: Share sheet in tree=false
-RESULTPAGE meetingnotes: ok — 0 share button(s), 89s
+RESULTPAGE meetingnotes: ok — 0 share button(s), 59s
 DIAG| soundboard step 3 start: Share sheet in tree=false
 DIAG| soundboard after swipe 1: Share sheet in tree=false
 DIAG| soundboard after swipe 2: Share sheet in tree=false
 DIAG| soundboard after swipe 3: Share sheet in tree=false
 DIAG| soundboard after the scroll rests: Share sheet in tree=false
-RESULTPAGE soundboard: ok — 0 share button(s), 62s
+RESULTPAGE soundboard: ok — 0 share button(s), 60s
 DIAG| translate step 3 start: Share sheet in tree=false
 DIAG| translate after swipe 1: Share sheet in tree=false
 DIAG| translate after swipe 2: Share sheet in tree=false
 DIAG| translate after swipe 3: Share sheet in tree=false
 DIAG| translate after the scroll rests: Share sheet in tree=false
-RESULTPAGE translate: ok — 0 share button(s), 66s
+RESULTPAGE translate: ok — 0 share button(s), 58s
 DIAG| voicenotes step 3 start: Share sheet in tree=false
 DIAG| voicenotes after swipe 1: Share sheet in tree=false
 DIAG| voicenotes after swipe 2: Share sheet in tree=false
 DIAG| voicenotes after swipe 3: Share sheet in tree=false
 DIAG| voicenotes after the scroll rests: Share sheet in tree=false
-RESULTPAGE voicenotes: ok — 0 share button(s), 68s
-Test Case '-[HandyToolsUITests.ResultPageTests testToolPages3]' passed (1298.839 seconds).
+RESULTPAGE voicenotes: ok — 0 share button(s), 64s
+Test Case '-[HandyToolsUITests.ResultPageTests testToolPages3]' passed (1227.878 seconds).
 Test Case '-[HandyToolsUITests.ResultPageTests testToolPages4]' started.
-DIAG| shield share sheet still up after ✕ at (9.0, 457.66666666666674, 384.0, 376.9999999999999) hittable=true pageButtonHittable=false; its buttons: []
+DIAG| shield share sheet still up after ✕ at (9.0, 460.66666666666674, 384.0, 376.9999999999999) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| shield step 3 start: Share sheet in tree=false
 DIAG| shield after swipe 1: Share sheet in tree=false
 DIAG| shield after swipe 2: Share sheet in tree=false
@@ -115,13 +115,13 @@ DIAG| contacts after swipe 1: Share sheet in tree=false
 DIAG| contacts after swipe 2: Share sheet in tree=false
 DIAG| contacts after swipe 3: Share sheet in tree=false
 DIAG| contacts after the scroll rests: Share sheet in tree=false
-RESULTPAGE contacts: ok — 0 share button(s), 71s
+RESULTPAGE contacts: ok — 0 share button(s), 65s
 DIAG| light step 3 start: Share sheet in tree=false
 DIAG| light after swipe 1: Share sheet in tree=false
 DIAG| light after swipe 2: Share sheet in tree=false
 DIAG| light after swipe 3: Share sheet in tree=false
 DIAG| light after the scroll rests: Share sheet in tree=false
-RESULTPAGE light: ok — 0 share button(s), 71s
+RESULTPAGE light: ok — 0 share button(s), 82s
 DIAG| measure step 3 start: Share sheet in tree=false
 DIAG| measure after swipe 1: Share sheet in tree=false
 DIAG| measure after swipe 2: Share sheet in tree=false
@@ -133,82 +133,83 @@ DIAG| gpsdash after swipe 1: Share sheet in tree=false
 DIAG| gpsdash after swipe 2: Share sheet in tree=false
 DIAG| gpsdash after swipe 3: Share sheet in tree=false
 DIAG| gpsdash after the scroll rests: Share sheet in tree=false
-RESULTPAGE gpsdash: ok — 0 share button(s), 71s
+RESULTPAGE gpsdash: ok — 0 share button(s), 69s
 DIAG| audiolab step 3 start: Share sheet in tree=false
 DIAG| audiolab after swipe 1: Share sheet in tree=false
 DIAG| audiolab after swipe 2: Share sheet in tree=false
 DIAG| audiolab after swipe 3: Share sheet in tree=false
 DIAG| audiolab after the scroll rests: Share sheet in tree=false
-RESULTPAGE audiolab: ok — 0 share button(s), 74s
+RESULTPAGE audiolab: ok — 0 share button(s), 63s
 DIAG| rest step 3 start: Share sheet in tree=false
 DIAG| rest after swipe 1: Share sheet in tree=false
 DIAG| rest after swipe 2: Share sheet in tree=false
 DIAG| rest after swipe 3: Share sheet in tree=false
 DIAG| rest after the scroll rests: Share sheet in tree=false
-RESULTPAGE rest: ok — 0 share button(s), 93s
+RESULTPAGE rest: ok — 0 share button(s), 86s
 DIAG| seeread step 3 start: Share sheet in tree=false
 DIAG| seeread after swipe 1: Share sheet in tree=false
 DIAG| seeread after swipe 2: Share sheet in tree=false
 DIAG| seeread after swipe 3: Share sheet in tree=false
 DIAG| seeread after the scroll rests: Share sheet in tree=false
-RESULTPAGE seeread: ok — 0 share button(s), 71s
+RESULTPAGE seeread: ok — 0 share button(s), 65s
 DIAG| colorvision step 3 start: Share sheet in tree=false
 DIAG| colorvision after swipe 1: Share sheet in tree=false
 DIAG| colorvision after swipe 2: Share sheet in tree=false
 DIAG| colorvision after swipe 3: Share sheet in tree=false
 DIAG| colorvision after the scroll rests: Share sheet in tree=false
-RESULTPAGE colorvision: ok — 0 share button(s), 67s
+RESULTPAGE colorvision: ok — 0 share button(s), 79s
 DIAG| fileviewer step 3 start: Share sheet in tree=false
 DIAG| fileviewer after swipe 1: Share sheet in tree=false
 DIAG| fileviewer after swipe 2: Share sheet in tree=false
 DIAG| fileviewer after swipe 3: Share sheet in tree=false
 DIAG| fileviewer after the scroll rests: Share sheet in tree=false
-RESULTPAGE fileviewer: ok — 0 share button(s), 58s
+RESULTPAGE fileviewer: ok — 0 share button(s), 76s
 DIAG| pricecheck step 3 start: Share sheet in tree=false
 DIAG| pricecheck after swipe 1: Share sheet in tree=false
 DIAG| pricecheck after swipe 2: Share sheet in tree=false
 DIAG| pricecheck after swipe 3: Share sheet in tree=false
 DIAG| pricecheck after the scroll rests: Share sheet in tree=false
-RESULTPAGE pricecheck: ok — 0 share button(s), 64s
+RESULTPAGE pricecheck: ok — 0 share button(s), 67s
 DIAG| vault step 3 start: Share sheet in tree=false
 DIAG| vault after swipe 1: Share sheet in tree=false
 DIAG| vault after swipe 2: Share sheet in tree=false
 DIAG| vault after swipe 3: Share sheet in tree=false
 DIAG| vault after the scroll rests: Share sheet in tree=false
-RESULTPAGE vault: ok — 0 share button(s), 57s
+RESULTPAGE vault: ok — 0 share button(s), 63s
 DIAG| speechnotes step 3 start: Share sheet in tree=false
 DIAG| speechnotes after swipe 1: Share sheet in tree=false
 DIAG| speechnotes after swipe 2: Share sheet in tree=false
 DIAG| speechnotes after swipe 3: Share sheet in tree=false
 DIAG| speechnotes after the scroll rests: Share sheet in tree=false
-RESULTPAGE speechnotes: ok — 0 share button(s), 57s
+RESULTPAGE speechnotes: ok — 0 share button(s), 59s
 DIAG| audiostudio step 3 start: Share sheet in tree=false
 DIAG| audiostudio after swipe 1: Share sheet in tree=false
 DIAG| audiostudio after swipe 2: Share sheet in tree=false
 DIAG| audiostudio after swipe 3: Share sheet in tree=false
 DIAG| audiostudio after the scroll rests: Share sheet in tree=false
-RESULTPAGE audiostudio: ok — 0 share button(s), 60s
+RESULTPAGE audiostudio: ok — 0 share button(s), 64s
 DIAG| invoice step 3 start: Share sheet in tree=false
 DIAG| invoice after swipe 1: Share sheet in tree=false
 DIAG| invoice after swipe 2: Share sheet in tree=false
 DIAG| invoice after swipe 3: Share sheet in tree=false
 DIAG| invoice after the scroll rests: Share sheet in tree=false
-RESULTPAGE invoice: ok — 0 share button(s), 62s
+RESULTPAGE invoice: ok — 0 share button(s), 68s
 DIAG| mileage step 3 start: Share sheet in tree=false
 DIAG| mileage after swipe 1: Share sheet in tree=false
 DIAG| mileage after swipe 2: Share sheet in tree=false
 DIAG| mileage after swipe 3: Share sheet in tree=false
 DIAG| mileage after the scroll rests: Share sheet in tree=false
-RESULTPAGE mileage: ok — 0 share button(s), 61s
+RESULTPAGE mileage: ok — 0 share button(s), 65s
 DIAG| pricelist step 3 start: Share sheet in tree=false
 DIAG| pricelist after swipe 1: Share sheet in tree=false
 DIAG| pricelist after swipe 2: Share sheet in tree=false
 DIAG| pricelist after swipe 3: Share sheet in tree=false
 DIAG| pricelist after the scroll rests: Share sheet in tree=false
-RESULTPAGE pricelist: ok — 0 share button(s), 73s
-Test Case '-[HandyToolsUITests.ResultPageTests testToolPages4]' passed (1211.759 seconds).
-	 Executed 2 tests, with 0 failures (0 unexpected) in 2510.598 (2510.633) seconds
-	 Executed 2 tests, with 0 failures (0 unexpected) in 2510.598 (2510.649) seconds
-	 Executed 2 tests, with 0 failures (0 unexpected) in 2510.598 (2510.655) seconds
+RESULTPAGE pricelist: ok — 0 share button(s), 77s
+Test Case '-[HandyToolsUITests.ResultPageTests testToolPages4]' passed (1246.240 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 2474.118 (2474.178) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 2474.118 (2474.185) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 2474.118 (2474.190) seconds
 ** TEST EXECUTE SUCCEEDED **
-SLOW| main thread busy at 06:09:30 (sample 1): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance HomeView | protocol witness for App.body.getter in conformance TenzyApp | TenzyApp.body.getter | __swift_instantiateConcreteTypeFromMangledNameV2
+SLOW| main thread busy at 10:25:01 (sample 3): 84% busy in: protocol witness for View.body.getter in conformance BuilderView | BuilderView.body.getter | closure #11 in BuilderView.body.getter | closure #1 in FitSteps.body.getter
+SLOW| main thread busy at 10:33:59 (sample 7): 100% busy in: closure #1 in closure #1 in closure #1 in FitSteps.body.getter | protocol witness for View.body.getter in conformance HaveTile | HaveTile.body.getter | closure #1 in HaveTile.body.getter
