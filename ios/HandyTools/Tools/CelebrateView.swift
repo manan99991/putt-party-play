@@ -14,11 +14,12 @@ import UniformTypeIdentifiers
 /// plays with it on; the saved video keeps its sound and finishes even if you leave the app.
 struct CelebrateView: View {
     enum Tab: String, CaseIterable, Identifiable {
-        case vibes, funny, background, music, look, light, motion, texture, sparkle, words, celebrate
+        case vibes, era, funny, background, music, look, light, motion, texture, sparkle, words, celebrate
         var id: String { rawValue }
         var title: String {
             switch self {
             case .vibes: return "Vibes"
+            case .era: return "Time Machine"
             case .look: return "Look"
             case .light: return "Light"
             case .motion: return "Motion"
@@ -34,6 +35,7 @@ struct CelebrateView: View {
         var icon: String {
             switch self {
             case .vibes: return "sparkles"
+            case .era: return "clock.arrow.circlepath"
             case .look: return "camera.filters"
             case .light: return "sun.max.fill"
             case .motion: return "move.3d"
@@ -208,6 +210,7 @@ struct CelebrateView: View {
             Group {
                 switch tab {
                 case .vibes: vibesRow
+                case .era: eraCard
                 case .look: pictures(VideoFX.looks, current: recipe.look) { recipe.look = $0 }
                 case .light: pictures(VideoFX.lights, current: recipe.light) { recipe.light = $0 }
                 case .motion: chips(VideoFX.motions, current: recipe.motion) { recipe.motion = $0; if $0 == "pulse", beats.isEmpty { loadBeats() } }
@@ -316,6 +319,34 @@ struct CelebrateView: View {
                         .buttonStyle(.plain).accessibilityIdentifier("fx-\(tab.rawValue)-\(c.id)")
                 }
             }
+    }
+
+    /// Time Machine: the video as if filmed in another time, each shown on the person's own frame; some take words.
+    private var eraCard: some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            pictures(TimeMachine.eras.map { VideoFX.Choice(id: $0.id, name: $0.name, emoji: $0.emoji) }, current: recipe.era ?? "none") { recipe.era = $0 }
+            if let e = TimeMachine.era(recipe.era), !e.words.isEmpty {
+                Text(L(e.words)).font(HandyFont.bodyStrong)
+                TextField("", text: Binding(get: { recipe.eraText ?? "" }, set: { recipe.eraText = $0 }),
+                          prompt: Text(L(e.fallback)).foregroundStyle(HandyColor.textSecondary))
+                    .textFieldStyle(.roundedBorder).submitLabel(.done)
+                    .accessibilityIdentifier("fx-era-text").accessibilityLabel(L(e.words))
+            }
+            Text(L(eraNote(recipe.era))).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func eraNote(_ id: String?) -> String {
+        switch id ?? "none" {
+        case "silent": return "Black and white, a flickering projector, scratches and dust — and it plays faster, like the real thing. Starts with your title card."
+        case "western": return "An old sepia print with worn edges. The last moment freezes into a WANTED poster."
+        case "technicolor": return "The rich, candy colours of a 1950s picture."
+        case "homemovie": return "Faded warm colours, the rounded corners of a home projector, and light leaking in."
+        case "vhs": return "Tracking lines, colours bleeding, PLAY ▶ and a date stamp, like a tape from 1987."
+        case "news": return "A red BREAKING NEWS banner, your words on the ticker and a LIVE sign."
+        case "doc": return "A film grade, wide-screen bars and your name on screen."
+        default: return "Send your video back in time. Pick an era."
+        }
     }
 
     private func chips(_ list: [VideoFX.Choice], current: String, set: @escaping (String) -> Void) -> some View {
@@ -822,6 +853,8 @@ struct CelebrateView: View {
             for c in VideoFX.looks { add("look-\(c.id)") { r in r.look = c.id; r.light = "none"; r.motion = "none"; r.texture = "none"; r.sparkle = "none" } }
         case .light:
             for c in VideoFX.lights { add("light-\(c.id)") { r in r.light = c.id; r.sparkle = "none" } }
+        case .era:
+            for e in TimeMachine.eras { add("era-\(e.id)") { r in r.era = e.id; r.look = "none"; r.light = "none"; r.texture = "none"; r.sparkle = "none" } }
         case .texture:
             for c in VideoFX.textures { add("texture-\(c.id)") { r in r.texture = c.id; r.sparkle = "none" } }
         case .background:
@@ -834,6 +867,8 @@ struct CelebrateView: View {
         let work = jobs
         guard !work.isEmpty else { return }
         let onFaces = t == .funny
+        // An era is shown past the silent film's title card and before the Wild West's freeze.
+        let at = t == .era ? 2.4 : min(1.4, d * 0.4), long = t == .era ? max(d, 8) : d
         thumbTask = Task.detached(priority: .userInitiated) {
             try? await Task.sleep(nanoseconds: 120_000_000)
             // A face effect is judged on the face: the picture is cropped round the main face, so a small person in a
@@ -841,7 +876,7 @@ struct CelebrateView: View {
             let base = onFaces ? (Self.faceCrop(p) ?? p) : p
             for (key, r) in work {
                 if Task.isCancelled { return }
-                let img = VideoFX.still(base, recipe: r, t: min(1.4, d * 0.4), duration: d)
+                let img = VideoFX.still(base, recipe: r, t: at, duration: long)
                 await MainActor.run { if let img { thumbs[key] = img } }
             }
         }
@@ -925,7 +960,7 @@ struct CelebrateView: View {
             }
             // Picture and sound together: the music (and how much of the video's own sound stays) plays in the preview too.
             await MainActor.run { step(0.15) }
-            let built = await VideoSound.build(url, music: r.music, song: r.song, keep: r.keep)
+            let built = await VideoSound.build(url, music: r.music, song: r.song, keep: r.keep, speed: TimeMachine.speed(r.era))
             await MainActor.run { step(0.4) }
             let comp = await VideoFX.composition(for: built.asset, recipe: r, caption: nil, beats: b.isEmpty ? built.beats : b)
             await MainActor.run { step(0.6) }

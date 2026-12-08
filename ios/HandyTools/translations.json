@@ -61748,5 +61748,245 @@
   "ja": "昨日",
   "pt": "Ontem",
   "zh": "昨天"
+ },
+ "Time Machine": {
+  "de": "Zeitmaschine",
+  "es": "Máquina del tiempo",
+  "fr": "Machine à remonter le temps",
+  "hi": "टाइम मशीन",
+  "it": "Macchina del tempo",
+  "ja": "タイムマシン",
+  "pt": "Máquina do tempo",
+  "zh": "时光机"
+ },
+ "1920s silent film": {
+  "de": "Stummfilm der 1920er",
+  "es": "Cine mudo de los años 20",
+  "fr": "Film muet des années 1920",
+  "hi": "1920 के दशक की मूक फ़िल्म",
+  "it": "Film muto anni '20",
+  "ja": "1920年代のサイレント映画",
+  "pt": "Filme mudo dos anos 20",
+  "zh": "1920年代默片"
+ },
+ "Wild West": {
+  "de": "Wilder Westen",
+  "es": "Lejano Oeste",
+  "fr": "Far West",
+  "hi": "वाइल्ड वेस्ट",
+  "it": "Far West",
+  "ja": "西部劇",
+  "pt": "Velho Oeste",
+  "zh": "狂野西部"
+ },
+ "1950s Technicolor": {
+  "de": "Technicolor der 1950er",
+  "es": "Technicolor de los años 50",
+  "fr": "Technicolor des années 1950",
+  "hi": "1950 के दशक का टेक्नीकलर",
+  "it": "Technicolor anni '50",
+  "ja": "1950年代テクニカラー",
+  "pt": "Technicolor dos anos 50",
+  "zh": "1950年代特艺彩色"
+ },
+ "1970s home movie": {
+  "de": "Heimvideo der 1970er",
+  "es": "Película casera de los 70",
+  "fr": "Film de famille des années 1970",
+  "hi": "1970 के दशक की घरेलू फ़िल्म",
+  "it": "Filmino di famiglia anni '70",
+  "ja": "1970年代のホームムービー",
+  "pt": "Filme caseiro dos anos 70",
+  "zh": "1970年代家庭录像"
+ },
+ "1980s VHS": {
+  "de": "VHS der 1980er",
+  "es": "VHS de los 80",
+  "fr": "VHS des années 1980",
+  "hi": "1980 के दशक का VHS",
+  "it": "VHS anni '80",
+  "ja": "1980年代のVHS",
+  "pt": "VHS dos anos 80",
+  "zh": "1980年代录像带"
+ },
+ "Breaking News": {
+  "de": "Eilmeldung",
+  "es": "Última hora",
+  "fr": "Flash spécial",
+  "hi": "ब्रेकिंग न्यूज़",
+  "it": "Ultim'ora",
+  "ja": "速報ニュース",
+  "pt": "Última hora",
+  "zh": "突发新闻"
+ },
+ "Documentary": {
+  "de": "Dokumentarfilm",
+  "es": "Documental",
+  "fr": "Documentaire",
+  "hi": "डॉक्यूमेंट्री",
+  "it": "Documentario",
+  "ja": "ドキュメンタリー",
+  "pt": "Documentário",
+  "zh": "纪录片"
+ },
+ "The title card": {
+  "de": "Die Titelkarte",
+  "es": "El cartel del título",
+  "fr": "Le carton-titre",
+  "hi": "शीर्षक कार्ड",
+  "it": "Il cartello del titolo",
+  "ja": "タイトルカード",
+  "pt": "O cartão de título",
+  "zh": "片头字幕卡"
+ },
+ "The name on the WANTED poster": {
+  "de": "Der Name auf dem WANTED-Plakat",
+  "es": "El nombre en el cartel de SE BUSCA",
+  "fr": "Le nom sur l'affiche WANTED",
+  "hi": "WANTED पोस्टर पर नाम",
+  "it": "Il nome sul manifesto WANTED",
+  "ja": "手配書に載せる名前",
+  "pt": "O nome no cartaz de PROCURADO",
+  "zh": "通缉令上的名字"
+ },
+ "The news ticker": {
+  "de": "Das Nachrichtenband",
+  "es": "La cinta de noticias",
+  "fr": "Le bandeau défilant",
+  "hi": "न्यूज़ टिकर",
+  "it": "Il rullo delle notizie",
+  "ja": "ニューステロップ",
+  "pt": "A faixa de notícias",
+  "zh": "新闻滚动条"
+ },
+ "The name on screen": {
+  "de": "Der eingeblendete Name",
+  "es": "El nombre en pantalla",
+  "fr": "Le nom à l'écran",
+  "hi": "स्क्रीन पर नाम",
+  "it": "Il nome in sovrimpressione",
+  "ja": "画面に出す名前",
+  "pt": "O nome no ecrã",
+  "zh": "屏幕上的名字"
+ },
+ "A Picture in One Reel": {
+  "de": "Ein Film in einer Rolle",
+  "es": "Una película en un rollo",
+  "fr": "Un film en une bobine",
+  "hi": "एक रील की फ़िल्म",
+  "it": "Un film in una bobina",
+  "ja": "一巻の映画",
+  "pt": "Um filme numa bobina",
+  "zh": "一卷胶片的电影"
+ },
+ "The Kid": {
+  "de": "Der Kleine",
+  "es": "El Chico",
+  "fr": "Le Kid",
+  "hi": "द किड",
+  "it": "Il Ragazzo",
+  "ja": "ザ・キッド",
+  "pt": "O Miúdo",
+  "zh": "小子"
+ },
+ "Local legend does it again": {
+  "de": "Lokale Legende schlägt wieder zu",
+  "es": "La leyenda local lo vuelve a hacer",
+  "fr": "La légende locale remet ça",
+  "hi": "स्थानीय दिग्गज ने फिर कर दिखाया",
+  "it": "La leggenda locale colpisce ancora",
+  "ja": "地元の伝説がまたやった",
+  "pt": "A lenda local volta a atacar",
+  "zh": "本地传奇再创佳绩"
+ },
+ "A remarkable life": {
+  "de": "Ein bemerkenswertes Leben",
+  "es": "Una vida extraordinaria",
+  "fr": "Une vie remarquable",
+  "hi": "एक असाधारण जीवन",
+  "it": "Una vita straordinaria",
+  "ja": "驚くべき人生",
+  "pt": "Uma vida extraordinária",
+  "zh": "非凡人生"
+ },
+ "Black and white, a flickering projector, scratches and dust — and it plays faster, like the real thing. Starts with your title card.": {
+  "de": "Schwarzweiß, flackernder Projektor, Kratzer und Staub – und es läuft schneller, wie damals. Beginnt mit deiner Titelkarte.",
+  "es": "Blanco y negro, proyector parpadeante, rayas y polvo, y se reproduce más rápido, como de verdad. Empieza con tu cartel de título.",
+  "fr": "Noir et blanc, projecteur qui scintille, rayures et poussière — et ça défile plus vite, comme à l'époque. Commence par ton carton-titre.",
+  "hi": "ब्लैक एंड व्हाइट, टिमटिमाता प्रोजेक्टर, खरोंचें और धूल — और यह असली की तरह तेज़ चलता है। आपके शीर्षक कार्ड से शुरू होता है।",
+  "it": "Bianco e nero, proiettore tremolante, graffi e polvere, e va più veloce, come una volta. Inizia con il tuo cartello del titolo.",
+  "ja": "白黒、ちらつく映写機、傷とほこり。本物のように少し速く再生されます。最初にタイトルカードが出ます。",
+  "pt": "Preto e branco, projetor a tremeluzir, riscos e pó — e passa mais depressa, como antigamente. Começa com o seu cartão de título.",
+  "zh": "黑白画面、闪烁的放映机、划痕和灰尘——而且像真的一样播放得更快。以你的片头字幕卡开场。"
+ },
+ "An old sepia print with worn edges. The last moment freezes into a WANTED poster.": {
+  "de": "Ein alter Sepia-Abzug mit abgenutzten Rändern. Der letzte Moment friert zu einem WANTED-Plakat ein.",
+  "es": "Una vieja copia en sepia con los bordes gastados. El último momento se congela en un cartel de SE BUSCA.",
+  "fr": "Un vieux tirage sépia aux bords usés. Le dernier instant se fige en affiche WANTED.",
+  "hi": "घिसे किनारों वाला पुराना सीपिया प्रिंट। आख़िरी पल WANTED पोस्टर में थम जाता है।",
+  "it": "Una vecchia stampa seppia dai bordi consumati. L'ultimo istante si ferma in un manifesto WANTED.",
+  "ja": "縁のすり切れた古いセピア写真。最後の瞬間が手配書になって止まります。",
+  "pt": "Uma velha cópia em sépia com as margens gastas. O último momento congela num cartaz de PROCURADO.",
+  "zh": "边缘磨损的老旧棕褐色照片。最后一刻定格成一张通缉令。"
+ },
+ "The rich, candy colours of a 1950s picture.": {
+  "de": "Die satten, bonbonbunten Farben eines Films der 1950er.",
+  "es": "Los colores intensos y de caramelo de una película de los 50.",
+  "fr": "Les couleurs riches et acidulées d'un film des années 1950.",
+  "hi": "1950 के दशक की फ़िल्म जैसे गहरे, चटक रंग।",
+  "it": "I colori ricchi e caramellati di un film degli anni '50.",
+  "ja": "1950年代の映画のような、こってりしたキャンディカラー。",
+  "pt": "As cores ricas e açucaradas de um filme dos anos 50.",
+  "zh": "1950年代电影浓郁如糖果般的色彩。"
+ },
+ "Faded warm colours, the rounded corners of a home projector, and light leaking in.": {
+  "de": "Verblasste warme Farben, die runden Ecken eines Heimprojektors und einfallendes Licht.",
+  "es": "Colores cálidos desvaídos, las esquinas redondeadas de un proyector casero y luz que se cuela.",
+  "fr": "Des couleurs chaudes passées, les coins arrondis d'un projecteur de salon et de la lumière qui s'infiltre.",
+  "hi": "फीके गर्म रंग, घरेलू प्रोजेक्टर के गोल कोने, और अंदर आती रोशनी।",
+  "it": "Colori caldi sbiaditi, gli angoli arrotondati di un proiettore di casa e luce che filtra.",
+  "ja": "色あせた温かい色、家庭用映写機の丸い角、差し込む光。",
+  "pt": "Cores quentes desbotadas, os cantos redondos de um projetor caseiro e luz a entrar.",
+  "zh": "褪色的暖色调、家用放映机的圆角，还有漏进来的光。"
+ },
+ "Tracking lines, colours bleeding, PLAY ▶ and a date stamp, like a tape from 1987.": {
+  "de": "Spurlinien, verlaufende Farben, PLAY ▶ und ein Datumsstempel – wie ein Band von 1987.",
+  "es": "Líneas de tracking, colores corridos, PLAY ▶ y fecha, como una cinta de 1987.",
+  "fr": "Lignes de tracking, couleurs qui bavent, PLAY ▶ et la date, comme une cassette de 1987.",
+  "hi": "ट्रैकिंग लाइनें, फैलते रंग, PLAY ▶ और तारीख़ की मोहर — 1987 के टेप जैसा।",
+  "it": "Linee di tracking, colori che sbavano, PLAY ▶ e la data, come una cassetta del 1987.",
+  "ja": "トラッキングノイズ、にじむ色、PLAY ▶ と日付表示。1987年のテープのよう。",
+  "pt": "Linhas de tracking, cores a escorrer, PLAY ▶ e a data, como uma cassete de 1987.",
+  "zh": "跟踪线、渗色、PLAY ▶ 和日期戳，就像1987年的录像带。"
+ },
+ "A red BREAKING NEWS banner, your words on the ticker and a LIVE sign.": {
+  "de": "Ein rotes BREAKING-NEWS-Banner, deine Worte im Laufband und ein LIVE-Zeichen.",
+  "es": "Un rótulo rojo de BREAKING NEWS, tus palabras en la cinta y un letrero de LIVE.",
+  "fr": "Un bandeau rouge BREAKING NEWS, tes mots qui défilent et un logo LIVE.",
+  "hi": "लाल BREAKING NEWS बैनर, टिकर पर आपके शब्द और LIVE का निशान।",
+  "it": "Un banner rosso BREAKING NEWS, le tue parole sul rullo e la scritta LIVE.",
+  "ja": "赤い BREAKING NEWS の帯、テロップにあなたの言葉、そして LIVE マーク。",
+  "pt": "Uma faixa vermelha de BREAKING NEWS, as suas palavras a passar e um sinal LIVE.",
+  "zh": "红色 BREAKING NEWS 横幅、滚动条上的你的文字，以及 LIVE 标志。"
+ },
+ "A film grade, wide-screen bars and your name on screen.": {
+  "de": "Ein Kino-Look, Breitbild-Balken und dein Name im Bild.",
+  "es": "Un etalonaje de cine, bandas de pantalla ancha y tu nombre en pantalla.",
+  "fr": "Un étalonnage ciné, des bandes cinémascope et ton nom à l'écran.",
+  "hi": "फ़िल्मी रंग, वाइड-स्क्रीन पट्टियाँ और स्क्रीन पर आपका नाम।",
+  "it": "Una color correction da film, bande widescreen e il tuo nome in sovrimpressione.",
+  "ja": "映画のような色調、ワイドスクリーンの黒帯、画面に名前。",
+  "pt": "Uma grade de cinema, barras de ecrã panorâmico e o seu nome no ecrã.",
+  "zh": "电影级调色、宽银幕黑边，以及屏幕上的名字。"
+ },
+ "Send your video back in time. Pick an era.": {
+  "de": "Schick dein Video zurück in die Zeit. Wähle eine Epoche.",
+  "es": "Envía tu vídeo al pasado. Elige una época.",
+  "fr": "Renvoie ta vidéo dans le passé. Choisis une époque.",
+  "hi": "अपने वीडियो को समय में पीछे भेजें। एक दौर चुनें।",
+  "it": "Manda il tuo video indietro nel tempo. Scegli un'epoca.",
+  "ja": "動画を過去に送りましょう。時代を選んでください。",
+  "pt": "Envie o seu vídeo para o passado. Escolha uma época.",
+  "zh": "把你的视频送回过去。选一个年代。"
  }
 }

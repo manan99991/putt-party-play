@@ -38,9 +38,15 @@ enum VideoFX {
         var song: URL?
         /// With music on: 0 = just the music … 1 = just the video's own sound.
         var keep = 0.25
+        /// Time Machine (8 Dec): the video as if filmed in another time — "silent", "western", "technicolor", "homemovie",
+        /// "vhs", "news", "doc" (Engines/TimeMachine.swift). Optional so drafts saved before it still open.
+        var era: String?
+        /// The person's words for the era: the title card, the WANTED name, the news ticker, the name on screen.
+        var eraText: String?
 
         var isPlain: Bool {
             look == "none" && light == "none" && motion == "none" && texture == "none" && sparkle == "none" && background == "none" && funny == "none" && music == "original"
+                && (era ?? "none") == "none"
         }
     }
 
@@ -307,8 +313,11 @@ enum VideoFX {
         /// Loaded only when the recipe has a face effect or a new background.
         let engine: FaceEngine?
         let lock = NSLock()
+        /// The Time Machine era's own colour, cards and frozen frame.
+        let era: TimeMachine.Kit?
         init(_ r: Recipe) {
             recipe = r
+            era = TimeMachine.Kit(r)
             engine = (r.funny != "none" || r.background != "none") ? FaceEngine() : nil
             backdrop = r.background == "photo" ? r.backdrop.flatMap { CIImage(contentsOf: $0, options: [.applyOrientationProperty: true]) } : nil
             cube = r.look == "none" ? nil : CIFilter(name: "CIColorCubeWithColorSpace", parameters: [
@@ -336,13 +345,13 @@ enum VideoFX {
         return Celebrate.Theme(id: "fx-" + id, name: id, emoji: "", greeting: "", months: [], keywords: [], palette: [], layers: layers)
     }
 
-    private static func gradient(_ center: CGPoint, _ radius: CGFloat, _ c: (Double, Double, Double), _ k: Double) -> CIImage? {
+    static func gradient(_ center: CGPoint, _ radius: CGFloat, _ c: (Double, Double, Double), _ k: Double) -> CIImage? {
         CIFilter(name: "CIRadialGradient", parameters: [
             "inputCenter": CIVector(x: center.x, y: center.y), "inputRadius0": 0, "inputRadius1": radius,
             "inputColor0": CIColor(red: c.0 * k, green: c.1 * k, blue: c.2 * k), "inputColor1": CIColor(red: 0, green: 0, blue: 0),
         ])?.outputImage
     }
-    private static func screen(_ top: CIImage?, over img: CIImage) -> CIImage {
+    static func screen(_ top: CIImage?, over img: CIImage) -> CIImage {
         guard let top else { return img }
         return top.applyingFilter("CIScreenBlendMode", parameters: [kCIInputBackgroundImageKey: img])
     }
@@ -581,6 +590,8 @@ enum VideoFX {
             img = black.cropped(to: CGRect(x: 0, y: H - bar, width: W, height: bar)).composited(over: img)
             img = black.cropped(to: CGRect(x: 0, y: 0, width: W, height: bar)).composited(over: img)
         }
+        // Time Machine: the era's colour, film and gate (its cards and banners go on top, last).
+        if let e = kit.era { img = TimeMachine.picture(img, t: t, duration: duration, size: size, kit: e) }
         // Sparkle.
         kit.lock.lock()
         if kit.painter == nil, let th = sparkleTheme(r.sparkle) {
@@ -605,6 +616,7 @@ enum VideoFX {
                     .concatenating(CGAffineTransform(translationX: cx, y: cy)))
             img = placed.composited(over: img)
         }
+        if let e = kit.era { img = TimeMachine.top(img, t: t, duration: duration, size: size, kit: e) }
         return img.cropped(to: rect)
     }
 
@@ -655,7 +667,7 @@ enum VideoFX {
 
     /// Saves the video with the recipe on it — picture and sound — with live progress. nil if the phone couldn't make it.
     static func export(_ source: URL, recipe: Recipe, caption: Celebrate.Caption?) async -> URL? {
-        let built = await VideoSound.build(source, music: recipe.music, song: recipe.song, keep: recipe.keep)
+        let built = await VideoSound.build(source, music: recipe.music, song: recipe.song, keep: recipe.keep, speed: TimeMachine.speed(recipe.era))
         var b = built.beats
         if recipe.motion == "pulse", b.isEmpty { b = await beats(source) }
         guard let comp = await composition(for: built.asset, recipe: recipe, caption: caption, beats: b),
@@ -669,7 +681,7 @@ enum VideoFX {
     /// A quick, smaller copy of the first seconds with the recipe on, for a player that can't run the effects live (the
     /// build machine's simulator fails any video composition in playback; export works). Plays in the preview box.
     static func previewClip(_ source: URL, recipe: Recipe, beats: [Double], seconds: Double = 8) async -> URL? {
-        let built = await VideoSound.build(source, music: recipe.music, song: recipe.song, keep: recipe.keep)
+        let built = await VideoSound.build(source, music: recipe.music, song: recipe.song, keep: recipe.keep, speed: TimeMachine.speed(recipe.era))
         guard let comp = await composition(for: built.asset, recipe: recipe, caption: nil, beats: beats.isEmpty ? built.beats : beats),
               let s = AVAssetExportSession(asset: built.asset, presetName: AVAssetExportPreset1280x720) else { return nil }
         let length = (try? await built.asset.load(.duration)) ?? .zero

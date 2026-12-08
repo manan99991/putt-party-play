@@ -42,29 +42,37 @@ enum VideoSound {
         let problem: String?
     }
 
-    static func build(_ source: URL, music: String, song: URL?, keep: Double) async -> Built {
+    /// `speed` above 1 plays the whole video faster, picture and its own sound (the 1920s silent-film look, Time Machine);
+    /// the music is laid on the faster video's length, so it never speeds up.
+    static func build(_ source: URL, music: String, song: URL?, keep: Double, speed: Double = 1) async -> Built {
         let asset = AVURLAsset(url: source)
-        if music == "original" { return Built(asset: asset, mix: nil, beats: [], problem: nil) }
+        let faster = speed > 1.01
+        if music == "original", !faster { return Built(asset: asset, mix: nil, beats: [], problem: nil) }
         defer { withExtendedLifetime(asset) {} }
         guard let vt = try? await asset.loadTracks(withMediaType: .video).first,
-              let length = try? await asset.load(.duration), length.seconds > 0 else { return Built(asset: asset, mix: nil, beats: [], problem: "The video couldn't be read.") }
+              let full = try? await asset.load(.duration), full.seconds > 0 else { return Built(asset: asset, mix: nil, beats: [], problem: "The video couldn't be read.") }
         let comp = AVMutableComposition()
+        let whole = CMTimeRange(start: .zero, duration: full)
+        let length = faster ? CMTimeMultiplyByFloat64(full, multiplier: 1 / speed) : full
         guard let cv = comp.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid),
-              (try? cv.insertTimeRange(CMTimeRange(start: .zero, duration: length), of: vt, at: .zero)) != nil else {
+              (try? cv.insertTimeRange(whole, of: vt, at: .zero)) != nil else {
             return Built(asset: asset, mix: nil, beats: [], problem: "The video couldn't be read.")
         }
         cv.preferredTransform = (try? await vt.load(.preferredTransform)) ?? .identity
+        if faster { cv.scaleTimeRange(whole, toDuration: length) }
         if music == "none" { return Built(asset: comp, mix: nil, beats: [], problem: nil) }
 
-        let vol = volumes(keep: keep)
+        let vol = music == "original" ? (music: Float(0), video: Float(1)) : volumes(keep: keep)
         var inputs: [AVMutableAudioMixInputParameters] = []
         // The video's own sound, as loud as asked.
         if vol.video > 0.01, let at = try? await asset.loadTracks(withMediaType: .audio).first,
            let ca = comp.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid) {
-            if (try? ca.insertTimeRange(CMTimeRange(start: .zero, duration: length), of: at, at: .zero)) != nil {
+            if (try? ca.insertTimeRange(whole, of: at, at: .zero)) != nil {
+                if faster { ca.scaleTimeRange(whole, toDuration: length) }
                 let p = AVMutableAudioMixInputParameters(track: ca); p.setVolume(vol.video, at: .zero); inputs.append(p)
             } else { comp.removeTrack(ca) }
         }
+        if music == "original" { let mix = AVMutableAudioMix(); mix.inputParameters = inputs; return Built(asset: comp, mix: mix, beats: [], problem: nil) }
         // The music.
         var beats: [Double] = [], songURL = song
         if music.hasPrefix("synth:") {
