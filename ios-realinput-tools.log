@@ -1,16 +1,76 @@
 Test Case '-[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen]' started.
-TOOLINPUT studio: ok 66s
-TOOLINPUT procam: ok 37s
-TOOLINPUT video: ok 36s
-TOOLINPUT formatfix: ok 37s
-TOOLINPUT fitit: ok 35s
-TOOLINPUT scrub: ok 44s
+TOOLINPUT studio: ok 54s
+TOOLINPUT procam: ok 58s
+TOOLINPUT video: ok 41s
+TOOLINPUT formatfix: ok 36s
+TOOLINPUT fitit: ok 38s
+TOOLINPUT scrub: ok 54s
 TOOLINPUT identify: ok 47s
-TOOLINPUT stitch: ok 44s
-TOOLINPUT qrwifi: ok 37s
-<unknown>:0: error: -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen] : Failed to terminate com.tenzy.toolkit:14192: Failed to terminate com.tenzy.toolkit:0
-Test Case '-[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen]' failed (522.956 seconds).
-	 Executed 1 test, with 1 failure (0 unexpected) in 522.956 (522.977) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 522.956 (522.987) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 522.956 (522.989) seconds
-** TEST EXECUTE FAILED **
+TOOLINPUT stitch: ok 39s
+TOOLINPUT qrwifi: ok 39s
+TOOLINPUT cleaner: ok 38s
+TOOLINPUT scan: ok 37s
+TOOLINPUT datagrab: ok 38s
+TOOLINPUT pdfredact: ok 34s
+TOOLINPUT sorted: ok 37s
+TOOLINPUT memory: ok 36s
+TOOLINPUT warranty: ok 86s
+TOOLINPUT textstudio: ok 86s
+TOOLINPUT thinking: ok 49s
+TOOLINPUT medreminder: ok 41s
+TOOLINPUT pricewatch: ok 34s
+TOOLINPUT planner: ok 37s
+TOOLINPUT brief: ok 37s
+TOOLINPUT daydiary: ok 43s
+TOOLINPUT untangle: ok 36s
+TOOLINPUT menu: ok 44s
+TOOLINPUT cards: ok 34s
+TOOLINPUT pdfannotate: ok 40s
+TOOLINPUT pdfconvert: ok 54s
+TOOLINPUT pdfpages: ok 43s
+TOOLINPUT pdfsign: ok 33s
+TOOLINPUT pdfprotect: ok 37s
+TOOLINPUT pdfsearchable: ok 34s
+TOOLINPUT pdfform: ok 36s
+TOOLINPUT zipmaker: ok 34s
+TOOLINPUT celebrate: ok 35s
+TOOLINPUT animate: ok 35s
+TOOLINPUT collage: ok 37s
+TOOLINPUT faceemoji: ok 35s
+TOOLINPUT comicstrip: ok 34s
+TOOLINPUT sticker: ok 35s
+TOOLINPUT audioconvert: ok 35s
+TOOLINPUT audiocompress: ok 37s
+TOOLINPUT ringtone: ok 38s
+TOOLINPUT audioedit: ok 42s
+TOOLINPUT audiomix: ok 35s
+TOOLINPUT audiotags: ok 34s
+TOOLINPUT audioclean: ok 36s
+TOOLINPUT meetingnotes: ok 33s
+TOOLINPUT soundboard: ok 39s
+TOOLINPUT translate: ok 34s
+TOOLINPUT voicenotes: ok 33s
+TOOLINPUT shield: ok 39s
+TOOLINPUT contacts: ok 34s
+TOOLINPUT light: ok 38s
+TOOLINPUT measure: ok 34s
+TOOLINPUT gpsdash: ok 43s
+TOOLINPUT audiolab: ok 35s
+TOOLINPUT rest: ok 47s
+TOOLINPUT seeread: ok 45s
+TOOLINPUT colorvision: ok 52s
+TOOLINPUT fileviewer: ok 35s
+TOOLINPUT pricecheck: ok 37s
+TOOLINPUT vault: ok 39s
+TOOLINPUT speechnotes: ok 34s
+TOOLINPUT audiostudio: ok 36s
+TOOLINPUT invoice: ok 36s
+TOOLINPUT mileage: ok 34s
+TOOLINPUT pricelist: ok 35s
+Test Case '-[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen]' passed (2882.677 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 2882.677 (2882.727) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 2882.677 (2882.739) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 2882.677 (2882.740) seconds
+** TEST EXECUTE SUCCEEDED **
+SLOW| main thread busy at 09:36:43 (sample 2): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance ToolDestination | closure #1 in closure #1 in closure #1 in FitSteps.body.getter | type metadata accessor for ProCameraView | type metadata completion function for ProCameraView
+SLOW| main thread busy at 09:50:55 (sample 6): 100% busy in: protocol witness for View.body.getter in conformance ScamVerdictCard | ScamVerdictCard.body.getter | closure #1 in ScamVerdictCard.body.getter | ScamVerdictCard.reportView(_:)
