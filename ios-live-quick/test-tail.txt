@@ -1,40 +1,40 @@
-    t =    73.24s Find the "fx-tab-music" Button
-    t =    73.30s Find the Window (First Match)
-    t =    73.32s Swipe down Target Application 'com.tenzy.toolkit'
-    t =    73.32s     Wait for com.tenzy.toolkit to idle
-    t =    73.32s     Find the Target Application 'com.tenzy.toolkit'
-    t =    73.38s     Check for interrupting elements affecting "Tenzy" Application
-    t =    73.46s     Synthesize event
-    t =    73.91s     Wait for com.tenzy.toolkit to idle
-    t =    73.91s Checking existence of `"fx-tab-music" Button`
-    t =    73.97s Find the "fx-tab-music" Button
-    t =    74.11s Find the "fx-tab-music" Button
-    t =    74.17s Find the Window (First Match)
-    t =    74.20s Swipe down Target Application 'com.tenzy.toolkit'
-    t =    74.20s     Wait for com.tenzy.toolkit to idle
-    t =    74.20s     Find the Target Application 'com.tenzy.toolkit'
-    t =    74.28s     Check for interrupting elements affecting "Tenzy" Application
-    t =    74.38s     Synthesize event
-    t =    74.81s     Wait for com.tenzy.toolkit to idle
-    t =    74.82s Checking existence of `"fx-tab-music" Button`
-    t =    74.90s Find the "fx-tab-music" Button
-    t =    75.08s Find the "fx-tab-music" Button
-    t =    75.17s Find the Window (First Match)
-    t =    75.20s Swipe down Target Application 'com.tenzy.toolkit'
-    t =    75.20s     Wait for com.tenzy.toolkit to idle
-    t =    75.21s     Find the Target Application 'com.tenzy.toolkit'
-    t =    75.29s     Check for interrupting elements affecting "Tenzy" Application
-    t =    75.38s     Synthesize event
-    t =    75.83s     Wait for com.tenzy.toolkit to idle
-    t =    75.83s Checking existence of `"fx-tab-music" Button`
-    t =    75.88s Find the "fx-tab-music" Button
-    t =    76.06s Find the "fx-tab-music" Button
-    t =    76.18s Find the Window (First Match)
-    t =    76.21s Swipe down Target Application 'com.tenzy.toolkit'
-    t =    76.21s     Wait for com.tenzy.toolkit to idle
-    t =    76.23s     Find the Target Application 'com.tenzy.toolkit'
-    t =    76.33s     Check for interrupting elements affecting "Tenzy" Application
-    t =    76.44s     Synthesize event
-    t =    76.93s     Wait for com.tenzy.toolkit to idle
-    t =    76.94s Checking existence of `"fx-tab-music" Button`
-    t =    76.99s Find the "fx-tab-music" Button
+    t =     0.13s Set Up
+    t =     0.14s Open com.tenzy.toolkit
+    t =     0.14s     Launch com.tenzy.toolkit
+    t =     0.14s         Terminate com.tenzy.toolkit:10890
+2026-12-08 03:27:01.786 xcodebuild[2853:14643] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 03:27:01.786 xcodebuild[2853:14643] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     3.16s         Setting up automation session
+    t =    10.34s         Wait for com.tenzy.toolkit to idle
+    t =    15.59s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    15.59s Waiting 90.0s for "What would you like to do?" StaticText to exist
+    t =    16.63s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    16.64s         Checking existence of `"What would you like to do?" StaticText`
+    t =    21.49s Terminate com.tenzy.toolkit:14928
+    t =    22.58s Open com.tenzy.toolkit
+    t =    22.58s     Launch com.tenzy.toolkit
+2026-12-08 03:27:23.090 xcodebuild[2853:14643] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 03:27:23.090 xcodebuild[2853:14643] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    23.36s         Setting up automation session
+    t =    30.90s         Wait for com.tenzy.toolkit to idle
+    t =    34.19s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    34.19s Waiting 90.0s for "What would you like to do?" StaticText to exist
+    t =    35.25s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    35.25s         Checking existence of `"What would you like to do?" StaticText`
+    t =    40.30s Terminate com.tenzy.toolkit:15719
+    t =    41.32s Open com.tenzy.toolkit
+    t =    41.32s     Launch com.tenzy.toolkit
+2026-12-08 03:27:41.829 xcodebuild[2853:14643] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 03:27:41.829 xcodebuild[2853:14643] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    42.13s         Setting up automation session
+    t =    47.04s         Wait for com.tenzy.toolkit to idle
+    t =    50.04s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    50.05s Waiting 90.0s for "What would you like to do?" StaticText to exist
+    t =    51.10s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    51.10s         Checking existence of `"What would you like to do?" StaticText`
+    t =    55.33s Terminate com.tenzy.toolkit:16451
+    t =    56.34s Open com.tenzy.toolkit
+    t =    56.34s     Launch com.tenzy.toolkit
+2026-12-08 03:27:56.848 xcodebuild[2853:14643] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 03:27:56.849 xcodebuild[2853:14643] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    56.94s         Setting up automation session
