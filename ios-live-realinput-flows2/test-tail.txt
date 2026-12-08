@@ -1,4 +1,3 @@
-    t =  1442.97s Requesting snapshot of accessibility hierarchy for app with pid 31641
     t =  1443.04s Checking existence of `"run-result" Any`
 REALINPUT pdf-english: result (run-result)
     t =  1443.08s Terminate com.tenzy.toolkit:31641
@@ -38,3 +37,4 @@ REALINPUT pdf-english: result (run-result)
     t =  1475.29s Checking existence of `"Allow Full Access" Button`
     t =  1475.32s Checking existence of `"Allow While Using App" Button`
     t =  1475.35s Checking existence of `"run-busy-note" Any`
+    t =  1506.42s Checking existence of `"run-busy-note" Any` (retry 1)
