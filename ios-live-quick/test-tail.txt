@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.PricingTests testThePurchaseTermsSayEverythingAppleRequires]' passed (0.001 seconds).
-Test Suite 'PricingTests' passed at 2026-12-08 11:58:15.031.
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.103 (0.121) seconds
-Test Suite 'PrivatePhotoAccuracyTests' started at 2026-12-08 11:58:15.031.
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreRead]' started.
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PrivatePhotoAccuracyTests.swift:27: -[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreRead] : Test skipped - private photos not decrypted — runs in the accuracy job
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreRead]' skipped (0.005 seconds).
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreUnderstood]' started.
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PrivatePhotoAccuracyTests.swift:27: -[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreUnderstood] : Test skipped - private photos not decrypted — runs in the accuracy job
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreUnderstood]' skipped (0.003 seconds).
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testMenus]' started.
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PrivatePhotoAccuracyTests.swift:27: -[HandyToolsTests.PrivatePhotoAccuracyTests testMenus] : Test skipped - private photos not decrypted — runs in the accuracy job
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testMenus]' skipped (0.002 seconds).
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testPosters]' started.
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PrivatePhotoAccuracyTests.swift:27: -[HandyToolsTests.PrivatePhotoAccuracyTests testPosters] : Test skipped - private photos not decrypted — runs in the accuracy job
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testPosters]' skipped (0.003 seconds).
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testReceipts]' started.
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PrivatePhotoAccuracyTests.swift:27: -[HandyToolsTests.PrivatePhotoAccuracyTests testReceipts] : Test skipped - private photos not decrypted — runs in the accuracy job
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testReceipts]' skipped (0.005 seconds).
-Test Suite 'PrivatePhotoAccuracyTests' passed at 2026-12-08 11:58:15.053.
-	 Executed 5 tests, with 5 tests skipped and 0 failures (0 unexpected) in 0.018 (0.022) seconds
-Test Suite 'ProStepTests' started at 2026-12-08 11:58:15.054.
-Test Case '-[HandyToolsTests.ProStepTests testAToolNeedsProOnlyIfItUsesAProStep]' started.
-Test Case '-[HandyToolsTests.ProStepTests testAToolNeedsProOnlyIfItUsesAProStep]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.ProStepTests testBasicStepsAreFreeAndTheRestArePro]' started.
-Test Case '-[HandyToolsTests.ProStepTests testBasicStepsAreFreeAndTheRestArePro]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.ProStepTests testDescribedToolsGetCleanNames]' started.
-Test Case '-[HandyToolsTests.ProStepTests testDescribedToolsGetCleanNames]' passed (0.017 seconds).
-Test Case '-[HandyToolsTests.ProStepTests testEveryBlockDeliversOrFailsGracefullyNeverDeadEnds]' started.
-2026-12-08 11:58:16.877380+0000 HandyTools[4127:125094] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-08 11:58:17.139425+0000 HandyTools[4127:125094] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-08 11:58:17.549199+0000 HandyTools[4127:125094] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-08 11:58:17.711164+0000 HandyTools[4127:121748] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-08 11:58:26.397858+0000 HandyTools[4127:94759] [] CVPixelBufferCreate returned err -6680. width 900, height 1500, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-08 11:58:28.678973+0000 HandyTools[4127:94759] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
-2026-12-08 11:58:28.680014+0000 HandyTools[4127:94759] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
-2026-12-08 11:58:28.761537+0000 HandyTools[4127:94759] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-08 11:58:28.766115+0000 HandyTools[4127:94759] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-08 11:58:31.524243+0000 HandyTools[4127:127043] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-08 11:58:31.525573+0000 HandyTools[4127:127043] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 12:08:27.459096+0000 HandyTools[4127:173883] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 12:08:27.460644+0000 HandyTools[4127:173883] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 12:08:29.714773+0000 HandyTools[4127:163567] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 12:08:30.113323+0000 HandyTools[4127:163567] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 12:08:30.113629+0000 HandyTools[4127:163567] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 12:08:30.123962+0000 HandyTools[4127:163567] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-08 12:08:30.124078+0000 HandyTools[4127:163567] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-08 12:08:30.135585+0000 HandyTools[4127:163567] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-08 12:08:30.136255+0000 HandyTools[4127:163567] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-08 12:08:30.136354+0000 HandyTools[4127:163567] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-08 12:08:30.136408+0000 HandyTools[4127:163567] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-08 12:08:30.137356+0000 HandyTools[4127:163567] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 12:08:30.139066+0000 HandyTools[4127:163567] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 12:08:30.139160+0000 HandyTools[4127:163567] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 12:08:30.150726+0000 HandyTools[4127:163567] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-08 12:08:30.151770+0000 HandyTools[4127:176199] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-08 12:08:30.151867+0000 HandyTools[4127:176199] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-08 12:08:30.189515+0000 HandyTools[4127:176477] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+2026-12-08 12:08:30.586681+0000 HandyTools[4127:163567] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-08 12:08:33.679925+0000 HandyTools[4127:163567] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-08 12:08:33.680116+0000 HandyTools[4127:163567] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-08 12:08:33.680192+0000 HandyTools[4127:163567] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-08 12:08:33.680235+0000 HandyTools[4127:163567] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-08 12:08:33.691484+0000 HandyTools[4127:163567] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-08 12:08:33.691602+0000 HandyTools[4127:163567] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-08 12:08:33.703792+0000 HandyTools[4127:163567] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-08 12:08:33.703915+0000 HandyTools[4127:163567] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-08 12:08:33.713866+0000 HandyTools[4127:176199] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-08 12:08:33.714050+0000 HandyTools[4127:176199] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-08 12:08:33.714143+0000 HandyTools[4127:176199] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-08 12:08:33.714200+0000 HandyTools[4127:176199] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-08 12:08:33.728467+0000 HandyTools[4127:173883] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:8216
+VIDEOFX|studio-music|0.148 0.149 0.145 0.191 0.276 0.269 0.275 0.253 0.163
+2026-12-08 12:08:33.753841+0000 HandyTools[4127:171990] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 12:08:33.754215+0000 HandyTools[4127:171990] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 12:08:33.754923+0000 HandyTools[4127:171990] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 12:08:33.758219+0000 HandyTools[4127:171990] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 12:08:33.758504+0000 HandyTools[4127:171990] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-08 12:08:33.759274+0000 HandyTools[4127:171990] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-08 12:08:33.784623+0000 HandyTools[4127:176797] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
