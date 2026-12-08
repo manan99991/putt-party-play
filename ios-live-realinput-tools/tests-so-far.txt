@@ -1,1 +1,3 @@
 Test Case '-[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen]' started.
+<unknown>:0: error: -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen] : Failed to terminate com.tenzy.toolkit:14192: Failed to terminate com.tenzy.toolkit:0
+Test Case '-[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen]' failed (522.956 seconds).
