@@ -1,40 +1,40 @@
-    t =    89.34s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-background-photo" Any`
-    t =    89.34s         Checking existence of `"fx-background-photo" Any`
-    t =    89.54s Waiting 4.0s for "celebrate-make" Button to exist
-    t =    90.59s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-make" Button`
-    t =    90.59s         Checking existence of `"celebrate-make" Button`
-    t =    90.73s Checking existence of `"celebrate-make" Button`
-    t =    90.80s Checking existence of `"celebrate-make" Button`
-    t =    90.87s Find the "celebrate-make" Button
-    t =    90.98s Find the "celebrate-make" Button
-    t =    91.12s Find the Window (First Match)
-    t =    91.14s Swipe up Target Application 'com.tenzy.toolkit'
-    t =    91.14s     Wait for com.tenzy.toolkit to idle
-    t =    91.15s     Find the Target Application 'com.tenzy.toolkit'
-    t =    91.22s     Check for interrupting elements affecting "Tenzy" Application
-    t =    91.31s     Synthesize event
-    t =    91.76s     Wait for com.tenzy.toolkit to idle
-    t =    92.47s Checking existence of `"celebrate-make" Button`
-    t =    92.64s Find the "celebrate-make" Button
-    t =    93.86s Tap "celebrate-make" Button
-    t =    93.86s     Wait for com.tenzy.toolkit to idle
-    t =    93.95s     Find the "celebrate-make" Button
-    t =    94.10s     Check for interrupting elements affecting "celebrate-make" Button
-    t =    94.22s     Synthesize event
-    t =    94.58s     Wait for com.tenzy.toolkit to idle
-    t =    94.63s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
-    t =   105.02s Checking existence of `"studio-post" Any`
-    t =   115.29s Checking existence of `"studio-post" Any`
-    t =   125.56s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|31 s and still waiting
-    t =   135.87s Checking existence of `"studio-post" Any`
-    t =   146.14s Checking existence of `"studio-post" Any`
-    t =   156.52s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|62 s and still waiting
-    t =   166.81s Checking existence of `"studio-post" Any`
-    t =   177.03s Checking existence of `"studio-post" Any`
-    t =   187.39s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|93 s and still waiting
-    t =   197.67s Checking existence of `"studio-post" Any`
-    t =   207.99s Checking existence of `"studio-post" Any`
+	 Executed 3 tests, with 0 failures (0 unexpected) in 9.923 (9.947) seconds
+Test Suite 'Animate3DTests' started at 2026-12-08 11:30:42.216.
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
+2026-12-08 11:30:53.798795+0000 HandyTools[4127:19347] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 11:30:53.979920+0000 HandyTools[4127:19347] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|zoomPulse|8.9 s of video in 21.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (31.937 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
+2026-12-08 11:31:26.248131+0000 HandyTools[4127:28642] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 11:31:26.254697+0000 HandyTools[4127:28642] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|crossfade|10.1 s of video in 26.4 s
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (38.535 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
+2026-12-08 11:32:02.605025+0000 HandyTools[4127:19347] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 11:32:02.611596+0000 HandyTools[4127:19347] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|dust|11.2 s of video in 20.3 s
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (30.251 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
+2026-12-08 11:32:25.520620+0000 HandyTools[4127:29458] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 11:32:25.523017+0000 HandyTools[4127:29458] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|glitch|8.9 s of video in 19.5 s
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (22.196 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
+2026-12-08 11:32:49.529169+0000 HandyTools[4127:30200] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 11:32:49.534027+0000 HandyTools[4127:30200] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|heart|10.6 s of video in 26.0 s
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (30.491 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
+2026-12-08 11:33:19.934326+0000 HandyTools[4127:19358] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 11:33:19.939945+0000 HandyTools[4127:19358] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|iris|10.1 s of video in 70.1 s
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (74.483 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
+2026-12-08 11:34:39.271909+0000 HandyTools[4127:19358] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 11:34:39.275516+0000 HandyTools[4127:19358] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|kenBurns|10.1 s of video in 41.1 s
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (50.285 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
+2026-12-08 11:35:43.371042+0000 HandyTools[4127:29113] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-08 11:35:43.373618+0000 HandyTools[4127:29113] [] (Fig) signalled err=-12900 at <>:2705
