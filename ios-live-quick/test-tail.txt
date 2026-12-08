@@ -1,40 +1,40 @@
-    t =   102.84s Checking existence of `Button (First Match)`
-    t =   102.87s Find the Button (First Match)
-    t =   102.95s Tap "BackButton" Button
-    t =   102.95s     Wait for com.tenzy.toolkit to idle
-    t =   102.95s     Find the "BackButton" Button
-    t =   102.99s     Check for interrupting elements affecting "BackButton" Button
-    t =   103.11s     Synthesize event
-    t =   103.45s     Wait for com.tenzy.toolkit to idle
-    t =   104.84s Checking existence of `Button (First Match)`
-    t =   104.87s Find the Button (First Match)
-    t =   104.93s Tap "BackButton" Button
-    t =   104.93s     Wait for com.tenzy.toolkit to idle
-    t =   104.93s     Find the "BackButton" Button
-    t =   104.96s     Check for interrupting elements affecting "BackButton" Button
-    t =   105.06s     Synthesize event
-<unknown>:0: warning: -[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp] : [Internal] Thread running at User-initiated quality-of-service class waiting on a lower QoS thread running at Default quality-of-service class. Investigate ways to avoid priority inversions
-    t =   105.40s     Wait for com.tenzy.toolkit to idle
-    t =   106.84s Tear Down
-Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' passed (107.356 seconds).
-Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' started.
-    t =     0.00s Start Test at 2026-12-07 21:22:27.591
-    t =     0.05s Set Up
-    t =     0.05s Open com.tenzy.toolkit
-    t =     0.05s     Launch com.tenzy.toolkit
-    t =     0.05s         Terminate com.tenzy.toolkit:12812
-2026-12-07 21:22:28.783 xcodebuild[2976:14940] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 21:22:28.783 xcodebuild[2976:14940] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     2.20s         Setting up automation session
-    t =    15.15s         Wait for com.tenzy.toolkit to idle
-    t =    22.22s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    22.23s Waiting 90.0s for "What would you like to do?" StaticText to exist
-    t =    23.31s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
-    t =    23.31s         Checking existence of `"What would you like to do?" StaticText`
-    t =    28.22s Terminate com.tenzy.toolkit:16616
-    t =    29.23s Open com.tenzy.toolkit
-    t =    29.24s     Launch com.tenzy.toolkit
-2026-12-07 21:22:56.878 xcodebuild[2976:14940] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 21:22:56.879 xcodebuild[2976:14940] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    30.39s         Setting up automation session
-    t =    39.46s         Wait for com.tenzy.toolkit to idle
+    t =    58.42s     Check for interrupting elements affecting "run-record-video" Button
+    t =    58.70s     Synthesize event
+    t =    59.22s     Wait for com.tenzy.toolkit to idle
+    t =    59.45s Checking existence of `"run-result" Any`
+WAIT|-[CameraButtonTests testAVideoHelperRunsOnAClipItRecorded]|0 s and still waiting
+    t =    69.87s Checking existence of `"run-result" Any`
+<unknown>:0: warning: -[HandyToolsUITests.CameraButtonTests testAVideoHelperRunsOnAClipItRecorded] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
+WAIT|-[CameraButtonTests testAVideoHelperRunsOnAClipItRecorded]|found after 11 s
+    t =    70.48s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testAVideoHelperRunsOnAClipItRecorded]' passed (71.535 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testBeatReelRecordsAClipAndCutsAReel]' started.
+    t =     0.00s Start Test at 2026-12-08 00:48:01.564
+    t =     0.10s Set Up
+    t =     0.10s Open com.tenzy.toolkit
+    t =     0.10s     Launch com.tenzy.toolkit
+    t =     0.10s         Terminate com.tenzy.toolkit:19984
+2026-12-08 00:48:03.173 xcodebuild[3301:16507] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 00:48:03.174 xcodebuild[3301:16507] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     4.44s         Setting up automation session
+    t =    13.99s         Wait for com.tenzy.toolkit to idle
+    t =    17.70s Waiting 30.0s for "tool-record" Button to exist
+    t =    18.76s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-record" Button`
+    t =    18.76s         Checking existence of `"tool-record" Button`
+    t =    19.20s Checking existence of `"tool-record" Button`
+    t =    19.26s Find the "tool-record" Button
+    t =    20.45s Tap "tool-record" Button
+    t =    20.45s     Wait for com.tenzy.toolkit to idle
+    t =    20.45s     Find the "tool-record" Button
+    t =    20.49s     Check for interrupting elements affecting "tool-record" Button
+    t =    20.55s     Synthesize event
+    t =    20.89s     Wait for com.tenzy.toolkit to idle
+    t =    20.90s Checking existence of `"reel-make" Button`
+    t =    22.98s Checking existence of `"reel-make" Button`
+    t =    25.05s Checking existence of `"reel-make" Button`
+<unknown>:0: warning: -[HandyToolsUITests.CameraButtonTests testBeatReelRecordsAClipAndCutsAReel] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
+    t =    25.12s Waiting 30.0s for "reel-style-party" Button to exist
+    t =    26.17s     Checking `Expect predicate `existsNoRetry == 1` for object "reel-style-party" Button`
+    t =    26.18s         Checking existence of `"reel-style-party" Button`
+    t =    26.27s Checking existence of `"reel-style-party" Button`
+    t =    26.35s Find the "reel-style-party" Button
