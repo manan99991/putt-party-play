@@ -1,40 +1,40 @@
-    t =    83.26s Checking existence of `"trailer-result" Any`
-    t =    93.43s Checking existence of `"trailer-result" Any`
-    t =   103.62s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|62 s and still waiting
-    t =   113.95s Checking existence of `"trailer-result" Any`
-    t =   124.28s Checking existence of `"trailer-result" Any`
-    t =   134.80s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|93 s and still waiting
-    t =   145.34s Checking existence of `"trailer-result" Any`
-    t =   155.69s Checking existence of `"trailer-result" Any`
-    t =   165.89s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|124 s and still waiting
-    t =   176.40s Checking existence of `"trailer-result" Any`
-    t =   186.84s Checking existence of `"trailer-result" Any`
-    t =   197.19s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|155 s and still waiting
-    t =   207.38s Checking existence of `"trailer-result" Any`
-    t =   217.71s Checking existence of `"trailer-result" Any`
-    t =   227.99s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|188 s and still waiting
-    t =   240.07s Checking existence of `"trailer-result" Any`
-    t =   250.29s Checking existence of `"trailer-result" Any`
-    t =   260.64s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|218 s and still waiting
-    t =   270.82s Checking existence of `"trailer-result" Any`
-    t =   280.98s Checking existence of `"trailer-result" Any`
-    t =   291.14s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|249 s and still waiting
-    t =   301.38s Checking existence of `"trailer-result" Any`
-    t =   311.58s Checking existence of `"trailer-result" Any`
-    t =   321.78s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|280 s and still waiting
-    t =   331.89s Checking existence of `"trailer-result" Any`
-    t =   342.10s Checking existence of `"trailer-result" Any`
-    t =   352.20s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|310 s and still waiting
-    t =   362.33s Checking existence of `"trailer-result" Any`
-    t =   372.51s Checking existence of `"trailer-result" Any`
-    t =   382.64s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|341 s and still waiting
+    t =    89.53s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-tab-background" Button`
+    t =    89.53s         Checking existence of `"fx-tab-background" Button`
+    t =    89.60s Checking existence of `"fx-tab-background" Button`
+    t =    89.65s Checking existence of `"fx-tab-background" Button`
+    t =    89.71s Find the "fx-tab-background" Button
+    t =    90.78s Tap "fx-tab-background" Button
+    t =    90.79s     Wait for com.tenzy.toolkit to idle
+    t =    90.80s     Find the "fx-tab-background" Button
+    t =    90.85s     Check for interrupting elements affecting "fx-tab-background" Button
+    t =    90.96s     Synthesize event
+    t =    91.29s     Wait for com.tenzy.toolkit to idle
+    t =    91.33s Waiting 10.0s for "fx-background-photo" Any to exist
+    t =    92.41s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-background-photo" Any`
+    t =    92.41s         Checking existence of `"fx-background-photo" Any`
+    t =    92.70s Waiting 4.0s for "celebrate-make" Button to exist
+    t =    93.79s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-make" Button`
+    t =    93.79s         Checking existence of `"celebrate-make" Button`
+    t =    93.90s Checking existence of `"celebrate-make" Button`
+    t =    94.00s Checking existence of `"celebrate-make" Button`
+    t =    94.10s Find the "celebrate-make" Button
+    t =    94.24s Find the "celebrate-make" Button
+    t =    94.31s Find the Window (First Match)
+    t =    94.32s Swipe up Target Application 'com.tenzy.toolkit'
+    t =    94.32s     Wait for com.tenzy.toolkit to idle
+    t =    94.33s     Find the Target Application 'com.tenzy.toolkit'
+    t =    94.46s     Check for interrupting elements affecting "Tenzy" Application
+    t =    94.71s     Synthesize event
+    t =    95.31s     Wait for com.tenzy.toolkit to idle
+    t =    96.05s Checking existence of `"celebrate-make" Button`
+    t =    96.16s Find the "celebrate-make" Button
+    t =    97.31s Tap "celebrate-make" Button
+    t =    97.31s     Wait for com.tenzy.toolkit to idle
+    t =    97.36s     Find the "celebrate-make" Button
+    t =    97.57s     Check for interrupting elements affecting "celebrate-make" Button
+    t =    97.67s     Synthesize event
+    t =    98.04s     Wait for com.tenzy.toolkit to idle
+    t =    98.07s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
+    t =   108.53s Checking existence of `"studio-post" Any`
+    t =   118.81s Checking existence of `"studio-post" Any`
