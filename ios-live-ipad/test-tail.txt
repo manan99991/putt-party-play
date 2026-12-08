@@ -1,3 +1,19 @@
+    t =    38.83s         Type 'pdf' into "describe-field" TextField
+    t =    38.83s             Wait for com.tenzy.toolkit to idle
+    t =    38.85s             Find the "describe-field" TextField
+    t =    45.03s             Check for interrupting elements affecting "describe-field" TextField
+    t =    45.42s                 Wait for com.apple.springboard to idle
+    t =    45.54s             Synthesize event
+    t =    45.83s             Wait for com.tenzy.toolkit to idle
+    t =    46.15s         Terminate com.tenzy.toolkit:37126
+    t =    49.22s Tear Down
+Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (49.324 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' started.
+    t =     0.00s Start Test at 2026-12-08 19:12:19.139
+    t =     0.06s Set Up
+    t =     0.06s         Open com.tenzy.toolkit
+    t =     0.06s             Launch com.tenzy.toolkit
+2026-12-08 19:12:19.212 xcodebuild[2926:16357] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
 2026-12-08 19:12:19.212 xcodebuild[2926:16357] [MT] IDELaunchParametersSnapshot: no debugger version
     t =     2.72s                 Setting up automation session
     t =    10.22s                 Wait for com.tenzy.toolkit to idle
@@ -22,19 +38,3 @@ Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-08 19:12:49.209.
 	 Executed 11 tests, with 1 failure (0 unexpected) in 1659.029 (1659.115) seconds
 Test Suite 'Selected tests' failed at 2026-12-08 19:12:49.210.
 	 Executed 11 tests, with 1 failure (0 unexpected) in 1659.029 (1659.118) seconds
-2026-12-08 19:18:33.149 xcodebuild[2926:16357] [MT] IDETestOperationsObserverDebug: 2046.221 elapsed -- Testing started completed.
-2026-12-08 19:18:33.149 xcodebuild[2926:16357] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-08 19:18:33.149 xcodebuild[2926:16357] [MT] IDETestOperationsObserverDebug: 2046.225 sec, +2046.225 sec -- end
-
-Test session results, code coverage, and logs:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
-
-Testing failed:
-	Simulator device failed to launch com.tenzy.toolkit.
-
-Failing tests:
-	ToolSmokeTests.testEveryToolOpensWithoutCrashingPart2()
-
-** TEST EXECUTE FAILED **
-
-Testing started
