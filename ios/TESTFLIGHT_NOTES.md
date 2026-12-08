@@ -1,3 +1,13 @@
+# What to try in this TestFlight build (8 Dec)
+
+1. **Video Studio › Time Machine** — pick a clip and try each era: 1920s silent film (title card, sped up), Wild West
+   (ends on a WANTED poster), 1950s Technicolor, 1970s home movie, 1980s VHS (PLAY and date stamp), Breaking News
+   (type your own ticker), Documentary (your name on screen). Save one and play it back.
+2. **Contacts** — delete a contact that syncs from Gmail or iCloud; it stays gone (if the account puts it back, Tenzy deletes it again within a few minutes).
+3. **Drives** — each drive shows Today, Yesterday or its date; older ones sit under "Drives to sort".
+
+---
+
 # What to try in this TestFlight build (7 Dec, build 1796682585)
 
 1. **Smart autoruns › Receipts › Test run** — finishes in well under a minute, even with photos stored in iCloud.

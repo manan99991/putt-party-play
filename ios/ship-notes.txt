@@ -1,2 +1,3 @@
+8 Dec: Video Studio Time Machine (7 eras, iOS + Android); deleted contacts stay deleted; each drive shows its day.
 7 Dec: Animate — every style real 3D (SceneKit), Ken Burns as a 3D photo; Social Video (Post a Video + Make a social video merged); Comic Strip on iOS 27 Image Playground; Read Aloud and Home freeze fixes.
 2 Dec: shipped with Cleaner changes (no alerts while in app, preselected screenshots, No people / People tabs), Done on the right, location arrow released at home.
