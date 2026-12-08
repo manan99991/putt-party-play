@@ -39,15 +39,12 @@ REALINPUT qr-safe: result (run-steplog)
 REALINPUT sign-to-english: result (run-result)
 REALINPUT page-to-pdf: result (run-steplog)
 REALINPUT page-summary: result (run-steplog)
-REALINPUT listen-later: STILL WORKING after 150 s
-REALINPUT pdf-email: result (run-result)
-REALINPUT pdf-join: result (run-result)
-REALINPUT pdf-first-page: result (run-result)
-REALINPUT video-story: result (run-result)
-REALINPUT video-gif: result (run-result)
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/RealInputTests.swift:86: error: -[HandyToolsUITests.RealInputTests testFirstHalfOfFlowsRunOnRealFiles] : XCTAssertTrue failed - Never finished: listen-later
-Test Case '-[HandyToolsUITests.RealInputTests testFirstHalfOfFlowsRunOnRealFiles]' failed (1907.338 seconds).
-	 Executed 1 test, with 1 failure (0 unexpected) in 1907.338 (1907.367) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 1907.338 (1907.373) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 1907.338 (1907.377) seconds
+<unknown>:0: error: -[HandyToolsUITests.RealInputTests testFirstHalfOfFlowsRunOnRealFiles] : Failed to get matching snapshots: Unable to perform work on main run loop, process main thread busy for 30.0s
+Test Case '-[HandyToolsUITests.RealInputTests testFirstHalfOfFlowsRunOnRealFiles]' failed (1644.880 seconds).
+	 Executed 1 test, with 1 failure (0 unexpected) in 1644.880 (1644.961) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 1644.880 (1644.972) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 1644.880 (1644.977) seconds
 ** TEST EXECUTE FAILED **
+SLOW| main thread busy at 09:39:15 (sample 1): 100% busy in: closure #1 in closure #1 in static Deadline.run<A>(_:_:) | closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:)
+HANG| main thread stuck at 09:39:24 (sample 2): 100% busy in: closure #1 in closure #1 in static Deadline.run<A>(_:_:) | closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:)
+HANG| main thread stuck at 09:39:33 (sample 3): 100% busy in: closure #1 in closure #1 in static Deadline.run<A>(_:_:) | closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:)
