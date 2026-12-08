@@ -6,6 +6,8 @@
 set -e
 name=$1; src=$2
 dir=$(mktemp -d)
+# Always delete the temp clone (it can be GBs) — leftovers filled the Mac mini's disk.
+trap 'rm -rf "$dir"' EXIT
 REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}"
 git -C "$dir" init -q
 git -C "$dir" config user.name ci; git -C "$dir" config user.email ci@handytools
