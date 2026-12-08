@@ -61909,16 +61909,6 @@
   "pt": "Uma vida extraordinária",
   "zh": "非凡人生"
  },
- "Black and white, a flickering projector, scratches and dust — and it plays faster, like the real thing. Starts with your title card.": {
-  "de": "Schwarzweiß, flackernder Projektor, Kratzer und Staub – und es läuft schneller, wie damals. Beginnt mit deiner Titelkarte.",
-  "es": "Blanco y negro, proyector parpadeante, rayas y polvo, y se reproduce más rápido, como de verdad. Empieza con tu cartel de título.",
-  "fr": "Noir et blanc, projecteur qui scintille, rayures et poussière — et ça défile plus vite, comme à l'époque. Commence par ton carton-titre.",
-  "hi": "ब्लैक एंड व्हाइट, टिमटिमाता प्रोजेक्टर, खरोंचें और धूल — और यह असली की तरह तेज़ चलता है। आपके शीर्षक कार्ड से शुरू होता है।",
-  "it": "Bianco e nero, proiettore tremolante, graffi e polvere, e va più veloce, come una volta. Inizia con il tuo cartello del titolo.",
-  "ja": "白黒、ちらつく映写機、傷とほこり。本物のように少し速く再生されます。最初にタイトルカードが出ます。",
-  "pt": "Preto e branco, projetor a tremeluzir, riscos e pó — e passa mais depressa, como antigamente. Começa com o seu cartão de título.",
-  "zh": "黑白画面、闪烁的放映机、划痕和灰尘——而且像真的一样播放得更快。以你的片头字幕卡开场。"
- },
  "An old sepia print with worn edges. The last moment freezes into a WANTED poster.": {
   "de": "Ein alter Sepia-Abzug mit abgenutzten Rändern. Der letzte Moment friert zu einem WANTED-Plakat ein.",
   "es": "Una vieja copia en sepia con los bordes gastados. El último momento se congela en un cartel de SE BUSCA.",
@@ -61988,5 +61978,15 @@
   "ja": "動画を過去に送りましょう。時代を選んでください。",
   "pt": "Envie o seu vídeo para o passado. Escolha uma época.",
   "zh": "把你的视频送回过去。选一个年代。"
+ },
+ "Black and white, a flickering projector, scratches and dust. It plays faster and silent, like the real thing — add music if you like. Starts with your title card.": {
+  "de": "Schwarzweiß, flackernder Projektor, Kratzer und Staub. Es läuft schneller und stumm, wie damals – füge Musik hinzu, wenn du magst. Beginnt mit deiner Titelkarte.",
+  "es": "Blanco y negro, proyector parpadeante, rayas y polvo. Se reproduce más rápido y en silencio, como de verdad; añade música si quieres. Empieza con tu cartel de título.",
+  "fr": "Noir et blanc, projecteur qui scintille, rayures et poussière. Ça défile plus vite et sans son, comme à l'époque — ajoute de la musique si tu veux. Commence par ton carton-titre.",
+  "hi": "ब्लैक एंड व्हाइट, टिमटिमाता प्रोजेक्टर, खरोंचें और धूल। यह असली की तरह तेज़ और बिना आवाज़ के चलता है — चाहें तो संगीत जोड़ें। आपके शीर्षक कार्ड से शुरू होता है।",
+  "it": "Bianco e nero, proiettore tremolante, graffi e polvere. Va più veloce e muto, come una volta: aggiungi musica se vuoi. Inizia con il tuo cartello del titolo.",
+  "ja": "白黒、ちらつく映写機、傷とほこり。本物のように少し速く、音なしで再生されます。音楽を付けることもできます。最初にタイトルカードが出ます。",
+  "pt": "Preto e branco, projetor a tremeluzir, riscos e pó. Passa mais depressa e sem som, como antigamente — junte música se quiser. Começa com o seu cartão de título.",
+  "zh": "黑白画面、闪烁的放映机、划痕和灰尘。像真的一样播放得更快且无声——想要的话可以加音乐。以你的片头字幕卡开场。"
  }
 }

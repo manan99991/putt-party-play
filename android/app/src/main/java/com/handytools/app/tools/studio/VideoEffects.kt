@@ -25,6 +25,7 @@ import androidx.media3.effect.OverlayEffect
 import androidx.media3.effect.Presentation
 import androidx.media3.effect.RgbAdjustment
 import androidx.media3.effect.RgbFilter
+import androidx.media3.effect.SpeedChangeEffect
 import androidx.media3.effect.TextureOverlay
 import androidx.media3.transformer.Composition
 import androidx.media3.transformer.EditedMediaItem
@@ -81,9 +82,11 @@ object VideoEffects {
                       /** Their own photo behind them (background "photo"), the sound ("original", "none", "synth:<style>", "file") and
                        *  their own song, and with music on how much of the video's own sound stays (0 just music … 1 just the video). */
                       val backdrop: String? = null, val music: String = "original", val song: String? = null, val keep: Double = 0.25,
-                      val amount: Float = 0.6f) {
+                      val amount: Float = 0.6f,
+                      /** Time Machine (TimeMachine.kt): the era, and the person's words for it (title card, WANTED name, ticker, name). */
+                      val era: String = "none", val eraText: String = "") {
         val isPlain: Boolean get() = look == "none" && light == "none" && motion == "none" && texture == "none" && words.isBlank() &&
-            background == "none" && funny == "none" && music == "original"
+            background == "none" && funny == "none" && music == "original" && era == "none"
     }
 
     // MARK: pure timings (the iPhone's)
@@ -233,6 +236,10 @@ object VideoEffects {
         if (duration <= 0.1) return null
         val (w, h) = size(ctx, uri, if (preview) 960 else 1920)
         val length = if (preview) min(duration, 6.0) else duration
+        // Time Machine: a silent film plays faster (and silent); the cards are timed on the video as it comes out.
+        val speed = TimeMachine.speed(r.era)
+        val shown = length / speed
+        val music = TimeMachine.music(r.era, r.music)
 
         // The beats of its own sound, for the beat punch (a steady beat when there's nothing clear).
         val beats = if (r.motion == "pulse" && r.music.startsWith("synth:")) {
@@ -245,7 +252,7 @@ object VideoEffects {
         } else emptyList()
 
         // The sound first: made as one file so the music (and how much of the video's own sound stays) is exactly what's saved.
-        val sound = VideoSound.build(ctx, uri, r.music, r.song?.let { Uri.parse(it) }, r.keep, length)
+        val sound = VideoSound.build(ctx, uri, music, r.song?.let { Uri.parse(it) }, r.keep, shown)
 
         val item = MediaItem.Builder().setUri(uri).apply {
             if (preview) setClippingConfiguration(MediaItem.ClippingConfiguration.Builder().setEndPositionMs((length * 1000).toLong()).build())
@@ -263,7 +270,10 @@ object VideoEffects {
             if (found != null && r.background != "none") video += PeopleEffect(found, r.background, "none", r.amount, photo)
             if (found != null && r.funny != "none") video += FaceFunEffect(found, r.funny, r.amount)
         }
+        // Faster after the people are followed (they're found on the video's own clock), before everything timed on the new one.
+        if (speed > 1.01) video += SpeedChangeEffect(speed.toFloat())
         video += look(r.look)
+        video += TimeMachine.colour(r.era, r.amount)
         if (r.texture == "vhs") video += HslAdjustment.Builder().adjustSaturation(-12f).build()
         if (r.motion != "none") video += MatrixTransformation { us ->
             val (s, dx, dy) = motion(r.motion, us / 1e6, duration, beats)
@@ -278,6 +288,8 @@ object VideoEffects {
             "vhs" -> layers += BitmapOverlay.createStaticBitmapOverlay(scanLines(w, h))
             "bars" -> layers += BitmapOverlay.createStaticBitmapOverlay(bars(w, h))
         }
+        val era = if (r.era != "none") withContext(Dispatchers.Default) { TimeMachine.layers(ctx, uri, r.era, r.eraText, r.amount, w, h, shown) } else null
+        era?.let { layers += it.film }
         val words = r.words.trim()
         if (words.isNotEmpty()) {
             val pic = withContext(Dispatchers.Default) { wordsPicture(words, w) }
@@ -287,14 +299,15 @@ object VideoEffects {
                 { t -> 0f to (0.68 + wordsMotion(r.wordStyle, t).third * 2).toFloat() },   // near the top, like the iPhone; "lift" raises it
             )
         }
+        era?.let { layers += it.cards }
         if (layers.isNotEmpty()) video += OverlayEffect(ImmutableList.copyOf(layers))
 
-        val edited = EditedMediaItem.Builder(item).setEffects(Effects(emptyList(), video)).setRemoveAudio(r.music != "original").build()
+        val edited = EditedMediaItem.Builder(item).setEffects(Effects(emptyList(), video)).setRemoveAudio(music != "original").build()
         val out = File(File(ctx.cacheDir, "effects").also { it.mkdirs() }, (if (preview) "preview-" else "Tenzy video ") + System.currentTimeMillis() + ".mp4")
         val sequences = mutableListOf(EditedMediaItemSequence(listOf(edited)))
         sound.file?.let { f ->
             val clip = MediaItem.Builder().setUri(Uri.fromFile(f)).setClippingConfiguration(
-                MediaItem.ClippingConfiguration.Builder().setEndPositionMs((length * 1000).toLong()).build()).build()
+                MediaItem.ClippingConfiguration.Builder().setEndPositionMs((shown * 1000).toLong()).build()).build()
             sequences += EditedMediaItemSequence(listOf(EditedMediaItem.Builder(clip).build()))
         }
         val ok = Reels.export(ctx, Composition.Builder(sequences).build(), out) { p -> progress(share + (1 - share) * p) }

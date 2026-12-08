@@ -338,7 +338,7 @@ struct CelebrateView: View {
 
     private func eraNote(_ id: String?) -> String {
         switch id ?? "none" {
-        case "silent": return "Black and white, a flickering projector, scratches and dust — and it plays faster, like the real thing. Starts with your title card."
+        case "silent": return "Black and white, a flickering projector, scratches and dust. It plays faster and silent, like the real thing — add music if you like. Starts with your title card."
         case "western": return "An old sepia print with worn edges. The last moment freezes into a WANTED poster."
         case "technicolor": return "The rich, candy colours of a 1950s picture."
         case "homemovie": return "Faded warm colours, the rounded corners of a home projector, and light leaking in."
@@ -960,7 +960,7 @@ struct CelebrateView: View {
             }
             // Picture and sound together: the music (and how much of the video's own sound stays) plays in the preview too.
             await MainActor.run { step(0.15) }
-            let built = await VideoSound.build(url, music: r.music, song: r.song, keep: r.keep, speed: TimeMachine.speed(r.era))
+            let built = await VideoSound.build(url, music: TimeMachine.music(r.era, r.music), song: r.song, keep: r.keep, speed: TimeMachine.speed(r.era))
             await MainActor.run { step(0.4) }
             let comp = await VideoFX.composition(for: built.asset, recipe: r, caption: nil, beats: b.isEmpty ? built.beats : b)
             await MainActor.run { step(0.6) }

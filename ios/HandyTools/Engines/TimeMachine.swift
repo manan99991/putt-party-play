@@ -32,6 +32,9 @@ enum TimeMachine {
     /// How much faster the whole video plays: silent films ran fast (cranked by hand, shown at sound speed).
     static func speed(_ id: String?) -> Double { id == "silent" ? 1.35 : 1 }
 
+    /// A silent film is silent: the video's own sound goes (music the person picks stays).
+    static func music(_ id: String?, _ music: String) -> String { id == "silent" && music == "original" ? "none" : music }
+
     /// The words that go on the video for this era: the person's, or the era's own when they gave none. "" for none.
     static func text(_ id: String?, _ given: String?) -> String {
         guard let e = era(id), !e.words.isEmpty else { return "" }

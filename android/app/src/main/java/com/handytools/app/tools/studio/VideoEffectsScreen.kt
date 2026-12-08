@@ -151,13 +151,27 @@ fun VideoEffectsScreen() {
         Text("${I18n.t("How much")}: ${I18n.t(strength(recipe.amount))}", style = MaterialTheme.typography.bodyMedium)
         Slider(recipe.amount, { recipe = recipe.copy(amount = it) }, Modifier.fillMaxWidth().testTag("fx-amount"))
 
-        val tabs = listOf("faces" to "Faces", "background" to "Background", "music" to "Music", "look" to "Look", "light" to "Light",
+        val tabs = listOf("era" to "Time Machine", "faces" to "Faces", "background" to "Background", "music" to "Music", "look" to "Look", "light" to "Light",
             "motion" to "Motion", "texture" to "Texture", "words" to "Words")
         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             tabs.forEach { (id, name) -> Box(Modifier.testTag("fx-tab-$id").semantics { selected = tab == id }) { HChip(I18n.t(name), selected = tab == id) { tab = id } } }
         }
         Spacer(Modifier.height(HandyTokens.Space12))
         when (tab) {
+            "era" -> {
+                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    TimeMachine.eras.forEach { e ->
+                        Box(Modifier.testTag("fx-era-${e.id}")) { HChip("${e.emoji} ${I18n.t(e.name)}", selected = recipe.era == e.id) { recipe = recipe.copy(era = e.id) } }
+                    }
+                }
+                TimeMachine.era(recipe.era)?.takeIf { it.words.isNotEmpty() }?.let { e ->
+                    Spacer(Modifier.height(HandyTokens.Space8))
+                    OutlinedTextField(recipe.eraText, { recipe = recipe.copy(eraText = it) }, Modifier.fillMaxWidth().testTag("fx-era-text"), singleLine = true,
+                        label = { Text(I18n.t(e.words)) }, placeholder = { Text(I18n.t(e.fallback)) })
+                }
+                Spacer(Modifier.height(HandyTokens.Space8))
+                Text(I18n.t(TimeMachine.note(recipe.era)), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            }
             "faces" -> {
                 FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Box(Modifier.testTag("fx-funny-none")) { HChip("⚪️ ${I18n.t("Off")}", selected = recipe.funny == "none") { recipe = recipe.copy(funny = "none") } }

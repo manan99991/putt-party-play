@@ -667,7 +667,7 @@ enum VideoFX {
 
     /// Saves the video with the recipe on it — picture and sound — with live progress. nil if the phone couldn't make it.
     static func export(_ source: URL, recipe: Recipe, caption: Celebrate.Caption?) async -> URL? {
-        let built = await VideoSound.build(source, music: recipe.music, song: recipe.song, keep: recipe.keep, speed: TimeMachine.speed(recipe.era))
+        let built = await VideoSound.build(source, music: TimeMachine.music(recipe.era, recipe.music), song: recipe.song, keep: recipe.keep, speed: TimeMachine.speed(recipe.era))
         var b = built.beats
         if recipe.motion == "pulse", b.isEmpty { b = await beats(source) }
         guard let comp = await composition(for: built.asset, recipe: recipe, caption: caption, beats: b),
@@ -681,7 +681,7 @@ enum VideoFX {
     /// A quick, smaller copy of the first seconds with the recipe on, for a player that can't run the effects live (the
     /// build machine's simulator fails any video composition in playback; export works). Plays in the preview box.
     static func previewClip(_ source: URL, recipe: Recipe, beats: [Double], seconds: Double = 8) async -> URL? {
-        let built = await VideoSound.build(source, music: recipe.music, song: recipe.song, keep: recipe.keep, speed: TimeMachine.speed(recipe.era))
+        let built = await VideoSound.build(source, music: TimeMachine.music(recipe.era, recipe.music), song: recipe.song, keep: recipe.keep, speed: TimeMachine.speed(recipe.era))
         guard let comp = await composition(for: built.asset, recipe: recipe, caption: nil, beats: beats.isEmpty ? built.beats : beats),
               let s = AVAssetExportSession(asset: built.asset, presetName: AVAssetExportPreset1280x720) else { return nil }
         let length = (try? await built.asset.load(.duration)) ?? .zero
