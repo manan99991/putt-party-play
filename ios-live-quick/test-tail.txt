@@ -1,40 +1,40 @@
-2026-12-08 08:33:17.042107+0000 HandyTools[6795:188248] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-08 08:33:17.119201+0000 HandyTools[6795:188186] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-08 08:33:18.369576+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 08:33:18.369839+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 08:33:20.108721+0000 HandyTools[6795:188186] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-08 08:33:20.547011+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 08:33:20.548419+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 08:33:22.937638+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 08:33:22.938254+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 08:33:24.932716+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 08:33:24.933259+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 08:33:26.254069+0000 HandyTools[6795:192878] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-08 08:33:26.340313+0000 HandyTools[6795:188186] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-08 08:33:26.421902+0000 HandyTools[6795:189994] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-08 08:33:28.906118+0000 HandyTools[6795:188328] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-08 08:33:29.293782+0000 HandyTools[6795:188328] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-08 08:33:33.935444+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 08:33:33.936745+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 08:33:35.187275+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 08:33:35.188098+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 08:33:37.100920+0000 HandyTools[6795:169852] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-08 08:33:37.201947+0000 HandyTools[6795:169852] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-08 08:33:37.206501+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 08:33:37.206743+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 08:33:37.400429+0000 HandyTools[6795:189994] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-08 08:33:38.580659+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 08:33:38.582204+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 08:33:39.513253+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 08:33:39.518398+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 08:33:40.836404+0000 HandyTools[6795:169852] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-08 08:33:40.872139+0000 HandyTools[6795:169852] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-08 08:33:40.992157+0000 HandyTools[6795:188328] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-08 08:33:41.225659+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 08:33:41.226567+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 08:33:41.463652+0000 HandyTools[6795:169852] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-08 08:33:41.511586+0000 HandyTools[6795:192878] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-08 08:33:43.314176+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 08:33:43.314492+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 08:33:46.222132+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-08 08:33:46.222608+0000 HandyTools[6795:193101] [] (Fig) signalled err=-12900 at <>:1250
+    t =    23.49s     Find the "trailer-title" TextField
+    t =    23.53s     Check for interrupting elements affecting "trailer-title" TextField
+    t =    23.59s     Synthesize event
+    t =    23.90s     Wait for com.tenzy.toolkit to idle
+    t =    27.64s Type 'The Test
+' into "trailer-title" TextField
+    t =    27.64s     Wait for com.tenzy.toolkit to idle
+    t =    27.89s     Find the "trailer-title" TextField
+    t =    28.21s     Check for interrupting elements affecting "trailer-title" TextField
+    t =    28.32s     Synthesize event
+    t =    28.78s     Wait for com.tenzy.toolkit to idle
+    t =    29.14s Waiting 30.0s for "trailer-make" Button to exist
+    t =    30.16s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-make" Button`
+    t =    30.16s         Checking existence of `"trailer-make" Button`
+    t =    30.21s Checking existence of `"trailer-make" Button`
+    t =    30.24s Find the "trailer-make" Button
+    t =    31.31s Tap "trailer-make" Button
+    t =    31.31s     Wait for com.tenzy.toolkit to idle
+    t =    31.31s     Find the "trailer-make" Button
+    t =    31.36s     Check for interrupting elements affecting "trailer-make" Button
+    t =    31.42s     Synthesize event
+    t =    31.73s     Wait for com.tenzy.toolkit to idle
+    t =    31.76s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|0 s and still waiting
+    t =    41.99s Checking existence of `"trailer-result" Any`
+    t =    52.18s Checking existence of `"trailer-result" Any`
+    t =    62.36s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|30 s and still waiting
+    t =    72.53s Checking existence of `"trailer-result" Any`
+    t =    82.71s Checking existence of `"trailer-result" Any`
+    t =    92.90s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|61 s and still waiting
+    t =   103.08s Checking existence of `"trailer-result" Any`
+    t =   113.23s Checking existence of `"trailer-result" Any`
+    t =   123.38s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|91 s and still waiting
+    t =   133.55s Checking existence of `"trailer-result" Any`
+    t =   143.76s Checking existence of `"trailer-result" Any`
+    t =   153.97s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|122 s and still waiting
