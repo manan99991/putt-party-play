@@ -61698,5 +61698,55 @@
   "ja": "このアカウントはこの電話からの削除を許可していません。",
   "pt": "essa conta não permite apagá-lo a partir deste telefone.",
   "zh": "该账户不允许从这部手机上删除它。"
+ },
+ "Drives to sort": {
+  "de": "Fahrten zum Zuordnen",
+  "es": "Trayectos por clasificar",
+  "fr": "Trajets à classer",
+  "hi": "छाँटने के लिए ड्राइव",
+  "it": "Viaggi da classificare",
+  "ja": "仕分けする運転",
+  "pt": "Viagens por classificar",
+  "zh": "待分类的行程"
+ },
+ "drive to sort — was it for work?": {
+  "de": "Fahrt zum Zuordnen – war sie beruflich?",
+  "es": "trayecto por clasificar: ¿fue de trabajo?",
+  "fr": "trajet à classer — c'était pour le travail ?",
+  "hi": "ड्राइव छाँटनी है — क्या यह काम के लिए थी?",
+  "it": "viaggio da classificare: era per lavoro?",
+  "ja": "件の運転 — 仕事でしたか？",
+  "pt": "viagem por classificar — foi em trabalho?",
+  "zh": "段行程待分类——是工作行程吗？"
+ },
+ "drives to sort — which were for work?": {
+  "de": "Fahrten zum Zuordnen – welche waren beruflich?",
+  "es": "trayectos por clasificar: ¿cuáles fueron de trabajo?",
+  "fr": "trajets à classer — lesquels étaient pour le travail ?",
+  "hi": "ड्राइव छाँटनी हैं — कौन-सी काम के लिए थीं?",
+  "it": "viaggi da classificare: quali erano per lavoro?",
+  "ja": "件の運転 — どれが仕事でしたか？",
+  "pt": "viagens por classificar — quais foram em trabalho?",
+  "zh": "段行程待分类——哪些是工作行程？"
+ },
+ "Tap to see your drives and log the ones for work.": {
+  "de": "Tippe, um deine Fahrten zu sehen und die beruflichen einzutragen.",
+  "es": "Toca para ver tus trayectos y registrar los de trabajo.",
+  "fr": "Touchez pour voir vos trajets et enregistrer ceux du travail.",
+  "hi": "अपनी ड्राइव देखने और काम वाली दर्ज करने के लिए टैप करें।",
+  "it": "Tocca per vedere i tuoi viaggi e registrare quelli di lavoro.",
+  "ja": "タップして運転を確認し、仕事の分を記録します。",
+  "pt": "Toque para ver as suas viagens e registar as de trabalho.",
+  "zh": "轻点查看你的行程并记录工作行程。"
+ },
+ "Yesterday": {
+  "de": "Gestern",
+  "es": "Ayer",
+  "fr": "Hier",
+  "hi": "कल",
+  "it": "Ieri",
+  "ja": "昨日",
+  "pt": "Ontem",
+  "zh": "昨天"
  }
 }

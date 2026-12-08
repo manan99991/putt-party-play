@@ -598,7 +598,10 @@ struct SmartDrivesReview: View {
                     Button { dismiss() } label: { Label(L("Back"), systemImage: "chevron.left").font(HandyFont.bodyStrong) }.accessibilityIdentifier("page-back")
                     Spacer()
                 }
-                Text(L("Today's drives")).font(HandyFont.display).accessibilityAddTraits(.isHeader)
+                // 7 Dec (Manan): at 6:11 PM it listed a 6:06–6:21 PM and a 7:15 PM drive under "Today's drives" — they were
+                // yesterday's (the list keeps a week of drives not yet sorted, so a missed evening isn't lost). The heading
+                // only says "today" when every drive is from today, and each drive says its day.
+                Text(L(DriveStore.heading(store.drives))).font(HandyFont.display).accessibilityAddTraits(.isHeader)
                 Text(L("Tap what each drive was for. Personal drives are left out of the log."))
                     .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                 if let done { Label(done, systemImage: "checkmark.seal.fill").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.success).fixedSize(horizontal: false, vertical: true) }
@@ -641,7 +644,8 @@ struct SmartDrivesReview: View {
         let p = purpose[d.id] ?? nil
         return VStack(alignment: .leading, spacing: HandySpacing.s8) {
             HStack {
-                Text("\(d.start.formatted(date: .omitted, time: .shortened)) – \(d.end.formatted(date: .omitted, time: .shortened))")
+                Text("\(DriveStore.dayLabel(d.start)) · \(d.start.formatted(date: .omitted, time: .shortened)) – \(d.end.formatted(date: .omitted, time: .shortened))")
+                    .lineLimit(1).minimumScaleFactor(0.8)
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 Spacer()
                 TextField("0.0", text: Binding(get: { miles[d.id] ?? String(format: "%.1f", d.miles) }, set: { miles[d.id] = $0 }))

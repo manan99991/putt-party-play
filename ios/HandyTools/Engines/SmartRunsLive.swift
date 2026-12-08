@@ -531,8 +531,8 @@ enum SmartRunAlerts {
                 body.body = waiting > 0 ? "\(waiting) \(L(waiting == 1 ? "video can be made smaller — it looks the same." : "videos can be made smaller — they look the same."))"
                                         : L("Tap and Tenzy finds today's heavy videos and makes them smaller without losing quality.")
             case .drives:
-                body.body = waiting > 0 ? "\(waiting) \(L(waiting == 1 ? "drive today — was it for work?" : "drives today — which were for work?"))"
-                                        : L("Tap to see today's drives and log the ones for work.")
+                body.body = waiting > 0 ? "\(waiting) \(L(waiting == 1 ? "drive to sort — was it for work?" : "drives to sort — which were for work?"))"
+                                        : L("Tap to see your drives and log the ones for work.")
             default:
                 body.body = waiting > 0 ? "\(waiting) \(L(waiting == 1 ? "receipt is ready to check and add." : "receipts are ready to check and add."))"
                                         : L("Tap and Tenzy finds today's receipts, reads them and gets them ready for your sheet.")

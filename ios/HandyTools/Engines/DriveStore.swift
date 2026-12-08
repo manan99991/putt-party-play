@@ -51,4 +51,18 @@ enum DriveStore {
     static func waiting(_ d: [Drive], in window: DateInterval) -> [Drive] {
         d.filter { !$0.reviewed && window.contains($0.end) }
     }
+
+    // MARK: Which day (7 Dec)
+
+    /// "Today", "Yesterday", or the weekday and date ("Sat 5 Dec") for anything older.
+    static func dayLabel(_ date: Date, now: Date = Date(), calendar: Calendar = .current) -> String {
+        if calendar.isDate(date, inSameDayAs: now) { return L("Today") }
+        if let y = calendar.date(byAdding: .day, value: -1, to: now), calendar.isDate(date, inSameDayAs: y) { return L("Yesterday") }
+        return date.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
+    }
+
+    /// "Today's drives" only when every drive listed is from today; otherwise "Drives to sort".
+    static func heading(_ drives: [Drive], now: Date = Date(), calendar: Calendar = .current) -> String {
+        !drives.isEmpty && drives.allSatisfy({ calendar.isDate($0.start, inSameDayAs: now) }) ? "Today's drives" : "Drives to sort"
+    }
 }
