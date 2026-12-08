@@ -1,1 +1,5 @@
 == controls (results)
+Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart10]' passed (161.505 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 161.505 (161.537) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 161.505 (161.548) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 161.505 (161.557) seconds
