@@ -1,2 +1,1 @@
-SLOW| main thread busy at 06:59:42 (sample 2): 52% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:) | UIActivityViewController.__allocating_init(activityItems:applicationActivities:) | @nonobjc UIActivityViewController.init(activityItems:applicationActivities:)
-SLOW| main thread busy at 07:04:04 (sample 3): 100% busy in: closure #1 in closure #1 in closure #1 in FitSteps.body.getter | closure #1 in FitSteps.body.getter | closure #1 in closure #1 in FitSteps.body.getter | protocol witness for View.body.getter in conformance HaveTile
+SLOW| main thread busy at 09:24:52 (sample 4): 100% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:)
