@@ -205,7 +205,9 @@ enum ChainMedia {
     static func voiceChoices(for text: String) -> [(id: String, name: String)] {
         let lang = NLLanguageGuess.documentLanguage(text)
         let base = String(lang.prefix(2))
-        let all = VoiceList.all.filter { $0.language.hasPrefix(base) }
+        // Called while drawing a page: never wait for the voice list (it froze read-aloud, 8 Dec).
+        guard let list = VoiceList.loadedOnly else { VoiceList.warm(); return [] }
+        let all = list.filter { $0.language.hasPrefix(base) }
         let local = all.filter { $0.language == lang }
         var seen = Set<String>()
         return (local + all).sorted { $0.quality.rawValue > $1.quality.rawValue }

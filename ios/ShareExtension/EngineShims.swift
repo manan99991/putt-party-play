@@ -37,6 +37,7 @@ enum AIEngine {
 
 enum Reader {
     static func bestVoice(forLanguage lang: String) -> AVSpeechSynthesisVoice? { AVSpeechSynthesisVoice(language: lang) }
+    static func quickVoice(forLanguage lang: String) -> AVSpeechSynthesisVoice? { AVSpeechSynthesisVoice(language: lang) }
 }
 
 // The newer steps that need the speech engine, a voice, the translator, the writing model or the video encoder run in

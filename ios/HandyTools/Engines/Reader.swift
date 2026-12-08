@@ -18,6 +18,15 @@ enum VoiceList {
         if !v.isEmpty { cached = v }
         return v
     }
+    /// The list only if it has already loaded — never waits. The first load can take many seconds and
+    /// holds the lock, so the main thread must use this, never `all` (froze read-aloud on 8 Dec).
+    static var loadedOnly: [AVSpeechSynthesisVoice]? {
+        guard lock.try() else { return nil }
+        defer { lock.unlock() }
+        return cached
+    }
+    /// Starts loading the list in the background, so a later `loadedOnly` finds it.
+    static func warm() { Task.detached(priority: .userInitiated) { _ = VoiceList.all } }
 }
 
 /// Sentence-by-sentence reader: plays a document aloud with the current sentence exposed for
@@ -107,8 +116,10 @@ enum VoiceList {
         // A hand-picked voice wins; otherwise the best natural voice for the ONE document language.
         if let id = voiceID, let v = AVSpeechSynthesisVoice(identifier: id) { u.voice = v }
         else {
-            if documentVoice == nil { documentVoice = Reader.bestVoice(forLanguage: documentLanguage) }
-            u.voice = documentVoice
+            // Never look the voice list up here: this runs on the main thread, and a slow list froze the app.
+            // Use it only if it has already loaded; otherwise the phone's default voice speaks.
+            if documentVoice == nil, let list = VoiceList.loadedOnly { documentVoice = Reader.bestVoice(forLanguage: documentLanguage, in: list) }
+            u.voice = documentVoice   // nil = the phone default voice; no lookup that could stall
         }
         return u
     }
@@ -117,9 +128,17 @@ enum VoiceList {
     /// "not robotic"), preferring the device's own region, and only falling back to the system
     /// default voice (Samantha etc.) — never a novelty voice like "Bubbles" — if none are downloaded.
     nonisolated static func bestVoice(forLanguage lang: String) -> AVSpeechSynthesisVoice? {
+        bestVoice(forLanguage: lang, in: VoiceList.all)
+    }
+    /// For the main thread: the best voice if the list has loaded, else nil (the phone default) — never waits.
+    static func quickVoice(forLanguage lang: String) -> AVSpeechSynthesisVoice? {
+        guard let list = VoiceList.loadedOnly else { VoiceList.warm(); return nil }
+        return bestVoice(forLanguage: lang, in: list)
+    }
+    nonisolated static func bestVoice(forLanguage lang: String, in all: [AVSpeechSynthesisVoice]) -> AVSpeechSynthesisVoice? {
         let base = String(lang.prefix(2))
         let region = Locale.current.region?.identifier
-        let candidates = VoiceList.all.filter { $0.language.hasPrefix(base) }
+        let candidates = all.filter { $0.language.hasPrefix(base) }
         let natural = candidates
             .filter { $0.quality == .enhanced || $0.quality == .premium }
             .sorted { a, b in
@@ -137,7 +156,9 @@ enum VoiceList {
     /// so the UI can nudge the user to download one when everything on the phone is still robotic.
     static var hasNaturalVoice: Bool {
         let base = String((Locale.preferredLanguages.first ?? "en").prefix(2))
-        return VoiceList.all.contains {
+        // Still loading: don't nag about downloads yet, and never wait for the list on the main thread.
+        guard let list = VoiceList.loadedOnly else { return true }
+        return list.contains {
             $0.language.hasPrefix(base) && ($0.quality == .enhanced || $0.quality == .premium)
         }
     }
