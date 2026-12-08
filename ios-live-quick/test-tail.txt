@@ -1,40 +1,40 @@
-    t =    31.68s Checking existence of `"post-open" Button`
-    t =    33.77s Checking existence of `"post-open" Button`
-    t =    35.82s Checking existence of `"post-open" Button`
-    t =    37.87s Checking existence of `"post-open" Button`
-    t =    39.95s Checking existence of `"post-open" Button`
-    t =    42.01s Checking existence of `"post-open" Button`
-    t =    44.09s Checking existence of `"post-open" Button`
-    t =    46.15s Checking existence of `"post-open" Button`
-<unknown>:0: warning: -[HandyToolsUITests.CameraButtonTests testPostAVideoGoesStraightToThePlatformPicked] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
-    t =    46.26s Checking existence of `"post-make" Button`
-    t =    46.35s Find the "post-open" Button
-    t =    46.39s Checking existence of `"post-show-stories" Button`
-    t =    46.42s Tap "post-show-stories" Button
-    t =    46.43s     Wait for com.tenzy.toolkit to idle
-    t =    46.43s     Find the "post-show-stories" Button
-    t =    46.47s     Check for interrupting elements affecting "post-show-stories" Button
-    t =    46.54s     Synthesize event
-    t =    46.95s     Wait for com.tenzy.toolkit to idle
-    t =    46.96s Checking existence of `"post-open" Button`
-    t =    47.00s Find the "post-open" Button
-    t =    47.04s Checking existence of `"post-cover" Any`
-    t =    47.15s Checking existence of `"post-cover-1" Button`
-    t =    47.24s Tap "post-cover-1" Button
-    t =    47.24s     Wait for com.tenzy.toolkit to idle
-    t =    47.24s     Find the "post-cover-1" Button
-    t =    47.30s     Check for interrupting elements affecting "post-cover-1" Button
-    t =    47.38s     Synthesize event
-    t =    47.70s     Wait for com.tenzy.toolkit to idle
-    t =    47.70s Checking existence of `"post-open" Button`
-    t =    47.76s Tear Down
-Test Case '-[HandyToolsUITests.CameraButtonTests testPostAVideoGoesStraightToThePlatformPicked]' passed (48.539 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testPostItRecordsAClip]' started.
-    t =     0.00s Start Test at 2026-12-08 12:18:34.036
-    t =     0.05s Set Up
-    t =     0.05s Open com.tenzy.toolkit
-    t =     0.05s     Launch com.tenzy.toolkit
-    t =     0.05s         Terminate com.tenzy.toolkit:82496
-2026-12-08 12:18:35.139 xcodebuild[2913:15168] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-08 12:18:35.139 xcodebuild[2913:15168] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     1.65s         Setting up automation session
+    t =   291.14s     Synthesize event
+    t =   291.49s     Wait for com.tenzy.toolkit to idle
+    t =   291.49s Checking existence of `"post-open" Button`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
+    t =   301.54s Checking existence of `"post-open" Button`
+<unknown>:0: warning: -[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|found after 10 s
+    t =   301.92s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]' passed (303.834 seconds).
+Test Suite 'CameraButtonTests' passed at 2026-12-08 12:27:43.091.
+	 Executed 17 tests, with 0 failures (0 unexpected) in 1101.299 (1101.330) seconds
+Test Suite 'LiveToolTests' started at 2026-12-08 12:27:43.101.
+Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' started.
+    t =     0.00s Start Test at 2026-12-08 12:27:43.105
+    t =     0.13s Set Up
+    t =     0.14s Open com.tenzy.toolkit
+    t =     0.14s     Launch com.tenzy.toolkit
+    t =     0.14s         Terminate com.tenzy.toolkit:89504
+2026-12-08 12:27:44.386 xcodebuild[2913:15168] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 12:27:44.388 xcodebuild[2913:15168] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    29.87s         Setting up automation session
+    t =    45.84s         Wait for com.tenzy.toolkit to idle
+<unknown>:0: warning: -[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing] :     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    54.48s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    58.50s Get number of matches for: Descendants matching type Any
+    t =    59.27s Terminate com.tenzy.toolkit:95668
+    t =    60.35s Open com.tenzy.toolkit
+    t =    60.35s     Launch com.tenzy.toolkit
+2026-12-08 12:28:43.549 xcodebuild[2913:15168] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 12:28:43.550 xcodebuild[2913:15168] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    62.98s         Setting up automation session
+    t =    72.69s         Wait for com.tenzy.toolkit to idle
+    t =    78.07s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    82.08s Get number of matches for: Descendants matching type Any
+    t =    82.54s Terminate com.tenzy.toolkit:97283
+    t =    83.58s Open com.tenzy.toolkit
+    t =    83.58s     Launch com.tenzy.toolkit
+2026-12-08 12:29:06.714 xcodebuild[2913:15168] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 12:29:06.714 xcodebuild[2913:15168] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    84.61s         Setting up automation session
