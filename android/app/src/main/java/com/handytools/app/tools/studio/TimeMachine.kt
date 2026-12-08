@@ -175,9 +175,10 @@ object TimeMachine {
                     { t -> val p = (t % 4.5) / 1.4; if (p < 1) band to 1f else null },
                     { 1f },
                     { t -> val p = (t % 4.5) / 1.4; 0f to (-1 + 2 * (p * 1.1 - 0.035)).toFloat() },
+                    w to h,
                 )
                 val strip = (0 until 4).map { trackingBand(w, max(2, (h * 0.012).toInt()), 1.0, seed = 90 + it) }
-                film += TimedOverlay({ t -> strip[floor(t * 30).toInt().mod(4)] to 1f }, { 1f }, { _ -> 0f to (-1 + 0.012).toFloat() })
+                film += TimedOverlay({ t -> strip[floor(t * 30).toInt().mod(4)] to 1f }, { 1f }, { _ -> 0f to (-1 + 0.012).toFloat() }, w to h)
                 val play = osd("PLAY ▶", w, h, right = false)
                 cards += TimedOverlay({ t -> if (t < 4 && (t < 2 || floor(t * 2).toInt() % 2 == 0)) play to 1f else null })
                 cards += still(osd(vhsStamp(Calendar.getInstance()), w, h, right = true))
@@ -187,7 +188,7 @@ object TimeMachine {
                 cards += TimedOverlay({ t -> (if (floor(t * 1.6).toInt() % 2 == 0) on else off) to 1f })
                 val banner = newsBanner(w, h)
                 fun slide(t: Double): Double { val p = ((t - 0.3) / 0.5).coerceIn(0.0, 1.0); return 1 - (1 - p).pow(3) }
-                cards += TimedOverlay({ t -> if (slide(t) > 0) banner to 1f else null }, { 1f }, { t -> (-2 * (1 - slide(t))).toFloat() to 0f })
+                cards += TimedOverlay({ t -> if (slide(t) > 0) banner to 1f else null }, { 1f }, { t -> (-2 * (1 - slide(t))).toFloat() to 0f }, w to h)
                 val strip = tickerRect(w, h)
                 val words = tickerWords(text, strip.height())
                 val tw = words.width
@@ -200,7 +201,7 @@ object TimeMachine {
                     val left = w * 0.02 - tickerShift(t, tw.toDouble(), short * 0.28) - w * (1 - slide(t))
                     val centre = left + row.width / 2.0
                     (-1 + 2 * centre / w).toFloat() to yNdc
-                })
+                }, w to h)
             }
             "doc" -> {
                 film += cycle((0 until 4).map { grain(hw, hh, 60L + it, 16) }, 24.0)
