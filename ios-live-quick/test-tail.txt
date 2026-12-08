@@ -1,40 +1,40 @@
-    t =    17.00s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-record" Button`
-    t =    17.00s         Checking existence of `"tool-record" Button`
-    t =    18.11s Checking existence of `"tool-record" Button`
-    t =    18.15s Find the "tool-record" Button
-    t =    19.52s Tap "tool-record" Button
-    t =    19.52s     Wait for com.tenzy.toolkit to idle
-    t =    19.53s     Find the "tool-record" Button
-    t =    19.56s     Check for interrupting elements affecting "tool-record" Button
-    t =    20.93s     Synthesize event
-    t =    21.25s     Wait for com.tenzy.toolkit to idle
-    t =    21.33s Checking existence of `"trailer-title" TextField`
-    t =    23.42s Checking existence of `"trailer-title" TextField`
-    t =    25.47s Checking existence of `"trailer-title" TextField`
-<unknown>:0: warning: -[HandyToolsUITests.CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
-    t =    25.51s Tap "trailer-title" TextField
-    t =    25.51s     Wait for com.tenzy.toolkit to idle
-    t =    25.51s     Find the "trailer-title" TextField
-    t =    25.54s     Check for interrupting elements affecting "trailer-title" TextField
-    t =    25.59s     Synthesize event
-    t =    25.90s     Wait for com.tenzy.toolkit to idle
-    t =    29.08s Type 'The Test
-' into "trailer-title" TextField
-    t =    29.09s     Wait for com.tenzy.toolkit to idle
-    t =    29.36s     Find the "trailer-title" TextField
-    t =    29.61s     Check for interrupting elements affecting "trailer-title" TextField
-    t =    29.70s     Synthesize event
-    t =    30.08s     Wait for com.tenzy.toolkit to idle
-    t =    30.18s Waiting 30.0s for "trailer-make" Button to exist
-    t =    31.26s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-make" Button`
-    t =    31.26s         Checking existence of `"trailer-make" Button`
-    t =    31.31s Checking existence of `"trailer-make" Button`
-    t =    31.34s Find the "trailer-make" Button
-    t =    32.43s Tap "trailer-make" Button
-    t =    32.43s     Wait for com.tenzy.toolkit to idle
-    t =    32.43s     Find the "trailer-make" Button
-    t =    32.48s     Check for interrupting elements affecting "trailer-make" Button
-    t =    32.54s     Synthesize event
-    t =    32.86s     Wait for com.tenzy.toolkit to idle
-    t =    32.91s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|0 s and still waiting
+    t =    72.43s Find the "fx-tab-music" Button
+    t =    73.56s Tap "fx-tab-music" Button
+    t =    73.56s     Wait for com.tenzy.toolkit to idle
+    t =    73.56s     Find the "fx-tab-music" Button
+    t =    73.61s     Check for interrupting elements affecting "fx-tab-music" Button
+    t =    73.70s     Synthesize event
+    t =    73.78s         Scroll element to visible
+    t =    73.79s         Find the "fx-tab-music" Button
+    t =    73.86s         Computed hit point {214.25, 533.99301147460938} after scrolling to visible
+    t =    74.17s     Wait for com.tenzy.toolkit to idle
+    t =    74.19s Waiting 4.0s for "fx-music-synth-party" Button to exist
+    t =    75.22s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-music-synth-party" Button`
+    t =    75.22s         Checking existence of `"fx-music-synth-party" Button`
+    t =    75.33s Checking existence of `"fx-music-synth-party" Button`
+    t =    75.44s Checking existence of `"fx-music-synth-party" Button`
+    t =    75.51s Find the "fx-music-synth-party" Button
+    t =    76.59s Tap "fx-music-synth-party" Button
+    t =    76.59s     Wait for com.tenzy.toolkit to idle
+    t =    76.60s     Find the "fx-music-synth-party" Button
+    t =    76.64s     Check for interrupting elements affecting "fx-music-synth-party" Button
+    t =    76.72s     Synthesize event
+    t =    77.03s     Wait for com.tenzy.toolkit to idle
+<unknown>:0: warning: -[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost] : [Internal] Thread running at User-interactive quality-of-service class waiting on a lower QoS thread running at Utility quality-of-service class. Investigate ways to avoid priority inversions
+    t =    77.41s Waiting 10.0s for "fx-music-mix" Slider to exist
+    t =    78.45s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-music-mix" Slider`
+    t =    78.45s         Checking existence of `"fx-music-mix" Slider`
+    t =    78.53s Checking existence of `"fx-music-file" Button`
+    t =    78.59s Waiting 4.0s for "fx-tab-background" Button to exist
+    t =    79.66s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-tab-background" Button`
+    t =    79.66s         Checking existence of `"fx-tab-background" Button`
+    t =    79.70s Checking existence of `"fx-tab-background" Button`
+    t =    79.74s Checking existence of `"fx-tab-background" Button`
+    t =    79.78s Find the "fx-tab-background" Button
+    t =    80.85s Tap "fx-tab-background" Button
+    t =    80.85s     Wait for com.tenzy.toolkit to idle
+    t =    80.86s     Find the "fx-tab-background" Button
+    t =    80.89s     Check for interrupting elements affecting "fx-tab-background" Button
+    t =    80.99s     Synthesize event
+    t =    81.33s     Wait for com.tenzy.toolkit to idle
+    t =    81.35s Waiting 10.0s for "fx-background-photo" Any to exist
