@@ -61659,26 +61659,6 @@
   "pt": "Um contacto",
   "zh": "一个联系人"
  },
- "came back — it was put back by": {
-  "de": "ist wieder da – zurückgelegt von",
-  "es": "ha vuelto: lo restauró",
-  "fr": "est revenu — remis par",
-  "hi": "वापस आ गया — इसे वापस रखा",
-  "it": "è tornato: l'ha rimesso",
-  "ja": "が戻りました。戻したのは",
-  "pt": "voltou — foi reposto por",
-  "zh": "又出现了——放回它的是"
- },
- "Delete it there too, or it keeps coming back.": {
-  "de": "Lösche ihn auch dort, sonst kommt er immer wieder.",
-  "es": "Elimínalo también allí o seguirá volviendo.",
-  "fr": "Supprimez-le aussi là-bas, sinon il reviendra.",
-  "hi": "इसे वहाँ भी हटाएँ, वरना यह लौटता रहेगा।",
-  "it": "Eliminalo anche lì, altrimenti continuerà a tornare.",
-  "ja": "そちらでも削除しないと、また戻ります。",
-  "pt": "Apague-o também lá, ou continuará a voltar.",
-  "zh": "也请在那里删除，否则它会一直回来。"
- },
  "For Gmail: contacts.google.com": {
   "de": "Für Gmail: contacts.google.com",
   "es": "Para Gmail: contacts.google.com",
@@ -61698,5 +61678,25 @@
   "ja": "保存先のアカウント",
   "pt": "a conta onde está guardado",
   "zh": "保存它的账户"
+ },
+ "keeps being put back by": {
+  "de": "wird immer wieder zurückgelegt von",
+  "es": "sigue siendo restaurado por",
+  "fr": "est sans cesse remis par",
+  "hi": "को बार-बार वापस रख रहा है",
+  "it": "continua a essere rimesso da",
+  "ja": "が何度も戻されています。戻しているのは",
+  "pt": "continua a ser reposto por",
+  "zh": "一直被放回，放回它的是"
+ },
+ "that account won't let it be deleted from this phone.": {
+  "de": "Dieses Konto lässt das Löschen von diesem Telefon nicht zu.",
+  "es": "esa cuenta no permite eliminarlo desde este teléfono.",
+  "fr": "ce compte ne permet pas de le supprimer depuis ce téléphone.",
+  "hi": "वह खाता इसे इस फ़ोन से हटाने नहीं देता।",
+  "it": "quell'account non consente di eliminarlo da questo telefono.",
+  "ja": "このアカウントはこの電話からの削除を許可していません。",
+  "pt": "essa conta não permite apagá-lo a partir deste telefone.",
+  "zh": "该账户不允许从这部手机上删除它。"
  }
 }

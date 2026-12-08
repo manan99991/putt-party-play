@@ -24,11 +24,18 @@ enum ContactDelete {
     /// that syncs) re-sent it. Tenzy can't stop an account from doing that, but it must never look as if the delete
     /// silently failed. So who was deleted is remembered, looked for again over the next two minutes, and if the
     /// account brought them back the person is told which account, and that it has to be deleted there.
-    struct Gone: Equatable {
+    ///
+    /// 7 Dec, second pass (Manan: "Why would a user do that … you need to handle this"): telling the person to go and
+    /// delete it in Gmail isn't handling it. Now Tenzy deletes it again itself, quietly, each time the account puts it
+    /// back — for a week, and also when the app is opened again (the list is kept on the phone). Only an account that
+    /// puts the same person back three times over gets a note, because then the account is refusing the delete.
+    struct Gone: Equatable, Codable {
         var name: String
         var emails: [String]
         var phones: [String]
         var accounts: [String]
+        var at: Date = Date()
+        var redeleted = 0
     }
 
     private static let keys: [CNKeyDescriptor] = [CNContactIdentifierKey, CNContactGivenNameKey, CNContactFamilyNameKey,
@@ -55,15 +62,30 @@ enum ContactDelete {
                 // Linked to this person? Its unified card is this person.
                 if c.identifier == unifiedID || (try? store.unifiedContact(withIdentifier: c.identifier, keysToFetch: [CNContactIdentifierKey as CNKeyDescriptor]))?.identifier == unifiedID {
                     found[c.identifier] = c
+                } else if sameOne(c, person) {
+                    // 7 Dec: the same person saved again in another account but not linked — it would show up in
+                    // their place a moment later. Same name and a shared email or number counts as the same person.
+                    found[c.identifier] = c
                 }
             }
         }
         return Array(found.values)
     }
 
+    static func sameOne(_ c: CNContact, _ person: CNContact) -> Bool {
+        let n1 = CNContactFormatter.string(from: c, style: .fullName)?.lowercased() ?? ""
+        let n2 = CNContactFormatter.string(from: person, style: .fullName)?.lowercased() ?? ""
+        guard !n1.isEmpty, n1 == n2 else { return false }
+        let e1 = Set(c.emailAddresses.map { ($0.value as String).lowercased() }), e2 = Set(person.emailAddresses.map { ($0.value as String).lowercased() })
+        let digits = { (s: String) in String(s.filter(\.isNumber).suffix(9)) }
+        let p1 = Set(c.phoneNumbers.map { digits($0.value.stringValue) }.filter { $0.count >= 6 })
+        let p2 = Set(person.phoneNumbers.map { digits($0.value.stringValue) }.filter { $0.count >= 6 })
+        return !e1.isDisjoint(with: e2) || !p1.isDisjoint(with: p2)
+    }
+
     /// Keeps a copy (Recently deleted, 30 days), deletes every linked card of each person, then checks they're gone.
-    static func delete(_ ids: [String], store: CNContactStore = CNContactStore()) throws -> Outcome {
-        try ContactsBin.keep(ids: ids, store: store)   // never for good: a card is kept for 30 days first
+    static func delete(_ ids: [String], store: CNContactStore = CNContactStore(), keepCopy: Bool = true) throws -> Outcome {
+        if keepCopy { try ContactsBin.keep(ids: ids, store: store) }   // never for good: a card is kept for 30 days first
         var stillThere: [String] = []
         var gone = 0
         var goneList: [Gone] = []
@@ -95,30 +117,67 @@ enum ContactDelete {
         return o
     }
 
-    /// Who of these is on the phone again (found by email or number; by name only when they had neither).
-    static func cameBack(_ gone: [Gone], store: CNContactStore = CNContactStore()) -> [Gone] {
-        gone.filter { g in
-            var predicates = g.emails.map { CNContact.predicateForContacts(matchingEmailAddress: $0) }
-            predicates += g.phones.map { CNContact.predicateForContacts(matching: CNPhoneNumber(stringValue: $0)) }
-            if predicates.isEmpty, !g.name.isEmpty { predicates.append(CNContact.predicateForContacts(matchingName: g.name)) }
-            return predicates.contains { p in
-                !((try? store.unifiedContacts(matching: p, keysToFetch: [CNContactIdentifierKey as CNKeyDescriptor])) ?? []).isEmpty
+    /// The people on the phone now that match one who was deleted (by email or number; by name only when they had
+    /// neither, and then the name must match exactly).
+    static func matches(_ g: Gone, store: CNContactStore = CNContactStore()) -> [String] {
+        var predicates = g.emails.map { CNContact.predicateForContacts(matchingEmailAddress: $0) }
+        predicates += g.phones.map { CNContact.predicateForContacts(matching: CNPhoneNumber(stringValue: $0)) }
+        let byName = predicates.isEmpty
+        if byName, !g.name.isEmpty { predicates.append(CNContact.predicateForContacts(matchingName: g.name)) }
+        let keys = [CNContactIdentifierKey as CNKeyDescriptor, CNContactFormatter.descriptorForRequiredKeys(for: .fullName)]
+        var ids: [String] = []
+        for p in predicates {
+            for c in (try? store.unifiedContacts(matching: p, keysToFetch: keys)) ?? [] where !ids.contains(c.identifier) {
+                if byName, (CNContactFormatter.string(from: c, style: .fullName) ?? "") != g.name { continue }
+                ids.append(c.identifier)
             }
         }
+        return ids
     }
 
-    /// Looks again 15 s, 45 s and 2 min after a delete; tells the person once if an account put someone back.
+    /// Who of these is on the phone again.
+    static func cameBack(_ gone: [Gone], store: CNContactStore = CNContactStore()) -> [Gone] {
+        gone.filter { !matches($0, store: store).isEmpty }
+    }
+
+    // MARK: Put back by an account → deleted again
+
+    private static let pendingKey = "contacts.deleted.watch"
+    static var pending: [Gone] {
+        get { (UserDefaults.standard.data(forKey: pendingKey)).flatMap { try? JSONDecoder().decode([Gone].self, from: $0) } ?? [] }
+        set { UserDefaults.standard.set(try? JSONEncoder().encode(newValue), forKey: pendingKey) }
+    }
+
+    /// Deletes again anyone an account put back. Returns the ones still coming back after three times.
+    static func sweep(store: CNContactStore = CNContactStore(), now: Date = Date()) -> [Gone] {
+        guard CNContactStore.authorizationStatus(for: .contacts) == .authorized else { return [] }
+        var list = pending.filter { now.timeIntervalSince($0.at) < 7 * 86_400 }
+        var stubborn: [Gone] = []
+        for i in list.indices {
+            let ids = matches(list[i], store: store)
+            guard !ids.isEmpty else { continue }
+            list[i].redeleted += 1
+            print("DIAG| contact came back: \(list[i].name) in \(list[i].accounts) — deleting again (\(list[i].redeleted))")
+            _ = try? delete(ids, store: store, keepCopy: false)
+            if list[i].redeleted == 3 { stubborn.append(list[i]) }
+        }
+        pending = list
+        return stubborn
+    }
+
+    /// After a delete: remember who went, and look again over the next quarter of an hour (and whenever the app or the
+    /// Contacts screen opens, see `sweep`). Anyone put back is deleted again without a word; only an account that puts
+    /// the same person back three times gets a note, because then that account is refusing the delete.
     static func watch(_ gone: [Gone]) {
         guard !gone.isEmpty else { return }
+        pending = pending.filter { p in !gone.contains { $0.name == p.name && $0.emails == p.emails && $0.phones == p.phones } } + gone
         Task.detached(priority: .utility) {
-            for wait in [15.0, 30.0, 75.0] {
+            for wait in [15.0, 30.0, 75.0, 180.0, 600.0] {
                 try? await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000))
-                let back = cameBack(gone)
-                guard !back.isEmpty else { continue }
-                let text = cameBackNote(back)
-                print("DIAG| contact came back: \(back.map(\.name)) accounts \(back.flatMap(\.accounts))")
+                let stubborn = sweep()
+                guard !stubborn.isEmpty else { continue }
+                let text = cameBackNote(stubborn)
                 await MainActor.run { NotificationCenter.default.post(name: .contactCameBack, object: text) }
-                return
             }
         }
     }
@@ -129,7 +188,7 @@ enum ContactDelete {
         let accounts = Array(Set(back.flatMap(\.accounts))).sorted()
         let gmail = accounts.contains { $0.localizedCaseInsensitiveContains("gmail") || $0.localizedCaseInsensitiveContains("google") }
         let place = accounts.isEmpty ? L("the account it's saved in") : accounts.joined(separator: ", ")
-        return "\(who) " + L("came back — it was put back by") + " \(place). " + L("Delete it there too, or it keeps coming back.")
+        return "\(who) " + L("keeps being put back by") + " \(place) — " + L("that account won't let it be deleted from this phone.")
             + (gmail ? " " + L("For Gmail: contacts.google.com") : "")
     }
 

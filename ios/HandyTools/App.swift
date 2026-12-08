@@ -59,6 +59,13 @@ struct TenzyApp: App {
                 if p == .active { OutsideActions.run() }
                 // Automatic parking: a drive that ended while Tenzy wasn't watching gets its spot now (29 Nov).
                 if p == .active { AutoPark.shared.resume(); AutoPark.shared.catchUp() }
+                // A contact deleted in Tenzy that its account put back is deleted again (7 Dec), off the main thread.
+                if p == .active, !ContactDelete.pending.isEmpty {
+                    Task.detached(priority: .utility) {
+                        let stubborn = ContactDelete.sweep()
+                        if !stubborn.isEmpty { await MainActor.run { NotificationCenter.default.post(name: .contactCameBack, object: ContactDelete.cameBackNote(stubborn)) } }
+                    }
+                }
                 // Every time Tenzy comes to the front: check the "tell me when…" alerts, and book the next background check.
                 if p == .active, !Launch.uitest { Task { await SmartAlerts.checkAll(); await DailyBrief.refresh(); await PageWatcher.checkAll() }; SmartAlerts.scheduleBackground() }
                 if p == .active, !Launch.uitest { Task { @MainActor in await SmartRunStore.shared.runDue(); SmartRunWorker.scheduleBackground() } }

@@ -35,7 +35,11 @@ struct ContactsBookView: View {
             if let note { Label(L(note), systemImage: "checkmark.circle.fill").font(HandyFont.caption).foregroundStyle(HandyColor.success).fixedSize(horizontal: false, vertical: true) }
             birthdayCard
         }
-        .task { if people.isEmpty { await reload() } }
+        .task {
+            // 7 Dec: anyone deleted here that their account put back is deleted again before the list is read.
+            if !ContactDelete.pending.isEmpty { _ = await Task.detached(priority: .userInitiated) { ContactDelete.sweep() }.value; await reload() }
+            else if people.isEmpty { await reload() }
+        }
         .sheet(item: $finding, onDismiss: { tags = ContactTags.load(); Task { await reload() } }) { f in
             NavigationStack { ContactResultsView(people: people, groups: groups, finding: f) }
         }
