@@ -1,0 +1,1 @@
+SLOW| main thread busy at 06:13:40 (sample 1): 100% busy in: closure #1 in ShareFilesButton.body.getter | static SharePresenter.present(_:from:) | UIActivityViewController.__allocating_init(activityItems:applicationActivities:) | @nonobjc UIActivityViewController.init(activityItems:applicationActivities:)
