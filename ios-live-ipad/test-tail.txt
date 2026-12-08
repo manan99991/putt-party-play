@@ -1,40 +1,40 @@
-    t =   100.18s                     Wait for com.tenzy.toolkit to idle
-    t =   104.18s             Wait for com.tenzy.toolkit to become Running Foreground
-    t =   105.19s             Requesting snapshot of accessibility hierarchy for app with pid 8647
-    t =   107.26s             Requesting snapshot of accessibility hierarchy for app with pid 8647
-    t =   107.31s             Swipe up Target Application 'com.tenzy.toolkit'
-    t =   107.31s                 Wait for com.tenzy.toolkit to idle
-    t =   107.31s                 Find the Target Application 'com.tenzy.toolkit'
-    t =   107.35s                 Check for interrupting elements affecting "Tenzy" Application
-    t =   107.44s                     Wait for com.apple.springboard to idle
-    t =   107.49s                 Synthesize event
-    t =   107.93s                 Wait for com.tenzy.toolkit to idle
-    t =   109.52s             Requesting snapshot of accessibility hierarchy for app with pid 8647
-    t =   109.76s             Requesting snapshot of accessibility hierarchy for app with pid 8647
-    t =   109.81s             Terminate com.tenzy.toolkit:8647
-    t =   110.84s SMOKE menu
-    t =   110.84s             Open com.tenzy.toolkit
-    t =   110.84s                 Launch com.tenzy.toolkit
-2026-12-08 18:53:50.447 xcodebuild[2926:16357] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-08 18:53:50.447 xcodebuild[2926:16357] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   112.96s                     Setting up automation session
-    t =   120.17s                     Wait for com.tenzy.toolkit to idle
-    t =   123.62s             Wait for com.tenzy.toolkit to become Running Foreground
-    t =   124.63s             Requesting snapshot of accessibility hierarchy for app with pid 9204
-    t =   124.92s             Requesting snapshot of accessibility hierarchy for app with pid 9204
-    t =   124.95s             Swipe up Target Application 'com.tenzy.toolkit'
-    t =   124.95s                 Wait for com.tenzy.toolkit to idle
-    t =   124.96s                 Find the Target Application 'com.tenzy.toolkit'
-    t =   124.98s                 Check for interrupting elements affecting "Tenzy" Application
-    t =   125.01s                     Wait for com.apple.springboard to idle
-    t =   125.05s                 Synthesize event
-    t =   125.48s                 Wait for com.tenzy.toolkit to idle
-    t =   126.10s             Requesting snapshot of accessibility hierarchy for app with pid 9204
-    t =   126.24s             Requesting snapshot of accessibility hierarchy for app with pid 9204
-    t =   126.29s             Terminate com.tenzy.toolkit:9204
-    t =   127.35s SMOKE cards
-    t =   127.35s             Open com.tenzy.toolkit
-    t =   127.35s                 Launch com.tenzy.toolkit
-2026-12-08 18:54:06.911 xcodebuild[2926:16357] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-08 18:54:06.911 xcodebuild[2926:16357] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   128.21s                     Setting up automation session
+    t =   125.61s                     Wait for com.tenzy.toolkit to idle
+    t =   129.30s             Wait for com.tenzy.toolkit to become Running Foreground
+    t =   130.31s             Requesting snapshot of accessibility hierarchy for app with pid 24058
+    t =   130.65s             Requesting snapshot of accessibility hierarchy for app with pid 24058
+    t =   130.70s             Swipe up Target Application 'com.tenzy.toolkit'
+    t =   130.70s                 Wait for com.tenzy.toolkit to idle
+    t =   130.70s                 Find the Target Application 'com.tenzy.toolkit'
+    t =   130.72s                 Check for interrupting elements affecting "Tenzy" Application
+    t =   130.75s                     Wait for com.apple.springboard to idle
+    t =   130.78s                 Synthesize event
+    t =   131.23s                 Wait for com.tenzy.toolkit to idle
+    t =   131.87s             Requesting snapshot of accessibility hierarchy for app with pid 24058
+    t =   131.99s             Requesting snapshot of accessibility hierarchy for app with pid 24058
+    t =   132.02s             Terminate com.tenzy.toolkit:24058
+    t =   133.03s SMOKE gpsdash
+    t =   133.03s             Open com.tenzy.toolkit
+    t =   133.03s                 Launch com.tenzy.toolkit
+2026-12-08 19:03:36.143 xcodebuild[2926:16357] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 19:03:36.143 xcodebuild[2926:16357] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   133.73s                     Setting up automation session
+    t =   141.45s                     Wait for com.tenzy.toolkit to idle
+    t =   146.47s             Wait for com.tenzy.toolkit to become Running Foreground
+    t =   147.48s             Requesting snapshot of accessibility hierarchy for app with pid 24676
+    t =   148.77s             Requesting snapshot of accessibility hierarchy for app with pid 24676
+    t =   148.91s             Swipe up Target Application 'com.tenzy.toolkit'
+    t =   148.91s                 Wait for com.tenzy.toolkit to idle
+    t =   148.91s                 Find the Target Application 'com.tenzy.toolkit'
+    t =   148.99s                 Check for interrupting elements affecting "Tenzy" Application
+    t =   149.14s                     Wait for com.apple.springboard to idle
+    t =   149.23s                 Synthesize event
+    t =   149.66s                 Wait for com.tenzy.toolkit to idle
+    t =   150.29s             Requesting snapshot of accessibility hierarchy for app with pid 24676
+    t =   150.64s             Requesting snapshot of accessibility hierarchy for app with pid 24676
+    t =   150.74s             Terminate com.tenzy.toolkit:24676
+    t =   161.80s SMOKE audiolab
+2026-12-08 19:04:04.914 xcodebuild[2926:16357] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 19:04:04.915 xcodebuild[2926:16357] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   161.80s             Open com.tenzy.toolkit
+    t =   161.80s                 Launch com.tenzy.toolkit
+    t =   163.58s                     Setting up automation session
