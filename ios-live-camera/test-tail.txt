@@ -1,40 +1,40 @@
-    t =     0.08s         Terminate com.tenzy.toolkit:45915
-2026-12-09 08:47:50.767 xcodebuild[2873:15099] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-09 08:47:50.767 xcodebuild[2873:15099] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     2.68s         Setting up automation session
-    t =    12.49s         Wait for com.tenzy.toolkit to idle
-    t =    18.21s Waiting 30.0s for "Photo" Button to exist
-    t =    19.23s     Checking `Expect predicate `existsNoRetry == 1` for object "Photo" Button`
-    t =    19.23s         Checking existence of `"Photo" Button`
-    t =    19.34s Tap "Photo" Button
-    t =    19.34s     Wait for com.tenzy.toolkit to idle
-    t =    19.36s     Find the "Photo" Button
-    t =    19.38s     Check for interrupting elements affecting "Photo" Button
-    t =    19.53s     Synthesize event
-    t =    19.97s     Wait for com.tenzy.toolkit to idle
-    t =    19.99s Waiting 30.0s for "tool-camera" Button to exist
-    t =    21.00s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-camera" Button`
-    t =    21.00s         Checking existence of `"tool-camera" Button`
-    t =    21.05s Checking existence of `"tool-camera" Button`
-    t =    21.10s Find the "tool-camera" Button
-    t =    22.18s Tap "tool-camera" Button
-    t =    22.18s     Wait for com.tenzy.toolkit to idle
-    t =    22.18s     Find the "tool-camera" Button
-    t =    22.24s     Check for interrupting elements affecting "tool-camera" Button
-    t =    22.29s     Synthesize event
-    t =    22.60s     Wait for com.tenzy.toolkit to idle
-    t =    22.76s Checking existence of `"Original text" Button`
-    t =    22.93s Checking existence of `"Original text" StaticText`
-    t =    23.03s Checking existence of `"No text found in that photo." StaticText`
-    t =    25.10s Checking existence of `"Original text" Button`
-    t =    25.45s Tear Down
-Test Case '-[HandyToolsUITests.CameraButtonTests testTranslateReadsAPhotoItTook]' passed (36.334 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testVideoRecordsAClip]' started.
-    t =     0.00s Start Test at 2026-12-09 08:48:25.944
-    t =     0.11s Set Up
-    t =     0.11s Open com.tenzy.toolkit
-    t =     0.11s     Launch com.tenzy.toolkit
-    t =     0.11s         Terminate com.tenzy.toolkit:46572
-2026-12-09 08:48:29.287 xcodebuild[2873:15099] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-09 08:48:29.287 xcodebuild[2873:15099] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     7.71s         Setting up automation session
+    t =     3.17s         Setting up automation session
+    t =    14.73s         Wait for com.tenzy.toolkit to idle
+    t =    20.51s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    20.52s Waiting 90.0s for "What would you like to do?" StaticText to exist
+    t =    21.54s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    21.54s         Checking existence of `"What would you like to do?" StaticText`
+    t =    26.00s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "goal-"'
+    t =    26.14s Find the Any (Element at index 0)
+    t =    26.25s Find the Any (Element at index 1)
+    t =    26.33s Find the Any (Element at index 2)
+    t =    26.41s Find the Any (Element at index 3)
+    t =    26.48s Find the Any (Element at index 4)
+    t =    26.56s Find the "goal-together" Any
+    t =    27.13s Waiting 10.0s for "goal-together" Button to exist
+    t =    28.19s     Checking `Expect predicate `existsNoRetry == 1` for object "goal-together" Button`
+    t =    28.20s         Checking existence of `"goal-together" Button`
+    t =    28.44s Tap "goal-together" Button
+    t =    28.44s     Wait for com.tenzy.toolkit to idle
+    t =    28.44s     Find the "goal-together" Button
+    t =    28.65s     Check for interrupting elements affecting "goal-together" Button
+    t =    28.81s     Synthesize event
+    t =    29.13s     Wait for com.tenzy.toolkit to idle
+    t =    32.95s Waiting 8.0s for Any (First Match) to exist
+    t =    34.00s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    34.00s         Checking existence of `Any (First Match)`
+    t =    34.11s Tap Any (First Match)
+    t =    34.11s     Wait for com.tenzy.toolkit to idle
+    t =    34.13s     Find the Any (First Match)
+    t =    34.24s     Check for interrupting elements affecting "guide-tool-animate" Button
+    t =    34.37s     Synthesize event
+    t =    34.70s     Wait for com.tenzy.toolkit to idle
+    t =    42.14s Checking existence of `Button (First Match)`
+<unknown>:0: warning: -[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp] : [Internal] Thread running at User-initiated quality-of-service class waiting on a lower QoS thread running at Utility quality-of-service class. Investigate ways to avoid priority inversions
+    t =    42.36s Find the Button (First Match)
+    t =    42.53s Tap "BackButton" Button
+    t =    42.53s     Wait for com.tenzy.toolkit to idle
+    t =    42.54s     Find the "BackButton" Button
+    t =    42.63s     Check for interrupting elements affecting "BackButton" Button
+    t =    42.92s     Synthesize event
+    t =    43.43s     Wait for com.tenzy.toolkit to idle
