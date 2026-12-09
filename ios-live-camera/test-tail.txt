@@ -1,40 +1,40 @@
-Test Suite 'CameraButtonTests' failed at 2026-12-09 11:05:06.617.
-	 Executed 17 tests, with 1 failure (0 unexpected) in 1074.919 (1074.990) seconds
-Test Suite 'LiveToolTests' started at 2026-12-09 11:05:06.618.
-Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' started.
-    t =     0.01s Start Test at 2026-12-09 11:05:06.627
-    t =     0.18s Set Up
-    t =     0.19s Open com.tenzy.toolkit
-    t =     0.19s     Launch com.tenzy.toolkit
-    t =     0.19s         Terminate com.tenzy.toolkit:27008
-2026-12-09 11:05:08.471 xcodebuild[3029:15704] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-09 11:05:08.471 xcodebuild[3029:15704] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     2.80s         Setting up automation session
-    t =    11.04s         Wait for com.tenzy.toolkit to idle
-<unknown>:0: warning: -[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing] :     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
-    t =    15.84s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    19.85s Get number of matches for: Descendants matching type Any
-    t =    20.06s Terminate com.tenzy.toolkit:32518
-    t =    21.07s Open com.tenzy.toolkit
-    t =    21.07s     Launch com.tenzy.toolkit
-2026-12-09 11:05:27.714 xcodebuild[3029:15704] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-09 11:05:27.714 xcodebuild[3029:15704] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    22.22s         Setting up automation session
-    t =    30.85s         Wait for com.tenzy.toolkit to idle
-    t =    35.75s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    39.76s Get number of matches for: Descendants matching type Any
-    t =    40.41s Terminate com.tenzy.toolkit:33475
-    t =    41.45s Open com.tenzy.toolkit
-    t =    41.45s     Launch com.tenzy.toolkit
-2026-12-09 11:05:48.076 xcodebuild[3029:15704] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-09 11:05:48.077 xcodebuild[3029:15704] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    42.67s         Setting up automation session
-    t =    52.26s         Wait for com.tenzy.toolkit to idle
-    t =    56.08s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    60.09s Get number of matches for: Descendants matching type Any
-    t =    60.51s Terminate com.tenzy.toolkit:34345
-    t =    62.56s Open com.tenzy.toolkit
-    t =    62.56s     Launch com.tenzy.toolkit
-2026-12-09 11:06:09.196 xcodebuild[3029:15704] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-09 11:06:09.196 xcodebuild[3029:15704] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    67.56s         Setting up automation session
+    t =    23.53s Find the "tool-record" Button
+    t =    24.27s Swipe up Target Application 'com.tenzy.toolkit'
+    t =    24.27s     Wait for com.tenzy.toolkit to idle
+    t =    24.28s     Find the Target Application 'com.tenzy.toolkit'
+    t =    24.49s     Check for interrupting elements affecting "Tenzy" Application
+    t =    24.56s     Synthesize event
+    t =    25.00s     Wait for com.tenzy.toolkit to idle
+    t =    25.90s Checking existence of `"tool-record" Button`
+    t =    26.06s Find the "tool-record" Button
+    t =    27.13s Tap "tool-record" Button
+    t =    27.13s     Wait for com.tenzy.toolkit to idle
+    t =    27.13s     Find the "tool-record" Button
+    t =    27.17s     Check for interrupting elements affecting "tool-record" Button
+    t =    27.38s     Synthesize event
+    t =    27.69s     Wait for com.tenzy.toolkit to idle
+    t =    27.79s Checking existence of `"post-ready" Any`
+    t =    30.35s Checking existence of `"post-ready" Any`
+    t =    32.48s Checking existence of `"post-ready" Any`
+    t =    32.56s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testPostItRecordsAClip]' passed (32.870 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPriceCheckReadsAShelfPhoto]' started.
+    t =     0.00s Start Test at 2026-12-09 12:02:35.898
+    t =     0.04s Set Up
+    t =     0.04s Open com.tenzy.toolkit
+    t =     0.04s     Launch com.tenzy.toolkit
+    t =     0.04s         Terminate com.tenzy.toolkit:18998
+2026-12-09 12:02:37.015 xcodebuild[3058:15887] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 12:02:37.015 xcodebuild[3058:15887] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     7.87s         Setting up automation session
+    t =    15.94s         Wait for com.tenzy.toolkit to idle
+    t =    19.51s Waiting 30.0s for "tool-camera" Button to exist
+    t =    20.51s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-camera" Button`
+    t =    20.51s         Checking existence of `"tool-camera" Button`
+    t =    20.79s Checking existence of `"tool-camera" Button`
+    t =    20.89s Find the "tool-camera" Button
+    t =    21.13s Swipe up Target Application 'com.tenzy.toolkit'
+    t =    21.14s     Wait for com.tenzy.toolkit to idle
+    t =    21.14s     Find the Target Application 'com.tenzy.toolkit'
+    t =    21.23s     Check for interrupting elements affecting "Tenzy" Application
+    t =    21.25s         Wait for com.apple.springboard to idle
