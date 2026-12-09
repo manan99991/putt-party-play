@@ -1,40 +1,40 @@
-    t =   374.03s     Wait for com.tenzy.toolkit to idle
-    t =   376.04s Checking existence of `"Leave" Button`
-    t =   376.20s Checking existence of `"Leave" Button`
-    t =   376.25s Checking existence of `"Discard" Button`
-    t =   376.30s Checking existence of `"Discard" Button`
-    t =   376.36s Checking existence of `"Close" Button`
-    t =   376.41s Checking existence of `"Close" Button`
-    t =   376.47s Checking existence of `"Don't Save" Button`
-    t =   376.53s Checking existence of `"Don't Save" Button`
-    t =   376.58s Waiting 10.0s for "BackButton" Button to not exist
-    t =   377.61s     Checking `Expect predicate `existsNoRetry == 0` for object "BackButton" Button`
-    t =   377.61s         Checking existence of `"BackButton" Button`
-    t =   377.66s Waiting 10.0s for Any (First Match) to exist
-    t =   378.67s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =   378.67s         Checking existence of `Any (First Match)`
-RESULTPAGE fitit: ok — 0 share button(s), 67s
-    t =   378.70s Terminate com.tenzy.toolkit:13956
-    t =   379.71s Open com.tenzy.toolkit
-    t =   379.71s     Launch com.tenzy.toolkit
-2026-12-09 14:01:47.196 xcodebuild[2450:12693] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-09 14:01:47.196 xcodebuild[2450:12693] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   381.51s         Setting up automation session
-    t =   390.11s         Wait for com.tenzy.toolkit to idle
-    t =   401.20s Wait for com.tenzy.toolkit to become Running Foreground
-    t =   403.21s Checking existence of `"Allow" Button`
-    t =   403.26s Checking existence of `"OK" Button`
-    t =   403.31s Checking existence of `"Allow Full Access" Button`
-    t =   403.35s Checking existence of `"Allow While Using App" Button`
-    t =   405.38s Checking existence of `"Allow" Button`
-    t =   405.41s Checking existence of `"OK" Button`
-    t =   405.44s Checking existence of `"Allow Full Access" Button`
-    t =   405.48s Checking existence of `"Allow While Using App" Button`
-    t =   407.52s Checking existence of `"Allow" Button`
-    t =   407.55s Checking existence of `"OK" Button`
-    t =   407.58s Checking existence of `"Allow Full Access" Button`
-    t =   407.61s Checking existence of `"Allow While Using App" Button`
-    t =   409.66s Checking existence of `"Allow" Button`
-    t =   409.72s Checking existence of `"OK" Button`
-    t =   409.76s Checking existence of `"Allow Full Access" Button`
-    t =   409.80s Checking existence of `"Allow While Using App" Button`
+    t =   717.74s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
+    t =   717.77s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
+    t =   717.80s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
+    t =   718.17s Get all elements bound by index for: Descendants matching type Button
+    t =   718.47s Checking existence of `Button (Element at index 0)`
+    t =   718.51s Find the Button (Element at index 0)
+    t =   718.56s Find the "BackButton" Button
+    t =   718.82s Find the "BackButton" Button
+    t =   718.89s Checking existence of `"ActivityListView" Other`
+    t =   718.95s Checking existence of `"ActivityListView" Other`
+    t =   719.13s Tap "BackButton" Button[0.50, 0.50]
+    t =   719.13s     Wait for com.tenzy.toolkit to idle
+    t =   719.13s     Find the "BackButton" Button
+    t =   719.20s     Check for interrupting elements affecting "BackButton" Button
+    t =   719.69s     Synthesize event
+    t =   719.70s         Find the "BackButton" Button
+    t =   720.39s         Find the "BackButton" Button
+    t =   721.31s         Find the "BackButton" Button
+    t =   722.52s     Wait for com.tenzy.toolkit to idle
+    t =   725.47s Checking existence of `"Leave" Button`
+    t =   726.07s Checking existence of `"Leave" Button`
+    t =   726.64s Checking existence of `"Discard" Button`
+    t =   727.05s Checking existence of `"Discard" Button`
+    t =   727.46s Checking existence of `"Close" Button`
+    t =   727.81s Checking existence of `"Close" Button`
+    t =   727.87s Checking existence of `"Don't Save" Button`
+    t =   728.25s Checking existence of `"Don't Save" Button`
+    t =   729.01s Waiting 10.0s for "BackButton" Button to not exist
+    t =   730.02s     Checking `Expect predicate `existsNoRetry == 0` for object "BackButton" Button`
+    t =   730.03s         Checking existence of `"BackButton" Button`
+    t =   730.10s Waiting 10.0s for Any (First Match) to exist
+    t =   731.14s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   731.14s         Checking existence of `Any (First Match)`
+RESULTPAGE qrwifi: ok — 0 share button(s), 130s
+    t =   731.19s Terminate com.tenzy.toolkit:22259
+    t =   783.27s Open com.tenzy.toolkit
+    t =   783.27s     Launch com.tenzy.toolkit
+2026-12-09 14:08:30.980 xcodebuild[2450:12693] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 14:08:30.985 xcodebuild[2450:12693] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   787.40s         Setting up automation session
