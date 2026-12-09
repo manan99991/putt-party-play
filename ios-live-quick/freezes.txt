@@ -1,1 +1,2 @@
 SLOW| main thread busy at 05:16:49 (sample 3): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance ToolDestination | closure #1 in closure #1 in closure #1 in FitSteps.body.getter | protocol witness for static View._makeViewList(view:inputs:) in conformance ScrubView | type metadata accessor for ColorVisionView
+SLOW| main thread busy at 05:25:30 (sample 9): 61% busy in: system code only
