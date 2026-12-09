@@ -1,40 +1,40 @@
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|124 s and still waiting
-    t =   230.05s Checking existence of `"studio-post" Any`
-    t =   240.39s Checking existence of `"studio-post" Any`
-    t =   250.82s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|156 s and still waiting
-    t =   261.34s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|found after 166 s
-    t =   261.47s Checking existence of `"video-finish" Any`
-    t =   261.59s Waiting 4.0s for "post-tiktok" Button to exist
-    t =   262.64s     Checking `Expect predicate `existsNoRetry == 1` for object "post-tiktok" Button`
-    t =   262.65s         Checking existence of `"post-tiktok" Button`
-    t =   262.81s Checking existence of `"post-tiktok" Button`
-    t =   262.91s Checking existence of `"post-tiktok" Button`
-    t =   263.02s Find the "post-tiktok" Button
-    t =   264.14s Tap "post-tiktok" Button
-    t =   264.14s     Wait for com.tenzy.toolkit to idle
-    t =   264.15s     Find the "post-tiktok" Button
-    t =   264.24s     Check for interrupting elements affecting "post-tiktok" Button
-    t =   264.39s     Synthesize event
-    t =   264.74s     Wait for com.tenzy.toolkit to idle
-    t =   264.83s Checking existence of `"post-open" Button`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
-    t =   274.94s Checking existence of `"post-open" Button`
-<unknown>:0: warning: -[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|found after 10 s
-    t =   275.35s Tear Down
-Test Case '-[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]' passed (278.548 seconds).
-Test Suite 'CameraButtonTests' failed at 2026-12-09 07:28:57.969.
-	 Executed 17 tests, with 1 failure (0 unexpected) in 1279.705 (1279.760) seconds
-Test Suite 'LiveToolTests' started at 2026-12-09 07:28:57.974.
-Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' started.
-    t =     0.00s Start Test at 2026-12-09 07:28:57.975
-    t =     0.17s Set Up
-    t =     0.18s Open com.tenzy.toolkit
-    t =     0.18s     Launch com.tenzy.toolkit
-    t =     0.18s         Terminate com.tenzy.toolkit:31760
-2026-12-09 07:29:01.841 xcodebuild[3895:18103] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-09 07:29:01.842 xcodebuild[3895:18103] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     5.59s         Setting up automation session
-    t =    15.46s         Wait for com.tenzy.toolkit to idle
+    t =    57.77s Terminate com.tenzy.toolkit:50358
+    t =    58.81s Open com.tenzy.toolkit
+    t =    58.81s     Launch com.tenzy.toolkit
+2026-12-09 07:36:44.045 xcodebuild[3895:18103] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 07:36:44.046 xcodebuild[3895:18103] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    67.69s         Setting up automation session
+    t =    78.50s         Wait for com.tenzy.toolkit to idle
+    t =    84.24s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    84.24s Waiting 90.0s for "What would you like to do?" StaticText to exist
+    t =    85.31s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    85.33s         Checking existence of `"What would you like to do?" StaticText`
+    t =    92.57s Terminate com.tenzy.toolkit:50979
+    t =    93.60s Open com.tenzy.toolkit
+    t =    93.60s     Launch com.tenzy.toolkit
+2026-12-09 07:37:18.855 xcodebuild[3895:18103] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 07:37:18.855 xcodebuild[3895:18103] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   120.10s         Setting up automation session
+    t =   128.00s         Wait for com.tenzy.toolkit to idle
+    t =   134.23s Wait for com.tenzy.toolkit to become Running Foreground
+    t =   134.24s Waiting 90.0s for "What would you like to do?" StaticText to exist
+    t =   135.25s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =   135.25s         Checking existence of `"What would you like to do?" StaticText`
+    t =   136.32s         Capturing element debug description
+    t =   137.32s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =   137.32s         Checking existence of `"What would you like to do?" StaticText`
+    t =   137.40s         Capturing element debug description
+    t =   138.25s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =   138.25s         Checking existence of `"What would you like to do?" StaticText`
+    t =   138.36s         Capturing element debug description
+    t =   139.29s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =   139.29s         Checking existence of `"What would you like to do?" StaticText`
+    t =   143.70s Terminate com.tenzy.toolkit:51618
+    t =   144.73s Tear Down
+Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' passed (144.955 seconds).
+Test Suite 'MultiPhotoTests' passed at 2026-12-09 07:38:10.177.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 285.603 (285.608) seconds
+Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-09 07:38:10.187.
+	 Executed 22 tests, with 1 failure (0 unexpected) in 1831.898 (1831.979) seconds
+Test Suite 'Selected tests' failed at 2026-12-09 07:38:10.188.
+	 Executed 22 tests, with 1 failure (0 unexpected) in 1831.898 (1831.983) seconds
