@@ -20,3 +20,29 @@ Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passe
 Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
 Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (40.252 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (39.073 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (22.801 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' passed (29.467 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' passed (21.427 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' passed (19.128 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' passed (28.761 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' passed (34.269 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' passed (19.341 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' passed (41.486 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' passed (55.989 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' passed (44.234 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' passed (80.338 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheFlipbookIsARealStackOfPagesTurning]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testTheFlipbookIsARealStackOfPagesTurning]' passed (148.074 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheFoldIsARealAccordion]' started.
