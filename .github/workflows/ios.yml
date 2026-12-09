@@ -291,15 +291,15 @@ jobs:
           - part: promise1
             device: iPhone
             split: "PromiseTests 1 3"
-            runner: mac
+            runner: github   # 8 Dec: Mac mini offline; set back to mac when it is online
           - part: promise2
             device: iPhone
             split: "PromiseTests 2 3"
-            runner: mac
+            runner: github   # 8 Dec: Mac mini offline; set back to mac when it is online
           - part: promise3
             device: iPhone
             split: "PromiseTests 3 3"
-            runner: mac
+            runner: github   # 8 Dec: Mac mini offline; set back to mac when it is online
           - part: ipad
             device: iPad
             only: "-only-testing:HandyToolsUITests/ToolSmokeTests"
