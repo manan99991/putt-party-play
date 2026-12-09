@@ -276,9 +276,14 @@ jobs:
         # `split: "Class k n"` runs every n-th test of that class, starting with the k-th.
         include:
           # 29 Nov: unit (seconds of tests), camera and flows (~3 min each) share one Mac now that none of them builds.
+          # 9 Dec: quick ran out of its 80 min — the unit tests alone took ~45 min on a busy Mac, then the three UI
+          # classes were still relaunching the app (no failures, no app freeze) when the clock ran out. Split in two.
           - part: quick
             device: iPhone
-            only: "-only-testing:HandyToolsTests -only-testing:HandyToolsUITests/CameraButtonTests -only-testing:HandyToolsUITests/LiveToolTests -only-testing:HandyToolsUITests/MultiPhotoTests"
+            only: "-only-testing:HandyToolsTests"
+          - part: camera
+            device: iPhone
+            only: "-only-testing:HandyToolsUITests/CameraButtonTests -only-testing:HandyToolsUITests/LiveToolTests -only-testing:HandyToolsUITests/MultiPhotoTests"
           - part: smoke
             device: iPhone
             only: "-only-testing:HandyToolsUITests/ToolSmokeTests"
