@@ -63,6 +63,6 @@
     "maxEvents": 300
   },
   "networks": {
-    "order": null
+    "order": ["unity", "admob", "levelplay"]
   }
 }
