@@ -223,8 +223,20 @@ final class CameraButtonTests: XCTestCase {
         tap(app, "trailer-make")
         // 9 Dec: the trailer (narrator voice + score + render) took 597 s on the 4 Dec pass and was still "Making
         // your trailer…" at 420 s today on a busy simulator — slow, not stuck. Give it 12 minutes on the simulator.
-        XCTAssertTrue(appears(app.descendants(matching: .any)["trailer-result"].firstMatch, within: 720),
-                      "no finished trailer — \(PromiseTests.onScreen(app))")
+        // 9 Dec (2nd): the picture pass alone ran past 12 min on the GPU-less runner, still moving (87%, "1:44 left").
+        // So the bar is "never stuck", not a stopwatch: fail only if the stage and percent stop changing for 3 min
+        // (or after 25 min overall), and still demand the finished trailer at the end.
+        let result = app.descendants(matching: .any)["trailer-result"].firstMatch
+        let stage = app.staticTexts["trailer-stage"].firstMatch
+        var last = "", lastChange = Date()
+        let started = Date()
+        while !result.exists && Date().timeIntervalSince(started) < 1500 {
+            let now = stage.exists ? stage.label : ""
+            if now != last { last = now; lastChange = Date() }
+            if Date().timeIntervalSince(lastChange) > 180 { break }
+            _ = result.waitForExistence(timeout: 15)
+        }
+        XCTAssertTrue(result.exists, "no finished trailer (stuck at \"\(last)\" for \(Int(Date().timeIntervalSince(lastChange))) s) — \(PromiseTests.onScreen(app))")
     }
 
     func testPostItRecordsAClip() {
