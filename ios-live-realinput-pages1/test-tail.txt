@@ -1,40 +1,40 @@
-    t =   615.49s Find the "chevron.left" Button
-    t =   615.52s Find the "chevron.left" Button
-    t =   615.58s Find the Window (First Match)
-    t =   615.60s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
-    t =   615.71s Checking existence of `Button (Element at index 0)`
-    t =   615.82s Find the Button (Element at index 0)
-    t =   615.92s Find the "chevron.left" Button
-    t =   616.02s Find the "chevron.left" Button
-    t =   616.25s Find the "chevron.left" Button
-    t =   616.29s Checking existence of `"ActivityListView" Other`
-    t =   616.36s Checking existence of `"ActivityListView" Other`
-    t =   616.41s Tap "chevron.left" Button[0.50, 0.50]
-    t =   616.41s     Wait for com.tenzy.toolkit to idle
-    t =   616.41s     Find the "chevron.left" Button
-    t =   616.48s     Check for interrupting elements affecting "chevron.left" Button
-    t =   616.55s     Synthesize event
-    t =   616.55s         Find the "chevron.left" Button
-    t =   616.59s         Find the "chevron.left" Button
-    t =   616.95s         Find the "chevron.left" Button
-    t =   617.32s     Wait for com.tenzy.toolkit to idle
-    t =   618.91s Checking existence of `"Leave" Button`
-    t =   619.03s Checking existence of `"Leave" Button`
-    t =   619.08s Checking existence of `"Discard" Button`
-    t =   619.14s Checking existence of `"Discard" Button`
-    t =   619.18s Checking existence of `"Close" Button`
-    t =   619.24s Checking existence of `"Close" Button`
-    t =   619.28s Checking existence of `"Don't Save" Button`
-    t =   619.35s Checking existence of `"Don't Save" Button`
-    t =   619.46s Waiting 10.0s for "chevron.left" Button to not exist
-    t =   620.47s     Checking `Expect predicate `existsNoRetry == 0` for object "chevron.left" Button`
-    t =   620.48s         Checking existence of `"chevron.left" Button`
-    t =   620.57s Waiting 10.0s for Any (First Match) to exist
-    t =   621.62s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =   621.62s         Checking existence of `Any (First Match)`
-RESULTPAGE run-receipt-run: ok — 2 share button(s), 81s
-    t =   621.68s Terminate com.tenzy.toolkit:43179
-    t =   630.74s Open com.tenzy.toolkit
-    t =   630.74s     Launch com.tenzy.toolkit
-2026-12-09 15:54:45.484 xcodebuild[2879:15059] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-09 15:54:45.484 xcodebuild[2879:15059] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =  1364.07s     Find the Target Application 'com.tenzy.toolkit'
+    t =  1364.12s     Check for interrupting elements affecting "Tenzy" Application
+    t =  1364.16s     Synthesize event
+    t =  1364.59s     Wait for com.tenzy.toolkit to idle
+    t =  1365.07s Checking existence of `"ActivityListView" Other`
+DIAG| run-video-still after swipe 2: Share sheet in tree=false
+    t =  1365.15s Swipe up Target Application 'com.tenzy.toolkit'
+    t =  1365.15s     Wait for com.tenzy.toolkit to idle
+    t =  1365.15s     Find the Target Application 'com.tenzy.toolkit'
+    t =  1365.19s     Check for interrupting elements affecting "Tenzy" Application
+    t =  1365.24s     Synthesize event
+    t =  1365.70s     Wait for com.tenzy.toolkit to idle
+    t =  1366.19s Checking existence of `"ActivityListView" Other`
+DIAG| run-video-still after swipe 3: Share sheet in tree=false
+    t =  1369.28s Checking existence of `"ActivityListView" Other`
+DIAG| run-video-still after the scroll rests: Share sheet in tree=false
+    t =  1369.35s Find the Window (First Match)
+    t =  1369.36s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
+    t =  1369.40s Checking existence of `Button (Element at index 0)`
+    t =  1369.43s Find the Button (Element at index 0)
+    t =  1369.48s Find the "chevron.left" Button
+    t =  1369.52s Find the "chevron.left" Button
+    t =  1369.56s Find the Window (First Match)
+    t =  1369.57s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
+    t =  1369.61s Checking existence of `Button (Element at index 0)`
+    t =  1369.65s Find the Button (Element at index 0)
+    t =  1369.69s Find the "chevron.left" Button
+    t =  1369.75s Find the "chevron.left" Button
+    t =  1369.80s Find the "chevron.left" Button
+    t =  1369.85s Checking existence of `"ActivityListView" Other`
+    t =  1369.90s Checking existence of `"ActivityListView" Other`
+    t =  1369.96s Tap "chevron.left" Button[0.50, 0.50]
+    t =  1369.96s     Wait for com.tenzy.toolkit to idle
+    t =  1369.96s     Find the "chevron.left" Button
+    t =  1370.01s     Check for interrupting elements affecting "chevron.left" Button
+    t =  1370.06s     Synthesize event
+    t =  1370.06s         Find the "chevron.left" Button
+    t =  1370.20s         Find the "chevron.left" Button
+    t =  1370.24s         Find the "chevron.left" Button
+    t =  1370.58s     Wait for com.tenzy.toolkit to idle

@@ -1,1 +1,2 @@
 SLOW| main thread busy at 15:52:50 (sample 3): 66% busy in: system code only
+SLOW| main thread busy at 16:02:14 (sample 5): 100% busy in: initializeWithCopy for BuilderView
