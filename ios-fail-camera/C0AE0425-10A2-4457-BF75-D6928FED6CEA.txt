@@ -1,5 +1,0 @@
-Query chain:
- →Find: Target Application 'com.tenzy.toolkit'
-  ↪︎Find: Descendants matching type Any
-    ↪︎Find: Elements matching predicate '"guide-tool-scrub" IN identifiers'
-      ↪︎Find: First Match
