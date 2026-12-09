@@ -1,17 +1,3 @@
 [
-  {
-    "attachments" : [
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34",
-        "deviceName" : "iPhone 18 Pro",
-        "exportedFileName" : "24A6C36F-F5DD-48B6-8793-44D18FB1B9F7",
-        "isAssociatedWithFailure" : true,
-        "suggestedHumanReadableName" : "Hang (Spindump)_0_D7737A5A-008A-42C3-AFEA-74791C7DB057.txt",
-        "timestamp" : 1796784297.914
-      }
-    ],
-    "testIdentifier" : "Animate3DTests/testBeatZoomPunchesThrough()",
-    "testIdentifierURL" : "test://com.apple.xcode/HandyTools/HandyToolsTests/Animate3DTests/testBeatZoomPunchesThrough"
-  }
+
 ]
