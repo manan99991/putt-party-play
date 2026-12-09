@@ -1,221 +1,588 @@
-Analysis of sampling HandyTools (pid 80145) every 10 milliseconds
-Process:         HandyTools [80145]
-Path:            /Users/USER/Library/Developer/CoreSimulator/Devices/D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34/data/Containers/Bundle/Application/56873AA4-474B-48B3-A853-327E97BA1CC0/HandyTools.app/HandyTools
-Load Address:    0x104c94000
+Analysis of sampling HandyTools (pid 21689) every 10 milliseconds
+Process:         HandyTools [21689]
+Path:            /Users/USER/Library/Developer/CoreSimulator/Devices/D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34/data/Containers/Bundle/Application/15FA1B89-E006-4837-B397-0989D410968C/HandyTools.app/HandyTools
+Load Address:    0x100f64000
 Identifier:      com.tenzy.toolkit
 Version:         1.2.65 (1)
 Code Type:       ARM64
 Platform:        iOS Simulator
-Parent Process:  launchd_sim [1534]
+Parent Process:  launchd_sim [1748]
 Target Type:     live task (Roots Present)
 
-Date/Time:       2026-12-08 09:53:53.825 +0000
-Launch Time:     2026-12-08 09:53:12.889 +0000
+Date/Time:       2026-12-09 14:10:40.325 +0000
+Launch Time:     2026-12-09 14:10:32.099 +0000
 OS Version:      macOS 27.0.1 (26A434)
 Report Version:  7
 Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         63.3M
+Physical footprint (peak):  64.2M
+Idle exit:                  untracked
 ----
 
 Call graph:
-    8 Thread_212295   DispatchQueue_1: com.apple.main-thread  (serial)
-    + 8 start  (in dyld) + 6688  [0x104e3de80]
-    +   8 start_sim  (in dyld_sim) + 20  [0x104f88350]
-    +     8 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  [0x1161ba610]
-    +       8 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  [0x11615c228]
-    +         8 static App.main()  (in SwiftUI) + 148  [0x1c9b09750]
-    +           8 runApp<A>(_:)  (in SwiftUI) + 204  [0x1c9d8b784]
-    +             8 closure #1 in KitRendererCommon(_:)  (in SwiftUI) + 164  [0x1c9d8b908]
-    +               8 UIApplicationMain  (in UIKitCore) + 124  [0x1c5535e30]
-    +                 8 GSEventRunModal  (in GraphicsServices) + 116  [0x2219199ac]
-    +                   8 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x1c01de040]
-    +                     5 __CFRunLoopRun  (in CoreFoundation) + 2116  [0x1c01e35d8]
-    +                     ! 5 __CFRunLoopDoSource1  (in CoreFoundation) + 476  [0x1c01e44c8]
-    +                     !   5 __CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__  (in CoreFoundation) + 56  [0x1c01e4e78]
-    +                     !     5 mshMIGPerform  (in AXRuntime) + 332  [0x1d16675f4]
-    +                     !       5 _XCopyParameterizedAttributeValue  (in AXRuntime) + 320  [0x1d16957dc]
-    +                     !         5 _AXXMIGCopyParameterizedAttributeValue  (in AXRuntime) + 696  [0x1d1658328]
-    +                     !           5 _handleNonMainThreadCallback  (in AXRuntime) + 52  [0x1d1657b98]
-    +                     !             5 ___AXXMIGCopyParameterizedAttributeValue_block_invoke  (in AXRuntime) + 60  [0x1d1658468]
-    +                     !               5 _copyParameterizedAttributeValueCallback  (in UIAccessibility) + 336  [0x1f022c250]
-    +                     !                 5 -[UIApplicationAccessibility _iosAccessibilityAttributeValue:forParameter:]  (in UIKit) + 1288  [0x1c8cbfd50]
-    +                     !                   5 -[NSObject(AXPrivCategory) _iosAccessibilityAttributeValue:forParameter:]  (in UIAccessibility) + 8472  [0x1f024f0a4]
-    +                     !                     5 -[NSObject(UIAccessibilityAutomation) _accessibilityUserTestingSnapshotWithOptions:]  (in UIAccessibility) + 848  [0x1f027fd60]
-    +                     !                       2 -[NSObject(UIAccessibilityAutomation) _accessibilityUserTestingSnapshotDescendantsWithAttributes:maxDepth:maxChildren:maxArrayCount:honorsModalViews:]  (in UIAccessibility) + 768  [0x1f027e62c]
-    +                     !                       : 2 _accessibilityAttributesForObject  (in UIAccessibility) + 332  [0x1f027ece4]
-    +                     !                       :   1 -[NSObject(AXPrivCategory) _iosAccessibilityAttributeValue:]  (in UIAccessibility) + 1544  [0x1f0250898]
-    +                     !                       :   | 1 -[NSObject(AXPrivCategory) _accessibilityProcessedLabelAttribute]  (in UIAccessibility) + 28  [0x1f024b3dc]
-    +                     !                       :   |   1 -[AccessibilityNodeAccessibility _accessibilityAXAttributedLabel]  (in SwiftUI) + 68  [0x1c8c14f3c]
-    +                     !                       :   |     1 -[NSObject(AXPrivCategory) _accessibilityAXAttributedLabel]  (in UIAccessibility) + 160  [0x1f024be94]
-    +                     !                       :   |       1 -[NSObject(AXPrivCategory) _accessibilityPotentiallyAttributedValueForNonAttributedSelector:attributedSelector:]  (in UIAccessibility) + 236  [0x1f024bcf4]
-    +                     !                       :   |         1 @objc AccessibilityNode.accessibilityLabel.getter  (in SwiftUI) + 60  [0x1c9ca93bc]
-    +                     !                       :   |           1 specialized AccessibilityNode.resolvedPlainTexts(_:separator:)  (in SwiftUI) + 464  [0x1c9f21008]
-    +                     !                       :   |             1 static AccessibilityCore.textsResolvedToPlainText(_:in:options:idiom:separator:)  (in SwiftUICore) + 140  [0x1c6eba818]
-    +                     !                       :   |               1 static AccessibilityCore.textResolvedToPlainText(_:in:options:idiom:)  (in SwiftUICore) + 348  [0x1c6eb9800]
-    +                     !                       :   |                 1 specialized Text.resolve<A>(into:in:with:)  (in SwiftUICore) + 236  [0x1c6ebca40]
-    +                     !                       :   |                   1 AccessibilityImageLabel.SystemSymbolTextStorage.resolve<A>(into:in:with:)  (in SwiftUICore) + 104  [0x1c79805c8]
-    +                     !                       :   |                     1 specialized static AccessibilityCore.description(for:in:)  (in SwiftUICore) + 264  [0x1c781faf4]
-    +                     !                       :   |                       1 AXSwiftUIDescriptionForSymbolName  (in SwiftUICore) + 264  [0x1c6db87cc]
-    +                     !                       :   |                         1 AXSSAccessibilityDescriptionForSymbolName  (in AccessibilitySharedSupport) + 200  [0x1fd2bc2d0]
-    +                     !                       :   |                           1 AXNSLocalizedStringForLocale  (in libAccessibility.dylib) + 144  [0x1d1639b40]
-    +                     !                       :   |                             1 AXLocalizedStringForLocale  (in libAccessibility.dylib) + 136  [0x1d1639c04]
-    +                     !                       :   |                               1 CFBundleCopyLocalizedStringForLocalization  (in CoreFoundation) + 216  [0x1c02bf1a4]
-    +                     !                       :   |                                 1 _CFBundleCopyLocalizedStringForLocalizationAndTableURL  (in CoreFoundation) + 136  [0x1c02c16a8]
-    +                     !                       :   |                                   1 _CFBundleCopyLocalizedStringForLocalizationTableURLAndMarkdownOption  (in CoreFoundation) + 372  [0x1c02c0738]
-    +                     !                       :   |                                     1 _copyStringTable  (in CoreFoundation) + 596  [0x1c02c0f8c]
-    +                     !                       :   |                                       1 _CFBundleGetStringsSources  (in CoreFoundation) + 2264  [0x1c02bff90]
-    +                     !                       :   |                                         1 _CFBundleLoadNonLocTableData  (in CoreFoundation) + 164  [0x1c02c01d0]
-    +                     !                       :   |                                           1 _CFDataCreateFromURL  (in CoreFoundation) + 80  [0x1c0256320]
-    +                     !                       :   |                                             1 _CFReadBytesFromFile  (in CoreFoundation) + 176  [0x1c019c41c]
-    +                     !                       :   |                                               1 open  (in libsystem_kernel.dylib) + 60  [0x104d33988]
-    +                     !                       :   |                                                 1 __open  (in libsystem_kernel.dylib) + 8  [0x104d29574]
-    +                     !                       :   1 -[NSObject(AXPrivCategory) _iosAccessibilityAttributeValue:]  (in UIAccessibility) + 5632  [0x1f0251890]
-    +                     !                       :     1 -[NSObject(AXPrivCategory) _accessibilityIsUserInteractionEnabled]  (in UIAccessibility) + 12  [0x1f0244bd0]
-    +                     !                       :       1 @objc AccessibilityNode.accessibilityTraits.getter  (in SwiftUI) + 28  [0x1c9ca933c]
-    +                     !                       :         1 AccessibilityNode.resolvedTraits.getter  (in SwiftUI) + 1104  [0x1c9f14d90]
-    +                     !                       :           1 AccessibilityNode.impliedVisibility(consideringParent:with:)  (in SwiftUI) + 416  [0x1c9f17764]
-    +                     !                       :             1 <deduplicated_symbol>  (in SwiftUICore) + 0  [0x1c6df246c]
-    +                     !                       2 -[NSObject(UIAccessibilityAutomation) _accessibilityUserTestingSnapshotDescendantsWithAttributes:maxDepth:maxChildren:maxArrayCount:honorsModalViews:]  (in UIAccessibility) + 844  [0x1f027e678]
-    +                     !                       : 2 -[NSObject(AXPrivCategory) _iosAccessibilityAttributeValue:]  (in UIAccessibility) + 3820  [0x1f025117c]
-    +                     !                       :   2 -[NSObject(UIAccessibilityAutomation) _accessibilityUserTestingChildrenCount]  (in UIAccessibility) + 168  [0x1f027dc20]
-    +                     !                       :     2 -[AccessibilityNodeAccessibility automationElements]  (in SwiftUI) + 160  [0x1c8c14770]
-    +                     !                       :       2 @objc AccessibilityNode.accessibilityUserInputLabels.getter  (in SwiftUI) + 40  [0x1c9cab640]
-    +                     !                       :         2 AccessibilityNode.automationElements.getter  (in SwiftUI) + 348  [0x1c9cab7dc]
-    +                     !                       :           2 AccessibilityNode.supplementaryLinkElements.getter  (in SwiftUI) + 132  [0x1c9f16178]
-    +                     !                       :             2 AccessibilityNode.linkRotor.getter  (in SwiftUI) + 856  [0x1c9f15db4]
-    +                     !                       :               2 specialized AccessibilityNode.resolvedAttributedTexts(_:options:separator:)  (in SwiftUI) + 1200  [0x1c9f20ab0]
-    +                     !                       :                 2 static AccessibilityCore.textsResolvedToAttributedText(_:in:options:idiom:separator:)  (in SwiftUICore) + 216  [0x1c6ebbe08]
-    +                     !                       :                   1 static AccessibilityCore.textResolvedToAttributedText(_:in:options:idiom:)  (in SwiftUICore) + 700  [0x1c6eb9f30]
-    +                     !                       :                   | 1 specialized Text.resolve<A>(into:in:with:)  (in SwiftUICore) + 280  [0x1c6ebcbbc]
-    +                     !                       :                   |   1 outlined assign with take of Text.Style  (in SwiftUICore) + 52  [0x1c6ece090]
-    +                     !                       :                   |     1 assignWithTake for Text.Style  (in SwiftUICore) + 80  [0x1c7833b98]
-    +                     !                       :                   |       1 outlined destroy of Font  (in SwiftUICore) + 0  [0x1c749663c]
-    +                     !                       :                   1 static AccessibilityCore.textResolvedToAttributedText(_:in:options:idiom:)  (in SwiftUICore) + 1116  [0x1c6eba0d0]
-    +                     !                       :                     1 -[NSMutableAttributedString removeAttribute:range:]  (in Foundation) + 92  [0x1c04c544c]
-    +                     !                       :                       1 -[NSAttributeDictionary mutableCopyWithZone:]  (in UIFoundation) + 156  [0x1d22323dc]
-    +                     !                       :                         1 __NSDictionaryMutablePlaceholder  (in CoreFoundation) + 0  [0x1c02f3388]
-    +                     !                       1 -[NSObject(UIAccessibilityAutomation) _accessibilityUserTestingSnapshotDescendantsWithAttributes:maxDepth:maxChildren:maxArrayCount:honorsModalViews:]  (in UIAccessibility) + 996  [0x1f027e710]
-    +                     !                         1 -[NSObject(AXPrivCategory) _iosAccessibilityAttributeValue:]  (in UIAccessibility) + 5160  [0x1f02516b8]
-    +                     !                           1 -[AccessibilityNodeAccessibility automationElements]  (in SwiftUI) + 160  [0x1c8c14770]
-    +                     !                             1 @objc AccessibilityNode.accessibilityUserInputLabels.getter  (in SwiftUI) + 40  [0x1c9cab640]
-    +                     !                               1 AccessibilityNode.automationElements.getter  (in SwiftUI) + 348  [0x1c9cab7dc]
-    +                     !                                 1 AccessibilityNode.supplementaryLinkElements.getter  (in SwiftUI) + 132  [0x1c9f16178]
-    +                     !                                   1 AccessibilityNode.linkRotor.getter  (in SwiftUI) + 856  [0x1c9f15db4]
-    +                     !                                     1 specialized AccessibilityNode.resolvedAttributedTexts(_:options:separator:)  (in SwiftUI) + 1200  [0x1c9f20ab0]
-    +                     !                                       1 static AccessibilityCore.textsResolvedToAttributedText(_:in:options:idiom:separator:)  (in SwiftUICore) + 216  [0x1c6ebbe08]
-    +                     !                                         1 static AccessibilityCore.textResolvedToAttributedText(_:in:options:idiom:)  (in SwiftUICore) + 700  [0x1c6eb9f30]
-    +                     !                                           1 specialized Text.resolve<A>(into:in:with:)  (in SwiftUICore) + 268  [0x1c6ebcbb0]
-    +                     !                                             1 specialized Text.Storage.resolve<A>(into:in:with:)  (in SwiftUICore) + 232  [0x1c6ebd830]
-    +                     !                                               1 specialized Text.Resolved.append<A>(_:in:with:isUniqueSizeVariant:)  (in SwiftUICore) + 416  [0x1c6ebd328]
-    +                     !                                                 1 Text.Resolved.append(_:with:in:)  (in SwiftUICore) + 516  [0x1c782a68c]
-    +                     !                                                   1 -[NSConcreteMutableAttributedString initWithString:attributes:]  (in Foundation) + 164  [0x1c04c59bc]
-    +                     !                                                     1 +[NSAttributeDictionary newWithDictionary:]  (in UIFoundation) + 132  [0x1d223189c]
-    +                     !                                                       1 -[NSConcreteHashTable getItem:]  (in Foundation) + 56  [0x1c051fb18]
-    +                     !                                                         1 hashProbe  (in Foundation) + 352  [0x1c051f7fc]
-    +                     !                                                           1 -[NSAttributeDictionary isEqualToDictionary:]  (in UIFoundation) + 872  [0x1d2232788]
-    +                     !                                                             1 @objc _SwiftDeferredNSDictionary.object(forKey:)  (in libswiftCore.dylib) + 0  [0x1c1732890]
-    +                     3 __CFRunLoopRun  (in CoreFoundation) + 1100  [0x1c01e31e0]
-    +                       3 __CFRunLoopServiceMachPort  (in CoreFoundation) + 156  [0x1c01e4010]
-    +                         3 mach_msg  (in libsystem_kernel.dylib) + 20  [0x104d28edc]
-    +                           3 mach_msg_overwrite  (in libsystem_kernel.dylib) + 484  [0x104d30c58]
-    +                             3 mach_msg2_internal  (in libsystem_kernel.dylib) + 72  [0x104d3a0e4]
-    +                               3 mach_msg2_trap  (in libsystem_kernel.dylib) + 8  [0x104d28b5c]
-    8 Thread_212526: Tenzy: GPS Dashboard · —
-    + 8 thread_start  (in libsystem_pthread.dylib) + 8  [0x105a45a88]
-    +   8 _pthread_start  (in libsystem_pthread.dylib) + 104  [0x105a4a680]
-    +     8 __NSThread__start__  (in Foundation) + 716  [0x1c05e452c]
-    +       8 thunk for @escaping @callee_guaranteed @Sendable () -> ()  (in HandyTools.debug.dylib) + 48  [0x116032f24]
-    +         8 closure #1 in Diagnostics.startCrumbThread()  (in HandyTools.debug.dylib) + 796  [0x11729dbdc]
-    +           8 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 128  [0x1e641d3bc]
-    +             8 _dispatch_sema4_wait  (in libdispatch.dylib) + 24  [0x1e641cd60]
-    +               8 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x104d28ad8]
-    8 Thread_212532
-    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x105a45a7c]
-    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x105a46cc8]
-    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104d2a68c]
-    8 Thread_212540
-    + 8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x105a45a7c]
-    +   8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x105a46cc8]
-    +     8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104d2a68c]
-    8 Thread_212546
-      8 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x105a45a7c]
-        8 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x105a46cc8]
-          8 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x104d2a68c]
+    85 Thread_68712   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 85 start  (in dyld) + 6688  [0x101341e80]
+    +   85 start_sim  (in dyld_sim) + 20  [0x101030350]
+    +     85 __debug_main_executable_dylib_entry_point  (in HandyTools.debug.dylib) + 12  [0x1124ae610]
+    +       85 static TenzyApp.$main()  (in HandyTools.debug.dylib) + 40  [0x112450228]
+    +         85 static App.main()  (in SwiftUI) + 148  [0x1c9b09750]
+    +           85 runApp<A>(_:)  (in SwiftUI) + 204  [0x1c9d8b784]
+    +             85 closure #1 in KitRendererCommon(_:)  (in SwiftUI) + 164  [0x1c9d8b908]
+    +               85 UIApplicationMain  (in UIKitCore) + 124  [0x1c5535e30]
+    +                 85 GSEventRunModal  (in GraphicsServices) + 116  [0x2219199ac]
+    +                   85 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x1c01de040]
+    +                     85 __CFRunLoopRun  (in CoreFoundation) + 1896  [0x1c01e34fc]
+    +                       85 __CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__  (in CoreFoundation) + 12  [0x1c01e42e4]
+    +                         85 _dispatch_main_queue_callback_4CF  (in libdispatch.dylib) + 40  [0x1e642a9a0]
+    +                           85 _dispatch_main_queue_drain  (in libdispatch.dylib) + 1172  [0x1e642ae44]
+    +                             85 <deduplicated_symbol>  (in libdispatch.dylib) + 24  [0x1e6452890]
+    +                               85 _dispatch_client_callout  (in libdispatch.dylib) + 12  [0x1e6435fb8]
+    +                                 85 _dispatch_call_block_and_release  (in libdispatch.dylib) + 24  [0x1e641b6a0]
+    +                                   60 __51-[AXActionCoalescer performCoalescedAsynchronously]_block_invoke_2  (in AccessibilityUtilities) + 36  [0x1c89ee520]
+    +                                   ! 60 __77-[UINavigationBarAccessibility _accessibility_navigationBarContentsDidChange]_block_invoke_2  (in UIKit) + 40  [0x1c8d14c7c]
+    +                                   !   60 _UIAccessibilityBroadcastNotificationFunction  (in UIAccessibility) + 452  [0x1f0270f30]
+    +                                   !     60 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
+    +                                   !       60 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
+    +                                   !         60 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7648  [0x1cfbcd524]
+    +                                   !           60 _os_log_impl_stream  (in libsystem_trace.dylib) + 524  [0x1cfbcf174]
+    +                                   !             60 _os_activity_stream_reflect  (in libsystem_trace.dylib) + 336  [0x1cfbbd058]
+    +                                   !               60 dyld4::APIs::dyld_image_path_containing_address(void const*)  (in dyld_sim) + 68  [0x101027740]
+    +                                   !                 60 dyld4::APIs::findImageMappedAt(void const*, mach_o::UnsafeHeader const**, bool*, char const**, void const**, unsigned long long*, unsigned char*, dyld4::Loader const**)  (in dyld_sim) + 528  [0x101027464]
+    +                                   !                   60 dyld4::RuntimeLocks::withLoadersReadLock(void () block_pointer)  (in dyld_sim) + 48  [0x101036fd0]
+    +                                   !                     60 _os_unfair_lock_lock_slow  (in libsystem_platform.dylib) + 168  [0x101291918]
+    +                                   !                       60 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x101dd1b60]
+    +                                   13 <deduplicated_symbol>  (in SwiftUI) + 36  [0x1c9733b60]
+    +                                   ! 13 partial apply for closure #1 in AccessibilityNode.scheduleNotifyForChildrenChange(fullReplacement:)  (in SwiftUI) + 48  [0x1c9f21354]
+    +                                   !   13 specialized AccessibilityCoreNotification.post(bypassSuppression:)  (in SwiftUI) + 108  [0x1ca40e158]
+    +                                   !     13 _UIAccessibilityBroadcastNotificationFunction  (in UIAccessibility) + 452  [0x1f0270f30]
+    +                                   !       13 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
+    +                                   !         13 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
+    +                                   !           13 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7648  [0x1cfbcd524]
+    +                                   !             13 _os_log_impl_stream  (in libsystem_trace.dylib) + 524  [0x1cfbcf174]
+    +                                   !               13 _os_activity_stream_reflect  (in libsystem_trace.dylib) + 336  [0x1cfbbd058]
+    +                                   !                 13 dyld4::APIs::dyld_image_path_containing_address(void const*)  (in dyld_sim) + 68  [0x101027740]
+    +                                   !                   13 dyld4::APIs::findImageMappedAt(void const*, mach_o::UnsafeHeader const**, bool*, char const**, void const**, unsigned long long*, unsigned char*, dyld4::Loader const**)  (in dyld_sim) + 528  [0x101027464]
+    +                                   !                     13 dyld4::RuntimeLocks::withLoadersReadLock(void () block_pointer)  (in dyld_sim) + 48  [0x101036fd0]
+    +                                   !                       13 _os_unfair_lock_lock_slow  (in libsystem_platform.dylib) + 168  [0x101291918]
+    +                                   !                         13 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x101dd1b60]
+    +                                   11 _UIAXBroadcastMainThread  (in UIAccessibility) + 832  [0x1f02709a4]
+    +                                   ! 11 _os_log_impl  (in libsystem_trace.dylib) + 20  [0x1cfbcb544]
+    +                                   !   11 _os_log  (in libsystem_trace.dylib) + 156  [0x1cfbcb518]
+    +                                   !     11 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 7648  [0x1cfbcd524]
+    +                                   !       11 _os_log_impl_stream  (in libsystem_trace.dylib) + 524  [0x1cfbcf174]
+    +                                   !         11 _os_activity_stream_reflect  (in libsystem_trace.dylib) + 336  [0x1cfbbd058]
+    +                                   !           11 dyld4::APIs::dyld_image_path_containing_address(void const*)  (in dyld_sim) + 68  [0x101027740]
+    +                                   !             11 dyld4::APIs::findImageMappedAt(void const*, mach_o::UnsafeHeader const**, bool*, char const**, void const**, unsigned long long*, unsigned char*, dyld4::Loader const**)  (in dyld_sim) + 528  [0x101027464]
+    +                                   !               11 dyld4::RuntimeLocks::withLoadersReadLock(void () block_pointer)  (in dyld_sim) + 48  [0x101036fd0]
+    +                                   !                 11 _os_unfair_lock_lock_slow  (in libsystem_platform.dylib) + 168  [0x101291918]
+    +                                   !                   11 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x101dd1b60]
+    +                                   1 __104+[UIAccessibilityLoader _performInitialAccessibilityBundleLoad:monitorForFutureLoadEvents:trackingMode:]_block_invoke_3  (in UIAccessibility) + 148  [0x1f0228a9c]
+    +                                     1 +[AXMessageUIFrameworkGlue accessibilityInitializeBundle]  (in MessageUIFramework) + 88  [0x1c8c31140]
+    +                                       1 -[AXValidationManager performValidations:withPreValidationHandler:postValidationHandler:safeCategoryInstallationHandler:]  (in AXCoreUtilities) + 316  [0x1c8855a34]
+    +                                         1 -[AXAccessQueue performSynchronousWritingBlock:]  (in AXCoreUtilities) + 84  [0x1c8865374]
+    +                                           1 __121-[AXValidationManager performValidations:withPreValidationHandler:postValidationHandler:safeCategoryInstallationHandler:]_block_invoke  (in AXCoreUtilities) + 632  [0x1c8855d14]
+    +                                             1 __57+[AXMessageUIFrameworkGlue accessibilityInitializeBundle]_block_invoke_3  (in MessageUIFramework) + 476  [0x1c8c31814]
+    +                                               1 -[AXValidationManager installSafeCategory:canInteractWithTargetClass:]  (in AXCoreUtilities) + 1156  [0x1c885a5a4]
+    +                                                 1 +[UIAccessibilitySafeCategory _initializeSafeCategoryFromValidationManager]  (in libAXSafeCategoryBundle.dylib) + 44  [0x25c920b34]
+    +                                                   1 +[UIAccessibilitySafeCategory _installSafeCategoryOnClass:isManaged:]  (in libAXSafeCategoryBundle.dylib) + 268  [0x25c9211b8]
+    +                                                     1 +[UIAccessibilitySafeCategory _addCategoryMethods:count:excluding:toClass:isClass:useReplace:]  (in libAXSafeCategoryBundle.dylib) + 820  [0x25c921008]
+    +                                                       1 class_replaceMethodsBulk  (in libobjc.A.dylib) + 96  [0x1c006b598]
+    +                                                         1 addMethods(objc_class*, objc_selector* const*, void (* const*)(), char const**, unsigned int, bool, unsigned int*)  (in libobjc.A.dylib) + 504  [0x1c006b4e8]
+    +                                                           1 addMethods_finish(objc_class*, method_list_t*)  (in libobjc.A.dylib) + 204  [0x1c00741d8]
+    +                                                             1 flushCaches(objc_class*, char const*, bool (objc_class*) block_pointer)  (in libobjc.A.dylib) + 176  [0x1c0060cb0]
+    +                                                               1 foreach_realized_class_and_subclass_2(objc_class*, long long&, bool, bool (objc_class*) block_pointer)  (in libobjc.A.dylib) + 148  [0x1c0070f88]
+    +                                                                 1 invocation function for block in flushCaches(objc_class*, char const*, bool (objc_class*) block_pointer)  (in libobjc.A.dylib) + 312  [0x1c0070eb4]
+    +                                                                   1 cache_t::collectNolock(bool)  (in libobjc.A.dylib) + 68  [0x1c005acc0]
+    +                                                                     1 _collecting_in_critical()  (in libobjc.A.dylib) + 128  [0x1c005aed0]
+    +                                                                       1 thread_get_state  (in libsystem_kernel.dylib) + 252  [0x101dcd2d4]
+    +                                                                         1 mach_msg2_internal  (in libsystem_kernel.dylib) + 72  [0x101dd60e4]
+    +                                                                           1 mach_msg2_trap  (in libsystem_kernel.dylib) + 8  [0x101dc4b5c]
+    85 Thread_69579   DispatchQueue_10: com.apple.root.utility-qos  (concurrent)
+    + 85 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x1012bda7c]
+    +   85 _pthread_wqthread  (in libsystem_pthread.dylib) + 228  [0x1012bec40]
+    +     85 _dispatch_worker_thread2  (in libdispatch.dylib) + 252  [0x1e642efc4]
+    +       85 _dispatch_root_queue_drain  (in libdispatch.dylib) + 880  [0x1e642e814]
+    +         85 <deduplicated_symbol>  (in libdispatch.dylib) + 24  [0x1e6452890]
+    +           85 _dispatch_client_callout  (in libdispatch.dylib) + 12  [0x1e6435fb8]
+    +             85 AG::(anonymous namespace)::TypeDescriptorCache::drain_queue(void*)  (in AttributeGraph) + 356  [0x1c955c51c]
+    +               85 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 112  [0x1c955a914]
+    +                 85 AG::swift::metadata::visit(AG::swift::metadata_visitor&) const  (in AttributeGraph) + 780  [0x1c9542db0]
+    +                   85 AG::swift::metadata_visitor::visit_field(AG::swift::metadata const*, AG::swift::field_record const&, unsigned long, unsigned long)  (in AttributeGraph) + 132  [0x1c95435ec]
+    +                     85 AG::LayoutDescriptor::Builder::visit_element(AG::swift::metadata const*, AG::swift::metadata::ref_kind, unsigned long, unsigned long)  (in AttributeGraph) + 116  [0x1c95599fc]
+    +                       85 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 60  [0x1c9559b54]
+    +                         85 AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int)  (in AttributeGraph) + 368  [0x1c955ac54]
+    +                           85 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 112  [0x1c955a914]
+    +                             85 AG::swift::metadata::visit(AG::swift::metadata_visitor&) const  (in AttributeGraph) + 780  [0x1c9542db0]
+    +                               85 AG::swift::metadata_visitor::visit_field(AG::swift::metadata const*, AG::swift::field_record const&, unsigned long, unsigned long)  (in AttributeGraph) + 132  [0x1c95435ec]
+    +                                 85 AG::LayoutDescriptor::Builder::visit_element(AG::swift::metadata const*, AG::swift::metadata::ref_kind, unsigned long, unsigned long)  (in AttributeGraph) + 116  [0x1c95599fc]
+    +                                   85 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 60  [0x1c9559b54]
+    +                                     85 AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int)  (in AttributeGraph) + 368  [0x1c955ac54]
+    +                                       85 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 112  [0x1c955a914]
+    +                                         85 AG::swift::metadata::visit(AG::swift::metadata_visitor&) const  (in AttributeGraph) + 780  [0x1c9542db0]
+    +                                           85 AG::swift::metadata_visitor::visit_field(AG::swift::metadata const*, AG::swift::field_record const&, unsigned long, unsigned long)  (in AttributeGraph) + 132  [0x1c95435ec]
+    +                                             85 AG::LayoutDescriptor::Builder::visit_element(AG::swift::metadata const*, AG::swift::metadata::ref_kind, unsigned long, unsigned long)  (in AttributeGraph) + 116  [0x1c95599fc]
+    +                                               85 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 60  [0x1c9559b54]
+    +                                                 85 AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int)  (in AttributeGraph) + 368  [0x1c955ac54]
+    +                                                   85 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 112  [0x1c955a914]
+    +                                                     85 AG::swift::metadata::visit(AG::swift::metadata_visitor&) const  (in AttributeGraph) + 588  [0x1c9542cf0]
+    +                                                       85 AG::LayoutDescriptor::Builder::visit_case(AG::swift::metadata const*, AG::swift::field_record const&, unsigned int)  (in AttributeGraph) + 376  [0x1c955a040]
+    +                                                         85 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 60  [0x1c9559b54]
+    +                                                           85 AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int)  (in AttributeGraph) + 368  [0x1c955ac54]
+    +                                                             85 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 112  [0x1c955a914]
+    +                                                               85 AG::swift::metadata::visit(AG::swift::metadata_visitor&) const  (in AttributeGraph) + 780  [0x1c9542db0]
+    +                                                                 85 AG::swift::metadata_visitor::visit_field(AG::swift::metadata const*, AG::swift::field_record const&, unsigned long, unsigned long)  (in AttributeGraph) + 132  [0x1c95435ec]
+    +                                                                   85 AG::LayoutDescriptor::Builder::visit_element(AG::swift::metadata const*, AG::swift::metadata::ref_kind, unsigned long, unsigned long)  (in AttributeGraph) + 116  [0x1c95599fc]
+    +                                                                     85 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 60  [0x1c9559b54]
+    +                                                                       85 AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int)  (in AttributeGraph) + 368  [0x1c955ac54]
+    +                                                                         85 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 112  [0x1c955a914]
+    +                                                                           85 AG::swift::metadata::visit(AG::swift::metadata_visitor&) const  (in AttributeGraph) + 588  [0x1c9542cf0]
+    +                                                                             85 AG::LayoutDescriptor::Builder::visit_case(AG::swift::metadata const*, AG::swift::field_record const&, unsigned int)  (in AttributeGraph) + 376  [0x1c955a040]
+    +                                                                               85 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 60  [0x1c9559b54]
+    +                                                                                 85 AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int)  (in AttributeGraph) + 368  [0x1c955ac54]
+    +                                                                                   85 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 112  [0x1c955a914]
+    +                                                                                     85 AG::swift::metadata::visit(AG::swift::metadata_visitor&) const  (in AttributeGraph) + 780  [0x1c9542db0]
+    +                                                                                       85 AG::swift::metadata_visitor::visit_field(AG::swift::metadata const*, AG::swift::field_record const&, unsigned long, unsigned long)  (in AttributeGraph) + 132  [0x1c95435ec]
+    +                                                                                         85 AG::LayoutDescriptor::Builder::visit_element(AG::swift::metadata const*, AG::swift::metadata::ref_kind, unsigned long, unsigned long)  (in AttributeGraph) + 116  [0x1c95599fc]
+    +                                                                                           85 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 60  [0x1c9559b54]
+    +                                                                                             85 AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int)  (in AttributeGraph) + 368  [0x1c955ac54]
+    +                                                                                               85 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 112  [0x1c955a914]
+    +                                                                                                 85 AG::swift::metadata::visit(AG::swift::metadata_visitor&) const  (in AttributeGraph) + 588  [0x1c9542cf0]
+    +                                                                                                   85 AG::LayoutDescriptor::Builder::visit_case(AG::swift::metadata const*, AG::swift::field_record const&, unsigned int)  (in AttributeGraph) + 376  [0x1c955a040]
+    +                                                                                                     85 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 60  [0x1c9559b54]
+    +                                                                                                       85 AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int)  (in AttributeGraph) + 368  [0x1c955ac54]
+    +                                                                                                         85 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 112  [0x1c955a914]
+    +                                                                                                           85 AG::swift::metadata::visit(AG::swift::metadata_visitor&) const  (in AttributeGraph) + 780  [0x1c9542db0]
+    +                                                                                                             85 AG::swift::metadata_visitor::visit_field(AG::swift::metadata const*, AG::swift::field_record const&, unsigned long, unsigned long)  (in AttributeGraph) + 132  [0x1c95435ec]
+    +                                                                                                               85 AG::LayoutDescriptor::Builder::visit_element(AG::swift::metadata const*, AG::swift::metadata::ref_kind, unsigned long, unsigned long)  (in AttributeGraph) + 116  [0x1c95599fc]
+    +                                                                                                                 85 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 60  [0x1c9559b54]
+    +                                                                                                                   85 AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int)  (in AttributeGraph) + 368  [0x1c955ac54]
+    +                                                                                                                     85 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 112  [0x1c955a914]
+    +                                                                                                                       85 AG::swift::metadata::visit(AG::swift::metadata_visitor&) const  (in AttributeGraph) + 588  [0x1c9542cf0]
+    +                                                                                                                         85 AG::LayoutDescriptor::Builder::visit_case(AG::swift::metadata const*, AG::swift::field_record const&, unsigned int)  (in AttributeGraph) + 376  [0x1c955a040]
+    +                                                                                                                           85 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 60  [0x1c9559b54]
+    +                                                                                                                             85 AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int)  (in AttributeGraph) + 368  [0x1c955ac54]
+    +                                                                                                                               85 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 112  [0x1c955a914]
+    +                                                                                                                                 85 AG::swift::metadata::visit(AG::swift::metadata_visitor&) const  (in AttributeGraph) + 780  [0x1c9542db0]
+    +                                                                                                                                   85 AG::swift::metadata_visitor::visit_field(AG::swift::metadata const*, AG::swift::field_record const&, unsigned long, unsigned long)  (in AttributeGraph) + 132  [0x1c95435ec]
+    +                                                                                                                                     85 AG::LayoutDescriptor::Builder::visit_element(AG::swift::metadata const*, AG::swift::metadata::ref_kind, unsigned long, unsigned long)  (in AttributeGraph) + 116  [0x1c95599fc]
+    +                                                                                                                                       85 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 60  [0x1c9559b54]
+    +                                                                                                                                         85 AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int)  (in AttributeGraph) + 368  [0x1c955ac54]
+    +                                                                                                                                           84 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 112  [0x1c955a914]
+    +                                                                                                                                           ! 84 AG::swift::metadata::visit(AG::swift::metadata_visitor&) const  (in AttributeGraph) + 588  [0x1c9542cf0]
+    +                                                                                                                                           !   84 AG::LayoutDescriptor::Builder::visit_case(AG::swift::metadata const*, AG::swift::field_record const&, unsigned int)  (in AttributeGraph) + 376  [0x1c955a040]
+    +                                                                                                                                           !     84 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 60  [0x1c9559b54]
+    +                                                                                                                                           !       84 AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int)  (in AttributeGraph) + 368  [0x1c955ac54]
+    +                                                                                                                                           !         84 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 112  [0x1c955a914]
+    +                                                                                                                                           !           84 AG::swift::metadata::visit(AG::swift::metadata_visitor&) const  (in AttributeGraph) + 780  [0x1c9542db0]
+    +                                                                                                                                           !             84 AG::swift::metadata_visitor::visit_field(AG::swift::metadata const*, AG::swift::field_record const&, unsigned long, unsigned long)  (in AttributeGraph) + 132  [0x1c95435ec]
+    +                                                                                                                                           !               84 AG::LayoutDescriptor::Builder::visit_element(AG::swift::metadata const*, AG::swift::metadata::ref_kind, unsigned long, unsigned long)  (in AttributeGraph) + 116  [0x1c95599fc]
+    +                                                                                                                                           !                 84 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 60  [0x1c9559b54]
+    +                                                                                                                                           !                   84 AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int)  (in AttributeGraph) + 368  [0x1c955ac54]
+    +                                                                                                                                           !                     84 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 112  [0x1c955a914]
+    +                                                                                                                                           !                       84 AG::swift::metadata::visit(AG::swift::metadata_visitor&) const  (in AttributeGraph) + 588  [0x1c9542cf0]
+    +                                                                                                                                           !                         84 AG::LayoutDescriptor::Builder::visit_case(AG::swift::metadata const*, AG::swift::field_record const&, unsigned int)  (in AttributeGraph) + 376  [0x1c955a040]
+    +                                                                                                                                           !                           84 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 60  [0x1c9559b54]
+    +                                                                                                                                           !                             84 AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int)  (in AttributeGraph) + 368  [0x1c955ac54]
+    +                                                                                                                                           !                               81 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 112  [0x1c955a914]
+    +                                                                                                                                           !                               : 81 AG::swift::metadata::visit(AG::swift::metadata_visitor&) const  (in AttributeGraph) + 780  [0x1c9542db0]
+    +                                                                                                                                           !                               :   81 AG::swift::metadata_visitor::visit_field(AG::swift::metadata const*, AG::swift::field_record const&, unsigned long, unsigned long)  (in AttributeGraph) + 132  [0x1c95435ec]
+    +                                                                                                                                           !                               :     81 AG::LayoutDescriptor::Builder::visit_element(AG::swift::metadata const*, AG::swift::metadata::ref_kind, unsigned long, unsigned long)  (in AttributeGraph) + 116  [0x1c95599fc]
+    +                                                                                                                                           !                               :       81 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 60  [0x1c9559b54]
+    +                                                                                                                                           !                               :         81 AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int)  (in AttributeGraph) + 368  [0x1c955ac54]
+    +                                                                                                                                           !                               :           79 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 112  [0x1c955a914]
+    +                                                                                                                                           !                               :           | 79 AG::swift::metadata::visit(AG::swift::metadata_visitor&) const  (in AttributeGraph) + 588  [0x1c9542cf0]
+    +                                                                                                                                           !                               :           |   79 AG::LayoutDescriptor::Builder::visit_case(AG::swift::metadata const*, AG::swift::field_record const&, unsigned int)  (in AttributeGraph) + 376  [0x1c955a040]
+    +                                                                                                                                           !                               :           |     79 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 60  [0x1c9559b54]
+    +                                                                                                                                           !                               :           |       79 AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int)  (in AttributeGraph) + 368  [0x1c955ac54]
+    +                                                                                                                                           !                               :           |         78 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 112  [0x1c955a914]
+    +                                                                                                                                           !                               :           |         + 78 AG::swift::metadata::visit(AG::swift::metadata_visitor&) const  (in AttributeGraph) + 780  [0x1c9542db0]
+    +                                                                                                                                           !                               :           |         +   78 AG::swift::metadata_visitor::visit_field(AG::swift::metadata const*, AG::swift::field_record const&, unsigned long, unsigned long)  (in AttributeGraph) + 132  [0x1c95435ec]
+    +                                                                                                                                           !                               :           |         +     78 AG::LayoutDescriptor::Builder::visit_element(AG::swift::metadata const*, AG::swift::metadata::ref_kind, unsigned long, unsigned long)  (in AttributeGraph) + 116  [0x1c95599fc]
+    +                                                                                                                                           !                               :           |         +       78 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 60  [0x1c9559b54]
+    +                                                                                                                                           !                               :           |         +         77 AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int)  (in AttributeGraph) + 368  [0x1c955ac54]
+    +                                                                                                                                           !                               :           |         +         ! 74 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 112  [0x1c955a914]
+    +                                                                                                                                           !                               :           |         +         ! : 74 AG::swift::metadata::visit(AG::swift::metadata_visitor&) const  (in AttributeGraph) + 588  [0x1c9542cf0]
+    +                                                                                                                                           !                               :           |         +         ! :   74 AG::LayoutDescriptor::Builder::visit_case(AG::swift::metadata const*, AG::swift::field_record const&, unsigned int)  (in AttributeGraph) + 376  [0x1c955a040]
+    +                                                                                                                                           !                               :           |         +         ! :     74 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 60  [0x1c9559b54]
+    +                                                                                                                                           !                               :           |         +         ! :       74 AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int)  (in AttributeGraph) + 368  [0x1c955ac54]
+    +                                                                                                                                           !                               :           |         +         ! :         68 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 112  [0x1c955a914]
+    +                                                                                                                                           !                               :           |         +         ! :         | 68 AG::swift::metadata::visit(AG::swift::metadata_visitor&) const  (in AttributeGraph) + 780  [0x1c9542db0]
+    +                                                                                                                                           !                               :           |         +         ! :         |   66 AG::swift::metadata_visitor::visit_field(AG::swift::metadata const*, AG::swift::field_record const&, unsigned long, unsigned long)  (in AttributeGraph) + 132  [0x1c95435ec]
+    +                                                                                                                                           !                               :           |         +         ! :         |   + 66 AG::LayoutDescriptor::Builder::visit_element(AG::swift::metadata const*, AG::swift::metadata::ref_kind, unsigned long, unsigned long)  (in AttributeGraph) + 116  [0x1c95599fc]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +   66 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 60  [0x1c9559b54]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +     66 AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int)  (in AttributeGraph) + 368  [0x1c955ac54]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       42 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 112  [0x1c955a914]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       ! 42 AG::swift::metadata::visit(AG::swift::metadata_visitor&) const  (in AttributeGraph) + 780  [0x1c9542db0]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !   42 AG::swift::metadata_visitor::visit_field(AG::swift::metadata const*, AG::swift::field_record const&, unsigned long, unsigned long)  (in AttributeGraph) + 132  [0x1c95435ec]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !     42 AG::LayoutDescriptor::Builder::visit_element(AG::swift::metadata const*, AG::swift::metadata::ref_kind, unsigned long, unsigned long)  (in AttributeGraph) + 116  [0x1c95599fc]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !       42 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 60  [0x1c9559b54]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !         42 AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int)  (in AttributeGraph) + 368  [0x1c955ac54]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !           26 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 96  [0x1c955a904]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !           : 26 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 324  [0x1c9559c5c]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !           :   25 swift_conformsToProtocol  (in libswiftCore.dylib) + 60  [0x1c1623e14]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !           :   | 22 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 3368,3336,...  [0x1c16262d8,0x1c16262b8,...]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !           :   | 1 getContextDescriptor(swift::TargetMetadata<swift::InProcess> const*)  (in libswiftCore.dylib) + 212  [0x1c16255a4]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !           :   | 1 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 3476  [0x1c1626344]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !           :   | + 1 getContextDescriptor(swift::TargetMetadata<swift::InProcess> const*)  (in libswiftCore.dylib) + 16  [0x1c16254e0]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !           :   | 1 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 3564  [0x1c162639c]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !           :   |   1 _swift_class_getSuperclass  (in libswiftCore.dylib) + 128  [0x1c15d1198]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !           :   1 AG::swift::metadata::equatable() const  (in AttributeGraph) + 116  [0x1c9542a10]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !           :     1 swift_conformsToProtocol  (in libswiftCore.dylib) + 60  [0x1c1623e14]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !           :       1 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 3564  [0x1c162639c]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !           :         1 getSuperclassForMaybeIncompleteMetadata(swift::TargetMetadata<swift::InProcess> const*, std::optional<swift::MetadataState>, bool)  (in libswiftCore.dylib) + 80  [0x1c16249f0]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !           :           1 swift_checkMetadataState  (in libswiftCore.dylib) + 32  [0x1c15f7314]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !           :             1 swift::MetadataCacheEntryBase<(anonymous namespace)::SingletonMetadataCacheEntry, int>::awaitSatisfyingState(swift::ConcurrencyControl&, swift::MetadataRequest)  (in libswiftCore.dylib) + 96  [0x1c15ff154]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !           16 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 112  [0x1c955a914]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !             16 AG::swift::metadata::visit(AG::swift::metadata_visitor&) const  (in AttributeGraph) + 588  [0x1c9542cf0]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               15 AG::LayoutDescriptor::Builder::visit_case(AG::swift::metadata const*, AG::swift::field_record const&, unsigned int)  (in AttributeGraph) + 376  [0x1c955a040]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               | 15 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 60  [0x1c9559b54]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |   15 AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int)  (in AttributeGraph) + 368  [0x1c955ac54]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |     8 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 96  [0x1c955a904]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |     + 8 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 324  [0x1c9559c5c]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |     +   7 swift_conformsToProtocol  (in libswiftCore.dylib) + 60  [0x1c1623e14]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |     +   ! 3 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 2860  [0x1c16260dc]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |     +   ! : 3 swift::TargetProtocolConformanceDescriptor<swift::InProcess>::getWitnessTable(swift::TargetMetadata<swift::InProcess> const*, swift::ConformanceExecutionContext&) const  (in libswiftCore.dylib) + 440  [0x1c16212f8]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |     +   ! :   3 swift::_checkGenericRequirements(__swift::__runtime::llvm::ArrayRef<swift::GenericParamDescriptor>, __swift::__runtime::llvm::ArrayRef<swift::TargetGenericRequirementDescriptor<swift::InProcess>>, __swift::__runtime::llvm::SmallVectorImpl<void const*>&, __swift::__runtime::llvm::function_ref<void const* (unsigned int, unsigned int)>, __swift::__runtime::llvm::function_ref<void const* (unsigned int, unsigned int)>, __swift::__runtime::llvm::function_ref<swift::TargetWitnessTable<swift::InProcess> const* (swift::TargetMetadata<swift::InProcess> const*, unsigned int)>, swift::ConformanceExecutionContext*)  (in libswiftCore.dylib) + 1264  [0x1c1621ab4]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |     +   ! :     3 swift::_conformsToProtocol(swift::OpaqueValue const*, swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptorRef<swift::InProcess>, swift::TargetWitnessTable<swift::InProcess> const**, swift::ConformanceExecutionContext*)  (in libswiftCore.dylib) + 48  [0x1c15d06d0]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |     +   ! :       3 swift_conformsToProtocolWithExecutionContext  (in libswiftCore.dylib) + 68  [0x1c162432c]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |     +   ! :         3 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 3308,3336,...  [0x1c162629c,0x1c16262b8,...]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |     +   ! 3 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 3300,3308,...  [0x1c1626294,0x1c162629c,...]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |     +   ! 1 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 3564  [0x1c162639c]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |     +   !   1 getSuperclassForMaybeIncompleteMetadata(swift::TargetMetadata<swift::InProcess> const*, std::optional<swift::MetadataState>, bool)  (in libswiftCore.dylib) + 32  [0x1c16249c0]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |     +   !     1 _swift_class_getSuperclass  (in libswiftCore.dylib) + 104  [0x1c15d1180]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |     +   1 AG::swift::metadata::equatable() const  (in AttributeGraph) + 116  [0x1c9542a10]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |     +     1 swift_conformsToProtocol  (in libswiftCore.dylib) + 60  [0x1c1623e14]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |     +       1 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 3608  [0x1c16263c8]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |     +         1 getSuperclassForMaybeIncompleteMetadata(swift::TargetMetadata<swift::InProcess> const*, std::optional<swift::MetadataState>, bool)  (in libswiftCore.dylib) + 32  [0x1c16249c0]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |     +           1 _swift_class_getSuperclass  (in libswiftCore.dylib) + 104  [0x1c15d1180]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |     7 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 112  [0x1c955a914]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       4 AG::swift::metadata::visit(AG::swift::metadata_visitor&) const  (in AttributeGraph) + 588  [0x1c9542cf0]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       ! 4 AG::LayoutDescriptor::Builder::visit_case(AG::swift::metadata const*, AG::swift::field_record const&, unsigned int)  (in AttributeGraph) + 376  [0x1c955a040]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !   4 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 60  [0x1c9559b54]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !     4 AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int)  (in AttributeGraph) + 368  [0x1c955ac54]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !       4 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 112  [0x1c955a914]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !         4 AG::swift::metadata::visit(AG::swift::metadata_visitor&) const  (in AttributeGraph) + 780  [0x1c9542db0]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !           4 AG::swift::metadata_visitor::visit_field(AG::swift::metadata const*, AG::swift::field_record const&, unsigned long, unsigned long)  (in AttributeGraph) + 132  [0x1c95435ec]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !             4 AG::LayoutDescriptor::Builder::visit_element(AG::swift::metadata const*, AG::swift::metadata::ref_kind, unsigned long, unsigned long)  (in AttributeGraph) + 116  [0x1c95599fc]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !               4 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 60  [0x1c9559b54]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !                 4 AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int)  (in AttributeGraph) + 368  [0x1c955ac54]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !                   2 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 96  [0x1c955a904]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !                   : 2 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 324  [0x1c9559c5c]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !                   :   2 swift_conformsToProtocol  (in libswiftCore.dylib) + 60  [0x1c1623e14]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !                   :     2 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 2860  [0x1c16260dc]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !                   :       2 swift::TargetProtocolConformanceDescriptor<swift::InProcess>::getWitnessTable(swift::TargetMetadata<swift::InProcess> const*, swift::ConformanceExecutionContext&) const  (in libswiftCore.dylib) + 440  [0x1c16212f8]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !                   :         2 swift::_checkGenericRequirements(__swift::__runtime::llvm::ArrayRef<swift::GenericParamDescriptor>, __swift::__runtime::llvm::ArrayRef<swift::TargetGenericRequirementDescriptor<swift::InProcess>>, __swift::__runtime::llvm::SmallVectorImpl<void const*>&, __swift::__runtime::llvm::function_ref<void const* (unsigned int, unsigned int)>, __swift::__runtime::llvm::function_ref<void const* (unsigned int, unsigned int)>, __swift::__runtime::llvm::function_ref<swift::TargetWitnessTable<swift::InProcess> const* (swift::TargetMetadata<swift::InProcess> const*, unsigned int)>, swift::ConformanceExecutionContext*)  (in libswiftCore.dylib) + 1264  [0x1c1621ab4]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !                   :           2 swift::_conformsToProtocol(swift::OpaqueValue const*, swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptorRef<swift::InProcess>, swift::TargetWitnessTable<swift::InProcess> const**, swift::ConformanceExecutionContext*)  (in libswiftCore.dylib) + 48  [0x1c15d06d0]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !                   :             2 swift_conformsToProtocolWithExecutionContext  (in libswiftCore.dylib) + 68  [0x1c162432c]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !                   :               1 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 2860  [0x1c16260dc]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !                   :               | 1 swift::TargetProtocolConformanceDescriptor<swift::InProcess>::getWitnessTable(swift::TargetMetadata<swift::InProcess> const*, swift::ConformanceExecutionContext&) const  (in libswiftCore.dylib) + 440  [0x1c16212f8]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !                   :               |   1 swift::_checkGenericRequirements(__swift::__runtime::llvm::ArrayRef<swift::GenericParamDescriptor>, __swift::__runtime::llvm::ArrayRef<swift::TargetGenericRequirementDescriptor<swift::InProcess>>, __swift::__runtime::llvm::SmallVectorImpl<void const*>&, __swift::__runtime::llvm::function_ref<void const* (unsigned int, unsigned int)>, __swift::__runtime::llvm::function_ref<void const* (unsigned int, unsigned int)>, __swift::__runtime::llvm::function_ref<swift::TargetWitnessTable<swift::InProcess> const* (swift::TargetMetadata<swift::InProcess> const*, unsigned int)>, swift::ConformanceExecutionContext*)  (in libswiftCore.dylib) + 1264  [0x1c1621ab4]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !                   :               |     1 swift::_conformsToProtocol(swift::OpaqueValue const*, swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptorRef<swift::InProcess>, swift::TargetWitnessTable<swift::InProcess> const**, swift::ConformanceExecutionContext*)  (in libswiftCore.dylib) + 48  [0x1c15d06d0]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !                   :               |       1 swift_conformsToProtocolWithExecutionContext  (in libswiftCore.dylib) + 68  [0x1c162432c]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !                   :               |         1 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 3476  [0x1c1626344]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !                   :               |           1 getContextDescriptor(swift::TargetMetadata<swift::InProcess> const*)  (in libswiftCore.dylib) + 16  [0x1c16254e0]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !                   :               1 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 3368  [0x1c16262d8]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !                   2 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 112  [0x1c955a914]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !                     2 AG::swift::metadata::visit(AG::swift::metadata_visitor&) const  (in AttributeGraph) + 780  [0x1c9542db0]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !                       2 AG::swift::metadata_visitor::visit_field(AG::swift::metadata const*, AG::swift::field_record const&, unsigned long, unsigned long)  (in AttributeGraph) + 132  [0x1c95435ec]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !                         2 AG::LayoutDescriptor::Builder::visit_element(AG::swift::metadata const*, AG::swift::metadata::ref_kind, unsigned long, unsigned long)  (in AttributeGraph) + 116  [0x1c95599fc]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !                           2 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 60  [0x1c9559b54]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !                             2 AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int)  (in AttributeGraph) + 368  [0x1c955ac54]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !                               2 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 96  [0x1c955a904]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !                                 2 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 324  [0x1c9559c5c]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !                                   2 swift_conformsToProtocol  (in libswiftCore.dylib) + 60  [0x1c1623e14]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       !                                     2 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 3300  [0x1c1626294]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |       3 AG::swift::metadata::visit(AG::swift::metadata_visitor&) const  (in AttributeGraph) + 780  [0x1c9542db0]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |         3 AG::swift::metadata_visitor::visit_field(AG::swift::metadata const*, AG::swift::field_record const&, unsigned long, unsigned long)  (in AttributeGraph) + 132  [0x1c95435ec]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |           3 AG::LayoutDescriptor::Builder::visit_element(AG::swift::metadata const*, AG::swift::metadata::ref_kind, unsigned long, unsigned long)  (in AttributeGraph) + 116  [0x1c95599fc]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |             3 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 60  [0x1c9559b54]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |               3 AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int)  (in AttributeGraph) + 368  [0x1c955ac54]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |                 3 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 96  [0x1c955a904]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |                   3 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 324  [0x1c9559c5c]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |                     2 AG::swift::metadata::equatable() const  (in AttributeGraph) + 116  [0x1c9542a10]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |                     : 2 swift_conformsToProtocol  (in libswiftCore.dylib) + 60  [0x1c1623e14]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |                     :   2 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 3368  [0x1c16262d8]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |                     1 swift_conformsToProtocol  (in libswiftCore.dylib) + 60  [0x1c1623e14]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |                       1 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 3476  [0x1c1626344]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               |                         1 getContextDescriptor(swift::TargetMetadata<swift::InProcess> const*)  (in libswiftCore.dylib) + 52  [0x1c1625504]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !               1 AG::LayoutDescriptor::Builder::visit_case(AG::swift::metadata const*, AG::swift::field_record const&, unsigned int)  (in AttributeGraph) + 328  [0x1c955a010]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !                 1 AG::swift::metadata::mangled_type_name_ref(char const*, bool, AG::swift::metadata::ref_kind*) const  (in AttributeGraph) + 152  [0x1c9542eb0]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !                   1 swift_getTypeByMangledNameInContextImpl(char const*, unsigned long, swift::TargetContextDescriptor<swift::InProcess> const*, void const* const*)  (in libswiftCore.dylib) + 152  [0x1c160a2b4]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !                     1 swift_getTypeByMangledName  (in libswiftCore.dylib) + 272  [0x1c1609e88]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !                       1 swift_getTypeByMangledNameImpl(swift::MetadataRequest, __swift::__runtime::llvm::StringRef, void const* const*, std::function<void const* (unsigned int, unsigned int)>, std::function<swift::TargetWitnessTable<swift::InProcess> const* (swift::TargetMetadata<swift::InProcess> const*, unsigned int)>)  (in libswiftCore.dylib) + 1020  [0x1c160fa28]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !                         1 swift_getTypeByMangledNode  (in libswiftCore.dylib) + 272  [0x1c160b8b4]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !                           1 swift_getTypeByMangledNodeImpl(swift::MetadataRequest, swift::Demangle::__runtime::Demangler&, swift::Demangle::__runtime::Node*, void const* const*, std::function<void const* (unsigned int, unsigned int)>, std::function<swift::TargetWitnessTable<swift::InProcess> const* (swift::TargetMetadata<swift::InProcess> const*, unsigned int)>)  (in libswiftCore.dylib) + 580  [0x1c160f228]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !                             1 swift::Demangle::__runtime::TypeDecoder<(anonymous namespace)::DecodedMetadataBuilder>::decodeMangledType(swift::Demangle::__runtime::Node*, unsigned int, bool, bool)  (in libswiftCore.dylib) + 17764  [0x1c16175b0]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !                               1 (anonymous namespace)::DecodedMetadataBuilder::createBoundGenericType(swift::TargetContextDescriptor<swift::InProcess> const*, __swift::__runtime::llvm::ArrayRef<swift::MetadataPackOrValue>, swift::MetadataPackOrValue) const  (in libswiftCore.dylib) + 540  [0x1c1619140]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !                                 1 __swift_instantiateGenericMetadata  (in SwiftUICore) + 32  [0x1c6e09074]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !                                   1 _swift_getGenericMetadata(swift::MetadataRequest, void const* const*, swift::TargetTypeContextDescriptor<swift::InProcess> const*)  (in libswiftCore.dylib) + 260  [0x1c15ea4c4]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       !                                     1 swift::LockingConcurrentMap<swift::GenericCacheEntry, swift::LockingConcurrentMapStorage<swift::GenericCacheEntry, (unsigned short)14>>::getOrInsert<swift::MetadataCacheKey, swift::MetadataRequest&, swift::TargetTypeContextDescriptor<swift::InProcess> const*&, void const* const*&>(swift::MetadataCacheKey, swift::MetadataRequest&, swift::TargetTypeContextDescriptor<swift::InProcess> const*&, void const* const*&)  (in libswiftCore.dylib) + 0  [0x1c15fbb24]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +       24 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 96  [0x1c955a904]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +         24 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 324  [0x1c9559c5c]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +           24 swift_conformsToProtocol  (in libswiftCore.dylib) + 60  [0x1c1623e14]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +             20 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 3368,3300,...  [0x1c16262d8,0x1c1626294,...]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +             2 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 2860  [0x1c16260dc]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +             : 2 swift::TargetProtocolConformanceDescriptor<swift::InProcess>::getWitnessTable(swift::TargetMetadata<swift::InProcess> const*, swift::ConformanceExecutionContext&) const  (in libswiftCore.dylib) + 440  [0x1c16212f8]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +             :   2 swift::_checkGenericRequirements(__swift::__runtime::llvm::ArrayRef<swift::GenericParamDescriptor>, __swift::__runtime::llvm::ArrayRef<swift::TargetGenericRequirementDescriptor<swift::InProcess>>, __swift::__runtime::llvm::SmallVectorImpl<void const*>&, __swift::__runtime::llvm::function_ref<void const* (unsigned int, unsigned int)>, __swift::__runtime::llvm::function_ref<void const* (unsigned int, unsigned int)>, __swift::__runtime::llvm::function_ref<swift::TargetWitnessTable<swift::InProcess> const* (swift::TargetMetadata<swift::InProcess> const*, unsigned int)>, swift::ConformanceExecutionContext*)  (in libswiftCore.dylib) + 1264  [0x1c1621ab4]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +             :     2 swift::_conformsToProtocol(swift::OpaqueValue const*, swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptorRef<swift::InProcess>, swift::TargetWitnessTable<swift::InProcess> const**, swift::ConformanceExecutionContext*)  (in libswiftCore.dylib) + 48  [0x1c15d06d0]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +             :       2 swift_conformsToProtocolWithExecutionContext  (in libswiftCore.dylib) + 68  [0x1c162432c]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +             :         2 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 3300  [0x1c1626294]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +             2 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 3564  [0x1c162639c]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +               2 getSuperclassForMaybeIncompleteMetadata(swift::TargetMetadata<swift::InProcess> const*, std::optional<swift::MetadataState>, bool)  (in libswiftCore.dylib) + 32  [0x1c16249c0]
+    +                                                                                                                                           !                               :           |         +         ! :         |   +                 2 _swift_class_getSuperclass  (in libswiftCore.dylib) + 36  [0x1c15d113c]
+    +                                                                                                                                           !                               :           |         +         ! :         |   2 AG::swift::metadata_visitor::visit_field(AG::swift::metadata const*, AG::swift::field_record const&, unsigned long, unsigned long)  (in AttributeGraph) + 76  [0x1c95435b4]
+    +                                                                                                                                           !                               :           |         +         ! :         |     2 AG::swift::metadata::mangled_type_name_ref(char const*, bool, AG::swift::metadata::ref_kind*) const  (in AttributeGraph) + 152  [0x1c9542eb0]
+    +                                                                                                                                           !                               :           |         +         ! :         |       2 swift_getTypeByMangledNameInContextImpl(char const*, unsigned long, swift::TargetContextDescriptor<swift::InProcess> const*, void const* const*)  (in libswiftCore.dylib) + 152  [0x1c160a2b4]
+    +                                                                                                                                           !                               :           |         +         ! :         |         2 swift_getTypeByMangledName  (in libswiftCore.dylib) + 272  [0x1c1609e88]
+    +                                                                                                                                           !                               :           |         +         ! :         |           2 swift_getTypeByMangledNameImpl(swift::MetadataRequest, __swift::__runtime::llvm::StringRef, void const* const*, std::function<void const* (unsigned int, unsigned int)>, std::function<swift::TargetWitnessTable<swift::InProcess> const* (swift::TargetMetadata<swift::InProcess> const*, unsigned int)>)  (in libswiftCore.dylib) + 1020  [0x1c160fa28]
+    +                                                                                                                                           !                               :           |         +         ! :         |             2 swift_getTypeByMangledNode  (in libswiftCore.dylib) + 272  [0x1c160b8b4]
+    +                                                                                                                                           !                               :           |         +         ! :         |               2 swift_getTypeByMangledNodeImpl(swift::MetadataRequest, swift::Demangle::__runtime::Demangler&, swift::Demangle::__runtime::Node*, void const* const*, std::function<void const* (unsigned int, unsigned int)>, std::function<swift::TargetWitnessTable<swift::InProcess> const* (swift::TargetMetadata<swift::InProcess> const*, unsigned int)>)  (in libswiftCore.dylib) + 580  [0x1c160f228]
+    +                                                                                                                                           !                               :           |         +         ! :         |                 2 swift::Demangle::__runtime::TypeDecoder<(anonymous namespace)::DecodedMetadataBuilder>::decodeMangledType(swift::Demangle::__runtime::Node*, unsigned int, bool, bool)  (in libswiftCore.dylib) + 17764  [0x1c16175b0]
+    +                                                                                                                                           !                               :           |         +         ! :         |                   2 (anonymous namespace)::DecodedMetadataBuilder::createBoundGenericType(swift::TargetContextDescriptor<swift::InProcess> const*, __swift::__runtime::llvm::ArrayRef<swift::MetadataPackOrValue>, swift::MetadataPackOrValue) const  (in libswiftCore.dylib) + 204  [0x1c1618ff0]
+    +                                                                                                                                           !                               :           |         +         ! :         |                     2 _gatherGenericParameters(swift::TargetContextDescriptor<swift::InProcess> const*, __swift::__runtime::llvm::ArrayRef<swift::MetadataPackOrValue>, swift::TargetMetadata<swift::InProcess> const*, __swift::__runtime::llvm::SmallVectorImpl<unsigned int>&, __swift::__runtime::llvm::SmallVectorImpl<void const*>&, swift::Demangle::__runtime::Demangler&)  (in libswiftCore.dylib) + 1448  [0x1c160cffc]
+    +                                                                                                                                           !                               :           |         +         ! :         |                       2 swift::_checkGenericRequirements(__swift::__runtime::llvm::ArrayRef<swift::GenericParamDescriptor>, __swift::__runtime::llvm::ArrayRef<swift::TargetGenericRequirementDescriptor<swift::InProcess>>, __swift::__runtime::llvm::SmallVectorImpl<void const*>&, __swift::__runtime::llvm::function_ref<void const* (unsigned int, unsigned int)>, __swift::__runtime::llvm::function_ref<void const* (unsigned int, unsigned int)>, __swift::__runtime::llvm::function_ref<swift::TargetWitnessTable<swift::InProcess> const* (swift::TargetMetadata<swift::InProcess> const*, unsigned int)>, swift::ConformanceExecutionContext*)  (in libswiftCore.dylib) + 1264  [0x1c1621ab4]
+    +                                                                                                                                           !                               :           |         +         ! :         |                         2 swift::_conformsToProtocol(swift::OpaqueValue const*, swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptorRef<swift::InProcess>, swift::TargetWitnessTable<swift::InProcess> const**, swift::ConformanceExecutionContext*)  (in libswiftCore.dylib) + 48  [0x1c15d06d0]
+    +                                                                                                                                           !                               :           |         +         ! :         |                           2 swift_conformsToProtocolWithExecutionContext  (in libswiftCore.dylib) + 68  [0x1c162432c]
+    +                                                                                                                                           !                               :           |         +         ! :         |                             2 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 3300  [0x1c1626294]
+    +                                                                                                                                           !                               :           |         +         ! :         6 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 96  [0x1c955a904]
+    +                                                                                                                                           !                               :           |         +         ! :           6 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 324  [0x1c9559c5c]
+    +                                                                                                                                           !                               :           |         +         ! :             6 swift_conformsToProtocol  (in libswiftCore.dylib) + 60  [0x1c1623e14]
+    +                                                                                                                                           !                               :           |         +         ! :               5 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 3368,3260,...  [0x1c16262d8,0x1c162626c,...]
+    +                                                                                                                                           !                               :           |         +         ! :               1 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 3564  [0x1c162639c]
+    +                                                                                                                                           !                               :           |         +         ! :                 1 _swift_class_getSuperclass  (in libswiftCore.dylib) + 136  [0x1c15d11a0]
+    +                                                                                                                                           !                               :           |         +         ! 3 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 96  [0x1c955a904]
+    +                                                                                                                                           !                               :           |         +         !   3 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 324  [0x1c9559c5c]
+    +                                                                                                                                           !                               :           |         +         !     3 swift_conformsToProtocol  (in libswiftCore.dylib) + 60  [0x1c1623e14]
+    +                                                                                                                                           !                               :           |         +         !       2 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 3300,3368  [0x1c1626294,0x1c16262d8]
+    +                                                                                                                                           !                               :           |         +         !       1 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 3564  [0x1c162639c]
+    +                                                                                                                                           !                               :           |         +         !         1 getSuperclassForMaybeIncompleteMetadata(swift::TargetMetadata<swift::InProcess> const*, std::optional<swift::MetadataState>, bool)  (in libswiftCore.dylib) + 28  [0x1c16249bc]
+    +                                                                                                                                           !                               :           |         +         1 AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int)  (in AttributeGraph) + 512  [0x1c955ace4]
+    +                                                                                                                                           !                               :           |         +           1 util::UntypedTable::insert(void*, void*)  (in AttributeGraph) + 124  [0x1c9549d30]
+    +                                                                                                                                           !                               :           |         1 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 96  [0x1c955a904]
+    +                                                                                                                                           !                               :           |           1 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 324  [0x1c9559c5c]
+    +                                                                                                                                           !                               :           |             1 swift_conformsToProtocol  (in libswiftCore.dylib) + 60  [0x1c1623e14]
+    +                                                                                                                                           !                               :           |               1 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 3300  [0x1c1626294]
+    +                                                                                                                                           !                               :           2 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 96  [0x1c955a904]
+    +                                                                                                                                           !                               :             2 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 324  [0x1c9559c5c]
+    +                                                                                                                                           !                               :               2 swift_conformsToProtocol  (in libswiftCore.dylib) + 60  [0x1c1623e14]
+    +                                                                                                                                           !                               :                 2 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 3308,3336  [0x1c162629c,0x1c16262b8]
+    +                                                                                                                                           !                               3 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 96  [0x1c955a904]
+    +                                                                                                                                           !                                 3 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 324  [0x1c9559c5c]
+    +                                                                                                                                           !                                   3 swift_conformsToProtocol  (in libswiftCore.dylib) + 60  [0x1c1623e14]
+    +                                                                                                                                           !                                     3 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 3300,3564  [0x1c1626294,0x1c162639c]
+    +                                                                                                                                           1 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 96  [0x1c955a904]
+    +                                                                                                                                             1 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 324  [0x1c9559c5c]
+    +                                                                                                                                               1 swift_conformsToProtocol  (in libswiftCore.dylib) + 60  [0x1c1623e14]
+    +                                                                                                                                                 1 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 3308  [0x1c162629c]
+    85 Thread_69582
+    + 85 thread_start  (in libsystem_pthread.dylib) + 0  [0x1012bda80]
+    85 Thread_69585
+    + 85 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x1012bda7c]
+    +   85 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x1012becc8]
+    +     85 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x101dc668c]
+    85 Thread_69594
+    + 85 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x1012bda7c]
+    +   85 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x1012becc8]
+    +     85 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x101dc668c]
+    85 Thread_69597
+    + 85 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x1012bda7c]
+    +   85 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x1012becc8]
+    +     85 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x101dc668c]
+    85 Thread_69602
+    + 85 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x1012bda7c]
+    +   85 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x1012becc8]
+    +     85 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x101dc668c]
+    85 Thread_69608
+    + 85 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x1012bda74]
+    85 Thread_69609
+    + 85 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x1012bda7c]
+    +   85 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x1012becc8]
+    +     85 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x101dc668c]
+    85 Thread_69610
+    + 85 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x1012bda74]
+    85 Thread_69611
+    + 85 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x1012bda7c]
+    +   85 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x1012becc8]
+    +     85 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x101dc668c]
+    85 Thread_69612
+    + 85 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x1012bda7c]
+    +   85 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x1012becc8]
+    +     85 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x101dc668c]
+    85 Thread_69613
+    + 85 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x1012bda7c]
+    +   85 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x1012becc8]
+    +     85 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x101dc668c]
+    85 Thread_69614
+    + 85 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x1012bda7c]
+    +   85 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x1012becc8]
+    +     85 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x101dc668c]
+    85 Thread_69615   DispatchQueue_495: AXBundleLoadQueue  (serial)
+    + 85 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x1012bda7c]
+    +   85 _pthread_wqthread  (in libsystem_pthread.dylib) + 288  [0x1012bec7c]
+    +     85 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 692  [0x1e642f71c]
+    +       85 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 288  [0x1e642ffd4]
+    +         85 _dispatch_lane_invoke  (in libdispatch.dylib) + 396  [0x1e64250c8]
+    +           85 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 984  [0x1e6424600]
+    +             85 _dispatch_client_callout  (in libdispatch.dylib) + 12  [0x1e6435fb8]
+    +               85 _dispatch_call_block_and_release  (in libdispatch.dylib) + 24  [0x1e641b6a0]
+    +                 85 __50-[AXCodeItem loadWithStrategy:onQueue:completion:]_block_invoke_2  (in AXCoreUtilities) + 260  [0x1c884fdc8]
+    +                   85 -[NSBundleAccessibility loadAndReturnError:]  (in UIAccessibility) + 52  [0x1f0280360]
+    +                     84 -[NSBundle loadAndReturnError:]  (in Foundation) + 244  [0x1c04ce8f0]
+    +                     ! 72 _CFBundleLoadExecutableAndReturnError  (in CoreFoundation) + 644  [0x1c016d6d0]
+    +                     ! : 72 _CFBundleDlfcnLoadFramework  (in CoreFoundation) + 152  [0x1c01a2588]
+    +                     ! :   72 dyld4::APIs::dlopen_from(char const*, int, void*)  (in dyld_sim) + 344  [0x10102814c]
+    +                     ! :     72 dyld4::APIs::dlopen_from(char const*, int, void*)::$_0::operator()() const  (in dyld_sim) + 184  [0x10102ced0]
+    +                     ! :       72 dyld4::APIs::dlopen_from(char const*, int, void*)::$_0::operator()() const::'lambda'()::operator()() const  (in dyld_sim) + 2040  [0x10102de20]
+    +                     ! :         72 dyld4::RuntimeState::notifyDebuggerLoad(std::span<dyld4::Loader const*, 18446744073709551615ul> const&)  (in dyld_sim) + 428  [0x10103b574]
+    +                     ! :           72 dyld4::ExternallyViewableState::addImages(lsl::Allocator&, lsl::Allocator&, std::span<dyld4::ExternallyViewableState::ImageInfo, 18446744073709551615ul> const&)  (in dyld_sim) + 756  [0x10103e1d8]
+    +                     ! :             72 dyld4::ExternallyViewableState::triggerNotifications(dyld_image_mode, unsigned int, dyld_image_info const*)  (in dyld_sim) + 604  [0x10103de1c]
+    +                     ! :               72 dyld4::ExternallyViewableState::notifyMonitorOfImageListChangesSim(bool, unsigned int, mach_header const**, char const**)  (in dyld) + 408  [0x10135e5d0]
+    +                     ! :                 72 invocation function for block in dyld4::ExternallyViewableState::notifyMonitorOfImageListChangesSim(bool, unsigned int, mach_header const**, char const**)  (in dyld) + 2356  [0x1013621bc]
+    +                     ! :                   55 dyld4::ExternallyViewableState::triggerNotifications(dyld_image_mode, unsigned int, dyld_image_info const*)  (in dyld) + 304  [0x10135f704]
+    +                     ! :                   | 55 dyld4::RemoteNotificationResponder::blockOnSynchronousEvent(unsigned int)  (in dyld) + 48  [0x10138420c]
+    +                     ! :                   |   55 dyld4::RemoteNotificationResponder::sendMessage(int, unsigned int, mach_msg_header_t*)  (in dyld) + 244  [0x101383e54]
+    +                     ! :                   |     55 mach_msg_overwrite  (in dyld) + 244  [0x1013907e8]
+    +                     ! :                   |       55 mach_msg2_internal  (in dyld) + 76  [0x101390640]
+    +                     ! :                   |         55 mach_msg2_trap  (in dyld) + 8  [0x10131172c]
+    +                     ! :                   17 dyld4::ExternallyViewableState::triggerNotifications(dyld_image_mode, unsigned int, dyld_image_info const*)  (in dyld) + 816  [0x10135f904]
+    +                     ! :                     17 dyld4::RemoteNotificationResponder::notifyMonitorOfImageListChanges(bool, unsigned int, mach_header const**, char const**, unsigned long long)  (in dyld) + 520  [0x101384120]
+    +                     ! :                       17 dyld4::RemoteNotificationResponder::sendMessage(int, unsigned int, mach_msg_header_t*)  (in dyld) + 244  [0x101383e54]
+    +                     ! :                         17 mach_msg_overwrite  (in dyld) + 244  [0x1013907e8]
+    +                     ! :                           17 mach_msg2_internal  (in dyld) + 76  [0x101390640]
+    +                     ! :                             17 mach_msg2_trap  (in dyld) + 8  [0x10131172c]
+    +                     ! 12 _CFBundleLoadExecutableAndReturnError  (in CoreFoundation) + 596  [0x1c016d6a0]
+    +                     !   12 _CFBundleDlfcnLoadBundle  (in CoreFoundation) + 168  [0x1c01a2298]
+    +                     !     12 dyld4::APIs::dlopen_from(char const*, int, void*)  (in dyld_sim) + 344  [0x10102814c]
+    +                     !       12 dyld4::APIs::dlopen_from(char const*, int, void*)::$_0::operator()() const  (in dyld_sim) + 184  [0x10102ced0]
+    +                     !         12 dyld4::APIs::dlopen_from(char const*, int, void*)::$_0::operator()() const::'lambda'()::operator()() const  (in dyld_sim) + 2040  [0x10102de20]
+    +                     !           12 dyld4::RuntimeState::notifyDebuggerLoad(std::span<dyld4::Loader const*, 18446744073709551615ul> const&)  (in dyld_sim) + 428  [0x10103b574]
+    +                     !             12 dyld4::ExternallyViewableState::addImages(lsl::Allocator&, lsl::Allocator&, std::span<dyld4::ExternallyViewableState::ImageInfo, 18446744073709551615ul> const&)  (in dyld_sim) + 756  [0x10103e1d8]
+    +                     !               12 dyld4::ExternallyViewableState::triggerNotifications(dyld_image_mode, unsigned int, dyld_image_info const*)  (in dyld_sim) + 604  [0x10103de1c]
+    +                     !                 12 dyld4::ExternallyViewableState::notifyMonitorOfImageListChangesSim(bool, unsigned int, mach_header const**, char const**)  (in dyld) + 408  [0x10135e5d0]
+    +                     !                   12 invocation function for block in dyld4::ExternallyViewableState::notifyMonitorOfImageListChangesSim(bool, unsigned int, mach_header const**, char const**)  (in dyld) + 2356  [0x1013621bc]
+    +                     !                     12 dyld4::ExternallyViewableState::triggerNotifications(dyld_image_mode, unsigned int, dyld_image_info const*)  (in dyld) + 304  [0x10135f704]
+    +                     !                       12 dyld4::RemoteNotificationResponder::blockOnSynchronousEvent(unsigned int)  (in dyld) + 48  [0x10138420c]
+    +                     !                         12 dyld4::RemoteNotificationResponder::sendMessage(int, unsigned int, mach_msg_header_t*)  (in dyld) + 244  [0x101383e54]
+    +                     !                           12 mach_msg_overwrite  (in dyld) + 244  [0x1013907e8]
+    +                     !                             12 mach_msg2_internal  (in dyld) + 76  [0x101390640]
+    +                     !                               12 mach_msg2_trap  (in dyld) + 8  [0x10131172c]
+    +                     1 -[NSBundle loadAndReturnError:]  (in Foundation) + 160  [0x1c04ce89c]
+    +                       1 -[NSBundle _cfBundle]  (in Foundation) + 72  [0x1c04cd79c]
+    +                         1 CFBundleCreate  (in CoreFoundation) + 260  [0x1c016ac28]
+    +                           1 _CFBundleCreate  (in CoreFoundation) + 652  [0x1c016b9d4]
+    +                             1 CFBundleGetInfoDictionary  (in CoreFoundation) + 172  [0x1c02fd554]
+    +                               1 _CFBundleRefreshInfoDictionaryAlreadyLocked  (in CoreFoundation) + 140  [0x1c02fd780]
+    +                                 1 _CFBundleCopyInfoDictionaryInDirectoryWithVersion  (in CoreFoundation) + 1528  [0x1c02fc828]
+    +                                   1 _CFDataCreateFromURL  (in CoreFoundation) + 80  [0x1c0256320]
+    +                                     1 _CFReadBytesFromFile  (in CoreFoundation) + 360  [0x1c019c4d4]
+    +                                       1 read  (in libsystem_kernel.dylib) + 8  [0x101dc56b8]
+    85 Thread_69616
+    + 85 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x1012bda7c]
+    +   85 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x1012becc8]
+    +     85 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x101dc668c]
+    85 Thread_69617
+    + 85 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x1012bda7c]
+    +   85 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x1012becc8]
+    +     85 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x101dc668c]
+    85 Thread_69618
+    + 85 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x1012bda7c]
+    +   85 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x1012becc8]
+    +     85 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x101dc668c]
+    85 Thread_69619
+    + 85 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x1012bda7c]
+    +   85 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x1012becc8]
+    +     85 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x101dc668c]
+    85 Thread_69620
+    + 85 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x1012bda74]
+    85 Thread_69622
+    + 85 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x1012bda7c]
+    +   85 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x1012becc8]
+    +     85 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x101dc668c]
+    85 Thread_69625
+    + 85 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x1012bda7c]
+    +   85 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x1012becc8]
+    +     85 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x101dc668c]
+    85 Thread_69626
+    + 85 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x1012bda7c]
+    +   85 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x1012becc8]
+    +     85 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x101dc668c]
+    85 Thread_69627
+      85 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x1012bda7c]
+        85 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x1012becc8]
+          85 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x101dc668c]
 
 Total number in stack (recursive counted multiple, when >=5):
+        25       AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int)  (in AttributeGraph) + 368  [0x1c955ac54]
+        25       AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 60  [0x1c9559b54]
+        24       AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 112  [0x1c955a914]
+        19       start_wqthread  (in libsystem_pthread.dylib) + 8  [0x1012bda7c]
+        17       __workq_kernreturn  (in libsystem_kernel.dylib) + 0  [0x101dc6684]
+        17       _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x1012becc8]
+        15       AG::LayoutDescriptor::Builder::visit_element(AG::swift::metadata const*, AG::swift::metadata::ref_kind, unsigned long, unsigned long)  (in AttributeGraph) + 116  [0x1c95599fc]
+        15       AG::swift::metadata::visit(AG::swift::metadata_visitor&) const  (in AttributeGraph) + 780  [0x1c9542db0]
+        15       AG::swift::metadata_visitor::visit_field(AG::swift::metadata const*, AG::swift::field_record const&, unsigned long, unsigned long)  (in AttributeGraph) + 132  [0x1c95435ec]
+        15       swift_conformsToProtocol  (in libswiftCore.dylib) + 60  [0x1c1623e14]
+        15       swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 0  [0x1c16255b0]
+        12       AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)  (in AttributeGraph) + 324  [0x1c9559c5c]
+        12       AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)  (in AttributeGraph) + 96  [0x1c955a904]
+        10       AG::LayoutDescriptor::Builder::visit_case(AG::swift::metadata const*, AG::swift::field_record const&, unsigned int)  (in AttributeGraph) + 376  [0x1c955a040]
+        10       AG::swift::metadata::visit(AG::swift::metadata_visitor&) const  (in AttributeGraph) + 588  [0x1c9542cf0]
+        6       swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib) + 3564  [0x1c162639c]
+        5       _swift_class_getSuperclass  (in libswiftCore.dylib) + 0  [0x1c15d1118]
+        5       swift::_checkGenericRequirements(__swift::__runtime::llvm::ArrayRef<swift::GenericParamDescriptor>, __swift::__runtime::llvm::ArrayRef<swift::TargetGenericRequirementDescriptor<swift::InProcess>>, __swift::__runtime::llvm::SmallVectorImpl<void const*>&, __swift::__runtime::llvm::function_ref<void const* (unsigned int, unsigned int)>, __swift::__runtime::llvm::function_ref<void const* (unsigned int, unsigned int)>, __swift::__runtime::llvm::function_ref<swift::TargetWitnessTable<swift::InProcess> const* (swift::TargetMetadata<swift::InProcess> const*, unsigned int)>, swift::ConformanceExecutionContext*)  (in libswiftCore.dylib) + 1264  [0x1c1621ab4]
+        5       swift::_conformsToProtocol(swift::OpaqueValue const*, swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptorRef<swift::InProcess>, swift::TargetWitnessTable<swift::InProcess> const**, swift::ConformanceExecutionContext*)  (in libswiftCore.dylib) + 48  [0x1c15d06d0]
+        5       swift_conformsToProtocolWithExecutionContext  (in libswiftCore.dylib) + 68  [0x1c162432c]
 
 Sort by top of stack, same collapsed (when >= 5):
-        __workq_kernreturn  (in libsystem_kernel.dylib)        24
-        semaphore_wait_trap  (in libsystem_kernel.dylib)        8
+        __workq_kernreturn  (in libsystem_kernel.dylib)        1445
+        start_wqthread  (in libsystem_pthread.dylib)        255
+        thread_start  (in libsystem_pthread.dylib)        85
+        __ulock_wait2  (in libsystem_kernel.dylib)        84
+        mach_msg2_trap  (in dyld)        84
+        swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)  (in libswiftCore.dylib)        71
+        _swift_class_getSuperclass  (in libswiftCore.dylib)        6
 
 Binary Images:
-       0x104c94000 -        0x104c9747f +com.tenzy.toolkit (1.2.65 - 1) <B2F68127-B98E-3023-8E18-48E6494D71B7> /Users/*/Library/Developer/CoreSimulator/Devices/D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34/data/Containers/Bundle/Application/56873AA4-474B-48B3-A853-327E97BA1CC0/HandyTools.app/HandyTools
-       0x104ce8000 -        0x104cefffb +im.vector.ogg-swift (0.8.0 - 7) <4C0A4D5D-4A3D-31FD-A1A2-5F6F4FCB3266> /Users/*/YbridOgg.framework/YbridOgg
-       0x104d00000 -        0x104d0bd38  com.apple.Translation-SwiftUI (1.0 - 389.1) <81D21A34-FBDE-3A68-8819-23B716DAE4DC> /var/run/*/_Translation_SwiftUI.framework/_Translation_SwiftUI
-       0x104d28000 -        0x104d643fb  libsystem_kernel.dylib (13432.1.9) <B07862D0-C2DE-3AED-898C-88190E38064E> /usr/lib/system/libsystem_kernel.dylib
-       0x104dd4000 -        0x104ddd273  libsystem_platform.dylib (402.0.1.0.1) <284A4CD2-A934-3BA7-9277-47F5EF53D245> /usr/lib/system/libsystem_platform.dylib
-       0x104e0c000 -        0x104ecb6e3  dyld (1.0.0 - 27062) <D341DDCB-7969-3A9C-8E03-0CF4751398A9> /usr/lib/dyld
-       0x104f78000 -        0x104fd114b +dyld_sim (27062) <6FAE6738-0877-3F55-80B9-6AE42FCB8606> /var/run/*/dyld_sim
-       0x105044000 -        0x105087647 +libMainThreadChecker.dylib (64578.57.1) <E40A186A-8D7D-3029-B5CD-D42C967992C0> /var/run/*/libMainThreadChecker.dylib
-       0x105198000 -        0x1052313af +libRPAC.dylib (106) <9E5E76D4-EE4A-351C-BC5D-23A660225F0E> /var/run/*/libRPAC.dylib
-       0x10584c000 -        0x1058b3ffb +im.vector.opus-swift (0.8.0 - 3) <E09E77E8-EB16-301D-9A57-F0136F3B06D9> /Users/*/YbridOpus.framework/YbridOpus
-       0x1058cc000 -        0x10594231a  com.apple.RoomPlan (2.17 - 15) <86352758-A1C6-3D2E-B9B0-A70EE871F549> /var/run/*/RoomPlan.framework/RoomPlan
-       0x105a44000 -        0x105a502cb  libsystem_pthread.dylib (553.0.1) <08833BEC-E49C-31B7-85FD-6EF2BAC2B425> /usr/lib/system/libsystem_pthread.dylib
-       0x105acc000 -        0x105ad59dd  com.apple.TranslationAPISupport (1.0 - 389.1) <BDAECC53-C68E-39BE-AF22-CCD9778D904F> /var/run/*/TranslationAPISupport.framework/TranslationAPISupport
-       0x1063d8000 -        0x1063e003f +libobjc-trampolines.dylib (973.1) <12C7EC97-B630-3C56-B481-4EDB0606935E> /var/run/*/libobjc-trampolines.dylib
-       0x109800000 -        0x1098071d3  com.apple.dt.AutomationMode (1.0 - 1) <275724A0-CE39-3DB8-92AA-49D66B9FF9E6> /var/run/*/AutomationMode.framework/AutomationMode
-       0x109848000 -        0x109851d57  com.apple.dt.XCTestSupport (27.0 - 25207.1) <E43E5A14-C8CD-3287-810D-06F6B10E8694> /var/run/*/XCTestSupport.framework/XCTestSupport
-       0x1098b8000 -        0x10990c16f  com.apple.dt.XCTAutomationSupport (27.0 - 25207.1) <14BC2A20-5679-339C-BA39-69C8AB78B5CA> /var/run/*/XCTAutomationSupport.framework/XCTAutomationSupport
-       0x1099bc000 -        0x1099e24d2  com.apple.dt.instruments.DTXConnectionServices (16.0 - 64578.160.1) <D411386A-2BA7-3C14-81E5-0E104131B552> /var/run/*/DTXConnectionServices.framework/DTXConnectionServices
-       0x109aa4000 -        0x109adc01d  com.apple.accessibility.AccessibilityAudit (1.0 - 192.4) <03D9C233-0F23-35AD-810B-5FCDCCD4DC7B> /var/run/*/AccessibilityAudit.framework/AccessibilityAudit
-       0x109c00000 -        0x109c6d69a  com.apple.UIUnderstanding (1.0 - 1) <B3568A35-F3BB-3D68-8A2B-0EBD292BDD19> /var/run/*/UIUnderstanding.framework/UIUnderstanding
-       0x109e04000 -        0x109e07425  com.apple.RealityKit.axbundle (1.0 - 1.0) <55F922E0-BCF7-30E2-A661-E155A25E6FA5> /var/run/*/RealityKit
-       0x109ec0000 -        0x109ec2ab7  com.apple.GeoServices.axbundle (1.0 - 1.0) <CF5A5CB9-008F-3C41-8CC3-41000D91D06E> /var/run/*/GeoServices
-       0x109ef4000 -        0x109ef5934  com.apple.StoreKitFramework.axbundle (1.0 - 1.0) <1ED239D4-DA65-3653-894E-51DD28746C00> /var/run/*/StoreKitFramework
-       0x109f08000 -        0x109f09420  com.apple.IntentsUI.axbundle (1.0 - 1.0) <87118679-61ED-3851-BE50-DBC5C4E3EEA8> /var/run/*/IntentsUI
-       0x109f1c000 -        0x109f2f079  com.apple.MapKitFramework.axbundle (1.0 - 1.0) <83973633-3462-384C-8016-EF9B81B16F63> /var/run/*/MapKitFramework
-       0x109f64000 -        0x109f6b1de  com.apple.CameraEditKitFramework.axbundle (1.0 - 1.0) <B9E9E5A3-E128-3CE6-850E-11F5CA8FE1F9> /var/run/*/CameraEditKitFramework
-       0x109f84000 -        0x109f85bb2  com.apple.AuthenticationServices.axbundle (1.0 - 1.0) <3BBE022D-3286-31BE-B4BF-E3F563874BF0> /var/run/*/AuthenticationServices
-       0x109fa4000 -        0x109faa26a  com.apple.VisionKitCore.axbundle (1.0 - 1.0) <147E8D9B-C53A-3D2F-8DD5-055CD6685301> /var/run/*/VisionKitCore
-       0x10a458000 -        0x10a45d5d8  com.apple.LinkPresentation.axbundle (1.0 - 1.0) <51B1A5EF-0E3F-3FE1-BE63-3B53B3694989> /var/run/*/LinkPresentation
-       0x10ad1c000 -        0x10ad1da81  com.apple.FrontBoard.axbundle (1.0 - 1.0) <08BB1BF8-708C-336E-B389-57F1BBCE0B63> /var/run/*/FrontBoard
-       0x10ad40000 -        0x10ad468ea  com.apple.QuickLook.axbundle (1.0 - 1.0) <9FAB3883-FCEF-38C7-B698-5813C0BEDFF3> /var/run/*/QuickLook
-       0x114a1c000 -        0x114a1d912  com.apple.ARKit.axbundle (1.0 - 1.0) <A5253D10-0FD2-35E9-8A3B-0C19910AFAD0> /var/run/*/ARKit
-       0x114a30000 -        0x114a3163d  com.apple.FeedbackCore.axbundle (1.0 - 1.0) <9099C86B-52CE-364A-9B0D-8E7C69D43292> /var/run/*/FeedbackCore
-       0x114a48000 -        0x114b09c3d +libAppleEXR.dylib (1006) <20A54E6C-5790-34CF-8F16-C23F9DC7B9FF> /var/run/*/libAppleEXR.dylib
-       0x114b5c000 -        0x114b5e5ae  com.apple.PrintKitUI.axbundle (1.0 - 1.0) <09216497-E65C-38FA-BA39-D4EA27EB1E30> /var/run/*/PrintKitUI
-       0x114b74000 -        0x114b75605  com.apple.AssistantServices.axbundle (1.0 - 1.0) <2D712CDD-711C-3CF4-A86F-3669611051E0> /var/run/*/AssistantServices
-       0x114b88000 -        0x114b8934e  com.apple.iTunesStoreFramework.axbundle (1.0 - 1.0) <DEBE6A25-AB91-3789-B3CC-395AB4644D60> /var/run/*/iTunesStoreFramework
-       0x114ba8000 -        0x114bb2ad2  com.apple.SafariServices.axbundle (1.0 - 1.0) <B8C5F61C-CDE7-3D64-A1B0-5A541B2039BE> /var/run/*/SafariServices
-       0x114bdc000 -        0x114be23ee  com.apple.WebKit.axbundle (1.0 - 1.0) <D14B4DEF-5DD1-3B15-897F-D9E21A513A04> /var/run/*/WebKit
-       0x115800000 -        0x1158155b5  com.apple.MobileSafariFramework.axbundle (1.0 - 1.0) <DB6B5013-3D91-3FA1-ADC7-DF49BBE9648D> /var/run/*/MobileSafariFramework
-       0x115854000 -        0x11585703d  com.apple.SpriteKit.axbundle (1.0 - 1.0) <CEEE1797-2566-3E94-B045-F9909892E303> /var/run/*/SpriteKit
-       0x11586c000 -        0x1158714cc  com.apple.TelephonyUIFramework.axbundle (1.0 - 1.0) <DD39E328-9376-3B57-8785-5C007FDB3F78> /var/run/*/TelephonyUIFramework
-       0x11588c000 -        0x11588de4b  com.apple.BaseBoardUI.axbundle (1.0 - 1.0) <1BA7352D-71E8-3D41-83D3-9322A8285D69> /var/run/*/BaseBoardUI
-       0x1158b0000 -        0x1158b6cfd  com.apple.MediaPlayerFramework.axbundle (1.0 - 1.0) <417CD1C5-3852-3EC7-B1F4-8634CBB71191> /var/run/*/MediaPlayerFramework
-       0x1158d4000 -        0x1158dc76f  com.apple.WebKitLegacy.axbundle (1.0 - 1.0) <F47086E4-0725-3FBD-B531-2BC4571A5EF8> /var/run/*/WebKitLegacy
-       0x1158f8000 -        0x1158fb5be  com.apple.TemplateKit.axbundle (1.0 - 1.0) <3E0F36A9-E403-3D4F-9915-025E5991B1F3> /var/run/*/TemplateKit
-       0x115910000 -        0x115911391  com.apple.MapKitSwiftUI.axbundle (1.0 - 1.0) <16762A5D-71B7-32A8-9193-9BA27E6463D7> /var/run/*/MapKitSwiftUI
-       0x115928000 -        0x11592a2da  com.apple.ProxCardKit.axbundle (1.0 - 1.0) <51F1CAE1-375F-38E4-BF5B-E2720B3AF51D> /var/run/*/ProxCardKit
-       0x115948000 -        0x1159644d5  com.apple.WebCore.axbundle (1.0 - 1.0) <EE91877E-2B02-33D7-9055-A7857ADBEBF1> /var/run/*/WebCore
-       0x115998000 -        0x115999db8  com.apple.SafariSharedUI.axbundle (1.0 - 1.0) <68098615-59AE-30F7-B24F-008B0208CF10> /var/run/*/SafariSharedUI
-       0x1159ac000 -        0x1159ade18  com.apple.PhotoLibraryServices.axbundle (1.0 - 1.0) <E55C4B0A-CAD4-3785-BEFC-CBA81E2B7F42> /var/run/*/PhotoLibraryServices
-       0x1159c8000 -        0x1159cc98b  com.apple.PhotosFramework.axbundle (1.0 - 1.0) <1AFCCD90-4124-38C3-B81A-9C1678171DD4> /var/run/*/PhotosFramework
-       0x1159e4000 -        0x1159e5400  com.apple.SearchFoundation.axbundle (1.0 - 1.0) <44D5E974-3D41-3AED-9EEB-59A4CAE36EF1> /var/run/*/SearchFoundation
-       0x1159f8000 -        0x1159f9efa  com.apple.RealityFoundation.axbundle (1.0 - 1.0) <CB7D035D-A9BB-32AF-AB7B-EE6B736B81FD> /var/run/*/RealityFoundation
-       0x115a0c000 -        0x115a0da5a  com.apple.HelpKit.axbundle (1.0 - 1.0) <216FA574-F3C6-3DF7-877E-7822E57F3ECC> /var/run/*/HelpKit
-       0x115a2c000 -        0x115a32159  com.apple.SpringBoardFoundation.axbundle (1.0 - 1.0) <CDB127A2-1159-31BA-9265-7BC667264821> /var/run/*/SpringBoardFoundation
-       0x115a4c000 -        0x115a4d255  com.apple.DocumentManager.axbundle (1.0 - 1.0) <31BFC0D1-F9F4-3E14-8E1A-EC68235B9229> /var/run/*/DocumentManager
-       0x115a64000 -        0x115a67477  com.apple.SceneKit.axbundle (1.0 - 1.0) <353940D7-4C0E-35AA-A9FF-03BBE93030B7> /var/run/*/SceneKit
-       0x115a7c000 -        0x115a7df0f  com.apple.accessibility.SiriUICore (1.0 - 1) <658552CF-E279-3C12-9073-DC80B6F90D35> /var/run/*/SiriUICore
-       0x115a90000 -        0x115a9188f  com.apple.WebUI.axbundle (1.0 - 1.0) <CE671A25-9654-328C-9DDC-4018863DEEA3> /var/run/*/WebUI
-       0x115aa4000 -        0x115aa582a  com.apple.CoverSheetKit.axbundle (1.0 - 1.0) <252EE6AA-4A94-37F0-8140-8C7A9FA93389> /var/run/*/CoverSheetKit
-       0x115ab8000 -        0x115ab9a47  com.apple.SocialLayer.axbundle (1.0 - 1.0) <0FCA8F68-0D50-3424-ADDD-93C79C010C71> /var/run/*/SocialLayer
-       0x115acc000 -        0x115acd779  com.apple.SharedWithYouFramework.axbundle (1.0 - 1.0) <2DCEEF34-1A61-3E48-AD04-52CEAC3000A9> /var/run/*/SharedWithYouFramework
-       0x115ae4000 -        0x115aed539  com.apple.PhotoLibraryFramework.axbundle (1.0 - 1.0) <D3025C19-646E-30AA-B9F5-9441E0B75323> /var/run/*/PhotoLibraryFramework
-       0x115b28000 -        0x115b2a437  com.apple.SocialFramework.axbundle (1.0 - 1.0) <70876E0D-E3DB-3C2F-90F2-3A8843723C63> /var/run/*/SocialFramework
-       0x115b40000 -        0x115b4b0d2  com.apple.AnnotationKit.axbundle (1.0 - 1.0) <A2BA53BF-3AF4-3682-B17F-C72916C84AA4> /var/run/*/AnnotationKit
-       0x115b98000 -        0x115e170fc  com.apple.RawCamera.bundle (9.50.0 - 1821.22.1) <CF899DBA-B043-3E01-9CAB-CB37FD30A2AC> /var/run/*/RawCamera.bundle/RawCamera
-       0x11602c000 -        0x119a46f1f +HandyTools.debug.dylib (0) <8E66A8C1-B583-3A86-AE07-B1D852CE922D> /Users/*/Library/Developer/CoreSimulator/Devices/D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34/data/Containers/Bundle/Application/56873AA4-474B-48B3-A853-327E97BA1CC0/HandyTools.app/HandyTools.debug.dylib
+       0x100f64000 -        0x100f6747f +com.tenzy.toolkit (1.2.65 - 1) <B2F68127-B98E-3023-8E18-48E6494D71B7> /Users/*/Library/Developer/CoreSimulator/Devices/D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34/data/Containers/Bundle/Application/15FA1B89-E006-4837-B397-0989D410968C/HandyTools.app/HandyTools
+       0x100f74000 -        0x100fdbffb +im.vector.opus-swift (0.8.0 - 3) <E09E77E8-EB16-301D-9A57-F0136F3B06D9> /Users/*/YbridOpus.framework/YbridOpus
+       0x100ff4000 -        0x100ffbffb +im.vector.ogg-swift (0.8.0 - 7) <4C0A4D5D-4A3D-31FD-A1A2-5F6F4FCB3266> /Users/*/YbridOgg.framework/YbridOgg
+       0x101020000 -        0x10107914b +dyld_sim (27062) <6FAE6738-0877-3F55-80B9-6AE42FCB8606> /var/run/*/dyld_sim
+       0x1010ec000 -        0x10112f647 +libMainThreadChecker.dylib (64578.57.1) <E40A186A-8D7D-3029-B5CD-D42C967992C0> /var/run/*/libMainThreadChecker.dylib
+       0x101268000 -        0x101273d38  com.apple.Translation-SwiftUI (1.0 - 389.1) <81D21A34-FBDE-3A68-8819-23B716DAE4DC> /var/run/*/_Translation_SwiftUI.framework/_Translation_SwiftUI
+       0x101290000 -        0x101299273  libsystem_platform.dylib (402.0.1.0.1) <284A4CD2-A934-3BA7-9277-47F5EF53D245> /usr/lib/system/libsystem_platform.dylib
+       0x1012bc000 -        0x1012c82cb  libsystem_pthread.dylib (553.0.1) <08833BEC-E49C-31B7-85FD-6EF2BAC2B425> /usr/lib/system/libsystem_pthread.dylib
+       0x101310000 -        0x1013cf6e3  dyld (1.0.0 - 27062) <D341DDCB-7969-3A9C-8E03-0CF4751398A9> /usr/lib/dyld
+       0x10147c000 -        0x1015153af +libRPAC.dylib (106) <9E5E76D4-EE4A-351C-BC5D-23A660225F0E> /var/run/*/libRPAC.dylib
+       0x101b30000 -        0x101ba631a  com.apple.RoomPlan (2.17 - 15) <86352758-A1C6-3D2E-B9B0-A70EE871F549> /var/run/*/RoomPlan.framework/RoomPlan
+       0x101d20000 -        0x101d299dd  com.apple.TranslationAPISupport (1.0 - 389.1) <BDAECC53-C68E-39BE-AF22-CCD9778D904F> /var/run/*/TranslationAPISupport.framework/TranslationAPISupport
+       0x101dc4000 -        0x101e003fb  libsystem_kernel.dylib (13432.1.9) <B07862D0-C2DE-3AED-898C-88190E38064E> /usr/lib/system/libsystem_kernel.dylib
+       0x10220c000 -        0x10221403f +libobjc-trampolines.dylib (973.1) <12C7EC97-B630-3C56-B481-4EDB0606935E> /var/run/*/libobjc-trampolines.dylib
+       0x102758000 -        0x10275f1d3  com.apple.dt.AutomationMode (1.0 - 1) <275724A0-CE39-3DB8-92AA-49D66B9FF9E6> /var/run/*/AutomationMode.framework/AutomationMode
+       0x1027a0000 -        0x1027a9d57  com.apple.dt.XCTestSupport (27.0 - 25207.1) <E43E5A14-C8CD-3287-810D-06F6B10E8694> /var/run/*/XCTestSupport.framework/XCTestSupport
+       0x105c00000 -        0x105c264d2  com.apple.dt.instruments.DTXConnectionServices (16.0 - 64578.160.1) <D411386A-2BA7-3C14-81E5-0E104131B552> /var/run/*/DTXConnectionServices.framework/DTXConnectionServices
+       0x105cb8000 -        0x105d0c16f  com.apple.dt.XCTAutomationSupport (27.0 - 25207.1) <14BC2A20-5679-339C-BA39-69C8AB78B5CA> /var/run/*/XCTAutomationSupport.framework/XCTAutomationSupport
+       0x105de8000 -        0x105deaab7  com.apple.GeoServices.axbundle (1.0 - 1.0) <CF5A5CB9-008F-3C41-8CC3-41000D91D06E> /var/run/*/GeoServices
+       0x105e0c000 -        0x105e4401d  com.apple.accessibility.AccessibilityAudit (1.0 - 192.4) <03D9C233-0F23-35AD-810B-5FCDCCD4DC7B> /var/run/*/AccessibilityAudit.framework/AccessibilityAudit
+       0x105f68000 -        0x105fd569a  com.apple.UIUnderstanding (1.0 - 1) <B3568A35-F3BB-3D68-8A2B-0EBD292BDD19> /var/run/*/UIUnderstanding.framework/UIUnderstanding
+       0x106204000 -        0x106207425  com.apple.RealityKit.axbundle (1.0 - 1.0) <55F922E0-BCF7-30E2-A661-E155A25E6FA5> /var/run/*/RealityKit
+       0x1063a8000 -        0x1063af1de  com.apple.CameraEditKitFramework.axbundle (1.0 - 1.0) <B9E9E5A3-E128-3CE6-850E-11F5CA8FE1F9> /var/run/*/CameraEditKitFramework
+       0x1063c8000 -        0x1063c9420  com.apple.IntentsUI.axbundle (1.0 - 1.0) <87118679-61ED-3851-BE50-DBC5C4E3EEA8> /var/run/*/IntentsUI
+       0x1063ec000 -        0x1063ed934  com.apple.StoreKitFramework.axbundle (1.0 - 1.0) <1ED239D4-DA65-3653-894E-51DD28746C00> /var/run/*/StoreKitFramework
+       0x106800000 -        0x106801bb2  com.apple.AuthenticationServices.axbundle (1.0 - 1.0) <3BBE022D-3286-31BE-B4BF-E3F563874BF0> /var/run/*/AuthenticationServices
+       0x107084000 -        0x1070b863e  com.apple.MTLSimDriver (382.5.3 - 382.5.3) <85A81F07-9E63-379D-8907-1BBECA30922E> /var/run/*/MTLSimDriver.framework/MTLSimDriver
+       0x107114000 -        0x107142167  com.apple.gpusw.MetalSerializer (1.0 - 1) <4719323B-FB04-3FEA-8D65-FA7B607660A6> /var/run/*/MetalSerializer.framework/MetalSerializer
+       0x1071b8000 -        0x1071bd5d8  com.apple.LinkPresentation.axbundle (1.0 - 1.0) <51B1A5EF-0E3F-3FE1-BE63-3B53B3694989> /var/run/*/LinkPresentation
+       0x1073a8000 -        0x1073a9a81  com.apple.FrontBoard.axbundle (1.0 - 1.0) <08BB1BF8-708C-336E-B389-57F1BBCE0B63> /var/run/*/FrontBoard
+       0x1073c8000 -        0x1073ce26a  com.apple.VisionKitCore.axbundle (1.0 - 1.0) <147E8D9B-C53A-3D2F-8DD5-055CD6685301> /var/run/*/VisionKitCore
+       0x1073e8000 -        0x1073e9912  com.apple.ARKit.axbundle (1.0 - 1.0) <A5253D10-0FD2-35E9-8A3B-0C19910AFAD0> /var/run/*/ARKit
+       0x110d54000 -        0x110d67079  com.apple.MapKitFramework.axbundle (1.0 - 1.0) <83973633-3462-384C-8016-EF9B81B16F63> /var/run/*/MapKitFramework
+       0x110d9c000 -        0x110d9e5ae  com.apple.PrintKitUI.axbundle (1.0 - 1.0) <09216497-E65C-38FA-BA39-D4EA27EB1E30> /var/run/*/PrintKitUI
+       0x110dc0000 -        0x110dc68ea  com.apple.QuickLook.axbundle (1.0 - 1.0) <9FAB3883-FCEF-38C7-B698-5813C0BEDFF3> /var/run/*/QuickLook
+       0x110de4000 -        0x110de563d  com.apple.FeedbackCore.axbundle (1.0 - 1.0) <9099C86B-52CE-364A-9B0D-8E7C69D43292> /var/run/*/FeedbackCore
+       0x110e38000 -        0x110e4d5b5  com.apple.MobileSafariFramework.axbundle (1.0 - 1.0) <DB6B5013-3D91-3FA1-ADC7-DF49BBE9648D> /var/run/*/MobileSafariFramework
+       0x110ec0000 -        0x110ecaad2  com.apple.SafariServices.axbundle (1.0 - 1.0) <B8C5F61C-CDE7-3D64-A1B0-5A541B2039BE> /var/run/*/SafariServices
+       0x112320000 -        0x115d3f12f +HandyTools.debug.dylib (0) <2500F827-B287-3A12-917D-45E0674F41FC> /Users/*/Library/Developer/CoreSimulator/Devices/D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34/data/Containers/Bundle/Application/15FA1B89-E006-4837-B397-0989D410968C/HandyTools.app/HandyTools.debug.dylib
        0x1c0058000 -        0x1c0092b0b +libobjc.A.dylib (973.1) <BE39D4B4-E739-3435-A06F-6BA0855C8458> /Volumes/*/libobjc.A.dylib
        0x1c0093000 -        0x1c0093e6f +libobjcMsgSend.dylib (973.1) <4B26CB30-9249-35DA-8B1D-EA06587D2E51> /Volumes/*/libobjcMsgSend.dylib
        0x1c0094000 -        0x1c00b2f53 +libdyld.dylib (27062) <26BF0332-DBD3-381A-A6A8-F37828E4D574> /Volumes/*/libdyld.dylib
@@ -243,29 +610,19 @@ Binary Images:
        0x1c8469000 -        0x1c8838fc3 +CoreData (1629.1) <2A3565FA-F119-3940-97FB-0BA6E974566C> /Volumes/*/CoreData.framework/CoreData
        0x1c8839000 -        0x1c8960083 +AXCoreUtilities (3240.9) <446F29A0-8DA3-3DC8-9864-9D6831048CAB> /Volumes/*/AXCoreUtilities.framework/AXCoreUtilities
        0x1c8961000 -        0x1c8b53c3f +AccessibilityUtilities (3240.9) <3C988AB0-9AA3-3A37-A93D-BF719086EF7D> /Volumes/*/AccessibilityUtilities.framework/AccessibilityUtilities
-       0x1c8b54000 -        0x1c8b67b6f +ContactsUI (3048) <E6AA956C-6E6A-34AE-8F21-D9B537B305C7> /Volumes/*/ContactsUI
-       0x1c8b68000 -        0x1c8b8a727 +PhotosUICore (3048) <9E447002-A387-3068-9E8D-FAAAA93EB29A> /Volumes/*/PhotosUICore
-       0x1c8b8b000 -        0x1c8b8cb5b +HealthKit (3048) <71A963E8-0EA0-36B4-AB26-46770D1C7274> /Volumes/*/HealthKit
-       0x1c8bb9000 -        0x1c8bc5607 +PreferencesFramework (3048) <531BE4DF-E636-33DF-BDE4-A3076AAED84B> /Volumes/*/PreferencesFramework
-       0x1c8bc6000 -        0x1c8bcb807 +ContactsAutocompleteUI (3048) <64458616-05C3-3874-AA75-D575E4510B29> /Volumes/*/ContactsAutocompleteUI
-       0x1c8bcc000 -        0x1c8bcf2bb +RemoteUIFramework (3048) <C2372226-013F-3AC7-A6BB-B655D51277A4> /Volumes/*/RemoteUIFramework
-       0x1c8bd0000 -        0x1c8be645b +EventKitUIFramework (3048) <775E358E-3788-31E7-91E2-90D7133BD82B> /Volumes/*/EventKitUIFramework
-       0x1c8be7000 -        0x1c8bf8f1b +AVKit (3048) <8DFF28B0-D2E2-32D6-A7D7-9603A732EF3A> /Volumes/*/AVKit
-       0x1c8bf9000 -        0x1c8bfc247 +AuthKitUI (3048) <5458E815-1EEE-3A2E-B342-80A1B59F5060> /Volumes/*/AuthKitUI
-       0x1c8bfd000 -        0x1c8c011ab +OnBoardingKit (3048) <1E98F8F2-75EC-3459-9DB9-F74E0C28E598> /Volumes/*/OnBoardingKit
-       0x1c8c02000 -        0x1c8c05f1f +Pegasus (3048) <F7F6EE1A-683E-3A16-9588-F725FB75B183> /Volumes/*/Pegasus
-       0x1c8c13000 -        0x1c8c1805f +SwiftUI (3048) <7ED8494A-8115-307E-8AA8-7F431EACB085> /Volumes/*/SwiftUI
-       0x1c8c19000 -        0x1c8c2081f +PencilKit (3048) <862DD992-E033-3AE9-9E49-34CEFB100249> /Volumes/*/PencilKit
-       0x1c8c21000 -        0x1c8c2f7b3 +PDFKit (3048) <B7655F66-8F02-3C42-A547-74B4631BC18A> /Volumes/*/PDFKit
-       0x1c8c30000 -        0x1c8c3c06b +MessageUIFramework (3048) <7291FD8C-D463-3173-88BA-C5CB6EA13CE8> /Volumes/*/MessageUIFramework
-       0x1c8c46000 -        0x1c8c4e4ab +SpringBoardUIServices (3048) <B96FE085-4D8F-37AA-A262-CAF901BE78EA> /Volumes/*/SpringBoardUIServices
-       0x1c8c4f000 -        0x1c8c5048b +LocalAuthenticationPrivateUI (3048) <B4A10252-7555-3CB6-AC7C-6AD1BF0DF94D> /Volumes/*/LocalAuthenticationPrivateUI
-       0x1c8c5a000 -        0x1c8c5c077 +BannerKit (3048) <C91B5B0F-FA4E-3085-937B-129EE8303DD8> /Volumes/*/BannerKit
-       0x1c8c5d000 -        0x1c8c610b3 +ShareSheet (3048) <90B495D0-D05B-37BF-8AC4-69895BFC3D97> /Volumes/*/ShareSheet
+       0x1c8b8b000 -        0x1c8b8cb5b  HealthKit (3048) <71A963E8-0EA0-36B4-AB26-46770D1C7274> /System/Library/AccessibilityBundles/HealthKit.axbundle/HealthKit
+       0x1c8bb9000 -        0x1c8bc5607  PreferencesFramework (3048) <531BE4DF-E636-33DF-BDE4-A3076AAED84B> /System/Library/AccessibilityBundles/PreferencesFramework.axbundle/PreferencesFramework
+       0x1c8be7000 -        0x1c8bf8f1b  AVKit (3048) <8DFF28B0-D2E2-32D6-A7D7-9603A732EF3A> /System/Library/AccessibilityBundles/AVKit.axbundle/AVKit
+       0x1c8c13000 -        0x1c8c1805f  SwiftUI (3048) <7ED8494A-8115-307E-8AA8-7F431EACB085> /System/Library/AccessibilityBundles/SwiftUI.axbundle/SwiftUI
+       0x1c8c19000 -        0x1c8c2081f  PencilKit (3048) <862DD992-E033-3AE9-9E49-34CEFB100249> /System/Library/AccessibilityBundles/PencilKit.axbundle/PencilKit
+       0x1c8c21000 -        0x1c8c2f7b3  PDFKit (3048) <B7655F66-8F02-3C42-A547-74B4631BC18A> /System/Library/AccessibilityBundles/PDFKit.axbundle/PDFKit
+       0x1c8c30000 -        0x1c8c3c06b  MessageUIFramework (3048) <7291FD8C-D463-3173-88BA-C5CB6EA13CE8> /System/Library/AccessibilityBundles/MessageUIFramework.axbundle/MessageUIFramework
+       0x1c8c46000 -        0x1c8c4e4ab  SpringBoardUIServices (3048) <B96FE085-4D8F-37AA-A262-CAF901BE78EA> /System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/SpringBoardUIServices
+       0x1c8c5a000 -        0x1c8c5c077  BannerKit (3048) <C91B5B0F-FA4E-3085-937B-129EE8303DD8> /System/Library/AccessibilityBundles/BannerKit.axbundle/BannerKit
+       0x1c8c5d000 -        0x1c8c610b3  ShareSheet (3048) <90B495D0-D05B-37BF-8AC4-69895BFC3D97> /System/Library/AccessibilityBundles/ShareSheet.axbundle/ShareSheet
        0x1c8c62000 -        0x1c8c771c7 +AccessibilitySettingsLoader (3240.9) <4B34C892-1832-3797-9245-4F40D6690458> /Volumes/*/AccessibilitySettingsLoader.bundle/AccessibilitySettingsLoader
        0x1c8c78000 -        0x1c8e1171b +UIKit (3048) <93342EF4-EB31-31A0-AC66-5CB93CF2E67F> /Volumes/*/UIKit
-       0x1c8e12000 -        0x1c8e1459b +AVFoundation (3048) <B185B789-74BA-33F2-A4AD-85B54EC9B93E> /Volumes/*/AVFoundation
-       0x1c8e15000 -        0x1c8e320d3 +PhotosUIFramework (3048) <65331AAE-1D42-3517-8DB1-69F18068A9AB> /Volumes/*/PhotosUIFramework
+       0x1c8e12000 -        0x1c8e1459b  AVFoundation (3048) <B185B789-74BA-33F2-A4AD-85B54EC9B93E> /System/Library/AccessibilityBundles/AVFoundation.axbundle/AVFoundation
        0x1c8e33000 -        0x1c8ed77ab +BackBoardServices (877) <CD54CFED-4CCF-3197-931C-922268D210A9> /Volumes/*/BackBoardServices.framework/BackBoardServices
        0x1c8ed8000 -        0x1c9393317 +Gestures (9127.0.84.1.111) <7997C736-3779-33F7-A4E0-BFEFF671CAB7> /Volumes/*/Gestures.framework/Gestures
        0x1c9394000 -        0x1c9539027 +TextInput (3567) <95AFB7B6-7905-39C6-88D2-DB1B4BF256BF> /Volumes/*/TextInput.framework/TextInput
@@ -374,7 +731,6 @@ Binary Images:
        0x1e29bd000 -        0x1e2c23837 +AppleAccount (1067) <AB1BB544-9A3D-334C-BDA8-84D957C944AE> /Volumes/*/AppleAccount.framework/AppleAccount
        0x1e2c24000 -        0x1e2dff767 +AuthKit (559) <22F7C31C-8D36-3CFD-923D-0C95439928CA> /Volumes/*/AuthKit.framework/AuthKit
        0x1e2e00000 -        0x1e2e242af +RTCReporting (190.11) <8BE20643-A5D6-3089-8154-B5F4DE7C5F75> /Volumes/*/RTCReporting.framework/RTCReporting
-       0x1e2e4b000 -        0x1e34f2137 +PhotosUIPrivate (912.0.235) <EFDD3DCC-AF1D-330E-9FDC-0A1E72E19C09> /Volumes/*/PhotosUIPrivate.framework/PhotosUIPrivate
        0x1e36ce000 -        0x1e3701c0f +SpotlightResources (2459.105) <871ECD4C-778E-3898-8D9B-5FF249AE6F07> /Volumes/*/SpotlightResources.framework/SpotlightResources
        0x1e3702000 -        0x1e37a472b +CloudDocs (5168.0.55) <32D8D8D6-F1C9-3069-82AD-E100176476AA> /Volumes/*/CloudDocs.framework/CloudDocs
        0x1e37a5000 -        0x1e3912bbb +FileProvider (4838.0.125) <CD82FB6B-1FDD-3492-B2DC-7E98A0DE2514> /Volumes/*/FileProvider.framework/FileProvider
@@ -406,7 +762,6 @@ Binary Images:
        0x1e5ed0000 -        0x1e6296deb +Coherence (240) <FB00247C-29BF-3285-8D5C-E39D56256061> /Volumes/*/Coherence.framework/Coherence
        0x1e6297000 -        0x1e635144b +MobileAsset (2215.0.20) <692C098A-C72A-3AC1-8565-D1CAC23368DC> /Volumes/*/MobileAsset.framework/MobileAsset
        0x1e6352000 -        0x1e63939af +DMCUtilities (113.2.5) <329EF844-30F7-3869-9FA6-420899C98BA4> /Volumes/*/DMCUtilities.framework/DMCUtilities
-       0x1e6394000 -        0x1e63dcb33 +SharedWithYou (217.100.1) <2581074A-4BDB-372C-871E-4C0E96E9E761> /Volumes/*/SharedWithYou.framework/SharedWithYou
        0x1e63dd000 -        0x1e63fabff +Accessibility (587.0.3) <CA91B579-A274-328C-8399-ED21AE64B1EE> /Volumes/*/Accessibility.framework/Accessibility
        0x1e63fb000 -        0x1e641060b +libswiftObservation.dylib (6.4.0 - 6.4.0.31.5) <DB4BCC6D-CE44-39A8-BEF7-0E4EDC93AE46> /Volumes/*/libswiftObservation.dylib
        0x1e6411000 -        0x1e641990b +MediaExperience (360.75.1.2) <8AD12ED0-B291-35DD-9287-7B7C78F5A67A> /Volumes/*/MediaExperience.framework/MediaExperience
@@ -432,7 +787,6 @@ Binary Images:
        0x1e7881000 -        0x1e78a5c33 +_LocationEssentials (3185.0.6.0.3) <55E06154-2D9B-388B-8575-F762C0900B78> /Volumes/*/_LocationEssentials.framework/_LocationEssentials
        0x1e78a6000 -        0x1e7a9950b +SiriTTSService (3600.123.2.11.4) <33551E12-82A7-3167-9203-681AC4B81855> /Volumes/*/SiriTTSService.framework/SiriTTSService
        0x1e7a9a000 -        0x1e7c26f43 +AudioToolbox (1638.104.3) <02EAE4E2-06B1-38D1-96A7-99E506BBF23D> /Volumes/*/AudioToolbox.framework/AudioToolbox
-       0x1e7c27000 -        0x1e8ae8283 +VFX (233.0.9) <0FE76B60-70B0-30A9-9869-7C2D3A50B02F> /Volumes/*/VFX.framework/VFX
        0x1e8ae9000 -        0x1e8b949bb +AddressBookLegacy (12877.100.1) <17D357F4-A26C-31FE-8F06-CDECC2F80B3D> /Volumes/*/AddressBookLegacy.framework/AddressBookLegacy
        0x1e8b95000 -        0x1e8d1169f +RenderBox (8.0.84) <4D408831-77E1-3E00-8688-2BE45A72B9B6> /Volumes/*/RenderBox.framework/RenderBox
        0x1e8d12000 -        0x1e8e9fef7 +VoiceShortcutClient (5037.109) <D9841ACE-A6FB-3762-B3BD-1C651FD18830> /Volumes/*/VoiceShortcutClient.framework/VoiceShortcutClient
@@ -440,9 +794,7 @@ Binary Images:
        0x1e92c6000 -        0x1e93a3c4b +CoreParsec (3600.56.26.11.2) <8CD48023-43D1-3359-9FA2-10F31006467A> /Volumes/*/CoreParsec.framework/CoreParsec
        0x1e93a4000 -        0x1e944960b +CoreSuggestions (1346.0.1) <3C320646-106C-3A28-AD37-A0B7B9683A3E> /Volumes/*/CoreSuggestions.framework/CoreSuggestions
        0x1e944a000 -        0x1e95447db +CoreNLP (371) <70FE1255-B98C-3DDB-B165-6F2F13C48674> /Volumes/*/CoreNLP.framework/CoreNLP
-       0x1e95fb000 -        0x1e963f0ef +CoverSheetKit (159.0.3) <5C7185B8-2FC6-3F62-B588-6E507FD890BB> /Volumes/*/CoverSheetKit.framework/CoverSheetKit
        0x1e9640000 -        0x1e974ea9b +PhotosFormats (912.0.235) <31F85327-A1B6-32A0-96DA-4DB911CB2EB2> /Volumes/*/PhotosFormats.framework/PhotosFormats
-       0x1e974f000 -        0x1eafeccff +PhotosUICore (912.0.235) <34399805-AAEC-3DF1-8FCA-C3D50DE64CEB> /Volumes/*/PhotosUICore.framework/PhotosUICore
        0x1eafed000 -        0x1eb21b4db +iTunesCloud (4026.110.1) <06E7D858-464F-3858-8ED0-58B18EF23F0E> /Volumes/*/iTunesCloud.framework/iTunesCloud
        0x1eb21c000 -        0x1eb28a6c7 +MediaServices (4026.110.1) <47A61326-29E4-3D5D-9D2B-D61CD083C25E> /Volumes/*/MediaServices.framework/MediaServices
        0x1eb28b000 -        0x1ec5435eb +VectorKit (2043.30.6.12.19) <161ADF29-CFB7-321C-A6A3-92C9F638EFD7> /Volumes/*/VectorKit.framework/VectorKit
@@ -557,7 +909,6 @@ Binary Images:
        0x1fcfa9000 -        0x1fd04284b +SPOwner (449.30.6.14.26) <7EFA4F77-D970-31B1-AF8A-6DC458C004C3> /Volumes/*/SPOwner.framework/SPOwner
        0x1fd043000 -        0x1fd059ccb +FMCoreLite (219.30.9.24.4) <F7852913-7340-32BF-8391-138F27D85E56> /Volumes/*/FMCoreLite.framework/FMCoreLite
        0x1fd05a000 -        0x1fd15f5c3 +Lexicon (216) <15C53E50-D160-33E7-80C1-43DE5A31E29E> /Volumes/*/Lexicon.framework/Lexicon
-       0x1fd160000 -        0x1fd232987 +VisualUnderstanding (80.1) <E0BE2724-D27B-3BD3-9F93-7C9C46D8DA44> /Volumes/*/VisualUnderstanding.framework/VisualUnderstanding
        0x1fd233000 -        0x1fd2a8363 +AccessibilityUIUtilities (3240.9) <229F9F76-9B34-3EB0-AF74-FE318D23339D> /Volumes/*/AccessibilityUIUtilities.framework/AccessibilityUIUtilities
        0x1fd2a9000 -        0x1fd2b2e07 +ClarityFoundation (3240.9) <DABCFAEA-BBFC-359F-A803-D29D41A5B31C> /Volumes/*/ClarityFoundation.framework/ClarityFoundation
        0x1fd2b3000 -        0x1fd41fd2f +AccessibilitySharedSupport (587.0.3) <A5059851-4049-3D2A-A2E8-74B9D6860A53> /Volumes/*/AccessibilitySharedSupport.framework/AccessibilitySharedSupport
@@ -572,9 +923,8 @@ Binary Images:
        0x1fe582000 -        0x1fe6402d3 +SiriUICore (3600.9.2) <8F2F2471-8CF7-3C29-89A7-4082215775F8> /Volumes/*/SiriUICore.framework/SiriUICore
        0x1fe786000 -        0x1fe82fd67 +AppStoreComponents (27.0.46.2.1) <957DE9AC-CDA7-3C62-AD41-146EFEECBEDC> /Volumes/*/AppStoreComponents.framework/AppStoreComponents
        0x1fe97b000 -        0x1fe9f54cb +ManagedAppDistribution (4.0.44) <D78327DF-7CEB-3F32-87B2-47B6A549236E> /Volumes/*/ManagedAppDistribution.framework/ManagedAppDistribution
-       0x1fe9f6000 -        0x1fea472b3 +Social (774) <C68B54D9-871B-3D3E-A6FF-BF12AD612D86> /Volumes/*/Social.framework/Social
        0x1feaf1000 -        0x1fed4696b +Navigation (2435.30.6.12.9) <6D9114EB-260D-338C-8D7C-04E1D48B0D40> /Volumes/*/Navigation.framework/Navigation
-       0x1fed47000 -        0x1fed79c03 +VectorKit (3048) <F5051E86-8A1E-3521-A985-5F54A40D7D81> /Volumes/*/VectorKit
+       0x1fed47000 -        0x1fed79c03  VectorKit (3048) <F5051E86-8A1E-3521-A985-5F54A40D7D81> /System/Library/AccessibilityBundles/VectorKit.axbundle/VectorKit
        0x1fed7a000 -        0x1fee3eb93 +DeviceConfiguration (29.2.6) <7FE72004-D67B-3CA0-ACD1-5103DC4B902E> /Volumes/*/DeviceConfiguration.framework/DeviceConfiguration
        0x1ff17d000 -        0x1ff22609b +HMFoundation (1493.1.5.1.1) <F87C6DA3-DB88-34CF-B06B-6C609C5E637D> /Volumes/*/HMFoundation.framework/HMFoundation
        0x1ff2c5000 -        0x1ff3011d7 +BannerKit (169.0.2) <CF872162-28DF-378E-8F2C-A0A516E905D2> /Volumes/*/BannerKit.framework/BannerKit
@@ -609,7 +959,6 @@ Binary Images:
        0x2033d7000 -        0x20345349b +CloudCoreInternal (18) <A04D11A8-016E-3A40-B99D-75C1E65A608C> /Volumes/*/CloudCoreInternal.framework/CloudCoreInternal
        0x20346c000 -        0x20350d013 +FindMyBase (106.30.6.14.10) <D6139DE9-9AD4-3DD5-B397-7910693010F8> /Volumes/*/FindMyBase.framework/FindMyBase
        0x20358c000 -        0x20359750b +AppleIDSSOAuthentication (116) <47D69B10-1129-315E-A1BE-4BB4BD988928> /Volumes/*/AppleIDSSOAuthentication.framework/AppleIDSSOAuthentication
-       0x203598000 -        0x20368cb2b +PhotosPosterUI (912.0.235) <FAEB6331-B4CA-3BE9-A9BD-81BA7A440FD6> /Volumes/*/PhotosPosterUI.framework/PhotosPosterUI
        0x20368f000 -        0x20372d313 +AppStoreDaemon (13.0.52.2.1) <5FC280AF-6177-3F2C-BF49-1099F896272E> /Volumes/*/AppStoreDaemon.framework/AppStoreDaemon
        0x2042a7000 -        0x20474a553 +CalendarUIKit (1327.0.103) <8030C02D-BAA8-336F-853C-CF3D6FD9513E> /Volumes/*/CalendarUIKit.framework/CalendarUIKit
        0x20474b000 -        0x20479281f +CMImaging (764.22.13) <15D62753-C123-373D-8CD5-4184E415B7D3> /Volumes/*/CMImaging.framework/CMImaging
@@ -636,14 +985,11 @@ Binary Images:
        0x2090ae000 -        0x2090f23b7 +MIME (3901.100.1.2.14) <EA9EDD0C-622B-3D38-AF52-6C748C575F02> /Volumes/*/MIME.framework/MIME
        0x2090f3000 -        0x2090f4cff +MessageSupport (3901.100.1.2.14) <9B65E0F3-AA95-3423-A314-40A15CB7E072> /Volumes/*/MessageSupport.framework/MessageSupport
        0x209bf3000 -        0x209e4f687 +TextRecognition (446.13.100) <6AF23942-8804-3C58-9313-F84BCAC70E2A> /Volumes/*/TextRecognition.framework/TextRecognition
-       0x209ea1000 -        0x209f056b7 +_GroupActivities_UIKit (303.100.1) <76D95705-90B6-30C0-9B21-E9BDDF36F475> /Volumes/*/_GroupActivities_UIKit.framework/_GroupActivities_UIKit
        0x209f06000 -        0x20a404b9b +MusicKit (4026.110.3) <0AB67422-C8CC-394F-AFA7-62C56F01E986> /Volumes/*/MusicKit.framework/MusicKit
        0x20a405000 -        0x20a4b3c57 +libswiftAccelerate.dylib (82) <C494393F-DA59-32BD-A6A4-F6C38F9BA2B0> /Volumes/*/libswiftAccelerate.dylib
        0x20c04d000 -        0x20c4d659f +NewsCore (5934.3) <C5724CD1-4F0F-33D0-8DB5-EF44719C7C5C> /Volumes/*/NewsCore.framework/NewsCore
-       0x20cc49000 -        0x20cd2d76b +SocialLayer (217.100.1) <581AE3B3-C959-3FF5-BEE1-48EE40C8E167> /Volumes/*/SocialLayer.framework/SocialLayer
        0x20cd2e000 -        0x20cd6540b +PoirotSQLite (3600.35.1) <51BAC23B-8E51-3317-A8F3-D31A79FA7949> /Volumes/*/PoirotSQLite.framework/PoirotSQLite
        0x20cd66000 -        0x20cd92a3f +PoirotUDFs (3600.35.1) <76FD70C6-F0D0-3F36-8A4F-51CD40FFCA5D> /Volumes/*/PoirotUDFs.framework/PoirotUDFs
-       0x20d122000 -        0x20d73beff +PhotosIntelligence (912.0.235) <0058F47B-0E45-3C39-BAF4-564CEF36B0BA> /Volumes/*/PhotosIntelligence.framework/PhotosIntelligence
        0x20d73c000 -        0x20d78b0cb +Leo (912.0.235) <A66A7D46-A05E-325D-A030-E6919AE7546F> /Volumes/*/Leo.framework/Leo
        0x20dc81000 -        0x20dc908bf +AtomicsInternal (5027.0.64) <37D95C6C-868D-3662-95C5-43B380DC638A> /Volumes/*/AtomicsInternal.framework/AtomicsInternal
        0x20dd33000 -        0x20ddc9dcb +PaperBoardUI (355.0.8) <6306C55C-3315-3376-9D66-AA87443A96FA> /Volumes/*/PaperBoardUI.framework/PaperBoardUI
@@ -690,7 +1036,6 @@ Binary Images:
        0x2172e3000 -        0x217310be3 +OctagonTrust (62460.2.3) <41AF8DE7-C057-3222-9D5B-02735567DF05> /Volumes/*/OctagonTrust.framework/OctagonTrust
        0x217315000 -        0x21750bed7 +DesktopServicesPriv (1857) <FA176426-853F-38D9-A499-110524E52AC0> /Volumes/*/DesktopServicesPriv.framework/DesktopServicesPriv
        0x21b235000 -        0x21b274a9f +QuickLookThumbnailing (218) <0E167085-FB5D-3BD5-9E10-6286FA05E17D> /Volumes/*/QuickLookThumbnailing.framework/QuickLookThumbnailing
-       0x21b354000 -        0x21b36bd87 +SharedWithYouCore (217.100.1) <BD66E54D-EE0B-378A-85D1-97D1552A25AE> /Volumes/*/SharedWithYouCore.framework/SharedWithYouCore
        0x21d274000 -        0x21d3bc77b +ManagedBackgroundAssetsHelper (2.0.35.1) <3C4B5F39-E53E-3D19-89EA-57CD15E37A10> /Volumes/*/ManagedBackgroundAssetsHelper.framework/ManagedBackgroundAssetsHelper
        0x21e11e000 -        0x21e15636f +WebUI (625.1.29.10.29) <6EE6B2C1-E3A6-3071-8014-E5C31F097CC4> /Volumes/*/WebUI.framework/WebUI
        0x21e157000 -        0x21e19828b +MonogramPoster (1461.100.1) <B6289819-00AA-31A2-9814-B4EE17E63CF1> /Volumes/*/MonogramPoster.framework/MonogramPoster
@@ -699,17 +1044,12 @@ Binary Images:
        0x21e24a000 -        0x21e2841bf +RemoteConfiguration (424) <0A6BE02E-5611-3427-A538-10EEEBA7FBCA> /Volumes/*/RemoteConfiguration.framework/RemoteConfiguration
        0x21e99d000 -        0x21e9be877 +LocalAuthenticationPrivateUI (2319.0.63) <07E54EE9-EA84-3520-AC9A-DEDC4C6C4A50> /Volumes/*/LocalAuthenticationPrivateUI.framework/LocalAuthenticationPrivateUI
        0x21e9e0000 -        0x21ea78cb3 +SignpostSupport (203) <88B06006-76B0-352B-B392-ADFC4D738931> /Volumes/*/SignpostSupport.framework/SignpostSupport
-       0x21ea79000 -        0x21eb784db +PhotosUIEdit (912.0.235) <88CCBE88-ADD6-3260-927C-456C587C35A6> /Volumes/*/PhotosUIEdit.framework/PhotosUIEdit
-       0x21eb79000 -        0x21ebc16e7 +PhotoLibrary (912.0.235) <88E6526A-3A5C-32AB-B4D5-1A0338C43E8C> /Volumes/*/PhotoLibrary.framework/PhotoLibrary
-       0x21ebc2000 -        0x21ecf698f +Tungsten (912.0.235) <59A8AC6C-1F75-399E-8EF5-B6F7DCD6B3E3> /Volumes/*/Tungsten.framework/Tungsten
        0x21ecf7000 -        0x21ed2ed8b +PhotosPlayer (912.0.235) <01F781C2-1588-3F3F-A3F5-862F6591EF65> /Volumes/*/PhotosPlayer.framework/PhotosPlayer
-       0x21ed2f000 -        0x21edec43f +GridZero (912.0.235) <CD8CC0F7-209A-3CA9-9935-3D08CE49ACA7> /Volumes/*/GridZero.framework/GridZero
        0x21eded000 -        0x21ee76837 +PhotosGenerativeServices (912.0.235) <7C2A7DC7-8FC2-348C-8A81-DA7B46A7BC2A> /Volumes/*/PhotosGenerativeServices.framework/PhotosGenerativeServices
        0x21ee77000 -        0x21ee96e57 +NetAppsUtilities (108) <41E426FA-9F22-35BA-A5D4-F91C310ECAAC> /Volumes/*/NetAppsUtilities.framework/NetAppsUtilities
        0x21ef42000 -        0x21efd810b +Settings (2027.0.2) <295D3E01-1F04-3CF1-84A2-E8A6A386D975> /Volumes/*/Settings.framework/Settings
        0x21efd9000 -        0x21f14f487 +RemoteUI (639.1.1) <C1C4C2D2-011F-3E3C-A75B-7527258447B5> /Volumes/*/RemoteUI.framework/RemoteUI
        0x21f150000 -        0x21f1fb65b +MarketplaceKit (4.0.44) <F3B00FC0-C039-38D5-AF73-1FD629296318> /Volumes/*/MarketplaceKit.framework/MarketplaceKit
-       0x21f1fc000 -        0x21f21cbd3 +PreferencesExtended (2027.0.1) <EF6FC108-62D7-345C-9106-CCCEBAB4B556> /Volumes/*/PreferencesExtended.framework/PreferencesExtended
        0x21f689000 -        0x21f904fb3 +AppIntentsServices (41.0.50) <2280D9CF-4FA2-34D8-9D8B-AB7FCA20836A> /Volumes/*/AppIntentsServices.framework/AppIntentsServices
        0x21f956000 -        0x21f9cf3cf +PoirotSchematizer (3600.35.1) <464E3521-8177-3ABD-9210-076C77A76485> /Volumes/*/PoirotSchematizer.framework/PoirotSchematizer
        0x21f9ef000 -        0x21fa0ed4f +VoiceServices (3600.12.2) <97AB2055-C20C-36C1-BB6D-A9BA7E2B9E2C> /Volumes/*/VoiceServices.framework/VoiceServices
@@ -778,7 +1118,7 @@ Binary Images:
        0x244a00000 -        0x244a4fdef +ARKit (781.0.7) <23670554-8EDB-3A12-9EF7-82C125CB5196> /Volumes/*/ARKit.framework/ARKit
        0x244a50000 -        0x244a50517 +AVFoundation (2450.77.1.1) <494ABAF2-BCC3-3F34-8DFF-1541911E67E3> /Volumes/*/AVFoundation.framework/AVFoundation
        0x244a51000 -        0x244a5139f +Accelerate (1155) <47C0BB9A-95E6-3D24-8015-EC3C8A310B58> /Volumes/*/Accelerate.framework/Accelerate
-       0x244a52000 -        0x244a6c077 +libCGInterfaces.dylib (650.0.1) <6EDAD530-3A2E-392A-BBAE-55F457BA1D6A> /Volumes/*/Accelerate.framework/Frameworks/vImage.framework/Libraries/libCGInterfaces.dylib
+       0x244a52000 -        0x244a6c077  libCGInterfaces.dylib (650.0.1) <6EDAD530-3A2E-392A-BBAE-55F457BA1D6A> /System/Library/Frameworks/Accelerate.framework/Frameworks/vImage.framework/Libraries/libCGInterfaces.dylib
        0x244a6d000 -        0x244e2a3a3 +vImage (650.0.1) <C34168E5-0A71-3932-80BF-63250D39A8C5> /Volumes/*/Accelerate.framework/Frameworks/vImage.framework/vImage
        0x244e2b000 -        0x245004e7b +libBLAS.dylib (1617) <BA6B900F-1EE9-376C-B353-D12F50ADA321> /Volumes/*/Accelerate.framework/Frameworks/vecLib.framework/libBLAS.dylib
        0x245005000 -        0x245918597 +libBNNS.dylib (2212.2.1) <DF057BAE-D6A5-3992-97A8-64C2062A00DD> /Volumes/*/Accelerate.framework/Frameworks/vecLib.framework/libBNNS.dylib
@@ -847,7 +1187,6 @@ Binary Images:
        0x249923000 -        0x249927f9b +_Contacts_AppIntents (3844.100.1) <C5582940-7E1A-3D2E-9535-2B7A7828740C> /Volumes/*/_Contacts_AppIntents.framework/_Contacts_AppIntents
        0x249938000 -        0x2499418ab +_GeoToolbox_AppIntents (34.30.6.12.11) <71EF3A2E-B770-31AB-A36D-C2B8D0163963> /Volumes/*/_GeoToolbox_AppIntents.framework/_GeoToolbox_AppIntents
        0x24995f000 -        0x24998bbab +_PhotosUI_SwiftUI (912.0.235) <894171F5-CCB5-3F0F-9B9D-4742E271F623> /Volumes/*/_PhotosUI_SwiftUI.framework/_PhotosUI_SwiftUI
-       0x24998c000 -        0x2499922a7 +_Photos_AppIntents (912.0.235) <A9F81B1C-D0F6-39CC-9FA4-37D5C459AAE5> /Volumes/*/_Photos_AppIntents.framework/_Photos_AppIntents
        0x249993000 -        0x24999a0fb +_QuickLook_SwiftUI (1034) <E9BF7EDA-B70F-3166-B38E-6409B57844B5> /Volumes/*/_QuickLook_SwiftUI.framework/_QuickLook_SwiftUI
        0x249be9000 -        0x249bf7f57 +_WebKit_SwiftUI (625.1.29.10.29) <6E129408-4EC8-3CF9-BAB0-85FFA0A9FC69> /Volumes/*/_WebKit_SwiftUI.framework/_WebKit_SwiftUI
        0x249bf8000 -        0x249c145f7 +AAAFoundationUI (117) <3C51534F-8A3F-3400-B94C-F80543370D7C> /Volumes/*/AAAFoundationUI.framework/AAAFoundationUI
@@ -857,7 +1196,7 @@ Binary Images:
        0x249c93000 -        0x249c93d87 +snatmap (2235.63.1.2) <23BDED38-F262-3785-832D-EC1E4A6690C2> /Volumes/*/AVConference.framework/Frameworks/snatmap.framework/snatmap
        0x249c94000 -        0x249c9ffcb +AXFrontBoardUtils (3240.9) <151810BD-A675-3A93-9AFF-0BD01B5A3893> /Volumes/*/AXFrontBoardUtils.framework/AXFrontBoardUtils
        0x249ca0000 -        0x249ca350b +AXIDSServices (3240.9) <F2145222-8513-3348-9739-458E7436370A> /Volumes/*/AXIDSServices.framework/AXIDSServices
-       0x249cac000 -        0x249cc98e7 +AccessibilityPlatformTranslation (587.0.3) <CEC3BE8C-93D5-3C0C-A911-448C76F3057E> /Volumes/*/AccessibilityPlatformTranslation.framework/AccessibilityPlatformTranslation
+       0x249cac000 -        0x249cc98e7  com.apple.accessibility.AccessibilityPlatformTranslation (1.0 - 587) <CEC3BE8C-93D5-3C0C-A911-448C76F3057E> /System/Library/PrivateFrameworks/AccessibilityPlatformTranslation.framework/AccessibilityPlatformTranslation
        0x249cca000 -        0x249eb55b7 +AccessibilitySharedUISupport (587.0.3) <D75BFEB4-D57E-3DDF-827E-9D5FE8455E64> /Volumes/*/AccessibilitySharedUISupport.framework/AccessibilitySharedUISupport
        0x249eb6000 -        0x249ebd97b +AccessibilityUI (3240.9) <64219D39-A050-3EF9-B031-4CD93EF9114C> /Volumes/*/AccessibilityUI.framework/AccessibilityUI
        0x249ebe000 -        0x249ec3407 +AccessibilityUIShared (3240.9) <0B63A5CF-212F-3995-84C0-4265A0299E66> /Volumes/*/AccessibilityUIShared.framework/AccessibilityUIShared
@@ -866,7 +1205,7 @@ Binary Images:
        0x24a126000 -        0x24a126f27 +AggregateDictionary (443) <9292149F-BD36-3581-94DC-CB43A1E308AA> /Volumes/*/AggregateDictionary.framework/AggregateDictionary
        0x24a209000 -        0x24a221de3 +AirPlayRoutePrediction (1971) <54AB50F6-4C05-31E6-B2F3-E18EEB1F46B6> /Volumes/*/AirPlayRoutePrediction.framework/AirPlayRoutePrediction
        0x24a224000 -        0x24a2850d7 +AlgorithmsInternal (5027.0.64) <6662428F-FACE-3EF9-87D9-F5F334E80E49> /Volumes/*/AlgorithmsInternal.framework/AlgorithmsInternal
-       0x24a29c000 -        0x24a39ab6b +AnnotationKit (582) <28FA497B-15EB-3173-B07B-E47FE4351001> /Volumes/*/AnnotationKit.framework/AnnotationKit
+       0x24a29c000 -        0x24a39ab6b  com.apple.AnnotationKit (1.0 - 582) <28FA497B-15EB-3173-B07B-E47FE4351001> /System/Library/PrivateFrameworks/AnnotationKit.framework/AnnotationKit
        0x24a39b000 -        0x24a3bce73 +AppConduit (408.2.1) <E39FAA3C-818B-34C2-8B7D-D17DB3CE3283> /Volumes/*/AppConduit.framework/AppConduit
        0x24a3bd000 -        0x24a450a67 +AppIntentSchemas (3502.0.51.1.102) <B4877B03-65E0-3F84-9140-F136724EAB75> /Volumes/*/AppIntentSchemas.framework/AppIntentSchemas
        0x24a453000 -        0x24a4e2d17 +AppPrivateData (5.1) <0EC32836-A432-3AC7-8969-3BA6F3687242> /Volumes/*/AppPrivateData.framework/AppPrivateData
@@ -955,7 +1294,6 @@ Binary Images:
        0x24c9d1000 -        0x24c9e3ba3 +CoreSDB (211.100.3) <D643E8AC-462F-3DAB-A4B0-58B4B7ACC5C8> /Volumes/*/CoreSDB.framework/CoreSDB
        0x24ca08000 -        0x24ca5eb67 +CoreTransparency (1766.0.60) <64ED7754-DA37-3199-9FCA-D74D32BBFF10> /Volumes/*/CoreTransparency.framework/CoreTransparency
        0x24ca5f000 -        0x24ca85803 +CoreUtilsExtras (900.58) <975AFBF0-FA79-36B3-9B3A-816AAF2EAC64> /Volumes/*/CoreUtilsExtras.framework/CoreUtilsExtras
-       0x24ca86000 -        0x24cb08867 +Cosmo (5.40.1) <28D4EB87-93F7-30CA-BAAE-F3BB0E898C55> /Volumes/*/Cosmo.framework/Cosmo
        0x24cb09000 -        0x24cb0c093 +CryptoKitCBridging (383.2.1) <DD7FE332-0A89-3DBE-92DF-A3E9D3179790> /Volumes/*/CryptoKitCBridging.framework/CryptoKitCBridging
        0x24cb0d000 -        0x24cb10c2b +DAAPKit (4026.100.83) <122CD8DE-F8CB-359D-8B9B-17674BF4BA28> /Volumes/*/DAAPKit.framework/DAAPKit
        0x24cb11000 -        0x24cb18c83 +DEPClientLibrary (113.2.5) <E8308C45-4930-3531-A082-0D6A945399FE> /Volumes/*/DEPClientLibrary.framework/DEPClientLibrary
@@ -989,7 +1327,6 @@ Binary Images:
        0x24d778000 -        0x24d819747 +FeedbackService (235) <C263BA6F-1EA7-35BF-AB6C-D859C3FE6652> /Volumes/*/FeedbackService.framework/FeedbackService
        0x24d949000 -        0x24d95f55b +FindMyCommon (106.30.6.14.10) <9ED1FD4A-C923-3439-8D8B-3EDE125DBCE5> /Volumes/*/FindMyCommon.framework/FindMyCommon
        0x24da63000 -        0x24da681d7 +FindMyFeatureFlags (51.30.6.14.5) <B9EE6432-2064-337E-BA8E-393480E8F48F> /Volumes/*/FindMyFeatureFlags.framework/FindMyFeatureFlags
-       0x24e1eb000 -        0x24e226947 +FlexMusicKit (18.82) <098764B5-F0DC-3BFF-82AF-7346BDB073FA> /Volumes/*/FlexMusicKit.framework/FlexMusicKit
        0x24e23a000 -        0x24e24f43f +FlightUtilitiesCore (185) <F82499B6-26AE-3DB7-A629-AC19FD66E9FB> /Volumes/*/FlightUtilitiesCore.framework/FlightUtilitiesCore
        0x24e435000 -        0x24e4c093f +libGSFontCache.dylib (354) <71CAF569-6DDD-34F9-84F4-8BC96D83523F> /Volumes/*/FontServices.framework/libGSFontCache.dylib
        0x24e4c1000 -        0x24e4fc5ab +FramePacing (5.0.24) <5324FAB2-5944-378B-A117-74245F11BB41> /Volumes/*/FramePacing.framework/FramePacing
@@ -1030,7 +1367,6 @@ Binary Images:
        0x250de9000 -        0x250df55b3 +JetFoundation (10.0.47) <C512F405-6AAE-37E3-BBF9-8ED542491ADD> /Volumes/*/JetFoundation.framework/JetFoundation
        0x250df6000 -        0x250e1db0b +JetPack (10.0.47) <51E98EE0-848A-35C6-92D6-F3B9CD89E696> /Volumes/*/JetPack.framework/JetPack
        0x250f50000 -        0x25109134f +LiftUI (301.24.0.16) <A8564BB6-88A0-3052-A109-56FC9BCCD31F> /Volumes/*/LiftUI.framework/LiftUI
-       0x251092000 -        0x2510a504b +LightSourceSupport (8.0.74) <949FC0BF-A2AC-3CCD-98D0-5FE1D00327B5> /Volumes/*/LightSourceSupport.framework/LightSourceSupport
        0x2510ac000 -        0x2510b190f +LinguisticData (687) <AD8E4135-2E5D-39E1-90DC-4EFB033C002D> /Volumes/*/LinguisticData.framework/LinguisticData
        0x2510b2000 -        0x251166b73 +LocalAuthenticationCoreUI (2319.0.63) <97DD1B16-9B1A-3F37-AA54-C1FEA6D4A31A> /Volumes/*/LocalAuthenticationCoreUI.framework/LocalAuthenticationCoreUI
        0x251167000 -        0x251180747 +LocalAuthenticationCredentialServices (2319.0.63) <08D3AEBE-2B2F-3F88-A5BF-DDC8838BE4BF> /Volumes/*/LocalAuthenticationCredentialServices.framework/LocalAuthenticationCredentialServices
@@ -1049,13 +1385,11 @@ Binary Images:
        0x251d9e000 -        0x251d9e6e7 +Marco (1138.100.1) <3DD6B646-4A5F-3B32-9DBE-9992831CDBA1> /Volumes/*/Marco.framework/Marco
        0x251ea9000 -        0x251edcadf +MediaFoundation (4026.100.83) <DB0BEABF-5683-3E64-9CFD-2B47B8DB8331> /Volumes/*/MediaFoundation.framework/MediaFoundation
        0x251edd000 -        0x25220adbb +MediaLibraryCore (4026.100.85) <FEE6E540-0B0D-396C-B492-6AF2A9FBB9C0> /Volumes/*/MediaLibraryCore.framework/MediaLibraryCore
-       0x2524fb000 -        0x25257e423 +MessageProtection (398) <5EB0B011-E7DD-3427-A4C7-18F0DDFF2656> /Volumes/*/MessageProtection.framework/MessageProtection
        0x252594000 -        0x2526b4e6b +MetalTools (382.5.3) <70499861-8B79-3275-A9EE-8A0678A39B41> /Volumes/*/MetalTools.framework/MetalTools
        0x2526b5000 -        0x2526bfcc3 +MobileIcons (792.102) <A26BF346-D4F8-3303-8234-A68927B8FC5D> /Volumes/*/MobileIcons.framework/MobileIcons
        0x2526c0000 -        0x2526c3747 +MobileSystemServices (24) <4BEA297C-9240-3C7E-B588-52B22CF30B63> /Volumes/*/MobileSystemServices.framework/MobileSystemServices
        0x25276c000 -        0x2528542df +NLP (237) <FC0B5E8B-6B94-37DC-942D-990464E5035E> /Volumes/*/NLP.framework/NLP
        0x252948000 -        0x2529b6517 +NeighborhoodActivityConduit (1620.100.1.2.24) <65FA679E-EB60-3A33-875E-2932EC8BDE10> /Volumes/*/NeighborhoodActivityConduit.framework/NeighborhoodActivityConduit
-       0x2529c3000 -        0x2529e4c17 +NeutrinoKit (912.0.235) <6B97E903-853B-3608-8DFA-99E2FA8EBE3D> /Volumes/*/NeutrinoKit.framework/NeutrinoKit
        0x252a9b000 -        0x252aa6803 +NewsFoundation (5934.3) <2B38303F-16FC-34EF-859D-FD1F972A4958> /Volumes/*/NewsFoundation.framework/NewsFoundation
        0x252abe000 -        0x252d88467 +NewsTransport (5934.3) <4B157AFB-2881-393C-8B88-6505F803B506> /Volumes/*/NewsTransport.framework/NewsTransport
        0x252dd1000 -        0x252dd6eeb +NewsURLBucket (5934.3) <7A543FF1-EF2B-3BFA-899F-2514DFEB4D8C> /Volumes/*/NewsURLBucket.framework/NewsURLBucket
@@ -1072,15 +1406,8 @@ Binary Images:
        0x2550b0000 -        0x2550bc09b +PersonaUI (1372.100.2) <ECCA9DFE-ABD9-3C2E-A8C8-5565528186D8> /Volumes/*/PersonaUI.framework/PersonaUI
        0x2550cf000 -        0x2550e4d27 +PersonalIntelligenceCore (1346.0.1) <C1178F36-1508-3181-89A2-81CFC450F33C> /Volumes/*/PersonalIntelligenceCore.framework/PersonalIntelligenceCore
        0x255107000 -        0x255107e3f +PhoneNumbers (153.100.1.2.29) <5C44437D-DACA-33D0-885A-9BCA50BD077A> /Volumes/*/PhoneNumbers.framework/PhoneNumbers
-       0x255108000 -        0x25517d19b +PhotosEditing (912.0.235) <20D2C57D-4011-31BE-931D-D9B131B961B5> /Volumes/*/PhotosEditing.framework/PhotosEditing
        0x25517e000 -        0x2551ab9f7 +PhotosImagingFoundation (912.0.235) <030D6C3F-9D1E-30DA-BB09-D9C2A7A67ABB> /Volumes/*/PhotosImagingFoundation.framework/PhotosImagingFoundation
        0x2551ac000 -        0x2551b097f +PhotosMediaFoundation (912.0.235) <54C9D5DB-B041-314A-94EB-3A0569FBEA0E> /Volumes/*/PhotosMediaFoundation.framework/PhotosMediaFoundation
-       0x2551b1000 -        0x2551bff0f +PhotosPosterCore (912.0.235) <BBBD7ED8-F308-3C17-9D9B-BB1341C65912> /Volumes/*/PhotosPosterCore.framework/PhotosPosterCore
-       0x2551c0000 -        0x2551deb7f +PhotosRendering (912.0.235) <503563F1-6EBA-3898-BB89-AE30E4BF74D3> /Volumes/*/PhotosRendering.framework/PhotosRendering
-       0x2551df000 -        0x255201117 +PhotosSpatialMedia (912.0.235) <324D7BF1-F610-302D-9D01-61D8CB9CD49A> /Volumes/*/PhotosSpatialMedia.framework/PhotosSpatialMedia
-       0x255202000 -        0x25524f2d3 +PhotosSpatialMediaCore (912.0.235) <CBE59B5F-7942-3CB8-8DA5-A88995CEF473> /Volumes/*/PhotosSpatialMediaCore.framework/PhotosSpatialMediaCore
-       0x255250000 -        0x255272ba7 +PhotosSpatialMediaEditing (912.0.235) <CE4170A3-FD39-3144-B00A-AE03ED20D84B> /Volumes/*/PhotosSpatialMediaEditing.framework/PhotosSpatialMediaEditing
-       0x255273000 -        0x2552add43 +PhotosUIComponents (912.0.235) <ACCCF8A2-D2A5-3381-A31E-EBD73E8639FC> /Volumes/*/PhotosUIComponents.framework/PhotosUIComponents
        0x2552ae000 -        0x2552c0cf3 +PhotosensitivityProcessing (238) <3CA8983F-A3DB-3247-8039-D5A6E43E3865> /Volumes/*/PhotosensitivityProcessing.framework/PhotosensitivityProcessing
        0x2552c1000 -        0x255301b53 +PhysicsKit (43.0.1) <CA9F3FBF-00BE-323B-BA63-E0E5C1EED44F> /Volumes/*/PhysicsKit.framework/PhysicsKit
        0x25535c000 -        0x2553bbaf7 +PrintKit (327) <70415DFB-7516-3D50-B883-CAD8B5D71397> /Volumes/*/PrintKit.framework/PrintKit
@@ -1204,7 +1531,7 @@ Binary Images:
        0x25d23d000 -        0x25d249197 +libbz2.1.0.dylib (49) <A7F72900-0BCC-3C6A-B292-F02D6A115F0B> /Volumes/*/libbz2.1.0.dylib
        0x25d24a000 -        0x25d261f6f +libc++abi.dylib (2200.27) <F634F4E7-1FD9-3F13-AB1A-23C78B1A51D4> /Volumes/*/libc++abi.dylib
        0x25d262000 -        0x25d262b57 +libcharset.1.dylib (121) <0B06CE75-2EF8-34B5-B64F-14CE2B4CDE46> /Volumes/*/libcharset.1.dylib
-       0x25d263000 -        0x25d28ce5b +libcmark-gfm.dylib (1.29.0.19) <D77C3289-A14C-32AD-AE3B-40CFC2BCA090> /Volumes/*/libcmark-gfm.dylib
+       0x25d263000 -        0x25d28ce5b  libcmark-gfm.dylib (1.29.0.19) <D77C3289-A14C-32AD-AE3B-40CFC2BCA090> /usr/lib/libcmark-gfm.dylib
        0x25d28d000 -        0x25d29e70f +libcmph.dylib (9) <822D7814-F7FE-3BC0-B4D6-770A32A21089> /Volumes/*/libcmph.dylib
        0x25d29f000 -        0x25d377ed7 +libcompression.dylib (212.0.1) <C189795A-010B-3A19-A300-E1925AA9F62D> /Volumes/*/libcompression.dylib
        0x25d378000 -        0x25d38dd07 +libcoretls.dylib (189) <64C62B01-C3A8-3061-B7C3-32235DF78169> /Volumes/*/libcoretls.dylib
