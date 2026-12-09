@@ -1,40 +1,40 @@
-    t =     3.17s         Setting up automation session
-    t =    14.73s         Wait for com.tenzy.toolkit to idle
-    t =    20.51s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    20.52s Waiting 90.0s for "What would you like to do?" StaticText to exist
-    t =    21.54s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
-    t =    21.54s         Checking existence of `"What would you like to do?" StaticText`
-    t =    26.00s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "goal-"'
-    t =    26.14s Find the Any (Element at index 0)
-    t =    26.25s Find the Any (Element at index 1)
-    t =    26.33s Find the Any (Element at index 2)
-    t =    26.41s Find the Any (Element at index 3)
-    t =    26.48s Find the Any (Element at index 4)
-    t =    26.56s Find the "goal-together" Any
-    t =    27.13s Waiting 10.0s for "goal-together" Button to exist
-    t =    28.19s     Checking `Expect predicate `existsNoRetry == 1` for object "goal-together" Button`
-    t =    28.20s         Checking existence of `"goal-together" Button`
-    t =    28.44s Tap "goal-together" Button
-    t =    28.44s     Wait for com.tenzy.toolkit to idle
-    t =    28.44s     Find the "goal-together" Button
-    t =    28.65s     Check for interrupting elements affecting "goal-together" Button
-    t =    28.81s     Synthesize event
-    t =    29.13s     Wait for com.tenzy.toolkit to idle
-    t =    32.95s Waiting 8.0s for Any (First Match) to exist
-    t =    34.00s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =    34.00s         Checking existence of `Any (First Match)`
-    t =    34.11s Tap Any (First Match)
-    t =    34.11s     Wait for com.tenzy.toolkit to idle
-    t =    34.13s     Find the Any (First Match)
-    t =    34.24s     Check for interrupting elements affecting "guide-tool-animate" Button
-    t =    34.37s     Synthesize event
-    t =    34.70s     Wait for com.tenzy.toolkit to idle
-    t =    42.14s Checking existence of `Button (First Match)`
-<unknown>:0: warning: -[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp] : [Internal] Thread running at User-initiated quality-of-service class waiting on a lower QoS thread running at Utility quality-of-service class. Investigate ways to avoid priority inversions
-    t =    42.36s Find the Button (First Match)
-    t =    42.53s Tap "BackButton" Button
-    t =    42.53s     Wait for com.tenzy.toolkit to idle
-    t =    42.54s     Find the "BackButton" Button
-    t =    42.63s     Check for interrupting elements affecting "BackButton" Button
-    t =    42.92s     Synthesize event
-    t =    43.43s     Wait for com.tenzy.toolkit to idle
+    t =    21.12s     Find the "trailer-title" TextField
+    t =    21.14s     Check for interrupting elements affecting "trailer-title" TextField
+    t =    21.19s     Synthesize event
+    t =    21.51s     Wait for com.tenzy.toolkit to idle
+    t =    27.03s Type 'The Test
+' into "trailer-title" TextField
+    t =    27.03s     Wait for com.tenzy.toolkit to idle
+    t =    27.09s     Find the "trailer-title" TextField
+    t =    27.34s     Check for interrupting elements affecting "trailer-title" TextField
+    t =    27.52s     Synthesize event
+    t =    27.94s     Wait for com.tenzy.toolkit to idle
+    t =    28.03s Waiting 30.0s for "trailer-make" Button to exist
+    t =    29.05s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-make" Button`
+    t =    29.05s         Checking existence of `"trailer-make" Button`
+    t =    29.17s Checking existence of `"trailer-make" Button`
+    t =    29.23s Find the "trailer-make" Button
+    t =    30.32s Tap "trailer-make" Button
+    t =    30.33s     Wait for com.tenzy.toolkit to idle
+    t =    30.33s     Find the "trailer-make" Button
+    t =    30.38s     Check for interrupting elements affecting "trailer-make" Button
+    t =    30.43s     Synthesize event
+    t =    30.78s     Wait for com.tenzy.toolkit to idle
+    t =    30.89s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|0 s and still waiting
+    t =    41.20s Checking existence of `"trailer-result" Any`
+    t =    51.36s Checking existence of `"trailer-result" Any`
+    t =    63.59s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|32 s and still waiting
+    t =    73.77s Checking existence of `"trailer-result" Any`
+    t =    84.45s Checking existence of `"trailer-result" Any`
+    t =    94.62s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|63 s and still waiting
+    t =   104.76s Checking existence of `"trailer-result" Any`
+    t =   114.93s Checking existence of `"trailer-result" Any`
+    t =   125.13s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|94 s and still waiting
+    t =   135.35s Checking existence of `"trailer-result" Any`
+    t =   145.72s Checking existence of `"trailer-result" Any`
+    t =   156.08s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|125 s and still waiting
