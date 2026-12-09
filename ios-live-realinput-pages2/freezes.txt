@@ -1,1 +1,2 @@
 SLOW| main thread busy at 14:39:15 (sample 2): 100% busy in: protocol witness for View.body.getter in conformance ChainRunView | ChainRunView.body.getter | ChainRunView.runBody.getter | ScrollView.init(_:content:)
+SLOW| main thread busy at 14:46:08 (sample 3): 100% busy in: closure #3 in VideoFinishCard.body.getter | static AVPlayer.loaded(_:) | AVPlayer.__allocating_init(playerItem:) | @nonobjc AVPlayer.init(playerItem:)
