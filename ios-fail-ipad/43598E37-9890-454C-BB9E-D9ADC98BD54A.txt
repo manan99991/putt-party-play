@@ -1,0 +1,35 @@
+Failed to synthesize event: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: TextField, {{29.5, 70.0}, {419.5, 10.0}}, identifier: 'describe-field', placeholderValue: 'Say what you need…', value: Say what you need…
+Element debug description:
+Attributes: TextField, 0x1124a4a00, {{29.5, 70.0}, {419.5, 10.0}}, identifier: 'describe-field', placeholderValue: 'Say what you need…', value: Say what you need…
+Element subtree:
+ →TextField, 0x1124a4a00, {{29.5, 70.0}, {419.5, 10.0}}, identifier: 'describe-field', placeholderValue: 'Say what you need…', value: Say what you need…
+    Other, 0x1124a48c0, {{29.5, 73.5}, {419.5, 5.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+      Other, 0x1124a43c0, {{31.0, 77.0}, {440.5, 1.5}}
+Path to element:
+ →Application, 0x112469680, pid: 55975, label: 'Tenzy'
+  ↳Window (Main), 0x112469540, {{0.0, 0.0}, {516.0, 688.0}}
+   ↳Other, 0x1124692c0, {{0.0, 0.0}, {516.0, 688.0}}
+    ↳Other, 0x112469180, {{0.0, 0.0}, {516.0, 688.0}}
+     ↳Other, 0x112469040, {{0.0, 0.0}, {516.0, 688.0}}
+      ↳Other, 0x112468780, {{0.0, 0.0}, {516.0, 688.0}}
+       ↳Other, 0x112468280, {{0.0, 0.0}, {516.0, 688.0}}
+        ↳Other, 0x112468140, {{0.0, 0.0}, {516.0, 688.0}}
+         ↳Other, 0x112468000, {{0.0, 0.0}, {516.0, 688.0}}
+          ↳Other, 0x112468500, {{0.0, 0.0}, {516.0, 688.0}}
+           ↳Other, 0x1124688c0, {{0.0, 0.0}, {516.0, 688.0}}
+            ↳ScrollView, 0x112468c80, {{0.0, 0.0}, {516.0, 651.5}}
+             ↳Other, 0x1124a4f00, {{0.0, 16.0}, {516.0, 384.5}}
+              ↳TextField, 0x1124a4a00, {{29.5, 70.0}, {419.5, 10.0}}, identifier: 'describe-field', placeholderValue: 'Say what you need…', value: Say what you need…
+Query chain:
+ →Find: Target Application 'com.tenzy.toolkit'
+  Output: {
+    Application, 0x1124a70c0, pid: 55975, label: 'Tenzy'
+  }
+  ↪︎Find: Descendants matching type TextField
+    Output: {
+      TextField, 0x11246dcc0, {{29.5, 70.0}, {419.5, 10.0}}, identifier: 'describe-field', placeholderValue: 'Say what you need…', value: Say what you need…
+    }
+    ↪︎Find: First Match
+      Output: {
+        TextField, 0x11231c640, {{29.5, 70.0}, {419.5, 10.0}}, identifier: 'describe-field', placeholderValue: 'Say what you need…', value: Say what you need…
+      }
