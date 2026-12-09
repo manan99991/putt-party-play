@@ -1,60 +1,60 @@
-2026-12-09 12:09:57.374948+0000 HandyTools[3891:46998] [ImageManager] [RM]: 1-1029-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-09 12:09:57.432246+0000 HandyTools[3891:46998] [ImageManager] [RM]: 1-1031-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-09 12:09:57.450228+0000 HandyTools[3891:46998] [ImageManager] [RM]: 1-1033-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-09 12:09:57.538423+0000 HandyTools[3891:46998] [ImageManager] [RM]: 1-1035-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-09 12:09:57.559739+0000 HandyTools[3891:46998] [ImageManager] [RM]: 1-1037-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-09 12:09:57.577105+0000 HandyTools[3891:46998] [ImageManager] [RM]: 1-1039-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-09 12:09:57.589070+0000 HandyTools[3891:46998] [ImageManager] [RM]: 1-1041-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-unrecognised property key2026-12-09 12:09:58.859061+0000 HandyTools[3891:46998] [ImageManager] [RM]: 1-1043-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-09 12:09:58.912790+0000 HandyTools[3891:46998] [ImageManager] [RM]: 1-1045-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-09 12:09:58.944111+0000 HandyTools[3891:46998] [ImageManager] [RM]: 1-1047-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-09 12:09:58.999351+0000 HandyTools[3891:46998] [ImageManager] [RM]: 1-1049-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-09 12:10:00.032640+0000 HandyTools[3891:46998] [ImageManager] [RM]: 1-1051-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-Test Case '-[HandyToolsTests.CleanerDuplicatesTests testTwoCopiesOfAnOlderClipBehind500NewerPhotosAreFound]' passed (119.643 seconds).
-Test Case '-[HandyToolsTests.CleanerPlanTests testBurstKeepsYourPickThenFavouriteThenIPhonesPickThenCover]' started.
-Test Case '-[HandyToolsTests.CleanerPlanTests testBurstKeepsYourPickThenFavouriteThenIPhonesPickThenCover]' passed (0.012 seconds).
-Test Case '-[HandyToolsTests.CleanerPlanTests testPlanDropsEmptyRowsAndPutsTheBiggestFirst]' started.
-Test Case '-[HandyToolsTests.CleanerPlanTests testPlanDropsEmptyRowsAndPutsTheBiggestFirst]' passed (0.012 seconds).
-Test Case '-[HandyToolsTests.CombineTests testCombineFlagSurvivesSavingAndOldToolsLoadWithoutIt]' started.
-Test Case '-[HandyToolsTests.CombineTests testCombineFlagSurvivesSavingAndOldToolsLoadWithoutIt]' passed (0.014 seconds).
-Test Case '-[HandyToolsTests.CombineTests testPicturesBecomeOnePdfWithAPageEach]' started.
-Test Case '-[HandyToolsTests.CombineTests testPicturesBecomeOnePdfWithAPageEach]' passed (0.122 seconds).
-Test Case '-[HandyToolsTests.CombineTests testSavedPhotosCombineToo]' started.
-Test Case '-[HandyToolsTests.CombineTests testSavedPhotosCombineToo]' passed (0.008 seconds).
-Test Case '-[HandyToolsTests.CombineTests testSeparatePdfsAreJoinedInOrder]' started.
-Test Case '-[HandyToolsTests.CombineTests testSeparatePdfsAreJoinedInOrder]' passed (10.624 seconds).
-Test Case '-[HandyToolsTests.CombineTests testTextOrMixedResultsAreLeftSeparate]' started.
-Test Case '-[HandyToolsTests.CombineTests testTextOrMixedResultsAreLeftSeparate]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.ContactDeleteTests testAContactPutBackByItsAccountIsDeletedAgain]' started.
-Test Case '-[HandyToolsTests.ContactDeleteTests testAContactPutBackByItsAccountIsDeletedAgain]' passed (39.000 seconds).
-Test Case '-[HandyToolsTests.ContactDeleteTests testADeletedContactIsReallyGoneAndKept]' started.
-Test Case '-[HandyToolsTests.ContactDeleteTests testADeletedContactIsReallyGoneAndKept]' passed (0.159 seconds).
-Test Case '-[HandyToolsTests.ContactFinderTests testEveryPairSplitsEveryone]' started.
-Test Case '-[HandyToolsTests.ContactFinderTests testEveryPairSplitsEveryone]' passed (0.022 seconds).
-Test Case '-[HandyToolsTests.ContactFinderTests testWhatEachFinds]' started.
-Test Case '-[HandyToolsTests.ContactFinderTests testWhatEachFinds]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.ContactsBinTests testAKeptCardIsListedAndAnOldOneIsCleared]' started.
-Test Case '-[HandyToolsTests.ContactsBinTests testAKeptCardIsListedAndAnOldOneIsCleared]' passed (0.006 seconds).
-Test Case '-[HandyToolsTests.ContactsTransferTests testPlanSkipsPeopleAlreadyThereAndDuplicatesInsideTheBatch]' started.
-Test Case '-[HandyToolsTests.ContactsTransferTests testPlanSkipsPeopleAlreadyThereAndDuplicatesInsideTheBatch]' passed (0.010 seconds).
-Test Case '-[HandyToolsTests.ContactsTransferTests testSamePersonAcrossAccountsIsRecognised]' started.
-Test Case '-[HandyToolsTests.ContactsTransferTests testSamePersonAcrossAccountsIsRecognised]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.CutoutStudioTests testRunsOffTheEdgeIsSaidOnlyWhenItDoes]' started.
-Test Case '-[HandyToolsTests.CutoutStudioTests testRunsOffTheEdgeIsSaidOnlyWhenItDoes]' passed (0.214 seconds).
-Test Case '-[HandyToolsTests.CutoutStudioTests testShapesComeOutTheRightProportions]' started.
-Test Case '-[HandyToolsTests.CutoutStudioTests testShapesComeOutTheRightProportions]' passed (0.290 seconds).
-Test Case '-[HandyToolsTests.DeletedNoteTests testSnoozeLastsAMonth]' started.
-Test Case '-[HandyToolsTests.DeletedNoteTests testSnoozeLastsAMonth]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.DriveDayTests testOnlyTodaysDrivesAreCalledToday]' started.
-Test Case '-[HandyToolsTests.DriveDayTests testOnlyTodaysDrivesAreCalledToday]' passed (0.007 seconds).
-Test Case '-[HandyToolsTests.DriveDayTests testYesterdaysDrivesAreNotCalledToday]' started.
-Test Case '-[HandyToolsTests.DriveDayTests testYesterdaysDrivesAreNotCalledToday]' passed (0.006 seconds).
-Test Case '-[HandyToolsTests.EmptyCutoutTests testAnEmptyCutoutCountsAsNothing]' started.
-Test Case '-[HandyToolsTests.EmptyCutoutTests testAnEmptyCutoutCountsAsNothing]' passed (0.017 seconds).
-Test Case '-[HandyToolsTests.EmptyCutoutTests testASubjectCountsAsThere]' started.
-Test Case '-[HandyToolsTests.EmptyCutoutTests testASubjectCountsAsThere]' passed (0.117 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAChangingClockDoesntHideTheRepeatedHeader]' started.
-Test Case '-[HandyToolsTests.EngineTests testAChangingClockDoesntHideTheRepeatedHeader]' passed (1.258 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAnimateLooksAndPrintableFlipbook]' started.
-Test Case '-[HandyToolsTests.EngineTests testAnimateLooksAndPrintableFlipbook]' passed (28.346 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAnimateRendersEveryStyleAtTheRealFormat]' started.
+Test Case '-[HandyToolsTests.PortalBlocksTests testExactSizeBlockGivesExactlyThatManyPixels]' passed (0.028 seconds).
+Test Case '-[HandyToolsTests.PortalBlocksTests testLimitLabels]' started.
+Test Case '-[HandyToolsTests.PortalBlocksTests testLimitLabels]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.PortalBlocksTests testPixelsParsesCommonSpellingsAndRejectsNonsense]' started.
+Test Case '-[HandyToolsTests.PortalBlocksTests testPixelsParsesCommonSpellingsAndRejectsNonsense]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.PortalBlocksTests testPlannerUnderstandsKilobytesAndWatermark]' started.
+Test Case '-[HandyToolsTests.PortalBlocksTests testPlannerUnderstandsKilobytesAndWatermark]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.PortalBlocksTests testPortalPhotoTemplateLandsUnderFiftyKilobytesAtExactSize]' started.
+Test Case '-[HandyToolsTests.PortalBlocksTests testPortalPhotoTemplateLandsUnderFiftyKilobytesAtExactSize]' passed (0.086 seconds).
+Test Case '-[HandyToolsTests.PortalBlocksTests testWatermarkKeepsTheSizeAndChangesThePicture]' started.
+Test Case '-[HandyToolsTests.PortalBlocksTests testWatermarkKeepsTheSizeAndChangesThePicture]' passed (0.012 seconds).
+Test Case '-[HandyToolsTests.PortalBlocksTests testWatermarkLineHasWordsAndTheDay]' started.
+Test Case '-[HandyToolsTests.PortalBlocksTests testWatermarkLineHasWordsAndTheDay]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.PosterDateTests testDayAndTimeBetweenBulletsAreRead]' started.
+Test Case '-[HandyToolsTests.PosterDateTests testDayAndTimeBetweenBulletsAreRead]' passed (0.009 seconds).
+Test Case '-[HandyToolsTests.PriceWatchPickTests testEveryAmountIsOfferedWithTheWordsBeforeIt]' started.
+Test Case '-[HandyToolsTests.PriceWatchPickTests testEveryAmountIsOfferedWithTheWordsBeforeIt]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.PriceWatchPickTests testTheShopsDeclaredPriceIsWatched]' started.
+Test Case '-[HandyToolsTests.PriceWatchPickTests testTheShopsDeclaredPriceIsWatched]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.PriceWatchPickTests testWithoutDeclaredPriceTheAmountNearTheTargetWins]' started.
+Test Case '-[HandyToolsTests.PriceWatchPickTests testWithoutDeclaredPriceTheAmountNearTheTargetWins]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.PricingTests testBothPlansAreSold]' started.
+Test Case '-[HandyToolsTests.PricingTests testBothPlansAreSold]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.PricingTests testEveryPricingPhraseIsTranslatedWithTheSamePlaceholders]' started.
+Test Case '-[HandyToolsTests.PricingTests testEveryPricingPhraseIsTranslatedWithTheSamePlaceholders]' passed (0.087 seconds).
+Test Case '-[HandyToolsTests.PricingTests testHomesFrontRowIsMostlyFreeAndSaysWhichArePro]' started.
+Test Case '-[HandyToolsTests.PricingTests testHomesFrontRowIsMostlyFreeAndSaysWhichArePro]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.PricingTests testMostToolsArePro]' started.
+Test Case '-[HandyToolsTests.PricingTests testMostToolsArePro]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.PricingTests testTheFreeToolsPeopleAlreadyHadStayFree]' started.
+Test Case '-[HandyToolsTests.PricingTests testTheFreeToolsPeopleAlreadyHadStayFree]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.PricingTests testThePurchaseTermsSayEverythingAppleRequires]' started.
+Test Case '-[HandyToolsTests.PricingTests testThePurchaseTermsSayEverythingAppleRequires]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreRead]' started.
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreRead]' skipped (0.003 seconds).
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreUnderstood]' started.
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreUnderstood]' skipped (0.001 seconds).
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testMenus]' started.
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testMenus]' skipped (0.001 seconds).
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testPosters]' started.
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testPosters]' skipped (0.001 seconds).
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testReceipts]' started.
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testReceipts]' skipped (0.002 seconds).
+Test Case '-[HandyToolsTests.ProStepTests testAToolNeedsProOnlyIfItUsesAProStep]' started.
+Test Case '-[HandyToolsTests.ProStepTests testAToolNeedsProOnlyIfItUsesAProStep]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ProStepTests testBasicStepsAreFreeAndTheRestArePro]' started.
+Test Case '-[HandyToolsTests.ProStepTests testBasicStepsAreFreeAndTheRestArePro]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ProStepTests testDescribedToolsGetCleanNames]' started.
+Test Case '-[HandyToolsTests.ProStepTests testDescribedToolsGetCleanNames]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.ProStepTests testEveryBlockDeliversOrFailsGracefullyNeverDeadEnds]' started.
+2026-12-09 12:20:33.561073+0000 HandyTools[3891:117168] [Context] [PREFLIGHTING] context 0x11dca7000: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+Test Case '-[HandyToolsTests.ProStepTests testEveryBlockDeliversOrFailsGracefullyNeverDeadEnds]' passed (62.574 seconds).
+Test Case '-[HandyToolsTests.ProStepTests testEveryBlockHandlesEmptyInputGracefully]' started.
+2026-12-09 12:21:06.643779+0000 HandyTools[3891:108606] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
+2026-12-09 12:21:11.452905+0000 HandyTools[3891:121448] [Context] [PREFLIGHTING] context 0x11dca7000: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+Test Case '-[HandyToolsTests.ProStepTests testEveryBlockHandlesEmptyInputGracefully]' passed (9.137 seconds).
+Test Case '-[HandyToolsTests.ProStepTests testEveryTemplateDeliversOnGoodInput]' started.
+Test Case '-[HandyToolsTests.ProStepTests testEveryTemplateDeliversOnGoodInput]' passed (66.571 seconds).
+Test Case '-[HandyToolsTests.ProStepTests testEveryTemplateIsGracefulOnEmptyInput]' started.
+2026-12-09 12:22:35.740918+0000 HandyTools[3891:120184] [Context] [PREFLIGHTING] context 0x11dca7000: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
