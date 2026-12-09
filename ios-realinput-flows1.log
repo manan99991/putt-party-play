@@ -11,40 +11,14 @@ REALINPUT short-summary: result (run-result)
 REALINPUT sticker: message — Cut out subject works best with a clear, close photo. Try a clearer or closer photo.
 REALINPUT table-to-sheet: result (run-result)
 REALINPUT links-and-numbers: result (run-result)
-REALINPUT tidy-text: result (run-result)
-REALINPUT scam-check: result (run-result)
-REALINPUT clean-link: result (run-result)
-REALINPUT shelf-best-deal: result (run-result)
-REALINPUT photo-to-pdf: result (run-result)
-REALINPUT text-to-qr: result (run-result)
-REALINPUT what-is-this: result (run-result)
-REALINPUT scan-to-pdf: result (run-result)
-REALINPUT sign-and-send: result (run-result)
-REALINPUT receipt-run: result (run-result)
-REALINPUT whatsapp-no-save: result (run-result)
-REALINPUT contact-qr: result (run-result)
-REALINPUT video-email: result (run-result)
-REALINPUT video-chat: result (run-result)
-REALINPUT video-still: result (run-result)
-REALINPUT video-quiet: result (run-result)
-REALINPUT return-by: result (run-result)
-REALINPUT wifi-sign: result (run-result)
-REALINPUT id-both-sides: result (run-result)
-REALINPUT share-shield: result (run-result)
-REALINPUT id-copy-watermarked: result (run-result)
-REALINPUT portal-photo: result (run-result)
-REALINPUT memo-to-notes: result (run-steplog)
-REALINPUT memo-to-tasks: result (run-steplog)
-REALINPUT qr-safe: result (run-steplog)
-REALINPUT sign-to-english: result (run-result)
-REALINPUT page-to-pdf: result (run-steplog)
-REALINPUT page-summary: result (run-steplog)
-<unknown>:0: error: -[HandyToolsUITests.RealInputTests testFirstHalfOfFlowsRunOnRealFiles] : Failed to get matching snapshots: Unable to perform work on main run loop, process main thread busy for 30.0s
-Test Case '-[HandyToolsUITests.RealInputTests testFirstHalfOfFlowsRunOnRealFiles]' failed (1644.880 seconds).
-	 Executed 1 test, with 1 failure (0 unexpected) in 1644.880 (1644.961) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 1644.880 (1644.972) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 1644.880 (1644.977) seconds
+} (error = Error Domain=NSPOSIXErrorDomain Code=3 "No such process" UserInfo={SimCallingSelector=launchApplicationWithID:options:pid:error:, NSLocalizedDescription=Simulator device failed to launch com.tenzy.toolkit., NSUnderlyingError=0x77466cf630 {Error Domain=NSPOSIXErrorDomain Code=3 "No such process" UserInfo={NSLocalizedDescription=Application launch for 'com.tenzy.toolkit' did not return a process handle nor launch error.}}})
+2026-12-09 14:00:35.282 xcodebuild[2904:14731] [MT] IDELaunchReport: cef3d4e75241f8c0:cef3d4e75241ccc0:Launching HandyTools Finished with error: Simulator device failed to launch com.tenzy.toolkit.
+    SimCallingSelector = "launchApplicationWithID:options:pid:error:";
+2026-12-09 14:00:35.454 xcodebuild[2904:14731] [MT] IDELaunchReport: cef3d4e75241f8c0:cef3d4e75241f8c0: Finished with error: Simulator device failed to launch com.tenzy.toolkit.
+    SimCallingSelector = "launchApplicationWithID:options:pid:error:";
+<unknown>:0: error: -[HandyToolsUITests.RealInputTests testFirstHalfOfFlowsRunOnRealFiles] : Failed to get launch progress for <XCUIApplicationImpl: 0x1075c07c0 com.tenzy.toolkit at /Users/runner/work/putt-party-play/putt-party-play/ios/DD/Build/Products/Debug-iphonesimulator/HandyTools.app>: Simulator device failed to launch com.tenzy.toolkit. No such process. (Underlying Error: Application launch for 'com.tenzy.toolkit' did not return a process handle nor launch error. No such process)
+Test Case '-[HandyToolsUITests.RealInputTests testFirstHalfOfFlowsRunOnRealFiles]' failed (372.322 seconds).
+	 Executed 1 test, with 1 failure (0 unexpected) in 372.322 (372.422) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 372.322 (372.425) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 372.322 (372.430) seconds
 ** TEST EXECUTE FAILED **
-SLOW| main thread busy at 09:39:15 (sample 1): 100% busy in: closure #1 in closure #1 in static Deadline.run<A>(_:_:) | closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:)
-HANG| main thread stuck at 09:39:24 (sample 2): 100% busy in: closure #1 in closure #1 in static Deadline.run<A>(_:_:) | closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:)
-HANG| main thread stuck at 09:39:33 (sample 3): 100% busy in: closure #1 in closure #1 in static Deadline.run<A>(_:_:) | closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:)
