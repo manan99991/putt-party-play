@@ -1,40 +1,40 @@
-RENDER|swirl|10.6 s of video in 25.3 s
-Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' passed (28.761 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' started.
-2026-12-09 07:18:49.602047+0000 HandyTools[5873:51574] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 07:18:49.606128+0000 HandyTools[5873:51574] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|blinds|10.1 s of video in 31.6 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' passed (34.269 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' started.
-2026-12-09 07:19:25.120544+0000 HandyTools[5873:51575] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 07:19:25.124817+0000 HandyTools[5873:51575] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|cardFlip|10.6 s of video in 15.4 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' passed (19.341 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' started.
-2026-12-09 07:19:46.737706+0000 HandyTools[5873:51575] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 07:19:46.811198+0000 HandyTools[5873:51575] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|carousel|15.5 s of video in 35.3 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' passed (41.486 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' started.
-2026-12-09 07:20:25.026403+0000 HandyTools[5873:37424] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 07:20:25.029582+0000 HandyTools[5873:37424] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|cube|16.3 s of video in 53.0 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' passed (55.989 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' started.
-2026-12-09 07:21:24.553378+0000 HandyTools[5873:37424] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 07:21:24.568254+0000 HandyTools[5873:37424] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|doors|11.2 s of video in 37.7 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' passed (44.234 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' started.
-2026-12-09 07:22:18.195163+0000 HandyTools[5873:52565] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 07:22:18.240700+0000 HandyTools[5873:52565] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|filmStrip|12.0 s of video in 62.0 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' passed (80.338 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFlipbookIsARealStackOfPagesTurning]' started.
-2026-12-09 07:23:40.752213+0000 HandyTools[5873:75094] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 07:23:40.758025+0000 HandyTools[5873:75094] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|flipbook|6.8 s of video in 129.9 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheFlipbookIsARealStackOfPagesTurning]' passed (148.074 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFoldIsARealAccordion]' started.
-2026-12-09 07:25:59.204284+0000 HandyTools[5873:49177] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 07:25:59.229207+0000 HandyTools[5873:49177] [] (Fig) signalled err=-12900 at <>:2705
+Test Case '-[HandyToolsTests.EngineTests testFlashlightMorseSirenAndShortcut]' passed (0.065 seconds).
+Test Case '-[HandyToolsTests.EngineTests testGeoFormatting]' started.
+Test Case '-[HandyToolsTests.EngineTests testGeoFormatting]' passed (0.014 seconds).
+Test Case '-[HandyToolsTests.EngineTests testGifFromPhotosHasEveryFrame]' started.
+2026-12-09 07:36:46.281957+0000 HandyTools[5873:25211] [] CVPixelBufferCreate returned err -6680. width 120, height 120, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-09 07:36:46.283580+0000 HandyTools[5873:25211] [] CVPixelBufferCreate returned err -6680. width 120, height 120, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-09 07:36:46.285001+0000 HandyTools[5873:25211] [] CVPixelBufferCreate returned err -6680. width 120, height 120, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.EngineTests testGifFromPhotosHasEveryFrame]' passed (0.049 seconds).
+Test Case '-[HandyToolsTests.EngineTests testGlossaryFindsTermsAndRedFlags]' started.
+Test Case '-[HandyToolsTests.EngineTests testGlossaryFindsTermsAndRedFlags]' passed (0.050 seconds).
+Test Case '-[HandyToolsTests.EngineTests testIdentifierCleansLabels]' started.
+Test Case '-[HandyToolsTests.EngineTests testIdentifierCleansLabels]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.EngineTests testKeepOnlyMyNewestScreenshots]' started.
+Test Case '-[HandyToolsTests.EngineTests testKeepOnlyMyNewestScreenshots]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.EngineTests testLabelDecodeFlagsAndServingMath]' started.
+Test Case '-[HandyToolsTests.EngineTests testLabelDecodeFlagsAndServingMath]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.EngineTests testLightPanelFindsTheReceiptInADarkScreenshot]' started.
+Test Case '-[HandyToolsTests.EngineTests testLightPanelFindsTheReceiptInADarkScreenshot]' passed (0.176 seconds).
+Test Case '-[HandyToolsTests.EngineTests testLinkCleanerStripsTrackingAndUnwrapsRedirects]' started.
+Test Case '-[HandyToolsTests.EngineTests testLinkCleanerStripsTrackingAndUnwrapsRedirects]' passed (0.026 seconds).
+Test Case '-[HandyToolsTests.EngineTests testLongScreenshotFindsTheLatestScrollAndCutsPages]' started.
+Test Case '-[HandyToolsTests.EngineTests testLongScreenshotFindsTheLatestScrollAndCutsPages]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.EngineTests testLookingForPlacesFindsThemNearby]' started.
+Test Case '-[HandyToolsTests.EngineTests testLookingForPlacesFindsThemNearby]' passed (0.059 seconds).
+Test Case '-[HandyToolsTests.EngineTests testMagnifierPipelineKeepsExtentAndAppliesLooks]' started.
+Test Case '-[HandyToolsTests.EngineTests testMagnifierPipelineKeepsExtentAndAppliesLooks]' passed (0.222 seconds).
+Test Case '-[HandyToolsTests.EngineTests testMakeSearchableAddsRealTextLayer]' started.
+2026-12-09 07:36:49.136529+0000 HandyTools[5873:119590] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-09 07:36:49.540971+0000 HandyTools[5873:117331] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-09 07:36:49.639447+0000 HandyTools[5873:119655] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-09 07:36:57.322961+0000 HandyTools[5873:119590] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-09 07:37:00.481950+0000 HandyTools[5873:119655] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-09 07:37:00.584742+0000 HandyTools[5873:119655] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-09 07:37:00.742565+0000 HandyTools[5873:119655] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-09 07:37:00.786558+0000 HandyTools[5873:117331] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-09 07:37:00.944394+0000 HandyTools[5873:117331] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-09 07:37:01.303015+0000 HandyTools[5873:120062] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-09 07:37:01.451059+0000 HandyTools[5873:119655] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-09 07:37:03.444379+0000 HandyTools[5873:119655] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x10213fa20> connection from pid 5873 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x10213fa20> connection from pid 5873 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+2026-12-09 07:37:03.450111+0000 HandyTools[5873:117331] [UAFAssetManager] Failed to grant sandbox extension: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x10213fa20> connection from pid 5873 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x10213fa20> connection from pid 5873 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
