@@ -59,7 +59,14 @@ final class ToolSmokeTests: XCTestCase {
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25))
         let search = app.textFields.firstMatch
         if search.waitForExistence(timeout: 10) {
-            search.tap()
+            // 9 Dec: on a busy Mac the first tap sometimes landed before the field could take focus, and typeText
+            // failed with "no keyboard focus" (app fine, nothing froze). Tap until the field has focus, then type.
+            for _ in 0..<4 {
+                search.tap()
+                if (search.value(forKey: "hasKeyboardFocus") as? Bool) == true { break }
+                _ = app.keyboards.firstMatch.waitForExistence(timeout: 3)
+                if (search.value(forKey: "hasKeyboardFocus") as? Bool) == true { break }
+            }
             search.typeText("pdf")
             XCTAssertEqual(app.state, .runningForeground, "search crashed")
         }
