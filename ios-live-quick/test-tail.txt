@@ -1,40 +1,40 @@
-    t =    88.80s     Wait for com.tenzy.toolkit to idle
-    t =    88.80s     Find the Any (First Match)
-    t =    88.91s     Check for interrupting elements affecting "guide-tool-sticker" Button
-    t =    89.07s     Synthesize event
-    t =    89.38s     Wait for com.tenzy.toolkit to idle
-    t =    95.73s Checking existence of `Button (First Match)`
-    t =    95.86s Find the Button (First Match)
-    t =    96.18s Tap "BackButton" Button
-    t =    96.18s     Wait for com.tenzy.toolkit to idle
-    t =    96.34s     Find the "BackButton" Button
-    t =    96.56s     Check for interrupting elements affecting "BackButton" Button
-    t =    96.80s     Synthesize event
-    t =    97.17s     Wait for com.tenzy.toolkit to idle
-    t =    98.63s Checking existence of `Button (First Match)`
-    t =    98.66s Find the Button (First Match)
-    t =    98.72s Tap "BackButton" Button
-    t =    98.72s     Wait for com.tenzy.toolkit to idle
-    t =    98.73s     Find the "BackButton" Button
-    t =    98.78s     Check for interrupting elements affecting "BackButton" Button
-    t =    98.89s     Synthesize event
-    t =    99.21s     Wait for com.tenzy.toolkit to idle
-    t =   100.59s Find the "goal-share" Any
-    t =   100.86s Waiting 10.0s for "goal-share" Button to exist
-    t =   101.90s     Checking `Expect predicate `existsNoRetry == 1` for object "goal-share" Button`
-    t =   101.90s         Checking existence of `"goal-share" Button`
-    t =   102.10s Tap "goal-share" Button
-    t =   102.10s     Wait for com.tenzy.toolkit to idle
-    t =   102.11s     Find the "goal-share" Button
-    t =   102.34s     Check for interrupting elements affecting "goal-share" Button
-    t =   102.48s     Synthesize event
-    t =   102.78s     Wait for com.tenzy.toolkit to idle
-    t =   106.13s Waiting 8.0s for Any (First Match) to exist
-    t =   107.16s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =   107.16s         Checking existence of `Any (First Match)`
-    t =   107.34s Tap Any (First Match)
-    t =   107.34s     Wait for com.tenzy.toolkit to idle
-    t =   107.34s     Find the Any (First Match)
-    t =   107.51s     Check for interrupting elements affecting "guide-tool-scrub" Button
-    t =   107.64s     Synthesize event
-    t =   107.95s     Wait for com.tenzy.toolkit to idle
+	 Executed 3 tests, with 0 failures (0 unexpected) in 21.347 (21.360) seconds
+Test Suite 'Animate3DTests' started at 2026-12-09 06:09:17.263.
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
+2026-12-09 06:09:37.008706+0000 HandyTools[4778:28910] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-09 06:09:37.171807+0000 HandyTools[4778:28910] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|zoomPulse|8.9 s of video in 71.4 s
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (87.378 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
+2026-12-09 06:10:54.812288+0000 HandyTools[4778:30491] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-09 06:10:54.816836+0000 HandyTools[4778:30491] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|crossfade|10.1 s of video in 20.9 s
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (31.046 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
+2026-12-09 06:11:21.954044+0000 HandyTools[4778:30491] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-09 06:11:21.960773+0000 HandyTools[4778:30491] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|dust|11.2 s of video in 15.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (21.903 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
+2026-12-09 06:11:40.550984+0000 HandyTools[4778:22108] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-09 06:11:40.554320+0000 HandyTools[4778:22108] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|glitch|8.9 s of video in 11.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (14.661 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
+2026-12-09 06:11:56.179539+0000 HandyTools[4778:30490] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-09 06:11:56.184348+0000 HandyTools[4778:30490] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|heart|10.6 s of video in 138.3 s
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (142.241 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
+2026-12-09 06:14:17.833540+0000 HandyTools[4778:30489] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-09 06:14:17.841389+0000 HandyTools[4778:30489] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|iris|10.1 s of video in 24.1 s
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (27.472 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
+2026-12-09 06:14:51.862064+0000 HandyTools[4778:30491] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-09 06:14:51.864183+0000 HandyTools[4778:30491] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|kenBurns|10.1 s of video in 31.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (41.545 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
+2026-12-09 06:15:35.772608+0000 HandyTools[4778:30491] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-09 06:15:35.777017+0000 HandyTools[4778:30491] [] (Fig) signalled err=-12900 at <>:2705
