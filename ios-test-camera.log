@@ -1,29 +1,30 @@
 == camera (results)
-Test Case '-[HandyToolsUITests.CameraButtonTests testAVideoHelperRunsOnAClipItRecorded]' passed (72.958 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testBeatReelRecordsAClipAndCutsAReel]' passed (147.937 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testCelebrateRecordsAClip]' passed (34.799 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testFitUnderALimitTakesAPhoto]' passed (18.959 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]' passed (45.122 seconds).
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/CameraButtonTests.swift:226: error: -[HandyToolsUITests.CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer] : XCTAssertTrue failed - no finished trailer — on screen: no known page — Working on it — you can leave Tenzy; it keeps going and will tell you when it's done. / About 4:01 left · 75% / Movie Trailer, Your clips as a trailer, with a narrator and a score. / Your clips and photos / The film's name / What the narrator says / Making your trailer… / About 1:44 left · 87% / stage: picture 87% / Movie Trailer / Your clips as a trailer, with a narrator and a score. / Add more / Record / Make my trailer
-Test Case '-[HandyToolsUITests.CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]' failed (787.569 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testPhotoStudioTakesAPhoto]' passed (33.096 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testPostAVideoGoesStraightToThePlatformPicked]' passed (53.176 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testPostItRecordsAClip]' passed (24.782 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testPriceCheckReadsAShelfPhoto]' passed (22.502 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testPrivacyScrubberTakesAPhoto]' passed (19.362 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testReadyToSendTakesAPhoto]' passed (16.544 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testScrubberStylesAreChosenAndTheResultIsShown]' passed (25.950 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testThePhotoPickerTakesAPhoto]' passed (31.534 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testTranslateReadsAPhotoItTook]' passed (29.092 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testVideoRecordsAClip]' passed (23.882 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]' passed (215.025 seconds).
-	 Executed 17 tests, with 1 failure (0 unexpected) in 1602.289 (1602.359) seconds
-Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' passed (166.416 seconds).
-Test Case '-[HandyToolsUITests.LiveToolTests testPlayingASleepSoundDoesNotCrash]' passed (23.616 seconds).
-	 Executed 2 tests, with 0 failures (0 unexpected) in 190.032 (190.034) seconds
-Test Case '-[HandyToolsUITests.MultiPhotoTests testAPhotoHandedToTheScrubberShowsUp]' passed (25.057 seconds).
-Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' passed (110.816 seconds).
-Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' passed (86.860 seconds).
-	 Executed 3 tests, with 0 failures (0 unexpected) in 222.732 (222.738) seconds
-	 Executed 22 tests, with 1 failure (0 unexpected) in 2015.053 (2015.138) seconds
-	 Executed 22 tests, with 1 failure (0 unexpected) in 2015.053 (2015.160) seconds
+Test Case '-[HandyToolsUITests.CameraButtonTests testAVideoHelperRunsOnAClipItRecorded]' passed (45.072 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testBeatReelRecordsAClipAndCutsAReel]' passed (118.952 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testCelebrateRecordsAClip]' passed (49.402 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testFitUnderALimitTakesAPhoto]' passed (21.206 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]' passed (80.199 seconds).
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/CameraButtonTests.swift:239: error: -[HandyToolsUITests.CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer] : XCTAssertTrue failed - no finished trailer (stuck at "stage: narrator 2/5 3%" for 186 s) — on screen: no known page — Working on it — you can leave Tenzy; it keeps going and will tell you when it's done. / Working… / Movie Trailer, Your clips as a trailer, with a narrator and a score. / Your clips and photos / The film's name / What the narrator says / Making your trailer… / About 104:26 left · 3% / stage: narrator 2/5 3% / Movie Trailer / Your clips as a trailer, with a narrator and a score. / Add more / Record / Make my trailer
+Test Case '-[HandyToolsUITests.CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]' failed (275.229 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPhotoStudioTakesAPhoto]' passed (31.236 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPostAVideoGoesStraightToThePlatformPicked]' passed (40.935 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPostItRecordsAClip]' passed (26.284 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPriceCheckReadsAShelfPhoto]' passed (44.157 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPrivacyScrubberTakesAPhoto]' passed (18.342 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testReadyToSendTakesAPhoto]' passed (16.117 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testScrubberStylesAreChosenAndTheResultIsShown]' passed (28.190 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testThePhotoPickerTakesAPhoto]' passed (25.271 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testTranslateReadsAPhotoItTook]' passed (24.495 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testVideoRecordsAClip]' passed (32.162 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]' passed (197.671 seconds).
+	 Executed 17 tests, with 1 failure (0 unexpected) in 1074.919 (1074.990) seconds
+Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' passed (172.903 seconds).
+Test Case '-[HandyToolsUITests.LiveToolTests testPlayingASleepSoundDoesNotCrash]' passed (28.896 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 201.799 (201.803) seconds
+Test Case '-[HandyToolsUITests.MultiPhotoTests testAPhotoHandedToTheScrubberShowsUp]' passed (35.102 seconds).
+Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' passed (128.308 seconds).
+<unknown>:0: error: -[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide] : Failed to terminate com.tenzy.toolkit:42862: Failed to terminate com.tenzy.toolkit:0
+Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' failed (161.966 seconds).
+	 Executed 3 tests, with 1 failure (0 unexpected) in 325.376 (325.395) seconds
+	 Executed 22 tests, with 2 failures (0 unexpected) in 1602.093 (1602.197) seconds
+	 Executed 22 tests, with 2 failures (0 unexpected) in 1602.093 (1602.199) seconds
