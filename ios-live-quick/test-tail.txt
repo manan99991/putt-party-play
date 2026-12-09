@@ -1,40 +1,40 @@
-    t =   104.25s     Wait for com.tenzy.toolkit to idle
-    t =   110.35s Checking existence of `Button (First Match)`
-    t =   110.42s Find the Button (First Match)
-    t =   110.50s Tap "BackButton" Button
-    t =   110.50s     Wait for com.tenzy.toolkit to idle
-    t =   110.50s     Find the "BackButton" Button
-    t =   110.56s     Check for interrupting elements affecting "BackButton" Button
-    t =   110.77s     Synthesize event
-    t =   111.12s     Wait for com.tenzy.toolkit to idle
-    t =   112.52s Checking existence of `Button (First Match)`
-    t =   112.54s Find the Button (First Match)
-    t =   112.60s Tap "BackButton" Button
-    t =   112.60s     Wait for com.tenzy.toolkit to idle
-    t =   112.60s     Find the "BackButton" Button
-    t =   112.62s     Check for interrupting elements affecting "BackButton" Button
-    t =   112.70s     Synthesize event
-    t =   113.00s     Wait for com.tenzy.toolkit to idle
-<unknown>:0: warning: -[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp] : [Internal] Thread running at User-initiated quality-of-service class waiting on a lower QoS thread running at Default quality-of-service class. Investigate ways to avoid priority inversions
-    t =   114.38s Tear Down
-Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' passed (115.110 seconds).
-Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' started.
-    t =     0.00s Start Test at 2026-12-08 19:53:11.261
-    t =     0.12s Set Up
-    t =     0.13s Open com.tenzy.toolkit
-    t =     0.13s     Launch com.tenzy.toolkit
-    t =     0.13s         Terminate com.tenzy.toolkit:99375
-2026-12-08 19:53:12.461 xcodebuild[3057:15767] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-08 19:53:12.469 xcodebuild[3057:15767] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     4.30s         Setting up automation session
-    t =    16.34s         Wait for com.tenzy.toolkit to idle
-    t =    25.21s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    25.21s Waiting 90.0s for "What would you like to do?" StaticText to exist
-    t =    26.25s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
-    t =    26.25s         Checking existence of `"What would you like to do?" StaticText`
-    t =    31.97s Terminate com.tenzy.toolkit:3652
-    t =    32.99s Open com.tenzy.toolkit
-    t =    32.99s     Launch com.tenzy.toolkit
-2026-12-08 19:53:44.265 xcodebuild[3057:15767] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-08 19:53:44.265 xcodebuild[3057:15767] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    46.16s         Setting up automation session
+2026-12-09 00:26:05.527939+0000 HandyTools[3446:17668] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 00:26:05.528417+0000 HandyTools[3446:17668] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 00:26:05.547666+0000 HandyTools[3446:17668] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 00:26:05.547987+0000 HandyTools[3446:17668] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 00:26:05.648084+0000 HandyTools[3446:17668] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-09 00:26:05.687898+0000 HandyTools[3446:17668] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-09 00:26:05.718691+0000 HandyTools[3446:17668] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 00:26:05.718821+0000 HandyTools[3446:17668] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 00:26:05.732832+0000 HandyTools[3446:17668] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 00:26:05.733024+0000 HandyTools[3446:17668] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 00:26:05.740879+0000 HandyTools[3446:17668] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-09 00:26:05.766885+0000 HandyTools[3446:17668] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-09 00:26:05.798926+0000 HandyTools[3446:17668] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-09 00:26:05.838347+0000 HandyTools[3446:17668] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 00:26:05.838647+0000 HandyTools[3446:17668] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 00:26:05.852145+0000 HandyTools[3446:17668] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 00:26:05.852361+0000 HandyTools[3446:17668] [API] cannot add handler to 0 from 0 - dropping
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (2.327 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.037 seconds).
+Test Suite 'AlertOpensPageTests' passed at 2026-12-09 00:26:05.893.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 58.386 (58.405) seconds
+Test Suite 'Animate3DTests' started at 2026-12-09 00:26:05.893.
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
+2026-12-09 00:27:14.182601+0000 HandyTools[3446:18102] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-09 00:27:14.384259+0000 HandyTools[3446:18102] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-09 00:27:16.617164+0000 HandyTools[3446:26353]      HALC_ProxySystem.cpp:175    HALC_ProxySystem::GetObjectInfo: got an error from the server, Error: 560947818 (!obj)
+2026-12-09 00:27:16.618584+0000 HandyTools[3446:26353]      HALC_ProxyObject.cpp:1464   HALC_Object_PropertyListener: no object
+2026-12-09 00:27:16.621895+0000 HandyTools[3446:26353]      HALC_ProxySystem.cpp:175    HALC_ProxySystem::GetObjectInfo: got an error from the server, Error: 560947818 (!obj)
+2026-12-09 00:27:16.622206+0000 HandyTools[3446:26353]      HALC_ProxyObject.cpp:1464   HALC_Object_PropertyListener: no object
+RENDER|zoomPulse|8.9 s of video in 112.2 s
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (152.303 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
+2026-12-09 00:28:52.435968+0000 HandyTools[3446:26353] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-09 00:28:52.448161+0000 HandyTools[3446:26353] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|crossfade|10.1 s of video in 27.0 s
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (41.002 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
+2026-12-09 00:29:26.041780+0000 HandyTools[3446:28619] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-09 00:29:26.044915+0000 HandyTools[3446:28619] [] (Fig) signalled err=-12900 at <>:2705
