@@ -1,40 +1,40 @@
-2026-12-09 05:00:24.138727+0000 HandyTools[4509:156605] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 05:00:24.317472+0000 HandyTools[4509:153166] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 05:00:24.696161+0000 HandyTools[4509:175086] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 05:00:25.200928+0000 HandyTools[4509:156575] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 05:00:27.483013+0000 HandyTools[4509:167962] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 05:00:34.750860+0000 HandyTools[4509:167962] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 05:00:34.884057+0000 HandyTools[4509:175086] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 05:00:35.073564+0000 HandyTools[4509:175086] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-VIDEOFX| clip: size (1024.0, 1280.0) seconds 7.0
-2026-12-09 05:00:38.537733+0000 HandyTools[4509:177907] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22728
-2026-12-09 05:00:38.539578+0000 HandyTools[4509:177907] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-09 05:00:38.539733+0000 HandyTools[4509:177907] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-09 05:00:39.151972+0000 HandyTools[4509:156575] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 05:00:39.547788+0000 HandyTools[4509:174816] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-VIDEOFX| rendered clip on screen: frames 9 screen true status 1 t 1.69 wait - err - 0 - under - 0 log -
-Test Case '-[HandyToolsTests.VideoFXPlaybackTests testPreviewPlaysWithTheEffectsOn]' passed (48.707 seconds).
-Test Suite 'VideoFXPlaybackTests' passed at 2026-12-09 05:00:40.390.
-	 Executed 1 test, with 0 failures (0 unexpected) in 48.707 (48.709) seconds
-Test Suite 'VideoFXTests' started at 2026-12-09 05:00:40.390.
-Test Case '-[HandyToolsTests.VideoFXTests testAVibeMakesARealVideo]' started.
-2026-12-09 05:00:40.396013+0000 HandyTools[4509:177903] [] <<<< VRP >>>> signalled err=-12852 at <>:2588
-2026-12-09 05:00:40.397334+0000 HandyTools[4509:177284] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 05:00:40.398497+0000 HandyTools[4509:177903] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22728
-2026-12-09 05:00:40.399429+0000 HandyTools[4509:177903] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-09 05:00:40.399905+2026-12-09 05:00:40.399872+0000 HandyTools[4509:177284] [] (Fig) signalled err=-12900 at <>:2705
-0000 HandyTools[4509:177903] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-09 05:00:41.268378+0000 HandyTools[4509:167962] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 05:00:41.269613+0000 HandyTools[4509:167962] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 05:00:41.270627+0000 HandyTools[4509:167962] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 05:00:41.272437+0000 HandyTools[4509:167962] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-09 05:00:41.272829+0000 HandyTools[4509:167962] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-09 05:00:41.273975+0000 HandyTools[4509:167962] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
-2026-12-09 05:00:41.274307+0000 HandyTools[4509:167962] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-09 05:00:41.288149+0000 HandyTools[4509:178078] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
-Test Case '-[HandyToolsTests.VideoFXTests testAVibeMakesARealVideo]' passed (4.556 seconds).
-Test Case '-[HandyToolsTests.VideoFXTests testBeatsComeFromTheSound]' started.
-Test Case '-[HandyToolsTests.VideoFXTests testBeatsComeFromTheSound]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.VideoFXTests testEveryVibeIsDistinctAndNamed]' started.
-Test Case '-[HandyToolsTests.VideoFXTests testEveryVibeIsDistinctAndNamed]' passed (0.077 seconds).
-Test Case '-[HandyToolsTests.VideoFXTests testFramesChangeWithTheRecipe]' started.
+    t =    29.48s Checking existence of `"trailer-title" TextField`
+<unknown>:0: warning: -[HandyToolsUITests.CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
+    t =    29.53s Tap "trailer-title" TextField
+    t =    29.53s     Wait for com.tenzy.toolkit to idle
+    t =    29.54s     Find the "trailer-title" TextField
+    t =    29.56s     Check for interrupting elements affecting "trailer-title" TextField
+    t =    29.63s     Synthesize event
+    t =    29.95s     Wait for com.tenzy.toolkit to idle
+    t =    34.29s Type 'The Test
+' into "trailer-title" TextField
+    t =    34.29s     Wait for com.tenzy.toolkit to idle
+    t =    34.37s     Find the "trailer-title" TextField
+    t =    34.71s     Check for interrupting elements affecting "trailer-title" TextField
+    t =    34.88s     Synthesize event
+    t =    35.39s     Wait for com.tenzy.toolkit to idle
+    t =    35.44s Waiting 30.0s for "trailer-make" Button to exist
+    t =    36.46s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-make" Button`
+    t =    36.46s         Checking existence of `"trailer-make" Button`
+    t =    36.54s Checking existence of `"trailer-make" Button`
+    t =    36.58s Find the "trailer-make" Button
+    t =    37.66s Tap "trailer-make" Button
+    t =    37.66s     Wait for com.tenzy.toolkit to idle
+    t =    37.66s     Find the "trailer-make" Button
+    t =    37.71s     Check for interrupting elements affecting "trailer-make" Button
+    t =    37.77s     Synthesize event
+    t =    38.09s     Wait for com.tenzy.toolkit to idle
+    t =    38.29s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|0 s and still waiting
+    t =    48.60s Checking existence of `"trailer-result" Any`
+    t =    58.86s Checking existence of `"trailer-result" Any`
+    t =    69.01s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|30 s and still waiting
+    t =    79.18s Checking existence of `"trailer-result" Any`
+    t =    89.35s Checking existence of `"trailer-result" Any`
+    t =    99.55s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|61 s and still waiting
+    t =   109.74s Checking existence of `"trailer-result" Any`
+    t =   119.90s Checking existence of `"trailer-result" Any`
+    t =   130.11s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|92 s and still waiting
