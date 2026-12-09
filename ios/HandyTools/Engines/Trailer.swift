@@ -141,7 +141,7 @@ enum Trailer {
 
     // MARK: the narrator
 
-    private final class Sink: @unchecked Sendable { var samples: [Float] = []; var rate = 22_050.0; var done = false }
+    private final class Sink: @unchecked Sendable { var samples: [Float] = []; var rate = 22_050.0; var done = false; var keep: AnyObject? }
 
     /// `text` in a deep trailer voice (the phone's own voice, spoken slowly and low, given a big room), at Synth.rate.
     /// Made on the phone; empty if the phone has no voice for the language.
@@ -154,26 +154,31 @@ enum Trailer {
         u.pitchMultiplier = 0.62
         u.volume = 1
         let sink = Sink()
-        let synth = AVSpeechSynthesizer()
+        let gate = DispatchQueue(label: "tenzy.trailer.voice")
         _ = await withCheckedContinuation { (cont: CheckedContinuation<Bool, Never>) in
-            let gate = DispatchQueue(label: "tenzy.trailer.voice")
             func finish(_ v: Bool) { gate.async { if !sink.done { sink.done = true; cont.resume(returning: v) } } }
-            synth.write(u) { buffer in
-                guard let pcm = buffer as? AVAudioPCMBuffer else { return }
-                if pcm.frameLength == 0 { finish(true); return }
-                let n = Int(pcm.frameLength), r = pcm.format.sampleRate
-                var chunk = [Float](repeating: 0, count: n)
-                if let f = pcm.floatChannelData { for i in 0..<n { chunk[i] = f[0][i] } }
-                else if let s = pcm.int16ChannelData { for i in 0..<n { chunk[i] = Float(s[0][i]) / 32768 } }
-                gate.async { sink.rate = r; sink.samples += chunk }
-            }
             gate.asyncAfter(deadline: .now() + 20) { finish(false) }
+            // The synthesizer is made and started on a thread of its own: on 9 Dec the speech service hung inside
+            // write(), and doing that on a Swift task thread starved the pool until nothing else could run.
+            Thread.detachNewThread {
+                let synth = AVSpeechSynthesizer()
+                synth.write(u) { buffer in
+                    guard let pcm = buffer as? AVAudioPCMBuffer else { return }
+                    if pcm.frameLength == 0 { finish(true); return }
+                    let n = Int(pcm.frameLength), r = pcm.format.sampleRate
+                    var chunk = [Float](repeating: 0, count: n)
+                    if let f = pcm.floatChannelData { for i in 0..<n { chunk[i] = f[0][i] } }
+                    else if let s = pcm.int16ChannelData { for i in 0..<n { chunk[i] = Float(s[0][i]) / 32768 } }
+                    gate.async { sink.rate = r; sink.samples += chunk }
+                }
+                gate.async { sink.keep = synth }
+            }
         }
-        withExtendedLifetime(synth) {}
-        let raw = sink.samples
-        guard raw.count > Int(0.1 * sink.rate) else { return [] }
+        // Read on the gate, and let the synthesizer go (a late buffer after a timeout just lands in a dropped sink).
+        let (raw, rate) = gate.sync { () -> ([Float], Double) in sink.keep = nil; return (sink.samples, sink.rate) }
+        guard raw.count > Int(0.1 * rate) else { return [] }
         // To the music's rate, then the trailer sound: more chest, a little edge, a big hall.
-        let ratio = sink.rate / Synth.rate
+        let ratio = rate / Synth.rate
         let n = Int(Double(raw.count) / ratio)
         var y = (0..<n).map { i -> Float in
             let x = Double(i) * ratio, a = Int(x), f = Float(x - Double(a))
@@ -305,11 +310,14 @@ enum Trailer {
 
         // The sound: the score, with the narrator on top.
         var sound = score(ps)
+        var voiceWorks = true
         for (i, c) in cues(ps).enumerated() {
             stage = "narrator \(i + 1)/5"
-            // A line the phone's voice won't make in 30 s is left silent rather than holding the whole trailer (9 Dec).
+            // A line the phone's voice won't make in 30 s is left silent rather than holding the whole trailer (9 Dec),
+            // and once the voice has hung, the rest go silent too instead of waiting 30 s each.
             let text = spoken[c.line]
-            mixVoice((await Deadline.run(30) { await narrate(text) }) ?? [], into: &sound, at: c.at)
+            if voiceWorks, let v = await Deadline.run(30, { await narrate(text) }) { mixVoice(v, into: &sound, at: c.at) }
+            else { voiceWorks = false }
             progress?(0.02 + 0.08 * Double(i + 1) / 5)
         }
         sound = VoiceFX.level(sound)

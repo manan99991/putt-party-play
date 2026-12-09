@@ -12,7 +12,6 @@ enum Deadline {
         private let lock = NSLock()
         private var used = false
         var job: Task<Void, Never>?
-        var timer: Task<Void, Never>?
         func take() -> Bool { lock.lock(); defer { lock.unlock() }; if used { return false }; used = true; return true }
     }
 
@@ -22,11 +21,11 @@ enum Deadline {
             let gate = Gate()
             gate.job = Task.detached {
                 let r = await work()
-                if gate.take() { gate.timer?.cancel(); cont.resume(returning: r) }
+                if gate.take() { cont.resume(returning: r) }
             }
-            gate.timer = Task.detached {
-                try? await Task.sleep(nanoseconds: UInt64(max(0.2, seconds) * 1_000_000_000))
-                if Task.isCancelled { return }
+            // The clock runs on GCD, not the Swift task pool: if the work blocks pool threads (the speech service
+            // hanging inside AVSpeechSynthesizer did on 9 Dec), a Task.sleep timer can starve and the deadline never fires.
+            DispatchQueue.global(qos: .userInitiated).asyncAfter(deadline: .now() + max(0.2, seconds)) {
                 if gate.take() { gate.job?.cancel(); cont.resume(returning: nil) }
             }
         }
