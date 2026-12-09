@@ -1,0 +1,65 @@
+Application, 0x10a16b5c0, pid: 12742, label: 'Tenzy' <App element pid: 12742>
+  Window (Main), 0x10a16ad00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 12742, elementOrHash.elementID: 4335600640.4>
+    Other, 0x10a16b340, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 12742, elementOrHash.elementID: 4383049728.5>
+      Other, 0x10a16a800, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 12742, elementOrHash.elementID: 4384339712.6>
+        Other, 0x10a168780, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 12742, elementOrHash.elementID: 4335599616.7>
+          Other, 0x10a169f40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 12742, elementOrHash.elementID: 4561662144.8>
+            Other, 0x10a16bc00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 12742, elementOrHash.elementID: 4383054336.9>
+              NavigationBar, 0x10a16b980, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting' <AX element pid: 12742, elementOrHash.elementID: 4384167936.10>
+                Button, 0x10a16a080, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back' <AX element pid: 12742, elementOrHash.elementID: 4588833728.13>
+              Other, 0x10a16b840, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 12742, elementOrHash.elementID: 4386135040.11>
+                Other, 0x10a1697c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 12742, elementOrHash.elementID: 4559936512.14>
+                  Other, 0x10a168500, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 12742, elementOrHash.elementID: 4335553152.16>
+                    Other, 0x10a168140, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 12742, elementOrHash.elementID: 4561663424.17>
+                      ActivityIndicator, 0x10a16b480, {{0.0, 0.0}, {402.0, 197.7}}, identifier: 'tool-working', label: 'Working on it — you can leave Tenzy; it keeps going and will tell you when it's done., Working…', value: 0% <AX element pid: 12742, elementOrHash.elementID: 4824344256.121>
+                        ActivityIndicator, 0x10a169400, {{20.0, 126.0}, {362.0, 4.0}}, value: 0% <AX element pid: 12742, elementOrHash.elementID: 4824344896.122>
+                          ProgressIndicator, 0x10a169e00, {{20.0, 116.0}, {362.0, 24.0}}, value: 0% <AX element pid: 12742, elementOrHash.elementID: 4384093696.126>
+                        StaticText, 0x10a169900, {{20.0, 136.0}, {362.0, 31.3}}, label: 'Working on it — you can leave Tenzy; it keeps going and will tell you when it's done.' <AX element pid: 12742, elementOrHash.elementID: 4824343616.124>
+                        Image, 0x10a134000, {{17.5, 170.9}, {19.4, 19.2}}, identifier: 'arrow.triangle.2.circlepath', label: 'Syncing' <AX element pid: 12742, elementOrHash.elementID: 4824344736.123>
+                        StaticText, 0x10a1361c0, {{40.3, 173.3}, {58.3, 14.3}}, label: 'Working…' <AX element pid: 12742, elementOrHash.elementID: 4824343136.125>
+                      Image, 0x10a134140, {{0.0, 0.0}, {402.0, 871.3}}, label: 'bg_studio_midnight_dark_page' <AX element pid: 12742, elementOrHash.elementID: 4561662464.18>
+                      ScrollView, 0x10a135680, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 12742, elementOrHash.elementID: 4383125504.19>
+                        Other, 0x10a137e80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 12742, elementOrHash.elementID: 4386142656.21>
+                          Other, 0x10a134280, {{0.0, 0.0}, {402.0, 156.0}} <AX element pid: 12742, elementOrHash.elementID: 4559937856.25>
+                        Other, 0x10a135f40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 12742, elementOrHash.elementID: 4386142208.22>
+                        Other, 0x10a135e00, {{0.0, 197.3}, {402.0, 866.7}} <AX element pid: 12742, elementOrHash.elementID: 4384276480.23>
+                          StaticText, 0x10a135cc0, {{19.5, 204.8}, {363.0, 98.3}}, label: 'Movie Trailer, Your clips as a trailer, with a narrator and a score.' <AX element pid: 12742, elementOrHash.elementID: 4561658624.26>
+                            Image, 0x10a136300, {{36.0, 228.0}, {52.0, 52.0}} <AX element pid: 12742, elementOrHash.elementID: 4561659104.32>
+                            StaticText, 0x10a136440, {{102.0, 221.3}, {131.0, 26.3}}, label: 'Movie Trailer' <AX element pid: 12742, elementOrHash.elementID: 4561661024.33>
+                            StaticText, 0x10a136940, {{102.0, 250.7}, {250.0, 36.0}}, label: 'Your clips as a trailer, with a narrator and a score.' <AX element pid: 12742, elementOrHash.elementID: 4561653184.34>
+                          StaticText, 0x10a135b80, {{20.0, 318.7}, {171.0, 20.3}}, label: 'Your clips and photos' <AX element pid: 12742, elementOrHash.elementID: 4561661184.27>
+                          Other, 0x10a1366c0, {{20.0, 347.0}, {86.0, 153.0}}, identifier: 'trailer-pieces', value: 1 <AX element pid: 12742, elementOrHash.elementID: 4589992800.38>
+                            Image, 0x10a137200, {{20.0, 347.0}, {86.0, 153.0}} <AX element pid: 12742, elementOrHash.elementID: 4589992480.46>
+                            Button, 0x10a135400, {{80.3, 352.7}, {20.0, 20.0}}, identifier: 'xmark.circle.fill', label: 'Remove' <AX element pid: 12742, elementOrHash.elementID: 4589992640.47>
+                          Button, 0x10a1357c0, {{20.0, 508.0}, {177.0, 52.0}}, identifier: 'trailer-pick', label: 'Add more' <AX element pid: 12742, elementOrHash.elementID: 4561662624.28>
+                            StaticText, 0x10a135040, {{57.3, 524.6}, {104.2, 19.3}}, label: 'Add more' <AX element pid: 12742, elementOrHash.elementID: 4561661504.35>
+                            Image, 0x10a135540, {{57.3, 525.3}, {21.0, 17.3}}, identifier: 'photo.on.rectangle.angled', label: 'Photo On An Angled Rectangle' <AX element pid: 12742, elementOrHash.elementID: 4561661344.36>
+                          Button, 0x10a135900, {{205.0, 508.0}, {177.0, 52.0}}, identifier: 'tool-record', label: 'Record' <AX element pid: 12742, elementOrHash.elementID: 4561663104.29>
+                            StaticText, 0x10a136e40, {{205.0, 508.0}, {177.0, 52.0}}, label: 'Record' <AX element pid: 12742, elementOrHash.elementID: 4561662944.30>
+                            Image, 0x10983af80, {{253.0, 527.3}, {20.0, 13.3}}, identifier: 'video', label: 'Video' <AX element pid: 12742, elementOrHash.elementID: 4561662784.37>
+                          StaticText, 0x109839b80, {{20.0, 572.0}, {126.3, 20.3}}, label: 'The film's name' <AX element pid: 12742, elementOrHash.elementID: 4589992960.39>
+                          TextField, 0x10983a940, {{19.5, 599.8}, {363.0, 43.0}}, identifier: 'trailer-title', placeholderValue: 'The Adventure', value: The Test <AX element pid: 12742, elementOrHash.elementID: 4335577088.40>
+                          StaticText, 0x10983ad00, {{20.0, 654.3}, {181.3, 20.3}}, label: 'What the narrator says' <AX element pid: 12742, elementOrHash.elementID: 4589993280.41>
+                          TextField, 0x109838780, {{19.5, 682.2}, {363.0, 43.0}}, identifier: 'trailer-line-1', placeholderValue: 'In a world where anything can happen…', value: In a world where a... <AX element pid: 12742, elementOrHash.elementID: 4335575808.42>
+                          TextField, 0x10983a580, {{19.5, 732.2}, {363.0, 43.0}}, identifier: 'trailer-line-2', placeholderValue: 'One story was waiting to be told.', value: One story was wait... <AX element pid: 12742, elementOrHash.elementID: 4335578368.43>
+                          TextField, 0x10983bc00, {{19.5, 782.2}, {363.0, 43.0}}, identifier: 'trailer-line-3', placeholderValue: 'This year, get ready for…', value: This year, get rea... <AX element pid: 12742, elementOrHash.elementID: 4335579648.44>
+                          Button, 0x1098383c0, {{20.0, 836.7}, {362.0, 52.0}}, identifier: 'trailer-make', label: 'Make my trailer', Disabled <AX element pid: 12742, elementOrHash.elementID: 4398691136.45>
+                            StaticText, 0x10983b480, {{129.3, 852.3}, {144.2, 20.0}}, label: 'Make my trailer', Disabled <AX element pid: 12742, elementOrHash.elementID: 4398689856.48>
+                            Image, 0x10983abc0, {{129.3, 853.0}, {19.3, 19.3}}, identifier: 'film.stack', label: 'Stack Of Film Strips', Disabled <AX element pid: 12742, elementOrHash.elementID: 4398689536.49>
+                          ProgressIndicator, 0x10983bac0, {{20.0, 902.7}, {362.0, 4.0}}, value: 4% <AX element pid: 12742, elementOrHash.elementID: 4824341376.140>
+                            ProgressIndicator, 0x10983b840, {{20.0, 892.7}, {362.0, 24.0}}, value: 4% <AX element pid: 12742, elementOrHash.elementID: 4384257024.141>
+                          StaticText, 0x10983a300, {{20.0, 912.7}, {122.7, 15.7}}, label: 'Making your trailer…' <AX element pid: 12742, elementOrHash.elementID: 4824346016.128>
+                          Image, 0x10983aa80, {{17.5, 931.9}, {19.4, 19.2}}, identifier: 'arrow.triangle.2.circlepath', label: 'Syncing' <AX element pid: 12742, elementOrHash.elementID: 4824345056.129>
+                          StaticText, 0x10983b5c0, {{40.3, 934.3}, {133.0, 14.3}}, label: 'About 103:59 left · 3%' <AX element pid: 12742, elementOrHash.elementID: 4824345536.130>
+                          StaticText, 0x10983a1c0, {{20.0, 962.7}, {118.3, 13.3}}, identifier: 'trailer-stage', label: 'stage: narrator 2/5 3%' <AX element pid: 12742, elementOrHash.elementID: 4824344576.131>
+                          Button, 0x10983b700, {{183.2, 1000.3}, {35.7, 19.3}}, label: 'Stop' <AX element pid: 12742, elementOrHash.elementID: 4824345376.132>
+                        Other, 0x10983a080, {{369.0, 197.7}, {30.0, 614.3}}, label: 'Vertical scroll bar, 2 pages', value: 0% <AX element pid: 12742, elementOrHash.elementID: 4384286720.24>
+                          Other, 0x10983b980, {{396.0, 201.0}, {3.0, 484.0}} <AX element pid: 12742, elementOrHash.elementID: 4559937408.31>
+                        Other, 0x10983be80, {{369.0, 197.7}, {30.0, 614.3}}, label: 'Vertical scroll bar, 2 pages', value: 0% <AX element pid: 12742, elementOrHash.elementID: 4384286720.24>
+                          Other, 0x10983a440, {{396.0, 201.0}, {3.0, 484.0}} <AX element pid: 12742, elementOrHash.elementID: 4559937408.31>
+                      Other, 0x10983b0c0, {{201.0, 478.0}, {0.0, 0.0}} <AX element pid: 12742, elementOrHash.elementID: 4386143104.20>
+              Toolbar, 0x10a9d2a80, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar' <AX element pid: 12742, elementOrHash.elementID: 4383054848.12>
+                Other, 0x10a9d0000, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 12742, elementOrHash.elementID: 4383055360.15>
+  Window, 0x10a9d0640, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 12742, elementOrHash.elementID: 4803200256.50>
+    Other, 0x10a9d2440, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 12742, elementOrHash.elementID: 4384215040.52>
+      Other, 0x10a9d26c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 12742, elementOrHash.elementID: 4592660736.54>
