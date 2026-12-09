@@ -1,40 +1,40 @@
-    t =    30.86s                 Wait for com.tenzy.toolkit to idle
-    t =    36.74s         Wait for com.tenzy.toolkit to become Running Foreground
-    t =    40.75s         Get number of matches for: Descendants matching type Any
-    t =    42.73s         Terminate com.tenzy.toolkit:36151
-    t =    43.76s         Open com.tenzy.toolkit
-    t =    43.76s             Launch com.tenzy.toolkit
-2026-12-09 06:35:11.409 xcodebuild[4105:19207] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-09 06:35:11.409 xcodebuild[4105:19207] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    44.80s                 Setting up automation session
-    t =    52.94s                 Wait for com.tenzy.toolkit to idle
-    t =    56.89s         Wait for com.tenzy.toolkit to become Running Foreground
-    t =    60.90s         Get number of matches for: Descendants matching type Any
-    t =    62.10s         Terminate com.tenzy.toolkit:36651
-    t =    63.11s         Open com.tenzy.toolkit
-    t =    63.11s             Launch com.tenzy.toolkit
-2026-12-09 06:35:30.824 xcodebuild[4105:19207] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-09 06:35:30.824 xcodebuild[4105:19207] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    64.92s                 Setting up automation session
-    t =    73.14s                 Wait for com.tenzy.toolkit to idle
-    t =    77.26s         Wait for com.tenzy.toolkit to become Running Foreground
-    t =    81.27s         Get number of matches for: Descendants matching type Any
-    t =    81.57s         Terminate com.tenzy.toolkit:37056
-    t =    82.58s         Open com.tenzy.toolkit
-    t =    82.58s             Launch com.tenzy.toolkit
-2026-12-09 06:35:50.214 xcodebuild[4105:19207] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-09 06:35:50.214 xcodebuild[4105:19207] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    83.56s                 Setting up automation session
-    t =    93.12s                 Wait for com.tenzy.toolkit to idle
-    t =    98.35s         Wait for com.tenzy.toolkit to become Running Foreground
-    t =   102.36s         Get number of matches for: Descendants matching type Any
-    t =   102.62s         Terminate com.tenzy.toolkit:37554
-    t =   103.66s         Open com.tenzy.toolkit
-    t =   103.66s             Launch com.tenzy.toolkit
-2026-12-09 06:36:11.295 xcodebuild[4105:19207] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-09 06:36:11.295 xcodebuild[4105:19207] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   104.64s                 Setting up automation session
-    t =   113.39s                 Wait for com.tenzy.toolkit to idle
-    t =   117.13s         Wait for com.tenzy.toolkit to become Running Foreground
-    t =   121.14s         Get number of matches for: Descendants matching type Any
-    t =   121.33s         Terminate com.tenzy.toolkit:38041
+    t =    27.06s     Wait for com.tenzy.toolkit to idle
+    t =    27.07s     Find the "trailer-make" Button
+    t =    27.10s     Check for interrupting elements affecting "trailer-make" Button
+    t =    27.18s     Synthesize event
+    t =    27.63s     Wait for com.tenzy.toolkit to idle
+    t =    27.72s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|0 s and still waiting
+    t =    37.99s Checking existence of `"trailer-result" Any`
+    t =    48.33s Checking existence of `"trailer-result" Any`
+    t =    58.50s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|30 s and still waiting
+    t =    68.70s Checking existence of `"trailer-result" Any`
+    t =    78.80s Checking existence of `"trailer-result" Any`
+    t =    89.25s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|61 s and still waiting
+    t =    99.44s Checking existence of `"trailer-result" Any`
+    t =   109.60s Checking existence of `"trailer-result" Any`
+    t =   119.68s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|92 s and still waiting
+    t =   129.95s Checking existence of `"trailer-result" Any`
+    t =   140.14s Checking existence of `"trailer-result" Any`
+    t =   150.28s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|122 s and still waiting
+    t =   160.45s Checking existence of `"trailer-result" Any`
+    t =   170.54s Checking existence of `"trailer-result" Any`
+    t =   180.77s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|153 s and still waiting
+    t =   190.92s Checking existence of `"trailer-result" Any`
+    t =   201.04s Checking existence of `"trailer-result" Any`
+    t =   211.19s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|183 s and still waiting
+    t =   221.39s Checking existence of `"trailer-result" Any`
+    t =   231.55s Checking existence of `"trailer-result" Any`
+    t =   241.70s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|214 s and still waiting
+    t =   252.04s Checking existence of `"trailer-result" Any`
+    t =   262.24s Checking existence of `"trailer-result" Any`
+    t =   272.43s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|244 s and still waiting
+    t =   282.62s Checking existence of `"trailer-result" Any`
