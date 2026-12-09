@@ -1,40 +1,40 @@
-    t =    57.77s Terminate com.tenzy.toolkit:50358
-    t =    58.81s Open com.tenzy.toolkit
-    t =    58.81s     Launch com.tenzy.toolkit
-2026-12-09 07:36:44.045 xcodebuild[3895:18103] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-09 07:36:44.046 xcodebuild[3895:18103] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    67.69s         Setting up automation session
-    t =    78.50s         Wait for com.tenzy.toolkit to idle
-    t =    84.24s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    84.24s Waiting 90.0s for "What would you like to do?" StaticText to exist
-    t =    85.31s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
-    t =    85.33s         Checking existence of `"What would you like to do?" StaticText`
-    t =    92.57s Terminate com.tenzy.toolkit:50979
-    t =    93.60s Open com.tenzy.toolkit
-    t =    93.60s     Launch com.tenzy.toolkit
-2026-12-09 07:37:18.855 xcodebuild[3895:18103] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-09 07:37:18.855 xcodebuild[3895:18103] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   120.10s         Setting up automation session
-    t =   128.00s         Wait for com.tenzy.toolkit to idle
-    t =   134.23s Wait for com.tenzy.toolkit to become Running Foreground
-    t =   134.24s Waiting 90.0s for "What would you like to do?" StaticText to exist
-    t =   135.25s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
-    t =   135.25s         Checking existence of `"What would you like to do?" StaticText`
-    t =   136.32s         Capturing element debug description
-    t =   137.32s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
-    t =   137.32s         Checking existence of `"What would you like to do?" StaticText`
-    t =   137.40s         Capturing element debug description
-    t =   138.25s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
-    t =   138.25s         Checking existence of `"What would you like to do?" StaticText`
-    t =   138.36s         Capturing element debug description
-    t =   139.29s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
-    t =   139.29s         Checking existence of `"What would you like to do?" StaticText`
-    t =   143.70s Terminate com.tenzy.toolkit:51618
-    t =   144.73s Tear Down
-Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' passed (144.955 seconds).
-Test Suite 'MultiPhotoTests' passed at 2026-12-09 07:38:10.177.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 285.603 (285.608) seconds
-Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-09 07:38:10.187.
-	 Executed 22 tests, with 1 failure (0 unexpected) in 1831.898 (1831.979) seconds
-Test Suite 'Selected tests' failed at 2026-12-09 07:38:10.188.
-	 Executed 22 tests, with 1 failure (0 unexpected) in 1831.898 (1831.983) seconds
+    t =    55.81s     Wait for com.tenzy.toolkit to idle
+    t =    55.88s Waiting 30.0s for "trailer-make" Button to exist
+    t =    56.96s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-make" Button`
+    t =    56.96s         Checking existence of `"trailer-make" Button`
+    t =    57.01s Checking existence of `"trailer-make" Button`
+    t =    57.04s Find the "trailer-make" Button
+    t =    58.12s Tap "trailer-make" Button
+    t =    58.13s     Wait for com.tenzy.toolkit to idle
+    t =    58.14s     Find the "trailer-make" Button
+    t =    58.19s     Check for interrupting elements affecting "trailer-make" Button
+    t =    58.23s     Synthesize event
+    t =    58.74s     Wait for com.tenzy.toolkit to idle
+    t =    58.80s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|0 s and still waiting
+    t =    69.19s Checking existence of `"trailer-result" Any`
+    t =    79.39s Checking existence of `"trailer-result" Any`
+    t =    89.79s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|31 s and still waiting
+    t =    99.94s Checking existence of `"trailer-result" Any`
+    t =   110.20s Checking existence of `"trailer-result" Any`
+    t =   121.35s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|62 s and still waiting
+    t =   131.58s Checking existence of `"trailer-result" Any`
+    t =   141.84s Checking existence of `"trailer-result" Any`
+    t =   152.06s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|93 s and still waiting
+    t =   162.30s Checking existence of `"trailer-result" Any`
+    t =   172.48s Checking existence of `"trailer-result" Any`
+    t =   182.64s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|124 s and still waiting
+    t =   192.83s Checking existence of `"trailer-result" Any`
+    t =   203.09s Checking existence of `"trailer-result" Any`
+    t =   213.29s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|154 s and still waiting
+    t =   223.46s Checking existence of `"trailer-result" Any`
+    t =   233.67s Checking existence of `"trailer-result" Any`
+    t =   243.87s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|185 s and still waiting
+    t =   254.05s Checking existence of `"trailer-result" Any`
+    t =   264.24s Checking existence of `"trailer-result" Any`
