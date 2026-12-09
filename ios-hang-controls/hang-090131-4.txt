@@ -1,0 +1,156 @@
+Analysis of sampling HandyTools (pid 53479) every 10 milliseconds
+Process:         HandyTools [53479]
+Path:            /Users/USER/Library/Developer/CoreSimulator/Devices/D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34/data/Containers/Bundle/Application/5B12926B-E912-4EB7-B559-832F9BE5A76E/HandyTools.app/HandyTools
+Load Address:    0x1027b4000
+Identifier:      HandyTools
+Version:         ???
+Code Type:       ARM64
+Platform:        iOS Simulator
+Parent Process:  launchd_sim [49770]
+Target Type:     live task
+
+Date/Time:       2026-12-09 09:01:26.402 +0000
+Launch Time:     2026-12-09 09:01:19.107 +0000
+OS Version:      macOS 27.0.1 (26A434)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         7590K
+Physical footprint (peak):  7606K
+Idle exit:                  untracked
+----
+
+Call graph:
+    50 Thread_154658: Main Thread
+    + 50 start  (in dyld) + 6596  [0x102bade24]
+    +   50 dyld4::start(dyld4::KernelArgs*, void*, void*, unsigned long long)::$_1::operator()() const  (in dyld) + 320  [0x102baea84]
+    +     50 dyld4::prepare(dyld4::APIs&, mach_o::UnsafeHeader const*)  (in dyld) + 352  [0x102baec00]
+    +       50 dyld4::prepareSim(dyld4::RuntimeState&, char const*)  (in dyld) + 1380  [0x102bb0a98]
+    +         50 _dyld_sim_prepare  (in dyld_sim) + 900  [0x1028802c0]
+    +           50 dyld4::prepare(dyld4::APIs&, mach_o::UnsafeHeader const*)  (in dyld_sim) + 2696  [0x102880e30]
+    +             50 dyld4::RuntimeState::notifyDebuggerLoad(std::span<dyld4::Loader const*, 18446744073709551615ul> const&)  (in dyld_sim) + 428  [0x10288b574]
+    +               50 dyld4::ExternallyViewableState::addImages(lsl::Allocator&, lsl::Allocator&, std::span<dyld4::ExternallyViewableState::ImageInfo, 18446744073709551615ul> const&)  (in dyld_sim) + 756  [0x10288e1d8]
+    +                 50 dyld4::ExternallyViewableState::triggerNotifications(dyld_image_mode, unsigned int, dyld_image_info const*)  (in dyld_sim) + 604  [0x10288de1c]
+    +                   50 dyld4::ExternallyViewableState::notifyMonitorOfImageListChangesSim(bool, unsigned int, mach_header const**, char const**)  (in dyld) + 408  [0x102bca5d0]
+    +                     50 invocation function for block in dyld4::ExternallyViewableState::notifyMonitorOfImageListChangesSim(bool, unsigned int, mach_header const**, char const**)  (in dyld) + 2356  [0x102bce1bc]
+    +                       50 dyld4::ExternallyViewableState::triggerNotifications(dyld_image_mode, unsigned int, dyld_image_info const*)  (in dyld) + 304  [0x102bcb704]
+    +                         50 dyld4::RemoteNotificationResponder::blockOnSynchronousEvent(unsigned int)  (in dyld) + 48  [0x102bf020c]
+    +                           50 dyld4::RemoteNotificationResponder::sendMessage(int, unsigned int, mach_msg_header_t*)  (in dyld) + 244  [0x102befe54]
+    +                             50 mach_msg_overwrite  (in dyld) + 244  [0x102bfc7e8]
+    +                               50 mach_msg2_internal  (in dyld) + 76  [0x102bfc640]
+    +                                 50 mach_msg2_trap  (in dyld) + 8  [0x102b7d72c]
+    18 Thread_154658   DispatchQueue_1: com.apple.main-thread  (serial)
+      18 start  (in dyld) + 6596  [0x102bade24]
+        18 dyld4::start(dyld4::KernelArgs*, void*, void*, unsigned long long)::$_1::operator()() const  (in dyld) + 320  [0x102baea84]
+          18 dyld4::prepare(dyld4::APIs&, mach_o::UnsafeHeader const*)  (in dyld) + 352  [0x102baec00]
+            18 dyld4::prepareSim(dyld4::RuntimeState&, char const*)  (in dyld) + 1380  [0x102bb0a98]
+              18 _dyld_sim_prepare  (in dyld_sim) + 900  [0x1028802c0]
+                18 dyld4::prepare(dyld4::APIs&, mach_o::UnsafeHeader const*)  (in dyld_sim) + 2768  [0x102880e78]
+                  9 dyld4::APIs::runAllInitializersForMain()  (in dyld_sim) + 92  [0x10287baf4]
+                  ! 9 dyld4::JustInTimeLoader::runInitializers(dyld4::RuntimeState&) const  (in dyld_sim) + 32  [0x10289122c]
+                  !   9 dyld4::Loader::findAndRunAllInitializers(dyld4::RuntimeState&) const  (in dyld_sim) + 180  [0x102896890]
+                  !     9 mach_o::Image::forEachInitializer(void (unsigned int) block_pointer) const  (in dyld_sim) + 180  [0x1028b0c40]
+                  !       9 mach_o::Header::forEachSection(void (mach_o::Header::SectionInfo const&, bool&) block_pointer) const  (in dyld_sim) + 100  [0x1028abcac]
+                  !         9 mach_o::Header::forEachLoadCommand(void (mach_o::Header::LoadCommandInfo const&, bool&) block_pointer, mach_o::Error*) const  (in dyld_sim) + 196  [0x1028a8214]
+                  !           9 invocation function for block in mach_o::Header::forEachSection(void (mach_o::Header::SectionInfo const&, bool&) block_pointer) const  (in dyld_sim) + 128  [0x1028addbc]
+                  !             9 mach_o::Header::parse_segment_command<true>(mach_o::Header::LoadCommandInfo const&, unsigned short, void (mach_o::Header::SegmentInfo const&, mach_o::Header::SectionInfo const&) block_pointer, mach_o::Error*) const  (in dyld_sim) + 580  [0x1028a9670]
+                  !               9 invocation function for block in mach_o::Image::forEachInitializer(void (unsigned int) block_pointer) const  (in dyld_sim) + 76  [0x1028b0cf4]
+                  !                 9 invocation function for block in dyld4::Loader::findAndRunAllInitializers(dyld4::RuntimeState&) const::$_0::operator()() const  (in dyld_sim) + 252  [0x10289a93c]
+                  !                   8 libSystem_initializer  (in libSystem.B.dylib) + 300  [0x25cae6194]
+                  !                   : 8 libdispatch_init  (in libdispatch.dylib) + 376  [0x1e64519cc]
+                  !                   :   8 _os_object_init  (in libdispatch.dylib) + 20  [0x1e641c1c8]
+                  !                   :     8 _objc_init  (in libobjc.A.dylib) + 728  [0x1c007b87c]
+                  !                   :       8 _dyld_objc_register_callbacks  (in libdyld.dylib) + 72  [0x1c00961a0]
+                  !                   :         8 dyld4::RuntimeState::setObjCNotifiers(dyld4::ReadOnlyCallback<void (*)(char const*, mach_header const*)>, dyld4::ReadOnlyCallback<void (*)(mach_header const*, void*, mach_header const*, void const*)>, dyld4::ReadOnlyCallback<void (*)(_dyld_objc_notify_mapped_info const*)>, dyld4::ReadOnlyCallback<void (*)(unsigned int, _dyld_objc_notify_mapped_info const*, void (unsigned int) block_pointer)>)  (in dyld_sim) + 176  [0x10288c438]
+                  !                   :           8 dyld4::RuntimeLocks::withLoadersReadLock(void () block_pointer)  (in dyld_sim) + 60  [0x102886fdc]
+                  !                   :             8 invocation function for block in dyld4::RuntimeState::setObjCNotifiers(dyld4::ReadOnlyCallback<void (*)(char const*, mach_header const*)>, dyld4::ReadOnlyCallback<void (*)(mach_header const*, void*, mach_header const*, void const*)>, dyld4::ReadOnlyCallback<void (*)(_dyld_objc_notify_mapped_info const*)>, dyld4::ReadOnlyCallback<void (*)(unsigned int, _dyld_objc_notify_mapped_info const*, void (unsigned int) block_pointer)>)::$_0::operator()() const  (in dyld_sim) + 804  [0x10288d5c0]
+                  !                   :               8 map_images  (in libobjc.A.dylib) + 72  [0x1c0060d84]
+                  !                   :                 6 map_images_nolock  (in libobjc.A.dylib) + 2528  [0x1c007a1d8]
+                  !                   :                 | 6 __sel_registerName(char const*, bool, bool)  (in libobjc.A.dylib) + 44  [0x1c0077618]
+                  !                   :                 |   6 dyld4::APIs::_dyld_get_objc_selector(char const*)  (in dyld_sim) + 52  [0x10287a264]
+                  !                   :                 |     6 objc::StringHashTable::tryGetIndex(char const*) const  (in dyld_sim) + 148  [0x10287ca10]
+                  !                   :                 |       6 strcmp  (in dyld_sim) + 4  [0x10289f640]
+                  !                   :                 1 map_images_nolock  (in libobjc.A.dylib) + 2732  [0x1c007a2a4]
+                  !                   :                 | 1 header_info::classlist(unsigned long*) const  (in libobjc.A.dylib) + 100  [0x1c0081020]
+                  !                   :                 |   1 dyld4::APIs::_dyld_lookup_section_info(mach_header const*, _dyld_section_location_info_s*, _dyld_section_location_kind)  (in dyld_sim) + 208  [0x10287ad1c]
+                  !                   :                 |     1 dyld4::APIs::_dyld_lookup_section_info(mach_header const*, _dyld_section_location_info_s*, _dyld_section_location_kind)  (in dyld_sim) + 240  [0x10287ad3c]
+                  !                   :                 |       1 dyld4::JustInTimeLoader::parseSectionLocations(mach_o::UnsafeHeader const*, dyld4::SectionLocations&)  (in dyld_sim) + 208  [0x102891920]
+                  !                   :                 |         1 mach_o::UnsafeHeader::forEachSection(void (mach_o::UnsafeHeader::SectionInfo const&, bool&) block_pointer) const  (in dyld_sim) + 100  [0x1028b7e20]
+                  !                   :                 |           1 mach_o::UnsafeHeader::forEachLoadCommand(void (load_command const*, bool&) block_pointer) const  (in dyld_sim) + 200  [0x1028b6a7c]
+                  !                   :                 |             1 invocation function for block in mach_o::UnsafeHeader::forEachSection(void (mach_o::UnsafeHeader::SectionInfo const&, bool&) block_pointer) const  (in dyld_sim) + 304  [0x1028b92b0]
+                  !                   :                 |               1 invocation function for block in dyld4::JustInTimeLoader::parseSectionLocations(mach_o::UnsafeHeader const*, dyld4::SectionLocations&)  (in dyld_sim) + 92  [0x1028919ac]
+                  !                   :                 |                 1 std::basic_string_view<char>::starts_with[abi:nqn220106](char const*) const  (in dyld_sim) + 72  [0x1028741ec]
+                  !                   :                 |                   1 std::basic_string_view<char>::compare[abi:nqn220106](unsigned long, unsigned long, std::basic_string_view<char>) const  (in dyld_sim) + 60  [0x102874524]
+                  !                   :                 |                     1 memcmp  (in dyld_sim) + 28  [0x10289f9b8]
+                  !                   :                 1 map_images_nolock  (in libobjc.A.dylib) + 2796  [0x1c007a2e4]
+                  !                   :                   1 readClass(objc_class*, bool, bool)  (in libobjc.A.dylib) + 84  [0x1c006028c]
+                  !                   1 libSystem_initializer  (in libSystem.B.dylib) + 312  [0x25cae61a0]
+                  !                     1 _libxpc_initializer  (in libxpc.dylib) + 1544  [0x1c0120b8c]
+                  !                       1 _xpc_collect_images  (in libxpc.dylib) + 76  [0x1c0121e44]
+                  !                         1 dyld4::APIs::_dyld_register_for_bulk_image_loads(dyld4::ReadOnlyCallback<void (*)(unsigned int, mach_header const**, char const**)>)  (in dyld_sim) + 128  [0x1028795f0]
+                  !                           1 dyld4::RuntimeLocks::withLoadersReadLock(void () block_pointer)  (in dyld_sim) + 60  [0x102886fdc]
+                  !                             1 invocation function for block in dyld4::APIs::_dyld_register_for_bulk_image_loads(dyld4::ReadOnlyCallback<void (*)(unsigned int, mach_header const**, char const**)>)  (in dyld_sim) + 32  [0x1028796f8]
+                  !                               1 dyld4::APIs::_dyld_register_for_bulk_image_loads(dyld4::ReadOnlyCallback<void (*)(unsigned int, mach_header const**, char const**)>)::'block-literal'::$_4::operator()() const  (in dyld_sim) + 260  [0x10287e890]
+                  !                                 1 _xpc_dyld_image_callback  (in libxpc.dylib) + 468  [0x1c0122180]
+                  !                                   1 xpc_dictionary_set_uint64  (in libxpc.dylib) + 56  [0x1c011a938]
+                  !                                     1 _xpc_dictionary_insert  (in libxpc.dylib) + 108  [0x1c0119aa8]
+                  !                                       1 _xpc_dictionary_node_get_key  (in libxpc.dylib) + 48  [0x1c011b394]
+                  8 dyld4::APIs::runAllInitializersForMain()  (in dyld_sim) + 280  [0x10287bbb0]
+                  ! 8 dyld4::Loader::runInitializersBottomUpPlusUpwardLinks(dyld4::RuntimeState&) const  (in dyld_sim) + 136  [0x102896bdc]
+                  !   8 dyld4::Loader::runInitializersBottomUp(dyld4::RuntimeState&, lsl::Vector<dyld4::Loader const*>&, lsl::Vector<dyld4::Loader const*>&) const  (in dyld_sim) + 388  [0x102896b38]
+                  !     8 dyld4::JustInTimeLoader::runInitializers(dyld4::RuntimeState&) const  (in dyld_sim) + 32  [0x10289122c]
+                  !       8 dyld4::Loader::findAndRunAllInitializers(dyld4::RuntimeState&) const  (in dyld_sim) + 180  [0x102896890]
+                  !         8 mach_o::Image::forEachInitializer(void (unsigned int) block_pointer) const  (in dyld_sim) + 180  [0x1028b0c40]
+                  !           8 mach_o::Header::forEachSection(void (mach_o::Header::SectionInfo const&, bool&) block_pointer) const  (in dyld_sim) + 100  [0x1028abcac]
+                  !             8 mach_o::Header::forEachLoadCommand(void (mach_o::Header::LoadCommandInfo const&, bool&) block_pointer, mach_o::Error*) const  (in dyld_sim) + 196  [0x1028a8214]
+                  !               8 invocation function for block in mach_o::Header::forEachSection(void (mach_o::Header::SectionInfo const&, bool&) block_pointer) const  (in dyld_sim) + 128  [0x1028addbc]
+                  !                 8 mach_o::Header::parse_segment_command<true>(mach_o::Header::LoadCommandInfo const&, unsigned short, void (mach_o::Header::SegmentInfo const&, mach_o::Header::SectionInfo const&) block_pointer, mach_o::Error*) const  (in dyld_sim) + 580  [0x1028a9670]
+                  !                   7 invocation function for block in mach_o::Image::forEachInitializer(void (unsigned int) block_pointer) const  (in dyld_sim) + 76  [0x1028b0cf4]
+                  !                   : 7 invocation function for block in dyld4::Loader::findAndRunAllInitializers(dyld4::RuntimeState&) const::$_0::operator()() const  (in dyld_sim) + 220  [0x10289a91c]
+                  !                   :   7 __library_initializer  (in libMainThreadChecker.dylib) + 1908  [0x10297d700]
+                  !                   :     4 SwizzleClasses  (in libMainThreadChecker.dylib) + 180  [0x10297da98]
+                  !                   :     | 4 dyld4::APIs::dyld_image_header_containing_address(void const*)  (in dyld_sim) + 60  [0x1028776c0]
+                  !                   :     |   4 dyld4::APIs::findImageMappedAt(void const*, mach_o::UnsafeHeader const**, bool*, char const**, void const**, unsigned long long*, unsigned char*, dyld4::Loader const**)  (in dyld_sim) + 528  [0x102877464]
+                  !                   :     |     4 dyld4::RuntimeLocks::withLoadersReadLock(void () block_pointer)  (in dyld_sim) + 60  [0x102886fdc]
+                  !                   :     |       4 invocation function for block in dyld4::APIs::findImageMappedAt(void const*, mach_o::UnsafeHeader const**, bool*, char const**, void const**, unsigned long long*, unsigned char*, dyld4::Loader const**)  (in dyld_sim) + 124  [0x1028775b8]
+                  !                   :     |         3 dyld4::JustInTimeLoader::contains(dyld4::RuntimeState&, void const*, void const**, unsigned long long*, unsigned char*) const  (in dyld_sim) + 208  [0x10288f22c]
+                  !                   :     |         + 3 mach_o::UnsafeHeader::forEachSegment(void (mach_o::UnsafeHeader::SegmentInfo const&, bool&) block_pointer) const  (in dyld_sim) + 100  [0x1028b8d04]
+                  !                   :     |         +   2 mach_o::UnsafeHeader::forEachLoadCommand(void (load_command const*, bool&) block_pointer) const  (in dyld_sim) + 184  [0x1028b6a6c]
+                  !                   :     |         +   1 mach_o::UnsafeHeader::forEachLoadCommand(void (load_command const*, bool&) block_pointer) const  (in dyld_sim) + 200  [0x1028b6a7c]
+                  !                   :     |         +     1 invocation function for block in mach_o::UnsafeHeader::forEachSegment(void (mach_o::UnsafeHeader::SegmentInfo const&, bool&) block_pointer) const  (in dyld_sim) + 216  [0x1028b913c]
+                  !                   :     |         1 dyld4::JustInTimeLoader::contains(dyld4::RuntimeState&, void const*, void const**, unsigned long long*, unsigned char*) const  (in dyld_sim) + 136  [0x10288f1e4]
+                  !                   :     |           1 mach_o::UnsafeHeader::preferredLoadAddress() const  (in dyld_sim) + 96  [0x1028b84a0]
+                  !                   :     |             1 mach_o::UnsafeHeader::forEachSegment(void (mach_o::UnsafeHeader::SegmentInfo const&, bool&) block_pointer) const  (in dyld_sim) + 100  [0x1028b8d04]
+                  !                   :     |               1 mach_o::UnsafeHeader::forEachLoadCommand(void (load_command const*, bool&) block_pointer) const  (in dyld_sim) + 220  [0x1028b6a90]
+                  !                   :     2 SwizzleClasses  (in libMainThreadChecker.dylib) + 392  [0x10297db6c]
+                  !                   :     | 2 dyld4::APIs::dyld_image_header_containing_address(void const*)  (in dyld_sim) + 60  [0x1028776c0]
+                  !                   :     |   2 dyld4::APIs::findImageMappedAt(void const*, mach_o::UnsafeHeader const**, bool*, char const**, void const**, unsigned long long*, unsigned char*, dyld4::Loader const**)  (in dyld_sim) + 528  [0x102877464]
+                  !                   :     |     2 dyld4::RuntimeLocks::withLoadersReadLock(void () block_pointer)  (in dyld_sim) + 60  [0x102886fdc]
+                  !                   :     |       2 invocation function for block in dyld4::APIs::findImageMappedAt(void const*, mach_o::UnsafeHeader const**, bool*, char const**, void const**, unsigned long long*, unsigned char*, dyld4::Loader const**)  (in dyld_sim) + 124  [0x1028775b8]
+                  !                   :     |         1 dyld4::JustInTimeLoader::contains(dyld4::RuntimeState&, void const*, void const**, unsigned long long*, unsigned char*) const  (in dyld_sim) + 136  [0x10288f1e4]
+                  !                   :     |         + 1 mach_o::UnsafeHeader::preferredLoadAddress() const  (in dyld_sim) + 96  [0x1028b84a0]
+                  !                   :     |         +   1 mach_o::UnsafeHeader::forEachSegment(void (mach_o::UnsafeHeader::SegmentInfo const&, bool&) block_pointer) const  (in dyld_sim) + 100  [0x1028b8d04]
+                  !                   :     |         +     1 mach_o::UnsafeHeader::forEachLoadCommand(void (load_command const*, bool&) block_pointer) const  (in dyld_sim) + 200  [0x1028b6a7c]
+                  !                   :     |         +       1 invocation function for block in mach_o::UnsafeHeader::forEachSegment(void (mach_o::UnsafeHeader::SegmentInfo const&, bool&) block_pointer) const  (in dyld_sim) + 76  [0x1028b90b0]
+                  !                   :     |         +         1 <deduplicated_symbol>  (in dyld_sim) + 20  [0x10289f4d0]
+                  !                   :     |         1 dyld4::JustInTimeLoader::contains(dyld4::RuntimeState&, void const*, void const**, unsigned long long*, unsigned char*) const  (in dyld_sim) + 208  [0x10288f22c]
+                  !                   :     |           1 mach_o::UnsafeHeader::forEachSegment(void (mach_o::UnsafeHeader::SegmentInfo const&, bool&) block_pointer) const  (in dyld_sim) + 100  [0x1028b8d04]
+                  !                   :     |             1 mach_o::UnsafeHeader::forEachLoadCommand(void (load_command const*, bool&) block_pointer) const  (in dyld_sim) + 204  [0x1028b6a80]
+                  !                   :     1 SwizzleClasses  (in libMainThreadChecker.dylib) + 364  [0x10297db50]
+                  !                   1 invocation function for block in mach_o::Image::forEachInitializer(void (unsigned int) block_pointer) const  (in dyld_sim) + 60  [0x1028b0ce4]
+                  1 dyld4::APIs::runAllInitializersForMain()  (in dyld_sim) + 188  [0x10287bb54]
+                    1 dyld4::JustInTimeLoader::runInitializers(dyld4::RuntimeState&) const  (in dyld_sim) + 32  [0x10289122c]
+                      1 dyld4::Loader::findAndRunAllInitializers(dyld4::RuntimeState&) const  (in dyld_sim) + 104  [0x102896844]
+                        1 lsl::MemoryManager::writeProtect(bool)  (in dyld_sim) + 104  [0x10289b4f0]
+                          1 lsl::MemoryManager::vmProtectCacheTPROMappings(void*, int)  (in dyld_sim) + 108  [0x10289b6cc]
+                            1 vm_protect  (in dyld) + 52  [0x102b81670]
+                              1 _kernelrpc_mach_vm_protect_trap  (in dyld) + 8  [0x102b7d5b8]
+
+Total number in stack (recursive counted multiple, when >=5):
+
+Sort by top of stack, same collapsed (when >= 5):
+        mach_msg2_trap  (in dyld)        50
+        strcmp  (in dyld_sim)        6
+
+Binary images description not available
+
