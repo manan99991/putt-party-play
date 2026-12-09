@@ -1,0 +1,2 @@
+SLOW| main thread busy at 03:36:23 (sample 6): 57% busy in: system code only
+SLOW| main thread busy at 03:37:43 (sample 7): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance HomeView | type metadata accessor for HistoryView | type metadata accessor for SetupView | protocol witness for static View._makeViewList(view:inputs:) in conformance BuilderView
