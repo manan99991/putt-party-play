@@ -1,40 +1,40 @@
-2026-12-09 02:51:20.441631+0000 HandyTools[20087:65820] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 02:51:20.444335+0000 HandyTools[20087:65820] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|copyMachine|11.2 s of video in 21.3 s
-Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' passed (23.828 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' started.
-2026-12-09 02:51:43.874617+0000 HandyTools[20087:79137] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 02:51:43.875996+0000 HandyTools[20087:79137] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|slide|9.5 s of video in 21.1 s
-Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' passed (23.313 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' started.
-2026-12-09 02:52:07.123234+0000 HandyTools[20087:82476] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 02:52:07.126632+0000 HandyTools[20087:82476] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|swirl|10.6 s of video in 12.4 s
-Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' passed (14.558 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' started.
-2026-12-09 02:52:22.416606+0000 HandyTools[20087:65820] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 02:52:22.418957+0000 HandyTools[20087:65820] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|blinds|10.1 s of video in 10.4 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' passed (13.183 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' started.
-2026-12-09 02:52:35.065700+0000 HandyTools[20087:77527] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 02:52:35.067114+0000 HandyTools[20087:77527] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|cardFlip|10.6 s of video in 16.9 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' passed (19.184 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' started.
-2026-12-09 02:52:56.070266+0000 HandyTools[20087:88292] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 02:52:56.074975+0000 HandyTools[20087:88292] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|carousel|15.5 s of video in 25.6 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' passed (29.597 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' started.
-2026-12-09 02:53:24.284442+0000 HandyTools[20087:83325] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 02:53:24.286567+0000 HandyTools[20087:83325] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|cube|16.3 s of video in 13.5 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' passed (16.178 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' started.
-2026-12-09 02:53:40.362760+0000 HandyTools[20087:88388] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 02:53:40.363884+0000 HandyTools[20087:88388] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|doors|11.2 s of video in 10.9 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' passed (13.431 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' started.
+2026-12-09 03:03:47.432500+0000 HandyTools[20087:140879] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-09 03:03:47.657547+0000 HandyTools[20087:134295] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-09 03:03:48.610543+0000 HandyTools[20087:140879] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-09 03:03:52.709983+0000 HandyTools[20087:134295] [] CVPixelBufferCreate returned err -6680. width 1224, height 1584, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-09 03:03:52.782501+0000 HandyTools[20087:134295] [] CVPixelBufferCreate returned err -6680. width 1224, height 1584, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-09 03:03:52.869716+0000 HandyTools[20087:134295] [] CVPixelBufferCreate returned err -6680. width 1224, height 1584, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-09 03:03:52.948994+0000 HandyTools[20087:134295] [] CVPixelBufferCreate returned err -6680. width 980, height 1268, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-09 03:03:53.029515+0000 HandyTools[20087:134295] [] CVPixelBufferCreate returned err -6680. width 980, height 1268, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-09 03:03:53.123453+0000 HandyTools[20087:134295] [] CVPixelBufferCreate returned err -6680. width 980, height 1268, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-09 03:03:53.189473+0000 HandyTools[20087:134295] [] CVPixelBufferCreate returned err -6680. width 796, height 1030, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-09 03:03:53.235815+0000 HandyTools[20087:134295] [] CVPixelBufferCreate returned err -6680. width 796, height 1030, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-09 03:03:53.289392+0000 HandyTools[20087:134295] [] CVPixelBufferCreate returned err -6680. width 796, height 1030, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-09 03:03:53.320609+0000 HandyTools[20087:134295] [] CVPixelBufferCreate returned err -6680. width 612, height 792, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-09 03:03:53.352434+0000 HandyTools[20087:134295] [] CVPixelBufferCreate returned err -6680. width 612, height 792, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-09 03:03:53.392001+0000 HandyTools[20087:134295] [] CVPixelBufferCreate returned err -6680. width 612, height 792, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-09 03:03:53.420405+0000 HandyTools[20087:134295] [] CVPixelBufferCreate returned err -6680. width 490, height 634, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-09 03:03:53.454811+0000 HandyTools[20087:134295] [] CVPixelBufferCreate returned err -6680. width 490, height 634, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-09 03:03:53.485532+0000 HandyTools[20087:134295] [] CVPixelBufferCreate returned err -6680. width 490, height 634, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-09 03:03:53.509987+0000 HandyTools[20087:134295] [] CVPixelBufferCreate returned err -6680. width 398, height 515, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-09 03:03:53.510139+0000 HandyTools[20087:134295] [] CVPixelBufferCreate returned err -6680. width 398, height 515, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-09 03:03:53.530436+0000 HandyTools[20087:134295] [] CVPixelBufferCreate returned err -6680. width 398, height 515, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-09 03:03:53.530578+0000 HandyTools[20087:134295] [] CVPixelBufferCreate returned err -6680. width 398, height 515, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-09 03:03:53.557936+0000 HandyTools[20087:134295] [] CVPixelBufferCreate returned err -6680. width 398, height 515, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-09 03:03:53.558169+0000 HandyTools[20087:134295] [] CVPixelBufferCreate returned err -6680. width 398, height 515, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetPDFLandsUnderLimit]' passed (7.529 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetVideoLandsUnderLimit]' started.
+2026-12-09 03:03:53.617645+0000 HandyTools[20087:143274] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-09 03:03:53.625727+0000 HandyTools[20087:143274] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-09 03:03:54.215619+0000 HandyTools[20087:140878] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-09 03:03:54.276140+0000 HandyTools[20087:140879] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-09 03:03:54.332552+0000 HandyTools[20087:140879] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-09 03:03:54.887359+0000 HandyTools[20087:140879] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-09 03:03:58.674169+0000 HandyTools[20087:145026] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-09 03:03:58.695410+0000 HandyTools[20087:145026] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-09 03:03:58.695704+0000 HandyTools[20087:145026] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-09 03:03:58.779582+0000 HandyTools[20087:147825] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-09 03:03:59.473222+0000 HandyTools[20087:140879] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-09 03:03:59.475478+0000 HandyTools[20087:140879] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-09 03:03:59.475704+0000 HandyTools[20087:140879] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-09 03:03:59.496836+0000 HandyTools[20087:140878] [] (Fig) signalled err=-12900 at <>:2705
