@@ -1,40 +1,40 @@
-RENDER|swirl|10.6 s of video in 30.6 s
-Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' passed (33.959 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' started.
-2026-12-09 06:18:53.463387+0000 HandyTools[4778:61295] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 06:18:53.467116+0000 HandyTools[4778:61295] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|blinds|10.1 s of video in 14.5 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' passed (17.542 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' started.
-2026-12-09 06:19:10.758087+0000 HandyTools[4778:22108] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 06:19:10.761424+0000 HandyTools[4778:22108] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|cardFlip|10.6 s of video in 22.7 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' passed (25.582 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' started.
-2026-12-09 06:19:39.931545+0000 HandyTools[4778:61295] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 06:19:39.934855+0000 HandyTools[4778:61295] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|carousel|15.5 s of video in 35.8 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' passed (42.142 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' started.
-2026-12-09 06:20:19.725871+0000 HandyTools[4778:61295] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 06:20:19.728860+0000 HandyTools[4778:61295] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|cube|16.3 s of video in 16.9 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' passed (20.964 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' started.
-2026-12-09 06:20:40.323632+0000 HandyTools[4778:30491] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 06:20:40.325676+0000 HandyTools[4778:30491] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|doors|11.2 s of video in 14.5 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' passed (18.173 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' started.
-2026-12-09 06:21:13.299466+0000 HandyTools[4778:28910] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 06:21:13.303630+0000 HandyTools[4778:28910] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|filmStrip|12.0 s of video in 55.9 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' passed (74.375 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFlipbookIsARealStackOfPagesTurning]' started.
-2026-12-09 06:22:17.676412+0000 HandyTools[4778:69430] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 06:22:17.685583+0000 HandyTools[4778:69430] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|flipbook|6.8 s of video in 197.5 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheFlipbookIsARealStackOfPagesTurning]' passed (206.071 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFoldIsARealAccordion]' started.
-2026-12-09 06:25:41.117402+0000 HandyTools[4778:65322] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 06:25:41.145343+0000 HandyTools[4778:65322] [] (Fig) signalled err=-12900 at <>:2705
+Test Case '-[HandyToolsTests.EngineTests testUnitPriceComparesAcrossDifferentUnits]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.EngineTests testUntanglePlanBecomesAPictureToShare]' started.
+2026-12-09 06:35:57.975875+0000 HandyTools[4778:129956] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
+2026-12-09 06:35:57.976421+0000 HandyTools[4778:129956] [UAFAssetManager] Failed to grant sandbox extension: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
+2026-12-09 06:35:57.985474+0000 HandyTools[4778:123077] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
+2026-12-09 06:35:58.069298+0000 HandyTools[4778:130031] [UAFAssetManager] Failed to grant sandbox extension: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
+Test Case '-[HandyToolsTests.EngineTests testUntanglePlanBecomesAPictureToShare]' passed (0.270 seconds).
+Test Case '-[HandyToolsTests.EngineTests testUntanglePlansAroundHowYouFeel]' started.
+Test Case '-[HandyToolsTests.EngineTests testUntanglePlansAroundHowYouFeel]' passed (0.088 seconds).
+Test Case '-[HandyToolsTests.EngineTests testVaultCryptoRoundTripsAndRejectsTampering]' started.
+Test Case '-[HandyToolsTests.EngineTests testVaultCryptoRoundTripsAndRejectsTampering]' passed (0.018 seconds).
+Test Case '-[HandyToolsTests.EngineTests testVideoEngineTrimsConvertsMutesAndMakesGIF]' started.
+2026-12-09 06:35:58.228908+0000 HandyTools[4778:127186] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-09 06:35:58.232104+0000 HandyTools[4778:127186] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-09 06:35:58.819708+0000 HandyTools[4778:130030] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-09 06:35:58.819851+0000 HandyTools[4778:130030] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-09 06:35:59.001845+0000 HandyTools[4778:130030] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-09 06:35:59.002363+0000 HandyTools[4778:130030] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-09 06:35:59.013308+0000 HandyTools[4778:130030] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-09 06:35:59.013424+0000 HandyTools[4778:130030] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-09 06:35:59.022258+0000 HandyTools[4778:130030] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-09 06:35:59.022384+0000 HandyTools[4778:130030] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-09 06:35:59.031595+0000 HandyTools[4778:130030] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-09 06:35:59.031706+0000 HandyTools[4778:130030] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-09 06:35:59.040330+0000 HandyTools[4778:130030] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-09 06:35:59.040449+0000 HandyTools[4778:130030] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-09 06:35:59.048571+0000 HandyTools[4778:130030] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-09 06:35:59.048690+0000 HandyTools[4778:130030] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-09 06:35:59.057914+0000 HandyTools[4778:130030] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-09 06:35:59.058229+0000 HandyTools[4778:130030] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-09 06:35:59.072328+0000 HandyTools[4778:130030] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-09 06:35:59.072445+0000 HandyTools[4778:130030] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-09 06:35:59.527199+0000 HandyTools[4778:127186] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+<unknown>:0: warning: -[HandyToolsTests.EngineTests testVideoEngineTrimsConvertsMutesAndMakesGIF] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
+Test Case '-[HandyToolsTests.EngineTests testVideoEngineTrimsConvertsMutesAndMakesGIF]' passed (5.712 seconds).
+Test Case '-[HandyToolsTests.EngineTests testVideoFormatFillAndFit]' started.
+Test Case '-[HandyToolsTests.EngineTests testVideoFormatFillAndFit]' passed (0.037 seconds).
+Test Case '-[HandyToolsTests.EngineTests testVideoRecorderMakesARealMovieWithSound]' started.
+2026-12-09 06:36:04.170646+0000 HandyTools[4778:116635] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-09 06:36:04.177745+0000 HandyTools[4778:116635] [] (Fig) signalled err=-12900 at <>:2705
