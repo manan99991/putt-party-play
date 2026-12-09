@@ -44,8 +44,16 @@ final class MultiPhotoTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["What would you like to do?"].waitForExistence(timeout: 90), "guide never opened")
         let send = app.descendants(matching: .any)["goal-share"].firstMatch
         XCTAssertTrue(send.waitForExistence(timeout: 10), "no Send it")
+        // 9 Dec: when Tenzy finishes looking at the photo, its guess moves to the top and the rows shift; a tap made
+        // just then landed on Fun (sticker, animate, celebrate). Wait for the look to finish before tapping.
+        let looking = app.staticTexts["Looking at your photo…"].firstMatch
+        let settle = Date().addingTimeInterval(60)
+        while looking.exists, Date() < settle { sleep(1) }
+        sleep(1)
         send.tap()
         let scrub = app.descendants(matching: .any)["guide-tool-scrub"].firstMatch
+        let more = app.descendants(matching: .any)["guide-more"].firstMatch
+        if !scrub.waitForExistence(timeout: 5), more.exists { more.tap() }   // behind "More ways" if it isn't in the first three
         XCTAssertTrue(scrub.waitForExistence(timeout: 10), "no Privacy Scrubber under Send it: \(app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'guide-'")).allElementsBoundByIndex.map(\.identifier))")
         scrub.tap()
         XCTAssertTrue(app.buttons["Choose a different photo or video"].waitForExistence(timeout: 8),

@@ -50,6 +50,8 @@ struct TrailerView: View {
                         .primaryButton().disabled(working).accessibilityIdentifier("trailer-make")
                     if working {
                         ToolProgressBar(value: progress > 0 ? progress : nil, label: "Making your trailer…")
+                        // UI tests only: which part is running, so a slow run on the simulator says where it is (9 Dec).
+                        if Launch.uitest { Text("stage: \(Trailer.stage) \(Int(progress * 100))%").font(.caption2).accessibilityIdentifier("trailer-stage") }
                         Button(L("Stop")) { runTask?.cancel() }.textButton().frame(maxWidth: .infinity)
                     }
                 }

@@ -196,7 +196,10 @@ enum Trailer {
         let base = String(lang.prefix(2))
         // The richest voice installed for it (the phone's own accent wins a tie), else the system's choice.
         func rank(_ v: AVSpeechSynthesisVoice) -> Int { v.quality.rawValue * 2 + (v.language == lang ? 1 : 0) }
-        return VoiceList.all.filter { $0.language.hasPrefix(base) }.max { rank($0) < rank($1) }
+        // 9 Dec: never wait for the voice list here — if listing the phone's voices stalls, the trailer stayed
+        // "Making your trailer…" for good. Use the list only once it has loaded; otherwise the system's voice.
+        guard let list = VoiceList.loadedOnly else { VoiceList.warm(); return AVSpeechSynthesisVoice(language: lang) ?? AVSpeechSynthesisVoice(language: "en-US") }
+        return list.filter { $0.language.hasPrefix(base) }.max { rank($0) < rank($1) }
             ?? AVSpeechSynthesisVoice(language: lang) ?? AVSpeechSynthesisVoice(language: "en-US")
     }
 
@@ -285,7 +288,11 @@ enum Trailer {
     static var defaultLines: [String] { [L("In a world where anything can happen…"), L("One story was waiting to be told."), L("This year, get ready for…")] }
 
     /// The trailer from `sources` (videos; photos become clips first), with `lines` on the three cards and `title`.
+    /// Which part of the making is running — shown on the page in UI tests only, so a slow run says where it is.
+    nonisolated(unsafe) static var stage = ""
+
     static func make(_ sources: [URL], title: String, lines: [String], progress: ((Double) -> Void)? = nil) async -> URL? {
+        stage = "loading clips"
         let srcs = await BeatReel.load(sources)
         guard !srcs.isEmpty else { return nil }
         let ps = parts()
@@ -299,11 +306,15 @@ enum Trailer {
         // The sound: the score, with the narrator on top.
         var sound = score(ps)
         for (i, c) in cues(ps).enumerated() {
-            mixVoice(await narrate(spoken[c.line]), into: &sound, at: c.at)
+            stage = "narrator \(i + 1)/5"
+            // A line the phone's voice won't make in 30 s is left silent rather than holding the whole trailer (9 Dec).
+            let text = spoken[c.line]
+            mixVoice((await Deadline.run(30) { await narrate(text) }) ?? [], into: &sound, at: c.at)
             progress?(0.02 + 0.08 * Double(i + 1) / 5)
         }
         sound = VoiceFX.level(sound)
 
+        stage = "cutting"
         guard let cut = await BeatReel.assemble(srcs, cuts: cuts, hold: 0, audio: sound, progress: { p in progress?(0.1 + 0.4 * p) }) else { return nil }
         progress?(0.5)
 
@@ -346,8 +357,10 @@ enum Trailer {
         let out = VideoEngine.tempURL("mp4")
         s.outputURL = out; s.outputFileType = .mp4; s.videoComposition = vc; s.metadata = []
         let poll = Task { while !Task.isCancelled { progress?(0.5 + 0.5 * Double(s.progress)); try? await Task.sleep(nanoseconds: 300_000_000) } }
+        stage = "picture"
         let ok = await VideoEngine.run(s, seconds: duration)
         poll.cancel()
+        stage = ok ? "done" : "picture failed"
         if !ok { BeatReel.problem("the trailer's picture pass didn't save: \(s.error?.localizedDescription ?? "no error given")") }
         try? FileManager.default.removeItem(at: cut.url)
         progress?(1)
