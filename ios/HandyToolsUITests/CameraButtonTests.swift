@@ -221,7 +221,9 @@ final class CameraButtonTests: XCTestCase {
         XCTAssertTrue(appears(name, within: 60), "the recorded clip didn't reach Movie Trailer — \(PromiseTests.onScreen(app))")
         name.tap(); name.typeText("The Test\n")
         tap(app, "trailer-make")
-        XCTAssertTrue(appears(app.descendants(matching: .any)["trailer-result"].firstMatch, within: 420),
+        // 9 Dec: the trailer (narrator voice + score + render) took 597 s on the 4 Dec pass and was still "Making
+        // your trailer…" at 420 s today on a busy simulator — slow, not stuck. Give it 12 minutes on the simulator.
+        XCTAssertTrue(appears(app.descendants(matching: .any)["trailer-result"].firstMatch, within: 720),
                       "no finished trailer — \(PromiseTests.onScreen(app))")
     }
 

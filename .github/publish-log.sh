@@ -14,6 +14,8 @@ git -C "$dir" config user.name ci; git -C "$dir" config user.email ci@handytools
 
 stage() {
   if [ -d "$src" ]; then rm -rf "$dir/$name"; mkdir -p "$dir/$name"; cp -r "$src"/. "$dir/$name/"
+    # 9 Dec: a 402 MB screen recording was refused by GitHub (100 MB limit) 8 times over ~7 min. Leave big files out.
+    find "$dir/$name" -type f -size +90M -print -delete | sed 's/^/left out (too big for GitHub): /'
   else case "$name" in
     *-apk|*-aab) cp "$src" "$dir/$name.bin";;
     *) cp "$src" "$dir/$name.log" 2>/dev/null || echo "(no log file produced)" > "$dir/$name.log";;
