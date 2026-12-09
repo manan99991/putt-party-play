@@ -1,40 +1,40 @@
-    t =    19.09s     Wait for com.tenzy.toolkit to idle
-    t =    19.09s     Find the "table-csv" Button
-    t =    19.13s     Check for interrupting elements affecting "table-csv" Button
-    t =    19.19s     Synthesize event
-    t =    19.50s     Wait for com.tenzy.toolkit to idle
-    t =    21.00s Waiting 20.0s for "ActivityListView" Other to exist
-    t =    22.02s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
-    t =    22.03s         Checking existence of `"ActivityListView" Other`
-    t =    22.12s         Capturing element debug description
-    t =    23.04s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
-    t =    23.04s         Checking existence of `"ActivityListView" Other`
-    t =    23.10s         Capturing element debug description
-    t =    24.04s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
-    t =    24.04s         Checking existence of `"ActivityListView" Other`
-    t =    24.21s         Capturing element debug description
-    t =    25.01s     Checking `Expect predicate `existsNoRetry == 1` for object "ActivityListView" Other`
-    t =    25.01s         Checking existence of `"ActivityListView" Other`
-DIAG| share sheet for table-csv took 4.2 s (opened: true)
-    t =    25.23s Find the Target Application 'com.tenzy.toolkit'
-    t =    26.20s Added attachment named 'table-csv round 1 — share open'
-    t =    26.20s Checking existence of `"Close" Button`
-    t =    26.36s Tap Target Application 'com.tenzy.toolkit'[0.50, 0.06]
-    t =    26.36s     Wait for com.tenzy.toolkit to idle
-    t =    26.36s     Find the Target Application 'com.tenzy.toolkit'
-    t =    26.44s     Check for interrupting elements affecting "Tenzy" Application
-    t =    26.53s     Synthesize event
-    t =    26.53s         Find the Target Application 'com.tenzy.toolkit'
-    t =    26.61s         Find the Target Application 'com.tenzy.toolkit'
-    t =    26.67s         Find the Target Application 'com.tenzy.toolkit'
-    t =    27.02s     Wait for com.tenzy.toolkit to idle
-    t =    27.02s Waiting 6.0s for "ActivityListView" Other to not exist
-    t =    28.06s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
-    t =    28.06s         Checking existence of `"ActivityListView" Other`
-    t =    28.12s         Capturing element debug description
-    t =    29.04s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
-    t =    29.04s         Checking existence of `"ActivityListView" Other`
-    t =    29.14s         Capturing element debug description
-    t =    30.09s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
-    t =    30.09s         Checking existence of `"ActivityListView" Other`
-    t =    30.17s         Capturing element debug description
+    t =   527.03s     Check for interrupting elements affecting "Tenzy" Application
+    t =   527.09s     Synthesize event
+    t =   527.53s     Wait for com.tenzy.toolkit to idle
+    t =   528.01s Find the "smartrun-check-businessCards" Any
+    t =   529.32s     Find the "smartrun-check-businessCards" Any (retry 1)
+    t =   530.56s     Find the "smartrun-check-businessCards" Any (retry 2)
+    t =   530.83s Swipe up Target Application 'com.tenzy.toolkit'
+    t =   530.83s     Wait for com.tenzy.toolkit to idle
+    t =   530.83s     Find the Target Application 'com.tenzy.toolkit'
+    t =   530.88s     Check for interrupting elements affecting "Tenzy" Application
+    t =   530.95s     Synthesize event
+    t =   531.38s     Wait for com.tenzy.toolkit to idle
+    t =   531.87s Find the "smartrun-check-businessCards" Any
+    t =   533.05s     Find the "smartrun-check-businessCards" Any (retry 1)
+    t =   534.31s     Find the "smartrun-check-businessCards" Any (retry 2)
+    t =   534.62s Swipe up Target Application 'com.tenzy.toolkit'
+    t =   534.62s     Wait for com.tenzy.toolkit to idle
+    t =   534.63s     Find the Target Application 'com.tenzy.toolkit'
+    t =   534.69s     Check for interrupting elements affecting "Tenzy" Application
+    t =   534.77s     Synthesize event
+    t =   535.21s     Wait for com.tenzy.toolkit to idle
+    t =   535.71s Find the "smartrun-check-businessCards" Any
+    t =   537.02s     Find the "smartrun-check-businessCards" Any (retry 1)
+    t =   538.21s     Find the "smartrun-check-businessCards" Any (retry 2)
+    t =   538.38s Swipe up Target Application 'com.tenzy.toolkit'
+    t =   538.38s     Wait for com.tenzy.toolkit to idle
+    t =   538.39s     Find the Target Application 'com.tenzy.toolkit'
+    t =   538.45s     Check for interrupting elements affecting "Tenzy" Application
+    t =   538.52s     Synthesize event
+    t =   538.95s     Wait for com.tenzy.toolkit to idle
+    t =   539.42s Find the "smartrun-check-businessCards" Any
+    t =   540.66s     Find the "smartrun-check-businessCards" Any (retry 1)
+    t =   541.84s     Find the "smartrun-check-businessCards" Any (retry 2)
+    t =   542.09s Swipe up Target Application 'com.tenzy.toolkit'
+    t =   542.09s     Wait for com.tenzy.toolkit to idle
+    t =   542.09s     Find the Target Application 'com.tenzy.toolkit'
+    t =   542.17s     Check for interrupting elements affecting "Tenzy" Application
+    t =   542.25s     Synthesize event
+    t =   542.69s     Wait for com.tenzy.toolkit to idle
+    t =   543.17s Find the "smartrun-check-businessCards" Any
