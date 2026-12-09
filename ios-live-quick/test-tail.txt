@@ -1,40 +1,40 @@
-2026-12-09 04:24:59.737651+0000 HandyTools[4509:19716] [API] cannot add handler to 0 from 0 - dropping
-2026-12-09 04:24:59.737840+0000 HandyTools[4509:19716] [API] cannot add handler to 0 from 0 - dropping
-2026-12-09 04:24:59.760068+0000 HandyTools[4509:19716] [API] cannot add handler to 0 from 0 - dropping
-2026-12-09 04:24:59.760216+0000 HandyTools[4509:19716] [API] cannot add handler to 0 from 0 - dropping
-2026-12-09 04:25:00.025460+0000 HandyTools[4509:19716] [API] cannot add handler to 0 from 0 - dropping
-2026-12-09 04:25:00.025677+0000 HandyTools[4509:19716] [API] cannot add handler to 0 from 0 - dropping
-2026-12-09 04:25:00.052882+0000 HandyTools[4509:19716] [API] cannot add handler to 0 from 0 - dropping
-2026-12-09 04:25:00.053022+0000 HandyTools[4509:19716] [API] cannot add handler to 0 from 0 - dropping
-2026-12-09 04:25:00.124600+0000 HandyTools[4509:19716] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
-2026-12-09 04:25:00.150395+0000 HandyTools[4509:19716] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
-2026-12-09 04:25:00.172162+0000 HandyTools[4509:19716] [API] cannot add handler to 0 from 0 - dropping
-2026-12-09 04:25:00.172440+0000 HandyTools[4509:19716] [API] cannot add handler to 0 from 0 - dropping
-2026-12-09 04:25:00.184503+0000 HandyTools[4509:19716] [API] cannot add handler to 0 from 0 - dropping
-2026-12-09 04:25:00.184625+0000 HandyTools[4509:19716] [API] cannot add handler to 0 from 0 - dropping
-2026-12-09 04:25:00.188291+0000 HandyTools[4509:19716] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
-2026-12-09 04:25:00.206726+0000 HandyTools[4509:19716] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
-2026-12-09 04:25:00.227080+0000 HandyTools[4509:19716] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
-2026-12-09 04:25:00.243960+0000 HandyTools[4509:19716] [API] cannot add handler to 0 from 0 - dropping
-2026-12-09 04:25:00.244091+0000 HandyTools[4509:19716] [API] cannot add handler to 0 from 0 - dropping
-2026-12-09 04:25:00.251388+0000 HandyTools[4509:19716] [API] cannot add handler to 0 from 0 - dropping
-2026-12-09 04:25:00.251540+0000 HandyTools[4509:19716] [API] cannot add handler to 0 from 0 - dropping
-Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (2.327 seconds).
-Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.025 seconds).
-Test Suite 'AlertOpensPageTests' passed at 2026-12-09 04:25:00.315.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 8.967 (8.994) seconds
-Test Suite 'Animate3DTests' started at 2026-12-09 04:25:00.316.
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
-2026-12-09 04:25:11.275829+0000 HandyTools[4509:34062] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 04:25:11.440265+0000 HandyTools[4509:34062] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|zoomPulse|8.9 s of video in 251.1 s
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (260.505 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
-2026-12-09 04:29:32.950059+0000 HandyTools[4509:36454] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 04:29:32.958686+0000 HandyTools[4509:36454] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|crossfade|10.1 s of video in 24.2 s
-Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (36.290 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
-2026-12-09 04:30:02.727826+0000 HandyTools[4509:36453] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 04:30:02.731244+0000 HandyTools[4509:36453] [] (Fig) signalled err=-12900 at <>:2705
+Test Case '-[HandyToolsTests.ChainRunnerTests testShrinkAndStripGiveJPEGFiles]' started.
+Test Case '-[HandyToolsTests.ChainRunnerTests testShrinkAndStripGiveJPEGFiles]' passed (0.026 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testSummarizeBlockRuns]' started.
+2026-12-09 04:40:28.272431+0000 HandyTools[4509:83869] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-09 04:40:28.410088+0000 HandyTools[4509:80031] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.ChainRunnerTests testSummarizeBlockRuns]' passed (0.273 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testTemplatesAreValidAndCodable]' started.
+Test Case '-[HandyToolsTests.ChainRunnerTests testTemplatesAreValidAndCodable]' passed (0.004 seconds).
+Test Suite 'ChainRunnerTests' passed at 2026-12-09 04:40:28.506.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 4.000 (4.007) seconds
+Test Suite 'ChainTemplateTests' started at 2026-12-09 04:40:28.506.
+Test Case '-[HandyToolsTests.ChainTemplateTests testCardAndTaskBlocks]' started.
+Test Case '-[HandyToolsTests.ChainTemplateTests testCardAndTaskBlocks]' passed (0.048 seconds).
+Test Case '-[HandyToolsTests.ChainTemplateTests testShareRoundTripAndRejectsJunk]' started.
+Test Case '-[HandyToolsTests.ChainTemplateTests testShareRoundTripAndRejectsJunk]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.ChainTemplateTests testTwentyEightTemplatesAllValidAndUnique]' started.
+Test Case '-[HandyToolsTests.ChainTemplateTests testTwentyEightTemplatesAllValidAndUnique]' passed (0.003 seconds).
+Test Suite 'ChainTemplateTests' passed at 2026-12-09 04:40:28.569.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.055 (0.063) seconds
+Test Suite 'ClaimPackTests' started at 2026-12-09 04:40:28.570.
+Test Case '-[HandyToolsTests.ClaimPackTests testClaimPackHasTheDetailsTheReceiptAndTheProblem]' started.
+2026-12-09 04:40:28.580346+0000 HandyTools[4509:68385] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-09 04:40:28.649564+0000 HandyTools[4509:83869] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.ClaimPackTests testClaimPackHasTheDetailsTheReceiptAndTheProblem]' passed (0.089 seconds).
+Test Suite 'ClaimPackTests' passed at 2026-12-09 04:40:28.662.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.089 (0.093) seconds
+Test Suite 'CleanerDuplicatesTests' started at 2026-12-09 04:40:28.663.
+Test Case '-[HandyToolsTests.CleanerDuplicatesTests testGroupsAreOneItemAndItsTwinsNotChains]' started.
+Test Case '-[HandyToolsTests.CleanerDuplicatesTests testGroupsAreOneItemAndItsTwinsNotChains]' passed (0.008 seconds).
+Test Case '-[HandyToolsTests.CleanerDuplicatesTests testOnlyClipsTheSameLengthAreCompared]' started.
+Test Case '-[HandyToolsTests.CleanerDuplicatesTests testOnlyClipsTheSameLengthAreCompared]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.CleanerDuplicatesTests testOnlyTheSamePictureCountsAsACopy]' started.
+Test Case '-[HandyToolsTests.CleanerDuplicatesTests testOnlyTheSamePictureCountsAsACopy]' passed (0.055 seconds).
+Test Case '-[HandyToolsTests.CleanerDuplicatesTests testTheSavedIndexOnlyTrustsAnUneditedPhoto]' started.
+Test Case '-[HandyToolsTests.CleanerDuplicatesTests testTheSavedIndexOnlyTrustsAnUneditedPhoto]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.CleanerDuplicatesTests testTwinHashesAreFoundAnywhereAndNothingElse]' started.
+Test Case '-[HandyToolsTests.CleanerDuplicatesTests testTwinHashesAreFoundAnywhereAndNothingElse]' passed (0.124 seconds).
+Test Case '-[HandyToolsTests.CleanerDuplicatesTests testTwoCopiesOfAnOlderClipBehind500NewerPhotosAreFound]' started.
+2026-12-09 04:40:28.903748+0000 HandyTools[4509:83869] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-09 04:40:28.907775+0000 HandyTools[4509:83869] [] (Fig) signalled err=-12900 at <>:2705
