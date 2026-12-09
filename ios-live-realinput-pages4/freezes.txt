@@ -1,4 +1,0 @@
-SLOW| main thread busy at 14:06:32 (sample 4): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance BuilderView | type metadata accessor for BusySpinner | type metadata accessor for SwipeCellFrames | protocol witness for View.body.getter in conformance HaveTile
-HANG| main thread stuck at 14:08:38 (sample 5): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance BuilderView | type metadata accessor for BusySpinner | type metadata accessor for SwipeCellFrames | protocol witness for View.body.getter in conformance HaveTile
-SLOW| main thread busy at 14:12:08 (sample 7): 100% busy in: closure #1 in FitSteps.body.getter | closure #1 in closure #1 in FitSteps.body.getter | closure #2 in BuilderView.homeBody.getter | BuilderView.homeFace(_:compact:)
-SLOW| main thread busy at 14:12:40 (sample 8): 100% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:)
