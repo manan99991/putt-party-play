@@ -1,40 +1,40 @@
-    t =   217.93s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   217.93s         Checking existence of `"trailer-result" Any`
-    t =   218.00s         Capturing element debug description
-    t =   218.93s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   218.93s         Checking existence of `"trailer-result" Any`
-    t =   219.08s         Capturing element debug description
-    t =   219.93s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   219.93s         Checking existence of `"trailer-result" Any`
-    t =   220.03s         Capturing element debug description
-    t =   221.01s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   221.01s         Checking existence of `"trailer-result" Any`
-    t =   221.10s         Capturing element debug description
-    t =   221.94s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   221.94s         Checking existence of `"trailer-result" Any`
-    t =   222.06s         Capturing element debug description
-    t =   222.98s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   222.98s         Checking existence of `"trailer-result" Any`
-    t =   223.16s         Capturing element debug description
-    t =   223.93s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   223.93s         Checking existence of `"trailer-result" Any`
-    t =   224.03s         Capturing element debug description
-    t =   224.04s     Checking existence of `"trailer-result" Any`
-    t =   224.14s Collecting debug information to assist test failure triage
-    t =   224.15s     Requesting snapshot of accessibility hierarchy for app with pid 12742
-    t =   224.23s Checking existence of `"trailer-result" Any`
-    t =   224.37s Checking existence of `"trailer-stage" StaticText`
-    t =   224.40s Find the "trailer-stage" StaticText
-    t =   224.47s Waiting 15.0s for "trailer-result" Any to exist
-    t =   225.52s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   225.52s         Checking existence of `"trailer-result" Any`
-    t =   225.62s         Capturing element debug description
-    t =   226.47s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   226.47s         Checking existence of `"trailer-result" Any`
-    t =   226.58s         Capturing element debug description
-    t =   227.52s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   227.52s         Checking existence of `"trailer-result" Any`
-    t =   227.63s         Capturing element debug description
-    t =   228.47s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   228.48s         Checking existence of `"trailer-result" Any`
-    t =   228.60s         Capturing element debug description
+Test Suite 'CameraButtonTests' failed at 2026-12-09 11:05:06.617.
+	 Executed 17 tests, with 1 failure (0 unexpected) in 1074.919 (1074.990) seconds
+Test Suite 'LiveToolTests' started at 2026-12-09 11:05:06.618.
+Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' started.
+    t =     0.01s Start Test at 2026-12-09 11:05:06.627
+    t =     0.18s Set Up
+    t =     0.19s Open com.tenzy.toolkit
+    t =     0.19s     Launch com.tenzy.toolkit
+    t =     0.19s         Terminate com.tenzy.toolkit:27008
+2026-12-09 11:05:08.471 xcodebuild[3029:15704] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 11:05:08.471 xcodebuild[3029:15704] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.80s         Setting up automation session
+    t =    11.04s         Wait for com.tenzy.toolkit to idle
+<unknown>:0: warning: -[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing] :     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    15.84s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    19.85s Get number of matches for: Descendants matching type Any
+    t =    20.06s Terminate com.tenzy.toolkit:32518
+    t =    21.07s Open com.tenzy.toolkit
+    t =    21.07s     Launch com.tenzy.toolkit
+2026-12-09 11:05:27.714 xcodebuild[3029:15704] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 11:05:27.714 xcodebuild[3029:15704] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    22.22s         Setting up automation session
+    t =    30.85s         Wait for com.tenzy.toolkit to idle
+    t =    35.75s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    39.76s Get number of matches for: Descendants matching type Any
+    t =    40.41s Terminate com.tenzy.toolkit:33475
+    t =    41.45s Open com.tenzy.toolkit
+    t =    41.45s     Launch com.tenzy.toolkit
+2026-12-09 11:05:48.076 xcodebuild[3029:15704] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 11:05:48.077 xcodebuild[3029:15704] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    42.67s         Setting up automation session
+    t =    52.26s         Wait for com.tenzy.toolkit to idle
+    t =    56.08s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    60.09s Get number of matches for: Descendants matching type Any
+    t =    60.51s Terminate com.tenzy.toolkit:34345
+    t =    62.56s Open com.tenzy.toolkit
+    t =    62.56s     Launch com.tenzy.toolkit
+2026-12-09 11:06:09.196 xcodebuild[3029:15704] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 11:06:09.196 xcodebuild[3029:15704] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    67.56s         Setting up automation session
