@@ -1,4 +1,1 @@
 Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages3]' started.
-<unknown>:0: error: -[HandyToolsUITests.ResultPageTests testFlowResultPages3] : Failed to get matching snapshots: Timed out while evaluating UI query.
-Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages3]' failed (785.187 seconds).
-Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages4]' started.
