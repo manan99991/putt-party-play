@@ -1,40 +1,40 @@
-    t =    20.48s     Launch com.tenzy.toolkit
-2026-12-09 10:00:35.652 xcodebuild[2650:13542] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-09 10:00:35.652 xcodebuild[2650:13542] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    21.27s         Setting up automation session
-    t =    28.41s         Wait for com.tenzy.toolkit to idle
-    t =    32.87s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    36.87s Get number of matches for: Descendants matching type Any
-    t =    37.36s Terminate com.tenzy.toolkit:39992
-    t =    38.41s Open com.tenzy.toolkit
-    t =    38.41s     Launch com.tenzy.toolkit
-2026-12-09 10:00:53.590 xcodebuild[2650:13542] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-09 10:00:53.591 xcodebuild[2650:13542] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    38.85s         Setting up automation session
-    t =    47.48s         Wait for com.tenzy.toolkit to idle
-    t =    51.12s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    55.13s Get number of matches for: Descendants matching type Any
-    t =    55.57s Terminate com.tenzy.toolkit:40700
-    t =    56.62s Open com.tenzy.toolkit
-    t =    56.62s     Launch com.tenzy.toolkit
-2026-12-09 10:01:11.793 xcodebuild[2650:13542] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-09 10:01:11.793 xcodebuild[2650:13542] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    57.27s         Setting up automation session
-    t =    66.35s         Wait for com.tenzy.toolkit to idle
-    t =    70.50s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    74.51s Get number of matches for: Descendants matching type Any
-    t =    74.74s Terminate com.tenzy.toolkit:41385
-    t =    75.78s Open com.tenzy.toolkit
-    t =    75.78s     Launch com.tenzy.toolkit
-2026-12-09 10:01:30.996 xcodebuild[2650:13542] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-09 10:01:30.997 xcodebuild[2650:13542] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    76.49s         Setting up automation session
-    t =    85.03s         Wait for com.tenzy.toolkit to idle
-    t =    90.06s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    94.07s Get number of matches for: Descendants matching type Any
-    t =    95.43s Terminate com.tenzy.toolkit:42043
-    t =    96.50s Open com.tenzy.toolkit
-    t =    96.50s     Launch com.tenzy.toolkit
-2026-12-09 10:01:51.671 xcodebuild[2650:13542] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-09 10:01:51.672 xcodebuild[2650:13542] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    99.09s         Setting up automation session
+    t =   217.93s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   217.93s         Checking existence of `"trailer-result" Any`
+    t =   218.00s         Capturing element debug description
+    t =   218.93s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   218.93s         Checking existence of `"trailer-result" Any`
+    t =   219.08s         Capturing element debug description
+    t =   219.93s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   219.93s         Checking existence of `"trailer-result" Any`
+    t =   220.03s         Capturing element debug description
+    t =   221.01s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   221.01s         Checking existence of `"trailer-result" Any`
+    t =   221.10s         Capturing element debug description
+    t =   221.94s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   221.94s         Checking existence of `"trailer-result" Any`
+    t =   222.06s         Capturing element debug description
+    t =   222.98s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   222.98s         Checking existence of `"trailer-result" Any`
+    t =   223.16s         Capturing element debug description
+    t =   223.93s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   223.93s         Checking existence of `"trailer-result" Any`
+    t =   224.03s         Capturing element debug description
+    t =   224.04s     Checking existence of `"trailer-result" Any`
+    t =   224.14s Collecting debug information to assist test failure triage
+    t =   224.15s     Requesting snapshot of accessibility hierarchy for app with pid 12742
+    t =   224.23s Checking existence of `"trailer-result" Any`
+    t =   224.37s Checking existence of `"trailer-stage" StaticText`
+    t =   224.40s Find the "trailer-stage" StaticText
+    t =   224.47s Waiting 15.0s for "trailer-result" Any to exist
+    t =   225.52s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   225.52s         Checking existence of `"trailer-result" Any`
+    t =   225.62s         Capturing element debug description
+    t =   226.47s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   226.47s         Checking existence of `"trailer-result" Any`
+    t =   226.58s         Capturing element debug description
+    t =   227.52s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   227.52s         Checking existence of `"trailer-result" Any`
+    t =   227.63s         Capturing element debug description
+    t =   228.47s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   228.48s         Checking existence of `"trailer-result" Any`
+    t =   228.60s         Capturing element debug description
