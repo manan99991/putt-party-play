@@ -1,40 +1,40 @@
-    t =    98.68s         Checking existence of `"$64" StaticText`
-    t =    98.72s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testTableResultStaysOnScreenThroughTheShareSheet]' passed (99.012 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testTextToolsFinishOnTheTextScreen]' started.
-    t =     0.00s Start Test at 2026-12-07 10:59:41.860
-    t =     0.03s Set Up
-    t =     0.03s Open com.tenzy.toolkit
-    t =     0.03s     Launch com.tenzy.toolkit
-    t =     0.03s         Terminate com.tenzy.toolkit:53361
-2026-12-07 10:59:42.935 xcodebuild[51757:6875596] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 10:59:42.936 xcodebuild[51757:6875596] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     1.29s         Setting up automation session
-    t =     4.34s         Wait for com.tenzy.toolkit to idle
-    t =     6.45s Waiting 60.0s for "text-finish" Any to exist
-    t =     7.50s     Checking `Expect predicate `existsNoRetry == 1` for object "text-finish" Any`
-    t =     7.50s         Checking existence of `"text-finish" Any`
-    t =     7.58s Checking existence of `"text-shorter" Any`
-    t =     7.61s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testTextToolsFinishOnTheTextScreen]' passed (7.838 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testVideoToolsCheckTheirPromiseOnTheFile]' started.
-    t =     0.00s Start Test at 2026-12-07 10:59:49.699
-    t =     0.03s Set Up
-    t =     0.03s Open com.tenzy.toolkit
-    t =     0.03s     Launch com.tenzy.toolkit
-    t =     0.03s         Terminate com.tenzy.toolkit:53583
-2026-12-07 10:59:50.736 xcodebuild[51757:6875596] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 10:59:50.736 xcodebuild[51757:6875596] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     1.25s         Setting up automation session
-    t =     4.23s         Wait for com.tenzy.toolkit to idle
-    t =     6.33s Waiting 120.0s for "video-speed-check" Any to exist
-<unknown>:0: warning: -[HandyToolsUITests.PromiseTests testVideoToolsCheckTheirPromiseOnTheFile] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
-    t =     7.40s     Checking `Expect predicate `existsNoRetry == 1` for object "video-speed-check" Any`
-    t =     7.40s         Checking existence of `"video-speed-check" Any`
-    t =     7.47s Find the "video-speed-check" Any
-    t =     7.50s Terminate com.tenzy.toolkit:53614
-    t =     8.57s Open com.tenzy.toolkit
-    t =     8.57s     Launch com.tenzy.toolkit
-2026-12-07 10:59:58.288 xcodebuild[51757:6875596] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-07 10:59:58.288 xcodebuild[51757:6875596] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     8.80s         Setting up automation session
+    t =    12.63s         Setting up automation session
+    t =    12.86s         Wait for com.tenzy.toolkit to idle
+    t =    13.88s Waiting 15.0s for "Good day" Button to exist
+    t =    14.94s     Checking `Expect predicate `existsNoRetry == 1` for object "Good day" Button`
+    t =    14.94s         Checking existence of `"Good day" Button`
+    t =    15.21s Tap "Good day" Button
+    t =    15.21s     Wait for com.tenzy.toolkit to idle
+    t =    15.24s     Find the "Good day" Button
+    t =    15.26s     Check for interrupting elements affecting "Good day" Button
+    t =    15.38s     Synthesize event
+    t =    15.78s     Wait for com.tenzy.toolkit to idle
+    t =    15.82s Waiting 5.0s for "day-record-why" Button to exist
+    t =    16.86s     Checking `Expect predicate `existsNoRetry == 1` for object "day-record-why" Button`
+    t =    16.86s         Checking existence of `"day-record-why" Button`
+    t =    16.89s Checking existence of `"day-done" Button`
+    t =    16.93s Checking existence of `"Saved — a good day" StaticText`
+    t =    16.96s Tap "day-flip" Button
+    t =    16.97s     Wait for com.tenzy.toolkit to idle
+    t =    16.97s     Find the "day-flip" Button
+    t =    17.01s     Check for interrupting elements affecting "day-flip" Button
+    t =    17.05s     Synthesize event
+    t =    17.34s     Wait for com.tenzy.toolkit to idle
+    t =    17.35s Waiting 5.0s for "Saved — a hard day" StaticText to exist
+    t =    18.39s     Checking `Expect predicate `existsNoRetry == 1` for object "Saved — a hard day" StaticText`
+    t =    18.39s         Checking existence of `"Saved — a hard day" StaticText`
+    t =    18.42s Tap "day-done" Button
+    t =    18.42s     Wait for com.tenzy.toolkit to idle
+    t =    18.42s     Find the "day-done" Button
+    t =    18.45s     Check for interrupting elements affecting "day-done" Button
+    t =    18.48s     Synthesize event
+    t =    18.78s     Wait for com.tenzy.toolkit to idle
+    t =    18.79s Waiting 5.0s for "Good day" Button to exist
+    t =    19.82s     Checking `Expect predicate `existsNoRetry == 1` for object "Good day" Button`
+    t =    19.82s         Checking existence of `"Good day" Button`
+    t =    19.85s Terminate com.tenzy.toolkit:17412
+    t =    20.86s Open com.tenzy.toolkit
+    t =    20.86s     Launch com.tenzy.toolkit
+2026-12-09 02:44:09.994 xcodebuild[4625:20354] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 02:44:09.994 xcodebuild[4625:20354] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    22.28s         Setting up automation session

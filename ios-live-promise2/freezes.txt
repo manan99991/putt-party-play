@@ -1,2 +1,0 @@
-SLOW| main thread busy at 10:50:51 (sample 1): 74% busy in: closure #1 in TenzyApp.body.getter | ThemeManager.current.getter | closure #2 in StoreManager.().init() | StoreManager.load()
-SLOW| main thread busy at 10:56:18 (sample 3): 65% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:)
