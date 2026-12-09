@@ -1,40 +1,40 @@
-    t =    44.83s     Wait for com.tenzy.toolkit to idle
-    t =    44.83s     Find the Any (First Match)
-    t =    44.91s     Check for interrupting elements affecting "guide-tool-sticker" Button
-    t =    45.03s     Synthesize event
-    t =    45.35s     Wait for com.tenzy.toolkit to idle
-    t =    51.71s Checking existence of `Button (First Match)`
-    t =    51.78s Find the Button (First Match)
-    t =    51.91s Tap "BackButton" Button
-    t =    51.91s     Wait for com.tenzy.toolkit to idle
-    t =    51.97s     Find the "BackButton" Button
-    t =    52.05s     Check for interrupting elements affecting "BackButton" Button
-    t =    52.20s     Synthesize event
-    t =    52.56s     Wait for com.tenzy.toolkit to idle
-    t =    53.94s Checking existence of `Button (First Match)`
-    t =    53.97s Find the Button (First Match)
-    t =    54.01s Tap "BackButton" Button
-    t =    54.01s     Wait for com.tenzy.toolkit to idle
-    t =    54.02s     Find the "BackButton" Button
-    t =    54.04s     Check for interrupting elements affecting "BackButton" Button
-    t =    54.12s     Synthesize event
-    t =    54.46s     Wait for com.tenzy.toolkit to idle
-    t =    55.82s Find the "goal-share" Any
-    t =    56.01s Waiting 10.0s for "goal-share" Button to exist
-    t =    57.04s     Checking `Expect predicate `existsNoRetry == 1` for object "goal-share" Button`
-    t =    57.04s         Checking existence of `"goal-share" Button`
-    t =    57.21s Tap "goal-share" Button
-    t =    57.21s     Wait for com.tenzy.toolkit to idle
-    t =    57.21s     Find the "goal-share" Button
-    t =    57.36s     Check for interrupting elements affecting "goal-share" Button
-    t =    57.45s     Synthesize event
-    t =    57.76s     Wait for com.tenzy.toolkit to idle
-    t =    61.13s Waiting 8.0s for Any (First Match) to exist
-    t =    62.16s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =    62.16s         Checking existence of `Any (First Match)`
-    t =    62.24s Tap Any (First Match)
-    t =    62.24s     Wait for com.tenzy.toolkit to idle
-    t =    62.24s     Find the Any (First Match)
-    t =    62.38s     Check for interrupting elements affecting "guide-tool-scrub" Button
-    t =    62.52s     Synthesize event
-    t =    62.83s     Wait for com.tenzy.toolkit to idle
+2026-12-09 02:43:43.035288+0000 HandyTools[9156:32390] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 02:43:43.036146+0000 HandyTools[9156:32390] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 02:43:43.119955+0000 HandyTools[9156:32390] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 02:43:43.120449+0000 HandyTools[9156:32390] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 02:43:43.246786+0000 HandyTools[9156:32390] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 02:43:43.246972+0000 HandyTools[9156:32390] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 02:43:43.259914+0000 HandyTools[9156:32390] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 02:43:43.260022+0000 HandyTools[9156:32390] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 02:43:43.306060+0000 HandyTools[9156:32390] [Invalid Configuration] No image named 'bg_daydiary-record_midnight_dark_page' found in asset catalog for /Users/runner/Library/Developer/CoreSimulator/Devices/D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34/data/Containers/Bundle/Application/1CEE546C-2AD1-4E1D-BF65-451373A9C815/HandyTools.app
+2026-12-09 02:43:43.311805+0000 HandyTools[9156:32390] [Invalid Configuration] No image named 'bg_daydiary-record_midnight_dark_page' found in asset catalog for /Users/runner/Library/Developer/CoreSimulator/Devices/D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34/data/Containers/Bundle/Application/1CEE546C-2AD1-4E1D-BF65-451373A9C815/HandyTools.app
+2026-12-09 02:43:43.434630+0000 HandyTools[9156:32390] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 02:43:43.434803+0000 HandyTools[9156:32390] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 02:43:43.444785+0000 HandyTools[9156:32390] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 02:43:43.444899+0000 HandyTools[9156:32390] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 02:43:43.569570+0000 HandyTools[9156:32390] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 02:43:43.569738+0000 HandyTools[9156:32390] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 02:43:43.589105+0000 HandyTools[9156:32390] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 02:43:43.589247+0000 HandyTools[9156:32390] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 02:43:43.689158+0000 HandyTools[9156:32390] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-09 02:43:43.733628+0000 HandyTools[9156:32390] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-09 02:43:43.753474+0000 HandyTools[9156:32390] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 02:43:43.753606+0000 HandyTools[9156:32390] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 02:43:43.769686+0000 HandyTools[9156:32390] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 02:43:43.769817+0000 HandyTools[9156:32390] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 02:43:43.773686+0000 HandyTools[9156:32390] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-09 02:43:43.799654+0000 HandyTools[9156:32390] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-09 02:43:43.825938+0000 HandyTools[9156:32390] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-09 02:43:43.856796+0000 HandyTools[9156:32390] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 02:43:43.856941+0000 HandyTools[9156:32390] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 02:43:43.866526+0000 HandyTools[9156:32390] [API] cannot add handler to 0 from 0 - dropping
+2026-12-09 02:43:43.866646+0000 HandyTools[9156:32390] [API] cannot add handler to 0 from 0 - dropping
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (2.420 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.038 seconds).
+Test Suite 'AlertOpensPageTests' passed at 2026-12-09 02:43:43.917.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 18.646 (18.671) seconds
+Test Suite 'Animate3DTests' started at 2026-12-09 02:43:43.918.
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
+2026-12-09 02:43:52.685391+0000 HandyTools[9156:36471] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-09 02:43:52.753049+0000 HandyTools[9156:36471] [] (Fig) signalled err=-12900 at <>:2705
