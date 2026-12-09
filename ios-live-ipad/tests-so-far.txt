@@ -21,3 +21,4 @@ Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' sta
 <unknown>:0: error: -[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender] : Failed to synthesize event: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: TextField, {{29.5, 70.0}, {419.5, 10.0}}, identifier: 'describe-field', placeholderValue: 'Say what you need…', value: Say what you need…
 Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' failed (67.574 seconds).
 Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' started.
+Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (59.902 seconds).
