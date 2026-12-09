@@ -1,40 +1,40 @@
-    t =    27.06s     Wait for com.tenzy.toolkit to idle
-    t =    27.07s     Find the "trailer-make" Button
-    t =    27.10s     Check for interrupting elements affecting "trailer-make" Button
-    t =    27.18s     Synthesize event
-    t =    27.63s     Wait for com.tenzy.toolkit to idle
-    t =    27.72s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|0 s and still waiting
-    t =    37.99s Checking existence of `"trailer-result" Any`
-    t =    48.33s Checking existence of `"trailer-result" Any`
-    t =    58.50s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|30 s and still waiting
-    t =    68.70s Checking existence of `"trailer-result" Any`
-    t =    78.80s Checking existence of `"trailer-result" Any`
-    t =    89.25s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|61 s and still waiting
-    t =    99.44s Checking existence of `"trailer-result" Any`
-    t =   109.60s Checking existence of `"trailer-result" Any`
-    t =   119.68s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|92 s and still waiting
-    t =   129.95s Checking existence of `"trailer-result" Any`
-    t =   140.14s Checking existence of `"trailer-result" Any`
-    t =   150.28s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|122 s and still waiting
-    t =   160.45s Checking existence of `"trailer-result" Any`
-    t =   170.54s Checking existence of `"trailer-result" Any`
-    t =   180.77s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|153 s and still waiting
-    t =   190.92s Checking existence of `"trailer-result" Any`
-    t =   201.04s Checking existence of `"trailer-result" Any`
-    t =   211.19s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|183 s and still waiting
-    t =   221.39s Checking existence of `"trailer-result" Any`
-    t =   231.55s Checking existence of `"trailer-result" Any`
-    t =   241.70s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|214 s and still waiting
-    t =   252.04s Checking existence of `"trailer-result" Any`
-    t =   262.24s Checking existence of `"trailer-result" Any`
-    t =   272.43s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|244 s and still waiting
-    t =   282.62s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|124 s and still waiting
+    t =   230.05s Checking existence of `"studio-post" Any`
+    t =   240.39s Checking existence of `"studio-post" Any`
+    t =   250.82s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|156 s and still waiting
+    t =   261.34s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|found after 166 s
+    t =   261.47s Checking existence of `"video-finish" Any`
+    t =   261.59s Waiting 4.0s for "post-tiktok" Button to exist
+    t =   262.64s     Checking `Expect predicate `existsNoRetry == 1` for object "post-tiktok" Button`
+    t =   262.65s         Checking existence of `"post-tiktok" Button`
+    t =   262.81s Checking existence of `"post-tiktok" Button`
+    t =   262.91s Checking existence of `"post-tiktok" Button`
+    t =   263.02s Find the "post-tiktok" Button
+    t =   264.14s Tap "post-tiktok" Button
+    t =   264.14s     Wait for com.tenzy.toolkit to idle
+    t =   264.15s     Find the "post-tiktok" Button
+    t =   264.24s     Check for interrupting elements affecting "post-tiktok" Button
+    t =   264.39s     Synthesize event
+    t =   264.74s     Wait for com.tenzy.toolkit to idle
+    t =   264.83s Checking existence of `"post-open" Button`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
+    t =   274.94s Checking existence of `"post-open" Button`
+<unknown>:0: warning: -[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|found after 10 s
+    t =   275.35s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]' passed (278.548 seconds).
+Test Suite 'CameraButtonTests' failed at 2026-12-09 07:28:57.969.
+	 Executed 17 tests, with 1 failure (0 unexpected) in 1279.705 (1279.760) seconds
+Test Suite 'LiveToolTests' started at 2026-12-09 07:28:57.974.
+Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' started.
+    t =     0.00s Start Test at 2026-12-09 07:28:57.975
+    t =     0.17s Set Up
+    t =     0.18s Open com.tenzy.toolkit
+    t =     0.18s     Launch com.tenzy.toolkit
+    t =     0.18s         Terminate com.tenzy.toolkit:31760
+2026-12-09 07:29:01.841 xcodebuild[3895:18103] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 07:29:01.842 xcodebuild[3895:18103] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     5.59s         Setting up automation session
+    t =    15.46s         Wait for com.tenzy.toolkit to idle
