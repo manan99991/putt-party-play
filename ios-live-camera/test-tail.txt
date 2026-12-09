@@ -1,40 +1,40 @@
-    t =    55.81s     Wait for com.tenzy.toolkit to idle
-    t =    55.88s Waiting 30.0s for "trailer-make" Button to exist
-    t =    56.96s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-make" Button`
-    t =    56.96s         Checking existence of `"trailer-make" Button`
-    t =    57.01s Checking existence of `"trailer-make" Button`
-    t =    57.04s Find the "trailer-make" Button
-    t =    58.12s Tap "trailer-make" Button
-    t =    58.13s     Wait for com.tenzy.toolkit to idle
-    t =    58.14s     Find the "trailer-make" Button
-    t =    58.19s     Check for interrupting elements affecting "trailer-make" Button
-    t =    58.23s     Synthesize event
-    t =    58.74s     Wait for com.tenzy.toolkit to idle
-    t =    58.80s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|0 s and still waiting
-    t =    69.19s Checking existence of `"trailer-result" Any`
-    t =    79.39s Checking existence of `"trailer-result" Any`
-    t =    89.79s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|31 s and still waiting
-    t =    99.94s Checking existence of `"trailer-result" Any`
-    t =   110.20s Checking existence of `"trailer-result" Any`
-    t =   121.35s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|62 s and still waiting
-    t =   131.58s Checking existence of `"trailer-result" Any`
-    t =   141.84s Checking existence of `"trailer-result" Any`
-    t =   152.06s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|93 s and still waiting
-    t =   162.30s Checking existence of `"trailer-result" Any`
-    t =   172.48s Checking existence of `"trailer-result" Any`
-    t =   182.64s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|124 s and still waiting
-    t =   192.83s Checking existence of `"trailer-result" Any`
-    t =   203.09s Checking existence of `"trailer-result" Any`
-    t =   213.29s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|154 s and still waiting
-    t =   223.46s Checking existence of `"trailer-result" Any`
-    t =   233.67s Checking existence of `"trailer-result" Any`
-    t =   243.87s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|185 s and still waiting
-    t =   254.05s Checking existence of `"trailer-result" Any`
-    t =   264.24s Checking existence of `"trailer-result" Any`
+    t =    28.20s Checking existence of `"post-open" Button`
+    t =    30.26s Checking existence of `"post-open" Button`
+    t =    32.33s Checking existence of `"post-open" Button`
+    t =    34.38s Checking existence of `"post-open" Button`
+    t =    36.48s Checking existence of `"post-open" Button`
+    t =    38.59s Checking existence of `"post-open" Button`
+    t =    40.64s Checking existence of `"post-open" Button`
+    t =    40.91s Checking existence of `"post-make" Button`
+    t =    41.02s Find the "post-open" Button
+    t =    41.05s Checking existence of `"post-show-stories" Button`
+    t =    41.13s Tap "post-show-stories" Button
+    t =    41.13s     Wait for com.tenzy.toolkit to idle
+    t =    41.13s     Find the "post-show-stories" Button
+<unknown>:0: warning: -[HandyToolsUITests.CameraButtonTests testPostAVideoGoesStraightToThePlatformPicked] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
+    t =    41.28s     Check for interrupting elements affecting "post-show-stories" Button
+    t =    42.56s     Synthesize event
+    t =    42.99s     Wait for com.tenzy.toolkit to idle
+    t =    43.19s Checking existence of `"post-open" Button`
+    t =    43.25s Find the "post-open" Button
+    t =    43.29s Checking existence of `"post-cover" Any`
+    t =    43.40s Checking existence of `"post-cover-1" Button`
+    t =    43.48s Tap "post-cover-1" Button
+    t =    43.48s     Wait for com.tenzy.toolkit to idle
+    t =    43.49s     Find the "post-cover-1" Button
+    t =    43.56s     Check for interrupting elements affecting "post-cover-1" Button
+    t =    43.63s     Synthesize event
+    t =    43.94s     Wait for com.tenzy.toolkit to idle
+    t =    43.94s Checking existence of `"post-open" Button`
+    t =    44.01s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testPostAVideoGoesStraightToThePlatformPicked]' passed (44.447 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPostItRecordsAClip]' started.
+    t =     0.00s Start Test at 2026-12-09 08:42:07.985
+    t =     0.04s Set Up
+    t =     0.05s Open com.tenzy.toolkit
+    t =     0.05s     Launch com.tenzy.toolkit
+    t =     0.05s         Terminate com.tenzy.toolkit:41482
+2026-12-09 08:42:09.115 xcodebuild[2873:15099] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 08:42:09.115 xcodebuild[2873:15099] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.93s         Setting up automation session
+    t =     9.31s         Wait for com.tenzy.toolkit to idle
