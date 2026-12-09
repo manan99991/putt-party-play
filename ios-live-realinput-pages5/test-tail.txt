@@ -1,40 +1,40 @@
-    t =  1092.74s Waiting 10.0s for "BackButton" Button to not exist
-    t =  1093.80s     Checking `Expect predicate `existsNoRetry == 0` for object "BackButton" Button`
-    t =  1093.80s         Checking existence of `"BackButton" Button`
-    t =  1093.85s Waiting 10.0s for Any (First Match) to exist
-    t =  1094.89s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =  1094.89s         Checking existence of `Any (First Match)`
-RESULTPAGE invoice: ok — 0 share button(s), 68s
-    t =  1094.92s Terminate com.tenzy.toolkit:69202
-    t =  1095.95s Open com.tenzy.toolkit
-    t =  1095.95s     Launch com.tenzy.toolkit
-2026-12-08 10:41:29.484 xcodebuild[3026:15227] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-08 10:41:29.485 xcodebuild[3026:15227] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =  1098.72s         Setting up automation session
-    t =  1107.02s         Wait for com.tenzy.toolkit to idle
-    t =  1111.25s Wait for com.tenzy.toolkit to become Running Foreground
-    t =  1113.25s Checking existence of `"Allow" Button`
-    t =  1113.30s Checking existence of `"OK" Button`
-    t =  1113.34s Checking existence of `"Allow Full Access" Button`
-    t =  1113.37s Checking existence of `"Allow While Using App" Button`
-    t =  1115.42s Checking existence of `"Allow" Button`
-    t =  1115.48s Checking existence of `"OK" Button`
-    t =  1115.51s Checking existence of `"Allow Full Access" Button`
-    t =  1115.55s Checking existence of `"Allow While Using App" Button`
-    t =  1117.59s Checking existence of `"Allow" Button`
-    t =  1117.64s Checking existence of `"OK" Button`
-    t =  1117.68s Checking existence of `"Allow Full Access" Button`
-    t =  1117.73s Checking existence of `"Allow While Using App" Button`
-    t =  1119.80s Checking existence of `"Allow" Button`
-    t =  1119.84s Checking existence of `"OK" Button`
-    t =  1119.89s Checking existence of `"Allow Full Access" Button`
-    t =  1119.95s Checking existence of `"Allow While Using App" Button`
-    t =  1122.01s Checking existence of `"Allow" Button`
-    t =  1122.06s Checking existence of `"OK" Button`
-    t =  1122.11s Checking existence of `"Allow Full Access" Button`
-    t =  1122.14s Checking existence of `"Allow While Using App" Button`
-    t =  1124.19s Checking existence of `"Allow" Button`
-    t =  1124.24s Checking existence of `"OK" Button`
-    t =  1124.29s Checking existence of `"Allow Full Access" Button`
-    t =  1124.35s Checking existence of `"Allow While Using App" Button`
-    t =  1127.44s Find the Target Application 'com.tenzy.toolkit'
+    t =   301.87s         Find the "BackButton" Button
+    t =   302.18s     Wait for com.tenzy.toolkit to idle
+    t =   304.39s Checking existence of `"Leave" Button`
+    t =   304.58s Checking existence of `"Leave" Button`
+    t =   304.65s Checking existence of `"Discard" Button`
+    t =   304.71s Checking existence of `"Discard" Button`
+    t =   304.78s Checking existence of `"Close" Button`
+    t =   304.84s Checking existence of `"Close" Button`
+    t =   304.89s Checking existence of `"Don't Save" Button`
+    t =   304.96s Checking existence of `"Don't Save" Button`
+    t =   305.06s Waiting 10.0s for "BackButton" Button to not exist
+    t =   306.12s     Checking `Expect predicate `existsNoRetry == 0` for object "BackButton" Button`
+    t =   306.12s         Checking existence of `"BackButton" Button`
+    t =   307.15s Waiting 10.0s for Any (First Match) to exist
+    t =   308.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   308.20s         Checking existence of `Any (First Match)`
+RESULTPAGE faceemoji: ok — 0 share button(s), 80s
+    t =   308.23s Terminate com.tenzy.toolkit:8950
+    t =   309.37s Open com.tenzy.toolkit
+    t =   309.37s     Launch com.tenzy.toolkit
+2026-12-09 13:59:53.822 xcodebuild[2481:13667] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 13:59:53.823 xcodebuild[2481:13667] [MT] IDELaunchParametersSnapshot: no debugger version
+<unknown>:0: error: -[HandyToolsUITests.ResultPageTests testToolPages3] : Application 'com.tenzy.toolkit' does not have a process ID
+    t =   500.76s Tear Down
+Test Case '-[HandyToolsUITests.ResultPageTests testToolPages3]' failed (502.840 seconds).
+Test Case '-[HandyToolsUITests.ResultPageTests testToolPages4]' started.
+    t =     0.00s Start Test at 2026-12-09 14:03:07.180
+    t =     0.14s Set Up
+    t =     0.14s         Open com.tenzy.toolkit
+    t =     0.15s             Launch com.tenzy.toolkit
+    t =     0.15s                 Terminate com.tenzy.toolkit:9420
+2026-12-09 14:03:12.004 xcodebuild[2481:13667] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 14:03:12.011 xcodebuild[2481:13667] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    10.91s                 Setting up automation session
+    t =    19.98s                 Wait for com.tenzy.toolkit to idle
+    t =    25.94s         Wait for com.tenzy.toolkit to become Running Foreground
+    t =    27.95s         Checking existence of `"Allow" Button`
+    t =    28.10s         Checking existence of `"OK" Button`
+    t =    28.16s         Checking existence of `"Allow Full Access" Button`
+    t =    28.20s         Checking existence of `"Allow While Using App" Button`

@@ -1,3 +1,4 @@
 Test Case '-[HandyToolsUITests.ResultPageTests testToolPages3]' started.
-Test Case '-[HandyToolsUITests.ResultPageTests testToolPages3]' passed (1227.878 seconds).
+<unknown>:0: error: -[HandyToolsUITests.ResultPageTests testToolPages3] : Application 'com.tenzy.toolkit' does not have a process ID
+Test Case '-[HandyToolsUITests.ResultPageTests testToolPages3]' failed (502.840 seconds).
 Test Case '-[HandyToolsUITests.ResultPageTests testToolPages4]' started.
