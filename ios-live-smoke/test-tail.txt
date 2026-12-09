@@ -1,40 +1,6 @@
-2026-12-09 10:04:18.512 xcodebuild[2919:15297] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     4.33s             Setting up automation session
-    t =    16.26s             Wait for com.tenzy.toolkit to idle
-    t =    21.70s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =    21.70s     Waiting 10.0s for TextField (First Match) to exist
-    t =    22.78s         Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
-    t =    22.79s             Checking existence of `TextField (First Match)`
-    t =    23.15s     Tap TextField (First Match)
-    t =    23.15s         Wait for com.tenzy.toolkit to idle
-    t =    23.23s         Find the TextField (First Match)
-    t =    23.38s         Check for interrupting elements affecting "describe-field" TextField
-    t =    23.54s         Synthesize event
-    t =    24.07s         Wait for com.tenzy.toolkit to idle
-    t =    29.84s     Find the "describe-field" TextField
-    t =    30.42s     Type 'pdf' into "describe-field" TextField
-    t =    30.42s         Wait for com.tenzy.toolkit to idle
-    t =    30.42s         Find the "describe-field" TextField
-    t =    30.52s         Check for interrupting elements affecting "describe-field" TextField
-    t =    30.68s         Synthesize event
-    t =    30.96s         Wait for com.tenzy.toolkit to idle
-    t =    31.14s     Terminate com.tenzy.toolkit:51973
-    t =    41.17s Tear Down
-Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (51.737 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' started.
-    t =     0.00s Start Test at 2026-12-09 10:05:09.797
-    t =     0.07s Set Up
-    t =     0.08s     Open com.tenzy.toolkit
-    t =     0.08s         Launch com.tenzy.toolkit
-2026-12-09 10:05:10.454 xcodebuild[2919:15297] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-09 10:05:10.454 xcodebuild[2919:15297] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    12.66s             Setting up automation session
-    t =    16.51s             Wait for com.tenzy.toolkit to idle
-    t =    21.26s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =    21.26s     Get number of matches for: Descendants matching type Any
-    t =    21.90s     Terminate com.tenzy.toolkit:52335
-    t =    23.91s     Open com.tenzy.toolkit
-    t =    23.91s         Launch com.tenzy.toolkit
-2026-12-09 10:05:34.149 xcodebuild[2919:15297] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-09 10:05:34.149 xcodebuild[2919:15297] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    29.01s             Setting up automation session
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.2-arm64-x86_64.xctestrun -destination id=D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34 "-only-testing:HandyToolsUITests/ToolSmokeTests/testEveryToolOpensWithoutCrashingPart8" -resultBundlePath TestResults.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
+
