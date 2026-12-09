@@ -1,40 +1,40 @@
-    t =     0.06s     Open com.tenzy.toolkit
-    t =     0.06s         Launch com.tenzy.toolkit
-2026-12-09 06:33:10.052 xcodebuild[3033:15200] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-09 06:33:10.052 xcodebuild[3033:15200] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     3.83s             Setting up automation session
-    t =    11.29s             Wait for com.tenzy.toolkit to idle
-<unknown>:0: warning: -[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender] : Update the Info.plist: 1) `UIRequiresFullScreen` will soon be ignored. 2) Support for all orientations will soon be required.
-    t =    15.72s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =    15.73s     Get number of matches for: Descendants matching type Any
-    t =    16.28s     Terminate com.tenzy.toolkit:48286
-    t =    20.30s     Open com.tenzy.toolkit
-    t =    20.30s         Launch com.tenzy.toolkit
-2026-12-09 06:33:30.168 xcodebuild[3033:15200] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-09 06:33:30.168 xcodebuild[3033:15200] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    33.78s             Setting up automation session
-    t =    42.74s             Wait for com.tenzy.toolkit to idle
-    t =    47.76s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =    47.76s     Get number of matches for: Descendants matching type Any
-    t =    48.62s     Terminate com.tenzy.toolkit:48349
-    t =    49.63s Tear Down
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (49.970 seconds).
-Test Suite 'ToolSmokeTests' failed at 2026-12-09 06:33:59.826.
-	 Executed 11 tests, with 1 failure (0 unexpected) in 1717.554 (1717.713) seconds
-Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-09 06:33:59.832.
-	 Executed 11 tests, with 1 failure (0 unexpected) in 1717.554 (1717.719) seconds
-Test Suite 'Selected tests' failed at 2026-12-09 06:33:59.833.
-	 Executed 11 tests, with 1 failure (0 unexpected) in 1717.554 (1717.720) seconds
-2026-12-09 06:34:53.080 xcodebuild[3033:15200] [MT] IDETestOperationsObserverDebug: 1809.290 elapsed -- Testing started completed.
-2026-12-09 06:34:53.081 xcodebuild[3033:15200] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-09 06:34:53.081 xcodebuild[3033:15200] [MT] IDETestOperationsObserverDebug: 1809.290 sec, +1809.290 sec -- end
-
-Test session results, code coverage, and logs:
+Writing result bundle at path:
 	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
 
-Failing tests:
-	ToolSmokeTests.testEveryToolOpensWithoutCrashingPart5()
-
-** TEST EXECUTE FAILED **
-
-Testing started
+2026-12-09 06:44:11.758448+0000 HandyToolsUITests-Runner[54997:160965] [Default] Running tests...
+2026-12-09 06:44:12.111976+0000 HandyToolsUITests-Runner[54997:160965] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-09 06:44:27.587.
+Test Suite 'HandyToolsUITests.xctest' started at 2026-12-09 06:44:27.597.
+Test Suite 'ToolSmokeTests' started at 2026-12-09 06:44:27.598.
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' started.
+    t =     0.06s Start Test at 2026-12-09 06:44:27.660
+objc[54997]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.KVnWFe/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x109d84398) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.KVnWFe/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10ac78310). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.59s Set Up
+    t =     1.60s SMOKE comicstrip
+    t =     1.64s     Open com.tenzy.toolkit
+    t =     1.64s         Launch com.tenzy.toolkit
+2026-12-09 06:44:31.456 xcodebuild[53810:157977] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 06:44:31.456 xcodebuild[53810:157977] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    12.09s             Setting up automation session
+    t =    21.31s             Wait for com.tenzy.toolkit to idle
+<unknown>:0: warning: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5] : Update the Info.plist: 1) `UIRequiresFullScreen` will soon be ignored. 2) Support for all orientations will soon be required.
+    t =    25.97s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =    26.97s     Requesting snapshot of accessibility hierarchy for app with pid 56023
+    t =    27.33s     Requesting snapshot of accessibility hierarchy for app with pid 56023
+    t =    27.37s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =    27.37s         Wait for com.tenzy.toolkit to idle
+    t =    27.37s         Find the Target Application 'com.tenzy.toolkit'
+    t =    27.38s         Check for interrupting elements affecting "Tenzy" Application
+    t =    27.47s             Wait for com.apple.springboard to idle
+    t =    27.67s         Synthesize event
+    t =    28.25s         Wait for com.tenzy.toolkit to idle
+    t =    28.83s     Requesting snapshot of accessibility hierarchy for app with pid 56023
+    t =    29.02s     Requesting snapshot of accessibility hierarchy for app with pid 56023
+    t =    29.06s     Terminate com.tenzy.toolkit:56023
+    t =    30.07s SMOKE sticker
+    t =    30.07s     Open com.tenzy.toolkit
+    t =    30.07s         Launch com.tenzy.toolkit
+2026-12-09 06:44:58.348 xcodebuild[53810:157977] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 06:44:58.348 xcodebuild[53810:157977] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    31.47s             Setting up automation session
