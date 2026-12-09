@@ -1,0 +1,1 @@
+SLOW| main thread busy at 14:39:15 (sample 2): 100% busy in: protocol witness for View.body.getter in conformance ChainRunView | ChainRunView.body.getter | ChainRunView.runBody.getter | ScrollView.init(_:content:)
