@@ -1,40 +1,40 @@
-2026-12-09 00:59:15.029644+0000 HandyTools[3446:145087] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 00:59:15.304889+0000 HandyTools[3446:163185] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-09 00:59:15.306170+0000 HandyTools[3446:163185] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-09 00:59:18.005243+0000 HandyTools[3446:163185] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-09 00:59:18.008249+0000 HandyTools[3446:163185] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-09 00:59:19.922429+0000 HandyTools[3446:163185] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-09 00:59:19.930408+0000 HandyTools[3446:163185] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-09 00:59:21.493508+0000 HandyTools[3446:145087] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 00:59:21.618219+0000 HandyTools[3446:145087] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 00:59:21.753961+0000 HandyTools[3446:162876] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 00:59:22.258677+0000 HandyTools[3446:163185] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-09 00:59:22.338445+0000 HandyTools[3446:163185] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-09 00:59:23.267677+0000 HandyTools[3446:162876] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 00:59:23.439369+0000 HandyTools[3446:145087] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 00:59:24.143886+0000 HandyTools[3446:162877] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 00:59:24.226057+0000 HandyTools[3446:162877] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 00:59:29.797651+0000 HandyTools[3446:162877] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 00:59:30.338134+0000 HandyTools[3446:162875] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 00:59:30.520461+0000 HandyTools[3446:145087] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 00:59:33.476983+0000 HandyTools[3446:162876] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 00:59:33.477641+0000 HandyTools[3446:162876] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 00:59:33.479995+0000 HandyTools[3446:162876] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-09 00:59:33.481890+0000 HandyTools[3446:162876] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-09 00:59:33.482106+0000 HandyTools[3446:162876] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-09 00:59:33.482788+0000 HandyTools[3446:162876] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
-2026-12-09 00:59:33.483027+0000 HandyTools[3446:162876] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-09 00:59:33.516515+0000 HandyTools[3446:168996] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
-2026-12-09 00:59:33.608604+0000 HandyTools[3446:162877] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 00:59:41.752913+0000 HandyTools[3446:159777] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 00:59:41.825014+0000 HandyTools[3446:145087] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 00:59:41.924158+0000 HandyTools[3446:162876] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 00:59:43.038212+0000 HandyTools[3446:145087] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 00:59:48.170255+0000 HandyTools[3446:145087] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 00:59:48.240929+0000 HandyTools[3446:145087] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 00:59:48.276869+0000 HandyTools[3446:162877] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 00:59:49.454224+0000 HandyTools[3446:162876] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 00:59:54.514105+0000 HandyTools[3446:162875] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 00:59:54.828535+0000 HandyTools[3446:162875] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 00:59:54.984806+0000 HandyTools[3446:162875] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-09 00:59:56.885538+0000 HandyTools[3446:159777] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+    t =    18.89s     Synthesize event
+    t =    19.21s     Wait for com.tenzy.toolkit to idle
+    t =    19.22s Checking existence of `StaticText (First Match)`
+    t =    21.36s Checking existence of `StaticText (First Match)`
+    t =    23.46s Checking existence of `StaticText (First Match)`
+    t =    23.51s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testPriceCheckReadsAShelfPhoto]' passed (24.076 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPrivacyScrubberTakesAPhoto]' started.
+    t =     0.00s Start Test at 2026-12-09 01:09:49.084
+    t =     0.06s Set Up
+    t =     0.06s Open com.tenzy.toolkit
+    t =     0.06s     Launch com.tenzy.toolkit
+    t =     0.06s         Terminate com.tenzy.toolkit:85855
+2026-12-09 01:09:50.167 xcodebuild[2655:13623] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 01:09:50.168 xcodebuild[2655:13623] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.06s         Setting up automation session
+    t =     9.13s         Wait for com.tenzy.toolkit to idle
+    t =    13.14s Waiting 30.0s for "tool-camera" Button to exist
+    t =    14.19s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-camera" Button`
+    t =    14.20s         Checking existence of `"tool-camera" Button`
+    t =    14.64s Checking existence of `"tool-camera" Button`
+    t =    14.68s Find the "tool-camera" Button
+    t =    15.94s Tap "tool-camera" Button
+    t =    15.94s     Wait for com.tenzy.toolkit to idle
+    t =    15.95s     Find the "tool-camera" Button
+    t =    15.98s     Check for interrupting elements affecting "tool-camera" Button
+    t =    16.04s     Synthesize event
+    t =    16.39s     Wait for com.tenzy.toolkit to idle
+    t =    16.70s Checking existence of `"Choose a different photo or video" Button`
+    t =    16.79s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testPrivacyScrubberTakesAPhoto]' passed (17.208 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testReadyToSendTakesAPhoto]' started.
+    t =     0.00s Start Test at 2026-12-09 01:10:06.292
+    t =     0.03s Set Up
+    t =     0.03s Open com.tenzy.toolkit
+    t =     0.03s     Launch com.tenzy.toolkit
+    t =     0.04s         Terminate com.tenzy.toolkit:86661
+2026-12-09 01:10:07.337 xcodebuild[2655:13623] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 01:10:07.338 xcodebuild[2655:13623] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.25s         Setting up automation session
