@@ -1,40 +1,40 @@
-    t =    21.12s     Find the "trailer-title" TextField
-    t =    21.14s     Check for interrupting elements affecting "trailer-title" TextField
-    t =    21.19s     Synthesize event
-    t =    21.51s     Wait for com.tenzy.toolkit to idle
-    t =    27.03s Type 'The Test
-' into "trailer-title" TextField
-    t =    27.03s     Wait for com.tenzy.toolkit to idle
-    t =    27.09s     Find the "trailer-title" TextField
-    t =    27.34s     Check for interrupting elements affecting "trailer-title" TextField
-    t =    27.52s     Synthesize event
-    t =    27.94s     Wait for com.tenzy.toolkit to idle
-    t =    28.03s Waiting 30.0s for "trailer-make" Button to exist
-    t =    29.05s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-make" Button`
-    t =    29.05s         Checking existence of `"trailer-make" Button`
-    t =    29.17s Checking existence of `"trailer-make" Button`
-    t =    29.23s Find the "trailer-make" Button
-    t =    30.32s Tap "trailer-make" Button
-    t =    30.33s     Wait for com.tenzy.toolkit to idle
-    t =    30.33s     Find the "trailer-make" Button
-    t =    30.38s     Check for interrupting elements affecting "trailer-make" Button
-    t =    30.43s     Synthesize event
-    t =    30.78s     Wait for com.tenzy.toolkit to idle
-    t =    30.89s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|0 s and still waiting
-    t =    41.20s Checking existence of `"trailer-result" Any`
-    t =    51.36s Checking existence of `"trailer-result" Any`
-    t =    63.59s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|32 s and still waiting
-    t =    73.77s Checking existence of `"trailer-result" Any`
-    t =    84.45s Checking existence of `"trailer-result" Any`
-    t =    94.62s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|63 s and still waiting
-    t =   104.76s Checking existence of `"trailer-result" Any`
-    t =   114.93s Checking existence of `"trailer-result" Any`
-    t =   125.13s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|94 s and still waiting
-    t =   135.35s Checking existence of `"trailer-result" Any`
-    t =   145.72s Checking existence of `"trailer-result" Any`
-    t =   156.08s Checking existence of `"trailer-result" Any`
-WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|125 s and still waiting
+    t =   466.24s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|436 s and still waiting
+    t =   477.20s Checking existence of `"trailer-result" Any`
+    t =   488.20s Checking existence of `"trailer-result" Any`
+    t =   498.50s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|467 s and still waiting
+    t =   508.83s Checking existence of `"trailer-result" Any`
+    t =   522.96s Checking existence of `"trailer-result" Any`
+    t =   533.13s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|502 s and still waiting
+    t =   543.31s Checking existence of `"trailer-result" Any`
+    t =   553.50s Checking existence of `"trailer-result" Any`
+    t =   563.80s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|533 s and still waiting
+    t =   574.05s Checking existence of `"trailer-result" Any`
+    t =   584.35s Checking existence of `"trailer-result" Any`
+    t =   594.52s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|563 s and still waiting
+    t =   604.66s Checking existence of `"trailer-result" Any`
+    t =   614.84s Checking existence of `"trailer-result" Any`
+    t =   625.76s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|595 s and still waiting
+    t =   635.93s Checking existence of `"trailer-result" Any`
+    t =   646.02s Checking existence of `"trailer-result" Any`
+    t =   656.16s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|625 s and still waiting
+    t =   666.32s Checking existence of `"trailer-result" Any`
+    t =   676.55s Checking existence of `"trailer-result" Any`
+    t =   686.68s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|655 s and still waiting
+    t =   696.87s Checking existence of `"trailer-result" Any`
+    t =   707.00s Checking existence of `"trailer-result" Any`
+    t =   717.13s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|686 s and still waiting
+    t =   727.27s Checking existence of `"trailer-result" Any`
+    t =   737.42s Checking existence of `"trailer-result" Any`
+    t =   747.56s Checking existence of `"trailer-result" Any`
+WAIT|-[CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]|716 s and still waiting
+    t =   757.69s Checking existence of `"trailer-result" Any`
+    t =   767.82s Checking existence of `"trailer-result" Any`
