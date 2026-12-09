@@ -1,5 +1,16 @@
 == smoke (results)
-Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (71.986 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 71.986 (72.024) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 71.986 (72.027) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 71.986 (72.037) seconds
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' passed (267.280 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' passed (157.731 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' passed (193.486 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' passed (241.231 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' passed (175.020 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6]' passed (193.605 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' passed (187.396 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' passed (173.641 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' passed (16.394 seconds).
+<unknown>:0: error: -[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender] : Failed to synthesize event: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: TextField, {{58.7, 167.3}, {209.3, 20.0}}, identifier: 'describe-field', placeholderValue: 'Say what you need…', value: Say what you need…
+Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' failed (41.696 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (32.393 seconds).
+	 Executed 11 tests, with 1 failure (0 unexpected) in 1679.875 (1679.952) seconds
+	 Executed 11 tests, with 1 failure (0 unexpected) in 1679.875 (1679.954) seconds
+	 Executed 11 tests, with 1 failure (0 unexpected) in 1679.875 (1679.980) seconds
