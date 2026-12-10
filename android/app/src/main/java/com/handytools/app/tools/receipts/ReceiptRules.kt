@@ -1,0 +1,120 @@
+package com.handytools.app.tools.receipts
+
+/**
+ * The shop and the total from a receipt's text — the iPhone's DataGrab.receipt rules (tools/receiptcheck), replacing
+ * "the biggest amount on the page", which read the cash handed over as the total. Two-column receipts that come out of
+ * the camera as all the labels then all the amounts are paired back up; a rounded total, then a "grand / final / net"
+ * total, wins; cash minus change settles a total that's missing. Real receipts (SROIE, held-out set): 49 of 65 totals,
+ * where the biggest amount got 29. Pure, so it's JVM-tested.
+ */
+object ReceiptRules {
+    private const val MONEY = """(?:[$€£₹¥₩]|USD|EUR|GBP|INR|CAD|AUD|IDR|Rp\.?)?\s?-?(?:(?<![\d.,/])\d{1,3}(?:[,.]?\d{3}){0,3}[.,]\d{2}\b(?![.,/]\d)|(?<![\d.,])\d{1,3}(?:[.,]\d{3})+(?![.,]?\d))"""
+    private val moneyRe = Regex(MONEY)
+    private const val NOT_SHOP = """^(receipt|sales receipt|cash receipt|receipt example|invoice|tax invoice|bill|from|bill to|ship to|sold to|customer( name| address)?|logo|date.*|invoice (number|no\.?)|receipt (number|no\.?|#)|description|qty|thank you.*|welcome.*|copy|duplicate|original)$"""
+    private const val SHOP_WORD = """\b(inc|llc|ltd|co|corp|company|store|shop|market|mart|cafe|café|coffee|restaurant|restoran|bar|grill|bakery|pharmacy|repair|services?|supply|hardware|foods?|kitchen|kitchenette|motors|garage|salon|studio|posters|stickers|outlet|sdn|bhd|s/b|enterprise|trading|holdings|furnishing|stationery|books?|petrol|grocer|electrical|supermarket|pvt|gmbh|plc|pty)\b"""
+    private const val NOT_SHOP_LINE = """(co\.?\s*-?\s*re?g|company\s*(no|reg)|\bgst\b|\btax\s*invoice|order\s*number|\bcash\s*sale|receipt\s*example|^lot\b|^tel\b|^fax\b|google\.com|^\d{1,2}:\d{2}$|^(share|save|visit|done)$|\|)"""
+
+    data class Read(val merchant: String, val total: Double?)
+
+    private fun money(t: String) = moneyRe.findAll(t).map { it.value }.toList()
+    private fun has(p: String, s: String) = Regex(p, RegexOption.IGNORE_CASE).containsMatchIn(s)
+
+    private fun columns(line: String): List<String> = when {
+        line.contains('\t') -> line.split('\t').map { it.trim() }
+        line.contains('|') -> line.split('|').map { it.trim() }.filter { it.isNotEmpty() }
+        else -> {
+            val sp = line.split("  ").map { it.trim() }.filter { it.isNotEmpty() }
+            if (sp.size >= 2) sp else if (line.contains(',')) line.split(',').map { it.trim() } else listOf(line.trim())
+        }
+    }
+
+    fun amount(m: String): Double? {
+        var s = m.replace(Regex("[^\\d.,-]"), "")
+        s = when {
+            s.contains(',') && s.contains('.') && s.lastIndexOf(',') > s.lastIndexOf('.') -> s.replace(".", "").replace(",", ".")
+            s.contains(',') && !s.contains('.') && s.substringAfterLast(',').length == 2 -> s.replace(",", ".")
+            !s.contains(',') && Regex("-?\\d{1,3}(\\.\\d{3})+").matches(s) -> s.replace(".", "")
+            else -> s.replace(",", "")
+        }
+        return s.toDoubleOrNull()
+    }
+
+    private fun moneyOnly(l: String) = Regex("""(?:RM|[$€£₹¥]|USD|EUR|GBP)?\s*$MONEY\s*[A-Z]{0,2}""").matches(l.trim())
+
+    /** Labels read as one column and their amounts as the next: each amount goes back beside its label. */
+    fun pairColumns(lines: List<String>): List<String> {
+        val out = lines.toMutableList()
+        var i = 0
+        while (i < out.size) {
+            var j = i
+            while (j < out.size && money(out[j]).isEmpty() && out[j].count { it.isLetter() } >= 2 && out[j].length <= 48) j++
+            val k = j - i
+            if (k >= 1) {
+                var m = j
+                while (m < out.size && moneyOnly(out[m])) m++
+                if (m - j >= 1 && m - j >= k - 2) {
+                    for (n in 0 until minOf(k, m - j)) { out[i + n] = out[i + n] + "  " + out[j + n].trim(); out[j + n] = "" }
+                    i = m; continue
+                }
+            }
+            i = maxOf(j, i + 1)
+        }
+        return out.filter { it.isNotEmpty() }
+    }
+
+    fun read(text: String): Read {
+        val lines = text.lines().map { it.trim() }.filter { it.isNotEmpty() }
+        val top = lines.take(25).map { columns(it).firstOrNull() ?: it }
+        val first = top.take(10)
+        fun shopLike(l: String): Boolean {
+            val low = l.lowercase().trim(' ', ':', '#')
+            return l.length > 2 && !moneyRe.containsMatchIn(l) && !Regex("^\\d").containsMatchIn(l) && !has(NOT_SHOP, low) && !has(NOT_SHOP_LINE, low) &&
+                !low.contains("@") && !low.contains("www") && l.count { it.isLetter() } >= 3
+        }
+        val merchant = top.firstOrNull { shopLike(it) && has(SHOP_WORD, it) } ?: first.firstOrNull { shopLike(it) } ?: ""
+
+        var total: Double? = null; var sub: Double? = null; var tax: Double? = null; var tip: Double? = null
+        var balance: Double? = null; var strong: Double? = null; var rounded: Double? = null; var change: Double? = null; var tendered: Double? = null
+        val items = ArrayList<Double>()
+        val rows = pairColumns(lines).toMutableList()
+        for (i in 0 until rows.size - 1) {
+            if (has("^\\s*(grand\\s+)?total\\b[^\\d]*$", rows[i]) && money(rows[i]).isEmpty()) {
+                val nxt = rows[i + 1]
+                if (nxt.count { it.isLetter() } <= 3 && money(nxt).isNotEmpty()) { rows[i] = rows[i] + "  " + nxt; rows[i + 1] = "" }
+            }
+        }
+        for (raw in rows) {
+            if (raw.isEmpty()) continue
+            val l = raw.replace(Regex("\\d{1,2}(?:[.,]\\d{1,3})?\\s?%"), " ")
+            val amt = money(l).mapNotNull { amount(it) }.lastOrNull() ?: continue
+            val label = columns(l).map { it.replace(moneyRe, "").trim(' ', '.', ':', '-', '\t', '$', '€', '£', '₹') }.filter { it.isNotEmpty() }.joinToString(" ").trim()
+            val low = label.lowercase()
+            when {
+                has("\\b(sub ?total)\\b", low) -> sub = amt
+                has("\\b(tax|vat|gst|hst)\\b", low) && !has("\\btotal\\b(?!\\s*(gst|tax|vat|hst))", low) -> tax = (tax ?: 0.0) + amt
+                has("\\b(tip|gratuity)\\b", low) -> tip = amt
+                has("\\b(balance due|balance|amount due)\\b", low) -> if (amt > 0) balance = amt
+                has("\\btotal\\s*(qty|quantity|items?|discount|savings?|saved|gst|tax|vat|excl|exclusive|before)", low) -> {}
+                has("\\b(total after rounding|total amt rounded|rounded total|total rounded|total \\(?rounded\\)?|nett? total)\\b", low) && amt > 0 -> rounded = amt
+                has("\\b(grand total|net total|final total|total amount|total payable|amount payable|total sales|total \\(?incl|total due|nett?)\\b", low) && amt > 0 -> strong = maxOf(strong ?: 0.0, amt)
+                has("\\b(total|total paid|amount paid)\\b", low) -> if (amt > 0) total = maxOf(total ?: 0.0, amt)
+                has("\\b(change|baki)\\b", low) -> change = amt
+                has("\\b(cash|tendered|tunai)\\b", low) -> tendered = amt
+                has("\\b(visa|mastercard|amex|card|auth|approval|paid)\\b", low) -> {}
+                label.count { it.isLetter() } >= 2 && amt > 0 && label.split(" ").size <= 9 -> items += amt
+            }
+        }
+        strong?.let { total = it }
+        rounded?.let { total = it }
+        val t = tendered; val c = change
+        if (t != null && c != null && t > c) {
+            val paid = Math.round((t - c) * 100) / 100.0
+            val cur = total
+            if (cur == null || (kotlin.math.abs(cur - paid) > 0.01 && (cur > t || cur == 0.0))) total = paid
+        }
+        if (total == null) total = balance
+        if (total == null && sub != null) total = sub!! + (tax ?: 0.0) + (tip ?: 0.0)
+        if (total == null && items.isNotEmpty()) total = items.sum()
+        return Read(merchant, total)
+    }
+}

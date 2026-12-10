@@ -102,7 +102,10 @@ fun ReceiptKeeperScreen() {
                     val bmp = BitmapFactory.decodeFile(dst.absolutePath) ?: return@withContext null
                     val vt = recognizer.process(InputImage.fromBitmap(bmp, 0)).await()
                     bmp.recycle()
-                    Triple(dst.absolutePath, guessMerchant(vt.text), guessTotal(vt.text))
+                    // The iPhone's receipt rules (ReceiptRules): the total, not the biggest number (often the cash handed over).
+                    val read = ReceiptRules.read(vt.text)
+                    Triple(dst.absolutePath, read.merchant.ifBlank { guessMerchant(vt.text) },
+                        read.total?.let { String.format(java.util.Locale.US, "%.2f", it) } ?: guessTotal(vt.text))
                 } catch (e: Exception) { null }
             }
             busy = false

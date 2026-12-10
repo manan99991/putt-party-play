@@ -107,9 +107,12 @@ enum DataGrab {
                              ("cash", "Cash"), ("cheque", "Check"), ("payment method: check", "Check")] where low.contains(word) { r.payment = name; break }
         if let sym = text.range(of: #"[$€£₹¥₩]|\bRp\b"#, options: .regularExpression) { r.currency = String(text[sym]) }
 
-        var balance: Double?, strongTotal: Double?, change: Double?, tendered: Double?
+        var balance: Double?, strongTotal: Double?, roundedTotal: Double?, change: Double?, tendered: Double?
+        // Two-column receipts often come out of the camera as all the labels, then all the amounts ("TOTAL / ROUND ADJ /
+        // FINAL TOTAL" then "14.90 / 0.00 / 14.90"): each amount goes back beside its label (10 Dec: real receipts
+        // 57% → 75% right on the total, held-out set; tools/receiptcheck).
+        var rows = pairColumns(lines)
         // "TOTAL" on one line and its amount alone on the next (columns read apart).
-        var rows = lines
         for i in rows.indices.dropLast() where rows[i].range(of: #"^\s*(grand\s+)?total\b[^\d]*$"#, options: [.regularExpression, .caseInsensitive]) != nil
             && matches(moneyPattern, in: rows[i]).isEmpty {
             let next = rows[i + 1]
@@ -140,7 +143,10 @@ enum DataGrab {
             else if lowLabel.range(of: #"\b(tip|gratuity)\b"#, options: .regularExpression) != nil { r.tip = amt }
             else if lowLabel.range(of: #"\b(balance due|balance|amount due)\b"#, options: .regularExpression) != nil { if amt > 0 { balance = amt } }
             else if lowLabel.range(of: #"\btotal\s*(qty|quantity|items?|discount|savings?|saved|gst|tax|vat|excl|exclusive|before)"#, options: .regularExpression) != nil { continue }
-            else if lowLabel.range(of: #"\b(grand total|net total|total amount|total payable|amount payable|total sales|total \(?incl|total due|nett?)\b"#, options: .regularExpression) != nil, amt > 0 {
+            else if lowLabel.range(of: #"\b(total after rounding|total amt rounded|rounded total|total rounded|total \(?rounded\)?|nett? total)\b"#, options: .regularExpression) != nil, amt > 0 {
+                roundedTotal = amt      // the rounded figure is what was actually paid
+            }
+            else if lowLabel.range(of: #"\b(grand total|net total|final total|total amount|total payable|amount payable|total sales|total \(?incl|total due|nett?)\b"#, options: .regularExpression) != nil, amt > 0 {
                 strongTotal = max(strongTotal ?? 0, amt)
             }
             else if lowLabel.range(of: #"\b(total|total paid|amount paid)\b"#, options: .regularExpression) != nil { if amt > 0 { r.total = max(r.total ?? 0, amt) } }
@@ -156,6 +162,7 @@ enum DataGrab {
             }
         }
         if let st = strongTotal { r.total = st }
+        if let rt = roundedTotal { r.total = rt }
         // Cash given minus change is what was paid: settles a total misread or missing.
         if let t = tendered, let c = change, t > c {
             let paid = ((t - c) * 100).rounded() / 100
@@ -165,6 +172,35 @@ enum DataGrab {
         if r.total == nil, let s = r.subtotal { r.total = s + (r.tax ?? 0) + (r.tip ?? 0) }
         if r.total == nil, !r.items.isEmpty { r.total = r.items.map(\.1).reduce(0, +) }
         return r
+    }
+
+    /// A line that is only an amount ("14.90", "RM 5.10", "$3.30").
+    static func moneyOnly(_ l: String) -> Bool {
+        let t = l.trimmingCharacters(in: .whitespaces)
+        guard let m = t.range(of: moneyPattern, options: .regularExpression) else { return false }
+        let rest = t.replacingCharacters(in: m, with: "").replacingOccurrences(of: #"^(RM|USD|EUR|GBP)|[$€£₹¥\s]"#, with: "", options: .regularExpression)
+        return rest.count <= 2 && rest.allSatisfy(\.isUppercase)
+    }
+
+    /// Labels read as one column and their amounts as the next: put each amount back beside its label, top to bottom.
+    static func pairColumns(_ lines: [String]) -> [String] {
+        var out = lines
+        var i = 0
+        while i < out.count {
+            var j = i
+            while j < out.count, matches(moneyPattern, in: out[j]).isEmpty, out[j].filter(\.isLetter).count >= 2, out[j].count <= 48 { j += 1 }
+            let k = j - i
+            if k >= 1 {
+                var m = j
+                while m < out.count, moneyOnly(out[m]) { m += 1 }
+                if m - j >= 1, m - j >= k - 2 {
+                    for n in 0..<min(k, m - j) { out[i + n] += "  " + out[j + n].trimmingCharacters(in: .whitespaces); out[j + n] = "" }
+                    i = m; continue
+                }
+            }
+            i = max(j, i + 1)
+        }
+        return out.filter { !$0.isEmpty }
     }
 
     // The last receipts read by a flow, so the result screen can show the whole receipt (shop, date, lines)
