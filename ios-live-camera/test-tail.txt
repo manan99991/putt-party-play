@@ -1,40 +1,40 @@
-    t =   184.36s         Capturing element debug description
-    t =   185.20s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   185.20s         Checking existence of `"trailer-result" Any`
-    t =   185.28s         Capturing element debug description
-    t =   186.21s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   186.21s         Checking existence of `"trailer-result" Any`
-    t =   186.32s         Capturing element debug description
-    t =   187.25s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   187.26s         Checking existence of `"trailer-result" Any`
-    t =   187.38s         Capturing element debug description
-    t =   188.24s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   188.24s         Checking existence of `"trailer-result" Any`
-    t =   188.34s         Capturing element debug description
-    t =   189.18s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   189.18s         Checking existence of `"trailer-result" Any`
-    t =   189.26s         Capturing element debug description
-    t =   190.19s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   190.19s         Checking existence of `"trailer-result" Any`
-    t =   190.30s         Capturing element debug description
-    t =   191.25s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   191.26s         Checking existence of `"trailer-result" Any`
-    t =   191.35s         Capturing element debug description
-    t =   192.19s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   192.19s         Checking existence of `"trailer-result" Any`
-    t =   192.30s         Capturing element debug description
-    t =   193.25s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   193.26s         Checking existence of `"trailer-result" Any`
-    t =   193.35s         Capturing element debug description
-    t =   194.19s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   194.19s         Checking existence of `"trailer-result" Any`
-    t =   194.29s         Capturing element debug description
-    t =   195.24s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   195.24s         Checking existence of `"trailer-result" Any`
-    t =   195.33s         Capturing element debug description
-    t =   196.18s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   196.18s         Checking existence of `"trailer-result" Any`
-    t =   196.30s         Capturing element debug description
-    t =   197.24s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   197.24s         Checking existence of `"trailer-result" Any`
-    t =   197.36s         Capturing element debug description
+    t =   207.00s Tap "fx-group-Heads" Button
+    t =   207.00s     Wait for com.tenzy.toolkit to idle
+    t =   207.02s     Find the "fx-group-Heads" Button
+    t =   207.09s     Check for interrupting elements affecting "fx-group-Heads" Button
+    t =   207.20s     Synthesize event
+    t =   207.64s     Wait for com.tenzy.toolkit to idle
+    t =   207.97s Waiting 10.0s for "fx-funny-balloon" Button to exist
+    t =   209.04s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-funny-balloon" Button`
+    t =   209.04s         Checking existence of `"fx-funny-balloon" Button`
+    t =   209.19s Waiting 4.0s for "fx-group-Stickers" Button to exist
+    t =   210.25s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-group-Stickers" Button`
+    t =   210.25s         Checking existence of `"fx-group-Stickers" Button`
+    t =   210.41s Checking existence of `"fx-group-Stickers" Button`
+    t =   210.52s Checking existence of `"fx-group-Stickers" Button`
+    t =   210.59s Find the "fx-group-Stickers" Button
+    t =   211.71s Tap "fx-group-Stickers" Button
+    t =   211.71s     Wait for com.tenzy.toolkit to idle
+    t =   211.72s     Find the "fx-group-Stickers" Button
+    t =   211.78s     Check for interrupting elements affecting "fx-group-Stickers" Button
+    t =   211.86s     Synthesize event
+    t =   212.19s     Wait for com.tenzy.toolkit to idle
+    t =   212.20s Waiting 10.0s for "fx-funny-crown" Button to exist
+    t =   213.26s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-funny-crown" Button`
+    t =   213.27s         Checking existence of `"fx-funny-crown" Button`
+    t =   213.40s Waiting 4.0s for "fx-group-Moods" Button to exist
+    t =   214.46s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-group-Moods" Button`
+    t =   214.46s         Checking existence of `"fx-group-Moods" Button`
+    t =   214.57s Checking existence of `"fx-group-Moods" Button`
+    t =   214.64s Checking existence of `"fx-group-Moods" Button`
+    t =   214.70s Find the "fx-group-Moods" Button
+    t =   215.79s Tap "fx-group-Moods" Button
+    t =   215.79s     Wait for com.tenzy.toolkit to idle
+    t =   215.80s     Find the "fx-group-Moods" Button
+    t =   215.87s     Check for interrupting elements affecting "fx-group-Moods" Button
+    t =   216.01s     Synthesize event
+    t =   216.33s     Wait for com.tenzy.toolkit to idle
+    t =   216.34s Waiting 10.0s for "fx-funny-tacky" Button to exist
+    t =   217.42s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-funny-tacky" Button`
+    t =   217.42s         Checking existence of `"fx-funny-tacky" Button`
+    t =   217.60s Waiting 4.0s for "fx-group-Body" Button to exist
