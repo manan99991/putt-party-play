@@ -1,5 +1,7 @@
 package com.handytools.app.tools.ai
 
+import kotlinx.coroutines.launch
+
 import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -104,6 +106,33 @@ fun AiScreen(route: String) {
                     style = MaterialTheme.typography.bodySmall, color = HandyColors.Accent, modifier = Modifier.padding(top = 8.dp))
             }
             Kind.GEN -> {
+              // 10 Dec: on phones with Gemini Nano (OnDeviceAI) the writing tools now actually run; elsewhere they explain.
+              var aiReady by remember { mutableStateOf<Boolean?>(null) }
+              var input by remember { mutableStateOf("") }
+              val scope = androidx.compose.runtime.rememberCoroutineScope()
+              androidx.compose.runtime.LaunchedEffect(Unit) { aiReady = OnDeviceAI.isAvailable() }
+              val task = when (route) {
+                  "ai_summarize" -> "Summarize the text below in 3 to 5 short bullet points, keeping names, numbers and dates exactly. Add nothing that isn't in it."
+                  "ai_rewrite" -> "Rewrite the text below so it is clearer, shorter and friendly, keeping its meaning, names, numbers and dates exactly. Reply with the rewritten text only."
+                  "ai_proofread" -> "Correct the spelling, grammar and punctuation of the text below. Keep its words, meaning and tone; change nothing else. Reply with the corrected text only."
+                  "ai_reply" -> "Write a short, polite reply to the message below, as the person who received it. Don't invent facts, dates or promises; leave [brackets] where they need to fill something in. Reply with the message only."
+                  else -> null
+              }
+              if (aiReady == true && task != null) {
+                androidx.compose.material3.OutlinedTextField(input, { input = it }, modifier = Modifier.fillMaxWidth(), minLines = 5,
+                    placeholder = { Text(com.handytools.app.I18n.t("Paste or type the text here")) })
+                Spacer(Modifier.size(8.dp))
+                HPrimaryButton(if (working) com.handytools.app.I18n.t("Working…") else s.title, enabled = !working && input.isNotBlank(), modifier = Modifier.fillMaxWidth()) {
+                    working = true; output = ""
+                    scope.launch {
+                        val r = OnDeviceAI.ask(task, input.take(6000), timeoutMs = 40_000)
+                        working = false
+                        output = r?.trim()?.takeIf { it.isNotEmpty() } ?: "The on-device model couldn't do that one. Try a shorter text."
+                    }
+                }
+              } else if (aiReady == null) {
+                Text(com.handytools.app.I18n.t("Checking for on-device AI…"), color = Handy.palette.textSecondary)
+              } else {
                 HCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp)) {
                         Text(com.handytools.app.I18n.t("Needs on-device Gemini"), style = MaterialTheme.typography.titleMedium)
@@ -112,6 +141,7 @@ fun AiScreen(route: String) {
                             style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary)
                     }
                 }
+              }
             }
         }
         if (working) { Spacer(Modifier.size(12.dp)); Text(com.handytools.app.I18n.t("Working…"), color = Handy.palette.textSecondary) }

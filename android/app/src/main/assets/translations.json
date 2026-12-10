@@ -25298,5 +25298,25 @@
   "ja": "価格とサイズを読み取れませんでした。もっと鮮明に撮るか、下に入力してください。",
   "pt": "Não foi possível ler um preço e tamanho. Tente uma foto mais nítida ou digite abaixo.",
   "zh": "无法读取价格和规格。请拍得更清楚些，或在下方输入。"
+ },
+ "Paste or type the text here": {
+  "de": "Text hier einfügen oder eingeben",
+  "es": "Pega o escribe el texto aquí",
+  "fr": "Collez ou tapez le texte ici",
+  "hi": "टेक्स्ट यहाँ पेस्ट करें या लिखें",
+  "it": "Incolla o scrivi qui il testo",
+  "ja": "ここにテキストを貼り付けるか入力",
+  "pt": "Cole ou digite o texto aqui",
+  "zh": "在此粘贴或输入文字"
+ },
+ "Checking for on-device AI…": {
+  "de": "Suche nach KI auf dem Gerät…",
+  "es": "Buscando IA en el dispositivo…",
+  "fr": "Recherche de l’IA sur l’appareil…",
+  "hi": "डिवाइस पर AI देख रहे हैं…",
+  "it": "Verifica dell’IA sul dispositivo…",
+  "ja": "端末上のAIを確認中…",
+  "pt": "Verificando IA no dispositivo…",
+  "zh": "正在检查设备端 AI…"
  }
 }
