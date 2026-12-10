@@ -290,6 +290,33 @@ object FileViewer {
         return null
     }
 
+    /** Pull the picked entries out in one pass into a fresh cache folder (same-named files in different folders kept
+     *  apart as "name 2.ext"). Entries that try to climb out of the folder are skipped. */
+    fun extractEntries(ctx: Context, uri: Uri, names: Set<String>): List<File> {
+        val dir = File(ctx.cacheDir, "picked-${System.currentTimeMillis()}").apply { mkdirs() }
+        val used = HashSet<String>(); val out = ArrayList<File>()
+        runCatching {
+            ctx.contentResolver.openInputStream(uri)?.use { ins ->
+                ZipInputStream(ins).use { zis ->
+                    var e = zis.nextEntry
+                    while (e != null && out.size < names.size) {
+                        if (!e.isDirectory && e.name in names) {
+                            var name = e.name.substringAfterLast('/').ifEmpty { "file" }
+                            val base = name.substringBeforeLast('.', name); val ext = name.substringAfterLast('.', "")
+                            var n = 2
+                            while (name.lowercase() in used) { name = if (ext.isEmpty()) "$base $n" else "$base $n.$ext"; n++ }
+                            used.add(name.lowercase())
+                            val f = File(dir, name)
+                            if (f.canonicalPath.startsWith(dir.canonicalPath)) { f.outputStream().use { zis.copyTo(it) }; out.add(f) }
+                        }
+                        zis.closeEntry(); e = zis.nextEntry
+                    }
+                }
+            }
+        }
+        return out
+    }
+
     /** Extract the whole archive into a cache folder; returns the folder (for "extract & share"). */
     fun extractZip(ctx: Context, uri: Uri): File? {
         val dir = File(ctx.cacheDir, "extract-${System.currentTimeMillis()}").apply { mkdirs() }

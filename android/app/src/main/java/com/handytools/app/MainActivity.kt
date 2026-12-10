@@ -4,6 +4,12 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.ui.Modifier
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -102,12 +108,14 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onPause() {
+        RatingAsk.detach(this)
         com.handytools.app.tools.ShareCheck.onPause()
         super.onPause()
     }
 
     override fun onResume() {
         super.onResume()
+        RatingAsk.attach(this)
         com.handytools.app.tools.ShareCheck.onResume()
         // Never over a CI screenshot or QA route: those runs must show the app's own screens.
         if (intent?.getStringExtra("route") == null) checkForUpdate()
@@ -161,8 +169,19 @@ class MainActivity : ComponentActivity() {
                         pendingRoute = null
                     }
                 }
+                // Tap any empty space while typing and the keyboard goes away, on every screen (10 Dec, Manan). Only taps
+                // nothing else took (buttons, fields, lists keep theirs), so it never gets in the way.
+                val focus = androidx.compose.ui.platform.LocalFocusManager.current
+                val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
                 NavHost(
                     nav, startDestination = startRoute,
+                    modifier = Modifier.pointerInput(Unit) {
+                        awaitEachGesture {
+                            awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                            val up = waitForUpOrCancellation(pass = PointerEventPass.Final)
+                            if (up != null && !up.isConsumed) { focus.clearFocus(); keyboard?.hide() }
+                        }
+                    },
                     // Prompt 1 motion: push = slide-in ~24dp (6% of width) + fade over base
                     // (200ms, ease-out); exit fades (ease-in); pops mirror. Tokens: ui/Motion.kt.
                     enterTransition = { slideInHorizontally(animationSpec = tween(200, easing = EaseOut)) { (it * 0.06f).toInt() } + fadeIn(animationSpec = tween(200, easing = EaseOut)) },

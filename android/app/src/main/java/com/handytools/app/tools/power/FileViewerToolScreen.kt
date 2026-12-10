@@ -1,6 +1,13 @@
 package com.handytools.app.tools.power
 
 import android.content.Intent
+import androidx.compose.material.icons.outlined.Circle
+import androidx.compose.material.icons.filled.CheckCircle
+import kotlinx.coroutines.launch
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import android.graphics.Bitmap
 import android.graphics.pdf.PdfRenderer
 import android.media.MediaPlayer
@@ -343,53 +350,165 @@ private fun CsvRenderer(uri: Uri) {
     NoteText("${data.size} row${if (data.size == 1) "" else "s"} · scroll sideways for more columns.")
 }
 
+/** What's inside an archive (the iPhone's, 10 Dec — Manan: "preview all the files inside, select several, save and share
+ *  them right from Tenzy"). A grid with thumbnails for pictures; tap to preview one, Select (hold and slide across to pick
+ *  a run) or Select all, then Share, Save to a folder or Save to gallery for everything picked at once. */
 @Composable
 private fun ArchiveRenderer(uri: Uri) {
     val ctx = LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
     var entries by remember(uri) { mutableStateOf<List<FileViewer.ZEntry>?>(null) }
     var peekName by remember(uri) { mutableStateOf<String?>(null) }
     var peekText by remember(uri) { mutableStateOf<String?>(null) }
     var peekBmp by remember(uri) { mutableStateOf<Bitmap?>(null) }
+    var selecting by remember(uri) { mutableStateOf(false) }
+    var selected by remember(uri) { mutableStateOf(setOf<String>()) }
+    var working by remember(uri) { mutableStateOf(false) }
+    var note by remember(uri) { mutableStateOf<String?>(null) }
+    val thumbs = remember(uri) { androidx.compose.runtime.mutableStateMapOf<String, Bitmap>() }
     LaunchedEffect(uri) { entries = withContext(Dispatchers.IO) { runCatching { FileViewer.zipEntries(ctx, uri) }.getOrNull() ?: emptyList() } }
     val list = entries
     if (list == null) { CircularProgressIndicator(color = HandyColors.Accent); return }
-    SectionLabel("${list.count { !it.isDir }} files in this archive")
-    Box(Modifier.fillMaxWidth().heightIn(max = 420.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surface).border(1.dp, Handy.palette.border, RoundedCornerShape(12.dp)).verticalScroll(rememberScrollState())) {
-        Column(Modifier.padding(4.dp)) {
-            list.take(600).forEach { e ->
-                Row(
-                    Modifier.fillMaxWidth().clickable(enabled = !e.isDir) {
-                        peekName = e.name; peekText = null; peekBmp = null
-                    }.padding(horizontal = 8.dp, vertical = 7.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(if (e.isDir) "📁" else "📄", fontSize = 15.sp)
-                    Spacer(Modifier.width(8.dp))
-                    Text(e.name, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
-                    if (!e.isDir) Text(FileViewer.humanSize(e.size), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-                }
+    val files = list.filter { !it.isDir }.take(1000)
+    fun isPic(n: String) = n.substringAfterLast('.', "").lowercase() in setOf("png", "jpg", "jpeg", "gif", "webp", "bmp", "heic")
+    fun isVid(n: String) = n.substringAfterLast('.', "").lowercase() in setOf("mp4", "mov", "m4v", "3gp", "webm", "mkv")
+    // Thumbnails for the pictures, made off the main thread, a few at a time.
+    LaunchedEffect(uri, files.size) {
+        for (e in files.filter { isPic(it.name) }.take(120)) {
+            if (thumbs.containsKey(e.name)) continue
+            val bmp = withContext(Dispatchers.IO) {
+                runCatching {
+                    val bytes = FileViewer.zipEntryBytes(ctx, uri, e.name, 25_000_000) ?: return@runCatching null
+                    val o = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                    android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size, o)
+                    var ss = 1; while (o.outWidth / ss > 360 || o.outHeight / ss > 360) ss *= 2
+                    android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size, android.graphics.BitmapFactory.Options().apply { inSampleSize = ss })
+                }.getOrNull()
             }
-            if (list.size > 600) Text("…and ${list.size - 600} more", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(8.dp))
+            if (bmp != null) thumbs[e.name] = bmp
         }
     }
+    val picked = files.filter { it.name in selected }
+    val pickedMedia = picked.count { isPic(it.name) || isVid(it.name) }
+
+    fun act(kind: String, tree: Uri? = null) {
+        working = true; note = null
+        scope.launch {
+            val out = withContext(Dispatchers.IO) { FileViewer.extractEntries(ctx, uri, picked.map { it.name }.toSet()) }
+            working = false
+            if (out.isEmpty()) { note = com.handytools.app.I18n.t("Couldn't read those files."); return@launch }
+            when (kind) {
+                "share" -> com.handytools.app.tools.Share.files(ctx, out, if (out.all { isPic(it.name) }) "image/*" else "*/*")
+                "folder" -> if (tree != null) {
+                    val n = withContext(Dispatchers.IO) {
+                        runCatching {
+                            val cr = ctx.contentResolver
+                            val dir = android.provider.DocumentsContract.buildDocumentUriUsingTree(tree, android.provider.DocumentsContract.getTreeDocumentId(tree))
+                            out.count { f ->
+                                val mime = android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(f.extension.lowercase()) ?: "application/octet-stream"
+                                val doc = android.provider.DocumentsContract.createDocument(cr, dir, mime, f.name)
+                                doc != null && cr.openOutputStream(doc)?.use { o -> f.inputStream().use { it.copyTo(o) } } != null
+                            }
+                        }.getOrDefault(0)
+                    }
+                    note = com.handytools.app.I18n.t("Saved %d to the folder you chose.").format(n)
+                }
+                "gallery" -> {
+                    val n = withContext(Dispatchers.IO) {
+                        out.count { f ->
+                            val mime = android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(f.extension.lowercase()) ?: return@count false
+                            val k = if (isPic(f.name)) MediaEngine.Kind.IMAGE else if (isVid(f.name)) MediaEngine.Kind.VIDEO else return@count false
+                            MediaEngine.saveToGallery(ctx, f.name, mime, k, file = f) != null
+                        }
+                    }
+                    note = com.handytools.app.I18n.t("%d saved to your gallery").format(n)
+                }
+            }
+        }
+    }
+    val pickFolder = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree -> if (tree != null) act("folder", tree) }
+
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(com.handytools.app.I18n.t("%d files").format(files.size), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary, modifier = Modifier.weight(1f))
+        if (selecting) Text(com.handytools.app.I18n.t(if (selected.size == files.size) "Clear" else "Select all"), color = HandyColors.Accent, fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.clickable { selected = if (selected.size == files.size) emptySet() else files.map { it.name }.toSet() }.padding(8.dp))
+        Text(com.handytools.app.I18n.t(if (selecting) "Done" else "Select"), color = HandyColors.Accent, fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.clickable { selecting = !selecting; if (!selecting) selected = emptySet() }.padding(8.dp))
+    }
+    Text(com.handytools.app.I18n.t(if (selecting) "Tap, or hold and slide across files to pick them." else "Tap a file to preview it. Tap Select to save or share several at once."),
+        style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+    Spacer(Modifier.height(8.dp))
+
+    // Hold and slide across files to pick (or un-pick) a run in one stroke, like the iPhone.
+    val bounds = remember(uri) { mutableMapOf<String, androidx.compose.ui.geometry.Rect>() }
+    var origin by remember { mutableStateOf(androidx.compose.ui.geometry.Offset.Zero) }
+    val nowSelected by androidx.compose.runtime.rememberUpdatedState(selected)
+    val nowSelecting by androidx.compose.runtime.rememberUpdatedState(selecting)
+    fun hit(p: androidx.compose.ui.geometry.Offset): String? { val g = p + origin; return bounds.entries.firstOrNull { it.value.contains(g) }?.key }
+    Column(Modifier.onGloballyPositioned { origin = it.positionInRoot() }.pointerInput(uri) {
+        var mode = true
+        detectDragGesturesAfterLongPress(
+            onDragStart = { p -> if (!nowSelecting) selecting = true; hit(p)?.let { n -> mode = n !in nowSelected; selected = if (mode) nowSelected + n else nowSelected - n } },
+            onDrag = { change, _ -> change.consume(); hit(change.position)?.let { n -> selected = if (mode) nowSelected + n else nowSelected - n } },
+        )
+    }) {
+        files.chunked(3).forEach { row ->
+            Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                row.forEach { e ->
+                    val on = e.name in selected
+                    Column(Modifier.weight(1f).onGloballyPositioned { bounds[e.name] = it.boundsInRoot() }.clickable {
+                        if (selecting) selected = if (on) selected - e.name else selected + e.name
+                        else { peekName = e.name; peekText = null; peekBmp = null }
+                    }, horizontalAlignment = Alignment.CenterHorizontally) {
+                        Box(Modifier.fillMaxWidth().height(92.dp).clip(RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.surface)
+                            .border(if (on) 3.dp else 1.dp, if (on) HandyColors.Accent else Handy.palette.border, RoundedCornerShape(10.dp)), contentAlignment = Alignment.Center) {
+                            val t = thumbs[e.name]
+                            if (t != null) Image(t.asImageBitmap(), e.name, Modifier.matchParentSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
+                            else Icon(if (isVid(e.name)) Icons.Outlined.PlayArrow else Icons.Outlined.InsertDriveFile, null, tint = HandyColors.Accent, modifier = Modifier.size(28.dp))
+                            if (selecting) Icon(if (on) androidx.compose.material.icons.Icons.Filled.CheckCircle else androidx.compose.material.icons.Icons.Outlined.Circle, null,
+                                tint = if (on) HandyColors.Accent else androidx.compose.ui.graphics.Color.White, modifier = Modifier.align(Alignment.TopEnd).padding(5.dp).size(20.dp))
+                        }
+                        Text(e.name.substringAfterLast('/'), style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurface)
+                        if (e.size > 0) Text(FileViewer.humanSize(e.size), style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
+                    }
+                }
+                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+            }
+        }
+    }
+    if (selecting && selected.isNotEmpty()) {
+        Spacer(Modifier.height(8.dp))
+        Text(com.handytools.app.I18n.t(if (selected.size == 1) "%d file picked" else "%d files picked").format(selected.size), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
+        Spacer(Modifier.height(8.dp))
+        HPrimaryButton(com.handytools.app.I18n.t("Share"), enabled = !working, icon = Icons.Outlined.Share) { act("share") }
+        Spacer(Modifier.height(8.dp))
+        HSecondaryButton(com.handytools.app.I18n.t("Save to a folder")) { if (!working) pickFolder.launch(null) }
+        if (pickedMedia > 0) { Spacer(Modifier.height(8.dp)); HSecondaryButton(com.handytools.app.I18n.t("Save %d to gallery").format(pickedMedia)) { if (!working) act("gallery") } }
+    }
+    if (working) { Spacer(Modifier.height(8.dp)); Row(verticalAlignment = Alignment.CenterVertically) { CircularProgressIndicator(Modifier.size(18.dp), color = HandyColors.Accent); Spacer(Modifier.width(8.dp)); Text(com.handytools.app.I18n.t("Getting your files ready…")) } }
+    note?.let { NoteText(it) }
+
     val pn = peekName
     if (pn != null) {
         LaunchedEffect(pn) {
-            val bytes = withContext(Dispatchers.IO) { FileViewer.zipEntryBytes(ctx, uri, pn, 1_000_000) }
+            val bytes = withContext(Dispatchers.IO) { FileViewer.zipEntryBytes(ctx, uri, pn, 20_000_000) }
             if (bytes != null) {
-                val ext = pn.substringAfterLast('.', "").lowercase()
-                if (ext in setOf("png", "jpg", "jpeg", "gif", "webp", "bmp")) {
-                    peekBmp = withContext(Dispatchers.IO) { runCatching { android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size) }.getOrNull() }
-                } else {
-                    peekText = String(bytes, Charsets.UTF_8)
-                }
-            } else peekText = "(couldn't read this entry)"
+                if (isPic(pn)) peekBmp = withContext(Dispatchers.IO) { runCatching { android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size) }.getOrNull() }
+                else peekText = String(bytes.copyOf(minOf(bytes.size, 1_000_000)), Charsets.UTF_8)
+            } else peekText = com.handytools.app.I18n.t("Couldn't read this file.")
         }
         Spacer(Modifier.height(10.dp))
-        SectionLabel("Inside: ${pn.substringAfterLast('/')}")
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            SectionLabel(pn.substringAfterLast('/'))
+            Spacer(Modifier.weight(1f))
+            Text(com.handytools.app.I18n.t("Share"), color = HandyColors.Accent, fontWeight = FontWeight.SemiBold, modifier = Modifier.clickable {
+                scope.launch { val f = withContext(Dispatchers.IO) { FileViewer.extractEntries(ctx, uri, setOf(pn)) }; if (f.isNotEmpty()) com.handytools.app.tools.Share.files(ctx, f, "*/*") }
+            }.padding(8.dp))
+            Text(com.handytools.app.I18n.t("Close"), color = Handy.palette.textSecondary, modifier = Modifier.clickable { peekName = null }.padding(8.dp))
+        }
         val pb = peekBmp; val pt = peekText
         when {
-            pb != null -> Image(pb.asImageBitmap(), "Archive image", Modifier.fillMaxWidth().heightIn(max = 320.dp).clip(RoundedCornerShape(10.dp)).background(HandyColors.SurfaceDark))
+            pb != null -> Image(pb.asImageBitmap(), pn, Modifier.fillMaxWidth().heightIn(max = 420.dp).clip(RoundedCornerShape(10.dp)).background(HandyColors.SurfaceDark))
             pt != null -> MonoPanel(pt.take(60_000), maxHeight = 320)
             else -> CircularProgressIndicator(color = HandyColors.Accent)
         }

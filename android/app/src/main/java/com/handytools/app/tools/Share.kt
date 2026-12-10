@@ -11,6 +11,7 @@ object Share {
         FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", file)
 
     fun file(ctx: Context, file: File, mime: String) {
+        com.handytools.app.RatingAsk.keptSomething(ctx)
         val i = Intent(Intent.ACTION_SEND).setType(mime)
             .putExtra(Intent.EXTRA_STREAM, uri(ctx, file))
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
@@ -19,6 +20,7 @@ object Share {
 
     fun files(ctx: Context, files: List<File>, mime: String) {
         if (files.size == 1) { file(ctx, files[0], mime); return }
+        com.handytools.app.RatingAsk.keptSomething(ctx)
         val uris = ArrayList(files.map { uri(ctx, it) })
         val i = Intent(Intent.ACTION_SEND_MULTIPLE).setType(mime)
             .putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)

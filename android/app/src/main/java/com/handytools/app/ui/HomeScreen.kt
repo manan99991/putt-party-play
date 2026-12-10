@@ -321,8 +321,24 @@ val SEARCHABLE = TOOLS + SCANSORT_TOOLS + MORE_TOOLS
 /** Count of real, usable tools (excludes the two group-launcher tiles, which aren't themselves tools). */
 val TENZY_TOOL_COUNT = SEARCHABLE.count { it.route != "scansort" && it.route != "more" }
 
-/** Google-style ranked search across every tool. */
+/** Every search box ranks by meaning first (the iPhone's, 10 Dec): whole words, word families, typos. One plain word
+ *  keeps the tuned letter ranking in front; the letter ranking also answers when meaning finds nothing. */
 fun searchTools(raw: String): List<HTool> {
+    val letters = letterSearchTools(raw)
+    val docs = SEARCHABLE.map { MeaningSearch.Doc(it.route, MeaningSearch.Kind.TOOL, it.name, it.blurb + " " + it.about, it.keywords) }
+    val hits = MeaningSearch.rank(raw, docs, MeaningSearch::synonyms)
+    if (hits.isEmpty()) return letters
+    val byId = SEARCHABLE.associateBy { it.route }
+    if (MeaningSearch.core(raw).size <= 1 && letters.isNotEmpty()) {
+        return letters + hits.mapNotNull { byId[it.id] }.filter { t -> letters.none { it.route == t.route } }
+    }
+    val order = letters.withIndex().associate { it.value.route to it.index }
+    return hits.sortedWith(compareByDescending<MeaningSearch.Hit> { it.score }.thenBy { order[it.id] ?: Int.MAX_VALUE })
+        .mapNotNull { byId[it.id] }.distinctBy { it.route }
+}
+
+/** The older letter-match ranking. */
+fun letterSearchTools(raw: String): List<HTool> {
     val query = raw.lowercase().trim()
     if (query.isEmpty()) return emptyList()
     val tokens = query.split(" ").filter { it.length >= 2 }

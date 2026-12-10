@@ -18,7 +18,7 @@ android {
         // Auto-incrementing versionCode from the CI run number so every uploaded bundle is unique
         // and strictly increasing (Play rejects reused codes; a stale code leaves old bundles active).
         versionCode = (System.getenv("VERSION_CODE")?.toIntOrNull() ?: 3)
-        versionName = "1.0.16"
+        versionName = "1.0.17"
 
         // INTERNAL TESTING ONLY: -PinternalUnlock=true makes every install behave as Tenzy Pro —
         // no ads, no quotas, no paywall — so testers exercise every tool at full. Defaults to
@@ -95,6 +95,7 @@ dependencies {
     implementation("com.android.billingclient:billing-ktx:8.0.0")
     // Google Play's own "a newer version is ready" step, shown when the app opens. Keeps testers and users on the latest build.
     implementation("com.google.android.play:app-update:2.1.0")
+    implementation("com.google.android.play:review:2.0.2")
 
     // Screen OCR + image labeling (AI tools)
     implementation("com.google.mlkit:text-recognition:16.0.1")

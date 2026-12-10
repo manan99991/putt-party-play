@@ -1,5 +1,7 @@
 package com.handytools.app.billing
 
+import com.handytools.app.RatingAsk
+
 import android.app.Activity
 import android.content.Context
 import android.util.Log
@@ -156,8 +158,10 @@ class BillingManager(private val ctx: Context) : PurchasesUpdatedListener {
     override fun onPurchasesUpdated(result: BillingResult, purchases: MutableList<Purchase>?) {
         if (result.responseCode != BillingClient.BillingResponseCode.OK || purchases == null) return
         scope.launch {
+            val was = _isPremium.value
             purchases.forEach { ackIfNeeded(it) }
             refreshEntitlement()
+            if (!was && purchases.any { it.purchaseState == Purchase.PurchaseState.PURCHASED }) RatingAsk.subscribed()
         }
     }
 

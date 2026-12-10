@@ -508,6 +508,7 @@ internal object MediaEngine {
                 val done = ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }
                 cr.update(uri, done, null, null)
             }
+            com.handytools.app.RatingAsk.keptSomething(ctx)
             uri
         } catch (e: Exception) {
             runCatching { cr.delete(uri, null, null) }

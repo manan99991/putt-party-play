@@ -25018,5 +25018,135 @@
   "ja": "動画を過去に送りましょう。時代を選んでください。",
   "pt": "Envie o seu vídeo para o passado. Escolha uma época.",
   "zh": "把你的视频送回过去。选一个年代。"
+ },
+ "Tap a file to preview it. Tap Select to save or share several at once.": {
+  "de": "Tippe auf eine Datei für die Vorschau. Tippe auf Auswählen, um mehrere auf einmal zu sichern oder zu teilen.",
+  "es": "Toca un archivo para verlo. Toca Seleccionar para guardar o compartir varios a la vez.",
+  "fr": "Touche un fichier pour l’aperçu. Touche Sélectionner pour en enregistrer ou partager plusieurs à la fois.",
+  "hi": "प्रीव्यू के लिए फ़ाइल पर टैप करें। एक साथ कई सेव या शेयर करने के लिए चुनें पर टैप करें।",
+  "it": "Tocca un file per l’anteprima. Tocca Seleziona per salvarne o condividerne più insieme.",
+  "ja": "ファイルをタップでプレビュー。選択をタップすると複数をまとめて保存・共有できます。",
+  "pt": "Toca num ficheiro para pré-visualizar. Toca em Selecionar para guardar ou partilhar vários de uma vez.",
+  "zh": "轻点文件即可预览。轻点“选择”可一次存储或分享多个。"
+ },
+ "Getting your files ready…": {
+  "de": "Deine Dateien werden vorbereitet …",
+  "es": "Preparando tus archivos…",
+  "fr": "Préparation de tes fichiers…",
+  "hi": "आपकी फ़ाइलें तैयार हो रही हैं…",
+  "it": "Preparo i tuoi file…",
+  "ja": "ファイルを準備しています…",
+  "pt": "A preparar os teus ficheiros…",
+  "zh": "正在准备你的文件…"
+ },
+ "Select": {
+  "de": "Auswählen",
+  "es": "Seleccionar",
+  "fr": "Sélectionner",
+  "hi": "चुनें",
+  "it": "Seleziona",
+  "ja": "選択",
+  "pt": "Selecionar",
+  "zh": "选择"
+ },
+ "%d files": {
+  "de": "%d Dateien",
+  "es": "%d archivos",
+  "fr": "%d fichiers",
+  "hi": "%d फ़ाइलें",
+  "it": "%d file",
+  "ja": "%d個のファイル",
+  "pt": "%d ficheiros",
+  "zh": "%d 个文件"
+ },
+ "Tap, or hold and slide across files to pick them.": {
+  "de": "Tippe, oder halte und streiche über Dateien, um sie auszuwählen.",
+  "es": "Toca, o mantén pulsado y desliza sobre los archivos para elegirlos.",
+  "fr": "Touche, ou maintiens et glisse sur les fichiers pour les choisir.",
+  "hi": "फ़ाइलें चुनने के लिए टैप करें, या दबाकर रखें और उन पर उँगली फेरें।",
+  "it": "Tocca, oppure tieni premuto e scorri sui file per sceglierli.",
+  "ja": "タップするか、長押しして指でなぞるとファイルを選べます。",
+  "pt": "Toca, ou mantém premido e desliza pelos ficheiros para os escolher.",
+  "zh": "轻点，或按住后划过文件来选择。"
+ },
+ "Save to a folder": {
+  "de": "In einem Ordner sichern",
+  "es": "Guardar en una carpeta",
+  "fr": "Enregistrer dans un dossier",
+  "hi": "फ़ोल्डर में सेव करें",
+  "it": "Salva in una cartella",
+  "ja": "フォルダに保存",
+  "pt": "Guardar numa pasta",
+  "zh": "存储到文件夹"
+ },
+ "Save %d to gallery": {
+  "de": "%d in der Galerie sichern",
+  "es": "Guardar %d en la galería",
+  "fr": "Enregistrer %d dans la galerie",
+  "hi": "%d गैलरी में सेव करें",
+  "it": "Salva %d in galleria",
+  "ja": "%d件をギャラリーに保存",
+  "pt": "Guardar %d na galeria",
+  "zh": "将 %d 项存储到图库"
+ },
+ "%d saved to your gallery": {
+  "de": "%d in deiner Galerie gesichert",
+  "es": "%d guardados en tu galería",
+  "fr": "%d enregistrés dans ta galerie",
+  "hi": "%d आपकी गैलरी में सेव हुए",
+  "it": "%d salvati nella tua galleria",
+  "ja": "%d件をギャラリーに保存しました",
+  "pt": "%d guardados na tua galeria",
+  "zh": "已将 %d 项存储到图库"
+ },
+ "Saved %d to the folder you chose.": {
+  "de": "%d im gewählten Ordner gesichert.",
+  "es": "%d guardados en la carpeta elegida.",
+  "fr": "%d enregistrés dans le dossier choisi.",
+  "hi": "%d आपके चुने फ़ोल्डर में सेव हुए।",
+  "it": "%d salvati nella cartella scelta.",
+  "ja": "選んだフォルダに%d件保存しました。",
+  "pt": "%d guardados na pasta escolhida.",
+  "zh": "已将 %d 项存储到你选的文件夹。"
+ },
+ "Couldn't read those files.": {
+  "de": "Diese Dateien konnten nicht gelesen werden.",
+  "es": "No se pudieron leer esos archivos.",
+  "fr": "Impossible de lire ces fichiers.",
+  "hi": "ये फ़ाइलें पढ़ी नहीं जा सकीं।",
+  "it": "Impossibile leggere quei file.",
+  "ja": "これらのファイルを読み込めませんでした。",
+  "pt": "Não foi possível ler esses ficheiros.",
+  "zh": "无法读取这些文件。"
+ },
+ "Couldn't read this file.": {
+  "de": "Diese Datei konnte nicht gelesen werden.",
+  "es": "No se pudo leer este archivo.",
+  "fr": "Impossible de lire ce fichier.",
+  "hi": "यह फ़ाइल पढ़ी नहीं जा सकी।",
+  "it": "Impossibile leggere questo file.",
+  "ja": "このファイルを読み込めませんでした。",
+  "pt": "Não foi possível ler este ficheiro.",
+  "zh": "无法读取此文件。"
+ },
+ "%d file picked": {
+  "de": "%d Datei ausgewählt",
+  "es": "%d archivo elegido",
+  "fr": "%d fichier choisi",
+  "hi": "%d फ़ाइल चुनी",
+  "it": "%d file scelto",
+  "ja": "%d個のファイルを選択",
+  "pt": "%d ficheiro escolhido",
+  "zh": "已选 %d 个文件"
+ },
+ "%d files picked": {
+  "de": "%d Dateien ausgewählt",
+  "es": "%d archivos elegidos",
+  "fr": "%d fichiers choisis",
+  "hi": "%d फ़ाइलें चुनी",
+  "it": "%d file scelti",
+  "ja": "%d個のファイルを選択",
+  "pt": "%d ficheiros escolhidos",
+  "zh": "已选 %d 个文件"
  }
 }
