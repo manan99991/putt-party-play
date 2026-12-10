@@ -79,3 +79,8 @@ extension Color {
 enum SummaryEngine {
     static func summarize(_ text: String, sentences count: Int) async -> [String] { TextTools.summarize(text, sentences: count) }
 }
+
+/// The share sheet reads receipts with the rules only (the on-device model's reading lives in the app).
+enum ReceiptAI {
+    static func read(_ text: String, timeout: TimeInterval = 20) async -> DataGrab.Receipt { DataGrab.receipt(text) }
+}

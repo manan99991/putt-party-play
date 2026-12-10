@@ -62328,5 +62328,105 @@
   "ja": "すでに電話した場合：電話を切り、何もインストールせず、カード裏面の番号で銀行に連絡してください。",
   "pt": "Se já ligaste: desliga, não instales nada e liga ao teu banco pelo número no verso do cartão.",
   "zh": "如果已经打过：立刻挂断，不要安装任何东西，并拨打银行卡背面的号码联系你的银行。"
+ },
+ "\"It's me, I need money\" from a number you don't know": {
+  "de": "„Ich bin's, ich brauche Geld“ von einer unbekannten Nummer",
+  "es": "«Soy yo, necesito dinero» desde un número que no conoces",
+  "fr": "« C’est moi, j’ai besoin d’argent » depuis un numéro inconnu",
+  "hi": "किसी अनजान नंबर से “मैं हूँ, मुझे पैसे चाहिए”",
+  "it": "«Sono io, mi servono soldi» da un numero che non conosci",
+  "ja": "知らない番号から「私だよ、お金が必要」",
+  "pt": "«Sou eu, preciso de dinheiro» de um número que não conheces",
+  "zh": "陌生号码说“是我，我需要钱”"
+ },
+ "Scammers pose as a child or grandchild with a new phone or an emergency. Call the person on the number you already have before sending anything.": {
+  "de": "Betrüger geben sich als Kind oder Enkel mit neuem Handy oder Notfall aus. Ruf die Person unter der Nummer an, die du schon hast, bevor du etwas schickst.",
+  "es": "Los estafadores se hacen pasar por un hijo o nieto con un teléfono nuevo o una emergencia. Llama a esa persona al número que ya tienes antes de enviar nada.",
+  "fr": "Les arnaqueurs se font passer pour un enfant ou un petit-enfant avec un nouveau téléphone ou une urgence. Appelle la personne au numéro que tu as déjà avant d’envoyer quoi que ce soit.",
+  "hi": "ठग नए फ़ोन या इमरजेंसी के बहाने बच्चा या पोता बनकर आते हैं। कुछ भी भेजने से पहले उस व्यक्ति को उसके पुराने नंबर पर कॉल करें।",
+  "it": "I truffatori si fingono un figlio o un nipote con un telefono nuovo o un’emergenza. Chiama la persona al numero che hai già prima di inviare qualsiasi cosa.",
+  "ja": "詐欺師は新しい携帯や緊急事態を口実に、子どもや孫になりすまします。何かを送る前に、知っている番号で本人に電話してください。",
+  "pt": "Os burlões fingem ser um filho ou neto com um telemóvel novo ou uma emergência. Liga à pessoa pelo número que já tens antes de enviares alguma coisa.",
+  "zh": "骗子会冒充换了新手机或遇到急事的孩子或孙辈。汇任何钱之前，先用你已有的号码打给本人确认。"
+ },
+ "\"It's me, new number\" — check before you reply": {
+  "de": "„Ich bin's, neue Nummer“ – erst prüfen, dann antworten",
+  "es": "«Soy yo, número nuevo»: compruébalo antes de responder",
+  "fr": "« C’est moi, nouveau numéro » — vérifie avant de répondre",
+  "hi": "“मैं हूँ, नया नंबर” — जवाब देने से पहले जाँचें",
+  "it": "«Sono io, numero nuovo»: controlla prima di rispondere",
+  "ja": "「私だよ、新しい番号」— 返信する前に確認を",
+  "pt": "«Sou eu, número novo» — confirma antes de responder",
+  "zh": "“是我，新号码”——回复前先核实"
+ },
+ "\"Hi Mum, I lost my phone\" is how family-emergency scams begin; the money request comes next. Call or text the number you already have for them first.": {
+  "de": "„Hallo Mama, ich hab mein Handy verloren“ – so beginnen Familien-Notfall-Betrügereien; die Geldbitte folgt. Ruf zuerst die Nummer an, die du schon hast.",
+  "es": "«Hola mamá, perdí el móvil» es como empiezan las estafas de emergencia familiar; luego piden dinero. Primero llama o escribe al número que ya tienes.",
+  "fr": "« Coucou maman, j’ai perdu mon téléphone » : c’est ainsi que commencent les arnaques à l’urgence familiale ; la demande d’argent suit. Appelle d’abord le numéro que tu as déjà.",
+  "hi": "“हाय मम्मी, मेरा फ़ोन खो गया” — फ़ैमिली इमरजेंसी स्कैम ऐसे ही शुरू होते हैं; फिर पैसे माँगे जाते हैं। पहले उनके पुराने नंबर पर कॉल या मैसेज करें।",
+  "it": "«Ciao mamma, ho perso il telefono» è l’inizio delle truffe dell’emergenza familiare; poi arriva la richiesta di soldi. Prima chiama o scrivi al numero che hai già.",
+  "ja": "「ママ、携帯なくした」は家族を装う詐欺の始まり方。次にお金を求めてきます。まず知っている番号に電話かメッセージを。",
+  "pt": "«Olá mãe, perdi o telemóvel» é como começam as burlas de emergência familiar; o pedido de dinheiro vem a seguir. Liga ou escreve primeiro para o número que já tens.",
+  "zh": "“妈，我手机丢了”是家人急事诈骗的开头，接下来就会要钱。先打给或发消息到你原来存的号码。"
+ },
+ "Promises big, fast profits": {
+  "de": "Verspricht große, schnelle Gewinne",
+  "es": "Promete ganancias grandes y rápidas",
+  "fr": "Promet des gains énormes et rapides",
+  "hi": "बड़े और जल्दी मुनाफ़े का वादा",
+  "it": "Promette guadagni grandi e veloci",
+  "ja": "大きく速い儲けを約束",
+  "pt": "Promete lucros grandes e rápidos",
+  "zh": "许诺高额快速回报"
+ },
+ "Guaranteed returns and \"turn $500 into $5,000\" are how investment and crypto scams hook you. Real investments never promise a profit.": {
+  "de": "„Garantierte Rendite“ und „aus 500 $ mach 5.000 $“ – so ködern Anlage- und Krypto-Betrüger. Echte Anlagen versprechen nie einen Gewinn.",
+  "es": "Los «rendimientos garantizados» y «convierte 500 $ en 5000 $» son el anzuelo de las estafas de inversión y cripto. Las inversiones reales nunca prometen ganancias.",
+  "fr": "Les « rendements garantis » et « transforme 500 $ en 5 000 $ » sont l’hameçon des arnaques à l’investissement et aux cryptos. Un vrai placement ne promet jamais de gain.",
+  "hi": "“गारंटीड रिटर्न” और “$500 को $5,000 बनाओ” — निवेश और क्रिप्टो स्कैम ऐसे ही फँसाते हैं। असली निवेश कभी मुनाफ़े का वादा नहीं करते।",
+  "it": "«Rendimenti garantiti» e «trasforma 500 $ in 5.000 $» sono l’esca delle truffe su investimenti e cripto. Gli investimenti veri non promettono mai un guadagno.",
+  "ja": "「保証された利回り」「500ドルを5,000ドルに」は投資・暗号資産詐欺の釣り文句。本物の投資は利益を約束しません。",
+  "pt": "«Retorno garantido» e «transforma 500 $ em 5000 $» são o isco das burlas de investimento e cripto. Investimentos verdadeiros nunca prometem lucro.",
+  "zh": "“保证收益”“500美元变5000美元”是投资和加密货币诈骗的诱饵。真正的投资从不承诺盈利。"
+ },
+ "Wants you to pay or sign in through their link": {
+  "de": "Will, dass du über ihren Link zahlst oder dich anmeldest",
+  "es": "Quiere que pagues o inicies sesión con su enlace",
+  "fr": "Veut que tu paies ou te connectes via son lien",
+  "hi": "चाहता है कि आप उनके लिंक से भुगतान या लॉगिन करें",
+  "it": "Vuole che paghi o accedi dal loro link",
+  "ja": "相手のリンクで支払いやログインをさせようとしている",
+  "pt": "Quer que pagues ou inicies sessão pelo link deles",
+  "zh": "要你通过他们的链接付款或登录"
+ },
+ "Real companies send you to their own app or the site you already know. A link to pay a toll or fee, \"update\" details or unlock an account is where cards and passwords get stolen. Open the company's app yourself instead.": {
+  "de": "Echte Firmen schicken dich in ihre eigene App oder auf die Seite, die du schon kennst. Ein Link zum Bezahlen einer Maut oder Gebühr, zum „Aktualisieren“ von Daten oder zum Entsperren eines Kontos ist der Ort, an dem Karten und Passwörter gestohlen werden. Öffne lieber selbst die App der Firma.",
+  "es": "Las empresas reales te envían a su propia app o al sitio que ya conoces. Un enlace para pagar un peaje o una tarifa, «actualizar» datos o desbloquear una cuenta es donde roban tarjetas y contraseñas. Abre tú mismo la app de la empresa.",
+  "fr": "Les vraies entreprises t’envoient vers leur propre app ou le site que tu connais. Un lien pour payer un péage ou des frais, « mettre à jour » tes infos ou débloquer un compte, c’est là que cartes et mots de passe sont volés. Ouvre plutôt toi-même l’app de l’entreprise.",
+  "hi": "असली कंपनियाँ आपको अपने ऐप या उस साइट पर भेजती हैं जिसे आप जानते हैं। टोल या फ़ीस भरने, डिटेल “अपडेट” करने या अकाउंट अनलॉक करने का लिंक — यहीं कार्ड और पासवर्ड चोरी होते हैं। कंपनी का ऐप ख़ुद खोलें।",
+  "it": "Le aziende vere ti mandano alla loro app o al sito che conosci già. Un link per pagare un pedaggio o una tariffa, «aggiornare» i dati o sbloccare un account è dove vengono rubate carte e password. Apri tu l’app dell’azienda.",
+  "ja": "本物の会社は自社アプリか、あなたが知っているサイトに案内します。通行料や手数料の支払い、情報の「更新」、アカウントのロック解除のリンクこそ、カードやパスワードが盗まれる場所です。会社のアプリを自分で開きましょう。",
+  "pt": "As empresas verdadeiras mandam-te para a app delas ou para o site que já conheces. Um link para pagar uma portagem ou taxa, «atualizar» dados ou desbloquear uma conta é onde se roubam cartões e palavras-passe. Abre tu a app da empresa.",
+  "zh": "真正的公司会让你去他们自己的 App 或你熟悉的网站。让你付过路费或手续费、“更新”资料或解锁账户的链接，正是盗取银行卡和密码的地方。请自己打开该公司的 App。"
+ },
+ "Says to reply so a link will work": {
+  "de": "Sagt, du sollst antworten, damit ein Link funktioniert",
+  "es": "Te pide responder para que funcione un enlace",
+  "fr": "Te demande de répondre pour qu’un lien fonctionne",
+  "hi": "लिंक चालू करने के लिए जवाब देने को कहता है",
+  "it": "Ti chiede di rispondere perché un link funzioni",
+  "ja": "リンクを有効にするため返信させようとする",
+  "pt": "Pede para responderes para um link funcionar",
+  "zh": "让你回复以便链接生效"
+ },
+ "Your phone switches links off in texts from unknown senders. \"Reply Y and reopen\" is the scammer getting around that protection — and confirms your number is active.": {
+  "de": "Dein Telefon schaltet Links in Nachrichten von Unbekannten ab. „Mit Y antworten und neu öffnen“ ist der Trick, diesen Schutz zu umgehen – und bestätigt, dass deine Nummer aktiv ist.",
+  "es": "Tu teléfono desactiva los enlaces de remitentes desconocidos. «Responde Y y vuelve a abrir» es el truco para saltarse esa protección, y confirma que tu número está activo.",
+  "fr": "Ton téléphone désactive les liens des expéditeurs inconnus. « Réponds Y et rouvre » sert à contourner cette protection — et confirme que ton numéro est actif.",
+  "hi": "आपका फ़ोन अनजान भेजने वालों के मैसेज में लिंक बंद कर देता है। “Y लिखकर दोबारा खोलें” उस सुरक्षा को बायपास करने का तरीका है — और इससे पता चलता है कि आपका नंबर चालू है।",
+  "it": "Il telefono disattiva i link nei messaggi di mittenti sconosciuti. «Rispondi Y e riapri» serve ad aggirare quella protezione, e conferma che il tuo numero è attivo.",
+  "ja": "iPhoneは知らない相手からのメッセージ内のリンクを無効にします。「Yと返信して開き直す」はその保護をすり抜ける手口で、番号が使われていることも知られてしまいます。",
+  "pt": "O teu telemóvel desativa links em mensagens de remetentes desconhecidos. «Responde Y e volta a abrir» é o truque para contornar essa proteção — e confirma que o teu número está ativo.",
+  "zh": "手机会屏蔽陌生发件人短信里的链接。“回复Y再重新打开”就是绕过这层保护的伎俩，还会让骗子确认你的号码有效。"
  }
 }
