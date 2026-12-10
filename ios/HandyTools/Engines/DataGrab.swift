@@ -297,14 +297,15 @@ enum DataGrab {
         func isContact(_ t: String) -> Bool {
             used.contains { t.contains($0) } || t.range(of: #"^\+?[\d\s().-]{7,}$"#, options: .regularExpression) != nil || t.lowercased().hasPrefix("www.") || t.contains("@")
         }
-        let street = #"\d{1,6} [A-Za-z0-9 .'-]{2,40}\b(?:Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Lane|Ln|Drive|Dr|Way|Suite|Ste|Floor|Court|Ct|Place|Pl|Square|Sq)\b"#
-        let cityLine = #"^[A-Za-z .'-]+,\s*[A-Z]{2}\s+\d{5}(?:-\d{4})?$"#
+        let street = #"(?:\d{1,6}|\d{1,3}(?:st|nd|rd|th)) [A-Za-z0-9 .,'-]{2,40}\b(?:Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Lane|Ln|Drive|Dr|Way|Suite|Ste|Floor|Court|Ct|Place|Pl|Square|Sq|Park|Marg|Nagar|Calle|Strasse|Straße|Rue|Via)\b|\b(?:Calle|Rue|Via|Avenida|Av\.) [A-Za-z0-9 .'-]{2,40}\d"#
+        // A city line: "San Francisco, CA 94105", "Mumbai 400063", "Salford M3 5JZ", "28001 Madrid".
+        let cityLine = #"^[A-Za-z .'-]+,\s*[A-Z]{2}\s+\d{5}(?:-\d{4})?$|^[A-Za-z .'-]{3,30},?\s+\d{6}$|^[A-Za-z .'-]{3,30},?\s+[A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2}$|^\d{5}\s+[A-Za-z .'-]{3,30}$"#
         // The address: the street cell, plus the city line under it in the same column.
         var addressCells = Set<Int>()
         if let si = cells.firstIndex(where: { $0.text.range(of: street, options: .regularExpression) != nil }) {
             var addr = cells[si].text; addressCells.insert(si)
             if let ci = cells.firstIndex(where: { $0.row == cells[si].row + 1 && $0.col == cells[si].col }),
-               cells[ci].text.range(of: #"\d{5}|,\s*[A-Z]{2}\b"#, options: .regularExpression) != nil {
+               cells[ci].text.range(of: #"\d{5}|,\s*[A-Z]{2}\b"#, options: .regularExpression) != nil || cells[ci].text.range(of: cityLine, options: .regularExpression) != nil {
                 addr += (addr.hasSuffix(",") ? " " : " ") + cells[ci].text; addressCells.insert(ci)
             }
             c.address = addr
@@ -349,8 +350,11 @@ enum DataGrab {
         } else if let k = ci {
             var name = cell(k); companyParts.insert(k)
             // A company name printed on two lines ("Studio" over "Salford") is one name.
+            // But a person's name under the company ("STUDIO SALFORD" over "Henrietta Mitchell") is the person, not more company.
             if let below = candidates.first(where: { cells[$0].row == cells[k].row + 1 && cells[$0].col == cells[k].col && $0 != ti }),
                cell(below).split(separator: " ").count <= 3, cell(below).rangeOfCharacter(from: .decimalDigits) == nil,
+               !(cell(below).range(of: personLike, options: .regularExpression) != nil && cell(below).range(of: companyWord, options: [.regularExpression, .caseInsensitive]) == nil
+                 && cell(below) != cell(below).uppercased()),
                cell(below).range(of: titleWords, options: [.regularExpression, .caseInsensitive]) == nil {
                 name += " " + cell(below); companyParts.insert(below)
             }

@@ -22,4 +22,14 @@ final class CardReadingTests: XCTestCase {
         do { let c = DataGrab.card("Jane Doe\nPhotographer\njane@janedoe.com\nwww.janedoe.com"); XCTAssertEqual(c.name, "Jane Doe"); XCTAssertEqual(c.title, "Photographer"); XCTAssertEqual(c.company, "") }
         XCTAssertEqual(DataGrab.card("Sarah O'Connor\nFounder & CEO\nBrightPath\nsarah@brightpath.co\nlinkedin.com/in/sarahoconnor\nbrightpath.co").website, "brightpath.co", "the company site before a LinkedIn profile")
     }
+
+    /// Layouts from the card lab (30 Nov) where the company sits above the name: the name is the person, not more company.
+    func testCompanyAboveTheName() {
+        let a = DataGrab.card("STUDIO SALFORD\nHenrietta Mitchell\nCreative Director\n+44 161 496 0732\nhenrietta@studiosalford.co.uk\nwww.studiosalford.co.uk\n12 Chapel Street\nSalford M3 5JZ")
+        XCTAssertEqual(a.name, "Henrietta Mitchell"); XCTAssertEqual(a.company, "STUDIO SALFORD"); XCTAssertEqual(a.website, "www.studiosalford.co.uk")
+        XCTAssertEqual(a.address, "12 Chapel Street Salford M3 5JZ")
+        let b = DataGrab.card("BRIGHTLINE LOGISTICS PVT LTD\nRajesh Kumar\nSenior Sales Manager\n+91 98201 45678\nrajesh.kumar@brightline.in\nbrightline.in\n4th Floor, Nirlon Park\nMumbai 400063")
+        XCTAssertEqual(b.name, "Rajesh Kumar"); XCTAssertEqual(b.company, "BRIGHTLINE LOGISTICS PVT LTD"); XCTAssertEqual(b.title, "Senior Sales Manager")
+        XCTAssertEqual(b.address, "4th Floor, Nirlon Park Mumbai 400063")
+    }
 }
