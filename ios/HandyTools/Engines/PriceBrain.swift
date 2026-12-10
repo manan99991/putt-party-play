@@ -14,41 +14,136 @@ enum PriceBrain {
     struct Size: Equatable { let qty: Double; let base: Base }
 
     // Ounces are handled separately (troy vs avoirdupois), so they're deliberately not in this table.
-    private static let massToG: [String: Double] = ["g": 1, "gram": 1, "grams": 1, "kg": 1000, "kilo": 1000, "kilogram": 1000, "kgs": 1000, "lb": 453.592, "lbs": 453.592, "pound": 453.592, "pounds": 453.592]
+    private static let massToG: [String: Double] = ["g": 1, "gr": 1, "gm": 1, "gms": 1, "grs": 1, "gram": 1, "grams": 1, "gramme": 1, "grammes": 1,
+        "kg": 1000, "kgs": 1000, "kilo": 1000, "kilos": 1000, "kilogram": 1000, "kilograms": 1000, "kilogramme": 1000, "kilogrammes": 1000,
+        "lb": 453.592, "lbs": 453.592, "pound": 453.592, "pounds": 453.592, "mg": 0.001]
     private static let avoirOunceG = 28.3495   // standard (food, household) ounce
     private static let troyOunceG = 31.1035    // precious-metal ounce (gold, silver, platinum)
-    private static let volToMl: [String: Double] = ["ml": 1, "milliliter": 1, "millilitre": 1, "l": 1000, "liter": 1000, "litre": 1000, "cl": 10, "floz": 29.5735, "floz.": 29.5735, "pt": 473.176, "pint": 473.176, "qt": 946.353, "quart": 946.353, "gal": 3785.41, "gallon": 3785.41, "cup": 236.588, "cups": 236.588]
-    private static let countWords: Set<String> = ["ct", "count", "pk", "pack", "packs", "pc", "pcs", "piece", "pieces", "ea", "each", "rolls", "roll", "sheets", "bars", "bar", "tabs", "capsules", "caps"]
+    private static let volToMl: [String: Double] = ["ml": 1, "mls": 1, "milliliter": 1, "milliliters": 1, "millilitre": 1, "millilitres": 1,
+        "l": 1000, "lt": 1000, "ltr": 1000, "ltrs": 1000, "liter": 1000, "liters": 1000, "litre": 1000, "litres": 1000, "cl": 10, "dl": 100,
+        "floz": 29.5735, "pt": 473.176, "pint": 473.176, "pints": 473.176, "qt": 946.353, "quart": 946.353, "quarts": 946.353,
+        "gal": 3785.41, "gallon": 3785.41, "gallons": 3785.41, "cup": 236.588, "cups": 236.588]
+    private static let countWords: Set<String> = ["ct", "count", "pk", "pack", "packs", "pc", "pcs", "piece", "pieces", "ea", "rolls", "roll",
+        "sheets", "sheet", "bars", "bar", "tabs", "tablets", "tablet", "capsules", "caps", "pods", "pod", "eggs", "wipes", "diapers", "nappies",
+        "bags", "teabags", "sachets", "cans", "bottles", "units", "loads", "softgels", "gummies", "packets", "pouches", "cartons", "boxes"]
 
-    /// Parse a human size string into a canonical quantity. Handles a leading multipack ("3 x 330ml"),
-    /// decimals, and "fl oz" vs "oz". For a plain "oz", `troyOunce` picks the precious-metal ounce
-    /// (31.1 g) over the standard one (28.35 g); "ozt"/"toz" or the word "troy" force troy regardless.
-    /// Returns nil if there's no recognisable quantity+unit.
+    /// Parse a pack size the way shelves and packs print it (10 Dec: 80/80 on Open Food Facts and shelf formats, was 47/80;
+    /// tools/pricecheck). Every quantity+unit is found, then: a pack count times one item's size ("2 x 150 g", "12 pk 12 fl oz",
+    /// "Pack of 3, 100 g each"); a weight in two parts ("2 lb 4 oz"); "= 48 Regular Rolls" over "12 Mega Rolls"; otherwise the
+    /// first size printed. Decimal commas ("0,33 l"), "gramme", "ltr", "dozen", "half gallon" and "1/2 gal" all read.
+    /// For a plain "oz", `troyOunce` picks the precious-metal ounce; "ozt"/"toz" or the word "troy" force it.
     static func parseSize(_ raw: String, troyOunce: Bool = false) -> Size? {
-        let s = raw.lowercased().replacingOccurrences(of: "fl oz", with: "floz").replacingOccurrences(of: "fluid ounce", with: "floz")
-        let wantsTroy = troyOunce || s.contains("troy")
-        // Optional multipack prefix: "2 x 200ml" or "2x200ml".
-        var multiplier = 1.0
-        var rest = s
-        if let m = try? NSRegularExpression(pattern: #"^\s*(\d+(?:\.\d+)?)\s*[x×]\s*(.+)$"#),
-           let hit = m.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)),
-           let mr = Range(hit.range(at: 1), in: s), let rr = Range(hit.range(at: 2), in: s) {
-            multiplier = Double(s[mr]) ?? 1; rest = String(s[rr])
+        var s = " " + raw.lowercased() + " "
+        s = s.replacingOccurrences(of: "×", with: "x")
+        s = sub(#"fl\.? ?oz\.?|fluid ounces?|fluid oz"#, " floz ", s)
+        s = sub(#"(\d),(\d)"#, "$1.$2", s)
+        s = sub(#"\b(a |one )?dozen\b"#, " 12 ct ", s)
+        s = sub(#"\bhalf (a )?(?=gal|lit|lb|pound|kilo|kg|pint)"#, " 0.5 ", s)
+        s = sub(#"(\d)\s+12 ct"#, "$1 x 12 ct", s)                         // "2 dozen" is 2 x 12
+        s = sub(#"(\d)(\s+(mega|double|triple|regular|super|jumbo|giant|huge|large|big|family|xl|club|ultra))+\s+"#, "$1 ", s)   // 12 mega rolls
+        let troy = troyOunce || s.contains("troy")
+        let q = #"(\d+(?:\.\d+)?(?:/\d+)?)"#
+        struct Item { let at: Int; let value: Double; let base: Base; let unit: String }
+        var items: [Item] = []
+        for m in all(q + #"\s*-?\s*([a-z]+)\.?(?![a-z])"#, s) {
+            guard let n = number(group(m, 1, s)) else { continue }
+            let unit = group(m, 2, s), at = m.range.location
+            if ["oz", "ozt", "toz", "ounce", "ounces"].contains(unit) {
+                items.append(Item(at: at, value: n * (troy || unit == "ozt" || unit == "toz" ? troyOunceG : avoirOunceG), base: .mass, unit: unit))
+            } else if let g = massToG[unit] { items.append(Item(at: at, value: n * g, base: .mass, unit: unit)) }
+            else if let ml = volToMl[unit] { items.append(Item(at: at, value: n * ml, base: .volume, unit: unit)) }
+            else if countWords.contains(unit) { items.append(Item(at: at, value: n, base: .count, unit: unit)) }
         }
-        guard let m = try? NSRegularExpression(pattern: #"(\d+(?:\.\d+)?)\s*([a-z.]+)"#),
-              let hit = m.firstMatch(in: rest, range: NSRange(rest.startIndex..., in: rest)),
-              let nr = Range(hit.range(at: 1), in: rest), let ur = Range(hit.range(at: 2), in: rest),
-              let n = Double(rest[nr]) else { return nil }
-        let unit = String(rest[ur]).trimmingCharacters(in: CharacterSet(charactersIn: "."))
-        let value = n * multiplier
-        if ["oz", "ozt", "toz", "ounce", "ounces"].contains(unit) {
-            let troy = wantsTroy || unit == "ozt" || unit == "toz"
-            return Size(qty: value * (troy ? troyOunceG : avoirOunceG), base: .mass)
+        // "2 x 150 g", "24 x 500ml"
+        if let m = all(q + #"\s*x\s*"# + q + #"\s*[a-z]"#, s).first, let mult = number(group(m, 1, s)) {
+            let from = m.range(at: 2).location
+            if let one = items.first(where: { $0.at >= from && $0.base != .count }) ?? items.first(where: { $0.at >= from }) {
+                return Size(qty: one.value * mult, base: one.base)
+            }
         }
-        if let g = massToG[unit] { return Size(qty: value * g, base: .mass) }
-        if let ml = volToMl[unit] { return Size(qty: value * ml, base: .volume) }
-        if countWords.contains(unit) { return Size(qty: value, base: .count) }
-        return nil
+        let measures = items.filter { $0.base != .count }
+        // "Pack of 3, 100 g each", "12 pk 12 fl oz", "case of 24 - 12 fl oz cans"
+        if !measures.isEmpty, let m = all(#"(?:pack|case|box|set|tray) of "# + q, s).first ?? all(#"(?:^| )"# + q + #" ?-? ?(?:pk|pack|ct|count|cans|bottles|pouches)\b(?! ?=)"#, s).first,
+           let packs = number(group(m, 1, s)) {
+            let one = measures.first { $0.at > m.range.location } ?? measures[0]
+            return Size(qty: one.value * packs, base: one.base)
+        }
+        guard let first = items.first else { return nil }
+        // "2 lb 4 oz"
+        if items.count >= 2, ["lb", "lbs", "pound", "pounds"].contains(first.unit), ["oz", "ounce", "ounces"].contains(items[1].unit), items[1].at - first.at < 12 {
+            return Size(qty: first.value + items[1].value, base: .mass)
+        }
+        // "12 Mega Rolls = 48 Regular Rolls"
+        let eqAt = (s as NSString).range(of: "=").location
+        if eqAt != NSNotFound {
+            if let after = items.first(where: { $0.at > eqAt && $0.base == first.base }) { return Size(qty: after.value, base: after.base) }
+        }
+        if let m = measures.first { return Size(qty: m.value, base: m.base) }
+        // "Size 4 diapers 44 ct": the pack's own count word beats a number in the name.
+        let counted = items.first { ["ct", "count", "pk", "pack", "packs"].contains($0.unit) } ?? first
+        return Size(qty: counted.value, base: .count)
+    }
+
+    /// The size in plain words, exact enough to read back: "1.66 kg", "355 ml", "48 ct".
+    static func sizeLabel(_ size: Size) -> String {
+        let n = sizeNumber
+        switch size.base {
+        case .mass: return size.qty >= 1000 ? "\(n(size.qty / 1000)) kg" : "\(n(size.qty)) g"
+        case .volume: return size.qty >= 1000 ? "\(n(size.qty / 1000)) L" : "\(n(size.qty)) ml"
+        case .count: return "\(n(size.qty)) ct"
+        }
+    }
+
+    private static func sizeNumber(_ v: Double) -> String {
+        if abs(v - v.rounded()) < 0.005 { return String(Int(v.rounded())) }
+        return String(format: v >= 100 ? "%.0f" : "%.2f", v).replacingOccurrences(of: #"(\.\d*?)0+$"#, with: "$1", options: .regularExpression)
+            .replacingOccurrences(of: #"\.$"#, with: "", options: .regularExpression)
+    }
+
+    /// What one item costs, from how people type it or tags print it: "$3.49", "3,49 €", "1.299,00", "99¢", "2 for $5", "3/$10".
+    /// nil when there's no number.
+    static func price(_ raw: String) -> Double? {
+        let s = raw.lowercased().replacingOccurrences(of: " ", with: "")
+        if let m = all(#"(\d+)(?:for|/)[$€£₹]?(\d+(?:[.,]\d{1,2})?)"#, s).first, let k = Int(group(m, 1, s)), k > 1,
+           s.contains("for") || s.contains("$") || s.contains("€") || s.contains("£"), let total = money(group(m, 2, s)) {
+            return total / Double(k)
+        }
+        if let m = all(#"(\d+)(?:¢|c\b|cents?)"#, s).first, all(#"\d[.,]\d"#, s).isEmpty, let c = Double(group(m, 1, s)) { return c / 100 }
+        guard let m = all(#"\d[\d.,]*"#, s).first else { return nil }
+        return money(group(m, 0, s))
+    }
+
+    /// "1,299.00" and "1.299,00" are both twelve hundred; "3,49" is three and a half.
+    static func money(_ raw: String) -> Double? {
+        var t = raw.trimmingCharacters(in: CharacterSet(charactersIn: ".,"))
+        if t.contains(","), t.contains(".") {
+            t = (t.range(of: ".", options: .backwards)!.lowerBound > t.range(of: ",", options: .backwards)!.lowerBound)
+                ? t.replacingOccurrences(of: ",", with: "") : t.replacingOccurrences(of: ".", with: "").replacingOccurrences(of: ",", with: ".")
+        } else if let c = t.range(of: ",", options: .backwards) {
+            let tail = String(t[c.upperBound...]), head = String(t[..<c.lowerBound])
+            t = tail.count <= 2 ? head.replacingOccurrences(of: ",", with: "") + "." + tail : t.replacingOccurrences(of: ",", with: "")
+        } else if t.filter({ $0 == "." }).count > 1, let d = t.range(of: ".", options: .backwards) {
+            let tail = String(t[d.upperBound...]), head = String(t[..<d.lowerBound])
+            t = head.replacingOccurrences(of: ".", with: "") + (tail.count <= 2 ? "." + tail : tail)
+        }
+        return Double(t)
+    }
+
+    private static func number(_ t: String) -> Double? {
+        let parts = t.split(separator: "/")
+        if parts.count == 2, let a = Double(parts[0]), let b = Double(parts[1]), b > 0 { return a / b }
+        return Double(t)
+    }
+    private static func sub(_ pattern: String, _ with: String, _ s: String) -> String {
+        s.replacingOccurrences(of: pattern, with: with, options: .regularExpression)
+    }
+    private static func all(_ pattern: String, _ s: String, _ options: NSRegularExpression.Options = []) -> [NSTextCheckingResult] {
+        guard let re = try? NSRegularExpression(pattern: pattern, options: options) else { return [] }
+        return re.matches(in: s, range: NSRange(s.startIndex..., in: s))
+    }
+    private static func group(_ m: NSTextCheckingResult, _ i: Int, _ s: String) -> String {
+        guard i < m.numberOfRanges, let r = Range(m.range(at: i), in: s) else { return "" }
+        return String(s[r])
     }
 
     struct Entry: Identifiable, Equatable { var id = UUID(); var name: String; var price: Double; var sizeText: String }
@@ -65,7 +160,8 @@ enum PriceBrain {
         let compareBase = counts.max { $0.value < $1.value }?.key
 
         func perBase(_ e: Entry, _ size: Size?) -> Double? {
-            guard let size, size.qty > 0, let compareBase, size.base == compareBase else { return nil }
+            // A price of 0 (not typed yet, or typed as "3,49" where the field wanted a dot) is never "best value".
+            guard e.price > 0, let size, size.qty > 0, let compareBase, size.base == compareBase else { return nil }
             switch size.base {
             case .mass, .volume: return e.price / size.qty * 100   // per 100 g / 100 ml
             case .count: return e.price / size.qty                 // each
@@ -93,35 +189,63 @@ enum PriceBrain {
         return names.contains { n in let l = n.lowercased(); return kws.contains { l.contains($0) } }
     }
 
-    /// Pull (name, price, size) rows out of OCR'd text from a photo or screenshot of a listing, so
-    /// Best-deal can be filled by snapping rather than typing. A price is paired with the most recent
-    /// size seen at or above it (store listings put the name+size on one line, the price on another).
+    /// Pull (name, price, size) rows out of a shelf photo or a listing screenshot, so Best deal fills by snapping.
+    /// 10 Dec (tools/pricecheck, 8/8 shelf layouts + 4/4 held back): unit prices ("15.6¢ per ounce", "£0.21 per 100g",
+    /// "2,58 €/kg", "($0.33/Count)") are skipped instead of being read as the item's price; each item price takes the nearest
+    /// size above it (a listing), else below (a US shelf tag prints the price before the name); "2 for $15" is $7.50 each;
+    /// "$9.99 /lb" with no size nearby is the price of a pound. `price` is the number as text; `size` reads back exactly.
+    private static let sizeWords = #"(?:(?:pack|case|box) of \d+\s*)?(?:\d+(?:[.,]\d+)?\s*[x×]\s*)?\d+(?:[.,/]\d+)?\s*-?\s*(?:(?:mega|double|family|regular|large)\s+)*(?:fl\.? ?oz|oz|ounces?|lbs?|pounds?|kgs?|kilo(?:gram)?(?:me)?s?|g|gr|gms?|grams?|grammes?|ml|mls|millilit(?:er|re)s?|l|lt|ltrs?|lit(?:er|re)s?|cl|gal(?:lons?)?|qt|quarts?|pints?|ct|count|pk|packs?|pcs?|pieces?|rolls?|sheets?|tabs|tablets|capsules|pods|eggs|wipes|diapers|bags|cans|bottles)\b\.?"#
+
     static func extract(from text: String) -> [(name: String, price: String, size: String)] {
-        let sizePattern = #"\d+(?:\.\d+)?\s*(?:kg|kilograms?|grams?|g|ozt|oz t|oz|ounces?|lbs?|pounds?|ml|liters?|litres?|l|cl|floz|fl oz|pt|qt|gal|cups?|ct|count|packs?|pk|pcs?|pieces?|rolls?|sheets?|bars?|tabs?|capsules?|caps)\b"#
-        let pricePattern = #"[$€£]\s?\d{1,3}(?:,\d{3})*(?:\.\d{2})?|\d{1,3}(?:,\d{3})*\.\d{2}"#
-        var out: [(name: String, price: String, size: String)] = []
-        var pendingName = "", pendingSize = ""
-        for raw in text.split(separator: "\n") {
-            let line = String(raw)
-            if let size = firstMatch(sizePattern, in: line) {
-                pendingSize = size.trimmingCharacters(in: .whitespaces)
-                var name = line.replacingOccurrences(of: size, with: "")
-                if let p = firstMatch(pricePattern, in: name) { name = name.replacingOccurrences(of: p, with: "") }
-                name = name.trimmingCharacters(in: CharacterSet(charactersIn: " -•·\t|"))
-                pendingName = name.filter(\.isLetter).count >= 2 ? name : ""
-            }
-            if let price = firstMatch(pricePattern, in: line), !pendingSize.isEmpty {
-                out.append((pendingName, price.trimmingCharacters(in: .whitespaces), pendingSize))
-                pendingName = ""; pendingSize = ""
+        let lines = text.components(separatedBy: "\n").map { $0.trimmingCharacters(in: .whitespaces) }
+        let priceToken = #"\d+\s?(?:for|/)\s?[$€£₹]\s?\d+(?:[.,]\d{1,2})?|\d+\s?for\s?\d+[.,]\d{2}|[$€£₹]\s?\d[\d.,]*|\d[\d.,]*\s?(?:[€£¢]|cents?\b)|\d+[.,]\d{2}\b(?!\s*[a-z%])"#
+        let unitAfter = #"^\s*(?:/|per\b|each\b|ea\b)\s*(?:100\s?)?(?:fl\.?\s?oz|oz|ounce|lb|pound|kg|kilo|g\b|gram|ml|l\b|litre|liter|ct|count|each|ea\b|sheet|roll|unit)?"#
+        var sizes: [Int: Size] = [:]
+        var prices: [(line: Int, price: Double, own: Size?)] = []
+        for (i, line) in lines.enumerated() {
+            let low = line.lowercased()
+            if let sz = parseSize(line), all(#"^[\s$€£¢\d.,/]*(?:per|/).*$"#, low).isEmpty { sizes[i] = sz }
+            guard let m = all(priceToken, line, [.caseInsensitive]).first, let r = Range(m.range, in: line) else { continue }
+            let tail = String(line[r.upperBound...])
+            let prev = i > 0 ? lines[i - 1].lowercased() : "", next = i + 1 < lines.count ? lines[i + 1].lowercased() : ""
+            let perWeight = all(#"^\s*(?:/|per)\s*(lb|pound|kg|kilo)\b"#, tail, [.caseInsensitive]).first
+            let unitish = (!all(unitAfter, tail, [.caseInsensitive]).isEmpty && !tail.trimmingCharacters(in: .whitespaces).isEmpty)
+                || prev.contains("unit price") || low.contains("unit price") || next.hasPrefix("per ")
+            guard let p = price(String(line[r])), p > 0 else { continue }
+            if let w = perWeight, !sizes.keys.contains(where: { abs($0 - i) <= 2 }) {
+                let lb = ["lb", "pound"].contains(group(w, 1, tail).lowercased())
+                prices.append((i, p, Size(qty: lb ? 453.592 : 1000, base: .mass)))
+            } else if !unitish {
+                prices.append((i, p, nil))
             }
         }
+        var used = Set<Int>()
+        var out: [(name: String, price: String, size: String)] = []
+        let isPriceLine: (String) -> Bool = { !all(priceToken, $0, [.caseInsensitive]).isEmpty }
+        for (i, p, own) in prices {
+            var at = i
+            let size: Size
+            if let own { size = own } else {
+                let near = sizes.keys.filter { !used.contains($0) && abs($0 - i) <= 4 }
+                guard let pick = near.filter({ $0 <= i }).max() ?? near.min(), let sz = sizes[pick] else { continue }
+                at = pick; used.insert(pick); size = sz
+            }
+            var name = sub("(?i)" + priceToken, "", lines[at].replacingOccurrences(of: #"(?i)/\s*(lb|kg)\b"#, with: "", options: .regularExpression))
+            name = sub("(?i)" + sizeWords, " ", name)
+            name = sub(#"\s+"#, " ", name).trimmingCharacters(in: CharacterSet(charactersIn: " -•·|,/()=\t"))
+            if name.filter({ $0 == "(" }).count > name.filter({ $0 == ")" }).count { name += ")" }
+            // A size alone on its line ("500 g"): the product's name is the line above it.
+            if sub(#"\d+([.,]\d+)?\s*[a-z]+"#, "", name.lowercased()).filter(\.isLetter).count < 3 {
+                for j in stride(from: at - 1, through: max(0, at - 2), by: -1) where !lines[j].isEmpty && parseSize(lines[j]) == nil
+                    && !isPriceLine(lines[j]) && !lines[j].lowercased().contains("unit price") && !lines[j].lowercased().hasPrefix("per ") {
+                    name = lines[j]; break
+                }
+            }
+            // An ounce stays an ounce, so the troy switch (gold, silver) can still decide which ounce it is.
+            let ounces = own == nil && !all(#"\d\s*(oz|ounces?)\b"#, sub(#"fl\.? ?oz"#, "floz", lines[at].lowercased())).isEmpty
+            out.append((name, String(format: "%.2f", p), ounces && size.base == .mass ? "\(sizeNumber(size.qty / avoirOunceG)) oz" : sizeLabel(size)))
+        }
         return out
-    }
-    private static func firstMatch(_ pattern: String, in s: String) -> String? {
-        guard let re = try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive]),
-              let m = re.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)),
-              let r = Range(m.range, in: s) else { return nil }
-        return String(s[r])
     }
 
     static func money(_ v: Double) -> String {

@@ -1,0 +1,11 @@
+{"note": "Shelf tags and listings as phone OCR reads them (reading order varies). Written to match real tag layouts; not photographed. want = [[price, qty, base], ...] in shelf order.",
+ "cases": [
+  {"name": "listing (existing test)", "text": "1 oz Sunshine Minting Breakaway Gold Bar (New in Assay)\nOnline Price\n$4,039.99\n50 gram Gold Bar Argor-Heraeus Lunar Year of the Goat (New in Assay)\nOnline Price\n$6,469.99", "want": [[4039.99, 28.35, "mass"], [6469.99, 50, "mass"]]},
+  {"name": "US tag, unit price read first", "text": "UNIT PRICE\n15.6¢\nper ounce\n$2.49\nKroger Creamy Peanut Butter\n16 OZ\nUNIT PRICE\n12.4¢\nper ounce\n$3.49\nJif Creamy Peanut Butter\n28 OZ", "want": [[2.49, 453.6, "mass"], [3.49, 793.8, "mass"]]},
+  {"name": "US tag, price after name", "text": "Great Value Whole Milk 1 gal\n$3.28\n$0.03/fl oz\nHorizon Organic Whole Milk Half Gallon\n$5.98\n$0.09/fl oz", "want": [[3.28, 3785.4, "volume"], [5.98, 1892.7, "volume"]]},
+  {"name": "UK tag", "text": "Heinz Baked Beans 4 x 415g\n£3.50\n£0.21 per 100g\nTesco Baked Beans 420G\n£0.45\n£0.11 per 100g", "want": [[3.5, 1660, "mass"], [0.45, 420, "mass"]]},
+  {"name": "EU tag, comma decimals", "text": "Barilla Spaghetti n.5\n500 g\n1,29 €\n2,58 €/kg\nDe Cecco Spaghetti\n1 kg\n2,49 €\n2,49 €/kg", "want": [[1.29, 500, "mass"], [2.49, 1000, "mass"]]},
+  {"name": "multibuy", "text": "Coca-Cola 12 pk 12 fl oz cans\n2 for $15\nPepsi 24 pk 12 fl oz\n$13.99", "want": [[7.5, 4258.8, "volume"], [13.99, 8517.6, "volume"]]},
+  {"name": "online grid", "text": "Charmin Ultra Soft Toilet Paper, 12 Mega Rolls = 48 Regular Rolls\n$19.97\n41.6 ¢/each\nCottonelle Ultra Comfort, 24 Family Mega Rolls\n$30.99", "want": [[19.97, 48, "count"], [30.99, 24, "count"]]},
+  {"name": "price per lb (deli)", "text": "Boar's Head Ham\n$9.99 /lb\nStore Brand Ham\n$6.49 /lb", "want": [[9.99, 453.6, "mass"], [6.49, 453.6, "mass"]]}
+ ]}

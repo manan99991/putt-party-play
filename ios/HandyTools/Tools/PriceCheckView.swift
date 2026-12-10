@@ -48,7 +48,7 @@ private struct ComparePanel: View {
     private var usesOz: Bool { rows.contains { $0.size.lowercased().contains("oz") } }
 
     private var ranked: [PriceBrain.Ranked] {
-        PriceBrain.rank(rows.map { PriceBrain.Entry(id: $0.id, name: $0.name, price: Double($0.price) ?? 0, sizeText: $0.size) }, troyOunce: troy)
+        PriceBrain.rank(rows.map { PriceBrain.Entry(id: $0.id, name: $0.name, price: PriceBrain.price($0.price) ?? 0, sizeText: $0.size) }, troyOunce: troy)
     }
 
     var body: some View {
@@ -122,7 +122,7 @@ private struct ComparePanel: View {
             if found.isEmpty {
                 scanNote = "Couldn't read a price and size from that. Try a clearer shot, or type them in below."
             } else {
-                rows = found.map { CompareRow(name: $0.name, price: $0.price.filter { $0.isNumber || $0 == "." }, size: $0.size) }
+                rows = found.map { CompareRow(name: $0.name, price: $0.price, size: $0.size) }
                 troyManual = nil   // let auto-detect re-run on the new names
                 scanNote = "Found \(found.count) item\(found.count == 1 ? "" : "s"). Check the numbers below."
             }
@@ -138,8 +138,8 @@ private struct CartPanel: View {
     @State private var budget = ""
     @State private var lines: [CartLine] = [CartLine()]
 
-    private var total: Double { lines.reduce(0) { $0 + (Double($1.price) ?? 0) } }
-    private var budgetValue: Double? { Double(budget) }
+    private var total: Double { lines.reduce(0) { $0 + (PriceBrain.price($1.price) ?? 0) } }
+    private var budgetValue: Double? { PriceBrain.price(budget) }
     private var remaining: Double? { budgetValue.map { $0 - total } }
     private var progress: Double {
         guard let b = budgetValue, b > 0 else { return 0 }
@@ -190,7 +190,7 @@ private struct SalePanel: View {
     @State private var first = "30"
     @State private var extra = ""
     @State private var tax = ""
-    private var r: PriceMath.Sale { PriceMath.sale(price: Double(price) ?? 0, discounts: [Double(first) ?? 0, Double(extra) ?? 0], taxPercent: Double(tax) ?? 0) }
+    private var r: PriceMath.Sale { PriceMath.sale(price: PriceBrain.price(price) ?? 0, discounts: [PriceBrain.price(first) ?? 0, PriceBrain.price(extra) ?? 0], taxPercent: PriceBrain.price(tax) ?? 0) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
@@ -203,13 +203,13 @@ private struct SalePanel: View {
                 ForEach(["10", "20", "25", "30", "40", "50", "70"], id: \.self) { p in HChip(text: "\(p)%", selected: first == p) { first = p } }
             }
             TextField(L("Sales tax % (optional)"), text: $tax).keyboardType(.decimalPad).priceField()
-            if (Double(price) ?? 0) > 0 {
+            if (PriceBrain.price(price) ?? 0) > 0 {
                 VStack(alignment: .leading, spacing: 6) {
                     HStack { Text(L("You pay")).font(HandyFont.bodyStrong); Spacer(); Text(PriceBrain.money(r.final)).font(.system(size: 26, weight: .bold, design: .rounded)) }
                     HStack { Text(L("You save")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary); Spacer(); Text(PriceBrain.money(r.saved)).font(HandyFont.body).foregroundStyle(HandyColor.success) }
                     HStack { Text(L("Real discount")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary); Spacer(); Text("\(PriceMath.percent(r.realPercent))% off").font(HandyFont.bodyStrong) }
-                    if (Double(extra) ?? 0) > 0 {
-                        Text("\(L("Not")) \(PriceMath.percent((Double(first) ?? 0) + (Double(extra) ?? 0)))% — \(L("the extra discount comes off the already-lower price."))")
+                    if (PriceBrain.price(extra) ?? 0) > 0 {
+                        Text("\(L("Not")) \(PriceMath.percent((PriceBrain.price(first) ?? 0) + (PriceBrain.price(extra) ?? 0)))% — \(L("the extra discount comes off the already-lower price."))")
                             .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                     }
                     if r.tax > 0 { Text("\(L("Includes tax")) \(PriceBrain.money(r.tax))").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
@@ -229,7 +229,7 @@ private struct SplitPanel: View {
     @State private var roundUp = true
     @State private var tipOnPreTax = true
     private var r: PriceMath.Split {
-        PriceMath.split(subtotal: Double(total) ?? 0, taxAmount: Double(tax) ?? 0, tipPercent: tip, people: people, roundUp: roundUp, tipOnPreTax: tipOnPreTax)
+        PriceMath.split(subtotal: PriceBrain.price(total) ?? 0, taxAmount: PriceBrain.price(tax) ?? 0, tipPercent: tip, people: people, roundUp: roundUp, tipOnPreTax: tipOnPreTax)
     }
 
     var body: some View {
@@ -243,7 +243,7 @@ private struct SplitPanel: View {
             Stepper("\(people) \(L(people == 1 ? "person" : "people"))", value: $people, in: 1...30)
             Toggle(L("Round each share up to the next whole amount"), isOn: $roundUp).font(HandyFont.caption).tint(HandyColor.accent)
             Toggle(L("Tip on the amount before tax"), isOn: $tipOnPreTax).font(HandyFont.caption).tint(HandyColor.accent)
-            if (Double(total) ?? 0) > 0 {
+            if (PriceBrain.price(total) ?? 0) > 0 {
                 VStack(alignment: .leading, spacing: 6) {
                     HStack { Text(L("Each person pays")).font(HandyFont.bodyStrong); Spacer(); Text(PriceBrain.money(r.each)).font(.system(size: 26, weight: .bold, design: .rounded)) }
                     HStack { Text(L("Tip")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary); Spacer(); Text(PriceBrain.money(r.tip)) }

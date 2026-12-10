@@ -1458,10 +1458,10 @@ final class EngineTests: XCTestCase {
         """
         let found = PriceBrain.extract(from: text)
         XCTAssertEqual(found.count, 2)
-        XCTAssertTrue(found[0].size.lowercased().contains("oz"))
-        XCTAssertTrue(found[0].price.contains("4,039"))
-        XCTAssertTrue(found[1].size.lowercased().contains("gram") || found[1].size.contains("50"))
-        XCTAssertTrue(found[1].price.contains("6,469"))
+        XCTAssertEqual(found[0].size, "1 oz", "an ounce stays an ounce so the troy switch still applies")
+        XCTAssertEqual(found[0].price, "4039.99")
+        XCTAssertEqual(found[1].size, "50 g")
+        XCTAssertEqual(found[1].price, "6469.99")
     }
 
     func testSizeParserHandlesMultipacksAndJunk() {

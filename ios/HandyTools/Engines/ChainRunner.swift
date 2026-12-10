@@ -1317,8 +1317,7 @@ enum ChainText {
     /// Ranks the priced, sized items found in the text by true unit price. nil when fewer than two can be compared.
     static func bestDeal(in text: String) -> String? {
         let entries = PriceBrain.extract(from: text).compactMap { row -> PriceBrain.Entry? in
-            let digits = row.price.filter { $0.isNumber || $0 == "." }
-            guard let price = Double(digits) else { return nil }
+            guard let price = PriceBrain.price(row.price), price > 0 else { return nil }
             return PriceBrain.Entry(name: row.name.isEmpty ? row.size : row.name, price: price, sizeText: row.size)
         }
         let ranked = PriceBrain.rank(entries).filter { $0.perBase != nil }.sorted { ($0.perBase ?? .infinity) < ($1.perBase ?? .infinity) }
