@@ -1,7 +1,5 @@
 == ipad (results)
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' passed (205.330 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' passed (191.025 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' passed (158.851 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' passed (199.631 seconds).
-<unknown>:0: error: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5] : Failed to terminate com.tenzy.toolkit:24014: Failed to terminate com.tenzy.toolkit:0
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' failed (179.748 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' passed (267.575 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 267.575 (267.647) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 267.575 (267.692) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 267.575 (267.693) seconds
