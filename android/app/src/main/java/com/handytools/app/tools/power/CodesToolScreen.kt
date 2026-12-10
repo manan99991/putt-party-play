@@ -102,7 +102,12 @@ private fun ScanTab() {
     var pickedUri by remember { mutableStateOf<Uri?>(null) }
     var imageError by remember { mutableStateOf(false) }
 
-    val permLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted = it }
+    // Test report TZ-03: a refused camera used to leave "Allow camera" doing nothing; now it says so and offers Settings.
+    var camDenied by remember { mutableStateOf(false) }
+    val permLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted = it; camDenied = !it }
+    androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
+        if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) { granted = true; camDenied = false }
+    }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u ->
         if (u != null) { pickedUri = u; imageError = false; decoded = null }
     }
@@ -148,8 +153,14 @@ private fun ScanTab() {
         NoteText(com.handytools.app.I18n.t("Point the camera at any QR or barcode. It reads on your phone — nothing is uploaded."))
     } else {
         Spacer(Modifier.height(HandyTokens.Space12))
-        HPrimaryButton("Allow camera") { permLauncher.launch(Manifest.permission.CAMERA) }
-        NoteText(com.handytools.app.I18n.t("Camera access lets you scan live. You can also scan a picture from your gallery without it."))
+        if (camDenied) {
+            com.handytools.app.ui.PermissionCard("Camera", "Tenzy needs the camera to scan codes live. You can still scan a code from a picture below.", false,
+                android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:${ctx.packageName}")),
+                "Open settings", "The camera is only used while you scan — nothing is recorded or uploaded.")
+        } else {
+            HPrimaryButton("Allow camera") { permLauncher.launch(Manifest.permission.CAMERA) }
+            NoteText(com.handytools.app.I18n.t("Camera access lets you scan live. You can also scan a picture from your gallery without it."))
+        }
     }
 
     Spacer(Modifier.height(HandyTokens.Space8))

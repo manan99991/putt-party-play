@@ -239,6 +239,11 @@ fun CleanupToolScreen() {
     var contactsGranted by remember { mutableStateOf(hasContacts()) }
     var contactsDenied by remember { mutableStateOf(false) }
     val contactsLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { contactsGranted = hasContacts(); if (!contactsGranted) contactsDenied = true }
+    // Test report TZ-01: permission granted in Android Settings, then Back — re-check on return so Scan unlocks at once.
+    androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
+        if (hasMedia()) { mediaGranted = true; mediaDenied = false }
+        if (hasContacts()) { contactsGranted = true; contactsDenied = false }
+    }
     var cReport by remember { mutableStateOf<ContactsReport?>(null) }
     var cSources by remember { mutableStateOf<Map<String, List<String>>>(emptyMap()) }
     var cBusy by remember { mutableStateOf(false) }
@@ -333,7 +338,8 @@ private fun SpaceTab(
         Text(
             when {
                 scanning -> phase
-                scan != null -> "to free · of ${CleanupEngine.human(scan.usedBytes)} used"
+                scan != null -> if (reclaim > 0) "you can free, from ${CleanupEngine.human(scan.usedBytes)} of photos and videos scanned"
+                                else "Nothing to clean in ${CleanupEngine.human(scan.usedBytes)} of photos and videos scanned"
                 scanFailed -> "Couldn't scan. Check photo access and try again."
                 else -> "Tap Scan to find what you can free up."
             },

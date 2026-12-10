@@ -25218,5 +25218,55 @@
   "ja": "端末上のAIも読んでいます…",
   "pt": "A IA do dispositivo também está a ler…",
   "zh": "设备端 AI 也在阅读…"
+ },
+ "Light sensor": {
+  "de": "Lichtsensor",
+  "es": "Sensor de luz",
+  "fr": "Capteur de lumière",
+  "hi": "लाइट सेंसर",
+  "it": "Sensore di luce",
+  "ja": "照度センサー",
+  "pt": "Sensor de luz",
+  "zh": "光线传感器"
+ },
+ "No light sensor": {
+  "de": "Kein Lichtsensor",
+  "es": "Sin sensor de luz",
+  "fr": "Pas de capteur de lumière",
+  "hi": "लाइट सेंसर नहीं है",
+  "it": "Nessun sensore di luce",
+  "ja": "照度センサーなし",
+  "pt": "Sem sensor de luz",
+  "zh": "没有光线传感器"
+ },
+ "Waiting for the light sensor…": {
+  "de": "Warte auf den Lichtsensor…",
+  "es": "Esperando al sensor de luz…",
+  "fr": "En attente du capteur de lumière…",
+  "hi": "लाइट सेंसर का इंतज़ार…",
+  "it": "In attesa del sensore di luce…",
+  "ja": "照度センサーを待っています…",
+  "pt": "Aguardando o sensor de luz…",
+  "zh": "正在等待光线传感器…"
+ },
+ "No reading from the light sensor yet. Point the top of the phone at the light; if nothing changes, this phone's sensor isn't sending readings — use the table to judge by eye.": {
+  "de": "Noch kein Messwert vom Lichtsensor. Richte die Oberseite des Telefons zum Licht; ändert sich nichts, sendet der Sensor dieses Telefons keine Werte – schätze mit der Tabelle.",
+  "es": "Aún no hay lectura del sensor de luz. Apunta la parte superior del teléfono a la luz; si no cambia nada, el sensor de este teléfono no envía lecturas: usa la tabla para calcularlo a ojo.",
+  "fr": "Pas encore de mesure du capteur de lumière. Orientez le haut du téléphone vers la lumière ; si rien ne change, le capteur de ce téléphone n’envoie pas de mesures — utilisez le tableau pour estimer à l’œil.",
+  "hi": "लाइट सेंसर से अभी कोई रीडिंग नहीं। फ़ोन का ऊपरी हिस्सा रोशनी की ओर करें; कुछ न बदले तो इस फ़ोन का सेंसर रीडिंग नहीं भेज रहा — तालिका से अंदाज़ा लगाएँ।",
+  "it": "Ancora nessuna lettura dal sensore di luce. Punta la parte alta del telefono verso la luce; se non cambia nulla, il sensore di questo telefono non invia letture: usa la tabella per stimare a occhio.",
+  "ja": "照度センサーからまだ値がありません。電話の上部を光に向けてください。変化がなければ、この電話のセンサーは値を送っていません。表を目安にしてください。",
+  "pt": "Ainda não há leitura do sensor de luz. Aponte a parte de cima do telefone para a luz; se nada mudar, o sensor deste telefone não está enviando leituras — use a tabela para estimar.",
+  "zh": "光线传感器还没有读数。把手机顶部对准光源；如果没有变化，说明这部手机的传感器没有发送读数——请参考表格目测。"
+ },
+ "Level and compass": {
+  "de": "Wasserwaage und Kompass",
+  "es": "Nivel y brújula",
+  "fr": "Niveau et boussole",
+  "hi": "लेवल और कम्पास",
+  "it": "Livella e bussola",
+  "ja": "水準器とコンパス",
+  "pt": "Nível e bússola",
+  "zh": "水平仪和指南针"
  }
 }

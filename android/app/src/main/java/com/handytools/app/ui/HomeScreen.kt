@@ -325,7 +325,9 @@ val TENZY_TOOL_COUNT = SEARCHABLE.count { it.route != "scansort" && it.route != 
  *  keeps the tuned letter ranking in front; the letter ranking also answers when meaning finds nothing. */
 fun searchTools(raw: String): List<HTool> {
     val letters = letterSearchTools(raw)
-    val docs = SEARCHABLE.map { MeaningSearch.Doc(it.route, MeaningSearch.Kind.TOOL, it.name, it.blurb + " " + it.about, it.keywords) }
+    // Test report TZ-08: "free up" found unrelated tools — the tile's job name ("Free up space") is searched too.
+    val docs = SEARCHABLE.map { MeaningSearch.Doc(it.route, MeaningSearch.Kind.TOOL, HomeShelves.jobName(it.route) ?: it.name,
+        it.name + " " + it.blurb + " " + it.about, it.keywords) }
     val hits = MeaningSearch.rank(raw, docs, MeaningSearch::synonyms)
     if (hits.isEmpty()) return letters
     val byId = SEARCHABLE.associateBy { it.route }
@@ -385,8 +387,10 @@ fun HomeScreen(onOpen: (String) -> Unit) {
             when (tab) {
                 // Home (23 Nov, same design as the iPhone): For you, every tab on screen, tiles named for the job.
                 0 -> HomeTabsScreen(onOpen = onOpen, onBuild = { said -> com.handytools.app.tools.builder.BuilderHandoff.ask = said; tab = 1 }, onSeeAll = { tab = 3 })
-                1 -> Box(Modifier.fillMaxSize().statusBarsPadding()) { com.handytools.app.tools.builder.BuilderScreen() }
-                2 -> SettingsScreen(onOpen = onOpen)
+                // Test report TZ-05: Back on Build or Settings goes Home first, instead of leaving the app.
+                // (Registered before the screen, so the screen's own Back — closing a sheet — still wins.)
+                1 -> { androidx.activity.compose.BackHandler { tab = 0 }; Box(Modifier.fillMaxSize().statusBarsPadding()) { com.handytools.app.tools.builder.BuilderScreen() } }
+                2 -> { androidx.activity.compose.BackHandler { tab = 0 }; SettingsScreen(onOpen = onOpen) }
                 // Home › See all: every helper by tab, searchable; Back (or the system back) returns Home.
                 3 -> { androidx.activity.compose.BackHandler { tab = 0 }; AllHelpersScreen(onOpen = onOpen, onBack = { tab = 0 }) }
                 else -> Column(Modifier.fillMaxSize().statusBarsPadding()) {

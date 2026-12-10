@@ -444,9 +444,16 @@ private fun LightPanel() {
         else -> "Daylight"
     }
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Pill(if (present) "Runs natively · ambient light sensor" else "No light sensor", if (present) HandyColors.Accent else HandyColors.Amber)
+        // Test report TZ-02: a sensor that never reports (covered, broken, or an emulator) used to show "—" and nothing else.
+        var silent by remember { mutableStateOf(false) }
+        androidx.compose.runtime.LaunchedEffect(present) { kotlinx.coroutines.delay(3000); silent = lux < 0f }
+        Pill(if (present) com.handytools.app.I18n.t("Light sensor") else com.handytools.app.I18n.t("No light sensor"), if (present) HandyColors.Accent else HandyColors.Amber)
         InstrBigReadout(if (present && lux >= 0f) "${lux.roundToInt()}" else "—")
         InstrSubLine(if (present) (if (desc.isEmpty()) "lux" else "lux · $desc") else "lux")
+        if (present && lux < 0f) {
+            InstrSubLine(if (silent) com.handytools.app.I18n.t("No reading from the light sensor yet. Point the top of the phone at the light; if nothing changes, this phone's sensor isn't sending readings — use the table to judge by eye.")
+                         else com.handytools.app.I18n.t("Waiting for the light sensor…"), HandyColors.Amber)
+        }
         if (present) InstrBar((kotlin.math.log10((lux.coerceAtLeast(1f)).toDouble()).toFloat() / 5f))
         if (!present) {
             InstrSubLine("This phone has no ambient light sensor, so there's no live reading — use the table to judge by eye.", HandyColors.Amber)

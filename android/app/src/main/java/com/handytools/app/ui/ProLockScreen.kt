@@ -30,7 +30,8 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun ProLockScreen(route: String, onBack: () -> Unit, onPro: () -> Unit) {
     val tool = (TOOLS + SCANSORT_TOOLS + MORE_TOOLS).firstOrNull { it.route == route }
-    val name = tool?.name ?: "This tool"
+    // Test report TZ-04: the paywall says the job the person tapped ("Test my internet"), not the tool's inner name.
+    val name = HomeShelves.jobName(route)?.let { com.handytools.app.I18n.t(it) } ?: tool?.name ?: "This tool"
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         IconButton(onClick = onBack, modifier = Modifier.align(Alignment.TopStart).statusBarsPadding().padding(4.dp)) {
             Icon(Icons.Outlined.ArrowBack, "Back", tint = MaterialTheme.colorScheme.onBackground)

@@ -58,7 +58,7 @@ object HomeShelves {
         "medreminder" to "Medicine reminders", "brief" to "Morning summary", "sorted" to "Track a bill", "receipts" to "Keep receipts", "pricecheck" to "Compare prices",
         "wallet" to "Keep my cards",
         "cleanup" to "Free up space", "shrinkvideos" to "Shrink big videos", "shrinkphotos" to "Shrink big photos", "storage" to "See what's using space", "myphone" to "About my phone",
-        "network" to "Test my internet", "instruments" to "Level, compass, meters", "flashlight" to "Flashlight and SOS",
+        "network" to "Test my internet", "instruments" to "Level and compass", "flashlight" to "Flashlight and SOS",
         "quick" to "Quick buttons", "parked" to "Find my car", "gpsdash" to "Speedometer",
     )
 
