@@ -1,40 +1,40 @@
-    t =   612.73s         Checking existence of `"trailer-result" Any`
-    t =   614.01s         Capturing element debug description
-    t =   614.01s     Checking existence of `"trailer-result" Any`
-    t =   620.49s Checking existence of `"trailer-result" Any`
-    t =   620.64s Checking existence of `"trailer-result" Any`
-    t =   620.72s Tear Down
-Test Case '-[HandyToolsUITests.CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]' passed (624.602 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testPhotoStudioTakesAPhoto]' started.
-    t =     0.01s Start Test at 2026-12-10 07:25:12.418
-    t =     0.17s Set Up
-    t =     0.17s Open com.tenzy.toolkit
-    t =     0.18s     Launch com.tenzy.toolkit
-    t =     0.18s         Terminate com.tenzy.toolkit:15515
-2026-12-10 07:25:16.115 xcodebuild[2573:13620] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-10 07:25:16.116 xcodebuild[2573:13620] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     6.49s         Setting up automation session
-    t =    22.04s         Wait for com.tenzy.toolkit to idle
-    t =    31.12s Waiting 30.0s for "tool-camera" Button to exist
-    t =    32.21s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-camera" Button`
-    t =    32.21s         Checking existence of `"tool-camera" Button`
-    t =    32.52s Checking existence of `"tool-camera" Button`
-    t =    32.67s Find the "tool-camera" Button
-    t =    34.21s Tap "tool-camera" Button
-    t =    34.22s     Wait for com.tenzy.toolkit to idle
-    t =    34.28s     Find the "tool-camera" Button
-    t =    34.37s     Check for interrupting elements affecting "tool-camera" Button
-    t =    34.69s     Synthesize event
-    t =    35.12s     Wait for com.tenzy.toolkit to idle
-    t =    35.59s Checking existence of `Button (First Match)`
-    t =    35.69s Tear Down
-Test Case '-[HandyToolsUITests.CameraButtonTests testPhotoStudioTakesAPhoto]' passed (37.992 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testPostAVideoGoesStraightToThePlatformPicked]' started.
-    t =     0.00s Start Test at 2026-12-10 07:25:50.408
-    t =     0.12s Set Up
-    t =     0.12s Open com.tenzy.toolkit
-    t =     0.12s     Launch com.tenzy.toolkit
-    t =     0.13s         Terminate com.tenzy.toolkit:25655
-2026-12-10 07:25:52.099 xcodebuild[2573:13620] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-10 07:25:52.099 xcodebuild[2573:13620] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     4.24s         Setting up automation session
+    t =   110.42s Waiting 4.0s for "celebrate-make" Button to exist
+    t =   111.50s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-make" Button`
+    t =   111.51s         Checking existence of `"celebrate-make" Button`
+    t =   111.82s Checking existence of `"celebrate-make" Button`
+    t =   111.91s Checking existence of `"celebrate-make" Button`
+    t =   112.03s Find the "celebrate-make" Button
+    t =   112.13s Find the "celebrate-make" Button
+    t =   112.23s Find the Window (First Match)
+    t =   112.24s Swipe up Target Application 'com.tenzy.toolkit'
+    t =   112.24s     Wait for com.tenzy.toolkit to idle
+    t =   112.28s     Find the Target Application 'com.tenzy.toolkit'
+    t =   112.36s     Check for interrupting elements affecting "Tenzy" Application
+    t =   112.50s     Synthesize event
+    t =   113.02s     Wait for com.tenzy.toolkit to idle
+    t =   113.80s Checking existence of `"celebrate-make" Button`
+    t =   114.01s Find the "celebrate-make" Button
+    t =   115.18s Tap "celebrate-make" Button
+    t =   115.18s     Wait for com.tenzy.toolkit to idle
+    t =   115.19s     Find the "celebrate-make" Button
+    t =   115.33s     Check for interrupting elements affecting "celebrate-make" Button
+    t =   115.47s     Synthesize event
+    t =   115.81s     Wait for com.tenzy.toolkit to idle
+    t =   115.89s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
+    t =   126.33s Checking existence of `"studio-post" Any`
+    t =   136.61s Checking existence of `"studio-post" Any`
+    t =   147.25s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|31 s and still waiting
+    t =   157.66s Checking existence of `"studio-post" Any`
+    t =   168.05s Checking existence of `"studio-post" Any`
+    t =   178.31s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|63 s and still waiting
+    t =   189.45s Checking existence of `"studio-post" Any`
+    t =   200.00s Checking existence of `"studio-post" Any`
+    t =   210.28s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|94 s and still waiting
+    t =   220.55s Checking existence of `"studio-post" Any`
+    t =   230.90s Checking existence of `"studio-post" Any`
+    t =   241.23s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|125 s and still waiting
