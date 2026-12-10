@@ -457,7 +457,7 @@ private struct ArchiveTile: View {
             ZStack(alignment: .topTrailing) {
                 RoundedRectangle(cornerRadius: 10).fill(HandyColor.surface).frame(height: 92)
                     .overlay {
-                        if let thumb { Image(uiImage: thumb).resizable().scaledToFill().frame(height: 92).clipped() }
+                        if let thumb { Image(uiImage: thumb).resizable().scaledToFill().frame(height: 92).clipped().contentShape(Rectangle()) }
                         else { Image(systemName: icon).font(.system(size: 28)).foregroundStyle(HandyColor.accent) }
                     }
                     .clipShape(RoundedRectangle(cornerRadius: 10))
