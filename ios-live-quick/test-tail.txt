@@ -1,40 +1,40 @@
-RENDER|swirl|10.6 s of video in 23.0 s
-Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' passed (27.141 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' started.
-2026-12-10 07:19:19.072669+0000 HandyTools[5425:55606] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-10 07:19:19.082520+0000 HandyTools[5425:55606] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|blinds|10.1 s of video in 30.2 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' passed (33.955 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' started.
-2026-12-10 07:19:52.535281+0000 HandyTools[5425:51186] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-10 07:19:52.537591+0000 HandyTools[5425:51186] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|cardFlip|10.6 s of video in 18.4 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' passed (21.728 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' started.
-2026-12-10 07:20:17.335887+0000 HandyTools[5425:47026] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-10 07:20:17.340771+0000 HandyTools[5425:47026] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|carousel|15.5 s of video in 26.2 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' passed (32.556 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' started.
-2026-12-10 07:20:47.571878+0000 HandyTools[5425:55606] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-10 07:20:47.574789+0000 HandyTools[5425:55606] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|cube|16.3 s of video in 28.5 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' passed (32.720 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' started.
-2026-12-10 07:21:22.002145+0000 HandyTools[5425:47026] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-10 07:21:22.061803+0000 HandyTools[5425:47026] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|doors|11.2 s of video in 26.0 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' passed (31.753 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' started.
-2026-12-10 07:22:04.264952+0000 HandyTools[5425:76217] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-10 07:22:04.275339+0000 HandyTools[5425:76217] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|filmStrip|12.0 s of video in 34.3 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' passed (50.649 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFlipbookIsARealStackOfPagesTurning]' started.
-2026-12-10 07:22:47.238148+0000 HandyTools[5425:76218] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-10 07:22:47.249543+0000 HandyTools[5425:76218] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|flipbook|6.8 s of video in 21.6 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheFlipbookIsARealStackOfPagesTurning]' passed (30.224 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFoldIsARealAccordion]' started.
-2026-12-10 07:23:12.974959+0000 HandyTools[5425:51186] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-10 07:23:12.977933+0000 HandyTools[5425:51186] [] (Fig) signalled err=-12900 at <>:2705
+Test Case '-[HandyToolsTests.EngineTests testColorTypeCheckPairsFoolOnlyTheirOwnEye]' passed (0.129 seconds).
+Test Case '-[HandyToolsTests.EngineTests testColorVisionHighlightCubeKeepsTargetGreysRest]' started.
+Test Case '-[HandyToolsTests.EngineTests testColorVisionHighlightCubeKeepsTargetGreysRest]' passed (0.030 seconds).
+Test Case '-[HandyToolsTests.EngineTests testColorVisionMatricesBehave]' started.
+Test Case '-[HandyToolsTests.EngineTests testColorVisionMatricesBehave]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.EngineTests testColorVisionNamesAndAverage]' started.
+Test Case '-[HandyToolsTests.EngineTests testColorVisionNamesAndAverage]' passed (0.243 seconds).
+Test Case '-[HandyToolsTests.EngineTests testComicStripInksPanelsAndLaysThemOut]' started.
+2026-12-10 07:33:18.848810+0000 HandyTools[5425:120412] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-10 07:33:18.963621+0000 HandyTools[5425:120412] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-10 07:33:19.038711+0000 HandyTools[5425:95327] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.EngineTests testComicStripInksPanelsAndLaysThemOut]' passed (2.395 seconds).
+Test Case '-[HandyToolsTests.EngineTests testContactsBackupDueLogic]' started.
+Test Case '-[HandyToolsTests.EngineTests testContactsBackupDueLogic]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.EngineTests testContactsCategorize]' started.
+Test Case '-[HandyToolsTests.EngineTests testContactsCategorize]' passed (0.008 seconds).
+Test Case '-[HandyToolsTests.EngineTests testContactsCountryCodeAndBackupReminder]' started.
+Test Case '-[HandyToolsTests.EngineTests testContactsCountryCodeAndBackupReminder]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.EngineTests testContactsProSearchesFiltersExportsAndPlans]' started.
+Test Case '-[HandyToolsTests.EngineTests testContactsProSearchesFiltersExportsAndPlans]' passed (0.014 seconds).
+Test Case '-[HandyToolsTests.EngineTests testCrossfadeHalfwayIsAMixOfBothPhotos]' started.
+2026-12-10 07:33:25.910920+0000 HandyTools[5425:95327] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-10 07:33:26.036482+0000 HandyTools[5425:110800] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-10 07:33:26.654553+0000 HandyTools[5425:120412] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.EngineTests testCrossfadeHalfwayIsAMixOfBothPhotos]' passed (10.019 seconds).
+Test Case '-[HandyToolsTests.EngineTests testCutoutEdgesArePulledInAndFeathered]' started.
+Test Case '-[HandyToolsTests.EngineTests testCutoutEdgesArePulledInAndFeathered]' passed (0.360 seconds).
+Test Case '-[HandyToolsTests.EngineTests testDailyBriefSaysWhatMattersToday]' started.
+Test Case '-[HandyToolsTests.EngineTests testDailyBriefSaysWhatMattersToday]' passed (0.049 seconds).
+Test Case '-[HandyToolsTests.EngineTests testDataGrabReceiptCardEventTable]' started.
+Test Case '-[HandyToolsTests.EngineTests testDataGrabReceiptCardEventTable]' passed (0.275 seconds).
+Test Case '-[HandyToolsTests.EngineTests testDescribeItBuildsWhatWasAskedOrSaysWhatsMissing]' started.
+Test Case '-[HandyToolsTests.EngineTests testDescribeItBuildsWhatWasAskedOrSaysWhatsMissing]' passed (0.338 seconds).
+Test Case '-[HandyToolsTests.EngineTests testDictationLosesFillersAndStumbles]' started.
+Test Case '-[HandyToolsTests.EngineTests testDictationLosesFillersAndStumbles]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.EngineTests testDuplicateHashSeparatesDifferentDocuments]' started.
+Test Case '-[HandyToolsTests.EngineTests testDuplicateHashSeparatesDifferentDocuments]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.EngineTests testEnhanceProducesAValidImageBothModes]' started.
+Test Case '-[HandyToolsTests.EngineTests testEnhanceProducesAValidImageBothModes]' passed (0.718 seconds).
+Test Case '-[HandyToolsTests.EngineTests testEveryAnimationHasRealInBetweenFramesAndTheCurlTurnsLikeABook]' started.
