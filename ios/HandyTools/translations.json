@@ -61988,5 +61988,225 @@
   "ja": "白黒、ちらつく映写機、傷とほこり。本物のように少し速く、音なしで再生されます。音楽を付けることもできます。最初にタイトルカードが出ます。",
   "pt": "Preto e branco, projetor a tremeluzir, riscos e pó. Passa mais depressa e sem som, como antigamente — junte música se quiser. Começa com o seu cartão de título.",
   "zh": "黑白画面、闪烁的放映机、划痕和灰尘。像真的一样播放得更快且无声——想要的话可以加音乐。以你的片头字幕卡开场。"
+ },
+ "%d saved to Photos": {
+  "de": "%d in Fotos gesichert",
+  "es": "%d guardados en Fotos",
+  "fr": "%d enregistrés dans Photos",
+  "hi": "%d Photos में सेव हुए",
+  "it": "%d salvati in Foto",
+  "ja": "%d件を写真に保存しました",
+  "pt": "%d guardados nas Fotos",
+  "zh": "已将 %d 项存储到照片"
+ },
+ "Save %d to Photos": {
+  "de": "%d in Fotos sichern",
+  "es": "Guardar %d en Fotos",
+  "fr": "Enregistrer %d dans Photos",
+  "hi": "%d Photos में सेव करें",
+  "it": "Salva %d in Foto",
+  "ja": "%d件を写真に保存",
+  "pt": "Guardar %d nas Fotos",
+  "zh": "将 %d 项存储到照片"
+ },
+ "file picked": {
+  "de": "Datei ausgewählt",
+  "es": "archivo elegido",
+  "fr": "fichier choisi",
+  "hi": "फ़ाइल चुनी",
+  "it": "file scelto",
+  "ja": "ファイルを選択",
+  "pt": "ficheiro escolhido",
+  "zh": "个文件已选"
+ },
+ "files picked": {
+  "de": "Dateien ausgewählt",
+  "es": "archivos elegidos",
+  "fr": "fichiers choisis",
+  "hi": "फ़ाइलें चुनी",
+  "it": "file scelti",
+  "ja": "ファイルを選択",
+  "pt": "ficheiros escolhidos",
+  "zh": "个文件已选"
+ },
+ "Choose “Allow While Using App”. When iPhone asks again, choose “Change to Always Allow”.": {
+  "de": "Wähle „Beim Verwenden der App erlauben“. Wenn das iPhone erneut fragt, wähle „Zu ‚Immer erlauben‘ wechseln“.",
+  "es": "Elige «Permitir al usar la app». Cuando el iPhone vuelva a preguntar, elige «Cambiar a Permitir siempre».",
+  "fr": "Choisis « Autoriser lorsque l’app est active ». Quand l’iPhone redemande, choisis « Toujours autoriser ».",
+  "hi": "“ऐप का उपयोग करते समय अनुमति दें” चुनें। जब iPhone फिर पूछे, तो “हमेशा अनुमति दें में बदलें” चुनें।",
+  "it": "Scegli «Consenti mentre usi l’app». Quando l’iPhone chiede di nuovo, scegli «Cambia in Consenti sempre».",
+  "ja": "「Appの使用中は許可」を選びます。iPhoneがもう一度尋ねたら「常に許可に変更」を選びます。",
+  "pt": "Escolhe «Permitir ao usar a app». Quando o iPhone voltar a perguntar, escolhe «Alterar para Permitir sempre».",
+  "zh": "选择“使用App时允许”。iPhone 再次询问时，选择“更改为始终允许”。"
+ },
+ "Continue": {
+  "de": "Weiter",
+  "es": "Continuar",
+  "fr": "Continuer",
+  "hi": "जारी रखें",
+  "it": "Continua",
+  "ja": "続ける",
+  "pt": "Continuar",
+  "zh": "继续"
+ },
+ "Find your car without lifting a finger": {
+  "de": "Dein Auto finden, ohne einen Finger zu rühren",
+  "es": "Encuentra tu coche sin mover un dedo",
+  "fr": "Retrouve ta voiture sans lever le petit doigt",
+  "hi": "बिना कुछ किए अपनी कार ढूँढें",
+  "it": "Ritrova l’auto senza muovere un dito",
+  "ja": "何もしなくても車が見つかる",
+  "pt": "Encontra o teu carro sem mexer um dedo",
+  "zh": "不动手指就能找到你的车"
+ },
+ "Getting your files ready…": {
+  "de": "Deine Dateien werden vorbereitet …",
+  "es": "Preparando tus archivos…",
+  "fr": "Préparation de tes fichiers…",
+  "hi": "आपकी फ़ाइलें तैयार हो रही हैं…",
+  "it": "Preparo i tuoi file…",
+  "ja": "ファイルを準備しています…",
+  "pt": "A preparar os teus ficheiros…",
+  "zh": "正在准备你的文件…"
+ },
+ "It stays on your phone": {
+  "de": "Es bleibt auf deinem Telefon",
+  "es": "Se queda en tu teléfono",
+  "fr": "Tout reste sur ton téléphone",
+  "hi": "यह आपके फ़ोन पर ही रहता है",
+  "it": "Resta sul tuo telefono",
+  "ja": "すべて端末内に保存",
+  "pt": "Fica no teu telemóvel",
+  "zh": "只保存在你的手机上"
+ },
+ "Light on battery": {
+  "de": "Schont den Akku",
+  "es": "Gasta poca batería",
+  "fr": "Économe en batterie",
+  "hi": "बैटरी पर हल्का",
+  "it": "Leggero sulla batteria",
+  "ja": "バッテリーにやさしい",
+  "pt": "Poupa bateria",
+  "zh": "省电"
+ },
+ "On for testing · tap to see the plans": {
+  "de": "Zum Testen aktiv · tippe für die Abos",
+  "es": "Activo para pruebas · toca para ver los planes",
+  "fr": "Activé pour les tests · touche pour voir les offres",
+  "hi": "टेस्टिंग के लिए चालू · प्लान देखने के लिए टैप करें",
+  "it": "Attivo per i test · tocca per vedere i piani",
+  "ja": "テスト用にオン · タップしてプランを表示",
+  "pt": "Ativo para testes · toca para ver os planos",
+  "zh": "测试中已开启 · 轻点查看方案"
+ },
+ "Photos access is off. Allow it in Settings to save here.": {
+  "de": "Der Zugriff auf Fotos ist aus. Erlaube ihn in den Einstellungen, um hier zu sichern.",
+  "es": "El acceso a Fotos está desactivado. Actívalo en Ajustes para guardar aquí.",
+  "fr": "L’accès à Photos est désactivé. Autorise-le dans Réglages pour enregistrer ici.",
+  "hi": "Photos की अनुमति बंद है। यहाँ सेव करने के लिए सेटिंग्स में इसे चालू करें।",
+  "it": "L’accesso a Foto è disattivato. Consentilo in Impostazioni per salvare qui.",
+  "ja": "写真へのアクセスがオフです。ここに保存するには設定で許可してください。",
+  "pt": "O acesso às Fotos está desligado. Permite-o nas Definições para guardar aqui.",
+  "zh": "照片访问已关闭。请在“设置”中允许后再存储。"
+ },
+ "Tap a file to preview it. Tap Select to save or share several at once.": {
+  "de": "Tippe auf eine Datei für die Vorschau. Tippe auf Auswählen, um mehrere auf einmal zu sichern oder zu teilen.",
+  "es": "Toca un archivo para verlo. Toca Seleccionar para guardar o compartir varios a la vez.",
+  "fr": "Touche un fichier pour l’aperçu. Touche Sélectionner pour en enregistrer ou partager plusieurs à la fois.",
+  "hi": "प्रीव्यू के लिए फ़ाइल पर टैप करें। एक साथ कई सेव या शेयर करने के लिए चुनें पर टैप करें।",
+  "it": "Tocca un file per l’anteprima. Tocca Seleziona per salvarne o condividerne più insieme.",
+  "ja": "ファイルをタップでプレビュー。選択をタップすると複数をまとめて保存・共有できます。",
+  "pt": "Toca num ficheiro para pré-visualizar. Toca em Selecionar para guardar ou partilhar vários de uma vez.",
+  "zh": "轻点文件即可预览。轻点“选择”可一次存储或分享多个。"
+ },
+ "Tap or sweep a finger across files to pick them.": {
+  "de": "Tippe auf Dateien oder streiche darüber, um sie auszuwählen.",
+  "es": "Toca o desliza el dedo sobre los archivos para elegirlos.",
+  "fr": "Touche ou balaie les fichiers du doigt pour les choisir.",
+  "hi": "फ़ाइलें चुनने के लिए टैप करें या उन पर उँगली फेरें।",
+  "it": "Tocca o scorri il dito sui file per sceglierli.",
+  "ja": "タップするか指でなぞってファイルを選びます。",
+  "pt": "Toca ou desliza o dedo pelos ficheiros para os escolher.",
+  "zh": "轻点或用手指划过文件来选择。"
+ },
+ "Use in a tool": {
+  "de": "In einem Tool verwenden",
+  "es": "Usar en una herramienta",
+  "fr": "Utiliser dans un outil",
+  "hi": "किसी टूल में इस्तेमाल करें",
+  "it": "Usa in uno strumento",
+  "ja": "ツールで使う",
+  "pt": "Usar numa ferramenta",
+  "zh": "在工具中使用"
+ },
+ "What to tap": {
+  "de": "Was du tippen musst",
+  "es": "Qué tocar",
+  "fr": "Quoi toucher",
+  "hi": "क्या टैप करें",
+  "it": "Cosa toccare",
+  "ja": "タップするもの",
+  "pt": "O que tocar",
+  "zh": "要点什么"
+ },
+ "Why “Always”": {
+  "de": "Warum „Immer“",
+  "es": "Por qué «Siempre»",
+  "fr": "Pourquoi « Toujours »",
+  "hi": "“हमेशा” क्यों",
+  "it": "Perché «Sempre»",
+  "ja": "なぜ「常に」なのか",
+  "pt": "Porquê «Sempre»",
+  "zh": "为什么要“始终”"
+ },
+ "Your location is never uploaded, sold or shared. Tenzy has no servers that could see it.": {
+  "de": "Dein Standort wird nie hochgeladen, verkauft oder geteilt. Tenzy hat keine Server, die ihn sehen könnten.",
+  "es": "Tu ubicación nunca se sube, se vende ni se comparte. Tenzy no tiene servidores que puedan verla.",
+  "fr": "Ta position n’est jamais envoyée, vendue ni partagée. Tenzy n’a aucun serveur qui pourrait la voir.",
+  "hi": "आपकी लोकेशन कभी अपलोड, बेची या शेयर नहीं की जाती। Tenzy के पास कोई सर्वर नहीं है जो इसे देख सके।",
+  "it": "La tua posizione non viene mai caricata, venduta o condivisa. Tenzy non ha server che possano vederla.",
+  "ja": "位置情報がアップロード、販売、共有されることはありません。Tenzyにはそれを見られるサーバーがありません。",
+  "pt": "A tua localização nunca é enviada, vendida nem partilhada. O Tenzy não tem servidores que a possam ver.",
+  "zh": "你的位置绝不会被上传、出售或分享。Tenzy 没有任何能看到它的服务器。"
+ },
+ "Your spot has to be saved the moment you park, even when Tenzy is closed. That only works with location set to Always.": {
+  "de": "Dein Parkplatz muss in dem Moment gesichert werden, in dem du parkst, auch wenn Tenzy geschlossen ist. Das geht nur mit Standort auf „Immer“.",
+  "es": "Tu sitio debe guardarse en el momento en que aparcas, aunque Tenzy esté cerrado. Solo funciona con la ubicación en «Siempre».",
+  "fr": "Ta place doit être enregistrée au moment où tu te gares, même si Tenzy est fermé. Cela ne marche qu’avec la position sur « Toujours ».",
+  "hi": "पार्क करते ही आपकी जगह सेव होनी चाहिए, Tenzy बंद हो तब भी। यह सिर्फ़ लोकेशन “हमेशा” पर होने से ही काम करता है।",
+  "it": "Il tuo posto va salvato nel momento in cui parcheggi, anche con Tenzy chiuso. Funziona solo con la posizione su «Sempre».",
+  "ja": "Tenzyを閉じていても、駐車した瞬間に場所を保存する必要があります。それには位置情報を「常に」にする必要があります。",
+  "pt": "O teu lugar tem de ser guardado no momento em que estacionas, mesmo com o Tenzy fechado. Só funciona com a localização em «Sempre».",
+  "zh": "即使 Tenzy 已关闭，也要在你停车的那一刻保存车位。只有把定位设为“始终”才能做到。"
+ },
+ "iPhone wakes Tenzy only when you start or stop driving. GPS isn't running in between.": {
+  "de": "Das iPhone weckt Tenzy nur, wenn du losfährst oder anhältst. Dazwischen läuft kein GPS.",
+  "es": "El iPhone despierta a Tenzy solo cuando empiezas o terminas de conducir. El GPS no funciona entre medias.",
+  "fr": "L’iPhone ne réveille Tenzy que quand tu commences ou finis de rouler. Le GPS ne tourne pas entre les deux.",
+  "hi": "iPhone Tenzy को सिर्फ़ तब जगाता है जब आप ड्राइव शुरू या ख़त्म करते हैं। बीच में GPS नहीं चलता।",
+  "it": "L’iPhone risveglia Tenzy solo quando inizi o finisci di guidare. Nel frattempo il GPS non è attivo.",
+  "ja": "iPhoneがTenzyを起こすのは運転の開始時と終了時だけ。その間GPSは動いていません。",
+  "pt": "O iPhone só acorda o Tenzy quando começas ou paras de conduzir. O GPS não está a funcionar entretanto.",
+  "zh": "只有在你开始或停止驾驶时，iPhone 才会唤醒 Tenzy。其间 GPS 不会运行。"
+ },
+ "Read it aloud, listen later": {
+  "de": "Vorlesen, später anhören",
+  "es": "Leer en voz alta, escuchar luego",
+  "fr": "Lire à voix haute, écouter plus tard",
+  "hi": "पढ़कर सुनाएँ, बाद में सुनें",
+  "it": "Leggi ad alta voce, ascolta dopo",
+  "ja": "読み上げて、あとで聞く",
+  "pt": "Ler em voz alta, ouvir depois",
+  "zh": "朗读出来，稍后再听"
+ },
+ "Reads any text, page or PDF aloud and saves it as audio to play later.": {
+  "de": "Liest jeden Text, jede Seite oder PDF vor und sichert sie als Audio zum späteren Anhören.",
+  "es": "Lee en voz alta cualquier texto, página o PDF y lo guarda como audio para escucharlo luego.",
+  "fr": "Lit à voix haute un texte, une page ou un PDF et l’enregistre en audio pour plus tard.",
+  "hi": "कोई भी टेक्स्ट, पेज या PDF पढ़कर सुनाता है और बाद में सुनने के लिए ऑडियो के रूप में सेव करता है।",
+  "it": "Legge ad alta voce qualsiasi testo, pagina o PDF e lo salva come audio da ascoltare dopo.",
+  "ja": "テキスト、ページ、PDFを読み上げ、あとで聞けるよう音声として保存します。",
+  "pt": "Lê em voz alta qualquer texto, página ou PDF e guarda-o como áudio para ouvir depois.",
+  "zh": "朗读任何文本、网页或 PDF，并存为音频以便稍后播放。"
  }
 }

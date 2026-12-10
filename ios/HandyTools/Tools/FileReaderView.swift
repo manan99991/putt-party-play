@@ -397,7 +397,7 @@ private struct ArchiveReader: View {
                             .secondaryButton().accessibilityIdentifier("archive-files")
                     }
                     if pickedMedia > 0 {
-                        Button { Task { await act(.photos) } } label: { Label(L("Save \(pickedMedia) to Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity) }
+                        Button { Task { await act(.photos) } } label: { Label(String(format: L("Save %d to Photos"), pickedMedia), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity) }
                             .secondaryButton().accessibilityIdentifier("archive-photos")
                     }
                 }.disabled(working)
