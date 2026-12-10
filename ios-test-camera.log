@@ -1,5 +1,6 @@
 == camera (results)
-Test Case '-[HandyToolsUITests.CameraButtonTests testThePhotoPickerTakesAPhoto]' passed (47.781 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 47.781 (47.810) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 47.781 (47.811) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 47.781 (47.815) seconds
+Test Case '-[HandyToolsUITests.CameraButtonTests testAVideoHelperRunsOnAClipItRecorded]' passed (41.481 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testBeatReelRecordsAClipAndCutsAReel]' passed (107.972 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testCelebrateRecordsAClip]' passed (25.269 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testFitUnderALimitTakesAPhoto]' passed (19.686 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]' passed (44.944 seconds).
