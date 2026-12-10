@@ -14,13 +14,37 @@ enum ThinkingEngine {
         let due: Date?
     }
 
-    /// Split a brain-dump into candidate task lines — by line first, then by comma/semicolon within a line,
-    /// so both "one per line" and "a, b, c" dumps work. Trimmed, blanks dropped.
+    /// Split a brain-dump into candidate task lines — by line, comma and semicolon, and also the way people actually
+    /// type (10 Dec): sentences ("taxes. renew passport. return the package"), "but" / "then" / "also", and "and"
+    /// when a new job starts after it ("get groceries and reply to Sarah's email and pay the bill" is three; "milk and
+    /// eggs" stays one). Leading "I need to / should / have to" is dropped, and pure filler ("so much to do") goes.
     static func split(_ dump: String) -> [String] {
-        dump.split(whereSeparator: { $0 == "\n" || $0 == "\r" })
+        var pieces = dump.replacingOccurrences(of: "’", with: "'")
+            .split(whereSeparator: { $0 == "\n" || $0 == "\r" })
             .flatMap { $0.split(whereSeparator: { $0 == "," || $0 == ";" }) }
-            .map { $0.trimmingCharacters(in: .whitespaces) }
-            .filter { !$0.isEmpty }
+            .map(String.init)
+        // Sentences: a full stop, ! or ? followed by a space (not "3.5", not "Dr. Lee").
+        pieces = pieces.flatMap { p -> [String] in
+            let marked = p.replacingOccurrences(of: #"(?<!\b(?:dr|mr|mrs|ms|st|vs|etc|e\.g|i\.e|no|jr|sr))([.!?])\s+(?=\S)"#, with: "$1\u{1F}", options: [.regularExpression, .caseInsensitive])
+            return marked.components(separatedBy: "\u{1F}")
+        }
+        // "but", "then", "and then", "also", "plus" start a new piece.
+        pieces = pieces.flatMap { $0.replacingOccurrences(of: #"\s+(?:but|and then|then|also|plus)\s+"#, with: "\u{1F}", options: [.regularExpression, .caseInsensitive]).components(separatedBy: "\u{1F}") }
+        // "and" only when a new job follows it.
+        let verbs = "pay|reply|respond|call|ring|phone|text|email|e-mail|message|book|clean|finish|send|go|get|pick|take|make|do|fix|return|renew|write|check|schedule|wash|walk|cook|order|cancel|file|submit|buy|drop|post|mail|tidy|vacuum|water|feed|study|read|prepare|prep|print|sign|update|start|sort|change|charge|collect|visit|meet|see|plan|organi[sz]e|answer|follow"
+        pieces = pieces.flatMap { $0.replacingOccurrences(of: #"\s+and\s+(?=(?:also\s+)?(?:"# + verbs + #")\b)"#, with: "\u{1F}", options: [.regularExpression, .caseInsensitive]).components(separatedBy: "\u{1F}") }
+        return pieces.map { p -> String in
+            var t = p.trimmingCharacters(in: .whitespaces).trimmingCharacters(in: CharacterSet(charactersIn: ".!?"))
+            t = t.replacingOccurrences(of: #"^(?:and\s+|so\s+|oh\s+and\s+)?(?:i\s+)?(?:still\s+|really\s+|also\s+)?(?:need to|needs to|have to|has to|gotta|got to|should|must|want to|wanna|ought to|remember to|don't forget to|dont forget to|i'll|i will)\s+"#, with: "", options: [.regularExpression, .caseInsensitive])
+            return t.trimmingCharacters(in: .whitespaces)
+        }
+        .filter { !$0.isEmpty && !isFiller($0) }
+    }
+
+    /// "so much to do", "where do I start", "ugh" — words about the list, not a job on it.
+    static func isFiller(_ s: String) -> Bool {
+        let l = s.lowercased().trimmingCharacters(in: .whitespaces)
+        return l.range(of: #"^(?:ugh+|argh+|ok(?:ay)?|so|hmm+|help|lol|idk|(?:there's\s+|i\s+have\s+|got\s+)?(?:so much|too much|a lot|lots|loads|tons)(?:\s+(?:of\s+stuff|of\s+things))?(?:\s+to\s+do|\s+on\s+my\s+plate)?|where (?:do|should) i (?:even )?start|(?:my )?to ?do(?: list)?(?: today)?|today|things to do)$"#, options: .regularExpression) != nil
     }
 
     /// Dump → unique enriched tasks (case-insensitive dedupe, first kept), in the order dumped.

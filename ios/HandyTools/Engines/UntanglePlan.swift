@@ -106,11 +106,11 @@ enum UntanglePlan {
 
     /// Words that are a state, not a task — they shape the plan but don't become a step.
     static func isStateLine(_ s: String) -> Bool {
-        let states = unwellWords + lowWords + bedWords + ["feeling", "i feel", "mood"]
+        let states = unwellWords + lowWords + bedWords + ["feeling", "i feel", "feel awful", "feel terrible", "feel rough", "feel bad", "feel like crap", "mood", "awful", "terrible"]
         let taskVerbs = ["buy", "get", "pick up", "call", "book", "clean", "finish", "send", "pay", "shower", "cook", "go to", "take", "make", "do"]
         let l = s.lowercased()
         if has(l, bedWords) && l.split(separator: " ").count <= 7 { return true }   // "can't get out of bed" is a state
-        return has(l, states) && !has(l, taskVerbs) && l.split(separator: " ").count <= 6
+        return has(l, states) && !has(l, taskVerbs) && l.split(separator: " ").count <= 9
     }
 
     /// Whole-word / whole-phrase match, so "low" doesn't fire on "follow" and "ill" not on "pillow".
