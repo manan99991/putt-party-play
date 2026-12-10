@@ -46,7 +46,8 @@ enum Invoice {
     /// Made without Tenzy Pro each calendar month (invoices and quotes together).
     static let freePerMonth = 3
 
-    static func round2(_ v: Double) -> Double { (v * 100).rounded() / 100 }
+    /// To the cent, half a cent up — on the amount as written: 1.005 is stored as 1.00499999… and used to come out 1.00.
+    static func round2(_ v: Double) -> Double { ((v * 100) + (v < 0 ? -1e-7 : 1e-7)).rounded() / 100 }
 
     /// The next number for this kind: one past the highest used so far ("INV-0007" after "INV-0006").
     static func nextNumber(_ kind: Kind, after docs: [Doc]) -> String {
