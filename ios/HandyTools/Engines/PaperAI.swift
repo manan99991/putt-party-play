@@ -28,7 +28,7 @@ enum PaperAI {
                                              ("calendar", .calendar), ("list", .lists), ("poster", .poster), ("flyer", .poster),
                                              ("business card", .card), ("card", .card), ("label", .label), ("bill", .bill),
                                              ("invoice", .bill), ("letter", .bill), ("page", .page)]
-        let hits = words.compactMap { w, k -> (String.Index, Paper.Kind)? in low.range(of: "\\b\(w)\\b", options: .regularExpression).map { ($0.lowerBound, k) } }
+        let hits = words.compactMap { w, k -> (String.Index, Paper.Kind)? in low.range(of: "\\b\(w)s?\\b", options: .regularExpression).map { ($0.lowerBound, k) } }
         return hits.min { $0.0 < $1.0 }?.1
     }
 
