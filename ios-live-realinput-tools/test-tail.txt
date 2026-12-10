@@ -1,40 +1,40 @@
-    t =  1728.02s Wait for com.tenzy.toolkit to become Running Foreground
-    t =  1731.04s Requesting snapshot of accessibility hierarchy for app with pid 63924
-    t =  1731.30s Requesting snapshot of accessibility hierarchy for app with pid 63924
-    t =  1734.35s Requesting snapshot of accessibility hierarchy for app with pid 63924
-    t =  1734.47s Requesting snapshot of accessibility hierarchy for app with pid 63924
-    t =  1737.52s Requesting snapshot of accessibility hierarchy for app with pid 63924
-    t =  1737.67s Requesting snapshot of accessibility hierarchy for app with pid 63924
-    t =  1740.71s Requesting snapshot of accessibility hierarchy for app with pid 63924
-    t =  1740.84s Requesting snapshot of accessibility hierarchy for app with pid 63924
-    t =  1743.88s Requesting snapshot of accessibility hierarchy for app with pid 63924
-    t =  1744.01s Requesting snapshot of accessibility hierarchy for app with pid 63924
-    t =  1747.06s Requesting snapshot of accessibility hierarchy for app with pid 63924
-    t =  1747.21s Requesting snapshot of accessibility hierarchy for app with pid 63924
-    t =  1747.26s Swipe up Target Application 'com.tenzy.toolkit'
-    t =  1747.26s     Wait for com.tenzy.toolkit to idle
-    t =  1747.26s     Find the Target Application 'com.tenzy.toolkit'
-    t =  1747.28s     Check for interrupting elements affecting "Tenzy" Application
-    t =  1747.33s     Synthesize event
-    t =  1747.78s     Wait for com.tenzy.toolkit to idle
-    t =  1748.26s Swipe up Target Application 'com.tenzy.toolkit'
-    t =  1748.26s     Wait for com.tenzy.toolkit to idle
-    t =  1748.27s     Find the Target Application 'com.tenzy.toolkit'
-    t =  1748.31s     Check for interrupting elements affecting "Tenzy" Application
-    t =  1748.35s     Synthesize event
-    t =  1748.79s     Wait for com.tenzy.toolkit to idle
-    t =  1749.29s Requesting snapshot of accessibility hierarchy for app with pid 63924
-    t =  1749.42s Requesting snapshot of accessibility hierarchy for app with pid 63924
-TOOLINPUT audiocompress: ok 29s
-    t =  1749.44s Terminate com.tenzy.toolkit:63924
-    t =  1750.50s Open com.tenzy.toolkit
-    t =  1750.50s     Launch com.tenzy.toolkit
-2026-12-10 09:54:19.779 xcodebuild[2796:14379] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-10 09:54:19.779 xcodebuild[2796:14379] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =  1752.02s         Setting up automation session
-    t =  1758.60s         Wait for com.tenzy.toolkit to idle
-    t =  1762.21s Wait for com.tenzy.toolkit to become Running Foreground
-    t =  1765.23s Requesting snapshot of accessibility hierarchy for app with pid 65483
-    t =  1766.04s Requesting snapshot of accessibility hierarchy for app with pid 65483
-    t =  1769.09s Requesting snapshot of accessibility hierarchy for app with pid 65483
-    t =  1769.26s Requesting snapshot of accessibility hierarchy for app with pid 65483
+    t =  2339.22s Open com.tenzy.toolkit
+    t =  2339.22s     Launch com.tenzy.toolkit
+2026-12-10 10:04:08.507 xcodebuild[2796:14379] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 10:04:08.507 xcodebuild[2796:14379] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =  2339.91s         Setting up automation session
+    t =  2345.27s         Wait for com.tenzy.toolkit to idle
+    t =  2348.40s Wait for com.tenzy.toolkit to become Running Foreground
+    t =  2351.41s Requesting snapshot of accessibility hierarchy for app with pid 96412
+    t =  2351.75s Requesting snapshot of accessibility hierarchy for app with pid 96412
+    t =  2354.82s Requesting snapshot of accessibility hierarchy for app with pid 96412
+    t =  2355.00s Requesting snapshot of accessibility hierarchy for app with pid 96412
+    t =  2358.06s Requesting snapshot of accessibility hierarchy for app with pid 96412
+    t =  2358.23s Requesting snapshot of accessibility hierarchy for app with pid 96412
+    t =  2361.30s Requesting snapshot of accessibility hierarchy for app with pid 96412
+    t =  2361.54s Requesting snapshot of accessibility hierarchy for app with pid 96412
+    t =  2364.61s Requesting snapshot of accessibility hierarchy for app with pid 96412
+    t =  2364.82s Requesting snapshot of accessibility hierarchy for app with pid 96412
+    t =  2367.87s Requesting snapshot of accessibility hierarchy for app with pid 96412
+    t =  2368.10s Requesting snapshot of accessibility hierarchy for app with pid 96412
+    t =  2368.17s Swipe up Target Application 'com.tenzy.toolkit'
+    t =  2368.17s     Wait for com.tenzy.toolkit to idle
+    t =  2368.18s     Find the Target Application 'com.tenzy.toolkit'
+    t =  2368.22s     Check for interrupting elements affecting "Tenzy" Application
+    t =  2368.26s     Synthesize event
+    t =  2368.71s     Wait for com.tenzy.toolkit to idle
+    t =  2369.41s Swipe up Target Application 'com.tenzy.toolkit'
+    t =  2369.41s     Wait for com.tenzy.toolkit to idle
+    t =  2369.41s     Find the Target Application 'com.tenzy.toolkit'
+    t =  2369.50s     Check for interrupting elements affecting "Tenzy" Application
+    t =  2369.55s     Synthesize event
+    t =  2370.00s     Wait for com.tenzy.toolkit to idle
+    t =  2370.48s Requesting snapshot of accessibility hierarchy for app with pid 96412
+    t =  2370.68s Requesting snapshot of accessibility hierarchy for app with pid 96412
+TOOLINPUT colorvision: ok 31s
+    t =  2370.75s Terminate com.tenzy.toolkit:96412
+    t =  2371.77s Open com.tenzy.toolkit
+    t =  2371.77s     Launch com.tenzy.toolkit
+2026-12-10 10:04:41.050 xcodebuild[2796:14379] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 10:04:41.050 xcodebuild[2796:14379] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =  2372.52s         Setting up automation session
