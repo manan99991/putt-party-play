@@ -32,9 +32,9 @@ func XCTAssertNotNil<T>(_ a: @autoclosure () throws -> T?, _ m: String = "", lin
     do { if try a() == nil { note("expected a value \(m)", line) } } catch { note("threw", line) }
 }
 func XCTAssertGreaterThan<T: Comparable>(_ a: @autoclosure () throws -> T, _ b: @autoclosure () throws -> T, _ m: String = "", line: UInt = #line) { if let x = try? a(), let y = try? b(), x > y {} else { note("not greater", line) } }
-func XCTAssertGreaterThanOrEqual<T: Comparable>(_ a: @autoclosure () throws -> T, _ b: @autoclosure () throws -> T, line: UInt = #line) { if let x = try? a(), let y = try? b(), x >= y {} else { note("not >=", line) } }
-func XCTAssertLessThan<T: Comparable>(_ a: @autoclosure () throws -> T, _ b: @autoclosure () throws -> T, line: UInt = #line) { if let x = try? a(), let y = try? b(), x < y {} else { note("not less", line) } }
-func XCTAssertLessThanOrEqual<T: Comparable>(_ a: @autoclosure () throws -> T, _ b: @autoclosure () throws -> T, line: UInt = #line) { if let x = try? a(), let y = try? b(), x <= y {} else { note("not <=", line) } }
+func XCTAssertGreaterThanOrEqual<T: Comparable>(_ a: @autoclosure () throws -> T, _ b: @autoclosure () throws -> T, _ m: String = "", line: UInt = #line) { if let x = try? a(), let y = try? b(), x >= y {} else { note("not >=", line) } }
+func XCTAssertLessThan<T: Comparable>(_ a: @autoclosure () throws -> T, _ b: @autoclosure () throws -> T, _ m: String = "", line: UInt = #line) { if let x = try? a(), let y = try? b(), x < y {} else { note("not less", line) } }
+func XCTAssertLessThanOrEqual<T: Comparable>(_ a: @autoclosure () throws -> T, _ b: @autoclosure () throws -> T, _ m: String = "", line: UInt = #line) { if let x = try? a(), let y = try? b(), x <= y {} else { note("not <=", line) } }
 func XCTUnwrap<T>(_ a: @autoclosure () throws -> T?, _ m: String = "", line: UInt = #line) throws -> T { guard let v = try a() else { note("unwrap nil", line); throw Unwrap() }; return v }
 func XCTFail(_ m: String = "", line: UInt = #line) { note("fail \(m)", line) }
 func XCTAssertThrowsError<T>(_ a: @autoclosure () throws -> T, line: UInt = #line) { do { _ = try a(); note("did not throw", line) } catch {} }

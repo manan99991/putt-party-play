@@ -26,10 +26,14 @@ enum PriceMath {
         let n = Double(max(1, people))
         let tipBase = tipOnPreTax ? subtotal : subtotal + taxAmount
         let tip = ((tipBase * max(0, tipPercent) / 100) * 100).rounded() / 100
-        let total = subtotal + taxAmount + tip
-        let exact = total / n
-        let each = roundUp ? exact.rounded(.up) : (exact * 100).rounded(.up) / 100
-        return Split(tip: tip, total: total, each: each, extra: max(0, each * n - total))
+        // In whole cents: $1.10 split two ways is 55¢ each. Dividing dollars (1.1 / 2 * 100 = 55.000000000000007)
+        // used to round that up to 56¢, a cent too much in about 1 split in 7 (10 Dec).
+        let cents = Int((((subtotal + taxAmount + tip) * 100)).rounded())
+        let people = Int(n)
+        var eachCents = (cents + people - 1) / people
+        if roundUp { eachCents = (eachCents + 99) / 100 * 100 }
+        let total = Double(cents) / 100, each = Double(eachCents) / 100
+        return Split(tip: tip, total: total, each: each, extra: Double(eachCents * people - cents) / 100)
     }
 
     static func splitText(_ s: Split, people: Int, tip: Double) -> String {

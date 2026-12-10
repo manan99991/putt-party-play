@@ -9,7 +9,8 @@ app = [strip(open(I + "HandyTools/Engines/ReminderWords.swift").read()), strip(o
            # Linux has no link detector: a regex stand-in that finds the same web addresses Apple's does in these messages.
            "let ns = text as NSString\n        let det = try! NSRegularExpression(pattern: #\"(?i)(?<![@\\w.])((?:https?://)?(?:[a-z0-9-]+\\.)+(?:com|net|org|info|co|us|io|top|xyz|click|link|vip|cc|me|app|site|online|gov|uk|ly|gl|gd|ru|cn|tk|ml|gq|cf|buzz|zip|mov|shop|live|support|help|bit)(?:/[^\\s]*)?)(?![\\w])\"#)").replace(
            "guard let u = m.url,", "guard let u = URL(string: { let t = ns.substring(with: m.range).trimmingCharacters(in: CharacterSet(charactersIn: \".,)\")); return t.contains(\"://\") ? t : \"http://\" + t }()),"), strip(open(I + "HandyTools/Engines/DataGrab.swift").read()),
-       strip(open(I + "HandyTools/Engines/ReceiptAI.swift").read()), strip(open(I + "HandyTools/Engines/RxLabel.swift").read()), '''
+       strip(open(I + "HandyTools/Engines/ReceiptAI.swift").read()), strip(open(I + "HandyTools/Engines/RxLabel.swift").read()),
+       strip(open(I + "HandyTools/Engines/PriceMath.swift").read()), '''
 struct ChainSchedule: Codable, Equatable { var hour: Int = 9; var minute: Int = 0; var days: [Int] = [] }
 struct OwnReminder: Codable, Identifiable, Equatable { var id = UUID().uuidString; var text: String; var schedule = ChainSchedule(); var once = false; var onceAt: Date?; var opens: String? }
 enum OwnReminders {
@@ -25,7 +26,7 @@ app.append(re.sub(r"var label: String \{.*?\n    \}", 'var label: String { "\\(h
 app.append(open(os.path.join(HERE, "ios_stubs.swift")).read())
 open(os.path.join(W, "app.swift"), "w").write("\n".join(app))
 tests, runner = [], []
-for f in ["ReminderWordsTests", "ReminderCorpusTests", "PriceCorpusTests", "ScamCorpusTests", "ReceiptAITests", "RxLabelTests"]:
+for f in ["ReminderWordsTests", "ReminderCorpusTests", "PriceCorpusTests", "ScamCorpusTests", "ReceiptAITests", "RxLabelTests", "PriceMathSplitTests"]:
     t = open(I + "HandyToolsTests/" + f + ".swift").read().replace("@testable import HandyTools", "").replace("import XCTest", "")
     tests.append(t)
     cls = re.search(r"final class (\w+): XCTestCase", t).group(1)
