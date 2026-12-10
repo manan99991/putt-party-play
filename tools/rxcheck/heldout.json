@@ -1,0 +1,10 @@
+{"cases": [
+  {"id": "h-amlodipine", "text": "Rite Aid Pharmacy\nAMLODIPINE BESYLATE 5 MG TAB\nTAKE ONE TABLET BY MOUTH EVERY DAY\nQTY 90\nREFILLS 1", "want": {"name": "Amlodipine Besylate 5 mg", "dose": "1 tablet", "times": ["08:00"], "pattern": "daily", "supply": 90, "perDose": 1, "asNeeded": false}},
+  {"id": "h-azithro", "text": "AZITHROMYCIN 250 MG TABLET\nTAKE 2 TABLETS BY MOUTH ON DAY 1, THEN TAKE 1 TABLET DAILY FOR 4 DAYS\nQTY: 6", "want": {"name": "Azithromycin 250 mg", "asNeeded": false, "days": 4}},
+  {"id": "h-tramadol", "text": "TRAMADOL HCL 50MG TAB\nTAKE 1 TABLET BY MOUTH EVERY 6 HOURS IF NEEDED FOR PAIN\nQTY 12", "want": {"name": "Tramadol HCL 50 mg", "dose": "1 tablet", "asNeeded": true}},
+  {"id": "h-vitd-weekly", "text": "VITAMIN D2 1.25 MG (50,000 UNIT) CAP\nTAKE 1 CAPSULE BY MOUTH EVERY WEEK\nQTY 4", "want": {"name": "Vitamin D2 1.25 mg", "dose": "1 capsule", "pattern": "weekdays", "supply": 4, "asNeeded": false}},
+  {"id": "h-flonase", "text": "FLUTICASONE 50 MCG NASAL SPRAY\nUSE 2 SPRAYS IN EACH NOSTRIL ONCE DAILY\n16 G", "want": {"name": "Fluticasone 50 mcg", "dose": "2 sprays", "times": ["08:00"], "pattern": "daily", "asNeeded": false}},
+  {"id": "h-uk-amitrip", "text": "Amitriptyline 10mg tablets\n28\nTake ONE tablet at night\nMay cause drowsiness", "want": {"name": "Amitriptyline 10 mg", "dose": "1 tablet", "times": ["21:00"], "pattern": "daily", "asNeeded": false}},
+  {"id": "h-ondansetron", "text": "ONDANSETRON ODT 4 MG\nDISSOLVE 1 TABLET ON THE TONGUE EVERY 8 HOURS AS NEEDED FOR NAUSEA\nQTY 10", "want": {"name": "Ondansetron ODT 4 mg", "dose": "1 tablet", "asNeeded": true}},
+  {"id": "h-losartan-bid", "text": "LOSARTAN POTASSIUM 25 MG TABLET\nTake 1 tablet by mouth 2 times a day\nQty: 180", "want": {"name": "Losartan Potassium 25 mg", "dose": "1 tablet", "times": ["08:00", "20:00"], "pattern": "daily", "supply": 180, "perDose": 1, "asNeeded": false}}
+]}

@@ -1,0 +1,302 @@
+{
+ "note": "Pharmacy labels as phone OCR reads them (line breaks where the label wraps). Written to match common US (CVS, Walgreens, Walmart, Kaiser), UK (NHS dispensing label) and Canadian layouts; names, numbers and people are made up. want: what Tenzy should fill in. times are 24h; null fields must be left empty.",
+ "cases": [
+  {
+   "id": "cvs-lisinopril",
+   "text": "CVS pharmacy\n123 MAIN ST ANYTOWN CA 90210 (555) 555-0100\nRx# 1234567-01234\nJANE DOE\nTAKE 1 TABLET BY MOUTH ONCE DAILY\nLISINOPRIL 10 MG TABLET\nQTY: 30\nREFILLS: 3 BEFORE 05/14/27\nDR. A SMITH\nDate Filled: 05/14/26",
+   "want": {
+    "name": "Lisinopril 10 mg",
+    "dose": "1 tablet",
+    "times": [
+     "08:00"
+    ],
+    "pattern": "daily",
+    "supply": 30,
+    "perDose": 1,
+    "days": null,
+    "asNeeded": false
+   }
+  },
+  {
+   "id": "walgreens-amox",
+   "text": "Walgreens\nRX 0412345-07023\nSMITH, JOHN\nAMOXICILLIN 500MG CAPSULES\nTAKE ONE CAPSULE BY MOUTH THREE TIMES DAILY UNTIL ALL TAKEN\nQTY 30 CAP\nNO REFILLS\nFILLED 11/02/26",
+   "want": {
+    "name": "Amoxicillin 500 mg",
+    "dose": "1 capsule",
+    "times": [
+     "08:00",
+     "14:00",
+     "20:00"
+    ],
+    "pattern": "daily",
+    "supply": 30,
+    "perDose": 1,
+    "days": null,
+    "asNeeded": false
+   }
+  },
+  {
+   "id": "metformin-bid-meals",
+   "text": "Walmart Pharmacy 10-1234\nMETFORMIN HCL 500 MG TAB\nTAKE 1 TABLET BY MOUTH TWICE DAILY WITH MEALS\nQty: 60 Refills: 5\nRx: 7654321",
+   "want": {
+    "name": "Metformin HCL 500 mg",
+    "dose": "1 tablet",
+    "times": [
+     "08:00",
+     "18:00"
+    ],
+    "pattern": "daily",
+    "supply": 60,
+    "perDose": 1,
+    "note": "with meals",
+    "asNeeded": false
+   }
+  },
+  {
+   "id": "atorvastatin-bedtime",
+   "text": "ATORVASTATIN 20MG TABLETS\nTake 1 tablet by mouth at bedtime\n#90\n2 Refills\nDr Lee",
+   "want": {
+    "name": "Atorvastatin 20 mg",
+    "dose": "1 tablet",
+    "times": [
+     "21:00"
+    ],
+    "pattern": "daily",
+    "supply": 90,
+    "perDose": 1,
+    "asNeeded": false
+   }
+  },
+  {
+   "id": "ibuprofen-prn",
+   "text": "IBUPROFEN 800 MG TABLET\nTAKE 1 TABLET BY MOUTH EVERY 8 HOURS AS NEEDED FOR PAIN\nQTY 20",
+   "want": {
+    "name": "Ibuprofen 800 mg",
+    "dose": "1 tablet",
+    "asNeeded": true,
+    "supply": 20
+   }
+  },
+  {
+   "id": "cipro-q12-10days",
+   "text": "CIPROFLOXACIN 500 MG TAB\nTAKE 1 TABLET BY MOUTH EVERY 12 HOURS FOR 10 DAYS\nQTY: 20\nNO REFILLS",
+   "want": {
+    "name": "Ciprofloxacin 500 mg",
+    "dose": "1 tablet",
+    "times": [
+     "08:00",
+     "20:00"
+    ],
+    "pattern": "everyHours",
+    "everyHours": 12,
+    "days": 10,
+    "supply": 20,
+    "perDose": 1,
+    "asNeeded": false
+   }
+  },
+  {
+   "id": "prednisone-two",
+   "text": "PREDNISONE 10 MG TABLET\nTAKE 2 TABLETS BY MOUTH EVERY MORNING WITH FOOD FOR 5 DAYS\nQTY 10",
+   "want": {
+    "name": "Prednisone 10 mg",
+    "dose": "2 tablets",
+    "times": [
+     "08:00"
+    ],
+    "pattern": "daily",
+    "days": 5,
+    "supply": 10,
+    "perDose": 2,
+    "note": "with food",
+    "asNeeded": false
+   }
+  },
+  {
+   "id": "levothyroxine-empty",
+   "text": "LEVOTHYROXINE 50 MCG TAB\nTAKE 1 TABLET BY MOUTH EVERY MORNING ON AN EMPTY STOMACH\nQTY 90",
+   "want": {
+    "name": "Levothyroxine 50 mcg",
+    "dose": "1 tablet",
+    "times": [
+     "08:00"
+    ],
+    "pattern": "daily",
+    "supply": 90,
+    "perDose": 1,
+    "note": "on an empty stomach",
+    "asNeeded": false
+   }
+  },
+  {
+   "id": "alendronate-weekly",
+   "text": "ALENDRONATE 70 MG TABLET\nTAKE 1 TABLET BY MOUTH ONCE A WEEK\nQTY 4",
+   "want": {
+    "name": "Alendronate 70 mg",
+    "dose": "1 tablet",
+    "times": [
+     "08:00"
+    ],
+    "pattern": "weekdays",
+    "weekdayCount": 1,
+    "supply": 4,
+    "perDose": 1,
+    "asNeeded": false
+   }
+  },
+  {
+   "id": "amox-liquid",
+   "text": "AMOXICILLIN 400MG/5ML SUSP\nGIVE 5 ML BY MOUTH TWICE DAILY FOR 10 DAYS\nSHAKE WELL. REFRIGERATE\nQTY: 100 ML",
+   "want": {
+    "name": "Amoxicillin 400mg/5ml",
+    "dose": "5 ml",
+    "times": [
+     "08:00",
+     "20:00"
+    ],
+    "pattern": "daily",
+    "days": 10,
+    "supply": null,
+    "asNeeded": false
+   }
+  },
+  {
+   "id": "uk-nhs",
+   "text": "Paracetamol 500mg tablets\n32\nTake TWO tablets up to FOUR times a day when required\nLeave at least 4 hours between doses\nMs A Patient 14 Nov 2026\nBoots Pharmacy, High Street",
+   "want": {
+    "name": "Paracetamol 500 mg",
+    "dose": "2 tablets",
+    "asNeeded": true
+   }
+  },
+  {
+   "id": "uk-omeprazole",
+   "text": "Omeprazole 20mg gastro-resistant capsules\n28\nTake ONE capsule ONCE a day before breakfast\nMr J Bloggs 03/11/2026",
+   "want": {
+    "name": "Omeprazole 20 mg",
+    "dose": "1 capsule",
+    "times": [
+     "07:30"
+    ],
+    "pattern": "daily",
+    "asNeeded": false
+   }
+  },
+  {
+   "id": "sertraline-qd",
+   "text": "SERTRALINE 50MG TABLETS\nTAKE ONE TABLET DAILY\nQTY:30 RF:2\nDR PATEL",
+   "want": {
+    "name": "Sertraline 50 mg",
+    "dose": "1 tablet",
+    "times": [
+     "08:00"
+    ],
+    "pattern": "daily",
+    "supply": 30,
+    "perDose": 1,
+    "asNeeded": false
+   }
+  },
+  {
+   "id": "abbrev-bid",
+   "text": "GABAPENTIN 300 MG CAP\nTAKE 1 CAP PO BID\nQTY 60",
+   "want": {
+    "name": "Gabapentin 300 mg",
+    "dose": "1 capsule",
+    "times": [
+     "08:00",
+     "20:00"
+    ],
+    "pattern": "daily",
+    "supply": 60,
+    "perDose": 1,
+    "asNeeded": false
+   }
+  },
+  {
+   "id": "four-times",
+   "text": "CEPHALEXIN 500MG CAPSULE\nTAKE ONE CAPSULE BY MOUTH FOUR TIMES DAILY FOR 7 DAYS\nQTY 28",
+   "want": {
+    "name": "Cephalexin 500 mg",
+    "dose": "1 capsule",
+    "times": [
+     "08:00",
+     "12:00",
+     "16:00",
+     "20:00"
+    ],
+    "pattern": "daily",
+    "days": 7,
+    "supply": 28,
+    "perDose": 1,
+    "asNeeded": false
+   }
+  },
+  {
+   "id": "inhaler-prn",
+   "text": "ALBUTEROL HFA 90 MCG INHALER\nINHALE 2 PUFFS BY MOUTH EVERY 4 TO 6 HOURS AS NEEDED FOR WHEEZING\nQTY 1 INHALER",
+   "want": {
+    "name": "Albuterol HFA 90 mcg",
+    "dose": "2 puffs",
+    "asNeeded": true
+   }
+  },
+  {
+   "id": "eye-drops",
+   "text": "LATANOPROST 0.005% OPHTH SOLN\nINSTILL 1 DROP IN BOTH EYES AT BEDTIME\n2.5 ML",
+   "want": {
+    "name": "Latanoprost 0.005%",
+    "dose": "1 drop",
+    "times": [
+     "21:00"
+    ],
+    "pattern": "daily",
+    "asNeeded": false
+   }
+  },
+  {
+   "id": "half-tab",
+   "text": "METOPROLOL TARTRATE 25 MG TAB\nTAKE 1/2 TABLET BY MOUTH TWICE A DAY\nQTY 30",
+   "want": {
+    "name": "Metoprolol Tartrate 25 mg",
+    "dose": "1/2 tablet",
+    "times": [
+     "08:00",
+     "20:00"
+    ],
+    "pattern": "daily",
+    "supply": null,
+    "asNeeded": false
+   }
+  },
+  {
+   "id": "evening",
+   "text": "MONTELUKAST 10 MG TABLET\nTAKE 1 TABLET BY MOUTH EVERY EVENING\nQTY 30 REFILLS 11",
+   "want": {
+    "name": "Montelukast 10 mg",
+    "dose": "1 tablet",
+    "times": [
+     "18:00"
+    ],
+    "pattern": "daily",
+    "supply": 30,
+    "perDose": 1,
+    "asNeeded": false
+   }
+  },
+  {
+   "id": "not-a-label",
+   "text": "Grocery list\nmilk\neggs 12\nbread",
+   "want": null
+  },
+  {
+   "id": "as-directed",
+   "text": "WARFARIN 5 MG TABLET\nTAKE AS DIRECTED BY YOUR DOCTOR\nQTY 30",
+   "want": {
+    "name": "Warfarin 5 mg",
+    "times": null,
+    "asNeeded": false
+   }
+  }
+ ]
+}

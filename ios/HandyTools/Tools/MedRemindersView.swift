@@ -1,4 +1,5 @@
 import SwiftUI
+import PhotosUI
 import Contacts
 import ContactsUI
 import MessageUI
@@ -157,6 +158,9 @@ struct MedEditor: View {
     let onCancel: () -> Void
     @State private var hasEnd: Bool
     @State private var hasFollowUp: Bool
+    @State private var labelPhoto: PhotosPickerItem?
+    @State private var readingLabel = false
+    @State private var labelNote: String?
 
     init(med: Med, isNew: Bool, onSave: @escaping (Med) -> Void, onDelete: @escaping (Med) -> Void, onCancel: @escaping () -> Void) {
         _med = State(initialValue: med)
@@ -170,6 +174,20 @@ struct MedEditor: View {
     var body: some View {
         NavigationStack {
             Form {
+                // Snap the pharmacy label and the medicine fills itself in (RxLabel): name, dose, times, days, pill count.
+                Section {
+                    HStack(spacing: HandySpacing.s8) {
+                        CameraButton(took: { t in if case .photo(let img) = t { Task { await readLabel(img) } } }) {
+                            Label(L("Scan the label"), systemImage: "camera.viewfinder").frame(maxWidth: .infinity)
+                        }.primaryButton().accessibilityIdentifier("med-scan-label")
+                        PhotosPicker(selection: $labelPhoto, matching: .images) {
+                            Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity)
+                        }.secondaryButton()
+                    }
+                    .listRowBackground(Color.clear)
+                    if readingLabel { HStack(spacing: HandySpacing.s8) { BusySpinner(); Text(L("Reading the label…")).font(HandyFont.caption) } }
+                    if let labelNote { Text(labelNote).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+                }
                 Section(L("Medicine")) {
                     TextField(L("Name (e.g. Vitamin D)"), text: $med.name)
                     TextField(L("Dose (e.g. 1 tablet, 5 ml)"), text: $med.dose)
@@ -282,6 +300,14 @@ struct MedEditor: View {
             }
             .navigationTitle(isNew ? L("Add medicine") : med.name)
             .navigationBarTitleDisplayMode(.inline)
+            .onChange(of: labelPhoto) { _, item in
+                guard let item else { return }
+                Task {
+                    let img = (await item.loadData()).flatMap(UIImage.init)
+                    await MainActor.run { labelPhoto = nil }
+                    if let img { await readLabel(img) }
+                }
+            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(L("Cancel")) { onCancel() } }
                 ToolbarItem(placement: .confirmationAction) {
@@ -294,6 +320,29 @@ struct MedEditor: View {
                     }.disabled(med.name.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
             }
+        }
+    }
+
+    /// A pharmacy label, taken or picked: read it into this medicine, keeping its identity, and say what to check.
+    private func readLabel(_ img: UIImage) async {
+        await MainActor.run { readingLabel = true; labelNote = nil }
+        let text = await AIEngine.recognizeText(img)
+        await MainActor.run {
+            readingLabel = false
+            guard let r = RxLabel.read(text) else {
+                labelNote = L("Couldn't find the directions on that. Try a closer, flatter shot of the label, or type it in below.")
+                return
+            }
+            var filled = RxLabel.med(r, start: med.start)
+            filled.id = med.id
+            med = filled
+            hasEnd = filled.end != nil
+            labelNote = r.asNeeded
+                ? L("Filled in from the label. It says “as needed”, so it's saved without set reminders — turn them on if you want them. Check every line against the bottle.")
+                : (r.times.isEmpty
+                    ? L("Filled in from the label. It doesn't say what times, so set them below. Check every line against the bottle.")
+                    : L("Filled in from the label — check every line against the bottle before you save."))
+            HandyHaptics.success()
         }
     }
 
