@@ -115,7 +115,7 @@ final class ToolOutputQualityTests: XCTestCase {
                     let sizeOK = abs(CGFloat(cg.width) - spec.px.width) <= 1 && abs(CGFloat(cg.height) - spec.px.height) <= 1
                     if !sizeOK { fails.append("file is \(cg.width)×\(cg.height), should be \(Int(spec.px.width))×\(Int(spec.px.height))") }
                     var headText = "—", eyeText = "—"
-                    if let f = PassportPhoto.analyze(cg) {
+                    if let f = PassportPhoto.measure(cg) {
                         let head = Double(f.chin.y - f.crown.y) / spec.pxPerMM
                         headText = String(format: "%.1f (%@–%@)", head, PassportPhoto.fmt(spec.head.lowerBound), PassportPhoto.fmt(spec.head.upperBound))
                         // Allow 1 mm for the measuring itself.

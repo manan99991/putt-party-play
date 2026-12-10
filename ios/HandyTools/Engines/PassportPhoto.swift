@@ -150,9 +150,31 @@ enum PassportPhoto {
     /// The whole job: level, light, background, size and place, then measure and grade the result.
     /// Nil when there's no face at all.
     static func make(_ image: UIImage, spec: Spec, options: Options? = nil) -> Made? {
+        guard let first = makeOnce(image, spec: spec, options: options) else { return nil }
+        // 10 Dec (QA lab): the photos that failed were the first few made after launch — the face and person models
+        // were still loading and read the face wrong, so the finished photo was zoomed into hair with no face in it.
+        // A finished photo with no face, or a head far from where it was placed, is made once more (the models are
+        // ready by then) and the better of the two is kept.
+        let lost = first.checks.contains { $0.id == "found" && $0.state == .fail }
+        let off = abs(first.headMM - (spec.head.lowerBound + spec.head.upperBound) / 2) > (spec.head.upperBound - spec.head.lowerBound)
+        guard lost || off, let again = makeOnce(image, spec: spec, options: options) else { return first }
+        return again.score > first.score ? again : first
+    }
+
+    /// The models behind the face reading load on first use; until then they can read nonsense. Run them once on
+    /// the photo itself (and throw the answer away) before the first real reading.
+    private static var warmed = false
+    private static func warmUp(_ cg: CGImage) {
+        guard !warmed else { return }
+        warmed = true
+        _ = analyze(cg); _ = personMask(cg)
+    }
+
+    private static func makeOnce(_ image: UIImage, spec: Spec, options: Options?) -> Made? {
         let opts = options ?? Options.defaults(for: spec)
         var src = image.normalizedUp()
         if max(src.size.width, src.size.height) * src.scale > 4000 { src = src.resized(maxDimension: 4000) }
+        if let c = src.cgImage { warmUp(c) }
         guard var cg = src.cgImage, var face = analyze(cg) else { return nil }
         var fixes: [Fix] = []
 
@@ -413,6 +435,18 @@ enum PassportPhoto {
         return Face(box: box, chin: chin, crown: CGPoint(x: chin.x, y: crownY), eyes: (e1, e2), crownMeasured: false,
                     roll: roll, yaw: deg(obs.yaw), pitch: deg(obs.pitch), eyeOpen: eyeOpen, mouth: mouth,
                     quality: quality.results?.first?.faceCaptureQuality, count: faces.count)
+    }
+
+    /// Reading a finished photo the way an office would: the face, plus the top of the head from the person outline
+    /// (hair included) rather than the eye-to-chin estimate. The QA check used the estimate alone, so a head placed at
+    /// exactly 31.5 mm from its real outline could read 22 mm (10 Dec).
+    static func measure(_ cg: CGImage) -> Face? {
+        guard var f = analyze(cg) else { return nil }
+        if let m = personMask(cg), let c = crownFromMask(m, face: f, height: CGFloat(cg.height), width: CGFloat(cg.width)) {
+            f.crown = c; f.crownMeasured = true
+        }
+        clampCrown(&f)
+        return f
     }
 
     /// Keep the measured top of the head believable: on real heads it sits about 1.8–2.7× the eye-to-chin
