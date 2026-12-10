@@ -1,40 +1,40 @@
-    t =   156.35s Checking existence of `"trailer-result" Any`
-    t =   156.45s Checking existence of `"trailer-stage" StaticText`
-    t =   156.50s Find the "trailer-stage" StaticText
-    t =   156.54s Waiting 15.0s for "trailer-result" Any to exist
-    t =   157.57s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   157.58s         Checking existence of `"trailer-result" Any`
-    t =   157.70s         Capturing element debug description
-    t =   158.55s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   158.55s         Checking existence of `"trailer-result" Any`
-    t =   158.65s         Capturing element debug description
-    t =   159.59s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   159.59s         Checking existence of `"trailer-result" Any`
-    t =   159.69s         Capturing element debug description
-    t =   160.55s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   160.55s         Checking existence of `"trailer-result" Any`
-    t =   160.64s         Capturing element debug description
-    t =   161.57s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   161.57s         Checking existence of `"trailer-result" Any`
-    t =   161.68s         Capturing element debug description
-    t =   162.62s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   162.62s         Checking existence of `"trailer-result" Any`
-    t =   162.72s         Capturing element debug description
-    t =   163.57s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   163.57s         Checking existence of `"trailer-result" Any`
-    t =   163.70s         Capturing element debug description
-    t =   164.55s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   164.55s         Checking existence of `"trailer-result" Any`
-    t =   164.68s         Capturing element debug description
-    t =   165.62s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   165.62s         Checking existence of `"trailer-result" Any`
-    t =   165.74s         Capturing element debug description
-    t =   166.59s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   166.59s         Checking existence of `"trailer-result" Any`
-    t =   166.71s         Capturing element debug description
-    t =   167.55s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   167.55s         Checking existence of `"trailer-result" Any`
-    t =   167.75s         Capturing element debug description
-    t =   168.59s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   168.59s         Checking existence of `"trailer-result" Any`
-    t =   168.70s         Capturing element debug description
+    t =    80.07s     Wait for com.tenzy.toolkit to idle
+    t =    80.08s     Find the "fx-tab-background" Button
+    t =    80.12s     Check for interrupting elements affecting "fx-tab-background" Button
+    t =    80.22s     Synthesize event
+    t =    80.58s     Wait for com.tenzy.toolkit to idle
+    t =    80.60s Waiting 10.0s for "fx-background-photo" Any to exist
+    t =    81.67s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-background-photo" Any`
+    t =    81.68s         Checking existence of `"fx-background-photo" Any`
+    t =    81.81s Waiting 4.0s for "celebrate-make" Button to exist
+    t =    82.84s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-make" Button`
+    t =    82.85s         Checking existence of `"celebrate-make" Button`
+    t =    82.96s Checking existence of `"celebrate-make" Button`
+    t =    83.07s Checking existence of `"celebrate-make" Button`
+    t =    83.14s Find the "celebrate-make" Button
+    t =    83.24s Find the "celebrate-make" Button
+    t =    83.33s Find the Window (First Match)
+    t =    83.36s Swipe up Target Application 'com.tenzy.toolkit'
+    t =    83.36s     Wait for com.tenzy.toolkit to idle
+    t =    83.37s     Find the Target Application 'com.tenzy.toolkit'
+    t =    83.45s     Check for interrupting elements affecting "Tenzy" Application
+    t =    83.53s     Synthesize event
+    t =    83.98s     Wait for com.tenzy.toolkit to idle
+    t =    84.72s Checking existence of `"celebrate-make" Button`
+    t =    84.85s Find the "celebrate-make" Button
+    t =    86.00s Tap "celebrate-make" Button
+    t =    86.00s     Wait for com.tenzy.toolkit to idle
+    t =    86.02s     Find the "celebrate-make" Button
+    t =    86.21s     Check for interrupting elements affecting "celebrate-make" Button
+    t =    86.38s     Synthesize event
+    t =    86.84s     Wait for com.tenzy.toolkit to idle
+    t =    86.98s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
+    t =    97.49s Checking existence of `"studio-post" Any`
+    t =   107.77s Checking existence of `"studio-post" Any`
+    t =   118.00s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|31 s and still waiting
+    t =   128.33s Checking existence of `"studio-post" Any`
+    t =   138.61s Checking existence of `"studio-post" Any`
+    t =   148.88s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|62 s and still waiting
