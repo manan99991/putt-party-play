@@ -184,10 +184,12 @@ class MainActivity : ComponentActivity() {
                     },
                     // Prompt 1 motion: push = slide-in ~24dp (6% of width) + fade over base
                     // (200ms, ease-out); exit fades (ease-in); pops mirror. Tokens: ui/Motion.kt.
-                    enterTransition = { slideInHorizontally(animationSpec = tween(200, easing = EaseOut)) { (it * 0.06f).toInt() } + fadeIn(animationSpec = tween(200, easing = EaseOut)) },
-                    exitTransition = { fadeOut(animationSpec = tween(200, easing = EaseIn)) },
-                    popEnterTransition = { fadeIn(animationSpec = tween(200, easing = EaseOut)) },
-                    popExitTransition = { slideOutHorizontally(animationSpec = tween(200, easing = EaseIn)) { (it * 0.06f).toInt() } + fadeOut(animationSpec = tween(200, easing = EaseIn)) }
+                    // Test report TZ-10: both screens faded at once, so mid-way their text overlapped (the old screen showed
+                    // through the new one). The old screen now leaves first, and the new one comes in just after.
+                    enterTransition = { slideInHorizontally(animationSpec = tween(200, delayMillis = 70, easing = EaseOut)) { (it * 0.06f).toInt() } + fadeIn(animationSpec = tween(200, delayMillis = 70, easing = EaseOut)) },
+                    exitTransition = { fadeOut(animationSpec = tween(80, easing = EaseIn)) },
+                    popEnterTransition = { fadeIn(animationSpec = tween(200, delayMillis = 70, easing = EaseOut)) },
+                    popExitTransition = { slideOutHorizontally(animationSpec = tween(80, easing = EaseIn)) { (it * 0.06f).toInt() } + fadeOut(animationSpec = tween(80, easing = EaseIn)) }
                 ) {
                     composable("home") { HomeScreen(onOpen = { openTool(it) }) }
                     // CI screenshot route: home in Pro state (no ad strip) for the store split slide.

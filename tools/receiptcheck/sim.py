@@ -29,6 +29,29 @@ def amount(m):
 
 def money(t): return [m.group(0) for m in re.finditer(MONEY, t)]
 
+def money_only(l):
+    """A line that is just an amount ("14.90", "RM 5.10", "$3.30")."""
+    return bool(re.fullmatch(r"(?:RM|[$€£₹¥]|USD|EUR|GBP)?\s*" + MONEY + r"\s*[A-Z]{0,2}", l.strip()))
+
+def pair_columns(lines):
+    """Two-column receipts often come out of the camera as all the labels, then all the amounts:
+    "TOTAL / ROUND ADJ / FINAL TOTAL" then "14.90 / 0.00 / 14.90". Put each amount back beside its label."""
+    out = list(lines); i = 0
+    while i < len(out):
+        j = i
+        while j < len(out) and not money(out[j]) and sum(c.isalpha() for c in out[j]) >= 2 and len(out[j]) <= 48:
+            j += 1
+        k = j - i
+        if k >= 1:
+            m = j
+            while m < len(out) and money_only(out[m]): m += 1
+            if m - j >= 1 and m - j >= k - 2:
+                for n in range(min(k, m - j)):
+                    out[i + n] = out[i + n] + "  " + out[j + n].strip(); out[j + n] = ""
+                i = m; continue
+        i = max(j, i + 1)
+    return [l for l in out if l]
+
 def receipt(text):
     lines = [l.strip() for l in text.splitlines() if l.strip()]
     top = [(columns(l) or [l])[0] for l in lines[:25]]; first = top[:10]
@@ -37,8 +60,8 @@ def receipt(text):
         return len(l) > 2 and not re.search(MONEY, l) and not re.match(r"^\d", l) and not re.search(NOT_SHOP, low) and not re.search(NOT_SHOP_LINE, low) \
             and "@" not in low and "www" not in low and sum(c.isalpha() for c in l) >= 3
     merchant = next((c for c in top if shopLike(c) and re.search(SHOP_WORD, c, re.I)), None) or next((c for c in first if shopLike(c)), "")
-    total = sub = tax = tip = None; balance = strong = change = tendered = None; items = []
-    rows = list(lines)
+    total = sub = tax = tip = None; balance = strong = change = tendered = rounded = None; items = []
+    rows = pair_columns(lines)
     for i in range(len(rows) - 1):
         if re.search(r"^\s*(grand\s+)?total\b[^\d]*$", rows[i], re.I) and not money(rows[i]):
             nxt = rows[i + 1]
@@ -57,7 +80,8 @@ def receipt(text):
         elif re.search(r"\b(balance due|balance|amount due)\b", low):
             if amt > 0: balance = amt
         elif re.search(r"\btotal\s*(qty|quantity|items?|discount|savings?|saved|gst|tax|vat|excl|exclusive|before)", low): continue
-        elif re.search(r"\b(grand total|net total|total amount|total payable|amount payable|total sales|total \(?incl|total due|nett?)\b", low) and amt > 0: strong = max(strong or 0, amt)
+        elif re.search(r"\b(total after rounding|total amt rounded|rounded total|total rounded|total \(?rounded\)?|nett? total)\b", low) and amt > 0: rounded = amt
+        elif re.search(r"\b(grand total|net total|final total|total amount|total payable|amount payable|total sales|total \(?incl|total due|nett?)\b", low) and amt > 0: strong = max(strong or 0, amt)
         elif re.search(r"\b(total|total paid|amount paid)\b", low):
             if amt > 0: total = max(total or 0, amt)
         elif re.search(r"\b(change|baki)\b", low): change = amt
@@ -65,6 +89,7 @@ def receipt(text):
         elif re.search(r"\b(visa|mastercard|amex|card|auth|approval|paid)\b", low): continue
         elif sum(c.isalpha() for c in label) >= 2 and amt > 0 and len(label.split()) <= 9: items.append((label, amt))
     if strong: total = strong
+    if rounded: total = rounded
     if tendered and change is not None and tendered > change:
         paid = round(tendered - change, 2)
         if total is None or (abs(total - paid) > 0.01 and (total > tendered or total == 0)): total = paid
