@@ -285,19 +285,36 @@ fun SafetyToolScreen() {
 
 @Composable
 private fun ResultCard(c: SafetyEngine.Check, label: String?, onReport: () -> Unit, onBlock: () -> Unit) {
-    val color = verdictColor(c.verdict)
+    // 10 Dec: on phones with Gemini Nano the on-device model reads every message alongside the rules, and can only make
+    // the verdict stricter (the iPhone does the same with Apple Intelligence).
+    var aiVerdict by remember(c.input) { mutableStateOf<ScamAnalyzer.Verdict?>(null) }
+    var aiText by remember(c.input) { mutableStateOf("") }
+    var aiBusy by remember(c.input) { mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(c.input) {
+        if (c.kind == SafetyEngine.Kind.MESSAGE && c.input.isNotBlank() && com.handytools.app.tools.ai.OnDeviceAI.isAvailable()) {
+            aiBusy = true
+            val reply = com.handytools.app.tools.ai.OnDeviceAI.ask(com.handytools.app.tools.shield.ScamAI.INSTRUCTIONS, "Message received:\n" + c.input.take(4000))
+            aiBusy = false
+            val v = reply?.let { com.handytools.app.tools.shield.ScamAI.verdict(it) }
+            if (reply != null && v != null) { aiVerdict = v; aiText = com.handytools.app.tools.shield.ScamAI.readable(reply) }
+        }
+    }
+    val verdict = com.handytools.app.tools.shield.ScamAI.stricter(c.verdict, aiVerdict)
+    val raised = verdict != c.verdict
+    val score = if (raised) com.handytools.app.tools.shield.ScamAI.score(c.score, verdict) else c.score
+    val color = verdictColor(verdict)
     HCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(HandyTokens.Space16)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator(progress = { c.score / 100f }, modifier = Modifier.size(64.dp), color = color, trackColor = Handy.palette.border, strokeWidth = 6.dp)
-                    Text("${c.score}", fontWeight = FontWeight.ExtraBold, fontSize = 18.sp)
+                    CircularProgressIndicator(progress = { score / 100f }, modifier = Modifier.size(64.dp), color = color, trackColor = Handy.palette.border, strokeWidth = 6.dp)
+                    Text("$score", fontWeight = FontWeight.ExtraBold, fontSize = 18.sp)
                 }
                 Spacer(Modifier.width(14.dp))
                 Column {
-                    Text(c.verdict.label, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp, color = color)
+                    Text(verdict.label, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp, color = color)
                     Text(
-                        "${c.findings.size} warning sign${if (c.findings.size == 1) "" else "s"}" + (label?.let { " · $it" } ?: ""),
+                        (if (raised) "On-device AI flagged this — see the note below" else "${c.findings.size} warning sign${if (c.findings.size == 1) "" else "s"}") + (label?.let { " · $it" } ?: ""),
                         color = Handy.palette.textSecondary, fontSize = 12.sp,
                     )
                 }
@@ -331,6 +348,13 @@ private fun ResultCard(c: SafetyEngine.Check, label: String?, onReport: () -> Un
                 Column {
                     Text(com.handytools.app.I18n.t("What to do"), fontWeight = FontWeight.SemiBold)
                     c.advice.forEach { Text(it, color = Handy.palette.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(top = 2.dp)) }
+                }
+            }
+            if (aiBusy || aiText.isNotEmpty()) {
+                Spacer(Modifier.height(HandyTokens.Space12))
+                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Handy.palette.border.copy(alpha = 0.35f)).padding(12.dp)) {
+                    Text(com.handytools.app.I18n.t("On-device AI"), fontWeight = FontWeight.SemiBold, fontSize = 12.sp, color = HandyColors.Accent)
+                    Text(if (aiBusy) com.handytools.app.I18n.t("On-device AI is reading it too…") else "${aiVerdict?.label ?: ""}. $aiText", fontSize = 14.sp)
                 }
             }
             Spacer(Modifier.height(HandyTokens.Space12))

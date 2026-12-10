@@ -14,5 +14,7 @@ object Assert {
     @JvmStatic fun assertNotNull(m: String, a: Any?) { if (a == null) throw AssertionError("$m: expected not null") }
     @JvmStatic fun assertFalse(m: String, b: Boolean) { if (b) throw AssertionError("$m: expected false") }
     @JvmStatic fun fail(m: String): Nothing = throw AssertionError(m)
+    @JvmStatic fun assertNotEquals(a: Any?, b: Any?) { if (a == b) throw AssertionError("expected different, both <$a>") }
+    @JvmStatic fun assertNotEquals(m: String, a: Any?, b: Any?) { if (a == b) throw AssertionError("$m: expected different, both <$a>") }
     @JvmStatic fun assertNotNull(a: Any?) { if (a == null) throw AssertionError("expected not null") }
 }

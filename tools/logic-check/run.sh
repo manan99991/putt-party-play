@@ -8,7 +8,7 @@ status=0
 if [ "$which" = android ] || [ "$which" = both ]; then
   K="${KOTLINC:-kotlinc}"; A="$ROOT/android/app/src"; D="$A/main/java/com/handytools/app/tools/builder"
   rm -f "$WORK/android.jar"
-  JAVA_TOOL_OPTIONS= "$K" "$HERE"/android_stubs/*.kt "$D/Chain.kt" "$D/TextTidy.kt" "$D/PriceDeal.kt" "$D/PixelArt.kt" "$D/ReminderWords.kt" "$D/ThinkingEngine.kt" "$D/ThinkingActions.kt" "$A/main/java/com/handytools/app/tools/meds/MedLogic.kt" "$A/main/java/com/handytools/app/tools/meds/RxLabel.kt" "$A/test/java/com/handytools/app/tools/meds/RxLabelTest.kt" \
+  JAVA_TOOL_OPTIONS= "$K" "$HERE"/android_stubs/*.kt "$D/Chain.kt" "$D/TextTidy.kt" "$D/PriceDeal.kt" "$D/PixelArt.kt" "$D/ReminderWords.kt" "$D/ThinkingEngine.kt" "$D/ThinkingActions.kt" "$A/main/java/com/handytools/app/tools/meds/MedLogic.kt" "$A/main/java/com/handytools/app/tools/meds/RxLabel.kt" "$A/test/java/com/handytools/app/tools/meds/RxLabelTest.kt" "$A/main/java/com/handytools/app/tools/shield/ScamAnalyzer.kt" "$A/main/java/com/handytools/app/tools/shield/ScamAI.kt" "$A"/test/java/com/handytools/app/tools/shield/{ScamAITest,ScamCorpusTest,CallbackScamTest}.kt \
     "$A"/test/java/com/handytools/app/tools/builder/{BuilderLogicTest,ReminderWordsTest,ReminderCorpusTest,PriceCorpusTest,PlannerSplitTest}.kt -include-runtime -d "$WORK/android.jar" 2>&1 | grep -v "^warning\|JAVA_TOOL" | head -40
   out=$(JAVA_TOOL_OPTIONS= java -cp "$WORK/android.jar" RunKt 2>&1 | grep -v JAVA_TOOL); echo "android: $out"
   echo "$out" | grep -q "failed 0" || status=1

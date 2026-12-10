@@ -109,6 +109,8 @@ dependencies {
     // Tool ports: barcodes, translate, segmentation, doc scanner, video, exif, camera
     implementation("com.google.zxing:core:3.5.3")
     implementation("com.google.mlkit:barcode-scanning:17.3.0")
+    // The phone's own language model (Gemini Nano) where it's built in: the Android twin of Apple Intelligence.
+    implementation("com.google.mlkit:genai-prompt:1.0.0-beta5")
     implementation("com.google.mlkit:translate:17.0.3")
     // Works out which language some text is in, so the Translate step needs no "from" setting. On-device.
     implementation("com.google.mlkit:language-id:17.0.6")

@@ -25198,5 +25198,25 @@
   "ja": "ラベルから入力しました。保存する前に各行をボトルと照らし合わせてください。",
   "pt": "Preenchido a partir do rótulo — confira cada linha com o frasco antes de salvar.",
   "zh": "已根据标签填写——保存前请逐行与药瓶核对。"
+ },
+ "On-device AI": {
+  "de": "KI auf dem Gerät",
+  "es": "IA en el dispositivo",
+  "fr": "IA sur l’appareil",
+  "hi": "ऑन-डिवाइस AI",
+  "it": "IA sul dispositivo",
+  "ja": "端末上のAI",
+  "pt": "IA no dispositivo",
+  "zh": "设备端 AI"
+ },
+ "On-device AI is reading it too…": {
+  "de": "Die KI auf dem Gerät liest es auch …",
+  "es": "La IA del dispositivo también lo está leyendo…",
+  "fr": "L’IA de l’appareil le lit aussi…",
+  "hi": "ऑन-डिवाइस AI भी इसे पढ़ रहा है…",
+  "it": "Anche l’IA sul dispositivo lo sta leggendo…",
+  "ja": "端末上のAIも読んでいます…",
+  "pt": "A IA do dispositivo também está a ler…",
+  "zh": "设备端 AI 也在阅读…"
  }
 }
