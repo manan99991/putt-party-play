@@ -1,37 +1,37 @@
 == promise2 (results)
-Test Case '-[HandyToolsUITests.PromiseTests testBuildTabMakesToolsAndReminders]' passed (21.452 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testCelebrateOffersEveryFestivalAndTypedOnes]' passed (26.299 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' passed (36.663 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testHomeAndToolsTabsReachEveryTool]' passed (58.461 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testHomeCameraTakesAPhotoOrAVideo]' passed (28.984 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testBuildTabMakesToolsAndReminders]' passed (21.170 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testCelebrateOffersEveryFestivalAndTypedOnes]' passed (24.536 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' passed (47.331 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHomeAndToolsTabsReachEveryTool]' passed (58.159 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHomeCameraTakesAPhotoOrAVideo]' passed (27.534 seconds).
 DIAG| share sheet for keep-share took 3.1 s (opened: true)
 DIAG| share sheet still open after close attempt 1 (keep-share)
 DIAG| after keep-share round 1: Done exists=true hittable=true; button hittable=false
-Test Case '-[HandyToolsUITests.PromiseTests testKeepShareKeepsDone]' passed (35.531 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testMadeCodesAreTestedOnTheFinish]' passed (17.269 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testMyDaySavesFirstThenOffersAShortMessage]' passed (21.159 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testPaperAutorunMakesOneSearchablePDFFromTwoPages]' passed (24.764 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testReceiptsAutorunReadsTodaysReceiptIntoTheSheet]' passed (21.631 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testKeepShareKeepsDone]' passed (35.711 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testMadeCodesAreTestedOnTheFinish]' passed (17.532 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testMyDaySavesFirstThenOffersAShortMessage]' passed (20.560 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testPaperAutorunMakesOneSearchablePDFFromTwoPages]' passed (24.568 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testReceiptsAutorunReadsTodaysReceiptIntoTheSheet]' passed (22.424 seconds).
 DIAG| table first cells: ["Role", "Team", "Rate", "Openings", "Project Manager", "Salesforce", "$45", "1"]
 DIAG| share sheet for table-csv took 1.1 s (opened: true)
 DIAG| share sheet still open after close attempt 1 (table-csv)
 DIAG| after table-csv round 1: Done exists=true hittable=true; button hittable=false
-DIAG| share sheet for table-xlsx took 1.1 s (opened: true)
+DIAG| share sheet for table-xlsx took 1.0 s (opened: true)
 DIAG| share sheet still open after close attempt 1 (table-xlsx)
 DIAG| share sheet still open after close attempt 2 (table-xlsx)
 DIAG| after table-xlsx round 1: Done exists=true hittable=true; button hittable=true
 DIAG| share sheet for table-csv took 1.1 s (opened: true)
 DIAG| share sheet still open after close attempt 1 (table-csv)
 DIAG| after table-csv round 2: Done exists=true hittable=true; button hittable=false
-DIAG| share sheet for table-xlsx took 1.1 s (opened: true)
+DIAG| share sheet for table-xlsx took 1.0 s (opened: true)
 DIAG| share sheet still open after close attempt 1 (table-xlsx)
 DIAG| share sheet still open after close attempt 2 (table-xlsx)
 DIAG| after table-xlsx round 2: Done exists=true hittable=true; button hittable=true
-Test Case '-[HandyToolsUITests.PromiseTests testTableResultStaysOnScreenThroughTheShareSheet]' passed (99.975 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testTextToolsFinishOnTheTextScreen]' passed (8.766 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testVideoToolsCheckTheirPromiseOnTheFile]' passed (17.543 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testWatermarkToolsLetYouTypeYourOwnWords]' passed (19.957 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testWelcomeIsOneScreenAndOpensTheChosenTab]' passed (10.111 seconds).
-	 Executed 15 tests, with 0 failures (0 unexpected) in 448.566 (448.717) seconds
-	 Executed 15 tests, with 0 failures (0 unexpected) in 448.566 (448.722) seconds
-	 Executed 15 tests, with 0 failures (0 unexpected) in 448.566 (448.724) seconds
+Test Case '-[HandyToolsUITests.PromiseTests testTableResultStaysOnScreenThroughTheShareSheet]' passed (99.756 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testTextToolsFinishOnTheTextScreen]' passed (7.890 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testVideoToolsCheckTheirPromiseOnTheFile]' passed (18.057 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testWatermarkToolsLetYouTypeYourOwnWords]' passed (20.265 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testWelcomeIsOneScreenAndOpensTheChosenTab]' passed (10.265 seconds).
+	 Executed 15 tests, with 0 failures (0 unexpected) in 455.759 (455.831) seconds
+	 Executed 15 tests, with 0 failures (0 unexpected) in 455.759 (455.832) seconds
+	 Executed 15 tests, with 0 failures (0 unexpected) in 455.759 (455.834) seconds
