@@ -1,40 +1,40 @@
-RENDER|zoomPulse|8.9 s of video in 32.4 s
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (39.428 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
-2026-12-10 20:09:51.661051+0000 HandyTools[4125:30880] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-10 20:09:51.663350+0000 HandyTools[4125:30880] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|crossfade|10.1 s of video in 14.9 s
-Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (25.068 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
-2026-12-10 20:10:14.012933+0000 HandyTools[4125:28499] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-10 20:10:14.020266+0000 HandyTools[4125:28499] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|dust|11.2 s of video in 191.8 s
-Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (199.314 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
-2026-12-10 20:13:28.320954+0000 HandyTools[4125:28403] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-10 20:13:28.333202+0000 HandyTools[4125:28403] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|glitch|8.9 s of video in 21.1 s
-Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (23.510 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
-2026-12-10 20:13:53.008007+0000 HandyTools[4125:30880] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-10 20:13:53.014536+0000 HandyTools[4125:30880] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|heart|10.6 s of video in 21.0 s
-Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (24.610 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
-2026-12-10 20:14:16.521770+0000 HandyTools[4125:28403] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-10 20:14:16.523550+0000 HandyTools[4125:28403] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|iris|10.1 s of video in 28.3 s
-Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (30.883 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
-2026-12-10 20:14:52.256449+0000 HandyTools[4125:38207] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-10 20:14:52.259662+0000 HandyTools[4125:38207] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|kenBurns|10.1 s of video in 15.8 s
-Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (23.327 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
-2026-12-10 20:15:18.092887+0000 HandyTools[4125:38207] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-10 20:15:18.098589+0000 HandyTools[4125:38207] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|lightLeak|11.2 s of video in 16.4 s
-Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (26.428 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
-2026-12-10 20:15:38.509587+0000 HandyTools[4125:29128] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-10 20:15:38.518844+0000 HandyTools[4125:29128] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-10 20:25:26.132316+0000 HandyTools[4125:98183] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+Test Case '-[HandyToolsTests.EngineTests testAudioTagsWriteMP3AndM4AWithoutTouchingAudio]' passed (0.212 seconds).
+Test Case '-[HandyToolsTests.EngineTests testBusinessCardsReadMergeAndNeverMistakeAChat]' started.
+2026-12-10 20:25:26.607873+0000 HandyTools[4125:18797] The filter 'CIPortraitEffectSpillCorrection' is not implemented in the bundle at /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.FHvno9/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/CoreImage/PortraitFilters.cifilter.
+Test Case '-[HandyToolsTests.EngineTests testBusinessCardsReadMergeAndNeverMistakeAChat]' passed (0.429 seconds).
+Test Case '-[HandyToolsTests.EngineTests testCameraReadsTheSceneAndCoaches]' started.
+Test Case '-[HandyToolsTests.EngineTests testCameraReadsTheSceneAndCoaches]' passed (0.853 seconds).
+Test Case '-[HandyToolsTests.EngineTests testCaptureFindsCodesInPhotosAndActionsInText]' started.
+2026-12-10 20:25:28.285251+0000 HandyTools[4125:83791] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-10 20:25:28.329572+0000 HandyTools[4125:85654] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-10 20:25:28.334419+0000 HandyTools[4125:85654] [ANMD] Timed out waiting for model to be loaded.
+2026-12-10 20:25:28.336309+0000 HandyTools[4125:85654] [Context] [PREFLIGHTING] context 0x121be1020: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
+2026-12-10 20:25:28.433664+0000 HandyTools[4125:87969] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-10 20:25:28.445701+0000 HandyTools[4125:94490] [e5rt] E5RT encountered an STL exception. msg = On-device compilation within a VM only supports CPU currently..
+2026-12-10 20:25:28.445884+0000 HandyTools[4125:94490] [Inference] e5rt_e5_compiler_compile failed: (11): OPERATION ERROR
+2026-12-10 20:25:28.446179+0000 HandyTools[4125:94490] [Inference] E5RTNetwork: unable to compile network: /var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.FHvno9/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/Quagga.framework/Networks/anmd-model.espresso.net
+2026-12-10 20:25:28.448509+0000 HandyTools[4125:94490] [Context] [PREFLIGHTING] context 0x121be1020: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+Test Case '-[HandyToolsTests.EngineTests testCaptureFindsCodesInPhotosAndActionsInText]' passed (1.073 seconds).
+Test Case '-[HandyToolsTests.EngineTests testCaregiverFollowUpsSummaryAndSharing]' started.
+Test Case '-[HandyToolsTests.EngineTests testCaregiverFollowUpsSummaryAndSharing]' passed (0.028 seconds).
+Test Case '-[HandyToolsTests.EngineTests testCatalogIsConsistent]' started.
+Test Case '-[HandyToolsTests.EngineTests testCatalogIsConsistent]' passed (0.061 seconds).
+Test Case '-[HandyToolsTests.EngineTests testCelebrateFindsAnyCelebrationAndDecoratesEveryFrame]' started.
+2026-12-10 20:25:29.322449+0000 HandyTools[4125:83791] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-10 20:25:30.358596+0000 HandyTools[4125:83791] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-10 20:25:30.614846+0000 HandyTools[4125:83791] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-10 20:25:30.652070+0000 HandyTools[4125:83791] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-10 20:25:31.254035+0000 HandyTools[4125:83791] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-10 20:25:31.499651+0000 HandyTools[4125:94490] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-10 20:25:32.601857+0000 HandyTools[4125:85654] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-10 20:25:32.605819+0000 HandyTools[4125:85654] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-10 20:25:33.126587+0000 HandyTools[4125:100184] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-10 20:25:33.127426+0000 HandyTools[4125:100184] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-10 20:25:33.135665+0000 HandyTools[4125:100184] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-10 20:25:33.142032+0000 HandyTools[4125:100184] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-10 20:25:33.144850+0000 HandyTools[4125:100184] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-10 20:25:33.151113+0000 HandyTools[4125:100184] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
+2026-12-10 20:25:33.154507+0000 HandyTools[4125:100184] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-10 20:25:33.423966+0000 HandyTools[4125:100290] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+2026-12-10 20:25:36.678321+0000 HandyTools[4125:83791] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
