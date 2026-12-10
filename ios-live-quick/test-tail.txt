@@ -1,40 +1,40 @@
-RENDER|cardFlip|10.6 s of video in 28.5 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' passed (31.487 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' started.
-2026-12-10 21:19:36.982655+0000 HandyTools[5812:81812] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-10 21:19:36.997779+0000 HandyTools[5812:81812] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|carousel|15.5 s of video in 27.1 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' passed (32.136 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' started.
-2026-12-10 21:20:07.755819+0000 HandyTools[5812:24744] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-10 21:20:07.759400+0000 HandyTools[5812:24744] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|cube|16.3 s of video in 31.5 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' passed (35.179 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' started.
-2026-12-10 21:20:43.073288+0000 HandyTools[5812:75620] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-10 21:20:43.078662+0000 HandyTools[5812:75620] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|doors|11.2 s of video in 13.6 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' passed (17.473 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' started.
-2026-12-10 21:21:10.176933+0000 HandyTools[5812:51423] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-10 21:21:10.181615+0000 HandyTools[5812:51423] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|filmStrip|12.0 s of video in 26.4 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' passed (39.747 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFlipbookIsARealStackOfPagesTurning]' started.
-2026-12-10 21:21:43.947350+0000 HandyTools[5812:75620] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-10 21:21:43.950994+0000 HandyTools[5812:75620] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|flipbook|6.8 s of video in 17.0 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheFlipbookIsARealStackOfPagesTurning]' passed (24.456 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFoldIsARealAccordion]' started.
-2026-12-10 21:22:05.062885+0000 HandyTools[5812:75620] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-10 21:22:05.074654+0000 HandyTools[5812:75620] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|fold|10.6 s of video in 24.0 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheFoldIsARealAccordion]' passed (28.051 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testThePageTurnIsARealAlbum]' started.
-2026-12-10 21:22:37.444594+0000 HandyTools[5812:81812] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-10 21:22:37.449087+0000 HandyTools[5812:81812] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|pageTurn|14.2 s of video in 160.4 s
-Test Case '-[HandyToolsTests.Animate3DTests testThePageTurnIsARealAlbum]' passed (168.812 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testThePolaroidsDropOntoARealTable]' started.
-2026-12-10 21:25:33.363348+0000 HandyTools[5812:70719] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-10 21:25:33.376574+0000 HandyTools[5812:70719] [] (Fig) signalled err=-12900 at <>:2705
+Test Case '-[HandyToolsTests.PricingTests testEveryPricingPhraseIsTranslatedWithTheSamePlaceholders]' passed (0.121 seconds).
+Test Case '-[HandyToolsTests.PricingTests testHomesFrontRowIsMostlyFreeAndSaysWhichArePro]' started.
+Test Case '-[HandyToolsTests.PricingTests testHomesFrontRowIsMostlyFreeAndSaysWhichArePro]' passed (0.012 seconds).
+Test Case '-[HandyToolsTests.PricingTests testMostToolsArePro]' started.
+Test Case '-[HandyToolsTests.PricingTests testMostToolsArePro]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.PricingTests testTheFreeToolsPeopleAlreadyHadStayFree]' started.
+Test Case '-[HandyToolsTests.PricingTests testTheFreeToolsPeopleAlreadyHadStayFree]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.PricingTests testThePurchaseTermsSayEverythingAppleRequires]' started.
+Test Case '-[HandyToolsTests.PricingTests testThePurchaseTermsSayEverythingAppleRequires]' passed (0.001 seconds).
+Test Suite 'PricingTests' passed at 2026-12-10 21:35:41.463.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.138 (0.144) seconds
+Test Suite 'PrivatePhotoAccuracyTests' started at 2026-12-10 21:35:41.464.
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreRead]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PrivatePhotoAccuracyTests.swift:27: -[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreRead] : Test skipped - private photos not decrypted — runs in the accuracy job
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreRead]' skipped (0.003 seconds).
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreUnderstood]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PrivatePhotoAccuracyTests.swift:27: -[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreUnderstood] : Test skipped - private photos not decrypted — runs in the accuracy job
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreUnderstood]' skipped (0.001 seconds).
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testMenus]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PrivatePhotoAccuracyTests.swift:27: -[HandyToolsTests.PrivatePhotoAccuracyTests testMenus] : Test skipped - private photos not decrypted — runs in the accuracy job
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testMenus]' skipped (0.002 seconds).
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testPosters]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PrivatePhotoAccuracyTests.swift:27: -[HandyToolsTests.PrivatePhotoAccuracyTests testPosters] : Test skipped - private photos not decrypted — runs in the accuracy job
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testPosters]' skipped (0.003 seconds).
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testReceipts]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PrivatePhotoAccuracyTests.swift:27: -[HandyToolsTests.PrivatePhotoAccuracyTests testReceipts] : Test skipped - private photos not decrypted — runs in the accuracy job
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testReceipts]' skipped (0.002 seconds).
+Test Suite 'PrivatePhotoAccuracyTests' passed at 2026-12-10 21:35:41.494.
+	 Executed 5 tests, with 5 tests skipped and 0 failures (0 unexpected) in 0.011 (0.031) seconds
+Test Suite 'ProStepTests' started at 2026-12-10 21:35:41.495.
+Test Case '-[HandyToolsTests.ProStepTests testAToolNeedsProOnlyIfItUsesAProStep]' started.
+Test Case '-[HandyToolsTests.ProStepTests testAToolNeedsProOnlyIfItUsesAProStep]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ProStepTests testBasicStepsAreFreeAndTheRestArePro]' started.
+Test Case '-[HandyToolsTests.ProStepTests testBasicStepsAreFreeAndTheRestArePro]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ProStepTests testDescribedToolsGetCleanNames]' started.
+Test Case '-[HandyToolsTests.ProStepTests testDescribedToolsGetCleanNames]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ProStepTests testEveryBlockDeliversOrFailsGracefullyNeverDeadEnds]' started.
+2026-12-10 21:35:42.879772+0000 HandyTools[5812:153728] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-10 21:35:43.369026+0000 HandyTools[5812:141011] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-10 21:35:44.134750+0000 HandyTools[5812:153727] [IPC] Passing along Asset com.apple.gm.safety_deny.input.foundation_models_framework.api not found in Model Catalog in response to ExecuteRequest
