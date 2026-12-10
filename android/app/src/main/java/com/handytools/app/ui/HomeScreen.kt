@@ -366,7 +366,9 @@ fun HomeScreen(onOpen: (String) -> Unit) {
     val premium by HandyApp.instance.billing.isPremium.collectAsState()
     var query by remember { mutableStateOf("") }
     val results = if (query.trim().isEmpty()) TOOLS else searchTools(query)
-    var tab by remember { mutableStateOf(0) }   // 0 Home · 1 Build · 2 Settings (the old Search tab is Home's search box)
+    // Test report TZ-06: saved, so opening a tool from Settings (or Build) and coming back lands on that same tab,
+    // not Home with Settings' old state showing through on the next switch.
+    var tab by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(0) }   // 0 Home · 1 Build · 2 Settings · 3 See all
 
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         // A soft wash in the current theme's primary colour so the home page has some life AND follows
