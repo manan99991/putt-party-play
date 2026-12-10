@@ -1,40 +1,40 @@
-    t =   118.97s     Open com.tenzy.toolkit
-    t =   118.97s         Launch com.tenzy.toolkit
-2026-12-10 07:13:57.164 xcodebuild[9559:33986] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-10 07:13:57.165 xcodebuild[9559:33986] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   122.16s             Setting up automation session
-    t =   130.07s             Wait for com.tenzy.toolkit to idle
-    t =   134.33s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =   134.34s     Find the Target Application 'com.tenzy.toolkit'
-    t =   135.99s     Terminate com.tenzy.toolkit:23067
-    t =   137.01s REACH sorted
-    t =   137.02s     Open com.tenzy.toolkit
-    t =   137.02s         Launch com.tenzy.toolkit
-2026-12-10 07:14:15.375 xcodebuild[9559:33986] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-10 07:14:15.380 xcodebuild[9559:33986] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   140.97s             Setting up automation session
-    t =   150.74s             Wait for com.tenzy.toolkit to idle
-    t =   155.28s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =   155.29s     Find the Target Application 'com.tenzy.toolkit'
-    t =   155.92s     Terminate com.tenzy.toolkit:23349
-    t =   157.01s Tear Down
-Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart2]' passed (157.380 seconds).
-Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart3]' started.
-    t =     0.00s Start Test at 2026-12-10 07:14:35.573
-    t =     0.14s Set Up
-2026-12-10 07:14:35.920 xcodebuild[9559:33986] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-10 07:14:35.920 xcodebuild[9559:33986] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     0.14s REACH memory
-    t =     0.14s     Open com.tenzy.toolkit
-    t =     0.15s         Launch com.tenzy.toolkit
-    t =     2.65s             Setting up automation session
-    t =    10.93s             Wait for com.tenzy.toolkit to idle
-    t =    15.43s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =    15.44s     Find the Target Application 'com.tenzy.toolkit'
-    t =    16.01s     Terminate com.tenzy.toolkit:24062
-    t =    17.08s REACH warranty
-    t =    17.08s     Open com.tenzy.toolkit
-    t =    17.08s         Launch com.tenzy.toolkit
-2026-12-10 07:14:52.708 xcodebuild[9559:33986] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-10 07:14:52.708 xcodebuild[9559:33986] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    19.41s             Setting up automation session
+    t =    52.56s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =    52.56s     Find the Target Application 'com.tenzy.toolkit'
+    t =    53.28s     Terminate com.tenzy.toolkit:37045
+    t =    54.29s REACH audiocompress
+    t =    54.29s     Open com.tenzy.toolkit
+    t =    54.29s         Launch com.tenzy.toolkit
+2026-12-10 07:24:25.948 xcodebuild[9559:33986] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 07:24:25.948 xcodebuild[9559:33986] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    56.66s             Setting up automation session
+    t =    65.60s             Wait for com.tenzy.toolkit to idle
+    t =    69.12s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =    69.12s     Find the Target Application 'com.tenzy.toolkit'
+    t =    69.59s     Terminate com.tenzy.toolkit:37330
+    t =    70.61s REACH ringtone
+    t =    70.61s     Open com.tenzy.toolkit
+    t =    70.61s         Launch com.tenzy.toolkit
+2026-12-10 07:24:42.277 xcodebuild[9559:33986] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 07:24:42.278 xcodebuild[9559:33986] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    73.89s             Setting up automation session
+    t =    83.20s             Wait for com.tenzy.toolkit to idle
+    t =    86.88s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =    86.88s     Find the Target Application 'com.tenzy.toolkit'
+    t =    87.81s     Terminate com.tenzy.toolkit:38019
+    t =    88.90s REACH audioedit
+    t =    88.90s     Open com.tenzy.toolkit
+    t =    88.90s         Launch com.tenzy.toolkit
+2026-12-10 07:25:00.555 xcodebuild[9559:33986] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 07:25:00.555 xcodebuild[9559:33986] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    90.62s             Setting up automation session
+    t =    98.04s             Wait for com.tenzy.toolkit to idle
+    t =   101.53s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =   101.53s     Find the Target Application 'com.tenzy.toolkit'
+    t =   101.88s     Terminate com.tenzy.toolkit:38468
+    t =   102.89s REACH audiomix
+    t =   102.89s     Open com.tenzy.toolkit
+    t =   102.89s         Launch com.tenzy.toolkit
+2026-12-10 07:25:14.541 xcodebuild[9559:33986] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 07:25:14.541 xcodebuild[9559:33986] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   104.75s             Setting up automation session
+    t =   112.27s             Wait for com.tenzy.toolkit to idle
