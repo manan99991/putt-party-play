@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.SmartRunsTests testItLooksAtWhatsNewButNeverAWeekAtOnce]' started.
-Test Case '-[HandyToolsTests.SmartRunsTests testItLooksAtWhatsNewButNeverAWeekAtOnce]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.SmartRunsTests testOnlyHeavyVideosAreResaved]' started.
-Test Case '-[HandyToolsTests.SmartRunsTests testOnlyHeavyVideosAreResaved]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.SmartRunsTests testPostPicksAreRealClipsNewestFirst]' started.
-Test Case '-[HandyToolsTests.SmartRunsTests testPostPicksAreRealClipsNewestFirst]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.SmartRunsTests testSharpClipsRankAboveBlurryOnes]' started.
-Test Case '-[HandyToolsTests.SmartRunsTests testSharpClipsRankAboveBlurryOnes]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.SmartRunsTests testTheCollageFavoursLittleOnesAndSpreadsAcrossTheDay]' started.
-Test Case '-[HandyToolsTests.SmartRunsTests testTheCollageFavoursLittleOnesAndSpreadsAcrossTheDay]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.SmartRunsTests testTheCollageKeepsOnePerMomentAndOnlyPeople]' started.
-Test Case '-[HandyToolsTests.SmartRunsTests testTheCollageKeepsOnePerMomentAndOnlyPeople]' passed (0.034 seconds).
-Test Case '-[HandyToolsTests.SmartRunsTests testTheSamePictureBar]' started.
-Test Case '-[HandyToolsTests.SmartRunsTests testTheSamePictureBar]' passed (0.010 seconds).
-Test Case '-[HandyToolsTests.SmartRunsTests testTidyKeepsTheRightCopyAndTheUsefulScreenshots]' started.
-Test Case '-[HandyToolsTests.SmartRunsTests testTidyKeepsTheRightCopyAndTheUsefulScreenshots]' passed (0.011 seconds).
-Test Case '-[HandyToolsTests.SmartRunsTests testToolDaysCountDaysNotOpens]' started.
-Test Case '-[HandyToolsTests.SmartRunsTests testToolDaysCountDaysNotOpens]' passed (0.008 seconds).
-Test Case '-[HandyToolsTests.SmartRunsTests testTwiceADayIsTwelveHoursApart]' started.
-Test Case '-[HandyToolsTests.SmartRunsTests testTwiceADayIsTwelveHoursApart]' passed (0.002 seconds).
-Test Suite 'SmartRunsTests' passed at 2026-12-10 07:43:45.686.
-	 Executed 15 tests, with 0 failures (0 unexpected) in 0.129 (0.452) seconds
-Test Suite 'SmartVoiceTests' started at 2026-12-10 07:43:45.686.
-Test Case '-[HandyToolsTests.SmartVoiceTests testAMemoIsCalledByWhatItSaysUnlessThePersonNamedIt]' started.
-Test Case '-[HandyToolsTests.SmartVoiceTests testAMemoIsCalledByWhatItSaysUnlessThePersonNamedIt]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.SmartVoiceTests testOnlyTodaysNewSoundFilesAreWrittenUp]' started.
-Test Case '-[HandyToolsTests.SmartVoiceTests testOnlyTodaysNewSoundFilesAreWrittenUp]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.SmartVoiceTests testTheNotesReadWellAsText]' started.
-Test Case '-[HandyToolsTests.SmartVoiceTests testTheNotesReadWellAsText]' passed (0.004 seconds).
-Test Suite 'SmartVoiceTests' passed at 2026-12-10 07:43:45.727.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.008 (0.040) seconds
-Test Suite 'SmartWeekTests' started at 2026-12-10 07:43:45.727.
-Test Case '-[HandyToolsTests.SmartWeekTests testItComesBackOnSundayEvening]' started.
-Test Case '-[HandyToolsTests.SmartWeekTests testItComesBackOnSundayEvening]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.SmartWeekTests testTheFilmIsReallyMade]' started.
-2026-12-10 07:43:45.820000+0000 HandyTools[5425:148273] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-10 07:43:45.968869+0000 HandyTools[5425:148273] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-10 07:43:49.129505+0000 HandyTools[5425:158542] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-10 07:43:50.234893+0000 HandyTools[5425:158542] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-10 07:43:50.235910+0000 HandyTools[5425:158542] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Suite 'AlertOpensPageTests' passed at 2026-12-10 08:29:22.968.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 21.125 (21.147) seconds
+Test Suite 'Animate3DTests' started at 2026-12-10 08:29:22.980.
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
+2026-12-10 08:29:29.357094+0000 HandyTools[4025:21455] [general] NSPredicate: -[NSPredicate copy] called on a predicate that has _evaluationBlocked set. The resulting copy will drop _evaluationBlocked.
+2026-12-10 08:29:36.228370+0000 HandyTools[4025:20851] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-10 08:29:36.435468+0000 HandyTools[4025:20851] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|zoomPulse|8.9 s of video in 65.5 s
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (76.182 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
+2026-12-10 08:31:01.643932+0000 HandyTools[4025:20797] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-10 08:31:01.658640+0000 HandyTools[4025:20797] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|crossfade|10.1 s of video in 82.9 s
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (105.366 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
+2026-12-10 08:32:35.028135+0000 HandyTools[4025:27276] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-10 08:32:35.043643+0000 HandyTools[4025:27276] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|dust|11.2 s of video in 41.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (52.231 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
+2026-12-10 08:33:22.583761+0000 HandyTools[4025:34345] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-10 08:33:22.590861+0000 HandyTools[4025:34345] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|glitch|8.9 s of video in 139.7 s
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (145.552 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
+2026-12-10 08:35:47.049201+0000 HandyTools[4025:34346] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-10 08:35:47.065508+0000 HandyTools[4025:34346] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|heart|10.6 s of video in 27.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (32.268 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
+2026-12-10 08:36:18.977313+0000 HandyTools[4025:41422] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-10 08:36:18.984566+0000 HandyTools[4025:41422] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|iris|10.1 s of video in 27.7 s
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (32.028 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
+2026-12-10 08:37:00.833753+0000 HandyTools[4025:34346] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-10 08:37:00.836140+0000 HandyTools[4025:34346] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|kenBurns|10.1 s of video in 20.3 s
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (34.694 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
