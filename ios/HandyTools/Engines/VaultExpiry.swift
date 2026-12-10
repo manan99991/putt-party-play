@@ -15,17 +15,24 @@ enum VaultExpiry {
     /// valid until / date of expiry / exp" line, or failing that the latest future date on it.
     static func read(_ text: String, now: Date = Date()) -> (name: String?, expires: Date?) {
         let low = text.lowercased()
+        // The machine-readable lines are exact (each date has a check digit), so they win whenever they're there.
+        if let m = MRZ.read(text, now: now), let d = m.expiryDate {
+            let kind = m.kind == .passport ? "Passport" : m.kind == .visa ? "Visa" : m.kind == .idCard ? "ID card" : kinds.first { low.contains($0.word) }?.name
+            return (kind, d)
+        }
         let name = kinds.first { low.contains($0.word) }?.name
+        // American cards print month first ("EXP 05/06/2028" is 6 May); most others print the day first.
+        let american = low.range(of: #"\b(usa|united states|driver license|driver's license|dl\s?(no|#|\d))\b"#, options: .regularExpression) != nil
         let lines = text.split(whereSeparator: \.isNewline).map(String.init)
         var date: Date?
         for (i, l) in lines.enumerated() where l.range(of: #"(?i)\b(expir\w*|valid (until|thru|through|to)|date of expiry|exp\.?|end date|renew by)\b"#, options: .regularExpression) != nil {
             // The date is often on the same line, or the line below the label.
             let here = l + " " + (i + 1 < lines.count ? lines[i + 1] : "")
-            date = DataGrab.printedDates(in: here, dayFirst: true).first ?? DataGrab.calendarDates(in: here).first ?? monthYear(here)
+            date = DataGrab.printedDates(in: here, dayFirst: !american).first ?? DataGrab.calendarDates(in: here).first ?? monthYear(here)
             if date != nil { break }
         }
         if date == nil {
-            date = (DataGrab.printedDates(in: text, dayFirst: true) + DataGrab.calendarDates(in: text)).filter { $0 > now }.max()
+            date = (DataGrab.printedDates(in: text, dayFirst: !american) + DataGrab.calendarDates(in: text)).filter { $0 > now }.max()
         }
         return (name, date)
     }

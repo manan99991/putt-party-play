@@ -11,7 +11,7 @@ app = [strip(open(I + "HandyTools/Engines/ReminderWords.swift").read()), strip(o
            "guard let u = m.url,", "guard let u = URL(string: { let t = ns.substring(with: m.range).trimmingCharacters(in: CharacterSet(charactersIn: \".,)\")); return t.contains(\"://\") ? t : \"http://\" + t }()),"), strip(open(I + "HandyTools/Engines/DataGrab.swift").read()),
        strip(open(I + "HandyTools/Engines/ReceiptAI.swift").read()), strip(open(I + "HandyTools/Engines/RxLabel.swift").read()),
        strip(open(I + "HandyTools/Engines/PriceMath.swift").read()),
-       *[strip(open(I + "HandyTools/Engines/" + e + ".swift").read()) for e in ["ThinkingEngine", "ThinkingActions", "UntanglePlan", "RoutePlan"]], '''
+       *[strip(open(I + "HandyTools/Engines/" + e + ".swift").read()) for e in ["ThinkingEngine", "ThinkingActions", "UntanglePlan", "RoutePlan", "MRZ"]], '''
 struct ChainSchedule: Codable, Equatable { var hour: Int = 9; var minute: Int = 0; var days: [Int] = [] }
 struct OwnReminder: Codable, Identifiable, Equatable { var id = UUID().uuidString; var text: String; var schedule = ChainSchedule(); var once = false; var onceAt: Date?; var opens: String? }
 enum OwnReminders {
@@ -24,14 +24,20 @@ enum OwnReminders {
 med = open(I + "HandyTools/Engines/MedReminders.swift").read()
 med = med[med.index("struct TimeOfDay"):med.index("enum MedSchedule")]
 app.append(re.sub(r"var label: String \{.*?\n    \}", 'var label: String { "\\(hour):\\(minute)" }', med, flags=re.S))
+ve = strip(open(I + "HandyTools/Engines/VaultExpiry.swift").read()).replace("import UserNotifications", "")
+ve = ve[:ve.index("    static func schedule(")] + "}\n" + ve[ve.index("/// The travel pack"):]
+app.append(ve)
 app.append(open(os.path.join(HERE, "ios_stubs.swift")).read())
 open(os.path.join(W, "app.swift"), "w").write("\n".join(app))
 tests, runner = [], []
-for f in ["ReminderWordsTests", "ReminderCorpusTests", "PriceCorpusTests", "ScamCorpusTests", "ReceiptAITests", "RxLabelTests", "PriceMathSplitTests", "PlannerSplitTests"]:
+# Written dates like "02 Mar 2031" come from Apple's data detector, which Linux doesn't have.
+NEEDS_PHONE = {"testPassportExpiryIsReadFromTheLabelledLine"}
+for f in ["ReminderWordsTests", "ReminderCorpusTests", "PriceCorpusTests", "ScamCorpusTests", "ReceiptAITests", "RxLabelTests", "PriceMathSplitTests", "PlannerSplitTests", "MRZTests", "VaultExpiryTests"]:
     t = open(I + "HandyToolsTests/" + f + ".swift").read().replace("@testable import HandyTools", "").replace("import XCTest", "")
     tests.append(t)
     cls = re.search(r"final class (\w+): XCTestCase", t).group(1)
     for n in re.findall(r"^    func (test\w+)\(\)", t, re.M):
+        if n in NEEDS_PHONE: continue
         runner.append('run("%s.%s") { try %s().%s() }' % (cls, n, cls, n))
 open(os.path.join(W, "tests.swift"), "w").write("import Foundation\n" + "\n".join(tests))
 open(os.path.join(W, "main.swift"), "w").write("import Foundation\n" + "\n".join(runner) + '\nprint("passed \\(passed) failed \\(failures.count)")\nfor f in failures { print("FAIL", f) }\n')
