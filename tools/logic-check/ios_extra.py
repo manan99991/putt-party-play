@@ -32,7 +32,7 @@ open(os.path.join(W, "app.swift"), "w").write("\n".join(app))
 tests, runner = [], []
 # Written dates like "02 Mar 2031" come from Apple's data detector, which Linux doesn't have.
 NEEDS_PHONE = {"testPassportExpiryIsReadFromTheLabelledLine"}
-for f in ["ReminderWordsTests", "ReminderCorpusTests", "PriceCorpusTests", "ScamCorpusTests", "ReceiptAITests", "RxLabelTests", "PriceMathSplitTests", "PlannerSplitTests", "MRZTests", "VaultExpiryTests"]:
+for f in ["ReminderWordsTests", "ReminderCorpusTests", "PriceCorpusTests", "ScamCorpusTests", "ReceiptAITests", "RxLabelTests", "PriceMathSplitTests", "PlannerSplitTests", "MRZTests", "VaultExpiryTests", "CardReadingTests"]:
     t = open(I + "HandyToolsTests/" + f + ".swift").read().replace("@testable import HandyTools", "").replace("import XCTest", "")
     tests.append(t)
     cls = re.search(r"final class (\w+): XCTestCase", t).group(1)

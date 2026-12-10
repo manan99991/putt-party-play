@@ -285,9 +285,14 @@ enum DataGrab {
         c.phones = phoneNumbers(in: text)
         var noEmails = text
         for e in c.emails { noEmails = noEmails.replacingOccurrences(of: e, with: " ") }
-        let sites = matches(#"(?:https?://)?(?:www\.)?[a-z0-9-]+\.(?:com|net|org|io|co|ai|app|dev|uk|ca|au|de|fr|in)(?:/\S*)?"#, in: noEmails, options: .caseInsensitive)
-        c.website = sites.first { $0.lowercased().hasPrefix("www.") || $0.lowercased().hasPrefix("http") } ?? sites.first ?? ""
-        let titleWords = #"\b(ceo|cto|cfo|coo|vp|president|manager|director|head|lead|engineer|sales|consultant|founder|co-founder|partner|agent|realtor|designer|developer|attorney|lawyer|md|dds|phd|specialist|analyst|associate|officer|owner|principal|creative|artist|photographer|architect|accountant|broker|advisor|adviser|coach|therapist|editor|writer|producer)\b"#
+        let sites = matches(#"(?:https?://)?(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|net|org|io|co|ai|app|dev|uk|ca|au|de|fr|in|jp|us|biz|info|me)(?:/\S*)?"#, in: noEmails, options: .caseInsensitive)
+        // The company's own site before a social profile (linkedin.com/in/…).
+        let social = #"(linkedin|facebook|instagram|twitter|x|tiktok|youtube)\.com"#
+        let own = sites.filter { $0.range(of: social, options: [.regularExpression, .caseInsensitive]) == nil }
+        c.website = own.first { $0.lowercased().hasPrefix("www.") || $0.lowercased().hasPrefix("http") } ?? own.first ?? sites.first ?? ""
+        // 10 Dec: more of the titles printed on real cards (a "Senior Account Executive" or "Pediatric Dentist" used to be
+        // missed); degrees (PhD, MD, DDS) belong to the name line, not the title.
+        let titleWords = #"\b(ceo|cto|cfo|coo|cmo|vp|svp|evp|president|chair|chairman|chairwoman|manager|director|head|lead|engineer|sales|consultant|founder|co-founder|partner|agent|realtor|designer|developer|attorney|lawyer|specialist|analyst|associate|officer|owner|principal|creative|artist|photographer|architect|accountant|broker|advisor|adviser|coach|therapist|editor|writer|producer|executive|account|dentist|doctor|physician|surgeon|nurse|pediatric|paediatric|professor|lecturer|teacher|chef|technician|administrator|assistant|representative|coordinator|supervisor|secretary|treasurer|recruiter|marketing|operations|strategist|scientist|researcher|pharmacist|veterinarian|counselor|counsellor|paralegal|notary|planner|stylist|trainer|instructor|controller|investor|curator|translator|interpreter|journalist|reporter|programmer|nutritionist|dietitian|optometrist|chiropractor|physiotherapist|psychologist|electrician|plumber|contractor|inspector|surveyor|appraiser|underwriter|banker|auditor|cashier|clerk|receptionist|ambassador|evangelist|intern|fellow|manager)\b"#
         let used = Set(c.emails + c.phones + [c.website]).filter { !$0.isEmpty }
         func isContact(_ t: String) -> Bool {
             used.contains { t.contains($0) } || t.range(of: #"^\+?[\d\s().-]{7,}$"#, options: .regularExpression) != nil || t.lowercased().hasPrefix("www.") || t.contains("@")
@@ -308,14 +313,40 @@ enum DataGrab {
         }
         let candidates = cells.indices.filter { !addressCells.contains($0) && !isContact(cells[$0].text) && cells[$0].text.filter(\.isLetter).count >= 2 }
         func cell(_ i: Int) -> String { cells[i].text }
-        let ti = candidates.first { cell($0).range(of: titleWords, options: [.regularExpression, .caseInsensitive]) != nil && cell($0).split(separator: " ").count <= 5 }
+        let companyWord = #"\b(inc|llc|llp|plc|ltd|limited|gmbh|ag|sa|corp|corporation|incorporated|co\.|company|group|studio|studios|labs|partners|agency|solutions|technologies|technology|consulting|robotics|systems|bank|university|college|school|academy|institute|hospital|clinic|dental|medical|health|healthcare|pharmacy|design|media|realty|properties|law|associates|& co|enterprises|holdings|industries|international|global|services|ventures|capital|foods|motors|builders|construction|restaurant|cafe|café|bakery|salon|spa|fitness|foundation|church|hotel|travel|insurance|logistics|electric|plumbing|auto|automotive|software|networks|analytics|digital|marketing|communications|productions|records|publishing|press|architects|engineering|energy|pharma|biotech|bio)\b"#
+        let personLike = #"^(?:dr\.?\s+|mr\.?\s+|mrs\.?\s+|ms\.?\s+)?[A-Z][a-zA-Z'’.-]+(?: [A-Z][a-zA-Z'’.-]+){1,3}(?:,?\s+(?:phd|ph\.d\.|md|m\.d\.|dds|dmd|esq\.?|cpa|mba|rn|jr\.?|sr\.?|ii|iii|pe|pmp|cfa))*$"#
+        // The company's name usually matches its email address: sarah@brightpath.co → "BrightPath"; tom@blueoceanrealty.com
+        // → "BLUE OCEAN" + "REALTY" printed on two lines.
+        let generic: Set<String> = ["gmail", "yahoo", "outlook", "hotmail", "icloud", "aol", "proton", "protonmail", "live", "msn", "me", "mac", "gmx", "mail"]
+        var domainCompany: [Int] = []
+        if let domain = c.emails.first?.split(separator: "@").last?.split(separator: ".").first.map({ String($0).lowercased().replacingOccurrences(of: "-", with: "") }),
+           !generic.contains(domain), domain.count >= 3 {
+            let squash: (String) -> String = { $0.lowercased().filter { $0.isLetter || $0.isNumber } }
+            search: for start in candidates.indices {
+                var joined = ""
+                for len in 1...3 where start + len <= candidates.count {
+                    let idx = candidates[start + len - 1]
+                    if len > 1, cells[idx].row != cells[candidates[start + len - 2]].row + 1 { break }
+                    joined += squash(cell(idx))
+                    // A person's own name is never the company, even on a personal domain (jane@janedoe.com).
+                    let looksLikeAPerson = cell(idx).range(of: personLike, options: .regularExpression) != nil && cell(idx).range(of: companyWord, options: [.regularExpression, .caseInsensitive]) == nil
+                    if looksLikeAPerson && len == 1 { continue }
+                    if joined == domain || (len == 1 && domain.count >= 5 && joined.hasPrefix(domain)) {
+                        domainCompany = Array(candidates[start..<(start + len)]); break search
+                    }
+                }
+            }
+        }
+        let ti = candidates.first { !domainCompany.contains($0) && cell($0).range(of: titleWords, options: [.regularExpression, .caseInsensitive]) != nil
+            && cell($0).split(separator: " ").count <= 6
+            || (!domainCompany.contains($0) && cell($0).range(of: #"^(?:senior|sr\.?|junior|jr\.?|chief|head of|vice)\b"#, options: [.regularExpression, .caseInsensitive]) != nil) }
         c.title = ti.map(cell) ?? ""
-        let companyWord = #"\b(inc|llc|ltd|gmbh|corp|co\.|company|group|studio|studios|labs|partners|agency|solutions|technologies|consulting|robotics|systems|bank|university|hospital|clinic|design|media|realty|law|associates|& co)\b"#
-        let personLike = #"^[A-Z][a-zA-Z'’.-]+(?: [A-Z][a-zA-Z'’.-]+){1,3}$"#
-        var ci = candidates.first { $0 != ti && cell($0).range(of: companyWord, options: [.regularExpression, .caseInsensitive]) != nil }
+        var ci = domainCompany.first ?? candidates.first { $0 != ti && cell($0).range(of: companyWord, options: [.regularExpression, .caseInsensitive]) != nil }
         if ci == nil { ci = candidates.first { $0 != ti && cell($0) == cell($0).uppercased() && cell($0).count > 3 && cell($0).range(of: personLike, options: .regularExpression) == nil } }
         var companyParts = Set<Int>()
-        if let k = ci {
+        if domainCompany.count > 1 {
+            c.company = domainCompany.map(cell).joined(separator: " "); companyParts = Set(domainCompany)
+        } else if let k = ci {
             var name = cell(k); companyParts.insert(k)
             // A company name printed on two lines ("Studio" over "Salford") is one name.
             if let below = candidates.first(where: { cells[$0].row == cells[k].row + 1 && cells[$0].col == cells[k].col && $0 != ti }),
