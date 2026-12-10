@@ -41,9 +41,9 @@ final class CallbackScamTests: XCTestCase {
     }
 
     func testAIVerdictLineIsRead() {
-        XCTAssertEqual(ScamVerdictCard.aiVerdict(from: "VERDICT: scam\nWHY: fake charge.\nDO: ignore."), .likelyScam)
-        XCTAssertEqual(ScamVerdictCard.aiVerdict(from: "VERDICT: ordinary\nWHY: a reminder."), .lowRisk)
-        XCTAssertNil(ScamVerdictCard.aiVerdict(from: "Sorry, I can't help with that."))
+        XCTAssertEqual(ScamVerdictCard.readAIVerdict(from: "VERDICT: scam\nWHY: fake charge.\nDO: ignore."), .likelyScam)
+        XCTAssertEqual(ScamVerdictCard.readAIVerdict(from: "VERDICT: ordinary\nWHY: a reminder."), .lowRisk)
+        XCTAssertNil(ScamVerdictCard.readAIVerdict(from: "Sorry, I can't help with that."))
         XCTAssertEqual(ScamVerdictCard.aiReadable("VERDICT: scam\nWHY: Fake charge.\nDO: Don't call."), "Fake charge. Don't call.")
     }
 }

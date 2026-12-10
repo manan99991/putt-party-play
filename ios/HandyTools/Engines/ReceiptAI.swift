@@ -84,7 +84,7 @@ enum ReceiptAI {
         @Guide(description: "Subtotal before tax, if printed") var subtotal: Double?
         @Guide(description: "Total tax, if printed") var tax: Double?
         @Guide(description: "Tip, if printed") var tip: Double?
-        @Guide(description: "The items bought, at most 40", .count(0...40)) var items: [AIItem]
+        @Guide(description: "The items bought, at most 40") var items: [AIItem]
     }
 
     @available(iOS 26.0, *)

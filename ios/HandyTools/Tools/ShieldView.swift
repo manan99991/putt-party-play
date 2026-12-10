@@ -132,16 +132,6 @@ struct ScamVerdictCard: View {
         }
         return ScamAnalyzer.advice(for: r)
     }
-    /// Read the AI's own verdict out of its free-text answer, so we can compare it with the rules.
-    private func parseAIVerdict(_ s: String) -> ScamAnalyzer.Verdict {
-        let l = s.lowercased()
-        let negated = l.contains("not a scam") || l.contains("isn't a scam") || l.contains("is not a scam")
-            || l.contains("not suspicious") || l.contains("looks ordinary") || l.contains("appears ordinary") || l.contains("seems ordinary")
-        if !negated && (l.contains("likely scam") || l.contains("likely a scam")) { return .likelyScam }
-        if !negated && l.contains("suspicious") { return .suspicious }
-        return .lowRisk
-    }
-
     @ViewBuilder private func reportView(_ r: ScamAnalyzer.Report) -> some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
             HStack(spacing: HandySpacing.s12) {
@@ -231,7 +221,7 @@ struct ScamVerdictCard: View {
     """
 
     /// Reads the "VERDICT:" line; falls back to the words in the reply.
-    static func aiVerdict(from s: String) -> ScamAnalyzer.Verdict? {
+    static func readAIVerdict(from s: String) -> ScamAnalyzer.Verdict? {
         let l = s.lowercased()
         if let r = l.range(of: "verdict:") {
             let line = l[r.upperBound...].prefix(while: { $0 != "\n" })
@@ -261,7 +251,7 @@ struct ScamVerdictCard: View {
         defer { aiBusy = false }
         let reply = try? await AIEngine.run(instructions: Self.aiInstructions, prompt: "Message received:\n" + String(text.prefix(4000)), timeout: 30, permissive: true)
         guard !Task.isCancelled else { return }
-        guard let reply, let v = Self.aiVerdict(from: reply) else { aiQuiet = true; return }
+        guard let reply, let v = Self.readAIVerdict(from: reply) else { aiQuiet = true; return }
         aiVerdict = v
         let shown = Self.aiReadable(reply)
         aiOpinion = shown.isEmpty ? v.rawValue : "\(v.rawValue). \(shown)"
