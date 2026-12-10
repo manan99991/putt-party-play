@@ -1,40 +1,8 @@
-    t =   235.01s Checking existence of `"studio-post" Any`
-    t =   245.57s Checking existence of `"studio-post" Any`
-    t =   255.99s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|156 s and still waiting
-    t =   266.39s Checking existence of `"studio-post" Any`
-    t =   276.73s Checking existence of `"studio-post" Any`
-    t =   287.06s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|found after 186 s
-    t =   287.17s Checking existence of `"video-finish" Any`
-    t =   287.28s Waiting 4.0s for "post-tiktok" Button to exist
-    t =   288.33s     Checking `Expect predicate `existsNoRetry == 1` for object "post-tiktok" Button`
-    t =   288.61s         Checking existence of `"post-tiktok" Button`
-    t =   288.67s Checking existence of `"post-tiktok" Button`
-    t =   288.73s Checking existence of `"post-tiktok" Button`
-    t =   288.78s Find the "post-tiktok" Button
-    t =   289.97s Tap "post-tiktok" Button
-    t =   289.97s     Wait for com.tenzy.toolkit to idle
-    t =   289.98s     Find the "post-tiktok" Button
-    t =   290.02s     Check for interrupting elements affecting "post-tiktok" Button
-    t =   290.32s     Synthesize event
-    t =   290.72s     Wait for com.tenzy.toolkit to idle
-    t =   290.76s Checking existence of `"post-open" Button`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
-    t =   300.98s Checking existence of `"post-open" Button`
-<unknown>:0: warning: -[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|found after 10 s
-    t =   301.16s Tear Down
-Test Case '-[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]' passed (303.272 seconds).
-Test Suite 'CameraButtonTests' passed at 2026-12-09 12:12:51.789.
-	 Executed 17 tests, with 0 failures (0 unexpected) in 1166.199 (1166.308) seconds
-Test Suite 'LiveToolTests' started at 2026-12-09 12:12:51.796.
-Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' started.
-    t =     0.00s Start Test at 2026-12-09 12:12:51.799
-    t =     0.13s Set Up
-    t =     0.13s Open com.tenzy.toolkit
-    t =     0.14s     Launch com.tenzy.toolkit
-    t =     0.14s         Terminate com.tenzy.toolkit:22123
-2026-12-09 12:12:54.534 xcodebuild[3058:15887] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-09 12:12:54.535 xcodebuild[3058:15887] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     5.13s         Setting up automation session
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.2-arm64-x86_64.xctestrun -destination id=D8C46219-5918-4014-8FFC-0AE6238FEE4C "-only-testing:HandyToolsUITests/CameraButtonTests" "-only-testing:HandyToolsUITests/LiveToolTests" "-only-testing:HandyToolsUITests/MultiPhotoTests" -resultBundlePath TestResults.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
+
+2026-12-10 06:38:52.621 xcodebuild[3625:32194]  iOSSimulator: 📱<DVTiPhoneSimulator (0x74f272c200), iPhone 18 Pro, unknown class, 27.0 (24A434), D8C46219-5918-4014-8FFC-0AE6238FEE4C> unable to connect to "com.apple.instruments.deviceservice.lockdown" - timed out after 120 seconds
+2026-12-10 06:39:00.463261+0000 HandyToolsUITests-Runner[9101:32127] [Default] Running tests...
