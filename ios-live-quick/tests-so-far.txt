@@ -1,60 +1,22 @@
-Test Case '-[HandyToolsTests.PortalBlocksTests testExactSizeBlockGivesExactlyThatManyPixels]' passed (0.028 seconds).
-Test Case '-[HandyToolsTests.PortalBlocksTests testLimitLabels]' started.
-Test Case '-[HandyToolsTests.PortalBlocksTests testLimitLabels]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.PortalBlocksTests testPixelsParsesCommonSpellingsAndRejectsNonsense]' started.
-Test Case '-[HandyToolsTests.PortalBlocksTests testPixelsParsesCommonSpellingsAndRejectsNonsense]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.PortalBlocksTests testPlannerUnderstandsKilobytesAndWatermark]' started.
-Test Case '-[HandyToolsTests.PortalBlocksTests testPlannerUnderstandsKilobytesAndWatermark]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.PortalBlocksTests testPortalPhotoTemplateLandsUnderFiftyKilobytesAtExactSize]' started.
-Test Case '-[HandyToolsTests.PortalBlocksTests testPortalPhotoTemplateLandsUnderFiftyKilobytesAtExactSize]' passed (0.086 seconds).
-Test Case '-[HandyToolsTests.PortalBlocksTests testWatermarkKeepsTheSizeAndChangesThePicture]' started.
-Test Case '-[HandyToolsTests.PortalBlocksTests testWatermarkKeepsTheSizeAndChangesThePicture]' passed (0.012 seconds).
-Test Case '-[HandyToolsTests.PortalBlocksTests testWatermarkLineHasWordsAndTheDay]' started.
-Test Case '-[HandyToolsTests.PortalBlocksTests testWatermarkLineHasWordsAndTheDay]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.PosterDateTests testDayAndTimeBetweenBulletsAreRead]' started.
-Test Case '-[HandyToolsTests.PosterDateTests testDayAndTimeBetweenBulletsAreRead]' passed (0.009 seconds).
-Test Case '-[HandyToolsTests.PriceWatchPickTests testEveryAmountIsOfferedWithTheWordsBeforeIt]' started.
-Test Case '-[HandyToolsTests.PriceWatchPickTests testEveryAmountIsOfferedWithTheWordsBeforeIt]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.PriceWatchPickTests testTheShopsDeclaredPriceIsWatched]' started.
-Test Case '-[HandyToolsTests.PriceWatchPickTests testTheShopsDeclaredPriceIsWatched]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.PriceWatchPickTests testWithoutDeclaredPriceTheAmountNearTheTargetWins]' started.
-Test Case '-[HandyToolsTests.PriceWatchPickTests testWithoutDeclaredPriceTheAmountNearTheTargetWins]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.PricingTests testBothPlansAreSold]' started.
-Test Case '-[HandyToolsTests.PricingTests testBothPlansAreSold]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.PricingTests testEveryPricingPhraseIsTranslatedWithTheSamePlaceholders]' started.
-Test Case '-[HandyToolsTests.PricingTests testEveryPricingPhraseIsTranslatedWithTheSamePlaceholders]' passed (0.087 seconds).
-Test Case '-[HandyToolsTests.PricingTests testHomesFrontRowIsMostlyFreeAndSaysWhichArePro]' started.
-Test Case '-[HandyToolsTests.PricingTests testHomesFrontRowIsMostlyFreeAndSaysWhichArePro]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.PricingTests testMostToolsArePro]' started.
-Test Case '-[HandyToolsTests.PricingTests testMostToolsArePro]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.PricingTests testTheFreeToolsPeopleAlreadyHadStayFree]' started.
-Test Case '-[HandyToolsTests.PricingTests testTheFreeToolsPeopleAlreadyHadStayFree]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.PricingTests testThePurchaseTermsSayEverythingAppleRequires]' started.
-Test Case '-[HandyToolsTests.PricingTests testThePurchaseTermsSayEverythingAppleRequires]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreRead]' started.
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreRead]' skipped (0.003 seconds).
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreUnderstood]' started.
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreUnderstood]' skipped (0.001 seconds).
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testMenus]' started.
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testMenus]' skipped (0.001 seconds).
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testPosters]' started.
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testPosters]' skipped (0.001 seconds).
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testReceipts]' started.
-Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testReceipts]' skipped (0.002 seconds).
-Test Case '-[HandyToolsTests.ProStepTests testAToolNeedsProOnlyIfItUsesAProStep]' started.
-Test Case '-[HandyToolsTests.ProStepTests testAToolNeedsProOnlyIfItUsesAProStep]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.ProStepTests testBasicStepsAreFreeAndTheRestArePro]' started.
-Test Case '-[HandyToolsTests.ProStepTests testBasicStepsAreFreeAndTheRestArePro]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.ProStepTests testDescribedToolsGetCleanNames]' started.
-Test Case '-[HandyToolsTests.ProStepTests testDescribedToolsGetCleanNames]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.ProStepTests testEveryBlockDeliversOrFailsGracefullyNeverDeadEnds]' started.
-2026-12-09 12:20:33.561073+0000 HandyTools[3891:117168] [Context] [PREFLIGHTING] context 0x11dca7000: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-Test Case '-[HandyToolsTests.ProStepTests testEveryBlockDeliversOrFailsGracefullyNeverDeadEnds]' passed (62.574 seconds).
-Test Case '-[HandyToolsTests.ProStepTests testEveryBlockHandlesEmptyInputGracefully]' started.
-2026-12-09 12:21:06.643779+0000 HandyTools[3891:108606] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
-2026-12-09 12:21:11.452905+0000 HandyTools[3891:121448] [Context] [PREFLIGHTING] context 0x11dca7000: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-Test Case '-[HandyToolsTests.ProStepTests testEveryBlockHandlesEmptyInputGracefully]' passed (9.137 seconds).
-Test Case '-[HandyToolsTests.ProStepTests testEveryTemplateDeliversOnGoodInput]' started.
-Test Case '-[HandyToolsTests.ProStepTests testEveryTemplateDeliversOnGoodInput]' passed (66.571 seconds).
-Test Case '-[HandyToolsTests.ProStepTests testEveryTemplateIsGracefulOnEmptyInput]' started.
-2026-12-09 12:22:35.740918+0000 HandyTools[3891:120184] [Context] [PREFLIGHTING] context 0x11dca7000: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-10 06:19:16.852803+0000 HandyTools[10359:36312] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNMetadataProviderErrorDomain Code=9004 "No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit" UserInfo={NSLocalizedDescription=No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit}
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' passed (139.711 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (8.428 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.029 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (79.071 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (28.548 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (37.147 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (19.680 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (21.584 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (25.420 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (21.999 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
