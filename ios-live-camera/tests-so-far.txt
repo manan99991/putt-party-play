@@ -12,3 +12,7 @@ Test Case '-[HandyToolsUITests.CameraButtonTests testFunnyMomentsRecordsAClipAnd
 <unknown>:0: error: -[HandyToolsUITests.CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke] : Failed to tap "funny-make" Button: No matches found for first query match sequence: `Descendants matching type Button` -> `Elements matching predicate '"funny-make" IN identifiers'`, given input App element pid: 14243
 Test Case '-[HandyToolsUITests.CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]' failed (242.377 seconds).
 Test Case '-[HandyToolsUITests.CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]' passed (624.602 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPhotoStudioTakesAPhoto]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testPhotoStudioTakesAPhoto]' passed (37.992 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPostAVideoGoesStraightToThePlatformPicked]' started.

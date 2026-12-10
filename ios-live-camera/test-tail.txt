@@ -1,40 +1,40 @@
-    t =   180.21s         Capturing element debug description
-    t =   180.59s     Checking `Expect predicate `existsNoRetry == 1` for object "funny-make" Button`
-    t =   180.63s         Checking existence of `"funny-make" Button`
-    t =   181.02s         Capturing element debug description
-    t =   181.49s     Checking `Expect predicate `existsNoRetry == 1` for object "funny-make" Button`
-    t =   181.50s         Checking existence of `"funny-make" Button`
-    t =   181.59s         Capturing element debug description
-    t =   181.59s     Checking existence of `"funny-make" Button`
-    t =   183.05s Collecting debug information to assist test failure triage
-    t =   183.43s     Requesting snapshot of accessibility hierarchy for app with pid 14243
-    t =   184.45s Checking existence of `"smartruns" Any`
-    t =   184.86s Checking existence of `"smartposts" Any`
-    t =   185.27s Checking existence of `"smartreceipts" Any`
-    t =   185.48s Checking existence of `"smartrun-working" Any`
-    t =   193.50s Get all elements bound by index for: Descendants matching type StaticText
-    t =   193.56s Find the StaticText (Element at index 0)
-    t =   193.61s Find the StaticText (Element at index 1)
-    t =   193.64s Find the StaticText (Element at index 2)
-    t =   193.67s Find the StaticText (Element at index 3)
-    t =   193.70s Find the StaticText (Element at index 4)
-    t =   193.73s Find the StaticText (Element at index 5)
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/CameraButtonTests.swift:200: error: -[HandyToolsUITests.CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke] : XCTAssertTrue failed - no funny-make button — on screen: no known page — Funny Moments, One moment, one classic joke — with its sound. / Pick a video with a moment worth a laugh. Tenzy finds it for you. / Funny Moments / One moment, one classic joke — with its sound. / Choose a video / Record one now
-    t =   193.79s Checking existence of `"funny-make" Button`
-    t =   194.85s Tap "funny-make" Button
-    t =   194.86s     Wait for com.tenzy.toolkit to idle
-    t =   194.92s     Find the "funny-make" Button
-    t =   196.08s         Find the "funny-make" Button (retry 1)
-    t =   197.18s         Find the "funny-make" Button (retry 2)
-    t =   197.39s Requesting snapshot of accessibility hierarchy for app with pid 14243
-<unknown>:0: error: -[HandyToolsUITests.CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke] : Failed to tap "funny-make" Button: No matches found for first query match sequence: `Descendants matching type Button` -> `Elements matching predicate '"funny-make" IN identifiers'`, given input App element pid: 14243
-    t =   197.52s Tear Down
-Test Case '-[HandyToolsUITests.CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]' failed (242.377 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]' started.
-    t =     0.01s Start Test at 2026-12-10 07:14:47.806
-    t =     0.26s Set Up
-    t =     0.27s Open com.tenzy.toolkit
-    t =     0.27s     Launch com.tenzy.toolkit
-    t =     0.27s         Terminate com.tenzy.toolkit:14243
-2026-12-10 07:14:52.197 xcodebuild[2573:13620] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-10 07:14:52.197 xcodebuild[2573:13620] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   612.73s         Checking existence of `"trailer-result" Any`
+    t =   614.01s         Capturing element debug description
+    t =   614.01s     Checking existence of `"trailer-result" Any`
+    t =   620.49s Checking existence of `"trailer-result" Any`
+    t =   620.64s Checking existence of `"trailer-result" Any`
+    t =   620.72s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]' passed (624.602 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPhotoStudioTakesAPhoto]' started.
+    t =     0.01s Start Test at 2026-12-10 07:25:12.418
+    t =     0.17s Set Up
+    t =     0.17s Open com.tenzy.toolkit
+    t =     0.18s     Launch com.tenzy.toolkit
+    t =     0.18s         Terminate com.tenzy.toolkit:15515
+2026-12-10 07:25:16.115 xcodebuild[2573:13620] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 07:25:16.116 xcodebuild[2573:13620] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     6.49s         Setting up automation session
+    t =    22.04s         Wait for com.tenzy.toolkit to idle
+    t =    31.12s Waiting 30.0s for "tool-camera" Button to exist
+    t =    32.21s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-camera" Button`
+    t =    32.21s         Checking existence of `"tool-camera" Button`
+    t =    32.52s Checking existence of `"tool-camera" Button`
+    t =    32.67s Find the "tool-camera" Button
+    t =    34.21s Tap "tool-camera" Button
+    t =    34.22s     Wait for com.tenzy.toolkit to idle
+    t =    34.28s     Find the "tool-camera" Button
+    t =    34.37s     Check for interrupting elements affecting "tool-camera" Button
+    t =    34.69s     Synthesize event
+    t =    35.12s     Wait for com.tenzy.toolkit to idle
+    t =    35.59s Checking existence of `Button (First Match)`
+    t =    35.69s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testPhotoStudioTakesAPhoto]' passed (37.992 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPostAVideoGoesStraightToThePlatformPicked]' started.
+    t =     0.00s Start Test at 2026-12-10 07:25:50.408
+    t =     0.12s Set Up
+    t =     0.12s Open com.tenzy.toolkit
+    t =     0.12s     Launch com.tenzy.toolkit
+    t =     0.13s         Terminate com.tenzy.toolkit:25655
+2026-12-10 07:25:52.099 xcodebuild[2573:13620] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 07:25:52.099 xcodebuild[2573:13620] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     4.24s         Setting up automation session
