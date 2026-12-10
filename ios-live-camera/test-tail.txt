@@ -1,40 +1,40 @@
-    t =   207.00s Tap "fx-group-Heads" Button
-    t =   207.00s     Wait for com.tenzy.toolkit to idle
-    t =   207.02s     Find the "fx-group-Heads" Button
-    t =   207.09s     Check for interrupting elements affecting "fx-group-Heads" Button
-    t =   207.20s     Synthesize event
-    t =   207.64s     Wait for com.tenzy.toolkit to idle
-    t =   207.97s Waiting 10.0s for "fx-funny-balloon" Button to exist
-    t =   209.04s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-funny-balloon" Button`
-    t =   209.04s         Checking existence of `"fx-funny-balloon" Button`
-    t =   209.19s Waiting 4.0s for "fx-group-Stickers" Button to exist
-    t =   210.25s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-group-Stickers" Button`
-    t =   210.25s         Checking existence of `"fx-group-Stickers" Button`
-    t =   210.41s Checking existence of `"fx-group-Stickers" Button`
-    t =   210.52s Checking existence of `"fx-group-Stickers" Button`
-    t =   210.59s Find the "fx-group-Stickers" Button
-    t =   211.71s Tap "fx-group-Stickers" Button
-    t =   211.71s     Wait for com.tenzy.toolkit to idle
-    t =   211.72s     Find the "fx-group-Stickers" Button
-    t =   211.78s     Check for interrupting elements affecting "fx-group-Stickers" Button
-    t =   211.86s     Synthesize event
-    t =   212.19s     Wait for com.tenzy.toolkit to idle
-    t =   212.20s Waiting 10.0s for "fx-funny-crown" Button to exist
-    t =   213.26s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-funny-crown" Button`
-    t =   213.27s         Checking existence of `"fx-funny-crown" Button`
-    t =   213.40s Waiting 4.0s for "fx-group-Moods" Button to exist
-    t =   214.46s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-group-Moods" Button`
-    t =   214.46s         Checking existence of `"fx-group-Moods" Button`
-    t =   214.57s Checking existence of `"fx-group-Moods" Button`
-    t =   214.64s Checking existence of `"fx-group-Moods" Button`
-    t =   214.70s Find the "fx-group-Moods" Button
-    t =   215.79s Tap "fx-group-Moods" Button
-    t =   215.79s     Wait for com.tenzy.toolkit to idle
-    t =   215.80s     Find the "fx-group-Moods" Button
-    t =   215.87s     Check for interrupting elements affecting "fx-group-Moods" Button
-    t =   216.01s     Synthesize event
-    t =   216.33s     Wait for com.tenzy.toolkit to idle
-    t =   216.34s Waiting 10.0s for "fx-funny-tacky" Button to exist
-    t =   217.42s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-funny-tacky" Button`
-    t =   217.42s         Checking existence of `"fx-funny-tacky" Button`
-    t =   217.60s Waiting 4.0s for "fx-group-Body" Button to exist
+    t =   109.12s     Wait for com.tenzy.toolkit to idle
+    t =   109.12s     Find the "BackButton" Button
+    t =   109.15s     Check for interrupting elements affecting "BackButton" Button
+    t =   109.22s     Synthesize event
+    t =   109.52s     Wait for com.tenzy.toolkit to idle
+    t =   111.00s Tear Down
+<unknown>:0: warning: -[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp] : [Internal] Thread running at User-initiated quality-of-service class waiting on a lower QoS thread running at Default quality-of-service class. Investigate ways to avoid priority inversions
+Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' passed (112.268 seconds).
+Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' started.
+    t =     0.01s Start Test at 2026-12-10 20:26:14.265
+    t =     0.08s Set Up
+    t =     0.09s Open com.tenzy.toolkit
+    t =     0.09s     Launch com.tenzy.toolkit
+    t =     0.09s         Terminate com.tenzy.toolkit:42049
+2026-12-10 20:26:16.391 xcodebuild[2733:14473] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 20:26:16.394 xcodebuild[2733:14473] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     3.28s         Setting up automation session
+    t =    15.03s         Wait for com.tenzy.toolkit to idle
+    t =    22.52s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    22.53s Waiting 90.0s for "What would you like to do?" StaticText to exist
+    t =    23.55s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    23.56s         Checking existence of `"What would you like to do?" StaticText`
+    t =    28.29s Terminate com.tenzy.toolkit:44959
+    t =    29.31s Open com.tenzy.toolkit
+    t =    29.31s     Launch com.tenzy.toolkit
+2026-12-10 20:26:43.575 xcodebuild[2733:14473] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 20:26:43.575 xcodebuild[2733:14473] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    30.69s         Setting up automation session
+    t =    38.79s         Wait for com.tenzy.toolkit to idle
+    t =    43.19s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    43.20s Waiting 90.0s for "What would you like to do?" StaticText to exist
+    t =    44.28s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    44.28s         Checking existence of `"What would you like to do?" StaticText`
+    t =    49.33s Terminate com.tenzy.toolkit:46158
+    t =    50.37s Open com.tenzy.toolkit
+    t =    50.37s     Launch com.tenzy.toolkit
+2026-12-10 20:27:04.644 xcodebuild[2733:14473] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 20:27:04.644 xcodebuild[2733:14473] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    51.90s         Setting up automation session
+    t =    60.66s         Wait for com.tenzy.toolkit to idle
