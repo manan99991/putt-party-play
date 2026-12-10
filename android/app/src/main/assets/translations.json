@@ -25148,5 +25148,55 @@
   "ja": "%d個のファイルを選択",
   "pt": "%d ficheiros escolhidos",
   "zh": "已选 %d 个文件"
+ },
+ "Scan the label": {
+  "de": "Etikett scannen",
+  "es": "Escanear la etiqueta",
+  "fr": "Scanner l’étiquette",
+  "hi": "लेबल स्कैन करें",
+  "it": "Scansiona l’etichetta",
+  "ja": "ラベルをスキャン",
+  "pt": "Escanear o rótulo",
+  "zh": "扫描标签"
+ },
+ "Couldn't find the directions on that. Try a closer, flatter shot of the label, or type it in below.": {
+  "de": "Darauf wurde keine Einnahmeanweisung gefunden. Fotografiere das Etikett näher und gerader oder gib es unten ein.",
+  "es": "No se encontraron las indicaciones. Prueba una foto más cercana y plana de la etiqueta, o escríbelas abajo.",
+  "fr": "Impossible de trouver la posologie. Essayez une photo plus proche et bien à plat de l’étiquette, ou saisissez-la ci-dessous.",
+  "hi": "इसमें निर्देश नहीं मिले। लेबल की नज़दीक और सीधी फ़ोटो लें, या नीचे लिखें।",
+  "it": "Non ho trovato le istruzioni. Prova una foto più vicina e dritta dell’etichetta, oppure scrivile qui sotto.",
+  "ja": "用法が見つかりませんでした。ラベルを近くからまっすぐ撮るか、下に入力してください。",
+  "pt": "Não encontrei as instruções. Tente uma foto mais próxima e reta do rótulo ou digite abaixo.",
+  "zh": "没有找到用法说明。请靠近、平整地拍摄标签，或在下方输入。"
+ },
+ "Filled in from the label. It says “as needed”, so it's saved without set reminders — turn them on if you want them. Check every line against the bottle.": {
+  "de": "Vom Etikett übernommen. Dort steht „bei Bedarf“, daher ohne feste Erinnerungen gespeichert – schalte sie ein, wenn du sie möchtest. Prüfe jede Zeile mit der Packung.",
+  "es": "Completado desde la etiqueta. Dice «según sea necesario», así que se guarda sin recordatorios fijos; actívalos si los quieres. Compara cada línea con el frasco.",
+  "fr": "Rempli depuis l’étiquette. Elle indique « si besoin », donc enregistré sans rappels fixes — activez-les si vous le souhaitez. Vérifiez chaque ligne avec le flacon.",
+  "hi": "लेबल से भरा गया। इसमें “ज़रूरत पर” लिखा है, इसलिए तय रिमाइंडर के बिना सहेजा गया है — चाहें तो उन्हें चालू करें। हर पंक्ति को बोतल से मिलाएँ।",
+  "it": "Compilato dall’etichetta. Dice “al bisogno”, quindi è salvato senza promemoria fissi: attivali se li vuoi. Controlla ogni riga con la confezione.",
+  "ja": "ラベルから入力しました。「必要時」とあるため、決まった通知なしで保存します。必要ならオンにしてください。各行をボトルと照らし合わせてください。",
+  "pt": "Preenchido a partir do rótulo. Diz “quando necessário”, então foi salvo sem lembretes fixos — ative-os se quiser. Confira cada linha com o frasco.",
+  "zh": "已根据标签填写。标签写的是“需要时服用”，因此保存时不设固定提醒——需要的话可以打开。请逐行与药瓶核对。"
+ },
+ "Filled in from the label. It doesn't say what times, so set them below. Check every line against the bottle.": {
+  "de": "Vom Etikett übernommen. Uhrzeiten stehen nicht drauf, stelle sie unten ein. Prüfe jede Zeile mit der Packung.",
+  "es": "Completado desde la etiqueta. No indica horas, así que configúralas abajo. Compara cada línea con el frasco.",
+  "fr": "Rempli depuis l’étiquette. Aucune heure n’est indiquée, réglez-les ci-dessous. Vérifiez chaque ligne avec le flacon.",
+  "hi": "लेबल से भरा गया। इसमें समय नहीं लिखा है, इसलिए नीचे समय तय करें। हर पंक्ति को बोतल से मिलाएँ।",
+  "it": "Compilato dall’etichetta. Non indica gli orari, impostali qui sotto. Controlla ogni riga con la confezione.",
+  "ja": "ラベルから入力しました。時刻の記載がないため、下で設定してください。各行をボトルと照らし合わせてください。",
+  "pt": "Preenchido a partir do rótulo. Não diz os horários, então defina-os abaixo. Confira cada linha com o frasco.",
+  "zh": "已根据标签填写。标签未写时间，请在下方设置。请逐行与药瓶核对。"
+ },
+ "Filled in from the label — check every line against the bottle before you save.": {
+  "de": "Vom Etikett übernommen – prüfe vor dem Speichern jede Zeile mit der Packung.",
+  "es": "Completado desde la etiqueta: compara cada línea con el frasco antes de guardar.",
+  "fr": "Rempli depuis l’étiquette — vérifiez chaque ligne avec le flacon avant d’enregistrer.",
+  "hi": "लेबल से भरा गया — सहेजने से पहले हर पंक्ति को बोतल से मिलाएँ।",
+  "it": "Compilato dall’etichetta: controlla ogni riga con la confezione prima di salvare.",
+  "ja": "ラベルから入力しました。保存する前に各行をボトルと照らし合わせてください。",
+  "pt": "Preenchido a partir do rótulo — confira cada linha com o frasco antes de salvar.",
+  "zh": "已根据标签填写——保存前请逐行与药瓶核对。"
  }
 }

@@ -53,6 +53,8 @@ import com.handytools.app.ui.HPrimaryButton
 import com.handytools.app.ui.HSecondaryButton
 import com.handytools.app.ui.PowerToolPage
 import java.util.Calendar
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
 
 /**
  * Medicine Reminders (Android, same as the iPhone): today's doses with a Taken tap, your medicines in plain words, a
@@ -235,8 +237,43 @@ private fun MedEditor(start: Med, is24: Boolean, onSave: (Med) -> Unit, onDelete
     var perDose by remember { mutableStateOf(start.perDose?.toString() ?: "1") }
     var refillAt by remember { mutableStateOf(start.refillAt?.toString() ?: "7") }
     val isNew = start.name.isEmpty()
+    // "Scan the label": a pharmacy label's text fills the medicine in (RxLabel), the person checks it against the bottle.
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    var labelBusy by remember { mutableStateOf(false) }
+    var labelNote by remember { mutableStateOf<String?>(null) }
+    fun readLabel(uri: Uri?) {
+        if (uri == null) return
+        labelBusy = true; labelNote = null
+        scope.launch {
+            val text = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                try {
+                    val bmp = com.handytools.app.SafeBitmap.decode(ctx, uri) ?: return@withContext null
+                    com.google.mlkit.vision.text.TextRecognition.getClient(com.google.mlkit.vision.text.latin.TextRecognizerOptions.DEFAULT_OPTIONS)
+                        .process(com.google.mlkit.vision.common.InputImage.fromBitmap(bmp, 0)).await().text
+                } catch (e: Exception) { null }
+            }
+            labelBusy = false
+            val r = text?.let { RxLabel.read(it) }
+            if (r == null) { labelNote = I18n.t("Couldn't find the directions on that. Try a closer, flatter shot of the label, or type it in below."); return@launch }
+            m = RxLabel.med(r, start = m.start, id = m.id)
+            supply = m.supply?.toString() ?: ""; perDose = m.perDose?.toString() ?: "1"; refillAt = m.refillAt?.toString() ?: "7"
+            labelNote = I18n.t(when {
+                r.asNeeded -> "Filled in from the label. It says “as needed”, so it's saved without set reminders — turn them on if you want them. Check every line against the bottle."
+                r.times.isEmpty() -> "Filled in from the label. It doesn't say what times, so set them below. Check every line against the bottle."
+                else -> "Filled in from the label — check every line against the bottle before you save."
+            })
+            HandyHaptics.success(ctx)
+        }
+    }
+    val labelPicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { readLabel(it) }
+    val labelCamera = com.handytools.app.ui.rememberCamera { readLabel(it) }
 
     PowerToolPage("medreminder") {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            HPrimaryButton(if (labelBusy) I18n.t("Reading the label…") else I18n.t("Scan the label"), Modifier.weight(1f).testTag("med-scan-label"), enabled = !labelBusy) { labelCamera() }
+            HSecondaryButton(I18n.t("From Photos"), Modifier.weight(1f), enabled = !labelBusy) { labelPicker.launch("image/*") }
+        }
+        labelNote?.let { Text(it, fontSize = 13.sp, color = Handy.palette.textSecondary) }
         OutlinedTextField(m.name, { m = m.copy(name = it) }, modifier = Modifier.fillMaxWidth().testTag("med-name"), singleLine = true,
             label = { Text(I18n.t("Medicine name")) })
         OutlinedTextField(m.dose, { m = m.copy(dose = it) }, modifier = Modifier.fillMaxWidth(), singleLine = true,
