@@ -34,7 +34,7 @@ for f in ['static func scamReport(','static func cleanLinks(','private static fu
 ct+='}\n'
 out.append(ct)
 out.append(open(I+'HandyTools/Engines/TextTidy.swift').read().replace('import Foundation',''))
-out.append(open(I+'HandyTools/Engines/PixelArt.swift').read().replace('import Foundation',''))
+out.append(open(I+'HandyTools/Engines/PixelArt.swift').read().replace('import Foundation','').replace('import CoreGraphics',''))
 bi=open(I+'HandyTools/Tools/BuilderInputs.swift').read(); out.append(decl(bi,'enum InputText {'))
 bn=open(I+'HandyTools/Tools/BuilderIntro.swift').read(); out.append(decl(bn,'enum BuilderIntro {'))
 bs=open(I+'HandyTools/Tools/BuilderSheets.swift').read(); out.append('enum SheetsView {\n'+decl(bs,'static func summary(')+'}\n')
@@ -46,7 +46,7 @@ enum AppGroup { static let id = "group.test"; static let defaults = UserDefaults
 enum ImageStudio { enum Format: String, CaseIterable { case jpg = "JPG", png = "PNG" } }
 ''')
 out.append(open(I+'HandyTools/Engines/ChainPlanner.swift').read().replace('import FoundationModels','').replace('import Foundation',''))
-for e in ['DataGrab','LinkCleaner','ScamAnalyzer']: out.append(open(I+'HandyTools/Engines/'+e+'.swift').read().replace('import Foundation',''))
+for e in ['DataGrab','LinkCleaner','ScamAnalyzer']: out.append(open(I+'HandyTools/Engines/'+e+'.swift').read().replace('import Foundation','').replace('import CoreGraphics',''))
 out.append(open(os.path.join(HERE,'ios_stubs.swift')).read())
 src=''.join(out)
 src=src.replace('FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: AppGroup.id)','Optional<URL>.none')

@@ -46,7 +46,7 @@ for c in cases:
         sw.append(f"        XCTAssertNil(ReminderWords.parse({q(s)}, now: now, calendar: cal), {q(s)})")
         kt.append(f"        assertNull({q(s)}, ReminderWords.parse({q(s)}, now))")
         continue
-    sw.append(f"        do {{ let r = ReminderWords.parse({q(s)}, now: now, calendar: cal); XCTAssertNotNull(r, {q(s)})")
+    sw.append(f"        do {{ let r = ReminderWords.parse({q(s)}, now: now, calendar: cal); XCTAssertNotNil(r, {q(s)})")
     kt.append(f"        ReminderWords.parse({q(s)}, now).let {{ r -> assertNotNull({q(s)}, r); r!!")
     if "text" in w:
         sw.append(f"            XCTAssertEqual(r?.text, {q(w['text'])}, {q(s)})")

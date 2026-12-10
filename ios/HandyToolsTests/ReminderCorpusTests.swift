@@ -15,341 +15,341 @@ final class ReminderCorpusTests: XCTestCase {
     func testEveryEverydayPhrasing() {
         XCTAssertNil(ReminderWords.parse("email today's screenshots to myself every evening", now: now, calendar: cal), "email today's screenshots to myself every evening")
         XCTAssertNil(ReminderWords.parse("make my voice sound like a robot", now: now, calendar: cal), "make my voice sound like a robot")
-        do { let r = ReminderWords.parse("Remind me to call Mum at 6", now: now, calendar: cal); XCTAssertNotNull(r, "Remind me to call Mum at 6")
+        do { let r = ReminderWords.parse("Remind me to call Mum at 6", now: now, calendar: cal); XCTAssertNotNil(r, "Remind me to call Mum at 6")
             XCTAssertEqual(r?.text, "Call Mum", "Remind me to call Mum at 6")
             XCTAssertEqual(r?.once, true, "Remind me to call Mum at 6"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 18:00", "Remind me to call Mum at 6")
         }
-        do { let r = ReminderWords.parse("remind me to take the cake out at 7:45 pm.", now: now, calendar: cal); XCTAssertNotNull(r, "remind me to take the cake out at 7:45 pm.")
+        do { let r = ReminderWords.parse("remind me to take the cake out at 7:45 pm.", now: now, calendar: cal); XCTAssertNotNil(r, "remind me to take the cake out at 7:45 pm.")
             XCTAssertEqual(r?.text, "Take the cake out", "remind me to take the cake out at 7:45 pm.")
             XCTAssertEqual(r?.once, true, "remind me to take the cake out at 7:45 pm."); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 19:45", "remind me to take the cake out at 7:45 pm.")
         }
-        do { let r = ReminderWords.parse("remind me at 9 to lock the back door", now: now, calendar: cal); XCTAssertNotNull(r, "remind me at 9 to lock the back door")
+        do { let r = ReminderWords.parse("remind me at 9 to lock the back door", now: now, calendar: cal); XCTAssertNotNil(r, "remind me at 9 to lock the back door")
             XCTAssertEqual(r?.text, "Lock the back door", "remind me at 9 to lock the back door")
             XCTAssertEqual(r?.once, true, "remind me at 9 to lock the back door"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 21:00", "remind me at 9 to lock the back door")
         }
-        do { let r = ReminderWords.parse("remind me at 9am to call the bank", now: now, calendar: cal); XCTAssertNotNull(r, "remind me at 9am to call the bank")
+        do { let r = ReminderWords.parse("remind me at 9am to call the bank", now: now, calendar: cal); XCTAssertNotNil(r, "remind me at 9am to call the bank")
             XCTAssertEqual(r?.text, "Call the bank", "remind me at 9am to call the bank")
             XCTAssertEqual(r?.once, true, "remind me at 9am to call the bank"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-26 09:00", "remind me at 9am to call the bank")
         }
-        do { let r = ReminderWords.parse("tomorrow at 9 remind me to pay rent", now: now, calendar: cal); XCTAssertNotNull(r, "tomorrow at 9 remind me to pay rent")
+        do { let r = ReminderWords.parse("tomorrow at 9 remind me to pay rent", now: now, calendar: cal); XCTAssertNotNil(r, "tomorrow at 9 remind me to pay rent")
             XCTAssertEqual(r?.text, "Pay rent", "tomorrow at 9 remind me to pay rent")
             XCTAssertEqual(r?.once, true, "tomorrow at 9 remind me to pay rent"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-26 09:00", "tomorrow at 9 remind me to pay rent")
         }
-        do { let r = ReminderWords.parse("remind me tonight to charge the car", now: now, calendar: cal); XCTAssertNotNull(r, "remind me tonight to charge the car")
+        do { let r = ReminderWords.parse("remind me tonight to charge the car", now: now, calendar: cal); XCTAssertNotNil(r, "remind me tonight to charge the car")
             XCTAssertEqual(r?.text, "Charge the car", "remind me tonight to charge the car")
             XCTAssertEqual(r?.once, true, "remind me tonight to charge the car"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 21:00", "remind me tonight to charge the car")
         }
-        do { let r = ReminderWords.parse("remind me on Friday to send the invoice", now: now, calendar: cal); XCTAssertNotNull(r, "remind me on Friday to send the invoice")
+        do { let r = ReminderWords.parse("remind me on Friday to send the invoice", now: now, calendar: cal); XCTAssertNotNil(r, "remind me on Friday to send the invoice")
             XCTAssertEqual(r?.text, "Send the invoice", "remind me on Friday to send the invoice")
             XCTAssertEqual(r?.once, true, "remind me on Friday to send the invoice"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-27 09:00", "remind me on Friday to send the invoice")
         }
-        do { let r = ReminderWords.parse("remind me tomorrow morning about the dentist", now: now, calendar: cal); XCTAssertNotNull(r, "remind me tomorrow morning about the dentist")
+        do { let r = ReminderWords.parse("remind me tomorrow morning about the dentist", now: now, calendar: cal); XCTAssertNotNil(r, "remind me tomorrow morning about the dentist")
             XCTAssertEqual(r?.text, "The dentist", "remind me tomorrow morning about the dentist")
             XCTAssertEqual(r?.once, true, "remind me tomorrow morning about the dentist"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-26 08:00", "remind me tomorrow morning about the dentist")
         }
-        do { let r = ReminderWords.parse("remind me every Monday to put the bins out", now: now, calendar: cal); XCTAssertNotNull(r, "remind me every Monday to put the bins out")
+        do { let r = ReminderWords.parse("remind me every Monday to put the bins out", now: now, calendar: cal); XCTAssertNotNil(r, "remind me every Monday to put the bins out")
             XCTAssertEqual(r?.text, "Put the bins out", "remind me every Monday to put the bins out")
             XCTAssertEqual(r?.once, false, "remind me every Monday to put the bins out"); XCTAssertEqual(r?.schedule.days.sorted(), [2], "remind me every Monday to put the bins out")
             XCTAssertEqual(r?.schedule.hour, 9, "remind me every Monday to put the bins out"); XCTAssertEqual(r?.schedule.minute, 0, "remind me every Monday to put the bins out")
         }
-        do { let r = ReminderWords.parse("remind me every weekday at 8 to stretch", now: now, calendar: cal); XCTAssertNotNull(r, "remind me every weekday at 8 to stretch")
+        do { let r = ReminderWords.parse("remind me every weekday at 8 to stretch", now: now, calendar: cal); XCTAssertNotNil(r, "remind me every weekday at 8 to stretch")
             XCTAssertEqual(r?.text, "Stretch", "remind me every weekday at 8 to stretch")
             XCTAssertEqual(r?.once, false, "remind me every weekday at 8 to stretch"); XCTAssertEqual(r?.schedule.days.sorted(), [2, 3, 4, 5, 6], "remind me every weekday at 8 to stretch")
             XCTAssertEqual(r?.schedule.hour, 8, "remind me every weekday at 8 to stretch"); XCTAssertEqual(r?.schedule.minute, 0, "remind me every weekday at 8 to stretch")
         }
-        do { let r = ReminderWords.parse("remind me in 20 minutes to check the oven", now: now, calendar: cal); XCTAssertNotNull(r, "remind me in 20 minutes to check the oven")
+        do { let r = ReminderWords.parse("remind me in 20 minutes to check the oven", now: now, calendar: cal); XCTAssertNotNil(r, "remind me in 20 minutes to check the oven")
             XCTAssertEqual(r?.text, "Check the oven", "remind me in 20 minutes to check the oven")
             XCTAssertEqual(r?.once, true, "remind me in 20 minutes to check the oven"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 10:20", "remind me in 20 minutes to check the oven")
         }
-        do { let r = ReminderWords.parse("remind me in an hour to move the car", now: now, calendar: cal); XCTAssertNotNull(r, "remind me in an hour to move the car")
+        do { let r = ReminderWords.parse("remind me in an hour to move the car", now: now, calendar: cal); XCTAssertNotNil(r, "remind me in an hour to move the car")
             XCTAssertEqual(r?.text, "Move the car", "remind me in an hour to move the car")
             XCTAssertEqual(r?.once, true, "remind me in an hour to move the car"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 11:00", "remind me in an hour to move the car")
         }
-        do { let r = ReminderWords.parse("Remind me to take my pills every day at 8pm", now: now, calendar: cal); XCTAssertNotNull(r, "Remind me to take my pills every day at 8pm")
+        do { let r = ReminderWords.parse("Remind me to take my pills every day at 8pm", now: now, calendar: cal); XCTAssertNotNil(r, "Remind me to take my pills every day at 8pm")
             XCTAssertEqual(r?.text, "Take my pills", "Remind me to take my pills every day at 8pm")
             XCTAssertEqual(r?.once, false, "Remind me to take my pills every day at 8pm"); XCTAssertEqual(r?.schedule.days.sorted(), [], "Remind me to take my pills every day at 8pm")
             XCTAssertEqual(r?.schedule.hour, 20, "Remind me to take my pills every day at 8pm"); XCTAssertEqual(r?.schedule.minute, 0, "Remind me to take my pills every day at 8pm")
         }
-        do { let r = ReminderWords.parse("remind me to call the plumber at half past 3", now: now, calendar: cal); XCTAssertNotNull(r, "remind me to call the plumber at half past 3")
+        do { let r = ReminderWords.parse("remind me to call the plumber at half past 3", now: now, calendar: cal); XCTAssertNotNil(r, "remind me to call the plumber at half past 3")
             XCTAssertEqual(r?.text, "Call the plumber", "remind me to call the plumber at half past 3")
             XCTAssertEqual(r?.once, true, "remind me to call the plumber at half past 3"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 15:30", "remind me to call the plumber at half past 3")
         }
-        do { let r = ReminderWords.parse("remind me at quarter to 7 to leave for the airport", now: now, calendar: cal); XCTAssertNotNull(r, "remind me at quarter to 7 to leave for the airport")
+        do { let r = ReminderWords.parse("remind me at quarter to 7 to leave for the airport", now: now, calendar: cal); XCTAssertNotNil(r, "remind me at quarter to 7 to leave for the airport")
             XCTAssertEqual(r?.text, "Leave for the airport", "remind me at quarter to 7 to leave for the airport")
             XCTAssertEqual(r?.once, true, "remind me at quarter to 7 to leave for the airport"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 18:45", "remind me at quarter to 7 to leave for the airport")
         }
-        do { let r = ReminderWords.parse("remind me to check the turkey at quarter past 2", now: now, calendar: cal); XCTAssertNotNull(r, "remind me to check the turkey at quarter past 2")
+        do { let r = ReminderWords.parse("remind me to check the turkey at quarter past 2", now: now, calendar: cal); XCTAssertNotNil(r, "remind me to check the turkey at quarter past 2")
             XCTAssertEqual(r?.text, "Check the turkey", "remind me to check the turkey at quarter past 2")
             XCTAssertEqual(r?.once, true, "remind me to check the turkey at quarter past 2"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 14:15", "remind me to check the turkey at quarter past 2")
         }
-        do { let r = ReminderWords.parse("remind me at 5 o'clock to pick up the kids", now: now, calendar: cal); XCTAssertNotNull(r, "remind me at 5 o'clock to pick up the kids")
+        do { let r = ReminderWords.parse("remind me at 5 o'clock to pick up the kids", now: now, calendar: cal); XCTAssertNotNil(r, "remind me at 5 o'clock to pick up the kids")
             XCTAssertEqual(r?.text, "Pick up the kids", "remind me at 5 o'clock to pick up the kids")
             XCTAssertEqual(r?.once, true, "remind me at 5 o'clock to pick up the kids"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 17:00", "remind me at 5 o'clock to pick up the kids")
         }
-        do { let r = ReminderWords.parse("remind me at 18:30 to start dinner", now: now, calendar: cal); XCTAssertNotNull(r, "remind me at 18:30 to start dinner")
+        do { let r = ReminderWords.parse("remind me at 18:30 to start dinner", now: now, calendar: cal); XCTAssertNotNil(r, "remind me at 18:30 to start dinner")
             XCTAssertEqual(r?.text, "Start dinner", "remind me at 18:30 to start dinner")
             XCTAssertEqual(r?.once, true, "remind me at 18:30 to start dinner"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 18:30", "remind me at 18:30 to start dinner")
         }
-        do { let r = ReminderWords.parse("remind me at 7.30 tomorrow to go for a run", now: now, calendar: cal); XCTAssertNotNull(r, "remind me at 7.30 tomorrow to go for a run")
+        do { let r = ReminderWords.parse("remind me at 7.30 tomorrow to go for a run", now: now, calendar: cal); XCTAssertNotNil(r, "remind me at 7.30 tomorrow to go for a run")
             XCTAssertEqual(r?.text, "Go for a run", "remind me at 7.30 tomorrow to go for a run")
             XCTAssertEqual(r?.once, true, "remind me at 7.30 tomorrow to go for a run"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-26 07:30", "remind me at 7.30 tomorrow to go for a run")
         }
-        do { let r = ReminderWords.parse("remind me to renew my passport on the 15th", now: now, calendar: cal); XCTAssertNotNull(r, "remind me to renew my passport on the 15th")
+        do { let r = ReminderWords.parse("remind me to renew my passport on the 15th", now: now, calendar: cal); XCTAssertNotNil(r, "remind me to renew my passport on the 15th")
             XCTAssertEqual(r?.text, "Renew my passport", "remind me to renew my passport on the 15th")
             XCTAssertEqual(r?.once, true, "remind me to renew my passport on the 15th"); XCTAssertEqual(stamp(r?.onceAt), "2026-12-15 09:00", "remind me to renew my passport on the 15th")
         }
-        do { let r = ReminderWords.parse("remind me on December 20 to buy the tree", now: now, calendar: cal); XCTAssertNotNull(r, "remind me on December 20 to buy the tree")
+        do { let r = ReminderWords.parse("remind me on December 20 to buy the tree", now: now, calendar: cal); XCTAssertNotNil(r, "remind me on December 20 to buy the tree")
             XCTAssertEqual(r?.text, "Buy the tree", "remind me on December 20 to buy the tree")
             XCTAssertEqual(r?.once, true, "remind me on December 20 to buy the tree"); XCTAssertEqual(stamp(r?.onceAt), "2026-12-20 09:00", "remind me on December 20 to buy the tree")
         }
-        do { let r = ReminderWords.parse("remind me on 3rd January to file taxes", now: now, calendar: cal); XCTAssertNotNull(r, "remind me on 3rd January to file taxes")
+        do { let r = ReminderWords.parse("remind me on 3rd January to file taxes", now: now, calendar: cal); XCTAssertNotNil(r, "remind me on 3rd January to file taxes")
             XCTAssertEqual(r?.text, "File taxes", "remind me on 3rd January to file taxes")
             XCTAssertEqual(r?.once, true, "remind me on 3rd January to file taxes"); XCTAssertEqual(stamp(r?.onceAt), "2027-01-03 09:00", "remind me on 3rd January to file taxes")
         }
-        do { let r = ReminderWords.parse("remind me on dec 1st at 6pm to pay the card", now: now, calendar: cal); XCTAssertNotNull(r, "remind me on dec 1st at 6pm to pay the card")
+        do { let r = ReminderWords.parse("remind me on dec 1st at 6pm to pay the card", now: now, calendar: cal); XCTAssertNotNil(r, "remind me on dec 1st at 6pm to pay the card")
             XCTAssertEqual(r?.text, "Pay the card", "remind me on dec 1st at 6pm to pay the card")
             XCTAssertEqual(r?.once, true, "remind me on dec 1st at 6pm to pay the card"); XCTAssertEqual(stamp(r?.onceAt), "2026-12-01 18:00", "remind me on dec 1st at 6pm to pay the card")
         }
-        do { let r = ReminderWords.parse("remind me in 3 days to follow up with Sam", now: now, calendar: cal); XCTAssertNotNull(r, "remind me in 3 days to follow up with Sam")
+        do { let r = ReminderWords.parse("remind me in 3 days to follow up with Sam", now: now, calendar: cal); XCTAssertNotNil(r, "remind me in 3 days to follow up with Sam")
             XCTAssertEqual(r?.text, "Follow up with Sam", "remind me in 3 days to follow up with Sam")
             XCTAssertEqual(r?.once, true, "remind me in 3 days to follow up with Sam"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-28 09:00", "remind me in 3 days to follow up with Sam")
         }
-        do { let r = ReminderWords.parse("remind me in two weeks to cancel the trial", now: now, calendar: cal); XCTAssertNotNull(r, "remind me in two weeks to cancel the trial")
+        do { let r = ReminderWords.parse("remind me in two weeks to cancel the trial", now: now, calendar: cal); XCTAssertNotNil(r, "remind me in two weeks to cancel the trial")
             XCTAssertEqual(r?.text, "Cancel the trial", "remind me in two weeks to cancel the trial")
             XCTAssertEqual(r?.once, true, "remind me in two weeks to cancel the trial"); XCTAssertEqual(stamp(r?.onceAt), "2026-12-09 09:00", "remind me in two weeks to cancel the trial")
         }
-        do { let r = ReminderWords.parse("remind me in a week to water the cactus", now: now, calendar: cal); XCTAssertNotNull(r, "remind me in a week to water the cactus")
+        do { let r = ReminderWords.parse("remind me in a week to water the cactus", now: now, calendar: cal); XCTAssertNotNil(r, "remind me in a week to water the cactus")
             XCTAssertEqual(r?.text, "Water the cactus", "remind me in a week to water the cactus")
             XCTAssertEqual(r?.once, true, "remind me in a week to water the cactus"); XCTAssertEqual(stamp(r?.onceAt), "2026-12-02 09:00", "remind me in a week to water the cactus")
         }
-        do { let r = ReminderWords.parse("remind me next week to book the vet", now: now, calendar: cal); XCTAssertNotNull(r, "remind me next week to book the vet")
+        do { let r = ReminderWords.parse("remind me next week to book the vet", now: now, calendar: cal); XCTAssertNotNil(r, "remind me next week to book the vet")
             XCTAssertEqual(r?.text, "Book the vet", "remind me next week to book the vet")
             XCTAssertEqual(r?.once, true, "remind me next week to book the vet"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-30 09:00", "remind me next week to book the vet")
         }
-        do { let r = ReminderWords.parse("remind me the day after tomorrow to return the parcel", now: now, calendar: cal); XCTAssertNotNull(r, "remind me the day after tomorrow to return the parcel")
+        do { let r = ReminderWords.parse("remind me the day after tomorrow to return the parcel", now: now, calendar: cal); XCTAssertNotNil(r, "remind me the day after tomorrow to return the parcel")
             XCTAssertEqual(r?.text, "Return the parcel", "remind me the day after tomorrow to return the parcel")
             XCTAssertEqual(r?.once, true, "remind me the day after tomorrow to return the parcel"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-27 09:00", "remind me the day after tomorrow to return the parcel")
         }
-        do { let r = ReminderWords.parse("remind me this weekend to clean the gutters", now: now, calendar: cal); XCTAssertNotNull(r, "remind me this weekend to clean the gutters")
+        do { let r = ReminderWords.parse("remind me this weekend to clean the gutters", now: now, calendar: cal); XCTAssertNotNil(r, "remind me this weekend to clean the gutters")
             XCTAssertEqual(r?.text, "Clean the gutters", "remind me this weekend to clean the gutters")
             XCTAssertEqual(r?.once, true, "remind me this weekend to clean the gutters"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-28 09:00", "remind me this weekend to clean the gutters")
         }
-        do { let r = ReminderWords.parse("remind me before bed to take my vitamins", now: now, calendar: cal); XCTAssertNotNull(r, "remind me before bed to take my vitamins")
+        do { let r = ReminderWords.parse("remind me before bed to take my vitamins", now: now, calendar: cal); XCTAssertNotNil(r, "remind me before bed to take my vitamins")
             XCTAssertEqual(r?.text, "Take my vitamins", "remind me before bed to take my vitamins")
             XCTAssertEqual(r?.once, true, "remind me before bed to take my vitamins"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 21:30", "remind me before bed to take my vitamins")
         }
-        do { let r = ReminderWords.parse("remind me after work to buy milk", now: now, calendar: cal); XCTAssertNotNull(r, "remind me after work to buy milk")
+        do { let r = ReminderWords.parse("remind me after work to buy milk", now: now, calendar: cal); XCTAssertNotNil(r, "remind me after work to buy milk")
             XCTAssertEqual(r?.text, "Buy milk", "remind me after work to buy milk")
             XCTAssertEqual(r?.once, true, "remind me after work to buy milk"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 17:00", "remind me after work to buy milk")
         }
-        do { let r = ReminderWords.parse("remind me first thing tomorrow to email Priya", now: now, calendar: cal); XCTAssertNotNull(r, "remind me first thing tomorrow to email Priya")
+        do { let r = ReminderWords.parse("remind me first thing tomorrow to email Priya", now: now, calendar: cal); XCTAssertNotNil(r, "remind me first thing tomorrow to email Priya")
             XCTAssertEqual(r?.text, "Email Priya", "remind me first thing tomorrow to email Priya")
             XCTAssertEqual(r?.once, true, "remind me first thing tomorrow to email Priya"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-26 07:00", "remind me first thing tomorrow to email Priya")
         }
-        do { let r = ReminderWords.parse("remind me at lunchtime to call the school", now: now, calendar: cal); XCTAssertNotNull(r, "remind me at lunchtime to call the school")
+        do { let r = ReminderWords.parse("remind me at lunchtime to call the school", now: now, calendar: cal); XCTAssertNotNil(r, "remind me at lunchtime to call the school")
             XCTAssertEqual(r?.text, "Call the school", "remind me at lunchtime to call the school")
             XCTAssertEqual(r?.once, true, "remind me at lunchtime to call the school"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 12:00", "remind me at lunchtime to call the school")
         }
-        do { let r = ReminderWords.parse("remind me after lunch to move my laundry", now: now, calendar: cal); XCTAssertNotNull(r, "remind me after lunch to move my laundry")
+        do { let r = ReminderWords.parse("remind me after lunch to move my laundry", now: now, calendar: cal); XCTAssertNotNil(r, "remind me after lunch to move my laundry")
             XCTAssertEqual(r?.text, "Move my laundry", "remind me after lunch to move my laundry")
             XCTAssertEqual(r?.once, true, "remind me after lunch to move my laundry"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 13:00", "remind me after lunch to move my laundry")
         }
-        do { let r = ReminderWords.parse("remind me at the end of the day to submit timesheet", now: now, calendar: cal); XCTAssertNotNull(r, "remind me at the end of the day to submit timesheet")
+        do { let r = ReminderWords.parse("remind me at the end of the day to submit timesheet", now: now, calendar: cal); XCTAssertNotNil(r, "remind me at the end of the day to submit timesheet")
             XCTAssertEqual(r?.text, "Submit timesheet", "remind me at the end of the day to submit timesheet")
             XCTAssertEqual(r?.once, true, "remind me at the end of the day to submit timesheet"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 17:00", "remind me at the end of the day to submit timesheet")
         }
-        do { let r = ReminderWords.parse("can you remind me to call grandma at 4", now: now, calendar: cal); XCTAssertNotNull(r, "can you remind me to call grandma at 4")
+        do { let r = ReminderWords.parse("can you remind me to call grandma at 4", now: now, calendar: cal); XCTAssertNotNil(r, "can you remind me to call grandma at 4")
             XCTAssertEqual(r?.text, "Call grandma", "can you remind me to call grandma at 4")
             XCTAssertEqual(r?.once, true, "can you remind me to call grandma at 4"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 16:00", "can you remind me to call grandma at 4")
         }
-        do { let r = ReminderWords.parse("please remind me in 45 minutes to flip the chicken", now: now, calendar: cal); XCTAssertNotNull(r, "please remind me in 45 minutes to flip the chicken")
+        do { let r = ReminderWords.parse("please remind me in 45 minutes to flip the chicken", now: now, calendar: cal); XCTAssertNotNil(r, "please remind me in 45 minutes to flip the chicken")
             XCTAssertEqual(r?.text, "Flip the chicken", "please remind me in 45 minutes to flip the chicken")
             XCTAssertEqual(r?.once, true, "please remind me in 45 minutes to flip the chicken"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 10:45", "please remind me in 45 minutes to flip the chicken")
         }
-        do { let r = ReminderWords.parse("remind me in ten minutes to take the laundry out", now: now, calendar: cal); XCTAssertNotNull(r, "remind me in ten minutes to take the laundry out")
+        do { let r = ReminderWords.parse("remind me in ten minutes to take the laundry out", now: now, calendar: cal); XCTAssertNotNil(r, "remind me in ten minutes to take the laundry out")
             XCTAssertEqual(r?.text, "Take the laundry out", "remind me in ten minutes to take the laundry out")
             XCTAssertEqual(r?.once, true, "remind me in ten minutes to take the laundry out"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 10:10", "remind me in ten minutes to take the laundry out")
         }
-        do { let r = ReminderWords.parse("remind me in 2 hours to check on the bread", now: now, calendar: cal); XCTAssertNotNull(r, "remind me in 2 hours to check on the bread")
+        do { let r = ReminderWords.parse("remind me in 2 hours to check on the bread", now: now, calendar: cal); XCTAssertNotNil(r, "remind me in 2 hours to check on the bread")
             XCTAssertEqual(r?.text, "Check on the bread", "remind me in 2 hours to check on the bread")
             XCTAssertEqual(r?.once, true, "remind me in 2 hours to check on the bread"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 12:00", "remind me in 2 hours to check on the bread")
         }
-        do { let r = ReminderWords.parse("set a reminder for 3pm to join the call", now: now, calendar: cal); XCTAssertNotNull(r, "set a reminder for 3pm to join the call")
+        do { let r = ReminderWords.parse("set a reminder for 3pm to join the call", now: now, calendar: cal); XCTAssertNotNil(r, "set a reminder for 3pm to join the call")
             XCTAssertEqual(r?.text, "Join the call", "set a reminder for 3pm to join the call")
             XCTAssertEqual(r?.once, true, "set a reminder for 3pm to join the call"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 15:00", "set a reminder for 3pm to join the call")
         }
-        do { let r = ReminderWords.parse("set a reminder for the dentist tomorrow at 2", now: now, calendar: cal); XCTAssertNotNull(r, "set a reminder for the dentist tomorrow at 2")
+        do { let r = ReminderWords.parse("set a reminder for the dentist tomorrow at 2", now: now, calendar: cal); XCTAssertNotNil(r, "set a reminder for the dentist tomorrow at 2")
             XCTAssertEqual(r?.text, "The dentist", "set a reminder for the dentist tomorrow at 2")
             XCTAssertEqual(r?.once, true, "set a reminder for the dentist tomorrow at 2"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-26 14:00", "set a reminder for the dentist tomorrow at 2")
         }
-        do { let r = ReminderWords.parse("don't let me forget the passports tomorrow", now: now, calendar: cal); XCTAssertNotNull(r, "don't let me forget the passports tomorrow")
+        do { let r = ReminderWords.parse("don't let me forget the passports tomorrow", now: now, calendar: cal); XCTAssertNotNil(r, "don't let me forget the passports tomorrow")
             XCTAssertEqual(r?.text, "The passports", "don't let me forget the passports tomorrow")
             XCTAssertEqual(r?.once, true, "don't let me forget the passports tomorrow"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-26 09:00", "don't let me forget the passports tomorrow")
         }
-        do { let r = ReminderWords.parse("remind me every Tuesday and Thursday at 6pm to go to the gym", now: now, calendar: cal); XCTAssertNotNull(r, "remind me every Tuesday and Thursday at 6pm to go to the gym")
+        do { let r = ReminderWords.parse("remind me every Tuesday and Thursday at 6pm to go to the gym", now: now, calendar: cal); XCTAssertNotNil(r, "remind me every Tuesday and Thursday at 6pm to go to the gym")
             XCTAssertEqual(r?.text, "Go to the gym", "remind me every Tuesday and Thursday at 6pm to go to the gym")
             XCTAssertEqual(r?.once, false, "remind me every Tuesday and Thursday at 6pm to go to the gym"); XCTAssertEqual(r?.schedule.days.sorted(), [3, 5], "remind me every Tuesday and Thursday at 6pm to go to the gym")
             XCTAssertEqual(r?.schedule.hour, 18, "remind me every Tuesday and Thursday at 6pm to go to the gym"); XCTAssertEqual(r?.schedule.minute, 0, "remind me every Tuesday and Thursday at 6pm to go to the gym")
         }
-        do { let r = ReminderWords.parse("remind me on Mondays to take out recycling", now: now, calendar: cal); XCTAssertNotNull(r, "remind me on Mondays to take out recycling")
+        do { let r = ReminderWords.parse("remind me on Mondays to take out recycling", now: now, calendar: cal); XCTAssertNotNil(r, "remind me on Mondays to take out recycling")
             XCTAssertEqual(r?.text, "Take out recycling", "remind me on Mondays to take out recycling")
             XCTAssertEqual(r?.once, false, "remind me on Mondays to take out recycling"); XCTAssertEqual(r?.schedule.days.sorted(), [2], "remind me on Mondays to take out recycling")
             XCTAssertEqual(r?.schedule.hour, 9, "remind me on Mondays to take out recycling"); XCTAssertEqual(r?.schedule.minute, 0, "remind me on Mondays to take out recycling")
         }
-        do { let r = ReminderWords.parse("remind me every morning to drink water", now: now, calendar: cal); XCTAssertNotNull(r, "remind me every morning to drink water")
+        do { let r = ReminderWords.parse("remind me every morning to drink water", now: now, calendar: cal); XCTAssertNotNil(r, "remind me every morning to drink water")
             XCTAssertEqual(r?.text, "Drink water", "remind me every morning to drink water")
             XCTAssertEqual(r?.once, false, "remind me every morning to drink water"); XCTAssertEqual(r?.schedule.days.sorted(), [], "remind me every morning to drink water")
             XCTAssertEqual(r?.schedule.hour, 8, "remind me every morning to drink water"); XCTAssertEqual(r?.schedule.minute, 0, "remind me every morning to drink water")
         }
-        do { let r = ReminderWords.parse("remind me every night at 10 to lock up", now: now, calendar: cal); XCTAssertNotNull(r, "remind me every night at 10 to lock up")
+        do { let r = ReminderWords.parse("remind me every night at 10 to lock up", now: now, calendar: cal); XCTAssertNotNil(r, "remind me every night at 10 to lock up")
             XCTAssertEqual(r?.text, "Lock up", "remind me every night at 10 to lock up")
             XCTAssertEqual(r?.once, false, "remind me every night at 10 to lock up"); XCTAssertEqual(r?.schedule.days.sorted(), [], "remind me every night at 10 to lock up")
             XCTAssertEqual(r?.schedule.hour, 22, "remind me every night at 10 to lock up"); XCTAssertEqual(r?.schedule.minute, 0, "remind me every night at 10 to lock up")
         }
-        do { let r = ReminderWords.parse("remind me on weekends to call Dad", now: now, calendar: cal); XCTAssertNotNull(r, "remind me on weekends to call Dad")
+        do { let r = ReminderWords.parse("remind me on weekends to call Dad", now: now, calendar: cal); XCTAssertNotNil(r, "remind me on weekends to call Dad")
             XCTAssertEqual(r?.text, "Call Dad", "remind me on weekends to call Dad")
             XCTAssertEqual(r?.once, false, "remind me on weekends to call Dad"); XCTAssertEqual(r?.schedule.days.sorted(), [1, 7], "remind me on weekends to call Dad")
             XCTAssertEqual(r?.schedule.hour, 9, "remind me on weekends to call Dad"); XCTAssertEqual(r?.schedule.minute, 0, "remind me on weekends to call Dad")
         }
-        do { let r = ReminderWords.parse("remind me next Friday to pay the nanny", now: now, calendar: cal); XCTAssertNotNull(r, "remind me next Friday to pay the nanny")
+        do { let r = ReminderWords.parse("remind me next Friday to pay the nanny", now: now, calendar: cal); XCTAssertNotNil(r, "remind me next Friday to pay the nanny")
             XCTAssertEqual(r?.text, "Pay the nanny", "remind me next Friday to pay the nanny")
             XCTAssertEqual(r?.once, true, "remind me next Friday to pay the nanny"); XCTAssertEqual(stamp(r?.onceAt), "2026-12-04 09:00", "remind me next Friday to pay the nanny")
         }
-        do { let r = ReminderWords.parse("remind me this Friday at 4 to leave early", now: now, calendar: cal); XCTAssertNotNull(r, "remind me this Friday at 4 to leave early")
+        do { let r = ReminderWords.parse("remind me this Friday at 4 to leave early", now: now, calendar: cal); XCTAssertNotNil(r, "remind me this Friday at 4 to leave early")
             XCTAssertEqual(r?.text, "Leave early", "remind me this Friday at 4 to leave early")
             XCTAssertEqual(r?.once, true, "remind me this Friday at 4 to leave early"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-27 16:00", "remind me this Friday at 4 to leave early")
         }
-        do { let r = ReminderWords.parse("remind me Saturday morning to mow the lawn", now: now, calendar: cal); XCTAssertNotNull(r, "remind me Saturday morning to mow the lawn")
+        do { let r = ReminderWords.parse("remind me Saturday morning to mow the lawn", now: now, calendar: cal); XCTAssertNotNil(r, "remind me Saturday morning to mow the lawn")
             XCTAssertEqual(r?.text, "Mow the lawn", "remind me Saturday morning to mow the lawn")
             XCTAssertEqual(r?.once, true, "remind me Saturday morning to mow the lawn"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-28 08:00", "remind me Saturday morning to mow the lawn")
         }
-        do { let r = ReminderWords.parse("remind me on Wednesday to call the landlord", now: now, calendar: cal); XCTAssertNotNull(r, "remind me on Wednesday to call the landlord")
+        do { let r = ReminderWords.parse("remind me on Wednesday to call the landlord", now: now, calendar: cal); XCTAssertNotNil(r, "remind me on Wednesday to call the landlord")
             XCTAssertEqual(r?.text, "Call the landlord", "remind me on Wednesday to call the landlord")
             XCTAssertEqual(r?.once, true, "remind me on Wednesday to call the landlord"); XCTAssertEqual(stamp(r?.onceAt), "2026-12-02 09:00", "remind me on Wednesday to call the landlord")
         }
-        do { let r = ReminderWords.parse("Remind me to pick up Ava from school at 3:15", now: now, calendar: cal); XCTAssertNotNull(r, "Remind me to pick up Ava from school at 3:15")
+        do { let r = ReminderWords.parse("Remind me to pick up Ava from school at 3:15", now: now, calendar: cal); XCTAssertNotNil(r, "Remind me to pick up Ava from school at 3:15")
             XCTAssertEqual(r?.text, "Pick up Ava from school", "Remind me to pick up Ava from school at 3:15")
             XCTAssertEqual(r?.once, true, "Remind me to pick up Ava from school at 3:15"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 15:15", "Remind me to pick up Ava from school at 3:15")
         }
-        do { let r = ReminderWords.parse("remind me to call mom around 7 tonight", now: now, calendar: cal); XCTAssertNotNull(r, "remind me to call mom around 7 tonight")
+        do { let r = ReminderWords.parse("remind me to call mom around 7 tonight", now: now, calendar: cal); XCTAssertNotNil(r, "remind me to call mom around 7 tonight")
             XCTAssertEqual(r?.text, "Call mom", "remind me to call mom around 7 tonight")
             XCTAssertEqual(r?.once, true, "remind me to call mom around 7 tonight"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 19:00", "remind me to call mom around 7 tonight")
         }
-        do { let r = ReminderWords.parse("remind me by 5pm to send the report", now: now, calendar: cal); XCTAssertNotNull(r, "remind me by 5pm to send the report")
+        do { let r = ReminderWords.parse("remind me by 5pm to send the report", now: now, calendar: cal); XCTAssertNotNil(r, "remind me by 5pm to send the report")
             XCTAssertEqual(r?.text, "Send the report", "remind me by 5pm to send the report")
             XCTAssertEqual(r?.once, true, "remind me by 5pm to send the report"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 17:00", "remind me by 5pm to send the report")
         }
-        do { let r = ReminderWords.parse("remind me tomorrow evening to pack for the trip", now: now, calendar: cal); XCTAssertNotNull(r, "remind me tomorrow evening to pack for the trip")
+        do { let r = ReminderWords.parse("remind me tomorrow evening to pack for the trip", now: now, calendar: cal); XCTAssertNotNil(r, "remind me tomorrow evening to pack for the trip")
             XCTAssertEqual(r?.text, "Pack for the trip", "remind me tomorrow evening to pack for the trip")
             XCTAssertEqual(r?.once, true, "remind me tomorrow evening to pack for the trip"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-26 19:00", "remind me tomorrow evening to pack for the trip")
         }
-        do { let r = ReminderWords.parse("ping me in 15 mins to stand up", now: now, calendar: cal); XCTAssertNotNull(r, "ping me in 15 mins to stand up")
+        do { let r = ReminderWords.parse("ping me in 15 mins to stand up", now: now, calendar: cal); XCTAssertNotNil(r, "ping me in 15 mins to stand up")
             XCTAssertEqual(r?.text, "Stand up", "ping me in 15 mins to stand up")
             XCTAssertEqual(r?.once, true, "ping me in 15 mins to stand up"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 10:15", "ping me in 15 mins to stand up")
         }
-        do { let r = ReminderWords.parse("remind me at noon tomorrow to call the vet", now: now, calendar: cal); XCTAssertNotNull(r, "remind me at noon tomorrow to call the vet")
+        do { let r = ReminderWords.parse("remind me at noon tomorrow to call the vet", now: now, calendar: cal); XCTAssertNotNil(r, "remind me at noon tomorrow to call the vet")
             XCTAssertEqual(r?.text, "Call the vet", "remind me at noon tomorrow to call the vet")
             XCTAssertEqual(r?.once, true, "remind me at noon tomorrow to call the vet"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-26 12:00", "remind me at noon tomorrow to call the vet")
         }
-        do { let r = ReminderWords.parse("remind me that I have a haircut at 2", now: now, calendar: cal); XCTAssertNotNull(r, "remind me that I have a haircut at 2")
+        do { let r = ReminderWords.parse("remind me that I have a haircut at 2", now: now, calendar: cal); XCTAssertNotNil(r, "remind me that I have a haircut at 2")
             XCTAssertEqual(r?.text, "I have a haircut", "remind me that I have a haircut at 2")
             XCTAssertEqual(r?.once, true, "remind me that I have a haircut at 2"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 14:00", "remind me that I have a haircut at 2")
         }
-        do { let r = ReminderWords.parse("remind me when I wake up to check the flight", now: now, calendar: cal); XCTAssertNotNull(r, "remind me when I wake up to check the flight")
+        do { let r = ReminderWords.parse("remind me when I wake up to check the flight", now: now, calendar: cal); XCTAssertNotNil(r, "remind me when I wake up to check the flight")
             XCTAssertEqual(r?.text, "Check the flight", "remind me when I wake up to check the flight")
             XCTAssertEqual(r?.once, true, "remind me when I wake up to check the flight"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-26 07:00", "remind me when I wake up to check the flight")
         }
-        do { let r = ReminderWords.parse("remind me to set a reminder", now: now, calendar: cal); XCTAssertNotNull(r, "remind me to set a reminder")
+        do { let r = ReminderWords.parse("remind me to set a reminder", now: now, calendar: cal); XCTAssertNotNil(r, "remind me to set a reminder")
             XCTAssertEqual(r?.text, "Set a reminder", "remind me to set a reminder")
         }
         XCTAssertNil(ReminderWords.parse("what's a good reminder app", now: now, calendar: cal), "what's a good reminder app")
-        do { let r = ReminderWords.parse("remind me", now: now, calendar: cal); XCTAssertNotNull(r, "remind me")
+        do { let r = ReminderWords.parse("remind me", now: now, calendar: cal); XCTAssertNotNil(r, "remind me")
             XCTAssertEqual(r?.text, "Reminder", "remind me")
         }
-        do { let r = ReminderWords.parse("Remind me to defrost the chicken at 4:30", now: now, calendar: cal); XCTAssertNotNull(r, "Remind me to defrost the chicken at 4:30")
+        do { let r = ReminderWords.parse("Remind me to defrost the chicken at 4:30", now: now, calendar: cal); XCTAssertNotNil(r, "Remind me to defrost the chicken at 4:30")
             XCTAssertEqual(r?.text, "Defrost the chicken", "Remind me to defrost the chicken at 4:30")
             XCTAssertEqual(r?.once, true, "Remind me to defrost the chicken at 4:30"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 16:30", "Remind me to defrost the chicken at 4:30")
         }
-        do { let r = ReminderWords.parse("remind me Friday at 10am to call the accountant", now: now, calendar: cal); XCTAssertNotNull(r, "remind me Friday at 10am to call the accountant")
+        do { let r = ReminderWords.parse("remind me Friday at 10am to call the accountant", now: now, calendar: cal); XCTAssertNotNil(r, "remind me Friday at 10am to call the accountant")
             XCTAssertEqual(r?.text, "Call the accountant", "remind me Friday at 10am to call the accountant")
             XCTAssertEqual(r?.once, true, "remind me Friday at 10am to call the accountant"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-27 10:00", "remind me Friday at 10am to call the accountant")
         }
-        do { let r = ReminderWords.parse("remind me in 90 minutes to take my medicine", now: now, calendar: cal); XCTAssertNotNull(r, "remind me in 90 minutes to take my medicine")
+        do { let r = ReminderWords.parse("remind me in 90 minutes to take my medicine", now: now, calendar: cal); XCTAssertNotNil(r, "remind me in 90 minutes to take my medicine")
             XCTAssertEqual(r?.text, "Take my medicine", "remind me in 90 minutes to take my medicine")
             XCTAssertEqual(r?.once, true, "remind me in 90 minutes to take my medicine"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 11:30", "remind me in 90 minutes to take my medicine")
         }
-        do { let r = ReminderWords.parse("remind me on the 1st to pay rent", now: now, calendar: cal); XCTAssertNotNull(r, "remind me on the 1st to pay rent")
+        do { let r = ReminderWords.parse("remind me on the 1st to pay rent", now: now, calendar: cal); XCTAssertNotNil(r, "remind me on the 1st to pay rent")
             XCTAssertEqual(r?.text, "Pay rent", "remind me on the 1st to pay rent")
             XCTAssertEqual(r?.once, true, "remind me on the 1st to pay rent"); XCTAssertEqual(stamp(r?.onceAt), "2026-12-01 09:00", "remind me on the 1st to pay rent")
         }
-        do { let r = ReminderWords.parse("Remind me to wish Jake happy birthday on March 3", now: now, calendar: cal); XCTAssertNotNull(r, "Remind me to wish Jake happy birthday on March 3")
+        do { let r = ReminderWords.parse("Remind me to wish Jake happy birthday on March 3", now: now, calendar: cal); XCTAssertNotNil(r, "Remind me to wish Jake happy birthday on March 3")
             XCTAssertEqual(r?.text, "Wish Jake happy birthday", "Remind me to wish Jake happy birthday on March 3")
             XCTAssertEqual(r?.once, true, "Remind me to wish Jake happy birthday on March 3"); XCTAssertEqual(stamp(r?.onceAt), "2027-03-03 09:00", "Remind me to wish Jake happy birthday on March 3")
         }
-        do { let r = ReminderWords.parse("remind me every Sunday evening to plan the week", now: now, calendar: cal); XCTAssertNotNull(r, "remind me every Sunday evening to plan the week")
+        do { let r = ReminderWords.parse("remind me every Sunday evening to plan the week", now: now, calendar: cal); XCTAssertNotNil(r, "remind me every Sunday evening to plan the week")
             XCTAssertEqual(r?.text, "Plan the week", "remind me every Sunday evening to plan the week")
             XCTAssertEqual(r?.once, false, "remind me every Sunday evening to plan the week"); XCTAssertEqual(r?.schedule.days.sorted(), [1], "remind me every Sunday evening to plan the week")
             XCTAssertEqual(r?.schedule.hour, 19, "remind me every Sunday evening to plan the week"); XCTAssertEqual(r?.schedule.minute, 0, "remind me every Sunday evening to plan the week")
         }
-        do { let r = ReminderWords.parse("remind me tomorrow afternoon to call the garage", now: now, calendar: cal); XCTAssertNotNull(r, "remind me tomorrow afternoon to call the garage")
+        do { let r = ReminderWords.parse("remind me tomorrow afternoon to call the garage", now: now, calendar: cal); XCTAssertNotNil(r, "remind me tomorrow afternoon to call the garage")
             XCTAssertEqual(r?.text, "Call the garage", "remind me tomorrow afternoon to call the garage")
             XCTAssertEqual(r?.once, true, "remind me tomorrow afternoon to call the garage"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-26 15:00", "remind me tomorrow afternoon to call the garage")
         }
-        do { let r = ReminderWords.parse("remind me at 8:15 every weekday to leave for work", now: now, calendar: cal); XCTAssertNotNull(r, "remind me at 8:15 every weekday to leave for work")
+        do { let r = ReminderWords.parse("remind me at 8:15 every weekday to leave for work", now: now, calendar: cal); XCTAssertNotNil(r, "remind me at 8:15 every weekday to leave for work")
             XCTAssertEqual(r?.text, "Leave for work", "remind me at 8:15 every weekday to leave for work")
             XCTAssertEqual(r?.once, false, "remind me at 8:15 every weekday to leave for work"); XCTAssertEqual(r?.schedule.days.sorted(), [2, 3, 4, 5, 6], "remind me at 8:15 every weekday to leave for work")
             XCTAssertEqual(r?.schedule.hour, 8, "remind me at 8:15 every weekday to leave for work"); XCTAssertEqual(r?.schedule.minute, 15, "remind me at 8:15 every weekday to leave for work")
         }
-        do { let r = ReminderWords.parse("remind me in 5 min to turn off the stove", now: now, calendar: cal); XCTAssertNotNull(r, "remind me in 5 min to turn off the stove")
+        do { let r = ReminderWords.parse("remind me in 5 min to turn off the stove", now: now, calendar: cal); XCTAssertNotNil(r, "remind me in 5 min to turn off the stove")
             XCTAssertEqual(r?.text, "Turn off the stove", "remind me in 5 min to turn off the stove")
             XCTAssertEqual(r?.once, true, "remind me in 5 min to turn off the stove"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 10:05", "remind me in 5 min to turn off the stove")
         }
-        do { let r = ReminderWords.parse("remind me tonight at 11 to set my alarm", now: now, calendar: cal); XCTAssertNotNull(r, "remind me tonight at 11 to set my alarm")
+        do { let r = ReminderWords.parse("remind me tonight at 11 to set my alarm", now: now, calendar: cal); XCTAssertNotNil(r, "remind me tonight at 11 to set my alarm")
             XCTAssertEqual(r?.text, "Set my alarm", "remind me tonight at 11 to set my alarm")
             XCTAssertEqual(r?.once, true, "remind me tonight at 11 to set my alarm"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 23:00", "remind me tonight at 11 to set my alarm")
         }
-        do { let r = ReminderWords.parse("Hey remind me to text Lily at 1", now: now, calendar: cal); XCTAssertNotNull(r, "Hey remind me to text Lily at 1")
+        do { let r = ReminderWords.parse("Hey remind me to text Lily at 1", now: now, calendar: cal); XCTAssertNotNil(r, "Hey remind me to text Lily at 1")
             XCTAssertEqual(r?.text, "Text Lily", "Hey remind me to text Lily at 1")
             XCTAssertEqual(r?.once, true, "Hey remind me to text Lily at 1"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 13:00", "Hey remind me to text Lily at 1")
         }
-        do { let r = ReminderWords.parse("remind me on Monday morning to submit expenses", now: now, calendar: cal); XCTAssertNotNull(r, "remind me on Monday morning to submit expenses")
+        do { let r = ReminderWords.parse("remind me on Monday morning to submit expenses", now: now, calendar: cal); XCTAssertNotNil(r, "remind me on Monday morning to submit expenses")
             XCTAssertEqual(r?.text, "Submit expenses", "remind me on Monday morning to submit expenses")
             XCTAssertEqual(r?.once, true, "remind me on Monday morning to submit expenses"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-30 08:00", "remind me on Monday morning to submit expenses")
         }
-        do { let r = ReminderWords.parse("Don't let me forget to grab the dry cleaning after work", now: now, calendar: cal); XCTAssertNotNull(r, "Don't let me forget to grab the dry cleaning after work")
+        do { let r = ReminderWords.parse("Don't let me forget to grab the dry cleaning after work", now: now, calendar: cal); XCTAssertNotNil(r, "Don't let me forget to grab the dry cleaning after work")
             XCTAssertEqual(r?.text, "Grab the dry cleaning", "Don't let me forget to grab the dry cleaning after work")
             XCTAssertEqual(r?.once, true, "Don't let me forget to grab the dry cleaning after work"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 17:00", "Don't let me forget to grab the dry cleaning after work")
         }
-        do { let r = ReminderWords.parse("remind me to cancel Netflix on the 28th", now: now, calendar: cal); XCTAssertNotNull(r, "remind me to cancel Netflix on the 28th")
+        do { let r = ReminderWords.parse("remind me to cancel Netflix on the 28th", now: now, calendar: cal); XCTAssertNotNil(r, "remind me to cancel Netflix on the 28th")
             XCTAssertEqual(r?.text, "Cancel Netflix", "remind me to cancel Netflix on the 28th")
             XCTAssertEqual(r?.once, true, "remind me to cancel Netflix on the 28th"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-28 09:00", "remind me to cancel Netflix on the 28th")
         }
-        do { let r = ReminderWords.parse("remind me to drink water every afternoon", now: now, calendar: cal); XCTAssertNotNull(r, "remind me to drink water every afternoon")
+        do { let r = ReminderWords.parse("remind me to drink water every afternoon", now: now, calendar: cal); XCTAssertNotNil(r, "remind me to drink water every afternoon")
             XCTAssertEqual(r?.text, "Drink water", "remind me to drink water every afternoon")
             XCTAssertEqual(r?.once, false, "remind me to drink water every afternoon"); XCTAssertEqual(r?.schedule.days.sorted(), [], "remind me to drink water every afternoon")
             XCTAssertEqual(r?.schedule.hour, 15, "remind me to drink water every afternoon"); XCTAssertEqual(r?.schedule.minute, 0, "remind me to drink water every afternoon")
         }
-        do { let r = ReminderWords.parse("remind me in 3 hours to feed the dog", now: now, calendar: cal); XCTAssertNotNull(r, "remind me in 3 hours to feed the dog")
+        do { let r = ReminderWords.parse("remind me in 3 hours to feed the dog", now: now, calendar: cal); XCTAssertNotNil(r, "remind me in 3 hours to feed the dog")
             XCTAssertEqual(r?.text, "Feed the dog", "remind me in 3 hours to feed the dog")
             XCTAssertEqual(r?.once, true, "remind me in 3 hours to feed the dog"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 13:00", "remind me in 3 hours to feed the dog")
         }
-        do { let r = ReminderWords.parse("remind me at 6 in the morning to water the plants", now: now, calendar: cal); XCTAssertNotNull(r, "remind me at 6 in the morning to water the plants")
+        do { let r = ReminderWords.parse("remind me at 6 in the morning to water the plants", now: now, calendar: cal); XCTAssertNotNil(r, "remind me at 6 in the morning to water the plants")
             XCTAssertEqual(r?.text, "Water the plants", "remind me at 6 in the morning to water the plants")
             XCTAssertEqual(r?.once, true, "remind me at 6 in the morning to water the plants"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-26 06:00", "remind me at 6 in the morning to water the plants")
         }
-        do { let r = ReminderWords.parse("remind me on Jan 15 to book flights", now: now, calendar: cal); XCTAssertNotNull(r, "remind me on Jan 15 to book flights")
+        do { let r = ReminderWords.parse("remind me on Jan 15 to book flights", now: now, calendar: cal); XCTAssertNotNil(r, "remind me on Jan 15 to book flights")
             XCTAssertEqual(r?.text, "Book flights", "remind me on Jan 15 to book flights")
             XCTAssertEqual(r?.once, true, "remind me on Jan 15 to book flights"); XCTAssertEqual(stamp(r?.onceAt), "2027-01-15 09:00", "remind me on Jan 15 to book flights")
         }
-        do { let r = ReminderWords.parse("remind me to call the pharmacy at 9:30 tomorrow morning", now: now, calendar: cal); XCTAssertNotNull(r, "remind me to call the pharmacy at 9:30 tomorrow morning")
+        do { let r = ReminderWords.parse("remind me to call the pharmacy at 9:30 tomorrow morning", now: now, calendar: cal); XCTAssertNotNil(r, "remind me to call the pharmacy at 9:30 tomorrow morning")
             XCTAssertEqual(r?.text, "Call the pharmacy", "remind me to call the pharmacy at 9:30 tomorrow morning")
             XCTAssertEqual(r?.once, true, "remind me to call the pharmacy at 9:30 tomorrow morning"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-26 09:30", "remind me to call the pharmacy at 9:30 tomorrow morning")
         }
-        do { let r = ReminderWords.parse("remind me in a couple of hours to check the mail", now: now, calendar: cal); XCTAssertNotNull(r, "remind me in a couple of hours to check the mail")
+        do { let r = ReminderWords.parse("remind me in a couple of hours to check the mail", now: now, calendar: cal); XCTAssertNotNil(r, "remind me in a couple of hours to check the mail")
             XCTAssertEqual(r?.text, "Check the mail", "remind me in a couple of hours to check the mail")
             XCTAssertEqual(r?.once, true, "remind me in a couple of hours to check the mail"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-25 12:00", "remind me in a couple of hours to check the mail")
         }
-        do { let r = ReminderWords.parse("remind me to buy food for 2 people", now: now, calendar: cal); XCTAssertNotNull(r, "remind me to buy food for 2 people")
+        do { let r = ReminderWords.parse("remind me to buy food for 2 people", now: now, calendar: cal); XCTAssertNotNil(r, "remind me to buy food for 2 people")
             XCTAssertEqual(r?.text, "Buy food for 2 people", "remind me to buy food for 2 people")
             XCTAssertEqual(r?.once, true, "remind me to buy food for 2 people"); XCTAssertEqual(stamp(r?.onceAt), "2026-11-26 09:00", "remind me to buy food for 2 people")
         }

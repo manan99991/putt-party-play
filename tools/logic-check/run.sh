@@ -19,5 +19,10 @@ if [ "$which" = ios ] || [ "$which" = both ]; then
   "$S" "$WORK"/ios/*.swift -o "$WORK/ios-run" 2>&1 | grep -E "error:" -A3 | head -60
   out=$("$WORK/ios-run" 2>&1 | tail -25); echo "ios: $out"
   echo "$out" | grep -q "failed 0" || status=1
+  # The reminder and price readers with their corpora (tools/remindcheck, tools/pricecheck).
+  rm -rf "$WORK/iosx"; python3 "$HERE/ios_extra.py" "$WORK/iosx" >/dev/null && rm -f "$WORK/iosx-run"
+  "$S" "$WORK"/iosx/*.swift -o "$WORK/iosx-run" 2>&1 | grep -E "error:" -A3 | head -40
+  out=$("$WORK/iosx-run" 2>&1 | tail -25); echo "ios readers: $out"
+  echo "$out" | grep -q "failed 0" || status=1
 fi
 exit $status

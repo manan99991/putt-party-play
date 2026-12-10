@@ -31,7 +31,7 @@ func XCTAssertNil<T>(_ a: @autoclosure () throws -> T?, _ m: String = "", line: 
 func XCTAssertNotNil<T>(_ a: @autoclosure () throws -> T?, _ m: String = "", line: UInt = #line) {
     do { if try a() == nil { note("expected a value \(m)", line) } } catch { note("threw", line) }
 }
-func XCTAssertGreaterThan<T: Comparable>(_ a: @autoclosure () throws -> T, _ b: @autoclosure () throws -> T, line: UInt = #line) { if let x = try? a(), let y = try? b(), x > y {} else { note("not greater", line) } }
+func XCTAssertGreaterThan<T: Comparable>(_ a: @autoclosure () throws -> T, _ b: @autoclosure () throws -> T, _ m: String = "", line: UInt = #line) { if let x = try? a(), let y = try? b(), x > y {} else { note("not greater", line) } }
 func XCTAssertGreaterThanOrEqual<T: Comparable>(_ a: @autoclosure () throws -> T, _ b: @autoclosure () throws -> T, line: UInt = #line) { if let x = try? a(), let y = try? b(), x >= y {} else { note("not >=", line) } }
 func XCTAssertLessThan<T: Comparable>(_ a: @autoclosure () throws -> T, _ b: @autoclosure () throws -> T, line: UInt = #line) { if let x = try? a(), let y = try? b(), x < y {} else { note("not less", line) } }
 func XCTAssertLessThanOrEqual<T: Comparable>(_ a: @autoclosure () throws -> T, _ b: @autoclosure () throws -> T, line: UInt = #line) { if let x = try? a(), let y = try? b(), x <= y {} else { note("not <=", line) } }
