@@ -23,6 +23,23 @@ enum ScanSmart {
         }
     }
 
+    /// The name a person would give the file ("Comcast bill Dec 2026", "Letter from DuPage County Dec 2026").
+    static func fileName(_ r0: Read, text: String, now: Date = Date()) -> String {
+        var r = r0
+        let lines = text.split(whereSeparator: \.isNewline).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+        let month = (r.due ?? now).formatted(.dateTime.month(.abbreviated).year())
+        let who = String(r.from.prefix(30)).trimmingCharacters(in: .whitespaces)
+        switch r.kind {
+        case .bill: r.name = [who, "bill", month].filter { !$0.isEmpty }.joined(separator: " ")
+        case .receipt: r.name = [who, "receipt", now.formatted(.dateTime.day().month(.abbreviated).year())].filter { !$0.isEmpty }.joined(separator: " ")
+        case .letter: r.name = (who.isEmpty ? "Letter" : "Letter from \(who)") + " \(month)"
+        case .form: r.name = (lines.first.map { String($0.prefix(40)) } ?? "Form").trimmingCharacters(in: .whitespaces) + " form"
+        case .id: r.name = "ID copy \(now.formatted(.dateTime.day().month(.abbreviated).year()))"
+        case .other: r.name = lines.first.map { String($0.prefix(40)) } ?? "Scan"
+        }
+        return safeFileName(r.name)
+    }
+
     static func read(_ text: String, now: Date = Date()) -> Read {
         var r = Read()
         let low = text.lowercased()
@@ -57,17 +74,7 @@ enum ScanSmart {
         if r.amount == nil, r.kind == .receipt { r.amount = DataGrab.receipt(text).total }
 
         // The name a person would give the file.
-        let month = (r.due ?? now).formatted(.dateTime.month(.abbreviated).year())
-        let who = String(r.from.prefix(30)).trimmingCharacters(in: .whitespaces)
-        switch r.kind {
-        case .bill: r.name = [who, "bill", month].filter { !$0.isEmpty }.joined(separator: " ")
-        case .receipt: r.name = [who, "receipt", now.formatted(.dateTime.day().month(.abbreviated).year())].filter { !$0.isEmpty }.joined(separator: " ")
-        case .letter: r.name = (who.isEmpty ? "Letter" : "Letter from \(who)") + " \(month)"
-        case .form: r.name = (lines.first.map { String($0.prefix(40)) } ?? "Form").trimmingCharacters(in: .whitespaces) + " form"
-        case .id: r.name = "ID copy \(now.formatted(.dateTime.day().month(.abbreviated).year()))"
-        case .other: r.name = lines.first.map { String($0.prefix(40)) } ?? "Scan"
-        }
-        r.name = safeFileName(r.name)
+        r.name = fileName(r, text: text, now: now)
         return r
     }
 

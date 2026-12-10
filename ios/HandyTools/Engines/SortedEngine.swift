@@ -90,9 +90,13 @@ enum SortedEngine {
             switch parts[0].uppercased() {
             case "KIND" where !value.isEmpty: p.kind = value
             case "TITLE" where !value.isEmpty: p.title = value
-            case "AMOUNT": p.amount = value.lowercased() == "none" ? p.amount : value
+            // Grounded: only an amount actually printed on the page (the model may not invent what's owed).
+            case "AMOUNT":
+                if value.lowercased() != "none", let v = ReceiptAI.printedAmounts(value).first, ReceiptAI.isPrinted(v, in: ReceiptAI.printedAmounts(text)) { p.amount = value }
             case "DUE":
-                if value.lowercased() != "none", let d = isoDate(value) { p.due = d }
+                // Grounded: only a date printed on the page.
+                if value.lowercased() != "none", let d = isoDate(value),
+                   (DataGrab.printedDates(in: text) + DataGrab.calendarDates(in: text)).contains(where: { Calendar.current.isDate($0, inSameDayAs: d) }) { p.due = d }
             case "SUMMARY" where !value.isEmpty: p.summary = value
             default: break
             }
