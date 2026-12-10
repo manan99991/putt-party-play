@@ -1,0 +1,174 @@
+{
+ "now": "2026-11-25 10:00",
+ "cases": [
+  {
+   "say": "Remind me to defrost the chicken at 4:30",
+   "want": {
+    "text": "Defrost the chicken",
+    "at": "2026-11-25 16:30"
+   }
+  },
+  {
+   "say": "remind me Friday at 10am to call the accountant",
+   "want": {
+    "text": "Call the accountant",
+    "at": "2026-11-27 10:00"
+   }
+  },
+  {
+   "say": "remind me in 90 minutes to take my medicine",
+   "want": {
+    "text": "Take my medicine",
+    "at": "2026-11-25 11:30"
+   }
+  },
+  {
+   "say": "remind me on the 1st to pay rent",
+   "want": {
+    "text": "Pay rent",
+    "at": "2026-12-01 09:00"
+   }
+  },
+  {
+   "say": "Remind me to wish Jake happy birthday on March 3",
+   "want": {
+    "text": "Wish Jake happy birthday",
+    "at": "2027-03-03 09:00"
+   }
+  },
+  {
+   "say": "remind me every Sunday evening to plan the week",
+   "want": {
+    "text": "Plan the week",
+    "days": [
+     1
+    ],
+    "time": "19:00"
+   }
+  },
+  {
+   "say": "remind me tomorrow afternoon to call the garage",
+   "want": {
+    "text": "Call the garage",
+    "at": "2026-11-26 15:00"
+   }
+  },
+  {
+   "say": "remind me at 8:15 every weekday to leave for work",
+   "want": {
+    "text": "Leave for work",
+    "days": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "time": "08:15"
+   }
+  },
+  {
+   "say": "remind me in 5 min to turn off the stove",
+   "want": {
+    "text": "Turn off the stove",
+    "at": "2026-11-25 10:05"
+   }
+  },
+  {
+   "say": "remind me tonight at 11 to set my alarm",
+   "want": {
+    "text": "Set my alarm",
+    "at": "2026-11-25 23:00"
+   }
+  },
+  {
+   "say": "Hey remind me to text Lily at 1",
+   "want": {
+    "text": "Text Lily",
+    "at": "2026-11-25 13:00"
+   }
+  },
+  {
+   "say": "remind me on Monday morning to submit expenses",
+   "want": {
+    "text": "Submit expenses",
+    "at": "2026-11-30 08:00"
+   }
+  },
+  {
+   "say": "Don't let me forget to grab the dry cleaning after work",
+   "want": {
+    "text": "Grab the dry cleaning",
+    "at": "2026-11-25 17:00"
+   }
+  },
+  {
+   "say": "remind me to cancel Netflix on the 28th",
+   "want": {
+    "text": "Cancel Netflix",
+    "at": "2026-11-28 09:00"
+   }
+  },
+  {
+   "say": "remind me to drink water every afternoon",
+   "want": {
+    "text": "Drink water",
+    "days": [],
+    "time": "15:00"
+   }
+  },
+  {
+   "say": "remind me in 3 hours to feed the dog",
+   "want": {
+    "text": "Feed the dog",
+    "at": "2026-11-25 13:00"
+   }
+  },
+  {
+   "say": "remind me at 6 in the morning to water the plants",
+   "want": {
+    "text": "Water the plants",
+    "at": "2026-11-26 06:00"
+   }
+  },
+  {
+   "say": "remind me on Jan 15 to book flights",
+   "want": {
+    "text": "Book flights",
+    "at": "2027-01-15 09:00"
+   }
+  },
+  {
+   "say": "remind me to call the pharmacy at 9:30 tomorrow morning",
+   "want": {
+    "text": "Call the pharmacy",
+    "at": "2026-11-26 09:30"
+   }
+  },
+  {
+   "say": "remind me in a couple of hours to check the mail",
+   "want": {
+    "text": "Check the mail",
+    "at": "2026-11-25 12:00"
+   }
+  },
+  {
+   "say": "remind me to buy food for 2 people",
+   "want": {
+    "text": "Buy food for 2 people",
+    "at": "2026-11-26 09:00"
+   }
+  },
+  {
+   "say": "remind me to book a table for 4 on Friday at 7",
+   "want": {
+    "text": "Book a table for 4",
+    "at": "2026-11-27 19:00"
+   }
+  },
+  {
+   "say": "make sure I look good in this photo",
+   "want": null
+  }
+ ]
+}
