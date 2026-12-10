@@ -1,31 +1,29 @@
-No account or login is required. This review build has every tool unlocked, so no purchase is needed. The Tools tab lists every tool by category. Settings > "I run a small business" adds Business (Invoices & Quotes, 3 a month free; Business Miles; Price List).
+No account or login is required. Review and TestFlight devices use a sandbox receipt, so this build opens every tool without a purchase. To see and buy the subscriptions: Settings > "Tenzy Pro" opens the purchase screen with both plans. The app has three tabs: Home (type or say what you need; "See all" lists every tool by job), My stuff, and Settings. Settings > "I run a small business" adds Business (Invoices & Quotes, 3 a month free; Business Miles; Price List).
 
 HOW THE APP WORKS
-Tenzy is a set of on-device tools plus ready-made "Build your own" tools the user can also describe in a sentence. Seven everyday tools are always free: Flashlight, QR & Wi-Fi, See & Read, Measure, Cleaner, Translate, and the Face ID Vault. The remaining tools are part of Tenzy Pro.
+Tenzy is a set of on-device tools; users can also describe a tool in a sentence and Tenzy builds it. Thirteen everyday tools are free: Flashlight, QR & Wi-Fi, See & Read, Measure, Cleaner, Translate, the Face ID Vault, Scan, What is this?, Read a menu, Sign a PDF, Make a sticker and Find my car. The remaining tools are part of Tenzy Pro, and Pro tools show a lock on their icon for free users.
 
 TENZY PRO (in-app subscription)
-- Two plans in the "Tenzy Pro" group: monthly US$2.99, yearly US$29.99, each with a 7-day free trial. Both submitted with this version.
-- Unlocks the Pro tools and removes daily limits.
-- The purchase screen (Settings > Go Pro, or any Pro tool's unlock screen) shows the price, trial terms, auto-renewal disclosure, and Terms of Use (EULA) and Privacy Policy links (3.1.2).
-- Buyable in the sandbox; an App Store install keeps Pro tools locked until purchase.
+- Two plans in the "Tenzy Pro" group: monthly US$2.99 and yearly US$29.99, each with a 7-day free trial. Both are submitted with this version. Pro unlocks the Pro tools and removes limits.
+- The purchase screen (Settings > Tenzy Pro, or any Pro tool's unlock screen) shows the prices, trial terms, auto-renewal disclosure, and Terms of Use (EULA) and Privacy Policy links (3.1.2).
 
 PERMISSIONS (all processed on-device; nothing is uploaded)
-- Contacts: the Contacts tool merges duplicates, exports a .vcf backup (weekly, if the user switches that autorun on) and copies contacts between the user's own accounts. Asked when used.
-- Microphone: Audio Lab, Voice to Notes, Meeting Notes, Translate's voice mode, and sound for videos recorded in a tool. Saved only when the user taps record.
-- Camera: Scan, Studio, Measure, Pro Camera, Identify, See & Read, and the "Take a photo" / "Record" button in tools that work on a photo or video. Only when tapped.
-- Photos: Cleaner, Photo Studio, Privacy Scrubber, Search My Photos and autoruns the user switches on read photos on-device only.
-- Media & Apple Music: Animate's "Add music" lists songs on the phone that aren't copy-protected, to put under a video. Read on-device.
+- Contacts: merge duplicates, .vcf backup, copy between the user's own accounts. Asked when used.
+- Microphone: Audio Lab, Voice to Notes, Meeting Notes, Translate's voice mode, video sound. Only when the user taps record.
+- Camera: Scan, Measure, Pro Camera, Identify, See & Read, and "Take a photo" / "Record" in photo and video tools. Only when tapped.
+- Photos: Cleaner, Photo Studio, Privacy Scrubber, Search My Photos and autoruns the user switches on.
+- Media & Apple Music: Animate's "Add music" lists non-protected songs on the phone to put under a video.
 - Motion: the level, compass and sensors inside Measure; telling when a drive ends for automatic parking (if switched on).
-- Location (When In Use): compass, altitude, GPS Dashboard, parked car, Morning Summary weather (WeatherKit), travel times (Apple Maps), arrival reminders (iOS). Always is asked only for one opt-in feature, below.
-- Speech Recognition: Voice to Notes, Translate's voice mode and the voice-memo autorun transcribe on-device.
+- Location (When In Use): compass, GPS Dashboard, parked car, Morning Summary weather (WeatherKit), travel times (Apple Maps). Always: one opt-in feature, below.
+- Speech Recognition: on-device only (Voice to Notes, Translate, voice-memo autorun).
 - Background audio: Rest plays sleep sounds (or listens for snoring), only after the user taps start.
 - Face ID: unlocks the private Vault.
-- Notifications: only reminders the user turns on (medicines, birthdays, Morning Summary, parking meter, bedtime, Price Watch, bills, warranties, autoruns, tool reminders). Each has a "Test run" button.
-- Background: Refresh runs the user's alerts and Price Watch (pages they added, at most 10). Processing finishes the on-device photo index while charging and prepares autoruns the user switched on (My stuff > Set an autorun: e.g. today's receipts into a sheet) for review. Nothing is sent, added or deleted until the user taps.
+- Notifications: only reminders the user turns on (medicines, birthdays, Morning Summary, parking meter, Price Watch, bills, autoruns, tool reminders), each with a Test run.
+- Background: Refresh runs the user's alerts and Price Watch. Processing finishes the photo index while charging and prepares autoruns the user switched on, for review. Nothing is sent, added or deleted until the user taps.
 - Network: See & Read, "Read the page at a link" and Price Watch fetch only pages the user gives.
 - Calendar: plans open the system's own event editor (EKEventEditViewController); nothing is read.
 
-BACKGROUND LOCATION (Always): only for GPS Dashboard > Find my car > "Save my spot automatically", off by default. Tenzy never asks for Always at launch or anywhere else: only when the user switches that on, iOS first asks While Using, then Always once (the purpose string says why). With Always, iPhone wakes Tenzy on significant location changes and visits, GPS runs only while driving, and when the user parks the spot is saved on the phone with a notification. No location indicator is held, nothing is uploaded. If Always is declined, nothing runs in the background and Tenzy does not ask again; the user saves the spot with one tap instead. To test: GPS Dashboard > Find my car > switch on "Save my spot automatically" > Test run.
+BACKGROUND LOCATION (Always): only for GPS Dashboard > Find my car > "Save my spot automatically", off by default. Always is asked only when the user switches that on, after a screen explaining why; iOS asks While Using, then Always once. With Always, iPhone wakes Tenzy on significant changes and visits, GPS runs only while driving, and the parked spot is saved on the phone with a notification. Nothing is uploaded. If declined, nothing runs in the background and Tenzy does not ask again. To test: GPS Dashboard > Find my car > switch on "Save my spot automatically" > Test run.
 OUTSIDE THE APP: Controls and the Shortcuts action "Save Where I Parked" (CarPlay/Bluetooth automation) open Tenzy and work in the foreground. The parking meter is a local Live Activity.
 
 No ads, no advertising SDK, no IDFA, no ATT prompt. AI tools use Apple's Foundation Models on supported devices and fall back elsewhere. No data is collected; everything runs on the device.

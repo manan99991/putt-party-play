@@ -179,7 +179,9 @@ struct SettingsView: View {
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("settings-language")
 
-                    Button { if !store.isPremium { showPaywall = true } } label: {
+                    // In TestFlight and App Review (sandbox) Pro is on, but the plans must still be reachable so a
+                    // reviewer can see and buy them (Apple 2.1(b), the Reckato rejection). App Store installs: unchanged.
+                    Button { if !store.isPremium || AppEnv.isTestBuild { showPaywall = true } } label: {
                         HStack(spacing: HandySpacing.s12) {
                             ZStack {
                                 Circle().fill(store.isPremium ? HandyColor.accent : HandyColor.accentSoft).frame(width: 44, height: 44)
@@ -187,11 +189,11 @@ struct SettingsView: View {
                             }
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(store.isPremium ? "Tenzy Pro" : "Go Pro").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
-                                Text(store.isPremium ? L("Every helper, no limits") : String(format: L("%@ a month or %@ a year"), store.monthlyPrice, store.yearlyPrice))
+                                Text(store.isPremium ? (AppEnv.isTestBuild ? L("On for testing · tap to see the plans") : L("Every helper, no limits")) : String(format: L("%@ a month or %@ a year"), store.monthlyPrice, store.yearlyPrice))
                                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.leading)
                             }
                             Spacer()
-                            if !store.isPremium { Image(systemName: "chevron.right").foregroundStyle(HandyColor.textSecondary) }
+                            if !store.isPremium || AppEnv.isTestBuild { Image(systemName: "chevron.right").foregroundStyle(HandyColor.textSecondary) }
                         }
                         .cardStyle()
                     }
