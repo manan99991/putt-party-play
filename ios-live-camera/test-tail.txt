@@ -1,40 +1,40 @@
-    t =    76.85s     Wait for com.tenzy.toolkit to idle
-    t =    76.86s     Find the Target Application 'com.tenzy.toolkit'
-    t =    76.93s     Check for interrupting elements affecting "Tenzy" Application
-    t =    77.02s     Synthesize event
-    t =    77.47s     Wait for com.tenzy.toolkit to idle
-    t =    77.47s Checking existence of `"fx-tab-music" Button`
-    t =    77.54s Find the "fx-tab-music" Button
-    t =    77.71s Find the "fx-tab-music" Button
-    t =    77.77s Find the Window (First Match)
-    t =    77.78s Swipe down Target Application 'com.tenzy.toolkit'
-    t =    77.78s     Wait for com.tenzy.toolkit to idle
-    t =    77.78s     Find the Target Application 'com.tenzy.toolkit'
-    t =    77.86s     Check for interrupting elements affecting "Tenzy" Application
-    t =    77.95s     Synthesize event
-    t =    78.39s     Wait for com.tenzy.toolkit to idle
-    t =    78.39s Checking existence of `"fx-tab-music" Button`
-    t =    78.45s Find the "fx-tab-music" Button
-    t =    79.76s Tap "fx-tab-music" Button
-    t =    79.76s     Wait for com.tenzy.toolkit to idle
-    t =    79.76s     Find the "fx-tab-music" Button
-    t =    79.83s     Check for interrupting elements affecting "fx-tab-music" Button
-    t =    79.94s     Synthesize event
-    t =    80.03s         Scroll element to visible
-    t =    80.04s         Find the "fx-tab-music" Button
-    t =    80.16s         Computed hit point {214.25, 533.99301147460938} after scrolling to visible
-    t =    80.47s     Wait for com.tenzy.toolkit to idle
-    t =    80.48s Waiting 4.0s for "fx-music-synth-party" Button to exist
-    t =    81.53s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-music-synth-party" Button`
-    t =    81.54s         Checking existence of `"fx-music-synth-party" Button`
-    t =    81.66s Checking existence of `"fx-music-synth-party" Button`
-    t =    81.77s Checking existence of `"fx-music-synth-party" Button`
-    t =    81.98s Find the "fx-music-synth-party" Button
-    t =    83.11s Tap "fx-music-synth-party" Button
-    t =    83.12s     Wait for com.tenzy.toolkit to idle
-    t =    83.13s     Find the "fx-music-synth-party" Button
-    t =    83.23s     Check for interrupting elements affecting "fx-music-synth-party" Button
-    t =    83.33s     Synthesize event
-    t =    83.64s     Wait for com.tenzy.toolkit to idle
-<unknown>:0: warning: -[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost] : [Internal] Thread running at User-interactive quality-of-service class waiting on a lower QoS thread running at Utility quality-of-service class. Investigate ways to avoid priority inversions
-    t =    84.55s Waiting 10.0s for "fx-music-mix" Slider to exist
+    t =    47.46s Terminate com.tenzy.toolkit:38426
+    t =    48.48s Open com.tenzy.toolkit
+    t =    48.48s     Launch com.tenzy.toolkit
+2026-12-10 22:48:25.817 xcodebuild[2660:14011] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 22:48:25.817 xcodebuild[2660:14011] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    49.20s         Setting up automation session
+    t =    56.18s         Wait for com.tenzy.toolkit to idle
+    t =    59.97s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    59.97s Waiting 90.0s for "What would you like to do?" StaticText to exist
+    t =    61.07s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    61.07s         Checking existence of `"What would you like to do?" StaticText`
+    t =    66.08s Terminate com.tenzy.toolkit:39041
+    t =    67.13s Open com.tenzy.toolkit
+    t =    67.14s     Launch com.tenzy.toolkit
+2026-12-10 22:48:44.479 xcodebuild[2660:14011] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 22:48:44.479 xcodebuild[2660:14011] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    69.79s         Setting up automation session
+    t =    77.17s         Wait for com.tenzy.toolkit to idle
+    t =    80.62s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    80.62s Waiting 90.0s for "What would you like to do?" StaticText to exist
+    t =    81.64s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    81.64s         Checking existence of `"What would you like to do?" StaticText`
+    t =    82.07s         Capturing element debug description
+    t =    82.63s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    82.63s         Checking existence of `"What would you like to do?" StaticText`
+    t =    82.76s         Capturing element debug description
+    t =    83.72s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    83.72s         Checking existence of `"What would you like to do?" StaticText`
+    t =    83.78s         Capturing element debug description
+    t =    84.63s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    84.63s         Checking existence of `"What would you like to do?" StaticText`
+    t =    89.16s Terminate com.tenzy.toolkit:39868
+    t =    90.19s Tear Down
+Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' passed (90.418 seconds).
+Test Suite 'MultiPhotoTests' passed at 2026-12-10 22:49:07.754.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 234.009 (234.017) seconds
+Test Suite 'HandyToolsUITests.xctest' passed at 2026-12-10 22:49:07.772.
+	 Executed 22 tests, with 0 failures (0 unexpected) in 1694.991 (1695.111) seconds
+Test Suite 'Selected tests' passed at 2026-12-10 22:49:07.772.
+	 Executed 22 tests, with 0 failures (0 unexpected) in 1694.991 (1695.113) seconds
