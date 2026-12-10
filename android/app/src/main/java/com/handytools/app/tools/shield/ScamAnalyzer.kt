@@ -31,7 +31,7 @@ object ScamAnalyzer {
 
         // 1. urgency / threats
         val urgency = hit(lower, listOf(
-            """\bimmediately\b""", """\bwithin (24|48) hours\b""", """\bact now\b""", """\burgent""",
+            """\bimmediately\b""", """\bwithin (24|48|\d{1,2}|one|two|three|a few) hours?\b""", """\bmust (call|act|respond|reply|contact)\b""", """\bdelays? (may|will|could) result\b""", """\bact now\b""", """\burgent""",
             """\bfinal (notice|warning)\b""", """\bsuspend(ed)?\b""",
             """\bwill be (closed|locked|terminated|deactivated)\b""", """\blast chance\b""",
             """\bexpires? (today|soon|in)\b""", """\blegal action\b""", """\barrest""", """\bwarrant\b""",
@@ -136,7 +136,7 @@ object ScamAnalyzer {
 
         // 4. impersonation of institutions — fires on urgency/creds/payment OR a job scam that names a brand.
         val brands = hit(lower, listOf(
-            """\b(irs|hmrc|ato|cra|social security administration|medicare|dmv|usps|ups|fedex|dhl|royal mail|amazon|apple|microsoft|paypal|netflix|bank|chase|wells fargo|barclays|hsbc|coinbase|geek squad|norton|mcafee)\b""",
+            """\b(irs|hmrc|ato|cra|social security administration|medicare|dmv|usps|ups|fedex|dhl|royal mail|amazon|apple|apple pay|apple id|icloud|google pay|microsoft|paypal|venmo|zelle|cash app|netflix|bank|chase|wells fargo|bank of america|citi|capital one|barclays|hsbc|coinbase|geek squad|best buy|norton|mcafee|walmart|costco|verizon|at&t|t-mobile|comcast|xfinity)\b""",
         ))
         val genericGreeting = hit(lower, listOf(
             """^(dear (customer|user|member|account holder|sir|madam)|hello (customer|user|friend))""",
@@ -146,6 +146,53 @@ object ScamAnalyzer {
             "Claims to be a well-known organisation",
             "Impersonating a bank, delivery firm, tax office, retailer or tech company is the standard opener. A real employer or company reaches you through official channels — go to their own website or app, never a number or keyword in the message.",
             if (jobScam) 3 else 2,
+        ))
+        // 4b. Fake charge, "call this number" — the callback scam (the iPhone's, 10 Dec: Manan's fake Apple Pay text).
+        val phoneNumber = Regex("""(\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}""").containsMatchIn(lower)
+        val fakeCharge = hit(lower, listOf(
+            """\b(unrecognized|unauthori[sz]ed|unusual|suspicious) (transaction|payment|charge|purchase|activity|order|sign[\s-]?in|login)\b""",
+            """\b(transaction|payment|charge|purchase|order|invoice|subscription|renewal) (summary|details|confirmation|amount|of)\b""",
+            """\b(payment|order|invoice|charge) (has been|was) (made|placed|processed|approved|charged)\b""",
+            """\bif you did ?n[o']t (make|authori[sz]e|place|recogni[sz]e|approve)\b""",
+            """\b(reference|order|invoice|transaction) (id|no|number|#)\b""", """\bauto[\s-]?renew""",
+        ))
+        val callUs = hit(lower, listOf(
+            """\b(call|ring|phone|contact|dial|reach)\b[^.\n]{0,60}(\+?\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4})""",
+            """\b(report|cancel|dispute|stop|refund)\b[^\n]{0,60}(immediately|now|today)?[^\n]{0,10}:?\s*\+?1?\s?\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}""",
+            """\b(support|security|fraud|billing|helpline|help desk|customer care) (team|department|line|desk)\b""",
+        ))
+        val callbackScam = fakeCharge.isNotEmpty() && phoneNumber && callUs.isNotEmpty()
+        if (callbackScam) f.add(Finding(
+            "A charge you didn't make, and a number to call",
+            "This is a callback scam. A real Apple, Google, bank or shop alert never asks you to phone a number in the message — the charge shows in your own app. The person who answers wants your card, a code or remote access to \"refund\" you.",
+            4,
+        ))
+        val lossThreat = hit(lower, listOf(
+            """\bpermanent(ly)? (loss|lose|closed|locked|suspended)""", """\b(restricted|limited|suspended|frozen|locked) (account|access)\b""",
+            """\baccount (will be |may be )?(restricted|limited|suspended|frozen|locked|closed)\b""", """\bprotect your (funds|money|account)\b""",
+            """\b(lose|loss of) (your )?(funds|money|access)\b""",
+        ))
+        if (lossThreat.isNotEmpty()) f.add(Finding(
+            "Threatens you'll lose money or your account",
+            "Fear of losing your money is used to rush you into calling or paying. A real company fixes a problem without a countdown.",
+            if (callbackScam) 3 else 2,
+        ))
+        val shame = hit(lower, listOf("""\b(porn|pornhub|onlyfans|xxx|adult (site|content|website)|dating site|escort|casino|betting|gambl)"""))
+        if (shame.isNotEmpty() && (callbackScam || fakeCharge.isNotEmpty())) f.add(Finding(
+            "Uses embarrassment so you act alone",
+            "Naming an adult or gambling site makes you rush to cancel it without telling anyone — exactly what the scammer wants.",
+            3,
+        ))
+        if (callbackScam && brands.isNotEmpty() && f.none { it.title == "Claims to be a well-known organisation" }) f.add(Finding(
+            "Claims to be a well-known organisation",
+            "Impersonating a bank, delivery firm, tax office, retailer or tech company is the standard opener. A real employer or company reaches you through official channels — go to their own website or app, never a number or keyword in the message.",
+            3,
+        ))
+        val typos = hit(lower, listOf("""\b(tunds|acount|accout|verfy|verifiy|recieve|recieved|securty|immediatly|immidiately|transcation|paymnet|refundd)\b"""))
+        if (typos.isNotEmpty() && (callbackScam || brands.isNotEmpty())) f.add(Finding(
+            "Spelling mistakes in an \"official\" alert",
+            "Real company alerts are checked before they go out. Typos are a common sign the message was thrown together.",
+            1,
         ))
         if (genericGreeting.isNotEmpty()) f.add(Finding(
             "Generic greeting",
@@ -273,6 +320,7 @@ object ScamAnalyzer {
             "Link looks wrong", "Threatens you with legal trouble",
             "Job offer that's too good to be true", "Sender's address is faked",
             "Says to apply by texting a keyword to a number",
+            "A charge you didn't make, and a number to call", "Uses embarrassment so you act alone",
         )
         val hasStrong = f.any { it.title in strongTitles && it.weight >= 3 }
         var score = minOf(100, f.sumOf { it.weight * 12 })
@@ -369,6 +417,10 @@ object ScamAnalyzer {
     /** What to do next, matched to the findings. */
     fun advice(r: Report): List<String> {
         val a = ArrayList<String>()
+        if (r.findings.any { it.title.startsWith("A charge you didn't make") }) {
+            a.add("Don't call that number. Check the charge in your own Wallet, bank or card app — if it isn't there, it never happened.")
+            a.add("If you already called: hang up, don't install anything, and call your bank on the number on the back of your card.")
+        }
         if (r.findings.any { it.title.contains("code, password") }) a.add("Never read a code aloud or type it into a link. If you already did, change that password now and turn on two-factor.")
         if (r.findings.any { it.title.contains("untraceable") }) a.add("Stop before paying. If a payment was made, call the card issuer or app immediately — minutes matter.")
         if (r.findings.any { it.title.contains("well-known") || it.title.contains("faked") }) a.add("Contact the organisation using the number on your card, statement or official app — not from this message.")

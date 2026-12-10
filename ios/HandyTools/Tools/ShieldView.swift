@@ -91,15 +91,18 @@ struct ScamVerdictCard: View {
     @State private var aiOpinion = ""
     @State private var aiVerdict: ScamAnalyzer.Verdict?
     @State private var aiBusy = false
-    @State private var errorText: String?
+    /// The AI couldn't weigh in (declined, timed out): the rules' verdict stands and nothing red is shown.
+    @State private var aiQuiet = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
             reportView(report)
-            if let errorText { Text(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("scam-verdict")
+        // 10 Dec (Manan): the on-device AI reads every message by itself, alongside the rules — no button to find,
+        // no daily limit (it never leaves the phone), and it can only make the verdict stricter, never softer.
+        .task(id: text) { aiOpinion = ""; aiVerdict = nil; aiQuiet = false; await secondOpinion() }
     }
 
     // The headline must never contradict the AI second opinion. When the on-device AI judges the
@@ -171,12 +174,17 @@ struct ScamVerdictCard: View {
             Divider()
             Text(L("What to do")).font(HandyFont.bodyStrong)
             ForEach(adviceList(r), id: \.self) { a in HStack(alignment: .top, spacing: 6) { Text(L("•")); Text(a) }.font(HandyFont.body) }
-            if AIEngine.isAvailable {
+            if AIEngine.isAvailable && !aiQuiet {
                 if aiOpinion.isEmpty {
-                    Button { secondOpinion() } label: { HStack { if aiBusy { BusySpinner() }; Label(L("Second opinion (on-device AI)"), systemImage: "sparkles") } }.compactButton().disabled(aiBusy)
+                    HStack(spacing: HandySpacing.s8) { BusySpinner(); Text(L("On-device AI is reading it too…")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
                 } else {
-                    Text(aiOpinion).font(HandyFont.body).padding(HandySpacing.s12).frame(maxWidth: .infinity, alignment: .leading)
-                        .background(HandyColor.accentSoft, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
+                    VStack(alignment: .leading, spacing: 4) {
+                        Label(L("On-device AI"), systemImage: "sparkles").font(HandyFont.caption.weight(.semibold)).foregroundStyle(HandyColor.accent)
+                        Text(aiOpinion).font(HandyFont.body).fixedSize(horizontal: false, vertical: true)
+                    }
+                    .padding(HandySpacing.s12).frame(maxWidth: .infinity, alignment: .leading)
+                    .background(HandyColor.accentSoft, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
+                    .accessibilityIdentifier("scam-ai-opinion")
                 }
             }
             ShareLink(item: shareText(r)) { Label(L("Share this check with someone"), systemImage: "square.and.arrow.up") }.textButton()
@@ -211,16 +219,51 @@ struct ScamVerdictCard: View {
         "Message Shield: \(combinedVerdict(r).rawValue) (\(combinedScore(r))/100)\n" + r.findings.map { "• \($0.title)" }.joined(separator: "\n") + "\n\nChecked with Tenzy."
     }
 
-    private func secondOpinion() {
-        guard Usage.hasRoom("ai", limit: Limits.freeAiPerDay) else { errorText = "You've used today's \(Limits.freeAiPerDay) free AI actions."; return }
-        aiBusy = true
-        Task { @MainActor in
-            defer { aiBusy = false }
-            do {
-                aiOpinion = try await AIEngine.run(instructions: "You help an ordinary person judge whether a text message or email is a scam. Weigh it fairly: most everyday messages — appointment reminders, delivery updates, a one-time code that is simply sent to the person, notes from someone they know — are NOT scams, and you should say so plainly when that is the case. Only call something suspicious or a scam when it actually pressures the person, demands money, asks them to hand over a code, password or personal details, pushes a link to 'verify' or 'confirm' an account, or dangles an unrealistic job or payout and tells them to apply by texting a keyword to a number. In 2–4 plain sentences give: your verdict (ordinary / suspicious / likely scam), the single strongest reason, and what to do. Never ask the person for more details. Never promise it is definitely safe.", prompt: text)
-                aiVerdict = parseAIVerdict(aiOpinion)
-                _ = Usage.use("ai", limit: Limits.freeAiPerDay)
-            } catch { errorText = error.localizedDescription }
+    /// The on-device model's own read: a verdict line it must start with, then the reason and what to do. The message
+    /// is the thing being judged, so Apple's permissive mode lets the model read a scam that names an adult site
+    /// (with the default mode that stops with "safety guardrails were triggered").
+    static let aiInstructions = """
+    You judge whether a message someone received is a scam. Reply in exactly this form:
+    VERDICT: scam | suspicious | ordinary
+    WHY: one or two plain sentences naming the trick.
+    DO: one plain sentence on what to do.
+    Most everyday messages (appointment reminders, a delivery update, a code sent to the person, a note from someone they know) are ordinary — say so. Call it a scam when it pushes a charge or problem the person didn't cause and gives a number or link to "fix" it (callback scams: fake Apple Pay, PayPal, Geek Squad, bank or antivirus charges), demands money, gift cards or crypto, asks for a code or password, threatens arrest or account loss with a deadline, or dangles an unrealistic job or prize. Real companies never ask you to call a number inside a purchase alert. Never ask for more details. Never promise it is definitely safe.
+    """
+
+    /// Reads the "VERDICT:" line; falls back to the words in the reply.
+    static func aiVerdict(from s: String) -> ScamAnalyzer.Verdict? {
+        let l = s.lowercased()
+        if let r = l.range(of: "verdict:") {
+            let line = l[r.upperBound...].prefix(while: { $0 != "\n" })
+            if line.contains("scam") && !line.contains("not") { return .likelyScam }
+            if line.contains("suspicious") { return .suspicious }
+            if line.contains("ordinary") { return .lowRisk }
         }
+        if l.contains("sorry") || l.contains("can't help") || l.contains("cannot help") || l.contains("i can't assist") { return nil }
+        let negated = l.contains("not a scam") || l.contains("isn't a scam") || l.contains("not suspicious") || l.contains("ordinary")
+        if !negated && (l.contains("likely scam") || l.contains("likely a scam") || l.contains("is a scam")) { return .likelyScam }
+        if !negated && l.contains("suspicious") { return .suspicious }
+        return negated ? .lowRisk : nil
+    }
+
+    /// The reply without the form's labels, for showing.
+    static func aiReadable(_ s: String) -> String {
+        s.split(separator: "\n").map { line -> String in
+            var t = line.trimmingCharacters(in: .whitespaces)
+            for k in ["VERDICT:", "WHY:", "DO:"] where t.uppercased().hasPrefix(k) { t = String(t.dropFirst(k.count)).trimmingCharacters(in: .whitespaces) }
+            return t
+        }.filter { !$0.isEmpty && !["scam", "suspicious", "ordinary"].contains($0.lowercased()) }.joined(separator: " ")
+    }
+
+    @MainActor private func secondOpinion() async {
+        guard AIEngine.isAvailable, !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+        aiBusy = true
+        defer { aiBusy = false }
+        let reply = try? await AIEngine.run(instructions: Self.aiInstructions, prompt: "Message received:\n" + String(text.prefix(4000)), timeout: 30, permissive: true)
+        guard !Task.isCancelled else { return }
+        guard let reply, let v = Self.aiVerdict(from: reply) else { aiQuiet = true; return }
+        aiVerdict = v
+        let shown = Self.aiReadable(reply)
+        aiOpinion = shown.isEmpty ? v.rawValue : "\(v.rawValue). \(shown)"
     }
 }

@@ -62208,5 +62208,125 @@
   "ja": "テキスト、ページ、PDFを読み上げ、あとで聞けるよう音声として保存します。",
   "pt": "Lê em voz alta qualquer texto, página ou PDF e guarda-o como áudio para ouvir depois.",
   "zh": "朗读任何文本、网页或 PDF，并存为音频以便稍后播放。"
+ },
+ "On-device AI": {
+  "de": "KI auf dem Gerät",
+  "es": "IA en el dispositivo",
+  "fr": "IA sur l’appareil",
+  "hi": "ऑन-डिवाइस AI",
+  "it": "IA sul dispositivo",
+  "ja": "端末上のAI",
+  "pt": "IA no dispositivo",
+  "zh": "设备端 AI"
+ },
+ "On-device AI is reading it too…": {
+  "de": "Die KI auf dem Gerät liest es auch …",
+  "es": "La IA del dispositivo también lo está leyendo…",
+  "fr": "L’IA de l’appareil le lit aussi…",
+  "hi": "ऑन-डिवाइस AI भी इसे पढ़ रहा है…",
+  "it": "Anche l’IA sul dispositivo lo sta leggendo…",
+  "ja": "端末上のAIも読んでいます…",
+  "pt": "A IA do dispositivo também está a ler…",
+  "zh": "设备端 AI 也在阅读…"
+ },
+ "A charge you didn't make, and a number to call": {
+  "de": "Eine Abbuchung, die du nicht gemacht hast, und eine Nummer zum Anrufen",
+  "es": "Un cargo que no hiciste y un número al que llamar",
+  "fr": "Un débit que tu n’as pas fait, et un numéro à appeler",
+  "hi": "एक चार्ज जो आपने नहीं किया, और कॉल करने के लिए नंबर",
+  "it": "Un addebito che non hai fatto e un numero da chiamare",
+  "ja": "身に覚えのない請求と、電話番号",
+  "pt": "Uma cobrança que não fizeste e um número para ligar",
+  "zh": "一笔你没做过的扣款，外加一个要你拨打的号码"
+ },
+ "This is a callback scam. A real Apple, bank or shop alert never asks you to phone a number in the message — the charge shows in your own app. The person who answers wants your card, a code or remote access to \"refund\" you.": {
+  "de": "Das ist ein Rückruf-Betrug. Eine echte Meldung von Apple, deiner Bank oder einem Shop bittet dich nie, eine Nummer aus der Nachricht anzurufen – die Abbuchung siehst du in deiner eigenen App. Wer abhebt, will deine Karte, einen Code oder Fernzugriff, um dir etwas „zu erstatten“.",
+  "es": "Es una estafa de devolución de llamada. Un aviso real de Apple, tu banco o una tienda nunca te pide llamar a un número del mensaje: el cargo aparece en tu propia app. Quien contesta quiere tu tarjeta, un código o acceso remoto para «reembolsarte».",
+  "fr": "C’est une arnaque au rappel. Une vraie alerte d’Apple, d’une banque ou d’un magasin ne te demande jamais d’appeler un numéro du message : le débit apparaît dans ta propre app. La personne qui répond veut ta carte, un code ou un accès à distance pour te « rembourser ».",
+  "hi": "यह कॉलबैक स्कैम है। Apple, बैंक या दुकान का असली अलर्ट कभी मैसेज में दिए नंबर पर कॉल करने को नहीं कहता — चार्ज आपके अपने ऐप में दिखता है। फ़ोन उठाने वाला “रिफ़ंड” के नाम पर आपका कार्ड, कोड या रिमोट एक्सेस चाहता है।",
+  "it": "È una truffa della richiamata. Un vero avviso di Apple, della banca o di un negozio non ti chiede mai di chiamare un numero nel messaggio: l’addebito compare nella tua app. Chi risponde vuole la tua carta, un codice o l’accesso remoto per «rimborsarti».",
+  "ja": "これはコールバック詐欺です。本物のApple、銀行、ショップの通知が、メッセージ内の番号に電話するよう求めることはありません。請求は自分のアプリで確認できます。電話に出る相手は「返金」と称してカード情報、コード、遠隔操作を狙っています。",
+  "pt": "É uma burla de chamada de retorno. Um alerta verdadeiro da Apple, do banco ou de uma loja nunca te pede para ligar para um número da mensagem — a cobrança aparece na tua própria app. Quem atende quer o teu cartão, um código ou acesso remoto para te «reembolsar».",
+  "zh": "这是回拨诈骗。真正的 Apple、银行或商店提醒绝不会让你拨打消息里的号码——扣款会显示在你自己的 App 里。接电话的人想以“退款”为名骗取你的银行卡、验证码或远程控制权限。"
+ },
+ "Threatens you'll lose money or your account": {
+  "de": "Droht, dass du Geld oder dein Konto verlierst",
+  "es": "Amenaza con que perderás dinero o tu cuenta",
+  "fr": "Menace de te faire perdre ton argent ou ton compte",
+  "hi": "पैसे या अकाउंट खोने की धमकी देता है",
+  "it": "Minaccia che perderai soldi o l’account",
+  "ja": "お金やアカウントを失うと脅している",
+  "pt": "Ameaça que vais perder dinheiro ou a conta",
+  "zh": "威胁你会损失钱财或账户"
+ },
+ "Fear of losing your money is used to rush you into calling or paying. A real company fixes a problem without a countdown.": {
+  "de": "Die Angst, Geld zu verlieren, soll dich zum Anrufen oder Zahlen drängen. Ein echtes Unternehmen löst Probleme ohne Countdown.",
+  "es": "El miedo a perder tu dinero se usa para que llames o pagues con prisa. Una empresa real arregla un problema sin cuenta atrás.",
+  "fr": "La peur de perdre ton argent sert à te pousser à appeler ou payer vite. Une vraie entreprise règle un problème sans compte à rebours.",
+  "hi": "पैसे खोने का डर दिखाकर आपको जल्दी कॉल या भुगतान करवाया जाता है। असली कंपनी बिना उलटी गिनती के समस्या सुलझाती है।",
+  "it": "La paura di perdere i soldi serve a farti chiamare o pagare in fretta. Un’azienda vera risolve un problema senza conto alla rovescia.",
+  "ja": "お金を失う恐怖で、急いで電話や支払いをさせようとしています。本物の会社は期限を切らずに問題を解決します。",
+  "pt": "O medo de perder dinheiro é usado para te apressar a ligar ou pagar. Uma empresa verdadeira resolve um problema sem contagem decrescente.",
+  "zh": "利用你害怕损失钱财的心理，催你赶紧打电话或付款。真正的公司解决问题不会给你倒计时。"
+ },
+ "Uses embarrassment so you act alone": {
+  "de": "Setzt auf Scham, damit du allein handelst",
+  "es": "Usa la vergüenza para que actúes solo",
+  "fr": "Joue sur la honte pour que tu agisses seul",
+  "hi": "शर्मिंदगी का इस्तेमाल ताकि आप अकेले कदम उठाएँ",
+  "it": "Fa leva sull’imbarazzo perché tu agisca da solo",
+  "ja": "恥ずかしさを利用して一人で行動させる",
+  "pt": "Usa a vergonha para agires sozinho",
+  "zh": "利用难堪让你独自行动"
+ },
+ "Naming an adult or gambling site makes you rush to cancel it without telling anyone — exactly what the scammer wants.": {
+  "de": "Eine Erotik- oder Glücksspielseite zu nennen, lässt dich schnell kündigen, ohne es jemandem zu erzählen – genau das will der Betrüger.",
+  "es": "Nombrar un sitio para adultos o de apuestas hace que corras a cancelarlo sin decírselo a nadie, justo lo que quiere el estafador.",
+  "fr": "Citer un site pour adultes ou de jeux d’argent te pousse à annuler vite sans en parler à personne — exactement ce que veut l’arnaqueur.",
+  "hi": "किसी एडल्ट या जुए की साइट का नाम लेकर आपको बिना किसी को बताए जल्दी कैंसल करवाया जाता है — ठीक यही ठग चाहता है।",
+  "it": "Citare un sito per adulti o di scommesse ti spinge ad annullare in fretta senza dirlo a nessuno: proprio ciò che vuole il truffatore.",
+  "ja": "アダルトやギャンブルのサイト名を出すのは、誰にも相談させずに急いで解約させるため。まさに詐欺師の狙いです。",
+  "pt": "Nomear um site adulto ou de apostas leva-te a cancelar depressa sem contar a ninguém — exatamente o que o burlão quer.",
+  "zh": "提到成人或赌博网站，就是要你瞒着别人赶紧取消——这正是骗子想要的。"
+ },
+ "Spelling mistakes in an \"official\" alert": {
+  "de": "Rechtschreibfehler in einer „offiziellen“ Meldung",
+  "es": "Faltas de ortografía en un aviso «oficial»",
+  "fr": "Fautes d’orthographe dans une alerte « officielle »",
+  "hi": "“आधिकारिक” अलर्ट में वर्तनी की गलतियाँ",
+  "it": "Errori di ortografia in un avviso «ufficiale»",
+  "ja": "「公式」通知なのに誤字がある",
+  "pt": "Erros ortográficos num alerta «oficial»",
+  "zh": "“官方”提醒里有拼写错误"
+ },
+ "Real company alerts are checked before they go out. Typos are a common sign the message was thrown together.": {
+  "de": "Echte Unternehmensmeldungen werden vor dem Versand geprüft. Tippfehler zeigen oft, dass die Nachricht schnell zusammengeschustert wurde.",
+  "es": "Los avisos reales de empresas se revisan antes de enviarse. Las erratas suelen indicar un mensaje hecho deprisa.",
+  "fr": "Les vraies alertes d’entreprise sont relues avant l’envoi. Les fautes montrent souvent un message bâclé.",
+  "hi": "असली कंपनी के अलर्ट भेजने से पहले जाँचे जाते हैं। टाइपो अक्सर बताते हैं कि मैसेज जल्दबाज़ी में बना है।",
+  "it": "Gli avvisi veri delle aziende vengono controllati prima dell’invio. I refusi sono spesso segno di un messaggio raffazzonato.",
+  "ja": "本物の企業通知は送信前に確認されます。誤字は急ごしらえのメッセージによくある兆候です。",
+  "pt": "Os alertas verdadeiros das empresas são revistos antes de serem enviados. Gralhas são um sinal comum de mensagem feita à pressa.",
+  "zh": "真正的公司提醒发送前都会核对。错别字往往说明这条消息是草草拼凑的。"
+ },
+ "Don't call that number. Check the charge in your own Wallet, bank or card app — if it isn't there, it never happened.": {
+  "de": "Ruf diese Nummer nicht an. Prüfe die Abbuchung in deiner Wallet-, Bank- oder Karten-App – steht sie dort nicht, gab es sie nie.",
+  "es": "No llames a ese número. Revisa el cargo en tu app de Wallet, banco o tarjeta: si no aparece, nunca ocurrió.",
+  "fr": "N’appelle pas ce numéro. Vérifie le débit dans ton app Cartes, banque ou carte — s’il n’y est pas, il n’a jamais eu lieu.",
+  "hi": "उस नंबर पर कॉल न करें। अपने Wallet, बैंक या कार्ड ऐप में चार्ज देखें — अगर वहाँ नहीं है, तो हुआ ही नहीं।",
+  "it": "Non chiamare quel numero. Controlla l’addebito nell’app Wallet, della banca o della carta: se non c’è, non è mai avvenuto.",
+  "ja": "その番号には電話しないでください。ウォレット、銀行、カードのアプリで請求を確認しましょう。そこになければ、請求は存在しません。",
+  "pt": "Não ligues para esse número. Verifica a cobrança na tua app Wallet, do banco ou do cartão — se não estiver lá, nunca aconteceu.",
+  "zh": "不要拨打那个号码。在你自己的钱包、银行或银行卡 App 里查看这笔扣款——如果没有，它就根本不存在。"
+ },
+ "If you already called: hang up, don't install anything, and call your bank on the number on the back of your card.": {
+  "de": "Falls du schon angerufen hast: auflegen, nichts installieren und deine Bank über die Nummer auf der Kartenrückseite anrufen.",
+  "es": "Si ya llamaste: cuelga, no instales nada y llama a tu banco al número del reverso de tu tarjeta.",
+  "fr": "Si tu as déjà appelé : raccroche, n’installe rien et appelle ta banque au numéro au dos de ta carte.",
+  "hi": "अगर कॉल कर चुके हैं: फ़ोन काटें, कुछ भी इंस्टॉल न करें, और कार्ड के पीछे लिखे नंबर पर अपने बैंक को कॉल करें।",
+  "it": "Se hai già chiamato: riattacca, non installare nulla e chiama la banca al numero sul retro della carta.",
+  "ja": "すでに電話した場合：電話を切り、何もインストールせず、カード裏面の番号で銀行に連絡してください。",
+  "pt": "Se já ligaste: desliga, não instales nada e liga ao teu banco pelo número no verso do cartão.",
+  "zh": "如果已经打过：立刻挂断，不要安装任何东西，并拨打银行卡背面的号码联系你的银行。"
  }
 }

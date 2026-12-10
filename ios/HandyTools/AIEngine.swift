@@ -54,14 +54,19 @@ enum AIEngine {
     /// One-shot generation. `instructions` sets the role; `prompt` is the user content. Bounded by a
     /// hard timeout so a wedged on-device model can never hang a tool's spinner — every AI tool falls
     /// back to its built-in engine (or shows a clean error) instead of freezing.
-    static func run(instructions: String, prompt: String, timeout: TimeInterval = 60) async throws -> String {
+    /// `permissive`: for judging what someone received (a scam text that names an adult site, a threatening email) —
+    /// Apple's permissive mode lets the model read sensitive input instead of stopping with "safety guardrails were
+    /// triggered". Text answers only; the model still won't write harmful content.
+    static func run(instructions: String, prompt: String, timeout: TimeInterval = 60, permissive: Bool = false) async throws -> String {
         let trimmed = prompt.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { throw AIError.empty }
         #if canImport(FoundationModels)
         if #available(iOS 26, *), isAvailable {
             return try await withThrowingTaskGroup(of: String.self) { group in
                 group.addTask {
-                    let session = LanguageModelSession { instructions }
+                    let session = permissive
+                        ? LanguageModelSession(model: SystemLanguageModel(guardrails: .permissiveContentTransformations), instructions: instructions)
+                        : LanguageModelSession { instructions }
                     return try await session.respond(to: trimmed).content
                 }
                 group.addTask {
