@@ -1034,7 +1034,6 @@ struct BuilderView: View {
     private func homeFace(_ k: CGFloat = 1, compact: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: (shortScreen ? 12 : 16) * k) {
             brandHero(k)
-            askMatches
             readyNow
             if let b = builtIn { builtInCard(b) }
             if let r = setReminder { reminderCard(r) }
@@ -1066,26 +1065,6 @@ struct BuilderView: View {
                 Spacer(minLength: 0)
             }
             sayField(onBrand: true)
-        }
-    }
-
-    /// While words are typed or said: the tools that already do it, so the box finds any tool, not only builds new ones.
-    @ViewBuilder private var askMatches: some View {
-        let q = ask.trimmingCharacters(in: .whitespacesAndNewlines)
-        if q.count >= 3, !planning, builtIn == nil {
-            let hits = Array(searchTools(q).prefix(3))
-            if !hits.isEmpty {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(L("Tools that do this")).font(HandyFont.micro.weight(.semibold)).foregroundStyle(HandyColor.textSecondary)
-                    ForEach(hits) { t in
-                        Button { NotificationCenter.default.post(name: .openTool, object: t.id, userInfo: ["from": "builder"]); ask = "" } label: {
-                            ActionRow(icon: t.icon, tint: Color(hex: HomeShelves.shelf(of: t.id)?.hex ?? 0x7B5CFF), art: ToolArt.image(t.id),
-                                      title: L(HomeShelves.jobName(t.id) ?? t.name), line: L(t.blurb))
-                        }
-                        .buttonStyle(.plain).accessibilityIdentifier("ask-match-\(t.id)")
-                    }
-                }
-            }
         }
     }
 
@@ -1652,30 +1631,55 @@ struct BuilderView: View {
         }
     }
 
-    /// While the person types: the tools and ready-made tools that already do it, one tap away — before anything is built.
+    /// While the person types: the built-in and ready-made tools that already do it, one tap away, in one list
+    /// ranked by meaning (10 Dec, Manan: vague words and typos must still find the right tool; one list, no repeats,
+    /// big enough to read).
     @ViewBuilder private var readyNow: some View {
         let q = ask.trimmingCharacters(in: .whitespacesAndNewlines)
-        if q.count >= 3, builtIn == nil {
+        if q.count >= 3, builtIn == nil, !planning {
             let named = ReadyNow.kinds(in: q)
-            let tools = Array(searchTools(q).filter { ReadyNow.fits(tool: $0.id, kinds: named) }.prefix(2))
-            let flows = Array(BuilderView.searchChains(q, in: mine + ChainTemplates.listed)
-                .filter { ReadyNow.fits(start: $0.steps.first?.block.takes, kinds: named) }.prefix(2))
-            if !tools.isEmpty || !flows.isEmpty {
-                VStack(alignment: .leading, spacing: 6) {
-                    SectionLabel(text: "Ready now", icon: "bolt.fill")
-                    ForEach(tools) { t in
-                        Button { NotificationCenter.default.post(name: .openTool, object: t.id, userInfo: ["from": "builder"]) } label: {
-                            readyRow(ToolIconBadge(id: t.id, symbol: t.icon, size: 32), L(t.name), L(t.blurb))
-                        }.buttonStyle(.plain).accessibilityIdentifier("ready-tool-\(t.id)")
-                    }
-                    ForEach(flows) { c in
-                        Button { running = c } label: {
-                            readyRow(BlockBadge(block: Guide.keyBlock(c, kind: c.steps.first?.block.takes ?? .image), size: 32), c.name, c.about)
-                        }.buttonStyle(.plain).accessibilityIdentifier("ready-flow-\(c.id)")
+            let flows = ChainSame.unique(mine + ChainTemplates.listed)
+            let hits = BuilderView.meaningHits(q, flows: flows).filter { h in
+                h.kind == .tool ? ReadyNow.fits(tool: h.id, kinds: named)
+                    : ReadyNow.fits(start: flows.first { $0.id == h.id }?.steps.first?.block.takes, kinds: named)
+            }.prefix(4)
+            if !hits.isEmpty {
+                VStack(alignment: .leading, spacing: 8) {
+                    SectionLabel(text: "Tools that do this", icon: "bolt.fill")
+                    ForEach(Array(hits), id: \.id) { h in
+                        if h.kind == .tool, let t = TOOLS.first(where: { $0.id == h.id }) {
+                            Button { NotificationCenter.default.post(name: .openTool, object: t.id, userInfo: ["from": "builder"]); ask = "" } label: {
+                                ActionRow(icon: t.icon, tint: Color(hex: HomeShelves.shelf(of: t.id)?.hex ?? 0x7B5CFF), art: ToolArt.image(t.id),
+                                          title: L(HomeShelves.jobName(t.id) ?? t.name), line: L(t.blurb))
+                            }.buttonStyle(.plain).accessibilityIdentifier("ready-tool-\(t.id)")
+                        } else if let c = flows.first(where: { $0.id == h.id }) {
+                            Button { running = c } label: {
+                                ActionRow(icon: c.steps.first?.block.icon ?? "wand.and.stars", tint: HandyColor.accent, title: L(c.name), line: L(c.about))
+                            }.buttonStyle(.plain).accessibilityIdentifier("ready-flow-\(c.id)")
+                        }
                     }
                 }
             }
         }
+    }
+
+    /// Built-in tools and ready-made/saved tools, ranked by what the words mean. One result per job: when a tool and a
+    /// ready-made tool share a name, the tool is kept.
+    @MainActor static func meaningHits(_ q: String, flows: [Chain]) -> [MeaningSearch.Hit] {
+        let toolDocs = TOOLS.map { t in
+            MeaningSearch.Doc(id: t.id, kind: .tool, title: (HomeShelves.jobName(t.id) ?? t.name) + " " + t.name, body: t.blurb, keywords: t.keywords)
+        }
+        let flowDocs = flows.map { c in
+            MeaningSearch.Doc(id: c.id, kind: .flow, title: c.name, body: c.about + " " + c.steps.map { $0.block.title + " " + $0.block.does }.joined(separator: " "), keywords: [])
+        }
+        let hits = MeaningSearch.rank(q, docs: toolDocs + flowDocs, synonyms: { SearchSynonyms.expand($0) }, related: { MeaningSearch.related($0) })
+        var seen: Set<String> = [], out: [MeaningSearch.Hit] = []
+        for h in hits {
+            let name = (h.kind == .tool ? (TOOLS.first { $0.id == h.id }.map { HomeShelves.jobName($0.id) ?? $0.name } ?? h.id)
+                                        : (flows.first { $0.id == h.id }?.name ?? h.id)).lowercased()
+            if seen.insert(name).inserted { out.append(h) }
+        }
+        return out
     }
 
     private func readyRow<M: View>(_ mark: M, _ title: String, _ sub: String) -> some View {

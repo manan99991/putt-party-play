@@ -1064,7 +1064,7 @@ enum ChainTemplates {
         Chain(id: "sign-to-english", name: "Translate a sign or menu into English", steps: [ChainStep(block: .readText), ChainStep(block: .translate, settings: ["to": "en"])]),
         Chain(id: "page-to-pdf", name: "Save a web page as a clean PDF", steps: [ChainStep(block: .pageText), ChainStep(block: .textPdf)]),
         Chain(id: "page-summary", name: "Sum up a web page in 3 sentences", steps: [ChainStep(block: .pageText), ChainStep(block: .summarize, settings: ["sentences": "3"])]),
-        Chain(id: "listen-later", name: "Turn text into an audio file", steps: [ChainStep(block: .readAloud)]),
+        Chain(id: "listen-later", name: "Read it aloud, listen later", steps: [ChainStep(block: .readAloud)], blurb: "Reads any text, page or PDF aloud and saves it as audio to play later."),
         Chain(id: "pdf-email", name: "Shrink a PDF under 5 MB and email it", steps: [ChainStep(block: .pdfShrink, settings: ["mb": "5"])], finish: ChainFinish(kind: .mail, to: "")),
         Chain(id: "pdf-join", name: "Join PDFs into one", steps: [ChainStep(block: .pdfPages, settings: ["pages": ""])], combine: true),
         Chain(id: "pdf-first-page", name: "Keep just the first page of a PDF", steps: [ChainStep(block: .pdfPages, settings: ["pages": "1"])]),

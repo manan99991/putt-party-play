@@ -283,7 +283,7 @@ enum SearchSynonyms {
         ["sleep", "rest", "noise", "white noise", "relax", "snore", "night", "focus", "calm"],
         ["caption", "captions", "subtitle", "subtitles", "hearing", "deaf"],
         ["scam", "spam", "phishing", "fraud", "suspicious", "shield", "safe"],
-        ["read", "aloud", "speak", "tts", "narrate", "listen", "spoken"],
+        ["read", "aloud", "speak", "tts", "narrate", "listen", "spoken", "read out", "out loud", "say it", "hear"],
         ["metadata", "exif", "privacy", "strip", "redact", "scrub", "blur", "censor"],
         ["vault", "lock", "secure", "private", "hidden", "safe", "face id", "passcode"],
         ["enhance", "upscale", "sharpen", "denoise", "improve", "fix", "quality", "restore"],
@@ -304,7 +304,30 @@ enum SearchSynonyms {
 
 /// Google-style ranked search across every tool: best matches first, then ok ones. Query tokens are
 /// expanded through SearchSynonyms, so related words ("image"→photo, "movie"→video) still find the tool.
+/// Every search box in the app (Home, All tools, Siri) ranks by meaning first (10 Dec): whole words, word families,
+/// typos and words close in meaning. The older letter-match ranking only answers when meaning finds nothing
+/// (a part-typed word like "flas").
 @MainActor func searchTools(_ raw: String) -> [Tool] {
+    let docs = TOOLS.map { t in
+        MeaningSearch.Doc(id: t.id, kind: .tool, title: (HomeShelves.jobName(t.id) ?? t.name) + " " + t.name, body: t.blurb, keywords: t.keywords)
+    }
+    let hits = MeaningSearch.rank(raw, docs: docs, synonyms: { SearchSynonyms.expand($0) }, related: { MeaningSearch.related($0) })
+    let letters = letterSearchTools(raw)
+    if hits.isEmpty { return letters }
+    // Ties go to the letter ranking's order (it knows which tool owns a word best).
+    let order = Dictionary(letters.enumerated().map { ($1.id, $0) }, uniquingKeysWith: { a, _ in a })
+    var ranked = hits.sorted { a, b in
+        a.score != b.score ? a.score > b.score : (order[a.id] ?? Int.max) < (order[b.id] ?? Int.max)
+    }.compactMap { h in TOOLS.first { $0.id == h.id }.map { ($0, h.score) } }
+    // A tool that lives inside a bigger one comes first when it matches nearly as well ("join audio" opens Join).
+    for (i, pair) in ranked.enumerated() {
+        guard let home = pair.0.home, let h = ranked.firstIndex(where: { $0.0.id == home }), h < i, pair.1 >= ranked[h].1 * 0.8 else { continue }
+        ranked.remove(at: i); ranked.insert(pair, at: h)
+    }
+    return ranked.map(\.0)
+}
+
+@MainActor func letterSearchTools(_ raw: String) -> [Tool] {
     let query = raw.lowercased().trimmingCharacters(in: .whitespaces)
     guard !query.isEmpty else { return [] }
     let tokens = query.split(separator: " ").map(String.init).filter { $0.count >= 2 }
