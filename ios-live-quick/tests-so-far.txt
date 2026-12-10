@@ -1,60 +1,26 @@
-Test Case '-[HandyToolsTests.VideoFXTests testMotionNeverShowsAnEdge]' started.
-Test Case '-[HandyToolsTests.VideoFXTests testMotionNeverShowsAnEdge]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.VideoFXTests testWordsArriveAndSettle]' started.
-Test Case '-[HandyToolsTests.VideoFXTests testWordsArriveAndSettle]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.VideoFunTests testABigHeadChangesTheFaceAndNothingFarFromIt]' started.
-Test Case '-[HandyToolsTests.VideoFunTests testABigHeadChangesTheFaceAndNothingFarFromIt]' passed (1.352 seconds).
-Test Case '-[HandyToolsTests.VideoFunTests testRealPeopleGetTheirBackgroundAndFunnyFace]' started.
-Test Case '-[HandyToolsTests.VideoFunTests testRealPeopleGetTheirBackgroundAndFunnyFace]' skipped (0.015 seconds).
-Test Case '-[HandyToolsTests.VideoFunTests testVHSKeepsAllThreeColours]' started.
-Test Case '-[HandyToolsTests.VideoFunTests testVHSKeepsAllThreeColours]' passed (0.180 seconds).
-Test Case '-[HandyToolsTests.VideoGuideTests testEveryJobReadsPlainly]' started.
-Test Case '-[HandyToolsTests.VideoGuideTests testEveryJobReadsPlainly]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.VideoGuideTests testEveryWayHasOneJob]' started.
-Test Case '-[HandyToolsTests.VideoGuideTests testEveryWayHasOneJob]' passed (0.010 seconds).
-Test Case '-[HandyToolsTests.VideoGuideTests testTheHintFitsTheVideo]' started.
-Test Case '-[HandyToolsTests.VideoGuideTests testTheHintFitsTheVideo]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.VideoProTests testAClipComesOutFinishedAtTheSameLength]' started.
-Test Case '-[HandyToolsTests.VideoProTests testAClipComesOutFinishedAtTheSameLength]' passed (3.291 seconds).
-Test Case '-[HandyToolsTests.VideoProTests testAFrameIsLevelledWithoutLeavingTheFrame]' started.
-Test Case '-[HandyToolsTests.VideoProTests testAFrameIsLevelledWithoutLeavingTheFrame]' passed (0.045 seconds).
-Test Case '-[HandyToolsTests.VideoSoundTests testAShortSongIsRepeatedToTheEndOfTheVideo]' started.
-Test Case '-[HandyToolsTests.VideoSoundTests testAShortSongIsRepeatedToTheEndOfTheVideo]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.VideoSoundTests testEveryMusicChoiceHasAShortName]' started.
-Test Case '-[HandyToolsTests.VideoSoundTests testEveryMusicChoiceHasAShortName]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.VideoSoundTests testMusicIsUnderTheWholeVideoAndNoSoundHasNone]' started.
-Test Case '-[HandyToolsTests.VideoSoundTests testMusicIsUnderTheWholeVideoAndNoSoundHasNone]' passed (17.945 seconds).
-Test Case '-[HandyToolsTests.VideoSoundTests testOwnPhotoIsReadForTheBackdrop]' started.
-Test Case '-[HandyToolsTests.VideoSoundTests testOwnPhotoIsReadForTheBackdrop]' passed (0.265 seconds).
-Test Case '-[HandyToolsTests.VideoSoundTests testTheMixSliderIsBothFullInTheMiddle]' started.
-Test Case '-[HandyToolsTests.VideoSoundTests testTheMixSliderIsBothFullInTheMiddle]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.VideoTests testDescribeItUnderstandsVideoJobs]' started.
-Test Case '-[HandyToolsTests.VideoTests testDescribeItUnderstandsVideoJobs]' passed (0.069 seconds).
-Test Case '-[HandyToolsTests.VideoTests testSizeLimitSetting]' started.
-Test Case '-[HandyToolsTests.VideoTests testSizeLimitSetting]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.VideoTests testStepsChainOnlyWhereTheKindsMeet]' started.
-Test Case '-[HandyToolsTests.VideoTests testStepsChainOnlyWhereTheKindsMeet]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.VideoTests testVideoStartersAreValidAndSurviveCopying]' started.
-Test Case '-[HandyToolsTests.VideoTests testVideoStartersAreValidAndSurviveCopying]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.VideoTests testVideoStepsOnlyFitAVideoAndSayWhatTheyGive]' started.
-Test Case '-[HandyToolsTests.VideoTests testVideoStepsOnlyFitAVideoAndSayWhatTheyGive]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.VoiceFXTests testAutoTuneLandsOnNotes]' started.
-Test Case '-[HandyToolsTests.VoiceFXTests testAutoTuneLandsOnNotes]' passed (1.105 seconds).
-Test Case '-[HandyToolsTests.VoiceFXTests testEveryVoiceIsItsOwnSound]' started.
-Test Case '-[HandyToolsTests.VoiceFXTests testEveryVoiceIsItsOwnSound]' passed (3.420 seconds).
-Test Case '-[HandyToolsTests.VoiceFXTests testTheNewVoicesDoWhatTheySay]' started.
-Test Case '-[HandyToolsTests.VoiceFXTests testTheNewVoicesDoWhatTheySay]' passed (1.700 seconds).
-Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' started.
-Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' passed (0.133 seconds).
-Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' started.
-Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' started.
-Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' started.
-Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' started.
-Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.080 seconds).
-Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
-Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.045 seconds).
-Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
-Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.004 seconds).
+2026-12-10 22:21:51.655740+0000 HandyTools[4488:20845] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNMetadataProviderErrorDomain Code=9004 "No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit" UserInfo={NSLocalizedDescription=No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit}
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' passed (12.287 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (2.410 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.186 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (54.475 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (53.708 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (31.786 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (24.059 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (19.775 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (22.236 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (31.913 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (62.073 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (27.719 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
