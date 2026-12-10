@@ -62,6 +62,10 @@ struct MileageView: View {
             Text(String(format: L("At the IRS standard rate for %d: %@ a business mile. An estimate, not tax advice — your accountant decides what you can claim."),
                         r.year, String(format: "$%.3f", r.rate)))
                 .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+            if Mileage.changedMidYear(r.year) {
+                Text(L("The rate went up on 1 July; drives before then count at the earlier rate."))
+                    .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+            }
         }
         .cardStyle()
     }

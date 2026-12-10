@@ -30,16 +30,29 @@ enum Mileage {
         var counted: Double { Mileage.round1(roundTrip ? miles * 2 : miles) }
     }
 
-    /// IRS standard mileage rates in dollars a mile (irs.gov, IR-2025-128: 2026 business 72.5¢, medical 20.5¢, charity
-    /// 14¢; 2025 business 70¢, medical 21¢, charity 14¢). A year not listed uses the newest one we know, said as such.
-    static let rates: [Int: [Purpose: Double]] = [
-        2025: [.business: 0.70, .medical: 0.21, .charity: 0.14],
-        2026: [.business: 0.725, .medical: 0.205, .charity: 0.14],
+    /// IRS standard mileage rates in dollars a mile, from the day each applies (irs.gov): 2025 business 70¢, medical 21¢;
+    /// 2026 business 72.5¢, medical 20.5¢ (IR-2025-128), raised from 1 July 2026 to 76¢ and 23.5¢ (mid-year change for fuel
+    /// prices, Internal Revenue Bulletin 2026-29). Charity is 14¢ by law. A date after the newest known uses the newest.
+    static let periods: [(from: DateComponents, rates: [Purpose: Double])] = [
+        (DateComponents(year: 2025, month: 1, day: 1), [.business: 0.70, .medical: 0.21, .charity: 0.14]),
+        (DateComponents(year: 2026, month: 1, day: 1), [.business: 0.725, .medical: 0.205, .charity: 0.14]),
+        (DateComponents(year: 2026, month: 7, day: 1), [.business: 0.76, .medical: 0.235, .charity: 0.14]),
     ]
-    static func rate(_ p: Purpose, year: Int) -> (rate: Double, year: Int) {
-        let y = rates[year] != nil ? year : (rates.keys.filter { $0 <= year }.max() ?? rates.keys.max()!)
-        return (rates[y]?[p] ?? 0, y)
+    /// The rate for a drive on `date`.
+    static func rate(_ p: Purpose, on date: Date, cal: Calendar = Calendar(identifier: .gregorian)) -> Double {
+        let ymd = cal.dateComponents([.year, .month, .day], from: date)
+        let key = (ymd.year ?? 0) * 10000 + (ymd.month ?? 0) * 100 + (ymd.day ?? 0)
+        let period = periods.last { ($0.from.year! * 10000 + $0.from.month! * 100 + $0.from.day!) <= key } ?? periods[0]
+        return period.rates[p] ?? 0
     }
+    /// The rate in force at the end of `year` (the newest one we know for that year), and the year it's from.
+    static func rate(_ p: Purpose, year: Int) -> (rate: Double, year: Int) {
+        let known = periods.map { $0.from.year! }
+        let y = known.contains(year) ? year : (known.filter { $0 <= year }.max() ?? known.max()!)
+        return (periods.last { $0.from.year! == y }?.rates[p] ?? 0, y)
+    }
+    /// True when the rate changed during `year` (2026: 1 July), so drives before then are counted at the earlier rate.
+    static func changedMidYear(_ year: Int) -> Bool { periods.contains { $0.from.year == year && ($0.from.month ?? 1) > 1 } }
 
     static func round1(_ v: Double) -> Double { (v * 10).rounded() / 10 }
     static func round2(_ v: Double) -> Double { (v * 100).rounded() / 100 }
@@ -57,7 +70,7 @@ enum Mileage {
         for trip in trips where cal.isDate(trip.date, equalTo: day, toGranularity: period) {
             t.trips += 1
             t.miles[trip.purpose, default: 0] = round1(t.miles[trip.purpose, default: 0] + trip.counted)
-            t.estimate += trip.counted * rate(trip.purpose, year: cal.component(.year, from: trip.date)).rate
+            t.estimate += trip.counted * rate(trip.purpose, on: trip.date, cal: cal)
         }
         t.estimate = round2(t.estimate)
         return t
@@ -80,7 +93,7 @@ enum Mileage {
         var rows = ["Date,From,To,Purpose,Why,Round trip,Miles,Rate ($/mile),Estimate ($)"]
         var miles = 0.0, est = 0.0
         for t in trips.sorted(by: { $0.date < $1.date }) {
-            let r = rate(t.purpose, year: Calendar(identifier: .gregorian).component(.year, from: t.date)).rate
+            let r = rate(t.purpose, on: t.date)
             let e = round2(t.counted * r)
             miles += t.counted; est += e
             rows.append([df.string(from: t.date), cell(t.from), cell(t.to), t.purpose.title, cell(t.why), t.roundTrip ? "Yes" : "No",

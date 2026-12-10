@@ -62478,5 +62478,15 @@
   "ja": "ラベルから入力しました。保存する前に各行をボトルと照らし合わせてください。",
   "pt": "Preenchido a partir do rótulo — confira cada linha com o frasco antes de salvar.",
   "zh": "已根据标签填写——保存前请逐行与药瓶核对。"
+ },
+ "The rate went up on 1 July; drives before then count at the earlier rate.": {
+  "de": "Der Satz wurde am 1. Juli erhöht; Fahrten davor zählen zum früheren Satz.",
+  "es": "La tarifa subió el 1 de julio; los trayectos anteriores cuentan con la tarifa anterior.",
+  "fr": "Le taux a augmenté le 1er juillet ; les trajets antérieurs comptent à l’ancien taux.",
+  "hi": "दर 1 जुलाई को बढ़ी; उससे पहले की यात्राएँ पुरानी दर से गिनी जाती हैं।",
+  "it": "La tariffa è aumentata il 1° luglio; i viaggi precedenti contano alla tariffa precedente.",
+  "ja": "7月1日に単価が上がりました。それ以前の移動は以前の単価で計算します。",
+  "pt": "A taxa subiu em 1 de julho; as viagens anteriores contam pela taxa anterior.",
+  "zh": "费率已于 7 月 1 日上调；此前的行程按原费率计算。"
  }
 }

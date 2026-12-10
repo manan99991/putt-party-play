@@ -10,10 +10,16 @@ final class BusinessBooksTests: XCTestCase {
     private func day(_ s: String) -> Date { ISO8601DateFormatter().date(from: s + "T12:00:00Z")! }
 
     func testIRSRates() {
-        XCTAssertEqual(Mileage.rate(.business, year: 2026).rate, 0.725)
-        XCTAssertEqual(Mileage.rate(.medical, year: 2026).rate, 0.205)
-        XCTAssertEqual(Mileage.rate(.charity, year: 2026).rate, 0.14)
-        XCTAssertEqual(Mileage.rate(.business, year: 2025).rate, 0.70)
+        // 2026 changed mid-year: 72.5¢ / 20.5¢ to the end of June, 76¢ / 23.5¢ from 1 July (charity stays 14¢).
+        XCTAssertEqual(Mileage.rate(.business, on: day("2026-03-15"), cal: cal), 0.725)
+        XCTAssertEqual(Mileage.rate(.business, on: day("2026-06-30"), cal: cal), 0.725)
+        XCTAssertEqual(Mileage.rate(.business, on: day("2026-07-01"), cal: cal), 0.76)
+        XCTAssertEqual(Mileage.rate(.medical, on: day("2026-05-01"), cal: cal), 0.205)
+        XCTAssertEqual(Mileage.rate(.medical, on: day("2026-11-01"), cal: cal), 0.235)
+        XCTAssertEqual(Mileage.rate(.charity, on: day("2026-11-01"), cal: cal), 0.14)
+        XCTAssertEqual(Mileage.rate(.business, on: day("2025-08-01"), cal: cal), 0.70)
+        XCTAssertEqual(Mileage.rate(.business, year: 2026).rate, 0.76, "the year's rate is the one in force now")
+        XCTAssertTrue(Mileage.changedMidYear(2026)); XCTAssertFalse(Mileage.changedMidYear(2025))
         let later = Mileage.rate(.business, year: 2027)
         XCTAssertEqual(later.year, 2026, "a year we don't know yet uses the newest published rate, and says which year")
     }
@@ -31,7 +37,7 @@ final class BusinessBooksTests: XCTestCase {
         let yr = Mileage.totals(trips, in: .year, of: day("2026-11-24"), cal: cal)
         XCTAssertEqual(yr.trips, 3)
         XCTAssertEqual(yr.miles[.medical], 5)
-        XCTAssertEqual(yr.estimate, 0.725 * 20 + 0.725 * 7.3 + 0.205 * 5, accuracy: 0.02)
+        XCTAssertEqual(yr.estimate, 0.76 * 20 + 0.76 * 7.3 + 0.235 * 5, accuracy: 0.02, "autumn 2026 drives count at the July rate")
     }
 
     func testUsualTripsComeFirst() {
