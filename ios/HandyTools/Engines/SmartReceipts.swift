@@ -203,7 +203,7 @@ enum SmartReceipts {
             guard let img = await PhotoFinder.image(a, side: 3000) else { continue }
             let text = await Task.detached(priority: .userInitiated) { ChainText.documentText(img) }.value
             guard DataGrab.looksLikeReceipt(text) else { continue }
-            let r = DataGrab.receipt(text)
+            let r = await ReceiptAI.read(text)
             guard r.total != nil || !r.lines.isEmpty else { continue }
             var e = Entry(id: a.localIdentifier, from: seen.screenshot ? "Screenshot" : "Photo", taken: a.creationDate ?? window.end, receipt: r)
             e.readKeeping(text)
@@ -257,18 +257,19 @@ enum SmartReceipts {
             pages.append(t)
         }
         let name = url.lastPathComponent
-        let each = pages.enumerated().compactMap { i, t -> Entry? in
-            guard DataGrab.looksLikeReceipt(t) else { return nil }
-            let r = DataGrab.receipt(t)
-            guard r.total != nil else { return nil }
+        var each: [Entry] = []
+        for (i, t) in pages.enumerated() {
+            guard DataGrab.looksLikeReceipt(t) else { continue }
+            let r = await ReceiptAI.read(t)
+            guard r.total != nil else { continue }
             var e = Entry(id: url.path + "#\(i)", from: "PDF: \(name)" + (pages.count > 1 ? " p\(i + 1)" : ""), taken: taken, receipt: r)
             e.readKeeping(t)
-            return e
+            each.append(e)
         }
         if !each.isEmpty { return each }
         let whole = pages.joined(separator: "\n")
         guard DataGrab.looksLikeReceipt(whole) else { return [] }
-        let r = DataGrab.receipt(whole)
+        let r = await ReceiptAI.read(whole)
         guard r.total != nil || !r.lines.isEmpty else { return [] }
         var e = Entry(id: url.path, from: "PDF: \(name)", taken: taken, receipt: r)
         e.readKeeping(whole)

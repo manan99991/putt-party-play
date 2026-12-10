@@ -672,7 +672,7 @@ enum ChainRunner {
             return text.isEmpty ? .failure(.nothingFound(b)) : .success(.text(text))
 
         case (.pullReceipt, .text(let t)):
-            let r = DataGrab.receipt(t)
+            let r = await ReceiptAI.read(t)
             guard r.total != nil || !r.items.isEmpty else { return .failure(.nothingFound(b)) }
             let csv = DataGrab.receiptCSV(r)
             DataGrab.remember(csv, r)
@@ -823,7 +823,7 @@ enum ChainRunner {
             return .success(.image(img))
 
         case (.expenseRow, .text(let t)):
-            let r = DataGrab.receipt(t)
+            let r = await ReceiptAI.read(t)
             // Only a receipt becomes an expense: a total AND what a receipt looks like (several amounts, a total or
             // tax or payment line). A whiteboard, an app screen or a parcel note is never written into the sheet.
             guard r.total != nil, DataGrab.looksLikeReceipt(t) else {
@@ -856,7 +856,7 @@ enum ChainRunner {
 
         case (.returnBy, .text(let t)):
             // The last day to take it back, counted from the date on the receipt (today if it shows none), as a calendar entry.
-            let r = DataGrab.receipt(t)
+            let r = await ReceiptAI.read(t)
             guard r.total != nil || !r.items.isEmpty || r.date != nil else { return .failure(.nothingFound(b)) }
             let days = ChainText.returnDays(step.settings["days"])
             let due = ChainText.returnDeadline(purchased: r.date, days: days)

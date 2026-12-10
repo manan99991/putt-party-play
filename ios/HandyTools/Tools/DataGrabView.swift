@@ -86,7 +86,11 @@ struct DataGrabView: View {
         aiText = ""
         if detect { autoKind = DataGrab.detect(text); kind = autoKind == .text ? .table : autoKind }
         switch kind {
-        case .receipt: receipt = DataGrab.receipt(text)
+        case .receipt:
+            receipt = DataGrab.receipt(text)
+            // The on-device AI's reading lands a moment later where the phone has it (grounded in the printed numbers).
+            let t = text
+            Task { @MainActor in let smart = await ReceiptAI.read(t); if text == t { receipt = smart } }
         case .card: card = DataGrab.card(text)
         case .event: event = DataGrab.event(text, heights: DataGrab.heights(for: text))
         default: break

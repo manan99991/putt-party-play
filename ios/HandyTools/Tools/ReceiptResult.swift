@@ -13,8 +13,12 @@ struct ReceiptResult: View {
     @State private var override = false
     @State private var dateTouched = false
 
-    init(receipt: DataGrab.Receipt, photo: UIImage?) {
+    /// The receipt's text, when the on-device AI should take a second, smarter read (grounded in the printed numbers).
+    private let refineText: String?
+
+    init(receipt: DataGrab.Receipt, photo: UIImage?, refineFrom text: String? = nil) {
         self.photo = photo
+        self.refineText = text
         _r = State(initialValue: receipt)
         _totalText = State(initialValue: receipt.total.map { String(format: "%.2f", $0) } ?? "")
     }
@@ -26,6 +30,17 @@ struct ReceiptResult: View {
     }
 
     var body: some View {
+        content.task(id: refineText) {
+            guard let t = refineText, AIEngine.isAvailable else { return }
+            let smart = await ReceiptAI.read(t)
+            // Never overwrite something the person already corrected by hand.
+            guard !override, !dateTouched, !kept else { return }
+            r = smart
+            totalText = smart.total.map { String(format: "%.2f", $0) } ?? totalText
+        }
+    }
+
+    @ViewBuilder private var content: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
             card
             if let warn = DataGrab.entryProblems(r).block {

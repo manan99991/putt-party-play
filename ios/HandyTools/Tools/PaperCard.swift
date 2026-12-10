@@ -54,7 +54,7 @@ struct PaperCard: View {
         case .schedule, .calendar, .lists:
             if let photo { BoardReview(photo: photo) } else { textBox }
         case .receipt:
-            ReceiptResult(receipt: DataGrab.receipt(read.text), photo: photo)
+            ReceiptResult(receipt: DataGrab.receipt(read.text), photo: photo, refineFrom: read.text)
         case .poster:
             let e = DataGrab.event(read.text)
             EventCard(event: ICSParse.Event(title: e.title, start: e.start, end: e.end, location: e.location, notes: e.notes, url: e.url.isEmpty ? nil : e.url), primary: true)
