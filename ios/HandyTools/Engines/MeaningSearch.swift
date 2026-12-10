@@ -117,7 +117,7 @@ enum MeaningSearch {
             let coverage = Double(matched) / Double(forms.count)
             // Most words must be answered once the query is longer than one word.
             if forms.count >= 2, coverage < 0.5 { continue }
-            var score = total * coverage * coverage
+            var score = total * coverage
             if q.count >= 2 {
                 if p.titleLine.contains(phrase) { score += 6 } else if p.keyLines.contains(where: { $0.contains(phrase) }) { score += 4.5 }
             }
@@ -127,7 +127,7 @@ enum MeaningSearch {
         let sorted = hits.sorted { $0.score != $1.score ? $0.score > $1.score : $0.id < $1.id }
         // Only real answers: a result far weaker than the best one is noise, not a suggestion.
         guard let top = sorted.first?.score else { return [] }
-        return sorted.filter { $0.score >= max(1.5, top * 0.35) }
+        return sorted.filter { $0.score >= max(1.0, top * 0.35) }
     }
 
     // MARK: on the phone

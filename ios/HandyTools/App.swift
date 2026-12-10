@@ -314,6 +314,11 @@ enum SearchSynonyms {
     let hits = MeaningSearch.rank(raw, docs: docs, synonyms: { SearchSynonyms.expand($0) }, related: { MeaningSearch.related($0) })
     let letters = letterSearchTools(raw)
     if hits.isEmpty { return letters }
+    // One plain word ("pdf", "hum"): the letter ranking is tuned tool by tool, so it leads and meaning adds the rest.
+    if MeaningSearch.core(raw).count <= 1, !letters.isEmpty {
+        let more = hits.compactMap { h in TOOLS.first { $0.id == h.id } }.filter { t in !letters.contains { $0.id == t.id } }
+        return letters + more
+    }
     // Ties go to the letter ranking's order (it knows which tool owns a word best).
     let order = Dictionary(letters.enumerated().map { ($1.id, $0) }, uniquingKeysWith: { a, _ in a })
     var ranked = hits.sorted { a, b in

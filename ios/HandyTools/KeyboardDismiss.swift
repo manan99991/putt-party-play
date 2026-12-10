@@ -13,6 +13,8 @@ final class KeyboardDismiss: NSObject, UIGestureRecognizerDelegate {
     static let shared = KeyboardDismiss()
     private var started = false
     private let marker = "tenzy.keyboard.dismiss"
+    /// Only while the keyboard is up does the tap do anything, so it never touches other screens' gestures (camera).
+    private var keyboardUp = false
 
     @objc private func dismiss() {
         UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
@@ -23,6 +25,8 @@ final class KeyboardDismiss: NSObject, UIGestureRecognizerDelegate {
         guard !started else { return }
         started = true
         let nc = NotificationCenter.default
+        nc.addObserver(forName: UIResponder.keyboardWillShowNotification, object: nil, queue: .main) { _ in MainActor.assumeIsolated { KeyboardDismiss.shared.keyboardUp = true } }
+        nc.addObserver(forName: UIResponder.keyboardDidHideNotification, object: nil, queue: .main) { _ in MainActor.assumeIsolated { KeyboardDismiss.shared.keyboardUp = false } }
         for name in [UIScene.didActivateNotification, UIWindow.didBecomeKeyNotification, UIResponder.keyboardWillShowNotification] {
             nc.addObserver(forName: name, object: nil, queue: .main) { _ in MainActor.assumeIsolated { KeyboardDismiss.shared.attachAll() } }
         }
@@ -49,6 +53,7 @@ final class KeyboardDismiss: NSObject, UIGestureRecognizerDelegate {
     /// Not for taps on something you type into: those place the cursor instead.
     nonisolated func gestureRecognizer(_ g: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
         MainActor.assumeIsolated {
+            guard KeyboardDismiss.shared.keyboardUp else { return false }
             var v = touch.view
             while let cur = v {
                 if cur is UITextField || cur is UITextView || cur is UISearchBar { return false }
