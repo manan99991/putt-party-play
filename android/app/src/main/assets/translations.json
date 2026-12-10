@@ -25268,5 +25268,35 @@
   "ja": "水準器とコンパス",
   "pt": "Nível e bússola",
   "zh": "水平仪和指南针"
+ },
+ "Found": {
+  "de": "Gefunden:",
+  "es": "Encontrados:",
+  "fr": "Trouvés :",
+  "hi": "मिले:",
+  "it": "Trovati:",
+  "ja": "見つかった数:",
+  "pt": "Encontrados:",
+  "zh": "找到"
+ },
+ "Check the numbers below.": {
+  "de": "Prüfe die Zahlen unten.",
+  "es": "Revisa los números abajo.",
+  "fr": "Vérifiez les chiffres ci-dessous.",
+  "hi": "नीचे के अंक जाँच लें।",
+  "it": "Controlla i numeri qui sotto.",
+  "ja": "下の数字を確認してください。",
+  "pt": "Confira os números abaixo.",
+  "zh": "请核对下面的数字。"
+ },
+ "Couldn't read a price and size from that. Try a clearer shot, or type them in below.": {
+  "de": "Daraus ließen sich kein Preis und keine Größe lesen. Versuche ein schärferes Foto oder gib sie unten ein.",
+  "es": "No se pudo leer un precio y un tamaño. Prueba con una foto más nítida o escríbelos abajo.",
+  "fr": "Impossible de lire un prix et une taille. Essayez une photo plus nette ou saisissez-les ci-dessous.",
+  "hi": "इससे कीमत और साइज़ नहीं पढ़ पाए। साफ़ फ़ोटो लें या नीचे लिखें।",
+  "it": "Non sono riuscito a leggere prezzo e formato. Prova una foto più nitida o scrivili qui sotto.",
+  "ja": "価格とサイズを読み取れませんでした。もっと鮮明に撮るか、下に入力してください。",
+  "pt": "Não foi possível ler um preço e tamanho. Tente uma foto mais nítida ou digite abaixo.",
+  "zh": "无法读取价格和规格。请拍得更清楚些，或在下方输入。"
  }
 }

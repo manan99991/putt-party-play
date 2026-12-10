@@ -21,6 +21,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
 import com.handytools.app.ui.ChipRow
 import com.handytools.app.ui.HCard
 import com.handytools.app.ui.HChip
@@ -48,7 +50,7 @@ private class PriceItem {
 
 /** price per base unit (per g / per ml / per each), or null if the inputs aren't usable yet. */
 private fun unitPrice(it: PriceItem): Double? {
-    val p = it.price.replace(",", "").toDoubleOrNull() ?: return null
+    val p = com.handytools.app.tools.builder.PriceDeal.price(it.price) ?: return null
     val q = it.qty.replace(",", "").toDoubleOrNull() ?: return null
     if (p <= 0 || q <= 0) return null
     val u = UNITS[it.unit]
@@ -70,7 +72,48 @@ private fun displayUnit(it: PriceItem, upb: Double): String = when (UNITS[it.uni
 fun PriceCheckToolScreen() {
     val items = remember { mutableStateListOf(PriceItem(), PriceItem()) }
 
+    // Snap the shelf or a listing: prices and sizes read on the phone (PriceDeal — the iPhone's rules: unit prices skipped,
+    // "2 for $5" per item, multipacks totalled) and dropped into the options below to check.
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    var scanNote by remember { mutableStateOf<String?>(null) }
+    var scanning by remember { mutableStateOf(false) }
+    fun useShelf(uri: android.net.Uri?) {
+        if (uri == null) return
+        scanning = true; scanNote = null
+        scope.launch {
+            val text = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                runCatching {
+                    val bmp = com.handytools.app.SafeBitmap.decode(ctx, uri) ?: return@runCatching null
+                    com.google.mlkit.vision.text.TextRecognition.getClient(com.google.mlkit.vision.text.latin.TextRecognizerOptions.DEFAULT_OPTIONS)
+                        .process(com.google.mlkit.vision.common.InputImage.fromBitmap(bmp, 0)).await().text
+                }.getOrNull()
+            }
+            scanning = false
+            val found = text?.let { com.handytools.app.tools.builder.PriceDeal.extract(it) } ?: emptyList()
+            if (found.isEmpty()) { scanNote = com.handytools.app.I18n.t("Couldn't read a price and size from that. Try a clearer shot, or type them in below."); return@launch }
+            items.clear()
+            found.take(4).forEach { (name, price, size) ->
+                val item = PriceItem(); item.name = name; item.price = price
+                val parts = size.split(" ")
+                item.qty = parts.firstOrNull() ?: ""
+                item.unit = UNITS.indexOfFirst { it.label.equals(parts.getOrNull(1) ?: "", ignoreCase = true) || (parts.getOrNull(1) == "ct" && it.label == "each") }.coerceAtLeast(0)
+                items.add(item)
+            }
+            if (items.size < 2) items.add(PriceItem())
+            scanNote = com.handytools.app.I18n.t("Found") + " ${found.size}. " + com.handytools.app.I18n.t("Check the numbers below.")
+        }
+    }
+    val shelfPicker = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.GetContent()) { useShelf(it) }
+    val shelfCamera = com.handytools.app.ui.rememberCamera { useShelf(it) }
+
     PowerToolPage("pricecheck") {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            HPrimaryButton(if (scanning) com.handytools.app.I18n.t("Reading prices…") else com.handytools.app.I18n.t("Take a photo"), Modifier.weight(1f), enabled = !scanning) { shelfCamera() }
+            HSecondaryButton(com.handytools.app.I18n.t("From Photos"), Modifier.weight(1f), enabled = !scanning) { shelfPicker.launch("image/*") }
+        }
+        scanNote?.let { NoteText(it) }
+        Spacer(Modifier.height(10.dp))
         // Work out the winner among items that share a measure (weight vs weight, etc).
         val valued = items.mapNotNull { item -> unitPrice(item)?.let { item to it } }
         val byType = valued.groupBy { UNITS[it.first.unit].type }
@@ -103,7 +146,7 @@ fun PriceCheckToolScreen() {
                     OutlinedTextField(item.name, { item.name = it }, modifier = Modifier.fillMaxWidth(), label = { Text(com.handytools.app.I18n.t("Name (optional)")) }, singleLine = true)
                     Spacer(Modifier.height(8.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        OutlinedTextField(item.price, { item.price = it.filter { c -> c.isDigit() || c == '.' } }, modifier = Modifier.weight(1f), label = { Text("Price $") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true)
+                        OutlinedTextField(item.price, { item.price = it.filter { c -> c.isDigit() || c == '.' || c == ',' } }, modifier = Modifier.weight(1f), label = { Text("Price $") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true)
                         OutlinedTextField(item.qty, { item.qty = it.filter { c -> c.isDigit() || c == '.' } }, modifier = Modifier.weight(1f), label = { Text(com.handytools.app.I18n.t("Size")) }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true)
                     }
                     Spacer(Modifier.height(8.dp))
