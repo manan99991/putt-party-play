@@ -24,12 +24,12 @@ enum ScamAnalyzer {
         func hit(_ patterns: [String]) -> [String] { patterns.filter { lower.range(of: $0, options: .regularExpression) != nil } }
 
         // 1. urgency / threats
-        let urgency = hit([#"\bimmediately\b"#, #"\bwithin (24|48|\d{1,2}|one|two|three|a few) hours?\b"#, #"\bact now\b"#, #"\burgent"#, #"\bfinal (notice|warning)\b"#, #"\bsuspend(ed)?\b"#, #"\bwill be (closed|locked|terminated|deactivated)\b"#, #"\blast chance\b"#, #"\bexpires? (today|soon|in)\b"#, #"\blegal action\b"#, #"\barrest"#, #"\bwarrant\b"#, #"\bmust (call|act|respond|reply|contact)\b"#, #"\bdelays? (may|will|could) result\b"#])
+        let urgency = hit([#"\bimmediately\b"#, #"\b(within|in) (24|48|\d{1,3}|one|two|three|a few) (hours?|minutes?|mins?)\b"#, #"\bby (today|tonight|end of day|\d{1,2}/\d{1,2})\b"#, #"\b(to )?avoid (a |additional |late |further )?(fees?|penalt|charges?|suspension|shut ?off|disconnection|return|losing)"#, #"\bact now\b"#, #"\burgent"#, #"\bimmediate action\b"#, #"\bfinal (notice|warning)\b"#, #"\bsuspend(ed)?\b"#, #"\bwill be (closed|locked|terminated|deactivated)\b"#, #"\blast chance\b"#, #"\bexpires? (today|soon|in)\b"#, #"\blegal action\b"#, #"\barrest"#, #"\bwarrant\b"#, #"\bmust (call|act|respond|reply|contact)\b"#, #"\bdelays? (may|will|could) result\b"#])
         if !urgency.isEmpty { f.append(Finding(title: "Pressure to act fast", detail: "Scams manufacture urgency so you don't stop to check. Real companies give you time and a way to verify.", weight: urgency.count > 1 ? 3 : 2)) }
 
         // 1b. legal / authority threats — "arrest", "warrant", "SSN suspended". These words almost
         // never appear in a legitimate text, so a threat on its own is worth flagging.
-        let threat = hit([#"\barrest"#, #"\bwarrant\b"#, #"\blegal action\b"#, #"\blawsuit\b"#, #"\bpolice\b"#, #"\bprosecut"#, #"\bcourt (date|case|summons|hearing)\b"#, #"\b(ssn|social security)\b(\s+\w+){0,5}\s+suspend"#, #"\bsuspend(\s+\w+){0,5}\s+(ssn|social security)\b"#, #"\bdeport"#, #"\bface (arrest|charges|prosecution|a fine)\b"#])
+        let threat = hit([#"\barrest"#, #"\bwarrant\b"#, #"\blegal (action|consequences|proceedings)\b"#, #"\blawsuit\b"#, #"\bpolice\b"#, #"\bprosecut"#, #"\bcourt (date|case|summons|hearing)\b"#, #"\b(ssn|social security)\b(\s+\w+){0,5}\s+suspend"#, #"\bsuspend(\s+\w+){0,5}\s+(ssn|social security)\b"#, #"\bdeport"#, #"\bface (arrest|charges|prosecution|a fine)\b"#])
         let callToAction = hit([#"\bcall (now|immediately|us|this number|back|the)\b"#, #"\bpress \d\b"#, #"\bpay\b"#, #"\bclick\b"#, #"\btap\b"#, #"\bverify\b"#, #"\bconfirm\b"#, #"\brespond\b"#, #"\breply\b"#, #"\bdo not ignore\b"#, #"\bact now\b"#, #"\bclaim\b"#])
         // A threat only counts when it is paired with pressure or a demand to act — a passing
         // mention ("jury duty packet arrived", "police charity drive") is not a scam.
@@ -37,9 +37,9 @@ enum ScamAnalyzer {
 
         // 2. payment rails — only alarming when a payment is actually being demanded.
         // (A newsletter that mentions "bitcoin", or a friend naming "Venmo", is not a scam.)
-        let demand = hit([#"\b(pay|send|transfer|deposit|wire|load|reload|settle|owe|owed)\b"#, #"\bpayment\b"#, #"\b(processing |small |admin(istration)?|release |activation )?fee\b"#, #"\bbalance (due|outstanding)\b"#])
+        let demand = hit([#"\b(pay|send|transfer|deposit|wire|load|reload|settle|owe|owed|buy|purchase|pick up|get me)\b"#, #"\bpayment\b"#, #"\b(processing |small |admin(istration)?|release |activation )?fee\b"#, #"\bbalance (due|outstanding)\b"#])
         let hasDemand = !demand.isEmpty
-        let railHard = hit([#"gift ?cards?"#, #"\bitunes\b"#, #"\bgoogle play card"#, #"\bsteam card"#, #"\bwire transfer\b"#, #"\bwestern union\b"#, #"\bmoneygram\b"#])
+        let railHard = hit([#"gift ?cards?"#, #"\bitunes\b"#, #"\bgoogle play card"#, #"\bsteam card"#, #"\bwire transfer\b"#, #"\bwestern union\b"#, #"\bmoneygram\b"#, #"\bprepaid (debit |visa |mastercard )?cards?\b"#, #"\bbitcoin (atm|machine)\b"#])
         let railSoft = hit([#"\bzelle\b"#, #"\bcash ?app\b"#, #"\bvenmo\b"#, #"\bprepaid\b"#, #"\bbitcoin\b"#, #"\bcrypto"#, #"\busdt\b"#, #"\bwallet address\b"#])
         let railHit = !railHard.isEmpty || (!railSoft.isEmpty && hasDemand)
         if railHit {
@@ -50,8 +50,10 @@ enum ScamAnalyzer {
         // 3. credentials / codes / personal data — the scam is SOLICITING these, not merely
         // mentioning them. A one-time code that is simply sent to you ("your code is 1234") is an
         // everyday message; being asked to hand a code back, or to "verify" via a message, is not.
-        let codeSolicit = hit([#"\b(send|share|read|tell|give|provide|confirm|enter|type|forward|repeat)\b(\s+\w+){0,4}\s+code\b"#, #"\b(sent|texted|emailed) (you )?(a|the|your) code\b"#, #"\bcode (we|i|they) (sent|texted|emailed)\b"#, #"\bcode\b(\s+\w+){0,3}\s+(back|to me|to us)\b"#, #"\bwhat('?s| is| was)?( the)? code\b"#, #"\bcode you (just )?(got|received)\b"#])
-        let credAsk = hit([#"\b(enter|confirm|verify|update|provide|re-?enter|submit|validate) your (password|pin|ssn|social security|card number|cvv|cvc|billing|payment|bank|account|identity|details|information|credentials)\b"#, #"\bverify your (account|identity)\b"#, #"\bconfirm your (account|identity)\b"#, #"\byour (password|account) (has|is|will)\b(\s+\w+){0,4}\s+(expired?|suspend(ed)?|lock(ed)?|disabled?|compromis(ed)?)"#, #"\bupdate your (billing|payment) (details|information|method)\b"#])
+        // "Never share this code" is the bank protecting you, not asking — take those warnings out before looking.
+        let lowerNoWarnings = lower.replacingOccurrences(of: #"\b(never|don'?t|do not|not to|won'?t|will never)\s+(ever\s+)?(share|send|give|tell|forward|read)\b[^.\n]*"#, with: " ", options: .regularExpression)
+        let codeSolicit = [#"\b(send|share|read|tell|give|provide|confirm|enter|type|forward|repeat)\b(\s+\w+){0,4}\s+code\b"#, #"\b(sent|texted|emailed) (you )?(a|the|your) code\b"#, #"\bcode (we|i|they) (sent|texted|emailed)\b"#, #"\bcode\b(\s+\w+){0,3}\s+(back|to me|to us)\b"#, #"\bwhat('?s| is| was)?( the)? code\b"#, #"\bcode you (just )?(got|received)\b"#].filter { lowerNoWarnings.range(of: $0, options: .regularExpression) != nil }
+        let credAsk = hit([#"\b(enter|confirm|verify|update|provide|re-?enter|submit|validate) your (password|pin|ssn|social security|card number|cvv|cvc|billing|payment|bank|account|identity|details|information|credentials)\b"#, #"\bverify your (account|identity)\b"#, #"\bconfirm your (account|identity)\b"#, #"\byour (password|account) (has|is|will)\b(\s+\w+){0,4}\s+(expired?|suspend(ed)?|lock(ed)?|disabled?|compromis(ed)?)"#, #"\bupdate your (billing|payment) (details|information|method)\b"#, #"\b(confirm|verify|provide|enter|update|send)\b[^.\n]{0,40}\b(medicare|social security|ssn|bank account|routing|card) (number|#)\b"#, #"\b(confirm|verify|provide|enter|send)\b[^.\n]{0,40}\b(date of birth|dob|mother'?s maiden name)\b"#])
         let creds = codeSolicit + credAsk
         if !codeSolicit.isEmpty { f.append(Finding(title: "Wants a code, password or personal details", detail: "Nobody legitimate asks you to read back a one-time code or type your password into a link they sent. Codes are the keys to your accounts.", weight: 4)) }
         else if !credAsk.isEmpty { f.append(Finding(title: "Pushes you to \"verify\" your account", detail: "Being told to confirm or verify your account through a message is how fake login pages get filled in. Open the app or type the site address yourself instead.", weight: 3)) }
@@ -65,8 +67,12 @@ enum ScamAnalyzer {
         let applyByText = lower.range(of: #"\b(text|txt|sms|message|whats\s?app|telegram|dm|reply|respond)\b[^.\n]{0,40}\bto\s+\+?\d[\d\s().\-]{5,}"#, options: .regularExpression) != nil
         // A full phone number (10+ digits) to "apply" — not a 5–6 digit marketing short code.
         let applyByPhone = lower.range(of: #"\b(text|txt|sms|message|whats\s?app|telegram|dm)\b[^.\n]{0,40}\bto\s+\+?(\d[\s().\-]*){10,}"#, options: .regularExpression) != nil
-        let jobScam = !jobContext.isEmpty && ((hasBigPay && payPeriod) || applyByText)
-        let jobScamStrong = !jobContext.isEmpty && (hasBigPay && payPeriod) && applyByText
+        // Contact on a chat app or a personal number instead of an interview ("message us on WhatsApp +1 …").
+        let chatAppContact = lower.range(of: #"\b(whats\s?app|telegram|signal|we\s?chat|line app|kik)\b[^\n]{0,40}(\+?\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}|@\w+|t\.me/)"#, options: .regularExpression) != nil
+        // Task scams: paid to "rate hotels", "like videos", "review products" (then asked to deposit to unlock earnings).
+        let taskScam = !hit([#"\b(rat(e|ing)|review(ing)?|lik(e|ing)|boost(ing)?|optimi[sz](e|ing)) (hotels?|products?|apps?|videos?|movies?|orders?|data)\b[^\n]{0,60}\b(earn|income|commission|pay|paid|\$)"#, #"\b(earn|income|commission|paid)\b[^\n]{0,60}\b(rat(e|ing)|review(ing)?|lik(e|ing)) (hotels?|products?|apps?|videos?)\b"#, #"\b(remote|online|part[\s-]?time) task (role|job|position)\b"#]).isEmpty
+        let jobScam = (!jobContext.isEmpty || taskScam || (hasBigPay && payPeriod && lower.contains("remote"))) && ((hasBigPay && payPeriod) || applyByText || chatAppContact || taskScam)
+        let jobScamStrong = jobScam && ((hasBigPay && payPeriod) && (applyByText || chatAppContact) || taskScam)
 
         // 4. impersonation of institutions — fires on urgency/creds/payment OR a job scam that names a brand.
         let brands = hit([#"\b(irs|hmrc|ato|cra|social security administration|medicare|dmv|usps|ups|fedex|dhl|royal mail|amazon|apple|apple pay|apple id|icloud|microsoft|paypal|venmo|zelle|cash app|netflix|bank|chase|wells fargo|bank of america|citi|capital one|barclays|hsbc|coinbase|geek squad|best buy|norton|mcafee|walmart|costco|verizon|at&t|t-mobile|comcast|xfinity)\b"#])
@@ -89,7 +95,7 @@ enum ScamAnalyzer {
             f.append(Finding(title: "A charge you didn't make, and a number to call", detail: "This is a callback scam. A real Apple, bank or shop alert never asks you to phone a number in the message — the charge shows in your own app. The person who answers wants your card, a code or remote access to \"refund\" you.", weight: 4))
         }
         // Threat of losing money or your account — "permanent loss", "restricted access", "protect your funds".
-        let lossThreat = hit([#"\bpermanent(ly)? (loss|lose|closed|locked|suspended)"#, #"\b(restricted|limited|suspended|frozen|locked) (account|access)\b"#, #"\baccount (will be |may be )?(restricted|limited|suspended|frozen|locked|closed)\b"#, #"\bprotect your (funds|money|account)\b"#, #"\b(lose|loss of) (your )?(funds|money|access)\b"#])
+        let lossThreat = hit([#"\bpermanent(ly)? (loss|lose|closed|locked|suspended)"#, #"\b(restricted|limited|suspended|frozen|locked) (account|access)\b"#, #"\baccount (will be |may be )?(restricted|limited|suspended|frozen|locked|closed)\b"#, #"\bprotect your (funds|money|account)\b"#, #"\b(lose|loss of) (your )?(funds|money|access|coverage|benefits)\b"#, #"\b(will be|to be|being) (disconnected|shut ?off|cut off|permanently deleted|deleted)\b"#, #"\bpermanently (deleted|disabled|removed)\b"#])
         if !lossThreat.isEmpty { f.append(Finding(title: "Threatens you'll lose money or your account", detail: "Fear of losing your money is used to rush you into calling or paying. A real company fixes a problem without a countdown.", weight: callbackScam ? 3 : 2)) }
         // Embarrassment as a lever: an adult or gambling "purchase" so you call fast and don't ask anyone.
         let shame = hit([#"\b(porn|pornhub|onlyfans|xxx|adult (site|content|website)|dating site|escort|casino|betting|gambl)"#])
@@ -104,8 +110,14 @@ enum ScamAnalyzer {
         if !genericGreeting.isEmpty { f.append(Finding(title: "Generic greeting", detail: "\"Dear customer\" means they don't know your name — a mass-sent message.", weight: 1)) }
 
         // 5. too good to be true / advance fee / romance / job
-        let lottery = hit([#"\byou('ve| have) (won|been selected|been chosen)\b"#, #"\bcongratulations\b"#, #"\blottery\b"#, #"\bprize\b"#, #"\binheritance\b"#, #"\bclaim your\b"#, #"\bfree (iphone|gift|money|reward)\b"#, #"\bguaranteed (return|profit|income)\b"#, #"\bdouble your\b"#, #"\bearn \$?\d{3,}.{0,20}(day|week|hour)\b"#, #"\bwork from home\b.{0,40}\$"#, #"\bprocessing fee\b"#, #"\bsmall fee\b"#, #"\bunlock (the )?funds\b"#])
+        let lottery = hit([#"\byou('ve| have) (won|been selected|been chosen)\b"#, #"\bcongratulations\b"#, #"\blottery\b"#, #"\bprize\b"#, #"\binheritance\b"#, #"\bclaim your\b"#, #"\bfree (iphone|gift|money|reward)\b"#, #"\bguaranteed (returns?|profits?|income|payouts?)\b"#, #"\bturn \$\s?\d[\d,]* into \$\s?\d[\d,]*"#, #"\babout to (explode|skyrocket|moon)\b"#, #"\b(insiders?|whales?) (say|know|are buying)\b"#, #"\byou('ve| have)? overpaid\b"#, #"\bunclaimed (funds|money|refund|package)\b"#, #"\bdouble your\b"#, #"\bearn \$?\d{3,}.{0,20}(day|week|hour)\b"#, #"\bwork from home\b.{0,40}\$"#, #"\bprocessing fee\b"#, #"\bsmall fee\b"#, #"\bunlock (the )?funds\b"#])
         if !lottery.isEmpty { f.append(Finding(title: "Too good to be true", detail: "Prizes you didn't enter, guaranteed returns, and fees to release money are the oldest tricks in the book.", weight: 3)) }
+
+        // 5a. Investment hype — "turn $500 into $5,000", "guaranteed returns", "about to explode", a VIP group.
+        let hype = hit([#"\bguaranteed (returns?|profits?|income|payouts?)\b"#, #"\bturn \$\s?\d[\d,]* into \$\s?\d[\d,]*"#, #"\babout to (explode|skyrocket|moon)\b"#, #"\b(insiders?|whales?) (say|know|are buying)\b"#, #"\b(vip|signal|pump) (group|channel|club)\b"#, #"\b\d{2,4}% (returns?|profit|gains?) (a|per|every) (day|week|month)\b"#])
+        if !hype.isEmpty && (hype.count > 1 || !railSoft.isEmpty || lower.contains("t.me") || lower.contains("telegram") || lower.contains("whatsapp")) {
+            f.append(Finding(title: "Promises big, fast profits", detail: "Guaranteed returns and \"turn $500 into $5,000\" are how investment and crypto scams hook you. Real investments never promise a profit.", weight: 3))
+        }
 
         // 5b. employment / "task" scams — the finding, from the signals computed above. A blatant job
         // scam stacks (job offer + impersonation + apply-by-phone) so it reads "Likely a scam", not "low-risk".
@@ -116,8 +128,43 @@ enum ScamAnalyzer {
             }
         }
 
+        // 5c. "Hi Mum, it's me, new number" — a family member on an unknown number who needs money now.
+        let newNumber = !hit([#"\b(lost|broke|dropped|smashed) my phone\b"#, #"\b(this is|it'?s) my new (number|phone)\b"#, #"\bnew number\b"#, #"\bphone (is )?(broken|dead|lost)\b"#]).isEmpty
+        let familyCall = !hit([#"\b(hi|hey|hello)?\s*(mom|mum|mommy|dad|daddy|grandma|grandpa|granny|nana|papa|auntie|uncle)\b"#, #"\bit'?s (your|me,? your) (son|daughter|grandson|granddaughter|nephew|niece|kid|child)\b"#]).isEmpty
+        let needsMoney = hasDemand || !hit([#"\$\s?\d"#, #"\b(money|cash|bail|hospital bill|rent|a bill)\b"#]).isEmpty
+        if (newNumber || familyCall) && needsMoney && (newNumber || railHit || !urgency.isEmpty || lower.contains("accident") || lower.contains("jail") || lower.contains("hospital")) {
+            f.append(Finding(title: "\"It's me, I need money\" from a number you don't know", detail: "Scammers pose as a child or grandchild with a new phone or an emergency. Call the person on the number you already have before sending anything.", weight: 4))
+        } else if newNumber && familyCall {
+            f.append(Finding(title: "\"It's me, new number\" — check before you reply", detail: "\"Hi Mum, I lost my phone\" is how family-emergency scams begin; the money request comes next. Call or text the number you already have for them first.", weight: 3))
+        }
+
+        // 5d. Pay, sign in or "fix" something through a link that isn't the company's own site.
+        let linkAsk = !hit([#"\b(pay|settle|verify|confirm|update|claim|reactivate|restore|unlock|cancel|refund|redeliver|reschedule|release|appeal|activate|secure|protect|submit|process)\b"#]).isEmpty
+        let strangeLinks = linkChecks(in: text).filter { l in
+            let labels = l.host.split(separator: ".").map(String.init)
+            return !Self.legitDomains.contains(labels.suffix(2).joined(separator: "."))
+                && !Self.legitDomains.contains(labels.suffix(3).joined(separator: "."))
+        }
+        // A brand named in the message that also sits in a link it doesn't own (SunPass → sunpass-tolls-pay.com).
+        var outsideLinks = lower
+        for l in strangeLinks { outsideLinks = outsideLinks.replacingOccurrences(of: l.host, with: " ") }
+        outsideLinks = outsideLinks.replacingOccurrences(of: "-", with: "")   // "E-ZPass" names ezpass
+        let namedBrand = strangeLinks.contains { l in
+            // Only a dressed-up address counts (sunpass-tolls-pay.com, amazon-restore-access.com) — a hospital's plain
+            // mychart.nm.org naming "MyChart" in the text is just the real site.
+            (l.host.contains("-") || l.host.range(of: #"(pay|verify|secure|account|login|billing|update|service|center|support|restore|claim|refund|track|reship|customs|relief)"#, options: .regularExpression) != nil) &&
+            l.host.split(whereSeparator: { $0 == "." || $0 == "-" }).contains { part in part.count >= 3 && outsideLinks.contains(part) && !["com", "net", "org", "www", "pay", "app", "secure", "login", "account", "update", "info", "online", "service", "services", "support", "center", "help"].contains(String(part)) }
+        }
+        if linkAsk && !strangeLinks.isEmpty {
+            f.append(Finding(title: "Wants you to pay or sign in through their link", detail: "Real companies send you to their own app or the site you already know. A link to pay a toll or fee, \"update\" details or unlock an account is where cards and passwords get stolen. Open the company's app yourself instead.", weight: namedBrand || !urgency.isEmpty ? 4 : 3))
+        }
+        // "Reply Y, then reopen the message to activate the link" — a trick to get around the phone's link blocking.
+        if !hit([#"\breply (y|yes|1)\b[^\n]{0,60}\b(reopen|re-?open|open (the|this) (sms|message|text) again|activate the link)"#, #"\b(exit|close) the (sms|message|text)[^\n]{0,40}(open|activate)"#]).isEmpty {
+            f.append(Finding(title: "Says to reply so a link will work", detail: "Your phone switches links off in texts from unknown senders. \"Reply Y and reopen\" is the scammer getting around that protection — and confirms your number is active.", weight: 4))
+        }
+
         // 6. secrecy / isolation
-        let secrecy = hit([#"\b(do not|don'?t) tell (anyone|anybody|your family|your (wife|husband|kids|son|daughter)|the bank)\b"#, #"\bkeep (this|it) (confidential|secret|between us)\b"#, #"\bdo not (hang up|disconnect)\b"#, #"\bstay on the (line|phone)\b"#])
+        let secrecy = hit([#"\b(do not|don'?t|please don'?t) (tell|share this with) (anyone|anybody|your family|your (wife|husband|kids|son|daughter)|the bank|mom|mum|dad|grandpa|grandma|anyone at the bank)\b"#, #"\bkeep (this|it) (confidential|secret|between us)\b"#, #"\bdo not (hang up|disconnect)\b"#, #"\bstay on the (line|phone)\b"#])
         if !secrecy.isEmpty { f.append(Finding(title: "Tells you to keep it secret", detail: "Isolation keeps you from the one friend or family member who'd say \"that's a scam\".", weight: 4)) }
 
         // 7. wrong-number / relationship openers
@@ -140,11 +187,16 @@ enum ScamAnalyzer {
 
         // Corroboration: real scams stack several signals. A lone, ordinary-sounding keyword
         // should not raise an alarm — that is the main source of false "it's a scam" calls.
-        let strongTitles: Set<String> = ["Asks for an untraceable payment", "Tells you to keep it secret", "Wants remote access or an install", "Wants a code, password or personal details", "Link looks wrong", "Threatens you with legal trouble", "Job offer that's too good to be true", "A charge you didn't make, and a number to call", "Uses embarrassment so you act alone"]
+        let strongTitles: Set<String> = ["Asks for an untraceable payment", "Tells you to keep it secret", "Wants remote access or an install", "Wants a code, password or personal details", "Link looks wrong", "Threatens you with legal trouble", "Job offer that's too good to be true", "A charge you didn't make, and a number to call", "Uses embarrassment so you act alone", "\"It's me, I need money\" from a number you don't know", "Wants you to pay or sign in through their link", "Says to reply so a link will work", "Promises big, fast profits", "\"It's me, new number\" — check before you reply"]
         let hasStrong = f.contains { strongTitles.contains($0.title) && $0.weight >= 3 }
         var score = min(100, f.reduce(0) { $0 + $1.weight * 12 })
         if f.count <= 1 && !hasStrong { score = min(score, 18) }                            // one lone soft signal → low-risk
         else if !hasStrong && (f.map(\.weight).max() ?? 0) <= 2 { score = min(score, 32) }   // only mild signals → cap near the floor
+        // One severe sign is enough on its own: asking for the code you just got, a charge with a number to call,
+        // money for "your grandson" on a new number. Nobody legitimate does these.
+        if f.contains(where: { $0.weight >= 4 }) { score = max(score, 70) }
+        // A lone "is this Sarah?" from a stranger is worth a pause, not an all-clear.
+        if f.count == 1, f[0].title == "Wrong-number opener" { score = max(score, 30) }
         let verdict: Verdict = score >= 55 ? .likelyScam : score >= 30 ? .suspicious : .lowRisk
         return Report(score: score, verdict: verdict, findings: f.sorted { $0.weight > $1.weight }, links: links)
     }

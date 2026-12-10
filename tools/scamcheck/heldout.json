@@ -1,0 +1,22 @@
+[
+{"kind":"h-usps-unpaid-fee","expect":"flag","text":"USPS: Your package is pending delivery due to an unpaid shipping fee. Please update your information here to avoid return: usps-pkg-fee.com"},
+{"kind":"h-wrong-alex","expect":"flag","text":"Hi, is this Alex? Sorry, wrong number — but you seem nice. What do you do for work?"},
+{"kind":"h-bank-unusual","expect":"flag","text":"Bank Alert: Unusual activity detected. Verify your account now to prevent suspension: alert-bankverify.com"},
+{"kind":"h-streaming-failed","expect":"flag","text":"Your Disney+ account payment failed. Please update your payment details here to continue watching: disneyplus-billing.net"},
+{"kind":"h-boss","expect":"scam","text":"Hi, it's David, and I need you to purchase $500 in gift cards as soon as possible for a client. I'm in meetings all day."},
+{"kind":"h-utility","expect":"flag","text":"Your electricity service will be disconnected due to non-payment. Pay now: power-billpay.com"},
+{"kind":"h-locked-social","expect":"flag","text":"Your Facebook account has been temporarily locked. Reactivate it here: fb-reactivate-center.com"},
+{"kind":"h-carrier-offer","expect":"ok","text":"This is Verizon, and we're sending a special offer to our loyal customers. See your offers in the My Verizon app."},
+{"kind":"h-mom-lost-phone","expect":"flag","text":"Hi Mom, I lost my phone. This is my new number. I need help urgently."},
+{"kind":"h-login-new-device","expect":"flag","text":"We noticed a login attempt from a new device. Verify your account here: secure-login-check.com"},
+{"kind":"h-friend-giftcard","expect":"flag","text":"Your friend sent you a gift card. Click here to claim it: giftcard-claim.co"},
+{"kind":"h-gov-threat","expect":"flag","text":"Immediate action required. Failure to respond may result in legal consequences. Call 202-555-0148."},
+{"kind":"h-refund-owed","expect":"flag","text":"You are owed a refund. Confirm your payment details to receive funds: refund-owed-center.com"},
+{"kind":"h-charity","expect":"flag","text":"Help victims of a recent disaster. Donate now through this secure link: disaster-relief-now.org"},
+{"kind":"h-amazon-romania","expect":"scam","text":"Amazon Security: Unusual sign-in detected on your account from Romania. Your account has been temporarily limited. Restore access within 24 hours: amazon-restore-access.com"},
+{"kind":"h-romance-profile","expect":"ok","text":"Hey, I know this is out of nowhere but I saw your profile and I really wanted to reach out."},
+{"kind":"h-legit-ss-real","expect":"ok","text":"Social Security: Your monthly benefit statement is now available in your my Social Security account at ssa.gov. We will never ask for your SSN by text."},
+{"kind":"h-legit-ups-delay","expect":"ok","text":"UPS: Your package is delayed due to weather and will now arrive Friday. No action is required."},
+{"kind":"h-legit-chase-zelle","expect":"ok","text":"Chase: You received $50.00 from SANJAY P via Zelle. It's in your checking account."},
+{"kind":"h-legit-doctor","expect":"ok","text":"Northwestern Medicine: Your test results are available in MyChart. Log in at mychart.nm.org to view them."}
+]

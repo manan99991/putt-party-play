@@ -31,7 +31,7 @@ object ScamAnalyzer {
 
         // 1. urgency / threats
         val urgency = hit(lower, listOf(
-            """\bimmediately\b""", """\bwithin (24|48|\d{1,2}|one|two|three|a few) hours?\b""", """\bmust (call|act|respond|reply|contact)\b""", """\bdelays? (may|will|could) result\b""", """\bact now\b""", """\burgent""",
+            """\bimmediately\b""", """\b(within|in) (24|48|\d{1,3}|one|two|three|a few) (hours?|minutes?|mins?)\b""", """\bby (today|tonight|end of day|\d{1,2}/\d{1,2})\b""", """\b(to )?avoid (a |additional |late |further )?(fees?|penalt|charges?|suspension|shut ?off|disconnection|return|losing)""", """\bimmediate action\b""", """\bmust (call|act|respond|reply|contact)\b""", """\bdelays? (may|will|could) result\b""", """\bact now\b""", """\burgent""",
             """\bfinal (notice|warning)\b""", """\bsuspend(ed)?\b""",
             """\bwill be (closed|locked|terminated|deactivated)\b""", """\blast chance\b""",
             """\bexpires? (today|soon|in)\b""", """\blegal action\b""", """\barrest""", """\bwarrant\b""",
@@ -44,7 +44,7 @@ object ScamAnalyzer {
 
         // 1b. legal / authority threats — only when paired with pressure or a demand to act.
         val threat = hit(lower, listOf(
-            """\barrest""", """\bwarrant\b""", """\blegal action\b""", """\blawsuit\b""", """\bpolice\b""",
+            """\barrest""", """\bwarrant\b""", """\blegal (action|consequences|proceedings)\b""", """\blawsuit\b""", """\bpolice\b""",
             """\bprosecut""", """\bcourt (date|case|summons|hearing)\b""",
             """\b(ssn|social security)\b(\s+\w+){0,5}\s+suspend""",
             """\bsuspend(\s+\w+){0,5}\s+(ssn|social security)\b""", """\bdeport""",
@@ -63,14 +63,14 @@ object ScamAnalyzer {
 
         // 2. payment rails — only alarming when a payment is actually being demanded.
         val demand = hit(lower, listOf(
-            """\b(pay|send|transfer|deposit|wire|load|reload|settle|owe|owed)\b""", """\bpayment\b""",
+            """\b(pay|send|transfer|deposit|wire|load|reload|settle|owe|owed|buy|purchase|pick up|get me)\b""", """\bpayment\b""",
             """\b(processing |small |admin(istration)?|release |activation )?fee\b""",
             """\bbalance (due|outstanding)\b""",
         ))
         val hasDemand = demand.isNotEmpty()
         val railHard = hit(lower, listOf(
             """gift ?cards?""", """\bitunes\b""", """\bgoogle play card""", """\bsteam card""",
-            """\bwire transfer\b""", """\bwestern union\b""", """\bmoneygram\b""",
+            """\bwire transfer\b""", """\bwestern union\b""", """\bmoneygram\b""", """\bprepaid (debit |visa |mastercard )?cards?\b""", """\bbitcoin (atm|machine)\b""",
         ))
         val railSoft = hit(lower, listOf(
             """\bzelle\b""", """\bcash ?app\b""", """\bvenmo\b""", """\bprepaid\b""", """\bbitcoin\b""",
@@ -87,7 +87,9 @@ object ScamAnalyzer {
         }
 
         // 3. credentials / codes / personal data — the scam is SOLICITING these, not mentioning them.
-        val codeSolicit = hit(lower, listOf(
+        // "Never share this code" is the bank protecting you, not asking — take those warnings out before looking.
+        val lowerNoWarnings = lower.replace(Regex("""\b(never|don'?t|do not|not to|won'?t|will never)\s+(ever\s+)?(share|send|give|tell|forward|read)\b[^.\n]*"""), " ")
+        val codeSolicit = hit(lowerNoWarnings, listOf(
             """\b(send|share|read|tell|give|provide|confirm|enter|type|forward|repeat)\b(\s+\w+){0,4}\s+code\b""",
             """\b(sent|texted|emailed) (you )?(a|the|your) code\b""",
             """\bcode (we|i|they) (sent|texted|emailed)\b""",
@@ -101,6 +103,8 @@ object ScamAnalyzer {
             """\bconfirm your (account|identity)\b""",
             """\byour (password|account) (has|is|will)\b(\s+\w+){0,4}\s+(expired?|suspend(ed)?|lock(ed)?|disabled?|compromis(ed)?)""",
             """\bupdate your (billing|payment) (details|information|method)\b""",
+            """\b(confirm|verify|provide|enter|update|send)\b[^.\n]{0,40}\b(medicare|social security|ssn|bank account|routing|card) (number|#)\b""",
+            """\b(confirm|verify|provide|enter|send)\b[^.\n]{0,40}\b(date of birth|dob|mother'?s maiden name)\b""",
         ))
         val creds = codeSolicit + credAsk
         if (codeSolicit.isNotEmpty()) f.add(Finding(
@@ -131,8 +135,16 @@ object ScamAnalyzer {
         val applyByPhone = Regex(
             """\b(text|txt|sms|message|whats\s?app|telegram|dm)\b[^.\n]{0,40}\bto\s+\+?(\d[\s().\-]*){10,}"""
         ).containsMatchIn(lower)
-        val jobScam = jobContext.isNotEmpty() && ((hasBigPay && payPeriod) || applyByText)
-        val jobScamStrong = jobContext.isNotEmpty() && (hasBigPay && payPeriod) && applyByText
+        // Contact on a chat app or a personal number instead of an interview ("message us on WhatsApp +1 …").
+        val chatAppContact = Regex("""\b(whats\s?app|telegram|signal|we\s?chat|line app|kik)\b[^\n]{0,40}(\+?\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}|@\w+|t\.me/)""").containsMatchIn(lower)
+        // Task scams: paid to "rate hotels", "like videos", "review products".
+        val taskScam = hit(lower, listOf(
+            """\b(rat(e|ing)|review(ing)?|lik(e|ing)|boost(ing)?|optimi[sz](e|ing)) (hotels?|products?|apps?|videos?|movies?|orders?|data)\b[^\n]{0,60}\b(earn|income|commission|pay|paid|\${'$'})""",
+            """\b(earn|income|commission|paid)\b[^\n]{0,60}\b(rat(e|ing)|review(ing)?|lik(e|ing)) (hotels?|products?|apps?|videos?)\b""",
+            """\b(remote|online|part[\s-]?time) task (role|job|position)\b""",
+        )).isNotEmpty()
+        val jobScam = (jobContext.isNotEmpty() || taskScam || (hasBigPay && payPeriod && lower.contains("remote"))) && ((hasBigPay && payPeriod) || applyByText || chatAppContact || taskScam)
+        val jobScamStrong = jobScam && (((hasBigPay && payPeriod) && (applyByText || chatAppContact)) || taskScam)
 
         // 4. impersonation of institutions — fires on urgency/creds/payment OR a job scam that names a brand.
         val brands = hit(lower, listOf(
@@ -170,7 +182,8 @@ object ScamAnalyzer {
         val lossThreat = hit(lower, listOf(
             """\bpermanent(ly)? (loss|lose|closed|locked|suspended)""", """\b(restricted|limited|suspended|frozen|locked) (account|access)\b""",
             """\baccount (will be |may be )?(restricted|limited|suspended|frozen|locked|closed)\b""", """\bprotect your (funds|money|account)\b""",
-            """\b(lose|loss of) (your )?(funds|money|access)\b""",
+            """\b(lose|loss of) (your )?(funds|money|access|coverage|benefits)\b""",
+            """\b(will be|to be|being) (disconnected|shut ?off|cut off|permanently deleted|deleted)\b""", """\bpermanently (deleted|disabled|removed)\b""",
         ))
         if (lossThreat.isNotEmpty()) f.add(Finding(
             "Threatens you'll lose money or your account",
@@ -204,7 +217,7 @@ object ScamAnalyzer {
         val lottery = hit(lower, listOf(
             """\byou('ve| have) (won|been selected|been chosen)\b""", """\bcongratulations\b""",
             """\blottery\b""", """\bprize\b""", """\binheritance\b""", """\bclaim your\b""",
-            """\bfree (iphone|gift|money|reward)\b""", """\bguaranteed (return|profit|income)\b""",
+            """\bfree (iphone|gift|money|reward)\b""", """\bguaranteed (returns?|profits?|income|payouts?)\b""", """\byou('ve| have)? overpaid\b""", """\bunclaimed (funds|money|refund|package)\b""",
             """\bdouble your\b""", """\bearn \${'$'}?\d{3,}.{0,20}(day|week|hour)\b""",
             """\bwork from home\b.{0,40}\${'$'}""", """\bprocessing fee\b""", """\bsmall fee\b""",
             """\bunlock (the )?funds\b""",
@@ -232,9 +245,61 @@ object ScamAnalyzer {
             }
         }
 
+        // 5a. Investment hype.
+        val hype = hit(lower, listOf(
+            """\bguaranteed (returns?|profits?|income|payouts?)\b""", """\bturn \${'$'}\s?\d[\d,]* into \${'$'}\s?\d[\d,]*""",
+            """\babout to (explode|skyrocket|moon)\b""", """\b(insiders?|whales?) (say|know|are buying)\b""",
+            """\b(vip|signal|pump) (group|channel|club)\b""", """\b\d{2,4}% (returns?|profit|gains?) (a|per|every) (day|week|month)\b""",
+        ))
+        if (hype.isNotEmpty() && (hype.size > 1 || railSoft.isNotEmpty() || lower.contains("t.me") || lower.contains("telegram") || lower.contains("whatsapp"))) f.add(Finding(
+            "Promises big, fast profits",
+            "Guaranteed returns and \"turn ${'$'}500 into ${'$'}5,000\" are how investment and crypto scams hook you. Real investments never promise a profit.",
+            3,
+        ))
+
+        // 5c. "Hi Mum, it's me, new number" — a family member on an unknown number who needs money now.
+        val newNumber = hit(lower, listOf("""\b(lost|broke|dropped|smashed) my phone\b""", """\b(this is|it'?s) my new (number|phone)\b""", """\bnew number\b""", """\bphone (is )?(broken|dead|lost)\b""")).isNotEmpty()
+        val familyCall = hit(lower, listOf("""\b(hi|hey|hello)?\s*(mom|mum|mommy|dad|daddy|grandma|grandpa|granny|nana|papa|auntie|uncle)\b""", """\bit'?s (your|me,? your) (son|daughter|grandson|granddaughter|nephew|niece|kid|child)\b""")).isNotEmpty()
+        val needsMoney = hasDemand || hit(lower, listOf("""\${'$'}\s?\d""", """\b(money|cash|bail|hospital bill|rent|a bill)\b""")).isNotEmpty()
+        if ((newNumber || familyCall) && needsMoney && (newNumber || railHit || urgency.isNotEmpty() || lower.contains("accident") || lower.contains("jail") || lower.contains("hospital"))) f.add(Finding(
+            "\"It's me, I need money\" from a number you don't know",
+            "Scammers pose as a child or grandchild with a new phone or an emergency. Call the person on the number you already have before sending anything.",
+            4,
+        )) else if (newNumber && familyCall) f.add(Finding(
+            "\"It's me, new number\" — check before you reply",
+            "\"Hi Mum, I lost my phone\" is how family-emergency scams begin; the money request comes next. Call or text the number you already have for them first.",
+            3,
+        ))
+
+        // 5d. Pay, sign in or "fix" something through a link that isn't the company's own site.
+        val linkAsk = hit(lower, listOf("""\b(pay|settle|verify|confirm|update|claim|reactivate|restore|unlock|cancel|refund|redeliver|reschedule|release|appeal|activate|secure|protect|submit|process)\b""")).isNotEmpty()
+        val strangeLinks = linkChecks(text).filter { l ->
+            val labels = l.host.split(".")
+            labels.takeLast(2).joinToString(".") !in legitDomains && labels.takeLast(3).joinToString(".") !in legitDomains
+        }
+        var outsideLinks = lower
+        for (l in strangeLinks) outsideLinks = outsideLinks.replace(l.host, " ")
+        outsideLinks = outsideLinks.replace("-", "")
+        val dressed = Regex("""(pay|verify|secure|account|login|billing|update|service|center|support|restore|claim|refund|track|reship|customs|relief)""")
+        val skipParts = setOf("com", "net", "org", "www", "pay", "app", "secure", "login", "account", "update", "info", "online", "service", "services", "support", "center", "help")
+        val namedBrand = strangeLinks.any { l ->
+            (l.host.contains("-") || dressed.containsMatchIn(l.host)) &&
+                l.host.split('.', '-').any { part -> part.length >= 3 && outsideLinks.contains(part) && part !in skipParts }
+        }
+        if (linkAsk && strangeLinks.isNotEmpty()) f.add(Finding(
+            "Wants you to pay or sign in through their link",
+            "Real companies send you to their own app or the site you already know. A link to pay a toll or fee, \"update\" details or unlock an account is where cards and passwords get stolen. Open the company's app yourself instead.",
+            if (namedBrand || urgency.isNotEmpty()) 4 else 3,
+        ))
+        if (hit(lower, listOf("""\breply (y|yes|1)\b[^\n]{0,60}\b(reopen|re-?open|open (the|this) (sms|message|text) again|activate the link)""", """\b(exit|close) the (sms|message|text)[^\n]{0,40}(open|activate)""")).isNotEmpty()) f.add(Finding(
+            "Says to reply so a link will work",
+            "Your phone switches links off in texts from unknown senders. \"Reply Y and reopen\" is the scammer getting around that protection — and confirms your number is active.",
+            4,
+        ))
+
         // 6. secrecy / isolation
         val secrecy = hit(lower, listOf(
-            """\b(do not|don'?t) tell (anyone|anybody|your family|your (wife|husband|kids|son|daughter)|the bank)\b""",
+            """\b(do not|don'?t|please don'?t) (tell|share this with) (anyone|anybody|your family|your (wife|husband|kids|son|daughter)|the bank|mom|mum|dad|grandpa|grandma|anyone at the bank)\b""",
             """\bkeep (this|it) (confidential|secret|between us)\b""",
             """\bdo not (hang up|disconnect)\b""", """\bstay on the (line|phone)\b""",
         ))
@@ -321,11 +386,16 @@ object ScamAnalyzer {
             "Job offer that's too good to be true", "Sender's address is faked",
             "Says to apply by texting a keyword to a number",
             "A charge you didn't make, and a number to call", "Uses embarrassment so you act alone",
+            "\"It's me, I need money\" from a number you don't know", "Wants you to pay or sign in through their link",
+            "Says to reply so a link will work", "Promises big, fast profits", "\"It's me, new number\" — check before you reply",
         )
         val hasStrong = f.any { it.title in strongTitles && it.weight >= 3 }
         var score = minOf(100, f.sumOf { it.weight * 12 })
         if (f.size <= 1 && !hasStrong) score = minOf(score, 18)
         else if (!hasStrong && (f.maxOfOrNull { it.weight } ?: 0) <= 2) score = minOf(score, 32)
+        // One severe sign is enough on its own; a lone "is this Sarah?" from a stranger is worth a pause.
+        if (f.any { it.weight >= 4 }) score = maxOf(score, 70)
+        if (f.size == 1 && f[0].title == "Wrong-number opener") score = maxOf(score, 30)
         val verdict = if (score >= 55) Verdict.LIKELY_SCAM else if (score >= 30) Verdict.SUSPICIOUS else Verdict.LOW_RISK
         return Report(score, verdict, f.sortedByDescending { it.weight }, links)
     }
