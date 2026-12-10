@@ -166,6 +166,13 @@ enum SampleAssets {
         return await addTone(to: silent, seconds: seconds) ?? silent
     }
 
+    /// The silent movie plus the sample tone, leaving the silent movie where it is (the fake camera keeps it as its fallback).
+    static func withSound(_ video: URL, seconds: Double) async -> URL? {
+        let keep = FileManager.default.temporaryDirectory.appendingPathComponent("sample-\(UUID().uuidString.prefix(6)).mov")
+        guard (try? FileManager.default.copyItem(at: video, to: keep)) != nil else { return nil }
+        return await addTone(to: keep, seconds: seconds)
+    }
+
     /// The silent movie plus the sample tone as its sound track (named "sample-…" like every sample input).
     private static func addTone(to video: URL, seconds: Double) async -> URL? {
         let tmp = FileManager.default.temporaryDirectory

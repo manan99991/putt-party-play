@@ -71,7 +71,7 @@ struct CameraButton<Label: View>: View {
     var body: some View {
         Button {
             if Launch.uitest, Launch.args.contains("-fakecamera") {
-                if video { Task { if let u = await SampleAssets.movie(seconds: 3, withSound: true) { took(.video(u)) } } }
+                if video { Task { if let u = await FakeCamera.clip() { took(.video(u)) } } }
                 else { took(.photo(SampleAssets.photo())) }
                 return
             }
@@ -80,6 +80,8 @@ struct CameraButton<Label: View>: View {
             default: open = true
             }
         } label: { label() }
+        // Under UI tests the stand-in clip is made as soon as the button shows, so the tap hands it over at once.
+        .onAppear { if video, Launch.uitest, Launch.args.contains("-fakecamera") { FakeCamera.warmUp() } }
         .fullScreenCover(isPresented: $open) {
             Group {
                 if video {
@@ -96,5 +98,46 @@ struct CameraButton<Label: View>: View {
         } message: {
             Text(L("Turn on Camera for Tenzy in Settings to take a photo here. Photos stay on your phone."))
         }
+    }
+}
+
+
+/// UI tests only (`-fakecamera`): the "recorded" clip. 10 Dec: two camera tests failed on CI because the clip was
+/// made only at the tap and, on a busy simulator, never arrived (Funny Moments, then Video Studio) — the tool was
+/// fine, the stand-in camera was late. Now it's made once, ahead of time; adding the sound may take at most 20 s
+/// (else the silent clip is used); every take is a fresh copy, since a tool may move or tidy what it was handed.
+enum FakeCamera {
+    @MainActor private static var making: Task<URL?, Never>?
+    @MainActor private static var soundDone = false
+    @MainActor private static var soundClip: URL?
+
+    @MainActor static func warmUp() { _ = task() }
+
+    @MainActor private static func task() -> Task<URL?, Never> {
+        if let t = making { return t }
+        let t = Task<URL?, Never> {
+            let start = Date()
+            let silent = await SampleAssets.movie(seconds: 3, withSound: false)
+            print("FAKECAM|silent clip \(silent == nil ? "FAILED" : "ready") after \(Int(Date().timeIntervalSince(start))) s")
+            guard let silent else { return nil }
+            // Not a task group: a group waits for every child, so a stuck export would hold the clip back anyway.
+            soundDone = false; soundClip = nil
+            Task.detached { let v = await SampleAssets.withSound(silent, seconds: 3); await MainActor.run { soundClip = v; soundDone = true } }
+            for _ in 0..<40 where !soundDone { try? await Task.sleep(nanoseconds: 500_000_000) }   // up to 20 s
+            let voiced = soundDone ? soundClip : nil
+            print("FAKECAM|sound \(voiced == nil ? "skipped (slow or failed)" : "added") after \(Int(Date().timeIntervalSince(start))) s")
+            return voiced ?? silent
+        }
+        making = t
+        return t
+    }
+
+    /// A fresh copy of the ready clip (nil only if even the silent clip couldn't be made; then one more try).
+    @MainActor static func clip() async -> URL? {
+        var made = await task().value
+        if made == nil || !FileManager.default.fileExists(atPath: made!.path) { making = nil; made = await task().value }
+        guard let made else { return nil }
+        let copy = FileManager.default.temporaryDirectory.appendingPathComponent("sample-take-\(UUID().uuidString.prefix(6)).mov")
+        return (try? FileManager.default.copyItem(at: made, to: copy)) != nil ? copy : nil
     }
 }
