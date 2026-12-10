@@ -1,40 +1,40 @@
-    t =   256.40s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   256.41s         Checking existence of `"trailer-result" Any`
-    t =   256.53s         Capturing element debug description
-    t =   257.46s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   257.46s         Checking existence of `"trailer-result" Any`
-    t =   257.62s         Capturing element debug description
-    t =   258.45s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   258.46s         Checking existence of `"trailer-result" Any`
-    t =   258.64s         Capturing element debug description
-    t =   259.39s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   259.39s         Checking existence of `"trailer-result" Any`
-    t =   259.51s         Capturing element debug description
-    t =   260.45s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   260.45s         Checking existence of `"trailer-result" Any`
-    t =   260.56s         Capturing element debug description
-    t =   261.40s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   261.41s         Checking existence of `"trailer-result" Any`
-    t =   261.52s         Capturing element debug description
-    t =   262.39s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   262.39s         Checking existence of `"trailer-result" Any`
-    t =   262.50s         Capturing element debug description
-    t =   263.45s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   263.45s         Checking existence of `"trailer-result" Any`
-    t =   263.55s         Capturing element debug description
-    t =   264.39s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   264.39s         Checking existence of `"trailer-result" Any`
-    t =   264.53s         Capturing element debug description
-    t =   265.38s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   265.38s         Checking existence of `"trailer-result" Any`
-    t =   265.51s         Capturing element debug description
-    t =   265.52s     Checking existence of `"trailer-result" Any`
-    t =   265.65s Collecting debug information to assist test failure triage
-    t =   265.65s     Requesting snapshot of accessibility hierarchy for app with pid 11023
-    t =   265.74s Checking existence of `"trailer-result" Any`
-    t =   265.90s Checking existence of `"trailer-stage" StaticText`
-    t =   265.95s Find the "trailer-stage" StaticText
-    t =   266.00s Waiting 15.0s for "trailer-result" Any to exist
-    t =   267.04s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   267.04s         Checking existence of `"trailer-result" Any`
-    t =   267.16s         Capturing element debug description
+    t =    56.26s Find the "fx-funny-sunglasses" Button
+    t =    56.33s Find the Window (First Match)
+    t =    56.34s Swipe down Target Application 'com.tenzy.toolkit'
+    t =    56.34s     Wait for com.tenzy.toolkit to idle
+    t =    56.35s     Find the Target Application 'com.tenzy.toolkit'
+    t =    56.41s     Check for interrupting elements affecting "Tenzy" Application
+    t =    56.54s     Synthesize event
+    t =    57.04s     Wait for com.tenzy.toolkit to idle
+    t =    57.05s Checking existence of `"fx-funny-sunglasses" Button`
+    t =    57.13s Find the "fx-funny-sunglasses" Button
+    t =    57.33s Find the "fx-funny-sunglasses" Button
+    t =    57.40s Find the Window (First Match)
+    t =    57.42s Swipe down Target Application 'com.tenzy.toolkit'
+    t =    57.42s     Wait for com.tenzy.toolkit to idle
+    t =    57.42s     Find the Target Application 'com.tenzy.toolkit'
+    t =    57.48s     Check for interrupting elements affecting "Tenzy" Application
+    t =    57.55s     Synthesize event
+    t =    57.98s     Wait for com.tenzy.toolkit to idle
+    t =    57.99s Checking existence of `"fx-funny-sunglasses" Button`
+    t =    58.05s Find the "fx-funny-sunglasses" Button
+    t =    58.19s Find the "fx-funny-sunglasses" Button
+    t =    58.27s Find the Window (First Match)
+    t =    58.29s Swipe down Target Application 'com.tenzy.toolkit'
+    t =    58.29s     Wait for com.tenzy.toolkit to idle
+    t =    58.30s     Find the Target Application 'com.tenzy.toolkit'
+    t =    58.39s     Check for interrupting elements affecting "Tenzy" Application
+    t =    58.47s     Synthesize event
+    t =    58.93s     Wait for com.tenzy.toolkit to idle
+    t =    58.95s Checking existence of `"fx-funny-sunglasses" Button`
+    t =    59.03s Find the "fx-funny-sunglasses" Button
+    t =    59.17s Find the "fx-funny-sunglasses" Button
+    t =    59.24s Find the Window (First Match)
+    t =    59.25s Swipe down Target Application 'com.tenzy.toolkit'
+    t =    59.25s     Wait for com.tenzy.toolkit to idle
+    t =    59.26s     Find the Target Application 'com.tenzy.toolkit'
+    t =    59.32s     Check for interrupting elements affecting "Tenzy" Application
+    t =    59.43s     Synthesize event
+    t =    59.89s     Wait for com.tenzy.toolkit to idle
+    t =    59.91s Checking existence of `"fx-funny-sunglasses" Button`
+    t =    60.00s Find the "fx-funny-sunglasses" Button
