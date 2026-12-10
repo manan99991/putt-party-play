@@ -259,6 +259,18 @@ struct MenuView: View {
                 if let c = menuCurrency { rateText = UserDefaults.standard.string(forKey: "menu.rate.\(c).\(homeCurrency)") ?? "" }
                 // A menu in a script the person can't read is translated straight away.
                 if MenuReader.needsTranslation(lines) { startTranslation() }
+                // What each dish is usually made with (on-device AI), so a diet check can say "ask" about what the menu
+                // doesn't name. Lands quietly a moment later; never makes a dish "safe".
+                let dishes = items.filter { !$0.note }
+                Task {
+                    let usual = await MenuAI.usual(dishes.map { $0.detail.isEmpty ? $0.name : "\($0.name) — \($0.detail)" })
+                    guard !usual.isEmpty else { return }
+                    await MainActor.run {
+                        for (i, f) in usual where i < dishes.count {
+                            if let k = items.firstIndex(where: { $0.id == dishes[i].id }) { items[k].usually = f }
+                        }
+                    }
+                }
             }
         }
     }

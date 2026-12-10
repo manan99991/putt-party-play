@@ -73,6 +73,9 @@ enum MenuReader {
         var caution: String? = nil
         /// What the menu marks next to the price: "Gluten-free", "Dairy-free", "Vegetarian", "New".
         var tags: [String] = []
+        /// What this dish is usually made with, from the on-device AI's cooking knowledge (10 Dec) — never treated as
+        /// fact: it can only turn a "fits" into "ask", never the other way round.
+        var usually: Set<Flag> = []
         static func == (a: Item, b: Item) -> Bool { a.name == b.name && a.detail == b.detail && a.priceText == b.priceText && a.section == b.section && a.note == b.note }
     }
 
@@ -86,6 +89,11 @@ enum MenuReader {
     static func verdict(_ item: Item, diets: Set<Diet>) -> Verdict {
         let c = conflicts(item, diets: diets)
         if !c.isEmpty { return .clash(c) }
+        let avoidAll = diets.reduce(into: Set<Flag>()) { $0.formUnion($1.avoids) }
+        let likely = item.usually.intersection(avoidAll)
+        if !likely.isEmpty {
+            return .ask("Usually made with " + likely.map { $0.title.lowercased() }.sorted().joined(separator: " and ") + " — ask before ordering")
+        }
         let meatFree = !diets.isDisjoint(with: [.vegetarian, .vegan])
         if let why = item.caution, meatFree { return .ask(why) }
         // "Fits" needs the menu's own words to say so — a dish that names no ingredients isn't assumed safe.
