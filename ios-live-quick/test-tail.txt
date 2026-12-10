@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.RestSoundsTests testTheTrainClicksOverTheJoints]' passed (2.842 seconds).
-Test Case '-[HandyToolsTests.RestSoundsTests testTonesAreTonesAndNoiseIsNoise]' started.
-Test Case '-[HandyToolsTests.RestSoundsTests testTonesAreTonesAndNoiseIsNoise]' passed (0.965 seconds).
-Test Case '-[HandyToolsTests.RestSoundsTests testWavesSwellAndDrawBack]' started.
-Test Case '-[HandyToolsTests.RestSoundsTests testWavesSwellAndDrawBack]' passed (0.972 seconds).
-Test Suite 'RestSoundsTests' passed at 2026-12-10 12:15:04.479.
-	 Executed 11 tests, with 0 failures (0 unexpected) in 17.960 (17.976) seconds
-Test Suite 'ResultScreenTests' started at 2026-12-10 12:15:04.480.
-Test Case '-[HandyToolsTests.ResultScreenTests testEveryReadyMadeToolLandsOnItsJobsScreenOrIsAnOpenGap]' started.
-ACC| SCORE ready-made-on-real-screen n=94 1.000
-Test Case '-[HandyToolsTests.ResultScreenTests testEveryReadyMadeToolLandsOnItsJobsScreenOrIsAnOpenGap]' passed (0.004 seconds).
-Test Suite 'ResultScreenTests' passed at 2026-12-10 12:15:04.484.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
-Test Suite 'ReturnByTests' started at 2026-12-10 12:15:05.086.
-Test Case '-[HandyToolsTests.ReturnByTests testDeadlineIsNineInTheMorningSoManyDaysAfterTheReceipt]' started.
-Test Case '-[HandyToolsTests.ReturnByTests testDeadlineIsNineInTheMorningSoManyDaysAfterTheReceipt]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.ReturnByTests testStepNeedsAReceiptAndTheStarterIsWired]' started.
-Test Case '-[HandyToolsTests.ReturnByTests testStepNeedsAReceiptAndTheStarterIsWired]' passed (0.261 seconds).
-Test Case '-[HandyToolsTests.ReturnByTests testWordingAndSettings]' started.
-Test Case '-[HandyToolsTests.ReturnByTests testWordingAndSettings]' passed (0.003 seconds).
-Test Suite 'ReturnByTests' passed at 2026-12-10 12:15:05.356.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.267 (0.270) seconds
-Test Suite 'ReviewRegressionTests' started at 2026-12-10 12:15:05.356.
-Test Case '-[HandyToolsTests.ReviewRegressionTests testAmazonJobScamIsLikelyScam]' started.
-Test Case '-[HandyToolsTests.ReviewRegressionTests testAmazonJobScamIsLikelyScam]' passed (0.072 seconds).
-Test Case '-[HandyToolsTests.ReviewRegressionTests testCleanTextKeepsLinesByDefault]' started.
-Test Case '-[HandyToolsTests.ReviewRegressionTests testCleanTextKeepsLinesByDefault]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.ReviewRegressionTests testCleanTextParagraphReflowsWrappedLines]' started.
-Test Case '-[HandyToolsTests.ReviewRegressionTests testCleanTextParagraphReflowsWrappedLines]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.ReviewRegressionTests testCommonAudioFormatsAreRecognised]' started.
-Test Case '-[HandyToolsTests.ReviewRegressionTests testCommonAudioFormatsAreRecognised]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.ReviewRegressionTests testDueDateParser]' started.
-Test Case '-[HandyToolsTests.ReviewRegressionTests testDueDateParser]' passed (0.008 seconds).
-Test Case '-[HandyToolsTests.ReviewRegressionTests testExternalMp3GetsTranscodedForSpeech]' started.
-Test Case '-[HandyToolsTests.ReviewRegressionTests testExternalMp3GetsTranscodedForSpeech]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.ReviewRegressionTests testHtmlFileIsStrippedToReadableText]' started.
-Test Case '-[HandyToolsTests.ReviewRegressionTests testHtmlFileIsStrippedToReadableText]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.ReviewRegressionTests testInferredSchemeIsNotReportedAsUnencrypted]' started.
-Test Case '-[HandyToolsTests.ReviewRegressionTests testInferredSchemeIsNotReportedAsUnencrypted]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.ReviewRegressionTests testLegitGoogleSubdomainIsNotALookAlike]' started.
+RENDER|kenBurns|10.1 s of video in 114.9 s
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (121.509 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
+2026-12-10 12:39:52.225045+0000 HandyTools[4014:19443] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-10 12:39:52.233431+0000 HandyTools[4014:19443] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|lightLeak|11.2 s of video in 57.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (64.876 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
+2026-12-10 12:40:52.914324+0000 HandyTools[4014:49426] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-10 12:40:52.918364+0000 HandyTools[4014:49426] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|pixelate|10.1 s of video in 13.5 s
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (16.533 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
+2026-12-10 12:41:08.243235+0000 HandyTools[4014:29651] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-10 12:41:08.245160+0000 HandyTools[4014:29651] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|ripple|11.2 s of video in 18.9 s
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' passed (20.851 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' started.
+2026-12-10 12:41:29.279070+0000 HandyTools[4014:49427] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-10 12:41:29.282747+0000 HandyTools[4014:49427] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|copyMachine|11.2 s of video in 15.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' passed (17.696 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' started.
+2026-12-10 12:41:46.353487+0000 HandyTools[4014:42990] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-10 12:41:46.355057+0000 HandyTools[4014:42990] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|slide|9.5 s of video in 10.5 s
+Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' passed (11.905 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' started.
+2026-12-10 12:41:58.544197+0000 HandyTools[4014:22863] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-10 12:41:58.549271+0000 HandyTools[4014:22863] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|swirl|10.6 s of video in 12.8 s
+Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' passed (14.500 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' started.
+2026-12-10 12:42:13.713906+0000 HandyTools[4014:52541] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-10 12:42:13.715640+0000 HandyTools[4014:52541] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|blinds|10.1 s of video in 9.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' passed (11.313 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' started.
+2026-12-10 12:42:24.901099+0000 HandyTools[4014:22863] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-10 12:42:24.903386+0000 HandyTools[4014:22863] [] (Fig) signalled err=-12900 at <>:2705
