@@ -172,9 +172,12 @@ object CaptureClassifier {
             l.length in 3..40 && l.any { it.isLetter() } && !moneyRe.containsMatchIn(l) && !dateRe.containsMatchIn(l) &&
                 !Regex("""(?i)^(receipt|invoice|tel|phone|www|http|\d)""").containsMatchIn(l)
         } ?: lines.firstOrNull().orEmpty()
-        // Prefer the amount on a "total" line; else the biggest amount seen.
+        // The receipt rules shared with the iPhone (labels and amounts in two columns, rounded totals, cash minus change);
+        // the old "total line, else the biggest amount" only when they find nothing.
+        val ruled = com.handytools.app.tools.receipts.ReceiptRules.read(text).total
         val totalLine = lines.lastOrNull { Regex("""(?i)\btotal\b""").containsMatchIn(it) && !Regex("""(?i)sub""").containsMatchIn(it) && moneyRe.containsMatchIn(it) }
-        val total = totalLine?.let { moneyRe.findAll(it).lastOrNull()?.value?.trim() }
+        val total = ruled?.let { String.format(java.util.Locale.US, "%.2f", it) }
+            ?: totalLine?.let { moneyRe.findAll(it).lastOrNull()?.value?.trim() }
             ?: money.maxByOrNull { numeric(it.value) }?.value?.trim().orEmpty()
         val date = dates.firstNotNullOfOrNull { parseDate(it.value) }
         val card = Regex("""(?i)\b(visa|mastercard|master card|amex|american express|discover|debit|credit)\b[^\d\n]*(\*{2,}|x{2,}|•{2,})?\s?(\d{4})""").find(text)
