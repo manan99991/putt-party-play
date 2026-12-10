@@ -270,6 +270,10 @@ jobs:
     runs-on: ${{ (matrix.runner == 'mac' || vars.IOS_RUNNER == 'mac') && fromJSON('["self-hosted","tenzy-mac"]') || 'xcode-27' }}
     timeout-minutes: 90
     strategy:
+      # 10 Dec: only 3 at a time. GitHub gives this repo a few Mac machines; a job left waiting for one more than
+      # 15 minutes is cancelled with no runner ("tests cancelled", zero steps), which kept TestFlight from going out.
+      # Held back by the matrix instead, a job waits as long as it needs.
+      max-parallel: 3
       fail-fast: false
       matrix:
         # 28 Nov: split across machines so the slowest part is ~20 min, not ~60 (smoke was 42 min, flows 60).
@@ -475,6 +479,10 @@ jobs:
     runs-on: ${{ vars.IOS_RUNNER == 'mac' && fromJSON('["self-hosted","tenzy-mac"]') || 'xcode-27' }}
     timeout-minutes: 120
     strategy:
+      # 10 Dec: only 3 at a time. GitHub gives this repo a few Mac machines; a job left waiting for one more than
+      # 15 minutes is cancelled with no runner ("tests cancelled", zero steps), which kept TestFlight from going out.
+      # Held back by the matrix instead, a job waits as long as it needs.
+      max-parallel: 3
       fail-fast: false
       matrix:
         include:
