@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.NewKindTests testStepsChainAcrossTheNewKinds]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.NewKindTests testTrimKeepsTheStartOrTheEnd]' started.
-Test Case '-[HandyToolsTests.NewKindTests testTrimKeepsTheStartOrTheEnd]' passed (0.004 seconds).
-Test Suite 'NewKindTests' passed at 2026-12-10 22:52:03.694.
-	 Executed 12 tests, with 0 failures (0 unexpected) in 0.086 (0.092) seconds
-Test Suite 'NewStepRunTests' started at 2026-12-10 22:52:03.695.
-Test Case '-[HandyToolsTests.NewStepRunTests testACaptionIsDrawnOnlyWhileItIsDue]' started.
-Test Case '-[HandyToolsTests.NewStepRunTests testACaptionIsDrawnOnlyWhileItIsDue]' passed (0.016 seconds).
-Test Case '-[HandyToolsTests.NewStepRunTests testACodeIsReadBackWhenThePhoneCanSeeIt]' started.
-2026-12-10 22:52:03.819443+0000 HandyTools[4488:123538] [Context] [PREFLIGHTING] context 0x137dcbf60: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-10 22:52:04.149633+0000 HandyTools[4488:126073] [Context] [PREFLIGHTING] context 0x137dcbf60: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-Test Case '-[HandyToolsTests.NewStepRunTests testACodeIsReadBackWhenThePhoneCanSeeIt]' passed (0.715 seconds).
-Test Case '-[HandyToolsTests.NewStepRunTests testAFileKnowsItsKind]' started.
-Test Case '-[HandyToolsTests.NewStepRunTests testAFileKnowsItsKind]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.NewStepRunTests testALockedPdfNeedsItsPassword]' started.
-Test Case '-[HandyToolsTests.NewStepRunTests testALockedPdfNeedsItsPassword]' passed (0.014 seconds).
-Test Case '-[HandyToolsTests.NewStepRunTests testAStepThisPhoneCannotRunSaysSoInsteadOfFailing]' started.
-Test Case '-[HandyToolsTests.NewStepRunTests testAStepThisPhoneCannotRunSaysSoInsteadOfFailing]' passed (0.008 seconds).
-Test Case '-[HandyToolsTests.NewStepRunTests testATextToolCanEndAsALockedPdf]' started.
-Test Case '-[HandyToolsTests.NewStepRunTests testATextToolCanEndAsALockedPdf]' passed (0.009 seconds).
-Test Case '-[HandyToolsTests.NewStepRunTests testKeepSomePagesKeepsThemInTheOrderAsked]' started.
-Test Case '-[HandyToolsTests.NewStepRunTests testKeepSomePagesKeepsThemInTheOrderAsked]' passed (0.017 seconds).
-Test Case '-[HandyToolsTests.NewStepRunTests testPdfWordsAndShrinkNeverMakeThingsWorse]' started.
-Test Case '-[HandyToolsTests.NewStepRunTests testPdfWordsAndShrinkNeverMakeThingsWorse]' passed (0.010 seconds).
-Test Case '-[HandyToolsTests.NewStepRunTests testPhotosBecomeOneCollage]' started.
-2026-12-10 22:52:04.524183+0000 HandyTools[4488:19695] [] CVPixelBufferCreate returned err -6680. width 400, height 300, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-Test Case '-[HandyToolsTests.NewStepRunTests testPhotosBecomeOneCollage]' passed (0.040 seconds).
-Test Case '-[HandyToolsTests.NewStepRunTests testReadThePageNeedsALinkAndPreviewsWithoutTheNetwork]' started.
-Test Case '-[HandyToolsTests.NewStepRunTests testReadThePageNeedsALinkAndPreviewsWithoutTheNetwork]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.NewStepRunTests testTallCropKeepsTheMiddleAtNineBySixteen]' started.
-Test Case '-[HandyToolsTests.NewStepRunTests testTallCropKeepsTheMiddleAtNineBySixteen]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.NewStepRunTests testTextBecomesAPdfThatHoldsItsWords]' started.
-Test Case '-[HandyToolsTests.NewStepRunTests testTextBecomesAPdfThatHoldsItsWords]' passed (0.054 seconds).
-Test Suite 'NewStepRunTests' passed at 2026-12-10 22:52:04.604.
-	 Executed 12 tests, with 0 failures (0 unexpected) in 0.887 (0.910) seconds
-Test Suite 'NewestDrawingTests' started at 2026-12-10 22:52:04.605.
-Test Case '-[HandyToolsTests.NewestDrawingTests testAChangedVoiceIsAWavAtTheNewSpeed]' started.
-2026-12-10 22:52:04.622638+0000 HandyTools[4488:19695] [avae]            AVAEInternal.h:109   [AVAudioFile.mm:305:AVAudioFileImpl: (ExtAudioFileOpenURL((__bridge CFURLRef)fileURL, &_extAudioFile)): error 2003334207
-Test Case '-[HandyToolsTests.NewestDrawingTests testAChangedVoiceIsAWavAtTheNewSpeed]' passed (0.018 seconds).
-Test Case '-[HandyToolsTests.NewestDrawingTests testArtKeepsTheShapeAndShrinksBigPhotos]' started.
+2026-12-10 23:01:39.986359+0000 HandyTools[4488:158712] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-10 23:01:40.007985+0000 HandyTools[4488:158712] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-10 23:01:40.008266+0000 HandyTools[4488:158712] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-10 23:01:40.008389+0000 HandyTools[4488:158712] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-10 23:01:40.109456+0000 HandyTools[4488:158712] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-10 23:01:40.110794+0000 HandyTools[4488:158712] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-10 23:01:40.114904+0000 HandyTools[4488:158712] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-10 23:01:40.115123+0000 HandyTools[4488:158712] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-10 23:01:40.116447+0000 HandyTools[4488:158712] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-10 23:01:40.119469+0000 HandyTools[4488:173624] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-10 23:01:40.119773+0000 HandyTools[4488:173624] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-10 23:01:44.389096+0000 HandyTools[4488:158713] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-10 23:01:46.790855+0000 HandyTools[4488:173635] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-10 23:01:46.791787+0000 HandyTools[4488:173635] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-10 23:01:50.804310+0000 HandyTools[4488:173635] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-10 23:01:50.804595+0000 HandyTools[4488:173635] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-10 23:01:53.103693+0000 HandyTools[4488:173548] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-10 23:01:53.238878+0000 HandyTools[4488:158713] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-10 23:01:53.336017+0000 HandyTools[4488:173553] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-10 23:01:54.848876+0000 HandyTools[4488:173553] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-10 23:01:55.303690+0000 HandyTools[4488:173635] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-10 23:01:55.306962+0000 HandyTools[4488:173635] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-10 23:01:57.783043+0000 HandyTools[4488:173635] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-10 23:01:57.786499+0000 HandyTools[4488:173635] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-10 23:01:59.685806+0000 HandyTools[4488:173635] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-10 23:01:59.691100+0000 HandyTools[4488:173635] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-10 23:02:01.187821+0000 HandyTools[4488:172990] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-10 23:02:01.271625+0000 HandyTools[4488:173548] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-10 23:02:01.422204+0000 HandyTools[4488:173553] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-10 23:02:02.826640+0000 HandyTools[4488:173635] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-10 23:02:02.826868+0000 HandyTools[4488:173635] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-10 23:02:04.389775+0000 HandyTools[4488:173549] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-10 23:02:07.494389+0000 HandyTools[4488:173635] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-10 23:02:07.497455+0000 HandyTools[4488:173635] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-10 23:02:10.277980+0000 HandyTools[4488:173635] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-10 23:02:10.279597+0000 HandyTools[4488:173635] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-10 23:02:13.320401+0000 HandyTools[4488:173635] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-10 23:02:13.322822+0000 HandyTools[4488:173635] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-10 23:02:15.800120+0000 HandyTools[4488:173635] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-10 23:02:15.807959+0000 HandyTools[4488:173635] [] (Fig) signalled err=-12900 at <>:1250
