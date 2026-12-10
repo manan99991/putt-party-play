@@ -1,3 +1,1 @@
 Test Case '-[HandyToolsUITests.RealInputTests testSecondHalfOfFlowsRunOnRealFiles]' started.
-<unknown>:0: error: -[HandyToolsUITests.RealInputTests testSecondHalfOfFlowsRunOnRealFiles] : Failed to get matching snapshots: Unable to perform work on main run loop, process main thread busy for 30.0s
-Test Case '-[HandyToolsUITests.RealInputTests testSecondHalfOfFlowsRunOnRealFiles]' failed (1664.537 seconds).
