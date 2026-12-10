@@ -191,7 +191,16 @@ enum PassportPhoto {
 
         // A person outline that doesn't cover the face is wrong (the model failed): painting the background
         // through it would paint over the person, so the photo keeps its own background instead.
-        let mask = personMask(cg).flatMap { coverage($0, of: face.box, width: CGFloat(cg.width), height: CGFloat(cg.height)) > 0.6 ? $0 : nil }
+        // An outline that fills both top corners is wrong too (10 Dec, QA lab: it took the sky for the person, so the
+        // background stayed and the top of the head was read in the sky — a UK photo came out with a 22 mm head).
+        let W = CGFloat(cg.width), H = CGFloat(cg.height)
+        let mask = personMask(cg).flatMap { m -> CVPixelBuffer? in
+            guard coverage(m, of: face.box, width: W, height: H) > 0.6 else { return nil }
+            let corner = CGSize(width: W * 0.1, height: H * 0.1)
+            let left = coverage(m, of: CGRect(origin: .zero, size: corner), width: W, height: H)
+            let right = coverage(m, of: CGRect(origin: CGPoint(x: W - corner.width, y: 0), size: corner), width: W, height: H)
+            return left > 0.5 && right > 0.5 ? nil : m
+        }
         if let mask, let crown = crownFromMask(mask, face: face, height: CGFloat(cg.height), width: CGFloat(cg.width)) {
             face.crown = crown; face.crownMeasured = true
         }
