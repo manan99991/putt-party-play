@@ -46,14 +46,19 @@ def pair_columns(lines):
             m = j
             while m < len(out) and money_only(out[m]): m += 1
             if m - j >= 1 and m - j >= k - 2:
+                # Fewer amounts than labels: a count line at the top of the run ("QTY(S) : 13" before TOTAL / CASH /
+                # CHANGE) has no amount of its own, so the amounts start after it.
+                off = 0
+                while off < k - (m - j) and re.search(r"\b(items?|qty|qtys?|quantity|pcs)\b", out[i + off], re.I): off += 1
                 for n in range(min(k, m - j)):
-                    out[i + n] = out[i + n] + "  " + out[j + n].strip(); out[j + n] = ""
+                    out[i + off + n] = out[i + off + n] + "  " + out[j + n].strip(); out[j + n] = ""
                 i = m; continue
         i = max(j, i + 1)
     return [l for l in out if l]
 
 def receipt(text):
-    lines = [l.strip() for l in text.splitlines() if l.strip()]
+    # Lines that are only punctuation (":" "=") or only a currency ("RM", "$") sit between a label and its amount.
+    lines = [l.strip() for l in text.splitlines() if l.strip() and not re.fullmatch(r"[\W_]+|RM|USD|MYR|[$€£₹¥]", l.strip(), re.I)]
     top = [(columns(l) or [l])[0] for l in lines[:25]]; first = top[:10]
     def shopLike(l):
         low = l.lower().strip(" :#")
@@ -66,17 +71,23 @@ def receipt(text):
         if re.search(r"^\s*(grand\s+)?total\b[^\d]*$", rows[i], re.I) and not money(rows[i]):
             nxt = rows[i + 1]
             if sum(c.isalpha() for c in nxt) <= 3 and money(nxt): rows[i] += "  " + nxt; rows[i + 1] = ""
+    summary = False
     for raw in rows:
         if not raw: continue
+        # A GST/tax summary table repeats the totals split by rate (excl. tax, tax, incl.): nothing in it is the bill.
+        if re.search(r"\b(gst|tax|vat)\s*(summary|analysis|breakdown)\b", raw, re.I): summary = True; continue
+        if summary and not re.search(r"\b(cash|tendered|change|paid|card|visa)\b", raw, re.I): continue
         l = re.sub(r"\d{1,2}(?:[.,]\d{1,3})?\s?%", " ", raw)
         amts = [a for a in map(amount, money(l)) if a is not None]
         if not amts: continue
         amt = amts[-1]
         cells = [c for c in (re.sub(MONEY, "", c).strip(" .:-\t$€£₹") for c in columns(l)) if c]
         label = " ".join(cells).strip(); low = label.lower()
-        if re.search(r"\b(sub ?total)\b", low): sub = amt
+        if re.search(r"\b(accepted|tendered|cash\s*received|amount\s*received|cash\s*paid)\b", low): tendered = amt
+        elif re.search(r"\b(sub ?total)\b", low): sub = amt
         elif re.search(r"\b(tax|vat|gst|hst)\b", low) and not re.search(r"\btotal\b(?!\s*(gst|tax|vat|hst))", low): tax = (tax or 0) + amt
         elif re.search(r"\b(tip|gratuity)\b", low): tip = amt
+        elif re.search(r"\btotal\b.*\b(due|payable)\b", low) and amt > 0: strong = max(strong or 0, amt)
         elif re.search(r"\b(balance due|balance|amount due)\b", low):
             if amt > 0: balance = amt
         elif re.search(r"\btotal\s*(qty|quantity|items?|discount|savings?|saved|gst|tax|vat|excl|exclusive|before)", low): continue

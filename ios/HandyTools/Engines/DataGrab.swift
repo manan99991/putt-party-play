@@ -111,14 +111,20 @@ enum DataGrab {
         // Two-column receipts often come out of the camera as all the labels, then all the amounts ("TOTAL / ROUND ADJ /
         // FINAL TOTAL" then "14.90 / 0.00 / 14.90"): each amount goes back beside its label (10 Dec: real receipts
         // 57% → 75% right on the total, held-out set; tools/receiptcheck).
-        var rows = pairColumns(lines)
+        // Lines that are only punctuation (":" "=") or only a currency ("RM", "$") sit between a label and its amount.
+        var rows = pairColumns(lines.filter { $0.range(of: #"^([\W_]+|RM|USD|MYR|[$€£₹¥])$"#, options: [.regularExpression, .caseInsensitive]) == nil })
         // "TOTAL" on one line and its amount alone on the next (columns read apart).
         for i in rows.indices.dropLast() where rows[i].range(of: #"^\s*(grand\s+)?total\b[^\d]*$"#, options: [.regularExpression, .caseInsensitive]) != nil
             && matches(moneyPattern, in: rows[i]).isEmpty {
             let next = rows[i + 1]
             if next.filter(\.isLetter).count <= 3, !matches(moneyPattern, in: next).isEmpty { rows[i] += "  " + next; rows[i + 1] = "" }
         }
+        var summary = false
         for raw in rows where !raw.isEmpty {
+            // A GST/tax summary table repeats the totals split by rate (excl. tax, tax, incl.): nothing in it is the bill
+            // (10 Dec: "TOTAL AMOUNT 235.85" in the summary beat "TOTAL AMOUNT DUE 250.00").
+            if raw.range(of: #"\b(gst|tax|vat)\s*(summary|analysis|breakdown)\b"#, options: [.regularExpression, .caseInsensitive]) != nil { summary = true; continue }
+            if summary, raw.range(of: #"\b(cash|tendered|change|paid|card|visa)\b"#, options: [.regularExpression, .caseInsensitive]) == nil { continue }
             // A percentage is a rate, never a price ("Sales Tax 6.25%  9.06").
             let rate = matches(#"\d{1,2}(?:[.,]\d{1,3})?\s?%"#, in: raw).first
             let l = raw.replacingOccurrences(of: #"\d{1,2}(?:[.,]\d{1,3})?\s?%"#, with: " ", options: .regularExpression)
@@ -133,7 +139,9 @@ enum DataGrab {
             }
             let label = cells.joined(separator: " ").trimmingCharacters(in: .whitespaces)
             let lowLabel = label.lowercased()
-            if lowLabel.range(of: #"\b(sub ?total)\b"#, options: .regularExpression) != nil { r.subtotal = amt }
+            // Cash handed over, however it's worded ("ACCEPTED TOTAL 10.00" on a parking ticket is the note, not the bill).
+            if lowLabel.range(of: #"\b(accepted|tendered|cash\s*received|amount\s*received|cash\s*paid)\b"#, options: .regularExpression) != nil { tendered = amt; continue }
+            else if lowLabel.range(of: #"\b(sub ?total)\b"#, options: .regularExpression) != nil { r.subtotal = amt }
             // "GST 6%" or "Total GST" is tax; "Total Sales (Incl GST)" is the total.
             else if lowLabel.range(of: #"\b(tax|vat|gst|hst)\b"#, options: .regularExpression) != nil,
                     lowLabel.range(of: #"\btotal\b(?!\s*(gst|tax|vat|hst))"#, options: .regularExpression) == nil {
@@ -141,6 +149,7 @@ enum DataGrab {
                 if let rate { r.taxRate = Double(rate.replacingOccurrences(of: "%", with: "").replacingOccurrences(of: ",", with: ".").trimmingCharacters(in: .whitespaces)) }
             }
             else if lowLabel.range(of: #"\b(tip|gratuity)\b"#, options: .regularExpression) != nil { r.tip = amt }
+            else if lowLabel.range(of: #"\btotal\b.*\b(due|payable)\b"#, options: .regularExpression) != nil, amt > 0 { strongTotal = max(strongTotal ?? 0, amt) }
             else if lowLabel.range(of: #"\b(balance due|balance|amount due)\b"#, options: .regularExpression) != nil { if amt > 0 { balance = amt } }
             else if lowLabel.range(of: #"\btotal\s*(qty|quantity|items?|discount|savings?|saved|gst|tax|vat|excl|exclusive|before)"#, options: .regularExpression) != nil { continue }
             else if lowLabel.range(of: #"\b(total after rounding|total amt rounded|rounded total|total rounded|total \(?rounded\)?|nett? total)\b"#, options: .regularExpression) != nil, amt > 0 {
@@ -194,7 +203,11 @@ enum DataGrab {
                 var m = j
                 while m < out.count, moneyOnly(out[m]) { m += 1 }
                 if m - j >= 1, m - j >= k - 2 {
-                    for n in 0..<min(k, m - j) { out[i + n] += "  " + out[j + n].trimmingCharacters(in: .whitespaces); out[j + n] = "" }
+                    // Fewer amounts than labels: a count line at the top of the run ("QTY(S) : 13" before TOTAL / CASH /
+                    // CHANGE) has no amount of its own, so the amounts start after it.
+                    var off = 0
+                    while off < k - (m - j), out[i + off].range(of: #"\b(items?|qty|qtys?|quantity|pcs)\b"#, options: [.regularExpression, .caseInsensitive]) != nil { off += 1 }
+                    for n in 0..<min(k, m - j) { out[i + off + n] += "  " + out[j + n].trimmingCharacters(in: .whitespaces); out[j + n] = "" }
                     i = m; continue
                 }
             }

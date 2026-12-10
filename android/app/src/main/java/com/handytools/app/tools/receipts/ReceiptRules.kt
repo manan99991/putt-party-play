@@ -53,7 +53,11 @@ object ReceiptRules {
                 var m = j
                 while (m < out.size && moneyOnly(out[m])) m++
                 if (m - j >= 1 && m - j >= k - 2) {
-                    for (n in 0 until minOf(k, m - j)) { out[i + n] = out[i + n] + "  " + out[j + n].trim(); out[j + n] = "" }
+                    // Fewer amounts than labels: a count line at the top of the run ("QTY(S) : 13" before TOTAL / CASH /
+                    // CHANGE) has no amount of its own, so the amounts start after it.
+                    var off = 0
+                    while (off < k - (m - j) && has("\\b(items?|qty|qtys?|quantity|pcs)\\b", out[i + off])) off++
+                    for (n in 0 until minOf(k, m - j)) { out[i + off + n] = out[i + off + n] + "  " + out[j + n].trim(); out[j + n] = "" }
                     i = m; continue
                 }
             }
@@ -63,7 +67,8 @@ object ReceiptRules {
     }
 
     fun read(text: String): Read {
-        val lines = text.lines().map { it.trim() }.filter { it.isNotEmpty() }
+        // Lines that are only punctuation (":" "=") or only a currency ("RM", "$") sit between a label and its amount.
+        val lines = text.lines().map { it.trim() }.filter { it.isNotEmpty() && !Regex("(?i)[\\W_]+|RM|USD|MYR|[\$€£₹¥]").matches(it) }
         val top = lines.take(25).map { columns(it).firstOrNull() ?: it }
         val first = top.take(10)
         fun shopLike(l: String): Boolean {
@@ -83,16 +88,22 @@ object ReceiptRules {
                 if (nxt.count { it.isLetter() } <= 3 && money(nxt).isNotEmpty()) { rows[i] = rows[i] + "  " + nxt; rows[i + 1] = "" }
             }
         }
+        var summary = false
         for (raw in rows) {
             if (raw.isEmpty()) continue
+            // A GST/tax summary table repeats the totals split by rate (excl. tax, tax, incl.): nothing in it is the bill.
+            if (has("\\b(gst|tax|vat)\\s*(summary|analysis|breakdown)\\b", raw)) { summary = true; continue }
+            if (summary && !has("\\b(cash|tendered|change|paid|card|visa)\\b", raw)) continue
             val l = raw.replace(Regex("\\d{1,2}(?:[.,]\\d{1,3})?\\s?%"), " ")
             val amt = money(l).mapNotNull { amount(it) }.lastOrNull() ?: continue
             val label = columns(l).map { it.replace(moneyRe, "").trim(' ', '.', ':', '-', '\t', '$', '€', '£', '₹') }.filter { it.isNotEmpty() }.joinToString(" ").trim()
             val low = label.lowercase()
             when {
+                has("\\b(accepted|tendered|cash\\s*received|amount\\s*received|cash\\s*paid)\\b", low) -> tendered = amt
                 has("\\b(sub ?total)\\b", low) -> sub = amt
                 has("\\b(tax|vat|gst|hst)\\b", low) && !has("\\btotal\\b(?!\\s*(gst|tax|vat|hst))", low) -> tax = (tax ?: 0.0) + amt
                 has("\\b(tip|gratuity)\\b", low) -> tip = amt
+                has("\\btotal\\b.*\\b(due|payable)\\b", low) && amt > 0 -> strong = maxOf(strong ?: 0.0, amt)
                 has("\\b(balance due|balance|amount due)\\b", low) -> if (amt > 0) balance = amt
                 has("\\btotal\\s*(qty|quantity|items?|discount|savings?|saved|gst|tax|vat|excl|exclusive|before)", low) -> {}
                 has("\\b(total after rounding|total amt rounded|rounded total|total rounded|total \\(?rounded\\)?|nett? total)\\b", low) && amt > 0 -> rounded = amt
