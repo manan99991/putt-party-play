@@ -59,7 +59,12 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
+    kotlinOptions {
+        jvmTarget = "17"
+        // ML Kit GenAI (Gemini Nano) ships classes built with Kotlin 2.4 and pulls a 2.4 stdlib; our 2.0 compiler
+        // only refuses to READ their newer metadata. Their Java-visible API is all we call, so skip that check.
+        freeCompilerArgs += listOf("-Xskip-metadata-version-check")
+    }
     buildFeatures { compose = true; buildConfig = true }
 }
 
