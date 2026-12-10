@@ -1,2 +1,0 @@
-SLOW| main thread busy at 08:42:43 (sample 3): 63% busy in: closure #2 in CelebrateView.make() | static MainActor.run<A>(resultType:body:) | closure #1 in closure #2 in CelebrateView.make() | protocol witness for static View._makeViewList(view:inputs:) in conformance KeepShare
-SLOW| main thread busy at 08:49:04 (sample 8): 75% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance MenuView | protocol witness for View.body.getter in conformance ToolDestination | ToolDestination.body.getter | Group.init(content:)
