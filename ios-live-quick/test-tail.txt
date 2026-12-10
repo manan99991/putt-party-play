@@ -1,40 +1,40 @@
-2026-12-10 12:04:43.921302+0000 HandyTools[4222:114372] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-10 12:04:43.964128+0000 HandyTools[4222:114372] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-10 12:04:43.964435+0000 HandyTools[4222:114372] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-10 12:04:43.978154+0000 HandyTools[4222:115956] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-10 12:04:43.978461+0000 HandyTools[4222:115956] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-10 12:04:44.035550+0000 HandyTools[4222:107378] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:8216
-2026-12-10 12:04:44.041418+0000 HandyTools[4222:107378] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-10 12:04:44.041503+0000 HandyTools[4222:107378] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-10 12:04:44.041570+0000 HandyTools[4222:107378] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-10 12:04:44.041630+0000 HandyTools[4222:107378] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-10 12:04:44.042680+0000 HandyTools[4222:107378] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-10 12:04:44.042751+0000 HandyTools[4222:107378] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-10 12:04:44.044240+0000 HandyTools[4222:115968] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-10 12:04:44.044371+0000 HandyTools[4222:115968] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanFileProducesPlayableResult]' passed (0.837 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanGateAttenuatesQuietKeepsLoud]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanGateAttenuatesQuietKeepsLoud]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanHandlesRecordingsLongerThanHalfAnHour]' started.
-2026-12-10 12:04:46.267025+0000 HandyTools[4222:114372] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-10 12:04:46.347594+0000 HandyTools[4222:114372] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-10 12:04:47.782572+0000 HandyTools[4222:114372] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-10 12:04:47.917249+0000 HandyTools[4222:114372] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-10 12:04:47.917482+0000 HandyTools[4222:114372] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-10 12:04:47.917694+0000 HandyTools[4222:114372] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-10 12:04:47.917874+0000 HandyTools[4222:114372] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-10 12:04:47.924909+0000 HandyTools[4222:114372] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-10 12:04:47.925168+0000 HandyTools[4222:114372] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-10 12:04:47.930563+0000 HandyTools[4222:115968] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-10 12:04:47.930811+0000 HandyTools[4222:115968] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-10 12:04:48.673991+0000 HandyTools[4222:85243] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-10 12:04:49.600164+0000 HandyTools[4222:91236] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:8216
-2026-12-10 12:04:49.600547+0000 HandyTools[4222:91236] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:4546
-2026-12-10 12:04:49.703020+0000 HandyTools[4222:114372] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-10 12:04:49.703127+0000 HandyTools[4222:114372] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-10 12:04:49.703201+0000 HandyTools[4222:114372] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-10 12:04:49.703248+0000 HandyTools[4222:114372] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-10 12:04:49.704596+0000 HandyTools[4222:114372] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-10 12:04:49.704784+0000 HandyTools[4222:114372] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-10 12:04:49.712775+0000 HandyTools[4222:115957] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-10 12:04:49.712854+0000 HandyTools[4222:115957] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+Test Case '-[HandyToolsTests.RestSoundsTests testTheTrainClicksOverTheJoints]' passed (2.842 seconds).
+Test Case '-[HandyToolsTests.RestSoundsTests testTonesAreTonesAndNoiseIsNoise]' started.
+Test Case '-[HandyToolsTests.RestSoundsTests testTonesAreTonesAndNoiseIsNoise]' passed (0.965 seconds).
+Test Case '-[HandyToolsTests.RestSoundsTests testWavesSwellAndDrawBack]' started.
+Test Case '-[HandyToolsTests.RestSoundsTests testWavesSwellAndDrawBack]' passed (0.972 seconds).
+Test Suite 'RestSoundsTests' passed at 2026-12-10 12:15:04.479.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 17.960 (17.976) seconds
+Test Suite 'ResultScreenTests' started at 2026-12-10 12:15:04.480.
+Test Case '-[HandyToolsTests.ResultScreenTests testEveryReadyMadeToolLandsOnItsJobsScreenOrIsAnOpenGap]' started.
+ACC| SCORE ready-made-on-real-screen n=94 1.000
+Test Case '-[HandyToolsTests.ResultScreenTests testEveryReadyMadeToolLandsOnItsJobsScreenOrIsAnOpenGap]' passed (0.004 seconds).
+Test Suite 'ResultScreenTests' passed at 2026-12-10 12:15:04.484.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'ReturnByTests' started at 2026-12-10 12:15:05.086.
+Test Case '-[HandyToolsTests.ReturnByTests testDeadlineIsNineInTheMorningSoManyDaysAfterTheReceipt]' started.
+Test Case '-[HandyToolsTests.ReturnByTests testDeadlineIsNineInTheMorningSoManyDaysAfterTheReceipt]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.ReturnByTests testStepNeedsAReceiptAndTheStarterIsWired]' started.
+Test Case '-[HandyToolsTests.ReturnByTests testStepNeedsAReceiptAndTheStarterIsWired]' passed (0.261 seconds).
+Test Case '-[HandyToolsTests.ReturnByTests testWordingAndSettings]' started.
+Test Case '-[HandyToolsTests.ReturnByTests testWordingAndSettings]' passed (0.003 seconds).
+Test Suite 'ReturnByTests' passed at 2026-12-10 12:15:05.356.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.267 (0.270) seconds
+Test Suite 'ReviewRegressionTests' started at 2026-12-10 12:15:05.356.
+Test Case '-[HandyToolsTests.ReviewRegressionTests testAmazonJobScamIsLikelyScam]' started.
+Test Case '-[HandyToolsTests.ReviewRegressionTests testAmazonJobScamIsLikelyScam]' passed (0.072 seconds).
+Test Case '-[HandyToolsTests.ReviewRegressionTests testCleanTextKeepsLinesByDefault]' started.
+Test Case '-[HandyToolsTests.ReviewRegressionTests testCleanTextKeepsLinesByDefault]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.ReviewRegressionTests testCleanTextParagraphReflowsWrappedLines]' started.
+Test Case '-[HandyToolsTests.ReviewRegressionTests testCleanTextParagraphReflowsWrappedLines]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ReviewRegressionTests testCommonAudioFormatsAreRecognised]' started.
+Test Case '-[HandyToolsTests.ReviewRegressionTests testCommonAudioFormatsAreRecognised]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ReviewRegressionTests testDueDateParser]' started.
+Test Case '-[HandyToolsTests.ReviewRegressionTests testDueDateParser]' passed (0.008 seconds).
+Test Case '-[HandyToolsTests.ReviewRegressionTests testExternalMp3GetsTranscodedForSpeech]' started.
+Test Case '-[HandyToolsTests.ReviewRegressionTests testExternalMp3GetsTranscodedForSpeech]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ReviewRegressionTests testHtmlFileIsStrippedToReadableText]' started.
+Test Case '-[HandyToolsTests.ReviewRegressionTests testHtmlFileIsStrippedToReadableText]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.ReviewRegressionTests testInferredSchemeIsNotReportedAsUnencrypted]' started.
+Test Case '-[HandyToolsTests.ReviewRegressionTests testInferredSchemeIsNotReportedAsUnencrypted]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.ReviewRegressionTests testLegitGoogleSubdomainIsNotALookAlike]' started.
