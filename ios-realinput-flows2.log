@@ -47,8 +47,9 @@ REALINPUT whiteboard-email: result (run-result)
 REALINPUT chat-scam: result (run-result)
 REALINPUT rewrite-clear: result (run-result)
 REALINPUT signature-contact: result (run-result)
-Test Case '-[HandyToolsUITests.RealInputTests testSecondHalfOfFlowsRunOnRealFiles]' passed (1388.583 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 1388.583 (1388.608) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 1388.583 (1388.624) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 1388.583 (1388.629) seconds
+Test Case '-[HandyToolsUITests.RealInputTests testSecondHalfOfFlowsRunOnRealFiles]' passed (1819.223 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 1819.223 (1819.324) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 1819.223 (1819.325) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 1819.223 (1819.328) seconds
 ** TEST EXECUTE SUCCEEDED **
+SLOW| main thread busy at 09:55:50 (sample 9): 77% busy in: protocol witness for View.body.getter in conformance ScamVerdictCard | ScamVerdictCard.body.getter | closure #1 in ScamVerdictCard.body.getter | ScamVerdictCard.reportView(_:)
