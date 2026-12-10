@@ -24,18 +24,24 @@ enum Paper {
         return lines.count >= 8 && words.count >= 14 || (lines.count >= 5 && area > 0.06)
     }
 
-    static func classify(_ lines: [DocEngine.OCRLine], now: Date = Date()) -> Read? {
-        guard isMostlyWriting(lines) else { return nil }
+    /// `as` forces the kind (the on-device model's reading, PaperAI): each kind's own gist is still built from the text.
+    static func classify(_ lines: [DocEngine.OCRLine], now: Date = Date(), as forced: Kind? = nil) -> Read? {
+        guard forced != nil || isMostlyWriting(lines), !lines.isEmpty else { return nil }
+        func only(_ k: Kind) -> Bool { forced == nil || forced == k }
+        func surely(_ k: Kind) -> Bool { forced == k }
         let text = lines.map(\.text).joined(separator: "\n")
         let low = text.lowercased()
         func has(_ p: String) -> Bool { low.range(of: p, options: .regularExpression) != nil }
 
         // A grid with weekday headings: a calendar (day numbers) or a people-by-day schedule (names down the side).
         let board = Understand.parse(lines, now: now)
-        if board.kind == .people, !board.people.isEmpty {
+        if surely(.schedule) && board.people.isEmpty && Set(lines.compactMap { Understand.weekday($0.text) }).count < 4 {
+            return Read(kind: .schedule, name: "A weekly schedule board", gist: "\(lines.count) lines across the week.", text: text)
+        }
+        if only(.schedule), board.kind == .people, !board.people.isEmpty {
             return Read(kind: .schedule, name: "A weekly schedule board", gist: scheduleGist(board, lines: lines), text: text)
         }
-        if board.kind == .calendar {
+        if only(.calendar), board.kind == .calendar || surely(.calendar) {
             let n = board.events.count
             return Read(kind: .calendar, name: "A month calendar",
                         gist: n == 0 ? "A calendar page — nothing written on the days." : "\(n) thing\(n == 1 ? "" : "s") written on the days.", text: text)
@@ -44,7 +50,7 @@ enum Paper {
         // A board with the days of the week as headings (MON, TUE…): a schedule, even when the handwriting under
         // them is too rough to read as names — "Joe 535" under the days is a rota, not a dish with a price.
         let dayHeads = Set(lines.filter { $0.text.count <= 10 }.compactMap { Understand.weekday($0.text) })
-        if dayHeads.count >= 4 {
+        if only(.schedule), dayHeads.count >= 4 || surely(.schedule) {
             return Read(kind: .schedule, name: "A weekly schedule board", gist: scheduleGist(board, lines: lines), text: text)
         }
 
@@ -52,7 +58,7 @@ enum Paper {
         // receipt") with money on it. "BILL TO" on a receipt doesn't make it a bill.
         let moneyLines = lines.filter { $0.text.range(of: #"\d[.,]\d{2}\b"#, options: .regularExpression) != nil }.count
         let saysReceipt = lines.contains { $0.text.range(of: #"^\s*(sales |cash |payment )?receipt\b"#, options: [.regularExpression, .caseInsensitive]) != nil }
-        if (moneyLines >= 3 && has(#"\b(total|subtotal|amount due|balance|cash|change|vat|gst|tax|visa|mastercard)\b"#)) || (saysReceipt && moneyLines >= 1) || lines.filter({ $0.text.range(of: #"^\s*receipt\s*$"#, options: [.regularExpression, .caseInsensitive]) != nil }).count >= 2 {
+        if only(.receipt), surely(.receipt) || (moneyLines >= 3 && has(#"\b(total|subtotal|amount due|balance|cash|change|vat|gst|tax|visa|mastercard)\b"#)) || (saysReceipt && moneyLines >= 1) || lines.filter({ $0.text.range(of: #"^\s*receipt\s*$"#, options: [.regularExpression, .caseInsensitive]) != nil }).count >= 2 {
             let r = DataGrab.receipt(text)
             // The total often sits on its own line far from the word TOTAL: then it is the largest amount on the page.
             let amounts = lines.compactMap { l -> Double? in
@@ -64,7 +70,7 @@ enum Paper {
             if let t = r.total ?? amounts.max() {
                 return Read(kind: .receipt, name: "A receipt\(from)", gist: "Total \(r.currency.isEmpty ? (text.contains("$") ? "$" : "") : r.currency)\(String(format: "%.2f", t))\(when).", text: text)
             }
-            if saysReceipt || moneyLines >= 3 {
+            if saysReceipt || moneyLines >= 3 || surely(.receipt) {
                 return Read(kind: .receipt, name: "A receipt\(from)", gist: "The total is hard to read on this photo — open it to check the amounts.", text: text)
             }
         }
@@ -73,12 +79,12 @@ enum Paper {
         let priced = lines.compactMap { MenuReader.splitPrice($0.text) }.filter { $0.name.filter(\.isLetter).count >= 3 }
         // Menus often print the price on its own line beside the dish ("香辣鱼" then "50元"): count those too.
         let priceOnly = lines.filter { MenuReader.isPriceOnly($0.text) }.count
-        if priced.count >= 5 || (moneyLines >= 6 && !has(#"\b(total|subtotal|change)\b"#)) || (priceOnly >= 5 && !has(#"\b(total|subtotal|tax|amount)\b"#)) {
+        if only(.menu), surely(.menu) || priced.count >= 5 || (moneyLines >= 6 && !has(#"\b(total|subtotal|change)\b"#)) || (priceOnly >= 5 && !has(#"\b(total|subtotal|tax|amount)\b"#)) {
             let n = max(priced.count, moneyLines, priceOnly)
             return Read(kind: .menu, name: "A menu", gist: "\(n) dishes with prices — open it to read it in your language and check allergens.", text: text)
         }
 
-        if LabelFirst.isLabel(text) {
+        if only(.label), surely(.label) || LabelFirst.isLabel(text) {
             let medicine = has(#"\b(tablets?|capsules?|mg|dose|dosage|pharmacist|doctor)\b"#)
             return Read(kind: .label, name: medicine ? "A medicine label" : "A product label",
                         gist: medicine ? "The label's own words, grouped: directions, warnings, expiry." : "What it contains and how to use it, as printed.", text: text)
@@ -92,7 +98,7 @@ enum Paper {
         // A letter or bill also carries a date: those words keep it out of the poster pile.
         let letter = lines.contains { $0.text.range(of: #"^\s*dear [^,]{1,40},\s*$"#, options: [.regularExpression, .caseInsensitive]) != nil }
         let billy = letter || has(#"\b(invoice|statement|account (no|number)|amount due|payment due|due date|pay by)\b"#)
-        if !billy, lines.count <= 30, (ev.start != nil && !ev.title.isEmpty && (dated || timed)) || (posterWords.count >= 2 && (dated || timed)) {
+        if only(.poster), surely(.poster) || (!billy && lines.count <= 30 && ((ev.start != nil && !ev.title.isEmpty && (dated || timed)) || (posterWords.count >= 2 && (dated || timed)))) {
             let title = ev.title.isEmpty ? (lines.max { $0.box.height < $1.box.height }?.text ?? lines[0].text) : ev.title
             let when = ev.start.map { s -> String in
                 let c = Calendar.current.dateComponents([.hour, .minute], from: s)
@@ -103,13 +109,13 @@ enum Paper {
 
         // A business card: a phone or email and few lines.
         let card = DataGrab.card(text)
-        if lines.count <= 14, !card.phones.isEmpty || !card.emails.isEmpty, !card.name.isEmpty || !card.company.isEmpty {
+        if only(.card), surely(.card) || (lines.count <= 14 && (!card.phones.isEmpty || !card.emails.isEmpty) && (!card.name.isEmpty || !card.company.isEmpty)) {
             let who = [card.name, card.company].filter { !$0.isEmpty }.joined(separator: ", ")
             return Read(kind: .card, name: "A business card", gist: who, text: text)
         }
 
         // An event poster: a date (and usually a time) with a big title, not too much text.
-        if !billy, let s = ev.start, !ev.title.isEmpty, lines.count <= 30 {
+        if only(.poster), !billy, let s = ev.start, !ev.title.isEmpty, lines.count <= 30 {
             let c = Calendar.current.dateComponents([.hour, .minute], from: s)
             let timed = (c.hour ?? 0) != 0 || (c.minute ?? 0) != 0
             return Read(kind: .poster, name: "An event poster",
@@ -118,7 +124,7 @@ enum Paper {
 
         // A letter or bill. "Dear" only counts opening a letter ("Dear Ms Lee,"), not inside a note ("2 dear Gu lettuce").
         let listy = board.kind == .lists && board.tasks.count >= 8 && moneyLines < 2
-        if !listy, letter || has(#"\b(invoice|statement|account (no|number)|amount due|payment due|due date|pay by|bill)\b"#) {
+        if only(.bill), surely(.bill) || (!listy && (letter || has(#"\b(invoice|statement|account (no|number)|amount due|payment due|due date|pay by|bill)\b"#))) {
             let s = ScanSmart.read(text, now: now)
             var g: [String] = []
             if let a = s.amount { g.append("Amount " + String(format: "%.2f", a)) }
@@ -126,9 +132,10 @@ enum Paper {
             return Read(kind: .bill, name: "A letter or bill", gist: g.isEmpty ? (s.from.isEmpty ? "A letter." : "From \(s.from).") : g.joined(separator: ", ") + ".", text: text)
         }
 
-        if board.kind == .lists, board.tasks.count >= 3 {
+        if only(.lists), (board.kind == .lists && board.tasks.count >= 3) || surely(.lists) {
             let secs = Set(board.tasks.map(\.section).filter { !$0.isEmpty })
             let done = board.tasks.filter(\.done).count
+            if board.tasks.isEmpty { return Read(kind: .lists, name: "A list of things to do", gist: "\(lines.count) lines.", text: text) }
             var g = "\(board.tasks.count) items"
             if secs.count > 1 { g += " under \(secs.count) headings" }
             if done > 0 { g += ", \(done) ticked off" }

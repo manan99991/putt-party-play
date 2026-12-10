@@ -118,7 +118,7 @@ enum Identifier {
         // with a barcode stays a product.
         if barcode == nil, animal == nil {
             let all = DocEngine.recognize(image.normalizedUp())
-            out.paper = Paper.classify(all)
+            out.paper = await PaperAI.classify(all)
         }
         return out
     }

@@ -57,6 +57,10 @@ enum Paper {
     static func classify(_ lines: [DocEngine.OCRLine], now: Date = Date()) -> Read? { nil }
     static func encode(_ r: Read) -> String { r.name }
 }
+/// The model's reading of paper lives in the app; the share sheet's stand-in Paper never names paper either.
+enum PaperAI {
+    static func classify(_ lines: [DocEngine.OCRLine], now: Date = Date(), timeout: TimeInterval = 15) async -> Paper.Read? { nil }
+}
 
 // Live progress for long engine work is shown on the app's run screen; in the share sheet it's a no-op.
 @MainActor final class RunProgress {
