@@ -41,20 +41,14 @@ REALINPUT reel-captions: result (run-result)
 REALINPUT video-minute-email: result (run-result)
 REALINPUT pdf-summary: result (run-result)
 REALINPUT pdf-english: result (run-result)
-<unknown>:0: error: -[HandyToolsUITests.RealInputTests testSecondHalfOfFlowsRunOnRealFiles] : Failed to get matching snapshots: Unable to perform work on main run loop, process main thread busy for 30.0s
-Test Case '-[HandyToolsUITests.RealInputTests testSecondHalfOfFlowsRunOnRealFiles]' failed (1664.537 seconds).
-	 Executed 1 test, with 1 failure (0 unexpected) in 1664.537 (1664.577) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 1664.537 (1664.603) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 1664.537 (1664.608) seconds
-** TEST EXECUTE FAILED **
-SLOW| main thread busy at 09:40:32 (sample 3): 100% busy in: closure #1 in closure #1 in static Deadline.run<A>(_:_:) | closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:)
-HANG| main thread stuck at 09:40:45 (sample 4): 100% busy in: closure #1 in closure #1 in static Deadline.run<A>(_:_:) | closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:)
-HANG| main thread stuck at 09:40:56 (sample 5): 100% busy in: closure #1 in closure #1 in static Deadline.run<A>(_:_:) | closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:)
-HANG| main thread stuck at 09:41:03 (sample 6): 100% busy in: closure #1 in closure #1 in static Deadline.run<A>(_:_:) | closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:)
-HANG| main thread stuck at 09:41:11 (sample 7): 100% busy in: closure #1 in closure #1 in static Deadline.run<A>(_:_:) | closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:)
-HANG| main thread stuck at 09:41:19 (sample 8): 100% busy in: closure #1 in closure #1 in static Deadline.run<A>(_:_:) | closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:)
-HANG| main thread stuck at 09:41:25 (sample 9): 100% busy in: closure #1 in closure #1 in static Deadline.run<A>(_:_:) | closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:)
-HANG| main thread stuck at 09:41:34 (sample 10): 100% busy in: closure #1 in closure #1 in static Deadline.run<A>(_:_:) | closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:)
-HANG| main thread stuck at 09:41:46 (sample 11): 100% busy in: closure #1 in closure #1 in static Deadline.run<A>(_:_:) | closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:)
-HANG| main thread stuck at 09:42:25 (sample 12): 100% busy in: closure #1 in closure #1 in static Deadline.run<A>(_:_:) | closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:)
-HANG| main thread stuck at 09:43:35 (sample 13): 100% busy in: closure #1 in closure #1 in static Deadline.run<A>(_:_:) | closure #1 in static ChainMedia.speak(_:rate:voice:) | Reader.exportAudio() | Reader.utterance(_:)
+REALINPUT pdf-listen: result (run-result)
+REALINPUT page-listen: result (run-steplog)
+REALINPUT whiteboard-email: result (run-result)
+REALINPUT chat-scam: result (run-result)
+REALINPUT rewrite-clear: result (run-result)
+REALINPUT signature-contact: result (run-result)
+Test Case '-[HandyToolsUITests.RealInputTests testSecondHalfOfFlowsRunOnRealFiles]' passed (1388.583 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 1388.583 (1388.608) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 1388.583 (1388.624) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 1388.583 (1388.629) seconds
+** TEST EXECUTE SUCCEEDED **
