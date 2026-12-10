@@ -34,6 +34,7 @@ enum Completion {
         let out = await work()
         let (away, line) = await MainActor.run { (UIApplication.shared.applicationState == .background, body(out)) }
         if away { notifyDone(tool, ok: ok(out), body: line, open: open) }
+        else if ok(out) { await MainActor.run { RatingAsk.madeSomething() } }
         await endBG(id)
         return out
     }

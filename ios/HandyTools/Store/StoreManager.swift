@@ -137,7 +137,7 @@ final class StoreManager: ObservableObject {
         do {
             switch try await product.purchase() {
             case .success(let verification):
-                if case .verified(let t) = verification { await t.finish(); setPremium(true) }
+                if case .verified(let t) = verification { await t.finish(); setPremium(true); await MainActor.run { RatingAsk.subscribed() } }
             case .userCancelled, .pending: break
             @unknown default: break
             }

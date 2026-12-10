@@ -63,6 +63,8 @@ struct GPSDashboardView: View {
     @State private var autoNote: String?
     /// When a drive began after the pin was saved: the pin is out of date (29 Nov, Manan's car was home, the pin at the mall).
     @State private var movedSince: Date?
+    /// The plain-words "why Always" page, shown before iPhone's own location prompt (9 Dec, Manan).
+    @State private var whyAlways = false
 
     var body: some View {
         ToolPage(title: "GPS Dashboard", subtitle: "Find your parked car, grab your exact location to share, and get a full driving dashboard — all from GPS.") {
@@ -89,7 +91,7 @@ struct GPSDashboardView: View {
                     Label(L("Want Tenzy to do this by itself next time?"), systemImage: "car.side.arrowtriangle.down.fill").font(HandyFont.bodyStrong)
                     Text(L("When you stop driving and walk away, your spot saves on its own. One tap, nothing else to set up.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     HStack(spacing: HandySpacing.s8) {
-                        Button { autoOn = true; auto.turnOn(); offerAuto = false; Task { await refreshAlertsAllowed() } } label: {
+                        Button { askAuto() } label: {
                             Label(L("Turn on"), systemImage: "checkmark").frame(maxWidth: .infinity)
                         }.primaryButton().accessibilityIdentifier("gps-autopark-offer-on")
                         Button { offerAuto = false; autoOfferDeclined = true } label: { Text(L("Not now")) }.compactButton()
@@ -119,6 +121,12 @@ struct GPSDashboardView: View {
             if gps.denied { LimitNote("Location access is off. Allow it in Settings for parking, your location and speed.") }
             Text(L("Speed comes from GPS, so it lags a second and reads low under trees or between tall buildings. Trip tracking pauses when you leave the app."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+        }
+        .sheet(isPresented: $whyAlways) {
+            ParkingWhyAlways { allow in
+                whyAlways = false
+                if allow { autoOn = true; auto.turnOn(); offerAuto = false; Task { await refreshAlertsAllowed() } }
+            }
         }
         .onAppear {
             checkMoved()
@@ -216,7 +224,7 @@ struct GPSDashboardView: View {
                     Button { park() } label: { Label(L("My car is here — save it"), systemImage: "mappin.and.ellipse").frame(maxWidth: .infinity) }
                         .primaryButton().disabled(gps.coordinate == nil).accessibilityIdentifier("gps-moved-save")
                     if !autoOn {
-                        Button { autoOn = true; auto.turnOn(); Task { await refreshAlertsAllowed() } } label: {
+                        Button { askAuto() } label: {
                             Label(L("Save it by itself after every drive"), systemImage: "car.side.arrowtriangle.down.fill").frame(maxWidth: .infinity)
                         }.secondaryButton().accessibilityIdentifier("gps-moved-auto")
                     }
@@ -405,14 +413,20 @@ struct GPSDashboardView: View {
 
     // MARK: Save my spot automatically
 
+    /// Turning on automatic parking: when iPhone still has to ask for location, explain first, then ask.
+    private func askAuto() {
+        if auto.authorization == .authorizedAlways || Launch.uitest { autoOn = true; auto.turnOn(); offerAuto = false; Task { await refreshAlertsAllowed() }; return }
+        whyAlways = true
+    }
+
     /// One switch, no setup (Manan, 24 Nov): Tenzy notices the drive ending and saves where you got out. Uses only the
     /// While Using location and Motion & Fitness. Shows what's still needed, with a Settings button for each, and a
     /// Test run that checks everything and sends a sample alert.
     private var automaticCard: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             Toggle(isOn: Binding(get: { autoOn }, set: { on in
-                autoOn = on
-                if on { auto.turnOn() } else { auto.turnOff() }
+                if on { askAuto(); return }
+                autoOn = false; auto.turnOff()
                 autoTest = nil
                 Task { await refreshAlertsAllowed() }
             })) {

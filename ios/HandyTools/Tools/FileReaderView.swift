@@ -1,6 +1,8 @@
 import SwiftUI
 import WebKit
 import QuickLook
+import ImageIO
+import UIKit
 
 /// Shows whatever FileReaders made of a file, in the way that kind of thing is meant to be gone through: a book
 /// you page through by chapter with your place kept, a comic page by page, an email with its attachments, a
@@ -8,6 +10,9 @@ import QuickLook
 /// table by table. Anything inside (an attachment, a file in a ZIP) opens the same way, one level deeper.
 struct FileReaderView: View {
     let url: URL
+    /// When set, a file opened from inside (a ZIP entry, an attachment) that a Tenzy tool can work on gets a
+    /// "Use in a tool" button that hands it on.
+    var useInTool: ((Given) -> Void)? = nil
     @State private var reading: FileReaders.Reading?
     @State private var inner: URL?
 
@@ -21,7 +26,16 @@ struct FileReaderView: View {
         }
         .sheet(item: Binding(get: { inner.map(IdentURL.init) }, set: { inner = $0?.url })) { i in
             NavigationStack {
-                ScrollView { FileReaderView(url: i.url).padding(HandySpacing.gutter) }
+                ScrollView {
+                    VStack(spacing: HandySpacing.s12) {
+                        FileReaderView(url: i.url, useInTool: useInTool)
+                        if let useInTool, let g = Given.from(file: i.url) {
+                            Button { inner = nil; useInTool(g) } label: { Label(L("Use in a tool"), systemImage: "wand.and.stars").frame(maxWidth: .infinity) }
+                                .secondaryButton().accessibilityIdentifier("inner-use-in-tool")
+                        }
+                        KeepShare(i.url, tool: "File Opener")
+                    }.padding(HandySpacing.gutter)
+                }
                     .navigationTitle(i.url.lastPathComponent).navigationBarTitleDisplayMode(.inline)
                     .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { inner = nil } }
                                ToolbarItem(placement: .primaryAction) { ShareLink(item: i.url) { Image(systemName: "square.and.arrow.up") } } }
@@ -324,27 +338,155 @@ private struct DatabaseReader: View {
     }
 }
 
+/// What's inside an archive (9 Dec, Manan: "preview all the files inside, select several, save and share them right
+/// from Tenzy"). A grid with real thumbnails for pictures, tap to open one, Select (with a finger-sweep to pick a run)
+/// or Select all, then Share, Save to Files or Save to Photos for everything picked at once.
 private struct ArchiveReader: View {
     let entries: [FileReaders.ArchiveEntry]
     let kind: String
     let open: (FileReaders.ArchiveEntry) -> Void
+    @State private var selecting = false
+    @State private var selected: Set<String> = []
+    @State private var frames: [String: CGRect] = [:]
+    @State private var working = false
+    @State private var note: String?
+    @State private var exportURLs: [URL] = []
+    @State private var exporting = false
+
+    private var shown: [FileReaders.ArchiveEntry] { Array(entries.filter { !$0.name.hasSuffix("/") }.prefix(1000)) }
+    private var picked: [FileReaders.ArchiveEntry] { shown.filter { selected.contains($0.id.uuidString) } }
+    private var pickedMedia: Int { picked.filter { [.image, .video].contains(FileKind.of(ext: ($0.name as NSString).pathExtension)) }.count }
+
     var body: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            Text("\(kind) · \(entries.count) \(L(entries.count == 1 ? "file" : "files")) — \(L("tap one to open it"))").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-            LazyVStack(spacing: 6) {
-                ForEach(entries.prefix(500)) { e in
-                    Button { open(e) } label: {
-                        HStack { Image(systemName: icon(e.name)).foregroundStyle(HandyColor.accent).frame(width: 22)
-                            Text(e.name).font(HandyFont.caption).lineLimit(2).multilineTextAlignment(.leading); Spacer()
-                            if e.size > 0 { Text(ByteCountFormatter.string(fromByteCount: Int64(e.size), countStyle: .file)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) } }
-                        .padding(10).background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 10))
-                    }.buttonStyle(.plain)
+            HStack {
+                Text("\(kind) · \(shown.count) \(L(shown.count == 1 ? "file" : "files"))").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                Spacer()
+                if selecting {
+                    Button(selected.count == shown.count ? L("Clear") : L("Select all")) {
+                        selected = selected.count == shown.count ? [] : Set(shown.map { $0.id.uuidString })
+                    }.font(HandyFont.caption.weight(.semibold)).accessibilityIdentifier("archive-select-all")
                 }
+                Button(selecting ? L("Done") : L("Select")) { selecting.toggle(); if !selecting { selected = [] } }
+                    .font(HandyFont.caption.weight(.semibold)).accessibilityIdentifier("archive-select")
             }
+            Text(selecting ? L("Tap or sweep a finger across files to pick them.") : L("Tap a file to preview it. Tap Select to save or share several at once."))
+                .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+            ScrollViewReader { proxy in
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 100), spacing: 8)], spacing: 8) {
+                    ForEach(shown) { e in
+                        let id = e.id.uuidString
+                        ArchiveTile(entry: e, selecting: selecting, on: selected.contains(id))
+                            .id(id).paintCell(id)
+                            .onTapGesture {
+                                if selecting { if selected.contains(id) { selected.remove(id) } else { selected.insert(id) } }
+                                else { open(e) }
+                            }
+                    }
+                }
+                .onPreferenceChange(PaintCellFrames.self) { frames = $0 }
+                .paintSelect(active: selecting, frames: frames, selected: $selected, proxy: proxy)
+            }
+            if selecting && !selected.isEmpty {
+                VStack(spacing: HandySpacing.s8) {
+                    Text("\(selected.count) \(L(selected.count == 1 ? "file picked" : "files picked"))").font(HandyFont.caption.weight(.semibold))
+                    HStack(spacing: HandySpacing.s8) {
+                        Button { Task { await act(.share) } } label: { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
+                            .primaryButton().accessibilityIdentifier("archive-share")
+                        Button { Task { await act(.files) } } label: { Label(L("Save to Files"), systemImage: "folder").frame(maxWidth: .infinity) }
+                            .secondaryButton().accessibilityIdentifier("archive-files")
+                    }
+                    if pickedMedia > 0 {
+                        Button { Task { await act(.photos) } } label: { Label(L("Save \(pickedMedia) to Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity) }
+                            .secondaryButton().accessibilityIdentifier("archive-photos")
+                    }
+                }.disabled(working)
+            }
+            if working { HStack { BusySpinner(); Text(L("Getting your files ready…")).font(HandyFont.caption) } }
+            if let note { Label(note, systemImage: "checkmark.circle.fill").font(HandyFont.caption).foregroundStyle(HandyColor.success) }
+        }
+        .sheet(isPresented: $exporting) { FilesExporter(urls: exportURLs) { ok in exporting = false; if ok { note = L("Saved to Files") } }.ignoresSafeArea() }
+    }
+
+    private enum Act { case share, files, photos }
+
+    /// Unpacks the picked files off the main thread, then hands them on. Same-named files in different folders are kept apart.
+    private func act(_ a: Act) async {
+        working = true; note = nil
+        let list = picked
+        let urls: [URL] = await Task.detached(priority: .userInitiated) {
+            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("picked-\(UUID().uuidString.prefix(6))", isDirectory: true)
+            try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+            var used: Set<String> = [], out: [URL] = []
+            for e in list {
+                guard let d = e.data() else { continue }
+                var name = (e.name as NSString).lastPathComponent; if name.isEmpty { name = "file" }
+                let base = (name as NSString).deletingPathExtension, ext = (name as NSString).pathExtension
+                var n = 2; while used.contains(name.lowercased()) { name = ext.isEmpty ? "\(base) \(n)" : "\(base) \(n).\(ext)"; n += 1 }
+                used.insert(name.lowercased())
+                let u = dir.appendingPathComponent(name)
+                if (try? d.write(to: u)) != nil { out.append(u) }
+            }
+            return out
+        }.value
+        working = false
+        guard !urls.isEmpty else { note = nil; return }
+        switch a {
+        case .share: SharePresenter.present(urls)
+        case .files: exportURLs = urls; exporting = true
+        case .photos:
+            var ok = 0
+            for u in urls {
+                let k = FileKind.of(ext: u.pathExtension)
+                if k == .image, let d = try? Data(contentsOf: u), await PhotoSaver.save(d) { ok += 1 }
+                else if k == .video, await PhotoSaver.saveVideo(u) { ok += 1 }
+            }
+            note = ok > 0 ? String(format: L("%d saved to Photos"), ok) : L("Photos access is off. Allow it in Settings to save here.")
         }
     }
-    private func icon(_ n: String) -> String {
-        switch FileKind.of(ext: (n as NSString).pathExtension) {
+}
+
+/// One file in the grid: a real thumbnail for pictures, its kind's icon otherwise, name and size underneath.
+private struct ArchiveTile: View {
+    let entry: FileReaders.ArchiveEntry
+    let selecting: Bool
+    let on: Bool
+    @State private var thumb: UIImage?
+    var body: some View {
+        VStack(spacing: 4) {
+            ZStack(alignment: .topTrailing) {
+                RoundedRectangle(cornerRadius: 10).fill(HandyColor.surface).frame(height: 92)
+                    .overlay {
+                        if let thumb { Image(uiImage: thumb).resizable().scaledToFill().frame(height: 92).clipped() }
+                        else { Image(systemName: icon).font(.system(size: 28)).foregroundStyle(HandyColor.accent) }
+                    }
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(on ? HandyColor.accent : .clear, lineWidth: 3))
+                if selecting {
+                    Image(systemName: on ? "checkmark.circle.fill" : "circle").font(.system(size: 20)).foregroundStyle(on ? HandyColor.accent : .white)
+                        .shadow(radius: 2).padding(5)
+                }
+            }
+            Text((entry.name as NSString).lastPathComponent).font(HandyFont.micro).lineLimit(1).truncationMode(.middle)
+            if entry.size > 0 { Text(ByteCountFormatter.string(fromByteCount: Int64(entry.size), countStyle: .file)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
+        }
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(on ? .isSelected : [])
+        .task(id: entry.id) {
+            guard FileKind.of(ext: (entry.name as NSString).pathExtension) == .image else { return }
+            let e = entry
+            thumb = await Task.detached(priority: .utility) { () -> UIImage? in
+                guard let d = e.data(), d.count < 60_000_000,
+                      let src = CGImageSourceCreateWithData(d as CFData, nil),
+                      let cg = CGImageSourceCreateThumbnailAtIndex(src, 0, [kCGImageSourceCreateThumbnailFromImageAlways: true,
+                          kCGImageSourceThumbnailMaxPixelSize: 240, kCGImageSourceCreateThumbnailWithTransform: true] as CFDictionary) else { return nil }
+                return UIImage(cgImage: cg)
+            }.value
+        }
+    }
+    private var icon: String {
+        switch FileKind.of(ext: (entry.name as NSString).pathExtension) {
         case .image: return "photo"; case .video: return "film"; case .audio: return "waveform"; case .document: return "doc.richtext"
         case .archive: return "archivebox"; case .code, .text: return "doc.plaintext"; default: return "doc"
         }
