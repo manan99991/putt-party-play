@@ -1,5 +1,5 @@
 == smoke (results)
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' passed (198.940 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 198.940 (198.952) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 198.940 (198.959) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 198.940 (198.964) seconds
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' passed (390.422 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 390.422 (390.503) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 390.422 (390.511) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 390.422 (390.518) seconds
