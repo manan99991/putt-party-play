@@ -9,3 +9,26 @@ Test Case '-[HandyToolsUITests.CameraButtonTests testFitUnderALimitTakesAPhoto]'
 Test Case '-[HandyToolsUITests.CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]' started.
 Test Case '-[HandyToolsUITests.CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]' passed (30.688 seconds).
 Test Case '-[HandyToolsUITests.CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]' passed (345.540 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPhotoStudioTakesAPhoto]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testPhotoStudioTakesAPhoto]' passed (27.449 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPostAVideoGoesStraightToThePlatformPicked]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testPostAVideoGoesStraightToThePlatformPicked]' passed (42.148 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPostItRecordsAClip]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testPostItRecordsAClip]' passed (23.837 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPriceCheckReadsAShelfPhoto]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/CameraButtonTests.swift:85: error: -[HandyToolsUITests.CameraButtonTests testPriceCheckReadsAShelfPhoto] : XCTAssertTrue failed - Price check didn't read the photo it took — on screen: no known page — Price Check, Spot the real bargain, keep the cart under budget, and decode any label — right in the aisle. / 1 / Best deal: snap a photo of the shelf/screen or type in a couple of prices and sizes — it shows the true cost per unit. / 2 / Cart vs budget: tap items in as you shop and watch what's left. / 3 / Sale price: "30% off, then an extra 20%" — see what you really pay and the real discount. / 4 / Split the bill: total, tip and tax, how many people — what each one pays, rounded the way you like. / 5 / Decode label: snap an ingredients or nutrition label for a plain-language read. / 44 seconds / Reading prices… / add a size to compare
+Test Case '-[HandyToolsUITests.CameraButtonTests testPriceCheckReadsAShelfPhoto]' failed (177.308 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPrivacyScrubberTakesAPhoto]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testPrivacyScrubberTakesAPhoto]' passed (38.002 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testReadyToSendTakesAPhoto]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testReadyToSendTakesAPhoto]' passed (27.806 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testScrubberStylesAreChosenAndTheResultIsShown]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testScrubberStylesAreChosenAndTheResultIsShown]' passed (41.819 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testThePhotoPickerTakesAPhoto]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testThePhotoPickerTakesAPhoto]' passed (26.012 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testTranslateReadsAPhotoItTook]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testTranslateReadsAPhotoItTook]' passed (23.660 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testVideoRecordsAClip]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testVideoRecordsAClip]' passed (20.326 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]' started.
