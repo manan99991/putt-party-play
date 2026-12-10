@@ -1,40 +1,40 @@
-    t =   536.53s Find the "chevron.left" Button
-    t =   536.61s Find the Window (First Match)
-    t =   536.62s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
-    t =   536.70s Checking existence of `Button (Element at index 0)`
-    t =   536.76s Find the Button (Element at index 0)
-    t =   536.83s Find the "chevron.left" Button
-    t =   536.92s Find the "chevron.left" Button
-    t =   537.03s Find the "chevron.left" Button
-    t =   537.11s Checking existence of `"ActivityListView" Other`
-    t =   537.23s Checking existence of `"ActivityListView" Other`
-    t =   537.33s Tap "chevron.left" Button[0.50, 0.50]
-    t =   537.33s     Wait for com.tenzy.toolkit to idle
-    t =   537.34s     Find the "chevron.left" Button
-    t =   537.40s     Check for interrupting elements affecting "chevron.left" Button
-    t =   537.46s     Synthesize event
-    t =   537.46s         Find the "chevron.left" Button
-    t =   537.56s         Find the "chevron.left" Button
-    t =   537.66s         Find the "chevron.left" Button
-    t =   538.04s     Wait for com.tenzy.toolkit to idle
-    t =   539.25s Checking existence of `"Leave" Button`
-    t =   539.36s Checking existence of `"Leave" Button`
-    t =   539.42s Checking existence of `"Discard" Button`
-    t =   539.49s Checking existence of `"Discard" Button`
-    t =   539.54s Checking existence of `"Close" Button`
-    t =   539.60s Checking existence of `"Close" Button`
-    t =   539.66s Checking existence of `"Don't Save" Button`
-    t =   539.71s Checking existence of `"Don't Save" Button`
-    t =   539.77s Waiting 10.0s for "chevron.left" Button to not exist
-    t =   540.81s     Checking `Expect predicate `existsNoRetry == 0` for object "chevron.left" Button`
-    t =   540.81s         Checking existence of `"chevron.left" Button`
-    t =   540.85s Waiting 10.0s for Any (First Match) to exist
-    t =   541.91s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =   541.91s         Checking existence of `Any (First Match)`
-RESULTPAGE run-voice-autotune: ok — 1 share button(s), 71s
-    t =   541.94s Terminate com.tenzy.toolkit:14499
-    t =   542.96s Open com.tenzy.toolkit
-    t =   542.97s     Launch com.tenzy.toolkit
-2026-12-10 05:54:20.835 xcodebuild[3175:15232] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-10 05:54:20.835 xcodebuild[3175:15232] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   544.74s         Setting up automation session
+    t =  1166.78s     Synthesize event
+    t =  1167.22s     Wait for com.tenzy.toolkit to idle
+    t =  1167.72s Swipe down Target Application 'com.tenzy.toolkit'
+    t =  1167.72s     Wait for com.tenzy.toolkit to idle
+    t =  1167.72s     Find the Target Application 'com.tenzy.toolkit'
+    t =  1167.84s     Check for interrupting elements affecting "Tenzy" Application
+    t =  1167.91s     Synthesize event
+    t =  1168.35s     Wait for com.tenzy.toolkit to idle
+    t =  1169.86s Get all elements bound by index for: Elements matching predicate '(label CONTAINS[c] "share" AND (NOT label CONTAINS[c] "shareable")) OR identifier CONTAINS[c] "share" OR label CONTAINS[c] "CSV" OR label CONTAINS[c] "Numbers" OR label CONTAINS[c] "Excel" OR label CONTAINS[c] "Export" OR label BEGINSWITH[c] "Send" OR identifier CONTAINS[c] "csv" OR identifier CONTAINS[c] "xlsx"'
+    t =  1169.93s Checking existence of `Button (Element at index 0)`
+    t =  1170.00s Find the Button (Element at index 0)
+    t =  1170.07s Find the "keep-share" Button
+    t =  1170.14s Checking existence of `"keep-share" Button`
+    t =  1170.18s Find the "keep-share" Button
+    t =  1170.24s Swipe up Target Application 'com.tenzy.toolkit'
+    t =  1170.24s     Wait for com.tenzy.toolkit to idle
+    t =  1170.25s     Find the Target Application 'com.tenzy.toolkit'
+    t =  1170.30s     Check for interrupting elements affecting "Tenzy" Application
+    t =  1170.36s     Synthesize event
+    t =  1170.79s     Wait for com.tenzy.toolkit to idle
+    t =  1172.90s Find the "keep-share" Button
+    t =  1172.96s Swipe up Target Application 'com.tenzy.toolkit'
+    t =  1172.96s     Wait for com.tenzy.toolkit to idle
+    t =  1172.96s     Find the Target Application 'com.tenzy.toolkit'
+    t =  1173.00s     Check for interrupting elements affecting "Tenzy" Application
+    t =  1173.05s     Synthesize event
+    t =  1173.48s     Wait for com.tenzy.toolkit to idle
+<unknown>:0: warning: -[HandyToolsUITests.ResultPageTests testFlowResultPages5] : [Internal] Thread running at User-initiated quality-of-service class waiting on a lower QoS thread running at Utility quality-of-service class. Investigate ways to avoid priority inversions
+    t =  1174.18s Find the "keep-share" Button
+    t =  1174.25s Find the "keep-share" Button
+    t =  1174.32s Find the "keep-share" Button
+    t =  1174.39s Tap "keep-share" Button[0.50, 0.50]
+    t =  1174.39s     Wait for com.tenzy.toolkit to idle
+    t =  1174.40s     Find the "keep-share" Button
+    t =  1174.44s     Check for interrupting elements affecting "keep-share" Button
+    t =  1174.50s     Synthesize event
+    t =  1174.51s         Find the "keep-share" Button
+    t =  1174.55s         Find the "keep-share" Button
+    t =  1174.62s         Find the "keep-share" Button
+    t =  1174.96s     Wait for com.tenzy.toolkit to idle
