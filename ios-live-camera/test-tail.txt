@@ -1,40 +1,40 @@
-    t =   110.42s Waiting 4.0s for "celebrate-make" Button to exist
-    t =   111.50s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-make" Button`
-    t =   111.51s         Checking existence of `"celebrate-make" Button`
-    t =   111.82s Checking existence of `"celebrate-make" Button`
-    t =   111.91s Checking existence of `"celebrate-make" Button`
-    t =   112.03s Find the "celebrate-make" Button
-    t =   112.13s Find the "celebrate-make" Button
-    t =   112.23s Find the Window (First Match)
-    t =   112.24s Swipe up Target Application 'com.tenzy.toolkit'
-    t =   112.24s     Wait for com.tenzy.toolkit to idle
-    t =   112.28s     Find the Target Application 'com.tenzy.toolkit'
-    t =   112.36s     Check for interrupting elements affecting "Tenzy" Application
-    t =   112.50s     Synthesize event
-    t =   113.02s     Wait for com.tenzy.toolkit to idle
-    t =   113.80s Checking existence of `"celebrate-make" Button`
-    t =   114.01s Find the "celebrate-make" Button
-    t =   115.18s Tap "celebrate-make" Button
-    t =   115.18s     Wait for com.tenzy.toolkit to idle
-    t =   115.19s     Find the "celebrate-make" Button
-    t =   115.33s     Check for interrupting elements affecting "celebrate-make" Button
-    t =   115.47s     Synthesize event
-    t =   115.81s     Wait for com.tenzy.toolkit to idle
-    t =   115.89s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
-    t =   126.33s Checking existence of `"studio-post" Any`
-    t =   136.61s Checking existence of `"studio-post" Any`
-    t =   147.25s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|31 s and still waiting
-    t =   157.66s Checking existence of `"studio-post" Any`
-    t =   168.05s Checking existence of `"studio-post" Any`
-    t =   178.31s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|63 s and still waiting
-    t =   189.45s Checking existence of `"studio-post" Any`
-    t =   200.00s Checking existence of `"studio-post" Any`
-    t =   210.28s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|94 s and still waiting
-    t =   220.55s Checking existence of `"studio-post" Any`
-    t =   230.90s Checking existence of `"studio-post" Any`
-    t =   241.23s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|125 s and still waiting
+    t =   124.19s Checking existence of `Button (First Match)`
+    t =   124.30s Find the Button (First Match)
+    t =   124.60s Tap "BackButton" Button
+    t =   124.60s     Wait for com.tenzy.toolkit to idle
+    t =   124.61s     Find the "BackButton" Button
+    t =   124.66s     Check for interrupting elements affecting "BackButton" Button
+    t =   124.84s     Synthesize event
+    t =   125.21s     Wait for com.tenzy.toolkit to idle
+    t =   126.66s Checking existence of `Button (First Match)`
+    t =   126.70s Find the Button (First Match)
+    t =   126.77s Tap "BackButton" Button
+    t =   126.77s     Wait for com.tenzy.toolkit to idle
+    t =   126.77s     Find the "BackButton" Button
+    t =   126.80s     Check for interrupting elements affecting "BackButton" Button
+    t =   126.93s     Synthesize event
+    t =   127.25s     Wait for com.tenzy.toolkit to idle
+    t =   128.71s Tear Down
+<unknown>:0: warning: -[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp] : [Internal] Thread running at User-initiated quality-of-service class waiting on a lower QoS thread running at Default quality-of-service class. Investigate ways to avoid priority inversions
+Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' passed (130.016 seconds).
+Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' started.
+    t =     0.01s Start Test at 2026-12-10 07:45:22.054
+    t =     0.23s Set Up
+    t =     0.23s Open com.tenzy.toolkit
+    t =     0.23s     Launch com.tenzy.toolkit
+    t =     0.23s         Terminate com.tenzy.toolkit:48449
+2026-12-10 07:45:24.460 xcodebuild[2573:13620] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 07:45:24.464 xcodebuild[2573:13620] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     7.17s         Setting up automation session
+    t =    24.75s         Wait for com.tenzy.toolkit to idle
+    t =    34.82s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    34.86s Waiting 90.0s for "What would you like to do?" StaticText to exist
+    t =    35.93s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    35.94s         Checking existence of `"What would you like to do?" StaticText`
+    t =    45.07s Terminate com.tenzy.toolkit:51000
+    t =    46.09s Open com.tenzy.toolkit
+    t =    46.09s     Launch com.tenzy.toolkit
+2026-12-10 07:46:08.214 xcodebuild[2573:13620] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 07:46:08.214 xcodebuild[2573:13620] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    49.47s         Setting up automation session
+    t =    60.08s         Wait for com.tenzy.toolkit to idle
