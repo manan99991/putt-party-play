@@ -1,40 +1,40 @@
-    t =    77.00s Checking existence of `"fx-tab-background" Button`
-    t =    77.04s Checking existence of `"fx-tab-background" Button`
-    t =    77.09s Find the "fx-tab-background" Button
-    t =    78.19s Tap "fx-tab-background" Button
-    t =    78.19s     Wait for com.tenzy.toolkit to idle
-    t =    78.22s     Find the "fx-tab-background" Button
-    t =    78.27s     Check for interrupting elements affecting "fx-tab-background" Button
-    t =    78.38s     Synthesize event
-    t =    78.73s     Wait for com.tenzy.toolkit to idle
-    t =    78.76s Waiting 10.0s for "fx-background-photo" Any to exist
-    t =    79.83s     Checking `Expect predicate `existsNoRetry == 1` for object "fx-background-photo" Any`
-    t =    79.83s         Checking existence of `"fx-background-photo" Any`
-    t =    80.05s Waiting 4.0s for "celebrate-make" Button to exist
-    t =    81.09s     Checking `Expect predicate `existsNoRetry == 1` for object "celebrate-make" Button`
-    t =    81.09s         Checking existence of `"celebrate-make" Button`
-    t =    81.21s Checking existence of `"celebrate-make" Button`
-    t =    81.28s Checking existence of `"celebrate-make" Button`
-    t =    81.41s Find the "celebrate-make" Button
-    t =    81.52s Find the "celebrate-make" Button
-    t =    81.62s Find the Window (First Match)
-    t =    81.64s Swipe up Target Application 'com.tenzy.toolkit'
-    t =    81.64s     Wait for com.tenzy.toolkit to idle
-    t =    81.64s     Find the Target Application 'com.tenzy.toolkit'
-    t =    81.73s     Check for interrupting elements affecting "Tenzy" Application
-    t =    81.98s     Synthesize event
-    t =    82.59s     Wait for com.tenzy.toolkit to idle
-    t =    83.29s Checking existence of `"celebrate-make" Button`
-    t =    83.41s Find the "celebrate-make" Button
-    t =    84.60s Tap "celebrate-make" Button
-    t =    84.60s     Wait for com.tenzy.toolkit to idle
-    t =    84.61s     Find the "celebrate-make" Button
-    t =    84.71s     Check for interrupting elements affecting "celebrate-make" Button
-    t =    84.84s     Synthesize event
-    t =    85.19s     Wait for com.tenzy.toolkit to idle
-    t =    85.52s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
-    t =    95.97s Checking existence of `"studio-post" Any`
-    t =   106.39s Checking existence of `"studio-post" Any`
-    t =   116.65s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|31 s and still waiting
+    t =    30.62s         Setting up automation session
+    t =    37.84s         Wait for com.tenzy.toolkit to idle
+    t =    42.76s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    42.76s Waiting 90.0s for "What would you like to do?" StaticText to exist
+    t =    43.84s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    43.84s         Checking existence of `"What would you like to do?" StaticText`
+    t =    49.14s Terminate com.tenzy.toolkit:46151
+    t =    50.22s Open com.tenzy.toolkit
+    t =    50.22s     Launch com.tenzy.toolkit
+2026-12-10 13:38:48.519 xcodebuild[2952:15010] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 13:38:48.520 xcodebuild[2952:15010] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    51.55s         Setting up automation session
+    t =    59.34s         Wait for com.tenzy.toolkit to idle
+    t =    63.13s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    63.13s Waiting 90.0s for "What would you like to do?" StaticText to exist
+    t =    64.18s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    64.19s         Checking existence of `"What would you like to do?" StaticText`
+    t =    69.00s Terminate com.tenzy.toolkit:47034
+    t =    70.06s Open com.tenzy.toolkit
+    t =    70.06s     Launch com.tenzy.toolkit
+2026-12-10 13:39:08.352 xcodebuild[2952:15010] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 13:39:08.352 xcodebuild[2952:15010] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    70.73s         Setting up automation session
+    t =    75.17s         Wait for com.tenzy.toolkit to idle
+    t =    79.79s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    79.79s Waiting 90.0s for "What would you like to do?" StaticText to exist
+    t =    80.87s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    80.87s         Checking existence of `"What would you like to do?" StaticText`
+    t =    82.32s         Capturing element debug description
+    t =    82.85s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    82.85s         Checking existence of `"What would you like to do?" StaticText`
+    t =    89.29s Terminate com.tenzy.toolkit:47653
+    t =    90.30s Tear Down
+Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' passed (90.698 seconds).
+Test Suite 'MultiPhotoTests' passed at 2026-12-10 13:39:28.991.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 222.562 (222.574) seconds
+Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-10 13:39:29.006.
+	 Executed 22 tests, with 1 failure (0 unexpected) in 1700.437 (1700.548) seconds
+Test Suite 'Selected tests' failed at 2026-12-10 13:39:29.008.
+	 Executed 22 tests, with 1 failure (0 unexpected) in 1700.437 (1700.551) seconds
