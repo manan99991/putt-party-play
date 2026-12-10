@@ -5,7 +5,7 @@ import XCTest
 final class MenuAITests: XCTestCase {
     func testParsesTheModelsLines() {
         let f = MenuAI.parse("1: rice noodles, peanuts, egg, fish sauce\n2: none\n3: cheese, wheat", count: 3)
-        XCTAssertEqual(f[1], [.nuts, .egg, .fish, .gluten])
+        XCTAssertEqual(f[1], [.nuts, .egg, .fish])   // rice noodles are not wheat
         XCTAssertNil(f[2])
         XCTAssertEqual(f[3], [.dairy, .gluten])
     }

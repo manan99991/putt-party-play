@@ -16,7 +16,7 @@ enum MenuAI {
             ("lobster", .shellfish), ("shellfish", .shellfish), ("oyster", .shellfish), ("clam", .shellfish), ("mussel", .shellfish),
             ("milk", .dairy), ("cheese", .dairy), ("butter", .dairy), ("cream", .dairy), ("dairy", .dairy), ("yogurt", .dairy), ("ghee", .dairy),
             ("egg", .egg), ("peanut", .nuts), ("nut", .nuts), ("almond", .nuts), ("cashew", .nuts), ("walnut", .nuts), ("pistachio", .nuts),
-            ("wheat", .gluten), ("gluten", .gluten), ("flour", .gluten), ("soy sauce", .gluten), ("bread", .gluten), ("noodle", .gluten),
+            ("wheat", .gluten), ("gluten", .gluten), ("flour", .gluten), ("soy sauce", .gluten), ("bread", .gluten),
             ("lamb", .meat), ("meat", .meat), ("duck", .meat), ("goat", .meat), ("chili", .spicy), ("chilli", .spicy), ("spicy", .spicy)]
         for line in reply.split(whereSeparator: \.isNewline) {
             let parts = line.split(separator: ":", maxSplits: 1)
