@@ -71228,5 +71228,15 @@
   "ja": "件を選択",
   "pt": "escolhidos",
   "zh": "已选"
+ },
+ "Make a helper that does the whole job": {
+  "de": "Einen Helfer machen, der alles erledigt",
+  "es": "Crea un ayudante que haga todo el trabajo",
+  "fr": "Créez un assistant qui fait tout le travail",
+  "hi": "ऐसा हेल्पर बनाएँ जो पूरा काम करे",
+  "it": "Crea un aiutante che fa tutto il lavoro",
+  "ja": "仕事を丸ごとこなすヘルパーを作る",
+  "pt": "Crie um ajudante que faz o trabalho todo",
+  "zh": "做一个包办整件事的助手"
  }
 }
