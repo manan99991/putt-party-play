@@ -90,9 +90,13 @@ struct MenuView: View {
             Image(systemName: "menucard").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Take or choose a photo of the menu. Hold it flat and fill the frame."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
+            // "Take or choose": both, right here (10 Dec — only Choose was offered).
+            CameraButton(took: { if case .photo(let img) = $0 { read(img) } }) {
+                Label(L("Take a photo"), systemImage: "camera").frame(maxWidth: .infinity)
+            }.primaryButton().accessibilityIdentifier("tool-camera")
             SmartPhotoButton(kind: .menu, picked: { if let i = $0.first { read(i) } }) {
                 Label(L("Choose menu photo"), systemImage: "photo").frame(maxWidth: .infinity)
-            }.primaryButton()
+            }.secondaryButton()
             if reading { ToolProgressBar(label: "Reading every line of the menu — small print takes a few seconds…", showsTime: false) }
             if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }

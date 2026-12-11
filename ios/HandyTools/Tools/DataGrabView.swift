@@ -27,6 +27,8 @@ struct DataGrabView: View {
                 "Fix the type if it guessed wrong, then copy or export as CSV.",
             ])
             if text.isEmpty {
+                // The how-to says "Snap or pick" and the tool sits under Camera: the camera is right here too (10 Dec).
+                CameraButton(took: { if case .photo(let img) = $0 { usePhoto(img) } }) { Label(L("Take a photo"), systemImage: "camera").frame(maxWidth: .infinity) }.primaryButton().accessibilityIdentifier("tool-camera")
                 SmartPhotoButton(kind: findKind, picked: { if let i = $0.first { usePhoto(i) } }) { Label(L("Choose a photo or screenshot"), systemImage: "photo.on.rectangle.angled").frame(maxWidth: .infinity) }.secondaryButton()
                 PasteTextButton(wide: true) { text = $0; run() }
                 if busy { ToolProgressBar(label: "Reading…") }
