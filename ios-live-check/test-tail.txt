@@ -1,40 +1,40 @@
-2026-12-11 20:52:49.547265+0000 HandyTools[21350:173016] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-11 20:52:49.567847+0000 HandyTools[21350:173023] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-11 20:52:49.567957+0000 HandyTools[21350:173023] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-11 20:52:49.573703+0000 HandyTools[21350:173030] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-11 20:52:49.573806+0000 HandyTools[21350:173030] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-11 20:52:49.582967+0000 HandyTools[21350:173037] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-11 20:52:49.583129+0000 HandyTools[21350:173037] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-11 20:52:49.590730+0000 HandyTools[21350:173044] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-11 20:52:49.590825+0000 HandyTools[21350:173044] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-11 20:52:49.600459+0000 HandyTools[21350:173053] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-11 20:52:49.600566+0000 HandyTools[21350:173053] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-11 20:52:49.615457+0000 HandyTools[21350:173060] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-11 20:52:49.615615+0000 HandyTools[21350:173060] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-11 20:52:51.724603+0000 HandyTools[21350:172223] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-11 20:52:51.727487+0000 HandyTools[21350:172223] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-11 20:52:52.235813+0000 HandyTools[21350:173603] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-11 20:52:52.235970+0000 HandyTools[21350:173603] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-11 20:52:52.400417+0000 HandyTools[21350:169058] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-11 20:52:52.400691+0000 HandyTools[21350:169058] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-11 20:52:52.401242+0000 HandyTools[21350:169058] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-11 20:52:52.402754+0000 HandyTools[21350:169058] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-11 20:52:52.403075+0000 HandyTools[21350:169058] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-11 20:52:52.404991+0000 HandyTools[21350:169058] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
-2026-12-11 20:52:52.405253+0000 HandyTools[21350:169058] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-11 20:52:52.440616+0000 HandyTools[21350:173636] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
-2026-12-11 20:52:54.224006+0000 HandyTools[21350:163632] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 20:52:54.490524+0000 HandyTools[21350:167175] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 20:52:54.599775+0000 HandyTools[21350:167175] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 20:52:56.828548+0000 HandyTools[21350:169058] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 20:52:57.613092+0000 HandyTools[21350:172223] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 20:52:58.183936+0000 HandyTools[21350:172225] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-11 20:52:58.185534+0000 HandyTools[21350:172225] [] (Fig) signalled err=-12900 at <>:2705
-Test Case '-[HandyToolsTests.ProStepTests testEveryBlockDeliversOrFailsGracefullyNeverDeadEnds]' passed (45.140 seconds).
-Test Case '-[HandyToolsTests.ProStepTests testEveryBlockHandlesEmptyInputGracefully]' started.
-2026-12-11 20:53:01.430027+0000 HandyTools[21350:173690] [General] Nil tableMap buffer in extractTableBoxes.
-2026-12-11 20:53:03.457196+0000 HandyTools[21350:167175] [] CVPixelBufferCreate returned err -6680. width 3, height 3, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-11 20:53:03.457631+0000 HandyTools[21350:167175] [] CVPixelBufferCreate returned err -6680. width 3, height 3, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-11 20:53:04.301851+0000 HandyTools[21350:167175] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
-2026-12-11 20:53:04.303752+0000 HandyTools[21350:167175] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
-2026-12-11 20:53:04.497839+0000 HandyTools[21350:172223] [Context] [PREFLIGHTING] context 0x11ef33480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+    t =   123.82s             Wait for com.tenzy.toolkit to idle
+    t =   126.93s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =   127.94s     Requesting snapshot of accessibility hierarchy for app with pid 89492
+    t =   128.48s     Requesting snapshot of accessibility hierarchy for app with pid 89492
+    t =   128.53s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =   128.53s         Wait for com.tenzy.toolkit to idle
+    t =   128.53s         Find the Target Application 'com.tenzy.toolkit'
+    t =   128.55s         Check for interrupting elements affecting "Tenzy" Application
+    t =   128.58s         Synthesize event
+    t =   129.02s         Wait for com.tenzy.toolkit to idle
+    t =   130.12s     Requesting snapshot of accessibility hierarchy for app with pid 89492
+    t =   130.30s     Requesting snapshot of accessibility hierarchy for app with pid 89492
+    t =   130.34s     Terminate com.tenzy.toolkit:89492
+    t =   132.38s SMOKE stitch
+SMOKE| stitch opening at 2026-12-11 21:02:42 +0000
+    t =   132.38s     Open com.tenzy.toolkit
+    t =   132.38s         Launch com.tenzy.toolkit
+2026-12-11 21:02:42.996 xcodebuild[4131:18502] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 21:02:42.996 xcodebuild[4131:18502] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   133.21s             Setting up automation session
+    t =   139.32s             Wait for com.tenzy.toolkit to idle
+    t =   142.90s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =   143.90s     Requesting snapshot of accessibility hierarchy for app with pid 90120
+    t =   145.51s     Requesting snapshot of accessibility hierarchy for app with pid 90120
+    t =   145.57s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =   145.57s         Wait for com.tenzy.toolkit to idle
+    t =   145.58s         Find the Target Application 'com.tenzy.toolkit'
+    t =   145.61s         Check for interrupting elements affecting "Tenzy" Application
+    t =   145.89s         Synthesize event
+    t =   146.33s         Wait for com.tenzy.toolkit to idle
+    t =   147.06s     Requesting snapshot of accessibility hierarchy for app with pid 90120
+    t =   147.37s     Requesting snapshot of accessibility hierarchy for app with pid 90120
+    t =   147.42s     Terminate com.tenzy.toolkit:90120
+    t =   148.42s SMOKE qrwifi
+SMOKE| qrwifi opening at 2026-12-11 21:02:58 +0000
+2026-12-11 21:02:58.881 xcodebuild[4131:18502] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 21:02:58.881 xcodebuild[4131:18502] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   148.42s     Open com.tenzy.toolkit
+    t =   148.42s         Launch com.tenzy.toolkit
+    t =   149.35s             Setting up automation session
