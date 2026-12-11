@@ -19,21 +19,25 @@ Resolve Package Graph
 
 Fetching from https://github.com/element-hq/swift-ogg
 
-Fetching from https://github.com/tsolomko/BitByteData
-
 Fetching from https://github.com/tsolomko/SWCompression
+
+Fetching from https://github.com/tsolomko/BitByteData
 
 Fetching from https://github.com/vector-im/ogg-swift.git
 
 Fetching from https://github.com/vector-im/opus-swift
 
-Creating working copy of package ‘opus-swift’
-
-Checking out 0.8.4 of package ‘opus-swift’
-
 Creating working copy of package ‘ogg-swift’
 
 Checking out 0.8.3 of package ‘ogg-swift’
+
+Creating working copy of package ‘BitByteData’
+
+Checking out 2.0.4 of package ‘BitByteData’
+
+Creating working copy of package ‘opus-swift’
+
+Checking out 0.8.4 of package ‘opus-swift’
 
 Creating working copy of package ‘swift-ogg’
 
@@ -43,44 +47,44 @@ Creating working copy of package ‘SWCompression’
 
 Checking out 4.8.6 of package ‘SWCompression’
 
-Creating working copy of package ‘BitByteData’
-
-Checking out 2.0.4 of package ‘BitByteData’
-
 
 Resolved source packages:
-  SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
   BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
-  YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
-  YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
+  SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
+  TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
   Unrar: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar
   StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
-  TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
+  YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
+  YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
   SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
 
-resolved source packages: SWCompression, BitByteData, YbridOpus, YbridOgg, Unrar, StbVorbis, TFLite, SwiftOGG
+resolved source packages: BitByteData, SWCompression, TFLite, Unrar, StbVorbis, YbridOpus, YbridOgg, SwiftOGG
 == build.log (errors)
-2026-12-11 11:52:45.972063+0000 HandyTools[17098:57469] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNConnectionErrorDomain Code=1014 "LNConnectionErrorCodeOperationFailure" UserInfo={NSLocalizedDescription=LNConnectionErrorCodeOperationFailure}
-*** If you believe this error represents a bug, please attach the result bundle at /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Logs/Test/Test-HandyTools-2026.12.11_11-36-29-+0000.xcresult
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/AlertOverSheetTests.swift:15: error: -[HandyToolsUITests.AlertOverSheetTests testAlertForSleepSoundsShowsItsPageOverAnOpenSheet] : XCTAssertTrue failed
-*** If you believe this error represents a bug, please attach the result bundle at /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Logs/Test/Test-HandyTools-2026.12.11_11-36-29-+0000.xcresult
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/InstructionTests.swift:94: error: -[HandyToolsUITests.InstructionTests testSaveWhereIParkedIsInShortcuts] : XCTAssertTrue failed - no Automation on the shortcut — step 2 can't be followed
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/InstructionTests.swift:97: error: -[HandyToolsUITests.InstructionTests testSaveWhereIParkedIsInShortcuts] : XCTAssertTrue failed - no Bluetooth trigger — step 3 can't be followed
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:507: error: -[HandyToolsUITests.PromiseTests testAppleContactCardAlwaysCloses] : XCTAssertTrue failed - Contacts finder didn't show (is contacts access granted?)
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:508: error: -[HandyToolsUITests.PromiseTests testAppleContactCardAlwaysCloses] : Failed to tap "find-hasPhone" Button: No matches found for Elements matching predicate '"find-hasPhone" IN identifiers' from input {(
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:1106: error: -[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact] : XCTAssertTrue failed - the test card never reached the photo library
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:1113: error: -[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact] : XCTAssertTrue failed - the card wasn't read: no message
-*** If you believe this error represents a bug, please attach the result bundle at /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Logs/Test/Test-HandyTools-2026.12.11_11-36-29-+0000.xcresult
-*** If you believe this error represents a bug, please attach the result bundle at /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Logs/Test/Test-HandyTools-2026.12.11_11-36-29-+0000.xcresult
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:1143: error: -[HandyToolsUITests.PromiseTests testPaperAutorunMakesOneSearchablePDFFromTwoPages] : XCTAssertTrue failed - no PDF was made: no message
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:1144: error: -[HandyToolsUITests.PromiseTests testPaperAutorunMakesOneSearchablePDFFromTwoPages] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"smartrun-check-paperPDFs" IN identifiers'`, given input App element pid: 47427
-*** If you believe this error represents a bug, please attach the result bundle at /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Logs/Test/Test-HandyTools-2026.12.11_11-36-29-+0000.xcresult
-*** If you believe this error represents a bug, please attach the result bundle at /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Logs/Test/Test-HandyTools-2026.12.11_11-36-29-+0000.xcresult
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:972: error: -[HandyToolsUITests.PromiseTests testReceiptsAutorunReadsTodaysReceiptIntoTheSheet] : XCTAssertEqual failed: ("Optional("0")") is not equal to ("Optional("1")") - the receipts autorun didn't switch on (value 0) — on screen: smartruns — Smart autoruns / Tenzy does the end-of-day jobs for you, on your phone. You look it over, then it's done. / To find today's receipts, Tenzy needs to look through your photos. It reads them on this phone only — nothing is uploaded. / Money & paperwork / Today's receipts into my expense sheet / Finds the receipts you photographed or saved as PDFs today and adds each one to your expense sheet — shop, date, total, tax — after you look them over. / Today's paper into searchable PDFs / Turns the letters, bills and forms you photographed today into clean, flat PDFs you can search — pages taken together become one file, named from what it says. / Today's drives into my mileage log / Lists the drives your phone noticed today — when, from where to where, how far. Tap which were for work and they go into your mileage log with the IRS rate. / Uses Find my car's drive detection — switching this on turns it on. / Nudge me about overdue invoices / When an invoice passes its pay-by day, a reminder email is ready — the invoice attached, the right tone for how late it is. You read it and tap Send. / Business cards into my contacts
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:978: error: -[HandyToolsUITests.PromiseTests testReceiptsAutorunReadsTodaysReceiptIntoTheSheet] : XCTAssertTrue failed - Test run didn't find today's receipt photo
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:979: error: -[HandyToolsUITests.PromiseTests testReceiptsAutorunReadsTodaysReceiptIntoTheSheet] : Failed to tap "smartrun-check-receipts" Any: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"smartrun-check-receipts" IN identifiers'`, given input App element pid: 88408
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:929: error: -[HandyToolsUITests.PromiseTests testReceiptTestRunKeepsTheAppAnswering] : XCTAssertTrue failed - Test run didn't finish — on screen: smartruns — Smart autoruns / Tenzy does the end-of-day jobs for you, on your phone. You look it over, then it's done. / To find today's receipts, Tenzy needs to look through your photos. It reads them on this phone only — nothing is uploaded. / Money & paperwork / Today's receipts into my expense sheet / Finds the receipts you photographed or saved as PDFs today and adds each one to your expense sheet — shop, date, total, tax — after you look them over. / Today's paper into searchable PDFs / Turns the letters, bills and forms you photographed today into clean, flat PDFs you can search — pages taken together become one file, named from what it says. / Today's drives into my mileage log / Lists the drives your phone noticed today — when, from where to where, how far. Tap which were for work and they go into your mileage log with the IRS rate. / Uses Find my car's drive detection — switching this on turns it on. / Nudge me about overdue invoices / When an invoice passes its pay-by day, a reminder email is ready — the invoice attached, the right tone for how late it is. You read it and tap Send. / Business cards into my contacts
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:930: error: -[HandyToolsUITests.PromiseTests testReceiptTestRunKeepsTheAppAnswering] : Failed to tap "smartrun-check-receipts" Any: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"smartrun-check-receipts" IN identifiers'`, given input App element pid: 98362
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:1171: error: -[HandyToolsUITests.PromiseTests testSwipeAcrossPhotosPicksSeveral] : XCTAssertTrue failed - the photo grid didn't open
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:594: error: -[HandyToolsUITests.PromiseTests testTappingNearAPhotosEdgePicksThatPhoto] : XCTAssertTrue failed - the photo grid didn't open
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:597: error: -[HandyToolsUITests.PromiseTests testTappingNearAPhotosEdgePicksThatPhoto] : XCTAssertGreaterThanOrEqual failed: ("0") is less than ("6") - the six tall pictures should be on screen
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ToolSmokeTests.swift:41: error: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2] : Failed to terminate com.tenzy.toolkit:25671: Failed to terminate com.tenzy.toolkit:0
+** TEST FAILED **
+== tests (last 80; the final 'started' with no result is the one that hung)
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' started.
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' passed (170.972 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' started.
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' failed (146.053 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' started.
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' passed (165.937 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' started.
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' passed (124.198 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' started.
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' passed (124.725 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6]' started.
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6]' passed (135.412 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' started.
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' passed (117.272 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' started.
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' passed (111.040 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' started.
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' passed (10.403 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' started.
+Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (134.838 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' started.
+Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (24.063 seconds).
+	 Executed 11 tests, with 1 failure (0 unexpected) in 1264.913 (1265.126) seconds
+	 Executed 11 tests, with 1 failure (0 unexpected) in 1264.913 (1265.129) seconds
+	 Executed 11 tests, with 1 failure (0 unexpected) in 1264.913 (1265.131) seconds
