@@ -17,6 +17,9 @@ snapshot() {
   [ -n "$GITHUB_TOKEN" ] && [ -n "$HW_PART" ] || return 0
   d=$(mktemp -d); mkdir -p "$d/hangs"
   grep -E "Test Case|error:" "${HW_LOG:-test.log}" 2>/dev/null | tail -60 > "$d/tests-so-far.txt"; tail -40 "${HW_LOG:-test.log}" > "$d/test-tail.txt" 2>/dev/null
+  # 11 Dec: tests-so-far is only the last 60 lines, so a unit test that failed early scrolled out of sight and a
+  # cut-off run looked clean. Every failure so far, and the count of passes, are kept here in full.
+  { echo "passed: $(grep -cE "Test Case .*passed" "${HW_LOG:-test.log}" 2>/dev/null)"; grep -E "Test Case .*failed|error: -\[|with [1-9][0-9]* failures?" "${HW_LOG:-test.log}" 2>/dev/null | grep -v "with 0 failures" | sort -u | head -80; } > "$d/failures.txt"
   grep -E "^(HANG|SLOW)\|" hangwatch.log > "$d/freezes.txt" 2>/dev/null; cp hangs/* "$d/hangs/" 2>/dev/null
   ( bash ../.github/publish-log.sh "ios-live-$HW_PART" "$d" >/dev/null 2>&1; rm -rf "$d" ) &
 }
