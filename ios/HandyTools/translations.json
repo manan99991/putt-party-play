@@ -70758,5 +70758,35 @@
   "ja": "画像内の文字を読み上げ、あとで聞けるよう音声で保存します。",
   "pt": "Lê o texto da imagem em voz alta e salva como áudio para ouvir de novo.",
   "zh": "读出图片中的文字并朗读，保存为音频可随时重听。"
+ },
+ "Newest screenshot": {
+  "de": "Neuester Screenshot",
+  "es": "Última captura",
+  "fr": "Dernière capture",
+  "hi": "नया स्क्रीनशॉट",
+  "it": "Ultimo screenshot",
+  "ja": "最新のスクショ",
+  "pt": "Última captura",
+  "zh": "最新截图"
+ },
+ "Tenzy needs Photos access to find your newest screenshot — or tap Choose.": {
+  "de": "Tenzy braucht Fotozugriff, um deinen neuesten Screenshot zu finden – oder tippe auf Auswählen.",
+  "es": "Tenzy necesita acceso a Fotos para encontrar tu última captura, o toca Elegir.",
+  "fr": "Tenzy a besoin de l'accès à Photos pour trouver votre dernière capture — ou touchez Choisir.",
+  "hi": "आपका नया स्क्रीनशॉट ढूँढने के लिए Tenzy को Photos की अनुमति चाहिए — या चुनें पर टैप करें।",
+  "it": "Tenzy ha bisogno dell'accesso a Foto per trovare l'ultimo screenshot, oppure tocca Scegli.",
+  "ja": "最新のスクショを探すには写真へのアクセスが必要です。または「選ぶ」をタップしてください。",
+  "pt": "O Tenzy precisa de acesso ao Fotos para achar sua última captura — ou toque em Escolher.",
+  "zh": "Tenzy 需要照片权限来找到最新截图——或点“选择”。"
+ },
+ "No screenshots yet. Take one of the message, then tap again.": {
+  "de": "Noch keine Screenshots. Mach einen von der Nachricht und tippe erneut.",
+  "es": "Aún no hay capturas. Haz una del mensaje y vuelve a tocar.",
+  "fr": "Pas encore de capture. Faites-en une du message, puis touchez à nouveau.",
+  "hi": "अभी कोई स्क्रीनशॉट नहीं। मैसेज का एक लें, फिर दोबारा टैप करें।",
+  "it": "Ancora nessuno screenshot. Fanne uno del messaggio, poi tocca di nuovo.",
+  "ja": "スクショがまだありません。メッセージを撮ってからもう一度タップしてください。",
+  "pt": "Nenhuma captura ainda. Tire uma da mensagem e toque de novo.",
+  "zh": "还没有截图。先截一张消息，再点一次。"
  }
 }

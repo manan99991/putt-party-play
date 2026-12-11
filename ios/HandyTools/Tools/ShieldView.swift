@@ -1,5 +1,6 @@
 import SwiftUI
 import PhotosUI
+import Photos
 
 /// Message Shield — paste a text, email or DM (or a screenshot of one) and see, line by line, why it
 /// is or isn't a scam: the pressure tactics, the payment rail, the look-alike link. Teaches the
@@ -21,13 +22,16 @@ struct ShieldView: View {
             ])
             VStack(spacing: HandySpacing.s8) {
                 TextEditor(text: $text)
-                    .frame(minHeight: 140).padding(HandySpacing.s8).scrollContentBackground(.hidden)
+                    .frame(minHeight: 140, maxHeight: 220).padding(HandySpacing.s8).scrollContentBackground(.hidden)   // 11 Dec: a long screenshot pushed the verdict four screens down
                     .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
                     .overlay(alignment: .topLeading) { if text.isEmpty { Text(L("Paste the text, email or DM here…")).foregroundStyle(HandyColor.textSecondary).padding(HandySpacing.s12).allowsHitTesting(false) } }
                 HStack(spacing: HandySpacing.s8) {
                     PasteTextButton { text = $0; analyze() }
-                    PhotosPicker(selection: $photoItem, matching: .images) { Label(L("Screenshot"), systemImage: "photo") }.compactButton()
+                    // 11 Dec deep pass: the usual case is "I just screenshotted a weird text" — one tap checks it.
+                    Button { Task { await newest() } } label: { Label(L("Newest screenshot"), systemImage: "camera.viewfinder") }
+                        .compactButton().accessibilityIdentifier("shield-newest")
+                    PhotosPicker(selection: $photoItem, matching: .images) { Label(L("Choose"), systemImage: "photo") }.compactButton()
                     if !text.isEmpty { Button(L("Clear")) { text = ""; report = nil }.textButton() }
                     Spacer()
                 }
@@ -49,6 +53,15 @@ struct ShieldView: View {
         }
         // A screenshot handed over from Home ("Check it before you reply") is read and checked straight away.
         .handoffPhotos("shield") { imgs in if let img = imgs.first { busy = true; Task { await read(img) } } }
+    }
+
+    /// The newest screenshot in Photos, read and checked.
+    private func newest() async {
+        let s = await PHPhotoLibrary.requestAuthorization(for: .readWrite)
+        guard s == .authorized || s == .limited else { errorText = "Tenzy needs Photos access to find your newest screenshot — or tap Choose."; return }
+        busy = true; errorText = nil
+        if let img = await StitchExtras.latestRun(limit: 1).last { await read(img) }
+        else { busy = false; errorText = "No screenshots yet. Take one of the message, then tap again." }
     }
 
     /// The words in a screenshot (the phone's status bar left out), then the check.
@@ -262,6 +275,6 @@ struct ScamVerdictCard: View {
         guard let reply, let v = Self.readAIVerdict(from: reply) else { aiQuiet = true; return }
         aiVerdict = v
         let shown = Self.aiReadable(reply)
-        aiOpinion = shown.isEmpty ? L(v.rawValue) : "\(L(v.rawValue)). \(shown)"
+        aiOpinion = shown.isEmpty ? L(v.rawValue) : TextTools.capitalizeSentences("\(L(v.rawValue)). \(shown)")
     }
 }
