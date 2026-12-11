@@ -32,3 +32,10 @@ speed, and what a best-in-class app does that Tenzy doesn't. "Built" = in code o
 | Put me in / Make a meme | — | — | no tool art | art added |
 | File options · screenshot | fake "Apple Pay, call this number" screenshot | no | offered "Scan papers into clean PDFs"; header "A photo"; Read it had no plain "copy the words" | screenshots recognised, scam signs → Scam Check first, Copy / Hear the words flows |
 | Scam Check | same screenshot | yes — 100 "Likely a scam", callback-scam advice, 7726 / FTC | verdict four screens down under the OCR dump; AI note "…scam. it claims"; no handoff from Home | capped text box, one-tap Newest screenshot, handoff, sentence case |
+| Collage | 3 food photos | yes | order fixed to pick order (hero = whichever came first); no caption | tap to make the big one, remove, shuffle, caption / today's date |
+| Menu (several photos) | 3 pages of one menu | partly | guide offered a collage; Menu read only the first page | menu guess for several photos, every page read as one menu |
+| Receipts autorun | Test run, none in 24 h | yes | nothing showed what the job does | "Try it on a sample receipt" (nothing saved) |
+| Ask box | "sticker" | partly | tool and ready-made flow for the same job both listed | covered flows dropped |
+| Sticker Maker | mussels photo | yes — clean cut, 10 styles, animated | picker opened on email screenshots; empty words box | photo-only picker, word ideas that fit the photo |
+| Get the sound out | 30 s screen recording | partly | promised MP3 (iOS can't write it); silent file shown as "100% smaller" | honest titles, silent warning, sound size, "Video sound" name |
+| Business tab | tiles | — | plain symbols | tool art |
