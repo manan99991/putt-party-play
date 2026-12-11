@@ -40,7 +40,7 @@ struct ThinkBoxView: View {
                     if !thinking { AlsoInThisTool(hub: "thinking") }
                     if !history.isEmpty, !thinking { historyCard }
                 } else { askedCard }
-                if thinking && talk.turns.isEmpty { ToolProgressBar(label: "Thinking it through…", showsTime: false) }
+                if thinking && talk.turns.isEmpty { ToolProgressBar(label: "Thinking it through…") }
                 ForEach(Array(talk.turns.enumerated()), id: \.offset) { i, turn in
                     if i > 0 { Text("“\(turn.asked)”").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textSecondary).padding(.top, HandySpacing.s8) }
                     answerView(turn.answer, index: i, latest: i == talk.turns.count - 1)
@@ -122,7 +122,7 @@ struct ThinkBoxView: View {
                     .disabled(followUp.trimmingCharacters(in: .whitespaces).isEmpty || thinking)
                     .accessibilityLabel(L("Ask"))
             }
-            if thinking { ToolProgressBar(label: "Thinking it through…", showsTime: false) }
+            if thinking { ToolProgressBar(label: "Thinking it through…") }
         }
     }
 

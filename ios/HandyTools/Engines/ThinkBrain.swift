@@ -286,6 +286,36 @@ enum ThinkBrain {
         return r
     }
 
+    /// Every answer passes through here before it's shown. A decision gets "The numbers" worked out exactly from
+    /// the person's own amounts, loses pros that get the arithmetic backwards, and loses a "ready to send" text that
+    /// only repeats their question (seen on Manan's iPhone, 10 Dec: the Civic buy-vs-lease question).
+    static func checked(_ a: Answer, asked: String) -> Answer {
+        var a = a
+        guard a.kind == .decision || !a.options.isEmpty else { return a }
+        if let lines = ThinkNumbers.compare(asked), !a.sections.contains(where: { $0.title == "The numbers" }) {
+            a.sections.insert(Section(title: "The numbers", bullets: lines), at: 0)
+        }
+        let names = a.options.map(\.name)
+        a.options = a.options.map { o in
+            var o = o
+            let others = names.filter { $0 != o.name } + [asked]
+            o.pros = o.pros.filter { !ThinkNumbers.wrongUpfront($0.text, option: o.name, others: others) }
+            return o
+        }
+        if repeats(a.rewrite, asked) { a.rewrite = "" }
+        return a
+    }
+
+    /// True when `text` is mostly the person's own words back at them.
+    static func repeats(_ text: String, _ asked: String) -> Bool {
+        func words(_ s: String) -> Set<String> {
+            Set(s.lowercased().split(whereSeparator: { !$0.isLetter && !$0.isNumber }).map(String.init).filter { $0.count > 2 })
+        }
+        let w = words(text), q = words(asked)
+        guard !w.isEmpty else { return false }
+        return Double(w.intersection(q).count) / Double(w.count) >= 0.6
+    }
+
     static func builtIn(_ raw: String, region: String? = Locale.current.region?.identifier, now: Date = Date()) -> Answer {
         var a = builtInCore(raw, region: region, now: now)
         a.tone = tone(of: raw)
@@ -462,6 +492,10 @@ enum ThinkBrain {
     about THEIR situation (never generic ones like "feels rushed"), weighted 1 (small), 2 (medium) or 3 (big). \
     When one option can't be had again (someone leaving for good, a last chance, a deadline), say so plainly and weigh \
     regret: people rarely regret showing up, often regret missing a last chance. Then a clear lean and what would change it.
+    When they give amounts, use them exactly: say which option costs more up front and which costs more over time, \
+    never call the bigger one-off price the lower upfront cost, and flag common limits their own numbers run into \
+    (a lease's yearly mileage cap, a plan's data cap, a fee for leaving early). Leave rewrite empty for a decision \
+    unless there is a person to answer; never repeat their question as a rewrite.
     Recommendation: start with what to do, in a few words, then why in their terms; warm when it's personal.
     Steps are real actions with honest minutes, all taken from THEIR situation; never "decide", "think about it" \
     or "tell me" as a step, and no filler sections such as what to wear unless they asked.
@@ -612,14 +646,14 @@ enum ThinkBrain {
             defer { keep() }
             if ThinkBrain.needsSupport(t) { turns.append(Turn(asked: t, answer: ThinkBrain.builtIn(t))); return }
             whyNoModel = nil; Self.lastFailure = nil
-            if let a = await askModel(t) { turns.append(Turn(asked: t, answer: a)); return }
+            let all = (turns.map(\.asked) + [t]).joined(separator: ", ")
+            if let a = await askModel(t) { turns.append(Turn(asked: t, answer: ThinkBrain.checked(a, asked: all))); return }
             #if canImport(FoundationModels)
-            if #available(iOS 26.0, *), let a = await Self.askLite(t, earlier: turns.map(\.asked)) { turns.append(Turn(asked: t, answer: a)); return }
+            if #available(iOS 26.0, *), let a = await Self.askLite(t, earlier: turns.map(\.asked)) { turns.append(Turn(asked: t, answer: ThinkBrain.checked(a, asked: all))); return }
             #endif
             whyNoModel = Self.lastFailure ?? (AIEngine.isAvailable ? "it didn't answer" : nil)
             // No model: a follow-up is answered from everything said so far.
-            let all = (turns.map(\.asked) + [t]).joined(separator: ", ")
-            turns.append(Turn(asked: t, answer: ThinkBrain.builtIn(turns.isEmpty ? t : all)))
+            turns.append(Turn(asked: t, answer: ThinkBrain.checked(ThinkBrain.builtIn(turns.isEmpty ? t : all), asked: all)))
         }
 
         /// `prompt` overrides the usual wording — used when a fresh session has to be told what came before.

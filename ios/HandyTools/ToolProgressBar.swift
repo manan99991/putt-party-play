@@ -65,7 +65,9 @@ struct ToolProgressBar: View {
             }
             return "\(pct)%"
         }
-        return "Working…"
+        // Not measurable: a running clock, so a long wait never looks frozen (10 Dec, on Manan's iPhone "Think it
+        // through" sat on a bare spinner for a minute).
+        return elapsed >= 3 ? "Working… \(clock(elapsed))" : "Working…"
     }
     private func clock(_ s: TimeInterval) -> String {
         let t = Int(s.rounded())
