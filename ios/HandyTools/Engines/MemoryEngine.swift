@@ -301,7 +301,9 @@ enum MemoryEngine {
             var score = 0.0
             var reasons: [String] = []
             for t in terms {
-                if text.contains(t) { score += 2 + Double(t.count) / 12; reasons.append("“\(t)” in the text") }
+                // Whole words only (10 Dec, Manan's iPhone: "Wi-Fi password" matched 99+ photos because "wi" and "fi"
+                // sit inside "with" and "file").
+                if wordIn(text, t) { score += 2 + Double(t.count) / 12; reasons.append("“\(t)” in the text") }
                 // Match the word itself AND the broader labels it implies (dress → clothing/person…).
                 let expanded = [t] + (labelSynonyms[t] ?? [])
                 if let lbl = labels.first(where: { lbl in expanded.contains { lbl.contains($0) || $0.contains(lbl) } }) {
@@ -319,6 +321,44 @@ enum MemoryEngine {
             return (Match(entry: e, reason: reason.isEmpty ? "related" : reason), score)
         }
         return scored.sorted { $0.1 > $1.1 }.prefix(top).map { $0.0 }
+    }
+
+    static func wordIn(_ text: String, _ w: String) -> Bool {
+        text.range(of: "(?<![\\p{L}\\p{N}])" + NSRegularExpression.escapedPattern(for: w) + "(?![\\p{L}\\p{N}])", options: .regularExpression) != nil
+    }
+
+    /// The ready-made searches on the Search My Photos page, each found by what that kind of photo looks like, not by
+    /// one word (a "Recipe" chip found work screenshots about a "Recipe → ticket" process).
+    static let kinds: [String: [String]] = [
+        "Wi-Fi password": [#"(wi-?fi|wlan|ssid|network|hotspot)[^\n]{0,40}\n?[^\n]{0,40}(password|passcode|pass|key|pwd)"#, #"(password|pwd|key)\s*[:=][^\n]{0,30}\n?[^\n]{0,40}(wi-?fi|wlan|ssid|network)"#],
+        "Confirmation number": [#"(confirmation|booking|reservation|reference|record locator)\s*(number|no\.?|code|#|id)?\s*[:#]?\s*[A-Z0-9]{5,}"#],
+        "Where I parked": [#"\b(level|floor|deck|section|zone|row|bay|space|spot|lot)\s*[A-Z]?\d{1,4}[A-Z]?\b[^\n]{0,40}(park|garage|car)|park(ed|ing)[^\n]{0,40}\b(level|floor|row|bay|spot|section|zone)\b"#],
+        "Flight": [#"\b(flight|boarding pass|departure|gate)\b[^\n]{0,60}\b[A-Z]{2}\s?\d{2,4}\b|\b[A-Z]{2}\s?\d{2,4}\b[^\n]{0,60}\b(gate|boarding|departs?|seat)\b"#],
+        "Tracking number": [#"\b(tracking|track your|shipment|ups|fedex|usps|dhl)\b[^\n]{0,80}\b(1Z[0-9A-Z]{16}|\d{12,22}|[A-Z]{2}\d{9}[A-Z]{2})\b"#],
+        "Receipt": [#"\b(sub\s?total|total)\b[^\n]{0,30}\d+[.,]\d{2}[\s\S]{0,400}\b(tax|visa|mastercard|cash|change|debit|amex)\b"#],
+        "Address": [#"\b\d{1,5}\s+[A-Za-z][A-Za-z .'-]{2,30}\s(street|st|avenue|ave|road|rd|boulevard|blvd|drive|dr|lane|ln|way|court|ct|place|pl|parkway|pkwy)\b"#],
+        "Gift card code": [#"\bgift\s?card\b[\s\S]{0,120}\b(code|pin|number|claim)\b"#],
+        "Recipe": [#"\b(ingredients|directions|method|instructions)\b[\s\S]{0,600}\b(\d+\s?(cups?|tbsp|tsp|tablespoons?|teaspoons?|grams?|g|ml|oz)|bake|simmer|preheat|stir|whisk)\b"#, #"\b\d+\s?(cups?|tbsp|tsp)\b[\s\S]{0,300}\b(bake|simmer|preheat|stir|whisk|boil|fry)\b"#],
+        "Ticket": [#"\b(ticket|admit one|admission|e-ticket|boarding pass)\b[\s\S]{0,200}\b(seat|row|section|gate|entry|door|sec)\b"#],
+    ]
+
+    /// Photos of one ready-made kind, newest first.
+    static func collection(_ kind: String, in entries: [Entry], top: Int = 50) -> [Match] {
+        guard let rules = kinds[kind] else { return [] }
+        let res = rules.compactMap { try? NSRegularExpression(pattern: $0, options: [.caseInsensitive]) }
+        return entries.filter { e in
+            let ns = e.text as NSString
+            return res.contains { $0.firstMatch(in: e.text, range: NSRange(location: 0, length: ns.length)) != nil }
+        }
+        .sorted { $0.date > $1.date }.prefix(top).map { Match(entry: $0, reason: L(kind)) }
+    }
+
+    /// Whether a question asks for one value an answer line can give (a password, a code, a number, an address,
+    /// a time) — "Recipe" or "Receipt" ask to see photos, so no one-line answer is made up for them.
+    static func asksForAValue(_ q: String) -> Bool {
+        let l = q.lowercased()
+        return l.range(of: #"\b(password|passcode|pin|code|number|no\.?|address|when|what time|which gate|gate|seat|booking|confirmation|tracking|reference|account|phone|email|ssid|key|how much|total|price|date)\b"#, options: .regularExpression) != nil
+            || l.hasSuffix("?")
     }
 
     private static let stop: Set<String> = ["the","a","an","my","me","i","is","was","of","to","in","on","for","what","whats","where","show","find","that","this","it","and","do","did","have","had","saved","photo","photos","screenshot","screenshots","picture","pictures","pic","pics","with","wearing","was","at"]

@@ -43,7 +43,7 @@ struct MemoryView: View {
                         let entries = index.entries
                         let asks = Self.collections.map { ($0, L($0)) }
                         counts = await Task.detached(priority: .utility) {
-                            Dictionary(uniqueKeysWithValues: asks.map { ($0.0, MemoryEngine.search($0.1, in: entries, top: 99).count) })
+                            Dictionary(uniqueKeysWithValues: asks.map { ($0.0, MemoryEngine.collection($0.0, in: entries, top: 99).count) })
                         }.value
                     }
                 }
@@ -179,12 +179,20 @@ struct MemoryView: View {
         let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !q.isEmpty else { return }
         searched = true; aiAnswer = nil
-        results = MemoryEngine.search(q, in: index.entries)
-        guard AIEngine.isAvailable, !results.isEmpty else { return }
+        // A ready-made search (in any language) finds that kind of photo by its look; anything else by its words.
+        if let kind = Self.collections.first(where: { $0.lowercased() == q.lowercased() || L($0).lowercased() == q.lowercased() }) {
+            results = MemoryEngine.collection(kind, in: index.entries, top: 30)
+            if results.isEmpty { results = MemoryEngine.search(q, in: index.entries) }
+        } else {
+            results = MemoryEngine.search(q, in: index.entries)
+        }
+        // A one-line answer only for a question that asks for one value (10 Dec: "Recipe" got "FA8 0260 0 1538").
+        guard AIEngine.isAvailable, !results.isEmpty, MemoryEngine.asksForAValue(q) else { return }
         answering = true
         let entries = results.map { $0.entry }
         Task { @MainActor in
-            aiAnswer = await MemoryEngine.answer(question: q, from: entries)
+            let a = await MemoryEngine.answer(question: q, from: entries)
+            aiAnswer = (a?.lowercased().contains("couldn't find") ?? true) || (a?.lowercased().contains("could not find") ?? true) ? nil : a
             answering = false
         }
     }
