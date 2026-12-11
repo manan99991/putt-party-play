@@ -1,6 +1,55 @@
-Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' started.
-Test Case '-[HandyToolsUITests.PromiseTests testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame]' exceeded execution time allowance of 4 minutes. The test may have hung; check Xcode's test report for additional diagnostics. If the test requires additional time, use -[XCTestCase executionTimeAllowance] or one of xcodebuild's command-line overrides.
-	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
-	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.004) seconds
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages1]' started.
+DIAG| run-receipt-to-row share sheet still up after ✕ at (9.0, 397.0, 384.0, 377.0) hittable=true pageButtonHittable=false; its buttons: []
+DIAG| run-receipt-to-row step 3 start: Share sheet in tree=false
+DIAG| run-receipt-to-row after swipe 1: Share sheet in tree=false
+DIAG| run-receipt-to-row after swipe 2: Share sheet in tree=false
+DIAG| run-receipt-to-row after swipe 3: Share sheet in tree=false
+DIAG| run-receipt-to-row after the scroll rests: Share sheet in tree=false
+RESULTPAGE run-receipt-to-row: ok — 1 share button(s), 117s
+DIAG| run-photo-under-2mb share sheet still up after ✕ at (9.0, 323.66666666666674, 384.0, 376.33333333333326) hittable=true pageButtonHittable=false; its buttons: []
+DIAG| run-photo-under-2mb step 3 start: Share sheet in tree=false
+DIAG| run-photo-under-2mb after swipe 1: Share sheet in tree=false
+DIAG| run-photo-under-2mb after swipe 2: Share sheet in tree=false
+DIAG| run-photo-under-2mb after swipe 3: Share sheet in tree=false
+DIAG| run-photo-under-2mb after the scroll rests: Share sheet in tree=false
+RESULTPAGE run-photo-under-2mb: ok — 1 share button(s), 67s
+DIAG| run-safe-to-share share sheet still up after ✕ at (9.0, 386.66666666666674, 384.0, 376.33333333333326) hittable=true pageButtonHittable=false; its buttons: []
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages1]' exceeded execution time allowance of 4 minutes. The test may have hung; check Xcode's test report for additional diagnostics. If the test requires additional time, use -[XCTestCase executionTimeAllowance] or one of xcodebuild's command-line overrides.
+DIAG| run-safe-to-share step 3 start: Share sheet in tree=false
+DIAG| run-safe-to-share after swipe 1: Share sheet in tree=false
+DIAG| run-safe-to-share after swipe 2: Share sheet in tree=false
+DIAG| run-safe-to-share after swipe 3: Share sheet in tree=false
+DIAG| run-safe-to-share after the scroll rests: Share sheet in tree=false
+RESULTPAGE run-safe-to-share: ok — 1 share button(s), 66s
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:224: error: -[HandyToolsUITests.ResultPageTests testFlowResultPages1] : Failed to terminate com.tenzy.toolkit:39210: Failed to terminate com.tenzy.toolkit:0
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' started.
+    t =     0.26s SMOKE pricelist
+SMOKE| pricelist opening at 2026-12-11 18:43:20 +0000
+    t =    23.41s SMOKE funny
+SMOKE| funny opening at 2026-12-11 18:43:43 +0000
+    t =    40.74s SMOKE beatreel
+SMOKE| beatreel opening at 2026-12-11 18:44:00 +0000
+    t =    57.49s SMOKE trailer
+SMOKE| trailer opening at 2026-12-11 18:44:17 +0000
+    t =    84.71s SMOKE magnify
+SMOKE| magnify opening at 2026-12-11 18:44:44 +0000
+    t =   109.99s SMOKE shareready
+SMOKE| shareready opening at 2026-12-11 18:45:10 +0000
+    t =   123.76s SMOKE lens
+SMOKE| lens opening at 2026-12-11 18:45:23 +0000
+    t =   137.63s SMOKE livecaptions
+SMOKE| livecaptions opening at 2026-12-11 18:45:37 +0000
+    t =   152.89s SMOKE describe
+SMOKE| describe opening at 2026-12-11 18:45:53 +0000
+    t =   172.36s SMOKE meme
+SMOKE| meme opening at 2026-12-11 18:46:12 +0000
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' passed (190.082 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' started.
+    t =     0.05s SMOKE scenes
+SMOKE| scenes opening at 2026-12-11 18:46:30 +0000
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' passed (16.312 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 206.395 (206.444) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 206.395 (206.453) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 206.395 (206.461) seconds
 == main thread when stuck
 == crash reports
