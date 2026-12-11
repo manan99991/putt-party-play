@@ -119,7 +119,7 @@ enum ForYou {
         if let a = f.autorun {
             out.append(Card(id: "autorun-\(a.kind.rawValue)", kind: .autorun, title: L(a.kind.title),
                             // One short line (10 Dec, on Manan's iPhone the longer reason was cut off mid-word).
-                            why: L("Set once — Tenzy does it every day"),
+                            why: L(a.kind.weekly ? "Set once — Tenzy does it every week" : "Set once — Tenzy does it every day"),
                             button: "Set it up", action: .open("smartruns"), icon: a.kind.icon, hex: a.kind.hex, priority: 45))
         }
         // Many contacts and no backup in 90 days (or ever).

@@ -71368,5 +71368,15 @@
   "ja": "作ったヘルパー",
   "pt": "Ajudantes que você criou",
   "zh": "你做的助手"
+ },
+ "Set once — Tenzy does it every week": {
+  "de": "Einmal einstellen – Tenzy macht es jede Woche",
+  "es": "Configúralo una vez: Tenzy lo hace cada semana",
+  "fr": "Réglez une fois — Tenzy le fait chaque semaine",
+  "hi": "एक बार सेट करें — Tenzy हर हफ़्ते करेगा",
+  "it": "Impostalo una volta: Tenzy lo fa ogni settimana",
+  "ja": "一度設定すれば、Tenzyが毎週やります",
+  "pt": "Configure uma vez — o Tenzy faz toda semana",
+  "zh": "设置一次——Tenzy 每周帮你做"
  }
 }
