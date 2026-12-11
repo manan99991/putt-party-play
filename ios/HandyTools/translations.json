@@ -66138,5 +66138,65 @@
   "ja": "コントラストを柔らかく",
   "pt": "contraste mais suave",
   "zh": "对比度更柔和"
+ },
+ "Your own backdrop photo": {
+  "de": "Eigenes Hintergrundfoto",
+  "es": "Tu propia foto de fondo",
+  "fr": "Votre propre photo de fond",
+  "hi": "अपनी बैकग्राउंड फ़ोटो",
+  "it": "La tua foto di sfondo",
+  "ja": "自分の背景写真",
+  "pt": "Sua própria foto de fundo",
+  "zh": "自己的背景照片"
+ },
+ "Another backdrop photo": {
+  "de": "Anderes Hintergrundfoto",
+  "es": "Otra foto de fondo",
+  "fr": "Une autre photo de fond",
+  "hi": "दूसरी बैकग्राउंड फ़ोटो",
+  "it": "Un'altra foto di sfondo",
+  "ja": "別の背景写真",
+  "pt": "Outra foto de fundo",
+  "zh": "换一张背景照片"
+ },
+ "Soft shadow": {
+  "de": "Weicher Schatten",
+  "es": "Sombra suave",
+  "fr": "Ombre douce",
+  "hi": "हल्की परछाईं",
+  "it": "Ombra morbida",
+  "ja": "やわらかい影",
+  "pt": "Sombra suave",
+  "zh": "柔和阴影"
+ },
+ "The scene softly blurred behind the subject": {
+  "de": "Die Szene weich verschwommen hinter dem Motiv",
+  "es": "La escena suavemente desenfocada detrás del sujeto",
+  "fr": "La scène doucement floutée derrière le sujet",
+  "hi": "विषय के पीछे दृश्य हल्का धुंधला",
+  "it": "La scena leggermente sfocata dietro il soggetto",
+  "ja": "被写体の後ろの景色をやわらかくぼかしました",
+  "pt": "A cena suavemente desfocada atrás do objeto",
+  "zh": "主体背后的场景已柔和虚化"
+ },
+ "Placed on your own photo": {
+  "de": "Auf dein eigenes Foto gesetzt",
+  "es": "Colocado sobre tu propia foto",
+  "fr": "Placé sur votre propre photo",
+  "hi": "आपकी अपनी फ़ोटो पर रखा",
+  "it": "Posizionato sulla tua foto",
+  "ja": "自分の写真の上に配置しました",
+  "pt": "Colocado na sua própria foto",
+  "zh": "已放到你自己的照片上"
+ },
+ "Soft shadow so it sits in the scene": {
+  "de": "Weicher Schatten, damit es in der Szene steht",
+  "es": "Sombra suave para que quede integrado en la escena",
+  "fr": "Ombre douce pour qu'il s'intègre à la scène",
+  "hi": "हल्की परछाईं ताकि यह दृश्य में बैठा लगे",
+  "it": "Ombra morbida perché si integri nella scena",
+  "ja": "影を付けて景色になじませました",
+  "pt": "Sombra suave para que fique integrado à cena",
+  "zh": "加上柔和阴影，融入场景"
  }
 }

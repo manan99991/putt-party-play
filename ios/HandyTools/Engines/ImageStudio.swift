@@ -138,6 +138,23 @@ enum ImageStudio {
         }
     }
 
+    /// Lay an alpha subject over another picture (filled to the subject's frame), with an optional soft shadow so
+    /// it sits in the scene instead of floating on it.
+    static func composite(_ subject: UIImage, onImage backdrop: UIImage, shadow: Bool) -> UIImage {
+        let size = CGSize(width: subject.size.width * subject.scale, height: subject.size.height * subject.scale)
+        let fmt = UIGraphicsImageRendererFormat.default(); fmt.scale = 1
+        return UIGraphicsImageRenderer(size: size, format: fmt).image { c in
+            let b = backdrop.size, k = max(size.width / max(1, b.width), size.height / max(1, b.height))
+            let w = b.width * k, h = b.height * k
+            backdrop.draw(in: CGRect(x: (size.width - w) / 2, y: (size.height - h) / 2, width: w, height: h))
+            if shadow {
+                c.cgContext.setShadow(offset: CGSize(width: 0, height: size.height * 0.012), blur: size.height * 0.03,
+                                      color: UIColor.black.withAlphaComponent(0.45).cgColor)
+            }
+            subject.draw(in: CGRect(origin: .zero, size: size))
+        }
+    }
+
     // MARK: listing photo
 
     /// Where a product photo is going, and what that place wants: square, plain white, the product filling most

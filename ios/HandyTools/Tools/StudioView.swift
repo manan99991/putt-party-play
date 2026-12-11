@@ -48,6 +48,11 @@ struct StudioView: View {
     @State private var fixLook: ImageStudio.Look = .natural
     // cut out
     @State private var bgIdx = 0
+    /// Cut-out backdrop beyond flat colours: 1 the photo itself, softly blurred; 2 a photo the person picks.
+    @State private var cutMode = 0
+    @State private var cutBackdrop: UIImage?
+    @State private var backdropItem: PhotosPickerItem?
+    @State private var cutShadow = true
     private let backgrounds: [(String, UIColor?)] = [("See-through", nil), ("White", .white), ("Black", .black), ("Light grey", UIColor(white: 0.9, alpha: 1)), ("Blue", UIColor(red: 0.84, green: 0.9, blue: 0.97, alpha: 1))]
     @State private var passportCounted = false
     // smaller / format
@@ -201,7 +206,7 @@ struct StudioView: View {
                 Text(L("Background")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 HStack(spacing: HandySpacing.s8) {
                     ForEach(0..<backgrounds.count, id: \.self) { i in
-                        Button { bgIdx = i; reset(); run(.cutout) } label: {
+                        Button { bgIdx = i; cutMode = 0; reset(); run(.cutout) } label: {
                             ZStack {
                                 if backgrounds[i].1 == nil { Checkerboard().frame(width: 32, height: 32).clipShape(Circle()) }
                                 else { Circle().fill(Color(backgrounds[i].1!)).frame(width: 32, height: 32) }
@@ -210,6 +215,28 @@ struct StudioView: View {
                         }.accessibilityLabel(L(backgrounds[i].0))
                     }
                     Spacer()
+                }
+                // 10 Dec deep pass: five flat colours were the only backdrops. Pro cut-out apps offer the scene blurred
+                // behind the subject and any photo of your own, with a shadow so it sits in it.
+                HandyFlow(spacing: HandySpacing.s8) {
+                    HChip(text: "Blurred photo", selected: cutMode == 1) { cutMode = 1; reset(); run(.cutout) }
+                    PhotosPicker(selection: $backdropItem, matching: .images) {
+                        Label(L(cutMode == 2 ? "Another backdrop photo" : "Your own backdrop photo"), systemImage: "photo")
+                            .font(.system(size: 14, weight: .medium)).padding(.horizontal, 12).frame(minHeight: 36)
+                            .background(cutMode == 2 ? HandyColor.accentSoft : HandyColor.surface, in: Capsule())
+                            .overlay(Capsule().stroke(cutMode == 2 ? HandyColor.accent : HandyColor.border, lineWidth: 1))
+                    }.buttonStyle(.plain)
+                }
+                if cutMode != 0 {
+                    Toggle(L("Soft shadow"), isOn: $cutShadow).tint(HandyColor.accent).font(HandyFont.body)
+                        .onChange(of: cutShadow) { _, _ in reset(); run(.cutout) }
+                }
+            }
+            .onChange(of: backdropItem) { _, item in
+                Task {
+                    if let d = await item?.loadData(), let img = UIImage(data: d) {
+                        await MainActor.run { cutBackdrop = img.normalizedUp(); cutMode = 2; reset(); run(.cutout) }
+                    }
                 }
             }
         case .smaller:
@@ -249,7 +276,7 @@ struct StudioView: View {
         guard let src = original, j != .passport else { return }
         guard Usage.hasRoom("studio", limit: Limits.freeStudioPerDay) else { return }
         working = true; errorText = nil; output = nil; changed = []
-        let market = ImageStudio.markets[marketIdx], sh = shadow, pbg = profileBG, up = enhanceUpscale, lk = fixLook, bg = backgrounds[bgIdx].1
+        let market = ImageStudio.markets[marketIdx], sh = shadow, pbg = profileBG, up = enhanceUpscale, lk = fixLook, bg = backgrounds[bgIdx].1, cm = cutMode, backdrop = cutBackdrop, cs = cutShadow
         let rIdx = resizeIdx, sIdx = sizeLimitIdx, fmt = format
         Task { @MainActor in
             defer { working = false }
@@ -276,7 +303,13 @@ struct StudioView: View {
                 if let d = await Task.detached(priority: .userInitiated) { img.jpegData(compressionQuality: 0.95) }.value { output = .jpg(d) }
             case .cutout:
                 guard let cut = await Task.detached(priority: .userInitiated) { ImageStudio.cutout(src) }.value else { errorText = "Couldn't find a clear subject. Try a photo with a distinct foreground."; return }
-                if let bg {
+                if cm != 0, let back = cm == 2 ? backdrop : src {
+                    let img = await Task.detached(priority: .userInitiated) {
+                        ImageStudio.composite(cut, onImage: cm == 1 ? ImageStudio.blurred(back.resized(maxDimension: 1600), radius: 28) : back, shadow: cs)
+                    }.value
+                    preview = img; changed = [cm == 1 ? "The scene softly blurred behind the subject" : "Placed on your own photo"] + (cs ? ["Soft shadow so it sits in the scene"] : [])
+                    if let d = await Task.detached(priority: .userInitiated) { img.jpegData(compressionQuality: 0.92) }.value { output = .jpg(d) }
+                } else if let bg {
                     let img = await Task.detached(priority: .userInitiated) { ImageStudio.composite(cut, on: bg) }.value
                     preview = img; changed = ["Background replaced"]
                     if let d = await Task.detached(priority: .userInitiated) { img.jpegData(compressionQuality: 0.92) }.value { output = .jpg(d) }
