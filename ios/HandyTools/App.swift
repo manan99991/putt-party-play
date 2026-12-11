@@ -243,6 +243,7 @@ struct Tool: Identifiable {
     Tool(id: "fixit",      name: "Fix It",           blurb: "Snap a problem, see what it means and the fix", icon: "wrench.and.screwdriver.fill", page: 6, asset: "tool_fixit", keywords: ["fix","fix it","repair","broken","problem","warning light","dashboard light","check engine","car light","error code","washer error","dishwasher error","washing machine","router","wifi not working","no internet","stain","remove stain","plant dying","yellow leaves","laundry symbol","care label","what does this mean","how do i fix"]),
     Tool(id: "subfinder",  name: "Subscriptions",    blurb: "Find every subscription and what it costs a year", icon: "creditcard.and.123", page: 9, asset: "tool_subfinder", keywords: ["subscription","subscriptions","cancel subscription","what am i paying for","recurring charges","monthly charges","bank statement","card statement","netflix","spotify","save money","hidden charges","free trial"]),
     Tool(id: "parksign",   name: "Can I Park Here?", blurb: "Snap a parking sign: yes, no, or until when", icon: "parkingsign.circle.fill", page: 9, asset: "tool_parksign", keywords: ["parking sign","can i park here","can i park","parking rules","no parking","street cleaning","tow away","parking ticket","permit parking","2 hour parking","parking limit"]),
+    Tool(id: "billsplit",  name: "Split the Bill",   blurb: "Snap the receipt, see what each person owes", icon: "person.2.fill", page: 10, asset: "tool_billsplit", keywords: ["split the bill","split bill","who owes what","restaurant bill","dinner bill","split a receipt","divide the bill","split check","tip","share the cost"]),
     Tool(id: "measure",    name: "Measure",          blurb: "Measure a room with your camera",   icon: "ruler.fill",                          page: 3, asset: "tool_measure", keywords: ["measure","tape","ruler","distance","height","area","room","ar","lidar","length","how tall","how far"]),
     Tool(id: "gpsdash",    name: "GPS Dashboard",    blurb: "Speedometer and parking alerts",     icon: "speedometer",                         page: 3, asset: "tool_gpsdash", keywords: ["speed","speedometer","gps","heading","altitude","hud","trip","drive","bike","mph","kph","dashboard","park","parking","parked","park here","my car","find my car","where did i park","where is my car","parking spot","parking meter","meter"]),
     Tool(id: "audiolab",   name: "Audio Lab",        blurb: "Tune an instrument, test speakers",        icon: "waveform",                            page: 3, asset: "tool_audiolab", keywords: ["tuner","guitar","pitch","tone","frequency","generator","speaker","test","earbuds","left right","water","eject","sound"]),
@@ -454,6 +455,7 @@ struct ToolDestination: View {
         case "fixit": FixItView()
         case "subfinder": SubFinderView()
         case "parksign": ParkSignView()
+        case "billsplit": BillSplitView()
         case "contacts": ContactsView()
         case "magnify": MagnifierView()
         // ── Page 3 ──

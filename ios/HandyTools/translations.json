@@ -72958,5 +72958,165 @@
   "ja": "終日",
   "pt": "o dia todo",
   "zh": "全天"
+ },
+ "Split the Bill": {
+  "de": "Rechnung teilen",
+  "es": "Dividir la cuenta",
+  "fr": "Partager l'addition",
+  "hi": "बिल बाँटें",
+  "it": "Dividi il conto",
+  "ja": "割り勘",
+  "pt": "Dividir a conta",
+  "zh": "分账"
+ },
+ "Snap the receipt, tap who had what, send each person their share": {
+  "de": "Beleg fotografieren, antippen, wer was hatte, jedem seinen Anteil schicken",
+  "es": "Fotografía el ticket, toca quién tomó qué y envía a cada uno su parte",
+  "fr": "Photographie le ticket, touche qui a pris quoi, envoie à chacun sa part",
+  "hi": "रसीद की फ़ोटो लें, किसने क्या लिया टैप करें, सबको उनका हिस्सा भेजें",
+  "it": "Fotografa lo scontrino, tocca chi ha preso cosa, manda a ognuno la sua quota",
+  "ja": "レシートを撮って、誰が何を頼んだかタップし、各自に金額を送る",
+  "pt": "Fotografe o recibo, toque quem pediu o quê e envie a parte de cada um",
+  "zh": "拍下小票，点选谁点了什么，把各自的份额发给大家"
+ },
+ "Snap the receipt, see what each person owes": {
+  "de": "Beleg fotografieren, sehen, was jeder schuldet",
+  "es": "Fotografía el ticket y mira cuánto debe cada uno",
+  "fr": "Photographie le ticket, vois ce que chacun doit",
+  "hi": "रसीद की फ़ोटो लें, देखें किसका कितना बनता है",
+  "it": "Fotografa lo scontrino, vedi quanto deve ognuno",
+  "ja": "レシートを撮って各自の金額を見る",
+  "pt": "Fotografe o recibo e veja quanto cada um deve",
+  "zh": "拍下小票，看每人该付多少"
+ },
+ "Split a bill": {
+  "de": "Rechnung teilen",
+  "es": "Dividir una cuenta",
+  "fr": "Partager une addition",
+  "hi": "बिल बाँटें",
+  "it": "Dividi un conto",
+  "ja": "割り勘する",
+  "pt": "Dividir uma conta",
+  "zh": "分账"
+ },
+ "Photograph the receipt.": {
+  "de": "Fotografiere den Beleg.",
+  "es": "Fotografía el ticket.",
+  "fr": "Photographie le ticket.",
+  "hi": "रसीद की फ़ोटो लें।",
+  "it": "Fotografa lo scontrino.",
+  "ja": "レシートを撮影。",
+  "pt": "Fotografe o recibo.",
+  "zh": "拍下小票。"
+ },
+ "Add the people, pick one, and tap what they had.": {
+  "de": "Füge die Personen hinzu, wähle eine und tippe an, was sie hatte.",
+  "es": "Añade a las personas, elige una y toca lo que tomó.",
+  "fr": "Ajoute les personnes, choisis-en une et touche ce qu'elle a pris.",
+  "hi": "लोगों को जोड़ें, एक चुनें और जो उन्होंने लिया उस पर टैप करें।",
+  "it": "Aggiungi le persone, scegline una e tocca cosa ha preso.",
+  "ja": "人を追加して1人選び、その人の注文をタップ。",
+  "pt": "Adicione as pessoas, escolha uma e toque no que ela pediu.",
+  "zh": "添加人员，选一个人，点选他点的东西。"
+ },
+ "Send each person what they owe, tax and tip included.": {
+  "de": "Schick jedem, was er schuldet, mit Steuer und Trinkgeld.",
+  "es": "Envía a cada uno lo que debe, con impuestos y propina.",
+  "fr": "Envoie à chacun ce qu'il doit, taxes et pourboire compris.",
+  "hi": "टैक्स और टिप सहित हर किसी को उसका हिस्सा भेजें।",
+  "it": "Manda a ognuno quanto deve, tasse e mancia incluse.",
+  "ja": "税とチップ込みで各自の金額を送る。",
+  "pt": "Envie a cada um quanto deve, com impostos e gorjeta.",
+  "zh": "把含税和小费的金额发给每个人。"
+ },
+ "Add a name": {
+  "de": "Namen hinzufügen",
+  "es": "Añadir un nombre",
+  "fr": "Ajouter un nom",
+  "hi": "नाम जोड़ें",
+  "it": "Aggiungi un nome",
+  "ja": "名前を追加",
+  "pt": "Adicionar um nome",
+  "zh": "添加名字"
+ },
+ "Friend": {
+  "de": "Freund",
+  "es": "Amigo",
+  "fr": "Ami",
+  "hi": "दोस्त",
+  "it": "Amico",
+  "ja": "友だち",
+  "pt": "Amigo",
+  "zh": "朋友"
+ },
+ "Me": {
+  "de": "Ich",
+  "es": "Yo",
+  "fr": "Moi",
+  "hi": "मैं",
+  "it": "Io",
+  "ja": "自分",
+  "pt": "Eu",
+  "zh": "我"
+ },
+ "Hi %@, your share%@ is %@.": {
+  "de": "Hi %@, dein Anteil%@ beträgt %@.",
+  "es": "Hola %@, tu parte%@ es %@.",
+  "fr": "Salut %@, ta part%@ est de %@.",
+  "hi": "नमस्ते %@, आपका हिस्सा%@ %@ है।",
+  "it": "Ciao %@, la tua quota%@ è %@.",
+  "ja": "%@さん、あなたの分%@は%@です。",
+  "pt": "Oi %@, sua parte%@ é %@.",
+  "zh": "%@，你的份额%@是 %@。"
+ },
+ "Nobody tapped on an item? It's shared by everyone.": {
+  "de": "Niemandem zugeordnet? Dann teilen es alle.",
+  "es": "¿Nadie en un artículo? Se reparte entre todos.",
+  "fr": "Personne sur un article ? Il est partagé par tous.",
+  "hi": "किसी आइटम पर कोई नहीं? वह सबमें बँटेगा।",
+  "it": "Nessuno su un articolo? Lo dividono tutti.",
+  "ja": "誰も選んでいない品はみんなで割ります。",
+  "pt": "Ninguém num item? Ele é dividido por todos.",
+  "zh": "没人选的菜品由大家平摊。"
+ },
+ "Photograph receipt": {
+  "de": "Beleg fotografieren",
+  "es": "Fotografiar ticket",
+  "fr": "Photographier le ticket",
+  "hi": "रसीद की फ़ोटो",
+  "it": "Fotografa scontrino",
+  "ja": "レシートを撮影",
+  "pt": "Fotografar recibo",
+  "zh": "拍小票"
+ },
+ "Tip on the receipt": {
+  "de": "Trinkgeld auf dem Beleg",
+  "es": "Propina en el ticket",
+  "fr": "Pourboire sur le ticket",
+  "hi": "रसीद पर टिप",
+  "it": "Mancia sullo scontrino",
+  "ja": "レシートのチップ",
+  "pt": "Gorjeta no recibo",
+  "zh": "小票上的小费"
+ },
+ "Who's paying? Pick a person, then tap what they had.": {
+  "de": "Wer zahlt? Wähle eine Person und tippe an, was sie hatte.",
+  "es": "¿Quién paga? Elige a alguien y toca lo que tomó.",
+  "fr": "Qui paie ? Choisis une personne, puis touche ce qu'elle a pris.",
+  "hi": "कौन भुगतान कर रहा है? एक व्यक्ति चुनें, फिर उसका ऑर्डर टैप करें।",
+  "it": "Chi paga? Scegli una persona e tocca cosa ha preso.",
+  "ja": "誰が払う？1人選んでその人の注文をタップ。",
+  "pt": "Quem paga? Escolha uma pessoa e toque no que ela pediu.",
+  "zh": "谁付钱？选一个人，再点选他点的东西。"
+ },
+ "I couldn't find the items on this receipt. Try a flat, well-lit photo of the whole receipt.": {
+  "de": "Ich konnte die Posten auf diesem Beleg nicht finden. Versuch ein flaches, helles Foto des ganzen Belegs.",
+  "es": "No encontré los artículos de este ticket. Prueba con una foto plana y bien iluminada del ticket entero.",
+  "fr": "Je n'ai pas trouvé les articles de ce ticket. Essaie une photo à plat et bien éclairée du ticket entier.",
+  "hi": "इस रसीद पर आइटम नहीं मिले। पूरी रसीद की सीधी, रोशनी वाली फ़ोटो आज़माएँ।",
+  "it": "Non ho trovato gli articoli. Prova una foto piatta e ben illuminata dell'intero scontrino.",
+  "ja": "品目が見つかりませんでした。レシート全体を平らに明るく撮ってください。",
+  "pt": "Não achei os itens deste recibo. Tente uma foto reta e bem iluminada do recibo inteiro.",
+  "zh": "没找到小票上的菜品。请平放、光线充足地拍下整张小票。"
  }
 }
