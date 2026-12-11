@@ -1,5 +1,1 @@
-# 11 Dec: finish proving the Home build. ios-check passed unit + smoke Parts 1-7, then hit its time cap.
-HandyToolsUITests/ToolSmokeTests/testEveryToolOpensWithoutCrashingPart8
-HandyToolsUITests/ToolSmokeTests/testEveryToolOpensWithoutCrashingPart9
-# Last TestFlight run's one red (pages1, safe-to-share "Done didn't leave the page"); fix b26d11506.
-HandyToolsUITests/ResultPageTests/testFlowResultPages1
+HandyToolsUITests/PromiseTests/testHeavyVideoAutorunMakesASmallerCopyThatLooksTheSame
