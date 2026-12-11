@@ -1,4 +1,5 @@
 import SwiftUI
+import Vision
 import PhotosUI
 import UIKit
 
@@ -13,6 +14,13 @@ struct StudioView: View {
         var title: String { L(["Product photo for a listing", "Profile picture", "Fix a dark or dull photo", "Passport or ID photo", "Cut out the subject", "Smaller file or another format"][rawValue]) }
         var icon: String { ["bag.fill", "person.crop.circle.fill", "sun.max.fill", "person.text.rectangle.fill", "scissors", "arrow.down.right.and.arrow.up.left"][rawValue] }
         var line: String { L(["On pure white, centred, square — sized for Amazon, eBay, Etsy or Marketplace", "Your face centred for the round crop every app uses", "Brighter, clearer, sharper — see exactly what changed", "Measured to your country's rules, fixed, ready to print", "The background removed — see-through or a new colour", "Under a size limit, a pixel size, or JPG / PNG / HEIC"][rawValue]) }
+    }
+    /// One clear face in the photo (Vision, on the phone).
+    private static func hasFace(_ img: UIImage) -> Bool {
+        guard let cg = img.resized(maxDimension: 640).cgImage else { return false }
+        let r = VNDetectFaceRectanglesRequest()
+        try? VNImageRequestHandler(cgImage: cg, orientation: .up).perform([r])
+        return (r.results ?? []).contains { $0.boundingBox.width * $0.boundingBox.height > 0.01 }
     }
     private enum Output { case png(Data), jpg(Data), heic(Data)
         var data: Data { switch self { case .png(let d), .jpg(let d), .heic(let d): return d } }
@@ -37,6 +45,7 @@ struct StudioView: View {
     @State private var profileBG: ImageStudio.ProfileBackground = .keep
     // fix
     @State private var enhanceUpscale = false
+    @State private var fixLook: ImageStudio.Look = .natural
     // cut out
     @State private var bgIdx = 0
     private let backgrounds: [(String, UIColor?)] = [("See-through", nil), ("White", .white), ("Black", .black), ("Light grey", UIColor(white: 0.9, alpha: 1)), ("Blue", UIColor(red: 0.84, green: 0.9, blue: 0.97, alpha: 1))]
@@ -124,7 +133,14 @@ struct StudioView: View {
         .onAppear { if Launch.sample, original == nil { original = SampleAssets.photo(); originalBytes = original?.jpegData(compressionQuality: 0.95)?.count ?? 0 } }
         // Handed a photo from another tool (e.g. the cut-out's "Profile picture"): straight into that job.
         .handoff("studio") { p in
-            if let img = ToolHandoff.image(p) { original = img.normalizedUp(); originalBytes = 0; reset(); job = .profile; run(.profile) }
+            // 10 Dec, Manan's iPhone: a food photo handed over from "Send it" opened as a profile picture ("No face
+            // found"). A face goes to the profile job; anything else is brightened and sharpened, before and after.
+            if let img = ToolHandoff.image(p) {
+                original = img.normalizedUp(); originalBytes = 0; reset()
+                let up = img.normalizedUp()
+                let j: Job = Self.hasFace(up) ? .profile : .fix
+                job = j; run(j)
+            }
         }
         .onChange(of: pickedItem) { _, item in
             Task {
@@ -172,6 +188,12 @@ struct StudioView: View {
                 }
             }
         case .fix:
+            VStack(alignment: .leading, spacing: HandySpacing.s8) {
+                Text(L("Look")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                HandyFlow(spacing: HandySpacing.s8) {
+                    ForEach(ImageStudio.Look.allCases, id: \.self) { l in HChip(text: l.title, selected: fixLook == l) { fixLook = l; reset(); run(.fix) } }
+                }
+            }
             Toggle(L("Also make it bigger (2×)"), isOn: $enhanceUpscale).tint(HandyColor.accent).font(HandyFont.body)
                 .onChange(of: enhanceUpscale) { _, _ in reset(); run(.fix) }
         case .cutout:
@@ -227,7 +249,7 @@ struct StudioView: View {
         guard let src = original, j != .passport else { return }
         guard Usage.hasRoom("studio", limit: Limits.freeStudioPerDay) else { return }
         working = true; errorText = nil; output = nil; changed = []
-        let market = ImageStudio.markets[marketIdx], sh = shadow, pbg = profileBG, up = enhanceUpscale, bg = backgrounds[bgIdx].1
+        let market = ImageStudio.markets[marketIdx], sh = shadow, pbg = profileBG, up = enhanceUpscale, lk = fixLook, bg = backgrounds[bgIdx].1
         let rIdx = resizeIdx, sIdx = sizeLimitIdx, fmt = format
         Task { @MainActor in
             defer { working = false }
@@ -246,11 +268,11 @@ struct StudioView: View {
                 changed = ["Face centred with room above the head", "Square 1080 × 1080 — fits Instagram, LinkedIn, WhatsApp and Slack"] + (pbg == .blur ? ["Background softly blurred"] : pbg == .plain ? ["Background replaced with a plain colour"] : [])
                 if let d = await Task.detached(priority: .userInitiated) { img.jpegData(compressionQuality: 0.92) }.value { output = .jpg(d) }
             case .fix:
-                guard let img = await Task.detached(priority: .userInitiated) { ImageStudio.enhance(src, upscale: up) }.value
+                guard let img = await Task.detached(priority: .userInitiated) { ImageStudio.enhance(src, upscale: up, look: lk) }.value
                 else { errorText = "Couldn't fix this photo. Try another image."; return }
                 preview = img
                 let c = await Task.detached(priority: .userInitiated) { ImageStudio.changes(from: src, to: img) }.value
-                changed = c.isEmpty ? ["Light clean-up — this photo was already well exposed"] : c + ["Noise smoothed and detail sharpened"]
+                changed = (c.isEmpty ? ["Light clean-up — this photo was already well exposed"] : c + ["Shadows opened up, noise smoothed, detail sharpened"]) + (lk == .natural ? [] : ["\(lk.title) look"])
                 if let d = await Task.detached(priority: .userInitiated) { img.jpegData(compressionQuality: 0.95) }.value { output = .jpg(d) }
             case .cutout:
                 guard let cut = await Task.detached(priority: .userInitiated) { ImageStudio.cutout(src) }.value else { errorText = "Couldn't find a clear subject. Try a photo with a distinct foreground."; return }

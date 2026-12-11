@@ -253,9 +253,9 @@ enum ImageStudio {
         guard let x = stats(a), let y = stats(b) else { return [] }
         var out: [String] = []
         let bright = (y.mean - x.mean) / max(1, x.mean) * 100
-        if abs(bright) >= 4 { out.append(bright > 0 ? "\(Int(bright.rounded()))% brighter" : "\(Int(-bright.rounded()))% darker") }
+        if abs(bright) >= 4 { out.append(String(format: L(bright > 0 ? "%d%% brighter" : "%d%% darker"), Int(abs(bright).rounded()))) }
         let contrast = (y.spread - x.spread) / max(1, x.spread) * 100
-        if abs(contrast) >= 5 { out.append(contrast > 0 ? "\(Int(contrast.rounded()))% more contrast" : "softer contrast") }
+        if abs(contrast) >= 5 { out.append(contrast > 0 ? String(format: L("%d%% more contrast"), Int(contrast.rounded())) : L("softer contrast")) }
         if y.px > x.px * 3 / 2 {
             let sa = Int((Double(a.size.width * a.scale)).rounded()), sb = Int((Double(b.size.width * b.scale)).rounded())
             out.append("enlarged \(sa) → \(sb) px wide")
@@ -289,37 +289,82 @@ enum ImageStudio {
 
     // MARK: enhance
 
-    /// One-tap cleanup for dull or soft phone shots: Apple's own auto-tone (exposure, contrast,
-    /// tone curve), a gentle denoise, light sharpening, and an optional 2× Lanczos upscale (capped
-    /// so we never blow past ~4096 px on the long side). All Core Image, on-device. This is heavy
-    /// for large photos, so callers run it off the main thread.
-    static func enhance(_ image: UIImage, upscale: Bool) -> UIImage? {
+    /// The finished look of a fixed photo. Natural is the honest clean-up; the others are a step further.
+    enum Look: String, CaseIterable { case natural, vivid, warm, mono
+        var title: String { L(["Natural", "Vivid", "Warm", "Black & white"][Self.allCases.firstIndex(of: self)!]) }
+    }
+
+    /// Mean brightness 0…1 of a Core Image picture, from a tiny render.
+    private static func meanLight(_ ci: CIImage, _ ctx: CIContext) -> Double? {
+        guard let f = CIFilter(name: "CIAreaAverage", parameters: [kCIInputImageKey: ci, kCIInputExtentKey: CIVector(cgRect: ci.extent)]),
+              let out = f.outputImage else { return nil }
+        var px = [UInt8](repeating: 0, count: 4)
+        ctx.render(out, toBitmap: &px, rowBytes: 4, bounds: CGRect(x: 0, y: 0, width: 1, height: 1), format: .RGBA8, colorSpace: CGColorSpaceCreateDeviceRGB())
+        return (0.299 * Double(px[0]) + 0.587 * Double(px[1]) + 0.114 * Double(px[2])) / 255
+    }
+
+    /// One-tap cleanup for dull or soft phone shots: Apple's own auto-tone, then shadows opened up, a touch of
+    /// clarity and colour, a gentle denoise and light sharpening, and an optional 2× Lanczos upscale (capped at
+    /// ~4096 px). All Core Image, on-device; heavy for large photos, so callers run it off the main thread.
+    /// 10 Dec, Manan's iPhone: a dim dish on a white cloth came back "7% darker" — Apple's auto-tone exposes for the
+    /// bright cloth. A fix never leaves a dim photo darker than it was; it lifts it toward a healthy middle.
+    static func enhance(_ image: UIImage, upscale: Bool, look: Look = .natural) -> UIImage? {
         guard let cg0 = image.normalizedUp().cgImage else { return nil }
         let ctx = CIContext()
-        var ci = CIImage(cgImage: cg0)
+        let source = CIImage(cgImage: cg0)
+        var ci = source
+        let before = meanLight(source, ctx)
 
-        // Auto-tone: Apple's built-in auto adjustments (skip red-eye / face work).
         for f in ci.autoAdjustmentFilters(options: [.enhance: true, .redEye: false]) {
             f.setValue(ci, forKey: kCIInputImageKey)
             if let out = f.outputImage { ci = out }
         }
-        // Gentle denoise.
+        // Open the shadows and hold the highlights, so the subject reads even when the frame has a bright patch.
+        if let hs = CIFilter(name: "CIHighlightShadowAdjust", parameters: [kCIInputImageKey: ci, "inputShadowAmount": 0.45, "inputHighlightAmount": 0.85]),
+           let out = hs.outputImage { ci = out }
+        // Never darker than it came in when it came in dim; aim for a healthy middle.
+        if let b = before, let a = meanLight(ci, ctx), a > 0.02 {
+            let target = b < 0.42 ? max(b, min(0.46, b * 1.25)) : b
+            if a < target - 0.01 {
+                let ev = log2(target / a)
+                if let ex = CIFilter(name: "CIExposureAdjust", parameters: [kCIInputImageKey: ci, kCIInputEVKey: min(1.2, ev)]),
+                   let out = ex.outputImage { ci = out }
+            }
+        }
+        // Clarity: a wide, soft unsharp mask lifts local contrast without halos.
+        if let cl = CIFilter(name: "CIUnsharpMask", parameters: [kCIInputImageKey: ci, kCIInputRadiusKey: 18.0, kCIInputIntensityKey: 0.25]),
+           let out = cl.outputImage { ci = out }
+        switch look {
+        case .natural:
+            if let v = CIFilter(name: "CIVibrance", parameters: [kCIInputImageKey: ci, "inputAmount": 0.18]), let out = v.outputImage { ci = out }
+        case .vivid:
+            if let v = CIFilter(name: "CIVibrance", parameters: [kCIInputImageKey: ci, "inputAmount": 0.55]), let out = v.outputImage { ci = out }
+            if let c = CIFilter(name: "CIColorControls", parameters: [kCIInputImageKey: ci, kCIInputContrastKey: 1.08, kCIInputSaturationKey: 1.06]), let out = c.outputImage { ci = out }
+        case .warm:
+            if let t = CIFilter(name: "CITemperatureAndTint", parameters: [kCIInputImageKey: ci, "inputNeutral": CIVector(x: 6500, y: 0), "inputTargetNeutral": CIVector(x: 5600, y: 0)]),
+               let out = t.outputImage { ci = out }
+            if let v = CIFilter(name: "CIVibrance", parameters: [kCIInputImageKey: ci, "inputAmount": 0.25]), let out = v.outputImage { ci = out }
+        case .mono:
+            if let m = CIFilter(name: "CIPhotoEffectTonal", parameters: [kCIInputImageKey: ci]), let out = m.outputImage { ci = out }
+            if let c = CIFilter(name: "CIColorControls", parameters: [kCIInputImageKey: ci, kCIInputContrastKey: 1.12]), let out = c.outputImage { ci = out }
+        }
         if let nr = CIFilter(name: "CINoiseReduction", parameters: [kCIInputImageKey: ci, "inputNoiseLevel": 0.015, "inputSharpness": 0.4]),
            let out = nr.outputImage { ci = out }
-        // Light sharpening.
         if let s = CIFilter(name: "CIUnsharpMask", parameters: [kCIInputImageKey: ci, kCIInputRadiusKey: 2.2, kCIInputIntensityKey: 0.5]),
            let out = s.outputImage { ci = out }
-        // Optional upscale, capped at a sane maximum.
+        // Filters such as the soft unsharp mask reach past the edges; the picture is cut back to its own frame.
+        var frame = source.extent
         if upscale {
-            let longest = max(ci.extent.width, ci.extent.height)
+            let longest = max(frame.width, frame.height)
             let scale = min(2.0, max(1.0, 4096.0 / max(1, longest)))
             if scale > 1.01,
-               let sc = CIFilter(name: "CILanczosScaleTransform", parameters: [kCIInputImageKey: ci, kCIInputScaleKey: scale, kCIInputAspectRatioKey: 1.0]),
-               let out = sc.outputImage { ci = out }
+               let sc = CIFilter(name: "CILanczosScaleTransform", parameters: [kCIInputImageKey: ci.cropped(to: frame), kCIInputScaleKey: scale, kCIInputAspectRatioKey: 1.0]),
+               let out = sc.outputImage {
+                ci = out
+                frame = CGRect(x: 0, y: 0, width: (frame.width * scale).rounded(.down), height: (frame.height * scale).rounded(.down))
+            }
         }
-
-        let rect = ci.extent.isInfinite ? CIImage(cgImage: cg0).extent : ci.extent
-        guard rect.width > 0, rect.height > 0, let cg = ctx.createCGImage(ci, from: rect) else { return nil }
+        guard frame.width > 0, frame.height > 0, let cg = ctx.createCGImage(ci, from: frame) else { return nil }
         return UIImage(cgImage: cg)
     }
 

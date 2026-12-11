@@ -66078,5 +66078,65 @@
   "ja": "人物",
   "pt": "Uma pessoa",
   "zh": "一个人"
+ },
+ "Shadows opened up, noise smoothed, detail sharpened": {
+  "de": "Schatten aufgehellt, Rauschen geglättet, Details geschärft",
+  "es": "Sombras aclaradas, ruido suavizado, detalle más nítido",
+  "fr": "Ombres débouchées, bruit lissé, détails accentués",
+  "hi": "छाया हल्की की, नॉइज़ घटाया, बारीकियाँ तीखी कीं",
+  "it": "Ombre schiarite, rumore attenuato, dettagli più nitidi",
+  "ja": "影を明るく、ノイズを抑え、細部をシャープに",
+  "pt": "Sombras clareadas, ruído suavizado, detalhes mais nítidos",
+  "zh": "提亮阴影、降噪、锐化细节"
+ },
+ "Light clean-up — this photo was already well exposed": {
+  "de": "Leichte Aufbereitung – das Foto war schon gut belichtet",
+  "es": "Retoque ligero: la foto ya estaba bien expuesta",
+  "fr": "Léger nettoyage — la photo était déjà bien exposée",
+  "hi": "हल्की सफ़ाई — यह फ़ोटो पहले से ठीक एक्सपोज़ थी",
+  "it": "Ritocco leggero: la foto era già ben esposta",
+  "ja": "軽い補正のみ。この写真はもともと適正露出でした",
+  "pt": "Limpeza leve — a foto já estava bem exposta",
+  "zh": "轻度清理——这张照片曝光本来就不错"
+ },
+ "%d%% brighter": {
+  "de": "%d %% heller",
+  "es": "%d %% más luminosa",
+  "fr": "%d %% plus lumineuse",
+  "hi": "%d%% ज़्यादा रोशन",
+  "it": "%d%% più luminosa",
+  "ja": "%d%%明るく",
+  "pt": "%d%% mais clara",
+  "zh": "亮度提高 %d%%"
+ },
+ "%d%% darker": {
+  "de": "%d %% dunkler",
+  "es": "%d %% más oscura",
+  "fr": "%d %% plus sombre",
+  "hi": "%d%% ज़्यादा गहरी",
+  "it": "%d%% più scura",
+  "ja": "%d%%暗く",
+  "pt": "%d%% mais escura",
+  "zh": "亮度降低 %d%%"
+ },
+ "%d%% more contrast": {
+  "de": "%d %% mehr Kontrast",
+  "es": "%d %% más contraste",
+  "fr": "%d %% de contraste en plus",
+  "hi": "%d%% ज़्यादा कॉन्ट्रास्ट",
+  "it": "%d%% di contrasto in più",
+  "ja": "コントラスト%d%%アップ",
+  "pt": "%d%% mais contraste",
+  "zh": "对比度提高 %d%%"
+ },
+ "softer contrast": {
+  "de": "weicherer Kontrast",
+  "es": "contraste más suave",
+  "fr": "contraste plus doux",
+  "hi": "हल्का कॉन्ट्रास्ट",
+  "it": "contrasto più morbido",
+  "ja": "コントラストを柔らかく",
+  "pt": "contraste mais suave",
+  "zh": "对比度更柔和"
  }
 }
