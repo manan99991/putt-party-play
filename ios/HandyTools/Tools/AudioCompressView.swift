@@ -53,6 +53,7 @@ struct AudioCompressView: View {
                 Label(L("Choose a file"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
             FromVideosButton { if let u = $0.first { load(u) } }
+            RecordOrSampleRow { load($0) }
             if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .cardStyle(padding: HandySpacing.s16)

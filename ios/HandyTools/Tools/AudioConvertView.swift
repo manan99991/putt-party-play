@@ -69,6 +69,7 @@ struct AudioConvertView: View {
                 Label(L("Choose audio"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
             FromVideosButton(multiple: true) { urls in if urls.count == 1 { load(urls[0]) } else { loadBatch(urls) } }
+            RecordOrSampleRow { load($0) }
         }
         .cardStyle(padding: HandySpacing.s16)
     }

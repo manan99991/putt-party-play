@@ -70,6 +70,7 @@ struct AudioEditView: View {
                 Label(L("Choose audio or video"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
             FromVideosButton { if let u = $0.first { load(u) } }
+            RecordOrSampleRow { load($0) }
         }
         .cardStyle(padding: HandySpacing.s16)
     }

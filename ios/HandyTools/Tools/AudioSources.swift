@@ -1,5 +1,6 @@
 import SwiftUI
 import PhotosUI
+import AVFoundation
 
 /// "From my videos": every audio tool takes the sound from videos in the Photos library, not only from Files —
 /// a voice memo filmed on the phone, a screen recording, a lecture. Picked videos are copied in and named
@@ -43,4 +44,93 @@ struct FromVideosButton: View {
             }
         }
     }
+}
+
+/// "Record now" and "Hear it on a sample": every audio tool can start without a file. 10 Dec, on Manan's iPhone: the
+/// voice changer, clean-up, trim, shrink and convert pages only offered Files and videos, so a person with no
+/// recording at hand never saw the tool work. Record makes a voice memo right there; the sample is a short line
+/// spoken by the phone's own voice, made offline, so the tool shows what it does in one tap.
+struct RecordOrSampleRow: View {
+    var sampleLine = "Hi, this is Tenzy. Here's a quick sample so you can hear what this tool does to a voice."
+    let took: (URL) -> Void
+
+    @StateObject private var rec = QuickRecorder()
+    @State private var started: Date?
+    @State private var problem: String?
+    @State private var making = false
+
+    var body: some View {
+        VStack(spacing: HandySpacing.s8) {
+            HStack(spacing: HandySpacing.s8) {
+                Button {
+                    if rec.running {
+                        started = nil
+                        if let u = rec.stop() { took(u) }
+                    } else {
+                        problem = nil
+                        rec.start { p in problem = L(MicCheck.text(p)) }
+                        started = Date()
+                    }
+                } label: {
+                    TimelineView(.periodic(from: .now, by: 1)) { ctx in
+                        let secs = started.map { Int(ctx.date.timeIntervalSince($0)) } ?? 0
+                        Label(rec.running ? "\(L("Stop")) \(secs / 60):\(String(format: "%02d", secs % 60))" : L("Record now"),
+                              systemImage: rec.running ? "stop.circle.fill" : "mic.fill")
+                            .frame(maxWidth: .infinity)
+                    }
+                }
+                .secondaryButton()
+                .accessibilityIdentifier("audio-record-now")
+                Button {
+                    making = true
+                    Task {
+                        let u = await SpokenSample.make(L(sampleLine))
+                        making = false
+                        if let u { took(u) } else { problem = L("Couldn't make the sample — try Record now instead.") }
+                    }
+                } label: {
+                    HStack(spacing: 6) {
+                        if making { ProgressView().controlSize(.small) } else { Image(systemName: "waveform") }
+                        Text(L("Try a sample"))
+                    }.frame(maxWidth: .infinity)
+                }
+                .secondaryButton()
+                .disabled(making || rec.running)
+                .accessibilityIdentifier("audio-try-sample")
+            }
+            if rec.interrupted { Text(L(MicCheck.text(.onCall))).font(HandyFont.caption).foregroundStyle(HandyColor.amber) }
+            if let problem { Text(problem).font(HandyFont.caption).foregroundStyle(HandyColor.amber).multilineTextAlignment(.center) }
+        }
+        .onDisappear { if rec.running { _ = rec.stop() } }
+    }
+}
+
+/// A line spoken by the phone's own voice, written to an .m4a — offline, no download.
+enum SpokenSample {
+    @MainActor private static var memo: [String: URL] = [:]
+    @MainActor private static let synth = AVSpeechSynthesizer()
+
+    @MainActor static func make(_ text: String) async -> URL? {
+        if let u = memo[text], FileManager.default.fileExists(atPath: u.path) { return u }
+        let utterance = AVSpeechUtterance(string: text)
+        utterance.voice = AVSpeechSynthesisVoice(language: Localizer.shared.language) ?? AVSpeechSynthesisVoice(language: "en-US")
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(L("Sample")) \(UUID().uuidString.prefix(4)).caf")
+        let box = Box()
+        let ok: Bool = await withCheckedContinuation { cont in
+            var finished = false
+            synth.write(utterance) { buffer in
+                guard !finished else { return }
+                guard let pcm = buffer as? AVAudioPCMBuffer else { return }
+                if pcm.frameLength == 0 {
+                    finished = true; box.file = nil; cont.resume(returning: box.wrote); return
+                }
+                if box.file == nil { box.file = try? AVAudioFile(forWriting: url, settings: pcm.format.settings, commonFormat: pcm.format.commonFormat, interleaved: pcm.format.isInterleaved) }
+                if (try? box.file?.write(from: pcm)) != nil { box.wrote = true }
+            }
+        }
+        guard ok else { return nil }
+        memo[text] = url
+        return url
+    }
+    private final class Box { var file: AVAudioFile?; var wrote = false }
 }

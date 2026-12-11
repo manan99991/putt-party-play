@@ -59,7 +59,8 @@ struct AudioTagsView: View {
                         .fill(LinearGradient(colors: [Color(hex: UInt32(s.1)), Color(hex: UInt32(s.1)).opacity(0.6)], startPoint: .topLeading, endPoint: .bottomTrailing))
                         .frame(width: 84, height: 84)
                         .overlay(alignment: .bottomLeading) {
-                            Text(L(s.0)).font(HandyFont.micro.weight(.bold)).foregroundStyle(.white).padding(8)
+                            Text(L(s.0)).font(HandyFont.micro.weight(.bold)).foregroundStyle(.white)
+                                .lineLimit(2).minimumScaleFactor(0.8).frame(maxWidth: 56, alignment: .leading).padding(8)   // the next card covers the right 18 pt ("Voice not")
                         }
                         .rotationEffect(.degrees(Double(i - 1) * 8))
                         .shadow(color: .black.opacity(0.15), radius: 6, y: 3)
@@ -72,6 +73,7 @@ struct AudioTagsView: View {
             Button { showFiles = true } label: {
                 Label(L("Choose a song or recording"), systemImage: "folder").frame(maxWidth: .infinity)
             }.primaryButton()
+            RecordOrSampleRow(sampleLine: "Reminder for Friday: pick up the dry cleaning, call the dentist, and book the table for Saturday.") { load($0) }
         }
         .cardStyle(padding: HandySpacing.s16)
     }

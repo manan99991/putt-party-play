@@ -62508,5 +62508,65 @@
   "ja": "数字で見る",
   "pt": "Os números",
   "zh": "算一算"
+ },
+ "Record now": {
+  "de": "Jetzt aufnehmen",
+  "es": "Grabar ahora",
+  "fr": "Enregistrer",
+  "hi": "अभी रिकॉर्ड करें",
+  "it": "Registra ora",
+  "ja": "今すぐ録音",
+  "pt": "Gravar agora",
+  "zh": "立即录音"
+ },
+ "Try a sample": {
+  "de": "Beispiel testen",
+  "es": "Probar un ejemplo",
+  "fr": "Essayer un exemple",
+  "hi": "नमूना आज़माएँ",
+  "it": "Prova un esempio",
+  "ja": "サンプルで試す",
+  "pt": "Testar um exemplo",
+  "zh": "试试示例"
+ },
+ "Sample": {
+  "de": "Beispiel",
+  "es": "Ejemplo",
+  "fr": "Exemple",
+  "hi": "नमूना",
+  "it": "Esempio",
+  "ja": "サンプル",
+  "pt": "Exemplo",
+  "zh": "示例"
+ },
+ "Couldn't make the sample — try Record now instead.": {
+  "de": "Beispiel konnte nicht erstellt werden – nimm stattdessen jetzt auf.",
+  "es": "No se pudo crear el ejemplo; prueba Grabar ahora.",
+  "fr": "Impossible de créer l'exemple — essayez Enregistrer.",
+  "hi": "नमूना नहीं बन सका — इसके बजाय अभी रिकॉर्ड करें आज़माएँ।",
+  "it": "Impossibile creare l'esempio: prova Registra ora.",
+  "ja": "サンプルを作れませんでした。「今すぐ録音」をお試しください。",
+  "pt": "Não foi possível criar o exemplo — tente Gravar agora.",
+  "zh": "无法生成示例——请改用“立即录音”。"
+ },
+ "Hi, this is Tenzy. Here's a quick sample so you can hear what this tool does to a voice.": {
+  "de": "Hallo, hier ist Tenzy. Hier ist ein kurzes Beispiel, damit du hörst, was dieses Werkzeug mit einer Stimme macht.",
+  "es": "Hola, soy Tenzy. Aquí tienes un ejemplo rápido para que oigas lo que esta herramienta hace con una voz.",
+  "fr": "Bonjour, ici Tenzy. Voici un court exemple pour entendre ce que cet outil fait à une voix.",
+  "hi": "नमस्ते, मैं Tenzy हूँ। यह एक छोटा नमूना है ताकि आप सुन सकें कि यह टूल आवाज़ के साथ क्या करता है।",
+  "it": "Ciao, sono Tenzy. Ecco un breve esempio per sentire cosa fa questo strumento a una voce.",
+  "ja": "こんにちは、Tenzyです。このツールが声をどう変えるか、短いサンプルで聞いてみてください。",
+  "pt": "Olá, aqui é o Tenzy. Aqui está um exemplo rápido para ouvir o que esta ferramenta faz com uma voz.",
+  "zh": "你好，我是Tenzy。这是一个简短的示例，让你听听这个工具会如何处理声音。"
+ },
+ "Reminder for Friday: pick up the dry cleaning, call the dentist, and book the table for Saturday.": {
+  "de": "Erinnerung für Freitag: Reinigung abholen, den Zahnarzt anrufen und den Tisch für Samstag reservieren.",
+  "es": "Recordatorio para el viernes: recoger la tintorería, llamar al dentista y reservar la mesa para el sábado.",
+  "fr": "Rappel pour vendredi : récupérer le pressing, appeler le dentiste et réserver la table pour samedi.",
+  "hi": "शुक्रवार के लिए याद रखें: ड्राई क्लीनिंग लेनी है, डेंटिस्ट को फ़ोन करना है और शनिवार के लिए टेबल बुक करनी है।",
+  "it": "Promemoria per venerdì: ritirare il bucato in tintoria, chiamare il dentista e prenotare il tavolo per sabato.",
+  "ja": "金曜日のメモ：クリーニングを取りに行く、歯医者に電話する、土曜日の席を予約する。",
+  "pt": "Lembrete para sexta: buscar a lavanderia, ligar para o dentista e reservar a mesa para sábado.",
+  "zh": "周五提醒：取干洗的衣服，给牙医打电话，预订周六的餐位。"
  }
 }
