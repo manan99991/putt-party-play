@@ -47,3 +47,5 @@ speed, and what a best-in-class app does that Tenzy doesn't. "Built" = in code o
 | Shrink Videos | 200 videos, 104 GB | partly | all 200 picked by default; Shrink button below the whole list | five biggest picked, total shown, button on top |
 | Settings | rows | partly | Recently deleted / Looks after your phone were bare text rows | cards with art |
 | Watch how (Settings › Help) | the 3 films | outdated | films show the old Home ("Let's make today easier", Most loved) | to do: re-film with ios-howto after the release build |
+| How Tenzy works · Show me one | demo helper | partly | "tool" vs "helper"; Got it squeezed; Hide-faces preview left the drawn face uncovered; closing left a Home page with no tab bar | helper wording, button, real-looking sample portrait, pops back |
+| My alerts | screenshots / space | partly | low-space limit stood at 585 GB (typed) | limits capped, reset when silly |
