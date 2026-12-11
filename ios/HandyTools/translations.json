@@ -70838,5 +70838,15 @@
   "ja": "キャプションを追加（任意）",
   "pt": "Adicionar legenda (opcional)",
   "zh": "添加说明文字（可选）"
+ },
+ "They look like pages of a menu — read them in your language": {
+  "de": "Das sieht nach Seiten einer Speisekarte aus – lies sie in deiner Sprache",
+  "es": "Parecen páginas de una carta: léelas en tu idioma",
+  "fr": "On dirait les pages d'un menu — lisez-les dans votre langue",
+  "hi": "ये मेन्यू के पन्ने लगते हैं — इन्हें अपनी भाषा में पढ़ें",
+  "it": "Sembrano pagine di un menu: leggile nella tua lingua",
+  "ja": "メニューのページのようです。自分の言語で読みましょう",
+  "pt": "Parecem páginas de um cardápio — leia no seu idioma",
+  "zh": "看起来是菜单的几页——用你的语言来看"
  }
 }

@@ -252,6 +252,7 @@ final class GuideMenuReceiptTests: XCTestCase {
     func testTheGuessKnowsMoreKindsOfPicture() {
         let menu = "Starters\nSamosa 6.50\nPaneer Tikka 11.00\nMains\nButter Chicken 16.00\nBiryani 15.00\nNaan 3.00\nDesserts\nKulfi 5.00"
         XCTAssertEqual(Guide.guess(.init(text: menu), kind: .image)?.tool, "menu")
+        XCTAssertEqual(Guide.guess(.init(count: 3, text: menu), kind: .image)?.tool, "menu", "pages of one menu are read, not made into a collage")
         let flyer = "Spring Bake Sale\nSaturday, April 12\n10:00 am - 2 pm\nLincoln Elementary Gym\nEveryone welcome"
         XCTAssertEqual(Guide.guess(.init(text: flyer), kind: .image)?.block, .calendarEvent)
         let letter = String(repeating: "Dear Mr Shah, thank you for your letter about the account and the agreement we discussed last week. ", count: 4)

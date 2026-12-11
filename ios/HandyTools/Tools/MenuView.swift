@@ -38,7 +38,7 @@ struct MenuView: View {
             .padding(.vertical, HandySpacing.s12)
         }
         .onChange(of: pick) { _, item in load(item) }
-        .handoffPhotos("menu") { imgs in if let img = imgs.first { read(img) } }
+        .handoffPhotos("menu") { imgs in if !imgs.isEmpty { read(pages: imgs) } }   // several pages of one menu are read as one
         .translationTask(translateConfig) { session in
             let secs = items.map(\.section).reduce(into: [String]()) { if !$1.isEmpty, !$0.contains($1) { $0.append($1) } }
             let reqs = items.map { TranslationSession.Request(sourceText: $0.detail.isEmpty ? $0.name : "\($0.name) — \($0.detail)",
@@ -238,12 +238,15 @@ struct MenuView: View {
     }
 
     /// Read a menu photo (shared by picking here and a hand-off).
-    private func read(_ img: UIImage) {
+    private func read(_ img: UIImage) { read(pages: [img]) }
+
+    /// Every page in order, read as one menu (11 Dec: three photos of one menu only read the first).
+    private func read(pages: [UIImage]) {
         reading = true; errorText = nil; items = []; translated = [:]; sectionNames = [:]; picks = []
         Task {
-            // A big menu gets a minute to read; after that the person is told, never left waiting.
-            nonisolated(unsafe) let photo = img
-            let read: [String]? = await Deadline.run(60) { MenuReader.lines(from: MenuReader.read(photo)) }
+            // A big menu gets a minute a page (two at most) to read; after that the person is told, never left waiting.
+            nonisolated(unsafe) let photos = Array(pages.prefix(6))
+            let read: [String]? = await Deadline.run(min(120, 60 * Double(photos.count))) { photos.flatMap { MenuReader.lines(from: MenuReader.read($0)) } }
             guard let lines = read else {
                 await MainActor.run { reading = false; errorText = L("Reading this menu is taking too long. Try one page or column at a time, in good light.") }
                 return

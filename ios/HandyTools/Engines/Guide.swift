@@ -236,7 +236,12 @@ enum Guide {
     /// The goal to suggest first for a photo, from what Tenzy noticed in it. nil when there's no photo to look at.
     static func guess(_ c: Clues, kind: ChainKind) -> Guess? {
         guard kind == .image || kind == .photoFile else { return nil }
-        if c.count > 1 { return Guess(goal: "together", why: "You picked \(c.count) photos", tool: "collage") }
+        if c.count > 1 {
+            // 11 Dec: three photos of one menu were offered a collage. Pages of a menu are read together.
+            let first = PhotoFinder.Seen(modified: 0, labels: c.labels, text: c.text, faces: c.faces, codes: c.barcode ? 1 : 0, screenshot: c.screenshot)
+            if c.faces == 0, PhotoFinder.score(first, for: .menu) >= PhotoFinder.threshold { return Guess(goal: "read", why: "They look like pages of a menu — read them in your language", tool: "menu") }
+            return Guess(goal: "together", why: "You picked \(c.count) photos", tool: "collage")
+        }
         if c.barcode { return Guess(goal: "read", why: "There's a code in it", block: .readCode) }
         let low = c.text.lowercased()
         let words = low.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).count
