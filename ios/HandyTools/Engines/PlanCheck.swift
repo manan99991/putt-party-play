@@ -232,6 +232,7 @@ enum PlanCheck {
          "Measures with your camera."),
         ("gpsdash", "GPS Dashboard", ["speedometer", "how fast am i", "where i parked", "find my car", "parking reminder"],
          "Speedometer, and remembers where you parked."),
+        ("parksign", "Can I Park Here?", ["can i park here", "parking sign", "street cleaning", "no parking"], "Reads a parking sign and says yes, no, or until when."),
         ("subfinder", "Subscriptions", ["subscriptions", "what am i paying for", "cancel a subscription", "recurring charges"], "Finds every subscription on your statement and what it costs a year."),
         ("fixit", "Fix It", ["warning light", "error code", "how do i fix", "remove a stain", "my plant is dying", "no internet", "laundry symbol"], "Shows what a warning light, error code, stain or sick plant means and how to fix it."),
         ("findphone", "Find My Phone", ["find my phone", "lost my phone", "clap to find", "whistle to find", "ring my phone"], "Rings loudly when you clap or whistle, even on silent."),
