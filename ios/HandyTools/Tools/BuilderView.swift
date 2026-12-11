@@ -1731,6 +1731,14 @@ struct BuilderView: View {
 
     /// Built-in tools and ready-made/saved tools, ranked by what the words mean. One result per job: when a tool and a
     /// ready-made tool share a name, the tool is kept.
+    /// A job on the picture itself (emoji art, a sticker, a meme, an art style, a cut-out, a better look): it takes
+    /// photos, never a scan or a PDF.
+    nonisolated static func pictureOnly(_ c: Chain) -> Bool {
+        guard let first = c.steps.first?.block else { return false }
+        let picture: Set<Block> = [.emojiMosaic, .sticker, .meme, .artFilter, .cutout, .emojiFaces, .enhance]
+        return picture.contains(first) && c.steps.allSatisfy { $0.block != .photoPdf && $0.block != .readText }
+    }
+
     @MainActor static func meaningHits(_ q: String, flows: [Chain]) -> [MeaningSearch.Hit] {
         let toolDocs = TOOLS.map { t in
             MeaningSearch.Doc(id: t.id, kind: .tool, title: (HomeShelves.jobName(t.id) ?? t.name) + " " + t.name, body: t.blurb, keywords: t.keywords)
@@ -3065,15 +3073,17 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                         Button { selfie = true } label: { Label(L("Take one now"), systemImage: "camera").frame(maxWidth: .infinity) }
                             .secondaryButton().accessibilityIdentifier("run-selfie")
                         PassportTips()
-                    } else if VNDocumentCameraViewController.isSupported {
+                    } else if VNDocumentCameraViewController.isSupported, !BuilderView.pictureOnly(chain) {
                         Button { scanning = true } label: { Label(L("Scan a document"), systemImage: "doc.viewfinder").frame(maxWidth: .infinity) }
                             .secondaryButton().accessibilityIdentifier("run-scan")
                     }
-                    if chain.steps.first?.block != .passportPhoto {
+                    // 11 Dec, Manan's iPhone: "Turn a photo into emoji art" offered Scan a document and Choose a PDF, and
+                    // said its pages "all go into one PDF". A picture job takes photos only.
+                    if chain.steps.first?.block != .passportPhoto, !BuilderView.pictureOnly(chain) {
                         Button { pickingPDF = true } label: { Label(L("Choose a PDF"), systemImage: "doc.richtext").frame(maxWidth: .infinity) }
                             .secondaryButton().accessibilityIdentifier("run-pdf")
                     }
-                    Text(chain.combine == true ? "Pick or scan as many pages as you need. They all go into one PDF." : chain.collage == true ? "Pick up to 20 photos. They are laid out as one picture." : chain.gif == true ? "Pick up to 20 photos. They play one after another as a GIF." : chain.flipbook == true ? "Pick 2–20 photos. They flip like the pages of a book." : chain.versus == true ? "Pick two photos: the before, then the after." : (chain.steps.last?.block == .photoPdf ? "Pick one, or up to 20 at once. At the end, keep them as separate PDFs or join them into one." : "Pick one, or up to 20 at once. Each one gets the same steps."))
+                    Text(chain.combine == true && !BuilderView.pictureOnly(chain) ? "Pick or scan as many pages as you need. They all go into one PDF." : chain.collage == true ? "Pick up to 20 photos. They are laid out as one picture." : chain.gif == true ? "Pick up to 20 photos. They play one after another as a GIF." : chain.flipbook == true ? "Pick 2–20 photos. They flip like the pages of a book." : chain.versus == true ? "Pick two photos: the before, then the after." : (chain.steps.last?.block == .photoPdf ? "Pick one, or up to 20 at once. At the end, keep them as separate PDFs or join them into one." : "Pick one, or up to 20 at once. Each one gets the same steps."))
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 } else {
                     // Ways to get the words in without typing them.
