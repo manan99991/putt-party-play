@@ -83,7 +83,7 @@ struct CollageView: View {
                         ForEach(photos.indices, id: \.self) { i in
                             Button { moveFirst(i) } label: {
                                 Image(uiImage: photos[i]).resizable().scaledToFill().frame(width: 56, height: 56)
-                                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous)).contentShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                                     .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(i == 0 ? HandyColor.accent : HandyColor.border, lineWidth: i == 0 ? 3 : 1))
                             }
                             .buttonStyle(.plain)
