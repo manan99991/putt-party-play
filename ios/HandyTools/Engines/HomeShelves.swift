@@ -54,9 +54,9 @@ enum HomeShelves {
         Shelf(id: "day", title: "Everyday", line: "Medicine, plans, bills, moods, prices and receipts",
               icon: "sun.max.fill", hex: 0xF97316,
               tools: ["medreminder", "untangle", "planner", "brief", "daydiary", "sorted", "warranty", "pricewatch", "pricecheck"]),
-        Shelf(id: "phone", title: "Phone", line: "Contacts, flashlight, free up space, a speedometer and a private vault",
+        Shelf(id: "phone", title: "Phone", line: "Find your phone, contacts, flashlight, free up space, a speedometer and a private vault",
               icon: "iphone", hex: 0x14B8A6,
-              tools: ["contacts", "light", "cleaner", "shrinkvideos", "shrinkphotos", "gpsdash", "vault"]),
+              tools: ["findphone", "contacts", "light", "cleaner", "shrinkvideos", "shrinkphotos", "gpsdash", "vault"]),
     ]
 
     /// Which section a ready-made flow sits under on Home › See all (Manan, 25 Nov: the map, then the ready-made flows of
@@ -159,7 +159,7 @@ enum HomeShelves {
         "medreminder": "Medicine reminders", "untangle": "Plan my day", "planner": "Photo to checklist",
         "brief": "Morning summary", "daydiary": "Mood diary", "sorted": "Track a bill", "warranty": "Keep receipts",
         "pricewatch": "Watch a price", "pricecheck": "Compare prices",
-        "contacts": "Contacts and backup", "light": "Flashlight and SOS", "cleaner": "Free up space",
+        "contacts": "Contacts and backup", "light": "Flashlight and SOS", "findphone": "Clap to find your phone", "cleaner": "Free up space",
         "shrinkvideos": "Shrink big videos", "shrinkphotos": "Shrink big photos",
         "gpsdash": "Find my car", "vault": "Hide private photos",
     ]

@@ -248,7 +248,7 @@ targets:
         LSSupportsOpeningDocumentsInPlace: false
         # --- Tool permissions ---
         NSCameraUsageDescription: Lets you take a photo or record a video right inside a tool (Scan, Translate, Photo Studio and more), and powers Capture, Color Vision, the magnifier, mirror and light meter. Everything stays on your phone and is never uploaded.
-        NSMicrophoneUsageDescription: Needed for the sound meter, the voice tools and the sound of videos you record in Tenzy. Everything stays on your phone; nothing is uploaded.
+        NSMicrophoneUsageDescription: Needed for the sound meter, the voice tools, the sound of videos you record in Tenzy, and to hear your claps or whistle when Find My Phone is on. Everything stays on your phone; nothing is uploaded.
         NSAppleMusicUsageDescription: Lets you add a song from your Music app to a video you make. Songs are read on your phone and never uploaded.
         NSLocationAlwaysAndWhenInUseUsageDescription: With Always, Tenzy saves where you parked by itself after each drive without keeping the location arrow on. iPhone wakes Tenzy only when you move a few hundred metres or arrive somewhere, and GPS runs only while you drive. It stays on your phone.
         NSLocationWhenInUseUsageDescription: Needed for the compass (true north), altitude, the GPS dashboard, saving where you parked (and, if you switch it on, saving it automatically when you stop driving), and to put where you are into a tool when you tap Location. It stays on your phone and is only shared if you send it.

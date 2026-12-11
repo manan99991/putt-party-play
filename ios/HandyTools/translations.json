@@ -71578,5 +71578,335 @@
   "ja": "背景にあなたの写真",
   "pt": "Sua foto atrás",
   "zh": "背后放你的照片"
+ },
+ "8 hours": {
+  "de": "8 Stunden",
+  "es": "8 horas",
+  "fr": "8 heures",
+  "hi": "8 घंटे",
+  "it": "8 ore",
+  "ja": "8時間",
+  "pt": "8 horas",
+  "zh": "8小时"
+ },
+ "Across the house": {
+  "de": "Im ganzen Haus",
+  "es": "Por toda la casa",
+  "fr": "Dans toute la maison",
+  "hi": "पूरे घर में",
+  "it": "In tutta la casa",
+  "ja": "家のどこでも",
+  "pt": "Pela casa toda",
+  "zh": "整个屋子"
+ },
+ "Clap 3 times": {
+  "de": "3-mal klatschen",
+  "es": "Aplaudir 3 veces",
+  "fr": "Taper 3 fois des mains",
+  "hi": "3 बार ताली",
+  "it": "Battere le mani 3 volte",
+  "ja": "3回手をたたく",
+  "pt": "Bater palmas 3 vezes",
+  "zh": "拍手3次"
+ },
+ "Clap 3 times or whistle now…": {
+  "de": "Jetzt 3-mal klatschen oder pfeifen …",
+  "es": "Aplaude 3 veces o silba ahora…",
+  "fr": "Tape 3 fois des mains ou siffle maintenant…",
+  "hi": "अब 3 बार ताली बजाएँ या सीटी बजाएँ…",
+  "it": "Batti le mani 3 volte o fischia ora…",
+  "ja": "今、3回手をたたくか口笛を吹いて…",
+  "pt": "Bata palmas 3 vezes ou assobie agora…",
+  "zh": "现在拍手3次或吹口哨…"
+ },
+ "Clap or whistle and it rings, even on silent": {
+  "de": "Klatschen oder pfeifen – es klingelt, auch lautlos",
+  "es": "Aplaude o silba y suena, incluso en silencio",
+  "fr": "Tape des mains ou siffle : il sonne, même en silencieux",
+  "hi": "ताली या सीटी बजाएँ, साइलेंट पर भी बजेगा",
+  "it": "Batti le mani o fischia e suona, anche in silenzioso",
+  "ja": "手をたたくか口笛で、マナーモードでも鳴る",
+  "pt": "Bata palmas ou assobie e ele toca, até no silencioso",
+  "zh": "拍手或吹口哨就会响，静音也响"
+ },
+ "Clap or whistle and your phone rings, even on silent": {
+  "de": "Klatschen oder pfeifen – dein Handy klingelt, auch lautlos",
+  "es": "Aplaude o silba y tu teléfono suena, incluso en silencio",
+  "fr": "Tape des mains ou siffle : ton téléphone sonne, même en silencieux",
+  "hi": "ताली या सीटी बजाएँ, आपका फ़ोन साइलेंट पर भी बजेगा",
+  "it": "Batti le mani o fischia e il telefono suona, anche in silenzioso",
+  "ja": "手をたたくか口笛で、マナーモードでも電話が鳴る",
+  "pt": "Bata palmas ou assobie e seu celular toca, até no silencioso",
+  "zh": "拍手或吹口哨，手机就会响，静音也响"
+ },
+ "Clap to find your phone": {
+  "de": "Klatschen, um dein Handy zu finden",
+  "es": "Aplaude para encontrar tu teléfono",
+  "fr": "Tape des mains pour trouver ton téléphone",
+  "hi": "ताली बजाकर फ़ोन ढूँढें",
+  "it": "Batti le mani per trovare il telefono",
+  "ja": "手をたたいて電話を探す",
+  "pt": "Bata palmas para achar o celular",
+  "zh": "拍手找手机"
+ },
+ "Find My Phone": {
+  "de": "Handy finden",
+  "es": "Encontrar mi teléfono",
+  "fr": "Trouver mon téléphone",
+  "hi": "मेरा फ़ोन ढूँढें",
+  "it": "Trova il mio telefono",
+  "ja": "電話を探す",
+  "pt": "Encontrar meu celular",
+  "zh": "找手机"
+ },
+ "Find your phone, contacts, flashlight, free up space, a speedometer and a private vault": {
+  "de": "Handy finden, Kontakte, Taschenlampe, Speicher freigeben, Tacho und ein privater Tresor",
+  "es": "Encontrar tu teléfono, contactos, linterna, liberar espacio, velocímetro y una bóveda privada",
+  "fr": "Trouver ton téléphone, contacts, lampe, libérer de l'espace, compteur de vitesse et un coffre privé",
+  "hi": "फ़ोन ढूँढें, संपर्क, टॉर्च, जगह खाली करें, स्पीडोमीटर और निजी तिजोरी",
+  "it": "Trova il telefono, contatti, torcia, libera spazio, tachimetro e una cassaforte privata",
+  "ja": "電話を探す、連絡先、ライト、空き容量、スピードメーター、プライベート金庫",
+  "pt": "Encontrar o celular, contatos, lanterna, liberar espaço, velocímetro e um cofre privado",
+  "zh": "找手机、联系人、手电筒、释放空间、速度表和私密保险箱"
+ },
+ "Flash the light too": {
+  "de": "Auch die Lampe blinken lassen",
+  "es": "Hacer parpadear la luz también",
+  "fr": "Faire clignoter la lampe aussi",
+  "hi": "लाइट भी चमकाएँ",
+  "it": "Fai lampeggiare anche la luce",
+  "ja": "ライトも点滅",
+  "pt": "Piscar a lanterna também",
+  "zh": "同时闪灯"
+ },
+ "Found it": {
+  "de": "Gefunden",
+  "es": "Lo encontré",
+  "fr": "Trouvé",
+  "hi": "मिल गया",
+  "it": "Trovato",
+  "ja": "見つけた",
+  "pt": "Achei",
+  "zh": "找到了"
+ },
+ "Heard on your phone only — nothing is recorded or sent. While it listens you'll see the orange microphone dot. It keeps listening with the screen locked, but not if you swipe Tenzy away. Listening uses some battery; it stops by itself after the time you pick.": {
+  "de": "Nur auf deinem Handy gehört – nichts wird aufgenommen oder gesendet. Während es zuhört, siehst du den orangefarbenen Mikrofonpunkt. Es hört auch bei gesperrtem Bildschirm zu, aber nicht, wenn du Tenzy wegwischst. Zuhören braucht etwas Akku; es hört nach der gewählten Zeit von selbst auf.",
+  "es": "Se escucha solo en tu teléfono: no se graba ni se envía nada. Mientras escucha verás el punto naranja del micrófono. Sigue escuchando con la pantalla bloqueada, pero no si cierras Tenzy deslizándolo. Escuchar usa algo de batería; se detiene solo tras el tiempo que elijas.",
+  "fr": "Écouté uniquement sur ton téléphone : rien n'est enregistré ni envoyé. Pendant l'écoute, tu verras le point orange du micro. Il écoute même écran verrouillé, mais pas si tu fermes Tenzy en le balayant. L'écoute utilise un peu de batterie ; elle s'arrête seule après la durée choisie.",
+  "hi": "सिर्फ़ आपके फ़ोन पर सुना जाता है — कुछ भी रिकॉर्ड या भेजा नहीं जाता। सुनते समय नारंगी माइक बिंदु दिखेगा। स्क्रीन लॉक होने पर भी सुनता रहता है, पर Tenzy को स्वाइप करके बंद करने पर नहीं। सुनने में थोड़ी बैटरी लगती है; चुने गए समय के बाद अपने आप रुक जाता है।",
+  "it": "Ascoltato solo sul tuo telefono: niente viene registrato o inviato. Mentre ascolta vedrai il puntino arancione del microfono. Continua ad ascoltare a schermo bloccato, ma non se chiudi Tenzy con uno swipe. L'ascolto usa un po' di batteria; si ferma da solo dopo il tempo scelto.",
+  "ja": "聞き取りは電話の中だけで、録音も送信もしません。聞いている間はオレンジのマイクの点が表示されます。画面をロックしても聞き続けますが、Tenzyをスワイプで閉じると止まります。少しバッテリーを使い、選んだ時間が過ぎると自動で止まります。",
+  "pt": "Ouvido só no seu celular — nada é gravado nem enviado. Enquanto ouve, você verá o ponto laranja do microfone. Continua ouvindo com a tela bloqueada, mas não se você fechar o Tenzy deslizando. Ouvir usa um pouco de bateria; para sozinho depois do tempo escolhido.",
+  "zh": "只在你的手机上收听——不录音也不发送任何内容。收听时会看到橙色麦克风圆点。锁屏后仍会收听，但如果你划掉 Tenzy 就会停止。收听会耗一些电；到你选的时间后会自动停止。"
+ },
+ "Heard you! It works from where you are.": {
+  "de": "Gehört! Es funktioniert von dort, wo du bist.",
+  "es": "¡Te oí! Funciona desde donde estás.",
+  "fr": "Entendu ! Ça marche d'où tu es.",
+  "hi": "सुन लिया! जहाँ आप हैं वहाँ से काम करता है।",
+  "it": "Sentito! Funziona da dove sei.",
+  "ja": "聞こえました！その場所から使えます。",
+  "pt": "Ouvi! Funciona de onde você está.",
+  "zh": "听到了！在你所在的位置可以用。"
+ },
+ "Here I am!": {
+  "de": "Hier bin ich!",
+  "es": "¡Aquí estoy!",
+  "fr": "Je suis là !",
+  "hi": "मैं यहाँ हूँ!",
+  "it": "Sono qui!",
+  "ja": "ここだよ！",
+  "pt": "Estou aqui!",
+  "zh": "我在这儿！"
+ },
+ "How far away": {
+  "de": "Wie weit weg",
+  "es": "Qué tan lejos",
+  "fr": "À quelle distance",
+  "hi": "कितनी दूर",
+  "it": "Quanto lontano",
+  "ja": "どのくらい離れて",
+  "pt": "Qual distância",
+  "zh": "多远"
+ },
+ "It rings loudly, flashes and buzzes. Tap Found it.": {
+  "de": "Es klingelt laut, blinkt und vibriert. Tippe auf „Gefunden“.",
+  "es": "Suena fuerte, parpadea y vibra. Toca «Lo encontré».",
+  "fr": "Il sonne fort, clignote et vibre. Touche « Trouvé ».",
+  "hi": "यह ज़ोर से बजता, चमकता और वाइब्रेट करता है। 'मिल गया' दबाएँ।",
+  "it": "Suona forte, lampeggia e vibra. Tocca «Trovato».",
+  "ja": "大きく鳴って光って振動します。「見つけた」をタップ。",
+  "pt": "Ele toca alto, pisca e vibra. Toque em Achei.",
+  "zh": "它会大声响、闪光并振动。点「找到了」。"
+ },
+ "Keep listening for": {
+  "de": "Zuhören für",
+  "es": "Seguir escuchando durante",
+  "fr": "Écouter pendant",
+  "hi": "इतनी देर सुनें",
+  "it": "Continua ad ascoltare per",
+  "ja": "聞き続ける時間",
+  "pt": "Continuar ouvindo por",
+  "zh": "持续收听"
+ },
+ "Listening for you": {
+  "de": "Hört auf dich",
+  "es": "Escuchándote",
+  "fr": "À l'écoute",
+  "hi": "आपको सुन रहा है",
+  "it": "In ascolto",
+  "ja": "聞いています",
+  "pt": "Ouvindo você",
+  "zh": "正在听你"
+ },
+ "Lost it? Clap 3 times, or whistle for a second.": {
+  "de": "Verlegt? 3-mal klatschen oder eine Sekunde pfeifen.",
+  "es": "¿Lo perdiste? Aplaude 3 veces o silba un segundo.",
+  "fr": "Perdu ? Tape 3 fois des mains ou siffle une seconde.",
+  "hi": "खो गया? 3 बार ताली या एक सेकंड सीटी बजाएँ।",
+  "it": "Perso? Batti le mani 3 volte o fischia per un secondo.",
+  "ja": "見当たらない？3回手をたたくか1秒口笛を。",
+  "pt": "Perdeu? Bata palmas 3 vezes ou assobie por um segundo.",
+  "zh": "找不到？拍手3次或吹口哨一秒。"
+ },
+ "Next room": {
+  "de": "Nebenraum",
+  "es": "Habitación de al lado",
+  "fr": "Pièce voisine",
+  "hi": "बगल का कमरा",
+  "it": "Stanza accanto",
+  "ja": "隣の部屋",
+  "pt": "Cômodo ao lado",
+  "zh": "隔壁房间"
+ },
+ "Rings loudly when you clap or whistle, even on silent.": {
+  "de": "Klingelt laut, wenn du klatschst oder pfeifst, auch lautlos.",
+  "es": "Suena fuerte cuando aplaudes o silbas, incluso en silencio.",
+  "fr": "Sonne fort quand tu tapes des mains ou siffles, même en silencieux.",
+  "hi": "ताली या सीटी पर ज़ोर से बजता है, साइलेंट पर भी।",
+  "it": "Suona forte quando batti le mani o fischi, anche in silenzioso.",
+  "ja": "手をたたくか口笛で、マナーモードでも大きく鳴ります。",
+  "pt": "Toca alto quando você bate palmas ou assobia, até no silencioso.",
+  "zh": "拍手或吹口哨时大声响铃，静音也响。"
+ },
+ "Same room": {
+  "de": "Gleicher Raum",
+  "es": "Misma habitación",
+  "fr": "Même pièce",
+  "hi": "उसी कमरे में",
+  "it": "Stessa stanza",
+  "ja": "同じ部屋",
+  "pt": "Mesmo cômodo",
+  "zh": "同一房间"
+ },
+ "Stops at": {
+  "de": "Hört auf um",
+  "es": "Se detiene a las",
+  "fr": "S'arrête à",
+  "hi": "रुकेगा",
+  "it": "Si ferma alle",
+  "ja": "停止時刻",
+  "pt": "Para às",
+  "zh": "停止于"
+ },
+ "Tap to stop the ringing.": {
+  "de": "Tippe, um das Klingeln zu stoppen.",
+  "es": "Toca para detener el sonido.",
+  "fr": "Touche pour arrêter la sonnerie.",
+  "hi": "बजना रोकने के लिए टैप करें।",
+  "it": "Tocca per fermare lo squillo.",
+  "ja": "タップして鳴るのを止める。",
+  "pt": "Toque para parar o toque.",
+  "zh": "点按停止响铃。"
+ },
+ "Tenzy heard you clap.": {
+  "de": "Tenzy hat dein Klatschen gehört.",
+  "es": "Tenzy te oyó aplaudir.",
+  "fr": "Tenzy t'a entendu taper des mains.",
+  "hi": "Tenzy ने आपकी ताली सुनी।",
+  "it": "Tenzy ti ha sentito battere le mani.",
+  "ja": "Tenzyが拍手を聞きました。",
+  "pt": "O Tenzy ouviu você bater palmas.",
+  "zh": "Tenzy 听到你拍手了。"
+ },
+ "Tenzy heard you whistle.": {
+  "de": "Tenzy hat dein Pfeifen gehört.",
+  "es": "Tenzy te oyó silbar.",
+  "fr": "Tenzy t'a entendu siffler.",
+  "hi": "Tenzy ने आपकी सीटी सुनी।",
+  "it": "Tenzy ti ha sentito fischiare.",
+  "ja": "Tenzyが口笛を聞きました。",
+  "pt": "O Tenzy ouviu você assobiar.",
+  "zh": "Tenzy 听到你吹口哨了。"
+ },
+ "Tenzy needs the microphone to hear you clap.": {
+  "de": "Tenzy braucht das Mikrofon, um dein Klatschen zu hören.",
+  "es": "Tenzy necesita el micrófono para oírte aplaudir.",
+  "fr": "Tenzy a besoin du micro pour t'entendre taper des mains.",
+  "hi": "ताली सुनने के लिए Tenzy को माइक चाहिए।",
+  "it": "Tenzy ha bisogno del microfono per sentirti battere le mani.",
+  "ja": "拍手を聞くにはマイクが必要です。",
+  "pt": "O Tenzy precisa do microfone para ouvir suas palmas.",
+  "zh": "Tenzy 需要麦克风才能听到你拍手。"
+ },
+ "Try it from where you'd usually be: clap 3 times or whistle, and you'll hear a short chime.": {
+  "de": "Probier es von dort, wo du meist bist: 3-mal klatschen oder pfeifen, dann hörst du einen kurzen Ton.",
+  "es": "Pruébalo desde donde sueles estar: aplaude 3 veces o silba y oirás un tono corto.",
+  "fr": "Essaie d'où tu es d'habitude : tape 3 fois des mains ou siffle, tu entendras un petit son.",
+  "hi": "जहाँ आप आमतौर पर होते हैं वहाँ से आज़माएँ: 3 बार ताली या सीटी, छोटी घंटी सुनाई देगी।",
+  "it": "Provalo da dove stai di solito: batti le mani 3 volte o fischia e sentirai un breve suono.",
+  "ja": "いつもいる場所から試して：3回拍手か口笛で短い音が鳴ります。",
+  "pt": "Teste de onde você costuma ficar: bata palmas 3 vezes ou assobie e ouvirá um toque curto.",
+  "zh": "在你平常待的地方试试：拍手3次或吹口哨，会听到一声短提示音。"
+ },
+ "Turn it on before you put the phone down.": {
+  "de": "Schalte es ein, bevor du das Handy ablegst.",
+  "es": "Actívalo antes de dejar el teléfono.",
+  "fr": "Active-le avant de poser ton téléphone.",
+  "hi": "फ़ोन रखने से पहले इसे चालू करें।",
+  "it": "Attivalo prima di posare il telefono.",
+  "ja": "電話を置く前にオンにしてください。",
+  "pt": "Ligue antes de deixar o celular.",
+  "zh": "放下手机前先打开它。"
+ },
+ "Turn off": {
+  "de": "Ausschalten",
+  "es": "Apagar",
+  "fr": "Désactiver",
+  "hi": "बंद करें",
+  "it": "Disattiva",
+  "ja": "オフにする",
+  "pt": "Desligar",
+  "zh": "关闭"
+ },
+ "Until I stop it": {
+  "de": "Bis ich es stoppe",
+  "es": "Hasta que lo detenga",
+  "fr": "Jusqu'à ce que je l'arrête",
+  "hi": "जब तक मैं न रोकूँ",
+  "it": "Finché non lo fermo",
+  "ja": "止めるまで",
+  "pt": "Até eu parar",
+  "zh": "直到我关闭"
+ },
+ "Whistle": {
+  "de": "Pfeifen",
+  "es": "Silbar",
+  "fr": "Siffler",
+  "hi": "सीटी",
+  "it": "Fischiare",
+  "ja": "口笛",
+  "pt": "Assobiar",
+  "zh": "吹口哨"
+ },
+ "Your words": {
+  "de": "Deine Worte",
+  "es": "Tus palabras",
+  "fr": "Tes mots",
+  "hi": "आपके शब्द",
+  "it": "Le tue parole",
+  "ja": "あなたの言葉",
+  "pt": "Suas palavras",
+  "zh": "你的文字"
  }
 }

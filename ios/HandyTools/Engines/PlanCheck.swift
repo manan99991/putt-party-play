@@ -232,6 +232,7 @@ enum PlanCheck {
          "Measures with your camera."),
         ("gpsdash", "GPS Dashboard", ["speedometer", "how fast am i", "where i parked", "find my car", "parking reminder"],
          "Speedometer, and remembers where you parked."),
+        ("findphone", "Find My Phone", ["find my phone", "lost my phone", "clap to find", "whistle to find", "ring my phone"], "Rings loudly when you clap or whistle, even on silent."),
         ("light", "Flashlight+", ["flashlight", "torch", "sos light"], "Torch, SOS and emergency light."),
         ("warranty", "Warranty & Receipts", ["warranty", "warranties"], "Files receipts and warns you before a warranty ends."),
         ("pricewatch", "Price Watch", ["price drop", "price drops", "tell me when the price", "track the price", "watch the price", "when it goes on sale"],

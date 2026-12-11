@@ -153,7 +153,7 @@ struct Tool: Identifiable {
     /// The everyday basics stay free; everything else is a Pro tool. One place to tune the split.
     /// 25 Nov (new pricing): the everyday basics people already had free, plus everything on Home's "Most loved" row and
     /// Find my car, so nobody meets a lock on the front page. Everything else is Pro (7-day free trial).
-    static let freeIDs: Set<String> = ["light", "qrwifi", "seeread", "measure", "cleaner", "translate", "vault",
+    static let freeIDs: Set<String> = ["light", "findphone", "qrwifi", "seeread", "measure", "cleaner", "translate", "vault",
                                        "scan", "identify", "menu", "pdfsign", "sticker", "gpsdash"]
     /// Open to everyone with a monthly allowance; Pro removes the limit (the tool counts and asks itself).
     /// Invoices & Quotes: 3 a month (`Invoice.freePerMonth`).
@@ -239,6 +239,7 @@ struct Tool: Identifiable {
     Tool(id: "contacts",   name: "Contacts",         blurb: "Tidy contacts and birthdays",  icon: "person.2.fill",                       page: 2, asset: "tool_contacts", keywords: ["contacts","duplicate","duplicates","merge","dedupe","de-dupe","backup","back up","vcf","vcard","export","phone","address book","clean up contacts","group","groups","birthday","birthdays","emergency","favorite","csv","excel","call reminder"]),
     // ── Page 3 · Tools, sensors & accessibility ──────────────────
     Tool(id: "light",      name: "Flashlight+",      blurb: "Torch, SOS and emergency light", icon: "flashlight.on.fill",                  page: 3, asset: "tool_light", keywords: ["flashlight","torch","light","strobe","sos","morse","screen light","mirror","selfie","dark","blink"]),
+    Tool(id: "findphone",  name: "Find My Phone",    blurb: "Clap or whistle and it rings, even on silent", icon: "ear.badge.waveform", page: 6, asset: "tool_findphone", keywords: ["find my phone","find phone","lost phone","where is my phone","clap","clap to find","whistle","whistle to find","ring my phone","phone finder","misplaced phone","cant find my phone","loud ring","silent mode"]),
     Tool(id: "measure",    name: "Measure",          blurb: "Measure a room with your camera",   icon: "ruler.fill",                          page: 3, asset: "tool_measure", keywords: ["measure","tape","ruler","distance","height","area","room","ar","lidar","length","how tall","how far"]),
     Tool(id: "gpsdash",    name: "GPS Dashboard",    blurb: "Speedometer and parking alerts",     icon: "speedometer",                         page: 3, asset: "tool_gpsdash", keywords: ["speed","speedometer","gps","heading","altitude","hud","trip","drive","bike","mph","kph","dashboard","park","parking","parked","park here","my car","find my car","where did i park","where is my car","parking spot","parking meter","meter"]),
     Tool(id: "audiolab",   name: "Audio Lab",        blurb: "Tune an instrument, test speakers",        icon: "waveform",                            page: 3, asset: "tool_audiolab", keywords: ["tuner","guitar","pitch","tone","frequency","generator","speaker","test","earbuds","left right","water","eject","sound"]),
@@ -276,6 +277,7 @@ enum SearchSynonyms {
         ["duplicate", "duplicates", "dupe", "dupes", "similar", "copy", "copies", "same", "look-alike", "lookalike"],
         ["screenshot", "screenshots", "screen", "stitch", "long", "tall", "scroll"],
         ["flashlight", "torch", "light", "lamp", "strobe", "sos", "mirror"],
+        ["lost", "find", "clap", "whistle", "misplaced", "where is my phone", "ring"],
         ["measure", "measurement", "ruler", "tape", "distance", "length", "area", "height", "ar"],
         ["magnify", "magnifier", "magnifying", "zoom", "enlarge", "loupe", "fine print", "read small"],
         ["speed", "speedometer", "gps", "location", "heading", "altitude", "hud", "dashboard"],
@@ -445,6 +447,7 @@ struct ToolDestination: View {
         case "shareready": ShareReadyView()
         // ── Page 2 ──
         case "light": FlashlightView()
+        case "findphone": FindPhoneView()
         case "contacts": ContactsView()
         case "magnify": MagnifierView()
         // ── Page 3 ──

@@ -1,0 +1,270 @@
+import SwiftUI
+import AVFoundation
+import AudioToolbox
+import UserNotifications
+
+/// The detectors live on the audio thread only; this box lets the @Sendable tap own them.
+private final class EarBox: @unchecked Sendable {
+    var claps: PhoneFinder.Claps?
+    var whistle: PhoneFinder.Whistle?
+    var paused = false
+}
+
+/// Find My Phone: while it's on, clap three times or whistle and the phone rings loudly (even on silent), flashes its
+/// light and buzzes until you tap "Found it". Keeps listening with the screen locked; stops on its own after the time
+/// you pick. Everything is heard on the phone; nothing is recorded or sent.
+@MainActor
+final class FindPhone: ObservableObject {
+    static let shared = FindPhone()
+
+    enum State: Equatable { case off, listening, testing, heardTest, ringing }
+    @Published private(set) var state: State = .off
+    @Published private(set) var micDenied = false
+    @Published private(set) var until: Date?
+    @Published var claps: Bool { didSet { save() } }
+    @Published var whistle: Bool { didSet { save() } }
+    /// 0.6 = loud claps only … 1.8 = soft claps from the next room.
+    @Published var sensitivity: Double { didSet { save(); ear.claps?.sensitivity = sensitivity; ear.whistle?.sensitivity = sensitivity } }
+    /// Minutes before it stops listening on its own (0 = until I turn it off).
+    @Published var hours: Int { didSet { save() } }
+    @Published var flash: Bool { didSet { save() } }
+
+    private let engine = AVAudioEngine()
+    private let ear = EarBox()
+    private var alarm: AVAudioPlayer?
+    private let torch = Torch()
+    private var buzz: Task<Void, Never>?
+    private var stopper: Task<Void, Never>?
+    private var ringStop: Task<Void, Never>?
+    private var observers: [NSObjectProtocol] = []
+
+    private init() {
+        let d = UserDefaults.standard
+        claps = d.object(forKey: "find.claps") as? Bool ?? true
+        whistle = d.object(forKey: "find.whistle") as? Bool ?? true
+        sensitivity = d.object(forKey: "find.sens") as? Double ?? 1
+        hours = d.object(forKey: "find.hours") as? Int ?? 8
+        flash = d.object(forKey: "find.flash") as? Bool ?? true
+        // A phone call or Siri takes the microphone; listening comes back when it ends.
+        observers.append(NotificationCenter.default.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] n in
+            let ended = (n.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt).flatMap(AVAudioSession.InterruptionType.init) == .ended
+            Task { @MainActor in if ended, let s = self, s.state == .listening { s.restartEngine() } }
+        })
+    }
+
+    private func save() {
+        let d = UserDefaults.standard
+        d.set(claps, forKey: "find.claps"); d.set(whistle, forKey: "find.whistle"); d.set(sensitivity, forKey: "find.sens")
+        d.set(hours, forKey: "find.hours"); d.set(flash, forKey: "find.flash")
+    }
+
+    var isOn: Bool { state != .off }
+
+    /// Turn listening on (test = only prove it hears you: a short chime, no siren).
+    func start(test: Bool = false) {
+        guard claps || whistle else { return }
+        Permission.microphone { ok in
+            Task { @MainActor in
+                guard ok else { self.micDenied = true; return }
+                self.micDenied = false
+                if !test { UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in } }
+                self.state = test ? .testing : .listening
+                self.restartEngine()
+                self.stopper?.cancel()
+                if !test, self.hours > 0 {
+                    self.until = Date().addingTimeInterval(Double(self.hours) * 3600)
+                    let secs = Double(self.hours) * 3600
+                    self.stopper = Task { try? await Task.sleep(for: .seconds(secs)); if !Task.isCancelled { self.stop() } }
+                } else { self.until = nil }
+            }
+        }
+    }
+
+    func stop() {
+        stopper?.cancel(); stopper = nil; until = nil
+        silence()
+        engine.inputNode.removeTap(onBus: 0)
+        engine.stop()
+        state = .off
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+    }
+
+    private func restartEngine() {
+        let session = AVAudioSession.sharedInstance()
+        // playAndRecord ignores the silent switch, so the siren is heard even on silent.
+        try? session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .mixWithOthers, .allowBluetoothA2DP])
+        try? session.setActive(true)
+        engine.inputNode.removeTap(onBus: 0)
+        engine.stop()
+        let format = engine.inputNode.outputFormat(forBus: 0)
+        guard format.sampleRate > 0, format.channelCount > 0 else { state = .off; return }
+        ear.claps = claps ? PhoneFinder.Claps(sampleRate: format.sampleRate, sensitivity: sensitivity) : nil
+        ear.whistle = whistle ? PhoneFinder.Whistle(sampleRate: format.sampleRate, sensitivity: sensitivity) : nil
+        ear.paused = false
+        let ear = self.ear
+        engine.inputNode.installSendableTap(bufferSize: 4096, format: format) { buffer, _ in
+            guard !ear.paused, let ch = buffer.floatChannelData?[0] else { return }
+            let x = Array(UnsafeBufferPointer(start: ch, count: Int(buffer.frameLength)))
+            let byClap = ear.claps?.feed(x) ?? false
+            let byWhistle = ear.whistle?.feed(x) ?? false
+            if byClap || byWhistle {
+                ear.paused = true
+                Task { @MainActor in FindPhone.shared.heard(byClap ? "claps" : "whistle") }
+            }
+        }
+        engine.prepare()
+        do { try engine.start() } catch { state = .off }
+    }
+
+    private func heard(_ how: String) {
+        if state == .testing { state = .heardTest; chime(); return }
+        guard state == .listening else { return }
+        state = .ringing
+        ring()
+        if UIApplication.shared.applicationState != .active {
+            let c = UNMutableNotificationContent()
+            c.title = L("Here I am!")
+            c.body = L(how == "claps" ? "Tenzy heard you clap." : "Tenzy heard you whistle.") + " " + L("Tap to stop the ringing.")
+            c.sound = .default
+            c.interruptionLevel = .timeSensitive
+            c.userInfo = ["open": "findphone"]
+            UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "findphone-ring", content: c, trigger: nil))
+        }
+    }
+
+    private func ring() {
+        if alarm == nil { alarm = try? AVAudioPlayer(data: TorchExtras.sirenWAV(seconds: 2)) }
+        alarm?.numberOfLoops = -1; alarm?.volume = 1; alarm?.play()
+        if flash, torch.available { torch.select(.strobeFast) }
+        buzz?.cancel()
+        buzz = Task { while !Task.isCancelled { AudioServicesPlaySystemSound(kSystemSoundID_Vibrate); try? await Task.sleep(for: .seconds(1.2)) } }
+        ringStop?.cancel()
+        // Rings for a minute at most, then goes back to listening (a phone under a cushion keeps calling for a while).
+        ringStop = Task { try? await Task.sleep(for: .seconds(60)); if !Task.isCancelled { self.found() } }
+    }
+
+    private func chime() {
+        let p = try? AVAudioPlayer(data: TorchExtras.sirenWAV(seconds: 0.35, low: 1200, high: 1600, sweep: 0.35))
+        p?.volume = 0.8; p?.play(); alarm = nil
+        AudioServicesPlaySystemSound(kSystemSoundID_Vibrate)
+        Task { try? await Task.sleep(for: .seconds(0.6)); _ = p }
+    }
+
+    private func silence() {
+        alarm?.stop(); alarm = nil
+        buzz?.cancel(); buzz = nil
+        ringStop?.cancel(); ringStop = nil
+        if torch.isOn { torch.stop() }
+        UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: ["findphone-ring"])
+    }
+
+    /// "Found it": stop ringing and keep listening.
+    func found() {
+        silence()
+        if state == .ringing { state = .listening; ear.paused = false; restartEngine() }
+    }
+
+    /// After a test: back to off, or to listening if it was on.
+    func endTest() { if state == .heardTest || state == .testing { stop() } }
+}
+
+struct FindPhoneView: View {
+    @ObservedObject private var find = FindPhone.shared
+    private let hourChoices: [(Int, String)] = [(1, "1 hour"), (4, "4 hours"), (8, "8 hours"), (0, "Until I stop it")]
+
+    var body: some View {
+        ToolPage(title: "Find My Phone", subtitle: "Clap or whistle and your phone rings, even on silent") {
+            HowTo("findphone", [
+                "Turn it on before you put the phone down.",
+                "Lost it? Clap 3 times, or whistle for a second.",
+                "It rings loudly, flashes and buzzes. Tap Found it.",
+            ])
+            if find.state == .ringing { ringingCard } else { statusCard }
+            if find.micDenied {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(L("Tenzy needs the microphone to hear you clap.")).font(HandyFont.bodyStrong)
+                    Button(L("Open Settings")) { Permission.openSettings() }.secondaryButton()
+                }.cardStyle()
+            }
+            settingsCard
+            testCard
+            Text(L("Heard on your phone only — nothing is recorded or sent. While it listens you'll see the orange microphone dot. It keeps listening with the screen locked, but not if you swipe Tenzy away. Listening uses some battery; it stops by itself after the time you pick."))
+                .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private var statusCard: some View {
+        VStack(spacing: HandySpacing.s12) {
+            Image(systemName: find.state == .listening ? "ear.badge.waveform" : "ear")
+                .font(.system(size: 56, weight: .semibold))
+                .foregroundStyle(find.state == .listening ? HandyColor.accent : HandyColor.textSecondary)
+                .symbolEffect(.pulse, isActive: find.state == .listening)
+            Text(L(find.state == .listening ? "Listening for you" : "Off")).font(HandyFont.title)
+            if find.state == .listening {
+                if let u = find.until { Text(L("Stops at") + " " + u.formatted(date: .omitted, time: .shortened)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+                Button { find.stop() } label: { Label(L("Turn off"), systemImage: "stop.fill").frame(maxWidth: .infinity) }
+                    .secondaryButton().accessibilityIdentifier("findphone-off")
+            } else {
+                Button { find.start() } label: { Label(L("Turn on"), systemImage: "ear.fill").frame(maxWidth: .infinity) }
+                    .primaryButton().disabled(!find.claps && !find.whistle).accessibilityIdentifier("findphone-on")
+            }
+        }
+        .frame(maxWidth: .infinity).cardStyle()
+    }
+
+    private var ringingCard: some View {
+        VStack(spacing: HandySpacing.s12) {
+            Text("📣").font(.system(size: 56))
+            Text(L("Here I am!")).font(HandyFont.title)
+            Button { find.found() } label: { Label(L("Found it"), systemImage: "checkmark.circle.fill").frame(maxWidth: .infinity) }
+                .primaryButton().accessibilityIdentifier("findphone-found")
+        }.frame(maxWidth: .infinity).cardStyle()
+    }
+
+    private var settingsCard: some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s12) {
+            Toggle(isOn: $find.claps) { Label(L("Clap 3 times"), systemImage: "hands.clap.fill").font(HandyFont.bodyStrong) }
+            Toggle(isOn: $find.whistle) { Label(L("Whistle"), systemImage: "music.note").font(HandyFont.bodyStrong) }
+            Toggle(isOn: $find.flash) { Label(L("Flash the light too"), systemImage: "flashlight.on.fill").font(HandyFont.bodyStrong) }
+            VStack(alignment: .leading, spacing: 4) {
+                HStack { Text(L("How far away")).font(HandyFont.bodyStrong); Spacer()
+                    Text(L(find.sensitivity < 0.85 ? "Same room" : find.sensitivity < 1.4 ? "Next room" : "Across the house"))
+                        .font(HandyFont.caption.weight(.semibold)).foregroundStyle(HandyColor.accent) }
+                Slider(value: $find.sensitivity, in: 0.6...1.8)
+            }
+            VStack(alignment: .leading, spacing: 6) {
+                Text(L("Keep listening for")).font(HandyFont.bodyStrong)
+                HandyFlow {
+                    ForEach(hourChoices, id: \.0) { h in
+                        Button { find.hours = h.0 } label: {
+                            Text(L(h.1)).font(HandyFont.caption.weight(.semibold)).padding(.horizontal, 12).padding(.vertical, 8)
+                                .background(Capsule().fill(find.hours == h.0 ? HandyColor.accent : HandyColor.accent.opacity(0.12)))
+                                .foregroundStyle(find.hours == h.0 ? HandyColor.onAccent : HandyColor.textPrimary)
+                        }.buttonStyle(.plain)
+                    }
+                }
+            }
+        }
+        .disabled(find.state == .listening || find.state == .ringing)
+        .cardStyle()
+    }
+
+    /// "Test run": proves it hears you, with a short chime instead of the siren.
+    private var testCard: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            switch find.state {
+            case .testing:
+                Label(L("Clap 3 times or whistle now…"), systemImage: "waveform").font(HandyFont.bodyStrong)
+                Button(L("Cancel")) { find.endTest() }.textButton()
+            case .heardTest:
+                Label(L("Heard you! It works from where you are."), systemImage: "checkmark.seal.fill").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.success)
+                Button(L("Done")) { find.endTest() }.textButton()
+            default:
+                Button { find.start(test: true) } label: { Label(L("Test run"), systemImage: "checkmark.circle").frame(maxWidth: .infinity) }
+                    .secondaryButton().disabled(find.isOn || (!find.claps && !find.whistle)).accessibilityIdentifier("findphone-test")
+                Text(L("Try it from where you'd usually be: clap 3 times or whistle, and you'll hear a short chime."))
+                    .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+            }
+        }.cardStyle()
+    }
+}

@@ -1,0 +1,107 @@
+import XCTest
+@testable import HandyTools
+
+/// Find My Phone's ears (Engines/PhoneFinder.swift). The same sounds the detector was tuned on off-device: claps,
+/// speech, music, typing, knocking, room noise and whistles, made here sample by sample at 48 kHz.
+final class PhoneFinderTests: XCTestCase {
+    private let sr = 48_000.0
+    private var seed: UInt64 = 42
+    private func rnd() -> Double { seed = seed &* 6364136223846793005 &+ 1442695040888963407; return Double(seed >> 11) / Double(1 << 53) }
+    private func gauss() -> Double { let u = max(rnd(), 1e-12), v = rnd(); return (-2 * log(u)).squareRoot() * cos(2 * .pi * v) }
+
+    private func clap(_ amp: Double = 0.7) -> [Double] {
+        let n = Int(0.12 * sr)
+        var x = (0..<n).map { i -> Double in let t = Double(i) / sr; return gauss() * exp(-t / 0.012) * min(1, t / 0.0008) }
+        var prev = 0.0
+        x = x.map { v in let d = v - prev; prev = v; return d * 0.7 + v * 0.3 }
+        let m = x.map(abs).max() ?? 1
+        return x.map { amp * $0 / m }
+    }
+    private func knock(_ amp: Double = 0.6) -> [Double] {
+        (0..<Int(0.08 * sr)).map { i in let t = Double(i) / sr; return amp * sin(2 * .pi * 180 * t) * exp(-t / 0.015) + amp * 0.2 * gauss() * exp(-t / 0.003) }
+    }
+    private func key() -> [Double] { (0..<Int(0.01 * sr)).map { i in 0.08 * gauss() * exp(-Double(i) / sr / 0.002) } }
+    private func tone(_ dur: Double, f: Double = 1800, amp: Double = 0.3) -> [Double] {
+        var ph = 0.0
+        return (0..<Int(dur * sr)).map { i in let t = Double(i) / sr; ph += 2 * .pi * f * (1 + 0.01 * sin(2 * .pi * 5 * t)) / sr; return amp * sin(ph) * min(1, t / 0.03) }
+    }
+    private func room(_ secs: Double, noise: Double = 0.004) -> [Double] { (0..<Int(secs * sr)).map { _ in gauss() * noise } }
+    private func place(_ secs: Double, _ events: [(Double, [Double])], noise: Double = 0.004) -> [Double] {
+        var y = room(secs, noise: noise)
+        for (t0, s) in events { let i = Int(t0 * sr); for (k, v) in s.enumerated() where i + k < y.count { y[i + k] += v } }
+        return y
+    }
+    private func speech(_ secs: Double) -> [Double] {
+        var ph = 0.0
+        var x = (0..<Int(secs * sr)).map { i -> Double in
+            let t = Double(i) / sr; ph += 2 * .pi * (120 + 20 * sin(2 * .pi * 0.7 * t)) / sr
+            var v = 0.0; for k in 1...24 { v += sin(Double(k) * ph) / Double(k) }
+            return v * pow(max(0, sin(2 * .pi * 4 * t)), 2) * 0.25 + gauss() * 0.004
+        }
+        var s = 0.1
+        while s < secs { let i = Int(s * sr); for k in 0..<Int(0.02 * sr) where i + k < x.count { x[i + k] += gauss() * exp(-Double(k) / sr / 0.004) * 0.15 }; s += 0.25 }
+        return x
+    }
+    private func music(_ secs: Double) -> [Double] {
+        var x = (0..<Int(secs * sr)).map { i -> Double in let t = Double(i) / sr; return 0.1 * (sin(2 * .pi * 220 * t) + sin(2 * .pi * 277 * t) + sin(2 * .pi * 330 * t)) }
+        var s = 0.0
+        while s < secs {
+            let i = Int(s * sr); for k in 0..<Int(0.1 * sr) where i + k < x.count { let t = Double(k) / sr; x[i + k] += 0.5 * sin(2 * .pi * 60 * t) * exp(-t / 0.03) }
+            let j = Int((s + 0.25) * sr); for k in 0..<Int(0.03 * sr) where j + k < x.count { x[j + k] += 0.25 * gauss() * exp(-Double(k) / sr / 0.005) }
+            s += 0.5
+        }
+        return x
+    }
+
+    private func claps(_ x: [Double], needed: Int = 3) -> Bool {
+        let d = PhoneFinder.Claps(sampleRate: sr, needed: needed)
+        let f = x.map(Float.init); var heard = false
+        var i = 0; while i < f.count { if d.feed(Array(f[i..<min(f.count, i + 4800)])) { heard = true }; i += 4800 }
+        return heard
+    }
+    private func whistle(_ x: [Double]) -> Bool {
+        let d = PhoneFinder.Whistle(sampleRate: sr)
+        let f = x.map(Float.init); var heard = false
+        var i = 0; while i < f.count { if d.feed(Array(f[i..<min(f.count, i + 4800)])) { heard = true }; i += 4800 }
+        return heard
+    }
+
+    func testThreeClapsRing() { XCTAssertTrue(claps(place(4, [(1, clap()), (1.4, clap(0.6)), (1.8, clap(0.8))]))) }
+    func testSoftFarClapsRing() { XCTAssertTrue(claps(place(4, [(1, clap(0.12)), (1.45, clap(0.1)), (1.9, clap(0.12))]))) }
+    func testFourAndFiveClapsRing() {
+        XCTAssertTrue(claps(place(5, [(1, clap()), (1.4, clap()), (1.8, clap()), (2.2, clap())])))
+        XCTAssertTrue(claps(place(5, (0..<5).map { (1 + 0.35 * Double($0), clap()) })))
+    }
+    func testClapsOverSpeechAndMusicRing() {
+        let c = place(4, [(1, clap()), (1.4, clap()), (1.8, clap())])
+        XCTAssertTrue(claps(zip(speech(4), c).map(+)))
+        let m = place(4, [(1, clap()), (1.45, clap()), (1.9, clap())])
+        XCTAssertTrue(claps(zip(music(4), m).map(+)))
+    }
+    func testTwoClapsDoNot() { XCTAssertFalse(claps(place(4, [(1, clap()), (1.4, clap())]))) }
+    func testSpeechMusicTypingKnockingDoNot() {
+        XCTAssertFalse(claps(speech(8)), "speech")
+        XCTAssertFalse(claps(music(8)), "music")
+        XCTAssertFalse(claps(music(8).map { $0 * 2 }), "loud music")
+        XCTAssertFalse(claps(place(6, stride(from: 0.5, to: 5.5, by: 0.13).map { ($0, key()) })), "typing")
+        XCTAssertFalse(claps(place(4, [(1, knock()), (1.2, knock()), (1.4, knock())])), "knock knock knock")
+        XCTAssertFalse(claps(room(6, noise: 0.05)), "loud steady noise")
+    }
+    func testSlowOrUnevenClapsDoNot() {
+        XCTAssertFalse(claps(place(8, [(1, clap()), (3, clap()), (5, clap())])), "2 s apart")
+        XCTAssertFalse(claps(place(4, [(1, clap()), (1.25, clap()), (2.0, clap())])), "uneven")
+    }
+
+    func testAHeldWhistleRings() {
+        XCTAssertTrue(whistle(place(3, [(1, tone(0.8))])))
+        XCTAssertTrue(whistle(place(3, [(1, tone(0.8, amp: 0.05))])), "quiet whistle")
+        XCTAssertTrue(whistle(place(3, [(1, tone(0.8, f: 1200))])), "lower whistle")
+    }
+    func testShortBeepsSpeechMusicAndNoiseDoNotWhistle() {
+        XCTAssertFalse(whistle(place(3, [(1, tone(0.2))])), "0.2 s")
+        XCTAssertFalse(whistle(place(3, [(1, tone(0.3, f: 3000))])), "short beep")
+        XCTAssertFalse(whistle(speech(8)), "speech")
+        XCTAssertFalse(whistle(music(8)), "music")
+        XCTAssertFalse(whistle(room(8, noise: 0.05)), "noise")
+    }
+}
