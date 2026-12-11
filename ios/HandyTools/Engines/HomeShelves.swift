@@ -54,7 +54,7 @@ enum HomeShelves {
         Shelf(id: "day", title: "Everyday", line: "Medicine, plans, bills, moods, prices and receipts",
               icon: "sun.max.fill", hex: 0xF97316,
               tools: ["medreminder", "untangle", "planner", "brief", "daydiary", "sorted", "warranty", "pricewatch", "pricecheck"]),
-        Shelf(id: "phone", title: "Phone", line: "Your contacts, flashlight, speed, space and a private vault",
+        Shelf(id: "phone", title: "Phone", line: "Contacts, flashlight, free up space, a speedometer and a private vault",
               icon: "iphone", hex: 0x14B8A6,
               tools: ["contacts", "light", "cleaner", "shrinkvideos", "shrinkphotos", "gpsdash", "vault"]),
     ]
