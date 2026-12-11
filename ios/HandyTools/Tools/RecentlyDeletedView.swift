@@ -15,8 +15,10 @@ struct RecentlyDeletedView: View {
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                 if let note { Label(L(note), systemImage: "checkmark.seal.fill").font(HandyFont.caption).foregroundStyle(HandyColor.success) }
                 if let failed { Label(failed, systemImage: "exclamationmark.triangle.fill").font(HandyFont.caption).foregroundStyle(HandyColor.amber) }
+                // 11 Dec, Manan's iPhone: "Nothing deleted in the last 30 days" sat above a list of deleted contacts. It is
+                // about results and files only; contacts have their own list below.
                 if entries.isEmpty {
-                    Text(L("Nothing deleted in the last 30 days.")).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
+                    Text(L("No results or files deleted in the last 30 days.")).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
                         .frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s16)
                 }
                 ForEach(entries) { e in row(e) }

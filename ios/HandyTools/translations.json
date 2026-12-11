@@ -71238,5 +71238,15 @@
   "ja": "仕事を丸ごとこなすヘルパーを作る",
   "pt": "Crie um ajudante que faz o trabalho todo",
   "zh": "做一个包办整件事的助手"
+ },
+ "No results or files deleted in the last 30 days.": {
+  "de": "In den letzten 30 Tagen wurden keine Ergebnisse oder Dateien gelöscht.",
+  "es": "No se ha borrado ningún resultado ni archivo en los últimos 30 días.",
+  "fr": "Aucun résultat ni fichier supprimé ces 30 derniers jours.",
+  "hi": "पिछले 30 दिनों में कोई नतीजा या फ़ाइल डिलीट नहीं हुई।",
+  "it": "Nessun risultato o file eliminato negli ultimi 30 giorni.",
+  "ja": "過去30日間に削除した結果やファイルはありません。",
+  "pt": "Nenhum resultado ou arquivo apagado nos últimos 30 dias.",
+  "zh": "最近 30 天没有删除任何结果或文件。"
  }
 }

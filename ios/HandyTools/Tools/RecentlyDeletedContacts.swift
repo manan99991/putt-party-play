@@ -19,7 +19,7 @@ struct RecentlyDeletedContacts: View {
                 HStack(spacing: HandySpacing.s12) {
                     Image(systemName: "trash.circle.fill").font(.system(size: 26)).foregroundStyle(HandyColor.accent)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("\(b.count) \(L(b.count == 1 ? "contact" : "contacts")) · \(b.date.formatted(date: .abbreviated, time: .shortened))")
+                        Text("\(b.count) \(L(b.count == 1 ? "contact" : "contacts")) · \(b.date.formatted(.dateTime.month(.abbreviated).day().hour().minute()))")
                             .font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).lineLimit(1)
                         Text(b.names.prefix(3).joined(separator: ", ") + (b.names.count > 3 ? "…" : ""))
                             .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1)
