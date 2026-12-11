@@ -787,7 +787,9 @@ struct HomeView: View {
                 let fromInside = (n.userInfo?["from"] as? String) != nil
                 if !fromInside { showPaywall = false; OpenFromAlert.closeEverythingOnTop() }
                 if path.last == id { return }
-                if let from = n.userInfo?["from"] as? String, path.last == from { path.append(id) } else { path = [id] }
+                // 10 Dec, on Manan's iPhone: a helper opened from the Helpers page's search came Back to Home, losing the
+                // search — the page sending it wasn't the one named in "from". Anything opened from inside goes one deeper.
+                if fromInside, !path.isEmpty { path.append(id) } else { path = [id] }
             }
             .onReceive(NotificationCenter.default.publisher(for: .closeTopPage)) { _ in if !path.isEmpty { path.removeLast() } }
             // A tapped alert that opened Tenzy from closed waits for this screen, then goes to its own page.
