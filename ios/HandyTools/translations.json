@@ -71178,5 +71178,25 @@
   "ja": "音声のみ：",
   "pt": "Só o som:",
   "zh": "仅声音："
+ },
+ "Just the moment (about 8 seconds)": {
+  "de": "Nur der Moment (etwa 8 Sekunden)",
+  "es": "Solo el momento (unos 8 segundos)",
+  "fr": "Juste le moment (environ 8 secondes)",
+  "hi": "सिर्फ़ वह पल (लगभग 8 सेकंड)",
+  "it": "Solo il momento (circa 8 secondi)",
+  "ja": "その瞬間だけ（約8秒）",
+  "pt": "Só o momento (cerca de 8 segundos)",
+  "zh": "只要这一刻（约 8 秒）"
+ },
+ "The frame at the moment": {
+  "de": "Das Bild an dieser Stelle",
+  "es": "El fotograma en ese momento",
+  "fr": "L'image à ce moment",
+  "hi": "उस पल का फ़्रेम",
+  "it": "Il fotogramma in quel momento",
+  "ja": "その瞬間のフレーム",
+  "pt": "O quadro nesse momento",
+  "zh": "这一刻的画面"
  }
 }

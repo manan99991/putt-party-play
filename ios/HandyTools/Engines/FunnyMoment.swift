@@ -109,7 +109,8 @@ enum FunnyMoment {
     // MARK: making it
 
     /// The video with the moment in, sound kept and the effect's sound on top. nil if the phone couldn't make it.
-    static func make(_ source: URL, kind kindID: String, at chosen: Double?, words: String?, progress: ((Double) -> Void)? = nil) async -> URL? {
+    /// `clip`: only a few seconds around the moment (5 before, 3 after) — a joke lands in a short clip, not a whole recording.
+    static func make(_ source: URL, kind kindID: String, at chosen: Double?, words: String?, clip: Bool = false, progress: ((Double) -> Void)? = nil) async -> URL? {
         let k = kind(kindID)
         let asset = AVURLAsset(url: source)
         guard let vTrack = try? await asset.loadTracks(withMediaType: .video).first else { return nil }
@@ -121,6 +122,9 @@ enum FunnyMoment {
         let loud = chosen == nil ? await loudness(source) : []
         let t = min(max(0, chosen ?? moment(loudness: loud, hop: 0.05, duration: duration, kind: kindID)), duration - frame)
 
+        // The part kept: the whole video, or a few seconds around the moment. `tc` is the moment's time in the result.
+        let start = clip ? max(0, t - 5) : 0, end = clip ? min(duration, t + 3) : duration
+        let tc = t - start
         // The edit: everything up to the moment, the stopped frame, the rest.
         let comp = AVMutableComposition()
         guard let cv = comp.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid) else { return nil }
@@ -128,17 +132,19 @@ enum FunnyMoment {
         let ca = aTrack != nil ? comp.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid) : nil
         let ts: (Double) -> CMTime = { CMTime(seconds: $0, preferredTimescale: 600) }
         do {
-            try cv.insertTimeRange(CMTimeRange(start: .zero, duration: ts(t)), of: vTrack, at: .zero)
-            if let aTrack, let ca { try ca.insertTimeRange(CMTimeRange(start: .zero, duration: ts(t)), of: aTrack, at: .zero) }
-            if k.freeze > 0 {
-                try cv.insertTimeRange(CMTimeRange(start: ts(t), duration: ts(frame)), of: vTrack, at: ts(t))
-                cv.scaleTimeRange(CMTimeRange(start: ts(t), duration: ts(frame)), toDuration: ts(k.freeze))
-                ca?.insertEmptyTimeRange(CMTimeRange(start: ts(t), duration: ts(k.freeze)))
+            if tc > 0 {
+                try cv.insertTimeRange(CMTimeRange(start: ts(start), duration: ts(tc)), of: vTrack, at: .zero)
+                if let aTrack, let ca { try ca.insertTimeRange(CMTimeRange(start: ts(start), duration: ts(tc)), of: aTrack, at: .zero) }
             }
-            let after = t + k.freeze
-            if kindID != "rimshot", duration - t > frame {
-                try cv.insertTimeRange(CMTimeRange(start: ts(t), end: ts(duration)), of: vTrack, at: ts(after))
-                if let aTrack, let ca { try ca.insertTimeRange(CMTimeRange(start: ts(t), end: ts(duration)), of: aTrack, at: ts(after)) }
+            if k.freeze > 0 {
+                try cv.insertTimeRange(CMTimeRange(start: ts(t), duration: ts(frame)), of: vTrack, at: ts(tc))
+                cv.scaleTimeRange(CMTimeRange(start: ts(tc), duration: ts(frame)), toDuration: ts(k.freeze))
+                ca?.insertEmptyTimeRange(CMTimeRange(start: ts(tc), duration: ts(k.freeze)))
+            }
+            let after = tc + k.freeze
+            if kindID != "rimshot", end - t > frame {
+                try cv.insertTimeRange(CMTimeRange(start: ts(t), end: ts(end)), of: vTrack, at: ts(after))
+                if let aTrack, let ca { try ca.insertTimeRange(CMTimeRange(start: ts(t), end: ts(end)), of: aTrack, at: ts(after)) }
             }
         } catch { return nil }
         // The effect's own sound, on its own track, at the moment.
@@ -149,7 +155,7 @@ enum FunnyMoment {
             if let sfxTrack = try? await sfx.loadTracks(withMediaType: .audio).first,
                let cs = comp.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid) {
                 let len = (try? await sfx.load(.duration)) ?? ts(1)
-                if (try? cs.insertTimeRange(CMTimeRange(start: .zero, duration: len), of: sfxTrack, at: ts(t))) == nil { comp.removeTrack(cs) }
+                if (try? cs.insertTimeRange(CMTimeRange(start: .zero, duration: len), of: sfxTrack, at: ts(tc))) == nil { comp.removeTrack(cs) }
             }
             withExtendedLifetime(sfx) {}
         }
@@ -165,7 +171,7 @@ enum FunnyMoment {
             var src = request.sourceImage
             if abs(src.extent.width - render.width) > 2 || abs(src.extent.height - render.height) > 2, orient != .up { src = src.oriented(orient) }
             if src.extent.origin != .zero { src = src.transformed(by: CGAffineTransform(translationX: -src.extent.minX, y: -src.extent.minY)) }
-            let l = look(kindID, dt: request.compositionTime.seconds - t, freeze: freeze)
+            let l = look(kindID, dt: request.compositionTime.seconds - tc, freeze: freeze)
             var words: CIImage?
             if l.words > 0, !wordsText.isEmpty { words = cache.image(wordsText, size: render) }
             request.finish(with: apply(l, to: src, size: render, focus: focus, words: words), context: nil)

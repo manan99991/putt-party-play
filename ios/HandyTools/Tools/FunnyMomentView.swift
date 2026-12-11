@@ -20,6 +20,10 @@ struct FunnyMomentView: View {
     @State private var player = AVPlayer()
     @State private var errorText: String?
     @State private var runTask: Task<Void, Never>?
+    /// The frame at the moment, so the slider shows what it lands on.
+    @State private var momentFrame: UIImage?
+    /// Just a few seconds around the moment (a long recording becomes a short clip that lands the joke).
+    @State private var justMoment = true
 
     private let cols = [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)]
     private var k: FunnyMoment.Kind { FunnyMoment.kind(kind) }
@@ -74,11 +78,20 @@ struct FunnyMomentView: View {
                             Spacer()
                             Text(VideoFacts.clock(moment ?? autoMoment ?? duration * 0.6)).font(HandyFont.caption.monospacedDigit()).foregroundStyle(HandyColor.accent)
                         }
+                        if let momentFrame {
+                            Image(uiImage: momentFrame).resizable().scaledToFit().frame(maxWidth: .infinity, maxHeight: 200)
+                                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous)).accessibilityLabel(L("The frame at the moment"))
+                        }
                         Slider(value: Binding(get: { moment ?? autoMoment ?? duration * 0.6 }, set: { moment = $0 }), in: 0...max(0.1, duration - 0.1))
                             .tint(HandyColor.accent).accessibilityIdentifier("funny-moment")
                         Text(L(moment == nil ? "Found for you: the loudest moment. Slide to move it." : "Your moment.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                        if duration > 12 {
+                            Toggle(L("Just the moment (about 8 seconds)"), isOn: $justMoment).font(HandyFont.caption).tint(HandyColor.accent)
+                                .accessibilityIdentifier("funny-justmoment")
+                        }
                     }
                     .cardStyle(padding: HandySpacing.s12)
+                    .task(id: Int(((moment ?? autoMoment ?? duration * 0.6) * 4).rounded())) { await loadFrame() }
                 }
                 if k.freeze > 0, kind != "rimshot" {
                     TextField(L("Words on the freeze (optional)"), text: $words).textFieldStyle(.handy).accessibilityIdentifier("funny-words")
@@ -122,8 +135,9 @@ struct FunnyMomentView: View {
         guard let url = source else { return }
         working = true; progress = 0; errorText = nil
         let kindID = kind, at = kind == "rimshot" ? nil : (moment ?? autoMoment), w = words
+        let clip = justMoment && duration > 12 && kind != "rimshot"
         runTask = Task {
-            let out = await FunnyMoment.make(url, kind: kindID, at: at, words: w) { p in Task { @MainActor in progress = p } }
+            let out = await FunnyMoment.make(url, kind: kindID, at: at, words: w, clip: clip) { p in Task { @MainActor in progress = p } }
             await MainActor.run {
                 working = false
                 if Task.isCancelled { errorText = "Stopped."; return }
@@ -135,6 +149,20 @@ struct FunnyMomentView: View {
 
     private func reset() {
         runTask?.cancel(); player.pause(); player.replaceCurrentItem(with: nil)
-        source = nil; result = nil; moment = nil; autoMoment = nil; errorText = nil
+        source = nil; result = nil; moment = nil; autoMoment = nil; errorText = nil; momentFrame = nil
+    }
+
+    /// The picture at the moment (after a short pause, so dragging the slider stays smooth).
+    private func loadFrame() async {
+        guard let url = source else { return }
+        try? await Task.sleep(nanoseconds: 150_000_000)
+        guard !Task.isCancelled else { return }
+        let at = moment ?? autoMoment ?? duration * 0.6
+        let g = AVAssetImageGenerator(asset: AVURLAsset(url: url))
+        g.appliesPreferredTrackTransform = true
+        g.maximumSize = CGSize(width: 600, height: 600)
+        g.requestedTimeToleranceBefore = CMTime(seconds: 0.1, preferredTimescale: 600)
+        g.requestedTimeToleranceAfter = CMTime(seconds: 0.1, preferredTimescale: 600)
+        if let cg = try? await g.image(at: CMTime(seconds: at, preferredTimescale: 600)).image, !Task.isCancelled { momentFrame = UIImage(cgImage: cg) }
     }
 }
