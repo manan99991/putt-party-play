@@ -28,8 +28,9 @@ struct ForYouCards: View {
             }
             .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
+                // A long title takes a second line rather than being cut off ("Today's photos as one colla…").
                 Text(L(c.title)).font(.system(size: 15, weight: .semibold)).foregroundStyle(HandyColor.textPrimary)
-                    .lineLimit(1).minimumScaleFactor(0.85)
+                    .lineLimit(2).minimumScaleFactor(0.85).fixedSize(horizontal: false, vertical: true)
                 Text(L(c.why)).font(.system(size: 12)).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.85)
             }
             Spacer(minLength: 4)
