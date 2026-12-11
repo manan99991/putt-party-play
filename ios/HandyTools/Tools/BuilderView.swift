@@ -720,7 +720,7 @@ struct BuilderView: View {
                                     .background(.white.opacity(0.18), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                                     .accessibilityHidden(true)
                                     VStack(alignment: .leading, spacing: 3) {
-                                        Text(L("Build my own tool")).font(HandyFont.bodyStrong).foregroundStyle(.white)
+                                        Text(L("Build my own helper")).font(HandyFont.bodyStrong).foregroundStyle(.white)
                                         Text(L("Start from a photo, a PDF, a video, a recording, text — or a reminder."))
                                             .font(HandyFont.caption).foregroundStyle(.white.opacity(0.85)).fixedSize(horizontal: false, vertical: true)
                                     }
@@ -746,7 +746,7 @@ struct BuilderView: View {
                                 }
                                 .buttonStyle(.plain).accessibilityIdentifier("recent-\(t.id)")
                             }
-                            Text(L("Tools you made")).font(.system(size: 19, weight: .bold, design: .serif)).foregroundStyle(HandyColor.textPrimary)
+                            Text(L("Helpers you made")).font(.system(size: 19, weight: .bold, design: .serif)).foregroundStyle(HandyColor.textPrimary)
                                 .padding(.top, 4).accessibilityAddTraits(.isHeader)
                         }
                         if mine.isEmpty {

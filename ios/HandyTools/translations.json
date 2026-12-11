@@ -71348,5 +71348,25 @@
   "ja": "開く",
   "pt": "Abrir",
   "zh": "打开"
+ },
+ "Build my own helper": {
+  "de": "Eigenen Helfer bauen",
+  "es": "Crear mi propio asistente",
+  "fr": "Créer mon assistant",
+  "hi": "अपना हेल्पर बनाएँ",
+  "it": "Crea il mio aiutante",
+  "ja": "自分のヘルパーを作る",
+  "pt": "Criar meu ajudante",
+  "zh": "做我自己的助手"
+ },
+ "Helpers you made": {
+  "de": "Deine Helfer",
+  "es": "Asistentes que creaste",
+  "fr": "Vos assistants",
+  "hi": "आपके बनाए हेल्पर",
+  "it": "I tuoi aiutanti",
+  "ja": "作ったヘルパー",
+  "pt": "Ajudantes que você criou",
+  "zh": "你做的助手"
  }
 }
