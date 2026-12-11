@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.VaultExpiryTests testPassportExpiryIsReadFromTheLabelledLine]' started.
-2026-12-11 01:51:46.821741+0000 HandyTools[6724:159197] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.VaultExpiryTests testPassportExpiryIsReadFromTheLabelledLine]' passed (0.029 seconds).
-Test Case '-[HandyToolsTests.VaultExpiryTests testRemindersSixMonthsAndOneMonthBeforeOnlyWhileAhead]' started.
-Test Case '-[HandyToolsTests.VaultExpiryTests testRemindersSixMonthsAndOneMonthBeforeOnlyWhileAhead]' passed (0.001 seconds).
-Test Suite 'VaultExpiryTests' passed at 2026-12-11 01:51:46.829.
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.037 (0.043) seconds
-Test Suite 'VideoFXPlaybackTests' started at 2026-12-11 01:51:46.829.
-Test Case '-[HandyToolsTests.VideoFXPlaybackTests testPreviewPlaysWithTheEffectsOn]' started.
-2026-12-11 01:51:47.243189+0000 HandyTools[6724:160430] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-11 01:51:47.246565+0000 HandyTools[6724:160430] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-11 01:51:52.257757+0000 HandyTools[6724:175651] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 01:51:52.333692+0000 HandyTools[6724:175651] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 01:51:52.405730+0000 HandyTools[6724:160430] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 01:51:53.653409+0000 HandyTools[6724:175652] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 01:51:53.966641+0000 HandyTools[6724:159197] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 01:51:54.636821+0000 HandyTools[6724:159197] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-VIDEOFX| sample: codec 61766331 size (1080.0, 1350.0) duration 7.0
-2026-12-11 01:51:57.933012+0000 HandyTools[6724:176172] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22728
-2026-12-11 01:51:57.939812+0000 HandyTools[6724:176172] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-11 01:51:57.939972+0000 HandyTools[6724:176172] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-11 01:51:59.020405+0000 HandyTools[6724:160887] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 01:51:59.184986+0000 HandyTools[6724:175651] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-VIDEOFX| plain: frames 8 screen false status 1 t 1.56 wait - err - 0 - under - 0 log -
-VIDEOFX| comp: render (1080.0, 1350.0) frame 0.03333333333333333 instructions 1
-2026-12-11 01:51:59.568929+0000 HandyTools[6724:176169] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22728
-VIDEOFX| effects: frames 0 screen false status 2 t 0.00 wait AVPlayerWaitingWhileEvaluatingBufferingRateReason err AVFoundationErrorDomain -11800 An unknown error occurred (-12784) under NSOSStatusErrorDomain -12784 log -
-2026-12-11 01:52:00.132061+0000 HandyTools[6724:159197] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 01:52:00.185446+0000 HandyTools[6724:159197] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 01:52:00.191474+0000 HandyTools[6724:176171] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22728
-VIDEOFX| effects on screen: frames 0 screen true status 2 t 0.00 wait AVPlayerWaitingWhileEvaluatingBufferingRateReason err AVFoundationErrorDomain -11800 An unknown error occurred (-12784) under NSOSStatusErrorDomain -12784 log -
-VIDEOFX| live works: false on screen: false
-2026-12-11 01:52:00.275897+0000 HandyTools[6724:176266] [] <<<< IQ-Table >>>> signalled err=-16280 at <>:380
-2026-12-11 01:52:00.298255+0000 HandyTools[6724:160430] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-11 01:52:00.301729+0000 HandyTools[6724:160430] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-11 01:52:00.304192+0000 HandyTools[6724:160430] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-11 01:52:00.304651+0000 HandyTools[6724:160430] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-11 01:52:00.306622+0000 HandyTools[6724:160430] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
-2026-12-11 01:52:00.307097+0000 HandyTools[6724:160430] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-11 01:52:00.336608+0000 HandyTools[6724:176891] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+2026-12-11 19:30:45.537525+0000 HandyTools[4403:19433] [API] cannot add handler to 0 from 0 - dropping
+2026-12-11 19:30:45.563150+0000 HandyTools[4403:19433] [API] cannot add handler to 0 from 0 - dropping
+2026-12-11 19:30:45.563495+0000 HandyTools[4403:19433] [API] cannot add handler to 0 from 0 - dropping
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (12.453 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.028 seconds).
+Test Suite 'AlertOpensPageTests' passed at 2026-12-11 19:30:45.597.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 61.159 (61.171) seconds
+Test Suite 'Animate3DTests' started at 2026-12-11 19:30:45.598.
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
+2026-12-11 19:31:26.278225+0000 HandyTools[4403:27995] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-11 19:31:26.448685+0000 HandyTools[4403:27995] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|zoomPulse|8.9 s of video in 219.2 s
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (236.088 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
+2026-12-11 19:34:55.245740+0000 HandyTools[4403:27102] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-11 19:34:55.304544+0000 HandyTools[4403:27102] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|crossfade|10.1 s of video in 31.8 s
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (45.101 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
+2026-12-11 19:35:31.598874+0000 HandyTools[4403:27101] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-11 19:35:31.605964+0000 HandyTools[4403:27101] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|dust|11.2 s of video in 18.7 s
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (23.610 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
+2026-12-11 19:35:52.780767+0000 HandyTools[4403:27604] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-11 19:35:52.783345+0000 HandyTools[4403:27604] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|glitch|8.9 s of video in 21.5 s
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (24.172 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
+2026-12-11 19:36:18.462924+0000 HandyTools[4403:27102] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-11 19:36:18.467293+0000 HandyTools[4403:27102] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|heart|10.6 s of video in 29.3 s
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (33.202 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
+2026-12-11 19:36:51.000509+0000 HandyTools[4403:31957] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-11 19:36:51.005604+0000 HandyTools[4403:31957] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|iris|10.1 s of video in 23.0 s
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (26.215 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.

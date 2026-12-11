@@ -1,60 +1,20 @@
-Test Case '-[HandyToolsTests.ToolOutputQualityTests testPassportPhotosMeetEachCountrysRules]' skipped (0.002 seconds).
-Test Case '-[HandyToolsTests.ToolOutputQualityTests testPDFToolsKeepEveryPageAndDoWhatTheySay]' started.
-Test Case '-[HandyToolsTests.ToolOutputQualityTests testPDFToolsKeepEveryPageAndDoWhatTheySay]' skipped (0.003 seconds).
-Test Case '-[HandyToolsTests.ToolOutputQualityTests testPhotoFlowsDeliverWhatTheySay]' started.
-Test Case '-[HandyToolsTests.ToolOutputQualityTests testPhotoFlowsDeliverWhatTheySay]' skipped (0.006 seconds).
-Test Case '-[HandyToolsTests.ToolOutputQualityTests testProfilePictureCentresTheFace]' started.
-Test Case '-[HandyToolsTests.ToolOutputQualityTests testProfilePictureCentresTheFace]' skipped (0.005 seconds).
-Test Case '-[HandyToolsTests.ToughPhotoTests testCORDReceipts]' started.
-Test Case '-[HandyToolsTests.ToughPhotoTests testCORDReceipts]' skipped (0.004 seconds).
-Test Case '-[HandyToolsTests.ToughPhotoTests testGeneratedCardsUnderTrouble]' started.
-Test Case '-[HandyToolsTests.ToughPhotoTests testGeneratedCardsUnderTrouble]' skipped (0.002 seconds).
-Test Case '-[HandyToolsTests.ToughPhotoTests testGeneratedPostersUnderTrouble]' started.
-Test Case '-[HandyToolsTests.ToughPhotoTests testGeneratedPostersUnderTrouble]' skipped (0.005 seconds).
-Test Case '-[HandyToolsTests.ToughPhotoTests testHandwritingIsRead]' started.
-Test Case '-[HandyToolsTests.ToughPhotoTests testHandwritingIsRead]' skipped (0.004 seconds).
-Test Case '-[HandyToolsTests.ToughPhotoTests testMyPhotosSurviveCameraTrouble]' started.
-Test Case '-[HandyToolsTests.ToughPhotoTests testMyPhotosSurviveCameraTrouble]' skipped (0.031 seconds).
-Test Case '-[HandyToolsTests.TrailerTests testATrailerIsReallyMade]' started.
-Test Case '-[HandyToolsTests.TrailerTests testATrailerIsReallyMade]' passed (92.530 seconds).
-Test Case '-[HandyToolsTests.TrailerTests testCardsFadeInGrowAndTheTitleFlashesHardest]' started.
-Test Case '-[HandyToolsTests.TrailerTests testCardsFadeInGrowAndTheTitleFlashesHardest]' passed (0.056 seconds).
-Test Case '-[HandyToolsTests.TrailerTests testTheCutsFillEveryMomentAndTheSlowShotsAreSlow]' started.
-Test Case '-[HandyToolsTests.TrailerTests testTheCutsFillEveryMomentAndTheSlowShotsAreSlow]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.TrailerTests testTheNarratorSpeaks]' started.
-Test Case '-[HandyToolsTests.TrailerTests testTheNarratorSpeaks]' passed (0.546 seconds).
-Test Case '-[HandyToolsTests.TrailerTests testTheScoreHoldsItsBreathThenHitsOnTheTitle]' started.
-Test Case '-[HandyToolsTests.TrailerTests testTheScoreHoldsItsBreathThenHitsOnTheTitle]' passed (4.856 seconds).
-Test Case '-[HandyToolsTests.TrailerTests testTheShapeIsWholeBarsWithItsCardsAndHits]' started.
-Test Case '-[HandyToolsTests.TrailerTests testTheShapeIsWholeBarsWithItsCardsAndHits]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.TravelPackTests testPapersForTravelAreInThePack]' started.
-Test Case '-[HandyToolsTests.TravelPackTests testPapersForTravelAreInThePack]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.TravelPackTests testPassportUnderSixMonthsIsFlagged]' started.
-Test Case '-[HandyToolsTests.TravelPackTests testPassportUnderSixMonthsIsFlagged]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.TuneGuideTests testWhichWayToTurnThePeg]' started.
-Test Case '-[HandyToolsTests.TuneGuideTests testWhichWayToTurnThePeg]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.UnderstandTests testCalendarDaysAreAlignedToTheRightMonth]' started.
-Test Case '-[HandyToolsTests.UnderstandTests testCalendarDaysAreAlignedToTheRightMonth]' passed (0.057 seconds).
-Test Case '-[HandyToolsTests.UnderstandTests testItemsLoseTheirBoxesAndKeepTheirTicks]' started.
-Test Case '-[HandyToolsTests.UnderstandTests testItemsLoseTheirBoxesAndKeepTheirTicks]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.UnderstandTests testListsKeepHeadingsAndColumns]' started.
-Test Case '-[HandyToolsTests.UnderstandTests testListsKeepHeadingsAndColumns]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.UnderstandTests testPeopleByDay]' started.
-Test Case '-[HandyToolsTests.UnderstandTests testPeopleByDay]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.UnderstandTests testPlannerKeepsWhatWasChosen]' started.
-Test Case '-[HandyToolsTests.UnderstandTests testPlannerKeepsWhatWasChosen]' passed (0.029 seconds).
-Test Case '-[HandyToolsTests.UnderstandTests testTimesWrittenOnCalendars]' started.
-Test Case '-[HandyToolsTests.UnderstandTests testTimesWrittenOnCalendars]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.UpsideDownPageTests testAnUpsideDownPageIsSpottedAndAnUprightOneIsNot]' started.
-Test Case '-[HandyToolsTests.UpsideDownPageTests testAnUpsideDownPageIsSpottedAndAnUprightOneIsNot]' passed (0.462 seconds).
-Test Case '-[HandyToolsTests.VaultExpiryTests testAmericanLicenceIsMonthFirst]' started.
-Test Case '-[HandyToolsTests.VaultExpiryTests testAmericanLicenceIsMonthFirst]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.VaultExpiryTests testCardMonthYearMeansTheEndOfThatMonth]' started.
-Test Case '-[HandyToolsTests.VaultExpiryTests testCardMonthYearMeansTheEndOfThatMonth]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.VaultExpiryTests testMachineReadableLinesWin]' started.
-Test Case '-[HandyToolsTests.VaultExpiryTests testMachineReadableLinesWin]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.VaultExpiryTests testPassportExpiryIsReadFromTheLabelledLine]' started.
-Test Case '-[HandyToolsTests.VaultExpiryTests testPassportExpiryIsReadFromTheLabelledLine]' passed (0.029 seconds).
-Test Case '-[HandyToolsTests.VaultExpiryTests testRemindersSixMonthsAndOneMonthBeforeOnlyWhileAhead]' started.
-Test Case '-[HandyToolsTests.VaultExpiryTests testRemindersSixMonthsAndOneMonthBeforeOnlyWhileAhead]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.VideoFXPlaybackTests testPreviewPlaysWithTheEffectsOn]' started.
+2026-12-11 19:28:31.910615+0000 HandyTools[4403:20882] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNMetadataProviderErrorDomain Code=9004 "No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit" UserInfo={NSLocalizedDescription=No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit}
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' passed (48.678 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (12.453 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.028 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (236.088 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (45.101 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (23.610 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (24.172 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (33.202 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (26.215 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
