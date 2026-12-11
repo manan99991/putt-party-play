@@ -1,2 +1,0 @@
-SLOW| main thread busy at 21:07:22 (sample 6): 52% busy in: closure #2 in DailyBriefView.body.getter | DailyBriefView.load() | static DailyBrief.compose(_:for:cal:) | CLLocationManager.__allocating_init()
-SLOW| main thread busy at 21:07:41 (sample 7): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance ToolDestination | protocol witness for View.body.getter in conformance ToolDestination | ToolDestination.body.getter | Group.init(content:)
