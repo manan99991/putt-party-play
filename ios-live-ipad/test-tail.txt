@@ -1,3 +1,16 @@
+    t =    29.74s     Type 'pdf' into "describe-field" TextField
+    t =    29.74s         Wait for com.tenzy.toolkit to idle
+    t =    29.74s         Find the "describe-field" TextField
+    t =    29.85s         Check for interrupting elements affecting "describe-field" TextField
+    t =    29.94s             Wait for com.apple.springboard to idle
+    t =    30.08s         Synthesize event
+    t =    30.36s         Wait for com.tenzy.toolkit to idle
+    t =    30.39s     Terminate com.tenzy.toolkit:43664
+    t =    32.40s Tear Down
+Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (32.827 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' started.
+    t =     0.00s Start Test at 2026-12-11 21:03:01.676
+    t =     0.05s Set Up
     t =     0.06s     Open com.tenzy.toolkit
     t =     0.06s         Launch com.tenzy.toolkit
 2026-12-11 21:03:01.742 xcodebuild[2644:13253] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
@@ -25,16 +38,3 @@ Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-11 21:03:40.458.
 	 Executed 11 tests, with 1 failure (0 unexpected) in 1678.756 (1678.804) seconds
 Test Suite 'Selected tests' failed at 2026-12-11 21:03:40.458.
 	 Executed 11 tests, with 1 failure (0 unexpected) in 1678.756 (1678.821) seconds
-2026-12-11 21:04:39.641 xcodebuild[2644:13253] [MT] IDETestOperationsObserverDebug: 1839.200 elapsed -- Testing started completed.
-2026-12-11 21:04:39.641 xcodebuild[2644:13253] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-11 21:04:39.641 xcodebuild[2644:13253] [MT] IDETestOperationsObserverDebug: 1839.201 sec, +1839.201 sec -- end
-
-Test session results, code coverage, and logs:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
-
-Failing tests:
-	ToolSmokeTests.testEveryToolOpensWithoutCrashingPart3()
-
-** TEST EXECUTE FAILED **
-
-Testing started
