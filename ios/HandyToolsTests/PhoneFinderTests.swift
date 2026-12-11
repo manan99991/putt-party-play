@@ -105,3 +105,17 @@ final class PhoneFinderTests: XCTestCase {
         XCTAssertFalse(whistle(room(8, noise: 0.05)), "noise")
     }
 }
+
+/// Phone Guard: picked up = tilted past 20° or jolted, never set off by the table's tiny shakes.
+final class PhoneGuardTests: XCTestCase {
+    private let flat = (x: 0.0, y: 0.0, z: -1.0)
+    func testLyingStillIsNotMoved() {
+        XCTAssertFalse(PhoneFinder.moved(baseline: flat, now: (0.02, -0.01, -0.99)))
+        XCTAssertFalse(PhoneFinder.moved(baseline: flat, now: (0.1, 0.05, -1.05)), "a tap on the table")
+    }
+    func testPickedUpIsMoved() {
+        XCTAssertTrue(PhoneFinder.moved(baseline: flat, now: (0, -0.5, -0.86)), "tilted 30°")
+        XCTAssertTrue(PhoneFinder.moved(baseline: flat, now: (0, 0, -1.5)), "lifted fast")
+        XCTAssertTrue(PhoneFinder.moved(baseline: flat, now: (0, -1, 0)), "stood up")
+    }
+}

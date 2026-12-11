@@ -72418,5 +72418,85 @@
   "ja": "Tenzyの通知がオフです。設定でオンにするとリマインダーが届きます。",
   "pt": "As notificações do Tenzy estão desligadas. Ative em Ajustes para receber o lembrete.",
   "zh": "Tenzy 的通知已关闭。在设置中打开即可收到提醒。"
+ },
+ "Stop alarm": {
+  "de": "Alarm stoppen",
+  "es": "Detener alarma",
+  "fr": "Arrêter l'alarme",
+  "hi": "अलार्म रोकें",
+  "it": "Ferma l'allarme",
+  "ja": "アラームを止める",
+  "pt": "Parar alarme",
+  "zh": "停止警报"
+ },
+ "Stop the alarm": {
+  "de": "Den Alarm stoppen",
+  "es": "Detener la alarma",
+  "fr": "Arrêter l'alarme",
+  "hi": "अलार्म रोकें",
+  "it": "Fermare l'allarme",
+  "ja": "アラームを止める",
+  "pt": "Parar o alarme",
+  "zh": "停止警报"
+ },
+ "Alarm if someone picks it up": {
+  "de": "Alarm, wenn es jemand hochnimmt",
+  "es": "Alarma si alguien lo levanta",
+  "fr": "Alarme si quelqu'un le prend",
+  "hi": "कोई उठाए तो अलार्म",
+  "it": "Allarme se qualcuno lo prende",
+  "ja": "持ち上げられたらアラーム",
+  "pt": "Alarme se alguém pegar",
+  "zh": "有人拿起就报警"
+ },
+ "Alarm if someone unplugs it": {
+  "de": "Alarm, wenn es jemand absteckt",
+  "es": "Alarma si alguien lo desconecta",
+  "fr": "Alarme si quelqu'un le débranche",
+  "hi": "कोई अनप्लग करे तो अलार्म",
+  "it": "Allarme se qualcuno lo scollega",
+  "ja": "充電を外されたらアラーム",
+  "pt": "Alarme se alguém desconectar",
+  "zh": "有人拔掉充电就报警"
+ },
+ "For a café, a library or charging at the airport. Only your Face ID or passcode stops the alarm.": {
+  "de": "Fürs Café, die Bibliothek oder zum Laden am Flughafen. Nur deine Face ID oder dein Code stoppt den Alarm.",
+  "es": "Para una cafetería, una biblioteca o cargando en el aeropuerto. Solo tu Face ID o código detiene la alarma.",
+  "fr": "Pour un café, une bibliothèque ou une recharge à l'aéroport. Seuls ton Face ID ou ton code arrêtent l'alarme.",
+  "hi": "कैफ़े, लाइब्रेरी या एयरपोर्ट पर चार्जिंग के लिए। सिर्फ़ आपका Face ID या पासकोड अलार्म रोकता है।",
+  "it": "Per un bar, una biblioteca o la ricarica in aeroporto. Solo il tuo Face ID o codice ferma l'allarme.",
+  "ja": "カフェや図書館、空港での充電中に。Face IDかパスコードでしか止められません。",
+  "pt": "Para um café, uma biblioteca ou carregando no aeroporto. Só seu Face ID ou código para o alarme.",
+  "zh": "适合咖啡馆、图书馆或机场充电时。只有你的面容 ID 或密码能停止警报。"
+ },
+ "Plug in your charger first, then turn it on.": {
+  "de": "Steck zuerst das Ladegerät ein, dann schalte es ein.",
+  "es": "Conecta primero el cargador y luego actívalo.",
+  "fr": "Branche d'abord ton chargeur, puis active-le.",
+  "hi": "पहले चार्जर लगाएँ, फिर इसे चालू करें।",
+  "it": "Collega prima il caricatore, poi attivalo.",
+  "ja": "先に充電器をつないでからオンに。",
+  "pt": "Conecte o carregador primeiro e depois ligue.",
+  "zh": "先插上充电器，再打开。"
+ },
+ "Someone picked up your phone.": {
+  "de": "Jemand hat dein Handy hochgenommen.",
+  "es": "Alguien levantó tu teléfono.",
+  "fr": "Quelqu'un a pris ton téléphone.",
+  "hi": "किसी ने आपका फ़ोन उठाया।",
+  "it": "Qualcuno ha preso il tuo telefono.",
+  "ja": "誰かが電話を持ち上げました。",
+  "pt": "Alguém pegou seu celular.",
+  "zh": "有人拿起了你的手机。"
+ },
+ "Someone unplugged your phone.": {
+  "de": "Jemand hat dein Handy abgesteckt.",
+  "es": "Alguien desconectó tu teléfono.",
+  "fr": "Quelqu'un a débranché ton téléphone.",
+  "hi": "किसी ने आपका फ़ोन अनप्लग किया।",
+  "it": "Qualcuno ha scollegato il tuo telefono.",
+  "ja": "誰かが充電を外しました。",
+  "pt": "Alguém desconectou seu celular.",
+  "zh": "有人拔掉了你的手机充电。"
  }
 }

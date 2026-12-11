@@ -8,6 +8,16 @@ import Foundation
 /// - `Whistle`: one clear whistle held for half a second.
 enum PhoneFinder {
 
+    /// Phone Guard: has a phone that was lying still been picked up? `baseline` and `now` are gravity readings in g
+    /// (the accelerometer at rest). Picked up = tilted more than 20°, or jolted by more than 0.3 g.
+    static func moved(baseline b: (x: Double, y: Double, z: Double), now n: (x: Double, y: Double, z: Double)) -> Bool {
+        let bl = (b.x * b.x + b.y * b.y + b.z * b.z).squareRoot(), nl = (n.x * n.x + n.y * n.y + n.z * n.z).squareRoot()
+        guard bl > 0.1, nl > 0.01 else { return false }
+        if abs(nl - 1) > 0.3 { return true }
+        let cos = (b.x * n.x + b.y * n.y + b.z * n.z) / (bl * nl)
+        return acos(max(-1, min(1, cos))) * 180 / .pi > 20
+    }
+
     /// Claps. Per 10 ms frame it measures how bright the sound is (the energy of the sample-to-sample change: a clap is
     /// a sharp crack, a voice or a thump is not), keeps a slow floor for the room, and marks a "sharp sound" that rises
     /// fast and dies within ~90 ms. A clap pattern is 3–6 of them, similar in loudness, 0.18–0.9 s apart and evenly

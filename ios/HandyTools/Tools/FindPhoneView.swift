@@ -2,6 +2,8 @@ import SwiftUI
 import AVFoundation
 import AudioToolbox
 import UserNotifications
+import CoreMotion
+import LocalAuthentication
 
 /// The detectors live on the audio thread only; this box lets the @Sendable tap own them.
 private final class EarBox: @unchecked Sendable {
@@ -28,6 +30,12 @@ final class FindPhone: ObservableObject {
     /// Minutes before it stops listening on its own (0 = until I turn it off).
     @Published var hours: Int { didSet { save() } }
     @Published var flash: Bool { didSet { save() } }
+    /// Phone Guard (11 Dec): a loud alarm if someone picks the phone up, or unplugs it, while it's on.
+    @Published var guardPickup: Bool { didSet { save() } }
+    @Published var guardUnplug: Bool { didSet { save() } }
+    /// What set it off: "claps", "whistle", "moved" or "unplugged". A guard alarm only stops for Face ID or the passcode.
+    @Published private(set) var reason: String?
+    @Published private(set) var needsCharger = false
 
     private let engine = AVAudioEngine()
     private let ear = EarBox()
@@ -37,6 +45,12 @@ final class FindPhone: ObservableObject {
     private var stopper: Task<Void, Never>?
     private var ringStop: Task<Void, Never>?
     private var observers: [NSObjectProtocol] = []
+    private let motion = CMMotionManager()
+    private var baseline: (x: Double, y: Double, z: Double)?
+    private var movedRun = 0
+    private var armTask: Task<Void, Never>?
+    private var wasPlugged = false
+    var guarding: Bool { guardPickup || guardUnplug }
 
     private init() {
         let d = UserDefaults.standard
@@ -45,6 +59,11 @@ final class FindPhone: ObservableObject {
         sensitivity = d.object(forKey: "find.sens") as? Double ?? 1
         hours = d.object(forKey: "find.hours") as? Int ?? 8
         flash = d.object(forKey: "find.flash") as? Bool ?? true
+        guardPickup = d.object(forKey: "find.guardPickup") as? Bool ?? false
+        guardUnplug = d.object(forKey: "find.guardUnplug") as? Bool ?? false
+        observers.append(NotificationCenter.default.addObserver(forName: UIDevice.batteryStateDidChangeNotification, object: nil, queue: .main) { _ in
+            Task { @MainActor in FindPhone.shared.batteryChanged() }
+        })
         // A phone call or Siri takes the microphone; listening comes back when it ends.
         observers.append(NotificationCenter.default.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] n in
             let ended = (n.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt).flatMap(AVAudioSession.InterruptionType.init) == .ended
@@ -56,13 +75,20 @@ final class FindPhone: ObservableObject {
         let d = UserDefaults.standard
         d.set(claps, forKey: "find.claps"); d.set(whistle, forKey: "find.whistle"); d.set(sensitivity, forKey: "find.sens")
         d.set(hours, forKey: "find.hours"); d.set(flash, forKey: "find.flash")
+        d.set(guardPickup, forKey: "find.guardPickup"); d.set(guardUnplug, forKey: "find.guardUnplug")
     }
 
     var isOn: Bool { state != .off }
 
     /// Turn listening on (test = only prove it hears you: a short chime, no siren).
     func start(test: Bool = false) {
-        guard claps || whistle else { return }
+        guard claps || whistle || (guarding && !test) else { return }
+        if guardUnplug, !test {
+            UIDevice.current.isBatteryMonitoringEnabled = true
+            let s = UIDevice.current.batteryState
+            needsCharger = !(s == .charging || s == .full)
+            if needsCharger && !guardPickup { return }
+        } else { needsCharger = false }
         Permission.microphone { ok in
             Task { @MainActor in
                 guard ok else { self.micDenied = true; return }
@@ -70,6 +96,7 @@ final class FindPhone: ObservableObject {
                 if !test { UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in } }
                 self.state = test ? .testing : .listening
                 self.restartEngine()
+                if !test { self.armGuard() }
                 self.stopper?.cancel()
                 if !test, self.hours > 0 {
                     self.until = Date().addingTimeInterval(Double(self.hours) * 3600)
@@ -81,6 +108,7 @@ final class FindPhone: ObservableObject {
     }
 
     func stop() {
+        disarmGuard()
         stopper?.cancel(); stopper = nil; until = nil
         silence()
         engine.inputNode.removeTap(onBus: 0)
@@ -119,12 +147,14 @@ final class FindPhone: ObservableObject {
     private func heard(_ how: String) {
         if state == .testing { state = .heardTest; chime(); return }
         guard state == .listening else { return }
-        state = .ringing
+        state = .ringing; reason = how
         ring()
         if UIApplication.shared.applicationState != .active {
             let c = UNMutableNotificationContent()
             c.title = L("Here I am!")
-            c.body = L(how == "claps" ? "Tenzy heard you clap." : "Tenzy heard you whistle.") + " " + L("Tap to stop the ringing.")
+            c.body = how == "moved" || how == "unplugged"
+                ? L(how == "moved" ? "Someone picked up your phone." : "Someone unplugged your phone.")
+                : L(how == "claps" ? "Tenzy heard you clap." : "Tenzy heard you whistle.") + " " + L("Tap to stop the ringing.")
             c.sound = .default
             c.interruptionLevel = .timeSensitive
             c.userInfo = ["open": "findphone"]
@@ -140,7 +170,9 @@ final class FindPhone: ObservableObject {
         buzz = Task { while !Task.isCancelled { AudioServicesPlaySystemSound(kSystemSoundID_Vibrate); try? await Task.sleep(for: .seconds(1.2)) } }
         ringStop?.cancel()
         // Rings for a minute at most, then goes back to listening (a phone under a cushion keeps calling for a while).
-        ringStop = Task { try? await Task.sleep(for: .seconds(60)); if !Task.isCancelled { self.found() } }
+        // A guard alarm keeps going for 5 minutes: it's for a thief, and only the owner can stop it.
+        let secs: Double = reason == "moved" || reason == "unplugged" ? 300 : 60
+        ringStop = Task { try? await Task.sleep(for: .seconds(secs)); if !Task.isCancelled { self.silence(); self.backToListening() } }
     }
 
     private func chime() {
@@ -158,10 +190,59 @@ final class FindPhone: ObservableObject {
         UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: ["findphone-ring"])
     }
 
-    /// "Found it": stop ringing and keep listening.
+    /// "Found it": stop ringing and keep listening. A guard alarm asks for Face ID or the passcode first.
     func found() {
-        silence()
-        if state == .ringing { state = .listening; ear.paused = false; restartEngine() }
+        if reason == "moved" || reason == "unplugged" {
+            let ctx = LAContext()
+            ctx.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: L("Stop the alarm")) { ok, _ in
+                Task { @MainActor in if ok { FindPhone.shared.silence(); FindPhone.shared.backToListening() } }
+            }
+            return
+        }
+        silence(); backToListening()
+    }
+
+    private func backToListening() {
+        guard state == .ringing else { return }
+        state = .listening; reason = nil; ear.paused = false; restartEngine(); armGuard()
+    }
+
+    // MARK: Phone Guard
+
+    /// Waits 10 seconds (time to put the phone down), then takes how it's lying as the resting position.
+    private func armGuard() {
+        disarmGuard()
+        if guardUnplug { UIDevice.current.isBatteryMonitoringEnabled = true; wasPlugged = [.charging, .full].contains(UIDevice.current.batteryState) }
+        guard guardPickup, motion.isAccelerometerAvailable else { return }
+        armTask = Task {
+            try? await Task.sleep(for: .seconds(10))
+            guard !Task.isCancelled else { return }
+            self.baseline = nil; self.movedRun = 0
+            self.motion.accelerometerUpdateInterval = 0.1
+            self.motion.startAccelerometerUpdates(to: .main) { data, _ in
+                guard let a = data?.acceleration else { return }
+                Task { @MainActor in FindPhone.shared.motionSample((a.x, a.y, a.z)) }
+            }
+        }
+    }
+
+    private func motionSample(_ g: (x: Double, y: Double, z: Double)) {
+        guard state == .listening else { return }
+        guard let b = baseline else { baseline = g; return }
+        movedRun = PhoneFinder.moved(baseline: b, now: g) ? movedRun + 1 : 0
+        if movedRun >= 3 { movedRun = 0; motion.stopAccelerometerUpdates(); ear.paused = true; heard("moved") }
+    }
+
+    fileprivate func batteryChanged() {
+        guard guardUnplug, state == .listening else { return }
+        let now = UIDevice.current.batteryState
+        if wasPlugged, now == .unplugged { ear.paused = true; heard("unplugged") }
+        wasPlugged = now == .charging || now == .full
+    }
+
+    private func disarmGuard() {
+        armTask?.cancel(); armTask = nil
+        motion.stopAccelerometerUpdates(); baseline = nil
     }
 
     /// After a test: back to off, or to listening if it was on.
@@ -206,7 +287,7 @@ struct FindPhoneView: View {
                     .secondaryButton().accessibilityIdentifier("findphone-off")
             } else {
                 Button { find.start() } label: { Label(L("Turn on"), systemImage: "ear.fill").frame(maxWidth: .infinity) }
-                    .primaryButton().disabled(!find.claps && !find.whistle).accessibilityIdentifier("findphone-on")
+                    .primaryButton().disabled(!find.claps && !find.whistle && !find.guarding).accessibilityIdentifier("findphone-on")
             }
         }
         .frame(maxWidth: .infinity).cardStyle()
@@ -214,9 +295,10 @@ struct FindPhoneView: View {
 
     private var ringingCard: some View {
         VStack(spacing: HandySpacing.s12) {
-            Text("📣").font(.system(size: 56))
-            Text(L("Here I am!")).font(HandyFont.title)
-            Button { find.found() } label: { Label(L("Found it"), systemImage: "checkmark.circle.fill").frame(maxWidth: .infinity) }
+            let thief = find.reason == "moved" || find.reason == "unplugged"
+            Text(thief ? "🚨" : "📣").font(.system(size: 56))
+            Text(L(thief ? (find.reason == "moved" ? "Someone picked up your phone." : "Someone unplugged your phone.") : "Here I am!")).font(HandyFont.title).multilineTextAlignment(.center)
+            Button { find.found() } label: { Label(L(thief ? "Stop alarm" : "Found it"), systemImage: thief ? "faceid" : "checkmark.circle.fill").frame(maxWidth: .infinity) }
                 .primaryButton().accessibilityIdentifier("findphone-found")
         }.frame(maxWidth: .infinity).cardStyle()
     }
@@ -225,6 +307,17 @@ struct FindPhoneView: View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
             Toggle(isOn: $find.claps) { Label(L("Clap 3 times"), systemImage: "hands.clap.fill").font(HandyFont.bodyStrong) }
             Toggle(isOn: $find.whistle) { Label(L("Whistle"), systemImage: "music.note").font(HandyFont.bodyStrong) }
+            Divider()
+            Toggle(isOn: $find.guardPickup) { Label(L("Alarm if someone picks it up"), systemImage: "hand.raised.fill").font(HandyFont.bodyStrong) }
+            Toggle(isOn: $find.guardUnplug) { Label(L("Alarm if someone unplugs it"), systemImage: "powerplug.fill").font(HandyFont.bodyStrong) }
+            if find.guardPickup || find.guardUnplug {
+                Text(L("For a café, a library or charging at the airport. Only your Face ID or passcode stops the alarm."))
+                    .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+            }
+            if find.needsCharger {
+                Label(L("Plug in your charger first, then turn it on."), systemImage: "powerplug").font(HandyFont.caption).foregroundStyle(HandyColor.danger)
+            }
+            Divider()
             Toggle(isOn: $find.flash) { Label(L("Flash the light too"), systemImage: "flashlight.on.fill").font(HandyFont.bodyStrong) }
             VStack(alignment: .leading, spacing: 4) {
                 HStack { Text(L("How far away")).font(HandyFont.bodyStrong); Spacer()
