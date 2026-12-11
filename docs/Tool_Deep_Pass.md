@@ -19,3 +19,14 @@ speed, and what a best-in-class app does that Tenzy doesn't. "Built" = in code o
 | Text Studio · Fix | misspelt sentence | yes | — | — |
 | Receipts & Bills | water bill text | yes | — | — |
 | Make a QR code | URL | yes | button said "Run" | names the job |
+| File options · Have fun | food photo | partly | Face Emoji / Put Me In offered with no face; Menu Assistant first for a photo with no words | unfitting jobs move to the end |
+| Meme Maker | food photo | no | captions were literally "TOP / BOTTOM" | structured AI memes, placeholder filter, topic memes offline |
+| Identify | food photo | weak | "Utensil 85%", food last; no exact dish | tableware demoted for food, Apple Visual Look Up badge (exact dish, recipes) |
+| Shrink video for chat | 25 s, 46 MB tall recording | size yes, quality no | 296×640 at 8.8 MB when 16 MB allowed | bitrate-matched encode (~950×2060) |
+| Run screen | any flow | — | result appeared off screen | scrolls to the result |
+| Cut it shorter / Trim | game recording | partly | opened on Shrink; only manual handles | opens on Trim; "Best part" 6/15/30 s finder |
+| Funny-voice video | game recording | yes | said "Keeps only the sound" | describes the result |
+| Video Studio | game recording | yes, live preview | — | — |
+| Today's paper (autorun) | menu photos | yes | title "+E# (Chinese Food)" | misread marks dropped |
+| Search My Photos | 9,543 indexed photos | weak | every chip 99+; "Recipe" answered a code; beach → "seat" | whole words, kind detectors, value-only answers, label words |
+| Put me in / Make a meme | — | — | no tool art | art added |
