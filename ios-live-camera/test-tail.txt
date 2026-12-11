@@ -1,40 +1,16 @@
-    t =    92.91s             Wait for com.tenzy.toolkit to idle
-    t =    92.92s             Find the "goal-doc" Button
-    t =    93.06s             Check for interrupting elements affecting "goal-doc" Button
-    t =    93.18s             Synthesize event
-    t =    93.49s             Wait for com.tenzy.toolkit to idle
-    t =    96.87s         Waiting 8.0s for Any (First Match) to exist
-    t =    97.93s             Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =    97.94s                 Checking existence of `Any (First Match)`
-    t =    98.09s         Tap Any (First Match)
-    t =    98.09s             Wait for com.tenzy.toolkit to idle
-    t =    98.10s             Find the Any (First Match)
-    t =    98.29s             Check for interrupting elements affecting "guide-tool-scan" Button
-    t =    98.49s             Synthesize event
-    t =    98.85s             Wait for com.tenzy.toolkit to idle
-    t =   105.94s         Checking existence of `Button (First Match)`
-    t =   106.24s         Find the Button (First Match)
-    t =   106.36s         Tap "BackButton" Button
-    t =   106.37s             Wait for com.tenzy.toolkit to idle
-    t =   106.37s             Find the "BackButton" Button
-    t =   106.40s             Check for interrupting elements affecting "BackButton" Button
-    t =   106.73s             Synthesize event
-    t =   107.06s             Wait for com.tenzy.toolkit to idle
-    t =   108.68s         Checking existence of `Button (First Match)`
-    t =   108.70s         Find the Button (First Match)
-    t =   108.74s         Tap "BackButton" Button
-    t =   108.74s             Wait for com.tenzy.toolkit to idle
-    t =   108.74s             Find the "BackButton" Button
-    t =   108.76s             Check for interrupting elements affecting "BackButton" Button
-    t =   108.83s             Synthesize event
-    t =   109.14s             Wait for com.tenzy.toolkit to idle
-    t =   110.53s Tear Down
-Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' passed (111.028 seconds).
-Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' started.
-    t =     0.00s Start Test at 2026-12-11 19:47:22.723
-    t =     0.17s Set Up
-    t =     0.18s         Open com.tenzy.toolkit
-    t =     0.18s             Launch com.tenzy.toolkit
-    t =     0.18s                 Terminate com.tenzy.toolkit:41921
-2026-12-11 19:47:36.088 xcodebuild[2872:14971] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-11 19:47:36.090 xcodebuild[2872:14971] [MT] IDELaunchParametersSnapshot: no debugger version
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.2-arm64-x86_64.xctestrun -destination id=D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34 "-only-testing:HandyToolsUITests/LiveToolTests/testHardwareToolsOpenLiveWithoutCrashing" -resultBundlePath TestResults.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
+
+2026-12-11 19:57:25.062191+0000 HandyToolsUITests-Runner[54932:156516] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-11 19:57:36.953.
+Test Suite 'HandyToolsUITests.xctest' started at 2026-12-11 19:57:36.959.
+Test Suite 'LiveToolTests' started at 2026-12-11 19:57:36.959.
+Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' started.
+    t =     0.03s Start Test at 2026-12-11 19:57:36.992
+    t =     0.73s Set Up
+    t =     0.77s Open com.tenzy.toolkit
+    t =     0.77s     Launch com.tenzy.toolkit
