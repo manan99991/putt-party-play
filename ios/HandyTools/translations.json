@@ -67748,5 +67748,755 @@
   "ja": "確信なし・近い候補",
   "pt": "Não tenho certeza — palpites mais próximos",
   "zh": "不确定——最接近的猜测"
+ },
+ "Confirm on the web": {
+  "de": "Im Web bestätigen",
+  "es": "Confirmar en la web",
+  "fr": "Confirmer sur le web",
+  "hi": "वेब पर पुष्टि करें",
+  "it": "Conferma sul web",
+  "ja": "ウェブで確認",
+  "pt": "Confirmar na web",
+  "zh": "在网上确认"
+ },
+ "Search the web": {
+  "de": "Im Web suchen",
+  "es": "Buscar en la web",
+  "fr": "Rechercher sur le web",
+  "hi": "वेब पर खोजें",
+  "it": "Cerca sul web",
+  "ja": "ウェブで検索",
+  "pt": "Pesquisar na web",
+  "zh": "网上搜索"
+ },
+ "A photo of people": {
+  "de": "Ein Foto von Menschen",
+  "es": "Una foto de personas",
+  "fr": "Une photo de personnes",
+  "hi": "लोगों की फ़ोटो",
+  "it": "Una foto di persone",
+  "ja": "人物の写真",
+  "pt": "Uma foto de pessoas",
+  "zh": "一张人物照片"
+ },
+ "Most likely:": {
+  "de": "Am wahrscheinlichsten:",
+  "es": "Lo más probable:",
+  "fr": "Le plus probable :",
+  "hi": "सबसे संभावित:",
+  "it": "Più probabile:",
+  "ja": "最も可能性が高い：",
+  "pt": "Mais provável:",
+  "zh": "最可能是："
+ },
+ "Straight up and down": {
+  "de": "Senkrecht",
+  "es": "Vertical",
+  "fr": "Bien vertical",
+  "hi": "सीधा खड़ा",
+  "it": "In verticale",
+  "ja": "垂直",
+  "pt": "Na vertical",
+  "zh": "垂直"
+ },
+ "Off level": {
+  "de": "Nicht waagerecht",
+  "es": "Fuera de nivel",
+  "fr": "Pas de niveau",
+  "hi": "समतल नहीं",
+  "it": "Fuori livello",
+  "ja": "水平ではありません",
+  "pt": "Fora de nível",
+  "zh": "不水平"
+ },
+ "Off straight up": {
+  "de": "Nicht senkrecht",
+  "es": "No está vertical",
+  "fr": "Pas vertical",
+  "hi": "सीधा नहीं",
+  "it": "Non verticale",
+  "ja": "垂直ではありません",
+  "pt": "Fora do prumo",
+  "zh": "不垂直"
+ },
+ "Tilt from flat": {
+  "de": "Neigung aus der Waagerechten",
+  "es": "Inclinación desde plano",
+  "fr": "Inclinaison par rapport à l'horizontale",
+  "hi": "सपाट से झुकाव",
+  "it": "Inclinazione dal piano",
+  "ja": "水平からの傾き",
+  "pt": "Inclinação em relação ao plano",
+  "zh": "相对水平的倾斜"
+ },
+ "Motion sensors aren't available on this device.": {
+  "de": "Bewegungssensoren sind auf diesem Gerät nicht verfügbar.",
+  "es": "Los sensores de movimiento no están disponibles en este dispositivo.",
+  "fr": "Les capteurs de mouvement ne sont pas disponibles sur cet appareil.",
+  "hi": "इस डिवाइस पर मोशन सेंसर उपलब्ध नहीं हैं।",
+  "it": "I sensori di movimento non sono disponibili su questo dispositivo.",
+  "ja": "この端末ではモーションセンサーを使えません。",
+  "pt": "Os sensores de movimento não estão disponíveis neste aparelho.",
+  "zh": "此设备不支持运动传感器。"
+ },
+ "No compass hardware, or location access is off (needed for true north).": {
+  "de": "Kein Kompass oder der Standortzugriff ist aus (nötig für geografisch Nord).",
+  "es": "No hay brújula o el acceso a la ubicación está desactivado (necesario para el norte verdadero).",
+  "fr": "Pas de boussole, ou la localisation est désactivée (nécessaire pour le nord géographique).",
+  "hi": "कंपास नहीं है, या लोकेशन एक्सेस बंद है (सच्चे उत्तर के लिए ज़रूरी)।",
+  "it": "Nessuna bussola, oppure l'accesso alla posizione è disattivato (serve per il nord geografico).",
+  "ja": "コンパスがないか、位置情報がオフです（真北に必要）。",
+  "pt": "Sem bússola, ou o acesso à localização está desligado (necessário para o norte verdadeiro).",
+  "zh": "没有指南针硬件，或定位已关闭（真北需要定位）。"
+ },
+ "Today's safe dose": {
+  "de": "Heutige sichere Dosis",
+  "es": "Dosis segura de hoy",
+  "fr": "Dose sûre du jour",
+  "hi": "आज की सुरक्षित मात्रा",
+  "it": "Dose sicura di oggi",
+  "ja": "今日の安全量",
+  "pt": "Dose segura de hoje",
+  "zh": "今日安全剂量"
+ },
+ "Microphone access is off. Allow it in Settings to measure sound.": {
+  "de": "Mikrofonzugriff ist aus. Erlaube ihn in den Einstellungen, um Lautstärke zu messen.",
+  "es": "El acceso al micrófono está desactivado. Permítelo en Ajustes para medir el sonido.",
+  "fr": "L'accès au micro est désactivé. Autorisez-le dans Réglages pour mesurer le son.",
+  "hi": "माइक्रोफ़ोन एक्सेस बंद है। आवाज़ मापने के लिए सेटिंग्स में अनुमति दें।",
+  "it": "L'accesso al microfono è disattivato. Consentilo in Impostazioni per misurare il suono.",
+  "ja": "マイクへのアクセスがオフです。音を測るには設定で許可してください。",
+  "pt": "O acesso ao microfone está desligado. Permita em Ajustes para medir o som.",
+  "zh": "麦克风权限已关闭。请在设置中允许以测量声音。"
+ },
+ "No barometer on this device — GPS altitude only.": {
+  "de": "Kein Barometer auf diesem Gerät – nur GPS-Höhe.",
+  "es": "Este dispositivo no tiene barómetro: solo altitud por GPS.",
+  "fr": "Pas de baromètre sur cet appareil — altitude GPS seulement.",
+  "hi": "इस डिवाइस में बैरोमीटर नहीं — सिर्फ़ GPS ऊँचाई।",
+  "it": "Nessun barometro su questo dispositivo: solo altitudine GPS.",
+  "ja": "この端末には気圧計がありません。GPS高度のみです。",
+  "pt": "Sem barômetro neste aparelho — só altitude por GPS.",
+  "zh": "此设备没有气压计——仅 GPS 海拔。"
+ },
+ "Strong — magnet or steel right here": {
+  "de": "Stark – Magnet oder Stahl genau hier",
+  "es": "Fuerte: imán o acero justo aquí",
+  "fr": "Fort — aimant ou acier juste ici",
+  "hi": "तेज़ — यहीं चुंबक या स्टील है",
+  "it": "Forte: magnete o acciaio proprio qui",
+  "ja": "強い：ここに磁石か鉄があります",
+  "pt": "Forte — ímã ou aço bem aqui",
+  "zh": "很强——这里有磁铁或钢铁"
+ },
+ "Something ferrous nearby": {
+  "de": "Etwas Eisenhaltiges in der Nähe",
+  "es": "Algo de hierro cerca",
+  "fr": "Quelque chose de ferreux à proximité",
+  "hi": "पास में कुछ लोहे जैसा",
+  "it": "Qualcosa di ferroso nelle vicinanze",
+  "ja": "近くに鉄製のものがあります",
+  "pt": "Algo de ferro por perto",
+  "zh": "附近有铁质物体"
+ },
+ "Ambient field": {
+  "de": "Umgebungsfeld",
+  "es": "Campo ambiente",
+  "fr": "Champ ambiant",
+  "hi": "आसपास का क्षेत्र",
+  "it": "Campo ambientale",
+  "ja": "周囲の磁場",
+  "pt": "Campo ambiente",
+  "zh": "环境磁场"
+ },
+ "Fix kitchen faucet": {
+  "de": "Küchenarmatur reparieren",
+  "es": "Arreglar el grifo de la cocina",
+  "fr": "Réparer le robinet de cuisine",
+  "hi": "रसोई का नल ठीक करना",
+  "it": "Riparare il rubinetto della cucina",
+  "ja": "キッチンの蛇口修理",
+  "pt": "Consertar a torneira da cozinha",
+  "zh": "修理厨房水龙头"
+ },
+ "Replacement cartridge": {
+  "de": "Ersatzkartusche",
+  "es": "Cartucho de repuesto",
+  "fr": "Cartouche de rechange",
+  "hi": "बदलने वाला कार्ट्रिज",
+  "it": "Cartuccia di ricambio",
+  "ja": "交換用カートリッジ",
+  "pt": "Cartucho de reposição",
+  "zh": "替换阀芯"
+ },
+ "Best deal: ": {
+  "de": "Bestes Angebot: ",
+  "es": "Mejor oferta: ",
+  "fr": "Meilleure offre : ",
+  "hi": "सबसे अच्छा सौदा: ",
+  "it": "Offerta migliore: ",
+  "ja": "いちばんお得：",
+  "pt": "Melhor oferta: ",
+  "zh": "最划算："
+ },
+ "Full plain-English rewriting needs Apple Intelligence (iPhone 15 Pro or newer). The glossary and red-flag checks below still run on every phone.": {
+  "de": "Vollständiges Umschreiben in einfache Sprache braucht Apple Intelligence (iPhone 15 Pro oder neuer). Glossar und Warnsignale unten laufen trotzdem.",
+  "es": "Reescribir todo en lenguaje sencillo requiere Apple Intelligence (iPhone 15 Pro o posterior). El glosario y las alertas de abajo siguen funcionando.",
+  "fr": "La réécriture complète en langage simple demande Apple Intelligence (iPhone 15 Pro ou plus récent). Le glossaire et les alertes ci-dessous fonctionnent quand même.",
+  "hi": "पूरी तरह आसान भाषा में लिखने के लिए Apple Intelligence चाहिए (iPhone 15 Pro या नया)। नीचे की शब्दावली और चेतावनी जाँच फिर भी चलती है।",
+  "it": "La riscrittura completa in parole semplici richiede Apple Intelligence (iPhone 15 Pro o successivo). Glossario e segnali d'allarme qui sotto funzionano comunque.",
+  "ja": "全文をやさしく書き直すにはApple Intelligence（iPhone 15 Pro以降）が必要です。下の用語集と注意点チェックは使えます。",
+  "pt": "Reescrever tudo em linguagem simples precisa do Apple Intelligence (iPhone 15 Pro ou mais novo). O glossário e os alertas abaixo continuam funcionando.",
+  "zh": "完整的通俗改写需要 Apple 智能（iPhone 15 Pro 或更新机型）。下方的术语表和风险提示仍可使用。"
+ },
+ "Couldn't find any text there.": {
+  "de": "Dort wurde kein Text gefunden.",
+  "es": "No se encontró texto ahí.",
+  "fr": "Aucun texte trouvé ici.",
+  "hi": "वहाँ कोई टेक्स्ट नहीं मिला।",
+  "it": "Nessun testo trovato lì.",
+  "ja": "文字が見つかりませんでした。",
+  "pt": "Nenhum texto encontrado ali.",
+  "zh": "那里没有找到文字。"
+ },
+ "That page didn't give up readable text. Try pasting the article instead.": {
+  "de": "Die Seite lieferte keinen lesbaren Text. Füge stattdessen den Artikel ein.",
+  "es": "Esa página no dio texto legible. Prueba a pegar el artículo.",
+  "fr": "Cette page n'a pas livré de texte lisible. Collez plutôt l'article.",
+  "hi": "उस पेज से पढ़ने लायक टेक्स्ट नहीं मिला। लेख पेस्ट करके देखें।",
+  "it": "Quella pagina non ha dato testo leggibile. Prova a incollare l'articolo.",
+  "ja": "そのページから読める文字を取得できませんでした。記事を貼り付けてください。",
+  "pt": "Essa página não deu texto legível. Tente colar o artigo.",
+  "zh": "该网页没有可读文字，试试直接粘贴文章。"
+ },
+ "Couldn't render the audio.": {
+  "de": "Das Audio ließ sich nicht erzeugen.",
+  "es": "No se pudo generar el audio.",
+  "fr": "Impossible de générer l'audio.",
+  "hi": "ऑडियो नहीं बन सका।",
+  "it": "Impossibile generare l'audio.",
+  "ja": "音声を作成できませんでした。",
+  "pt": "Não foi possível gerar o áudio.",
+  "zh": "无法生成音频。"
+ },
+ "Out of free AI actions today — the glossary and red-flag checks still ran.": {
+  "de": "Die kostenlosen KI-Aktionen für heute sind aufgebraucht – Glossar und Warnsignale liefen trotzdem.",
+  "es": "Se acabaron las acciones de IA gratis de hoy; el glosario y las alertas sí se ejecutaron.",
+  "fr": "Plus d'actions IA gratuites aujourd'hui — le glossaire et les alertes ont quand même tourné.",
+  "hi": "आज की मुफ़्त AI क्रियाएँ खत्म — शब्दावली और चेतावनी जाँच फिर भी चलीं।",
+  "it": "Azioni IA gratuite di oggi finite: glossario e segnali d'allarme sono comunque stati eseguiti.",
+  "ja": "今日の無料AI操作は使い切りました。用語集と注意点チェックは実行済みです。",
+  "pt": "Acabaram as ações de IA grátis de hoje — o glossário e os alertas rodaram mesmo assim.",
+  "zh": "今天的免费 AI 次数已用完——术语表和风险提示已照常运行。"
+ },
+ "The magnifier needs the camera. Turn it on, then come back.": {
+  "de": "Die Lupe braucht die Kamera. Schalte sie ein und komm zurück.",
+  "es": "La lupa necesita la cámara. Actívala y vuelve.",
+  "fr": "La loupe a besoin de l'appareil photo. Activez-le, puis revenez.",
+  "hi": "मैग्नीफ़ायर के लिए कैमरा चाहिए। चालू करके वापस आएँ।",
+  "it": "La lente ha bisogno della fotocamera. Attivala e torna qui.",
+  "ja": "拡大鏡にはカメラが必要です。オンにしてから戻ってください。",
+  "pt": "A lupa precisa da câmera. Ative e volte.",
+  "zh": "放大镜需要相机，开启后再回来。"
+ },
+ "AR measuring needs a real iPhone with ARKit — it isn't available here.": {
+  "de": "AR-Messen braucht ein echtes iPhone mit ARKit – hier ist es nicht verfügbar.",
+  "es": "Medir con RA necesita un iPhone real con ARKit; aquí no está disponible.",
+  "fr": "La mesure en RA demande un vrai iPhone avec ARKit — indisponible ici.",
+  "hi": "AR माप के लिए ARKit वाला असली iPhone चाहिए — यहाँ उपलब्ध नहीं।",
+  "it": "La misura in AR richiede un iPhone vero con ARKit: qui non è disponibile.",
+  "ja": "AR計測にはARKit対応のiPhoneが必要です。ここでは使えません。",
+  "pt": "Medir em RA precisa de um iPhone real com ARKit — não está disponível aqui.",
+  "zh": "AR 测量需要支持 ARKit 的真机 iPhone，此处不可用。"
+ },
+ "STEP 1 OF 2": {
+  "de": "SCHRITT 1 VON 2",
+  "es": "PASO 1 DE 2",
+  "fr": "ÉTAPE 1 SUR 2",
+  "hi": "चरण 1 / 2",
+  "it": "PASSO 1 DI 2",
+  "ja": "ステップ 1/2",
+  "pt": "PASSO 1 DE 2",
+  "zh": "第 1 步，共 2 步"
+ },
+ "STEP 2 OF 2": {
+  "de": "SCHRITT 2 VON 2",
+  "es": "PASO 2 DE 2",
+  "fr": "ÉTAPE 2 SUR 2",
+  "hi": "चरण 2 / 2",
+  "it": "PASSO 2 DI 2",
+  "ja": "ステップ 2/2",
+  "pt": "PASSO 2 DE 2",
+  "zh": "第 2 步，共 2 步"
+ },
+ "CORNER 1": {
+  "de": "ECKE 1",
+  "es": "ESQUINA 1",
+  "fr": "COIN 1",
+  "hi": "कोना 1",
+  "it": "ANGOLO 1",
+  "ja": "角 1",
+  "pt": "CANTO 1",
+  "zh": "角 1"
+ },
+ "Set this end": {
+  "de": "Dieses Ende setzen",
+  "es": "Fijar este extremo",
+  "fr": "Placer cette extrémité",
+  "hi": "यह सिरा तय करें",
+  "it": "Fissa questa estremità",
+  "ja": "この端を決める",
+  "pt": "Marcar esta ponta",
+  "zh": "设定这一端"
+ },
+ "Set the other end": {
+  "de": "Das andere Ende setzen",
+  "es": "Fijar el otro extremo",
+  "fr": "Placer l'autre extrémité",
+  "hi": "दूसरा सिरा तय करें",
+  "it": "Fissa l'altra estremità",
+  "ja": "もう一方の端を決める",
+  "pt": "Marcar a outra ponta",
+  "zh": "设定另一端"
+ },
+ "Set first corner": {
+  "de": "Erste Ecke setzen",
+  "es": "Fijar la primera esquina",
+  "fr": "Placer le premier coin",
+  "hi": "पहला कोना तय करें",
+  "it": "Fissa il primo angolo",
+  "ja": "最初の角を決める",
+  "pt": "Marcar o primeiro canto",
+  "zh": "设定第一个角"
+ },
+ "Set opposite corner": {
+  "de": "Gegenüberliegende Ecke setzen",
+  "es": "Fijar la esquina opuesta",
+  "fr": "Placer le coin opposé",
+  "hi": "सामने वाला कोना तय करें",
+  "it": "Fissa l'angolo opposto",
+  "ja": "反対側の角を決める",
+  "pt": "Marcar o canto oposto",
+  "zh": "设定对角"
+ },
+ "Add corner": {
+  "de": "Ecke hinzufügen",
+  "es": "Añadir esquina",
+  "fr": "Ajouter un coin",
+  "hi": "कोना जोड़ें",
+  "it": "Aggiungi angolo",
+  "ja": "角を追加",
+  "pt": "Adicionar canto",
+  "zh": "添加角"
+ },
+ "Set the floor": {
+  "de": "Boden setzen",
+  "es": "Fijar el suelo",
+  "fr": "Placer le sol",
+  "hi": "फ़र्श तय करें",
+  "it": "Fissa il pavimento",
+  "ja": "床を決める",
+  "pt": "Marcar o chão",
+  "zh": "设定地面"
+ },
+ "Set the top": {
+  "de": "Oberkante setzen",
+  "es": "Fijar la parte de arriba",
+  "fr": "Placer le haut",
+  "hi": "ऊपरी सिरा तय करें",
+  "it": "Fissa la cima",
+  "ja": "上端を決める",
+  "pt": "Marcar o topo",
+  "zh": "设定顶部"
+ },
+ "Camera tracking isn't available right now.": {
+  "de": "Kamera-Tracking ist gerade nicht verfügbar.",
+  "es": "El seguimiento de la cámara no está disponible ahora.",
+  "fr": "Le suivi de l'appareil photo n'est pas disponible pour le moment.",
+  "hi": "कैमरा ट्रैकिंग अभी उपलब्ध नहीं।",
+  "it": "Il tracciamento della fotocamera non è disponibile ora.",
+  "ja": "カメラのトラッキングは今使えません。",
+  "pt": "O rastreamento da câmera não está disponível agora.",
+  "zh": "相机跟踪暂不可用。"
+ },
+ "Slow down — move the phone more gently.": {
+  "de": "Langsamer – bewege das Telefon sanfter.",
+  "es": "Más despacio: mueve el teléfono con suavidad.",
+  "fr": "Plus doucement — bougez le téléphone avec douceur.",
+  "hi": "धीरे — फ़ोन को आराम से घुमाएँ।",
+  "it": "Più piano: muovi il telefono con delicatezza.",
+  "ja": "ゆっくり、端末をやさしく動かしてください。",
+  "pt": "Mais devagar — mova o telefone com cuidado.",
+  "zh": "慢一点——轻轻移动手机。"
+ },
+ "Too plain or too dark here — add light or aim at something with detail.": {
+  "de": "Zu einfarbig oder zu dunkel – mehr Licht oder etwas mit Struktur anvisieren.",
+  "es": "Demasiado liso u oscuro: añade luz o apunta a algo con detalle.",
+  "fr": "Trop uni ou trop sombre — ajoutez de la lumière ou visez quelque chose de détaillé.",
+  "hi": "बहुत सादा या अँधेरा — रोशनी बढ़ाएँ या कुछ बारीकी वाली चीज़ पर निशाना लगाएँ।",
+  "it": "Troppo uniforme o buio: aggiungi luce o inquadra qualcosa con dettagli.",
+  "ja": "単調すぎるか暗すぎます。明るくするか、模様のあるものに向けてください。",
+  "pt": "Liso ou escuro demais — aumente a luz ou mire em algo com detalhes.",
+  "zh": "太单调或太暗——加点光，或对准有纹理的东西。"
+ },
+ "Getting ready — move the phone slowly from side to side.": {
+  "de": "Wird vorbereitet – bewege das Telefon langsam hin und her.",
+  "es": "Preparando: mueve el teléfono despacio de lado a lado.",
+  "fr": "Préparation — bougez lentement le téléphone de gauche à droite.",
+  "hi": "तैयार हो रहा है — फ़ोन को धीरे-धीरे इधर-उधर घुमाएँ।",
+  "it": "Preparazione: muovi lentamente il telefono da un lato all'altro.",
+  "ja": "準備中、端末をゆっくり左右に動かしてください。",
+  "pt": "Preparando — mova o telefone devagar de um lado para o outro.",
+  "zh": "准备中——缓慢左右移动手机。"
+ },
+ "No surface there yet — move the phone slowly, then try again.": {
+  "de": "Dort ist noch keine Fläche – bewege das Telefon langsam und versuch es erneut.",
+  "es": "Aún no hay superficie ahí: mueve el teléfono despacio y vuelve a intentarlo.",
+  "fr": "Pas encore de surface ici — bougez lentement le téléphone, puis réessayez.",
+  "hi": "वहाँ अभी कोई सतह नहीं — फ़ोन धीरे घुमाएँ, फिर कोशिश करें।",
+  "it": "Lì non c'è ancora una superficie: muovi lentamente il telefono e riprova.",
+  "ja": "そこにはまだ面が見つかりません。ゆっくり動かしてからもう一度どうぞ。",
+  "pt": "Ainda não há superfície ali — mova o telefone devagar e tente de novo.",
+  "zh": "那里还没有识别到平面——缓慢移动手机后再试。"
+ },
+ "Notifications are off for Tenzy — turn them on to get reminders.": {
+  "de": "Mitteilungen sind für Tenzy aus – schalte sie ein, um Erinnerungen zu bekommen.",
+  "es": "Las notificaciones de Tenzy están desactivadas: actívalas para recibir recordatorios.",
+  "fr": "Les notifications sont désactivées pour Tenzy — activez-les pour recevoir les rappels.",
+  "hi": "Tenzy की सूचनाएँ बंद हैं — रिमाइंडर पाने के लिए चालू करें।",
+  "it": "Le notifiche di Tenzy sono disattivate: attivale per ricevere i promemoria.",
+  "ja": "Tenzyの通知がオフです。リマインダーを受け取るにはオンにしてください。",
+  "pt": "As notificações do Tenzy estão desligadas — ative para receber lembretes.",
+  "zh": "Tenzy 的通知已关闭——开启后才能收到提醒。"
+ },
+ "Sent — the dose alert now and its follow-up in a few seconds. Long-press one to see its buttons.": {
+  "de": "Gesendet – der Dosis-Hinweis jetzt und die Nachfrage in ein paar Sekunden. Halte einen gedrückt, um seine Tasten zu sehen.",
+  "es": "Enviado: el aviso de la dosis ahora y el seguimiento en unos segundos. Mantén pulsado uno para ver sus botones.",
+  "fr": "Envoyé — l'alerte de prise maintenant et le rappel dans quelques secondes. Appuyez longuement pour voir ses boutons.",
+  "hi": "भेजा — खुराक का अलर्ट अभी और उसका फ़ॉलो-अप कुछ सेकंड में। उसके बटन देखने के लिए किसी एक को देर तक दबाएँ।",
+  "it": "Inviato: l'avviso della dose ora e il promemoria tra pochi secondi. Tieni premuto per vederne i pulsanti.",
+  "ja": "送信しました。服薬の通知が今、追いかけ通知が数秒後に届きます。長押しでボタンが表示されます。",
+  "pt": "Enviado — o alerta da dose agora e o lembrete em alguns segundos. Toque e segure um para ver os botões.",
+  "zh": "已发送——服药提醒马上到，跟进提醒几秒后到。长按可看到按钮。"
+ },
+ "Meeting notes": {
+  "de": "Besprechungsnotizen",
+  "es": "Notas de reunión",
+  "fr": "Notes de réunion",
+  "hi": "मीटिंग नोट्स",
+  "it": "Note della riunione",
+  "ja": "会議メモ",
+  "pt": "Notas da reunião",
+  "zh": "会议记录"
+ },
+ "It needs access to your photos to find things in them. Nothing is uploaded — it all stays on your phone.": {
+  "de": "Es braucht Zugriff auf deine Fotos, um darin zu suchen. Nichts wird hochgeladen – alles bleibt auf deinem Telefon.",
+  "es": "Necesita acceso a tus fotos para buscar en ellas. No se sube nada: todo se queda en tu teléfono.",
+  "fr": "Il doit accéder à vos photos pour y chercher. Rien n'est envoyé — tout reste sur votre téléphone.",
+  "hi": "इनमें खोजने के लिए आपकी फ़ोटो तक पहुँच चाहिए। कुछ भी अपलोड नहीं होता — सब आपके फ़ोन पर रहता है।",
+  "it": "Serve l'accesso alle foto per cercarci dentro. Non si carica nulla: tutto resta sul telefono.",
+  "ja": "写真の中を探すには写真へのアクセスが必要です。何もアップロードされず、すべて端末に残ります。",
+  "pt": "Precisa de acesso às suas fotos para procurar nelas. Nada é enviado — tudo fica no seu telefone.",
+  "zh": "需要访问你的照片才能在其中搜索。不会上传任何内容，全部保留在手机上。"
+ },
+ "Building your photo index…": {
+  "de": "Fotoindex wird erstellt …",
+  "es": "Creando el índice de fotos…",
+  "fr": "Création de l'index des photos…",
+  "hi": "फ़ोटो इंडेक्स बन रहा है…",
+  "it": "Creazione dell'indice delle foto…",
+  "ja": "写真のインデックスを作成中…",
+  "pt": "Criando o índice de fotos…",
+  "zh": "正在建立照片索引……"
+ },
+ "Shows ": {
+  "de": "Zeigt ",
+  "es": "Muestra ",
+  "fr": "Montre ",
+  "hi": "दिखाता है ",
+  "it": "Mostra ",
+  "ja": "写っているもの：",
+  "pt": "Mostra ",
+  "zh": "显示 "
+ },
+ "Tenzy couldn't read this menu clearly. Take the photo straight on, close enough to fill the screen, in good light — one page or column at a time works best.": {
+  "de": "Tenzy konnte diese Speisekarte nicht klar lesen. Fotografiere gerade von vorn, nah genug, um den Bildschirm zu füllen, bei gutem Licht – eine Seite oder Spalte auf einmal.",
+  "es": "Tenzy no pudo leer bien esta carta. Haz la foto de frente, lo bastante cerca para llenar la pantalla y con buena luz: una página o columna a la vez.",
+  "fr": "Tenzy n'a pas pu lire ce menu clairement. Prenez la photo bien de face, assez près pour remplir l'écran, avec une bonne lumière — une page ou une colonne à la fois.",
+  "hi": "Tenzy यह मेन्यू साफ़ नहीं पढ़ सका। सामने से, स्क्रीन भरने जितना पास और अच्छी रोशनी में फ़ोटो लें — एक बार में एक पेज या कॉलम।",
+  "it": "Tenzy non è riuscito a leggere bene questo menu. Scatta di fronte, abbastanza vicino da riempire lo schermo, con buona luce: una pagina o colonna alla volta.",
+  "ja": "メニューをうまく読めませんでした。正面から、画面いっぱいになる距離で、明るい場所で撮ってください。1ページか1列ずつ。",
+  "pt": "O Tenzy não conseguiu ler bem este cardápio. Fotografe de frente, perto o bastante para encher a tela, com boa luz — uma página ou coluna por vez.",
+  "zh": "Tenzy 没能看清这份菜单。请正对拍摄、靠近到占满屏幕、光线充足——一次拍一页或一栏。"
+ },
+ "Annotate a PDF": {
+  "de": "PDF kommentieren",
+  "es": "Anotar un PDF",
+  "fr": "Annoter un PDF",
+  "hi": "PDF पर टिप्पणी करें",
+  "it": "Annota un PDF",
+  "ja": "PDFに書き込む",
+  "pt": "Anotar um PDF",
+  "zh": "批注 PDF"
+ },
+ "Rendering pages…": {
+  "de": "Seiten werden gerendert …",
+  "es": "Generando páginas…",
+  "fr": "Rendu des pages…",
+  "hi": "पेज बनाए जा रहे हैं…",
+  "it": "Generazione delle pagine…",
+  "ja": "ページを描画中…",
+  "pt": "Gerando as páginas…",
+  "zh": "正在渲染页面……"
+ },
+ "Convert a PDF": {
+  "de": "PDF umwandeln",
+  "es": "Convertir un PDF",
+  "fr": "Convertir un PDF",
+  "hi": "PDF बदलें",
+  "it": "Converti un PDF",
+  "ja": "PDFを変換",
+  "pt": "Converter um PDF",
+  "zh": "转换 PDF"
+ },
+ "Reading the tables…": {
+  "de": "Tabellen werden gelesen …",
+  "es": "Leyendo las tablas…",
+  "fr": "Lecture des tableaux…",
+  "hi": "टेबल पढ़ी जा रही हैं…",
+  "it": "Lettura delle tabelle…",
+  "ja": "表を読み取り中…",
+  "pt": "Lendo as tabelas…",
+  "zh": "正在读取表格……"
+ },
+ "No table found on these pages.": {
+  "de": "Auf diesen Seiten wurde keine Tabelle gefunden.",
+  "es": "No se encontró ninguna tabla en estas páginas.",
+  "fr": "Aucun tableau trouvé sur ces pages.",
+  "hi": "इन पेजों पर कोई टेबल नहीं मिली।",
+  "it": "Nessuna tabella trovata in queste pagine.",
+  "ja": "これらのページに表は見つかりませんでした。",
+  "pt": "Nenhuma tabela encontrada nestas páginas.",
+  "zh": "这些页面中没有找到表格。"
+ },
+ "That PDF has no pages Tenzy can read.": {
+  "de": "Dieses PDF hat keine Seiten, die Tenzy lesen kann.",
+  "es": "Ese PDF no tiene páginas que Tenzy pueda leer.",
+  "fr": "Ce PDF n'a pas de pages lisibles par Tenzy.",
+  "hi": "उस PDF में ऐसे पेज नहीं जिन्हें Tenzy पढ़ सके।",
+  "it": "Quel PDF non ha pagine leggibili da Tenzy.",
+  "ja": "このPDFにはTenzyが読めるページがありません。",
+  "pt": "Esse PDF não tem páginas que o Tenzy consiga ler.",
+  "zh": "该 PDF 中没有 Tenzy 能读取的页面。"
+ },
+ "Couldn't render the pages.": {
+  "de": "Die Seiten ließen sich nicht rendern.",
+  "es": "No se pudieron generar las páginas.",
+  "fr": "Impossible d'afficher les pages.",
+  "hi": "पेज नहीं बन सके।",
+  "it": "Impossibile generare le pagine.",
+  "ja": "ページを描画できませんでした。",
+  "pt": "Não foi possível gerar as páginas.",
+  "zh": "无法渲染页面。"
+ },
+ "No readable text found in this PDF.": {
+  "de": "In diesem PDF wurde kein lesbarer Text gefunden.",
+  "es": "No se encontró texto legible en este PDF.",
+  "fr": "Aucun texte lisible trouvé dans ce PDF.",
+  "hi": "इस PDF में पढ़ने लायक टेक्स्ट नहीं मिला।",
+  "it": "Nessun testo leggibile trovato in questo PDF.",
+  "ja": "このPDFに読める文字はありませんでした。",
+  "pt": "Nenhum texto legível encontrado neste PDF.",
+  "zh": "此 PDF 中没有可读文字。"
+ },
+ "Add your details below first — they're kept only on this phone.": {
+  "de": "Trag zuerst unten deine Daten ein – sie bleiben nur auf diesem Telefon.",
+  "es": "Añade primero tus datos abajo: solo se guardan en este teléfono.",
+  "fr": "Ajoutez d'abord vos informations ci-dessous — elles restent sur ce téléphone.",
+  "hi": "पहले नीचे अपनी जानकारी जोड़ें — यह सिर्फ़ इसी फ़ोन पर रहती है।",
+  "it": "Aggiungi prima i tuoi dati qui sotto: restano solo su questo telefono.",
+  "ja": "先に下で自分の情報を入力してください。この端末にだけ保存されます。",
+  "pt": "Adicione primeiro seus dados abaixo — eles ficam só neste telefone.",
+  "zh": "请先在下方填写你的信息——仅保存在这部手机上。"
+ },
+ "No empty fields matched your details.": {
+  "de": "Keine leeren Felder passten zu deinen Daten.",
+  "es": "Ningún campo vacío coincide con tus datos.",
+  "fr": "Aucun champ vide ne correspond à vos informations.",
+  "hi": "कोई खाली फ़ील्ड आपकी जानकारी से मेल नहीं खाया।",
+  "it": "Nessun campo vuoto corrisponde ai tuoi dati.",
+  "ja": "あなたの情報に合う空欄はありませんでした。",
+  "pt": "Nenhum campo vazio corresponde aos seus dados.",
+  "zh": "没有与你的信息匹配的空白字段。"
+ },
+ "Fill a form": {
+  "de": "Formular ausfüllen",
+  "es": "Rellenar un formulario",
+  "fr": "Remplir un formulaire",
+  "hi": "फ़ॉर्म भरें",
+  "it": "Compila un modulo",
+  "ja": "フォームに記入",
+  "pt": "Preencher um formulário",
+  "zh": "填写表格"
+ },
+ "Organize PDF pages": {
+  "de": "PDF-Seiten ordnen",
+  "es": "Organizar páginas del PDF",
+  "fr": "Organiser les pages du PDF",
+  "hi": "PDF पेज व्यवस्थित करें",
+  "it": "Organizza le pagine del PDF",
+  "ja": "PDFのページを整理",
+  "pt": "Organizar páginas do PDF",
+  "zh": "整理 PDF 页面"
+ },
+ "Checking which pages are upside down…": {
+  "de": "Prüft, welche Seiten auf dem Kopf stehen …",
+  "es": "Comprobando qué páginas están al revés…",
+  "fr": "Recherche des pages à l'envers…",
+  "hi": "उल्टे पेज जाँचे जा रहे हैं…",
+  "it": "Controllo delle pagine capovolte…",
+  "ja": "逆さのページを確認中…",
+  "pt": "Verificando quais páginas estão de cabeça para baixo…",
+  "zh": "正在检查倒置的页面……"
+ },
+ "No upside-down pages found.": {
+  "de": "Keine Seiten auf dem Kopf gefunden.",
+  "es": "No se encontraron páginas al revés.",
+  "fr": "Aucune page à l'envers trouvée.",
+  "hi": "कोई उल्टा पेज नहीं मिला।",
+  "it": "Nessuna pagina capovolta trovata.",
+  "ja": "逆さのページはありませんでした。",
+  "pt": "Nenhuma página de cabeça para baixo encontrada.",
+  "zh": "未发现倒置页面。"
+ },
+ "Couldn't split the PDF — try again.": {
+  "de": "PDF ließ sich nicht teilen – versuch es erneut.",
+  "es": "No se pudo dividir el PDF: vuelve a intentarlo.",
+  "fr": "Impossible de scinder le PDF — réessayez.",
+  "hi": "PDF बाँटा नहीं जा सका — फिर कोशिश करें।",
+  "it": "Impossibile dividere il PDF: riprova.",
+  "ja": "PDFを分割できませんでした。もう一度お試しください。",
+  "pt": "Não foi possível dividir o PDF — tente de novo.",
+  "zh": "无法拆分 PDF，请重试。"
+ },
+ "Couldn't build the PDF — try again.": {
+  "de": "PDF ließ sich nicht erstellen – versuch es erneut.",
+  "es": "No se pudo crear el PDF: vuelve a intentarlo.",
+  "fr": "Impossible de créer le PDF — réessayez.",
+  "hi": "PDF नहीं बन सका — फिर कोशिश करें।",
+  "it": "Impossibile creare il PDF: riprova.",
+  "ja": "PDFを作れませんでした。もう一度お試しください。",
+  "pt": "Não foi possível criar o PDF — tente de novo.",
+  "zh": "无法生成 PDF，请重试。"
+ },
+ "Protect a PDF": {
+  "de": "PDF schützen",
+  "es": "Proteger un PDF",
+  "fr": "Protéger un PDF",
+  "hi": "PDF सुरक्षित करें",
+  "it": "Proteggi un PDF",
+  "ja": "PDFを保護",
+  "pt": "Proteger um PDF",
+  "zh": "保护 PDF"
+ },
+ "That password didn't open it — check it and try again.": {
+  "de": "Mit diesem Passwort ging es nicht auf – prüfe es und versuch es erneut.",
+  "es": "Esa contraseña no lo abrió: revísala y vuelve a intentarlo.",
+  "fr": "Ce mot de passe ne l'a pas ouvert — vérifiez-le et réessayez.",
+  "hi": "उस पासवर्ड से नहीं खुला — जाँचें और फिर कोशिश करें।",
+  "it": "Quella password non l'ha aperto: controllala e riprova.",
+  "ja": "そのパスワードでは開きませんでした。確認してもう一度どうぞ。",
+  "pt": "Essa senha não abriu — confira e tente de novo.",
+  "zh": "该密码无法打开——请检查后重试。"
+ },
+ "Still locked — try again.": {
+  "de": "Noch gesperrt – versuch es erneut.",
+  "es": "Sigue bloqueado: vuelve a intentarlo.",
+  "fr": "Toujours verrouillé — réessayez.",
+  "hi": "अभी भी लॉक है — फिर कोशिश करें।",
+  "it": "Ancora bloccato: riprova.",
+  "ja": "まだロックされています。もう一度お試しください。",
+  "pt": "Ainda bloqueado — tente de novo.",
+  "zh": "仍处于锁定状态，请重试。"
+ },
+ "The lock didn't take — try again.": {
+  "de": "Die Sperre hat nicht gegriffen – versuch es erneut.",
+  "es": "El bloqueo no se aplicó: vuelve a intentarlo.",
+  "fr": "Le verrou n'a pas pris — réessayez.",
+  "hi": "लॉक नहीं लगा — फिर कोशिश करें।",
+  "it": "Il blocco non è stato applicato: riprova.",
+  "ja": "ロックがかかりませんでした。もう一度お試しください。",
+  "pt": "O bloqueio não funcionou — tente de novo.",
+  "zh": "加锁未成功，请重试。"
+ },
+ "Redact a PDF": {
+  "de": "PDF schwärzen",
+  "es": "Tachar un PDF",
+  "fr": "Caviarder un PDF",
+  "hi": "PDF में जानकारी छिपाएँ",
+  "it": "Oscura un PDF",
+  "ja": "PDFを黒塗り",
+  "pt": "Ocultar dados de um PDF",
+  "zh": "涂黑 PDF"
+ },
+ "Nothing personal found — drag boxes over anything else you want gone.": {
+  "de": "Nichts Persönliches gefunden – zieh Kästen über alles, was sonst weg soll.",
+  "es": "No se encontró nada personal: arrastra recuadros sobre lo que quieras ocultar.",
+  "fr": "Rien de personnel trouvé — tracez des cadres sur ce que vous voulez masquer.",
+  "hi": "कुछ निजी नहीं मिला — जो छिपाना है उस पर बॉक्स खींचें।",
+  "it": "Niente di personale trovato: trascina riquadri su ciò che vuoi togliere.",
+  "ja": "個人情報は見つかりませんでした。消したい部分に枠をドラッグしてください。",
+  "pt": "Nada pessoal encontrado — arraste caixas sobre o que mais quiser ocultar.",
+  "zh": "未找到个人信息——在其他想去掉的内容上拖出方框。"
+ },
+ "Apple camera notes": {
+  "de": "Apple-Kamerahinweise",
+  "es": "Notas de la cámara de Apple",
+  "fr": "Notes de l'appareil photo Apple",
+  "hi": "Apple कैमरा नोट्स",
+  "it": "Note della fotocamera Apple",
+  "ja": "Appleカメラのメモ",
+  "pt": "Notas da câmera da Apple",
+  "zh": "Apple 相机说明"
+ },
+ "A whiteboard of to-do lists — ticked items come in as done": {
+  "de": "Ein Whiteboard mit To-do-Listen – Abgehaktes wird als erledigt übernommen",
+  "es": "Una pizarra con listas de tareas: lo tachado entra como hecho",
+  "fr": "Un tableau de listes de tâches — ce qui est coché arrive comme fait",
+  "hi": "टू-डू सूचियों वाला व्हाइटबोर्ड — टिक किए आइटम पूरे माने जाते हैं",
+  "it": "Una lavagna di liste di cose da fare: le voci spuntate arrivano come fatte",
+  "ja": "ToDoリストのホワイトボード。チェック済みは完了として取り込みます",
+  "pt": "Um quadro de listas de tarefas — itens marcados entram como feitos",
+  "zh": "写满待办清单的白板——勾掉的事项记为已完成"
+ },
+ "A wall calendar with notes and sticky notes — times become events": {
+  "de": "Ein Wandkalender mit Notizen und Haftnotizen – Uhrzeiten werden Termine",
+  "es": "Un calendario de pared con notas y pósits: las horas se convierten en eventos",
+  "fr": "Un calendrier mural avec notes et post-it — les heures deviennent des événements",
+  "hi": "नोट्स और स्टिकी नोट्स वाला दीवार कैलेंडर — समय इवेंट बन जाते हैं",
+  "it": "Un calendario da muro con note e post-it: gli orari diventano eventi",
+  "ja": "メモや付箋のある壁掛けカレンダー。時刻は予定になります",
+  "pt": "Um calendário de parede com notas e post-its — horários viram eventos",
+  "zh": "带便条和便利贴的挂历——时间会变成日程"
+ },
+ "A team or family week — who does what each day": {
+  "de": "Eine Team- oder Familienwoche – wer an welchem Tag was macht",
+  "es": "Una semana de equipo o familia: quién hace qué cada día",
+  "fr": "Une semaine d'équipe ou de famille — qui fait quoi chaque jour",
+  "hi": "टीम या परिवार का हफ़्ता — हर दिन कौन क्या करेगा",
+  "it": "Una settimana di squadra o di famiglia: chi fa cosa ogni giorno",
+  "ja": "チームや家族の1週間。誰が何曜日に何をするか",
+  "pt": "Uma semana da equipe ou da família — quem faz o quê em cada dia",
+  "zh": "团队或家庭的一周——每天谁做什么"
+ },
+ "A handwritten list on paper or the fridge": {
+  "de": "Eine handgeschriebene Liste auf Papier oder am Kühlschrank",
+  "es": "Una lista escrita a mano en papel o en la nevera",
+  "fr": "Une liste manuscrite sur papier ou sur le frigo",
+  "hi": "कागज़ या फ़्रिज पर हाथ से लिखी सूची",
+  "it": "Una lista scritta a mano su carta o sul frigo",
+  "ja": "紙や冷蔵庫の手書きリスト",
+  "pt": "Uma lista escrita à mão no papel ou na geladeira",
+  "zh": "写在纸上或冰箱上的手写清单"
  }
 }
