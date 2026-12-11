@@ -468,6 +468,9 @@ struct BuilderView: View {
     @State private var clipKind: String?
     @Environment(\.scenePhase) private var scenePhase
     @State private var ask = ""
+    /// What the matches are worked out from: the typed words once typing pauses (10 Dec, on Manan's iPhone: ranking
+    /// every tool on each key press made a fast typist's letters go missing — "next friday" came out "next frid").
+    @State private var askSettled = ""
     /// The ask box's mic: say what you want instead of typing it (on the phone only).
     @StateObject private var askVoice = SpeechStream()
     /// 5 Dec (Home froze in every test group, stack in sayField → canDictate): this made a speech recogniser, a slow
@@ -1635,7 +1638,7 @@ struct BuilderView: View {
     /// ranked by meaning (10 Dec, Manan: vague words and typos must still find the right tool; one list, no repeats,
     /// big enough to read).
     @ViewBuilder private var readyNow: some View {
-        let q = ask.trimmingCharacters(in: .whitespacesAndNewlines)
+        let q = ask.isEmpty ? "" : askSettled.trimmingCharacters(in: .whitespacesAndNewlines)
         if q.count >= 3, builtIn == nil, !planning {
             let named = ReadyNow.kinds(in: q)
             let flows = ChainSame.unique(mine + ChainTemplates.listed)
@@ -1826,6 +1829,12 @@ struct BuilderView: View {
         // When they stop talking: the "um"s, "uh"s and stumbles ("into, into") come out, so the request reads cleanly.
         .onChange(of: askVoice.running) { _, on in if !on { ask = SpeechStream.tidy(ask) } }
         .onDisappear { if askVoice.running { askVoice.stop() } }
+        // The matches under the line follow the words once typing pauses (the field itself is always on screen).
+        .task(id: ask) {
+            if ask.isEmpty { askSettled = ""; return }
+            try? await Task.sleep(nanoseconds: 220_000_000)
+            if !Task.isCancelled { askSettled = ask }
+        }
     }
 
     /// The ask box's mic: listening fills the box as you speak; Stop keeps what was said for Build.
