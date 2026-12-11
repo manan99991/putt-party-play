@@ -128,3 +128,89 @@ struct QuietCard: View {
         .accessibilityAddTraits(.isButton)
     }
 }
+
+/// Space FitSteps has left over under its content, for a view that can grow into it (Home's job grid).
+private struct FitSlackKey: EnvironmentKey { static let defaultValue: CGFloat = 0 }
+extension EnvironmentValues {
+    var fitSlack: CGFloat {
+        get { self[FitSlackKey.self] }
+        set { self[FitSlackKey.self] = newValue }
+    }
+}
+
+/// Home's jobs (11 Dec redesign): two columns of illustrated tiles. Any room left above the tab bar is shared out
+/// between the rows, so a tall phone gets bigger pictures instead of an empty strip at the bottom.
+struct MakeGrid: View {
+    let picks: [HomeStarters.Starter]
+    let rows: Int
+    var base: CGFloat = 126
+    var gap: CGFloat = 10
+    @Environment(\.fitSlack) private var slack
+    var body: some View {
+        let extra = min(110, max(0, slack) / CGFloat(max(1, rows)))
+        let h = base + extra
+        VStack(spacing: gap) {
+            ForEach(Array(stride(from: 0, to: picks.count, by: 2)), id: \.self) { i in
+                HStack(spacing: gap) {
+                    tile(picks[i], h)
+                    if i + 1 < picks.count { tile(picks[i + 1], h) } else { Color.clear.frame(maxWidth: .infinity, minHeight: h, maxHeight: h) }
+                }
+            }
+        }
+    }
+    private func tile(_ p: HomeStarters.Starter, _ h: CGFloat) -> some View {
+        Button { NotificationCenter.default.post(name: .openTool, object: p.id, userInfo: ["from": "builder"]) } label: {
+            MakeTile(id: p.id, title: p.title, line: p.line, icon: p.icon, hex: p.hex, height: h)
+        }
+        .buttonStyle(.plain).accessibilityIdentifier("try-\(p.id)")
+    }
+}
+
+/// One job on Home: its drawn picture, what it does in a few words, and a line on what you get.
+struct MakeTile: View {
+    let id: String
+    let title: String
+    let line: String
+    let icon: String
+    let hex: UInt32
+    var height: CGFloat = 126
+    var body: some View {
+        let tint = Color(hex: hex)
+        let art = min(120, max(46, height - 80))
+        VStack(alignment: .leading, spacing: 3) {
+            HStack(alignment: .top, spacing: 0) {
+                Group {
+                    if let pic = ToolArt.image(id) {
+                        Image(uiImage: pic).resizable().scaledToFit()
+                    } else {
+                        Image(systemName: icon).font(.system(size: art * 0.42, weight: .semibold)).foregroundStyle(tint)
+                            .frame(width: art, height: art).background(tint.opacity(0.14), in: RoundedRectangle(cornerRadius: art * 0.28, style: .continuous))
+                    }
+                }
+                .frame(width: art, height: art, alignment: .topLeading)
+                Spacer(minLength: 0)
+                Image(systemName: "arrow.up.right").font(.system(size: 11, weight: .bold)).foregroundStyle(tint)
+                    .frame(width: 24, height: 24).background(tint.opacity(0.14), in: Circle())
+            }
+            .accessibilityHidden(true)
+            Spacer(minLength: 0)
+            Text(L(title)).font(.system(size: 15, weight: .bold, design: .serif)).foregroundStyle(HandyColor.textPrimary)
+                .lineLimit(2).minimumScaleFactor(0.8).multilineTextAlignment(.leading)
+            Text(L(line)).font(.system(size: 11.5, weight: .medium)).foregroundStyle(HandyColor.textSecondary)
+                .lineLimit(1).minimumScaleFactor(0.8)
+        }
+        .padding(10)
+        .frame(maxWidth: .infinity, minHeight: height, maxHeight: height, alignment: .topLeading)
+        .background {
+            RoundedRectangle(cornerRadius: 20, style: .continuous).fill(HandyColor.surface)
+                .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .fill(LinearGradient(colors: [tint.opacity(0.16), tint.opacity(0.03)], startPoint: .topLeading, endPoint: .bottomTrailing)))
+        }
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(tint.opacity(0.2), lineWidth: 1))
+        .shadow(color: .black.opacity(0.05), radius: 8, y: 3)
+        .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("\(L(title)). \(L(line))"))
+        .accessibilityAddTraits(.isButton)
+    }
+}

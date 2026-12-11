@@ -71528,5 +71528,45 @@
   "ja": "レシート",
   "pt": "Um recibo",
   "zh": "一张收据"
+ },
+ "Make a sticker from a photo": {
+  "de": "Sticker aus einem Foto machen",
+  "es": "Crea un sticker con una foto",
+  "fr": "Créer un sticker à partir d'une photo",
+  "hi": "फ़ोटो से स्टिकर बनाएं",
+  "it": "Crea uno sticker da una foto",
+  "ja": "写真からステッカーを作る",
+  "pt": "Crie um sticker com uma foto",
+  "zh": "用照片做贴纸"
+ },
+ "Cut out anyone, send it anywhere": {
+  "de": "Jeden ausschneiden, überall senden",
+  "es": "Recorta a quien quieras y envíalo",
+  "fr": "Détourez qui vous voulez, envoyez-le partout",
+  "hi": "किसी को भी काटें, कहीं भी भेजें",
+  "it": "Ritaglia chiunque, mandalo ovunque",
+  "ja": "誰でも切り抜いて、どこへでも送れる",
+  "pt": "Recorte qualquer pessoa e envie",
+  "zh": "抠出任何人，随处发送"
+ },
+ "Make a meme in seconds": {
+  "de": "Ein Meme in Sekunden",
+  "es": "Haz un meme en segundos",
+  "fr": "Un mème en quelques secondes",
+  "hi": "सेकंडों में मीम बनाएं",
+  "it": "Crea un meme in pochi secondi",
+  "ja": "数秒でミームを作る",
+  "pt": "Faça um meme em segundos",
+  "zh": "几秒做出表情包"
+ },
+ "Your photo plus a punchline, ready to share": {
+  "de": "Dein Foto plus Pointe, fertig zum Teilen",
+  "es": "Tu foto con un remate, lista para compartir",
+  "fr": "Votre photo et une chute, prête à partager",
+  "hi": "आपकी फ़ोटो और एक पंचलाइन, शेयर के लिए तैयार",
+  "it": "La tua foto con una battuta, pronta da condividere",
+  "ja": "写真にひと言、すぐ共有",
+  "pt": "Sua foto com uma piada, pronta para compartilhar",
+  "zh": "照片配上笑点，马上分享"
  }
 }

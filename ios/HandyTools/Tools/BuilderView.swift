@@ -1025,7 +1025,7 @@ struct BuilderView: View {
         // One Home, never several drawn copies (4 Dec: ViewThatFits kept a hidden copy of every size, so a tap or the
         // keyboard could land on a copy that isn't on screen, and the say-it box lost focus when the keyboard switched sizes).
         return FitSteps(steps: [(1.1, false), (1.0, false), (0.94, false), (0.88, false), (0.82, false), (0.88, true), (0.8, true)],
-                        minScale: 0.7, resetKey: "\(ask.isEmpty)|\(shownCards.count)|\(ready.count)|\(builtIn != nil)|\(note ?? "")|\(canDictate)|\(quickAnswer != nil)") { k, compact in
+                        minScale: 0.7, resetKey: "\(ask.isEmpty)|\(shownCards.count)|\(ready.count)|\(builtIn != nil)|\(note ?? "")|\(canDictate)|\(quickAnswer != nil)", fill: true) { k, compact in
             pad(AnyView(homeFace(k, compact: compact)))
         }
         .frame(maxHeight: .infinity, alignment: .top)
@@ -1060,8 +1060,12 @@ struct BuilderView: View {
             if let r = ready.first, builtIn == nil { readyCard(r) }
             // 11 Dec, Manan's iPhone: with a For-you card up, the bottom fifth of a tall phone sat empty. Tall phones get
             // one more idea (FitSteps still shrinks Home if it wouldn't fit).
-            let ideas = compact ? (shownCards.isEmpty ? 2 : 1) : (shownCards.isEmpty ? 3 : (UIScreen.main.bounds.height >= 840 ? 3 : 2))
-            tryRow(k, count: max(1, ideas - (ready.isEmpty || builtIn != nil ? 0 : 1)))
+            // 11 Dec: the jobs are a two-column grid of illustrated tiles, and whatever room is left is handed to it, so
+            // Home is full to the tab bar on every phone. A card above (For you, Ready for you) takes a row on smaller phones.
+            let cardsUp = !shownCards.isEmpty || (!ready.isEmpty && builtIn == nil)
+            let tall = UIScreen.main.bounds.height >= 840
+            let rows = compact ? 1 : (cardsUp ? (tall ? 2 : 1) : (UIScreen.main.bounds.height >= 900 ? 3 : 2))
+            tryRow(k, rows: rows)
             NavigationLink(value: "smartruns") { QuietCard(running: autorunsOn) }
                 .task { autorunsOn = await AutorunCount.now() }
                 .buttonStyle(.plain).accessibilityIdentifier("home-autoruns")
@@ -1131,9 +1135,9 @@ struct BuilderView: View {
         }
     }
 
-    /// Try these right now: today's jobs as rich cards (a new set every day), and the way to every tool.
-    private func tryRow(_ k: CGFloat = 1, count: Int) -> some View {
-        let picks = HomeStarters.today(count: count, known: { id in TOOLS.contains { $0.id == id } })
+    /// Try these right now: today's jobs as an illustrated two-column grid (a new set every day), and the way to every tool.
+    private func tryRow(_ k: CGFloat = 1, rows: Int) -> some View {
+        let picks = HomeStarters.today(count: rows * 2, known: { id in TOOLS.contains { $0.id == id } })
         return VStack(alignment: .leading, spacing: HandySpacing.s8 * k) {
             HStack(alignment: .firstTextBaseline) {
                 Text(L("Try these right now")).font(.system(size: 21, weight: .bold, design: .serif)).foregroundStyle(HandyColor.textPrimary)
@@ -1148,14 +1152,7 @@ struct BuilderView: View {
                 }
                 .buttonStyle(.plain).accessibilityIdentifier("home-browse")
             }
-            VStack(spacing: 10 * k) {
-                ForEach(picks) { p in
-                    Button { NotificationCenter.default.post(name: .openTool, object: p.id, userInfo: ["from": "builder"]) } label: {
-                        TryCard(id: p.id, title: p.title, line: p.line, icon: p.icon, art: p.art, badge: p.badge, hex: p.hex, height: max(72, 86 * k))
-                    }
-                    .buttonStyle(.plain).accessibilityIdentifier("try-\(p.id)")
-                }
-            }
+            MakeGrid(picks: picks, rows: max(1, (picks.count + 1) / 2), base: max(112, 126 * k), gap: 10 * k)
         }
     }
 
@@ -4431,6 +4428,9 @@ struct FitSteps<Content: View>: View {
     let minScale: CGFloat
     /// When this changes (new content above the fold), sizing starts again from the roomiest step.
     var resetKey = ""
+    /// When true and the roomiest step still leaves space at the bottom, that space is handed to the content (through
+    /// `\.fitSlack`) so nothing sits blank under it (Manan, 11 Dec: "there is some space at the bottom… no blank space").
+    var fill = false
     @ViewBuilder var content: (CGFloat, Bool) -> Content
     @State private var step = 0
     @State private var natural: CGFloat = 0
@@ -4439,12 +4439,15 @@ struct FitSteps<Content: View>: View {
     @State private var scale: CGFloat?
     @State private var regrow = 0
     @State private var refits = 0
+    @State private var slack: CGFloat = 0
+    @State private var slackTries = 0
     var body: some View {
         GeometryReader { g in
             let i = min(step, steps.count - 1)
             let s = scale ?? 1
             ScrollView(.vertical, showsIndicators: false) {
                 content(steps[i].0, steps[i].1)
+                    .environment(\.fitSlack, slack)
                     .frame(width: g.size.width / s)
                     .fixedSize(horizontal: false, vertical: true)
                     .background(GeometryReader { Color.clear.preference(key: ShrinkHeightKey.self, value: $0.size.height) })
@@ -4467,6 +4470,8 @@ struct FitSteps<Content: View>: View {
                 // natural 757 in 725 of room, still on the first step, because the height it saw was stale and settle
                 // did nothing), and nothing else came along to make it step down.
                 let roomNow = room > 0 ? room : g.size.height
+                // The filled space made it too tall (something arrived late): give the space back, then fit as usual.
+                if slack > 0, natural > roomNow + 1 { slack = 0; return }
                 // Content that grew after the scale was set (a card or the mic arriving late) would leave Home a few
                 // points too tall and scrolling: measure again at scale 1, a bounded number of times so it can't cycle.
                 if let sc = scale, natural * sc > roomNow + 1, sc > minScale, refits < 6 {
@@ -4488,6 +4493,9 @@ struct FitSteps<Content: View>: View {
                         try? await Task.sleep(for: .milliseconds(200))
                         if mine == regrow { restart() }
                     }
+                } else if slack > 0 {
+                    // Less room (the keyboard came up): give the filled space back first; the new height then fits as usual.
+                    slack = 0; slackTries = 0
                 } else {
                     // Less room at the last step: work the scale out again now. (5 Dec: it used to drop the scale and wait
                     // for a re-measure that never came when nothing rewrapped, so Home sat 6 pt too tall and scrolled.)
@@ -4507,9 +4515,14 @@ struct FitSteps<Content: View>: View {
             }
         }
     }
-    private func restart() { step = 0; scale = nil; refits = 0 }
+    private func restart() { step = 0; scale = nil; refits = 0; slack = 0; slackTries = 0 }
     private func settle(_ r: CGFloat) {
         guard natural > 0, r > 0 else { return }
+        // Fits at the roomiest step with space to spare: fill it (a bounded number of times, so it can't cycle).
+        if fill, step == 0, slackTries < 3, natural + 12 < r {
+            slackTries += 1; slack += r - natural - 6
+            return
+        }
         if step < steps.count - 1 {
             if natural > r + 1 { step += 1 }
             return

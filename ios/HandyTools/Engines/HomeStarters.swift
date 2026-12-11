@@ -28,6 +28,8 @@ enum HomeStarters {
         Starter(id: "shield", title: "Is this message a scam?", line: "Paste a text or link, know if it's safe", icon: "shield.lefthalf.filled", art: "message.fill", badge: "exclamationmark.shield.fill", hex: 0xEF4444),
         Starter(id: "memory", title: "Find any photo", line: "Describe it: \u{201C}dog on the beach\u{201D}", icon: "magnifyingglass", art: "photo.on.rectangle", badge: "sparkle.magnifyingglass", hex: 0x14B8A6),
         Starter(id: "identify", title: "What is this?", line: "Point at a plant, bug or thing to find out", icon: "viewfinder", art: "leaf.fill", badge: "questionmark.circle.fill", hex: 0x22C55E),
+        Starter(id: "sticker", title: "Make a sticker from a photo", line: "Cut out anyone, send it anywhere", icon: "scissors", art: "person.crop.circle.fill", badge: "sparkles", hex: 0xF97316),
+        Starter(id: "meme", title: "Make a meme in seconds", line: "Your photo plus a punchline, ready to share", icon: "face.smiling.inverse", art: "photo.fill", badge: "text.bubble.fill", hex: 0xEAB308),
         Starter(id: "contacts", title: "Back up your contacts", line: "One file with everyone, kept safe", icon: "person.2.fill", art: "person.crop.rectangle.stack.fill", badge: "checkmark.shield.fill", hex: 0x0EA5E9),
     ]
 
