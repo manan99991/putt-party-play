@@ -62,12 +62,13 @@ jobs:
             -only-testing:HandyToolsTests -only-testing:HandyToolsUITests/ToolSmokeTests \
             2>&1 | tee build.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)|BUILD" || true
           # Surface compile errors + failing tests as check annotations (readable via the API even when log downloads are blocked).
-          grep -E "error:|Test Case .*failed|failed - |exceeded|timed out" build.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
+          # Only real failures: app log lines also contain "error:" (Photos, model catalog) and once filled all 20 slots.
+          grep -E "\.swift:[0-9]+:[0-9]*:? error:|error: -\[|Test Case .*failed|exceeded|timed out" build.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
           grep -q "TEST SUCCEEDED" build.log
       - name: Publish build log
         if: always()
         working-directory: .
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
-          { echo "== setup.log"; cat ios/setup.log 2>/dev/null; echo "== build.log (errors)"; grep -E "error:|warning:.*unused|BUILD|\*\*" ios/build.log 2>/dev/null | head -200; echo "== tests (last 80; the final 'started' with no result is the one that hung)"; grep -E "Test Case|Executed|exceeded|timed out|Restarting after|SMOKE\\|" ios/build.log 2>/dev/null | tail -80; } > ios-check.log
+          { echo "== setup.log"; cat ios/setup.log 2>/dev/null; echo "== build.log (errors)"; grep -E "error:|warning:.*unused|BUILD|\*\*" ios/build.log 2>/dev/null | head -200; echo "== every failure ($(grep -cE "Test Case .*passed" ios/build.log 2>/dev/null) passed)"; grep -E "\.swift:[0-9]+:[0-9]*:? error:|error: -\[|Test Case .*failed|with [1-9][0-9]* failures?|\*\* (TEST|BUILD)" ios/build.log 2>/dev/null | sort -u | head -60; echo "== tests (last 80; the final 'started' with no result is the one that hung)"; grep -E "Test Case|Executed|exceeded|timed out|Restarting after|SMOKE\\|" ios/build.log 2>/dev/null | tail -80; } > ios-check.log
           bash .github/publish-log.sh ios-check ios-check.log || true
