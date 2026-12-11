@@ -206,7 +206,7 @@ struct GuideView: View {
         let look = HeldFacts.symbol(given.payload)
         let canOpen = !isPhoto && given.payload.kind != .text
         return HeldFileCard(thumb: isPhoto ? previews.thumbs.first : nil, symbol: look.0, tint: look.1,
-                            title: given.name ?? L(given.label), meta: HeldFacts.meta(given.payload, count: given.count),
+                            title: given.name ?? (isPhoto ? clues.flatMap { Guide.caption($0) }.map { L($0) } : nil) ?? L(given.label), meta: HeldFacts.meta(given.payload, count: given.count),
                             extra: given.count - 1,
                             onOpen: canOpen ? {
                                 if let url = ToolHandoff.fileURL(given.payload, name: "File") { FileOpenInbox.shared.receive(url); path.append(.tool("fileviewer")) }

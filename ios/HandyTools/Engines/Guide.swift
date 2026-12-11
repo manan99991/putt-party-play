@@ -45,6 +45,8 @@ enum Guide {
         var hasLocation = false
         /// What Vision sees in it (plant, dog, document, food…), lowercased.
         var labels: [String] = []
+        /// How bright it is on average, 0 (black) … 1 (white). nil when it wasn't measured.
+        var light: Double? = nil
     }
 
     // MARK: goals
@@ -52,6 +54,7 @@ enum Guide {
     static func goal(_ id: String, count: Int = 1) -> Goal {
         switch id {
         case "together": return Goal(id: id, title: "Put them together", line: count > 1 ? "A collage, a video or one PDF of all \(count)" : "A collage, a video or one PDF", icon: "square.grid.2x2.fill")
+        case "better":   return Goal(id: id, title: "Make it look better", line: "Brighter, sharper, a new background, a neat crop", icon: "wand.and.stars")
         case "fun":      return Goal(id: id, title: "Have fun with it", line: "Stickers, comics, emoji faces, memes", icon: "face.smiling.inverse")
         case "share":    return Goal(id: id, title: "Send it", line: "Smaller, private, the right format", icon: "paperplane.fill")
         case "read":     return Goal(id: id, title: "Read it", line: "Get the words, translate, hear it", icon: "text.viewfinder")
@@ -72,7 +75,7 @@ enum Guide {
     /// The goals for this kind of thing, in the order they're shown. "Something else" is added only if it has anything.
     static func goalIDs(for kind: ChainKind, count: Int) -> [String] {
         switch kind {
-        case .image, .photoFile: return count > 1 ? ["together", "fun", "share", "doc", "read", "save"] : ["fun", "share", "read", "save", "doc", "together"]
+        case .image, .photoFile: return count > 1 ? ["together", "better", "fun", "share", "doc", "read", "save"] : ["better", "fun", "share", "read", "save", "doc", "together"]
         case .video: return ["share", "clip", "sound", "words"]
         case .pdf: return ["sign", "share", "pages", "read"]
         case .audio: return ["words", "voice", "share", "edit"]
@@ -120,7 +123,8 @@ enum Guide {
             case .cutout, .sticker, .emojiFaces, .meme, .emojiMosaic, .artFilter: return "fun"
             case .readText, .translate, .readAloud, .describe, .identify, .readCode, .summarize, .rewrite, .pdfText: return "read"
             case .pullReceipt, .expenseRow, .businessCard, .calendarEvent, .addToList, .returnBy, .pullDetails, .makeTable, .actionItems: return "save"
-            case .photoPdf, .stamp, .enhance, .textPdf: return "doc"
+            case .enhance: return "better"
+            case .photoPdf, .stamp, .textPdf: return "doc"
             default: return "more"
             }
         case .file: return "more"
@@ -136,7 +140,7 @@ enum Guide {
         }
         let rank: [String] = {
             switch start {
-            case .image: return ["save", "doc", "fun", "read", "share"]
+            case .image: return ["save", "doc", "fun", "read", "share", "better"]
             case .video: return ["words", "clip", "share"]
             case .pdf: return ["sign", "pages", "read", "share"]
             case .audio: return ["voice", "words"]
@@ -187,7 +191,7 @@ enum Guide {
         case "audiomix": return "edit"
         case "audiotags": return kind == .audio ? "edit" : "more"
         case "audioclean", "audioedit": return "edit"
-        case "studio": return "share"
+        case "studio": return kind == .image || kind == .photoFile ? "better" : "share"
         case "zipmaker": return kind == .file ? "more" : "share"
         default: return "more"
         }
@@ -257,7 +261,10 @@ enum Guide {
         }
         if c.hasLocation { return Guess(goal: "share", why: "It carries where it was taken — clear it before you share", tool: "scrub") }
         if c.faces > 0 { return Guess(goal: "fun", why: c.faces == 1 ? "There's someone in it" : "There are \(c.faces) people in it", tool: "sticker") }
-        return Guess(goal: "share", why: "Ready to send", tool: "fitit")
+        // 10 Dec, Manan's iPhone: a dim food photo was offered "Fit Under a Limit — Ready to send" first. A plain photo
+        // most often wants to look its best.
+        if let l = c.light, l < 0.33 { return Guess(goal: "better", why: "It's on the dark side — brighten it", tool: "studio") }
+        return Guess(goal: "better", why: "Make it look its best", tool: "studio")
     }
 
     /// The option to put in the "Suggested" card: the one that answers the guess most directly, else the goal's first.
@@ -279,6 +286,7 @@ enum Guide {
     static func tint(_ goal: String) -> Color {
         switch goal {
         case "together": return Color(hex: 0x6366F1)
+        case "better": return Color(hex: 0x14B8A6)
         case "fun", "voice", "clip": return Color(hex: 0xEAB308)
         case "share", "edit": return Color(hex: 0x10B981)
         case "read", "words": return Color(hex: 0x3B82F6)
@@ -399,11 +407,35 @@ enum Guide {
             let kinds = VNClassifyImageRequest()
             let h = VNImageRequestHandler(cgImage: cg, orientation: .up)
             for r in [faces, text, codes, kinds] as [VNRequest] { try? h.perform([r]) }   // each on its own: one failing model must not blank the rest
-            c.labels = (kinds.results ?? []).filter { $0.confidence > 0.3 }.prefix(10).map { $0.identifier.lowercased().replacingOccurrences(of: "_", with: " ") }
+            c.light = averageLight(cg)
+            c.labels = (kinds.results ?? []).filter { $0.confidence > 0.2 }.prefix(12).map { $0.identifier.lowercased().replacingOccurrences(of: "_", with: " ") }
             c.faces = faces.results?.count ?? 0
             c.text = (text.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
             c.barcode = !(codes.results ?? []).isEmpty
             return c
         }.value
+    }
+
+    /// Average brightness of a picture, 0…1, from a 16×16 grey copy.
+    static func averageLight(_ cg: CGImage) -> Double? {
+        let n = 16
+        var px = [UInt8](repeating: 0, count: n * n)
+        guard let ctx = CGContext(data: &px, width: n, height: n, bitsPerComponent: 8, bytesPerRow: n,
+                                  space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return nil }
+        ctx.interpolationQuality = .low
+        ctx.draw(cg, in: CGRect(x: 0, y: 0, width: n, height: n))
+        return Double(px.reduce(0) { $0 + Int($1) }) / Double(n * n * 255)
+    }
+
+    /// A few words for the top of the page: what Tenzy sees in the photo ("Food", "A dog"), nil when unsure.
+    static func caption(_ c: Clues) -> String? {
+        guard c.count == 1 else { return nil }
+        let names: [(String, String)] = [("food", "Food"), ("dish", "Food"), ("dog", "A dog"), ("cat", "A cat"), ("bird", "A bird"), ("flower", "A flower"),
+                                         ("plant", "A plant"), ("tree", "A tree"), ("car", "A car"), ("building", "A building"), ("beach", "The beach"),
+                                         ("mountain", "Mountains"), ("sky", "The sky"), ("document", "A document"), ("screenshot", "A screenshot")]
+        if c.faces == 1 { return "A person" }
+        if c.faces > 1 { return "People" }
+        for l in c.labels { if let hit = names.first(where: { l.contains($0.0) }) { return hit.1 } }
+        return nil
     }
 }

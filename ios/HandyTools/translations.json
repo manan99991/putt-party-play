@@ -65888,5 +65888,195 @@
   "ja": "枚のシート",
   "pt": "planilha",
   "zh": "张表"
+ },
+ "Make it look better": {
+  "de": "Schöner machen",
+  "es": "Mejorar su aspecto",
+  "fr": "L'embellir",
+  "hi": "इसे बेहतर दिखाएँ",
+  "it": "Rendila più bella",
+  "ja": "きれいに仕上げる",
+  "pt": "Deixar mais bonita",
+  "zh": "让它更好看"
+ },
+ "Brighter, sharper, a new background, a neat crop": {
+  "de": "Heller, schärfer, neuer Hintergrund, sauberer Zuschnitt",
+  "es": "Más luz, más nitidez, un fondo nuevo, un buen recorte",
+  "fr": "Plus lumineuse, plus nette, un nouveau fond, un recadrage soigné",
+  "hi": "ज़्यादा रोशन, ज़्यादा साफ़, नया बैकग्राउंड, सुघड़ क्रॉप",
+  "it": "Più luminosa, più nitida, un nuovo sfondo, un ritaglio pulito",
+  "ja": "明るく、くっきり、背景を変えて、きれいにトリミング",
+  "pt": "Mais clara, mais nítida, fundo novo, corte caprichado",
+  "zh": "更亮、更清晰、换背景、裁得更整齐"
+ },
+ "It's on the dark side — brighten it": {
+  "de": "Es ist eher dunkel – hell es auf",
+  "es": "Está algo oscura: dale luz",
+  "fr": "Elle est un peu sombre — éclaircissez-la",
+  "hi": "यह थोड़ी अंधेरी है — इसे रोशन करें",
+  "it": "È un po' scura: schiariscila",
+  "ja": "少し暗めです。明るくしましょう",
+  "pt": "Está meio escura — clareie",
+  "zh": "有点暗——调亮一些"
+ },
+ "Make it look its best": {
+  "de": "Hol das Beste heraus",
+  "es": "Que se vea lo mejor posible",
+  "fr": "Montrez-la sous son meilleur jour",
+  "hi": "इसे सबसे अच्छा दिखाएँ",
+  "it": "Falla rendere al meglio",
+  "ja": "いちばんきれいに",
+  "pt": "Deixe-a no seu melhor",
+  "zh": "让它呈现最佳效果"
+ },
+ "Food": {
+  "de": "Essen",
+  "es": "Comida",
+  "fr": "Plat",
+  "hi": "खाना",
+  "it": "Cibo",
+  "ja": "料理",
+  "pt": "Comida",
+  "zh": "美食"
+ },
+ "A dog": {
+  "de": "Ein Hund",
+  "es": "Un perro",
+  "fr": "Un chien",
+  "hi": "एक कुत्ता",
+  "it": "Un cane",
+  "ja": "犬",
+  "pt": "Um cachorro",
+  "zh": "一只狗"
+ },
+ "A cat": {
+  "de": "Eine Katze",
+  "es": "Un gato",
+  "fr": "Un chat",
+  "hi": "एक बिल्ली",
+  "it": "Un gatto",
+  "ja": "猫",
+  "pt": "Um gato",
+  "zh": "一只猫"
+ },
+ "A bird": {
+  "de": "Ein Vogel",
+  "es": "Un pájaro",
+  "fr": "Un oiseau",
+  "hi": "एक पक्षी",
+  "it": "Un uccello",
+  "ja": "鳥",
+  "pt": "Um pássaro",
+  "zh": "一只鸟"
+ },
+ "A flower": {
+  "de": "Eine Blume",
+  "es": "Una flor",
+  "fr": "Une fleur",
+  "hi": "एक फूल",
+  "it": "Un fiore",
+  "ja": "花",
+  "pt": "Uma flor",
+  "zh": "一朵花"
+ },
+ "A plant": {
+  "de": "Eine Pflanze",
+  "es": "Una planta",
+  "fr": "Une plante",
+  "hi": "एक पौधा",
+  "it": "Una pianta",
+  "ja": "植物",
+  "pt": "Uma planta",
+  "zh": "一株植物"
+ },
+ "A tree": {
+  "de": "Ein Baum",
+  "es": "Un árbol",
+  "fr": "Un arbre",
+  "hi": "एक पेड़",
+  "it": "Un albero",
+  "ja": "木",
+  "pt": "Uma árvore",
+  "zh": "一棵树"
+ },
+ "A car": {
+  "de": "Ein Auto",
+  "es": "Un coche",
+  "fr": "Une voiture",
+  "hi": "एक कार",
+  "it": "Un'auto",
+  "ja": "車",
+  "pt": "Um carro",
+  "zh": "一辆车"
+ },
+ "A building": {
+  "de": "Ein Gebäude",
+  "es": "Un edificio",
+  "fr": "Un bâtiment",
+  "hi": "एक इमारत",
+  "it": "Un edificio",
+  "ja": "建物",
+  "pt": "Um prédio",
+  "zh": "一栋建筑"
+ },
+ "The beach": {
+  "de": "Der Strand",
+  "es": "La playa",
+  "fr": "La plage",
+  "hi": "समुद्र तट",
+  "it": "La spiaggia",
+  "ja": "ビーチ",
+  "pt": "A praia",
+  "zh": "海滩"
+ },
+ "Mountains": {
+  "de": "Berge",
+  "es": "Montañas",
+  "fr": "Montagnes",
+  "hi": "पहाड़",
+  "it": "Montagne",
+  "ja": "山",
+  "pt": "Montanhas",
+  "zh": "山景"
+ },
+ "The sky": {
+  "de": "Der Himmel",
+  "es": "El cielo",
+  "fr": "Le ciel",
+  "hi": "आसमान",
+  "it": "Il cielo",
+  "ja": "空",
+  "pt": "O céu",
+  "zh": "天空"
+ },
+ "A document": {
+  "de": "Ein Dokument",
+  "es": "Un documento",
+  "fr": "Un document",
+  "hi": "एक दस्तावेज़",
+  "it": "Un documento",
+  "ja": "書類",
+  "pt": "Um documento",
+  "zh": "一份文件"
+ },
+ "A screenshot": {
+  "de": "Ein Screenshot",
+  "es": "Una captura",
+  "fr": "Une capture d'écran",
+  "hi": "एक स्क्रीनशॉट",
+  "it": "Uno screenshot",
+  "ja": "スクリーンショット",
+  "pt": "Uma captura de tela",
+  "zh": "一张截图"
+ },
+ "A person": {
+  "de": "Eine Person",
+  "es": "Una persona",
+  "fr": "Une personne",
+  "hi": "एक व्यक्ति",
+  "it": "Una persona",
+  "ja": "人物",
+  "pt": "Uma pessoa",
+  "zh": "一个人"
  }
 }

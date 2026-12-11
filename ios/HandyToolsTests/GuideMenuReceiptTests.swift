@@ -220,7 +220,10 @@ final class GuideMenuReceiptTests: XCTestCase {
         XCTAssertEqual(Guide.guess(.init(text: "Priya Natarajan\npriya@lumen.com\n+1 415 555 0142"), kind: .image)?.tool, "cards")
         XCTAssertEqual(Guide.guess(.init(faces: 2), kind: .image)?.goal, "fun")
         XCTAssertEqual(Guide.guess(.init(barcode: true), kind: .image)?.block, .readCode)
-        XCTAssertEqual(Guide.guess(.init(), kind: .image)?.goal, "share")
+        XCTAssertEqual(Guide.guess(.init(), kind: .image)?.goal, "better")
+        XCTAssertEqual(Guide.guess(.init(light: 0.2), kind: .image)?.why, "It's on the dark side — brighten it")
+        XCTAssertEqual(Guide.goal(ofTool: "studio", kind: .image, count: 1), "better")
+        XCTAssertEqual(Guide.caption(.init(labels: ["seafood", "food"])), "Food")
         XCTAssertNil(Guide.guess(.init(), kind: .pdf))
     }
 
