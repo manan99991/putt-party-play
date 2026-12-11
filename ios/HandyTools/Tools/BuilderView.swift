@@ -3781,6 +3781,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
         if !b.isDisjoint(with: [.emojiFaces, .hideSensitive]) { return .people }
         if b.contains(.photoPdf) { return .document }
         if chain.name.lowercased().contains("screenshot") { return .screenshot }   // "Email today's screenshots…": today's first
+        if BuilderView.pictureOnly(chain) { return .photo }   // photos you took, screenshots left out
         return .any
     }
 
