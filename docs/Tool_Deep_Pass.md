@@ -30,3 +30,5 @@ speed, and what a best-in-class app does that Tenzy doesn't. "Built" = in code o
 | Today's paper (autorun) | menu photos | yes | title "+E# (Chinese Food)" | misread marks dropped |
 | Search My Photos | 9,543 indexed photos | weak | every chip 99+; "Recipe" answered a code; beach → "seat" | whole words, kind detectors, value-only answers, label words |
 | Put me in / Make a meme | — | — | no tool art | art added |
+| File options · screenshot | fake "Apple Pay, call this number" screenshot | no | offered "Scan papers into clean PDFs"; header "A photo"; Read it had no plain "copy the words" | screenshots recognised, scam signs → Scam Check first, Copy / Hear the words flows |
+| Scam Check | same screenshot | yes — 100 "Likely a scam", callback-scam advice, 7726 / FTC | verdict four screens down under the OCR dump; AI note "…scam. it claims"; no handoff from Home | capped text box, one-tap Newest screenshot, handoff, sentence case |
