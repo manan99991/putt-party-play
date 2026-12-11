@@ -70908,5 +70908,215 @@
   "ja": "新しい写真から表示（スクリーンショットは除く）。",
   "pt": "Suas fotos mais recentes primeiro — sem capturas de tela.",
   "zh": "最新照片优先——不含截图。"
+ },
+ "Good boy!": {
+  "de": "Braver Junge!",
+  "es": "¡Buen chico!",
+  "fr": "Bon chien !",
+  "hi": "शाबाश!",
+  "it": "Bravo!",
+  "ja": "いい子！",
+  "pt": "Bom garoto!",
+  "zh": "好狗狗！"
+ },
+ "Walkies?": {
+  "de": "Gassi?",
+  "es": "¿Paseo?",
+  "fr": "Promenade ?",
+  "hi": "घूमने चलें?",
+  "it": "Passeggiata?",
+  "ja": "お散歩？",
+  "pt": "Passear?",
+  "zh": "去散步？"
+ },
+ "Treat please": {
+  "de": "Leckerli bitte",
+  "es": "Un premio, porfa",
+  "fr": "Une friandise ?",
+  "hi": "ट्रीट प्लीज़",
+  "it": "Un premio?",
+  "ja": "おやつちょうだい",
+  "pt": "Petisco, por favor",
+  "zh": "给点零食"
+ },
+ "Best friend": {
+  "de": "Bester Freund",
+  "es": "Mejor amigo",
+  "fr": "Meilleur ami",
+  "hi": "सबसे अच्छा दोस्त",
+  "it": "Migliore amico",
+  "ja": "親友",
+  "pt": "Melhor amigo",
+  "zh": "好朋友"
+ },
+ "Nope.": {
+  "de": "Nö.",
+  "es": "No.",
+  "fr": "Non.",
+  "hi": "ना।",
+  "it": "No.",
+  "ja": "ムリ。",
+  "pt": "Não.",
+  "zh": "不要。"
+ },
+ "Feed me": {
+  "de": "Füttere mich",
+  "es": "Dame de comer",
+  "fr": "Nourris-moi",
+  "hi": "खाना दो",
+  "it": "Dammi da mangiare",
+  "ja": "ごはんちょうだい",
+  "pt": "Me alimenta",
+  "zh": "喂我"
+ },
+ "Not today": {
+  "de": "Heute nicht",
+  "es": "Hoy no",
+  "fr": "Pas aujourd'hui",
+  "hi": "आज नहीं",
+  "it": "Oggi no",
+  "ja": "今日はムリ",
+  "pt": "Hoje não",
+  "zh": "今天不行"
+ },
+ "Purrfect": {
+  "de": "Schnurrfekt",
+  "es": "Purrfecto",
+  "fr": "Ronron-parfait",
+  "hi": "एकदम सही",
+  "it": "Fusa-perfetto",
+  "ja": "ニャイス",
+  "pt": "Ronronfeito",
+  "zh": "喵极了"
+ },
+ "Yum!": {
+  "de": "Lecker!",
+  "es": "¡Ñam!",
+  "fr": "Miam !",
+  "hi": "वाह, स्वादिष्ट!",
+  "it": "Gnam!",
+  "ja": "おいしい！",
+  "pt": "Delícia!",
+  "zh": "好吃！"
+ },
+ "Dinner's ready": {
+  "de": "Essen ist fertig",
+  "es": "La cena está lista",
+  "fr": "À table !",
+  "hi": "खाना तैयार है",
+  "it": "La cena è pronta",
+  "ja": "ごはんできたよ",
+  "pt": "O jantar está pronto",
+  "zh": "开饭啦"
+ },
+ "Chef's kiss": {
+  "de": "Ein Gedicht",
+  "es": "De chef",
+  "fr": "Le top",
+  "hi": "लाजवाब",
+  "it": "Da chef",
+  "ja": "最高",
+  "pt": "Perfeito",
+  "zh": "绝了"
+ },
+ "Wish you were here": {
+  "de": "Wärst du hier",
+  "es": "Ojalá estuvieras aquí",
+  "fr": "J'aimerais que tu sois là",
+  "hi": "काश तुम यहाँ होते",
+  "it": "Vorrei fossi qui",
+  "ja": "一緒にいたかった",
+  "pt": "Queria você aqui",
+  "zh": "真希望你也在"
+ },
+ "Happy place": {
+  "de": "Lieblingsort",
+  "es": "Mi lugar feliz",
+  "fr": "Mon endroit préféré",
+  "hi": "मेरी पसंदीदा जगह",
+  "it": "Il mio posto felice",
+  "ja": "お気に入りの場所",
+  "pt": "Meu lugar feliz",
+  "zh": "快乐的地方"
+ },
+ "Wow": {
+  "de": "Wow",
+  "es": "Guau",
+  "fr": "Waouh",
+  "hi": "वाह",
+  "it": "Wow",
+  "ja": "すごい",
+  "pt": "Uau",
+  "zh": "哇"
+ },
+ "Squad": {
+  "de": "Crew",
+  "es": "La pandilla",
+  "fr": "La bande",
+  "hi": "हमारी टोली",
+  "it": "La squadra",
+  "ja": "いつメン",
+  "pt": "A turma",
+  "zh": "好友团"
+ },
+ "Miss you all": {
+  "de": "Vermisse euch",
+  "es": "Os echo de menos",
+  "fr": "Vous me manquez",
+  "hi": "सबकी याद आती है",
+  "it": "Mi mancate",
+  "ja": "みんなに会いたい",
+  "pt": "Saudades de vocês",
+  "zh": "想你们"
+ },
+ "Yay!": {
+  "de": "Juhu!",
+  "es": "¡Bien!",
+  "fr": "Youpi !",
+  "hi": "याय!",
+  "it": "Evviva!",
+  "ja": "やったー！",
+  "pt": "Eba!",
+  "zh": "耶！"
+ },
+ "Love you": {
+  "de": "Hab dich lieb",
+  "es": "Te quiero",
+  "fr": "Je t'aime",
+  "hi": "लव यू",
+  "it": "Ti voglio bene",
+  "ja": "大好き",
+  "pt": "Te amo",
+  "zh": "爱你"
+ },
+ "On my way": {
+  "de": "Bin unterwegs",
+  "es": "Voy de camino",
+  "fr": "J'arrive",
+  "hi": "रास्ते में हूँ",
+  "it": "Sto arrivando",
+  "ja": "今向かってる",
+  "pt": "Tô chegando",
+  "zh": "在路上了"
+ },
+ "Thank you!": {
+  "de": "Danke!",
+  "es": "¡Gracias!",
+  "fr": "Merci !",
+  "hi": "धन्यवाद!",
+  "it": "Grazie!",
+  "ja": "ありがとう！",
+  "pt": "Obrigado!",
+  "zh": "谢谢！"
+ },
+ "Miss you": {
+  "de": "Vermisse dich",
+  "es": "Te echo de menos",
+  "fr": "Tu me manques",
+  "hi": "तुम्हारी याद आती है",
+  "it": "Mi manchi",
+  "ja": "会いたい",
+  "pt": "Saudade",
+  "zh": "想你"
  }
 }

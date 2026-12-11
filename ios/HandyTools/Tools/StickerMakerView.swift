@@ -2,6 +2,7 @@ import SwiftUI
 import PhotosUI
 import Photos
 import UniformTypeIdentifiers
+import Vision
 
 /// The sticker work that isn't UI: cut out, and save to Photos as a real see-through PNG.
 enum StickerMaker {
@@ -56,6 +57,8 @@ struct StickerMakerView: View {
     @State private var sheetURL: URL?
     @State private var errorText: String?
     @State private var note: String?
+    /// Words that fit what's in the photo (food → "Yum!", a dog → "Good boy"), one tap to add.
+    @State private var wordIdeas: [String] = []
     /// Still or animated (Manan, 24 Nov: "can they be animated too — give them both"). The style is the look; the move
     /// is what it does.
     @State private var animated = false
@@ -161,6 +164,14 @@ struct StickerMakerView: View {
 
             TextField(L("Add words (optional) — e.g. LOL, Yay, Miss you"), text: Binding(get: { style.caption }, set: { style.caption = String($0.prefix(24)) }))
                 .textFieldStyle(.handy)
+            if !wordIdeas.isEmpty {
+                HandyFlow(spacing: HandySpacing.s8) {
+                    ForEach(wordIdeas, id: \.self) { w in
+                        let said = L(w)
+                        HChip(text: said, selected: style.caption == said) { style.caption = style.caption == said ? "" : said }
+                    }
+                }
+            }
 
             DisclosureGroup(isExpanded: $fineTune) { fineTunePanel } label: {
                 Label(L("Fine-tune"), systemImage: "slider.horizontal.3").font(HandyFont.bodyStrong)
@@ -437,6 +448,7 @@ struct StickerMakerView: View {
                 }
                 if found.count < raws.count { note = "\(raws.count - found.count) \(L("photo(s) skipped — no clear subject found."))" }
                 subjects = found; current = 0; preview = nil
+                if let first = raws.first { Task { wordIdeas = await StickerWords.ideas(for: first) } }
                 rerender(thumbsToo: true)
                 HandyHaptics.success()
             }
@@ -531,5 +543,31 @@ struct PlayingImage: UIViewRepresentable {
     }
     func updateUIView(_ v: UIImageView, context: Context) {
         if v.image !== image { v.image = image; v.startAnimating() }
+    }
+}
+
+
+/// Sticker words that fit the photo, from what Vision sees in it (on the phone). Pure choice, tested.
+enum StickerWords {
+    static func ideas(labels: [String], faces: Int) -> [String] {
+        func has(_ w: [String]) -> Bool { labels.contains { l in w.contains { l.contains($0) } } }
+        if has(["dog", "puppy"]) { return ["Good boy!", "Walkies?", "Treat please", "Best friend"] }
+        if has(["cat", "kitten"]) { return ["Nope.", "Feed me", "Not today", "Purrfect"] }
+        if has(["food", "dish", "meal", "dessert", "cake", "pizza", "fruit", "drink", "coffee"]) { return ["Yum!", "Dinner's ready", "Feed me", "Chef's kiss"] }
+        if has(["flower", "plant", "beach", "mountain", "sky", "sunset", "tree"]) { return ["Wish you were here", "Vibes", "Happy place", "Wow"] }
+        if faces > 1 { return ["Squad", "Miss you all", "Yay!", "Love you"] }
+        if faces == 1 { return ["LOL", "On my way", "Thank you!", "Miss you"] }
+        return ["LOL", "Yay!", "Wow", "Thank you!"]
+    }
+
+    static func ideas(for image: UIImage) async -> [String] {
+        await Task.detached(priority: .utility) {
+            guard let cg = image.resized(maxDimension: 800).cgImage else { return ideas(labels: [], faces: 0) }
+            let kinds = VNClassifyImageRequest(), faces = VNDetectFaceRectanglesRequest()
+            let h = VNImageRequestHandler(cgImage: cg, orientation: .up)
+            for r in [kinds, faces] as [VNRequest] { try? h.perform([r]) }
+            let labels = (kinds.results ?? []).filter { $0.confidence > 0.2 }.prefix(10).map { $0.identifier.lowercased() }
+            return ideas(labels: labels, faces: faces.results?.count ?? 0)
+        }.value
     }
 }
