@@ -12,7 +12,7 @@ struct LensView: View {
     @StateObject private var reader = Reader()
 
     private enum Action: String, CaseIterable { case listen, simplify, gist
-        var title: String { ["Listen", "Plain English", "Gist"][index] }
+        var title: String { L(["Listen", "Plain English", "Gist"][index]) }
         var icon: String { ["speaker.wave.2", "text.book.closed", "list.bullet.rectangle"][index] }
         private var index: Int { Action.allCases.firstIndex(of: self)! }
     }
@@ -155,7 +155,7 @@ struct LensView: View {
     private var simplifyPanel: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
             if !store.isPremium && AIEngine.isAvailable { QuotaChip(name: "ai", limit: Limits.freeAiPerDay).environmentObject(store) }
-            Button { simplify() } label: { HStack { if working { BusySpinner().tint(.white) }; Label(working ? "Thinking…" : "Put it in plain English", systemImage: "text.book.closed") }.frame(maxWidth: .infinity) }
+            Button { simplify() } label: { HStack { if working { BusySpinner().tint(.white) }; Label(L(working ? "Thinking…" : "Put it in plain English"), systemImage: "text.book.closed") }.frame(maxWidth: .infinity) }
                 .primaryButton().disabled(working)
             if !AIEngine.isAvailable {
                 LimitNote("Full plain-English rewriting needs Apple Intelligence (iPhone 15 Pro or newer). The glossary and red-flag checks below still run on every phone.")

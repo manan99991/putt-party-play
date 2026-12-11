@@ -10,9 +10,9 @@ struct StudioView: View {
 
     private enum Job: Int, CaseIterable {
         case listing, profile, fix, passport, cutout, smaller
-        var title: String { ["Product photo for a listing", "Profile picture", "Fix a dark or dull photo", "Passport or ID photo", "Cut out the subject", "Smaller file or another format"][rawValue] }
+        var title: String { L(["Product photo for a listing", "Profile picture", "Fix a dark or dull photo", "Passport or ID photo", "Cut out the subject", "Smaller file or another format"][rawValue]) }
         var icon: String { ["bag.fill", "person.crop.circle.fill", "sun.max.fill", "person.text.rectangle.fill", "scissors", "arrow.down.right.and.arrow.up.left"][rawValue] }
-        var line: String { ["On pure white, centred, square — sized for Amazon, eBay, Etsy or Marketplace", "Your face centred for the round crop every app uses", "Brighter, clearer, sharper — see exactly what changed", "Measured to your country's rules, fixed, ready to print", "The background removed — see-through or a new colour", "Under a size limit, a pixel size, or JPG / PNG / HEIC"][rawValue] }
+        var line: String { L(["On pure white, centred, square — sized for Amazon, eBay, Etsy or Marketplace", "Your face centred for the round crop every app uses", "Brighter, clearer, sharper — see exactly what changed", "Measured to your country's rules, fixed, ready to print", "The background removed — see-through or a new colour", "Under a size limit, a pixel size, or JPG / PNG / HEIC"][rawValue]) }
     }
     private enum Output { case png(Data), jpg(Data), heic(Data)
         var data: Data { switch self { case .png(let d), .jpg(let d), .heic(let d): return d } }

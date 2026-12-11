@@ -44,7 +44,7 @@ struct VoiceNotesView: View {
 
             if !speech.transcript.isEmpty && !speech.running {
                 if summary.isEmpty && todos.isEmpty {
-                    Button { digest() } label: { HStack { if working { BusySpinner().tint(.white) }; Label(working ? "Reading…" : "Summary + to-dos", systemImage: "list.bullet.clipboard") }.frame(maxWidth: .infinity) }.secondaryButton().disabled(working)
+                    Button { digest() } label: { HStack { if working { BusySpinner().tint(.white) }; Label(L(working ? "Reading…" : "Summary + to-dos"), systemImage: "list.bullet.clipboard") }.frame(maxWidth: .infinity) }.secondaryButton().disabled(working)
                 } else {
                     VStack(alignment: .leading, spacing: HandySpacing.s8) {
                         if !summary.isEmpty { Text(L("Summary")).font(HandyFont.bodyStrong); ForEach(summary, id: \.self) { Text("• \($0)").font(HandyFont.body) } }
@@ -78,7 +78,7 @@ struct VoiceNotesView: View {
                     }
                 }
             }
-            Text(speech.onDevice ? "Transcribed on your phone; nothing is uploaded." : "This language is transcribed by Apple's servers on this phone.").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+            Text(L(speech.onDevice ? "Transcribed on your phone; nothing is uploaded." : "This language is transcribed by Apple's servers on this phone.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
         .onDisappear { speech.stop() }
         .sheet(isPresented: $showLanguages) { LanguagePicker(selected: $speech.locale) }

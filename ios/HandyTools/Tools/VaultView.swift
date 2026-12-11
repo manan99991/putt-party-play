@@ -171,7 +171,7 @@ struct VaultView: View {
                     .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
             }
             HStack {
-                Button(kind == .secret ? "Save secret" : "Save note") {
+                Button(L(kind == .secret ? "Save secret" : "Save note")) {
                     if kind == .secret { vault.addSecret(title: title, value: body_) } else { vault.addNote(title: title, text: body_) }
                     adding = nil; title = ""; body_ = ""; HandyHaptics.success()
                 }.compactButton().disabled(body_.trimmingCharacters(in: .whitespaces).isEmpty)

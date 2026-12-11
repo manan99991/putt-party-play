@@ -62638,5 +62638,2495 @@
   "ja": "明日 8:00",
   "pt": "Amanhã, 8h",
   "zh": "明天早上8点"
+ },
+ "Choose Tuner, Tone, Speaker test or Eject water up top.": {
+  "de": "Oben Stimmgerät, Ton, Lautsprechertest oder Wasser auswerfen wählen.",
+  "es": "Elige arriba Afinador, Tono, Prueba de altavoz o Expulsar agua.",
+  "fr": "Choisissez en haut Accordeur, Son, Test du haut-parleur ou Éjecter l'eau.",
+  "hi": "ऊपर ट्यूनर, टोन, स्पीकर टेस्ट या पानी निकालें चुनें।",
+  "it": "In alto scegli Accordatore, Tono, Test altoparlante o Espelli acqua.",
+  "ja": "上部でチューナー、トーン、スピーカーテスト、水抜きから選びます。",
+  "pt": "Escolha no topo Afinador, Tom, Teste de alto-falante ou Expulsar água.",
+  "zh": "在顶部选择调音器、音调、扬声器测试或排水。"
+ },
+ "Tuner and the speaker test use the mic and speaker — allow access when asked.": {
+  "de": "Stimmgerät und Lautsprechertest nutzen Mikrofon und Lautsprecher – erlaube den Zugriff, wenn gefragt.",
+  "es": "El afinador y la prueba de altavoz usan el micrófono y el altavoz: permite el acceso cuando se pida.",
+  "fr": "L'accordeur et le test du haut-parleur utilisent le micro et le haut-parleur — autorisez l'accès quand on vous le demande.",
+  "hi": "ट्यूनर और स्पीकर टेस्ट माइक और स्पीकर का उपयोग करते हैं — पूछे जाने पर अनुमति दें।",
+  "it": "Accordatore e test altoparlante usano microfono e altoparlante: consenti l'accesso quando richiesto.",
+  "ja": "チューナーとスピーカーテストはマイクとスピーカーを使います。求められたら許可してください。",
+  "pt": "O afinador e o teste de alto-falante usam o microfone e o alto-falante — permita o acesso quando pedido.",
+  "zh": "调音器和扬声器测试会用到麦克风和扬声器——系统询问时请允许访问。"
+ },
+ "Eject water plays a low tone that pushes water out of the speaker grille.": {
+  "de": "Wasser auswerfen spielt einen tiefen Ton, der Wasser aus dem Lautsprechergitter drückt.",
+  "es": "Expulsar agua reproduce un tono grave que saca el agua de la rejilla del altavoz.",
+  "fr": "Éjecter l'eau joue un son grave qui chasse l'eau de la grille du haut-parleur.",
+  "hi": "पानी निकालें एक गहरी टोन बजाता है जो स्पीकर की जाली से पानी बाहर धकेलती है।",
+  "it": "Espelli acqua riproduce un tono basso che spinge l'acqua fuori dalla griglia dell'altoparlante.",
+  "ja": "水抜きは低い音を鳴らし、スピーカーの穴から水を押し出します。",
+  "pt": "Expulsar água toca um tom grave que empurra a água para fora da grade do alto-falante.",
+  "zh": "排水会播放低音，把水从扬声器网孔中推出。"
+ },
+ "Point the camera at text, a sign or a screen — or pick a photo.": {
+  "de": "Richte die Kamera auf Text, ein Schild oder einen Bildschirm – oder wähle ein Foto.",
+  "es": "Apunta la cámara a un texto, un letrero o una pantalla, o elige una foto.",
+  "fr": "Pointez l'appareil photo vers un texte, un panneau ou un écran — ou choisissez une photo.",
+  "hi": "कैमरा किसी टेक्स्ट, साइन या स्क्रीन की ओर करें — या कोई फ़ोटो चुनें।",
+  "it": "Inquadra un testo, un cartello o uno schermo, oppure scegli una foto.",
+  "ja": "カメラを文字や看板、画面に向けるか、写真を選びます。",
+  "pt": "Aponte a câmera para um texto, uma placa ou uma tela — ou escolha uma foto.",
+  "zh": "将相机对准文字、标牌或屏幕，或选择一张照片。"
+ },
+ "Tap the shutter to grab the text; it is read on your phone, never uploaded.": {
+  "de": "Tippe auf den Auslöser, um den Text zu erfassen; er wird auf deinem Telefon gelesen, nie hochgeladen.",
+  "es": "Toca el obturador para capturar el texto; se lee en tu teléfono y nunca se sube.",
+  "fr": "Touchez le déclencheur pour saisir le texte ; il est lu sur votre téléphone, jamais envoyé.",
+  "hi": "टेक्स्ट लेने के लिए शटर दबाएँ; यह आपके फ़ोन पर ही पढ़ा जाता है, कभी अपलोड नहीं होता।",
+  "it": "Tocca l'otturatore per acquisire il testo: viene letto sul telefono, mai caricato.",
+  "ja": "シャッターをタップして文字を取り込みます。読み取りは端末内で行われ、アップロードされません。",
+  "pt": "Toque no obturador para capturar o texto; ele é lido no seu telefone, nunca enviado.",
+  "zh": "点按快门获取文字；文字在手机上识别，绝不上传。"
+ },
+ "Copy it, translate it, or tap a detected link, number or address.": {
+  "de": "Kopiere oder übersetze ihn oder tippe auf einen erkannten Link, eine Nummer oder Adresse.",
+  "es": "Cópialo, tradúcelo o toca un enlace, número o dirección detectados.",
+  "fr": "Copiez-le, traduisez-le ou touchez un lien, un numéro ou une adresse détectés.",
+  "hi": "इसे कॉपी करें, अनुवाद करें, या पहचाने गए लिंक, नंबर या पते पर टैप करें।",
+  "it": "Copialo, traducilo o tocca un link, un numero o un indirizzo rilevato.",
+  "ja": "コピーや翻訳をしたり、検出されたリンク・番号・住所をタップしたりできます。",
+  "pt": "Copie, traduza ou toque em um link, número ou endereço detectado.",
+  "zh": "复制、翻译，或点按识别出的链接、号码或地址。"
+ },
+ "Open it and it finds the safe wins for you — duplicate copies you can clear in one tap.": {
+  "de": "Öffne es, und es findet die sicheren Gewinne für dich – doppelte Kopien, die du mit einem Tippen löschst.",
+  "es": "Ábrelo y encuentra lo que puedes borrar sin riesgo: copias duplicadas que eliminas con un toque.",
+  "fr": "Ouvrez-le : il trouve ce que vous pouvez supprimer sans risque — des doublons à effacer d'un geste.",
+  "hi": "इसे खोलें, यह सुरक्षित रूप से हटाने लायक चीज़ें ढूँढ देता है — डुप्लिकेट कॉपियाँ जिन्हें एक टैप में हटाएँ।",
+  "it": "Aprilo e trova ciò che puoi eliminare senza rischi: copie doppie da cancellare con un tocco.",
+  "ja": "開くと安全に消せるもの（重複コピー）を見つけ、ワンタップで削除できます。",
+  "pt": "Abra e ele encontra o que dá para apagar sem risco — cópias duplicadas que você limpa com um toque.",
+  "zh": "打开后它会找出可放心清理的内容——重复副本一键即可清除。"
+ },
+ "Below that, review screenshots and big videos; tap to pick, or Select + drag across a run.": {
+  "de": "Darunter prüfst du Screenshots und große Videos; tippe zum Auswählen oder Auswählen + über eine Reihe ziehen.",
+  "es": "Debajo, revisa capturas y vídeos grandes; toca para elegir o usa Seleccionar y arrastra sobre una fila.",
+  "fr": "En dessous, passez en revue captures et grosses vidéos ; touchez pour choisir, ou Sélectionner + glissez sur une série.",
+  "hi": "नीचे स्क्रीनशॉट और बड़े वीडियो देखें; चुनने के लिए टैप करें, या चुनें + एक कतार पर खींचें।",
+  "it": "Sotto, rivedi screenshot e video grandi: tocca per scegliere, oppure Seleziona e trascina su una serie.",
+  "ja": "その下でスクリーンショットや大きな動画を確認。タップで選ぶか、「選択」してなぞると連続で選べます。",
+  "pt": "Abaixo, revise capturas e vídeos grandes; toque para escolher ou use Selecionar e arraste sobre uma sequência.",
+  "zh": "下方可查看截图和大视频；点按选择，或点“选择”后滑过一排。"
+ },
+ "Delete when ready — iOS always asks you to confirm, and items go to Recently Deleted for 30 days.": {
+  "de": "Lösche, wenn du bereit bist – iOS fragt immer nach, und alles liegt 30 Tage in „Zuletzt gelöscht“.",
+  "es": "Borra cuando quieras: iOS siempre pide confirmación y todo queda 30 días en Eliminado recientemente.",
+  "fr": "Supprimez quand vous voulez — iOS demande toujours confirmation et tout reste 30 jours dans Supprimés récemment.",
+  "hi": "तैयार हों तब हटाएँ — iOS हमेशा पुष्टि माँगता है, और आइटम 30 दिन हाल ही में हटाए गए में रहते हैं।",
+  "it": "Elimina quando vuoi: iOS chiede sempre conferma e tutto resta 30 giorni in Eliminati di recente.",
+  "ja": "準備ができたら削除。iOSは必ず確認し、削除した項目は30日間「最近削除した項目」に残ります。",
+  "pt": "Apague quando quiser — o iOS sempre pede confirmação e os itens ficam 30 dias em Apagados recentemente.",
+  "zh": "准备好再删除——iOS 总会请你确认，删除的项目会在“最近删除”中保留 30 天。"
+ },
+ "Snap or pick a photo of a receipt, card, event or table.": {
+  "de": "Fotografiere oder wähle ein Foto von einem Beleg, einer Karte, einem Termin oder einer Tabelle.",
+  "es": "Haz o elige una foto de un recibo, una tarjeta, un evento o una tabla.",
+  "fr": "Prenez ou choisissez la photo d'un reçu, d'une carte, d'un événement ou d'un tableau.",
+  "hi": "किसी रसीद, कार्ड, इवेंट या टेबल की फ़ोटो लें या चुनें।",
+  "it": "Scatta o scegli la foto di uno scontrino, un biglietto da visita, un evento o una tabella.",
+  "ja": "レシート、名刺、イベント、表の写真を撮るか選びます。",
+  "pt": "Tire ou escolha a foto de um recibo, cartão, evento ou tabela.",
+  "zh": "拍摄或选择收据、名片、活动或表格的照片。"
+ },
+ "The app pulls out the fields and lays them in a table.": {
+  "de": "Die App liest die Felder heraus und ordnet sie in einer Tabelle an.",
+  "es": "La app extrae los campos y los ordena en una tabla.",
+  "fr": "L'app extrait les champs et les range dans un tableau.",
+  "hi": "ऐप फ़ील्ड निकालकर उन्हें एक टेबल में रखता है।",
+  "it": "L'app estrae i campi e li dispone in una tabella.",
+  "ja": "アプリが項目を読み取り、表に並べます。",
+  "pt": "O app extrai os campos e os organiza numa tabela.",
+  "zh": "应用会提取各字段并整理成表格。"
+ },
+ "Fix the type if it guessed wrong, then copy or export as CSV.": {
+  "de": "Korrigiere die Art, falls sie falsch erkannt wurde, dann kopiere oder exportiere als CSV.",
+  "es": "Corrige el tipo si se equivocó y luego copia o exporta como CSV.",
+  "fr": "Corrigez le type s'il s'est trompé, puis copiez ou exportez en CSV.",
+  "hi": "अगर प्रकार गलत पहचाना गया हो तो ठीक करें, फिर कॉपी करें या CSV में एक्सपोर्ट करें।",
+  "it": "Correggi il tipo se ha sbagliato, poi copia o esporta in CSV.",
+  "ja": "種類の判定が違っていたら直し、コピーまたはCSVで書き出します。",
+  "pt": "Corrija o tipo se ele errou e depois copie ou exporte como CSV.",
+  "zh": "如果类型识别错了就改正，然后复制或导出为 CSV。"
+ },
+ "It opens right here: read it, flip through pages, zoom.": {
+  "de": "Sie öffnet sich direkt hier: lesen, blättern, zoomen.",
+  "es": "Se abre aquí mismo: léelo, pasa páginas, haz zoom.",
+  "fr": "Il s'ouvre ici même : lisez, feuilletez, zoomez.",
+  "hi": "यह यहीं खुलती है: पढ़ें, पन्ने पलटें, ज़ूम करें।",
+  "it": "Si apre proprio qui: leggi, sfoglia le pagine, ingrandisci.",
+  "ja": "その場で開きます。読む、ページをめくる、拡大する。",
+  "pt": "Abre aqui mesmo: leia, folheie as páginas, dê zoom.",
+  "zh": "直接在这里打开：阅读、翻页、缩放。"
+ },
+ "Share or save it on. No permissions to grant — you chose the file.": {
+  "de": "Teile oder sichere sie. Keine Berechtigungen nötig – du hast die Datei gewählt.",
+  "es": "Compártelo o guárdalo. No hace falta dar permisos: tú elegiste el archivo.",
+  "fr": "Partagez-le ou enregistrez-le. Aucune autorisation à donner — c'est vous qui avez choisi le fichier.",
+  "hi": "इसे शेयर करें या सेव करें। कोई अनुमति नहीं चाहिए — फ़ाइल आपने चुनी है।",
+  "it": "Condividilo o salvalo. Nessun permesso da concedere: il file l'hai scelto tu.",
+  "ja": "共有や保存ができます。ファイルは自分で選んだので、許可は不要です。",
+  "pt": "Compartilhe ou salve. Nenhuma permissão é necessária — você escolheu o arquivo.",
+  "zh": "可以分享或保存。无需授权——文件是你自己选的。"
+ },
+ "Pick a photo or PDF that is too big to send.": {
+  "de": "Wähle ein Foto oder PDF, das zum Senden zu groß ist.",
+  "es": "Elige una foto o un PDF demasiado grande para enviar.",
+  "fr": "Choisissez une photo ou un PDF trop lourd à envoyer.",
+  "hi": "ऐसी फ़ोटो या PDF चुनें जो भेजने के लिए बहुत बड़ी है।",
+  "it": "Scegli una foto o un PDF troppo grande da inviare.",
+  "ja": "大きすぎて送れない写真やPDFを選びます。",
+  "pt": "Escolha uma foto ou PDF grande demais para enviar.",
+  "zh": "选择一张太大而发不出去的照片或 PDF。"
+ },
+ "Choose the size it must come under, or type a custom limit.": {
+  "de": "Wähle die Größe, unter der es bleiben muss, oder gib ein eigenes Limit ein.",
+  "es": "Elige el tamaño máximo que debe tener o escribe un límite propio.",
+  "fr": "Choisissez la taille à ne pas dépasser, ou saisissez une limite personnalisée.",
+  "hi": "वह आकार चुनें जिससे कम होना चाहिए, या अपनी सीमा लिखें।",
+  "it": "Scegli la dimensione da non superare o scrivi un limite personalizzato.",
+  "ja": "収めたいサイズを選ぶか、上限を入力します。",
+  "pt": "Escolha o tamanho máximo ou digite um limite próprio.",
+  "zh": "选择必须低于的大小，或输入自定义上限。"
+ },
+ "Fit It shrinks it just under the limit and keeps it sharp — then share.": {
+  "de": "Fit It verkleinert es knapp unter das Limit und hält es scharf – dann teilen.",
+  "es": "Fit It lo reduce justo por debajo del límite manteniéndolo nítido; luego compártelo.",
+  "fr": "Fit It le réduit juste sous la limite en le gardant net — puis partagez.",
+  "hi": "Fit It इसे सीमा से ठीक नीचे तक छोटा करता है और साफ़ रखता है — फिर शेयर करें।",
+  "it": "Fit It lo riduce appena sotto il limite mantenendolo nitido, poi condividi.",
+  "ja": "Fit It が上限ぎりぎりまで縮小し、鮮明さも保ちます。あとは共有するだけ。",
+  "pt": "O Fit It reduz para logo abaixo do limite e mantém a nitidez — depois é só compartilhar.",
+  "zh": "Fit It 会把它压缩到刚好低于上限并保持清晰——然后分享。"
+ },
+ "Pick the photos and videos whose format you want to change.": {
+  "de": "Wähle die Fotos und Videos, deren Format du ändern willst.",
+  "es": "Elige las fotos y vídeos cuyo formato quieres cambiar.",
+  "fr": "Choisissez les photos et vidéos dont vous voulez changer le format.",
+  "hi": "वे फ़ोटो और वीडियो चुनें जिनका फ़ॉर्मेट बदलना है।",
+  "it": "Scegli le foto e i video di cui vuoi cambiare il formato.",
+  "ja": "形式を変えたい写真や動画を選びます。",
+  "pt": "Escolha as fotos e vídeos cujo formato você quer mudar.",
+  "zh": "选择要更改格式的照片和视频。"
+ },
+ "Choose a target format for each type — photos and videos are set separately.": {
+  "de": "Wähle für jede Art ein Zielformat – Fotos und Videos werden getrennt eingestellt.",
+  "es": "Elige un formato de destino para cada tipo; fotos y vídeos se ajustan por separado.",
+  "fr": "Choisissez un format cible pour chaque type — photos et vidéos se règlent séparément.",
+  "hi": "हर प्रकार के लिए लक्ष्य फ़ॉर्मेट चुनें — फ़ोटो और वीडियो अलग-अलग सेट होते हैं।",
+  "it": "Scegli un formato di destinazione per ogni tipo: foto e video si impostano separatamente.",
+  "ja": "種類ごとに変換先の形式を選びます。写真と動画は別々に設定します。",
+  "pt": "Escolha um formato de destino para cada tipo — fotos e vídeos são definidos separadamente.",
+  "zh": "为每种类型选择目标格式——照片和视频分别设置。"
+ },
+ "Convert, preview the results, then save or share.": {
+  "de": "Umwandeln, Ergebnis ansehen, dann sichern oder teilen.",
+  "es": "Convierte, revisa el resultado y luego guárdalo o compártelo.",
+  "fr": "Convertissez, vérifiez le résultat, puis enregistrez ou partagez.",
+  "hi": "बदलें, नतीजा देखें, फिर सेव या शेयर करें।",
+  "it": "Converti, guarda il risultato, poi salva o condividi.",
+  "ja": "変換して結果を確認し、保存または共有します。",
+  "pt": "Converta, veja o resultado e depois salve ou compartilhe.",
+  "zh": "转换、预览结果，然后保存或分享。"
+ },
+ "Allow location, then step outside for the best signal.": {
+  "de": "Erlaube den Standort und geh nach draußen für das beste Signal.",
+  "es": "Permite la ubicación y sal al exterior para tener mejor señal.",
+  "fr": "Autorisez la localisation, puis sortez pour un meilleur signal.",
+  "hi": "लोकेशन की अनुमति दें, फिर सबसे अच्छे सिग्नल के लिए बाहर जाएँ।",
+  "it": "Consenti la posizione, poi esci all'aperto per il segnale migliore.",
+  "ja": "位置情報を許可し、電波の良い屋外に出てください。",
+  "pt": "Permita a localização e vá para fora para ter o melhor sinal.",
+  "zh": "允许定位，然后到户外以获得最佳信号。"
+ },
+ "Tap “Park here” when you leave the car — walk back to it any time.": {
+  "de": "Tippe auf „Hier geparkt“, wenn du aussteigst – und finde jederzeit zurück.",
+  "es": "Toca «Aparcado aquí» al dejar el coche y vuelve a él cuando quieras.",
+  "fr": "Touchez « Garé ici » en quittant la voiture — retrouvez-la à tout moment.",
+  "hi": "कार छोड़ते समय “यहाँ पार्क किया” पर टैप करें — कभी भी वापस पहुँचें।",
+  "it": "Tocca «Parcheggiato qui» quando lasci l'auto e torna a trovarla quando vuoi.",
+  "ja": "車を離れるときに「ここに駐車」をタップ。いつでも歩いて戻れます。",
+  "pt": "Toque em “Estacionei aqui” ao sair do carro — volte até ele quando quiser.",
+  "zh": "离开车时点按“停在这里”——随时步行找回。"
+ },
+ "Photograph the thing — a plant, an animal, an object, a barcode.": {
+  "de": "Fotografiere das Ding – eine Pflanze, ein Tier, einen Gegenstand, einen Barcode.",
+  "es": "Haz una foto de la cosa: una planta, un animal, un objeto, un código de barras.",
+  "fr": "Photographiez la chose — une plante, un animal, un objet, un code-barres.",
+  "hi": "उस चीज़ की फ़ोटो लें — पौधा, जानवर, कोई वस्तु, बारकोड।",
+  "it": "Fotografa la cosa: una pianta, un animale, un oggetto, un codice a barre.",
+  "ja": "植物、動物、物、バーコードなど、対象を撮影します。",
+  "pt": "Fotografe a coisa — uma planta, um animal, um objeto, um código de barras.",
+  "zh": "拍下这个东西——植物、动物、物品或条形码。"
+ },
+ "See the best guesses, most likely first, with how confident each is.": {
+  "de": "Sieh die besten Vermutungen, die wahrscheinlichste zuerst, jeweils mit ihrer Sicherheit.",
+  "es": "Mira las mejores suposiciones, la más probable primero, con la confianza de cada una.",
+  "fr": "Voyez les meilleures hypothèses, la plus probable en premier, avec leur niveau de confiance.",
+  "hi": "सबसे संभावित अनुमान पहले, हर एक के भरोसे के स्तर के साथ देखें।",
+  "it": "Guarda le ipotesi migliori, la più probabile per prima, con il grado di certezza di ciascuna.",
+  "ja": "可能性の高い順に候補と、それぞれの確信度が表示されます。",
+  "pt": "Veja os melhores palpites, o mais provável primeiro, com a confiança de cada um.",
+  "zh": "查看最佳猜测，最可能的排在前面，并附上各自的把握程度。"
+ },
+ "Tap to confirm with a quick web search for the top guess.": {
+  "de": "Tippe, um die beste Vermutung per kurzer Websuche zu bestätigen.",
+  "es": "Toca para confirmar la mejor suposición con una búsqueda rápida en la web.",
+  "fr": "Touchez pour confirmer la meilleure hypothèse par une recherche web rapide.",
+  "hi": "सबसे ऊपर वाले अनुमान की पुष्टि के लिए टैप करें — एक छोटी वेब खोज से।",
+  "it": "Tocca per confermare l'ipotesi migliore con una rapida ricerca sul web.",
+  "ja": "タップすると、一番の候補をウェブ検索ですばやく確認できます。",
+  "pt": "Toque para confirmar o melhor palpite com uma busca rápida na web.",
+  "zh": "点按即可通过快速网络搜索确认最佳猜测。"
+ },
+ "Bring text in: paste it, snap a photo, open a PDF, or drop in a link.": {
+  "de": "Text hereinholen: einfügen, ein Foto machen, ein PDF öffnen oder einen Link einfügen.",
+  "es": "Trae el texto: pégalo, haz una foto, abre un PDF o añade un enlace.",
+  "fr": "Apportez le texte : collez-le, prenez une photo, ouvrez un PDF ou déposez un lien.",
+  "hi": "टेक्स्ट लाएँ: पेस्ट करें, फ़ोटो लें, PDF खोलें या लिंक डालें।",
+  "it": "Porta il testo: incollalo, scatta una foto, apri un PDF o inserisci un link.",
+  "ja": "文字を取り込みます。貼り付け、写真、PDF、リンクのいずれでも。",
+  "pt": "Traga o texto: cole, tire uma foto, abra um PDF ou coloque um link.",
+  "zh": "导入文字：粘贴、拍照、打开 PDF 或放入链接。"
+ },
+ "Pick what to do — Listen reads it aloud, Plain English rewrites it simply, Gist boils it down.": {
+  "de": "Wähle, was passieren soll – Anhören liest vor, Einfach erklärt schreibt es einfach, Kern fasst es knapp zusammen.",
+  "es": "Elige qué hacer: Escuchar lo lee en voz alta, Lenguaje sencillo lo reescribe fácil y Resumen lo condensa.",
+  "fr": "Choisissez quoi faire — Écouter le lit à voix haute, Langage simple le réécrit simplement, L'essentiel le résume.",
+  "hi": "चुनें क्या करना है — सुनें इसे पढ़कर सुनाता है, आसान भाषा इसे सरल बनाता है, सार इसे छोटा करता है।",
+  "it": "Scegli cosa fare: Ascolta lo legge ad alta voce, Parole semplici lo riscrive in modo facile, In breve lo riassume.",
+  "ja": "操作を選びます。「聞く」は読み上げ、「やさしい言葉」は簡単に書き直し、「要点」は短くまとめます。",
+  "pt": "Escolha o que fazer — Ouvir lê em voz alta, Linguagem simples reescreve de forma fácil, Resumo condensa.",
+  "zh": "选择操作——“朗读”会读出来，“通俗说法”会改写得简单易懂，“要点”会提炼核心。"
+ },
+ "Copy or share the result.": {
+  "de": "Kopiere oder teile das Ergebnis.",
+  "es": "Copia o comparte el resultado.",
+  "fr": "Copiez ou partagez le résultat.",
+  "hi": "नतीजा कॉपी या शेयर करें।",
+  "it": "Copia o condividi il risultato.",
+  "ja": "結果をコピーまたは共有します。",
+  "pt": "Copie ou compartilhe o resultado.",
+  "zh": "复制或分享结果。"
+ },
+ "Pick the language, then tap Start — captions appear as people speak.": {
+  "de": "Wähle die Sprache, dann tippe auf Start – Untertitel erscheinen, während gesprochen wird.",
+  "es": "Elige el idioma y toca Iniciar: los subtítulos aparecen mientras la gente habla.",
+  "fr": "Choisissez la langue, puis touchez Démarrer — les sous-titres s'affichent pendant qu'on parle.",
+  "hi": "भाषा चुनें, फिर शुरू करें पर टैप करें — लोग बोलते ही कैप्शन दिखते हैं।",
+  "it": "Scegli la lingua e tocca Avvia: i sottotitoli compaiono mentre le persone parlano.",
+  "ja": "言語を選んで「開始」をタップ。話すそばから字幕が表示されます。",
+  "pt": "Escolha o idioma e toque em Iniciar — as legendas aparecem enquanto as pessoas falam.",
+  "zh": "选择语言后点按“开始”——说话时字幕随即出现。"
+ },
+ "Everything is transcribed on your phone; nothing is uploaded.": {
+  "de": "Alles wird auf deinem Telefon transkribiert; nichts wird hochgeladen.",
+  "es": "Todo se transcribe en tu teléfono; no se sube nada.",
+  "fr": "Tout est transcrit sur votre téléphone ; rien n'est envoyé.",
+  "hi": "सब कुछ आपके फ़ोन पर ही लिखा जाता है; कुछ भी अपलोड नहीं होता।",
+  "it": "Tutto viene trascritto sul telefono; non si carica nulla.",
+  "ja": "文字起こしはすべて端末内で行われ、何もアップロードされません。",
+  "pt": "Tudo é transcrito no seu telefone; nada é enviado.",
+  "zh": "所有内容都在手机上转写，不会上传任何东西。"
+ },
+ "Tap Stop to end; changing the language starts a fresh session.": {
+  "de": "Tippe auf Stopp zum Beenden; eine andere Sprache startet eine neue Sitzung.",
+  "es": "Toca Detener para terminar; cambiar de idioma empieza una sesión nueva.",
+  "fr": "Touchez Arrêter pour finir ; changer de langue lance une nouvelle session.",
+  "hi": "खत्म करने के लिए रोकें पर टैप करें; भाषा बदलने से नया सत्र शुरू होता है।",
+  "it": "Tocca Stop per finire; cambiare lingua avvia una nuova sessione.",
+  "ja": "終了は「停止」。言語を変えると新しいセッションになります。",
+  "pt": "Toque em Parar para terminar; mudar o idioma inicia uma nova sessão.",
+  "zh": "点按“停止”结束；更换语言会开始新的会话。"
+ },
+ "Point the camera at small print and pinch to zoom in.": {
+  "de": "Richte die Kamera auf Kleingedrucktes und zieh zum Vergrößern auf.",
+  "es": "Apunta la cámara a la letra pequeña y pellizca para ampliar.",
+  "fr": "Pointez l'appareil photo vers les petits caractères et pincez pour zoomer.",
+  "hi": "कैमरा बारीक अक्षरों की ओर करें और ज़ूम के लिए पिंच करें।",
+  "it": "Inquadra le scritte piccole e allarga con due dita per ingrandire.",
+  "ja": "カメラを小さな文字に向け、ピンチで拡大します。",
+  "pt": "Aponte a câmera para as letras miúdas e faça pinça para ampliar.",
+  "zh": "将相机对准小字，双指张开放大。"
+ },
+ "Tap to freeze a sharp frame, then study it.": {
+  "de": "Tippe, um ein scharfes Bild einzufrieren, und sieh es dir in Ruhe an.",
+  "es": "Toca para congelar una imagen nítida y examínala con calma.",
+  "fr": "Touchez pour figer une image nette, puis examinez-la.",
+  "hi": "साफ़ फ़्रेम रोकने के लिए टैप करें, फिर आराम से देखें।",
+  "it": "Tocca per bloccare un'immagine nitida, poi studiala con calma.",
+  "ja": "タップして鮮明な画面を止め、じっくり確認できます。",
+  "pt": "Toque para congelar uma imagem nítida e examine com calma.",
+  "zh": "点按定格一帧清晰画面，再慢慢查看。"
+ },
+ "Pick a high-contrast look or turn on the light to read easier.": {
+  "de": "Wähle eine kontrastreiche Ansicht oder schalte das Licht ein, um leichter zu lesen.",
+  "es": "Elige un aspecto de alto contraste o enciende la luz para leer mejor.",
+  "fr": "Choisissez un rendu très contrasté ou allumez la lumière pour lire plus facilement.",
+  "hi": "आसानी से पढ़ने के लिए हाई-कॉन्ट्रास्ट लुक चुनें या लाइट जलाएँ।",
+  "it": "Scegli un aspetto ad alto contrasto o accendi la luce per leggere meglio.",
+  "ja": "ハイコントラスト表示にするか、ライトを点けると読みやすくなります。",
+  "pt": "Escolha um visual de alto contraste ou acenda a luz para ler melhor.",
+  "zh": "选择高对比度效果或打开灯光，阅读更轻松。"
+ },
+ "Pick a meeting recording — an audio file, or a video (its sound is used).": {
+  "de": "Wähle eine Besprechungsaufnahme – eine Audiodatei oder ein Video (dessen Ton genutzt wird).",
+  "es": "Elige la grabación de una reunión: un audio o un vídeo (se usa su sonido).",
+  "fr": "Choisissez l'enregistrement d'une réunion — un fichier audio ou une vidéo (son son est utilisé).",
+  "hi": "किसी मीटिंग की रिकॉर्डिंग चुनें — ऑडियो फ़ाइल या वीडियो (उसकी आवाज़ ली जाती है)।",
+  "it": "Scegli la registrazione di una riunione: un file audio o un video (se ne usa l'audio).",
+  "ja": "会議の録音を選びます。音声ファイルでも動画（音声を使用）でもOK。",
+  "pt": "Escolha a gravação de uma reunião — um arquivo de áudio ou um vídeo (o som dele é usado).",
+  "zh": "选择一段会议录音——音频文件或视频（使用其声音）。"
+ },
+ "Tenzy transcribes it on your phone the moment you pick it; nothing is uploaded.": {
+  "de": "Tenzy transkribiert sie auf deinem Telefon, sobald du sie wählst; nichts wird hochgeladen.",
+  "es": "Tenzy la transcribe en tu teléfono en cuanto la eliges; no se sube nada.",
+  "fr": "Tenzy la transcrit sur votre téléphone dès que vous la choisissez ; rien n'est envoyé.",
+  "hi": "चुनते ही Tenzy इसे आपके फ़ोन पर लिख देता है; कुछ भी अपलोड नहीं होता।",
+  "it": "Tenzy la trascrive sul telefono appena la scegli; non si carica nulla.",
+  "ja": "選んだ瞬間にTenzyが端末内で文字起こしします。何もアップロードされません。",
+  "pt": "O Tenzy transcreve no seu telefone assim que você escolhe; nada é enviado.",
+  "zh": "选中后 Tenzy 立即在手机上转写，不会上传任何内容。"
+ },
+ "Read the turns, summary, to-dos and the ready-made follow-up email, then copy or share.": {
+  "de": "Lies die Redebeiträge, die Zusammenfassung, die Aufgaben und die fertige Folge-E-Mail, dann kopieren oder teilen.",
+  "es": "Lee los turnos, el resumen, las tareas y el correo de seguimiento listo; luego copia o comparte.",
+  "fr": "Lisez les prises de parole, le résumé, les tâches et l'e-mail de suivi prêt à l'emploi, puis copiez ou partagez.",
+  "hi": "बातचीत, सारांश, काम और तैयार फ़ॉलो-अप ईमेल पढ़ें, फिर कॉपी या शेयर करें।",
+  "it": "Leggi gli interventi, il riepilogo, le cose da fare e l'email di follow-up già pronta, poi copia o condividi.",
+  "ja": "発言、要約、ToDo、作成済みのフォローアップメールを読み、コピーまたは共有します。",
+  "pt": "Leia as falas, o resumo, as tarefas e o e-mail de acompanhamento pronto; depois copie ou compartilhe.",
+  "zh": "查看发言、摘要、待办和写好的跟进邮件，然后复制或分享。"
+ },
+ "Build the index once — it reads your phone's own photos on-device; a big library fills in as you watch.": {
+  "de": "Erstelle den Index einmal – er liest die Fotos auf deinem Telefon; eine große Mediathek füllt sich, während du zusiehst.",
+  "es": "Crea el índice una vez: lee las fotos de tu teléfono en el propio dispositivo; una fototeca grande se va llenando mientras miras.",
+  "fr": "Créez l'index une fois — il lit les photos de votre téléphone sur l'appareil ; une grande photothèque se remplit sous vos yeux.",
+  "hi": "इंडेक्स एक बार बनाएँ — यह आपके फ़ोन की फ़ोटो फ़ोन पर ही पढ़ता है; बड़ी लाइब्रेरी देखते-देखते भरती है।",
+  "it": "Crea l'indice una volta: legge le foto del telefono sul dispositivo; una libreria grande si riempie mentre guardi.",
+  "ja": "インデックスを一度作成します。写真は端末内で読み取られ、大きなライブラリも見ている間に埋まっていきます。",
+  "pt": "Crie o índice uma vez — ele lê as fotos do seu telefone no próprio aparelho; uma biblioteca grande vai se completando enquanto você vê.",
+  "zh": "只需建立一次索引——它在手机上读取你的照片；照片多时，会边看边补全。"
+ },
+ "Ask in plain words: “the Wi-Fi password I saved”, “me in a red dress”, “my parking spot”.": {
+  "de": "Frag in normalen Worten: „das gespeicherte WLAN-Passwort“, „ich im roten Kleid“, „mein Parkplatz“.",
+  "es": "Pregunta con palabras normales: «la contraseña del wifi que guardé», «yo con un vestido rojo», «dónde aparqué».",
+  "fr": "Demandez avec vos mots : « le mot de passe Wi-Fi enregistré », « moi en robe rouge », « ma place de parking ».",
+  "hi": "सीधी भाषा में पूछें: “जो Wi-Fi पासवर्ड सेव किया था”, “लाल ड्रेस में मैं”, “मेरी पार्किंग की जगह”।",
+  "it": "Chiedi con parole tue: «la password del Wi-Fi che ho salvato», «io con il vestito rosso», «il mio parcheggio».",
+  "ja": "普段の言葉で聞いてください。「保存したWi-Fiのパスワード」「赤いドレスの私」「駐車した場所」など。",
+  "pt": "Pergunte com palavras simples: “a senha do Wi-Fi que salvei”, “eu de vestido vermelho”, “minha vaga de estacionamento”.",
+  "zh": "用平常的话问：“我存的 Wi-Fi 密码”“穿红裙子的我”“我的停车位”。"
+ },
+ "You get the answer or the matching photos, each with why it matched.": {
+  "de": "Du bekommst die Antwort oder die passenden Fotos, jeweils mit dem Grund für den Treffer.",
+  "es": "Obtienes la respuesta o las fotos que coinciden, cada una con el porqué.",
+  "fr": "Vous obtenez la réponse ou les photos correspondantes, chacune avec la raison.",
+  "hi": "आपको जवाब या मिलती-जुलती फ़ोटो मिलती हैं, हर एक के साथ वजह।",
+  "it": "Ottieni la risposta o le foto corrispondenti, ognuna con il motivo.",
+  "ja": "答えか一致する写真が、一致した理由とともに表示されます。",
+  "pt": "Você recebe a resposta ou as fotos correspondentes, cada uma com o motivo.",
+  "zh": "你会得到答案或匹配的照片，并说明为何匹配。"
+ },
+ "Best deal: snap a photo of the shelf/screen or type in a couple of prices and sizes — it shows the true cost per unit.": {
+  "de": "Bestes Angebot: Fotografiere das Regal oder den Bildschirm oder gib ein paar Preise und Größen ein – es zeigt den echten Preis pro Einheit.",
+  "es": "Mejor oferta: haz una foto del estante o la pantalla, o escribe un par de precios y tamaños; verás el coste real por unidad.",
+  "fr": "Meilleure offre : photographiez le rayon ou l'écran, ou saisissez quelques prix et tailles — vous voyez le vrai coût unitaire.",
+  "hi": "सबसे अच्छा सौदा: शेल्फ़/स्क्रीन की फ़ोटो लें या कुछ कीमतें और साइज़ लिखें — असली प्रति-यूनिट कीमत दिखेगी।",
+  "it": "Offerta migliore: fotografa lo scaffale o lo schermo, oppure scrivi un paio di prezzi e formati: vedi il vero costo per unità.",
+  "ja": "お得度：棚や画面を撮るか、価格と容量をいくつか入力すると、本当の単価がわかります。",
+  "pt": "Melhor oferta: fotografe a prateleira ou a tela, ou digite alguns preços e tamanhos — veja o custo real por unidade.",
+  "zh": "最划算：拍下货架或屏幕，或输入几个价格和规格——显示真实单价。"
+ },
+ "Cart vs budget: tap items in as you shop and watch what's left.": {
+  "de": "Einkauf vs. Budget: Tippe beim Einkaufen Artikel ein und sieh, was übrig bleibt.",
+  "es": "Carro vs. presupuesto: añade artículos mientras compras y mira cuánto te queda.",
+  "fr": "Panier vs budget : ajoutez les articles en faisant vos courses et voyez ce qu'il reste.",
+  "hi": "कार्ट बनाम बजट: खरीदारी करते समय आइटम जोड़ें और देखें कितना बचा है।",
+  "it": "Carrello vs budget: aggiungi gli articoli mentre fai la spesa e guarda quanto resta.",
+  "ja": "カートと予算：買い物しながら品物を入力し、残りを確認します。",
+  "pt": "Carrinho vs. orçamento: adicione itens enquanto compra e veja o que sobra.",
+  "zh": "购物车与预算：边购物边添加商品，随时看剩余。"
+ },
+ "Sale price: \"30% off, then an extra 20%\" — see what you really pay and the real discount.": {
+  "de": "Sonderpreis: „30 % Rabatt, dann noch 20 %“ – sieh, was du wirklich zahlst und den echten Rabatt.",
+  "es": "Precio rebajado: «30 % de descuento y luego un 20 % más»: mira lo que pagas de verdad y el descuento real.",
+  "fr": "Prix soldé : « -30 %, puis -20 % en plus » — voyez ce que vous payez vraiment et la vraie remise.",
+  "hi": "सेल प्राइस: “30% छूट, फिर 20% और” — असल में कितना देना है और असली छूट देखें।",
+  "it": "Prezzo scontato: «30% di sconto, poi un altro 20%»: vedi quanto paghi davvero e lo sconto reale.",
+  "ja": "セール価格：「30%オフからさらに20%オフ」の実際の支払額と本当の割引率がわかります。",
+  "pt": "Preço em promoção: “30% de desconto e mais 20%” — veja quanto você realmente paga e o desconto real.",
+  "zh": "折后价：“打七折后再减 20%”——看看实际付多少、真正折扣多少。"
+ },
+ "Split the bill: total, tip and tax, how many people — what each one pays, rounded the way you like.": {
+  "de": "Rechnung teilen: Summe, Trinkgeld und Steuer, wie viele Personen – was jede zahlt, gerundet wie du willst.",
+  "es": "Dividir la cuenta: total, propina e impuestos, cuántas personas: lo que paga cada una, redondeado a tu gusto.",
+  "fr": "Partager l'addition : total, pourboire et taxes, nombre de personnes — ce que chacun paie, arrondi comme vous voulez.",
+  "hi": "बिल बाँटें: कुल, टिप और टैक्स, कितने लोग — हर एक कितना देगा, आपकी पसंद से राउंड किया हुआ।",
+  "it": "Dividi il conto: totale, mancia e tasse, quante persone: quanto paga ognuno, arrotondato come preferisci.",
+  "ja": "割り勘：合計、チップ、税、人数から、一人あたりの額を好みの単位で丸めて表示します。",
+  "pt": "Dividir a conta: total, gorjeta e impostos, quantas pessoas — quanto cada uma paga, arredondado como preferir.",
+  "zh": "分账：输入总额、小费、税和人数——算出每人应付，按你喜欢的方式取整。"
+ },
+ "Decode label: snap an ingredients or nutrition label for a plain-language read.": {
+  "de": "Etikett entschlüsseln: Fotografiere eine Zutaten- oder Nährwertangabe für eine verständliche Erklärung.",
+  "es": "Descifrar etiqueta: haz una foto de los ingredientes o la información nutricional y te la explica en palabras sencillas.",
+  "fr": "Décoder l'étiquette : photographiez la liste d'ingrédients ou les valeurs nutritionnelles pour une lecture claire.",
+  "hi": "लेबल समझें: सामग्री या पोषण लेबल की फ़ोटो लें और आसान भाषा में समझें।",
+  "it": "Decifra l'etichetta: fotografa ingredienti o valori nutrizionali per una spiegazione semplice.",
+  "ja": "ラベル解読：原材料や栄養成分表示を撮ると、わかりやすく説明します。",
+  "pt": "Decifrar rótulo: fotografe os ingredientes ou a tabela nutricional para uma leitura simples.",
+  "zh": "解读标签：拍下配料表或营养标签，用通俗的话解释。"
+ },
+ "Scan reads any QR code with the camera.": {
+  "de": "Scannen liest jeden QR-Code mit der Kamera.",
+  "es": "Escanear lee cualquier código QR con la cámara.",
+  "fr": "Scanner lit n'importe quel QR code avec l'appareil photo.",
+  "hi": "स्कैन कैमरे से कोई भी QR कोड पढ़ता है।",
+  "it": "Scansiona legge qualsiasi codice QR con la fotocamera.",
+  "ja": "「スキャン」はカメラでどんなQRコードも読み取ります。",
+  "pt": "Escanear lê qualquer código QR com a câmera.",
+  "zh": "“扫描”可用相机读取任何二维码。"
+ },
+ "Make builds a code — a link, your Wi-Fi, a contact, or a batch.": {
+  "de": "Erstellen baut einen Code – einen Link, dein WLAN, einen Kontakt oder mehrere auf einmal.",
+  "es": "Crear genera un código: un enlace, tu wifi, un contacto o varios a la vez.",
+  "fr": "Créer fabrique un code — un lien, votre Wi-Fi, un contact ou un lot.",
+  "hi": "बनाएँ एक कोड तैयार करता है — लिंक, आपका Wi-Fi, कोई संपर्क या एक साथ कई।",
+  "it": "Crea genera un codice: un link, il tuo Wi-Fi, un contatto o un gruppo.",
+  "ja": "「作成」はリンク、Wi-Fi、連絡先などのコードを1つでもまとめてでも作れます。",
+  "pt": "Criar gera um código — um link, seu Wi-Fi, um contato ou vários de uma vez.",
+  "zh": "“生成”可制作链接、Wi-Fi、联系人或批量二维码。"
+ },
+ "Save or share the code you make.": {
+  "de": "Sichere oder teile den erstellten Code.",
+  "es": "Guarda o comparte el código que crees.",
+  "fr": "Enregistrez ou partagez le code créé.",
+  "hi": "बनाया गया कोड सेव या शेयर करें।",
+  "it": "Salva o condividi il codice creato.",
+  "ja": "作ったコードを保存または共有します。",
+  "pt": "Salve ou compartilhe o código criado.",
+  "zh": "保存或分享生成的二维码。"
+ },
+ "Add pages with the camera or from Photos.": {
+  "de": "Füge Seiten mit der Kamera oder aus Fotos hinzu.",
+  "es": "Añade páginas con la cámara o desde Fotos.",
+  "fr": "Ajoutez des pages avec l'appareil photo ou depuis Photos.",
+  "hi": "कैमरे से या फ़ोटो से पेज जोड़ें।",
+  "it": "Aggiungi pagine con la fotocamera o da Foto.",
+  "ja": "カメラか写真からページを追加します。",
+  "pt": "Adicione páginas com a câmera ou pelo app Fotos.",
+  "zh": "用相机或从照片中添加页面。"
+ },
+ "Pick a mode — clean up, sign or fill — and a filter like black & white.": {
+  "de": "Wähle einen Modus – aufräumen, unterschreiben oder ausfüllen – und einen Filter wie Schwarz-Weiß.",
+  "es": "Elige un modo (limpiar, firmar o rellenar) y un filtro como blanco y negro.",
+  "fr": "Choisissez un mode — nettoyer, signer ou remplir — et un filtre comme noir et blanc.",
+  "hi": "एक मोड चुनें — साफ़ करें, साइन करें या भरें — और ब्लैक-एंड-व्हाइट जैसा फ़िल्टर।",
+  "it": "Scegli una modalità (pulisci, firma o compila) e un filtro come il bianco e nero.",
+  "ja": "モード（クリーンアップ、署名、記入）と、白黒などのフィルタを選びます。",
+  "pt": "Escolha um modo — limpar, assinar ou preencher — e um filtro como preto e branco.",
+  "zh": "选择模式——清理、签名或填写——以及黑白等滤镜。"
+ },
+ "Export as a PDF; set a size limit or split pages if you need.": {
+  "de": "Exportiere als PDF; setze ein Größenlimit oder teile Seiten auf, wenn nötig.",
+  "es": "Exporta como PDF; pon un límite de tamaño o separa páginas si lo necesitas.",
+  "fr": "Exportez en PDF ; fixez une taille maximale ou séparez les pages si besoin.",
+  "hi": "PDF के रूप में एक्सपोर्ट करें; ज़रूरत हो तो साइज़ सीमा रखें या पेज अलग करें।",
+  "it": "Esporta come PDF; imposta un limite di dimensione o dividi le pagine se serve.",
+  "ja": "PDFで書き出し、必要ならサイズ上限やページ分割を設定します。",
+  "pt": "Exporte como PDF; defina um limite de tamanho ou divida as páginas se precisar.",
+  "zh": "导出为 PDF；需要时可设置大小上限或拆分页面。"
+ },
+ "Point the camera at what is in front of you and tap to describe it.": {
+  "de": "Richte die Kamera auf das, was vor dir ist, und tippe, um es beschreiben zu lassen.",
+  "es": "Apunta la cámara a lo que tienes delante y toca para que lo describa.",
+  "fr": "Pointez l'appareil photo vers ce qui est devant vous et touchez pour le faire décrire.",
+  "hi": "कैमरा सामने की चीज़ की ओर करें और उसका वर्णन सुनने के लिए टैप करें।",
+  "it": "Inquadra ciò che hai davanti e tocca per fartelo descrivere.",
+  "ja": "目の前のものにカメラを向け、タップすると説明してくれます。",
+  "pt": "Aponte a câmera para o que está à sua frente e toque para que seja descrito.",
+  "zh": "将相机对准眼前的东西，点按即可听到描述。"
+ },
+ "It speaks what it sees; tap Repeat to hear it again.": {
+  "de": "Es spricht aus, was es sieht; tippe auf Wiederholen, um es erneut zu hören.",
+  "es": "Dice en voz alta lo que ve; toca Repetir para oírlo otra vez.",
+  "fr": "Il dit ce qu'il voit ; touchez Répéter pour réentendre.",
+  "hi": "जो दिखता है वह बोलकर बताता है; फिर से सुनने के लिए दोहराएँ पर टैप करें।",
+  "it": "Dice ad alta voce ciò che vede; tocca Ripeti per riascoltarlo.",
+  "ja": "見えたものを読み上げます。「繰り返す」でもう一度聞けます。",
+  "pt": "Ele fala o que vê; toque em Repetir para ouvir de novo.",
+  "zh": "它会说出看到的内容；点按“重复”可再听一遍。"
+ },
+ "Set the speaking speed to taste.": {
+  "de": "Stell die Sprechgeschwindigkeit nach Geschmack ein.",
+  "es": "Ajusta la velocidad de la voz a tu gusto.",
+  "fr": "Réglez la vitesse de la voix à votre goût.",
+  "hi": "बोलने की रफ़्तार अपनी पसंद से सेट करें।",
+  "it": "Regola la velocità della voce come preferisci.",
+  "ja": "読み上げの速さはお好みで調整できます。",
+  "pt": "Ajuste a velocidade da fala como preferir.",
+  "zh": "按喜好设置语速。"
+ },
+ "Pick a photo or video to clean before you share it.": {
+  "de": "Wähle ein Foto oder Video, das du vor dem Teilen bereinigen willst.",
+  "es": "Elige una foto o un vídeo para limpiarlo antes de compartirlo.",
+  "fr": "Choisissez une photo ou une vidéo à nettoyer avant de la partager.",
+  "hi": "शेयर करने से पहले साफ़ करने के लिए कोई फ़ोटो या वीडियो चुनें।",
+  "it": "Scegli una foto o un video da ripulire prima di condividerlo.",
+  "ja": "共有する前にきれいにしたい写真や動画を選びます。",
+  "pt": "Escolha uma foto ou vídeo para limpar antes de compartilhar.",
+  "zh": "选择要在分享前清理的照片或视频。"
+ },
+ "It strips location and camera data and auto-selects faces plus personal text — plates, phone numbers, emails, IDs.": {
+  "de": "Es entfernt Standort- und Kameradaten und markiert automatisch Gesichter und persönlichen Text – Kennzeichen, Telefonnummern, E-Mails, Ausweise.",
+  "es": "Quita la ubicación y los datos de la cámara y selecciona automáticamente caras y texto personal: matrículas, teléfonos, correos, documentos.",
+  "fr": "Il retire la localisation et les données de l'appareil, et sélectionne automatiquement visages et texte personnel — plaques, numéros, e-mails, pièces d'identité.",
+  "hi": "यह लोकेशन और कैमरा डेटा हटाता है और चेहरे व निजी टेक्स्ट — नंबर प्लेट, फ़ोन नंबर, ईमेल, आईडी — अपने आप चुन लेता है।",
+  "it": "Rimuove posizione e dati della fotocamera e seleziona da solo volti e testo personale: targhe, numeri di telefono, email, documenti.",
+  "ja": "位置情報とカメラ情報を削除し、顔や個人情報（ナンバープレート、電話番号、メール、ID）を自動で選びます。",
+  "pt": "Remove a localização e os dados da câmera e seleciona automaticamente rostos e textos pessoais — placas, telefones, e-mails, documentos.",
+  "zh": "它会去除位置和相机数据，并自动选出人脸和个人文字——车牌、电话、邮箱、证件。"
+ },
+ "Save or share the scrubbed copy — your original stays untouched.": {
+  "de": "Sichere oder teile die bereinigte Kopie – dein Original bleibt unberührt.",
+  "es": "Guarda o comparte la copia limpia; el original queda intacto.",
+  "fr": "Enregistrez ou partagez la copie nettoyée — l'original reste intact.",
+  "hi": "साफ़ की गई कॉपी सेव या शेयर करें — आपकी मूल फ़ाइल वैसी ही रहती है।",
+  "it": "Salva o condividi la copia ripulita: l'originale resta intatto.",
+  "ja": "きれいにしたコピーを保存・共有します。元のファイルはそのままです。",
+  "pt": "Salve ou compartilhe a cópia limpa — o original fica intacto.",
+  "zh": "保存或分享清理后的副本——原文件保持不变。"
+ },
+ "Pick the photos you want to post.": {
+  "de": "Wähle die Fotos, die du posten willst.",
+  "es": "Elige las fotos que quieres publicar.",
+  "fr": "Choisissez les photos à publier.",
+  "hi": "जो फ़ोटो पोस्ट करनी हैं उन्हें चुनें।",
+  "it": "Scegli le foto da pubblicare.",
+  "ja": "投稿したい写真を選びます。",
+  "pt": "Escolha as fotos que quer publicar.",
+  "zh": "选择要发布的照片。"
+ },
+ "Choose a size or platform preset so they upload fast and look right.": {
+  "de": "Wähle eine Größe oder Plattform-Vorgabe, damit sie schnell hochladen und richtig aussehen.",
+  "es": "Elige un tamaño o una plataforma para que se suban rápido y se vean bien.",
+  "fr": "Choisissez une taille ou une plateforme pour qu'elles s'envoient vite et s'affichent bien.",
+  "hi": "साइज़ या प्लेटफ़ॉर्म चुनें ताकि वे जल्दी अपलोड हों और सही दिखें।",
+  "it": "Scegli una dimensione o una piattaforma perché si carichino in fretta e si vedano bene.",
+  "ja": "サイズやSNSのプリセットを選ぶと、すばやくアップでき見た目も整います。",
+  "pt": "Escolha um tamanho ou plataforma para que subam rápido e fiquem bonitas.",
+  "zh": "选择尺寸或平台预设，上传更快、显示更合适。"
+ },
+ "Export the share-ready copies.": {
+  "de": "Exportiere die fertigen Kopien zum Teilen.",
+  "es": "Exporta las copias listas para compartir.",
+  "fr": "Exportez les copies prêtes à partager.",
+  "hi": "शेयर के लिए तैयार कॉपियाँ एक्सपोर्ट करें।",
+  "it": "Esporta le copie pronte da condividere.",
+  "ja": "共有用に整えたコピーを書き出します。",
+  "pt": "Exporte as cópias prontas para compartilhar.",
+  "zh": "导出可直接分享的副本。"
+ },
+ "Paste a suspicious text, email or DM.": {
+  "de": "Füge eine verdächtige SMS, E-Mail oder Direktnachricht ein.",
+  "es": "Pega un mensaje, correo o MD sospechoso.",
+  "fr": "Collez un SMS, un e-mail ou un message privé suspect.",
+  "hi": "कोई संदिग्ध मैसेज, ईमेल या DM पेस्ट करें।",
+  "it": "Incolla un SMS, un'email o un messaggio privato sospetto.",
+  "ja": "怪しいSMS、メール、DMを貼り付けます。",
+  "pt": "Cole uma mensagem, e-mail ou DM suspeito.",
+  "zh": "粘贴可疑的短信、邮件或私信。"
+ },
+ "It flags scam signs — pressure, odd links, money asks — and explains them.": {
+  "de": "Es markiert Betrugszeichen – Druck, seltsame Links, Geldforderungen – und erklärt sie.",
+  "es": "Señala indicios de estafa (presión, enlaces raros, peticiones de dinero) y los explica.",
+  "fr": "Il repère les signes d'arnaque — pression, liens bizarres, demandes d'argent — et les explique.",
+  "hi": "यह ठगी के संकेत — दबाव, अजीब लिंक, पैसे की माँग — पहचानकर समझाता है।",
+  "it": "Segnala i segni di truffa (pressione, link strani, richieste di denaro) e li spiega.",
+  "ja": "急かす文言、怪しいリンク、金銭の要求などの詐欺の兆候を示し、説明します。",
+  "pt": "Ele aponta sinais de golpe — pressão, links estranhos, pedidos de dinheiro — e explica cada um.",
+  "zh": "它会标出诈骗迹象——施压、可疑链接、索要钱财——并逐一解释。"
+ },
+ "When in doubt, do not tap links; verify with the company directly.": {
+  "de": "Im Zweifel keine Links antippen; frag direkt beim Unternehmen nach.",
+  "es": "Si tienes dudas, no toques enlaces; confirma directamente con la empresa.",
+  "fr": "Dans le doute, ne touchez pas les liens ; vérifiez directement auprès de l'entreprise.",
+  "hi": "शक हो तो लिंक पर टैप न करें; सीधे कंपनी से पुष्टि करें।",
+  "it": "Nel dubbio non toccare i link; verifica direttamente con l'azienda.",
+  "ja": "迷ったらリンクは開かず、会社に直接確認しましょう。",
+  "pt": "Na dúvida, não toque em links; confirme direto com a empresa.",
+  "zh": "拿不准时不要点链接，直接向该公司核实。"
+ },
+ "Snap a photo of the letter, bill or card (or paste its text).": {
+  "de": "Fotografiere den Brief, die Rechnung oder die Karte (oder füge den Text ein).",
+  "es": "Haz una foto de la carta, la factura o la tarjeta (o pega su texto).",
+  "fr": "Photographiez la lettre, la facture ou la carte (ou collez son texte).",
+  "hi": "चिट्ठी, बिल या कार्ड की फ़ोटो लें (या उसका टेक्स्ट पेस्ट करें)।",
+  "it": "Fotografa la lettera, la bolletta o il biglietto (o incolla il testo).",
+  "ja": "手紙、請求書、カードを撮影します（文字を貼り付けても可）。",
+  "pt": "Fotografe a carta, a conta ou o cartão (ou cole o texto).",
+  "zh": "拍下信件、账单或卡片（或粘贴其中文字）。"
+ },
+ "Tap Make sense of it — you get what it is, the amount, and the date.": {
+  "de": "Tippe auf „Verständlich machen“ – du erfährst, was es ist, den Betrag und das Datum.",
+  "es": "Toca «Entenderlo»: verás qué es, el importe y la fecha.",
+  "fr": "Touchez « Y voir clair » — vous obtenez ce que c'est, le montant et la date.",
+  "hi": "“समझाओ” पर टैप करें — पता चलेगा यह क्या है, रकम और तारीख।",
+  "it": "Tocca «Fammi capire»: scopri cos'è, l'importo e la data.",
+  "ja": "「内容を理解する」をタップすると、何の書類か、金額、日付がわかります。",
+  "pt": "Toque em “Entender” — você vê o que é, o valor e a data.",
+  "zh": "点按“帮我看懂”——告诉你这是什么、金额和日期。"
+ },
+ "It lines them up and merges them into one tall image.": {
+  "de": "Es reiht sie auf und fügt sie zu einem langen Bild zusammen.",
+  "es": "Las alinea y las une en una sola imagen larga.",
+  "fr": "Il les aligne et les fusionne en une seule image haute.",
+  "hi": "यह उन्हें क्रम से जोड़कर एक लंबी तस्वीर बनाता है।",
+  "it": "Le allinea e le unisce in un'unica immagine lunga.",
+  "ja": "並べて1枚の縦長の画像につなげます。",
+  "pt": "Ele as alinha e junta numa única imagem comprida.",
+  "zh": "它会对齐并拼接成一张长图。"
+ },
+ "Paste your text and pick an action — Fix, Shorten, Bullets, Summarize or Rewrite.": {
+  "de": "Füge deinen Text ein und wähle eine Aktion – Korrigieren, Kürzen, Aufzählung, Zusammenfassen oder Umschreiben.",
+  "es": "Pega tu texto y elige una acción: Corregir, Acortar, Viñetas, Resumir o Reescribir.",
+  "fr": "Collez votre texte et choisissez une action — Corriger, Raccourcir, Puces, Résumer ou Réécrire.",
+  "hi": "अपना टेक्स्ट पेस्ट करें और कोई काम चुनें — ठीक करें, छोटा करें, बुलेट, सारांश या दोबारा लिखें।",
+  "it": "Incolla il testo e scegli un'azione: Correggi, Accorcia, Elenco, Riassumi o Riscrivi.",
+  "ja": "文章を貼り付け、「修正」「短く」「箇条書き」「要約」「書き直し」から選びます。",
+  "pt": "Cole seu texto e escolha uma ação — Corrigir, Encurtar, Tópicos, Resumir ou Reescrever.",
+  "zh": "粘贴文字并选择操作——修正、缩短、要点、总结或改写。"
+ },
+ "Fix, Shorten, Bullets and Summarize work on every phone; Rewrite and Reply use Apple Intelligence.": {
+  "de": "Korrigieren, Kürzen, Aufzählung und Zusammenfassen gehen auf jedem Telefon; Umschreiben und Antworten nutzen Apple Intelligence.",
+  "es": "Corregir, Acortar, Viñetas y Resumir funcionan en cualquier teléfono; Reescribir y Responder usan Apple Intelligence.",
+  "fr": "Corriger, Raccourcir, Puces et Résumer marchent sur tous les téléphones ; Réécrire et Répondre utilisent Apple Intelligence.",
+  "hi": "ठीक करें, छोटा करें, बुलेट और सारांश हर फ़ोन पर चलते हैं; दोबारा लिखें और जवाब Apple Intelligence से चलते हैं।",
+  "it": "Correggi, Accorcia, Elenco e Riassumi funzionano su ogni telefono; Riscrivi e Rispondi usano Apple Intelligence.",
+  "ja": "「修正」「短く」「箇条書き」「要約」はどのiPhoneでも使え、「書き直し」「返信」はApple Intelligenceを使います。",
+  "pt": "Corrigir, Encurtar, Tópicos e Resumir funcionam em qualquer telefone; Reescrever e Responder usam o Apple Intelligence.",
+  "zh": "修正、缩短、要点和总结在任何手机上都能用；改写和回复需要 Apple 智能。"
+ },
+ "Run it, then copy or share the result.": {
+  "de": "Ausführen, dann das Ergebnis kopieren oder teilen.",
+  "es": "Ejecútalo y luego copia o comparte el resultado.",
+  "fr": "Lancez, puis copiez ou partagez le résultat.",
+  "hi": "चलाएँ, फिर नतीजा कॉपी या शेयर करें।",
+  "it": "Avvia, poi copia o condividi il risultato.",
+  "ja": "実行して、結果をコピーまたは共有します。",
+  "pt": "Execute e depois copie ou compartilhe o resultado.",
+  "zh": "运行，然后复制或分享结果。"
+ },
+ "Pick a tool, type or paste what's on your mind, and run it.": {
+  "de": "Wähle ein Werkzeug, tippe oder füge ein, was dich beschäftigt, und starte es.",
+  "es": "Elige una herramienta, escribe o pega lo que tienes en mente y ejecútala.",
+  "fr": "Choisissez un outil, tapez ou collez ce qui vous trotte dans la tête, et lancez.",
+  "hi": "एक टूल चुनें, मन में जो है लिखें या पेस्ट करें, और चलाएँ।",
+  "it": "Scegli uno strumento, scrivi o incolla quello che hai in mente e avvialo.",
+  "ja": "ツールを選び、考えていることを入力か貼り付けして実行します。",
+  "pt": "Escolha uma ferramenta, digite ou cole o que está na sua cabeça e execute.",
+  "zh": "选一个工具，输入或粘贴你在想的事，然后运行。"
+ },
+ "Clear My Head and My Day work on every phone; the rest use Apple Intelligence where you have it.": {
+  "de": "„Kopf frei“ und „Mein Tag“ gehen auf jedem Telefon; der Rest nutzt Apple Intelligence, wo vorhanden.",
+  "es": "Despejar la mente y Mi día funcionan en cualquier teléfono; el resto usa Apple Intelligence si lo tienes.",
+  "fr": "Vider ma tête et Ma journée marchent sur tous les téléphones ; le reste utilise Apple Intelligence si vous l'avez.",
+  "hi": "“मन हल्का करें” और “मेरा दिन” हर फ़ोन पर चलते हैं; बाकी जहाँ उपलब्ध हो, Apple Intelligence से।",
+  "it": "Svuota la testa e La mia giornata funzionano su ogni telefono; il resto usa Apple Intelligence se disponibile.",
+  "ja": "「頭の整理」と「マイデイ」はどのiPhoneでも使え、ほかは対応機種でApple Intelligenceを使います。",
+  "pt": "Esvaziar a cabeça e Meu dia funcionam em qualquer telefone; o resto usa o Apple Intelligence quando disponível.",
+  "zh": "“理清思绪”和“我的一天”在任何手机上都能用；其余在支持的手机上使用 Apple 智能。"
+ },
+ "Nothing leaves your phone.": {
+  "de": "Nichts verlässt dein Telefon.",
+  "es": "Nada sale de tu teléfono.",
+  "fr": "Rien ne quitte votre téléphone.",
+  "hi": "कुछ भी आपके फ़ोन से बाहर नहीं जाता।",
+  "it": "Nulla lascia il tuo telefono.",
+  "ja": "何も端末の外に出ません。",
+  "pt": "Nada sai do seu telefone.",
+  "zh": "任何内容都不会离开你的手机。"
+ },
+ "Set it up with Face ID so only you can open it.": {
+  "de": "Richte es mit Face ID ein, damit nur du es öffnen kannst.",
+  "es": "Configúralo con Face ID para que solo tú puedas abrirlo.",
+  "fr": "Configurez-le avec Face ID pour que vous seul puissiez l'ouvrir.",
+  "hi": "Face ID से सेट करें ताकि सिर्फ़ आप ही इसे खोल सकें।",
+  "it": "Configuralo con Face ID così solo tu puoi aprirlo.",
+  "ja": "Face IDで設定すれば、あなただけが開けます。",
+  "pt": "Configure com o Face ID para que só você possa abrir.",
+  "zh": "用面容 ID 设置，只有你能打开。"
+ },
+ "Add private notes and photos; they are encrypted on your phone.": {
+  "de": "Füge private Notizen und Fotos hinzu; sie werden auf deinem Telefon verschlüsselt.",
+  "es": "Añade notas y fotos privadas; se cifran en tu teléfono.",
+  "fr": "Ajoutez des notes et photos privées ; elles sont chiffrées sur votre téléphone.",
+  "hi": "निजी नोट और फ़ोटो जोड़ें; ये आपके फ़ोन पर एन्क्रिप्ट होते हैं।",
+  "it": "Aggiungi note e foto private: vengono cifrate sul telefono.",
+  "ja": "プライベートなメモや写真を追加すると、端末内で暗号化されます。",
+  "pt": "Adicione notas e fotos privadas; elas são criptografadas no seu telefone.",
+  "zh": "添加私密笔记和照片；它们会在手机上加密。"
+ },
+ "Lock it when you are done — nothing syncs off the device.": {
+  "de": "Sperre es, wenn du fertig bist – nichts wird vom Gerät synchronisiert.",
+  "es": "Bloquéalo al terminar: nada se sincroniza fuera del dispositivo.",
+  "fr": "Verrouillez-le quand vous avez fini — rien n'est synchronisé hors de l'appareil.",
+  "hi": "काम हो जाए तो लॉक करें — कुछ भी डिवाइस से बाहर सिंक नहीं होता।",
+  "it": "Bloccalo quando hai finito: nulla viene sincronizzato fuori dal dispositivo.",
+  "ja": "使い終わったらロック。端末の外には何も同期されません。",
+  "pt": "Bloqueie quando terminar — nada é sincronizado fora do aparelho.",
+  "zh": "用完就锁上——不会同步到设备之外。"
+ },
+ "Pick a clip and choose what to do — trim, convert, mute, shrink or make a GIF.": {
+  "de": "Wähle einen Clip und was passieren soll – kürzen, umwandeln, stummschalten, verkleinern oder ein GIF machen.",
+  "es": "Elige un clip y qué hacer: recortar, convertir, silenciar, reducir o hacer un GIF.",
+  "fr": "Choisissez un clip et quoi faire — couper, convertir, couper le son, réduire ou créer un GIF.",
+  "hi": "एक क्लिप चुनें और काम चुनें — ट्रिम, बदलें, म्यूट, छोटा करें या GIF बनाएँ।",
+  "it": "Scegli una clip e cosa fare: taglia, converti, togli l'audio, riduci o crea una GIF.",
+  "ja": "クリップを選び、トリム、変換、消音、縮小、GIF作成から選びます。",
+  "pt": "Escolha um clipe e o que fazer — cortar, converter, tirar o som, reduzir ou fazer um GIF.",
+  "zh": "选择片段和操作——剪辑、转换、静音、压缩或制作 GIF。"
+ },
+ "Set the options for that mode, like a size limit.": {
+  "de": "Stell die Optionen für diesen Modus ein, etwa ein Größenlimit.",
+  "es": "Ajusta las opciones de ese modo, como un límite de tamaño.",
+  "fr": "Réglez les options de ce mode, comme une taille maximale.",
+  "hi": "उस मोड के विकल्प सेट करें, जैसे साइज़ सीमा।",
+  "it": "Imposta le opzioni di quella modalità, come un limite di dimensione.",
+  "ja": "サイズ上限など、そのモードの設定を選びます。",
+  "pt": "Ajuste as opções desse modo, como um limite de tamanho.",
+  "zh": "设置该模式的选项，例如大小上限。"
+ },
+ "Export, then save or share.": {
+  "de": "Exportieren, dann sichern oder teilen.",
+  "es": "Exporta y luego guarda o comparte.",
+  "fr": "Exportez, puis enregistrez ou partagez.",
+  "hi": "एक्सपोर्ट करें, फिर सेव या शेयर करें।",
+  "it": "Esporta, poi salva o condividi.",
+  "ja": "書き出して、保存または共有します。",
+  "pt": "Exporte e depois salve ou compartilhe.",
+  "zh": "导出，然后保存或分享。"
+ },
+ "Tap record and talk; your words are transcribed live on your phone.": {
+  "de": "Tippe auf Aufnehmen und sprich; deine Worte werden live auf deinem Telefon transkribiert.",
+  "es": "Toca grabar y habla; tus palabras se transcriben en directo en tu teléfono.",
+  "fr": "Touchez enregistrer et parlez ; vos mots sont transcrits en direct sur votre téléphone.",
+  "hi": "रिकॉर्ड पर टैप करें और बोलें; आपके शब्द फ़ोन पर ही तुरंत लिखे जाते हैं।",
+  "it": "Tocca registra e parla: le tue parole vengono trascritte in diretta sul telefono.",
+  "ja": "録音をタップして話すと、端末内でリアルタイムに文字起こしされます。",
+  "pt": "Toque em gravar e fale; suas palavras são transcritas ao vivo no seu telefone.",
+  "zh": "点按录音并说话；你的话会在手机上实时转写。"
+ },
+ "Pausing does not lose anything — it keeps going when you resume.": {
+  "de": "Pausieren verliert nichts – es geht weiter, wenn du fortsetzt.",
+  "es": "Pausar no pierde nada: sigue donde lo dejaste al reanudar.",
+  "fr": "Mettre en pause ne perd rien — ça reprend quand vous continuez.",
+  "hi": "रोकने से कुछ नहीं खोता — फिर शुरू करते ही आगे चलता है।",
+  "it": "Mettere in pausa non fa perdere nulla: riprende quando continui.",
+  "ja": "一時停止しても何も失われず、再開すると続きから記録します。",
+  "pt": "Pausar não perde nada — continua quando você retomar.",
+  "zh": "暂停不会丢失任何内容——继续时接着记录。"
+ },
+ "Stop to save the note; edit or share the text after.": {
+  "de": "Stopp speichert die Notiz; bearbeite oder teile den Text danach.",
+  "es": "Detén para guardar la nota; después edita o comparte el texto.",
+  "fr": "Arrêtez pour enregistrer la note ; modifiez ou partagez le texte ensuite.",
+  "hi": "नोट सेव करने के लिए रोकें; बाद में टेक्स्ट बदलें या शेयर करें।",
+  "it": "Ferma per salvare la nota; poi modifica o condividi il testo.",
+  "ja": "停止するとメモが保存され、あとで文章を編集・共有できます。",
+  "pt": "Pare para salvar a nota; depois edite ou compartilhe o texto.",
+  "zh": "停止即可保存笔记；之后可编辑或分享文字。"
+ },
+ "Add a receipt — photograph it or pick a photo. The store, date and total are read for you.": {
+  "de": "Füge einen Beleg hinzu – fotografiere ihn oder wähle ein Foto. Geschäft, Datum und Summe werden für dich gelesen.",
+  "es": "Añade un recibo: hazle una foto o elige una. La tienda, la fecha y el total se leen solos.",
+  "fr": "Ajoutez un reçu — photographiez-le ou choisissez une photo. Le magasin, la date et le total sont lus pour vous.",
+  "hi": "रसीद जोड़ें — उसकी फ़ोटो लें या कोई फ़ोटो चुनें। दुकान, तारीख और कुल अपने आप पढ़ लिए जाते हैं।",
+  "it": "Aggiungi uno scontrino: fotografalo o scegli una foto. Negozio, data e totale vengono letti per te.",
+  "ja": "レシートを撮るか写真を選んで追加。店名、日付、合計が自動で読み取られます。",
+  "pt": "Adicione um recibo — fotografe ou escolha uma foto. A loja, a data e o total são lidos para você.",
+  "zh": "添加收据——拍照或选择照片。商店、日期和总额会自动识别。"
+ },
+ "Search loosely: “cosco tv”, “the drill”, a rough amount — close enough still finds it.": {
+  "de": "Such ungefähr: „cosco tv“, „der Bohrer“, ein grober Betrag – ungefähr reicht.",
+  "es": "Busca a grandes rasgos: «cosco tv», «el taladro», un importe aproximado; con acercarse basta.",
+  "fr": "Cherchez approximativement : « cosco tv », « la perceuse », un montant approximatif — ça suffit.",
+  "hi": "मोटे तौर पर खोजें: “cosco tv”, “ड्रिल”, अंदाज़न रकम — करीब-करीब भी मिल जाता है।",
+  "it": "Cerca a grandi linee: «cosco tv», «il trapano», un importo approssimativo: basta avvicinarsi.",
+  "ja": "ざっくり検索でOK：「cosco tv」「ドリル」、おおよその金額でも見つかります。",
+  "pt": "Busque por alto: “cosco tv”, “a furadeira”, um valor aproximado — chegar perto já encontra.",
+  "zh": "模糊搜索即可：“cosco tv”“电钻”、大概的金额——差不多也能找到。"
+ },
+ "Sine": {
+  "de": "Sinus",
+  "es": "Senoidal",
+  "fr": "Sinusoïdale",
+  "hi": "साइन",
+  "it": "Sinusoidale",
+  "ja": "サイン波",
+  "pt": "Senoidal",
+  "zh": "正弦波"
+ },
+ "Triangle": {
+  "de": "Dreieck",
+  "es": "Triangular",
+  "fr": "Triangle",
+  "hi": "त्रिकोण",
+  "it": "Triangolare",
+  "ja": "三角波",
+  "pt": "Triangular",
+  "zh": "三角波"
+ },
+ "Red-weak (protan)": {
+  "de": "Rotschwäche (Protan)",
+  "es": "Débil al rojo (protán)",
+  "fr": "Faible au rouge (protan)",
+  "hi": "लाल-कमज़ोर (प्रोटान)",
+  "it": "Debole al rosso (protan)",
+  "ja": "赤が見えにくい（P型）",
+  "pt": "Fraco para vermelho (protan)",
+  "zh": "红色弱（红色盲型）"
+ },
+ "Green-weak (deutan)": {
+  "de": "Grünschwäche (Deutan)",
+  "es": "Débil al verde (deután)",
+  "fr": "Faible au vert (deutan)",
+  "hi": "हरा-कमज़ोर (ड्यूटान)",
+  "it": "Debole al verde (deutan)",
+  "ja": "緑が見えにくい（D型）",
+  "pt": "Fraco para verde (deutan)",
+  "zh": "绿色弱（绿色盲型）"
+ },
+ "Blue-weak (tritan)": {
+  "de": "Blauschwäche (Tritan)",
+  "es": "Débil al azul (tritán)",
+  "fr": "Faible au bleu (tritan)",
+  "hi": "नीला-कमज़ोर (ट्राइटान)",
+  "it": "Debole al blu (tritan)",
+  "ja": "青が見えにくい（T型）",
+  "pt": "Fraco para azul (tritan)",
+  "zh": "蓝色弱（蓝色盲型）"
+ },
+ "Red-weak": {
+  "de": "Rotschwäche",
+  "es": "Débil al rojo",
+  "fr": "Faible au rouge",
+  "hi": "लाल-कमज़ोर",
+  "it": "Debole al rosso",
+  "ja": "赤が見えにくい",
+  "pt": "Fraco para vermelho",
+  "zh": "红色弱"
+ },
+ "Green-weak": {
+  "de": "Grünschwäche",
+  "es": "Débil al verde",
+  "fr": "Faible au vert",
+  "hi": "हरा-कमज़ोर",
+  "it": "Debole al verde",
+  "ja": "緑が見えにくい",
+  "pt": "Fraco para verde",
+  "zh": "绿色弱"
+ },
+ "Blue-weak": {
+  "de": "Blauschwäche",
+  "es": "Débil al azul",
+  "fr": "Faible au bleu",
+  "hi": "नीला-कमज़ोर",
+  "it": "Debole al blu",
+  "ja": "青が見えにくい",
+  "pt": "Fraco para azul",
+  "zh": "蓝色弱"
+ },
+ "Orange": {
+  "de": "Orange",
+  "es": "Naranja",
+  "fr": "Orange",
+  "hi": "नारंगी",
+  "it": "Arancione",
+  "ja": "オレンジ",
+  "pt": "Laranja",
+  "zh": "橙色"
+ },
+ "Blue": {
+  "de": "Blau",
+  "es": "Azul",
+  "fr": "Bleu",
+  "hi": "नीला",
+  "it": "Blu",
+  "ja": "青",
+  "pt": "Azul",
+  "zh": "蓝色"
+ },
+ "Enhance": {
+  "de": "Verbessern",
+  "es": "Mejorar",
+  "fr": "Améliorer",
+  "hi": "बेहतर करें",
+  "it": "Migliora",
+  "ja": "補正",
+  "pt": "Melhorar",
+  "zh": "增强"
+ },
+ "Grayscale": {
+  "de": "Graustufen",
+  "es": "Escala de grises",
+  "fr": "Niveaux de gris",
+  "hi": "ग्रेस्केल",
+  "it": "Scala di grigi",
+  "ja": "グレースケール",
+  "pt": "Escala de cinza",
+  "zh": "灰度"
+ },
+ "business card read — save it to Contacts?": {
+  "de": "Visitenkarte gelesen – in Kontakte sichern?",
+  "es": "tarjeta de visita leída: ¿guardarla en Contactos?",
+  "fr": "carte de visite lue — l'enregistrer dans Contacts ?",
+  "hi": "बिज़नेस कार्ड पढ़ा गया — संपर्कों में सेव करें?",
+  "it": "biglietto da visita letto: salvarlo in Contatti?",
+  "ja": "枚の名刺を読み取りました。連絡先に保存しますか？",
+  "pt": "cartão de visita lido — salvar nos Contatos?",
+  "zh": "张名片已识别——保存到通讯录吗？"
+ },
+ "business cards read — save them to Contacts?": {
+  "de": "Visitenkarten gelesen – in Kontakte sichern?",
+  "es": "tarjetas de visita leídas: ¿guardarlas en Contactos?",
+  "fr": "cartes de visite lues — les enregistrer dans Contacts ?",
+  "hi": "बिज़नेस कार्ड पढ़े गए — संपर्कों में सेव करें?",
+  "it": "biglietti da visita letti: salvarli in Contatti?",
+  "ja": "枚の名刺を読み取りました。連絡先に保存しますか？",
+  "pt": "cartões de visita lidos — salvar nos Contatos?",
+  "zh": "张名片已识别——保存到通讯录吗？"
+ },
+ "Tuner": {
+  "de": "Stimmgerät",
+  "es": "Afinador",
+  "fr": "Accordeur",
+  "hi": "ट्यूनर",
+  "it": "Accordatore",
+  "ja": "チューナー",
+  "pt": "Afinador",
+  "zh": "调音器"
+ },
+ "Tone": {
+  "de": "Ton",
+  "es": "Tono",
+  "fr": "Son",
+  "hi": "टोन",
+  "it": "Tono",
+  "ja": "トーン",
+  "pt": "Tom",
+  "zh": "音调"
+ },
+ "Speaker test": {
+  "de": "Lautsprechertest",
+  "es": "Prueba de altavoz",
+  "fr": "Test du haut-parleur",
+  "hi": "स्पीकर टेस्ट",
+  "it": "Test altoparlante",
+  "ja": "スピーカーテスト",
+  "pt": "Teste de alto-falante",
+  "zh": "扬声器测试"
+ },
+ "Eject water": {
+  "de": "Wasser auswerfen",
+  "es": "Expulsar agua",
+  "fr": "Éjecter l'eau",
+  "hi": "पानी निकालें",
+  "it": "Espelli acqua",
+  "ja": "水抜き",
+  "pt": "Expulsar água",
+  "zh": "排水"
+ },
+ "Play tone": {
+  "de": "Ton abspielen",
+  "es": "Reproducir tono",
+  "fr": "Jouer le son",
+  "hi": "टोन बजाएँ",
+  "it": "Riproduci tono",
+  "ja": "トーンを再生",
+  "pt": "Tocar tom",
+  "zh": "播放音调"
+ },
+ "Pulsing… hold the phone speaker-down.": {
+  "de": "Pulsiert … halte den Lautsprecher nach unten.",
+  "es": "Vibrando… sujeta el teléfono con el altavoz hacia abajo.",
+  "fr": "Impulsions… tenez le haut-parleur vers le bas.",
+  "hi": "पल्स चल रहे हैं… फ़ोन का स्पीकर नीचे की ओर रखें।",
+  "it": "Impulsi in corso… tieni l'altoparlante rivolto verso il basso.",
+  "ja": "パルス中…スピーカーを下に向けて持ってください。",
+  "pt": "Pulsando… segure o telefone com o alto-falante para baixo.",
+  "zh": "正在脉冲……请将扬声器朝下。"
+ },
+ "Phone or earbuds get wet? 165 Hz pulses push water out of the speaker grille, like a sports watch does.": {
+  "de": "Telefon oder Ohrhörer nass geworden? 165-Hz-Impulse drücken Wasser aus dem Lautsprechergitter, wie bei einer Sportuhr.",
+  "es": "¿Se mojó el teléfono o los auriculares? Pulsos de 165 Hz sacan el agua de la rejilla del altavoz, como hace un reloj deportivo.",
+  "fr": "Téléphone ou écouteurs mouillés ? Des impulsions à 165 Hz chassent l'eau de la grille, comme une montre de sport.",
+  "hi": "फ़ोन या ईयरबड गीले हो गए? 165 Hz की पल्स स्पीकर की जाली से पानी बाहर धकेलती हैं, जैसे स्पोर्ट्स घड़ी करती है।",
+  "it": "Telefono o auricolari bagnati? Impulsi a 165 Hz spingono l'acqua fuori dalla griglia, come fa un orologio sportivo.",
+  "ja": "スマホやイヤホンが濡れた？165Hzのパルスでスピーカーの穴から水を押し出します。スポーツウォッチと同じ方法です。",
+  "pt": "Telefone ou fones molharam? Pulsos de 165 Hz empurram a água para fora da grade, como um relógio esportivo faz.",
+  "zh": "手机或耳机进水了？165 Hz 脉冲会把水从扬声器网孔推出，就像运动手表那样。"
+ },
+ "Eject water (12 s)": {
+  "de": "Wasser auswerfen (12 s)",
+  "es": "Expulsar agua (12 s)",
+  "fr": "Éjecter l'eau (12 s)",
+  "hi": "पानी निकालें (12 सेकंड)",
+  "it": "Espelli acqua (12 s)",
+  "ja": "水抜き（12秒）",
+  "pt": "Expulsar água (12 s)",
+  "zh": "排水（12 秒）"
+ },
+ "Redraw my signature": {
+  "de": "Unterschrift neu zeichnen",
+  "es": "Volver a dibujar mi firma",
+  "fr": "Refaire ma signature",
+  "hi": "हस्ताक्षर फिर से बनाएँ",
+  "it": "Ridisegna la mia firma",
+  "ja": "署名を書き直す",
+  "pt": "Refazer minha assinatura",
+  "zh": "重新签名"
+ },
+ "When the tool finishes, an email opens with the result attached. You tap Send.": {
+  "de": "Wenn das Werkzeug fertig ist, öffnet sich eine E-Mail mit dem Ergebnis im Anhang. Du tippst auf Senden.",
+  "es": "Cuando la herramienta termina, se abre un correo con el resultado adjunto. Tú tocas Enviar.",
+  "fr": "Quand l'outil a fini, un e-mail s'ouvre avec le résultat en pièce jointe. Vous touchez Envoyer.",
+  "hi": "टूल खत्म होने पर नतीजे के साथ एक ईमेल खुलता है। आप भेजें पर टैप करें।",
+  "it": "Quando lo strumento finisce, si apre un'email con il risultato allegato. Tocchi tu Invia.",
+  "ja": "ツールが終わると結果を添付したメールが開きます。送信はあなたがタップします。",
+  "pt": "Quando a ferramenta termina, abre-se um e-mail com o resultado anexado. Você toca em Enviar.",
+  "zh": "工具完成后会打开一封附有结果的邮件，由你点按发送。"
+ },
+ "When the tool finishes, a message opens with the result attached. You tap Send.": {
+  "de": "Wenn das Werkzeug fertig ist, öffnet sich eine Nachricht mit dem Ergebnis im Anhang. Du tippst auf Senden.",
+  "es": "Cuando la herramienta termina, se abre un mensaje con el resultado adjunto. Tú tocas Enviar.",
+  "fr": "Quand l'outil a fini, un message s'ouvre avec le résultat joint. Vous touchez Envoyer.",
+  "hi": "टूल खत्म होने पर नतीजे के साथ एक मैसेज खुलता है। आप भेजें पर टैप करें।",
+  "it": "Quando lo strumento finisce, si apre un messaggio con il risultato allegato. Tocchi tu Invia.",
+  "ja": "ツールが終わると結果を添付したメッセージが開きます。送信はあなたがタップします。",
+  "pt": "Quando a ferramenta termina, abre-se uma mensagem com o resultado anexado. Você toca em Enviar.",
+  "zh": "工具完成后会打开一条附有结果的信息，由你点按发送。"
+ },
+ "Add the first step": {
+  "de": "Ersten Schritt hinzufügen",
+  "es": "Añadir el primer paso",
+  "fr": "Ajouter la première étape",
+  "hi": "पहला चरण जोड़ें",
+  "it": "Aggiungi il primo passo",
+  "ja": "最初のステップを追加",
+  "pt": "Adicionar o primeiro passo",
+  "zh": "添加第一步"
+ },
+ "Add a step": {
+  "de": "Schritt hinzufügen",
+  "es": "Añadir un paso",
+  "fr": "Ajouter une étape",
+  "hi": "एक चरण जोड़ें",
+  "it": "Aggiungi un passo",
+  "ja": "ステップを追加",
+  "pt": "Adicionar um passo",
+  "zh": "添加一步"
+ },
+ "Stop and run": {
+  "de": "Stoppen und ausführen",
+  "es": "Detener y ejecutar",
+  "fr": "Arrêter et lancer",
+  "hi": "रोकें और चलाएँ",
+  "it": "Ferma ed esegui",
+  "ja": "停止して実行",
+  "pt": "Parar e executar",
+  "zh": "停止并运行"
+ },
+ "Recording… tap Stop when you're done.": {
+  "de": "Aufnahme … tippe auf Stopp, wenn du fertig bist.",
+  "es": "Grabando… toca Detener cuando termines.",
+  "fr": "Enregistrement… touchez Arrêter quand vous avez fini.",
+  "hi": "रिकॉर्ड हो रहा है… हो जाए तो रोकें पर टैप करें।",
+  "it": "Registrazione… tocca Stop quando hai finito.",
+  "ja": "録音中…終わったら「停止」をタップ。",
+  "pt": "Gravando… toque em Parar quando terminar.",
+  "zh": "录音中……完成后点按“停止”。"
+ },
+ "Record now, or pick a voice memo or any sound file. It never leaves this phone.": {
+  "de": "Jetzt aufnehmen oder eine Sprachmemo oder Audiodatei wählen. Sie verlässt dieses Telefon nie.",
+  "es": "Graba ahora o elige una nota de voz o cualquier archivo de sonido. Nunca sale de este teléfono.",
+  "fr": "Enregistrez maintenant, ou choisissez un mémo vocal ou un fichier son. Il ne quitte jamais ce téléphone.",
+  "hi": "अभी रिकॉर्ड करें, या कोई वॉइस मेमो या साउंड फ़ाइल चुनें। यह इस फ़ोन से बाहर नहीं जाती।",
+  "it": "Registra ora o scegli un memo vocale o un file audio. Non lascia mai questo telefono.",
+  "ja": "今すぐ録音するか、ボイスメモや音声ファイルを選びます。この端末の外には出ません。",
+  "pt": "Grave agora ou escolha um memorando de voz ou arquivo de som. Ele nunca sai deste telefone.",
+  "zh": "现在录音，或选择语音备忘录或任意音频文件。它永远不会离开这部手机。"
+ },
+ "Choose PDFs": {
+  "de": "PDFs wählen",
+  "es": "Elegir PDF",
+  "fr": "Choisir des PDF",
+  "hi": "PDF चुनें",
+  "it": "Scegli i PDF",
+  "ja": "PDFを選ぶ",
+  "pt": "Escolher PDFs",
+  "zh": "选择 PDF"
+ },
+ "Pick them in the order you want. They are joined into one PDF.": {
+  "de": "Wähle sie in der gewünschten Reihenfolge. Sie werden zu einem PDF zusammengefügt.",
+  "es": "Elígelos en el orden que quieras. Se unen en un solo PDF.",
+  "fr": "Choisissez-les dans l'ordre voulu. Ils sont réunis en un seul PDF.",
+  "hi": "उन्हें उसी क्रम में चुनें जैसा चाहिए। वे एक PDF में जुड़ जाएँगी।",
+  "it": "Sceglili nell'ordine che vuoi. Vengono uniti in un solo PDF.",
+  "ja": "並べたい順に選んでください。1つのPDFにまとめます。",
+  "pt": "Escolha na ordem que quiser. Eles são unidos num único PDF.",
+  "zh": "按你想要的顺序选择，它们会合并成一个 PDF。"
+ },
+ "Pick one, or several at once. Each one gets the same steps.": {
+  "de": "Wähle eins oder mehrere auf einmal. Jedes bekommt dieselben Schritte.",
+  "es": "Elige uno o varios a la vez. Cada uno recibe los mismos pasos.",
+  "fr": "Choisissez-en un ou plusieurs à la fois. Chacun reçoit les mêmes étapes.",
+  "hi": "एक या एक साथ कई चुनें। हर एक पर वही चरण चलते हैं।",
+  "it": "Scegline uno o più insieme. Ognuno riceve gli stessi passaggi.",
+  "ja": "1つでも複数でも選べます。どれにも同じ手順が適用されます。",
+  "pt": "Escolha um ou vários de uma vez. Cada um recebe os mesmos passos.",
+  "zh": "可选一个或多个，每个都会执行相同的步骤。"
+ },
+ "This phone has no Mail account set up, so use Save or share.": {
+  "de": "Auf diesem Telefon ist kein Mail-Konto eingerichtet – nutze Sichern oder Teilen.",
+  "es": "Este teléfono no tiene una cuenta de Mail configurada; usa Guardar o compartir.",
+  "fr": "Aucun compte Mail n'est configuré sur ce téléphone ; utilisez Enregistrer ou partager.",
+  "hi": "इस फ़ोन पर Mail खाता सेट नहीं है, इसलिए सेव या शेयर करें का उपयोग करें।",
+  "it": "Su questo telefono non è configurato un account Mail: usa Salva o condividi.",
+  "ja": "この端末にはメールアカウントが設定されていません。保存または共有を使ってください。",
+  "pt": "Este telefone não tem conta do Mail configurada; use Salvar ou compartilhar.",
+  "zh": "这部手机未设置邮件账户，请使用“保存或分享”。"
+ },
+ "This device can't send messages, so use Save or share.": {
+  "de": "Dieses Gerät kann keine Nachrichten senden – nutze Sichern oder Teilen.",
+  "es": "Este dispositivo no puede enviar mensajes; usa Guardar o compartir.",
+  "fr": "Cet appareil ne peut pas envoyer de messages ; utilisez Enregistrer ou partager.",
+  "hi": "यह डिवाइस मैसेज नहीं भेज सकता, इसलिए सेव या शेयर करें का उपयोग करें।",
+  "it": "Questo dispositivo non può inviare messaggi: usa Salva o condividi.",
+  "ja": "この端末ではメッセージを送れません。保存または共有を使ってください。",
+  "pt": "Este aparelho não pode enviar mensagens; use Salvar ou compartilhar.",
+  "zh": "此设备无法发送信息，请使用“保存或分享”。"
+ },
+ "Here's what it did": {
+  "de": "Das hat es gemacht",
+  "es": "Esto es lo que hizo",
+  "fr": "Voici ce qu'il a fait",
+  "hi": "इसने यह किया",
+  "it": "Ecco cosa ha fatto",
+  "ja": "実行した内容",
+  "pt": "Veja o que ele fez",
+  "zh": "它完成了这些"
+ },
+ "Here's how far it got": {
+  "de": "So weit ist es gekommen",
+  "es": "Hasta aquí llegó",
+  "fr": "Voici jusqu'où il est allé",
+  "hi": "यह यहाँ तक पहुँचा",
+  "it": "Ecco fin dove è arrivato",
+  "ja": "ここまで進みました",
+  "pt": "Veja até onde ele chegou",
+  "zh": "它进行到了这里"
+ },
+ "Paused on what you grabbed.": {
+  "de": "Angehalten bei dem, was du erfasst hast.",
+  "es": "En pausa sobre lo que capturaste.",
+  "fr": "En pause sur ce que vous avez saisi.",
+  "hi": "जो आपने पकड़ा उस पर रुका है।",
+  "it": "In pausa su ciò che hai acquisito.",
+  "ja": "取り込んだ内容で一時停止中。",
+  "pt": "Pausado no que você capturou.",
+  "zh": "已定格在你截取的内容上。"
+ },
+ "Tap any highlighted line to grab just that. Pinch to zoom.": {
+  "de": "Tippe auf eine markierte Zeile, um nur diese zu übernehmen. Zum Zoomen aufziehen.",
+  "es": "Toca cualquier línea resaltada para quedarte solo con esa. Pellizca para ampliar.",
+  "fr": "Touchez une ligne surlignée pour ne garder qu'elle. Pincez pour zoomer.",
+  "hi": "सिर्फ़ वही लेने के लिए किसी हाइलाइट की गई लाइन पर टैप करें। ज़ूम के लिए पिंच करें।",
+  "it": "Tocca una riga evidenziata per prendere solo quella. Allarga con due dita per ingrandire.",
+  "ja": "ハイライトされた行をタップするとその行だけ取り込めます。ピンチで拡大。",
+  "pt": "Toque em qualquer linha destacada para pegar só ela. Faça pinça para ampliar.",
+  "zh": "点按任一高亮行即可只取那一行。双指缩放。"
+ },
+ "Duplicates": {
+  "de": "Duplikate",
+  "es": "Duplicados",
+  "fr": "Doublons",
+  "hi": "डुप्लिकेट",
+  "it": "Duplicati",
+  "ja": "重複",
+  "pt": "Duplicadas",
+  "zh": "重复项"
+ },
+ "item": {
+  "de": "Element",
+  "es": "elemento",
+  "fr": "élément",
+  "hi": "आइटम",
+  "it": "elemento",
+  "ja": "件",
+  "pt": "item",
+  "zh": "项"
+ },
+ "items": {
+  "de": "Elemente",
+  "es": "elementos",
+  "fr": "éléments",
+  "hi": "आइटम",
+  "it": "elementi",
+  "ja": "件",
+  "pt": "itens",
+  "zh": "项"
+ },
+ "Open Settings to allow photos": {
+  "de": "Einstellungen öffnen, um Fotos zu erlauben",
+  "es": "Abrir Ajustes para permitir las fotos",
+  "fr": "Ouvrir Réglages pour autoriser les photos",
+  "hi": "फ़ोटो की अनुमति देने के लिए सेटिंग्स खोलें",
+  "it": "Apri Impostazioni per consentire le foto",
+  "ja": "設定を開いて写真へのアクセスを許可",
+  "pt": "Abrir Ajustes para permitir as fotos",
+  "zh": "打开设置以允许访问照片"
+ },
+ "Allow photo access": {
+  "de": "Fotozugriff erlauben",
+  "es": "Permitir acceso a fotos",
+  "fr": "Autoriser l'accès aux photos",
+  "hi": "फ़ोटो एक्सेस दें",
+  "it": "Consenti l'accesso alle foto",
+  "ja": "写真へのアクセスを許可",
+  "pt": "Permitir acesso às fotos",
+  "zh": "允许访问照片"
+ },
+ "Deselect all": {
+  "de": "Alle abwählen",
+  "es": "Desmarcar todo",
+  "fr": "Tout désélectionner",
+  "hi": "सभी अचयनित करें",
+  "it": "Deseleziona tutto",
+  "ja": "すべて選択解除",
+  "pt": "Desmarcar tudo",
+  "zh": "全部取消选择"
+ },
+ "Correct": {
+  "de": "Korrigieren",
+  "es": "Corregir",
+  "fr": "Corriger",
+  "hi": "सुधारें",
+  "it": "Correggi",
+  "ja": "補正",
+  "pt": "Corrigir",
+  "zh": "校正"
+ },
+ "Name it": {
+  "de": "Benennen",
+  "es": "Nombrar",
+  "fr": "Nommer",
+  "hi": "नाम बताएँ",
+  "it": "Dai un nome",
+  "ja": "名前を表示",
+  "pt": "Nomear",
+  "zh": "识别名称"
+ },
+ "Simulate": {
+  "de": "Simulieren",
+  "es": "Simular",
+  "fr": "Simuler",
+  "hi": "सिम्युलेट करें",
+  "it": "Simula",
+  "ja": "シミュレート",
+  "pt": "Simular",
+  "zh": "模拟"
+ },
+ "Starting camera… or pick a photo below": {
+  "de": "Kamera startet … oder wähle unten ein Foto",
+  "es": "Iniciando la cámara… o elige una foto abajo",
+  "fr": "Démarrage de l'appareil photo… ou choisissez une photo ci-dessous",
+  "hi": "कैमरा शुरू हो रहा है… या नीचे कोई फ़ोटो चुनें",
+  "it": "Avvio della fotocamera… o scegli una foto qui sotto",
+  "ja": "カメラを起動中…または下で写真を選択",
+  "pt": "Iniciando a câmera… ou escolha uma foto abaixo",
+  "zh": "正在启动相机……或在下方选择照片"
+ },
+ "Camera access is off — allow it in Settings, or pick a photo": {
+  "de": "Kamerazugriff ist aus – erlaube ihn in den Einstellungen oder wähle ein Foto",
+  "es": "El acceso a la cámara está desactivado: actívalo en Ajustes o elige una foto",
+  "fr": "L'accès à l'appareil photo est désactivé — autorisez-le dans Réglages, ou choisissez une photo",
+  "hi": "कैमरा एक्सेस बंद है — सेटिंग्स में अनुमति दें या कोई फ़ोटो चुनें",
+  "it": "L'accesso alla fotocamera è disattivato: consentilo in Impostazioni o scegli una foto",
+  "ja": "カメラへのアクセスがオフです。設定で許可するか、写真を選んでください",
+  "pt": "O acesso à câmera está desligado — permita em Ajustes ou escolha uma foto",
+  "zh": "相机访问已关闭——请在设置中允许，或选择一张照片"
+ },
+ "Live": {
+  "de": "Live",
+  "es": "En vivo",
+  "fr": "En direct",
+  "hi": "लाइव",
+  "it": "Dal vivo",
+  "ja": "ライブ",
+  "pt": "Ao vivo",
+  "zh": "实时"
+ },
+ "Open Settings to allow contacts": {
+  "de": "Einstellungen öffnen, um Kontakte zu erlauben",
+  "es": "Abrir Ajustes para permitir los contactos",
+  "fr": "Ouvrir Réglages pour autoriser les contacts",
+  "hi": "संपर्कों की अनुमति देने के लिए सेटिंग्स खोलें",
+  "it": "Apri Impostazioni per consentire i contatti",
+  "ja": "設定を開いて連絡先へのアクセスを許可",
+  "pt": "Abrir Ajustes para permitir os contatos",
+  "zh": "打开设置以允许访问通讯录"
+ },
+ "Allow contacts access": {
+  "de": "Kontaktzugriff erlauben",
+  "es": "Permitir acceso a contactos",
+  "fr": "Autoriser l'accès aux contacts",
+  "hi": "संपर्क एक्सेस दें",
+  "it": "Consenti l'accesso ai contatti",
+  "ja": "連絡先へのアクセスを許可",
+  "pt": "Permitir acesso aos contatos",
+  "zh": "允许访问通讯录"
+ },
+ "These have no name and no number — usually safe to delete. Back up first.": {
+  "de": "Diese haben weder Namen noch Nummer – meist gefahrlos löschbar. Vorher sichern.",
+  "es": "No tienen nombre ni número: normalmente se pueden borrar sin problema. Haz una copia antes.",
+  "fr": "Ils n'ont ni nom ni numéro — en général on peut les supprimer. Sauvegardez d'abord.",
+  "hi": "इनमें न नाम है न नंबर — आम तौर पर हटाना सुरक्षित है। पहले बैकअप लें।",
+  "it": "Non hanno né nome né numero: di solito si possono eliminare. Prima fai un backup.",
+  "ja": "名前も番号もない連絡先です。通常は削除して問題ありません。先にバックアップを。",
+  "pt": "Não têm nome nem número — em geral dá para apagar. Faça backup antes.",
+  "zh": "这些既无姓名也无号码——通常可以放心删除。请先备份。"
+ },
+ "Tap one to add what's missing in the contact editor.": {
+  "de": "Tippe auf einen, um im Kontakteditor zu ergänzen, was fehlt.",
+  "es": "Toca uno para añadir lo que falta en el editor de contactos.",
+  "fr": "Touchez-en un pour compléter ce qui manque dans l'éditeur de contacts.",
+  "hi": "जो कमी है उसे संपर्क एडिटर में जोड़ने के लिए किसी एक पर टैप करें।",
+  "it": "Toccane uno per aggiungere ciò che manca nell'editor dei contatti.",
+  "ja": "タップすると連絡先エディタで足りない情報を追加できます。",
+  "pt": "Toque em um para completar o que falta no editor de contatos.",
+  "zh": "点按其中一个，在联系人编辑器里补全缺少的信息。"
+ },
+ "cell may be misread — marked in orange. Tap the photo to compare.": {
+  "de": "Zelle vielleicht falsch gelesen – orange markiert. Tippe auf das Foto zum Vergleichen.",
+  "es": "celda puede estar mal leída: marcada en naranja. Toca la foto para comparar.",
+  "fr": "cellule peut-être mal lue — en orange. Touchez la photo pour comparer.",
+  "hi": "सेल शायद गलत पढ़ा गया — नारंगी में चिह्नित। तुलना के लिए फ़ोटो पर टैप करें।",
+  "it": "cella forse letta male: segnata in arancione. Tocca la foto per confrontare.",
+  "ja": "個のセルを読み違えた可能性があります（オレンジ表示）。写真をタップして比較してください。",
+  "pt": "célula pode ter sido mal lida — marcada em laranja. Toque na foto para comparar.",
+  "zh": "个单元格可能识别有误（橙色标出）。点按照片进行对照。"
+ },
+ "cells may be misread — marked in orange. Compare with the photo.": {
+  "de": "Zellen vielleicht falsch gelesen – orange markiert. Vergleiche mit dem Foto.",
+  "es": "celdas pueden estar mal leídas: marcadas en naranja. Compáralas con la foto.",
+  "fr": "cellules peut-être mal lues — en orange. Comparez avec la photo.",
+  "hi": "सेल शायद गलत पढ़े गए — नारंगी में चिह्नित। फ़ोटो से मिलान करें।",
+  "it": "celle forse lette male: segnate in arancione. Confronta con la foto.",
+  "ja": "個のセルを読み違えた可能性があります（オレンジ表示）。写真と見比べてください。",
+  "pt": "células podem ter sido mal lidas — marcadas em laranja. Compare com a foto.",
+  "zh": "个单元格可能识别有误（橙色标出）。请与照片对照。"
+ },
+ "Open a different file": {
+  "de": "Andere Datei öffnen",
+  "es": "Abrir otro archivo",
+  "fr": "Ouvrir un autre fichier",
+  "hi": "दूसरी फ़ाइल खोलें",
+  "it": "Apri un altro file",
+  "ja": "別のファイルを開く",
+  "pt": "Abrir outro arquivo",
+  "zh": "打开其他文件"
+ },
+ "Flash it": {
+  "de": "Blinken lassen",
+  "es": "Hacerlo parpadear",
+  "fr": "Le faire clignoter",
+  "hi": "फ़्लैश करें",
+  "it": "Fallo lampeggiare",
+  "ja": "点滅させる",
+  "pt": "Piscar",
+  "zh": "闪烁"
+ },
+ "Choose photos & videos": {
+  "de": "Fotos & Videos wählen",
+  "es": "Elegir fotos y vídeos",
+  "fr": "Choisir photos et vidéos",
+  "hi": "फ़ोटो और वीडियो चुनें",
+  "it": "Scegli foto e video",
+  "ja": "写真と動画を選ぶ",
+  "pt": "Escolher fotos e vídeos",
+  "zh": "选择照片和视频"
+ },
+ "Choose a different batch": {
+  "de": "Andere Auswahl wählen",
+  "es": "Elegir otro lote",
+  "fr": "Choisir un autre lot",
+  "hi": "दूसरा बैच चुनें",
+  "it": "Scegli un altro gruppo",
+  "ja": "別のまとまりを選ぶ",
+  "pt": "Escolher outro lote",
+  "zh": "选择另一批"
+ },
+ "Resume": {
+  "de": "Fortsetzen",
+  "es": "Reanudar",
+  "fr": "Reprendre",
+  "hi": "फिर से शुरू करें",
+  "it": "Riprendi",
+  "ja": "再開",
+  "pt": "Retomar",
+  "zh": "继续"
+ },
+ "Works quietly: no location arrow on screen, GPS only while you drive. Nothing leaves your phone.": {
+  "de": "Arbeitet unauffällig: kein Standortpfeil, GPS nur während der Fahrt. Nichts verlässt dein Telefon.",
+  "es": "Funciona en silencio: sin flecha de ubicación en pantalla y GPS solo mientras conduces. Nada sale de tu teléfono.",
+  "fr": "Fonctionne discrètement : pas de flèche de localisation, GPS seulement pendant la conduite. Rien ne quitte votre téléphone.",
+  "hi": "चुपचाप काम करता है: स्क्रीन पर लोकेशन तीर नहीं, GPS सिर्फ़ गाड़ी चलाते समय। कुछ भी फ़ोन से बाहर नहीं जाता।",
+  "it": "Lavora in silenzio: nessuna freccia della posizione, GPS solo mentre guidi. Nulla lascia il telefono.",
+  "ja": "静かに動作：位置情報の矢印は表示されず、GPSは運転中だけ。何も端末の外に出ません。",
+  "pt": "Funciona discretamente: sem seta de localização na tela, GPS só enquanto você dirige. Nada sai do seu telefone.",
+  "zh": "安静运行：屏幕上不显示定位箭头，只在开车时使用 GPS。任何内容都不会离开手机。"
+ },
+ "Allow location “Always” so it saves by itself without the location arrow showing. Until then, it picks up your last drive when you open Tenzy.": {
+  "de": "Erlaube den Standort „Immer“, damit es ohne Standortpfeil von selbst speichert. Bis dahin übernimmt es deine letzte Fahrt, wenn du Tenzy öffnest.",
+  "es": "Permite la ubicación «Siempre» para que se guarde solo sin la flecha de ubicación. Hasta entonces, toma tu último trayecto al abrir Tenzy.",
+  "fr": "Autorisez la localisation « Toujours » pour qu'il enregistre seul sans la flèche. D'ici là, il reprend votre dernier trajet à l'ouverture de Tenzy.",
+  "hi": "लोकेशन को “हमेशा” की अनुमति दें ताकि यह बिना लोकेशन तीर के खुद सेव करे। तब तक, Tenzy खोलने पर यह आपकी आखिरी ड्राइव ले लेता है।",
+  "it": "Consenti la posizione «Sempre» così salva da solo senza la freccia. Fino ad allora, prende l'ultimo tragitto quando apri Tenzy.",
+  "ja": "位置情報を「常に」許可すると、矢印を表示せずに自動で保存します。それまではTenzyを開いたときに最後の運転を取り込みます。",
+  "pt": "Permita a localização “Sempre” para salvar sozinho sem a seta aparecer. Até lá, ele pega sua última viagem quando você abre o Tenzy.",
+  "zh": "将定位设为“始终”，它就能在不显示定位箭头的情况下自动保存。在此之前，打开 Tenzy 时会补上你最近一次驾驶。"
+ },
+ "Mirrored for the windshield · tap to flip": {
+  "de": "Für die Windschutzscheibe gespiegelt · tippen zum Umdrehen",
+  "es": "Reflejado para el parabrisas · toca para girar",
+  "fr": "Inversé pour le pare-brise · touchez pour retourner",
+  "hi": "विंडशील्ड के लिए उल्टा · पलटने के लिए टैप करें",
+  "it": "Specchiato per il parabrezza · tocca per capovolgere",
+  "ja": "フロントガラス用に反転中・タップで戻す",
+  "pt": "Espelhado para o para-brisa · toque para inverter",
+  "zh": "已镜像用于挡风玻璃 · 点按切换"
+ },
+ "Normal view": {
+  "de": "Normale Ansicht",
+  "es": "Vista normal",
+  "fr": "Vue normale",
+  "hi": "सामान्य दृश्य",
+  "it": "Vista normale",
+  "ja": "通常表示",
+  "pt": "Vista normal",
+  "zh": "正常视图"
+ },
+ "Hold": {
+  "de": "Halten",
+  "es": "Retener",
+  "fr": "Figer",
+  "hi": "होल्ड",
+  "it": "Blocca",
+  "ja": "ホールド",
+  "pt": "Segurar",
+  "zh": "锁定"
+ },
+ "Release": {
+  "de": "Freigeben",
+  "es": "Soltar",
+  "fr": "Libérer",
+  "hi": "छोड़ें",
+  "it": "Sblocca",
+  "ja": "解除",
+  "pt": "Soltar",
+  "zh": "释放"
+ },
+ "Plain English": {
+  "de": "Einfach erklärt",
+  "es": "Lenguaje sencillo",
+  "fr": "Langage simple",
+  "hi": "आसान भाषा",
+  "it": "Parole semplici",
+  "ja": "やさしい言葉",
+  "pt": "Linguagem simples",
+  "zh": "通俗说法"
+ },
+ "Gist": {
+  "de": "Kern",
+  "es": "Resumen",
+  "fr": "L'essentiel",
+  "hi": "सार",
+  "it": "In breve",
+  "ja": "要点",
+  "pt": "Resumo",
+  "zh": "要点"
+ },
+ "Thinking…": {
+  "de": "Denkt nach …",
+  "es": "Pensando…",
+  "fr": "Réflexion…",
+  "hi": "सोच रहा है…",
+  "it": "Sto pensando…",
+  "ja": "考え中…",
+  "pt": "Pensando…",
+  "zh": "思考中……"
+ },
+ "Put it in plain English": {
+  "de": "Einfach erklären",
+  "es": "Explicarlo en lenguaje sencillo",
+  "fr": "Le dire simplement",
+  "hi": "आसान भाषा में बताएँ",
+  "it": "Spiegalo in parole semplici",
+  "ja": "やさしい言葉にする",
+  "pt": "Explicar em linguagem simples",
+  "zh": "用通俗的话说"
+ },
+ "Tap Start and captions appear here.": {
+  "de": "Tippe auf Start, und hier erscheinen Untertitel.",
+  "es": "Toca Iniciar y aquí aparecerán los subtítulos.",
+  "fr": "Touchez Démarrer et les sous-titres s'affichent ici.",
+  "hi": "शुरू करें पर टैप करें, कैप्शन यहाँ दिखेंगे।",
+  "it": "Tocca Avvia e qui compaiono i sottotitoli.",
+  "ja": "「開始」をタップすると、ここに字幕が表示されます。",
+  "pt": "Toque em Iniciar e as legendas aparecem aqui.",
+  "zh": "点按“开始”，字幕就会显示在这里。"
+ },
+ "Start captions": {
+  "de": "Untertitel starten",
+  "es": "Iniciar subtítulos",
+  "fr": "Démarrer les sous-titres",
+  "hi": "कैप्शन शुरू करें",
+  "it": "Avvia i sottotitoli",
+  "ja": "字幕を開始",
+  "pt": "Iniciar legendas",
+  "zh": "开始字幕"
+ },
+ "Recognised on your phone — nothing is uploaded. Works offline.": {
+  "de": "Auf deinem Telefon erkannt – nichts wird hochgeladen. Funktioniert offline.",
+  "es": "Se reconoce en tu teléfono: no se sube nada. Funciona sin conexión.",
+  "fr": "Reconnu sur votre téléphone — rien n'est envoyé. Fonctionne hors ligne.",
+  "hi": "आपके फ़ोन पर ही पहचाना जाता है — कुछ भी अपलोड नहीं होता। ऑफ़लाइन चलता है।",
+  "it": "Riconosciuto sul telefono: non si carica nulla. Funziona offline.",
+  "ja": "端末内で認識。何もアップロードされず、オフラインでも使えます。",
+  "pt": "Reconhecido no seu telefone — nada é enviado. Funciona offline.",
+  "zh": "在手机上识别——不上传任何内容，离线也能用。"
+ },
+ "This language isn't available on-device on this phone, so Apple's servers handle the audio.": {
+  "de": "Diese Sprache ist auf diesem Telefon nicht lokal verfügbar, daher verarbeiten Apples Server das Audio.",
+  "es": "Este idioma no está disponible en el dispositivo en este teléfono, así que los servidores de Apple procesan el audio.",
+  "fr": "Cette langue n'est pas disponible sur l'appareil sur ce téléphone ; les serveurs d'Apple traitent donc l'audio.",
+  "hi": "यह भाषा इस फ़ोन पर ऑन-डिवाइस उपलब्ध नहीं है, इसलिए Apple के सर्वर ऑडियो संभालते हैं।",
+  "it": "Questa lingua non è disponibile sul dispositivo su questo telefono, quindi l'audio è gestito dai server Apple.",
+  "ja": "この言語はこの端末内では使えないため、音声はAppleのサーバーで処理されます。",
+  "pt": "Este idioma não está disponível no aparelho neste telefone, então os servidores da Apple processam o áudio.",
+  "zh": "此语言在这部手机上无法本机识别，因此音频由 Apple 服务器处理。"
+ },
+ "Natural": {
+  "de": "Natürlich",
+  "es": "Natural",
+  "fr": "Naturel",
+  "hi": "प्राकृतिक",
+  "it": "Naturale",
+  "ja": "ナチュラル",
+  "pt": "Natural",
+  "zh": "自然"
+ },
+ "High contrast": {
+  "de": "Hoher Kontrast",
+  "es": "Alto contraste",
+  "fr": "Contraste élevé",
+  "hi": "हाई कॉन्ट्रास्ट",
+  "it": "Alto contrasto",
+  "ja": "ハイコントラスト",
+  "pt": "Alto contraste",
+  "zh": "高对比度"
+ },
+ "Inverted": {
+  "de": "Invertiert",
+  "es": "Invertido",
+  "fr": "Inversé",
+  "hi": "उलटे रंग",
+  "it": "Invertito",
+  "ja": "反転",
+  "pt": "Invertido",
+  "zh": "反色"
+ },
+ "Yellow on black": {
+  "de": "Gelb auf Schwarz",
+  "es": "Amarillo sobre negro",
+  "fr": "Jaune sur noir",
+  "hi": "काले पर पीला",
+  "it": "Giallo su nero",
+  "ja": "黒地に黄",
+  "pt": "Amarelo no preto",
+  "zh": "黑底黄字"
+ },
+ "White on blue": {
+  "de": "Weiß auf Blau",
+  "es": "Blanco sobre azul",
+  "fr": "Blanc sur bleu",
+  "hi": "नीले पर सफ़ेद",
+  "it": "Bianco su blu",
+  "ja": "青地に白",
+  "pt": "Branco no azul",
+  "zh": "蓝底白字"
+ },
+ "piece of personal text (a number, a plate, an address)": {
+  "de": "persönlicher Text (eine Nummer, ein Kennzeichen, eine Adresse)",
+  "es": "fragmento de texto personal (un número, una matrícula, una dirección)",
+  "fr": "élément de texte personnel (un numéro, une plaque, une adresse)",
+  "hi": "निजी टेक्स्ट (कोई नंबर, प्लेट, पता)",
+  "it": "elemento di testo personale (un numero, una targa, un indirizzo)",
+  "ja": "件の個人情報（番号、ナンバープレート、住所）",
+  "pt": "trecho de texto pessoal (um número, uma placa, um endereço)",
+  "zh": "处个人信息（号码、车牌、地址）"
+ },
+ "pieces of personal text (numbers, plates, addresses)": {
+  "de": "persönliche Texte (Nummern, Kennzeichen, Adressen)",
+  "es": "fragmentos de texto personal (números, matrículas, direcciones)",
+  "fr": "éléments de texte personnel (numéros, plaques, adresses)",
+  "hi": "निजी टेक्स्ट (नंबर, प्लेट, पते)",
+  "it": "elementi di testo personale (numeri, targhe, indirizzi)",
+  "ja": "件の個人情報（番号、ナンバープレート、住所）",
+  "pt": "trechos de texto pessoal (números, placas, endereços)",
+  "zh": "处个人信息（号码、车牌、地址）"
+ },
+ "Over budget by": {
+  "de": "Über dem Budget um",
+  "es": "Te pasas del presupuesto por",
+  "fr": "Budget dépassé de",
+  "hi": "बजट से ज़्यादा",
+  "it": "Fuori budget di",
+  "ja": "予算オーバー",
+  "pt": "Acima do orçamento em",
+  "zh": "超出预算"
+ },
+ "Left to spend": {
+  "de": "Noch verfügbar",
+  "es": "Te queda por gastar",
+  "fr": "Reste à dépenser",
+  "hi": "खर्च के लिए बचा",
+  "it": "Ti resta da spendere",
+  "ja": "残り予算",
+  "pt": "Ainda pode gastar",
+  "zh": "还可花"
+ },
+ "Couldn't read that — try a straight, well-lit shot of the ingredients list.": {
+  "de": "Konnte das nicht lesen – mach ein gerades, gut beleuchtetes Foto der Zutatenliste.",
+  "es": "No se pudo leer: prueba con una foto recta y bien iluminada de los ingredientes.",
+  "fr": "Lecture impossible — essayez une photo bien droite et bien éclairée de la liste d'ingrédients.",
+  "hi": "पढ़ा नहीं जा सका — सामग्री सूची की सीधी, अच्छी रोशनी वाली फ़ोटो लें।",
+  "it": "Non riesco a leggerlo: prova una foto dritta e ben illuminata degli ingredienti.",
+  "ja": "読み取れませんでした。原材料表示をまっすぐ明るく撮り直してください。",
+  "pt": "Não deu para ler — tente uma foto reta e bem iluminada da lista de ingredientes.",
+  "zh": "无法识别——请正对配料表、在光线充足处重拍。"
+ },
+ "Nothing on our watch-list stood out. Here's what we read below.": {
+  "de": "Nichts von unserer Beobachtungsliste fiel auf. Unten steht, was wir gelesen haben.",
+  "es": "Nada de nuestra lista de vigilancia destacó. Abajo está lo que leímos.",
+  "fr": "Rien de notre liste de vigilance n'est ressorti. Voici ce que nous avons lu ci-dessous.",
+  "hi": "हमारी निगरानी सूची में से कुछ खास नहीं मिला। नीचे देखें हमने क्या पढ़ा।",
+  "it": "Nulla della nostra lista di controllo è emerso. Qui sotto c'è ciò che abbiamo letto.",
+  "ja": "注意リストに該当するものはありませんでした。読み取った内容は下にあります。",
+  "pt": "Nada da nossa lista de atenção se destacou. Abaixo está o que lemos.",
+  "zh": "没有发现关注清单上的成分。下方是识别到的内容。"
+ },
+ "Tells you when it changes": {
+  "de": "Meldet sich, wenn es sich ändert",
+  "es": "Te avisa cuando cambie",
+  "fr": "Vous prévient quand il change",
+  "hi": "बदलने पर बताता है",
+  "it": "Ti avvisa quando cambia",
+  "ja": "変わったら知らせます",
+  "pt": "Avisa quando mudar",
+  "zh": "变化时通知你"
+ },
+ "Exposure": {
+  "de": "Belichtung",
+  "es": "Exposición",
+  "fr": "Exposition",
+  "hi": "एक्सपोज़र",
+  "it": "Esposizione",
+  "ja": "露出",
+  "pt": "Exposição",
+  "zh": "曝光"
+ },
+ "Focus": {
+  "de": "Fokus",
+  "es": "Enfoque",
+  "fr": "Mise au point",
+  "hi": "फ़ोकस",
+  "it": "Messa a fuoco",
+  "ja": "フォーカス",
+  "pt": "Foco",
+  "zh": "对焦"
+ },
+ "White balance": {
+  "de": "Weißabgleich",
+  "es": "Balance de blancos",
+  "fr": "Balance des blancs",
+  "hi": "व्हाइट बैलेंस",
+  "it": "Bilanciamento del bianco",
+  "ja": "ホワイトバランス",
+  "pt": "Balanço de branco",
+  "zh": "白平衡"
+ },
+ "Long exposure": {
+  "de": "Langzeitbelichtung",
+  "es": "Larga exposición",
+  "fr": "Pose longue",
+  "hi": "लंबा एक्सपोज़र",
+  "it": "Lunga esposizione",
+  "ja": "長時間露光",
+  "pt": "Longa exposição",
+  "zh": "长曝光"
+ },
+ "RAW saves a DNG alongside the HEIF — edit it in Photos, Lightroom or Darkroom. Long exposures average frames, so use a tripod or a steady ledge.": {
+  "de": "RAW speichert ein DNG neben dem HEIF – bearbeite es in Fotos, Lightroom oder Darkroom. Langzeitbelichtungen mitteln Bilder, also nutze ein Stativ oder eine feste Kante.",
+  "es": "RAW guarda un DNG junto al HEIF: edítalo en Fotos, Lightroom o Darkroom. Las largas exposiciones promedian fotogramas, así que usa un trípode o una superficie firme.",
+  "fr": "Le RAW enregistre un DNG en plus du HEIF — retouchez-le dans Photos, Lightroom ou Darkroom. Les poses longues font la moyenne d'images : utilisez un trépied ou un appui stable.",
+  "hi": "RAW, HEIF के साथ एक DNG भी सेव करता है — इसे Photos, Lightroom या Darkroom में एडिट करें। लंबा एक्सपोज़र कई फ़्रेम का औसत लेता है, इसलिए ट्राइपॉड या स्थिर जगह का उपयोग करें।",
+  "it": "Il RAW salva un DNG insieme all'HEIF: modificalo in Foto, Lightroom o Darkroom. Le lunghe esposizioni fanno la media dei fotogrammi, quindi usa un treppiede o un appoggio stabile.",
+  "ja": "RAWはHEIFと一緒にDNGを保存します。写真、Lightroom、Darkroomで編集できます。長時間露光は複数フレームを平均するので、三脚や安定した場所を使ってください。",
+  "pt": "O RAW salva um DNG junto com o HEIF — edite no Fotos, Lightroom ou Darkroom. Longas exposições fazem média de quadros, então use um tripé ou apoio firme.",
+  "zh": "RAW 会在 HEIF 之外另存一份 DNG，可在“照片”、Lightroom 或 Darkroom 中编辑。长曝光会平均多帧，请使用三脚架或稳固的支撑。"
+ },
+ "This camera doesn't offer RAW capture to apps; HEIF at full quality is saved. Long exposures average frames — steady the phone.": {
+  "de": "Diese Kamera bietet Apps kein RAW; HEIF in voller Qualität wird gespeichert. Langzeitbelichtungen mitteln Bilder – halte das Telefon ruhig.",
+  "es": "Esta cámara no ofrece RAW a las apps; se guarda HEIF a máxima calidad. Las largas exposiciones promedian fotogramas: mantén el teléfono quieto.",
+  "fr": "Cet appareil ne propose pas le RAW aux apps ; un HEIF pleine qualité est enregistré. Les poses longues font la moyenne d'images — stabilisez le téléphone.",
+  "hi": "यह कैमरा ऐप्स को RAW कैप्चर नहीं देता; पूरी क्वालिटी का HEIF सेव होता है। लंबा एक्सपोज़र कई फ़्रेम का औसत लेता है — फ़ोन स्थिर रखें।",
+  "it": "Questa fotocamera non offre il RAW alle app; viene salvato un HEIF di qualità piena. Le lunghe esposizioni fanno la media dei fotogrammi: tieni fermo il telefono.",
+  "ja": "このカメラはアプリにRAW撮影を提供していません。最高画質のHEIFで保存します。長時間露光は複数フレームを平均するので、端末を固定してください。",
+  "pt": "Esta câmera não oferece RAW para apps; é salvo HEIF em qualidade máxima. Longas exposições fazem média de quadros — mantenha o telefone firme.",
+  "zh": "此相机不向应用提供 RAW 拍摄，将以最高画质保存 HEIF。长曝光会平均多帧——请保持手机稳定。"
+ },
+ "A well-known site's own address.": {
+  "de": "Die eigene Adresse einer bekannten Website.",
+  "es": "La dirección propia de un sitio conocido.",
+  "fr": "L'adresse officielle d'un site connu.",
+  "hi": "किसी जानी-मानी साइट का अपना पता।",
+  "it": "L'indirizzo ufficiale di un sito noto.",
+  "ja": "有名サイト自身のアドレスです。",
+  "pt": "O endereço oficial de um site conhecido.",
+  "zh": "知名网站的官方地址。"
+ },
+ "No warning signs found — still only open it if you trust where it came from.": {
+  "de": "Keine Warnzeichen gefunden – öffne ihn trotzdem nur, wenn du der Quelle vertraust.",
+  "es": "No hay señales de alerta; aun así, ábrelo solo si confías en su origen.",
+  "fr": "Aucun signe d'alerte — ne l'ouvrez quand même que si vous faites confiance à sa provenance.",
+  "hi": "कोई चेतावनी संकेत नहीं मिला — फिर भी तभी खोलें जब भेजने वाले पर भरोसा हो।",
+  "it": "Nessun segnale d'allarme; aprilo comunque solo se ti fidi della provenienza.",
+  "ja": "警告サインは見つかりませんでしたが、送り元を信頼できる場合だけ開いてください。",
+  "pt": "Nenhum sinal de alerta — ainda assim, só abra se confiar na origem.",
+  "zh": "未发现警示迹象——但仍请只在信任来源时打开。"
+ },
+ "Make QR code": {
+  "de": "QR-Code erstellen",
+  "es": "Crear código QR",
+  "fr": "Créer le QR code",
+  "hi": "QR कोड बनाएँ",
+  "it": "Crea codice QR",
+  "ja": "QRコードを作成",
+  "pt": "Criar código QR",
+  "zh": "生成二维码"
+ },
+ "contact put back": {
+  "de": "Kontakt wiederhergestellt",
+  "es": "contacto restaurado",
+  "fr": "contact rétabli",
+  "hi": "संपर्क वापस लाया गया",
+  "it": "contatto ripristinato",
+  "ja": "件の連絡先を元に戻しました",
+  "pt": "contato restaurado",
+  "zh": "个联系人已恢复"
+ },
+ "contacts put back": {
+  "de": "Kontakte wiederhergestellt",
+  "es": "contactos restaurados",
+  "fr": "contacts rétablis",
+  "hi": "संपर्क वापस लाए गए",
+  "it": "contatti ripristinati",
+  "ja": "件の連絡先を元に戻しました",
+  "pt": "contatos restaurados",
+  "zh": "个联系人已恢复"
+ },
+ "Stop for tonight": {
+  "de": "Für heute Nacht stoppen",
+  "es": "Parar por esta noche",
+  "fr": "Arrêter pour cette nuit",
+  "hi": "आज रात के लिए रोकें",
+  "it": "Ferma per stanotte",
+  "ja": "今夜は止める",
+  "pt": "Parar por esta noite",
+  "zh": "今晚停止"
+ },
+ "Start listening": {
+  "de": "Anhören",
+  "es": "Empezar a escuchar",
+  "fr": "Écouter",
+  "hi": "सुनना शुरू करें",
+  "it": "Inizia ad ascoltare",
+  "ja": "再生を始める",
+  "pt": "Começar a ouvir",
+  "zh": "开始收听"
+ },
+ "Sign & fill": {
+  "de": "Unterschreiben & ausfüllen",
+  "es": "Firmar y rellenar",
+  "fr": "Signer et remplir",
+  "hi": "साइन करें और भरें",
+  "it": "Firma e compila",
+  "ja": "署名と記入",
+  "pt": "Assinar e preencher",
+  "zh": "签名与填写"
+ },
+ "Done drawing": {
+  "de": "Zeichnen fertig",
+  "es": "Terminar de dibujar",
+  "fr": "Dessin terminé",
+  "hi": "ड्रॉइंग पूरी",
+  "it": "Fine disegno",
+  "ja": "描画を終了",
+  "pt": "Terminar desenho",
+  "zh": "完成绘制"
+ },
+ "Draw on the page with your finger. Tap Done drawing when finished.": {
+  "de": "Zeichne mit dem Finger auf die Seite. Tippe auf „Zeichnen fertig“, wenn du fertig bist.",
+  "es": "Dibuja en la página con el dedo. Toca Terminar de dibujar cuando acabes.",
+  "fr": "Dessinez sur la page avec le doigt. Touchez Dessin terminé une fois fini.",
+  "hi": "उंगली से पेज पर बनाएँ। हो जाए तो ड्रॉइंग पूरी पर टैप करें।",
+  "it": "Disegna sulla pagina con il dito. Tocca Fine disegno quando hai finito.",
+  "ja": "指でページに描きます。終わったら「描画を終了」をタップ。",
+  "pt": "Desenhe na página com o dedo. Toque em Terminar desenho quando acabar.",
+  "zh": "用手指在页面上绘制，完成后点按“完成绘制”。"
+ },
+ "Drag a signature or text into place; tap it to resize. Everything is burned into the page on export.": {
+  "de": "Zieh eine Unterschrift oder Text an die richtige Stelle; tippe zum Ändern der Größe. Beim Export wird alles fest in die Seite eingefügt.",
+  "es": "Arrastra una firma o un texto a su sitio; tócalo para cambiar el tamaño. Al exportar, todo queda fijado en la página.",
+  "fr": "Faites glisser une signature ou un texte en place ; touchez pour redimensionner. Tout est incrusté dans la page à l'export.",
+  "hi": "हस्ताक्षर या टेक्स्ट खींचकर जगह पर रखें; आकार बदलने के लिए टैप करें। एक्सपोर्ट पर सब पेज में स्थायी हो जाता है।",
+  "it": "Trascina una firma o un testo al suo posto; toccalo per ridimensionarlo. All'esportazione tutto viene impresso nella pagina.",
+  "ja": "署名や文字をドラッグして配置し、タップでサイズ変更。書き出し時にページへ焼き込まれます。",
+  "pt": "Arraste uma assinatura ou texto até o lugar; toque para redimensionar. Ao exportar, tudo é gravado na página.",
+  "zh": "把签名或文字拖到位置上，点按可调整大小。导出时会全部固定到页面中。"
+ },
+ "Read this page": {
+  "de": "Diese Seite vorlesen",
+  "es": "Leer esta página",
+  "fr": "Lire cette page",
+  "hi": "यह पेज पढ़ें",
+  "it": "Leggi questa pagina",
+  "ja": "このページを読み上げる",
+  "pt": "Ler esta página",
+  "zh": "朗读此页"
+ },
+ "Reminder set: 3 days before and on the day": {
+  "de": "Erinnerung gesetzt: 3 Tage vorher und am Tag selbst",
+  "es": "Recordatorio puesto: 3 días antes y el mismo día",
+  "fr": "Rappel réglé : 3 jours avant et le jour même",
+  "hi": "रिमाइंडर सेट: 3 दिन पहले और उसी दिन",
+  "it": "Promemoria impostato: 3 giorni prima e il giorno stesso",
+  "ja": "リマインダー設定済み：3日前と当日",
+  "pt": "Lembrete definido: 3 dias antes e no dia",
+  "zh": "已设提醒：提前 3 天和当天"
+ },
+ "Remind me 3 days before and on the day": {
+  "de": "Erinnere mich 3 Tage vorher und am Tag selbst",
+  "es": "Avísame 3 días antes y el mismo día",
+  "fr": "Me rappeler 3 jours avant et le jour même",
+  "hi": "3 दिन पहले और उसी दिन याद दिलाएँ",
+  "it": "Ricordamelo 3 giorni prima e il giorno stesso",
+  "ja": "3日前と当日に通知する",
+  "pt": "Lembrar-me 3 dias antes e no dia",
+  "zh": "提前 3 天和当天提醒我"
+ },
+ "Stop narrating": {
+  "de": "Beschreiben stoppen",
+  "es": "Dejar de narrar",
+  "fr": "Arrêter la narration",
+  "hi": "बताना बंद करें",
+  "it": "Interrompi la narrazione",
+  "ja": "読み上げを止める",
+  "pt": "Parar narração",
+  "zh": "停止讲述"
+ },
+ "Narrate continuously": {
+  "de": "Laufend beschreiben",
+  "es": "Narrar sin parar",
+  "fr": "Narrer en continu",
+  "hi": "लगातार बताएँ",
+  "it": "Narra di continuo",
+  "ja": "連続で読み上げる",
+  "pt": "Narrar continuamente",
+  "zh": "连续讲述"
+ },
+ "Describe what's in front of me": {
+  "de": "Beschreibe, was vor mir ist",
+  "es": "Describe lo que tengo delante",
+  "fr": "Décris ce qu'il y a devant moi",
+  "hi": "मेरे सामने क्या है, बताओ",
+  "it": "Descrivi cosa ho davanti",
+  "ja": "目の前にあるものを説明して",
+  "pt": "Descreva o que está à minha frente",
+  "zh": "描述我面前的东西"
+ },
+ "Uses the camera and on-device Apple Intelligence; nothing leaves the phone. Descriptions are best-effort — not a mobility or safety aid.": {
+  "de": "Nutzt die Kamera und Apple Intelligence auf dem Gerät; nichts verlässt das Telefon. Beschreibungen sind nach bestem Bemühen – keine Mobilitäts- oder Sicherheitshilfe.",
+  "es": "Usa la cámara y Apple Intelligence en el dispositivo; nada sale del teléfono. Las descripciones son orientativas: no es una ayuda de movilidad ni de seguridad.",
+  "fr": "Utilise l'appareil photo et Apple Intelligence sur l'appareil ; rien ne quitte le téléphone. Les descriptions sont indicatives — pas une aide à la mobilité ni à la sécurité.",
+  "hi": "कैमरा और ऑन-डिवाइस Apple Intelligence का उपयोग करता है; कुछ भी फ़ोन से बाहर नहीं जाता। विवरण पूरी कोशिश से दिए जाते हैं — यह चलने-फिरने या सुरक्षा का साधन नहीं है।",
+  "it": "Usa la fotocamera e Apple Intelligence sul dispositivo; nulla lascia il telefono. Le descrizioni sono indicative: non è un ausilio per la mobilità o la sicurezza.",
+  "ja": "カメラと端末内のApple Intelligenceを使い、何も外に出ません。説明は参考程度で、移動や安全のための補助ではありません。",
+  "pt": "Usa a câmera e o Apple Intelligence no aparelho; nada sai do telefone. As descrições são aproximadas — não é um auxílio de mobilidade ou segurança.",
+  "zh": "使用相机和本机 Apple 智能，内容不会离开手机。描述仅供参考——并非出行或安全辅助工具。"
+ },
+ "Runs on the phone's vision engine; with Apple Intelligence the sentences get more natural. Best-effort — not a mobility or safety aid.": {
+  "de": "Läuft mit der Bilderkennung des Telefons; mit Apple Intelligence klingen die Sätze natürlicher. Nach bestem Bemühen – keine Mobilitäts- oder Sicherheitshilfe.",
+  "es": "Funciona con el motor de visión del teléfono; con Apple Intelligence las frases suenan más naturales. Orientativo: no es una ayuda de movilidad ni de seguridad.",
+  "fr": "Fonctionne avec la vision du téléphone ; avec Apple Intelligence les phrases sont plus naturelles. Indicatif — pas une aide à la mobilité ni à la sécurité.",
+  "hi": "फ़ोन के विज़न इंजन पर चलता है; Apple Intelligence के साथ वाक्य ज़्यादा स्वाभाविक होते हैं। पूरी कोशिश से — यह चलने-फिरने या सुरक्षा का साधन नहीं है।",
+  "it": "Funziona con il motore di visione del telefono; con Apple Intelligence le frasi sono più naturali. Indicativo: non è un ausilio per la mobilità o la sicurezza.",
+  "ja": "端末の画像認識で動作し、Apple Intelligenceがあれば文章がより自然になります。参考程度で、移動や安全のための補助ではありません。",
+  "pt": "Funciona com o mecanismo de visão do telefone; com o Apple Intelligence as frases ficam mais naturais. Aproximado — não é um auxílio de mobilidade ou segurança.",
+  "zh": "使用手机的视觉引擎运行；有 Apple 智能时语句更自然。仅供参考——并非出行或安全辅助工具。"
+ },
+ "Redact & make clean copy": {
+  "de": "Schwärzen & saubere Kopie erstellen",
+  "es": "Tachar y crear copia limpia",
+  "fr": "Masquer et créer une copie propre",
+  "hi": "छिपाएँ और साफ़ कॉपी बनाएँ",
+  "it": "Oscura e crea una copia pulita",
+  "ja": "黒塗りしてクリーンなコピーを作成",
+  "pt": "Ocultar e criar cópia limpa",
+  "zh": "涂黑并生成干净副本"
+ },
+ "Make clean copy (strip data)": {
+  "de": "Saubere Kopie erstellen (Daten entfernen)",
+  "es": "Crear copia limpia (quitar datos)",
+  "fr": "Créer une copie propre (retirer les données)",
+  "hi": "साफ़ कॉपी बनाएँ (डेटा हटाएँ)",
+  "it": "Crea una copia pulita (rimuovi i dati)",
+  "ja": "クリーンなコピーを作成（データ削除）",
+  "pt": "Criar cópia limpa (remover dados)",
+  "zh": "生成干净副本（去除数据）"
+ },
+ "Take it": {
+  "de": "Nehmen",
+  "es": "Usar esta",
+  "fr": "Garder",
+  "hi": "यही लें",
+  "it": "Usa questa",
+  "ja": "これにする",
+  "pt": "Usar esta",
+  "zh": "就用这张"
+ },
+ "Retake": {
+  "de": "Neu aufnehmen",
+  "es": "Repetir",
+  "fr": "Reprendre",
+  "hi": "फिर से लें",
+  "it": "Rifai",
+  "ja": "撮り直す",
+  "pt": "Tirar de novo",
+  "zh": "重拍"
+ },
+ "Save the stamped photos to Photos": {
+  "de": "Gestempelte Fotos in Fotos sichern",
+  "es": "Guardar las fotos selladas en Fotos",
+  "fr": "Enregistrer les photos tamponnées dans Photos",
+  "hi": "स्टैम्प लगी फ़ोटो Photos में सेव करें",
+  "it": "Salva le foto timbrate in Foto",
+  "ja": "スタンプ付きの写真を写真に保存",
+  "pt": "Salvar as fotos carimbadas no Fotos",
+  "zh": "将加盖戳记的照片存到“照片”"
+ },
+ "Make sense of it": {
+  "de": "Verständlich machen",
+  "es": "Entenderlo",
+  "fr": "Y voir clair",
+  "hi": "समझाओ",
+  "it": "Fammi capire",
+  "ja": "内容を理解する",
+  "pt": "Entender",
+  "zh": "帮我看懂"
+ },
+ "Choose screenshots (top to bottom)": {
+  "de": "Screenshots wählen (oben nach unten)",
+  "es": "Elegir capturas (de arriba abajo)",
+  "fr": "Choisir les captures (de haut en bas)",
+  "hi": "स्क्रीनशॉट चुनें (ऊपर से नीचे)",
+  "it": "Scegli gli screenshot (dall'alto in basso)",
+  "ja": "スクリーンショットを選ぶ（上から順に）",
+  "pt": "Escolher capturas (de cima para baixo)",
+  "zh": "选择截图（从上到下）"
+ },
+ "Choose different screenshots": {
+  "de": "Andere Screenshots wählen",
+  "es": "Elegir otras capturas",
+  "fr": "Choisir d'autres captures",
+  "hi": "दूसरे स्क्रीनशॉट चुनें",
+  "it": "Scegli altri screenshot",
+  "ja": "別のスクリーンショットを選ぶ",
+  "pt": "Escolher outras capturas",
+  "zh": "选择其他截图"
+ },
+ "Stitching…": {
+  "de": "Wird zusammengefügt …",
+  "es": "Uniendo…",
+  "fr": "Assemblage…",
+  "hi": "जोड़ा जा रहा है…",
+  "it": "Unione in corso…",
+  "ja": "つなぎ合わせ中…",
+  "pt": "Juntando…",
+  "zh": "拼接中……"
+ },
+ "Stitch into one image": {
+  "de": "Zu einem Bild zusammenfügen",
+  "es": "Unir en una sola imagen",
+  "fr": "Assembler en une seule image",
+  "hi": "एक तस्वीर में जोड़ें",
+  "it": "Unisci in un'unica immagine",
+  "ja": "1枚の画像につなげる",
+  "pt": "Juntar numa única imagem",
+  "zh": "拼成一张图"
+ },
+ "place — the blue line shows where. Check nothing is doubled or missing.": {
+  "de": "Stelle – die blaue Linie zeigt, wo. Prüfe, dass nichts doppelt ist oder fehlt.",
+  "es": "punto: la línea azul muestra dónde. Comprueba que no haya nada repetido ni que falte.",
+  "fr": "endroit — la ligne bleue montre où. Vérifiez que rien n'est en double ni ne manque.",
+  "hi": "जगह — नीली लाइन बताती है कहाँ। देखें कि कुछ दोहराया या छूटा तो नहीं।",
+  "it": "punto: la linea blu mostra dove. Controlla che nulla sia doppio o manchi.",
+  "ja": "か所（青い線が位置です）。重複や抜けがないか確認してください。",
+  "pt": "ponto — a linha azul mostra onde. Confira se nada ficou duplicado ou faltando.",
+  "zh": "处——蓝线标出位置。请检查是否有重复或缺失。"
+ },
+ "places — the blue lines show where. Check nothing is doubled or missing.": {
+  "de": "Stellen – die blauen Linien zeigen, wo. Prüfe, dass nichts doppelt ist oder fehlt.",
+  "es": "puntos: las líneas azules muestran dónde. Comprueba que no haya nada repetido ni que falte.",
+  "fr": "endroits — les lignes bleues montrent où. Vérifiez que rien n'est en double ni ne manque.",
+  "hi": "जगहें — नीली लाइनें बताती हैं कहाँ। देखें कि कुछ दोहराया या छूटा तो नहीं।",
+  "it": "punti: le linee blu mostrano dove. Controlla che nulla sia doppio o manchi.",
+  "ja": "か所（青い線が位置です）。重複や抜けがないか確認してください。",
+  "pt": "pontos — as linhas azuis mostram onde. Confira se nada ficou duplicado ou faltando.",
+  "zh": "处——蓝线标出位置。请检查是否有重复或缺失。"
+ },
+ "face or number": {
+  "de": "Gesicht oder Nummer",
+  "es": "cara o número",
+  "fr": "visage ou numéro",
+  "hi": "चेहरा या नंबर",
+  "it": "volto o numero",
+  "ja": "件の顔または番号",
+  "pt": "rosto ou número",
+  "zh": "处人脸或号码"
+ },
+ "faces and numbers": {
+  "de": "Gesichter und Nummern",
+  "es": "caras y números",
+  "fr": "visages et numéros",
+  "hi": "चेहरे और नंबर",
+  "it": "volti e numeri",
+  "ja": "件の顔と番号",
+  "pt": "rostos e números",
+  "zh": "处人脸和号码"
+ },
+ "Product photo for a listing": {
+  "de": "Produktfoto für ein Inserat",
+  "es": "Foto de producto para un anuncio",
+  "fr": "Photo produit pour une annonce",
+  "hi": "लिस्टिंग के लिए प्रोडक्ट फ़ोटो",
+  "it": "Foto prodotto per un annuncio",
+  "ja": "出品用の商品写真",
+  "pt": "Foto de produto para um anúncio",
+  "zh": "用于上架的商品照片"
+ },
+ "Fix a dark or dull photo": {
+  "de": "Dunkles oder flaues Foto verbessern",
+  "es": "Arreglar una foto oscura o apagada",
+  "fr": "Corriger une photo sombre ou terne",
+  "hi": "धुंधली या अंधेरी फ़ोटो ठीक करें",
+  "it": "Sistema una foto scura o spenta",
+  "ja": "暗い・くすんだ写真を補正",
+  "pt": "Corrigir uma foto escura ou sem vida",
+  "zh": "修复偏暗或发灰的照片"
+ },
+ "Passport or ID photo": {
+  "de": "Pass- oder Ausweisfoto",
+  "es": "Foto de pasaporte o carné",
+  "fr": "Photo de passeport ou d'identité",
+  "hi": "पासपोर्ट या आईडी फ़ोटो",
+  "it": "Foto per passaporto o documento",
+  "ja": "パスポート・証明写真",
+  "pt": "Foto de passaporte ou documento",
+  "zh": "护照或证件照"
+ },
+ "Cut out the subject": {
+  "de": "Motiv freistellen",
+  "es": "Recortar el sujeto",
+  "fr": "Détourer le sujet",
+  "hi": "मुख्य चीज़ को काटकर निकालें",
+  "it": "Ritaglia il soggetto",
+  "ja": "被写体を切り抜く",
+  "pt": "Recortar o objeto",
+  "zh": "抠出主体"
+ },
+ "Smaller file or another format": {
+  "de": "Kleinere Datei oder anderes Format",
+  "es": "Archivo más pequeño u otro formato",
+  "fr": "Fichier plus léger ou autre format",
+  "hi": "छोटी फ़ाइल या दूसरा फ़ॉर्मेट",
+  "it": "File più piccolo o altro formato",
+  "ja": "小さいファイルや別の形式に",
+  "pt": "Arquivo menor ou outro formato",
+  "zh": "更小的文件或其他格式"
+ },
+ "On pure white, centred, square — sized for Amazon, eBay, Etsy or Marketplace": {
+  "de": "Auf reinem Weiß, zentriert, quadratisch – passend für Amazon, eBay, Etsy oder Marketplace",
+  "es": "Sobre blanco puro, centrado y cuadrado, a medida para Amazon, eBay, Etsy o Marketplace",
+  "fr": "Sur blanc pur, centré, carré — au format d'Amazon, eBay, Etsy ou Marketplace",
+  "hi": "शुद्ध सफ़ेद पर, बीच में, चौकोर — Amazon, eBay, Etsy या Marketplace के लिए साइज़ में",
+  "it": "Su bianco puro, centrato, quadrato: a misura per Amazon, eBay, Etsy o Marketplace",
+  "ja": "真っ白な背景で中央に正方形、Amazon・eBay・Etsy・マーケットプレイス向けサイズ",
+  "pt": "No branco puro, centralizada, quadrada — no tamanho para Amazon, eBay, Etsy ou Marketplace",
+  "zh": "纯白底、居中、方形——适配 Amazon、eBay、Etsy 或 Marketplace 的尺寸"
+ },
+ "Your face centred for the round crop every app uses": {
+  "de": "Dein Gesicht zentriert für den runden Ausschnitt, den jede App nutzt",
+  "es": "Tu cara centrada para el recorte redondo que usan todas las apps",
+  "fr": "Votre visage centré pour le recadrage rond de toutes les apps",
+  "hi": "आपका चेहरा उस गोल क्रॉप के लिए बीच में, जो हर ऐप इस्तेमाल करता है",
+  "it": "Il tuo viso centrato per il ritaglio rotondo che usa ogni app",
+  "ja": "どのアプリでも使われる丸い切り抜きに合わせて顔を中央に",
+  "pt": "Seu rosto centralizado para o recorte redondo que todo app usa",
+  "zh": "人脸居中，适配各个应用的圆形裁切"
+ },
+ "Brighter, clearer, sharper — see exactly what changed": {
+  "de": "Heller, klarer, schärfer – sieh genau, was sich geändert hat",
+  "es": "Más luminosa, clara y nítida: mira exactamente qué cambió",
+  "fr": "Plus lumineuse, plus claire, plus nette — voyez exactement ce qui a changé",
+  "hi": "ज़्यादा चमकदार, साफ़ और तीखी — देखें ठीक क्या बदला",
+  "it": "Più luminosa, chiara e nitida: vedi esattamente cosa è cambiato",
+  "ja": "より明るく、くっきり、シャープに。変わった箇所がひと目でわかります",
+  "pt": "Mais clara, mais limpa, mais nítida — veja exatamente o que mudou",
+  "zh": "更亮、更清晰、更锐利——清楚看到改了哪里"
+ },
+ "Measured to your country's rules, fixed, ready to print": {
+  "de": "Nach den Regeln deines Landes vermessen, korrigiert, druckfertig",
+  "es": "Medida según las normas de tu país, corregida y lista para imprimir",
+  "fr": "Mesurée selon les règles de votre pays, corrigée, prête à imprimer",
+  "hi": "आपके देश के नियमों से नापी गई, ठीक की गई, प्रिंट के लिए तैयार",
+  "it": "Misurata secondo le regole del tuo paese, corretta, pronta da stampare",
+  "ja": "国の規定に合わせて計測・修正し、すぐ印刷できます",
+  "pt": "Medida pelas regras do seu país, corrigida e pronta para imprimir",
+  "zh": "按你所在国家的规定测量、修正，可直接打印"
+ },
+ "The background removed — see-through or a new colour": {
+  "de": "Hintergrund entfernt – transparent oder in neuer Farbe",
+  "es": "Fondo eliminado: transparente o de otro color",
+  "fr": "Arrière-plan supprimé — transparent ou d'une nouvelle couleur",
+  "hi": "बैकग्राउंड हटाया गया — पारदर्शी या नए रंग में",
+  "it": "Sfondo rimosso: trasparente o di un nuovo colore",
+  "ja": "背景を削除。透明にも新しい色にもできます",
+  "pt": "Fundo removido — transparente ou de outra cor",
+  "zh": "已去除背景——透明或换成新颜色"
+ },
+ "Under a size limit, a pixel size, or JPG / PNG / HEIC": {
+  "de": "Unter einem Größenlimit, eine Pixelgröße oder JPG / PNG / HEIC",
+  "es": "Bajo un límite de tamaño, a un tamaño en píxeles o en JPG / PNG / HEIC",
+  "fr": "Sous une taille limite, à une taille en pixels ou en JPG / PNG / HEIC",
+  "hi": "किसी साइज़ सीमा से कम, किसी पिक्सेल साइज़ में, या JPG / PNG / HEIC",
+  "it": "Sotto un limite di dimensione, a una misura in pixel o in JPG / PNG / HEIC",
+  "ja": "サイズ上限内、指定ピクセル、またはJPG / PNG / HEICに",
+  "pt": "Abaixo de um limite de tamanho, num tamanho em pixels ou em JPG / PNG / HEIC",
+  "zh": "低于大小上限、指定像素尺寸，或转为 JPG / PNG / HEIC"
+ },
+ "Rewrite": {
+  "de": "Umschreiben",
+  "es": "Reescribir",
+  "fr": "Réécrire",
+  "hi": "दोबारा लिखें",
+  "it": "Riscrivi",
+  "ja": "書き直し",
+  "pt": "Reescrever",
+  "zh": "改写"
+ },
+ "Shorten": {
+  "de": "Kürzen",
+  "es": "Acortar",
+  "fr": "Raccourcir",
+  "hi": "छोटा करें",
+  "it": "Accorcia",
+  "ja": "短く",
+  "pt": "Encurtar",
+  "zh": "缩短"
+ },
+ "Expand": {
+  "de": "Erweitern",
+  "es": "Ampliar",
+  "fr": "Développer",
+  "hi": "विस्तार करें",
+  "it": "Espandi",
+  "ja": "膨らませる",
+  "pt": "Expandir",
+  "zh": "扩写"
+ },
+ "Summarize": {
+  "de": "Zusammenfassen",
+  "es": "Resumir",
+  "fr": "Résumer",
+  "hi": "सारांश",
+  "it": "Riassumi",
+  "ja": "要約",
+  "pt": "Resumir",
+  "zh": "总结"
+ },
+ "Reply": {
+  "de": "Antworten",
+  "es": "Responder",
+  "fr": "Répondre",
+  "hi": "जवाब",
+  "it": "Rispondi",
+  "ja": "返信",
+  "pt": "Responder",
+  "zh": "回复"
+ },
+ "Subject line": {
+  "de": "Betreffzeile",
+  "es": "Línea de asunto",
+  "fr": "Objet",
+  "hi": "विषय पंक्ति",
+  "it": "Oggetto",
+  "ja": "件名",
+  "pt": "Linha de assunto",
+  "zh": "邮件主题"
+ },
+ "Save secret": {
+  "de": "Geheimnis sichern",
+  "es": "Guardar secreto",
+  "fr": "Enregistrer le secret",
+  "hi": "सीक्रेट सेव करें",
+  "it": "Salva il segreto",
+  "ja": "シークレットを保存",
+  "pt": "Salvar segredo",
+  "zh": "保存密语"
+ },
+ "Trim": {
+  "de": "Kürzen",
+  "es": "Recortar",
+  "fr": "Couper",
+  "hi": "ट्रिम",
+  "it": "Taglia",
+  "ja": "トリム",
+  "pt": "Cortar",
+  "zh": "剪辑"
+ },
+ "Mute": {
+  "de": "Stumm",
+  "es": "Silenciar",
+  "fr": "Couper le son",
+  "hi": "म्यूट",
+  "it": "Muto",
+  "ja": "消音",
+  "pt": "Sem som",
+  "zh": "静音"
+ },
+ "Audio only": {
+  "de": "Nur Audio",
+  "es": "Solo audio",
+  "fr": "Audio seul",
+  "hi": "सिर्फ़ ऑडियो",
+  "it": "Solo audio",
+  "ja": "音声のみ",
+  "pt": "Só áudio",
+  "zh": "仅音频"
+ },
+ "GIF": {
+  "de": "GIF",
+  "es": "GIF",
+  "fr": "GIF",
+  "hi": "GIF",
+  "it": "GIF",
+  "ja": "GIF",
+  "pt": "GIF",
+  "zh": "GIF"
+ },
+ "For social": {
+  "de": "Für soziale Medien",
+  "es": "Para redes sociales",
+  "fr": "Pour les réseaux",
+  "hi": "सोशल के लिए",
+  "it": "Per i social",
+  "ja": "SNS用",
+  "pt": "Para redes sociais",
+  "zh": "用于社交平台"
+ },
+ "Send all parts": {
+  "de": "Alle Teile senden",
+  "es": "Enviar todas las partes",
+  "fr": "Envoyer toutes les parties",
+  "hi": "सभी हिस्से भेजें",
+  "it": "Invia tutte le parti",
+  "ja": "すべてのパートを送信",
+  "pt": "Enviar todas as partes",
+  "zh": "发送所有部分"
+ },
+ "Summary + to-dos": {
+  "de": "Zusammenfassung + Aufgaben",
+  "es": "Resumen + tareas",
+  "fr": "Résumé + tâches",
+  "hi": "सारांश + काम",
+  "it": "Riepilogo + cose da fare",
+  "ja": "要約＋ToDo",
+  "pt": "Resumo + tarefas",
+  "zh": "摘要 + 待办"
+ },
+ "This language is transcribed by Apple's servers on this phone.": {
+  "de": "Diese Sprache wird auf diesem Telefon von Apples Servern transkribiert.",
+  "es": "En este teléfono, este idioma lo transcriben los servidores de Apple.",
+  "fr": "Sur ce téléphone, cette langue est transcrite par les serveurs d'Apple.",
+  "hi": "इस फ़ोन पर यह भाषा Apple के सर्वर लिखते हैं।",
+  "it": "Su questo telefono questa lingua viene trascritta dai server Apple.",
+  "ja": "この端末では、この言語はAppleのサーバーで文字起こしされます。",
+  "pt": "Neste telefone, este idioma é transcrito pelos servidores da Apple.",
+  "zh": "在这部手机上，此语言由 Apple 服务器转写。"
+ },
+ "Likely a scam": {
+  "de": "Wahrscheinlich Betrug",
+  "es": "Probablemente una estafa",
+  "fr": "Arnaque probable",
+  "hi": "शायद ठगी है",
+  "it": "Probabile truffa",
+  "ja": "詐欺の可能性が高い",
+  "pt": "Provavelmente um golpe",
+  "zh": "很可能是诈骗"
+ },
+ "Suspicious": {
+  "de": "Verdächtig",
+  "es": "Sospechoso",
+  "fr": "Suspect",
+  "hi": "संदिग्ध",
+  "it": "Sospetto",
+  "ja": "怪しい",
+  "pt": "Suspeito",
+  "zh": "可疑"
+ },
+ "Looks low-risk": {
+  "de": "Wirkt unbedenklich",
+  "es": "Parece de bajo riesgo",
+  "fr": "Semble peu risqué",
+  "hi": "कम जोखिम वाला लगता है",
+  "it": "Sembra a basso rischio",
+  "ja": "リスクは低そう",
+  "pt": "Parece de baixo risco",
+  "zh": "看起来风险较低"
+ },
+ "Best": {
+  "de": "Beste",
+  "es": "Mejor",
+  "fr": "Meilleur",
+  "hi": "सबसे अच्छा",
+  "it": "Migliore",
+  "ja": "おまかせ",
+  "pt": "Melhor",
+  "zh": "最佳"
+ },
+ "Portrait": {
+  "de": "Porträt",
+  "es": "Retrato",
+  "fr": "Portrait",
+  "hi": "पोर्ट्रेट",
+  "it": "Ritratto",
+  "ja": "ポートレート",
+  "pt": "Retrato",
+  "zh": "人像"
+ },
+ "Landscape": {
+  "de": "Landschaft",
+  "es": "Paisaje",
+  "fr": "Paysage",
+  "hi": "लैंडस्केप",
+  "it": "Paesaggio",
+  "ja": "風景",
+  "pt": "Paisagem",
+  "zh": "风景"
+ },
+ "Silky water": {
+  "de": "Seidiges Wasser",
+  "es": "Agua sedosa",
+  "fr": "Eau soyeuse",
+  "hi": "रेशमी पानी",
+  "it": "Acqua setosa",
+  "ja": "シルキーな水",
+  "pt": "Água sedosa",
+  "zh": "丝滑水流"
+ },
+ "Stars": {
+  "de": "Sterne",
+  "es": "Estrellas",
+  "fr": "Étoiles",
+  "hi": "तारे",
+  "it": "Stelle",
+  "ja": "星空",
+  "pt": "Estrelas",
+  "zh": "星空"
+ },
+ "Cart vs budget": {
+  "de": "Einkauf vs. Budget",
+  "es": "Carro vs. presupuesto",
+  "fr": "Panier vs budget",
+  "hi": "कार्ट बनाम बजट",
+  "it": "Carrello vs budget",
+  "ja": "カートと予算",
+  "pt": "Carrinho vs. orçamento",
+  "zh": "购物车与预算"
+ },
+ "Sale price": {
+  "de": "Sonderpreis",
+  "es": "Precio rebajado",
+  "fr": "Prix soldé",
+  "hi": "सेल प्राइस",
+  "it": "Prezzo scontato",
+  "ja": "セール価格",
+  "pt": "Preço em promoção",
+  "zh": "折后价"
+ },
+ "Split the bill": {
+  "de": "Rechnung teilen",
+  "es": "Dividir la cuenta",
+  "fr": "Partager l'addition",
+  "hi": "बिल बाँटें",
+  "it": "Dividi il conto",
+  "ja": "割り勘",
+  "pt": "Dividir a conta",
+  "zh": "分账"
+ },
+ "Decode label": {
+  "de": "Etikett entschlüsseln",
+  "es": "Descifrar etiqueta",
+  "fr": "Décoder l'étiquette",
+  "hi": "लेबल समझें",
+  "it": "Decifra l'etichetta",
+  "ja": "ラベル解読",
+  "pt": "Decifrar rótulo",
+  "zh": "解读标签"
+ },
+ "Business card": {
+  "de": "Visitenkarte",
+  "es": "Tarjeta de visita",
+  "fr": "Carte de visite",
+  "hi": "बिज़नेस कार्ड",
+  "it": "Biglietto da visita",
+  "ja": "名刺",
+  "pt": "Cartão de visita",
+  "zh": "名片"
  }
 }

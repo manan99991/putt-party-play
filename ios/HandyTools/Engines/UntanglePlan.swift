@@ -45,10 +45,10 @@ enum UntanglePlan {
     }
 
     enum Detail: String, CaseIterable, Codable { case quick, balanced, detailed
-        var title: String { ["Quick & light", "Balanced", "Detailed"][Self.allCases.firstIndex(of: self)!] }
+        var title: String { L(["Quick & light", "Balanced", "Detailed"][Self.allCases.firstIndex(of: self)!]) }
     }
     enum Energy: String, CaseIterable, Codable { case low, normal, high
-        var title: String { ["Low energy", "Normal", "Full of energy"][Self.allCases.firstIndex(of: self)!] }
+        var title: String { L(["Low energy", "Normal", "Full of energy"][Self.allCases.firstIndex(of: self)!]) }
     }
     enum Status: String, Codable { case todo, doing, done, skipped }
 

@@ -11,11 +11,11 @@ enum StickerStudio {
 
     enum Look: String, CaseIterable, Identifiable { case original, pop, cartoon, pencil, noir, retro
         var id: String { rawValue }
-        var title: String { ["Original", "Pop", "Cartoon", "Pencil", "Noir", "Retro"][Self.allCases.firstIndex(of: self)!] }
+        var title: String { L(["Original", "Pop", "Cartoon", "Pencil", "Noir", "Retro"][Self.allCases.firstIndex(of: self)!]) }
     }
     enum Edge: String, CaseIterable, Identifiable { case none, thin, thick, double
         var id: String { rawValue }
-        var title: String { ["None", "Thin", "Die-cut", "Double"][Self.allCases.firstIndex(of: self)!] }
+        var title: String { L(["None", "Thin", "Die-cut", "Double"][Self.allCases.firstIndex(of: self)!]) }
     }
     enum EdgeColor: String, CaseIterable, Identifiable { case white, black, yellow, pink, sky, mint, rainbow
         var id: String { rawValue }
@@ -33,7 +33,7 @@ enum StickerStudio {
     }
     enum Backdrop: String, CaseIterable, Identifiable { case none, circle, tile, burst
         var id: String { rawValue }
-        var title: String { ["None", "Circle", "Tile", "Burst"][Self.allCases.firstIndex(of: self)!] }
+        var title: String { L(["None", "Circle", "Tile", "Burst"][Self.allCases.firstIndex(of: self)!]) }
     }
 
     struct Style: Equatable {

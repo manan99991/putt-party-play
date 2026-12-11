@@ -325,7 +325,7 @@ struct HChip: View {
     let action: () -> Void
     var body: some View {
         Button(action: action) {
-            Text(text).font(.system(size: 14, weight: .medium))
+            Text(L(text)).font(.system(size: 14, weight: .medium))
                 .lineLimit(1).fixedSize(horizontal: true, vertical: false)
                 .foregroundStyle(selected ? HandyColor.accent : HandyColor.textPrimary)
                 .padding(.horizontal, HandySpacing.s16)
@@ -491,7 +491,7 @@ struct HowTo: View {
                         HStack(alignment: .top, spacing: HandySpacing.s8) {
                             Text("\(i + 1)").font(HandyFont.micro).monospacedDigit().foregroundStyle(.white)
                                 .frame(width: 18, height: 18).background(HandyColor.accent, in: Circle())
-                            Text(s).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                            Text(L(s)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                         }
                     }
                 }

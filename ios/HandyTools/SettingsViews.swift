@@ -188,7 +188,7 @@ struct SettingsView: View {
                                 Image(systemName: "crown.fill").foregroundStyle(store.isPremium ? .white : HandyColor.accent)
                             }
                             VStack(alignment: .leading, spacing: 3) {
-                                Text(store.isPremium ? "Tenzy Pro" : "Go Pro").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
+                                Text(L(store.isPremium ? "Tenzy Pro" : "Go Pro")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
                                 Text(store.isPremium ? (AppEnv.isTestBuild ? L("On for testing · tap to see the plans") : L("Every helper, no limits")) : String(format: L("%@ a month or %@ a year"), store.monthlyPrice, store.yearlyPrice))
                                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.leading)
                             }

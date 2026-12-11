@@ -58,7 +58,7 @@ struct CaptureView: View {
                     }
                     .padding(HandySpacing.s12)
                 }
-                Text(paused ? "Paused on what you grabbed." : "Tap any highlighted line to grab just that. Pinch to zoom.")
+                Text(L(paused ? "Paused on what you grabbed." : "Tap any highlighted line to grab just that. Pinch to zoom."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             } else {
                 PhotosPicker(selection: $photoItem, matching: .images) {

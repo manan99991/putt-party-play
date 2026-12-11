@@ -13,7 +13,7 @@ struct ColorVisionView: View {
     @State private var holder = MetalViewHolder()
 
     private enum Mode: Int, CaseIterable { case correct, highlight, name, simulate
-        var title: String { ["Correct", "Highlight", "Name it", "Simulate"][rawValue] } }
+        var title: String { L(["Correct", "Highlight", "Name it", "Simulate"][rawValue]) } }
 
     @AppStorage("colorvision.deficiency") private var deficiencyRaw = ColorVision.Deficiency.deutan.rawValue
     @AppStorage("colorvision.severity") private var severity = 0.8
@@ -79,14 +79,14 @@ struct ColorVisionView: View {
                 if source == nil {
                     VStack(spacing: 6) {
                         Image(systemName: "camera.fill").font(.system(size: 28))
-                        Text(cam.authorized ? "Starting camera… or pick a photo below" : "Camera access is off — allow it in Settings, or pick a photo").font(HandyFont.caption).multilineTextAlignment(.center)
+                        Text(L(cam.authorized ? "Starting camera… or pick a photo below" : "Camera access is off — allow it in Settings, or pick a photo")).font(HandyFont.caption).multilineTextAlignment(.center)
                     }.foregroundStyle(.white.opacity(0.8)).padding().frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
                 HStack(spacing: HandySpacing.s8) {
                     if photo != nil {
                         Button { photo = nil; frozen = false; cam.setPaused(false) } label: { Label(L("Back to camera"), systemImage: "camera") }.compactButton()
                     } else {
-                        Button { frozen.toggle(); cam.setPaused(frozen) } label: { Label(frozen ? "Live" : "Freeze", systemImage: frozen ? "play.fill" : "pause.fill") }.compactButton()
+                        Button { frozen.toggle(); cam.setPaused(frozen) } label: { Label(L(frozen ? "Live" : "Freeze"), systemImage: frozen ? "play.fill" : "pause.fill") }.compactButton()
                     }
                     Spacer()
                     Button { save() } label: { Image(systemName: "square.and.arrow.down").accessibilityLabel(L("Save")).frame(width: 36, height: 36) }.compactButton().disabled(processed == nil)

@@ -119,7 +119,7 @@ enum ContactBook {
     enum Tag: String, CaseIterable, Codable, Identifiable {
         case favorite, emergency, important
         var id: String { rawValue }
-        var title: String { ["Favorite", "Emergency", "Important"][Self.allCases.firstIndex(of: self)!] }
+        var title: String { L(["Favorite", "Emergency", "Important"][Self.allCases.firstIndex(of: self)!]) }
         var icon: String { ["star.fill", "cross.case.fill", "exclamationmark.circle.fill"][Self.allCases.firstIndex(of: self)!] }
     }
 
@@ -282,7 +282,7 @@ enum ContactBook {
 
     enum PlanKind: String, CaseIterable, Identifiable { case call, visit, meeting
         var id: String { rawValue }
-        var title: String { ["Call", "Visit", "Meet"][Self.allCases.firstIndex(of: self)!] }
+        var title: String { L(["Call", "Visit", "Meet"][Self.allCases.firstIndex(of: self)!]) }
     }
 
     /// When to set off: the start, less the drive, less a few minutes to park and walk in.
@@ -437,7 +437,7 @@ extension ContactBook {
     enum BulkField: String, CaseIterable, Identifiable {
         case company, jobTitle, countryCode
         var id: String { rawValue }
-        var title: String { ["Set company", "Set job title", "Add country code to phone numbers"][Self.allCases.firstIndex(of: self)!] }
+        var title: String { L(["Set company", "Set job title", "Add country code to phone numbers"][Self.allCases.firstIndex(of: self)!]) }
         var prompt: String { ["Company name (leave empty to clear)", "Job title (leave empty to clear)", "Country code, e.g. +1 or +44"][Self.allCases.firstIndex(of: self)!] }
     }
 

@@ -6,7 +6,7 @@ import Photos
 /// Duplicates are pre-scanned in the background (see CleanerIndex) so the tab is ready on open.
 struct CleanerView: View {
     private enum Cat: Int, CaseIterable { case screenshots, videos, duplicates
-        var title: String { ["Screenshots", "Large videos", "Duplicates"][rawValue] } }
+        var title: String { L(["Screenshots", "Large videos", "Duplicates"][rawValue]) } }
 
     @ObservedObject private var index = CleanerIndex.shared
 
@@ -334,7 +334,7 @@ struct CleanerView: View {
                     authorized = (s == .authorized || s == .limited)
                     if authorized { CleanerIndex.shared.prewarm(); refreshForCat(); loadPlan() }
                 }
-            } label: { Label(Permission.photosDenied ? "Open Settings to allow photos" : "Allow photo access",
+            } label: { Label(L(Permission.photosDenied ? "Open Settings to allow photos" : "Allow photo access"),
                              systemImage: Permission.photosDenied ? "gearshape" : "checkmark.shield").frame(maxWidth: .infinity) }.primaryButton()
         }.frame(maxWidth: .infinity)
     }
@@ -405,8 +405,8 @@ struct CleanerView: View {
     private var actionBar: some View {
         VStack(spacing: HandySpacing.s8) {
             HStack(spacing: HandySpacing.s16) {
-                Button(selecting ? "Done" : "Select") { selecting.toggle() }.textButton()
-                Button(allSelected ? "Deselect all" : "Select all") {
+                Button(L(selecting ? "Done" : "Select")) { selecting.toggle() }.textButton()
+                Button(L(allSelected ? "Deselect all" : "Select all")) {
                     selected = allSelected ? [] : Set(all.map { $0.id })
                 }.textButton()
                 Spacer()

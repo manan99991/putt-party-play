@@ -78,7 +78,7 @@ enum Pitch {
 
 /// Plays sine / square / triangle tones, pans, sweeps, and the 165 Hz water-eject pulse.
 @MainActor final class ToneGenerator: ObservableObject {
-    enum Wave: Int, CaseIterable { case sine, square, triangle; var title: String { ["Sine", "Square", "Triangle"][rawValue] } }
+    enum Wave: Int, CaseIterable { case sine, square, triangle; var title: String { L(["Sine", "Square", "Triangle"][rawValue]) } }
     @Published var playing = false
     @Published var frequency: Double = 440 { didSet { params.hz = frequency } }
     @Published var volume: Double = 0.5 { didSet { params.gain = Float(volume) } }

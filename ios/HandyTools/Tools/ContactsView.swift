@@ -116,7 +116,7 @@ struct ContactsView: View {
                 if Permission.contactsDenied { Permission.openSettings() }
                 else { Task { authorized = await ContactsEngine.requestAccess(); if authorized { scan(); if requestedDays != nil { runBackupNow() } } } }
             } label: {
-                Label(Permission.contactsDenied ? "Open Settings to allow contacts" : "Allow contacts access",
+                Label(L(Permission.contactsDenied ? "Open Settings to allow contacts" : "Allow contacts access"),
                       systemImage: Permission.contactsDenied ? "gearshape" : "lock.open").frame(maxWidth: .infinity)
             }.primaryButton()
         }
@@ -360,8 +360,8 @@ private struct ContactsTidySheet: View {
                 }
             } footer: {
                 if let failNote { Text(failNote).foregroundStyle(HandyColor.amber) }
-                Text(group.deletable ? "These have no name and no number — usually safe to delete. Back up first."
-                                     : "Tap one to add what's missing in the contact editor.")
+                Text(L(group.deletable ? "These have no name and no number — usually safe to delete. Back up first."
+                                     : "Tap one to add what's missing in the contact editor."))
             }
         }
         .safeAreaInset(edge: .bottom) {

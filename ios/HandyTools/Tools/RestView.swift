@@ -261,7 +261,7 @@ struct RestView: View {
                 }
                 if recorder.armed { Text("Room baseline \(Int(recorder.baseline)) dB · triggers above \(Int(recorder.baseline + 12)) dB").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .leading) }
                 Button { recorder.armed ? recorder.stop() : recorder.start() } label: {
-                    Label(recorder.armed ? "Stop for tonight" : "Start listening", systemImage: recorder.armed ? "stop.fill" : "moon.zzz.fill").frame(maxWidth: .infinity)
+                    Label(L(recorder.armed ? "Stop for tonight" : "Start listening"), systemImage: recorder.armed ? "stop.fill" : "moon.zzz.fill").frame(maxWidth: .infinity)
                 }.primaryButton()
                 if recorder.denied { LimitNote("Microphone access is off. Allow it in Settings to record.") }
             }.cardStyle()

@@ -14,10 +14,10 @@ enum DocEngine {
     // MARK: model
 
     enum Filter: Int, CaseIterable { case color, enhance, gray, bw
-        var title: String { ["Original", "Enhance", "Grayscale", "Black & white"][rawValue] } }
+        var title: String { L(["Original", "Enhance", "Grayscale", "Black & white"][rawValue]) } }
 
     enum PageSize: Int, CaseIterable { case auto, letter, a4
-        var title: String { ["Auto", "US Letter", "A4"][rawValue] }
+        var title: String { L(["Auto", "US Letter", "A4"][rawValue]) }
         var points: CGSize? { switch self { case .auto: return nil; case .letter: return CGSize(width: 612, height: 792); case .a4: return CGSize(width: 595, height: 842) } } }
 
     /// Something laid on a page: a saved signature image or a typed line. Position and size are

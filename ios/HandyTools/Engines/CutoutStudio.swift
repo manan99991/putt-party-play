@@ -8,12 +8,12 @@ enum CutoutStudio {
     enum Backdrop: String, CaseIterable, Identifiable {
         case clear, white, black, grey, colour, blur
         var id: String { rawValue }
-        var label: String { ["See-through", "White", "Black", "Soft grey", "Your colour", "Blurred photo"][Self.allCases.firstIndex(of: self)!] }
+        var label: String { L(["See-through", "White", "Black", "Soft grey", "Your colour", "Blurred photo"][Self.allCases.firstIndex(of: self)!]) }
     }
     enum Fit: String, CaseIterable, Identifiable {
         case asIs, tight, square, story
         var id: String { rawValue }
-        var label: String { ["As taken", "Close crop", "Square", "Story 9:16"][Self.allCases.firstIndex(of: self)!] }
+        var label: String { L(["As taken", "Close crop", "Square", "Story 9:16"][Self.allCases.firstIndex(of: self)!]) }
     }
     struct Edges: OptionSet { let rawValue: Int
         static let left = Edges(rawValue: 1), right = Edges(rawValue: 2), top = Edges(rawValue: 4), bottom = Edges(rawValue: 8) }

@@ -10,8 +10,8 @@ enum ColorVision {
 
     enum Deficiency: Int, CaseIterable {
         case protan, deutan, tritan
-        var title: String { ["Red-weak (protan)", "Green-weak (deutan)", "Blue-weak (tritan)"][rawValue] }
-        var short: String { ["Red-weak", "Green-weak", "Blue-weak"][rawValue] }
+        var title: String { L(["Red-weak (protan)", "Green-weak (deutan)", "Blue-weak (tritan)"][rawValue]) }
+        var short: String { L(["Red-weak", "Green-weak", "Blue-weak"][rawValue]) }
     }
 
     // Viénot/Brettel-style dichromat simulation in linear RGB (rows = output R,G,B).
@@ -65,7 +65,7 @@ enum ColorVision {
 
     enum Highlight: Int, CaseIterable {
         case red, orange, yellow, green, blue, purple
-        var title: String { ["Red", "Orange", "Yellow", "Green", "Blue", "Purple"][rawValue] }
+        var title: String { L(["Red", "Orange", "Yellow", "Green", "Blue", "Purple"][rawValue]) }
         var hue: Float { [0, 30, 55, 120, 220, 285][rawValue] }
         var width: Float { [22, 16, 18, 40, 40, 30][rawValue] }
         var color: UIColor { UIColor(hue: CGFloat(hue) / 360, saturation: 0.85, brightness: 0.9, alpha: 1) }

@@ -25,7 +25,7 @@ struct LiveCaptionsView: View {
                         }
                         if !speech.live.isEmpty { Text(speech.live).font(.system(size: fontSize, weight: .medium)).foregroundStyle(HandyColor.accent).frame(maxWidth: .infinity, alignment: .leading) }
                         if speech.committed.isEmpty && speech.live.isEmpty {
-                            Text(speech.running ? "Listening…" : "Tap Start and captions appear here.").font(.system(size: fontSize * 0.8)).foregroundStyle(HandyColor.textSecondary)
+                            Text(L(speech.running ? "Listening…" : "Tap Start and captions appear here.")).font(.system(size: fontSize * 0.8)).foregroundStyle(HandyColor.textSecondary)
                         }
                         Color.clear.frame(height: 1).id("end")
                     }.padding(HandySpacing.s12)
@@ -39,7 +39,7 @@ struct LiveCaptionsView: View {
 
             HStack(spacing: HandySpacing.s8) {
                 Button { speech.running ? speech.stop() : speech.start() } label: {
-                    Label(speech.running ? "Stop" : "Start captions", systemImage: speech.running ? "stop.fill" : "captions.bubble.fill").frame(maxWidth: .infinity)
+                    Label(L(speech.running ? "Stop" : "Start captions"), systemImage: speech.running ? "stop.fill" : "captions.bubble.fill").frame(maxWidth: .infinity)
                 }.primaryButton()
                 Button { showLanguages = true } label: { Text(speech.locale.localizedString(forLanguageCode: speech.locale.language.languageCode?.identifier ?? "en") ?? "Language").lineLimit(1) }.compactButton()
                 Menu {
@@ -63,7 +63,7 @@ struct LiveCaptionsView: View {
                 Spacer()
             }
             if let e = speech.errorText { LimitNote(e) }
-            Text(speech.onDevice ? "Recognised on your phone — nothing is uploaded. Works offline." : "This language isn't available on-device on this phone, so Apple's servers handle the audio.")
+            Text(L(speech.onDevice ? "Recognised on your phone — nothing is uploaded. Works offline." : "This language isn't available on-device on this phone, so Apple's servers handle the audio."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
         .onDisappear { speech.stop(); speaker.stop() }

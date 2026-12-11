@@ -30,7 +30,7 @@ struct FileViewerView: View {
                 "Share or save it on. No permissions to grant — you chose the file.",
             ])
             Button { showPicker = true } label: {
-                Label(info == nil ? "Choose a file" : "Open a different file", systemImage: "doc.badge.plus").frame(maxWidth: .infinity)
+                Label(L(info == nil ? "Choose a file" : "Open a different file"), systemImage: "doc.badge.plus").frame(maxWidth: .infinity)
             }.secondaryButton()
 
             if info == nil && errorText == nil {

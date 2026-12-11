@@ -95,7 +95,7 @@ enum ThinkBrain {
     }
     /// How finely to break things down — goblin's "spiciness", in plain words.
     enum Detail: String, CaseIterable, Codable { case few, balanced, tiny
-        var label: String { ["A few big steps", "Balanced", "Tiny steps"][Self.allCases.firstIndex(of: self)!] }
+        var label: String { L(["A few big steps", "Balanced", "Tiny steps"][Self.allCases.firstIndex(of: self)!]) }
         var prompt: String {
             switch self {
             case .few: return "Detail: a few big steps (3 or 4)."

@@ -11,7 +11,7 @@ struct VideoView: View {
     @EnvironmentObject var store: StoreManager
 
     private enum Mode: Int, CaseIterable { case shrink, trim, convert, mute, audio, gif, social
-        var title: String { ["Shrink", "Trim", "To MP4", "Mute", "Audio only", "GIF", "For social"][rawValue] }
+        var title: String { L(["Shrink", "Trim", "To MP4", "Mute", "Audio only", "GIF", "For social"][rawValue]) }
         var icon: String { ["arrow.down.right.and.arrow.up.left", "scissors", "film", "speaker.slash", "waveform", "photo.stack", "rectangle.portrait.on.rectangle.portrait"][rawValue] }
     }
     private struct Output { let url: URL; let bytes: Int; let kind: Kind; enum Kind { case video, audio, gif } }

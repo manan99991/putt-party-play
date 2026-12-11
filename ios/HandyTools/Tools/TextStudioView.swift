@@ -6,7 +6,7 @@ import SwiftUI
 struct TextStudioView: View {
     @EnvironmentObject var store: StoreManager
     private enum Action: Int, CaseIterable { case fix, rewrite, shorten, expand, bullets, summarize, reply, subject
-        var title: String { ["Fix", "Rewrite", "Shorten", "Expand", "Bullets", "Summarize", "Reply", "Subject line"][rawValue] }
+        var title: String { L(["Fix", "Rewrite", "Shorten", "Expand", "Bullets", "Summarize", "Reply", "Subject line"][rawValue]) }
         var icon: String { ["checkmark", "arrow.triangle.2.circlepath", "arrow.down.right.and.arrow.up.left", "arrow.up.left.and.arrow.down.right", "list.bullet", "text.alignleft", "arrowshape.turn.up.left", "envelope"][rawValue] }
         var needsAI: Bool { [.rewrite, .expand, .reply, .subject].contains(self) } }
     private let tones = ["Clearer", "Friendlier", "More formal", "More casual", "Confident", "Apologetic", "Neutral"]

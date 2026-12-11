@@ -125,7 +125,7 @@ struct QRWifiView: View {
             Picker(L("Size"), selection: $sizeIdx) { Text(L("Small")).tag(0); Text(L("Medium")).tag(1); Text(L("Large")).tag(2) }.pickerStyle(.segmented)
             if kind != 4 { styleCard }
 
-            Button { generate() } label: { Label(kind == 4 ? "Make all" : "Make QR code", systemImage: "qrcode").frame(maxWidth: .infinity) }.primaryButton()
+            Button { generate() } label: { Label(L(kind == 4 ? "Make all" : "Make QR code"), systemImage: "qrcode").frame(maxWidth: .infinity) }.primaryButton()
 
             if let qrImage {
                 if let styleNote { Label(L(styleNote), systemImage: "info.circle").font(HandyFont.micro).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true) }
@@ -246,7 +246,7 @@ struct QRResultCard: View {
                     Text(L("Password")).foregroundStyle(HandyColor.textSecondary).frame(width: 90, alignment: .leading)
                     Text(revealPassword ? p : String(repeating: "•", count: max(6, p.count))).font(.system(.body, design: .monospaced))
                     Spacer()
-                    Button(revealPassword ? "Hide" : "Show") { revealPassword.toggle() }.textButton().font(HandyFont.caption)
+                    Button(L(revealPassword ? "Hide" : "Show")) { revealPassword.toggle() }.textButton().font(HandyFont.caption)
                 }.font(HandyFont.body)
                 Text("To join: Settings › Wi‑Fi › \(n), then paste the password.").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 HStack { Button { Copier.copy(p, note: "Password copied") } label: { Label(L("Copy password"), systemImage: "doc.on.doc") }.compactButton(); Spacer() }

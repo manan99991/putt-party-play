@@ -21,9 +21,9 @@ struct MeasureARView: View {
     enum Job: Int, CaseIterable, Identifiable {
         case length, wall, floor, height, room
         var id: Int { rawValue }
-        var title: String { ["Length", "Wall or window", "Floor or table", "Height", "Whole room"][rawValue] }
+        var title: String { L(["Length", "Wall or window", "Floor or table", "Height", "Whole room"][rawValue]) }
         var icon: String { ["ruler", "rectangle.portrait", "square.dashed", "arrow.up.and.down", "cube.transparent"][rawValue] }
-        var line: String { ["A sofa, a table, a gap", "Paint, wallpaper, blinds", "Flooring, a rug, tiles", "A TV, a shelf, the ceiling", "A floor plan in one walk"][rawValue] }
+        var line: String { L(["A sofa, a table, a gap", "Paint, wallpaper, blinds", "Flooring, a rug, tiles", "A TV, a shelf, the ceiling", "A floor plan in one walk"][rawValue]) }
     }
     @State private var job: Job?
     @State private var showSensors = false

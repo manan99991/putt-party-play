@@ -10,7 +10,7 @@ struct MagnifierView: View {
     @State private var holder = MetalViewHolder()
 
     enum Look: Int, CaseIterable { case natural, highContrast, inverted, yellowBlack, whiteBlue, grayscale
-        var title: String { ["Natural", "High contrast", "Inverted", "Yellow on black", "White on blue", "Grayscale"][rawValue] } }
+        var title: String { L(["Natural", "High contrast", "Inverted", "Yellow on black", "White on blue", "Grayscale"][rawValue]) } }
 
     @State private var zoom: CGFloat = 2
     @State private var look: Look = .natural
@@ -63,7 +63,7 @@ struct MagnifierView: View {
                     Button { cam.setTorch(!cam.torchOn) } label: { Image(systemName: cam.torchOn ? "flashlight.on.fill" : "flashlight.off.fill").accessibilityLabel(L("Torch")).frame(width: 36, height: 36) }.compactButton()
                     Spacer()
                     Button { save() } label: { Image(systemName: "square.and.arrow.down").accessibilityLabel(L("Save")).frame(width: 36, height: 36) }.compactButton().disabled(processed == nil)
-                    Button { toggleFreeze() } label: { Label(frozen ? "Live" : "Freeze", systemImage: frozen ? "play.fill" : "pause.fill") }.primaryButton()
+                    Button { toggleFreeze() } label: { Label(L(frozen ? "Live" : "Freeze"), systemImage: frozen ? "play.fill" : "pause.fill") }.primaryButton()
                 }.padding(HandySpacing.s12)
             }
 

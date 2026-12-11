@@ -202,7 +202,7 @@ struct ScrubView: View {
             Button { make() } label: {
                 HStack {
                     if working { BusySpinner().tint(.white) }
-                    Label(boxes.contains { $0.on } ? "Redact & make clean copy" : "Make clean copy (strip data)", systemImage: "checkmark.shield")
+                    Label(L(boxes.contains { $0.on } ? "Redact & make clean copy" : "Make clean copy (strip data)"), systemImage: "checkmark.shield")
                 }.frame(maxWidth: .infinity)
             }.primaryButton().disabled(overQuota || detecting || working)
         }

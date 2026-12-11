@@ -231,6 +231,28 @@ for f, s in code.items():
         if re.match(r"^CI[A-Z]", v) or re.match(r"^[A-Za-z]+(-[A-Za-z]+)+$", v): continue
         rv = re.sub(r"\\u\{([0-9A-Fa-f]+)\}", lambda x: chr(int(x.group(1), 16)), v.replace('\\"', '"'))
         if rv not in tr and v not in tr: _data_miss.add(rv)
+# 11 Dec (Manan's iPhone in Spanish): every tool's "How to use" steps showed in English — the steps are a list passed
+# to HowTo(…) and were never looked up. Every step must be in translations.json in all eight languages.
+for f, s2 in code.items():
+    if "/HandyTools/" not in f: continue
+    for m in re.finditer(r'HowTo\("[^"]*",\s*\[(.*?)\]\)', s2, re.S):
+        for v in re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(1)):
+            rv = re.sub(r"\\u\{([0-9A-Fa-f]+)\}", lambda x: chr(int(x.group(1), 16)), v.replace('\\"', '"'))
+            langs = tr.get(rv) or tr.get(v) or {}
+            if any(not langs.get(l) for l in ("de", "es", "fr", "hi", "it", "ja", "pt", "zh")):
+                bad.append(f"{os.path.relpath(f, ios)}: a How to use step has no translation in every language: {rv[:60]}")
+# 11 Dec: L(cond ? "a" : "b") and L(["…", "…"][i]) look up both words at run time — both must be translated.
+for f, s2 in code.items():
+    if "/HandyTools/" not in f: continue
+    vals = []
+    for m in re.finditer(r'\bL\(\[([^\]]*)\]', s2): vals += re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(1))
+    for m in re.finditer(r'\bL\([^"()]*\?\s*"((?:[^"\\]|\\.)*)"\s*:\s*"((?:[^"\\]|\\.)*)"\)', s2, re.S): vals += list(m.groups())
+    for v in vals:
+        if "\\(" in v or not re.search(r"[A-Za-z]{3}", v): continue
+        rv = re.sub(r"\\u\{([0-9A-Fa-f]+)\}", lambda x: chr(int(x.group(1), 16)), v.replace('\\"', '"'))
+        langs = tr.get(rv) or {}
+        if any(not langs.get(l) for l in ("de", "es", "fr", "hi", "it", "ja", "pt", "zh")):
+            bad.append(f"{os.path.relpath(f, ios)}: a word chosen at run time has no translation in every language: {rv[:60]}")
 if _data_miss: print(f"! {len(_data_miss)} on-screen strings in data without translations:", "; ".join(sorted(_data_miss)[:10]))
 for b in bad: print("✗", b)
 if miss: print(f"! {len(miss)} strings without translations (run the translation pass):", "; ".join(sorted(miss)[:15]), "…" if len(miss) > 15 else "")

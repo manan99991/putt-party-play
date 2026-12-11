@@ -13,7 +13,7 @@ struct ScanView: View {
     @EnvironmentObject var store: StoreManager
 
     private enum Mode: Int, CaseIterable { case pages, sign, text, export
-        var title: String { ["Clean up", "Sign & fill", "Text", "Export"][rawValue] } }
+        var title: String { L(["Clean up", "Sign & fill", "Text", "Export"][rawValue]) } }
 
     @State private var pages: [DocEngine.Page] = []
     @State private var selected = 0
@@ -219,7 +219,7 @@ struct ScanView: View {
     private var signControls: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
             HStack(spacing: HandySpacing.s8) {
-                Button { toggleInk() } label: { Label(inking ? "Done drawing" : "Draw", systemImage: inking ? "checkmark" : "pencil.tip").frame(maxWidth: .infinity) }
+                Button { toggleInk() } label: { Label(L(inking ? "Done drawing" : "Draw"), systemImage: inking ? "checkmark" : "pencil.tip").frame(maxWidth: .infinity) }
                     .buttonStyle(inking ? AnyButtonStyle(HandyPrimaryButtonStyle()) : AnyButtonStyle(HandySecondaryButtonStyle()))
                 if let savedSignature {
                     Button { place(.signature(savedSignature)) } label: { Label(L("Place signature"), systemImage: "signature").frame(maxWidth: .infinity) }.secondaryButton().disabled(inking)
@@ -249,8 +249,8 @@ struct ScanView: View {
                 Button { update(selected) { $0.ink = PKDrawing(); $0.stamps = [] }; canvas.drawing = PKDrawing(); selectedStamp = nil } label: { Label(L("Clear this page"), systemImage: "eraser") }.textButton()
                 Spacer()
             }
-            Text(inking ? "Draw on the page with your finger. Tap Done drawing when finished."
-                        : "Drag a signature or text into place; tap it to resize. Everything is burned into the page on export.")
+            Text(L(inking ? "Draw on the page with your finger. Tap Done drawing when finished."
+                        : "Drag a signature or text into place; tap it to resize. Everything is burned into the page on export."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
     }
@@ -260,7 +260,7 @@ struct ScanView: View {
     private var textControls: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
             if ocrText.isEmpty {
-                Button { runOCR(all: false) } label: { HStack { if ocrBusy { BusySpinner().tint(.white) }; Text(ocrBusy ? "Reading…" : "Read this page") }.frame(maxWidth: .infinity) }.primaryButton().disabled(ocrBusy)
+                Button { runOCR(all: false) } label: { HStack { if ocrBusy { BusySpinner().tint(.white) }; Text(L(ocrBusy ? "Reading…" : "Read this page")) }.frame(maxWidth: .infinity) }.primaryButton().disabled(ocrBusy)
                 Button { runOCR(all: true) } label: { Label(L("Read every page"), systemImage: "doc.text.magnifyingglass").frame(maxWidth: .infinity) }.secondaryButton().disabled(ocrBusy)
             } else {
                 ScrollView { Text(ocrText).font(HandyFont.body).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading) }

@@ -84,7 +84,7 @@ struct MemoryView: View {
             Button {
                 if Permission.photosDenied { Permission.openSettings() }
                 else { Task { await requestAccess() } }
-            } label: { Label(Permission.photosDenied ? "Open Settings to allow photos" : "Allow photo access",
+            } label: { Label(L(Permission.photosDenied ? "Open Settings to allow photos" : "Allow photo access"),
                              systemImage: Permission.photosDenied ? "gearshape" : "lock.open").frame(maxWidth: .infinity) }.primaryButton()
         }
     }

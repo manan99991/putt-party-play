@@ -17,7 +17,7 @@ struct ProCameraView: View {
     @State private var tick = 0
     @State private var holder = MetalViewHolder()
     private enum Panel: Int, CaseIterable { case exposure, focus, wb, long
-        var title: String { ["Exposure", "Focus", "White balance", "Long exposure"][rawValue] } }
+        var title: String { L(["Exposure", "Focus", "White balance", "Long exposure"][rawValue]) } }
     @State private var panel: Panel = .exposure
     @State private var peaking = false
     @State private var zebras = false
@@ -170,8 +170,8 @@ struct ProCameraView: View {
             .tint(HandyColor.accent)
             }
 
-            Text(cam.rawSupported ? "RAW saves a DNG alongside the HEIF — edit it in Photos, Lightroom or Darkroom. Long exposures average frames, so use a tripod or a steady ledge."
-                                  : "This camera doesn't offer RAW capture to apps; HEIF at full quality is saved. Long exposures average frames — steady the phone.")
+            Text(L(cam.rawSupported ? "RAW saves a DNG alongside the HEIF — edit it in Photos, Lightroom or Darkroom. Long exposures average frames, so use a tripod or a steady ledge."
+                                  : "This camera doesn't offer RAW capture to apps; HEIF at full quality is saved. Long exposures average frames — steady the phone."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
         .onAppear { if Launch.startHardware { cam.start(); reader.start() } }
@@ -379,7 +379,7 @@ struct ProCameraView: View {
             HandyFlow(spacing: HandySpacing.s8) {
                 ForEach(Preset.allCases, id: \.rawValue) { p in
                     Button { autoScene = false; preset = p; apply(p) } label: {
-                        Label(p.rawValue, systemImage: p.icon).font(.system(size: 13, weight: .medium))
+                        Label(L(p.rawValue), systemImage: p.icon).font(.system(size: 13, weight: .medium))
                             .padding(.horizontal, HandySpacing.s12).frame(minHeight: HandySpacing.chipHeight)
                             .background(preset == p ? HandyColor.accentSoft : HandyColor.surface, in: Capsule())
                             .overlay(Capsule().stroke(preset == p ? HandyColor.accent : HandyColor.border, lineWidth: preset == p ? 1.5 : 1))

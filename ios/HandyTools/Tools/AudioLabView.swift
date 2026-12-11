@@ -5,7 +5,7 @@ import SwiftUI
 /// high-frequency sweep, and the 165 Hz water-eject pulse.
 struct AudioLabView: View {
     private enum Kind: Int, CaseIterable { case tuner, tone, speaker, eject
-        var title: String { ["Tuner", "Tone", "Speaker test", "Eject water"][rawValue] } }
+        var title: String { L(["Tuner", "Tone", "Speaker test", "Eject water"][rawValue]) } }
 
     @State private var kind: Kind = .tuner
     @StateObject private var tuner = Tuner()
@@ -150,7 +150,7 @@ struct AudioLabView: View {
             }
             HStack { Image(systemName: "speaker.wave.1"); Slider(value: $tone.volume, in: 0...1).tint(HandyColor.accent); Image(systemName: "speaker.wave.3") }.foregroundStyle(HandyColor.textSecondary)
             HStack { Text(L("L")).font(HandyFont.caption); Slider(value: $tone.pan, in: -1...1).tint(HandyColor.accent); Text(L("R")).font(HandyFont.caption) }.foregroundStyle(HandyColor.textSecondary)
-            Button { tone.playing ? tone.stop() : tone.start() } label: { Label(tone.playing ? "Stop" : "Play tone", systemImage: tone.playing ? "stop.fill" : "play.fill").frame(maxWidth: .infinity) }.primaryButton()
+            Button { tone.playing ? tone.stop() : tone.start() } label: { Label(L(tone.playing ? "Stop" : "Play tone"), systemImage: tone.playing ? "stop.fill" : "play.fill").frame(maxWidth: .infinity) }.primaryButton()
             Text(L("Start quiet with earbuds. Pure tones above ~16 kHz are inaudible for most adults — that's normal.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }
     }
@@ -182,11 +182,11 @@ struct AudioLabView: View {
     private var ejectPanel: some View {
         VStack(spacing: HandySpacing.s16) {
             Image(systemName: "drop.fill").font(.system(size: 56)).foregroundStyle(HandyColor.accent).symbolEffect(.pulse, isActive: ejecting)
-            Text(ejecting ? "Pulsing… hold the phone speaker-down." : "Phone or earbuds get wet? 165 Hz pulses push water out of the speaker grille, like a sports watch does.")
+            Text(L(ejecting ? "Pulsing… hold the phone speaker-down." : "Phone or earbuds get wet? 165 Hz pulses push water out of the speaker grille, like a sports watch does."))
                 .font(HandyFont.body).multilineTextAlignment(.center).foregroundStyle(HandyColor.textSecondary)
             Button {
                 if ejecting { tone.stop(); ejecting = false } else { tone.waterEject(); ejecting = true; Task { try? await Task.sleep(for: .seconds(12.5)); ejecting = false } }
-            } label: { Label(ejecting ? "Stop" : "Eject water (12 s)", systemImage: ejecting ? "stop.fill" : "drop.triangle").frame(maxWidth: .infinity) }.primaryButton()
+            } label: { Label(L(ejecting ? "Stop" : "Eject water (12 s)"), systemImage: ejecting ? "stop.fill" : "drop.triangle").frame(maxWidth: .infinity) }.primaryButton()
             Text(L("Turn volume to max, unplug earbuds, run it 2–3 times. Dry the port with a cloth afterwards — don't use heat.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }.padding(.top, HandySpacing.s16)
     }

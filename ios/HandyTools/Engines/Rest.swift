@@ -51,7 +51,7 @@ enum NoiseSynth {
     enum Group: Int, CaseIterable, Identifiable {
         case nature, noise, calm
         var id: Int { rawValue }
-        var title: String { ["Nature", "Noise", "Calm"][rawValue] }
+        var title: String { L(["Nature", "Noise", "Calm"][rawValue]) }
         var kinds: [Kind] {
             switch self {
             case .nature: return [.rain, .roofRain, .thunder, .ocean, .stream, .wind, .forest, .crickets, .campfire]

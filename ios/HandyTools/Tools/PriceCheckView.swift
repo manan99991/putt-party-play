@@ -161,7 +161,7 @@ private struct CartPanel: View {
                 }
                 if let remaining {
                     HStack {
-                        Text(remaining < 0 ? "Over budget by" : "Left to spend").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                        Text(L(remaining < 0 ? "Over budget by" : "Left to spend")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                         Spacer()
                         Text(PriceBrain.money(abs(remaining))).font(HandyFont.body).foregroundStyle(remaining < 0 ? HandyColor.danger : HandyColor.accent)
                     }
@@ -288,7 +288,7 @@ private struct LabelPanel: View {
                         .frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12)
                 }
                 if result.flags.isEmpty {
-                    Text(result.rawText.isEmpty ? "Couldn't read that — try a straight, well-lit shot of the ingredients list." : "Nothing on our watch-list stood out. Here's what we read below.")
+                    Text(L(result.rawText.isEmpty ? "Couldn't read that — try a straight, well-lit shot of the ingredients list." : "Nothing on our watch-list stood out. Here's what we read below."))
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 } else {
                     Text(L("On this label")).font(HandyFont.bodyStrong)

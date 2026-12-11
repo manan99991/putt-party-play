@@ -19,7 +19,7 @@ struct StampEditor: View {
                     .font(HandyFont.caption).accessibilityIdentifier("stamp-\(m.rawValue)")
             }
             if plan.has(.signature) {
-                Button { showPad = true } label: { Label(signature == nil ? "Draw my signature" : "Redraw my signature", systemImage: "signature") }
+                Button { showPad = true } label: { Label(L(signature == nil ? "Draw my signature" : "Redraw my signature"), systemImage: "signature") }
                     .font(HandyFont.caption).accessibilityIdentifier("stamp-draw")
                 if signature == nil {
                     Text(L("Draw it once. It is saved on this phone and used by every tool.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)

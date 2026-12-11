@@ -74,7 +74,7 @@ struct FormatFixView: View {
                 "Convert, preview the results, then save or share.",
             ])
             PhotosPicker(selection: $items, maxSelectionCount: maxPick, matching: .any(of: [.images, .videos])) {
-                Label(loaded.isEmpty ? "Choose photos & videos" : "Choose a different batch", systemImage: "photo.stack").frame(maxWidth: .infinity)
+                Label(L(loaded.isEmpty ? "Choose photos & videos" : "Choose a different batch"), systemImage: "photo.stack").frame(maxWidth: .infinity)
             }
             .secondaryButton()
             .onAppear { if Launch.sample, loaded.isEmpty { loaded = [(kind: .image, image: SampleAssets.photo(), url: nil)] } }

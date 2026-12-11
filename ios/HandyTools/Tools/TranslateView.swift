@@ -8,7 +8,7 @@ import AVFoundation
 /// Works offline once the languages are downloaded; nothing is sent to us.
 struct TranslateView: View {
     @EnvironmentObject var store: StoreManager
-    private enum Mode: Int, CaseIterable { case text, talk, photo, travel; var title: String { ["Text", "Talk", "Photo", "Travel"][rawValue] } }
+    private enum Mode: Int, CaseIterable { case text, talk, photo, travel; var title: String { L(["Text", "Talk", "Photo", "Travel"][rawValue]) } }
     /// Shown full screen in big type for the other person, the right way up for them.
     @State private var big: BigText?
     struct BigText: Identifiable { let id = UUID(); let text: String }

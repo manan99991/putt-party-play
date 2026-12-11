@@ -54,7 +54,7 @@ struct SceneDescriberView: View {
                     .accessibilityLabel(L("Camera view. Double tap to describe."))
                 HStack(spacing: HandySpacing.s8) {
                     Button { continuous.toggle(); if continuous { startContinuous() } else { stopContinuous() } } label: {
-                        Label(continuous ? "Stop narrating" : "Narrate continuously", systemImage: continuous ? "stop.fill" : "waveform.and.mic")
+                        Label(L(continuous ? "Stop narrating" : "Narrate continuously"), systemImage: continuous ? "stop.fill" : "waveform.and.mic")
                     }.compactButton()
                     Spacer()
                     PhotosPicker(selection: $photoItem, matching: .images) { Image(systemName: "photo").frame(width: 36, height: 36) }.compactButton()
@@ -62,7 +62,7 @@ struct SceneDescriberView: View {
             }
 
             Button { describeNow() } label: {
-                HStack { if busy { BusySpinner().tint(.white) }; Label(busy ? "Looking…" : "Describe what's in front of me", systemImage: "eye.fill") }.frame(maxWidth: .infinity)
+                HStack { if busy { BusySpinner().tint(.white) }; Label(L(busy ? "Looking…" : "Describe what's in front of me"), systemImage: "eye.fill") }.frame(maxWidth: .infinity)
             }.primaryButton().disabled(busy || cam.latest == nil)
             .accessibilityHint(L("Speaks a description of the camera view"))
 
@@ -80,8 +80,8 @@ struct SceneDescriberView: View {
 
             HStack { Image(systemName: "tortoise"); Slider(value: $rate, in: 0.3...0.7).tint(HandyColor.accent).onChange(of: rate) { _, r in speaker.rate = Float(r) }; Image(systemName: "hare") }.foregroundStyle(HandyColor.textSecondary)
 
-            Text(AIEngine.isAvailable ? "Uses the camera and on-device Apple Intelligence; nothing leaves the phone. Descriptions are best-effort — not a mobility or safety aid."
-                                      : "Runs on the phone's vision engine; with Apple Intelligence the sentences get more natural. Best-effort — not a mobility or safety aid.")
+            Text(L(AIEngine.isAvailable ? "Uses the camera and on-device Apple Intelligence; nothing leaves the phone. Descriptions are best-effort — not a mobility or safety aid."
+                                      : "Runs on the phone's vision engine; with Apple Intelligence the sentences get more natural. Best-effort — not a mobility or safety aid."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
     }
 

@@ -34,7 +34,7 @@ struct StitchView: View {
             }
             .primaryButton().disabled(finding).accessibilityIdentifier("stitch-latest")
             PhotosPicker(selection: $items, maxSelectionCount: 12, matching: .screenshots) {
-                Label(shots.isEmpty ? "Choose screenshots (top to bottom)" : "Choose different screenshots", systemImage: "rectangle.stack").frame(maxWidth: .infinity)
+                Label(L(shots.isEmpty ? "Choose screenshots (top to bottom)" : "Choose different screenshots"), systemImage: "rectangle.stack").frame(maxWidth: .infinity)
             }
             .secondaryButton()
             .onAppear { if Launch.sample, shots.isEmpty { shots = SampleAssets.screenshots() } }
@@ -70,7 +70,7 @@ struct StitchView: View {
                 if overQuota { LimitReachedBanner(message: "You've stitched today's \(Limits.freeStitchPerDay) free screenshots.") }
 
                 Button { run() } label: {
-                    HStack { if working { BusySpinner().tint(.white) }; Text(working ? "Stitching…" : "Stitch into one image") }.frame(maxWidth: .infinity)
+                    HStack { if working { BusySpinner().tint(.white) }; Text(L(working ? "Stitching…" : "Stitch into one image")) }.frame(maxWidth: .infinity)
                 }.primaryButton().disabled(working || overQuota || shots.count < 2)
                 if working { ToolProgressBar(label: "Stitching your screenshots into one tall image…") }
             }

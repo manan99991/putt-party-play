@@ -241,7 +241,7 @@ struct FlashlightView: View {
                         .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
                     Button {
                         if !torch.morseText.isEmpty { torch.stop() } else { torch.flashMorse(morse) }
-                    } label: { Text(torch.morseText.isEmpty ? "Flash it" : "Stop") }.compactButton().disabled(!torch.available || (morse.trimmingCharacters(in: .whitespaces).isEmpty && torch.morseText.isEmpty))
+                    } label: { Text(L(torch.morseText.isEmpty ? "Flash it" : "Stop")) }.compactButton().disabled(!torch.available || (morse.trimmingCharacters(in: .whitespaces).isEmpty && torch.morseText.isEmpty))
                 }
                 HandyFlow(spacing: HandySpacing.s8) {
                     Text(L("Speed")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)

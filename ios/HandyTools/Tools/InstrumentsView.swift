@@ -9,15 +9,15 @@ import UserNotifications
 /// can calibrate with a bank card. No ads mid-reading, no per-instrument apps.
 struct InstrumentsView: View {
     private enum Kind: Int, CaseIterable { case level, compass, sound, light, altitude, magnet, ruler
-        var title: String { ["Level", "Compass", "Sound", "Light", "Altitude", "Metal", "Ruler"][rawValue] }
+        var title: String { L(["Level", "Compass", "Sound", "Light", "Altitude", "Metal", "Ruler"][rawValue]) }
         var icon: String { ["level", "location.north.circle", "waveform", "sun.max", "mountain.2", "magnet", "ruler"][rawValue] } }
 
     /// What people actually come here to do; each opens the right gauge with a purpose, a verdict and alerts.
     private enum Job: Int, CaseIterable, Identifiable {
         case straight, loud, light, stud, direction, ruler
         var id: Int { rawValue }
-        var title: String { ["Hang something straight", "Is it too loud?", "Light for a plant or desk", "Find a stud or pipe", "Which way is it?", "Small ruler"][rawValue] }
-        var line: String { ["Pictures, shelves, a wobbly table — beeps when it's level", "Safe listening time, warnings and a noise log", "Which plants will thrive in this spot", "Buzzes over screws, nails and pipes before you drill", "Sun direction, Qibla, and how high you are", "Measure something small on the screen"][rawValue] }
+        var title: String { L(["Hang something straight", "Is it too loud?", "Light for a plant or desk", "Find a stud or pipe", "Which way is it?", "Small ruler"][rawValue]) }
+        var line: String { L(["Pictures, shelves, a wobbly table — beeps when it's level", "Safe listening time, warnings and a noise log", "Which plants will thrive in this spot", "Buzzes over screws, nails and pipes before you drill", "Sun direction, Qibla, and how high you are", "Measure something small on the screen"][rawValue]) }
         var icon: String { ["level", "ear.badge.waveform", "leaf", "magnet", "location.north.circle", "ruler"][rawValue] }
         var gauge: Kind { [.level, .sound, .light, .magnet, .compass, .ruler][rawValue] }
     }
@@ -202,7 +202,7 @@ struct InstrumentsView: View {
             HStack(spacing: HandySpacing.s8) {
                 Button { motion.zeroHere() } label: { Label(L("Zero here"), systemImage: "scope") }.compactButton()
                 Button { motion.resetZero() } label: { Label(L("Reset"), systemImage: "arrow.counterclockwise") }.compactButton()
-                Button { holdAngle = holdAngle == nil ? motion.angle : nil } label: { Label(holdAngle == nil ? "Hold" : "Release", systemImage: holdAngle == nil ? "pause.fill" : "play.fill") }.compactButton()
+                Button { holdAngle = holdAngle == nil ? motion.angle : nil } label: { Label(L(holdAngle == nil ? "Hold" : "Release"), systemImage: holdAngle == nil ? "pause.fill" : "play.fill") }.compactButton()
             }
             if !motion.available { LimitNote("Motion sensors aren't available on this device.") }
             Text(L("Zero here makes the surface you're on the reference — handy when the table itself isn't level. Stand the phone on its edge for a protractor."))

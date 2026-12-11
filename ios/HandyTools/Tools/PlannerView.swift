@@ -7,7 +7,7 @@ import PhotosUI
 struct PlannerView: View {
     @ObservedObject private var store = PlannerStore.shared
     private enum Tab: Int, CaseIterable { case today, week, lists
-        var title: String { ["Today", "This week", "Lists"][rawValue] } }
+        var title: String { L(["Today", "This week", "Lists"][rawValue]) } }
     @State private var tab: Tab = .today
     @State private var pick: PhotosPickerItem?
     @State private var reading: PhotoBox?

@@ -141,7 +141,7 @@ struct ScamVerdictCard: View {
                     Text("\(combinedScore(r))").font(.system(size: 22, weight: .bold, design: .rounded)).monospacedDigit()
                 }
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(combinedVerdict(r).rawValue).font(.system(size: 22, weight: .bold)).foregroundStyle(color(combinedVerdict(r)))
+                    Text(L(combinedVerdict(r).rawValue)).font(.system(size: 22, weight: .bold)).foregroundStyle(color(combinedVerdict(r)))
                     Text(subtitleText(r)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 }
                 Spacer()
@@ -257,6 +257,6 @@ struct ScamVerdictCard: View {
         guard let reply, let v = Self.readAIVerdict(from: reply) else { aiQuiet = true; return }
         aiVerdict = v
         let shown = Self.aiReadable(reply)
-        aiOpinion = shown.isEmpty ? v.rawValue : "\(v.rawValue). \(shown)"
+        aiOpinion = shown.isEmpty ? L(v.rawValue) : "\(L(v.rawValue)). \(shown)"
     }
 }

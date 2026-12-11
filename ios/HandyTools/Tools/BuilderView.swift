@@ -1083,7 +1083,7 @@ struct BuilderView: View {
                 Spacer()
                 NavigationLink(value: "allhelpers") {
                     HStack(spacing: 3) {
-                        Text(L("All tools")).font(.system(size: 14, weight: .semibold))
+                        Text(L("All helpers")).font(.system(size: 14, weight: .semibold))
                         Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold))
                     }
                     .foregroundStyle(HandyColor.accent).frame(minHeight: 36).contentShape(Rectangle())
@@ -1315,7 +1315,10 @@ struct BuilderView: View {
                 let top = meant.first?.score ?? 0
                 let madeHits = meant.filter { $0.kind == .flow && $0.score >= max(4, top * 0.6) }.prefix(3)
                 let toolScore = Dictionary(meant.filter { $0.kind == .tool }.map { ($0.id, $0.score) }, uniquingKeysWith: max)
-                let found = searchTools(q).filter { t in madeHits.isEmpty || (toolScore[t.id] ?? 0) >= top * 0.3 }
+                // 10 Dec, Manan's iPhone: "remove background" listed 27 helpers (Lock a PDF, Black out text…). The
+                // meaning ranking already keeps only real answers, best first; the plain word search is the fallback.
+                let byMeaning = meant.filter { $0.kind == .tool }.compactMap { h in TOOLS.first { $0.id == h.id } }
+                let found = (byMeaning.isEmpty ? searchTools(q) : byMeaning).filter { t in madeHits.isEmpty || (toolScore[t.id] ?? 0) >= top * 0.3 }
                 if !madeHits.isEmpty {
                     SectionLabel(text: "Ready-made", icon: "bolt.fill")
                     ForEach(Array(madeHits), id: \.id) { h in
@@ -2255,9 +2258,9 @@ private struct ChainEditor: View {
                     .keyboardType(kind.wrappedValue == .mail ? .emailAddress : .phonePad)
                     .padding(HandySpacing.s12).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 10))
                     .accessibilityIdentifier("finish-to")
-                Text(kind.wrappedValue == .mail
+                Text(L(kind.wrappedValue == .mail
                      ? "When the tool finishes, an email opens with the result attached. You tap Send."
-                     : "When the tool finishes, a message opens with the result attached. You tap Send.")
+                     : "When the tool finishes, a message opens with the result attached. You tap Send."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             }
         }.cardStyle(padding: HandySpacing.s12)
@@ -2298,7 +2301,7 @@ private struct ChainEditor: View {
                 }
             }
         } label: {
-            Label(chain.steps.isEmpty ? "Add the first step" : "Add a step", systemImage: "plus.circle.fill").font(HandyFont.bodyStrong).frame(maxWidth: .infinity, minHeight: 48)
+            Label(L(chain.steps.isEmpty ? "Add the first step" : "Add a step"), systemImage: "plus.circle.fill").font(HandyFont.bodyStrong).frame(maxWidth: .infinity, minHeight: 48)
                 .background(HandyColor.accentSoft, in: RoundedRectangle(cornerRadius: HandyRadius.card, style: .continuous))
         }.accessibilityIdentifier("add-step")
     }
@@ -3066,7 +3069,8 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                     if text.count > 400 {
                         Text("\(text.count) characters — scroll inside the box to read it all.").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                     }
-                    Button(L("Run")) { go(.text(text)) }.primaryButton().disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    // One step: the button says what it does ("Make a QR code"), not a bare "Run" (10 Dec, Manan's iPhone).
+                    Button(chain.steps.count == 1 ? L(chain.steps[0].block.title) : L("Run")) { go(.text(text)) }.primaryButton().disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
                 }
                 .cardStyle()
@@ -3338,18 +3342,18 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
 
     /// A tool that starts with a recording: make one here, or pick one.
     @ViewBuilder private var audioInputs: some View {
-            Button { toggleRecording() } label: { Label(recorder.running ? "Stop and run" : "Record", systemImage: recorder.running ? "stop.circle.fill" : "mic").frame(maxWidth: .infinity) }
+            Button { toggleRecording() } label: { Label(L(recorder.running ? "Stop and run" : "Record"), systemImage: recorder.running ? "stop.circle.fill" : "mic").frame(maxWidth: .infinity) }
                 .primaryButton().accessibilityIdentifier("run-record")
             Button { pickingPDF = true } label: { Label(L("Choose a recording"), systemImage: "waveform").frame(maxWidth: .infinity) }
                 .secondaryButton().disabled(recorder.running).accessibilityIdentifier("run-audio")
-            Text(recorder.running ? "Recording… tap Stop when you're done." : "Record now, or pick a voice memo or any sound file. It never leaves this phone.").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+            Text(L(recorder.running ? "Recording… tap Stop when you're done." : "Record now, or pick a voice memo or any sound file. It never leaves this phone.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
     }
 
     /// A tool that starts with a PDF.
     @ViewBuilder private var pdfInputs: some View {
-            Button { pickingPDF = true } label: { Label(chain.combine == true ? "Choose PDFs" : "Choose a PDF", systemImage: "doc.richtext").frame(maxWidth: .infinity) }
+            Button { pickingPDF = true } label: { Label(L(chain.combine == true ? "Choose PDFs" : "Choose a PDF"), systemImage: "doc.richtext").frame(maxWidth: .infinity) }
                 .primaryButton().accessibilityIdentifier("run-pdf-file")
-            Text(chain.combine == true ? "Pick them in the order you want. They are joined into one PDF." : "Pick one, or several at once. Each one gets the same steps.").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+            Text(L(chain.combine == true ? "Pick them in the order you want. They are joined into one PDF." : "Pick one, or several at once. Each one gets the same steps.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
     }
 
     private func fill(_ title: String, _ icon: String, id: String, _ act: @escaping () -> Void) -> some View {
@@ -3623,7 +3627,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 Button { sending = true } label: { Label(f.label, systemImage: f.kind == .mail ? "envelope" : "message").frame(maxWidth: .infinity) }
                     .primaryButton().accessibilityIdentifier("send-on")
             } else {
-                Text(f.kind == .mail ? "This phone has no Mail account set up, so use Save or share." : "This device can't send messages, so use Save or share.")
+                Text(L(f.kind == .mail ? "This phone has no Mail account set up, so use Save or share." : "This device can't send messages, so use Save or share."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             }
         }
@@ -4119,7 +4123,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
     /// warning (couldn't finish, with what it needs). So the person always knows exactly what went through.
     @ViewBuilder private func stepLog(_ r: ChainRunner.RunReport) -> some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            Label(r.completed ? "Here's what it did" : "Here's how far it got", systemImage: "checklist")
+            Label(L(r.completed ? "Here's what it did" : "Here's how far it got"), systemImage: "checklist")
                 .font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
             ForEach(r.lines) { line in
                 HStack(alignment: .top, spacing: HandySpacing.s8) {

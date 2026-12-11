@@ -175,7 +175,7 @@ struct GPSDashboardView: View {
             HStack {
                 Text(L("Trip")).font(HandyFont.bodyStrong)
                 Spacer()
-                Button { gps.trip.running.toggle() } label: { Label(gps.trip.running ? "Pause" : "Resume", systemImage: gps.trip.running ? "pause.fill" : "play.fill") }.compactButton()
+                Button { gps.trip.running.toggle() } label: { Label(L(gps.trip.running ? "Pause" : "Resume"), systemImage: gps.trip.running ? "pause.fill" : "play.fill") }.compactButton()
                 Button { gps.trip.reset() } label: { Label(L("Reset"), systemImage: "arrow.counterclockwise") }.compactButton()
             }
             HStack(spacing: HandySpacing.s8) {
@@ -202,7 +202,7 @@ struct GPSDashboardView: View {
                 Text(GeoFormat.decimal(c)).font(.system(.body, design: .monospaced)).textSelection(.enabled)
                 Text(GeoFormat.dms(c)).font(HandyFont.caption).monospaced().foregroundStyle(HandyColor.textSecondary)
                 HStack(spacing: HandySpacing.s8) {
-                    Button { UIPasteboard.general.string = GeoFormat.decimal(c); copied = true; HandyHaptics.success() } label: { Label(copied ? "Copied" : "Copy", systemImage: "doc.on.doc") }.compactButton()
+                    Button { UIPasteboard.general.string = GeoFormat.decimal(c); copied = true; HandyHaptics.success() } label: { Label(L(copied ? "Copied" : "Copy"), systemImage: "doc.on.doc") }.compactButton()
                     ShareLink(item: "I'm here: \(GeoFormat.decimal(c))\n\(GeoFormat.mapsLink(c))") { Label(L("Send my location"), systemImage: "square.and.arrow.up") }.compactButton()
                     Spacer()
                 }
@@ -562,7 +562,7 @@ private struct HUDSheet: View {
                     Button { mirrored.toggle() } label: { Image(systemName: "arrow.left.and.right.righttriangle.left.righttriangle.right").accessibilityLabel(L("Mirror")).font(.system(size: 16, weight: .bold)).padding(12).background(.white.opacity(0.12), in: Circle()) }
                 }
                 Spacer()
-                Text(mirrored ? "Mirrored for the windshield · tap to flip" : "Normal view").font(HandyFont.caption).foregroundStyle(.white.opacity(0.4))
+                Text(L(mirrored ? "Mirrored for the windshield · tap to flip" : "Normal view")).font(HandyFont.caption).foregroundStyle(.white.opacity(0.4))
             }.padding(HandySpacing.gutter).foregroundStyle(.white)
         }
         .statusBarHidden()
