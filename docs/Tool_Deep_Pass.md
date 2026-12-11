@@ -8,7 +8,7 @@ speed, and what a best-in-class app does that Tenzy doesn't. "Built" = in code o
 | File options (pick a photo) | dim food photo | yes | first suggestion was "Fit Under a Limit"; header said only "A photo" | "Make it look better" goal first, dim-photo hint, header names what it sees |
 | Photo Studio · Fix | dim food photo | partly | came out 7% darker (exposed for white cloth); one fixed look | never darker when dim, shadows + clarity, looks: Natural / Vivid / Warm / B&W |
 | Photo Studio · handoff | food photo from "Send it" | no | opened as Profile picture, "No face found" | face → Profile, else Fix |
-| Photo Studio · Cut out | food photo | yes, clean edge | backgrounds are 5 flat colours only; no "your own photo", blur, gradient, shadow, sticker | to do |
+| Photo Studio · Cut out | food photo | yes, clean edge | backgrounds are 5 flat colours only; no "your own photo", blur, shadow | blurred photo, your own backdrop photo, soft shadow |
 | Think it through | Civic buy vs lease | wrong maths | no arithmetic, wrong "lower upfront", repeated question | The numbers section, filters |
 | Plan My Day | 11 PM list with "dentist at 2pm" | wrong | ran to 3 AM; ignored the fixed time | fixed times pinned, tomorrow 8 AM late at night |
 | Price Check | 16 oz vs 500 g | maths right | troy-oz switch shifted fields; "saves 0%" | moved, "About the same" |
