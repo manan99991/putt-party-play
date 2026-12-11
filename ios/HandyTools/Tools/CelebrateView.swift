@@ -821,7 +821,28 @@ struct CelebrateView: View {
 
     private func sample() {
         Task {
-            if let v = await Celebrate.videoFromPhoto(SampleAssets.photo()) { await use(v) }
+            // Store screenshots show the effects on a person (an AI-made model, never a real person's photo):
+            // `-fx funny=bighead,era=vhs,background=night,tab=funny` sets the effects and the open tab.
+            let photo = Launch.screenshots ? (UIImage(named: "demo_person") ?? SampleAssets.photo()) : SampleAssets.photo()
+            if let v = await Celebrate.videoFromPhoto(photo) { await use(v) }
+            if Launch.screenshots, let i = Launch.args.firstIndex(of: "-fx"), Launch.args.indices.contains(i + 1) {
+                var r = recipe
+                for pair in Launch.args[i + 1].split(separator: ",") {
+                    let kv = pair.split(separator: "=", maxSplits: 1).map(String.init)
+                    guard kv.count == 2 else { continue }
+                    switch kv[0] {
+                    case "funny": r.funny = kv[1]
+                    case "era": r.era = kv[1]
+                    case "background": r.background = kv[1]
+                    case "look": r.look = kv[1]
+                    case "light": r.light = kv[1]
+                    case "sparkle": r.sparkle = kv[1]
+                    case "tab": if let t = Tab(rawValue: kv[1]) { tab = t }
+                    default: break
+                    }
+                }
+                recipe = r
+            }
         }
     }
 

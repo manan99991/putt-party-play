@@ -15,7 +15,12 @@ final class ScreenshotTests: XCTestCase {
         }
         for r in routes.split(separator: " ").map(String.init) {
             let app = XCUIApplication.tenzy()
-            app.launchArguments = ["-screenshots", "-uitest", "-sample", "-route", r]
+            // Store shots of Video Studio with effects on (11 Dec): "fx-faces" etc. open the studio with a preset.
+            let fx = ["fx-faces": "funny=bighead,sparkle=confetti,tab=funny",
+                      "fx-era": "era=vhs,tab=era",
+                      "fx-bg": "background=night,funny=sunglasses,tab=background",
+                      "fx-stack": "funny=crown,look=golden,light=leak,sparkle=hearts,tab=look"][r]
+            app.launchArguments = ["-screenshots", "-uitest", "-sample", "-route", fx == nil ? r : "celebrate"] + (fx.map { ["-fx", $0] } ?? [])
             app.launch()
             guard app.wait(for: .runningForeground, timeout: 30) else { continue }
             // A system prompt (speech, photos…) is answered with Allow first, so it doesn't sit over every picture.
@@ -30,6 +35,9 @@ final class ScreenshotTests: XCTestCase {
                 let keep = app.descendants(matching: .any)["keep-save"]
                 for _ in 0..<6 where !(keep.exists && keep.isHittable) { app.swipeUp(); usleep(400_000) }
                 save(r + "-c-end")
+            } else if fx != nil {
+                _ = app.descendants(matching: .any)["celebrate-applied"].waitForExistence(timeout: 90)
+                sleep(12); allow(); save(r)
             } else if let ready = ["guidevideo": "video-header", "celebrate": "fx-vibe-cinematic", "post": "post-pick", "contacts": "contacts-finder"][r] {
                 // Pages that first make a sample video: wait for it, then let the pictures fill in.
                 _ = app.descendants(matching: .any)[ready].waitForExistence(timeout: 60)
