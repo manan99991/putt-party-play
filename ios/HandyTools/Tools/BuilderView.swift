@@ -1711,6 +1711,9 @@ struct BuilderView: View {
         let hits = MeaningSearch.rank(q, docs: toolDocs + flowDocs, synonyms: { SearchSynonyms.expand($0) }, related: { MeaningSearch.related($0) })
         var seen: Set<String> = [], out: [MeaningSearch.Hit] = []
         for h in hits {
+            // 11 Dec, "sticker": "Make a sticker" and the ready-made "Turn a photo into a sticker" both showed. A ready-made
+            // tool that a full tool does better is offered once, as the tool (same rule as the photo guide).
+            if h.kind == .flow, let t = Guide.coveredBy[h.id], TOOLS.contains(where: { $0.id == t }) { continue }
             let name = (h.kind == .tool ? (TOOLS.first { $0.id == h.id }.map { HomeShelves.jobName($0.id) ?? $0.name } ?? h.id)
                                         : (flows.first { $0.id == h.id }?.name ?? h.id)).lowercased()
             if seen.insert(name).inserted { out.append(h) }

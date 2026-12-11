@@ -386,4 +386,11 @@ final class ReadyNowTests: XCTestCase {
         XCTAssertTrue(searchTools("sign a pdf").prefix(3).contains { $0.id == "pdfsign" })
         XCTAssertTrue(BuilderView.searchChains("please help", in: ChainTemplates.all).isEmpty, "filler words alone match nothing")
     }
+
+    /// 11 Dec, ask box "sticker": the tool and the ready-made flow that does the same job were both offered.
+    @MainActor func testAskBoxOffersAJobOnce() {
+        let ids = BuilderView.meaningHits("sticker", flows: ChainTemplates.listed).map(\.id)
+        XCTAssertTrue(ids.contains("sticker"))
+        XCTAssertFalse(ids.contains("sticker-maker"), "the Sticker tool already does it")
+    }
 }
