@@ -1,40 +1,40 @@
-    t =     0.05s Set Up
-    t =     0.06s Open com.tenzy.toolkit
-    t =     0.06s     Launch com.tenzy.toolkit
-    t =     0.06s         Terminate com.tenzy.toolkit:34089
-2026-12-11 01:42:39.464 xcodebuild[15585:47961] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-11 01:42:39.464 xcodebuild[15585:47961] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     1.83s         Setting up automation session
-    t =    11.47s         Wait for com.tenzy.toolkit to idle
-    t =    15.36s Waiting 30.0s for "Photo" Button to exist
-    t =    16.39s     Checking `Expect predicate `existsNoRetry == 1` for object "Photo" Button`
-    t =    16.39s         Checking existence of `"Photo" Button`
-    t =    16.56s Tap "Photo" Button
-    t =    16.56s     Wait for com.tenzy.toolkit to idle
-    t =    16.58s     Find the "Photo" Button
-    t =    16.61s     Check for interrupting elements affecting "Photo" Button
-    t =    16.69s     Synthesize event
-    t =    17.10s     Wait for com.tenzy.toolkit to idle
-    t =    17.11s Waiting 30.0s for "tool-camera" Button to exist
-    t =    18.15s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-camera" Button`
-    t =    18.15s         Checking existence of `"tool-camera" Button`
-    t =    18.18s Checking existence of `"tool-camera" Button`
-    t =    18.23s Find the "tool-camera" Button
-    t =    19.29s Tap "tool-camera" Button
-    t =    19.29s     Wait for com.tenzy.toolkit to idle
-    t =    19.30s     Find the "tool-camera" Button
-    t =    19.34s     Check for interrupting elements affecting "tool-camera" Button
-    t =    19.37s     Synthesize event
-    t =    19.78s     Wait for com.tenzy.toolkit to idle
-    t =    19.80s Checking existence of `"Original text" Button`
-    t =    19.97s Checking existence of `"Original text" StaticText`
-    t =    20.05s Checking existence of `"No text found in that photo." StaticText`
-    t =    22.10s Checking existence of `"Original text" Button`
-    t =    22.24s Tear Down
-Test Case '-[HandyToolsUITests.CameraButtonTests testTranslateReadsAPhotoItTook]' passed (25.240 seconds).
-Test Case '-[HandyToolsUITests.CameraButtonTests testVideoRecordsAClip]' started.
-    t =     0.00s Start Test at 2026-12-11 01:43:03.597
-    t =     0.06s Set Up
-    t =     0.06s Open com.tenzy.toolkit
-    t =     0.06s     Launch com.tenzy.toolkit
-    t =     0.06s         Terminate com.tenzy.toolkit:34934
+    t =    23.06s     Found 1 interrupting element:
+    t =    23.06s         Find the "Allow “Tenzy” to use your location?" Alert
+    t =    23.13s "Allow “Tenzy” to use your location?" Alert from Application 'com.apple.springboard'
+    t =    23.14s     Invoking UI interruption monitors for "Allow “Tenzy” to use your location?" Alert from Application 'com.apple.springboard'
+    t =    23.14s         Find the "Allow “Tenzy” to use your location?" Alert
+    t =    23.20s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    23.26s         Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
+    t =    23.36s         Checking existence of `"Don’t Allow" Button`
+    t =    23.43s Default interruption handler attempting to dismiss alert by tapping "Don’t Allow" Button.
+    t =    23.43s         Tap "Don’t Allow" Button
+    t =    23.43s             Wait for com.apple.springboard to idle
+    t =    23.44s             Find the "Don’t Allow" Button
+    t =    23.52s             Check for interrupting elements affecting "Don’t Allow" Button
+    t =    23.58s             Synthesize event
+    t =    23.94s             Wait for com.apple.springboard to idle
+    t =    24.31s         Waiting 1.0s for Alert to not exist
+    t =    25.32s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    25.32s                 Checking existence of `Alert`
+    t =    25.37s             Checking existence of `Alert`
+    t =    25.43s         Verifying handling...
+    t =    25.74s Confirmed successful handling of interrupting element
+    t =    25.74s     Synthesize event
+    t =    26.10s         Scroll element to visible
+    t =    26.13s         Find the "Rain" Button
+    t =    26.32s         Computed hit point {77.499999999999986, 674.00000000000011} after scrolling to visible
+    t =    26.61s     Wait for com.tenzy.toolkit to idle
+    t =    30.10s Terminate com.tenzy.toolkit:49163
+    t =    31.11s Tear Down
+Test Case '-[HandyToolsUITests.LiveToolTests testPlayingASleepSoundDoesNotCrash]' passed (31.162 seconds).
+Test Suite 'LiveToolTests' passed at 2026-12-11 01:53:12.246.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 244.502 (244.507) seconds
+Test Suite 'MultiPhotoTests' started at 2026-12-11 01:53:12.247.
+Test Case '-[HandyToolsUITests.MultiPhotoTests testAPhotoHandedToTheScrubberShowsUp]' started.
+    t =     0.00s Start Test at 2026-12-11 01:53:12.247
+    t =     0.04s Set Up
+    t =     0.05s Open com.tenzy.toolkit
+    t =     0.05s     Launch com.tenzy.toolkit
+2026-12-11 01:53:12.298 xcodebuild[15585:47961] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 01:53:12.298 xcodebuild[15585:47961] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.54s         Setting up automation session
