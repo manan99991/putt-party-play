@@ -19,25 +19,13 @@ Resolve Package Graph
 
 Fetching from https://github.com/element-hq/swift-ogg
 
-Fetching from https://github.com/tsolomko/SWCompression
-
 Fetching from https://github.com/tsolomko/BitByteData
+
+Fetching from https://github.com/tsolomko/SWCompression
 
 Fetching from https://github.com/vector-im/ogg-swift.git
 
 Fetching from https://github.com/vector-im/opus-swift
-
-Creating working copy of package ‘ogg-swift’
-
-Checking out 0.8.3 of package ‘ogg-swift’
-
-Creating working copy of package ‘BitByteData’
-
-Checking out 2.0.4 of package ‘BitByteData’
-
-Creating working copy of package ‘opus-swift’
-
-Checking out 0.8.4 of package ‘opus-swift’
 
 Creating working copy of package ‘swift-ogg’
 
@@ -47,44 +35,56 @@ Creating working copy of package ‘SWCompression’
 
 Checking out 4.8.6 of package ‘SWCompression’
 
+Creating working copy of package ‘opus-swift’
+
+Checking out 0.8.4 of package ‘opus-swift’
+
+Creating working copy of package ‘BitByteData’
+
+Checking out 2.0.4 of package ‘BitByteData’
+
+Creating working copy of package ‘ogg-swift’
+
+Checking out 0.8.3 of package ‘ogg-swift’
+
 
 Resolved source packages:
-  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
-  SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
-  TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
-  Unrar: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar
   StbVorbis: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/StbVorbis
   YbridOpus: https://github.com/vector-im/opus-swift @ 0.8.4
+  TFLite: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/TFLite
   YbridOgg: https://github.com/vector-im/ogg-swift.git @ 0.8.3
   SwiftOGG: https://github.com/element-hq/swift-ogg @ main (a00a22b)
+  SWCompression: https://github.com/tsolomko/SWCompression @ 4.8.6
+  BitByteData: https://github.com/tsolomko/BitByteData @ 2.0.4
+  Unrar: /Users/runner/work/putt-party-play/putt-party-play/ios/Packages/Unrar
 
-resolved source packages: BitByteData, SWCompression, TFLite, Unrar, StbVorbis, YbridOpus, YbridOgg, SwiftOGG
+resolved source packages: StbVorbis, YbridOpus, TFLite, YbridOgg, SwiftOGG, SWCompression, BitByteData, Unrar
 == build.log (errors)
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ToolSmokeTests.swift:41: error: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2] : Failed to terminate com.tenzy.toolkit:25671: Failed to terminate com.tenzy.toolkit:0
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ToolSmokeTests.swift:41: error: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2] : Failed to terminate com.tenzy.toolkit:25583: Failed to terminate com.tenzy.toolkit:0
 ** TEST FAILED **
 == tests (last 80; the final 'started' with no result is the one that hung)
 Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' passed (170.972 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' passed (170.833 seconds).
 Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' failed (146.053 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' failed (149.263 seconds).
 Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' passed (165.937 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' passed (211.150 seconds).
 Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' passed (124.198 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' passed (143.312 seconds).
 Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' passed (124.725 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' passed (143.566 seconds).
 Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6]' passed (135.412 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6]' passed (148.932 seconds).
 Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' passed (117.272 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' passed (149.885 seconds).
 Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' passed (111.040 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' passed (131.216 seconds).
 Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' passed (10.403 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' passed (11.978 seconds).
 Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (134.838 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (15.913 seconds).
 Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' started.
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (24.063 seconds).
-	 Executed 11 tests, with 1 failure (0 unexpected) in 1264.913 (1265.126) seconds
-	 Executed 11 tests, with 1 failure (0 unexpected) in 1264.913 (1265.129) seconds
-	 Executed 11 tests, with 1 failure (0 unexpected) in 1264.913 (1265.131) seconds
+Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (27.212 seconds).
+	 Executed 11 tests, with 1 failure (0 unexpected) in 1303.260 (1303.288) seconds
+	 Executed 11 tests, with 1 failure (0 unexpected) in 1303.260 (1303.290) seconds
+	 Executed 11 tests, with 1 failure (0 unexpected) in 1303.260 (1303.291) seconds
