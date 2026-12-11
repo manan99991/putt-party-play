@@ -1,40 +1,40 @@
-2026-12-11 20:30:23.293547+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
-2026-12-11 20:30:23.302006+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
-2026-12-11 20:30:23.302114+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
-2026-12-11 20:30:23.328394+0000 HandyTools[21350:59221] [Invalid Configuration] No image named 'bg_daydiary-record_midnight_dark_page' found in asset catalog for /Users/runner/Library/Developer/CoreSimulator/Devices/DCDCF35C-0201-463A-89F5-A1BD72100DF3/data/Containers/Bundle/Application/567DBC0F-1FE5-4569-8C7F-B7DC371727B7/HandyTools.app
-2026-12-11 20:30:23.329535+0000 HandyTools[21350:59221] [Invalid Configuration] No image named 'bg_daydiary-record_midnight_dark_page' found in asset catalog for /Users/runner/Library/Developer/CoreSimulator/Devices/DCDCF35C-0201-463A-89F5-A1BD72100DF3/data/Containers/Bundle/Application/567DBC0F-1FE5-4569-8C7F-B7DC371727B7/HandyTools.app
-2026-12-11 20:30:23.381059+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
-2026-12-11 20:30:23.381169+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
-2026-12-11 20:30:23.387650+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
-2026-12-11 20:30:23.387716+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
-2026-12-11 20:30:23.463033+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
-2026-12-11 20:30:23.463157+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
-2026-12-11 20:30:23.474143+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
-2026-12-11 20:30:23.474244+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
-2026-12-11 20:30:23.538650+0000 HandyTools[21350:59221] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
-2026-12-11 20:30:23.555380+0000 HandyTools[21350:59221] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
-2026-12-11 20:30:23.565088+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
-2026-12-11 20:30:23.565203+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
-2026-12-11 20:30:23.575608+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
-2026-12-11 20:30:23.575731+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
-2026-12-11 20:30:23.578924+0000 HandyTools[21350:59221] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
-2026-12-11 20:30:24.109521+0000 HandyTools[21350:59221] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
-2026-12-11 20:30:24.124035+0000 HandyTools[21350:59221] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
-2026-12-11 20:30:24.141346+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
-2026-12-11 20:30:24.141439+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
-2026-12-11 20:30:24.148849+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
-2026-12-11 20:30:24.148949+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
-Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (2.276 seconds).
-Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.025 seconds).
-Test Suite 'AlertOpensPageTests' passed at 2026-12-11 20:30:24.177.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 8.225 (8.231) seconds
-Test Suite 'Animate3DTests' started at 2026-12-11 20:30:24.191.
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
-2026-12-11 20:31:43.983478+0000 HandyTools[21350:62003] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-11 20:31:44.120134+0000 HandyTools[21350:62003] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|zoomPulse|8.9 s of video in 110.5 s
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (135.896 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
-2026-12-11 20:32:49.016243+0000 HandyTools[21350:61993] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-11 20:32:49.024721+0000 HandyTools[21350:61993] [] (Fig) signalled err=-12900 at <>:2705
+Test Case '-[HandyToolsTests.CallbackScamTests testAIVerdictLineIsRead]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.CallbackScamTests testFakeApplePayChargeIsLikelyAScam]' started.
+Test Case '-[HandyToolsTests.CallbackScamTests testFakeApplePayChargeIsLikelyAScam]' passed (0.171 seconds).
+Test Case '-[HandyToolsTests.CallbackScamTests testGeekSquadRenewalCallback]' started.
+Test Case '-[HandyToolsTests.CallbackScamTests testGeekSquadRenewalCallback]' passed (0.011 seconds).
+Test Case '-[HandyToolsTests.CallbackScamTests testOrdinaryCardAlertStaysCalm]' started.
+Test Case '-[HandyToolsTests.CallbackScamTests testOrdinaryCardAlertStaysCalm]' passed (0.006 seconds).
+Test Suite 'CallbackScamTests' passed at 2026-12-11 20:43:04.358.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.193 (0.197) seconds
+Test Suite 'CardReadingTests' started at 2026-12-11 20:43:04.358.
+Test Case '-[HandyToolsTests.CardReadingTests testCompanyAboveTheName]' started.
+Test Case '-[HandyToolsTests.CardReadingTests testCompanyAboveTheName]' passed (0.044 seconds).
+Test Case '-[HandyToolsTests.CardReadingTests testNameTitleCompany]' started.
+Test Case '-[HandyToolsTests.CardReadingTests testNameTitleCompany]' passed (0.046 seconds).
+Test Suite 'CardReadingTests' passed at 2026-12-11 20:43:04.449.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.090 (0.091) seconds
+Test Suite 'CelebrateDraftTests' started at 2026-12-11 20:43:04.450.
+Test Case '-[HandyToolsTests.CelebrateDraftTests testNothingRestoredWhenTheVideoIsGone]' started.
+Test Case '-[HandyToolsTests.CelebrateDraftTests testNothingRestoredWhenTheVideoIsGone]' passed (0.018 seconds).
+Test Case '-[HandyToolsTests.CelebrateDraftTests testProjectSurvivesLeavingTheApp]' started.
+Test Case '-[HandyToolsTests.CelebrateDraftTests testProjectSurvivesLeavingTheApp]' passed (0.006 seconds).
+Test Suite 'CelebrateDraftTests' passed at 2026-12-11 20:43:04.510.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.024 (0.060) seconds
+Test Suite 'ChainFinishTests' started at 2026-12-11 20:43:04.510.
+Test Case '-[HandyToolsTests.ChainFinishTests testFinishRoundTripsAndSplitsRecipients]' started.
+Test Case '-[HandyToolsTests.ChainFinishTests testFinishRoundTripsAndSplitsRecipients]' passed (0.011 seconds).
+Test Case '-[HandyToolsTests.ChainFinishTests testLabels]' started.
+Test Case '-[HandyToolsTests.ChainFinishTests testLabels]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ChainFinishTests testOutboxFromTextAndFile]' started.
+Test Case '-[HandyToolsTests.ChainFinishTests testOutboxFromTextAndFile]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.ChainFinishTests testSharedToolNeverCarriesRecipients]' started.
+Test Case '-[HandyToolsTests.ChainFinishTests testSharedToolNeverCarriesRecipients]' passed (0.022 seconds).
+Test Case '-[HandyToolsTests.ChainFinishTests testToolsSavedBeforeFinishExistedStillLoad]' started.
+Test Case '-[HandyToolsTests.ChainFinishTests testToolsSavedBeforeFinishExistedStillLoad]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.ChainFinishTests testUnknownFinishKindFromAnotherPhoneFallsBackToShare]' started.
+Test Case '-[HandyToolsTests.ChainFinishTests testUnknownFinishKindFromAnotherPhoneFallsBackToShare]' passed (0.002 seconds).
+Test Suite 'ChainFinishTests' passed at 2026-12-11 20:43:04.561.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.046 (0.051) seconds
+Test Suite 'ChainPlannerTests' started at 2026-12-11 20:43:04.561.
+Test Case '-[HandyToolsTests.ChainPlannerTests testHideThenShrinkRuns]' started.
