@@ -2939,6 +2939,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
 
     private var runBody: some View {
         ScrollView {
+            ScrollViewReader { reader in
             VStack(alignment: .leading, spacing: HandySpacing.s16) {
                 // Tell the person what this flow does, the steps it runs and what good input looks like, the moment
                 // it opens — on the tool's own card, instead of a bare title over file buttons.
@@ -3099,7 +3100,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                     }
                     .transition(.opacity)
                 }
-                if !busy, result != nil || !batch.isEmpty || boardSource != nil, passportSource == nil { ResultBanner().accessibilityIdentifier("run-result") }
+                if !busy, result != nil || !batch.isEmpty || boardSource != nil, passportSource == nil { ResultBanner().accessibilityIdentifier("run-result").id("run-result-anchor") }
                 if let report { stepLog(report) }
                 // The same words already in "Here's how far it got" aren't shown a second time underneath.
                 if let message, boardSource == nil, !(report?.lines.contains { if case .stopped(let f) = $0.mark { return ChainRunView.words(f) == message }; return false } ?? false) {
@@ -3141,6 +3142,12 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 sendOn
             }.padding(HandySpacing.gutter)
             .animation(.easeOut(duration: HandyMotion.base), value: busy)
+            // 10 Dec, Manan's iPhone: the finished video sat below a big "Choose another video" card, off screen.
+            // When a result arrives, the page brings it into view.
+            .onChange(of: !busy && (result != nil || !batch.isEmpty)) { _, ready in
+                if ready { withAnimation(.easeOut(duration: 0.35)) { reader.scrollTo("run-result-anchor", anchor: .top) } }
+            }
+            }
         }
         .background(Ground())
         // Done is pinned on the page itself: the toolbar's Done scrolled off as soon as the result was scrolled to its
