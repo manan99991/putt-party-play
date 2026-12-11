@@ -25,6 +25,8 @@ struct VideoView: View {
     @State private var duration: Double = 0
     @State private var thumb: UIImage?
     @State private var mode: Mode = .shrink
+    /// The mode to open on, set by whoever hands the next video over (1 = Trim). Read once.
+    @MainActor static var startMode: Int?
     @ObservedObject private var bus = JobBus.shared
     private let jobKey = "video"
     private var job: JobBus.State { bus.state(jobKey) }
@@ -45,6 +47,8 @@ struct VideoView: View {
     // trim
     @State private var trimStart: Double = 0
     @State private var trimEnd: Double = 0
+    @State private var bestLength: Double?
+    @State private var findingBest = false
     @State private var startThumb: UIImage?
     @State private var endThumb: UIImage?
     @State private var strip: [UIImage] = []
@@ -133,7 +137,12 @@ struct VideoView: View {
         .onAppear { syncJob() }
         .onDisappear { player?.pause(); keptPreview?.pause() }
         // A video shared in, or picked from "Start with what you have → Video", opens straight here.
-        .handoff("video") { p in if let u = ToolHandoff.fileURL(p) { open(u) } }
+        .handoff("video") { p in
+            if let u = ToolHandoff.fileURL(p) { open(u) }
+            // Opened from "Cut it shorter" (10 Dec, Manan's iPhone: it landed on Shrink): start on Trim.
+            if let m = Self.startMode, let want = Mode(rawValue: m) { mode = want }
+            Self.startMode = nil
+        }
     }
 
     // MARK: send on…
@@ -252,6 +261,14 @@ struct VideoView: View {
                 trimFrame(endThumb, label: "End \(Self.clock(trimEnd))")
             }
             TrimStrip(frames: strip, duration: max(0.5, duration), start: $trimStart, end: $trimEnd)
+            // 10 Dec deep pass: find the part where the most happens, at the length people post.
+            HStack(spacing: HandySpacing.s8) {
+                Label(L("Best part"), systemImage: "sparkles").font(HandyFont.caption.weight(.semibold)).foregroundStyle(HandyColor.accent)
+                ForEach([6.0, 15.0, 30.0].filter { $0 < duration - 0.5 }, id: \.self) { len in
+                    HChip(text: "\(Int(len)) s", selected: bestLength == len) { findBest(len) }
+                }
+                if findingBest { ProgressView().controlSize(.small) }
+            }
             if let keptPreview {
                 VideoPlayer(player: keptPreview).frame(height: 200)
                     .clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
@@ -260,6 +277,19 @@ struct VideoView: View {
                 Label(L(keptPreview == nil ? "Play the part you keep" : "Play it again"), systemImage: "play.fill").frame(maxWidth: .infinity)
             }.secondaryButton()
             Text(L("Drag the yellow ends to choose what stays. Original quality — no re-encode when the clip allows it.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+        }
+    }
+
+    /// Moves the handles to the liveliest stretch of the chosen length, then plays it.
+    private func findBest(_ len: Double) {
+        guard let src = source, !findingBest else { return }
+        findingBest = true; bestLength = len
+        Task {
+            let r = await BestPart.find(src, length: len)
+            await MainActor.run {
+                findingBest = false
+                if let r { trimStart = r.0; trimEnd = r.1; playKept() }
+            }
         }
     }
 

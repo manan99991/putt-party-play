@@ -255,6 +255,7 @@ struct GuideView: View {
         Diagnostics.shared.crumb("Guide: opened \(o.id) with \(given.count)")
         switch o {
         case .tool(let id):
+            if id == "video", path.last == .goal("cut") { VideoView.startMode = 1 }
             ToolHandoff.shared.put(given.payload, for: id, others: given.more)
             path.append(.tool(id))
         case .chain(let c): path.append(.chain(c.id))
