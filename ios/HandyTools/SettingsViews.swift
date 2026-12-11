@@ -146,6 +146,27 @@ struct SettingsView: View {
     @AppStorage("tenzy.devUnlocked") private var devUnlocked = false
     private var version: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0" }
 
+    /// A settings row that opens a page: its picture, what it is, and a chevron, on a card.
+    private func linkCard(art: String, symbol: String, title: String, sub: String) -> some View {
+        HStack(spacing: HandySpacing.s16) {
+            if let img = ToolArt.image(art) {
+                Image(uiImage: img).resizable().scaledToFit().frame(width: 40, height: 40)
+            } else {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 10, style: .continuous).fill(HandyColor.accentSoft).frame(width: 40, height: 40)
+                    Image(systemName: symbol).font(.system(size: 18)).foregroundStyle(HandyColor.accent)
+                }
+            }
+            VStack(alignment: .leading, spacing: 2) {
+                Text(L(title)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).lineLimit(1)
+                Text(L(sub)).lineLimit(1).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+            }
+            Spacer()
+            Image(systemName: "chevron.right").foregroundStyle(HandyColor.textSecondary)
+        }
+        .cardStyle()
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
@@ -269,19 +290,14 @@ struct SettingsView: View {
                     }
 
                     Section(L("What Tenzy does")) {
+                        // 11 Dec: these two were bare text rows between cards; now they look like the rows around them.
                         NavigationLink(value: "recentlydeleted") {
-                            Label { VStack(alignment: .leading, spacing: 2) {
-                                Text(L("Recently deleted")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).lineLimit(1)
-                                Text(L("Put back anything from the last 30 days")).lineLimit(1).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                            } } icon: { Image(systemName: "arrow.uturn.backward.circle.fill").foregroundStyle(HandyColor.accent) }
-                        }
+                            linkCard(art: "ui-deleted", symbol: "arrow.uturn.backward.circle.fill", title: "Recently deleted", sub: "Put back anything from the last 30 days")
+                        }.buttonStyle(.plain)
                         .accessibilityIdentifier("settings-recentlydeleted")
                         NavigationLink(value: "myalerts") {
-                            Label { VStack(alignment: .leading, spacing: 2) {
-                                Text(L("Looks after your phone")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).lineLimit(1)
-                                Text(L("Space, screenshots, big videos")).lineLimit(1).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                            } } icon: { Image(systemName: "bell.badge.fill").foregroundStyle(HandyColor.accent) }
-                        }
+                            linkCard(art: "cleaner", symbol: "bell.badge.fill", title: "Looks after your phone", sub: "Space, screenshots, big videos")
+                        }.buttonStyle(.plain)
                         NavigationLink(value: "alltools") {
                             HStack(spacing: HandySpacing.s16) {
                                 ZStack {
