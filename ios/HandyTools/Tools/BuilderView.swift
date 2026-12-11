@@ -1855,6 +1855,14 @@ struct BuilderView: View {
         // When they stop talking: the "um"s, "uh"s and stumbles ("into, into") come out, so the request reads cleanly.
         .onChange(of: askVoice.running) { _, on in if !on { ask = SpeechStream.tidy(ask) } }
         .onDisappear { if askVoice.running { askVoice.stop() } }
+        // A note under the line is for the moment it's about (10 Dec, on Manan's iPhone: "Undone — that reminder is gone."
+        // was still on Home after he'd been to another page and back). Short confirmations go after 6 s, longer
+        // explanations after 15 s.
+        .task(id: note) {
+            guard let n = note else { return }
+            try? await Task.sleep(nanoseconds: (n.count <= 45 ? 6 : 15) * 1_000_000_000)
+            if !Task.isCancelled, note == n { withAnimation { note = nil } }
+        }
         // The matches under the line follow the words once typing pauses (the field itself is always on screen).
         .task(id: ask) {
             if ask.isEmpty { askSettled = ""; return }
