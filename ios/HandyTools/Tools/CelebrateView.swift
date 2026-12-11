@@ -247,8 +247,44 @@ struct CelebrateView: View {
                 .accessibilityElement(children: .contain)
                 .accessibilityIdentifier("celebrate-preview")
                 .accessibilityValue(!Launch.uitest ? "" : probe.isEmpty ? "poster \(poster != nil) loading \(poster == nil && !rolling) rolling \(rolling)" : probe)
+            appliedTags
             howMuch
         }
+    }
+
+    /// What's on the video now, as tags under the preview — tap ✕ to take one off; the rest stay on (11 Dec, Manan).
+    @ViewBuilder private var appliedTags: some View {
+        let on = VideoFX.applied(recipe, songName: songName)
+        let words = showWords && !caption.text.trimmingCharacters(in: .whitespaces).isEmpty
+        if !on.isEmpty || words {
+            HandyFlow(spacing: 6, lineSpacing: 6) {
+                ForEach(on) { a in tag(a.emoji, a.name, key: a.key) { withAnimation { recipe = VideoFX.removing(a.key, from: recipe) }; if a.key == "music" { songName = nil } } }
+                if words { tag("🔤", "Your words", key: "words") { withAnimation { showWords = false } } }
+                if on.count + (words ? 1 : 0) > 1 {
+                    Button { withAnimation { for a in on { recipe = VideoFX.removing(a.key, from: recipe) }; songName = nil; showWords = false } } label: {
+                        Text(L("Clear all")).font(HandyFont.caption.weight(.semibold)).padding(.horizontal, 10).padding(.vertical, 6)
+                    }.buttonStyle(.plain).foregroundStyle(HandyColor.danger).accessibilityIdentifier("celebrate-clear-all")
+                }
+            }
+            .accessibilityIdentifier("celebrate-applied")
+        }
+    }
+
+    private func tag(_ emoji: String, _ name: String, key: String, remove: @escaping () -> Void) -> some View {
+        Button(action: remove) {
+            HStack(spacing: 4) {
+                Text(emoji).font(.caption)
+                Text(L(name)).font(HandyFont.caption.weight(.semibold)).lineLimit(1)
+                Image(systemName: "xmark.circle.fill").font(.caption).foregroundStyle(HandyColor.textSecondary)
+            }
+            .padding(.leading, 10).padding(.trailing, 8).padding(.vertical, 6)
+            .background(Capsule().fill(HandyColor.accent.opacity(0.14)))
+            .overlay(Capsule().stroke(HandyColor.accent.opacity(0.35), lineWidth: 1))
+            .frame(minHeight: 32)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(L("Remove") + " " + L(name))
+        .accessibilityIdentifier("celebrate-tag-" + key)
     }
 
     /// One slider for everything: from barely there to wild.

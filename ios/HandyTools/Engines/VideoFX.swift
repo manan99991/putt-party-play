@@ -50,6 +50,52 @@ enum VideoFX {
         }
     }
 
+    /// One effect that is on, for the removable tags under the preview (11 Dec, Manan: effects piled up with no way to
+    /// see or take one off). `key` names the part of the recipe it lives in.
+    struct Applied: Identifiable, Equatable { let key: String, name: String, emoji: String; var id: String { key } }
+
+    /// Everything on the video right now, in the order the tabs show them. Plain parts ("none", "As filmed") are left out.
+    static func applied(_ r: Recipe, songName: String? = nil) -> [Applied] {
+        func pick(_ key: String, _ list: [Choice], _ id: String) -> Applied? {
+            guard id != "none", let c = list.first(where: { $0.id == id }) else { return nil }
+            return Applied(key: key, name: c.name, emoji: c.emoji)
+        }
+        var out: [Applied] = []
+        if let e = TimeMachine.era(r.era) { out.append(Applied(key: "era", name: e.name, emoji: e.emoji)) }
+        if let a = pick("funny", funnies, r.funny) { out.append(a) }
+        if r.background == "photo" { out.append(Applied(key: "background", name: "Your photo behind", emoji: "🖼️")) }
+        else if let a = pick("background", backgrounds, r.background) { out.append(a) }
+        if r.music != "original" {
+            if r.music == "file" { out.append(Applied(key: "music", name: songName ?? "Your song", emoji: "🎵")) }
+            else if let c = VideoSound.choices.first(where: { $0.id == r.music }) { out.append(Applied(key: "music", name: c.name, emoji: c.emoji)) }
+        }
+        if let a = pick("look", looks, r.look) { out.append(a) }
+        if let a = pick("light", lights, r.light) { out.append(a) }
+        if let a = pick("motion", motions, r.motion) { out.append(a) }
+        if let a = pick("texture", textures, r.texture) { out.append(a) }
+        if r.sparkle.hasPrefix("fest:"), let t = Celebrate.theme(String(r.sparkle.dropFirst(5))) { out.append(Applied(key: "sparkle", name: t.name, emoji: t.emoji)) }
+        else if let a = pick("sparkle", sparkles, r.sparkle) { out.append(a) }
+        return out
+    }
+
+    /// The recipe with one effect taken off; every other effect stays exactly as it was.
+    static func removing(_ key: String, from r: Recipe) -> Recipe {
+        var n = r
+        switch key {
+        case "era": n.era = nil; n.eraText = nil
+        case "funny": n.funny = "none"
+        case "background": n.background = "none"; n.backdrop = nil
+        case "music": n.music = "original"; n.song = nil
+        case "look": n.look = "none"
+        case "light": n.light = "none"
+        case "motion": n.motion = "none"
+        case "texture": n.texture = "none"
+        case "sparkle": n.sparkle = "none"
+        default: break
+        }
+        return n
+    }
+
     static let looks: [Choice] = [
         Choice(id: "none", name: "Original", emoji: "⚪️"), Choice(id: "vivid", name: "Vivid", emoji: "🌈"),
         Choice(id: "cinema", name: "Cinematic", emoji: "🎬"), Choice(id: "golden", name: "Golden", emoji: "🌅"),
