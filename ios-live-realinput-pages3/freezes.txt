@@ -1,0 +1,1 @@
+SLOW| main thread busy at 04:42:02 (sample 6): 100% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:)
