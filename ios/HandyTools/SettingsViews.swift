@@ -115,9 +115,9 @@ private struct SetupRow: View {
                 Image(systemName: granted ? "checkmark" : icon).font(.system(size: 18, weight: .semibold)).foregroundStyle(granted ? .white : HandyColor.accent)
             }
             VStack(alignment: .leading, spacing: 3) {
-                Text(title).font(HandyFont.bodyStrong)
+                Text(L(title)).font(HandyFont.bodyStrong)
                 Text(L(why)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                Text(unlocks).font(HandyFont.micro).foregroundStyle(HandyColor.accent)
+                Text(L(unlocks)).font(HandyFont.micro).foregroundStyle(HandyColor.accent)
             }
             Spacer(minLength: HandySpacing.s8)
             if !granted { Button(buttonLabel, action: action).compactButton() }
@@ -541,11 +541,11 @@ struct PrivacyView: View {
 
     @ViewBuilder private func Block(_ title: String, check: Bool, _ lines: [String], note: String?) -> some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            Text(title).font(HandyFont.bodyStrong)
+            Text(L(title)).font(HandyFont.bodyStrong)
             ForEach(lines, id: \.self) { l in
                 HStack(alignment: .top, spacing: HandySpacing.s8) {
                     Image(systemName: check ? "checkmark.circle.fill" : "minus.circle").font(.system(size: 15)).foregroundStyle(check ? HandyColor.accent : HandyColor.textSecondary).padding(.top, 2)
-                    Text(l).font(.system(size: 15))
+                    Text(L(l)).font(.system(size: 15))
                 }
             }
             if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }

@@ -69918,5 +69918,775 @@
   "ja": "10代向け",
   "pt": "Para adolescentes",
   "zh": "给青少年"
+ },
+ "Curious adult": {
+  "de": "Neugierige Erwachsene",
+  "es": "Adulto curioso",
+  "fr": "Adulte curieux",
+  "hi": "जिज्ञासु वयस्क",
+  "it": "Adulto curioso",
+  "ja": "好奇心のある大人",
+  "pt": "Adulto curioso",
+  "zh": "好奇的成年人"
+ },
+ "Smaller copies, sizes shown before you save": {
+  "de": "Kleinere Kopien, Größen vor dem Sichern angezeigt",
+  "es": "Copias más pequeñas, con tamaños antes de guardar",
+  "fr": "Copies plus légères, tailles affichées avant d'enregistrer",
+  "hi": "छोटी कॉपियाँ, सेव से पहले साइज़ दिखते हैं",
+  "it": "Copie più leggere, dimensioni mostrate prima di salvare",
+  "ja": "小さいコピー、保存前にサイズを表示",
+  "pt": "Cópias menores, tamanhos mostrados antes de salvar",
+  "zh": "更小的副本，保存前显示大小"
+ },
+ "A smaller video, played back before you save": {
+  "de": "Ein kleineres Video, vor dem Sichern abgespielt",
+  "es": "Un vídeo más pequeño, reproducido antes de guardar",
+  "fr": "Une vidéo plus légère, lue avant d'enregistrer",
+  "hi": "छोटा वीडियो, सेव से पहले चलाकर दिखाया",
+  "it": "Un video più leggero, riprodotto prima di salvare",
+  "ja": "小さくした動画を保存前に再生",
+  "pt": "Um vídeo menor, reproduzido antes de salvar",
+  "zh": "更小的视频，保存前先播放"
+ },
+ "A short clip with the sound and zoom on the moment": {
+  "de": "Ein kurzer Clip mit Ton und Zoom auf den Moment",
+  "es": "Un clip corto con sonido y zoom en el momento",
+  "fr": "Un court clip avec le son et un zoom sur le moment",
+  "hi": "आवाज़ के साथ छोटी क्लिप, उस पल पर ज़ूम",
+  "it": "Una clip breve con audio e zoom sul momento",
+  "ja": "音声付きの短いクリップ、見どころにズーム",
+  "pt": "Um clipe curto com som e zoom no momento",
+  "zh": "带声音的短片，聚焦精彩瞬间"
+ },
+ "A plan with times, ticked off as you go": {
+  "de": "Ein Plan mit Uhrzeiten, abgehakt beim Erledigen",
+  "es": "Un plan con horas, que vas marcando",
+  "fr": "Un plan horaire, coché au fur et à mesure",
+  "hi": "समय के साथ प्लान, करते-करते टिक करें",
+  "it": "Un piano con orari, da spuntare man mano",
+  "ja": "時間付きのプラン、済んだらチェック",
+  "pt": "Um plano com horários, marcado conforme avança",
+  "zh": "带时间的计划，完成一项勾一项"
+ },
+ "Receipts kept with their end dates and a reminder": {
+  "de": "Belege mit Ablaufdaten und einer Erinnerung gesichert",
+  "es": "Recibos guardados con su fecha de fin y un recordatorio",
+  "fr": "Reçus gardés avec leur date de fin et un rappel",
+  "hi": "रसीदें उनकी आख़िरी तारीख और रिमाइंडर के साथ",
+  "it": "Scontrini salvati con data di scadenza e promemoria",
+  "ja": "期限日とリマインダー付きで保存したレシート",
+  "pt": "Recibos guardados com data final e lembrete",
+  "zh": "收据连同到期日和提醒一起保存"
+ },
+ "Speaker 2": {
+  "de": "Sprecher 2",
+  "es": "Hablante 2",
+  "fr": "Intervenant 2",
+  "hi": "वक्ता 2",
+  "it": "Persona 2",
+  "ja": "話者2",
+  "pt": "Pessoa 2",
+  "zh": "说话人 2"
+ },
+ "Tap when done": {
+  "de": "Tippen, wenn fertig",
+  "es": "Toca al terminar",
+  "fr": "Touchez quand c'est fini",
+  "hi": "हो जाए तो टैप करें",
+  "it": "Tocca quando hai finito",
+  "ja": "終わったらタップ",
+  "pt": "Toque ao terminar",
+  "zh": "说完点一下"
+ },
+ "Original text": {
+  "de": "Originaltext",
+  "es": "Texto original",
+  "fr": "Texte d'origine",
+  "hi": "मूल टेक्स्ट",
+  "it": "Testo originale",
+  "ja": "元のテキスト",
+  "pt": "Texto original",
+  "zh": "原文"
+ },
+ "Pick two different languages — the From and To are the same.": {
+  "de": "Wähle zwei verschiedene Sprachen – Von und Nach sind gleich.",
+  "es": "Elige dos idiomas distintos: De y A son iguales.",
+  "fr": "Choisissez deux langues différentes — De et Vers sont identiques.",
+  "hi": "दो अलग भाषाएँ चुनें — 'से' और 'में' एक ही हैं।",
+  "it": "Scegli due lingue diverse: Da e A sono uguali.",
+  "ja": "別々の言語を選んでください。翻訳元と翻訳先が同じです。",
+  "pt": "Escolha dois idiomas diferentes — De e Para são iguais.",
+  "zh": "请选择两种不同语言——源语言和目标语言相同。"
+ },
+ "Getting around": {
+  "de": "Unterwegs",
+  "es": "Moverse",
+  "fr": "Se déplacer",
+  "hi": "आना-जाना",
+  "it": "Spostarsi",
+  "ja": "移動",
+  "pt": "Locomoção",
+  "zh": "出行"
+ },
+ "Add a note, a secret, a photo straight from the camera, or a document.": {
+  "de": "Füge eine Notiz, ein Geheimnis, ein Foto direkt von der Kamera oder ein Dokument hinzu.",
+  "es": "Añade una nota, un secreto, una foto directa de la cámara o un documento.",
+  "fr": "Ajoutez une note, un secret, une photo prise directement ou un document.",
+  "hi": "नोट, कोई राज़, सीधे कैमरे से फ़ोटो या दस्तावेज़ जोड़ें।",
+  "it": "Aggiungi una nota, un segreto, una foto scattata al momento o un documento.",
+  "ja": "メモ、秘密、カメラで撮った写真、書類を追加。",
+  "pt": "Adicione uma nota, um segredo, uma foto direto da câmera ou um documento.",
+  "zh": "添加笔记、密码、直接拍摄的照片或文档。"
+ },
+ "What is it? (Wi‑Fi at mum's, garage code…)": {
+  "de": "Was ist es? (WLAN bei Mama, Garagencode …)",
+  "es": "¿Qué es? (Wi‑Fi de mamá, código del garaje…)",
+  "fr": "Qu'est-ce que c'est ? (Wi‑Fi chez maman, code du garage…)",
+  "hi": "यह क्या है? (माँ के घर का Wi‑Fi, गैराज कोड…)",
+  "it": "Cos'è? (Wi‑Fi della mamma, codice del garage…)",
+  "ja": "何の情報？（実家のWi‑Fi、ガレージの暗証番号…）",
+  "pt": "O que é? (Wi‑Fi da mãe, código da garagem…)",
+  "zh": "这是什么？（妈妈家的 Wi‑Fi、车库密码……）"
+ },
+ "Note copied": {
+  "de": "Notiz kopiert",
+  "es": "Nota copiada",
+  "fr": "Note copiée",
+  "hi": "नोट कॉपी हुआ",
+  "it": "Nota copiata",
+  "ja": "メモをコピーしました",
+  "pt": "Nota copiada",
+  "zh": "笔记已复制"
+ },
+ "Copied — clears from the clipboard in 30 s": {
+  "de": "Kopiert – wird nach 30 s aus der Zwischenablage gelöscht",
+  "es": "Copiado: se borra del portapapeles en 30 s",
+  "fr": "Copié — effacé du presse-papiers dans 30 s",
+  "hi": "कॉपी हुआ — 30 सेकंड में क्लिपबोर्ड से हट जाएगा",
+  "it": "Copiato: si cancella dagli appunti tra 30 s",
+  "ja": "コピーしました（30秒後にクリップボードから消去）",
+  "pt": "Copiado — some da área de transferência em 30 s",
+  "zh": "已复制——30 秒后从剪贴板清除"
+ },
+ "To MP4": {
+  "de": "In MP4",
+  "es": "A MP4",
+  "fr": "En MP4",
+  "hi": "MP4 में",
+  "it": "In MP4",
+  "ja": "MP4に",
+  "pt": "Para MP4",
+  "zh": "转为 MP4"
+ },
+ "Small 320": {
+  "de": "Klein 320",
+  "es": "Pequeño 320",
+  "fr": "Petit 320",
+  "hi": "छोटा 320",
+  "it": "Piccolo 320",
+  "ja": "小 320",
+  "pt": "Pequeno 320",
+  "zh": "小 320"
+ },
+ "Medium 480": {
+  "de": "Mittel 480",
+  "es": "Mediano 480",
+  "fr": "Moyen 480",
+  "hi": "मध्यम 480",
+  "it": "Medio 480",
+  "ja": "中 480",
+  "pt": "Médio 480",
+  "zh": "中 480"
+ },
+ "Large 640": {
+  "de": "Groß 640",
+  "es": "Grande 640",
+  "fr": "Grand 640",
+  "hi": "बड़ा 640",
+  "it": "Grande 640",
+  "ja": "大 640",
+  "pt": "Grande 640",
+  "zh": "大 640"
+ },
+ "That video didn't load. If it's a large iCloud video, open it once in Photos to download it, then pick it again.": {
+  "de": "Das Video wurde nicht geladen. Ist es ein großes iCloud-Video, öffne es einmal in Fotos, damit es geladen wird, und wähle es dann erneut.",
+  "es": "Ese vídeo no se cargó. Si es un vídeo grande de iCloud, ábrelo una vez en Fotos para descargarlo y vuelve a elegirlo.",
+  "fr": "Cette vidéo ne s'est pas chargée. Si c'est une grande vidéo iCloud, ouvrez-la une fois dans Photos pour la télécharger, puis choisissez-la à nouveau.",
+  "hi": "वह वीडियो लोड नहीं हुआ। अगर यह बड़ा iCloud वीडियो है, तो डाउनलोड के लिए इसे एक बार Photos में खोलें, फिर दोबारा चुनें।",
+  "it": "Il video non si è caricato. Se è un video iCloud grande, aprilo una volta in Foto per scaricarlo, poi sceglilo di nuovo.",
+  "ja": "動画を読み込めませんでした。大きなiCloudの動画なら、一度写真アプリで開いてダウンロードしてから、もう一度選んでください。",
+  "pt": "O vídeo não carregou. Se for um vídeo grande do iCloud, abra-o uma vez no Fotos para baixar e escolha de novo.",
+  "zh": "视频未能加载。如果是较大的 iCloud 视频，请先在“照片”中打开一次以下载，再重新选择。"
+ },
+ "Couldn't build a GIF from those photos.": {
+  "de": "Aus diesen Fotos ließ sich kein GIF bauen.",
+  "es": "No se pudo crear un GIF con esas fotos.",
+  "fr": "Impossible de créer un GIF avec ces photos.",
+  "hi": "इन फ़ोटो से GIF नहीं बन सका।",
+  "it": "Impossibile creare una GIF da queste foto.",
+  "ja": "その写真からGIFを作れませんでした。",
+  "pt": "Não foi possível criar um GIF com essas fotos.",
+  "zh": "无法用这些照片生成 GIF。"
+ },
+ "Couldn't play your original.": {
+  "de": "Dein Original ließ sich nicht abspielen.",
+  "es": "No se pudo reproducir tu original.",
+  "fr": "Impossible de lire votre original.",
+  "hi": "आपकी मूल फ़ाइल चल नहीं सकी।",
+  "it": "Impossibile riprodurre l'originale.",
+  "ja": "元のファイルを再生できませんでした。",
+  "pt": "Não foi possível reproduzir o original.",
+  "zh": "无法播放原始文件。"
+ },
+ "That voice couldn't be made from this recording.": {
+  "de": "Aus dieser Aufnahme ließ sich die Stimme nicht machen.",
+  "es": "No se pudo crear esa voz con esta grabación.",
+  "fr": "Impossible de créer cette voix à partir de cet enregistrement.",
+  "hi": "इस रिकॉर्डिंग से वह आवाज़ नहीं बन सकी।",
+  "it": "Impossibile creare quella voce da questa registrazione.",
+  "ja": "この録音からその声を作れませんでした。",
+  "pt": "Não foi possível fazer essa voz com esta gravação.",
+  "zh": "无法用这段录音生成该声音。"
+ },
+ "Tap record and start talking. Meetings, lectures, ideas on a walk.": {
+  "de": "Tippe auf Aufnehmen und sprich los. Meetings, Vorlesungen, Ideen beim Spazieren.",
+  "es": "Toca grabar y empieza a hablar. Reuniones, clases, ideas paseando.",
+  "fr": "Touchez enregistrer et parlez. Réunions, cours, idées en marchant.",
+  "hi": "रिकॉर्ड टैप करें और बोलना शुरू करें। मीटिंग, लेक्चर, टहलते हुए आए आइडिया।",
+  "it": "Tocca registra e inizia a parlare. Riunioni, lezioni, idee durante una passeggiata.",
+  "ja": "録音をタップして話すだけ。会議、講義、散歩中のアイデアに。",
+  "pt": "Toque em gravar e comece a falar. Reuniões, aulas, ideias numa caminhada.",
+  "zh": "点录音开始说话。会议、讲座、散步时的灵感都行。"
+ },
+ "That recording couldn't be read. Try another one.": {
+  "de": "Die Aufnahme ließ sich nicht lesen. Versuch eine andere.",
+  "es": "No se pudo leer esa grabación. Prueba con otra.",
+  "fr": "Impossible de lire cet enregistrement. Essayez-en un autre.",
+  "hi": "वह रिकॉर्डिंग पढ़ी नहीं जा सकी। दूसरी आज़माएँ।",
+  "it": "Impossibile leggere la registrazione. Provane un'altra.",
+  "ja": "その録音を読めませんでした。別のものを試してください。",
+  "pt": "Não foi possível ler a gravação. Tente outra.",
+  "zh": "无法读取该录音，请换一段。"
+ },
+ "Pick a recording to change its voice.": {
+  "de": "Wähle eine Aufnahme, um ihre Stimme zu verändern.",
+  "es": "Elige una grabación para cambiarle la voz.",
+  "fr": "Choisissez un enregistrement pour changer sa voix.",
+  "hi": "आवाज़ बदलने के लिए कोई रिकॉर्डिंग चुनें।",
+  "it": "Scegli una registrazione per cambiarne la voce.",
+  "ja": "声を変える録音を選んでください。",
+  "pt": "Escolha uma gravação para mudar a voz.",
+  "zh": "选一段录音来变声。"
+ },
+ "That preview couldn't play.": {
+  "de": "Die Vorschau ließ sich nicht abspielen.",
+  "es": "No se pudo reproducir la vista previa.",
+  "fr": "Impossible de lire l'aperçu.",
+  "hi": "प्रीव्यू नहीं चल सका।",
+  "it": "Impossibile riprodurre l'anteprima.",
+  "ja": "プレビューを再生できませんでした。",
+  "pt": "Não foi possível reproduzir a prévia.",
+  "zh": "无法播放预览。"
+ },
+ "No warranty": {
+  "de": "Keine Garantie",
+  "es": "Sin garantía",
+  "fr": "Pas de garantie",
+  "hi": "कोई वारंटी नहीं",
+  "it": "Nessuna garanzia",
+  "ja": "保証なし",
+  "pt": "Sem garantia",
+  "zh": "无保修"
+ },
+ "Not tracking": {
+  "de": "Nicht verfolgt",
+  "es": "Sin seguimiento",
+  "fr": "Non suivi",
+  "hi": "ट्रैक नहीं हो रहा",
+  "it": "Non monitorato",
+  "ja": "追跡なし",
+  "pt": "Sem acompanhamento",
+  "zh": "未跟踪"
+ },
+ "Warranty claim": {
+  "de": "Garantiefall",
+  "es": "Reclamación de garantía",
+  "fr": "Demande de garantie",
+  "hi": "वारंटी क्लेम",
+  "it": "Richiesta di garanzia",
+  "ja": "保証請求",
+  "pt": "Acionar garantia",
+  "zh": "保修申请"
+ },
+ "Zip files": {
+  "de": "Dateien zippen",
+  "es": "Comprimir archivos",
+  "fr": "Compresser des fichiers",
+  "hi": "फ़ाइलें ज़िप करें",
+  "it": "Comprimi file",
+  "ja": "ファイルをZIP化",
+  "pt": "Compactar arquivos",
+  "zh": "压缩文件"
+ },
+ "Everyday essentials": {
+  "de": "Alltagshelfer",
+  "es": "Lo esencial del día",
+  "fr": "L'essentiel au quotidien",
+  "hi": "रोज़ की ज़रूरतें",
+  "it": "Essenziali di ogni giorno",
+  "ja": "毎日の必需品",
+  "pt": "Essenciais do dia a dia",
+  "zh": "日常必备"
+ },
+ "Power tools": {
+  "de": "Profi-Werkzeuge",
+  "es": "Herramientas potentes",
+  "fr": "Outils avancés",
+  "hi": "पावर टूल्स",
+  "it": "Strumenti avanzati",
+  "ja": "パワーツール",
+  "pt": "Ferramentas avançadas",
+  "zh": "强力工具"
+ },
+ "AI · on your phone": {
+  "de": "KI · auf deinem Telefon",
+  "es": "IA · en tu teléfono",
+  "fr": "IA · sur votre téléphone",
+  "hi": "AI · आपके फ़ोन पर",
+  "it": "IA · sul tuo telefono",
+  "ja": "AI · 端末内で",
+  "pt": "IA · no seu telefone",
+  "zh": "AI · 在你的手机上"
+ },
+ "Think & plan": {
+  "de": "Denken & planen",
+  "es": "Pensar y planear",
+  "fr": "Réfléchir et planifier",
+  "hi": "सोचें और प्लान करें",
+  "it": "Pensa e pianifica",
+  "ja": "考える・計画する",
+  "pt": "Pensar e planejar",
+  "zh": "思考与规划"
+ },
+ "Pro · unlimited": {
+  "de": "Pro · unbegrenzt",
+  "es": "Pro · ilimitado",
+  "fr": "Pro · illimité",
+  "hi": "Pro · असीमित",
+  "it": "Pro · illimitato",
+  "ja": "Pro・無制限",
+  "pt": "Pro · ilimitado",
+  "zh": "Pro · 无限制"
+ },
+ "Terms of Use": {
+  "de": "Nutzungsbedingungen",
+  "es": "Términos de uso",
+  "fr": "Conditions d'utilisation",
+  "hi": "उपयोग की शर्तें",
+  "it": "Termini d'uso",
+  "ja": "利用規約",
+  "pt": "Termos de uso",
+  "zh": "使用条款"
+ },
+ "Privacy Policy": {
+  "de": "Datenschutzerklärung",
+  "es": "Política de privacidad",
+  "fr": "Politique de confidentialité",
+  "hi": "गोपनीयता नीति",
+  "it": "Informativa sulla privacy",
+  "ja": "プライバシーポリシー",
+  "pt": "Política de privacidade",
+  "zh": "隐私政策"
+ },
+ "Warm Paper": {
+  "de": "Warmes Papier",
+  "es": "Papel cálido",
+  "fr": "Papier chaud",
+  "hi": "गर्म कागज़",
+  "it": "Carta calda",
+  "ja": "ウォームペーパー",
+  "pt": "Papel quente",
+  "zh": "暖色纸张"
+ },
+ "Neo Pop": {
+  "de": "Neo Pop",
+  "es": "Neo Pop",
+  "fr": "Néo Pop",
+  "hi": "नियो पॉप",
+  "it": "Neo Pop",
+  "ja": "ネオポップ",
+  "pt": "Neo Pop",
+  "zh": "新波普"
+ },
+ "Dark glass, neon glow": {
+  "de": "Dunkles Glas, Neonglühen",
+  "es": "Cristal oscuro, brillo neón",
+  "fr": "Verre sombre, lueur néon",
+  "hi": "गहरा काँच, नियॉन चमक",
+  "it": "Vetro scuro, bagliore neon",
+  "ja": "ダークガラスとネオンの輝き",
+  "pt": "Vidro escuro, brilho neon",
+  "zh": "深色玻璃，霓虹光"
+ },
+ "Editorial, warm, matte": {
+  "de": "Redaktionell, warm, matt",
+  "es": "Editorial, cálido, mate",
+  "fr": "Éditorial, chaud, mat",
+  "hi": "संपादकीय, गर्म, मैट",
+  "it": "Editoriale, caldo, opaco",
+  "ja": "エディトリアル、温かみ、マット",
+  "pt": "Editorial, quente, fosco",
+  "zh": "杂志感、温暖、哑光"
+ },
+ "Bold, playful, punchy": {
+  "de": "Kräftig, verspielt, knackig",
+  "es": "Atrevido, divertido, con fuerza",
+  "fr": "Audacieux, ludique, percutant",
+  "hi": "बोल्ड, मज़ेदार, दमदार",
+  "it": "Deciso, giocoso, d'impatto",
+  "ja": "大胆で遊び心のある力強さ",
+  "pt": "Ousado, divertido, marcante",
+  "zh": "大胆、俏皮、有冲击力"
+ },
+ "Minimal, stealth": {
+  "de": "Minimal, unauffällig",
+  "es": "Minimalista, discreto",
+  "fr": "Minimal, discret",
+  "hi": "मिनिमल, सादा",
+  "it": "Minimal, discreto",
+  "ja": "ミニマル、控えめ",
+  "pt": "Minimalista, discreto",
+  "zh": "极简、低调"
+ },
+ "Added to home screen": {
+  "de": "Zum Startbildschirm hinzugefügt",
+  "es": "Añadido a la pantalla de inicio",
+  "fr": "Ajouté à l'écran d'accueil",
+  "hi": "होम स्क्रीन पर जोड़ा गया",
+  "it": "Aggiunto alla schermata Home",
+  "ja": "ホーム画面に追加しました",
+  "pt": "Adicionado à tela inicial",
+  "zh": "已添加到主屏幕"
+ },
+ "Camera tools": {
+  "de": "Kamera-Tools",
+  "es": "Herramientas de cámara",
+  "fr": "Outils photo",
+  "hi": "कैमरा टूल्स",
+  "it": "Strumenti fotocamera",
+  "ja": "カメラツール",
+  "pt": "Ferramentas de câmera",
+  "zh": "相机工具"
+ },
+ "Audio tools": {
+  "de": "Audio-Tools",
+  "es": "Herramientas de audio",
+  "fr": "Outils audio",
+  "hi": "ऑडियो टूल्स",
+  "it": "Strumenti audio",
+  "ja": "オーディオツール",
+  "pt": "Ferramentas de áudio",
+  "zh": "音频工具"
+ },
+ "Captions & notes": {
+  "de": "Untertitel & Notizen",
+  "es": "Subtítulos y notas",
+  "fr": "Sous-titres et notes",
+  "hi": "कैप्शन और नोट्स",
+  "it": "Sottotitoli e note",
+  "ja": "字幕とメモ",
+  "pt": "Legendas e notas",
+  "zh": "字幕与笔记"
+ },
+ "Compass & GPS": {
+  "de": "Kompass & GPS",
+  "es": "Brújula y GPS",
+  "fr": "Boussole et GPS",
+  "hi": "कम्पास और GPS",
+  "it": "Bussola e GPS",
+  "ja": "コンパスとGPS",
+  "pt": "Bússola e GPS",
+  "zh": "指南针与 GPS"
+ },
+ "View the on-device log and share it with me": {
+  "de": "Das Protokoll auf dem Gerät ansehen und mit mir teilen",
+  "es": "Ver el registro del dispositivo y compartirlo conmigo",
+  "fr": "Voir le journal de l'appareil et me le partager",
+  "hi": "डिवाइस का लॉग देखें और मेरे साथ शेयर करें",
+  "it": "Vedi il registro del dispositivo e condividilo con me",
+  "ja": "端末内のログを表示して共有",
+  "pt": "Ver o registro do aparelho e compartilhar comigo",
+  "zh": "查看本机日志并分享给我"
+ },
+ "Tap the Settings title 7× to show again": {
+  "de": "Tippe 7× auf den Titel „Einstellungen“, um es wieder anzuzeigen",
+  "es": "Toca 7 veces el título Ajustes para mostrarlo de nuevo",
+  "fr": "Touchez 7 fois le titre Réglages pour le réafficher",
+  "hi": "फिर दिखाने के लिए सेटिंग्स शीर्षक पर 7 बार टैप करें",
+  "it": "Tocca 7 volte il titolo Impostazioni per mostrarlo di nuovo",
+  "ja": "再表示するには「設定」のタイトルを7回タップ",
+  "pt": "Toque 7× no título Ajustes para mostrar de novo",
+  "zh": "连点 7 次“设置”标题可重新显示"
+ },
+ "Stays on your phone": {
+  "de": "Bleibt auf deinem Telefon",
+  "es": "Se queda en tu teléfono",
+  "fr": "Reste sur votre téléphone",
+  "hi": "आपके फ़ोन पर ही रहता है",
+  "it": "Resta sul tuo telefono",
+  "ja": "端末の中だけに保存",
+  "pt": "Fica no seu telefone",
+  "zh": "只留在你的手机上"
+ },
+ "Photos, videos, PDFs and files you open in a tool, and the results — until you save or share them yourself": {
+  "de": "Fotos, Videos, PDFs und Dateien, die du in einem Tool öffnest, und die Ergebnisse – bis du sie selbst sicherst oder teilst",
+  "es": "Fotos, vídeos, PDF y archivos que abres en una herramienta, y los resultados, hasta que tú los guardes o compartas",
+  "fr": "Photos, vidéos, PDF et fichiers ouverts dans un outil, et les résultats — jusqu'à ce que vous les enregistriez ou partagiez",
+  "hi": "टूल में खोली गई फ़ोटो, वीडियो, PDF और फ़ाइलें, और नतीजे — जब तक आप खुद सेव या शेयर न करें",
+  "it": "Foto, video, PDF e file che apri in uno strumento, e i risultati, finché non li salvi o condividi tu",
+  "ja": "ツールで開いた写真・動画・PDF・ファイルと結果（自分で保存・共有するまで）",
+  "pt": "Fotos, vídeos, PDFs e arquivos que você abre numa ferramenta, e os resultados — até você salvar ou compartilhar",
+  "zh": "你在工具中打开的照片、视频、PDF 和文件及其结果——直到你自己保存或分享"
+ },
+ "Scans, extracted text, receipts, warranties and invoices you make": {
+  "de": "Scans, erkannter Text, Belege, Garantien und Rechnungen, die du erstellst",
+  "es": "Escaneos, texto extraído, recibos, garantías y facturas que creas",
+  "fr": "Numérisations, texte extrait, reçus, garanties et factures que vous créez",
+  "hi": "आपके बनाए स्कैन, निकाला गया टेक्स्ट, रसीदें, वारंटी और इनवॉइस",
+  "it": "Scansioni, testo estratto, scontrini, garanzie e fatture che crei",
+  "ja": "作成したスキャン、抽出テキスト、レシート、保証書、請求書",
+  "pt": "Digitalizações, texto extraído, recibos, garantias e faturas que você cria",
+  "zh": "你生成的扫描件、提取的文字、收据、保修单和发票"
+ },
+ "Voice notes and transcripts, only when you tap record": {
+  "de": "Sprachnotizen und Transkripte, nur wenn du auf Aufnehmen tippst",
+  "es": "Notas de voz y transcripciones, solo cuando tocas grabar",
+  "fr": "Mémos vocaux et transcriptions, seulement quand vous touchez enregistrer",
+  "hi": "वॉइस नोट और ट्रांसक्रिप्ट, सिर्फ़ तब जब आप रिकॉर्ड टैप करें",
+  "it": "Note vocali e trascrizioni, solo quando tocchi registra",
+  "ja": "ボイスメモと文字起こし（録音をタップしたときだけ）",
+  "pt": "Notas de voz e transcrições, só quando você toca em gravar",
+  "zh": "语音备忘录和转写，仅在你点录音时"
+ },
+ "What Memory indexes from your photos — the index is built and kept on this iPhone": {
+  "de": "Was „Memory“ aus deinen Fotos indexiert – der Index wird auf diesem iPhone erstellt und bleibt dort",
+  "es": "Lo que Memory indexa de tus fotos: el índice se crea y se guarda en este iPhone",
+  "fr": "Ce que Memory indexe de vos photos — l'index est créé et conservé sur cet iPhone",
+  "hi": "Memory आपकी फ़ोटो से जो इंडेक्स बनाता है — वह इसी iPhone पर बनता और रहता है",
+  "it": "Ciò che Memory indicizza dalle tue foto: l'indice viene creato e tenuto su questo iPhone",
+  "ja": "Memoryが写真から作る索引（このiPhone上で作成・保存）",
+  "pt": "O que o Memory indexa das suas fotos — o índice é criado e guardado neste iPhone",
+  "zh": "Memory 从照片中建立的索引——在这台 iPhone 上生成并保存"
+ },
+ "Vault items — encrypted with a key only your Face ID or passcode can release": {
+  "de": "Tresor-Einträge – verschlüsselt mit einem Schlüssel, den nur Face ID oder dein Code freigibt",
+  "es": "Elementos de la Caja fuerte: cifrados con una clave que solo Face ID o tu código pueden liberar",
+  "fr": "Éléments du coffre — chiffrés avec une clé que seuls Face ID ou votre code peuvent débloquer",
+  "hi": "वॉल्ट आइटम — ऐसी चाबी से एन्क्रिप्टेड जिसे सिर्फ़ Face ID या आपका पासकोड खोल सकता है",
+  "it": "Elementi della cassaforte: cifrati con una chiave che solo Face ID o il codice possono sbloccare",
+  "ja": "金庫の項目（Face IDかパスコードでしか開けない鍵で暗号化）",
+  "pt": "Itens do cofre — criptografados com uma chave que só o Face ID ou seu código libera",
+  "zh": "保险箱项目——用只有面容 ID 或密码才能解开的密钥加密"
+ },
+ "Your saved tools, clips, notes and settings": {
+  "de": "Deine gespeicherten Tools, Clips, Notizen und Einstellungen",
+  "es": "Tus herramientas guardadas, clips, notas y ajustes",
+  "fr": "Vos outils enregistrés, clips, notes et réglages",
+  "hi": "आपके सेव किए टूल्स, क्लिप, नोट्स और सेटिंग्स",
+  "it": "I tuoi strumenti salvati, clip, note e impostazioni",
+  "ja": "保存したツール、クリップ、メモ、設定",
+  "pt": "Suas ferramentas salvas, clipes, notas e ajustes",
+  "zh": "你保存的工具、片段、笔记和设置"
+ },
+ "Never collected": {
+  "de": "Nie erfasst",
+  "es": "Nunca se recoge",
+  "fr": "Jamais collecté",
+  "hi": "कभी इकट्ठा नहीं किया जाता",
+  "it": "Mai raccolto",
+  "ja": "収集しないもの",
+  "pt": "Nunca coletado",
+  "zh": "从不收集"
+ },
+ "Your name, email, or any account — there isn't one": {
+  "de": "Dein Name, deine E-Mail oder ein Konto – es gibt keins",
+  "es": "Tu nombre, tu correo o una cuenta: no hay ninguna",
+  "fr": "Votre nom, e-mail ou compte — il n'y en a pas",
+  "hi": "आपका नाम, ईमेल या कोई अकाउंट — कोई अकाउंट है ही नहीं",
+  "it": "Nome, email o account: non esiste alcun account",
+  "ja": "名前、メール、アカウント（アカウント自体がありません）",
+  "pt": "Seu nome, e-mail ou conta — não existe conta",
+  "zh": "你的姓名、邮箱或账号——根本没有账号"
+ },
+ "Analytics, tracking of what you do inside the app, or crash reports — Tenzy has none": {
+  "de": "Analysen, Verfolgung deiner Aktionen in der App oder Absturzberichte – Tenzy hat nichts davon",
+  "es": "Analíticas, seguimiento de lo que haces en la app o informes de fallos: Tenzy no tiene nada de eso",
+  "fr": "Statistiques, suivi de ce que vous faites dans l'app ou rapports de plantage — Tenzy n'en a aucun",
+  "hi": "एनालिटिक्स, ऐप में आपकी गतिविधि की ट्रैकिंग या क्रैश रिपोर्ट — Tenzy में इनमें से कुछ नहीं",
+  "it": "Analisi, tracciamento di ciò che fai nell'app o report sugli arresti: Tenzy non ne ha",
+  "ja": "分析、アプリ内の操作の追跡、クラッシュレポート（Tenzyには一切ありません）",
+  "pt": "Análises, rastreamento do que você faz no app ou relatórios de falhas — o Tenzy não tem nada disso",
+  "zh": "分析、应用内行为追踪或崩溃报告——Tenzy 一概没有"
+ },
+ "Your contacts, location, photos or recordings: they're used on your phone to do the job you asked for and are never sent to us": {
+  "de": "Deine Kontakte, dein Standort, deine Fotos oder Aufnahmen: Sie werden auf deinem Telefon für die gewünschte Aufgabe genutzt und nie an uns gesendet",
+  "es": "Tus contactos, ubicación, fotos o grabaciones: se usan en tu teléfono para lo que pediste y nunca se nos envían",
+  "fr": "Vos contacts, position, photos ou enregistrements : ils servent sur votre téléphone à ce que vous avez demandé et ne nous sont jamais envoyés",
+  "hi": "आपके संपर्क, लोकेशन, फ़ोटो या रिकॉर्डिंग: ये आपके फ़ोन पर उसी काम के लिए इस्तेमाल होते हैं जो आपने कहा, और हमें कभी नहीं भेजे जाते",
+  "it": "Contatti, posizione, foto o registrazioni: vengono usati sul telefono per ciò che hai chiesto e non ci vengono mai inviati",
+  "ja": "連絡先・位置情報・写真・録音は、頼まれた作業のために端末内で使うだけで、私たちには送信されません",
+  "pt": "Seus contatos, localização, fotos ou gravações: são usados no telefone para o que você pediu e nunca enviados a nós",
+  "zh": "你的通讯录、位置、照片或录音：只在手机上用于你要求的任务，绝不会发送给我们"
+ },
+ "No ads": {
+  "de": "Keine Werbung",
+  "es": "Sin anuncios",
+  "fr": "Aucune publicité",
+  "hi": "कोई विज्ञापन नहीं",
+  "it": "Nessuna pubblicità",
+  "ja": "広告なし",
+  "pt": "Sem anúncios",
+  "zh": "无广告"
+ },
+ "Tenzy shows no ads at all — free or Pro. There is no ad SDK and no advertising identifier is used.": {
+  "de": "Tenzy zeigt überhaupt keine Werbung – kostenlos oder Pro. Es gibt kein Werbe-SDK und es wird keine Werbe-ID verwendet.",
+  "es": "Tenzy no muestra ningún anuncio, ni gratis ni Pro. No hay SDK de anuncios ni se usa identificador publicitario.",
+  "fr": "Tenzy n'affiche aucune publicité — gratuit ou Pro. Aucun SDK publicitaire, aucun identifiant publicitaire utilisé.",
+  "hi": "Tenzy कोई विज्ञापन नहीं दिखाता — फ़्री हो या Pro। कोई ऐड SDK नहीं और कोई विज्ञापन पहचानकर्ता इस्तेमाल नहीं होता।",
+  "it": "Tenzy non mostra alcuna pubblicità, gratis o Pro. Nessun SDK pubblicitario e nessun identificatore pubblicitario.",
+  "ja": "Tenzyは無料版でもProでも広告を一切表示しません。広告SDKも広告識別子も使いません。",
+  "pt": "O Tenzy não mostra anúncio nenhum — grátis ou Pro. Não há SDK de anúncios nem identificador de publicidade.",
+  "zh": "Tenzy 完全不显示广告——免费版和 Pro 都一样。没有广告 SDK，也不使用广告标识符。"
+ },
+ "Pro is $2.99 a month or $29.99 a year, billed by Apple. We never see your card.": {
+  "de": "Pro kostet $2.99 im Monat oder $29.99 im Jahr, abgerechnet von Apple. Wir sehen deine Karte nie.",
+  "es": "Pro cuesta $2.99 al mes o $29.99 al año, cobrado por Apple. Nunca vemos tu tarjeta.",
+  "fr": "Pro coûte $2.99 par mois ou $29.99 par an, facturé par Apple. Nous ne voyons jamais votre carte.",
+  "hi": "Pro $2.99 प्रति माह या $29.99 प्रति वर्ष है, बिलिंग Apple करता है। हम आपका कार्ड कभी नहीं देखते।",
+  "it": "Pro costa $2.99 al mese o $29.99 all'anno, addebitati da Apple. Non vediamo mai la tua carta.",
+  "ja": "Proは月額$2.99または年額$29.99で、Appleが請求します。カード情報は私たちには見えません。",
+  "pt": "O Pro custa $2.99 por mês ou $29.99 por ano, cobrado pela Apple. Nunca vemos seu cartão.",
+  "zh": "Pro 每月 $2.99 或每年 $29.99，由 Apple 收费。我们永远看不到你的卡。"
+ },
+ "Permissions — each asked for by the tool that needs it": {
+  "de": "Berechtigungen – jede wird von dem Tool erfragt, das sie braucht",
+  "es": "Permisos: cada uno lo pide la herramienta que lo necesita",
+  "fr": "Autorisations — chacune demandée par l'outil qui en a besoin",
+  "hi": "अनुमतियाँ — हर अनुमति वही टूल माँगता है जिसे उसकी ज़रूरत है",
+  "it": "Autorizzazioni: ciascuna richiesta dallo strumento che ne ha bisogno",
+  "ja": "権限（必要なツールがそのときに求めます）",
+  "pt": "Permissões — cada uma pedida pela ferramenta que precisa",
+  "zh": "权限——每项都由需要它的工具单独申请"
+ },
+ "Camera: scanning, QR and barcodes, Pro Camera, Identify, Color Vision.": {
+  "de": "Kamera: Scannen, QR und Barcodes, Pro-Kamera, Erkennen, Farbsehen.",
+  "es": "Cámara: escaneo, QR y códigos de barras, Cámara Pro, Identificar, Visión del color.",
+  "fr": "Appareil photo : numérisation, QR et codes-barres, Pro Camera, Identifier, Vision des couleurs.",
+  "hi": "कैमरा: स्कैनिंग, QR और बारकोड, Pro Camera, पहचानें, रंग दृष्टि।",
+  "it": "Fotocamera: scansione, QR e codici a barre, Pro Camera, Identifica, Visione dei colori.",
+  "ja": "カメラ：スキャン、QR・バーコード、プロカメラ、識別、色覚サポート。",
+  "pt": "Câmera: digitalização, QR e códigos de barras, Câmera Pro, Identificar, Visão de cores.",
+  "zh": "相机：扫描、二维码和条码、专业相机、识别、色觉辅助。"
+ },
+ "Microphone: Voice notes, Hearing Boost, Rest, and the sound meter (which measures level only, unless you record).": {
+  "de": "Mikrofon: Sprachnotizen, Hörverstärker, Ruhe und der Schallpegelmesser (der nur den Pegel misst, außer du nimmst auf).",
+  "es": "Micrófono: notas de voz, Refuerzo auditivo, Descanso y el sonómetro (que solo mide el nivel, salvo que grabes).",
+  "fr": "Micro : mémos vocaux, Aide auditive, Repos et le sonomètre (qui ne mesure que le niveau, sauf si vous enregistrez).",
+  "hi": "माइक्रोफ़ोन: वॉइस नोट, हियरिंग बूस्ट, आराम और साउंड मीटर (जो सिर्फ़ लेवल मापता है, जब तक आप रिकॉर्ड न करें)।",
+  "it": "Microfono: note vocali, Potenzia udito, Riposo e fonometro (che misura solo il livello, salvo che registri).",
+  "ja": "マイク：ボイスメモ、聞こえサポート、休息、騒音計（録音しない限りレベルのみ計測）。",
+  "pt": "Microfone: notas de voz, Reforço auditivo, Descanso e o medidor de som (que só mede o nível, a menos que você grave).",
+  "zh": "麦克风：语音备忘录、听力增强、休息，以及分贝计（除非你录音，否则只测音量）。"
+ },
+ "Speech recognition: turning a recording into text, done on the phone.": {
+  "de": "Spracherkennung: Aufnahmen in Text umwandeln, direkt auf dem Telefon.",
+  "es": "Reconocimiento de voz: convertir una grabación en texto, en el teléfono.",
+  "fr": "Reconnaissance vocale : transformer un enregistrement en texte, sur le téléphone.",
+  "hi": "स्पीच रिकग्निशन: रिकॉर्डिंग को टेक्स्ट में बदलना, फ़ोन पर ही।",
+  "it": "Riconoscimento vocale: trasformare una registrazione in testo, sul telefono.",
+  "ja": "音声認識：録音を文字にする処理を端末内で。",
+  "pt": "Reconhecimento de fala: transformar uma gravação em texto, no telefone.",
+  "zh": "语音识别：在手机上把录音转成文字。"
+ },
+ "Contacts: the Contacts tool, only when you open it.": {
+  "de": "Kontakte: das Kontakte-Tool, nur wenn du es öffnest.",
+  "es": "Contactos: la herramienta Contactos, solo cuando la abres.",
+  "fr": "Contacts : l'outil Contacts, seulement quand vous l'ouvrez.",
+  "hi": "संपर्क: Contacts टूल, सिर्फ़ जब आप उसे खोलें।",
+  "it": "Contatti: lo strumento Contatti, solo quando lo apri.",
+  "ja": "連絡先：連絡先ツールを開いたときだけ。",
+  "pt": "Contatos: a ferramenta Contatos, só quando você a abre.",
+  "zh": "通讯录：仅在你打开通讯录工具时。"
+ },
+ "Location: compass, GPS dashboard, Where I Parked and the Wi-Fi tools — used live, never stored or sent.": {
+  "de": "Standort: Kompass, GPS-Übersicht, Wo ich geparkt habe und die WLAN-Tools – live genutzt, nie gespeichert oder gesendet.",
+  "es": "Ubicación: brújula, panel GPS, Dónde aparqué y las herramientas Wi-Fi; se usa en el momento, nunca se guarda ni se envía.",
+  "fr": "Position : boussole, tableau GPS, Où je me suis garé et les outils Wi-Fi — utilisée en direct, jamais stockée ni envoyée.",
+  "hi": "लोकेशन: कम्पास, GPS डैशबोर्ड, मैंने कहाँ पार्क किया और Wi-Fi टूल्स — सिर्फ़ उसी पल इस्तेमाल, कभी सेव या भेजी नहीं जाती।",
+  "it": "Posizione: bussola, pannello GPS, Dove ho parcheggiato e strumenti Wi-Fi; usata in tempo reale, mai salvata né inviata.",
+  "ja": "位置情報：コンパス、GPSダッシュボード、駐車位置、Wi-Fiツール。その場で使うだけで保存・送信しません。",
+  "pt": "Localização: bússola, painel GPS, Onde estacionei e as ferramentas de Wi-Fi — usada na hora, nunca guardada nem enviada.",
+  "zh": "位置：指南针、GPS 面板、停车位置和 Wi-Fi 工具——即时使用，从不保存或发送。"
+ },
+ "Photos: the tools you pick media in; iOS always confirms a delete.": {
+  "de": "Fotos: die Tools, in denen du Medien wählst; iOS bestätigt jedes Löschen.",
+  "es": "Fotos: las herramientas donde eliges contenido; iOS siempre confirma un borrado.",
+  "fr": "Photos : les outils où vous choisissez des médias ; iOS confirme toujours une suppression.",
+  "hi": "फ़ोटो: वे टूल्स जिनमें आप मीडिया चुनते हैं; डिलीट करने से पहले iOS हमेशा पूछता है।",
+  "it": "Foto: gli strumenti in cui scegli i contenuti; iOS conferma sempre un'eliminazione.",
+  "ja": "写真：メディアを選ぶツールで使用。削除は必ずiOSが確認します。",
+  "pt": "Fotos: as ferramentas em que você escolhe mídia; o iOS sempre confirma uma exclusão.",
+  "zh": "照片：在你选择媒体的工具中使用；删除时 iOS 总会确认。"
+ },
+ "Network use": {
+  "de": "Netzwerknutzung",
+  "es": "Uso de red",
+  "fr": "Utilisation du réseau",
+  "hi": "नेटवर्क का उपयोग",
+  "it": "Uso della rete",
+  "ja": "ネットワークの利用",
+  "pt": "Uso de rede",
+  "zh": "网络使用"
+ },
+ "Read-the-page downloads a web page only when you paste its link.": {
+  "de": "„Seite lesen“ lädt eine Webseite nur, wenn du ihren Link einfügst.",
+  "es": "Leer la página descarga una web solo cuando pegas su enlace.",
+  "fr": "Lire la page ne télécharge une page web que lorsque vous collez son lien.",
+  "hi": "'पेज पढ़ें' वेब पेज तभी डाउनलोड करता है जब आप उसका लिंक पेस्ट करें।",
+  "it": "Leggi la pagina scarica una pagina web solo quando ne incolli il link.",
+  "ja": "「ページを読む」はリンクを貼り付けたときだけWebページを取得します。",
+  "pt": "Ler a página baixa uma página da web só quando você cola o link.",
+  "zh": "“阅读网页”只在你粘贴链接时下载该网页。"
+ },
+ "Tools run on your phone with no connection, unless you ask for something that's online.": {
+  "de": "Die Tools laufen ohne Verbindung auf deinem Telefon, außer du fragst nach etwas, das online ist.",
+  "es": "Las herramientas funcionan en tu teléfono sin conexión, salvo que pidas algo que está en internet.",
+  "fr": "Les outils fonctionnent sur votre téléphone sans connexion, sauf si vous demandez quelque chose en ligne.",
+  "hi": "टूल्स बिना कनेक्शन के आपके फ़ोन पर चलते हैं, जब तक आप कुछ ऑनलाइन न माँगें।",
+  "it": "Gli strumenti funzionano sul telefono senza connessione, a meno che tu non chieda qualcosa online.",
+  "ja": "ツールは通信なしで端末上で動きます（オンラインのものを頼んだ場合を除く）。",
+  "pt": "As ferramentas rodam no seu telefone sem conexão, a menos que você peça algo online.",
+  "zh": "工具在手机上离线运行，除非你要用联网的功能。"
+ },
+ "Purchases, as described above.": {
+  "de": "Käufe, wie oben beschrieben.",
+  "es": "Compras, como se describe arriba.",
+  "fr": "Achats, comme décrit ci-dessus.",
+  "hi": "खरीदारी, जैसा ऊपर बताया गया है।",
+  "it": "Acquisti, come descritto sopra.",
+  "ja": "購入（上記のとおり）。",
+  "pt": "Compras, como descrito acima.",
+  "zh": "购买，如上所述。"
+ },
+ "Tenzy isn't for children under 13 and doesn't knowingly collect anything from them.": {
+  "de": "Tenzy ist nicht für Kinder unter 13 Jahren gedacht und erfasst wissentlich nichts von ihnen.",
+  "es": "Tenzy no está dirigida a menores de 13 años y no recoge a sabiendas nada de ellos.",
+  "fr": "Tenzy n'est pas destiné aux enfants de moins de 13 ans et ne collecte sciemment rien les concernant.",
+  "hi": "Tenzy 13 साल से कम उम्र के बच्चों के लिए नहीं है और जानबूझकर उनसे कुछ भी इकट्ठा नहीं करता।",
+  "it": "Tenzy non è pensata per bambini sotto i 13 anni e non raccoglie consapevolmente nulla da loro.",
+  "ja": "Tenzyは13歳未満の子ども向けではなく、子どもの情報を意図的に収集することはありません。",
+  "pt": "O Tenzy não é para menores de 13 anos e não coleta nada deles intencionalmente.",
+  "zh": "Tenzy 不面向 13 岁以下儿童，也不会有意收集他们的任何信息。"
  }
 }
