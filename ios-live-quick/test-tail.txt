@@ -1,40 +1,40 @@
-RENDER|ripple|11.2 s of video in 17.2 s
-Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' passed (20.215 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' started.
-2026-12-11 01:28:42.273370+0000 HandyTools[6724:31710] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-11 01:28:42.274801+0000 HandyTools[6724:31710] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|copyMachine|11.2 s of video in 15.5 s
-Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' passed (17.856 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' started.
-2026-12-11 01:29:00.243154+0000 HandyTools[6724:43436] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-11 01:29:00.246929+0000 HandyTools[6724:43436] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|slide|9.5 s of video in 12.1 s
-Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' passed (14.660 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' started.
-2026-12-11 01:29:15.000970+0000 HandyTools[6724:31710] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-11 01:29:15.003198+0000 HandyTools[6724:31710] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|swirl|10.6 s of video in 15.0 s
-Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' passed (17.629 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' started.
-2026-12-11 01:29:32.181262+0000 HandyTools[6724:32724] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-11 01:29:32.182651+0000 HandyTools[6724:32724] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|blinds|10.1 s of video in 49.0 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' passed (51.128 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' started.
-2026-12-11 01:30:23.899415+0000 HandyTools[6724:34559] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-11 01:30:23.902651+0000 HandyTools[6724:34559] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|cardFlip|10.6 s of video in 17.1 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' passed (19.933 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' started.
-2026-12-11 01:30:46.770452+0000 HandyTools[6724:34559] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-11 01:30:46.776687+0000 HandyTools[6724:34559] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|carousel|15.5 s of video in 25.4 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' passed (31.045 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' started.
-2026-12-11 01:31:16.177871+0000 HandyTools[6724:43436] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-11 01:31:16.180066+0000 HandyTools[6724:43436] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|cube|16.3 s of video in 23.2 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' passed (27.319 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' started.
-2026-12-11 01:31:43.951042+0000 HandyTools[6724:43436] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-11 01:31:43.956488+0000 HandyTools[6724:43436] [] (Fig) signalled err=-12900 at <>:2705
+Test Case '-[HandyToolsTests.EngineTests testFillFormWritesRealFields]' started.
+2026-12-11 01:41:47.208376+0000 HandyTools[6724:25693] CoreText note: Client requested name ".SFUI-Regular", it will get TimesNewRomanPSMT rather than the intended font. All system UI font access should be through proper APIs such as CTFontCreateUIFontForLanguage() or +[UIFont systemFontOfSize:].
+2026-12-11 01:41:47.208567+0000 HandyTools[6724:25693] CoreText note: Set a breakpoint on CTFontLogSystemFontNameRequest to debug.
+Test Case '-[HandyToolsTests.EngineTests testFillFormWritesRealFields]' passed (0.325 seconds).
+Test Case '-[HandyToolsTests.EngineTests testFitItKnowsWhereThingsAreGoing]' started.
+Test Case '-[HandyToolsTests.EngineTests testFitItKnowsWhereThingsAreGoing]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.EngineTests testFlashlightMorseSirenAndShortcut]' started.
+Test Case '-[HandyToolsTests.EngineTests testFlashlightMorseSirenAndShortcut]' passed (0.027 seconds).
+Test Case '-[HandyToolsTests.EngineTests testGeoFormatting]' started.
+Test Case '-[HandyToolsTests.EngineTests testGeoFormatting]' passed (0.009 seconds).
+Test Case '-[HandyToolsTests.EngineTests testGifFromPhotosHasEveryFrame]' started.
+2026-12-11 01:41:47.381109+0000 HandyTools[6724:25693] [] CVPixelBufferCreate returned err -6680. width 120, height 120, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-11 01:41:47.381975+0000 HandyTools[6724:25693] [] CVPixelBufferCreate returned err -6680. width 120, height 120, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-11 01:41:47.382440+0000 HandyTools[6724:25693] [] CVPixelBufferCreate returned err -6680. width 120, height 120, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.EngineTests testGifFromPhotosHasEveryFrame]' passed (0.027 seconds).
+Test Case '-[HandyToolsTests.EngineTests testGlossaryFindsTermsAndRedFlags]' started.
+Test Case '-[HandyToolsTests.EngineTests testGlossaryFindsTermsAndRedFlags]' passed (0.032 seconds).
+Test Case '-[HandyToolsTests.EngineTests testIdentifierCleansLabels]' started.
+Test Case '-[HandyToolsTests.EngineTests testIdentifierCleansLabels]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.EngineTests testKeepOnlyMyNewestScreenshots]' started.
+Test Case '-[HandyToolsTests.EngineTests testKeepOnlyMyNewestScreenshots]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.EngineTests testLabelDecodeFlagsAndServingMath]' started.
+Test Case '-[HandyToolsTests.EngineTests testLabelDecodeFlagsAndServingMath]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.EngineTests testLightPanelFindsTheReceiptInADarkScreenshot]' started.
+Test Case '-[HandyToolsTests.EngineTests testLightPanelFindsTheReceiptInADarkScreenshot]' passed (0.117 seconds).
+Test Case '-[HandyToolsTests.EngineTests testLinkCleanerStripsTrackingAndUnwrapsRedirects]' started.
+Test Case '-[HandyToolsTests.EngineTests testLinkCleanerStripsTrackingAndUnwrapsRedirects]' passed (0.011 seconds).
+Test Case '-[HandyToolsTests.EngineTests testLongScreenshotFindsTheLatestScrollAndCutsPages]' started.
+Test Case '-[HandyToolsTests.EngineTests testLongScreenshotFindsTheLatestScrollAndCutsPages]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.EngineTests testLookingForPlacesFindsThemNearby]' started.
+Test Case '-[HandyToolsTests.EngineTests testLookingForPlacesFindsThemNearby]' passed (0.034 seconds).
+Test Case '-[HandyToolsTests.EngineTests testMagnifierPipelineKeepsExtentAndAppliesLooks]' started.
+Test Case '-[HandyToolsTests.EngineTests testMagnifierPipelineKeepsExtentAndAppliesLooks]' passed (0.129 seconds).
+Test Case '-[HandyToolsTests.EngineTests testMakeSearchableAddsRealTextLayer]' started.
+2026-12-11 01:41:54.208642+0000 HandyTools[6724:100546] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-11 01:41:54.306388+0000 HandyTools[6724:100546] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-11 01:41:55.019198+0000 HandyTools[6724:108424] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-11 01:41:55.342863+0000 HandyTools[6724:61164] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-11 01:41:59.343119+0000 HandyTools[6724:111834] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105a11400> connection from pid 6724 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105a11400> connection from pid 6724 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+2026-12-11 01:41:59.347670+0000 HandyTools[6724:110741] [UAFAssetManager] Failed to grant sandbox extension: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105a11400> connection from pid 6724 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105a11400> connection from pid 6724 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
