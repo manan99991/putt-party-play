@@ -176,7 +176,9 @@ struct MenuView: View {
         // 5 Dec (Manan): dishes still in Chinese while the rest were English. A dish in a script the person can't
         // read never leads with that script: "Translating…" while it's being done, then how it's said (pinyin).
         let foreign = MenuReader.needsTranslation([item.name])
-        let title = english ?? (translating ? L("Translating…") : (item.name.applyingTransform(.toLatin, reverse: false) ?? item.name))
+        // 11 Dec, Manan's iPhone: one dish said "Translating…" long after the rest were in English (Apple skipped it while
+        // the AI was still adding ingredients). Once the translations are in, a missing one shows how it's said instead.
+        let title = english ?? (translating && translated.isEmpty ? L("Translating…") : (item.name.applyingTransform(.toLatin, reverse: false) ?? item.name))
         return VStack(alignment: .leading, spacing: 4) {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 2) {
@@ -343,12 +345,14 @@ struct MenuView: View {
             let list = fitting.prefix(40).map { "\(translated[$0.id].map { "\($0) / " } ?? "")\($0.name)\($0.detail.isEmpty ? "" : " (\($0.detail))") \($0.priceText)" }.joined(separator: "\n")
             let dietText = diets.isEmpty ? "no restrictions" : diets.map(\.title).joined(separator: ", ")
             Task {
-                let out = try? await AIEngine.run(instructions: "You help a traveller choose from a restaurant menu. Reply with exactly 3 lines, each 'Dish — one short reason'. Only use dishes from the list. No preamble.",
+                let out = try? await AIEngine.run(instructions: "You help a traveller choose from a restaurant menu. Reply with exactly 3 lines, each 'Dish — one short reason'. Name each dish by the words before the slash when there is one (the traveller's language). Only use dishes from the list. No preamble.",
                                                   prompt: "Diet: \(dietText)\nMenu:\n\(list)")
                 await MainActor.run {
                     picking = false
                     let lines = (out ?? "").split(separator: "\n").map { $0.trimmingCharacters(in: CharacterSet(charactersIn: "-•* ")) }.filter { !$0.isEmpty }
-                    picks = lines.isEmpty ? fallbackPicks(fitting) : Array(lines.prefix(3))
+                    // 11 Dec, Manan's iPhone: the picks came back as "外婆菜炒鸡蛋 — classic comfort." Each dish is named in the
+                    // person's language, with the original after it to point at.
+                    picks = lines.isEmpty ? fallbackPicks(fitting) : Array(lines.prefix(3)).map { named($0, in: fitting) }
                 }
             }
         } else {
@@ -356,10 +360,21 @@ struct MenuView: View {
         }
     }
 
+    /// A pick line with the dish in the person's language: "外婆菜炒鸡蛋 — classic comfort." → "Stir-fried eggs with
+    /// pickled greens (外婆菜炒鸡蛋) — classic comfort."
+    private func named(_ line: String, in dishes: [MenuReader.Item]) -> String {
+        for it in dishes.sorted(by: { $0.name.count > $1.name.count }) where !it.name.isEmpty && line.contains(it.name) {
+            guard let t = translated[it.id], !line.contains(t) else { return line }
+            let english = t.components(separatedBy: " — ").first ?? t
+            return line.replacingOccurrences(of: it.name, with: "\(english) (\(it.name))")
+        }
+        return line
+    }
+
     /// Without Apple Intelligence: one dish from each of the first sections that fit, mid-priced.
     private func fallbackPicks(_ fitting: [MenuReader.Item]) -> [String] {
         var out: [String] = [], seen = Set<String>()
-        for it in fitting where !seen.contains(it.section) { seen.insert(it.section); out.append("\(translated[it.id] ?? it.name) — \(it.priceText)") }
+        for it in fitting where !seen.contains(it.section) { seen.insert(it.section); out.append("\(translated[it.id].map { ($0.components(separatedBy: " — ").first ?? $0) + " (\(it.name))" } ?? it.name) — \(it.priceText)") }
         return Array(out.prefix(3))
     }
 }
