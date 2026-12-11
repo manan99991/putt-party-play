@@ -1305,9 +1305,29 @@ struct BuilderView: View {
                 readyMadeBySection
                 makeYourOwnBox
             } else {
-                let found = searchTools(q)
-                SectionLabel(text: found.count == 1 ? L("1 helper") : String(format: L("%d helpers"), found.count), icon: "magnifyingglass")
-                if found.isEmpty {
+                // 10 Dec, on Manan's iPhone: "safe to share" listed 14 helpers that merely mention sharing, and not the
+                // ready-made "Safe to share" at all. Ready-made helpers are searched too, and when one answers the words
+                // far better, helpers that only brush one word drop away.
+                let flows = ChainSame.unique(mine + ChainTemplates.listed)
+                let meant = BuilderView.meaningHits(q, flows: flows)
+                let top = meant.first?.score ?? 0
+                let madeHits = meant.filter { $0.kind == .flow && $0.score >= max(4, top * 0.6) }.prefix(3)
+                let toolScore = Dictionary(meant.filter { $0.kind == .tool }.map { ($0.id, $0.score) }, uniquingKeysWith: max)
+                let found = searchTools(q).filter { t in madeHits.isEmpty || (toolScore[t.id] ?? 0) >= top * 0.3 }
+                if !madeHits.isEmpty {
+                    SectionLabel(text: "Ready-made", icon: "bolt.fill")
+                    ForEach(Array(madeHits), id: \.id) { h in
+                        if let c = flows.first(where: { $0.id == h.id }) {
+                            Button { running = c } label: {
+                                ActionRow(icon: c.steps.first?.block.icon ?? "wand.and.stars", tint: HandyColor.accent, title: L(c.name), line: L(c.about))
+                            }.buttonStyle(.plain).accessibilityIdentifier("found-flow-\(c.id)")
+                        }
+                    }
+                }
+                if !found.isEmpty || madeHits.isEmpty {
+                    SectionLabel(text: found.count == 1 ? L("1 helper") : String(format: L("%d helpers"), found.count), icon: "magnifyingglass")
+                }
+                if found.isEmpty, madeHits.isEmpty {
                     Text(L("No helper by that name. Try a word for what you want done — shrink, sign, scan, translate — or make your own below."))
                         .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).cardStyle()
                 }
@@ -1639,11 +1659,17 @@ struct BuilderView: View {
     /// big enough to read).
     @ViewBuilder private var readyNow: some View {
         let q = ask.isEmpty ? "" : askSettled.trimmingCharacters(in: .whitespacesAndNewlines)
+        // "Remind me to call mom next Friday at half past 3" is a reminder the arrow sets, not a tool to pick (10 Dec,
+        // on Manan's iPhone it offered "Sum up a web page in 3 sentences" for the 3).
         if q.count >= 3, builtIn == nil, !planning {
             let named = ReadyNow.kinds(in: q)
             let flows = ChainSame.unique(mine + ChainTemplates.listed)
+            let reminder = ReminderWords.isReminder(q)
+            let medicine = q.range(of: #"(?i)\b(pills?|meds?|medicines?|medication|tablets?|capsules?|dose|insulin|vitamins?)\b"#, options: .regularExpression) != nil
             let hits = BuilderView.meaningHits(q, flows: flows).filter { h in
-                h.kind == .tool ? ReadyNow.fits(tool: h.id, kinds: named)
+                // A reminder only ever offers Medicine reminders (for a medicine); anything else is set by the arrow.
+                if reminder { return medicine && h.kind == .tool && h.id == "medreminder" }
+                return h.kind == .tool ? ReadyNow.fits(tool: h.id, kinds: named)
                     : ReadyNow.fits(start: flows.first { $0.id == h.id }?.steps.first?.block.takes, kinds: named)
             }.prefix(4)
             if !hits.isEmpty {
