@@ -245,6 +245,7 @@ struct Tool: Identifiable {
     Tool(id: "parksign",   name: "Can I Park Here?", blurb: "Snap a parking sign: yes, no, or until when", icon: "parkingsign.circle.fill", page: 9, asset: "tool_parksign", keywords: ["parking sign","can i park here","can i park","parking rules","no parking","street cleaning","tow away","parking ticket","permit parking","2 hour parking","parking limit"]),
     Tool(id: "billsplit",  name: "Split the Bill",   blurb: "Snap the receipt, see what each person owes", icon: "person.2.fill", page: 10, asset: "tool_billsplit", keywords: ["split the bill","split bill","who owes what","restaurant bill","dinner bill","split a receipt","divide the bill","split check","tip","share the cost"]),
     Tool(id: "accident",   name: "Car Accident Kit", blurb: "What to do, their details, photos and a report", icon: "car.side.rear.and.collision.and.car.side.front", page: 10, asset: "tool_accident", keywords: ["car accident","accident","crash","fender bender","collision","insurance claim","other driver","exchange details","accident report","hit my car","car crash"]),
+    Tool(id: "inventory",  name: "Home Inventory",   blurb: "What you own, with photos and values, for insurance", icon: "house.fill", page: 10, asset: "tool_inventory", keywords: ["home inventory","inventory","insurance","what i own","belongings","contents insurance","renters insurance","home insurance claim","list my stuff","valuables","serial numbers"]),
     Tool(id: "measure",    name: "Measure",          blurb: "Measure a room with your camera",   icon: "ruler.fill",                          page: 3, asset: "tool_measure", keywords: ["measure","tape","ruler","distance","height","area","room","ar","lidar","length","how tall","how far"]),
     Tool(id: "gpsdash",    name: "GPS Dashboard",    blurb: "Speedometer and parking alerts",     icon: "speedometer",                         page: 3, asset: "tool_gpsdash", keywords: ["speed","speedometer","gps","heading","altitude","hud","trip","drive","bike","mph","kph","dashboard","park","parking","parked","park here","my car","find my car","where did i park","where is my car","parking spot","parking meter","meter"]),
     Tool(id: "audiolab",   name: "Audio Lab",        blurb: "Tune an instrument, test speakers",        icon: "waveform",                            page: 3, asset: "tool_audiolab", keywords: ["tuner","guitar","pitch","tone","frequency","generator","speaker","test","earbuds","left right","water","eject","sound"]),
@@ -458,6 +459,7 @@ struct ToolDestination: View {
         case "parksign": ParkSignView()
         case "billsplit": BillSplitView()
         case "accident": AccidentKitView()
+        case "inventory": HomeInventoryView()
         case "contacts": ContactsView()
         case "magnify": MagnifierView()
         // ── Page 3 ──

@@ -73768,5 +73768,235 @@
   "ja": "報告書を作れませんでした。もう一度。",
   "pt": "Não foi possível fazer o relatório. Tente de novo.",
   "zh": "无法生成报告，请重试。"
+ },
+ "Home Inventory": {
+  "de": "Hausrat-Liste",
+  "es": "Inventario del hogar",
+  "fr": "Inventaire de la maison",
+  "hi": "घर की सूची",
+  "it": "Inventario di casa",
+  "ja": "家財リスト",
+  "pt": "Inventário da casa",
+  "zh": "家庭物品清单"
+ },
+ "What you own, with photos and values, ready for insurance": {
+  "de": "Was du besitzt, mit Fotos und Werten, bereit für die Versicherung",
+  "es": "Lo que tienes, con fotos y valores, listo para el seguro",
+  "fr": "Ce que tu possèdes, avec photos et valeurs, prêt pour l'assurance",
+  "hi": "आपका सामान, फ़ोटो और कीमत के साथ, बीमा के लिए तैयार",
+  "it": "Ciò che possiedi, con foto e valori, pronto per l'assicurazione",
+  "ja": "持ち物を写真と金額つきで。保険にすぐ使える",
+  "pt": "O que você tem, com fotos e valores, pronto para o seguro",
+  "zh": "你的物品，含照片和价值，随时用于保险"
+ },
+ "What you own, with photos and values, for insurance": {
+  "de": "Was du besitzt, mit Fotos und Werten, für die Versicherung",
+  "es": "Lo que tienes, con fotos y valores, para el seguro",
+  "fr": "Ce que tu possèdes, photos et valeurs, pour l'assurance",
+  "hi": "आपका सामान, फ़ोटो और कीमत के साथ, बीमा के लिए",
+  "it": "Ciò che possiedi, con foto e valori, per l'assicurazione",
+  "ja": "持ち物を写真と金額で。保険用",
+  "pt": "O que você tem, com fotos e valores, para o seguro",
+  "zh": "物品照片与价值，用于保险"
+ },
+ "List what you own": {
+  "de": "Besitz auflisten",
+  "es": "Haz una lista de lo que tienes",
+  "fr": "Liste ce que tu possèdes",
+  "hi": "अपने सामान की सूची",
+  "it": "Elenca ciò che possiedi",
+  "ja": "持ち物をリスト化",
+  "pt": "Liste o que você tem",
+  "zh": "列出你的物品"
+ },
+ "Pick a room, then photograph each thing worth listing.": {
+  "de": "Wähle einen Raum und fotografiere alles, was auf die Liste soll.",
+  "es": "Elige una habitación y fotografía cada cosa que valga la pena.",
+  "fr": "Choisis une pièce, puis photographie chaque objet à lister.",
+  "hi": "एक कमरा चुनें, फिर सूची लायक हर चीज़ की फ़ोटो लें।",
+  "it": "Scegli una stanza, poi fotografa ogni oggetto da elencare.",
+  "ja": "部屋を選び、記録したい物を撮影。",
+  "pt": "Escolha um cômodo e fotografe cada coisa que vale listar.",
+  "zh": "选一个房间，拍下每件值得记录的东西。"
+ },
+ "Tenzy names it; add what it's worth and the serial number if you have it.": {
+  "de": "Tenzy benennt es; füge Wert und Seriennummer hinzu, falls vorhanden.",
+  "es": "Tenzy le pone nombre; añade su valor y el número de serie si lo tienes.",
+  "fr": "Tenzy le nomme ; ajoute sa valeur et le numéro de série si tu l'as.",
+  "hi": "Tenzy उसका नाम बताता है; कीमत और सीरियल नंबर जोड़ें अगर हो।",
+  "it": "Tenzy gli dà un nome; aggiungi valore e numero di serie se li hai.",
+  "ja": "Tenzyが名前をつけます。金額とシリアル番号があれば追加。",
+  "pt": "O Tenzy dá o nome; adicione o valor e o número de série se tiver.",
+  "zh": "Tenzy 自动命名；可补充价值和序列号。"
+ },
+ "Export one PDF for your insurer, or keep it for the day you need it.": {
+  "de": "Exportiere ein PDF für die Versicherung oder bewahre es für den Ernstfall auf.",
+  "es": "Exporta un PDF para tu aseguradora o guárdalo para cuando lo necesites.",
+  "fr": "Exporte un PDF pour ton assureur, ou garde-le pour le jour où tu en auras besoin.",
+  "hi": "बीमा के लिए एक PDF निकालें, या ज़रूरत के दिन के लिए रखें।",
+  "it": "Esporta un PDF per l'assicurazione, o tienilo per quando servirà.",
+  "ja": "保険会社用にPDFを出力、または必要な日まで保管。",
+  "pt": "Exporte um PDF para a seguradora ou guarde para quando precisar.",
+  "zh": "导出一份 PDF 给保险公司，或留着备用。"
+ },
+ "rooms": {
+  "de": "Räume",
+  "es": "habitaciones",
+  "fr": "pièces",
+  "hi": "कमरे",
+  "it": "stanze",
+  "ja": "部屋",
+  "pt": "cômodos",
+  "zh": "个房间"
+ },
+ "Office": {
+  "de": "Büro",
+  "es": "Oficina",
+  "fr": "Bureau",
+  "hi": "ऑफ़िस",
+  "it": "Ufficio",
+  "ja": "書斎",
+  "pt": "Escritório",
+  "zh": "书房"
+ },
+ "Garage": {
+  "de": "Garage",
+  "es": "Garaje",
+  "fr": "Garage",
+  "hi": "गैराज",
+  "it": "Garage",
+  "ja": "ガレージ",
+  "pt": "Garagem",
+  "zh": "车库"
+ },
+ "Naming what's in your photos…": {
+  "de": "Benenne, was auf deinen Fotos ist …",
+  "es": "Nombrando lo que hay en tus fotos…",
+  "fr": "Je nomme ce qu'il y a sur tes photos…",
+  "hi": "आपकी फ़ोटो में क्या है, नाम दे रहे हैं…",
+  "it": "Do un nome a ciò che c'è nelle foto…",
+  "ja": "写真の中身を判別中…",
+  "pt": "Identificando o que há nas suas fotos…",
+  "zh": "正在识别照片里的物品…"
+ },
+ "Nothing in this room yet.": {
+  "de": "Noch nichts in diesem Raum.",
+  "es": "Aún no hay nada en esta habitación.",
+  "fr": "Rien dans cette pièce pour l'instant.",
+  "hi": "इस कमरे में अभी कुछ नहीं।",
+  "it": "Ancora niente in questa stanza.",
+  "ja": "この部屋はまだ空です。",
+  "pt": "Nada neste cômodo ainda.",
+  "zh": "这个房间还没有东西。"
+ },
+ "Add a value": {
+  "de": "Wert hinzufügen",
+  "es": "Añadir valor",
+  "fr": "Ajouter une valeur",
+  "hi": "कीमत जोड़ें",
+  "it": "Aggiungi valore",
+  "ja": "金額を追加",
+  "pt": "Adicionar valor",
+  "zh": "添加价值"
+ },
+ "Make the insurance PDF": {
+  "de": "Versicherungs-PDF erstellen",
+  "es": "Crear el PDF para el seguro",
+  "fr": "Créer le PDF pour l'assurance",
+  "hi": "बीमा PDF बनाएँ",
+  "it": "Crea il PDF per l'assicurazione",
+  "ja": "保険用PDFを作る",
+  "pt": "Fazer o PDF do seguro",
+  "zh": "生成保险 PDF"
+ },
+ "Share or save the PDF": {
+  "de": "PDF teilen oder sichern",
+  "es": "Compartir o guardar el PDF",
+  "fr": "Partager ou enregistrer le PDF",
+  "hi": "PDF शेयर या सेव करें",
+  "it": "Condividi o salva il PDF",
+  "ja": "PDFを共有・保存",
+  "pt": "Compartilhar ou salvar o PDF",
+  "zh": "分享或保存 PDF"
+ },
+ "Kept on your phone in Tenzy, not in your camera roll. Export a copy now and then and keep it somewhere safe, like iCloud Drive.": {
+  "de": "Auf deinem Handy in Tenzy gespeichert, nicht in deinen Fotos. Exportiere ab und zu eine Kopie und bewahre sie sicher auf, z. B. in iCloud Drive.",
+  "es": "Se guarda en tu teléfono en Tenzy, no en tu carrete. Exporta una copia de vez en cuando y guárdala en un lugar seguro, como iCloud Drive.",
+  "fr": "Gardé sur ton téléphone dans Tenzy, pas dans ta pellicule. Exporte une copie de temps en temps et garde-la en lieu sûr, comme iCloud Drive.",
+  "hi": "आपके फ़ोन पर Tenzy में रखा जाता है, कैमरा रोल में नहीं। समय-समय पर एक कॉपी निकालें और iCloud Drive जैसी सुरक्षित जगह रखें।",
+  "it": "Salvato sul telefono in Tenzy, non nel rullino. Ogni tanto esportane una copia e tienila al sicuro, ad esempio su iCloud Drive.",
+  "ja": "カメラロールではなくTenzy内に保存。ときどきコピーを書き出し、iCloud Driveなど安全な場所に保管を。",
+  "pt": "Fica no seu celular, no Tenzy, não no rolo da câmera. De vez em quando exporte uma cópia e guarde num lugar seguro, como o iCloud Drive.",
+  "zh": "保存在手机的 Tenzy 里，不在相册。请不时导出一份，放到 iCloud 云盘等安全的地方。"
+ },
+ "Something": {
+  "de": "Etwas",
+  "es": "Algo",
+  "fr": "Quelque chose",
+  "hi": "कुछ",
+  "it": "Qualcosa",
+  "ja": "何か",
+  "pt": "Algo",
+  "zh": "某物"
+ },
+ "What it's worth": {
+  "de": "Was es wert ist",
+  "es": "Cuánto vale",
+  "fr": "Ce que ça vaut",
+  "hi": "इसकी कीमत",
+  "it": "Quanto vale",
+  "ja": "価値",
+  "pt": "Quanto vale",
+  "zh": "价值"
+ },
+ "Serial number (optional)": {
+  "de": "Seriennummer (optional)",
+  "es": "Número de serie (opcional)",
+  "fr": "Numéro de série (facultatif)",
+  "hi": "सीरियल नंबर (वैकल्पिक)",
+  "it": "Numero di serie (facoltativo)",
+  "ja": "シリアル番号（任意）",
+  "pt": "Número de série (opcional)",
+  "zh": "序列号（可选）"
+ },
+ "Take it off the list": {
+  "de": "Von der Liste nehmen",
+  "es": "Quitar de la lista",
+  "fr": "Retirer de la liste",
+  "hi": "सूची से हटाएँ",
+  "it": "Togli dall'elenco",
+  "ja": "リストから外す",
+  "pt": "Tirar da lista",
+  "zh": "从清单移除"
+ },
+ "Home inventory": {
+  "de": "Hausrat-Liste",
+  "es": "Inventario del hogar",
+  "fr": "Inventaire de la maison",
+  "hi": "घर की सूची",
+  "it": "Inventario di casa",
+  "ja": "家財リスト",
+  "pt": "Inventário da casa",
+  "zh": "家庭物品清单"
+ },
+ "Serial": {
+  "de": "Seriennummer",
+  "es": "N.º de serie",
+  "fr": "N° de série",
+  "hi": "सीरियल",
+  "it": "Seriale",
+  "ja": "シリアル",
+  "pt": "Série",
+  "zh": "序列号"
+ },
+ "Added": {
+  "de": "Hinzugefügt",
+  "es": "Añadido",
+  "fr": "Ajouté",
+  "hi": "जोड़ा गया",
+  "it": "Aggiunto",
+  "ja": "追加日",
+  "pt": "Adicionado",
+  "zh": "添加于"
  }
 }

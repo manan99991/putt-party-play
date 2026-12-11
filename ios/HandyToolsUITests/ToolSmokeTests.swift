@@ -18,7 +18,7 @@ final class ToolSmokeTests: XCTestCase {
         "audiolab", "rest", "seeread", "colorvision", "fileviewer", "pricecheck", "vault", "speechnotes",
         "audiostudio", "post", "invoice", "mileage", "pricelist", "funny", "beatreel", "trailer",
         // Older screens still reachable from other tools and links.
-        "magnify", "shareready", "lens", "livecaptions", "describe", "meme", "scenes", "findphone", "fixit", "subfinder", "parksign", "billsplit", "accident",
+        "magnify", "shareready", "lens", "livecaptions", "describe", "meme", "scenes", "findphone", "fixit", "subfinder", "parksign", "billsplit", "accident", "inventory",
     ]
 
     override func setUp() { continueAfterFailure = true }
