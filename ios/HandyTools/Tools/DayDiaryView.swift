@@ -33,7 +33,7 @@ struct DayDiaryView: View {
     var body: some View {
         ToolPage(title: "Mood Diary", subtitle: "How did today go? One tap saves it — then say why if you like. Private, locked, only on your phone.", working: saving) {
             VStack(spacing: HandySpacing.s16) {
-                Text(Date().formatted(date: .complete, time: .omitted)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                Text(DayDiary.diaryDay().formatted(date: .complete, time: .omitted)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 if let r = recordingMood { recordingCard(r) } else if let m = askWhy { followUp(m) } else { moodButton }
                 if let t = thanks {
                     Label { Text(L(t)).font(HandyFont.body) } icon: { Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.green) }
@@ -56,7 +56,7 @@ struct DayDiaryView: View {
             .padding(.vertical, HandySpacing.s12)
         }
         .onAppear {
-            today = DiaryStore.shared.day(DayDiary.key(Date()))
+            today = DiaryStore.shared.day(DayDiary.key(DayDiary.diaryDay()))
             // From the notification: if the day's answer is in, start recording for it; otherwise ask Good or Bad first.
             if recordNow, recordingMood == nil, let m = today?.mood { startRecording(m) }
         }

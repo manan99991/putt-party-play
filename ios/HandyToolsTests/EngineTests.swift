@@ -2846,6 +2846,11 @@ final class EngineTests: XCTestCase {
         XCTAssertNil(String(data: raw, encoding: .utf8)?.range(of: "Lunch with Sam"), "never stored as plain text")
         XCTAssertEqual(DayDiary.tally([saved]).good, 1)
         XCTAssertTrue(DayDiary.message(for: .good).contains("tomorrow")); XCTAssertTrue(DayDiary.message(for: .bad).contains("tomorrow"))
+        // 11 Dec: at 12:52 AM the mood is still about the day before.
+        let late = try XCTUnwrap(Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 11, hour: 0, minute: 52)))
+        XCTAssertEqual(DayDiary.key(DayDiary.diaryDay(late)), "2026-12-10")
+        let morning = try XCTUnwrap(Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 11, hour: 9)))
+        XCTAssertEqual(DayDiary.key(DayDiary.diaryDay(morning)), "2026-12-11")
     }
 
     func testSmartAlertsFireOnlyWhenTrueAndOnceADay() {

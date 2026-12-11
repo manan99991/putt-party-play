@@ -29,6 +29,12 @@ enum DayDiary {
 
     // MARK: - Calendar keys (pure)
 
+    /// The day a mood belongs to: before 4 in the morning it's still last night (11 Dec, Manan's iPhone at 12:52 AM:
+    /// the diary asked about Friday, a day that had barely started). Pure.
+    static func diaryDay(_ now: Date = Date(), cal: Calendar = .current) -> Date {
+        cal.component(.hour, from: now) < 4 ? (cal.date(byAdding: .day, value: -1, to: now) ?? now) : now
+    }
+
     static func key(_ d: Date, cal: Calendar = .current) -> String {
         let c = cal.dateComponents([.year, .month, .day], from: d)
         return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
@@ -213,7 +219,7 @@ final class DiaryStore {
     /// One tap: today's mood (the latest tap wins). Returns the saved day.
     @discardableResult
     func log(_ mood: DayDiary.Mood, at date: Date = Date(), note: DayDiary.Note? = nil) -> DayDiary.Day? {
-        let k = DayDiary.key(date)
+        let k = DayDiary.key(DayDiary.diaryDay(date))
         var d = day(k) ?? DayDiary.Day(key: k, mood: mood, updated: date)
         d.mood = mood; d.updated = date
         if let note { d.notes.append(note) }
