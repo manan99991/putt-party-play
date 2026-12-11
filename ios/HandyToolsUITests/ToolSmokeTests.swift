@@ -28,6 +28,7 @@ final class ToolSmokeTests: XCTestCase {
     private func open(_ range: Range<Int>) {
         let ids = Array(Self.toolIDs[min(range.lowerBound, Self.toolIDs.count)..<min(range.upperBound, Self.toolIDs.count)])
         for id in ids { XCTContext.runActivity(named: "SMOKE \(id)") { _ in
+            print("SMOKE| \(id) opening at \(Date())")   // in the CI log, so a failure names its tool
             let app = XCUIApplication.tenzy()
             app.launchArguments = ["-route", id, "-uitest"]
             app.launch()
