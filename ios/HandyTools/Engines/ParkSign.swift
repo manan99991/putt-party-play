@@ -206,7 +206,12 @@ enum ParkSign {
             if cut == nil || nextBan < cut! { cut = nextBan }
         }
         if let c = cut {
-            let why = limit.map { "Up to \($0 % 60 == 0 ? "\($0 / 60) hour\($0 == 60 ? "" : "s")" : "\($0) minutes")" } ?? "Until a restriction starts"
+            var why = "Until a restriction starts"
+            if let m = limit {
+                if m % 60 != 0 { why = "Up to \(m) minutes" }
+                else if m == 60 { why = "Up to 1 hour" }
+                else { why = "Up to \(m / 60) hours" }
+            }
             return Answer(verdict: .yesUntil(c), headline: "Yes, until " + clock(at: c, cal: cal), detail: why + ".", limitMinutes: limit, rules: rs)
         }
         return Answer(verdict: .yes, headline: "Yes, you can park", detail: "None of these rules apply right now.", rules: rs)

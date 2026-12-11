@@ -298,7 +298,10 @@ enum FixIt {
         Only if none fits, write a short title, a one-sentence meaning and up to five safe, practical steps. Never guess \
         about brakes, gas, electrics or anything dangerous: say to stop and call a professional.
         """)
-        let ask = (hint.map { "It's a \($0.title.lowercased()). " } ?? "") + (text.isEmpty ? "What is the problem in this photo?" : "What is the problem in this photo? Text the camera read: \(text.prefix(600))")
+        var ask: String = ""
+        if let h = hint { ask = "It's a " + h.title.lowercased() + ". " }
+        ask += "What is the problem in this photo?"
+        if !text.isEmpty { ask += " Text the camera read: " + String(text.prefix(600)) }
         do {
             let out = try await withThrowingTaskGroup(of: AIRead?.self) { g in
                 g.addTask { try await session.respond(generating: AIRead.self, options: GenerationOptions(samplingMode: .greedy)) { ask; Attachment(cg) }.content }
