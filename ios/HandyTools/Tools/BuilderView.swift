@@ -1017,7 +1017,7 @@ struct BuilderView: View {
         // One Home, never several drawn copies (4 Dec: ViewThatFits kept a hidden copy of every size, so a tap or the
         // keyboard could land on a copy that isn't on screen, and the say-it box lost focus when the keyboard switched sizes).
         return FitSteps(steps: [(1.1, false), (1.0, false), (0.94, false), (0.88, false), (0.82, false), (0.88, true), (0.8, true)],
-                        minScale: 0.7, resetKey: "\(ask.isEmpty)|\(shownCards.count)|\(builtIn != nil)|\(note ?? "")|\(canDictate)") { k, compact in
+                        minScale: 0.7, resetKey: "\(ask.isEmpty)|\(shownCards.count)|\(builtIn != nil)|\(note ?? "")|\(canDictate)|\(quickAnswer != nil)") { k, compact in
             pad(AnyView(homeFace(k, compact: compact)))
         }
         .frame(maxHeight: .infinity, alignment: .top)
@@ -1038,6 +1038,7 @@ struct BuilderView: View {
     private func homeFace(_ k: CGFloat = 1, compact: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: (shortScreen ? 12 : 16) * k) {
             brandHero(k)
+            if let qa = quickAnswer { quickAnswerCard(qa) }
             readyNow
             if let b = builtIn { builtInCard(b) }
             if let r = setReminder { reminderCard(r) }
@@ -1541,6 +1542,7 @@ struct BuilderView: View {
             VStack(alignment: .leading, spacing: HandySpacing.s8) {
                 SectionLabel(text: "Or just say it", icon: "sparkles")
                 hero
+                if let qa = quickAnswer { quickAnswerCard(qa) }
                 if let b = builtIn { builtInCard(b) }
                 if let r = setReminder { reminderCard(r) }
                 if let note { Text(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
@@ -1952,6 +1954,28 @@ struct BuilderView: View {
     }
 
     /// "Tenzy already has this": the full tool first, building a custom one second.
+    /// A sum, a tip or a conversion typed in the ask box, answered right there (10 Dec deep pass: "how many ml in
+    /// 3 cups" only listed tools).
+    private var quickAnswer: QuickAnswer.Answer? { ask.isEmpty ? nil : QuickAnswer.answer(askSettled) }
+    private func quickAnswerCard(_ a: QuickAnswer.Answer) -> some View {
+        HStack(alignment: .center, spacing: HandySpacing.s12) {
+            Image(systemName: "equal.circle.fill").font(.system(size: 26)).foregroundStyle(HandyColor.accent)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(a.line).font(.system(size: 20, weight: .bold)).foregroundStyle(HandyColor.textPrimary).textSelection(.enabled)
+                    .lineLimit(2).minimumScaleFactor(0.7)
+                if let d = a.detail { Text(d).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            }
+            Spacer(minLength: 0)
+            Button { Copier.copy(a.line) } label: {
+                Image(systemName: "doc.on.doc").frame(width: 44, height: 44)
+            }.buttonStyle(.plain).foregroundStyle(HandyColor.accent).accessibilityLabel(L("Copy"))
+        }
+        .padding(HandySpacing.s12)
+        .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(HandyColor.accent.opacity(0.4), lineWidth: 1))
+        .accessibilityIdentifier("home-quick-answer")
+    }
+
     private func builtInCard(_ b: PlanCheck.BuiltIn) -> some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             Label(L("Tenzy already has a tool for this"), systemImage: "checkmark.seal.fill").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.accent)

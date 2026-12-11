@@ -66218,5 +66218,35 @@
   "ja": "同じ動画で、みんながおもしろい声に。リス、ロボット、巨人など。",
   "pt": "O mesmo vídeo com todo mundo falando com voz engraçada — esquilo, robô, gigante e mais.",
   "zh": "同一段视频，所有人都变成搞笑声音——花栗鼠、机器人、巨人等等。"
+ },
+ "Tip %@ · total %@": {
+  "de": "Trinkgeld %@ · gesamt %@",
+  "es": "Propina %@ · total %@",
+  "fr": "Pourboire %@ · total %@",
+  "hi": "टिप %@ · कुल %@",
+  "it": "Mancia %@ · totale %@",
+  "ja": "チップ %@・合計 %@",
+  "pt": "Gorjeta %@ · total %@",
+  "zh": "小费 %@ · 合计 %@"
+ },
+ "%@%% of %@": {
+  "de": "%@ %% von %@",
+  "es": "%@ %% de %@",
+  "fr": "%@ %% de %@",
+  "hi": "%2$@ का %1$@%%",
+  "it": "%@%% di %@",
+  "ja": "%2$@の%1$@%%",
+  "pt": "%@%% de %@",
+  "zh": "%2$@ 的 %1$@%%"
+ },
+ "%@%% off %@ — you save %@": {
+  "de": "%@ %% Rabatt auf %@ – du sparst %@",
+  "es": "%@ %% de descuento sobre %@: ahorras %@",
+  "fr": "%@ %% de remise sur %@ — vous économisez %@",
+  "hi": "%2$@ पर %1$@%% छूट — आप %3$@ बचाते हैं",
+  "it": "%@%% di sconto su %@: risparmi %@",
+  "ja": "%2$@から%1$@%%引き、%3$@お得",
+  "pt": "%@%% de desconto em %@ — você economiza %@",
+  "zh": "%2$@ 减 %1$@%%，省 %3$@"
  }
 }
