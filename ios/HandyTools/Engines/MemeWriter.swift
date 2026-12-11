@@ -8,27 +8,66 @@ import FoundationModels
 enum MemeWriter {
     struct Lines: Equatable, Hashable { var top: String; var bottom: String }
 
+    @Generable struct AIMeme {
+        @Guide(description: "The set-up line, at most 8 words, about what is in the photo") var top: String
+        @Guide(description: "The punchline, at most 8 words") var bottom: String
+    }
+    @Generable struct AIMemes {
+        @Guide(description: "Three very different memes about this photo", .count(3)) var memes: [AIMeme]
+    }
+
+    /// A line the model copied from the instructions instead of writing ("TOP | BOTTOM" — 10 Dec, Manan's iPhone).
+    static func isPlaceholder(_ l: Lines) -> Bool {
+        let t = l.top.trimmingCharacters(in: .punctuationCharacters.union(.whitespaces)), b = l.bottom.trimmingCharacters(in: .punctuationCharacters.union(.whitespaces))
+        return ["TOP", "TOP LINE", "SET-UP", "SETUP"].contains(t) || ["BOTTOM", "BOTTOM LINE", "PUNCHLINE"].contains(b) || t == b
+    }
+
     static func suggest(for photo: UIImage?) async -> [Lines] {
         let things = await labels(photo)
         if case .available = SystemLanguageModel.default.availability {
             let s = LanguageModelSession(instructions: """
-                You write internet memes: a short TOP line that sets up and a short BOTTOM line that lands the joke, in \
-                classic meme style (all caps feel, relatable, absurd). Clean: no swearing, nothing sexual, nothing about \
-                anyone's looks, weight, race or religion. Each line at most 8 words. Give three very different ones, one \
-                per line, written exactly as TOP | BOTTOM.
+                You write internet memes for a photo: a short set-up line on top and a short punchline at the bottom, in \
+                classic meme style (relatable, absurd, about what is actually in the photo). Clean: no swearing, nothing \
+                sexual, nothing about anyone's looks, weight, race or religion. Each line at most 8 words.
+                Example for a photo of a sleepy cat: top "ME AT 9 AM MEETINGS", bottom "TECHNICALLY PRESENT".
                 """)
             let topic = things.isEmpty ? "an everyday photo" : "a photo showing \(things.joined(separator: ", "))"
-            if let r = try? await s.respond(to: "Three memes for \(topic).", options: GenerationOptions(temperature: 1.0)) {
-                let lines = r.content.split(separator: "\n").compactMap { row -> Lines? in
-                    let parts = row.split(separator: "|", maxSplits: 1).map { $0.trimmingCharacters(in: .whitespaces.union(.init(charactersIn: "-•*0123456789.\"")))}
-                    guard parts.count == 2, !parts[0].isEmpty, !parts[1].isEmpty else { return nil }
-                    return Lines(top: parts[0].uppercased(), bottom: parts[1].uppercased())
-                }
+            if let r = try? await s.respond(to: "Write three memes for \(topic).", generating: AIMemes.self, options: GenerationOptions(temperature: 0.9)) {
+                let lines = r.content.memes.map { Lines(top: $0.top.uppercased(), bottom: $0.bottom.uppercased()) }
+                    .filter { !$0.top.isEmpty && !$0.bottom.isEmpty && !isPlaceholder($0) }
                 if lines.count >= 2 { return Array(lines.prefix(3)) }
             }
         }
-        return Array(canned.shuffled().prefix(3))
+        return Array(cannedFor(things).shuffled().prefix(3))
     }
+
+    /// Ready-written memes that fit what's in the photo, when the on-phone model can't write any.
+    static func cannedFor(_ things: [String]) -> [Lines] {
+        let t = things.joined(separator: " ").lowercased()
+        if ["food", "dish", "meal", "seafood", "pasta", "pizza", "cake", "dessert", "bread", "soup", "salad", "burger"].contains(where: { t.contains($0) }) { return food }
+        if ["dog", "cat", "pet", "puppy", "kitten", "animal"].contains(where: { t.contains($0) }) { return pets }
+        if ["beach", "mountain", "sky", "sunset", "ocean", "lake", "forest", "landscape"].contains(where: { t.contains($0) }) { return outdoors }
+        return canned
+    }
+    static let food: [Lines] = [
+        Lines(top: "I'LL JUST HAVE A LITTLE", bottom: "THE LITTLE:"),
+        Lines(top: "MADE IT LOOK LIKE A RESTAURANT", bottom: "TASTES LIKE A TUESDAY"),
+        Lines(top: "ME: I'M ON A DIET", bottom: "ALSO ME: SECONDS PLEASE"),
+        Lines(top: "PHONE EATS FIRST", bottom: "THOSE ARE THE RULES"),
+        Lines(top: "WHEN THE FOOD ARRIVES", bottom: "AND CONVERSATION STOPS"),
+    ]
+    static let pets: [Lines] = [
+        Lines(top: "I DIDN'T DO IT", bottom: "BUT I'D DO IT AGAIN"),
+        Lines(top: "MY BOSS", bottom: "THE ACTUAL BOSS OF THE HOUSE"),
+        Lines(top: "ME WAITING FOR THE WEEKEND", bottom: "LIKE"),
+        Lines(top: "PAYS NO RENT", bottom: "RUNS THE HOUSEHOLD"),
+    ]
+    static let outdoors: [Lines] = [
+        Lines(top: "MY PHONE'S CAMERA", bottom: "DOING ITS ABSOLUTE BEST"),
+        Lines(top: "OUT OF OFFICE", bottom: "AND OUT OF REACH"),
+        Lines(top: "TOOK 47 PHOTOS", bottom: "THIS ONE MADE THE CUT"),
+        Lines(top: "NATURE IS HEALING", bottom: "I AM ALSO HEALING"),
+    ]
 
     static let canned: [Lines] = [
         Lines(top: "ME: I'LL JUST HAVE ONE", bottom: "ALSO ME: ORDERS THE WHOLE MENU"),
@@ -49,7 +88,7 @@ enum MemeWriter {
         return await Task.detached(priority: .userInitiated) {
             let req = VNClassifyImageRequest()
             try? VNImageRequestHandler(cgImage: cg).perform([req])
-            return (req.results ?? []).filter { $0.confidence > 0.3 }.prefix(5).map { $0.identifier.replacingOccurrences(of: "_", with: " ") }
+            return (req.results ?? []).filter { $0.confidence > 0.15 }.prefix(6).map { $0.identifier.replacingOccurrences(of: "_", with: " ") }
         }.value
     }
 }
