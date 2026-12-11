@@ -66248,5 +66248,115 @@
   "ja": "%2$@から%1$@%%引き、%3$@お得",
   "pt": "%@%% de desconto em %@ — você economiza %@",
   "zh": "%2$@ 减 %1$@%%，省 %3$@"
+ },
+ "Everything Tenzy will notify you about": {
+  "de": "Alles, worüber Tenzy dich benachrichtigt",
+  "es": "Todo lo que Tenzy te avisará",
+  "fr": "Tout ce dont Tenzy vous préviendra",
+  "hi": "Tenzy जिन बातों की सूचना देगा",
+  "it": "Tutto ciò di cui Tenzy ti avviserà",
+  "ja": "Tenzyからの通知の一覧",
+  "pt": "Tudo o que o Tenzy vai avisar",
+  "zh": "Tenzy 会提醒你的所有事项"
+ },
+ "%d alerts coming up": {
+  "de": "%d anstehende Hinweise",
+  "es": "%d avisos próximos",
+  "fr": "%d alertes à venir",
+  "hi": "%d आने वाले अलर्ट",
+  "it": "%d avvisi in arrivo",
+  "ja": "今後の通知 %d 件",
+  "pt": "%d alertas a caminho",
+  "zh": "即将到来的提醒 %d 条"
+ },
+ "iPhone holds up to 64 for each app. Tenzy keeps the soonest.": {
+  "de": "iPhone hält bis zu 64 pro App bereit. Tenzy behält die nächsten.",
+  "es": "El iPhone guarda hasta 64 por app. Tenzy conserva los más próximos.",
+  "fr": "L'iPhone en garde jusqu'à 64 par app. Tenzy garde les plus proches.",
+  "hi": "iPhone हर ऐप के लिए 64 तक रखता है। Tenzy सबसे पास वाले रखता है।",
+  "it": "L'iPhone ne conserva fino a 64 per app. Tenzy tiene i più vicini.",
+  "ja": "iPhoneはアプリごとに64件まで保持します。Tenzyは近いものを優先します。",
+  "pt": "O iPhone guarda até 64 por app. O Tenzy mantém os mais próximos.",
+  "zh": "iPhone 每个应用最多保留 64 条，Tenzy 保留最近的。"
+ },
+ "Send a test alert": {
+  "de": "Testhinweis senden",
+  "es": "Enviar un aviso de prueba",
+  "fr": "Envoyer une alerte de test",
+  "hi": "टेस्ट अलर्ट भेजें",
+  "it": "Invia un avviso di prova",
+  "ja": "テスト通知を送る",
+  "pt": "Enviar um alerta de teste",
+  "zh": "发送测试提醒"
+ },
+ "Test sent — it arrives in 5 seconds": {
+  "de": "Test gesendet – kommt in 5 Sekunden",
+  "es": "Prueba enviada: llega en 5 segundos",
+  "fr": "Test envoyé — il arrive dans 5 secondes",
+  "hi": "टेस्ट भेजा — 5 सेकंड में आएगा",
+  "it": "Prova inviata: arriva tra 5 secondi",
+  "ja": "送信しました。5秒後に届きます",
+  "pt": "Teste enviado — chega em 5 segundos",
+  "zh": "已发送测试——5 秒后到达"
+ },
+ "Nothing scheduled. Medicine reminders, bill and warranty dates, and autoruns show up here once you set them.": {
+  "de": "Nichts geplant. Medikamenten-Erinnerungen, Rechnungs- und Garantiedaten und Autoruns erscheinen hier, sobald du sie einrichtest.",
+  "es": "No hay nada programado. Los recordatorios de medicinas, las fechas de facturas y garantías y los autoruns aparecen aquí cuando los configuras.",
+  "fr": "Rien de prévu. Les rappels de médicaments, les dates de factures et de garanties et les autoruns apparaissent ici une fois réglés.",
+  "hi": "कुछ तय नहीं है। दवा के रिमाइंडर, बिल और वारंटी की तारीखें और ऑटोरन सेट करने पर यहाँ दिखेंगे।",
+  "it": "Niente in programma. Promemoria dei farmaci, scadenze di bollette e garanzie e autorun compaiono qui quando li imposti.",
+  "ja": "予定はありません。薬のリマインダー、請求書や保証の期限、オートランを設定するとここに表示されます。",
+  "pt": "Nada agendado. Lembretes de remédios, datas de contas e garantias e autoruns aparecem aqui quando você os definir.",
+  "zh": "暂无安排。设置用药提醒、账单和保修日期以及自动任务后，会显示在这里。"
+ },
+ "When something happens": {
+  "de": "Wenn etwas passiert",
+  "es": "Cuando pase algo",
+  "fr": "Quand quelque chose se produit",
+  "hi": "जब कुछ होगा",
+  "it": "Quando succede qualcosa",
+  "ja": "何かが起きたとき",
+  "pt": "Quando algo acontecer",
+  "zh": "发生某事时"
+ },
+ "Repeats": {
+  "de": "Wiederholt sich",
+  "es": "Se repite",
+  "fr": "Se répète",
+  "hi": "दोहराता है",
+  "it": "Si ripete",
+  "ja": "繰り返し",
+  "pt": "Repete",
+  "zh": "重复"
+ },
+ "Turn off this alert": {
+  "de": "Diesen Hinweis ausschalten",
+  "es": "Desactivar este aviso",
+  "fr": "Désactiver cette alerte",
+  "hi": "यह अलर्ट बंद करें",
+  "it": "Disattiva questo avviso",
+  "ja": "この通知をオフにする",
+  "pt": "Desativar este alerta",
+  "zh": "关闭此提醒"
+ },
+ "Tenzy test alert": {
+  "de": "Tenzy-Testhinweis",
+  "es": "Aviso de prueba de Tenzy",
+  "fr": "Alerte de test Tenzy",
+  "hi": "Tenzy टेस्ट अलर्ट",
+  "it": "Avviso di prova Tenzy",
+  "ja": "Tenzyのテスト通知",
+  "pt": "Alerta de teste do Tenzy",
+  "zh": "Tenzy 测试提醒"
+ },
+ "Alerts reach you. Medicine, bills and autoruns will arrive like this.": {
+  "de": "Hinweise kommen an. Medikamente, Rechnungen und Autoruns erscheinen so.",
+  "es": "Los avisos te llegan. Medicinas, facturas y autoruns llegarán así.",
+  "fr": "Les alertes vous parviennent. Médicaments, factures et autoruns arriveront ainsi.",
+  "hi": "अलर्ट आप तक पहुँचते हैं। दवा, बिल और ऑटोरन ऐसे ही आएँगे।",
+  "it": "Gli avvisi ti arrivano. Farmaci, bollette e autorun arriveranno così.",
+  "ja": "通知は届いています。薬、請求書、オートランもこのように届きます。",
+  "pt": "Os alertas chegam até você. Remédios, contas e autoruns vão chegar assim.",
+  "zh": "提醒可以送达。用药、账单和自动任务都会这样提醒你。"
  }
 }

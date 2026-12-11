@@ -136,6 +136,7 @@ struct SettingsView: View {
     @State private var showPaywall = false
     @State private var showSetup = false
     @State private var showPrivacy = false
+    @State private var showAlerts = false
     @State private var showAbout = false
     @State private var showDiagnostics = false
     @State private var showGuide = false
@@ -299,6 +300,8 @@ struct SettingsView: View {
                     }
 
                     Section(L("Everything stays on your phone. Nothing is collected.")) {
+                        SettingsRow(icon: "bell.badge", title: L("Alerts"), sub: L("Everything Tenzy will notify you about")) { showAlerts = true }
+                            .accessibilityIdentifier("settings-alerts")
                         SettingsRow(icon: "slider.horizontal.3", title: L("Permissions"), sub: L("Camera, mic, location, photos")) { showSetup = true }
                         SettingsRow(icon: "lock", title: L("Privacy"), sub: L("Everything stays on your phone")) { showPrivacy = true }
                     }
@@ -351,6 +354,7 @@ struct SettingsView: View {
         .sheet(isPresented: $showPaywall) { PaywallView().presentationDetents([.large]).presentationDragIndicator(.visible).presentationBackground(HandyColor.surfaceRaised).sheetCloseButton { showPaywall = false } }
         .sheet(isPresented: $showSetup) { SetupView(onDone: { showSetup = false }).sheetCloseButton { showSetup = false } }
         .sheet(isPresented: $showPrivacy) { PrivacyView().sheetCloseButton { showPrivacy = false } }
+        .sheet(isPresented: $showAlerts) { NavigationStack { UpcomingAlertsView() }.sheetCloseButton { showAlerts = false } }
         .sheet(isPresented: $showAbout) { AboutView().sheetCloseButton { showAbout = false } }
         .sheet(isPresented: $showHowTo) { HowToVideosView() }
         .sheet(isPresented: $showGuide) {
@@ -379,7 +383,7 @@ struct SettingsView: View {
 private struct SettingsRow: View {
     /// The drawn picture for each row, by its symbol (4 Dec art set).
     static let art = ["lock": "art-set-privacy", "book": "art-ui-welcome", "play.rectangle.fill": "art-set-help", "envelope": "art-set-feedback",
-                      "star": "art-set-rate", "info.circle": "art-set-about", "ladybug": "art-set-diagnostics"]
+                      "star": "art-set-rate", "info.circle": "art-set-about", "ladybug": "art-set-diagnostics", "bell.badge": "art-set-notifications"]
     let icon: String, title: String, sub: String
     let action: () -> Void
     var body: some View {
