@@ -51,3 +51,8 @@ speed, and what a best-in-class app does that Tenzy doesn't. "Built" = in code o
 | My alerts | screenshots / space | partly | low-space limit stood at 585 GB (typed) | limits capped, reset when silly |
 | Menu Assistant | 92-dish Chinese menu photo | yes — sections, prices, tags, translated | picks named dishes in Chinese; one dish "Translating…" until the AI pass ended; one photo at a time | picks in your language + original, no stray "Translating…", up to six pages |
 | Recently deleted | contacts bin | confusing | "Nothing deleted" above a list of deleted contacts | wording, one-line rows |
+| Photo to Checklist | handwritten sticky-note board | weak | mixed-alphabet misreads kept; AI read ended silently | misreads dropped, honest note when AI can't do better |
+| Mood diary | 12:52 AM | wrong day | asked about Friday just after midnight | before 4 AM counts for the day just ended |
+| Helper sections | Everyday | — | half-empty page under 9 tiles | its ready-made helpers listed |
+| Morning summary | weather | yes | — | — |
+| Medicine reminders | add | yes — Scan the label, From Photos | — | — |
