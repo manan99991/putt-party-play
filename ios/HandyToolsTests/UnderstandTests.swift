@@ -82,4 +82,14 @@ final class UnderstandTests: XCTestCase {
         XCTAssertEqual(store.add(e), 0, "the same board twice doesn't duplicate")
         XCTAssertEqual(PlannerStore(file: file).entries.count, 2, "kept on disk")
     }
+
+    /// 11 Dec, Manan's iPhone: an English sticky-note board came back with "x: реранння п" and "나의 w가" — handwriting
+    /// read as several alphabets at once. Those lines are dropped; real ones stay.
+    func testMixedAlphabetMisreadsAreDropped() {
+        XCTAssertTrue(Understand.isJunk("x: реранння п"))
+        XCTAssertTrue(Understand.isJunk("나의 w가"))
+        XCTAssertFalse(Understand.isJunk("call our"))
+        XCTAssertFalse(Understand.isJunk("Купить молоко"), "a Russian line on its own is real")
+        XCTAssertFalse(Understand.isJunk("MTC w/ Tyson"))
+    }
 }

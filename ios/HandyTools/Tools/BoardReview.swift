@@ -12,6 +12,8 @@ struct BoardReview: View {
     @State private var quickStart = Date()
     @State private var aiStart: Date?
     @State private var aiNote: String?
+    /// The careful read was tried and gave nothing better (it used to just vanish, leaving the rough first read unexplained).
+    @State private var aiMissed = false
     @State private var aiOffer: Understand.Board?
     @State private var status: String?
     @State private var bad = false
@@ -36,6 +38,10 @@ struct BoardReview: View {
                     }
                     .cardStyle(padding: HandySpacing.s12)
                     .accessibilityIdentifier("board-ai-coming")
+                }
+                if aiMissed {
+                    Label(L("The AI couldn't read this handwriting any better. Tap any item to fix it, or try a straighter, closer photo."), systemImage: "exclamationmark.circle")
+                        .font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true)
                 }
                 if let n = aiNote {
                     Label(L(n), systemImage: "checkmark.seal.fill").font(HandyFont.caption).foregroundStyle(HandyColor.success)
@@ -80,7 +86,7 @@ struct BoardReview: View {
         let better = await ai
         if let s = aiStart { WorkClock.record("board.ai", seconds: Date().timeIntervalSince(s)) }
         improving = false
-        guard let better else { return }
+        guard let better else { if aiStart != nil { aiMissed = true }; return }
         if board == rules { withAnimation { board = better }; aiNote = "Updated with the AI read — check anything handwritten." }
         else { aiOffer = better }
     }

@@ -71278,5 +71278,15 @@
   "ja": "ワンタップで完成",
   "pt": "Prontos, com um toque",
   "zh": "现成的，一点就好"
+ },
+ "The AI couldn't read this handwriting any better. Tap any item to fix it, or try a straighter, closer photo.": {
+  "de": "Die KI konnte diese Handschrift nicht besser lesen. Tippe auf einen Eintrag, um ihn zu korrigieren, oder versuch ein geraderes, näheres Foto.",
+  "es": "La IA no pudo leer mejor esta letra. Toca cualquier elemento para corregirlo o prueba con una foto más recta y cercana.",
+  "fr": "L'IA n'a pas pu mieux lire cette écriture. Touchez un élément pour le corriger, ou essayez une photo plus droite et plus proche.",
+  "hi": "AI इस लिखावट को बेहतर नहीं पढ़ सका। किसी भी आइटम को ठीक करने के लिए टैप करें, या सीधी और पास से ली गई फ़ोटो आज़माएँ।",
+  "it": "L'IA non è riuscita a leggere meglio questa scrittura. Tocca una voce per correggerla o prova una foto più dritta e ravvicinata.",
+  "ja": "AIでもこの手書きはこれ以上読めませんでした。項目をタップして直すか、まっすぐ近くで撮り直してください。",
+  "pt": "A IA não conseguiu ler melhor esta letra. Toque em qualquer item para corrigir ou tente uma foto mais reta e de perto.",
+  "zh": "AI 也无法更好地识别这段手写。点任意一项来修改，或换一张更正、更近的照片。"
  }
 }

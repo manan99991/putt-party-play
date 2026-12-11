@@ -123,6 +123,10 @@ enum Understand {
         if t.count < 2 { return dayNumber(t) == nil }      // a lone "7" is a calendar day, not noise
         let letters = t.unicodeScalars.filter { CharacterSet.alphanumerics.contains($0) }.count
         if Double(letters) / Double(t.unicodeScalars.count) < 0.4 { return true }
+        // Handwriting misread as several alphabets at once ("x: реранння п", "나의 w가" from an English sticky-note board,
+        // 11 Dec on Manan's iPhone): Latin mixed with Cyrillic or Hangul in one line is never what was written.
+        if t.range(of: "[A-Za-z]", options: .regularExpression) != nil,
+           t.range(of: "[\\p{Cyrillic}\\p{Hangul}]", options: .regularExpression) != nil { return true }
         let low = t.lowercased()
         return ["shutterstock", "www.nipic", "expo", "quartet"].contains { low.contains($0) }
     }
