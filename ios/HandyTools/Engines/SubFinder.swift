@@ -112,9 +112,10 @@ enum SubFinder {
         s = s.replacingOccurrences(of: #"\b\d{1,2}[/-]\d{1,2}([/-]\d{2,4})?\b"#, with: " ", options: .regularExpression)
         s = s.replacingOccurrences(of: #"\b(POS|PURCHASE|DEBIT|CARD|RECURRING|PAYMENT|ACH|ONLINE|WWW|COM|INC|LLC)\b"#, with: " ", options: .regularExpression)
         s = s.replacingOccurrences(of: #"[^A-Z0-9+& ]"#, with: " ", options: .regularExpression)
-        let words = s.split(separator: " ").filter { $0.count >= 2 && !$0.allSatisfy(\.isNumber) }
+        let words: [String] = s.split(separator: " ").map(String.init).filter { w in w.count >= 2 && !w.allSatisfy { $0.isNumber } }
         guard !words.isEmpty else { return nil }
-        return words.prefix(3).joined(separator: " ").capitalized
+        let name: String = words.prefix(3).joined(separator: " ")
+        return name.capitalized
     }
 
     /// Every charge line in the text: a known service, or any line with a merchant and an amount.
