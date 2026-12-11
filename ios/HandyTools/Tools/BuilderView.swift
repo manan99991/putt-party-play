@@ -542,6 +542,12 @@ struct BuilderView: View {
     private var shownCards: [ForYou.Card] { (Launch.screenshots || builtIn != nil) ? [] : Array(forYou.prefix(shortScreen ? 1 : ForYou.maxCards)) }
     /// Tools tab: the category a tile above was tapped for (the page scrolls to it), and the find-a-tool box.
     @State private var findTool = ""
+    /// Ready for you: what Tenzy already noticed in the last two days' photos (a scam screenshot, a receipt, a flyer…).
+    @State private var ready: [ReadyForYou.Item] = []
+    private func loadReady() async {
+        let r = await ReadyForYou.scan()
+        withAnimation(.easeOut(duration: HandyMotion.fast)) { ready = r }
+    }
     private func loadForYou() async {
         let f = await ForYou.gather()
         let c = ForYou.cards(f, hidden: ForYou.hidden, off: ForYou.off)
@@ -1019,15 +1025,16 @@ struct BuilderView: View {
         // One Home, never several drawn copies (4 Dec: ViewThatFits kept a hidden copy of every size, so a tap or the
         // keyboard could land on a copy that isn't on screen, and the say-it box lost focus when the keyboard switched sizes).
         return FitSteps(steps: [(1.1, false), (1.0, false), (0.94, false), (0.88, false), (0.82, false), (0.88, true), (0.8, true)],
-                        minScale: 0.7, resetKey: "\(ask.isEmpty)|\(shownCards.count)|\(builtIn != nil)|\(note ?? "")|\(canDictate)|\(quickAnswer != nil)") { k, compact in
+                        minScale: 0.7, resetKey: "\(ask.isEmpty)|\(shownCards.count)|\(ready.count)|\(builtIn != nil)|\(note ?? "")|\(canDictate)|\(quickAnswer != nil)") { k, compact in
             pad(AnyView(homeFace(k, compact: compact)))
         }
         .frame(maxHeight: .infinity, alignment: .top)
         .id("page-top")
         // Once for Home, not once per size it is drawn at (switching sizes re-ran the load and could bring a dismissed card back).
         .onAppear { refreshClipKind() }
-        .onChange(of: scenePhase) { _, p in if p == .active { refreshClipKind(); Task { await loadForYou() } } }
+        .onChange(of: scenePhase) { _, p in if p == .active { refreshClipKind(); Task { await loadForYou(); await loadReady() } } }
         .task { await loadForYou() }
+        .task { await loadReady() }
         .task(id: askVoice.locale.identifier) {
             let id = askVoice.locale.identifier
             canDictate = await Task.detached(priority: .utility) { SpeechStream.canDictateOnDevice(id) }.value
@@ -1049,12 +1056,58 @@ struct BuilderView: View {
             gettingReadyRow
             // For you now: what today needs from Tenzy (one card, so Home still fits one screen).
             if !shownCards.isEmpty { ForYouCards(cards: Array(shownCards.prefix(1))) { Task { await loadForYou() } } }
+            // Ready for you: one thing Tenzy already prepared from a photo just taken. It takes one idea's place.
+            if let r = ready.first, builtIn == nil { readyCard(r) }
             // 11 Dec, Manan's iPhone: with a For-you card up, the bottom fifth of a tall phone sat empty. Tall phones get
             // one more idea (FitSteps still shrinks Home if it wouldn't fit).
-            tryRow(k, count: compact ? (shownCards.isEmpty ? 2 : 1) : (shownCards.isEmpty ? 3 : (UIScreen.main.bounds.height >= 840 ? 3 : 2)))
+            let ideas = compact ? (shownCards.isEmpty ? 2 : 1) : (shownCards.isEmpty ? 3 : (UIScreen.main.bounds.height >= 840 ? 3 : 2))
+            tryRow(k, count: max(1, ideas - (ready.isEmpty || builtIn != nil ? 0 : 1)))
             NavigationLink(value: "smartruns") { QuietCard(running: autorunsOn) }
                 .task { autorunsOn = await AutorunCount.now() }
                 .buttonStyle(.plain).accessibilityIdentifier("home-autoruns")
+        }
+    }
+
+    /// One thing Tenzy prepared: the photo, what it is, one button that does it, and Not now.
+    private func readyCard(_ r: ReadyForYou.Item) -> some View {
+        let w = ReadyForYou.words(r.kind)
+        let scam = r.kind == .scam
+        return HStack(spacing: HandySpacing.s12) {
+            ReadyThumb(id: r.id).frame(width: 52, height: 52).clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            VStack(alignment: .leading, spacing: 2) {
+                Label(L("Ready for you"), systemImage: "sparkles").font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(scam ? HandyColor.danger : HandyColor.accent)
+                Text(L(w.title)).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).lineLimit(1).minimumScaleFactor(0.85)
+                Text(L(w.line)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.85)
+            }
+            Spacer(minLength: 0)
+            VStack(spacing: 4) {
+                Button { Task { await openReady(r) } } label: { Text(L(w.button)).font(.system(size: 13, weight: .semibold)).lineLimit(1) }
+                    .compactButton().accessibilityIdentifier("ready-open")
+                Button { ReadyForYou.markDone(r.id); withAnimation { ready.removeAll { $0.id == r.id } } } label: {
+                    Text(L("Not now")).font(.system(size: 12)).foregroundStyle(HandyColor.textSecondary).frame(minHeight: 28)
+                }.buttonStyle(.plain).accessibilityIdentifier("ready-dismiss")
+            }
+        }
+        .padding(HandySpacing.s12)
+        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke((scam ? HandyColor.danger : HandyColor.accent).opacity(0.5), lineWidth: 1))
+        .accessibilityElement(children: .contain).accessibilityIdentifier("home-ready")
+    }
+
+    /// Opens what the card offers with its photo already in: the tool that answers it, or the photo's choices with the
+    /// right one suggested first. Handled once — it doesn't come back.
+    private func openReady(_ r: ReadyForYou.Item) async {
+        guard let a = ReadyForYou.asset(r.id), let img = await PhotoFinder.image(a, side: 2600) else {
+            note = "That photo couldn't be opened — it may have been deleted."; ReadyForYou.markDone(r.id); ready.removeAll { $0.id == r.id }; return
+        }
+        ReadyForYou.markDone(r.id)
+        withAnimation { ready.removeAll { $0.id == r.id } }
+        if let t = ReadyForYou.tool(r.kind) {
+            ToolHandoff.shared.put(.image(img), for: t)
+            NotificationCenter.default.post(name: .openTool, object: t, userInfo: ["from": "builder"])
+        } else {
+            given = Given(payload: .image(img), label: r.kind == .receipt ? "A receipt" : "A photo")
         }
     }
 
@@ -4480,5 +4533,17 @@ private struct LiveWorkingCard: View {
     @ObservedObject private var runProgress = RunProgress.shared
     var body: some View {
         WorkingCard(tint: tint, icon: icon, value: runProgress.fraction ?? fallback, label: label, note: note, stop: stop)
+    }
+}
+
+
+/// The photo on a Ready-for-you card, read small from Photos.
+private struct ReadyThumb: View {
+    let id: String
+    @State private var img: UIImage?
+    var body: some View {
+        ZStack { HandyColor.surface; if let img { Image(uiImage: img).resizable().scaledToFill() } }
+            .task(id: id) { if let a = ReadyForYou.asset(id) { img = await PhotoFinder.image(a, side: 160, wait: 5) } }
+            .accessibilityHidden(true)
     }
 }

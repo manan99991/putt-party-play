@@ -71378,5 +71378,155 @@
   "ja": "一度設定すれば、Tenzyが毎週やります",
   "pt": "Configure uma vez — o Tenzy faz toda semana",
   "zh": "设置一次——Tenzy 每周帮你做"
+ },
+ "Ready for you": {
+  "de": "Für dich bereit",
+  "es": "Listo para ti",
+  "fr": "Prêt pour vous",
+  "hi": "आपके लिए तैयार",
+  "it": "Pronto per te",
+  "ja": "準備できています",
+  "pt": "Pronto para você",
+  "zh": "已为你准备好"
+ },
+ "That screenshot looks like a scam": {
+  "de": "Dieser Screenshot sieht nach Betrug aus",
+  "es": "Esa captura parece una estafa",
+  "fr": "Cette capture ressemble à une arnaque",
+  "hi": "यह स्क्रीनशॉट स्कैम लगता है",
+  "it": "Quello screenshot sembra una truffa",
+  "ja": "そのスクショは詐欺のようです",
+  "pt": "Essa captura parece golpe",
+  "zh": "这张截图像是诈骗"
+ },
+ "Don't call or tap anything in it — see why": {
+  "de": "Nichts anrufen oder antippen – sieh warum",
+  "es": "No llames ni toques nada: mira por qué",
+  "fr": "N'appelez et ne touchez rien — voyez pourquoi",
+  "hi": "इसमें कुछ कॉल या टैप न करें — क्यों, देखें",
+  "it": "Non chiamare né toccare nulla: guarda perché",
+  "ja": "電話もタップもしないで — 理由を見る",
+  "pt": "Não ligue nem toque em nada — veja por quê",
+  "zh": "别打电话也别点任何内容——看看原因"
+ },
+ "See why": {
+  "de": "Warum?",
+  "es": "Ver por qué",
+  "fr": "Voir pourquoi",
+  "hi": "क्यों, देखें",
+  "it": "Perché",
+  "ja": "理由を見る",
+  "pt": "Ver por quê",
+  "zh": "看原因"
+ },
+ "A receipt you photographed": {
+  "de": "Ein fotografierter Beleg",
+  "es": "Un recibo que fotografiaste",
+  "fr": "Un reçu photographié",
+  "hi": "आपकी खींची रसीद",
+  "it": "Uno scontrino fotografato",
+  "ja": "撮ったレシート",
+  "pt": "Um recibo que você fotografou",
+  "zh": "你拍的收据"
+ },
+ "Add it to your expenses in one tap": {
+  "de": "Mit einem Tipp zu den Ausgaben",
+  "es": "Añádelo a tus gastos con un toque",
+  "fr": "Ajoutez-le à vos dépenses d'un geste",
+  "hi": "एक टैप में खर्चों में जोड़ें",
+  "it": "Aggiungilo alle spese con un tocco",
+  "ja": "ワンタップで経費に追加",
+  "pt": "Adicione aos gastos com um toque",
+  "zh": "一点就加入开销"
+ },
+ "Add it": {
+  "de": "Hinzufügen",
+  "es": "Añadir",
+  "fr": "Ajouter",
+  "hi": "जोड़ें",
+  "it": "Aggiungi",
+  "ja": "追加",
+  "pt": "Adicionar",
+  "zh": "添加"
+ },
+ "An event in a photo": {
+  "de": "Ein Termin auf einem Foto",
+  "es": "Un evento en una foto",
+  "fr": "Un événement sur une photo",
+  "hi": "फ़ोटो में एक इवेंट",
+  "it": "Un evento in una foto",
+  "ja": "写真の中の予定",
+  "pt": "Um evento numa foto",
+  "zh": "照片里的活动"
+ },
+ "Put it in your calendar": {
+  "de": "In den Kalender eintragen",
+  "es": "Ponlo en tu calendario",
+  "fr": "Mettez-le dans votre calendrier",
+  "hi": "इसे कैलेंडर में डालें",
+  "it": "Mettilo in calendario",
+  "ja": "カレンダーに入れる",
+  "pt": "Coloque na agenda",
+  "zh": "放进日历"
+ },
+ "A menu you photographed": {
+  "de": "Eine fotografierte Speisekarte",
+  "es": "Una carta que fotografiaste",
+  "fr": "Un menu photographié",
+  "hi": "आपका खींचा मेन्यू",
+  "it": "Un menu fotografato",
+  "ja": "撮ったメニュー",
+  "pt": "Um cardápio que você fotografou",
+  "zh": "你拍的菜单"
+ },
+ "Read it in your language, with picks": {
+  "de": "In deiner Sprache lesen, mit Tipps",
+  "es": "Léela en tu idioma, con sugerencias",
+  "fr": "Lisez-le dans votre langue, avec des suggestions",
+  "hi": "अपनी भाषा में पढ़ें, सुझावों के साथ",
+  "it": "Leggilo nella tua lingua, con consigli",
+  "ja": "自分の言語で、おすすめ付きで",
+  "pt": "Leia no seu idioma, com sugestões",
+  "zh": "用你的语言看，附推荐"
+ },
+ "Save it to your contacts": {
+  "de": "In den Kontakten sichern",
+  "es": "Guárdala en tus contactos",
+  "fr": "Enregistrez-la dans vos contacts",
+  "hi": "इसे संपर्कों में सेव करें",
+  "it": "Salvalo nei contatti",
+  "ja": "連絡先に保存",
+  "pt": "Salve nos contatos",
+  "zh": "存到通讯录"
+ },
+ "Save it": {
+  "de": "Sichern",
+  "es": "Guardar",
+  "fr": "Enregistrer",
+  "hi": "सेव करें",
+  "it": "Salva",
+  "ja": "保存",
+  "pt": "Salvar",
+  "zh": "保存"
+ },
+ "That photo couldn't be opened — it may have been deleted.": {
+  "de": "Das Foto ließ sich nicht öffnen – vielleicht wurde es gelöscht.",
+  "es": "No se pudo abrir esa foto; quizá se borró.",
+  "fr": "Impossible d'ouvrir cette photo — elle a peut-être été supprimée.",
+  "hi": "वह फ़ोटो खुल नहीं सकी — शायद डिलीट हो गई।",
+  "it": "Impossibile aprire la foto: forse è stata eliminata.",
+  "ja": "その写真を開けませんでした。削除された可能性があります。",
+  "pt": "Não foi possível abrir a foto — talvez tenha sido apagada.",
+  "zh": "无法打开这张照片——可能已被删除。"
+ },
+ "A receipt": {
+  "de": "Ein Beleg",
+  "es": "Un recibo",
+  "fr": "Un reçu",
+  "hi": "एक रसीद",
+  "it": "Uno scontrino",
+  "ja": "レシート",
+  "pt": "Um recibo",
+  "zh": "一张收据"
  }
 }
