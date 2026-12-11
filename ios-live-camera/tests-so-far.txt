@@ -9,3 +9,25 @@ Test Case '-[HandyToolsUITests.CameraButtonTests testFitUnderALimitTakesAPhoto]'
 Test Case '-[HandyToolsUITests.CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]' started.
 Test Case '-[HandyToolsUITests.CameraButtonTests testFunnyMomentsRecordsAClipAndMakesTheJoke]' passed (34.240 seconds).
 Test Case '-[HandyToolsUITests.CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testMovieTrailerRecordsAClipAndMakesATrailer]' passed (375.609 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPhotoStudioTakesAPhoto]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testPhotoStudioTakesAPhoto]' passed (38.972 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPostAVideoGoesStraightToThePlatformPicked]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testPostAVideoGoesStraightToThePlatformPicked]' passed (43.178 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPostItRecordsAClip]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testPostItRecordsAClip]' passed (23.073 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPriceCheckReadsAShelfPhoto]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testPriceCheckReadsAShelfPhoto]' passed (24.377 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testPrivacyScrubberTakesAPhoto]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testPrivacyScrubberTakesAPhoto]' passed (18.321 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testReadyToSendTakesAPhoto]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testReadyToSendTakesAPhoto]' passed (12.823 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testScrubberStylesAreChosenAndTheResultIsShown]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testScrubberStylesAreChosenAndTheResultIsShown]' passed (27.973 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testThePhotoPickerTakesAPhoto]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testThePhotoPickerTakesAPhoto]' passed (41.464 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testTranslateReadsAPhotoItTook]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testTranslateReadsAPhotoItTook]' passed (24.199 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testVideoRecordsAClip]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testVideoRecordsAClip]' passed (18.346 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]' started.

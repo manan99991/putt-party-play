@@ -1,40 +1,40 @@
-    t =   239.52s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   239.52s         Checking existence of `"trailer-result" Any`
-    t =   239.61s         Capturing element debug description
-    t =   240.45s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   240.46s         Checking existence of `"trailer-result" Any`
-    t =   240.53s         Capturing element debug description
-    t =   241.45s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   241.46s         Checking existence of `"trailer-result" Any`
-    t =   241.54s         Capturing element debug description
-    t =   242.48s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   242.49s         Checking existence of `"trailer-result" Any`
-    t =   242.57s         Capturing element debug description
-    t =   243.50s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   243.50s         Checking existence of `"trailer-result" Any`
-    t =   243.60s         Capturing element debug description
-    t =   244.54s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   244.54s         Checking existence of `"trailer-result" Any`
-    t =   244.66s         Capturing element debug description
-    t =   245.48s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   245.49s         Checking existence of `"trailer-result" Any`
-    t =   245.57s         Capturing element debug description
-    t =   246.52s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   246.52s         Checking existence of `"trailer-result" Any`
-    t =   246.64s         Capturing element debug description
-    t =   247.45s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   247.45s         Checking existence of `"trailer-result" Any`
-    t =   247.52s         Capturing element debug description
-    t =   247.53s     Checking existence of `"trailer-result" Any`
-    t =   247.58s Collecting debug information to assist test failure triage
-    t =   247.58s     Requesting snapshot of accessibility hierarchy for app with pid 11799
-    t =   247.64s Checking existence of `"trailer-result" Any`
-    t =   247.75s Checking existence of `"trailer-stage" StaticText`
-    t =   247.77s Find the "trailer-stage" StaticText
-    t =   247.80s Waiting 15.0s for "trailer-result" Any to exist
-    t =   248.82s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   248.82s         Checking existence of `"trailer-result" Any`
-    t =   248.89s         Capturing element debug description
-    t =   249.83s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   249.84s         Checking existence of `"trailer-result" Any`
-    t =   249.98s         Capturing element debug description
+    t =    89.15s     Wait for com.tenzy.toolkit to idle
+    t =    89.15s     Find the "celebrate-make" Button
+    t =    89.25s     Check for interrupting elements affecting "celebrate-make" Button
+    t =    89.35s     Synthesize event
+    t =    89.81s     Wait for com.tenzy.toolkit to idle
+    t =    89.90s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
+    t =   100.36s Checking existence of `"studio-post" Any`
+    t =   110.55s Checking existence of `"studio-post" Any`
+    t =   120.74s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|31 s and still waiting
+    t =   130.91s Checking existence of `"studio-post" Any`
+    t =   141.28s Checking existence of `"studio-post" Any`
+    t =   151.57s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|61 s and still waiting
+    t =   161.82s Checking existence of `"studio-post" Any`
+    t =   172.05s Checking existence of `"studio-post" Any`
+    t =   182.38s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|92 s and still waiting
+    t =   192.60s Checking existence of `"studio-post" Any`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|found after 102 s
+    t =   192.66s Checking existence of `"video-finish" Any`
+    t =   192.72s Waiting 4.0s for "post-tiktok" Button to exist
+    t =   193.78s     Checking `Expect predicate `existsNoRetry == 1` for object "post-tiktok" Button`
+    t =   193.78s         Checking existence of `"post-tiktok" Button`
+    t =   193.82s Checking existence of `"post-tiktok" Button`
+    t =   193.85s Checking existence of `"post-tiktok" Button`
+    t =   193.89s Find the "post-tiktok" Button
+    t =   194.99s Tap "post-tiktok" Button
+    t =   194.99s     Wait for com.tenzy.toolkit to idle
+    t =   194.99s     Find the "post-tiktok" Button
+    t =   195.03s     Check for interrupting elements affecting "post-tiktok" Button
+    t =   195.10s     Synthesize event
+    t =   195.41s     Wait for com.tenzy.toolkit to idle
+    t =   195.46s Checking existence of `"post-open" Button`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
+    t =   205.59s Checking existence of `"post-open" Button`
+<unknown>:0: warning: -[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|found after 10 s
+    t =   205.80s Tear Down
