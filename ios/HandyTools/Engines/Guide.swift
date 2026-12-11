@@ -444,6 +444,8 @@ enum Guide {
         guard case .tool(let t) = o else { return true }
         if ["faceemoji", "scenes"].contains(t) { return c.faces > 0 }
         if t == "collage" { return c.count > 1 }
+        // Reading jobs need words in the picture.
+        if ["menu", "scan", "datagrab", "cards"].contains(t) { return c.text.split(whereSeparator: { $0.isWhitespace }).count >= 4 }
         return true
     }
 }
