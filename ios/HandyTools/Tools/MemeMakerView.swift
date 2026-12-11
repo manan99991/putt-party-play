@@ -20,7 +20,7 @@ struct MemeMakerView: View {
                         Text("😂").font(.system(size: 52))
                         Text(L("Pick a photo. Tenzy writes the jokes and shows it as six kinds of meme.")).font(HandyFont.body)
                             .foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
-                        SmartPhotoButton(kind: .any, max: 1, picked: { if let i = $0.first { take(i) } }) {
+                        SmartPhotoButton(kind: .photo, max: 1, picked: { if let i = $0.first { take(i) } }) {
                             Label(L("Choose a photo"), systemImage: "photo").frame(maxWidth: .infinity)
                         }.primaryButton()
                     }
@@ -76,7 +76,7 @@ struct MemeMakerView: View {
             if let big = previews[chosen], let d = big.jpegData(compressionQuality: 0.92) {
                 KeepShare([.data(d, name: "Tenzy meme", ext: "jpg")], tool: "Meme Maker")
             }
-            SmartPhotoButton(kind: .any, max: 1, picked: { if let i = $0.first { take(i) } }) { Label(L("Choose a different photo"), systemImage: "photo") }
+            SmartPhotoButton(kind: .photo, max: 1, picked: { if let i = $0.first { take(i) } }) { Label(L("Choose a different photo"), systemImage: "photo") }
                 .textButton().font(HandyFont.caption).frame(maxWidth: .infinity)
         }
         .onChange(of: top) { _, _ in rerender() }

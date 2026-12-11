@@ -90,7 +90,7 @@ struct StickerMakerView: View {
             Text("✂️").font(.system(size: 52))
             Text(L("Pick one photo or a few — people, pets, food, anything. Tenzy cuts them out and shows you ten sticker styles to choose from."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
-            SmartPhotoButton(kind: .any, max: 12, picked: { imgs in cut(Array(imgs.prefix(12))) }) {
+            SmartPhotoButton(kind: .photo, max: 12, picked: { imgs in cut(Array(imgs.prefix(12))) }) {
                 Label(L("Choose photos"), systemImage: "photo.on.rectangle.angled").frame(maxWidth: .infinity)
             }.primaryButton()
             // A sticker of what's in front of you: the dog, the cake (10 Dec — only Choose was offered).
@@ -279,7 +279,7 @@ struct StickerMakerView: View {
             .cardStyle(padding: HandySpacing.s12)
             if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             if let n = note { Text(L(n)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
-            SmartPhotoButton(kind: .any, max: 12, picked: { imgs in cut(Array(imgs.prefix(12))) }) { Label(L("Make more"), systemImage: "photo") }
+            SmartPhotoButton(kind: .photo, max: 12, picked: { imgs in cut(Array(imgs.prefix(12))) }) { Label(L("Make more"), systemImage: "photo") }
                 .textButton().font(HandyFont.caption).frame(maxWidth: .infinity)
         }
     }
@@ -317,7 +317,7 @@ struct StickerMakerView: View {
             }
             if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             if let n = note { Text(L(n)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
-            SmartPhotoButton(kind: .any, max: 12, picked: { imgs in cut(Array(imgs.prefix(12))) }) { Label(L("Make more"), systemImage: "photo") }
+            SmartPhotoButton(kind: .photo, max: 12, picked: { imgs in cut(Array(imgs.prefix(12))) }) { Label(L("Make more"), systemImage: "photo") }
                 .textButton().font(HandyFont.caption).frame(maxWidth: .infinity)
         }
     }

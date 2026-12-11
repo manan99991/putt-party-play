@@ -16,6 +16,9 @@ enum PhotoFinder {
         case receipt, document, card, menu, face, people, board, screenshot, code, product
         /// No filter: every recent photo, newest first — for tools that take any photos, with swipe-to-select.
         case any
+        /// Every recent photo you took, newest first, screenshots left out — for stickers, collages, memes, a better look
+        /// (11 Dec: Sticker Maker opened on a wall of email screenshots).
+        case photo
 
         var title: String {
             switch self {
@@ -26,6 +29,7 @@ enum PhotoFinder {
             case .face: return "Photos of a face"
             case .people: return "Photos with people in them"
             case .any: return "Your photos"
+            case .photo: return "Your photos"
             case .board: return "Whiteboards, lists and calendars"
             case .screenshot: return "Screenshots"
             case .code: return "Photos with a QR code or barcode"
@@ -42,6 +46,7 @@ enum PhotoFinder {
             case .face: return "Looking for photos with one clear face."
             case .people: return "Looking for photos with people in them."
             case .any: return "Your newest photos first."
+            case .photo: return "Your newest photos first — screenshots left out."
             case .board: return "Looking for whiteboards, calendars, notes and to-do lists."
             case .screenshot: return "Looking for your screenshots."
             case .code: return "Looking for photos with a QR code or barcode in them."
@@ -56,7 +61,7 @@ enum PhotoFinder {
             case .menu: return "fork.knife"
             case .face: return "person.crop.square"
             case .people: return "person.2.fill"
-            case .any: return "photo.on.rectangle"
+            case .any, .photo: return "photo.on.rectangle"
             case .board: return "list.bullet.rectangle"
             case .screenshot: return "iphone"
             case .code: return "qrcode"
@@ -135,6 +140,8 @@ enum PhotoFinder {
             return s.faces == 1 ? 3 : (s.faces > 1 ? 1 : 0) - (s.screenshot ? 2 : 0) - (words > 20 ? 1 : 0)
         case .any:
             return threshold
+        case .photo:
+            return s.screenshot ? 0 : threshold
         case .people:
             return (s.faces > 0 ? 3 : 0) - (s.screenshot ? 2 : 0) - (words > 20 ? 1 : 0)
         case .board:
@@ -311,10 +318,11 @@ enum PhotoFinder {
             let byText: Set<PhotoFinder.Kind> = [.receipt, .document, .card, .menu, .board]
             let index: [String: MemoryEngine.Entry] = byText.contains(kind)
                 ? Dictionary(MemoryEngine.loadCache().map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a }) : [:]
-            let assets = PhotoFinder.recentPhotos(limit: kind == .any ? 2000 : (index.count > 200 ? 12000 : limit))
+            let assets = PhotoFinder.recentPhotos(limit: kind == .any || kind == .photo ? 2000 : (index.count > 200 ? 12000 : limit))
             total = assets.count; looked = 0; matches = []; finished = false
             // Any photo will do: show them all at once — nothing to read.
             if kind == .any { matches = assets; looked = assets.count; finished = true; return }
+            if kind == .photo { matches = assets.filter { !$0.mediaSubtypes.contains(.photoScreenshot) }; looked = assets.count; finished = true; return }
             var cache = PhotoFinder.loadCache()
             var scored: [(PHAsset, Double)] = []
             var fresh = 0

@@ -70898,5 +70898,15 @@
   "ja": "連絡先、ライト、容量の確保、スピードメーター、プライベート金庫",
   "pt": "Contatos, lanterna, liberar espaço, velocímetro e um cofre privado",
   "zh": "通讯录、手电筒、清理空间、速度表和私密保险箱"
+ },
+ "Your newest photos first — screenshots left out.": {
+  "de": "Deine neuesten Fotos zuerst – ohne Screenshots.",
+  "es": "Tus fotos más recientes primero, sin capturas de pantalla.",
+  "fr": "Vos photos les plus récentes d'abord — sans les captures d'écran.",
+  "hi": "आपकी सबसे नई फ़ोटो पहले — स्क्रीनशॉट छोड़कर।",
+  "it": "Prima le foto più recenti, senza screenshot.",
+  "ja": "新しい写真から表示（スクリーンショットは除く）。",
+  "pt": "Suas fotos mais recentes primeiro — sem capturas de tela.",
+  "zh": "最新照片优先——不含截图。"
  }
 }
