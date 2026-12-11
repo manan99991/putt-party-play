@@ -1,40 +1,40 @@
-    t =    22.10s             Wait for com.tenzy.toolkit to idle
-    t =    24.56s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =    25.57s     Requesting snapshot of accessibility hierarchy for app with pid 90283
-    t =    25.76s     Requesting snapshot of accessibility hierarchy for app with pid 90283
-    t =    25.79s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =    25.79s         Wait for com.tenzy.toolkit to idle
-    t =    25.79s         Find the Target Application 'com.tenzy.toolkit'
-    t =    25.81s         Check for interrupting elements affecting "Tenzy" Application
-    t =    25.84s         Synthesize event
-    t =    26.26s         Wait for com.tenzy.toolkit to idle
-    t =    26.75s     Requesting snapshot of accessibility hierarchy for app with pid 90283
-    t =    26.88s     Requesting snapshot of accessibility hierarchy for app with pid 90283
-    t =    26.93s     Terminate com.tenzy.toolkit:90283
-    t =    27.95s SMOKE audiocompress
-SMOKE| audiocompress opening at 2026-12-11 19:30:11 +0000
-    t =    27.95s     Open com.tenzy.toolkit
-    t =    27.95s         Launch com.tenzy.toolkit
-2026-12-11 19:30:11.330 xcodebuild[4025:17664] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-11 19:30:11.330 xcodebuild[4025:17664] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    28.25s             Setting up automation session
-    t =    31.80s             Wait for com.tenzy.toolkit to idle
-    t =    34.06s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =    35.08s     Requesting snapshot of accessibility hierarchy for app with pid 90397
-    t =    35.23s     Requesting snapshot of accessibility hierarchy for app with pid 90397
-    t =    35.26s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =    35.26s         Wait for com.tenzy.toolkit to idle
-    t =    35.27s         Find the Target Application 'com.tenzy.toolkit'
-    t =    35.28s         Check for interrupting elements affecting "Tenzy" Application
-    t =    35.30s         Synthesize event
-    t =    35.73s         Wait for com.tenzy.toolkit to idle
-    t =    36.23s     Requesting snapshot of accessibility hierarchy for app with pid 90397
-    t =    36.35s     Requesting snapshot of accessibility hierarchy for app with pid 90397
-    t =    36.38s     Terminate com.tenzy.toolkit:90397
-    t =    37.40s SMOKE ringtone
-SMOKE| ringtone opening at 2026-12-11 19:30:20 +0000
-    t =    37.40s     Open com.tenzy.toolkit
-    t =    37.40s         Launch com.tenzy.toolkit
-2026-12-11 19:30:20.778 xcodebuild[4025:17664] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-11 19:30:20.778 xcodebuild[4025:17664] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    37.68s             Setting up automation session
+2026-12-11 20:30:23.293547+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
+2026-12-11 20:30:23.302006+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
+2026-12-11 20:30:23.302114+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
+2026-12-11 20:30:23.328394+0000 HandyTools[21350:59221] [Invalid Configuration] No image named 'bg_daydiary-record_midnight_dark_page' found in asset catalog for /Users/runner/Library/Developer/CoreSimulator/Devices/DCDCF35C-0201-463A-89F5-A1BD72100DF3/data/Containers/Bundle/Application/567DBC0F-1FE5-4569-8C7F-B7DC371727B7/HandyTools.app
+2026-12-11 20:30:23.329535+0000 HandyTools[21350:59221] [Invalid Configuration] No image named 'bg_daydiary-record_midnight_dark_page' found in asset catalog for /Users/runner/Library/Developer/CoreSimulator/Devices/DCDCF35C-0201-463A-89F5-A1BD72100DF3/data/Containers/Bundle/Application/567DBC0F-1FE5-4569-8C7F-B7DC371727B7/HandyTools.app
+2026-12-11 20:30:23.381059+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
+2026-12-11 20:30:23.381169+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
+2026-12-11 20:30:23.387650+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
+2026-12-11 20:30:23.387716+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
+2026-12-11 20:30:23.463033+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
+2026-12-11 20:30:23.463157+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
+2026-12-11 20:30:23.474143+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
+2026-12-11 20:30:23.474244+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
+2026-12-11 20:30:23.538650+0000 HandyTools[21350:59221] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-11 20:30:23.555380+0000 HandyTools[21350:59221] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-11 20:30:23.565088+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
+2026-12-11 20:30:23.565203+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
+2026-12-11 20:30:23.575608+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
+2026-12-11 20:30:23.575731+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
+2026-12-11 20:30:23.578924+0000 HandyTools[21350:59221] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-11 20:30:24.109521+0000 HandyTools[21350:59221] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-11 20:30:24.124035+0000 HandyTools[21350:59221] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-11 20:30:24.141346+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
+2026-12-11 20:30:24.141439+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
+2026-12-11 20:30:24.148849+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
+2026-12-11 20:30:24.148949+0000 HandyTools[21350:59221] [API] cannot add handler to 0 from 0 - dropping
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (2.276 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.025 seconds).
+Test Suite 'AlertOpensPageTests' passed at 2026-12-11 20:30:24.177.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 8.225 (8.231) seconds
+Test Suite 'Animate3DTests' started at 2026-12-11 20:30:24.191.
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
+2026-12-11 20:31:43.983478+0000 HandyTools[21350:62003] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-11 20:31:44.120134+0000 HandyTools[21350:62003] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|zoomPulse|8.9 s of video in 110.5 s
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (135.896 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
+2026-12-11 20:32:49.016243+0000 HandyTools[21350:61993] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-11 20:32:49.024721+0000 HandyTools[21350:61993] [] (Fig) signalled err=-12900 at <>:2705
