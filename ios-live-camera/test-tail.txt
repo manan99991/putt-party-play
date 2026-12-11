@@ -1,40 +1,40 @@
-    t =    23.06s     Found 1 interrupting element:
-    t =    23.06s         Find the "Allow “Tenzy” to use your location?" Alert
-    t =    23.13s "Allow “Tenzy” to use your location?" Alert from Application 'com.apple.springboard'
-    t =    23.14s     Invoking UI interruption monitors for "Allow “Tenzy” to use your location?" Alert from Application 'com.apple.springboard'
-    t =    23.14s         Find the "Allow “Tenzy” to use your location?" Alert
-    t =    23.20s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
-    t =    23.26s         Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
-    t =    23.36s         Checking existence of `"Don’t Allow" Button`
-    t =    23.43s Default interruption handler attempting to dismiss alert by tapping "Don’t Allow" Button.
-    t =    23.43s         Tap "Don’t Allow" Button
-    t =    23.43s             Wait for com.apple.springboard to idle
-    t =    23.44s             Find the "Don’t Allow" Button
-    t =    23.52s             Check for interrupting elements affecting "Don’t Allow" Button
-    t =    23.58s             Synthesize event
-    t =    23.94s             Wait for com.apple.springboard to idle
-    t =    24.31s         Waiting 1.0s for Alert to not exist
-    t =    25.32s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
-    t =    25.32s                 Checking existence of `Alert`
-    t =    25.37s             Checking existence of `Alert`
-    t =    25.43s         Verifying handling...
-    t =    25.74s Confirmed successful handling of interrupting element
-    t =    25.74s     Synthesize event
-    t =    26.10s         Scroll element to visible
-    t =    26.13s         Find the "Rain" Button
-    t =    26.32s         Computed hit point {77.499999999999986, 674.00000000000011} after scrolling to visible
-    t =    26.61s     Wait for com.tenzy.toolkit to idle
-    t =    30.10s Terminate com.tenzy.toolkit:49163
-    t =    31.11s Tear Down
-Test Case '-[HandyToolsUITests.LiveToolTests testPlayingASleepSoundDoesNotCrash]' passed (31.162 seconds).
-Test Suite 'LiveToolTests' passed at 2026-12-11 01:53:12.246.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 244.502 (244.507) seconds
-Test Suite 'MultiPhotoTests' started at 2026-12-11 01:53:12.247.
-Test Case '-[HandyToolsUITests.MultiPhotoTests testAPhotoHandedToTheScrubberShowsUp]' started.
-    t =     0.00s Start Test at 2026-12-11 01:53:12.247
-    t =     0.04s Set Up
-    t =     0.05s Open com.tenzy.toolkit
-    t =     0.05s     Launch com.tenzy.toolkit
-2026-12-11 01:53:12.298 xcodebuild[15585:47961] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-11 01:53:12.298 xcodebuild[15585:47961] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     2.54s         Setting up automation session
+    t =   239.52s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   239.52s         Checking existence of `"trailer-result" Any`
+    t =   239.61s         Capturing element debug description
+    t =   240.45s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   240.46s         Checking existence of `"trailer-result" Any`
+    t =   240.53s         Capturing element debug description
+    t =   241.45s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   241.46s         Checking existence of `"trailer-result" Any`
+    t =   241.54s         Capturing element debug description
+    t =   242.48s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   242.49s         Checking existence of `"trailer-result" Any`
+    t =   242.57s         Capturing element debug description
+    t =   243.50s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   243.50s         Checking existence of `"trailer-result" Any`
+    t =   243.60s         Capturing element debug description
+    t =   244.54s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   244.54s         Checking existence of `"trailer-result" Any`
+    t =   244.66s         Capturing element debug description
+    t =   245.48s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   245.49s         Checking existence of `"trailer-result" Any`
+    t =   245.57s         Capturing element debug description
+    t =   246.52s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   246.52s         Checking existence of `"trailer-result" Any`
+    t =   246.64s         Capturing element debug description
+    t =   247.45s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   247.45s         Checking existence of `"trailer-result" Any`
+    t =   247.52s         Capturing element debug description
+    t =   247.53s     Checking existence of `"trailer-result" Any`
+    t =   247.58s Collecting debug information to assist test failure triage
+    t =   247.58s     Requesting snapshot of accessibility hierarchy for app with pid 11799
+    t =   247.64s Checking existence of `"trailer-result" Any`
+    t =   247.75s Checking existence of `"trailer-stage" StaticText`
+    t =   247.77s Find the "trailer-stage" StaticText
+    t =   247.80s Waiting 15.0s for "trailer-result" Any to exist
+    t =   248.82s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   248.82s         Checking existence of `"trailer-result" Any`
+    t =   248.89s         Capturing element debug description
+    t =   249.83s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   249.84s         Checking existence of `"trailer-result" Any`
+    t =   249.98s         Capturing element debug description
