@@ -44,3 +44,6 @@ speed, and what a best-in-class app does that Tenzy doesn't. "Built" = in code o
 | Week film Test run | last 7 days | honest "need five moments" | showed nothing of the job | quiet week → film from 30 days |
 | Voice memos autorun | saved folder | broken label | "Memos from Matt-renita-cat.mp3" (a file) | a file is forgotten, folder asked again |
 | Tidy up | 23 old screenshots | risky | video-call screenshots of family in the delete list | screenshots with faces kept |
+| Shrink Videos | 200 videos, 104 GB | partly | all 200 picked by default; Shrink button below the whole list | five biggest picked, total shown, button on top |
+| Settings | rows | partly | Recently deleted / Looks after your phone were bare text rows | cards with art |
+| Watch how (Settings › Help) | the 3 films | outdated | films show the old Home ("Let's make today easier", Most loved) | to do: re-film with ios-howto after the release build |
