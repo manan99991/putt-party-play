@@ -230,6 +230,22 @@ final class GuideMenuReceiptTests: XCTestCase {
         XCTAssertNil(Guide.guess(.init(), kind: .pdf))
     }
 
+    /// 11 Dec, Manan's iPhone: a screenshot of a fake "Apple Pay transaction, call this number" text was offered a PDF scan.
+    func testAScamScreenshotIsCheckedFirst() {
+        let scam = "Apple\nApple Pay Transaction\nA recent payment made through Apple Pay was recorded for $749.99 at Walmart. If you did not authorize this transaction, please call (202) 460-6971 immediately to cancel."
+        XCTAssertEqual(Guide.guess(.init(text: scam, screenshot: true), kind: .image)?.block, .scamCheck)
+        XCTAssertEqual(Guide.goal(of: .scamCheck, kind: .image), "read")
+        let chat = "Hi Manan, the team lunch is moved to Friday. Let me know if that works for you and the others, thanks a lot"
+        XCTAssertNotEqual(Guide.guess(.init(text: chat, screenshot: true), kind: .image)?.block, .scamCheck)
+        XCTAssertNotEqual(Guide.guess(.init(text: String(repeating: chat + " ", count: 4), screenshot: true), kind: .image)?.tool, "scan", "a screenshot is not a paper to scan")
+        XCTAssertEqual(Guide.caption(.init(screenshot: true)), "A screenshot")
+        let png = Data([0x89, 0x50, 0x4E, 0x47, 0, 0, 0, 0, 0])
+        XCTAssertTrue(Guide.isScreenshot(pixels: CGSize(width: 1179, height: 2556), file: png, screen: CGSize(width: 1179, height: 2556)))
+        XCTAssertTrue(Guide.isScreenshot(pixels: CGSize(width: 1170, height: 2532), file: png, screen: CGSize(width: 1179, height: 2556)))
+        XCTAssertFalse(Guide.isScreenshot(pixels: CGSize(width: 3024, height: 4032), file: png, screen: CGSize(width: 1179, height: 2556)))
+        XCTAssertFalse(Guide.isScreenshot(pixels: CGSize(width: 1179, height: 2556), file: Data([0xFF, 0xD8, 0xFF, 0, 0, 0, 0, 0, 0]), screen: CGSize(width: 1179, height: 2556)))
+    }
+
     /// 25 Nov, the Home camera: whatever is photographed, the first suggestion fits it.
     func testTheGuessKnowsMoreKindsOfPicture() {
         let menu = "Starters\nSamosa 6.50\nPaneer Tikka 11.00\nMains\nButter Chicken 16.00\nBiryani 15.00\nNaan 3.00\nDesserts\nKulfi 5.00"

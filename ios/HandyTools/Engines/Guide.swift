@@ -47,6 +47,8 @@ enum Guide {
         var labels: [String] = []
         /// How bright it is on average, 0 (black) … 1 (white). nil when it wasn't measured.
         var light: Double? = nil
+        /// A screenshot of the phone's own screen (a PNG the size of a phone screen) — usually a chat, a page or a message.
+        var screenshot = false
     }
 
     // MARK: goals
@@ -121,7 +123,7 @@ enum Guide {
             switch block {
             case .shrinkImage, .stripLocation, .convertImage, .resizePhoto, .watermark, .hideSensitive, .passportPhoto: return "share"
             case .cutout, .sticker, .emojiFaces, .meme, .emojiMosaic, .artFilter: return "fun"
-            case .readText, .translate, .readAloud, .describe, .identify, .readCode, .summarize, .rewrite, .pdfText: return "read"
+            case .readText, .translate, .readAloud, .describe, .identify, .readCode, .summarize, .rewrite, .pdfText, .scamCheck, .cleanLinks: return "read"
             case .pullReceipt, .expenseRow, .businessCard, .calendarEvent, .addToList, .returnBy, .pullDetails, .makeTable, .actionItems: return "save"
             case .enhance: return "better"
             case .photoPdf, .stamp, .textPdf: return "doc"
@@ -237,12 +239,20 @@ enum Guide {
         if c.barcode { return Guess(goal: "read", why: "There's a code in it", block: .readCode) }
         let low = c.text.lowercased()
         let words = low.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).count
+        // 11 Dec, Manan's iPhone: a screenshot of a "your Apple Pay transaction… call (202)…" text was offered
+        // "Scan papers into clean PDFs". A message with scam warning signs is checked first.
+        if words >= 6 {
+            let r = ScamAnalyzer.analyze(c.text)
+            if r.verdict == .likelyScam || (r.verdict == .suspicious && c.screenshot) {
+                return Guess(goal: "read", why: r.verdict == .likelyScam ? "This message has scam warning signs — check it before you reply" : "Parts of this look suspicious — check it before you act", block: .scamCheck)
+            }
+        }
         if receiptWords.filter({ low.contains($0) }).count >= 2 { return Guess(goal: "save", why: "It looks like a receipt", block: .expenseRow) }
         let d = TextTidy.details(c.text)
         if (!d.phones.isEmpty || !d.emails.isEmpty), words < 70 { return Guess(goal: "save", why: "It looks like a business card", tool: "cards") }
         func label(_ names: [String]) -> Bool { c.labels.contains { l in names.contains { l.contains($0) } } }
         // A menu: food words and prices, or Vision calling it one.
-        let seen = PhotoFinder.Seen(modified: 0, labels: c.labels, text: c.text, faces: c.faces, codes: c.barcode ? 1 : 0, screenshot: false)
+        let seen = PhotoFinder.Seen(modified: 0, labels: c.labels, text: c.text, faces: c.faces, codes: c.barcode ? 1 : 0, screenshot: c.screenshot)
         if PhotoFinder.score(seen, for: .menu) >= PhotoFinder.threshold { return Guess(goal: "read", why: "It looks like a menu", tool: "menu") }
         // A flyer or invitation: a date and a time, few words, no prices.
         let money = low.range(of: #"\d+[.,]\d{2}\b"#, options: .regularExpression) != nil
@@ -250,10 +260,12 @@ enum Guide {
             && low.range(of: #"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}\b|\b\d{1,2}/\d{1,2}(/\d{2,4})?\b|\b(mon|tues|wednes|thurs|fri|satur|sun)day\b"#, options: .regularExpression) != nil
         if dated, !money, words >= 4, words < 90 { return Guess(goal: "save", why: "It looks like an event — add it to your calendar", block: .calendarEvent) }
         // A page of print: a letter, a form, a bill — straight into a clean PDF.
-        if words >= 60 || (words >= 20 && label(["document", "paper", "text", "letter", "printed page"])) {
+        if !c.screenshot, words >= 60 || (words >= 20 && label(["document", "paper", "text", "letter", "printed page"])) {
             return Guess(goal: "doc", why: "It looks like a document — make it a clean PDF", tool: "scan")
         }
         if words >= 30 { return Guess(goal: "read", why: "There's writing in it", block: .readText) }
+        // A screenshot with a few words — a chat or a page: get the words out.
+        if c.screenshot, words >= 6 { return Guess(goal: "read", why: "It's a screenshot — get the words out", block: .readText) }
         // A plant, an animal, food or a thing: find out what it is.
         if c.faces == 0, words < 8, label(["plant", "flower", "tree", "leaf", "animal", "dog", "cat", "bird", "insect", "food", "fruit", "mushroom",
                                             "shoe", "furniture", "car", "bottle", "landmark", "building", "toy", "gadget", "electronics", "watch"]) {
@@ -395,8 +407,10 @@ enum Guide {
 
     /// Read the photo on the phone: faces, words and codes. Small copy, fast settings; never blocks the screen.
     static func clues(_ image: UIImage, count: Int, file: Data? = nil) async -> Clues {
-        await Task.detached(priority: .userInitiated) {
+        let screen = await MainActor.run { UIScreen.main.nativeBounds.size }
+        return await Task.detached(priority: .userInitiated) {
             var c = Clues(count: count)
+            c.screenshot = isScreenshot(pixels: CGSize(width: image.size.width * image.scale, height: image.size.height * image.scale), file: file, screen: screen)
             if let file { c.hasLocation = Scrubber.metadata(in: file).hasGPS }
             guard let cg = image.resized(maxDimension: 1024).cgImage else { return c }
             let faces = VNDetectFaceRectanglesRequest()
@@ -416,6 +430,17 @@ enum Guide {
         }.value
     }
 
+    /// A screenshot: a PNG exactly the size of this phone's screen, or any PNG shaped like a phone screen (taken on another phone).
+    static func isScreenshot(pixels: CGSize, file: Data?, screen: CGSize) -> Bool {
+        guard let file, file.count > 8, file.prefix(4) == Data([0x89, 0x50, 0x4E, 0x47]) else { return false }
+        let w = min(pixels.width, pixels.height), h = max(pixels.width, pixels.height)
+        guard w > 0 else { return false }
+        let sw = min(screen.width, screen.height), sh = max(screen.width, screen.height)
+        if abs(w - sw) < 2, abs(h - sh) < 2 { return true }
+        let ratio = h / w
+        return ratio >= 1.95 && ratio <= 2.25 && w >= 640
+    }
+
     /// Average brightness of a picture, 0…1, from a 16×16 grey copy.
     static func averageLight(_ cg: CGImage) -> Double? {
         let n = 16
@@ -433,6 +458,7 @@ enum Guide {
         let names: [(String, String)] = [("food", "Food"), ("dish", "Food"), ("dog", "A dog"), ("cat", "A cat"), ("bird", "A bird"), ("flower", "A flower"),
                                          ("plant", "A plant"), ("tree", "A tree"), ("car", "A car"), ("building", "A building"), ("beach", "The beach"),
                                          ("mountain", "Mountains"), ("sky", "The sky"), ("document", "A document"), ("screenshot", "A screenshot")]
+        if c.screenshot, c.faces == 0 { return "A screenshot" }
         if c.faces == 1 { return "A person" }
         if c.faces > 1 { return "People" }
         for l in c.labels { if let hit = names.first(where: { l.contains($0.0) }) { return hit.1 } }

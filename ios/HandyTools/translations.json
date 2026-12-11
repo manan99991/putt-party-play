@@ -70688,5 +70688,35 @@
   "ja": "Tenzyは13歳未満の子ども向けではなく、子どもの情報を意図的に収集することはありません。",
   "pt": "O Tenzy não é para menores de 13 anos e não coleta nada deles intencionalmente.",
   "zh": "Tenzy 不面向 13 岁以下儿童，也不会有意收集他们的任何信息。"
+ },
+ "This message has scam warning signs — check it before you reply": {
+  "de": "Diese Nachricht zeigt Warnzeichen für Betrug – prüf sie, bevor du antwortest",
+  "es": "Este mensaje tiene señales de estafa: compruébalo antes de responder",
+  "fr": "Ce message présente des signes d'arnaque — vérifiez-le avant de répondre",
+  "hi": "इस मैसेज में स्कैम के संकेत हैं — जवाब देने से पहले जाँचें",
+  "it": "Questo messaggio ha segnali di truffa: controllalo prima di rispondere",
+  "ja": "詐欺の兆候があります。返信する前に確認しましょう",
+  "pt": "Esta mensagem tem sinais de golpe — verifique antes de responder",
+  "zh": "这条消息有诈骗迹象——回复前先检查"
+ },
+ "Parts of this look suspicious — check it before you act": {
+  "de": "Teile davon wirken verdächtig – prüf es, bevor du handelst",
+  "es": "Hay partes sospechosas: compruébalo antes de actuar",
+  "fr": "Certaines parties semblent suspectes — vérifiez avant d'agir",
+  "hi": "इसके कुछ हिस्से संदिग्ध लगते हैं — कुछ करने से पहले जाँचें",
+  "it": "Alcune parti sembrano sospette: controlla prima di agire",
+  "ja": "怪しい部分があります。行動する前に確認しましょう",
+  "pt": "Partes disso parecem suspeitas — verifique antes de agir",
+  "zh": "部分内容可疑——行动前先检查"
+ },
+ "It's a screenshot — get the words out": {
+  "de": "Es ist ein Screenshot – hol dir den Text heraus",
+  "es": "Es una captura: saca el texto",
+  "fr": "C'est une capture d'écran — récupérez le texte",
+  "hi": "यह स्क्रीनशॉट है — इसके शब्द निकालें",
+  "it": "È uno screenshot: estrai il testo",
+  "ja": "スクリーンショットです。文字を取り出しましょう",
+  "pt": "É uma captura de tela — tire o texto dela",
+  "zh": "这是截图——把文字提取出来"
  }
 }
