@@ -88,8 +88,10 @@ final class CleanerDuplicatesTests: XCTestCase {
     /// Two copies of an older clip, behind more than 500 newer photos — the case that was missed — are found as one
     /// group, and none of the 520 newer (all different) photos is called a copy.
     func testTwoCopiesOfAnOlderClipBehind500NewerPhotosAreFound() async throws {
-        let status = await PHPhotoLibrary.requestAuthorization(for: .readWrite)
-        XCTAssertEqual(status, .authorized, "the test simulator grants photo access (ios.yml)")
+        // Never ask: an "Allow?" popup in a test has nobody to tap it and the run hangs (11 Dec, 90 min).
+        // The workflows grant photo access with `simctl privacy` before testing; without it, fail in a second.
+        let status = PHPhotoLibrary.authorizationStatus(for: .readWrite)
+        XCTAssertEqual(status, .authorized, "grant photo access first: xcrun simctl privacy <sim> grant photos com.tenzy.toolkit")
         guard status == .authorized else { return }
         let base = Date(timeIntervalSince1970: 1_717_200_000)        // June 2024
         let clip = try await makeClip()

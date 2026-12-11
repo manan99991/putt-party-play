@@ -265,3 +265,10 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
   that diff before guessing. (23 Nov: the dissolve check broke when the simulator pop-out was switched off, not from drawing.)
 - **Prove the mechanism, not the hope.** A fix that depends on something being called (a delegate, a callback, an event)
   must show it was called, in a test or a printed trace.
+- **A new or changed workflow copies ios.yml's simulator setup** (erase, boot, on-screen keyboard, `simctl privacy grant`
+  for every permission) before any test. 11 Dec: the staging check skipped it; a test's "Allow photos?" popup hung the run
+  90 min, and two earlier failures ("Failed to terminate") were blamed on the time limits instead. Tests never call
+  `requestAuthorization`; they read the status and fail in a second if it isn't granted.
+- **Never wait blind on a long run.** Every test job runs `hangwatch.sh` so its log reaches ci-logs (`ios-live-<part>`)
+  every 10 min. A run past its normal time is read live and cancelled, not waited out. Never drop a time limit that
+  is catching a failure; the limit is the evidence, so read what it caught.

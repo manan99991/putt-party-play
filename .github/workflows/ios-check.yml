@@ -34,7 +34,7 @@ jobs:
         # 11 Dec: three runs sat 2 h in here. Not a hang: with no filter this ran ALL ~150 UI tests on one simulator, which
         # ios.yml splits over 15 parallel jobs (unit alone ~40 min, smoke ~50). This check compiles every target and runs
         # only unit + smoke; the full suites gate the TestFlight upload in ios.yml.
-        timeout-minutes: 140
+        timeout-minutes: 75   # a green run takes ~40 min
         run: |
           set -o pipefail
           UDID=$(xcrun simctl list devices available -j | python3 -c '
@@ -43,7 +43,18 @@ jobs:
           c=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
           c.sort(key=lambda x:(not x["name"].startswith("iPhone 17 Pro"), not x["name"].startswith("iPhone 16 Pro"), "Duo" in x["name"] or "Fold" in x["name"], x["name"])); print(c[0]["udid"])')
           echo "simulator=$UDID"
+          # 11 Dec: this check skipped ios.yml's simulator setup. A unit test asked for photo access, the "Allow?"
+          # popup had nobody to tap it, and the run sat 90 min (earlier runs: 'Failed to terminate' behind the same
+          # popup). Same setup as ios.yml now: clean simulator, on-screen keyboard, every permission granted first.
+          xcrun simctl shutdown "$UDID" 2>/dev/null || true; xcrun simctl erase "$UDID" || true
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
+          xcrun simctl boot "$UDID" || true; xcrun simctl bootstatus "$UDID" -b
+          for p in camera microphone photos location contacts speech-recognition; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
+          # Live log to ci-logs (ios-live-check) every 10 min and on any freeze, so a stuck run is read while it runs.
+          HW_LOG=build.log HW_PART=check GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" bash ../.github/tools/hangwatch.sh > hangwatch.log 2>&1 &
+          # The per-test limits stay: they turned the hang into a 2.5-min failure; without them it cost 90 min.
           xcodebuild test \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 600 \
             -project HandyTools.xcodeproj -scheme HandyTools \
             -destination "id=$UDID" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
