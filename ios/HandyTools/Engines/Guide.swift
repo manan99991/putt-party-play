@@ -438,4 +438,12 @@ enum Guide {
         for l in c.labels { if let hit = names.first(where: { l.contains($0.0) }) { return hit.1 } }
         return nil
     }
+
+    /// Whether an option makes sense for this photo: face jobs need a face, several-photo jobs need several.
+    static func fits(_ o: Option, clues c: Clues) -> Bool {
+        guard case .tool(let t) = o else { return true }
+        if ["faceemoji", "scenes"].contains(t) { return c.faces > 0 }
+        if t == "collage" { return c.count > 1 }
+        return true
+    }
 }

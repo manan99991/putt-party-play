@@ -224,6 +224,9 @@ final class GuideMenuReceiptTests: XCTestCase {
         XCTAssertEqual(Guide.guess(.init(light: 0.2), kind: .image)?.why, "It's on the dark side — brighten it")
         XCTAssertEqual(Guide.goal(ofTool: "studio", kind: .image, count: 1), "better")
         XCTAssertEqual(Guide.caption(.init(labels: ["seafood", "food"])), "Food")
+        XCTAssertFalse(Guide.fits(.tool("faceemoji"), clues: .init(faces: 0)))
+        XCTAssertTrue(Guide.fits(.tool("faceemoji"), clues: .init(faces: 2)))
+        XCTAssertFalse(Guide.fits(.tool("collage"), clues: .init(count: 1)))
         XCTAssertNil(Guide.guess(.init(), kind: .pdf))
     }
 

@@ -50,7 +50,14 @@ struct GuideView: View {
         let all = kind == .video ? (videoJobs.first { $0.goal == goal }?.options ?? []) : (goals.first { $0.goal == goal }?.options ?? [])
         // Never the same job twice (4 Dec recording: "Turn a photo into emoji art" listed twice): the first, best one stays.
         var seen = Set<String>()
-        return all.filter { seen.insert(Guide.title($0, count: given.count, kind: kind).lowercased()).inserted }
+        let unique = all.filter { seen.insert(Guide.title($0, count: given.count, kind: kind).lowercased()).inserted }
+        // 10 Dec deep pass: a food photo was offered Face Emoji and Put Me In… near the top. What the photo can't use
+        // (face jobs with no face, several-photo jobs for one) goes to the end, so the fitting ones lead.
+        guard let c = clues else { return unique }
+        return unique.enumerated().sorted { a, b in
+            let fa = Guide.fits(a.element, clues: c), fb = Guide.fits(b.element, clues: c)
+            return fa != fb ? fa : a.offset < b.offset
+        }.map(\.element)
     }
     /// A video's ways, sorted into the jobs people think in (Guide.videoJobs) — the whole choice on one screen.
     private var videoJobs: [(goal: String, options: [Guide.Option])] { memo.videoJobs ?? memo.keep(videoJobs: workOutVideoJobs()) }
