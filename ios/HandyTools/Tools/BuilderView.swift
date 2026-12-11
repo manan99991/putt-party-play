@@ -579,7 +579,9 @@ struct BuilderView: View {
         .scrollDismissesKeyboard(.interactively)
         }
         }
-        .sheet(item: $editing, onDismiss: returnToMine) { c in
+        // 11 Dec: Settings › How Tenzy works › Show me one opened this page only for the demo; closing the demo left a
+        // Home-looking page inside Settings with no tab bar. The page goes away with the demo.
+        .sheet(item: $editing, onDismiss: { returnToMine(); if showDemo { dismissPage() } }) { c in
             NavigationStack {
                 ChainEditor(chain: c, hint: editHint, good: editGood, gaps: editGaps, ask: editAsk) { saved in
                     if let i = mine.firstIndex(where: { $0.id == saved.id }) { mine[i] = saved; persist(); editing = nil; editHint = nil }
