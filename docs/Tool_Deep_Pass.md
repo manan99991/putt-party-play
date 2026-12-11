@@ -60,3 +60,13 @@ speed, and what a best-in-class app does that Tenzy doesn't. "Built" = in code o
 | Search | "reply to a message" | noisy | art-filter and beat-reel flows listed | short queries keep full answers |
 | Recent results | 20 results | partly | videos/sounds/PDFs had no picture and couldn't be opened | thumbnails and icons, Quick Look on tap |
 | My helpers · emoji art helper | mussels photo | yes | run page offered Scan a document / Choose a PDF and "all go into one PDF"; "tool" wording | picture helpers take photos only, photo picker without screenshots, "helper" |
+
+## Android parity still to port (iOS-first, per Manan)
+- Guide: screenshots + scam signs → Scam Check; Copy/Hear the words flows; menus over several photos; photo-only pickers
+- Scam Check: newest screenshot, handoff, capped text box
+- Collage: hero pick / remove / shuffle / caption; Menu: several pages; Sticker word ideas
+- Funny Moments: just the moment + frame preview; video "sound" titles without MP3; silent-audio warning
+- Autoruns: sample receipt, 30-day week film, scroll to the offered autorun, tidy keeps faces, voice folder check
+- Shrink videos: five biggest picked; Alerts limits; Recently deleted wording; Sheets totals + clean rows
+- Text Studio reply answers; search full-answer filter; diary late-night day; checklist misread filter
+- Home: quick answers, alerts page, business art, sections with ready-made list, how-to films re-filmed
