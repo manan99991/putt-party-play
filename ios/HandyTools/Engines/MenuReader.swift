@@ -115,7 +115,7 @@ enum MenuReader {
     // (元 円 원 € kr…). It may follow a space, a run of dots or dashes, or sit straight after a Chinese/Japanese
     // dish name with no space at all ("香辣鱼50元").
     private static let priceRE = try! NSRegularExpression(
-        pattern: #"(?:[.\-–—·_~]{2,}|\s|^|(?<=[^\x00-\x7F]))((?:[€£$¥￥₹₩₺฿]|usd|eur|gbp|chf|rmb|cny|rs\.?)\s?)?(\d{1,5}(?:[.,]\d{1,2})?)\s?(€|£|\$|¥|￥|₹|₩|₺|฿|元|円|원|块|eur|usd|chf|kr|zł|rmb|yuan|tl)?\s*$"#,
+        pattern: #"(?:[.\-–—·_~]{2,}|\s[.\-–—·_~]?|^|(?<=[^\x00-\x7F]))((?:[€£$¥￥₹₩₺฿]|usd|eur|gbp|chf|rmb|cny|rs\.?)\s?)?(\d{1,5}(?:[.,]\d{1,2})?)\s?(€|£|\$|¥|￥|₹|₩|₺|฿|元|円|원|块|eur|usd|chf|kr|zł|rmb|yuan|tl)?\s*$"#,
         options: [.caseInsensitive])
     private static let spacedDigits = try! NSRegularExpression(pattern: #"(?<=\d) (?=\d)"#)
 
@@ -186,6 +186,8 @@ enum MenuReader {
             let before = line[..<r.lowerBound]
             if before.split(separator: " ").count >= 2, before.suffix(6).allSatisfy({ !$0.isNumber }) { line = String(before) + "5" }
         }
+        // On a Chinese menu "15J" is 15元 read badly (10 Dec, Manan's menu photo).
+        if line.contains(where: { isCJK($0) }) { line = line.replacingOccurrences(of: #"(?<=\d)J$"#, with: "元", options: .regularExpression) }
         // "S 15 99" (the point lost) is $15.99; "5 18.99" is a $ read as 5; "S13.99" is $13.99.
         var t = line.replacingOccurrences(of: #"(?<=\s)[S$5]\s?(\d{1,3}) (\d{2})(?=\s|$)"#, with: "\\$$1.$2", options: .regularExpression)
         t = t.replacingOccurrences(of: #"(?<=\s)5 (?=\d{1,3}[.,]\d{2}(\s|$))"#, with: "\\$", options: .regularExpression)
@@ -262,8 +264,23 @@ enum MenuReader {
     /// 2. The page is cut into its blocks the way a person reads it: at the empty gutters between columns and the
     ///    gaps between sections (an XY cut), so panels, screens and columns are read one at a time.
     /// 3. Inside a block, pieces on the same row become one line, left to right.
+    /// "38元 蒜苔肉丝": the camera read one dish's price and the next column's dish as one piece (10 Dec, Manan's
+    /// two-column Chinese menu). The price goes back to its own piece, so it joins the dish on its left.
+    static func splitPriceThenDish(_ b: Box) -> [Box] {
+        let t = b.text.trimmingCharacters(in: .whitespaces)
+        guard let m = t.range(of: #"^(?:[€£$¥￥]\s?)?\d{1,4}(?:[.,]\d{1,2})?\s?(?:元|円|원|块)?(?=\s+\S)"#, options: .regularExpression) else { return [b] }
+        let rest = t[m.upperBound...].trimmingCharacters(in: .whitespaces)
+        guard cjkShare(rest) > 0.5, rest.count >= 2, splitPrice(rest) == nil else { return [b] }
+        let price = String(t[m])
+        let share = CGFloat(price.count) / CGFloat(max(1, price.count + 1 + rest.count))
+        var p = b, d = b
+        p.text = price; p.rect = CGRect(x: b.rect.minX, y: b.rect.minY, width: b.rect.width * share, height: b.rect.height)
+        d.text = rest; d.rect = CGRect(x: b.rect.minX + b.rect.width * (share + 0.03), y: b.rect.minY, width: b.rect.width * (1 - share - 0.03), height: b.rect.height)
+        return [p, d]
+    }
+
     static func lines(from boxes: [Box]) -> [String] {
-        var parts = boxes.filter { !$0.text.trimmingCharacters(in: .whitespaces).isEmpty }
+        var parts = boxes.filter { !$0.text.trimmingCharacters(in: .whitespaces).isEmpty }.flatMap(splitPriceThenDish)
         let prices = parts.indices.filter { isPriceOnly(parts[$0].text) }.sorted { parts[$0].rect.minX < parts[$1].rect.minX }
         for pi in prices where !parts[pi].text.isEmpty {
             let price = parts[pi]
@@ -681,6 +698,13 @@ enum MenuReader {
     /// Two dishes the camera read as one line ("Surf & Turf 30 Maître d'Hôtel Butter 7"): split after a price that is
     /// followed by a new capitalised name which ends in a price of its own.
     static func splitDishes(_ line: String, strict: Bool) -> [String] {
+        // "湘西土匪鸭 45元 干煸牛肉丝 38元": dishes from side-by-side columns read as one row; each priced dish is its own.
+        if cjkShare(line) > 0.3, line.range(of: #"\d\s?[元円块]\s+\p{Han}"#, options: .regularExpression) != nil {
+            // A section name read onto the same row ("凉菜篇 糖醋排骨 32元") goes on its own line, as a heading.
+            return line.replacingOccurrences(of: #"(?<=\d)\s?([元円块])\s+(?=\p{Han})"#, with: "$1\n", options: .regularExpression)
+                .replacingOccurrences(of: #"(?m)^(\p{Han}{1,4}[篇类])\s+(?=\p{Han})"#, with: "$1\n", options: .regularExpression)
+                .split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+        }
         let price = strict ? #"(?:[€£$¥₹]\s?\d{1,4}(?:[.,]\d{2})?|\d{1,4}[.,]\d{2})"# : #"(?:[€£$¥₹]\s?)?\d{1,4}(?:[.,]\d{2})?"#
         guard let re = try? NSRegularExpression(pattern: #"(?<=[A-Za-z\)]\s)"# + price + #"(?=\s+\p{Lu}\p{Ll})"#) else { return [line] }
         let ns = line as NSString
