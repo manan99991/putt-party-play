@@ -1,60 +1,60 @@
-Test Case '-[HandyToolsTests.EngineTests testCrossfadeHalfwayIsAMixOfBothPhotos]' started.
-Test Case '-[HandyToolsTests.EngineTests testCrossfadeHalfwayIsAMixOfBothPhotos]' passed (2.525 seconds).
-Test Case '-[HandyToolsTests.EngineTests testCutoutEdgesArePulledInAndFeathered]' started.
-Test Case '-[HandyToolsTests.EngineTests testCutoutEdgesArePulledInAndFeathered]' passed (0.116 seconds).
-Test Case '-[HandyToolsTests.EngineTests testDailyBriefSaysWhatMattersToday]' started.
-Test Case '-[HandyToolsTests.EngineTests testDailyBriefSaysWhatMattersToday]' passed (0.007 seconds).
-Test Case '-[HandyToolsTests.EngineTests testDataGrabReceiptCardEventTable]' started.
-Test Case '-[HandyToolsTests.EngineTests testDataGrabReceiptCardEventTable]' passed (0.086 seconds).
-Test Case '-[HandyToolsTests.EngineTests testDescribeItBuildsWhatWasAskedOrSaysWhatsMissing]' started.
-Test Case '-[HandyToolsTests.EngineTests testDescribeItBuildsWhatWasAskedOrSaysWhatsMissing]' passed (0.241 seconds).
-Test Case '-[HandyToolsTests.EngineTests testDictationLosesFillersAndStumbles]' started.
-Test Case '-[HandyToolsTests.EngineTests testDictationLosesFillersAndStumbles]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.EngineTests testDuplicateHashSeparatesDifferentDocuments]' started.
-Test Case '-[HandyToolsTests.EngineTests testDuplicateHashSeparatesDifferentDocuments]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.EngineTests testEnhanceProducesAValidImageBothModes]' started.
-Test Case '-[HandyToolsTests.EngineTests testEnhanceProducesAValidImageBothModes]' passed (0.520 seconds).
-Test Case '-[HandyToolsTests.EngineTests testEveryAnimationHasRealInBetweenFramesAndTheCurlTurnsLikeABook]' started.
-Test Case '-[HandyToolsTests.EngineTests testEveryAnimationHasRealInBetweenFramesAndTheCurlTurnsLikeABook]' passed (22.548 seconds).
-Test Case '-[HandyToolsTests.EngineTests testEverydayRequestsBuildWhatTheySay]' started.
-Test Case '-[HandyToolsTests.EngineTests testEverydayRequestsBuildWhatTheySay]' passed (0.591 seconds).
-Test Case '-[HandyToolsTests.EngineTests testEveryPenColourSavesAVisibleSignature]' started.
-Test Case '-[HandyToolsTests.EngineTests testEveryPenColourSavesAVisibleSignature]' passed (0.372 seconds).
-Test Case '-[HandyToolsTests.EngineTests testEveryVoiceSoundsDifferentAndPreviewsAreShort]' started.
-Test Case '-[HandyToolsTests.EngineTests testEveryVoiceSoundsDifferentAndPreviewsAreShort]' passed (4.403 seconds).
-Test Case '-[HandyToolsTests.EngineTests testExcelWorkbookKeepsNumbersAsNumbers]' started.
-Test Case '-[HandyToolsTests.EngineTests testExcelWorkbookKeepsNumbersAsNumbers]' passed (0.036 seconds).
-Test Case '-[HandyToolsTests.EngineTests testFaceEmojiCoversOnlyChosenFacesAndMergesDetections]' started.
-Test Case '-[HandyToolsTests.EngineTests testFaceEmojiCoversOnlyChosenFacesAndMergesDetections]' passed (0.754 seconds).
-Test Case '-[HandyToolsTests.EngineTests testFileKindClassifier]' started.
-Test Case '-[HandyToolsTests.EngineTests testFileKindClassifier]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.EngineTests testFillFormWritesRealFields]' started.
-Test Case '-[HandyToolsTests.EngineTests testFillFormWritesRealFields]' passed (0.325 seconds).
-Test Case '-[HandyToolsTests.EngineTests testFitItKnowsWhereThingsAreGoing]' started.
-Test Case '-[HandyToolsTests.EngineTests testFitItKnowsWhereThingsAreGoing]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.EngineTests testFlashlightMorseSirenAndShortcut]' started.
-Test Case '-[HandyToolsTests.EngineTests testFlashlightMorseSirenAndShortcut]' passed (0.027 seconds).
-Test Case '-[HandyToolsTests.EngineTests testGeoFormatting]' started.
-Test Case '-[HandyToolsTests.EngineTests testGeoFormatting]' passed (0.009 seconds).
-Test Case '-[HandyToolsTests.EngineTests testGifFromPhotosHasEveryFrame]' started.
-Test Case '-[HandyToolsTests.EngineTests testGifFromPhotosHasEveryFrame]' passed (0.027 seconds).
-Test Case '-[HandyToolsTests.EngineTests testGlossaryFindsTermsAndRedFlags]' started.
-Test Case '-[HandyToolsTests.EngineTests testGlossaryFindsTermsAndRedFlags]' passed (0.032 seconds).
-Test Case '-[HandyToolsTests.EngineTests testIdentifierCleansLabels]' started.
-Test Case '-[HandyToolsTests.EngineTests testIdentifierCleansLabels]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.EngineTests testKeepOnlyMyNewestScreenshots]' started.
-Test Case '-[HandyToolsTests.EngineTests testKeepOnlyMyNewestScreenshots]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.EngineTests testLabelDecodeFlagsAndServingMath]' started.
-Test Case '-[HandyToolsTests.EngineTests testLabelDecodeFlagsAndServingMath]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.EngineTests testLightPanelFindsTheReceiptInADarkScreenshot]' started.
-Test Case '-[HandyToolsTests.EngineTests testLightPanelFindsTheReceiptInADarkScreenshot]' passed (0.117 seconds).
-Test Case '-[HandyToolsTests.EngineTests testLinkCleanerStripsTrackingAndUnwrapsRedirects]' started.
-Test Case '-[HandyToolsTests.EngineTests testLinkCleanerStripsTrackingAndUnwrapsRedirects]' passed (0.011 seconds).
-Test Case '-[HandyToolsTests.EngineTests testLongScreenshotFindsTheLatestScrollAndCutsPages]' started.
-Test Case '-[HandyToolsTests.EngineTests testLongScreenshotFindsTheLatestScrollAndCutsPages]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.EngineTests testLookingForPlacesFindsThemNearby]' started.
-Test Case '-[HandyToolsTests.EngineTests testLookingForPlacesFindsThemNearby]' passed (0.034 seconds).
-Test Case '-[HandyToolsTests.EngineTests testMagnifierPipelineKeepsExtentAndAppliesLooks]' started.
-Test Case '-[HandyToolsTests.EngineTests testMagnifierPipelineKeepsExtentAndAppliesLooks]' passed (0.129 seconds).
-Test Case '-[HandyToolsTests.EngineTests testMakeSearchableAddsRealTextLayer]' started.
-2026-12-11 01:41:59.343119+0000 HandyTools[6724:111834] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105a11400> connection from pid 6724 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105a11400> connection from pid 6724 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testPassportPhotosMeetEachCountrysRules]' skipped (0.002 seconds).
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testPDFToolsKeepEveryPageAndDoWhatTheySay]' started.
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testPDFToolsKeepEveryPageAndDoWhatTheySay]' skipped (0.003 seconds).
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testPhotoFlowsDeliverWhatTheySay]' started.
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testPhotoFlowsDeliverWhatTheySay]' skipped (0.006 seconds).
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testProfilePictureCentresTheFace]' started.
+Test Case '-[HandyToolsTests.ToolOutputQualityTests testProfilePictureCentresTheFace]' skipped (0.005 seconds).
+Test Case '-[HandyToolsTests.ToughPhotoTests testCORDReceipts]' started.
+Test Case '-[HandyToolsTests.ToughPhotoTests testCORDReceipts]' skipped (0.004 seconds).
+Test Case '-[HandyToolsTests.ToughPhotoTests testGeneratedCardsUnderTrouble]' started.
+Test Case '-[HandyToolsTests.ToughPhotoTests testGeneratedCardsUnderTrouble]' skipped (0.002 seconds).
+Test Case '-[HandyToolsTests.ToughPhotoTests testGeneratedPostersUnderTrouble]' started.
+Test Case '-[HandyToolsTests.ToughPhotoTests testGeneratedPostersUnderTrouble]' skipped (0.005 seconds).
+Test Case '-[HandyToolsTests.ToughPhotoTests testHandwritingIsRead]' started.
+Test Case '-[HandyToolsTests.ToughPhotoTests testHandwritingIsRead]' skipped (0.004 seconds).
+Test Case '-[HandyToolsTests.ToughPhotoTests testMyPhotosSurviveCameraTrouble]' started.
+Test Case '-[HandyToolsTests.ToughPhotoTests testMyPhotosSurviveCameraTrouble]' skipped (0.031 seconds).
+Test Case '-[HandyToolsTests.TrailerTests testATrailerIsReallyMade]' started.
+Test Case '-[HandyToolsTests.TrailerTests testATrailerIsReallyMade]' passed (92.530 seconds).
+Test Case '-[HandyToolsTests.TrailerTests testCardsFadeInGrowAndTheTitleFlashesHardest]' started.
+Test Case '-[HandyToolsTests.TrailerTests testCardsFadeInGrowAndTheTitleFlashesHardest]' passed (0.056 seconds).
+Test Case '-[HandyToolsTests.TrailerTests testTheCutsFillEveryMomentAndTheSlowShotsAreSlow]' started.
+Test Case '-[HandyToolsTests.TrailerTests testTheCutsFillEveryMomentAndTheSlowShotsAreSlow]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.TrailerTests testTheNarratorSpeaks]' started.
+Test Case '-[HandyToolsTests.TrailerTests testTheNarratorSpeaks]' passed (0.546 seconds).
+Test Case '-[HandyToolsTests.TrailerTests testTheScoreHoldsItsBreathThenHitsOnTheTitle]' started.
+Test Case '-[HandyToolsTests.TrailerTests testTheScoreHoldsItsBreathThenHitsOnTheTitle]' passed (4.856 seconds).
+Test Case '-[HandyToolsTests.TrailerTests testTheShapeIsWholeBarsWithItsCardsAndHits]' started.
+Test Case '-[HandyToolsTests.TrailerTests testTheShapeIsWholeBarsWithItsCardsAndHits]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.TravelPackTests testPapersForTravelAreInThePack]' started.
+Test Case '-[HandyToolsTests.TravelPackTests testPapersForTravelAreInThePack]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.TravelPackTests testPassportUnderSixMonthsIsFlagged]' started.
+Test Case '-[HandyToolsTests.TravelPackTests testPassportUnderSixMonthsIsFlagged]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.TuneGuideTests testWhichWayToTurnThePeg]' started.
+Test Case '-[HandyToolsTests.TuneGuideTests testWhichWayToTurnThePeg]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.UnderstandTests testCalendarDaysAreAlignedToTheRightMonth]' started.
+Test Case '-[HandyToolsTests.UnderstandTests testCalendarDaysAreAlignedToTheRightMonth]' passed (0.057 seconds).
+Test Case '-[HandyToolsTests.UnderstandTests testItemsLoseTheirBoxesAndKeepTheirTicks]' started.
+Test Case '-[HandyToolsTests.UnderstandTests testItemsLoseTheirBoxesAndKeepTheirTicks]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.UnderstandTests testListsKeepHeadingsAndColumns]' started.
+Test Case '-[HandyToolsTests.UnderstandTests testListsKeepHeadingsAndColumns]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.UnderstandTests testPeopleByDay]' started.
+Test Case '-[HandyToolsTests.UnderstandTests testPeopleByDay]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.UnderstandTests testPlannerKeepsWhatWasChosen]' started.
+Test Case '-[HandyToolsTests.UnderstandTests testPlannerKeepsWhatWasChosen]' passed (0.029 seconds).
+Test Case '-[HandyToolsTests.UnderstandTests testTimesWrittenOnCalendars]' started.
+Test Case '-[HandyToolsTests.UnderstandTests testTimesWrittenOnCalendars]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.UpsideDownPageTests testAnUpsideDownPageIsSpottedAndAnUprightOneIsNot]' started.
+Test Case '-[HandyToolsTests.UpsideDownPageTests testAnUpsideDownPageIsSpottedAndAnUprightOneIsNot]' passed (0.462 seconds).
+Test Case '-[HandyToolsTests.VaultExpiryTests testAmericanLicenceIsMonthFirst]' started.
+Test Case '-[HandyToolsTests.VaultExpiryTests testAmericanLicenceIsMonthFirst]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.VaultExpiryTests testCardMonthYearMeansTheEndOfThatMonth]' started.
+Test Case '-[HandyToolsTests.VaultExpiryTests testCardMonthYearMeansTheEndOfThatMonth]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.VaultExpiryTests testMachineReadableLinesWin]' started.
+Test Case '-[HandyToolsTests.VaultExpiryTests testMachineReadableLinesWin]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.VaultExpiryTests testPassportExpiryIsReadFromTheLabelledLine]' started.
+Test Case '-[HandyToolsTests.VaultExpiryTests testPassportExpiryIsReadFromTheLabelledLine]' passed (0.029 seconds).
+Test Case '-[HandyToolsTests.VaultExpiryTests testRemindersSixMonthsAndOneMonthBeforeOnlyWhileAhead]' started.
+Test Case '-[HandyToolsTests.VaultExpiryTests testRemindersSixMonthsAndOneMonthBeforeOnlyWhileAhead]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.VideoFXPlaybackTests testPreviewPlaysWithTheEffectsOn]' started.

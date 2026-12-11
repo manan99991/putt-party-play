@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.EngineTests testFillFormWritesRealFields]' started.
-2026-12-11 01:41:47.208376+0000 HandyTools[6724:25693] CoreText note: Client requested name ".SFUI-Regular", it will get TimesNewRomanPSMT rather than the intended font. All system UI font access should be through proper APIs such as CTFontCreateUIFontForLanguage() or +[UIFont systemFontOfSize:].
-2026-12-11 01:41:47.208567+0000 HandyTools[6724:25693] CoreText note: Set a breakpoint on CTFontLogSystemFontNameRequest to debug.
-Test Case '-[HandyToolsTests.EngineTests testFillFormWritesRealFields]' passed (0.325 seconds).
-Test Case '-[HandyToolsTests.EngineTests testFitItKnowsWhereThingsAreGoing]' started.
-Test Case '-[HandyToolsTests.EngineTests testFitItKnowsWhereThingsAreGoing]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.EngineTests testFlashlightMorseSirenAndShortcut]' started.
-Test Case '-[HandyToolsTests.EngineTests testFlashlightMorseSirenAndShortcut]' passed (0.027 seconds).
-Test Case '-[HandyToolsTests.EngineTests testGeoFormatting]' started.
-Test Case '-[HandyToolsTests.EngineTests testGeoFormatting]' passed (0.009 seconds).
-Test Case '-[HandyToolsTests.EngineTests testGifFromPhotosHasEveryFrame]' started.
-2026-12-11 01:41:47.381109+0000 HandyTools[6724:25693] [] CVPixelBufferCreate returned err -6680. width 120, height 120, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-11 01:41:47.381975+0000 HandyTools[6724:25693] [] CVPixelBufferCreate returned err -6680. width 120, height 120, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-11 01:41:47.382440+0000 HandyTools[6724:25693] [] CVPixelBufferCreate returned err -6680. width 120, height 120, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-Test Case '-[HandyToolsTests.EngineTests testGifFromPhotosHasEveryFrame]' passed (0.027 seconds).
-Test Case '-[HandyToolsTests.EngineTests testGlossaryFindsTermsAndRedFlags]' started.
-Test Case '-[HandyToolsTests.EngineTests testGlossaryFindsTermsAndRedFlags]' passed (0.032 seconds).
-Test Case '-[HandyToolsTests.EngineTests testIdentifierCleansLabels]' started.
-Test Case '-[HandyToolsTests.EngineTests testIdentifierCleansLabels]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.EngineTests testKeepOnlyMyNewestScreenshots]' started.
-Test Case '-[HandyToolsTests.EngineTests testKeepOnlyMyNewestScreenshots]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.EngineTests testLabelDecodeFlagsAndServingMath]' started.
-Test Case '-[HandyToolsTests.EngineTests testLabelDecodeFlagsAndServingMath]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.EngineTests testLightPanelFindsTheReceiptInADarkScreenshot]' started.
-Test Case '-[HandyToolsTests.EngineTests testLightPanelFindsTheReceiptInADarkScreenshot]' passed (0.117 seconds).
-Test Case '-[HandyToolsTests.EngineTests testLinkCleanerStripsTrackingAndUnwrapsRedirects]' started.
-Test Case '-[HandyToolsTests.EngineTests testLinkCleanerStripsTrackingAndUnwrapsRedirects]' passed (0.011 seconds).
-Test Case '-[HandyToolsTests.EngineTests testLongScreenshotFindsTheLatestScrollAndCutsPages]' started.
-Test Case '-[HandyToolsTests.EngineTests testLongScreenshotFindsTheLatestScrollAndCutsPages]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.EngineTests testLookingForPlacesFindsThemNearby]' started.
-Test Case '-[HandyToolsTests.EngineTests testLookingForPlacesFindsThemNearby]' passed (0.034 seconds).
-Test Case '-[HandyToolsTests.EngineTests testMagnifierPipelineKeepsExtentAndAppliesLooks]' started.
-Test Case '-[HandyToolsTests.EngineTests testMagnifierPipelineKeepsExtentAndAppliesLooks]' passed (0.129 seconds).
-Test Case '-[HandyToolsTests.EngineTests testMakeSearchableAddsRealTextLayer]' started.
-2026-12-11 01:41:54.208642+0000 HandyTools[6724:100546] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 01:41:54.306388+0000 HandyTools[6724:100546] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 01:41:55.019198+0000 HandyTools[6724:108424] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 01:41:55.342863+0000 HandyTools[6724:61164] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 01:41:59.343119+0000 HandyTools[6724:111834] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105a11400> connection from pid 6724 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105a11400> connection from pid 6724 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
-2026-12-11 01:41:59.347670+0000 HandyTools[6724:110741] [UAFAssetManager] Failed to grant sandbox extension: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105a11400> connection from pid 6724 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x105a11400> connection from pid 6724 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+Test Case '-[HandyToolsTests.VaultExpiryTests testPassportExpiryIsReadFromTheLabelledLine]' started.
+2026-12-11 01:51:46.821741+0000 HandyTools[6724:159197] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.VaultExpiryTests testPassportExpiryIsReadFromTheLabelledLine]' passed (0.029 seconds).
+Test Case '-[HandyToolsTests.VaultExpiryTests testRemindersSixMonthsAndOneMonthBeforeOnlyWhileAhead]' started.
+Test Case '-[HandyToolsTests.VaultExpiryTests testRemindersSixMonthsAndOneMonthBeforeOnlyWhileAhead]' passed (0.001 seconds).
+Test Suite 'VaultExpiryTests' passed at 2026-12-11 01:51:46.829.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.037 (0.043) seconds
+Test Suite 'VideoFXPlaybackTests' started at 2026-12-11 01:51:46.829.
+Test Case '-[HandyToolsTests.VideoFXPlaybackTests testPreviewPlaysWithTheEffectsOn]' started.
+2026-12-11 01:51:47.243189+0000 HandyTools[6724:160430] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-11 01:51:47.246565+0000 HandyTools[6724:160430] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-11 01:51:52.257757+0000 HandyTools[6724:175651] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-11 01:51:52.333692+0000 HandyTools[6724:175651] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-11 01:51:52.405730+0000 HandyTools[6724:160430] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-11 01:51:53.653409+0000 HandyTools[6724:175652] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-11 01:51:53.966641+0000 HandyTools[6724:159197] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-11 01:51:54.636821+0000 HandyTools[6724:159197] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+VIDEOFX| sample: codec 61766331 size (1080.0, 1350.0) duration 7.0
+2026-12-11 01:51:57.933012+0000 HandyTools[6724:176172] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22728
+2026-12-11 01:51:57.939812+0000 HandyTools[6724:176172] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-11 01:51:57.939972+0000 HandyTools[6724:176172] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-11 01:51:59.020405+0000 HandyTools[6724:160887] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-11 01:51:59.184986+0000 HandyTools[6724:175651] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+VIDEOFX| plain: frames 8 screen false status 1 t 1.56 wait - err - 0 - under - 0 log -
+VIDEOFX| comp: render (1080.0, 1350.0) frame 0.03333333333333333 instructions 1
+2026-12-11 01:51:59.568929+0000 HandyTools[6724:176169] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22728
+VIDEOFX| effects: frames 0 screen false status 2 t 0.00 wait AVPlayerWaitingWhileEvaluatingBufferingRateReason err AVFoundationErrorDomain -11800 An unknown error occurred (-12784) under NSOSStatusErrorDomain -12784 log -
+2026-12-11 01:52:00.132061+0000 HandyTools[6724:159197] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-11 01:52:00.185446+0000 HandyTools[6724:159197] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-11 01:52:00.191474+0000 HandyTools[6724:176171] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22728
+VIDEOFX| effects on screen: frames 0 screen true status 2 t 0.00 wait AVPlayerWaitingWhileEvaluatingBufferingRateReason err AVFoundationErrorDomain -11800 An unknown error occurred (-12784) under NSOSStatusErrorDomain -12784 log -
+VIDEOFX| live works: false on screen: false
+2026-12-11 01:52:00.275897+0000 HandyTools[6724:176266] [] <<<< IQ-Table >>>> signalled err=-16280 at <>:380
+2026-12-11 01:52:00.298255+0000 HandyTools[6724:160430] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-11 01:52:00.301729+0000 HandyTools[6724:160430] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-11 01:52:00.304192+0000 HandyTools[6724:160430] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-11 01:52:00.304651+0000 HandyTools[6724:160430] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-11 01:52:00.306622+0000 HandyTools[6724:160430] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
+2026-12-11 01:52:00.307097+0000 HandyTools[6724:160430] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-11 01:52:00.336608+0000 HandyTools[6724:176891] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
