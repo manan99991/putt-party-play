@@ -11,3 +11,8 @@ The biggest Tenzy yet.
 • Open files in Tenzy from Files, Mail or Downloads
 • Open a zip and see every file inside, then pick several to save or share at once
 • Search understands what you mean, even with typos
+• Medicine reminders: scan the pharmacy label and the times, dose and refills fill themselves in
+• Compare prices reads real pack sizes and shelf tags, and ranks a whole shelf from one photo
+• Scam Check catches more scams, with a second opinion from the on-device AI
+• Reminders understand "next Friday", "in 3 days", "half past 3" and more
+• Receipts, business cards, passports and IDs, and passport photos are read more accurately

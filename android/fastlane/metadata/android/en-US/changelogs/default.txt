@@ -1,7 +1,5 @@
-• Video Studio Time Machine: turn a clip into a 1920s silent film, Wild West, 80s VHS, Breaking News and more
-• Open a zip and see every file inside, then pick several to save or share at once
-• Search understands what you mean, even with typos
-• Tap anywhere to put the keyboard away
-• Think it through: a question or a plan is never chopped into a to-do list
-• Looking for somewhere to go? Places near you open straight in Maps
-• Buttons and labels now show in your chosen language
+• Medicine reminders: scan the pharmacy label and the reminders fill themselves in
+• Compare prices: snap a shelf and see the best deal
+• Scam Check and the writing tools use on-device AI on phones that have it
+• Receipts and business cards are read more accurately
+• Back from Build or Settings goes Home; Clean Up and Codes notice when you grant access
