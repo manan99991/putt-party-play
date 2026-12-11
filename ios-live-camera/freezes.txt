@@ -1,0 +1,1 @@
+SLOW| main thread busy at 19:46:12 (sample 5): 79% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance ToolDestination | closure #1 in static AnimateView.$s10HandyTools11AnimateViewV6player33_C6846733594BE6EB1CBDDF1D06B5631ALL5StatefMp_20_initialStoredValue_fMu_.getter | AVPlayer.__allocating_init() | @nonobjc AVPlayer.init()

@@ -1,40 +1,40 @@
-    t =    89.15s     Wait for com.tenzy.toolkit to idle
-    t =    89.15s     Find the "celebrate-make" Button
-    t =    89.25s     Check for interrupting elements affecting "celebrate-make" Button
-    t =    89.35s     Synthesize event
-    t =    89.81s     Wait for com.tenzy.toolkit to idle
-    t =    89.90s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
-    t =   100.36s Checking existence of `"studio-post" Any`
-    t =   110.55s Checking existence of `"studio-post" Any`
-    t =   120.74s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|31 s and still waiting
-    t =   130.91s Checking existence of `"studio-post" Any`
-    t =   141.28s Checking existence of `"studio-post" Any`
-    t =   151.57s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|61 s and still waiting
-    t =   161.82s Checking existence of `"studio-post" Any`
-    t =   172.05s Checking existence of `"studio-post" Any`
-    t =   182.38s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|92 s and still waiting
-    t =   192.60s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|found after 102 s
-    t =   192.66s Checking existence of `"video-finish" Any`
-    t =   192.72s Waiting 4.0s for "post-tiktok" Button to exist
-    t =   193.78s     Checking `Expect predicate `existsNoRetry == 1` for object "post-tiktok" Button`
-    t =   193.78s         Checking existence of `"post-tiktok" Button`
-    t =   193.82s Checking existence of `"post-tiktok" Button`
-    t =   193.85s Checking existence of `"post-tiktok" Button`
-    t =   193.89s Find the "post-tiktok" Button
-    t =   194.99s Tap "post-tiktok" Button
-    t =   194.99s     Wait for com.tenzy.toolkit to idle
-    t =   194.99s     Find the "post-tiktok" Button
-    t =   195.03s     Check for interrupting elements affecting "post-tiktok" Button
-    t =   195.10s     Synthesize event
-    t =   195.41s     Wait for com.tenzy.toolkit to idle
-    t =   195.46s Checking existence of `"post-open" Button`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
-    t =   205.59s Checking existence of `"post-open" Button`
-<unknown>:0: warning: -[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|found after 10 s
-    t =   205.80s Tear Down
+    t =    92.91s             Wait for com.tenzy.toolkit to idle
+    t =    92.92s             Find the "goal-doc" Button
+    t =    93.06s             Check for interrupting elements affecting "goal-doc" Button
+    t =    93.18s             Synthesize event
+    t =    93.49s             Wait for com.tenzy.toolkit to idle
+    t =    96.87s         Waiting 8.0s for Any (First Match) to exist
+    t =    97.93s             Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    97.94s                 Checking existence of `Any (First Match)`
+    t =    98.09s         Tap Any (First Match)
+    t =    98.09s             Wait for com.tenzy.toolkit to idle
+    t =    98.10s             Find the Any (First Match)
+    t =    98.29s             Check for interrupting elements affecting "guide-tool-scan" Button
+    t =    98.49s             Synthesize event
+    t =    98.85s             Wait for com.tenzy.toolkit to idle
+    t =   105.94s         Checking existence of `Button (First Match)`
+    t =   106.24s         Find the Button (First Match)
+    t =   106.36s         Tap "BackButton" Button
+    t =   106.37s             Wait for com.tenzy.toolkit to idle
+    t =   106.37s             Find the "BackButton" Button
+    t =   106.40s             Check for interrupting elements affecting "BackButton" Button
+    t =   106.73s             Synthesize event
+    t =   107.06s             Wait for com.tenzy.toolkit to idle
+    t =   108.68s         Checking existence of `Button (First Match)`
+    t =   108.70s         Find the Button (First Match)
+    t =   108.74s         Tap "BackButton" Button
+    t =   108.74s             Wait for com.tenzy.toolkit to idle
+    t =   108.74s             Find the "BackButton" Button
+    t =   108.76s             Check for interrupting elements affecting "BackButton" Button
+    t =   108.83s             Synthesize event
+    t =   109.14s             Wait for com.tenzy.toolkit to idle
+    t =   110.53s Tear Down
+Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' passed (111.028 seconds).
+Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' started.
+    t =     0.00s Start Test at 2026-12-11 19:47:22.723
+    t =     0.17s Set Up
+    t =     0.18s         Open com.tenzy.toolkit
+    t =     0.18s             Launch com.tenzy.toolkit
+    t =     0.18s                 Terminate com.tenzy.toolkit:41921
+2026-12-11 19:47:36.088 xcodebuild[2872:14971] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 19:47:36.090 xcodebuild[2872:14971] [MT] IDELaunchParametersSnapshot: no debugger version
