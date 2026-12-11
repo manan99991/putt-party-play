@@ -93,6 +93,10 @@ struct StickerMakerView: View {
             SmartPhotoButton(kind: .any, max: 12, picked: { imgs in cut(Array(imgs.prefix(12))) }) {
                 Label(L("Choose photos"), systemImage: "photo.on.rectangle.angled").frame(maxWidth: .infinity)
             }.primaryButton()
+            // A sticker of what's in front of you: the dog, the cake (10 Dec — only Choose was offered).
+            CameraButton(took: { if case .photo(let img) = $0 { cut([img]) } }) {
+                Label(L("Take a photo"), systemImage: "camera").frame(maxWidth: .infinity)
+            }.secondaryButton().accessibilityIdentifier("tool-camera")
             if cutting { ToolProgressBar(value: cutProgress, label: "Cutting out your stickers…") }
             if let n = note { Text(L(n)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
