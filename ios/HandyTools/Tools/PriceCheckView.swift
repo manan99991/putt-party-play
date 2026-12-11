@@ -64,15 +64,6 @@ private struct ComparePanel: View {
             if busy { HStack(spacing: HandySpacing.s8) { BusySpinner(); Text(L("Reading prices…")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) } }
             if let scanNote { Text(scanNote).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
 
-            if usesOz {
-                Toggle(isOn: Binding(get: { troy }, set: { troyManual = $0 })) {
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(L("Precious metal (troy ounce)")).font(HandyFont.body)
-                        Text(troy ? "“oz” = 31.1 g — gold, silver, platinum" : "“oz” = 28.35 g — food & household").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
-                    }
-                }.tint(HandyColor.accent)
-            }
-
             ForEach($rows) { $row in
                 VStack(spacing: HandySpacing.s8) {
                     TextField(L("Name (optional) — e.g. Store brand"), text: $row.name).priceField()
@@ -86,13 +77,25 @@ private struct ComparePanel: View {
                                 .foregroundStyle(r.perBase == nil ? HandyColor.textSecondary : HandyColor.textPrimary)
                             Spacer()
                             if r.bestValue {
-                                Label(r.savingsPct.map { "Best — saves \(Int($0))%" } ?? "Best value", systemImage: "checkmark.seal.fill")
+                                Label(r.savingsPct.map { $0 < 1 ? L("About the same — under 1% apart") : String(format: L("Best — saves %d%%"), Int($0.rounded())) } ?? L("Best value"),
+                                      systemImage: (r.savingsPct ?? 1) < 1 ? "equal.circle.fill" : "checkmark.seal.fill")
                                     .font(HandyFont.micro).foregroundStyle(HandyColor.accent)
                             }
                         }
                     }
                 }.cardStyle(padding: HandySpacing.s12)
             }
+            // 10 Dec, Manan's iPhone: shown above the items it pushed every field down mid-typing ("16 oz"), so the next
+            // tap landed in the wrong box. Below the items it appears without moving anything.
+            if usesOz {
+                Toggle(isOn: Binding(get: { troy }, set: { troyManual = $0 })) {
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(L("Precious metal (troy ounce)")).font(HandyFont.body)
+                        Text(L(troy ? "“oz” = 31.1 g — gold, silver, platinum" : "“oz” = 28.35 g — food & household")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                    }
+                }.tint(HandyColor.accent)
+            }
+
             HStack {
                 Button { rows.append(CompareRow()) } label: { Label(L("Add item"), systemImage: "plus") }.textButton()
                 Spacer()

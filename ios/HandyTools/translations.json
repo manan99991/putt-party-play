@@ -62568,5 +62568,55 @@
   "ja": "金曜日のメモ：クリーニングを取りに行く、歯医者に電話する、土曜日の席を予約する。",
   "pt": "Lembrete para sexta: buscar a lavanderia, ligar para o dentista e reservar a mesa para sábado.",
   "zh": "周五提醒：取干洗的衣服，给牙医打电话，预订周六的餐位。"
+ },
+ "About the same — under 1% apart": {
+  "de": "Etwa gleich – unter 1 % Unterschied",
+  "es": "Casi igual: menos de un 1 % de diferencia",
+  "fr": "À peu près pareil — moins de 1 % d'écart",
+  "hi": "लगभग बराबर — 1% से कम का अंतर",
+  "it": "Più o meno uguale: meno dell'1% di differenza",
+  "ja": "ほぼ同じ（差は1%未満）",
+  "pt": "Praticamente igual — menos de 1% de diferença",
+  "zh": "差不多——相差不到1%"
+ },
+ "Best — saves %d%%": {
+  "de": "Bester Preis – spart %d %%",
+  "es": "Mejor precio: ahorra un %d %%",
+  "fr": "Meilleur prix — %d %% d'économie",
+  "hi": "सबसे सस्ता — %d%% बचत",
+  "it": "Migliore: risparmi il %d%%",
+  "ja": "最安（%d%%お得）",
+  "pt": "Melhor — economiza %d%%",
+  "zh": "最划算——省%d%%"
+ },
+ "Best value": {
+  "de": "Bester Preis",
+  "es": "Mejor precio",
+  "fr": "Meilleur prix",
+  "hi": "सबसे सस्ता",
+  "it": "Più conveniente",
+  "ja": "最安",
+  "pt": "Melhor preço",
+  "zh": "最划算"
+ },
+ "“oz” = 31.1 g — gold, silver, platinum": {
+  "de": "„oz“ = 31,1 g – Gold, Silber, Platin",
+  "es": "«oz» = 31,1 g: oro, plata, platino",
+  "fr": "« oz » = 31,1 g — or, argent, platine",
+  "hi": "“oz” = 31.1 ग्राम — सोना, चाँदी, प्लैटिनम",
+  "it": "“oz” = 31,1 g: oro, argento, platino",
+  "ja": "「oz」= 31.1 g（金・銀・プラチナ）",
+  "pt": "“oz” = 31,1 g — ouro, prata, platina",
+  "zh": "“oz” = 31.1 克——黄金、白银、铂金"
+ },
+ "“oz” = 28.35 g — food & household": {
+  "de": "„oz“ = 28,35 g – Lebensmittel & Haushalt",
+  "es": "«oz» = 28,35 g: comida y hogar",
+  "fr": "« oz » = 28,35 g — alimentation et maison",
+  "hi": "“oz” = 28.35 ग्राम — खाना और घरेलू सामान",
+  "it": "“oz” = 28,35 g: cibo e casa",
+  "ja": "「oz」= 28.35 g（食品・日用品）",
+  "pt": "“oz” = 28,35 g — comida e casa",
+  "zh": "“oz” = 28.35 克——食品和日用品"
  }
 }
