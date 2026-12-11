@@ -1,0 +1,1 @@
+SLOW| main thread busy at 02:17:24 (sample 3): 100% busy in: destroy for FitSteps | __swift_closure_destructor.110 | outlined consume of StateObject<SpeechStream>.Storage | SpeechStream.__deallocating_deinit
