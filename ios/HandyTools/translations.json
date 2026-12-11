@@ -68498,5 +68498,765 @@
   "ja": "紙や冷蔵庫の手書きリスト",
   "pt": "Uma lista escrita à mão no papel ou na geladeira",
   "zh": "写在纸上或冰箱上的手写清单"
+ },
+ "Couldn't read a price and size from that. Try a clearer shot, or type them in below.": {
+  "de": "Daraus ließen sich Preis und Größe nicht lesen. Versuch ein klareres Foto oder tippe sie unten ein.",
+  "es": "No se pudo leer un precio y tamaño en eso. Prueba con una foto más clara o escríbelos abajo.",
+  "fr": "Impossible de lire un prix et une taille ici. Essayez une photo plus nette, ou tapez-les ci-dessous.",
+  "hi": "उससे कीमत और साइज़ नहीं पढ़े जा सके। ज़्यादा साफ़ फ़ोटो लें, या नीचे लिखें।",
+  "it": "Non riesco a leggere prezzo e formato. Prova una foto più nitida o scrivili qui sotto.",
+  "ja": "価格と容量を読み取れませんでした。より鮮明に撮るか、下に入力してください。",
+  "pt": "Não deu para ler preço e tamanho. Tente uma foto mais nítida ou digite abaixo.",
+  "zh": "无法读取价格和规格。请拍得更清晰，或在下方手动输入。"
+ },
+ "Text we read": {
+  "de": "Gelesener Text",
+  "es": "Texto leído",
+  "fr": "Texte lu",
+  "hi": "पढ़ा गया टेक्स्ट",
+  "it": "Testo letto",
+  "ja": "読み取った文字",
+  "pt": "Texto lido",
+  "zh": "识别出的文字"
+ },
+ "Pro Camera needs the camera. Turn it on in Settings, then come back.": {
+  "de": "Pro-Kamera braucht die Kamera. Schalte sie in den Einstellungen ein und komm zurück.",
+  "es": "Cámara Pro necesita la cámara. Actívala en Ajustes y vuelve.",
+  "fr": "Caméra Pro a besoin de l'appareil photo. Activez-le dans Réglages, puis revenez.",
+  "hi": "प्रो कैमरा के लिए कैमरा चाहिए। सेटिंग्स में चालू करके वापस आएँ।",
+  "it": "Fotocamera Pro richiede la fotocamera. Attivala in Impostazioni e torna qui.",
+  "ja": "プロカメラにはカメラが必要です。設定でオンにしてから戻ってください。",
+  "pt": "A Câmera Pro precisa da câmera. Ative em Ajustes e volte.",
+  "zh": "专业相机需要相机权限，请在设置中开启后再回来。"
+ },
+ "Start long exposure": {
+  "de": "Langzeitbelichtung starten",
+  "es": "Iniciar larga exposición",
+  "fr": "Lancer la pose longue",
+  "hi": "लंबा एक्सपोज़र शुरू करें",
+  "it": "Avvia lunga esposizione",
+  "ja": "長時間露光を開始",
+  "pt": "Iniciar longa exposição",
+  "zh": "开始长曝光"
+ },
+ "Take photo": {
+  "de": "Foto aufnehmen",
+  "es": "Hacer foto",
+  "fr": "Prendre la photo",
+  "hi": "फ़ोटो लें",
+  "it": "Scatta foto",
+  "ja": "撮影",
+  "pt": "Tirar foto",
+  "zh": "拍照"
+ },
+ "Take best photo": {
+  "de": "Bestes Foto aufnehmen",
+  "es": "Hacer la mejor foto",
+  "fr": "Prendre la meilleure photo",
+  "hi": "सबसे अच्छी फ़ोटो लें",
+  "it": "Scatta la foto migliore",
+  "ja": "ベストショットを撮る",
+  "pt": "Tirar a melhor foto",
+  "zh": "拍出最佳照片"
+ },
+ "Best portrait": {
+  "de": "Bestes Porträt",
+  "es": "Mejor retrato",
+  "fr": "Meilleur portrait",
+  "hi": "सबसे अच्छा पोर्ट्रेट",
+  "it": "Ritratto migliore",
+  "ja": "ベストポートレート",
+  "pt": "Melhor retrato",
+  "zh": "最佳人像"
+ },
+ "Best landscape": {
+  "de": "Beste Landschaft",
+  "es": "Mejor paisaje",
+  "fr": "Meilleur paysage",
+  "hi": "सबसे अच्छा लैंडस्केप",
+  "it": "Paesaggio migliore",
+  "ja": "ベスト風景",
+  "pt": "Melhor paisagem",
+  "zh": "最佳风景"
+ },
+ "Best action shot": {
+  "de": "Bestes Action-Foto",
+  "es": "Mejor foto de acción",
+  "fr": "Meilleure photo d'action",
+  "hi": "सबसे अच्छा एक्शन शॉट",
+  "it": "Foto d'azione migliore",
+  "ja": "ベストアクション",
+  "pt": "Melhor foto de ação",
+  "zh": "最佳动作抓拍"
+ },
+ "Best low-light photo": {
+  "de": "Bestes Foto bei wenig Licht",
+  "es": "Mejor foto con poca luz",
+  "fr": "Meilleure photo en faible lumière",
+  "hi": "कम रोशनी में सबसे अच्छी फ़ोटो",
+  "it": "Foto migliore con poca luce",
+  "ja": "暗所のベストショット",
+  "pt": "Melhor foto com pouca luz",
+  "zh": "最佳弱光照片"
+ },
+ "Best sunset photo": {
+  "de": "Bestes Sonnenuntergangsfoto",
+  "es": "Mejor foto de atardecer",
+  "fr": "Meilleure photo de coucher de soleil",
+  "hi": "सबसे अच्छी सूर्यास्त फ़ोटो",
+  "it": "Foto del tramonto migliore",
+  "ja": "ベスト夕焼け",
+  "pt": "Melhor foto de pôr do sol",
+  "zh": "最佳日落照片"
+ },
+ "Start silky water shot": {
+  "de": "Seidiges-Wasser-Aufnahme starten",
+  "es": "Iniciar foto de agua sedosa",
+  "fr": "Lancer une photo d'eau soyeuse",
+  "hi": "रेशमी पानी शॉट शुरू करें",
+  "it": "Avvia scatto acqua setosa",
+  "ja": "シルキーな水の撮影を開始",
+  "pt": "Iniciar foto de água sedosa",
+  "zh": "开始拍丝滑水流"
+ },
+ "Best star photo": {
+  "de": "Bestes Sternenfoto",
+  "es": "Mejor foto de estrellas",
+  "fr": "Meilleure photo d'étoiles",
+  "hi": "सबसे अच्छी तारों की फ़ोटो",
+  "it": "Foto delle stelle migliore",
+  "ja": "ベスト星空",
+  "pt": "Melhor foto de estrelas",
+  "zh": "最佳星空照片"
+ },
+ "Capture failed — try again.": {
+  "de": "Aufnahme fehlgeschlagen – versuch es erneut.",
+  "es": "La captura falló: vuelve a intentarlo.",
+  "fr": "La capture a échoué — réessayez.",
+  "hi": "कैप्चर नहीं हुआ — फिर कोशिश करें।",
+  "it": "Scatto non riuscito: riprova.",
+  "ja": "撮影に失敗しました。もう一度どうぞ。",
+  "pt": "A captura falhou — tente de novo.",
+  "zh": "拍摄失败，请重试。"
+ },
+ "Saved to Photos — with RAW": {
+  "de": "In Fotos gesichert – mit RAW",
+  "es": "Guardado en Fotos, con RAW",
+  "fr": "Enregistré dans Photos — avec RAW",
+  "hi": "Photos में सेव — RAW के साथ",
+  "it": "Salvato in Foto, con RAW",
+  "ja": "写真に保存しました（RAW付き）",
+  "pt": "Salvo no Fotos — com RAW",
+  "zh": "已存入“照片”（含 RAW）"
+ },
+ "Couldn't save to Photos — tap share to keep this shot, or allow Photos access in Settings.": {
+  "de": "Sichern in Fotos fehlgeschlagen – tippe auf Teilen, um die Aufnahme zu behalten, oder erlaube den Fotozugriff in den Einstellungen.",
+  "es": "No se pudo guardar en Fotos: toca compartir para conservar la foto o permite el acceso a Fotos en Ajustes.",
+  "fr": "Impossible d'enregistrer dans Photos — touchez partager pour garder ce cliché, ou autorisez l'accès à Photos dans Réglages.",
+  "hi": "Photos में सेव नहीं हुआ — यह शॉट रखने के लिए शेयर टैप करें, या सेटिंग्स में Photos की अनुमति दें।",
+  "it": "Impossibile salvare in Foto: tocca condividi per tenere lo scatto o consenti l'accesso a Foto in Impostazioni.",
+  "ja": "写真に保存できませんでした。共有をタップして残すか、設定で写真へのアクセスを許可してください。",
+  "pt": "Não foi possível salvar no Fotos — toque em compartilhar para manter a foto, ou permita o acesso ao Fotos em Ajustes.",
+  "zh": "无法存入“照片”——点按分享保存这张照片，或在设置中允许访问照片。"
+ },
+ "Long exposure failed.": {
+  "de": "Langzeitbelichtung fehlgeschlagen.",
+  "es": "La larga exposición falló.",
+  "fr": "La pose longue a échoué.",
+  "hi": "लंबा एक्सपोज़र नहीं हुआ।",
+  "it": "Lunga esposizione non riuscita.",
+  "ja": "長時間露光に失敗しました。",
+  "pt": "A longa exposição falhou.",
+  "zh": "长曝光失败。"
+ },
+ "Long exposure saved to Photos": {
+  "de": "Langzeitbelichtung in Fotos gesichert",
+  "es": "Larga exposición guardada en Fotos",
+  "fr": "Pose longue enregistrée dans Photos",
+  "hi": "लंबा एक्सपोज़र Photos में सेव",
+  "it": "Lunga esposizione salvata in Foto",
+  "ja": "長時間露光を写真に保存しました",
+  "pt": "Longa exposição salva no Fotos",
+  "zh": "长曝光已存入“照片”"
+ },
+ "Saved here — allow Photos access to keep it in your library.": {
+  "de": "Hier gesichert – erlaube den Fotozugriff, um es in deiner Mediathek zu behalten.",
+  "es": "Guardado aquí: permite el acceso a Fotos para tenerlo en tu fototeca.",
+  "fr": "Enregistré ici — autorisez l'accès à Photos pour le garder dans votre photothèque.",
+  "hi": "यहाँ सेव हुआ — इसे लाइब्रेरी में रखने के लिए Photos की अनुमति दें।",
+  "it": "Salvato qui: consenti l'accesso a Foto per tenerlo nella libreria.",
+  "ja": "ここに保存しました。ライブラリに残すには写真へのアクセスを許可してください。",
+  "pt": "Salvo aqui — permita o acesso ao Fotos para manter na sua biblioteca.",
+  "zh": "已保存在这里——允许访问照片即可保留到图库。"
+ },
+ "No QR or barcode found in that image.": {
+  "de": "Kein QR- oder Barcode in diesem Bild gefunden.",
+  "es": "No se encontró ningún código QR o de barras en esa imagen.",
+  "fr": "Aucun QR code ou code-barres dans cette image.",
+  "hi": "उस तस्वीर में कोई QR या बारकोड नहीं मिला।",
+  "it": "Nessun codice QR o a barre in quell'immagine.",
+  "ja": "その画像にQRコードやバーコードはありませんでした。",
+  "pt": "Nenhum código QR ou de barras nessa imagem.",
+  "zh": "该图片中没有二维码或条形码。"
+ },
+ "Link / text": {
+  "de": "Link / Text",
+  "es": "Enlace / texto",
+  "fr": "Lien / texte",
+  "hi": "लिंक / टेक्स्ट",
+  "it": "Link / testo",
+  "ja": "リンク／テキスト",
+  "pt": "Link / texto",
+  "zh": "链接 / 文字"
+ },
+ "Phone / SMS": {
+  "de": "Telefon / SMS",
+  "es": "Teléfono / SMS",
+  "fr": "Téléphone / SMS",
+  "hi": "फ़ोन / SMS",
+  "it": "Telefono / SMS",
+  "ja": "電話／SMS",
+  "pt": "Telefone / SMS",
+  "zh": "电话 / 短信"
+ },
+ "Network name (SSID)": {
+  "de": "Netzwerkname (SSID)",
+  "es": "Nombre de la red (SSID)",
+  "fr": "Nom du réseau (SSID)",
+  "hi": "नेटवर्क का नाम (SSID)",
+  "it": "Nome della rete (SSID)",
+  "ja": "ネットワーク名（SSID）",
+  "pt": "Nome da rede (SSID)",
+  "zh": "网络名称（SSID）"
+ },
+ "Full name": {
+  "de": "Vollständiger Name",
+  "es": "Nombre completo",
+  "fr": "Nom complet",
+  "hi": "पूरा नाम",
+  "it": "Nome completo",
+  "ja": "氏名",
+  "pt": "Nome completo",
+  "zh": "全名"
+ },
+ "Company (optional)": {
+  "de": "Firma (optional)",
+  "es": "Empresa (opcional)",
+  "fr": "Entreprise (facultatif)",
+  "hi": "कंपनी (वैकल्पिक)",
+  "it": "Azienda (facoltativo)",
+  "ja": "会社（任意）",
+  "pt": "Empresa (opcional)",
+  "zh": "公司（可选）"
+ },
+ "Pre‑filled message (optional)": {
+  "de": "Vorausgefüllte Nachricht (optional)",
+  "es": "Mensaje predefinido (opcional)",
+  "fr": "Message prérempli (facultatif)",
+  "hi": "पहले से भरा मैसेज (वैकल्पिक)",
+  "it": "Messaggio precompilato (facoltativo)",
+  "ja": "定型メッセージ（任意）",
+  "pt": "Mensagem pré-preenchida (opcional)",
+  "zh": "预设消息（可选）"
+ },
+ "Scan to join our Wi‑Fi": {
+  "de": "Scannen, um unser WLAN zu nutzen",
+  "es": "Escanea para unirte a nuestro wifi",
+  "fr": "Scannez pour rejoindre notre Wi-Fi",
+  "hi": "हमारे Wi‑Fi से जुड़ने के लिए स्कैन करें",
+  "it": "Scansiona per collegarti al nostro Wi-Fi",
+  "ja": "スキャンしてWi‑Fiに接続",
+  "pt": "Escaneie para entrar no nosso Wi-Fi",
+  "zh": "扫码连接我们的 Wi‑Fi"
+ },
+ "Open your camera, point it here, tap the banner.": {
+  "de": "Kamera öffnen, hierauf richten, auf das Banner tippen.",
+  "es": "Abre la cámara, apunta aquí y toca el aviso.",
+  "fr": "Ouvrez l'appareil photo, visez ici, touchez la bannière.",
+  "hi": "कैमरा खोलें, इस पर लगाएँ, बैनर टैप करें।",
+  "it": "Apri la fotocamera, inquadra qui e tocca il banner.",
+  "ja": "カメラを開いてここに向け、表示をタップ。",
+  "pt": "Abra a câmera, aponte aqui e toque no aviso.",
+  "zh": "打开相机对准这里，点按弹出的横幅。"
+ },
+ "Recording a loud moment…": {
+  "de": "Ein lauter Moment wird aufgenommen …",
+  "es": "Grabando un momento de ruido…",
+  "fr": "Enregistrement d'un moment bruyant…",
+  "hi": "तेज़ आवाज़ वाला पल रिकॉर्ड हो रहा है…",
+  "it": "Registro un momento rumoroso…",
+  "ja": "大きな音を録音中…",
+  "pt": "Gravando um momento barulhento…",
+  "zh": "正在录下吵闹的片刻……"
+ },
+ "Listening — quiet": {
+  "de": "Hört zu – leise",
+  "es": "Escuchando: silencio",
+  "fr": "À l'écoute — calme",
+  "hi": "सुन रहा है — शांत",
+  "it": "In ascolto: silenzio",
+  "ja": "聞き取り中・静か",
+  "pt": "Ouvindo — silêncio",
+  "zh": "正在聆听——安静"
+ },
+ "Microphone access is off. Allow it in Settings to record.": {
+  "de": "Mikrofonzugriff ist aus. Erlaube ihn in den Einstellungen zum Aufnehmen.",
+  "es": "El acceso al micrófono está desactivado. Permítelo en Ajustes para grabar.",
+  "fr": "L'accès au micro est désactivé. Autorisez-le dans Réglages pour enregistrer.",
+  "hi": "माइक्रोफ़ोन एक्सेस बंद है। रिकॉर्ड करने के लिए सेटिंग्स में अनुमति दें।",
+  "it": "L'accesso al microfono è disattivato. Consentilo in Impostazioni per registrare.",
+  "ja": "マイクへのアクセスがオフです。録音するには設定で許可してください。",
+  "pt": "O acesso ao microfone está desligado. Permita em Ajustes para gravar.",
+  "zh": "麦克风权限已关闭。请在设置中允许以录音。"
+ },
+ "Tenzy · Sleep sounds": {
+  "de": "Tenzy · Schlafklänge",
+  "es": "Tenzy · Sonidos para dormir",
+  "fr": "Tenzy · Sons pour dormir",
+  "hi": "Tenzy · नींद की आवाज़ें",
+  "it": "Tenzy · Suoni per dormire",
+  "ja": "Tenzy・眠りのサウンド",
+  "pt": "Tenzy · Sons para dormir",
+  "zh": "Tenzy · 助眠声音"
+ },
+ "That video couldn't be read.": {
+  "de": "Das Video ließ sich nicht lesen.",
+  "es": "No se pudo leer ese vídeo.",
+  "fr": "Impossible de lire cette vidéo.",
+  "hi": "वह वीडियो पढ़ा नहीं जा सका।",
+  "it": "Impossibile leggere il video.",
+  "ja": "その動画を読み込めませんでした。",
+  "pt": "Não foi possível ler o vídeo.",
+  "zh": "无法读取该视频。"
+ },
+ "No limit": {
+  "de": "Kein Limit",
+  "es": "Sin límite",
+  "fr": "Pas de limite",
+  "hi": "कोई सीमा नहीं",
+  "it": "Nessun limite",
+  "ja": "上限なし",
+  "pt": "Sem limite",
+  "zh": "不限"
+ },
+ "Under 10 MB": {
+  "de": "Unter 10 MB",
+  "es": "Menos de 10 MB",
+  "fr": "Moins de 10 Mo",
+  "hi": "10 MB से कम",
+  "it": "Sotto i 10 MB",
+  "ja": "10 MB未満",
+  "pt": "Abaixo de 10 MB",
+  "zh": "10 MB 以内"
+ },
+ "Under 5 MB": {
+  "de": "Unter 5 MB",
+  "es": "Menos de 5 MB",
+  "fr": "Moins de 5 Mo",
+  "hi": "5 MB से कम",
+  "it": "Sotto i 5 MB",
+  "ja": "5 MB未満",
+  "pt": "Abaixo de 5 MB",
+  "zh": "5 MB 以内"
+ },
+ "Under 2 MB": {
+  "de": "Unter 2 MB",
+  "es": "Menos de 2 MB",
+  "fr": "Moins de 2 Mo",
+  "hi": "2 MB से कम",
+  "it": "Sotto i 2 MB",
+  "ja": "2 MB未満",
+  "pt": "Abaixo de 2 MB",
+  "zh": "2 MB 以内"
+ },
+ "Under 1 MB": {
+  "de": "Unter 1 MB",
+  "es": "Menos de 1 MB",
+  "fr": "Moins de 1 Mo",
+  "hi": "1 MB से कम",
+  "it": "Sotto 1 MB",
+  "ja": "1 MB未満",
+  "pt": "Abaixo de 1 MB",
+  "zh": "1 MB 以内"
+ },
+ "Under 500 KB": {
+  "de": "Unter 500 KB",
+  "es": "Menos de 500 KB",
+  "fr": "Moins de 500 Ko",
+  "hi": "500 KB से कम",
+  "it": "Sotto i 500 KB",
+  "ja": "500 KB未満",
+  "pt": "Abaixo de 500 KB",
+  "zh": "500 KB 以内"
+ },
+ "Building PDF…": {
+  "de": "PDF wird erstellt …",
+  "es": "Creando el PDF…",
+  "fr": "Création du PDF…",
+  "hi": "PDF बन रही है…",
+  "it": "Creazione del PDF…",
+  "ja": "PDFを作成中…",
+  "pt": "Criando o PDF…",
+  "zh": "正在生成 PDF……"
+ },
+ "Split & export": {
+  "de": "Teilen & exportieren",
+  "es": "Dividir y exportar",
+  "fr": "Scinder et exporter",
+  "hi": "बाँटें और एक्सपोर्ट करें",
+  "it": "Dividi ed esporta",
+  "ja": "分割して書き出し",
+  "pt": "Dividir e exportar",
+  "zh": "拆分并导出"
+ },
+ "Couldn't read those PDFs.": {
+  "de": "Diese PDFs ließen sich nicht lesen.",
+  "es": "No se pudieron leer esos PDF.",
+  "fr": "Impossible de lire ces PDF.",
+  "hi": "वे PDF पढ़ी नहीं जा सकीं।",
+  "it": "Impossibile leggere quei PDF.",
+  "ja": "それらのPDFを読めませんでした。",
+  "pt": "Não foi possível ler esses PDFs.",
+  "zh": "无法读取这些 PDF。"
+ },
+ "Couldn't get it under that size. Try Black & white, fewer pages, or a larger limit.": {
+  "de": "Unter diese Größe kam es nicht. Versuch Schwarz-Weiß, weniger Seiten oder ein größeres Limit.",
+  "es": "No se pudo dejar por debajo de ese tamaño. Prueba blanco y negro, menos páginas o un límite mayor.",
+  "fr": "Impossible de passer sous cette taille. Essayez noir et blanc, moins de pages ou une limite plus grande.",
+  "hi": "उस साइज़ से कम नहीं हो सका। ब्लैक एंड व्हाइट, कम पेज या बड़ी सीमा आज़माएँ।",
+  "it": "Non è stato possibile scendere sotto quella dimensione. Prova bianco e nero, meno pagine o un limite più alto.",
+  "ja": "そのサイズ未満にできませんでした。白黒にするか、ページを減らすか、上限を上げてください。",
+  "pt": "Não foi possível ficar abaixo desse tamanho. Tente preto e branco, menos páginas ou um limite maior.",
+  "zh": "无法压到该大小以内。试试黑白、减少页数或提高上限。"
+ },
+ "Couldn't build the PDF.": {
+  "de": "PDF ließ sich nicht erstellen.",
+  "es": "No se pudo crear el PDF.",
+  "fr": "Impossible de créer le PDF.",
+  "hi": "PDF नहीं बन सकी।",
+  "it": "Impossibile creare il PDF.",
+  "ja": "PDFを作成できませんでした。",
+  "pt": "Não foi possível criar o PDF.",
+  "zh": "无法生成 PDF。"
+ },
+ "Turn it on in Settings, or pick a photo with the photo button below.": {
+  "de": "Schalte sie in den Einstellungen ein oder wähle mit der Foto-Taste unten ein Foto.",
+  "es": "Actívala en Ajustes o elige una foto con el botón de foto de abajo.",
+  "fr": "Activez-la dans Réglages, ou choisissez une photo avec le bouton ci-dessous.",
+  "hi": "इसे सेटिंग्स में चालू करें, या नीचे फ़ोटो बटन से कोई फ़ोटो चुनें।",
+  "it": "Attivala in Impostazioni o scegli una foto con il pulsante qui sotto.",
+  "ja": "設定でオンにするか、下の写真ボタンで写真を選んでください。",
+  "pt": "Ative em Ajustes ou escolha uma foto com o botão abaixo.",
+  "zh": "请在设置中开启，或用下方照片按钮选一张照片。"
+ },
+ "I don't see any text.": {
+  "de": "Ich sehe keinen Text.",
+  "es": "No veo ningún texto.",
+  "fr": "Je ne vois pas de texte.",
+  "hi": "मुझे कोई टेक्स्ट नहीं दिख रहा।",
+  "it": "Non vedo testo.",
+  "ja": "文字は見当たりません。",
+  "pt": "Não vejo nenhum texto.",
+  "zh": "我没看到文字。"
+ },
+ "This needs Apple Intelligence on an iPhone 15 Pro or newer.": {
+  "de": "Dafür braucht es Apple Intelligence auf einem iPhone 15 Pro oder neuer.",
+  "es": "Esto necesita Apple Intelligence en un iPhone 15 Pro o posterior.",
+  "fr": "Il faut Apple Intelligence sur un iPhone 15 Pro ou plus récent.",
+  "hi": "इसके लिए iPhone 15 Pro या नए पर Apple Intelligence चाहिए।",
+  "it": "Serve Apple Intelligence su un iPhone 15 Pro o successivo.",
+  "ja": "iPhone 15 Pro以降のApple Intelligenceが必要です。",
+  "pt": "Isso precisa do Apple Intelligence num iPhone 15 Pro ou mais novo.",
+  "zh": "这需要 iPhone 15 Pro 或更新机型上的 Apple 智能。"
+ },
+ "Put Me In": {
+  "de": "Setz mich in …",
+  "es": "Ponme en…",
+  "fr": "Mets-moi dans…",
+  "hi": "मुझे इसमें डालो…",
+  "it": "Mettimi in…",
+  "ja": "わたしを入れて…",
+  "pt": "Me coloque em…",
+  "zh": "把我放进……"
+ },
+ "Couldn't draw that one — try another scene or a clearer photo of a face.": {
+  "de": "Das ließ sich nicht zeichnen – versuch eine andere Szene oder ein klareres Gesichtsfoto.",
+  "es": "No se pudo dibujar: prueba otra escena o una foto más clara de una cara.",
+  "fr": "Impossible de le dessiner — essayez une autre scène ou une photo de visage plus nette.",
+  "hi": "वह नहीं बन सका — कोई दूसरा दृश्य या चेहरे की साफ़ फ़ोटो आज़माएँ।",
+  "it": "Impossibile disegnarlo: prova un'altra scena o una foto più chiara di un volto.",
+  "ja": "描けませんでした。別のシーンか、顔がはっきり写った写真を試してください。",
+  "pt": "Não foi possível desenhar — tente outra cena ou uma foto mais nítida de um rosto.",
+  "zh": "无法绘制——换个场景，或用更清晰的人脸照片。"
+ },
+ "Block is the most private — the pixels are gone.": {
+  "de": "Blockieren ist am privatesten – die Pixel sind weg.",
+  "es": "Bloquear es lo más privado: los píxeles desaparecen.",
+  "fr": "Bloquer est le plus privé — les pixels disparaissent.",
+  "hi": "ब्लॉक सबसे निजी है — पिक्सेल गायब हो जाते हैं।",
+  "it": "Blocca è il più privato: i pixel spariscono.",
+  "ja": "ブロックが最もプライベート。ピクセル自体が消えます。",
+  "pt": "Bloquear é o mais privado — os pixels somem.",
+  "zh": "遮挡最保护隐私——像素被完全去除。"
+ },
+ "Pixelate keeps the shape but removes the detail.": {
+  "de": "Verpixeln behält die Form, entfernt aber Details.",
+  "es": "Pixelar conserva la forma pero quita el detalle.",
+  "fr": "Pixéliser garde la forme mais retire les détails.",
+  "hi": "पिक्सेलेट आकार रखता है पर बारीकी हटा देता है।",
+  "it": "Pixela mantiene la forma ma toglie i dettagli.",
+  "ja": "モザイクは形を残して細部を消します。",
+  "pt": "Pixelizar mantém a forma, mas remove os detalhes.",
+  "zh": "像素化保留轮廓但去除细节。"
+ },
+ "A sticker over each face — fun, and the face underneath is gone.": {
+  "de": "Ein Sticker über jedem Gesicht – lustig, und das Gesicht darunter ist weg.",
+  "es": "Una pegatina sobre cada cara: divertido, y la cara de debajo desaparece.",
+  "fr": "Un sticker sur chaque visage — amusant, et le visage dessous disparaît.",
+  "hi": "हर चेहरे पर एक स्टिकर — मज़ेदार, और नीचे का चेहरा गायब।",
+  "it": "Un adesivo su ogni volto: divertente, e il volto sotto sparisce.",
+  "ja": "顔ごとにステッカー。楽しく、下の顔は消えます。",
+  "pt": "Um adesivo em cada rosto — divertido, e o rosto embaixo some.",
+  "zh": "每张脸盖一个贴纸——好玩，下面的脸也被去除。"
+ },
+ "Black out faces & personal info": {
+  "de": "Gesichter & persönliche Daten schwärzen",
+  "es": "Tapar caras y datos personales",
+  "fr": "Masquer visages et infos personnelles",
+  "hi": "चेहरे और निजी जानकारी काली करें",
+  "it": "Oscura volti e dati personali",
+  "ja": "顔と個人情報を黒塗り",
+  "pt": "Ocultar rostos e dados pessoais",
+  "zh": "涂黑人脸和个人信息"
+ },
+ "Couldn't scrub that video — it may be protected or in an unusual format.": {
+  "de": "Das Video ließ sich nicht bereinigen – vielleicht geschützt oder in einem ungewöhnlichen Format.",
+  "es": "No se pudo limpiar ese vídeo: puede estar protegido o en un formato poco habitual.",
+  "fr": "Impossible de nettoyer cette vidéo — elle est peut-être protégée ou dans un format inhabituel.",
+  "hi": "वह वीडियो साफ़ नहीं हो सका — शायद सुरक्षित है या असामान्य फ़ॉर्मेट में।",
+  "it": "Impossibile ripulire il video: potrebbe essere protetto o in un formato insolito.",
+  "ja": "その動画は処理できませんでした。保護されているか、珍しい形式の可能性があります。",
+  "pt": "Não foi possível limpar o vídeo — pode estar protegido ou num formato incomum.",
+  "zh": "无法清理该视频——可能受保护或格式特殊。"
+ },
+ "Couldn't make the clean copy. Try another photo.": {
+  "de": "Die saubere Kopie ließ sich nicht erstellen. Versuch ein anderes Foto.",
+  "es": "No se pudo crear la copia limpia. Prueba con otra foto.",
+  "fr": "Impossible de créer la copie propre. Essayez une autre photo.",
+  "hi": "साफ़ कॉपी नहीं बन सकी। दूसरी फ़ोटो आज़माएँ।",
+  "it": "Impossibile creare la copia pulita. Prova un'altra foto.",
+  "ja": "クリーンなコピーを作れませんでした。別の写真を試してください。",
+  "pt": "Não foi possível criar a cópia limpa. Tente outra foto.",
+  "zh": "无法生成干净副本，请换一张照片。"
+ },
+ "Read text": {
+  "de": "Text lesen",
+  "es": "Leer texto",
+  "fr": "Lire le texte",
+  "hi": "टेक्स्ट पढ़ें",
+  "it": "Leggi testo",
+  "ja": "文字を読む",
+  "pt": "Ler texto",
+  "zh": "读取文字"
+ },
+ "Describe scene": {
+  "de": "Szene beschreiben",
+  "es": "Describir escena",
+  "fr": "Décrire la scène",
+  "hi": "दृश्य बताएँ",
+  "it": "Descrivi la scena",
+  "ja": "景色を説明",
+  "pt": "Descrever a cena",
+  "zh": "描述场景"
+ },
+ "Make share‑ready": {
+  "de": "Teilbereit machen",
+  "es": "Dejar listo para compartir",
+  "fr": "Préparer au partage",
+  "hi": "शेयर के लिए तैयार करें",
+  "it": "Rendi pronto da condividere",
+  "ja": "共有用に整える",
+  "pt": "Deixar pronto para compartilhar",
+  "zh": "准备好分享"
+ },
+ "Fitting your photo…": {
+  "de": "Dein Foto wird angepasst …",
+  "es": "Ajustando tu foto…",
+  "fr": "Ajustement de votre photo…",
+  "hi": "आपकी फ़ोटो फ़िट की जा रही है…",
+  "it": "Adatto la tua foto…",
+  "ja": "写真を調整中…",
+  "pt": "Ajustando sua foto…",
+  "zh": "正在调整照片……"
+ },
+ "Shrinking the PDF…": {
+  "de": "PDF wird verkleinert …",
+  "es": "Reduciendo el PDF…",
+  "fr": "Réduction du PDF…",
+  "hi": "PDF छोटी की जा रही है…",
+  "it": "Riduzione del PDF…",
+  "ja": "PDFを縮小中…",
+  "pt": "Reduzindo o PDF…",
+  "zh": "正在压缩 PDF……"
+ },
+ "Converting and fitting the video…": {
+  "de": "Video wird umgewandelt und angepasst …",
+  "es": "Convirtiendo y ajustando el vídeo…",
+  "fr": "Conversion et ajustement de la vidéo…",
+  "hi": "वीडियो बदला और फ़िट किया जा रहा है…",
+  "it": "Conversione e adattamento del video…",
+  "ja": "動画を変換・調整中…",
+  "pt": "Convertendo e ajustando o vídeo…",
+  "zh": "正在转换并调整视频……"
+ },
+ "Couldn't read text in that screenshot.": {
+  "de": "Im Screenshot wurde kein Text gelesen.",
+  "es": "No se pudo leer texto en esa captura.",
+  "fr": "Impossible de lire du texte dans cette capture.",
+  "hi": "उस स्क्रीनशॉट में टेक्स्ट नहीं पढ़ा जा सका।",
+  "it": "Impossibile leggere il testo nello screenshot.",
+  "ja": "そのスクリーンショットから文字を読めませんでした。",
+  "pt": "Não foi possível ler texto nessa captura.",
+  "zh": "无法读取该截图中的文字。"
+ },
+ "How to spot it: ": {
+  "de": "So erkennst du es: ",
+  "es": "Cómo detectarlo: ",
+  "fr": "Comment le repérer : ",
+  "hi": "इसे कैसे पहचानें: ",
+  "it": "Come riconoscerlo: ",
+  "ja": "見分け方：",
+  "pt": "Como identificar: ",
+  "zh": "识别方法："
+ },
+ "On-device AI flagged this — see the note below": {
+  "de": "Die KI auf dem Gerät hat das markiert – siehe Hinweis unten",
+  "es": "La IA del dispositivo lo marcó: mira la nota de abajo",
+  "fr": "L'IA de l'appareil l'a signalé — voir la note ci-dessous",
+  "hi": "ऑन-डिवाइस AI ने इसे चिह्नित किया — नीचे नोट देखें",
+  "it": "L'IA sul dispositivo l'ha segnalato: vedi la nota sotto",
+  "ja": "端末内AIが警告しました。下のメモを確認してください",
+  "pt": "A IA do aparelho sinalizou isto — veja a nota abaixo",
+  "zh": "本机 AI 标记了此内容——见下方说明"
+ },
+ "No scam patterns found": {
+  "de": "Keine Betrugsmuster gefunden",
+  "es": "No se encontraron patrones de estafa",
+  "fr": "Aucun schéma d'arnaque trouvé",
+  "hi": "ठगी का कोई पैटर्न नहीं मिला",
+  "it": "Nessuno schema di truffa trovato",
+  "ja": "詐欺のパターンは見つかりませんでした",
+  "pt": "Nenhum padrão de golpe encontrado",
+  "zh": "未发现诈骗特征"
+ },
+ "Reply nothing. Block and report the sender.": {
+  "de": "Nicht antworten. Absender blockieren und melden.",
+  "es": "No respondas. Bloquea y denuncia al remitente.",
+  "fr": "Ne répondez pas. Bloquez et signalez l'expéditeur.",
+  "hi": "कुछ जवाब न दें। भेजने वाले को ब्लॉक और रिपोर्ट करें।",
+  "it": "Non rispondere. Blocca e segnala il mittente.",
+  "ja": "返信しないでください。送信者をブロックして報告しましょう。",
+  "pt": "Não responda. Bloqueie e denuncie o remetente.",
+  "zh": "不要回复，拉黑并举报发件人。"
+ },
+ "No obvious tricks in the address.": {
+  "de": "Keine offensichtlichen Tricks in der Adresse.",
+  "es": "No hay trucos evidentes en la dirección.",
+  "fr": "Aucune ruse évidente dans l'adresse.",
+  "hi": "पते में कोई साफ़ चाल नहीं दिखी।",
+  "it": "Nessun trucco evidente nell'indirizzo.",
+  "ja": "アドレスに明らかな細工はありません。",
+  "pt": "Nenhum truque óbvio no endereço.",
+  "zh": "网址中没有明显的伎俩。"
+ },
+ "Photo guide": {
+  "de": "Foto-Anleitung",
+  "es": "Guía de fotos",
+  "fr": "Guide photo",
+  "hi": "फ़ोटो गाइड",
+  "it": "Guida foto",
+  "ja": "写真ガイド",
+  "pt": "Guia de fotos",
+  "zh": "拍照指南"
+ },
+ "Tap Find big videos — the biggest come first.": {
+  "de": "Tippe auf „Große Videos finden“ – die größten zuerst.",
+  "es": "Toca Buscar vídeos grandes: los más grandes primero.",
+  "fr": "Touchez Trouver les grosses vidéos — les plus grosses d'abord.",
+  "hi": "'बड़े वीडियो ढूँढें' टैप करें — सबसे बड़े पहले।",
+  "it": "Tocca Trova video grandi: i più grandi per primi.",
+  "ja": "「大きな動画を探す」をタップ。大きい順に並びます。",
+  "pt": "Toque em Encontrar vídeos grandes — os maiores primeiro.",
+  "zh": "点按“查找大视频”——最大的排在前面。"
+ },
+ "Tap Find big photos — the biggest come first.": {
+  "de": "Tippe auf „Große Fotos finden“ – die größten zuerst.",
+  "es": "Toca Buscar fotos grandes: las más grandes primero.",
+  "fr": "Touchez Trouver les grosses photos — les plus grosses d'abord.",
+  "hi": "'बड़ी फ़ोटो ढूँढें' टैप करें — सबसे बड़ी पहले।",
+  "it": "Tocca Trova foto grandi: le più grandi per prime.",
+  "ja": "「大きな写真を探す」をタップ。大きい順に並びます。",
+  "pt": "Toque em Encontrar fotos grandes — as maiores primeiro.",
+  "zh": "点按“查找大照片”——最大的排在前面。"
+ },
+ "Pick the ones to shrink (all are picked), then tap Shrink.": {
+  "de": "Wähle die zu verkleinernden aus (alle sind ausgewählt) und tippe dann auf Verkleinern.",
+  "es": "Elige las que quieras reducir (todas están elegidas) y toca Reducir.",
+  "fr": "Choisissez celles à réduire (toutes sont cochées), puis touchez Réduire.",
+  "hi": "छोटा करने वाले चुनें (सभी चुने हुए हैं), फिर छोटा करें टैप करें।",
+  "it": "Scegli quelli da ridurre (sono tutti selezionati), poi tocca Riduci.",
+  "ja": "縮小するものを選び（すべて選択済み）、「縮小」をタップ。",
+  "pt": "Escolha as que quer reduzir (todas vêm marcadas) e toque em Reduzir.",
+  "zh": "选择要压缩的项（默认全选），然后点按“压缩”。"
+ },
+ "Look at each result: keep the new copy or the original.": {
+  "de": "Sieh dir jedes Ergebnis an: neue Kopie oder Original behalten.",
+  "es": "Mira cada resultado: quédate con la copia nueva o con el original.",
+  "fr": "Regardez chaque résultat : gardez la nouvelle copie ou l'original.",
+  "hi": "हर नतीजा देखें: नई कॉपी रखें या मूल।",
+  "it": "Guarda ogni risultato: tieni la nuova copia o l'originale.",
+  "ja": "結果を1つずつ確認し、新しいコピーか元を残します。",
+  "pt": "Veja cada resultado: fique com a cópia nova ou o original.",
+  "zh": "逐个查看结果：保留新副本或原件。"
+ },
+ "Tap Keep — iPhone asks before the originals go to Recently Deleted.": {
+  "de": "Tippe auf Behalten – das iPhone fragt, bevor die Originale in „Zuletzt gelöscht“ gehen.",
+  "es": "Toca Conservar: el iPhone pregunta antes de que los originales vayan a Eliminado recientemente.",
+  "fr": "Touchez Garder — l'iPhone demande avant que les originaux partent dans Supprimés récemment.",
+  "hi": "रखें टैप करें — मूल फ़ाइलें 'हाल ही में हटाए गए' में जाने से पहले iPhone पूछता है।",
+  "it": "Tocca Tieni: l'iPhone chiede prima che gli originali finiscano in Eliminati di recente.",
+  "ja": "「残す」をタップ。元のファイルを「最近削除した項目」に移す前にiPhoneが確認します。",
+  "pt": "Toque em Manter — o iPhone pergunta antes de os originais irem para Apagados recentemente.",
+  "zh": "点按“保留”——原件移到“最近删除”前，iPhone 会先询问。"
+ },
+ "Type your initials in the box below first.": {
+  "de": "Gib zuerst unten deine Initialen ein.",
+  "es": "Escribe primero tus iniciales en el cuadro de abajo.",
+  "fr": "Tapez d'abord vos initiales dans la case ci-dessous.",
+  "hi": "पहले नीचे बॉक्स में अपने आद्याक्षर लिखें।",
+  "it": "Scrivi prima le tue iniziali nella casella qui sotto.",
+  "ja": "先に下の欄にイニシャルを入力してください。",
+  "pt": "Digite primeiro suas iniciais na caixa abaixo.",
+  "zh": "请先在下方框中输入你的姓名缩写。"
+ },
+ "No signature or date lines found — tap Add signature and drag it into place.": {
+  "de": "Keine Unterschrifts- oder Datumszeilen gefunden – tippe auf „Unterschrift hinzufügen“ und zieh sie an die Stelle.",
+  "es": "No se encontraron líneas de firma o fecha: toca Añadir firma y arrástrala a su sitio.",
+  "fr": "Aucune ligne de signature ou de date trouvée — touchez Ajouter une signature et faites-la glisser.",
+  "hi": "कोई हस्ताक्षर या तारीख वाली लाइन नहीं मिली — हस्ताक्षर जोड़ें टैप करें और जगह पर खींचें।",
+  "it": "Nessuna riga di firma o data trovata: tocca Aggiungi firma e trascinala al suo posto.",
+  "ja": "署名欄や日付欄が見つかりません。「署名を追加」をタップして位置までドラッグしてください。",
+  "pt": "Nenhuma linha de assinatura ou data encontrada — toque em Adicionar assinatura e arraste até o lugar.",
+  "zh": "未找到签名或日期栏——点按“添加签名”并拖到位置上。"
+ },
+ "Couldn't sign the PDF — try again.": {
+  "de": "PDF ließ sich nicht unterschreiben – versuch es erneut.",
+  "es": "No se pudo firmar el PDF: vuelve a intentarlo.",
+  "fr": "Impossible de signer le PDF — réessayez.",
+  "hi": "PDF पर साइन नहीं हो सका — फिर कोशिश करें।",
+  "it": "Impossibile firmare il PDF: riprova.",
+  "ja": "PDFに署名できませんでした。もう一度お試しください。",
+  "pt": "Não foi possível assinar o PDF — tente de novo.",
+  "zh": "无法签署 PDF，请重试。"
  }
 }
