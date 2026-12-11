@@ -24,3 +24,12 @@ final class MemoryKindsTests: XCTestCase {
         XCTAssertFalse(MemoryEngine.asksForAValue("me in a red dress"))
     }
 }
+
+final class MemoryLabelTests: XCTestCase {
+    func testSeaIsNotSeat() {
+        let seat = MemoryEngine.Entry(id: "a", date: Date(), text: "", modified: Date(), labels: ["seat"])
+        let shore = MemoryEngine.Entry(id: "b", date: Date(), text: "", modified: Date(), labels: ["sea", "sand"])
+        XCTAssertEqual(MemoryEngine.search("beach", in: [seat, shore]).map(\.entry.id), ["b"])
+        XCTAssertEqual(MemoryEngine.bestLine(for: "beach", in: MemoryEngine.Entry(id: "c", date: Date(), text: "3:25 N\nhello", modified: Date())), "")
+    }
+}

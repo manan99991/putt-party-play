@@ -151,7 +151,7 @@ struct MemoryView: View {
                         Image(systemName: "chevron.right").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     }
                 }.buttonStyle(.plain)
-                Button { let line = MemoryEngine.bestLine(for: query, in: e); Copier.copy(line); ClipStore.add(line) } label: { Image(systemName: "doc.on.doc").accessibilityLabel(L("Copy")) }.buttonStyle(.plain).foregroundStyle(HandyColor.accent)
+                Button { let l = MemoryEngine.bestLine(for: query, in: e); let line = l.isEmpty ? e.text : l; Copier.copy(line); ClipStore.add(line) } label: { Image(systemName: "doc.on.doc").accessibilityLabel(L("Copy")) }.buttonStyle(.plain).foregroundStyle(HandyColor.accent)
             }
         }
         .padding(HandySpacing.s12)

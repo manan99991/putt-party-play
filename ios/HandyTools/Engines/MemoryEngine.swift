@@ -305,8 +305,13 @@ enum MemoryEngine {
                 // sit inside "with" and "file").
                 if wordIn(text, t) { score += 2 + Double(t.count) / 12; reasons.append("“\(t)” in the text") }
                 // Match the word itself AND the broader labels it implies (dress → clothing/person…).
-                let expanded = [t] + (labelSynonyms[t] ?? [])
-                if let lbl = labels.first(where: { lbl in expanded.contains { lbl.contains($0) || $0.contains(lbl) } }) {
+                let single = t.count > 3 && t.hasSuffix("s") ? String(t.dropLast()) : t   // "dogs" → "dog"
+                let expanded = [t, single] + (labelSynonyms[t] ?? labelSynonyms[single] ?? [])
+                // Whole label words: "sea" must not find "seat" (10 Dec, a beach search showed a seat).
+                if let lbl = labels.first(where: { lbl in
+                    let parts = Set(lbl.split(whereSeparator: { $0 == " " || $0 == "_" }).map(String.init))
+                    return expanded.contains { $0 == lbl || parts.contains($0) }
+                }) {
                     score += 3; reasons.append("shows \(lbl)")
                 }
                 if colorWords.contains(t), colors.contains(normColor(t)) { score += 2.5; reasons.append("\(t) in the picture") }
@@ -371,12 +376,11 @@ enum MemoryEngine {
     static func bestLine(for query: String, in entry: Entry) -> String {
         let terms = tokens(query)
         let lines = entry.text.components(separatedBy: .newlines).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
-        let best = lines.max { a, b in
-            let sa = terms.filter { a.lowercased().contains($0) }.count
-            let sb = terms.filter { b.lowercased().contains($0) }.count
-            return sa < sb
-        }
-        return best ?? entry.text.components(separatedBy: .newlines).first ?? ""
+        func hits(_ l: String) -> Int { terms.filter { wordIn(l.lowercased(), $0) }.count }
+        // A photo found by what it shows has no line about it — the row then says what's in it (10 Dec: a beach photo
+        // was titled "3:25 N", the first thing read off it).
+        guard let best = lines.max(by: { hits($0) < hits($1) }), hits(best) > 0 else { return "" }
+        return best
     }
 
     /// On Apple Intelligence phones, extract the precise answer from the matched photos' text.
