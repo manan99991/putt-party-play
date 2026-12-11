@@ -71118,5 +71118,45 @@
   "ja": "会いたい",
   "pt": "Saudade",
   "zh": "想你"
+ },
+ "An audio file, a ringtone, or mute it": {
+  "de": "Eine Audiodatei, ein Klingelton oder stumm",
+  "es": "Un archivo de audio, un tono o sin sonido",
+  "fr": "Un fichier audio, une sonnerie ou sans son",
+  "hi": "ऑडियो फ़ाइल, रिंगटोन, या आवाज़ बंद",
+  "it": "Un file audio, una suoneria o muto",
+  "ja": "音声ファイル、着信音、または消音",
+  "pt": "Um arquivo de áudio, um toque ou sem som",
+  "zh": "音频文件、铃声或静音"
+ },
+ "Save it as an audio file, make a ringtone": {
+  "de": "Als Audiodatei sichern, Klingelton machen",
+  "es": "Guárdalo como audio, crea un tono",
+  "fr": "L'enregistrer en audio, faire une sonnerie",
+  "hi": "ऑडियो फ़ाइल के रूप में सेव करें, रिंगटोन बनाएँ",
+  "it": "Salvalo come audio, crea una suoneria",
+  "ja": "音声ファイルとして保存、着信音を作る",
+  "pt": "Salvar como áudio, criar um toque",
+  "zh": "存为音频文件、做成铃声"
+ },
+ "Save the sound as an audio file": {
+  "de": "Den Ton als Audiodatei sichern",
+  "es": "Guardar el sonido como archivo de audio",
+  "fr": "Enregistrer le son en fichier audio",
+  "hi": "आवाज़ को ऑडियो फ़ाइल के रूप में सेव करें",
+  "it": "Salva l'audio come file",
+  "ja": "音声をファイルとして保存",
+  "pt": "Salvar o som como arquivo de áudio",
+  "zh": "把声音存为音频文件"
+ },
+ "Just the audio from your video — M4A plays everywhere, WAV for editing": {
+  "de": "Nur der Ton deines Videos – M4A spielt überall, WAV zum Bearbeiten",
+  "es": "Solo el audio de tu vídeo: M4A suena en todas partes, WAV para editar",
+  "fr": "Juste l'audio de votre vidéo — M4A se lit partout, WAV pour le montage",
+  "hi": "सिर्फ़ आपके वीडियो की आवाज़ — M4A हर जगह चलता है, एडिटिंग के लिए WAV",
+  "it": "Solo l'audio del video: M4A si riproduce ovunque, WAV per il montaggio",
+  "ja": "動画の音声だけ。M4Aはどこでも再生、編集用にはWAV",
+  "pt": "Só o áudio do vídeo — M4A toca em qualquer lugar, WAV para editar",
+  "zh": "只要视频里的声音——M4A 到处能放，WAV 适合剪辑"
  }
 }

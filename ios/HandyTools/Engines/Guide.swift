@@ -64,7 +64,7 @@ enum Guide {
         case "doc":      return Goal(id: id, title: "Make a document", line: "A clean PDF, signed or stamped", icon: "doc.richtext.fill")
         case "clip":     return Goal(id: id, title: "Make a clip", line: "Trim, GIF, slow-mo, a still", icon: "film.stack")
         case "words":    return Goal(id: id, title: "Get the words", line: "Write out what's said, captions, notes", icon: "captions.bubble.fill")
-        case "sound":    return Goal(id: id, title: "Get the sound out", line: "Save it as MP3 or M4A, make a ringtone", icon: "waveform")
+        case "sound":    return Goal(id: id, title: "Get the sound out", line: "Save it as an audio file, make a ringtone", icon: "waveform")
         case "voice":    return Goal(id: id, title: "Change the voice", line: "Hear it as a chipmunk, robot and more", icon: "waveform.and.person.filled")
         case "edit":     return Goal(id: id, title: "Mix or label it", line: "Join recordings, fix the title and artist", icon: "slider.horizontal.3")
         case "sign":     return Goal(id: id, title: "Sign or fill it in", line: "Your signature, a stamp, form fields", icon: "signature")
@@ -331,7 +331,7 @@ enum Guide {
     /// A choice's name, in plain words: a saved request ("I want an image to convert to pdf") becomes what it does.
     /// Audio tools offered for a video are named for what they do to the video, so the Video list reads as video jobs.
     static let videoNames: [String: (name: String, gets: String)] = [
-        "audioconvert": ("Save the sound as MP3 or M4A", "Just the audio from your video, in the format you pick"),
+        "audioconvert": ("Save the sound as an audio file", "Just the audio from your video — M4A plays everywhere, WAV for editing"),
         "ringtone": ("Ringtone from this video", "Up to 30 seconds of its sound, with the steps to set it"),
         "post": ("Post it to TikTok, Reels, Shorts and more", "The right shape, length and size for where it's going — then the app opens on it"),
         "audioclean": ("Clean up its sound", "Less background noise and hum, an even volume — as a sound file"),

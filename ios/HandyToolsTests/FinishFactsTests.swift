@@ -114,7 +114,7 @@ final class FinishFactsTests: XCTestCase {
         for id in video where id != "video" && id != "fitit" {
             XCTAssertNotNil(Guide.videoNames[id], "\(id) is offered for a video under its audio name")
         }
-        XCTAssertEqual(Guide.title(.tool("audioconvert"), count: 1, kind: .video), "Save the sound as MP3 or M4A")
+        XCTAssertEqual(Guide.title(.tool("audioconvert"), count: 1, kind: .video), "Save the sound as an audio file")   // iOS cannot write MP3: the title never promises it
         XCTAssertEqual(Guide.goal(ofTool: "audioconvert", kind: .video, count: 1), "sound")
         XCTAssertTrue(Guide.goalIDs(for: .video, count: 1).contains("sound"))
         XCTAssertFalse(ToolHandoff.tools(for: .audio).contains("video"))

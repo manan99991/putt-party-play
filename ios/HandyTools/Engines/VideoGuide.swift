@@ -16,7 +16,7 @@ extension Guide {
         case "send":     return Goal(id: id, title: "Send it", line: "Small enough for any chat or email", icon: "paperplane.fill")
         case "fun":      return Goal(id: id, title: "Make it funny", line: "Funny moments, silly voices, GIFs", icon: "face.smiling.inverse")
         case "speed":    return Goal(id: id, title: "Slow-mo or fast", line: "Voices stay natural", icon: "gauge.with.dots.needle.67percent")
-        case "sound":    return Goal(id: id, title: "Sound only, or none", line: "MP3, ringtone, or mute it", icon: "waveform")
+        case "sound":    return Goal(id: id, title: "Sound only, or none", line: "An audio file, a ringtone, or mute it", icon: "waveform")
         case "words":    return Goal(id: id, title: "Get the words", line: "Captions and notes", icon: "captions.bubble.fill")
         case "photo":    return Goal(id: id, title: "Grab a photo", line: "Any moment as a picture", icon: "camera.viewfinder")
         default:         return Goal(id: "more", title: "Something else", line: "Every other way to use it", icon: "ellipsis.circle.fill")
