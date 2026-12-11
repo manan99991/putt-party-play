@@ -1,60 +1,60 @@
-Test Case '-[HandyToolsTests.BlockGoalTests testPhotoStartOffersOnlyPhotoStepsGrouped]' passed (0.012 seconds).
-Test Case '-[HandyToolsTests.BlockGoalTests testTextStartOffersOnlyTextSteps]' started.
-Test Case '-[HandyToolsTests.BlockGoalTests testTextStartOffersOnlyTextSteps]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.BoomerangTests testEveryStyleIsAValidLoop]' started.
-Test Case '-[HandyToolsTests.BoomerangTests testEveryStyleIsAValidLoop]' passed (0.011 seconds).
-Test Case '-[HandyToolsTests.BoomerangTests testEveryStyleMakesAGIF]' started.
-Test Case '-[HandyToolsTests.BoomerangTests testEveryStyleMakesAGIF]' passed (0.514 seconds).
-Test Case '-[HandyToolsTests.BoomerangTests testMotionCenterFindsTheMovement]' started.
-Test Case '-[HandyToolsTests.BoomerangTests testMotionCenterFindsTheMovement]' passed (0.010 seconds).
-Test Case '-[HandyToolsTests.BoomerangTests testStylesReallyDiffer]' started.
-Test Case '-[HandyToolsTests.BoomerangTests testStylesReallyDiffer]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.BoomerangTests testZoomNeverShowsAnEdge]' started.
-Test Case '-[HandyToolsTests.BoomerangTests testZoomNeverShowsAnEdge]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.BusinessBooksTests testIRSRates]' started.
-Test Case '-[HandyToolsTests.BusinessBooksTests testIRSRates]' passed (0.084 seconds).
-Test Case '-[HandyToolsTests.BusinessBooksTests testPriceListPDFHoldsEveryItem]' started.
-Test Case '-[HandyToolsTests.BusinessBooksTests testPriceListPDFHoldsEveryItem]' passed (0.353 seconds).
-Test Case '-[HandyToolsTests.BusinessBooksTests testSpreadsheetOpensCleanly]' started.
-Test Case '-[HandyToolsTests.BusinessBooksTests testSpreadsheetOpensCleanly]' passed (0.012 seconds).
-Test Case '-[HandyToolsTests.BusinessBooksTests testTotalsByMonthYearAndPurpose]' started.
-Test Case '-[HandyToolsTests.BusinessBooksTests testTotalsByMonthYearAndPurpose]' passed (0.007 seconds).
-Test Case '-[HandyToolsTests.BusinessBooksTests testUsualTripsComeFirst]' started.
-Test Case '-[HandyToolsTests.BusinessBooksTests testUsualTripsComeFirst]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.CHMTests testAlignedAndStoredBlocks]' started.
-Test Case '-[HandyToolsTests.CHMTests testAlignedAndStoredBlocks]' passed (0.020 seconds).
-Test Case '-[HandyToolsTests.CHMTests testDamagedFileIsRefused]' started.
-Test Case '-[HandyToolsTests.CHMTests testDamagedFileIsRefused]' passed (0.007 seconds).
-Test Case '-[HandyToolsTests.CHMTests testOpensAsBookInContentsOrder]' started.
-Test Case '-[HandyToolsTests.CHMTests testOpensAsBookInContentsOrder]' passed (0.180 seconds).
-Test Case '-[HandyToolsTests.CHMTests testUnpacksLikeTheReference]' started.
-Test Case '-[HandyToolsTests.CHMTests testUnpacksLikeTheReference]' passed (0.059 seconds).
-Test Case '-[HandyToolsTests.CallbackScamTests testAIVerdictLineIsRead]' started.
-Test Case '-[HandyToolsTests.CallbackScamTests testAIVerdictLineIsRead]' passed (0.006 seconds).
-Test Case '-[HandyToolsTests.CallbackScamTests testFakeApplePayChargeIsLikelyAScam]' started.
-Test Case '-[HandyToolsTests.CallbackScamTests testFakeApplePayChargeIsLikelyAScam]' passed (0.171 seconds).
-Test Case '-[HandyToolsTests.CallbackScamTests testGeekSquadRenewalCallback]' started.
-Test Case '-[HandyToolsTests.CallbackScamTests testGeekSquadRenewalCallback]' passed (0.011 seconds).
-Test Case '-[HandyToolsTests.CallbackScamTests testOrdinaryCardAlertStaysCalm]' started.
-Test Case '-[HandyToolsTests.CallbackScamTests testOrdinaryCardAlertStaysCalm]' passed (0.006 seconds).
-Test Case '-[HandyToolsTests.CardReadingTests testCompanyAboveTheName]' started.
-Test Case '-[HandyToolsTests.CardReadingTests testCompanyAboveTheName]' passed (0.044 seconds).
-Test Case '-[HandyToolsTests.CardReadingTests testNameTitleCompany]' started.
-Test Case '-[HandyToolsTests.CardReadingTests testNameTitleCompany]' passed (0.046 seconds).
-Test Case '-[HandyToolsTests.CelebrateDraftTests testNothingRestoredWhenTheVideoIsGone]' started.
-Test Case '-[HandyToolsTests.CelebrateDraftTests testNothingRestoredWhenTheVideoIsGone]' passed (0.018 seconds).
-Test Case '-[HandyToolsTests.CelebrateDraftTests testProjectSurvivesLeavingTheApp]' started.
-Test Case '-[HandyToolsTests.CelebrateDraftTests testProjectSurvivesLeavingTheApp]' passed (0.006 seconds).
-Test Case '-[HandyToolsTests.ChainFinishTests testFinishRoundTripsAndSplitsRecipients]' started.
-Test Case '-[HandyToolsTests.ChainFinishTests testFinishRoundTripsAndSplitsRecipients]' passed (0.011 seconds).
-Test Case '-[HandyToolsTests.ChainFinishTests testLabels]' started.
-Test Case '-[HandyToolsTests.ChainFinishTests testLabels]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.ChainFinishTests testOutboxFromTextAndFile]' started.
-Test Case '-[HandyToolsTests.ChainFinishTests testOutboxFromTextAndFile]' passed (0.007 seconds).
-Test Case '-[HandyToolsTests.ChainFinishTests testSharedToolNeverCarriesRecipients]' started.
-Test Case '-[HandyToolsTests.ChainFinishTests testSharedToolNeverCarriesRecipients]' passed (0.022 seconds).
-Test Case '-[HandyToolsTests.ChainFinishTests testToolsSavedBeforeFinishExistedStillLoad]' started.
-Test Case '-[HandyToolsTests.ChainFinishTests testToolsSavedBeforeFinishExistedStillLoad]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.ChainFinishTests testUnknownFinishKindFromAnotherPhoneFallsBackToShare]' started.
-Test Case '-[HandyToolsTests.ChainFinishTests testUnknownFinishKindFromAnotherPhoneFallsBackToShare]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.ChainPlannerTests testHideThenShrinkRuns]' started.
+Test Case '-[HandyToolsTests.PortalBlocksTests testPlannerUnderstandsKilobytesAndWatermark]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.PortalBlocksTests testPortalPhotoTemplateLandsUnderFiftyKilobytesAtExactSize]' started.
+Test Case '-[HandyToolsTests.PortalBlocksTests testPortalPhotoTemplateLandsUnderFiftyKilobytesAtExactSize]' passed (0.131 seconds).
+Test Case '-[HandyToolsTests.PortalBlocksTests testWatermarkKeepsTheSizeAndChangesThePicture]' started.
+Test Case '-[HandyToolsTests.PortalBlocksTests testWatermarkKeepsTheSizeAndChangesThePicture]' passed (0.051 seconds).
+Test Case '-[HandyToolsTests.PortalBlocksTests testWatermarkLineHasWordsAndTheDay]' started.
+Test Case '-[HandyToolsTests.PortalBlocksTests testWatermarkLineHasWordsAndTheDay]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.PosterDateTests testDayAndTimeBetweenBulletsAreRead]' started.
+Test Case '-[HandyToolsTests.PosterDateTests testDayAndTimeBetweenBulletsAreRead]' passed (0.026 seconds).
+Test Case '-[HandyToolsTests.PriceCorpusTests testPackSizesAsShelvesPrintThem]' started.
+Test Case '-[HandyToolsTests.PriceCorpusTests testPackSizesAsShelvesPrintThem]' passed (0.056 seconds).
+Test Case '-[HandyToolsTests.PriceCorpusTests testPricesAsPeopleTypeThem]' started.
+Test Case '-[HandyToolsTests.PriceCorpusTests testPricesAsPeopleTypeThem]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.PriceCorpusTests testShelfTagsAndListings]' started.
+Test Case '-[HandyToolsTests.PriceCorpusTests testShelfTagsAndListings]' passed (0.114 seconds).
+Test Case '-[HandyToolsTests.PriceMathSplitTests testSplitIsExactToTheCent]' started.
+Test Case '-[HandyToolsTests.PriceMathSplitTests testSplitIsExactToTheCent]' passed (0.039 seconds).
+Test Case '-[HandyToolsTests.PriceWatchPickTests testEveryAmountIsOfferedWithTheWordsBeforeIt]' started.
+Test Case '-[HandyToolsTests.PriceWatchPickTests testEveryAmountIsOfferedWithTheWordsBeforeIt]' passed (0.011 seconds).
+Test Case '-[HandyToolsTests.PriceWatchPickTests testTheShopsDeclaredPriceIsWatched]' started.
+Test Case '-[HandyToolsTests.PriceWatchPickTests testTheShopsDeclaredPriceIsWatched]' passed (0.026 seconds).
+Test Case '-[HandyToolsTests.PriceWatchPickTests testWithoutDeclaredPriceTheAmountNearTheTargetWins]' started.
+Test Case '-[HandyToolsTests.PriceWatchPickTests testWithoutDeclaredPriceTheAmountNearTheTargetWins]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.PricingTests testBothPlansAreSold]' started.
+Test Case '-[HandyToolsTests.PricingTests testBothPlansAreSold]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.PricingTests testEveryPricingPhraseIsTranslatedWithTheSamePlaceholders]' started.
+Test Case '-[HandyToolsTests.PricingTests testEveryPricingPhraseIsTranslatedWithTheSamePlaceholders]' passed (0.128 seconds).
+Test Case '-[HandyToolsTests.PricingTests testHomesFrontRowIsMostlyFreeAndSaysWhichArePro]' started.
+Test Case '-[HandyToolsTests.PricingTests testHomesFrontRowIsMostlyFreeAndSaysWhichArePro]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.PricingTests testMostToolsArePro]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PricingTests.swift:29: error: -[HandyToolsTests.PricingTests testMostToolsArePro] : XCTAssertEqual failed: ("14") is not equal to ("13")
+Test Case '-[HandyToolsTests.PricingTests testMostToolsArePro]' failed (0.062 seconds).
+Test Case '-[HandyToolsTests.PricingTests testTheFreeToolsPeopleAlreadyHadStayFree]' started.
+Test Case '-[HandyToolsTests.PricingTests testTheFreeToolsPeopleAlreadyHadStayFree]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.PricingTests testThePurchaseTermsSayEverythingAppleRequires]' started.
+Test Case '-[HandyToolsTests.PricingTests testThePurchaseTermsSayEverythingAppleRequires]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreRead]' started.
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreRead]' skipped (0.003 seconds).
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreUnderstood]' started.
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testBoardsAreUnderstood]' skipped (0.002 seconds).
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testMenus]' started.
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testMenus]' skipped (0.002 seconds).
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testPosters]' started.
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testPosters]' skipped (0.008 seconds).
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testReceipts]' started.
+Test Case '-[HandyToolsTests.PrivatePhotoAccuracyTests testReceipts]' skipped (0.002 seconds).
+Test Case '-[HandyToolsTests.ProStepTests testAToolNeedsProOnlyIfItUsesAProStep]' started.
+Test Case '-[HandyToolsTests.ProStepTests testAToolNeedsProOnlyIfItUsesAProStep]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ProStepTests testBasicStepsAreFreeAndTheRestArePro]' started.
+Test Case '-[HandyToolsTests.ProStepTests testBasicStepsAreFreeAndTheRestArePro]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ProStepTests testDescribedToolsGetCleanNames]' started.
+Test Case '-[HandyToolsTests.ProStepTests testDescribedToolsGetCleanNames]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ProStepTests testEveryBlockDeliversOrFailsGracefullyNeverDeadEnds]' started.
+2026-12-11 20:52:16.510827+0000 HandyTools[21350:164770] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.MobileAsset.UAF.FM.Overrides" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.MobileAsset.UAF.FM.Overrides} in response to ExecuteRequest
+2026-12-11 20:52:26.811855+0000 HandyTools[21350:165588] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.MobileAsset.UAF.FM.Overrides" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.MobileAsset.UAF.FM.Overrides} in response to ExecuteRequest
+2026-12-11 20:52:27.059572+0000 HandyTools[21350:165588] [IPC] Passing along Model Catalog error: Error Domain=com.apple.UnifiedAssetFramework Code=5000 "There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.MobileAsset.UAF.FM.Overrides" UserInfo={NSLocalizedFailureReason=There are no underlying assets (neither atomic instance nor asset roots) for consistency token for asset set com.apple.MobileAsset.UAF.FM.Overrides} in response to ExecuteRequest
+2026-12-11 20:52:35.162861+0000 HandyTools[21350:169539] [Context] [PREFLIGHTING] context 0x11ef33480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+Test Case '-[HandyToolsTests.ProStepTests testEveryBlockDeliversOrFailsGracefullyNeverDeadEnds]' passed (45.140 seconds).
+Test Case '-[HandyToolsTests.ProStepTests testEveryBlockHandlesEmptyInputGracefully]' started.
+2026-12-11 20:53:04.497839+0000 HandyTools[21350:172223] [Context] [PREFLIGHTING] context 0x11ef33480: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
