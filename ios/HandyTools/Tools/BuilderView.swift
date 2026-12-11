@@ -590,7 +590,7 @@ struct BuilderView: View {
         }
         .sheet(item: $running, onDismiss: returnToMine) { c in NavigationStack { ChainRunView(chain: c) } }
         .sheet(item: $demoRun, onDismiss: { Completion.holdPrompt(false) }) { c in
-            NavigationStack { ChainRunView(chain: c, initial: .image(SampleAssets.photo()), demo: true) }
+            NavigationStack { ChainRunView(chain: c, initial: .image(SampleAssets.person()), demo: true) }
                 .onAppear { Completion.holdPrompt(true) }
         }
         .fullScreenCover(isPresented: $shooting) {
@@ -2503,7 +2503,7 @@ private struct ChainEditor: View {
         case .readCode: value = ChainText.qr("https://example.com/sale?utm_source=poster").map { .image($0) } ?? .image(SampleAssets.photo())
         case .pageText: value = .text("https://example.com/article")
         case _ where first.block.takes == .text: value = .text(Self.sampleText)
-        default: value = .image(SampleAssets.photo())
+        default: value = .image(SampleAssets.person())
         }
         for (i, step) in steps.enumerated() {
             if Task.isCancelled { return }

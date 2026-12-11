@@ -42,6 +42,28 @@ enum SampleAssets {
         }
     }
 
+    /// A real-looking portrait (made by an image model — not a real person) with a phone number along the bottom, for the
+    /// Build previews: "Hide faces and numbers" shows the face covered and the number blacked out, a cut-out cuts a person
+    /// (11 Dec, Manan's iPhone: on the drawn sample the face stayed uncovered, so the preview showed nothing happening).
+    /// UI tests keep the drawn photo.
+    static func person() -> UIImage {
+        guard !Launch.uitest, let base = UIImage(named: "sample-person") else { return photo() }
+        personLock.lock(); defer { personLock.unlock() }
+        if let p = personMemo { return p }
+        let size = base.size
+        let fmt = UIGraphicsImageRendererFormat.default(); fmt.scale = 1
+        let p = UIGraphicsImageRenderer(size: size, format: fmt).image { _ in
+            base.draw(in: CGRect(origin: .zero, size: size))
+            ("Call 415-555-0123" as NSString).draw(at: CGPoint(x: size.width * 0.08, y: size.height * 0.9), withAttributes: [
+                .font: UIFont.boldSystemFont(ofSize: size.width * 0.055), .foregroundColor: UIColor.white,
+                .strokeColor: UIColor.black.withAlphaComponent(0.6), .strokeWidth: -3])
+        }
+        personMemo = p
+        return p
+    }
+    nonisolated(unsafe) private static var personMemo: UIImage?
+    private static let personLock = NSLock()
+
     /// A printed table with a header and 20 rows (role, team, rate, openings) — what "Turn a photo of a table into a
     /// spreadsheet" reads in UI tests, long enough that the result page scrolls like a real one.
     static func table() -> UIImage {
