@@ -119,7 +119,9 @@ struct AutomationsView: View {
                     .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                 }.buttonStyle(.plain).accessibilityIdentifier("auto-own")
                 // 2. Ready-made ones, one tap to switch on (only the ones not set yet).
-                let ideas = AutomationGroups.shown(excluding: Set(rows.map(\.group.key)))
+                // 11 Dec, Manan's iPhone: "Tell me when my phone fills up — Switch on" while his phone alerts were on (they
+                // run as checks, not as waiting notifications, so they never showed up as set here).
+                let ideas = AutomationGroups.shown(excluding: Set(rows.map(\.group.key)).union(rules.contains(where: \.on) ? ["smart"] : []))
                 if !ideas.isEmpty {
                     SectionLabel(text: L("Switch one on"), icon: "plus.circle.fill")
                     LazyVGrid(columns: [GridItem(.flexible(), spacing: HandySpacing.s8), GridItem(.flexible(), spacing: HandySpacing.s8)], spacing: HandySpacing.s8) {
