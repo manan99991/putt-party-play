@@ -32,8 +32,11 @@ Most everyday messages (appointment reminders, a delivery update, a code sent to
     fun readable(s: String): String = s.split('\n').map { line ->
         var t = line.trim()
         for (k in listOf("VERDICT:", "WHY:", "DO:")) if (t.uppercase().startsWith(k)) t = t.substring(k.length).trim()
+        // Each part reads as its own sentence (as on the iPhone, 10 Dec).
+        if (t.isNotEmpty() && t[0].isLowerCase()) t = t[0].uppercaseChar() + t.substring(1)
+        if (t.isNotEmpty() && t.last() !in ".!?") t += "."
         t
-    }.filter { it.isNotEmpty() && it.lowercase() !in listOf("scam", "suspicious", "ordinary") }.joinToString(" ")
+    }.filter { it.isNotEmpty() && it.lowercase().trimEnd('.') !in listOf("scam", "suspicious", "ordinary") }.joinToString(" ")
 
     private fun sev(v: ScamAnalyzer.Verdict) = when (v) { ScamAnalyzer.Verdict.LIKELY_SCAM -> 2; ScamAnalyzer.Verdict.SUSPICIOUS -> 1; else -> 0 }
 

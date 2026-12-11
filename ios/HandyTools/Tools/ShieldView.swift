@@ -241,8 +241,11 @@ struct ScamVerdictCard: View {
         s.split(separator: "\n").map { line -> String in
             var t = line.trimmingCharacters(in: .whitespaces)
             for k in ["VERDICT:", "WHY:", "DO:"] where t.uppercased().hasPrefix(k) { t = String(t.dropFirst(k.count)).trimmingCharacters(in: .whitespaces) }
+            // Each part reads as its own sentence (10 Dec, on Manan's iPhone: "Likely a scam. it claims… ignore the message").
+            if let f = t.first, f.isLowercase { t = f.uppercased() + t.dropFirst() }
+            if let l = t.last, !".!?".contains(l) { t += "." }
             return t
-        }.filter { !$0.isEmpty && !["scam", "suspicious", "ordinary"].contains($0.lowercased()) }.joined(separator: " ")
+        }.filter { !$0.isEmpty && !["scam", "suspicious", "ordinary", "scam.", "suspicious.", "ordinary."].contains($0.lowercased()) }.joined(separator: " ")
     }
 
     @MainActor private func secondOpinion() async {
