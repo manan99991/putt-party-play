@@ -1100,7 +1100,8 @@ enum ChainTemplates {
         Chain(id: "voice-announcer", name: "Make a voice sound like an announcer", steps: [ChainStep(block: .voiceChange, settings: ["voice": "announcer"])]),
         Chain(id: "voice-radio", name: "Make a voice sound like an old radio", steps: [ChainStep(block: .voiceChange, settings: ["voice": "radio"])]),
         Chain(id: "voice-whisper", name: "Turn a voice into a whisper", steps: [ChainStep(block: .voiceChange, settings: ["voice": "whisper"])]),
-        Chain(id: "video-voice", name: "Give a video a funny voice", steps: [ChainStep(block: .videoAudio), ChainStep(block: .voiceChange, settings: ["voice": "chipmunk"])]),
+        Chain(id: "video-voice", name: "Give a video a funny voice", steps: [ChainStep(block: .videoAudio), ChainStep(block: .voiceChange, settings: ["voice": "chipmunk"])],
+              blurb: "The same video with everyone talking in a funny voice — chipmunk, robot, giant and more."),
         Chain(id: "before-after", name: "Make a before-and-after reveal", steps: [ChainStep(block: .stripLocation)], blurb: "Turns your before and after into a swipe-reveal video — the way people post a transformation.", versus: true),
         // Start-to-finish jobs: several steps that together finish a real task, named as what you'd ask for.
         Chain(id: "photo-sell", name: "Get a product photo ready to sell online", steps: [ChainStep(block: .cutout), ChainStep(block: .enhance), ChainStep(block: .resizePhoto, settings: ["size": "1080x1080"]), ChainStep(block: .stripLocation)],
