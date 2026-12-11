@@ -85,6 +85,13 @@ struct ShrinkView: View {
                     Button(L(picked.count == found.count ? "Pick none" : "Pick all")) { picked = picked.count == found.count ? [] : Set(found.map(\.id)) }
                         .font(HandyFont.caption.weight(.semibold)).frame(minHeight: 44)
                 }
+                // 11 Dec, Manan's iPhone: 200 videos (104 GB) were all picked and the Shrink button sat below all of them.
+                // The biggest few are picked; the button is right here too.
+                if found.count > 6 {
+                    Text("\(picked.count) \(L("picked")) · \(Shrinker.size(found.filter { picked.contains($0.id) }.reduce(0) { $0 + $1.bytes }))")
+                        .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                    shrinkButton
+                }
                 VStack(alignment: .leading, spacing: HandySpacing.s8) {
                 ForEach(found) { c in
                     Button { if picked.contains(c.id) { picked.remove(c.id) } else { picked.insert(c.id) } } label: {
@@ -105,11 +112,15 @@ struct ShrinkView: View {
                 }
                 .swipeToSelect(found.map(\.id), selected: $picked, in: "shrink-list")
                 Text(L("Tip: swipe across the list to pick several at once.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
-                Button { run() } label: { Label("\(L("Shrink")) \(picked.count) \(L(picked.count == 1 ? noun : nouns))", systemImage: "arrow.down.right.and.arrow.up.left").frame(maxWidth: .infinity) }
-                    .primaryButton().disabled(picked.isEmpty).accessibilityIdentifier("shrink-run")
+                if found.count <= 6 { shrinkButton }
             }
         }
         .cardStyle()
+    }
+
+    private var shrinkButton: some View {
+        Button { run() } label: { Label("\(L("Shrink")) \(picked.count) \(L(picked.count == 1 ? noun : nouns))", systemImage: "arrow.down.right.and.arrow.up.left").frame(maxWidth: .infinity) }
+            .primaryButton().disabled(picked.isEmpty).accessibilityIdentifier("shrink-run")
     }
 
     private var working: some View {
@@ -228,7 +239,8 @@ struct ShrinkView: View {
                 Task.detached(priority: .userInitiated) {
                     let list = Shrinker.candidates(m)
                     await MainActor.run {
-                        found = list; picked = Set(list.map(\.id)); stage = .picking
+                        // Videos take minutes each: the five biggest are picked, the rest are a tap away. Photos are quick: all.
+                        found = list; picked = Set((m == .videos ? Array(list.prefix(5)) : list).map(\.id)); stage = .picking
                         if s == .limited { note = "Tenzy can only see the photos you chose. Allow full access in Settings to find everything." }
                     }
                 }

@@ -71218,5 +71218,15 @@
   "ja": "1週間以上前のもの。%d件を残しました：人物、レシート、チケット、コード、カード、メニュー、書類、お気に入り。",
   "pt": "Com mais de uma semana. %d mantidas: pessoas, recibos, ingressos, códigos, cartões, cardápios, documentos e favoritos.",
   "zh": "超过一周。已保留 %d 张：人物、收据、票券、二维码、卡片、菜单、文档和收藏。"
+ },
+ "picked": {
+  "de": "ausgewählt",
+  "es": "elegidos",
+  "fr": "choisis",
+  "hi": "चुने गए",
+  "it": "scelti",
+  "ja": "件を選択",
+  "pt": "escolhidos",
+  "zh": "已选"
  }
 }
