@@ -56,3 +56,7 @@ speed, and what a best-in-class app does that Tenzy doesn't. "Built" = in code o
 | Helper sections | Everyday | — | half-empty page under 9 tiles | its ready-made helpers listed |
 | Morning summary | weather | yes | — | — |
 | Medicine reminders | add | yes — Scan the label, From Photos | — | — |
+| Text Studio · Reply | "can you send the report by Friday?" | yes, but always "yes" | no way to say no / later / ask | answer chips: Yes, Yes but later, No sorry, Ask for details, Thank them |
+| Search | "reply to a message" | noisy | art-filter and beat-reel flows listed | short queries keep full answers |
+| Recent results | 20 results | partly | videos/sounds/PDFs had no picture and couldn't be opened | thumbnails and icons, Quick Look on tap |
+| My helpers · emoji art helper | mussels photo | yes | run page offered Scan a document / Choose a PDF and "all go into one PDF"; "tool" wording | picture helpers take photos only, photo picker without screenshots, "helper" |
