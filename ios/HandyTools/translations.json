@@ -69258,5 +69258,665 @@
   "ja": "PDFに署名できませんでした。もう一度お試しください。",
   "pt": "Não foi possível assinar o PDF — tente de novo.",
   "zh": "无法签署 PDF，请重试。"
+ },
+ "PDF: ": {
+  "de": "PDF: ",
+  "es": "PDF: ",
+  "fr": "PDF : ",
+  "hi": "PDF: ",
+  "it": "PDF: ",
+  "ja": "PDF：",
+  "pt": "PDF: ",
+  "zh": "PDF："
+ },
+ "Business cards show up here after the next run.": {
+  "de": "Visitenkarten erscheinen hier nach dem nächsten Lauf.",
+  "es": "Las tarjetas de visita aparecen aquí tras la próxima ejecución.",
+  "fr": "Les cartes de visite apparaissent ici après la prochaine exécution.",
+  "hi": "अगली बार चलने के बाद बिज़नेस कार्ड यहाँ दिखेंगे।",
+  "it": "I biglietti da visita compaiono qui dopo la prossima esecuzione.",
+  "ja": "名刺は次の実行後にここに表示されます。",
+  "pt": "Os cartões de visita aparecem aqui após a próxima execução.",
+  "zh": "下次运行后，名片会显示在这里。"
+ },
+ "Today's collage shows up here after the next run.": {
+  "de": "Die heutige Collage erscheint hier nach dem nächsten Lauf.",
+  "es": "El collage de hoy aparece aquí tras la próxima ejecución.",
+  "fr": "Le collage du jour apparaît ici après la prochaine exécution.",
+  "hi": "आज का कोलाज अगली बार चलने के बाद यहाँ दिखेगा।",
+  "it": "Il collage di oggi compare qui dopo la prossima esecuzione.",
+  "ja": "今日のコラージュは次の実行後にここに表示されます。",
+  "pt": "A colagem de hoje aparece aqui após a próxima execução.",
+  "zh": "下次运行后，今天的拼图会显示在这里。"
+ },
+ "Today's best clips show up here after the next run.": {
+  "de": "Die besten Clips von heute erscheinen hier nach dem nächsten Lauf.",
+  "es": "Los mejores clips de hoy aparecen aquí tras la próxima ejecución.",
+  "fr": "Les meilleurs clips du jour apparaissent ici après la prochaine exécution.",
+  "hi": "आज की सबसे अच्छी क्लिप अगली बार चलने के बाद यहाँ दिखेंगी।",
+  "it": "Le clip migliori di oggi compaiono qui dopo la prossima esecuzione.",
+  "ja": "今日のベストクリップは次の実行後にここに表示されます。",
+  "pt": "Os melhores clipes de hoje aparecem aqui após a próxima execução.",
+  "zh": "下次运行后，今天的精彩片段会显示在这里。"
+ },
+ "Your week's film shows up here after its next run.": {
+  "de": "Der Film deiner Woche erscheint hier nach dem nächsten Lauf.",
+  "es": "La película de tu semana aparece aquí tras su próxima ejecución.",
+  "fr": "Le film de votre semaine apparaît ici après sa prochaine exécution.",
+  "hi": "आपके हफ़्ते की फ़िल्म अगली बार चलने के बाद यहाँ दिखेगी।",
+  "it": "Il film della tua settimana compare qui dopo la prossima esecuzione.",
+  "ja": "今週の動画は次の実行後にここに表示されます。",
+  "pt": "O filme da sua semana aparece aqui após a próxima execução.",
+  "zh": "下次运行后，你本周的短片会显示在这里。"
+ },
+ "Dates and amounts are found on every phone. The plain-English “what it is / what to do” line uses Apple Intelligence (iPhone 15 Pro or newer).": {
+  "de": "Daten und Beträge werden auf jedem Telefon gefunden. Die Zeile „was es ist / was zu tun ist“ nutzt Apple Intelligence (iPhone 15 Pro oder neuer).",
+  "es": "Las fechas e importes se encuentran en cualquier teléfono. La línea «qué es / qué hacer» usa Apple Intelligence (iPhone 15 Pro o posterior).",
+  "fr": "Les dates et montants sont trouvés sur tous les téléphones. La ligne « ce que c'est / quoi faire » utilise Apple Intelligence (iPhone 15 Pro ou plus récent).",
+  "hi": "तारीखें और रकम हर फ़ोन पर मिल जाती हैं। 'यह क्या है / क्या करना है' वाली लाइन Apple Intelligence (iPhone 15 Pro या नया) से बनती है।",
+  "it": "Date e importi si trovano su ogni telefono. La riga «cos'è / cosa fare» usa Apple Intelligence (iPhone 15 Pro o successivo).",
+  "ja": "日付と金額はどの端末でも読み取れます。「何の書類か・何をすべきか」の一行はApple Intelligence（iPhone 15 Pro以降）を使います。",
+  "pt": "Datas e valores são encontrados em qualquer telefone. A linha “o que é / o que fazer” usa o Apple Intelligence (iPhone 15 Pro ou mais novo).",
+  "zh": "日期和金额在任何手机上都能识别；“这是什么 / 该做什么”这一行需要 Apple 智能（iPhone 15 Pro 或更新机型）。"
+ },
+ "Couldn't read that image.": {
+  "de": "Das Bild ließ sich nicht lesen.",
+  "es": "No se pudo leer esa imagen.",
+  "fr": "Impossible de lire cette image.",
+  "hi": "वह तस्वीर पढ़ी नहीं जा सकी।",
+  "it": "Impossibile leggere l'immagine.",
+  "ja": "その画像を読めませんでした。",
+  "pt": "Não foi possível ler a imagem.",
+  "zh": "无法读取该图片。"
+ },
+ "That file has no sound Tenzy can read. Try another one.": {
+  "de": "Diese Datei hat keinen Ton, den Tenzy lesen kann. Versuch eine andere.",
+  "es": "Ese archivo no tiene sonido que Tenzy pueda leer. Prueba con otro.",
+  "fr": "Ce fichier n'a pas de son lisible par Tenzy. Essayez-en un autre.",
+  "hi": "उस फ़ाइल में ऐसी आवाज़ नहीं जिसे Tenzy पढ़ सके। दूसरी आज़माएँ।",
+  "it": "Quel file non ha audio leggibile da Tenzy. Provane un altro.",
+  "ja": "そのファイルにはTenzyが読める音声がありません。別のものを試してください。",
+  "pt": "Esse arquivo não tem som que o Tenzy consiga ler. Tente outro.",
+  "zh": "该文件中没有 Tenzy 能读取的声音，请换一个。"
+ },
+ "Couldn't change that recording. Try another clip.": {
+  "de": "Die Aufnahme ließ sich nicht verändern. Versuch einen anderen Clip.",
+  "es": "No se pudo cambiar esa grabación. Prueba con otro clip.",
+  "fr": "Impossible de modifier cet enregistrement. Essayez un autre clip.",
+  "hi": "वह रिकॉर्डिंग बदली नहीं जा सकी। कोई दूसरी क्लिप आज़माएँ।",
+  "it": "Impossibile modificare la registrazione. Prova un'altra clip.",
+  "ja": "その録音を変えられませんでした。別のクリップを試してください。",
+  "pt": "Não foi possível alterar a gravação. Tente outro clipe.",
+  "zh": "无法处理该录音，请换一段。"
+ },
+ "Couldn't save the result.": {
+  "de": "Das Ergebnis ließ sich nicht sichern.",
+  "es": "No se pudo guardar el resultado.",
+  "fr": "Impossible d'enregistrer le résultat.",
+  "hi": "नतीजा सेव नहीं हो सका।",
+  "it": "Impossibile salvare il risultato.",
+  "ja": "結果を保存できませんでした。",
+  "pt": "Não foi possível salvar o resultado.",
+  "zh": "无法保存结果。"
+ },
+ "Tenzy needs Photos access to find your latest screenshots — or choose them yourself below.": {
+  "de": "Tenzy braucht Fotozugriff, um deine neuesten Screenshots zu finden – oder wähle sie unten selbst.",
+  "es": "Tenzy necesita acceso a Fotos para encontrar tus últimas capturas, o elígelas tú abajo.",
+  "fr": "Tenzy a besoin de l'accès à Photos pour trouver vos dernières captures — ou choisissez-les vous-même ci-dessous.",
+  "hi": "आपके नए स्क्रीनशॉट ढूँढने के लिए Tenzy को Photos की अनुमति चाहिए — या नीचे खुद चुनें।",
+  "it": "Tenzy ha bisogno dell'accesso a Foto per trovare gli ultimi screenshot, oppure sceglili tu qui sotto.",
+  "ja": "最新のスクリーンショットを探すには写真へのアクセスが必要です。または下で自分で選んでください。",
+  "pt": "O Tenzy precisa de acesso ao Fotos para achar suas capturas mais recentes — ou escolha você mesmo abaixo.",
+  "zh": "Tenzy 需要照片权限来查找最新截图——或在下方自行选择。"
+ },
+ "Your latest screenshots weren't taken one after another. Scroll and take a few, or choose them yourself.": {
+  "de": "Deine neuesten Screenshots wurden nicht direkt nacheinander gemacht. Scroll und mach ein paar, oder wähle sie selbst.",
+  "es": "Tus últimas capturas no se hicieron seguidas. Desplázate y haz algunas, o elígelas tú.",
+  "fr": "Vos dernières captures n'ont pas été prises à la suite. Faites défiler et prenez-en quelques-unes, ou choisissez-les vous-même.",
+  "hi": "आपके नए स्क्रीनशॉट एक के बाद एक नहीं लिए गए। स्क्रॉल करके कुछ लें, या खुद चुनें।",
+  "it": "Gli ultimi screenshot non sono stati fatti uno dopo l'altro. Scorri e fanne alcuni, o sceglili tu.",
+  "ja": "最新のスクリーンショットは連続して撮られていません。スクロールしながら何枚か撮るか、自分で選んでください。",
+  "pt": "Suas capturas mais recentes não foram tiradas em sequência. Role e tire algumas, ou escolha você mesmo.",
+  "zh": "最近的截图不是连续拍的。请边滚动边截几张，或自行选择。"
+ },
+ "Couldn't line those up. Make sure they're from the same screen and overlap a little.": {
+  "de": "Die ließen sich nicht ausrichten. Achte darauf, dass sie vom selben Bildschirm stammen und sich etwas überlappen.",
+  "es": "No se pudieron alinear. Asegúrate de que sean de la misma pantalla y se solapen un poco.",
+  "fr": "Impossible de les aligner. Vérifiez qu'elles viennent du même écran et se chevauchent un peu.",
+  "hi": "इन्हें जोड़ा नहीं जा सका। ध्यान दें कि वे एक ही स्क्रीन के हों और थोड़ा ओवरलैप करें।",
+  "it": "Impossibile allinearli. Assicurati che siano della stessa schermata e si sovrappongano un po'.",
+  "ja": "つなげられませんでした。同じ画面のもので、少し重なっているか確認してください。",
+  "pt": "Não foi possível alinhá-las. Garanta que são da mesma tela e se sobrepõem um pouco.",
+  "zh": "无法对齐。请确认来自同一屏幕且有少许重叠。"
+ },
+ "Light grey": {
+  "de": "Hellgrau",
+  "es": "Gris claro",
+  "fr": "Gris clair",
+  "hi": "हल्का धूसर",
+  "it": "Grigio chiaro",
+  "ja": "ライトグレー",
+  "pt": "Cinza-claro",
+  "zh": "浅灰"
+ },
+ "As it is": {
+  "de": "Wie es ist",
+  "es": "Como está",
+  "fr": "Tel quel",
+  "hi": "जैसा है",
+  "it": "Così com'è",
+  "ja": "そのまま",
+  "pt": "Como está",
+  "zh": "保持原样"
+ },
+ "Softly blurred": {
+  "de": "Sanft verschwommen",
+  "es": "Ligeramente desenfocado",
+  "fr": "Doucement flouté",
+  "hi": "हल्का धुंधला",
+  "it": "Leggermente sfocato",
+  "ja": "やわらかくぼかす",
+  "pt": "Levemente desfocado",
+  "zh": "柔和虚化"
+ },
+ "Plain colour": {
+  "de": "Einfarbig",
+  "es": "Color liso",
+  "fr": "Couleur unie",
+  "hi": "सादा रंग",
+  "it": "Tinta unita",
+  "ja": "単色",
+  "pt": "Cor lisa",
+  "zh": "纯色"
+ },
+ "Make the listing photo": {
+  "de": "Inseratfoto erstellen",
+  "es": "Crear la foto del anuncio",
+  "fr": "Créer la photo d'annonce",
+  "hi": "लिस्टिंग फ़ोटो बनाएँ",
+  "it": "Crea la foto dell'annuncio",
+  "ja": "出品写真を作る",
+  "pt": "Criar a foto do anúncio",
+  "zh": "生成商品照片"
+ },
+ "Make the profile picture": {
+  "de": "Profilbild erstellen",
+  "es": "Crear la foto de perfil",
+  "fr": "Créer la photo de profil",
+  "hi": "प्रोफ़ाइल फ़ोटो बनाएँ",
+  "it": "Crea la foto profilo",
+  "ja": "プロフィール写真を作る",
+  "pt": "Criar a foto de perfil",
+  "zh": "生成头像"
+ },
+ "Fix the photo": {
+  "de": "Foto verbessern",
+  "es": "Arreglar la foto",
+  "fr": "Corriger la photo",
+  "hi": "फ़ोटो ठीक करें",
+  "it": "Sistema la foto",
+  "ja": "写真を補正",
+  "pt": "Corrigir a foto",
+  "zh": "修复照片"
+ },
+ "Make the copy": {
+  "de": "Kopie erstellen",
+  "es": "Crear la copia",
+  "fr": "Créer la copie",
+  "hi": "कॉपी बनाएँ",
+  "it": "Crea la copia",
+  "ja": "コピーを作る",
+  "pt": "Criar a cópia",
+  "zh": "生成副本"
+ },
+ "Couldn't find the product. Try a photo with the item clearly in front.": {
+  "de": "Das Produkt wurde nicht gefunden. Versuch ein Foto, auf dem es klar im Vordergrund steht.",
+  "es": "No se encontró el producto. Prueba con una foto en la que se vea claramente delante.",
+  "fr": "Produit introuvable. Essayez une photo où l'objet est bien au premier plan.",
+  "hi": "प्रोडक्ट नहीं मिला। ऐसी फ़ोटो आज़माएँ जिसमें चीज़ साफ़ सामने हो।",
+  "it": "Prodotto non trovato. Prova una foto con l'oggetto ben in primo piano.",
+  "ja": "商品が見つかりませんでした。商品がはっきり手前に写った写真を試してください。",
+  "pt": "Não encontrei o produto. Tente uma foto com o item bem à frente.",
+  "zh": "没有找到商品。请换一张商品清楚位于前景的照片。"
+ },
+ "Background removed and replaced with pure white": {
+  "de": "Hintergrund entfernt und durch reines Weiß ersetzt",
+  "es": "Fondo eliminado y cambiado por blanco puro",
+  "fr": "Arrière-plan supprimé et remplacé par du blanc pur",
+  "hi": "बैकग्राउंड हटाकर शुद्ध सफ़ेद किया",
+  "it": "Sfondo rimosso e sostituito con bianco puro",
+  "ja": "背景を削除して真っ白に",
+  "pt": "Fundo removido e trocado por branco puro",
+  "zh": "已去除背景并换成纯白"
+ },
+ "Soft shadow so it sits on the surface": {
+  "de": "Weicher Schatten, damit es auf der Fläche steht",
+  "es": "Sombra suave para que se apoye en la superficie",
+  "fr": "Ombre douce pour qu'il repose sur la surface",
+  "hi": "हल्की परछाईं ताकि यह सतह पर टिका लगे",
+  "it": "Ombra morbida perché poggi sulla superficie",
+  "ja": "置いてあるように見える影を付けました",
+  "pt": "Sombra suave para parecer apoiado na superfície",
+  "zh": "加上柔和阴影，像放在台面上"
+ },
+ "No face found. Try a photo where your face is clear and facing the camera.": {
+  "de": "Kein Gesicht gefunden. Versuch ein Foto, auf dem dein Gesicht klar zur Kamera zeigt.",
+  "es": "No se encontró ninguna cara. Prueba con una foto en la que tu cara se vea clara y mirando a la cámara.",
+  "fr": "Aucun visage trouvé. Essayez une photo où votre visage est net et face à l'objectif.",
+  "hi": "कोई चेहरा नहीं मिला। ऐसी फ़ोटो आज़माएँ जिसमें आपका चेहरा साफ़ और कैमरे की ओर हो।",
+  "it": "Nessun volto trovato. Prova una foto con il viso ben visibile e rivolto alla fotocamera.",
+  "ja": "顔が見つかりません。顔がはっきり写り、カメラの方を向いた写真を試してください。",
+  "pt": "Nenhum rosto encontrado. Tente uma foto com o rosto nítido e voltado para a câmera.",
+  "zh": "没有找到人脸。请换一张脸部清晰、正对镜头的照片。"
+ },
+ "Face centred with room above the head": {
+  "de": "Gesicht zentriert mit Platz über dem Kopf",
+  "es": "Cara centrada con espacio sobre la cabeza",
+  "fr": "Visage centré avec de l'espace au-dessus de la tête",
+  "hi": "चेहरा बीच में, सिर के ऊपर जगह के साथ",
+  "it": "Viso centrato con spazio sopra la testa",
+  "ja": "頭上に余白を取って顔を中央に",
+  "pt": "Rosto centralizado com espaço acima da cabeça",
+  "zh": "人脸居中，头顶留有空间"
+ },
+ "Square 1080 × 1080 — fits Instagram, LinkedIn, WhatsApp and Slack": {
+  "de": "Quadrat 1080 × 1080 – passt für Instagram, LinkedIn, WhatsApp und Slack",
+  "es": "Cuadrado de 1080 × 1080: sirve para Instagram, LinkedIn, WhatsApp y Slack",
+  "fr": "Carré 1080 × 1080 — adapté à Instagram, LinkedIn, WhatsApp et Slack",
+  "hi": "चौकोर 1080 × 1080 — Instagram, LinkedIn, WhatsApp और Slack के लिए सही",
+  "it": "Quadrato 1080 × 1080: va bene per Instagram, LinkedIn, WhatsApp e Slack",
+  "ja": "正方形1080×1080。Instagram、LinkedIn、WhatsApp、Slackに対応",
+  "pt": "Quadrado 1080 × 1080 — serve para Instagram, LinkedIn, WhatsApp e Slack",
+  "zh": "1080 × 1080 方图——适合 Instagram、LinkedIn、WhatsApp 和 Slack"
+ },
+ "Background softly blurred": {
+  "de": "Hintergrund sanft verschwommen",
+  "es": "Fondo ligeramente desenfocado",
+  "fr": "Arrière-plan doucement flouté",
+  "hi": "बैकग्राउंड हल्का धुंधला",
+  "it": "Sfondo leggermente sfocato",
+  "ja": "背景をやわらかくぼかしました",
+  "pt": "Fundo levemente desfocado",
+  "zh": "背景已柔和虚化"
+ },
+ "Background replaced with a plain colour": {
+  "de": "Hintergrund durch eine einfache Farbe ersetzt",
+  "es": "Fondo cambiado por un color liso",
+  "fr": "Arrière-plan remplacé par une couleur unie",
+  "hi": "बैकग्राउंड सादे रंग से बदला",
+  "it": "Sfondo sostituito con una tinta unita",
+  "ja": "背景を単色に置き換えました",
+  "pt": "Fundo trocado por uma cor lisa",
+  "zh": "背景已换成纯色"
+ },
+ "Couldn't fix this photo. Try another image.": {
+  "de": "Dieses Foto ließ sich nicht verbessern. Versuch ein anderes Bild.",
+  "es": "No se pudo arreglar esta foto. Prueba con otra imagen.",
+  "fr": "Impossible de corriger cette photo. Essayez une autre image.",
+  "hi": "यह फ़ोटो ठीक नहीं हो सकी। दूसरी तस्वीर आज़माएँ।",
+  "it": "Impossibile sistemare la foto. Prova un'altra immagine.",
+  "ja": "この写真は補正できませんでした。別の画像を試してください。",
+  "pt": "Não foi possível corrigir esta foto. Tente outra imagem.",
+  "zh": "无法修复这张照片，请换一张。"
+ },
+ "Noise smoothed and detail sharpened": {
+  "de": "Rauschen geglättet und Details geschärft",
+  "es": "Ruido suavizado y detalle más nítido",
+  "fr": "Bruit lissé et détails accentués",
+  "hi": "नॉइज़ घटाया और बारीकियाँ तीखी कीं",
+  "it": "Rumore attenuato e dettagli più nitidi",
+  "ja": "ノイズを抑え、細部をシャープに",
+  "pt": "Ruído suavizado e detalhes mais nítidos",
+  "zh": "降噪并锐化细节"
+ },
+ "Background replaced": {
+  "de": "Hintergrund ersetzt",
+  "es": "Fondo cambiado",
+  "fr": "Arrière-plan remplacé",
+  "hi": "बैकग्राउंड बदला",
+  "it": "Sfondo sostituito",
+  "ja": "背景を置き換えました",
+  "pt": "Fundo trocado",
+  "zh": "背景已替换"
+ },
+ "Background removed — see-through": {
+  "de": "Hintergrund entfernt – transparent",
+  "es": "Fondo eliminado: transparente",
+  "fr": "Arrière-plan supprimé — transparent",
+  "hi": "बैकग्राउंड हटाया — पारदर्शी",
+  "it": "Sfondo rimosso: trasparente",
+  "ja": "背景を削除（透明）",
+  "pt": "Fundo removido — transparente",
+  "zh": "已去除背景——透明"
+ },
+ "More formal": {
+  "de": "Förmlicher",
+  "es": "Más formal",
+  "fr": "Plus formel",
+  "hi": "ज़्यादा औपचारिक",
+  "it": "Più formale",
+  "ja": "より丁寧に",
+  "pt": "Mais formal",
+  "zh": "更正式"
+ },
+ "On-device AI was busy — used the built-in engine instead.": {
+  "de": "Die KI auf dem Gerät war beschäftigt – stattdessen wurde die eingebaute Engine genutzt.",
+  "es": "La IA del dispositivo estaba ocupada; se usó el motor integrado.",
+  "fr": "L'IA de l'appareil était occupée — le moteur intégré a été utilisé.",
+  "hi": "ऑन-डिवाइस AI व्यस्त था — इसकी जगह बिल्ट-इन इंजन इस्तेमाल हुआ।",
+  "it": "L'IA sul dispositivo era occupata: è stato usato il motore integrato.",
+  "ja": "端末内AIが混み合っていたため、内蔵エンジンを使いました。",
+  "pt": "A IA do aparelho estava ocupada — usamos o mecanismo embutido.",
+  "zh": "本机 AI 忙碌，已改用内置引擎。"
+ },
+ "Key sentences, picked by what the text talks about most.": {
+  "de": "Kernsätze, gewählt danach, worüber der Text am meisten spricht.",
+  "es": "Frases clave, elegidas según lo que más trata el texto.",
+  "fr": "Phrases clés, choisies selon ce dont le texte parle le plus.",
+  "hi": "मुख्य वाक्य, उस आधार पर चुने गए जिस बारे में टेक्स्ट सबसे ज़्यादा बात करता है।",
+  "it": "Frasi chiave, scelte in base a ciò di cui il testo parla di più.",
+  "ja": "文章で最も多く語られている内容から選んだ要点の文。",
+  "pt": "Frases-chave, escolhidas pelo que o texto mais fala.",
+  "zh": "根据文中谈得最多的内容挑出的关键句。"
+ },
+ "Tenzy isn't allowed to add reminders. Turn it on in Settings › Apps › Tenzy › Reminders.": {
+  "de": "Tenzy darf keine Erinnerungen hinzufügen. Schalte es ein unter Einstellungen › Apps › Tenzy › Erinnerungen.",
+  "es": "Tenzy no tiene permiso para añadir recordatorios. Actívalo en Ajustes › Apps › Tenzy › Recordatorios.",
+  "fr": "Tenzy n'a pas le droit d'ajouter des rappels. Activez-le dans Réglages › Apps › Tenzy › Rappels.",
+  "hi": "Tenzy को रिमाइंडर जोड़ने की अनुमति नहीं। सेटिंग्स › ऐप्स › Tenzy › रिमाइंडर में चालू करें।",
+  "it": "Tenzy non può aggiungere promemoria. Attivalo in Impostazioni › App › Tenzy › Promemoria.",
+  "ja": "Tenzyはリマインダーを追加できません。設定 › アプリ › Tenzy › リマインダーでオンにしてください。",
+  "pt": "O Tenzy não tem permissão para adicionar lembretes. Ative em Ajustes › Apps › Tenzy › Lembretes.",
+  "zh": "Tenzy 无权添加提醒事项。请在“设置 › App › Tenzy › 提醒事项”中开启。"
+ },
+ "Next steps": {
+  "de": "Nächste Schritte",
+  "es": "Próximos pasos",
+  "fr": "Prochaines étapes",
+  "hi": "अगले कदम",
+  "it": "Prossimi passi",
+  "ja": "次のステップ",
+  "pt": "Próximos passos",
+  "zh": "下一步"
+ },
+ "Clear My Head": {
+  "de": "Kopf frei",
+  "es": "Despejar la mente",
+  "fr": "Vider ma tête",
+  "hi": "मन हल्का करें",
+  "it": "Svuota la testa",
+  "ja": "頭の整理",
+  "pt": "Esvaziar a cabeça",
+  "zh": "理清思绪"
+ },
+ "Everything on your plate → a plan built around how you feel, with maps, check-ins and Reminders.": {
+  "de": "Alles, was ansteht → ein Plan nach deinem Befinden, mit Karten, Check-ins und Erinnerungen.",
+  "es": "Todo lo que tienes pendiente → un plan según cómo te sientes, con mapas, avisos y Recordatorios.",
+  "fr": "Tout ce que vous avez à faire → un plan selon votre forme, avec cartes, points d'étape et Rappels.",
+  "hi": "आपके सारे काम → आपके मूड के हिसाब से प्लान, नक्शे, चेक-इन और रिमाइंडर के साथ।",
+  "it": "Tutto quello che hai da fare → un piano in base a come ti senti, con mappe, check-in e Promemoria.",
+  "ja": "やること全部 → 今の気分に合わせたプラン。地図・声かけ・リマインダー付き。",
+  "pt": "Tudo o que você tem pra fazer → um plano de acordo com como você está, com mapas, lembretes e check-ins.",
+  "zh": "你手上的所有事 → 按你的状态安排的计划，附地图、提醒和进度确认。"
+ },
+ "Everything today → a realistic timeline.": {
+  "de": "Alles von heute → ein realistischer Zeitplan.",
+  "es": "Todo lo de hoy → una línea de tiempo realista.",
+  "fr": "Tout aujourd'hui → un planning réaliste.",
+  "hi": "आज का सब कुछ → एक सही समय-सारिणी।",
+  "it": "Tutto di oggi → una tabella di marcia realistica.",
+  "ja": "今日のこと全部 → 無理のないタイムライン。",
+  "pt": "Tudo de hoje → uma linha do tempo realista.",
+  "zh": "今天的所有事 → 一份现实的时间表。"
+ },
+ "Dump it all out → sorted, deduped tasks with dates found.": {
+  "de": "Alles rausschreiben → sortierte Aufgaben ohne Dopplungen, mit gefundenen Daten.",
+  "es": "Suéltalo todo → tareas ordenadas, sin duplicados y con fechas detectadas.",
+  "fr": "Tout déballer → tâches triées, sans doublons, avec les dates trouvées.",
+  "hi": "सब लिख डालें → छँटे हुए, बिना दोहराव के काम, मिली तारीखों के साथ।",
+  "it": "Scarica tutto → compiti ordinati, senza doppioni, con le date trovate.",
+  "ja": "全部書き出す → 重複なしで整理されたタスク、日付も抽出。",
+  "pt": "Despeje tudo → tarefas organizadas, sem repetição, com datas encontradas.",
+  "zh": "把想到的都写下来 → 去重整理的任务，并找出日期。"
+ },
+ "A decision → pros, cons and a clear recommendation.": {
+  "de": "Eine Entscheidung → Vor- und Nachteile und eine klare Empfehlung.",
+  "es": "Una decisión → pros, contras y una recomendación clara.",
+  "fr": "Une décision → pour, contre et une recommandation claire.",
+  "hi": "एक फ़ैसला → फ़ायदे, नुकसान और साफ़ सलाह।",
+  "it": "Una decisione → pro, contro e una raccomandazione chiara.",
+  "ja": "迷っていること → 良い点・悪い点とはっきりした提案。",
+  "pt": "Uma decisão → prós, contras e uma recomendação clara.",
+  "zh": "一个决定 → 优缺点和明确建议。"
+ },
+ "Explain anything in plain words, at the level you want.": {
+  "de": "Erklärt alles in einfachen Worten, so tief du willst.",
+  "es": "Explica cualquier cosa con palabras sencillas, al nivel que quieras.",
+  "fr": "Explique tout simplement, au niveau que vous voulez.",
+  "hi": "कुछ भी आसान शब्दों में, आपके चाहे स्तर पर समझाता है।",
+  "it": "Spiega qualsiasi cosa in parole semplici, al livello che vuoi.",
+  "ja": "どんなことも、好きな深さでやさしく説明。",
+  "pt": "Explica qualquer coisa em palavras simples, no nível que quiser.",
+  "zh": "用大白话解释任何事，深浅随你。"
+ },
+ "Say it in the right tone, ready to send.": {
+  "de": "Im richtigen Ton sagen, fertig zum Senden.",
+  "es": "Dilo en el tono adecuado, listo para enviar.",
+  "fr": "Le dire sur le bon ton, prêt à envoyer.",
+  "hi": "सही लहजे में कहें, भेजने के लिए तैयार।",
+  "it": "Dillo nel tono giusto, pronto da inviare.",
+  "ja": "ちょうどいい言い方で、すぐ送れる文に。",
+  "pt": "Diga no tom certo, pronto para enviar.",
+  "zh": "用合适的语气说出来，直接可发。"
+ },
+ "Get ready for anything → a checklist and what to ask.": {
+  "de": "Auf alles vorbereitet → eine Checkliste und was du fragen solltest.",
+  "es": "Prepárate para lo que sea → una lista y qué preguntar.",
+  "fr": "Prêt pour tout → une liste et quoi demander.",
+  "hi": "किसी भी चीज़ की तैयारी → चेकलिस्ट और क्या पूछना है।",
+  "it": "Preparati a tutto → una checklist e cosa chiedere.",
+  "ja": "何かの準備 → チェックリストと聞くべきこと。",
+  "pt": "Prepare-se para qualquer coisa → um checklist e o que perguntar.",
+  "zh": "为任何事做准备 → 清单和该问的问题。"
+ },
+ "What's the big task that feels like too much?": {
+  "de": "Welche große Aufgabe fühlt sich nach zu viel an?",
+  "es": "¿Qué tarea grande te parece demasiado?",
+  "fr": "Quelle grosse tâche vous semble trop lourde ?",
+  "hi": "कौन-सा बड़ा काम बहुत ज़्यादा लग रहा है?",
+  "it": "Quale grande compito ti sembra troppo?",
+  "ja": "大変すぎると感じる大きな作業は？",
+  "pt": "Qual tarefa grande parece demais?",
+  "zh": "哪件大事让你觉得太难？"
+ },
+ "List everything on your plate today…": {
+  "de": "Liste alles auf, was heute ansteht …",
+  "es": "Escribe todo lo que tienes hoy…",
+  "fr": "Listez tout ce que vous avez aujourd'hui…",
+  "hi": "आज जो कुछ करना है सब लिखें…",
+  "it": "Elenca tutto quello che hai oggi…",
+  "ja": "今日やることを全部書き出して…",
+  "pt": "Liste tudo o que você tem hoje…",
+  "zh": "列出今天要做的所有事……"
+ },
+ "Dump everything that's swirling — one line each, or just a run-on…": {
+  "de": "Schreib alles raus, was dir im Kopf herumgeht – eine Zeile pro Sache oder einfach drauflos …",
+  "es": "Suelta todo lo que te da vueltas: una línea cada cosa o todo seguido…",
+  "fr": "Déballez tout ce qui tourne en rond — une ligne par chose, ou tout à la suite…",
+  "hi": "जो भी दिमाग में घूम रहा है सब लिखें — हर बात एक लाइन में, या बस लगातार…",
+  "it": "Scarica tutto quello che ti gira in testa: una riga per cosa, o tutto di fila…",
+  "ja": "頭の中でぐるぐるしていることを全部。1行ずつでも、続けて書いても…",
+  "pt": "Despeje tudo o que está rodando na cabeça — uma linha cada ou tudo seguido…",
+  "zh": "把脑子里转个不停的事都写下来——一行一件，或一口气写完……"
+ },
+ "What's the decision? e.g. Should I switch to a 4-day week?": {
+  "de": "Worum geht die Entscheidung? z. B. Soll ich auf eine 4-Tage-Woche wechseln?",
+  "es": "¿Cuál es la decisión? p. ej., ¿me paso a la semana de 4 días?",
+  "fr": "Quelle est la décision ? ex. Passer à la semaine de 4 jours ?",
+  "hi": "फ़ैसला क्या है? जैसे, क्या मुझे 4-दिन के हफ़्ते पर जाना चाहिए?",
+  "it": "Qual è la decisione? es. Passo alla settimana di 4 giorni?",
+  "ja": "何を決めたい？ 例：週4日勤務に切り替えるべき？",
+  "pt": "Qual é a decisão? ex.: Devo mudar para a semana de 4 dias?",
+  "zh": "要做什么决定？例如：该不该改成每周工作 4 天？"
+ },
+ "Paste the thing to explain, or ask a question…": {
+  "de": "Füge ein, was erklärt werden soll, oder stell eine Frage …",
+  "es": "Pega lo que hay que explicar o haz una pregunta…",
+  "fr": "Collez ce qu'il faut expliquer, ou posez une question…",
+  "hi": "जो समझाना है वह पेस्ट करें, या सवाल पूछें…",
+  "it": "Incolla cosa spiegare o fai una domanda…",
+  "ja": "説明してほしいものを貼り付けるか、質問してください…",
+  "pt": "Cole o que quer explicar ou faça uma pergunta…",
+  "zh": "粘贴要解释的内容，或提个问题……"
+ },
+ "Paste your message…": {
+  "de": "Nachricht einfügen …",
+  "es": "Pega tu mensaje…",
+  "fr": "Collez votre message…",
+  "hi": "अपना मैसेज पेस्ट करें…",
+  "it": "Incolla il messaggio…",
+  "ja": "メッセージを貼り付け…",
+  "pt": "Cole sua mensagem…",
+  "zh": "粘贴你的消息……"
+ },
+ "What are you getting ready for? e.g. a dentist visit": {
+  "de": "Worauf bereitest du dich vor? z. B. einen Zahnarztbesuch",
+  "es": "¿Para qué te preparas? p. ej., una visita al dentista",
+  "fr": "Pour quoi vous préparez-vous ? ex. une visite chez le dentiste",
+  "hi": "किसकी तैयारी कर रहे हैं? जैसे, डेंटिस्ट के पास जाना",
+  "it": "Per cosa ti stai preparando? es. una visita dal dentista",
+  "ja": "何の準備？ 例：歯医者の受診",
+  "pt": "Para o que está se preparando? ex.: uma consulta no dentista",
+  "zh": "你在准备什么？例如：去看牙医"
+ },
+ "Plan my daughter's 5th birthday party": {
+  "de": "Plane den 5. Geburtstag meiner Tochter",
+  "es": "Organiza la fiesta del 5.º cumpleaños de mi hija",
+  "fr": "Organiser les 5 ans de ma fille",
+  "hi": "मेरी बेटी की 5वीं जन्मदिन पार्टी की योजना बनाओ",
+  "it": "Organizza la festa per i 5 anni di mia figlia",
+  "ja": "娘の5歳の誕生日パーティーを計画して",
+  "pt": "Planejar a festa de 5 anos da minha filha",
+  "zh": "策划我女儿的 5 岁生日派对"
+ },
+ "Should I switch to a 4-day work week?": {
+  "de": "Soll ich auf eine 4-Tage-Woche wechseln?",
+  "es": "¿Me paso a la semana laboral de 4 días?",
+  "fr": "Dois-je passer à la semaine de 4 jours ?",
+  "hi": "क्या मुझे 4-दिन के कामकाजी हफ़्ते पर जाना चाहिए?",
+  "it": "Passo alla settimana lavorativa di 4 giorni?",
+  "ja": "週4日勤務に切り替えるべき？",
+  "pt": "Devo mudar para a semana de 4 dias?",
+  "zh": "我该改成每周工作 4 天吗？"
+ },
+ "What is a mutual fund?": {
+  "de": "Was ist ein Investmentfonds?",
+  "es": "¿Qué es un fondo de inversión?",
+  "fr": "Qu'est-ce qu'un fonds commun de placement ?",
+  "hi": "म्यूचुअल फ़ंड क्या है?",
+  "it": "Cos'è un fondo comune?",
+  "ja": "投資信託って何？",
+  "pt": "O que é um fundo de investimento?",
+  "zh": "什么是共同基金？"
+ },
+ "Contacts access is off. Turn it on in Settings › Tenzy and tap again.": {
+  "de": "Kontaktzugriff ist aus. Schalte ihn unter Einstellungen › Tenzy ein und tippe erneut.",
+  "es": "El acceso a contactos está desactivado. Actívalo en Ajustes › Tenzy y vuelve a tocar.",
+  "fr": "L'accès aux contacts est désactivé. Activez-le dans Réglages › Tenzy et touchez à nouveau.",
+  "hi": "संपर्क एक्सेस बंद है। सेटिंग्स › Tenzy में चालू करें और फिर टैप करें।",
+  "it": "L'accesso ai contatti è disattivato. Attivalo in Impostazioni › Tenzy e tocca di nuovo.",
+  "ja": "連絡先へのアクセスがオフです。設定 › Tenzyでオンにしてからもう一度タップしてください。",
+  "pt": "O acesso aos contatos está desligado. Ative em Ajustes › Tenzy e toque de novo.",
+  "zh": "通讯录权限已关闭。请在“设置 › Tenzy”中开启后再点一次。"
+ },
+ "Couldn't save the contact.": {
+  "de": "Der Kontakt ließ sich nicht sichern.",
+  "es": "No se pudo guardar el contacto.",
+  "fr": "Impossible d'enregistrer le contact.",
+  "hi": "संपर्क सेव नहीं हो सका।",
+  "it": "Impossibile salvare il contatto.",
+  "ja": "連絡先を保存できませんでした。",
+  "pt": "Não foi possível salvar o contato.",
+  "zh": "无法保存联系人。"
+ },
+ "Couldn't add to Reminders — your dates are still here to add to Calendar.": {
+  "de": "Hinzufügen zu Erinnerungen fehlgeschlagen – deine Daten sind noch hier, um sie zum Kalender hinzuzufügen.",
+  "es": "No se pudo añadir a Recordatorios: tus fechas siguen aquí para añadirlas al Calendario.",
+  "fr": "Impossible d'ajouter aux Rappels — vos dates sont toujours là pour les ajouter au Calendrier.",
+  "hi": "रिमाइंडर में नहीं जुड़ सका — आपकी तारीखें कैलेंडर में जोड़ने के लिए यहीं हैं।",
+  "it": "Impossibile aggiungere a Promemoria: le date sono ancora qui da aggiungere al Calendario.",
+  "ja": "リマインダーに追加できませんでした。日付はここに残っているのでカレンダーに追加できます。",
+  "pt": "Não foi possível adicionar aos Lembretes — suas datas continuam aqui para pôr no Calendário.",
+  "zh": "无法添加到提醒事项——日期仍在这里，可添加到日历。"
+ },
+ "Nothing to sort yet — type a few things first.": {
+  "de": "Noch nichts zu sortieren – tippe zuerst ein paar Dinge ein.",
+  "es": "Aún no hay nada que ordenar: escribe algunas cosas primero.",
+  "fr": "Rien à trier pour l'instant — tapez d'abord quelques éléments.",
+  "hi": "अभी छाँटने को कुछ नहीं — पहले कुछ चीज़ें लिखें।",
+  "it": "Ancora niente da ordinare: scrivi prima qualche cosa.",
+  "ja": "まだ整理するものがありません。先にいくつか入力してください。",
+  "pt": "Nada para organizar ainda — digite algumas coisas primeiro.",
+  "zh": "还没有可整理的内容——先输入几件事。"
+ },
+ "Nothing to lay out yet.": {
+  "de": "Noch nichts zum Einplanen.",
+  "es": "Aún no hay nada que planificar.",
+  "fr": "Rien à planifier pour l'instant.",
+  "hi": "अभी सजाने को कुछ नहीं।",
+  "it": "Ancora niente da pianificare.",
+  "ja": "まだ並べるものがありません。",
+  "pt": "Nada para organizar ainda.",
+  "zh": "还没有可安排的内容。"
+ },
+ "Out of today's free AI runs.": {
+  "de": "Die kostenlosen KI-Läufe für heute sind aufgebraucht.",
+  "es": "Se acabaron las ejecuciones de IA gratis de hoy.",
+  "fr": "Plus d'exécutions IA gratuites aujourd'hui.",
+  "hi": "आज के मुफ़्त AI रन खत्म।",
+  "it": "Esecuzioni IA gratuite di oggi finite.",
+  "ja": "今日の無料AI実行回数を使い切りました。",
+  "pt": "Acabaram as execuções de IA grátis de hoje.",
+  "zh": "今天的免费 AI 次数已用完。"
+ },
+ "The model didn't return anything — try rephrasing.": {
+  "de": "Das Modell hat nichts geliefert – versuch es anders zu formulieren.",
+  "es": "El modelo no devolvió nada: prueba a decirlo de otra forma.",
+  "fr": "Le modèle n'a rien renvoyé — essayez de reformuler.",
+  "hi": "मॉडल ने कुछ नहीं लौटाया — दूसरे शब्दों में कहें।",
+  "it": "Il modello non ha restituito nulla: prova a riformulare.",
+  "ja": "モデルから返答がありませんでした。言い方を変えてみてください。",
+  "pt": "O modelo não retornou nada — tente reformular.",
+  "zh": "模型没有返回内容——换个说法试试。"
+ },
+ "On-device AI was busy — try again in a moment.": {
+  "de": "Die KI auf dem Gerät ist beschäftigt – versuch es gleich noch einmal.",
+  "es": "La IA del dispositivo está ocupada: inténtalo en un momento.",
+  "fr": "L'IA de l'appareil est occupée — réessayez dans un instant.",
+  "hi": "ऑन-डिवाइस AI व्यस्त है — थोड़ी देर में फिर कोशिश करें।",
+  "it": "L'IA sul dispositivo è occupata: riprova tra un attimo.",
+  "ja": "端末内AIが混み合っています。少ししてからもう一度どうぞ。",
+  "pt": "A IA do aparelho está ocupada — tente daqui a pouco.",
+  "zh": "本机 AI 正忙——稍后再试。"
+ },
+ "Explain simply": {
+  "de": "Einfach erklären",
+  "es": "Explicar fácil",
+  "fr": "Expliquer simplement",
+  "hi": "आसान भाषा में समझाएँ",
+  "it": "Spiega in modo semplice",
+  "ja": "やさしく説明",
+  "pt": "Explicar de forma simples",
+  "zh": "简单解释"
+ },
+ "For a teen": {
+  "de": "Für Teenager",
+  "es": "Para adolescentes",
+  "fr": "Pour un ado",
+  "hi": "किशोर के लिए",
+  "it": "Per un adolescente",
+  "ja": "10代向け",
+  "pt": "Para adolescentes",
+  "zh": "给青少年"
  }
 }
