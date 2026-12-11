@@ -101,17 +101,24 @@ enum MeaningSearch {
             return f
         }
 
+        // Rare words carry the meaning: "receipt" and "expense" say more than "turn" or "photo", which half the tools
+        // mention (10 Dec: "turn my receipt photos into an expense spreadsheet" ranked a table tool first).
+        let n = Double(max(1, prepared.count))
+        let weight: [Double] = forms.map { f in
+            let df = prepared.filter { p in f.keys.contains { p.title.contains($0) || p.keys.contains($0) || p.body.contains($0) } }.count
+            return 0.5 + log((n + 1) / Double(df + 1)) / log(n + 1)
+        }
         var hits: [Hit] = []
         for p in prepared {
             var total = 0.0, matched = 0
-            for f in forms {
+            for (fi, f) in forms.enumerated() {
                 var best = 0.0
                 for (t, strength) in f {
                     if p.title.contains(t) { best = max(best, 3 * strength) }
                     else if p.keys.contains(t) { best = max(best, 2.4 * strength) }
                     else if p.body.contains(t) { best = max(best, 1.2 * strength) }
                 }
-                if best > 0 { matched += 1; total += best }
+                if best > 0 { matched += 1; total += best * weight[fi] }
             }
             guard matched > 0 else { continue }
             let coverage = Double(matched) / Double(forms.count)

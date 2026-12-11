@@ -289,7 +289,11 @@ enum SearchSynonyms {
         ["enhance", "upscale", "sharpen", "denoise", "improve", "fix", "quality", "restore"],
         ["cutout", "cut out", "background", "remove background", "passport", "id photo", "headshot"],
         ["convert", "format", "heic", "jpg", "jpeg", "png", "mp4", "mov", "gif"],
-        ["receipt", "receipts", "table", "data", "extract", "spreadsheet", "csv", "contact", "contacts"],
+        // 10 Dec, Manan's iPhone: one group held receipts, tables and contacts, so "receipt … expense spreadsheet"
+        // offered "Turn an email signature into a contact". Three jobs, three groups.
+        ["receipt", "receipts", "expense", "expenses", "bill", "bills"],
+        ["table", "data", "extract", "spreadsheet", "spreadsheets", "csv", "sheet", "sheets", "excel"],
+        ["contact", "contacts", "vcard", "business card"],
         ["level", "compass", "altimeter", "barometer", "magnet", "metal", "decibel", "db", "sensor", "instruments", "bubble"],
         ["camera", "capture", "viewfinder", "describe", "scene", "iso", "shutter", "raw", "exposure"],
         ["share", "upload", "send", "export", "ready"],

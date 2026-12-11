@@ -47,4 +47,19 @@ final class MeaningSearchTests: XCTestCase {
         XCTAssertEqual(MeaningSearch.stem("cropped"), "crop")
         XCTAssertEqual(MeaningSearch.distance("raed", "read"), 1)
     }
+
+    /// 10 Dec, Manan's iPhone: rare words lead — the receipt flow beats a table tool that only shares "turn" and "photo".
+    func testRareWordsLead() {
+        let d: [MeaningSearch.Doc] = [
+            .init(id: "table", kind: .flow, title: "Turn a photo of a table into a spreadsheet", body: "Reads the printed text, then turns a list into a spreadsheet", keywords: []),
+            .init(id: "sig", kind: .flow, title: "Turn an email signature into a contact", body: "Paste someone's email signature and get a contact", keywords: []),
+            .init(id: "rec", kind: .flow, title: "Receipt into this month's expense sheet", body: "Reads the printed text, makes one expense row, then adds it to a sheet", keywords: []),
+            .init(id: "p1", kind: .tool, title: "Fix a photo", body: "Fix any photo", keywords: []),
+        ]
+        let groups: [[String]] = [["receipt", "receipts", "expense", "expenses"], ["table", "spreadsheet", "sheet"], ["contact", "contacts"], ["photo", "photos"]]
+        let s: (String) -> Set<String> = { w in groups.filter { $0.contains(w) }.reduce(into: Set<String>()) { $0.formUnion($1) } }
+        let r = MeaningSearch.rank("turn my receipt photos into an expense spreadsheet", docs: d, synonyms: s).map(\.id)
+        XCTAssertEqual(r.first, "rec")
+        XCTAssertFalse(r.contains("sig"))
+    }
 }
