@@ -117,6 +117,8 @@ final class SmartRunsTests: XCTestCase {
         XCTAssertTrue(SmartTidy.usefulScreenshot(seen("", codes: 1)), "a QR code or boarding pass")
         XCTAssertTrue(SmartTidy.usefulScreenshot(seen("Order #1182\nSubtotal 42.10\nTax 3.47\nTotal 45.57\nVisa ending 4821\nThank you")), "an e-receipt")
         XCTAssertFalse(SmartTidy.usefulScreenshot(seen("lol ok see you there")), "a chat you won't look at again")
+        XCTAssertTrue(SmartTidy.usefulScreenshot(PhotoFinder.Seen(modified: 0, labels: [], text: "", faces: 2, codes: 0, screenshot: true)),
+                      "a video-call screenshot of family is a memory")
     }
 
     /// Each tool's days of use: once a day however often it's opened, and only the last month.

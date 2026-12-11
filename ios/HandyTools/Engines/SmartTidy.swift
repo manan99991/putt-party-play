@@ -15,9 +15,10 @@ enum SmartTidy {
         var selected = true
     }
 
-    /// A screenshot worth keeping: something you'd look for again.
+    /// A screenshot worth keeping: something you'd look for again — or someone (11 Dec, Manan's iPhone: video-call
+    /// screenshots of family were in the delete list; a face on a screenshot is a memory, not clutter).
     static func usefulScreenshot(_ s: PhotoFinder.Seen) -> Bool {
-        s.codes > 0 || [PhotoFinder.Kind.receipt, .card, .menu, .document, .board, .code].contains { PhotoFinder.score(s, for: $0) >= PhotoFinder.threshold }
+        s.faces > 0 || s.codes > 0 || [PhotoFinder.Kind.receipt, .card, .menu, .document, .board, .code].contains { PhotoFinder.score(s, for: $0) >= PhotoFinder.threshold }
     }
 
     /// Of near-duplicates, the one to keep: a favourite, else the largest (most detail), else the earliest. Pure.
@@ -69,7 +70,7 @@ enum SmartTidy {
     }
     static func why(_ g: Group) -> String {
         switch g.id {
-        case "screenshots": return String(format: L("Over a week old. %d kept: receipts, tickets, codes, cards, menus, documents and favourites."), g.kept)
+        case "screenshots": return String(format: L("Over a week old. %d kept: people, receipts, tickets, codes, cards, menus, documents and favourites."), g.kept)
         case "duplicates": return String(format: L("Copies that look the same. The best of each kept (%d sets): your favourite, else the biggest copy."), g.kept)
         default: return String(format: L("The hidden frames behind %d bursts. The one you or iPhone picked is kept."), g.kept)
         }

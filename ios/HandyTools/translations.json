@@ -71208,5 +71208,15 @@
   "ja": "今週は少なかったので、テストでは過去30日分で動画を作りました。「確認」で見られます（毎週のものは7日分）。",
   "pt": "Esta semana foi tranquila, então o teste fez um filme dos últimos 30 dias. Toque em Verificar para assistir — o semanal usa sete dias.",
   "zh": "本周内容较少，所以测试用最近 30 天做了一部短片。点“验证”观看——每周的短片只用七天。"
+ },
+ "Over a week old. %d kept: people, receipts, tickets, codes, cards, menus, documents and favourites.": {
+  "de": "Älter als eine Woche. %d behalten: Personen, Belege, Tickets, Codes, Karten, Speisekarten, Dokumente und Favoriten.",
+  "es": "Con más de una semana. %d conservadas: personas, recibos, entradas, códigos, tarjetas, cartas, documentos y favoritos.",
+  "fr": "Plus d'une semaine. %d gardées : personnes, reçus, billets, codes, cartes, menus, documents et favoris.",
+  "hi": "एक हफ़्ते से पुराने। %d रखे गए: लोग, रसीदें, टिकट, कोड, कार्ड, मेन्यू, दस्तावेज़ और पसंदीदा।",
+  "it": "Più vecchi di una settimana. %d tenuti: persone, scontrini, biglietti, codici, tessere, menu, documenti e preferiti.",
+  "ja": "1週間以上前のもの。%d件を残しました：人物、レシート、チケット、コード、カード、メニュー、書類、お気に入り。",
+  "pt": "Com mais de uma semana. %d mantidas: pessoas, recibos, ingressos, códigos, cartões, cardápios, documentos e favoritos.",
+  "zh": "超过一周。已保留 %d 张：人物、收据、票券、二维码、卡片、菜单、文档和收藏。"
  }
 }
