@@ -179,6 +179,7 @@ enum Guide {
         case "scrub", "fitit": return "share"
         case "menu": return "read"
         case "identify": return "read"
+        case "shield": return "read"
         case "scan": return "doc"
         case "cards": return "save"
         case "pdfsign", "pdfform", "pdfannotate": return "sign"
@@ -244,7 +245,7 @@ enum Guide {
         if words >= 6 {
             let r = ScamAnalyzer.analyze(c.text)
             if r.verdict == .likelyScam || (r.verdict == .suspicious && c.screenshot) {
-                return Guess(goal: "read", why: r.verdict == .likelyScam ? "This message has scam warning signs — check it before you reply" : "Parts of this look suspicious — check it before you act", block: .scamCheck)
+                return Guess(goal: "read", why: r.verdict == .likelyScam ? "This message has scam warning signs — check it before you reply" : "Parts of this look suspicious — check it before you act", tool: "shield")
             }
         }
         if receiptWords.filter({ low.contains($0) }).count >= 2 { return Guess(goal: "save", why: "It looks like a receipt", block: .expenseRow) }
@@ -471,7 +472,7 @@ enum Guide {
         if ["faceemoji", "scenes"].contains(t) { return c.faces > 0 }
         if t == "collage" { return c.count > 1 }
         // Reading jobs need words in the picture.
-        if ["menu", "scan", "datagrab", "cards"].contains(t) { return c.text.split(whereSeparator: { $0.isWhitespace }).count >= 4 }
+        if ["menu", "scan", "datagrab", "cards", "shield"].contains(t) { return c.text.split(whereSeparator: { $0.isWhitespace }).count >= 4 }
         return true
     }
 }

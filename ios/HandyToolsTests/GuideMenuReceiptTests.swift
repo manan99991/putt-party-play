@@ -233,10 +233,12 @@ final class GuideMenuReceiptTests: XCTestCase {
     /// 11 Dec, Manan's iPhone: a screenshot of a fake "Apple Pay transaction, call this number" text was offered a PDF scan.
     func testAScamScreenshotIsCheckedFirst() {
         let scam = "Apple\nApple Pay Transaction\nA recent payment made through Apple Pay was recorded for $749.99 at Walmart. If you did not authorize this transaction, please call (202) 460-6971 immediately to cancel."
-        XCTAssertEqual(Guide.guess(.init(text: scam, screenshot: true), kind: .image)?.block, .scamCheck)
+        XCTAssertEqual(Guide.guess(.init(text: scam, screenshot: true), kind: .image)?.tool, "shield")
+        XCTAssertTrue(ToolHandoff.tools(for: .image).contains("shield"), "Scam Check must take the screenshot")
+        XCTAssertEqual(Guide.goal(ofTool: "shield", kind: .image, count: 1), "read")
         XCTAssertEqual(Guide.goal(of: .scamCheck, kind: .image), "read")
         let chat = "Hi Manan, the team lunch is moved to Friday. Let me know if that works for you and the others, thanks a lot"
-        XCTAssertNotEqual(Guide.guess(.init(text: chat, screenshot: true), kind: .image)?.block, .scamCheck)
+        XCTAssertNotEqual(Guide.guess(.init(text: chat, screenshot: true), kind: .image)?.tool, "shield")
         XCTAssertNotEqual(Guide.guess(.init(text: String(repeating: chat + " ", count: 4), screenshot: true), kind: .image)?.tool, "scan", "a screenshot is not a paper to scan")
         XCTAssertEqual(Guide.caption(.init(screenshot: true)), "A screenshot")
         let png = Data([0x89, 0x50, 0x4E, 0x47, 0, 0, 0, 0, 0])

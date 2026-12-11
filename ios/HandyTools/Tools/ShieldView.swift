@@ -44,12 +44,17 @@ struct ShieldView: View {
             guard let item else { return }
             busy = true
             Task {
-                if let d = await item.loadData(), let img = UIImage(data: d) {
-                    let s = await AIEngine.recognizeText(img)
-                    await MainActor.run { text = s; busy = false; if s.isEmpty { errorText = "Couldn't read text in that screenshot." } else { analyze() } }
-                } else { await MainActor.run { busy = false } }
+                if let d = await item.loadData(), let img = UIImage(data: d) { await read(img) } else { await MainActor.run { busy = false } }
             }
         }
+        // A screenshot handed over from Home ("Check it before you reply") is read and checked straight away.
+        .handoffPhotos("shield") { imgs in if let img = imgs.first { busy = true; Task { await read(img) } } }
+    }
+
+    /// The words in a screenshot (the phone's status bar left out), then the check.
+    private func read(_ img: UIImage) async {
+        let s = await Task.detached(priority: .userInitiated) { ChainText.readDocument(img).map(\.text).joined(separator: "\n") }.value
+        await MainActor.run { text = s; busy = false; if s.isEmpty { errorText = "Couldn't read text in that screenshot." } else { analyze() } }
     }
 
     private func analyze() {

@@ -86,7 +86,7 @@ final class ChainRowTests: XCTestCase {
 
 final class ChainTemplateTests: XCTestCase {
     func testTwentyEightTemplatesAllValidAndUnique() {
-        XCTAssertEqual(ChainTemplates.all.count, 94)   // 6 Dec: slow-mo merged into "Change video speed" (one speed bar)
+        XCTAssertEqual(ChainTemplates.all.count, 96)   // 11 Dec: + photo-words, photo-listen. 6 Dec: slow-mo merged into "Change video speed" (one speed bar)
         XCTAssertEqual(Set(ChainTemplates.all.map(\.id)).count, ChainTemplates.all.count)
     }
     func testShareRoundTripAndRejectsJunk() throws {

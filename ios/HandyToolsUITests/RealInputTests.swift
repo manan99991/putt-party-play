@@ -25,7 +25,7 @@ final class RealInputTests: XCTestCase {
         "before-after", "photo-sell", "letter-listen", "lecture-summary", "meeting-email", "voice-spanish",
         "form-portal", "doc-portal", "id-portal", "reel-captions", "video-minute-email", "pdf-summary",
         "pdf-english", "pdf-listen", "page-listen", "whiteboard-email", "chat-scam", "rewrite-clear",
-        "signature-contact"
+        "signature-contact", "photo-words", "photo-listen"
     ]
 
     func testFirstHalfOfFlowsRunOnRealFiles() { run(Array(Self.flows.prefix(46))) }

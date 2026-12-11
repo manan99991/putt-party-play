@@ -70718,5 +70718,45 @@
   "ja": "スクリーンショットです。文字を取り出しましょう",
   "pt": "É uma captura de tela — tire o texto dela",
   "zh": "这是截图——把文字提取出来"
+ },
+ "Copy the words from a photo": {
+  "de": "Den Text aus einem Foto kopieren",
+  "es": "Copiar el texto de una foto",
+  "fr": "Copier le texte d'une photo",
+  "hi": "फ़ोटो से शब्द कॉपी करें",
+  "it": "Copia il testo da una foto",
+  "ja": "写真の文字をコピー",
+  "pt": "Copiar o texto de uma foto",
+  "zh": "复制照片里的文字"
+ },
+ "Reads every word in the picture — screenshots, signs, pages — ready to copy, search or share.": {
+  "de": "Liest jedes Wort im Bild – Screenshots, Schilder, Seiten – bereit zum Kopieren, Suchen oder Teilen.",
+  "es": "Lee cada palabra de la imagen (capturas, carteles, páginas) lista para copiar, buscar o compartir.",
+  "fr": "Lit chaque mot de l'image — captures, panneaux, pages — prêt à copier, chercher ou partager.",
+  "hi": "तस्वीर का हर शब्द पढ़ता है — स्क्रीनशॉट, साइनबोर्ड, पन्ने — कॉपी, सर्च या शेयर के लिए तैयार।",
+  "it": "Legge ogni parola dell'immagine (screenshot, cartelli, pagine), pronta da copiare, cercare o condividere.",
+  "ja": "スクショ、看板、書類など画像内の文字をすべて読み取り、コピー・検索・共有できます。",
+  "pt": "Lê cada palavra da imagem — capturas, placas, páginas — pronta para copiar, buscar ou compartilhar.",
+  "zh": "读出图片里的每个字——截图、标牌、页面——可直接复制、搜索或分享。"
+ },
+ "Hear the words in a photo": {
+  "de": "Den Text eines Fotos anhören",
+  "es": "Escuchar el texto de una foto",
+  "fr": "Écouter le texte d'une photo",
+  "hi": "फ़ोटो के शब्द सुनें",
+  "it": "Ascolta il testo di una foto",
+  "ja": "写真の文字を読み上げ",
+  "pt": "Ouvir o texto de uma foto",
+  "zh": "听照片里的文字"
+ },
+ "Reads the words in the picture and says them out loud, saved as audio to play again.": {
+  "de": "Liest den Text im Bild und spricht ihn laut, als Audio zum erneuten Abspielen gesichert.",
+  "es": "Lee el texto de la imagen y lo dice en voz alta, guardado como audio para volver a oírlo.",
+  "fr": "Lit le texte de l'image et le prononce à voix haute, enregistré en audio pour le réécouter.",
+  "hi": "तस्वीर के शब्द पढ़कर बोलता है, दोबारा सुनने के लिए ऑडियो के रूप में सेव।",
+  "it": "Legge il testo dell'immagine e lo pronuncia ad alta voce, salvato come audio da riascoltare.",
+  "ja": "画像内の文字を読み上げ、あとで聞けるよう音声で保存します。",
+  "pt": "Lê o texto da imagem em voz alta e salva como áudio para ouvir de novo.",
+  "zh": "读出图片中的文字并朗读，保存为音频可随时重听。"
  }
 }

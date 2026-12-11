@@ -81,7 +81,7 @@ enum HomeShelves {
     /// Flows that belong with what they're for rather than what they start from.
     static let flowFor: [String: String] = [
         "receipt-to-row": "day", "receipt-run": "day", "return-by": "day", "shelf-best-deal": "day",
-        "chat-scam": "words", "letter-listen": "words",
+        "chat-scam": "words", "letter-listen": "words", "photo-words": "words", "photo-listen": "words",
         "where-i-am": "phone", "signature-contact": "phone", "card-to-contact": "phone",
     ]
     /// The ready-made flows of one section, in the order they're listed.

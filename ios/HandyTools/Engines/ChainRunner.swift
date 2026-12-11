@@ -1134,6 +1134,12 @@ enum ChainTemplates {
               blurb: "Takes just the article from a link, translates it into English and reads it to you."),
         Chain(id: "whiteboard-email", name: "Email the tasks on a whiteboard", steps: [ChainStep(block: .readText), ChainStep(block: .actionItems)], finish: ChainFinish(kind: .mail, to: ""),
               blurb: "Reads the whiteboard photo, lists who does what and opens an email with the list ready to send."),
+        // 11 Dec deep pass: "Read it — Get the words, translate, hear it" had no way to simply get the words out of a
+        // screenshot or a photo of a page. These two are the plain answers.
+        Chain(id: "photo-words", name: "Copy the words from a photo", steps: [ChainStep(block: .readText)],
+              blurb: "Reads every word in the picture — screenshots, signs, pages — ready to copy, search or share."),
+        Chain(id: "photo-listen", name: "Hear the words in a photo", steps: [ChainStep(block: .readText), ChainStep(block: .readAloud)],
+              blurb: "Reads the words in the picture and says them out loud, saved as audio to play again."),
         Chain(id: "chat-scam", name: "Check a screenshot of a chat for scams", steps: [ChainStep(block: .readText), ChainStep(block: .scamCheck)],
               blurb: "Reads the messages in the screenshot and points out the warning signs of a scam, in plain words."),
         Chain(id: "rewrite-clear", name: "Tidy and rewrite a message more clearly", steps: [ChainStep(block: .cleanText), ChainStep(block: .rewrite)],
