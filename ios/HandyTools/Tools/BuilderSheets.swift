@@ -112,9 +112,15 @@ struct SheetsView: View {
 
     /// The entries, newest last, as plain lines. Long sheets show their last 30.
     private func rows(_ s: RunningList.Sheet) -> some View {
-        let lines = RunningList.read(s.file).components(separatedBy: .newlines).filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
+        // 11 Dec, Manan's iPhone: an older sheet still held stray app-screen text from before rows were checked. It's shown
+        // the way the next write will keep it — only real rows of its columns — with the money added up.
+        let raw = RunningList.read(s.file)
+        let clean = RunningList.merged(existing: raw, incoming: "")
+        let lines = (clean.isEmpty ? raw : clean).components(separatedBy: .newlines).filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
         let shown = lines.count > 31 ? [lines[0]] + lines.suffix(30) : lines
+        let total = Self.total(lines)
         return VStack(alignment: .leading, spacing: 4) {
+            if let total { Text("\(L("Total")): \(total)").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary) }
             if lines.count > 31 { Text("Showing the last 30 of \(lines.count - 1) entries.").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             ScrollView(.horizontal, showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 4) {
@@ -125,6 +131,21 @@ struct SheetsView: View {
                 }
             }
         }.padding(HandySpacing.s8).frame(maxWidth: .infinity, alignment: .leading).background(HandyColor.bg, in: RoundedRectangle(cornerRadius: 8))
+    }
+
+    /// The sum of a sheet's Total column ("1,204.37"), nil when it has none. Pure.
+    static func total(_ lines: [String]) -> String? {
+        guard let header = lines.first else { return nil }
+        let cols = RunningList.fields(header).map { $0.lowercased().trimmingCharacters(in: .whitespaces) }
+        guard let i = cols.firstIndex(of: "total") else { return nil }
+        var sum = 0.0, n = 0
+        for line in lines.dropFirst() {
+            let f = RunningList.fields(line)
+            guard i < f.count, let v = Double(f[i].filter { $0.isNumber || $0 == "." || $0 == "-" }) else { continue }
+            sum += v; n += 1
+        }
+        guard n > 0 else { return nil }
+        return sum.formatted(.number.precision(.fractionLength(2)))
     }
 
     /// "12 entries · changed today". Pure, so it is tested.

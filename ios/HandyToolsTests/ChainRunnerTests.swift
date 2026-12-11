@@ -748,6 +748,10 @@ final class SheetsTests: XCTestCase {
         let now = Date(timeIntervalSince1970: 1_800_000_000)
         XCTAssertEqual(SheetsView.summary(rows: 0, changed: now, now: now, calendar: cal), "No entries yet · changed today")
         XCTAssertEqual(SheetsView.summary(rows: 1, changed: now.addingTimeInterval(-86_400), now: now, calendar: cal), "1 entry · changed yesterday")
+        // 11 Dec: a sheet shows its money added up.
+        XCTAssertEqual(SheetsView.total(["Date,Merchant,Total,Tax,Currency", "2026-11-19,Invoice Home,154.06,9.06,USD", "2026-11-20,Corner Market,12.37,0.73,USD"]),
+                       (166.43).formatted(.number.precision(.fractionLength(2))))
+        XCTAssertNil(SheetsView.total(["Task,Done", "Milk,no"]))
         XCTAssertEqual(SheetsView.summary(rows: 12, changed: now.addingTimeInterval(-5 * 86_400), now: now, calendar: cal), "12 entries · changed 5 days ago")
     }
 }
