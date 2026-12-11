@@ -49,3 +49,5 @@ speed, and what a best-in-class app does that Tenzy doesn't. "Built" = in code o
 | Watch how (Settings › Help) | the 3 films | outdated | films show the old Home ("Let's make today easier", Most loved) | to do: re-film with ios-howto after the release build |
 | How Tenzy works · Show me one | demo helper | partly | "tool" vs "helper"; Got it squeezed; Hide-faces preview left the drawn face uncovered; closing left a Home page with no tab bar | helper wording, button, real-looking sample portrait, pops back |
 | My alerts | screenshots / space | partly | low-space limit stood at 585 GB (typed) | limits capped, reset when silly |
+| Menu Assistant | 92-dish Chinese menu photo | yes — sections, prices, tags, translated | picks named dishes in Chinese; one dish "Translating…" until the AI pass ended; one photo at a time | picks in your language + original, no stray "Translating…", up to six pages |
+| Recently deleted | contacts bin | confusing | "Nothing deleted" above a list of deleted contacts | wording, one-line rows |
