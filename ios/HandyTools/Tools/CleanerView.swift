@@ -11,6 +11,7 @@ struct CleanerView: View {
     @ObservedObject private var index = CleanerIndex.shared
 
     @State private var cat: Cat = .screenshots
+    @State private var quickSort = false
     @State private var authorized = PhotoCleaner.authorized
     @State private var items: [PhotoCleaner.Item] = []     // screenshots / large videos (cheap, on-demand)
     @State private var selected: Set<String> = []
@@ -90,6 +91,19 @@ struct CleanerView: View {
                 authGate
             } else {
                 cleanupHero
+                Button { quickSort = true } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: "hand.draw.fill").font(.system(size: 24, weight: .semibold)).foregroundStyle(.white)
+                            .frame(width: 44, height: 44).background(RoundedRectangle(cornerRadius: 12).fill(HandyColor.accent))
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(L("Quick Sort: swipe to tidy")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
+                            Text(L("Keep or delete one photo at a time, or free 1 GB biggest first")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(2)
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right").font(.caption).foregroundStyle(HandyColor.textSecondary)
+                    }.cardStyle(padding: HandySpacing.s12)
+                }.buttonStyle(.plain).accessibilityIdentifier("cleaner-quicksort")
+                .fullScreenCover(isPresented: $quickSort) { QuickSortView() }
                 DisclosureGroup {
                     VStack(spacing: HandySpacing.s8) {
                         SmartAlertCard(kind: .screenshots)

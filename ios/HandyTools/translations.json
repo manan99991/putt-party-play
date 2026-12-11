@@ -73118,5 +73118,235 @@
   "ja": "品目が見つかりませんでした。レシート全体を平らに明るく撮ってください。",
   "pt": "Não achei os itens deste recibo. Tente uma foto reta e bem iluminada do recibo inteiro.",
   "zh": "没找到小票上的菜品。请平放、光线充足地拍下整张小票。"
+ },
+ "Quick Sort: swipe to tidy": {
+  "de": "Schnell sortieren: wischen zum Aufräumen",
+  "es": "Orden rápido: desliza para ordenar",
+  "fr": "Tri rapide : balaie pour ranger",
+  "hi": "क्विक सॉर्ट: स्वाइप करके साफ़ करें",
+  "it": "Riordino rapido: scorri per sistemare",
+  "ja": "クイック整理：スワイプで片付け",
+  "pt": "Organizar rápido: deslize para arrumar",
+  "zh": "快速整理：滑动清理"
+ },
+ "Keep or delete one photo at a time, or free 1 GB biggest first": {
+  "de": "Ein Foto nach dem anderen behalten oder löschen, oder 1 GB frei machen, Größtes zuerst",
+  "es": "Conserva o borra foto a foto, o libera 1 GB empezando por lo más grande",
+  "fr": "Garde ou supprime une photo à la fois, ou libère 1 Go en commençant par le plus gros",
+  "hi": "एक-एक फ़ोटो रखें या हटाएँ, या सबसे बड़े से शुरू कर 1 GB खाली करें",
+  "it": "Tieni o elimina una foto alla volta, o libera 1 GB dai più grandi",
+  "ja": "1枚ずつ残すか削除、または大きい順に1GB空ける",
+  "pt": "Mantenha ou apague uma foto por vez, ou libere 1 GB começando pelas maiores",
+  "zh": "一张张保留或删除，或从最大的开始腾出 1 GB"
+ },
+ "Quick Sort": {
+  "de": "Schnell sortieren",
+  "es": "Orden rápido",
+  "fr": "Tri rapide",
+  "hi": "क्विक सॉर्ट",
+  "it": "Riordino rapido",
+  "ja": "クイック整理",
+  "pt": "Organizar rápido",
+  "zh": "快速整理"
+ },
+ "Quick 20": {
+  "de": "Schnelle 20",
+  "es": "20 rápidas",
+  "fr": "20 rapides",
+  "hi": "झटपट 20",
+  "it": "20 veloci",
+  "ja": "さくっと20枚",
+  "pt": "20 rápidas",
+  "zh": "快速 20 张"
+ },
+ "This month": {
+  "de": "Dieser Monat",
+  "es": "Este mes",
+  "fr": "Ce mois-ci",
+  "hi": "इस महीने",
+  "it": "Questo mese",
+  "ja": "今月",
+  "pt": "Este mês",
+  "zh": "本月"
+ },
+ "Free 1 GB": {
+  "de": "1 GB frei machen",
+  "es": "Liberar 1 GB",
+  "fr": "Libérer 1 Go",
+  "hi": "1 GB खाली करें",
+  "it": "Libera 1 GB",
+  "ja": "1GB空ける",
+  "pt": "Liberar 1 GB",
+  "zh": "腾出 1 GB"
+ },
+ "Free 5 GB": {
+  "de": "5 GB frei machen",
+  "es": "Liberar 5 GB",
+  "fr": "Libérer 5 Go",
+  "hi": "5 GB खाली करें",
+  "it": "Libera 5 GB",
+  "ja": "5GB空ける",
+  "pt": "Liberar 5 GB",
+  "zh": "腾出 5 GB"
+ },
+ "Videos": {
+  "de": "Videos",
+  "es": "Vídeos",
+  "fr": "Vidéos",
+  "hi": "वीडियो",
+  "it": "Video",
+  "ja": "ビデオ",
+  "pt": "Vídeos",
+  "zh": "视频"
+ },
+ "Your 20 newest, about five minutes": {
+  "de": "Deine 20 neuesten, etwa fünf Minuten",
+  "es": "Tus 20 más nuevas, unos cinco minutos",
+  "fr": "Tes 20 plus récentes, environ cinq minutes",
+  "hi": "आपकी 20 नई, लगभग पाँच मिनट",
+  "it": "Le tue 20 più recenti, circa cinque minuti",
+  "ja": "最新20枚、約5分",
+  "pt": "Suas 20 mais novas, uns cinco minutos",
+  "zh": "最新 20 张，约五分钟"
+ },
+ "Everything from this month": {
+  "de": "Alles aus diesem Monat",
+  "es": "Todo lo de este mes",
+  "fr": "Tout ce mois-ci",
+  "hi": "इस महीने का सब",
+  "it": "Tutto di questo mese",
+  "ja": "今月のすべて",
+  "pt": "Tudo deste mês",
+  "zh": "本月的全部"
+ },
+ "Biggest first, until 1 GB": {
+  "de": "Größtes zuerst, bis 1 GB",
+  "es": "Lo más grande primero, hasta 1 GB",
+  "fr": "Le plus gros d'abord, jusqu'à 1 Go",
+  "hi": "सबसे बड़े पहले, 1 GB तक",
+  "it": "Prima i più grandi, fino a 1 GB",
+  "ja": "大きい順に1GBまで",
+  "pt": "Maiores primeiro, até 1 GB",
+  "zh": "从大到小，直到 1 GB"
+ },
+ "Biggest first, until 5 GB": {
+  "de": "Größtes zuerst, bis 5 GB",
+  "es": "Lo más grande primero, hasta 5 GB",
+  "fr": "Le plus gros d'abord, jusqu'à 5 Go",
+  "hi": "सबसे बड़े पहले, 5 GB तक",
+  "it": "Prima i più grandi, fino a 5 GB",
+  "ja": "大きい順に5GBまで",
+  "pt": "Maiores primeiro, até 5 GB",
+  "zh": "从大到小，直到 5 GB"
+ },
+ "Newest screenshots first": {
+  "de": "Neueste Screenshots zuerst",
+  "es": "Capturas más nuevas primero",
+  "fr": "Captures les plus récentes d'abord",
+  "hi": "नए स्क्रीनशॉट पहले",
+  "it": "Screenshot più recenti prima",
+  "ja": "新しいスクショから",
+  "pt": "Capturas mais novas primeiro",
+  "zh": "最新截图优先"
+ },
+ "Biggest videos first": {
+  "de": "Größte Videos zuerst",
+  "es": "Vídeos más grandes primero",
+  "fr": "Vidéos les plus lourdes d'abord",
+  "hi": "सबसे बड़े वीडियो पहले",
+  "it": "Video più grandi prima",
+  "ja": "大きいビデオから",
+  "pt": "Vídeos maiores primeiro",
+  "zh": "最大的视频优先"
+ },
+ "Finding your photos…": {
+  "de": "Suche deine Fotos …",
+  "es": "Buscando tus fotos…",
+  "fr": "Recherche de tes photos…",
+  "hi": "आपकी फ़ोटो ढूँढ रहे हैं…",
+  "it": "Cerco le tue foto…",
+  "ja": "写真を探しています…",
+  "pt": "Procurando suas fotos…",
+  "zh": "正在查找照片…"
+ },
+ "Swipe right to keep, left to delete. Nothing is deleted until you check the pile at the end.": {
+  "de": "Nach rechts wischen zum Behalten, nach links zum Löschen. Gelöscht wird erst, wenn du den Stapel am Ende prüfst.",
+  "es": "Desliza a la derecha para conservar y a la izquierda para borrar. No se borra nada hasta que revises la pila al final.",
+  "fr": "Balaie à droite pour garder, à gauche pour supprimer. Rien n'est supprimé avant que tu vérifies la pile à la fin.",
+  "hi": "रखने के लिए दाएँ, हटाने के लिए बाएँ स्वाइप करें। अंत में ढेर देखने तक कुछ नहीं हटता।",
+  "it": "Scorri a destra per tenere, a sinistra per eliminare. Non si elimina nulla finché non controlli la pila alla fine.",
+  "ja": "右で残す、左で削除。最後に山を確認するまで何も消えません。",
+  "pt": "Deslize para a direita para manter e para a esquerda para apagar. Nada é apagado até você conferir a pilha no fim.",
+  "zh": "右滑保留，左滑删除。最后确认前什么都不会删。"
+ },
+ "Done. You freed about": {
+  "de": "Fertig. Du hast etwa freigemacht:",
+  "es": "Listo. Liberaste unos",
+  "fr": "Terminé. Tu as libéré environ",
+  "hi": "हो गया। आपने लगभग खाली किया",
+  "it": "Fatto. Hai liberato circa",
+  "ja": "完了。空いた容量は約",
+  "pt": "Pronto. Você liberou cerca de",
+  "zh": "完成。你腾出了约"
+ },
+ "Sort more": {
+  "de": "Weiter sortieren",
+  "es": "Ordenar más",
+  "fr": "Trier plus",
+  "hi": "और सॉर्ट करें",
+  "it": "Riordina altro",
+  "ja": "もっと整理",
+  "pt": "Organizar mais",
+  "zh": "继续整理"
+ },
+ "Nothing to delete. Everything kept.": {
+  "de": "Nichts zu löschen. Alles behalten.",
+  "es": "Nada que borrar. Todo conservado.",
+  "fr": "Rien à supprimer. Tout est gardé.",
+  "hi": "हटाने को कुछ नहीं। सब रखा।",
+  "it": "Niente da eliminare. Tutto tenuto.",
+  "ja": "削除するものはありません。すべて残しました。",
+  "pt": "Nada para apagar. Tudo mantido.",
+  "zh": "没有要删的，全部保留。"
+ },
+ "Your delete pile": {
+  "de": "Dein Löschstapel",
+  "es": "Tu pila para borrar",
+  "fr": "Ta pile à supprimer",
+  "hi": "आपका हटाने वाला ढेर",
+  "it": "La tua pila da eliminare",
+  "ja": "削除する山",
+  "pt": "Sua pilha para apagar",
+  "zh": "待删除"
+ },
+ "Tap one to keep it after all.": {
+  "de": "Tippe eines an, um es doch zu behalten.",
+  "es": "Toca una para conservarla al final.",
+  "fr": "Touche-en une pour la garder finalement.",
+  "hi": "किसी को रखने के लिए टैप करें।",
+  "it": "Toccane una per tenerla.",
+  "ja": "やっぱり残すならタップ。",
+  "pt": "Toque em uma para manter.",
+  "zh": "点一张就改为保留。"
+ },
+ "Keep all": {
+  "de": "Alle behalten",
+  "es": "Conservar todo",
+  "fr": "Tout garder",
+  "hi": "सब रखें",
+  "it": "Tieni tutto",
+  "ja": "すべて残す",
+  "pt": "Manter tudo",
+  "zh": "全部保留"
+ },
+ "Keep sorting": {
+  "de": "Weiter sortieren",
+  "es": "Seguir ordenando",
+  "fr": "Continuer à trier",
+  "hi": "सॉर्ट जारी रखें",
+  "it": "Continua a riordinare",
+  "ja": "整理を続ける",
+  "pt": "Continuar organizando",
+  "zh": "继续整理"
  }
 }
