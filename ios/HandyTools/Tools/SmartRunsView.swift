@@ -22,6 +22,9 @@ struct SmartRunsView: View {
     /// Which card the note belongs to: it shows under that card's own buttons, not off-screen at the top (30 Nov, Manan:
     /// Test run "flicks and does nothing" — the answer was printed above the screen he was looking at).
     @State private var noteFor: SmartRuns.Kind?
+    /// What the sample receipt became, shown when a Test run had nothing of the person's own to read.
+    @State private var sampleLine: String?
+    @State private var sampleBusy = false
     @State private var photosDenied = false
     @State private var seeded = false   // UI tests: the test media is in the library
 
@@ -226,9 +229,8 @@ struct SmartRunsView: View {
         return " [uitest: auth=\(PHPhotoLibrary.authorizationStatus(for: .readWrite).rawValue) photos24h=\(day) all=\(all) seededCard=\(d.bool(forKey: "uitest.seededCard")) seededReceipt=\(d.bool(forKey: "uitest.seededReceipt"))]"
     }
 
-    static func seedReceipt() async {
-        let key = "uitest.seededReceipt"
-        guard !UserDefaults.standard.bool(forKey: key) else { return }
+    /// A shop receipt drawn on the phone, the same one the UI tests save: read like any real one.
+    static func sampleReceipt() -> UIImage {
         let lines = ["CORNER MARKET", "1420 Ogden Ave, Naperville IL", "11/25/2026  12:41 PM", "", "Milk 2%           4.29", "Sourdough Bread   5.49",
                      "Bananas           1.86", "", "SUBTOTAL         11.64", "TAX               0.73", "TOTAL            12.37", "", "VISA ****4821    12.37", "THANK YOU"]
         let f = UIGraphicsImageRendererFormat(); f.scale = 1
@@ -239,6 +241,13 @@ struct SmartRunsView: View {
                 (l as NSString).draw(at: CGPoint(x: 90, y: 120 + CGFloat(i) * 92), withAttributes: [.font: font, .foregroundColor: UIColor.black])
             }
         }
+        return img
+    }
+
+    static func seedReceipt() async {
+        let key = "uitest.seededReceipt"
+        guard !UserDefaults.standard.bool(forKey: key) else { return }
+        let img = sampleReceipt()
         do {
             try await PHPhotoLibrary.shared().performChanges { PHAssetChangeRequest.creationRequestForAsset(from: img) }
             UserDefaults.standard.set(true, forKey: key)
@@ -331,9 +340,36 @@ struct SmartRunsView: View {
             else if noteFor == k, let note {
                 Label { Text(L(note)).fixedSize(horizontal: false, vertical: true) } icon: { Image(systemName: "checkmark.circle.fill") }
                     .font(HandyFont.caption).foregroundStyle(HandyColor.accent).accessibilityIdentifier("smartruns-note")
+                // 11 Dec deep pass: a Test run with nothing to find showed nothing of what the job does. The sample shows it.
+                if k == .receipts, store.waitingCount(k) == 0 {
+                    if let sampleLine {
+                        Label { Text(sampleLine).fixedSize(horizontal: false, vertical: true) } icon: { Image(systemName: "doc.text.magnifyingglass") }
+                            .font(HandyFont.caption).foregroundStyle(HandyColor.textPrimary).accessibilityIdentifier("smartruns-sample")
+                    } else {
+                        Button { Task { await trySample() } } label: {
+                            HStack { if sampleBusy { BusySpinner() }; Label(L("Try it on a sample receipt"), systemImage: "receipt") }
+                        }.textButton().disabled(sampleBusy).accessibilityIdentifier("smartruns-try-sample")
+                    }
+                }
             }
         }
         .cardStyle(padding: HandySpacing.s16)
+    }
+
+    /// Reads the sample receipt the way the autorun reads a real one and says what would go into the sheet. Nothing is saved.
+    private func trySample() async {
+        sampleBusy = true
+        let img = Self.sampleReceipt()
+        let text = await Task.detached(priority: .userInitiated) { ChainText.documentText(img) }.value
+        let r = await ReceiptAI.read(text)
+        let e = SmartReceipts.Entry(id: "sample", from: "Photo", taken: Date(), receipt: r)
+        var parts = [e.merchant.isEmpty ? L("A shop") : e.merchant]
+        if let d = e.date { parts.append(d.formatted(date: .abbreviated, time: .omitted)) }
+        if let t = e.total { parts.append(t.formatted(.number.precision(.fractionLength(2)))) }
+        parts.append(L(e.category))
+        sampleLine = "\(L("From a sample receipt:")) \(parts.joined(separator: " · ")). \(L("Each receipt you photograph goes into your sheet like this — nothing was saved."))"
+        sampleBusy = false
+        HandyHaptics.success()
     }
 
     private func photosOK() async -> Bool {

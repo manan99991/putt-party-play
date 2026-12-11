@@ -70848,5 +70848,45 @@
   "ja": "メニューのページのようです。自分の言語で読みましょう",
   "pt": "Parecem páginas de um cardápio — leia no seu idioma",
   "zh": "看起来是菜单的几页——用你的语言来看"
+ },
+ "Try it on a sample receipt": {
+  "de": "Mit einem Beispielbeleg ausprobieren",
+  "es": "Pruébalo con un recibo de ejemplo",
+  "fr": "Essayer sur un reçu d'exemple",
+  "hi": "एक नमूना रसीद पर आज़माएँ",
+  "it": "Provalo su uno scontrino di esempio",
+  "ja": "見本のレシートで試す",
+  "pt": "Testar com um recibo de exemplo",
+  "zh": "用示例收据试试"
+ },
+ "A shop": {
+  "de": "Ein Geschäft",
+  "es": "Una tienda",
+  "fr": "Un magasin",
+  "hi": "एक दुकान",
+  "it": "Un negozio",
+  "ja": "お店",
+  "pt": "Uma loja",
+  "zh": "一家店"
+ },
+ "From a sample receipt:": {
+  "de": "Aus einem Beispielbeleg:",
+  "es": "De un recibo de ejemplo:",
+  "fr": "D'un reçu d'exemple :",
+  "hi": "नमूना रसीद से:",
+  "it": "Da uno scontrino di esempio:",
+  "ja": "見本のレシートから：",
+  "pt": "De um recibo de exemplo:",
+  "zh": "来自示例收据："
+ },
+ "Each receipt you photograph goes into your sheet like this — nothing was saved.": {
+  "de": "Jeder fotografierte Beleg kommt so in deine Tabelle – es wurde nichts gespeichert.",
+  "es": "Cada recibo que fotografíes entra así en tu hoja; no se guardó nada.",
+  "fr": "Chaque reçu photographié arrive ainsi dans votre tableau — rien n'a été enregistré.",
+  "hi": "आपकी हर रसीद की फ़ोटो ऐसे ही आपकी शीट में जाती है — कुछ भी सेव नहीं हुआ।",
+  "it": "Ogni scontrino che fotografi finisce così nel tuo foglio; non è stato salvato nulla.",
+  "ja": "撮ったレシートはこのように表に入ります（今回は何も保存していません）。",
+  "pt": "Cada recibo que você fotografar entra assim na sua planilha — nada foi salvo.",
+  "zh": "你拍的每张收据都会这样进入表格——这次没有保存任何内容。"
  }
 }
