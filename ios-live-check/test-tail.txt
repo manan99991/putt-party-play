@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.ReadyNowTests testTypingANeedFindsTheReadyMadeToolAndTheTool]' started.
-Test Case '-[HandyToolsTests.ReadyNowTests testTypingANeedFindsTheReadyMadeToolAndTheTool]' passed (0.074 seconds).
-Test Suite 'ReadyNowTests' passed at 2026-12-11 17:35:39.227.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.111 (0.114) seconds
-Test Suite 'RealInputCoverageTests' started at 2026-12-11 17:35:39.227.
-Test Case '-[HandyToolsTests.RealInputCoverageTests testRealInputTestListsEveryReadyMadeFlow]' started.
-Test Case '-[HandyToolsTests.RealInputCoverageTests testRealInputTestListsEveryReadyMadeFlow]' passed (0.028 seconds).
-Test Suite 'RealInputCoverageTests' passed at 2026-12-11 17:35:39.256.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.028 (0.029) seconds
-Test Suite 'RealPeopleTests' started at 2026-12-11 17:35:39.256.
-Test Case '-[HandyToolsTests.RealPeopleTests testAFaceOnAStatueLosesTheEffectAndTheChildKeepsIt]' started.
-Test Case '-[HandyToolsTests.RealPeopleTests testAFaceOnAStatueLosesTheEffectAndTheChildKeepsIt]' passed (0.292 seconds).
-Test Case '-[HandyToolsTests.RealPeopleTests testAPersonAndAStatueNeitherOnPersonDropsBoth]' started.
-Test Case '-[HandyToolsTests.RealPeopleTests testAPersonAndAStatueNeitherOnPersonDropsBoth]' passed (0.006 seconds).
-Test Case '-[HandyToolsTests.RealPeopleTests testNoPersonInThePictureLeavesTheFacesAlone]' started.
-Test Case '-[HandyToolsTests.RealPeopleTests testNoPersonInThePictureLeavesTheFacesAlone]' passed (0.034 seconds).
-Test Suite 'RealPeopleTests' passed at 2026-12-11 17:35:39.591.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.332 (0.335) seconds
-Test Suite 'RealPhotoAccuracyTests' started at 2026-12-11 17:35:39.591.
-Test Case '-[HandyToolsTests.RealPhotoAccuracyTests testReceiptsReadLikeTheOfficialAnswers]' started.
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/RealPhotoAccuracyTests.swift:41: -[HandyToolsTests.RealPhotoAccuracyTests testReceiptsReadLikeTheOfficialAnswers] : Test skipped - REAL_PHOTOS not set — runs in the accuracy job
-Test Case '-[HandyToolsTests.RealPhotoAccuracyTests testReceiptsReadLikeTheOfficialAnswers]' skipped (0.005 seconds).
-Test Suite 'RealPhotoAccuracyTests' passed at 2026-12-11 17:35:39.597.
-	 Executed 1 test, with 1 test skipped and 0 failures (0 unexpected) in 0.005 (0.006) seconds
-Test Suite 'ReceiptAITests' started at 2026-12-11 17:35:39.597.
-Test Case '-[HandyToolsTests.ReceiptAITests testGroundedModelTotalWins]' started.
-Test Case '-[HandyToolsTests.ReceiptAITests testGroundedModelTotalWins]' passed (0.064 seconds).
-Test Case '-[HandyToolsTests.ReceiptAITests testInventedAmountIsIgnored]' started.
-Test Case '-[HandyToolsTests.ReceiptAITests testInventedAmountIsIgnored]' passed (0.024 seconds).
-Test Case '-[HandyToolsTests.ReceiptAITests testInventedItemsAreIgnored]' started.
-Test Case '-[HandyToolsTests.ReceiptAITests testInventedItemsAreIgnored]' passed (0.015 seconds).
-Test Suite 'ReceiptAITests' passed at 2026-12-11 17:35:39.731.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.104 (0.134) seconds
-Test Suite 'ReceiptDateOCRTests' started at 2026-12-11 17:35:39.731.
-Test Case '-[HandyToolsTests.ReceiptDateOCRTests testDateWithALookAlikeLetterIsStillRead]' started.
-Test Case '-[HandyToolsTests.ReceiptDateOCRTests testDateWithALookAlikeLetterIsStillRead]' passed (0.035 seconds).
-Test Suite 'ReceiptDateOCRTests' passed at 2026-12-11 17:35:39.768.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.035 (0.036) seconds
-Test Suite 'RedactProofTests' started at 2026-12-11 17:35:39.768.
-Test Case '-[HandyToolsTests.RedactProofTests testFindsTheAccountNumberAndProvesItIsGone]' started.
+    t =   171.01s         Wait for com.tenzy.toolkit to idle
+    t =   171.02s         Find the Target Application 'com.tenzy.toolkit'
+    t =   171.08s         Check for interrupting elements affecting "Tenzy" Application
+    t =   171.58s         Synthesize event
+    t =   172.07s         Wait for com.tenzy.toolkit to idle
+    t =   172.08s     Requesting snapshot of accessibility hierarchy for app with pid 267
+    t =   172.47s     Requesting snapshot of accessibility hierarchy for app with pid 267
+    t =   172.59s     Terminate com.tenzy.toolkit:267
+    t =   176.65s SMOKE cleaner
+SMOKE| cleaner opening at 2026-12-11 17:45:51 +0000
+    t =   176.66s     Open com.tenzy.toolkit
+    t =   176.66s         Launch com.tenzy.toolkit
+2026-12-11 17:45:51.286 xcodebuild[4017:18486] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 17:45:51.288 xcodebuild[4017:18486] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   179.41s             Setting up automation session
+    t =   192.41s             Wait for com.tenzy.toolkit to idle
+    t =   197.06s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =   198.07s     Requesting snapshot of accessibility hierarchy for app with pid 1002
+    t =   198.99s     Requesting snapshot of accessibility hierarchy for app with pid 1002
+    t =   199.10s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =   199.10s         Wait for com.tenzy.toolkit to idle
+    t =   199.11s         Find the Target Application 'com.tenzy.toolkit'
+    t =   199.18s         Check for interrupting elements affecting "Tenzy" Application
+    t =   199.24s         Synthesize event
+    t =   199.69s         Wait for com.tenzy.toolkit to idle
+    t =   200.26s     Requesting snapshot of accessibility hierarchy for app with pid 1002
+    t =   200.53s     Requesting snapshot of accessibility hierarchy for app with pid 1002
+    t =   200.60s     Terminate com.tenzy.toolkit:1002
+    t =   203.64s Tear Down
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' passed (204.810 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' started.
+    t =     0.00s Start Test at 2026-12-11 17:46:19.245
+    t =     0.18s Set Up
+    t =     0.18s SMOKE shrinkvideos
+SMOKE| shrinkvideos opening at 2026-12-11 17:46:19 +0000
+    t =     0.18s     Open com.tenzy.toolkit
+    t =     0.18s         Launch com.tenzy.toolkit
+2026-12-11 17:46:19.766 xcodebuild[4017:18486] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 17:46:19.767 xcodebuild[4017:18486] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.43s             Setting up automation session
