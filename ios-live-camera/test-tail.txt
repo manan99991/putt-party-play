@@ -1,40 +1,40 @@
-    t =   105.51s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   105.51s         Checking existence of `"trailer-result" Any`
-    t =   105.62s         Capturing element debug description
-    t =   106.56s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   106.56s         Checking existence of `"trailer-result" Any`
-    t =   106.73s         Capturing element debug description
-    t =   107.50s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   107.50s         Checking existence of `"trailer-result" Any`
-    t =   107.65s         Capturing element debug description
-    t =   107.65s     Checking existence of `"trailer-result" Any`
-    t =   107.82s Collecting debug information to assist test failure triage
-    t =   107.82s     Requesting snapshot of accessibility hierarchy for app with pid 24489
-    t =   107.96s Checking existence of `"trailer-result" Any`
-    t =   108.14s Checking existence of `"trailer-stage" StaticText`
-    t =   108.21s Find the "trailer-stage" StaticText
-    t =   108.26s Waiting 15.0s for "trailer-result" Any to exist
-    t =   109.31s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   109.31s         Checking existence of `"trailer-result" Any`
-    t =   109.46s         Capturing element debug description
-    t =   110.29s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   110.29s         Checking existence of `"trailer-result" Any`
-    t =   110.40s         Capturing element debug description
-    t =   111.34s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   111.34s         Checking existence of `"trailer-result" Any`
-    t =   111.45s         Capturing element debug description
-    t =   112.29s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   112.29s         Checking existence of `"trailer-result" Any`
-    t =   112.40s         Capturing element debug description
-    t =   113.34s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   113.34s         Checking existence of `"trailer-result" Any`
-    t =   113.45s         Capturing element debug description
-    t =   114.29s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   114.29s         Checking existence of `"trailer-result" Any`
-    t =   114.38s         Capturing element debug description
-    t =   115.31s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   115.31s         Checking existence of `"trailer-result" Any`
-    t =   115.40s         Capturing element debug description
-    t =   116.33s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   116.33s         Checking existence of `"trailer-result" Any`
-    t =   116.44s         Capturing element debug description
+    t =     0.05s Set Up
+    t =     0.06s Open com.tenzy.toolkit
+    t =     0.06s     Launch com.tenzy.toolkit
+    t =     0.06s         Terminate com.tenzy.toolkit:34089
+2026-12-11 01:42:39.464 xcodebuild[15585:47961] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 01:42:39.464 xcodebuild[15585:47961] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.83s         Setting up automation session
+    t =    11.47s         Wait for com.tenzy.toolkit to idle
+    t =    15.36s Waiting 30.0s for "Photo" Button to exist
+    t =    16.39s     Checking `Expect predicate `existsNoRetry == 1` for object "Photo" Button`
+    t =    16.39s         Checking existence of `"Photo" Button`
+    t =    16.56s Tap "Photo" Button
+    t =    16.56s     Wait for com.tenzy.toolkit to idle
+    t =    16.58s     Find the "Photo" Button
+    t =    16.61s     Check for interrupting elements affecting "Photo" Button
+    t =    16.69s     Synthesize event
+    t =    17.10s     Wait for com.tenzy.toolkit to idle
+    t =    17.11s Waiting 30.0s for "tool-camera" Button to exist
+    t =    18.15s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-camera" Button`
+    t =    18.15s         Checking existence of `"tool-camera" Button`
+    t =    18.18s Checking existence of `"tool-camera" Button`
+    t =    18.23s Find the "tool-camera" Button
+    t =    19.29s Tap "tool-camera" Button
+    t =    19.29s     Wait for com.tenzy.toolkit to idle
+    t =    19.30s     Find the "tool-camera" Button
+    t =    19.34s     Check for interrupting elements affecting "tool-camera" Button
+    t =    19.37s     Synthesize event
+    t =    19.78s     Wait for com.tenzy.toolkit to idle
+    t =    19.80s Checking existence of `"Original text" Button`
+    t =    19.97s Checking existence of `"Original text" StaticText`
+    t =    20.05s Checking existence of `"No text found in that photo." StaticText`
+    t =    22.10s Checking existence of `"Original text" Button`
+    t =    22.24s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testTranslateReadsAPhotoItTook]' passed (25.240 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testVideoRecordsAClip]' started.
+    t =     0.00s Start Test at 2026-12-11 01:43:03.597
+    t =     0.06s Set Up
+    t =     0.06s Open com.tenzy.toolkit
+    t =     0.06s     Launch com.tenzy.toolkit
+    t =     0.06s         Terminate com.tenzy.toolkit:34934
