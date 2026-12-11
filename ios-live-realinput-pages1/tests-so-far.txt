@@ -1,4 +1,1 @@
 Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages1]' started.
-<unknown>:0: error: -[HandyToolsUITests.ResultPageTests testFlowResultPages1] : Failed to terminate com.tenzy.toolkit:25864: Failed to terminate com.tenzy.toolkit:0
-Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages1]' failed (1421.263 seconds).
-Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages2]' started.
