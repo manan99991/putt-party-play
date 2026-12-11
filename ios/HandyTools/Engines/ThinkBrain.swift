@@ -292,8 +292,8 @@ enum ThinkBrain {
     static func checked(_ a: Answer, asked: String) -> Answer {
         var a = a
         guard a.kind == .decision || !a.options.isEmpty else { return a }
-        if let lines = ThinkNumbers.compare(asked), !a.sections.contains(where: { $0.title == "The numbers" }) {
-            a.sections.insert(Section(title: "The numbers", bullets: lines), at: 0)
+        if let lines = ThinkNumbers.compare(asked), !a.sections.contains(where: { $0.title == L("The numbers") }) {
+            a.sections.insert(Section(title: L("The numbers"), bullets: lines), at: 0)
         }
         let names = a.options.map(\.name)
         a.options = a.options.map { o in

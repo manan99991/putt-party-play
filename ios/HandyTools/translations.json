@@ -62498,5 +62498,15 @@
   "ja": "聞き取り",
   "pt": "Entendido",
   "zh": "已识别"
+ },
+ "The numbers": {
+  "de": "Die Zahlen",
+  "es": "Las cifras",
+  "fr": "Les chiffres",
+  "hi": "आंकड़े",
+  "it": "I numeri",
+  "ja": "数字で見る",
+  "pt": "Os números",
+  "zh": "算一算"
  }
 }
