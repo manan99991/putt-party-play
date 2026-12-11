@@ -23,7 +23,7 @@ PERMISSIONS (all processed on-device; nothing is uploaded)
 - Network: See & Read, "Read the page at a link" and Price Watch fetch only pages the user gives.
 - Calendar: plans open the system's own event editor (EKEventEditViewController); nothing is read.
 
-BACKGROUND LOCATION (Always): only for GPS Dashboard > Find my car > "Save my spot automatically", off by default. Always is asked only when the user switches that on, after a screen explaining why; iOS asks While Using, then Always once. With Always, iPhone wakes Tenzy on significant changes and visits, GPS runs only while driving, and the parked spot is saved on the phone with a notification. Nothing is uploaded. If declined, nothing runs in the background. To test: GPS Dashboard > Find my car > switch on "Save my spot automatically" > Test run.
-OUTSIDE THE APP: Controls and the Shortcuts action "Save Where I Parked" (CarPlay/Bluetooth automation) open Tenzy and work in the foreground. The parking meter is a local Live Activity.
+BACKGROUND LOCATION (Always): only for GPS Dashboard > Find my car > "Save my spot automatically", off by default. Always is asked only when the user switches that on, after a screen explaining why. With Always, iPhone wakes Tenzy on significant changes and visits, GPS runs only while driving, and the parked spot is saved on the phone with a notification. Nothing is uploaded. If declined, nothing runs in the background. To test: GPS Dashboard > Find my car > switch on "Save my spot automatically" > Test run.
+Controls and the "Save Where I Parked" Shortcuts action open Tenzy in the foreground. The parking meter is a local Live Activity.
 
 No ads, no advertising SDK, no IDFA, no ATT prompt. AI tools use Apple's Foundation Models on supported devices and fall back elsewhere. No data is collected; everything runs on the device.
