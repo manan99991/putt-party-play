@@ -37,9 +37,21 @@ enum HomeInventory {
     /// Totals by room, biggest first, and the grand total.
     static func totals(_ items: [Item]) -> (rooms: [(room: String, count: Int, value: Double)], total: Double) {
         var by: [String: (Int, Double)] = [:]
-        for i in items { by[i.room, default: (0, 0)].0 += 1; by[i.room, default: (0, 0)].1 += i.value ?? 0 }
-        let rooms = by.map { (room: $0.key, count: $0.value.0, value: $0.value.1) }.sorted { $0.value == $1.value ? $0.room < $1.room : $0.value > $1.value }
-        return (rooms, items.reduce(0) { $0 + ($1.value ?? 0) })
+        for i in items {
+            let old: (Int, Double) = by[i.room] ?? (0, 0)
+            let add: Double = i.value ?? 0
+            by[i.room] = (old.0 + 1, old.1 + add)
+        }
+        typealias Row = (room: String, count: Int, value: Double)
+        var rooms: [Row] = []
+        for (room, pair) in by { rooms.append((room: room, count: pair.0, value: pair.1)) }
+        rooms.sort { (a: Row, b: Row) -> Bool in
+            if a.value == b.value { return a.room < b.room }
+            return a.value > b.value
+        }
+        var total: Double = 0
+        for i in items { total += i.value ?? 0 }
+        return (rooms, total)
     }
 
     /// The insurance PDF: a summary page, then every item with its photo, three to a page.
