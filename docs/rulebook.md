@@ -275,3 +275,7 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
 - **Set a time cap from a measured run, not a guess.** 11 Dec: the staging check's cap was guessed at 75 min; a run
   that was passing everything (build + unit ~50 min, smoke ~28) was cut off at smoke Part 8. Cap = measured time + ~25%.
   When a cap cuts off a passing run, prove only the unrun tests through `ios/REPRO_TESTS.txt`; never rerun the lot.
+- **A run that was cut off proves nothing it didn't print.** 11 Dec: the staging check hit its cap and I called "every unit
+  test passed" from the annotations, but the step that writes failures as annotations never ran. One unit test
+  (SmartRunsTests, a stale expected wording) had failed, and it blocked the 1.2.68 TestFlight upload. Before saying
+  anything passed, grep the live log (`ios-live-<part>/tests-so-far.txt`) for `failed` and `with [1-9] failure`.

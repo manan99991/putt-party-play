@@ -143,7 +143,8 @@ final class SmartRunsTests: XCTestCase {
         let cards = ForYou.cards(f)
         XCTAssertEqual(cards.first?.kind, .autorun)
         XCTAssertEqual(cards.first?.action, .open("smartruns"))
-        XCTAssertTrue(cards.first?.why.contains("4") == true)
+        // 10 Dec the reason became one short line that fits ("Set once — Tenzy does it every day"), not the day count.
+        XCTAssertTrue(cards.first?.why.hasPrefix("Set once") == true, cards.first?.why ?? "no card")
         XCTAssertTrue(ForYou.cards(f, off: [.autorun]).isEmpty, "Don't suggest turns them all off")
     }
 
