@@ -1049,7 +1049,9 @@ struct BuilderView: View {
             gettingReadyRow
             // For you now: what today needs from Tenzy (one card, so Home still fits one screen).
             if !shownCards.isEmpty { ForYouCards(cards: Array(shownCards.prefix(1))) { Task { await loadForYou() } } }
-            tryRow(k, count: compact ? (shownCards.isEmpty ? 2 : 1) : (shownCards.isEmpty ? 3 : 2))
+            // 11 Dec, Manan's iPhone: with a For-you card up, the bottom fifth of a tall phone sat empty. Tall phones get
+            // one more idea (FitSteps still shrinks Home if it wouldn't fit).
+            tryRow(k, count: compact ? (shownCards.isEmpty ? 2 : 1) : (shownCards.isEmpty ? 3 : (UIScreen.main.bounds.height >= 840 ? 3 : 2)))
             NavigationLink(value: "smartruns") { QuietCard(running: autorunsOn) }
                 .task { autorunsOn = await AutorunCount.now() }
                 .buttonStyle(.plain).accessibilityIdentifier("home-autoruns")
