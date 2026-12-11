@@ -1,4 +1,6 @@
 import SwiftUI
+import QuickLook
+import AVFoundation
 
 /// One finished run, kept so a result isn't lost when its screen is closed.
 struct HistoryItem: Codable, Identifiable, Equatable {
@@ -93,6 +95,8 @@ enum RunHistory {
 struct HistoryView: View {
     @State private var items = RunHistory.all()
     @State private var clearing = false
+    /// The result opened in Quick Look (tap its picture).
+    @State private var preview: URL?
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -107,6 +111,7 @@ struct HistoryView: View {
             }.padding(HandySpacing.gutter)
         }
         .background(Ground())
+        .quickLookPreview($preview)
         .navigationTitle(L("Recent results")).navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { dismiss() } }
@@ -122,8 +127,13 @@ struct HistoryView: View {
         let urls = RunHistory.urls(item)
         return VStack(alignment: .leading, spacing: HandySpacing.s8) {
             HStack(alignment: .top, spacing: HandySpacing.s12) {
-                if let first = urls.first, ["jpg", "jpeg", "png", "gif", "heic"].contains(first.pathExtension.lowercased()) {
-                    HistoryThumb(url: first).frame(width: 56, height: 56).clipShape(RoundedRectangle(cornerRadius: 10)).contentShape(Rectangle())
+                // 11 Dec, Manan's iPhone: videos, sounds and PDFs had no picture and nothing opened them. Every result has
+                // one now, and a tap plays or shows it.
+                if let first = urls.first {
+                    Button { preview = first } label: {
+                        HistoryThumb(url: first).frame(width: 56, height: 56).clipShape(RoundedRectangle(cornerRadius: 10)).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain).accessibilityLabel(L("Open it"))
                 }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(item.tool).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
@@ -179,13 +189,35 @@ struct ToolLinkSheet: View {
 private struct HistoryThumb: View {
     let url: URL
     @State private var img: UIImage?
+    private var ext: String { url.pathExtension.lowercased() }
+    private var isVideo: Bool { ["mp4", "mov", "m4v"].contains(ext) }
+    private var symbol: String {
+        ["m4a", "wav", "aif", "aiff", "caf", "mp3", "aac", "m4r"].contains(ext) ? "waveform"
+            : ext == "pdf" ? "doc.richtext" : ["zip"].contains(ext) ? "doc.zipper" : "doc"
+    }
     var body: some View {
-        ZStack { HandyColor.surface; if let img { Image(uiImage: img).resizable().scaledToFill() } }
-            .task(id: url) {
-                img = await Task.detached(priority: .utility) { () -> UIImage? in
-                    guard let data = try? Data(contentsOf: url) else { return nil }
-                    return UIImage.downsampled(data, maxDimension: 168)
-                }.value
+        ZStack {
+            HandyColor.surface
+            if let img { Image(uiImage: img).resizable().scaledToFill() }
+            else if !isVideo, !["jpg", "jpeg", "png", "gif", "heic"].contains(ext) {
+                Image(systemName: symbol).font(.system(size: 22, weight: .semibold)).foregroundStyle(HandyColor.accent)
             }
+            if isVideo { Image(systemName: "play.circle.fill").font(.system(size: 20)).foregroundStyle(.white).shadow(radius: 2) }
+        }
+        .task(id: url) {
+            let u = url, video = isVideo
+            if video {
+                let g = AVAssetImageGenerator(asset: AVURLAsset(url: u))
+                g.appliesPreferredTrackTransform = true
+                g.maximumSize = CGSize(width: 168, height: 168)
+                if let cg = try? await g.image(at: CMTime(seconds: 0.5, preferredTimescale: 600)).image { img = UIImage(cgImage: cg) }
+                return
+            }
+            guard ["jpg", "jpeg", "png", "gif", "heic"].contains(u.pathExtension.lowercased()) else { return }
+            img = await Task.detached(priority: .utility) { () -> UIImage? in
+                guard let data = try? Data(contentsOf: u) else { return nil }
+                return UIImage.downsampled(data, maxDimension: 168)
+            }.value
+        }
     }
 }
