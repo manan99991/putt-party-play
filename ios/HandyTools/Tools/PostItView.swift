@@ -191,7 +191,7 @@ struct SocialReadyCard: View {
                       : "Saves it to Photos, copies your caption, and opens your Share sheet — tap the app and your video is already in its upload screen. Paste the caption, tap Post.")))
                 .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
         }
-        if let note { Label(note, systemImage: "info.circle").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true) }
+        if let note { Label(L(note), systemImage: "info.circle").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true) }
         KeepShare(parts.map { KeepItem.file($0) }, lead: .share, tool: "Social Video")
         if let another { Button(L("Post it somewhere else")) { player?.pause(); another() }.textButton().frame(maxWidth: .infinity) }
     }

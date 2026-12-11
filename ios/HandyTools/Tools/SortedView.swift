@@ -40,7 +40,7 @@ struct SortedView: View {
                 Button { run() } label: { HStack { if working { BusySpinner().tint(.white) }; Label(L(working ? "Thinking…" : "Make sense of it"), systemImage: "wand.and.stars") }.frame(maxWidth: .infinity) }
                     .primaryButton().disabled(working)
             }
-            if let errorText { Text(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             if let parsed, draft != nil { resultCard(parsed) }
             if !letters.items.isEmpty { lettersList }
             if !letters.items.isEmpty { PaperworkExportCard(receipts: receiptStore) }

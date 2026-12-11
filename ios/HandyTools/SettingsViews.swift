@@ -116,7 +116,7 @@ private struct SetupRow: View {
             }
             VStack(alignment: .leading, spacing: 3) {
                 Text(title).font(HandyFont.bodyStrong)
-                Text(why).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                Text(L(why)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 Text(unlocks).font(HandyFont.micro).foregroundStyle(HandyColor.accent)
             }
             Spacer(minLength: HandySpacing.s8)
@@ -548,7 +548,7 @@ struct PrivacyView: View {
                     Text(l).font(.system(size: 15))
                 }
             }
-            if let note { Text(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
         }
     }
 }

@@ -54,7 +54,7 @@ struct DataGrabView: View {
                 DisclosureGroup("Text that was read") { Text(text).font(HandyFont.caption).textSelection(.enabled).foregroundStyle(HandyColor.textSecondary) }.font(HandyFont.caption)
                 HStack { SmartPhotoButton(kind: findKind, picked: { if let i = $0.first { usePhoto(i) } }) { Label(L("Different photo"), systemImage: "photo") }.textButton(); Button { text = ""; aiText = "" } label: { Label(L("Start over"), systemImage: "arrow.counterclockwise") }.textButton(); Spacer() }
             }
-            if let errorText { Text(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .onAppear { if Launch.sample, text.isEmpty { Task { let s = await AIEngine.recognizeText(SampleAssets.receipt()); await MainActor.run { if !s.isEmpty { text = s; run() } } } } }
         .onChange(of: photoItem) { _, item in

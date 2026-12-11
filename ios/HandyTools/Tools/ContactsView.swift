@@ -53,7 +53,7 @@ struct ContactsView: View {
                         Spacer(); Image(systemName: "chevron.right").foregroundStyle(HandyColor.textSecondary)
                     }.cardStyle(padding: HandySpacing.s12)
                 }.buttonStyle(.plain).accessibilityIdentifier("move-contacts")
-                if let error { Text(error).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+                if let error { Text(L(error)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
                 Text(L("Back up")).font(HandyFont.title).padding(.top, HandySpacing.s8)
                 autoBackupCard
                 RecentlyDeletedContacts()

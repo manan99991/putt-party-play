@@ -68,7 +68,7 @@ struct TranslateView: View {
             case .travel: travelPanel
             }
             if busy, mode != .travel { workStatus }
-            if let errorText { Text(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             if canRetry, !busy { Button { retry() } label: { Label(L("Try again"), systemImage: "arrow.clockwise").frame(maxWidth: .infinity) }.secondaryButton() }
             if !store.isPremium { QuotaChip(name: "translate", limit: Limits.freeTranslatePerDay).environmentObject(store) }
             if overQuota { LimitReachedBanner(message: "You've used today's \(Limits.freeTranslatePerDay) free translations.") }

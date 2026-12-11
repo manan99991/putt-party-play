@@ -30,7 +30,7 @@ struct CutoutResult: View {
     var body: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
             preview
-            if let note { Label(note, systemImage: "exclamationmark.triangle.fill").font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true) }
+            if let note { Label(L(note), systemImage: "exclamationmark.triangle.fill").font(HandyFont.caption).foregroundStyle(HandyColor.amber).fixedSize(horizontal: false, vertical: true) }
             if wide != nil {
                 Toggle(L("Keep what's around them (sofa, blanket, room)"), isOn: $keepAround).font(HandyFont.body).tint(HandyColor.accent)
             }

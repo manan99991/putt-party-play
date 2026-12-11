@@ -1042,7 +1042,7 @@ struct BuilderView: View {
             readyNow
             if let b = builtIn { builtInCard(b) }
             if let r = setReminder { reminderCard(r) }
-            if let note { Text(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             haveRow(k)
             gettingReadyRow
             // For you now: what today needs from Tenzy (one card, so Home still fits one screen).
@@ -1545,7 +1545,7 @@ struct BuilderView: View {
                 if let qa = quickAnswer { quickAnswerCard(qa) }
                 if let b = builtIn { builtInCard(b) }
                 if let r = setReminder { reminderCard(r) }
-                if let note { Text(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+                if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             }
             VStack(alignment: .leading, spacing: HandySpacing.s8) {
                 SectionLabel(text: "How a helper works", icon: "lightbulb.fill")
@@ -2164,7 +2164,7 @@ private struct ChainEditor: View {
                 Text(chain.name.trimmingCharacters(in: .whitespaces).isEmpty && !chain.steps.isEmpty ? "No name yet. It will be saved as \u{201C}\(ChainText.autoName(chain))\u{201D}." : "Tap the name to change it.")
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .leading).padding(.bottom, HandySpacing.s16)
                 if let hint {
-                    Label(hint, systemImage: "sparkles").font(HandyFont.caption).foregroundStyle(HandyColor.accent)
+                    Label(L(hint), systemImage: "sparkles").font(HandyFont.caption).foregroundStyle(HandyColor.accent)
                         .frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12).padding(.bottom, HandySpacing.s12)
                 }
                 if !good.isEmpty || !gaps.isEmpty { coverage.padding(.bottom, HandySpacing.s12) }
@@ -2997,7 +2997,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                     }
                 }
                 if let why = chain.unavailable {
-                    Label(why, systemImage: "exclamationmark.triangle.fill").font(HandyFont.caption).foregroundStyle(HandyColor.amber).cardStyle(padding: HandySpacing.s12)
+                    Label(L(why), systemImage: "exclamationmark.triangle.fill").font(HandyFont.caption).foregroundStyle(HandyColor.amber).cardStyle(padding: HandySpacing.s12)
                 }
                 // While a job runs, new picks wait: the inputs step aside for one working card, so the result on screen is
                 // always the thing you picked (two jobs racing gave a preview of one video and a share of another).
@@ -3128,7 +3128,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 if let report { stepLog(report) }
                 // The same words already in "Here's how far it got" aren't shown a second time underneath.
                 if let message, boardSource == nil, !(report?.lines.contains { if case .stopped(let f) = $0.mark { return ChainRunView.words(f) == message }; return false } ?? false) {
-                    Label(message, systemImage: "info.circle").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                    Label(L(message), systemImage: "info.circle").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(HandySpacing.s12).frame(maxWidth: .infinity, alignment: .leading)
                         .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))

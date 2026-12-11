@@ -63,7 +63,7 @@ struct FileViewerView: View {
                 ShareLink(item: info.url) { Label(L("Share or save"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton()
             }
 
-            if let errorText { Text(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }
         .sheet(isPresented: $showPicker) { DocumentPicker { url in handlePicked(url) } }
         .onAppear { if let u = FileOpenInbox.shared.take() { handlePicked(u) } }

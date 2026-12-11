@@ -62,7 +62,7 @@ private struct ComparePanel: View {
                 }.secondaryButton()
             }
             if busy { HStack(spacing: HandySpacing.s8) { BusySpinner(); Text(L("Reading prices…")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) } }
-            if let scanNote { Text(scanNote).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
+            if let scanNote { Text(L(scanNote)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
 
             ForEach($rows) { $row in
                 VStack(spacing: HandySpacing.s8) {
@@ -284,7 +284,7 @@ private struct LabelPanel: View {
 
             if let result {
                 if let note = result.servingNote {
-                    Label(note, systemImage: "exclamationmark.triangle.fill").font(HandyFont.caption).foregroundStyle(HandyColor.textPrimary)
+                    Label(L(note), systemImage: "exclamationmark.triangle.fill").font(HandyFont.caption).foregroundStyle(HandyColor.textPrimary)
                         .frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12)
                 }
                 if result.flags.isEmpty {

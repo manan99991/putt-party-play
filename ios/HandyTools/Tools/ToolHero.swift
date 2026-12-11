@@ -42,7 +42,7 @@ struct ToolHero<Mark: View>: View {
                 }
             }
             if let hint {
-                Label(hint, systemImage: "lightbulb.max").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                Label(L(hint), systemImage: "lightbulb.max").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }

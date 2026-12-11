@@ -99,7 +99,7 @@ struct RecordOrSampleRow: View {
                 .accessibilityIdentifier("audio-try-sample")
             }
             if rec.interrupted { Text(L(MicCheck.text(.onCall))).font(HandyFont.caption).foregroundStyle(HandyColor.amber) }
-            if let problem { Text(problem).font(HandyFont.caption).foregroundStyle(HandyColor.amber).multilineTextAlignment(.center) }
+            if let problem { Text(L(problem)).font(HandyFont.caption).foregroundStyle(HandyColor.amber).multilineTextAlignment(.center) }
         }
         .onDisappear { if rec.running { _ = rec.stop() } }
     }

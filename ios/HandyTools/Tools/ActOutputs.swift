@@ -338,7 +338,7 @@ struct RemindersResult: View {
                 }
             }.frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12)
 
-            if let status { Text(status).font(HandyFont.caption).foregroundStyle(status.hasPrefix("Couldn't") ? HandyColor.amber : HandyColor.success) }
+            if let status { Text(L(status)).font(HandyFont.caption).foregroundStyle(status.hasPrefix("Couldn't") ? HandyColor.amber : HandyColor.success) }
 
             Button { add() } label: {
                 HStack { if busy { BusySpinner().tint(.white) }; Label(L("Add to Reminders"), systemImage: "checklist") }.frame(maxWidth: .infinity)

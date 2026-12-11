@@ -403,7 +403,7 @@ private struct ArchiveReader: View {
                 }.disabled(working)
             }
             if working { HStack { BusySpinner(); Text(L("Getting your files ready…")).font(HandyFont.caption) } }
-            if let note { Label(note, systemImage: "checkmark.circle.fill").font(HandyFont.caption).foregroundStyle(HandyColor.success) }
+            if let note { Label(L(note), systemImage: "checkmark.circle.fill").font(HandyFont.caption).foregroundStyle(HandyColor.success) }
         }
         .sheet(isPresented: $exporting) { FilesExporter(urls: exportURLs) { ok in exporting = false; if ok { note = L("Saved to Files") } }.ignoresSafeArea() }
     }

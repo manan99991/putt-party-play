@@ -70,7 +70,7 @@ struct LimitReachedBanner: View {
             HStack(spacing: HandySpacing.s12) {
                 Image(systemName: "crown.fill").foregroundStyle(HandyColor.accent)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(message).font(HandyFont.caption).foregroundStyle(HandyColor.textPrimary).multilineTextAlignment(.leading)
+                    Text(L(message)).font(HandyFont.caption).foregroundStyle(HandyColor.textPrimary).multilineTextAlignment(.leading)
                     Text(L("Tap to go Pro — unlimited")).font(HandyFont.caption).foregroundStyle(HandyColor.accent)
                 }
                 Spacer()

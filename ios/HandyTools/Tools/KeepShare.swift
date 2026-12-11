@@ -110,7 +110,7 @@ struct KeepShare: View {
                 .accessibilityIdentifier("keep-saved")
             }
             if let note {
-                Text(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             }
         }
         .task(id: urls.map(\.path).joined()) {

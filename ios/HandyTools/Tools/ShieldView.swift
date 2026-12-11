@@ -34,7 +34,7 @@ struct ShieldView: View {
             }
             Button { analyze() } label: { HStack { if busy { BusySpinner().tint(.white) }; Label(L("Check it"), systemImage: "shield.lefthalf.filled") }.frame(maxWidth: .infinity) }
                 .primaryButton().disabled(text.trimmingCharacters(in: .whitespaces).isEmpty || busy)
-            if let errorText { Text(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             if let r = report { ScamVerdictCard(text: checked, report: r).id(checked) }
             Text(L("Runs entirely on your phone; the message is never sent anywhere. A clean result isn't a guarantee — when money or codes are involved, verify through an official channel."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)

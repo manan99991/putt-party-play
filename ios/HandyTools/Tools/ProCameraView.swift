@@ -643,7 +643,7 @@ private struct VideoReview: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                     .accessibilityIdentifier("procam-review-player")
-                if !info.isEmpty { Text(info).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+                if !info.isEmpty { Text(L(info)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
                 proRow
                 Button {
                     saving = true

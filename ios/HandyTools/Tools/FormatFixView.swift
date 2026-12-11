@@ -98,7 +98,7 @@ struct FormatFixView: View {
                 if working { ToolProgressBar(value: progressValue > 0 ? progressValue : nil, label: progress) }
             }
 
-            if let errorText { Text(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             if let skippedNote { Label(skippedNote, systemImage: "info.circle").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true) }
 
             if !outputs.isEmpty {

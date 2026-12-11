@@ -75,7 +75,7 @@ struct StitchView: View {
                 if working { ToolProgressBar(label: "Stitching your screenshots into one tall image…") }
             }
 
-            if let errorText { Text(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
 
             if let result {
                 ScrollView {

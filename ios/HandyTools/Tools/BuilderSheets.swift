@@ -18,7 +18,7 @@ struct SheetsView: View {
                 Text(L("Each sheet opens in Numbers, Excel or Google Sheets. They stay on this phone until you send one."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 periodPicker
-                if let note { Text(note).font(HandyFont.caption).foregroundStyle(HandyColor.accent) }
+                if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.accent) }
                 if sheets.isEmpty {
                     Text(L("No sheets yet. Run \"Receipt into this month's expense sheet\" and it appears here."))
                         .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).cardStyle()

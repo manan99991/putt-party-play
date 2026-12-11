@@ -66358,5 +66358,715 @@
   "ja": "通知は届いています。薬、請求書、オートランもこのように届きます。",
   "pt": "Os alertas chegam até você. Remédios, contas e autoruns vão chegar assim.",
   "zh": "提醒可以送达。用药、账单和自动任务都会这样提醒你。"
+ },
+ "Listens to the video and writes what is said along the bottom.": {
+  "de": "Hört das Video an und schreibt unten mit, was gesagt wird.",
+  "es": "Escucha el vídeo y escribe abajo lo que se dice.",
+  "fr": "Écoute la vidéo et écrit en bas ce qui est dit.",
+  "hi": "वीडियो सुनकर नीचे लिखता है कि क्या कहा गया।",
+  "it": "Ascolta il video e scrive in basso cosa si dice.",
+  "ja": "動画を聞き取り、話している内容を下に表示します。",
+  "pt": "Ouve o vídeo e escreve embaixo o que é dito.",
+  "zh": "听取视频内容，并在底部写出所说的话。"
+ },
+ "Turns a voice memo or any recording into text. The recording stays on this phone.": {
+  "de": "Macht aus einer Sprachmemo oder Aufnahme Text. Die Aufnahme bleibt auf diesem Telefon.",
+  "es": "Convierte una nota de voz o cualquier grabación en texto. La grabación se queda en este teléfono.",
+  "fr": "Transforme un mémo vocal ou un enregistrement en texte. L'enregistrement reste sur ce téléphone.",
+  "hi": "वॉइस मेमो या किसी भी रिकॉर्डिंग को टेक्स्ट बनाता है। रिकॉर्डिंग इसी फ़ोन पर रहती है।",
+  "it": "Trasforma un memo vocale o una registrazione in testo. La registrazione resta su questo telefono.",
+  "ja": "ボイスメモや録音を文字にします。録音はこの端末に残ります。",
+  "pt": "Transforma um memorando de voz ou gravação em texto. A gravação fica neste telefone.",
+  "zh": "把语音备忘录或任意录音转成文字，录音保留在这部手机上。"
+ },
+ "Reads the text into an audio file you can listen to later.": {
+  "de": "Liest den Text in eine Audiodatei zum späteren Anhören.",
+  "es": "Lee el texto en un archivo de audio para escucharlo después.",
+  "fr": "Lit le texte dans un fichier audio à écouter plus tard.",
+  "hi": "टेक्स्ट को ऑडियो फ़ाइल में पढ़ता है ताकि बाद में सुन सकें।",
+  "it": "Legge il testo in un file audio da ascoltare dopo.",
+  "ja": "文章を読み上げて、あとで聞ける音声ファイルにします。",
+  "pt": "Lê o texto num arquivo de áudio para ouvir depois.",
+  "zh": "把文字朗读成音频文件，方便稍后收听。"
+ },
+ "Puts the text into the language you pick. Works out the original language itself.": {
+  "de": "Übersetzt den Text in die gewählte Sprache. Die Ausgangssprache erkennt es selbst.",
+  "es": "Pasa el texto al idioma que elijas. Detecta solo el idioma original.",
+  "fr": "Traduit le texte dans la langue choisie. Il reconnaît seul la langue d'origine.",
+  "hi": "टेक्स्ट को आपकी चुनी भाषा में बदलता है। मूल भाषा खुद पहचान लेता है।",
+  "it": "Traduce il testo nella lingua scelta. Riconosce da solo la lingua originale.",
+  "ja": "選んだ言語に翻訳します。元の言語は自動で判別します。",
+  "pt": "Traduz o texto para o idioma escolhido. Descobre sozinho o idioma original.",
+  "zh": "把文字翻译成你选的语言，原语言自动识别。"
+ },
+ "Rewrites the text clearer, shorter, friendlier or more formal.": {
+  "de": "Schreibt den Text klarer, kürzer, freundlicher oder förmlicher.",
+  "es": "Reescribe el texto más claro, corto, amable o formal.",
+  "fr": "Réécrit le texte plus clair, plus court, plus aimable ou plus formel.",
+  "hi": "टेक्स्ट को ज़्यादा साफ़, छोटा, दोस्ताना या औपचारिक बनाता है।",
+  "it": "Riscrive il testo più chiaro, corto, cordiale o formale.",
+  "ja": "文章をわかりやすく、短く、親しみやすく、または丁寧に書き直します。",
+  "pt": "Reescreve o texto mais claro, curto, simpático ou formal.",
+  "zh": "把文字改写得更清晰、更简短、更友好或更正式。"
+ },
+ "Reads what a QR code or barcode says, without opening it.": {
+  "de": "Liest, was ein QR-Code oder Barcode enthält, ohne ihn zu öffnen.",
+  "es": "Lee lo que dice un código QR o de barras sin abrirlo.",
+  "fr": "Lit ce que contient un QR code ou un code-barres sans l'ouvrir.",
+  "hi": "QR कोड या बारकोड में क्या है, बिना खोले पढ़ता है।",
+  "it": "Legge cosa dice un codice QR o a barre senza aprirlo.",
+  "ja": "QRコードやバーコードの中身を、開かずに読み取ります。",
+  "pt": "Lê o que um código QR ou de barras diz, sem abri-lo.",
+  "zh": "读取二维码或条形码的内容，而不打开它。"
+ },
+ "Opens the link and keeps only the words: no menus, ads or pop-ups.": {
+  "de": "Öffnet den Link und behält nur die Wörter: keine Menüs, Werbung oder Pop-ups.",
+  "es": "Abre el enlace y se queda solo con el texto: sin menús, anuncios ni ventanas.",
+  "fr": "Ouvre le lien et ne garde que le texte : ni menus, ni pubs, ni fenêtres.",
+  "hi": "लिंक खोलकर सिर्फ़ शब्द रखता है: कोई मेन्यू, विज्ञापन या पॉप-अप नहीं।",
+  "it": "Apre il link e tiene solo le parole: niente menu, pubblicità o pop-up.",
+  "ja": "リンクを開いて本文だけを残します。メニューや広告、ポップアップはなし。",
+  "pt": "Abre o link e fica só com o texto: sem menus, anúncios ou pop-ups.",
+  "zh": "打开链接只保留正文：没有菜单、广告或弹窗。"
+ },
+ "Lays the text out as a clean PDF.": {
+  "de": "Setzt den Text als sauberes PDF.",
+  "es": "Pone el texto en un PDF limpio.",
+  "fr": "Met le texte en page dans un PDF propre.",
+  "hi": "टेक्स्ट को साफ़ PDF में बनाता है।",
+  "it": "Impagina il testo in un PDF pulito.",
+  "ja": "文章をきれいなPDFにします。",
+  "pt": "Diagrama o texto num PDF limpo.",
+  "zh": "把文字排成整洁的 PDF。"
+ },
+ "Makes a PDF fit under a size you pick.": {
+  "de": "Bringt ein PDF unter eine gewählte Größe.",
+  "es": "Ajusta un PDF por debajo del tamaño que elijas.",
+  "fr": "Fait tenir un PDF sous la taille choisie.",
+  "hi": "PDF को आपकी चुनी साइज़ से छोटा करता है।",
+  "it": "Fa stare un PDF sotto la dimensione scelta.",
+  "ja": "PDFを選んだサイズ以下にします。",
+  "pt": "Deixa um PDF abaixo do tamanho escolhido.",
+  "zh": "把 PDF 压到你选的大小以内。"
+ },
+ "Keeps only the pages you list. Leave it empty to keep them all.": {
+  "de": "Behält nur die genannten Seiten. Leer lassen, um alle zu behalten.",
+  "es": "Conserva solo las páginas que indiques. Déjalo vacío para conservarlas todas.",
+  "fr": "Ne garde que les pages indiquées. Laissez vide pour toutes les garder.",
+  "hi": "सिर्फ़ बताए गए पेज रखता है। सब रखने के लिए खाली छोड़ें।",
+  "it": "Tiene solo le pagine indicate. Lascia vuoto per tenerle tutte.",
+  "ja": "指定したページだけ残します。空欄ならすべて残します。",
+  "pt": "Mantém só as páginas indicadas. Deixe vazio para manter todas.",
+  "zh": "只保留你列出的页面，留空则全部保留。"
+ },
+ "Pulls the words out of a PDF, even a scanned one.": {
+  "de": "Holt die Wörter aus einem PDF, auch aus einem gescannten.",
+  "es": "Saca el texto de un PDF, incluso escaneado.",
+  "fr": "Extrait le texte d'un PDF, même scanné.",
+  "hi": "PDF से शब्द निकालता है, स्कैन किए हुए से भी।",
+  "it": "Estrae le parole da un PDF, anche scansionato.",
+  "ja": "スキャンしたものも含め、PDFから文字を取り出します。",
+  "pt": "Extrai as palavras de um PDF, mesmo escaneado.",
+  "zh": "从 PDF（包括扫描件）中提取文字。"
+ },
+ "Cuts out the person, pet or object and gives it a white edge, ready for WhatsApp or Messages.": {
+  "de": "Schneidet die Person, das Tier oder den Gegenstand aus und gibt ihm einen weißen Rand – bereit für WhatsApp oder Nachrichten.",
+  "es": "Recorta a la persona, mascota u objeto y le pone un borde blanco, listo para WhatsApp o Mensajes.",
+  "fr": "Détoure la personne, l'animal ou l'objet et lui ajoute un contour blanc, prêt pour WhatsApp ou Messages.",
+  "hi": "व्यक्ति, पालतू या वस्तु को काटकर सफ़ेद किनारा देता है — WhatsApp या Messages के लिए तैयार।",
+  "it": "Ritaglia la persona, l'animale o l'oggetto e gli dà un bordo bianco, pronto per WhatsApp o Messaggi.",
+  "ja": "人・ペット・物を切り抜いて白いふちを付け、WhatsAppやメッセージですぐ使えます。",
+  "pt": "Recorta a pessoa, o pet ou o objeto e põe uma borda branca, pronto para WhatsApp ou Mensagens.",
+  "zh": "抠出人物、宠物或物体并加上白边，可直接用于 WhatsApp 或信息。"
+ },
+ "Puts an emoji over every face. Handy for posting a photo without showing who is in it.": {
+  "de": "Legt ein Emoji über jedes Gesicht. Praktisch, um ein Foto zu posten, ohne zu zeigen, wer drauf ist.",
+  "es": "Pone un emoji sobre cada cara. Útil para publicar una foto sin mostrar quién sale.",
+  "fr": "Met un emoji sur chaque visage. Pratique pour publier une photo sans montrer qui y figure.",
+  "hi": "हर चेहरे पर इमोजी लगाता है। बिना यह दिखाए फ़ोटो पोस्ट करने के लिए कि कौन है।",
+  "it": "Mette un'emoji su ogni volto. Comodo per pubblicare una foto senza mostrare chi c'è.",
+  "ja": "すべての顔に絵文字を重ねます。写っている人を見せずに投稿したいときに便利。",
+  "pt": "Põe um emoji em cada rosto. Útil para postar uma foto sem mostrar quem aparece.",
+  "zh": "在每张脸上盖一个表情，发照片时不暴露是谁。"
+ },
+ "Big white words across the top and bottom of the photo.": {
+  "de": "Große weiße Wörter oben und unten auf dem Foto.",
+  "es": "Palabras grandes y blancas arriba y abajo de la foto.",
+  "fr": "De grands mots blancs en haut et en bas de la photo.",
+  "hi": "फ़ोटो के ऊपर और नीचे बड़े सफ़ेद शब्द।",
+  "it": "Grandi parole bianche in alto e in basso sulla foto.",
+  "ja": "写真の上と下に大きな白い文字。",
+  "pt": "Palavras grandes e brancas em cima e embaixo da foto.",
+  "zh": "在照片上下方加上醒目的白色大字。"
+ },
+ "Rebuilds the photo out of hundreds of emojis. Zoom in to see them.": {
+  "de": "Baut das Foto aus Hunderten Emojis neu. Zum Sehen hineinzoomen.",
+  "es": "Reconstruye la foto con cientos de emojis. Amplía para verlos.",
+  "fr": "Reconstitue la photo avec des centaines d'émojis. Zoomez pour les voir.",
+  "hi": "फ़ोटो को सैकड़ों इमोजी से दोबारा बनाता है। देखने के लिए ज़ूम करें।",
+  "it": "Ricostruisce la foto con centinaia di emoji. Ingrandisci per vederle.",
+  "ja": "何百もの絵文字で写真を描き直します。拡大すると見えます。",
+  "pt": "Refaz a foto com centenas de emojis. Dê zoom para ver.",
+  "zh": "用数百个表情重新拼出照片，放大即可看到。"
+ },
+ "Any speed on one bar, from 10× slower to 100× faster. Sound stays natural up to 4×.": {
+  "de": "Jedes Tempo auf einem Regler, von 10× langsamer bis 100× schneller. Ton klingt bis 4× natürlich.",
+  "es": "Cualquier velocidad en una barra, de 10× más lento a 100× más rápido. El sonido suena natural hasta 4×.",
+  "fr": "N'importe quelle vitesse sur une barre, de 10× plus lent à 100× plus rapide. Le son reste naturel jusqu'à 4×.",
+  "hi": "एक ही बार पर कोई भी रफ़्तार, 10× धीमे से 100× तेज़ तक। 4× तक आवाज़ स्वाभाविक रहती है।",
+  "it": "Qualsiasi velocità su una barra, da 10× più lento a 100× più veloce. L'audio resta naturale fino a 4×.",
+  "ja": "1本のバーで10倍スローから100倍速まで。4倍までは音も自然です。",
+  "pt": "Qualquer velocidade numa barra, de 10× mais lento a 100× mais rápido. O som fica natural até 4×.",
+  "zh": "一根滑杆调任意速度，从慢 10 倍到快 100 倍。4 倍以内声音自然。"
+ },
+ "Redraws the photo as a pencil sketch, a comic, black and white or pop art.": {
+  "de": "Zeichnet das Foto als Bleistiftskizze, Comic, Schwarz-Weiß oder Pop-Art neu.",
+  "es": "Redibuja la foto como boceto a lápiz, cómic, blanco y negro o pop art.",
+  "fr": "Redessine la photo en croquis au crayon, BD, noir et blanc ou pop art.",
+  "hi": "फ़ोटो को पेंसिल स्केच, कॉमिक, ब्लैक-एंड-व्हाइट या पॉप आर्ट में बनाता है।",
+  "it": "Ridisegna la foto come schizzo a matita, fumetto, bianco e nero o pop art.",
+  "ja": "写真を鉛筆スケッチ、コミック、モノクロ、ポップアートに描き直します。",
+  "pt": "Redesenha a foto como esboço a lápis, quadrinho, preto e branco ou pop art.",
+  "zh": "把照片重绘为铅笔素描、漫画、黑白或波普艺术风格。"
+ },
+ "Plays the recording as a chipmunk, a deep voice or a giant.": {
+  "de": "Spielt die Aufnahme als Streifenhörnchen, tiefe Stimme oder Riese ab.",
+  "es": "Reproduce la grabación como ardilla, voz grave o gigante.",
+  "fr": "Joue l'enregistrement en tamia, en voix grave ou en géant.",
+  "hi": "रिकॉर्डिंग को चिपमंक, भारी आवाज़ या दानव की आवाज़ में चलाता है।",
+  "it": "Riproduce la registrazione come scoiattolo, voce profonda o gigante.",
+  "ja": "録音をリス、低い声、巨人の声で再生します。",
+  "pt": "Toca a gravação como esquilo, voz grave ou gigante.",
+  "zh": "以花栗鼠、低沉声或巨人声播放录音。"
+ },
+ "Tenzy couldn't open that file, or has no tool for that kind of file yet.": {
+  "de": "Tenzy konnte die Datei nicht öffnen oder hat noch kein Werkzeug für diese Dateiart.",
+  "es": "Tenzy no pudo abrir ese archivo o aún no tiene una herramienta para ese tipo.",
+  "fr": "Tenzy n'a pas pu ouvrir ce fichier ou n'a pas encore d'outil pour ce type.",
+  "hi": "Tenzy वह फ़ाइल नहीं खोल सका, या उस तरह की फ़ाइल के लिए अभी कोई टूल नहीं है।",
+  "it": "Tenzy non è riuscito ad aprire il file o non ha ancora uno strumento per quel tipo.",
+  "ja": "Tenzyはそのファイルを開けないか、その種類用のツールがまだありません。",
+  "pt": "O Tenzy não conseguiu abrir o arquivo ou ainda não tem ferramenta para esse tipo.",
+  "zh": "Tenzy 无法打开该文件，或还没有处理此类文件的工具。"
+ },
+ "That video didn't load. If it's a large iCloud video, open it once in Photos to download it to this phone, then pick it again.": {
+  "de": "Das Video wurde nicht geladen. Ist es ein großes iCloud-Video, öffne es einmal in Fotos, damit es auf dieses Telefon geladen wird, und wähle es erneut.",
+  "es": "El vídeo no se cargó. Si es un vídeo grande de iCloud, ábrelo una vez en Fotos para descargarlo y vuelve a elegirlo.",
+  "fr": "La vidéo ne s'est pas chargée. Si c'est une grosse vidéo iCloud, ouvrez-la une fois dans Photos pour la télécharger, puis choisissez-la à nouveau.",
+  "hi": "वीडियो लोड नहीं हुआ। अगर यह बड़ा iCloud वीडियो है, तो इसे एक बार Photos में खोलकर डाउनलोड करें, फिर दोबारा चुनें।",
+  "it": "Il video non si è caricato. Se è un video iCloud grande, aprilo una volta in Foto per scaricarlo, poi sceglilo di nuovo.",
+  "ja": "動画を読み込めませんでした。大きなiCloudの動画なら、写真アプリで一度開いてダウンロードしてから選び直してください。",
+  "pt": "O vídeo não carregou. Se for um vídeo grande do iCloud, abra uma vez no Fotos para baixar e escolha de novo.",
+  "zh": "视频未能加载。如果是较大的 iCloud 视频，请先在“照片”中打开一次下载到手机，再重新选择。"
+ },
+ "That photo didn't load. If it's a large iCloud photo, open it once in Photos to download it, then pick it again.": {
+  "de": "Das Foto wurde nicht geladen. Ist es ein großes iCloud-Foto, öffne es einmal in Fotos und wähle es erneut.",
+  "es": "La foto no se cargó. Si es una foto grande de iCloud, ábrela una vez en Fotos para descargarla y vuelve a elegirla.",
+  "fr": "La photo ne s'est pas chargée. Si c'est une grosse photo iCloud, ouvrez-la une fois dans Photos, puis choisissez-la à nouveau.",
+  "hi": "फ़ोटो लोड नहीं हुई। अगर यह बड़ी iCloud फ़ोटो है, तो इसे एक बार Photos में खोलें, फिर दोबारा चुनें।",
+  "it": "La foto non si è caricata. Se è una foto iCloud grande, aprila una volta in Foto, poi sceglila di nuovo.",
+  "ja": "写真を読み込めませんでした。大きなiCloudの写真なら、写真アプリで一度開いてから選び直してください。",
+  "pt": "A foto não carregou. Se for uma foto grande do iCloud, abra uma vez no Fotos e escolha de novo.",
+  "zh": "照片未能加载。如果是较大的 iCloud 照片，请先在“照片”中打开一次，再重新选择。"
+ },
+ "The last thing a tool made": {
+  "de": "Das Letzte, was ein Werkzeug gemacht hat",
+  "es": "Lo último que hizo una herramienta",
+  "fr": "La dernière chose créée par un outil",
+  "hi": "किसी टूल का बनाया आखिरी नतीजा",
+  "it": "L'ultima cosa creata da uno strumento",
+  "ja": "ツールが最後に作ったもの",
+  "pt": "A última coisa que uma ferramenta fez",
+  "zh": "工具最近生成的内容"
+ },
+ "Deleted 1 tool.": {
+  "de": "1 Werkzeug gelöscht.",
+  "es": "Se eliminó 1 herramienta.",
+  "fr": "1 outil supprimé.",
+  "hi": "1 टूल हटाया गया।",
+  "it": "1 strumento eliminato.",
+  "ja": "ツールを1つ削除しました。",
+  "pt": "1 ferramenta apagada.",
+  "zh": "已删除 1 个工具。"
+ },
+ "Those photos didn't load. If they're large iCloud photos, open them once in Photos to download them, then pick again.": {
+  "de": "Die Fotos wurden nicht geladen. Sind es große iCloud-Fotos, öffne sie einmal in Fotos und wähle sie erneut.",
+  "es": "Las fotos no se cargaron. Si son fotos grandes de iCloud, ábrelas una vez en Fotos y vuelve a elegirlas.",
+  "fr": "Les photos ne se sont pas chargées. Si ce sont de grosses photos iCloud, ouvrez-les une fois dans Photos, puis choisissez-les à nouveau.",
+  "hi": "फ़ोटो लोड नहीं हुईं। अगर ये बड़ी iCloud फ़ोटो हैं, तो इन्हें एक बार Photos में खोलें, फिर दोबारा चुनें।",
+  "it": "Le foto non si sono caricate. Se sono foto iCloud grandi, aprile una volta in Foto, poi sceglile di nuovo.",
+  "ja": "写真を読み込めませんでした。大きなiCloudの写真なら、写真アプリで一度開いてから選び直してください。",
+  "pt": "As fotos não carregaram. Se forem fotos grandes do iCloud, abra uma vez no Fotos e escolha de novo.",
+  "zh": "照片未能加载。如果是较大的 iCloud 照片，请先在“照片”中打开一次，再重新选择。"
+ },
+ "There is nothing copied to paste. Copy some text, a link or a picture first.": {
+  "de": "Es ist nichts zum Einfügen kopiert. Kopiere zuerst Text, einen Link oder ein Bild.",
+  "es": "No hay nada copiado para pegar. Copia antes un texto, un enlace o una imagen.",
+  "fr": "Rien n'est copié à coller. Copiez d'abord un texte, un lien ou une image.",
+  "hi": "पेस्ट करने के लिए कुछ कॉपी नहीं है। पहले कोई टेक्स्ट, लिंक या तस्वीर कॉपी करें।",
+  "it": "Non c'è niente di copiato da incollare. Copia prima un testo, un link o un'immagine.",
+  "ja": "貼り付けるものがコピーされていません。先に文字、リンク、画像をコピーしてください。",
+  "pt": "Não há nada copiado para colar. Copie antes um texto, um link ou uma imagem.",
+  "zh": "没有可粘贴的内容。请先复制文字、链接或图片。"
+ },
+ "I couldn't tell what you'd like done. Say what you have (a photo, a PDF, a video, a recording, a link or some text) and what should happen to it.": {
+  "de": "Ich konnte nicht erkennen, was passieren soll. Sag, was du hast (ein Foto, ein PDF, ein Video, eine Aufnahme, einen Link oder Text) und was damit geschehen soll.",
+  "es": "No entendí qué quieres hacer. Di qué tienes (una foto, un PDF, un vídeo, una grabación, un enlace o un texto) y qué debe pasar con ello.",
+  "fr": "Je n'ai pas compris ce que vous voulez faire. Dites ce que vous avez (photo, PDF, vidéo, enregistrement, lien ou texte) et ce qu'il faut en faire.",
+  "hi": "मुझे समझ नहीं आया कि क्या करना है। बताएँ आपके पास क्या है (फ़ोटो, PDF, वीडियो, रिकॉर्डिंग, लिंक या टेक्स्ट) और उसके साथ क्या करना है।",
+  "it": "Non ho capito cosa vuoi fare. Di' cosa hai (una foto, un PDF, un video, una registrazione, un link o un testo) e cosa farne.",
+  "ja": "何をしたいのか分かりませんでした。手元にあるもの（写真、PDF、動画、録音、リンク、文章）と、どうしたいかを教えてください。",
+  "pt": "Não entendi o que você quer. Diga o que tem (uma foto, um PDF, um vídeo, uma gravação, um link ou um texto) e o que deve acontecer com isso.",
+  "zh": "我没看明白你想做什么。请说说你有什么（照片、PDF、视频、录音、链接或文字），以及想怎么处理。"
+ },
+ "This is my best guess. Change, add or remove any step before you save.": {
+  "de": "Das ist mein bester Vorschlag. Ändere, ergänze oder entferne Schritte, bevor du speicherst.",
+  "es": "Esta es mi mejor propuesta. Cambia, añade o quita pasos antes de guardar.",
+  "fr": "Voici ma meilleure proposition. Modifiez, ajoutez ou retirez des étapes avant d'enregistrer.",
+  "hi": "यह मेरा सबसे अच्छा अनुमान है। सेव करने से पहले कोई भी चरण बदलें, जोड़ें या हटाएँ।",
+  "it": "Questa è la mia proposta migliore. Cambia, aggiungi o togli passaggi prima di salvare.",
+  "ja": "これが一番の候補です。保存する前にステップを変更・追加・削除できます。",
+  "pt": "Este é meu melhor palpite. Mude, adicione ou remova passos antes de salvar.",
+  "zh": "这是我的最佳猜测。保存前可修改、添加或删除任意步骤。"
+ },
+ "Undone — that reminder is gone.": {
+  "de": "Rückgängig – diese Erinnerung ist weg.",
+  "es": "Deshecho: ese recordatorio ya no está.",
+  "fr": "Annulé — ce rappel a disparu.",
+  "hi": "पूर्ववत — वह रिमाइंडर हट गया।",
+  "it": "Annullato: quel promemoria non c'è più.",
+  "ja": "取り消しました。そのリマインダーは削除されました。",
+  "pt": "Desfeito — esse lembrete foi removido.",
+  "zh": "已撤销——该提醒已删除。"
+ },
+ "Tap the name to change it.": {
+  "de": "Tippe auf den Namen, um ihn zu ändern.",
+  "es": "Toca el nombre para cambiarlo.",
+  "fr": "Touchez le nom pour le modifier.",
+  "hi": "नाम बदलने के लिए उस पर टैप करें।",
+  "it": "Tocca il nome per cambiarlo.",
+  "ja": "名前をタップして変更できます。",
+  "pt": "Toque no nome para mudar.",
+  "zh": "点按名称即可修改。"
+ },
+ "Preview uses a sample so you can see each step work.": {
+  "de": "Die Vorschau nutzt ein Beispiel, damit du jeden Schritt arbeiten siehst.",
+  "es": "La vista previa usa un ejemplo para que veas funcionar cada paso.",
+  "fr": "L'aperçu utilise un exemple pour que vous voyiez chaque étape fonctionner.",
+  "hi": "प्रीव्यू एक नमूने से हर चरण काम करते हुए दिखाता है।",
+  "it": "L'anteprima usa un esempio così vedi ogni passaggio all'opera.",
+  "ja": "プレビューではサンプルを使い、各ステップの動きを確認できます。",
+  "pt": "A prévia usa um exemplo para você ver cada passo funcionando.",
+  "zh": "预览使用示例，让你看到每一步的效果。"
+ },
+ "Then copy it, save it or share it.": {
+  "de": "Dann kopieren, sichern oder teilen.",
+  "es": "Luego cópialo, guárdalo o compártelo.",
+  "fr": "Puis copiez, enregistrez ou partagez.",
+  "hi": "फिर कॉपी, सेव या शेयर करें।",
+  "it": "Poi copialo, salvalo o condividilo.",
+  "ja": "あとはコピー、保存、共有。",
+  "pt": "Depois copie, salve ou compartilhe.",
+  "zh": "然后复制、保存或分享。"
+ },
+ "Email address (optional)": {
+  "de": "E-Mail-Adresse (optional)",
+  "es": "Correo electrónico (opcional)",
+  "fr": "Adresse e-mail (facultatif)",
+  "hi": "ईमेल पता (वैकल्पिक)",
+  "it": "Indirizzo email (facoltativo)",
+  "ja": "メールアドレス（任意）",
+  "pt": "E-mail (opcional)",
+  "zh": "电子邮箱（可选）"
+ },
+ "Phone number (optional)": {
+  "de": "Telefonnummer (optional)",
+  "es": "Número de teléfono (opcional)",
+  "fr": "Numéro de téléphone (facultatif)",
+  "hi": "फ़ोन नंबर (वैकल्पिक)",
+  "it": "Numero di telefono (facoltativo)",
+  "ja": "電話番号（任意）",
+  "pt": "Telefone (opcional)",
+  "zh": "电话号码（可选）"
+ },
+ "Not available on this phone. ": {
+  "de": "Auf diesem Telefon nicht verfügbar. ",
+  "es": "No disponible en este teléfono. ",
+  "fr": "Non disponible sur ce téléphone. ",
+  "hi": "इस फ़ोन पर उपलब्ध नहीं। ",
+  "it": "Non disponibile su questo telefono. ",
+  "ja": "この端末では使えません。",
+  "pt": "Não disponível neste telefone. ",
+  "zh": "此手机不支持。"
+ },
+ "Nothing to pull from the sample — skipped when there's none; the steps below still run.": {
+  "de": "Im Beispiel gibt es nichts herauszuholen – übersprungen, wenn nichts da ist; die Schritte darunter laufen trotzdem.",
+  "es": "No hay nada que sacar del ejemplo: se omite cuando no hay nada; los pasos de abajo siguen funcionando.",
+  "fr": "Rien à extraire de l'exemple — ignoré s'il n'y a rien ; les étapes suivantes s'exécutent quand même.",
+  "hi": "नमूने में से निकालने को कुछ नहीं — कुछ न हो तो यह छूट जाता है; नीचे के चरण फिर भी चलते हैं।",
+  "it": "Niente da estrarre dall'esempio: si salta quando non c'è nulla; i passaggi sotto funzionano comunque.",
+  "ja": "サンプルからは取り出すものがありません。何もないときは飛ばされ、下のステップはそのまま動きます。",
+  "pt": "Nada a extrair do exemplo — é pulado quando não há nada; os passos abaixo continuam.",
+  "zh": "示例中没有可提取的内容——没有时会跳过，下面的步骤照常运行。"
+ },
+ "Couldn't save this result.": {
+  "de": "Das Ergebnis konnte nicht gesichert werden.",
+  "es": "No se pudo guardar este resultado.",
+  "fr": "Impossible d'enregistrer ce résultat.",
+  "hi": "यह नतीजा सेव नहीं हो सका।",
+  "it": "Impossibile salvare questo risultato.",
+  "ja": "この結果を保存できませんでした。",
+  "pt": "Não foi possível salvar este resultado.",
+  "zh": "无法保存此结果。"
+ },
+ "Getting the video ready…": {
+  "de": "Video wird vorbereitet …",
+  "es": "Preparando el vídeo…",
+  "fr": "Préparation de la vidéo…",
+  "hi": "वीडियो तैयार हो रहा है…",
+  "it": "Preparazione del video…",
+  "ja": "動画を準備中…",
+  "pt": "Preparando o vídeo…",
+  "zh": "正在准备视频……"
+ },
+ "Pick or scan as many pages as you need. They all go into one PDF.": {
+  "de": "Wähle oder scanne so viele Seiten wie nötig. Alle kommen in ein PDF.",
+  "es": "Elige o escanea todas las páginas que necesites. Todas van a un PDF.",
+  "fr": "Choisissez ou scannez autant de pages que nécessaire. Toutes vont dans un seul PDF.",
+  "hi": "जितने पेज चाहिए उतने चुनें या स्कैन करें। सब एक PDF में जाते हैं।",
+  "it": "Scegli o scansiona tutte le pagine che servono. Finiscono tutte in un PDF.",
+  "ja": "必要なだけページを選ぶかスキャンしてください。すべて1つのPDFにまとめます。",
+  "pt": "Escolha ou escaneie quantas páginas precisar. Todas vão para um PDF.",
+  "zh": "选择或扫描所需的全部页面，它们会合并成一个 PDF。"
+ },
+ "Pick up to 20 photos. They are laid out as one picture.": {
+  "de": "Wähle bis zu 20 Fotos. Sie werden zu einem Bild angeordnet.",
+  "es": "Elige hasta 20 fotos. Se colocan en una sola imagen.",
+  "fr": "Choisissez jusqu'à 20 photos. Elles sont disposées en une seule image.",
+  "hi": "20 तक फ़ोटो चुनें। वे एक तस्वीर में सजाई जाती हैं।",
+  "it": "Scegli fino a 20 foto. Vengono disposte in un'unica immagine.",
+  "ja": "写真を20枚まで選べます。1枚の画像にレイアウトします。",
+  "pt": "Escolha até 20 fotos. Elas são organizadas numa única imagem.",
+  "zh": "最多选 20 张照片，会排成一张图。"
+ },
+ "Pick up to 20 photos. They play one after another as a GIF.": {
+  "de": "Wähle bis zu 20 Fotos. Sie laufen nacheinander als GIF.",
+  "es": "Elige hasta 20 fotos. Se reproducen una tras otra como GIF.",
+  "fr": "Choisissez jusqu'à 20 photos. Elles défilent l'une après l'autre en GIF.",
+  "hi": "20 तक फ़ोटो चुनें। वे एक के बाद एक GIF में चलती हैं।",
+  "it": "Scegli fino a 20 foto. Scorrono una dopo l'altra come GIF.",
+  "ja": "写真を20枚まで選べます。順番に流れるGIFにします。",
+  "pt": "Escolha até 20 fotos. Elas passam uma após a outra num GIF.",
+  "zh": "最多选 20 张照片，依次播放成 GIF。"
+ },
+ "Pick 2–20 photos. They flip like the pages of a book.": {
+  "de": "Wähle 2–20 Fotos. Sie blättern wie die Seiten eines Buches.",
+  "es": "Elige de 2 a 20 fotos. Pasan como las páginas de un libro.",
+  "fr": "Choisissez 2 à 20 photos. Elles se tournent comme les pages d'un livre.",
+  "hi": "2–20 फ़ोटो चुनें। वे किताब के पन्नों की तरह पलटती हैं।",
+  "it": "Scegli da 2 a 20 foto. Si sfogliano come le pagine di un libro.",
+  "ja": "写真を2〜20枚選ぶと、本のページのようにめくれます。",
+  "pt": "Escolha de 2 a 20 fotos. Elas viram como páginas de um livro.",
+  "zh": "选 2–20 张照片，像翻书一样翻动。"
+ },
+ "Pick two photos: the before, then the after.": {
+  "de": "Wähle zwei Fotos: zuerst vorher, dann nachher.",
+  "es": "Elige dos fotos: primero el antes y luego el después.",
+  "fr": "Choisissez deux photos : l'avant, puis l'après.",
+  "hi": "दो फ़ोटो चुनें: पहले पहले वाली, फिर बाद वाली।",
+  "it": "Scegli due foto: prima il prima, poi il dopo.",
+  "ja": "写真を2枚選びます。先にビフォー、次にアフター。",
+  "pt": "Escolha duas fotos: primeiro o antes, depois o depois.",
+  "zh": "选两张照片：先选之前，再选之后。"
+ },
+ "Pick one, or up to 20 at once. Each one gets the same steps.": {
+  "de": "Wähle eins oder bis zu 20 auf einmal. Jedes bekommt dieselben Schritte.",
+  "es": "Elige una o hasta 20 a la vez. Cada una recibe los mismos pasos.",
+  "fr": "Choisissez-en une ou jusqu'à 20 à la fois. Chacune reçoit les mêmes étapes.",
+  "hi": "एक या एक साथ 20 तक चुनें। हर एक पर वही चरण चलते हैं।",
+  "it": "Scegline una o fino a 20 insieme. Ognuna riceve gli stessi passaggi.",
+  "ja": "1枚でも、一度に20枚まででも。どれにも同じ手順が適用されます。",
+  "pt": "Escolha uma ou até 20 de uma vez. Cada uma recebe os mesmos passos.",
+  "zh": "可选一张或一次最多 20 张，每张都执行相同步骤。"
+ },
+ "Listening… tap Stop when you're done.": {
+  "de": "Hört zu … tippe auf Stopp, wenn du fertig bist.",
+  "es": "Escuchando… toca Detener cuando termines.",
+  "fr": "À l'écoute… touchez Arrêter quand vous avez fini.",
+  "hi": "सुन रहा है… हो जाए तो रोकें पर टैप करें।",
+  "it": "In ascolto… tocca Stop quando hai finito.",
+  "ja": "聞き取り中…終わったら「停止」をタップ。",
+  "pt": "Ouvindo… toque em Parar quando terminar.",
+  "zh": "正在聆听……完成后点按“停止”。"
+ },
+ "Type or paste here.": {
+  "de": "Hier tippen oder einfügen.",
+  "es": "Escribe o pega aquí.",
+  "fr": "Tapez ou collez ici.",
+  "hi": "यहाँ लिखें या पेस्ट करें।",
+  "it": "Scrivi o incolla qui.",
+  "ja": "ここに入力または貼り付け。",
+  "pt": "Digite ou cole aqui.",
+  "zh": "在此输入或粘贴。"
+ },
+ "Stopped. Nothing was changed — pick it again whenever you like.": {
+  "de": "Gestoppt. Nichts wurde geändert – wähle es jederzeit erneut.",
+  "es": "Detenido. No se cambió nada; vuelve a elegirlo cuando quieras.",
+  "fr": "Arrêté. Rien n'a été modifié — choisissez-le à nouveau quand vous voulez.",
+  "hi": "रोक दिया। कुछ नहीं बदला — जब चाहें फिर से चुनें।",
+  "it": "Fermato. Non è cambiato nulla: sceglilo di nuovo quando vuoi.",
+  "ja": "停止しました。何も変更されていません。いつでも選び直せます。",
+  "pt": "Parado. Nada foi alterado — escolha de novo quando quiser.",
+  "zh": "已停止，没有任何更改——随时可以重新选择。"
+ },
+ "ID copy": {
+  "de": "Ausweiskopie",
+  "es": "Copia de documento",
+  "fr": "Copie de pièce d'identité",
+  "hi": "आईडी कॉपी",
+  "it": "Copia del documento",
+  "ja": "身分証のコピー",
+  "pt": "Cópia de documento",
+  "zh": "证件复印件"
+ },
+ "Getting your photos ready…": {
+  "de": "Deine Fotos werden vorbereitet …",
+  "es": "Preparando tus fotos…",
+  "fr": "Préparation de vos photos…",
+  "hi": "आपकी फ़ोटो तैयार हो रही हैं…",
+  "it": "Preparazione delle tue foto…",
+  "ja": "写真を準備中…",
+  "pt": "Preparando suas fotos…",
+  "zh": "正在准备你的照片……"
+ },
+ "This tool signs for you, so it needs your signature first. Tap Draw my signature, then pick your form again.": {
+  "de": "Dieses Werkzeug unterschreibt für dich und braucht zuerst deine Unterschrift. Tippe auf „Unterschrift zeichnen“ und wähle dann dein Formular erneut.",
+  "es": "Esta herramienta firma por ti, así que primero necesita tu firma. Toca Dibujar mi firma y vuelve a elegir tu formulario.",
+  "fr": "Cet outil signe pour vous, il lui faut d'abord votre signature. Touchez Dessiner ma signature, puis choisissez à nouveau votre formulaire.",
+  "hi": "यह टूल आपकी ओर से साइन करता है, इसलिए पहले आपके हस्ताक्षर चाहिए। अपने हस्ताक्षर बनाएँ पर टैप करें, फिर अपना फ़ॉर्म दोबारा चुनें।",
+  "it": "Questo strumento firma per te, quindi prima serve la tua firma. Tocca Disegna la mia firma, poi scegli di nuovo il modulo.",
+  "ja": "このツールは代わりに署名するため、先に署名が必要です。「署名を書く」をタップしてから、書類を選び直してください。",
+  "pt": "Esta ferramenta assina por você, então precisa da sua assinatura antes. Toque em Desenhar minha assinatura e escolha o formulário de novo.",
+  "zh": "此工具会替你签名，所以需要先有你的签名。点按“绘制我的签名”，然后重新选择表格。"
+ },
+ "That recording couldn't be opened. Try another.": {
+  "de": "Die Aufnahme ließ sich nicht öffnen. Versuch eine andere.",
+  "es": "No se pudo abrir esa grabación. Prueba con otra.",
+  "fr": "Impossible d'ouvrir cet enregistrement. Essayez-en un autre.",
+  "hi": "वह रिकॉर्डिंग नहीं खुली। दूसरी आज़माएँ।",
+  "it": "Impossibile aprire la registrazione. Provane un'altra.",
+  "ja": "その録音は開けませんでした。別のものを試してください。",
+  "pt": "Não foi possível abrir a gravação. Tente outra.",
+  "zh": "无法打开该录音，请换一个。"
+ },
+ "That PDF couldn't be opened. Try another.": {
+  "de": "Das PDF ließ sich nicht öffnen. Versuch ein anderes.",
+  "es": "No se pudo abrir ese PDF. Prueba con otro.",
+  "fr": "Impossible d'ouvrir ce PDF. Essayez-en un autre.",
+  "hi": "वह PDF नहीं खुली। दूसरी आज़माएँ।",
+  "it": "Impossibile aprire il PDF. Provane un altro.",
+  "ja": "そのPDFは開けませんでした。別のものを試してください。",
+  "pt": "Não foi possível abrir o PDF. Tente outro.",
+  "zh": "无法打开该 PDF，请换一个。"
+ },
+ "That PDF has no words Tenzy can read (it may be a scan). Use a photo tool with Read text, and choose the PDF there.": {
+  "de": "Dieses PDF hat keine Wörter, die Tenzy lesen kann (vielleicht ein Scan). Nutze ein Foto-Werkzeug mit „Text lesen“ und wähle das PDF dort.",
+  "es": "Ese PDF no tiene texto que Tenzy pueda leer (puede ser un escaneo). Usa una herramienta de fotos con Leer texto y elige ahí el PDF.",
+  "fr": "Ce PDF n'a pas de texte lisible par Tenzy (c'est peut-être un scan). Utilisez un outil photo avec Lire le texte et choisissez-y le PDF.",
+  "hi": "उस PDF में ऐसे शब्द नहीं हैं जिन्हें Tenzy पढ़ सके (शायद स्कैन है)। 'टेक्स्ट पढ़ें' वाला फ़ोटो टूल इस्तेमाल करें और वहाँ PDF चुनें।",
+  "it": "Quel PDF non ha parole leggibili da Tenzy (forse è una scansione). Usa uno strumento foto con Leggi testo e scegli lì il PDF.",
+  "ja": "このPDFにはTenzyが読める文字がありません（スキャンかもしれません）。「文字を読む」がある写真ツールで、そこからPDFを選んでください。",
+  "pt": "Esse PDF não tem palavras que o Tenzy consiga ler (pode ser um escaneamento). Use uma ferramenta de fotos com Ler texto e escolha o PDF lá.",
+  "zh": "该 PDF 中没有 Tenzy 能读取的文字（可能是扫描件）。请使用带“读取文字”的照片工具，并在那里选择该 PDF。"
+ },
+ "A call came in, so the recording stopped. Tenzy used what you said before it.": {
+  "de": "Ein Anruf kam herein, daher stoppte die Aufnahme. Tenzy hat genutzt, was du davor gesagt hast.",
+  "es": "Entró una llamada y la grabación se detuvo. Tenzy usó lo que dijiste antes.",
+  "fr": "Un appel est arrivé, l'enregistrement s'est arrêté. Tenzy a utilisé ce que vous aviez dit avant.",
+  "hi": "एक कॉल आई, इसलिए रिकॉर्डिंग रुक गई। Tenzy ने उससे पहले कही बात इस्तेमाल की।",
+  "it": "È arrivata una chiamata e la registrazione si è fermata. Tenzy ha usato ciò che avevi detto prima.",
+  "ja": "電話が来たため録音が止まりました。それまでに話した内容を使いました。",
+  "pt": "Chegou uma ligação e a gravação parou. O Tenzy usou o que você disse antes.",
+  "zh": "来电导致录音停止，Tenzy 使用了来电前你说的内容。"
+ },
+ "A call came in, so the recording stopped before anything was said. Try again when the call ends.": {
+  "de": "Ein Anruf kam herein, bevor etwas gesagt wurde. Versuch es nach dem Anruf erneut.",
+  "es": "Entró una llamada antes de que se dijera nada. Vuelve a intentarlo cuando termine.",
+  "fr": "Un appel est arrivé avant que rien ne soit dit. Réessayez après l'appel.",
+  "hi": "कुछ बोलने से पहले ही कॉल आ गई। कॉल खत्म होने पर फिर कोशिश करें।",
+  "it": "È arrivata una chiamata prima che si dicesse qualcosa. Riprova a fine chiamata.",
+  "ja": "何も話す前に電話が来ました。通話が終わったらもう一度どうぞ。",
+  "pt": "Chegou uma ligação antes de dizer qualquer coisa. Tente de novo quando a ligação acabar.",
+  "zh": "还没说话就来电了，通话结束后再试一次。"
+ },
+ "Tenzy couldn't find where you are. Check that Location is allowed for Tenzy in Settings, then tap Where I am.": {
+  "de": "Tenzy konnte deinen Standort nicht finden. Prüfe, ob der Standort für Tenzy in den Einstellungen erlaubt ist, und tippe dann auf „Wo ich bin“.",
+  "es": "Tenzy no pudo encontrar dónde estás. Comprueba que la ubicación esté permitida para Tenzy en Ajustes y toca Dónde estoy.",
+  "fr": "Tenzy n'a pas trouvé où vous êtes. Vérifiez que la localisation est autorisée pour Tenzy dans Réglages, puis touchez Où je suis.",
+  "hi": "Tenzy आपकी जगह नहीं ढूँढ सका। सेटिंग्स में Tenzy के लिए लोकेशन की अनुमति देखें, फिर 'मैं कहाँ हूँ' पर टैप करें।",
+  "it": "Tenzy non ha trovato dove sei. Controlla che la posizione sia consentita per Tenzy in Impostazioni, poi tocca Dove sono.",
+  "ja": "現在地が見つかりません。設定でTenzyの位置情報が許可されているか確認し、「現在地」をタップしてください。",
+  "pt": "O Tenzy não encontrou onde você está. Verifique se a localização está permitida para o Tenzy em Ajustes e toque em Onde estou.",
+  "zh": "Tenzy 找不到你的位置。请在设置中确认已允许 Tenzy 使用定位，然后点按“我在哪”。"
+ },
+ "Voice finish": {
+  "de": "Stimmen-Feinschliff",
+  "es": "Acabado de voz",
+  "fr": "Finition voix",
+  "hi": "आवाज़ फ़िनिश",
+  "it": "Finitura voce",
+  "ja": "声の仕上げ",
+  "pt": "Acabamento de voz",
+  "zh": "声音收尾"
+ },
+ "Video finish": {
+  "de": "Video-Feinschliff",
+  "es": "Acabado de vídeo",
+  "fr": "Finition vidéo",
+  "hi": "वीडियो फ़िनिश",
+  "it": "Finitura video",
+  "ja": "動画の仕上げ",
+  "pt": "Acabamento de vídeo",
+  "zh": "视频收尾"
+ },
+ "Scan PDF": {
+  "de": "PDF scannen",
+  "es": "Escanear PDF",
+  "fr": "Scanner un PDF",
+  "hi": "PDF स्कैन",
+  "it": "Scansiona PDF",
+  "ja": "PDFをスキャン",
+  "pt": "Escanear PDF",
+  "zh": "扫描 PDF"
+ },
+ "Getting the Live Photo ready…": {
+  "de": "Live Photo wird vorbereitet …",
+  "es": "Preparando la Live Photo…",
+  "fr": "Préparation de la Live Photo…",
+  "hi": "Live Photo तैयार हो रही है…",
+  "it": "Preparazione della Live Photo…",
+  "ja": "Live Photosを準備中…",
+  "pt": "Preparando a Live Photo…",
+  "zh": "正在准备实况照片……"
+ },
+ "That Live Photo didn't load. If it's a large iCloud item, open it once in Photos to download it, then try again — or choose a video.": {
+  "de": "Das Live Photo wurde nicht geladen. Ist es ein großes iCloud-Objekt, öffne es einmal in Fotos und versuch es erneut – oder wähle ein Video.",
+  "es": "La Live Photo no se cargó. Si es un elemento grande de iCloud, ábrelo una vez en Fotos y vuelve a intentarlo, o elige un vídeo.",
+  "fr": "La Live Photo ne s'est pas chargée. Si c'est un gros élément iCloud, ouvrez-le une fois dans Photos et réessayez — ou choisissez une vidéo.",
+  "hi": "Live Photo लोड नहीं हुई। अगर यह बड़ी iCloud आइटम है, तो इसे एक बार Photos में खोलकर फिर कोशिश करें — या कोई वीडियो चुनें।",
+  "it": "La Live Photo non si è caricata. Se è un elemento iCloud grande, aprilo una volta in Foto e riprova, oppure scegli un video.",
+  "ja": "Live Photosを読み込めませんでした。大きなiCloudの項目なら写真アプリで一度開いてから再試行するか、動画を選んでください。",
+  "pt": "A Live Photo não carregou. Se for um item grande do iCloud, abra uma vez no Fotos e tente de novo — ou escolha um vídeo.",
+  "zh": "实况照片未能加载。如果是较大的 iCloud 项目，请在“照片”中打开一次后重试，或改选视频。"
+ },
+ "That picture has no words Tenzy can read. Try a sharper screenshot, or paste the text.": {
+  "de": "Auf dem Bild gibt es keine Wörter, die Tenzy lesen kann. Versuch einen schärferen Screenshot oder füge den Text ein.",
+  "es": "Esa imagen no tiene texto que Tenzy pueda leer. Prueba con una captura más nítida o pega el texto.",
+  "fr": "Cette image n'a pas de texte lisible par Tenzy. Essayez une capture plus nette, ou collez le texte.",
+  "hi": "उस तस्वीर में ऐसे शब्द नहीं जिन्हें Tenzy पढ़ सके। ज़्यादा साफ़ स्क्रीनशॉट आज़माएँ या टेक्स्ट पेस्ट करें।",
+  "it": "Quell'immagine non ha parole leggibili da Tenzy. Prova uno screenshot più nitido o incolla il testo.",
+  "ja": "その画像にはTenzyが読める文字がありません。より鮮明なスクリーンショットを使うか、文字を貼り付けてください。",
+  "pt": "Essa imagem não tem palavras que o Tenzy consiga ler. Tente uma captura mais nítida ou cole o texto.",
+  "zh": "这张图片里没有 Tenzy 能读取的文字。试试更清晰的截图，或直接粘贴文字。"
+ },
+ "Reading the words from your image…": {
+  "de": "Wörter werden aus deinem Bild gelesen …",
+  "es": "Leyendo el texto de tu imagen…",
+  "fr": "Lecture du texte de votre image…",
+  "hi": "आपकी तस्वीर से शब्द पढ़े जा रहे हैं…",
+  "it": "Lettura del testo dalla tua immagine…",
+  "ja": "画像から文字を読み取り中…",
+  "pt": "Lendo as palavras da sua imagem…",
+  "zh": "正在读取图片中的文字……"
+ },
+ "Couldn't read that paste. Copy some text or a screenshot and try again.": {
+  "de": "Das Eingefügte ließ sich nicht lesen. Kopiere Text oder einen Screenshot und versuch es erneut.",
+  "es": "No se pudo leer lo pegado. Copia un texto o una captura y vuelve a intentarlo.",
+  "fr": "Impossible de lire ce qui a été collé. Copiez un texte ou une capture et réessayez.",
+  "hi": "पेस्ट किया हुआ पढ़ा नहीं जा सका। कोई टेक्स्ट या स्क्रीनशॉट कॉपी करके फिर कोशिश करें।",
+  "it": "Impossibile leggere ciò che hai incollato. Copia un testo o uno screenshot e riprova.",
+  "ja": "貼り付けた内容を読めませんでした。文字かスクリーンショットをコピーしてもう一度どうぞ。",
+  "pt": "Não foi possível ler o que foi colado. Copie um texto ou captura e tente de novo.",
+  "zh": "无法读取粘贴的内容。请复制文字或截图后重试。"
+ },
+ "That image has no readable text. Copy some text, or use a photo tool to work on the picture itself.": {
+  "de": "Das Bild hat keinen lesbaren Text. Kopiere Text oder nutze ein Foto-Werkzeug für das Bild selbst.",
+  "es": "Esa imagen no tiene texto legible. Copia un texto o usa una herramienta de fotos para trabajar con la imagen.",
+  "fr": "Cette image n'a pas de texte lisible. Copiez un texte, ou utilisez un outil photo pour l'image elle-même.",
+  "hi": "उस तस्वीर में पढ़ने लायक टेक्स्ट नहीं। कोई टेक्स्ट कॉपी करें, या तस्वीर पर काम करने के लिए फ़ोटो टूल इस्तेमाल करें।",
+  "it": "Quell'immagine non ha testo leggibile. Copia un testo o usa uno strumento foto per lavorare sull'immagine.",
+  "ja": "その画像には読める文字がありません。文字をコピーするか、写真ツールで画像そのものを扱ってください。",
+  "pt": "Essa imagem não tem texto legível. Copie um texto ou use uma ferramenta de fotos na própria imagem.",
+  "zh": "这张图片没有可读文字。请复制文字，或用照片工具处理图片本身。"
+ },
+ "Nothing's copied yet. Copy some text or a screenshot first, then tap Paste.": {
+  "de": "Noch nichts kopiert. Kopiere zuerst Text oder einen Screenshot und tippe dann auf Einfügen.",
+  "es": "Aún no has copiado nada. Copia un texto o una captura y luego toca Pegar.",
+  "fr": "Rien n'est encore copié. Copiez d'abord un texte ou une capture, puis touchez Coller.",
+  "hi": "अभी कुछ कॉपी नहीं हुआ। पहले कोई टेक्स्ट या स्क्रीनशॉट कॉपी करें, फिर पेस्ट पर टैप करें।",
+  "it": "Non hai ancora copiato niente. Copia prima un testo o uno screenshot, poi tocca Incolla.",
+  "ja": "まだ何もコピーされていません。文字かスクリーンショットをコピーしてから「ペースト」をタップしてください。",
+  "pt": "Nada copiado ainda. Copie antes um texto ou captura e toque em Colar.",
+  "zh": "还没有复制任何内容。请先复制文字或截图，再点按“粘贴”。"
+ },
+ "Nothing was recorded. Try again.": {
+  "de": "Es wurde nichts aufgenommen. Versuch es erneut.",
+  "es": "No se grabó nada. Vuelve a intentarlo.",
+  "fr": "Rien n'a été enregistré. Réessayez.",
+  "hi": "कुछ रिकॉर्ड नहीं हुआ। फिर कोशिश करें।",
+  "it": "Non è stato registrato nulla. Riprova.",
+  "ja": "何も録音されませんでした。もう一度どうぞ。",
+  "pt": "Nada foi gravado. Tente de novo.",
+  "zh": "什么都没录到，请重试。"
+ },
+ "Tenzy needs the microphone to record. Allow it in Settings, or choose a recording instead.": {
+  "de": "Tenzy braucht das Mikrofon zum Aufnehmen. Erlaube es in den Einstellungen oder wähle eine Aufnahme.",
+  "es": "Tenzy necesita el micrófono para grabar. Permítelo en Ajustes o elige una grabación.",
+  "fr": "Tenzy a besoin du micro pour enregistrer. Autorisez-le dans Réglages, ou choisissez un enregistrement.",
+  "hi": "रिकॉर्ड करने के लिए Tenzy को माइक्रोफ़ोन चाहिए। सेटिंग्स में अनुमति दें, या कोई रिकॉर्डिंग चुनें।",
+  "it": "Tenzy ha bisogno del microfono per registrare. Consentilo in Impostazioni o scegli una registrazione.",
+  "ja": "録音にはマイクが必要です。設定で許可するか、録音ファイルを選んでください。",
+  "pt": "O Tenzy precisa do microfone para gravar. Permita em Ajustes ou escolha uma gravação.",
+  "zh": "Tenzy 需要麦克风才能录音。请在设置中允许，或改选一段录音。"
+ },
+ "Tenzy couldn't find where you are. Check that Location is allowed for Tenzy in Settings, or type the place in.": {
+  "de": "Tenzy konnte deinen Standort nicht finden. Prüfe, ob der Standort für Tenzy in den Einstellungen erlaubt ist, oder gib den Ort ein.",
+  "es": "Tenzy no pudo encontrar dónde estás. Comprueba que la ubicación esté permitida para Tenzy en Ajustes o escribe el lugar.",
+  "fr": "Tenzy n'a pas trouvé où vous êtes. Vérifiez que la localisation est autorisée pour Tenzy dans Réglages, ou tapez le lieu.",
+  "hi": "Tenzy आपकी जगह नहीं ढूँढ सका। सेटिंग्स में Tenzy के लिए लोकेशन की अनुमति देखें, या जगह लिख दें।",
+  "it": "Tenzy non ha trovato dove sei. Controlla che la posizione sia consentita per Tenzy in Impostazioni, o scrivi il luogo.",
+  "ja": "現在地が見つかりません。設定でTenzyの位置情報が許可されているか確認するか、場所を入力してください。",
+  "pt": "O Tenzy não encontrou onde você está. Verifique se a localização está permitida para o Tenzy em Ajustes, ou digite o lugar.",
+  "zh": "Tenzy 找不到你的位置。请在设置中确认已允许 Tenzy 使用定位，或手动输入地点。"
+ },
+ "Before and after needs two photos: pick the before and the after together.": {
+  "de": "Vorher-Nachher braucht zwei Fotos: wähle das Vorher und das Nachher zusammen.",
+  "es": "El antes y después necesita dos fotos: elige el antes y el después a la vez.",
+  "fr": "L'avant-après demande deux photos : choisissez l'avant et l'après ensemble.",
+  "hi": "पहले-बाद के लिए दो फ़ोटो चाहिए: पहले वाली और बाद वाली एक साथ चुनें।",
+  "it": "Il prima e dopo richiede due foto: scegli insieme il prima e il dopo.",
+  "ja": "ビフォーアフターには写真が2枚必要です。ビフォーとアフターを一緒に選んでください。",
+  "pt": "O antes e depois precisa de duas fotos: escolha o antes e o depois juntos.",
+  "zh": "前后对比需要两张照片：请同时选择之前和之后。"
+ },
+ "Couldn't build the before and after from those two photos.": {
+  "de": "Aus diesen zwei Fotos ließ sich kein Vorher-Nachher bauen.",
+  "es": "No se pudo crear el antes y después con esas dos fotos.",
+  "fr": "Impossible de créer l'avant-après avec ces deux photos.",
+  "hi": "उन दो फ़ोटो से पहले-बाद नहीं बन सका।",
+  "it": "Impossibile creare il prima e dopo con queste due foto.",
+  "ja": "その2枚からビフォーアフターを作れませんでした。",
+  "pt": "Não foi possível montar o antes e depois com essas duas fotos.",
+  "zh": "无法用这两张照片生成前后对比。"
+ },
+ "Turning the pages…": {
+  "de": "Seiten werden umgeblättert …",
+  "es": "Pasando las páginas…",
+  "fr": "Les pages se tournent…",
+  "hi": "पन्ने पलटे जा रहे हैं…",
+  "it": "Sfoglio le pagine…",
+  "ja": "ページをめくっています…",
+  "pt": "Virando as páginas…",
+  "zh": "正在翻页……"
  }
 }

@@ -69,7 +69,7 @@ struct ScrubView: View {
                 }.textButton()
             }
 
-            if let errorText { Text(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
 
             if let result {
                 VStack(alignment: .leading, spacing: HandySpacing.s8) {

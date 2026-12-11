@@ -39,7 +39,7 @@ struct SmartRunsView: View {
                         .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
                 }
                 if seeded { Text(verbatim: "ready").font(.system(size: 1)).opacity(0.01).accessibilityIdentifier("seed-done") }
-                if noteFor == nil, let note { Text(note).font(HandyFont.caption).foregroundStyle(HandyColor.accent).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("smartruns-note") }
+                if noteFor == nil, let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.accent).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("smartruns-note") }
                 if photosDenied {
                     VStack(alignment: .leading, spacing: 6) {
                         Text(L("To find today's receipts, Tenzy needs to look through your photos. It reads them on this phone only — nothing is uploaded."))
@@ -329,7 +329,7 @@ struct SmartRunsView: View {
             // Under the button that was tapped: what it's doing, then what it found.
             if store.working == k { workingCard(k) }
             else if noteFor == k, let note {
-                Label { Text(note).fixedSize(horizontal: false, vertical: true) } icon: { Image(systemName: "checkmark.circle.fill") }
+                Label { Text(L(note)).fixedSize(horizontal: false, vertical: true) } icon: { Image(systemName: "checkmark.circle.fill") }
                     .font(HandyFont.caption).foregroundStyle(HandyColor.accent).accessibilityIdentifier("smartruns-note")
             }
         }
@@ -851,7 +851,7 @@ struct SmartInvoicesReview: View {
                     Spacer()
                 }
                 Text(L("Overdue invoices")).font(HandyFont.display).accessibilityAddTraits(.isHeader)
-                if let note { Text(note).font(HandyFont.caption).foregroundStyle(HandyColor.accent).fixedSize(horizontal: false, vertical: true) }
+                if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.accent).fixedSize(horizontal: false, vertical: true) }
                 let list = store.overdue
                 if list.isEmpty {
                     EmptyState(icon: "checkmark.seal", line: "Nothing overdue", sub: "Invoices show up here the day after their pay-by date.")
@@ -1327,7 +1327,7 @@ struct SmartWeekReview: View {
                 Text(L("Your week's film")).font(HandyFont.display).accessibilityAddTraits(.isHeader)
                 Text(L("The best moments of the week, day by day — the whole of every photo, the liveliest seconds of your clips."))
                     .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
-                if let note { Text(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true) }
+                if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true) }
                 if store.films.isEmpty {
                     EmptyState(icon: "film.stack", line: "Nothing waiting", sub: "Your week's film shows up here after its next run.")
                 }

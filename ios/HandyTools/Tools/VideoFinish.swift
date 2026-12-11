@@ -88,7 +88,7 @@ struct VideoFinishCard: View {
             } else {
                 BusySpinner().frame(maxWidth: .infinity)
             }
-            if let note { Text(note).font(HandyFont.caption).foregroundStyle(HandyColor.accent).fixedSize(horizontal: false, vertical: true) }
+            if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.accent).fixedSize(horizontal: false, vertical: true) }
             KeepShare(url, lead: lead, tool: tool, original: original, originalBytes: originalBytes, record: record)
             // Straight on to TikTok, Reels, Shorts… made the right shape, length and size first.
             if offersPost { Button { posting = true } label: {
@@ -243,7 +243,7 @@ struct PhotosGIFFinishCard: View {
                 }
             }
             .accessibilityIdentifier("gif-looks")
-            if let problem { Text(problem).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if let problem { Text(L(problem)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
         }
     }
 

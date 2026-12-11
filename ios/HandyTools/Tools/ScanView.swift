@@ -78,7 +78,7 @@ struct ScanView: View {
                 case .export: exportControls
                 }
             }
-            if let errorText { Text(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             if pages.isEmpty { AlsoInThisTool(hub: "scan") }
         }
         .onAppear { if Launch.sample, pages.isEmpty { append([SampleAssets.document(), SampleAssets.receipt()]) } }

@@ -96,7 +96,7 @@ struct ResultLooksRow: View {
                             .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                     }
                 }
-                if let note { Text(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+                if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             }
             .cardStyle(padding: HandySpacing.s12)
             .accessibilityElement(children: .contain)

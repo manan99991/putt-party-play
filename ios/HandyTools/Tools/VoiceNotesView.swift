@@ -49,7 +49,7 @@ struct VoiceNotesView: View {
                     VStack(alignment: .leading, spacing: HandySpacing.s8) {
                         if !summary.isEmpty { Text(L("Summary")).font(HandyFont.bodyStrong); ForEach(summary, id: \.self) { Text("• \($0)").font(HandyFont.body) } }
                         if !todos.isEmpty { Text(L("To-dos")).font(HandyFont.bodyStrong).padding(.top, 4); ForEach(todos, id: \.self) { Label($0, systemImage: "circle").font(HandyFont.body) } }
-                        if let note { Text(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+                        if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
                         SummaryActions(title: L("Voice note summary"), text: digestText)
                     }.cardStyle(padding: HandySpacing.s12)
                 }

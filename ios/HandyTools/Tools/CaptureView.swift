@@ -69,7 +69,7 @@ struct CaptureView: View {
             }
 
             if busy { HStack { BusySpinner(); Text(L("Reading…")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) } }
-            if let errorText { Text(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             if let grab { result(grab) }
         }
         .onChange(of: photoItem) { _, item in readPhoto(item) }

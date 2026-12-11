@@ -13,7 +13,7 @@ struct RecentlyDeletedView: View {
                 Text(L("Recently deleted")).font(HandyFont.title)
                 Text(L("Deleted things stay here for 30 days. Put one back with a tap; after 30 days it's removed for good."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
-                if let note { Label(note, systemImage: "checkmark.seal.fill").font(HandyFont.caption).foregroundStyle(HandyColor.success) }
+                if let note { Label(L(note), systemImage: "checkmark.seal.fill").font(HandyFont.caption).foregroundStyle(HandyColor.success) }
                 if let failed { Label(failed, systemImage: "exclamationmark.triangle.fill").font(HandyFont.caption).foregroundStyle(HandyColor.amber) }
                 if entries.isEmpty {
                     Text(L("Nothing deleted in the last 30 days.")).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)

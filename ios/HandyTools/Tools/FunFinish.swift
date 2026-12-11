@@ -99,7 +99,7 @@ struct FunFinishCard: View {
                     NotificationCenter.default.post(name: .openTool, object: full.id)
                 } label: { Label(L(full.label), systemImage: "arrow.up.forward.app").frame(maxWidth: .infinity) }.textButton()
             }
-            if let note { Text(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
         }
         .cardStyle(padding: HandySpacing.s12)
         .accessibilityElement(children: .contain)
@@ -153,7 +153,7 @@ struct PhotoLandingRow: View {
                     CopyToast.shared.flash(L("Copied — paste it into any chat"))
                 } label: { Label(L("Copy"), systemImage: "doc.on.doc").frame(maxWidth: .infinity) }.secondaryButton()
             }
-            if let note { Text(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
         }
         .accessibilityIdentifier("photo-landing")
     }

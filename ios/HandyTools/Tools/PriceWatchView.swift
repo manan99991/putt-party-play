@@ -54,7 +54,7 @@ struct WatchCard: View {
                         note = L("Test sent — it arrives in 5 seconds. That's what you'll see when it crosses."); note = await NotifyCheck.report()
                     }
                 } label: { Label(L("Test run"), systemImage: "checkmark.seal").frame(maxWidth: .infinity) }.secondaryButton()
-                if let note { Text(note).font(HandyFont.caption).foregroundStyle(HandyColor.success) }
+                if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.success) }
             }
         }
         .cardStyle()

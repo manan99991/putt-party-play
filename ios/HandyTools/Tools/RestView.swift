@@ -80,7 +80,7 @@ struct RestView: View {
                 ForEach(player.layers) { layerRow($0) }
             }
             if let note = player.note {
-                Text(note).font(HandyFont.caption).foregroundStyle(.white.opacity(0.85)).fixedSize(horizontal: false, vertical: true)
+                Text(L(note)).font(HandyFont.caption).foregroundStyle(.white.opacity(0.85)).fixedSize(horizontal: false, vertical: true)
             }
             HStack(spacing: HandySpacing.s8) {
                 Image(systemName: "speaker.wave.1")

@@ -35,7 +35,7 @@ struct RecentlyDeletedContacts: View {
                     }.font(HandyFont.bodyStrong).accessibilityIdentifier("contacts-restore")
                 }.cardStyle(padding: HandySpacing.s12)
             }
-            if let note { Label(note, systemImage: "checkmark.seal.fill").font(HandyFont.caption).foregroundStyle(HandyColor.success) }
+            if let note { Label(L(note), systemImage: "checkmark.seal.fill").font(HandyFont.caption).foregroundStyle(HandyColor.success) }
         }
         .onAppear { bins = ContactsBin.bins() }
         .onReceive(NotificationCenter.default.publisher(for: .contactsBinChanged)) { _ in bins = ContactsBin.bins() }

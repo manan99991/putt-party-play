@@ -167,7 +167,7 @@ struct ThinkingToolView: View {
                         HStack { if working { BusySpinner().tint(.white) }; Label(L(working ? "Thinking…" : "Think it through"), systemImage: "sparkles") }.frame(maxWidth: .infinity)
                     }.primaryButton().disabled(working || trimmed.isEmpty || (tool.usesModel && overQuota))
                 }
-                if let errorText { Text(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+                if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
 
                 if !tasks.isEmpty { taskResult }
                 if !output.isEmpty { textResult }
@@ -216,7 +216,7 @@ struct ThinkingToolView: View {
                 }.padding(.vertical, 2)
                 if t.text != tasks.last?.text { Divider() }
             }
-            if !note.isEmpty { Text(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if !note.isEmpty { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             HStack(spacing: HandySpacing.s8) {
                 Button { Copier.copy(plainList); ClipStore.add(plainList) } label: { Label(L("Copy"), systemImage: "doc.on.doc").frame(maxWidth: .infinity) }.primaryButton()
                 ShareLink(item: plainList) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()
@@ -246,7 +246,7 @@ struct ThinkingToolView: View {
     private var textResult: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             Text(output).font(HandyFont.body).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
-            if !note.isEmpty { Text(note).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
+            if !note.isEmpty { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             HStack(spacing: HandySpacing.s8) {
                 Button { Copier.copy(output); ClipStore.add(output) } label: { Label(L("Copy"), systemImage: "doc.on.doc").frame(maxWidth: .infinity) }.primaryButton()
                 ShareLink(item: output) { Label(L("Share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.secondaryButton()

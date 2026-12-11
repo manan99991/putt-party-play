@@ -125,7 +125,7 @@ struct VideoView: View {
             }
 
             if let loadNote { ToolProgressBar(label: loadNote, showsTime: false) }
-            if let errorText { Text(errorText).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             if let result { resultCard(result) }
         }
         .onChange(of: pickedItem) { _, item in loadVideo(item) }
