@@ -1,0 +1,16 @@
+2026-12-11 17:12:27.239143+0000 HandyTools[28053:82646] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNMetadataProviderErrorDomain Code=9004 "No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit" UserInfo={NSLocalizedDescription=No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit}
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' passed (10.069 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (1.940 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.035 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (31.401 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (37.593 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (36.049 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (22.558 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.

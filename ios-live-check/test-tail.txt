@@ -1,40 +1,40 @@
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile VoiceNotesView.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/VoicePickerView.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile VoicePickerView.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/VorbisAudio.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile VorbisAudio.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/WarrantyView.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile WarrantyView.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/WeatherWear.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile WeatherWear.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/XLSXWriter.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile XLSXWriter.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/ZipMakerView.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile ZipMakerView.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ZipPrep.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile ZipPrep.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ZipWriter.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile ZipWriter.swift
-
-SwiftCompile normal arm64 /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/HandyTools.build/Debug-iphonesimulator/HandyTools.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile GeneratedAssetSymbols.swift
-
-SwiftCompile normal arm64 Compiling\ StickerMakerView.swift,\ StickerMotion.swift,\ StickerStudio.swift,\ StitchExtras.swift,\ StitchView.swift,\ Stitcher.swift,\ StoreManager.swift,\ StudioView.swift,\ SummaryActions.swift,\ SummaryEngine.swift,\ Synth.swift,\ TextFinish.swift,\ TextStudioView.swift,\ TextTidy.swift,\ TextTools.swift,\ Theme.swift,\ ThinkBoxView.swift,\ ThinkBrain.swift,\ ThinkNumbers.swift,\ ThinkingActions.swift,\ ThinkingContacts.swift,\ ThinkingEngine.swift,\ ThinkingMind.swift,\ ThinkingReminders.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/StickerMakerView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/StickerMotion.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/StickerStudio.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/StitchExtras.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/StitchView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Stitcher.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Store/StoreManager.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/StudioView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/SummaryActions.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SummaryEngine.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Synth.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/TextFinish.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/TextStudioView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/TextTidy.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/TextTools.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Theme.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/ThinkBoxView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ThinkBrain.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ThinkNumbers.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ThinkingActions.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ThinkingContacts.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ThinkingEngine.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ThinkingMind.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ThinkingReminders.swift (in target 'HandyTools' from project 'HandyTools')
+2026-12-11 17:12:48.953514+0000 HandyTools[28053:81277] [API] cannot add handler to 0 from 0 - dropping
+2026-12-11 17:12:48.953644+0000 HandyTools[28053:81277] [API] cannot add handler to 0 from 0 - dropping
+2026-12-11 17:12:48.975624+0000 HandyTools[28053:81277] [API] cannot add handler to 0 from 0 - dropping
+2026-12-11 17:12:48.975989+0000 HandyTools[28053:81277] [API] cannot add handler to 0 from 0 - dropping
+2026-12-11 17:12:48.987762+0000 HandyTools[28053:81277] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-11 17:12:49.028403+0000 HandyTools[28053:81277] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-11 17:12:49.076356+0000 HandyTools[28053:81277] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-11 17:12:49.108433+0000 HandyTools[28053:81277] [API] cannot add handler to 0 from 0 - dropping
+2026-12-11 17:12:49.108571+0000 HandyTools[28053:81277] [API] cannot add handler to 0 from 0 - dropping
+2026-12-11 17:12:49.117542+0000 HandyTools[28053:81277] [API] cannot add handler to 0 from 0 - dropping
+2026-12-11 17:12:49.117668+0000 HandyTools[28053:81277] [API] cannot add handler to 0 from 0 - dropping
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (1.940 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.035 seconds).
+Test Suite 'AlertOpensPageTests' passed at 2026-12-11 17:12:49.155.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 12.044 (12.057) seconds
+Test Suite 'Animate3DTests' started at 2026-12-11 17:12:49.156.
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
+2026-12-11 17:12:58.576905+0000 HandyTools[28053:82599] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-11 17:12:58.723676+0000 HandyTools[28053:82599] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|zoomPulse|8.9 s of video in 23.1 s
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (31.401 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
+2026-12-11 17:13:32.659496+0000 HandyTools[28053:83548] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-11 17:13:32.662749+0000 HandyTools[28053:83548] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|crossfade|10.1 s of video in 25.9 s
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (37.593 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
+2026-12-11 17:14:07.932263+0000 HandyTools[28053:82646] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-11 17:14:07.934952+0000 HandyTools[28053:82646] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|dust|11.2 s of video in 25.8 s
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (36.049 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
+2026-12-11 17:14:39.543605+0000 HandyTools[28053:89561] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-11 17:14:39.554049+0000 HandyTools[28053:89561] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|glitch|8.9 s of video in 17.1 s
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (22.558 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
+2026-12-11 17:15:03.693246+0000 HandyTools[28053:89957] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-11 17:15:03.695370+0000 HandyTools[28053:89957] [] (Fig) signalled err=-12900 at <>:2705
