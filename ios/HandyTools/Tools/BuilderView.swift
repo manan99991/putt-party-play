@@ -1389,6 +1389,32 @@ struct BuilderView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(PostTileGround(hex: sh.hex, icon: sh.icon))
             toolGrid(sh)
+            // 11 Dec, Manan's iPhone: a section showed its 9 tiles over an empty half page. Its ready-made helpers (one tap,
+            // done) fill it — what the section is for, ready to run.
+            let flows = HomeShelves.flows(sh.id)
+            if !flows.isEmpty {
+                SectionLabel(text: L("Ready-made, one tap"), icon: "bolt.fill").padding(.top, HandySpacing.s8)
+                VStack(spacing: 0) {
+                    ForEach(flows) { c in
+                        Button { running = c } label: {
+                            HStack(spacing: 10) {
+                                Image(systemName: c.steps.first?.block.icon ?? "bolt.fill").font(.system(size: 14, weight: .bold)).foregroundStyle(Color(hex: sh.hex))
+                                    .frame(width: 22).accessibilityHidden(true)
+                                VStack(alignment: .leading, spacing: 1) {
+                                    Text(L(c.name)).font(HandyFont.body).foregroundStyle(HandyColor.textPrimary).multilineTextAlignment(.leading)
+                                    if !c.about.isEmpty { Text(L(c.about)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).lineLimit(1) }
+                                }
+                                Spacer(minLength: 0)
+                                Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true)
+                            }
+                            .padding(.vertical, 10).contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain).accessibilityIdentifier("category-flow-\(c.id)")
+                        if c.id != flows.last?.id { Divider() }
+                    }
+                }
+                .cardStyle()
+            }
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("category-page-\(sh.id)")
