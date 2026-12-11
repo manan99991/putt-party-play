@@ -279,3 +279,8 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
   test passed" from the annotations, but the step that writes failures as annotations never ran. One unit test
   (SmartRunsTests, a stale expected wording) had failed, and it blocked the 1.2.68 TestFlight upload. Before saying
   anything passed, grep the live log (`ios-live-<part>/tests-so-far.txt`) for `failed` and `with [1-9] failure`.
+
+- Find My Phone (11 Dec) listens on the microphone in the background only after the person taps Turn on (UIBackgroundModes `audio`,
+  already declared for Rest), on-device, nothing recorded or kept, and stops after the time they pick (1, 4, 8 h or until stopped). Phone Guard
+  reads the accelerometer (no permission needed) and battery state, and uses Face ID / the passcode (LocalAuthentication) to stop its alarm.
+  The Face ID usage string, the reviewer notes and the listing all say so. Never market it as working when Tenzy is closed: iOS stops it.
