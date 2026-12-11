@@ -67,6 +67,10 @@ struct ForYouCards: View {
     private func act(_ c: ForYou.Card) {
         switch c.action {
         case .open(let tool):
+            // An autorun offer opens on that autorun ("autorun-weekFilm" → the week film's card).
+            if tool == "smartruns", c.id.hasPrefix("autorun-"), let k = SmartRuns.Kind(rawValue: String(c.id.dropFirst("autorun-".count))) {
+                SmartRunsView.showKind = k
+            }
             NotificationCenter.default.post(name: .openTool, object: tool, userInfo: ["from": "builder"])
         case .directions(let lat, let lng):
             if let u = URL(string: String(format: "https://maps.apple.com/?daddr=%.6f,%.6f&dirflg=w", lat, lng)) { UIApplication.shared.open(u) }

@@ -14,6 +14,9 @@ struct SmartRunsView: View {
     /// An autorun to switch on as soon as this opens — set when "Build a helper" hands over a request that an
     /// autorun already does (5 Dec, Manan: "every 24 hours scan my photos for receipts into today's expense sheet").
     @MainActor static var switchOn: SmartRuns.Kind?
+    /// The autorun to scroll to on opening (a Home "Set it up" card names it; 11 Dec on Manan's iPhone it opened on
+    /// receipts at the top, with the week film far below).
+    @MainActor static var showKind: SmartRuns.Kind?
     @ObservedObject private var store = SmartRunStore.shared
     @Environment(\.dismiss) private var dismiss
     @State private var pickingFolder = false
@@ -29,6 +32,7 @@ struct SmartRunsView: View {
     @State private var seeded = false   // UI tests: the test media is in the library
 
     var body: some View {
+        ScrollViewReader { reader in
         ScrollView {
             VStack(alignment: .leading, spacing: HandySpacing.s16) {
                 HStack {
@@ -55,7 +59,7 @@ struct SmartRunsView: View {
                     let kinds = SmartRunStore.built.filter { $0.section == sec }
                     if !kinds.isEmpty {
                         Text(L(sec.rawValue)).font(HandyFont.cardTitle).padding(.top, HandySpacing.s8).accessibilityAddTraits(.isHeader)
-                        ForEach(kinds) { k in card(k) }
+                        ForEach(kinds) { k in card(k).id("autorun-\(k.rawValue)") }
                     }
                 }
                 NavigationLink(value: "myreminders") {
@@ -69,6 +73,14 @@ struct SmartRunsView: View {
         .background(TenzyBackdrop())
         .toolbar(.hidden, for: .navigationBar)
         .accessibilityIdentifier("smartruns")
+        .task {
+            if let k = Self.showKind {
+                Self.showKind = nil
+                try? await Task.sleep(nanoseconds: 350_000_000)
+                withAnimation { reader.scrollTo("autorun-\(k.rawValue)", anchor: .top) }
+            }
+        }
+        }
         .task {
             if let k = Self.switchOn { Self.switchOn = nil; if !store.plan(k).on { await turn(k, on: true) } }
             if Launch.uitest, Launch.args.contains("-seedreceipt") { await Self.seedReceipt() }
