@@ -63,6 +63,17 @@ enum AutomationGroups {
     }
 }
 
+/// Everything switched on, counted the same way on Home and in My stuff (10 Dec, on Manan's iPhone: My stuff said
+/// "4 autoruns on" while Home's "Working quietly for you" said Off — Home counted only the smart autoruns).
+enum AutorunCount {
+    @MainActor static func now() async -> Int {
+        let pending = await UNUserNotificationCenter.current().pendingNotificationRequests()
+        let keys = Set(pending.filter { !AutomationGroups.isOneOff($0.identifier) }
+            .map { AutomationGroups.group(id: $0.identifier, open: $0.content.userInfo["open"] as? String).key })
+        return keys.count + AlertStore.load().filter(\.on).count + SmartRunStore.shared.plans.values.filter(\.on).count
+    }
+}
+
 struct AutomationsView: View {
     /// Shown as the My stuff tab: its own header with Settings, My tools and History above the reminders.
     var tab = false
@@ -142,7 +153,7 @@ struct AutomationsView: View {
     /// the sheets they add to.
     private var tabHeader: some View {
         let toolCount = ChainStore.load().count
-        let onCount = rows.count + rules.filter(\.on).count
+        let onCount = rows.count + rules.filter(\.on).count + SmartRunStore.shared.plans.values.filter(\.on).count
         let made = RunHistory.all().count
         return VStack(alignment: .leading, spacing: HandySpacing.s16) {
             // The tab's hero, in Tenzy's colours, with what you have at a glance inside it. A row of zeros greets a new

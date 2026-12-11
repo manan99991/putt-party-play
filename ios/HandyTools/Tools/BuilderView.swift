@@ -471,6 +471,7 @@ struct BuilderView: View {
     /// What the matches are worked out from: the typed words once typing pauses (10 Dec, on Manan's iPhone: ranking
     /// every tool on each key press made a fast typist's letters go missing — "next friday" came out "next frid").
     @State private var askSettled = ""
+    @State private var autorunsOn = 0
     /// The ask box's mic: say what you want instead of typing it (on the phone only).
     @StateObject private var askVoice = SpeechStream()
     /// 5 Dec (Home froze in every test group, stack in sayField → canDictate): this made a speech recogniser, a slow
@@ -1046,7 +1047,8 @@ struct BuilderView: View {
             // For you now: what today needs from Tenzy (one card, so Home still fits one screen).
             if !shownCards.isEmpty { ForYouCards(cards: Array(shownCards.prefix(1))) { Task { await loadForYou() } } }
             tryRow(k, count: compact ? (shownCards.isEmpty ? 2 : 1) : (shownCards.isEmpty ? 3 : 2))
-            NavigationLink(value: "smartruns") { QuietCard(running: SmartRunStore.shared.plans.values.filter(\.on).count) }
+            NavigationLink(value: "smartruns") { QuietCard(running: autorunsOn) }
+                .task { autorunsOn = await AutorunCount.now() }
                 .buttonStyle(.plain).accessibilityIdentifier("home-autoruns")
         }
     }
