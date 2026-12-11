@@ -64,13 +64,22 @@ enum SmartVoice {
     static func remember(folder url: URL) -> Bool {
         let ok = url.startAccessingSecurityScopedResource()
         defer { if ok { url.stopAccessingSecurityScopedResource() } }
+        if let dir = (try? url.resourceValues(forKeys: [.isDirectoryKey]))?.isDirectory, !dir { return false }
         guard let d = try? url.bookmarkData(options: [], includingResourceValuesForKeys: nil, relativeTo: nil) else { return false }
         AppGroup.defaults.set(d, forKey: folderKey); return true
     }
     static var folder: URL? {
         guard let d = AppGroup.defaults.data(forKey: folderKey) else { return nil }
         var stale = false
-        return try? URL(resolvingBookmarkData: d, options: [], relativeTo: nil, bookmarkDataIsStale: &stale)
+        guard let u = try? URL(resolvingBookmarkData: d, options: [], relativeTo: nil, bookmarkDataIsStale: &stale) else { return nil }
+        // 11 Dec, Manan's iPhone: the card read "Memos from Matt-renita-cat.mp3" — the saved place pointed at a file, not
+        // a folder. A file is no place to watch: it's forgotten and the person is asked for the folder again.
+        let ok = u.startAccessingSecurityScopedResource()
+        defer { if ok { u.stopAccessingSecurityScopedResource() } }
+        if let dir = (try? u.resourceValues(forKeys: [.isDirectoryKey]))?.isDirectory, !dir {
+            AppGroup.defaults.removeObject(forKey: folderKey); return nil
+        }
+        return u
     }
 
     /// Writes up the memos saved in the window. `done`: memos already written up.
