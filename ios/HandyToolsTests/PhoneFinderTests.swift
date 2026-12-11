@@ -119,3 +119,24 @@ final class PhoneGuardTests: XCTestCase {
         XCTAssertTrue(PhoneFinder.moved(baseline: flat, now: (0, -1, 0)), "stood up")
     }
 }
+
+/// The "If found, please call" Lock Screen picture: the screen's own size, the words drawn on it.
+final class LostScreenTests: XCTestCase {
+    func testThePictureIsTheScreensSizeWithTheCardOnIt() {
+        let size = CGSize(width: 390, height: 844)
+        let img = LostScreen.render(phone: "(555) 010-2234", note: "Reward offered", photo: nil, size: size, scale: 1)
+        XCTAssertEqual(img.size, size)
+        guard let cg = img.cgImage, let data = cg.dataProvider?.data, let p = CFDataGetBytePtr(data) else { return XCTFail("no pixels") }
+        let bpr = cg.bytesPerRow, bpp = cg.bitsPerPixel / 8
+        // Count near-white pixels inside the card: the number is drawn in white there and nowhere else.
+        var white = 0
+        for y in Int(844 * 0.58)..<Int(844 * 0.75) { for x in 30..<360 {
+            let o = y * bpr + x * bpp
+            if p[o] > 230 && p[o + 1] > 230 && p[o + 2] > 230 { white += 1 }
+        } }
+        XCTAssertGreaterThan(white, 400, "the number is on the card")
+        var whiteTop = 0
+        for y in 40..<200 { for x in 30..<360 { let o = y * bpr + x * bpp; if p[o] > 230 && p[o + 1] > 230 && p[o + 2] > 230 { whiteTop += 1 } } }
+        XCTAssertEqual(whiteTop, 0, "nothing under the clock")
+    }
+}

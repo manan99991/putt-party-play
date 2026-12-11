@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 
 /// Find My Phone (11 Dec, Manan: "people lose their phones all the time — clap and it rings"). Two listeners that run on
 /// the microphone's raw samples, on the phone, nothing recorded or kept:
@@ -152,6 +153,42 @@ enum PhoneFinder {
             }
             pending.removeFirst(start)
             return heard
+        }
+    }
+}
+
+/// "If found, please call…" (11 Dec): a Lock Screen picture with a number to call, so whoever finds the phone can
+/// reach its owner without unlocking it. iOS doesn't let an app set the wallpaper, so Tenzy makes the picture at
+/// the screen's own size, saves it, and shows the three taps to set it. The words sit in the lower middle, below the
+/// clock and above the Flashlight and Camera buttons.
+enum LostScreen {
+    static func render(phone: String, note: String, photo: UIImage?, size: CGSize, scale: CGFloat = 1) -> UIImage {
+        let f = UIGraphicsImageRendererFormat(); f.scale = scale; f.opaque = true
+        return UIGraphicsImageRenderer(size: size, format: f).image { ctx in
+            if let photo, photo.size.width > 0, photo.size.height > 0 {
+                let s = max(size.width / photo.size.width, size.height / photo.size.height)
+                let w = photo.size.width * s, h = photo.size.height * s
+                photo.draw(in: CGRect(x: (size.width - w) / 2, y: (size.height - h) / 2, width: w, height: h))
+            } else {
+                let colors = [UIColor(red: 0.29, green: 0.20, blue: 0.85, alpha: 1).cgColor, UIColor(red: 0.08, green: 0.06, blue: 0.22, alpha: 1).cgColor] as CFArray
+                if let g = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors, locations: [0, 1]) {
+                    ctx.cgContext.drawLinearGradient(g, start: .zero, end: CGPoint(x: size.width * 0.4, y: size.height), options: [])
+                }
+            }
+            // The card: rounded, dark glass, in the lower middle.
+            let w = size.width * 0.84, h = size.height * 0.17
+            let card = CGRect(x: (size.width - w) / 2, y: size.height * 0.58, width: w, height: h)
+            UIColor.black.withAlphaComponent(0.55).setFill()
+            UIBezierPath(roundedRect: card, cornerRadius: size.width * 0.06).fill()
+            let center = NSMutableParagraphStyle(); center.alignment = .center
+            func draw(_ s: String, _ size: CGFloat, _ weight: UIFont.Weight, _ y: CGFloat) {
+                let a: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: size, weight: weight), .foregroundColor: UIColor.white, .paragraphStyle: center]
+                (s as NSString).draw(in: CGRect(x: card.minX + 12, y: y, width: card.width - 24, height: size * 1.4), withAttributes: a)
+            }
+            let u = size.width / 100
+            draw(L("If found, please call"), u * 5.2, .semibold, card.minY + h * 0.16)
+            draw(phone, u * 8.6, .bold, card.minY + h * 0.38)
+            if !note.isEmpty { draw(note, u * 4.4, .regular, card.minY + h * 0.70) }
         }
     }
 }

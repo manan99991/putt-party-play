@@ -4,6 +4,8 @@ import AudioToolbox
 import UserNotifications
 import CoreMotion
 import LocalAuthentication
+import PhotosUI
+import Photos
 
 /// The detectors live on the audio thread only; this box lets the @Sendable tap own them.
 private final class EarBox: @unchecked Sendable {
@@ -251,6 +253,7 @@ final class FindPhone: ObservableObject {
 
 struct FindPhoneView: View {
     @ObservedObject private var find = FindPhone.shared
+    @State private var lostScreen = false
     private let hourChoices: [(Int, String)] = [(1, "1 hour"), (4, "4 hours"), (8, "8 hours"), (0, "Until I stop it")]
 
     var body: some View {
@@ -269,9 +272,21 @@ struct FindPhoneView: View {
             }
             settingsCard
             testCard
+            Button { lostScreen = true } label: {
+                HStack(spacing: 10) {
+                    Image(systemName: "lock.iphone").font(.system(size: 22, weight: .semibold)).foregroundStyle(HandyColor.accent)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(L("Make an “If found, call…” Lock Screen")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
+                        Text(L("Whoever finds your phone can call you without unlocking it.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").font(.caption).foregroundStyle(HandyColor.textSecondary)
+                }.cardStyle(padding: HandySpacing.s12)
+            }.buttonStyle(.plain).accessibilityIdentifier("findphone-lostscreen")
             Text(L("Heard on your phone only — nothing is recorded or sent. While it listens you'll see the orange microphone dot. It keeps listening with the screen locked, but not if you swipe Tenzy away. Listening uses some battery; it stops by itself after the time you pick."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
         }
+        .sheet(isPresented: $lostScreen) { LostScreenSheet() }
     }
 
     private var statusCard: some View {
@@ -359,5 +374,64 @@ struct FindPhoneView: View {
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             }
         }.cardStyle()
+    }
+}
+
+/// Makes the "If found, please call…" Lock Screen picture, saves it, and shows the three taps to set it.
+struct LostScreenSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    @AppStorage("lost.phone") private var phone = ""
+    @AppStorage("lost.note") private var note = ""
+    @State private var pick: PhotosPickerItem?
+    @State private var photo: UIImage?
+    @State private var saved = false
+    @State private var failed = false
+
+    private var image: UIImage {
+        let b = UIScreen.main.bounds.size
+        return LostScreen.render(phone: phone.isEmpty ? "(555) 010‑0000" : phone, note: note, photo: photo, size: b, scale: UIScreen.main.scale)
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: HandySpacing.s12) {
+                    TextField(L("A number to call (a friend's or your partner's)"), text: $phone).keyboardType(.phonePad)
+                        .padding(10).background(RoundedRectangle(cornerRadius: HandyRadius.input).fill(HandyColor.accent.opacity(0.08)))
+                    TextField(L("Optional line, like “Reward offered”"), text: $note)
+                        .padding(10).background(RoundedRectangle(cornerRadius: HandyRadius.input).fill(HandyColor.accent.opacity(0.08)))
+                    PhotosPicker(selection: $pick, matching: .images) { Label(L(photo == nil ? "Use one of your photos behind it" : "Choose another photo"), systemImage: "photo") }.secondaryButton()
+                    Image(uiImage: image).resizable().scaledToFit().frame(maxHeight: 380).frame(maxWidth: .infinity)
+                        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous)).shadow(radius: 6)
+                    Button { save() } label: { Label(L(saved ? "Saved to Photos" : "Save to Photos"), systemImage: saved ? "checkmark" : "square.and.arrow.down").frame(maxWidth: .infinity) }
+                        .primaryButton().disabled(phone.filter(\.isNumber).count < 6 || saved)
+                    if failed { Text(L("Tenzy couldn't save to Photos. Allow it in Settings › Tenzy › Photos.")).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+                    if saved {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(L("Now set it as your Lock Screen:")).font(HandyFont.bodyStrong)
+                            Text("1. " + L("Open Photos and tap the new picture.")).font(HandyFont.body)
+                            Text("2. " + L("Tap Share, then Use as Wallpaper.")).font(HandyFont.body)
+                            Text("3. " + L("Tap Add, then Set as Wallpaper Pair.")).font(HandyFont.body)
+                            Button(L("Open Photos")) { if let u = URL(string: "photos-redirect://") { UIApplication.shared.open(u) } }.secondaryButton()
+                        }.cardStyle()
+                    }
+                }.padding(HandySpacing.gutter)
+            }
+            .navigationTitle(L("If found, call…")).navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Close")) { dismiss() } } }
+            .onChange(of: pick) { _, it in Task { if let d = await it?.loadData() { photo = UIImage(data: d) }; saved = false } }
+            .onChange(of: phone) { _, _ in saved = false }
+            .onChange(of: note) { _, _ in saved = false }
+        }
+    }
+
+    private func save() {
+        let img = image
+        Task {
+            do {
+                try await PHPhotoLibrary.shared().performChanges { PHAssetChangeRequest.creationRequestForAsset(from: img) }
+                saved = true; failed = false
+            } catch { failed = true }
+        }
     }
 }
