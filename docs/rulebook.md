@@ -284,3 +284,7 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
   already declared for Rest), on-device, nothing recorded or kept, and stops after the time they pick (1, 4, 8 h or until stopped). Phone Guard
   reads the accelerometer (no permission needed) and battery state, and uses Face ID / the passcode (LocalAuthentication) to stop its alarm.
   The Face ID usage string, the reviewer notes and the listing all say so. Never market it as working when Tenzy is closed: iOS stops it.
+- Swift type-check timeouts (11 Dec, HomeInventory.totals): a one-line `.map { (tuple) }.sorted { a == b ? x : y }`, nested ternaries
+  inside string interpolation, or `dict[k, default: (0, 0)].0 += …` can make the compiler give up ("unable to type-check this expression
+  in reasonable time"), and the whole check fails with 0 tests run. We can't compile off the Mac, so write these as plain loops,
+  `if/else` and explicitly typed `let`s from the start, one step per line.
