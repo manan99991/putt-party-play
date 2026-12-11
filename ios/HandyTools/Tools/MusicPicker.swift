@@ -18,7 +18,8 @@ struct MusicPickerSheet: View {
     @State private var search = ""
     @State private var browsing = false
     @State private var playing: String?
-    @State private var player = AVPlayer()
+    @StateObject private var playerHold = PlayerHold()
+    private var player: AVPlayer { get { playerHold.player } nonmutating set { playerHold.player = newValue } }
     @State private var problem: String?
 
     var body: some View {

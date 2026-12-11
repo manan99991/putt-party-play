@@ -351,7 +351,8 @@ private struct ResultTile: View {
 /// A plain player sheet that autoplays the converted clip so the user can check it before sharing.
 private struct VideoPlayerSheet: View {
     let url: URL
-    @State private var player = AVPlayer()
+    @StateObject private var playerHold = PlayerHold()
+    private var player: AVPlayer { get { playerHold.player } nonmutating set { playerHold.player = newValue } }
     @Environment(\.dismiss) private var dismiss
     var body: some View {
         VideoPlayer(player: player)

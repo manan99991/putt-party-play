@@ -90,7 +90,8 @@ private struct ViewerPage: View {
     let item: ViewerItem
     let active: Bool
     @State private var image: UIImage?
-    @State private var player = AVPlayer()
+    @StateObject private var playerHold = PlayerHold()
+    private var player: AVPlayer { get { playerHold.player } nonmutating set { playerHold.player = newValue } }
 
     var body: some View {
         Group {

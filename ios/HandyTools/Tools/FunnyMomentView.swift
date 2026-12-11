@@ -17,7 +17,8 @@ struct FunnyMomentView: View {
     @State private var working = false
     @State private var progress = 0.0
     @State private var result: URL?
-    @State private var player = AVPlayer()
+    @StateObject private var playerHold = PlayerHold()
+    private var player: AVPlayer { get { playerHold.player } nonmutating set { playerHold.player = newValue } }
     @State private var errorText: String?
     @State private var runTask: Task<Void, Never>?
     /// The frame at the moment, so the slider shows what it lands on.

@@ -100,7 +100,8 @@ struct ResultPreview: View {
 struct MediaPlayerSheet: View {
     let url: URL
     @Environment(\.dismiss) private var dismiss
-    @State private var player = AVPlayer()
+    @StateObject private var playerHold = PlayerHold()
+    private var player: AVPlayer { get { playerHold.player } nonmutating set { playerHold.player = newValue } }
     var body: some View {
         VideoPlayer(player: player)
             .ignoresSafeArea()
@@ -115,4 +116,12 @@ struct MediaPlayerSheet: View {
             .onAppear { player.replaceCurrentItem(with: AVPlayerItem(url: url)); player.play() }
             .onDisappear { player.pause() }
     }
+}
+
+
+/// Holds a view's AVPlayer. `@State var p = AVPlayer()` builds a new AVPlayer every time the parent redraws (SwiftUI runs
+/// a @State initial value on each view init and throws the extra away); 11 Dec hangwatch caught Home's parent at 79%
+/// of the main thread doing just that. @StateObject builds it once per screen.
+final class PlayerHold: ObservableObject {
+    @Published var player = AVPlayer()
 }

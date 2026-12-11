@@ -60,10 +60,12 @@ struct CelebrateView: View {
     @State private var caption = Celebrate.Caption(text: "")
     @State private var showWords = false
     @State private var typed = ""
-    @State private var player = AVPlayer()
+    @StateObject private var playerHold = PlayerHold()
+    private var player: AVPlayer { get { playerHold.player } nonmutating set { playerHold.player = newValue } }
     /// The next preview is made ready here, off screen, and swapped in the moment it can play — so changing an effect
     /// never shows a black or frozen box in between (Manan's recording, 30 Nov).
-    @State private var standby = AVPlayer()
+    @StateObject private var standbyHold = PlayerHold()
+    private var standby: AVPlayer { get { standbyHold.player } nonmutating set { standbyHold.player = newValue } }
     /// The preview's sound: on, and it stays the way you set it when you try another effect.
     @State private var soundOn = true
     @State private var poster: CGImage?

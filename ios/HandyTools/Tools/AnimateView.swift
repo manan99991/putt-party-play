@@ -17,7 +17,8 @@ struct AnimateView: View {
     @State private var stillImage: UIImage?
     @State private var previewing = false
     @State private var previewTask: Task<Void, Never>?
-    @State private var player = AVPlayer()
+    @StateObject private var playerHold = PlayerHold()
+    private var player: AVPlayer { get { playerHold.player } nonmutating set { playerHold.player = newValue } }
     @State private var progress: Double = 0
     @State private var working = false
     @State private var resultURL: URL?
@@ -34,7 +35,8 @@ struct AnimateView: View {
     @State private var music: MusicTrack.Pick?
     @State private var pickingMusic = false
     @State private var readingSong = false
-    @State private var musicPlayer = AVPlayer()
+    @StateObject private var musicPlayerHold = PlayerHold()
+    private var musicPlayer: AVPlayer { get { musicPlayerHold.player } nonmutating set { musicPlayerHold.player = newValue } }
     @State private var note: String?
     @State private var stage = ""
 
