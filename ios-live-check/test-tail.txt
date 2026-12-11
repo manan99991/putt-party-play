@@ -1,40 +1,40 @@
-Test Suite 'DeletedNoteTests' started at 2026-12-11 17:25:19.498.
-Test Case '-[HandyToolsTests.DeletedNoteTests testSnoozeLastsAMonth]' started.
-Test Case '-[HandyToolsTests.DeletedNoteTests testSnoozeLastsAMonth]' passed (0.003 seconds).
-Test Suite 'DeletedNoteTests' passed at 2026-12-11 17:25:19.502.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
-Test Suite 'DriveDayTests' started at 2026-12-11 17:25:19.503.
-Test Case '-[HandyToolsTests.DriveDayTests testOnlyTodaysDrivesAreCalledToday]' started.
-Test Case '-[HandyToolsTests.DriveDayTests testOnlyTodaysDrivesAreCalledToday]' passed (0.008 seconds).
-Test Case '-[HandyToolsTests.DriveDayTests testYesterdaysDrivesAreNotCalledToday]' started.
-Test Case '-[HandyToolsTests.DriveDayTests testYesterdaysDrivesAreNotCalledToday]' passed (0.010 seconds).
-Test Suite 'DriveDayTests' passed at 2026-12-11 17:25:20.090.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.018 (0.588) seconds
-Test Suite 'EmptyCutoutTests' started at 2026-12-11 17:25:20.091.
-Test Case '-[HandyToolsTests.EmptyCutoutTests testAnEmptyCutoutCountsAsNothing]' started.
-Test Case '-[HandyToolsTests.EmptyCutoutTests testAnEmptyCutoutCountsAsNothing]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.EmptyCutoutTests testASubjectCountsAsThere]' started.
-Test Case '-[HandyToolsTests.EmptyCutoutTests testASubjectCountsAsThere]' passed (0.001 seconds).
-Test Suite 'EmptyCutoutTests' passed at 2026-12-11 17:25:20.101.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.007 (0.010) seconds
-Test Suite 'EngineTests' started at 2026-12-11 17:25:20.101.
-Test Case '-[HandyToolsTests.EngineTests testAChangingClockDoesntHideTheRepeatedHeader]' started.
-2026-12-11 17:25:21.997724+0000 HandyTools[28053:136268] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 17:25:22.244022+0000 HandyTools[28053:143924] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 17:25:22.354485+0000 HandyTools[28053:136268] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.EngineTests testAChangingClockDoesntHideTheRepeatedHeader]' passed (1.596 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAnimateLooksAndPrintableFlipbook]' started.
-2026-12-11 17:25:23.614544+0000 HandyTools[28053:143924] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 17:25:23.968729+0000 HandyTools[28053:143921] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 17:25:24.785455+0000 HandyTools[28053:143921] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 17:25:24.851937+0000 HandyTools[28053:141151] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 17:25:24.961627+0000 HandyTools[28053:143924] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 17:25:25.026879+0000 HandyTools[28053:143924] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 17:25:25.084655+0000 HandyTools[28053:141151] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 17:25:25.148031+0000 HandyTools[28053:141151] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 17:25:25.431391+0000 HandyTools[28053:141151] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 17:25:25.571478+0000 HandyTools[28053:141151] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 17:25:25.834083+0000 HandyTools[28053:143924] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 17:25:26.189150+0000 HandyTools[28053:143921] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 17:25:26.620114+0000 HandyTools[28053:143921] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-11 17:25:26.730257+0000 HandyTools[28053:143921] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.ReadyNowTests testTypingANeedFindsTheReadyMadeToolAndTheTool]' started.
+Test Case '-[HandyToolsTests.ReadyNowTests testTypingANeedFindsTheReadyMadeToolAndTheTool]' passed (0.074 seconds).
+Test Suite 'ReadyNowTests' passed at 2026-12-11 17:35:39.227.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.111 (0.114) seconds
+Test Suite 'RealInputCoverageTests' started at 2026-12-11 17:35:39.227.
+Test Case '-[HandyToolsTests.RealInputCoverageTests testRealInputTestListsEveryReadyMadeFlow]' started.
+Test Case '-[HandyToolsTests.RealInputCoverageTests testRealInputTestListsEveryReadyMadeFlow]' passed (0.028 seconds).
+Test Suite 'RealInputCoverageTests' passed at 2026-12-11 17:35:39.256.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.028 (0.029) seconds
+Test Suite 'RealPeopleTests' started at 2026-12-11 17:35:39.256.
+Test Case '-[HandyToolsTests.RealPeopleTests testAFaceOnAStatueLosesTheEffectAndTheChildKeepsIt]' started.
+Test Case '-[HandyToolsTests.RealPeopleTests testAFaceOnAStatueLosesTheEffectAndTheChildKeepsIt]' passed (0.292 seconds).
+Test Case '-[HandyToolsTests.RealPeopleTests testAPersonAndAStatueNeitherOnPersonDropsBoth]' started.
+Test Case '-[HandyToolsTests.RealPeopleTests testAPersonAndAStatueNeitherOnPersonDropsBoth]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.RealPeopleTests testNoPersonInThePictureLeavesTheFacesAlone]' started.
+Test Case '-[HandyToolsTests.RealPeopleTests testNoPersonInThePictureLeavesTheFacesAlone]' passed (0.034 seconds).
+Test Suite 'RealPeopleTests' passed at 2026-12-11 17:35:39.591.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.332 (0.335) seconds
+Test Suite 'RealPhotoAccuracyTests' started at 2026-12-11 17:35:39.591.
+Test Case '-[HandyToolsTests.RealPhotoAccuracyTests testReceiptsReadLikeTheOfficialAnswers]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/RealPhotoAccuracyTests.swift:41: -[HandyToolsTests.RealPhotoAccuracyTests testReceiptsReadLikeTheOfficialAnswers] : Test skipped - REAL_PHOTOS not set — runs in the accuracy job
+Test Case '-[HandyToolsTests.RealPhotoAccuracyTests testReceiptsReadLikeTheOfficialAnswers]' skipped (0.005 seconds).
+Test Suite 'RealPhotoAccuracyTests' passed at 2026-12-11 17:35:39.597.
+	 Executed 1 test, with 1 test skipped and 0 failures (0 unexpected) in 0.005 (0.006) seconds
+Test Suite 'ReceiptAITests' started at 2026-12-11 17:35:39.597.
+Test Case '-[HandyToolsTests.ReceiptAITests testGroundedModelTotalWins]' started.
+Test Case '-[HandyToolsTests.ReceiptAITests testGroundedModelTotalWins]' passed (0.064 seconds).
+Test Case '-[HandyToolsTests.ReceiptAITests testInventedAmountIsIgnored]' started.
+Test Case '-[HandyToolsTests.ReceiptAITests testInventedAmountIsIgnored]' passed (0.024 seconds).
+Test Case '-[HandyToolsTests.ReceiptAITests testInventedItemsAreIgnored]' started.
+Test Case '-[HandyToolsTests.ReceiptAITests testInventedItemsAreIgnored]' passed (0.015 seconds).
+Test Suite 'ReceiptAITests' passed at 2026-12-11 17:35:39.731.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.104 (0.134) seconds
+Test Suite 'ReceiptDateOCRTests' started at 2026-12-11 17:35:39.731.
+Test Case '-[HandyToolsTests.ReceiptDateOCRTests testDateWithALookAlikeLetterIsStillRead]' started.
+Test Case '-[HandyToolsTests.ReceiptDateOCRTests testDateWithALookAlikeLetterIsStillRead]' passed (0.035 seconds).
+Test Suite 'ReceiptDateOCRTests' passed at 2026-12-11 17:35:39.768.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.035 (0.036) seconds
+Test Suite 'RedactProofTests' started at 2026-12-11 17:35:39.768.
+Test Case '-[HandyToolsTests.RedactProofTests testFindsTheAccountNumberAndProvesItIsGone]' started.
