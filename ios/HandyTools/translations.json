@@ -67068,5 +67068,685 @@
   "ja": "ページをめくっています…",
   "pt": "Virando as páginas…",
   "zh": "正在翻页……"
+ },
+ "A flipbook needs at least two photos.": {
+  "de": "Ein Daumenkino braucht mindestens zwei Fotos.",
+  "es": "Un flipbook necesita al menos dos fotos.",
+  "fr": "Un flipbook demande au moins deux photos.",
+  "hi": "फ़्लिपबुक के लिए कम से कम दो फ़ोटो चाहिए।",
+  "it": "Un flipbook richiede almeno due foto.",
+  "ja": "パラパラ漫画には写真が2枚以上必要です。",
+  "pt": "Um flipbook precisa de pelo menos duas fotos.",
+  "zh": "翻页书至少需要两张照片。"
+ },
+ "There was no link to open. The result is shown below to copy.": {
+  "de": "Es gab keinen Link zum Öffnen. Das Ergebnis steht unten zum Kopieren.",
+  "es": "No había ningún enlace que abrir. El resultado está abajo para copiarlo.",
+  "fr": "Il n'y avait aucun lien à ouvrir. Le résultat est ci-dessous à copier.",
+  "hi": "खोलने के लिए कोई लिंक नहीं था। नतीजा नीचे कॉपी करने के लिए है।",
+  "it": "Non c'era nessun link da aprire. Il risultato è qui sotto da copiare.",
+  "ja": "開くリンクはありませんでした。結果は下でコピーできます。",
+  "pt": "Não havia link para abrir. O resultado está abaixo para copiar.",
+  "zh": "没有可打开的链接，结果在下方可复制。"
+ },
+ "Those photos didn't load. If they're large iCloud photos, open them once in Photos, then pick again.": {
+  "de": "Die Fotos wurden nicht geladen. Sind es große iCloud-Fotos, öffne sie einmal in Fotos und wähle sie erneut.",
+  "es": "Las fotos no se cargaron. Si son fotos grandes de iCloud, ábrelas una vez en Fotos y vuelve a elegirlas.",
+  "fr": "Les photos ne se sont pas chargées. Si ce sont de grosses photos iCloud, ouvrez-les une fois dans Photos, puis choisissez-les à nouveau.",
+  "hi": "फ़ोटो लोड नहीं हुईं। अगर ये बड़ी iCloud फ़ोटो हैं, तो इन्हें एक बार Photos में खोलें, फिर दोबारा चुनें।",
+  "it": "Le foto non si sono caricate. Se sono foto iCloud grandi, aprile una volta in Foto, poi sceglile di nuovo.",
+  "ja": "写真を読み込めませんでした。大きなiCloudの写真なら、写真アプリで一度開いてから選び直してください。",
+  "pt": "As fotos não carregaram. Se forem fotos grandes do iCloud, abra uma vez no Fotos e escolha de novo.",
+  "zh": "照片未能加载。如果是较大的 iCloud 照片，请先在“照片”中打开一次，再重新选择。"
+ },
+ "Hiding faces and personal text…": {
+  "de": "Gesichter und persönlicher Text werden verdeckt …",
+  "es": "Ocultando caras y texto personal…",
+  "fr": "Masquage des visages et du texte personnel…",
+  "hi": "चेहरे और निजी टेक्स्ट छिपाए जा रहे हैं…",
+  "it": "Nascondo volti e testo personale…",
+  "ja": "顔と個人情報を隠しています…",
+  "pt": "Ocultando rostos e texto pessoal…",
+  "zh": "正在遮挡人脸和个人信息……"
+ },
+ "Couldn't cover them on this photo. Try the Hide faces tool for more control.": {
+  "de": "Auf diesem Foto ließ sich nichts verdecken. Versuch das Werkzeug „Gesichter verbergen“ für mehr Kontrolle.",
+  "es": "No se pudieron tapar en esta foto. Prueba la herramienta Ocultar caras para más control.",
+  "fr": "Impossible de les masquer sur cette photo. Essayez l'outil Masquer les visages pour plus de contrôle.",
+  "hi": "इस फ़ोटो पर उन्हें ढका नहीं जा सका। ज़्यादा नियंत्रण के लिए 'चेहरे छिपाएँ' टूल आज़माएँ।",
+  "it": "Impossibile coprirli in questa foto. Prova lo strumento Nascondi volti per più controllo.",
+  "ja": "この写真では隠せませんでした。細かく操作できる「顔を隠す」ツールを試してください。",
+  "pt": "Não foi possível cobri-los nesta foto. Tente a ferramenta Ocultar rostos para mais controle.",
+  "zh": "无法在这张照片上遮挡。试试“隐藏人脸”工具，可更精细地控制。"
+ },
+ "Sample video couldn't be made.": {
+  "de": "Das Beispielvideo ließ sich nicht erstellen.",
+  "es": "No se pudo crear el vídeo de ejemplo.",
+  "fr": "Impossible de créer la vidéo d'exemple.",
+  "hi": "नमूना वीडियो नहीं बन सका।",
+  "it": "Impossibile creare il video di esempio.",
+  "ja": "サンプル動画を作れませんでした。",
+  "pt": "Não foi possível criar o vídeo de exemplo.",
+  "zh": "无法生成示例视频。"
+ },
+ "Transcribing on your phone… about as long as the recording. It never leaves your phone.": {
+  "de": "Wird auf deinem Telefon transkribiert … etwa so lang wie die Aufnahme. Es verlässt dein Telefon nie.",
+  "es": "Transcribiendo en tu teléfono… tarda más o menos lo que dura la grabación. Nunca sale de tu teléfono.",
+  "fr": "Transcription sur votre téléphone… environ la durée de l'enregistrement. Rien ne quitte votre téléphone.",
+  "hi": "आपके फ़ोन पर लिखा जा रहा है… लगभग रिकॉर्डिंग जितना समय। यह कभी फ़ोन से बाहर नहीं जाता।",
+  "it": "Trascrizione sul telefono… circa quanto dura la registrazione. Non lascia mai il telefono.",
+  "ja": "端末内で文字起こし中…録音とほぼ同じ時間がかかります。外部には送られません。",
+  "pt": "Transcrevendo no seu telefone… leva mais ou menos o tempo da gravação. Nunca sai do seu telefone.",
+  "zh": "正在手机上转写……耗时约等于录音时长，内容绝不离开手机。"
+ },
+ "Here's what it got so far, so you still have it:": {
+  "de": "Das hat es bisher, damit du es trotzdem hast:",
+  "es": "Esto es lo que consiguió hasta ahora, para que lo tengas igual:",
+  "fr": "Voici ce qu'il a obtenu jusqu'ici, pour que vous l'ayez quand même :",
+  "hi": "अब तक जितना मिला, वह यहाँ है ताकि आपके पास रहे:",
+  "it": "Ecco cosa ha ottenuto finora, così lo hai comunque:",
+  "ja": "ここまでの内容です。念のため残しておきます：",
+  "pt": "Isto é o que ele conseguiu até agora, para você ter mesmo assim:",
+  "zh": "这是目前已得到的内容，先留给你："
+ },
+ "Looking for text…": {
+  "de": "Suche nach Text …",
+  "es": "Buscando texto…",
+  "fr": "Recherche de texte…",
+  "hi": "टेक्स्ट ढूँढ रहा है…",
+  "it": "Cerco il testo…",
+  "ja": "文字を探しています…",
+  "pt": "Procurando texto…",
+  "zh": "正在查找文字……"
+ },
+ "Couldn't load that photo.": {
+  "de": "Das Foto ließ sich nicht laden.",
+  "es": "No se pudo cargar esa foto.",
+  "fr": "Impossible de charger cette photo.",
+  "hi": "वह फ़ोटो लोड नहीं हुई।",
+  "it": "Impossibile caricare la foto.",
+  "ja": "その写真を読み込めませんでした。",
+  "pt": "Não foi possível carregar a foto.",
+  "zh": "无法加载该照片。"
+ },
+ "No text or code found in that photo.": {
+  "de": "Kein Text und kein Code in diesem Foto.",
+  "es": "No hay texto ni código en esa foto.",
+  "fr": "Aucun texte ni code dans cette photo.",
+  "hi": "उस फ़ोटो में कोई टेक्स्ट या कोड नहीं मिला।",
+  "it": "Nessun testo o codice in quella foto.",
+  "ja": "その写真には文字もコードもありません。",
+  "pt": "Nenhum texto ou código nessa foto.",
+  "zh": "该照片中没有文字或二维码。"
+ },
+ "Nothing was deleted.": {
+  "de": "Nichts wurde gelöscht.",
+  "es": "No se borró nada.",
+  "fr": "Rien n'a été supprimé.",
+  "hi": "कुछ नहीं हटाया गया।",
+  "it": "Non è stato eliminato nulla.",
+  "ja": "何も削除されていません。",
+  "pt": "Nada foi apagado.",
+  "zh": "没有删除任何内容。"
+ },
+ "No received or downloaded videos found.": {
+  "de": "Keine empfangenen oder heruntergeladenen Videos gefunden.",
+  "es": "No se encontraron vídeos recibidos o descargados.",
+  "fr": "Aucune vidéo reçue ou téléchargée trouvée.",
+  "hi": "कोई मिले या डाउनलोड किए वीडियो नहीं मिले।",
+  "it": "Nessun video ricevuto o scaricato trovato.",
+  "ja": "受信・ダウンロードした動画は見つかりませんでした。",
+  "pt": "Nenhum vídeo recebido ou baixado encontrado.",
+  "zh": "未找到收到或下载的视频。"
+ },
+ "No large videos found.": {
+  "de": "Keine großen Videos gefunden.",
+  "es": "No se encontraron vídeos grandes.",
+  "fr": "Aucune grosse vidéo trouvée.",
+  "hi": "कोई बड़ा वीडियो नहीं मिला।",
+  "it": "Nessun video grande trovato.",
+  "ja": "大きな動画は見つかりませんでした。",
+  "pt": "Nenhum vídeo grande encontrado.",
+  "zh": "未找到大视频。"
+ },
+ "No screenshots found.": {
+  "de": "Keine Screenshots gefunden.",
+  "es": "No se encontraron capturas.",
+  "fr": "Aucune capture d'écran trouvée.",
+  "hi": "कोई स्क्रीनशॉट नहीं मिला।",
+  "it": "Nessuno screenshot trovato.",
+  "ja": "スクリーンショットは見つかりませんでした。",
+  "pt": "Nenhuma captura de tela encontrada.",
+  "zh": "未找到截图。"
+ },
+ "Select items to free space": {
+  "de": "Elemente auswählen, um Platz zu schaffen",
+  "es": "Elige elementos para liberar espacio",
+  "fr": "Sélectionnez des éléments pour libérer de l'espace",
+  "hi": "जगह खाली करने के लिए आइटम चुनें",
+  "it": "Seleziona elementi per liberare spazio",
+  "ja": "空き容量を増やす項目を選んでください",
+  "pt": "Selecione itens para liberar espaço",
+  "zh": "选择要清理的项目以释放空间"
+ },
+ "Done — removed from your library.": {
+  "de": "Erledigt – aus deiner Mediathek entfernt.",
+  "es": "Listo: eliminado de tu fototeca.",
+  "fr": "C'est fait — retiré de votre photothèque.",
+  "hi": "हो गया — आपकी लाइब्रेरी से हटा दिया।",
+  "it": "Fatto: rimosso dalla tua libreria.",
+  "ja": "完了。ライブラリから削除しました。",
+  "pt": "Pronto — removido da sua biblioteca.",
+  "zh": "完成——已从你的图库中移除。"
+ },
+ "Wi‑Fi card": {
+  "de": "WLAN-Karte",
+  "es": "Tarjeta wifi",
+  "fr": "Carte Wi-Fi",
+  "hi": "Wi‑Fi कार्ड",
+  "it": "Scheda Wi-Fi",
+  "ja": "Wi‑Fiカード",
+  "pt": "Cartão de Wi-Fi",
+  "zh": "Wi‑Fi 卡片"
+ },
+ "Cartoon characters need Apple Intelligence on this iPhone (Settings › Apple Intelligence & Siri) and Apple's Image Playground app. Comic ink works on every phone.": {
+  "de": "Cartoonfiguren brauchen Apple Intelligence auf diesem iPhone (Einstellungen › Apple Intelligence & Siri) und Apples Image Playground. Comic-Tusche funktioniert überall.",
+  "es": "Los personajes de dibujos necesitan Apple Intelligence en este iPhone (Ajustes › Apple Intelligence y Siri) y la app Image Playground. El trazo de cómic funciona en cualquier teléfono.",
+  "fr": "Les personnages de dessin animé demandent Apple Intelligence sur cet iPhone (Réglages › Apple Intelligence et Siri) et l'app Image Playground. L'encrage BD marche partout.",
+  "hi": "कार्टून कैरेक्टर के लिए इस iPhone पर Apple Intelligence (सेटिंग्स › Apple Intelligence और Siri) और Apple का Image Playground ऐप चाहिए। कॉमिक इंक हर फ़ोन पर चलता है।",
+  "it": "I personaggi cartoon richiedono Apple Intelligence su questo iPhone (Impostazioni › Apple Intelligence e Siri) e l'app Image Playground. L'inchiostro fumetto funziona ovunque.",
+  "ja": "キャラクター化にはこのiPhoneのApple Intelligence（設定 › Apple IntelligenceとSiri）とImage Playgroundアプリが必要です。コミック風の線画はどの端末でも使えます。",
+  "pt": "Personagens de desenho precisam do Apple Intelligence neste iPhone (Ajustes › Apple Intelligence e Siri) e do app Image Playground. O traço de quadrinho funciona em qualquer telefone.",
+  "zh": "卡通角色需要这部 iPhone 支持 Apple 智能（设置 › Apple 智能与 Siri）以及 Image Playground 应用；漫画线稿在任何手机上都能用。"
+ },
+ "Drawing your panels…": {
+  "de": "Deine Bilder werden gezeichnet …",
+  "es": "Dibujando tus viñetas…",
+  "fr": "Dessin de vos cases…",
+  "hi": "आपके पैनल बन रहे हैं…",
+  "it": "Disegno le tue vignette…",
+  "ja": "コマを描いています…",
+  "pt": "Desenhando seus quadros…",
+  "zh": "正在绘制你的漫画格……"
+ },
+ "Comic strip": {
+  "de": "Comicstrip",
+  "es": "Tira cómica",
+  "fr": "Bande dessinée",
+  "hi": "कॉमिक स्ट्रिप",
+  "it": "Striscia a fumetti",
+  "ja": "コミック",
+  "pt": "Tirinha",
+  "zh": "连环漫画"
+ },
+ "This tool is part of the new Tenzy lineup and lands in an upcoming build.": {
+  "de": "Dieses Werkzeug gehört zur neuen Tenzy-Reihe und kommt in einem der nächsten Builds.",
+  "es": "Esta herramienta forma parte de la nueva gama de Tenzy y llegará en una próxima versión.",
+  "fr": "Cet outil fait partie de la nouvelle gamme Tenzy et arrive dans une prochaine version.",
+  "hi": "यह टूल Tenzy की नई सूची का हिस्सा है और आने वाले बिल्ड में आएगा।",
+  "it": "Questo strumento fa parte della nuova gamma Tenzy e arriverà in una prossima versione.",
+  "ja": "このツールは新しいTenzyのラインナップの一部で、今後のビルドで登場します。",
+  "pt": "Esta ferramenta faz parte da nova linha do Tenzy e chega numa próxima versão.",
+  "zh": "该工具属于 Tenzy 新阵容，将在后续版本推出。"
+ },
+ "Test sent — check your notifications. That's exactly what you'll get the day before.": {
+  "de": "Test gesendet – sieh in deine Mitteilungen. Genau das bekommst du am Tag davor.",
+  "es": "Prueba enviada: mira tus notificaciones. Es exactamente lo que recibirás el día anterior.",
+  "fr": "Test envoyé — regardez vos notifications. C'est exactement ce que vous recevrez la veille.",
+  "hi": "टेस्ट भेजा — अपनी सूचनाएँ देखें। एक दिन पहले आपको ठीक यही मिलेगा।",
+  "it": "Prova inviata: guarda le notifiche. È esattamente ciò che riceverai il giorno prima.",
+  "ja": "テストを送りました。通知を確認してください。前日にこの通知が届きます。",
+  "pt": "Teste enviado — veja suas notificações. É exatamente o que você vai receber na véspera.",
+  "zh": "已发送测试——查看通知。前一天你会收到完全一样的提醒。"
+ },
+ "Couldn't delete — some accounts (like a work directory) don't allow it.": {
+  "de": "Löschen nicht möglich – manche Konten (wie ein Firmenverzeichnis) erlauben es nicht.",
+  "es": "No se pudo borrar: algunas cuentas (como un directorio de empresa) no lo permiten.",
+  "fr": "Suppression impossible — certains comptes (comme un annuaire d'entreprise) ne le permettent pas.",
+  "hi": "हटाया नहीं जा सका — कुछ खाते (जैसे ऑफ़िस डायरेक्टरी) इसकी अनुमति नहीं देते।",
+  "it": "Impossibile eliminare: alcuni account (come una rubrica aziendale) non lo consentono.",
+  "ja": "削除できませんでした。会社のディレクトリなど、許可されていないアカウントがあります。",
+  "pt": "Não foi possível apagar — algumas contas (como um diretório da empresa) não permitem.",
+  "zh": "无法删除——某些账户（例如公司通讯录）不允许。"
+ },
+ "This account doesn't allow new groups. Try an iCloud contact.": {
+  "de": "Dieses Konto erlaubt keine neuen Gruppen. Versuch einen iCloud-Kontakt.",
+  "es": "Esta cuenta no permite grupos nuevos. Prueba con un contacto de iCloud.",
+  "fr": "Ce compte n'autorise pas de nouveaux groupes. Essayez un contact iCloud.",
+  "hi": "यह खाता नए समूह नहीं बनाने देता। कोई iCloud संपर्क आज़माएँ।",
+  "it": "Questo account non consente nuovi gruppi. Prova un contatto iCloud.",
+  "ja": "このアカウントでは新しいグループを作れません。iCloudの連絡先で試してください。",
+  "pt": "Esta conta não permite grupos novos. Tente um contato do iCloud.",
+  "zh": "此账户不允许新建群组，请尝试 iCloud 联系人。"
+ },
+ "Photo removed.": {
+  "de": "Foto entfernt.",
+  "es": "Foto quitada.",
+  "fr": "Photo retirée.",
+  "hi": "फ़ोटो हटाई गई।",
+  "it": "Foto rimossa.",
+  "ja": "写真を削除しました。",
+  "pt": "Foto removida.",
+  "zh": "照片已移除。"
+ },
+ "Photo saved to the contact.": {
+  "de": "Foto im Kontakt gesichert.",
+  "es": "Foto guardada en el contacto.",
+  "fr": "Photo enregistrée dans le contact.",
+  "hi": "फ़ोटो संपर्क में सेव हुई।",
+  "it": "Foto salvata nel contatto.",
+  "ja": "写真を連絡先に保存しました。",
+  "pt": "Foto salva no contato.",
+  "zh": "照片已保存到联系人。"
+ },
+ "This contact's account doesn't allow photo changes.": {
+  "de": "Das Konto dieses Kontakts erlaubt keine Fotoänderungen.",
+  "es": "La cuenta de este contacto no permite cambiar la foto.",
+  "fr": "Le compte de ce contact n'autorise pas les changements de photo.",
+  "hi": "इस संपर्क का खाता फ़ोटो बदलने नहीं देता।",
+  "it": "L'account di questo contatto non consente di cambiare la foto.",
+  "ja": "この連絡先のアカウントでは写真を変更できません。",
+  "pt": "A conta deste contato não permite mudar a foto.",
+  "zh": "此联系人的账户不允许更改照片。"
+ },
+ "Pick two accounts": {
+  "de": "Zwei Konten wählen",
+  "es": "Elige dos cuentas",
+  "fr": "Choisissez deux comptes",
+  "hi": "दो खाते चुनें",
+  "it": "Scegli due account",
+  "ja": "アカウントを2つ選ぶ",
+  "pt": "Escolha duas contas",
+  "zh": "选择两个账户"
+ },
+ "Attached is a backup of my contacts (.vcf). Keep it somewhere safe.": {
+  "de": "Im Anhang ist eine Sicherung meiner Kontakte (.vcf). Bewahre sie sicher auf.",
+  "es": "Adjunto una copia de seguridad de mis contactos (.vcf). Guárdala en un lugar seguro.",
+  "fr": "Ci-joint une sauvegarde de mes contacts (.vcf). Gardez-la en lieu sûr.",
+  "hi": "साथ में मेरे संपर्कों का बैकअप (.vcf) है। इसे सुरक्षित रखें।",
+  "it": "In allegato un backup dei miei contatti (.vcf). Conservalo al sicuro.",
+  "ja": "連絡先のバックアップ（.vcf）を添付します。安全な場所に保管してください。",
+  "pt": "Em anexo, um backup dos meus contatos (.vcf). Guarde em lugar seguro.",
+  "zh": "附件是我的通讯录备份（.vcf），请妥善保存。"
+ },
+ "To find duplicates and back up, it needs to read your contacts. Nothing is uploaded — it all stays on your phone.": {
+  "de": "Um Duplikate zu finden und zu sichern, muss es deine Kontakte lesen. Nichts wird hochgeladen – alles bleibt auf deinem Telefon.",
+  "es": "Para encontrar duplicados y hacer copia, necesita leer tus contactos. No se sube nada: todo se queda en tu teléfono.",
+  "fr": "Pour trouver les doublons et sauvegarder, il doit lire vos contacts. Rien n'est envoyé — tout reste sur votre téléphone.",
+  "hi": "डुप्लिकेट ढूँढने और बैकअप के लिए इसे आपके संपर्क पढ़ने होंगे। कुछ भी अपलोड नहीं होता — सब आपके फ़ोन पर रहता है।",
+  "it": "Per trovare i duplicati e fare il backup deve leggere i contatti. Non si carica nulla: tutto resta sul telefono.",
+  "ja": "重複を探してバックアップするには連絡先の読み取りが必要です。何もアップロードされず、すべて端末に残ります。",
+  "pt": "Para achar duplicados e fazer backup, ele precisa ler seus contatos. Nada é enviado — tudo fica no seu telefone.",
+  "zh": "查找重复并备份需要读取通讯录。不会上传任何内容，全部保留在手机上。"
+ },
+ "Last: ": {
+  "de": "Zuletzt: ",
+  "es": "Última: ",
+  "fr": "Dernière : ",
+  "hi": "पिछला: ",
+  "it": "Ultimo: ",
+  "ja": "前回：",
+  "pt": "Último: ",
+  "zh": "上次："
+ },
+ "Couldn't back up your contacts. Try again.": {
+  "de": "Sicherung der Kontakte fehlgeschlagen. Versuch es erneut.",
+  "es": "No se pudo hacer copia de tus contactos. Vuelve a intentarlo.",
+  "fr": "Impossible de sauvegarder vos contacts. Réessayez.",
+  "hi": "आपके संपर्कों का बैकअप नहीं हो सका। फिर कोशिश करें।",
+  "it": "Impossibile fare il backup dei contatti. Riprova.",
+  "ja": "連絡先をバックアップできませんでした。もう一度お試しください。",
+  "pt": "Não foi possível fazer backup dos contatos. Tente de novo.",
+  "zh": "无法备份通讯录，请重试。"
+ },
+ "Couldn't merge those contacts.": {
+  "de": "Diese Kontakte ließen sich nicht zusammenführen.",
+  "es": "No se pudieron combinar esos contactos.",
+  "fr": "Impossible de fusionner ces contacts.",
+  "hi": "उन संपर्कों को मिलाया नहीं जा सका।",
+  "it": "Impossibile unire quei contatti.",
+  "ja": "それらの連絡先を統合できませんでした。",
+  "pt": "Não foi possível mesclar esses contatos.",
+  "zh": "无法合并这些联系人。"
+ },
+ "Couldn't delete these. Nothing was changed.": {
+  "de": "Diese ließen sich nicht löschen. Nichts wurde geändert.",
+  "es": "No se pudieron borrar. No se cambió nada.",
+  "fr": "Impossible de les supprimer. Rien n'a été modifié.",
+  "hi": "इन्हें हटाया नहीं जा सका। कुछ नहीं बदला।",
+  "it": "Impossibile eliminarli. Non è cambiato nulla.",
+  "ja": "削除できませんでした。何も変更されていません。",
+  "pt": "Não foi possível apagá-los. Nada foi alterado.",
+  "zh": "无法删除，没有任何更改。"
+ },
+ "Cut out": {
+  "de": "Ausgeschnitten",
+  "es": "Recorte",
+  "fr": "Détourage",
+  "hi": "कटआउट",
+  "it": "Ritaglio",
+  "ja": "切り抜き",
+  "pt": "Recorte",
+  "zh": "抠图"
+ },
+ "Test sent — check your notifications. That's what each morning looks like.": {
+  "de": "Test gesendet – sieh in deine Mitteilungen. So sieht jeder Morgen aus.",
+  "es": "Prueba enviada: mira tus notificaciones. Así se verá cada mañana.",
+  "fr": "Test envoyé — regardez vos notifications. Voilà à quoi ressemblera chaque matin.",
+  "hi": "टेस्ट भेजा — अपनी सूचनाएँ देखें। हर सुबह ऐसा ही दिखेगा।",
+  "it": "Prova inviata: guarda le notifiche. Ogni mattina sarà così.",
+  "ja": "テストを送りました。通知を確認してください。毎朝このように届きます。",
+  "pt": "Teste enviado — veja suas notificações. Toda manhã vai ser assim.",
+  "zh": "已发送测试——查看通知，每天早上都会是这样。"
+ },
+ "Text that was read": {
+  "de": "Gelesener Text",
+  "es": "Texto leído",
+  "fr": "Texte lu",
+  "hi": "पढ़ा गया टेक्स्ट",
+  "it": "Testo letto",
+  "ja": "読み取った文字",
+  "pt": "Texto lido",
+  "zh": "识别出的文字"
+ },
+ "Open your diary": {
+  "de": "Tagebuch öffnen",
+  "es": "Abrir tu diario",
+  "fr": "Ouvrir votre journal",
+  "hi": "अपनी डायरी खोलें",
+  "it": "Apri il tuo diario",
+  "ja": "日記を開く",
+  "pt": "Abrir seu diário",
+  "zh": "打开你的日记"
+ },
+ "Everyday, sensors & accessibility": {
+  "de": "Alltag, Sensoren & Bedienungshilfen",
+  "es": "Día a día, sensores y accesibilidad",
+  "fr": "Quotidien, capteurs et accessibilité",
+  "hi": "रोज़मर्रा, सेंसर और सुलभता",
+  "it": "Quotidiano, sensori e accessibilità",
+  "ja": "日常・センサー・アクセシビリティ",
+  "pt": "Dia a dia, sensores e acessibilidade",
+  "zh": "日常、传感器与辅助功能"
+ },
+ "Emoji faces": {
+  "de": "Emoji-Gesichter",
+  "es": "Caras de emoji",
+  "fr": "Visages en émoji",
+  "hi": "इमोजी चेहरे",
+  "it": "Volti emoji",
+  "ja": "絵文字の顔",
+  "pt": "Rostos de emoji",
+  "zh": "表情脸"
+ },
+ "Text in this file": {
+  "de": "Text in dieser Datei",
+  "es": "Texto de este archivo",
+  "fr": "Texte de ce fichier",
+  "hi": "इस फ़ाइल का टेक्स्ट",
+  "it": "Testo in questo file",
+  "ja": "このファイルの文字",
+  "pt": "Texto deste arquivo",
+  "zh": "此文件中的文字"
+ },
+ "That file couldn't be read. Try another.": {
+  "de": "Die Datei ließ sich nicht lesen. Versuch eine andere.",
+  "es": "No se pudo leer ese archivo. Prueba con otro.",
+  "fr": "Impossible de lire ce fichier. Essayez-en un autre.",
+  "hi": "वह फ़ाइल पढ़ी नहीं जा सकी। दूसरी आज़माएँ।",
+  "it": "Impossibile leggere il file. Provane un altro.",
+  "ja": "そのファイルを読めませんでした。別のものを試してください。",
+  "pt": "Não foi possível ler o arquivo. Tente outro.",
+  "zh": "无法读取该文件，请换一个。"
+ },
+ "Sample photo": {
+  "de": "Beispielfoto",
+  "es": "Foto de ejemplo",
+  "fr": "Photo d'exemple",
+  "hi": "नमूना फ़ोटो",
+  "it": "Foto di esempio",
+  "ja": "サンプル写真",
+  "pt": "Foto de exemplo",
+  "zh": "示例照片"
+ },
+ "Couldn't read that PDF.": {
+  "de": "Das PDF ließ sich nicht lesen.",
+  "es": "No se pudo leer ese PDF.",
+  "fr": "Impossible de lire ce PDF.",
+  "hi": "वह PDF पढ़ी नहीं जा सकी।",
+  "it": "Impossibile leggere il PDF.",
+  "ja": "そのPDFを読めませんでした。",
+  "pt": "Não foi possível ler o PDF.",
+  "zh": "无法读取该 PDF。"
+ },
+ "Couldn't process this video — it may be DRM-protected or damaged.": {
+  "de": "Das Video ließ sich nicht verarbeiten – vielleicht ist es kopiergeschützt oder beschädigt.",
+  "es": "No se pudo procesar el vídeo: puede estar protegido o dañado.",
+  "fr": "Impossible de traiter cette vidéo — elle est peut-être protégée ou abîmée.",
+  "hi": "वीडियो प्रोसेस नहीं हो सका — शायद यह सुरक्षित (DRM) या खराब है।",
+  "it": "Impossibile elaborare il video: potrebbe essere protetto o danneggiato.",
+  "ja": "この動画を処理できませんでした。保護されているか破損している可能性があります。",
+  "pt": "Não foi possível processar o vídeo — pode estar protegido ou danificado.",
+  "zh": "无法处理该视频——可能受版权保护或已损坏。"
+ },
+ "Strobe slow": {
+  "de": "Blitz langsam",
+  "es": "Estroboscopio lento",
+  "fr": "Stroboscope lent",
+  "hi": "धीमा स्ट्रोब",
+  "it": "Strobo lento",
+  "ja": "ゆっくり点滅",
+  "pt": "Estrobo lento",
+  "zh": "慢速频闪"
+ },
+ "Strobe fast": {
+  "de": "Blitz schnell",
+  "es": "Estroboscopio rápido",
+  "fr": "Stroboscope rapide",
+  "hi": "तेज़ स्ट्रोब",
+  "it": "Strobo veloce",
+  "ja": "速く点滅",
+  "pt": "Estrobo rápido",
+  "zh": "快速频闪"
+ },
+ "No flash on this device — the screen light and mirror still work.": {
+  "de": "Kein Blitz auf diesem Gerät – Bildschirmlicht und Spiegel funktionieren trotzdem.",
+  "es": "Este dispositivo no tiene flash: la luz de pantalla y el espejo siguen funcionando.",
+  "fr": "Pas de flash sur cet appareil — l'écran-lampe et le miroir fonctionnent quand même.",
+  "hi": "इस डिवाइस में फ़्लैश नहीं है — स्क्रीन लाइट और आईना फिर भी चलते हैं।",
+  "it": "Nessun flash su questo dispositivo: luce dello schermo e specchio funzionano comunque.",
+  "ja": "この端末にはフラッシュがありません。画面ライトとミラーは使えます。",
+  "pt": "Sem flash neste aparelho — a luz de tela e o espelho ainda funcionam.",
+  "zh": "此设备没有闪光灯——屏幕补光和镜子仍可使用。"
+ },
+ "Off. Tap any pattern to start.": {
+  "de": "Aus. Tippe auf ein Muster zum Starten.",
+  "es": "Apagado. Toca cualquier patrón para empezar.",
+  "fr": "Éteint. Touchez un motif pour démarrer.",
+  "hi": "बंद। शुरू करने के लिए कोई पैटर्न टैप करें।",
+  "it": "Spento. Tocca uno schema per iniziare.",
+  "ja": "オフ。パターンをタップして開始。",
+  "pt": "Desligado. Toque em qualquer padrão para começar.",
+  "zh": "已关闭。点按任一模式开始。"
+ },
+ "Night (red)": {
+  "de": "Nacht (rot)",
+  "es": "Noche (rojo)",
+  "fr": "Nuit (rouge)",
+  "hi": "रात (लाल)",
+  "it": "Notte (rosso)",
+  "ja": "夜間（赤）",
+  "pt": "Noite (vermelho)",
+  "zh": "夜间（红光）"
+ },
+ "Soft blue": {
+  "de": "Sanftes Blau",
+  "es": "Azul suave",
+  "fr": "Bleu doux",
+  "hi": "हल्का नीला",
+  "it": "Blu tenue",
+  "ja": "やわらかい青",
+  "pt": "Azul suave",
+  "zh": "柔和蓝"
+ },
+ "The mirror needs the front camera. Turn it on in Settings.": {
+  "de": "Der Spiegel braucht die Frontkamera. Schalte sie in den Einstellungen ein.",
+  "es": "El espejo necesita la cámara frontal. Actívala en Ajustes.",
+  "fr": "Le miroir a besoin de la caméra avant. Activez-la dans Réglages.",
+  "hi": "आईने के लिए फ़्रंट कैमरा चाहिए। सेटिंग्स में चालू करें।",
+  "it": "Lo specchio richiede la fotocamera frontale. Attivala in Impostazioni.",
+  "ja": "ミラーには前面カメラが必要です。設定でオンにしてください。",
+  "pt": "O espelho precisa da câmera frontal. Ative em Ajustes.",
+  "zh": "镜子需要前置相机，请在设置中开启。"
+ },
+ "Apple's compact format": {
+  "de": "Apples kompaktes Format",
+  "es": "Formato compacto de Apple",
+  "fr": "Format compact d'Apple",
+  "hi": "Apple का छोटा फ़ॉर्मेट",
+  "it": "Formato compatto di Apple",
+  "ja": "Appleのコンパクト形式",
+  "pt": "Formato compacto da Apple",
+  "zh": "Apple 的紧凑格式"
+ },
+ "Apple-native video": {
+  "de": "Apple-eigenes Video",
+  "es": "Vídeo nativo de Apple",
+  "fr": "Vidéo native Apple",
+  "hi": "Apple का अपना वीडियो फ़ॉर्मेट",
+  "it": "Video nativo Apple",
+  "ja": "Apple標準の動画",
+  "pt": "Vídeo nativo da Apple",
+  "zh": "Apple 原生视频"
+ },
+ "Apple/iTunes video": {
+  "de": "Apple/iTunes-Video",
+  "es": "Vídeo de Apple/iTunes",
+  "fr": "Vidéo Apple/iTunes",
+  "hi": "Apple/iTunes वीडियो",
+  "it": "Video Apple/iTunes",
+  "ja": "Apple/iTunesの動画",
+  "pt": "Vídeo Apple/iTunes",
+  "zh": "Apple/iTunes 视频"
+ },
+ "Converting your file…": {
+  "de": "Datei wird umgewandelt …",
+  "es": "Convirtiendo tu archivo…",
+  "fr": "Conversion de votre fichier…",
+  "hi": "आपकी फ़ाइल बदली जा रही है…",
+  "it": "Conversione del file…",
+  "ja": "ファイルを変換中…",
+  "pt": "Convertendo seu arquivo…",
+  "zh": "正在转换文件……"
+ },
+ "Nothing could be converted. Try a different batch or format.": {
+  "de": "Nichts ließ sich umwandeln. Versuch eine andere Auswahl oder ein anderes Format.",
+  "es": "No se pudo convertir nada. Prueba con otro lote u otro formato.",
+  "fr": "Rien n'a pu être converti. Essayez un autre lot ou un autre format.",
+  "hi": "कुछ नहीं बदला जा सका। कोई दूसरा बैच या फ़ॉर्मेट आज़माएँ।",
+  "it": "Non è stato possibile convertire nulla. Prova un altro gruppo o formato.",
+  "ja": "何も変換できませんでした。別のまとまりか形式を試してください。",
+  "pt": "Nada pôde ser convertido. Tente outro lote ou formato.",
+  "zh": "没有可转换的内容，请换一批或换一种格式。"
+ },
+ "Drop a pin where you parked, then get walking directions back to it.": {
+  "de": "Setz eine Markierung, wo du geparkt hast, und lass dich zu Fuß zurückführen.",
+  "es": "Marca dónde aparcaste y obtén indicaciones a pie para volver.",
+  "fr": "Placez un repère là où vous êtes garé, puis obtenez l'itinéraire à pied pour y revenir.",
+  "hi": "जहाँ पार्क किया वहाँ पिन लगाएँ, फिर वापस पैदल रास्ता पाएँ।",
+  "it": "Metti un segnaposto dove hai parcheggiato, poi ottieni le indicazioni a piedi per tornarci.",
+  "ja": "駐車した場所にピンを置き、徒歩で戻る道順を表示します。",
+  "pt": "Marque onde estacionou e receba o caminho a pé de volta.",
+  "zh": "在停车处放一个标记，然后获取步行返回路线。"
+ },
+ "My location": {
+  "de": "Mein Standort",
+  "es": "Mi ubicación",
+  "fr": "Ma position",
+  "hi": "मेरी जगह",
+  "it": "La mia posizione",
+  "ja": "現在地",
+  "pt": "Minha localização",
+  "zh": "我的位置"
+ },
+ "Your exact coordinates — copy them or text them to someone meeting you.": {
+  "de": "Deine genauen Koordinaten – kopiere sie oder schick sie jemandem, der dich treffen will.",
+  "es": "Tus coordenadas exactas: cópialas o envíalas a quien vaya a encontrarse contigo.",
+  "fr": "Vos coordonnées exactes — copiez-les ou envoyez-les à quelqu'un qui vous rejoint.",
+  "hi": "आपके सटीक निर्देशांक — कॉपी करें या मिलने आ रहे किसी को भेजें।",
+  "it": "Le tue coordinate esatte: copiale o mandale a chi ti deve raggiungere.",
+  "ja": "正確な座標です。コピーしたり、待ち合わせ相手に送ったりできます。",
+  "pt": "Suas coordenadas exatas — copie ou mande para quem vai te encontrar.",
+  "zh": "你的精确坐标——可复制或发给要来见你的人。"
+ },
+ "Driving dashboard": {
+  "de": "Fahr-Dashboard",
+  "es": "Panel de conducción",
+  "fr": "Tableau de bord de conduite",
+  "hi": "ड्राइविंग डैशबोर्ड",
+  "it": "Cruscotto di guida",
+  "ja": "ドライブダッシュボード",
+  "pt": "Painel de direção",
+  "zh": "驾驶仪表盘"
+ },
+ "Live speed, heading, altitude and a trip computer. Tap HUD to reflect speed in your windshield at night.": {
+  "de": "Live-Tempo, Richtung, Höhe und Bordcomputer. Tippe auf HUD, um das Tempo nachts in der Windschutzscheibe zu spiegeln.",
+  "es": "Velocidad, rumbo, altitud y ordenador de viaje en vivo. Toca HUD para reflejar la velocidad en el parabrisas de noche.",
+  "fr": "Vitesse, cap, altitude et ordinateur de bord en direct. Touchez HUD pour refléter la vitesse dans le pare-brise la nuit.",
+  "hi": "लाइव रफ़्तार, दिशा, ऊँचाई और ट्रिप कंप्यूटर। रात में विंडशील्ड पर रफ़्तार दिखाने के लिए HUD टैप करें।",
+  "it": "Velocità, direzione, altitudine e computer di bordo in tempo reale. Tocca HUD per riflettere la velocità sul parabrezza di notte.",
+  "ja": "速度、方角、高度、トリップメーターをリアルタイム表示。夜はHUDでフロントガラスに速度を映せます。",
+  "pt": "Velocidade, direção, altitude e computador de bordo ao vivo. Toque em HUD para refletir a velocidade no para-brisa à noite.",
+  "zh": "实时速度、方向、海拔和行车电脑。夜间点按 HUD 可将速度投射到挡风玻璃上。"
+ },
+ "GPS ±": {
+  "de": "GPS ±",
+  "es": "GPS ±",
+  "fr": "GPS ±",
+  "hi": "GPS ±",
+  "it": "GPS ±",
+  "ja": "GPS ±",
+  "pt": "GPS ±",
+  "zh": "GPS ±"
+ },
+ "Location access is off. Allow it in Settings for parking, your location and speed.": {
+  "de": "Standortzugriff ist aus. Erlaube ihn in den Einstellungen für Parken, Standort und Tempo.",
+  "es": "El acceso a la ubicación está desactivado. Permítelo en Ajustes para el aparcamiento, tu ubicación y la velocidad.",
+  "fr": "L'accès à la localisation est désactivé. Autorisez-le dans Réglages pour le stationnement, votre position et la vitesse.",
+  "hi": "लोकेशन एक्सेस बंद है। पार्किंग, आपकी जगह और रफ़्तार के लिए सेटिंग्स में अनुमति दें।",
+  "it": "L'accesso alla posizione è disattivato. Consentilo in Impostazioni per parcheggio, posizione e velocità.",
+  "ja": "位置情報へのアクセスがオフです。駐車、現在地、速度のために設定で許可してください。",
+  "pt": "O acesso à localização está desligado. Permita em Ajustes para estacionamento, localização e velocidade.",
+  "zh": "定位权限已关闭。请在设置中允许，以使用停车、位置和速度功能。"
+ },
+ "Your car": {
+  "de": "Dein Auto",
+  "es": "Tu coche",
+  "fr": "Votre voiture",
+  "hi": "आपकी कार",
+  "it": "La tua auto",
+  "ja": "あなたの車",
+  "pt": "Seu carro",
+  "zh": "你的车"
+ },
+ "Saves the spot on your phone. Nothing is uploaded.": {
+  "de": "Speichert den Ort auf deinem Telefon. Nichts wird hochgeladen.",
+  "es": "Guarda el sitio en tu teléfono. No se sube nada.",
+  "fr": "Enregistre l'emplacement sur votre téléphone. Rien n'est envoyé.",
+  "hi": "जगह आपके फ़ोन पर सेव होती है। कुछ भी अपलोड नहीं होता।",
+  "it": "Salva il posto sul telefono. Non si carica nulla.",
+  "ja": "場所は端末に保存され、アップロードされません。",
+  "pt": "Salva o local no seu telefone. Nada é enviado.",
+  "zh": "位置保存在你的手机上，不会上传。"
+ },
+ "Not sure — closest guesses": {
+  "de": "Nicht sicher – nächstliegende Vermutungen",
+  "es": "No es seguro: suposiciones más cercanas",
+  "fr": "Incertain — hypothèses les plus proches",
+  "hi": "पक्का नहीं — सबसे करीबी अनुमान",
+  "it": "Non sicuro: ipotesi più vicine",
+  "ja": "確信なし・近い候補",
+  "pt": "Não tenho certeza — palpites mais próximos",
+  "zh": "不确定——最接近的猜测"
  }
 }
