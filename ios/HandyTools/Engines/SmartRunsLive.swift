@@ -146,12 +146,13 @@ import Photos
 
     /// Runs one autorun now on everything new since its last run (or, for a Test run, the last 24 hours, and the last
     /// run is left alone so tonight's still happens). Findings join what's already waiting.
-    func run(_ k: SmartRuns.Kind, test: Bool = false) async {
+    /// `days`: how far a weekly job looks back (a Test run of the week film with too little in seven days tries 30).
+    func run(_ k: SmartRuns.Kind, test: Bool = false, days: Int = 7) async {
         guard working == nil else { return }
         working = k; started = Date(); progress = (0, "Starting…")
         defer { working = nil; started = nil }
         let now = Date()
-        let window = k.weekly ? DateInterval(start: Calendar.current.startOfDay(for: now.addingTimeInterval(-6 * 86_400)), end: now)
+        let window = k.weekly ? DateInterval(start: Calendar.current.startOfDay(for: now.addingTimeInterval(-Double(max(1, days) - 1) * 86_400)), end: now)
                    : test ? DateInterval(start: now.addingTimeInterval(-24 * 3600), end: now) : SmartRuns.window(lastRun: lastRun(k), now: now)
         switch k {
         case .receipts:

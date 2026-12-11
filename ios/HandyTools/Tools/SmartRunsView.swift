@@ -480,8 +480,16 @@ struct SmartRunsView: View {
                              : L("Test run worked: no business cards in your photos from the last 24 hours.")
                                + (Launch.uitest ? Self.photoTrail() : "")
         } else if k == .weekFilm {
-            note = found > 0 ? L("Test run made this week's film from the last seven days. Tap Check to watch it.")
-                             : L("Test run worked: the last seven days need at least five good moments — photos of people or clips — across two days.")
+            if found > 0 {
+                note = L("Test run made this week's film from the last seven days. Tap Check to watch it.")
+            } else {
+                // 11 Dec deep pass: a quiet week showed nothing at all. The test looks back a month so the film can be seen.
+                let before30 = store.waitingCount(k)
+                await store.run(k, test: true, days: 30)
+                note = store.waitingCount(k) > before30
+                    ? L("This week was quiet, so the Test run made a film from the last 30 days. Tap Check to watch it — the weekly one uses seven days.")
+                    : L("Test run worked: the last seven days need at least five good moments — photos of people or clips — across two days.")
+            }
         } else if k == .paperPDFs {
             note = found > 0 ? "\(L("Test run made")) \(found) \(L(found == 1 ? "searchable PDF" : "searchable PDFs")). \(L("Tap Check to look through them."))"
                              : L("Test run worked: no photos of letters, bills or forms from the last 24 hours.")
