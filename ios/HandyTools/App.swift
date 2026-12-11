@@ -1271,7 +1271,9 @@ struct ToolPage<Content: View>: View {
                 // tools whose controls genuinely exceed one screen).
                 VStack(alignment: .leading, spacing: HandySpacing.s12) {
                     // The tool's face: its mark, name and one line, on a card in the tool family's colour.
-                    ToolHero(title: L(title), subtitle: L(subtitle), tint: ToolIconBadge.tint(for: toolID)) {
+                    // Named for the job, as on the tile that opened it (10 Dec, on Manan's iPhone: "Scan a document"
+                    // opened "Scan", "What is this?" opened "Identify", "Take better photos" opened "Pro Camera").
+                    ToolHero(title: L((toolID.isEmpty ? nil : HomeShelves.jobName(toolID)) ?? title), subtitle: L(subtitle), tint: ToolIconBadge.tint(for: toolID)) {
                         if !toolID.isEmpty { ToolIconBadge(id: toolID, symbol: TOOLS.first { $0.id == toolID }?.icon ?? "wrench.and.screwdriver.fill", size: 52) }
                     }
                     .padding(.bottom, HandySpacing.s4)

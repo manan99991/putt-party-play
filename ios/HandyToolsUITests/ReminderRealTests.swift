@@ -108,8 +108,9 @@ final class ReminderRealTests: XCTestCase {
             XCTAssertTrue(live.wait(for: .runningForeground, timeout: 20), "tapping the alert didn't open Tenzy")
             // What each alert must open: the heading that page shows. (The tap starts Tenzy fresh, where the page marker isn't
             // exposed to the test, so the page itself is read.)
-            let heading = ["medreminder": "Medicine Reminders", "planner": "Photo to Checklist", "results": "Recent results",
-                           "shrinkvideos": "Shrink Videos", "sensors": "Instruments"][page] ?? page
+            // Tool pages are titled by their job, as on the tile (10 Dec).
+            let heading = ["medreminder": "Medicine reminders", "planner": "Photo to checklist", "results": "Recent results",
+                           "shrinkvideos": "Shrink big videos", "sensors": "Instruments"][page] ?? page
             let onIt = live.staticTexts[heading].firstMatch
             let landed = onIt.waitForExistence(timeout: 25) || live.navigationBars[heading].firstMatch.exists
             print("ALERTS| \(page): opened on its page=\(landed)")
