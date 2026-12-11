@@ -19,6 +19,8 @@ struct CollageView: View {
     @State private var resultURL: URL?
     @State private var working = false
     @State private var errorText: String?
+    /// An optional line along the bottom ("Lake Tahoe · December 2026").
+    @State private var caption = ""
 
     private let backgrounds: [(String, UIColor)] = [("White", .white), ("Black", .black),
                                                     ("Cream", UIColor(red: 0.97, green: 0.94, blue: 0.88, alpha: 1)),
@@ -71,6 +73,42 @@ struct CollageView: View {
             }
             .aspectRatio(format.size.width / format.size.height, contentMode: .fit)
             .frame(maxWidth: .infinity, maxHeight: 380)
+
+            // 11 Dec deep pass: the order was fixed to the order picked, so the hero was whichever came first.
+            // Tap a photo to put it first (the big one in Hero layouts); hold it to take it out.
+            if photos.count > 1 {
+                Text(L("Tap a photo to make it the big one · hold to remove")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: HandySpacing.s8) {
+                        ForEach(photos.indices, id: \.self) { i in
+                            Button { moveFirst(i) } label: {
+                                Image(uiImage: photos[i]).resizable().scaledToFill().frame(width: 56, height: 56)
+                                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                                    .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(i == 0 ? HandyColor.accent : HandyColor.border, lineWidth: i == 0 ? 3 : 1))
+                            }
+                            .buttonStyle(.plain)
+                            .contextMenu { if photos.count > 2 { Button(role: .destructive) { remove(i) } label: { Label(L("Remove"), systemImage: "trash") } } }
+                            .accessibilityLabel(i == 0 ? L("First photo") : String(format: L("Photo %d — make it first"), i + 1))
+                        }
+                        Button { shuffle() } label: { Image(systemName: "shuffle").frame(width: 56, height: 56) }
+                            .buttonStyle(.plain).foregroundStyle(HandyColor.accent)
+                            .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                            .accessibilityLabel(L("Shuffle"))
+                    }
+                }
+            }
+            HStack(spacing: HandySpacing.s8) {
+                TextField(L("Add a caption (optional)"), text: $caption).submitLabel(.done)
+                    .padding(.horizontal, HandySpacing.s12).frame(height: 44)
+                    .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
+                    .accessibilityIdentifier("collage-caption")
+                if caption.isEmpty {
+                    Button(L("Today")) { caption = Date().formatted(.dateTime.day().month(.wide).year()) }.compactButton()
+                } else {
+                    Button { caption = "" } label: { Image(systemName: "xmark.circle.fill") }.foregroundStyle(HandyColor.textSecondary)
+                        .frame(width: 44, height: 44).accessibilityLabel(L("Clear"))
+                }
+            }
 
             HandyFlow(spacing: HandySpacing.s8) {
                     ForEach(CollageLayout.allCases) { l in
@@ -126,6 +164,32 @@ struct CollageView: View {
         .onChange(of: gap) { _, _ in refresh() }
         .onChange(of: corner) { _, _ in refresh() }
         .onChange(of: bgIndex) { _, _ in refresh() }
+        .onChange(of: caption) { _, t in if t.count > 48 { caption = String(t.prefix(48)) } else { refresh() } }
+    }
+
+    private var footer: String? {
+        let t = caption.trimmingCharacters(in: .whitespacesAndNewlines)
+        return t.isEmpty ? nil : t
+    }
+
+    /// Put photo `i` first — with its face focus — so it becomes the hero.
+    private func moveFirst(_ i: Int) {
+        guard i > 0, i < photos.count else { return }
+        photos.insert(photos.remove(at: i), at: 0)
+        if focus.count == photos.count { focus.insert(focus.remove(at: i), at: 0) }
+        HandyHaptics.light(); refresh()
+    }
+    private func remove(_ i: Int) {
+        guard photos.count > 2, i < photos.count else { return }
+        photos.remove(at: i)
+        if focus.count == photos.count + 1 { focus.remove(at: i) }
+        refresh()
+    }
+    private func shuffle() {
+        let order = Array(photos.indices).shuffled()
+        let fx = focus.count == photos.count ? order.map { focus[$0] } : focus
+        photos = order.map { photos[$0] }; focus = fx
+        HandyHaptics.light(); refresh()
     }
 
     private func load(_ items: [PhotosPickerItem]) {
@@ -154,16 +218,17 @@ struct CollageView: View {
         guard !photos.isEmpty else { return }
         let small = CGSize(width: format.size.width / 3, height: format.size.height / 3)
         preview = CollageLayout.render(photos, layout: layout, canvas: small, gapRatio: gap, cornerRatio: corner, background: backgrounds[bgIndex].1,
-                                       focus: focus.count == photos.count ? focus : nil)
+                                       focus: focus.count == photos.count ? focus : nil, footer: footer)
     }
 
     private func make() {
         working = true; errorText = nil
         let imgs = photos, l = layout, size = format.size, g = gap, c = corner, bg = backgrounds[bgIndex].1, name = format.ratio
         let fx = focus.count == photos.count ? focus : nil
+        let foot = footer
         Task {
             let url: URL? = await Task.detached(priority: .userInitiated) {
-                let img = CollageLayout.render(imgs, layout: l, canvas: size, gapRatio: g, cornerRatio: c, background: bg, focus: fx)
+                let img = CollageLayout.render(imgs, layout: l, canvas: size, gapRatio: g, cornerRatio: c, background: bg, focus: fx, footer: foot)
                 guard let data = img.jpegData(compressionQuality: 0.92) else { return nil }
                 let u = FileManager.default.temporaryDirectory
                     .appendingPathComponent("Tenzy collage \(name.replacingOccurrences(of: ":", with: "x")).jpg")

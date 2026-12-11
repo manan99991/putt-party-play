@@ -70788,5 +70788,55 @@
   "ja": "スクショがまだありません。メッセージを撮ってからもう一度タップしてください。",
   "pt": "Nenhuma captura ainda. Tire uma da mensagem e toque de novo.",
   "zh": "还没有截图。先截一张消息，再点一次。"
+ },
+ "Tap a photo to make it the big one · hold to remove": {
+  "de": "Tippe auf ein Foto, um es groß zu machen · halten zum Entfernen",
+  "es": "Toca una foto para que sea la grande · mantén pulsado para quitarla",
+  "fr": "Touchez une photo pour la mettre en grand · maintenez pour la retirer",
+  "hi": "किसी फ़ोटो को बड़ा बनाने के लिए टैप करें · हटाने के लिए दबाकर रखें",
+  "it": "Tocca una foto per renderla la più grande · tieni premuto per toglierla",
+  "ja": "写真をタップで大きく表示 · 長押しで削除",
+  "pt": "Toque numa foto para ela ficar grande · segure para remover",
+  "zh": "点一张照片让它变成大图 · 长按移除"
+ },
+ "First photo": {
+  "de": "Erstes Foto",
+  "es": "Primera foto",
+  "fr": "Première photo",
+  "hi": "पहली फ़ोटो",
+  "it": "Prima foto",
+  "ja": "最初の写真",
+  "pt": "Primeira foto",
+  "zh": "第一张照片"
+ },
+ "Photo %d — make it first": {
+  "de": "Foto %d – an den Anfang",
+  "es": "Foto %d: ponerla primero",
+  "fr": "Photo %d — la mettre en premier",
+  "hi": "फ़ोटो %d — इसे पहले रखें",
+  "it": "Foto %d: mettila per prima",
+  "ja": "写真%d — 先頭にする",
+  "pt": "Foto %d — colocar primeiro",
+  "zh": "第 %d 张——设为第一张"
+ },
+ "Shuffle": {
+  "de": "Mischen",
+  "es": "Mezclar",
+  "fr": "Mélanger",
+  "hi": "फेरबदल",
+  "it": "Mescola",
+  "ja": "シャッフル",
+  "pt": "Embaralhar",
+  "zh": "随机排列"
+ },
+ "Add a caption (optional)": {
+  "de": "Bildunterschrift hinzufügen (optional)",
+  "es": "Añade un pie de foto (opcional)",
+  "fr": "Ajouter une légende (facultatif)",
+  "hi": "कैप्शन जोड़ें (वैकल्पिक)",
+  "it": "Aggiungi una didascalia (facoltativa)",
+  "ja": "キャプションを追加（任意）",
+  "pt": "Adicionar legenda (opcional)",
+  "zh": "添加说明文字（可选）"
  }
 }
