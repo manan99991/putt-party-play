@@ -30,7 +30,7 @@ struct SmartAlertCard: View {
                     }
                     TextField(L("Other"), text: $custom).keyboardType(.decimalPad).focused($typing)
                         .frame(width: 80).textFieldStyle(.handy)
-                        .onChange(of: custom) { _, t in if let v = Double(t.replacingOccurrences(of: ",", with: ".")), v > 0 { rule.limit = v } }
+                        .onChange(of: custom) { _, t in if let v = Double(t.replacingOccurrences(of: ",", with: ".")), v > 0, v <= kind.maxLimit { rule.limit = v } }
                 }
                 if let c = current {
                     Text("\(L("Right now:")) \(SmartAlerts.number(c, kind)) \(L(kind.unit))\(SmartAlerts.crossed(rule, value: c) ? " — " + L("past your limit, so you'd get this today.") : ".")")
@@ -58,6 +58,7 @@ struct SmartAlertCard: View {
         .cardStyle(padding: HandySpacing.s12)
         .onChange(of: rule.on) { _, on in turned(on) }
         .onChange(of: rule.limit) { _, _ in AlertStore.upsert(rule) }
+        .onAppear { if rule.limit > kind.maxLimit { rule.limit = kind.defaultLimit } }
         .task { refresh(); if rule.on { notifOff = await NotifyPermission.state() == .off } }
     }
 

@@ -42,6 +42,15 @@ enum SmartAlerts {
             }
         }
         var defaultLimit: Double { choices[0] == 2 ? 5 : choices[0] }
+        /// The biggest limit that makes sense (11 Dec, Manan's iPhone: "less than 585 GB free" had been typed in).
+        var maxLimit: Double {
+            switch self {
+            case .screenshots: return 50_000
+            case .lowSpace: return 100
+            case .bigVideos: return 2_000
+            case .gigVideos: return 500
+            }
+        }
         /// Above the limit is the problem (screenshots, videos) — or below it (free space).
         var firesAbove: Bool { self != .lowSpace }
         var needsPhotos: Bool { self != .lowSpace }
