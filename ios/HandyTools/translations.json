@@ -60460,12 +60460,12 @@
   "zh": "打字、说话或拍照——设备端翻译，离线可用且保护隐私。"
  },
  "Video sound": {
-  "de": "Videoton",
+  "de": "Ton aus Video",
   "es": "Sonido del vídeo",
   "fr": "Son de la vidéo",
   "hi": "वीडियो की आवाज़",
   "it": "Audio del video",
-  "ja": "動画の音",
+  "ja": "動画の音声",
   "pt": "Som do vídeo",
   "zh": "视频声音"
  },
@@ -71158,5 +71158,25 @@
   "ja": "動画の音声だけ。M4Aはどこでも再生、編集用にはWAV",
   "pt": "Só o áudio do vídeo — M4A toca em qualquer lugar, WAV para editar",
   "zh": "只要视频里的声音——M4A 到处能放，WAV 适合剪辑"
+ },
+ "There's no sound in this recording — it was made with the sound off, so this file is silent.": {
+  "de": "In dieser Aufnahme ist kein Ton – sie wurde ohne Ton gemacht, daher ist die Datei stumm.",
+  "es": "Esta grabación no tiene sonido: se hizo sin audio, así que el archivo está en silencio.",
+  "fr": "Cet enregistrement n'a pas de son — il a été fait sans le son, ce fichier est donc muet.",
+  "hi": "इस रिकॉर्डिंग में कोई आवाज़ नहीं है — इसे आवाज़ बंद करके बनाया गया था, इसलिए यह फ़ाइल चुप है।",
+  "it": "Questa registrazione non ha audio: è stata fatta senza suono, quindi il file è muto.",
+  "ja": "この録画には音が入っていません（音声オフで撮影）。このファイルは無音です。",
+  "pt": "Esta gravação não tem som — foi feita sem áudio, então o arquivo está mudo.",
+  "zh": "这段录制没有声音——录制时关闭了声音，所以这个文件是无声的。"
+ },
+ "Just the sound:": {
+  "de": "Nur der Ton:",
+  "es": "Solo el sonido:",
+  "fr": "Juste le son :",
+  "hi": "सिर्फ़ आवाज़:",
+  "it": "Solo l'audio:",
+  "ja": "音声のみ：",
+  "pt": "Só o som:",
+  "zh": "仅声音："
  }
 }

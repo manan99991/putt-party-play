@@ -21,6 +21,10 @@ struct AudioConvertView: View {
     @State private var seconds: Double = 0
     @State private var sourceBytes: Int = 0
     @State private var resultBytes: Int = 0
+    /// The source is a video: its size isn't compared with the sound's (54 MB → 14 KB "100% smaller" said nothing).
+    @State private var sourceIsVideo = false
+    /// The result has no sound in it (11 Dec: a screen recording made with the sound off gave a 14 KB silent file).
+    @State private var silent = false
     // Several files at once: converted one after another, then shared together.
     @State private var batch: [URL] = []
     @State private var batchDone: [URL] = []
@@ -227,7 +231,15 @@ struct AudioConvertView: View {
             Label(L("Converted — play it below, then save or share."), systemImage: "checkmark.circle.fill")
                 .font(HandyFont.caption).foregroundStyle(HandyColor.success)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            if resultBytes > 0, sourceBytes > 0 {
+            if silent {
+                Label(L("There's no sound in this recording — it was made with the sound off, so this file is silent."), systemImage: "speaker.slash.fill")
+                    .font(HandyFont.caption).foregroundStyle(HandyColor.amber).frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityIdentifier("audioconvert-silent")
+            }
+            if resultBytes > 0, sourceIsVideo {
+                Text("\(L("Just the sound:")) \(ByteCountFormatter.string(fromByteCount: Int64(resultBytes), countStyle: .file))")
+                    .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .leading)
+            } else if resultBytes > 0, sourceBytes > 0 {
                 let change = Double(resultBytes - sourceBytes) / Double(sourceBytes) * 100
                 Text("\(ByteCountFormatter.string(fromByteCount: Int64(sourceBytes), countStyle: .file)) → \(ByteCountFormatter.string(fromByteCount: Int64(resultBytes), countStyle: .file)) (\(change < 0 ? "\(Int(-change.rounded()))% \(L("smaller"))" : "\(Int(change.rounded()))% \(L("bigger"))"))")
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).frame(maxWidth: .infinity, alignment: .leading)
@@ -257,17 +269,19 @@ struct AudioConvertView: View {
         seconds = 0
         Task { if let d = try? await AVURLAsset(url: local).load(.duration) { seconds = d.seconds.isFinite ? d.seconds : 0 } }
         sourceIsMP3 = url.pathExtension.lowercased() == "mp3"
+        sourceIsVideo = ["mov", "mp4", "m4v"].contains(local.pathExtension.lowercased()) || ["mov", "mp4", "m4v"].contains(url.pathExtension.lowercased())
+        if sourceIsVideo, fileName.hasPrefix("Tenzy-") || fileName.hasPrefix("Shared") { fileName = L("Video sound") }
         // A sensible default: converting an MP3? aim at M4A. Otherwise keep the current choice.
         if sourceIsMP3 { format = .m4a }
         clearResult()
     }
 
     private func reset() {
-        sourceURL = nil; fileName = "Audio"; sourceIsMP3 = false; clearResult()
+        sourceURL = nil; fileName = "Audio"; sourceIsMP3 = false; sourceIsVideo = false; clearResult()
     }
 
     private func clearResult() {
-        resultURL = nil; errorText = nil; progress = 0; resultBytes = 0
+        resultURL = nil; errorText = nil; progress = 0; resultBytes = 0; silent = false
     }
 
     private func run() {
@@ -289,6 +303,7 @@ struct AudioConvertView: View {
                     resultURL = final
                     resultBytes = ((try? FileManager.default.attributesOfItem(atPath: final.path)[.size]) as? NSNumber)?.intValue ?? 0
                     HandyHaptics.success()
+                    Task { let loud = await FunnyMoment.loudness(final, hop: 0.25); if resultURL == final { silent = !loud.isEmpty && (loud.max() ?? 0) < 0.003 } }
                 case .failure(let f):
                     errorText = f.message
                 }
