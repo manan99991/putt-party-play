@@ -1,40 +1,40 @@
-RENDER|kenBurns|10.1 s of video in 8.0 s
-Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (12.754 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
-2026-12-11 19:08:59.766078+0000 HandyTools[16218:51953] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-11 19:08:59.767102+0000 HandyTools[16218:51953] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|lightLeak|11.2 s of video in 12.2 s
-Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (18.837 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
-2026-12-11 19:09:14.009714+0000 HandyTools[16218:51953] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-11 19:09:14.010706+0000 HandyTools[16218:51953] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|pixelate|10.1 s of video in 10.1 s
-Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (12.062 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
-2026-12-11 19:09:25.536188+0000 HandyTools[16218:51476] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-11 19:09:25.537027+0000 HandyTools[16218:51476] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|ripple|11.2 s of video in 9.6 s
-Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' passed (11.023 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' started.
-2026-12-11 19:09:36.461867+0000 HandyTools[16218:51954] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-11 19:09:36.462808+0000 HandyTools[16218:51954] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|copyMachine|11.2 s of video in 8.1 s
-Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' passed (9.404 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' started.
-2026-12-11 19:09:46.047336+0000 HandyTools[16218:51953] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-11 19:09:46.048412+0000 HandyTools[16218:51953] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|slide|9.5 s of video in 6.8 s
-Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' passed (8.309 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' started.
-2026-12-11 19:09:54.219838+0000 HandyTools[16218:51953] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-11 19:09:54.220654+0000 HandyTools[16218:51953] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|swirl|10.6 s of video in 8.9 s
-Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' passed (10.270 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' started.
-2026-12-11 19:10:04.686404+0000 HandyTools[16218:51953] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-11 19:10:04.687330+0000 HandyTools[16218:51953] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|blinds|10.1 s of video in 9.4 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' passed (11.005 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' started.
-2026-12-11 19:10:15.475716+0000 HandyTools[16218:51483] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-11 19:10:15.476471+0000 HandyTools[16218:51483] [] (Fig) signalled err=-12900 at <>:2705
+Test Case '-[HandyToolsTests.StudioTests testWhatChangedIsMeasured]' passed (0.006 seconds).
+Test Suite 'StudioTests' passed at 2026-12-11 19:20:22.235.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.464 (0.466) seconds
+Test Suite 'SummaryEngineTests' started at 2026-12-11 19:20:22.235.
+Test Case '-[HandyToolsTests.SummaryEngineTests testBuiltInRouteGivesRealSentencesFromARecordingFullOfFiller]' started.
+2026-12-11 19:20:22.613815+0000 HandyTools[16218:148872] [IPC] Passing along Asset com.apple.gm.safety_deny.input.foundation_models_framework.api not found in Model Catalog in response to ExecuteRequest
+Test Case '-[HandyToolsTests.SummaryEngineTests testBuiltInRouteGivesRealSentencesFromARecordingFullOfFiller]' passed (0.399 seconds).
+Test Case '-[HandyToolsTests.SummaryEngineTests testModelAnswerIsCutToTheRequestedSentences]' started.
+Test Case '-[HandyToolsTests.SummaryEngineTests testModelAnswerIsCutToTheRequestedSentences]' passed (0.003 seconds).
+Test Suite 'SummaryEngineTests' passed at 2026-12-11 19:20:22.639.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.402 (0.404) seconds
+Test Suite 'SummaryQualityTests' started at 2026-12-11 19:20:22.639.
+Test Case '-[HandyToolsTests.SummaryQualityTests testFillerNeverLeadsAPickedSentence]' started.
+Test Case '-[HandyToolsTests.SummaryQualityTests testFillerNeverLeadsAPickedSentence]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.SummaryQualityTests testFiveSentenceSummaryIsRealSentencesNotFiller]' started.
+Test Case '-[HandyToolsTests.SummaryQualityTests testFiveSentenceSummaryIsRealSentencesNotFiller]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.SummaryQualityTests testOneAndThreeSentenceLengthsAreSubstantial]' started.
+Test Case '-[HandyToolsTests.SummaryQualityTests testOneAndThreeSentenceLengthsAreSubstantial]' passed (0.014 seconds).
+Test Case '-[HandyToolsTests.SummaryQualityTests testRepeatedSentencesAreNotPickedTwice]' started.
+Test Case '-[HandyToolsTests.SummaryQualityTests testRepeatedSentencesAreNotPickedTwice]' passed (0.004 seconds).
+Test Suite 'SummaryQualityTests' passed at 2026-12-11 19:20:22.668.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.026 (0.029) seconds
+Test Suite 'SynthTests' started at 2026-12-11 19:20:22.668.
+Test Case '-[HandyToolsTests.SynthTests testARecordScratchFreezeIsReallyMade]' started.
+2026-12-11 19:20:22.669987+0000 HandyTools[16218:151043] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-11 19:20:22.671154+0000 HandyTools[16218:151043] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-11 19:20:23.295966+0000 HandyTools[16218:152784] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-11 19:20:23.296252+0000 HandyTools[16218:152784] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-11 19:20:23.356089+0000 HandyTools[16218:152784] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-11 19:20:23.356191+0000 HandyTools[16218:152784] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-11 19:20:23.421393+0000 HandyTools[16218:152784] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-11 19:20:23.421498+0000 HandyTools[16218:152784] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-11 19:20:23.421565+0000 HandyTools[16218:152784] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-11 19:20:23.421615+0000 HandyTools[16218:152784] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-11 19:20:23.424236+0000 HandyTools[16218:152784] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-11 19:20:23.424768+0000 HandyTools[16218:152784] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-11 19:20:23.424848+0000 HandyTools[16218:152784] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-11 19:20:23.425293+0000 HandyTools[16218:152784] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-11 19:20:23.427626+0000 HandyTools[16218:152795] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-11 19:20:23.427697+0000 HandyTools[16218:152795] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
