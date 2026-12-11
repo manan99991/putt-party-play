@@ -1,0 +1,40 @@
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile VoiceNotesView.swift
+
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/VoicePickerView.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile VoicePickerView.swift
+
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/VorbisAudio.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile VorbisAudio.swift
+
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/WarrantyView.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile WarrantyView.swift
+
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/WeatherWear.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile WeatherWear.swift
+
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/XLSXWriter.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile XLSXWriter.swift
+
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/ZipMakerView.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile ZipMakerView.swift
+
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ZipPrep.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile ZipPrep.swift
+
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ZipWriter.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile ZipWriter.swift
+
+SwiftCompile normal arm64 /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/HandyTools.build/Debug-iphonesimulator/HandyTools.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile GeneratedAssetSymbols.swift
+
+SwiftCompile normal arm64 Compiling\ StickerMakerView.swift,\ StickerMotion.swift,\ StickerStudio.swift,\ StitchExtras.swift,\ StitchView.swift,\ Stitcher.swift,\ StoreManager.swift,\ StudioView.swift,\ SummaryActions.swift,\ SummaryEngine.swift,\ Synth.swift,\ TextFinish.swift,\ TextStudioView.swift,\ TextTidy.swift,\ TextTools.swift,\ Theme.swift,\ ThinkBoxView.swift,\ ThinkBrain.swift,\ ThinkNumbers.swift,\ ThinkingActions.swift,\ ThinkingContacts.swift,\ ThinkingEngine.swift,\ ThinkingMind.swift,\ ThinkingReminders.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/StickerMakerView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/StickerMotion.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/StickerStudio.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/StitchExtras.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/StitchView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Stitcher.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Store/StoreManager.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/StudioView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/SummaryActions.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SummaryEngine.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Synth.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/TextFinish.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/TextStudioView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/TextTidy.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/TextTools.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Theme.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/ThinkBoxView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ThinkBrain.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ThinkNumbers.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ThinkingActions.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ThinkingContacts.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ThinkingEngine.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ThinkingMind.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ThinkingReminders.swift (in target 'HandyTools' from project 'HandyTools')
