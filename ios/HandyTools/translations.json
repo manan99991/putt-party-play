@@ -65128,5 +65128,765 @@
   "ja": "名刺",
   "pt": "Cartão de visita",
   "zh": "名片"
+ },
+ "Tenzy can't add to your calendar yet. Allow it in Settings › Tenzy › Calendars, or add each event on its own below.": {
+  "de": "Tenzy kann noch nicht in deinen Kalender eintragen. Erlaube es in Einstellungen › Tenzy › Kalender oder füge jeden Termin unten einzeln hinzu.",
+  "es": "Tenzy aún no puede añadir a tu calendario. Permítelo en Ajustes › Tenzy › Calendarios o añade cada evento por separado abajo.",
+  "fr": "Tenzy ne peut pas encore ajouter à votre calendrier. Autorisez-le dans Réglages › Tenzy › Calendriers, ou ajoutez chaque événement ci-dessous.",
+  "hi": "Tenzy अभी आपके कैलेंडर में नहीं जोड़ सकता। सेटिंग्स › Tenzy › कैलेंडर में अनुमति दें, या नीचे हर इवेंट अलग से जोड़ें।",
+  "it": "Tenzy non può ancora aggiungere al calendario. Consentilo in Impostazioni › Tenzy › Calendari o aggiungi ogni evento qui sotto.",
+  "ja": "Tenzyはまだカレンダーに追加できません。設定 › Tenzy › カレンダーで許可するか、下で予定を1件ずつ追加してください。",
+  "pt": "O Tenzy ainda não pode adicionar ao seu calendário. Permita em Ajustes › Tenzy › Calendários ou adicione cada evento abaixo.",
+  "zh": "Tenzy 还不能添加到你的日历。请在“设置 › Tenzy › 日历”中允许，或在下方逐个添加活动。"
+ },
+ "Couldn't add them all — try adding each event on its own below.": {
+  "de": "Konnte nicht alle hinzufügen – füge jeden Termin unten einzeln hinzu.",
+  "es": "No se pudieron añadir todos; añade cada evento por separado abajo.",
+  "fr": "Impossible de tout ajouter — ajoutez chaque événement ci-dessous.",
+  "hi": "सब नहीं जुड़ पाए — नीचे हर इवेंट अलग से जोड़ें।",
+  "it": "Non è stato possibile aggiungerli tutti: aggiungi ogni evento qui sotto.",
+  "ja": "すべては追加できませんでした。下で1件ずつ追加してください。",
+  "pt": "Não foi possível adicionar todos — adicione cada evento abaixo.",
+  "zh": "未能全部添加——请在下方逐个添加。"
+ },
+ "Couldn't add — allow Reminders for Tenzy in Settings, then tap again.": {
+  "de": "Hinzufügen fehlgeschlagen – erlaube Erinnerungen für Tenzy in den Einstellungen und tippe erneut.",
+  "es": "No se pudo añadir: permite Recordatorios para Tenzy en Ajustes y vuelve a tocar.",
+  "fr": "Ajout impossible — autorisez Rappels pour Tenzy dans Réglages, puis touchez à nouveau.",
+  "hi": "जोड़ा नहीं जा सका — सेटिंग्स में Tenzy के लिए रिमाइंडर की अनुमति दें, फिर दोबारा टैप करें।",
+  "it": "Impossibile aggiungere: consenti Promemoria a Tenzy in Impostazioni e tocca di nuovo.",
+  "ja": "追加できませんでした。設定でTenzyのリマインダーを許可してから、もう一度タップしてください。",
+  "pt": "Não foi possível adicionar — permita Lembretes para o Tenzy em Ajustes e toque de novo.",
+  "zh": "无法添加——请在设置中允许 Tenzy 使用提醒事项，然后再点一次。"
+ },
+ "Clean up audio": {
+  "de": "Audio bereinigen",
+  "es": "Limpiar audio",
+  "fr": "Nettoyer l'audio",
+  "hi": "ऑडियो साफ़ करें",
+  "it": "Pulisci audio",
+  "ja": "音声をクリーンに",
+  "pt": "Limpar áudio",
+  "zh": "清理音频"
+ },
+ "Shrink audio": {
+  "de": "Audio verkleinern",
+  "es": "Reducir audio",
+  "fr": "Réduire l'audio",
+  "hi": "ऑडियो छोटा करें",
+  "it": "Riduci audio",
+  "ja": "音声を縮小",
+  "pt": "Reduzir áudio",
+  "zh": "压缩音频"
+ },
+ "Convert audio": {
+  "de": "Audio umwandeln",
+  "es": "Convertir audio",
+  "fr": "Convertir l'audio",
+  "hi": "ऑडियो बदलें",
+  "it": "Converti audio",
+  "ja": "音声を変換",
+  "pt": "Converter áudio",
+  "zh": "转换音频"
+ },
+ "Edit audio": {
+  "de": "Audio bearbeiten",
+  "es": "Editar audio",
+  "fr": "Modifier l'audio",
+  "hi": "ऑडियो एडिट करें",
+  "it": "Modifica audio",
+  "ja": "音声を編集",
+  "pt": "Editar áudio",
+  "zh": "编辑音频"
+ },
+ "Play a single note…": {
+  "de": "Spiel eine einzelne Note …",
+  "es": "Toca una sola nota…",
+  "fr": "Jouez une seule note…",
+  "hi": "एक ही सुर बजाएँ…",
+  "it": "Suona una sola nota…",
+  "ja": "1音だけ鳴らしてください…",
+  "pt": "Toque uma única nota…",
+  "zh": "弹一个单音……"
+ },
+ "Microphone access is off. Allow it in Settings to tune.": {
+  "de": "Mikrofonzugriff ist aus. Erlaube ihn in den Einstellungen zum Stimmen.",
+  "es": "El acceso al micrófono está desactivado. Permítelo en Ajustes para afinar.",
+  "fr": "L'accès au micro est désactivé. Autorisez-le dans Réglages pour accorder.",
+  "hi": "माइक्रोफ़ोन एक्सेस बंद है। ट्यून करने के लिए सेटिंग्स में अनुमति दें।",
+  "it": "L'accesso al microfono è disattivato. Consentilo in Impostazioni per accordare.",
+  "ja": "マイクへのアクセスがオフです。チューニングするには設定で許可してください。",
+  "pt": "O acesso ao microfone está desligado. Permita em Ajustes para afinar.",
+  "zh": "麦克风访问已关闭。请在设置中允许以便调音。"
+ },
+ "Play just this string": {
+  "de": "Nur diese Saite spielen",
+  "es": "Tocar solo esta cuerda",
+  "fr": "Jouer seulement cette corde",
+  "hi": "सिर्फ़ यह तार बजाएँ",
+  "it": "Suona solo questa corda",
+  "ja": "この弦だけ鳴らす",
+  "pt": "Tocar só esta corda",
+  "zh": "只弹这根弦"
+ },
+ "Changing speed…": {
+  "de": "Tempo wird geändert …",
+  "es": "Cambiando la velocidad…",
+  "fr": "Changement de vitesse…",
+  "hi": "रफ़्तार बदल रही है…",
+  "it": "Cambio velocità…",
+  "ja": "速度を変更中…",
+  "pt": "Mudando a velocidade…",
+  "zh": "正在调整速度……"
+ },
+ "Audio mix": {
+  "de": "Audiomix",
+  "es": "Mezcla de audio",
+  "fr": "Mix audio",
+  "hi": "ऑडियो मिक्स",
+  "it": "Mix audio",
+  "ja": "オーディオミックス",
+  "pt": "Mix de áudio",
+  "zh": "音频混合"
+ },
+ "None of these files has sound Tenzy can read.": {
+  "de": "Keine dieser Dateien hat Ton, den Tenzy lesen kann.",
+  "es": "Ninguno de estos archivos tiene sonido que Tenzy pueda leer.",
+  "fr": "Aucun de ces fichiers n'a de son lisible par Tenzy.",
+  "hi": "इनमें से किसी फ़ाइल में ऐसी आवाज़ नहीं जिसे Tenzy पढ़ सके।",
+  "it": "Nessuno di questi file ha un audio leggibile da Tenzy.",
+  "ja": "Tenzyが読める音声のあるファイルがありません。",
+  "pt": "Nenhum destes arquivos tem som que o Tenzy consiga ler.",
+  "zh": "这些文件里都没有 Tenzy 能读取的声音。"
+ },
+ "Couldn't make the video on this phone. Try Sound only, or fewer clips.": {
+  "de": "Das Video ließ sich auf diesem Telefon nicht erstellen. Versuch Nur Ton oder weniger Clips.",
+  "es": "No se pudo crear el vídeo en este teléfono. Prueba Solo sonido o menos clips.",
+  "fr": "Impossible de créer la vidéo sur ce téléphone. Essayez Son seul ou moins de clips.",
+  "hi": "इस फ़ोन पर वीडियो नहीं बन सका। सिर्फ़ आवाज़ या कम क्लिप आज़माएँ।",
+  "it": "Impossibile creare il video su questo telefono. Prova Solo audio o meno clip.",
+  "ja": "この端末では動画を作れませんでした。「音声のみ」にするかクリップを減らしてください。",
+  "pt": "Não foi possível criar o vídeo neste telefone. Tente Só som ou menos clipes.",
+  "zh": "无法在这部手机上生成视频。试试“仅声音”或减少片段。"
+ },
+ "Audio tags": {
+  "de": "Audio-Tags",
+  "es": "Etiquetas de audio",
+  "fr": "Tags audio",
+  "hi": "ऑडियो टैग",
+  "it": "Tag audio",
+  "ja": "オーディオタグ",
+  "pt": "Tags de áudio",
+  "zh": "音频标签"
+ },
+ "Before a return or warranty ends": {
+  "de": "Bevor eine Rückgabe- oder Garantiefrist endet",
+  "es": "Antes de que acabe una devolución o garantía",
+  "fr": "Avant la fin d'un retour ou d'une garantie",
+  "hi": "रिटर्न या वारंटी खत्म होने से पहले",
+  "it": "Prima che scada un reso o una garanzia",
+  "ja": "返品や保証の期限が切れる前に",
+  "pt": "Antes que acabe um prazo de devolução ou garantia",
+  "zh": "退货期或保修到期前"
+ },
+ "Snap the receipt; told before the last day": {
+  "de": "Beleg fotografieren; vor dem letzten Tag erinnert werden",
+  "es": "Haz una foto al recibo; te avisa antes del último día",
+  "fr": "Photographiez le reçu ; prévenu avant le dernier jour",
+  "hi": "रसीद की फ़ोटो लें; आखिरी दिन से पहले याद दिलाया जाएगा",
+  "it": "Fotografa lo scontrino; avvisato prima dell'ultimo giorno",
+  "ja": "レシートを撮れば、最終日の前に通知",
+  "pt": "Fotografe o recibo; aviso antes do último dia",
+  "zh": "拍下收据，截止前提醒你"
+ },
+ "Before an ID or passport expires": {
+  "de": "Bevor ein Ausweis oder Pass abläuft",
+  "es": "Antes de que caduque un documento o pasaporte",
+  "fr": "Avant l'expiration d'une pièce d'identité ou d'un passeport",
+  "hi": "आईडी या पासपोर्ट खत्म होने से पहले",
+  "it": "Prima che scada un documento o il passaporto",
+  "ja": "身分証やパスポートの期限が切れる前に",
+  "pt": "Antes que vença um documento ou passaporte",
+  "zh": "证件或护照过期前"
+ },
+ "Told months ahead, so renewing is never a rush": {
+  "de": "Monate vorher erinnert, damit die Verlängerung nie eilt",
+  "es": "Te avisa con meses de antelación para que renovar nunca sea una prisa",
+  "fr": "Prévenu des mois à l'avance, pour ne jamais renouveler dans l'urgence",
+  "hi": "महीनों पहले याद दिलाया जाता है, ताकि नवीनीकरण में जल्दबाज़ी न हो",
+  "it": "Avvisato mesi prima, così il rinnovo non è mai di corsa",
+  "ja": "数か月前に通知するので、更新で慌てません",
+  "pt": "Aviso com meses de antecedência, para renovar sem pressa",
+  "zh": "提前几个月提醒，续办不再匆忙"
+ },
+ "A plan for my day": {
+  "de": "Ein Plan für meinen Tag",
+  "es": "Un plan para mi día",
+  "fr": "Un plan pour ma journée",
+  "hi": "मेरे दिन का प्लान",
+  "it": "Un piano per la mia giornata",
+  "ja": "今日のプラン",
+  "pt": "Um plano para o meu dia",
+  "zh": "我的一天计划"
+ },
+ "Each morning: what's on, what's due, what to do first": {
+  "de": "Jeden Morgen: was ansteht, was fällig ist, was zuerst",
+  "es": "Cada mañana: qué hay, qué vence y qué hacer primero",
+  "fr": "Chaque matin : ce qui est prévu, ce qui est dû, par quoi commencer",
+  "hi": "हर सुबह: क्या है, क्या बकाया है, पहले क्या करें",
+  "it": "Ogni mattina: cosa c'è, cosa scade, da cosa iniziare",
+  "ja": "毎朝：予定、期限、最初にやること",
+  "pt": "Toda manhã: o que tem, o que vence, o que fazer primeiro",
+  "zh": "每天早上：今天有什么、什么到期、先做什么"
+ },
+ "An evening mood check-in": {
+  "de": "Ein abendlicher Stimmungs-Check",
+  "es": "Un registro de ánimo por la noche",
+  "fr": "Un point sur l'humeur le soir",
+  "hi": "शाम को मूड चेक-इन",
+  "it": "Un check-in serale dell'umore",
+  "ja": "夜の気分チェック",
+  "pt": "Um registro de humor à noite",
+  "zh": "晚间心情记录"
+ },
+ "One tap a day; see your good and bad weeks": {
+  "de": "Ein Tippen am Tag; sieh deine guten und schlechten Wochen",
+  "es": "Un toque al día; mira tus semanas buenas y malas",
+  "fr": "Une touche par jour ; voyez vos bonnes et mauvaises semaines",
+  "hi": "दिन में एक टैप; अपने अच्छे-बुरे हफ़्ते देखें",
+  "it": "Un tocco al giorno; vedi le settimane buone e quelle no",
+  "ja": "1日1タップで、良い週・悪い週が見えます",
+  "pt": "Um toque por dia; veja suas semanas boas e ruins",
+  "zh": "每天点一下，看清好周和坏周"
+ },
+ "Start from one of ours or say what you need": {
+  "de": "Starte mit einem von uns oder sag, was du brauchst",
+  "es": "Empieza con uno nuestro o di lo que necesitas",
+  "fr": "Partez de l'un des nôtres ou dites ce qu'il vous faut",
+  "hi": "हमारे किसी एक से शुरू करें या बताएँ क्या चाहिए",
+  "it": "Parti da uno dei nostri o di' cosa ti serve",
+  "ja": "用意されたものから始めるか、必要なことを伝えて",
+  "pt": "Comece com um dos nossos ou diga do que precisa",
+  "zh": "从我们的现成助手开始，或说出你的需要"
+ },
+ "Jobs Tenzy does for you each day, or a nudge at a time": {
+  "de": "Aufgaben, die Tenzy jeden Tag für dich erledigt, oder ein einzelner Stups",
+  "es": "Tareas que Tenzy hace por ti cada día, o un aviso puntual",
+  "fr": "Des tâches que Tenzy fait pour vous chaque jour, ou un rappel ponctuel",
+  "hi": "काम जो Tenzy रोज़ आपके लिए करता है, या एक बार की याद",
+  "it": "Lavori che Tenzy fa per te ogni giorno, o un promemoria singolo",
+  "ja": "Tenzyが毎日こなす作業や、1回きりのお知らせ",
+  "pt": "Tarefas que o Tenzy faz por você todo dia, ou um lembrete avulso",
+  "zh": "Tenzy 每天替你做的事，或一次性的提醒"
+ },
+ "Photo · ": {
+  "de": "Foto · ",
+  "es": "Foto · ",
+  "fr": "Photo · ",
+  "hi": "फ़ोटो · ",
+  "it": "Foto · ",
+  "ja": "写真 · ",
+  "pt": "Foto · ",
+  "zh": "照片 · "
+ },
+ "Time to run this tool. Tap to open it.": {
+  "de": "Zeit, dieses Werkzeug auszuführen. Tippe, um es zu öffnen.",
+  "es": "Es hora de usar esta herramienta. Toca para abrirla.",
+  "fr": "C'est l'heure de lancer cet outil. Touchez pour l'ouvrir.",
+  "hi": "यह टूल चलाने का समय है। खोलने के लिए टैप करें।",
+  "it": "È ora di usare questo strumento. Tocca per aprirlo.",
+  "ja": "このツールを実行する時間です。タップして開きます。",
+  "pt": "Hora de usar esta ferramenta. Toque para abrir.",
+  "zh": "该运行这个工具了。点按打开。"
+ },
+ "Test · ": {
+  "de": "Test · ",
+  "es": "Prueba · ",
+  "fr": "Test · ",
+  "hi": "टेस्ट · ",
+  "it": "Prova · ",
+  "ja": "テスト · ",
+  "pt": "Teste · ",
+  "zh": "测试 · "
+ },
+ "Your tool": {
+  "de": "Dein Werkzeug",
+  "es": "Tu herramienta",
+  "fr": "Votre outil",
+  "hi": "आपका टूल",
+  "it": "Il tuo strumento",
+  "ja": "あなたのツール",
+  "pt": "Sua ferramenta",
+  "zh": "你的工具"
+ },
+ "Test alert": {
+  "de": "Testmeldung",
+  "es": "Alerta de prueba",
+  "fr": "Alerte de test",
+  "hi": "टेस्ट अलर्ट",
+  "it": "Avviso di prova",
+  "ja": "テスト通知",
+  "pt": "Alerta de teste",
+  "zh": "测试提醒"
+ },
+ "That name is empty or already used. The sheet kept its name.": {
+  "de": "Der Name ist leer oder schon vergeben. Die Tabelle behält ihren Namen.",
+  "es": "El nombre está vacío o ya existe. La hoja conserva su nombre.",
+  "fr": "Ce nom est vide ou déjà utilisé. La feuille garde son nom.",
+  "hi": "नाम खाली है या पहले से इस्तेमाल में है। शीट का नाम वही रहा।",
+  "it": "Il nome è vuoto o già usato. Il foglio mantiene il suo nome.",
+  "ja": "名前が空か、すでに使われています。シート名はそのままです。",
+  "pt": "O nome está vazio ou já existe. A planilha manteve o nome.",
+  "zh": "名称为空或已被使用，表格保留原名。"
+ },
+ "No entries yet": {
+  "de": "Noch keine Einträge",
+  "es": "Aún no hay entradas",
+  "fr": "Aucune entrée pour l'instant",
+  "hi": "अभी कोई एंट्री नहीं",
+  "it": "Ancora nessuna voce",
+  "ja": "まだ項目はありません",
+  "pt": "Nenhuma entrada ainda",
+  "zh": "暂无条目"
+ },
+ "Reads the words in a photo.": {
+  "de": "Liest die Wörter in einem Foto.",
+  "es": "Lee las palabras de una foto.",
+  "fr": "Lit les mots d'une photo.",
+  "hi": "फ़ोटो के शब्द पढ़ता है।",
+  "it": "Legge le parole in una foto.",
+  "ja": "写真の文字を読み取ります。",
+  "pt": "Lê as palavras de uma foto.",
+  "zh": "读取照片中的文字。"
+ },
+ "Finds store, date, items and total.": {
+  "de": "Findet Geschäft, Datum, Artikel und Summe.",
+  "es": "Encuentra tienda, fecha, artículos y total.",
+  "fr": "Trouve le magasin, la date, les articles et le total.",
+  "hi": "दुकान, तारीख, आइटम और कुल ढूँढता है।",
+  "it": "Trova negozio, data, articoli e totale.",
+  "ja": "店名、日付、品目、合計を見つけます。",
+  "pt": "Encontra loja, data, itens e total.",
+  "zh": "找出商店、日期、商品和总额。"
+ },
+ "Boils long text down to the key sentences.": {
+  "de": "Kürzt langen Text auf die wichtigsten Sätze.",
+  "es": "Reduce un texto largo a las frases clave.",
+  "fr": "Réduit un long texte à ses phrases clés.",
+  "hi": "लंबे टेक्स्ट को मुख्य वाक्यों तक छोटा करता है।",
+  "it": "Riduce un testo lungo alle frasi chiave.",
+  "ja": "長い文章を要点の文に絞ります。",
+  "pt": "Reduz um texto longo às frases-chave.",
+  "zh": "把长文压缩成关键句。"
+ },
+ "Makes a photo fit under a size you pick.": {
+  "de": "Bringt ein Foto unter eine gewählte Größe.",
+  "es": "Ajusta una foto por debajo del tamaño que elijas.",
+  "fr": "Fait tenir une photo sous la taille choisie.",
+  "hi": "फ़ोटो को आपकी चुनी साइज़ से छोटा करता है।",
+  "it": "Fa stare una foto sotto la dimensione scelta.",
+  "ja": "写真を選んだサイズ以下に収めます。",
+  "pt": "Deixa uma foto abaixo do tamanho escolhido.",
+  "zh": "把照片压到你选的大小以内。"
+ },
+ "Removes where and when a photo was taken.": {
+  "de": "Entfernt, wo und wann ein Foto aufgenommen wurde.",
+  "es": "Quita dónde y cuándo se hizo una foto.",
+  "fr": "Supprime où et quand une photo a été prise.",
+  "hi": "फ़ोटो कहाँ और कब ली गई, यह हटाता है।",
+  "it": "Rimuove dove e quando è stata scattata una foto.",
+  "ja": "撮影場所と日時を削除します。",
+  "pt": "Remove onde e quando a foto foi tirada.",
+  "zh": "去除照片的拍摄地点和时间。"
+ },
+ "Lifts the main subject off its background.": {
+  "de": "Hebt das Hauptmotiv vom Hintergrund ab.",
+  "es": "Separa el sujeto principal del fondo.",
+  "fr": "Détache le sujet principal de son arrière-plan.",
+  "hi": "मुख्य चीज़ को बैकग्राउंड से अलग करता है।",
+  "it": "Separa il soggetto principale dallo sfondo.",
+  "ja": "主な被写体を背景から切り抜きます。",
+  "pt": "Separa o objeto principal do fundo.",
+  "zh": "把主体从背景中抠出。"
+ },
+ "Sharpens and balances the photo.": {
+  "de": "Schärft das Foto und gleicht es aus.",
+  "es": "Da nitidez y equilibra la foto.",
+  "fr": "Rend la photo plus nette et équilibrée.",
+  "hi": "फ़ोटो को तीखा और संतुलित करता है।",
+  "it": "Rende la foto più nitida ed equilibrata.",
+  "ja": "写真をシャープにし、バランスを整えます。",
+  "pt": "Deixa a foto mais nítida e equilibrada.",
+  "zh": "锐化并平衡照片。"
+ },
+ "Saves the photo as JPG, PNG or HEIC.": {
+  "de": "Speichert das Foto als JPG, PNG oder HEIC.",
+  "es": "Guarda la foto como JPG, PNG o HEIC.",
+  "fr": "Enregistre la photo en JPG, PNG ou HEIC.",
+  "hi": "फ़ोटो को JPG, PNG या HEIC में सेव करता है।",
+  "it": "Salva la foto come JPG, PNG o HEIC.",
+  "ja": "写真をJPG、PNG、HEICで保存します。",
+  "pt": "Salva a foto como JPG, PNG ou HEIC.",
+  "zh": "将照片存为 JPG、PNG 或 HEIC。"
+ },
+ "Turns card text into a contact file.": {
+  "de": "Macht aus Kartentext eine Kontaktdatei.",
+  "es": "Convierte el texto de una tarjeta en un contacto.",
+  "fr": "Transforme le texte d'une carte en fiche contact.",
+  "hi": "कार्ड के टेक्स्ट से संपर्क फ़ाइल बनाता है।",
+  "it": "Trasforma il testo di un biglietto in un contatto.",
+  "ja": "名刺の文字を連絡先ファイルにします。",
+  "pt": "Transforma o texto de um cartão em contato.",
+  "zh": "把名片文字变成联系人文件。"
+ },
+ "Turns event text into a calendar file.": {
+  "de": "Macht aus Termintext eine Kalenderdatei.",
+  "es": "Convierte el texto de un evento en un archivo de calendario.",
+  "fr": "Transforme le texte d'un événement en fichier calendrier.",
+  "hi": "इवेंट के टेक्स्ट से कैलेंडर फ़ाइल बनाता है।",
+  "it": "Trasforma il testo di un evento in un file calendario.",
+  "ja": "予定の文字をカレンダーファイルにします。",
+  "pt": "Transforma o texto de um evento em arquivo de calendário.",
+  "zh": "把活动文字变成日历文件。"
+ },
+ "Pulls out the things someone has to do.": {
+  "de": "Zieht heraus, was jemand erledigen muss.",
+  "es": "Saca las tareas que alguien tiene que hacer.",
+  "fr": "Extrait ce que quelqu'un doit faire.",
+  "hi": "किसे क्या करना है, वह निकालता है।",
+  "it": "Estrae le cose che qualcuno deve fare.",
+  "ja": "誰かがやるべきことを抜き出します。",
+  "pt": "Extrai o que alguém precisa fazer.",
+  "zh": "找出某人需要做的事。"
+ },
+ "Covers faces and personal numbers.": {
+  "de": "Verdeckt Gesichter und persönliche Nummern.",
+  "es": "Tapa caras y números personales.",
+  "fr": "Masque les visages et numéros personnels.",
+  "hi": "चेहरे और निजी नंबर ढकता है।",
+  "it": "Copre volti e numeri personali.",
+  "ja": "顔や個人の番号を隠します。",
+  "pt": "Cobre rostos e números pessoais.",
+  "zh": "遮挡人脸和个人号码。"
+ },
+ "Crops to a passport or ID photo size.": {
+  "de": "Schneidet auf Pass- oder Ausweisgröße zu.",
+  "es": "Recorta al tamaño de pasaporte o carné.",
+  "fr": "Recadre au format passeport ou pièce d'identité.",
+  "hi": "पासपोर्ट या आईडी फ़ोटो साइज़ में काटता है।",
+  "it": "Ritaglia al formato passaporto o documento.",
+  "ja": "パスポートや証明写真のサイズに切り抜きます。",
+  "pt": "Corta no tamanho de passaporte ou documento.",
+  "zh": "裁成护照或证件照尺寸。"
+ },
+ "Removes extra spaces, blank gaps and repeated lines.": {
+  "de": "Entfernt zusätzliche Leerzeichen, leere Lücken und doppelte Zeilen.",
+  "es": "Quita espacios de más, huecos en blanco y líneas repetidas.",
+  "fr": "Supprime espaces en trop, vides et lignes répétées.",
+  "hi": "फ़ालतू स्पेस, खाली जगह और दोहराई लाइनें हटाता है।",
+  "it": "Toglie spazi in più, vuoti e righe ripetute.",
+  "ja": "余分な空白、空行、重複行を取り除きます。",
+  "pt": "Remove espaços a mais, lacunas e linhas repetidas.",
+  "zh": "删除多余空格、空行和重复行。"
+ },
+ "Lists every web link, email address and phone number.": {
+  "de": "Listet jeden Weblink, jede E-Mail-Adresse und Telefonnummer auf.",
+  "es": "Enumera cada enlace, correo y número de teléfono.",
+  "fr": "Liste chaque lien, adresse e-mail et numéro de téléphone.",
+  "hi": "हर वेब लिंक, ईमेल पता और फ़ोन नंबर की सूची बनाता है।",
+  "it": "Elenca ogni link, indirizzo email e numero di telefono.",
+  "ja": "リンク、メールアドレス、電話番号をすべて一覧にします。",
+  "pt": "Lista cada link, e-mail e número de telefone.",
+  "zh": "列出所有网址、邮箱和电话号码。"
+ },
+ "Turns rows of text into a spreadsheet (CSV) file.": {
+  "de": "Macht aus Textzeilen eine Tabellendatei (CSV).",
+  "es": "Convierte filas de texto en una hoja de cálculo (CSV).",
+  "fr": "Transforme des lignes de texte en tableur (CSV).",
+  "hi": "टेक्स्ट की पंक्तियों से स्प्रेडशीट (CSV) फ़ाइल बनाता है।",
+  "it": "Trasforma righe di testo in un foglio di calcolo (CSV).",
+  "ja": "テキストの行を表計算ファイル（CSV）にします。",
+  "pt": "Transforma linhas de texto em planilha (CSV).",
+  "zh": "把文字行变成表格（CSV）文件。"
+ },
+ "Says if a message looks like a scam, and why.": {
+  "de": "Sagt, ob eine Nachricht nach Betrug aussieht, und warum.",
+  "es": "Dice si un mensaje parece una estafa y por qué.",
+  "fr": "Dit si un message ressemble à une arnaque, et pourquoi.",
+  "hi": "बताता है कि कोई मैसेज ठगी लगता है या नहीं, और क्यों।",
+  "it": "Dice se un messaggio sembra una truffa e perché.",
+  "ja": "メッセージが詐欺っぽいかどうかと、その理由を伝えます。",
+  "pt": "Diz se uma mensagem parece golpe e por quê.",
+  "zh": "判断消息是否像诈骗，并说明原因。"
+ },
+ "Strips the tracking off web links.": {
+  "de": "Entfernt das Tracking aus Weblinks.",
+  "es": "Quita el rastreo de los enlaces.",
+  "fr": "Retire le pistage des liens.",
+  "hi": "वेब लिंक से ट्रैकिंग हटाता है।",
+  "it": "Rimuove il tracciamento dai link.",
+  "ja": "リンクから追跡用の情報を取り除きます。",
+  "pt": "Remove o rastreamento dos links.",
+  "zh": "去除网址中的跟踪参数。"
+ },
+ "Compares unit prices and names the best deal.": {
+  "de": "Vergleicht Grundpreise und nennt das beste Angebot.",
+  "es": "Compara precios por unidad y dice cuál es la mejor oferta.",
+  "fr": "Compare les prix unitaires et désigne la meilleure offre.",
+  "hi": "प्रति-यूनिट कीमतें मिलाकर सबसे अच्छा सौदा बताता है।",
+  "it": "Confronta i prezzi unitari e indica l'offerta migliore.",
+  "ja": "単価を比べて一番お得なものを示します。",
+  "pt": "Compara preços por unidade e aponta a melhor oferta.",
+  "zh": "比较单价，指出最划算的。"
+ },
+ "Turns text or a link into a QR code.": {
+  "de": "Macht aus Text oder einem Link einen QR-Code.",
+  "es": "Convierte un texto o un enlace en un código QR.",
+  "fr": "Transforme un texte ou un lien en QR code.",
+  "hi": "टेक्स्ट या लिंक से QR कोड बनाता है।",
+  "it": "Trasforma un testo o un link in un codice QR.",
+  "ja": "文字やリンクをQRコードにします。",
+  "pt": "Transforma texto ou link em código QR.",
+  "zh": "把文字或链接变成二维码。"
+ },
+ "Says what the photo shows.": {
+  "de": "Sagt, was das Foto zeigt.",
+  "es": "Dice lo que muestra la foto.",
+  "fr": "Dit ce que montre la photo.",
+  "hi": "बताता है फ़ोटो में क्या है।",
+  "it": "Dice cosa mostra la foto.",
+  "ja": "写真に写っているものを伝えます。",
+  "pt": "Diz o que a foto mostra.",
+  "zh": "说出照片里有什么。"
+ },
+ "Names the plant, animal, object or barcode.": {
+  "de": "Benennt Pflanze, Tier, Gegenstand oder Barcode.",
+  "es": "Identifica la planta, el animal, el objeto o el código de barras.",
+  "fr": "Nomme la plante, l'animal, l'objet ou le code-barres.",
+  "hi": "पौधे, जानवर, वस्तु या बारकोड का नाम बताता है।",
+  "it": "Riconosce pianta, animale, oggetto o codice a barre.",
+  "ja": "植物、動物、物、バーコードの名前を示します。",
+  "pt": "Identifica a planta, o animal, o objeto ou o código de barras.",
+  "zh": "识别植物、动物、物品或条形码。"
+ },
+ "Turns the photo into a searchable PDF.": {
+  "de": "Macht aus dem Foto ein durchsuchbares PDF.",
+  "es": "Convierte la foto en un PDF con búsqueda.",
+  "fr": "Transforme la photo en PDF consultable.",
+  "hi": "फ़ोटो को खोजने लायक PDF बनाता है।",
+  "it": "Trasforma la foto in un PDF ricercabile.",
+  "ja": "写真を検索できるPDFにします。",
+  "pt": "Transforma a foto em PDF pesquisável.",
+  "zh": "把照片变成可搜索的 PDF。"
+ },
+ "Writes your words and today's date across it, so a copy can't be misused.": {
+  "de": "Schreibt deine Worte und das heutige Datum darüber, damit eine Kopie nicht missbraucht werden kann.",
+  "es": "Escribe tus palabras y la fecha de hoy encima, para que no se pueda usar mal una copia.",
+  "fr": "Inscrit vos mots et la date du jour en travers, pour qu'une copie ne puisse pas être détournée.",
+  "hi": "आपके शब्द और आज की तारीख ऊपर लिखता है, ताकि कॉपी का गलत इस्तेमाल न हो।",
+  "it": "Scrive le tue parole e la data di oggi sopra, così una copia non può essere usata impropriamente.",
+  "ja": "文字と今日の日付を重ねて入れ、コピーの悪用を防ぎます。",
+  "pt": "Escreve suas palavras e a data de hoje por cima, para que uma cópia não seja mal usada.",
+  "zh": "在上面写上你的文字和今天的日期，防止副本被滥用。"
+ },
+ "Fits an exact size in pixels, for ID photos and upload forms.": {
+  "de": "Passt auf eine exakte Pixelgröße, für Passfotos und Upload-Formulare.",
+  "es": "Ajusta a un tamaño exacto en píxeles, para fotos de carné y formularios.",
+  "fr": "Ajuste à une taille exacte en pixels, pour photos d'identité et formulaires.",
+  "hi": "ठीक पिक्सेल साइज़ में फ़िट करता है, आईडी फ़ोटो और फ़ॉर्म के लिए।",
+  "it": "Adatta a una misura esatta in pixel, per foto tessera e moduli.",
+  "ja": "証明写真やアップロード用に、ピクセル単位で正確なサイズにします。",
+  "pt": "Ajusta a um tamanho exato em pixels, para fotos 3x4 e formulários.",
+  "zh": "调整为精确像素尺寸，用于证件照和上传表单。"
+ },
+ "Puts your saved signature, your name and today's date where you placed them.": {
+  "de": "Setzt deine gespeicherte Unterschrift, deinen Namen und das heutige Datum dorthin, wo du sie platziert hast.",
+  "es": "Pone tu firma guardada, tu nombre y la fecha de hoy donde los colocaste.",
+  "fr": "Place votre signature enregistrée, votre nom et la date du jour là où vous les avez mis.",
+  "hi": "आपके सेव किए हस्ताक्षर, नाम और आज की तारीख वहीं लगाता है जहाँ आपने रखे।",
+  "it": "Mette la firma salvata, il tuo nome e la data di oggi dove li hai posizionati.",
+  "ja": "保存した署名、名前、今日の日付を、置いた場所に入れます。",
+  "pt": "Coloca sua assinatura salva, seu nome e a data de hoje onde você posicionou.",
+  "zh": "把保存的签名、你的名字和今天的日期放到你指定的位置。"
+ },
+ "Date, store, total and tax as one row.": {
+  "de": "Datum, Geschäft, Summe und Steuer als eine Zeile.",
+  "es": "Fecha, tienda, total e impuestos en una fila.",
+  "fr": "Date, magasin, total et taxes sur une ligne.",
+  "hi": "तारीख, दुकान, कुल और टैक्स एक पंक्ति में।",
+  "it": "Data, negozio, totale e tasse in una riga.",
+  "ja": "日付、店名、合計、税を1行に。",
+  "pt": "Data, loja, total e impostos em uma linha.",
+  "zh": "日期、商店、总额和税额合成一行。"
+ },
+ "Puts the last day to return it in your calendar, counted from the receipt's date.": {
+  "de": "Trägt den letzten Rückgabetag in deinen Kalender ein, gezählt ab dem Belegdatum.",
+  "es": "Pone en tu calendario el último día para devolverlo, contado desde la fecha del recibo.",
+  "fr": "Inscrit dans votre calendrier le dernier jour de retour, compté depuis la date du reçu.",
+  "hi": "रसीद की तारीख से गिनकर लौटाने का आखिरी दिन आपके कैलेंडर में डालता है।",
+  "it": "Mette in calendario l'ultimo giorno per il reso, contato dalla data dello scontrino.",
+  "ja": "レシートの日付から数えた返品の最終日をカレンダーに入れます。",
+  "pt": "Coloca no calendário o último dia para devolver, contado a partir da data do recibo.",
+  "zh": "按收据日期计算，把最后退货日加入日历。"
+ },
+ "Makes a video fit under a size you pick, and leaves its location behind.": {
+  "de": "Bringt ein Video unter eine gewählte Größe und lässt den Standort weg.",
+  "es": "Ajusta un vídeo por debajo del tamaño que elijas y quita su ubicación.",
+  "fr": "Fait tenir une vidéo sous la taille choisie et laisse sa localisation de côté.",
+  "hi": "वीडियो को चुनी साइज़ से छोटा करता है और लोकेशन हटा देता है।",
+  "it": "Fa stare un video sotto la dimensione scelta e ne toglie la posizione.",
+  "ja": "動画を選んだサイズ以下にし、位置情報を外します。",
+  "pt": "Deixa um vídeo abaixo do tamanho escolhido e tira a localização.",
+  "zh": "把视频压到你选的大小以内，并去掉位置信息。"
+ },
+ "Takes one sharp picture out of the video.": {
+  "de": "Holt ein scharfes Bild aus dem Video.",
+  "es": "Saca una imagen nítida del vídeo.",
+  "fr": "Extrait une image nette de la vidéo.",
+  "hi": "वीडियो से एक साफ़ तस्वीर निकालता है।",
+  "it": "Estrae un'immagine nitida dal video.",
+  "ja": "動画から鮮明な1枚を取り出します。",
+  "pt": "Tira uma imagem nítida do vídeo.",
+  "zh": "从视频中截取一张清晰画面。"
+ },
+ "The same video with no sound.": {
+  "de": "Dasselbe Video ohne Ton.",
+  "es": "El mismo vídeo sin sonido.",
+  "fr": "La même vidéo sans le son.",
+  "hi": "वही वीडियो, बिना आवाज़।",
+  "it": "Lo stesso video senza audio.",
+  "ja": "同じ動画を無音で。",
+  "pt": "O mesmo vídeo sem som.",
+  "zh": "同一视频，去掉声音。"
+ },
+ "Just the sound, as an audio file.": {
+  "de": "Nur der Ton, als Audiodatei.",
+  "es": "Solo el sonido, como archivo de audio.",
+  "fr": "Seulement le son, en fichier audio.",
+  "hi": "सिर्फ़ आवाज़, ऑडियो फ़ाइल के रूप में।",
+  "it": "Solo l'audio, come file audio.",
+  "ja": "音声だけをオーディオファイルに。",
+  "pt": "Só o som, como arquivo de áudio.",
+  "zh": "只保留声音，存为音频文件。"
+ },
+ "Adds the rows to the same sheet every time, one sheet a month.": {
+  "de": "Fügt die Zeilen jedes Mal derselben Tabelle hinzu, eine Tabelle pro Monat.",
+  "es": "Añade las filas siempre a la misma hoja, una hoja por mes.",
+  "fr": "Ajoute les lignes à la même feuille à chaque fois, une feuille par mois.",
+  "hi": "हर बार पंक्तियाँ उसी शीट में जोड़ता है, हर महीने एक शीट।",
+  "it": "Aggiunge le righe sempre allo stesso foglio, un foglio al mese.",
+  "ja": "毎回同じシートに行を追加します。シートは月ごと。",
+  "pt": "Adiciona as linhas sempre à mesma planilha, uma por mês.",
+  "zh": "每次都把行加到同一张表里，每月一张。"
+ },
+ "Opens a WhatsApp chat with a number without saving it as a contact.": {
+  "de": "Öffnet einen WhatsApp-Chat mit einer Nummer, ohne sie als Kontakt zu speichern.",
+  "es": "Abre un chat de WhatsApp con un número sin guardarlo como contacto.",
+  "fr": "Ouvre une discussion WhatsApp avec un numéro sans l'enregistrer en contact.",
+  "hi": "किसी नंबर को संपर्क में सेव किए बिना उससे WhatsApp चैट खोलता है।",
+  "it": "Apre una chat WhatsApp con un numero senza salvarlo come contatto.",
+  "ja": "番号を連絡先に保存せずにWhatsAppのチャットを開きます。",
+  "pt": "Abre uma conversa no WhatsApp com um número sem salvá-lo nos contatos.",
+  "zh": "无需存为联系人即可与某号码打开 WhatsApp 聊天。"
+ },
+ "A code another phone scans to save the contact. Only what you typed is included.": {
+  "de": "Ein Code, den ein anderes Telefon scannt, um den Kontakt zu speichern. Nur was du eingegeben hast, ist enthalten.",
+  "es": "Un código que otro teléfono escanea para guardar el contacto. Solo incluye lo que escribiste.",
+  "fr": "Un code qu'un autre téléphone scanne pour enregistrer le contact. Seul ce que vous avez tapé est inclus.",
+  "hi": "एक कोड जिसे दूसरा फ़ोन स्कैन करके संपर्क सेव करता है। सिर्फ़ वही शामिल है जो आपने लिखा।",
+  "it": "Un codice che un altro telefono scansiona per salvare il contatto. Include solo ciò che hai scritto.",
+  "ja": "別の端末が読み取って連絡先を保存できるコード。入力した内容だけが入ります。",
+  "pt": "Um código que outro telefone escaneia para salvar o contato. Só inclui o que você digitou.",
+  "zh": "另一部手机扫码即可保存联系人，只包含你填写的内容。"
+ },
+ "Finds the network name and password and makes a code guests scan to join. No typing.": {
+  "de": "Findet Netzwerkname und Passwort und macht einen Code, den Gäste zum Verbinden scannen. Ohne Tippen.",
+  "es": "Encuentra el nombre de la red y la contraseña y crea un código que los invitados escanean para conectarse. Sin escribir.",
+  "fr": "Trouve le nom du réseau et le mot de passe et crée un code que les invités scannent pour se connecter. Sans rien taper.",
+  "hi": "नेटवर्क का नाम और पासवर्ड ढूँढकर कोड बनाता है जिसे मेहमान स्कैन करके जुड़ते हैं। टाइप करने की ज़रूरत नहीं।",
+  "it": "Trova nome della rete e password e crea un codice che gli ospiti scansionano per connettersi. Senza digitare.",
+  "ja": "ネットワーク名とパスワードを見つけ、ゲストが読み取るだけで接続できるコードを作ります。入力不要。",
+  "pt": "Encontra o nome da rede e a senha e cria um código que os convidados escaneiam para entrar. Sem digitar.",
+  "zh": "找出网络名称和密码，生成访客扫码即可连接的二维码，无需输入。"
+ },
+ "Keeps the first or last part, for stories and status posts with a time limit.": {
+  "de": "Behält den Anfang oder das Ende, für Stories und Statusbeiträge mit Zeitlimit.",
+  "es": "Conserva el principio o el final, para historias y estados con límite de tiempo.",
+  "fr": "Garde le début ou la fin, pour les stories et statuts limités dans le temps.",
+  "hi": "शुरुआत या अंत रखता है, समय-सीमा वाली स्टोरी और स्टेटस के लिए।",
+  "it": "Tiene l'inizio o la fine, per storie e stati con limite di tempo.",
+  "ja": "時間制限のあるストーリーやステータス用に、最初か最後を残します。",
+  "pt": "Mantém o começo ou o fim, para stories e status com limite de tempo.",
+  "zh": "保留开头或结尾，适合有时长限制的快拍和状态。"
+ },
+ "Turns the first six seconds into a GIF that plays anywhere.": {
+  "de": "Macht aus den ersten sechs Sekunden ein GIF, das überall läuft.",
+  "es": "Convierte los primeros seis segundos en un GIF que funciona en cualquier sitio.",
+  "fr": "Transforme les six premières secondes en GIF lisible partout.",
+  "hi": "पहले छह सेकंड को ऐसा GIF बनाता है जो हर जगह चले।",
+  "it": "Trasforma i primi sei secondi in una GIF che funziona ovunque.",
+  "ja": "最初の6秒を、どこでも再生できるGIFにします。",
+  "pt": "Transforma os primeiros seis segundos em um GIF que roda em qualquer lugar.",
+  "zh": "把前六秒做成到处都能播放的 GIF。"
+ },
+ "Turns a sideways or upside-down video the right way up.": {
+  "de": "Dreht ein seitliches oder kopfstehendes Video richtig herum.",
+  "es": "Endereza un vídeo de lado o al revés.",
+  "fr": "Remet à l'endroit une vidéo de travers ou à l'envers.",
+  "hi": "टेढ़े या उल्टे वीडियो को सीधा करता है।",
+  "it": "Raddrizza un video girato di lato o al contrario.",
+  "ja": "横向きや逆さまの動画を正しい向きに直します。",
+  "pt": "Desvira um vídeo de lado ou de cabeça para baixo.",
+  "zh": "把横着或倒过来的视频转正。"
+ },
+ "Crops the middle to the tall shape phones and stories use.": {
+  "de": "Schneidet die Mitte auf das hohe Format, das Telefone und Stories nutzen.",
+  "es": "Recorta el centro al formato vertical que usan los móviles y las historias.",
+  "fr": "Recadre le centre au format haut des téléphones et des stories.",
+  "hi": "बीच का हिस्सा उस लंबे आकार में काटता है जो फ़ोन और स्टोरी में चलता है।",
+  "it": "Ritaglia il centro nel formato verticale di telefoni e storie.",
+  "ja": "中央を、スマホやストーリー用の縦長に切り抜きます。",
+  "pt": "Corta o centro no formato vertical que celulares e stories usam.",
+  "zh": "将中间部分裁成手机和快拍使用的竖屏比例。"
+ },
+ "helper": {
+  "de": "Helfer",
+  "es": "asistente",
+  "fr": "assistant",
+  "hi": "हेल्पर",
+  "it": "aiutante",
+  "ja": "個のヘルパー",
+  "pt": "ajudante",
+  "zh": "个助手"
+ },
+ "autorun on": {
+  "de": "Autorun an",
+  "es": "autorun activo",
+  "fr": "autorun actif",
+  "hi": "ऑटोरन चालू",
+  "it": "autorun attivo",
+  "ja": "件のオートラン",
+  "pt": "autorun ativo",
+  "zh": "个自动任务已开"
+ },
+ "autoruns on": {
+  "de": "Autoruns an",
+  "es": "autoruns activos",
+  "fr": "autoruns actifs",
+  "hi": "ऑटोरन चालू",
+  "it": "autorun attivi",
+  "ja": "件のオートラン",
+  "pt": "autoruns ativos",
+  "zh": "个自动任务已开"
+ },
+ "sheet": {
+  "de": "Tabelle",
+  "es": "hoja",
+  "fr": "feuille",
+  "hi": "शीट",
+  "it": "foglio",
+  "ja": "枚のシート",
+  "pt": "planilha",
+  "zh": "张表"
  }
 }
