@@ -1,1 +1,4 @@
 Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages1]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:219: error: -[HandyToolsUITests.ResultPageTests testFlowResultPages1] : XCTAssertTrue failed - Result pages that broke:
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages1]' failed (1324.237 seconds).
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages2]' started.
