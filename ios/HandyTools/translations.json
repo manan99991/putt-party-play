@@ -71258,5 +71258,15 @@
   "ja": "メニューの写真を選ぶ",
   "pt": "Escolher fotos do cardápio",
   "zh": "选择菜单照片"
+ },
+ "Adds a Business section to All helpers": {
+  "de": "Fügt bei „Alle Helfer“ einen Bereich Geschäft hinzu",
+  "es": "Añade una sección Negocio en Todos los asistentes",
+  "fr": "Ajoute une section Entreprise dans Tous les assistants",
+  "hi": "सभी हेल्पर में बिज़नेस सेक्शन जोड़ता है",
+  "it": "Aggiunge una sezione Attività in Tutti gli aiutanti",
+  "ja": "「すべてのヘルパー」にビジネスの欄を追加",
+  "pt": "Adiciona uma seção Negócio em Todos os ajudantes",
+  "zh": "在“全部助手”中加入商务分区"
  }
 }

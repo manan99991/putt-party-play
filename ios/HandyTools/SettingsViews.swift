@@ -577,7 +577,7 @@ struct BusinessSwitch: View {
         Toggle(isOn: $on) {
             VStack(alignment: .leading, spacing: 3) {
                 Text(L("I run a small business")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
-                Text(L("Adds a Business section to Home"))
+                Text(L("Adds a Business section to All helpers"))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             }
         }
