@@ -99,7 +99,10 @@ struct UntangleView: View {
                     }.compactButton()
                     PhotosPicker(selection: $shot, matching: .images) { Label(L("Screenshot"), systemImage: "text.viewfinder") }.compactButton()
                     PasteTextButton { input = $0 }
-                    if !input.isEmpty { Button(L("Clear")) { input = ""; plan = nil; UntangleCheckIns.cancelAll() }.textButton() }
+                    // Always laid out (hidden while empty) so the first letter typed doesn't push Make my plan down
+                    // under the thumb (10 Dec, Manan's iPhone).
+                    Button(L("Clear")) { input = ""; plan = nil; UntangleCheckIns.cancelAll() }.textButton()
+                        .opacity(input.isEmpty ? 0 : 1).disabled(input.isEmpty).accessibilityHidden(input.isEmpty)
                 }
             if speech.running { Text(L("Listening… say everything you need to do, and how you feel.")).font(HandyFont.caption).foregroundStyle(HandyColor.accent) }
             if reading { ToolProgressBar(label: "Reading your screenshot…", showsTime: false) }

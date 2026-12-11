@@ -85,7 +85,9 @@ struct ThinkBoxView: View {
                     }.compactButton()
                     PhotosPicker(selection: $shot, matching: .images) { Label(L("Screenshot"), systemImage: "text.viewfinder") }.compactButton()
                     PasteTextButton { s in input = input.isEmpty ? s : input + "\n" + s }
-                    if !input.isEmpty { Button(L("Clear")) { input = "" }.textButton() }
+                    // Laid out while empty too, so typing doesn't wrap it onto a new line and shift the button below.
+                    Button(L("Clear")) { input = "" }.textButton()
+                        .opacity(input.isEmpty ? 0 : 1).disabled(input.isEmpty).accessibilityHidden(input.isEmpty)
                 }
             if speech.running { Text(L("Listening… say it the way you'd tell a friend.")).font(HandyFont.caption).foregroundStyle(HandyColor.accent) }
             if reading { ToolProgressBar(label: "Reading your screenshot…", showsTime: false) }
