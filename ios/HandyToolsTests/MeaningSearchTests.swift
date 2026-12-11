@@ -62,4 +62,14 @@ final class MeaningSearchTests: XCTestCase {
         XCTAssertEqual(r.first, "rec")
         XCTAssertFalse(r.contains("sig"))
     }
+
+    /// 11 Dec, Manan's iPhone: "reply to a message" also listed flows that answered only "message" (through "post").
+    func testShortQueryKeepsFullAnswers() {
+        let d: [MeaningSearch.Doc] = [
+            .init(id: "text", kind: .tool, title: "Fix or rewrite text", body: "Fix, rewrite or shorten any text", keywords: ["reply", "message", "email"]),
+            .init(id: "sketch", kind: .flow, title: "Sketch and post a photo", body: "Applies an art style and posts it", keywords: []),
+        ]
+        let s: (String) -> Set<String> = { w in w == "message" ? ["message", "post"] : [] }
+        XCTAssertEqual(MeaningSearch.rank("reply to a message", docs: d, synonyms: s).map(\.id), ["text"])
+    }
 }

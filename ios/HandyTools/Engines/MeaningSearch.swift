@@ -109,6 +109,7 @@ enum MeaningSearch {
             return 0.5 + log((n + 1) / Double(df + 1)) / log(n + 1)
         }
         var hits: [Hit] = []
+        var whole = Set<String>()   // results that answer every word of the query
         for p in prepared {
             var total = 0.0, matched = 0
             for (fi, f) in forms.enumerated() {
@@ -129,8 +130,12 @@ enum MeaningSearch {
                 if p.titleLine.contains(phrase) { score += 6 } else if p.keyLines.contains(where: { $0.contains(phrase) }) { score += 4.5 }
             }
             if p.titleLine == phrase { score += 4 }
+            if matched == forms.count { whole.insert(p.doc.id) }
             hits.append(Hit(id: p.doc.id, kind: p.doc.kind, score: score))
         }
+        // 11 Dec, Manan's iPhone: "reply to a message" also offered an art-filter flow and a beat reel — each answered only
+        // "message" (as "post"). A short query that some results answer in full keeps just those.
+        if forms.count >= 2, forms.count <= 3, !whole.isEmpty { hits = hits.filter { whole.contains($0.id) } }
         let sorted = hits.sorted { $0.score != $1.score ? $0.score > $1.score : $0.id < $1.id }
         // Only real answers: a result far weaker than the best one is noise, not a suggestion.
         guard let top = sorted.first?.score else { return [] }
