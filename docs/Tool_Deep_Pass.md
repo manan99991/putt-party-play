@@ -39,3 +39,8 @@ speed, and what a best-in-class app does that Tenzy doesn't. "Built" = in code o
 | Sticker Maker | mussels photo | yes — clean cut, 10 styles, animated | picker opened on email screenshots; empty words box | photo-only picker, word ideas that fit the photo |
 | Get the sound out | 30 s screen recording | partly | promised MP3 (iOS can't write it); silent file shown as "100% smaller" | honest titles, silent warning, sound size, "Video sound" name |
 | Business tab | tiles | — | plain symbols | tool art |
+| Funny Moments | 57 s game recording | yes | whole video rendered for one joke; no picture at the slider | "Just the moment" (~8 s), frame preview at the moment; offered under Make it funny |
+| Smart autoruns · Set it up | Home offer for the week film | partly | opened on receipts at the top | scrolls to that autorun |
+| Week film Test run | last 7 days | honest "need five moments" | showed nothing of the job | quiet week → film from 30 days |
+| Voice memos autorun | saved folder | broken label | "Memos from Matt-renita-cat.mp3" (a file) | a file is forgotten, folder asked again |
+| Tidy up | 23 old screenshots | risky | video-call screenshots of family in the delete list | screenshots with faces kept |
