@@ -62488,5 +62488,15 @@
   "ja": "7月1日に単価が上がりました。それ以前の移動は以前の単価で計算します。",
   "pt": "A taxa subiu em 1 de julho; as viagens anteriores contam pela taxa anterior.",
   "zh": "费率已于 7 月 1 日上调；此前的行程按原费率计算。"
+ },
+ "Heard": {
+  "de": "Verstanden",
+  "es": "Entendido",
+  "fr": "Compris",
+  "hi": "समझा",
+  "it": "Capito",
+  "ja": "聞き取り",
+  "pt": "Entendido",
+  "zh": "已识别"
  }
 }

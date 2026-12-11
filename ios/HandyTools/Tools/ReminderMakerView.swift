@@ -96,6 +96,10 @@ struct ReminderMakerView: View {
     @State private var opens = ""
     @State private var note: String?
     @State private var blocked = false
+    /// When the words themselves say when ("water the plants every Tuesday at 7pm"): what was heard, so the When
+    /// controls follow the words and the reminder reads "Water the plants" (10 Dec, on Manan's iPhone the words said
+    /// Tuesday at 7 while the controls stayed on every day at 6 PM).
+    @State private var heard: OwnReminder?
     @FocusState private var typing: Bool
 
     private let week = [2, 3, 4, 5, 6, 7, 1]
@@ -106,8 +110,27 @@ struct ReminderMakerView: View {
         return ChainSchedule(hour: c.hour ?? 18, minute: c.minute ?? 0, days: how == 2 ? Array(days).sorted() : [])
     }
     private var draft: OwnReminder {
-        OwnReminder(text: text.trimmingCharacters(in: .whitespacesAndNewlines), schedule: schedule, once: how == 0,
-                    onceAt: how == 0 ? OwnReminders.next(hour: schedule.hour, minute: schedule.minute) : nil, opens: opens.isEmpty ? nil : opens)
+        let words = (heard?.text ?? text).trimmingCharacters(in: .whitespacesAndNewlines)
+        // A once heard for a later day ("next Friday at 3:30") keeps that day while the time is the one shown.
+        var at = how == 0 ? OwnReminders.next(hour: schedule.hour, minute: schedule.minute) : nil
+        if how == 0, let h = heard, h.once, let d = h.onceAt,
+           let shown = Calendar.current.date(bySettingHour: schedule.hour, minute: schedule.minute, second: 0, of: d), shown > Date() { at = shown }
+        return OwnReminder(text: words.isEmpty ? text.trimmingCharacters(in: .whitespacesAndNewlines) : words, schedule: schedule, once: how == 0,
+                           onceAt: at, opens: opens.isEmpty ? nil : opens)
+    }
+
+    /// Reads the when out of the words once typing pauses, and sets the controls to it.
+    private func listen() async {
+        let said = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard said.count >= 4 else { heard = nil; return }
+        try? await Task.sleep(nanoseconds: 700_000_000)
+        guard !Task.isCancelled, let r = ReminderWords.parse("remind me to " + said),
+              r.text.count + 3 < said.count else { heard = nil; return }
+        heard = r
+        let c = r.once ? r.onceAt.map { Calendar.current.dateComponents([.hour, .minute], from: $0) } : nil
+        let hour = c?.hour ?? r.schedule.hour, minute = c?.minute ?? r.schedule.minute
+        if let t = Calendar.current.date(bySettingHour: hour, minute: minute, second: 0, of: Date()) { time = t }
+        if r.once { how = 0 } else if r.schedule.days.isEmpty { how = 1 } else { how = 2; days = Set(r.schedule.days) }
     }
     private var canSave: Bool { !draft.text.isEmpty && (how != 2 || !days.isEmpty) }
 
@@ -123,6 +146,11 @@ struct ReminderMakerView: View {
                         .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                         .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(text.isEmpty ? HandyColor.border : HandyColor.accent, lineWidth: 1))
                         .accessibilityIdentifier("reminder-text")
+                        .task(id: text) { await listen() }
+                    if let h = heard {
+                        Label("\(L("Heard")): \(h.label(uses24h: ToolSchedules.uses24h))", systemImage: "ear")
+                            .font(HandyFont.caption).foregroundStyle(HandyColor.accent).accessibilityIdentifier("reminder-heard")
+                    }
                     HandyFlow(spacing: 6) {
                         ForEach(ideas, id: \.self) { i in HChip(text: i, selected: text == L(i)) { text = L(i) } }
                     }
@@ -238,7 +266,7 @@ struct ReminderMakerView: View {
         saved.append(r)
         OwnReminders.save(saved)
         note = "Set — \(r.label(uses24h: ToolSchedules.uses24h))."
-        text = ""; opens = ""
+        text = ""; opens = ""; heard = nil
         UNUserNotificationCenter.current().getNotificationSettings { s in
             DispatchQueue.main.async { blocked = s.authorizationStatus == .denied }
         }
