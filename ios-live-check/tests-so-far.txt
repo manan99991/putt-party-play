@@ -1,0 +1,31 @@
+2026-12-11 22:31:57.162823+0000 HandyTools[21130:63966] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNConnectionErrorDomain Code=1014 "LNConnectionErrorCodeOperationFailure" UserInfo={NSLocalizedDescription=LNConnectionErrorCodeOperationFailure}
+Test Case '-[HandyToolsTests.AccidentKitTests testInsuranceCardText]' started.
+Test Case '-[HandyToolsTests.AccidentKitTests testInsuranceCardText]' passed (0.057 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testInsurerNamesAreWholeWords]' started.
+Test Case '-[HandyToolsTests.AccidentKitTests testInsurerNamesAreWholeWords]' passed (0.012 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testOtherBarcodesAreNotLicences]' started.
+Test Case '-[HandyToolsTests.AccidentKitTests testOtherBarcodesAreNotLicences]' passed (0.009 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testPlateFromTheBackOfACar]' started.
+Test Case '-[HandyToolsTests.AccidentKitTests testPlateFromTheBackOfACar]' passed (0.126 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testTheLicenceBarcodeGivesNameNumberAndAddress]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/AccidentKitTests.swift:13: error: -[HandyToolsTests.AccidentKitTests testTheLicenceBarcodeGivesNameNumberAndAddress] : XCTAssertEqual failed: ("Optional("2570 24Th Street, Anytown, CA, 95822")") is not equal to ("Optional("2570 24th Street, Anytown, CA, 95822")")
+Test Case '-[HandyToolsTests.AccidentKitTests testTheLicenceBarcodeGivesNameNumberAndAddress]' failed (4.489 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testTheReportIsAPDF]' started.
+Test Case '-[HandyToolsTests.AccidentKitTests testTheReportIsAPDF]' passed (0.432 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' passed (7.216 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (1.930 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.037 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (41.920 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (41.786 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (20.468 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (14.550 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (136.974 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
