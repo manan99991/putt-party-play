@@ -31,6 +31,7 @@ jobs:
           set -o pipefail
           { brew install xcodegen && xcodegen generate && xcodebuild -resolvePackageDependencies -project HandyTools.xcodeproj -scheme HandyTools; } 2>&1 | tee setup.log
       - name: Test (engine unit + every-tool UI smoke)
+        timeout-minutes: 110   # 11 Dec: two runs hung 2 h+ in here; a stuck test must fail by name, not block forever
         run: |
           set -o pipefail
           UDID=$(xcrun simctl list devices available -j | python3 -c '
@@ -44,9 +45,10 @@ jobs:
             -destination "id=$UDID" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
             -skipPackagePluginValidation -skipMacroValidation \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 600 \
             2>&1 | tee build.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (SUCCEEDED|FAILED)|BUILD" || true
           # Surface compile errors + failing tests as check annotations (readable via the API even when log downloads are blocked).
-          grep -E "error:|Test Case .*failed|failed - " build.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
+          grep -E "error:|Test Case .*failed|failed - |exceeded|timed out|stall" build.log | sed 's#/Users/runner/work/[^/]*/[^/]*/##' | sort -u | head -20 | sed 's/^/::error::/' || true
           grep -q "TEST SUCCEEDED" build.log
       - name: Publish build log
         if: always()
