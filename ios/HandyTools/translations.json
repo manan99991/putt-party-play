@@ -71248,5 +71248,15 @@
   "ja": "過去30日間に削除した結果やファイルはありません。",
   "pt": "Nenhum resultado ou arquivo apagado nos últimos 30 dias.",
   "zh": "最近 30 天没有删除任何结果或文件。"
+ },
+ "Choose menu photos": {
+  "de": "Fotos der Speisekarte wählen",
+  "es": "Elegir fotos de la carta",
+  "fr": "Choisir des photos du menu",
+  "hi": "मेन्यू की फ़ोटो चुनें",
+  "it": "Scegli le foto del menu",
+  "ja": "メニューの写真を選ぶ",
+  "pt": "Escolher fotos do cardápio",
+  "zh": "选择菜单照片"
  }
 }

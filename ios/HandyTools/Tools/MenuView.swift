@@ -94,8 +94,8 @@ struct MenuView: View {
             CameraButton(took: { if case .photo(let img) = $0 { read(img) } }) {
                 Label(L("Take a photo"), systemImage: "camera").frame(maxWidth: .infinity)
             }.primaryButton().accessibilityIdentifier("tool-camera")
-            SmartPhotoButton(kind: .menu, picked: { if let i = $0.first { read(i) } }) {
-                Label(L("Choose menu photo"), systemImage: "photo").frame(maxWidth: .infinity)
+            SmartPhotoButton(kind: .menu, max: 6, picked: { if !$0.isEmpty { read(pages: $0) } }) {   // every page of a long menu at once
+                Label(L("Choose menu photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity)
             }.secondaryButton()
             if reading { ToolProgressBar(label: "Reading every line of the menu — small print takes a few seconds…", showsTime: false) }
             if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
