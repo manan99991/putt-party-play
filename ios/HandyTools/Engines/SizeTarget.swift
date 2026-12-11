@@ -165,9 +165,14 @@ enum SizeTarget {
         }
         // Fast path: the phone's own export at a standard size, when Apple's estimate says it fits. It uses the
         // hardware encoder and handles HDR properly, so most videos are done in a fraction of their length.
-        if let fast = await presetFit(asset, longest: longest, targetBytes: targetBytes, seconds: duration) { return (fast, true) }
         let audioBps = 96_000
         var videoBps = max(120_000, Int(Double(targetBytes) * 8.0 / duration) - audioBps)
+        // 10 Dec, Manan's iPhone: a 25 s screen recording (1320×2868, 46 MB) to "under 16 MB" came back 296×640 and
+        // 8.8 MB — the standard sizes overshoot their estimate, so the fast path fell to the smallest. The fast path is
+        // only taken at a size the budget deserves; otherwise the bitrate-matched encode keeps the frame sharp.
+        let carryEarly = (Double(videoBps) / (30 * 0.07) * 16 / 9).squareRoot()
+        if let fast = await presetFit(asset, longest: longest, targetBytes: targetBytes, seconds: duration,
+                                      minSide: min(longest, CGFloat(carryEarly) * 0.6)) { return (fast, true) }
         // Each retry both lowers the bitrate AND shrinks the frame relative to the source, so the
         // output always gets smaller (works for a 320p clip and a 4K clip alike). An absolute
         // bitrate ceiling still caps huge frames. Delegates to the one robust, bounded transcode.
@@ -206,10 +211,10 @@ enum SizeTarget {
     /// Strict: the result only if it lands at or under the target, else nil. Used by Share-Ready and
     /// the size-target test, which need a hard "it fits" guarantee.
     /// The largest standard size whose estimated file fits the target, exported and checked. nil when none fits.
-    private static func presetFit(_ asset: AVAsset, longest: CGFloat, targetBytes: Int, seconds: Double) async -> URL? {
+    private static func presetFit(_ asset: AVAsset, longest: CGFloat, targetBytes: Int, seconds: Double, minSide: CGFloat = 0) async -> URL? {
         let presets: [(String, CGFloat)] = [(AVAssetExportPreset1920x1080, 1920), (AVAssetExportPreset1280x720, 1280),
                                              (AVAssetExportPreset960x540, 960), (AVAssetExportPreset640x480, 640)]
-        for (name, side) in presets where side <= max(640, longest) {
+        for (name, side) in presets where side <= max(640, longest) && side >= min(minSide, 1920) {
             guard let s = AVAssetExportSession(asset: asset, presetName: name), s.supportedFileTypes.contains(.mp4) else { continue }
             s.outputFileType = .mp4
             let est: Int64 = await withCheckedContinuation { c in s.estimateOutputFileLength { len, _ in c.resume(returning: len) } }
