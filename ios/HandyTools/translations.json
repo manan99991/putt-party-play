@@ -71908,5 +71908,275 @@
   "ja": "あなたの言葉",
   "pt": "Suas palavras",
   "zh": "你的文字"
+ },
+ "Photograph the warning light, error code, router, stain or plant.": {
+  "de": "Fotografiere die Warnleuchte, den Fehlercode, den Router, den Fleck oder die Pflanze.",
+  "es": "Fotografía la luz de aviso, el código de error, el router, la mancha o la planta.",
+  "fr": "Photographie le voyant, le code d'erreur, la box, la tache ou la plante.",
+  "hi": "चेतावनी लाइट, एरर कोड, राउटर, दाग या पौधे की फ़ोटो लें।",
+  "it": "Fotografa la spia, il codice di errore, il router, la macchia o la pianta.",
+  "ja": "警告灯、エラーコード、ルーター、シミ、植物を撮影します。",
+  "pt": "Fotografe a luz de aviso, o código de erro, o roteador, a mancha ou a planta.",
+  "zh": "拍下警示灯、错误代码、路由器、污渍或植物。"
+ },
+ "See what it means and how urgent it is.": {
+  "de": "Sieh, was es bedeutet und wie dringend es ist.",
+  "es": "Mira qué significa y qué tan urgente es.",
+  "fr": "Vois ce que ça veut dire et l'urgence.",
+  "hi": "देखें इसका मतलब क्या है और कितना ज़रूरी है।",
+  "it": "Scopri cosa significa e quanto è urgente.",
+  "ja": "意味と緊急度がわかります。",
+  "pt": "Veja o que significa e a urgência.",
+  "zh": "看看它是什么意思、有多紧急。"
+ },
+ "Follow the steps, safest first.": {
+  "de": "Folge den Schritten, die sichersten zuerst.",
+  "es": "Sigue los pasos, los más seguros primero.",
+  "fr": "Suis les étapes, les plus sûres d'abord.",
+  "hi": "कदम अपनाएँ, सबसे सुरक्षित पहले।",
+  "it": "Segui i passaggi, prima i più sicuri.",
+  "ja": "安全な手順から順に進めます。",
+  "pt": "Siga os passos, os mais seguros primeiro.",
+  "zh": "按步骤做，最安全的在前。"
+ },
+ "I couldn't tell from the photo. What is it?": {
+  "de": "Auf dem Foto war es nicht zu erkennen. Was ist es?",
+  "es": "No pude saberlo por la foto. ¿Qué es?",
+  "fr": "Impossible de le savoir avec la photo. Qu'est-ce que c'est ?",
+  "hi": "फ़ोटो से पता नहीं चला। यह क्या है?",
+  "it": "Dalla foto non si capisce. Che cos'è?",
+  "ja": "写真からはわかりませんでした。何ですか？",
+  "pt": "Não deu para saber pela foto. O que é?",
+  "zh": "从照片看不出来。这是什么？"
+ },
+ "Which one is it?": {
+  "de": "Welches ist es?",
+  "es": "¿Cuál es?",
+  "fr": "Lequel est-ce ?",
+  "hi": "यह कौन-सा है?",
+  "it": "Quale è?",
+  "ja": "どれですか？",
+  "pt": "Qual é?",
+  "zh": "是哪一个？"
+ },
+ "Apple Intelligence's best guess from your photo. Check the maker's manual too.": {
+  "de": "Die beste Vermutung von Apple Intelligence anhand deines Fotos. Sieh auch in die Anleitung des Herstellers.",
+  "es": "La mejor suposición de Apple Intelligence según tu foto. Revisa también el manual del fabricante.",
+  "fr": "La meilleure estimation d'Apple Intelligence d'après ta photo. Vérifie aussi le manuel du fabricant.",
+  "hi": "आपकी फ़ोटो से Apple Intelligence का सबसे अच्छा अनुमान। निर्माता की गाइड भी देखें।",
+  "it": "La migliore ipotesi di Apple Intelligence dalla tua foto. Controlla anche il manuale del produttore.",
+  "ja": "写真からのApple Intelligenceの推測です。メーカーの説明書も確認してください。",
+  "pt": "O melhor palpite da Apple Intelligence pela sua foto. Confira também o manual do fabricante.",
+  "zh": "这是 Apple Intelligence 根据照片做出的最佳判断。也请查看厂家说明书。"
+ },
+ "It could be one of these:": {
+  "de": "Es könnte eines davon sein:",
+  "es": "Podría ser uno de estos:",
+  "fr": "Ça pourrait être l'un de ceux-ci :",
+  "hi": "यह इनमें से एक हो सकता है:",
+  "it": "Potrebbe essere uno di questi:",
+  "ja": "次のどれかかもしれません：",
+  "pt": "Pode ser um destes:",
+  "zh": "可能是以下之一："
+ },
+ "Looking at the problem…": {
+  "de": "Schaue mir das Problem an …",
+  "es": "Revisando el problema…",
+  "fr": "J'examine le problème…",
+  "hi": "समस्या देख रहे हैं…",
+  "it": "Sto guardando il problema…",
+  "ja": "問題を確認中…",
+  "pt": "Analisando o problema…",
+  "zh": "正在查看问题…"
+ },
+ "Or pick what needs fixing": {
+  "de": "Oder wähle, was repariert werden muss",
+  "es": "O elige qué hay que arreglar",
+  "fr": "Ou choisis ce qu'il faut réparer",
+  "hi": "या चुनें क्या ठीक करना है",
+  "it": "Oppure scegli cosa riparare",
+  "ja": "または直したいものを選択",
+  "pt": "Ou escolha o que precisa consertar",
+  "zh": "或选择要修的东西"
+ },
+ "Search for more": {
+  "de": "Mehr suchen",
+  "es": "Buscar más",
+  "fr": "Chercher plus",
+  "hi": "और खोजें",
+  "it": "Cerca altro",
+  "ja": "さらに検索",
+  "pt": "Pesquisar mais",
+  "zh": "搜索更多"
+ },
+ "Search the maker's fix": {
+  "de": "Lösung des Herstellers suchen",
+  "es": "Buscar la solución del fabricante",
+  "fr": "Chercher la solution du fabricant",
+  "hi": "निर्माता का समाधान खोजें",
+  "it": "Cerca la soluzione del produttore",
+  "ja": "メーカーの対処法を検索",
+  "pt": "Pesquisar a solução do fabricante",
+  "zh": "搜索厂家的解决方法"
+ },
+ "That code isn't in Tenzy's list yet. The maker's page has every code:": {
+  "de": "Dieser Code ist noch nicht in Tenzys Liste. Die Seite des Herstellers hat alle Codes:",
+  "es": "Ese código aún no está en la lista de Tenzy. La página del fabricante tiene todos:",
+  "fr": "Ce code n'est pas encore dans la liste de Tenzy. La page du fabricant les a tous :",
+  "hi": "यह कोड अभी Tenzy की सूची में नहीं है। निर्माता के पेज पर सभी कोड हैं:",
+  "it": "Questo codice non è ancora nell'elenco di Tenzy. La pagina del produttore li ha tutti:",
+  "ja": "このコードはまだTenzyのリストにありません。メーカーのページに全コードがあります：",
+  "pt": "Esse código ainda não está na lista do Tenzy. A página do fabricante tem todos:",
+  "zh": "这个代码还不在 Tenzy 的列表里。厂家页面有全部代码："
+ },
+ "Type the code on the display, like 4C": {
+  "de": "Gib den Code vom Display ein, z. B. 4C",
+  "es": "Escribe el código de la pantalla, como 4C",
+  "fr": "Tape le code affiché, par ex. 4C",
+  "hi": "डिस्प्ले का कोड लिखें, जैसे 4C",
+  "it": "Scrivi il codice sul display, es. 4C",
+  "ja": "表示のコードを入力（例：4C）",
+  "pt": "Digite o código do visor, como 4C",
+  "zh": "输入显示屏上的代码，如 4C"
+ },
+ "Fix It": {
+  "de": "Fix It",
+  "es": "Fix It",
+  "fr": "Fix It",
+  "hi": "Fix It",
+  "it": "Fix It",
+  "ja": "Fix It",
+  "pt": "Fix It",
+  "zh": "Fix It"
+ },
+ "Snap the problem. See what it means and how to fix it.": {
+  "de": "Fotografiere das Problem. Sieh, was es bedeutet und wie du es behebst.",
+  "es": "Fotografía el problema. Mira qué significa y cómo arreglarlo.",
+  "fr": "Photographie le problème. Vois ce qu'il signifie et comment le régler.",
+  "hi": "समस्या की फ़ोटो लें। देखें इसका मतलब और इसे कैसे ठीक करें।",
+  "it": "Fotografa il problema. Scopri cosa significa e come risolverlo.",
+  "ja": "問題を撮影。意味と直し方がわかります。",
+  "pt": "Fotografe o problema. Veja o que significa e como resolver.",
+  "zh": "拍下问题，看看它的意思和修法。"
+ },
+ "Snap a problem, see what it means and the fix": {
+  "de": "Problem fotografieren, Bedeutung und Lösung sehen",
+  "es": "Fotografía un problema y ve qué significa y la solución",
+  "fr": "Photographie un problème, vois son sens et la solution",
+  "hi": "समस्या की फ़ोटो लें, मतलब और समाधान देखें",
+  "it": "Fotografa un problema, scopri cosa significa e la soluzione",
+  "ja": "問題を撮って意味と直し方を見る",
+  "pt": "Fotografe um problema e veja o significado e a solução",
+  "zh": "拍下问题，看意思和修法"
+ },
+ "Fix a problem": {
+  "de": "Ein Problem beheben",
+  "es": "Arreglar un problema",
+  "fr": "Régler un problème",
+  "hi": "समस्या ठीक करें",
+  "it": "Risolvi un problema",
+  "ja": "問題を直す",
+  "pt": "Resolver um problema",
+  "zh": "解决问题"
+ },
+ "Point your camera: fix a problem, scan, identify, measure, read a menu": {
+  "de": "Kamera draufhalten: Problem beheben, scannen, erkennen, messen, Speisekarte lesen",
+  "es": "Apunta la cámara: arregla un problema, escanea, identifica, mide, lee un menú",
+  "fr": "Vise avec l'appareil photo : régler un problème, scanner, identifier, mesurer, lire un menu",
+  "hi": "कैमरा घुमाएँ: समस्या ठीक करें, स्कैन, पहचानें, नापें, मेन्यू पढ़ें",
+  "it": "Inquadra: risolvi un problema, scansiona, identifica, misura, leggi un menu",
+  "ja": "カメラを向けて：問題解決、スキャン、識別、計測、メニューを読む",
+  "pt": "Aponte a câmera: resolva um problema, digitalize, identifique, meça, leia um cardápio",
+  "zh": "用相机：解决问题、扫描、识别、测量、看菜单"
+ },
+ "Car warning light": {
+  "de": "Warnleuchte im Auto",
+  "es": "Luz de aviso del coche",
+  "fr": "Voyant de voiture",
+  "hi": "कार की चेतावनी लाइट",
+  "it": "Spia dell'auto",
+  "ja": "車の警告灯",
+  "pt": "Luz de aviso do carro",
+  "zh": "汽车警示灯"
+ },
+ "Appliance error code": {
+  "de": "Fehlercode am Gerät",
+  "es": "Código de error del aparato",
+  "fr": "Code d'erreur d'appareil",
+  "hi": "उपकरण का एरर कोड",
+  "it": "Codice di errore dell'elettrodomestico",
+  "ja": "家電のエラーコード",
+  "pt": "Código de erro do aparelho",
+  "zh": "家电错误代码"
+ },
+ "Wi‑Fi or router": {
+  "de": "WLAN oder Router",
+  "es": "Wi‑Fi o router",
+  "fr": "Wi‑Fi ou box",
+  "hi": "वाई‑फ़ाई या राउटर",
+  "it": "Wi‑Fi o router",
+  "ja": "Wi‑Fiやルーター",
+  "pt": "Wi‑Fi ou roteador",
+  "zh": "Wi‑Fi 或路由器"
+ },
+ "A stain": {
+  "de": "Ein Fleck",
+  "es": "Una mancha",
+  "fr": "Une tache",
+  "hi": "एक दाग",
+  "it": "Una macchia",
+  "ja": "シミ",
+  "pt": "Uma mancha",
+  "zh": "污渍"
+ },
+ "A sick plant": {
+  "de": "Eine kranke Pflanze",
+  "es": "Una planta enferma",
+  "fr": "Une plante malade",
+  "hi": "बीमार पौधा",
+  "it": "Una pianta malata",
+  "ja": "弱った植物",
+  "pt": "Uma planta doente",
+  "zh": "生病的植物"
+ },
+ "Laundry label": {
+  "de": "Pflegeetikett",
+  "es": "Etiqueta de lavado",
+  "fr": "Étiquette d'entretien",
+  "hi": "कपड़े का लेबल",
+  "it": "Etichetta di lavaggio",
+  "ja": "洗濯表示",
+  "pt": "Etiqueta de lavagem",
+  "zh": "洗涤标签"
+ },
+ "Stop safely now": {
+  "de": "Jetzt sicher anhalten",
+  "es": "Detente con seguridad ya",
+  "fr": "Arrête-toi en sécurité maintenant",
+  "hi": "अभी सुरक्षित रूप से रुकें",
+  "it": "Fermati subito in sicurezza",
+  "ja": "今すぐ安全に停止",
+  "pt": "Pare com segurança agora",
+  "zh": "立即安全停车"
+ },
+ "Sort it out soon": {
+  "de": "Bald erledigen",
+  "es": "Resuélvelo pronto",
+  "fr": "À régler bientôt",
+  "hi": "जल्द ठीक करें",
+  "it": "Da sistemare presto",
+  "ja": "早めに対処",
+  "pt": "Resolva logo",
+  "zh": "尽快处理"
+ },
+ "Just letting you know": {
+  "de": "Nur zur Info",
+  "es": "Solo para que lo sepas",
+  "fr": "Juste pour info",
+  "hi": "बस जानकारी के लिए",
+  "it": "Solo per informazione",
+  "ja": "お知らせです",
+  "pt": "Só para avisar",
+  "zh": "仅作提示"
  }
 }

@@ -240,6 +240,7 @@ struct Tool: Identifiable {
     // ── Page 3 · Tools, sensors & accessibility ──────────────────
     Tool(id: "light",      name: "Flashlight+",      blurb: "Torch, SOS and emergency light", icon: "flashlight.on.fill",                  page: 3, asset: "tool_light", keywords: ["flashlight","torch","light","strobe","sos","morse","screen light","mirror","selfie","dark","blink"]),
     Tool(id: "findphone",  name: "Find My Phone",    blurb: "Clap or whistle and it rings, even on silent", icon: "ear.badge.waveform", page: 6, asset: "tool_findphone", keywords: ["find my phone","find phone","lost phone","where is my phone","clap","clap to find","whistle","whistle to find","ring my phone","phone finder","misplaced phone","cant find my phone","loud ring","silent mode"]),
+    Tool(id: "fixit",      name: "Fix It",           blurb: "Snap a problem, see what it means and the fix", icon: "wrench.and.screwdriver.fill", page: 6, asset: "tool_fixit", keywords: ["fix","fix it","repair","broken","problem","warning light","dashboard light","check engine","car light","error code","washer error","dishwasher error","washing machine","router","wifi not working","no internet","stain","remove stain","plant dying","yellow leaves","laundry symbol","care label","what does this mean","how do i fix"]),
     Tool(id: "measure",    name: "Measure",          blurb: "Measure a room with your camera",   icon: "ruler.fill",                          page: 3, asset: "tool_measure", keywords: ["measure","tape","ruler","distance","height","area","room","ar","lidar","length","how tall","how far"]),
     Tool(id: "gpsdash",    name: "GPS Dashboard",    blurb: "Speedometer and parking alerts",     icon: "speedometer",                         page: 3, asset: "tool_gpsdash", keywords: ["speed","speedometer","gps","heading","altitude","hud","trip","drive","bike","mph","kph","dashboard","park","parking","parked","park here","my car","find my car","where did i park","where is my car","parking spot","parking meter","meter"]),
     Tool(id: "audiolab",   name: "Audio Lab",        blurb: "Tune an instrument, test speakers",        icon: "waveform",                            page: 3, asset: "tool_audiolab", keywords: ["tuner","guitar","pitch","tone","frequency","generator","speaker","test","earbuds","left right","water","eject","sound"]),
@@ -448,6 +449,7 @@ struct ToolDestination: View {
         // ── Page 2 ──
         case "light": FlashlightView()
         case "findphone": FindPhoneView()
+        case "fixit": FixItView()
         case "contacts": ContactsView()
         case "magnify": MagnifierView()
         // ── Page 3 ──

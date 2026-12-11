@@ -33,9 +33,9 @@ enum HomeShelves {
     static let maxBusinessTiles = 12
 
     static let all: [Shelf] = [
-        Shelf(id: "camera", title: "Camera", line: "Point your camera: scan, identify, measure, read a menu",
+        Shelf(id: "camera", title: "Camera", line: "Point your camera: fix a problem, scan, identify, measure, read a menu",
               icon: "camera.fill", hex: 0x0EA5E9,
-              tools: ["scan", "identify", "procam", "measure", "qrwifi", "menu", "cards", "datagrab", "colorvision"]),
+              tools: ["fixit", "scan", "identify", "procam", "measure", "qrwifi", "menu", "cards", "datagrab", "colorvision"]),
         Shelf(id: "photos", title: "Photos", line: "Fix, cut out, hide, join and find your photos",
               icon: "photo.on.rectangle.angled", hex: 0xEC4899,
               tools: ["studio", "sticker", "collage", "comicstrip", "scenes", "meme", "scrub", "faceemoji", "stitch", "formatfix", "memory"]),
@@ -159,7 +159,7 @@ enum HomeShelves {
         "medreminder": "Medicine reminders", "untangle": "Plan my day", "planner": "Photo to checklist",
         "brief": "Morning summary", "daydiary": "Mood diary", "sorted": "Track a bill", "warranty": "Keep receipts",
         "pricewatch": "Watch a price", "pricecheck": "Compare prices",
-        "contacts": "Contacts and backup", "light": "Flashlight and SOS", "findphone": "Clap to find your phone", "cleaner": "Free up space",
+        "contacts": "Contacts and backup", "light": "Flashlight and SOS", "fixit": "Fix a problem", "findphone": "Clap to find your phone", "cleaner": "Free up space",
         "shrinkvideos": "Shrink big videos", "shrinkphotos": "Shrink big photos",
         "gpsdash": "Find my car", "vault": "Hide private photos",
     ]
