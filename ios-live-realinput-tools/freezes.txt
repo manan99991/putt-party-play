@@ -1,0 +1,1 @@
+SLOW| main thread busy at 00:44:54 (sample 3): 97% busy in: protocol witness for View.body.getter in conformance ToolPage<A> | ToolPage.body.getter | closure #1 in ToolPage.body.getter | ScrollView.init(_:content:)
