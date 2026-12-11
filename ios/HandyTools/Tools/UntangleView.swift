@@ -66,7 +66,11 @@ struct UntangleView: View {
         .onChange(of: startIn) { _, _ in if plan != nil { build() } }
         .onReceive(timer) { tick = $0 }
         .onDisappear { speech.stop() }
-        .onAppear { if !seed.isEmpty, input.isEmpty { input = seed; build() } }
+        .onAppear {
+            // Late at night the plan is for tomorrow (10 Dec, 11:21 PM on Manan's iPhone: "Done by 3:03 AM").
+            if plan == nil, Self.isLate() { startIn = Self.tomorrow }
+            if !seed.isEmpty, input.isEmpty { input = seed; build() }
+        }
         .sheet(item: Binding(get: { thinkAbout.map(ThinkSeed.init) }, set: { thinkAbout = $0?.text })) { s in
             NavigationStack {
                 ThinkBoxView(seed: s.text)
@@ -130,7 +134,7 @@ struct UntangleView: View {
                     Text("\(Int(p.progress * 100))%").font(HandyFont.caption.weight(.bold))
                 }.frame(width: 54, height: 54)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("\(L("Done by")) \(p.finishAt.formatted(date: .omitted, time: .shortened))").font(.system(size: 22, weight: .bold))
+                    Text("\(L("Done by")) \(Calendar.current.isDateInTomorrow(p.finishAt) ? L("tomorrow") + " " : "")\(p.finishAt.formatted(date: .omitted, time: .shortened))").font(.system(size: 22, weight: .bold))
                     Text("\(duration(p.totalMinutes)) · \(p.steps.filter { !$0.isRest }.count) \(L("steps")) · \(L(p.energy.title))")
                         .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 }
@@ -150,8 +154,8 @@ struct UntangleView: View {
                 ForEach(UntanglePlan.Energy.allCases, id: \.self) { e in HChip(text: L(e.title), selected: energy == e) { energy = e } }
             }
             HandyFlow(spacing: HandySpacing.s8) {
-                ForEach([0, 30, 60, 120], id: \.self) { m in
-                    HChip(text: m == 0 ? L("Start now") : "\(L("Start in")) \(duration(m))", selected: startIn == m) { startIn = m }
+                ForEach((Self.isLate() || startIn == Self.tomorrow ? [Self.tomorrow] : []) + [0, 30, 60, 120], id: \.self) { m in
+                    HChip(text: m == Self.tomorrow ? L("Tomorrow, 8 AM") : m == 0 ? L("Start now") : "\(L("Start in")) \(duration(m))", selected: startIn == m) { startIn = m }
                 }
             }
         }
@@ -310,7 +314,7 @@ struct UntangleView: View {
         case .worry, .decision, .question, .message: plan = nil; thinkAbout = trimmed; return
         default: break
         }
-        let start = Date().addingTimeInterval(TimeInterval(startIn * 60))
+        let start = Self.startDate(startIn)
         var p = UntanglePlan.make(from: trimmed, detail: detail, energy: energy, start: start)
         if p.steps.isEmpty {
             errorText = "Tell me at least one thing you need to do — even a small one."
@@ -382,6 +386,17 @@ struct UntangleView: View {
     }
 
     // MARK: - Wording
+
+    /// startIn's value for "Tomorrow, 8 AM".
+    static let tomorrow = -1
+    static func isLate(_ now: Date = Date()) -> Bool { let h = Calendar.current.component(.hour, from: now); return h >= 21 || h < 4 }
+    static func startDate(_ startIn: Int, now: Date = Date()) -> Date {
+        guard startIn == tomorrow else { return now.addingTimeInterval(TimeInterval(startIn * 60)) }
+        let cal = Calendar.current
+        // After midnight "tomorrow morning" is this morning.
+        let day = cal.component(.hour, from: now) < 4 ? now : (cal.date(byAdding: .day, value: 1, to: now) ?? now)
+        return cal.date(bySettingHour: 8, minute: 0, second: 0, of: day) ?? now
+    }
 
     private func duration(_ m: Int) -> String { m >= 60 ? "\(m / 60)h\(m % 60 > 0 ? " \(m % 60)m" : "")" : "\(m) \(L("min"))" }
 

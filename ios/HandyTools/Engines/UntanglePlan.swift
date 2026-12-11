@@ -63,6 +63,7 @@ enum UntanglePlan {
         var substeps: [String] = []         // shown in Detailed
         var items: [String] = []            // shopping / pick-up list
         var isRest = false                  // a built-in rest between steps
+        var fixedAt: Date? = nil            // "dentist at 2pm": this step starts then, the rest fit around it
         var start: Date = .distantPast
         var status: Status = .todo
         var totalMinutes: Int { minutes + tripMinutes }
@@ -150,7 +151,8 @@ enum UntanglePlan {
     static func splitKeepingLists(_ text: String) -> [String] {
         text.split(whereSeparator: { $0 == "\n" || $0 == "\r" }).flatMap { line -> [String] in
             let l = String(line)
-            return l.contains(":") ? [l] : ThinkingEngine.split(l)
+            // A list colon ("groceries: milk, eggs"), not a time's ("call at 1:30 pm, laundry").
+            return l.range(of: #"(?<!\d):|:(?!\d)"#, options: .regularExpression) != nil ? [l] : ThinkingEngine.split(l)
         }
         .map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
     }
@@ -181,6 +183,7 @@ enum UntanglePlan {
             var s = Step(title: tidy(line), kind: k, minutes: minutes(for: k, detail: detail, energy: energy),
                          why: "", feel: feel(for: k), substeps: substeps(for: k), items: items(in: line))
             if k.needsTrip { s.tripMinutes = tripMinutes * 2 }
+            s.fixedAt = clock(in: line, after: start)
             return s
         }
         // Not well → care comes first, and medicine becomes part of any trip out.
@@ -205,7 +208,8 @@ enum UntanglePlan {
         }
         steps = order(steps, energy: energy)
         for i in steps.indices { steps[i].why = steps[i].why.isEmpty ? why(steps[i], index: i, all: steps, energy: energy) : steps[i].why }
-        steps = withRests(steps, energy: energy, detail: detail)
+        // Rests go between the steps that run back to back; a step with its own time is placed around them later.
+        steps = withRests(steps.filter { $0.fixedAt == nil }, energy: energy, detail: detail) + steps.filter { $0.fixedAt != nil }
         if detail == .quick { for i in steps.indices { steps[i].substeps = [] } }
         if detail == .balanced { for i in steps.indices { steps[i].substeps = Array(steps[i].substeps.prefix(2)) } }
 
@@ -230,7 +234,8 @@ enum UntanglePlan {
         var out = sorted
         var i = 0
         while i < out.count {
-            if out[i].kind.needsTrip, i + 1 < out.count, out[i + 1].kind.needsTrip {
+            // A step with its own time is its own trip — it won't sit next to the other stop.
+            if out[i].kind.needsTrip, i + 1 < out.count, out[i + 1].kind.needsTrip, out[i].fixedAt == nil, out[i + 1].fixedAt == nil {
                 let legs = out[i].tripMinutes / 2
                 out[i].tripMinutes = legs                 // out, no drive home
                 out[i + 1].tripMinutes = max(legs, out[i + 1].tripMinutes / 2) // short hop + home
@@ -255,17 +260,58 @@ enum UntanglePlan {
         return out
     }
 
-    /// Set every start time from `now`, skipping finished/skipped steps.
+    /// Set every start time from `now`, skipping finished/skipped steps. A step with its own time ("dentist at 2pm")
+    /// starts then (leaving early enough for the trip); the other steps fill the time before it in order, and what
+    /// doesn't fit comes after. 10 Dec, Manan's iPhone: "Dentist at 2pm" was placed by type, at 11:40 PM.
     static func retime(_ plan: inout Plan, from now: Date) {
-        var t = now
-        for i in plan.steps.indices {
-            switch plan.steps[i].status {
-            case .done, .skipped: continue
-            case .todo, .doing:
+        let active = plan.steps.filter { $0.status == .todo || $0.status == .doing }
+        guard active.contains(where: { $0.fixedAt != nil }) else {
+            var t = now
+            for i in plan.steps.indices where plan.steps[i].status == .todo || plan.steps[i].status == .doing {
                 plan.steps[i].start = t
                 t = plan.steps[i].end
             }
+            return
         }
+        var flex = active.filter { $0.fixedAt == nil }
+        let fixed = active.filter { $0.fixedAt != nil }.sorted { $0.fixedAt! < $1.fixedAt! }
+        var placed: [Step] = []
+        var t = now
+        for var f in fixed {
+            let lead = f.kind.needsTrip ? f.tripMinutes / 2 : 0
+            let want = f.fixedAt!.addingTimeInterval(TimeInterval(-lead * 60))
+            while var q = flex.first, t.addingTimeInterval(TimeInterval(q.totalMinutes * 60)) <= want {
+                q.start = t; t = q.end; placed.append(q); flex.removeFirst()
+            }
+            f.start = max(t, want); t = f.end; placed.append(f)
+        }
+        for var q in flex { q.start = t; t = q.end; placed.append(q) }
+        plan.steps = plan.steps.filter { $0.status == .done || $0.status == .skipped } + placed
+    }
+
+    /// A time of day written in a line — "at 2pm", "2:30 p.m.", "at 14:00", "at noon" — as the next such moment
+    /// at or after `start`. A bare "at 2" is too unsure to pin, so it's left alone.
+    static func clock(in line: String, after start: Date, calendar: Calendar = .current) -> Date? {
+        let l = line.lowercased()
+        var h: Int?, m = 0
+        if l.range(of: #"\b(at )?noon\b"#, options: .regularExpression) != nil { h = 12 }
+        else if l.range(of: #"\bat midnight\b"#, options: .regularExpression) != nil { h = 0 }
+        else if let r = l.range(of: #"\b(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)(?![a-z])"#, options: .regularExpression) {
+            let part = String(l[r])
+            let nums = part.split(whereSeparator: { !$0.isNumber }).compactMap { Int($0) }
+            guard let hh = nums.first, (1...12).contains(hh) else { return nil }
+            m = nums.count > 1 ? nums[1] : 0
+            let pm = part.contains("p")
+            h = hh % 12 + (pm ? 12 : 0)
+        } else if let r = l.range(of: #"\bat (\d{1,2}):(\d{2})\b"#, options: .regularExpression) {
+            let nums = l[r].split(whereSeparator: { !$0.isNumber }).compactMap { Int($0) }
+            guard nums.count == 2, (0...23).contains(nums[0]) else { return nil }
+            h = nums[0]; m = nums[1]
+        }
+        guard let hour = h, (0...59).contains(m),
+              var d = calendar.date(bySettingHour: hour, minute: m, second: 0, of: start) else { return nil }
+        if d < start.addingTimeInterval(-60) { d = calendar.date(byAdding: .day, value: 1, to: d) ?? d }
+        return d
     }
 
     // MARK: - Keeping up ("On track?")

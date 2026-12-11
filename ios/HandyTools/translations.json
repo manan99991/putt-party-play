@@ -62618,5 +62618,25 @@
   "ja": "「oz」= 28.35 g（食品・日用品）",
   "pt": "“oz” = 28,35 g — comida e casa",
   "zh": "“oz” = 28.35 克——食品和日用品"
+ },
+ "tomorrow": {
+  "de": "morgen",
+  "es": "mañana",
+  "fr": "demain",
+  "hi": "कल",
+  "it": "domani",
+  "ja": "明日",
+  "pt": "amanhã",
+  "zh": "明天"
+ },
+ "Tomorrow, 8 AM": {
+  "de": "Morgen, 8 Uhr",
+  "es": "Mañana, 8:00",
+  "fr": "Demain, 8 h",
+  "hi": "कल, सुबह 8 बजे",
+  "it": "Domani, ore 8",
+  "ja": "明日 8:00",
+  "pt": "Amanhã, 8h",
+  "zh": "明天早上8点"
  }
 }

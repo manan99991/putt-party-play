@@ -25,7 +25,7 @@ enum ThinkingEngine {
             .map(String.init)
         // Sentences: a full stop, ! or ? followed by a space (not "3.5", not "Dr. Lee").
         pieces = pieces.flatMap { p -> [String] in
-            let marked = p.replacingOccurrences(of: #"(?<!\b(?:dr|mr|mrs|ms|st|vs|etc|e\.g|i\.e|no|jr|sr))([.!?])\s+(?=\S)"#, with: "$1\u{1F}", options: [.regularExpression, .caseInsensitive])
+            let marked = p.replacingOccurrences(of: #"(?<!\b(?:dr|mr|mrs|ms|st|vs|etc|e\.g|i\.e|no|jr|sr|a\.m|p\.m))([.!?])\s+(?=\S)"#, with: "$1\u{1F}", options: [.regularExpression, .caseInsensitive])
             return marked.components(separatedBy: "\u{1F}")
         }
         // "but", "then", "and then", "also", "plus" start a new piece.
