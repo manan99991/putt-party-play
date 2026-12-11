@@ -47,10 +47,8 @@ REALINPUT whiteboard-email: result (run-result)
 REALINPUT chat-scam: result (run-result)
 REALINPUT rewrite-clear: result (run-result)
 REALINPUT signature-contact: result (run-result)
-Test Case '-[HandyToolsUITests.RealInputTests testSecondHalfOfFlowsRunOnRealFiles]' passed (1733.387 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 1733.387 (1733.434) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 1733.387 (1733.439) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 1733.387 (1733.443) seconds
+Test Case '-[HandyToolsUITests.RealInputTests testSecondHalfOfFlowsRunOnRealFiles]' passed (1401.127 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 1401.127 (1401.149) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 1401.127 (1401.156) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 1401.127 (1401.157) seconds
 ** TEST EXECUTE SUCCEEDED **
-SLOW| main thread busy at 01:03:03 (sample 1): 100% busy in: protocol witness for View.body.getter in conformance ChainRunView | ChainRunView.body.getter | __swift_instantiateConcreteTypeFromMangledNameV2 | closure #1 in static ChainRunView.$s10HandyTools12ChainRunViewV12hasSignature33_2BFEDDCB9BAB6E6EA7A89924BC47421ALL5StatefMp_20_initialStoredValue_fMu_.getter
-SLOW| main thread busy at 01:03:25 (sample 2): 61% busy in: closure #2 in ChainRunView.go(_:) | static Completion.run<A>(_:ok:body:open:work:) | closure #4 in closure #2 in ChainRunView.go(_:) | static ChainRunner.runReport(_:input:)
