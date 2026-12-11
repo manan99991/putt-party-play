@@ -1,6 +1,7 @@
 import SwiftUI
 import PhotosUI
 import UIKit
+import VisionKit
 
 /// Identify — point the camera at something and find out what it is. On-device recognition gives the
 /// best guesses with confidence, reads a barcode if there is one, and offers a one-tap web search to
@@ -11,6 +12,8 @@ struct IdentifyView: View {
     @State private var pickerItem: PhotosPickerItem?
     @State private var showCamera = false
     @State private var busy = false
+    /// Apple's Visual Look Up on the same photo: names dishes, plants, pets, landmarks and art, with recipes and care.
+    @State private var lookUp: ImageAnalysis?
 
     private var best: Identifier.Guess? { outcome?.guesses.first }
 
@@ -28,8 +31,17 @@ struct IdentifyView: View {
             if busy { HStack(spacing: HandySpacing.s8) { BusySpinner(); Text(L("Looking…")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) } }
 
             if let image, outcome?.paper == nil {
-                Image(uiImage: image).resizable().scaledToFit().frame(maxHeight: 240)
-                    .frame(maxWidth: .infinity).clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
+                if let lookUp {
+                    // 10 Dec deep pass: the on-device classifier only knows broad kinds ("Food"). Apple's Visual Look Up
+                    // knows the dish, the plant species, the dog breed — tap the ✦ badge on the photo.
+                    LookUpPhoto(image: image, analysis: lookUp).frame(height: 240)
+                        .frame(maxWidth: .infinity).clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
+                    Label(L("Apple recognised it — tap the ✦ badge on the photo for its exact name, recipes or care tips."), systemImage: "sparkle.magnifyingglass")
+                        .font(HandyFont.caption).foregroundStyle(HandyColor.accent)
+                } else {
+                    Image(uiImage: image).resizable().scaledToFit().frame(maxHeight: 240)
+                        .frame(maxWidth: .infinity).clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
+                }
             }
 
             if let outcome, let paper = outcome.paper {
@@ -86,10 +98,15 @@ struct IdentifyView: View {
     }
 
     private func run(_ img: UIImage) {
-        image = img; outcome = nil; busy = true
+        image = img; outcome = nil; busy = true; lookUp = nil
         Task {
             let result = await Identifier.identify(img)
             await MainActor.run { outcome = result; busy = false }
+        }
+        Task { @MainActor in
+            guard ImageAnalyzer.isSupported, !Launch.uitest else { return }
+            if let a = try? await ImageAnalyzer().analyze(img, configuration: ImageAnalyzer.Configuration([.visualLookUp])),
+               a.hasResults(for: .visualLookUp), image === img { lookUp = a }
         }
     }
 
@@ -98,3 +115,22 @@ struct IdentifyView: View {
     }
 }
 
+/// The photo with Apple's Visual Look Up badge on it.
+private struct LookUpPhoto: UIViewRepresentable {
+    let image: UIImage
+    let analysis: ImageAnalysis
+    func makeUIView(context: Context) -> UIImageView {
+        let v = UIImageView(image: image)
+        v.contentMode = .scaleAspectFit
+        v.isUserInteractionEnabled = true
+        let i = ImageAnalysisInteraction()
+        i.preferredInteractionTypes = .visualLookUp
+        i.analysis = analysis
+        v.addInteraction(i)
+        return v
+    }
+    func updateUIView(_ v: UIImageView, context: Context) {
+        v.image = image
+        (v.interactions.first { $0 is ImageAnalysisInteraction } as? ImageAnalysisInteraction)?.analysis = analysis
+    }
+}

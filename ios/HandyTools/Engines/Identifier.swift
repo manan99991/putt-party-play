@@ -68,8 +68,16 @@ enum Identifier {
             box.add((req.results ?? []).filter { $0.confidence > 0.08 }.map { ($0.identifier, Double($0.confidence)) }, weight: frames[i].1)
         }
         let best = box.best
-        let ranked = best.map { (id: $0.key, conf: $0.value, score: $0.value * (generic.contains($0.key.lowercased()) ? 0.3 : 1)) }
-            .sorted { $0.score > $1.score }
+        // A dish is named for the food, not the plate (10 Dec, Manan's iPhone: mussels in a bowl came back "Utensil 85%,
+        // Tableware, Plate, Bowl, Spoon", with Food last). When food is clearly there, tableware steps aside.
+        let isFood = foodWords.contains { (best[$0] ?? 0) >= 0.3 }
+        let ranked = best.map { kv -> (id: String, conf: Double, score: Double) in
+            let k = kv.key.lowercased()
+            var w = generic.contains(k) ? 0.3 : 1.0
+            if isFood { if tableware.contains(k) { w = 0.15 } else if foodWords.contains(k) { w = k == "food" ? 0.9 : 1.25 } }
+            return (id: kv.key, conf: kv.value, score: kv.value * w)
+        }
+        .sorted { $0.score > $1.score }
         // A screen in the room — a TV on the wall — is named for what it is, not for the picture it's showing (24 Nov:
         // Manan's living room came back "Container, Vase", then "Night Sky" from the TV's own wallpaper). Found by its
         // shape, not by the classifier: a big, wide, TV-proportioned rectangle with a dark bezel round the edge.
@@ -212,6 +220,15 @@ enum Identifier {
             return map.reduce(into: [:]) { out, kv in out[kv.key] = min(1, kv.value * (1 + min(0.15, 0.03 * Double((seen[kv.key] ?? 1) - 1)))) }
         }
     }
+
+    /// Vision's food labels — the specific ones lead a dish.
+    static let foodWords: Set<String> = ["food", "seafood", "shellfish", "mussel", "clam", "oyster", "shrimp", "crab", "lobster", "fish", "sushi",
+        "pasta", "spaghetti", "noodles", "pizza", "burger", "sandwich", "salad", "soup", "curry", "rice", "fried_rice", "dumpling", "taco",
+        "burrito", "steak", "meat", "chicken", "bread", "cake", "dessert", "ice_cream", "cookie", "pie", "pancake", "waffle", "breakfast",
+        "fruit", "vegetable", "cheese", "egg", "omelet", "french_fries", "baked_goods", "pastry", "meal", "dish", "risotto", "paella", "stew"]
+    /// What a dish is served in or eaten with.
+    static let tableware: Set<String> = ["utensil", "tableware", "plate", "bowl", "spoon", "fork", "knife", "cup", "dishware", "kitchenware",
+        "cookware", "pot", "pan", "tray", "cutlery", "chopsticks", "napkin", "tablecloth", "dining_table", "placemat", "saucer", "mug"]
 
     /// Labels that describe nearly any photo with people, sky or ground in it — including the people words that
     /// let "Child" slip through before. These are demoted, and people words never become a guess.
