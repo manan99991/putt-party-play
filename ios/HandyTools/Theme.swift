@@ -739,6 +739,8 @@ struct HomeJobTile: View {
     let icon: String
     let hex: UInt32
     var compact = false
+    /// The tool art to show instead of the plain symbol (Business jobs borrow their tool's picture).
+    var artID: String? = nil
     var body: some View {
         Group {
             if compact {
@@ -748,10 +750,14 @@ struct HomeJobTile: View {
                     .frame(maxWidth: .infinity, minHeight: 48, maxHeight: 48, alignment: .leading)
             } else {
                 VStack(alignment: .leading, spacing: 4) {
-                    Image(systemName: icon).font(.system(size: 14, weight: .bold)).foregroundStyle(.white)
-                        .frame(width: 28, height: 28)
-                        .background(Color(hex: hex), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-                        .accessibilityHidden(true)
+                    if let artID, ToolArt.image(artID) != nil {
+                        ToolIconBadge(id: artID, symbol: icon, size: 28).accessibilityHidden(true)
+                    } else {
+                        Image(systemName: icon).font(.system(size: 14, weight: .bold)).foregroundStyle(.white)
+                            .frame(width: 28, height: 28)
+                            .background(Color(hex: hex), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                            .accessibilityHidden(true)
+                    }
                     Spacer(minLength: 0)
                     Text(L(title)).font(.system(size: 13, weight: .semibold)).foregroundStyle(HandyColor.textPrimary)
                         .lineLimit(2).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)

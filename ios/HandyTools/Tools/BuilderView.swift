@@ -1491,13 +1491,13 @@ struct BuilderView: View {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: HandySpacing.s8), count: 3), spacing: HandySpacing.s8) {
             if sh.id == HomeShelves.business.id {
                 ForEach(HomeShelves.businessJobs) { j in
-                    Button { openBusinessJob(j) } label: { HomeJobTile(title: j.title, icon: j.icon, hex: sh.hex, compact: false) }
+                    Button { openBusinessJob(j) } label: { HomeJobTile(title: j.title, icon: j.icon, hex: sh.hex, compact: false, artID: j.art) }
                         .buttonStyle(.plain).accessibilityIdentifier("home-job-\(j.id)")
                 }
                 // "What else would help your business?" — their answers decide the next business tools.
                 Button {
                     if let u = URL(string: "mailto:\(SUPPORT_EMAIL)?subject=Tenzy%20business%20idea&body=What%20would%20help%20your%20business%3F%20") { UIApplication.shared.open(u) }
-                } label: { HomeJobTile(title: "What else would help?", icon: "envelope.fill", hex: sh.hex, compact: false) }
+                } label: { HomeJobTile(title: "What else would help?", icon: "envelope.fill", hex: sh.hex, compact: false, artID: "set-feedback") }
                     .buttonStyle(.plain).accessibilityIdentifier("home-job-ask")
             } else {
                 ForEach(sh.tools.compactMap { id in TOOLS.first { $0.id == id } }) { t in

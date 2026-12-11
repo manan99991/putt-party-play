@@ -115,6 +115,12 @@ enum HomeShelves {
         let icon: String
         let chain: String?     // a ready-made chain id (ChainTemplates)
         let tool: String?      // or a tool id
+        /// The picture on its tile: its tool's art, or the art of the tool that does the job.
+        var art: String {
+            if let tool { return tool }
+            return ["expense": "receipt", "product": "studio", "customer": "cards", "contract": "pdfsign", "reviewqr": "qrwifi",
+                    "mycard": "contacts", "promo": "post"][id] ?? id
+        }
     }
     static let businessJobs: [BusinessJob] = [
         BusinessJob(id: "invoice", title: "Send an invoice", icon: "doc.text.fill", chain: nil, tool: "invoice"),
