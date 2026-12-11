@@ -34,7 +34,7 @@ jobs:
         # 11 Dec: three runs sat 2 h in here. Not a hang: with no filter this ran ALL ~150 UI tests on one simulator, which
         # ios.yml splits over 15 parallel jobs (unit alone ~40 min, smoke ~50). This check compiles every target and runs
         # only unit + smoke; the full suites gate the TestFlight upload in ios.yml.
-        timeout-minutes: 75   # a green run takes ~40 min
+        timeout-minutes: 105  # measured 11 Dec: build + unit ~50 min, smoke 9 parts ~28 min; 75 cut a passing run off
         run: |
           set -o pipefail
           UDID=$(xcrun simctl list devices available -j | python3 -c '

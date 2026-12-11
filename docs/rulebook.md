@@ -272,3 +272,6 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
 - **Never wait blind on a long run.** Every test job runs `hangwatch.sh` so its log reaches ci-logs (`ios-live-<part>`)
   every 10 min. A run past its normal time is read live and cancelled, not waited out. Never drop a time limit that
   is catching a failure; the limit is the evidence, so read what it caught.
+- **Set a time cap from a measured run, not a guess.** 11 Dec: the staging check's cap was guessed at 75 min; a run
+  that was passing everything (build + unit ~50 min, smoke ~28) was cut off at smoke Part 8. Cap = measured time + ~25%.
+  When a cap cuts off a passing run, prove only the unrun tests through `ios/REPRO_TESTS.txt`; never rerun the lot.
