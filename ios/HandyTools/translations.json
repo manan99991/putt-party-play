@@ -73348,5 +73348,425 @@
   "ja": "整理を続ける",
   "pt": "Continuar organizando",
   "zh": "继续整理"
+ },
+ "Car Accident Kit": {
+  "de": "Unfall-Set",
+  "es": "Kit de accidente",
+  "fr": "Kit accident",
+  "hi": "कार दुर्घटना किट",
+  "it": "Kit incidente",
+  "ja": "交通事故キット",
+  "pt": "Kit de acidente",
+  "zh": "车祸助手"
+ },
+ "What to do, the other driver's details, photos and a report": {
+  "de": "Was zu tun ist, Daten des anderen Fahrers, Fotos und ein Bericht",
+  "es": "Qué hacer, datos del otro conductor, fotos y un informe",
+  "fr": "Que faire, les infos de l'autre conducteur, des photos et un rapport",
+  "hi": "क्या करें, दूसरे ड्राइवर की जानकारी, फ़ोटो और रिपोर्ट",
+  "it": "Cosa fare, i dati dell'altro conducente, foto e un rapporto",
+  "ja": "やること、相手の情報、写真、報告書",
+  "pt": "O que fazer, os dados do outro motorista, fotos e um relatório",
+  "zh": "该做什么、对方信息、照片和报告"
+ },
+ "What to do, their details, photos and a report": {
+  "de": "Was zu tun ist, ihre Daten, Fotos und ein Bericht",
+  "es": "Qué hacer, sus datos, fotos y un informe",
+  "fr": "Que faire, leurs infos, des photos et un rapport",
+  "hi": "क्या करें, उनकी जानकारी, फ़ोटो और रिपोर्ट",
+  "it": "Cosa fare, i loro dati, foto e un rapporto",
+  "ja": "やること、相手の情報、写真、報告書",
+  "pt": "O que fazer, os dados, fotos e um relatório",
+  "zh": "怎么做、对方信息、照片和报告"
+ },
+ "After a car accident": {
+  "de": "Nach einem Autounfall",
+  "es": "Tras un accidente de coche",
+  "fr": "Après un accident de voiture",
+  "hi": "कार दुर्घटना के बाद",
+  "it": "Dopo un incidente d'auto",
+  "ja": "交通事故のあと",
+  "pt": "Depois de um acidente de carro",
+  "zh": "车祸之后"
+ },
+ "Make sure everyone is safe first.": {
+  "de": "Sorge zuerst dafür, dass alle in Sicherheit sind.",
+  "es": "Primero asegúrate de que todos estén a salvo.",
+  "fr": "Assure-toi d'abord que tout le monde est en sécurité.",
+  "hi": "पहले सुनिश्चित करें कि सब सुरक्षित हैं।",
+  "it": "Prima assicurati che tutti siano al sicuro.",
+  "ja": "まず全員の安全を確認。",
+  "pt": "Primeiro, garanta que todos estão seguros.",
+  "zh": "先确保所有人安全。"
+ },
+ "Scan the other driver's licence and insurance card, and photograph the scene.": {
+  "de": "Scanne Führerschein und Versicherungskarte des anderen Fahrers und fotografiere die Unfallstelle.",
+  "es": "Escanea el carné y la tarjeta del seguro del otro conductor y fotografía la escena.",
+  "fr": "Scanne le permis et la carte d'assurance de l'autre conducteur, et photographie la scène.",
+  "hi": "दूसरे ड्राइवर का लाइसेंस और बीमा कार्ड स्कैन करें, और घटनास्थल की फ़ोटो लें।",
+  "it": "Scansiona patente e carta assicurativa dell'altro conducente e fotografa la scena.",
+  "ja": "相手の免許証と保険証をスキャンし、現場を撮影。",
+  "pt": "Escaneie a CNH e o cartão do seguro do outro motorista e fotografe o local.",
+  "zh": "扫描对方的驾照和保险卡，并拍下现场。"
+ },
+ "Send the report to your insurer in one tap.": {
+  "de": "Schick den Bericht mit einem Tipp an deine Versicherung.",
+  "es": "Envía el informe a tu aseguradora con un toque.",
+  "fr": "Envoie le rapport à ton assureur en un geste.",
+  "hi": "एक टैप में रिपोर्ट अपने बीमाकर्ता को भेजें।",
+  "it": "Invia il rapporto all'assicurazione con un tocco.",
+  "ja": "ワンタップで保険会社に報告書を送る。",
+  "pt": "Envie o relatório à seguradora com um toque.",
+  "zh": "一键把报告发给保险公司。"
+ },
+ "Are you or anyone hurt? Call emergency services first.": {
+  "de": "Bist du oder jemand verletzt? Ruf zuerst den Notruf.",
+  "es": "¿Tú o alguien está herido? Llama primero a emergencias.",
+  "fr": "Toi ou quelqu'un est blessé ? Appelle d'abord les secours.",
+  "hi": "क्या आप या कोई घायल है? पहले आपातकालीन सेवा को कॉल करें।",
+  "it": "Tu o qualcuno è ferito? Chiama prima i soccorsi.",
+  "ja": "けが人は？まず救急に電話。",
+  "pt": "Você ou alguém se feriu? Ligue primeiro para a emergência.",
+  "zh": "你或其他人受伤了吗？先拨打急救电话。"
+ },
+ "Turn on your hazard lights. If you can, move the cars out of traffic.": {
+  "de": "Schalte die Warnblinker ein. Wenn möglich, fahrt die Autos aus dem Verkehr.",
+  "es": "Enciende las luces de emergencia. Si puedes, aparta los coches del tráfico.",
+  "fr": "Allume tes feux de détresse. Si possible, sortez les voitures de la circulation.",
+  "hi": "हैज़र्ड लाइट चालू करें। हो सके तो गाड़ियों को ट्रैफ़िक से हटाएँ।",
+  "it": "Accendi le quattro frecce. Se puoi, sposta le auto fuori dal traffico.",
+  "ja": "ハザードを点灯。可能なら車を交通の外へ。",
+  "pt": "Ligue o pisca-alerta. Se puder, tire os carros do trânsito.",
+  "zh": "打开双闪。如可以，把车移出车流。"
+ },
+ "Stay calm and stick to the facts; don't argue about whose fault it was.": {
+  "de": "Bleib ruhig und halte dich an die Fakten; streite nicht über die Schuld.",
+  "es": "Mantén la calma y cíñete a los hechos; no discutas de quién fue la culpa.",
+  "fr": "Reste calme et tiens-t'en aux faits ; ne discute pas de la faute.",
+  "hi": "शांत रहें और तथ्यों पर टिके रहें; गलती किसकी थी इस पर बहस न करें।",
+  "it": "Resta calmo e attieniti ai fatti; non discutere di chi è la colpa.",
+  "ja": "落ち着いて事実だけを。どちらが悪いかは言い争わない。",
+  "pt": "Mantenha a calma e fique nos fatos; não discuta de quem foi a culpa.",
+  "zh": "保持冷静，只讲事实；不要争论谁的责任。"
+ },
+ "First, safety": {
+  "de": "Zuerst Sicherheit",
+  "es": "Primero, la seguridad",
+  "fr": "D'abord, la sécurité",
+  "hi": "पहले सुरक्षा",
+  "it": "Prima la sicurezza",
+  "ja": "まず安全",
+  "pt": "Primeiro, segurança",
+  "zh": "安全第一"
+ },
+ "Someone is hurt": {
+  "de": "Jemand ist verletzt",
+  "es": "Hay heridos",
+  "fr": "Quelqu'un est blessé",
+  "hi": "कोई घायल है",
+  "it": "Qualcuno è ferito",
+  "ja": "けが人がいる",
+  "pt": "Alguém se feriu",
+  "zh": "有人受伤"
+ },
+ "The other driver": {
+  "de": "Der andere Fahrer",
+  "es": "El otro conductor",
+  "fr": "L'autre conducteur",
+  "hi": "दूसरा ड्राइवर",
+  "it": "L'altro conducente",
+  "ja": "相手の運転手",
+  "pt": "O outro motorista",
+  "zh": "对方司机"
+ },
+ "Scan licence (back)": {
+  "de": "Führerschein scannen (Rückseite)",
+  "es": "Escanear carné (reverso)",
+  "fr": "Scanner le permis (verso)",
+  "hi": "लाइसेंस स्कैन करें (पीछे)",
+  "it": "Scansiona patente (retro)",
+  "ja": "免許証をスキャン（裏）",
+  "pt": "Escanear CNH (verso)",
+  "zh": "扫描驾照（背面）"
+ },
+ "Insurance card": {
+  "de": "Versicherungskarte",
+  "es": "Tarjeta del seguro",
+  "fr": "Carte d'assurance",
+  "hi": "बीमा कार्ड",
+  "it": "Carta assicurativa",
+  "ja": "保険証",
+  "pt": "Cartão do seguro",
+  "zh": "保险卡"
+ },
+ "Number plate": {
+  "de": "Kennzeichen",
+  "es": "Matrícula",
+  "fr": "Plaque",
+  "hi": "नंबर प्लेट",
+  "it": "Targa",
+  "ja": "ナンバープレート",
+  "pt": "Placa",
+  "zh": "车牌"
+ },
+ "Licence number": {
+  "de": "Führerscheinnummer",
+  "es": "Número de carné",
+  "fr": "Numéro de permis",
+  "hi": "लाइसेंस नंबर",
+  "it": "Numero patente",
+  "ja": "免許証番号",
+  "pt": "Número da CNH",
+  "zh": "驾照号"
+ },
+ "Insurer": {
+  "de": "Versicherung",
+  "es": "Aseguradora",
+  "fr": "Assureur",
+  "hi": "बीमाकर्ता",
+  "it": "Assicurazione",
+  "ja": "保険会社",
+  "pt": "Seguradora",
+  "zh": "保险公司"
+ },
+ "Policy number": {
+  "de": "Policennummer",
+  "es": "Número de póliza",
+  "fr": "Numéro de police",
+  "hi": "पॉलिसी नंबर",
+  "it": "Numero di polizza",
+  "ja": "証券番号",
+  "pt": "Número da apólice",
+  "zh": "保单号"
+ },
+ "Plate": {
+  "de": "Kennzeichen",
+  "es": "Matrícula",
+  "fr": "Plaque",
+  "hi": "प्लेट",
+  "it": "Targa",
+  "ja": "ナンバー",
+  "pt": "Placa",
+  "zh": "车牌"
+ },
+ "Car (make, model, colour)": {
+  "de": "Auto (Marke, Modell, Farbe)",
+  "es": "Coche (marca, modelo, color)",
+  "fr": "Voiture (marque, modèle, couleur)",
+  "hi": "कार (मेक, मॉडल, रंग)",
+  "it": "Auto (marca, modello, colore)",
+  "ja": "車（メーカー・車種・色）",
+  "pt": "Carro (marca, modelo, cor)",
+  "zh": "车辆（品牌、型号、颜色）"
+ },
+ "Photos of the scene": {
+  "de": "Fotos der Unfallstelle",
+  "es": "Fotos de la escena",
+  "fr": "Photos de la scène",
+  "hi": "घटनास्थल की फ़ोटो",
+  "it": "Foto della scena",
+  "ja": "現場の写真",
+  "pt": "Fotos do local",
+  "zh": "现场照片"
+ },
+ "Both cars from all sides, the damage up close, the road, signs and anything that shows what happened.": {
+  "de": "Beide Autos von allen Seiten, die Schäden aus der Nähe, die Straße, Schilder und alles, was zeigt, was passiert ist.",
+  "es": "Ambos coches por todos lados, los daños de cerca, la vía, las señales y todo lo que muestre lo ocurrido.",
+  "fr": "Les deux voitures sous tous les angles, les dégâts de près, la route, les panneaux et tout ce qui montre ce qui s'est passé.",
+  "hi": "दोनों गाड़ियाँ हर तरफ़ से, नुकसान पास से, सड़क, साइन और जो भी दिखाए क्या हुआ।",
+  "it": "Entrambe le auto da ogni lato, i danni da vicino, la strada, i cartelli e tutto ciò che mostra cosa è successo.",
+  "ja": "両方の車を全方向から、損傷を近くで、道路や標識など状況がわかるものを。",
+  "pt": "Os dois carros de todos os lados, os danos de perto, a rua, as placas e tudo que mostre o que aconteceu.",
+  "zh": "两辆车各个角度、损伤特写、道路、标志以及能说明经过的一切。"
+ },
+ "Where and when": {
+  "de": "Wo und wann",
+  "es": "Dónde y cuándo",
+  "fr": "Où et quand",
+  "hi": "कहाँ और कब",
+  "it": "Dove e quando",
+  "ja": "場所と日時",
+  "pt": "Onde e quando",
+  "zh": "地点和时间"
+ },
+ "Place": {
+  "de": "Ort",
+  "es": "Lugar",
+  "fr": "Lieu",
+  "hi": "जगह",
+  "it": "Luogo",
+  "ja": "場所",
+  "pt": "Local",
+  "zh": "地点"
+ },
+ "Use my location": {
+  "de": "Meinen Standort verwenden",
+  "es": "Usar mi ubicación",
+  "fr": "Utiliser ma position",
+  "hi": "मेरी लोकेशन इस्तेमाल करें",
+  "it": "Usa la mia posizione",
+  "ja": "現在地を使う",
+  "pt": "Usar minha localização",
+  "zh": "使用我的位置"
+ },
+ "Police report number": {
+  "de": "Polizei-Aktenzeichen",
+  "es": "Número del atestado",
+  "fr": "Numéro du procès-verbal",
+  "hi": "पुलिस रिपोर्ट नंबर",
+  "it": "Numero del verbale",
+  "ja": "事故証明の番号",
+  "pt": "Número do boletim de ocorrência",
+  "zh": "报警回执号"
+ },
+ "Witness name and phone": {
+  "de": "Name und Telefon von Zeugen",
+  "es": "Nombre y teléfono del testigo",
+  "fr": "Nom et téléphone du témoin",
+  "hi": "गवाह का नाम और फ़ोन",
+  "it": "Nome e telefono del testimone",
+  "ja": "目撃者の名前と電話",
+  "pt": "Nome e telefone da testemunha",
+  "zh": "目击者姓名和电话"
+ },
+ "What happened": {
+  "de": "Was passiert ist",
+  "es": "Qué pasó",
+  "fr": "Ce qui s'est passé",
+  "hi": "क्या हुआ",
+  "it": "Cosa è successo",
+  "ja": "何が起きたか",
+  "pt": "O que aconteceu",
+  "zh": "事故经过"
+ },
+ "Make the report": {
+  "de": "Bericht erstellen",
+  "es": "Crear el informe",
+  "fr": "Faire le rapport",
+  "hi": "रिपोर्ट बनाएँ",
+  "it": "Crea il rapporto",
+  "ja": "報告書を作る",
+  "pt": "Fazer o relatório",
+  "zh": "生成报告"
+ },
+ "Send the report": {
+  "de": "Bericht senden",
+  "es": "Enviar el informe",
+  "fr": "Envoyer le rapport",
+  "hi": "रिपोर्ट भेजें",
+  "it": "Invia il rapporto",
+  "ja": "報告書を送る",
+  "pt": "Enviar o relatório",
+  "zh": "发送报告"
+ },
+ "Accident report": {
+  "de": "Unfallbericht",
+  "es": "Informe del accidente",
+  "fr": "Rapport d'accident",
+  "hi": "दुर्घटना रिपोर्ट",
+  "it": "Rapporto dell'incidente",
+  "ja": "事故報告書",
+  "pt": "Relatório do acidente",
+  "zh": "事故报告"
+ },
+ "Other driver": {
+  "de": "Anderer Fahrer",
+  "es": "Otro conductor",
+  "fr": "Autre conducteur",
+  "hi": "दूसरा ड्राइवर",
+  "it": "Altro conducente",
+  "ja": "相手",
+  "pt": "Outro motorista",
+  "zh": "对方司机"
+ },
+ "Licence": {
+  "de": "Führerschein",
+  "es": "Carné",
+  "fr": "Permis",
+  "hi": "लाइसेंस",
+  "it": "Patente",
+  "ja": "免許証",
+  "pt": "CNH",
+  "zh": "驾照"
+ },
+ "Policy": {
+  "de": "Police",
+  "es": "Póliza",
+  "fr": "Police",
+  "hi": "पॉलिसी",
+  "it": "Polizza",
+  "ja": "証券",
+  "pt": "Apólice",
+  "zh": "保单"
+ },
+ "Car": {
+  "de": "Auto",
+  "es": "Coche",
+  "fr": "Voiture",
+  "hi": "कार",
+  "it": "Auto",
+  "ja": "車",
+  "pt": "Carro",
+  "zh": "车辆"
+ },
+ "Injuries": {
+  "de": "Verletzte",
+  "es": "Heridos",
+  "fr": "Blessés",
+  "hi": "चोटें",
+  "it": "Feriti",
+  "ja": "けが",
+  "pt": "Feridos",
+  "zh": "受伤情况"
+ },
+ "None reported": {
+  "de": "Keine gemeldet",
+  "es": "Ninguno",
+  "fr": "Aucun signalé",
+  "hi": "कोई नहीं",
+  "it": "Nessuno",
+  "ja": "なし",
+  "pt": "Nenhum",
+  "zh": "无"
+ },
+ "Witness": {
+  "de": "Zeuge",
+  "es": "Testigo",
+  "fr": "Témoin",
+  "hi": "गवाह",
+  "it": "Testimone",
+  "ja": "目撃者",
+  "pt": "Testemunha",
+  "zh": "目击者"
+ },
+ "Read from the licence's barcode.": {
+  "de": "Aus dem Barcode des Führerscheins gelesen.",
+  "es": "Leído del código de barras del carné.",
+  "fr": "Lu sur le code-barres du permis.",
+  "hi": "लाइसेंस के बारकोड से पढ़ा गया।",
+  "it": "Letto dal codice a barre della patente.",
+  "ja": "免許証のバーコードから読み取りました。",
+  "pt": "Lido do código de barras da CNH.",
+  "zh": "已从驾照条码读取。"
+ },
+ "Couldn't read the barcode. Photograph the back of the licence, close and flat, or type the details.": {
+  "de": "Barcode nicht lesbar. Fotografiere die Rückseite nah und flach oder tippe die Daten ein.",
+  "es": "No se pudo leer el código. Fotografía el reverso de cerca y plano, o escribe los datos.",
+  "fr": "Code-barres illisible. Photographie le verso de près et à plat, ou tape les infos.",
+  "hi": "बारकोड नहीं पढ़ा गया। लाइसेंस के पीछे की पास से सीधी फ़ोटो लें, या जानकारी टाइप करें।",
+  "it": "Codice non leggibile. Fotografa il retro da vicino e in piano, o scrivi i dati.",
+  "ja": "バーコードを読めませんでした。裏面を近くで平らに撮るか、入力してください。",
+  "pt": "Não deu para ler o código. Fotografe o verso de perto e reto, ou digite os dados.",
+  "zh": "无法读取条码。请近距离平拍驾照背面，或手动输入。"
+ },
+ "Couldn't make the report. Try again.": {
+  "de": "Bericht konnte nicht erstellt werden. Versuch es noch mal.",
+  "es": "No se pudo crear el informe. Inténtalo de nuevo.",
+  "fr": "Impossible de faire le rapport. Réessaie.",
+  "hi": "रिपोर्ट नहीं बन पाई। फिर कोशिश करें।",
+  "it": "Impossibile creare il rapporto. Riprova.",
+  "ja": "報告書を作れませんでした。もう一度。",
+  "pt": "Não foi possível fazer o relatório. Tente de novo.",
+  "zh": "无法生成报告，请重试。"
  }
 }

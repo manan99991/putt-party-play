@@ -232,6 +232,7 @@ enum PlanCheck {
          "Measures with your camera."),
         ("gpsdash", "GPS Dashboard", ["speedometer", "how fast am i", "where i parked", "find my car", "parking reminder"],
          "Speedometer, and remembers where you parked."),
+        ("accident", "Car Accident Kit", ["car accident", "had a crash", "accident report", "other driver details"], "Walks you through a crash: the other driver's details, photos and a report."),
         ("billsplit", "Split the Bill", ["split the bill", "who owes what", "split a receipt", "divide the bill"], "Splits a receipt by who had what, tax and tip included."),
         ("parksign", "Can I Park Here?", ["can i park here", "parking sign", "street cleaning", "no parking"], "Reads a parking sign and says yes, no, or until when."),
         ("subfinder", "Subscriptions", ["subscriptions", "what am i paying for", "cancel a subscription", "recurring charges"], "Finds every subscription on your statement and what it costs a year."),
