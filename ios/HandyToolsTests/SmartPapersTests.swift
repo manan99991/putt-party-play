@@ -40,6 +40,8 @@ final class SmartPapersTests: XCTestCase {
         XCTAssertEqual(SmartPapers.title("Riverside Elementary School\nField Trip Permission Form\nStudent name ____"), "Field Trip Permission Form")
         XCTAssertEqual(SmartPapers.title("Quarterly Planning Notes\nWe agreed to move the launch"), "Quarterly Planning Notes", "no kind word: the first heading-like line")
         XCTAssertEqual(SmartPapers.title("12/04/2026\n$ 45.00\n555-123-4567"), "", "nothing usable: the caller names it Document")
+        XCTAssertEqual(SmartPapers.tidy("+E# (Chinese Food)"), "Chinese Food", "misread marks in front go")
+        XCTAssertEqual(SmartPapers.tidy("W-2 WAGE AND TAX STATEMENT"), "W-2 Wage and Tax Statement")
     }
 
     /// 26 Nov: the photo index reads at 720 px, where a page's print is too small and it reads nothing. Such a photo

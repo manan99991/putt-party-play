@@ -97,7 +97,13 @@ enum SmartPapers {
 
     /// "RESIDENTIAL LEASE AGREEMENT" → "Residential Lease Agreement"; a mixed-case line is kept as written.
     static func tidy(_ s: String) -> String {
-        let t = s.trimmingCharacters(in: CharacterSet(charactersIn: " :-–—.,;"))
+        // Misread marks at the front go ("+E# (Chinese Food)" — 10 Dec, a menu photo on Manan's iPhone), and a name left
+        // in brackets loses them.
+        var words = s.split(separator: " ").map(String.init)
+        while let w = words.first, words.count > 1,
+              w.contains(where: { "#+*=|~^<>{}[]\\_".contains($0) }) || !w.contains(where: { $0.isLetter || $0.isNumber }) { words.removeFirst() }
+        var t = words.joined(separator: " ").trimmingCharacters(in: CharacterSet(charactersIn: " :-–—.,;"))
+        if t.hasPrefix("("), t.hasSuffix(")"), t.dropFirst().dropLast().allSatisfy({ $0 != "(" && $0 != ")" }) { t = String(t.dropFirst().dropLast()) }
         guard t == t.uppercased(), t.contains(where: \.isLetter) else { return t }
         let small: Set<String> = ["of", "and", "the", "for", "to", "in", "on", "a", "an", "or", "by"]
         return t.lowercased().split(separator: " ").enumerated().map { i, w in
