@@ -16,6 +16,10 @@ struct TextStudioView: View {
     @State private var note = ""
     @State private var action: Action = .fix
     @State private var tone = "Clearer"
+    /// What the reply says (11 Dec, Manan's iPhone: "can you send the report by Friday?" always came back "yes"). Empty: the
+    /// reply decides from the message.
+    @State private var answer = ""
+    private let answers = ["Yes", "Yes, but later", "No, sorry", "Ask for details", "Thank them"]
     @State private var working = false
     @State private var errorText: String?
     @FocusState private var focused: Bool
@@ -47,6 +51,13 @@ struct TextStudioView: View {
 
             HandyFlow(spacing: HandySpacing.s8) {
                 ForEach(Action.allCases, id: \.rawValue) { a in HChip(text: a.title, selected: action == a) { action = a } }
+            }
+            if action == .reply {
+                Text(L("Your answer")).font(HandyFont.caption.weight(.semibold)).foregroundStyle(HandyColor.textSecondary)
+                HandyFlow(spacing: HandySpacing.s8) {
+                    ForEach(answers, id: \.self) { a in HChip(text: a, selected: answer == a) { answer = answer == a ? "" : a } }
+                }
+                Text(L("Tone")).font(HandyFont.caption.weight(.semibold)).foregroundStyle(HandyColor.textSecondary)
             }
             if action == .rewrite || action == .reply {
                 HandyFlow(spacing: HandySpacing.s8) {
@@ -127,7 +138,15 @@ struct TextStudioView: View {
         case .expand: return "Expand the text into a fuller, well-structured version with natural transitions — no filler, no invented facts. Return only the text."
         case .bullets: return "Turn the text into concise bullet points, one idea each, in the original order. Return only the bullets."
         case .summarize: return "Summarize in 3–5 tight bullet points: key facts, decisions, dates and action items. No preamble."
-        case .reply: return "The user pastes a message they received. Draft a \(t.lowercased()) reply they could send as-is: matches the sender's formality, answers every question asked, under 120 words unless the message demands more. Return only the reply."
+        case .reply:
+            let say: String = [
+                "Yes": " The answer is yes: agree to what was asked.",
+                "Yes, but later": " The answer is yes, but it will take longer than asked: agree, say it needs a little more time and offer a realistic new time without inventing a specific date.",
+                "No, sorry": " The answer is a polite no: decline kindly, briefly say it isn't possible, and offer an alternative only in general terms.",
+                "Ask for details": " Don't commit yet: ask the one or two questions needed to answer well.",
+                "Thank them": " Simply thank them warmly for the message.",
+            ][answer] ?? ""
+            return "The user pastes a message they received. Draft a \(t.lowercased()) reply they could send as-is: matches the sender's formality, answers every question asked, under 120 words unless the message demands more.\(say) Return only the reply."
         case .subject: return "Suggest 5 subject lines for this email, each under 8 words, from most to least formal. One per line, no numbering."
         }
     }

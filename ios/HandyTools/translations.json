@@ -71288,5 +71288,55 @@
   "ja": "AIでもこの手書きはこれ以上読めませんでした。項目をタップして直すか、まっすぐ近くで撮り直してください。",
   "pt": "A IA não conseguiu ler melhor esta letra. Toque em qualquer item para corrigir ou tente uma foto mais reta e de perto.",
   "zh": "AI 也无法更好地识别这段手写。点任意一项来修改，或换一张更正、更近的照片。"
+ },
+ "Yes": {
+  "de": "Ja",
+  "es": "Sí",
+  "fr": "Oui",
+  "hi": "हाँ",
+  "it": "Sì",
+  "ja": "はい",
+  "pt": "Sim",
+  "zh": "好的"
+ },
+ "Yes, but later": {
+  "de": "Ja, aber später",
+  "es": "Sí, pero más tarde",
+  "fr": "Oui, mais plus tard",
+  "hi": "हाँ, पर थोड़ी देर से",
+  "it": "Sì, ma più tardi",
+  "ja": "はい、ただ少し後で",
+  "pt": "Sim, mas depois",
+  "zh": "可以，但要晚一点"
+ },
+ "No, sorry": {
+  "de": "Nein, leider",
+  "es": "No, lo siento",
+  "fr": "Non, désolé",
+  "hi": "नहीं, माफ़ कीजिए",
+  "it": "No, mi dispiace",
+  "ja": "ごめんなさい、無理です",
+  "pt": "Não, desculpe",
+  "zh": "抱歉，不行"
+ },
+ "Ask for details": {
+  "de": "Nach Details fragen",
+  "es": "Pedir detalles",
+  "fr": "Demander des précisions",
+  "hi": "जानकारी माँगें",
+  "it": "Chiedi dettagli",
+  "ja": "詳しく聞く",
+  "pt": "Pedir detalhes",
+  "zh": "询问细节"
+ },
+ "Thank them": {
+  "de": "Bedanken",
+  "es": "Dar las gracias",
+  "fr": "Remercier",
+  "hi": "धन्यवाद कहें",
+  "it": "Ringrazia",
+  "ja": "お礼を言う",
+  "pt": "Agradecer",
+  "zh": "表示感谢"
  }
 }
