@@ -1,44 +1,45 @@
-Set it once. It's handled.
+Make videos people replay. Find your phone with a clap. Free up space in minutes. Check a text before you trust it. Tenzy does the jobs your phone never had an app for, right on your phone, with nothing uploaded.
 
-Tenzy is a personal assistant that lives on your phone. Tell it what matters, like your medicines, the bill due Friday, Mum's birthday or the price you're waiting for, and it takes care of it from then on. Every reminder has a Test run, so you see it work before you rely on it. No account, nothing uploaded.
+VIDEO STUDIO: YOUR VIDEOS, BUT UNFORGETTABLE
+• Funny faces that follow the face on every frame: big head, egg head, chipmunk cheeks, wobbly face, big head on a tiny body, crowns, shades, puppy and bunny ears
+• Time Machine: turn today's clip into a 1920s silent film, a Wild West showdown, 1950s Technicolor, a 1970s home movie, 1980s VHS, Breaking News or a documentary
+• Swap what's behind you: portrait blur, colour pop, a studio, a sunset, night city, or your own photo
+• Looks, light leaks, film grain, motion on the beat, sparkles, confetti and snow, your words animated on screen
+• Every festival from around the world, and music made for your video or your own song
+• See every effect that's on as a tag under the video, and take any one off with a tap
+• Put me in…: you on the toilet, in jail, chased by a bull, in space, as a superhero
+• Funny Moments, a Beat Reel cut to the music, an epic Movie Trailer, photos that come alive
+• One tap makes it ready for TikTok, Reels, Shorts and the rest
+
+FIND MY PHONE
+Turn it on, then clap three times or whistle when you can't find your phone. It rings loudly even on silent, flashes its light and buzzes until you tap Found it. Heard on your phone only; nothing is recorded.
+
+FREE UP SPACE
+Find duplicates, old screenshots and huge videos, shrink videos and photos with the same picture, and see what you'll get back first. Deleted items stay in Recently Deleted for 30 days.
+
+IS THIS A SCAM?
+Paste a text or email and Tenzy tells you if it looks like a scam, and why.
 
 YOUR DAY, LOOKED AFTER
-• Daily Brief: one note each morning with today's doses, bills due, birthdays and the weather
-• Medicine Reminders: a Taken button, a refill countdown, and a follow-up if a dose is missed, with one tap to text a caregiver
-• Birthdays from your contacts, a day early
-• A bedtime nudge, and your parking meter counting down on the Lock Screen; save where you parked from Control Center, or automatically when you leave the car
-
-MONEY & PAPERWORK
-• Snap a bill or letter: it's filed, with a reminder before it's due
-• Receipts kept, with a nudge before a warranty ends
-• Scan to PDF, sign, fill in forms, black out private details
-• Price Watch: get told when a price on a web page drops
-• Export a year of paperwork in one zip for your accountant
-• Run a small business? Invoices and quotes, a mileage log with a rough deduction for your accountant, and a price list
-
-PEOPLE
-• Your contacts, organized: search, groups, favorites and emergency contacts, edit many at once, export to Excel, merge duplicates
-• Plan a call or a visit: it goes in your calendar with a "time to leave" alert, the number and the address
-
-YOUR PHONE, LOOKED AFTER
-• Autoruns: switch one on and, once or twice a day, Tenzy gets the heavy work ready for you to check, like today's receipts in your expense sheet
-• Clean up screenshots and duplicates, keep just your newest ones
-• Open the files people send you, even unusual formats
-• Shrink photos, videos and PDFs to fit an upload limit, and convert HEIC and MOV
-• Strip location from photos before you share them, and check a suspicious text for scams
+• Daily Brief: today's doses, bills due, birthdays and the weather in one morning note
+• Medicine reminders with a Taken button, a refill countdown and a follow-up if a dose is missed
+• Snap a bill or letter: it's filed, with a reminder before it's due; receipts kept, with a nudge before a warranty ends
+• Scan to PDF, sign, fill in forms, black out private details; Price Watch tells you when a price drops
+• Your contacts organized, duplicates merged, birthdays a day early
+• Run a small business? Invoices and quotes, a mileage log and a price list
 
 BUILD YOUR OWN HELPER
 Say what you need ("read this letter out loud in English", "shrink a photo, remove the location and email it") and Tenzy puts the steps together for you, or pick a ready-made one. Run it from the share sheet, a widget or Shortcuts, and set "tell me when" alerts on its result.
 
 AND EVERYTHING ELSE YOU REACH FOR
-A camera that films with scene settings, a voice changer, stickers (still or animated) and collages, a flashlight with SOS, an AR tape measure that works out the paint and flooring for a room, Translate, white noise, Color Vision, a GPS dashboard and a Face ID vault.
+A camera that films with scene settings, a voice changer, stickers (still or animated) and collages, a flashlight with SOS and strobe, an AR tape measure that works out the paint and flooring for a room, Translate, white noise, Color Vision, a GPS dashboard and a Face ID vault.
 
 On supported iPhones the thinking and writing helpers use the model built into your phone. Available in English, German, Spanish, French, Hindi, Italian, Japanese, Portuguese and Chinese.
 
 Tenzy reminds you; it doesn't give medical advice. Always check with your doctor or pharmacist about your medicines.
 
 FREE, WITH OPTIONAL TENZY PRO
-Thirteen everyday helpers are free, including Scan, Translate, What is this?, Find my car and the Flashlight, and you can build and keep two helpers of your own. Tenzy Pro unlocks everything else, unlimited helpers and all themes: $2.99 a month or $29.99 a year, each starting with a 7-day free trial.
+Everyday helpers are free, including Find My Phone, Scan, Translate, What is this?, Find my car and the Flashlight, and you can build and keep two helpers of your own. Tenzy Pro unlocks everything else, unlimited helpers and all themes: $2.99 a month or $29.99 a year, each starting with a 7-day free trial.
 
 PRIVACY
 No account, no ads, no tracking. Your files stay on your device. Privacy Policy: https://manan99991.github.io/tenzy/privacy.html
