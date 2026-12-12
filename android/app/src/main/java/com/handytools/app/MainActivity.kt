@@ -251,6 +251,7 @@ class MainActivity : ComponentActivity() {
                     composable("safety") { com.handytools.app.tools.power.SafetyToolScreen() }
                     composable("share") { com.handytools.app.tools.power.ShareToolScreen() }
                     composable("parked") { ParkedScreen() }
+                    composable("faceemoji") { com.handytools.app.tools.faceemoji.FaceEmojiScreen() }
                     composable("meme") { com.handytools.app.tools.meme.MemeScreen() }
                     composable("collage") { com.handytools.app.tools.collage.CollageScreen() }
                     composable("billsplit") { com.handytools.app.tools.billsplit.BillSplitScreen() }
@@ -307,7 +308,7 @@ class MainActivity : ComponentActivity() {
                     }
                     // New catalog tools not yet ported to Android show a placeholder (never shipped
                     // to Play until real). Existing routes above keep their real screens.
-                    val ported = setOf("scansort", "more", "quick", "clipboard", "ocr", "shortcut", "alarm", "scratchpad", "flash", "timer", "measure", "wallet", "imgconvert", "audiotext", "pdftools", "translate", "exif", "scan", "vidcompress", "qr", "magnifier", "bgremove", "sorted", "memory", "lens", "contacts", "spaceclean", "shrink", "storage", "myphone", "texttools", "thinking", "shield", "scancsv", "invoice", "voicerec", "idphoto", "redact", "receipts", "gifmaker", "animate", "post", "beatreel", "trailer", "funny", "videofx", "sendany", "parked", "findphone", "details", "terms", "accident", "fixit", "inventory", "parksign", "subfinder", "billsplit", "collage", "meme", "netscout", "network", "identify", "gpsdash", "rest", "pricecheck", "stitch", "colorvision", "procam", "signfill", "hearing", "heartrate", "audiocut", "capture", "documents", "media", "cleanup", "voice", "instruments", "flashlight", "safety", "share", "fileviewer", "docs", "converter", "codes", "scrubber")
+                    val ported = setOf("scansort", "more", "quick", "clipboard", "ocr", "shortcut", "alarm", "scratchpad", "flash", "timer", "measure", "wallet", "imgconvert", "audiotext", "pdftools", "translate", "exif", "scan", "vidcompress", "qr", "magnifier", "bgremove", "sorted", "memory", "lens", "contacts", "spaceclean", "shrink", "storage", "myphone", "texttools", "thinking", "shield", "scancsv", "invoice", "voicerec", "idphoto", "redact", "receipts", "gifmaker", "animate", "post", "beatreel", "trailer", "funny", "videofx", "sendany", "parked", "findphone", "details", "terms", "accident", "fixit", "inventory", "parksign", "subfinder", "billsplit", "collage", "meme", "faceemoji", "netscout", "network", "identify", "gpsdash", "rest", "pricecheck", "stitch", "colorvision", "procam", "signfill", "hearing", "heartrate", "audiocut", "capture", "documents", "media", "cleanup", "voice", "instruments", "flashlight", "safety", "share", "fileviewer", "docs", "converter", "codes", "scrubber")
                     TOOLS.map { it.route }.filter { it !in ported }.distinct().forEach { r ->
                         composable(r) {
                             if (r.startsWith("ai_")) AiScreen(r)

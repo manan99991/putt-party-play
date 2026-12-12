@@ -193,6 +193,7 @@ fun toolTint(route: String): Color = when (route) {
     "billsplit" -> Color(0xFF0EA5E9)
     "collage" -> Color(0xFFEC4899)
     "meme" -> Color(0xFFF59E0B)
+    "faceemoji" -> Color(0xFFF59E0B)
     "gifmaker" -> Color(0xFFA855F7)     // purple
     "animate" -> Color(0xFF6366F1)      // indigo
     "invoice" -> Color(0xFF4338CA)      // indigo

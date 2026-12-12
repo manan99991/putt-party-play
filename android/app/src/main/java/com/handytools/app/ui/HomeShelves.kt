@@ -30,7 +30,7 @@ object HomeShelves {
         Shelf("camera", "Camera", "Point your camera at something",
             listOf("fixit", "parksign", "docs", "identify", "procam", "codes", "scancsv", "colorvision")),
         Shelf("photos", "Photos", "Fix, shrink and share photos and videos",
-            listOf("media", "collage", "meme", "scrubber", "animate", "gifmaker", "beatreel", "trailer", "funny", "videofx", "post")),
+            listOf("media", "collage", "meme", "scrubber", "faceemoji", "animate", "gifmaker", "beatreel", "trailer", "funny", "videofx", "post")),
         Shelf("pdf", "Documents", "Organize, lock, convert, zip and open files",
             listOf("pdfpages", "pdfconvert", "pdfprotect", "zipmaker", "fileviewer", "converter", "share", "stitch")),
         Shelf("audio", "Audio", "Record, listen and sleep",
@@ -61,7 +61,7 @@ object HomeShelves {
         "wallet" to "Keep my cards",
         "cleanup" to "Free up space", "shrinkvideos" to "Shrink big videos", "shrinkphotos" to "Shrink big photos", "storage" to "See what's using space", "myphone" to "About my phone",
         "network" to "Test my internet", "instruments" to "Level and compass", "flashlight" to "Flashlight and SOS",
-        "quick" to "Quick buttons", "findphone" to "Find my phone", "terms" to "Explain the fine print", "accident" to "After a car accident", "fixit" to "Fix a problem", "inventory" to "List what I own", "parksign" to "Can I park here?", "subfinder" to "Find my subscriptions", "billsplit" to "Split a bill", "collage" to "Make a collage", "meme" to "Make a meme", "parked" to "Find my car", "gpsdash" to "Speedometer",
+        "quick" to "Quick buttons", "findphone" to "Find my phone", "terms" to "Explain the fine print", "accident" to "After a car accident", "fixit" to "Fix a problem", "inventory" to "List what I own", "parksign" to "Can I park here?", "subfinder" to "Find my subscriptions", "billsplit" to "Split a bill", "collage" to "Make a collage", "meme" to "Make a meme", "faceemoji" to "Cover faces with emoji", "parked" to "Find my car", "gpsdash" to "Speedometer",
     )
 
     fun jobName(route: String): String? = jobNames[route]

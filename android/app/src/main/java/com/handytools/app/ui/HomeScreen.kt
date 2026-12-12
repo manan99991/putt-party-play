@@ -26,6 +26,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Mood
 import androidx.compose.material.icons.outlined.EmojiEmotions
 import androidx.compose.material.icons.outlined.Dashboard
 import androidx.compose.material.icons.outlined.Apps
@@ -171,6 +172,10 @@ val TOOLS = listOf(
         listOf("meme","funny","caption","joke","top text","bottom text","laugh","lol","make a meme"),
         about = "Pick a photo: Tenzy writes three funny captions for what's in it (or type your own) and shows it in six meme looks so you pick the funniest. Made on your phone.",
         tint = Color(0xFFF59E0B), vicon = Icons.Outlined.EmojiEmotions),
+    HTool("faceemoji", "Face Emoji", "Cover faces with emoji, you choose which", 0, 0,
+        listOf("emoji","cover face","hide face","kids","children","privacy","face","sticker on face","before posting"),
+        about = "Tenzy finds the faces in a photo; tap to choose which get an emoji, pick a different one per face, or add one where it missed. Saved as a fresh copy with no location data. On your phone.",
+        tint = Color(0xFFF59E0B), vicon = Icons.Outlined.Mood),
     HTool("billsplit", "Split the Bill", "Snap the receipt, send each share", 0, 0,
         listOf("split","bill","check","receipt","share","owe","friends","restaurant","dinner","tip","tax","divide","venmo","pay back"),
         about = "Photograph the receipt, tap who had what, and send each person what they owe, with tax and tip shared fairly. The shares always add up to the bill to the cent. Read on your phone.",
