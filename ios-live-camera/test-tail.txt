@@ -1,40 +1,40 @@
-    t =   235.22s         Checking existence of `"post-tiktok" Button`
-    t =   235.30s Checking existence of `"post-tiktok" Button`
-    t =   235.37s Checking existence of `"post-tiktok" Button`
-    t =   235.45s Find the "post-tiktok" Button
-    t =   236.55s Tap "post-tiktok" Button
-    t =   236.55s     Wait for com.tenzy.toolkit to idle
-    t =   236.56s     Find the "post-tiktok" Button
-    t =   236.62s     Check for interrupting elements affecting "post-tiktok" Button
-    t =   236.70s     Synthesize event
-    t =   237.09s     Wait for com.tenzy.toolkit to idle
-    t =   237.11s Checking existence of `"post-open" Button`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
-    t =   247.21s Checking existence of `"post-open" Button`
-<unknown>:0: warning: -[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|found after 10 s
-    t =   247.45s Tear Down
-Test Case '-[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]' passed (248.852 seconds).
-Test Suite 'CameraButtonTests' passed at 2026-12-12 21:02:55.688.
-	 Executed 17 tests, with 0 failures (0 unexpected) in 1107.161 (1107.277) seconds
-Test Suite 'LiveToolTests' started at 2026-12-12 21:02:55.689.
-Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' started.
-    t =     0.00s Start Test at 2026-12-12 21:02:55.689
-    t =     0.09s Set Up
-    t =     0.09s Open com.tenzy.toolkit
-    t =     0.09s     Launch com.tenzy.toolkit
-    t =     0.09s         Terminate com.tenzy.toolkit:29080
-2026-12-12 21:02:56.878 xcodebuild[6032:23665] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-12 21:02:56.878 xcodebuild[6032:23665] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     3.39s         Setting up automation session
-    t =    12.17s         Wait for com.tenzy.toolkit to idle
-<unknown>:0: warning: -[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing] :     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
-    t =    18.10s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    22.12s Get number of matches for: Descendants matching type Any
-    t =    22.32s Terminate com.tenzy.toolkit:36186
-    t =    23.36s Open com.tenzy.toolkit
-    t =    23.36s     Launch com.tenzy.toolkit
-2026-12-12 21:03:19.057 xcodebuild[6032:23665] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-12 21:03:19.057 xcodebuild[6032:23665] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    25.23s         Setting up automation session
-    t =    34.16s         Wait for com.tenzy.toolkit to idle
+    t =    71.35s                     Checking existence of `"What would you like to do?" StaticText`
+    t =    76.64s             Terminate com.tenzy.toolkit:44626
+    t =    78.74s             Open com.tenzy.toolkit
+    t =    78.74s                 Launch com.tenzy.toolkit
+2026-12-12 21:10:36.499 xcodebuild[6032:23665] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 21:10:36.499 xcodebuild[6032:23665] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    83.26s                     Setting up automation session
+    t =    90.48s                     Wait for com.tenzy.toolkit to idle
+    t =    95.80s             Wait for com.tenzy.toolkit to become Running Foreground
+    t =    95.81s             Waiting 90.0s for "What would you like to do?" StaticText to exist
+    t =    96.88s                 Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    96.89s                     Checking existence of `"What would you like to do?" StaticText`
+    t =    97.26s                     Capturing element debug description
+    t =    97.89s                 Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    97.89s                     Checking existence of `"What would you like to do?" StaticText`
+    t =    98.00s                     Capturing element debug description
+    t =    98.84s                 Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
+    t =    98.84s                     Checking existence of `"What would you like to do?" StaticText`
+    t =   103.44s             Terminate com.tenzy.toolkit:44780
+    t =   108.46s Tear Down
+Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' passed (109.982 seconds).
+Test Suite 'MultiPhotoTests' failed at 2026-12-12 21:11:06.718.
+	 Executed 3 tests, with 1 failure (0 unexpected) in 272.695 (273.016) seconds
+Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-12 21:11:06.727.
+	 Executed 22 tests, with 1 failure (0 unexpected) in 1597.867 (1598.317) seconds
+Test Suite 'Selected tests' failed at 2026-12-12 21:11:06.728.
+	 Executed 22 tests, with 1 failure (0 unexpected) in 1597.867 (1598.319) seconds
+2026-12-12 21:12:04.757 xcodebuild[6032:23665] [MT] IDETestOperationsObserverDebug: 1697.817 elapsed -- Testing started completed.
+2026-12-12 21:12:04.757 xcodebuild[6032:23665] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-12 21:12:04.757 xcodebuild[6032:23665] [MT] IDETestOperationsObserverDebug: 1697.817 sec, +1697.817 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
+
+Failing tests:
+	MultiPhotoTests.testEveryChoiceForSixPhotosOpensWithoutClosingTheApp()
+
+** TEST EXECUTE FAILED **
+
+Testing started
