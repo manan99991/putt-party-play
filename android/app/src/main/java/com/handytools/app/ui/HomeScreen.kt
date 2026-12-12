@@ -26,6 +26,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.ChatBubble
 import androidx.compose.material.icons.outlined.Mood
 import androidx.compose.material.icons.outlined.EmojiEmotions
 import androidx.compose.material.icons.outlined.Dashboard
@@ -176,6 +177,10 @@ val TOOLS = listOf(
         listOf("emoji","cover face","hide face","kids","children","privacy","face","sticker on face","before posting"),
         about = "Tenzy finds the faces in a photo; tap to choose which get an emoji, pick a different one per face, or add one where it missed. Saved as a fresh copy with no location data. On your phone.",
         tint = Color(0xFFF59E0B), vicon = Icons.Outlined.Mood),
+    HTool("comicstrip", "Comic Strip", "Photos into a comic with speech bubbles", 0, 0,
+        listOf("comic","cartoon","speech bubble","strip","funny story","panels","comic book","make a comic"),
+        about = "Pick 1 to 4 photos: each becomes an inked comic panel with a speech bubble you type, framed like a newspaper strip. One photo makes a funny four-panel story. On your phone.",
+        tint = Color(0xFFEF4444), vicon = Icons.Outlined.ChatBubble),
     HTool("billsplit", "Split the Bill", "Snap the receipt, send each share", 0, 0,
         listOf("split","bill","check","receipt","share","owe","friends","restaurant","dinner","tip","tax","divide","venmo","pay back"),
         about = "Photograph the receipt, tap who had what, and send each person what they owe, with tax and tip shared fairly. The shares always add up to the bill to the cent. Read on your phone.",

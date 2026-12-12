@@ -31788,5 +31788,145 @@
   "ja": "ヘルパーを探す",
   "pt": "Encontrar um ajudante",
   "zh": "查找助手"
+ },
+ "Comic Strip": {
+  "de": "Comicstreifen",
+  "es": "Tira cómica",
+  "fr": "Bande dessinée",
+  "hi": "कॉमिक स्ट्रिप",
+  "it": "Striscia a fumetti",
+  "ja": "4コマ漫画",
+  "pt": "Tirinha",
+  "zh": "连环漫画"
+ },
+ "Couldn't save the comic — try again.": {
+  "de": "Comic konnte nicht gesichert werden – versuch es erneut.",
+  "es": "No se pudo guardar el cómic: inténtalo de nuevo.",
+  "fr": "Impossible d'enregistrer la BD – réessayez.",
+  "hi": "कॉमिक सेव नहीं हुई — फिर से कोशिश करें।",
+  "it": "Impossibile salvare il fumetto: riprova.",
+  "ja": "漫画を保存できませんでした — もう一度お試しください。",
+  "pt": "Não foi possível salvar o quadrinho — tente de novo.",
+  "zh": "无法保存漫画——请重试。"
+ },
+ "Drawing your panels…": {
+  "de": "Deine Bilder werden gezeichnet …",
+  "es": "Dibujando tus viñetas…",
+  "fr": "Dessin de vos cases…",
+  "hi": "आपके पैनल बन रहे हैं…",
+  "it": "Disegno le tue vignette…",
+  "ja": "コマを描いています…",
+  "pt": "Desenhando seus quadros…",
+  "zh": "正在绘制你的漫画格……"
+ },
+ "Funny story · 4 panels": {
+  "de": "Lustige Geschichte · 4 Bilder",
+  "es": "Historia divertida · 4 viñetas",
+  "fr": "Histoire drôle · 4 cases",
+  "hi": "मज़ेदार कहानी · 4 पैनल",
+  "it": "Storia buffa · 4 vignette",
+  "ja": "おもしろ4コマ",
+  "pt": "História engraçada · 4 quadros",
+  "zh": "搞笑故事 · 4 格"
+ },
+ "Make a comic": {
+  "de": "Comic machen",
+  "es": "Hacer un cómic",
+  "fr": "Faire une BD",
+  "hi": "कॉमिक बनाएँ",
+  "it": "Crea un fumetto",
+  "ja": "マンガを作る",
+  "pt": "Fazer quadrinho",
+  "zh": "做漫画"
+ },
+ "New story": {
+  "de": "Neue Geschichte",
+  "es": "Nueva historia",
+  "fr": "Nouvelle histoire",
+  "hi": "नई कहानी",
+  "it": "Nuova storia",
+  "ja": "別の話",
+  "pt": "Nova história",
+  "zh": "换个故事"
+ },
+ "Panel": {
+  "de": "Bild",
+  "es": "Viñeta",
+  "fr": "Case",
+  "hi": "पैनल",
+  "it": "Vignetta",
+  "ja": "コマ",
+  "pt": "Quadro",
+  "zh": "第几格"
+ },
+ "Title (optional)": {
+  "de": "Titel (optional)",
+  "es": "Título (opcional)",
+  "fr": "Titre (facultatif)",
+  "hi": "टाइटल (वैकल्पिक)",
+  "it": "Titolo (facoltativo)",
+  "ja": "タイトル（任意）",
+  "pt": "Título (opcional)",
+  "zh": "标题（可选）"
+ },
+ "what are they saying?": {
+  "de": "was sagen sie?",
+  "es": "¿qué están diciendo?",
+  "fr": "que disent-ils ?",
+  "hi": "वे क्या कह रहे हैं?",
+  "it": "cosa stanno dicendo?",
+  "ja": "何て言ってる？",
+  "pt": "o que estão dizendo?",
+  "zh": "他们在说什么？"
+ },
+ "Photos into a comic with speech bubbles": {
+  "de": "Fotos als Comic mit Sprechblasen",
+  "es": "Fotos en un cómic con bocadillos",
+  "fr": "Des photos en BD avec des bulles",
+  "hi": "फ़ोटो से स्पीच बबल वाला कॉमिक",
+  "it": "Foto in un fumetto con nuvolette",
+  "ja": "写真を吹き出し付きマンガに",
+  "pt": "Fotos numa banda desenhada com balões",
+  "zh": "把照片变成带对话气泡的漫画"
+ },
+ "Pick 1 to 4 photos. Each becomes a comic panel and you add what everyone's saying. One photo makes a funny four-panel story.": {
+  "de": "Wähle 1 bis 4 Fotos. Jedes wird ein Comic-Bild, und du schreibst, was alle sagen. Ein Foto ergibt eine lustige Geschichte in vier Bildern.",
+  "es": "Elige de 1 a 4 fotos. Cada una será una viñeta y tú escribes lo que dicen. Una sola foto crea una historia graciosa de cuatro viñetas.",
+  "fr": "Choisissez 1 à 4 photos. Chacune devient une case de BD et vous écrivez ce que chacun dit. Une seule photo donne une histoire drôle en quatre cases.",
+  "hi": "1 से 4 फ़ोटो चुनें। हर एक कॉमिक पैनल बनती है और आप लिखें कि सब क्या कह रहे हैं। एक फ़ोटो से चार पैनल की मज़ेदार कहानी बनती है।",
+  "it": "Scegli da 1 a 4 foto. Ognuna diventa una vignetta e scrivi cosa dicono tutti. Una sola foto crea una storia divertente in quattro vignette.",
+  "ja": "1〜4枚の写真を選ぶと、それぞれがマンガのコマに。みんなのセリフを入力。1枚なら4コマのおもしろストーリーに。",
+  "pt": "Escolha 1 a 4 fotos. Cada uma vira uma vinheta e escreve o que todos dizem. Uma só foto cria uma história engraçada de quatro vinhetas.",
+  "zh": "选择 1 到 4 张照片，每张变成一格漫画，你来写每个人说的话。只选一张会生成四格搞笑故事。"
+ },
+ "Pick 1 to 4 photos: each becomes an inked comic panel with a speech bubble you type, framed like a newspaper strip. One photo makes a funny four-panel story. On your phone.": {
+  "de": "Wähle 1 bis 4 Fotos: Jedes wird ein getuschtes Comic-Bild mit deiner Sprechblase, gerahmt wie ein Zeitungscomic. Ein Foto ergibt eine lustige Vier-Bilder-Geschichte. Auf deinem Handy.",
+  "es": "Elige de 1 a 4 fotos: cada una se convierte en una viñeta entintada con el bocadillo que escribas, enmarcada como una tira de periódico. Una foto crea una historia de cuatro viñetas. En tu teléfono.",
+  "fr": "Choisissez 1 à 4 photos : chacune devient une case encrée avec la bulle que vous tapez, encadrée comme un strip de journal. Une photo donne une histoire en quatre cases. Sur votre téléphone.",
+  "hi": "1 से 4 फ़ोटो चुनें: हर एक आपके लिखे स्पीच बबल के साथ इंक्ड कॉमिक पैनल बनती है, अख़बार की स्ट्रिप जैसी। एक फ़ोटो से चार पैनल की कहानी। आपके फ़ोन पर।",
+  "it": "Scegli da 1 a 4 foto: ognuna diventa una vignetta inchiostrata con la nuvoletta che scrivi, incorniciata come una striscia di giornale. Una foto crea una storia in quattro vignette. Sul telefono.",
+  "ja": "1〜4枚の写真を選ぶと、入力した吹き出し付きのペン入れ風コマになり、新聞マンガのように並びます。1枚なら4コマストーリーに。スマホ上で。",
+  "pt": "Escolha 1 a 4 fotos: cada uma vira uma vinheta a tinta com o balão que escrever, emoldurada como tira de jornal. Uma foto cria uma história de quatro vinhetas. No telefone.",
+  "zh": "选择 1 到 4 张照片：每张变成带你所写对话气泡的墨线漫画格，排成报纸连环画样式。一张照片生成四格故事。在手机上完成。"
+ },
+ "Your comic": {
+  "de": "Dein Comic",
+  "es": "Tu cómic",
+  "fr": "Votre BD",
+  "hi": "आपका कॉमिक",
+  "it": "Il tuo fumetto",
+  "ja": "あなたのマンガ",
+  "pt": "A sua banda desenhada",
+  "zh": "你的漫画"
+ },
+ "Your comic is ready": {
+  "de": "Dein Comic ist fertig",
+  "es": "Tu cómic está listo",
+  "fr": "Votre BD est prête",
+  "hi": "आपका कॉमिक तैयार है",
+  "it": "Il tuo fumetto è pronto",
+  "ja": "マンガができました",
+  "pt": "A sua banda desenhada está pronta",
+  "zh": "你的漫画已完成"
  }
 }
