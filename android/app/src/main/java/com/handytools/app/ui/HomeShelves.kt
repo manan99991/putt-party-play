@@ -29,8 +29,11 @@ object HomeShelves {
     val all: List<Shelf> = listOf(
         Shelf("camera", "Camera", "Point your camera at something",
             listOf("fixit", "parksign", "docs", "identify", "procam", "codes", "scancsv", "colorvision")),
-        Shelf("photos", "Photos", "Fix, shrink and share photos and videos",
-            listOf("media", "collage", "meme", "comicstrip", "scrubber", "faceemoji", "animate", "gifmaker", "beatreel", "trailer", "funny", "videofx", "post")),
+        Shelf("photos", "Photos", "Fix, cut out, hide and have fun with your photos",
+            listOf("media", "collage", "meme", "comicstrip", "scrubber", "faceemoji")),
+        // Video gets its own tab, as on the iPhone (12 Dec: Photos had grown past what fits).
+        Shelf("video", "Video", "Add effects, make reels and trailers, post anywhere",
+            listOf("videofx", "funny", "beatreel", "trailer", "animate", "gifmaker", "post")),
         Shelf("pdf", "Documents", "Organize, lock, convert, zip and open files",
             listOf("pdfpages", "pdfconvert", "pdfprotect", "zipmaker", "fileviewer", "converter", "share", "stitch")),
         Shelf("audio", "Audio", "Record, listen and sleep",
