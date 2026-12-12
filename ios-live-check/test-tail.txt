@@ -1,40 +1,40 @@
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/LensView.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile LensView.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/LinkCleaner.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile LinkCleaner.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/ListenFinish.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile ListenFinish.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/LiveCaptionsView.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile LiveCaptionsView.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Localizer.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile Localizer.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/MIDIRender.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile MIDIRender.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/MRZ.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile MRZ.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/MagnifierView.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile MagnifierView.swift
-
-SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Matroska.swift (in target 'HandyTools' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-SwiftPerFileCompile Matroska.swift
-
-SwiftDriverJobDiscovery normal arm64 Compiling MyDetails.swift, NearbyPlaces.swift, NeverFreeze.swift, NotifyPermission.swift, NumberWatch.swift, OfficeMail.swift, OnboardingView.swift, OutsideApp.swift, PDFAnnotateView.swift, PDFConvertView.swift, PDFFinish.swift, PDFForm.swift, PDFFormView.swift, PDFOverlay.swift, PDFPages.swift, PDFPagesView.swift, PDFProtectView.swift, PDFRedactView.swift, PDFSearchable.swift, PDFSearchableView.swift, PageFlatten.swift, Paper.swift, PaperAI.swift, PaperCard.swift (in target 'HandyTools' from project 'HandyTools')
-
-SwiftCompile normal arm64 Compiling\ Stitcher.swift,\ StoreManager.swift,\ StudioView.swift,\ SubFinder.swift,\ SubFinderView.swift,\ SummaryActions.swift,\ SummaryEngine.swift,\ Synth.swift,\ TextFinish.swift,\ TextStudioView.swift,\ TextTidy.swift,\ TextTools.swift,\ Theme.swift,\ ThinkBoxView.swift,\ ThinkBrain.swift,\ ThinkNumbers.swift,\ ThinkingActions.swift,\ ThinkingContacts.swift,\ ThinkingEngine.swift,\ ThinkingMind.swift,\ ThinkingReminders.swift,\ ThinkingView.swift,\ TimeMachine.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Stitcher.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Store/StoreManager.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/StudioView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SubFinder.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/SubFinderView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/SummaryActions.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SummaryEngine.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Synth.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/TextFinish.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/TextStudioView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/TextTidy.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/TextTools.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Theme.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/ThinkBoxView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ThinkBrain.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ThinkNumbers.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ThinkingActions.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ThinkingContacts.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ThinkingEngine.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ThinkingMind.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ThinkingReminders.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/ThinkingView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/TimeMachine.swift (in target 'HandyTools' from project 'HandyTools')
+2026-12-12 01:04:10.523757+0000 HandyTools[38024:101730] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 01:04:10.532930+0000 HandyTools[38024:101730] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 01:04:10.533037+0000 HandyTools[38024:101730] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 01:04:10.669376+0000 HandyTools[38024:101730] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 01:04:10.669607+0000 HandyTools[38024:101730] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 01:04:10.692510+0000 HandyTools[38024:101730] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 01:04:10.692864+0000 HandyTools[38024:101730] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 01:04:10.772102+0000 HandyTools[38024:101730] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-12 01:04:10.806149+0000 HandyTools[38024:101730] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-12 01:04:10.847534+0000 HandyTools[38024:101730] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-12 01:04:10.866379+0000 HandyTools[38024:101730] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-12 01:04:10.891055+0000 HandyTools[38024:101730] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-12 01:04:10.941307+0000 HandyTools[38024:101730] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 01:04:10.942100+0000 HandyTools[38024:101730] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 01:04:10.958565+0000 HandyTools[38024:101730] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 01:04:10.958771+0000 HandyTools[38024:101730] [API] cannot add handler to 0 from 0 - dropping
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (1.626 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.037 seconds).
+Test Suite 'AlertOpensPageTests' passed at 2026-12-12 01:04:10.999.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 7.920 (7.922) seconds
+Test Suite 'Animate3DTests' started at 2026-12-12 01:04:11.000.
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
+2026-12-12 01:04:18.922293+0000 HandyTools[38024:104019] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:04:19.025359+0000 HandyTools[38024:104019] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|zoomPulse|8.9 s of video in 19.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (26.906 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
+2026-12-12 01:04:45.528843+0000 HandyTools[38024:104022] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:04:45.534880+0000 HandyTools[38024:104022] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|crossfade|10.1 s of video in 36.5 s
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (44.135 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
+2026-12-12 01:05:28.021692+0000 HandyTools[38024:106145] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:05:28.025102+0000 HandyTools[38024:106145] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|dust|11.2 s of video in 44.2 s
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (50.254 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
+2026-12-12 01:06:16.875143+0000 HandyTools[38024:106145] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:06:16.878209+0000 HandyTools[38024:106145] [] (Fig) signalled err=-12900 at <>:2705
