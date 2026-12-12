@@ -1,1 +1,1 @@
-passed: 20
+passed: 5
