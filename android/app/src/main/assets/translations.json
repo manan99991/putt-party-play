@@ -26128,5 +26128,345 @@
   "ja": "銀行やカードの明細をスクショすると、支払い中のサブスク、年間費用、次の請求日、解約方法がすべてわかります。読み取りはスマホ内で、何もアップロードしません。",
   "pt": "Tire prints do extrato do banco ou do cartão e veja cada assinatura que você paga, quanto custa por ano, quando cobra de novo e como cancelar. Lido no seu celular; nada é enviado.",
   "zh": "截取银行或信用卡账单，就能看到你付费的每项订阅、每年花费、下次扣款时间以及如何取消。在手机上读取，不上传任何内容。"
+ },
+ "Always check the sign yourself. Hydrants, driveways, bus stops and local rules still apply.": {
+  "de": "Prüfe das Schild immer selbst. Hydranten, Einfahrten, Bushaltestellen und örtliche Regeln gelten weiter.",
+  "es": "Revisa siempre la señal tú mismo. Hidrantes, entradas, paradas de autobús y normas locales siguen aplicando.",
+  "fr": "Vérifie toujours le panneau toi-même. Bouches d'incendie, entrées, arrêts de bus et règles locales s'appliquent.",
+  "hi": "साइन खुद भी ज़रूर देखें। हाइड्रेंट, ड्राइववे, बस स्टॉप और स्थानीय नियम लागू रहते हैं।",
+  "it": "Controlla sempre il cartello. Idranti, passi carrai, fermate e regole locali valgono comunque.",
+  "ja": "必ずご自身でも標識を確認を。消火栓、車庫前、バス停、地域のルールも適用されます。",
+  "pt": "Sempre confira a placa você mesmo. Hidrantes, garagens, pontos de ônibus e regras locais continuam valendo.",
+  "zh": "请自己再核对标志。消防栓、车道口、公交站和本地规定依然适用。"
+ },
+ "Can I Park Here?": {
+  "de": "Darf ich hier parken?",
+  "es": "¿Puedo aparcar aquí?",
+  "fr": "Puis-je me garer ici ?",
+  "hi": "क्या मैं यहाँ पार्क कर सकता हूँ?",
+  "it": "Posso parcheggiare qui?",
+  "ja": "ここに駐車できる？",
+  "pt": "Posso estacionar aqui?",
+  "zh": "这里能停车吗？"
+ },
+ "Get closer so the sign fills the photo, and keep it straight.": {
+  "de": "Geh näher ran, damit das Schild das Foto füllt, und halte es gerade.",
+  "es": "Acércate para que la señal llene la foto y mantenla recta.",
+  "fr": "Approche-toi pour que le panneau remplisse la photo, bien droit.",
+  "hi": "पास जाएँ ताकि साइन फ़ोटो भर दे, और सीधा रखें।",
+  "it": "Avvicinati perché il cartello riempia la foto, e tienilo dritto.",
+  "ja": "標識が写真いっぱいになるよう近づき、まっすぐ撮影。",
+  "pt": "Chegue perto para a placa encher a foto e mantenha reta.",
+  "zh": "靠近些让标志占满照片，并保持端正。"
+ },
+ "I couldn't read a parking rule": {
+  "de": "Ich konnte keine Parkregel lesen",
+  "es": "No pude leer una norma de aparcamiento",
+  "fr": "Je n'ai pas pu lire de règle de stationnement",
+  "hi": "कोई पार्किंग नियम नहीं पढ़ पाया",
+  "it": "Non sono riuscito a leggere una regola",
+  "ja": "駐車ルールを読み取れませんでした",
+  "pt": "Não consegui ler uma regra de estacionamento",
+  "zh": "没能读到停车规则"
+ },
+ "Loading only": {
+  "de": "Nur Ladezone",
+  "es": "Solo carga y descarga",
+  "fr": "Livraisons uniquement",
+  "hi": "सिर्फ़ लोडिंग",
+  "it": "Solo carico e scarico",
+  "ja": "荷さばき専用",
+  "pt": "Somente carga e descarga",
+  "zh": "仅限装卸"
+ },
+ "No parking": {
+  "de": "Parken verboten",
+  "es": "Prohibido aparcar",
+  "fr": "Stationnement interdit",
+  "hi": "नो पार्किंग",
+  "it": "Divieto di sosta",
+  "ja": "駐車禁止",
+  "pt": "Proibido estacionar",
+  "zh": "禁止停车"
+ },
+ "No standing": {
+  "de": "Halten verboten (außer Ein-/Aussteigen)",
+  "es": "Prohibido detenerse",
+  "fr": "Arrêt interdit",
+  "hi": "रुकना मना",
+  "it": "Divieto di fermata",
+  "ja": "停車禁止",
+  "pt": "Proibido parar",
+  "zh": "禁止临时停靠"
+ },
+ "No stopping": {
+  "de": "Halteverbot",
+  "es": "Prohibido parar",
+  "fr": "Arrêt et stationnement interdits",
+  "hi": "रुकना पूरी तरह मना",
+  "it": "Divieto di fermata assoluto",
+  "ja": "停止禁止",
+  "pt": "Proibido parar e estacionar",
+  "zh": "禁止停车（含停靠）"
+ },
+ "No, not now": {
+  "de": "Nein, jetzt nicht",
+  "es": "No, ahora no",
+  "fr": "Non, pas maintenant",
+  "hi": "नहीं, अभी नहीं",
+  "it": "No, non ora",
+  "ja": "いいえ、今はだめ",
+  "pt": "Não, agora não",
+  "zh": "不行，现在不能"
+ },
+ "None of these rules apply right now.": {
+  "de": "Keine dieser Regeln gilt gerade.",
+  "es": "Ninguna de estas normas aplica ahora.",
+  "fr": "Aucune de ces règles ne s'applique maintenant.",
+  "hi": "इनमें से कोई नियम अभी लागू नहीं है।",
+  "it": "Nessuna di queste regole vale adesso.",
+  "ja": "今はどのルールも適用されません。",
+  "pt": "Nenhuma dessas regras vale agora.",
+  "zh": "这些规定现在都不适用。"
+ },
+ "Only for loading": {
+  "de": "Nur zum Be- und Entladen",
+  "es": "Solo para carga y descarga",
+  "fr": "Seulement pour les livraisons",
+  "hi": "सिर्फ़ लोडिंग के लिए",
+  "it": "Solo per carico e scarico",
+  "ja": "荷さばきのみ",
+  "pt": "Só para carga e descarga",
+  "zh": "仅限装卸"
+ },
+ "Only with a permit": {
+  "de": "Nur mit Parkausweis",
+  "es": "Solo con permiso",
+  "fr": "Seulement avec un permis",
+  "hi": "सिर्फ़ परमिट के साथ",
+  "it": "Solo con permesso",
+  "ja": "許可証がある場合のみ",
+  "pt": "Só com autorização",
+  "zh": "仅限持证车辆"
+ },
+ "Parking limit:": {
+  "de": "Parkdauer:",
+  "es": "Límite de aparcamiento:",
+  "fr": "Durée maximale :",
+  "hi": "पार्किंग सीमा:",
+  "it": "Limite di sosta:",
+  "ja": "駐車時間の上限：",
+  "pt": "Limite de estacionamento:",
+  "zh": "停车时限："
+ },
+ "Permit holders only": {
+  "de": "Nur für Anwohner mit Ausweis",
+  "es": "Solo con permiso",
+  "fr": "Réservé aux titulaires de permis",
+  "hi": "सिर्फ़ परमिट धारक",
+  "it": "Solo titolari di permesso",
+  "ja": "許可証保持者のみ",
+  "pt": "Somente com autorização",
+  "zh": "仅限持证者"
+ },
+ "Photograph the sign": {
+  "de": "Schild fotografieren",
+  "es": "Fotografiar la señal",
+  "fr": "Photographier le panneau",
+  "hi": "साइन की फ़ोटो लें",
+  "it": "Fotografa il cartello",
+  "ja": "標識を撮影",
+  "pt": "Fotografar a placa",
+  "zh": "拍下标志"
+ },
+ "Reading the sign…": {
+  "de": "Lese das Schild …",
+  "es": "Leyendo la señal…",
+  "fr": "Lecture du panneau…",
+  "hi": "साइन पढ़ रहे हैं…",
+  "it": "Leggo il cartello…",
+  "ja": "標識を読み取り中…",
+  "pt": "Lendo a placa…",
+  "zh": "正在读取标志…"
+ },
+ "Street cleaning: no parking": {
+  "de": "Straßenreinigung: Parken verboten",
+  "es": "Limpieza de calles: prohibido aparcar",
+  "fr": "Nettoyage de rue : stationnement interdit",
+  "hi": "सड़क सफ़ाई: नो पार्किंग",
+  "it": "Pulizia strade: divieto di sosta",
+  "ja": "道路清掃：駐車禁止",
+  "pt": "Limpeza de rua: proibido estacionar",
+  "zh": "街道清扫：禁止停车"
+ },
+ "The rules on this sign": {
+  "de": "Die Regeln auf diesem Schild",
+  "es": "Las normas de esta señal",
+  "fr": "Les règles de ce panneau",
+  "hi": "इस साइन के नियम",
+  "it": "Le regole di questo cartello",
+  "ja": "この標識のルール",
+  "pt": "As regras desta placa",
+  "zh": "这个标志上的规定"
+ },
+ "Time limit:": {
+  "de": "Zeitlimit:",
+  "es": "Límite de tiempo:",
+  "fr": "Limite de temps :",
+  "hi": "समय सीमा:",
+  "it": "Limite di tempo:",
+  "ja": "時間制限：",
+  "pt": "Limite de tempo:",
+  "zh": "时限："
+ },
+ "Timer set — you'll get a nudge 10 minutes before": {
+  "de": "Timer gestellt – du wirst 10 Minuten vorher erinnert",
+  "es": "Temporizador listo: te avisaremos 10 minutos antes",
+  "fr": "Minuteur prêt : rappel 10 minutes avant",
+  "hi": "टाइमर सेट — 10 मिनट पहले याद दिलाएँगे",
+  "it": "Timer impostato: avviso 10 minuti prima",
+  "ja": "タイマー設定済み。10分前にお知らせ",
+  "pt": "Timer definido — aviso 10 minutos antes",
+  "zh": "已设计时，提前 10 分钟提醒"
+ },
+ "Tow-away zone": {
+  "de": "Abschleppzone",
+  "es": "Zona de grúa",
+  "fr": "Zone de mise en fourrière",
+  "hi": "टो-अवे ज़ोन",
+  "it": "Zona rimozione forzata",
+  "ja": "レッカー移動区域",
+  "pt": "Zona de reboque",
+  "zh": "拖车区"
+ },
+ "Type what the sign says instead": {
+  "de": "Stattdessen eintippen, was auf dem Schild steht",
+  "es": "Escribe lo que dice la señal",
+  "fr": "Tape plutôt le texte du panneau",
+  "hi": "इसकी जगह साइन का लिखा टाइप करें",
+  "it": "Scrivi invece cosa dice il cartello",
+  "ja": "標識の文字を入力する",
+  "pt": "Digite o que a placa diz",
+  "zh": "改为输入标志上的文字"
+ },
+ "Until a restriction starts.": {
+  "de": "Bis eine Einschränkung beginnt.",
+  "es": "Hasta que empiece una restricción.",
+  "fr": "Jusqu'au début d'une restriction.",
+  "hi": "जब तक कोई पाबंदी शुरू न हो।",
+  "it": "Finché non inizia un divieto.",
+  "ja": "規制が始まるまで。",
+  "pt": "Até começar uma restrição.",
+  "zh": "直到限制开始。"
+ },
+ "What the sign says (fix it if a word was misread)": {
+  "de": "Was auf dem Schild steht (korrigiere falsch gelesene Wörter)",
+  "es": "Lo que dice la señal (corrige si se leyó mal una palabra)",
+  "fr": "Ce que dit le panneau (corrige un mot mal lu)",
+  "hi": "साइन पर क्या लिखा है (गलत पढ़ा शब्द ठीक करें)",
+  "it": "Cosa dice il cartello (correggi se una parola è sbagliata)",
+  "ja": "標識の文字（誤読があれば修正）",
+  "pt": "O que a placa diz (corrija se uma palavra saiu errada)",
+  "zh": "标志上的文字（读错可修改）"
+ },
+ "Yes, until": {
+  "de": "Ja, bis",
+  "es": "Sí, hasta las",
+  "fr": "Oui, jusqu'à",
+  "hi": "हाँ, तक:",
+  "it": "Sì, fino alle",
+  "ja": "はい、次まで：",
+  "pt": "Sim, até",
+  "zh": "可以，直到"
+ },
+ "Yes, you can park": {
+  "de": "Ja, du darfst parken",
+  "es": "Sí, puedes aparcar",
+  "fr": "Oui, tu peux te garer",
+  "hi": "हाँ, आप पार्क कर सकते हैं",
+  "it": "Sì, puoi parcheggiare",
+  "ja": "はい、駐車できます",
+  "pt": "Sim, pode estacionar",
+  "zh": "可以停车"
+ },
+ "all day": {
+  "de": "ganztägig",
+  "es": "todo el día",
+  "fr": "toute la journée",
+  "hi": "पूरे दिन",
+  "it": "tutto il giorno",
+  "ja": "終日",
+  "pt": "o dia todo",
+  "zh": "全天"
+ },
+ "hours": {
+  "de": "Stunden",
+  "es": "horas",
+  "fr": "heures",
+  "hi": "घंटे",
+  "it": "ore",
+  "ja": "時間",
+  "pt": "horas",
+  "zh": "小时"
+ },
+ "Can I park here?": {
+  "de": "Darf ich hier parken?",
+  "es": "¿Puedo aparcar aquí?",
+  "fr": "Puis-je me garer ici ?",
+  "hi": "क्या यहाँ पार्क कर सकते हैं?",
+  "it": "Posso parcheggiare qui?",
+  "ja": "ここに駐車できる？",
+  "pt": "Posso estacionar aqui?",
+  "zh": "这里能停车吗？"
+ },
+ "Move your car in 10 minutes": {
+  "de": "In 10 Minuten das Auto umparken",
+  "es": "Mueve el coche en 10 minutos",
+  "fr": "Déplace ta voiture dans 10 minutes",
+  "hi": "10 मिनट में अपनी कार हटाएँ",
+  "it": "Sposta l'auto tra 10 minuti",
+  "ja": "10分後に車を移動してください",
+  "pt": "Tire o carro em 10 minutos",
+  "zh": "10 分钟后挪车"
+ },
+ "Snap the sign: yes, no, or until when": {
+  "de": "Schild knipsen: ja, nein oder bis wann",
+  "es": "Foto de la señal: sí, no o hasta cuándo",
+  "fr": "Photographie le panneau : oui, non ou jusqu'à quand",
+  "hi": "बोर्ड की फ़ोटो लें: हाँ, नहीं, या कब तक",
+  "it": "Fotografa il cartello: sì, no o fino a quando",
+  "ja": "標識を撮ると、可・不可・何時まで",
+  "pt": "Fotografe a placa: sim, não ou até quando",
+  "zh": "拍下标志：能、不能或到几点"
+ },
+ "hour": {
+  "de": "Stunde",
+  "es": "hora",
+  "fr": "heure",
+  "hi": "घंटा",
+  "it": "ora",
+  "ja": "時間",
+  "pt": "hora",
+  "zh": "小时"
+ },
+ "minutes": {
+  "de": "Minuten",
+  "es": "minutos",
+  "fr": "minutes",
+  "hi": "मिनट",
+  "it": "minuti",
+  "ja": "分",
+  "pt": "minutos",
+  "zh": "分钟"
+ },
+ "Photograph a parking sign, or the whole stack on the pole, and get yes, no, or yes until a time, for right now, with every rule written out to check. Got a time limit? Start a parking timer in one tap.": {
+  "de": "Fotografiere ein Parkschild oder alle Schilder am Mast und erfahre für jetzt: ja, nein oder ja bis zu einer Uhrzeit – mit jeder Regel zum Nachprüfen. Zeitlimit? Starte mit einem Tipp einen Parkwecker.",
+  "es": "Fotografía una señal de aparcamiento, o todas las del poste, y sabrás para ahora mismo: sí, no o sí hasta una hora, con cada norma escrita para comprobarla. ¿Hay límite de tiempo? Inicia un temporizador con un toque.",
+  "fr": "Photographie un panneau de stationnement, ou tous ceux du poteau, et sache pour maintenant : oui, non ou oui jusqu'à une heure, avec chaque règle écrite pour vérifier. Durée limitée ? Lance un minuteur en un geste.",
+  "hi": "पार्किंग बोर्ड, या खंभे पर लगे सारे बोर्ड की फ़ोटो लें और अभी के लिए जानें: हाँ, नहीं, या किसी समय तक हाँ — हर नियम लिखा हुआ ताकि आप जाँच सकें। समय सीमा है? एक टैप में पार्किंग टाइमर शुरू करें।",
+  "it": "Fotografa un cartello di parcheggio, o tutti quelli sul palo, e scopri per adesso: sì, no o sì fino a un orario, con ogni regola scritta da controllare. C'è un limite di tempo? Avvia un timer con un tocco.",
+  "ja": "駐車標識（ポールの標識全部でも）を撮影すると、今この時点で「可」「不可」「何時まで可」がわかり、すべてのルールも確認できます。時間制限があれば、ワンタップで駐車タイマーを開始。",
+  "pt": "Fotografe uma placa de estacionamento, ou todas do poste, e saiba para agora: sim, não ou sim até um horário, com cada regra escrita para conferir. Tem limite de tempo? Inicie um timer com um toque.",
+  "zh": "拍下停车标志（或杆上所有标志），立即知道现在能不能停、能停到几点，每条规则都写出来供你核对。有时间限制？一键开始停车计时。"
  }
 }
