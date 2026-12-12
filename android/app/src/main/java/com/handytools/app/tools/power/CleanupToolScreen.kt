@@ -561,6 +561,13 @@ private fun ContactsTab(
             Text(com.handytools.app.I18n.t("Google, your phone, Exchange: copy or move in three taps."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
     }
+    val nav = com.handytools.app.LocalOpenTool.current
+    HCard(Modifier.fillMaxWidth().padding(bottom = 10.dp), onClick = { nav?.invoke("details") }) {
+        Column(Modifier.padding(14.dp)) {
+            Text(com.handytools.app.I18n.t("Ask for details"), style = MaterialTheme.typography.titleMedium)
+            Text(com.handytools.app.I18n.t("Send a link; they fill in their birthday, number and more, and Tenzy saves it."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+        }
+    }
     if (transferOpen) com.handytools.app.tools.contacts.ContactsTransferDialog(onDismiss = { transferOpen = false }, onChanged = onRescan)
     if (report == null) {
         if (busy) { LinearProgressIndicator(modifier = Modifier.fillMaxWidth()); Text(com.handytools.app.I18n.t("Reading contacts…"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 8.dp)) }

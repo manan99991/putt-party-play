@@ -30478,5 +30478,335 @@
   "ja": "…または規約へのリンク",
   "pt": "…ou o link dos termos",
   "zh": "…或条款链接"
+ },
+ "Ask for": {
+  "de": "Erfragen",
+  "es": "Pedir",
+  "fr": "Demander",
+  "hi": "माँगें",
+  "it": "Chiedi",
+  "ja": "尋ねる項目",
+  "pt": "Pedir",
+  "zh": "询问"
+ },
+ "Ask for details": {
+  "de": "Nach Details fragen",
+  "es": "Pedir detalles",
+  "fr": "Demander des précisions",
+  "hi": "जानकारी माँगें",
+  "it": "Chiedi dettagli",
+  "ja": "詳しく聞く",
+  "pt": "Pedir detalhes",
+  "zh": "询问细节"
+ },
+ "Birthday": {
+  "de": "Geburtstag",
+  "es": "Cumpleaños",
+  "fr": "Anniversaire",
+  "hi": "जन्मदिन",
+  "it": "Compleanno",
+  "ja": "誕生日",
+  "pt": "Aniversário",
+  "zh": "生日"
+ },
+ "Note": {
+  "de": "Notiz",
+  "es": "Nota",
+  "fr": "Note",
+  "hi": "नोट",
+  "it": "Nota",
+  "ja": "メモ",
+  "pt": "Nota",
+  "zh": "备注"
+ },
+ "Save to Contacts": {
+  "de": "In Kontakten sichern",
+  "es": "Guardar en Contactos",
+  "fr": "Enregistrer dans Contacts",
+  "hi": "Contacts में सहेजें",
+  "it": "Salva in Contatti",
+  "ja": "連絡先に保存",
+  "pt": "Salvar nos Contatos",
+  "zh": "存储到通讯录"
+ },
+ "Saved to Contacts": {
+  "de": "In Kontakten gesichert",
+  "es": "Guardado en Contactos",
+  "fr": "Enregistré dans Contacts",
+  "hi": "संपर्कों में सेव हुआ",
+  "it": "Salvato in Contatti",
+  "ja": "連絡先に保存しました",
+  "pt": "Salvo nos Contatos",
+  "zh": "已保存到通讯录"
+ },
+ "Say thanks": {
+  "de": "Danke sagen",
+  "es": "Dar las gracias",
+  "fr": "Dire merci",
+  "hi": "धन्यवाद कहें",
+  "it": "Ringrazia",
+  "ja": "お礼を送る",
+  "pt": "Agradecer",
+  "zh": "道声谢"
+ },
+ "Someone": {
+  "de": "Jemand",
+  "es": "Alguien",
+  "fr": "Quelqu'un",
+  "hi": "कोई",
+  "it": "Qualcuno",
+  "ja": "誰か",
+  "pt": "Alguém",
+  "zh": "某人"
+ },
+ "Their name (optional)": {
+  "de": "Ihr Name (optional)",
+  "es": "Su nombre (opcional)",
+  "fr": "Son nom (facultatif)",
+  "hi": "उनका नाम (वैकल्पिक)",
+  "it": "Il suo nome (facoltativo)",
+  "ja": "相手の名前（任意）",
+  "pt": "Nome da pessoa (opcional)",
+  "zh": "对方姓名（可选）"
+ },
+ "Work": {
+  "de": "Arbeit",
+  "es": "Trabajo",
+  "fr": "Travail",
+  "hi": "काम",
+  "it": "Lavoro",
+  "ja": "仕事",
+  "pt": "Trabalho",
+  "zh": "工作"
+ },
+ "Your name": {
+  "de": "Dein Name",
+  "es": "Tu nombre",
+  "fr": "Votre nom",
+  "hi": "आपका नाम",
+  "it": "Il tuo nome",
+  "ja": "お名前",
+  "pt": "Seu nome",
+  "zh": "你的名字"
+ },
+ "shared their details": {
+  "de": "hat Daten geteilt",
+  "es": "compartió sus datos",
+  "fr": "a partagé ses coordonnées",
+  "hi": "ने अपनी जानकारी शेयर की",
+  "it": "ha condiviso i suoi dati",
+  "ja": "さんが連絡先を共有しました",
+  "pt": "compartilhou seus dados",
+  "zh": "分享了联系方式"
+ },
+ "Adds to the matching contact if you have one; never replaces what's there.": {
+  "de": "Wird zum passenden Kontakt hinzugefügt, falls vorhanden; Vorhandenes wird nie ersetzt.",
+  "es": "Se añade al contacto que coincida, si lo tienes; nunca reemplaza lo que ya hay.",
+  "fr": "S'ajoute au contact correspondant si vous en avez un ; ne remplace jamais ce qui existe.",
+  "hi": "अगर मिलता-जुलता संपर्क है तो उसमें जुड़ता है; जो पहले से है उसे कभी नहीं बदलता।",
+  "it": "Si aggiunge al contatto corrispondente, se c'è; non sostituisce mai ciò che c'è già.",
+  "ja": "一致する連絡先があればそこに追加します。既存の情報は置き換えません。",
+  "pt": "Adiciona ao contato correspondente, se houver; nunca substitui o que já existe.",
+  "zh": "如有匹配的联系人则添加到其中；绝不替换已有内容。"
+ },
+ "Ask a friend or contact for their birthday, number and more. They fill in only what they want; nothing is stored online.": {
+  "de": "Frag Freunde oder Kontakte nach Geburtstag, Nummer und mehr. Sie füllen nur aus, was sie möchten; nichts wird online gespeichert.",
+  "es": "Pide a un amigo o contacto su cumpleaños, número y más. Rellena solo lo que quiera; nada se guarda en internet.",
+  "fr": "Demandez à un ami ou un contact son anniversaire, son numéro et plus. Il ne remplit que ce qu'il veut ; rien n'est stocké en ligne.",
+  "hi": "किसी दोस्त या संपर्क से उनका जन्मदिन, नंबर और बहुत कुछ पूछें। वे सिर्फ़ वही भरते हैं जो वे चाहें; कुछ भी ऑनलाइन सेव नहीं होता।",
+  "it": "Chiedi a un amico o contatto compleanno, numero e altro. Compila solo ciò che vuole; niente viene salvato online.",
+  "ja": "友だちや連絡先に誕生日や電話番号などを聞きましょう。相手は入力したい項目だけ記入します。オンラインには何も保存されません。",
+  "pt": "Peça a um amigo ou contato o aniversário, número e mais. Ele preenche só o que quiser; nada fica guardado online.",
+  "zh": "向朋友或联系人询问生日、电话等信息。对方只填写愿意提供的内容；任何信息都不会存储在网上。"
+ },
+ "Ask someone else": {
+  "de": "Jemand anderen fragen",
+  "es": "Preguntar a otra persona",
+  "fr": "Demander à quelqu'un d'autre",
+  "hi": "किसी और से पूछें",
+  "it": "Chiedi a qualcun altro",
+  "ja": "ほかの人に聞く",
+  "pt": "Perguntar a outra pessoa",
+  "zh": "询问其他人"
+ },
+ "Birthdays, numbers and more, from the person": {
+  "de": "Geburtstage, Nummern und mehr – direkt von der Person",
+  "es": "Cumpleaños, números y más, de la propia persona",
+  "fr": "Anniversaires, numéros et plus, de la personne elle-même",
+  "hi": "जन्मदिन, नंबर और बहुत कुछ, सीधे उसी व्यक्ति से",
+  "it": "Compleanni, numeri e altro, dalla persona stessa",
+  "ja": "誕生日や電話番号などを本人から",
+  "pt": "Aniversários, números e mais, da própria pessoa",
+  "zh": "生日、电话等信息，由本人提供"
+ },
+ "Couldn't save to Contacts. Try again.": {
+  "de": "Konnte nicht in Kontakten speichern. Versuch es noch einmal.",
+  "es": "No se pudo guardar en Contactos. Inténtalo de nuevo.",
+  "fr": "Impossible d'enregistrer dans Contacts. Réessayez.",
+  "hi": "संपर्कों में सेव नहीं हो सका। फिर से कोशिश करें।",
+  "it": "Impossibile salvare in Contatti. Riprova.",
+  "ja": "連絡先に保存できませんでした。もう一度お試しください。",
+  "pt": "Não foi possível salvar nos Contatos. Tente novamente.",
+  "zh": "无法保存到通讯录。请重试。"
+ },
+ "Got your details.": {
+  "de": "Ich habe deine Angaben bekommen.",
+  "es": "Ya tengo tus datos.",
+  "fr": "J'ai bien reçu tes coordonnées.",
+  "hi": "आपकी जानकारी मिल गई।",
+  "it": "Ho ricevuto i tuoi dati.",
+  "ja": "情報を受け取りました。",
+  "pt": "Recebi seus dados.",
+  "zh": "已收到你的信息。"
+ },
+ "Send a friend or contact a link; they fill in only what they want and send it back. Tap their reply to save it to Contacts. Nothing is stored online.": {
+  "de": "Schick Freunden oder Kontakten einen Link; sie füllen nur aus, was sie möchten, und schicken ihn zurück. Tippe auf die Antwort, um sie in Kontakten zu speichern. Nichts wird online gespeichert.",
+  "es": "Envía un enlace a un amigo o contacto; rellena solo lo que quiera y te lo devuelve. Toca su respuesta para guardarla en Contactos. Nada se guarda en internet.",
+  "fr": "Envoyez un lien à un ami ou un contact ; il ne remplit que ce qu'il veut et vous le renvoie. Touchez sa réponse pour l'enregistrer dans Contacts. Rien n'est stocké en ligne.",
+  "hi": "किसी दोस्त या संपर्क को लिंक भेजें; वे सिर्फ़ वही भरकर वापस भेजते हैं जो वे चाहें। संपर्कों में सेव करने के लिए उनके जवाब पर टैप करें। कुछ भी ऑनलाइन सेव नहीं होता।",
+  "it": "Invia un link a un amico o contatto; compila solo ciò che vuole e te lo rimanda. Tocca la risposta per salvarla in Contatti. Niente viene salvato online.",
+  "ja": "友だちや連絡先にリンクを送ると、相手は入力したい項目だけ記入して返信します。返信をタップすると連絡先に保存できます。オンラインには何も保存されません。",
+  "pt": "Envie um link a um amigo ou contato; ele preenche só o que quiser e devolve. Toque na resposta para salvar nos Contatos. Nada fica guardado online.",
+  "zh": "给朋友或联系人发送链接；对方只填写愿意提供的内容并发回。轻点回复即可保存到通讯录。任何信息都不会存储在网上。"
+ },
+ "Send a link; they fill in their birthday, number and more, and Tenzy saves it.": {
+  "de": "Schick einen Link; sie tragen Geburtstag, Nummer und mehr ein, und Tenzy speichert es.",
+  "es": "Envía un enlace; rellenan su cumpleaños, número y más, y Tenzy lo guarda.",
+  "fr": "Envoyez un lien ; ils indiquent leur anniversaire, leur numéro et plus, et Tenzy l'enregistre.",
+  "hi": "लिंक भेजें; वे अपना जन्मदिन, नंबर और बहुत कुछ भरते हैं, और Tenzy उसे सेव कर लेता है।",
+  "it": "Invia un link; inseriscono compleanno, numero e altro, e Tenzy lo salva.",
+  "ja": "リンクを送ると、相手が誕生日や電話番号などを入力し、Tenzyが保存します。",
+  "pt": "Envie um link; a pessoa preenche aniversário, número e mais, e o Tenzy salva.",
+  "zh": "发送链接；对方填写生日、电话等信息，Tenzy 会保存下来。"
+ },
+ "Send the request": {
+  "de": "Anfrage senden",
+  "es": "Enviar la solicitud",
+  "fr": "Envoyer la demande",
+  "hi": "अनुरोध भेजें",
+  "it": "Invia la richiesta",
+  "ja": "リクエストを送る",
+  "pt": "Enviar o pedido",
+  "zh": "发送请求"
+ },
+ "Tenzy needs Contacts access to save these details.": {
+  "de": "Tenzy braucht Zugriff auf Kontakte, um diese Angaben zu speichern.",
+  "es": "Tenzy necesita acceso a Contactos para guardar estos datos.",
+  "fr": "Tenzy a besoin d'accéder à Contacts pour enregistrer ces informations.",
+  "hi": "इन जानकारियों को सेव करने के लिए Tenzy को संपर्कों की अनुमति चाहिए।",
+  "it": "Tenzy ha bisogno dell'accesso ai Contatti per salvare questi dati.",
+  "ja": "この情報を保存するには、Tenzyに連絡先へのアクセスが必要です。",
+  "pt": "O Tenzy precisa de acesso aos Contatos para salvar esses dados.",
+  "zh": "Tenzy 需要通讯录权限才能保存这些信息。"
+ },
+ "Thanks": {
+  "de": "Danke",
+  "es": "Gracias",
+  "fr": "Merci",
+  "hi": "धन्यवाद",
+  "it": "Grazie",
+  "ja": "ありがとう",
+  "pt": "Obrigado",
+  "zh": "谢谢"
+ },
+ "Their answers travel inside the link, after the #, which is never sent to any website. When they reply, tap their link to save it here.": {
+  "de": "Ihre Antworten stecken im Link nach dem #, der nie an eine Website gesendet wird. Wenn sie antworten, tippe auf ihren Link, um sie hier zu speichern.",
+  "es": "Sus respuestas viajan dentro del enlace, después del #, que nunca se envía a ningún sitio web. Cuando respondan, toca su enlace para guardarlo aquí.",
+  "fr": "Leurs réponses voyagent dans le lien, après le #, qui n'est jamais envoyé à aucun site. Quand ils répondent, touchez leur lien pour l'enregistrer ici.",
+  "hi": "उनके जवाब लिंक के अंदर # के बाद रहते हैं, जो कभी किसी वेबसाइट को नहीं भेजा जाता। जब वे जवाब दें, तो यहाँ सेव करने के लिए उनके लिंक पर टैप करें।",
+  "it": "Le risposte viaggiano nel link, dopo il #, che non viene mai inviato a nessun sito. Quando rispondono, tocca il loro link per salvarle qui.",
+  "ja": "回答はリンクの「#」以降に含まれ、どのウェブサイトにも送信されません。返信が来たら、そのリンクをタップしてここに保存します。",
+  "pt": "As respostas viajam dentro do link, depois do #, que nunca é enviado a nenhum site. Quando responderem, toque no link para salvar aqui.",
+  "zh": "对方的回答保存在链接中 # 之后的部分，这部分永远不会发送给任何网站。对方回复后，轻点其链接即可保存到这里。"
+ },
+ "Their birthday is in Contacts now, so Google Calendar's Birthdays and Tenzy's Morning Summary will remind you.": {
+  "de": "Der Geburtstag ist jetzt in deinen Kontakten, also erinnern dich die Geburtstage in Google Kalender und Tenzys Morgenübersicht.",
+  "es": "Su cumpleaños ya está en Contactos, así que los Cumpleaños de Google Calendar y el Resumen matutino de Tenzy te lo recordarán.",
+  "fr": "Son anniversaire est maintenant dans Contacts : les Anniversaires de Google Agenda et le Résumé du matin de Tenzy vous le rappelleront.",
+  "hi": "उनका जन्मदिन अब संपर्कों में है, इसलिए Google Calendar के Birthdays और Tenzy का Morning Summary आपको याद दिलाएँगे।",
+  "it": "Il compleanno ora è in Contatti, quindi i Compleanni di Google Calendar e il Riepilogo mattutino di Tenzy te lo ricorderanno.",
+  "ja": "誕生日が連絡先に入ったので、Googleカレンダーの「誕生日」とTenzyの朝のまとめでお知らせします。",
+  "pt": "O aniversário agora está nos Contatos, então os Aniversários do Google Agenda e o Resumo da manhã do Tenzy vão lembrar você.",
+  "zh": "生日已存入通讯录，Google 日历的“生日”和 Tenzy 的早间摘要会提醒你。"
+ },
+ "Waiting to hear from": {
+  "de": "Noch keine Antwort von",
+  "es": "Esperando respuesta de",
+  "fr": "En attente de réponse de",
+  "hi": "इनके जवाब का इंतज़ार",
+  "it": "In attesa di risposta da",
+  "ja": "返信待ち",
+  "pt": "Aguardando resposta de",
+  "zh": "等待回复"
+ },
+ "Ask us to support this file type": {
+  "de": "Unterstützung für diesen Dateityp anfragen",
+  "es": "Pídenos que admitamos este tipo de archivo",
+  "fr": "Demande-nous de prendre en charge ce type de fichier",
+  "hi": "इस फ़ाइल प्रकार के समर्थन के लिए कहें",
+  "it": "Chiedici di supportare questo tipo di file",
+  "ja": "このファイル形式への対応をリクエスト",
+  "pt": "Peça suporte para este tipo de arquivo",
+  "zh": "请求支持这种文件类型"
+ },
+ "Pause": {
+  "de": "Pause",
+  "es": "Pausa",
+  "fr": "Pause",
+  "hi": "रोकें",
+  "it": "Pausa",
+  "ja": "一時停止",
+  "pt": "Pausa",
+  "zh": "暂停"
+ },
+ "Computing…": {
+  "de": "Wird berechnet…",
+  "es": "Calculando…",
+  "fr": "Calcul…",
+  "hi": "गणना हो रही है…",
+  "it": "Calcolo…",
+  "ja": "計算中…",
+  "pt": "Calculando…",
+  "zh": "正在计算…"
+ },
+ "Old formats like DVD (VOB), WMV, Flash and RealVideo need a different player. Try opening it with another app, like VLC, or ask us to add it.": {
+  "de": "Alte Formate wie DVD (VOB), WMV, Flash und RealVideo brauchen einen anderen Player. Öffne die Datei mit einer anderen App wie VLC oder bitte uns, es hinzuzufügen.",
+  "es": "Los formatos antiguos como DVD (VOB), WMV, Flash y RealVideo necesitan otro reproductor. Prueba a abrirlo con otra app, como VLC, o pídenos que lo añadamos.",
+  "fr": "Les anciens formats comme DVD (VOB), WMV, Flash et RealVideo nécessitent un autre lecteur. Essayez de l'ouvrir avec une autre app, comme VLC, ou demandez-nous de l'ajouter.",
+  "hi": "DVD (VOB), WMV, Flash और RealVideo जैसे पुराने फ़ॉर्मैट के लिए अलग प्लेयर चाहिए। इसे VLC जैसे किसी दूसरे ऐप से खोलकर देखें, या हमसे इसे जोड़ने को कहें।",
+  "it": "I formati vecchi come DVD (VOB), WMV, Flash e RealVideo richiedono un altro lettore. Prova ad aprirlo con un'altra app, come VLC, o chiedici di aggiungerlo.",
+  "ja": "DVD（VOB）、WMV、Flash、RealVideo などの古い形式には別のプレーヤーが必要です。VLC などの別のアプリで開くか、対応をリクエストしてください。",
+  "pt": "Formatos antigos como DVD (VOB), WMV, Flash e RealVideo precisam de outro player. Tente abrir com outro app, como o VLC, ou peça para adicionarmos.",
+  "zh": "DVD（VOB）、WMV、Flash 和 RealVideo 等旧格式需要其他播放器。请尝试用 VLC 等其他应用打开，或请我们添加支持。"
+ },
+ "Open with another app": {
+  "de": "Mit einer anderen App öffnen",
+  "es": "Abrir con otra app",
+  "fr": "Ouvrir avec une autre app",
+  "hi": "किसी दूसरे ऐप से खोलें",
+  "it": "Apri con un'altra app",
+  "ja": "別のアプリで開く",
+  "pt": "Abrir com outro app",
+  "zh": "用其他应用打开"
+ },
+ "Thank you for trying Tenzy with this file. Tell us and we'll look at adding it in a coming update.": {
+  "de": "Danke, dass du Tenzy mit dieser Datei ausprobierst. Sag uns Bescheid, und wir prüfen, ob wir sie in einem kommenden Update unterstützen.",
+  "es": "Gracias por probar Tenzy con este archivo. Avísanos y veremos cómo añadirlo en una próxima actualización.",
+  "fr": "Merci d'avoir essayé Tenzy avec ce fichier. Dites-le-nous et nous envisagerons de l'ajouter dans une prochaine mise à jour.",
+  "hi": "इस फ़ाइल के साथ Tenzy आज़माने के लिए धन्यवाद। हमें बताएँ, हम इसे आने वाले अपडेट में जोड़ने पर विचार करेंगे।",
+  "it": "Grazie per aver provato Tenzy con questo file. Faccelo sapere e valuteremo di aggiungerlo in un prossimo aggiornamento.",
+  "ja": "このファイルでTenzyを試していただきありがとうございます。ご連絡いただければ、今後のアップデートでの対応を検討します。",
+  "pt": "Obrigado por experimentar o Tenzy com este arquivo. Avise-nos e vamos ver como adicioná-lo numa próxima atualização.",
+  "zh": "感谢你用这个文件试用 Tenzy。告诉我们，我们会考虑在后续更新中加入支持。"
+ },
+ "This phone can't play this kind of video yet": {
+  "de": "Dieses Handy kann diese Art von Video noch nicht abspielen",
+  "es": "Este teléfono aún no puede reproducir este tipo de vídeo",
+  "fr": "Ce téléphone ne peut pas encore lire ce type de vidéo",
+  "hi": "यह फ़ोन अभी इस तरह का वीडियो नहीं चला सकता",
+  "it": "Questo telefono non può ancora riprodurre questo tipo di video",
+  "ja": "このスマホではまだこの種類の動画を再生できません",
+  "pt": "Este telefone ainda não reproduz este tipo de vídeo",
+  "zh": "这部手机暂时无法播放这类视频"
  }
 }

@@ -61,6 +61,7 @@ import androidx.compose.material.icons.outlined.Subscriptions
 import androidx.compose.material.icons.outlined.Handyman
 import androidx.compose.material.icons.outlined.CarCrash
 import androidx.compose.material.icons.outlined.Gavel
+import androidx.compose.material.icons.outlined.Cake
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.TextFields
 import androidx.compose.material.icons.outlined.WorkspacePremium
@@ -345,6 +346,9 @@ object ToolGate {
  *  another tool). They need scaffold metadata so the shared page shows THEIR header, not the first
  *  grid tool's. Looked up alongside TOOLS by PowerToolPage. */
 val EXTRA_TOOLS = listOf(
+    HTool("details", "Ask for details", "Birthdays, numbers and more, from the person", 0, 0,
+        about = "Send a friend or contact a link; they fill in only what they want and send it back. Tap their reply to save it to Contacts. Nothing is stored online.",
+        tint = Color(0xFFDB2777), vicon = Icons.Outlined.Cake),
     HTool("flashlight", "Flashlight", "Torch, patterns, Morse & more", R.drawable.tool_flashlight, R.drawable.card_flashlight,
         about = "The real camera torch: tap on, pick a light pattern (steady, strobe, SOS, beacon, pulse), set the brightness, flash a Morse message, turn the whole screen into a light, or use the front camera as a mirror."),
 )

@@ -256,6 +256,7 @@ class MainActivity : ComponentActivity() {
                     composable("parksign") { com.handytools.app.tools.parksign.ParkSignScreen() }
                     composable("inventory") { com.handytools.app.tools.inventory.HomeInventoryScreen() }
                     composable("fixit") { com.handytools.app.tools.fixit.FixItScreen() }
+                    composable("details") { com.handytools.app.tools.details.DetailsScreen() }
                     composable("accident") { com.handytools.app.tools.accident.AccidentKitScreen() }
                     composable("terms") { com.handytools.app.tools.terms.TermsScreen() }
                     composable("findphone") { com.handytools.app.tools.findphone.FindPhoneScreen() }
@@ -298,7 +299,7 @@ class MainActivity : ComponentActivity() {
                     }
                     // New catalog tools not yet ported to Android show a placeholder (never shipped
                     // to Play until real). Existing routes above keep their real screens.
-                    val ported = setOf("scansort", "more", "quick", "clipboard", "ocr", "shortcut", "alarm", "scratchpad", "flash", "timer", "measure", "wallet", "imgconvert", "audiotext", "pdftools", "translate", "exif", "scan", "vidcompress", "qr", "magnifier", "bgremove", "sorted", "memory", "lens", "contacts", "spaceclean", "shrink", "storage", "myphone", "texttools", "thinking", "shield", "scancsv", "invoice", "voicerec", "idphoto", "redact", "receipts", "gifmaker", "animate", "post", "beatreel", "trailer", "funny", "videofx", "sendany", "parked", "findphone", "terms", "accident", "fixit", "inventory", "parksign", "subfinder", "billsplit", "netscout", "network", "identify", "gpsdash", "rest", "pricecheck", "stitch", "colorvision", "procam", "signfill", "hearing", "heartrate", "audiocut", "capture", "documents", "media", "cleanup", "voice", "instruments", "flashlight", "safety", "share", "fileviewer", "docs", "converter", "codes", "scrubber")
+                    val ported = setOf("scansort", "more", "quick", "clipboard", "ocr", "shortcut", "alarm", "scratchpad", "flash", "timer", "measure", "wallet", "imgconvert", "audiotext", "pdftools", "translate", "exif", "scan", "vidcompress", "qr", "magnifier", "bgremove", "sorted", "memory", "lens", "contacts", "spaceclean", "shrink", "storage", "myphone", "texttools", "thinking", "shield", "scancsv", "invoice", "voicerec", "idphoto", "redact", "receipts", "gifmaker", "animate", "post", "beatreel", "trailer", "funny", "videofx", "sendany", "parked", "findphone", "details", "terms", "accident", "fixit", "inventory", "parksign", "subfinder", "billsplit", "netscout", "network", "identify", "gpsdash", "rest", "pricecheck", "stitch", "colorvision", "procam", "signfill", "hearing", "heartrate", "audiocut", "capture", "documents", "media", "cleanup", "voice", "instruments", "flashlight", "safety", "share", "fileviewer", "docs", "converter", "codes", "scrubber")
                     TOOLS.map { it.route }.filter { it !in ported }.distinct().forEach { r ->
                         composable(r) {
                             if (r.startsWith("ai_")) AiScreen(r)
@@ -319,6 +320,12 @@ class MainActivity : ComponentActivity() {
 
     /** A tool that arrived as a link (tenzy://import?d=...): save it and open Build your own, where it is listed with the person's own tools. */
     private fun importTool(i: Intent?) {
+        i?.data?.takeIf { i.action == Intent.ACTION_VIEW && it.scheme == "tenzy" && it.host == "details" }?.let { link ->
+            com.handytools.app.tools.details.DetailsAsk.reply(link.toString())?.let { com.handytools.app.tools.details.DetailsInbox.reply = it }
+            i.putExtra("route", "details")
+            i.data = null
+            return
+        }
         val link = i?.data?.takeIf { i.action == Intent.ACTION_VIEW && it.scheme == "tenzy" && it.host == "import" } ?: return
         val tool = runCatching { com.handytools.app.tools.builder.ToolLink.chain(link.toString()) }.getOrNull() ?: return
         com.handytools.app.tools.builder.ChainStore.save(this, com.handytools.app.tools.builder.ChainStore.load(this) + tool)
