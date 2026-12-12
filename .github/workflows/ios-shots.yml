@@ -72,6 +72,7 @@ jobs:
           mkdir -p shots
           # Free up space needs something to free (12 Dec: an empty library showed "Nothing to clean here"). Made-up pictures
           # only — coloured cards and drawn screens, never a real photo: 24 phone screenshots and 6 photos saved twice.
+          python3 -m pip install -q --break-system-packages pillow 2>/dev/null || python3 -m pip install -q --user pillow
           python3 - <<'PY'
           import os, random
           from PIL import Image, ImageDraw
