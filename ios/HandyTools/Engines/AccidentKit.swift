@@ -40,8 +40,12 @@ enum AccidentKit {
         if d.name.isEmpty, let full = f["DAA"] { d.name = full.replacingOccurrences(of: ",", with: " ").capitalized }
         d.licence = f["DAQ"] ?? ""
         d.state = f["DAJ"] ?? ""
-        d.address = [f["DAG"], f["DAI"], f["DAJ"], f["DAK"].map { String($0.prefix(5)) }].compactMap { $0 }.filter { !$0.isEmpty }
-            .map { $0.count > 2 ? $0.capitalized : $0 }.joined(separator: ", ")
+        var parts: [String] = []
+        if let street = f["DAG"], !street.isEmpty { parts.append(titleCase(street)) }
+        if let city = f["DAI"], !city.isEmpty { parts.append(titleCase(city)) }
+        if let st = f["DAJ"], !st.isEmpty { parts.append(st) }
+        if let zip = f["DAK"], !zip.isEmpty { parts.append(String(zip.prefix(5))) }
+        d.address = parts.joined(separator: ", ")
         if let b = f["DBB"], b.count == 8 { d.birth = "\(b.prefix(2))/\(b.dropFirst(2).prefix(2))/\(b.suffix(4))" }
         return d.licence.isEmpty && d.name.isEmpty ? nil : d
     }
@@ -148,4 +152,19 @@ enum AccidentKit {
             }
         }
     }
+}
+
+/// "2570 24TH STREET" -> "2570 24th Street": capitalise words that start with a letter, lowercase the rest
+/// ("24TH" stays "24th", where `.capitalized` would give "24Th").
+func titleCase(_ text: String) -> String {
+    var words: [String] = []
+    for w in text.split(separator: " ") {
+        let lower = w.lowercased()
+        if let first = lower.first, first.isLetter {
+            words.append(first.uppercased() + String(lower.dropFirst()))
+        } else {
+            words.append(lower)
+        }
+    }
+    return words.joined(separator: " ")
 }
