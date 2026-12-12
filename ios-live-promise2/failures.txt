@@ -1,0 +1,5 @@
+passed: 9
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:76: error: -[HandyToolsUITests.PromiseTests testHomeAndToolsTabsReachEveryTool] : XCTAssertEqual failed: ("11") is not equal to ("9") - camera shows 11 tools; screen 402x874, last tile ends at 562
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:76: error: -[HandyToolsUITests.PromiseTests testHomeAndToolsTabsReachEveryTool] : XCTAssertEqual failed: ("12") is not equal to ("9") - day shows 12 tools; screen 402x874, last tile ends at 562
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/PromiseTests.swift:76: error: -[HandyToolsUITests.PromiseTests testHomeAndToolsTabsReachEveryTool] : XCTAssertEqual failed: ("9") is not equal to ("7") - phone shows 9 tools; screen 402x874, last tile ends at 480
+Test Case '-[HandyToolsUITests.PromiseTests testHomeAndToolsTabsReachEveryTool]' failed (61.039 seconds).

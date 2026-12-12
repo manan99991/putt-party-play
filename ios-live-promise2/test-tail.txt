@@ -1,40 +1,40 @@
-    t =    41.39s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testWatermarkToolsLetYouTypeYourOwnWords]' passed (41.495 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testWelcomeIsOneScreenAndOpensTheChosenTab]' started.
-    t =     0.00s Start Test at 2026-12-09 02:53:41.021
-    t =     0.05s Set Up
-    t =     0.05s Open com.tenzy.toolkit
-    t =     0.05s     Launch com.tenzy.toolkit
-2026-12-09 02:53:41.076 xcodebuild[4625:20354] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-09 02:53:41.076 xcodebuild[4625:20354] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     1.08s         Setting up automation session
-    t =     8.60s         Wait for com.tenzy.toolkit to idle
-    t =    13.30s Waiting 20.0s for "welcome-documents" Any to exist
-    t =    14.32s     Checking `Expect predicate `existsNoRetry == 1` for object "welcome-documents" Any`
-    t =    14.33s         Checking existence of `"welcome-documents" Any`
-    t =    14.69s Find the "welcome-start" Any
-    t =    15.43s Tap "welcome-documents" Any
-    t =    15.43s     Wait for com.tenzy.toolkit to idle
-    t =    15.43s     Find the "welcome-documents" Any
-    t =    15.51s     Check for interrupting elements affecting "welcome-documents" Button
-    t =    16.40s     Synthesize event
-    t =    16.75s     Wait for com.tenzy.toolkit to idle
-    t =    18.13s Tap "welcome-start" Any
-    t =    18.13s     Wait for com.tenzy.toolkit to idle
-    t =    18.18s     Find the "welcome-start" Any
-    t =    18.21s     Check for interrupting elements affecting "welcome-start" Button
-    t =    18.54s     Synthesize event
-    t =    18.86s     Wait for com.tenzy.toolkit to idle
-    t =    19.56s Waiting 15.0s for "home-tool-pdfsign" Any to exist
-    t =    20.56s     Checking `Expect predicate `existsNoRetry == 1` for object "home-tool-pdfsign" Any`
-    t =    20.56s         Checking existence of `"home-tool-pdfsign" Any`
-    t =    21.64s Find the "home-tool-pdfsign" Any
-    t =    21.76s Checking existence of `"Set up once" StaticText`
-    t =    21.81s Tear Down
-Test Case '-[HandyToolsUITests.PromiseTests testWelcomeIsOneScreenAndOpensTheChosenTab]' passed (22.234 seconds).
-Test Suite 'PromiseTests' passed at 2026-12-09 02:54:03.257.
-	 Executed 15 tests, with 0 failures (0 unexpected) in 1150.148 (1150.184) seconds
-Test Suite 'HandyToolsUITests.xctest' passed at 2026-12-09 02:54:03.269.
-	 Executed 15 tests, with 0 failures (0 unexpected) in 1150.148 (1150.197) seconds
-Test Suite 'Selected tests' passed at 2026-12-09 02:54:03.270.
-	 Executed 15 tests, with 0 failures (0 unexpected) in 1150.148 (1150.199) seconds
+    t =    90.60s Waiting 6.0s for "ActivityListView" Other to not exist
+    t =    91.63s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =    91.63s         Checking existence of `"ActivityListView" Other`
+    t =    91.67s Waiting 10.0s for "ActivityListView" Other to not exist
+    t =    92.70s     Checking `Expect predicate `existsNoRetry == 0` for object "ActivityListView" Other`
+    t =    92.70s         Checking existence of `"ActivityListView" Other`
+    t =    94.75s Find the Target Application 'com.tenzy.toolkit'
+    t =    94.88s Added attachment named 'table-xlsx round 2 — after closing'
+    t =    94.88s Checking existence of `"Done" Button`
+    t =    94.88s Checking existence of `"Done" Button`
+    t =    94.89s Find the "Done" Button
+    t =    94.90s Checking existence of `"table-xlsx" Button`
+    t =    94.91s Find the "table-xlsx" Button
+DIAG| after table-xlsx round 2: Done exists=true hittable=true; button hittable=true
+    t =    94.93s Checking existence of `"chevron.left" Button`
+    t =    94.93s Checking existence of `"table-xlsx" Button`
+    t =    94.95s Find the "table-xlsx" Button
+    t =    94.97s Checking existence of `"table-xlsx" Button`
+    t =    94.98s Find the "table-xlsx" Button
+    t =    95.01s Checking existence of `"table-xlsx" Button`
+    t =    95.02s Find the "table-xlsx" Button
+    t =    95.04s Checking existence of `"table-xlsx" Button`
+    t =    95.05s Find the "table-xlsx" Button
+    t =    95.07s Checking existence of `"table-xlsx" Button`
+    t =    95.09s Find the "table-xlsx" Button
+    t =    95.11s Checking existence of `"table-xlsx" Button`
+    t =    95.12s Find the "table-xlsx" Button
+    t =    95.14s Checking existence of `"chevron.left" Button`
+    t =    95.15s Find the "chevron.left" Button
+    t =    95.16s Checking existence of `"table-xlsx" Button`
+    t =    95.17s Find the "table-xlsx" Button
+    t =    95.19s Checking existence of `"table-finish" Any`
+    t =    95.20s Checking existence of `"table-grid" StaticText`
+    t =    95.23s Checking existence of `"table-finish" Any`
+    t =    95.24s Checking existence of `"table-grid" StaticText`
+    t =    95.27s Checking existence of `"table-xlsx" Button`
+    t =    95.28s Find the "table-xlsx" Button
+    t =    95.30s Checking existence of `"chevron.left" Button`
+    t =    95.31s Find the "chevron.left" Button
+    t =    95.31s Waiting 5.0s for "table-show-all" Button to exist
