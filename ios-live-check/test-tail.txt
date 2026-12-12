@@ -1,40 +1,40 @@
-2026-12-12 01:04:10.523757+0000 HandyTools[38024:101730] [API] cannot add handler to 0 from 0 - dropping
-2026-12-12 01:04:10.532930+0000 HandyTools[38024:101730] [API] cannot add handler to 0 from 0 - dropping
-2026-12-12 01:04:10.533037+0000 HandyTools[38024:101730] [API] cannot add handler to 0 from 0 - dropping
-2026-12-12 01:04:10.669376+0000 HandyTools[38024:101730] [API] cannot add handler to 0 from 0 - dropping
-2026-12-12 01:04:10.669607+0000 HandyTools[38024:101730] [API] cannot add handler to 0 from 0 - dropping
-2026-12-12 01:04:10.692510+0000 HandyTools[38024:101730] [API] cannot add handler to 0 from 0 - dropping
-2026-12-12 01:04:10.692864+0000 HandyTools[38024:101730] [API] cannot add handler to 0 from 0 - dropping
-2026-12-12 01:04:10.772102+0000 HandyTools[38024:101730] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
-2026-12-12 01:04:10.806149+0000 HandyTools[38024:101730] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
-2026-12-12 01:04:10.847534+0000 HandyTools[38024:101730] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
-2026-12-12 01:04:10.866379+0000 HandyTools[38024:101730] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
-2026-12-12 01:04:10.891055+0000 HandyTools[38024:101730] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
-2026-12-12 01:04:10.941307+0000 HandyTools[38024:101730] [API] cannot add handler to 0 from 0 - dropping
-2026-12-12 01:04:10.942100+0000 HandyTools[38024:101730] [API] cannot add handler to 0 from 0 - dropping
-2026-12-12 01:04:10.958565+0000 HandyTools[38024:101730] [API] cannot add handler to 0 from 0 - dropping
-2026-12-12 01:04:10.958771+0000 HandyTools[38024:101730] [API] cannot add handler to 0 from 0 - dropping
-Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (1.626 seconds).
-Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.037 seconds).
-Test Suite 'AlertOpensPageTests' passed at 2026-12-12 01:04:10.999.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 7.920 (7.922) seconds
-Test Suite 'Animate3DTests' started at 2026-12-12 01:04:11.000.
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
-2026-12-12 01:04:18.922293+0000 HandyTools[38024:104019] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 01:04:19.025359+0000 HandyTools[38024:104019] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|zoomPulse|8.9 s of video in 19.6 s
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (26.906 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
-2026-12-12 01:04:45.528843+0000 HandyTools[38024:104022] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 01:04:45.534880+0000 HandyTools[38024:104022] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|crossfade|10.1 s of video in 36.5 s
-Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (44.135 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
-2026-12-12 01:05:28.021692+0000 HandyTools[38024:106145] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 01:05:28.025102+0000 HandyTools[38024:106145] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|dust|11.2 s of video in 44.2 s
-Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (50.254 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
-2026-12-12 01:06:16.875143+0000 HandyTools[38024:106145] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 01:06:16.878209+0000 HandyTools[38024:106145] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:16:08.138368+0000 HandyTools[38024:162104] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:16:08.139335+0000 HandyTools[38024:162104] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:16:08.853070+0000 HandyTools[38024:113141] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 01:16:08.975118+0000 HandyTools[38024:113141] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 01:16:09.084950+0000 HandyTools[38024:113141] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 01:16:10.046725+0000 HandyTools[38024:162173] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 01:16:10.251342+0000 HandyTools[38024:162173] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 01:16:10.541424+0000 HandyTools[38024:162171] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:16:10.543504+0000 HandyTools[38024:162171] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:16:10.674835+0000 HandyTools[38024:162177] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 01:16:10.931859+0000 HandyTools[38024:162173] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 01:16:11.870521+0000 HandyTools[38024:162173] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:16:11.874183+0000 HandyTools[38024:162173] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:16:15.147583+0000 HandyTools[38024:162173] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:16:15.148926+0000 HandyTools[38024:162173] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:16:16.292875+0000 HandyTools[38024:162176] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 01:16:16.446312+0000 HandyTools[38024:162176] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 01:16:17.169757+0000 HandyTools[38024:162171] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 01:16:17.417947+0000 HandyTools[38024:162173] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:16:17.421795+0000 HandyTools[38024:162173] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:16:17.745925+0000 HandyTools[38024:162176] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:16:17.747062+0000 HandyTools[38024:162176] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:16:18.205825+0000 HandyTools[38024:162177] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 01:16:19.403063+0000 HandyTools[38024:162176] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:16:19.404227+0000 HandyTools[38024:162176] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:16:21.371027+0000 HandyTools[38024:162104] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:16:21.372680+0000 HandyTools[38024:162104] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:16:22.863499+0000 HandyTools[38024:162177] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:16:22.864654+0000 HandyTools[38024:162177] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:16:23.638603+0000 HandyTools[38024:162177] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 01:16:23.709868+0000 HandyTools[38024:162177] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 01:16:23.895095+0000 HandyTools[38024:162104] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:16:23.896121+0000 HandyTools[38024:162104] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:16:24.763175+0000 HandyTools[38024:162176] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 01:16:24.858859+0000 HandyTools[38024:162171] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:16:24.860491+0000 HandyTools[38024:162171] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:16:25.994011+0000 HandyTools[38024:164995] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:16:25.995020+0000 HandyTools[38024:164995] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:16:27.266575+0000 HandyTools[38024:162176] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 01:16:27.268800+0000 HandyTools[38024:162176] [] (Fig) signalled err=-12900 at <>:2705
