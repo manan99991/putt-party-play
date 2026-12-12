@@ -211,6 +211,25 @@ private fun tabIcon(id: String): ImageVector = when (id) {
 }
 
 /** Icons for routes that aren't in the tool catalog (they open their own screens). */
+/** The 3D art for a tool, shared with the iPhone (ToolArt), when it has one. */
+private val ART = mapOf(
+    "videofx" to "celebrate", "funny" to "funny", "beatreel" to "beatreel", "trailer" to "trailer", "animate" to "animate", "gifmaker" to "video",
+    "post" to "post", "findphone" to "findphone", "cleanup" to "cleaner", "safety" to "shield", "fixit" to "fixit", "collage" to "collage",
+    "meme" to "meme", "comicstrip" to "comicstrip", "faceemoji" to "faceemoji", "media" to "studio", "scrubber" to "scrub", "stitch" to "stitch",
+    "docs" to "scan", "identify" to "identify", "procam" to "procam", "codes" to "qrwifi", "scancsv" to "datagrab", "colorvision" to "colorvision",
+    "pdfpages" to "pdfpages", "pdfconvert" to "pdfconvert", "pdfprotect" to "pdfprotect", "zipmaker" to "zipmaker", "fileviewer" to "fileviewer",
+    "converter" to "formatfix", "voice" to "voicenotes", "rest" to "rest", "translate" to "translate", "lens" to "seeread", "texttools" to "textstudio",
+    "thinking" to "thinking", "medreminder" to "medreminder", "brief" to "brief", "sorted" to "sorted", "receipts" to "receipt", "pricecheck" to "pricecheck",
+    "parked" to "gpsdash", "gpsdash" to "gpsdash", "memory" to "memory", "shrinkvideos" to "shrinkvideos", "shrinkphotos" to "shrinkphotos", "flashlight" to "light",
+    "invoice" to "invoice", "cleanupspace" to "cleaner",
+)
+
+@Composable
+private fun artRes(key: String?): Int {
+    val ctx = LocalContext.current
+    return remember(key) { if (key == null) 0 else ctx.resources.getIdentifier("art_" + key.replace('-', '_'), "drawable", ctx.packageName) }
+}
+
 /** A tool's colour: the Home tab it lives in, so it matches its tile. */
 private fun routeTint(route: String, fallback: Color): Color =
     HomeShelves.tabs(true).firstOrNull { route in it.tools }?.let { Color(HomeShelves.colors[it.id] ?: 0xFF7B5CFF) }
@@ -336,34 +355,38 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
         val voice = remember { AskDictation(ctx) { words -> query = words } }
         DisposableEffect(Unit) { onDispose { voice.stop() } }
         val mic = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> if (ok) { query = ""; voice.start() } }
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        TextField(
-            value = query, onValueChange = { query = it },
-            placeholder = { Text(I18n.t("What do you need?"), maxLines = 1, overflow = TextOverflow.Ellipsis) },
-            leadingIcon = { Icon(Icons.Outlined.Search, null, tint = Handy.palette.textSecondary) },
-            trailingIcon = {
-                when {
-                    voice.running -> IconButton(onClick = { voice.stop() }, Modifier.testTag("home-mic")) { Icon(Icons.Outlined.Stop, I18n.t("Stop listening"), tint = MaterialTheme.colorScheme.error) }
-                    query.isNotEmpty() -> IconButton(onClick = { query = "" }) { Icon(Icons.Outlined.Close, I18n.t("Clear")) }
-                    voice.available -> IconButton(onClick = { mic.launch(android.Manifest.permission.RECORD_AUDIO) }, Modifier.testTag("home-mic")) {
-                        Icon(Icons.Outlined.Mic, I18n.t("Speak"), tint = MaterialTheme.colorScheme.primary)
-                    }
+        // The ask box (the design): one rounded box holding the words, a lime mic and a violet camera, and a hint line.
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(MaterialTheme.colorScheme.surface)
+            .border(1.dp, Handy.palette.border, RoundedCornerShape(26.dp)).padding(start = 4.dp, end = 8.dp, top = 4.dp, bottom = 8.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                TextField(
+                    value = query, onValueChange = { query = it },
+                    placeholder = { Text(I18n.t("What do you need?"), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Outlined.Close, I18n.t("Clear")) } },
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Go), keyboardActions = KeyboardActions(onGo = { build() }),
+                    singleLine = true,
+                    colors = TextFieldDefaults.colors(
+                        focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent,
+                        focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent,
+                    ),
+                    modifier = Modifier.weight(1f).testTag("home-search"),
+                )
+                // Speak it: a lime circle; while listening it turns into a stop button.
+                val listening = voice.running
+                if (voice.available || listening) Box(Modifier.size(44.dp).clip(CircleShape)
+                    .background(if (listening) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
+                    .clickable { if (listening) voice.stop() else mic.launch(android.Manifest.permission.RECORD_AUDIO) }.testTag("home-mic"),
+                    contentAlignment = Alignment.Center) {
+                    Icon(if (listening) Icons.Outlined.Stop else Icons.Outlined.Mic, I18n.t(if (listening) "Stop listening" else "Speak"), tint = HandyColors.OnAccent)
                 }
-            },
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Go), keyboardActions = KeyboardActions(onGo = { build() }),
-            singleLine = true, shape = RoundedCornerShape(50),
-            colors = TextFieldDefaults.colors(
-                focusedContainerColor = MaterialTheme.colorScheme.surface, unfocusedContainerColor = MaterialTheme.colorScheme.surface,
-                focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent,
-            ),
-            modifier = Modifier.weight(1f).testTag("home-search"),
-        )
-            // The camera, one tap: take a photo or video, then the tools that fit it.
-            Box(Modifier.size(52.dp).clip(CircleShape).background(Color(0xFF7B5CFF)).clickable { onOpen("procam") }.testTag("home-camera"),
-                contentAlignment = Alignment.Center) { Icon(Icons.Outlined.CameraAlt, I18n.t("Camera"), tint = Color.White) }
+                Spacer(Modifier.width(6.dp))
+                // The camera, one tap: take a photo or video, then the tools that fit it.
+                Box(Modifier.size(44.dp).clip(CircleShape).background(Color(0xFF7B5CFF)).clickable { onOpen("procam") }.testTag("home-camera"),
+                    contentAlignment = Alignment.Center) { Icon(Icons.Outlined.CameraAlt, I18n.t("Camera"), tint = Color.White) }
+            }
+            if (query.isEmpty()) Text(I18n.t("Fix a problem, find a photo, explain a bill, remind me…"), fontSize = 12.sp, color = Handy.palette.textSecondary,
+                maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 16.dp, end = 8.dp))
         }
-        if (query.isEmpty()) Text(I18n.t("Fix a problem, find a photo, explain a bill, remind me…"), fontSize = 12.sp, color = Handy.palette.textSecondary,
-            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 16.dp, top = 6.dp))
         Spacer(Modifier.height(HandyTokens.Space12))
 
         reminderSet?.let { r -> ReminderSetCard(r) { reminderSet = null }; Spacer(Modifier.height(HandyTokens.Space12)) }
@@ -407,9 +430,34 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                 HaveTile("File", Icons.Outlined.Folder, Color(0xFFFDE68A), Color(0xFFB45309), Modifier.weight(1f)) { pickFile.launch(arrayOf("*" + "/" + "*")) }
             }
 
-            if (cards.isNotEmpty()) {
-                HomeSection("Today for you")
-                cards.forEach { c ->
+            // Today for you (the design): always there — your car and your next dose when they're set, the way to set
+            // them up when they're not. Any other card (an overdue invoice, an autorun offer) follows underneath.
+            HomeSection("Today for you")
+            var todayTick by remember { mutableStateOf(0) }
+            val parkedAt = remember(todayTick) { ForYouAndroid.parkedAt(ctx) }
+            val nextDose = remember(todayTick) { runCatching { medDoses(ctx) }.getOrDefault(emptyList()).firstOrNull { !it.third } }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TodayCard(
+                    art = "gpsdash", tint = Color(0xFF3B82F6), modifier = Modifier.weight(1.6f).testTag("today-car"),
+                    title = if (parkedAt != null) I18n.t("Your car is parked") else I18n.t("Find my car"),
+                    line = if (parkedAt != null) android.text.format.DateUtils.getRelativeTimeSpanString(parkedAt).toString() else I18n.t("Save where you parked"),
+                    button = if (parkedAt != null) I18n.t("Show the way") else I18n.t("Save spot"),
+                ) { onOpen("parked") }
+                TodayCard(
+                    art = "fy_dose", tint = Color(0xFFF97316), modifier = Modifier.weight(1f).testTag("today-dose"),
+                    title = nextDose?.first ?: I18n.t("Medicines"),
+                    line = nextDose?.let { java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(java.util.Date(it.second)) + " · " + I18n.t("Taken?") } ?: I18n.t("Never miss a dose"),
+                    button = if (nextDose != null) "✓" else I18n.t("Add"),
+                ) {
+                    if (nextDose != null) {
+                        val (meds, _) = com.handytools.app.tools.meds.MedStore.load(ctx)
+                        meds.firstOrNull { it.name == nextDose.first }?.let { com.handytools.app.tools.meds.MedStore.setTaken(ctx, it.id, nextDose.second, true) }
+                        todayTick++
+                    } else onOpen("medreminder")
+                }
+            }
+            cards.filter { it.kind != "car" && it.kind != "dose" }.let { extra -> if (extra.isNotEmpty()) {
+                extra.forEach { c ->
                     ForYouCard(c, onAct = { onOpen(c.route) }, onNotNow = {
                         // An autorun offer, put off, is never offered again (as on the iPhone).
                         if (c.kind == "autorun") com.handytools.app.tools.autoruns.SmartRuns.Kind.of(c.id.removePrefix("autorun-"))?.let { com.handytools.app.tools.autoruns.Autoruns.hide(ctx, it) }
@@ -417,7 +465,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                         cards = cards - c
                     })
                 }
-            }
+            } }
 
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(I18n.t("Most loved"), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
@@ -595,7 +643,9 @@ private fun ResultRow(t: HTool, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // The same badge as Home's tiles, so a tool looks the same wherever it's listed.
-        Box(Modifier.size(38.dp).clip(RoundedCornerShape(11.dp)).background(routeTint(t.route, t.tint)), contentAlignment = Alignment.Center) {
+        val art = artRes(ART[t.route])
+        if (art != 0) Image(painterResource(art), null, Modifier.size(44.dp))
+        else Box(Modifier.size(38.dp).clip(RoundedCornerShape(11.dp)).background(routeTint(t.route, t.tint)), contentAlignment = Alignment.Center) {
             Icon(routeIcon(t.route) ?: t.vicon ?: Icons.Outlined.AutoAwesome, null, tint = Color.White, modifier = Modifier.size(22.dp))
         }
         Spacer(Modifier.width(12.dp))
@@ -658,13 +708,15 @@ private fun HaveTile(label: String, icon: ImageVector, bg: Color, ink: Color, mo
 @Composable
 private fun LovedTile(m: HomeShelves.Loved, locked: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val tint = Color(m.color)
-    Column(modifier.height(132.dp).clip(RoundedCornerShape(18.dp))
+    Column(modifier.height(150.dp).clip(RoundedCornerShape(18.dp))
         .background(Brush.verticalGradient(listOf(tint.copy(alpha = 0.28f), MaterialTheme.colorScheme.surface)))
         .border(1.dp, tint.copy(alpha = 0.4f), RoundedCornerShape(18.dp)).clickable(onClick = onClick)
         .testTag("home-loved-${m.route}").semantics { contentDescription = I18n.t(m.title) }.padding(10.dp),
         verticalArrangement = Arrangement.SpaceBetween) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-            Box(Modifier.size(44.dp).clip(RoundedCornerShape(13.dp)).background(Brush.linearGradient(listOf(tint, tint.copy(alpha = 0.7f)))),
+            val art = artRes(ART[m.route])
+            if (art != 0) Image(painterResource(art), null, Modifier.size(62.dp))
+            else Box(Modifier.size(44.dp).clip(RoundedCornerShape(13.dp)).background(Brush.linearGradient(listOf(tint, tint.copy(alpha = 0.7f)))),
                 contentAlignment = Alignment.Center) { Icon(routeIcon(m.route) ?: Icons.Outlined.AutoAwesome, null, tint = Color.White, modifier = Modifier.size(24.dp)) }
             Spacer(Modifier.weight(1f))
             if (locked) Row(Modifier.clip(RoundedCornerShape(50)).background(Color.Black.copy(alpha = 0.35f)).padding(horizontal = 6.dp, vertical = 2.dp),
@@ -678,5 +730,26 @@ private fun LovedTile(m: HomeShelves.Loved, locked: Boolean, modifier: Modifier,
                 color = MaterialTheme.colorScheme.onSurface)
             Text(I18n.t(m.hint), fontSize = 10.sp, lineHeight = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, color = Handy.palette.textSecondary)
         }
+    }
+}
+
+/** One "Today for you" card: the tool's 3D art, a title, one line and a lime action. */
+@Composable
+private fun TodayCard(art: String, tint: Color, title: String, line: String, button: String, modifier: Modifier, onAct: () -> Unit) {
+    Column(modifier.height(118.dp).clip(RoundedCornerShape(18.dp))
+        .background(Brush.linearGradient(listOf(tint.copy(alpha = 0.30f), MaterialTheme.colorScheme.surface)))
+        .border(1.dp, tint.copy(alpha = 0.4f), RoundedCornerShape(18.dp)).clickable(onClick = onAct).padding(10.dp),
+        verticalArrangement = Arrangement.SpaceBetween) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            val res = artRes(art)
+            if (res != 0) Image(painterResource(res), null, Modifier.size(44.dp))
+            Spacer(Modifier.width(6.dp))
+            Column(Modifier.weight(1f)) {
+                Text(title, fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurface)
+                Text(line, fontSize = 11.sp, maxLines = 2, overflow = TextOverflow.Ellipsis, color = Handy.palette.textSecondary, lineHeight = 13.sp)
+            }
+        }
+        Text(button, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = HandyColors.OnAccent, maxLines = 1,
+            modifier = Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.primary).padding(horizontal = 14.dp, vertical = 6.dp))
     }
 }

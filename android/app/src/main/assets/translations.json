@@ -31998,5 +31998,65 @@
   "ja": "写真の補正・切り抜き・隠す・遊ぶ",
   "pt": "Corrija, recorte, esconda e divirta-se com as fotos",
   "zh": "修图、抠图、打码，玩转照片"
+ },
+ "Never miss a dose": {
+  "de": "Keine Dosis verpassen",
+  "es": "No olvides ninguna dosis",
+  "fr": "Ne ratez aucune prise",
+  "hi": "कोई ख़ुराक न छूटे",
+  "it": "Non saltare una dose",
+  "ja": "飲み忘れゼロ",
+  "pt": "Nunca falhe uma dose",
+  "zh": "不再漏服"
+ },
+ "Save spot": {
+  "de": "Ort speichern",
+  "es": "Guardar sitio",
+  "fr": "Enregistrer",
+  "hi": "जगह सेव करें",
+  "it": "Salva posto",
+  "ja": "場所を保存",
+  "pt": "Guardar local",
+  "zh": "保存位置"
+ },
+ "Save where you parked": {
+  "de": "Speichern, wo du parkst",
+  "es": "Guarda dónde aparcaste",
+  "fr": "Enregistrez où vous êtes garé",
+  "hi": "सेव करें कि कहाँ पार्क किया",
+  "it": "Salva dove hai parcheggiato",
+  "ja": "駐車した場所を保存",
+  "pt": "Guarde onde estacionou",
+  "zh": "记住停车位置"
+ },
+ "Show the way": {
+  "de": "Weg zeigen",
+  "es": "Mostrar el camino",
+  "fr": "Montrer le chemin",
+  "hi": "रास्ता दिखाएँ",
+  "it": "Mostra la strada",
+  "ja": "道案内",
+  "pt": "Mostrar o caminho",
+  "zh": "带我去"
+ },
+ "Taken?": {
+  "de": "Genommen?",
+  "es": "¿Tomada?",
+  "fr": "Prise ?",
+  "hi": "ले ली?",
+  "it": "Presa?",
+  "ja": "飲んだ？",
+  "pt": "Tomou?",
+  "zh": "已服用？"
+ },
+ "Your car is parked": {
+  "de": "Dein Auto steht",
+  "es": "Tu coche está aparcado",
+  "fr": "Votre voiture est garée",
+  "hi": "आपकी कार पार्क है",
+  "it": "La tua auto è parcheggiata",
+  "ja": "車を駐車中",
+  "pt": "O seu carro está estacionado",
+  "zh": "你的车停在这里"
  }
 }
