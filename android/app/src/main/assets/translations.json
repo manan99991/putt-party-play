@@ -31608,5 +31608,175 @@
   "ja": "今日のおすすめ",
   "pt": "Hoje para si",
   "zh": "今日为你"
+ },
+ "Add by tapping": {
+  "de": "Durch Tippen hinzufügen",
+  "es": "Añadir tocando",
+  "fr": "Ajouter en touchant",
+  "hi": "टैप करके जोड़ें",
+  "it": "Aggiungi toccando",
+  "ja": "タップで追加",
+  "pt": "Adicionar tocando",
+  "zh": "点按添加"
+ },
+ "Couldn't open that photo.": {
+  "de": "Dieses Foto ließ sich nicht öffnen.",
+  "es": "No se pudo abrir esa foto.",
+  "fr": "Impossible d'ouvrir cette photo.",
+  "hi": "वह फ़ोटो नहीं खुली।",
+  "it": "Impossibile aprire quella foto.",
+  "ja": "その写真を開けませんでした。",
+  "pt": "Não foi possível abrir essa foto.",
+  "zh": "无法打开该照片。"
+ },
+ "Couldn't save the photo — try again.": {
+  "de": "Foto konnte nicht gesichert werden – versuch es erneut.",
+  "es": "No se pudo guardar la foto: inténtalo de nuevo.",
+  "fr": "Impossible d'enregistrer la photo – réessayez.",
+  "hi": "फ़ोटो सेव नहीं हुई — फिर से कोशिश करें।",
+  "it": "Impossibile salvare la foto: riprova.",
+  "ja": "写真を保存できませんでした — もう一度お試しください。",
+  "pt": "Não foi possível salvar a foto — tente de novo.",
+  "zh": "无法保存照片——请重试。"
+ },
+ "Cover all": {
+  "de": "Alle verdecken",
+  "es": "Tapar todas",
+  "fr": "Tout masquer",
+  "hi": "सब ढकें",
+  "it": "Copri tutti",
+  "ja": "すべて隠す",
+  "pt": "Cobrir todos",
+  "zh": "全部遮住"
+ },
+ "Cover faces with emoji": {
+  "de": "Gesichter mit Emoji verdecken",
+  "es": "Tapar caras con emojis",
+  "fr": "Couvrir les visages d'emoji",
+  "hi": "चेहरों को इमोजी से ढकें",
+  "it": "Copri i volti con emoji",
+  "ja": "顔を絵文字で隠す",
+  "pt": "Cobrir rostos com emoji",
+  "zh": "用表情遮住脸"
+ },
+ "Face Emoji": {
+  "de": "Gesichts-Emoji",
+  "es": "Emoji en caras",
+  "fr": "Emoji sur visages",
+  "hi": "चेहरे पर इमोजी",
+  "it": "Emoji sui volti",
+  "ja": "顔に絵文字",
+  "pt": "Emoji no rosto",
+  "zh": "表情遮脸"
+ },
+ "Finding faces…": {
+  "de": "Gesichter werden gesucht …",
+  "es": "Buscando caras…",
+  "fr": "Recherche des visages…",
+  "hi": "चेहरे ढूँढे जा रहे हैं…",
+  "it": "Ricerca dei volti…",
+  "ja": "顔を探しています…",
+  "pt": "Procurando rostos…",
+  "zh": "正在查找人脸…"
+ },
+ "No faces found — turn on 'Add by tapping' and tap where a face is.": {
+  "de": "Keine Gesichter gefunden – schalte „Durch Tippen hinzufügen“ ein und tippe auf ein Gesicht.",
+  "es": "No se encontraron caras: activa «Añadir tocando» y toca donde haya una cara.",
+  "fr": "Aucun visage trouvé – activez « Ajouter en touchant » et touchez un visage.",
+  "hi": "कोई चेहरा नहीं मिला — ‘टैप करके जोड़ें’ चालू करें और चेहरे पर टैप करें।",
+  "it": "Nessun volto trovato: attiva «Aggiungi toccando» e tocca dove c'è un volto.",
+  "ja": "顔が見つかりません — 「タップで追加」をオンにして顔の位置をタップ。",
+  "pt": "Nenhum rosto encontrado — ative «Adicionar tocando» e toque onde há um rosto.",
+  "zh": "未找到人脸——打开“点按添加”，再点按人脸位置。"
+ },
+ "Pick a photo. Tenzy finds the faces — tap to choose which get an emoji. Great for kids' photos before posting.": {
+  "de": "Wähle ein Foto. Tenzy findet die Gesichter – tippe, welche ein Emoji bekommen. Ideal für Kinderfotos vor dem Posten.",
+  "es": "Elige una foto. Tenzy encuentra las caras: toca para elegir cuáles llevan emoji. Ideal para fotos de niños antes de publicarlas.",
+  "fr": "Choisissez une photo. Tenzy trouve les visages – touchez pour choisir ceux qui reçoivent un emoji. Idéal pour les photos d'enfants avant de publier.",
+  "hi": "फ़ोटो चुनें। Tenzy चेहरे ढूँढता है — टैप करके चुनें किन पर इमोजी लगे। पोस्ट करने से पहले बच्चों की फ़ोटो के लिए बढ़िया।",
+  "it": "Scegli una foto. Tenzy trova i volti: tocca per scegliere quali coprire con un'emoji. Ottimo per le foto dei bambini prima di pubblicarle.",
+  "ja": "写真を選ぶとTenzyが顔を見つけます — タップで絵文字を付ける顔を選択。子どもの写真を投稿する前にぴったり。",
+  "pt": "Escolha uma foto. O Tenzy encontra os rostos — toque para escolher quais recebem emoji. Ótimo para fotos de crianças antes de postar.",
+  "zh": "选一张照片，Tenzy找出人脸——点按选择哪些加表情。发孩子照片前很实用。"
+ },
+ "Same emoji on all": {
+  "de": "Gleiches Emoji für alle",
+  "es": "Mismo emoji en todas",
+  "fr": "Même emoji partout",
+  "hi": "सब पर एक ही इमोजी",
+  "it": "Stessa emoji per tutti",
+  "ja": "すべて同じ絵文字に",
+  "pt": "Mesmo emoji em todos",
+  "zh": "全部用同一表情"
+ },
+ "The phone can't tell ages, so you choose which faces to cover. Saved as a fresh copy with no location data.": {
+  "de": "Das Telefon erkennt kein Alter, also wählst du, welche Gesichter verdeckt werden. Gespeichert als neue Kopie ohne Standortdaten.",
+  "es": "El teléfono no distingue edades, así que tú eliges qué caras tapar. Se guarda como copia nueva sin ubicación.",
+  "fr": "Le téléphone ne devine pas l'âge, c'est vous qui choisissez. Enregistré comme nouvelle copie sans localisation.",
+  "hi": "फ़ोन उम्र नहीं पहचान सकता, इसलिए आप चुनते हैं कौन-से चेहरे ढकें। बिना लोकेशन डेटा वाली नई कॉपी के रूप में सेव होता है।",
+  "it": "Il telefono non riconosce l'età, quindi scegli tu quali volti coprire. Salvato come nuova copia senza posizione.",
+  "ja": "端末は年齢を判別できないため、隠す顔はあなたが選びます。位置情報なしの新しいコピーとして保存。",
+  "pt": "O telefone não identifica idades, então você escolhe quais rostos cobrir. Salvo como cópia nova sem localização.",
+  "zh": "手机无法判断年龄，由你决定遮哪些脸。另存为不含位置信息的新副本。"
+ },
+ "covered": {
+  "de": "abgedeckt",
+  "es": "tapadas",
+  "fr": "masqués",
+  "hi": "ढके",
+  "it": "coperte",
+  "ja": "覆った",
+  "pt": "cobertas",
+  "zh": "已遮盖"
+ },
+ "showing": {
+  "de": "angezeigt",
+  "es": "mostrando",
+  "fr": "affichés",
+  "hi": "दिख रहे",
+  "it": "mostrati",
+  "ja": "表示中",
+  "pt": "exibindo",
+  "zh": "显示"
+ },
+ "Cover faces with emoji, you choose which": {
+  "de": "Gesichter mit Emoji abdecken – du wählst welche",
+  "es": "Tapa caras con emoji, tú eliges cuáles",
+  "fr": "Couvrez des visages d'emoji, vous choisissez lesquels",
+  "hi": "चेहरों को इमोजी से ढकें, आप चुनें कौन से",
+  "it": "Copri i volti con emoji, scegli tu quali",
+  "ja": "顔を絵文字で隠す（どれかは自分で選ぶ）",
+  "pt": "Tape rostos com emoji, escolhe quais",
+  "zh": "用表情遮住人脸，由你选哪些"
+ },
+ "Keep changing it": {
+  "de": "Weiter ändern",
+  "es": "Seguir cambiando",
+  "fr": "Continuer à modifier",
+  "hi": "बदलते रहें",
+  "it": "Continua a modificare",
+  "ja": "さらに変更する",
+  "pt": "Continuar a alterar",
+  "zh": "继续修改"
+ },
+ "Tenzy finds the faces in a photo; tap to choose which get an emoji, pick a different one per face, or add one where it missed. Saved as a fresh copy with no location data. On your phone.": {
+  "de": "Tenzy findet die Gesichter im Foto; tippe, um zu wählen, welche ein Emoji bekommen, wähle pro Gesicht ein anderes oder füge eines hinzu, wo eines fehlt. Als frische Kopie ohne Standortdaten gespeichert. Auf deinem Handy.",
+  "es": "Tenzy encuentra las caras de la foto; toca para elegir cuáles llevan emoji, elige uno distinto para cada cara o añade uno donde falte. Se guarda como copia nueva sin datos de ubicación. En tu teléfono.",
+  "fr": "Tenzy trouve les visages de la photo ; touchez pour choisir lesquels reçoivent un emoji, un différent par visage, ou ajoutez-en où il en manque. Enregistré comme nouvelle copie sans localisation. Sur votre téléphone.",
+  "hi": "Tenzy फ़ोटो में चेहरे ढूँढता है; टैप करके चुनें किन पर इमोजी लगे, हर चेहरे पर अलग चुनें, या जहाँ छूट गया वहाँ जोड़ें। बिना लोकेशन के नई कॉपी के रूप में सेव होता है। आपके फ़ोन पर।",
+  "it": "Tenzy trova i volti nella foto; tocca per scegliere quali coprire, un emoji diverso per volto, o aggiungine uno dove manca. Salvata come nuova copia senza posizione. Sul telefono.",
+  "ja": "Tenzyが写真の顔を見つけます。タップで絵文字を付ける顔を選び、顔ごとに変えたり、見落とした所に追加したり。位置情報なしの新しいコピーで保存。スマホ上で。",
+  "pt": "O Tenzy encontra os rostos da foto; toque para escolher quais levam emoji, um diferente por rosto, ou adicione onde faltar. Guardada como cópia nova sem localização. No telefone.",
+  "zh": "Tenzy 找出照片里的人脸；点按选择哪些盖上表情，每张脸可不同，漏掉的地方也能手动添加。另存为不含位置信息的新副本。在手机上完成。"
+ },
+ "Your photo is ready": {
+  "de": "Dein Foto ist fertig",
+  "es": "Tu foto está lista",
+  "fr": "Votre photo est prête",
+  "hi": "आपकी फ़ोटो तैयार है",
+  "it": "La tua foto è pronta",
+  "ja": "写真ができました",
+  "pt": "A sua foto está pronta",
+  "zh": "你的照片已完成"
  }
 }
