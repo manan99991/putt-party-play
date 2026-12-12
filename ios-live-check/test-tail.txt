@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.SameToolOnceTests testCopiesOfOneToolAreOfferedOnce]' passed (0.007 seconds).
-Test Suite 'SameToolOnceTests' passed at 2026-12-12 01:26:18.900.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.007 (0.009) seconds
-Test Suite 'SampleInputsTests' started at 2026-12-12 01:26:18.901.
-Test Case '-[HandyToolsTests.SampleInputsTests testDefaultSampleVideoStaysSilent]' started.
-2026-12-12 01:26:18.906479+0000 HandyTools[38024:213909] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 01:26:18.909934+0000 HandyTools[38024:213909] [] (Fig) signalled err=-12900 at <>:2705
-Test Case '-[HandyToolsTests.SampleInputsTests testDefaultSampleVideoStaysSilent]' passed (0.632 seconds).
-Test Case '-[HandyToolsTests.SampleInputsTests testSamplePhotoCarriesALocation]' started.
-Test Case '-[HandyToolsTests.SampleInputsTests testSamplePhotoCarriesALocation]' passed (0.033 seconds).
-Test Case '-[HandyToolsTests.SampleInputsTests testSampleVideoWithSoundHasAnAudioTrack]' started.
-2026-12-12 01:26:19.571413+0000 HandyTools[38024:220339] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 01:26:19.573074+0000 HandyTools[38024:220339] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 01:26:20.816345+0000 HandyTools[38024:212114] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 01:26:20.817331+0000 HandyTools[38024:212114] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 01:26:20.894549+0000 HandyTools[38024:213909] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-12 01:26:20.918622+0000 HandyTools[38024:212114] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-12 01:26:20.918784+0000 HandyTools[38024:212114] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-12 01:26:20.965441+0000 HandyTools[38024:213909] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-12 01:26:21.012825+0000 HandyTools[38024:220339] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-12 01:26:21.077203+0000 HandyTools[38024:212114] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-12 01:26:21.081032+0000 HandyTools[38024:212114] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-12 01:26:21.081338+0000 HandyTools[38024:212114] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-12 01:26:21.081443+0000 HandyTools[38024:212114] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-12 01:26:21.092353+0000 HandyTools[38024:212114] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 01:26:21.142303+0000 HandyTools[38024:212114] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-12 01:26:21.142604+0000 HandyTools[38024:212114] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-12 01:26:21.143308+0000 HandyTools[38024:212114] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-12 01:26:21.147952+0000 HandyTools[38024:221059] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-12 01:26:21.148078+0000 HandyTools[38024:221059] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-Test Case '-[HandyToolsTests.SampleInputsTests testSampleVideoWithSoundHasAnAudioTrack]' passed (2.360 seconds).
-Test Suite 'SampleInputsTests' passed at 2026-12-12 01:26:21.932.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 3.026 (3.031) seconds
-Test Suite 'SampleJobTests' started at 2026-12-12 01:26:21.933.
-Test Case '-[HandyToolsTests.SampleJobTests testBusinessCardBecomesAContactWithThePhoneAndEmail]' started.
-2026-12-12 01:26:22.881046+0000 HandyTools[38024:212114] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.SampleJobTests testBusinessCardBecomesAContactWithThePhoneAndEmail]' passed (4.929 seconds).
-Test Case '-[HandyToolsTests.SampleJobTests testPosterBecomesAnEventOnItsDay]' started.
-2026-12-12 01:26:26.916208+0000 HandyTools[38024:220270] [] CVPixelBufferCreate returned err -6680. width 124, height 162, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-12 01:26:26.916482+0000 HandyTools[38024:220270] [] CVPixelBufferCreate returned err -6680. width 124, height 162, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+    t =    66.03s     Requesting snapshot of accessibility hierarchy for app with pid 7468
+    t =    67.81s     Requesting snapshot of accessibility hierarchy for app with pid 7468
+    t =    67.87s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =    67.87s         Wait for com.tenzy.toolkit to idle
+    t =    67.88s         Find the Target Application 'com.tenzy.toolkit'
+    t =    67.93s         Check for interrupting elements affecting "Tenzy" Application
+    t =    68.10s         Synthesize event
+    t =    68.56s         Wait for com.tenzy.toolkit to idle
+    t =    68.71s     Requesting snapshot of accessibility hierarchy for app with pid 7468
+    t =    69.00s     Requesting snapshot of accessibility hierarchy for app with pid 7468
+    t =    69.06s     Terminate com.tenzy.toolkit:7468
+    t =    70.14s SMOKE formatfix
+SMOKE| formatfix opening at 2026-12-12 01:36:06 +0000
+    t =    70.14s     Open com.tenzy.toolkit
+    t =    70.14s         Launch com.tenzy.toolkit
+2026-12-12 01:36:07.906 xcodebuild[5171:22049] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 01:36:07.906 xcodebuild[5171:22049] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    72.23s             Setting up automation session
+    t =    80.53s             Wait for com.tenzy.toolkit to idle
+    t =    83.65s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =    84.66s     Requesting snapshot of accessibility hierarchy for app with pid 8267
+    t =    84.93s     Requesting snapshot of accessibility hierarchy for app with pid 8267
+    t =    84.99s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =    84.99s         Wait for com.tenzy.toolkit to idle
+    t =    85.00s         Find the Target Application 'com.tenzy.toolkit'
+    t =    85.02s         Check for interrupting elements affecting "Tenzy" Application
+    t =    85.05s         Synthesize event
+    t =    85.49s         Wait for com.tenzy.toolkit to idle
+    t =    86.01s     Requesting snapshot of accessibility hierarchy for app with pid 8267
+    t =    86.19s     Requesting snapshot of accessibility hierarchy for app with pid 8267
+    t =    86.25s     Terminate com.tenzy.toolkit:8267
+    t =    87.28s SMOKE fitit
+SMOKE| fitit opening at 2026-12-12 01:36:24 +0000
+    t =    87.28s     Open com.tenzy.toolkit
+    t =    87.28s         Launch com.tenzy.toolkit
+2026-12-12 01:36:24.075 xcodebuild[5171:22049] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 01:36:24.075 xcodebuild[5171:22049] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    88.07s             Setting up automation session
+    t =    95.04s             Wait for com.tenzy.toolkit to idle
+    t =    98.48s     Wait for com.tenzy.toolkit to become Running Foreground
