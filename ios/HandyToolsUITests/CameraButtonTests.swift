@@ -186,7 +186,19 @@ final class CameraButtonTests: XCTestCase {
         bring(app, "fx-tab-background").tap()
         XCTAssertTrue(app.descendants(matching: .any)["fx-background-photo"].firstMatch.waitForExistence(timeout: 10), "no way to put your own photo behind you")
         bring(app, "celebrate-make").tap()
-        XCTAssertTrue(appears(app.descendants(matching: .any)["studio-post"].firstMatch, within: 300), "no finished video with places to post it — \(PromiseTests.onScreen(app))")
+        // 12 Dec: on a busy simulator the making was still moving at 99% ("About 3s left") when a 300 s stopwatch ran
+        // out. The bar is "never stuck": fail only if the progress line stops changing for 3 min (or after 15 min).
+        let post = app.descendants(matching: .any)["studio-post"].firstMatch
+        let progress = app.staticTexts.matching(NSPredicate(format: "label CONTAINS '%'")).firstMatch
+        var last = "", lastChange = Date()
+        let started = Date()
+        while !post.exists && Date().timeIntervalSince(started) < 900 {
+            let now = progress.exists ? progress.label : ""
+            if now != last { last = now; lastChange = Date() }
+            if Date().timeIntervalSince(lastChange) > 180 { break }
+            _ = post.waitForExistence(timeout: 10)
+        }
+        XCTAssertTrue(post.exists, "no finished video with places to post it (stuck at \"\(last)\") — \(PromiseTests.onScreen(app))")
         XCTAssertTrue(app.descendants(matching: .any)["video-finish"].firstMatch.exists, "the finished video can't be saved or shared")
         bring(app, "post-tiktok").tap()
         XCTAssertTrue(appears(app.buttons["post-open"].firstMatch, within: 240), "it never got ready for TikTok — \(PromiseTests.onScreen(app))")
