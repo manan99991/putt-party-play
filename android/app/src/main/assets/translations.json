@@ -25788,5 +25788,165 @@
   "ja": "拾った人がロックを解除せずに連絡できます。",
   "pt": "Quem achar seu celular pode ligar sem desbloquear.",
   "zh": "捡到手机的人无需解锁就能联系你。"
+ },
+ "Add a name": {
+  "de": "Namen hinzufügen",
+  "es": "Añadir un nombre",
+  "fr": "Ajouter un nom",
+  "hi": "नाम जोड़ें",
+  "it": "Aggiungi un nome",
+  "ja": "名前を追加",
+  "pt": "Adicionar um nome",
+  "zh": "添加名字"
+ },
+ "Friend": {
+  "de": "Freund",
+  "es": "Amigo",
+  "fr": "Ami",
+  "hi": "दोस्त",
+  "it": "Amico",
+  "ja": "友だち",
+  "pt": "Amigo",
+  "zh": "朋友"
+ },
+ "Hi %1$s, your share%2$s is %3$s.": {
+  "de": "Hi %1$s, dein Anteil%2$s beträgt %3$s.",
+  "es": "Hola %1$s, tu parte%2$s es %3$s.",
+  "fr": "Salut %1$s, ta part%2$s est de %3$s.",
+  "hi": "नमस्ते %1$s, आपका हिस्सा%2$s %3$s है।",
+  "it": "Ciao %1$s, la tua quota%2$s è %3$s.",
+  "ja": "%1$sさん、あなたの分%2$sは%3$sです。",
+  "pt": "Oi %1$s, sua parte%2$s é %3$s.",
+  "zh": "%1$s，你的份额%2$s是 %3$s。"
+ },
+ "I couldn't find the items on this receipt. Try a flat, well-lit photo of the whole receipt.": {
+  "de": "Ich konnte die Posten auf diesem Beleg nicht finden. Versuch ein flaches, helles Foto des ganzen Belegs.",
+  "es": "No encontré los artículos de este ticket. Prueba con una foto plana y bien iluminada del ticket entero.",
+  "fr": "Je n'ai pas trouvé les articles de ce ticket. Essaie une photo à plat et bien éclairée du ticket entier.",
+  "hi": "इस रसीद पर आइटम नहीं मिले। पूरी रसीद की सीधी, रोशनी वाली फ़ोटो आज़माएँ।",
+  "it": "Non ho trovato gli articoli. Prova una foto piatta e ben illuminata dell'intero scontrino.",
+  "ja": "品目が見つかりませんでした。レシート全体を平らに明るく撮ってください。",
+  "pt": "Não achei os itens deste recibo. Tente uma foto reta e bem iluminada do recibo inteiro.",
+  "zh": "没找到小票上的菜品。请平放、光线充足地拍下整张小票。"
+ },
+ "Me": {
+  "de": "Ich",
+  "es": "Yo",
+  "fr": "Moi",
+  "hi": "मैं",
+  "it": "Io",
+  "ja": "自分",
+  "pt": "Eu",
+  "zh": "我"
+ },
+ "Nobody tapped on an item? It's shared by everyone.": {
+  "de": "Niemandem zugeordnet? Dann teilen es alle.",
+  "es": "¿Nadie en un artículo? Se reparte entre todos.",
+  "fr": "Personne sur un article ? Il est partagé par tous.",
+  "hi": "किसी आइटम पर कोई नहीं? वह सबमें बँटेगा।",
+  "it": "Nessuno su un articolo? Lo dividono tutti.",
+  "ja": "誰も選んでいない品はみんなで割ります。",
+  "pt": "Ninguém num item? Ele é dividido por todos.",
+  "zh": "没人选的菜品由大家平摊。"
+ },
+ "Photograph receipt": {
+  "de": "Beleg fotografieren",
+  "es": "Fotografiar ticket",
+  "fr": "Photographier le ticket",
+  "hi": "रसीद की फ़ोटो",
+  "it": "Fotografa scontrino",
+  "ja": "レシートを撮影",
+  "pt": "Fotografar recibo",
+  "zh": "拍小票"
+ },
+ "Reading the receipt…": {
+  "de": "Beleg wird gelesen …",
+  "es": "Leyendo el recibo…",
+  "fr": "Lecture du reçu…",
+  "hi": "रसीद पढ़ी जा रही है…",
+  "it": "Lettura dello scontrino…",
+  "ja": "レシートを読み取り中…",
+  "pt": "Lendo o recibo…",
+  "zh": "正在读取收据…"
+ },
+ "Split a bill": {
+  "de": "Rechnung teilen",
+  "es": "Dividir una cuenta",
+  "fr": "Partager une addition",
+  "hi": "बिल बाँटें",
+  "it": "Dividi un conto",
+  "ja": "割り勘する",
+  "pt": "Dividir uma conta",
+  "zh": "分账"
+ },
+ "Split the Bill": {
+  "de": "Rechnung teilen",
+  "es": "Dividir la cuenta",
+  "fr": "Partager l'addition",
+  "hi": "बिल बाँटें",
+  "it": "Dividi il conto",
+  "ja": "割り勘",
+  "pt": "Dividir a conta",
+  "zh": "分账"
+ },
+ "Tip": {
+  "de": "Trinkgeld",
+  "es": "Propina",
+  "fr": "Pourboire",
+  "hi": "टिप",
+  "it": "Mancia",
+  "ja": "チップ",
+  "pt": "Gorjeta",
+  "zh": "小费"
+ },
+ "Tip on the receipt": {
+  "de": "Trinkgeld auf dem Beleg",
+  "es": "Propina en el ticket",
+  "fr": "Pourboire sur le ticket",
+  "hi": "रसीद पर टिप",
+  "it": "Mancia sullo scontrino",
+  "ja": "レシートのチップ",
+  "pt": "Gorjeta no recibo",
+  "zh": "小票上的小费"
+ },
+ "Who's paying? Pick a person, then tap what they had.": {
+  "de": "Wer zahlt? Wähle eine Person und tippe an, was sie hatte.",
+  "es": "¿Quién paga? Elige a alguien y toca lo que tomó.",
+  "fr": "Qui paie ? Choisis une personne, puis touche ce qu'elle a pris.",
+  "hi": "कौन भुगतान कर रहा है? एक व्यक्ति चुनें, फिर उसका ऑर्डर टैप करें।",
+  "it": "Chi paga? Scegli una persona e tocca cosa ha preso.",
+  "ja": "誰が払う？1人選んでその人の注文をタップ。",
+  "pt": "Quem paga? Escolha uma pessoa e toque no que ela pediu.",
+  "zh": "谁付钱？选一个人，再点选他点的东西。"
+ },
+ "at": {
+  "de": "mit",
+  "es": "a",
+  "fr": "à",
+  "hi": "पर",
+  "it": "a",
+  "ja": "—",
+  "pt": "a",
+  "zh": "速度"
+ },
+ "Snap the receipt, send each share": {
+  "de": "Beleg knipsen, Anteile senden",
+  "es": "Foto del ticket, envía cada parte",
+  "fr": "Photographie le ticket, envoie les parts",
+  "hi": "रसीद की फ़ोटो लें, सबका हिस्सा भेजें",
+  "it": "Fotografa lo scontrino, invia le quote",
+  "ja": "レシートを撮って、各自の分を送る",
+  "pt": "Fotografe o recibo, envie cada parte",
+  "zh": "拍下小票，发送每人份额"
+ },
+ "Photograph the receipt, tap who had what, and send each person what they owe, with tax and tip shared fairly. The shares always add up to the bill to the cent. Read on your phone.": {
+  "de": "Fotografiere den Beleg, tippe an, wer was hatte, und schick jedem, was er schuldet – Steuer und Trinkgeld fair verteilt. Die Anteile ergeben immer genau die Rechnung, auf den Cent. Auf deinem Handy gelesen.",
+  "es": "Fotografía el ticket, toca quién pidió qué y envía a cada uno lo que debe, con impuestos y propina repartidos de forma justa. Las partes siempre suman la cuenta al céntimo. Se lee en tu teléfono.",
+  "fr": "Photographie le ticket, touche qui a pris quoi et envoie à chacun ce qu'il doit, taxes et pourboire répartis équitablement. Les parts font toujours le total au centime près. Lu sur ton téléphone.",
+  "hi": "रसीद की फ़ोटो लें, टैप करें किसने क्या लिया, और हर किसी को उसका बकाया भेजें — टैक्स और टिप सही बँटे। हिस्से हमेशा बिल के बराबर, पैसे-पैसे तक। आपके फ़ोन पर पढ़ा जाता है।",
+  "it": "Fotografa lo scontrino, tocca chi ha preso cosa e invia a ciascuno quanto deve, con tasse e mancia divise in modo equo. Le quote danno sempre il totale al centesimo. Letto sul telefono.",
+  "ja": "レシートを撮影し、誰が何を頼んだかタップして、各自の支払額を送れます。税金とチップは公平に分配。合計は1円単位まで必ず一致します。読み取りはスマホ内で。",
+  "pt": "Fotografe o recibo, toque em quem pediu o quê e envie a cada um o que deve, com impostos e gorjeta divididos de forma justa. As partes sempre somam a conta até o centavo. Lido no seu celular.",
+  "zh": "拍下小票，点选谁点了什么，把每人应付的金额发给他们，税和小费公平分摊。各份相加始终与账单分毫不差。在你的手机上读取。"
  }
 }

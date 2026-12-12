@@ -14,7 +14,9 @@ object ReceiptRules {
     private const val SHOP_WORD = """\b(inc|llc|ltd|co|corp|company|store|shop|market|mart|cafe|café|coffee|restaurant|restoran|bar|grill|bakery|pharmacy|repair|services?|supply|hardware|foods?|kitchen|kitchenette|motors|garage|salon|studio|posters|stickers|outlet|sdn|bhd|s/b|enterprise|trading|holdings|furnishing|stationery|books?|petrol|grocer|electrical|supermarket|pvt|gmbh|plc|pty)\b"""
     private const val NOT_SHOP_LINE = """(co\.?\s*-?\s*re?g|company\s*(no|reg)|\bgst\b|\btax\s*invoice|order\s*number|\bcash\s*sale|receipt\s*example|^lot\b|^tel\b|^fax\b|google\.com|^\d{1,2}:\d{2}$|^(share|save|visit|done)$|\|)"""
 
-    data class Read(val merchant: String, val total: Double?)
+    /** `items`: each bought line's name and amount (Split the Bill); `tax` and `tip` when the receipt prints them. */
+    data class Read(val merchant: String, val total: Double?, val items: List<Pair<String, Double>> = emptyList(),
+                    val tax: Double? = null, val tip: Double? = null, val subtotal: Double? = null)
 
     private fun money(t: String) = moneyRe.findAll(t).map { it.value }.toList()
     private fun has(p: String, s: String) = Regex(p, RegexOption.IGNORE_CASE).containsMatchIn(s)
@@ -81,6 +83,7 @@ object ReceiptRules {
         var total: Double? = null; var sub: Double? = null; var tax: Double? = null; var tip: Double? = null
         var balance: Double? = null; var strong: Double? = null; var rounded: Double? = null; var change: Double? = null; var tendered: Double? = null
         val items = ArrayList<Double>()
+        val named = ArrayList<Pair<String, Double>>()
         val rows = pairColumns(lines).toMutableList()
         for (i in 0 until rows.size - 1) {
             if (has("^\\s*(grand\\s+)?total\\b[^\\d]*$", rows[i]) && money(rows[i]).isEmpty()) {
@@ -96,7 +99,16 @@ object ReceiptRules {
             if (summary && !has("\\b(cash|tendered|change|paid|card|visa)\\b", raw)) continue
             val l = raw.replace(Regex("\\d{1,2}(?:[.,]\\d{1,3})?\\s?%"), " ")
             val amt = money(l).mapNotNull { amount(it) }.lastOrNull() ?: continue
-            val label = columns(l).map { it.replace(moneyRe, "").trim(' ', '.', ':', '-', '\t', '$', '€', '£', '₹') }.filter { it.isNotEmpty() }.joinToString(" ").trim()
+            val amounts = money(l).mapNotNull { amount(it) }
+            val cells = columns(l).map { it.replace(moneyRe, "").trim(' ', '.', ':', '-', '\t', '$', '€', '£', '₹') }.filter { it.isNotEmpty() }.toMutableList()
+            // "1  Front brake cables  100.00": a leading count is the quantity, not part of the name.
+            if (cells.size > 1 && Regex("^\\d{1,3}$").matches(cells[0])) cells.removeAt(0)
+            else if (cells.size == 1 && amounts.size >= 2) {
+                val m = Regex("^\\d{1,3}\\s+(?=\\D)").find(cells[0])
+                val q = m?.value?.trim()?.toDoubleOrNull()
+                if (m != null && q != null && q > 0 && kotlin.math.abs(q * amounts[amounts.size - 2] - amt) <= 0.02) cells[0] = cells[0].substring(m.value.length)
+            }
+            val label = cells.joinToString(" ").trim()
             val low = label.lowercase()
             when {
                 has("\\b(accepted|tendered|cash\\s*received|amount\\s*received|cash\\s*paid)\\b", low) -> tendered = amt
@@ -112,7 +124,10 @@ object ReceiptRules {
                 has("\\b(change|baki)\\b", low) -> change = amt
                 has("\\b(cash|tendered|tunai)\\b", low) -> tendered = amt
                 has("\\b(visa|mastercard|amex|card|auth|approval|paid)\\b", low) -> {}
-                label.count { it.isLetter() } >= 2 && amt > 0 && label.split(" ").size <= 9 -> items += amt
+                label.count { it.isLetter() } >= 2 && amt > 0 && label.split(" ").size <= 9 -> {
+                    items += amt
+                    if (!has("\\b(due date|p\\.?o\\.?|invoice|receipt (date|number|#))\\b", low)) named += label to amt
+                }
             }
         }
         strong?.let { total = it }
@@ -126,6 +141,6 @@ object ReceiptRules {
         if (total == null) total = balance
         if (total == null && sub != null) total = sub!! + (tax ?: 0.0) + (tip ?: 0.0)
         if (total == null && items.isNotEmpty()) total = items.sum()
-        return Read(merchant, total)
+        return Read(merchant, total, named, tax, tip, sub)
     }
 }
