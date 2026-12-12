@@ -1,105 +1,72 @@
 Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages1]' started.
-DIAG| run-receipt-to-row share sheet still up after ✕ at (9.0, 397.0, 384.0, 377.0) hittable=true pageButtonHittable=false; its buttons: []
-DIAG| run-receipt-to-row step 3 start: Share sheet in tree=false
-DIAG| run-receipt-to-row after swipe 1: Share sheet in tree=false
-DIAG| run-receipt-to-row after swipe 2: Share sheet in tree=false
-DIAG| run-receipt-to-row after swipe 3: Share sheet in tree=false
-DIAG| run-receipt-to-row after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-receipt-to-row: ok — 1 share button(s), 81s
+DIAG| run-receipt-to-row share sheet still up after ✕ at (0.0, 201.0, 375.0, 573.0) hittable=true pageButtonHittable=false; its buttons: []
+DIAG| run-receipt-to-row step 3 start: Share sheet in tree=true
+DIAG| run-receipt-to-row after swipe 1: Share sheet in tree=true
+DIAG| run-receipt-to-row after swipe 2: Share sheet in tree=true
+DIAG| run-receipt-to-row after swipe 3: Share sheet in tree=true
+DIAG| run-receipt-to-row after the scroll rests: Share sheet in tree=true
+DIAG| run-receipt-to-row before the final tap the Share sheet is still in the tree at (9.0, 397.0, 384.0, 377.0) hittable=true
+RESULTPAGE run-receipt-to-row: ok — 1 share button(s), 105s
 DIAG| run-photo-under-2mb share sheet still up after ✕ at (9.0, 323.66666666666674, 384.0, 376.33333333333326) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-photo-under-2mb step 3 start: Share sheet in tree=false
 DIAG| run-photo-under-2mb after swipe 1: Share sheet in tree=false
 DIAG| run-photo-under-2mb after swipe 2: Share sheet in tree=false
 DIAG| run-photo-under-2mb after swipe 3: Share sheet in tree=false
 DIAG| run-photo-under-2mb after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-photo-under-2mb: ok — 1 share button(s), 61s
+RESULTPAGE run-photo-under-2mb: ok — 1 share button(s), 65s
 DIAG| run-safe-to-share share sheet still up after ✕ at (9.0, 323.66666666666674, 384.0, 376.33333333333326) hittable=true pageButtonHittable=false; its buttons: []
-DIAG| run-safe-to-share step 3 start: Share sheet in tree=true
-DIAG| run-safe-to-share after swipe 1: Share sheet in tree=true
-DIAG| run-safe-to-share after swipe 2: Share sheet in tree=true
-DIAG| run-safe-to-share after swipe 3: Share sheet in tree=true
-DIAG| run-safe-to-share after the scroll rests: Share sheet in tree=true
-DIAG| run-safe-to-share before the final tap the Share sheet is still in the tree at (0.0, 63.0, 402.0, 811.0) hittable=true
-DIAG| run-safe-to-share 'Done' still there after the finger tap at (20.0, 68.0, 52.0, 52.0), value=Optional(taps 0 touches 0) screen=(0.0, 0.0, 402.0, 874.0)
-DIAG| after-tap tree Attributes: Application, 0x11319e300, pid: 13345, label: 'Tenzy'
-DIAG| after-tap tree Element subtree:
-DIAG| after-tap tree  →Application, 0x11319e300, pid: 13345, label: 'Tenzy'
-DIAG| after-tap tree     Window (Main), 0x11319ea80, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree       Other, 0x11319f840, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree         Other, 0x11319f700, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree           Other, 0x11319ee40, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree             Other, 0x11319fac0, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree               Other, 0x11319ebc0, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                 Other, 0x11319e940, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                   Other, 0x11319ed00, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                     Other, 0x11319db80, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                       Other, 0x11319da40, {{0.0, 0.0}, {402.0, 874.0}}
-DIAG| after-tap tree                         Button, 0x11319f340, {{20.0, 68.0}, {52.0, 52.0}}, identifier: 'chevron.left', label: 'Done', value: taps 0 touches 0
-DIAG| after-tap tree                         ScrollView, 0x11319dcc0, {{0.0, 126.0}, {402.0, 748.0}}
-DIAG| after-tap tree                           Other, 0x11319e440, {{0.0, -757.0}, {402.0, 1597.0}}
-DIAG| after-tap tree                             StaticText, 0x11319f480, {{19.5, -737.5}, {363.0, 157.0}}, label: 'Make a photo safe to share, Removes the hidden location and camera data., W
-DIAG| after-tap tree                               StaticText, 0x112225a40, {{102.0, -721.0}, {190.3, 52.7}}, label: 'Make a photo safe to share'
-DIAG| after-tap tree                               Image, 0x112b8a1c0, {{36.0, -701.0}, {52.0, 52.0}}, identifier: 'location.slash', label: 'Location Services Off'
-DIAG| after-tap tree                               StaticText, 0x112b89e00, {{102.0, -665.3}, {231.3, 36.0}}, label: 'Removes the hidden location and camera data.'
-DIAG| after-tap tree                               Image, 0x112b89cc0, {{37.7, -616.3}, {15.3, 17.7}}, identifier: 'lightbulb.max', label: 'Light Bulb At Maximum Brightness'
-DIAG| after-tap tree                               StaticText, 0x112b51900, {{37.7, -616.3}, {247.0, 19.4}}, label: 'Works best with a clear, close photo.'
-DIAG| after-tap tree                             Image, 0x112b50b40, {{37.3, -547.0}, {13.0, 10.3}}, identifier: 'photo', label: 'Photo'
-DIAG| after-tap tree                             StaticText, 0x1131fd900, {{57.7, -548.9}, {83.3, 14.3}}, label: 'START WITH'
-DIAG| after-tap tree                             Button, 0x1131fc780, {{36.0, -522.7}, {330.0, 52.0}}, identifier: 'run-choose-photos', label: 'Choose photos'
-DIAG| after-tap tree                               StaticText, 0x1131fc8c0, {{130.0, -506.3}, {144.2, 19.3}}, label: 'Choose photos'
-DIAG| after-tap tree                               Image, 0x1131fc640, {{130.0, -505.0}, {20.0, 16.7}}, identifier: 'photo.on.rectangle', label: 'Photo On A Rectangle'
-DIAG| after-tap tree                             Button, 0x1131fc3c0, {{36.0, -458.7}, {330.0, 52.0}}, identifier: 'run-pdf', label: 'Choose a PDF'
-DIAG| after-tap tree                               StaticText, 0x1131fc500, {{36.0, -458.7}, {330.0, 52.0}}, label: 'Choose a PDF'
-DIAG| after-tap tree                               Image, 0x1131fc140, {{137.7, -441.3}, {13.7, 17.3}}, identifier: 'doc.richtext', label: 'Rich Text Document'
-DIAG| run-safe-to-share Share sheet in the tree after the tap: false
-DIAG| run-safe-to-share after a second finger tap: exists=false value=gone
-RESULTPAGE run-safe-to-share: FAILED — tapping 'Done' didn't leave the page — 1 share button(s), 291s
+DIAG| run-safe-to-share step 3 start: Share sheet in tree=false
+DIAG| run-safe-to-share after swipe 1: Share sheet in tree=false
+DIAG| run-safe-to-share after swipe 2: Share sheet in tree=false
+DIAG| run-safe-to-share after swipe 3: Share sheet in tree=false
+DIAG| run-safe-to-share after the scroll rests: Share sheet in tree=false
+RESULTPAGE run-safe-to-share: ok — 1 share button(s), 69s
 DIAG| run-card-to-contact share sheet still up after ✕ at (9.0, 391.0, 384.0, 377.0) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-card-to-contact step 3 start: Share sheet in tree=false
 DIAG| run-card-to-contact after swipe 1: Share sheet in tree=false
 DIAG| run-card-to-contact after swipe 2: Share sheet in tree=false
 DIAG| run-card-to-contact after swipe 3: Share sheet in tree=false
 DIAG| run-card-to-contact after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-card-to-contact: ok — 1 share button(s), 74s
+RESULTPAGE run-card-to-contact: ok — 1 share button(s), 77s
 DIAG| run-poster-to-event share sheet still up after ✕ at (9.0, 391.0, 384.0, 377.0) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-poster-to-event step 3 start: Share sheet in tree=false
 DIAG| run-poster-to-event after swipe 1: Share sheet in tree=false
 DIAG| run-poster-to-event after swipe 2: Share sheet in tree=false
 DIAG| run-poster-to-event after swipe 3: Share sheet in tree=false
 DIAG| run-poster-to-event after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-poster-to-event: ok — 1 share button(s), 65s
+RESULTPAGE run-poster-to-event: ok — 1 share button(s), 74s
 DIAG| run-whiteboard-to-tasks step 3 start: Share sheet in tree=false
 DIAG| run-whiteboard-to-tasks after swipe 1: Share sheet in tree=false
 DIAG| run-whiteboard-to-tasks after swipe 2: Share sheet in tree=false
 DIAG| run-whiteboard-to-tasks after swipe 3: Share sheet in tree=false
 DIAG| run-whiteboard-to-tasks after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-whiteboard-to-tasks: ok — 0 share button(s), 67s
+RESULTPAGE run-whiteboard-to-tasks: ok — 0 share button(s), 54s
 DIAG| run-passport-photo step 3 start: Share sheet in tree=false
 DIAG| run-passport-photo after swipe 1: Share sheet in tree=false
 DIAG| run-passport-photo after swipe 2: Share sheet in tree=false
 DIAG| run-passport-photo after swipe 3: Share sheet in tree=false
 DIAG| run-passport-photo after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-passport-photo: ok — 0 share button(s), 72s
+RESULTPAGE run-passport-photo: ok — 0 share button(s), 57s
 DIAG| run-hide-sensitive share sheet still up after ✕ at (9.0, 323.66666666666674, 384.0, 376.33333333333326) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-hide-sensitive step 3 start: Share sheet in tree=false
 DIAG| run-hide-sensitive after swipe 1: Share sheet in tree=false
 DIAG| run-hide-sensitive after swipe 2: Share sheet in tree=false
 DIAG| run-hide-sensitive after swipe 3: Share sheet in tree=false
 DIAG| run-hide-sensitive after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-hide-sensitive: ok — 1 share button(s), 83s
+RESULTPAGE run-hide-sensitive: ok — 1 share button(s), 69s
 DIAG| run-short-summary share sheet still up after ✕ at (9.0, 323.0, 384.0, 377.0) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-short-summary step 3 start: Share sheet in tree=false
 DIAG| run-short-summary after swipe 1: Share sheet in tree=false
 DIAG| run-short-summary after swipe 2: Share sheet in tree=false
 DIAG| run-short-summary after swipe 3: Share sheet in tree=false
 DIAG| run-short-summary after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-short-summary: ok — 1 share button(s), 63s
+RESULTPAGE run-short-summary: ok — 1 share button(s), 75s
 DIAG| run-sticker step 3 start: Share sheet in tree=false
 DIAG| run-sticker after swipe 1: Share sheet in tree=false
 DIAG| run-sticker after swipe 2: Share sheet in tree=false
 DIAG| run-sticker after swipe 3: Share sheet in tree=false
 DIAG| run-sticker after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-sticker: ok — 0 share button(s), 47s
+RESULTPAGE run-sticker: ok — 0 share button(s), 51s
 DIAG| run-table-to-sheet share sheet still up after ✕ at (9.0, 315.0, 384.0, 377.0) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-table-to-sheet share sheet still up after ✕ at (9.0, 379.0, 384.0, 377.0) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-table-to-sheet step 3 start: Share sheet in tree=false
@@ -107,43 +74,42 @@ DIAG| run-table-to-sheet after swipe 1: Share sheet in tree=false
 DIAG| run-table-to-sheet after swipe 2: Share sheet in tree=false
 DIAG| run-table-to-sheet after swipe 3: Share sheet in tree=false
 DIAG| run-table-to-sheet after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-table-to-sheet: ok — 2 share button(s), 73s
+RESULTPAGE run-table-to-sheet: ok — 2 share button(s), 85s
 DIAG| run-links-and-numbers step 3 start: Share sheet in tree=false
 DIAG| run-links-and-numbers after swipe 1: Share sheet in tree=false
 DIAG| run-links-and-numbers after swipe 2: Share sheet in tree=false
 DIAG| run-links-and-numbers after swipe 3: Share sheet in tree=false
 DIAG| run-links-and-numbers after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-links-and-numbers: ok — 0 share button(s), 49s
+RESULTPAGE run-links-and-numbers: ok — 0 share button(s), 50s
 DIAG| run-tidy-text share sheet still up after ✕ at (9.0, 323.0, 384.0, 377.0) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-tidy-text step 3 start: Share sheet in tree=false
 DIAG| run-tidy-text after swipe 1: Share sheet in tree=false
 DIAG| run-tidy-text after swipe 2: Share sheet in tree=false
 DIAG| run-tidy-text after swipe 3: Share sheet in tree=false
 DIAG| run-tidy-text after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-tidy-text: ok — 1 share button(s), 62s
-DIAG| run-scam-check share sheet still up after ✕ at (9.0, 261.6666666666667, 384.0, 377.00000000000006) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-tidy-text: ok — 1 share button(s), 61s
+DIAG| run-scam-check share sheet still up after ✕ at (9.0, 265.3333333333333, 384.0, 376.99999999999994) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-scam-check step 3 start: Share sheet in tree=false
 DIAG| run-scam-check after swipe 1: Share sheet in tree=false
 DIAG| run-scam-check after swipe 2: Share sheet in tree=false
 DIAG| run-scam-check after swipe 3: Share sheet in tree=false
 DIAG| run-scam-check after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-scam-check: ok — 1 share button(s), 77s
+RESULTPAGE run-scam-check: ok — 1 share button(s), 75s
 DIAG| run-clean-link share sheet still up after ✕ at (9.0, 379.0, 384.0, 377.0) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-clean-link step 3 start: Share sheet in tree=false
 DIAG| run-clean-link after swipe 1: Share sheet in tree=false
 DIAG| run-clean-link after swipe 2: Share sheet in tree=false
 DIAG| run-clean-link after swipe 3: Share sheet in tree=false
 DIAG| run-clean-link after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-clean-link: ok — 1 share button(s), 62s
+RESULTPAGE run-clean-link: ok — 1 share button(s), 61s
 DIAG| run-shelf-best-deal share sheet still up after ✕ at (9.0, 379.0, 384.0, 377.0) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-shelf-best-deal step 3 start: Share sheet in tree=false
 DIAG| run-shelf-best-deal after swipe 1: Share sheet in tree=false
 DIAG| run-shelf-best-deal after swipe 2: Share sheet in tree=false
 DIAG| run-shelf-best-deal after swipe 3: Share sheet in tree=false
 DIAG| run-shelf-best-deal after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-shelf-best-deal: ok — 1 share button(s), 71s
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:219: error: -[HandyToolsUITests.ResultPageTests testFlowResultPages1] : XCTAssertTrue failed - Result pages that broke:
-Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages1]' failed (1324.237 seconds).
+RESULTPAGE run-shelf-best-deal: ok — 1 share button(s), 85s
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages1]' passed (1150.269 seconds).
 Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages2]' started.
 DIAG| run-photo-to-pdf share sheet still up after ✕ at (9.0, 391.0, 384.0, 377.0) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-photo-to-pdf step 3 start: Share sheet in tree=false
@@ -151,35 +117,35 @@ DIAG| run-photo-to-pdf after swipe 1: Share sheet in tree=false
 DIAG| run-photo-to-pdf after swipe 2: Share sheet in tree=false
 DIAG| run-photo-to-pdf after swipe 3: Share sheet in tree=false
 DIAG| run-photo-to-pdf after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-photo-to-pdf: ok — 1 share button(s), 96s
+RESULTPAGE run-photo-to-pdf: ok — 1 share button(s), 87s
 DIAG| run-text-to-qr share sheet still up after ✕ at (9.0, 379.66666666666674, 384.0, 376.33333333333326) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-text-to-qr step 3 start: Share sheet in tree=false
 DIAG| run-text-to-qr after swipe 1: Share sheet in tree=false
 DIAG| run-text-to-qr after swipe 2: Share sheet in tree=false
 DIAG| run-text-to-qr after swipe 3: Share sheet in tree=false
 DIAG| run-text-to-qr after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-text-to-qr: ok — 1 share button(s), 67s
+RESULTPAGE run-text-to-qr: ok — 1 share button(s), 75s
 DIAG| run-what-is-this share sheet still up after ✕ at (9.0, 397.0, 384.0, 377.0) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-what-is-this step 3 start: Share sheet in tree=false
 DIAG| run-what-is-this after swipe 1: Share sheet in tree=false
 DIAG| run-what-is-this after swipe 2: Share sheet in tree=false
 DIAG| run-what-is-this after swipe 3: Share sheet in tree=false
 DIAG| run-what-is-this after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-what-is-this: ok — 1 share button(s), 96s
+RESULTPAGE run-what-is-this: ok — 1 share button(s), 162s
 DIAG| run-scan-to-pdf share sheet still up after ✕ at (9.0, 391.0, 384.0, 377.0) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-scan-to-pdf step 3 start: Share sheet in tree=false
 DIAG| run-scan-to-pdf after swipe 1: Share sheet in tree=false
 DIAG| run-scan-to-pdf after swipe 2: Share sheet in tree=false
 DIAG| run-scan-to-pdf after swipe 3: Share sheet in tree=false
 DIAG| run-scan-to-pdf after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-scan-to-pdf: ok — 1 share button(s), 88s
+RESULTPAGE run-scan-to-pdf: ok — 1 share button(s), 90s
 DIAG| run-sign-and-send share sheet still up after ✕ at (9.0, 343.66666666666674, 384.0, 376.9999999999999) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-sign-and-send step 3 start: Share sheet in tree=false
 DIAG| run-sign-and-send after swipe 1: Share sheet in tree=false
 DIAG| run-sign-and-send after swipe 2: Share sheet in tree=false
 DIAG| run-sign-and-send after swipe 3: Share sheet in tree=false
 DIAG| run-sign-and-send after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-sign-and-send: ok — 1 share button(s), 102s
+RESULTPAGE run-sign-and-send: ok — 1 share button(s), 113s
 DIAG| run-receipt-run share sheet still up after ✕ at (9.0, 259.0, 384.0, 377.0) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-receipt-run share sheet still up after ✕ at (9.0, 323.0, 384.0, 377.0) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-receipt-run step 3 start: Share sheet in tree=false
@@ -187,77 +153,133 @@ DIAG| run-receipt-run after swipe 1: Share sheet in tree=false
 DIAG| run-receipt-run after swipe 2: Share sheet in tree=false
 DIAG| run-receipt-run after swipe 3: Share sheet in tree=false
 DIAG| run-receipt-run after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-receipt-run: ok — 2 share button(s), 81s
-DIAG| run-whatsapp-no-save share sheet still up after ✕ at (27.0, 292.0, 375.0, 573.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-receipt-run: ok — 2 share button(s), 76s
+DIAG| run-whatsapp-no-save window=(0.0, 0.0, 402.0, 874.0) bars=0 top=["\'Done\' id=chevron.left 20,68 52x52 hit=true", "\'Paste\' id=in-paste 157,-241 87x34 hit=false", "\'Contact\' id=in-contact 36,-190 330x52 hit=false", "\'WhatsApp link for a number\' id= 36,41 330x52 hit=false"] dones=["\'Done\' 20,68 52x52 exists=true hit=true value=Optional(taps 0 touches 0)"]
+DIAG| run-whatsapp-no-save over Done at 46,94: []
+DIAG| run-whatsapp-no-save near the top: ["9 \'Done\' id=chevron.left 20,68", "48 \'WhatsApp a number without savi\' id= 19,-460", "43 \'Align Left\' id=text.alignleft 37,-270", "48 \'START WITH\' id= 56,-272", "9 \'Paste\' id=in-paste 157,-241", "9 \'Contact\' id=in-contact 36,-190", "9 \'WhatsApp link for a number\' id= 36,41", "48 \'Your result\' id=run-result 22,128", "48 \'WhatsApp a number without savi\' id= 102,-444", "43 \'Left Speech Bubble And Right T\' id=bubble.left.and.text.bubble.right 36,-424", "48 \'Makes a WhatsApp link for a nu\' id= 102,-388", "43 \'Light Bulb At Maximum Brightne\' id=lightbulb.max 37,-339", "48 \'Works best with a phone number\' id= 37,-339", "43 \'Account\' id=person.crop.circle 191,-182", "48 \'Contact\' id= 178,-158"]
+DIAG| tree Attributes: Application, 0x11cb5cdc0, pid: 44163, label: 'Tenzy'
+DIAG| tree Element subtree:
+DIAG| tree  →Application, 0x11cb5cdc0, pid: 44163, label: 'Tenzy'
+DIAG| tree     Window (Main), 0x11cb5d540, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| tree       Other, 0x11cb5d680, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| tree         Other, 0x11cb5cc80, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| tree           Other, 0x11cb5ea80, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| tree             Other, 0x11cb5d400, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| tree               Other, 0x11cb5cf00, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| tree                 Other, 0x11cb5c8c0, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| tree                   Other, 0x11cb5ca00, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| tree                     Other, 0x11cb5d2c0, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| tree                       Other, 0x11cb5e940, {{0.0, 0.0}, {402.0, 874.0}}
+DIAG| tree                         Button, 0x11cb5da40, {{20.0, 68.0}, {52.0, 52.0}}, identifier: 'chevron.left', label: 'Done', value: taps 0 touches 0
+DIAG| tree                         ScrollView, 0x11cb5e580, {{0.0, 126.0}, {402.0, 748.0}}
+DIAG| tree                           Other, 0x11cae12c0, {{0.0, -480.3}, {402.0, 1677.7}}
+DIAG| tree                             StaticText, 0x11cae1400, {{19.5, -460.8}, {363.0, 157.0}}, label: 'WhatsApp a number without saving it, Makes a WhatsApp link for a 
+DIAG| tree                               StaticText, 0x11cae1680, {{102.0, -444.3}, {214.7, 52.7}}, label: 'WhatsApp a number without saving it'
+DIAG| tree                               Image, 0x11cae0dc0, {{36.0, -424.3}, {52.0, 52.0}}, identifier: 'bubble.left.and.text.bubble.right', label: 'Left Speech Bubble An
+DIAG| tree                               StaticText, 0x11cac7480, {{102.0, -388.7}, {186.0, 36.0}}, label: 'Makes a WhatsApp link for a number.'
+DIAG| tree                               Image, 0x11cac75c0, {{37.7, -339.7}, {15.3, 17.7}}, identifier: 'lightbulb.max', label: 'Light Bulb At Maximum Brightness'
+DIAG| tree                               StaticText, 0x11cac6440, {{37.7, -339.7}, {292.0, 19.4}}, label: 'Works best with a phone number in the text.'
+DIAG| tree                             Image, 0x11cac7700, {{37.3, -270.0}, {11.7, 10.0}}, identifier: 'text.alignleft', label: 'Align Left'
+DIAG| tree                             StaticText, 0x11cba08c0, {{56.3, -272.3}, {83.3, 14.3}}, label: 'START WITH'
+DIAG| tree                             Button, 0x11cba1400, {{157.3, -241.0}, {87.3, 34.3}}, identifier: 'in-paste', label: 'Paste'
+DIAG| tree                             Button, 0x11cba12c0, {{36.0, -190.0}, {330.0, 52.0}}, identifier: 'in-contact', label: 'Contact'
+DIAG| tree                               Image, 0x11cba0b40, {{192.0, -182.3}, {18.3, 18.3}}, identifier: 'person.crop.circle', label: 'Account'
+DIAG| tree                               StaticText, 0x11cba1a40, {{178.0, -158.3}, {46.0, 14.3}}, label: 'Contact'
+DIAG| tree                             TextView, 0x11cba1540, {{44.0, 0.0}, {314.0, 22.0}}, identifier: 'in-text', value: +1 312 555 0142
+DIAG| tree                               Other, 0x11cba0000, {{325.0, -100.0}, {30.0, 122.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+DIAG| tree                                 Other, 0x11cba1680, {{352.0, -11.0}, {3.0, 30.0}}
+DIAG| tree                             Button, 0x11cba17c0, {{36.0, 42.0}, {330.0, 52.0}}, label: 'WhatsApp link for a number'
+DIAG| tree                             StaticText, 0x11cba1b80, {{22.0, 128.0}, {120.0, 22.0}}, identifier: 'run-result', label: 'Your result'
+DIAG| tree                               Image, 0x11cba0a00, {{22.0, 128.0}, {22.0, 22.0}}, identifier: 'checkmark.circle.fill', label: 'Selected', Selected
+DIAG| tree                               StaticText, 0x11cba0640, {{56.0, 128.9}, {86.0, 20.3}}, label: 'Your result'
+DIAG| tree                             Other, 0x11cba0f00, {{16.0, 167.5}, {366.5, 942.3}}, identifier: 'chat-finish'
+DIAG| tree                               StaticText, 0x11cba0780, {{33.3, 180.4}, {142.0, 19.3}}, label: 'Chat link ready'
+DIAG| tree                               Image, 0x11cba0500, {{33.3, 181.3}, {19.0, 16.0}}, identifier: 'message.fill', label: 'Message'
+DIAG| tree                               StaticText, 0x11cba0280, {{32.0, 211.7}, {263.0, 20.3}}, label: 'https://wa.me/13125550142'
+DIAG| tree                               Link, 0x11cba03c0, {{32.0, 244.0}, {338.0, 52.0}}, identifier: 'chat-open', label: 'Open the chat in WhatsApp'
+DIAG| tree                                 StaticText, 0x11cba0c80, {{86.0, 260.3}, {232.0, 19.3}}, label: 'Open the chat in WhatsApp'
+DIAG| tree                                 Image, 0x11cba1900, {{86.0, 262.3}, {15.0, 15.0}}, identifier: 'arrow.up.right.square', label: 'Up-Right Arrow In A Square'
+DIAG| tree                               Button, 0x11c9192c0, {{32.0, 308.0}, {234.7, 52.0}}, label: 'Copy'
+DIAG| tree                                 StaticText, 0x11c919680, {{32.0, 308.0}, {234.7, 52.0}}, label: 'Copy'
+DIAG| tree                                 Image, 0x11ebcabc0, {{117.3, 324.0}, {16.7, 20.3}}, identifier: 'doc.on.doc', label: 'Copy'
+DIAG| run-whatsapp-no-save share sheet still up after ✕ at (27.0, 279.33333333333326, 375.0, 573.0000000000001) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-whatsapp-no-save share sheet still up after ✕ at (9.0, 299.66666666666674, 384.0, 376.33333333333326) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-whatsapp-no-save step 3 start: Share sheet in tree=false
 DIAG| run-whatsapp-no-save after swipe 1: Share sheet in tree=false
 DIAG| run-whatsapp-no-save after swipe 2: Share sheet in tree=false
 DIAG| run-whatsapp-no-save after swipe 3: Share sheet in tree=false
 DIAG| run-whatsapp-no-save after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-whatsapp-no-save: ok — 2 share button(s), 150s
-DIAG| run-contact-qr share sheet still up after ✕ at (9.0, 379.66666666666674, 384.0, 376.33333333333326) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-whatsapp-no-save: FAILED — no Done / Close / back on the page — 2 share button(s), 180s
+DIAG| run-contact-qr share sheet still up after ✕ at (0.0, 183.0, 375.0, 573.0) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-contact-qr step 3 start: Share sheet in tree=false
 DIAG| run-contact-qr after swipe 1: Share sheet in tree=false
 DIAG| run-contact-qr after swipe 2: Share sheet in tree=false
 DIAG| run-contact-qr after swipe 3: Share sheet in tree=false
 DIAG| run-contact-qr after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-contact-qr: ok — 1 share button(s), 65s
+RESULTPAGE run-contact-qr: ok — 1 share button(s), 81s
 DIAG| run-video-email step 3 start: Share sheet in tree=false
 DIAG| run-video-email after swipe 1: Share sheet in tree=false
 DIAG| run-video-email after swipe 2: Share sheet in tree=false
 DIAG| run-video-email after swipe 3: Share sheet in tree=false
 DIAG| run-video-email after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-video-email: ok — 1 share button(s), 62s
+RESULTPAGE run-video-email: ok — 1 share button(s), 141s
 DIAG| run-video-chat step 3 start: Share sheet in tree=false
 DIAG| run-video-chat after swipe 1: Share sheet in tree=false
 DIAG| run-video-chat after swipe 2: Share sheet in tree=false
 DIAG| run-video-chat after swipe 3: Share sheet in tree=false
 DIAG| run-video-chat after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-video-chat: ok — 1 share button(s), 57s
+RESULTPAGE run-video-chat: ok — 1 share button(s), 101s
 DIAG| run-video-still share sheet still up after ✕ at (9.0, 289.33333333333337, 384.0, 376.33333333333337) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-video-still step 3 start: Share sheet in tree=false
 DIAG| run-video-still after swipe 1: Share sheet in tree=false
 DIAG| run-video-still after swipe 2: Share sheet in tree=false
 DIAG| run-video-still after swipe 3: Share sheet in tree=false
 DIAG| run-video-still after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-video-still: ok — 1 share button(s), 56s
+RESULTPAGE run-video-still: ok — 1 share button(s), 78s
 DIAG| run-video-quiet step 3 start: Share sheet in tree=false
 DIAG| run-video-quiet after swipe 1: Share sheet in tree=false
 DIAG| run-video-quiet after swipe 2: Share sheet in tree=false
 DIAG| run-video-quiet after swipe 3: Share sheet in tree=false
 DIAG| run-video-quiet after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-video-quiet: ok — 1 share button(s), 61s
-DIAG| run-return-by share sheet still up after ✕ at (9.0, 391.0, 384.0, 377.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-video-quiet: ok — 1 share button(s), 71s
+DIAG| run-return-by share sheet still up after ✕ at (14.0, 195.0, 375.0, 573.0) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-return-by step 3 start: Share sheet in tree=false
 DIAG| run-return-by after swipe 1: Share sheet in tree=false
 DIAG| run-return-by after swipe 2: Share sheet in tree=false
 DIAG| run-return-by after swipe 3: Share sheet in tree=false
 DIAG| run-return-by after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-return-by: ok — 1 share button(s), 71s
-DIAG| run-wifi-sign share sheet still up after ✕ at (9.0, 355.66666666666674, 384.0, 376.33333333333326) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-return-by: ok — 1 share button(s), 76s
+DIAG| run-wifi-sign share sheet still up after ✕ at (9.0, 366.3333333333333, 384.0, 376.3333333333333) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-wifi-sign step 3 start: Share sheet in tree=false
 DIAG| run-wifi-sign after swipe 1: Share sheet in tree=false
 DIAG| run-wifi-sign after swipe 2: Share sheet in tree=false
 DIAG| run-wifi-sign after swipe 3: Share sheet in tree=false
 DIAG| run-wifi-sign after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-wifi-sign: ok — 1 share button(s), 78s
-DIAG| run-id-both-sides share sheet still up after ✕ at (9.0, 447.0, 384.0, 377.0) hittable=true pageButtonHittable=false; its buttons: []
+RESULTPAGE run-wifi-sign: ok — 1 share button(s), 95s
+DIAG| run-id-both-sides share sheet still up after ✕ at (9.0, 439.33333333333326, 384.0, 377.0000000000001) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-id-both-sides step 3 start: Share sheet in tree=false
 DIAG| run-id-both-sides after swipe 1: Share sheet in tree=false
 DIAG| run-id-both-sides after swipe 2: Share sheet in tree=false
 DIAG| run-id-both-sides after swipe 3: Share sheet in tree=false
 DIAG| run-id-both-sides after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-id-both-sides: ok — 1 share button(s), 82s
+RESULTPAGE run-id-both-sides: ok — 1 share button(s), 161s
 DIAG| run-share-shield share sheet still up after ✕ at (9.0, 323.66666666666674, 384.0, 376.33333333333326) hittable=true pageButtonHittable=false; its buttons: []
 DIAG| run-share-shield step 3 start: Share sheet in tree=false
 DIAG| run-share-shield after swipe 1: Share sheet in tree=false
 DIAG| run-share-shield after swipe 2: Share sheet in tree=false
 DIAG| run-share-shield after swipe 3: Share sheet in tree=false
 DIAG| run-share-shield after the scroll rests: Share sheet in tree=false
-RESULTPAGE run-share-shield: ok — 1 share button(s), 72s
-Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages2]' passed (1314.945 seconds).
-	 Executed 2 tests, with 1 failure (0 unexpected) in 2639.182 (2639.197) seconds
-	 Executed 2 tests, with 1 failure (0 unexpected) in 2639.182 (2639.201) seconds
-	 Executed 2 tests, with 1 failure (0 unexpected) in 2639.182 (2639.203) seconds
+RESULTPAGE run-share-shield: ok — 1 share button(s), 80s
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ResultPageTests.swift:226: error: -[HandyToolsUITests.ResultPageTests testFlowResultPages2] : XCTAssertTrue failed - Result pages that broke:
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages2]' failed (1738.452 seconds).
+	 Executed 2 tests, with 1 failure (0 unexpected) in 2888.721 (2888.767) seconds
+	 Executed 2 tests, with 1 failure (0 unexpected) in 2888.721 (2888.772) seconds
+	 Executed 2 tests, with 1 failure (0 unexpected) in 2888.721 (2888.775) seconds
 ** TEST EXECUTE FAILED **
+SLOW| main thread busy at 18:00:45 (sample 2): 55% busy in: closure #6 in closure #11 in ChainRunView.runBody.getter | ChainRunView.feedSample() | static SampleAssets.jpegWithLocation(_:quality:) | closure #6 in ChainRunView.feedSample()
+SLOW| main thread busy at 18:04:29 (sample 3): 100% busy in: closure #1 in ShareFilesButton.body.getter | static SharePresenter.present(_:from:)
+SLOW| main thread busy at 18:16:00 (sample 10): 72% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:) | UIActivityViewController.__allocating_init(activityItems:applicationActivities:) | @nonobjc UIActivityViewController.init(activityItems:applicationActivities:)
+SLOW| main thread busy at 18:31:10 (sample 13): 100% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:)
+SLOW| main thread busy at 18:32:29 (sample 14): 100% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:) | UIActivityViewController.__allocating_init(activityItems:applicationActivities:) | @nonobjc UIActivityViewController.init(activityItems:applicationActivities:)
+HANG| main thread stuck at 18:32:41 (sample 15): 100% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:) | UIActivityViewController.__allocating_init(activityItems:applicationActivities:) | @nonobjc UIActivityViewController.init(activityItems:applicationActivities:)
+SLOW| main thread busy at 18:34:47 (sample 17): 100% busy in: closure #1 in FitSteps.body.getter | protocol witness for View.body.getter in conformance BuilderView | closure #1 in closure #1 in FitSteps.body.getter | BuilderView.body.getter
