@@ -1,40 +1,40 @@
-    t =  1234.24s Checking existence of `Button (Element at index 0)`
-    t =  1234.31s Find the Button (Element at index 0)
-    t =  1234.38s Find the "chevron.left" Button
-    t =  1234.45s Find the "chevron.left" Button
-    t =  1234.51s Find the "chevron.left" Button
-    t =  1234.57s Checking existence of `"ActivityListView" Other`
-    t =  1234.65s Checking existence of `"ActivityListView" Other`
-    t =  1234.71s Tap "chevron.left" Button[0.50, 0.50]
-    t =  1234.71s     Wait for com.tenzy.toolkit to idle
-    t =  1234.72s     Find the "chevron.left" Button
-    t =  1234.77s     Check for interrupting elements affecting "chevron.left" Button
-    t =  1234.83s     Synthesize event
-    t =  1234.83s         Find the "chevron.left" Button
-    t =  1234.89s         Find the "chevron.left" Button
-    t =  1234.96s         Find the "chevron.left" Button
-    t =  1235.34s     Wait for com.tenzy.toolkit to idle
-    t =  1236.58s Checking existence of `"Leave" Button`
-    t =  1236.67s Checking existence of `"Leave" Button`
-    t =  1236.74s Checking existence of `"Discard" Button`
-    t =  1236.79s Checking existence of `"Discard" Button`
-    t =  1236.82s Checking existence of `"Close" Button`
-    t =  1236.87s Checking existence of `"Close" Button`
-    t =  1236.91s Checking existence of `"Don't Save" Button`
-    t =  1236.95s Checking existence of `"Don't Save" Button`
-    t =  1237.00s Waiting 10.0s for "chevron.left" Button to not exist
-    t =  1238.03s     Checking `Expect predicate `existsNoRetry == 0` for object "chevron.left" Button`
-    t =  1238.03s         Checking existence of `"chevron.left" Button`
-    t =  1238.08s Waiting 10.0s for Any (First Match) to exist
-    t =  1239.11s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =  1239.11s         Checking existence of `Any (First Match)`
-RESULTPAGE run-voice-giant: ok — 1 share button(s), 61s
-    t =  1239.14s Terminate com.tenzy.toolkit:75158
-    t =  1240.52s Tear Down
-Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages4]' passed (1242.641 seconds).
-Test Suite 'ResultPageTests' passed at 2026-12-11 04:25:23.941.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 2492.338 (2492.353) seconds
-Test Suite 'HandyToolsUITests.xctest' passed at 2026-12-11 04:25:23.942.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 2492.338 (2492.354) seconds
-Test Suite 'Selected tests' passed at 2026-12-11 04:25:23.942.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 2492.338 (2492.358) seconds
+    t =   532.21s Checking existence of `"Allow While Using App" Button`
+    t =   532.27s Checking existence of `"run-busy-note" Any`
+    t =   534.33s Checking existence of `"Allow" Button`
+    t =   534.38s Checking existence of `"OK" Button`
+    t =   534.41s Checking existence of `"Allow Full Access" Button`
+    t =   534.46s Checking existence of `"Allow While Using App" Button`
+    t =   534.50s Checking existence of `"run-busy-note" Any`
+    t =   536.76s Checking existence of `"Allow" Button`
+    t =   536.85s Checking existence of `"OK" Button`
+    t =   536.92s Checking existence of `"Allow Full Access" Button`
+    t =   536.99s Checking existence of `"Allow While Using App" Button`
+    t =   537.06s Checking existence of `"run-busy-note" Any`
+    t =   539.14s Checking existence of `"Allow" Button`
+    t =   539.23s Checking existence of `"OK" Button`
+    t =   539.30s Checking existence of `"Allow Full Access" Button`
+    t =   539.36s Checking existence of `"Allow While Using App" Button`
+    t =   539.41s Checking existence of `"run-busy-note" Any`
+    t =   541.46s Checking existence of `"Allow" Button`
+    t =   541.52s Checking existence of `"OK" Button`
+    t =   541.58s Checking existence of `"Allow Full Access" Button`
+    t =   541.64s Checking existence of `"Allow While Using App" Button`
+    t =   541.72s Checking existence of `"run-busy-note" Any`
+    t =   543.79s Checking existence of `"Allow" Button`
+    t =   543.89s Checking existence of `"OK" Button`
+    t =   543.95s Checking existence of `"Allow Full Access" Button`
+    t =   544.01s Checking existence of `"Allow While Using App" Button`
+    t =   544.07s Checking existence of `"run-busy-note" Any`
+    t =   546.16s Checking existence of `"Allow" Button`
+    t =   546.19s Checking existence of `"OK" Button`
+    t =   546.22s Checking existence of `"Allow Full Access" Button`
+    t =   546.26s Checking existence of `"Allow While Using App" Button`
+    t =   546.30s Checking existence of `"run-busy-note" Any`
+    t =   546.37s Checking existence of `"run-result" Any`
+    t =   546.40s Checking existence of `"run-steplog" Any`
+    t =   546.44s Checking existence of `"idcopy-result" Any`
+    t =   546.47s Checking existence of `"pdf-size-check" Any`
+    t =   546.50s Checking existence of `"video-speed-check" Any`
+    t =   546.52s Checking existence of `"video-size-check" Any`
+    t =   546.56s Checking existence of `"passport-score" Any`
+    t =   546.59s Checking existence of `"run-message" Any`
