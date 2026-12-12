@@ -293,6 +293,12 @@ class MainActivity : ComponentActivity() {
                     composable("texttools") { TextToolsScreen() }
                     composable("thinking") { com.handytools.app.tools.thinking.ThinkingScreen() }
                     composable("builder") { com.handytools.app.tools.builder.BuilderScreen() }
+                    // Home › Start with what you have: the picked file, then every tool for it.
+                    composable("have") {
+                        val u = com.handytools.app.ui.HomeHandoff.uri
+                        com.handytools.app.tools.builder.ShareToToolScreen(uri = u, mime = com.handytools.app.ui.HomeHandoff.mime, otherWay = "Just open the file",
+                            onOpenInstead = { sharedFileUri = u; nav.navigate("fileviewer") })
+                    }
                     composable("sharetool") {
                         // A shared file can still just be opened; a shared link can still become a home-screen shortcut, as before.
                         if (sharedFileUri != null) com.handytools.app.tools.builder.ShareToToolScreen(uri = sharedFileUri, mime = sharedMime, onOpenInstead = { nav.navigate("fileviewer") })
