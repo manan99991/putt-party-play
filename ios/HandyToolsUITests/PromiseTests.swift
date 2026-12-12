@@ -60,7 +60,9 @@ final class PromiseTests: XCTestCase {
         // 26 Nov: Video 5 → 8 (Beat Reel, Movie Trailer, Funny Moments).
         // 30 Nov: Phone 5 → 7 (Shrink Videos and Shrink Photos got their own tiles).
         // 4 Dec: Photos 9 → 11 (Put me in a scene and Make a meme got tiles); all 11 still fit without scrolling.
-        let tabs = ["camera": 9, "photos": 11, "video": 8, "pdf": 10, "audio": 10, "words": 7, "day": 9, "phone": 7]
+        // 12 Dec: the new tools got tiles — Camera 9 → 11 (Fix It, Can I Park Here?), Everyday 9 → 12 (Subscriptions, Split
+        // the Bill, Home Inventory), Phone 7 → 9 (Find My Phone, Accident Kit), Words 7 → 8 (What Am I Agreeing To?).
+        let tabs = ["camera": 11, "photos": 11, "video": 8, "pdf": 10, "audio": 10, "words": 8, "day": 12, "phone": 9]
         for (tab, count) in tabs.sorted(by: { $0.key < $1.key }) {
             let t = any["tab-\(tab)"].firstMatch
             XCTAssertTrue(t.waitForExistence(timeout: 10) && t.isHittable, "category \(tab) isn't on the Tools page without scrolling")

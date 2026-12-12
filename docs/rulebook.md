@@ -333,3 +333,6 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
   answers come back the same way (after "#", never sent to any server) and open Tenzy via tenzy://details?d=…. No server, no
   account, nothing stored online, free to run. Tenzy shows what came and saves only on a tap; it adds to a matched contact
   (same phone/email) and never overwrites what's there. Never read CNContactNoteKey (needs an Apple entitlement).
+- **A new Home tile changes PromiseTests' tab counts (12 Dec).** `PromiseTests.testHomeAndToolsTabsReachEveryTool` holds the number
+  of tiles per tab, and it only runs in the TestFlight workflow, not the staging check, so the 1.2.69 run went red on counts
+  alone. Whenever HomeShelves changes, update that table in the same commit.
