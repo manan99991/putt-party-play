@@ -1,40 +1,40 @@
-15 | 
-16 |     private var finished: Bool { index >= steps.count }
-
-Combine.Publishers:2:13: note: enum declared here
-1 | @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-2 | public enum Publishers {
-  |             `- note: enum declared here
-3 | }
-
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/PageFlatten.swift:267:5: warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'CIContext', consider removing it
-265 |     }
-266 | 
-267 |     nonisolated(unsafe) private static let ctx = CIContext(options: [.useSoftwareRenderer: false])
-    |     `- warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'CIContext', consider removing it
-268 | }
-269 | 
-
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ProCamera.swift:48:5: warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'CIContext', consider removing it
- 46 |     // chain instead pinned every camera frame buffer, the pool ran dry after ~6 frames and the camera
- 47 |     // stopped delivering (the "frozen at 6/120" bug), and the chain nested one level per frame.
- 48 |     nonisolated(unsafe) private let accCtx = CIContext()
-    |     `- warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'CIContext', consider removing it
- 49 |     nonisolated(unsafe) private var accBuffers: [CVPixelBuffer] = []
- 50 |     nonisolated(unsafe) private var accIndex = 0
-
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/ProCameraView.swift:37:17: warning: cannot use generic class 'Autoconnect' in a property declaration member of a type not marked '@_implementationOnly'; 'Combine' was not imported by this file
- 35 |     @State private var videoNote: String?
- 36 |     private let ctx = CIContext()
- 37 |     private let timer = Timer.publish(every: 0.5, on: .main, in: .common).autoconnect()
-    |                 `- warning: cannot use generic class 'Autoconnect' in a property declaration member of a type not marked '@_implementationOnly'; 'Combine' was not imported by this file
- 38 | 
- 39 |     private var processed: CIImage? {
-
-Combine.Publishers.Autoconnect:2:14: note: generic class declared here
- 1 | enum Publishers {
- 2 | public class Autoconnect<Upstream> : Publisher where Upstream : ConnectablePublisher {
-   |              `- note: generic class declared here
- 3 |     public typealias Output = Upstream.Output
- 4 |     public typealias Failure = Upstream.Failure
-
+2026-12-12 09:30:47.125714+0000 HandyTools[37333:99864] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 09:30:47.156671+0000 HandyTools[37333:99864] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 09:30:47.156879+0000 HandyTools[37333:99864] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 09:30:47.246739+0000 HandyTools[37333:99864] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-12 09:30:47.295493+0000 HandyTools[37333:99864] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-12 09:30:47.318793+0000 HandyTools[37333:99864] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-12 09:30:47.321461+0000 HandyTools[37333:99864] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 09:30:47.321597+0000 HandyTools[37333:99864] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 09:30:47.349688+0000 HandyTools[37333:99864] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 09:30:47.349803+0000 HandyTools[37333:99864] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 09:30:47.367595+0000 HandyTools[37333:99864] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-12 09:30:47.398653+0000 HandyTools[37333:99864] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (1.610 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.022 seconds).
+Test Suite 'AlertOpensPageTests' passed at 2026-12-12 09:30:47.458.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 13.747 (13.750) seconds
+Test Suite 'Animate3DTests' started at 2026-12-12 09:30:47.462.
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
+2026-12-12 09:30:47.464110+0000 HandyTools[37333:99864] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 09:30:47.464268+0000 HandyTools[37333:99864] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 09:30:47.484773+0000 HandyTools[37333:99864] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 09:30:47.485111+0000 HandyTools[37333:99864] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 09:30:58.329170+0000 HandyTools[37333:101336] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 09:30:58.428040+0000 HandyTools[37333:101336] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|zoomPulse|8.9 s of video in 33.0 s
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (40.985 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
+2026-12-12 09:31:41.968212+0000 HandyTools[37333:101344] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 09:31:41.970726+0000 HandyTools[37333:101344] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|crossfade|10.1 s of video in 23.7 s
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (37.197 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
+2026-12-12 09:32:13.456661+0000 HandyTools[37333:101318] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 09:32:13.484883+0000 HandyTools[37333:101318] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|dust|11.2 s of video in 33.5 s
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (41.158 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
+2026-12-12 09:32:49.724660+0000 HandyTools[37333:102196] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 09:32:49.729336+0000 HandyTools[37333:102196] [] (Fig) signalled err=-12900 at <>:2705
