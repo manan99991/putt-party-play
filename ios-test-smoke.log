@@ -1,15 +1,5 @@
 == smoke (results)
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' passed (227.481 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' passed (195.472 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' passed (180.829 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' passed (206.684 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' passed (184.946 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6]' passed (215.972 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' passed (194.957 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' passed (219.709 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' passed (21.249 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (58.105 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (39.984 seconds).
-	 Executed 11 tests, with 0 failures (0 unexpected) in 1745.389 (1745.440) seconds
-	 Executed 11 tests, with 0 failures (0 unexpected) in 1745.389 (1745.443) seconds
-	 Executed 11 tests, with 0 failures (0 unexpected) in 1745.389 (1745.445) seconds
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' passed (148.004 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 148.004 (148.026) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 148.004 (148.030) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 148.004 (148.034) seconds
