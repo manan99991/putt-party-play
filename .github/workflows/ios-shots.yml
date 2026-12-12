@@ -70,6 +70,24 @@ jobs:
           for p in camera microphone photos location contacts; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
           xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
           mkdir -p shots
+          # Free up space needs something to free (12 Dec: an empty library showed "Nothing to clean here"). Made-up pictures
+          # only — coloured cards and drawn screens, never a real photo: 24 phone screenshots and 6 photos saved twice.
+          python3 - <<'PY'
+          import os, random
+          from PIL import Image, ImageDraw
+          random.seed(7); os.makedirs("demo-media", exist_ok=True)
+          for i in range(24):
+              im = Image.new("RGB", (1179, 2556), (random.randint(10, 60),) * 3); d = ImageDraw.Draw(im)
+              for y in range(200, 2400, 180):
+                  d.rounded_rectangle([60, y, 1119, y + 140], 28, fill=tuple(random.randint(40, 230) for _ in range(3)))
+              ex = im.getexif(); ex[0x9286] = "Screenshot"
+              im.save(f"demo-media/Screenshot {i:02d}.png", exif=ex)
+          for i in range(6):
+              im = Image.new("RGB", (3024, 4032), tuple(random.randint(60, 220) for _ in range(3))); d = ImageDraw.Draw(im)
+              d.ellipse([600, 900, 2400, 2700], fill=tuple(random.randint(60, 220) for _ in range(3)))
+              for c in ("a", "b"): im.save(f"demo-media/IMG_{i:02d}{c}.jpg", quality=92)
+          PY
+          xcrun simctl addmedia "$UDID" demo-media/* || true
           # Routes: the dispatch input, else ios/.shots-routes (one per line, # for notes), else the standard set.
           ROUTES="${{ inputs.routes }}"
           [ -n "$ROUTES" ] || ROUTES="$(grep -v '^#' .shots-routes 2>/dev/null | tr '\n' ' ' | xargs)"
