@@ -236,6 +236,7 @@ enum PlanCheck {
         ("accident", "Car Accident Kit", ["car accident", "had a crash", "accident report", "other driver details"], "Walks you through a crash: the other driver's details, photos and a report."),
         ("billsplit", "Split the Bill", ["split the bill", "who owes what", "split a receipt", "divide the bill"], "Splits a receipt by who had what, tax and tip included."),
         ("parksign", "Can I Park Here?", ["can i park here", "parking sign", "street cleaning", "no parking"], "Reads a parking sign and says yes, no, or until when."),
+        ("terms", "What Am I Agreeing To?", ["terms of service", "privacy policy", "updated terms", "what am i agreeing to", "fine print", "explain this agreement"], "Explains terms, privacy policies and policy-update emails in plain words: what you're agreeing to and what it means for you."),
         ("subfinder", "Subscriptions", ["subscriptions", "what am i paying for", "cancel a subscription", "recurring charges"], "Finds every subscription on your statement and what it costs a year."),
         ("fixit", "Fix It", ["warning light", "error code", "how do i fix", "remove a stain", "my plant is dying", "no internet", "laundry symbol"], "Shows what a warning light, error code, stain or sick plant means and how to fix it."),
         ("findphone", "Find My Phone", ["find my phone", "lost my phone", "clap to find", "whistle to find", "ring my phone"], "Rings loudly when you clap or whistle, even on silent."),

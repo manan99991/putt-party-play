@@ -323,3 +323,9 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
 - **Keeping wip-next2 level with a ship commit (12 Dec):** fast-forwarding wip-next2 to the `Ship-Build=YES` commit re-ran the
   whole staging check on code already proven green, queued on the same Mac as the TestFlight run. Push that catch-up with a
   `[skip ci]` commit, or leave wip-next2 behind until the next real change.
+- What Am I Agreeing To? (12 Dec): explains terms, privacy policies and "we've updated our terms" emails in plain words. Rules
+  scanner on every phone + AI write-up (`AIEngine.generate`, cloud-first once PCC is on) answering in the phone's language. A
+  link is fetched only when the person gives one (or the email they shared links to the terms): one https request, nothing about
+  them sent. The last version checked per company is kept on the phone (Application Support/Terms) to show what changed.
+  **Never market or word it as legal advice** (Apple 1.4 / Play's misleading-claims policy): the page, the shared summary and the
+  listing all say "not legal advice — ask a lawyer or the company".
