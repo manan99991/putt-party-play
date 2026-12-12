@@ -1,40 +1,40 @@
-    t =    71.35s                     Checking existence of `"What would you like to do?" StaticText`
-    t =    76.64s             Terminate com.tenzy.toolkit:44626
-    t =    78.74s             Open com.tenzy.toolkit
-    t =    78.74s                 Launch com.tenzy.toolkit
-2026-12-12 21:10:36.499 xcodebuild[6032:23665] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-12 21:10:36.499 xcodebuild[6032:23665] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    83.26s                     Setting up automation session
-    t =    90.48s                     Wait for com.tenzy.toolkit to idle
-    t =    95.80s             Wait for com.tenzy.toolkit to become Running Foreground
-    t =    95.81s             Waiting 90.0s for "What would you like to do?" StaticText to exist
-    t =    96.88s                 Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
-    t =    96.89s                     Checking existence of `"What would you like to do?" StaticText`
-    t =    97.26s                     Capturing element debug description
-    t =    97.89s                 Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
-    t =    97.89s                     Checking existence of `"What would you like to do?" StaticText`
-    t =    98.00s                     Capturing element debug description
-    t =    98.84s                 Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
-    t =    98.84s                     Checking existence of `"What would you like to do?" StaticText`
-    t =   103.44s             Terminate com.tenzy.toolkit:44780
-    t =   108.46s Tear Down
-Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' passed (109.982 seconds).
-Test Suite 'MultiPhotoTests' failed at 2026-12-12 21:11:06.718.
-	 Executed 3 tests, with 1 failure (0 unexpected) in 272.695 (273.016) seconds
-Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-12 21:11:06.727.
-	 Executed 22 tests, with 1 failure (0 unexpected) in 1597.867 (1598.317) seconds
-Test Suite 'Selected tests' failed at 2026-12-12 21:11:06.728.
-	 Executed 22 tests, with 1 failure (0 unexpected) in 1597.867 (1598.319) seconds
-2026-12-12 21:12:04.757 xcodebuild[6032:23665] [MT] IDETestOperationsObserverDebug: 1697.817 elapsed -- Testing started completed.
-2026-12-12 21:12:04.757 xcodebuild[6032:23665] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-12 21:12:04.757 xcodebuild[6032:23665] [MT] IDETestOperationsObserverDebug: 1697.817 sec, +1697.817 sec -- end
-
-Test session results, code coverage, and logs:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
-
-Failing tests:
-	MultiPhotoTests.testEveryChoiceForSixPhotosOpensWithoutClosingTheApp()
-
-** TEST EXECUTE FAILED **
-
-Testing started
+    t =   119.64s         Checking existence of `"goal-doc" Button`
+    t =   120.04s Tap "goal-doc" Button
+    t =   120.04s     Wait for com.tenzy.toolkit to idle
+    t =   120.04s     Find the "goal-doc" Button
+    t =   120.26s     Check for interrupting elements affecting "goal-doc" Button
+    t =   120.41s     Synthesize event
+    t =   120.73s     Wait for com.tenzy.toolkit to idle
+    t =   124.16s Waiting 8.0s for Any (First Match) to exist
+    t =   125.17s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   125.18s         Checking existence of `Any (First Match)`
+    t =   125.78s Tap Any (First Match)
+    t =   125.78s     Wait for com.tenzy.toolkit to idle
+    t =   126.21s     Find the Any (First Match)
+    t =   126.69s     Check for interrupting elements affecting "guide-tool-scan" Button
+    t =   127.04s     Synthesize event
+    t =   127.50s     Wait for com.tenzy.toolkit to idle
+    t =   134.37s Checking existence of `Button (First Match)`
+    t =   134.40s Find the Button (First Match)
+    t =   134.47s Tap "BackButton" Button
+    t =   134.47s     Wait for com.tenzy.toolkit to idle
+    t =   134.48s     Find the "BackButton" Button
+    t =   134.51s     Check for interrupting elements affecting "BackButton" Button
+    t =   134.70s     Synthesize event
+    t =   135.02s     Wait for com.tenzy.toolkit to idle
+    t =   136.44s Checking existence of `Button (First Match)`
+    t =   136.53s Find the Button (First Match)
+    t =   136.64s Tap "BackButton" Button
+    t =   136.65s     Wait for com.tenzy.toolkit to idle
+    t =   136.65s     Find the "BackButton" Button
+    t =   136.74s     Check for interrupting elements affecting "BackButton" Button
+    t =   136.82s     Synthesize event
+    t =   137.14s     Wait for com.tenzy.toolkit to idle
+    t =   138.53s Tear Down
+Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' passed (140.256 seconds).
+Test Suite 'MultiPhotoTests' passed at 2026-12-12 21:22:58.862.
+	 Executed 1 test, with 0 failures (0 unexpected) in 140.256 (140.295) seconds
+Test Suite 'HandyToolsUITests.xctest' passed at 2026-12-12 21:22:58.870.
+	 Executed 1 test, with 0 failures (0 unexpected) in 140.256 (140.303) seconds
+Test Suite 'Selected tests' passed at 2026-12-12 21:22:58.870.
+	 Executed 1 test, with 0 failures (0 unexpected) in 140.256 (140.314) seconds

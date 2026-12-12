@@ -1,6 +1,1 @@
-passed: 21
-	 Executed 22 tests, with 1 failure (0 unexpected) in 1597.867 (1598.317) seconds
-	 Executed 22 tests, with 1 failure (0 unexpected) in 1597.867 (1598.319) seconds
-	 Executed 3 tests, with 1 failure (0 unexpected) in 272.695 (273.016) seconds
-<unknown>:0: error: -[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp] : Failed to terminate com.tenzy.toolkit:43164: Failed to terminate com.tenzy.toolkit:0
-Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' failed (123.193 seconds).
+passed: 1
