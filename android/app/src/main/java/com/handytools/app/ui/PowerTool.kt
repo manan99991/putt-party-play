@@ -184,6 +184,7 @@ fun toolTint(route: String): Color = when (route) {
     "storage" -> Color(0xFF059669)      // emerald
     "parked" -> Color(0xFF16A34A)       // green
     "findphone" -> Color(0xFF7C3AED)    // violet
+    "inventory" -> Color(0xFF0D9488)
     "parksign" -> Color(0xFFF59E0B)
     "subfinder" -> Color(0xFFDB2777)
     "billsplit" -> Color(0xFF0EA5E9)

@@ -41,7 +41,7 @@ object HomeShelves {
         // can't ring. Timers runs only while open, so it isn't offered either.
         // 29 Nov: the car moved here from Phone so Phone fits Shrink Videos and Shrink Photos on one screen (9 a tab).
         Shelf("day", "Everyday", "Medicines, your morning, bills, receipts, your car and old photos",
-            listOf("subfinder", "billsplit", "medreminder", "brief", "sorted", "receipts", "pricecheck", "wallet", "parked", "gpsdash", "memory")),
+            listOf("inventory", "subfinder", "billsplit", "medreminder", "brief", "sorted", "receipts", "pricecheck", "wallet", "parked", "gpsdash", "memory")),
         Shelf("phone", "Phone", "Find your phone, space, shrinking, battery, network and light",
             listOf("findphone", "cleanup", "shrinkvideos", "shrinkphotos", "storage", "myphone", "network", "instruments", "flashlight", "quick")),
     )
@@ -61,7 +61,7 @@ object HomeShelves {
         "wallet" to "Keep my cards",
         "cleanup" to "Free up space", "shrinkvideos" to "Shrink big videos", "shrinkphotos" to "Shrink big photos", "storage" to "See what's using space", "myphone" to "About my phone",
         "network" to "Test my internet", "instruments" to "Level and compass", "flashlight" to "Flashlight and SOS",
-        "quick" to "Quick buttons", "findphone" to "Find my phone", "parksign" to "Can I park here?", "subfinder" to "Find my subscriptions", "billsplit" to "Split a bill", "parked" to "Find my car", "gpsdash" to "Speedometer",
+        "quick" to "Quick buttons", "findphone" to "Find my phone", "inventory" to "List what I own", "parksign" to "Can I park here?", "subfinder" to "Find my subscriptions", "billsplit" to "Split a bill", "parked" to "Find my car", "gpsdash" to "Speedometer",
     )
 
     fun jobName(route: String): String? = jobNames[route]
