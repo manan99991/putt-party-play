@@ -27,6 +27,55 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.WbSunny
+import androidx.compose.material.icons.outlined.ViewInAr
+import androidx.compose.material.icons.outlined.ViewAgenda
+import androidx.compose.material.icons.outlined.VideoSettings
+import androidx.compose.material.icons.outlined.Transform
+import androidx.compose.material.icons.outlined.TouchApp
+import androidx.compose.material.icons.outlined.TableChart
+import androidx.compose.material.icons.outlined.Subscriptions
+import androidx.compose.material.icons.outlined.Storage
+import androidx.compose.material.icons.outlined.Speed
+import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.outlined.SentimentVerySatisfied
+import androidx.compose.material.icons.outlined.RequestQuote
+import androidx.compose.material.icons.outlined.Reorder
+import androidx.compose.material.icons.outlined.RecordVoiceOver
+import androidx.compose.material.icons.outlined.Receipt
+import androidx.compose.material.icons.outlined.QrCodeScanner
+import androidx.compose.material.icons.outlined.Psychology
+import androidx.compose.material.icons.outlined.PriceCheck
+import androidx.compose.material.icons.outlined.PictureAsPdf
+import androidx.compose.material.icons.outlined.PhotoSizeSelectLarge
+import androidx.compose.material.icons.outlined.PhonelinkRing
+import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.NetworkCheck
+import androidx.compose.material.icons.outlined.Nearby
+import androidx.compose.material.icons.outlined.MusicVideo
+import androidx.compose.material.icons.outlined.Movie
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.LocalParking
+import androidx.compose.material.icons.outlined.Inventory2
+import androidx.compose.material.icons.outlined.ImageSearch
+import androidx.compose.material.icons.outlined.Hearing
+import androidx.compose.material.icons.outlined.Gif
+import androidx.compose.material.icons.outlined.Gavel
+import androidx.compose.material.icons.outlined.FolderZip
+import androidx.compose.material.icons.outlined.FlashlightOn
+import androidx.compose.material.icons.outlined.FileOpen
+import androidx.compose.material.icons.outlined.FaceRetouchingOff
+import androidx.compose.material.icons.outlined.Explore
+import androidx.compose.material.icons.outlined.EditNote
+import androidx.compose.material.icons.outlined.DocumentScanner
+import androidx.compose.material.icons.outlined.CleaningServices
+import androidx.compose.material.icons.outlined.CenterFocusStrong
+import androidx.compose.material.icons.outlined.CarCrash
+import androidx.compose.material.icons.outlined.CallSplit
+import androidx.compose.material.icons.outlined.Build
+import androidx.compose.material.icons.outlined.Bedtime
+import androidx.compose.material.icons.outlined.AutoFixHigh
 import androidx.compose.material.icons.outlined.Alarm
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.CameraAlt
@@ -68,6 +117,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -152,8 +202,71 @@ private fun tabIcon(id: String): ImageVector = when (id) {
 }
 
 /** Icons for routes that aren't in the tool catalog (they open their own screens). */
+/** A tool's colour: the Home tab it lives in, so it matches its tile. */
+private fun routeTint(route: String, fallback: Color): Color =
+    HomeShelves.tabs(true).firstOrNull { route in it.tools }?.let { Color(HomeShelves.colors[it.id] ?: 0xFF7B5CFF) }
+        ?: if (fallback != Color.Unspecified) fallback else Color(0xFF7B5CFF)
+
+/** One icon set for every tile (12 Dec: Home mixed flat outlines, 3D pictures and a bare "P"). */
 private fun routeIcon(route: String): ImageVector? = when (route) {
+    "fixit" -> Icons.Outlined.Build
+    "parksign" -> Icons.Outlined.LocalParking
+    "docs" -> Icons.Outlined.DocumentScanner
+    "identify" -> Icons.Outlined.CenterFocusStrong
+    "procam" -> Icons.Outlined.CameraAlt
+    "codes" -> Icons.Outlined.QrCodeScanner
+    "scancsv" -> Icons.Outlined.TableChart
+    "colorvision" -> Icons.Outlined.Palette
+    "media" -> Icons.Outlined.AutoFixHigh
+    "scrubber" -> Icons.Outlined.FaceRetouchingOff
+    "animate" -> Icons.Outlined.ViewInAr
+    "gifmaker" -> Icons.Outlined.Gif
+    "beatreel" -> Icons.Outlined.MusicVideo
+    "trailer" -> Icons.Outlined.Movie
+    "funny" -> Icons.Outlined.SentimentVerySatisfied
+    "videofx" -> Icons.Outlined.AutoAwesome
+    "post" -> Icons.Outlined.Share
+    "pdfpages" -> Icons.Outlined.Reorder
+    "pdfconvert" -> Icons.Outlined.PictureAsPdf
+    "pdfprotect" -> Icons.Outlined.Lock
+    "zipmaker" -> Icons.Outlined.FolderZip
+    "fileviewer" -> Icons.Outlined.FileOpen
+    "converter" -> Icons.Outlined.Transform
+    "share" -> Icons.Outlined.Nearby
+    "stitch" -> Icons.Outlined.ViewAgenda
+    "voice" -> Icons.Outlined.Mic
+    "rest" -> Icons.Outlined.Bedtime
+    "hearing" -> Icons.Outlined.Hearing
+    "terms" -> Icons.Outlined.Gavel
+    "translate" -> Icons.Outlined.Translate
+    "lens" -> Icons.Outlined.RecordVoiceOver
+    "safety" -> Icons.Outlined.Shield
+    "texttools" -> Icons.Outlined.EditNote
+    "thinking" -> Icons.Outlined.Psychology
+    "inventory" -> Icons.Outlined.Inventory2
+    "subfinder" -> Icons.Outlined.Subscriptions
+    "billsplit" -> Icons.Outlined.CallSplit
+    "medreminder" -> Icons.Outlined.Medication
+    "brief" -> Icons.Outlined.WbSunny
+    "sorted" -> Icons.Outlined.ReceiptLong
+    "receipts" -> Icons.Outlined.Receipt
+    "pricecheck" -> Icons.Outlined.PriceCheck
     "wallet" -> Icons.Outlined.CreditCard
+    "parked" -> Icons.Outlined.DirectionsCar
+    "gpsdash" -> Icons.Outlined.Speed
+    "memory" -> Icons.Outlined.ImageSearch
+    "accident" -> Icons.Outlined.CarCrash
+    "findphone" -> Icons.Outlined.PhonelinkRing
+    "cleanup" -> Icons.Outlined.CleaningServices
+    "shrinkvideos" -> Icons.Outlined.VideoSettings
+    "shrinkphotos" -> Icons.Outlined.PhotoSizeSelectLarge
+    "storage" -> Icons.Outlined.Storage
+    "myphone" -> Icons.Outlined.PhoneAndroid
+    "network" -> Icons.Outlined.NetworkCheck
+    "instruments" -> Icons.Outlined.Explore
+    "flashlight" -> Icons.Outlined.FlashlightOn
+    "quick" -> Icons.Outlined.TouchApp
+    "invoice" -> Icons.Outlined.RequestQuote
     "alarm" -> Icons.Outlined.Alarm
     "timer" -> Icons.Outlined.Timer
     else -> ALL_TOOLS.firstOrNull { it.route == route }?.vicon
@@ -304,7 +417,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                 tiles.chunked(3).forEach { r ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
                         r.forEach { (tag, title, route) ->
-                            JobTile(tag, title, route, h, Modifier.weight(1f)) {
+                            JobTile(tag, title, route, h, Color(HomeShelves.colors[shelf.id] ?: 0xFF7B5CFF), Modifier.weight(1f)) {
                                 if (route.isEmpty()) askForMore(ctx) else onOpen(route)
                             }
                         }
@@ -399,18 +512,19 @@ private fun TabChip(s: HomeShelves.Shelf, selected: Boolean, modifier: Modifier,
 }
 
 @Composable
-private fun JobTile(tag: String, title: String, route: String, height: Dp, modifier: Modifier, onClick: () -> Unit) {
-    val iconRes = if (route.isEmpty()) 0 else themedIconRes(route).let { if (it != 0) it else ALL_TOOLS.firstOrNull { t -> t.route == route }?.iconRes ?: 0 }
+private fun JobTile(tag: String, title: String, route: String, height: Dp, tint: Color, modifier: Modifier, onClick: () -> Unit) {
+    // 12 Dec (Manan's phone): tiles were mostly empty with a small, mixed-style icon. Now every tile has the same badge —
+    // the tab's colour with a white icon — on a soft wash of that colour, with the job's name underneath.
+    val icon = if (route.isEmpty()) Icons.Outlined.Lightbulb else routeIcon(route) ?: Icons.Outlined.AutoAwesome
     Column(
-        modifier.height(height).clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surface)
-            .border(1.dp, Handy.palette.border, RoundedCornerShape(16.dp))
+        modifier.height(height).clip(RoundedCornerShape(18.dp))
+            .background(Brush.verticalGradient(listOf(tint.copy(alpha = 0.22f), MaterialTheme.colorScheme.surface)))
+            .border(1.dp, tint.copy(alpha = 0.35f), RoundedCornerShape(18.dp))
             .clickable(onClick = onClick).testTag(tag).semantics { contentDescription = I18n.t(title) }.padding(10.dp),
         verticalArrangement = Arrangement.SpaceBetween,
     ) {
-        when {
-            route.isEmpty() -> Icon(Icons.Outlined.Lightbulb, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(28.dp))
-            iconRes != 0 -> Image(painterResource(iconRes), null, Modifier.size(30.dp))
-            else -> Icon(routeIcon(route) ?: Icons.Outlined.AutoAwesome, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(28.dp))
+        Box(Modifier.size(if (height < 96.dp) 36.dp else 44.dp).clip(RoundedCornerShape(12.dp)).background(tint), contentAlignment = Alignment.Center) {
+            Icon(icon, null, tint = Color.White, modifier = Modifier.size(if (height < 96.dp) 20.dp else 24.dp))
         }
         Text(I18n.t(title), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, lineHeight = 16.sp, maxLines = 2,
             overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurface)
@@ -454,9 +568,10 @@ private fun ResultRow(t: HTool, onClick: () -> Unit) {
         Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick).padding(vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        val icon = themedIconRes(t.route).let { if (it != 0) it else t.iconRes }
-        if (icon != 0) Image(painterResource(icon), null, Modifier.size(36.dp))
-        else Icon(t.vicon ?: Icons.Outlined.AutoAwesome, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(30.dp))
+        // The same badge as Home's tiles, so a tool looks the same wherever it's listed.
+        Box(Modifier.size(38.dp).clip(RoundedCornerShape(11.dp)).background(routeTint(t.route, t.tint)), contentAlignment = Alignment.Center) {
+            Icon(routeIcon(t.route) ?: t.vicon ?: Icons.Outlined.AutoAwesome, null, tint = Color.White, modifier = Modifier.size(22.dp))
+        }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(I18n.t(HomeShelves.jobName(t.route) ?: t.name), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
