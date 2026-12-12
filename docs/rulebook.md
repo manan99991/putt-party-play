@@ -315,3 +315,6 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
 - Cloud AI (12 Dec): every text AI call goes through AIEngine.bestSessions / AIEngine.generate / AIEngine.run. Never create
   a LanguageModelSession directly for text; photo reading (Attachment) and the permissive scam reader stay on the phone.
   Wording that promises "on your phone" for AI answers switches on AIEngine.cloudOn.
+- **Keeping wip-next2 level with a ship commit (12 Dec):** fast-forwarding wip-next2 to the `Ship-Build=YES` commit re-ran the
+  whole staging check on code already proven green, queued on the same Mac as the TestFlight run. Push that catch-up with a
+  `[skip ci]` commit, or leave wip-next2 behind until the next real change.
