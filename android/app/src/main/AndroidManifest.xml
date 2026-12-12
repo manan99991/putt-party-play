@@ -105,6 +105,13 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="tenzy" android:host="import" />
             </intent-filter>
+            <!-- A reply to "Ask for details": the web page hands the answers to the app as tenzy://details?d=... -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="tenzy" android:host="details" />
+            </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />

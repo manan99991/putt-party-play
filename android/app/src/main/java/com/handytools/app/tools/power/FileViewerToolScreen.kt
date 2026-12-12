@@ -133,7 +133,7 @@ fun FileViewerToolScreen(initialUri: Uri? = null) {
                 FileViewer.Kind.VIDEO -> VideoRenderer(u, m)
                 FileViewer.Kind.EBOOK -> EbookRenderer(u)
                 FileViewer.Kind.DOC -> DocRenderer(u)
-                FileViewer.Kind.BINARY -> BinaryRenderer(u)
+                FileViewer.Kind.BINARY -> BinaryRenderer(u, m.name)
             }
         }
     }
@@ -609,11 +609,27 @@ private fun VideoRenderer(uri: Uri, m: FileViewer.Meta) {
     val ctx = LocalContext.current
     var frame by remember(uri) { mutableStateOf<Bitmap?>(null) }
     var meta by remember(uri) { mutableStateOf<List<Pair<String, String>>>(emptyList()) }
+    var tried by remember(uri) { mutableStateOf(false) }
     LaunchedEffect(uri) {
-        frame = withContext(Dispatchers.IO) { FileViewer.videoFrame(ctx, uri) }
-        meta = withContext(Dispatchers.IO) { FileViewer.mediaMeta(ctx, uri) }
+        frame = withContext(Dispatchers.IO) { runCatching { FileViewer.videoFrame(ctx, uri) }.getOrNull() }
+        meta = withContext(Dispatchers.IO) { runCatching { FileViewer.mediaMeta(ctx, uri) }.getOrDefault(emptyList()) }
+        tried = true
     }
     val f = frame
+    if (tried && f == null && meta.isEmpty()) {
+        // DVD VOB, old WMV, Flash, RealVideo…: this phone's video decoders can't read it. Say so kindly, offer another
+        // app (VLC and others play almost anything), and let the person ask us to support it.
+        HCard(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(com.handytools.app.I18n.t("This phone can't play this kind of video yet"), style = MaterialTheme.typography.titleMedium)
+                Text(com.handytools.app.I18n.t("Old formats like DVD (VOB), WMV, Flash and RealVideo need a different player. Try opening it with another app, like VLC, or ask us to add it."),
+                    style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                HPrimaryButton("Open with another app", icon = Icons.Outlined.OpenInNew) { openExternally(ctx, uri, m.mime) }
+                AskForType(m.name)
+            }
+        }
+        return
+    }
     Box(Modifier.fillMaxWidth().height(320.dp).clip(RoundedCornerShape(12.dp)).background(HandyColors.SurfaceDark), contentAlignment = Alignment.Center) {
         if (f != null) Image(f.asImageBitmap(), "Video still", Modifier.fillMaxWidth())
         Icon(Icons.Outlined.PlayArrow, "Play", Modifier.size(56.dp), tint = androidx.compose.ui.graphics.Color.White)
@@ -661,7 +677,7 @@ private fun DocRenderer(uri: Uri) {
 }
 
 @Composable
-private fun BinaryRenderer(uri: Uri) {
+private fun BinaryRenderer(uri: Uri, name: String) {
     val ctx = LocalContext.current
     var showStrings by remember(uri) { mutableStateOf(false) }
     var hex by remember(uri) { mutableStateOf<String?>(null) }
@@ -686,6 +702,8 @@ private fun BinaryRenderer(uri: Uri) {
         else MonoPanel(if (s.isEmpty()) "(no printable strings found)" else s.joinToString("\n"))
     }
     Spacer(Modifier.height(10.dp))
+    AskForType(name)
+    Spacer(Modifier.height(10.dp))
     val hh = hashes
     if (hh == null) {
         HSecondaryButton(if (computing) "Computing…" else "Compute checksums", enabled = !computing) {
@@ -704,5 +722,19 @@ private fun kv(label: String, value: String) {
     Column(Modifier.padding(vertical = 4.dp)) {
         Text(label, style = MaterialTheme.typography.labelSmall, color = Handy.palette.textSecondary)
         Text(value, style = MaterialTheme.typography.bodySmall, fontFamily = if (label.contains("SHA") || label.contains("MD5")) FontFamily.Monospace else FontFamily.Default, color = MaterialTheme.colorScheme.onSurface)
+    }
+}
+
+
+/** "Not yet, tell us": a thankful one-tap email asking us to support this kind of file. */
+@Composable
+private fun AskForType(name: String) {
+    val ctx = LocalContext.current
+    val ext = name.substringAfterLast('.', "").lowercase().take(8)
+    Text(com.handytools.app.I18n.t("Thank you for trying Tenzy with this file. Tell us and we'll look at adding it in a coming update."),
+        style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+    HSecondaryButton("Ask us to support this file type") {
+        val subject = "Please support " + (if (ext.isEmpty()) "this file type" else ".$ext files") + " in Tenzy"
+        runCatching { ctx.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + com.handytools.app.ui.SUPPORT_EMAIL + "?subject=" + Uri.encode(subject))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
     }
 }

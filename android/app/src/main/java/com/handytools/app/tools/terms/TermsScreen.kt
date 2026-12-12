@@ -100,12 +100,12 @@ fun TermsScreen() {
         busy = true; stage = "Reading the screenshots…"
         scope.launch {
             val all = withContext(Dispatchers.IO) {
-                uris.joinToString("\n") { u ->
-                    runCatching {
-                        val bmp = ctx.contentResolver.openInputStream(u)?.use { BitmapFactory.decodeStream(it) } ?: return@runCatching ""
-                        TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(InputImage.fromBitmap(bmp, 0)).await().text
-                    }.getOrDefault("")
-                }.trim()
+                val parts = ArrayList<String>()
+                for (u in uris) {
+                    val bmp = runCatching { ctx.contentResolver.openInputStream(u)?.use { BitmapFactory.decodeStream(it) } }.getOrNull() ?: continue
+                    parts += runCatching { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(InputImage.fromBitmap(bmp, 0)).await().text }.getOrDefault("")
+                }
+                parts.joinToString("\n").trim()
             }
             text = all
             if (all.isEmpty()) { busy = false; note = "No words found in those screenshots. Try a sharper one." } else explain()
