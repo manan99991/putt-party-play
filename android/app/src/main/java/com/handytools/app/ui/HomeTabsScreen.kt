@@ -27,6 +27,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.PlayCircle
+import androidx.compose.runtime.collectAsState
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.outlined.EmojiEmotions
 import androidx.compose.material.icons.outlined.Dashboard
 import androidx.compose.material.icons.outlined.WbSunny
@@ -300,8 +304,18 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
 
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = HandyTokens.Gutter)) {
         Spacer(Modifier.height(HandyTokens.Space8))
-        Text(I18n.t(greeting()), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onBackground)
+        // Tenzy's mark and name, then the greeting (the Figma design, 12 Dec).
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(30.dp).clip(RoundedCornerShape(9.dp)).background(Brush.linearGradient(listOf(Color(0xFFD2FF3A), Color(0xFF7B5CFF)))),
+                contentAlignment = Alignment.Center) { Icon(Icons.Outlined.AutoAwesome, null, tint = Color(0xFF14112B), modifier = Modifier.size(18.dp)) }
+            Spacer(Modifier.width(8.dp))
+            Column {
+                Text("Tenzy", fontWeight = FontWeight.Bold, fontSize = 17.sp, color = MaterialTheme.colorScheme.onBackground, lineHeight = 18.sp)
+                Text(I18n.t("The Everything App"), fontSize = 11.sp, color = Handy.palette.textSecondary, lineHeight = 12.sp)
+            }
+        }
+        Spacer(Modifier.height(HandyTokens.Space8))
+        Text(I18n.t(greeting()), fontSize = 26.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground, maxLines = 1)
         Spacer(Modifier.height(HandyTokens.Space8))
         // The ask box (the iPhone's): type or say what you want — the tools that do it show below, "Build it for me"
         // makes a tool of the whole sentence, and "remind me…" is set right here in one tap.
@@ -317,9 +331,10 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
         val voice = remember { AskDictation(ctx) { words -> query = words } }
         DisposableEffect(Unit) { onDispose { voice.stop() } }
         val mic = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> if (ok) { query = ""; voice.start() } }
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         TextField(
             value = query, onValueChange = { query = it },
-            placeholder = { Text(I18n.t("What do you want to do?"), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            placeholder = { Text(I18n.t("Say or type what you need…"), maxLines = 1, overflow = TextOverflow.Ellipsis) },
             leadingIcon = { Icon(Icons.Outlined.Search, null, tint = Handy.palette.textSecondary) },
             trailingIcon = {
                 when {
@@ -336,8 +351,14 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                 focusedContainerColor = MaterialTheme.colorScheme.surface, unfocusedContainerColor = MaterialTheme.colorScheme.surface,
                 focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent,
             ),
-            modifier = Modifier.fillMaxWidth().testTag("home-search"),
+            modifier = Modifier.weight(1f).testTag("home-search"),
         )
+            // The camera, one tap: take a photo or video, then the tools that fit it.
+            Box(Modifier.size(52.dp).clip(CircleShape).background(Color(0xFF7B5CFF)).clickable { onOpen("procam") }.testTag("home-camera"),
+                contentAlignment = Alignment.Center) { Icon(Icons.Outlined.CameraAlt, I18n.t("Camera"), tint = Color.White) }
+        }
+        if (query.isEmpty()) Text(I18n.t("Fix a problem, find a photo, explain a bill, remind me…"), fontSize = 12.sp, color = Handy.palette.textSecondary,
+            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 16.dp, top = 6.dp))
         Spacer(Modifier.height(HandyTokens.Space12))
 
         reminderSet?.let { r -> ReminderSetCard(r) { reminderSet = null }; Spacer(Modifier.height(HandyTokens.Space12)) }
@@ -368,67 +389,63 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
             return@Column
         }
 
-        cards.forEach { c ->
-            ForYouCard(c, onAct = { onOpen(c.route) }, onNotNow = {
-                // An autorun offer, put off, is never offered again (as on the iPhone).
-                if (c.kind == "autorun") com.handytools.app.tools.autoruns.SmartRuns.Kind.of(c.id.removePrefix("autorun-"))?.let { com.handytools.app.tools.autoruns.Autoruns.hide(ctx, it) }
-                else ForYouAndroid.notNow(ctx, c)
-                cards = cards - c
-            })
-            Spacer(Modifier.height(HandyTokens.Space12))
-        }
-
-        // "All helpers · See all ›" (the iPhone's): every helper on one searchable page.
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(I18n.t("All helpers"), Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, color = Handy.palette.textSecondary, maxLines = 1)
-            Row(Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = onSeeAll).heightIn(min = 32.dp).padding(horizontal = 6.dp).testTag("home-browse"),
-                verticalAlignment = Alignment.CenterVertically) {
-                Text(I18n.t("See all"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary, maxLines = 1)
-                Icon(Icons.Outlined.ChevronRight, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
+        // ── The design from Figma (12 Dec, Manan: "looks perfect"): what you have, today, the most loved, then the rest.
+        val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> if (u != null) { HomeHandoff.give(u, ctx.contentResolver.getType(u)); onOpen("have") } }
+        val pickFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u -> if (u != null) { HomeHandoff.give(u, ctx.contentResolver.getType(u)); onOpen("have") } }
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
+            HomeSection("Start with what you have")
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                HaveTile("Photo", Icons.Outlined.Image, Color(0xFFD9F99D), Color(0xFF3F6212), Modifier.weight(1f)) { pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+                HaveTile("Video", Icons.Outlined.PlayCircle, Color(0xFFDDD6FE), Color(0xFF5B21B6), Modifier.weight(1f)) { pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)) }
+                HaveTile("PDF", Icons.Outlined.PictureAsPdf, Color(0xFFFECACA), Color(0xFFB91C1C), Modifier.weight(1f)) { pickFile.launch(arrayOf("application/pdf")) }
+                HaveTile("Audio", Icons.Outlined.GraphicEq, Color(0xFFBFDBFE), Color(0xFF1D4ED8), Modifier.weight(1f)) { pickFile.launch(arrayOf("audio/*")) }
+                HaveTile("File", Icons.Outlined.Folder, Color(0xFFFDE68A), Color(0xFFB45309), Modifier.weight(1f)) { pickFile.launch(arrayOf("*/*")) }
             }
-        }
-        Spacer(Modifier.height(HandyTokens.Space4))
-        // Every tab on screen at once, four across: an icon in its own colour above a one-word name.
-        val rows = tabs.chunked(4)
-        rows.forEach { row ->
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HandyTokens.Space8)) {
-                row.forEach { s ->
-                    TabChip(s, selected = s.id == tabId, modifier = Modifier.weight(1f)) {
-                        tabId = s.id; prefs.edit().putString(HomeShelves.TAB_KEY, s.id).apply()
-                    }
+
+            if (cards.isNotEmpty()) {
+                HomeSection("Today for you")
+                cards.forEach { c ->
+                    ForYouCard(c, onAct = { onOpen(c.route) }, onNotNow = {
+                        // An autorun offer, put off, is never offered again (as on the iPhone).
+                        if (c.kind == "autorun") com.handytools.app.tools.autoruns.SmartRuns.Kind.of(c.id.removePrefix("autorun-"))?.let { com.handytools.app.tools.autoruns.Autoruns.hide(ctx, it) }
+                        else ForYouAndroid.notNow(ctx, c)
+                        cards = cards - c
+                    })
                 }
-                repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
+            }
+
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(I18n.t("Most loved"), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onBackground, maxLines = 1)
+                Row(Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = onSeeAll).heightIn(min = 40.dp).padding(horizontal = 6.dp).testTag("home-browse"),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    Text(I18n.t("All helpers"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary, maxLines = 1)
+                    Icon(Icons.Outlined.ChevronRight, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
+                }
+            }
+            val premium by com.handytools.app.HandyApp.instance.billing.isPremium.collectAsState()
+            HomeShelves.mostLoved.chunked(3).forEach { row ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    row.forEach { m ->
+                        LovedTile(m, locked = !premium && ToolGate.isPro(m.route), modifier = Modifier.weight(1f)) { onOpen(m.route) }
+                    }
+                    repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+                }
+            }
+
+            // Working quietly: what's switched on, one tap to see it all in My stuff.
+            val on = remember { MyStuffCounts.now(ctx).on }
+            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surface.copy(alpha = 0.7f))
+                .border(1.dp, Handy.palette.border, RoundedCornerShape(16.dp)).clickable { onOpen("mystuff") }
+                .heightIn(min = 48.dp).padding(horizontal = 12.dp).testTag("home-quietly"), verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Outlined.AutoAwesome, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(I18n.t("Working quietly for you"), Modifier.weight(1f), fontWeight = FontWeight.SemiBold, fontSize = 14.sp, maxLines = 1,
+                    color = MaterialTheme.colorScheme.onBackground)
+                Text(if (on == 0) I18n.t("Off") else if (on == 1) I18n.t("1 on") else "$on " + I18n.t("on"), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
+                Icon(Icons.Outlined.ChevronRight, null, tint = Handy.palette.textSecondary)
             }
             Spacer(Modifier.height(HandyTokens.Space8))
-        }
-        // The tab's one-line description is read out with the tab (as on the iPhone), so its tools sit higher.
-        val shelf = tabs.first { it.id == tabId }
-
-        // The tab's tools as tiles, three across, sized so the whole tab fits what's left of the screen.
-        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
-            val tiles: List<Triple<String, String, String>> = if (shelf.id == "business")
-                HomeShelves.businessJobs.map { Triple("home-job-${it.id}", it.title, it.route) } + Triple("home-job-ask", "What else would help?", "")
-            else shelf.tools.map { Triple("home-tool-$it", HomeShelves.jobName(it) ?: it, it) }
-            val rowsN = (tiles.size + 2) / 3
-            val gap = HandyTokens.Space8
-            val fit = (maxHeight - gap * (rowsN - 1).coerceAtLeast(0)) / rowsN.coerceAtLeast(1)
-            val h = fit.coerceIn(76.dp, 136.dp)
-            val scroll = h * rowsN + gap * (rowsN - 1) > maxHeight
-            Column(
-                if (scroll) Modifier.fillMaxSize().verticalScroll(rememberScrollState()) else Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(gap),
-            ) {
-                tiles.chunked(3).forEach { r ->
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
-                        r.forEach { (tag, title, route) ->
-                            JobTile(tag, title, route, h, Color(HomeShelves.colors[shelf.id] ?: 0xFF7B5CFF), Modifier.weight(1f)) {
-                                if (route.isEmpty()) askForMore(ctx) else onOpen(route)
-                            }
-                        }
-                        repeat(3 - r.size) { Spacer(Modifier.weight(1f)) }
-                    }
-                }
-            }
         }
     }
 }
@@ -446,9 +463,10 @@ fun AllHelpersScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
         androidx.compose.material3.TextButton(onBack) { Text(I18n.t("‹ Back")) }
         Text(I18n.t("All helpers"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
         Spacer(Modifier.height(HandyTokens.Space8))
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         TextField(
             value = query, onValueChange = { query = it },
-            placeholder = { Text(I18n.t("What do you want to do?"), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            placeholder = { Text(I18n.t("Say or type what you need…"), maxLines = 1, overflow = TextOverflow.Ellipsis) },
             leadingIcon = { Icon(Icons.Outlined.Search, null, tint = Handy.palette.textSecondary) },
             trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Outlined.Close, I18n.t("Clear")) } },
             singleLine = true, shape = RoundedCornerShape(50),
@@ -604,5 +622,57 @@ fun BusinessSwitchRow() {
                 style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
         androidx.compose.material3.Switch(checked = on, onCheckedChange = { on = it; HomeShelves.setBusiness(ctx, it) })
+    }
+}
+
+
+/** A picked file waiting for "What would you like to do?" (Home › Start with what you have). */
+object HomeHandoff {
+    var uri: android.net.Uri? = null
+    var mime: String? = null
+    fun give(u: android.net.Uri, m: String?) { uri = u; mime = m }
+}
+
+@Composable
+private fun HomeSection(title: String) {
+    Text(I18n.t(title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground, maxLines = 1)
+}
+
+/** One of the five "Start with what you have" tiles: a soft pastel square, its icon and a one-word name. */
+@Composable
+private fun HaveTile(label: String, icon: ImageVector, bg: Color, ink: Color, modifier: Modifier, onClick: () -> Unit) {
+    Column(modifier.height(72.dp).clip(RoundedCornerShape(16.dp)).background(bg).clickable(onClick = onClick)
+        .testTag("home-have-${label.lowercase()}").semantics { contentDescription = I18n.t(label) },
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+        Icon(icon, null, tint = ink, modifier = Modifier.size(26.dp))
+        Spacer(Modifier.height(4.dp))
+        Text(I18n.t(label), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = ink, maxLines = 1)
+    }
+}
+
+/** A "Most loved" tile: a big colourful badge, the job in plain words, a one-line hint, and a lock for Pro. */
+@Composable
+private fun LovedTile(m: HomeShelves.Loved, locked: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val tint = Color(m.color)
+    Column(modifier.height(132.dp).clip(RoundedCornerShape(18.dp))
+        .background(Brush.verticalGradient(listOf(tint.copy(alpha = 0.28f), MaterialTheme.colorScheme.surface)))
+        .border(1.dp, tint.copy(alpha = 0.4f), RoundedCornerShape(18.dp)).clickable(onClick = onClick)
+        .testTag("home-loved-${m.route}").semantics { contentDescription = I18n.t(m.title) }.padding(10.dp),
+        verticalArrangement = Arrangement.SpaceBetween) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+            Box(Modifier.size(44.dp).clip(RoundedCornerShape(13.dp)).background(Brush.linearGradient(listOf(tint, tint.copy(alpha = 0.7f)))),
+                contentAlignment = Alignment.Center) { Icon(routeIcon(m.route) ?: Icons.Outlined.AutoAwesome, null, tint = Color.White, modifier = Modifier.size(24.dp)) }
+            Spacer(Modifier.weight(1f))
+            if (locked) Row(Modifier.clip(RoundedCornerShape(50)).background(Color.Black.copy(alpha = 0.35f)).padding(horizontal = 6.dp, vertical = 2.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Outlined.Lock, null, tint = Color.White, modifier = Modifier.size(10.dp))
+                Spacer(Modifier.width(2.dp)); Text("Pro", fontSize = 10.sp, color = Color.White, fontWeight = FontWeight.SemiBold)
+            }
+        }
+        Column {
+            Text(I18n.t(m.title), fontSize = 13.sp, fontWeight = FontWeight.Bold, lineHeight = 15.sp, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                color = MaterialTheme.colorScheme.onSurface)
+            Text(I18n.t(m.hint), fontSize = 10.sp, lineHeight = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, color = Handy.palette.textSecondary)
+        }
     }
 }

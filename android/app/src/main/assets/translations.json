@@ -31448,5 +31448,165 @@
   "ja": "あなたのミーム",
   "pt": "O seu meme",
   "zh": "你的表情包"
+ },
+ "Clap to find your phone": {
+  "de": "Klatschen, um dein Handy zu finden",
+  "es": "Aplaude para encontrar tu teléfono",
+  "fr": "Tape des mains pour trouver ton téléphone",
+  "hi": "ताली बजाकर फ़ोन ढूँढें",
+  "it": "Batti le mani per trovare il telefono",
+  "ja": "手をたたいて電話を探す",
+  "pt": "Bata palmas para achar o celular",
+  "zh": "拍手找手机"
+ },
+ "Fix a problem": {
+  "de": "Ein Problem beheben",
+  "es": "Arreglar un problema",
+  "fr": "Régler un problème",
+  "hi": "समस्या ठीक करें",
+  "it": "Risolvi un problema",
+  "ja": "問題を直す",
+  "pt": "Resolver um problema",
+  "zh": "解决问题"
+ },
+ "Start with what you have": {
+  "de": "Fang mit dem an, was du hast",
+  "es": "Empieza con lo que tienes",
+  "fr": "Partez de ce que vous avez",
+  "hi": "जो आपके पास है उससे शुरू करें",
+  "it": "Parti da quello che hai",
+  "ja": "手元のものから始める",
+  "pt": "Comece com o que tem",
+  "zh": "从手头的东西开始"
+ },
+ "Working quietly for you": {
+  "de": "Arbeitet still für dich",
+  "es": "Trabajando en silencio para ti",
+  "fr": "Travaille discrètement pour toi",
+  "hi": "चुपचाप आपके लिए काम कर रहा है",
+  "it": "Lavora in silenzio per te",
+  "ja": "そっと働いています",
+  "pt": "Trabalhando em silêncio por você",
+  "zh": "默默为你工作"
+ },
+ "1 on": {
+  "de": "1 an",
+  "es": "1 activo",
+  "fr": "1 activé",
+  "hi": "1 चालू",
+  "it": "1 attivo",
+  "ja": "1件オン",
+  "pt": "1 ativo",
+  "zh": "已开 1 项"
+ },
+ "on": {
+  "de": "an",
+  "es": "activos",
+  "fr": "activés",
+  "hi": "चालू",
+  "it": "attivi",
+  "ja": "件オン",
+  "pt": "ativos",
+  "zh": "项已开"
+ },
+ "Duplicates, screenshots, big videos": {
+  "de": "Doppelte, Screenshots, große Videos",
+  "es": "Duplicados, capturas, vídeos grandes",
+  "fr": "Doublons, captures, grosses vidéos",
+  "hi": "डुप्लिकेट, स्क्रीनशॉट, बड़े वीडियो",
+  "it": "Duplicati, screenshot, video pesanti",
+  "ja": "重複・スクショ・大きな動画",
+  "pt": "Duplicados, capturas, vídeos grandes",
+  "zh": "重复照片、截图、大视频"
+ },
+ "Even on silent": {
+  "de": "Auch im Lautlos-Modus",
+  "es": "Incluso en silencio",
+  "fr": "Même en silencieux",
+  "hi": "साइलेंट पर भी",
+  "it": "Anche in silenzioso",
+  "ja": "マナーモードでも",
+  "pt": "Mesmo em silêncio",
+  "zh": "静音也能响"
+ },
+ "Fix a problem, find a photo, explain a bill, remind me…": {
+  "de": "Problem lösen, Foto finden, Rechnung erklären, erinnern…",
+  "es": "Arreglar algo, buscar una foto, explicar una factura, recordarme…",
+  "fr": "Réparer, trouver une photo, expliquer une facture, me rappeler…",
+  "hi": "समस्या ठीक करें, फ़ोटो ढूँढें, बिल समझें, याद दिलाएँ…",
+  "it": "Risolvi un problema, trova una foto, spiega una bolletta, ricordami…",
+  "ja": "問題を解決、写真を探す、請求書を説明、リマインド…",
+  "pt": "Resolver um problema, encontrar uma foto, explicar uma conta, lembrar-me…",
+  "zh": "解决问题、找照片、解释账单、提醒我…"
+ },
+ "Funny faces, backgrounds, music": {
+  "de": "Lustige Gesichter, Hintergründe, Musik",
+  "es": "Caras graciosas, fondos, música",
+  "fr": "Visages drôles, fonds, musique",
+  "hi": "मज़ेदार चेहरे, बैकग्राउंड, संगीत",
+  "it": "Facce buffe, sfondi, musica",
+  "ja": "おもしろ顔・背景・音楽",
+  "pt": "Caras engraçadas, fundos, música",
+  "zh": "搞怪脸、背景、音乐"
+ },
+ "Photo of it → the fix": {
+  "de": "Foto davon → die Lösung",
+  "es": "Una foto → la solución",
+  "fr": "Une photo → la solution",
+  "hi": "उसकी फ़ोटो → हल",
+  "it": "Una foto → la soluzione",
+  "ja": "写真を撮る→直し方",
+  "pt": "Uma foto → a solução",
+  "zh": "拍一张 → 解决办法"
+ },
+ "Photos into one picture": {
+  "de": "Fotos in einem Bild",
+  "es": "Fotos en una sola imagen",
+  "fr": "Des photos en une image",
+  "hi": "कई फ़ोटो एक तस्वीर में",
+  "it": "Foto in un'unica immagine",
+  "ja": "写真を1枚にまとめる",
+  "pt": "Fotos numa só imagem",
+  "zh": "多张照片拼成一张"
+ },
+ "Say or type what you need…": {
+  "de": "Sag oder tippe, was du brauchst…",
+  "es": "Di o escribe lo que necesitas…",
+  "fr": "Dites ou tapez ce qu'il vous faut…",
+  "hi": "जो चाहिए बोलें या लिखें…",
+  "it": "Di' o scrivi cosa ti serve…",
+  "ja": "やりたいことを話すか入力…",
+  "pt": "Diga ou escreva o que precisa…",
+  "zh": "说出或输入你的需要…"
+ },
+ "Spot fake links and messages": {
+  "de": "Gefälschte Links und Nachrichten erkennen",
+  "es": "Detecta enlaces y mensajes falsos",
+  "fr": "Repérer les faux liens et messages",
+  "hi": "नकली लिंक और मैसेज पहचानें",
+  "it": "Scopri link e messaggi falsi",
+  "ja": "偽のリンクやメッセージを見抜く",
+  "pt": "Detete links e mensagens falsos",
+  "zh": "识别虚假链接和消息"
+ },
+ "The Everything App": {
+  "de": "Die Alles-App",
+  "es": "La app para todo",
+  "fr": "L'appli pour tout",
+  "hi": "सब कुछ करने वाला ऐप",
+  "it": "L'app per tutto",
+  "ja": "なんでもアプリ",
+  "pt": "A app para tudo",
+  "zh": "万能应用"
+ },
+ "Today for you": {
+  "de": "Heute für dich",
+  "es": "Hoy para ti",
+  "fr": "Aujourd'hui pour vous",
+  "hi": "आज आपके लिए",
+  "it": "Oggi per te",
+  "ja": "今日のおすすめ",
+  "pt": "Hoje para si",
+  "zh": "今日为你"
  }
 }

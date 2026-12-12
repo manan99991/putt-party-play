@@ -440,7 +440,7 @@ fun HomeScreen(onOpen: (String) -> Unit) {
           Box(Modifier.weight(1f).fillMaxWidth()) {
             when (tab) {
                 // Home (23 Nov, same design as the iPhone): For you, every tab on screen, tiles named for the job.
-                0 -> HomeTabsScreen(onOpen = onOpen, onBuild = { said -> com.handytools.app.tools.builder.BuilderHandoff.ask = said; onOpen("builder") }, onSeeAll = { tab = 3 })
+                0 -> HomeTabsScreen(onOpen = { r -> if (r == "mystuff") tab = 1 else onOpen(r) }, onBuild = { said -> com.handytools.app.tools.builder.BuilderHandoff.ask = said; onOpen("builder") }, onSeeAll = { tab = 3 })
                 // Test report TZ-05: Back on Build or Settings goes Home first, instead of leaving the app.
                 // (Registered before the screen, so the screen's own Back — closing a sheet — still wins.)
                 // My stuff (the iPhone's middle tab, 12 Dec): your helpers, reminders, autoruns, results and sheets.
