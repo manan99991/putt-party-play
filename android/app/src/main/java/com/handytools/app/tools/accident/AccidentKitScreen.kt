@@ -1,0 +1,256 @@
+package com.handytools.app.tools.accident
+
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.pdf.PdfRenderer
+import android.net.Uri
+import android.os.ParcelFileDescriptor
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
+import com.google.mlkit.vision.barcode.BarcodeScannerOptions
+import com.google.mlkit.vision.barcode.BarcodeScanning
+import com.google.mlkit.vision.barcode.common.Barcode
+import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.text.TextRecognition
+import com.google.mlkit.vision.text.latin.TextRecognizerOptions
+import com.handytools.app.I18n
+import com.handytools.app.I18n.t
+import com.handytools.app.tools.Share
+import com.handytools.app.tools.builder.BuilderInputs
+import com.handytools.app.ui.BigToggle
+import com.handytools.app.ui.HCard
+import com.handytools.app.ui.HCompactButton
+import com.handytools.app.ui.HPrimaryButton
+import com.handytools.app.ui.HSecondaryButton
+import com.handytools.app.ui.Handy
+import com.handytools.app.ui.HandyColors
+import com.handytools.app.ui.NoteText
+import com.handytools.app.ui.PowerToolPage
+import com.handytools.app.ui.rememberCamera
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.text.DateFormat
+import java.time.LocalDate
+import java.util.Date
+import java.util.Locale
+
+/** Car Accident Kit (twin of iOS AccidentKitView): safety first, the other driver's details, photos, where and when, one PDF. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun AccidentKitScreen() {
+    val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var report by remember { mutableStateOf(AccidentKit.Report()) }
+    val photos = remember { mutableStateListOf<Bitmap>() }
+    var busy by remember { mutableStateOf(false) }
+    var note by remember { mutableStateOf<String?>(null) }
+    var pdf by remember { mutableStateOf<File?>(null) }
+    var preview by remember { mutableStateOf<Bitmap?>(null) }
+    var shot by remember { mutableStateOf("scene") }
+    var checks by remember { mutableStateOf(setOf<Int>()) }
+    var locating by remember { mutableStateOf(false) }
+    val other = report.other
+    fun setOther(d: AccidentKit.Driver) { report = report.copy(other = d); pdf = null; preview = null }
+
+    val safety = listOf(
+        "Are you or anyone hurt? Call emergency services first.",
+        "Turn on your hazard lights. If you can, move the cars out of traffic.",
+        "Stay calm and stick to the facts; don't argue about whose fault it was.",
+    )
+    val region = Locale.getDefault().country
+    val emergency = if (region == "US" || region == "CA") "911" else "112"
+
+    fun locate() {
+        locating = true
+        scope.launch {
+            val t = BuilderInputs.whereAmI(ctx)?.lines()?.firstOrNull()?.removePrefix("I'm here:")?.trim()
+            if (!t.isNullOrEmpty() && !t.startsWith("http")) report = report.copy(place = t)
+            locating = false
+        }
+    }
+    val askLocation = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> if (ok) locate() }
+    fun locateAsking() {
+        if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) locate()
+        else askLocation.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
+    }
+    LaunchedEffect(Unit) {
+        if (report.place.isEmpty() && ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) locate()
+    }
+
+    fun handle(uri: Uri, kind: String) {
+        busy = true; note = null
+        scope.launch {
+            val bmp = withContext(Dispatchers.IO) { runCatching { ctx.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it) } }.getOrNull() }
+            if (bmp == null) { busy = false; note = "Couldn't open that photo. Try another."; return@launch }
+            val img = InputImage.fromBitmap(bmp, 0)
+            when (kind) {
+                "licence" -> {
+                    val raw = runCatching {
+                        BarcodeScanning.getClient(BarcodeScannerOptions.Builder().setBarcodeFormats(Barcode.FORMAT_PDF417).build())
+                            .process(img).await().firstNotNullOfOrNull { it.rawValue }
+                    }.getOrNull()
+                    val d = raw?.let { AccidentKit.licence(it) }
+                    if (d != null) {
+                        setOther(report.other.copy(name = d.name, licence = d.licence, state = d.state, address = d.address))
+                        note = "Read from the licence's barcode."
+                    } else note = "Couldn't read the barcode. Photograph the back of the licence, close and flat, or type the details."
+                }
+                "insurance", "plate" -> {
+                    val text = runCatching { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(img).await().text }.getOrNull().orEmpty()
+                    if (kind == "insurance") {
+                        val (insurer, policy) = AccidentKit.insurance(text)
+                        setOther(report.other.copy(insurer = insurer.ifEmpty { report.other.insurer }, policy = policy.ifEmpty { report.other.policy }))
+                    } else {
+                        val p = AccidentKit.plate(text)
+                        if (p.isNotEmpty()) setOther(report.other.copy(plate = p))
+                    }
+                }
+            }
+            photos.add(bmp); pdf = null; preview = null
+            busy = false
+        }
+    }
+    val camera = rememberCamera { handle(it, shot) }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(20)) { list -> list.forEach { handle(it, "scene") } }
+    fun take(kind: String) { shot = kind; camera() }
+
+    PowerToolPage("accident") {
+        // First, safety
+        HCard { Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(t("First, safety"), fontWeight = FontWeight.SemiBold)
+            safety.forEachIndexed { i, s ->
+                Row(Modifier.fillMaxWidth().clickable { checks = if (i in checks) checks - i else checks + i }, verticalAlignment = Alignment.Top) {
+                    Text(if (i in checks) "✓" else "○", color = if (i in checks) HandyColors.Success else Handy.palette.textSecondary, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.size(10.dp))
+                    Text(t(s))
+                }
+            }
+            HPrimaryButton(t("Call") + " " + emergency) { ctx.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:$emergency"))) }
+            BigToggle(t("Someone is hurt"), report.injuries) { report = report.copy(injuries = it); pdf = null; preview = null }
+        } }
+        Spacer(Modifier.height(10.dp))
+        // The other driver
+        HCard { Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(t("The other driver"), fontWeight = FontWeight.SemiBold)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                HCompactButton(t("Scan licence (back)")) { take("licence") }
+                HCompactButton(t("Insurance card")) { take("insurance") }
+                HCompactButton(t("Number plate")) { take("plate") }
+            }
+            Field("Name", other.name) { setOther(other.copy(name = it)) }
+            Field("Phone", other.phone, KeyboardType.Phone) { setOther(other.copy(phone = it)) }
+            Field("Licence number", other.licence) { setOther(other.copy(licence = it)) }
+            Field("Insurer", other.insurer) { setOther(other.copy(insurer = it)) }
+            Field("Policy number", other.policy) { setOther(other.copy(policy = it)) }
+            Field("Plate", other.plate) { setOther(other.copy(plate = it)) }
+            Field("Car (make, model, colour)", other.car) { setOther(other.copy(car = it)) }
+        } }
+        Spacer(Modifier.height(10.dp))
+        // Photos of the scene
+        HCard { Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(t("Photos of the scene"), fontWeight = FontWeight.SemiBold)
+            Text(t("Both cars from all sides, the damage up close, the road, signs and anything that shows what happened."),
+                fontSize = 13.sp, color = Handy.palette.textSecondary)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                HSecondaryButton("Take a photo", Modifier.weight(1f), enabled = !busy) { take("scene") }
+                HSecondaryButton("From Photos", Modifier.weight(1f), enabled = !busy) { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+            }
+            if (photos.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                photos.forEach { p ->
+                    val thumb = remember(p) { p.asImageBitmap() }
+                    Image(thumb, null, contentScale = ContentScale.Crop, modifier = Modifier.size(72.dp).clip(RoundedCornerShape(8.dp)))
+                }
+            }
+        } }
+        Spacer(Modifier.height(10.dp))
+        // Where and when
+        HCard { Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(t("Where and when"), fontWeight = FontWeight.SemiBold)
+            Text(DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(report.whenMillis)))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) { Field("Place", report.place) { report = report.copy(place = it) } }
+                if (locating) CircularProgressIndicator(Modifier.padding(start = 8.dp).size(20.dp), strokeWidth = 2.dp)
+                else TextButton({ locateAsking() }) { Text(t("Use my location"), color = HandyColors.Accent, fontSize = 13.sp) }
+            }
+            Field("Police report number", report.police) { report = report.copy(police = it) }
+            Field("Witness name and phone", report.witness) { report = report.copy(witness = it) }
+            OutlinedTextField(report.notes, { report = report.copy(notes = it) }, label = { Text(t("What happened")) },
+                minLines = 3, modifier = Modifier.fillMaxWidth())
+        } }
+        note?.let { Text(t(it), fontSize = 13.sp, color = Handy.palette.textSecondary, modifier = Modifier.padding(top = 8.dp)) }
+        if (busy) Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp); Spacer(Modifier.size(8.dp)); Text(t("Reading…"), fontSize = 13.sp)
+        }
+        Spacer(Modifier.height(12.dp))
+        HPrimaryButton("Make the report", enabled = !busy && !(other.isEmpty && photos.isEmpty())) {
+            val f = File(ctx.cacheDir, "Accident report " + LocalDate.now() + ".pdf")
+            runCatching { AccidentKit.pdf(report.copy(photos = photos.toList()), f) { I18n.t(it) } }
+                .onSuccess {
+                    pdf = f
+                    preview = runCatching {
+                        ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_READ_ONLY).use { fd -> PdfRenderer(fd).use { r -> r.openPage(0).use { p ->
+                            Bitmap.createBitmap(p.width * 2, p.height * 2, Bitmap.Config.ARGB_8888).also { b -> b.eraseColor(android.graphics.Color.WHITE)
+                                p.render(b, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY) } } } }
+                    }.getOrNull()
+                }
+                .onFailure { note = "Couldn't make the report. Try again." }
+        }
+        preview?.let {
+            Spacer(Modifier.height(8.dp))
+            Image(it.asImageBitmap(), null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().heightIn(max = 360.dp).clip(RoundedCornerShape(10.dp)))
+        }
+        pdf?.let { f -> Spacer(Modifier.height(8.dp)); HPrimaryButton("Send the report") { Share.file(ctx, f, "application/pdf") } }
+        NoteText(t("Everything stays on your phone until you send the report."))
+    }
+}
+
+@Composable
+private fun Field(label: String, value: String, kb: KeyboardType = KeyboardType.Text, onChange: (String) -> Unit) {
+    OutlinedTextField(value, onChange, label = { Text(t(label)) }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+        keyboardOptions = KeyboardOptions(keyboardType = kb))
+}
