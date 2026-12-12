@@ -1,40 +1,40 @@
-2026-12-12 22:56:13.755558+0000 HandyTools[19179:84302] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 22:56:13.763746+0000 HandyTools[19179:84302] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|cardFlip|10.6 s of video in 13.9 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' passed (17.364 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' started.
-2026-12-12 22:56:33.010946+0000 HandyTools[19179:90861] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 22:56:33.014163+0000 HandyTools[19179:90861] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|carousel|15.5 s of video in 22.1 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' passed (27.408 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' started.
-2026-12-12 22:56:58.827637+0000 HandyTools[19179:90861] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 22:56:58.830323+0000 HandyTools[19179:90861] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|cube|16.3 s of video in 24.7 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' passed (28.456 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' started.
-2026-12-12 22:57:27.289436+0000 HandyTools[19179:82944] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 22:57:27.292071+0000 HandyTools[19179:82944] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|doors|11.2 s of video in 14.6 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' passed (18.314 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' started.
-2026-12-12 22:57:55.995663+0000 HandyTools[19179:93691] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 22:57:56.001351+0000 HandyTools[19179:93691] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|filmStrip|12.0 s of video in 36.3 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' passed (50.388 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFlipbookIsARealStackOfPagesTurning]' started.
-2026-12-12 22:58:40.043484+0000 HandyTools[19179:90861] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 22:58:40.046313+0000 HandyTools[19179:90861] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|flipbook|6.8 s of video in 23.1 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheFlipbookIsARealStackOfPagesTurning]' passed (30.890 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFoldIsARealAccordion]' started.
-2026-12-12 22:59:07.302534+0000 HandyTools[19179:84814] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 22:59:07.305164+0000 HandyTools[19179:84814] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|fold|10.6 s of video in 23.7 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheFoldIsARealAccordion]' passed (27.829 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testThePageTurnIsARealAlbum]' started.
-2026-12-12 22:59:34.750026+0000 HandyTools[19179:79213] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 22:59:34.755377+0000 HandyTools[19179:79213] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|pageTurn|14.2 s of video in 23.0 s
-Test Case '-[HandyToolsTests.Animate3DTests testThePageTurnIsARealAlbum]' passed (26.807 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testThePolaroidsDropOntoARealTable]' started.
+Test Case '-[HandyToolsTests.FinishFactsTests testFinishedJobNotificationSaysWhatCameOut]' passed (0.020 seconds).
+Test Case '-[HandyToolsTests.FinishFactsTests testGIFFactsReadFramesAndLoop]' started.
+Test Case '-[HandyToolsTests.FinishFactsTests testGIFFactsReadFramesAndLoop]' passed (0.004 seconds).
+2026-12-12 23:09:54.406838+0000 HandyTools[19179:158995] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.FinishFactsTests testIDCopyFactsSeeNoLocationInARedrawnPhotoAndCheckTheLimit]' started.
+Test Case '-[HandyToolsTests.FinishFactsTests testIDCopyFactsSeeNoLocationInARedrawnPhotoAndCheckTheLimit]' passed (0.017 seconds).
+Test Case '-[HandyToolsTests.FinishFactsTests testMutingAVideoIsQuickAndKeepsThePicture]' started.
+2026-12-12 23:09:54.754453+0000 HandyTools[19179:158995] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 23:09:54.758952+0000 HandyTools[19179:158995] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 23:09:57.718799+0000 HandyTools[19179:161255] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 23:09:58.185180+0000 HandyTools[19179:161255] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 23:09:58.727267+0000 HandyTools[19179:161255] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 23:10:03.993880+0000 HandyTools[19179:159759] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.FinishFactsTests testMutingAVideoIsQuickAndKeepsThePicture]' passed (9.270 seconds).
+Test Case '-[HandyToolsTests.FinishFactsTests testPDFFactsCountPagesAndSearchableWords]' started.
+Test Case '-[HandyToolsTests.FinishFactsTests testPDFFactsCountPagesAndSearchableWords]' passed (0.032 seconds).
+Test Case '-[HandyToolsTests.FinishFactsTests testSampleToneIsAPlayableWav]' started.
+Test Case '-[HandyToolsTests.FinishFactsTests testSampleToneIsAPlayableWav]' passed (0.018 seconds).
+Test Case '-[HandyToolsTests.FinishFactsTests testSpeedingUpKeepsTheVideoAndHalvesTheLength]' started.
+2026-12-12 23:10:04.072489+0000 HandyTools[19179:162162] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 23:10:04.073480+0000 HandyTools[19179:162162] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 23:10:04.131029+0000 HandyTools[19179:161205] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 23:10:05.483441+0000 HandyTools[19179:162162] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 23:10:05.483672+0000 HandyTools[19179:162162] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 23:10:05.484726+0000 HandyTools[19179:162162] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 23:10:05.489734+0000 HandyTools[19179:162162] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 23:10:05.489847+0000 HandyTools[19179:162162] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 23:10:05.490280+0000 HandyTools[19179:162162] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+Test Case '-[HandyToolsTests.FinishFactsTests testSpeedingUpKeepsTheVideoAndHalvesTheLength]' passed (3.715 seconds).
+Test Case '-[HandyToolsTests.FinishFactsTests testVideoJoinTurnsClipsUprightAndKeepsThemVideos]' started.
+2026-12-12 23:10:07.788723+0000 HandyTools[19179:162165] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 23:10:07.790079+0000 HandyTools[19179:162165] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 23:10:09.450215+0000 HandyTools[19179:161255] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 23:10:09.451410+0000 HandyTools[19179:161255] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 23:10:10.644562+0000 HandyTools[19179:159759] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 23:10:10.645088+0000 HandyTools[19179:159759] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 23:10:10.645662+0000 HandyTools[19179:159759] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 23:10:10.647708+0000 HandyTools[19179:159759] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 23:10:10.647867+0000 HandyTools[19179:159759] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 23:10:10.649516+0000 HandyTools[19179:159759] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
