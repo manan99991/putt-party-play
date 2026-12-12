@@ -338,9 +338,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                 Text(I18n.t("The Everything App"), fontSize = 11.sp, color = Handy.palette.textSecondary, lineHeight = 12.sp)
             }
         }
-        Spacer(Modifier.height(HandyTokens.Space8))
-        Text(I18n.t(greeting()), fontSize = 26.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground, maxLines = 1)
-        Spacer(Modifier.height(HandyTokens.Space8))
+        Spacer(Modifier.height(HandyTokens.Space12))
         // The ask box (the iPhone's): type or say what you want — the tools that do it show below, "Build it for me"
         // makes a tool of the whole sentence, and "remind me…" is set right here in one tap.
         var reminderSet by remember { mutableStateOf<OwnReminders.Reminder?>(null) }
@@ -497,6 +495,25 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                     color = MaterialTheme.colorScheme.onBackground)
                 Text(if (on == 0) I18n.t("Off") else if (on == 1) I18n.t("1 on") else "$on " + I18n.t("on"), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
                 Icon(Icons.Outlined.ChevronRight, null, tint = Handy.palette.textSecondary)
+            }
+            // Try something new (Manan, 12 Dec): a helpful tool they haven't opened yet, a different one each day.
+            val tip = remember { HomeShelves.suggestion(com.handytools.app.tools.autoruns.ToolDays.all(ctx).keys, com.handytools.app.tools.autoruns.ToolDays.day(System.currentTimeMillis())) }
+            tip?.let { t ->
+                Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
+                    .background(Brush.linearGradient(listOf(Color(0xFF7B5CFF).copy(alpha = 0.35f), MaterialTheme.colorScheme.surface)))
+                    .border(1.dp, Color(0xFF7B5CFF).copy(alpha = 0.45f), RoundedCornerShape(18.dp)).clickable { onOpen(t.route) }
+                    .padding(12.dp).testTag("home-try"), verticalAlignment = Alignment.CenterVertically) {
+                    val res = artRes(t.art)
+                    if (res != 0) Image(painterResource(res), null, Modifier.size(56.dp))
+                    Spacer(Modifier.width(10.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(I18n.t("Try something new"), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary, maxLines = 1)
+                        Text(I18n.t(t.title), fontSize = 15.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(I18n.t(t.why), fontSize = 12.sp, color = Handy.palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                    Text(I18n.t("Try it"), fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = HandyColors.OnAccent, maxLines = 1,
+                        modifier = Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.primary).padding(horizontal = 14.dp, vertical = 8.dp))
+                }
             }
             Spacer(Modifier.height(HandyTokens.Space8))
         }
