@@ -170,7 +170,8 @@ jobs:
       # service-account secret is set, and never blocks the build. Play accepts this only after the
       # app's one-time content declarations (data safety, content rating) are completed in console.
       - name: Push Play store listing (metadata + graphics)
-        if: ${{ success() && env.PLAY_JSON != '' && (contains(github.event.head_commit.message, 'Ship-Play=YES') || github.event.inputs.ship == 'yes' || github.event.inputs.ship == 'listing') }}
+        # An internal-testing build never touches the public listing.
+        if: ${{ success() && env.PLAY_JSON != '' && !contains(github.event.head_commit.message, 'Ship-Track=internal') && (contains(github.event.head_commit.message, 'Ship-Play=YES') || github.event.inputs.ship == 'yes' || github.event.inputs.ship == 'listing') }}
         continue-on-error: true
         run: |
           echo "$PLAY_JSON" > "$GITHUB_WORKSPACE/play-key.json"
