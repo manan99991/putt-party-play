@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' passed (14.769 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' started.
-2026-12-12 11:36:43.282730+0000 HandyTools[4020:23173] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 11:36:43.284353+0000 HandyTools[4020:23173] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|slide|9.5 s of video in 10.2 s
-Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' passed (11.772 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' started.
-2026-12-12 11:36:55.343065+0000 HandyTools[4020:23172] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 11:36:55.344439+0000 HandyTools[4020:23172] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|swirl|10.6 s of video in 11.6 s
-Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' passed (13.532 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' started.
-2026-12-12 11:37:08.991586+0000 HandyTools[4020:23173] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 11:37:08.993782+0000 HandyTools[4020:23173] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|blinds|10.1 s of video in 8.7 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' passed (10.671 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' started.
-2026-12-12 11:37:19.453953+0000 HandyTools[4020:23172] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 11:37:19.455680+0000 HandyTools[4020:23172] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|cardFlip|10.6 s of video in 8.1 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' passed (9.855 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' started.
-2026-12-12 11:37:30.871143+0000 HandyTools[4020:23171] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 11:37:30.872948+0000 HandyTools[4020:23171] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|carousel|15.5 s of video in 13.3 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' passed (16.619 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' started.
-2026-12-12 11:37:46.656783+0000 HandyTools[4020:40062] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 11:37:46.657893+0000 HandyTools[4020:40062] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|cube|16.3 s of video in 13.1 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' passed (15.540 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' started.
-2026-12-12 11:38:02.325657+0000 HandyTools[4020:23173] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 11:38:02.327101+0000 HandyTools[4020:23173] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|doors|11.2 s of video in 11.3 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' passed (13.823 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' started.
-2026-12-12 11:54:29.150593+0000 HandyTools[4020:40062] [Client] #Spi, Interrupted
-2026-12-12 11:54:35.679642+0000 HandyTools[4020:23171] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 11:54:35.737285+0000 HandyTools[4020:23171] [] (Fig) signalled err=-12900 at <>:2705
+Test Case '-[HandyToolsTests.EngineTests testTripTrackerAccumulatesAndFiltersNoise]' started.
+Test Case '-[HandyToolsTests.EngineTests testTripTrackerAccumulatesAndFiltersNoise]' passed (0.008 seconds).
+Test Case '-[HandyToolsTests.EngineTests testTroyOunceForPreciousMetals]' started.
+Test Case '-[HandyToolsTests.EngineTests testTroyOunceForPreciousMetals]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.EngineTests testUnitPriceComparesAcrossDifferentUnits]' started.
+Test Case '-[HandyToolsTests.EngineTests testUnitPriceComparesAcrossDifferentUnits]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.EngineTests testUntanglePlanBecomesAPictureToShare]' started.
+Test Case '-[HandyToolsTests.EngineTests testUntanglePlanBecomesAPictureToShare]' passed (0.156 seconds).
+Test Case '-[HandyToolsTests.EngineTests testUntanglePlansAroundHowYouFeel]' started.
+Test Case '-[HandyToolsTests.EngineTests testUntanglePlansAroundHowYouFeel]' passed (0.087 seconds).
+Test Case '-[HandyToolsTests.EngineTests testVaultCryptoRoundTripsAndRejectsTampering]' started.
+Test Case '-[HandyToolsTests.EngineTests testVaultCryptoRoundTripsAndRejectsTampering]' passed (0.018 seconds).
+Test Case '-[HandyToolsTests.EngineTests testVideoEngineTrimsConvertsMutesAndMakesGIF]' started.
+2026-12-12 12:04:40.939058+0000 HandyTools[4020:110176] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 12:04:40.952627+0000 HandyTools[4020:110176] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 12:04:41.891589+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 12:04:41.891853+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 12:04:42.025700+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 12:04:42.025823+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 12:04:42.035761+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 12:04:42.035866+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 12:04:42.046203+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 12:04:42.046359+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 12:04:42.059887+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 12:04:42.061724+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 12:04:42.074860+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 12:04:42.076288+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 12:04:42.088294+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 12:04:42.089063+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 12:04:42.098650+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 12:04:42.098774+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 12:04:42.107864+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 12:04:42.107994+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
+<unknown>:0: warning: -[HandyToolsTests.EngineTests testVideoEngineTrimsConvertsMutesAndMakesGIF] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
+Test Case '-[HandyToolsTests.EngineTests testVideoEngineTrimsConvertsMutesAndMakesGIF]' passed (1.519 seconds).
+Test Case '-[HandyToolsTests.EngineTests testVideoFormatFillAndFit]' started.
+Test Case '-[HandyToolsTests.EngineTests testVideoFormatFillAndFit]' passed (0.011 seconds).
+Test Case '-[HandyToolsTests.EngineTests testVideoRecorderMakesARealMovieWithSound]' started.
+2026-12-12 12:04:42.548772+0000 HandyTools[4020:109926] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 12:04:42.578554+0000 HandyTools[4020:109926] [] (Fig) signalled err=-12900 at <>:2705
