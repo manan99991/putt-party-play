@@ -1,0 +1,2 @@
+SLOW| main thread busy at 18:00:45 (sample 2): 55% busy in: closure #6 in closure #11 in ChainRunView.runBody.getter | ChainRunView.feedSample() | static SampleAssets.jpegWithLocation(_:quality:) | closure #6 in ChainRunView.feedSample()
+SLOW| main thread busy at 18:04:29 (sample 3): 100% busy in: closure #1 in ShareFilesButton.body.getter | static SharePresenter.present(_:from:)
