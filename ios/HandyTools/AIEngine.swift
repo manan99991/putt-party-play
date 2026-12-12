@@ -64,10 +64,16 @@ enum AIEngine {
         if #available(iOS 26, *), isAvailable {
             return try await withThrowingTaskGroup(of: String.self) { group in
                 group.addTask {
-                    let session = permissive
-                        ? LanguageModelSession(model: SystemLanguageModel(guardrails: .permissiveContentTransformations), instructions: instructions)
-                        : LanguageModelSession { instructions }
-                    return try await session.respond(to: trimmed).content
+                    if permissive {
+                        let session = LanguageModelSession(model: SystemLanguageModel(guardrails: .permissiveContentTransformations), instructions: instructions)
+                        return try await session.respond(to: trimmed).content
+                    }
+                    // Cloud first (when switched on), then the phone's own model if the cloud one fails.
+                    var lastError: Error = AIError.unavailable
+                    for session in bestSessions(instructions: instructions) {
+                        do { return try await session.respond(to: trimmed).content } catch { lastError = error }
+                    }
+                    throw lastError
                 }
                 group.addTask {
                     try await Task.sleep(nanoseconds: UInt64(timeout * 1_000_000_000))
@@ -81,6 +87,27 @@ enum AIEngine {
         #endif
         throw AIError.unavailable
     }
+
+    #if canImport(FoundationModels)
+    /// The sessions to try for a text answer, best first. With the TENZY_PCC build flag (set only once Apple has granted
+    /// the Private Cloud Compute entitlement) and iOS 27, Apple's larger cloud model comes first when it is available
+    /// and this person's daily allowance isn't used up; the phone's own model always follows as the fallback.
+    /// Used by the Think box, Describe it and the general text tools. Receipts, scans and IDs stay on the phone.
+    @available(iOS 26.0, *)
+    static func bestSessions(instructions: String) -> [LanguageModelSession] {
+        var out: [LanguageModelSession] = []
+        #if TENZY_PCC
+        if #available(iOS 27.0, *) {
+            let cloud = PrivateCloudComputeLanguageModel()
+            if case .available = cloud.availability, !cloud.quotaUsage.isLimitReached {
+                out.append(LanguageModelSession(model: cloud, instructions: instructions))
+            }
+        }
+        #endif
+        out.append(LanguageModelSession(instructions: instructions))
+        return out
+    }
+    #endif
 
     // MARK: - Vision helpers (work on every phone, no Apple Intelligence needed)
 

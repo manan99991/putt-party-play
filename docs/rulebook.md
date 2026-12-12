@@ -296,3 +296,15 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
   fetch grew the local clone to 14 GB and filled the disk.
 - Title-casing (12 Dec): Swift `.capitalized` turns "24TH" into "24Th". Use the `titleCase` helper (AccidentKit.swift) for names and
   addresses read from documents.
+- Apple Private Cloud Compute (12 Dec, Small Business Program approved 11 Dec). The cloud path is built and OFF behind the
+  `TENZY_PCC` Swift flag: ThinkBrain, Describe it (ChainPlanner) and AIEngine.run go cloud-first via `AIEngine.bestSessions`,
+  with the phone's model as fallback. Receipts, scans, IDs, memes and comics stay on the phone (personal documents, and each
+  person's cloud allowance is small and daily). To switch it on, only AFTER Apple grants the entitlement:
+  1. Manan ticks Private Cloud Compute on the App ID (developer.apple.com › Identifiers › com.tenzy.toolkit › Capability Requests).
+  2. Add `com.apple.developer.private-cloud-compute` = true to HandyTools.entitlements and `TENZY_PCC` to
+     SWIFT_ACTIVE_COMPILATION_CONDITIONS for the app target in project.yml; Fastfile must regenerate the App Store profile.
+  3. Change copy that says AI answers never leave the phone (AIEngine.availabilityReason, Think "on your phone" lines,
+     privacy policy, listing, reviewer notes) to name Apple's Private Cloud Compute (nothing stored, nobody sees it).
+     App Privacy label stays "Data Not Collected": Tenzy has no server and Apple keeps nothing.
+  Requires iOS 27, an Apple Intelligence iPhone, iCloud sign-in and a connection; free to us while enrolled in the Small
+  Business Program and under 2M first-time downloads (Apple gives 6 months' notice past that).

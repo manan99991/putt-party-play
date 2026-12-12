@@ -472,7 +472,7 @@ enum ChainPlanner {
         // 4 Dec (Manan: "a brain that knows what we can do"): every block with what it actually does, so the model maps the
         // request to real capabilities, picks how it ends, and names honestly anything no block can do.
         let list = Block.allCases.map { "\($0.rawValue): \($0.does) (takes \($0.takes.label), gives \($0.gives.label))" }.joined(separator: "\n")
-        let session = LanguageModelSession(instructions: """
+        let instructions = """
         You design small tools for a phone app by chaining the app's built-in blocks. People describe what they want in \
         everyday words, sometimes long, rambling or with speech-to-text mistakes: work out what they really mean. \
         Use only these block ids; each step must accept what the previous step gives:
@@ -480,8 +480,13 @@ enum ChainPlanner {
         Cover as much of the request as the blocks allow, in the fewest steps. Never invent a block id. If they want the \
         result emailed or texted, set ending to mail or message. List in cannotDo anything they asked for that these \
         blocks cannot do, in plain words.
-        """)
-        guard let out = try? await session.respond(to: ask, generating: PlannedChain.self).content else { return nil }
+        """
+        // Cloud model first when switched on (better at long, rambling asks), then the phone's own model.
+        var planned: PlannedChain? = nil
+        for session in AIEngine.bestSessions(instructions: instructions) {
+            if let o = try? await session.respond(to: ask, generating: PlannedChain.self).content { planned = o; break }
+        }
+        guard let out = planned else { return nil }
         var steps: [ChainStep] = []
         for p in out.steps {
             guard let b = Block(rawValue: p.block) else { return nil }
