@@ -1,16 +1,40 @@
-Command line invocation:
-    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.2-arm64-x86_64.xctestrun -destination id=D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34 "-only-testing:HandyToolsUITests/LiveToolTests/testHardwareToolsOpenLiveWithoutCrashing" -resultBundlePath TestResults.xcresult
-
-Writing result bundle at path:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
-
-2026-12-11 19:57:25.062191+0000 HandyToolsUITests-Runner[54932:156516] [Default] Running tests...
-    t =      nans Interface orientation changed to Portrait
-Test Suite 'Selected tests' started at 2026-12-11 19:57:36.953.
-Test Suite 'HandyToolsUITests.xctest' started at 2026-12-11 19:57:36.959.
-Test Suite 'LiveToolTests' started at 2026-12-11 19:57:36.959.
-Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' started.
-    t =     0.03s Start Test at 2026-12-11 19:57:36.992
-    t =     0.73s Set Up
-    t =     0.77s Open com.tenzy.toolkit
-    t =     0.77s     Launch com.tenzy.toolkit
+    t =   314.61s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   314.61s         Checking existence of `"trailer-result" Any`
+    t =   314.70s         Capturing element debug description
+    t =   315.55s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   315.55s         Checking existence of `"trailer-result" Any`
+    t =   315.71s         Capturing element debug description
+    t =   316.64s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   316.65s         Checking existence of `"trailer-result" Any`
+    t =   316.75s         Capturing element debug description
+    t =   317.60s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   317.60s         Checking existence of `"trailer-result" Any`
+    t =   317.67s         Capturing element debug description
+    t =   318.63s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   318.63s         Checking existence of `"trailer-result" Any`
+    t =   318.72s         Capturing element debug description
+    t =   319.56s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   319.56s         Checking existence of `"trailer-result" Any`
+    t =   319.66s         Capturing element debug description
+    t =   320.56s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   320.56s         Checking existence of `"trailer-result" Any`
+    t =   320.65s         Capturing element debug description
+    t =   321.58s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   321.58s         Checking existence of `"trailer-result" Any`
+    t =   321.65s         Capturing element debug description
+    t =   322.56s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   322.56s         Checking existence of `"trailer-result" Any`
+    t =   322.64s         Capturing element debug description
+    t =   322.64s     Checking existence of `"trailer-result" Any`
+    t =   322.77s Collecting debug information to assist test failure triage
+    t =   322.77s     Requesting snapshot of accessibility hierarchy for app with pid 10931
+    t =   322.84s Checking existence of `"trailer-result" Any`
+    t =   322.91s Checking existence of `"trailer-stage" StaticText`
+    t =   322.94s Find the "trailer-stage" StaticText
+    t =   322.97s Waiting 15.0s for "trailer-result" Any to exist
+    t =   324.01s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   324.01s         Checking existence of `"trailer-result" Any`
+    t =   324.12s         Capturing element debug description
+    t =   324.98s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   324.98s         Checking existence of `"trailer-result" Any`
+    t =   325.11s         Capturing element debug description
