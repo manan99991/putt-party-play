@@ -32058,5 +32058,165 @@
   "ja": "車を駐車中",
   "pt": "O seu carro está estacionado",
   "zh": "你的车停在这里"
+ },
+ "Explain the fine print": {
+  "de": "Kleingedrucktes erklären",
+  "es": "Explicar la letra pequeña",
+  "fr": "Expliquer les petites lignes",
+  "hi": "बारीक शर्तें समझें",
+  "it": "Spiega le clausole",
+  "ja": "細かい規約を解説",
+  "pt": "Explicar as letras miúdas",
+  "zh": "解读细则"
+ },
+ "Find your subscriptions": {
+  "de": "Deine Abos finden",
+  "es": "Encuentra tus suscripciones",
+  "fr": "Trouve tes abonnements",
+  "hi": "अपने सब्सक्रिप्शन ढूँढें",
+  "it": "Trova i tuoi abbonamenti",
+  "ja": "サブスクを見つける",
+  "pt": "Encontre suas assinaturas",
+  "zh": "找出你的订阅"
+ },
+ "List what you own": {
+  "de": "Besitz auflisten",
+  "es": "Haz una lista de lo que tienes",
+  "fr": "Liste ce que tu possèdes",
+  "hi": "अपने सामान की सूची",
+  "it": "Elenca ciò che possiedi",
+  "ja": "持ち物をリスト化",
+  "pt": "Liste o que você tem",
+  "zh": "列出你的物品"
+ },
+ "Point at a sign or menu, read it in yours": {
+  "de": "Auf ein Schild oder Menü zeigen, in deiner Sprache lesen",
+  "es": "Apunta a un cartel o menú y léelo en tu idioma",
+  "fr": "Vise un panneau ou un menu, lis-le dans ta langue",
+  "hi": "किसी साइनबोर्ड या मेनू पर कैमरा करें, अपनी भाषा में पढ़ें",
+  "it": "Inquadra un cartello o menù e leggilo nella tua lingua",
+  "ja": "看板やメニューにかざして自分の言語で読む",
+  "pt": "Aponte para uma placa ou menu e leia no seu idioma",
+  "zh": "对准招牌或菜单，用你的语言阅读"
+ },
+ "Save where you parked, walk straight back": {
+  "de": "Speichern, wo du geparkt hast, direkt zurücklaufen",
+  "es": "Guarda dónde aparcaste y vuelve directo",
+  "fr": "Enregistre où tu t'es garé, reviens tout droit",
+  "hi": "जहाँ पार्क किया वह सेव करें, सीधे लौटें",
+  "it": "Salva dove hai parcheggiato e torna dritto",
+  "ja": "駐車場所を保存してまっすぐ戻る",
+  "pt": "Salve onde estacionou e volte direto",
+  "zh": "记下停车位置，直接走回去"
+ },
+ "Try it": {
+  "de": "Ausprobieren",
+  "es": "Pruébalo",
+  "fr": "Essayer",
+  "hi": "आज़माओ",
+  "it": "Provalo",
+  "ja": "試す",
+  "pt": "Experimentar",
+  "zh": "试一试"
+ },
+ "A nudge for every dose, and when to refill": {
+  "de": "Eine Erinnerung für jede Dosis und fürs Nachkaufen",
+  "es": "Un aviso para cada dosis y para reponer",
+  "fr": "Un rappel pour chaque prise et pour racheter",
+  "hi": "हर ख़ुराक और दवा फिर से लाने की याद",
+  "it": "Un promemoria per ogni dose e per ricomprare",
+  "ja": "服用ごと・補充時期にお知らせ",
+  "pt": "Um aviso para cada dose e para repor",
+  "zh": "每次服药和补药都提醒你"
+ },
+ "A photo list for insurance, room by room": {
+  "de": "Eine Fotoliste für die Versicherung, Raum für Raum",
+  "es": "Una lista con fotos para el seguro, por habitaciones",
+  "fr": "Une liste photo pour l'assurance, pièce par pièce",
+  "hi": "बीमे के लिए कमरे-दर-कमरे फ़ोटो सूची",
+  "it": "Una lista con foto per l'assicurazione, stanza per stanza",
+  "ja": "保険用の写真リストを部屋ごとに",
+  "pt": "Uma lista com fotos para o seguro, divisão a divisão",
+  "zh": "按房间拍照列清单，方便保险"
+ },
+ "Before you post a photo anywhere": {
+  "de": "Bevor du ein Foto irgendwo postest",
+  "es": "Antes de publicar una foto",
+  "fr": "Avant de publier une photo",
+  "hi": "कहीं भी फ़ोटो पोस्ट करने से पहले",
+  "it": "Prima di pubblicare una foto",
+  "ja": "写真を投稿する前に",
+  "pt": "Antes de publicar uma foto",
+  "zh": "发布照片之前"
+ },
+ "Funny lines written for your photo": {
+  "de": "Lustige Sprüche für dein Foto",
+  "es": "Frases graciosas para tu foto",
+  "fr": "Des phrases drôles pour votre photo",
+  "hi": "आपकी फ़ोटो के लिए मज़ेदार लाइनें",
+  "it": "Frasi divertenti per la tua foto",
+  "ja": "写真におもしろい一言を",
+  "pt": "Frases engraçadas para a sua foto",
+  "zh": "为照片写搞笑文字"
+ },
+ "Paper to a clean, searchable PDF": {
+  "de": "Papier zu einem sauberen, durchsuchbaren PDF",
+  "es": "Papel a un PDF limpio y con búsqueda",
+  "fr": "Du papier à un PDF net et consultable",
+  "hi": "काग़ज़ से साफ़, सर्चेबल PDF",
+  "it": "Da carta a un PDF pulito e ricercabile",
+  "ja": "紙をきれいで検索できるPDFに",
+  "pt": "Papel para um PDF limpo e pesquisável",
+  "zh": "纸张变成清晰、可搜索的 PDF"
+ },
+ "Rain, waves or fan noise to fall asleep to": {
+  "de": "Regen, Wellen oder Ventilator zum Einschlafen",
+  "es": "Lluvia, olas o ventilador para dormirte",
+  "fr": "Pluie, vagues ou ventilateur pour s'endormir",
+  "hi": "सोने के लिए बारिश, लहरें या पंखे की आवाज़",
+  "it": "Pioggia, onde o ventilatore per addormentarti",
+  "ja": "雨・波・扇風機の音で眠りに",
+  "pt": "Chuva, ondas ou ventoinha para adormecer",
+  "zh": "雨声、海浪或风扇声助眠"
+ },
+ "Try something new": {
+  "de": "Probier etwas Neues",
+  "es": "Prueba algo nuevo",
+  "fr": "Essayez autre chose",
+  "hi": "कुछ नया आज़माएँ",
+  "it": "Prova qualcosa di nuovo",
+  "ja": "新しいことを試そう",
+  "pt": "Experimente algo novo",
+  "zh": "试试新功能"
+ },
+ "What an email or contract really means": {
+  "de": "Was eine E-Mail oder ein Vertrag wirklich bedeutet",
+  "es": "Qué significa de verdad un correo o contrato",
+  "fr": "Ce que veut vraiment dire un e-mail ou un contrat",
+  "hi": "किसी ईमेल या अनुबंध का असली मतलब",
+  "it": "Cosa significa davvero un'email o un contratto",
+  "ja": "メールや契約の本当の意味",
+  "pt": "O que um email ou contrato quer mesmo dizer",
+  "zh": "邮件或合同的真正含义"
+ },
+ "What you pay for each month, and how to cancel": {
+  "de": "Was du jeden Monat zahlst und wie du kündigst",
+  "es": "Lo que pagas cada mes y cómo cancelarlo",
+  "fr": "Ce que vous payez chaque mois, et comment résilier",
+  "hi": "हर महीने क्या भरते हैं और कैसे रद्द करें",
+  "it": "Cosa paghi ogni mese e come disdire",
+  "ja": "毎月の支払いと解約方法",
+  "pt": "O que paga todos os meses e como cancelar",
+  "zh": "每月付了什么、怎么取消"
+ },
+ "Your day in one note: doses, bills, weather": {
+  "de": "Dein Tag in einer Notiz: Medikamente, Rechnungen, Wetter",
+  "es": "Tu día en una nota: dosis, facturas, tiempo",
+  "fr": "Votre journée en une note : prises, factures, météo",
+  "hi": "एक नोट में आपका दिन: दवा, बिल, मौसम",
+  "it": "La tua giornata in una nota: dosi, bollette, meteo",
+  "ja": "1日をひとまとめ：服薬・請求・天気",
+  "pt": "O seu dia numa nota: doses, contas, tempo",
+  "zh": "一条笔记看全天：服药、账单、天气"
  }
 }

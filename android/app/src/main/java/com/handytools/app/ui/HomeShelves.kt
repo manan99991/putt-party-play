@@ -90,6 +90,30 @@ object HomeShelves {
         Loved("collage", "Make a collage", "Many photos, one", 0xFFEC4899),
     )
 
+    /** "Try something new" (Manan, 12 Dec: no greeting — show a tool they haven't used that would help them): helpful
+     *  everyday tools, best first, with the one line that says why. Most loved ones aren't repeated here. */
+    data class Suggest(val route: String, val title: String, val why: String, val art: String)
+    val tryNext = listOf(
+        Suggest("medreminder", "Medicine reminders", "A nudge for every dose, and when to refill", "medreminder"),
+        Suggest("rest", "Sleep sounds", "Rain, waves or fan noise to fall asleep to", "rest"),
+        Suggest("parked", "Find my car", "Save where you parked, walk straight back", "gpsdash"),
+        Suggest("subfinder", "Find your subscriptions", "What you pay for each month, and how to cancel", "fy_bill"),
+        Suggest("brief", "Morning summary", "Your day in one note: doses, bills, weather", "brief"),
+        Suggest("scrubber", "Hide faces and location", "Before you post a photo anywhere", "scrub"),
+        Suggest("docs", "Scan a document", "Paper to a clean, searchable PDF", "scan"),
+        Suggest("translate", "Translate anything", "Point at a sign or menu, read it in yours", "translate"),
+        Suggest("billsplit", "Split a bill", "Snap the receipt, send each share", "receipt"),
+        Suggest("meme", "Make a meme", "Funny lines written for your photo", "meme"),
+        Suggest("terms", "Explain the fine print", "What an email or contract really means", "textstudio"),
+        Suggest("inventory", "List what you own", "A photo list for insurance, room by room", "warranty"),
+    )
+
+    /** The suggestion for today: one they haven't used, changing day by day so it never nags with the same one. */
+    fun suggestion(used: Set<String>, day: Int): Suggest? {
+        val fresh = tryNext.filter { it.route !in used && mostLoved.none { m -> m.route == it.route } }
+        return if (fresh.isEmpty()) null else fresh[Math.floorMod(day, fresh.size)]
+    }
+
     val business = Shelf("business", "Business", "Invoices, expenses, customers and QR codes", emptyList())
 
     /** One Business tile: a job that opens a tool. Every one says a job no other tile says. */
