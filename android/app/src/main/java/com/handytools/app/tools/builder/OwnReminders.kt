@@ -51,7 +51,8 @@ import java.util.UUID
  * alarm permission is needed and a reminder can arrive a few minutes late when the phone is saving battery.
  */
 object OwnReminders {
-    data class Reminder(val id: String, val text: String, val once: Boolean, val onceAtMs: Long?, val schedule: Schedule) {
+    data class Reminder(val id: String, val text: String, val once: Boolean, val onceAtMs: Long?, val schedule: Schedule,
+                        /** The page a tapped alert opens: the tool that set it. */ val route: String = "builder") {
         /** "Fri 27 Nov, 9:00 AM" for a one-off; "Weekdays at 7:30 AM" for a repeat. */
         fun label(uses24h: Boolean, zone: ZoneId = ZoneId.systemDefault()): String =
             if (once && onceAtMs != null) {
@@ -82,7 +83,7 @@ object OwnReminders {
                 val o = a.getJSONObject(i)
                 val days = o.optJSONArray("days")?.let { d -> (0 until d.length()).map { d.getInt(it) } } ?: emptyList()
                 Reminder(o.getString("id"), o.getString("text"), o.optBoolean("once"), if (o.has("at")) o.getLong("at") else null,
-                    Schedule(o.optInt("hour", 9), o.optInt("minute", 0), days))
+                    Schedule(o.optInt("hour", 9), o.optInt("minute", 0), days), o.optString("route", "builder"))
             }
         }.getOrDefault(emptyList())
     }
@@ -92,7 +93,7 @@ object OwnReminders {
         all.forEach { r ->
             a.put(JSONObject().apply {
                 put("id", r.id); put("text", r.text); put("once", r.once); r.onceAtMs?.let { put("at", it) }
-                put("hour", r.schedule.hour); put("minute", r.schedule.minute); put("days", JSONArray(r.schedule.days))
+                put("hour", r.schedule.hour); put("minute", r.schedule.minute); put("days", JSONArray(r.schedule.days)); put("route", r.route)
             })
         }
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, a.toString()).apply()
@@ -124,7 +125,7 @@ object OwnReminders {
         nm.createNotificationChannel(NotificationChannel(CHANNEL, I18n.t("Your reminders"), NotificationManager.IMPORTANCE_HIGH))
         val open = PendingIntent.getActivity(ctx, ("own-${r.id}").hashCode(),
             // 30 Nov (Manan): a tapped alert opens the page that made it — Build, where this reminder lives — not Home.
-            Intent(ctx, MainActivity::class.java).putExtra("route", "builder").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            Intent(ctx, MainActivity::class.java).putExtra("route", r.route).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val n = NotificationCompat.Builder(ctx, CHANNEL)
             .setSmallIcon(R.drawable.ic_notif)

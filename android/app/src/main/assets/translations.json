@@ -25948,5 +25948,185 @@
   "ja": "レシートを撮影し、誰が何を頼んだかタップして、各自の支払額を送れます。税金とチップは公平に分配。合計は1円単位まで必ず一致します。読み取りはスマホ内で。",
   "pt": "Fotografe o recibo, toque em quem pediu o quê e envie a cada um o que deve, com impostos e gorjeta divididos de forma justa. As partes sempre somam a conta até o centavo. Lido no seu celular.",
   "zh": "拍下小票，点选谁点了什么，把每人应付的金额发给他们，税和小费公平分摊。各份相加始终与账单分毫不差。在你的手机上读取。"
+ },
+ "How to cancel": {
+  "de": "So kündigst du",
+  "es": "Cómo cancelar",
+  "fr": "Comment résilier",
+  "hi": "कैसे रद्द करें",
+  "it": "Come disdire",
+  "ja": "解約方法",
+  "pt": "Como cancelar",
+  "zh": "如何取消"
+ },
+ "Next charge about": {
+  "de": "Nächste Abbuchung etwa",
+  "es": "Próximo cargo hacia el",
+  "fr": "Prochain prélèvement vers le",
+  "hi": "अगला चार्ज लगभग",
+  "it": "Prossimo addebito circa",
+  "ja": "次の請求予定",
+  "pt": "Próxima cobrança por volta de",
+  "zh": "下次扣款约在"
+ },
+ "No subscriptions found in these screenshots. Try a statement page with a month of card payments.": {
+  "de": "In diesen Screenshots wurden keine Abos gefunden. Versuch eine Auszugsseite mit einem Monat Kartenzahlungen.",
+  "es": "No se encontraron suscripciones en estas capturas. Prueba con una página del extracto con un mes de pagos con tarjeta.",
+  "fr": "Aucun abonnement trouvé dans ces captures. Essaie une page de relevé avec un mois de paiements par carte.",
+  "hi": "इन स्क्रीनशॉट में कोई सब्सक्रिप्शन नहीं मिला। एक महीने के कार्ड भुगतान वाला स्टेटमेंट पेज आज़माएँ।",
+  "it": "Nessun abbonamento trovato in questi screenshot. Prova una pagina dell'estratto con un mese di pagamenti con carta.",
+  "ja": "このスクショにはサブスクが見つかりません。1か月分のカード支払いが載った明細で試してください。",
+  "pt": "Nenhuma assinatura encontrada nesses prints. Tente uma página do extrato com um mês de pagamentos no cartão.",
+  "zh": "这些截图里没有找到订阅。试试包含一个月刷卡记录的账单页面。"
+ },
+ "Notifications are off for Tenzy. Turn them on in Settings to get the reminder.": {
+  "de": "Mitteilungen für Tenzy sind aus. Schalte sie in den Einstellungen ein, um die Erinnerung zu bekommen.",
+  "es": "Las notificaciones de Tenzy están desactivadas. Actívalas en Ajustes para recibir el recordatorio.",
+  "fr": "Les notifications de Tenzy sont désactivées. Active-les dans Réglages pour recevoir le rappel.",
+  "hi": "Tenzy की सूचनाएँ बंद हैं। रिमाइंडर पाने के लिए सेटिंग्स में चालू करें।",
+  "it": "Le notifiche di Tenzy sono disattivate. Attivale in Impostazioni per ricevere il promemoria.",
+  "ja": "Tenzyの通知がオフです。設定でオンにするとリマインダーが届きます。",
+  "pt": "As notificações do Tenzy estão desligadas. Ative em Ajustes para receber o lembrete.",
+  "zh": "Tenzy 的通知已关闭。在设置中打开即可收到提醒。"
+ },
+ "Pick statement screenshots": {
+  "de": "Kontoauszug-Screenshots wählen",
+  "es": "Elegir capturas del extracto",
+  "fr": "Choisir des captures du relevé",
+  "hi": "स्टेटमेंट के स्क्रीनशॉट चुनें",
+  "it": "Scegli screenshot dell'estratto",
+  "ja": "明細のスクショを選ぶ",
+  "pt": "Escolher prints do extrato",
+  "zh": "选择账单截图"
+ },
+ "Read from your screenshots on your phone; nothing is uploaded. Prices are what your statement shows.": {
+  "de": "Auf deinem Handy aus deinen Screenshots gelesen; nichts wird hochgeladen. Die Preise stammen aus deinem Auszug.",
+  "es": "Leído de tus capturas en tu teléfono; no se sube nada. Los precios son los de tu extracto.",
+  "fr": "Lu à partir de tes captures sur ton téléphone ; rien n'est envoyé. Les prix sont ceux de ton relevé.",
+  "hi": "आपके फ़ोन पर आपके स्क्रीनशॉट से पढ़ा गया; कुछ भी अपलोड नहीं होता। कीमतें आपके स्टेटमेंट के अनुसार हैं।",
+  "it": "Letto dai tuoi screenshot sul telefono; non viene caricato nulla. I prezzi sono quelli dell'estratto.",
+  "ja": "スマホ上でスクショから読み取り、何もアップロードしません。金額は明細のとおりです。",
+  "pt": "Lido dos seus prints no seu celular; nada é enviado. Os preços são os do seu extrato.",
+  "zh": "在你的手机上从截图读取，不上传任何内容。价格以账单为准。"
+ },
+ "Reading your statement…": {
+  "de": "Lese deinen Auszug …",
+  "es": "Leyendo tu extracto…",
+  "fr": "Lecture de ton relevé…",
+  "hi": "आपका स्टेटमेंट पढ़ रहे हैं…",
+  "it": "Leggo l'estratto…",
+  "ja": "明細を読み取り中…",
+  "pt": "Lendo seu extrato…",
+  "zh": "正在读取账单…"
+ },
+ "Subscriptions": {
+  "de": "Abos",
+  "es": "Suscripciones",
+  "fr": "Abonnements",
+  "hi": "सब्सक्रिप्शन",
+  "it": "Abbonamenti",
+  "ja": "サブスク",
+  "pt": "Assinaturas",
+  "zh": "订阅"
+ },
+ "You pay about": {
+  "de": "Du zahlst etwa",
+  "es": "Pagas unos",
+  "fr": "Tu paies environ",
+  "hi": "आप लगभग देते हैं",
+  "it": "Paghi circa",
+  "ja": "年間の支払い",
+  "pt": "Você paga cerca de",
+  "zh": "你大约支付"
+ },
+ "a month": {
+  "de": "im Monat",
+  "es": "al mes",
+  "fr": "par mois",
+  "hi": "प्रति माह",
+  "it": "al mese",
+  "ja": "/月",
+  "pt": "por mês",
+  "zh": "每月"
+ },
+ "a year": {
+  "de": "im Jahr",
+  "es": "al año",
+  "fr": "par an",
+  "hi": "प्रति वर्ष",
+  "it": "all'anno",
+  "ja": "/年",
+  "pt": "por ano",
+  "zh": "每年"
+ },
+ "a year for": {
+  "de": "im Jahr für",
+  "es": "al año por",
+  "fr": "par an pour",
+  "hi": "प्रति वर्ष, इतने के लिए:",
+  "it": "all'anno per",
+  "ja": "年間・対象",
+  "pt": "por ano por",
+  "zh": "每年，共"
+ },
+ "renews in 2 days": {
+  "de": "verlängert sich in 2 Tagen",
+  "es": "se renueva en 2 días",
+  "fr": "se renouvelle dans 2 jours",
+  "hi": "2 दिन में रिन्यू होगा",
+  "it": "si rinnova tra 2 giorni",
+  "ja": "あと2日で更新",
+  "pt": "renova em 2 dias",
+  "zh": "2 天后续费"
+ },
+ "subscription": {
+  "de": "Abo",
+  "es": "suscripción",
+  "fr": "abonnement",
+  "hi": "सब्सक्रिप्शन",
+  "it": "abbonamento",
+  "ja": "件のサブスク",
+  "pt": "assinatura",
+  "zh": "个订阅"
+ },
+ "subscriptions": {
+  "de": "Abos",
+  "es": "suscripciones",
+  "fr": "abonnements",
+  "hi": "सब्सक्रिप्शन",
+  "it": "abbonamenti",
+  "ja": "件のサブスク",
+  "pt": "assinaturas",
+  "zh": "个订阅"
+ },
+ "Find my subscriptions": {
+  "de": "Meine Abos finden",
+  "es": "Encontrar mis suscripciones",
+  "fr": "Trouver mes abonnements",
+  "hi": "मेरी सदस्यताएँ खोजें",
+  "it": "Trova i miei abbonamenti",
+  "ja": "サブスクを探す",
+  "pt": "Encontrar minhas assinaturas",
+  "zh": "找出我的订阅"
+ },
+ "Find what you pay for, cancel the rest": {
+  "de": "Sieh, was du zahlst, kündige den Rest",
+  "es": "Mira qué pagas, cancela el resto",
+  "fr": "Vois ce que tu paies, résilie le reste",
+  "hi": "देखें किसका भुगतान करते हैं, बाकी रद्द करें",
+  "it": "Scopri cosa paghi, disdici il resto",
+  "ja": "支払い中のものを見つけ、不要なら解約",
+  "pt": "Veja o que você paga, cancele o resto",
+  "zh": "看清在付哪些，取消其余"
+ },
+ "Screenshot your bank or card statement and see every subscription you pay for, what it costs a year, when it charges next, and how to cancel. Read on your phone; nothing is uploaded.": {
+  "de": "Mach Screenshots deines Bank- oder Kartenauszugs und sieh jedes Abo, das du zahlst, was es im Jahr kostet, wann es als Nächstes abbucht und wie du kündigst. Auf deinem Handy gelesen; nichts wird hochgeladen.",
+  "es": "Haz capturas de tu extracto bancario o de tarjeta y verás cada suscripción que pagas, lo que cuesta al año, cuándo se cobra la próxima vez y cómo cancelarla. Se lee en tu teléfono; no se sube nada.",
+  "fr": "Fais des captures de ton relevé bancaire ou de carte et vois chaque abonnement payé, son coût annuel, son prochain prélèvement et comment le résilier. Lu sur ton téléphone ; rien n'est envoyé.",
+  "hi": "अपने बैंक या कार्ड स्टेटमेंट का स्क्रीनशॉट लें और हर सदस्यता देखें जिसका आप भुगतान करते हैं, सालाना कितना लगता है, अगला शुल्क कब है और कैसे रद्द करें। आपके फ़ोन पर पढ़ा जाता है; कुछ भी अपलोड नहीं होता।",
+  "it": "Fai uno screenshot dell'estratto conto o della carta e vedi ogni abbonamento che paghi, quanto costa all'anno, quando addebita di nuovo e come disdirlo. Letto sul telefono; nulla viene caricato.",
+  "ja": "銀行やカードの明細をスクショすると、支払い中のサブスク、年間費用、次の請求日、解約方法がすべてわかります。読み取りはスマホ内で、何もアップロードしません。",
+  "pt": "Tire prints do extrato do banco ou do cartão e veja cada assinatura que você paga, quanto custa por ano, quando cobra de novo e como cancelar. Lido no seu celular; nada é enviado.",
+  "zh": "截取银行或信用卡账单，就能看到你付费的每项订阅、每年花费、下次扣款时间以及如何取消。在手机上读取，不上传任何内容。"
  }
 }
