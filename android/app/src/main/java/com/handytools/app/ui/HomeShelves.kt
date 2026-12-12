@@ -40,8 +40,8 @@ object HomeShelves {
         // 29 Nov: the car moved here from Phone so Phone fits Shrink Videos and Shrink Photos on one screen (9 a tab).
         Shelf("day", "Everyday", "Medicines, your morning, bills, receipts, your car and old photos",
             listOf("medreminder", "brief", "sorted", "receipts", "pricecheck", "wallet", "parked", "gpsdash", "memory")),
-        Shelf("phone", "Phone", "Space, shrinking, battery, network and light",
-            listOf("cleanup", "shrinkvideos", "shrinkphotos", "storage", "myphone", "network", "instruments", "flashlight", "quick")),
+        Shelf("phone", "Phone", "Find your phone, space, shrinking, battery, network and light",
+            listOf("findphone", "cleanup", "shrinkvideos", "shrinkphotos", "storage", "myphone", "network", "instruments", "flashlight", "quick")),
     )
 
     /** What each tile says: the job, in the words people search with. Matches the iPhone's names where it can. */
@@ -59,7 +59,7 @@ object HomeShelves {
         "wallet" to "Keep my cards",
         "cleanup" to "Free up space", "shrinkvideos" to "Shrink big videos", "shrinkphotos" to "Shrink big photos", "storage" to "See what's using space", "myphone" to "About my phone",
         "network" to "Test my internet", "instruments" to "Level and compass", "flashlight" to "Flashlight and SOS",
-        "quick" to "Quick buttons", "parked" to "Find my car", "gpsdash" to "Speedometer",
+        "quick" to "Quick buttons", "findphone" to "Find my phone", "parked" to "Find my car", "gpsdash" to "Speedometer",
     )
 
     fun jobName(route: String): String? = jobNames[route]

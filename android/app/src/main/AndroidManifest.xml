@@ -15,6 +15,12 @@
     <uses-permission android:name="android.permission.NFC" />
     <uses-feature android:name="android.hardware.nfc" android:required="false" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Find My Phone: keeps hearing claps/whistles with the screen locked, only after the person taps Turn on,
+         on-device, nothing recorded. Play Console needs the matching foreground-service declaration (microphone). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <!-- "If found, please call" sets the lock screen picture directly (normal, install-time). -->
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
     <uses-permission android:name="android.permission.FLASHLIGHT" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_CONTACTS" />
@@ -147,6 +153,11 @@
             android:name=".tools.builder.PhotoWatchJob"
             android:exported="true"
             android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <service
+            android:name=".tools.findphone.FindPhoneService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
 
         <!-- Flashlight quick-settings tile (flashlight is a standard, unrestricted tool). -->
         <service
