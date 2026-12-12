@@ -1,40 +1,40 @@
-	 Executed 3 tests, with 0 failures (0 unexpected) in 19.328 (19.332) seconds
-Test Suite 'Animate3DTests' started at 2026-12-12 20:49:39.233.
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
-2026-12-12 20:49:53.328641+0000 HandyTools[8839:44126] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 20:49:53.496074+0000 HandyTools[8839:44126] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|zoomPulse|8.9 s of video in 40.0 s
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (51.255 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
-2026-12-12 20:50:42.109691+0000 HandyTools[8839:43697] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 20:50:42.114379+0000 HandyTools[8839:43697] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|crossfade|10.1 s of video in 35.5 s
-Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (46.986 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
-2026-12-12 20:51:25.644224+0000 HandyTools[8839:33860] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 20:51:25.648306+0000 HandyTools[8839:33860] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|dust|11.2 s of video in 24.3 s
-Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (32.529 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
-2026-12-12 20:51:53.563882+0000 HandyTools[8839:43698] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 20:51:53.570708+0000 HandyTools[8839:43698] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|glitch|8.9 s of video in 17.9 s
-Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (21.521 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
-2026-12-12 20:52:17.761218+0000 HandyTools[8839:43698] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 20:52:17.777559+0000 HandyTools[8839:43698] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|heart|10.6 s of video in 62.0 s
-Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (68.212 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
-2026-12-12 20:53:23.965977+0000 HandyTools[8839:44130] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 20:53:23.972639+0000 HandyTools[8839:44130] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|iris|10.1 s of video in 43.8 s
-Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (48.024 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
-2026-12-12 20:54:18.931880+0000 HandyTools[8839:43698] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 20:54:18.950130+0000 HandyTools[8839:43698] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|kenBurns|10.1 s of video in 37.1 s
-Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (48.232 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
-2026-12-12 20:55:12.627114+0000 HandyTools[8839:44127] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 20:55:12.632521+0000 HandyTools[8839:44127] [] (Fig) signalled err=-12900 at <>:2705
+Test Case '-[HandyToolsTests.CutoutStudioTests testRunsOffTheEdgeIsSaidOnlyWhenItDoes]' started.
+Test Case '-[HandyToolsTests.CutoutStudioTests testRunsOffTheEdgeIsSaidOnlyWhenItDoes]' passed (0.250 seconds).
+Test Case '-[HandyToolsTests.CutoutStudioTests testShapesComeOutTheRightProportions]' started.
+Test Case '-[HandyToolsTests.CutoutStudioTests testShapesComeOutTheRightProportions]' passed (0.393 seconds).
+Test Suite 'CutoutStudioTests' passed at 2026-12-12 21:06:41.930.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.642 (0.646) seconds
+Test Suite 'DeletedNoteTests' started at 2026-12-12 21:06:41.931.
+Test Case '-[HandyToolsTests.DeletedNoteTests testSnoozeLastsAMonth]' started.
+Test Case '-[HandyToolsTests.DeletedNoteTests testSnoozeLastsAMonth]' passed (0.008 seconds).
+Test Suite 'DeletedNoteTests' passed at 2026-12-12 21:06:41.940.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.008 (0.009) seconds
+Test Suite 'DetailsAskTests' started at 2026-12-12 21:06:41.940.
+Test Case '-[HandyToolsTests.DetailsAskTests testAReplyFindsTheSamePersonByPhoneOrEmail]' started.
+Test Case '-[HandyToolsTests.DetailsAskTests testAReplyFindsTheSamePersonByPhoneOrEmail]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.DetailsAskTests testAReplyFromThePageOrTheAppLinkIsRead]' started.
+Test Case '-[HandyToolsTests.DetailsAskTests testAReplyFromThePageOrTheAppLinkIsRead]' passed (0.015 seconds).
+Test Case '-[HandyToolsTests.DetailsAskTests testJunkAndEmptyRepliesAreRefusedAndTextIsCleaned]' started.
+Test Case '-[HandyToolsTests.DetailsAskTests testJunkAndEmptyRepliesAreRefusedAndTextIsCleaned]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.DetailsAskTests testTheAskLinkCarriesTheRequestAfterTheHash]' started.
+Test Case '-[HandyToolsTests.DetailsAskTests testTheAskLinkCarriesTheRequestAfterTheHash]' passed (0.007 seconds).
+Test Suite 'DetailsAskTests' passed at 2026-12-12 21:06:42.279.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.030 (0.339) seconds
+Test Suite 'DriveDayTests' started at 2026-12-12 21:06:42.280.
+Test Case '-[HandyToolsTests.DriveDayTests testOnlyTodaysDrivesAreCalledToday]' started.
+Test Case '-[HandyToolsTests.DriveDayTests testOnlyTodaysDrivesAreCalledToday]' passed (0.009 seconds).
+Test Case '-[HandyToolsTests.DriveDayTests testYesterdaysDrivesAreNotCalledToday]' started.
+Test Case '-[HandyToolsTests.DriveDayTests testYesterdaysDrivesAreNotCalledToday]' passed (0.005 seconds).
+Test Suite 'DriveDayTests' passed at 2026-12-12 21:06:42.297.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.014 (0.017) seconds
+Test Suite 'EmptyCutoutTests' started at 2026-12-12 21:06:42.297.
+Test Case '-[HandyToolsTests.EmptyCutoutTests testAnEmptyCutoutCountsAsNothing]' started.
+Test Case '-[HandyToolsTests.EmptyCutoutTests testAnEmptyCutoutCountsAsNothing]' passed (0.097 seconds).
+Test Case '-[HandyToolsTests.EmptyCutoutTests testASubjectCountsAsThere]' started.
+Test Case '-[HandyToolsTests.EmptyCutoutTests testASubjectCountsAsThere]' passed (0.004 seconds).
+Test Suite 'EmptyCutoutTests' passed at 2026-12-12 21:06:42.401.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.101 (0.103) seconds
+Test Suite 'EngineTests' started at 2026-12-12 21:06:42.401.
+Test Case '-[HandyToolsTests.EngineTests testAChangingClockDoesntHideTheRepeatedHeader]' started.
+Test Case '-[HandyToolsTests.EngineTests testAChangingClockDoesntHideTheRepeatedHeader]' passed (1.575 seconds).
+Test Case '-[HandyToolsTests.EngineTests testAnimateLooksAndPrintableFlipbook]' started.
