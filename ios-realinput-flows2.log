@@ -47,8 +47,11 @@ REALINPUT whiteboard-email: result (run-result)
 REALINPUT chat-scam: result (run-result)
 REALINPUT rewrite-clear: result (run-result)
 REALINPUT signature-contact: result (run-result)
-Test Case '-[HandyToolsUITests.RealInputTests testSecondHalfOfFlowsRunOnRealFiles]' passed (1401.127 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 1401.127 (1401.149) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 1401.127 (1401.156) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 1401.127 (1401.157) seconds
+REALINPUT photo-words: result (run-result)
+REALINPUT photo-listen: result (run-result)
+Test Case '-[HandyToolsUITests.RealInputTests testSecondHalfOfFlowsRunOnRealFiles]' passed (1734.834 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 1734.834 (1734.857) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 1734.834 (1734.864) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 1734.834 (1734.869) seconds
 ** TEST EXECUTE SUCCEEDED **
+SLOW| main thread busy at 17:41:05 (sample 19): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance ChainRunView | closure #1 in static ChainRunView.$s10HandyTools12ChainRunViewV12hasSignature33_2BFEDDCB9BAB6E6EA7A89924BC47421ALL5StatefMp_20_initialStoredValue_fMu_.getter | static DocEngine.savedSignature.getter | Optional.flatMap<A, B>(_:)
