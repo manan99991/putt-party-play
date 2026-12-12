@@ -27,6 +27,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Dashboard
 import androidx.compose.material.icons.outlined.WbSunny
 import androidx.compose.material.icons.outlined.ViewInAr
 import androidx.compose.material.icons.outlined.ViewAgenda
@@ -246,6 +247,7 @@ private fun routeIcon(route: String): ImageVector? = when (route) {
     "inventory" -> Icons.Outlined.Inventory2
     "subfinder" -> Icons.Outlined.Subscriptions
     "billsplit" -> Icons.Outlined.CallSplit
+    "collage" -> Icons.Outlined.Dashboard
     "medreminder" -> Icons.Outlined.Medication
     "brief" -> Icons.Outlined.WbSunny
     "sorted" -> Icons.Outlined.ReceiptLong

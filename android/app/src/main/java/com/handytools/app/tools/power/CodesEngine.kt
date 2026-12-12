@@ -278,6 +278,18 @@ object CodesEngine {
         else { ctx.contentResolver.openOutputStream(uri)?.use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }; true }
     } catch (_: Exception) { false }
 
+    /** Save a JPEG into the gallery (Pictures/Tenzy on API 29+): photos and collages, where a PNG would be needlessly big. */
+    fun saveJpegToGallery(ctx: Context, bmp: Bitmap, name: String): Boolean = try {
+        val values = ContentValues().apply {
+            put(MediaStore.Images.Media.DISPLAY_NAME, name)
+            put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
+            if (Build.VERSION.SDK_INT >= 29) put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/Tenzy")
+        }
+        val uri = ctx.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
+        if (uri == null) false
+        else { ctx.contentResolver.openOutputStream(uri)?.use { bmp.compress(Bitmap.CompressFormat.JPEG, 92, it) }; com.handytools.app.RatingAsk.keptSomething(ctx); true }
+    } catch (_: Exception) { false }
+
     /** Write a PNG into cacheDir so it can be handed to the share sheet via the app FileProvider. */
     fun cachePng(ctx: Context, bmp: Bitmap, prefix: String): File? = try {
         val f = File(ctx.cacheDir, "$prefix-${System.currentTimeMillis()}.png")
