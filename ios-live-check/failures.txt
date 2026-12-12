@@ -1,1 +1,16 @@
-passed: 162
+passed: 804
+	 Executed 1 test, with 1 failure (0 unexpected) in 0.024 (0.027) seconds
+	 Executed 10 tests, with 1 failure (0 unexpected) in 0.078 (0.117) seconds
+	 Executed 3 tests, with 1 failure (0 unexpected) in 0.183 (0.189) seconds
+	 Executed 6 tests, with 1 failure (0 unexpected) in 0.171 (0.178) seconds
+	 Executed 9 tests, with 1 failure (0 unexpected) in 8.417 (8.463) seconds
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/HomeShelvesTests.swift:53: error: -[HandyToolsTests.HomeShelvesTests testFlashlightAndContactsHaveTiles] : XCTAssertEqual failed: ("Optional(Optional("findphone"))") is not equal to ("Optional(Optional("contacts"))") - Contacts leads the Phone tab
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PhoneFinderTests.swift:79: error: -[HandyToolsTests.PhoneFinderTests testClapsOverSpeechAndMusicRing] : XCTAssertTrue failed
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/PricingTests.swift:29: error: -[HandyToolsTests.PricingTests testMostToolsArePro] : XCTAssertEqual failed: ("14") is not equal to ("13")
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/QuickAnswerTests.swift:8: error: -[HandyToolsTests.QuickAnswerTests testConversions] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("1 cup = 16 tbsp")")
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/ResultScreenTests.swift:17: error: -[HandyToolsTests.ResultScreenTests testEveryReadyMadeToolLandsOnItsJobsScreenOrIsAnOpenGap] : XCTAssertEqual failed: ("["photo-words — Copy the words from a photo"]") is not equal to ("[]") - ready-made tools ending on the plain result that aren't on the known-gap list
+Test Case '-[HandyToolsTests.HomeShelvesTests testFlashlightAndContactsHaveTiles]' failed (0.015 seconds).
+Test Case '-[HandyToolsTests.PhoneFinderTests testClapsOverSpeechAndMusicRing]' failed (1.593 seconds).
+Test Case '-[HandyToolsTests.PricingTests testMostToolsArePro]' failed (0.050 seconds).
+Test Case '-[HandyToolsTests.QuickAnswerTests testConversions]' failed (0.169 seconds).
+Test Case '-[HandyToolsTests.ResultScreenTests testEveryReadyMadeToolLandsOnItsJobsScreenOrIsAnOpenGap]' failed (0.024 seconds).
