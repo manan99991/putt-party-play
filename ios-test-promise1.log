@@ -1,27 +1,27 @@
 == promise1 (results)
-Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' passed (24.864 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' passed (10.822 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' passed (81.631 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' passed (13.274 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' passed (9.268 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' passed (9.497 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' passed (8.073 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testBusinessCardsAutorunSavesTheContact]' passed (28.757 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testDrivesAutorunLogsTheWorkDrive]' passed (11.545 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testEveryHomeTileOpensItsTool]' passed (82.191 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFinishedPhotoOpensFullSizeAndCloses]' passed (13.343 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFirstMinuteDemoFinishesWithAResult]' passed (9.321 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testForYouCardShowsTheCarAndNotNowPutsItAway]' passed (9.445 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testFunPhotoFinishOffersOtherLooks]' passed (8.154 seconds).
 DIAG| home before swipe: card (20.0, 681.0, 362.0, 70.0) top (58.666666666666664, 157.66666666666666, 209.33333333333334, 20.0) window (0.0, 0.0, 402.0, 874.0) fit step=1 scale=nil natural=697 shown=697 room=725 refits=0
 DIAG| home after swipe: card (20.0, 681.0, 362.0, 70.0) top (58.666666666666664, 157.66666666666666, 209.33333333333334, 20.0) fit step=1 scale=nil natural=697 shown=697 room=725 refits=0
-Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling]' passed (10.472 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testInvoiceOpensFromBusinessMakesAPDFAndWaitsUntilPaid]' passed (15.869 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testPortalPDFShowsItsSizeCheck]' passed (9.589 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce]' passed (16.618 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testReceiptTestRunKeepsTheAppAnswering]' passed (22.525 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testHomeFitsOnOneScreenWithoutScrolling]' passed (10.312 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testInvoiceOpensFromBusinessMakesAPDFAndWaitsUntilPaid]' passed (15.740 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testPortalPDFShowsItsSizeCheck]' passed (9.630 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testProtectPDFDoesEverythingAtOnce]' passed (16.496 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testReceiptTestRunKeepsTheAppAnswering]' passed (23.290 seconds).
 DIAG| share sheet for table-csv took 3.1 s (opened: true)
 DIAG| share sheet still open after close attempt 1 (table-csv)
 DIAG| after table-csv round 1: Done exists=true hittable=true; button hittable=false
-Test Case '-[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay]' passed (31.223 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testTappingNearAPhotosEdgePicksThatPhoto]' passed (38.741 seconds).
-DIAG| VIDEOFX 1s: flip 0 poster true loading false rendered false rolling true playing true item true status 1 wait - err - log - size 1080 t 1.0
-DIAG| VIDEOFX moving at 1s: flip 0 poster true loading false rendered false rolling true playing true item true status 1 wait - err - log - size 1080 t 1.0
-Test Case '-[HandyToolsUITests.PromiseTests testVideoEffectsPreviewIsNeverABlackBox]' passed (11.083 seconds).
-Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' passed (9.281 seconds).
-	 Executed 16 tests, with 0 failures (0 unexpected) in 322.832 (322.866) seconds
-	 Executed 16 tests, with 0 failures (0 unexpected) in 322.832 (322.868) seconds
-	 Executed 16 tests, with 0 failures (0 unexpected) in 322.832 (322.870) seconds
+Test Case '-[HandyToolsUITests.PromiseTests testTableShareLinkTheOldWay]' passed (31.474 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testTappingNearAPhotosEdgePicksThatPhoto]' passed (38.790 seconds).
+DIAG| VIDEOFX 1s: flip 0 poster true loading false rendered false rolling true playing true item true status 1 wait - err - log - size 1080 t 1.1
+DIAG| VIDEOFX moving at 1s: flip 0 poster true loading false rendered false rolling true playing true item true status 1 wait - err - log - size 1080 t 1.1
+Test Case '-[HandyToolsUITests.PromiseTests testVideoEffectsPreviewIsNeverABlackBox]' passed (11.140 seconds).
+Test Case '-[HandyToolsUITests.PromiseTests testVoiceToolsLetYouSwitchVoiceOnTheResult]' passed (9.159 seconds).
+	 Executed 16 tests, with 0 failures (0 unexpected) in 328.787 (328.870) seconds
+	 Executed 16 tests, with 0 failures (0 unexpected) in 328.787 (328.871) seconds
+	 Executed 16 tests, with 0 failures (0 unexpected) in 328.787 (328.873) seconds
