@@ -1,40 +1,40 @@
-2026-12-12 22:49:09.736929+0000 HandyTools[19179:61403] [API] cannot add handler to 0 from 0 - dropping
-2026-12-12 22:49:09.737200+0000 HandyTools[19179:61403] [API] cannot add handler to 0 from 0 - dropping
-2026-12-12 22:49:09.852897+0000 HandyTools[19179:61403] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:236
-2026-12-12 22:49:09.853195+0000 HandyTools[19179:61403] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:236
-2026-12-12 22:49:09.853549+0000 HandyTools[19179:61403] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:236
-2026-12-12 22:49:09.853814+0000 HandyTools[19179:61403] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:236
-2026-12-12 22:49:09.857894+0000 HandyTools[19179:61403] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:990
-2026-12-12 22:49:09.858182+0000 HandyTools[19179:61403] [] (Fig) signalled err=-12710 at <>:645
-2026-12-12 22:49:09.862849+0000 HandyTools[19179:61403] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:990
-2026-12-12 22:49:10.137973+0000 HandyTools[19179:61403] [] (Fig) signalled err=-12710 at <>:645
-2026-12-12 22:49:10.139127+0000 HandyTools[19179:61403] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:990
-2026-12-12 22:49:10.139514+0000 HandyTools[19179:61403] [] (Fig) signalled err=-12710 at <>:645
-2026-12-12 22:49:10.139940+0000 HandyTools[19179:61403] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:236
-2026-12-12 22:49:10.140249+0000 HandyTools[19179:61403] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:236
-2026-12-12 22:49:10.656787+0000 HandyTools[19179:61403] [API] cannot add handler to 0 from 0 - dropping
-2026-12-12 22:49:10.657162+0000 HandyTools[19179:61403] [API] cannot add handler to 0 from 0 - dropping
-2026-12-12 22:49:10.713538+0000 HandyTools[19179:61403] [API] cannot add handler to 0 from 0 - dropping
-2026-12-12 22:49:10.713728+0000 HandyTools[19179:61403] [API] cannot add handler to 0 from 0 - dropping
-2026-12-12 22:49:10.985857+0000 HandyTools[19179:61403] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
-2026-12-12 22:49:11.109265+0000 HandyTools[19179:61403] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
-2026-12-12 22:49:11.154200+0000 HandyTools[19179:61403] [API] cannot add handler to 0 from 0 - dropping
-2026-12-12 22:49:11.154779+0000 HandyTools[19179:61403] [API] cannot add handler to 0 from 0 - dropping
-2026-12-12 22:49:11.230067+0000 HandyTools[19179:61403] [API] cannot add handler to 0 from 0 - dropping
-2026-12-12 22:49:11.230426+0000 HandyTools[19179:61403] [API] cannot add handler to 0 from 0 - dropping
-2026-12-12 22:49:11.240163+0000 HandyTools[19179:61403] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
-2026-12-12 22:49:11.283893+0000 HandyTools[19179:61403] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
-2026-12-12 22:49:11.358060+0000 HandyTools[19179:61403] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
-2026-12-12 22:49:11.413065+0000 HandyTools[19179:61403] [API] cannot add handler to 0 from 0 - dropping
-2026-12-12 22:49:11.433097+0000 HandyTools[19179:61403] [API] cannot add handler to 0 from 0 - dropping
-2026-12-12 22:49:11.476968+0000 HandyTools[19179:61403] [API] cannot add handler to 0 from 0 - dropping
-2026-12-12 22:49:11.477293+0000 HandyTools[19179:61403] [API] cannot add handler to 0 from 0 - dropping
-Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (9.163 seconds).
-Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.039 seconds).
-Test Suite 'AlertOpensPageTests' passed at 2026-12-12 22:49:11.542.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 9.203 (9.223) seconds
-Test Suite 'Animate3DTests' started at 2026-12-12 22:49:11.542.
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
-2026-12-12 22:49:25.256588+0000 HandyTools[19179:62947] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 22:49:25.440565+0000 HandyTools[19179:62947] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 22:56:13.755558+0000 HandyTools[19179:84302] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 22:56:13.763746+0000 HandyTools[19179:84302] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|cardFlip|10.6 s of video in 13.9 s
+Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' passed (17.364 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' started.
+2026-12-12 22:56:33.010946+0000 HandyTools[19179:90861] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 22:56:33.014163+0000 HandyTools[19179:90861] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|carousel|15.5 s of video in 22.1 s
+Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' passed (27.408 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' started.
+2026-12-12 22:56:58.827637+0000 HandyTools[19179:90861] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 22:56:58.830323+0000 HandyTools[19179:90861] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|cube|16.3 s of video in 24.7 s
+Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' passed (28.456 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' started.
+2026-12-12 22:57:27.289436+0000 HandyTools[19179:82944] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 22:57:27.292071+0000 HandyTools[19179:82944] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|doors|11.2 s of video in 14.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' passed (18.314 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' started.
+2026-12-12 22:57:55.995663+0000 HandyTools[19179:93691] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 22:57:56.001351+0000 HandyTools[19179:93691] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|filmStrip|12.0 s of video in 36.3 s
+Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' passed (50.388 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheFlipbookIsARealStackOfPagesTurning]' started.
+2026-12-12 22:58:40.043484+0000 HandyTools[19179:90861] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 22:58:40.046313+0000 HandyTools[19179:90861] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|flipbook|6.8 s of video in 23.1 s
+Test Case '-[HandyToolsTests.Animate3DTests testTheFlipbookIsARealStackOfPagesTurning]' passed (30.890 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheFoldIsARealAccordion]' started.
+2026-12-12 22:59:07.302534+0000 HandyTools[19179:84814] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 22:59:07.305164+0000 HandyTools[19179:84814] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|fold|10.6 s of video in 23.7 s
+Test Case '-[HandyToolsTests.Animate3DTests testTheFoldIsARealAccordion]' passed (27.829 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testThePageTurnIsARealAlbum]' started.
+2026-12-12 22:59:34.750026+0000 HandyTools[19179:79213] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 22:59:34.755377+0000 HandyTools[19179:79213] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|pageTurn|14.2 s of video in 23.0 s
+Test Case '-[HandyToolsTests.Animate3DTests testThePageTurnIsARealAlbum]' passed (26.807 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testThePolaroidsDropOntoARealTable]' started.
