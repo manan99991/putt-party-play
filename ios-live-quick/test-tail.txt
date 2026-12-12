@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.FinishFactsTests testFinishedJobNotificationSaysWhatCameOut]' passed (0.020 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testGIFFactsReadFramesAndLoop]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testGIFFactsReadFramesAndLoop]' passed (0.004 seconds).
-2026-12-12 23:09:54.406838+0000 HandyTools[19179:158995] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.FinishFactsTests testIDCopyFactsSeeNoLocationInARedrawnPhotoAndCheckTheLimit]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testIDCopyFactsSeeNoLocationInARedrawnPhotoAndCheckTheLimit]' passed (0.017 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testMutingAVideoIsQuickAndKeepsThePicture]' started.
-2026-12-12 23:09:54.754453+0000 HandyTools[19179:158995] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 23:09:54.758952+0000 HandyTools[19179:158995] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 23:09:57.718799+0000 HandyTools[19179:161255] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-12 23:09:58.185180+0000 HandyTools[19179:161255] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-12 23:09:58.727267+0000 HandyTools[19179:161255] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-12 23:10:03.993880+0000 HandyTools[19179:159759] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.FinishFactsTests testMutingAVideoIsQuickAndKeepsThePicture]' passed (9.270 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testPDFFactsCountPagesAndSearchableWords]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testPDFFactsCountPagesAndSearchableWords]' passed (0.032 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testSampleToneIsAPlayableWav]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testSampleToneIsAPlayableWav]' passed (0.018 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testSpeedingUpKeepsTheVideoAndHalvesTheLength]' started.
-2026-12-12 23:10:04.072489+0000 HandyTools[19179:162162] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 23:10:04.073480+0000 HandyTools[19179:162162] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 23:10:04.131029+0000 HandyTools[19179:161205] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-12 23:10:05.483441+0000 HandyTools[19179:162162] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 23:10:05.483672+0000 HandyTools[19179:162162] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 23:10:05.484726+0000 HandyTools[19179:162162] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 23:10:05.489734+0000 HandyTools[19179:162162] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-12 23:10:05.489847+0000 HandyTools[19179:162162] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-12 23:10:05.490280+0000 HandyTools[19179:162162] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-Test Case '-[HandyToolsTests.FinishFactsTests testSpeedingUpKeepsTheVideoAndHalvesTheLength]' passed (3.715 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testVideoJoinTurnsClipsUprightAndKeepsThemVideos]' started.
-2026-12-12 23:10:07.788723+0000 HandyTools[19179:162165] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 23:10:07.790079+0000 HandyTools[19179:162165] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 23:10:09.450215+0000 HandyTools[19179:161255] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 23:10:09.451410+0000 HandyTools[19179:161255] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 23:10:10.644562+0000 HandyTools[19179:159759] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 23:10:10.645088+0000 HandyTools[19179:159759] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 23:10:10.645662+0000 HandyTools[19179:159759] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 23:10:10.647708+0000 HandyTools[19179:159759] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-12 23:10:10.647867+0000 HandyTools[19179:159759] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-12 23:10:10.649516+0000 HandyTools[19179:159759] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+Test Case '-[HandyToolsTests.VaultExpiryTests testMachineReadableLinesWin]' started.
+Test Case '-[HandyToolsTests.VaultExpiryTests testMachineReadableLinesWin]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.VaultExpiryTests testPassportExpiryIsReadFromTheLabelledLine]' started.
+Test Case '-[HandyToolsTests.VaultExpiryTests testPassportExpiryIsReadFromTheLabelledLine]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.VaultExpiryTests testRemindersSixMonthsAndOneMonthBeforeOnlyWhileAhead]' started.
+Test Case '-[HandyToolsTests.VaultExpiryTests testRemindersSixMonthsAndOneMonthBeforeOnlyWhileAhead]' passed (0.001 seconds).
+Test Suite 'VaultExpiryTests' passed at 2026-12-12 23:19:58.236.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.013 (0.015) seconds
+Test Suite 'VideoFXPlaybackTests' started at 2026-12-12 23:19:58.236.
+Test Case '-[HandyToolsTests.VideoFXPlaybackTests testPreviewPlaysWithTheEffectsOn]' started.
+2026-12-12 23:19:58.278641+0000 HandyTools[19179:215612] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 23:19:58.292017+0000 HandyTools[19179:215612] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 23:19:58.911805+0000 HandyTools[19179:211056] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 23:19:59.118062+0000 HandyTools[19179:211056] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 23:19:59.172260+0000 HandyTools[19179:211056] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 23:20:02.090969+0000 HandyTools[19179:212685] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 23:20:02.555834+0000 HandyTools[19179:205848] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 23:20:02.913635+0000 HandyTools[19179:212685] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 23:20:07.843530+0000 HandyTools[19179:215914] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 23:20:07.964601+0000 HandyTools[19179:205848] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 23:20:09.618380+0000 HandyTools[19179:215672] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+VIDEOFX| sample: codec 61766331 size (1080.0, 1350.0) duration 7.0
+2026-12-12 23:20:10.533027+0000 HandyTools[19179:215975] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22728
+2026-12-12 23:20:10.540019+0000 HandyTools[19179:215975] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 23:20:10.540271+0000 HandyTools[19179:215975] [] (Fig) signalled err=-12900 at <>:1250
+VIDEOFX| plain: frames 8 screen false status 1 t 1.58 wait - err - 0 - under - 0 log -
+VIDEOFX| comp: render (1080.0, 1350.0) frame 0.03333333333333333 instructions 1
+2026-12-12 23:20:12.196093+0000 HandyTools[19179:215975] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22728
+VIDEOFX| effects: frames 0 screen false status 2 t 0.00 wait AVPlayerWaitingWhileEvaluatingBufferingRateReason err AVFoundationErrorDomain -11800 An unknown error occurred (-12784) under NSOSStatusErrorDomain -12784 log -
+2026-12-12 23:20:12.834579+0000 HandyTools[19179:216115] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22728
+VIDEOFX| effects on screen: frames 0 screen true status 2 t 0.00 wait AVPlayerWaitingWhileEvaluatingBufferingRateReason err AVFoundationErrorDomain -11800 An unknown error occurred (-12784) under NSOSStatusErrorDomain -12784 log -
+VIDEOFX| live works: false on screen: false
+2026-12-12 23:20:13.060877+0000 HandyTools[19179:215991] [] <<<< IQ-Table >>>> signalled err=-16280 at <>:380
+2026-12-12 23:20:13.085319+0000 HandyTools[19179:215672] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 23:20:13.087902+0000 HandyTools[19179:215672] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 23:20:13.089911+0000 HandyTools[19179:215672] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 23:20:13.090220+0000 HandyTools[19179:215672] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 23:20:13.092545+0000 HandyTools[19179:215672] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
+2026-12-12 23:20:13.093194+0000 HandyTools[19179:215672] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-12 23:20:13.134580+0000 HandyTools[19179:216600] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
