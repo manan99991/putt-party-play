@@ -400,8 +400,8 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                 HaveTile("Photo", Icons.Outlined.Image, Color(0xFFD9F99D), Color(0xFF3F6212), Modifier.weight(1f)) { pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
                 HaveTile("Video", Icons.Outlined.PlayCircle, Color(0xFFDDD6FE), Color(0xFF5B21B6), Modifier.weight(1f)) { pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)) }
                 HaveTile("PDF", Icons.Outlined.PictureAsPdf, Color(0xFFFECACA), Color(0xFFB91C1C), Modifier.weight(1f)) { pickFile.launch(arrayOf("application/pdf")) }
-                HaveTile("Audio", Icons.Outlined.GraphicEq, Color(0xFFBFDBFE), Color(0xFF1D4ED8), Modifier.weight(1f)) { pickFile.launch(arrayOf("audio/*")) }
-                HaveTile("File", Icons.Outlined.Folder, Color(0xFFFDE68A), Color(0xFFB45309), Modifier.weight(1f)) { pickFile.launch(arrayOf("*/*")) }
+                HaveTile("Audio", Icons.Outlined.GraphicEq, Color(0xFFBFDBFE), Color(0xFF1D4ED8), Modifier.weight(1f)) { pickFile.launch(arrayOf("audio/" + "*")) }
+                HaveTile("File", Icons.Outlined.Folder, Color(0xFFFDE68A), Color(0xFFB45309), Modifier.weight(1f)) { pickFile.launch(arrayOf("*" + "/" + "*")) }
             }
 
             if (cards.isNotEmpty()) {
@@ -465,10 +465,9 @@ fun AllHelpersScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
         androidx.compose.material3.TextButton(onBack) { Text(I18n.t("‹ Back")) }
         Text(I18n.t("All helpers"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
         Spacer(Modifier.height(HandyTokens.Space8))
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         TextField(
             value = query, onValueChange = { query = it },
-            placeholder = { Text(I18n.t("Say or type what you need…"), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            placeholder = { Text(I18n.t("Find a helper"), maxLines = 1, overflow = TextOverflow.Ellipsis) },
             leadingIcon = { Icon(Icons.Outlined.Search, null, tint = Handy.palette.textSecondary) },
             trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Outlined.Close, I18n.t("Clear")) } },
             singleLine = true, shape = RoundedCornerShape(50),
