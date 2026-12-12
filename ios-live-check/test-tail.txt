@@ -1,40 +1,40 @@
-    t =    78.22s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =    79.23s     Requesting snapshot of accessibility hierarchy for app with pid 42863
-    t =    79.74s     Requesting snapshot of accessibility hierarchy for app with pid 42863
-    t =    79.83s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =    79.83s         Wait for com.tenzy.toolkit to idle
-    t =    79.83s         Find the Target Application 'com.tenzy.toolkit'
-    t =    79.87s         Check for interrupting elements affecting "Tenzy" Application
-    t =    79.93s         Synthesize event
-    t =    80.37s         Wait for com.tenzy.toolkit to idle
-    t =    80.92s     Requesting snapshot of accessibility hierarchy for app with pid 42863
-    t =    81.33s     Requesting snapshot of accessibility hierarchy for app with pid 42863
-    t =    81.41s     Terminate com.tenzy.toolkit:42863
-    t =    83.41s SMOKE vault
-SMOKE| vault opening at 2026-12-12 01:56:16 +0000
-    t =    83.41s     Open com.tenzy.toolkit
-    t =    83.42s         Launch com.tenzy.toolkit
-2026-12-12 01:56:16.759 xcodebuild[5171:22049] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-12 01:56:16.759 xcodebuild[5171:22049] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    84.51s             Setting up automation session
-    t =    94.81s             Wait for com.tenzy.toolkit to idle
-    t =    98.71s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =    99.72s     Requesting snapshot of accessibility hierarchy for app with pid 43511
-    t =   101.14s     Requesting snapshot of accessibility hierarchy for app with pid 43511
-    t =   101.21s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =   101.21s         Wait for com.tenzy.toolkit to idle
-    t =   101.21s         Find the Target Application 'com.tenzy.toolkit'
-    t =   101.27s         Check for interrupting elements affecting "Tenzy" Application
-    t =   101.44s         Synthesize event
-    t =   101.89s         Wait for com.tenzy.toolkit to idle
-    t =   102.14s     Requesting snapshot of accessibility hierarchy for app with pid 43511
-    t =   102.59s     Requesting snapshot of accessibility hierarchy for app with pid 43511
-    t =   102.67s     Terminate com.tenzy.toolkit:43511
-    t =   103.71s SMOKE speechnotes
-SMOKE| speechnotes opening at 2026-12-12 01:56:37 +0000
-    t =   103.71s     Open com.tenzy.toolkit
-    t =   103.71s         Launch com.tenzy.toolkit
-2026-12-12 01:56:37.046 xcodebuild[5171:22049] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-12 01:56:37.047 xcodebuild[5171:22049] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   104.50s             Setting up automation session
-    t =   114.44s             Wait for com.tenzy.toolkit to idle
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest/HandyToolsUITests --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest/Frameworks --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest/PlugIns --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest/SystemExtensions --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.JpkXSz/Metal.xctoolchain --toolchain /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/HandyTools.build/Debug-iphonesimulator/HandyToolsUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'HandyToolsUITests' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest/Info.plist --temp-dir-path /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/HandyTools.build/Debug-iphonesimulator/HandyToolsUITests.build/ssu --bundle-id com.tenzy.HandyToolsUITests --product-path /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest --extracted-metadata-path /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest/Metadata.appintents --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/HandyTools.build/Debug-iphonesimulator/HandyToolsUITests.build/HandyToolsUITests.DependencyMetadataFileList --source-file /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest/Info.plist --archive-ssu-assets
+2026-12-12 02:34:08.263 appintentsnltrainingprocessor[28502:76669] Parsing options for appintentsnltrainingprocessor
+2026-12-12 02:34:08.263 appintentsnltrainingprocessor[28502:76669] Starting AppIntents SSU YAML Generation
+2026-12-12 02:34:08.264 appintentsnltrainingprocessor[28502:76669] No AppShortcuts found - Skipping.
+
+MkDir /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app (in target 'HandyToolsUITests' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    /bin/mkdir -p /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app
+
+CopyAndPreserveArchs /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/HandyToolsUITests-Runner (in target 'HandyToolsUITests' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/HandyToolsUITests-Runner -extract arm64
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PkgInfo /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'HandyToolsUITests' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app
+
+CopyPlistFile /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/Info.plist /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'HandyToolsUITests' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME HandyToolsUITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER com.tenzy.HandyToolsUITests.xctrunner --macro-expansion TESTPRODUCTNAME HandyToolsUITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER com.tenzy.HandyToolsUITests --copy-value UIDeviceFamily /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest/Info.plist --outdir /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app -- /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+RegisterExecutionPolicyException /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest (in target 'HandyToolsUITests' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest
+
+Touch /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest (in target 'HandyToolsUITests' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    /usr/bin/touch -c /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest
+
+PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+
