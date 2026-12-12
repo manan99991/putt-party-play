@@ -1,40 +1,40 @@
-    t =   105.14s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
-    t =   115.72s Checking existence of `"studio-post" Any`
-    t =   125.88s Checking existence of `"studio-post" Any`
-    t =   136.20s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|31 s and still waiting
-    t =   146.55s Checking existence of `"studio-post" Any`
-    t =   156.98s Checking existence of `"studio-post" Any`
-    t =   167.34s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|62 s and still waiting
-    t =   177.73s Checking existence of `"studio-post" Any`
-    t =   188.22s Checking existence of `"studio-post" Any`
-    t =   198.60s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|93 s and still waiting
-    t =   209.00s Checking existence of `"studio-post" Any`
-    t =   219.30s Checking existence of `"studio-post" Any`
-    t =   229.82s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|125 s and still waiting
-    t =   241.01s Checking existence of `"studio-post" Any`
-    t =   252.21s Checking existence of `"studio-post" Any`
-    t =   263.35s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|159 s and still waiting
-    t =   274.32s Checking existence of `"studio-post" Any`
-    t =   284.61s Checking existence of `"studio-post" Any`
-    t =   295.29s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|190 s and still waiting
-    t =   305.70s Checking existence of `"studio-post" Any`
-    t =   316.27s Checking existence of `"studio-post" Any`
-    t =   327.06s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|224 s and still waiting
-    t =   340.31s Checking existence of `"studio-post" Any`
-    t =   351.37s Checking existence of `"studio-post" Any`
-    t =   362.32s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|257 s and still waiting
-    t =   372.67s Checking existence of `"studio-post" Any`
-    t =   382.94s Checking existence of `"studio-post" Any`
-    t =   393.30s Checking existence of `"studio-post" Any`
-WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|289 s and still waiting
-    t =   404.72s Checking existence of `"studio-post" Any`
-    t =   415.00s Checking existence of `"studio-post" Any`
+    t =   284.06s         Capturing element debug description
+    t =   284.89s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   284.89s         Checking existence of `"trailer-result" Any`
+    t =   285.00s         Capturing element debug description
+    t =   285.96s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   285.96s         Checking existence of `"trailer-result" Any`
+    t =   286.08s         Capturing element debug description
+    t =   286.91s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   286.91s         Checking existence of `"trailer-result" Any`
+    t =   287.02s         Capturing element debug description
+    t =   287.97s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   287.98s         Checking existence of `"trailer-result" Any`
+    t =   288.15s         Capturing element debug description
+    t =   288.89s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   288.89s         Checking existence of `"trailer-result" Any`
+    t =   288.97s         Capturing element debug description
+    t =   289.91s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   289.91s         Checking existence of `"trailer-result" Any`
+    t =   289.99s         Capturing element debug description
+    t =   290.93s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   290.93s         Checking existence of `"trailer-result" Any`
+    t =   291.02s         Capturing element debug description
+    t =   291.97s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   291.97s         Checking existence of `"trailer-result" Any`
+    t =   292.09s         Capturing element debug description
+    t =   292.93s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   292.93s         Checking existence of `"trailer-result" Any`
+    t =   292.99s         Capturing element debug description
+    t =   293.93s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   293.93s         Checking existence of `"trailer-result" Any`
+    t =   294.00s         Capturing element debug description
+    t =   294.94s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   294.94s         Checking existence of `"trailer-result" Any`
+    t =   295.11s         Capturing element debug description
+    t =   295.89s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   295.90s         Checking existence of `"trailer-result" Any`
+    t =   296.03s         Capturing element debug description
+    t =   296.03s     Checking existence of `"trailer-result" Any`
+    t =   296.14s Collecting debug information to assist test failure triage
+    t =   296.14s     Requesting snapshot of accessibility hierarchy for app with pid 11456
