@@ -1,40 +1,40 @@
-    t =    17.95s Type 'pdf' into "describe-field" TextField
-    t =    17.95s     Wait for com.tenzy.toolkit to idle
-    t =    17.96s     Find the "describe-field" TextField
-    t =    18.23s     Check for interrupting elements affecting "describe-field" TextField
-    t =    18.31s         Wait for com.apple.springboard to idle
-    t =    18.37s     Synthesize event
-    t =    18.64s     Wait for com.tenzy.toolkit to idle
-    t =    18.66s Terminate com.tenzy.toolkit:56038
-    t =    20.67s Tear Down
-Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (22.241 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' started.
-    t =     0.00s Start Test at 2026-12-12 15:16:09.602
-2026-12-12 15:16:09.727 xcodebuild[14108:46778] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-12 15:16:09.728 xcodebuild[14108:46778] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     0.04s Set Up
-    t =     0.04s Open com.tenzy.toolkit
-    t =     0.04s     Launch com.tenzy.toolkit
-    t =     2.64s         Setting up automation session
-    t =     8.47s         Wait for com.tenzy.toolkit to idle
-<unknown>:0: warning: -[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender] : Update the Info.plist: 1) `UIRequiresFullScreen` will soon be ignored. 2) Support for all orientations will soon be required.
-    t =    11.78s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    11.78s Get number of matches for: Descendants matching type Any
-    t =    12.15s Terminate com.tenzy.toolkit:56486
-    t =    13.17s Open com.tenzy.toolkit
-    t =    13.18s     Launch com.tenzy.toolkit
-2026-12-12 15:16:22.922 xcodebuild[14108:46778] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-12 15:16:22.922 xcodebuild[14108:46778] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    14.10s         Setting up automation session
-    t =    20.73s         Wait for com.tenzy.toolkit to idle
-    t =    24.21s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    24.21s Get number of matches for: Descendants matching type Any
-    t =    24.76s Terminate com.tenzy.toolkit:56684
-    t =    25.82s Tear Down
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (25.900 seconds).
-Test Suite 'ToolSmokeTests' passed at 2026-12-12 15:16:35.502.
-	 Executed 11 tests, with 0 failures (0 unexpected) in 1746.696 (1746.746) seconds
-Test Suite 'HandyToolsUITests.xctest' passed at 2026-12-12 15:16:35.506.
-	 Executed 11 tests, with 0 failures (0 unexpected) in 1746.696 (1746.750) seconds
-Test Suite 'Selected tests' passed at 2026-12-12 15:16:35.506.
-	 Executed 11 tests, with 0 failures (0 unexpected) in 1746.696 (1746.754) seconds
+    t =   257.53s             Wait for com.apple.springboard to idle
+    t =   257.58s         Synthesize event
+    t =   258.03s         Wait for com.tenzy.toolkit to idle
+    t =   258.10s     Requesting snapshot of accessibility hierarchy for app with pid 18167
+    t =   258.38s     Requesting snapshot of accessibility hierarchy for app with pid 18167
+    t =   258.57s     Terminate com.tenzy.toolkit:18167
+    t =   259.61s Tear Down
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' passed (260.224 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' started.
+    t =     0.00s Start Test at 2026-12-12 16:42:36.900
+    t =     0.14s Set Up
+    t =     0.14s SMOKE medreminder
+SMOKE| medreminder opening at 2026-12-12 16:42:37 +0000
+    t =     0.14s     Open com.tenzy.toolkit
+    t =     0.14s         Launch com.tenzy.toolkit
+2026-12-12 16:42:37.195 xcodebuild[7249:27880] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 16:42:37.195 xcodebuild[7249:27880] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.13s             Setting up automation session
+    t =     7.17s             Wait for com.tenzy.toolkit to idle
+<unknown>:0: warning: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3] : Update the Info.plist: 1) `UIRequiresFullScreen` will soon be ignored. 2) Support for all orientations will soon be required.
+    t =     9.95s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =    10.96s     Requesting snapshot of accessibility hierarchy for app with pid 18348
+    t =    11.30s     Requesting snapshot of accessibility hierarchy for app with pid 18348
+    t =    11.36s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =    11.36s         Wait for com.tenzy.toolkit to idle
+    t =    11.36s         Find the Target Application 'com.tenzy.toolkit'
+    t =    11.39s         Check for interrupting elements affecting "Tenzy" Application
+    t =    11.42s             Wait for com.apple.springboard to idle
+    t =    11.45s         Synthesize event
+    t =    11.89s         Wait for com.tenzy.toolkit to idle
+    t =    12.53s     Requesting snapshot of accessibility hierarchy for app with pid 18348
+    t =    12.68s     Requesting snapshot of accessibility hierarchy for app with pid 18348
+    t =    12.71s     Terminate com.tenzy.toolkit:18348
+    t =    13.74s SMOKE pricewatch
+SMOKE| pricewatch opening at 2026-12-12 16:42:50 +0000
+    t =    13.74s     Open com.tenzy.toolkit
+    t =    13.74s         Launch com.tenzy.toolkit
+2026-12-12 16:42:50.647 xcodebuild[7249:27880] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 16:42:50.647 xcodebuild[7249:27880] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    14.39s             Setting up automation session
