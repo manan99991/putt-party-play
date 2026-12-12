@@ -336,3 +336,11 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
 - **A new Home tile changes PromiseTests' tab counts (12 Dec).** `PromiseTests.testHomeAndToolsTabsReachEveryTool` holds the number
   of tiles per tab, and it only runs in the TestFlight workflow, not the staging check, so the 1.2.69 run went red on counts
   alone. Whenever HomeShelves changes, update that table in the same commit.
+- **A tool's first job asks for notifications, and on a fresh simulator that alert can swallow the next tap (12 Dec).** The 1.2.69
+  re-send went red only on `testFinishedPhotoOpensFullSizeAndCloses`: the tap meant for the photo dismissed "Tenzy would like to
+  send you notifications", and the "still visible" card then slid the photo down. A UI test that taps right after a job finishes
+  must clear springboard alerts (Allow / Don't Allow) and retry the tap once the layout settles.
+- **Android: a suspend call (`.await()`) inside a non-inline lambda doesn't compile (12 Dec).** `joinToString { … await() }` failed
+  CI; `map`/`forEach`/`runCatching` are inline and fine. Use a plain `for` loop when in doubt.
+- **Android: every `Icons.Outlined.X` on a new tile needs its own import line in HomeScreen.kt (12 Dec).** A `sed` with a `$` anchor
+  silently matched nothing and CI failed on unresolved icons. Insert imports with an exact-string replace and grep that they landed.
