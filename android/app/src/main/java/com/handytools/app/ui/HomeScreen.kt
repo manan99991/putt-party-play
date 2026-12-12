@@ -410,7 +410,7 @@ fun HomeScreen(onOpen: (String) -> Unit) {
     val results = if (query.trim().isEmpty()) TOOLS else searchTools(query)
     // Test report TZ-06: saved, so opening a tool from Settings (or Build) and coming back lands on that same tab,
     // not Home with Settings' old state showing through on the next switch.
-    var tab by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(0) }   // 0 Home · 1 Build · 2 Settings · 3 See all
+    var tab by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(0) }   // 0 Home · 1 My stuff · 2 Settings · 3 See all
 
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         // A soft wash in the current theme's primary colour so the home page has some life AND follows
@@ -430,10 +430,11 @@ fun HomeScreen(onOpen: (String) -> Unit) {
           Box(Modifier.weight(1f).fillMaxWidth()) {
             when (tab) {
                 // Home (23 Nov, same design as the iPhone): For you, every tab on screen, tiles named for the job.
-                0 -> HomeTabsScreen(onOpen = onOpen, onBuild = { said -> com.handytools.app.tools.builder.BuilderHandoff.ask = said; tab = 1 }, onSeeAll = { tab = 3 })
+                0 -> HomeTabsScreen(onOpen = onOpen, onBuild = { said -> com.handytools.app.tools.builder.BuilderHandoff.ask = said; onOpen("builder") }, onSeeAll = { tab = 3 })
                 // Test report TZ-05: Back on Build or Settings goes Home first, instead of leaving the app.
                 // (Registered before the screen, so the screen's own Back — closing a sheet — still wins.)
-                1 -> { androidx.activity.compose.BackHandler { tab = 0 }; Box(Modifier.fillMaxSize().statusBarsPadding()) { com.handytools.app.tools.builder.BuilderScreen() } }
+                // My stuff (the iPhone's middle tab, 12 Dec): your helpers, reminders, autoruns, results and sheets.
+                1 -> { androidx.activity.compose.BackHandler { tab = 0 }; MyStuffScreen(onOpen = onOpen) }
                 2 -> { androidx.activity.compose.BackHandler { tab = 0 }; SettingsScreen(onOpen = onOpen) }
                 // Home › See all: every helper by tab, searchable; Back (or the system back) returns Home.
                 3 -> { androidx.activity.compose.BackHandler { tab = 0 }; AllHelpersScreen(onOpen = onOpen, onBack = { tab = 0 }) }
@@ -514,7 +515,7 @@ fun HomeScreen(onOpen: (String) -> Unit) {
 private fun TenzyTabBar(selected: Int, onSelect: (Int) -> Unit) {
     val items = listOf(
         Triple(0, Icons.Outlined.Home, "Home"),
-        Triple(1, Icons.Outlined.Bolt, "Build"),
+        Triple(1, Icons.Outlined.Inventory2, "My stuff"),
         Triple(2, Icons.Outlined.Settings, "Settings")
     )
     Row(
