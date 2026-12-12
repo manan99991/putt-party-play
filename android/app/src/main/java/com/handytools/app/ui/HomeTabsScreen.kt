@@ -328,7 +328,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
 
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = HandyTokens.Gutter)) {
         Spacer(Modifier.height(HandyTokens.Space8))
-        // Tenzy's mark and name, then the greeting (the Figma design, 12 Dec).
+        // Tenzy's mark and name (the Figma design, 12 Dec; no greeting — Manan, 12 Dec).
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(30.dp).clip(RoundedCornerShape(9.dp)).background(Brush.linearGradient(listOf(Color(0xFFD2FF3A), Color(0xFF7B5CFF)))),
                 contentAlignment = Alignment.Center) { Icon(Icons.Outlined.AutoAwesome, null, tint = Color(0xFF14112B), modifier = Modifier.size(18.dp)) }
@@ -418,7 +418,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
         // ── The design from Figma (12 Dec, Manan: "looks perfect"): what you have, today, the most loved, then the rest.
         val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> if (u != null) { HomeHandoff.give(u, ctx.contentResolver.getType(u)); onOpen("have") } }
         val pickFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u -> if (u != null) { HomeHandoff.give(u, ctx.contentResolver.getType(u)); onOpen("have") } }
-        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             HomeSection("Start with what you have")
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 HaveTile("Photo", Icons.Outlined.Image, Color(0xFFD9F99D), Color(0xFF3F6212), Modifier.weight(1f)) { pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
@@ -436,7 +436,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
             val nextDose = remember(todayTick) { runCatching { medDoses(ctx) }.getOrDefault(emptyList()).firstOrNull { !it.third } }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TodayCard(
-                    art = "gpsdash", tint = Color(0xFF3B82F6), modifier = Modifier.weight(1.6f).testTag("today-car"),
+                    art = "gpsdash", tint = Color(0xFF3B82F6), modifier = Modifier.weight(1.25f).testTag("today-car"),
                     title = if (parkedAt != null) I18n.t("Your car is parked") else I18n.t("Find my car"),
                     line = if (parkedAt != null) android.text.format.DateUtils.getRelativeTimeSpanString(parkedAt).toString() else I18n.t("Save where you parked"),
                     button = if (parkedAt != null) I18n.t("Show the way") else I18n.t("Save spot"),
@@ -484,27 +484,15 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
                 }
             }
 
-            // Working quietly: what's switched on, one tap to see it all in My stuff.
-            val on = remember { MyStuffCounts.now(ctx).on }
-            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surface.copy(alpha = 0.7f))
-                .border(1.dp, Handy.palette.border, RoundedCornerShape(16.dp)).clickable { onOpen("mystuff") }
-                .heightIn(min = 48.dp).padding(horizontal = 12.dp).testTag("home-quietly"), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Outlined.AutoAwesome, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
-                Spacer(Modifier.width(8.dp))
-                Text(I18n.t("Working quietly for you"), Modifier.weight(1f), fontWeight = FontWeight.SemiBold, fontSize = 14.sp, maxLines = 1,
-                    color = MaterialTheme.colorScheme.onBackground)
-                Text(if (on == 0) I18n.t("Off") else if (on == 1) I18n.t("1 on") else "$on " + I18n.t("on"), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
-                Icon(Icons.Outlined.ChevronRight, null, tint = Handy.palette.textSecondary)
-            }
             // Try something new (Manan, 12 Dec): a helpful tool they haven't opened yet, a different one each day.
             val tip = remember { HomeShelves.suggestion(com.handytools.app.tools.autoruns.ToolDays.all(ctx).keys, com.handytools.app.tools.autoruns.ToolDays.day(System.currentTimeMillis())) }
             tip?.let { t ->
                 Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
                     .background(Brush.linearGradient(listOf(Color(0xFF7B5CFF).copy(alpha = 0.35f), MaterialTheme.colorScheme.surface)))
                     .border(1.dp, Color(0xFF7B5CFF).copy(alpha = 0.45f), RoundedCornerShape(18.dp)).clickable { onOpen(t.route) }
-                    .padding(12.dp).testTag("home-try"), verticalAlignment = Alignment.CenterVertically) {
+                    .padding(horizontal = 12.dp, vertical = 8.dp).testTag("home-try"), verticalAlignment = Alignment.CenterVertically) {
                     val res = artRes(t.art)
-                    if (res != 0) Image(painterResource(res), null, Modifier.size(56.dp))
+                    if (res != 0) Image(painterResource(res), null, Modifier.size(46.dp))
                     Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f)) {
                         Text(I18n.t("Try something new"), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary, maxLines = 1)
@@ -712,11 +700,11 @@ private fun HomeSection(title: String) {
 /** One of the five "Start with what you have" tiles: a soft pastel square, its icon and a one-word name. */
 @Composable
 private fun HaveTile(label: String, icon: ImageVector, bg: Color, ink: Color, modifier: Modifier, onClick: () -> Unit) {
-    Column(modifier.height(72.dp).clip(RoundedCornerShape(16.dp)).background(bg).clickable(onClick = onClick)
+    Column(modifier.height(62.dp).clip(RoundedCornerShape(16.dp)).background(bg).clickable(onClick = onClick)
         .testTag("home-have-${label.lowercase()}").semantics { contentDescription = I18n.t(label) },
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-        Icon(icon, null, tint = ink, modifier = Modifier.size(26.dp))
-        Spacer(Modifier.height(4.dp))
+        Icon(icon, null, tint = ink, modifier = Modifier.size(24.dp))
+        Spacer(Modifier.height(2.dp))
         Text(I18n.t(label), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = ink, maxLines = 1)
     }
 }
@@ -725,27 +713,26 @@ private fun HaveTile(label: String, icon: ImageVector, bg: Color, ink: Color, mo
 @Composable
 private fun LovedTile(m: HomeShelves.Loved, locked: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val tint = Color(m.color)
-    Column(modifier.height(150.dp).clip(RoundedCornerShape(18.dp))
+    Box(modifier.height(102.dp).clip(RoundedCornerShape(18.dp))
         .background(Brush.verticalGradient(listOf(tint.copy(alpha = 0.28f), MaterialTheme.colorScheme.surface)))
         .border(1.dp, tint.copy(alpha = 0.4f), RoundedCornerShape(18.dp)).clickable(onClick = onClick)
-        .testTag("home-loved-${m.route}").semantics { contentDescription = I18n.t(m.title) }.padding(10.dp),
-        verticalArrangement = Arrangement.SpaceBetween) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+        .testTag("home-loved-${m.route}").semantics { contentDescription = I18n.t(m.title) }) {
+        Column(Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 8.dp), verticalArrangement = Arrangement.SpaceBetween) {
             val art = artRes(ART[m.route])
-            if (art != 0) Image(painterResource(art), null, Modifier.size(62.dp))
-            else Box(Modifier.size(44.dp).clip(RoundedCornerShape(13.dp)).background(Brush.linearGradient(listOf(tint, tint.copy(alpha = 0.7f)))),
-                contentAlignment = Alignment.Center) { Icon(routeIcon(m.route) ?: Icons.Outlined.AutoAwesome, null, tint = Color.White, modifier = Modifier.size(24.dp)) }
-            Spacer(Modifier.weight(1f))
-            if (locked) Row(Modifier.clip(RoundedCornerShape(50)).background(Color.Black.copy(alpha = 0.35f)).padding(horizontal = 6.dp, vertical = 2.dp),
-                verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Outlined.Lock, null, tint = Color.White, modifier = Modifier.size(10.dp))
-                Spacer(Modifier.width(2.dp)); Text("Pro", fontSize = 10.sp, color = Color.White, fontWeight = FontWeight.SemiBold)
+            if (art != 0) Image(painterResource(art), null, Modifier.size(42.dp))
+            else Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(Brush.linearGradient(listOf(tint, tint.copy(alpha = 0.7f)))),
+                contentAlignment = Alignment.Center) { Icon(routeIcon(m.route) ?: Icons.Outlined.AutoAwesome, null, tint = Color.White, modifier = Modifier.size(22.dp)) }
+            Column {
+                Text(I18n.t(m.title), fontSize = 13.sp, fontWeight = FontWeight.Bold, lineHeight = 15.sp, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    color = MaterialTheme.colorScheme.onSurface)
+                Text(I18n.t(m.hint), fontSize = 10.sp, lineHeight = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, color = Handy.palette.textSecondary)
             }
         }
-        Column {
-            Text(I18n.t(m.title), fontSize = 13.sp, fontWeight = FontWeight.Bold, lineHeight = 15.sp, maxLines = 2, overflow = TextOverflow.Ellipsis,
-                color = MaterialTheme.colorScheme.onSurface)
-            Text(I18n.t(m.hint), fontSize = 10.sp, lineHeight = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, color = Handy.palette.textSecondary)
+        // The Pro badge sits on the corner, over the card, so it is always one short pill.
+        if (locked) Row(Modifier.align(Alignment.TopEnd).padding(8.dp).clip(RoundedCornerShape(50)).background(Color.Black.copy(alpha = 0.45f))
+            .padding(horizontal = 6.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Outlined.Lock, null, tint = Color.White, modifier = Modifier.size(10.dp))
+            Spacer(Modifier.width(2.dp)); Text("Pro", fontSize = 10.sp, color = Color.White, fontWeight = FontWeight.SemiBold, maxLines = 1, softWrap = false)
         }
     }
 }
@@ -753,13 +740,13 @@ private fun LovedTile(m: HomeShelves.Loved, locked: Boolean, modifier: Modifier,
 /** One "Today for you" card: the tool's 3D art, a title, one line and a lime action. */
 @Composable
 private fun TodayCard(art: String, tint: Color, title: String, line: String, button: String, modifier: Modifier, onAct: () -> Unit) {
-    Column(modifier.height(118.dp).clip(RoundedCornerShape(18.dp))
+    Column(modifier.height(104.dp).clip(RoundedCornerShape(18.dp))
         .background(Brush.linearGradient(listOf(tint.copy(alpha = 0.30f), MaterialTheme.colorScheme.surface)))
         .border(1.dp, tint.copy(alpha = 0.4f), RoundedCornerShape(18.dp)).clickable(onClick = onAct).padding(10.dp),
         verticalArrangement = Arrangement.SpaceBetween) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             val res = artRes(art)
-            if (res != 0) Image(painterResource(res), null, Modifier.size(44.dp))
+            if (res != 0) Image(painterResource(res), null, Modifier.size(40.dp))
             Spacer(Modifier.width(6.dp))
             Column(Modifier.weight(1f)) {
                 Text(title, fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurface)
