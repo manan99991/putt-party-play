@@ -1,40 +1,40 @@
-    t =    16.86s             Wait for com.tenzy.toolkit to idle
-    t =    19.84s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =    20.85s     Requesting snapshot of accessibility hierarchy for app with pid 34125
-    t =    21.87s     Requesting snapshot of accessibility hierarchy for app with pid 34125
-    t =    21.93s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =    21.93s         Wait for com.tenzy.toolkit to idle
-    t =    21.94s         Find the Target Application 'com.tenzy.toolkit'
-    t =    21.97s         Check for interrupting elements affecting "Tenzy" Application
-    t =    22.32s         Synthesize event
-    t =    22.85s         Wait for com.tenzy.toolkit to idle
-    t =    24.47s     Requesting snapshot of accessibility hierarchy for app with pid 34125
-    t =    24.63s     Requesting snapshot of accessibility hierarchy for app with pid 34125
-    t =    24.67s     Terminate com.tenzy.toolkit:34125
-    t =    25.73s SMOKE fileviewer
-SMOKE| fileviewer opening at 2026-12-12 04:17:13 +0000
-    t =    25.73s     Open com.tenzy.toolkit
-    t =    25.73s         Launch com.tenzy.toolkit
-2026-12-12 04:17:13.065 xcodebuild[7607:28545] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-12 04:17:13.065 xcodebuild[7607:28545] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    25.97s             Setting up automation session
-    t =    30.59s             Wait for com.tenzy.toolkit to idle
-    t =    33.13s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =    34.14s     Requesting snapshot of accessibility hierarchy for app with pid 35053
-    t =    34.49s     Requesting snapshot of accessibility hierarchy for app with pid 35053
-    t =    34.52s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =    34.52s         Wait for com.tenzy.toolkit to idle
-    t =    34.52s         Find the Target Application 'com.tenzy.toolkit'
-    t =    34.54s         Check for interrupting elements affecting "Tenzy" Application
-    t =    34.57s         Synthesize event
-    t =    34.99s         Wait for com.tenzy.toolkit to idle
-    t =    35.64s     Requesting snapshot of accessibility hierarchy for app with pid 35053
-    t =    35.76s     Requesting snapshot of accessibility hierarchy for app with pid 35053
-    t =    35.79s     Terminate com.tenzy.toolkit:35053
-    t =    36.81s SMOKE pricecheck
-SMOKE| pricecheck opening at 2026-12-12 04:17:24 +0000
-    t =    36.81s     Open com.tenzy.toolkit
-    t =    36.81s         Launch com.tenzy.toolkit
-2026-12-12 04:17:24.136 xcodebuild[7607:28545] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-12 04:17:24.136 xcodebuild[7607:28545] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    37.05s             Setting up automation session
+15 | 
+16 |     private var finished: Bool { index >= steps.count }
+
+Combine.Publishers:2:13: note: enum declared here
+1 | @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+2 | public enum Publishers {
+  |             `- note: enum declared here
+3 | }
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/PageFlatten.swift:267:5: warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'CIContext', consider removing it
+265 |     }
+266 | 
+267 |     nonisolated(unsafe) private static let ctx = CIContext(options: [.useSoftwareRenderer: false])
+    |     `- warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'CIContext', consider removing it
+268 | }
+269 | 
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ProCamera.swift:48:5: warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'CIContext', consider removing it
+ 46 |     // chain instead pinned every camera frame buffer, the pool ran dry after ~6 frames and the camera
+ 47 |     // stopped delivering (the "frozen at 6/120" bug), and the chain nested one level per frame.
+ 48 |     nonisolated(unsafe) private let accCtx = CIContext()
+    |     `- warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'CIContext', consider removing it
+ 49 |     nonisolated(unsafe) private var accBuffers: [CVPixelBuffer] = []
+ 50 |     nonisolated(unsafe) private var accIndex = 0
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/ProCameraView.swift:37:17: warning: cannot use generic class 'Autoconnect' in a property declaration member of a type not marked '@_implementationOnly'; 'Combine' was not imported by this file
+ 35 |     @State private var videoNote: String?
+ 36 |     private let ctx = CIContext()
+ 37 |     private let timer = Timer.publish(every: 0.5, on: .main, in: .common).autoconnect()
+    |                 `- warning: cannot use generic class 'Autoconnect' in a property declaration member of a type not marked '@_implementationOnly'; 'Combine' was not imported by this file
+ 38 | 
+ 39 |     private var processed: CIImage? {
+
+Combine.Publishers.Autoconnect:2:14: note: generic class declared here
+ 1 | enum Publishers {
+ 2 | public class Autoconnect<Upstream> : Publisher where Upstream : ConnectablePublisher {
+   |              `- note: generic class declared here
+ 3 |     public typealias Output = Upstream.Output
+ 4 |     public typealias Failure = Upstream.Failure
+
