@@ -1,1 +1,6 @@
-passed: 7
+passed: 10
+	 Executed 11 tests, with 1 failure (0 unexpected) in 2132.369 (2132.434) seconds
+	 Executed 11 tests, with 1 failure (0 unexpected) in 2132.369 (2132.439) seconds
+	 Executed 11 tests, with 1 failure (0 unexpected) in 2132.369 (2132.441) seconds
+<unknown>:0: error: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8] : Application 'com.tenzy.toolkit' does not have a process ID
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' failed (397.332 seconds).
