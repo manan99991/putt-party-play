@@ -12,7 +12,9 @@ import android.content.Context
 object HomeShelves {
     data class Shelf(val id: String, val title: String, val line: String, val tools: List<String>)
 
-    const val MAX_PER_TAB = 9
+    /** Four rows of three, like the iPhone's tabs (12 Dec: the new batch). At the smallest tile (76dp) four rows still fit
+     *  a phone screen without scrolling. */
+    const val MAX_PER_TAB = 12
 
     /** Tab names are one short word (two at most) so each fits one line under its icon (Manan, 23 Nov: "Contacts &
      *  phone" squeezed onto two lines looked crammed). Same names and colours as the iPhone. */

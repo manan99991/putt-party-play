@@ -58,10 +58,24 @@ jobs:
       # the transcription timeout budget). Runs the WHOLE suite, not one class, so any test file added
       # for a tool is gated automatically — no emulator needed.
       - name: Unit tests
-        run: gradle --no-daemon testDebugUnitTest --warning-mode none
+        # Teed into build.log so a failing test's name and message reach ci-logs (12 Dec: a red unit test was invisible).
+        run: |
+          gradle --no-daemon testDebugUnitTest --warning-mode none 2>&1 | tee build.log; rc=${PIPESTATUS[0]}
+          if [ $rc -ne 0 ]; then
+            echo "== failing tests ==" | tee -a build.log
+            grep -l "<failure" app/build/test-results/testDebugUnitTest/*.xml 2>/dev/null | while read f; do
+              python3 - "$f" <<'PY' | tee -a build.log
+          import sys, xml.etree.ElementTree as ET
+          for tc in ET.parse(sys.argv[1]).getroot().iter("testcase"):
+              for fl in tc.findall("failure"):
+                  print(tc.get("classname"), tc.get("name"), "::", (fl.get("message") or "")[:400])
+          PY
+            done
+          fi
+          exit $rc
 
       - name: Build debug APK
-        run: gradle --no-daemon assembleDebug -PinternalUnlock=$INTERNAL_UNLOCK --stacktrace --warning-mode none 2>&1 | tee build.log; exit ${PIPESTATUS[0]}
+        run: gradle --no-daemon assembleDebug -PinternalUnlock=$INTERNAL_UNLOCK --stacktrace --warning-mode none 2>&1 | tee -a build.log; exit ${PIPESTATUS[0]}
 
       - name: Build release AAB (signed if secrets exist, otherwise debug-signed)
         if: success()
