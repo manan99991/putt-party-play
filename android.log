@@ -20,11 +20,7 @@ Daemon will be stopped at the end of the build
 > Task :app:processDebugManifestForPackage
 > Task :app:javaPreCompileDebug
 > Task :app:processDebugResources
-
 > Task :app:kspDebugKotlin
-e: The daemon has terminated unexpectedly on startup attempt #1 with error code: 0. The daemon process output:
-    1. Kotlin compile daemon is ready
-
 > Task :app:compileDebugKotlin
 e: Daemon compilation failed: null
 java.lang.Exception
@@ -268,19 +264,19 @@ exception:                                       ^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/studio/VideoEffects.kt:311:26: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:             sequences += EditedMediaItemSequence(listOf(EditedMediaItem.Builder(clip).build()))
 exception:                          ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:167:58: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
+exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:172:58: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
 exception:         tint = Color(0xFF0EA5E9), vicon = Icons.Outlined.ReceiptLong),
 exception:                                                          ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:199:58: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
+exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:204:58: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
 exception:         tint = Color(0xFFEA580C), vicon = Icons.Outlined.ReceiptLong),
 exception:                                                          ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:248:35: warning: 'val Icons.Outlined.CallSplit: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.CallSplit.
+exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:249:35: warning: 'val Icons.Outlined.CallSplit: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.CallSplit.
 exception:     "billsplit" -> Icons.Outlined.CallSplit
 exception:                                   ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:251:32: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
+exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:253:32: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
 exception:     "sorted" -> Icons.Outlined.ReceiptLong
 exception:                                ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:543:62: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
+exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:545:62: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
 exception:             "invoice" -> Color(0xFF0D9488) to Icons.Outlined.ReceiptLong
 exception:                                                              ^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/ui/ProLockScreen.kt:37:33: warning: 'val Icons.Outlined.ArrowBack: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ArrowBack.
@@ -296,9 +292,9 @@ exception:                                 ^^^^^^^^^
 > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:processDebugUnitTestJavaRes
 > Task :app:testDebugUnitTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797105253914.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797107337902.json
 
-BUILD SUCCESSFUL in 5m 26s
+BUILD SUCCESSFUL in 4m 6s
 26 actionable tasks: 26 executed
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -335,14 +331,14 @@ Daemon will be stopped at the end of the build
 > Task :app:processDebugJavaRes UP-TO-DATE
 > Task :app:mergeDebugJniLibFolders
 > Task :app:checkDebugDuplicateClasses
-> Task :app:mergeDebugNativeLibs
 > Task :app:mergeLibDexDebug
+> Task :app:mergeDebugNativeLibs
 > Task :app:mergeDebugJavaResource
+> Task :app:mergeProjectDexDebug
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libface_detector_v2_jni.so, libimage_processing_util_jni.so, liblanguage_id_l2c_jni.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libsurface_util_jni.so, libtensorflowlite_jni.so, libtranslate_jni.so, libxeno_native.so.
 
-> Task :app:mergeProjectDexDebug
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
@@ -350,9 +346,9 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797105580407.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797107583431.json
 
-BUILD SUCCESSFUL in 2m 25s
+BUILD SUCCESSFUL in 1m 40s
 38 actionable tasks: 19 executed, 19 up-to-date
 === keystore sanity ===
 upload.jks bytes: 2694 (expect ~2694)
@@ -644,19 +640,19 @@ exception:                                       ^^^^^^^^^^^^^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/tools/studio/VideoEffects.kt:311:26: warning: 'constructor(p0: (MutableList<EditedMediaItem>..List<EditedMediaItem>)): EditedMediaItemSequence' is deprecated. Deprecated in Java.
 exception:             sequences += EditedMediaItemSequence(listOf(EditedMediaItem.Builder(clip).build()))
 exception:                          ^^^^^^^^^^^^^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:167:58: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
+exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:172:58: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
 exception:         tint = Color(0xFF0EA5E9), vicon = Icons.Outlined.ReceiptLong),
 exception:                                                          ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:199:58: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
+exception: app/src/main/java/com/handytools/app/ui/HomeScreen.kt:204:58: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
 exception:         tint = Color(0xFFEA580C), vicon = Icons.Outlined.ReceiptLong),
 exception:                                                          ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:248:35: warning: 'val Icons.Outlined.CallSplit: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.CallSplit.
+exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:249:35: warning: 'val Icons.Outlined.CallSplit: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.CallSplit.
 exception:     "billsplit" -> Icons.Outlined.CallSplit
 exception:                                   ^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:251:32: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
+exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:253:32: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
 exception:     "sorted" -> Icons.Outlined.ReceiptLong
 exception:                                ^^^^^^^^^^^
-exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:543:62: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
+exception: app/src/main/java/com/handytools/app/ui/HomeTabsScreen.kt:545:62: warning: 'val Icons.Outlined.ReceiptLong: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ReceiptLong.
 exception:             "invoice" -> Color(0xFF0D9488) to Icons.Outlined.ReceiptLong
 exception:                                                              ^^^^^^^^^^^
 exception: app/src/main/java/com/handytools/app/ui/ProLockScreen.kt:37:33: warning: 'val Icons.Outlined.ArrowBack: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.ArrowBack.
@@ -691,7 +687,7 @@ WARNING: R8: An error occurred when parsing kotlin metadata. This normally happe
 > Task :app:produceReleaseBundleIdeListingFile
 > Task :app:createReleaseBundleListingFileRedirect
 > Task :app:bundleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797105726646.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797107684517.json
 
-BUILD SUCCESSFUL in 9m 15s
+BUILD SUCCESSFUL in 6m 17s
 50 actionable tasks: 50 executed
