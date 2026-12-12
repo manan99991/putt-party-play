@@ -435,11 +435,17 @@ fun HomeScreen(onOpen: (String) -> Unit) {
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         // A soft wash in the current theme's primary colour so the home page has some life AND follows
         // the selected theme. It used to paint a fixed dark image, which is why themes never reached it.
+        // The Figma design's aurora (12 Dec): a violet glow from the top that fades into the page, over the theme's own
+        // soft wash so a picked theme still shows through.
+        Box(
+            Modifier.fillMaxSize()
+                .background(Brush.verticalGradient(0f to Color(0xFF7B5CFF).copy(alpha = 0.30f), 0.55f to Color(0xFF2A1F6B).copy(alpha = 0.18f), 1f to Color.Transparent))
+        )
         Box(
             Modifier.fillMaxWidth().fillMaxHeight(0.42f).align(Alignment.TopCenter)
                 .background(
                     Brush.verticalGradient(
-                        0f to MaterialTheme.colorScheme.primary.copy(alpha = 0.16f),
+                        0f to MaterialTheme.colorScheme.primary.copy(alpha = 0.10f),
                         1f to Color.Transparent
                     )
                 )

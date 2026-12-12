@@ -31928,5 +31928,55 @@
   "ja": "マンガができました",
   "pt": "A sua banda desenhada está pronta",
   "zh": "你的漫画已完成"
+ },
+ "Funny faces, music": {
+  "de": "Lustige Gesichter, Musik",
+  "es": "Caras graciosas, música",
+  "fr": "Visages drôles, musique",
+  "hi": "मज़ेदार चेहरे, संगीत",
+  "it": "Facce buffe, musica",
+  "ja": "おもしろ顔・音楽",
+  "pt": "Caras engraçadas, música",
+  "zh": "搞怪脸、音乐"
+ },
+ "Duplicates, big videos": {
+  "de": "Doppelte, große Videos",
+  "es": "Duplicados, vídeos grandes",
+  "fr": "Doublons, grosses vidéos",
+  "hi": "डुप्लिकेट, बड़े वीडियो",
+  "it": "Duplicati, video pesanti",
+  "ja": "重複・大きな動画",
+  "pt": "Duplicados, vídeos grandes",
+  "zh": "重复照片、大视频"
+ },
+ "Spot fake links": {
+  "de": "Gefälschte Links erkennen",
+  "es": "Detecta enlaces falsos",
+  "fr": "Repérer les faux liens",
+  "hi": "नकली लिंक पहचानें",
+  "it": "Scopri link falsi",
+  "ja": "偽リンクを見抜く",
+  "pt": "Detete links falsos",
+  "zh": "识别虚假链接"
+ },
+ "Many photos, one": {
+  "de": "Viele Fotos, ein Bild",
+  "es": "Muchas fotos, una",
+  "fr": "Plusieurs photos, une",
+  "hi": "कई फ़ोटो, एक तस्वीर",
+  "it": "Tante foto, una",
+  "ja": "複数の写真を1枚に",
+  "pt": "Muitas fotos, uma",
+  "zh": "多张照片合一"
+ },
+ "What do you need?": {
+  "de": "Was brauchst du?",
+  "es": "¿Qué necesitas?",
+  "fr": "De quoi avez-vous besoin ?",
+  "hi": "आपको क्या चाहिए?",
+  "it": "Di cosa hai bisogno?",
+  "ja": "何をしますか？",
+  "pt": "Do que precisa?",
+  "zh": "你需要什么？"
  }
 }
