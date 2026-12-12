@@ -1,4 +1,1 @@
-passed: 13
-	 Executed 6 tests, with 1 failure (0 unexpected) in 5.126 (5.155) seconds
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/AccidentKitTests.swift:13: error: -[HandyToolsTests.AccidentKitTests testTheLicenceBarcodeGivesNameNumberAndAddress] : XCTAssertEqual failed: ("Optional("2570 24Th Street, Anytown, CA, 95822")") is not equal to ("Optional("2570 24th Street, Anytown, CA, 95822")")
-Test Case '-[HandyToolsTests.AccidentKitTests testTheLicenceBarcodeGivesNameNumberAndAddress]' failed (4.489 seconds).
+passed: 0
