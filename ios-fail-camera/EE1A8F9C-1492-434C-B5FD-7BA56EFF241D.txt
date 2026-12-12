@@ -1,0 +1,166 @@
+Application, 0x111e4e1c0, pid: 27432, label: 'Tenzy' <App element pid: 27432>
+  Window (Main), 0x111e4de00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 27432, elementOrHash.elementID: 4423910400.3>
+    Other, 0x111e4df40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 27432, elementOrHash.elementID: 4424960000.4>
+      Other, 0x111e4db80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 27432, elementOrHash.elementID: 4472077312.5>
+        Other, 0x111e4dcc0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 27432, elementOrHash.elementID: 4423909376.6>
+          Other, 0x111e4da40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 27432, elementOrHash.elementID: 4483960896.7>
+            Other, 0x111e4d900, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 27432, elementOrHash.elementID: 4424964608.8>
+              NavigationBar, 0x111e4d7c0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting' <AX element pid: 27432, elementOrHash.elementID: 4472087552.9>
+                Button, 0x111e4d680, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Back' <AX element pid: 27432, elementOrHash.elementID: 5004286208.12>
+              Other, 0x111e4d540, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 27432, elementOrHash.elementID: 4473626496.10>
+                Other, 0x111e4d2c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 27432, elementOrHash.elementID: 4487487808.13>
+                  Other, 0x111e4d400, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 27432, elementOrHash.elementID: 4423649920.15>
+                    Other, 0x111e4cf00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 27432, elementOrHash.elementID: 4473825760.16>
+                      ProgressIndicator, 0x111e4d180, {{0.0, 0.0}, {402.0, 197.7}}, identifier: 'tool-working', label: 'Working on it — you can leave Tenzy; it keeps going and will tell you when it's done., About 3s left · 99%', value: 99% <AX element pid: 27432, elementOrHash.elementID: 5076417856.426>
+                        ProgressIndicator, 0x111e4d040, {{20.0, 126.0}, {362.3, 4.0}}, value: 99% <AX element pid: 27432, elementOrHash.elementID: 4651830560.438>
+                          ProgressIndicator, 0x111e4cdc0, {{20.0, 116.0}, {362.3, 24.0}}, value: 99% <AX element pid: 27432, elementOrHash.elementID: 4472181760.439>
+                        StaticText, 0x111e4c8c0, {{19.8, 136.0}, {362.3, 31.3}}, label: 'Working on it — you can leave Tenzy; it keeps going and will tell you when it's done.' <AX element pid: 27432, elementOrHash.elementID: 5076413216.429>
+                        Image, 0x111e4cc80, {{19.2, 171.6}, {15.9, 17.8}}, identifier: 'arrow.triangle.2.circlepath', label: 'Syncing' <AX element pid: 27432, elementOrHash.elementID: 5076415616.428>
+                        StaticText, 0x111e4cb40, {{40.2, 173.3}, {112.7, 14.3}}, label: 'About 3s left · 99%' <AX element pid: 27432, elementOrHash.elementID: 5076416576.430>
+                      Image, 0x111e4ca00, {{0.0, 0.0}, {402.0, 871.3}}, label: 'bg_studio_midnight_dark_page' <AX element pid: 27432, elementOrHash.elementID: 4483961856.17>
+                      Other, 0x111e4c500, {{109.7, 205.7}, {182.7, 103.0}}, identifier: 'celebrate-preview', value: flip 0 poster true... <AX element pid: 27432, elementOrHash.elementID: 5059308800.54>
+                        Other, 0x111e4c780, {{109.7, 205.7}, {182.7, 103.0}}, Disabled <AX element pid: 27432, elementOrHash.elementID: 4472178176.65>
+                          Other, 0x111e4c640, {{109.7, 205.7}, {182.7, 103.0}} <AX element pid: 27432, elementOrHash.elementID: 4423654400.81>
+                            Other, 0x111e4c140, {{109.7, 205.7}, {182.7, 103.0}} <AX element pid: 27432, elementOrHash.elementID: 5005212032.118>
+                              Other, 0x111e4c3c0, {{109.7, 205.7}, {182.7, 103.0}} <AX element pid: 27432, elementOrHash.elementID: 5031284672.168>
+                                Other, 0x111e4c280, {{109.7, 205.7}, {182.7, 103.0}} <AX element pid: 27432, elementOrHash.elementID: 5031285120.172>
+                                  Other, 0x111e4c000, {{109.7, 205.7}, {182.7, 103.0}} <AX element pid: 27432, elementOrHash.elementID: 5007679744.174>
+                                    Other, 0x111e4e440, {{109.7, 205.7}, {182.7, 103.0}} <AX element pid: 27432, elementOrHash.elementID: 5005211392.177>
+                                      Other, 0x111e4e580, {{109.7, 205.7}, {182.7, 103.0}} <AX element pid: 27432, elementOrHash.elementID: 4472177664.180>
+                                        Other, 0x111e4e6c0, {{109.7, 205.7}, {182.7, 103.0}}, label: 'Video' <AX element pid: 27432, elementOrHash.elementID: 5031286912.183>
+                                        Other, 0x111e4e800, {{109.7, 205.7}, {182.7, 103.0}} <AX element pid: 27432, elementOrHash.elementID: 5031283776.184>
+                                        Other, 0x111e4e940, {{109.7, 205.8}, {182.7, 102.7}} <AX element pid: 27432, elementOrHash.elementID: 4472308736.443>
+                                          Other, 0x111e4ea80, {{109.7, 205.8}, {182.7, 102.7}} <AX element pid: 27432, elementOrHash.elementID: 5077583872.444>
+                                            Other, 0x111e4ebc0, {{109.7, 205.8}, {182.7, 102.7}} <AX element pid: 27432, elementOrHash.elementID: 5239816832.445>
+                                            Image, 0x111e4ed00, {{109.7, 205.8}, {182.7, 102.7}}, label: 'Liftable subject available' <AX element pid: 27432, elementOrHash.elementID: 4423660672.446>
+                                      Other, 0x111e4ee40, {{109.7, 205.7}, {182.7, 103.0}} <AX element pid: 27432, elementOrHash.elementID: 5031284224.182>
+                                        Other, 0x111e4ef80, {{109.7, 205.7}, {182.7, 103.0}} <AX element pid: 27432, elementOrHash.elementID: 4423657088.185>
+                                          Other, 0x111e4f0c0, {{109.7, 205.7}, {182.7, 103.0}}, Disabled <AX element pid: 27432, elementOrHash.elementID: 5076409056.186>
+                                  Other, 0x111e4f200, {{109.7, 205.7}, {182.7, 103.0}} <AX element pid: 27432, elementOrHash.elementID: 5007680512.175>
+                                    Other, 0x111e4f340, {{109.7, 205.7}, {182.7, 103.0}} <AX element pid: 27432, elementOrHash.elementID: 5031285568.178>
+                            Other, 0x111e4f480, {{109.7, 205.7}, {182.7, 103.0}} <AX element pid: 27432, elementOrHash.elementID: 5004261760.119>
+                              Other, 0x111e4f5c0, {{109.7, 205.7}, {182.7, 103.0}} <AX element pid: 27432, elementOrHash.elementID: 5031286016.169>
+                                Other, 0x111e4f700, {{109.7, 205.7}, {182.7, 103.0}} <AX element pid: 27432, elementOrHash.elementID: 5031286464.173>
+                                  Other, 0x111e4f840, {{109.7, 205.7}, {182.7, 103.0}} <AX element pid: 27432, elementOrHash.elementID: 5007678976.176>
+                                    Other, 0x111e4f980, {{109.7, 205.7}, {182.7, 103.0}} <AX element pid: 27432, elementOrHash.elementID: 4486530944.179>
+                        ProgressIndicator, 0x111e4fac0, {{117.7, 213.7}, {166.7, 70.0}}, identifier: 'celebrate-updating', label: 'Updating the effects…', value: 5% <AX element pid: 27432, elementOrHash.elementID: 5076406976.352>
+                          ProgressIndicator, 0x111e4fc00, {{127.7, 225.7}, {146.7, 4.0}}, value: 5% <AX element pid: 27432, elementOrHash.elementID: 5076409856.356>
+                            ProgressIndicator, 0x111e4fd40, {{127.7, 215.7}, {146.7, 24.0}}, value: 5% <AX element pid: 27432, elementOrHash.elementID: 4472031744.359>
+                          StaticText, 0x111e4fe80, {{127.6, 235.7}, {135.0, 15.7}}, label: 'Updating the effects…' <AX element pid: 27432, elementOrHash.elementID: 5076404096.357>
+                          Image, 0x108b62d00, {{126.9, 255.6}, {15.9, 17.8}}, identifier: 'arrow.triangle.2.circlepath', label: 'Syncing' <AX element pid: 27432, elementOrHash.elementID: 5076402336.358>
+                        Button, 0x111df6440, {{244.3, 260.7}, {40.0, 40.0}}, identifier: 'celebrate-sound', label: 'Sound off' <AX element pid: 27432, elementOrHash.elementID: 5059307840.68>
+                      Button, 0x111df6580, {{19.5, 318.2}, {135.7, 28.7}}, identifier: 'celebrate-applied', label: 'Remove Cool shades' <AX element pid: 27432, elementOrHash.elementID: 5076408416.351>
+                        StaticText, 0x111df5b80, {{30.0, 325.3}, {17.0, 14.3}}, label: '🕶️' <AX element pid: 27432, elementOrHash.elementID: 5076406016.353>
+                        StaticText, 0x111df5cc0, {{51.0, 324.7}, {77.7, 15.7}}, label: 'Cool shades' <AX element pid: 27432, elementOrHash.elementID: 5076406336.354>
+                        Image, 0x111df66c0, {{133.7, 326.7}, {12.0, 12.0}}, identifier: 'xmark.circle.fill', label: 'Close' <AX element pid: 27432, elementOrHash.elementID: 5076405696.355>
+                      Button, 0x111df6800, {{160.2, 318.2}, {91.7, 28.7}}, identifier: 'celebrate-applied', label: 'Remove Party' <AX element pid: 27432, elementOrHash.elementID: 5076414176.385>
+                        StaticText, 0x111df6940, {{170.7, 325.3}, {17.0, 14.3}}, label: '🪩' <AX element pid: 27432, elementOrHash.elementID: 5076414496.386>
+                        StaticText, 0x111df6300, {{191.7, 324.7}, {33.7, 15.7}}, label: 'Party' <AX element pid: 27432, elementOrHash.elementID: 5076414336.387>
+                        Image, 0x111df6a80, {{230.3, 326.7}, {12.0, 12.0}}, identifier: 'xmark.circle.fill', label: 'Close' <AX element pid: 27432, elementOrHash.elementID: 5076416896.388>
+                      Button, 0x111df7700, {{256.8, 318.2}, {121.7, 28.7}}, identifier: 'celebrate-applied', label: 'Remove Cinematic' <AX element pid: 27432, elementOrHash.elementID: 5059309440.55>
+                        StaticText, 0x111df7840, {{267.3, 325.3}, {17.0, 14.3}}, label: '🎬' <AX element pid: 27432, elementOrHash.elementID: 5059308960.69>
+                        StaticText, 0x111df7980, {{288.3, 324.7}, {63.7, 15.7}}, label: 'Cinematic' <AX element pid: 27432, elementOrHash.elementID: 5059309120.70>
+                        Image, 0x111df7c00, {{357.0, 326.7}, {12.0, 12.0}}, identifier: 'xmark.circle.fill', label: 'Close' <AX element pid: 27432, elementOrHash.elementID: 5059309280.71>
+                      Button, 0x111df7d40, {{19.5, 356.2}, {112.0, 28.7}}, identifier: 'celebrate-applied', label: 'Remove Vignette' <AX element pid: 27432, elementOrHash.elementID: 5059310080.56>
+                        StaticText, 0x111df7ac0, {{30.0, 363.3}, {17.0, 14.3}}, label: '🔦' <AX element pid: 27432, elementOrHash.elementID: 5059309600.72>
+                        StaticText, 0x111df7340, {{51.0, 362.7}, {54.0, 15.7}}, label: 'Vignette' <AX element pid: 27432, elementOrHash.elementID: 5059309760.73>
+                        Image, 0x111df75c0, {{110.0, 364.7}, {12.0, 12.0}}, identifier: 'xmark.circle.fill', label: 'Close' <AX element pid: 27432, elementOrHash.elementID: 5059309920.74>
+                      Button, 0x111df7e80, {{136.5, 356.2}, {126.3, 28.7}}, identifier: 'celebrate-applied', label: 'Remove Slow zoom' <AX element pid: 27432, elementOrHash.elementID: 5059310720.57>
+                        StaticText, 0x111df7480, {{147.0, 363.3}, {17.0, 14.3}}, label: '🔍' <AX element pid: 27432, elementOrHash.elementID: 5059310240.75>
+                        StaticText, 0x111df6e40, {{168.0, 362.7}, {68.3, 15.7}}, label: 'Slow zoom' <AX element pid: 27432, elementOrHash.elementID: 5059310400.76>
+                        Image, 0x111df7200, {{241.3, 364.7}, {12.0, 12.0}}, identifier: 'xmark.circle.fill', label: 'Close' <AX element pid: 27432, elementOrHash.elementID: 5059310560.77>
+                      Button, 0x111df70c0, {{19.5, 394.2}, {137.0, 28.7}}, identifier: 'celebrate-applied', label: 'Remove Cinema bars' <AX element pid: 27432, elementOrHash.elementID: 5059311360.58>
+                        StaticText, 0x111df6f80, {{30.0, 401.3}, {17.0, 14.3}}, label: '🎬' <AX element pid: 27432, elementOrHash.elementID: 5059310880.78>
+                        StaticText, 0x111df6080, {{51.0, 400.7}, {79.0, 15.7}}, label: 'Cinema bars' <AX element pid: 27432, elementOrHash.elementID: 5059311040.79>
+                        Image, 0x111df6d00, {{135.0, 402.7}, {12.0, 12.0}}, identifier: 'xmark.circle.fill', label: 'Close' <AX element pid: 27432, elementOrHash.elementID: 5059311200.80>
+                      Button, 0x111df6bc0, {{172.0, 398.5}, {51.3, 15.7}}, identifier: 'celebrate-applied', label: 'Clear all' <AX element pid: 27432, elementOrHash.elementID: 5059311520.59>
+                      StaticText, 0x111df61c0, {{32.0, 444.5}, {80.3, 19.3}}, label: 'How much' <AX element pid: 27432, elementOrHash.elementID: 5059311680.60>
+                      StaticText, 0x111df5900, {{309.0, 446.3}, {61.0, 15.7}}, identifier: 'fx-strength', label: 'Just right' <AX element pid: 27432, elementOrHash.elementID: 5059311840.61>
+                      Slider, 0x111df5f40, {{77.3, 468.0}, {232.0, 31.0}}, identifier: 'fx-amount', label: 'How much', value: 60% <AX element pid: 27432, elementOrHash.elementID: 5005208832.62>
+                      StaticText, 0x111df5e00, {{32.0, 476.2}, {37.3, 14.3}}, label: 'Subtle' <AX element pid: 27432, elementOrHash.elementID: 5059312000.63>
+                      Other, 0x111df5a40, {{201.0, 478.0}, {0.0, 0.0}} <AX element pid: 27432, elementOrHash.elementID: 4487479744.19>
+                      StaticText, 0x111df5400, {{317.3, 476.2}, {52.7, 14.3}}, label: 'Dramatic' <AX element pid: 27432, elementOrHash.elementID: 5059312320.64>
+                      ScrollView, 0x111df57c0, {{0.0, 518.7}, {402.3, 355.3}} <AX element pid: 27432, elementOrHash.elementID: 4423397376.18>
+                        Other, 0x111df5680, {{0.0, -210.7}, {402.2, 1050.7}} <AX element pid: 27432, elementOrHash.elementID: 4472311808.22>
+                          StaticText, 0x111df5540, {{19.7, -203.2}, {363.3, 116.3}}, label: 'Add effects to a video, Funny faces, a new background, music, looks and words — then save it or post it anywhere.' <AX element pid: 27432, elementOrHash.elementID: 4483972256.25>
+                            StaticText, 0x111df52c0, {{102.0, -186.7}, {222.3, 26.3}}, label: 'Add effects to a video' <AX element pid: 27432, elementOrHash.elementID: 4483961536.40>
+                            Image, 0x111df5180, {{36.2, -171.0}, {52.0, 52.0}} <AX element pid: 27432, elementOrHash.elementID: 4483961696.41>
+                            StaticText, 0x111e58000, {{102.0, -157.3}, {250.3, 54.0}}, label: 'Funny faces, a new background, music, looks and words — then save it or post it anywhere.' <AX element pid: 27432, elementOrHash.elementID: 4483962656.42>
+                          Button, 0x111e58140, {{40.2, -59.3}, {82.7, 33.0}}, identifier: 'fx-tab-vibes', label: 'Vibes' <AX element pid: 27432, elementOrHash.elementID: 5031868160.85>
+                            Image, 0x111e58280, {{53.5, -50.3}, {12.3, 15.0}}, identifier: 'sparkles', label: 'Sparkle' <AX element pid: 27432, elementOrHash.elementID: 5031867840.121>
+                            StaticText, 0x111e583c0, {{53.5, -50.3}, {57.2, 16.1}}, label: 'Vibes' <AX element pid: 27432, elementOrHash.elementID: 5031868000.122>
+                          Button, 0x111e58500, {{128.8, -59.3}, {135.3, 31.7}}, identifier: 'fx-tab-era', label: 'Time Machine' <AX element pid: 27432, elementOrHash.elementID: 5031868640.86>
+                            Image, 0x111e58640, {{140.5, -50.3}, {14.7, 13.3}}, identifier: 'clock.arrow.circlepath', label: 'Clock With A Circular Arrow' <AX element pid: 27432, elementOrHash.elementID: 5031868320.123>
+                            StaticText, 0x111e58780, {{140.5, -51.3}, {111.5, 15.7}}, label: 'Time Machine' <AX element pid: 27432, elementOrHash.elementID: 5031868480.124>
+                          Button, 0x111e588c0, {{270.2, -59.3}, {84.3, 31.7}}, identifier: 'fx-tab-funny', label: 'Faces' <AX element pid: 27432, elementOrHash.elementID: 5031869120.87>
+                            StaticText, 0x111e58a00, {{283.2, -51.3}, {59.2, 15.7}}, label: 'Faces' <AX element pid: 27432, elementOrHash.elementID: 5031868960.117>
+                            Image, 0x111e58b40, {{283.2, -50.3}, {13.3, 13.3}}, identifier: 'face.smiling', label: 'Smiling Face' <AX element pid: 27432, elementOrHash.elementID: 5031868800.125>
+                          Button, 0x111e58c80, {{40.2, -18.3}, {126.7, 31.7}}, identifier: 'fx-tab-background', label: 'Background', Selected <AX element pid: 27432, elementOrHash.elementID: 5031869600.88>
+                            StaticText, 0x111e58dc0, {{53.8, -10.3}, {100.8, 15.7}}, label: 'Background' <AX element pid: 27432, elementOrHash.elementID: 5031869440.126>
+                            Image, 0x111e58f00, {{53.8, -8.7}, {15.3, 12.0}}, identifier: 'person.crop.rectangle', label: 'Person Cropped In A Rectangle' <AX element pid: 27432, elementOrHash.elementID: 5031869280.127>
+                          Button, 0x111e59040, {{172.8, -18.3}, {81.3, 31.7}}, identifier: 'fx-tab-music', label: 'Music' <AX element pid: 27432, elementOrHash.elementID: 5031870080.89>
+                            Image, 0x111e59180, {{186.5, -9.3}, {8.3, 13.3}}, identifier: 'music.note', label: 'Song' <AX element pid: 27432, elementOrHash.elementID: 5031869760.128>
+                            StaticText, 0x111e592c0, {{186.5, -10.2}, {55.5, 15.7}}, label: 'Music' <AX element pid: 27432, elementOrHash.elementID: 5031869920.129>
+                          Button, 0x111e59400, {{260.2, -18.3}, {79.0, 31.7}}, identifier: 'fx-tab-look', label: 'Look' <AX element pid: 27432, elementOrHash.elementID: 4483959616.90>
+                            StaticText, 0x111e59540, {{273.2, -10.2}, {53.8, 15.7}}, label: 'Look' <AX element pid: 27432, elementOrHash.elementID: 4473823520.130>
+                            Image, 0x111e59680, {{273.2, -9.3}, {14.3, 13.7}}, identifier: 'camera.filters', label: 'Filters' <AX element pid: 27432, elementOrHash.elementID: 5031870240.131>
+                          Button, 0x111e597c0, {{40.2, 21.3}, {81.0, 32.7}}, identifier: 'fx-tab-light', label: 'Light' <AX element pid: 27432, elementOrHash.elementID: 4483959296.91>
+                            Image, 0x111e59900, {{53.2, 30.3}, {14.7, 14.7}}, identifier: 'sun.max.fill', label: 'Brightness Higher' <AX element pid: 27432, elementOrHash.elementID: 4483959776.132>
+                            StaticText, 0x111e59a40, {{53.2, 30.2}, {55.8, 15.7}}, label: 'Light' <AX element pid: 27432, elementOrHash.elementID: 4483959936.133>
+                          Button, 0x111e59b80, {{127.2, 21.3}, {92.0, 32.0}}, identifier: 'fx-tab-motion', label: 'Motion' <AX element pid: 27432, elementOrHash.elementID: 5059297600.92>
+                            Image, 0x111e59cc0, {{140.2, 30.3}, {14.3, 12.7}}, identifier: 'move.3d', label: 'Three-Dimensional Move Arrows' <AX element pid: 27432, elementOrHash.elementID: 5059297280.134>
+                            StaticText, 0x111e59e00, {{140.2, 29.6}, {66.8, 15.7}}, label: 'Motion' <AX element pid: 27432, elementOrHash.elementID: 5059297440.135>
+                          Button, 0x111e59f40, {{225.2, 21.3}, {98.3, 31.7}}, identifier: 'fx-tab-texture', label: 'Texture' <AX element pid: 27432, elementOrHash.elementID: 5059298080.93>
+                            StaticText, 0x111e5a080, {{238.8, 29.5}, {72.5, 15.7}}, label: 'Texture' <AX element pid: 27432, elementOrHash.elementID: 5059297920.136>
+                            Image, 0x111e5a1c0, {{238.8, 31.0}, {15.3, 12.0}}, identifier: 'film', label: 'Movie' <AX element pid: 27432, elementOrHash.elementID: 5059297760.137>
+                          Button, 0x111e5a300, {{40.2, 62.0}, {97.0, 32.3}}, identifier: 'fx-tab-sparkle', label: 'Sparkle' <AX element pid: 27432, elementOrHash.elementID: 5059298560.94>
+                            Image, 0x111e5a440, {{53.5, 71.0}, {13.3, 13.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars' <AX element pid: 27432, elementOrHash.elementID: 5059298240.138>
+                            StaticText, 0x111e5a580, {{53.5, 70.6}, {71.5, 15.7}}, label: 'Sparkle' <AX element pid: 27432, elementOrHash.elementID: 5059298400.139>
+                          Button, 0x111e5a6c0, {{143.2, 62.0}, {91.7, 31.7}}, identifier: 'fx-tab-words', label: 'Words' <AX element pid: 27432, elementOrHash.elementID: 5059299040.95>
+                            StaticText, 0x111e5a800, {{156.8, 70.2}, {65.8, 15.7}}, label: 'Words' <AX element pid: 27432, elementOrHash.elementID: 5059298880.140>
+                            Image, 0x111e5a940, {{156.8, 73.0}, {15.7, 9.7}}, identifier: 'textformat', label: 'Text Formatting' <AX element pid: 27432, elementOrHash.elementID: 5059298720.141>
+                          Button, 0x111e5aa80, {{240.8, 62.0}, {114.0, 34.7}}, identifier: 'fx-tab-celebrate', label: 'Celebrate' <AX element pid: 27432, elementOrHash.elementID: 5059299520.96>
+                            Image, 0x111e5abc0, {{254.2, 71.0}, {17.3, 16.7}}, identifier: 'party.popper.fill', label: 'Party Popper, Filled' <AX element pid: 27432, elementOrHash.elementID: 5059299200.142>
+                            StaticText, 0x111e5ad00, {{254.2, 71.0}, {88.5, 16.7}}, label: 'Celebrate' <AX element pid: 27432, elementOrHash.elementID: 5059299360.143>
+                          Button, 0x111e5ae40, {{41.7, 107.2}, {87.0, 133.0}}, identifier: 'fx-background-none', label: 'As filmed', Selected <AX element pid: 27432, elementOrHash.elementID: 5076411296.393>
+                            Image, 0x111e5af80, {{43.2, 108.7}, {84.0, 112.0}} <AX element pid: 27432, elementOrHash.elementID: 5076412896.402>
+                            StaticText, 0x111e5b0c0, {{47.7, 225.8}, {74.7, 14.3}}, label: '⚪️ As filmed' <AX element pid: 27432, elementOrHash.elementID: 5076411456.403>
+                          Button, 0x111e5b200, {{140.0, 108.2}, {90.0, 132.0}}, identifier: 'fx-background-blur', label: 'Portrait blur' <AX element pid: 27432, elementOrHash.elementID: 5076403456.394>
+                            Image, 0x111e5b340, {{143.2, 108.7}, {84.0, 112.0}} <AX element pid: 27432, elementOrHash.elementID: 4483971456.404>
+                            StaticText, 0x111e5b480, {{140.0, 225.8}, {90.0, 14.3}}, label: '🌫️ Portrait blur' <AX element pid: 27432, elementOrHash.elementID: 5076410176.405>
+                          Button, 0x111e5b5c0, {{242.7, 108.2}, {85.0, 132.0}}, identifier: 'fx-background-colorpop', label: 'Colour pop' <AX element pid: 27432, elementOrHash.elementID: 5076407776.395>
+                            Image, 0x111e5b700, {{243.2, 108.7}, {84.0, 112.0}} <AX element pid: 27432, elementOrHash.elementID: 5076405216.424>
+                            StaticText, 0x111e5b840, {{242.8, 225.8}, {84.3, 14.3}}, label: '🎨 Colour pop' <AX element pid: 27432, elementOrHash.elementID: 5076411776.408>
+                          Button, 0x111e5b980, {{42.7, 247.5}, {85.0, 132.0}}, identifier: 'fx-background-studio', label: 'Studio' <AX element pid: 27432, elementOrHash.elementID: 5076407456.396>
+                            Image, 0x111e5bac0, {{43.2, 248.0}, {84.0, 112.0}} <AX element pid: 27432, elementOrHash.elementID: 5059302880.425>
+                            StaticText, 0x111e5bc00, {{56.0, 365.2}, {58.0, 14.3}}, label: '🤍 Studio' <AX element pid: 27432, elementOrHash.elementID: 5076417216.411>
+                          Button, 0x111e5bd40, {{142.7, 247.5}, {85.0, 132.0}}, identifier: 'fx-background-sunset', label: 'Sunset' <AX element pid: 27432, elementOrHash.elementID: 5076406656.397>
+                            Image, 0x111e5be80, {{143.2, 248.0}, {84.0, 112.0}} <AX element pid: 27432, elementOrHash.elementID: 5076411936.440>
+                            StaticText, 0x111e40000, {{154.7, 365.2}, {60.7, 14.3}}, label: '🌇 Sunset' <AX element pid: 27432, elementOrHash.elementID: 5076403616.414>
+                          Button, 0x111e40140, {{242.7, 247.5}, {85.0, 132.0}}, identifier: 'fx-background-night', label: 'Night city' <AX element pid: 27432, elementOrHash.elementID: 4651840640.398>
+                            Image, 0x111e40280, {{243.2, 248.0}, {84.0, 112.0}} <AX element pid: 27432, elementOrHash.elementID: 5076416256.441>
+                            StaticText, 0x111e403c0, {{246.8, 365.2}, {76.3, 14.3}}, label: '🌃 Night city' <AX element pid: 27432, elementOrHash.elementID: 5076407616.417>
+                          Button, 0x111e40500, {{42.7, 386.8}, {85.0, 132.0}}, identifier: 'fx-background-pastel', label: 'Pastel' <AX element pid: 27432, elementOrHash.elementID: 5059307680.399>
+                            Image, 0x111e40640, {{43.2, 387.3}, {84.0, 112.0}} <AX element pid: 27432, elementOrHash.elementID: 5076416416.442>
+                            StaticText, 0x111e40780, {{57.0, 504.5}, {56.0, 14.3}}, label: '🩵 Pastel' <AX element pid: 27432, elementOrHash.elementID: 5059304800.420>
+                          Button, 0x111e408c0, {{142.7, 386.8}, {85.0, 132.0}}, identifier: 'fx-background-photo', label: 'Your photo' <AX element pid: 27432, elementOrHash.elementID: 5059306400.400>
+                            Image, 0x111e40a00, {{85.2, 387.3}, {199.7, 112.0}} <AX element pid: 27432, elementOrHash.elementID: 5059304320.421>
+                            StaticText, 0x111e40b40, {{143.2, 387.3}, {84.0, 112.0}}, label: '🖼️' <AX element pid: 27432, elementOrHash.elementID: 5059302080.422>
+                            StaticText, 0x111e40c80, {{143.2, 504.5}, {83.7, 14.3}}, label: '🖼️ Your photo' <AX element pid: 27432, elementOrHash.elementID: 5059305280.423>
+                          StaticText, 0x111e40dc0, {{40.0, 526.8}, {316.7, 31.3}}, label: 'Tenzy finds the person on every frame and changes only what's behind them.' <AX element pid: 27432, elementOrHash.elementID: 5059301440.401>
+                          Button, 0x111e40f00, {{40.2, 570.0}, {322.3, 52.0}}, identifier: 'celebrate-make', label: 'Make my video', Disabled <AX element pid: 27432, elementOrHash.elementID: 5059307200.109>
+                            Image, 0x111e41040, {{133.5, 587.0}, {15.0, 18.3}}, identifier: 'sparkles', label: 'Sparkle', Disabled <AX element pid: 27432, elementOrHash.elementID: 5059306880.166>
+                            StaticText, 0x111e41180, {{133.5, 587.0}, {137.3, 19.5}}, label: 'Make my video', Disabled <AX element pid: 27432, elementOrHash.elementID: 5059307040.167>
+                          ProgressIndicator, 0x111e412c0, {{40.2, 636.0}, {322.3, 4.0}}, value: 99% <AX element pid: 27432, elementOrHash.elementID: 5076407936.432>
+                            ProgressIndicator, 0x111e41400, {{40.0, 626.0}, {322.3, 24.0}}, value: 99% <AX element pid: 27432, elementOrHash.elementID: 4472238080.437>
+                          StaticText, 0x111e41540, {{40.0, 646.2}, {217.3, 15.7}}, label: 'Putting the effects on every frame…' <AX element pid: 27432, elementOrHash.elementID: 5076414976.433>
+                          Image, 0x111e41680, {{39.4, 665.9}, {15.9, 17.8}}, identifier: 'arrow.triangle.2.circlepath', label: 'Syncing' <AX element pid: 27432, elementOrHash.elementID: 5076413696.434>
+                          StaticText, 0x111e417c0, {{60.3, 667.8}, {112.7, 14.3}}, label: 'About 3s left · 99%' <AX element pid: 27432, elementOrHash.elementID: 5076411616.435>
+                          Button, 0x111e41900, {{183.3, 708.5}, {35.7, 19.3}}, label: 'Stop' <AX element pid: 27432, elementOrHash.elementID: 5076414016.436>
+                          Button, 0x111e41a40, {{84.5, 764.5}, {233.3, 19.3}}, label: 'Choose another video or photo' <AX element pid: 27432, elementOrHash.elementID: 5059307360.110>
+                        Other, 0x111e41b80, {{369.0, 518.7}, {30.0, 293.3}}, label: 'Vertical scroll bar, 4 pages', value: 100% <AX element pid: 27432, elementOrHash.elementID: 4472261120.23>
+                          Other, 0x111e41cc0, {{396.0, 715.0}, {3.0, 94.0}} <AX element pid: 27432, elementOrHash.elementID: 4487488704.39>
+                        Other, 0x111e41e00, {{369.0, 518.7}, {30.0, 293.3}}, label: 'Vertical scroll bar, 4 pages', value: 100% <AX element pid: 27432, elementOrHash.elementID: 4472261120.23>
+                          Other, 0x111e41f40, {{396.0, 715.0}, {3.0, 94.0}} <AX element pid: 27432, elementOrHash.elementID: 4487488704.39>
+              Toolbar, 0x111e42080, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar' <AX element pid: 27432, elementOrHash.elementID: 4424965120.11>
+                Other, 0x111e421c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 27432, elementOrHash.elementID: 4424965632.14>
