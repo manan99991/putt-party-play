@@ -141,7 +141,7 @@ fun BillSplitScreen() {
                     people.forEachIndexed { i, p ->
                         Box(Modifier.background(if (current == i) personColor(i) else personColor(i).copy(alpha = 0.15f), RoundedCornerShape(50))
                             .clickable { current = i }.padding(horizontal = 12.dp, vertical = 8.dp)) {
-                            Text(p, color = if (current == i) Color.White else Handy.palette.textPrimary, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                            Text(p, color = if (current == i) Color.White else androidx.compose.material3.MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
                         }
                     }
                 }
