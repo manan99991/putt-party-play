@@ -1,0 +1,224 @@
+package com.handytools.app.tools.parksign
+
+import java.time.LocalDateTime
+import java.time.format.TextStyle
+import java.util.Locale
+
+/**
+ * Can I park here? (twin of iOS Engines/ParkSign.swift). Reads the words on a parking sign (or a stack of them) and
+ * answers for right now: yes, no, or yes until a time, with every rule written out plainly. Pure, so it's JVM-tested.
+ * Weekdays are 1 = Sunday … 7 = Saturday, like the iPhone.
+ */
+object ParkSign {
+
+    sealed class Kind {
+        object NoStopping : Kind(); object NoStanding : Kind(); object NoParking : Kind(); object TowAway : Kind()
+        object Cleaning : Kind(); object Loading : Kind()
+        data class Permit(val zone: String?) : Kind()
+        data class Limit(val minutes: Int) : Kind()
+        val banned: Boolean get() = this is NoStopping || this is NoStanding || this is NoParking || this is TowAway || this is Cleaning
+        val words: String get() = when (this) {
+            NoStopping -> "No stopping"; NoStanding -> "No standing"; NoParking -> "No parking"; TowAway -> "Tow-away zone"
+            Cleaning -> "Street cleaning: no parking"; Loading -> "Loading only"
+            is Permit -> zone?.let { "Permit holders only (zone $it)" } ?: "Permit holders only"
+            is Limit -> if (minutes % 60 == 0) "${minutes / 60}-hour parking" else "$minutes-minute parking"
+        }
+    }
+
+    fun weekday(t: LocalDateTime): Int = t.dayOfWeek.value % 7 + 1
+
+    data class Rule(val kind: Kind, val days: Set<Int> = (1..7).toSet(), val start: Int? = null, val end: Int? = null) {
+        fun applies(at: LocalDateTime): Boolean {
+            val wd = weekday(at)
+            val m = at.hour * 60 + at.minute
+            val s = start; val e = end
+            if (s == null || e == null) return wd in days
+            if (s <= e) return wd in days && m >= s && m < e
+            val yesterday = if (wd == 1) 7 else wd - 1
+            return (wd in days && m >= s) || (yesterday in days && m < e)
+        }
+        val plain: String get() {
+            var t = kind.words
+            t += if (start != null && end != null) ", " + clock(start) + "–" + clock(end) else ", all day"
+            if (days != (1..7).toSet()) t += ", " + dayWords(days)
+            return t
+        }
+    }
+
+    sealed class Verdict { object Yes : Verdict(); data class YesUntil(val at: LocalDateTime) : Verdict(); object No : Verdict()
+        object PermitOnly : Verdict(); object LoadingOnly : Verdict(); object Unknown : Verdict() }
+
+    data class Answer(val verdict: Verdict, val headline: String, val detail: String, val limitMinutes: Int? = null, val rules: List<Rule>)
+
+    private val dayNames = mapOf("SUN" to 1, "MON" to 2, "TUE" to 3, "WED" to 4, "THU" to 5, "FRI" to 6, "SAT" to 7)
+    private fun day(w: String) = dayNames[w.take(3)]
+    private const val D = """(SUN|MON|TUE|WED|THU|FRI|SAT)[A-Z]*\.?"""
+
+    /** "MON-FRI", "MONDAY THRU FRIDAY", "SAT & SUN", "EXCEPT SUNDAY", "DAILY", "SCHOOL DAYS". */
+    fun days(s: String): Set<Int>? {
+        val u = s.uppercase()
+        val out = HashSet<Int>()
+        for (m in Regex(D + """\s*(?:-|–|THRU|THROUGH|TO)\s*""" + D).findAll(u)) {
+            var i = day(m.groupValues[1]) ?: continue
+            val j = day(m.groupValues[2]) ?: continue
+            out += i; while (i != j) { i = i % 7 + 1; out += i }
+        }
+        val ranged = out.toSet()
+        for (m in Regex("""\b""" + D + """(?![A-Z])""").findAll(u)) {
+            val g = m.groups[1] ?: continue
+            val i = day(g.value) ?: continue
+            val before = u.substring(maxOf(0, g.range.first - 12), g.range.first)
+            if (!before.contains("EXCEPT")) out += i
+        }
+        if (out.isEmpty() && ranged.isEmpty()) {
+            if (u.contains("SCHOOL DAYS")) out += 2..6
+            else if (u.contains("EXCEPT") || u.contains("DAILY") || u.contains("EVERY DAY") || u.contains("7 DAYS")) out += 1..7
+        }
+        val ex = u.indexOf("EXCEPT")
+        if (ex >= 0) {
+            val after = u.substring(ex + 6)
+            for (m in Regex(D).findAll(after)) {
+                val i = day(m.groupValues[1]) ?: continue
+                if (out.isEmpty()) out += 1..7
+                out -= i
+            }
+            if (after.contains("HOLIDAY") && out.isEmpty()) out += 1..7
+        }
+        return if (out.isEmpty()) null else out
+    }
+
+    /** "7AM-9AM", "8:00 AM TO 6:00 PM", "12-3PM", "NOON - 4PM", "10PM-6AM". Minutes after midnight. */
+    fun hours(s: String): Pair<Int, Int>? {
+        val u = s.uppercase().replace(".", "").replace("NOON", "12PM").replace("MIDNIGHT", "12AM")
+        val m = Regex("""(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?\s*(?:-|–|TO|THRU)\s*(\d{1,2})(?::(\d{2}))?\s*(AM|PM)""").find(u) ?: return null
+        val h1 = m.groupValues[1].toInt(); val h2 = m.groupValues[4].toInt(); val mer2 = m.groupValues[6]
+        if (h1 > 12 || h2 > 12) return null
+        val m1 = m.groupValues[2].toIntOrNull() ?: 0; val m2 = m.groupValues[5].toIntOrNull() ?: 0
+        fun to24(h: Int, mer: String) = if (mer == "AM") (if (h == 12) 0 else h) else (if (h == 12) 12 else h + 12)
+        val end = to24(h2, mer2) * 60 + m2
+        val given = m.groupValues[3].ifEmpty { null }
+        var mer1 = given ?: mer2
+        if (given == null && to24(h1, mer1) * 60 + m1 > end) mer1 = if (mer2 == "PM") "AM" else "PM"
+        if (given == null && h1 == 12 && mer2 == "PM") mer1 = "PM"
+        return to24(h1, mer1) * 60 + m1 to end
+    }
+
+    fun kind(s: String): Kind? {
+        val u = s.uppercase()
+        if (u.contains("TOW")) return Kind.TowAway
+        if (u.contains("NO STOPPING") || u.contains("NO STOP ")) return Kind.NoStopping
+        if (u.contains("NO STANDING")) return Kind.NoStanding
+        if (u.contains("STREET CLEANING") || u.contains("STREET SWEEPING") || u.contains("STREET CLEAN")) return Kind.Cleaning
+        if (u.contains("NO PARKING") || u.contains("NO PARK")) return Kind.NoParking
+        if (u.contains("LOADING") || u.contains("COMMERCIAL VEHICLES ONLY")) return Kind.Loading
+        if (u.contains("PERMIT")) {
+            val z = Regex("""(?:ZONE|AREA|DISTRICT)\s*([A-Z0-9]{1,4})""").find(u)?.groupValues?.get(1)
+            return Kind.Permit(z)
+        }
+        Regex("""(\d{1,3})\s*(HOUR|HR|MINUTE|MIN)S?\b""").find(u)?.let {
+            val n = it.groupValues[1].toInt()
+            return Kind.Limit(if (it.groupValues[2].startsWith("H")) n * 60 else n)
+        }
+        return null
+    }
+
+    /** Splits the sign into its rules: each starts at a rule word and keeps the times and days written after it. */
+    fun rules(text: String): List<Rule> {
+        val u = text.uppercase().replace("\n", " ")
+        val starts = Regex("""(TOW[- ]?AWAY|NO STOPPING|NO STANDING|NO PARKING|STREET (?:CLEANING|SWEEPING)|LOADING ZONE|COMMERCIAL VEHICLES ONLY|PERMIT (?:PARKING|ONLY|HOLDERS)|\d{1,3}\s*(?:HOUR|HR|MINUTE|MIN)S?\s*PARKING)""")
+        val ms = starts.findAll(u).toList()
+        val out = ArrayList<Rule>()
+        var carry: Kind? = null   // "TOW-AWAY" printed above "NO STOPPING 7AM-9AM": one rule, the stricter name
+        for ((i, m) in ms.withIndex()) {
+            val endIdx = if (i + 1 < ms.size) ms[i + 1].range.first else u.length
+            val chunk = u.substring(m.range.first, endIdx)
+            var k = kind(m.value) ?: continue
+            if (k is Kind.Permit) k = kind(chunk) ?: k
+            val rest = u.substring(m.range.last + 1, endIdx)
+            val bare = hours(rest) == null && days(rest) == null && !rest.contains("ANYTIME") && !rest.contains("ALL TIMES")
+            if (bare && i + 1 < ms.size && rest.trim().length < 12 && k.banned) {
+                carry = if (carry == Kind.TowAway || k == Kind.TowAway) Kind.TowAway else k; continue
+            }
+            val c = carry
+            if (c != null && k.banned) k = if (c == Kind.TowAway) Kind.TowAway else k
+            carry = null
+            val h = hours(chunk)
+            out += Rule(k, days(chunk) ?: (1..7).toSet(), h?.first, h?.second)
+        }
+        carry?.let { out += Rule(it) }
+        return out
+    }
+
+    fun answer(text: String, now: LocalDateTime = LocalDateTime.now()): Answer {
+        val rs = rules(text)
+        if (rs.isEmpty()) return Answer(Verdict.Unknown, "I couldn't read a parking rule", "Get closer so the sign fills the photo, and keep it straight.", rules = emptyList())
+        val active = rs.filter { it.applies(now) }
+        active.firstOrNull { it.kind.banned }?.let { b ->
+            val until = endTime(b, now)
+            return Answer(Verdict.No, "No, not now", b.plain + (until?.let { ". Allowed again at " + clock(it, now) + "." } ?: "."), rules = rs)
+        }
+        active.firstOrNull { it.kind is Kind.Permit }?.let { p ->
+            val until = endTime(p, now)
+            return Answer(Verdict.PermitOnly, "Only with a permit", p.plain + (until?.let { ". Open to everyone at " + clock(it, now) + "." } ?: "."), rules = rs)
+        }
+        active.firstOrNull { it.kind == Kind.Loading }?.let { return Answer(Verdict.LoadingOnly, "Only for loading", it.plain + ".", rules = rs) }
+        var limit: Int? = null
+        var cut: LocalDateTime? = null
+        active.firstOrNull { it.kind is Kind.Limit }?.let { lim ->
+            val m = (lim.kind as Kind.Limit).minutes
+            limit = m; cut = now.plusMinutes(m.toLong())
+            val e = endTime(lim, now)
+            if (e != null && e.isBefore(cut)) { cut = null; limit = null }   // the limit ends first: no limit after that
+        }
+        val nextBan = rs.filter { it.kind.banned || it.kind is Kind.Permit }.mapNotNull { nextStart(it, now) }.minOrNull()
+        if (nextBan != null && nextBan.isBefore(now.plusHours(24))) { val c = cut; if (c == null || nextBan.isBefore(c)) cut = nextBan }
+        val c = cut
+        if (c != null) {
+            val m = limit
+            val why = when { m == null -> "Until a restriction starts"; m % 60 != 0 -> "Up to $m minutes"; m == 60 -> "Up to 1 hour"; else -> "Up to ${m / 60} hours" }
+            return Answer(Verdict.YesUntil(c), "Yes, until " + clock(c, now), "$why.", m, rs)
+        }
+        return Answer(Verdict.Yes, "Yes, you can park", "None of these rules apply right now.", rules = rs)
+    }
+
+    /** When an active rule stops applying (same day, or next morning for overnight rules). */
+    fun endTime(r: Rule, now: LocalDateTime): LocalDateTime? {
+        val e = r.end
+        if (e == null) {
+            var d = now.toLocalDate().atStartOfDay()
+            repeat(7) { d = d.plusDays(1); if (weekday(d) !in r.days) return d }
+            return null
+        }
+        var at = now.withHour(e / 60).withMinute(e % 60).withSecond(0).withNano(0)
+        if (!at.isAfter(now)) at = at.plusDays(1)
+        return at
+    }
+
+    /** When a rule next starts after `now`, looking up to a week ahead. */
+    fun nextStart(r: Rule, now: LocalDateTime): LocalDateTime? {
+        for (off in 0 until 8) {
+            val day = now.toLocalDate().plusDays(off.toLong()).atStartOfDay()
+            if (weekday(day) !in r.days) continue
+            val at = r.start?.let { day.withHour(it / 60).withMinute(it % 60) } ?: day
+            if (at.isAfter(now)) return at
+        }
+        return null
+    }
+
+    fun clock(minutes: Int): String {
+        val h = (minutes / 60) % 24; val m = minutes % 60
+        val h12 = if (h % 12 == 0) 12 else h % 12
+        val ap = if (h < 12) "AM" else "PM"
+        return if (m == 0) "$h12 $ap" else String.format(Locale.US, "%d:%02d %s", h12, m, ap)
+    }
+
+    fun clock(d: LocalDateTime, now: LocalDateTime): String {
+        val s = clock(d.hour * 60 + d.minute)
+        return if (d.toLocalDate() == now.toLocalDate()) s else s + " " + d.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault())
+    }
+
+    fun dayWords(d: Set<Int>): String {
+        val n = listOf("", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat")
+        return when (d) { (2..6).toSet() -> "Mon–Fri"; (2..7).toSet() -> "Mon–Sat"; setOf(1, 7) -> "Sat & Sun"; else -> d.sorted().joinToString(", ") { n[it] } }
+    }
+}
