@@ -185,6 +185,8 @@ fun BuilderScreen() {
         else note = "I couldn't tell what you'd like done. Say what you have (a photo, a PDF, a video, a recording, a link or some text) and what should happen to it."
     }
     // Said on Home's ask box: built here straight away.
+    val openMineNow = BuilderHandoff.openMine
+    LaunchedEffect(openMineNow) { if (openMineNow) { BuilderHandoff.openMine = false; showMine = true } }
     val handed = BuilderHandoff.ask
     LaunchedEffect(handed) {
         if (handed != null) { BuilderHandoff.ask = null; ask = handed; describe() }
@@ -1341,4 +1343,6 @@ private fun ChoiceChips(options: List<Pair<String, String>>, now: String, onPick
 /** Words typed or said in Home's ask box, waiting for the Build page to make them into a tool (iPhone: Home builds in place). */
 object BuilderHandoff {
     var ask: String? by mutableStateOf(null)
+    /** My stuff › helpers count: open straight on My tools. */
+    var openMine: Boolean by mutableStateOf(false)
 }

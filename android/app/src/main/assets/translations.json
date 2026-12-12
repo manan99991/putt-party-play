@@ -30808,5 +30808,215 @@
   "ja": "このスマホではまだこの種類の動画を再生できません",
   "pt": "Este telefone ainda não reproduz este tipo de vídeo",
   "zh": "这部手机暂时无法播放这类视频"
+ },
+ "Build your own reminder": {
+  "de": "Eigene Erinnerung erstellen",
+  "es": "Crea tu propio recordatorio",
+  "fr": "Créer votre propre rappel",
+  "hi": "अपना रिमाइंडर बनाएँ",
+  "it": "Crea il tuo promemoria",
+  "ja": "自分のリマインダーを作る",
+  "pt": "Criar o seu próprio lembrete",
+  "zh": "创建你自己的提醒"
+ },
+ "Jobs Tenzy does for you each day, or a nudge at a time": {
+  "de": "Aufgaben, die Tenzy jeden Tag für dich erledigt, oder ein einzelner Stups",
+  "es": "Tareas que Tenzy hace por ti cada día, o un aviso puntual",
+  "fr": "Des tâches que Tenzy fait pour vous chaque jour, ou un rappel ponctuel",
+  "hi": "काम जो Tenzy रोज़ आपके लिए करता है, या एक बार की याद",
+  "it": "Lavori che Tenzy fa per te ogni giorno, o un promemoria singolo",
+  "ja": "Tenzyが毎日こなす作業や、1回きりのお知らせ",
+  "pt": "Tarefas que o Tenzy faz por você todo dia, ou um lembrete avulso",
+  "zh": "Tenzy 每天替你做的事，或一次性的提醒"
+ },
+ "My stuff": {
+  "de": "Meine Sachen",
+  "es": "Lo mío",
+  "fr": "Mes affaires",
+  "hi": "मेरा सामान",
+  "it": "Le mie cose",
+  "ja": "マイスペース",
+  "pt": "As minhas coisas",
+  "zh": "我的"
+ },
+ "Nothing below can reach you until they're on.": {
+  "de": "Nichts hiervon erreicht dich, bis sie an sind.",
+  "es": "Nada de esto te llegará hasta que las actives.",
+  "fr": "Rien de ceci ne vous parviendra tant qu'elles sont désactivées.",
+  "hi": "जब तक ये चालू नहीं होतीं, नीचे का कुछ भी आप तक नहीं पहुँचेगा।",
+  "it": "Nulla di questo ti raggiungerà finché non le attivi.",
+  "ja": "オンにするまで、以下は届きません。",
+  "pt": "Nada disto chega até você enquanto estiverem desligadas.",
+  "zh": "在打开之前，下面的提醒都无法送达。"
+ },
+ "Nothing is set yet. Switch one on above — each takes a minute and has a Test run.": {
+  "de": "Noch nichts eingerichtet. Schalte oben eine ein – jede dauert eine Minute und hat einen Probelauf.",
+  "es": "Aún no hay nada. Activa uno arriba: cada uno lleva un minuto y tiene una prueba.",
+  "fr": "Rien n’est encore réglé. Activez-en un ci-dessus — une minute chacun, avec un essai.",
+  "hi": "अभी कुछ सेट नहीं है। ऊपर कोई एक चालू करें — हर एक में एक मिनट लगता है और टेस्ट रन है।",
+  "it": "Ancora niente. Attivane uno qui sopra — un minuto ciascuno, con prova.",
+  "ja": "まだ何も設定されていません。上から1つオンにしましょう。各1分、テスト実行つき。",
+  "pt": "Ainda nada definido. Ative um acima — cada um leva um minuto e tem um teste.",
+  "zh": "还没有设置。在上面打开一个——每个只需一分钟，并可测试。"
+ },
+ "Notifications are off for Tenzy": {
+  "de": "Mitteilungen für Tenzy sind aus",
+  "es": "Las notificaciones de Tenzy están desactivadas",
+  "fr": "Les notifications de Tenzy sont désactivées",
+  "hi": "Tenzy की सूचनाएँ बंद हैं",
+  "it": "Le notifiche di Tenzy sono disattivate",
+  "ja": "Tenzyの通知がオフです",
+  "pt": "As notificações do Tenzy estão desativadas",
+  "zh": "Tenzy 的通知已关闭"
+ },
+ "Sent — check the top of the screen": {
+  "de": "Gesendet – schau oben auf den Bildschirm",
+  "es": "Enviado: mira la parte de arriba de la pantalla",
+  "fr": "Envoyé — regardez en haut de l'écran",
+  "hi": "भेज दिया — स्क्रीन के ऊपर देखें",
+  "it": "Inviato: guarda in cima allo schermo",
+  "ja": "送信しました。画面の上部を見てください",
+  "pt": "Enviado — veja o topo da tela",
+  "zh": "已发送——请看屏幕顶部"
+ },
+ "Set and running": {
+  "de": "Eingerichtet und aktiv",
+  "es": "Configurado y en marcha",
+  "fr": "Configuré et actif",
+  "hi": "सेट और चालू",
+  "it": "Impostato e attivo",
+  "ja": "設定済み・実行中",
+  "pt": "Configurado e ativo",
+  "zh": "已设置并运行"
+ },
+ "Start from one of ours or say what you need": {
+  "de": "Starte mit einem von uns oder sag, was du brauchst",
+  "es": "Empieza con uno nuestro o di lo que necesitas",
+  "fr": "Partez de l'un des nôtres ou dites ce qu'il vous faut",
+  "hi": "हमारे किसी एक से शुरू करें या बताएँ क्या चाहिए",
+  "it": "Parti da uno dei nostri o di' cosa ti serve",
+  "ja": "用意されたものから始めるか、必要なことを伝えて",
+  "pt": "Comece com um dos nossos ou diga do que precisa",
+  "zh": "从我们的现成助手开始，或说出你的需要"
+ },
+ "Turn on notifications": {
+  "de": "Mitteilungen einschalten",
+  "es": "Activar notificaciones",
+  "fr": "Activer les notifications",
+  "hi": "सूचनाएँ चालू करें",
+  "it": "Attiva le notifiche",
+  "ja": "通知をオンにする",
+  "pt": "Ativar notificações",
+  "zh": "打开通知"
+ },
+ "autorun on": {
+  "de": "Autorun an",
+  "es": "autorun activo",
+  "fr": "autorun actif",
+  "hi": "ऑटोरन चालू",
+  "it": "autorun attivo",
+  "ja": "件のオートラン",
+  "pt": "autorun ativo",
+  "zh": "个自动任务已开"
+ },
+ "autoruns on": {
+  "de": "Autoruns an",
+  "es": "autoruns activos",
+  "fr": "autoruns actifs",
+  "hi": "ऑटोरन चालू",
+  "it": "autorun attivi",
+  "ja": "件のオートラン",
+  "pt": "autoruns ativos",
+  "zh": "个自动任务已开"
+ },
+ "helper": {
+  "de": "Helfer",
+  "es": "asistente",
+  "fr": "assistant",
+  "hi": "हेल्पर",
+  "it": "aiutante",
+  "ja": "個のヘルパー",
+  "pt": "ajudante",
+  "zh": "个助手"
+ },
+ "result kept": {
+  "de": "Ergebnis gespeichert",
+  "es": "resultado guardado",
+  "fr": "résultat gardé",
+  "hi": "नतीजा रखा",
+  "it": "risultato salvato",
+  "ja": "件の結果",
+  "pt": "resultado guardado",
+  "zh": "个结果"
+ },
+ "results kept": {
+  "de": "Ergebnisse gespeichert",
+  "es": "resultados guardados",
+  "fr": "résultats gardés",
+  "hi": "नतीजे रखे",
+  "it": "risultati salvati",
+  "ja": "件の結果",
+  "pt": "resultados guardados",
+  "zh": "个结果"
+ },
+ "sheet": {
+  "de": "Tabelle",
+  "es": "hoja",
+  "fr": "feuille",
+  "hi": "शीट",
+  "it": "foglio",
+  "ja": "枚のシート",
+  "pt": "planilha",
+  "zh": "张表"
+ },
+ "An autorun": {
+  "de": "Ein Autorun",
+  "es": "Una tarea automática",
+  "fr": "Une tâche auto",
+  "hi": "एक ऑटोरन",
+  "it": "Un'attività automatica",
+  "ja": "自動実行",
+  "pt": "Uma tarefa automática",
+  "zh": "一个自动任务"
+ },
+ "Reminders come from your phone itself, so they arrive even when Tenzy is closed.": {
+  "de": "Erinnerungen kommen vom Handy selbst und erreichen dich auch, wenn Tenzy geschlossen ist.",
+  "es": "Los recordatorios los envía el propio teléfono, así que llegan aunque Tenzy esté cerrado.",
+  "fr": "Les rappels viennent du téléphone lui-même : ils arrivent même quand Tenzy est fermé.",
+  "hi": "रिमाइंडर फ़ोन से ही आते हैं, इसलिए Tenzy बंद होने पर भी पहुँचते हैं।",
+  "it": "I promemoria arrivano dal telefono stesso, anche quando Tenzy è chiuso.",
+  "ja": "リマインダーはスマホ自体から届くので、Tenzyを閉じていても届きます。",
+  "pt": "Os lembretes vêm do próprio telefone, por isso chegam mesmo com o Tenzy fechado.",
+  "zh": "提醒由手机本身发出，即使 Tenzy 关闭也能收到。"
+ },
+ "Say what and when, like “water the plants every Saturday at 9am”.": {
+  "de": "Sag was und wann, z. B. „jeden Samstag um 9 Uhr die Pflanzen gießen“.",
+  "es": "Di qué y cuándo, por ejemplo «regar las plantas cada sábado a las 9».",
+  "fr": "Dites quoi et quand, par ex. « arroser les plantes chaque samedi à 9 h ».",
+  "hi": "क्या और कब बताइए, जैसे “हर शनिवार सुबह 9 बजे पौधों को पानी देना”।",
+  "it": "Di' cosa e quando, ad es. «annaffiare le piante ogni sabato alle 9».",
+  "ja": "何をいつか言ってください。例:「毎週土曜9時に植物に水をやる」",
+  "pt": "Diga o quê e quando, por ex. «regar as plantas todos os sábados às 9h».",
+  "zh": "说出做什么和什么时候，例如“每周六上午 9 点浇花”。"
+ },
+ "Your helpers on a schedule": {
+  "de": "Deine Helfer mit Zeitplan",
+  "es": "Tus ayudantes programados",
+  "fr": "Vos assistants programmés",
+  "hi": "शेड्यूल पर आपके हेल्पर",
+  "it": "I tuoi aiutanti programmati",
+  "ja": "スケジュール設定済みのヘルパー",
+  "pt": "Os seus ajudantes agendados",
+  "zh": "已定时的助手"
+ },
+ "e.g. remind me to call Mum every Sunday at 6pm": {
+  "de": "z. B. erinnere mich jeden Sonntag um 18 Uhr, Mama anzurufen",
+  "es": "p. ej. recuérdame llamar a mamá cada domingo a las 6 de la tarde",
+  "fr": "ex. rappelle-moi d'appeler maman chaque dimanche à 18 h",
+  "hi": "जैसे हर रविवार शाम 6 बजे माँ को फ़ोन करना याद दिलाओ",
+  "it": "es. ricordami di chiamare la mamma ogni domenica alle 18",
+  "ja": "例: 毎週日曜18時に母に電話するようリマインド",
+  "pt": "ex. lembra-me de ligar à mãe todos os domingos às 18h",
+  "zh": "例如：每周日下午 6 点提醒我给妈妈打电话"
  }
 }
