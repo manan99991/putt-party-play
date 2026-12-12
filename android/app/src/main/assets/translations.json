@@ -26728,5 +26728,3045 @@
   "ja": "部屋ごとに持ち物を撮影すると、Tenzyが名前を付け、あなたは価値を入力。写真付きのリストと保険会社向けPDFを、スマホに保存します。",
   "pt": "Cômodo por cômodo, fotografe o que você tem; o Tenzy nomeia cada coisa e você adiciona o valor. Uma lista com fotos e um PDF para a seguradora, guardados no seu celular.",
   "zh": "逐个房间拍下你的物品；Tenzy 自动命名，你补上价值。一份带照片的清单和一份给保险公司的 PDF，都保存在手机上。"
+ },
+ "A misfire bad enough to damage the catalytic converter.": {
+  "de": "Fehlzündungen, die den Katalysator beschädigen können.",
+  "es": "Un fallo de encendido tan fuerte que puede dañar el catalizador.",
+  "fr": "Ratés d'allumage qui peuvent abîmer le catalyseur.",
+  "hi": "मिसफ़ायर, जो कैटलिटिक कन्वर्टर को नुकसान पहुँचा सकता है।",
+  "it": "Mancate accensioni che possono danneggiare il catalizzatore.",
+  "ja": "触媒を傷める可能性のある失火です。",
+  "pt": "Falhas de ignição que podem danificar o catalisador.",
+  "zh": "发动机缺火,可能损坏三元催化器。"
+ },
+ "A sick plant": {
+  "de": "Eine kranke Pflanze",
+  "es": "Una planta enferma",
+  "fr": "Une plante malade",
+  "hi": "बीमार पौधा",
+  "it": "Una pianta malata",
+  "ja": "弱った植物",
+  "pt": "Uma planta doente",
+  "zh": "生病的植物"
+ },
+ "A stain": {
+  "de": "Ein Fleck",
+  "es": "Una mancha",
+  "fr": "Une tache",
+  "hi": "एक दाग",
+  "it": "Una macchia",
+  "ja": "シミ",
+  "pt": "Uma mancha",
+  "zh": "污渍"
+ },
+ "ABS (amber ABS)": {
+  "de": "ABS (gelbes ABS)",
+  "es": "ABS (ABS en ámbar)",
+  "fr": "ABS (ABS orange)",
+  "hi": "ABS (पीला ABS)",
+  "it": "ABS (ABS arancione)",
+  "ja": "ABS(オレンジのABS)",
+  "pt": "ABS (ABS laranja)",
+  "zh": "ABS(黄色ABS)"
+ },
+ "Accident report": {
+  "de": "Unfallbericht",
+  "es": "Informe del accidente",
+  "fr": "Rapport d'accident",
+  "hi": "दुर्घटना रिपोर्ट",
+  "it": "Rapporto dell'incidente",
+  "ja": "事故報告書",
+  "pt": "Relatório do acidente",
+  "zh": "事故报告"
+ },
+ "Act fast: a fresh stain lifts far more easily than a set one.": {
+  "de": "Schnell handeln: Ein frischer Fleck geht viel leichter raus als ein eingetrockneter.",
+  "es": "Actúa rápido: una mancha reciente sale mucho más fácil que una seca.",
+  "fr": "Agissez vite : une tache fraîche part bien plus facilement qu'une tache sèche.",
+  "hi": "जल्दी करें: ताज़ा दाग सूखे दाग से कहीं आसानी से छूटता है।",
+  "it": "Agisci in fretta: una macchia fresca viene via molto più facilmente di una secca.",
+  "ja": "すぐ対処を:新しいシミは乾いたシミよりずっと落ちやすいです。",
+  "pt": "Aja rápido: mancha fresca sai muito mais fácil que mancha seca.",
+  "zh": "尽快处理:新鲜污渍比干掉的好洗得多。"
+ },
+ "Address": {
+  "de": "Adresse",
+  "es": "Dirección",
+  "fr": "Adresse",
+  "hi": "पता",
+  "it": "Indirizzo",
+  "ja": "住所",
+  "pt": "Endereço",
+  "zh": "地址"
+ },
+ "Airbag (person with circle)": {
+  "de": "Airbag (Person mit Kreis)",
+  "es": "Airbag (persona con círculo)",
+  "fr": "Airbag (personne avec un cercle)",
+  "hi": "एयरबैग (गोले के साथ व्यक्ति)",
+  "it": "Airbag (persona con un cerchio)",
+  "ja": "エアバッグ(丸を持つ人)",
+  "pt": "Airbag (pessoa com um círculo)",
+  "zh": "安全气囊(带圆圈的人)"
+ },
+ "All green but slow or dropping": {
+  "de": "Alles grün, aber langsam oder bricht ab",
+  "es": "Todo en verde pero lento o se corta",
+  "fr": "Tout est vert mais lent ou ça coupe",
+  "hi": "सब हरा है पर धीमा है या कटता है",
+  "it": "Tutto verde ma lento o cade",
+  "ja": "全部緑なのに遅い・切れる",
+  "pt": "Tudo verde, mas lento ou caindo",
+  "zh": "全是绿灯但很慢或掉线"
+ },
+ "Aphids, scale or mealybugs.": {
+  "de": "Blattläuse, Schildläuse oder Wollläuse.",
+  "es": "Pulgones, cochinilla o cochinilla algodonosa.",
+  "fr": "Pucerons, cochenilles ou cochenilles farineuses.",
+  "hi": "एफ़िड, स्केल या मीलीबग।",
+  "it": "Afidi, cocciniglie o cocciniglie cotonose.",
+  "ja": "アブラムシ、カイガラムシ、コナカイガラムシ。",
+  "pt": "Pulgões, cochonilhas ou cochonilhas-farinhentas.",
+  "zh": "蚜虫、介壳虫或粉蚧。"
+ },
+ "Appliance error code": {
+  "de": "Fehlercode am Gerät",
+  "es": "Código de error del aparato",
+  "fr": "Code d'erreur d'appareil",
+  "hi": "उपकरण का एरर कोड",
+  "it": "Codice di errore dell'elettrodomestico",
+  "ja": "家電のエラーコード",
+  "pt": "Código de erro do aparelho",
+  "zh": "家电错误代码"
+ },
+ "Are you or anyone hurt? Call emergency services first.": {
+  "de": "Bist du oder jemand verletzt? Ruf zuerst den Notruf.",
+  "es": "¿Tú o alguien está herido? Llama primero a emergencias.",
+  "fr": "Toi ou quelqu'un est blessé ? Appelle d'abord les secours.",
+  "hi": "क्या आप या कोई घायल है? पहले आपातकालीन सेवा को कॉल करें।",
+  "it": "Tu o qualcuno è ferito? Chiama prima i soccorsi.",
+  "ja": "けが人は？まず救急に電話。",
+  "pt": "Você ou alguém se feriu? Ligue primeiro para a emergência.",
+  "zh": "你或其他人受伤了吗？先拨打急救电话。"
+ },
+ "At the next stop, check the pressures and inflate to the numbers on the driver's door sticker.": {
+  "de": "Prüfe beim nächsten Halt den Druck und pumpe auf die Werte vom Aufkleber an der Fahrertür.",
+  "es": "En la próxima parada, revisa las presiones e infla a lo que indica la etiqueta de la puerta del conductor.",
+  "fr": "Au prochain arrêt, vérifiez la pression et gonflez selon l'étiquette de la portière conducteur.",
+  "hi": "अगले स्टॉप पर प्रेशर जाँचें और ड्राइवर दरवाज़े के स्टिकर के अनुसार हवा भरें।",
+  "it": "Alla prossima sosta controlla la pressione e gonfia ai valori dell'etichetta sulla portiera del guidatore.",
+  "ja": "次に止まったとき空気圧を測り、運転席ドアのラベルの値まで入れます。",
+  "pt": "Na próxima parada, verifique a pressão e calibre conforme a etiqueta da porta do motorista.",
+  "zh": "下次停车时测胎压,按驾驶座车门标签上的数值充气。"
+ },
+ "Battery or charging (red battery)": {
+  "de": "Batterie oder Laden (rote Batterie)",
+  "es": "Batería o carga (batería roja)",
+  "fr": "Batterie ou charge (batterie rouge)",
+  "hi": "बैटरी या चार्जिंग (लाल बैटरी)",
+  "it": "Batteria o ricarica (batteria rossa)",
+  "ja": "バッテリー・充電(赤いバッテリー)",
+  "pt": "Bateria ou carga (bateria vermelha)",
+  "zh": "电瓶或充电(红色电瓶)"
+ },
+ "Big single items (a bath mat, a duvet) need a few towels with them to balance.": {
+  "de": "Große Einzelteile (Badvorleger, Bettdecke) brauchen ein paar Handtücher zum Ausgleich.",
+  "es": "Las piezas grandes sueltas (una alfombra de baño, un edredón) necesitan unas toallas para equilibrar.",
+  "fr": "Les grosses pièces seules (tapis de bain, couette) ont besoin de quelques serviettes pour équilibrer.",
+  "hi": "अकेली बड़ी चीज़ (बाथ मैट, रज़ाई) के साथ संतुलन के लिए कुछ तौलिये डालें।",
+  "it": "I capi grandi da soli (tappetino, piumone) hanno bisogno di qualche asciugamano per bilanciare.",
+  "ja": "大きな物1つだけ(バスマット、布団)はタオルを数枚足してバランスをとります。",
+  "pt": "Peças grandes sozinhas (tapete de banheiro, edredom) precisam de algumas toalhas para equilibrar.",
+  "zh": "单独洗一件大物(浴室地垫、被子)时,加几条毛巾来平衡。"
+ },
+ "Bleach. Plain triangle: any bleach. Two stripes inside: only colour-safe, non-chlorine bleach. Crossed out: no bleach.": {
+  "de": "Bleichen. Einfaches Dreieck: jedes Bleichmittel. Zwei Streifen darin: nur chlorfreies, farbschonendes. Durchgestrichen: nicht bleichen.",
+  "es": "Lejía. Triángulo simple: cualquier lejía. Dos rayas dentro: solo lejía sin cloro, apta para color. Tachado: sin lejía.",
+  "fr": "Javel. Triangle simple : tout agent blanchissant. Deux traits dedans : sans chlore, sûr pour les couleurs. Barré : pas de javel.",
+  "hi": "ब्लीच। सादा त्रिकोण: कोई भी ब्लीच। अंदर दो धारियाँ: सिर्फ़ बिना क्लोरीन वाला, रंगीन कपड़ों के लिए सुरक्षित। कटा हुआ: ब्लीच नहीं।",
+  "it": "Candeggio. Triangolo semplice: qualsiasi candeggina. Due righe dentro: solo senza cloro, sicura per i colori. Barrato: niente candeggina.",
+  "ja": "漂白。三角だけ:どの漂白剤も可。中に2本線:塩素なし(色柄物に安全)のみ。×:漂白不可。",
+  "pt": "Alvejante. Triângulo simples: qualquer alvejante. Duas listras dentro: só sem cloro, seguro para cores. Riscado: não usar alvejante.",
+  "zh": "漂白。空三角:可用任何漂白剂。里面两条斜线:只能用不含氯的彩漂。打叉:不可漂白。"
+ },
+ "Blot off what you can.": {
+  "de": "So viel wie möglich abtupfen.",
+  "es": "Quita a toques lo que puedas.",
+  "fr": "Tamponnez autant que possible.",
+  "hi": "जितना हो सके थपथपाकर सोख लें।",
+  "it": "Tampona via più che puoi.",
+  "ja": "できるだけ押さえて吸い取ります。",
+  "pt": "Tire o máximo possível com batidinhas.",
+  "zh": "尽量按压吸掉。"
+ },
+ "Blot with a clean cloth; don't rub.": {
+  "de": "Mit einem sauberen Tuch abtupfen, nicht reiben.",
+  "es": "Seca a toques con un paño limpio; no frotes.",
+  "fr": "Tamponnez avec un linge propre, sans frotter.",
+  "hi": "साफ़ कपड़े से थपथपाएँ, रगड़ें नहीं।",
+  "it": "Tampona con un panno pulito, senza strofinare.",
+  "ja": "きれいな布で押さえて吸い取ります。こすらないで。",
+  "pt": "Pressione com um pano limpo, sem esfregar.",
+  "zh": "用干净的布按压吸干,不要搓。"
+ },
+ "Book a check: any garage or parts shop can read the fault code.": {
+  "de": "Lass es prüfen: Jede Werkstatt kann den Fehlercode auslesen.",
+  "es": "Pide una revisión: cualquier taller o tienda de recambios puede leer el código de avería.",
+  "fr": "Faites-le contrôler : n'importe quel garage peut lire le code.",
+  "hi": "जँचवाएँ: कोई भी गैराज कोड पढ़ सकता है।",
+  "it": "Fallo controllare: qualsiasi officina può leggere il codice.",
+  "ja": "点検してもらいましょう。どの工場でも故障コードを読めます。",
+  "pt": "Leve para verificar: qualquer oficina pode ler o código.",
+  "zh": "去检查一下:任何修理厂都能读出故障码。"
+ },
+ "Book a service; the car's handbook says how to reset the light afterwards.": {
+  "de": "Mach einen Termin; im Handbuch steht, wie man die Leuchte danach zurücksetzt.",
+  "es": "Pide cita para la revisión; el manual explica cómo reiniciar la luz después.",
+  "fr": "Prenez rendez-vous ; le manuel explique comment éteindre le voyant ensuite.",
+  "hi": "बुक करें; बाद में लाइट रीसेट करने का तरीका मैनुअल में है।",
+  "it": "Prenota; il manuale spiega come azzerare la spia dopo.",
+  "ja": "予約しましょう。警告灯の消し方は取扱説明書にあります。",
+  "pt": "Agende; o manual mostra como apagar a luz depois.",
+  "zh": "预约保养;说明书里有保养后熄灯的方法。"
+ },
+ "Bosch E15: water in the base": {
+  "de": "Bosch E15: Wasser in der Bodenwanne",
+  "es": "Bosch E15: agua en la base",
+  "fr": "Bosch E15 : eau dans le socle",
+  "hi": "Bosch E15: बेस में पानी",
+  "it": "Bosch E15: acqua nella base",
+  "ja": "Bosch E15:底部に水",
+  "pt": "Bosch E15: água na base",
+  "zh": "Bosch E15:底座有水"
+ },
+ "Bosch E22: filter blocked": {
+  "de": "Bosch E22: Sieb verstopft",
+  "es": "Bosch E22: filtro obstruido",
+  "fr": "Bosch E22 : filtre bouché",
+  "hi": "Bosch E22: फ़िल्टर बंद",
+  "it": "Bosch E22: filtro intasato",
+  "ja": "Bosch E22:フィルター詰まり",
+  "pt": "Bosch E22: filtro entupido",
+  "zh": "Bosch E22:过滤器堵塞"
+ },
+ "Bosch E24 / E25: not draining": {
+  "de": "Bosch E24 / E25: Pumpt nicht ab",
+  "es": "Bosch E24 / E25: no desagua",
+  "fr": "Bosch E24 / E25 : ne vidange pas",
+  "hi": "Bosch E24 / E25: पानी नहीं निकल रहा",
+  "it": "Bosch E24 / E25: non scarica",
+  "ja": "Bosch E24 / E25:排水しない",
+  "pt": "Bosch E24 / E25: não drena",
+  "zh": "Bosch E24 / E25:不排水"
+ },
+ "Both cars from all sides, the damage up close, the road, signs and anything that shows what happened.": {
+  "de": "Beide Autos von allen Seiten, die Schäden aus der Nähe, die Straße, Schilder und alles, was zeigt, was passiert ist.",
+  "es": "Ambos coches por todos lados, los daños de cerca, la vía, las señales y todo lo que muestre lo ocurrido.",
+  "fr": "Les deux voitures sous tous les angles, les dégâts de près, la route, les panneaux et tout ce qui montre ce qui s'est passé.",
+  "hi": "दोनों गाड़ियाँ हर तरफ़ से, नुकसान पास से, सड़क, साइन और जो भी दिखाए क्या हुआ।",
+  "it": "Entrambe le auto da ogni lato, i danni da vicino, la strada, i cartelli e tutto ciò che mostra cosa è successo.",
+  "ja": "両方の車を全方向から、損傷を近くで、道路や標識など状況がわかるものを。",
+  "pt": "Os dois carros de todos os lados, os danos de perto, a rua, as placas e tudo que mostre o que aconteceu.",
+  "zh": "两辆车各个角度、损伤特写、道路、标志以及能说明经过的一切。"
+ },
+ "Brake warning (red (!) or BRAKE)": {
+  "de": "Bremswarnung (rotes (!) oder BRAKE)",
+  "es": "Aviso de frenos (círculo rojo con ! o BRAKE)",
+  "fr": "Alerte freins ((!) rouge ou BRAKE)",
+  "hi": "ब्रेक चेतावनी (लाल (!) या BRAKE)",
+  "it": "Avviso freni ((!) rosso o BRAKE)",
+  "ja": "ブレーキ警告(赤い(!)またはBRAKE)",
+  "pt": "Alerta de freio ((!) vermelho ou BRAKE)",
+  "zh": "刹车警告(红色(!)或BRAKE)"
+ },
+ "Brown spots with yellow rings": {
+  "de": "Braune Flecken mit gelbem Rand",
+  "es": "Manchas marrones con anillo amarillo",
+  "fr": "Taches brunes avec bord jaune",
+  "hi": "पीले किनारे वाले भूरे धब्बे",
+  "it": "Macchie marroni con bordo giallo",
+  "ja": "黄色い縁のある茶色い斑点",
+  "pt": "Manchas marrons com borda amarela",
+  "zh": "褐色斑点带黄边"
+ },
+ "Brown, crispy tips": {
+  "de": "Braune, trockene Spitzen",
+  "es": "Puntas marrones y secas",
+  "fr": "Pointes brunes et sèches",
+  "hi": "भूरे, सूखे सिरे",
+  "it": "Punte marroni e secche",
+  "ja": "葉先が茶色く乾く",
+  "pt": "Pontas marrons e secas",
+  "zh": "叶尖发褐干枯"
+ },
+ "Buckle up, or move the heavy bag off the seat.": {
+  "de": "Schnall dich an oder nimm die schwere Tasche vom Sitz.",
+  "es": "Abróchate el cinturón o quita la bolsa pesada del asiento.",
+  "fr": "Attachez-vous ou enlevez le sac lourd du siège.",
+  "hi": "बेल्ट लगाएँ या सीट से भारी बैग हटाएँ।",
+  "it": "Allaccia la cintura o togli la borsa pesante dal sedile.",
+  "ja": "ベルトを締めるか、重い荷物を座席から下ろします。",
+  "pt": "Coloque o cinto ou tire a bolsa pesada do banco.",
+  "zh": "系好安全带,或把座椅上的重包拿开。"
+ },
+ "Car": {
+  "de": "Auto",
+  "es": "Coche",
+  "fr": "Voiture",
+  "hi": "कार",
+  "it": "Auto",
+  "ja": "車",
+  "pt": "Carro",
+  "zh": "车辆"
+ },
+ "Car (make, model, colour)": {
+  "de": "Auto (Marke, Modell, Farbe)",
+  "es": "Coche (marca, modelo, color)",
+  "fr": "Voiture (marque, modèle, couleur)",
+  "hi": "कार (मेक, मॉडल, रंग)",
+  "it": "Auto (marca, modello, colore)",
+  "ja": "車（メーカー・車種・色）",
+  "pt": "Carro (marca, modelo, cor)",
+  "zh": "车辆（品牌、型号、颜色）"
+ },
+ "Car warning light": {
+  "de": "Warnleuchte im Auto",
+  "es": "Luz de aviso del coche",
+  "fr": "Voyant de voiture",
+  "hi": "कार की चेतावनी लाइट",
+  "it": "Spia dell'auto",
+  "ja": "車の警告灯",
+  "pt": "Luz de aviso do carro",
+  "zh": "汽车警示灯"
+ },
+ "Change": {
+  "de": "Ändern",
+  "es": "Cambiar",
+  "fr": "Modifier",
+  "hi": "बदलें",
+  "it": "Modifica",
+  "ja": "変更",
+  "pt": "Alterar",
+  "zh": "更改"
+ },
+ "Check both water taps behind the machine are fully on.": {
+  "de": "Prüfe, ob beide Wasserhähne hinter der Maschine ganz aufgedreht sind.",
+  "es": "Comprueba que las dos llaves de agua detrás de la máquina estén totalmente abiertas.",
+  "fr": "Vérifiez que les deux robinets derrière la machine sont bien ouverts.",
+  "hi": "देखें कि मशीन के पीछे के दोनों नल पूरे खुले हैं।",
+  "it": "Controlla che entrambi i rubinetti dietro la lavatrice siano aperti del tutto.",
+  "ja": "洗濯機の裏の蛇口が2つとも全開か確認します。",
+  "pt": "Verifique se as duas torneiras atrás da máquina estão totalmente abertas.",
+  "zh": "检查洗衣机后面的两个水龙头是否完全打开。"
+ },
+ "Check engine (amber engine)": {
+  "de": "Motorkontrollleuchte (gelber Motor)",
+  "es": "Motor (check engine, motor ámbar)",
+  "fr": "Voyant moteur (moteur orange)",
+  "hi": "इंजन लाइट (पीला इंजन)",
+  "it": "Spia motore (motore arancione)",
+  "ja": "エンジン警告灯(オレンジのエンジン)",
+  "pt": "Luz do motor (motor laranja)",
+  "zh": "发动机故障灯(黄色发动机)"
+ },
+ "Check engine, flashing": {
+  "de": "Motorkontrollleuchte, blinkend",
+  "es": "Motor (check engine), parpadeando",
+  "fr": "Voyant moteur clignotant",
+  "hi": "इंजन लाइट टिमटिमा रही है",
+  "it": "Spia motore lampeggiante",
+  "ja": "エンジン警告灯の点滅",
+  "pt": "Luz do motor piscando",
+  "zh": "发动机故障灯闪烁"
+ },
+ "Check nothing (a sleeve, the seal) is caught in the door.": {
+  "de": "Prüfe, ob nichts (ein Ärmel, die Dichtung) in der Tür eingeklemmt ist.",
+  "es": "Comprueba que nada (una manga, la goma) quede atrapado en la puerta.",
+  "fr": "Vérifiez que rien (une manche, le joint) n'est coincé dans la porte.",
+  "hi": "देखें कि दरवाज़े में कुछ (आस्तीन, रबर सील) फँसा न हो।",
+  "it": "Controlla che nulla (una manica, la guarnizione) sia incastrato nell'oblò.",
+  "ja": "袖やパッキンなどがふたに挟まっていないか確認します。",
+  "pt": "Veja se nada (uma manga, a borracha) está preso na porta.",
+  "zh": "检查门上没有夹住东西(袖子、密封圈)。"
+ },
+ "Check nothing is stuck under the front seats or tugging at seat wiring.": {
+  "de": "Prüfe, ob unter den Vordersitzen nichts klemmt oder an Kabeln zieht.",
+  "es": "Comprueba que no haya nada atascado bajo los asientos delanteros ni tirando del cableado.",
+  "fr": "Vérifiez que rien ne coince ou ne tire sur les câbles sous les sièges avant.",
+  "hi": "देखें कि आगे की सीटों के नीचे कुछ फँसा या तारों को खींच तो नहीं रहा।",
+  "it": "Controlla che nulla sotto i sedili anteriori sia incastrato o tiri i cavi.",
+  "ja": "前席の下で何かが挟まったり配線を引っ張ったりしていないか確認します。",
+  "pt": "Verifique se nada embaixo dos bancos dianteiros está preso ou puxando fios.",
+  "zh": "检查前排座椅下面有没有东西卡住或拉扯线束。"
+ },
+ "Check the brake fluid reservoir; low fluid often means a leak.": {
+  "de": "Prüfe den Bremsflüssigkeitsbehälter; zu wenig Flüssigkeit bedeutet oft ein Leck.",
+  "es": "Revisa el depósito del líquido de frenos; si está bajo, suele haber una fuga.",
+  "fr": "Vérifiez le réservoir de liquide de frein ; un niveau bas signale souvent une fuite.",
+  "hi": "ब्रेक फ़्लूइड का डिब्बा देखें; कम होना अक्सर लीक का संकेत है।",
+  "it": "Controlla il serbatoio del liquido freni; se è basso spesso c'è una perdita.",
+  "ja": "ブレーキ液のタンクを確認します。少ない場合は漏れのことが多いです。",
+  "pt": "Verifique o reservatório de fluido de freio; nível baixo costuma indicar vazamento.",
+  "zh": "检查刹车油壶;油位低通常意味着漏油。"
+ },
+ "Check the cable from the wall socket is pushed in firmly at both ends.": {
+  "de": "Prüfe, ob das Kabel aus der Wanddose an beiden Enden fest steckt.",
+  "es": "Comprueba que el cable de la toma de pared esté bien metido en ambos extremos.",
+  "fr": "Vérifiez que le câble venant de la prise murale est bien branché aux deux bouts.",
+  "hi": "देखें कि दीवार से आने वाली केबल दोनों सिरों पर कसकर लगी है।",
+  "it": "Controlla che il cavo dalla presa a muro sia ben inserito ai due capi.",
+  "ja": "壁から来るケーブルが両端でしっかり挿さっているか確認します。",
+  "pt": "Verifique se o cabo que vem da parede está bem encaixado nas duas pontas.",
+  "zh": "检查墙上接出的网线两端是否插牢。"
+ },
+ "Check the care label first, and test anything new on a hidden seam.": {
+  "de": "Lies zuerst das Pflegeetikett und teste Neues an einer versteckten Naht.",
+  "es": "Mira primero la etiqueta de lavado y prueba cualquier producto nuevo en una costura oculta.",
+  "fr": "Lisez d'abord l'étiquette d'entretien et testez tout produit nouveau sur une couture cachée.",
+  "hi": "पहले केयर लेबल पढ़ें और कोई भी नई चीज़ छिपी सिलाई पर आज़माएँ।",
+  "it": "Leggi prima l'etichetta di lavaggio e prova ogni prodotto nuovo su una cucitura nascosta.",
+  "ja": "まず洗濯表示を読み、新しい方法は目立たない縫い目で試します。",
+  "pt": "Leia antes a etiqueta de lavagem e teste qualquer produto novo numa costura escondida.",
+  "zh": "先看洗涤标签,新方法先在隐蔽的缝线处试一下。"
+ },
+ "Check the drain hose isn't kinked or pushed too far down the pipe.": {
+  "de": "Prüfe, ob der Ablaufschlauch nicht geknickt oder zu tief ins Rohr geschoben ist.",
+  "es": "Comprueba que la manguera de desagüe no esté doblada ni metida demasiado en el tubo.",
+  "fr": "Vérifiez que le tuyau d'évacuation n'est pas plié ni enfoncé trop loin dans le tuyau.",
+  "hi": "देखें कि निकासी पाइप मुड़ी न हो या नाली में बहुत अंदर न घुसी हो।",
+  "it": "Controlla che il tubo di scarico non sia piegato o infilato troppo nel tubo.",
+  "ja": "排水ホースが折れていないか、排水口に深く入りすぎていないか確認します。",
+  "pt": "Verifique se a mangueira de saída não está dobrada ou enfiada demais no cano.",
+  "zh": "检查排水管没有弯折,也没有插进下水管太深。"
+ },
+ "Check the drain hose isn't kinked, and the sink drain it goes into isn't blocked.": {
+  "de": "Prüfe, ob der Ablaufschlauch nicht geknickt und der Spülenablauf nicht verstopft ist.",
+  "es": "Comprueba que la manguera de desagüe no esté doblada y que el desagüe del fregadero no esté atascado.",
+  "fr": "Vérifiez que le tuyau d'évacuation n'est pas plié et que l'évier n'est pas bouché.",
+  "hi": "देखें कि निकासी पाइप मुड़ी न हो और सिंक की नाली बंद न हो।",
+  "it": "Controlla che il tubo di scarico non sia piegato e che lo scarico del lavello non sia otturato.",
+  "ja": "排水ホースが折れていないか、シンクの排水が詰まっていないか確認します。",
+  "pt": "Verifique se a mangueira de saída não está dobrada e se o ralo da pia não está entupido.",
+  "zh": "检查排水管没有弯折,水槽下水没有堵。"
+ },
+ "Check the fuel cap is tight; the light can take a few drives to go out.": {
+  "de": "Prüfe, ob der Tankdeckel fest zu ist; die Leuchte kann ein paar Fahrten brauchen, bis sie ausgeht.",
+  "es": "Comprueba que el tapón del depósito esté bien cerrado; la luz puede tardar unos trayectos en apagarse.",
+  "fr": "Vérifiez que le bouchon de réservoir est bien serré ; le voyant peut mettre quelques trajets à s'éteindre.",
+  "hi": "देखें कि फ़्यूल कैप कसकर बंद है; लाइट बुझने में कुछ सफ़र लग सकते हैं।",
+  "it": "Controlla che il tappo del serbatoio sia ben chiuso; la spia può metterci qualche viaggio a spegnersi.",
+  "ja": "給油キャップがしっかり閉まっているか確認します。消えるまで何回か走る必要があることもあります。",
+  "pt": "Verifique se a tampa do tanque está bem fechada; a luz pode levar algumas viagens para apagar.",
+  "zh": "检查油箱盖是否拧紧;灯可能要开几趟才会灭。"
+ },
+ "Check the machine stands level and doesn't rock.": {
+  "de": "Prüfe, ob die Maschine gerade steht und nicht wackelt.",
+  "es": "Comprueba que la máquina esté nivelada y no se balancee.",
+  "fr": "Vérifiez que la machine est de niveau et ne bascule pas.",
+  "hi": "देखें कि मशीन समतल है और हिलती नहीं।",
+  "it": "Controlla che la lavatrice sia in piano e non traballi.",
+  "ja": "洗濯機が水平で、ガタつかないか確認します。",
+  "pt": "Verifique se a máquina está nivelada e não balança.",
+  "zh": "检查洗衣机是否放平、不晃动。"
+ },
+ "Check your provider's outage page or app (use mobile data).": {
+  "de": "Schau auf die Störungsseite oder App deines Anbieters (mit mobilen Daten).",
+  "es": "Mira la página o la app de incidencias de tu proveedor (usa datos móviles).",
+  "fr": "Consultez la page ou l'appli d'état de votre fournisseur (en données mobiles).",
+  "hi": "मोबाइल डेटा से अपने प्रोवाइडर का आउटेज पेज या ऐप देखें।",
+  "it": "Controlla la pagina o l'app dei guasti del tuo operatore (con i dati mobili).",
+  "ja": "プロバイダーの障害情報ページやアプリを見ます(モバイル通信で)。",
+  "pt": "Veja a página ou o app de status da operadora (usando dados móveis).",
+  "zh": "用手机流量查看运营商的故障页面或App。"
+ },
+ "Close the door firmly until it clicks.": {
+  "de": "Schließ die Tür fest, bis sie einrastet.",
+  "es": "Cierra la puerta con firmeza hasta que haga clic.",
+  "fr": "Fermez bien la porte jusqu'au clic.",
+  "hi": "दरवाज़ा क्लिक होने तक कसकर बंद करें।",
+  "it": "Chiudi bene l'oblò finché fa clic.",
+  "ja": "カチッと鳴るまでしっかりふたを閉めます。",
+  "pt": "Feche bem a porta até ouvir o clique.",
+  "zh": "用力关门直到咔哒一声。"
+ },
+ "Coffee or tea": {
+  "de": "Kaffee oder Tee",
+  "es": "Café o té",
+  "fr": "Café ou thé",
+  "hi": "कॉफ़ी या चाय",
+  "it": "Caffè o tè",
+  "ja": "コーヒー・紅茶",
+  "pt": "Café ou chá",
+  "zh": "咖啡或茶"
+ },
+ "Couldn't make the report. Try again.": {
+  "de": "Bericht konnte nicht erstellt werden. Versuch es noch mal.",
+  "es": "No se pudo crear el informe. Inténtalo de nuevo.",
+  "fr": "Impossible de faire le rapport. Réessaie.",
+  "hi": "रिपोर्ट नहीं बन पाई। फिर कोशिश करें।",
+  "it": "Impossibile creare il rapporto. Riprova.",
+  "ja": "報告書を作れませんでした。もう一度。",
+  "pt": "Não foi possível fazer o relatório. Tente de novo.",
+  "zh": "无法生成报告，请重试。"
+ },
+ "Couldn't read the barcode. Photograph the back of the licence, close and flat, or type the details.": {
+  "de": "Barcode nicht lesbar. Fotografiere die Rückseite nah und flach oder tippe die Daten ein.",
+  "es": "No se pudo leer el código. Fotografía el reverso de cerca y plano, o escribe los datos.",
+  "fr": "Code-barres illisible. Photographie le verso de près et à plat, ou tape les infos.",
+  "hi": "बारकोड नहीं पढ़ा गया। लाइसेंस के पीछे की पास से सीधी फ़ोटो लें, या जानकारी टाइप करें।",
+  "it": "Codice non leggibile. Fotografa il retro da vicino e in piano, o scrivi i dati.",
+  "ja": "バーコードを読めませんでした。裏面を近くで平らに撮るか、入力してください。",
+  "pt": "Não deu para ler o código. Fotografe o verso de perto e reto, ou digite os dados.",
+  "zh": "无法读取条码。请近距离平拍驾照背面，或手动输入。"
+ },
+ "Cover with salt or baking soda for a few minutes to draw it out, then rinse.": {
+  "de": "Ein paar Minuten mit Salz oder Natron bedecken, damit es ihn herauszieht, dann ausspülen.",
+  "es": "Cúbrela con sal o bicarbonato unos minutos para que absorba y luego enjuaga.",
+  "fr": "Couvrez de sel ou de bicarbonate quelques minutes pour l'absorber, puis rincez.",
+  "hi": "कुछ मिनट नमक या बेकिंग सोडा से ढककर सोखने दें, फिर धोएँ।",
+  "it": "Coprila qualche minuto con sale o bicarbonato per assorbirla, poi sciacqua.",
+  "ja": "塩か重曹を数分かけて吸い出し、すすぎます。",
+  "pt": "Cubra com sal ou bicarbonato por alguns minutos para absorver, depois enxágue.",
+  "zh": "撒上盐或小苏打几分钟吸出污渍,再冲洗。"
+ },
+ "Cut off brown, mushy roots with clean scissors.": {
+  "de": "Braune, matschige Wurzeln mit einer sauberen Schere abschneiden.",
+  "es": "Corta las raíces marrones y blandas con unas tijeras limpias.",
+  "fr": "Coupez les racines brunes et molles avec des ciseaux propres.",
+  "hi": "भूरी, गली जड़ें साफ़ कैंची से काट दें।",
+  "it": "Taglia le radici marroni e molli con forbici pulite.",
+  "ja": "茶色くぶよぶよの根を清潔なはさみで切ります。",
+  "pt": "Corte as raízes marrons e moles com tesoura limpa.",
+  "zh": "用干净剪刀剪掉褐色、软烂的根。"
+ },
+ "Cut off the spotted leaves and throw them away.": {
+  "de": "Die fleckigen Blätter abschneiden und wegwerfen.",
+  "es": "Corta las hojas con manchas y tíralas.",
+  "fr": "Coupez et jetez les feuilles tachées.",
+  "hi": "धब्बे वाले पत्ते काटकर फेंक दें।",
+  "it": "Taglia e butta le foglie macchiate.",
+  "ja": "斑点のある葉を切って捨てます。",
+  "pt": "Corte e jogue fora as folhas manchadas.",
+  "zh": "剪掉有斑点的叶子并丢掉。"
+ },
+ "Dab on micellar water or a drop of washing-up liquid.": {
+  "de": "Mizellenwasser oder einen Tropfen Spülmittel auftupfen.",
+  "es": "Aplica agua micelar o una gota de lavavajillas.",
+  "fr": "Tamponnez avec de l'eau micellaire ou une goutte de liquide vaisselle.",
+  "hi": "माइसेलर वॉटर या बर्तन साबुन की एक बूँद से थपथपाएँ।",
+  "it": "Tampona con acqua micellare o una goccia di detersivo per piatti.",
+  "ja": "クレンジングウォーターか台所用洗剤1滴で押さえます。",
+  "pt": "Passe água micelar ou uma gota de detergente de louça.",
+  "zh": "用卸妆水或一滴洗洁精按压。"
+ },
+ "Dab rubbing alcohol or hand sanitiser on with a cotton ball; the ink moves into the towel.": {
+  "de": "Mit einem Wattebausch Alkohol oder Handdesinfektion auftupfen; die Tinte zieht ins Tuch.",
+  "es": "Da toques con alcohol o gel desinfectante con un algodón; la tinta pasa a la toalla.",
+  "fr": "Tamponnez avec un coton imbibé d'alcool ou de gel hydroalcoolique ; l'encre passe dans le papier.",
+  "hi": "रुई पर रबिंग अल्कोहल या हैंड सैनिटाइज़र लगाकर थपथपाएँ; स्याही पेपर में चली जाती है।",
+  "it": "Tampona con un batuffolo e alcol o gel igienizzante; l'inchiostro passa nella carta.",
+  "ja": "コットンに消毒用アルコールか手指消毒ジェルをつけて押さえると、インクが紙に移ります。",
+  "pt": "Passe álcool ou álcool em gel com um algodão; a tinta passa para o papel.",
+  "zh": "用棉球蘸酒精或免洗洗手液按压;墨水会转到纸上。"
+ },
+ "Dab white fluffy bugs with rubbing alcohol on a cotton bud.": {
+  "de": "Weiße flauschige Tiere mit einem Wattestäbchen und Alkohol betupfen.",
+  "es": "Toca los bichitos blancos algodonosos con un bastoncillo con alcohol.",
+  "fr": "Tamponnez les bêtes blanches cotonneuses avec un coton-tige imbibé d'alcool.",
+  "hi": "सफ़ेद रुई जैसे कीड़ों पर अल्कोहल लगी कॉटन बड लगाएँ।",
+  "it": "Tampona gli insetti bianchi lanosi con un cotton fioc e alcol.",
+  "ja": "白い綿のような虫は、アルコールをつけた綿棒で押さえます。",
+  "pt": "Passe álcool com um cotonete nos bichinhos brancos felpudos.",
+  "zh": "用棉签蘸酒精点掉白色棉絮状的虫子。"
+ },
+ "Diesel particulate filter": {
+  "de": "Dieselpartikelfilter",
+  "es": "Filtro de partículas diésel",
+  "fr": "Filtre à particules",
+  "hi": "डीज़ल पार्टिकुलेट फ़िल्टर",
+  "it": "Filtro antiparticolato (FAP)",
+  "ja": "DPF(粒子フィルター)",
+  "pt": "Filtro de partículas (DPF)",
+  "zh": "颗粒捕集器(DPF)"
+ },
+ "Don't open the radiator or coolant cap while it's hot: it can spray boiling liquid.": {
+  "de": "Öffne den Kühler- oder Kühlmitteldeckel nicht, solange es heiß ist: Kochende Flüssigkeit kann herausspritzen.",
+  "es": "No abras el tapón del radiador ni del refrigerante en caliente: puede saltar líquido hirviendo.",
+  "fr": "N'ouvrez pas le bouchon du radiateur ou du liquide tant que c'est chaud : du liquide bouillant peut jaillir.",
+  "hi": "गरम रहते रेडिएटर या कूलेंट का ढक्कन न खोलें: उबलता पानी उछल सकता है।",
+  "it": "Non aprire il tappo del radiatore o del liquido finché è caldo: il liquido bollente può schizzare fuori.",
+  "ja": "熱いうちはラジエーターや冷却水のキャップを開けないでください。沸騰した液が噴き出すことがあります。",
+  "pt": "Não abra a tampa do radiador ou do líquido enquanto estiver quente: o líquido fervendo pode espirrar.",
+  "zh": "发动机热时不要打开散热器或冷却液盖:沸腾的液体可能喷出。"
+ },
+ "Don't put it in the dryer or iron it until the stain is gone: heat sets it for good.": {
+  "de": "Nicht in den Trockner oder bügeln, bis der Fleck weg ist: Hitze fixiert ihn für immer.",
+  "es": "No lo metas en la secadora ni lo planches hasta que la mancha haya salido: el calor la fija para siempre.",
+  "fr": "Pas de sèche-linge ni de fer tant que la tache n'est pas partie : la chaleur la fixe pour de bon.",
+  "hi": "दाग जाने तक ड्रायर या इस्त्री नहीं: गर्मी उसे हमेशा के लिए पक्का कर देती है।",
+  "it": "Niente asciugatrice né ferro finché la macchia non è andata: il calore la fissa per sempre.",
+  "ja": "シミが落ちるまで乾燥機やアイロンは禁止:熱で定着してしまいます。",
+  "pt": "Nada de secadora ou ferro até a mancha sair: o calor a fixa para sempre.",
+  "zh": "污渍去掉之前不要烘干或熨烫:受热会让它永久固定。"
+ },
+ "Dots are the heat: one dot low (silk, synthetics), two dots medium (wool), three dots hot (cotton, linen). Crossed out: don't iron.": {
+  "de": "Punkte sind die Hitze: ein Punkt niedrig (Seide, Synthetik), zwei Punkte mittel (Wolle), drei Punkte heiß (Baumwolle, Leinen). Durchgestrichen: nicht bügeln.",
+  "es": "Los puntos son la temperatura: un punto baja (seda, sintéticos), dos puntos media (lana), tres puntos alta (algodón, lino). Tachada: no planchar.",
+  "fr": "Les points indiquent la chaleur : un point doux (soie, synthétique), deux points moyen (laine), trois points chaud (coton, lin). Barré : ne pas repasser.",
+  "hi": "बिंदु गर्मी बताते हैं: एक बिंदु कम (रेशम, सिंथेटिक), दो बिंदु मध्यम (ऊन), तीन बिंदु तेज़ (सूती, लिनन)। कटा हुआ: इस्त्री नहीं।",
+  "it": "I punti indicano il calore: un punto basso (seta, sintetici), due punti medio (lana), tre punti alto (cotone, lino). Barrato: non stirare.",
+  "ja": "点は温度:1つは低(絹、化繊)、2つは中(ウール)、3つは高(綿、麻)。×:アイロン不可。",
+  "pt": "Os pontos indicam o calor: um ponto baixo (seda, sintéticos), dois pontos médio (lã), três pontos alto (algodão, linho). Riscado: não passar.",
+  "zh": "点表示温度:一个点低温(丝绸、化纤),两个点中温(羊毛),三个点高温(棉、麻)。打叉:不可熨烫。"
+ },
+ "Drive at a steady 40+ mph (60+ km/h) for 15–20 minutes, where it's safe, to let it clean itself.": {
+  "de": "Fahr 15–20 Minuten gleichmäßig mit 60+ km/h, wo es sicher ist, damit er sich selbst reinigt.",
+  "es": "Conduce a una velocidad constante de 60+ km/h (40+ mph) durante 15–20 minutos, donde sea seguro, para que se limpie solo.",
+  "fr": "Roulez 15 à 20 minutes à vitesse régulière, 60 km/h ou plus, là où c'est sûr, pour qu'il se nettoie seul.",
+  "hi": "सुरक्षित सड़क पर 60 किमी/घंटा से ऊपर 15–20 मिनट एक जैसी रफ़्तार से चलाएँ, ताकि यह खुद साफ़ हो जाए।",
+  "it": "Guida 15–20 minuti a velocità costante sopra i 60 km/h, dove è sicuro, così si pulisce da solo.",
+  "ja": "安全な場所で時速60km以上を15〜20分一定で走ると、自然に掃除されます。",
+  "pt": "Dirija 15–20 minutos em velocidade constante acima de 60 km/h, onde for seguro, para ele se limpar.",
+  "zh": "在安全的路段以60公里/小时以上匀速开15–20分钟,让它自行清理。"
+ },
+ "Drive gently and watch for it flashing (then stop).": {
+  "de": "Fahr sanft und achte darauf, ob sie blinkt (dann anhalten).",
+  "es": "Conduce con suavidad y fíjate si empieza a parpadear (entonces detente).",
+  "fr": "Conduisez en douceur et surveillez s'il clignote (dans ce cas, arrêtez-vous).",
+  "hi": "आराम से चलाएँ और देखें कि टिमटिमाए तो नहीं (तब रुकें)।",
+  "it": "Guida con calma e guarda se lampeggia (in quel caso fermati).",
+  "ja": "穏やかに運転し、点滅しないか見てください(点滅したら止める)。",
+  "pt": "Dirija com calma e observe se pisca (nesse caso, pare).",
+  "zh": "平稳驾驶,留意是否闪烁(闪烁就停车)。"
+ },
+ "Drive slowly and carefully; you'll need more effort to turn.": {
+  "de": "Fahr langsam und vorsichtig; du brauchst mehr Kraft zum Lenken.",
+  "es": "Conduce despacio y con cuidado; necesitarás más fuerza para girar.",
+  "fr": "Roulez lentement et prudemment ; il faudra plus de force pour tourner.",
+  "hi": "धीरे और सावधानी से चलाएँ; मोड़ने में ज़्यादा ज़ोर लगेगा।",
+  "it": "Guida piano e con attenzione; servirà più forza per sterzare.",
+  "ja": "ゆっくり慎重に運転を。曲がるのに力が要ります。",
+  "pt": "Dirija devagar e com cuidado; vai precisar de mais força para virar.",
+  "zh": "慢速小心驾驶;转向需要更大力气。"
+ },
+ "Drive straight to a garage or home, without stopping the engine if you can avoid it.": {
+  "de": "Fahr direkt in eine Werkstatt oder nach Hause, ohne den Motor abzustellen, wenn möglich.",
+  "es": "Ve directo a un taller o a casa, sin apagar el motor si puedes evitarlo.",
+  "fr": "Allez directement au garage ou chez vous sans couper le moteur si possible.",
+  "hi": "हो सके तो इंजन बंद किए बिना सीधे गैराज या घर जाएँ।",
+  "it": "Vai dritto in officina o a casa senza spegnere il motore, se possibile.",
+  "ja": "できればエンジンを切らずに、修理工場か自宅へ直行します。",
+  "pt": "Vá direto à oficina ou para casa sem desligar o motor, se possível.",
+  "zh": "尽量不熄火,直接开去修理厂或回家。"
+ },
+ "Drooping, soil dry": {
+  "de": "Hängt, Erde trocken",
+  "es": "Caída, tierra seca",
+  "fr": "Tombante, terre sèche",
+  "hi": "मुरझाया, मिट्टी सूखी",
+  "it": "Afflosciata, terriccio asciutto",
+  "ja": "しおれて、土が乾いている",
+  "pt": "Murcha, terra seca",
+  "zh": "蔫了,土是干的"
+ },
+ "Drooping, soil wet": {
+  "de": "Hängt, Erde nass",
+  "es": "Caída, tierra mojada",
+  "fr": "Tombante, terre mouillée",
+  "hi": "मुरझाया, मिट्टी गीली",
+  "it": "Afflosciata, terriccio bagnato",
+  "ja": "しおれて、土が湿っている",
+  "pt": "Murcha, terra molhada",
+  "zh": "蔫了,土是湿的"
+ },
+ "Dry air, not enough water, or too much fertiliser.": {
+  "de": "Trockene Luft, zu wenig Wasser oder zu viel Dünger.",
+  "es": "Aire seco, poca agua o demasiado abono.",
+  "fr": "Air sec, manque d'eau ou trop d'engrais.",
+  "hi": "सूखी हवा, कम पानी या ज़्यादा खाद।",
+  "it": "Aria secca, poca acqua o troppo concime.",
+  "ja": "乾燥、水不足、または肥料のやりすぎ。",
+  "pt": "Ar seco, pouca água ou adubo demais.",
+  "zh": "空气干燥、缺水或肥料太多。"
+ },
+ "Dry clean only. A crossed-out circle means don't dry clean.": {
+  "de": "Nur chemische Reinigung. Ein durchgestrichener Kreis heißt: nicht chemisch reinigen.",
+  "es": "Solo limpieza en seco. Un círculo tachado significa no limpiar en seco.",
+  "fr": "Nettoyage à sec uniquement. Un cercle barré signifie : pas de nettoyage à sec.",
+  "hi": "सिर्फ़ ड्राई क्लीन। कटा हुआ गोला यानी ड्राई क्लीन नहीं।",
+  "it": "Solo lavaggio a secco. Un cerchio barrato significa: niente lavaggio a secco.",
+  "ja": "ドライクリーニングのみ。×の付いた丸はドライクリーニング不可。",
+  "pt": "Só lavagem a seco. Um círculo riscado significa: não lavar a seco.",
+  "zh": "只能干洗。打叉的圆圈表示:不可干洗。"
+ },
+ "Dry it naturally. A curved line at the top: hang on a line. Three lines down: drip dry. One flat line across: dry flat (knits).": {
+  "de": "Natürlich trocknen. Bogen oben: auf der Leine. Drei senkrechte Striche: tropfnass. Ein waagrechter Strich: liegend trocknen (Strick).",
+  "es": "Secado natural. Una curva arriba: tender en cuerda. Tres líneas verticales: secar escurriendo. Una línea horizontal: secar en plano (prendas de punto).",
+  "fr": "Séchage naturel. Arc en haut : sur un fil. Trois traits verticaux : sans essorer. Un trait horizontal : à plat (tricots).",
+  "hi": "प्राकृतिक सुखाना। ऊपर चाप: तार पर। तीन खड़ी रेखाएँ: निचोड़े बिना। एक आड़ी रेखा: बिछाकर सुखाएँ (ऊनी)।",
+  "it": "Asciugatura naturale. Arco in alto: stendere. Tre linee verticali: senza strizzare. Una linea orizzontale: in piano (maglieria).",
+  "ja": "自然乾燥。上に弧:つり干し。縦線3本:ぬれ干し。横線1本:平干し(ニット)。",
+  "pt": "Secagem natural. Arco em cima: no varal. Três linhas verticais: sem torcer. Uma linha horizontal: secar na horizontal (malhas).",
+  "zh": "自然晾干。顶部有弧线:挂晾。三条竖线:滴干。一条横线:平铺晾干(针织衫)。"
+ },
+ "Ease it out of the pot and look at the roots: healthy ones are firm and pale.": {
+  "de": "Nimm sie vorsichtig aus dem Topf und schau die Wurzeln an: Gesunde sind fest und hell.",
+  "es": "Sácala con cuidado de la maceta y mira las raíces: las sanas son firmes y claras.",
+  "fr": "Sortez-la doucement du pot et regardez les racines : saines, elles sont fermes et claires.",
+  "hi": "धीरे से गमले से निकालें और जड़ें देखें: स्वस्थ जड़ें सख्त और हल्के रंग की होती हैं।",
+  "it": "Estraila con cura dal vaso e guarda le radici: quelle sane sono sode e chiare.",
+  "ja": "そっと鉢から抜いて根を見ます。健康な根は硬くて色が薄いです。",
+  "pt": "Tire com cuidado do vaso e olhe as raízes: as saudáveis são firmes e claras.",
+  "zh": "轻轻把它从盆里取出看根:健康的根是硬的、浅色的。"
+ },
+ "Engine temperature (red thermometer)": {
+  "de": "Motortemperatur (rotes Thermometer)",
+  "es": "Temperatura del motor (termómetro rojo)",
+  "fr": "Température moteur (thermomètre rouge)",
+  "hi": "इंजन तापमान (लाल थर्मामीटर)",
+  "it": "Temperatura motore (termometro rosso)",
+  "ja": "エンジン温度(赤い温度計)",
+  "pt": "Temperatura do motor (termômetro vermelho)",
+  "zh": "发动机温度(红色温度计)"
+ },
+ "Fill up soon; most cars have 30–50 miles left, less in older cars.": {
+  "de": "Tank bald; die meisten Autos schaffen noch 50–80 km, ältere weniger.",
+  "es": "Reposta pronto; la mayoría de los coches tienen 50–80 km de margen, menos en coches antiguos.",
+  "fr": "Faites le plein bientôt ; la plupart des voitures font encore 50 à 80 km, les plus anciennes moins.",
+  "hi": "जल्द ईंधन भरवाएँ; ज़्यादातर गाड़ियाँ 50–80 किमी और चलती हैं, पुरानी कम।",
+  "it": "Fai rifornimento presto; la maggior parte delle auto fa ancora 50–80 km, le più vecchie meno.",
+  "ja": "早めに給油を。多くの車はあと50〜80km走れますが、古い車はもっと短いです。",
+  "pt": "Abasteça logo; a maioria dos carros ainda roda 50–80 km, os mais antigos menos.",
+  "zh": "尽快加油;大多数车还能开50–80公里,老车更少。"
+ },
+ "First, safety": {
+  "de": "Zuerst Sicherheit",
+  "es": "Primero, la seguridad",
+  "fr": "D'abord, la sécurité",
+  "hi": "पहले सुरक्षा",
+  "it": "Prima la sicurezza",
+  "ja": "まず安全",
+  "pt": "Primeiro, segurança",
+  "zh": "安全第一"
+ },
+ "Flashing: ease off the accelerator and drive gently.": {
+  "de": "Blinkend: Geh vom Gas und fahr sanft.",
+  "es": "Parpadeando: levanta el pie del acelerador y conduce con suavidad.",
+  "fr": "Clignotant : levez le pied et conduisez en douceur.",
+  "hi": "टिमटिमाए: एक्सीलरेटर हल्का करें और आराम से चलाएँ।",
+  "it": "Lampeggia: alleggerisci l'acceleratore e guida con dolcezza.",
+  "ja": "点滅:アクセルを緩めて穏やかに運転します。",
+  "pt": "Piscando: alivie o acelerador e dirija com suavidade.",
+  "zh": "闪烁:松一点油门,平稳驾驶。"
+ },
+ "Flashing: it's working, the road is slippery. Steady: it's off or has a fault.": {
+  "de": "Blinkend: Sie greift ein, die Straße ist glatt. Dauerhaft: Sie ist aus oder hat einen Fehler.",
+  "es": "Parpadeando: está actuando, la carretera resbala. Fija: está desactivado o tiene un fallo.",
+  "fr": "Clignotant : il agit, la route est glissante. Fixe : il est coupé ou en défaut.",
+  "hi": "टिमटिमाए: यह काम कर रहा है, सड़क फिसलन भरी है। लगातार जले: बंद है या खराब है।",
+  "it": "Lampeggia: sta intervenendo, la strada è scivolosa. Fissa: è spento o guasto.",
+  "ja": "点滅:作動中で路面が滑りやすい。点灯:オフか故障。",
+  "pt": "Piscando: está atuando, a pista está escorregadia. Fixa: está desligado ou com defeito.",
+  "zh": "闪烁:正在起作用,路面湿滑。常亮:已关闭或有故障。"
+ },
+ "Flush the pot with plenty of water once to wash out fertiliser salts.": {
+  "de": "Den Topf einmal mit viel Wasser durchspülen, um Düngersalze auszuwaschen.",
+  "es": "Lava la maceta una vez con mucha agua para quitar las sales del abono.",
+  "fr": "Rincez le pot une fois à grande eau pour chasser les sels d'engrais.",
+  "hi": "खाद के नमक निकालने के लिए एक बार गमले को खूब पानी से धो दें।",
+  "it": "Sciacqua il vaso una volta con molta acqua per lavare via i sali del concime.",
+  "ja": "一度たっぷりの水で鉢を流し、肥料の塩分を洗い出します。",
+  "pt": "Lave o vaso uma vez com bastante água para tirar os sais do adubo.",
+  "zh": "用大量清水冲一次花盆,洗掉肥料盐分。"
+ },
+ "Get it checked before driving far; a garage reads the fault code in minutes.": {
+  "de": "Lass es prüfen, bevor du weit fährst; eine Werkstatt liest den Fehlercode in Minuten aus.",
+  "es": "Haz que lo revisen antes de ir lejos; un taller lee el código de avería en minutos.",
+  "fr": "Faites-le contrôler avant un long trajet ; un garage lit le code en quelques minutes.",
+  "hi": "दूर जाने से पहले जँचवाएँ; गैराज मिनटों में कोड पढ़ लेता है।",
+  "it": "Fallo controllare prima di andare lontano; un'officina legge il codice in pochi minuti.",
+  "ja": "遠出の前に点検を。工場なら数分で故障コードを読めます。",
+  "pt": "Leve para verificar antes de ir longe; uma oficina lê o código em minutos.",
+  "zh": "远行前先检查;修理厂几分钟就能读出故障码。"
+ },
+ "Give it 5 minutes; it may be updating. Don't unplug it during an update.": {
+  "de": "Gib ihm 5 Minuten; vielleicht aktualisiert er sich. Zieh während eines Updates nicht den Stecker.",
+  "es": "Dale 5 minutos; puede estar actualizándose. No lo desenchufes durante una actualización.",
+  "fr": "Laissez-lui 5 minutes ; elle se met peut-être à jour. Ne la débranchez pas pendant une mise à jour.",
+  "hi": "5 मिनट दें; शायद अपडेट हो रहा हो। अपडेट के बीच प्लग न निकालें।",
+  "it": "Dagli 5 minuti; forse si sta aggiornando. Non staccarlo durante un aggiornamento.",
+  "ja": "5分待ちます。更新中かもしれません。更新中は電源を抜かないでください。",
+  "pt": "Espere 5 minutos; pode estar atualizando. Não tire da tomada durante uma atualização.",
+  "zh": "等5分钟;它可能在更新。更新时不要拔电。"
+ },
+ "Give it more air and light; water the soil, not the leaves.": {
+  "de": "Mehr Luft und Licht; die Erde gießen, nicht die Blätter.",
+  "es": "Dale más aire y luz; riega la tierra, no las hojas.",
+  "fr": "Plus d'air et de lumière ; arrosez la terre, pas les feuilles.",
+  "hi": "ज़्यादा हवा और रोशनी; पत्तों पर नहीं, मिट्टी में पानी दें।",
+  "it": "Più aria e luce; annaffia il terriccio, non le foglie.",
+  "ja": "風と光を増やし、葉ではなく土に水をやります。",
+  "pt": "Mais ar e luz; regue a terra, não as folhas.",
+  "zh": "增加通风和光照;浇土,不要浇叶子。"
+ },
+ "Give it more space and air around it.": {
+  "de": "Gib ihr mehr Platz und Luft drumherum.",
+  "es": "Dale más espacio y aire alrededor.",
+  "fr": "Donnez-lui plus d'espace et d'air autour.",
+  "hi": "आसपास ज़्यादा जगह और हवा दें।",
+  "it": "Dalle più spazio e aria intorno.",
+  "ja": "周りの空間と風通しを増やします。",
+  "pt": "Dê mais espaço e ar em volta.",
+  "zh": "给它周围留出更多空间和通风。"
+ },
+ "Glow plug (coil, diesels)": {
+  "de": "Vorglühen (Spirale, Diesel)",
+  "es": "Calentadores (espiral, diésel)",
+  "fr": "Préchauffage (spirale, diesel)",
+  "hi": "ग्लो प्लग (कुंडली, डीज़ल)",
+  "it": "Candelette (spirale, diesel)",
+  "ja": "グロー(コイル、ディーゼル)",
+  "pt": "Velas de aquecimento (espiral, diesel)",
+  "zh": "预热塞(线圈,柴油车)"
+ },
+ "Grease, oil or butter": {
+  "de": "Fett, Öl oder Butter",
+  "es": "Grasa, aceite o mantequilla",
+  "fr": "Graisse, huile ou beurre",
+  "hi": "चिकनाई, तेल या मक्खन",
+  "it": "Grasso, olio o burro",
+  "ja": "油・バター",
+  "pt": "Gordura, óleo ou manteiga",
+  "zh": "油渍、黄油"
+ },
+ "Have it checked soon.": {
+  "de": "Lass es bald prüfen.",
+  "es": "Haz que lo revisen pronto.",
+  "fr": "Faites-le contrôler bientôt.",
+  "hi": "जल्द जँचवाएँ।",
+  "it": "Fallo controllare presto.",
+  "ja": "早めに点検してもらいましょう。",
+  "pt": "Leve para verificar logo.",
+  "zh": "尽快检查。"
+ },
+ "Have it checked soon; it's a safety system.": {
+  "de": "Lass es bald prüfen; es ist ein Sicherheitssystem.",
+  "es": "Haz que lo revisen pronto; es un sistema de seguridad.",
+  "fr": "Faites-le contrôler bientôt ; c'est un système de sécurité.",
+  "hi": "जल्द जँचवाएँ; यह सुरक्षा प्रणाली है।",
+  "it": "Fallo controllare presto; è un sistema di sicurezza.",
+  "ja": "安全装置なので、早めに点検してもらいましょう。",
+  "pt": "Leve para verificar logo; é um sistema de segurança.",
+  "zh": "尽快检查;这是安全系统。"
+ },
+ "Have the ABS checked soon.": {
+  "de": "Lass das ABS bald prüfen.",
+  "es": "Haz revisar el ABS pronto.",
+  "fr": "Faites contrôler l'ABS bientôt.",
+  "hi": "जल्द ABS जँचवाएँ।",
+  "it": "Fai controllare l'ABS presto.",
+  "ja": "近いうちにABSを点検してもらいましょう。",
+  "pt": "Leve o ABS para verificar logo.",
+  "zh": "尽快检查ABS。"
+ },
+ "Have the brakes checked before driving again.": {
+  "de": "Lass die Bremsen prüfen, bevor du wieder fährst.",
+  "es": "Haz revisar los frenos antes de volver a conducir.",
+  "fr": "Faites contrôler les freins avant de reprendre la route.",
+  "hi": "दोबारा चलाने से पहले ब्रेक जँचवाएँ।",
+  "it": "Fai controllare i freni prima di guidare di nuovo.",
+  "ja": "再び運転する前にブレーキを点検してもらいましょう。",
+  "pt": "Leve os freios para verificar antes de dirigir de novo.",
+  "zh": "重新上路前先检查刹车。"
+ },
+ "Hold the Child Lock button (often marked with a lock, or two buttons together) for 3 seconds.": {
+  "de": "Halte die Kindersicherungstaste (oft mit Schloss, oder zwei Tasten zusammen) 3 Sekunden gedrückt.",
+  "es": "Mantén pulsado el botón de bloqueo infantil (suele tener un candado, o son dos botones a la vez) durante 3 segundos.",
+  "fr": "Maintenez le bouton sécurité enfant (souvent un cadenas, ou deux boutons ensemble) 3 secondes.",
+  "hi": "चाइल्ड लॉक बटन (अक्सर ताले का निशान, या दो बटन साथ) 3 सेकंड दबाए रखें।",
+  "it": "Tieni premuto il tasto blocco bambini (spesso un lucchetto, o due tasti insieme) per 3 secondi.",
+  "ja": "チャイルドロックボタン(鍵マーク、または2つ同時押しが多い)を3秒長押しします。",
+  "pt": "Segure o botão de trava para crianças (geralmente um cadeado, ou dois botões juntos) por 3 segundos.",
+  "zh": "按住童锁键(通常是锁形图标,或两个键同时按)3秒。"
+ },
+ "If it flashes while driving, drive gently and have it checked.": {
+  "de": "Blinkt sie während der Fahrt, fahr sanft und lass es prüfen.",
+  "es": "Si parpadea en marcha, conduce con suavidad y haz que lo revisen.",
+  "fr": "S'il clignote en roulant, conduisez en douceur et faites-le contrôler.",
+  "hi": "चलते समय टिमटिमाए तो आराम से चलाएँ और जँचवाएँ।",
+  "it": "Se lampeggia mentre guidi, vai piano e fallo controllare.",
+  "ja": "走行中に点滅したら、穏やかに運転して点検を。",
+  "pt": "Se piscar ao dirigir, dirija com calma e leve para verificar.",
+  "zh": "如果行驶中闪烁,平稳驾驶并去检查。"
+ },
+ "If it never settles, restart it at the wall.": {
+  "de": "Wird er nie stabil, starte ihn an der Steckdose neu.",
+  "es": "Si nunca se estabiliza, reinícialo desde el enchufe.",
+  "fr": "Si elle ne se stabilise jamais, redémarrez-la à la prise.",
+  "hi": "कभी स्थिर न हो तो प्लग से रीस्टार्ट करें।",
+  "it": "Se non si stabilizza mai, riavvialo dalla presa.",
+  "ja": "落ち着かなければコンセントで再起動します。",
+  "pt": "Se nunca estabilizar, reinicie na tomada.",
+  "zh": "如果一直不稳定,断电重启。"
+ },
+ "If it overheats again, get it towed rather than driven.": {
+  "de": "Überhitzt er wieder, lass ihn abschleppen statt zu fahren.",
+  "es": "Si vuelve a sobrecalentarse, que lo remolquen en lugar de conducirlo.",
+  "fr": "S'il surchauffe encore, faites-le remorquer plutôt que de rouler.",
+  "hi": "फिर गरम हो तो चलाने के बजाय टो करवाएँ।",
+  "it": "Se si surriscalda di nuovo, fallo trainare invece di guidare.",
+  "ja": "またオーバーヒートしたら、運転せずにレッカーを呼びましょう。",
+  "pt": "Se superaquecer de novo, chame o guincho em vez de dirigir.",
+  "zh": "如果再次过热,叫拖车,不要再开。"
+ },
+ "If it shows again when restarted, the water valve needs a repair.": {
+  "de": "Erscheint es nach dem Neustart wieder, muss das Wasserventil repariert werden.",
+  "es": "Si vuelve a salir al reiniciar, la válvula de agua necesita reparación.",
+  "fr": "Si ça revient après redémarrage, la vanne d'eau doit être réparée.",
+  "hi": "दोबारा चालू करने पर फिर आए तो पानी का वाल्व ठीक करवाना होगा।",
+  "it": "Se ricompare dopo il riavvio, la valvola dell'acqua va riparata.",
+  "ja": "再起動後もまた出るなら、給水弁の修理が必要です。",
+  "pt": "Se voltar depois de reiniciar, a válvula de água precisa de conserto.",
+  "zh": "重启后又出现,说明进水阀需要维修。"
+ },
+ "If it still shows, turn the machine off for 10 minutes, then try again.": {
+  "de": "Erscheint es weiter, schalte die Maschine 10 Minuten aus und versuch es erneut.",
+  "es": "Si sigue apareciendo, apaga la máquina 10 minutos y vuelve a intentarlo.",
+  "fr": "Si ça revient, éteignez la machine 10 minutes et réessayez.",
+  "hi": "फिर भी आए तो मशीन 10 मिनट बंद रखकर दोबारा कोशिश करें।",
+  "it": "Se ricompare, spegni la lavatrice per 10 minuti e riprova.",
+  "ja": "まだ出るなら、10分電源を切ってからやり直します。",
+  "pt": "Se continuar aparecendo, desligue a máquina por 10 minutos e tente de novo.",
+  "zh": "如果还出现,关机10分钟后再试。"
+ },
+ "If one keeps losing air, have it checked for a puncture.": {
+  "de": "Verliert einer weiter Luft, lass ihn auf ein Loch prüfen.",
+  "es": "Si uno sigue perdiendo aire, haz que revisen si está pinchado.",
+  "fr": "Si l'un continue de se dégonfler, faites-le vérifier pour une crevaison.",
+  "hi": "कोई टायर बार-बार हवा छोड़े तो पंक्चर जँचवाएँ।",
+  "it": "Se una continua a sgonfiarsi, falla controllare per una foratura.",
+  "ja": "空気が抜け続けるならパンクを点検してもらいましょう。",
+  "pt": "Se algum continuar esvaziando, verifique se há furo.",
+  "zh": "如果某个轮胎一直漏气,检查是否扎了钉。"
+ },
+ "If the light comes back on, don't drive. Call for roadside help.": {
+  "de": "Geht die Leuchte wieder an, fahr nicht weiter. Ruf die Pannenhilfe.",
+  "es": "Si la luz vuelve a encenderse, no conduzcas. Pide asistencia en carretera.",
+  "fr": "Si le voyant se rallume, ne roulez pas. Appelez une dépanneuse.",
+  "hi": "लाइट फिर जले तो गाड़ी न चलाएँ। रोड असिस्टेंस बुलाएँ।",
+  "it": "Se la spia si riaccende, non guidare. Chiama il soccorso stradale.",
+  "ja": "また点灯したら運転しないでください。ロードサービスを呼びましょう。",
+  "pt": "Se a luz acender de novo, não dirija. Chame o guincho.",
+  "zh": "如果灯又亮了,不要开车,叫道路救援。"
+ },
+ "If the light stays on after that, have it checked before it needs replacing.": {
+  "de": "Bleibt die Leuchte danach an, lass ihn prüfen, bevor er ersetzt werden muss.",
+  "es": "Si la luz sigue encendida después, haz que lo revisen antes de tener que cambiarlo.",
+  "fr": "Si le voyant reste allumé ensuite, faites-le contrôler avant qu'il faille le remplacer.",
+  "hi": "उसके बाद भी लाइट जले तो बदलवाने की नौबत से पहले जँचवाएँ।",
+  "it": "Se la spia resta accesa dopo, fallo controllare prima che vada sostituito.",
+  "ja": "その後も点灯するなら、交換が必要になる前に点検を。",
+  "pt": "Se a luz continuar acesa depois, leve para verificar antes que precise trocar.",
+  "zh": "如果之后灯还亮,在需要更换之前去检查。"
+ },
+ "If the light stays on, stop safely and don't drive on.": {
+  "de": "Bleibt die Leuchte an, halte sicher an und fahr nicht weiter.",
+  "es": "Si la luz sigue encendida, detente con seguridad y no sigas conduciendo.",
+  "fr": "Si le voyant reste allumé, arrêtez-vous en sécurité et ne roulez pas.",
+  "hi": "लाइट जलती रहे तो सुरक्षित रुकें और न चलाएँ।",
+  "it": "Se la spia resta accesa, fermati in sicurezza e non guidare.",
+  "ja": "消えなければ安全に止めて、運転しないでください。",
+  "pt": "Se a luz continuar acesa, pare com segurança e não dirija.",
+  "zh": "如果灯一直亮,安全停车,不要开车。"
+ },
+ "Injuries": {
+  "de": "Verletzte",
+  "es": "Heridos",
+  "fr": "Blessés",
+  "hi": "चोटें",
+  "it": "Feriti",
+  "ja": "けが",
+  "pt": "Feridos",
+  "zh": "受伤情况"
+ },
+ "Ink (ballpoint)": {
+  "de": "Tinte (Kugelschreiber)",
+  "es": "Tinta (bolígrafo)",
+  "fr": "Encre (stylo bille)",
+  "hi": "स्याही (बॉलपॉइंट)",
+  "it": "Inchiostro (penna a sfera)",
+  "ja": "インク(ボールペン)",
+  "pt": "Tinta (caneta esferográfica)",
+  "zh": "墨水(圆珠笔)"
+ },
+ "Insurance card": {
+  "de": "Versicherungskarte",
+  "es": "Tarjeta del seguro",
+  "fr": "Carte d'assurance",
+  "hi": "बीमा कार्ड",
+  "it": "Carta assicurativa",
+  "ja": "保険証",
+  "pt": "Cartão do seguro",
+  "zh": "保险卡"
+ },
+ "Insurer": {
+  "de": "Versicherung",
+  "es": "Aseguradora",
+  "fr": "Assureur",
+  "hi": "बीमाकर्ता",
+  "it": "Assicurazione",
+  "ja": "保険会社",
+  "pt": "Seguradora",
+  "zh": "保险公司"
+ },
+ "Internet light red, orange or off": {
+  "de": "Internet-Leuchte rot, orange oder aus",
+  "es": "Luz de Internet roja, naranja o apagada",
+  "fr": "Voyant Internet rouge, orange ou éteint",
+  "hi": "इंटरनेट लाइट लाल, नारंगी या बंद",
+  "it": "Spia Internet rossa, arancione o spenta",
+  "ja": "インターネットランプが赤・オレンジ・消灯",
+  "pt": "Luz de internet vermelha, laranja ou apagada",
+  "zh": "网络灯红色、橙色或熄灭"
+ },
+ "It could be one of these:": {
+  "de": "Es könnte eines davon sein:",
+  "es": "Podría ser uno de estos:",
+  "fr": "Ça pourrait être l'un de ceux-ci :",
+  "hi": "यह इनमें से एक हो सकता है:",
+  "it": "Potrebbe essere uno di questi:",
+  "ja": "次のどれかかもしれません：",
+  "pt": "Pode ser um destes:",
+  "zh": "可能是以下之一："
+ },
+ "It should perk up within a day.": {
+  "de": "Sie sollte sich innerhalb eines Tages erholen.",
+  "es": "Debería recuperarse en un día.",
+  "fr": "Elle devrait se redresser en un jour.",
+  "hi": "एक दिन में ठीक हो जाना चाहिए।",
+  "it": "Dovrebbe riprendersi entro un giorno.",
+  "ja": "1日ほどで元気になるはずです。",
+  "pt": "Ela deve se recuperar em um dia.",
+  "zh": "一天之内应该会恢复。"
+ },
+ "Just letting you know": {
+  "de": "Nur zur Info",
+  "es": "Solo para que lo sepas",
+  "fr": "Juste pour info",
+  "hi": "बस जानकारी के लिए",
+  "it": "Solo per informazione",
+  "ja": "お知らせです",
+  "pt": "Só para avisar",
+  "zh": "仅作提示"
+ },
+ "Keep moving to a clean bit of towel, then rinse and wash.": {
+  "de": "Immer auf eine saubere Stelle des Tuchs wechseln, dann ausspülen und waschen.",
+  "es": "Ve cambiando a una parte limpia de la toalla, luego enjuaga y lava.",
+  "fr": "Changez souvent pour une partie propre du papier, puis rincez et lavez.",
+  "hi": "पेपर का साफ़ हिस्सा बदलते रहें, फिर धोकर साफ़ करें।",
+  "it": "Passa spesso a una parte pulita della carta, poi sciacqua e lava.",
+  "ja": "紙のきれいな部分に替えながら続け、すすいで洗います。",
+  "pt": "Vá trocando para uma parte limpa do papel, depois enxágue e lave.",
+  "zh": "不断换到纸的干净部分,然后冲洗再洗。"
+ },
+ "LG CL: child lock is on": {
+  "de": "LG CL: Kindersicherung an",
+  "es": "LG CL: bloqueo infantil activado",
+  "fr": "LG CL : sécurité enfant activée",
+  "hi": "LG CL: चाइल्ड लॉक चालू",
+  "it": "LG CL: blocco bambini attivo",
+  "ja": "LG CL:チャイルドロック中",
+  "pt": "LG CL: trava para crianças ligada",
+  "zh": "LG CL:童锁已开启"
+ },
+ "LG FE: too much water": {
+  "de": "LG FE: zu viel Wasser",
+  "es": "LG FE: demasiada agua",
+  "fr": "LG FE : trop d'eau",
+  "hi": "LG FE: बहुत ज़्यादा पानी",
+  "it": "LG FE: troppa acqua",
+  "ja": "LG FE:水が多すぎる",
+  "pt": "LG FE: água demais",
+  "zh": "LG FE:水太多"
+ },
+ "LG IE: no water coming in": {
+  "de": "LG IE: Es kommt kein Wasser",
+  "es": "LG IE: no entra agua",
+  "fr": "LG IE : l'eau n'arrive pas",
+  "hi": "LG IE: पानी नहीं आ रहा",
+  "it": "LG IE: non entra acqua",
+  "ja": "LG IE:給水されない",
+  "pt": "LG IE: não entra água",
+  "zh": "LG IE:不进水"
+ },
+ "LG OE: not draining": {
+  "de": "LG OE: Pumpt nicht ab",
+  "es": "LG OE: no desagua",
+  "fr": "LG OE : ne vidange pas",
+  "hi": "LG OE: पानी नहीं निकल रहा",
+  "it": "LG OE: non scarica",
+  "ja": "LG OE:排水しない",
+  "pt": "LG OE: não drena",
+  "zh": "LG OE:不排水"
+ },
+ "LG Sud: too many suds": {
+  "de": "LG Sud: zu viel Schaum",
+  "es": "LG Sud: demasiada espuma",
+  "fr": "LG Sud : trop de mousse",
+  "hi": "LG Sud: बहुत ज़्यादा झाग",
+  "it": "LG Sud: troppa schiuma",
+  "ja": "LG Sud:泡が多すぎる",
+  "pt": "LG Sud: espuma demais",
+  "zh": "LG Sud:泡沫过多"
+ },
+ "LG UE: load is unbalanced": {
+  "de": "LG UE: Unwucht",
+  "es": "LG UE: carga desequilibrada",
+  "fr": "LG UE : déséquilibre",
+  "hi": "LG UE: असंतुलित लोड",
+  "it": "LG UE: carico sbilanciato",
+  "ja": "LG UE:片寄り",
+  "pt": "LG UE: carga desequilibrada",
+  "zh": "LG UE:负载不平衡"
+ },
+ "LG dE: door isn't locked": {
+  "de": "LG dE: Tür nicht verriegelt",
+  "es": "LG dE: la puerta no está bloqueada",
+  "fr": "LG dE : porte non verrouillée",
+  "hi": "LG dE: दरवाज़ा लॉक नहीं",
+  "it": "LG dE: oblò non bloccato",
+  "ja": "LG dE:ドアがロックされない",
+  "pt": "LG dE: porta não travada",
+  "zh": "LG dE:门未锁上"
+ },
+ "Laundry label": {
+  "de": "Pflegeetikett",
+  "es": "Etiqueta de lavado",
+  "fr": "Étiquette d'entretien",
+  "hi": "कपड़े का लेबल",
+  "it": "Etichetta di lavaggio",
+  "ja": "洗濯表示",
+  "pt": "Etiqueta de lavagem",
+  "zh": "洗涤标签"
+ },
+ "Leaf spot, a fungal or bacterial infection.": {
+  "de": "Blattfleckenkrankheit, eine Pilz- oder Bakterieninfektion.",
+  "es": "Mancha foliar, una infección por hongos o bacterias.",
+  "fr": "Maladie des taches foliaires, une infection fongique ou bactérienne.",
+  "hi": "लीफ़ स्पॉट, एक फफूँद या बैक्टीरिया का संक्रमण।",
+  "it": "Maculatura fogliare, un'infezione da funghi o batteri.",
+  "ja": "斑点病。カビか細菌による感染です。",
+  "pt": "Mancha foliar, uma infecção por fungo ou bactéria.",
+  "zh": "叶斑病,一种真菌或细菌感染。"
+ },
+ "Leave 15 minutes, or dab with white vinegar.": {
+  "de": "15 Minuten einwirken lassen oder mit weißem Essig betupfen.",
+  "es": "Déjalo 15 minutos o da toques con vinagre blanco.",
+  "fr": "Laissez agir 15 minutes ou tamponnez au vinaigre blanc.",
+  "hi": "15 मिनट छोड़ें या सफ़ेद सिरके से थपथपाएँ।",
+  "it": "Lascia agire 15 minuti o tampona con aceto bianco.",
+  "ja": "15分置くか、白酢で押さえます。",
+  "pt": "Deixe agir 15 minutos ou passe vinagre branco.",
+  "zh": "放置15分钟,或用白醋按压。"
+ },
+ "Leave it a few hours to dry, then try again.": {
+  "de": "Lass ihn ein paar Stunden trocknen und versuch es dann erneut.",
+  "es": "Déjalo secar unas horas y vuelve a intentarlo.",
+  "fr": "Laissez sécher quelques heures, puis réessayez.",
+  "hi": "कुछ घंटे सूखने दें, फिर दोबारा कोशिश करें।",
+  "it": "Lasciala asciugare qualche ora, poi riprova.",
+  "ja": "数時間乾かしてからやり直します。",
+  "pt": "Deixe secar algumas horas e tente de novo.",
+  "zh": "晾干几个小时后再试。"
+ },
+ "Leave more distance and brake gently, especially in the wet.": {
+  "de": "Halte mehr Abstand und brems sanft, besonders bei Nässe.",
+  "es": "Deja más distancia y frena con suavidad, sobre todo con lluvia.",
+  "fr": "Gardez plus de distance et freinez en douceur, surtout sur route mouillée.",
+  "hi": "ज़्यादा दूरी रखें और हल्के ब्रेक लगाएँ, खासकर गीली सड़क पर।",
+  "it": "Tieni più distanza e frena dolcemente, soprattutto sul bagnato.",
+  "ja": "車間を広くとり、特に雨の日は優しくブレーキを。",
+  "pt": "Mantenha mais distância e freie suavemente, principalmente na chuva.",
+  "zh": "保持更大车距,轻踩刹车,雨天尤其注意。"
+ },
+ "Leaves turning yellow": {
+  "de": "Blätter werden gelb",
+  "es": "Hojas que amarillean",
+  "fr": "Feuilles qui jaunissent",
+  "hi": "पत्ते पीले हो रहे हैं",
+  "it": "Foglie che ingialliscono",
+  "ja": "葉が黄色くなる",
+  "pt": "Folhas amarelando",
+  "zh": "叶子发黄"
+ },
+ "Let it dry fully, then brush off as much as you can.": {
+  "de": "Ganz trocknen lassen, dann so viel wie möglich abbürsten.",
+  "es": "Deja que se seque del todo y cepilla todo lo que puedas.",
+  "fr": "Laissez sécher complètement, puis brossez autant que possible.",
+  "hi": "पूरी तरह सूखने दें, फिर जितना हो सके झाड़ दें।",
+  "it": "Lascialo asciugare del tutto, poi spazzolane via più che puoi.",
+  "ja": "完全に乾かしてから、できるだけ払い落とします。",
+  "pt": "Deixe secar completamente e escove o máximo possível.",
+  "zh": "让它完全干透,再尽量刷掉。"
+ },
+ "Let it harden, then scrape off what you can.": {
+  "de": "Hart werden lassen, dann so viel wie möglich abkratzen.",
+  "es": "Deja que se endurezca y raspa lo que puedas.",
+  "fr": "Laissez durcir, puis raclez autant que possible.",
+  "hi": "सख्त होने दें, फिर जितना हो सके खुरच दें।",
+  "it": "Lascialo indurire, poi grattane via più che puoi.",
+  "ja": "固まらせてから、できるだけ削り取ります。",
+  "pt": "Deixe endurecer e raspe o máximo possível.",
+  "zh": "让它变硬,再尽量刮掉。"
+ },
+ "Licence": {
+  "de": "Führerschein",
+  "es": "Carné",
+  "fr": "Permis",
+  "hi": "लाइसेंस",
+  "it": "Patente",
+  "ja": "免許証",
+  "pt": "CNH",
+  "zh": "驾照"
+ },
+ "Licence number": {
+  "de": "Führerscheinnummer",
+  "es": "Número de carné",
+  "fr": "Numéro de permis",
+  "hi": "लाइसेंस नंबर",
+  "it": "Numero patente",
+  "ja": "免許証番号",
+  "pt": "Número da CNH",
+  "zh": "驾照号"
+ },
+ "Lift the little cover beside the filter and clear anything stuck in the pump.": {
+  "de": "Heb die kleine Abdeckung neben dem Sieb an und entferne, was in der Pumpe steckt.",
+  "es": "Levanta la tapita junto al filtro y quita lo que haya atascado en la bomba.",
+  "fr": "Soulevez le petit couvercle à côté du filtre et retirez ce qui bloque la pompe.",
+  "hi": "फ़िल्टर के पास का छोटा ढक्कन उठाएँ और पंप में फँसी चीज़ निकालें।",
+  "it": "Solleva il coperchietto accanto al filtro e togli ciò che blocca la pompa.",
+  "ja": "フィルター横の小さなふたを開け、ポンプに詰まった物を取り除きます。",
+  "pt": "Levante a tampinha ao lado do filtro e tire o que estiver travando a bomba.",
+  "zh": "掀开过滤器旁的小盖子,清除卡住水泵的东西。"
+ },
+ "Lines under the tub mean a gentler cycle: one line synthetics, two lines delicates or wool.": {
+  "de": "Striche unter dem Bottich heißen schonender: ein Strich Pflegeleicht, zwei Striche Fein- oder Wollwäsche.",
+  "es": "Las líneas bajo la cubeta indican un programa más suave: una línea sintéticos, dos líneas delicados o lana.",
+  "fr": "Des traits sous le bac signifient plus doux : un trait synthétiques, deux traits délicat ou laine.",
+  "hi": "टब के नीचे की रेखाएँ यानी हल्का: एक रेखा सिंथेटिक, दो रेखाएँ नाज़ुक या ऊन।",
+  "it": "Le linee sotto la vaschetta indicano più delicato: una linea sintetici, due linee delicati o lana.",
+  "ja": "桶の下の線はより弱く:線1本は弱め、2本はさらに弱く(おしゃれ着・ウール)。",
+  "pt": "Linhas embaixo da tina indicam mais suave: uma linha sintéticos, duas linhas delicados ou lã.",
+  "zh": "盆下面的横线表示更轻柔:一条线是合成纤维,两条线是精细或羊毛。"
+ },
+ "Long, pale, stretched stems": {
+  "de": "Lange, blasse, gestreckte Triebe",
+  "es": "Tallos largos, pálidos y estirados",
+  "fr": "Tiges longues, pâles, étirées",
+  "hi": "लंबे, पीले, खिंचे हुए तने",
+  "it": "Steli lunghi, pallidi, allungati",
+  "ja": "茎が長く、色が薄く、ひょろひょろ",
+  "pt": "Caules longos, pálidos e esticados",
+  "zh": "茎又长又细又发白"
+ },
+ "Look at all four tyres for one that's flat or damaged.": {
+  "de": "Schau dir alle vier Reifen an, ob einer platt oder beschädigt ist.",
+  "es": "Mira los cuatro neumáticos por si alguno está pinchado o dañado.",
+  "fr": "Regardez les quatre pneus : l'un est-il à plat ou abîmé ?",
+  "hi": "चारों टायर देखें कि कोई पंक्चर या खराब तो नहीं।",
+  "it": "Guarda tutte e quattro le gomme: ce n'è una a terra o danneggiata?",
+  "ja": "4本すべてを見て、パンクや傷がないか確認します。",
+  "pt": "Olhe os quatro pneus: algum está murcho ou danificado?",
+  "zh": "看看四个轮胎,有没有瘪的或损坏的。"
+ },
+ "Look for a Wi‑Fi or WLAN button on the router and press it once.": {
+  "de": "Such am Router eine WLAN- oder Wi‑Fi-Taste und drück sie einmal.",
+  "es": "Busca un botón Wi‑Fi o WLAN en el router y púlsalo una vez.",
+  "fr": "Cherchez un bouton WLAN ou Wi‑Fi sur la box et appuyez une fois.",
+  "hi": "राउटर पर WLAN या Wi‑Fi बटन ढूँढें और एक बार दबाएँ।",
+  "it": "Cerca sul router un tasto WLAN o Wi‑Fi e premilo una volta.",
+  "ja": "ルーターのWLANまたはWi‑Fiボタンを探して1回押します。",
+  "pt": "Procure um botão WLAN ou Wi‑Fi no roteador e aperte uma vez.",
+  "zh": "在路由器上找WLAN或Wi‑Fi键,按一下。"
+ },
+ "Look for a leak at the hoses, the door seal and the pump filter cap.": {
+  "de": "Such das Leck an den Schläuchen, der Türdichtung und dem Deckel des Flusensiebs.",
+  "es": "Busca la fuga en las mangueras, la goma de la puerta y la tapa del filtro de la bomba.",
+  "fr": "Cherchez la fuite sur les tuyaux, le joint de porte et la trappe du filtre.",
+  "hi": "पाइप, दरवाज़े की सील और फ़िल्टर ढक्कन के पास रिसाव ढूँढें।",
+  "it": "Cerca la perdita su tubi, guarnizione dell'oblò e sportello del filtro.",
+  "ja": "ホース、ドアのパッキン、フィルターのふたを見て漏れを探します。",
+  "pt": "Procure o vazamento nas mangueiras, na borracha da porta e na tampa do filtro.",
+  "zh": "在水管、门密封圈和过滤器盖附近找漏点。"
+ },
+ "Looking at the problem…": {
+  "de": "Schaue mir das Problem an …",
+  "es": "Revisando el problema…",
+  "fr": "J'examine le problème…",
+  "hi": "समस्या देख रहे हैं…",
+  "it": "Sto guardando il problema…",
+  "ja": "問題を確認中…",
+  "pt": "Analisando o problema…",
+  "zh": "正在查看问题…"
+ },
+ "Low fuel (fuel pump)": {
+  "de": "Tank fast leer (Zapfsäule)",
+  "es": "Combustible bajo (surtidor)",
+  "fr": "Réserve de carburant (pompe)",
+  "hi": "ईंधन कम (पेट्रोल पंप)",
+  "it": "Riserva carburante (pompa)",
+  "ja": "燃料残量わずか(給油機)",
+  "pt": "Combustível na reserva (bomba)",
+  "zh": "油量低(加油机)"
+ },
+ "Machine washable. The number or dots is the most heat it takes: 1 dot about 30 °C, 2 dots 40 °C, 3 dots 50 °C. A hand in the tub means hand wash; a cross means don't wash.": {
+  "de": "Maschinenwaschbar. Zahl oder Punkte sind die Höchsttemperatur: 1 Punkt etwa 30 °C, 2 Punkte 40 °C, 3 Punkte 50 °C. Eine Hand im Bottich heißt Handwäsche; ein Kreuz heißt nicht waschen.",
+  "es": "Lavable a máquina. El número o los puntos indican la temperatura máxima: 1 punto unos 30 °C, 2 puntos 40 °C, 3 puntos 50 °C. Una mano en la cubeta es lavado a mano; una cruz, no lavar.",
+  "fr": "Lavable en machine. Le chiffre ou les points sont la température max : 1 point environ 30 °C, 2 points 40 °C, 3 points 50 °C. Une main dans le bac : lavage à la main ; une croix : ne pas laver.",
+  "hi": "मशीन में धो सकते हैं। अंक या बिंदु अधिकतम तापमान हैं: 1 बिंदु लगभग 30°C, 2 बिंदु 40°C, 3 बिंदु 50°C। टब में हाथ यानी हाथ से धोएँ; क्रॉस यानी न धोएँ।",
+  "it": "Lavabile in lavatrice. Il numero o i punti sono la temperatura massima: 1 punto circa 30 °C, 2 punti 40 °C, 3 punti 50 °C. Una mano nella vaschetta: lavaggio a mano; una croce: non lavare.",
+  "ja": "洗濯機で洗えます。数字か点は上限温度:点1つは約30°C、2つは40°C、3つは50°C。桶に手は手洗い、×は洗濯不可。",
+  "pt": "Lavável na máquina. O número ou os pontos são a temperatura máxima: 1 ponto cerca de 30 °C, 2 pontos 40 °C, 3 pontos 50 °C. Uma mão na tina: lavar à mão; um X: não lavar.",
+  "zh": "可机洗。数字或点表示最高水温:1个点约30°C,2个点40°C,3个点50°C。盆里有手表示手洗;打叉表示不可水洗。"
+ },
+ "Make sure the inlet hose isn't kinked or squashed.": {
+  "de": "Stelle sicher, dass der Zulaufschlauch nicht geknickt oder gequetscht ist.",
+  "es": "Asegúrate de que la manguera de entrada no esté doblada ni aplastada.",
+  "fr": "Vérifiez que le tuyau d'arrivée n'est ni plié ni écrasé.",
+  "hi": "देखें कि पानी आने वाली पाइप मुड़ी या दबी नहीं है।",
+  "it": "Assicurati che il tubo di carico non sia piegato o schiacciato.",
+  "ja": "給水ホースが折れたり潰れたりしていないか確認します。",
+  "pt": "Veja se a mangueira de entrada não está dobrada ou amassada.",
+  "zh": "确认进水管没有弯折或被压扁。"
+ },
+ "Make sure the parking brake is fully off.": {
+  "de": "Stelle sicher, dass die Handbremse ganz gelöst ist.",
+  "es": "Asegúrate de que el freno de mano esté totalmente quitado.",
+  "fr": "Vérifiez que le frein à main est complètement desserré.",
+  "hi": "देखें कि हैंडब्रेक पूरी तरह छूटा है।",
+  "it": "Controlla che il freno a mano sia del tutto rilasciato.",
+  "ja": "サイドブレーキが完全に解除されているか確認します。",
+  "pt": "Verifique se o freio de mão está totalmente solto.",
+  "zh": "确认手刹完全放下。"
+ },
+ "Make sure the pot has a drainage hole.": {
+  "de": "Stelle sicher, dass der Topf ein Abzugsloch hat.",
+  "es": "Asegúrate de que la maceta tenga agujero de drenaje.",
+  "fr": "Vérifiez que le pot a un trou d'évacuation.",
+  "hi": "देखें कि गमले में पानी निकलने का छेद है।",
+  "it": "Controlla che il vaso abbia un foro di drenaggio.",
+  "ja": "鉢に排水穴があるか確認します。",
+  "pt": "Verifique se o vaso tem furo de drenagem.",
+  "zh": "确认花盆有排水孔。"
+ },
+ "Make the report": {
+  "de": "Bericht erstellen",
+  "es": "Crear el informe",
+  "fr": "Faire le rapport",
+  "hi": "रिपोर्ट बनाएँ",
+  "it": "Crea il rapporto",
+  "ja": "報告書を作る",
+  "pt": "Fazer o relatório",
+  "zh": "生成报告"
+ },
+ "Makeup or foundation": {
+  "de": "Make-up oder Foundation",
+  "es": "Maquillaje o base",
+  "fr": "Maquillage ou fond de teint",
+  "hi": "मेकअप या फ़ाउंडेशन",
+  "it": "Trucco o fondotinta",
+  "ja": "化粧品・ファンデーション",
+  "pt": "Maquiagem ou base",
+  "zh": "化妆品或粉底"
+ },
+ "Mix baking soda with a little water into a paste.": {
+  "de": "Natron mit etwas Wasser zu einer Paste mischen.",
+  "es": "Mezcla bicarbonato con un poco de agua hasta hacer una pasta.",
+  "fr": "Mélangez du bicarbonate avec un peu d'eau pour faire une pâte.",
+  "hi": "बेकिंग सोडा में थोड़ा पानी मिलाकर पेस्ट बनाएँ।",
+  "it": "Mescola bicarbonato con un po' d'acqua fino a fare una pasta.",
+  "ja": "重曹に少し水を混ぜてペーストにします。",
+  "pt": "Misture bicarbonato com um pouco de água até virar uma pasta.",
+  "zh": "小苏打加少量水调成糊。"
+ },
+ "Most often too much water. Old bottom leaves yellowing one at a time is normal.": {
+  "de": "Meist zu viel Wasser. Wenn alte untere Blätter einzeln gelb werden, ist das normal.",
+  "es": "Casi siempre, demasiada agua. Que las hojas viejas de abajo amarilleen de una en una es normal.",
+  "fr": "Souvent trop d'eau. Si ce sont de vieilles feuilles du bas, une à une, c'est normal.",
+  "hi": "अक्सर ज़्यादा पानी। नीचे के पुराने पत्ते एक-एक कर पीले हों तो यह सामान्य है।",
+  "it": "Di solito troppa acqua. Se sono foglie vecchie in basso, una alla volta, è normale.",
+  "ja": "たいてい水のやりすぎ。下の古い葉が1枚ずつなら正常です。",
+  "pt": "Geralmente excesso de água. Se forem folhas velhas de baixo, uma de cada vez, é normal.",
+  "zh": "通常是浇水太多。如果是下面的老叶一片一片黄,那是正常的。"
+ },
+ "Move it away from radiators and air conditioning.": {
+  "de": "Weg von Heizkörpern und Klimaanlage stellen.",
+  "es": "Aléjala de radiadores y del aire acondicionado.",
+  "fr": "Éloignez-la des radiateurs et de la clim.",
+  "hi": "हीटर और एसी से दूर रखें।",
+  "it": "Allontanala da termosifoni e condizionatore.",
+  "ja": "暖房やエアコンから離します。",
+  "pt": "Afaste de aquecedores e do ar-condicionado.",
+  "zh": "远离暖气和空调。"
+ },
+ "Move it away from your other plants.": {
+  "de": "Stell sie weg von deinen anderen Pflanzen.",
+  "es": "Sepárala de tus otras plantas.",
+  "fr": "Éloignez-la de vos autres plantes.",
+  "hi": "इसे बाकी पौधों से दूर रखें।",
+  "it": "Allontanala dalle altre piante.",
+  "ja": "他の植物から離します。",
+  "pt": "Afaste das outras plantas.",
+  "zh": "把它和其他植物隔开。"
+ },
+ "Move it closer to a bright window (not in harsh midday sun for most houseplants).": {
+  "de": "Näher an ein helles Fenster stellen (für die meisten Zimmerpflanzen nicht in die pralle Mittagssonne).",
+  "es": "Acércala a una ventana luminosa (para la mayoría de plantas de interior, no a pleno sol de mediodía).",
+  "fr": "Rapprochez-la d'une fenêtre lumineuse (pas en plein soleil de midi pour la plupart des plantes d'intérieur).",
+  "hi": "किसी उजली खिड़की के पास रखें (ज़्यादातर इनडोर पौधों के लिए दोपहर की तेज़ धूप में नहीं)।",
+  "it": "Avvicinala a una finestra luminosa (non sotto il sole forte di mezzogiorno per la maggior parte delle piante da interno).",
+  "ja": "明るい窓辺に近づけます(多くの観葉植物は真昼の直射日光は避ける)。",
+  "pt": "Aproxime de uma janela clara (não no sol forte do meio-dia para a maioria das plantas de interior).",
+  "zh": "移到明亮的窗边(大多数室内植物避开正午强光)。"
+ },
+ "Move the router up high and out of cupboards, away from microwaves and fish tanks.": {
+  "de": "Stell den Router hoch und nicht in Schränke, weg von Mikrowelle und Aquarium.",
+  "es": "Pon el router en alto y fuera de armarios, lejos de microondas y peceras.",
+  "fr": "Mettez la box en hauteur, hors des placards, loin du micro-ondes et de l'aquarium.",
+  "hi": "राउटर ऊँचा रखें, अलमारी में नहीं, माइक्रोवेव और एक्वेरियम से दूर।",
+  "it": "Metti il router in alto, fuori dagli armadi, lontano da microonde e acquario.",
+  "ja": "ルーターは高い所に置き、棚の中を避け、電子レンジや水槽から離します。",
+  "pt": "Coloque o roteador no alto, fora de armários, longe do micro-ondas e do aquário.",
+  "zh": "把路由器放高处,别放柜子里,远离微波炉和鱼缸。"
+ },
+ "None reported": {
+  "de": "Keine gemeldet",
+  "es": "Ninguno",
+  "fr": "Aucun signalé",
+  "hi": "कोई नहीं",
+  "it": "Nessuno",
+  "ja": "なし",
+  "pt": "Nenhum",
+  "zh": "无"
+ },
+ "Not a fault: the buttons are locked.": {
+  "de": "Kein Fehler: Die Tasten sind gesperrt.",
+  "es": "No es una avería: los botones están bloqueados.",
+  "fr": "Ce n'est pas une panne : les boutons sont verrouillés.",
+  "hi": "यह खराबी नहीं: बटन लॉक हैं।",
+  "it": "Non è un guasto: i tasti sono bloccati.",
+  "ja": "故障ではなく、ボタンがロックされています。",
+  "pt": "Não é defeito: os botões estão travados.",
+  "zh": "不是故障:按键被锁住了。"
+ },
+ "Not enough light.": {
+  "de": "Zu wenig Licht.",
+  "es": "Le falta luz.",
+  "fr": "Pas assez de lumière.",
+  "hi": "रोशनी कम है।",
+  "it": "Troppo poca luce.",
+  "ja": "光が足りません。",
+  "pt": "Pouca luz.",
+  "zh": "光照不足。"
+ },
+ "Number plate": {
+  "de": "Kennzeichen",
+  "es": "Matrícula",
+  "fr": "Plaque",
+  "hi": "नंबर प्लेट",
+  "it": "Targa",
+  "ja": "ナンバープレート",
+  "pt": "Placa",
+  "zh": "车牌"
+ },
+ "Oil pressure (red oil can)": {
+  "de": "Öldruck (rote Ölkanne)",
+  "es": "Presión de aceite (aceitera roja)",
+  "fr": "Pression d'huile (burette rouge)",
+  "hi": "ऑयल प्रेशर (लाल तेल का डिब्बा)",
+  "it": "Pressione olio (oliatore rosso)",
+  "ja": "油圧(赤い油差し)",
+  "pt": "Pressão do óleo (almotolia vermelha)",
+  "zh": "机油压力(红色油壶)"
+ },
+ "On when starting: the engine is warming up. Flashing while driving: an engine fault.": {
+  "de": "Beim Starten an: Der Motor wärmt vor. Blinkt während der Fahrt: Motorfehler.",
+  "es": "Encendida al arrancar: el motor se está calentando. Parpadeando en marcha: avería del motor.",
+  "fr": "Allumé au démarrage : le moteur préchauffe. Clignote en roulant : défaut moteur.",
+  "hi": "स्टार्ट पर जले: इंजन गरम हो रहा है। चलते हुए टिमटिमाए: इंजन में खराबी।",
+  "it": "Accesa all'avvio: il motore si preriscalda. Lampeggia in marcia: guasto al motore.",
+  "ja": "始動時に点灯:予熱中。走行中に点滅:エンジンの故障。",
+  "pt": "Acesa na partida: o motor está pré-aquecendo. Piscando ao dirigir: defeito no motor.",
+  "zh": "启动时亮:发动机正在预热。行驶中闪烁:发动机故障。"
+ },
+ "One or more tyres are low on air.": {
+  "de": "Ein oder mehrere Reifen haben zu wenig Luft.",
+  "es": "Uno o más neumáticos tienen poco aire.",
+  "fr": "Un ou plusieurs pneus sont sous-gonflés.",
+  "hi": "एक या ज़्यादा टायरों में हवा कम है।",
+  "it": "Uno o più pneumatici sono sgonfi.",
+  "ja": "タイヤの空気圧が1本以上低くなっています。",
+  "pt": "Um ou mais pneus estão com pouca pressão.",
+  "zh": "有一个或多个轮胎气压不足。"
+ },
+ "Open the door and spread the load out evenly.": {
+  "de": "Öffne die Tür und verteile die Wäsche gleichmäßig.",
+  "es": "Abre la puerta y reparte la carga de forma uniforme.",
+  "fr": "Ouvrez la porte et répartissez le linge.",
+  "hi": "दरवाज़ा खोलें और कपड़े फैला दें।",
+  "it": "Apri l'oblò e distribuisci il bucato.",
+  "ja": "ふたを開けて洗濯物を広げます。",
+  "pt": "Abra a porta e espalhe as roupas.",
+  "zh": "打开门,把衣物摊开。"
+ },
+ "Open the little door at the bottom front, drain the water into a tray, and clean out the pump filter (coins, hair, socks).": {
+  "de": "Öffne die kleine Klappe unten vorne, lass das Wasser in eine Schale ab und reinige das Flusensieb (Münzen, Haare, Socken).",
+  "es": "Abre la tapita de abajo delante, vacía el agua en una bandeja y limpia el filtro de la bomba (monedas, pelos, calcetines).",
+  "fr": "Ouvrez la petite trappe en bas devant, videz l'eau dans un plat et nettoyez le filtre (pièces, cheveux, chaussettes).",
+  "hi": "नीचे सामने का छोटा ढक्कन खोलें, पानी किसी बर्तन में निकालें और लिंट फ़िल्टर साफ़ करें (सिक्के, बाल, मोज़े)।",
+  "it": "Apri lo sportellino in basso davanti, scarica l'acqua in una bacinella e pulisci il filtro (monete, capelli, calzini).",
+  "ja": "前面下の小さなふたを開け、水を受け皿に出し、糸くずフィルター(小銭、髪、靴下)を掃除します。",
+  "pt": "Abra a portinha embaixo na frente, escoe a água numa vasilha e limpe o filtro (moedas, cabelo, meias).",
+  "zh": "打开前面底部的小门,把水放进盘子里,清理线屑过滤器(硬币、头发、袜子)。"
+ },
+ "Or pick what needs fixing": {
+  "de": "Oder wähle, was repariert werden muss",
+  "es": "O elige qué hay que arreglar",
+  "fr": "Ou choisis ce qu'il faut réparer",
+  "hi": "या चुनें क्या ठीक करना है",
+  "it": "Oppure scegli cosa riparare",
+  "ja": "または直したいものを選択",
+  "pt": "Ou escolha o que precisa consertar",
+  "zh": "或选择要修的东西"
+ },
+ "Other driver": {
+  "de": "Anderer Fahrer",
+  "es": "Otro conductor",
+  "fr": "Autre conducteur",
+  "hi": "दूसरा ड्राइवर",
+  "it": "Altro conducente",
+  "ja": "相手",
+  "pt": "Outro motorista",
+  "zh": "对方司机"
+ },
+ "Pause big downloads, backups and game updates on other devices.": {
+  "de": "Pausiere große Downloads, Backups und Spiele-Updates auf anderen Geräten.",
+  "es": "Pausa descargas grandes, copias de seguridad y actualizaciones de juegos en otros dispositivos.",
+  "fr": "Mettez en pause les gros téléchargements, sauvegardes et mises à jour de jeux sur les autres appareils.",
+  "hi": "दूसरे डिवाइसों पर बड़े डाउनलोड, बैकअप और गेम अपडेट रोकें।",
+  "it": "Metti in pausa download grandi, backup e aggiornamenti di giochi su altri dispositivi.",
+  "ja": "他の機器の大きなダウンロード、バックアップ、ゲーム更新を止めます。",
+  "pt": "Pause downloads grandes, backups e atualizações de jogos nos outros aparelhos.",
+  "zh": "暂停其他设备上的大文件下载、备份和游戏更新。"
+ },
+ "Photos of the scene": {
+  "de": "Fotos der Unfallstelle",
+  "es": "Fotos de la escena",
+  "fr": "Photos de la scène",
+  "hi": "घटनास्थल की फ़ोटो",
+  "it": "Foto della scena",
+  "ja": "現場の写真",
+  "pt": "Fotos do local",
+  "zh": "现场照片"
+ },
+ "Plain circle (often with a letter)": {
+  "de": "Einfacher Kreis (oft mit Buchstabe)",
+  "es": "Círculo simple (a menudo con una letra)",
+  "fr": "Cercle simple (souvent avec une lettre)",
+  "hi": "सादा गोला (अक्सर अक्षर के साथ)",
+  "it": "Cerchio semplice (spesso con una lettera)",
+  "ja": "丸だけ(文字入りが多い)",
+  "pt": "Círculo simples (geralmente com uma letra)",
+  "zh": "单个圆圈(常带字母)"
+ },
+ "Plate": {
+  "de": "Kennzeichen",
+  "es": "Matrícula",
+  "fr": "Plaque",
+  "hi": "प्लेट",
+  "it": "Targa",
+  "ja": "ナンバー",
+  "pt": "Placa",
+  "zh": "车牌"
+ },
+ "Police report number": {
+  "de": "Polizei-Aktenzeichen",
+  "es": "Número del atestado",
+  "fr": "Numéro du procès-verbal",
+  "hi": "पुलिस रिपोर्ट नंबर",
+  "it": "Numero del verbale",
+  "ja": "事故証明の番号",
+  "pt": "Número do boletim de ocorrência",
+  "zh": "报警回执号"
+ },
+ "Policy": {
+  "de": "Police",
+  "es": "Póliza",
+  "fr": "Police",
+  "hi": "पॉलिसी",
+  "it": "Polizza",
+  "ja": "証券",
+  "pt": "Apólice",
+  "zh": "保单"
+ },
+ "Policy number": {
+  "de": "Policennummer",
+  "es": "Número de póliza",
+  "fr": "Numéro de police",
+  "hi": "पॉलिसी नंबर",
+  "it": "Numero di polizza",
+  "ja": "証券番号",
+  "pt": "Número da apólice",
+  "zh": "保单号"
+ },
+ "Powdery mildew, a fungus that likes still, damp air.": {
+  "de": "Mehltau, ein Pilz, der stehende, feuchte Luft mag.",
+  "es": "Oídio, un hongo al que le gusta el aire quieto y húmedo.",
+  "fr": "Oïdium, un champignon qui aime l'air humide et stagnant.",
+  "hi": "पाउडरी मिल्ड्यू, एक फफूँद जिसे रुकी हुई नम हवा पसंद है।",
+  "it": "Oidio, un fungo che ama l'aria umida e ferma.",
+  "ja": "うどんこ病。湿って風通しの悪い空気を好むカビです。",
+  "pt": "Oídio, um fungo que gosta de ar úmido e parado.",
+  "zh": "白粉病,一种喜欢潮湿不通风环境的真菌。"
+ },
+ "Power light blinking or red": {
+  "de": "Power-Leuchte blinkt oder ist rot",
+  "es": "Luz de encendido parpadeando o en rojo",
+  "fr": "Voyant d'alimentation clignotant ou rouge",
+  "hi": "पावर लाइट टिमटिमा रही या लाल",
+  "it": "Spia di alimentazione lampeggiante o rossa",
+  "ja": "電源ランプが点滅・赤",
+  "pt": "Luz de energia piscando ou vermelha",
+  "zh": "电源灯闪烁或红色"
+ },
+ "Power steering (steering wheel with !)": {
+  "de": "Servolenkung (Lenkrad mit !)",
+  "es": "Dirección asistida (volante con !)",
+  "fr": "Direction assistée (volant avec !)",
+  "hi": "पावर स्टीयरिंग (! वाला स्टीयरिंग)",
+  "it": "Servosterzo (volante con !)",
+  "ja": "パワーステアリング(!付きのハンドル)",
+  "pt": "Direção assistida (volante com !)",
+  "zh": "助力转向(带!的方向盘)"
+ },
+ "Power steering has a fault; steering may feel much heavier.": {
+  "de": "Die Servolenkung hat einen Fehler; die Lenkung kann viel schwerer gehen.",
+  "es": "La dirección asistida tiene un fallo; el volante puede sentirse mucho más duro.",
+  "fr": "La direction assistée a un défaut ; le volant peut devenir bien plus dur.",
+  "hi": "पावर स्टीयरिंग में खराबी है; स्टीयरिंग काफ़ी भारी हो सकता है।",
+  "it": "Il servosterzo ha un guasto; lo sterzo può diventare molto più duro.",
+  "ja": "パワステに異常があり、ハンドルがかなり重くなることがあります。",
+  "pt": "A direção assistida tem um defeito; o volante pode ficar bem mais pesado.",
+  "zh": "助力转向有故障;方向盘可能变得很沉。"
+ },
+ "Pull over safely and turn the engine off.": {
+  "de": "Halte sicher an und stell den Motor ab.",
+  "es": "Detente con seguridad y apaga el motor.",
+  "fr": "Arrêtez-vous en sécurité et coupez le moteur.",
+  "hi": "सुरक्षित रुकें और इंजन बंद करें।",
+  "it": "Fermati in sicurezza e spegni il motore.",
+  "ja": "安全に止めてエンジンを切ってください。",
+  "pt": "Pare com segurança e desligue o motor.",
+  "zh": "安全停车并熄火。"
+ },
+ "Pull over where it's safe and turn the engine off.": {
+  "de": "Halte an einer sicheren Stelle an und stell den Motor ab.",
+  "es": "Detente en un lugar seguro y apaga el motor.",
+  "fr": "Arrêtez-vous dans un endroit sûr et coupez le moteur.",
+  "hi": "किसी सुरक्षित जगह रुकें और इंजन बंद करें।",
+  "it": "Fermati in un posto sicuro e spegni il motore.",
+  "ja": "安全な場所に止めてエンジンを切ってください。",
+  "pt": "Pare em um lugar seguro e desligue o motor.",
+  "zh": "在安全的地方停车并熄火。"
+ },
+ "Push a finger into the soil: if it's damp 3 cm down, don't water.": {
+  "de": "Steck einen Finger in die Erde: Ist sie 3 cm tief feucht, nicht gießen.",
+  "es": "Mete un dedo en la tierra: si está húmeda a 3 cm, no riegues.",
+  "fr": "Enfoncez un doigt dans la terre : humide sur 3 cm, n'arrosez pas.",
+  "hi": "मिट्टी में उँगली डालें: 3 सेमी तक नम हो तो पानी न दें।",
+  "it": "Infila un dito nel terriccio: se è umido a 3 cm, non annaffiare.",
+  "ja": "土に指を入れて、3cmの深さが湿っていれば水やりしません。",
+  "pt": "Enfie um dedo na terra: se estiver úmida a 3 cm, não regue.",
+  "zh": "把手指插进土里:3厘米深处是湿的,就不要浇水。"
+ },
+ "Put a paper towel under it.": {
+  "de": "Leg ein Küchentuch darunter.",
+  "es": "Pon una toalla de papel debajo.",
+  "fr": "Placez de l'essuie-tout dessous.",
+  "hi": "नीचे किचन पेपर रखें।",
+  "it": "Metti sotto della carta da cucina.",
+  "ja": "下にキッチンペーパーを敷きます。",
+  "pt": "Coloque papel-toalha por baixo.",
+  "zh": "下面垫厨房纸。"
+ },
+ "Put it back firmly and run the cycle again.": {
+  "de": "Setz es fest wieder ein und starte das Programm erneut.",
+  "es": "Vuelve a colocarlo bien firme y pon el programa otra vez.",
+  "fr": "Remettez-le bien en place et relancez le programme.",
+  "hi": "कसकर वापस लगाएँ और प्रोग्राम फिर चलाएँ।",
+  "it": "Rimettilo ben fisso e avvia di nuovo il programma.",
+  "ja": "しっかり戻して、もう一度コースを始めます。",
+  "pt": "Recoloque bem firme e inicie o ciclo de novo.",
+  "zh": "装回拧紧,重新开始程序。"
+ },
+ "Read from the licence's barcode.": {
+  "de": "Aus dem Barcode des Führerscheins gelesen.",
+  "es": "Leído del código de barras del carné.",
+  "fr": "Lu sur le code-barres du permis.",
+  "hi": "लाइसेंस के बारकोड से पढ़ा गया।",
+  "it": "Letto dal codice a barre della patente.",
+  "ja": "免許証のバーコードから読み取りました。",
+  "pt": "Lido do código de barras da CNH.",
+  "zh": "已从驾照条码读取。"
+ },
+ "Red wine": {
+  "de": "Rotwein",
+  "es": "Vino tinto",
+  "fr": "Vin rouge",
+  "hi": "रेड वाइन",
+  "it": "Vino rosso",
+  "ja": "赤ワイン",
+  "pt": "Vinho tinto",
+  "zh": "红酒"
+ },
+ "Remove the worst leaves.": {
+  "de": "Die schlimmsten Blätter entfernen.",
+  "es": "Quita las hojas más afectadas.",
+  "fr": "Retirez les feuilles les plus touchées.",
+  "hi": "सबसे ज़्यादा प्रभावित पत्ते हटा दें।",
+  "it": "Togli le foglie più colpite.",
+  "ja": "ひどい葉を取り除きます。",
+  "pt": "Tire as folhas mais afetadas.",
+  "zh": "摘掉最严重的叶子。"
+ },
+ "Repeat every few days for 2 weeks.": {
+  "de": "Zwei Wochen lang alle paar Tage wiederholen.",
+  "es": "Repite cada pocos días durante 2 semanas.",
+  "fr": "Recommencez tous les quelques jours pendant deux semaines.",
+  "hi": "दो हफ़्ते तक हर कुछ दिन में दोहराएँ।",
+  "it": "Ripeti ogni pochi giorni per due settimane.",
+  "ja": "2週間、数日おきに繰り返します。",
+  "pt": "Repita a cada poucos dias por duas semanas.",
+  "zh": "两周内每隔几天重复一次。"
+ },
+ "Repot in fresh, dry potting mix with a drainage hole, and water less.": {
+  "de": "In frische, trockene Erde in einem Topf mit Abzugsloch umtopfen und weniger gießen.",
+  "es": "Trasplántala a sustrato nuevo y seco, en una maceta con drenaje, y riega menos.",
+  "fr": "Rempotez dans une terre neuve et sèche, dans un pot percé, et arrosez moins.",
+  "hi": "छेद वाले गमले में नई सूखी मिट्टी में दोबारा लगाएँ और कम पानी दें।",
+  "it": "Rinvasa in terriccio nuovo e asciutto, in un vaso con foro, e annaffia meno.",
+  "ja": "排水穴のある鉢に乾いた新しい土で植え替え、水やりを減らします。",
+  "pt": "Replante em terra nova e seca, num vaso com furo, e regue menos.",
+  "zh": "换到有排水孔的盆里,用新的干土重新种,并少浇水。"
+ },
+ "Restart the router at the wall and give it 3 minutes.": {
+  "de": "Starte den Router an der Steckdose neu und gib ihm 3 Minuten.",
+  "es": "Reinicia el router desde el enchufe y dale 3 minutos.",
+  "fr": "Redémarrez la box à la prise et laissez-lui 3 minutes.",
+  "hi": "प्लग से राउटर रीस्टार्ट करें और 3 मिनट दें।",
+  "it": "Riavvia il router dalla presa e dagli 3 minuti.",
+  "ja": "コンセントでルーターを再起動し、3分待ちます。",
+  "pt": "Reinicie o roteador na tomada e espere 3 minutos.",
+  "zh": "断电重启路由器,等3分钟。"
+ },
+ "Restart the router; it clears most slowdowns.": {
+  "de": "Starte den Router neu; das behebt die meisten Verlangsamungen.",
+  "es": "Reinicia el router; arregla la mayoría de las lentitudes.",
+  "fr": "Redémarrez la box ; cela règle la plupart des lenteurs.",
+  "hi": "राउटर रीस्टार्ट करें; ज़्यादातर धीमापन इससे ठीक हो जाता है।",
+  "it": "Riavvia il router; risolve la maggior parte dei rallentamenti.",
+  "ja": "ルーターを再起動します。遅さの大半はこれで直ります。",
+  "pt": "Reinicie o roteador; isso resolve a maioria das lentidões.",
+  "zh": "重启路由器;大多数变慢都能这样解决。"
+ },
+ "Rinse from the back with cold water.": {
+  "de": "Von der Rückseite mit kaltem Wasser ausspülen.",
+  "es": "Enjuaga por el revés con agua fría.",
+  "fr": "Rincez à l'eau froide par l'envers.",
+  "hi": "उल्टी तरफ़ से ठंडे पानी से धोएँ।",
+  "it": "Sciacqua con acqua fredda dal rovescio.",
+  "ja": "裏側から冷水ですすぎます。",
+  "pt": "Enxágue com água fria pelo avesso.",
+  "zh": "从反面用冷水冲洗。"
+ },
+ "Rinse from the back, then rub with soap or a little hydrogen peroxide on white fabric only.": {
+  "de": "Von hinten ausspülen, dann mit Seife einreiben, oder auf weißem Stoff mit etwas Wasserstoffperoxid.",
+  "es": "Enjuaga por el revés y frota con jabón, o un poco de agua oxigenada solo en tejido blanco.",
+  "fr": "Rincez par l'envers, puis frottez avec du savon, ou un peu d'eau oxygénée sur du blanc.",
+  "hi": "उल्टी तरफ़ से धोएँ, फिर साबुन से मलें, या सफ़ेद कपड़े पर थोड़ा हाइड्रोजन पेरॉक्साइड।",
+  "it": "Sciacqua dal rovescio, poi strofina con sapone, o un po' di acqua ossigenata sul bianco.",
+  "ja": "裏からすすぎ、石けんでこするか、白い布ならオキシドールを少し。",
+  "pt": "Enxágue pelo avesso e esfregue com sabão, ou um pouco de água oxigenada no branco.",
+  "zh": "从反面冲洗,再用肥皂搓,白色衣物可用少量双氧水。"
+ },
+ "Rub in a little liquid detergent and wash cold.": {
+  "de": "Etwas Flüssigwaschmittel einreiben und kalt waschen.",
+  "es": "Frota un poco de detergente líquido y lava en frío.",
+  "fr": "Faites pénétrer un peu de lessive liquide et lavez à froid.",
+  "hi": "थोड़ा लिक्विड डिटर्जेंट मलें और ठंडे पानी में धोएँ।",
+  "it": "Fai penetrare un po' di detersivo liquido e lava a freddo.",
+  "ja": "液体洗剤を少しなじませ、冷水で洗います。",
+  "pt": "Esfregue um pouco de sabão líquido e lave em água fria.",
+  "zh": "揉入少量洗衣液,用冷水洗。"
+ },
+ "Rub in detergent and wash.": {
+  "de": "Waschmittel einreiben und waschen.",
+  "es": "Frota detergente y lava.",
+  "fr": "Faites pénétrer de la lessive et lavez.",
+  "hi": "डिटर्जेंट मलें और धोएँ।",
+  "it": "Fai penetrare il detersivo e lava.",
+  "ja": "洗剤をなじませて洗います。",
+  "pt": "Esfregue sabão e lave.",
+  "zh": "揉入洗衣液后洗涤。"
+ },
+ "Rub in liquid detergent (an enzyme or 'bio' one works best).": {
+  "de": "Flüssigwaschmittel einreiben (am besten ein enzymhaltiges oder Bio-Waschmittel).",
+  "es": "Frota detergente líquido (mejor uno enzimático o 'bio').",
+  "fr": "Faites pénétrer de la lessive liquide (idéalement enzymatique).",
+  "hi": "लिक्विड डिटर्जेंट मलें (एंज़ाइम वाला सबसे अच्छा)।",
+  "it": "Fai penetrare detersivo liquido (meglio se enzimatico o biologico).",
+  "ja": "液体洗剤(酵素入りが理想)をなじませます。",
+  "pt": "Esfregue sabão líquido (de preferência enzimático).",
+  "zh": "揉入洗衣液(最好是含酶的)。"
+ },
+ "Rub in liquid detergent and leave 5 minutes.": {
+  "de": "Flüssigwaschmittel einreiben und 5 Minuten einwirken lassen.",
+  "es": "Frota detergente líquido y déjalo 5 minutos.",
+  "fr": "Faites pénétrer de la lessive liquide et laissez agir 5 minutes.",
+  "hi": "लिक्विड डिटर्जेंट मलें और 5 मिनट छोड़ दें।",
+  "it": "Fai penetrare detersivo liquido e lascia agire 5 minuti.",
+  "ja": "液体洗剤をなじませて5分置きます。",
+  "pt": "Esfregue sabão líquido e deixe agir 5 minutos.",
+  "zh": "揉入洗衣液,放置5分钟。"
+ },
+ "Rub in liquid detergent and wash.": {
+  "de": "Flüssigwaschmittel einreiben und waschen.",
+  "es": "Frota detergente líquido y lava.",
+  "fr": "Faites pénétrer de la lessive liquide et lavez.",
+  "hi": "लिक्विड डिटर्जेंट मलें और धोएँ।",
+  "it": "Fai penetrare detersivo liquido e lava.",
+  "ja": "液体洗剤をなじませて洗います。",
+  "pt": "Esfregue sabão líquido e lave.",
+  "zh": "揉入洗衣液后洗涤。"
+ },
+ "Rub in liquid detergent, leave 10 minutes, wash.": {
+  "de": "Flüssigwaschmittel einreiben, 10 Minuten warten, waschen.",
+  "es": "Frota detergente líquido, déjalo 10 minutos y lava.",
+  "fr": "Faites pénétrer de la lessive liquide, attendez 10 minutes, lavez.",
+  "hi": "लिक्विड डिटर्जेंट मलें, 10 मिनट रुकें, धोएँ।",
+  "it": "Fai penetrare detersivo liquido, aspetta 10 minuti, lava.",
+  "ja": "液体洗剤をなじませ、10分置いて洗います。",
+  "pt": "Esfregue sabão líquido, espere 10 minutos e lave.",
+  "zh": "揉入洗衣液,等10分钟再洗。"
+ },
+ "Rub it in and leave an hour.": {
+  "de": "Einreiben und eine Stunde einwirken lassen.",
+  "es": "Frótala y déjala una hora.",
+  "fr": "Frottez-la dessus et laissez agir une heure.",
+  "hi": "इसे मलें और एक घंटा छोड़ दें।",
+  "it": "Strofinala sopra e lascia agire un'ora.",
+  "ja": "それをすり込み、1時間置きます。",
+  "pt": "Esfregue e deixe agir por uma hora.",
+  "zh": "抹上去搓揉,放置一小时。"
+ },
+ "Run a rinse and spin.": {
+  "de": "Starte Spülen und Schleudern.",
+  "es": "Pon un aclarado y centrifugado.",
+  "fr": "Lancez rinçage et essorage.",
+  "hi": "रिंस और स्पिन चलाएँ।",
+  "it": "Avvia risciacquo e centrifuga.",
+  "ja": "すすぎと脱水を回します。",
+  "pt": "Rode enxágue e centrifugação.",
+  "zh": "运行漂洗加脱水。"
+ },
+ "Run a rinse with no detergent to clear the foam.": {
+  "de": "Starte einen Spülgang ohne Waschmittel, um den Schaum zu entfernen.",
+  "es": "Pon un aclarado sin detergente para quitar la espuma.",
+  "fr": "Lancez un rinçage sans lessive pour enlever la mousse.",
+  "hi": "झाग हटाने के लिए बिना डिटर्जेंट रिंस चलाएँ।",
+  "it": "Avvia un risciacquo senza detersivo per togliere la schiuma.",
+  "ja": "泡を消すため、洗剤なしですすぎを回します。",
+  "pt": "Rode um enxágue sem sabão para tirar a espuma.",
+  "zh": "不加洗衣液漂洗一次,去掉泡沫。"
+ },
+ "Run the cycle again.": {
+  "de": "Starte das Programm noch einmal.",
+  "es": "Vuelve a poner el programa.",
+  "fr": "Relancez le programme.",
+  "hi": "प्रोग्राम फिर से चलाएँ।",
+  "it": "Avvia di nuovo il programma.",
+  "ja": "もう一度コースを始めます。",
+  "pt": "Inicie o ciclo de novo.",
+  "zh": "重新开始程序。"
+ },
+ "Run the spin again.": {
+  "de": "Starte das Schleudern noch einmal.",
+  "es": "Vuelve a poner el centrifugado.",
+  "fr": "Relancez l'essorage.",
+  "hi": "स्पिन फिर से चलाएँ।",
+  "it": "Avvia di nuovo la centrifuga.",
+  "ja": "もう一度脱水します。",
+  "pt": "Rode a centrifugação de novo.",
+  "zh": "重新脱水。"
+ },
+ "Samsung 4C / 4E: no water coming in": {
+  "de": "Samsung 4C / 4E: Es kommt kein Wasser",
+  "es": "Samsung 4C / 4E: no entra agua",
+  "fr": "Samsung 4C / 4E : l'eau n'arrive pas",
+  "hi": "Samsung 4C / 4E: पानी नहीं आ रहा",
+  "it": "Samsung 4C / 4E: non entra acqua",
+  "ja": "Samsung 4C / 4E:給水されない",
+  "pt": "Samsung 4C / 4E: não entra água",
+  "zh": "Samsung 4C / 4E:不进水"
+ },
+ "Samsung 5C / 5E / nd: not draining": {
+  "de": "Samsung 5C / 5E / nd: Pumpt nicht ab",
+  "es": "Samsung 5C / 5E / nd: no desagua",
+  "fr": "Samsung 5C / 5E / nd : ne vidange pas",
+  "hi": "Samsung 5C / 5E / nd: पानी नहीं निकल रहा",
+  "it": "Samsung 5C / 5E / nd: non scarica",
+  "ja": "Samsung 5C / 5E / nd:排水しない",
+  "pt": "Samsung 5C / 5E / nd: não drena",
+  "zh": "Samsung 5C / 5E / nd:不排水"
+ },
+ "Samsung LE / LC: water leak": {
+  "de": "Samsung LE / LC: Wasserleck",
+  "es": "Samsung LE / LC: fuga de agua",
+  "fr": "Samsung LE / LC : fuite d'eau",
+  "hi": "Samsung LE / LC: पानी का रिसाव",
+  "it": "Samsung LE / LC: perdita d'acqua",
+  "ja": "Samsung LE / LC:水漏れ",
+  "pt": "Samsung LE / LC: vazamento de água",
+  "zh": "Samsung LE / LC:漏水"
+ },
+ "Samsung Sud: too many suds": {
+  "de": "Samsung Sud: zu viel Schaum",
+  "es": "Samsung Sud: demasiada espuma",
+  "fr": "Samsung Sud : trop de mousse",
+  "hi": "Samsung Sud: बहुत ज़्यादा झाग",
+  "it": "Samsung Sud: troppa schiuma",
+  "ja": "Samsung Sud:泡が多すぎる",
+  "pt": "Samsung Sud: espuma demais",
+  "zh": "Samsung Sud:泡沫过多"
+ },
+ "Samsung UE / Ub: load is unbalanced": {
+  "de": "Samsung UE / Ub: Unwucht",
+  "es": "Samsung UE / Ub: carga desequilibrada",
+  "fr": "Samsung UE / Ub : déséquilibre",
+  "hi": "Samsung UE / Ub: असंतुलित लोड",
+  "it": "Samsung UE / Ub: carico sbilanciato",
+  "ja": "Samsung UE / Ub:片寄り",
+  "pt": "Samsung UE / Ub: carga desequilibrada",
+  "zh": "Samsung UE / Ub:负载不平衡"
+ },
+ "Samsung dC / dE: door isn't locked": {
+  "de": "Samsung dC / dE: Tür nicht verriegelt",
+  "es": "Samsung dC / dE: la puerta no está bloqueada",
+  "fr": "Samsung dC / dE : porte non verrouillée",
+  "hi": "Samsung dC / dE: दरवाज़ा लॉक नहीं",
+  "it": "Samsung dC / dE: oblò non bloccato",
+  "ja": "Samsung dC / dE:ドアがロックされない",
+  "pt": "Samsung dC / dE: porta não travada",
+  "zh": "Samsung dC / dE:门未锁上"
+ },
+ "Scan licence (back)": {
+  "de": "Führerschein scannen (Rückseite)",
+  "es": "Escanear carné (reverso)",
+  "fr": "Scanner le permis (verso)",
+  "hi": "लाइसेंस स्कैन करें (पीछे)",
+  "it": "Scansiona patente (retro)",
+  "ja": "免許証をスキャン（裏）",
+  "pt": "Escanear CNH (verso)",
+  "zh": "扫描驾照（背面）"
+ },
+ "Scrape off the excess with a spoon.": {
+  "de": "Den Überschuss mit einem Löffel abkratzen.",
+  "es": "Retira el exceso con una cuchara.",
+  "fr": "Raclez l'excédent avec une cuillère.",
+  "hi": "चम्मच से अतिरिक्त खुरच दें।",
+  "it": "Togli l'eccesso con un cucchiaio.",
+  "ja": "スプーンで余分をこそげ取ります。",
+  "pt": "Raspe o excesso com uma colher.",
+  "zh": "用勺子刮掉多余的部分。"
+ },
+ "Search for more": {
+  "de": "Mehr suchen",
+  "es": "Buscar más",
+  "fr": "Chercher plus",
+  "hi": "और खोजें",
+  "it": "Cerca altro",
+  "ja": "さらに検索",
+  "pt": "Pesquisar mais",
+  "zh": "搜索更多"
+ },
+ "Search the maker's fix": {
+  "de": "Lösung des Herstellers suchen",
+  "es": "Buscar la solución del fabricante",
+  "fr": "Chercher la solution du fabricant",
+  "hi": "निर्माता का समाधान खोजें",
+  "it": "Cerca la soluzione del produttore",
+  "ja": "メーカーの対処法を検索",
+  "pt": "Pesquisar a solução do fabricante",
+  "zh": "搜索厂家的解决方法"
+ },
+ "Seat belt": {
+  "de": "Sicherheitsgurt",
+  "es": "Cinturón de seguridad",
+  "fr": "Ceinture de sécurité",
+  "hi": "सीट बेल्ट",
+  "it": "Cintura di sicurezza",
+  "ja": "シートベルト",
+  "pt": "Cinto de segurança",
+  "zh": "安全带"
+ },
+ "Send the report": {
+  "de": "Bericht senden",
+  "es": "Enviar el informe",
+  "fr": "Envoyer le rapport",
+  "hi": "रिपोर्ट भेजें",
+  "it": "Invia il rapporto",
+  "ja": "報告書を送る",
+  "pt": "Enviar o relatório",
+  "zh": "发送报告"
+ },
+ "Service due (spanner)": {
+  "de": "Service fällig (Schraubenschlüssel)",
+  "es": "Revisión pendiente (llave inglesa)",
+  "fr": "Entretien à faire (clé)",
+  "hi": "सर्विस बाकी (रिंच)",
+  "it": "Tagliando in scadenza (chiave inglese)",
+  "ja": "点検時期(スパナ)",
+  "pt": "Revisão vencendo (chave inglesa)",
+  "zh": "保养到期(扳手)"
+ },
+ "Slow down and avoid hard acceleration.": {
+  "de": "Fahr langsamer und gib nicht stark Gas.",
+  "es": "Reduce la velocidad y evita acelerar fuerte.",
+  "fr": "Ralentissez et évitez d'accélérer fort.",
+  "hi": "धीमे चलें और ज़ोर से एक्सीलरेट न करें।",
+  "it": "Rallenta ed evita di accelerare forte.",
+  "ja": "速度を落とし、強くアクセルを踏まないでください。",
+  "pt": "Diminua a velocidade e evite acelerar forte.",
+  "zh": "减速,避免猛踩油门。"
+ },
+ "Someone is hurt": {
+  "de": "Jemand ist verletzt",
+  "es": "Hay heridos",
+  "fr": "Quelqu'un est blessé",
+  "hi": "कोई घायल है",
+  "it": "Qualcuno è ferito",
+  "ja": "けが人がいる",
+  "pt": "Alguém se feriu",
+  "zh": "有人受伤"
+ },
+ "Someone isn't buckled in, or a bag on a seat is being read as a person.": {
+  "de": "Jemand ist nicht angeschnallt, oder eine Tasche auf dem Sitz wird als Person erkannt.",
+  "es": "Alguien no lleva el cinturón, o una bolsa en un asiento se detecta como persona.",
+  "fr": "Quelqu'un n'est pas attaché, ou un sac sur le siège est pris pour une personne.",
+  "hi": "किसी ने बेल्ट नहीं लगाई, या सीट पर रखे बैग को व्यक्ति समझा जा रहा है।",
+  "it": "Qualcuno non ha la cintura, oppure una borsa sul sedile viene presa per una persona.",
+  "ja": "誰かがシートベルトをしていないか、座席の荷物を人と判断しています。",
+  "pt": "Alguém está sem cinto, ou uma bolsa no banco está sendo lida como pessoa.",
+  "zh": "有人没系安全带,或者座椅上的包被识别成了人。"
+ },
+ "Something else": {
+  "de": "Etwas anderes",
+  "es": "Otra cosa",
+  "fr": "Autre chose",
+  "hi": "कुछ और",
+  "it": "Altro",
+  "ja": "そのほか",
+  "pt": "Outra coisa",
+  "zh": "其他"
+ },
+ "Sort it out soon": {
+  "de": "Bald erledigen",
+  "es": "Resuélvelo pronto",
+  "fr": "À régler bientôt",
+  "hi": "जल्द ठीक करें",
+  "it": "Da sistemare presto",
+  "ja": "早めに対処",
+  "pt": "Resolva logo",
+  "zh": "尽快处理"
+ },
+ "Spray with 1 teaspoon of baking soda and a drop of washing-up liquid in 1 litre of water, weekly.": {
+  "de": "Wöchentlich mit 1 Teelöffel Natron und einem Tropfen Spülmittel auf 1 Liter Wasser besprühen.",
+  "es": "Pulveriza cada semana 1 cucharadita de bicarbonato y una gota de lavavajillas en 1 litro de agua.",
+  "fr": "Vaporisez chaque semaine 1 cuillère à café de bicarbonate et une goutte de liquide vaisselle dans 1 litre d'eau.",
+  "hi": "हर हफ़्ते 1 लीटर पानी में 1 चम्मच बेकिंग सोडा और एक बूँद बर्तन साबुन मिलाकर छिड़कें।",
+  "it": "Spruzza ogni settimana 1 cucchiaino di bicarbonato e una goccia di detersivo per piatti in 1 litro d'acqua.",
+  "ja": "水1リットルに重曹小さじ1と台所用洗剤1滴を混ぜ、週1回スプレーします。",
+  "pt": "Borrife toda semana 1 colher de chá de bicarbonato e uma gota de detergente em 1 litro de água.",
+  "zh": "每周喷一次:1升水加1茶匙小苏打和一滴洗洁精。"
+ },
+ "Sprinkle baking soda or cornflour, leave 15 minutes, brush off.": {
+  "de": "Natron oder Speisestärke darüberstreuen, 15 Minuten warten, abbürsten.",
+  "es": "Espolvorea bicarbonato o maicena, déjalo 15 minutos y cepilla.",
+  "fr": "Saupoudrez de bicarbonate ou de fécule, attendez 15 minutes, brossez.",
+  "hi": "बेकिंग सोडा या कॉर्नस्टार्च छिड़कें, 15 मिनट रुकें, झाड़ दें।",
+  "it": "Cospargi di bicarbonato o amido di mais, aspetta 15 minuti, spazzola via.",
+  "ja": "重曹かコーンスターチを振って15分置き、払い落とします。",
+  "pt": "Polvilhe bicarbonato ou amido de milho, espere 15 minutos e escove.",
+  "zh": "撒上小苏打或玉米淀粉,等15分钟后刷掉。"
+ },
+ "Square with a circle": {
+  "de": "Quadrat mit Kreis",
+  "es": "Cuadrado con un círculo",
+  "fr": "Carré avec un cercle",
+  "hi": "गोले वाला चौकोर",
+  "it": "Quadrato con un cerchio",
+  "ja": "丸の入った四角",
+  "pt": "Quadrado com um círculo",
+  "zh": "方框里有圆圈"
+ },
+ "Square with lines, no circle": {
+  "de": "Quadrat mit Strichen, ohne Kreis",
+  "es": "Cuadrado con líneas, sin círculo",
+  "fr": "Carré avec des traits, sans cercle",
+  "hi": "रेखाओं वाला चौकोर, बिना गोले",
+  "it": "Quadrato con linee, senza cerchio",
+  "ja": "線のある四角(丸なし)",
+  "pt": "Quadrado com linhas, sem círculo",
+  "zh": "方框里有线、没有圆圈"
+ },
+ "Stay calm and stick to the facts; don't argue about whose fault it was.": {
+  "de": "Bleib ruhig und halte dich an die Fakten; streite nicht über die Schuld.",
+  "es": "Mantén la calma y cíñete a los hechos; no discutas de quién fue la culpa.",
+  "fr": "Reste calme et tiens-t'en aux faits ; ne discute pas de la faute.",
+  "hi": "शांत रहें और तथ्यों पर टिके रहें; गलती किसकी थी इस पर बहस न करें।",
+  "it": "Resta calmo e attieniti ai fatti; non discutere di chi è la colpa.",
+  "ja": "落ち着いて事実だけを。どちらが悪いかは言い争わない。",
+  "pt": "Mantenha a calma e fique nos fatos; não discuta de quem foi a culpa.",
+  "zh": "保持冷静，只讲事实；不要争论谁的责任。"
+ },
+ "Steady: check it hasn't been switched off by a button; otherwise have it checked.": {
+  "de": "Dauerhaft: Prüfe, ob sie per Taste ausgeschaltet wurde; sonst lass es prüfen.",
+  "es": "Fija: comprueba que no se haya desactivado con un botón; si no, haz que lo revisen.",
+  "fr": "Fixe : vérifiez s'il a été désactivé par un bouton ; sinon, faites-le contrôler.",
+  "hi": "लगातार: देखें कि बटन से बंद तो नहीं किया; नहीं तो जँचवाएँ।",
+  "it": "Fissa: controlla se è stato spento con un tasto; altrimenti fallo controllare.",
+  "ja": "点灯:ボタンでオフにしていないか確認し、そうでなければ点検を。",
+  "pt": "Fixa: veja se foi desligado por um botão; senão, leve para verificar.",
+  "zh": "常亮:看看是否被按钮关掉了;否则去检查。"
+ },
+ "Sticky leaves or tiny bugs": {
+  "de": "Klebrige Blätter oder kleine Tiere",
+  "es": "Hojas pegajosas o bichitos",
+  "fr": "Feuilles collantes ou petites bêtes",
+  "hi": "चिपचिपे पत्ते या छोटे कीड़े",
+  "it": "Foglie appiccicose o piccoli insetti",
+  "ja": "葉がベタつく・小さな虫",
+  "pt": "Folhas grudentas ou bichinhos",
+  "zh": "叶子发黏或有小虫"
+ },
+ "Still blinking red: hold the reset pin for 10 seconds (this wipes its settings), or call your provider.": {
+  "de": "Blinkt immer noch rot? Halte den Reset-Knopf 10 Sekunden (löscht die Einstellungen) oder ruf deinen Anbieter an.",
+  "es": "¿Sigue parpadeando en rojo? Mantén pulsado el botón de reset 10 segundos (borra sus ajustes) o llama a tu proveedor.",
+  "fr": "Toujours rouge clignotant ? Maintenez le bouton reset 10 secondes (efface les réglages) ou appelez votre fournisseur.",
+  "hi": "अब भी लाल टिमटिमा रहा है? रीसेट बटन 10 सेकंड दबाएँ (सेटिंग मिट जाएँगी) या प्रोवाइडर को फ़ोन करें।",
+  "it": "Ancora rosso lampeggiante? Tieni premuto il tasto reset 10 secondi (cancella le impostazioni) o chiama l'operatore.",
+  "ja": "まだ赤く点滅するなら、リセットボタンを10秒押す(設定が消えます)か、プロバイダーに電話を。",
+  "pt": "Ainda piscando vermelho? Segure o botão reset por 10 segundos (apaga as configurações) ou ligue para a operadora.",
+  "zh": "还是红灯闪?按住复位键10秒(会清除设置),或打电话给运营商。"
+ },
+ "Still red after 10 minutes? Call your provider with the light colours to hand.": {
+  "de": "Nach 10 Minuten immer noch rot? Ruf deinen Anbieter an und halte die Leuchtfarben bereit.",
+  "es": "¿Sigue en rojo tras 10 minutos? Llama a tu proveedor con los colores de las luces a mano.",
+  "fr": "Toujours rouge après 10 minutes ? Appelez votre fournisseur avec les couleurs des voyants.",
+  "hi": "10 मिनट बाद भी लाल? प्रोवाइडर को फ़ोन करें और लाइटों के रंग बताएँ।",
+  "it": "Ancora rosso dopo 10 minuti? Chiama l'operatore e tieni pronti i colori delle spie.",
+  "ja": "10分たっても赤なら、ランプの色を伝えてプロバイダーに電話を。",
+  "pt": "Ainda vermelho depois de 10 minutos? Ligue para a operadora com as cores das luzes em mãos.",
+  "zh": "10分钟后还是红灯?打电话给运营商,并告诉他们指示灯颜色。"
+ },
+ "Stop driving as soon as it's safe.": {
+  "de": "Hör auf zu fahren, sobald es sicher ist.",
+  "es": "Deja de conducir en cuanto sea seguro.",
+  "fr": "Arrêtez de rouler dès que c'est sûr.",
+  "hi": "सुरक्षित होते ही गाड़ी रोक दें।",
+  "it": "Smetti di guidare appena è sicuro.",
+  "ja": "安全になったらすぐ運転をやめます。",
+  "pt": "Pare de dirigir assim que for seguro.",
+  "zh": "一旦安全就停止驾驶。"
+ },
+ "Stop safely now": {
+  "de": "Jetzt sicher anhalten",
+  "es": "Detente con seguridad ya",
+  "fr": "Arrête-toi en sécurité maintenant",
+  "hi": "अभी सुरक्षित रूप से रुकें",
+  "it": "Fermati subito in sicurezza",
+  "ja": "今すぐ安全に停止",
+  "pt": "Pare com segurança agora",
+  "zh": "立即安全停车"
+ },
+ "Take out the filter at the bottom of the tub and rinse it.": {
+  "de": "Nimm das Sieb unten im Spülraum heraus und spül es aus.",
+  "es": "Saca el filtro del fondo de la cuba y enjuágalo.",
+  "fr": "Retirez le filtre au fond de la cuve et rincez-le.",
+  "hi": "अंदर नीचे का फ़िल्टर निकालें और धो लें।",
+  "it": "Estrai il filtro sul fondo della vasca e sciacqualo.",
+  "ja": "庫内の底のフィルターを外して洗います。",
+  "pt": "Tire o filtro do fundo e enxágue.",
+  "zh": "取出内胆底部的过滤器并冲洗。"
+ },
+ "That code isn't in Tenzy's list yet. The maker's page has every code:": {
+  "de": "Dieser Code ist noch nicht in Tenzys Liste. Die Seite des Herstellers hat alle Codes:",
+  "es": "Ese código aún no está en la lista de Tenzy. La página del fabricante tiene todos:",
+  "fr": "Ce code n'est pas encore dans la liste de Tenzy. La page du fabricant les a tous :",
+  "hi": "यह कोड अभी Tenzy की सूची में नहीं है। निर्माता के पेज पर सभी कोड हैं:",
+  "it": "Questo codice non è ancora nell'elenco di Tenzy. La pagina del produttore li ha tutti:",
+  "ja": "このコードはまだTenzyのリストにありません。メーカーのページに全コードがあります：",
+  "pt": "Esse código ainda não está na lista do Tenzy. A página do fabricante tem todos:",
+  "zh": "这个代码还不在 Tenzy 的列表里。厂家页面有全部代码："
+ },
+ "The airbag system has a fault and may not go off in a crash.": {
+  "de": "Das Airbag-System hat einen Fehler und löst bei einem Unfall vielleicht nicht aus.",
+  "es": "El sistema de airbag tiene un fallo y puede no activarse en un choque.",
+  "fr": "Le système d'airbag a un défaut et pourrait ne pas se déclencher en cas d'accident.",
+  "hi": "एयरबैग सिस्टम में खराबी है और हादसे में शायद न खुले।",
+  "it": "L'impianto airbag ha un guasto e potrebbe non aprirsi in un incidente.",
+  "ja": "エアバッグに異常があり、事故の際に開かないかもしれません。",
+  "pt": "O sistema de airbag tem um defeito e pode não abrir num acidente.",
+  "zh": "安全气囊系统有故障,事故时可能不会弹出。"
+ },
+ "The anti-lock brakes are off. Your normal brakes still work, but wheels can lock in a hard stop.": {
+  "de": "Das ABS ist aus. Die normalen Bremsen funktionieren, aber die Räder können bei einer Vollbremsung blockieren.",
+  "es": "El ABS está desactivado. Los frenos normales funcionan, pero las ruedas pueden bloquearse en una frenada fuerte.",
+  "fr": "L'ABS est désactivé. Les freins normaux marchent, mais les roues peuvent se bloquer en freinage d'urgence.",
+  "hi": "ABS बंद है। सामान्य ब्रेक काम करते हैं, पर अचानक ब्रेक में पहिए लॉक हो सकते हैं।",
+  "it": "L'ABS è spento. I freni normali funzionano, ma le ruote possono bloccarsi in una frenata d'emergenza.",
+  "ja": "ABSがオフです。通常のブレーキは効きますが、急ブレーキで車輪がロックすることがあります。",
+  "pt": "O ABS está desligado. Os freios normais funcionam, mas as rodas podem travar numa frenagem de emergência.",
+  "zh": "ABS已关闭。普通刹车能用,但紧急刹车时车轮可能抱死。"
+ },
+ "The car is due its routine service.": {
+  "de": "Das Auto ist fällig für die Inspektion.",
+  "es": "Al coche le toca la revisión periódica.",
+  "fr": "La voiture doit passer en révision.",
+  "hi": "गाड़ी की सर्विस का समय हो गया है।",
+  "it": "L'auto deve fare il tagliando.",
+  "ja": "定期点検の時期です。",
+  "pt": "O carro precisa fazer a revisão.",
+  "zh": "车子该保养了。"
+ },
+ "The car isn't charging its battery. It will run until the battery is flat, then stop.": {
+  "de": "Das Auto lädt die Batterie nicht. Es fährt, bis die Batterie leer ist, dann bleibt es stehen.",
+  "es": "El coche no está cargando la batería. Funcionará hasta que se agote y luego se parará.",
+  "fr": "La voiture ne recharge pas la batterie. Elle roulera jusqu'à ce que la batterie soit vide, puis s'arrêtera.",
+  "hi": "गाड़ी बैटरी चार्ज नहीं कर रही। बैटरी खत्म होने तक चलेगी, फिर रुक जाएगी।",
+  "it": "L'auto non ricarica la batteria. Andrà finché la batteria si scarica, poi si fermerà.",
+  "ja": "バッテリーが充電されていません。バッテリーが切れるまでは走りますが、その後止まります。",
+  "pt": "O carro não está carregando a bateria. Vai andar até a bateria acabar e então parar.",
+  "zh": "车子没有给电瓶充电。它会一直开到电瓶没电,然后停下。"
+ },
+ "The car may not restart once it's off. Have the alternator and belt checked.": {
+  "de": "Nach dem Abstellen springt er vielleicht nicht mehr an. Lass Lichtmaschine und Riemen prüfen.",
+  "es": "Puede que no arranque una vez apagado. Haz revisar el alternador y la correa.",
+  "fr": "Une fois coupé, il risque de ne pas redémarrer. Faites contrôler l'alternateur et la courroie.",
+  "hi": "बंद करने के बाद शायद दोबारा स्टार्ट न हो। अल्टरनेटर और बेल्ट जँचवाएँ।",
+  "it": "Una volta spento potrebbe non ripartire. Fai controllare alternatore e cinghia.",
+  "ja": "一度切ると再始動しないかもしれません。オルタネーターとベルトを点検してもらいましょう。",
+  "pt": "Depois de desligado, pode não pegar de novo. Verifique o alternador e a correia.",
+  "zh": "熄火后可能打不着火。请检查发电机和皮带。"
+ },
+ "The connection works, but something is slowing it down.": {
+  "de": "Die Verbindung steht, aber etwas bremst sie.",
+  "es": "La conexión funciona, pero algo la está frenando.",
+  "fr": "La connexion fonctionne, mais quelque chose la ralentit.",
+  "hi": "कनेक्शन चल रहा है, पर कुछ उसे धीमा कर रहा है।",
+  "it": "La connessione c'è, ma qualcosa la rallenta.",
+  "ja": "接続はできていますが、何かが遅くしています。",
+  "pt": "A conexão funciona, mas algo está deixando lenta.",
+  "zh": "网络是通的,但有东西拖慢了它。"
+ },
+ "The door isn't shut or the lock can't latch.": {
+  "de": "Die Tür ist nicht zu oder das Schloss rastet nicht ein.",
+  "es": "La puerta no está cerrada o el cierre no engancha.",
+  "fr": "La porte n'est pas fermée ou le verrou ne s'enclenche pas.",
+  "hi": "दरवाज़ा बंद नहीं है या लॉक नहीं लग रहा।",
+  "it": "L'oblò non è chiuso o la serratura non scatta.",
+  "ja": "ドアが閉まっていないか、ロックがかかりません。",
+  "pt": "A porta não está fechada ou a trava não encaixa.",
+  "zh": "门没关好或门锁扣不上。"
+ },
+ "The engine is overheating.": {
+  "de": "Der Motor überhitzt.",
+  "es": "El motor se está sobrecalentando.",
+  "fr": "Le moteur surchauffe.",
+  "hi": "इंजन ज़्यादा गरम हो रहा है।",
+  "it": "Il motore si sta surriscaldando.",
+  "ja": "エンジンがオーバーヒートしています。",
+  "pt": "O motor está superaquecendo.",
+  "zh": "发动机过热。"
+ },
+ "The engine isn't getting enough oil pressure. Driving on can wreck the engine within minutes.": {
+  "de": "Der Motor hat zu wenig Öldruck. Weiterfahren kann den Motor in Minuten zerstören.",
+  "es": "El motor no tiene suficiente presión de aceite. Seguir conduciendo puede destrozar el motor en minutos.",
+  "fr": "Le moteur manque de pression d'huile. Continuer à rouler peut le détruire en quelques minutes.",
+  "hi": "इंजन में तेल का दबाव कम है। चलाते रहने से इंजन कुछ ही मिनटों में खराब हो सकता है।",
+  "it": "Il motore ha poca pressione dell'olio. Continuare a guidare può distruggerlo in pochi minuti.",
+  "ja": "エンジンの油圧が足りません。走り続けると数分でエンジンが壊れることがあります。",
+  "pt": "O motor está com pouca pressão de óleo. Continuar dirigindo pode destruí-lo em minutos.",
+  "zh": "发动机机油压力过低。继续开车可能在几分钟内毁掉发动机。"
+ },
+ "The engine or emissions system found a fault. Often minor, like a loose fuel cap.": {
+  "de": "Motor oder Abgassystem haben einen Fehler gefunden. Oft harmlos, z. B. ein lockerer Tankdeckel.",
+  "es": "El motor o el sistema de emisiones detectó un fallo. A menudo es menor, como el tapón del depósito flojo.",
+  "fr": "Le moteur ou l'échappement a détecté un défaut. Souvent mineur, comme un bouchon de réservoir mal fermé.",
+  "hi": "इंजन या एग्ज़ॉस्ट ने कोई खराबी पकड़ी है। अक्सर छोटी बात होती है, जैसे ढीला फ़्यूल कैप।",
+  "it": "Il motore o lo scarico hanno rilevato un guasto. Spesso è poca cosa, come il tappo del serbatoio allentato.",
+  "ja": "エンジンか排気系が異常を検知しました。給油キャップの緩みなど軽いことも多いです。",
+  "pt": "O motor ou o escapamento detectou uma falha. Muitas vezes é algo pequeno, como a tampa do tanque solta.",
+  "zh": "发动机或排气系统检测到故障。常常是小问题,比如油箱盖没拧紧。"
+ },
+ "The exhaust filter is getting blocked with soot, usually from short trips.": {
+  "de": "Der Abgasfilter setzt sich mit Ruß zu, meist durch Kurzstrecken.",
+  "es": "El filtro del escape se está obstruyendo con hollín, normalmente por trayectos cortos.",
+  "fr": "Le filtre d'échappement se bouche de suie, souvent à cause de trajets courts.",
+  "hi": "एग्ज़ॉस्ट फ़िल्टर कालिख से भर रहा है, आमतौर पर छोटे सफ़रों से।",
+  "it": "Il filtro di scarico si sta intasando di fuliggine, di solito per tragitti brevi.",
+  "ja": "排気フィルターにすすがたまっています。短距離運転が多いと起きがちです。",
+  "pt": "O filtro do escapamento está entupindo de fuligem, geralmente por trajetos curtos.",
+  "zh": "排气过滤器被积碳堵塞,通常是因为短途行驶多。"
+ },
+ "The filter at the bottom of the tub is clogged.": {
+  "de": "Das Sieb unten im Spülraum ist verstopft.",
+  "es": "El filtro del fondo de la cuba está atascado.",
+  "fr": "Le filtre au fond de la cuve est bouché.",
+  "hi": "अंदर नीचे का फ़िल्टर बंद हो गया है।",
+  "it": "Il filtro sul fondo della vasca è intasato.",
+  "ja": "庫内の底のフィルターが詰まっています。",
+  "pt": "O filtro no fundo está entupido.",
+  "zh": "内胆底部的过滤器堵了。"
+ },
+ "The leak sensor in the base found water, so it stopped.": {
+  "de": "Der Lecksensor in der Bodenwanne hat Wasser gefunden, deshalb hat er gestoppt.",
+  "es": "El sensor de fugas de la base encontró agua y por eso se paró.",
+  "fr": "Le capteur de fuite du socle a trouvé de l'eau, d'où l'arrêt.",
+  "hi": "बेस के लीक सेंसर को पानी मिला, इसलिए यह रुक गया।",
+  "it": "Il sensore di perdite nella base ha trovato acqua, quindi si è fermata.",
+  "ja": "底の漏水センサーが水を見つけたので止まりました。",
+  "pt": "O sensor de vazamento na base encontrou água, por isso parou.",
+  "zh": "底座的漏水传感器检测到水,所以停机。"
+ },
+ "The load is lopsided, so it won't spin fast.": {
+  "de": "Die Wäsche liegt ungleich, deshalb schleudert sie nicht schnell.",
+  "es": "La carga está descompensada, así que no centrifuga a tope.",
+  "fr": "Le linge est mal réparti, donc elle n'essore pas vite.",
+  "hi": "कपड़े एक तरफ़ इकट्ठे हैं, इसलिए तेज़ स्पिन नहीं हो रहा।",
+  "it": "Il bucato è distribuito male, quindi non centrifuga veloce.",
+  "ja": "洗濯物が片寄っていて、速く脱水できません。",
+  "pt": "A roupa está mal distribuída, por isso não centrifuga rápido.",
+  "zh": "衣物分布不均,所以无法高速脱水。"
+ },
+ "The machine detected water where it shouldn't be.": {
+  "de": "Die Maschine hat Wasser erkannt, wo keines sein sollte.",
+  "es": "La máquina detectó agua donde no debería haberla.",
+  "fr": "La machine a détecté de l'eau là où il ne devrait pas y en avoir.",
+  "hi": "मशीन को वहाँ पानी मिला जहाँ नहीं होना चाहिए।",
+  "it": "La lavatrice ha rilevato acqua dove non dovrebbe esserci.",
+  "ja": "洗濯機が、あるはずのない場所で水を検知しました。",
+  "pt": "A máquina detectou água onde não deveria ter.",
+  "zh": "洗衣机在不该有水的地方检测到了水。"
+ },
+ "The other driver": {
+  "de": "Der andere Fahrer",
+  "es": "El otro conductor",
+  "fr": "L'autre conducteur",
+  "hi": "दूसरा ड्राइवर",
+  "it": "L'altro conducente",
+  "ja": "相手の運転手",
+  "pt": "O outro motorista",
+  "zh": "对方司机"
+ },
+ "The parking brake is on, or the brake fluid is low or the brakes have a fault.": {
+  "de": "Die Handbremse ist angezogen, die Bremsflüssigkeit ist niedrig oder die Bremsen haben einen Fehler.",
+  "es": "El freno de mano está puesto, o falta líquido de frenos, o los frenos tienen una avería.",
+  "fr": "Le frein à main est serré, le liquide de frein est bas ou les freins ont un défaut.",
+  "hi": "हैंडब्रेक लगा है, ब्रेक फ़्लूइड कम है, या ब्रेक में खराबी है।",
+  "it": "Il freno a mano è tirato, il liquido freni è basso o i freni hanno un guasto.",
+  "ja": "サイドブレーキがかかっている、ブレーキ液が少ない、またはブレーキに故障があります。",
+  "pt": "O freio de mão está puxado, o fluido de freio está baixo ou os freios têm um defeito.",
+  "zh": "手刹拉着、刹车油偏低,或刹车有故障。"
+ },
+ "The roots may be rotting from too much water.": {
+  "de": "Die Wurzeln faulen vielleicht von zu viel Wasser.",
+  "es": "Puede que las raíces se estén pudriendo por exceso de agua.",
+  "fr": "Les racines pourrissent peut-être à cause de trop d'eau.",
+  "hi": "ज़्यादा पानी से जड़ें सड़ रही हो सकती हैं।",
+  "it": "Le radici potrebbero marcire per troppa acqua.",
+  "ja": "水のやりすぎで根が腐っているかもしれません。",
+  "pt": "As raízes podem estar apodrecendo por excesso de água.",
+  "zh": "可能是浇水太多导致烂根。"
+ },
+ "The router can't reach your provider. The problem is the line or the provider, not your phone.": {
+  "de": "Der Router erreicht deinen Anbieter nicht. Das Problem ist die Leitung oder der Anbieter, nicht dein Handy.",
+  "es": "El router no llega a tu proveedor. El problema es la línea o el proveedor, no tu teléfono.",
+  "fr": "La box n'atteint pas votre fournisseur. Le problème vient de la ligne ou du fournisseur, pas de votre téléphone.",
+  "hi": "राउटर आपके प्रोवाइडर तक नहीं पहुँच रहा। दिक्कत लाइन या प्रोवाइडर में है, आपके फ़ोन में नहीं।",
+  "it": "Il router non raggiunge il tuo operatore. Il problema è la linea o l'operatore, non il telefono.",
+  "ja": "ルーターがプロバイダーにつながっていません。原因は回線かプロバイダーで、スマホではありません。",
+  "pt": "O roteador não alcança sua operadora. O problema é a linha ou a operadora, não o seu celular.",
+  "zh": "路由器连不上运营商。问题在线路或运营商,不在你的手机。"
+ },
+ "The router is starting up, updating, or has a fault.": {
+  "de": "Der Router startet, aktualisiert sich oder hat einen Fehler.",
+  "es": "El router está arrancando, actualizándose o tiene una avería.",
+  "fr": "La box démarre, se met à jour ou a un défaut.",
+  "hi": "राउटर चालू हो रहा है, अपडेट हो रहा है या खराब है।",
+  "it": "Il router si sta avviando, aggiornando o ha un guasto.",
+  "ja": "ルーターが起動中、更新中、または故障しています。",
+  "pt": "O roteador está iniciando, atualizando ou com defeito.",
+  "zh": "路由器正在启动、更新或有故障。"
+ },
+ "The router's Wi‑Fi radio is off or the router is still starting.": {
+  "de": "Das WLAN des Routers ist aus oder der Router startet noch.",
+  "es": "La radio Wi‑Fi del router está apagada o el router aún está arrancando.",
+  "fr": "Le Wi‑Fi de la box est coupé ou elle démarre encore.",
+  "hi": "राउटर का Wi‑Fi बंद है या वह अभी चालू हो रहा है।",
+  "it": "Il Wi‑Fi del router è spento o si sta ancora avviando.",
+  "ja": "ルーターのWi‑Fiがオフか、まだ起動中です。",
+  "pt": "O Wi‑Fi do roteador está desligado ou ele ainda está iniciando.",
+  "zh": "路由器的Wi‑Fi关了,或者还在启动。"
+ },
+ "The water can't drain out.": {
+  "de": "Das Wasser kann nicht ablaufen.",
+  "es": "El agua no puede salir.",
+  "fr": "L'eau ne peut pas s'évacuer.",
+  "hi": "पानी बाहर नहीं जा पा रहा।",
+  "it": "L'acqua non riesce a scaricare.",
+  "ja": "水が抜けません。",
+  "pt": "A água não consegue sair.",
+  "zh": "水排不出去。"
+ },
+ "The water isn't draining out.": {
+  "de": "Das Wasser läuft nicht ab.",
+  "es": "El agua no se vacía.",
+  "fr": "L'eau ne s'évacue pas.",
+  "hi": "पानी बाहर नहीं जा रहा।",
+  "it": "L'acqua non va via.",
+  "ja": "水が抜けません。",
+  "pt": "A água não está saindo.",
+  "zh": "水排不出去。"
+ },
+ "The windscreen washer fluid is low.": {
+  "de": "Das Scheibenwaschwasser ist fast leer.",
+  "es": "Queda poco líquido limpiaparabrisas.",
+  "fr": "Le réservoir de lave-glace est presque vide.",
+  "hi": "विंडस्क्रीन वॉशर का डिब्बा लगभग खाली है।",
+  "it": "Il serbatoio del lavavetri è quasi vuoto.",
+  "ja": "ウォッシャー液のタンクがほぼ空です。",
+  "pt": "O reservatório do limpador de para-brisa está quase vazio.",
+  "zh": "玻璃水壶快空了。"
+ },
+ "There's too much foam inside.": {
+  "de": "Es ist zu viel Schaum in der Trommel.",
+  "es": "Hay demasiada espuma dentro.",
+  "fr": "Il y a trop de mousse dans le tambour.",
+  "hi": "ड्रम में बहुत ज़्यादा झाग है।",
+  "it": "C'è troppa schiuma nel cestello.",
+  "ja": "槽の中に泡が多すぎます。",
+  "pt": "Há espuma demais no cesto.",
+  "zh": "滚筒里泡沫太多。"
+ },
+ "Tip it back gently (or soak up the water in the base tray) so the float drops.": {
+  "de": "Kipp ihn vorsichtig nach hinten (oder saug das Wasser aus der Bodenwanne), damit der Schwimmer sinkt.",
+  "es": "Inclínalo hacia atrás con cuidado (o seca el agua de la bandeja de la base) para que baje el flotador.",
+  "fr": "Inclinez-le doucement vers l'arrière (ou épongez l'eau du socle) pour que le flotteur redescende.",
+  "hi": "इसे धीरे से पीछे झुकाएँ (या बेस का पानी सोख लें) ताकि फ़्लोट नीचे आ जाए।",
+  "it": "Inclinala con cautela all'indietro (o asciuga l'acqua dalla base) così il galleggiante scende.",
+  "ja": "フロートが下がるよう、そっと後ろに傾けます(または底の水を吸い取る)。",
+  "pt": "Incline-a com cuidado para trás (ou seque a água da base) para a boia baixar.",
+  "zh": "小心向后倾斜(或吸干底座里的水),让浮子落下。"
+ },
+ "Tomato sauce or ketchup": {
+  "de": "Tomatensoße oder Ketchup",
+  "es": "Tomate o kétchup",
+  "fr": "Sauce tomate ou ketchup",
+  "hi": "टमाटर सॉस या केचप",
+  "it": "Sugo di pomodoro o ketchup",
+  "ja": "トマトソース・ケチャップ",
+  "pt": "Molho de tomate ou ketchup",
+  "zh": "番茄酱"
+ },
+ "Too much soap: the machine is waiting for the foam to settle, which can take a while.": {
+  "de": "Zu viel Waschmittel: Die Maschine wartet, bis sich der Schaum setzt, das kann dauern.",
+  "es": "Demasiado jabón: la máquina espera a que baje la espuma, lo que puede tardar.",
+  "fr": "Trop de lessive : la machine attend que la mousse retombe, ce qui peut être long.",
+  "hi": "डिटर्जेंट ज़्यादा: मशीन झाग बैठने का इंतज़ार करती है, जिसमें देर लग सकती है।",
+  "it": "Troppo detersivo: la lavatrice aspetta che la schiuma cali, e può volerci molto.",
+  "ja": "洗剤の入れすぎ:泡が消えるまで待つので時間がかかります。",
+  "pt": "Sabão demais: a máquina espera a espuma baixar, o que pode demorar.",
+  "zh": "洗衣液太多:洗衣机在等泡沫消退,可能要很久。"
+ },
+ "Top up with screenwash (not just water in freezing weather).": {
+  "de": "Fülle Scheibenreiniger nach (bei Frost nicht nur Wasser).",
+  "es": "Rellena con limpiaparabrisas (no solo agua si hiela).",
+  "fr": "Remplissez de lave-glace (pas seulement de l'eau s'il gèle).",
+  "hi": "वॉशर फ़्लूइड भरें (ठंड में सिर्फ़ पानी नहीं)।",
+  "it": "Rabbocca con liquido lavavetri (non solo acqua se gela).",
+  "ja": "ウォッシャー液を補充します(凍る季節は水だけにしない)。",
+  "pt": "Complete com fluido de limpador (não só água se estiver congelando).",
+  "zh": "加满玻璃水(结冰天气不要只加清水)。"
+ },
+ "Top up with the oil your handbook names if it's low.": {
+  "de": "Ist er zu niedrig, fülle das Öl nach, das im Handbuch steht.",
+  "es": "Si está bajo, rellena con el aceite que indica el manual.",
+  "fr": "S'il est bas, ajoutez l'huile indiquée dans le manuel.",
+  "hi": "कम हो तो मैनुअल में लिखा तेल डालें।",
+  "it": "Se è basso, rabbocca con l'olio indicato nel manuale.",
+  "ja": "少なければ、取扱説明書にあるオイルを足します。",
+  "pt": "Se estiver baixo, complete com o óleo indicado no manual.",
+  "zh": "如果偏低,按说明书加注规定的机油。"
+ },
+ "Traction control (car with skid lines)": {
+  "de": "Traktionskontrolle (Auto mit Schleuderspuren)",
+  "es": "Control de tracción (coche con marcas de derrape)",
+  "fr": "Antipatinage (voiture avec traces)",
+  "hi": "ट्रैक्शन कंट्रोल (फिसलन के निशान वाली गाड़ी)",
+  "it": "Controllo trazione (auto con tracce di sbandata)",
+  "ja": "横滑り防止(スリップ跡の車)",
+  "pt": "Controle de tração (carro com marcas de derrapagem)",
+  "zh": "牵引力控制(带打滑痕迹的车)"
+ },
+ "Trim the brown tips with clean scissors.": {
+  "de": "Die braunen Spitzen mit einer sauberen Schere abschneiden.",
+  "es": "Corta las puntas marrones con unas tijeras limpias.",
+  "fr": "Coupez les pointes brunes avec des ciseaux propres.",
+  "hi": "साफ़ कैंची से भूरे सिरे काट दें।",
+  "it": "Taglia le punte marroni con forbici pulite.",
+  "ja": "茶色い葉先を清潔なはさみで切ります。",
+  "pt": "Corte as pontas marrons com uma tesoura limpa.",
+  "zh": "用干净的剪刀剪掉褐色叶尖。"
+ },
+ "Trim the long stems to make it bushier.": {
+  "de": "Die langen Triebe kürzen, damit sie buschiger wird.",
+  "es": "Recorta los tallos largos para que se ponga más frondosa.",
+  "fr": "Taillez les longues tiges pour qu'elle s'étoffe.",
+  "hi": "लंबे तने छाँटें ताकि घना हो।",
+  "it": "Accorcia gli steli lunghi perché si infoltisca.",
+  "ja": "長い茎を切り戻すと、こんもり育ちます。",
+  "pt": "Pode os caules longos para ela encorpar.",
+  "zh": "剪短长茎,让它长得更茂密。"
+ },
+ "Try a cable to a computer: if that's fast, the Wi‑Fi signal is the problem, not the line.": {
+  "de": "Teste mit Kabel an einem Computer: Ist es dort schnell, liegt es am WLAN-Signal, nicht an der Leitung.",
+  "es": "Prueba con un cable a un ordenador: si va rápido, el problema es la señal Wi‑Fi, no la línea.",
+  "fr": "Testez avec un câble sur un ordinateur : si c'est rapide, c'est le signal Wi‑Fi, pas la ligne.",
+  "hi": "कंप्यूटर पर केबल से जाँचें: वहाँ तेज़ हो तो दिक्कत Wi‑Fi सिग्नल में है, लाइन में नहीं।",
+  "it": "Prova con un cavo su un computer: se lì è veloce, il problema è il segnale Wi‑Fi, non la linea.",
+  "ja": "パソコンを有線でつないで試します。速ければ原因は回線ではなくWi‑Fiの電波です。",
+  "pt": "Teste com cabo num computador: se lá for rápido, o problema é o sinal do Wi‑Fi, não a linha.",
+  "zh": "用网线接电脑测试:如果有线很快,问题在Wi‑Fi信号,不在线路。"
+ },
+ "Tub with water (dots or a number)": {
+  "de": "Bottich mit Wasser (Punkte oder Zahl)",
+  "es": "Cubeta con agua (puntos o un número)",
+  "fr": "Bac avec de l'eau (points ou chiffre)",
+  "hi": "पानी वाला टब (बिंदु या अंक)",
+  "it": "Vaschetta con acqua (punti o numero)",
+  "ja": "水の入った桶(点か数字)",
+  "pt": "Tina com água (pontos ou número)",
+  "zh": "装水的盆(点或数字)"
+ },
+ "Tumble dryer. Dots inside are the heat: one dot low, two dots normal. Crossed out: don't tumble dry.": {
+  "de": "Trockner. Punkte sind die Hitze: ein Punkt niedrig, zwei Punkte normal. Durchgestrichen: nicht in den Trockner.",
+  "es": "Secadora. Los puntos son la temperatura: un punto baja, dos puntos normal. Tachado: no usar secadora.",
+  "fr": "Sèche-linge. Les points indiquent la chaleur : un point basse, deux points normale. Barré : pas de sèche-linge.",
+  "hi": "टम्बल ड्रायर। बिंदु गर्मी बताते हैं: एक बिंदु कम, दो बिंदु सामान्य। कटा हुआ: ड्रायर नहीं।",
+  "it": "Asciugatrice. I punti indicano il calore: un punto basso, due punti normale. Barrato: niente asciugatrice.",
+  "ja": "タンブル乾燥。点は温度:1つは低温、2つは通常。×:タンブル乾燥不可。",
+  "pt": "Secadora. Os pontos indicam o calor: um ponto baixo, dois pontos normal. Riscado: não usar secadora.",
+  "zh": "滚筒烘干。点表示温度:一个点低温,两个点正常。打叉:不可烘干。"
+ },
+ "Turn it off and unplug it.": {
+  "de": "Schalte sie aus und zieh den Stecker.",
+  "es": "Apágala y desenchúfala.",
+  "fr": "Éteignez-la et débranchez-la.",
+  "hi": "बंद करें और प्लग निकालें।",
+  "it": "Spegnila e staccala dalla presa.",
+  "ja": "電源を切り、コンセントを抜きます。",
+  "pt": "Desligue e tire da tomada.",
+  "zh": "关机并拔掉电源。"
+ },
+ "Turn it off.": {
+  "de": "Schalte ihn aus.",
+  "es": "Apágalo.",
+  "fr": "Éteignez-le.",
+  "hi": "इसे बंद करें।",
+  "it": "Spegnila.",
+  "ja": "電源を切ります。",
+  "pt": "Desligue-a.",
+  "zh": "关机。"
+ },
+ "Turn off what you can: heating fan, heated seats, radio, chargers.": {
+  "de": "Schalte aus, was geht: Gebläse, Sitzheizung, Radio, Ladegeräte.",
+  "es": "Apaga lo que puedas: ventilador de la calefacción, asientos calefactados, radio, cargadores.",
+  "fr": "Éteignez ce que vous pouvez : ventilation, sièges chauffants, radio, chargeurs.",
+  "hi": "जो बंद हो सके बंद करें: ब्लोअर, सीट हीटर, रेडियो, चार्जर।",
+  "it": "Spegni ciò che puoi: ventilazione, sedili riscaldati, radio, caricatori.",
+  "ja": "送風、シートヒーター、ラジオ、充電器など、切れるものは切りましょう。",
+  "pt": "Desligue o que puder: ventilação, bancos aquecidos, rádio, carregadores.",
+  "zh": "能关的都关掉:风扇、座椅加热、收音机、充电器。"
+ },
+ "Turn on your hazard lights. If you can, move the cars out of traffic.": {
+  "de": "Schalte die Warnblinker ein. Wenn möglich, fahrt die Autos aus dem Verkehr.",
+  "es": "Enciende las luces de emergencia. Si puedes, aparta los coches del tráfico.",
+  "fr": "Allume tes feux de détresse. Si possible, sortez les voitures de la circulation.",
+  "hi": "हैज़र्ड लाइट चालू करें। हो सके तो गाड़ियों को ट्रैफ़िक से हटाएँ।",
+  "it": "Accendi le quattro frecce. Se puoi, sposta le auto fuori dal traffico.",
+  "ja": "ハザードを点灯。可能なら車を交通の外へ。",
+  "pt": "Ligue o pisca-alerta. Se puder, tire os carros do trânsito.",
+  "zh": "打开双闪。如可以，把车移出车流。"
+ },
+ "Turn the machine off and the water taps off.": {
+  "de": "Schalte die Maschine aus und dreh das Wasser ab.",
+  "es": "Apaga la máquina y cierra las llaves del agua.",
+  "fr": "Éteignez la machine et fermez l'eau.",
+  "hi": "मशीन बंद करें और पानी बंद करें।",
+  "it": "Spegni la lavatrice e chiudi l'acqua.",
+  "ja": "洗濯機の電源を切り、水を止めます。",
+  "pt": "Desligue a máquina e feche a água.",
+  "zh": "关掉洗衣机并关水。"
+ },
+ "Turn the machine off and unplug it.": {
+  "de": "Schalte die Maschine aus und zieh den Stecker.",
+  "es": "Apaga la máquina y desenchúfala.",
+  "fr": "Éteignez la machine et débranchez-la.",
+  "hi": "मशीन बंद करें और प्लग निकालें।",
+  "it": "Spegni la lavatrice e staccala dalla presa.",
+  "ja": "洗濯機の電源を切り、コンセントを抜きます。",
+  "pt": "Desligue a máquina e tire da tomada.",
+  "zh": "关掉洗衣机并拔掉电源。"
+ },
+ "Turn the modem on first, wait 2 minutes, then the router.": {
+  "de": "Schalte zuerst das Modem ein, warte 2 Minuten, dann den Router.",
+  "es": "Enciende primero el módem, espera 2 minutos y luego el router.",
+  "fr": "Rebranchez d'abord le modem, attendez 2 minutes, puis la box.",
+  "hi": "पहले मॉडेम लगाएँ, 2 मिनट रुकें, फिर राउटर।",
+  "it": "Riaccendi prima il modem, aspetta 2 minuti, poi il router.",
+  "ja": "先にモデムを入れて2分待ち、次にルーターを入れます。",
+  "pt": "Ligue primeiro o modem, espere 2 minutos, depois o roteador.",
+  "zh": "先接通光猫,等2分钟,再接通路由器。"
+ },
+ "Turn the pot a quarter each week so it grows evenly.": {
+  "de": "Den Topf jede Woche eine Vierteldrehung drehen, damit sie gleichmäßig wächst.",
+  "es": "Gira la maceta un cuarto cada semana para que crezca pareja.",
+  "fr": "Tournez le pot d'un quart de tour chaque semaine pour qu'elle pousse droit.",
+  "hi": "हर हफ़्ते गमले को चौथाई घुमाएँ ताकि बराबर बढ़े।",
+  "it": "Gira il vaso di un quarto ogni settimana perché cresca dritta.",
+  "ja": "まっすぐ育つよう、毎週鉢を4分の1回します。",
+  "pt": "Gire o vaso um quarto de volta toda semana para crescer por igual.",
+  "zh": "每周把花盆转四分之一圈,让它长得均匀。"
+ },
+ "Turn the router (and modem, if separate) off at the wall for 30 seconds.": {
+  "de": "Schalte Router (und Modem, falls getrennt) 30 Sekunden an der Steckdose aus.",
+  "es": "Apaga el router (y el módem, si va aparte) desde el enchufe durante 30 segundos.",
+  "fr": "Débranchez la box (et le modem s'il est séparé) 30 secondes.",
+  "hi": "राउटर (और अलग हो तो मॉडेम) का प्लग 30 सेकंड निकालें।",
+  "it": "Stacca il router (e il modem, se separato) dalla presa per 30 secondi.",
+  "ja": "ルーター(別ならモデムも)の電源を30秒抜きます。",
+  "pt": "Desligue o roteador (e o modem, se for separado) da tomada por 30 segundos.",
+  "zh": "把路由器(以及单独的光猫)断电30秒。"
+ },
+ "Turn the water off, unscrew the hose at the machine and clean the little mesh filter inside.": {
+  "de": "Dreh das Wasser zu, schraub den Schlauch an der Maschine ab und reinige das kleine Sieb darin.",
+  "es": "Cierra el agua, desenrosca la manguera en la máquina y limpia el filtro de malla de dentro.",
+  "fr": "Fermez l'eau, dévissez le tuyau côté machine et nettoyez le petit filtre à l'intérieur.",
+  "hi": "पानी बंद करें, मशीन की तरफ़ से पाइप खोलें और अंदर की छोटी जाली साफ़ करें।",
+  "it": "Chiudi l'acqua, svita il tubo dalla lavatrice e pulisci il filtrino all'interno.",
+  "ja": "水を止め、洗濯機側でホースを外して中の小さなフィルターを掃除します。",
+  "pt": "Feche a água, desrosqueie a mangueira da máquina e limpe o filtrinho dentro dela.",
+  "zh": "关水,在洗衣机一端拧下进水管,清洗里面的小滤网。"
+ },
+ "Turn the water taps off.": {
+  "de": "Dreh die Wasserhähne zu.",
+  "es": "Cierra las llaves del agua.",
+  "fr": "Fermez les robinets d'eau.",
+  "hi": "पानी के नल बंद करें।",
+  "it": "Chiudi i rubinetti dell'acqua.",
+  "ja": "蛇口を閉めます。",
+  "pt": "Feche as torneiras de água.",
+  "zh": "关掉水龙头。"
+ },
+ "Twist out the filter, rinse it under the tap and scrub the mesh.": {
+  "de": "Dreh das Sieb heraus, spül es unter dem Hahn ab und schrubb das Gitter.",
+  "es": "Gira y saca el filtro, enjuágalo bajo el grifo y frota la malla.",
+  "fr": "Dévissez le filtre, rincez-le sous le robinet et frottez la grille.",
+  "hi": "फ़िल्टर घुमाकर निकालें, नल के नीचे धोएँ और जाली रगड़ें।",
+  "it": "Svita il filtro, sciacqualo sotto il rubinetto e strofina la retina.",
+  "ja": "フィルターを回して外し、水道で洗って網をこすります。",
+  "pt": "Desrosqueie o filtro, enxágue na torneira e esfregue a tela.",
+  "zh": "拧出过滤器,在水龙头下冲洗并刷洗滤网。"
+ },
+ "Type the code on the display, like 4C": {
+  "de": "Gib den Code vom Display ein, z. B. 4C",
+  "es": "Escribe el código de la pantalla, como 4C",
+  "fr": "Tape le code affiché, par ex. 4C",
+  "hi": "डिस्प्ले का कोड लिखें, जैसे 4C",
+  "it": "Scrivi il codice sul display, es. 4C",
+  "ja": "表示のコードを入力（例：4C）",
+  "pt": "Digite o código do visor, como 4C",
+  "zh": "输入显示屏上的代码，如 4C"
+ },
+ "Tyre pressure (horseshoe with !)": {
+  "de": "Reifendruck (Hufeisen mit !)",
+  "es": "Presión de neumáticos (herradura con !)",
+  "fr": "Pression des pneus (fer à cheval avec !)",
+  "hi": "टायर प्रेशर (! वाला घोड़े की नाल)",
+  "it": "Pressione pneumatici (ferro di cavallo con !)",
+  "ja": "タイヤ空気圧(!付きの馬蹄形)",
+  "pt": "Pressão dos pneus (ferradura com !)",
+  "zh": "胎压(带!的马蹄形)"
+ },
+ "Use cold water only: hot water cooks it into the fabric.": {
+  "de": "Nur kaltes Wasser: Heißes Wasser kocht es in den Stoff.",
+  "es": "Usa solo agua fría: el agua caliente la fija en el tejido.",
+  "fr": "Eau froide uniquement : l'eau chaude le cuit dans le tissu.",
+  "hi": "सिर्फ़ ठंडा पानी: गरम पानी उसे कपड़े में पका देता है।",
+  "it": "Solo acqua fredda: quella calda lo cuoce nel tessuto.",
+  "ja": "必ず冷水で。お湯だと繊維に固まります。",
+  "pt": "Só água fria: água quente cozinha a mancha no tecido.",
+  "zh": "只用冷水:热水会让血渍凝固在布料里。"
+ },
+ "Use less detergent and check the door seal and hoses for leaks.": {
+  "de": "Nimm weniger Reiniger und prüfe Türdichtung und Schläuche auf Lecks.",
+  "es": "Usa menos detergente y revisa la goma de la puerta y las mangueras por si hay fugas.",
+  "fr": "Utilisez moins de produit et vérifiez le joint de porte et les tuyaux.",
+  "hi": "डिटर्जेंट कम डालें और दरवाज़े की सील व पाइप में रिसाव देखें।",
+  "it": "Usa meno detersivo e controlla guarnizione e tubi per perdite.",
+  "ja": "洗剤を減らし、ドアのパッキンとホースの漏れを確認します。",
+  "pt": "Use menos detergente e verifique a borracha da porta e as mangueiras.",
+  "zh": "少放洗涤剂,检查门密封圈和水管有没有漏。"
+ },
+ "Use less detergent next time, and only HE (low-suds) detergent.": {
+  "de": "Nimm nächstes Mal weniger Waschmittel, und nur schaumarmes (HE).",
+  "es": "La próxima vez usa menos detergente, y solo detergente HE (de poca espuma).",
+  "fr": "La prochaine fois, mettez moins de lessive, et seulement une lessive peu moussante (HE).",
+  "hi": "अगली बार कम डिटर्जेंट डालें, और सिर्फ़ कम झाग वाला (HE)।",
+  "it": "La prossima volta usa meno detersivo, e solo a bassa schiuma (HE).",
+  "ja": "次回は洗剤を減らし、低泡(HE)タイプだけを使いましょう。",
+  "pt": "Da próxima vez use menos sabão, e só de baixa espuma (HE).",
+  "zh": "下次少放洗衣液,只用低泡(HE)型。"
+ },
+ "Use my location": {
+  "de": "Meinen Standort verwenden",
+  "es": "Usar mi ubicación",
+  "fr": "Utiliser ma position",
+  "hi": "मेरी लोकेशन इस्तेमाल करें",
+  "it": "Usa la mia posizione",
+  "ja": "現在地を使う",
+  "pt": "Usar minha localização",
+  "zh": "使用我的位置"
+ },
+ "Very dry soil: stand the pot in a bowl of water for 20 minutes.": {
+  "de": "Sehr trockene Erde: den Topf 20 Minuten in eine Schüssel Wasser stellen.",
+  "es": "Tierra muy seca: pon la maceta en un recipiente con agua 20 minutos.",
+  "fr": "Terre très sèche : laissez le pot 20 minutes dans une bassine d'eau.",
+  "hi": "बहुत सूखी मिट्टी: गमले को 20 मिनट पानी के बर्तन में रखें।",
+  "it": "Terriccio molto secco: lascia il vaso 20 minuti in una bacinella d'acqua.",
+  "ja": "土がからからなら、鉢ごと水を張ったボウルに20分つけます。",
+  "pt": "Terra muito seca: deixe o vaso 20 minutos numa bacia com água.",
+  "zh": "土特别干时,把花盆放进一盆水里泡20分钟。"
+ },
+ "Wait 5 minutes, then check the oil level with the dipstick.": {
+  "de": "Warte 5 Minuten und prüfe dann den Ölstand mit dem Messstab.",
+  "es": "Espera 5 minutos y revisa el nivel de aceite con la varilla.",
+  "fr": "Attendez 5 minutes, puis vérifiez le niveau d'huile avec la jauge.",
+  "hi": "5 मिनट रुकें, फिर डिपस्टिक से तेल का स्तर देखें।",
+  "it": "Aspetta 5 minuti, poi controlla il livello con l'asta dell'olio.",
+  "ja": "5分待ってから、オイルレベルゲージで量を確認します。",
+  "pt": "Espere 5 minutos e verifique o nível na vareta do óleo.",
+  "zh": "等5分钟,再用机油尺检查油位。"
+ },
+ "Wash as usual.": {
+  "de": "Normal waschen.",
+  "es": "Lava como siempre.",
+  "fr": "Lavez normalement.",
+  "hi": "सामान्य रूप से धोएँ।",
+  "it": "Lava normalmente.",
+  "ja": "普通に洗います。",
+  "pt": "Lave normalmente.",
+  "zh": "正常洗涤。"
+ },
+ "Wash as warm as the label allows.": {
+  "de": "So warm waschen, wie das Etikett erlaubt.",
+  "es": "Lava a la temperatura más alta que permita la etiqueta.",
+  "fr": "Lavez aussi chaud que l'étiquette le permet.",
+  "hi": "लेबल जितना गरम पानी अनुमति दे, उसमें धोएँ।",
+  "it": "Lava alla temperatura più alta che l'etichetta consente.",
+  "ja": "表示が許す一番高い温度で洗います。",
+  "pt": "Lave na temperatura mais quente que a etiqueta permitir.",
+  "zh": "用标签允许的最高水温洗。"
+ },
+ "Wash cold.": {
+  "de": "Kalt waschen.",
+  "es": "Lava en frío.",
+  "fr": "Lavez à froid.",
+  "hi": "ठंडे पानी में धोएँ।",
+  "it": "Lava a freddo.",
+  "ja": "冷水で洗います。",
+  "pt": "Lave em água fria.",
+  "zh": "用冷水洗。"
+ },
+ "Wash in the warmest water the label allows.": {
+  "de": "So warm waschen, wie das Etikett erlaubt.",
+  "es": "Lava con el agua más caliente que permita la etiqueta.",
+  "fr": "Lavez aussi chaud que l'étiquette le permet.",
+  "hi": "लेबल जितना गरम पानी अनुमति दे, उसमें धोएँ।",
+  "it": "Lava alla temperatura più alta che l'etichetta consente.",
+  "ja": "表示が許す一番高い温度で洗います。",
+  "pt": "Lave na temperatura mais quente que a etiqueta permitir.",
+  "zh": "用标签允许的最高水温洗。"
+ },
+ "Wash warm; repeat if needed.": {
+  "de": "Warm waschen; bei Bedarf wiederholen.",
+  "es": "Lava en templado; repite si hace falta.",
+  "fr": "Lavez à l'eau chaude ; recommencez si besoin.",
+  "hi": "गरम पानी में धोएँ; ज़रूरत हो तो दोहराएँ।",
+  "it": "Lava in acqua calda; ripeti se serve.",
+  "ja": "お湯で洗います。必要なら繰り返します。",
+  "pt": "Lave em água quente; repita se precisar.",
+  "zh": "用热水洗;必要时重复。"
+ },
+ "Washer fluid low": {
+  "de": "Scheibenwaschwasser leer",
+  "es": "Líquido limpiaparabrisas bajo",
+  "fr": "Lave-glace vide",
+  "hi": "वॉशर फ़्लूइड कम",
+  "it": "Liquido lavavetri esaurito",
+  "ja": "ウォッシャー液不足",
+  "pt": "Água do limpador acabando",
+  "zh": "玻璃水不足"
+ },
+ "Water deeply when the top of the soil is dry.": {
+  "de": "Gründlich gießen, wenn die Erdoberfläche trocken ist.",
+  "es": "Riega a fondo cuando la superficie de la tierra esté seca.",
+  "fr": "Arrosez à fond quand le dessus de la terre est sec.",
+  "hi": "मिट्टी की ऊपरी परत सूखने पर भरपूर पानी दें।",
+  "it": "Annaffia a fondo quando la superficie del terriccio è asciutta.",
+  "ja": "土の表面が乾いたらたっぷり水をやります。",
+  "pt": "Regue bem quando a superfície da terra estiver seca.",
+  "zh": "土表干了就浇透。"
+ },
+ "Water only when the top few cm are dry, and empty the saucer after.": {
+  "de": "Nur gießen, wenn die oberen Zentimeter trocken sind, und den Untersetzer danach leeren.",
+  "es": "Riega solo cuando los primeros centímetros estén secos, y vacía el plato después.",
+  "fr": "N'arrosez que quand les premiers centimètres sont secs, et videz la soucoupe après.",
+  "hi": "ऊपर की कुछ सेमी मिट्टी सूखने पर ही पानी दें, और बाद में तश्तरी खाली करें।",
+  "it": "Annaffia solo quando i primi centimetri sono asciutti e svuota il sottovaso dopo.",
+  "ja": "表面数cmが乾いたときだけ水をやり、受け皿の水は捨てます。",
+  "pt": "Regue só quando os primeiros centímetros estiverem secos e esvazie o pratinho depois.",
+  "zh": "只在表面几厘米变干时浇水,浇完倒掉托盘里的水。"
+ },
+ "Water slowly until it runs out of the bottom.": {
+  "de": "Langsam gießen, bis es unten herausläuft.",
+  "es": "Riega despacio hasta que salga agua por abajo.",
+  "fr": "Arrosez lentement jusqu'à ce que l'eau sorte par le fond.",
+  "hi": "धीरे-धीरे पानी दें जब तक नीचे से न निकले।",
+  "it": "Annaffia lentamente finché l'acqua esce dal fondo.",
+  "ja": "鉢底から出るまでゆっくり水をやります。",
+  "pt": "Regue devagar até a água sair por baixo.",
+  "zh": "慢慢浇水,直到水从盆底流出。"
+ },
+ "Water the soil, not the leaves, in the morning.": {
+  "de": "Morgens die Erde gießen, nicht die Blätter.",
+  "es": "Riega la tierra, no las hojas, por la mañana.",
+  "fr": "Arrosez la terre le matin, pas les feuilles.",
+  "hi": "सुबह मिट्टी में पानी दें, पत्तों पर नहीं।",
+  "it": "Annaffia il terriccio al mattino, non le foglie.",
+  "ja": "朝、葉ではなく土に水をやります。",
+  "pt": "Regue a terra de manhã, não as folhas.",
+  "zh": "早上浇土,不要浇叶子。"
+ },
+ "What happened": {
+  "de": "Was passiert ist",
+  "es": "Qué pasó",
+  "fr": "Ce qui s'est passé",
+  "hi": "क्या हुआ",
+  "it": "Cosa è successo",
+  "ja": "何が起きたか",
+  "pt": "O que aconteceu",
+  "zh": "事故经过"
+ },
+ "When it has cooled (30 minutes or more), check the coolant level and top up.": {
+  "de": "Wenn er abgekühlt ist (30 Minuten oder mehr), prüfe das Kühlmittel und fülle nach.",
+  "es": "Cuando se haya enfriado (30 minutos o más), revisa el nivel de refrigerante y rellena.",
+  "fr": "Une fois refroidi (30 minutes ou plus), vérifiez le liquide de refroidissement et complétez.",
+  "hi": "ठंडा होने पर (30 मिनट या ज़्यादा) कूलेंट देखें और भरें।",
+  "it": "Quando si è raffreddato (30 minuti o più), controlla il liquido di raffreddamento e rabbocca.",
+  "ja": "冷めたら(30分以上)、冷却水を確認して補充します。",
+  "pt": "Depois de esfriar (30 minutos ou mais), verifique o líquido de arrefecimento e complete.",
+  "zh": "冷却后(30分钟以上),检查冷却液并补充。"
+ },
+ "When starting, wait for it to go out before you start the engine.": {
+  "de": "Warte beim Starten, bis sie ausgeht, bevor du den Motor startest.",
+  "es": "Al arrancar, espera a que se apague antes de encender el motor.",
+  "fr": "Au démarrage, attendez qu'il s'éteigne avant de lancer le moteur.",
+  "hi": "स्टार्ट करते समय इसके बुझने का इंतज़ार करें, फिर इंजन चालू करें।",
+  "it": "All'avvio aspetta che si spenga prima di avviare il motore.",
+  "ja": "始動時は消えてからエンジンをかけます。",
+  "pt": "Na partida, espere apagar antes de ligar o motor.",
+  "zh": "启动时等它熄灭再打火。"
+ },
+ "Where and when": {
+  "de": "Wo und wann",
+  "es": "Dónde y cuándo",
+  "fr": "Où et quand",
+  "hi": "कहाँ और कब",
+  "it": "Dove e quando",
+  "ja": "場所と日時",
+  "pt": "Onde e quando",
+  "zh": "地点和时间"
+ },
+ "White powder on leaves": {
+  "de": "Weißer Belag auf den Blättern",
+  "es": "Polvo blanco en las hojas",
+  "fr": "Dépôt blanc sur les feuilles",
+  "hi": "पत्तों पर सफ़ेद पाउडर",
+  "it": "Patina bianca sulle foglie",
+  "ja": "葉に白い粉",
+  "pt": "Pó branco nas folhas",
+  "zh": "叶子上有白粉"
+ },
+ "Wipe dry under the machine. If it comes back, call for a repair.": {
+  "de": "Wisch unter der Maschine trocken. Kommt es wieder, ruf den Kundendienst.",
+  "es": "Seca debajo de la máquina. Si vuelve a pasar, llama al técnico.",
+  "fr": "Essuyez sous la machine. Si ça revient, appelez le service après-vente.",
+  "hi": "मशीन के नीचे सुखा दें। फिर हो तो सर्विस बुलाएँ।",
+  "it": "Asciuga sotto la lavatrice. Se ricapita, chiama l'assistenza.",
+  "ja": "洗濯機の下を拭きます。また起きたらサポートに連絡を。",
+  "pt": "Seque embaixo da máquina. Se voltar, chame a assistência técnica.",
+  "zh": "擦干洗衣机下面。如果再出现,联系售后。"
+ },
+ "Wipe leaves (tops and undersides) with soapy water on a cloth.": {
+  "de": "Blätter (oben und unten) mit Seifenwasser auf einem Tuch abwischen.",
+  "es": "Limpia las hojas (por arriba y por abajo) con un paño y agua jabonosa.",
+  "fr": "Essuyez les feuilles (dessus et dessous) avec un chiffon et de l'eau savonneuse.",
+  "hi": "कपड़े पर साबुन वाला पानी लेकर पत्ते (ऊपर और नीचे) पोंछें।",
+  "it": "Pulisci le foglie (sopra e sotto) con acqua e sapone su un panno.",
+  "ja": "布に石けん水をつけて葉(表と裏)を拭きます。",
+  "pt": "Limpe as folhas (em cima e embaixo) com água e sabão num pano.",
+  "zh": "用布蘸肥皂水擦叶子(正反两面)。"
+ },
+ "Witness": {
+  "de": "Zeuge",
+  "es": "Testigo",
+  "fr": "Témoin",
+  "hi": "गवाह",
+  "it": "Testimone",
+  "ja": "目撃者",
+  "pt": "Testemunha",
+  "zh": "目击者"
+ },
+ "Witness name and phone": {
+  "de": "Name und Telefon von Zeugen",
+  "es": "Nombre y teléfono del testigo",
+  "fr": "Nom et téléphone du témoin",
+  "hi": "गवाह का नाम और फ़ोन",
+  "it": "Nome e telefono del testimone",
+  "ja": "目撃者の名前と電話",
+  "pt": "Nome e telefone da testemunha",
+  "zh": "目击者姓名和电话"
+ },
+ "Wi‑Fi light off, or no network to join": {
+  "de": "WLAN-Leuchte aus oder kein Netz zum Verbinden",
+  "es": "Luz Wi‑Fi apagada, o no hay red a la que unirse",
+  "fr": "Voyant Wi‑Fi éteint ou aucun réseau",
+  "hi": "Wi‑Fi लाइट बंद या कोई नेटवर्क नहीं",
+  "it": "Spia Wi‑Fi spenta o nessuna rete",
+  "ja": "Wi‑Fiランプ消灯、またはネットワークが出ない",
+  "pt": "Luz do Wi‑Fi apagada ou nenhuma rede",
+  "zh": "Wi‑Fi灯不亮或搜不到网络"
+ },
+ "Wi‑Fi or router": {
+  "de": "WLAN oder Router",
+  "es": "Wi‑Fi o router",
+  "fr": "Wi‑Fi ou box",
+  "hi": "वाई‑फ़ाई या राउटर",
+  "it": "Wi‑Fi o router",
+  "ja": "Wi‑Fiやルーター",
+  "pt": "Wi‑Fi ou roteador",
+  "zh": "Wi‑Fi 或路由器"
+ },
+ "Work in a drop of washing-up liquid, then wash in the warmest water the label allows.": {
+  "de": "Einen Tropfen Spülmittel einarbeiten, dann so warm waschen, wie das Etikett erlaubt.",
+  "es": "Aplica una gota de lavavajillas a mano y lava con el agua más caliente que permita la etiqueta.",
+  "fr": "Faites pénétrer une goutte de liquide vaisselle, puis lavez aussi chaud que l'étiquette le permet.",
+  "hi": "एक बूँद बर्तन धोने का साबुन मलें, फिर लेबल जितना गरम पानी अनुमति दे उसमें धोएँ।",
+  "it": "Fai penetrare una goccia di detersivo per piatti, poi lava alla temperatura più alta consentita.",
+  "ja": "台所用洗剤を1滴なじませ、表示が許す一番高い温度で洗います。",
+  "pt": "Esfregue uma gota de detergente de louça e lave na temperatura mais quente permitida.",
+  "zh": "揉入一滴洗洁精,再用标签允许的最高水温洗。"
+ },
+ "Work it in gently with your finger, rinse cold.": {
+  "de": "Sanft mit dem Finger einarbeiten, kalt ausspülen.",
+  "es": "Trabájalo con suavidad con el dedo y enjuaga en frío.",
+  "fr": "Faites pénétrer doucement du doigt, rincez à froid.",
+  "hi": "उँगली से हल्के मलें, ठंडे पानी से धोएँ।",
+  "it": "Fai penetrare con delicatezza col dito, sciacqua a freddo.",
+  "ja": "指で優しくなじませ、冷水ですすぎます。",
+  "pt": "Espalhe com cuidado com o dedo e enxágue em água fria.",
+  "zh": "用手指轻轻揉开,冷水冲洗。"
+ },
+ "Yellow sweat marks": {
+  "de": "Gelbe Schweißflecken",
+  "es": "Manchas amarillas de sudor",
+  "fr": "Auréoles jaunes de transpiration",
+  "hi": "पसीने के पीले दाग",
+  "it": "Aloni gialli di sudore",
+  "ja": "黄ばんだ汗ジミ",
+  "pt": "Manchas amarelas de suor",
+  "zh": "发黄的汗渍"
+ },
+ "Yes": {
+  "de": "Ja",
+  "es": "Sí",
+  "fr": "Oui",
+  "hi": "हाँ",
+  "it": "Sì",
+  "ja": "はい",
+  "pt": "Sim",
+  "zh": "好的"
+ },
+ "You're on the reserve.": {
+  "de": "Du fährst auf Reserve.",
+  "es": "Estás en la reserva.",
+  "fr": "Vous roulez sur la réserve.",
+  "hi": "आप रिज़र्व पर चल रहे हैं।",
+  "it": "Stai andando in riserva.",
+  "ja": "予備の燃料で走っています。",
+  "pt": "Você está na reserva.",
+  "zh": "正在用备用油。"
+ },
+ "Your network name and password are usually on a sticker on the router's back.": {
+  "de": "Netzwerkname und Passwort stehen meist auf einem Aufkleber hinten am Router.",
+  "es": "El nombre de la red y la contraseña suelen estar en una pegatina detrás del router.",
+  "fr": "Le nom du réseau et le mot de passe sont souvent sur une étiquette au dos de la box.",
+  "hi": "नेटवर्क का नाम और पासवर्ड आमतौर पर राउटर के पीछे स्टिकर पर होता है।",
+  "it": "Nome della rete e password sono di solito su un'etichetta sul retro del router.",
+  "ja": "ネットワーク名とパスワードは、たいていルーター裏のラベルにあります。",
+  "pt": "O nome da rede e a senha geralmente estão numa etiqueta atrás do roteador.",
+  "zh": "网络名称和密码通常贴在路由器背面的标签上。"
+ },
+ "Couldn't open that photo. Try another.": {
+  "de": "Das Foto ließ sich nicht öffnen. Versuch ein anderes.",
+  "es": "No se pudo abrir esa foto. Prueba con otra.",
+  "fr": "Impossible d'ouvrir cette photo. Essayez-en une autre.",
+  "hi": "वह फ़ोटो नहीं खुल सकी। कोई और आज़माएँ।",
+  "it": "Impossibile aprire quella foto. Provane un'altra.",
+  "ja": "その写真を開けませんでした。別の写真をお試しください。",
+  "pt": "Não foi possível abrir essa foto. Tente outra.",
+  "zh": "无法打开这张照片。请换一张试试。"
+ },
+ "Everything stays on your phone until you send the report.": {
+  "de": "Alles bleibt auf deinem Handy, bis du den Bericht sendest.",
+  "es": "Todo se queda en tu teléfono hasta que envíes el informe.",
+  "fr": "Tout reste sur votre téléphone jusqu'à ce que vous envoyiez le rapport.",
+  "hi": "रिपोर्ट भेजने तक सब कुछ आपके फ़ोन पर ही रहता है।",
+  "it": "Tutto resta sul tuo telefono finché non invii il rapporto.",
+  "ja": "レポートを送信するまで、すべてお使いのスマホの中に保存されます。",
+  "pt": "Tudo fica no seu telefone até você enviar o relatório.",
+  "zh": "在你发送报告之前，所有内容都只保存在你的手机上。"
  }
 }
