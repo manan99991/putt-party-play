@@ -537,9 +537,17 @@ final class PromiseTests: XCTestCase {
         let deadline = Date().addingTimeInterval(90)
         while Date() < deadline, !open.exists, !thumb.exists { sleep(2) }
         XCTAssertTrue(open.exists || thumb.exists, "the finished photo has no way to see it full size")
-        (open.exists ? open : thumb).tap()
+        // A first job asks for notifications; on a fresh simulator that alert can swallow the tap, and the
+        // "still visible" card can slide the photo down just as we tap. Clear the alert, let it settle, retry.
+        let sb = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let done = app.buttons["viewer-done"]
-        XCTAssertTrue(done.waitForExistence(timeout: 10), "the full-size view didn't open")
+        for _ in 1...3 where !done.exists {
+            for label in ["Allow", "Don’t Allow", "Don't Allow"] where sb.buttons[label].exists { sb.buttons[label].tap(); break }
+            sleep(2)
+            (open.exists ? open : thumb).tap()
+            _ = done.waitForExistence(timeout: 6)
+        }
+        XCTAssertTrue(done.exists, "the full-size view didn't open")
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Share' OR label CONTAINS[c] 'Save'")).firstMatch.exists,
                       "the full-size view has no Save or Share")
         done.tap()
