@@ -29768,5 +29768,715 @@
   "ja": "レポートを送信するまで、すべてお使いのスマホの中に保存されます。",
   "pt": "Tudo fica no seu telefone até você enviar o relatório.",
   "zh": "在你发送报告之前，所有内容都只保存在你的手机上。"
+ },
+ "A deadline to cancel": {
+  "de": "Eine Kündigungsfrist",
+  "es": "Un plazo para cancelar",
+  "fr": "Un délai pour résilier",
+  "hi": "रद्द करने की समय-सीमा",
+  "it": "Una scadenza per disdire",
+  "ja": "解約の期限",
+  "pt": "Um prazo para cancelar",
+  "zh": "取消截止时间"
+ },
+ "A reminder about the terms and policies. This email doesn't say what's in them or what changed; that's behind the link in the email.": {
+  "de": "Eine Erinnerung an die Bedingungen und Richtlinien. Diese E-Mail sagt nicht, was darin steht oder was sich geändert hat; das steht hinter dem Link in der E-Mail.",
+  "es": "Un recordatorio sobre los términos y políticas. Este correo no dice qué contienen ni qué cambió; eso está tras el enlace del correo.",
+  "fr": "Un rappel sur les conditions et politiques. Cet e-mail ne dit pas ce qu'elles contiennent ni ce qui a changé ; c'est derrière le lien de l'e-mail.",
+  "hi": "शर्तों और नीतियों के बारे में एक याद दिलाना। यह ईमेल नहीं बताता कि उनमें क्या है या क्या बदला; वह ईमेल के लिंक के पीछे है।",
+  "it": "Un promemoria su termini e condizioni. Questa email non dice cosa contengono né cosa è cambiato: è dietro il link nell'email.",
+  "ja": "規約とポリシーについてのお知らせです。このメールには中身や変更点は書かれておらず、それはメール内のリンク先にあります。",
+  "pt": "Um lembrete sobre os termos e políticas. Este e-mail não diz o que há neles nem o que mudou; isso está no link do e-mail.",
+  "zh": "这是关于条款和政策的提醒。这封邮件没有说明其中内容或改了什么，这些都在邮件的链接里。"
+ },
+ "Couldn't open that link. Check the connection, or open the page and share it to Tenzy.": {
+  "de": "Der Link ließ sich nicht öffnen. Prüf die Verbindung oder öffne die Seite und teile sie mit Tenzy.",
+  "es": "No se pudo abrir ese enlace. Revisa la conexión o abre la página y compártela con Tenzy.",
+  "fr": "Impossible d'ouvrir ce lien. Vérifie la connexion, ou ouvre la page et partage-la avec Tenzy.",
+  "hi": "वह लिंक नहीं खुला। कनेक्शन जाँचें, या पेज खोलकर Tenzy पर शेयर करें।",
+  "it": "Impossibile aprire il link. Controlla la connessione, oppure apri la pagina e condividila con Tenzy.",
+  "ja": "リンクを開けませんでした。接続を確認するか、ページを開いてTenzyに共有してください。",
+  "pt": "Não foi possível abrir o link. Verifique a conexão ou abra a página e compartilhe com o Tenzy.",
+  "zh": "无法打开该链接。请检查网络，或打开页面后分享给 Tenzy。"
+ },
+ "Details about you can go to partners, advertisers or related companies, not just this one.": {
+  "de": "Angaben über dich können an Partner, Werbetreibende oder verbundene Firmen gehen, nicht nur an diese.",
+  "es": "Tus datos pueden ir a socios, anunciantes o empresas relacionadas, no solo a esta.",
+  "fr": "Des informations sur toi peuvent aller à des partenaires, annonceurs ou sociétés liées, pas seulement à celle-ci.",
+  "hi": "आपकी जानकारी सिर्फ़ इस कंपनी नहीं, साझेदारों, विज्ञापनदाताओं या जुड़ी कंपनियों तक जा सकती है।",
+  "it": "I tuoi dati possono andare a partner, inserzionisti o società collegate, non solo a questa.",
+  "ja": "あなたの情報は、この会社だけでなく提携先や広告主、関連会社にも渡る場合があります。",
+  "pt": "Seus dados podem ir para parceiros, anunciantes ou empresas ligadas, não só esta.",
+  "zh": "你的信息可能会给到合作方、广告商或关联公司，而不只是这家公司。"
+ },
+ "Disputes follow the laws of the place named, which may not be where you live.": {
+  "de": "Streitfälle richten sich nach dem Recht des genannten Orts, nicht unbedingt deines Wohnorts.",
+  "es": "Las disputas siguen las leyes del lugar indicado, que puede no ser donde vives.",
+  "fr": "Les litiges suivent les lois du lieu indiqué, qui n'est peut-être pas où tu vis.",
+  "hi": "विवाद बताई गई जगह के कानूनों से चलेंगे, जो शायद आपका निवास स्थान न हो।",
+  "it": "Le controversie seguono le leggi del luogo indicato, che può non essere dove vivi.",
+  "ja": "紛争は記載された地域の法律に従います。あなたの住む場所とは限りません。",
+  "pt": "As disputas seguem as leis do local indicado, que pode não ser onde você mora.",
+  "zh": "纠纷按所写地方的法律处理，未必是你居住的地方。"
+ },
+ "Disputes go to private arbitration, not court": {
+  "de": "Streit geht vor ein Schiedsgericht, nicht vor Gericht",
+  "es": "Las disputas van a arbitraje privado, no a juicio",
+  "fr": "Les litiges vont en arbitrage privé, pas au tribunal",
+  "hi": "विवाद अदालत नहीं, निजी मध्यस्थता में जाएँगे",
+  "it": "Le controversie vanno in arbitrato privato, non in tribunale",
+  "ja": "紛争は裁判ではなく民間の仲裁へ",
+  "pt": "Disputas vão para arbitragem privada, não à justiça",
+  "zh": "纠纷走私人仲裁，而不是法院"
+ },
+ "Explain it": {
+  "de": "Erklären",
+  "es": "Explícalo",
+  "fr": "Explique",
+  "hi": "समझाएँ",
+  "it": "Spiegalo",
+  "ja": "説明して",
+  "pt": "Explicar",
+  "zh": "解释一下"
+ },
+ "If something goes wrong, the most they'll pay you back is capped, often at what you paid them.": {
+  "de": "Wenn etwas schiefgeht, ist ihre Erstattung gedeckelt, oft auf das, was du bezahlt hast.",
+  "es": "Si algo sale mal, lo máximo que te devolverán tiene un tope, a menudo lo que pagaste.",
+  "fr": "En cas de problème, leur remboursement est plafonné, souvent à ce que tu as payé.",
+  "hi": "कुछ गलत होने पर वे जितना लौटाएँगे उसकी सीमा है, अक्सर उतनी जितना आपने चुकाया।",
+  "it": "Se qualcosa va storto, il massimo che ti rimborsano ha un tetto, spesso quanto hai pagato.",
+  "ja": "問題が起きても返金額には上限があり、多くは支払った額までです。",
+  "pt": "Se algo der errado, o máximo que vão devolver tem limite, muitas vezes o que você pagou.",
+  "zh": "出了问题，他们最多赔偿的金额有上限，常常就是你付给他们的钱。"
+ },
+ "If something goes wrong, you usually can't take them to court. A private arbitrator decides, and the decision is hard to appeal.": {
+  "de": "Wenn etwas schiefgeht, kannst du meist nicht klagen. Ein privater Schlichter entscheidet, und das ist schwer anzufechten.",
+  "es": "Si algo sale mal, normalmente no puedes llevarlos a juicio. Decide un árbitro privado y es difícil apelar.",
+  "fr": "En cas de problème, tu ne peux généralement pas aller au tribunal. Un arbitre privé décide, et c'est difficile à contester.",
+  "hi": "कुछ गलत होने पर आप आमतौर पर अदालत नहीं जा सकते। निजी मध्यस्थ फ़ैसला करता है, जिसके ख़िलाफ़ अपील मुश्किल है।",
+  "it": "Se qualcosa va storto, di solito non puoi fare causa. Decide un arbitro privato ed è difficile fare ricorso.",
+  "ja": "問題があっても通常は裁判にできず、民間の仲裁人が判断し、その決定は覆しにくいです。",
+  "pt": "Se algo der errado, em geral você não pode processar. Um árbitro privado decide, e é difícil recorrer.",
+  "zh": "出了问题，你通常不能起诉，由私人仲裁员裁决，而且很难上诉。"
+ },
+ "In plain words": {
+  "de": "In einfachen Worten",
+  "es": "En palabras sencillas",
+  "fr": "En termes simples",
+  "hi": "आसान शब्दों में",
+  "it": "In parole semplici",
+  "ja": "かんたんに言うと",
+  "pt": "Em palavras simples",
+  "zh": "用大白话说"
+ },
+ "Interest and payment rules": {
+  "de": "Zins- und Zahlungsregeln",
+  "es": "Reglas de intereses y pagos",
+  "fr": "Règles d'intérêts et de paiement",
+  "hi": "ब्याज और भुगतान के नियम",
+  "it": "Regole su interessi e pagamenti",
+  "ja": "利息と支払いのルール",
+  "pt": "Regras de juros e pagamento",
+  "zh": "利息和还款规则"
+ },
+ "It renews and charges you automatically": {
+  "de": "Es verlängert sich und bucht automatisch ab",
+  "es": "Se renueva y te cobra automáticamente",
+  "fr": "Ça se renouvelle et te facture automatiquement",
+  "hi": "यह अपने आप नवीनीकृत होकर पैसे काटता है",
+  "it": "Si rinnova e addebita in automatico",
+  "ja": "自動更新され、自動で請求されます",
+  "pt": "Renova e cobra automaticamente",
+  "zh": "会自动续订并扣款"
+ },
+ "Keep using it and you've said yes": {
+  "de": "Weiter nutzen heißt zustimmen",
+  "es": "Si sigues usándolo, has dicho que sí",
+  "fr": "Continuer à l'utiliser vaut accord",
+  "hi": "इस्तेमाल जारी रखा तो आपने हाँ कह दी",
+  "it": "Se continui a usarlo, hai detto sì",
+  "ja": "使い続けると同意したことになります",
+  "pt": "Continuar usando é dizer sim",
+  "zh": "继续使用就等于同意"
+ },
+ "No refunds": {
+  "de": "Keine Erstattung",
+  "es": "Sin reembolsos",
+  "fr": "Pas de remboursement",
+  "hi": "कोई रिफ़ंड नहीं",
+  "it": "Nessun rimborso",
+  "ja": "返金なし",
+  "pt": "Sem reembolso",
+  "zh": "不退款"
+ },
+ "No words found in those screenshots. Try a sharper one.": {
+  "de": "Keine Wörter auf diesen Screenshots gefunden. Versuch einen schärferen.",
+  "es": "No se encontraron palabras en esas capturas. Prueba una más nítida.",
+  "fr": "Aucun mot trouvé sur ces captures. Essaie une plus nette.",
+  "hi": "इन स्क्रीनशॉट में कोई शब्द नहीं मिले। ज़्यादा साफ़ वाला आज़माएँ।",
+  "it": "Nessuna parola trovata negli screenshot. Prova con uno più nitido.",
+  "ja": "スクショに文字が見つかりません。もっと鮮明なものでお試しください。",
+  "pt": "Nenhuma palavra nas capturas. Tente uma mais nítida.",
+  "zh": "截图里没找到文字。换一张更清晰的试试。"
+ },
+ "Not legal advice. Explained by Tenzy.": {
+  "de": "Keine Rechtsberatung. Erklärt von Tenzy.",
+  "es": "No es asesoramiento legal. Explicado por Tenzy.",
+  "fr": "Pas un conseil juridique. Expliqué par Tenzy.",
+  "hi": "यह कानूनी सलाह नहीं है। Tenzy द्वारा समझाया गया।",
+  "it": "Non è una consulenza legale. Spiegato da Tenzy.",
+  "ja": "法的助言ではありません。Tenzyによる解説。",
+  "pt": "Não é aconselhamento jurídico. Explicado pelo Tenzy.",
+  "zh": "非法律意见。由 Tenzy 解读。"
+ },
+ "Note the renewal or cancel-by date in your calendar.": {
+  "de": "Trag das Verlängerungs- oder Kündigungsdatum in deinen Kalender ein.",
+  "es": "Anota en tu calendario la fecha de renovación o de cancelación.",
+  "fr": "Note la date de renouvellement ou de résiliation dans ton agenda.",
+  "hi": "नवीनीकरण या रद्द करने की तारीख़ कैलेंडर में लिख लें।",
+  "it": "Segna nel calendario la data di rinnovo o di disdetta.",
+  "ja": "更新日や解約期限をカレンダーに入れておきましょう。",
+  "pt": "Anote no calendário a data de renovação ou de cancelamento.",
+  "zh": "把续订或取消截止日期记到日历里。"
+ },
+ "Nothing changed since you last checked.": {
+  "de": "Seit deiner letzten Prüfung hat sich nichts geändert.",
+  "es": "Nada cambió desde la última vez que lo revisaste.",
+  "fr": "Rien n'a changé depuis ta dernière vérification.",
+  "hi": "पिछली बार जाँचने के बाद कुछ नहीं बदला।",
+  "it": "Nulla è cambiato dall'ultimo controllo.",
+  "ja": "前回の確認から変更はありません。",
+  "pt": "Nada mudou desde a última vez que você conferiu.",
+  "zh": "自上次检查以来没有变化。"
+ },
+ "Once you pay, you may not get money back, even if you stop using it.": {
+  "de": "Einmal bezahlt, bekommst du dein Geld evtl. nicht zurück, auch wenn du es nicht mehr nutzt.",
+  "es": "Una vez pagas, quizá no recuperes el dinero aunque dejes de usarlo.",
+  "fr": "Une fois payé, tu ne seras peut-être pas remboursé, même si tu arrêtes de l'utiliser.",
+  "hi": "एक बार भुगतान करने पर पैसा वापस नहीं मिल सकता, भले आप इस्तेमाल बंद कर दें।",
+  "it": "Una volta pagato, potresti non riavere i soldi, anche se smetti di usarlo.",
+  "ja": "一度支払うと、使うのをやめても返金されない場合があります。",
+  "pt": "Depois de pagar, você pode não ter o dinheiro de volta, mesmo parando de usar.",
+  "zh": "一旦付款，即使不再使用也可能拿不回钱。"
+ },
+ "Open the link in the email, then share that page to Tenzy to see what's in it.": {
+  "de": "Öffne den Link in der E-Mail und teile die Seite mit Tenzy, um zu sehen, was drinsteht.",
+  "es": "Abre el enlace del correo y comparte esa página con Tenzy para ver qué contiene.",
+  "fr": "Ouvre le lien de l'e-mail, puis partage la page avec Tenzy pour voir ce qu'elle contient.",
+  "hi": "ईमेल का लिंक खोलें, फिर वह पेज Tenzy पर शेयर करें ताकि पता चले उसमें क्या है।",
+  "it": "Apri il link nell'email, poi condividi la pagina con Tenzy per vedere cosa contiene.",
+  "ja": "メールのリンクを開き、そのページをTenzyに共有すると中身がわかります。",
+  "pt": "Abra o link do e-mail e compartilhe a página com o Tenzy para ver o que há nela.",
+  "zh": "打开邮件里的链接，再把该页面分享给 Tenzy，就能看到内容。"
+ },
+ "Opening the terms page…": {
+  "de": "Bedingungen werden geöffnet…",
+  "es": "Abriendo la página de términos…",
+  "fr": "Ouverture de la page des conditions…",
+  "hi": "शर्तों का पेज खुल रहा है…",
+  "it": "Apertura della pagina dei termini…",
+  "ja": "規約ページを開いています…",
+  "pt": "Abrindo a página dos termos…",
+  "zh": "正在打开条款页面…"
+ },
+ "Paste the email or terms here": {
+  "de": "E-Mail oder Bedingungen hier einfügen",
+  "es": "Pega aquí el correo o los términos",
+  "fr": "Colle l'e-mail ou les conditions ici",
+  "hi": "ईमेल या शर्तें यहाँ पेस्ट करें",
+  "it": "Incolla qui l'email o i termini",
+  "ja": "メールや規約をここに貼り付け",
+  "pt": "Cole o e-mail ou os termos aqui",
+  "zh": "在此粘贴邮件或条款"
+ },
+ "Reading it for you…": {
+  "de": "Wird für dich gelesen…",
+  "es": "Leyéndolo por ti…",
+  "fr": "Lecture en cours pour toi…",
+  "hi": "आपके लिए पढ़ रहा है…",
+  "it": "Lo leggo per te…",
+  "ja": "あなたの代わりに読んでいます…",
+  "pt": "Lendo para você…",
+  "zh": "正在为你阅读…"
+ },
+ "Reading the screenshots…": {
+  "de": "Screenshots werden gelesen…",
+  "es": "Leyendo las capturas…",
+  "fr": "Lecture des captures…",
+  "hi": "स्क्रीनशॉट पढ़ रहा है…",
+  "it": "Lettura degli screenshot…",
+  "ja": "スクショを読み取り中…",
+  "pt": "Lendo as capturas…",
+  "zh": "正在读取截图…"
+ },
+ "Screenshots": {
+  "de": "Bildschirmfotos",
+  "es": "Capturas de pantalla",
+  "fr": "Captures d'écran",
+  "hi": "स्क्रीनशॉट",
+  "it": "Screenshot",
+  "ja": "スクリーンショット",
+  "pt": "Capturas de ecrã",
+  "zh": "截图"
+ },
+ "Sensitive details are collected": {
+  "de": "Sensible Daten werden erfasst",
+  "es": "Se recogen datos sensibles",
+  "fr": "Des données sensibles sont collectées",
+  "hi": "संवेदनशील जानकारी ली जाती है",
+  "it": "Vengono raccolti dati sensibili",
+  "ja": "センシティブな情報が収集されます",
+  "pt": "Dados sensíveis são coletados",
+  "zh": "会收集敏感信息"
+ },
+ "Share this summary": {
+  "de": "Zusammenfassung teilen",
+  "es": "Compartir este resumen",
+  "fr": "Partager ce résumé",
+  "hi": "यह सारांश शेयर करें",
+  "it": "Condividi questo riepilogo",
+  "ja": "この要約を共有",
+  "pt": "Compartilhar este resumo",
+  "zh": "分享这份摘要"
+ },
+ "Some actions cost money. Check which ones apply to how you use it.": {
+  "de": "Manche Aktionen kosten Geld. Prüf, welche auf deine Nutzung zutreffen.",
+  "es": "Algunas acciones cuestan dinero. Revisa cuáles se aplican a tu uso.",
+  "fr": "Certaines actions coûtent de l'argent. Vérifie lesquelles te concernent.",
+  "hi": "कुछ कामों पर पैसे लगते हैं। देखें आपके इस्तेमाल पर कौन से लागू हैं।",
+  "it": "Alcune azioni costano. Controlla quali valgono per come lo usi.",
+  "ja": "一部の操作は有料です。自分の使い方に当てはまるか確認を。",
+  "pt": "Algumas ações custam dinheiro. Veja quais se aplicam ao seu uso.",
+  "zh": "有些操作要收费。看看哪些和你的使用方式有关。"
+ },
+ "Terms from a company. Here are the parts that matter most, in plain words.": {
+  "de": "Bedingungen eines Unternehmens. Hier sind die wichtigsten Teile in einfachen Worten.",
+  "es": "Términos de una empresa. Aquí están las partes más importantes, en palabras sencillas.",
+  "fr": "Conditions d'une entreprise. Voici les parties qui comptent le plus, en termes simples.",
+  "hi": "एक कंपनी की शर्तें। सबसे ज़रूरी हिस्से आसान शब्दों में यहाँ हैं।",
+  "it": "Termini di un'azienda. Ecco le parti più importanti, in parole semplici.",
+  "ja": "会社の規約です。大事な部分をかんたんにまとめました。",
+  "pt": "Termos de uma empresa. Aqui estão as partes mais importantes, em palavras simples.",
+  "zh": "一家公司的条款。最重要的部分用大白话列在这里。"
+ },
+ "Terms from a company. Tenzy didn't find any of the clauses people most often regret, but read anything about money closely.": {
+  "de": "Bedingungen eines Unternehmens. Tenzy fand keine der Klauseln, die man oft bereut, aber lies alles zu Geld genau.",
+  "es": "Términos de una empresa. Tenzy no encontró las cláusulas de las que más se arrepiente la gente, pero lee con atención lo que trate de dinero.",
+  "fr": "Conditions d'une entreprise. Tenzy n'a trouvé aucune des clauses qu'on regrette le plus, mais lis bien tout ce qui touche à l'argent.",
+  "hi": "एक कंपनी की शर्तें। Tenzy को वे शर्तें नहीं मिलीं जिन पर लोग अक्सर पछताते हैं, फिर भी पैसे से जुड़ी बातें ध्यान से पढ़ें।",
+  "it": "Termini di un'azienda. Tenzy non ha trovato le clausole di cui ci si pente di più, ma leggi bene tutto ciò che riguarda i soldi.",
+  "ja": "会社の規約です。後悔しがちな条項は見つかりませんでしたが、お金に関する部分はよく読んでください。",
+  "pt": "Termos de uma empresa. O Tenzy não achou as cláusulas de que as pessoas mais se arrependem, mas leia com atenção o que fala de dinheiro.",
+  "zh": "一家公司的条款。Tenzy 没发现人们最常后悔的条款，但涉及钱的部分请仔细看。"
+ },
+ "There are fees": {
+  "de": "Es gibt Gebühren",
+  "es": "Hay comisiones",
+  "fr": "Il y a des frais",
+  "hi": "शुल्क हैं",
+  "it": "Ci sono commissioni",
+  "ja": "手数料があります",
+  "pt": "Há taxas",
+  "zh": "有费用"
+ },
+ "There are rules on interest or minimum payments. The numbers matter if you carry a balance.": {
+  "de": "Es gibt Regeln zu Zinsen oder Mindestzahlungen. Die Zahlen zählen, wenn du einen Saldo hast.",
+  "es": "Hay reglas sobre intereses o pagos mínimos. Las cifras importan si dejas saldo pendiente.",
+  "fr": "Il y a des règles sur les intérêts ou paiements minimum. Les chiffres comptent si tu gardes un solde.",
+  "hi": "ब्याज या न्यूनतम भुगतान के नियम हैं। बकाया रखने पर ये आँकड़े मायने रखते हैं।",
+  "it": "Ci sono regole su interessi o pagamenti minimi. I numeri contano se hai un saldo aperto.",
+  "ja": "利息や最低支払額のルールがあります。残高を持ち越すなら数字が重要です。",
+  "pt": "Há regras de juros ou pagamento mínimo. Os números importam se você deixa saldo.",
+  "zh": "有关于利息或最低还款的规定。如果你有欠款，这些数字很重要。"
+ },
+ "There's a way to opt out": {
+  "de": "Du kannst widersprechen",
+  "es": "Hay una forma de excluirte",
+  "fr": "Il existe un moyen de refuser",
+  "hi": "बाहर निकलने का तरीका है",
+  "it": "C'è un modo per rinunciare",
+  "ja": "オプトアウトの方法があります",
+  "pt": "Há como recusar",
+  "zh": "有退出的方法"
+ },
+ "These terms aren't fixed. They can update them, usually with notice like this email.": {
+  "de": "Diese Bedingungen sind nicht fest. Sie können sie ändern, meist mit einer Mitteilung wie dieser.",
+  "es": "Estos términos no son fijos. Pueden cambiarlos, normalmente avisando como en este correo.",
+  "fr": "Ces conditions ne sont pas figées. Ils peuvent les modifier, en général avec un avis comme cet e-mail.",
+  "hi": "ये शर्तें तय नहीं हैं। वे इन्हें बदल सकते हैं, अक्सर इसी तरह के ईमेल से बताकर।",
+  "it": "Questi termini non sono fissi. Possono cambiarli, di solito avvisando come in questa email.",
+  "ja": "この規約は固定ではありません。このメールのような通知で変更されることがあります。",
+  "pt": "Estes termos não são fixos. Eles podem mudá-los, geralmente avisando como neste e-mail.",
+  "zh": "这些条款不是固定的，他们可以修改，通常会像这封邮件一样通知。"
+ },
+ "They can change the rules later": {
+  "de": "Sie können die Regeln später ändern",
+  "es": "Pueden cambiar las reglas más adelante",
+  "fr": "Ils peuvent changer les règles plus tard",
+  "hi": "वे बाद में नियम बदल सकते हैं",
+  "it": "Possono cambiare le regole in seguito",
+  "ja": "後からルールを変えられます",
+  "pt": "Eles podem mudar as regras depois",
+  "zh": "他们以后可以改规则"
+ },
+ "They can close your account at any time": {
+  "de": "Sie können dein Konto jederzeit schließen",
+  "es": "Pueden cerrar tu cuenta en cualquier momento",
+  "fr": "Ils peuvent fermer ton compte à tout moment",
+  "hi": "वे कभी भी आपका खाता बंद कर सकते हैं",
+  "it": "Possono chiudere il tuo account in qualsiasi momento",
+  "ja": "いつでもアカウントを停止できます",
+  "pt": "Eles podem fechar sua conta a qualquer momento",
+  "zh": "他们可以随时关闭你的账户"
+ },
+ "They can shut your account, sometimes without warning. Keep your own copies of anything important.": {
+  "de": "Sie können dein Konto sperren, manchmal ohne Vorwarnung. Bewahr Kopien von Wichtigem selbst auf.",
+  "es": "Pueden cerrar tu cuenta, a veces sin aviso. Guarda tus propias copias de lo importante.",
+  "fr": "Ils peuvent fermer ton compte, parfois sans prévenir. Garde tes propres copies de ce qui compte.",
+  "hi": "वे कभी-कभी बिना चेतावनी खाता बंद कर सकते हैं। ज़रूरी चीज़ों की अपनी कॉपी रखें।",
+  "it": "Possono chiudere l'account, a volte senza preavviso. Tieni copie tue delle cose importanti.",
+  "ja": "予告なくアカウントを停止されることも。大事なものは自分でも保存を。",
+  "pt": "Podem encerrar sua conta, às vezes sem aviso. Guarde cópias do que for importante.",
+  "zh": "他们可能不提前通知就封号。重要的东西请自己留备份。"
+ },
+ "They can use what you post": {
+  "de": "Sie dürfen nutzen, was du postest",
+  "es": "Pueden usar lo que publicas",
+  "fr": "Ils peuvent utiliser ce que tu publies",
+  "hi": "आप जो पोस्ट करते हैं, वे उसका इस्तेमाल कर सकते हैं",
+  "it": "Possono usare ciò che pubblichi",
+  "ja": "投稿した内容を使われます",
+  "pt": "Eles podem usar o que você posta",
+  "zh": "他们可以使用你发布的内容"
+ },
+ "They collect very personal details like your face, fingerprint, exact location or health. Check what you can switch off.": {
+  "de": "Sie erfassen sehr persönliche Daten wie Gesicht, Fingerabdruck, genauen Standort oder Gesundheit. Prüf, was du abschalten kannst.",
+  "es": "Recogen datos muy personales como tu cara, huella, ubicación exacta o salud. Revisa qué puedes desactivar.",
+  "fr": "Ils collectent des données très personnelles comme ton visage, ton empreinte, ta position exacte ou ta santé. Vérifie ce que tu peux désactiver.",
+  "hi": "वे चेहरा, उँगलियों के निशान, सटीक लोकेशन या सेहत जैसी बहुत निजी जानकारी लेते हैं। देखें क्या बंद कर सकते हैं।",
+  "it": "Raccolgono dati molto personali come volto, impronta, posizione esatta o salute. Controlla cosa puoi disattivare.",
+  "ja": "顔、指紋、正確な位置、健康などとても個人的な情報を集めます。オフにできる項目を確認を。",
+  "pt": "Coletam dados muito pessoais como rosto, digital, localização exata ou saúde. Veja o que dá para desligar.",
+  "zh": "他们会收集人脸、指纹、精确位置或健康等非常私人的信息。看看哪些可以关闭。"
+ },
+ "They may sell details about you to other companies. Check for a 'Do not sell my information' setting.": {
+  "de": "Sie dürfen Angaben über dich an andere Firmen verkaufen. Such nach einer Einstellung „Meine Daten nicht verkaufen“.",
+  "es": "Pueden vender tus datos a otras empresas. Busca un ajuste de «No vender mi información».",
+  "fr": "Ils peuvent vendre des informations sur toi à d'autres sociétés. Cherche un réglage « Ne pas vendre mes informations ».",
+  "hi": "वे आपकी जानकारी दूसरी कंपनियों को बेच सकते हैं। 'मेरी जानकारी न बेचें' सेटिंग देखें।",
+  "it": "Possono vendere i tuoi dati ad altre aziende. Cerca un'impostazione «Non vendere i miei dati».",
+  "ja": "あなたの情報を他社に売る場合があります。「情報を販売しない」設定を探しましょう。",
+  "pt": "Podem vender seus dados a outras empresas. Procure a opção “Não vender minhas informações”.",
+  "zh": "他们可能把你的信息卖给其他公司。找找“不出售我的信息”设置。"
+ },
+ "This explains the text in everyday words. It isn't legal advice. For questions about your rights, ask a lawyer or the company.": {
+  "de": "Das erklärt den Text in Alltagssprache. Es ist keine Rechtsberatung. Bei Fragen zu deinen Rechten frag einen Anwalt oder das Unternehmen.",
+  "es": "Esto explica el texto con palabras cotidianas. No es asesoramiento legal. Si tienes dudas sobre tus derechos, consulta a un abogado o a la empresa.",
+  "fr": "Ceci explique le texte en mots de tous les jours. Ce n'est pas un conseil juridique. Pour toute question sur tes droits, demande à un avocat ou à l'entreprise.",
+  "hi": "यह टेक्स्ट को रोज़मर्रा के शब्दों में समझाता है। यह कानूनी सलाह नहीं है। अपने अधिकारों के सवाल वकील या कंपनी से पूछें।",
+  "it": "Spiega il testo con parole di tutti i giorni. Non è una consulenza legale. Per domande sui tuoi diritti, chiedi a un avvocato o all'azienda.",
+  "ja": "文章を日常の言葉で説明するものです。法的助言ではありません。権利についての質問は弁護士か会社に確認してください。",
+  "pt": "Isto explica o texto em palavras do dia a dia. Não é aconselhamento jurídico. Para dúvidas sobre seus direitos, consulte um advogado ou a empresa.",
+  "zh": "这里用日常话解释文字内容，不构成法律意见。关于你的权利，请咨询律师或该公司。"
+ },
+ "This says whether the money you keep there is protected if the company fails. Read this part closely.": {
+  "de": "Hier steht, ob dein Geld dort geschützt ist, falls die Firma pleitegeht. Lies diesen Teil genau.",
+  "es": "Esto indica si tu dinero está protegido si la empresa quiebra. Lee esta parte con atención.",
+  "fr": "Ceci dit si l'argent que tu y gardes est protégé si l'entreprise fait faillite. Lis cette partie attentivement.",
+  "hi": "यह बताता है कि कंपनी डूबने पर वहाँ रखा आपका पैसा सुरक्षित है या नहीं। यह हिस्सा ध्यान से पढ़ें।",
+  "it": "Dice se i soldi che tieni lì sono protetti se l'azienda fallisce. Leggi bene questa parte.",
+  "ja": "会社が破綻したとき預けたお金が守られるかが書かれています。よく読んでください。",
+  "pt": "Diz se o dinheiro que você deixa lá está protegido se a empresa quebrar. Leia com atenção.",
+  "zh": "这说明公司倒闭时你存在那里的钱是否受保护。请仔细阅读。"
+ },
+ "Tip: in the email, tap the link to the terms, then Share › Tenzy. That page has what you're actually agreeing to.": {
+  "de": "Tipp: Tippe in der E-Mail auf den Link zu den Bedingungen, dann Teilen › Tenzy. Auf der Seite steht, wozu du wirklich zustimmst.",
+  "es": "Consejo: en el correo, toca el enlace a los términos y luego Compartir › Tenzy. Esa página tiene lo que realmente aceptas.",
+  "fr": "Astuce : dans l'e-mail, touche le lien vers les conditions, puis Partager › Tenzy. Cette page contient ce que tu acceptes vraiment.",
+  "hi": "सुझाव: ईमेल में शर्तों के लिंक पर टैप करें, फिर शेयर › Tenzy। उस पेज पर वही है जिस पर आप असल में सहमत हो रहे हैं।",
+  "it": "Consiglio: nell'email tocca il link ai termini, poi Condividi › Tenzy. Quella pagina contiene ciò che accetti davvero.",
+  "ja": "ヒント：メールの規約リンクを開き、共有 › Tenzy。実際に同意する内容はそのページにあります。",
+  "pt": "Dica: no e-mail, toque no link dos termos e depois Compartilhar › Tenzy. Essa página tem o que você realmente aceita.",
+  "zh": "提示：在邮件里点条款链接，再点分享 › Tenzy。那个页面才是你真正同意的内容。"
+ },
+ "To avoid the next charge you must cancel by a set time. Note the date.": {
+  "de": "Um die nächste Abbuchung zu vermeiden, musst du bis zu einem Termin kündigen. Merk dir das Datum.",
+  "es": "Para evitar el próximo cargo debes cancelar antes de una fecha. Anótala.",
+  "fr": "Pour éviter le prochain prélèvement, tu dois résilier avant une date. Note-la.",
+  "hi": "अगले शुल्क से बचने के लिए तय समय तक रद्द करना होगा। तारीख़ नोट करें।",
+  "it": "Per evitare il prossimo addebito devi disdire entro una data. Segnala.",
+  "ja": "次の請求を避けるには期限までに解約が必要。日付をメモしましょう。",
+  "pt": "Para evitar a próxima cobrança, cancele até uma data. Anote.",
+  "zh": "要避免下次扣款，需在规定时间前取消。记下日期。"
+ },
+ "Used for ads and tracking": {
+  "de": "Für Werbung und Tracking genutzt",
+  "es": "Se usa para anuncios y seguimiento",
+  "fr": "Utilisé pour la pub et le suivi",
+  "hi": "विज्ञापन और ट्रैकिंग में इस्तेमाल",
+  "it": "Usato per pubblicità e tracciamento",
+  "ja": "広告やトラッキングに使われます",
+  "pt": "Usado para anúncios e rastreamento",
+  "zh": "用于广告和追踪"
+ },
+ "What Am I Agreeing To?": {
+  "de": "Wozu stimme ich zu?",
+  "es": "¿Qué estoy aceptando?",
+  "fr": "J'accepte quoi ?",
+  "hi": "मैं किस बात पर सहमत हो रहा हूँ?",
+  "it": "Cosa sto accettando?",
+  "ja": "何に同意しているの？",
+  "pt": "Com o que estou concordando?",
+  "zh": "我在同意什么？"
+ },
+ "What it means for you": {
+  "de": "Was es für dich bedeutet",
+  "es": "Qué significa para ti",
+  "fr": "Ce que ça veut dire pour toi",
+  "hi": "आपके लिए इसका मतलब",
+  "it": "Cosa significa per te",
+  "ja": "あなたへの影響",
+  "pt": "O que isso significa para você",
+  "zh": "对你意味着什么"
+ },
+ "What they owe you is limited": {
+  "de": "Ihre Haftung ist begrenzt",
+  "es": "Lo que te deben está limitado",
+  "fr": "Ce qu'ils te doivent est limité",
+  "hi": "वे आपको जितना देंगे उसकी सीमा है",
+  "it": "Ciò che ti devono è limitato",
+  "ja": "補償には上限があります",
+  "pt": "O que te devem é limitado",
+  "zh": "他们的赔偿有限"
+ },
+ "What this email says": {
+  "de": "Was diese E-Mail sagt",
+  "es": "Qué dice este correo",
+  "fr": "Ce que dit cet e-mail",
+  "hi": "यह ईमेल क्या कहता है",
+  "it": "Cosa dice questa email",
+  "ja": "このメールの内容",
+  "pt": "O que este e-mail diz",
+  "zh": "这封邮件说了什么"
+ },
+ "What you can do": {
+  "de": "Was du tun kannst",
+  "es": "Lo que puedes hacer",
+  "fr": "Ce que tu peux faire",
+  "hi": "आप क्या कर सकते हैं",
+  "it": "Cosa puoi fare",
+  "ja": "できること",
+  "pt": "O que você pode fazer",
+  "zh": "你可以做什么"
+ },
+ "What you do can be used to pick the ads you see. Many apps let you turn this off in privacy settings.": {
+  "de": "Was du tust, kann deine Werbung bestimmen. Viele Apps lassen das in den Datenschutzeinstellungen abschalten.",
+  "es": "Lo que haces puede usarse para elegir tus anuncios. Muchas apps permiten desactivarlo en privacidad.",
+  "fr": "Ce que tu fais peut servir à choisir tes pubs. Beaucoup d'apps permettent de le désactiver dans la confidentialité.",
+  "hi": "आप जो करते हैं उससे तय हो सकता है कि कौन से विज्ञापन दिखें। कई ऐप में इसे प्राइवेसी सेटिंग में बंद कर सकते हैं।",
+  "it": "Quello che fai può scegliere gli annunci che vedi. Molte app permettono di disattivarlo nella privacy.",
+  "ja": "行動に応じて表示する広告が選ばれます。多くのアプリでプライバシー設定からオフにできます。",
+  "pt": "O que você faz pode escolher os anúncios que vê. Muitos apps deixam desligar isso na privacidade.",
+  "zh": "你的行为可能被用来挑选你看到的广告。很多应用可在隐私设置里关闭。"
+ },
+ "What you write or upload could be used to improve their AI. Look for a setting to opt out.": {
+  "de": "Was du schreibst oder hochlädst, könnte ihre KI verbessern. Such nach einer Abmelde-Einstellung.",
+  "es": "Lo que escribes o subes podría usarse para mejorar su IA. Busca un ajuste para excluirte.",
+  "fr": "Ce que tu écris ou envoies pourrait améliorer leur IA. Cherche un réglage pour refuser.",
+  "hi": "आप जो लिखते या अपलोड करते हैं, उससे उनका AI बेहतर किया जा सकता है। बाहर निकलने की सेटिंग देखें।",
+  "it": "Ciò che scrivi o carichi potrebbe migliorare la loro IA. Cerca un'impostazione per rinunciare.",
+  "ja": "書いたりアップしたりした内容がAIの改良に使われることも。オプトアウト設定を探しましょう。",
+  "pt": "O que você escreve ou envia pode melhorar a IA deles. Procure uma opção para recusar.",
+  "zh": "你写的或上传的内容可能被用来改进他们的 AI。找找退出设置。"
+ },
+ "What you're agreeing to": {
+  "de": "Wozu du zustimmst",
+  "es": "Lo que aceptas",
+  "fr": "Ce que tu acceptes",
+  "hi": "आप किस बात पर सहमत हो रहे हैं",
+  "it": "Cosa accetti",
+  "ja": "同意する内容",
+  "pt": "Com o que você concorda",
+  "zh": "你在同意什么"
+ },
+ "Where it says so": {
+  "de": "Wo es steht",
+  "es": "Dónde lo dice",
+  "fr": "Où c'est écrit",
+  "hi": "यह कहाँ लिखा है",
+  "it": "Dove lo dice",
+  "ja": "該当する箇所",
+  "pt": "Onde diz isso",
+  "zh": "原文出处"
+ },
+ "Whether your money is insured": {
+  "de": "Ob dein Geld abgesichert ist",
+  "es": "Si tu dinero está asegurado",
+  "fr": "Si ton argent est assuré",
+  "hi": "आपका पैसा बीमित है या नहीं",
+  "it": "Se i tuoi soldi sono assicurati",
+  "ja": "お金が保護されるか",
+  "pt": "Se seu dinheiro tem seguro",
+  "zh": "你的钱是否受保障"
+ },
+ "Which place's laws apply": {
+  "de": "Welches Recht gilt",
+  "es": "Qué leyes se aplican",
+  "fr": "Quelles lois s'appliquent",
+  "hi": "किस जगह का कानून लागू है",
+  "it": "Quali leggi si applicano",
+  "ja": "どこの法律が適用されるか",
+  "pt": "Quais leis se aplicam",
+  "zh": "适用哪里的法律"
+ },
+ "You agree to the terms by keeping on using the service, even if you never open them.": {
+  "de": "Du stimmst den Bedingungen zu, indem du den Dienst weiter nutzt, auch wenn du sie nie öffnest.",
+  "es": "Aceptas los términos al seguir usando el servicio, aunque nunca los abras.",
+  "fr": "Tu acceptes les conditions en continuant d'utiliser le service, même sans jamais les ouvrir.",
+  "hi": "सेवा इस्तेमाल करते रहने से आप शर्तों पर सहमत हो जाते हैं, भले कभी न खोलें।",
+  "it": "Accetti i termini continuando a usare il servizio, anche se non li apri mai.",
+  "ja": "規約を開かなくても、使い続けるだけで同意したことになります。",
+  "pt": "Você aceita os termos ao continuar usando o serviço, mesmo sem nunca abri-los.",
+  "zh": "只要继续使用服务就等于同意条款，即使你从没打开看过。"
+ },
+ "You can opt out.": {
+  "de": "Du kannst widersprechen.",
+  "es": "Puedes excluirte.",
+  "fr": "Tu peux refuser.",
+  "hi": "आप बाहर निकल सकते हैं।",
+  "it": "Puoi rinunciare.",
+  "ja": "オプトアウトできます。",
+  "pt": "Você pode recusar.",
+  "zh": "你可以选择退出。"
+ },
+ "You can say no to part of this, usually by a deadline. Look for how in the terms.": {
+  "de": "Du kannst einem Teil davon widersprechen, meist bis zu einer Frist. Wie, steht in den Bedingungen.",
+  "es": "Puedes rechazar parte de esto, normalmente antes de una fecha. Busca cómo en los términos.",
+  "fr": "Tu peux refuser une partie, en général avant une date limite. Cherche comment dans les conditions.",
+  "hi": "आप इसके कुछ हिस्से को मना कर सकते हैं, आमतौर पर एक समय-सीमा तक। तरीका शर्तों में देखें।",
+  "it": "Puoi rifiutare una parte, di solito entro una scadenza. Cerca come nei termini.",
+  "ja": "一部は期限までに断れます。方法は規約で確認を。",
+  "pt": "Você pode recusar parte disso, em geral até um prazo. Veja como nos termos.",
+  "zh": "你可以拒绝其中一部分，通常有截止日期。在条款里找方法。"
+ },
+ "You can't team up with other customers to sue them together. Each person has to bring their own claim.": {
+  "de": "Du kannst nicht mit anderen Kunden gemeinsam klagen. Jeder muss selbst klagen.",
+  "es": "No puedes unirte a otros clientes para demandarlos juntos. Cada uno debe reclamar por su cuenta.",
+  "fr": "Tu ne peux pas t'associer à d'autres clients pour les poursuivre ensemble. Chacun doit agir seul.",
+  "hi": "आप दूसरे ग्राहकों के साथ मिलकर मुकदमा नहीं कर सकते। हर किसी को अपना दावा अलग करना होगा।",
+  "it": "Non puoi unirti ad altri clienti per fare causa insieme. Ognuno deve agire da solo.",
+  "ja": "他の利用者と一緒に訴えることはできず、各自で請求する必要があります。",
+  "pt": "Você não pode se juntar a outros clientes para processá-los juntos. Cada um precisa reclamar sozinho.",
+  "zh": "你不能和其他客户一起起诉他们，每个人都得单独索赔。"
+ },
+ "You don't have to click anything. Just using it after the change date counts as agreeing.": {
+  "de": "Du musst nichts anklicken. Wer es nach dem Stichtag nutzt, stimmt zu.",
+  "es": "No tienes que pulsar nada. Usarlo después de la fecha del cambio cuenta como aceptar.",
+  "fr": "Tu n'as rien à cliquer. L'utiliser après la date du changement vaut accord.",
+  "hi": "आपको कुछ क्लिक नहीं करना है। बदलाव की तारीख़ के बाद इस्तेमाल करना ही सहमति है।",
+  "it": "Non devi cliccare nulla. Usarlo dopo la data della modifica vale come accettazione.",
+  "ja": "何もクリックしなくても、変更日以降に使うだけで同意になります。",
+  "pt": "Você não precisa clicar em nada. Usar depois da data da mudança já conta como aceitar.",
+  "zh": "你不用点任何东西，变更日期后继续使用就算同意。"
+ },
+ "You give up joining group lawsuits": {
+  "de": "Du verzichtest auf Sammelklagen",
+  "es": "Renuncias a demandas colectivas",
+  "fr": "Tu renonces aux actions collectives",
+  "hi": "आप सामूहिक मुकदमों का हक़ छोड़ते हैं",
+  "it": "Rinunci alle azioni collettive",
+  "ja": "集団訴訟に参加できません",
+  "pt": "Você abre mão de ações coletivas",
+  "zh": "你放弃参与集体诉讼"
+ },
+ "You have %d days.": {
+  "de": "Du hast %d Tage.",
+  "es": "Tienes %d días.",
+  "fr": "Tu as %d jours.",
+  "hi": "आपके पास %d दिन हैं।",
+  "it": "Hai %d giorni.",
+  "ja": "期限は%d日です。",
+  "pt": "Você tem %d dias.",
+  "zh": "你有 %d 天。"
+ },
+ "You keep ownership, but you give them broad rights to copy, show and share what you upload.": {
+  "de": "Es bleibt deins, aber du gibst ihnen weite Rechte, deine Uploads zu kopieren, zu zeigen und zu teilen.",
+  "es": "Sigue siendo tuyo, pero les das amplios derechos para copiar, mostrar y compartir lo que subes.",
+  "fr": "Ça reste à toi, mais tu leur donnes de larges droits pour copier, montrer et partager ce que tu envoies.",
+  "hi": "मालिकाना हक़ आपका रहता है, पर आप उन्हें अपलोड की गई चीज़ें कॉपी करने, दिखाने और शेयर करने के व्यापक अधिकार देते हैं।",
+  "it": "Resta tuo, ma dai loro ampi diritti di copiare, mostrare e condividere ciò che carichi.",
+  "ja": "所有権はあなたのままですが、アップした内容をコピー・表示・共有する広い権利を与えます。",
+  "pt": "Continua sendo seu, mas você dá a eles amplos direitos de copiar, mostrar e compartilhar o que envia.",
+  "zh": "所有权仍归你，但你授予他们广泛的权利去复制、展示和分享你上传的内容。"
+ },
+ "You'll keep paying until you cancel. Set a reminder before the renewal date if you might not want it.": {
+  "de": "Du zahlst weiter, bis du kündigst. Stell vor dem Verlängerungsdatum eine Erinnerung, falls du es nicht mehr willst.",
+  "es": "Seguirás pagando hasta que canceles. Pon un recordatorio antes de la renovación si quizá no lo quieras.",
+  "fr": "Tu continueras à payer jusqu'à résiliation. Mets un rappel avant le renouvellement si tu risques de ne plus le vouloir.",
+  "hi": "रद्द करने तक भुगतान चलता रहेगा। अगर शायद न चाहिए तो नवीनीकरण से पहले रिमाइंडर लगाएँ।",
+  "it": "Continuerai a pagare finché non disdici. Metti un promemoria prima del rinnovo se potresti non volerlo.",
+  "ja": "解約するまで支払いが続きます。不要になりそうなら更新日前にリマインダーを。",
+  "pt": "Você continuará pagando até cancelar. Crie um lembrete antes da renovação se talvez não quiser.",
+  "zh": "取消前会一直扣费。如果可能不想要，在续订日前设个提醒。"
+ },
+ "Your content may train their AI": {
+  "de": "Deine Inhalte trainieren evtl. ihre KI",
+  "es": "Tu contenido puede entrenar su IA",
+  "fr": "Ton contenu peut entraîner leur IA",
+  "hi": "आपकी सामग्री उनके AI को सिखा सकती है",
+  "it": "I tuoi contenuti possono addestrare la loro IA",
+  "ja": "投稿がAIの学習に使われる可能性",
+  "pt": "Seu conteúdo pode treinar a IA deles",
+  "zh": "你的内容可能被用于训练他们的 AI"
+ },
+ "Your information is shared with other companies": {
+  "de": "Deine Daten gehen an andere Firmen",
+  "es": "Tus datos se comparten con otras empresas",
+  "fr": "Tes données sont partagées avec d'autres sociétés",
+  "hi": "आपकी जानकारी दूसरी कंपनियों से साझा होती है",
+  "it": "I tuoi dati sono condivisi con altre aziende",
+  "ja": "情報が他社と共有されます",
+  "pt": "Seus dados são compartilhados com outras empresas",
+  "zh": "你的信息会共享给其他公司"
+ },
+ "Your information may be sold": {
+  "de": "Deine Daten können verkauft werden",
+  "es": "Tus datos pueden venderse",
+  "fr": "Tes données peuvent être vendues",
+  "hi": "आपकी जानकारी बेची जा सकती है",
+  "it": "I tuoi dati possono essere venduti",
+  "ja": "情報が売られる可能性",
+  "pt": "Seus dados podem ser vendidos",
+  "zh": "你的信息可能被出售"
+ },
+ "new or changed parts since you last checked": {
+  "de": "neue oder geänderte Teile seit deiner letzten Prüfung",
+  "es": "partes nuevas o cambiadas desde tu última revisión",
+  "fr": "parties nouvelles ou modifiées depuis ta dernière vérification",
+  "hi": "पिछली जाँच के बाद नए या बदले हिस्से",
+  "it": "parti nuove o cambiate dall'ultimo controllo",
+  "ja": "前回確認から新しく・変わった箇所",
+  "pt": "partes novas ou alteradas desde a última conferência",
+  "zh": "自上次检查以来新增或修改的部分"
+ },
+ "removed": {
+  "de": "entfernt",
+  "es": "eliminadas",
+  "fr": "supprimées",
+  "hi": "हटाए गए",
+  "it": "rimosse",
+  "ja": "件削除",
+  "pt": "removidas",
+  "zh": "已删除"
+ },
+ "…or the link to the terms": {
+  "de": "…oder der Link zu den Bedingungen",
+  "es": "…o el enlace a los términos",
+  "fr": "…ou le lien vers les conditions",
+  "hi": "…या शर्तों का लिंक",
+  "it": "…o il link ai termini",
+  "ja": "…または規約へのリンク",
+  "pt": "…ou o link dos termos",
+  "zh": "…或条款链接"
  }
 }
