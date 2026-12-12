@@ -1,40 +1,40 @@
-2026-12-12 09:29:26.296486+0000 HandyTools[7954:37964] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 09:29:26.302555+0000 HandyTools[7954:37964] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|dust|11.2 s of video in 26.2 s
-Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (33.189 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
-2026-12-12 09:29:55.005620+0000 HandyTools[7954:40555] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 09:29:55.009322+0000 HandyTools[7954:40555] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|glitch|8.9 s of video in 23.5 s
-Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (25.712 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
-2026-12-12 09:30:22.111300+0000 HandyTools[7954:38875] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 09:30:22.115077+0000 HandyTools[7954:38875] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|heart|10.6 s of video in 86.2 s
-Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (89.826 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
-2026-12-12 09:31:51.743201+0000 HandyTools[7954:40555] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 09:31:51.766337+0000 HandyTools[7954:40555] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|iris|10.1 s of video in 30.6 s
-Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (33.962 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
-2026-12-12 09:32:31.581721+0000 HandyTools[7954:40371] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 09:32:31.585894+0000 HandyTools[7954:40371] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|kenBurns|10.1 s of video in 23.2 s
-Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (32.640 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
-2026-12-12 09:33:08.247930+0000 HandyTools[7954:37963] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 09:33:08.251109+0000 HandyTools[7954:37963] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|lightLeak|11.2 s of video in 19.2 s
-Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (32.515 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
-2026-12-12 09:33:33.349355+0000 HandyTools[7954:31441] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 09:33:33.353170+0000 HandyTools[7954:31441] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|pixelate|10.1 s of video in 21.7 s
-Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (27.617 seconds).
+2026-12-12 11:35:54.040792+0000 HandyTools[4020:40060] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 11:35:54.042541+0000 HandyTools[4020:40060] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|pixelate|10.1 s of video in 15.9 s
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (18.471 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
-2026-12-12 09:33:58.505105+0000 HandyTools[7954:57366] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 09:33:58.512537+0000 HandyTools[7954:57366] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|ripple|11.2 s of video in 24.0 s
-Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' passed (27.376 seconds).
+2026-12-12 11:36:11.953979+0000 HandyTools[4020:40060] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 11:36:11.955292+0000 HandyTools[4020:40060] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|ripple|11.2 s of video in 15.0 s
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' passed (17.012 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' started.
+2026-12-12 11:36:28.706654+0000 HandyTools[4020:37528] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 11:36:28.707913+0000 HandyTools[4020:37528] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|copyMachine|11.2 s of video in 13.0 s
+Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' passed (14.769 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' started.
+2026-12-12 11:36:43.282730+0000 HandyTools[4020:23173] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 11:36:43.284353+0000 HandyTools[4020:23173] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|slide|9.5 s of video in 10.2 s
+Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' passed (11.772 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' started.
+2026-12-12 11:36:55.343065+0000 HandyTools[4020:23172] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 11:36:55.344439+0000 HandyTools[4020:23172] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|swirl|10.6 s of video in 11.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' passed (13.532 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' started.
+2026-12-12 11:37:08.991586+0000 HandyTools[4020:23173] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 11:37:08.993782+0000 HandyTools[4020:23173] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|blinds|10.1 s of video in 8.7 s
+Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' passed (10.671 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' started.
+2026-12-12 11:37:19.453953+0000 HandyTools[4020:23172] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 11:37:19.455680+0000 HandyTools[4020:23172] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|cardFlip|10.6 s of video in 8.1 s
+Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' passed (9.855 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' started.
+2026-12-12 11:37:30.871143+0000 HandyTools[4020:23171] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 11:37:30.872948+0000 HandyTools[4020:23171] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|carousel|15.5 s of video in 13.3 s
+Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' passed (16.619 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' started.
