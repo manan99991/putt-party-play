@@ -243,7 +243,7 @@ object ExtraSteps {
     // ------------------------------------------------------------------ helpers
 
     /** The page's HTML. Only the page the person asked for is fetched; nothing is sent besides the request itself. */
-    private fun fetch(link: String): String? = try {
+    internal fun fetch(link: String): String? = try {
         val c = (URL(link.replaceFirst("http://", "https://")).openConnection() as HttpURLConnection)
         c.connectTimeout = 15_000; c.readTimeout = 20_000; c.instanceFollowRedirects = true
         c.setRequestProperty("User-Agent", "Mozilla/5.0 (Mobile) Tenzy")

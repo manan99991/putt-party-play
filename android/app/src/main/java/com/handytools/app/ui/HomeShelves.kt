@@ -36,7 +36,7 @@ object HomeShelves {
         Shelf("audio", "Audio", "Record, listen and sleep",
             listOf("voice", "rest", "hearing")),
         Shelf("words", "Words", "Translate, read aloud, check and plan",
-            listOf("translate", "lens", "safety", "texttools", "thinking")),
+            listOf("terms", "translate", "lens", "safety", "texttools", "thinking")),
         // No Alarm tile: that tool was cut on 2 Nov (Google reserves exact alarms for alarm apps), so its screen
         // can't ring. Timers runs only while open, so it isn't offered either.
         // 29 Nov: the car moved here from Phone so Phone fits Shrink Videos and Shrink Photos on one screen (9 a tab).
@@ -61,7 +61,7 @@ object HomeShelves {
         "wallet" to "Keep my cards",
         "cleanup" to "Free up space", "shrinkvideos" to "Shrink big videos", "shrinkphotos" to "Shrink big photos", "storage" to "See what's using space", "myphone" to "About my phone",
         "network" to "Test my internet", "instruments" to "Level and compass", "flashlight" to "Flashlight and SOS",
-        "quick" to "Quick buttons", "findphone" to "Find my phone", "accident" to "After a car accident", "fixit" to "Fix a problem", "inventory" to "List what I own", "parksign" to "Can I park here?", "subfinder" to "Find my subscriptions", "billsplit" to "Split a bill", "parked" to "Find my car", "gpsdash" to "Speedometer",
+        "quick" to "Quick buttons", "findphone" to "Find my phone", "terms" to "Explain the fine print", "accident" to "After a car accident", "fixit" to "Fix a problem", "inventory" to "List what I own", "parksign" to "Can I park here?", "subfinder" to "Find my subscriptions", "billsplit" to "Split a bill", "parked" to "Find my car", "gpsdash" to "Speedometer",
     )
 
     fun jobName(route: String): String? = jobNames[route]
