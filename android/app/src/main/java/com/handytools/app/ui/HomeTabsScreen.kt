@@ -52,7 +52,7 @@ import androidx.compose.material.icons.outlined.PhotoSizeSelectLarge
 import androidx.compose.material.icons.outlined.PhonelinkRing
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.NetworkCheck
-import androidx.compose.material.icons.outlined.Nearby
+import androidx.compose.material.icons.outlined.Wifi
 import androidx.compose.material.icons.outlined.MusicVideo
 import androidx.compose.material.icons.outlined.Movie
 import androidx.compose.material.icons.outlined.Lock
@@ -232,7 +232,7 @@ private fun routeIcon(route: String): ImageVector? = when (route) {
     "zipmaker" -> Icons.Outlined.FolderZip
     "fileviewer" -> Icons.Outlined.FileOpen
     "converter" -> Icons.Outlined.Transform
-    "share" -> Icons.Outlined.Nearby
+    "share" -> Icons.Outlined.Wifi
     "stitch" -> Icons.Outlined.ViewAgenda
     "voice" -> Icons.Outlined.Mic
     "rest" -> Icons.Outlined.Bedtime
