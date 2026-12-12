@@ -29729,6 +29729,16 @@
   "pt": "Feito com suas palavras — toque numa celebração abaixo para trocar.",
   "zh": "根据你的文字生成——点下方的节日即可切换。"
  },
+ "Made into an MP4 on your phone so it plays everywhere. The original file is unchanged.": {
+  "de": "Auf deinem Handy in ein MP4 umgewandelt, damit es überall läuft. Die Originaldatei bleibt unverändert.",
+  "es": "Convertido en MP4 en tu teléfono para que se reproduzca en todas partes. El archivo original no cambia.",
+  "fr": "Converti en MP4 sur ton téléphone pour être lu partout. Le fichier d'origine n'est pas modifié.",
+  "hi": "आपके फ़ोन पर MP4 बनाया गया ताकि यह हर जगह चले। मूल फ़ाइल नहीं बदली।",
+  "it": "Convertito in MP4 sul telefono, così si riproduce ovunque. Il file originale non cambia.",
+  "ja": "どこでも再生できるよう、スマホ内でMP4に変換しました。元のファイルはそのままです。",
+  "pt": "Convertido em MP4 no seu celular para tocar em qualquer lugar. O arquivo original não muda.",
+  "zh": "已在手机上转换为 MP4，随处都能播放。原文件保持不变。"
+ },
  "Made on the phone. A Wi-Fi code lets guests join by scanning — the password never leaves the picture.": {
   "de": "Auf dem Handy erstellt. Ein WLAN-Code lässt Gäste per Scan beitreten — das Passwort verlässt das Bild nie.",
   "es": "Hecho en el teléfono. Un código Wi-Fi permite que los invitados se conecten escaneando — la contraseña nunca sale de la imagen.",
@@ -36839,6 +36849,16 @@
   "pt": "Capturas antigas, duplicados e rajadas aparecem aqui após uma execução.",
   "zh": "运行后，旧截图、重复照片和多余连拍会显示在这里。"
  },
+ "Old videos (DVD, WMV, Flash and more) are played with FFmpeg (ffmpeg.org), licensed under the LGPL 2.1. The exact build Tenzy uses, with its source and licences: github.com/superuser404notfound/FFmpegBuild (version 4.1.1).": {
+  "de": "Alte Videos (DVD, WMV, Flash und mehr) werden mit FFmpeg (ffmpeg.org) abgespielt, lizenziert unter der LGPL 2.1. Die genaue von Tenzy genutzte Version mit Quellcode und Lizenzen: github.com/superuser404notfound/FFmpegBuild (Version 4.1.1).",
+  "es": "Los vídeos antiguos (DVD, WMV, Flash y más) se reproducen con FFmpeg (ffmpeg.org), con licencia LGPL 2.1. La versión exacta que usa Tenzy, con su código y licencias: github.com/superuser404notfound/FFmpegBuild (versión 4.1.1).",
+  "fr": "Les anciennes vidéos (DVD, WMV, Flash et autres) sont lues avec FFmpeg (ffmpeg.org), sous licence LGPL 2.1. La version exacte utilisée par Tenzy, avec son code et ses licences : github.com/superuser404notfound/FFmpegBuild (version 4.1.1).",
+  "hi": "पुराने वीडियो (DVD, WMV, Flash आदि) FFmpeg (ffmpeg.org) से चलाए जाते हैं, जो LGPL 2.1 के तहत लाइसेंस है। Tenzy जो सटीक संस्करण उपयोग करता है, उसका सोर्स और लाइसेंस: github.com/superuser404notfound/FFmpegBuild (संस्करण 4.1.1)।",
+  "it": "I video vecchi (DVD, WMV, Flash e altri) vengono riprodotti con FFmpeg (ffmpeg.org), con licenza LGPL 2.1. La versione esatta usata da Tenzy, con sorgente e licenze: github.com/superuser404notfound/FFmpegBuild (versione 4.1.1).",
+  "ja": "古い動画（DVD、WMV、Flashなど）は、LGPL 2.1でライセンスされたFFmpeg（ffmpeg.org）で再生します。Tenzyが使う正確なビルドとソース、ライセンス：github.com/superuser404notfound/FFmpegBuild（バージョン4.1.1）。",
+  "pt": "Vídeos antigos (DVD, WMV, Flash e outros) são reproduzidos com o FFmpeg (ffmpeg.org), sob licença LGPL 2.1. A versão exata usada pelo Tenzy, com código-fonte e licenças: github.com/superuser404notfound/FFmpegBuild (versão 4.1.1).",
+  "zh": "旧视频（DVD、WMV、Flash 等）使用 FFmpeg（ffmpeg.org）播放，采用 LGPL 2.1 许可。Tenzy 使用的确切版本及其源代码和许可：github.com/superuser404notfound/FFmpegBuild（版本 4.1.1）。"
+ },
  "On": {
   "de": "Am",
   "es": "El",
@@ -38098,6 +38118,16 @@
   "ja": "日記を開く",
   "pt": "Abrir seu diário",
   "zh": "打开你的日记"
+ },
+ "Open-source credits": {
+  "de": "Open-Source-Hinweise",
+  "es": "Créditos de código abierto",
+  "fr": "Crédits open source",
+  "hi": "ओपन-सोर्स श्रेय",
+  "it": "Crediti open source",
+  "ja": "オープンソースのクレジット",
+  "pt": "Créditos de código aberto",
+  "zh": "开源致谢"
  },
  "Opening the photo…": {
   "de": "Foto wird geöffnet …",
@@ -47799,6 +47829,16 @@
   "pt": "Salvar ou compartilhar PDF assinado",
   "zh": "保存或分享已签名的 PDF"
  },
+ "Save or share the MP4": {
+  "de": "MP4 sichern oder teilen",
+  "es": "Guardar o compartir el MP4",
+  "fr": "Enregistrer ou partager le MP4",
+  "hi": "MP4 सेव या शेयर करें",
+  "it": "Salva o condividi l'MP4",
+  "ja": "MP4を保存・共有",
+  "pt": "Salvar ou compartilhar o MP4",
+  "zh": "保存或分享 MP4"
+ },
  "Save or share the PDF": {
   "de": "PDF sichern oder teilen",
   "es": "Guardar o compartir el PDF",
@@ -54758,6 +54798,16 @@
   "ja": "カメラを起動中…または下で写真を選択",
   "pt": "Iniciando a câmera… ou escolha uma foto abaixo",
   "zh": "正在启动相机……或在下方选择照片"
+ },
+ "Starting…": {
+  "de": "Startet…",
+  "es": "Empezando…",
+  "fr": "Démarrage…",
+  "hi": "शुरू हो रहा है…",
+  "it": "Avvio…",
+  "ja": "開始中…",
+  "pt": "Iniciando…",
+  "zh": "正在开始…"
  },
  "State / county": {
   "de": "Bundesland / Region",
@@ -73698,6 +73748,16 @@
   "ja": "iPhoneで確認が求められます。すべて30日間「最近削除した項目」に残るので、誤って失うことはありません。",
   "pt": "O iPhone pede confirmação. Tudo vai para Apagados por 30 dias, então nada se perde por engano.",
   "zh": "iPhone 会请你确认。所有内容会在“最近删除”中保留 30 天，不会误删丢失。"
+ },
+ "iPhone can't play this kind of video on its own, so Tenzy is turning it into an MP4 on your phone.": {
+  "de": "Das iPhone kann diese Art Video nicht selbst abspielen, deshalb wandelt Tenzy es auf deinem Handy in ein MP4 um.",
+  "es": "El iPhone no puede reproducir este tipo de vídeo por sí solo, así que Tenzy lo está convirtiendo en MP4 en tu teléfono.",
+  "fr": "L'iPhone ne sait pas lire ce type de vidéo seul, alors Tenzy la convertit en MP4 sur ton téléphone.",
+  "hi": "iPhone इस तरह का वीडियो खुद नहीं चला सकता, इसलिए Tenzy इसे आपके फ़ोन पर MP4 में बदल रहा है।",
+  "it": "L'iPhone non riproduce da solo questo tipo di video, quindi Tenzy lo sta convertendo in MP4 sul telefono.",
+  "ja": "iPhoneはこの種類の動画を単独で再生できないため、TenzyがスマホでMP4に変換しています。",
+  "pt": "O iPhone não reproduz este tipo de vídeo sozinho, então o Tenzy está convertendo em MP4 no seu celular.",
+  "zh": "iPhone 无法直接播放这类视频，Tenzy 正在你的手机上把它转换为 MP4。"
  },
  "iPhone decides when apps may work in the background, usually overnight while charging. If the work isn't done by your time, tapping the notification finishes it.": {
   "de": "Das iPhone entscheidet, wann Apps im Hintergrund arbeiten dürfen, meist nachts beim Laden. Ist es bis zu deiner Zeit nicht fertig, erledigt ein Tippen auf die Mitteilung den Rest.",

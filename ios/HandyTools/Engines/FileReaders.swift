@@ -30,7 +30,8 @@ enum FileReaders {
         case archive([ArchiveEntry], kind: String)           // ZIP/JAR/APK/TAR/TGZ/GZ/XZ listings, entries openable
         case image(UIImage)                                  // anything ImageIO decodes + Netpbm
         case info(kind: String, detail: String, hex: String) // the rest: real type, details, first bytes
-        case notYet(kind: String)                             // a known type this phone can't show yet: say so kindly
+        case notYet(kind: String)
+        case convertible(kind: String)                        // old video FFmpeg reads: converted to MP4 on the phone                             // a known type this phone can't show yet: say so kindly
     }
 
     struct Chapter { var title: String; var html: String }
@@ -137,6 +138,8 @@ enum FileReaders {
         // decode used to open a blank player. Play it when iPhone can; otherwise say so kindly and offer the next step.
         if legacyVideoExts.contains(ext) || (ext == "ts" && head.first == 0x47) {
             if AVURLAsset(url: url).isPlayable { return .quickLook(url) }
+            // FFmpeg reads it: convert to an MP4 on the phone (the card shows progress), then it plays, saves and shares.
+            if LegacyVideo.canConvert(url) { return .convertible(kind: legacyVideoName(ext)) }
             return .notYet(kind: legacyVideoName(ext))
         }
         if quickLookExts.contains(ext) { return .quickLook(url) }
