@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.CutoutStudioTests testRunsOffTheEdgeIsSaidOnlyWhenItDoes]' started.
-Test Case '-[HandyToolsTests.CutoutStudioTests testRunsOffTheEdgeIsSaidOnlyWhenItDoes]' passed (0.250 seconds).
-Test Case '-[HandyToolsTests.CutoutStudioTests testShapesComeOutTheRightProportions]' started.
-Test Case '-[HandyToolsTests.CutoutStudioTests testShapesComeOutTheRightProportions]' passed (0.393 seconds).
-Test Suite 'CutoutStudioTests' passed at 2026-12-12 21:06:41.930.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.642 (0.646) seconds
-Test Suite 'DeletedNoteTests' started at 2026-12-12 21:06:41.931.
-Test Case '-[HandyToolsTests.DeletedNoteTests testSnoozeLastsAMonth]' started.
-Test Case '-[HandyToolsTests.DeletedNoteTests testSnoozeLastsAMonth]' passed (0.008 seconds).
-Test Suite 'DeletedNoteTests' passed at 2026-12-12 21:06:41.940.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.008 (0.009) seconds
-Test Suite 'DetailsAskTests' started at 2026-12-12 21:06:41.940.
-Test Case '-[HandyToolsTests.DetailsAskTests testAReplyFindsTheSamePersonByPhoneOrEmail]' started.
-Test Case '-[HandyToolsTests.DetailsAskTests testAReplyFindsTheSamePersonByPhoneOrEmail]' passed (0.006 seconds).
-Test Case '-[HandyToolsTests.DetailsAskTests testAReplyFromThePageOrTheAppLinkIsRead]' started.
-Test Case '-[HandyToolsTests.DetailsAskTests testAReplyFromThePageOrTheAppLinkIsRead]' passed (0.015 seconds).
-Test Case '-[HandyToolsTests.DetailsAskTests testJunkAndEmptyRepliesAreRefusedAndTextIsCleaned]' started.
-Test Case '-[HandyToolsTests.DetailsAskTests testJunkAndEmptyRepliesAreRefusedAndTextIsCleaned]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.DetailsAskTests testTheAskLinkCarriesTheRequestAfterTheHash]' started.
-Test Case '-[HandyToolsTests.DetailsAskTests testTheAskLinkCarriesTheRequestAfterTheHash]' passed (0.007 seconds).
-Test Suite 'DetailsAskTests' passed at 2026-12-12 21:06:42.279.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.030 (0.339) seconds
-Test Suite 'DriveDayTests' started at 2026-12-12 21:06:42.280.
-Test Case '-[HandyToolsTests.DriveDayTests testOnlyTodaysDrivesAreCalledToday]' started.
-Test Case '-[HandyToolsTests.DriveDayTests testOnlyTodaysDrivesAreCalledToday]' passed (0.009 seconds).
-Test Case '-[HandyToolsTests.DriveDayTests testYesterdaysDrivesAreNotCalledToday]' started.
-Test Case '-[HandyToolsTests.DriveDayTests testYesterdaysDrivesAreNotCalledToday]' passed (0.005 seconds).
-Test Suite 'DriveDayTests' passed at 2026-12-12 21:06:42.297.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.014 (0.017) seconds
-Test Suite 'EmptyCutoutTests' started at 2026-12-12 21:06:42.297.
-Test Case '-[HandyToolsTests.EmptyCutoutTests testAnEmptyCutoutCountsAsNothing]' started.
-Test Case '-[HandyToolsTests.EmptyCutoutTests testAnEmptyCutoutCountsAsNothing]' passed (0.097 seconds).
-Test Case '-[HandyToolsTests.EmptyCutoutTests testASubjectCountsAsThere]' started.
-Test Case '-[HandyToolsTests.EmptyCutoutTests testASubjectCountsAsThere]' passed (0.004 seconds).
-Test Suite 'EmptyCutoutTests' passed at 2026-12-12 21:06:42.401.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.101 (0.103) seconds
-Test Suite 'EngineTests' started at 2026-12-12 21:06:42.401.
-Test Case '-[HandyToolsTests.EngineTests testAChangingClockDoesntHideTheRepeatedHeader]' started.
-Test Case '-[HandyToolsTests.EngineTests testAChangingClockDoesntHideTheRepeatedHeader]' passed (1.575 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAnimateLooksAndPrintableFlipbook]' started.
+2026-12-12 21:16:57.589121+0000 HandyTools[8839:128317] [] CVPixelBufferCreate returned err -6680. width 1224, height 1584, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-12 21:16:57.661654+0000 HandyTools[8839:128317] [] CVPixelBufferCreate returned err -6680. width 980, height 1268, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-12 21:16:57.725412+0000 HandyTools[8839:128317] [] CVPixelBufferCreate returned err -6680. width 980, height 1268, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-12 21:16:57.799185+0000 HandyTools[8839:128317] [] CVPixelBufferCreate returned err -6680. width 980, height 1268, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-12 21:16:57.861041+0000 HandyTools[8839:128317] [] CVPixelBufferCreate returned err -6680. width 796, height 1030, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-12 21:16:57.916907+0000 HandyTools[8839:128317] [] CVPixelBufferCreate returned err -6680. width 796, height 1030, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-12 21:16:57.970914+0000 HandyTools[8839:128317] [] CVPixelBufferCreate returned err -6680. width 796, height 1030, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-12 21:16:58.000605+0000 HandyTools[8839:128317] [] CVPixelBufferCreate returned err -6680. width 612, height 792, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-12 21:16:58.020227+0000 HandyTools[8839:128317] [] CVPixelBufferCreate returned err -6680. width 612, height 792, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-12 21:16:58.052324+0000 HandyTools[8839:128317] [] CVPixelBufferCreate returned err -6680. width 612, height 792, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-12 21:16:58.075909+0000 HandyTools[8839:128317] [] CVPixelBufferCreate returned err -6680. width 490, height 634, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-12 21:16:58.165727+0000 HandyTools[8839:128283] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 21:16:58.213287+0000 HandyTools[8839:128317] [] CVPixelBufferCreate returned err -6680. width 490, height 634, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-12 21:16:58.259046+0000 HandyTools[8839:128317] [] CVPixelBufferCreate returned err -6680. width 490, height 634, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-12 21:16:58.317189+0000 HandyTools[8839:128317] [] CVPixelBufferCreate returned err -6680. width 398, height 515, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-12 21:16:58.317583+0000 HandyTools[8839:128317] [] CVPixelBufferCreate returned err -6680. width 398, height 515, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-12 21:16:58.348631+0000 HandyTools[8839:128317] [] CVPixelBufferCreate returned err -6680. width 398, height 515, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-12 21:16:58.348916+0000 HandyTools[8839:128317] [] CVPixelBufferCreate returned err -6680. width 398, height 515, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-12 21:16:58.376225+0000 HandyTools[8839:128317] [] CVPixelBufferCreate returned err -6680. width 398, height 515, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-12 21:16:58.423434+0000 HandyTools[8839:128317] [] CVPixelBufferCreate returned err -6680. width 398, height 515, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetPDFLandsUnderLimit]' passed (7.808 seconds).
+Test Case '-[HandyToolsTests.EngineTests testSizeTargetVideoLandsUnderLimit]' started.
+2026-12-12 21:16:58.489366+0000 HandyTools[8839:128283] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 21:16:58.587255+0000 HandyTools[8839:126649] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 21:16:58.608913+0000 HandyTools[8839:126649] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 21:17:00.289105+0000 HandyTools[8839:128317] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 21:17:06.512889+0000 HandyTools[8839:126962] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 21:17:06.863823+0000 HandyTools[8839:128283] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-12 21:17:17.852551+0000 HandyTools[8839:130741] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 21:17:17.902401+0000 HandyTools[8839:130741] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 21:17:17.902989+0000 HandyTools[8839:130741] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 21:17:20.210078+0000 HandyTools[8839:130741] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 21:17:25.312003+0000 HandyTools[8839:130970] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 21:17:25.317131+0000 HandyTools[8839:130970] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 21:17:25.317267+0000 HandyTools[8839:130970] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 21:17:25.411598+0000 HandyTools[8839:126649] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 21:17:26.221616+0000 HandyTools[8839:130970] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-12 21:17:26.222673+0000 HandyTools[8839:130970] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 21:17:26.222747+0000 HandyTools[8839:130970] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-12 21:17:26.252136+0000 HandyTools[8839:130970] [] (Fig) signalled err=-12900 at <>:2705
