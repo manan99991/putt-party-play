@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.EngineTests testTripTrackerAccumulatesAndFiltersNoise]' started.
-Test Case '-[HandyToolsTests.EngineTests testTripTrackerAccumulatesAndFiltersNoise]' passed (0.008 seconds).
-Test Case '-[HandyToolsTests.EngineTests testTroyOunceForPreciousMetals]' started.
-Test Case '-[HandyToolsTests.EngineTests testTroyOunceForPreciousMetals]' passed (0.006 seconds).
-Test Case '-[HandyToolsTests.EngineTests testUnitPriceComparesAcrossDifferentUnits]' started.
-Test Case '-[HandyToolsTests.EngineTests testUnitPriceComparesAcrossDifferentUnits]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.EngineTests testUntanglePlanBecomesAPictureToShare]' started.
-Test Case '-[HandyToolsTests.EngineTests testUntanglePlanBecomesAPictureToShare]' passed (0.156 seconds).
-Test Case '-[HandyToolsTests.EngineTests testUntanglePlansAroundHowYouFeel]' started.
-Test Case '-[HandyToolsTests.EngineTests testUntanglePlansAroundHowYouFeel]' passed (0.087 seconds).
-Test Case '-[HandyToolsTests.EngineTests testVaultCryptoRoundTripsAndRejectsTampering]' started.
-Test Case '-[HandyToolsTests.EngineTests testVaultCryptoRoundTripsAndRejectsTampering]' passed (0.018 seconds).
-Test Case '-[HandyToolsTests.EngineTests testVideoEngineTrimsConvertsMutesAndMakesGIF]' started.
-2026-12-12 12:04:40.939058+0000 HandyTools[4020:110176] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 12:04:40.952627+0000 HandyTools[4020:110176] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 12:04:41.891589+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-12 12:04:41.891853+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-12 12:04:42.025700+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-12 12:04:42.025823+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-12 12:04:42.035761+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-12 12:04:42.035866+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-12 12:04:42.046203+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-12 12:04:42.046359+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-12 12:04:42.059887+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-12 12:04:42.061724+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-12 12:04:42.074860+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-12 12:04:42.076288+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-12 12:04:42.088294+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-12 12:04:42.089063+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-12 12:04:42.098650+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-12 12:04:42.098774+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-12 12:04:42.107864+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-12 12:04:42.107994+0000 HandyTools[4020:99066] [] (Fig) signalled err=-12900 at <>:1250
-<unknown>:0: warning: -[HandyToolsTests.EngineTests testVideoEngineTrimsConvertsMutesAndMakesGIF] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
-Test Case '-[HandyToolsTests.EngineTests testVideoEngineTrimsConvertsMutesAndMakesGIF]' passed (1.519 seconds).
-Test Case '-[HandyToolsTests.EngineTests testVideoFormatFillAndFit]' started.
-Test Case '-[HandyToolsTests.EngineTests testVideoFormatFillAndFit]' passed (0.011 seconds).
-Test Case '-[HandyToolsTests.EngineTests testVideoRecorderMakesARealMovieWithSound]' started.
-2026-12-12 12:04:42.548772+0000 HandyTools[4020:109926] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 12:04:42.578554+0000 HandyTools[4020:109926] [] (Fig) signalled err=-12900 at <>:2705
+Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' started.
+2026-12-12 12:13:51.653079+0000 HandyTools[4020:19349] Does not look like an opus file.
+2026-12-12 12:13:51.670838+0000 HandyTools[4020:19349] Does not look like an opus file.
+Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' passed (0.064 seconds).
+Test Suite 'VorbisAudioTests' passed at 2026-12-12 12:13:51.684.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.064 (0.065) seconds
+Test Suite 'WarpPunchTests' started at 2026-12-12 12:13:51.684.
+Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' started.
+Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' passed (0.002 seconds).
+Test Suite 'WarpPunchTests' passed at 2026-12-12 12:13:51.687.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'WifiTests' started at 2026-12-12 12:13:51.687.
+Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' started.
+Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' started.
+Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' started.
+Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.084 seconds).
+Test Suite 'WifiTests' passed at 2026-12-12 12:13:51.775.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.086 (0.088) seconds
+Test Suite 'WorkClockTests' started at 2026-12-12 12:13:51.775.
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.018 seconds).
+Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.003 seconds).
+Test Suite 'WorkClockTests' passed at 2026-12-12 12:13:51.799.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.021 (0.024) seconds
+Test Suite 'HandyToolsTests.xctest' passed at 2026-12-12 12:13:51.800.
+	 Executed 1108 tests, with 31 tests skipped and 0 failures (0 unexpected) in 2661.033 (2663.326) seconds
+Test Suite 'All tests' passed at 2026-12-12 12:13:51.811.
+	 Executed 1108 tests, with 31 tests skipped and 0 failures (0 unexpected) in 2661.033 (2663.343) seconds
+2026-12-12 12:14:47.413 xcodebuild[3123:16036] [MT] IDETestOperationsObserverDebug: 2812.851 elapsed -- Testing started completed.
+2026-12-12 12:14:47.413 xcodebuild[3123:16036] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-12 12:14:47.413 xcodebuild[3123:16036] [MT] IDETestOperationsObserverDebug: 2812.851 sec, +2812.851 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
