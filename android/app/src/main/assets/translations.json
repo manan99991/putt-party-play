@@ -31018,5 +31018,295 @@
   "ja": "例: 毎週日曜18時に母に電話するようリマインド",
   "pt": "ex. lembra-me de ligar à mãe todos os domingos às 18h",
   "zh": "例如：每周日下午 6 点提醒我给妈妈打电话"
+ },
+ "Add a caption (optional)": {
+  "de": "Bildunterschrift hinzufügen (optional)",
+  "es": "Añade un pie de foto (opcional)",
+  "fr": "Ajouter une légende (facultatif)",
+  "hi": "कैप्शन जोड़ें (वैकल्पिक)",
+  "it": "Aggiungi una didascalia (facoltativa)",
+  "ja": "キャプションを追加（任意）",
+  "pt": "Adicionar legenda (opcional)",
+  "zh": "添加说明文字（可选）"
+ },
+ "Collage": {
+  "de": "Collage",
+  "es": "Collage",
+  "fr": "Collage",
+  "hi": "कोलाज",
+  "it": "Collage",
+  "ja": "コラージュ",
+  "pt": "Colagem",
+  "zh": "拼贴"
+ },
+ "Corners": {
+  "de": "Ecken",
+  "es": "Esquinas",
+  "fr": "Coins",
+  "hi": "कोने",
+  "it": "Angoli",
+  "ja": "角の丸み",
+  "pt": "Cantos",
+  "zh": "圆角"
+ },
+ "Couldn't open those photos — try others.": {
+  "de": "Diese Fotos ließen sich nicht öffnen – versuch andere.",
+  "es": "No se pudieron abrir esas fotos: prueba con otras.",
+  "fr": "Impossible d'ouvrir ces photos – essayez-en d'autres.",
+  "hi": "वे फ़ोटो नहीं खुलीं — दूसरी आज़माएँ।",
+  "it": "Impossibile aprire quelle foto: provane altre.",
+  "ja": "その写真を開けませんでした — 別の写真をお試しください。",
+  "pt": "Não foi possível abrir essas fotos — tente outras.",
+  "zh": "无法打开这些照片——请换几张。"
+ },
+ "Couldn't save the collage — try again.": {
+  "de": "Collage konnte nicht gesichert werden – versuch es erneut.",
+  "es": "No se pudo guardar el collage: inténtalo de nuevo.",
+  "fr": "Impossible d'enregistrer le collage – réessayez.",
+  "hi": "कोलाज सेव नहीं हुआ — फिर से कोशिश करें।",
+  "it": "Impossibile salvare il collage: riprova.",
+  "ja": "コラージュを保存できませんでした — もう一度お試しください。",
+  "pt": "Não foi possível salvar a colagem — tente de novo.",
+  "zh": "无法保存拼贴——请重试。"
+ },
+ "First photo": {
+  "de": "Erstes Foto",
+  "es": "Primera foto",
+  "fr": "Première photo",
+  "hi": "पहली फ़ोटो",
+  "it": "Prima foto",
+  "ja": "最初の写真",
+  "pt": "Primeira foto",
+  "zh": "第一张照片"
+ },
+ "Getting your photos…": {
+  "de": "Fotos werden geladen …",
+  "es": "Cargando tus fotos…",
+  "fr": "Récupération de vos photos…",
+  "hi": "आपकी फ़ोटो ली जा रही हैं…",
+  "it": "Caricamento delle foto…",
+  "ja": "写真を読み込み中…",
+  "pt": "Carregando suas fotos…",
+  "zh": "正在获取照片…"
+ },
+ "Grid": {
+  "de": "Raster",
+  "es": "Cuadrícula",
+  "fr": "Grille",
+  "hi": "ग्रिड",
+  "it": "Griglia",
+  "ja": "グリッド",
+  "pt": "Grade",
+  "zh": "网格"
+ },
+ "Hero": {
+  "de": "Hauptbild",
+  "es": "Destacada",
+  "fr": "Vedette",
+  "hi": "हीरो",
+  "it": "In evidenza",
+  "ja": "メイン",
+  "pt": "Destaque",
+  "zh": "主图"
+ },
+ "Make a collage": {
+  "de": "Collage machen",
+  "es": "Hacer un collage",
+  "fr": "Faire un collage",
+  "hi": "कोलाज बनाएँ",
+  "it": "Crea un collage",
+  "ja": "コラージュを作る",
+  "pt": "Fazer colagem",
+  "zh": "做拼图"
+ },
+ "Mosaic": {
+  "de": "Mosaik",
+  "es": "Mosaico",
+  "fr": "Mosaïque",
+  "hi": "मोज़ेक",
+  "it": "Mosaico",
+  "ja": "モザイク",
+  "pt": "Mosaico",
+  "zh": "马赛克"
+ },
+ "Photo strip": {
+  "de": "Fotostreifen",
+  "es": "Tira de fotos",
+  "fr": "Bande photo",
+  "hi": "फ़ोटो स्ट्रिप",
+  "it": "Striscia di foto",
+  "ja": "フォトストリップ",
+  "pt": "Tira de fotos",
+  "zh": "照片条"
+ },
+ "Photos into one designed picture": {
+  "de": "Fotos zu einem gestalteten Bild",
+  "es": "Fotos en una imagen con diseño",
+  "fr": "Des photos en une image composée",
+  "hi": "फ़ोटो से एक डिज़ाइन की हुई तस्वीर",
+  "it": "Foto in un'unica immagine curata",
+  "ja": "写真を1枚のデザイン画像に",
+  "pt": "Fotos em uma imagem com design",
+  "zh": "把照片做成一张设计图"
+ },
+ "Pick 2 to 12 photos — Grid, Hero, Mosaic or a photo strip, ready for Stories or a post.": {
+  "de": "Wähle 2 bis 12 Fotos – Raster, Hauptbild, Mosaik oder Fotostreifen, fertig für Stories oder einen Post.",
+  "es": "Elige de 2 a 12 fotos: cuadrícula, destacada, mosaico o tira, lista para Historias o un post.",
+  "fr": "Choisissez 2 à 12 photos – grille, vedette, mosaïque ou bande, prêtes pour les Stories ou un post.",
+  "hi": "2 से 12 फ़ोटो चुनें — ग्रिड, हीरो, मोज़ेक या फ़ोटो स्ट्रिप, Stories या पोस्ट के लिए तैयार।",
+  "it": "Scegli da 2 a 12 foto: griglia, in evidenza, mosaico o striscia, pronte per Storie o un post.",
+  "ja": "2〜12枚の写真を選択 — グリッド・メイン・モザイク・フォトストリップ、ストーリーズや投稿用に。",
+  "pt": "Escolha de 2 a 12 fotos — grade, destaque, mosaico ou tira, prontas para Stories ou um post.",
+  "zh": "选择2到12张照片——网格、主图、马赛克或照片条，适合快拍或帖子。"
+ },
+ "Portrait": {
+  "de": "Porträt",
+  "es": "Retrato",
+  "fr": "Portrait",
+  "hi": "पोर्ट्रेट",
+  "it": "Ritratto",
+  "ja": "ポートレート",
+  "pt": "Retrato",
+  "zh": "人像"
+ },
+ "Saved to Photos": {
+  "de": "In Fotos gesichert",
+  "es": "Guardado en Fotos",
+  "fr": "Enregistré dans Photos",
+  "hi": "फ़ोटो में सेव हुआ",
+  "it": "Salvato in Foto",
+  "ja": "写真に保存しました",
+  "pt": "Salvo em Fotos",
+  "zh": "已存到照片"
+ },
+ "Shuffle": {
+  "de": "Mischen",
+  "es": "Mezclar",
+  "fr": "Mélanger",
+  "hi": "फेरबदल",
+  "it": "Mescola",
+  "ja": "シャッフル",
+  "pt": "Embaralhar",
+  "zh": "随机排列"
+ },
+ "Side hero": {
+  "de": "Hauptbild seitlich",
+  "es": "Destacada lateral",
+  "fr": "Vedette latérale",
+  "hi": "साइड हीरो",
+  "it": "In evidenza laterale",
+  "ja": "サイドメイン",
+  "pt": "Destaque lateral",
+  "zh": "侧边主图"
+ },
+ "Spacing": {
+  "de": "Abstand",
+  "es": "Espaciado",
+  "fr": "Espacement",
+  "hi": "दूरी",
+  "it": "Spaziatura",
+  "ja": "間隔",
+  "pt": "Espaçamento",
+  "zh": "间距"
+ },
+ "Square": {
+  "de": "Quadrat",
+  "es": "Cuadrado",
+  "fr": "Carré",
+  "hi": "वर्ग",
+  "it": "Quadrato",
+  "ja": "四角",
+  "pt": "Quadrado",
+  "zh": "方块"
+ },
+ "Tap a photo to make it the big one · hold to remove": {
+  "de": "Tippe auf ein Foto, um es groß zu machen · halten zum Entfernen",
+  "es": "Toca una foto para que sea la grande · mantén pulsado para quitarla",
+  "fr": "Touchez une photo pour la mettre en grand · maintenez pour la retirer",
+  "hi": "किसी फ़ोटो को बड़ा बनाने के लिए टैप करें · हटाने के लिए दबाकर रखें",
+  "it": "Tocca una foto per renderla la più grande · tieni premuto per toglierla",
+  "ja": "写真をタップで大きく表示 · 長押しで削除",
+  "pt": "Toque numa foto para ela ficar grande · segure para remover",
+  "zh": "点一张照片让它变成大图 · 长按移除"
+ },
+ "Collage preview": {
+  "de": "Collage-Vorschau",
+  "es": "Vista previa del collage",
+  "fr": "Aperçu du collage",
+  "hi": "कोलाज पूर्वावलोकन",
+  "it": "Anteprima del collage",
+  "ja": "コラージュのプレビュー",
+  "pt": "Pré-visualização da colagem",
+  "zh": "拼贴预览"
+ },
+ "Couldn't save to your photos — try Share instead.": {
+  "de": "Konnte nicht in deinen Fotos speichern – versuch es mit Teilen.",
+  "es": "No se pudo guardar en tus fotos: prueba con Compartir.",
+  "fr": "Impossible d'enregistrer dans vos photos — essayez Partager.",
+  "hi": "आपकी फ़ोटो में सेव नहीं हो सका — शेयर करके देखें।",
+  "it": "Impossibile salvare nelle foto: prova con Condividi.",
+  "ja": "写真に保存できませんでした。共有をお試しください。",
+  "pt": "Não foi possível guardar nas fotos — experimente Partilhar.",
+  "zh": "无法保存到照片，请改用分享。"
+ },
+ "Make this photo first": {
+  "de": "Dieses Foto nach vorn",
+  "es": "Poner esta foto primero",
+  "fr": "Mettre cette photo en premier",
+  "hi": "इस फ़ोटो को पहले रखें",
+  "it": "Metti questa foto per prima",
+  "ja": "この写真を先頭に",
+  "pt": "Pôr esta foto primeiro",
+  "zh": "把这张照片放在第一"
+ },
+ "Making…": {
+  "de": "Wird erstellt…",
+  "es": "Creando…",
+  "fr": "Création…",
+  "hi": "बन रहा है…",
+  "it": "Creazione…",
+  "ja": "作成中…",
+  "pt": "A criar…",
+  "zh": "正在制作…"
+ },
+ "Pick 2 to 12 photos, choose a layout and where it's going (Story, Portrait, Square or Wide), and add a caption. Faces stay in frame. Made on your phone.": {
+  "de": "Wähle 2 bis 12 Fotos, ein Layout und das Ziel (Story, Hochformat, Quadrat oder Breit) und füge eine Bildunterschrift hinzu. Gesichter bleiben im Bild. Auf deinem Handy erstellt.",
+  "es": "Elige de 2 a 12 fotos, un diseño y su destino (Historia, Vertical, Cuadrado o Panorámico) y añade un pie. Las caras quedan dentro. Hecho en tu teléfono.",
+  "fr": "Choisissez 2 à 12 photos, une mise en page et la destination (Story, Portrait, Carré ou Large), et ajoutez une légende. Les visages restent dans le cadre. Fait sur votre téléphone.",
+  "hi": "2 से 12 फ़ोटो चुनें, लेआउट और जगह (स्टोरी, पोर्ट्रेट, स्क्वेयर या वाइड) चुनें और कैप्शन जोड़ें। चेहरे फ़्रेम में रहते हैं। आपके फ़ोन पर बनता है।",
+  "it": "Scegli da 2 a 12 foto, un layout e la destinazione (Storia, Verticale, Quadrato o Panoramico) e aggiungi una didascalia. I volti restano nell'inquadratura. Creato sul telefono.",
+  "ja": "2〜12枚の写真とレイアウト、用途（ストーリー・縦長・正方形・横長）を選び、キャプションを追加。顔はフレーム内に収まります。スマホ上で作成。",
+  "pt": "Escolha 2 a 12 fotos, um esquema e o destino (Story, Retrato, Quadrado ou Largo) e adicione uma legenda. Os rostos ficam no enquadramento. Feito no telefone.",
+  "zh": "选择 2 到 12 张照片、布局和用途（快拍、竖版、方形或横版），再加一行说明。人脸始终在画面内。在手机上完成。"
+ },
+ "Story": {
+  "de": "Story",
+  "es": "Historia",
+  "fr": "Story",
+  "hi": "स्टोरी",
+  "it": "Storia",
+  "ja": "ストーリー",
+  "pt": "Story",
+  "zh": "快拍"
+ },
+ "Wide": {
+  "de": "Breit",
+  "es": "Panorámico",
+  "fr": "Large",
+  "hi": "वाइड",
+  "it": "Panoramico",
+  "ja": "横長",
+  "pt": "Largo",
+  "zh": "横版"
+ },
+ "Your collage is ready": {
+  "de": "Deine Collage ist fertig",
+  "es": "Tu collage está listo",
+  "fr": "Votre collage est prêt",
+  "hi": "आपका कोलाज तैयार है",
+  "it": "Il tuo collage è pronto",
+  "ja": "コラージュができました",
+  "pt": "A sua colagem está pronta",
+  "zh": "你的拼贴已完成"
  }
 }

@@ -26,6 +26,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Dashboard
 import androidx.compose.material.icons.outlined.Apps
 import androidx.compose.material.icons.outlined.ViewInAr
 import androidx.compose.material.icons.outlined.IosShare
@@ -161,6 +162,10 @@ val TOOLS = listOf(
         listOf("park","parked","car","find","where","garage","lot","vehicle","location","walk back","pin"),
         about = "Drop a pin where you parked, then get the distance and a compass arrow back to your car later. Saved on your phone.",
         tint = Color(0xFF0284C7), vicon = Icons.Outlined.DirectionsCar),
+    HTool("collage", "Collage", "Photos into one designed picture", 0, 0,
+        listOf("collage","grid","photos together","combine photos","photo grid","layout","story","post","mosaic","strip","frame"),
+        about = "Pick 2 to 12 photos, choose a layout and where it's going (Story, Portrait, Square or Wide), and add a caption. Faces stay in frame. Made on your phone.",
+        tint = Color(0xFFEC4899), vicon = Icons.Outlined.Dashboard),
     HTool("billsplit", "Split the Bill", "Snap the receipt, send each share", 0, 0,
         listOf("split","bill","check","receipt","share","owe","friends","restaurant","dinner","tip","tax","divide","venmo","pay back"),
         about = "Photograph the receipt, tap who had what, and send each person what they owe, with tax and tip shared fairly. The shares always add up to the bill to the cent. Read on your phone.",
