@@ -694,7 +694,7 @@ struct HomeView: View {
         return [r]
     } ?? []
 
-    private let captions = ["Everyday essentials", "Power tools", "AI · on your phone", "Think & plan"]
+    private let captions = ["Everyday essentials", "Power tools", AIEngine.cloudOn ? "AI · Apple Intelligence" : "AI · on your phone", "Think & plan"]
 
     /// True while the search box has text — the grid is replaced by results that span every page.
     private var hasSearch: Bool { !search.trimmingCharacters(in: .whitespaces).isEmpty }

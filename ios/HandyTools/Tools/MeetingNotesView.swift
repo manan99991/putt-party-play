@@ -309,7 +309,7 @@ struct MeetingNotesView: View {
         digest = d
         summary = d.points
         todos = d.actions.map(\.line)
-        aiNote = d.engine == .onDevice ? "Written by Apple Intelligence, on your phone."
+        aiNote = d.engine == .onDevice ? (AIEngine.cloudOn ? "Written by Apple Intelligence." : "Written by Apple Intelligence, on your phone.")
             : (AIEngine.isAvailable ? "Written by Tenzy's built-in engine (today's free Apple Intelligence notes are used up)."
                                     : "Written by Tenzy's built-in engine. On iPhone 15 Pro or newer with Apple Intelligence on, Tenzy writes fuller notes.")
         let mail = MeetingDigest.email(d, people: people, meeting: fileName)

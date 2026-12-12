@@ -25,15 +25,15 @@ enum MemeWriter {
     static func suggest(for photo: UIImage?) async -> [Lines] {
         let things = await labels(photo)
         if case .available = SystemLanguageModel.default.availability {
-            let s = LanguageModelSession(instructions: """
+            let instructions = """
                 You write internet memes for a photo: a short set-up line on top and a short punchline at the bottom, in \
                 classic meme style (relatable, absurd, about what is actually in the photo). Clean: no swearing, nothing \
                 sexual, nothing about anyone's looks, weight, race or religion. Each line at most 8 words.
                 Example for a photo of a sleepy cat: top "ME AT 9 AM MEETINGS", bottom "TECHNICALLY PRESENT".
-                """)
+                """
             let topic = things.isEmpty ? "an everyday photo" : "a photo showing \(things.joined(separator: ", "))"
-            if let r = try? await s.respond(to: "Write three memes for \(topic).", generating: AIMemes.self, options: GenerationOptions(temperature: 0.9)) {
-                let lines = r.content.memes.map { Lines(top: $0.top.uppercased(), bottom: $0.bottom.uppercased()) }
+            if let r = await AIEngine.generate(AIMemes.self, instructions: instructions, prompt: "Write three memes for \(topic).", options: GenerationOptions(temperature: 0.9)) {
+                let lines = r.memes.map { Lines(top: $0.top.uppercased(), bottom: $0.bottom.uppercased()) }
                     .filter { !$0.top.isEmpty && !$0.bottom.isEmpty && !isPlaceholder($0) }
                 if lines.count >= 2 { return Array(lines.prefix(3)) }
             }

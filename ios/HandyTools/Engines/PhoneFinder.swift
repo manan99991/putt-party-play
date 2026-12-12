@@ -38,8 +38,9 @@ enum PhoneFinder {
         private var prev: Double = 0
         private var now: Double = 0
         private var cand: (peak: Double, t: Double, frames: Int, bright: Double)?
-        private var peaks: [(t: Double, p: Double)] = []
-        private var streak: [(t: Double, p: Double)] = []
+        /// Every sharp sound in the last 6 s: when, how loud, how bright.
+        private var peaks: [(t: Double, p: Double, b: Double)] = []
+        /// A clap pattern that has just ended; it rings if nothing as loud follows within a second.
         private var armed: (t: Double, level: Double)?
 
         init(sampleRate: Double, needed: Int = 3, sensitivity: Double = 1) {
@@ -73,7 +74,7 @@ enum PhoneFinder {
                     floor = max(floor, 0.0005)
                 }
                 prev = h
-                if let a = armed, now - a.t >= 1.0 { armed = nil; streak = []; heard = true }
+                if let a = armed, now - a.t >= 1.0 { armed = nil; peaks = []; heard = true }
             }
             pending.removeFirst(start)
             return heard
@@ -84,30 +85,86 @@ enum PhoneFinder {
             let s = v.sorted(); return s.count % 2 == 1 ? s[s.count / 2] : (s[s.count / 2 - 1] + s[s.count / 2]) / 2
         }
 
+        /// 12 Dec: one running streak let early music beats hijack the first clap (a clap landing on a drum hit joined
+        /// the beats' streak, leaving two). Now every bright, sharp sound searches back through the last 6 s for the best
+        /// evenly spaced run of `needed`…6 similar bangs ending on it, louder than the other sounds around it, with
+        /// nothing as loud just before. Tuned off-device (scratchpad clap/v11): every test on 13 sound sets, 0 false
+        /// alarms in 160 clips of speech, music, typing and knocking, and more clap runs caught over music.
         private func sharp(at t0: Double, peak: Double, bright: Double) {
-            peaks.removeAll { t0 - $0.t >= 4 }
-            streak.removeAll { t0 - $0.t > 6 }
-            var joined = false
+            var kept: [(t: Double, p: Double, b: Double)] = []
+            for e in peaks where t0 - e.t < 6 { kept.append(e) }
+            kept.append((t0, peak, bright))
+            peaks = kept
+
+            var bestLength = 0
+            var bestLevel = 0.0
             if bright >= 0.5 {
-                let bg = peaks.filter { p in streak.allSatisfy { abs(p.t - $0.t) > 0.02 } }.map(\.p)
-                if !(bg.count >= 2 && peak < 1.4 * median(bg)) {              // louder than the room's usual cracks
-                    let m = median(streak.map(\.p))
-                    if let lastClap = streak.last, peak >= 2 * m || t0 - lastClap.t > 0.9 { streak = []; armed = nil }
-                    if streak.isEmpty || peak >= 0.5 * m { streak.append((t0, peak)); joined = true }
+                var sharpOnes: [(t: Double, p: Double)] = []
+                for e in peaks where e.b >= 0.5 { sharpOnes.append((e.t, e.p)) }
+                var chains: [[(t: Double, p: Double)]] = []
+                grow([(t0, peak)], from: sharpOnes, end: peak, into: &chains)
+                for chain in chains {
+                    guard let level = judge(chain) else { continue }
+                    if chain.count > bestLength || (chain.count == bestLength && level > bestLevel) {
+                        bestLength = chain.count
+                        bestLevel = level
+                    }
                 }
             }
-            peaks.append((t0, peak))
-            if let a = armed, !joined, peak >= 0.8 * a.level { armed = nil }   // something else as sharp: not a clean call
-            guard joined else { return }
-            if streak.count > 6 { armed = nil; return }                       // claps stop; music doesn't
-            guard streak.count >= needed else { return }
-            let ts = streak.map(\.t), level = median(streak.map(\.p))
+            if bestLength > 0 {
+                armed = (t0, bestLevel)
+            } else if let a = armed, peak >= 0.8 * a.level {
+                armed = nil   // something else as sharp: not a clean call
+            }
+        }
+
+        /// Every run that ends with `chain`, extended backwards one bang at a time (gap 0.18–0.9 s, loudness within
+        /// half to double the last bang), kept when it has at least `needed` bangs. At most 7 deep.
+        private func grow(_ chain: [(t: Double, p: Double)], from events: [(t: Double, p: Double)], end: Double,
+                          into out: inout [[(t: Double, p: Double)]]) {
+            if chain.count >= needed { out.append(chain) }
+            if chain.count >= 7 { return }
+            let first = chain[0]
+            var i = events.count - 1
+            while i >= 0 {
+                let e = events[i]
+                i -= 1
+                let gap = first.t - e.t
+                if gap <= 0.18 { continue }
+                if gap >= 0.9 { break }
+                if e.p >= 0.5 * end && e.p <= 2 * end {
+                    var longer: [(t: Double, p: Double)] = [e]
+                    longer.append(contentsOf: chain)
+                    grow(longer, from: events, end: end, into: &out)
+                }
+            }
+        }
+
+        /// The run's typical loudness when it sounds like someone clapping, nil when it doesn't.
+        private func judge(_ chain: [(t: Double, p: Double)]) -> Double? {
+            if chain.count > 6 { return nil }                       // claps stop; music doesn't
             var gaps: [Double] = []
-            for i in 1..<ts.count { gaps.append(ts[i] - ts[i - 1]) }
-            let lead = peaks.contains { $0.t >= ts[0] - 0.8 && $0.t < ts[0] - 0.02 && $0.p >= 0.8 * level }
-            if gaps.allSatisfy({ $0 > 0.18 && $0 < 0.9 }), let mx = gaps.max(), let mn = gaps.min(), mx < 2 * mn, !lead {
-                armed = (t0, level)
-            } else { armed = nil }
+            for i in 1..<chain.count { gaps.append(chain[i].t - chain[i - 1].t) }
+            guard let longest = gaps.max(), let shortest = gaps.min(), longest < 2 * shortest else { return nil }
+            var loud: [Double] = []
+            for c in chain { loud.append(c.p) }
+            let level = median(loud)
+            guard let top = loud.max(), let low = loud.min(), top <= 2.5 * low else { return nil }
+            let start = chain[0].t
+            let finish = chain[chain.count - 1].t
+            var around: [Double] = []
+            for e in peaks {
+                var inChain = false
+                for c in chain where c.t == e.t { inChain = true }
+                if inChain { continue }
+                if e.t >= start - 0.8 && e.t <= finish { around.append(e.p) }
+                if e.t >= start - 0.8 && e.t < start - 0.02 && e.p >= 0.8 * level { return nil }   // a bang just before: not the start
+            }
+            if around.count >= 2 {
+                let room = median(around)
+                if level < 1.4 * room || low < 1.15 * room { return nil }   // must stand out from the other sounds
+            }
+            return level
         }
     }
 

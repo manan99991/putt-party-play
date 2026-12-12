@@ -56,7 +56,7 @@ enum HomeShelves {
               tools: ["subfinder", "billsplit", "inventory", "medreminder", "untangle", "planner", "brief", "daydiary", "sorted", "warranty", "pricewatch", "pricecheck"]),
         Shelf(id: "phone", title: "Phone", line: "Find your phone, contacts, flashlight, free up space, a speedometer and a private vault",
               icon: "iphone", hex: 0x14B8A6,
-              tools: ["findphone", "accident", "contacts", "light", "cleaner", "shrinkvideos", "shrinkphotos", "gpsdash", "vault"]),
+              tools: ["contacts", "findphone", "light", "cleaner", "shrinkvideos", "shrinkphotos", "gpsdash", "accident", "vault"]),
     ]
 
     /// Which section a ready-made flow sits under on Home › See all (Manan, 25 Nov: the map, then the ready-made flows of

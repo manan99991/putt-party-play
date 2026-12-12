@@ -32,16 +32,16 @@ enum ComicStory {
     static func write(previous: String? = nil) async -> Story {
         let premise = premises.filter { $0 != previous }.randomElement() ?? premises[0]
         if case .available = SystemLanguageModel.default.availability {
-            let session = LanguageModelSession(instructions: """
+            let instructions = """
                 You write four-panel comic strips like the best newspaper cartoons: a quick setup, two escalating panels and a \
                 surprise punchline that makes people laugh out loud. Cheeky, silly and a little crude in a slapstick way, but \
                 clean: no swearing, nothing sexual, nothing mean about anyone's looks, race, religion or body. The main \
                 character is the person in the user's photo; call them "you" or leave them unnamed. Keep every speech bubble short.
-                """)
-            if let r = try? await session.respond(to: "Write a brand-new four-panel comic about \(premise).", generating: Written.self,
-                                                  options: GenerationOptions(temperature: 1.0)) {
-                let p = r.content.panels.prefix(4).map { Panel(scene: $0.scene, line: $0.line) }
-                if p.count == 4 { return Story(title: r.content.title, panels: Array(p)) }
+                """
+            if let r = await AIEngine.generate(Written.self, instructions: instructions, prompt: "Write a brand-new four-panel comic about \(premise).",
+                                               options: GenerationOptions(temperature: 1.0)) {
+                let p = r.panels.prefix(4).map { Panel(scene: $0.scene, line: $0.line) }
+                if p.count == 4 { return Story(title: r.title, panels: Array(p)) }
             }
         }
         return canned(except: previous)

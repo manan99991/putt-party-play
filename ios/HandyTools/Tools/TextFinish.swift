@@ -20,6 +20,7 @@ struct TextFinishCard: View {
         case .rewrite: return "Rewritten"
         case .cleanText: return text.contains("maps.google.com") || text.contains("maps.apple.com") ? "Where you are" : "Tidied"
         case .speechText: return "What was said"
+        case .readText: return "Words in the picture"
         default: return "Text"
         }
     }

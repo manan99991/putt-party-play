@@ -93,13 +93,13 @@ enum ReceiptAI {
         guard !trimmed.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
         return await withTaskGroup(of: Reading?.self) { group in
             group.addTask {
-                let session = LanguageModelSession(instructions: """
+                let instructions = """
                 You read shop receipts from a phone camera. The text may be out of order: labels and their amounts are \
                 often on separate lines. Work out which printed number is which. The total is what the customer paid in \
                 the end (after tax and any rounding); cash given and change are not the total. Copy numbers exactly as \
                 printed. Leave a field empty rather than guess.
-                """)
-                guard let out = try? await session.respond(to: "Receipt text:\n" + trimmed, generating: AIReceipt.self).content else { return nil }
+                """
+                guard let out = await AIEngine.generate(AIReceipt.self, instructions: instructions, prompt: "Receipt text:\n" + trimmed) else { return nil }
                 return Reading(merchant: out.merchant, date: out.date, total: out.total, subtotal: out.subtotal, tax: out.tax, tip: out.tip,
                                items: out.items.map { ($0.name, $0.amount) })
             }

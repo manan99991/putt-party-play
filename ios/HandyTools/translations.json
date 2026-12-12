@@ -2539,6 +2539,16 @@
   "pt": "ABS (ABS laranja)",
   "zh": "ABS(黄色ABS)"
  },
+ "AI · Apple Intelligence": {
+  "de": "KI · Apple Intelligence",
+  "es": "IA · Apple Intelligence",
+  "fr": "IA · Apple Intelligence",
+  "hi": "AI · Apple Intelligence",
+  "it": "IA · Apple Intelligence",
+  "ja": "AI · Apple Intelligence",
+  "pt": "IA · Apple Intelligence",
+  "zh": "AI · Apple 智能"
+ },
  "AI · on your phone": {
   "de": "KI · auf deinem Telefon",
   "es": "IA · en tu teléfono",
@@ -4819,6 +4829,16 @@
   "pt": "App",
   "zh": "应用"
  },
+ "Apple Intelligence": {
+  "de": "Apple Intelligence",
+  "es": "Apple Intelligence",
+  "fr": "Apple Intelligence",
+  "hi": "Apple Intelligence",
+  "it": "Apple Intelligence",
+  "ja": "Apple Intelligence",
+  "pt": "Apple Intelligence",
+  "zh": "Apple 智能"
+ },
  "Apple Intelligence is switched off in Settings": {
   "de": "Apple Intelligence in den Einstellungen aus ist",
   "es": "Apple Intelligence está desactivado en Ajustes",
@@ -4828,6 +4848,16 @@
   "ja": "設定でApple Intelligenceがオフになっている",
   "pt": "o Apple Intelligence está desligado nos Ajustes",
   "zh": "设置中关闭了 Apple 智能"
+ },
+ "Apple Intelligence needs an iPhone 15 Pro or newer with it turned on. It's free. Answers come from your phone or Apple's Private Cloud Compute, which keeps nothing.": {
+  "de": "Apple Intelligence braucht ein iPhone 15 Pro oder neuer, auf dem sie eingeschaltet ist. Sie ist kostenlos. Antworten kommen von deinem iPhone oder von Apples Private Cloud Compute, das nichts speichert.",
+  "es": "Apple Intelligence necesita un iPhone 15 Pro o más reciente con la función activada. Es gratis. Las respuestas vienen de tu teléfono o de Private Cloud Compute de Apple, que no guarda nada.",
+  "fr": "Apple Intelligence nécessite un iPhone 15 Pro ou plus récent où elle est activée. C'est gratuit. Les réponses viennent de votre téléphone ou de Private Cloud Compute d'Apple, qui ne conserve rien.",
+  "hi": "Apple Intelligence के लिए iPhone 15 Pro या नया फ़ोन चाहिए, जिसमें यह चालू हो। यह मुफ़्त है। जवाब आपके फ़ोन से या Apple के Private Cloud Compute से आते हैं, जो कुछ भी नहीं रखता।",
+  "it": "Apple Intelligence richiede un iPhone 15 Pro o più recente con la funzione attiva. È gratis. Le risposte arrivano dal tuo telefono o da Private Cloud Compute di Apple, che non conserva nulla.",
+  "ja": "Apple Intelligenceには、機能をオンにしたiPhone 15 Pro以降が必要です。無料です。回答はiPhone本体か、何も保存しないAppleのPrivate Cloud Computeから届きます。",
+  "pt": "A Apple Intelligence precisa de um iPhone 15 Pro ou mais novo com o recurso ativado. É grátis. As respostas vêm do seu telefone ou do Private Cloud Compute da Apple, que não guarda nada.",
+  "zh": "Apple 智能需要已开启该功能的 iPhone 15 Pro 或更新机型。免费。回答来自你的手机或 Apple 的私有云计算,它不保存任何内容。"
  },
  "Apple Intelligence's best guess from your photo. Check the maker's manual too.": {
   "de": "Die beste Vermutung von Apple Intelligence anhand deines Fotos. Sieh auch in die Anleitung des Herstellers.",
@@ -4908,6 +4938,16 @@
   "ja": "Appleの安全フィルターが止めた — 言い方を変えてみてください",
   "pt": "o filtro de segurança da Apple bloqueou — tente outras palavras",
   "zh": "被 Apple 的安全过滤拦下了——换个说法试试"
+ },
+ "Apple's servers keep nothing, and no one, not Apple and not us, can see what you send.": {
+  "de": "Apples Server speichern nichts, und niemand – weder Apple noch wir – kann sehen, was du sendest.",
+  "es": "Los servidores de Apple no guardan nada, y nadie, ni Apple ni nosotros, puede ver lo que envías.",
+  "fr": "Les serveurs d'Apple ne conservent rien, et personne, ni Apple ni nous, ne peut voir ce que vous envoyez.",
+  "hi": "Apple के सर्वर कुछ भी नहीं रखते, और कोई भी — न Apple, न हम — देख सकता है कि आपने क्या भेजा।",
+  "it": "I server di Apple non conservano nulla e nessuno, né Apple né noi, può vedere ciò che invii.",
+  "ja": "Appleのサーバーは何も保存せず、Appleも私たちも、あなたが送った内容を見ることはできません。",
+  "pt": "Os servidores da Apple não guardam nada, e ninguém, nem a Apple nem nós, pode ver o que você envia.",
+  "zh": "Apple 的服务器不保存任何内容,任何人(包括 Apple 和我们)都看不到你发送的内容。"
  },
  "Apple-native video": {
   "de": "Apple-eigenes Video",
@@ -36019,6 +36059,26 @@
   "pt": "Nada neste cômodo ainda.",
   "zh": "这个房间还没有东西。"
  },
+ "Nothing is collected or stored": {
+  "de": "Nichts wird erfasst oder gespeichert",
+  "es": "No se recopila ni se guarda nada",
+  "fr": "Rien n'est collecté ni conservé",
+  "hi": "कुछ भी इकट्ठा या सेव नहीं किया जाता",
+  "it": "Nulla viene raccolto o conservato",
+  "ja": "何も収集・保存されません",
+  "pt": "Nada é coletado nem guardado",
+  "zh": "不收集也不保存任何内容"
+ },
+ "Nothing is collected or stored.": {
+  "de": "Nichts wird erfasst oder gespeichert.",
+  "es": "No se recopila ni se guarda nada.",
+  "fr": "Rien n'est collecté ni conservé.",
+  "hi": "कुछ भी इकट्ठा या सेव नहीं किया जाता।",
+  "it": "Nulla viene raccolto o conservato.",
+  "ja": "何も収集・保存されません。",
+  "pt": "Nada é coletado nem guardado.",
+  "zh": "不收集也不保存任何内容。"
+ },
  "Nothing is deleted outright — everything goes to a recoverable Trash. Files are shown in full so you can review before you act.": {
   "de": "Nichts wird sofort gelöscht — alles kommt in einen wiederherstellbaren Papierkorb. Die Dateien werden vollständig angezeigt, damit du vor dem Handeln prüfen kannst.",
   "es": "No se elimina nada de golpe — todo va a una papelera recuperable. Los archivos se muestran completos para que revises antes de actuar.",
@@ -40248,6 +40308,16 @@
   "ja": "人が写っている写真",
   "pt": "Fotos com pessoas",
   "zh": "有人物的照片"
+ },
+ "Photos, scans of IDs, recordings and transcripts are read on your phone only.": {
+  "de": "Fotos, Ausweis-Scans, Aufnahmen und Transkripte werden nur auf deinem Telefon gelesen.",
+  "es": "Las fotos, los escaneos de documentos de identidad, las grabaciones y las transcripciones se leen solo en tu teléfono.",
+  "fr": "Les photos, les scans de pièces d'identité, les enregistrements et les transcriptions sont lus uniquement sur votre téléphone.",
+  "hi": "फ़ोटो, ID के स्कैन, रिकॉर्डिंग और ट्रांसक्रिप्ट सिर्फ़ आपके फ़ोन पर पढ़े जाते हैं।",
+  "it": "Foto, scansioni di documenti, registrazioni e trascrizioni vengono letti solo sul tuo telefono.",
+  "ja": "写真、身分証のスキャン、録音、文字起こしはスマホの中だけで読み取られます。",
+  "pt": "Fotos, digitalizações de documentos, gravações e transcrições são lidas só no seu telefone.",
+  "zh": "照片、证件扫描、录音和转写内容只在你的手机上读取。"
  },
  "Photos, videos, PDFs and files you open in a tool, and the results — until you save or share them yourself": {
   "de": "Fotos, Videos, PDFs und Dateien, die du in einem Tool öffnest, und die Ergebnisse – bis du sie selbst sicherst oder teilst",
@@ -51229,6 +51299,16 @@
   "pt": "Pausa curta",
   "zh": "短暂休息"
  },
+ "Short version: Tenzy collects nothing. Some AI answers come from Apple's Private Cloud Compute, which stores nothing.": {
+  "de": "Kurz gesagt: Tenzy erfasst nichts. Manche KI-Antworten kommen von Apples Private Cloud Compute, das nichts speichert.",
+  "es": "En resumen: Tenzy no recopila nada. Algunas respuestas de IA vienen de Private Cloud Compute de Apple, que no guarda nada.",
+  "fr": "En bref : Tenzy ne collecte rien. Certaines réponses d'IA viennent de Private Cloud Compute d'Apple, qui ne conserve rien.",
+  "hi": "संक्षेप में: Tenzy कुछ भी इकट्ठा नहीं करता। कुछ AI जवाब Apple के Private Cloud Compute से आते हैं, जो कुछ भी सेव नहीं करता।",
+  "it": "In breve: Tenzy non raccoglie nulla. Alcune risposte dell'IA arrivano da Private Cloud Compute di Apple, che non conserva nulla.",
+  "ja": "要点:Tenzyは何も収集しません。一部のAIの回答は、何も保存しないAppleのPrivate Cloud Computeから届きます。",
+  "pt": "Resumindo: o Tenzy não coleta nada. Algumas respostas de IA vêm do Private Cloud Compute da Apple, que não guarda nada.",
+  "zh": "简而言之:Tenzy 不收集任何内容。部分 AI 回答来自 Apple 的私有云计算,它不保存任何内容。"
+ },
  "Short version: everything you do in Tenzy stays on this iPhone.": {
   "de": "Kurz gesagt: Alles, was du in Tenzy tust, bleibt auf diesem iPhone.",
   "es": "Versión corta: todo lo que haces en Tenzy se queda en este iPhone.",
@@ -61659,6 +61739,16 @@
   "pt": "Pense duas vezes antes de abrir",
   "zh": "打开前请三思"
  },
+ "Think, Describe it and the writing tools may send your words to Apple's Private Cloud Compute for a better answer.": {
+  "de": "Denken, Beschreiben und die Schreibwerkzeuge können deine Worte für eine bessere Antwort an Apples Private Cloud Compute senden.",
+  "es": "Pensar, Descríbelo y las herramientas de escritura pueden enviar tus palabras a Private Cloud Compute de Apple para dar una mejor respuesta.",
+  "fr": "Réfléchir, Décrivez-le et les outils d'écriture peuvent envoyer vos mots à Private Cloud Compute d'Apple pour une meilleure réponse.",
+  "hi": "बेहतर जवाब के लिए सोचें, बताकर बनाएँ और लिखने वाले टूल आपके शब्द Apple के Private Cloud Compute को भेज सकते हैं।",
+  "it": "Pensa, Descrivilo e gli strumenti di scrittura possono inviare le tue parole a Private Cloud Compute di Apple per una risposta migliore.",
+  "ja": "「考える」「説明して作る」と文章ツールは、より良い回答のために言葉をAppleのPrivate Cloud Computeへ送ることがあります。",
+  "pt": "Pensar, Descreva e as ferramentas de escrita podem enviar suas palavras ao Private Cloud Compute da Apple para uma resposta melhor.",
+  "zh": "“思考”“描述生成”和写作工具可能会把你的文字发送到 Apple 的私有云计算,以给出更好的回答。"
+ },
  "Thinking it through…": {
   "de": "Denke nach…",
   "es": "Pensándolo…",
@@ -69589,6 +69679,16 @@
   "pt": "Textos e mensagens",
   "zh": "文字与消息"
  },
+ "Words in the picture": {
+  "de": "Wörter im Bild",
+  "es": "Palabras de la imagen",
+  "fr": "Mots de l'image",
+  "hi": "तस्वीर में लिखे शब्द",
+  "it": "Parole nell'immagine",
+  "ja": "画像の文字",
+  "pt": "Palavras na imagem",
+  "zh": "图片中的文字"
+ },
  "Words next to it (optional), e.g. Price, Sale": {
   "de": "Wörter daneben (optional), z. B. Preis, Angebot",
   "es": "Palabras al lado (opcional), p. ej. Precio, Oferta",
@@ -70078,6 +70178,16 @@
   "ja": "Apple Intelligenceが端末上で作成しました。",
   "pt": "Escrito pela Apple Intelligence, no seu telefone.",
   "zh": "由 Apple 智能在你的手机上撰写。"
+ },
+ "Written by Apple Intelligence.": {
+  "de": "Geschrieben von Apple Intelligence.",
+  "es": "Escrito por Apple Intelligence.",
+  "fr": "Rédigé par Apple Intelligence.",
+  "hi": "Apple Intelligence द्वारा लिखा गया।",
+  "it": "Scritto da Apple Intelligence.",
+  "ja": "Apple Intelligenceが作成しました。",
+  "pt": "Escrito pela Apple Intelligence.",
+  "zh": "由 Apple 智能撰写。"
  },
  "Written by Tenzy's built-in engine (today's free Apple Intelligence notes are used up).": {
   "de": "Geschrieben von Tenzys eingebauter Engine (die kostenlosen Apple-Intelligence-Notizen für heute sind aufgebraucht).",
@@ -71288,6 +71398,16 @@
   "ja": "あなたのパーソナルアシスタント：薬、請求書、誕生日、書類、価格、そしてスマホそのもの — 一度設定すればおまかせ。すべてiPhone上で動き、何もアップロードされません。",
   "pt": "Seu assistente pessoal: remédios, contas, aniversários, papelada, preços e o próprio telefone — configure uma vez e está resolvido. Tudo roda no seu telefone; nada é enviado.",
   "zh": "你的私人助理：药品、账单、生日、文件、价格，还有手机本身——设置一次，交给它就好。全部在手机上运行，不上传任何内容。"
+ },
+ "Your personal assistant: medicines, bills, birthdays, paperwork, prices and your phone itself — set it once and it's handled. Nothing is collected or stored.": {
+  "de": "Dein persönlicher Assistent: Medikamente, Rechnungen, Geburtstage, Papierkram, Preise und dein Telefon selbst – einmal einrichten, dann ist es erledigt. Nichts wird erfasst oder gespeichert.",
+  "es": "Tu asistente personal: medicinas, facturas, cumpleaños, papeleo, precios y el propio teléfono; lo configuras una vez y queda resuelto. No se recopila ni se guarda nada.",
+  "fr": "Votre assistant personnel : médicaments, factures, anniversaires, paperasse, prix et votre téléphone lui-même — réglez-le une fois et c'est géré. Rien n'est collecté ni conservé.",
+  "hi": "आपका निजी सहायक: दवाइयाँ, बिल, जन्मदिन, कागज़ी काम, दाम और आपका फ़ोन खुद — एक बार सेट करें और काम हो जाता है। कुछ भी इकट्ठा या सेव नहीं किया जाता।",
+  "it": "Il tuo assistente personale: medicine, bollette, compleanni, pratiche, prezzi e il telefono stesso: lo imposti una volta ed è fatta. Nulla viene raccolto o conservato.",
+  "ja": "あなたのパーソナルアシスタント:薬、請求書、誕生日、書類、価格、そしてスマホそのもの。一度設定すれば任せられます。何も収集・保存されません。",
+  "pt": "Seu assistente pessoal: remédios, contas, aniversários, papelada, preços e o próprio telefone — configure uma vez e está resolvido. Nada é coletado nem guardado.",
+  "zh": "你的私人助理:药品、账单、生日、文书、价格以及手机本身——设置一次就搞定。不收集也不保存任何内容。"
  },
  "Your phone is almost full": {
   "de": "Dein Handy ist fast voll",

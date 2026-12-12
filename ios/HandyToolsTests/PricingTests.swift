@@ -26,7 +26,7 @@ final class PricingTests: XCTestCase {
     func testMostToolsArePro() {
         let pro = TOOLS.filter(\.pro).count
         XCTAssertGreaterThan(pro, TOOLS.count / 2, "a few tools free, the rest Pro")
-        XCTAssertEqual(Tool.freeIDs.count, 13)
+        XCTAssertEqual(Tool.freeIDs.count, 14, "13 + Find My Phone (11 Dec: free, it's the help-I-lost-it tool)")
     }
 
     func testThePurchaseTermsSayEverythingAppleRequires() {

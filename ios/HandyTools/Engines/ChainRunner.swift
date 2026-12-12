@@ -993,7 +993,7 @@ enum ResultScreens {
         case .priceCompare: return "Best deal"
         case .videoStill: return "Still"
         case .returnBy: return "Calendar event"
-        case .summarize, .translate, .rewrite, .cleanText, .speechText: return "Text finish"
+        case .summarize, .translate, .rewrite, .cleanText, .speechText, .readText: return "Text finish"
         case .sticker, .emojiFaces, .meme, .artFilter, .emojiMosaic: return "Fun finish"
         case .makeQr, .wifiQr, .contactQr: return "Code finish"
         case .chatLink: return "Chat link"

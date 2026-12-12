@@ -52,12 +52,12 @@ enum ScanSmartAI {
         guard !t.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
         return await withTaskGroup(of: Reading?.self) { group in
             group.addTask {
-                let session = LanguageModelSession(instructions: """
+                let instructions = """
                 You read a page someone scanned with their phone: a bill, receipt, letter, form or ID. Say what it is, \
                 who sent it, the amount owed (for a bill) or paid (for a receipt), and the date it must be paid or \
                 answered by. Copy numbers and dates exactly as printed. Leave a field empty rather than guess.
-                """)
-                guard let o = try? await session.respond(to: "Scanned page:\n" + t, generating: AIScan.self).content else { return nil }
+                """
+                guard let o = await AIEngine.generate(AIScan.self, instructions: instructions, prompt: "Scanned page:\n" + t) else { return nil }
                 return Reading(kind: o.kind, from: o.from, amount: o.amount, due: o.due)
             }
             group.addTask { try? await Task.sleep(nanoseconds: UInt64(timeout * 1_000_000_000)); return nil }

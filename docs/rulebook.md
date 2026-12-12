@@ -308,3 +308,10 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
      App Privacy label stays "Data Not Collected": Tenzy has no server and Apple keeps nothing.
   Requires iOS 27, an Apple Intelligence iPhone, iCloud sign-in and a connection; free to us while enrolled in the Small
   Business Program and under 2M first-time downloads (Apple gives 6 months' notice past that).
+- Clap detection (12 Dec): a passing off-device bench proves only its own random sounds. The Swift test, with a different
+  random generator, put the first clap exactly on a music beat, and the one-running-streak logic lost it. Port every app test
+  to the off-device harness (scratchpad clap/swifttests.py reproduces the Swift tests sample for sample) and run 12+ seeds
+  before changing the detector. Current logic: search for the best evenly spaced run on every sharp sound (v11).
+- Cloud AI (12 Dec): every text AI call goes through AIEngine.bestSessions / AIEngine.generate / AIEngine.run. Never create
+  a LanguageModelSession directly for text; photo reading (Attachment) and the permissive scam reader stay on the phone.
+  Wording that promises "on your phone" for AI answers switches on AIEngine.cloudOn.

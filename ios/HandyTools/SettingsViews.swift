@@ -315,11 +315,11 @@ struct SettingsView: View {
                         }.buttonStyle(.plain)
                     }
 
-                    Section(L("Everything stays on your phone. Nothing is collected.")) {
+                    Section(L(AIEngine.cloudOn ? "Nothing is collected or stored." : "Everything stays on your phone. Nothing is collected.")) {
                         SettingsRow(icon: "bell.badge", title: L("Alerts"), sub: L("Everything Tenzy will notify you about")) { showAlerts = true }
                             .accessibilityIdentifier("settings-alerts")
                         SettingsRow(icon: "slider.horizontal.3", title: L("Permissions"), sub: L("Camera, mic, location, photos")) { showSetup = true }
-                        SettingsRow(icon: "lock", title: L("Privacy"), sub: L("Everything stays on your phone")) { showPrivacy = true }
+                        SettingsRow(icon: "lock", title: L("Privacy"), sub: L(AIEngine.cloudOn ? "Nothing is collected or stored" : "Everything stays on your phone")) { showPrivacy = true }
                     }
                     Section(L("Help")) {
                         SettingsRow(icon: "book", title: L("How Tenzy works"), sub: L("A helper in three steps")) { showGuide = true }
@@ -448,7 +448,7 @@ struct AboutView: View {
                 Text(L("Tenzy")).font(.system(size: 30, weight: .bold))
                 Text("Version \(version)").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
 
-                Text(L("Your personal assistant: medicines, bills, birthdays, paperwork, prices and your phone itself — set it once and it's handled. Everything runs on your phone; nothing is uploaded."))
+                Text(L(AIEngine.cloudOn ? "Your personal assistant: medicines, bills, birthdays, paperwork, prices and your phone itself — set it once and it's handled. Nothing is collected or stored." : "Your personal assistant: medicines, bills, birthdays, paperwork, prices and your phone itself — set it once and it's handled. Everything runs on your phone; nothing is uploaded."))
                     .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
                     .multilineTextAlignment(.center).padding(.horizontal, HandySpacing.s8)
 
@@ -515,7 +515,7 @@ struct PrivacyView: View {
             VStack(alignment: .leading, spacing: HandySpacing.s24) {
                 VStack(alignment: .leading, spacing: HandySpacing.s4) {
                     Text(L("Privacy")).font(HandyFont.display).padding(.top, HandySpacing.s24)
-                    Text(L("Short version: everything you do in Tenzy stays on this iPhone.")).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
+                    Text(L(AIEngine.cloudOn ? "Short version: Tenzy collects nothing. Some AI answers come from Apple's Private Cloud Compute, which stores nothing." : "Short version: everything you do in Tenzy stays on this iPhone.")).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
                 }
                 Block("Stays on your phone", check: true, [
                     "Photos, videos, PDFs and files you open in a tool, and the results — until you save or share them yourself",
@@ -542,6 +542,13 @@ struct PrivacyView: View {
                     "Location: compass, GPS dashboard, Where I Parked and the Wi-Fi tools — used live, never stored or sent.",
                     "Photos: the tools you pick media in; iOS always confirms a delete.",
                 ], note: nil)
+                if AIEngine.cloudOn {
+                    Block("Apple Intelligence", check: true, [
+                        "Think, Describe it and the writing tools may send your words to Apple's Private Cloud Compute for a better answer.",
+                        "Apple's servers keep nothing, and no one, not Apple and not us, can see what you send.",
+                        "Photos, scans of IDs, recordings and transcripts are read on your phone only.",
+                    ], note: nil)
+                }
                 Block("Network use", check: false, [
                     "Read-the-page downloads a web page only when you paste its link.",
                     "Tools run on your phone with no connection, unless you ask for something that's online.",

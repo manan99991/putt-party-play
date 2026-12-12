@@ -3963,7 +3963,7 @@ struct ChainRunView: View {   // internal (not private) so the test target can r
                 ReceiptResult(receipt: r, photo: initial.flatMap(ToolHandoff.image))
             } else if chain.steps.last?.block == .actionItems {
                 RemindersResult(planText: t)
-            } else if let b = chain.steps.last?.block, [.summarize, .translate, .rewrite, .cleanText, .speechText].contains(b) {
+            } else if let b = chain.steps.last?.block, [.summarize, .translate, .rewrite, .cleanText, .speechText, .readText].contains(b) {
                 // Same finish for every text result: read it, how much shorter / the original, Copy, Share, hear it, Maps.
                 TextFinishCard(text: t, source: { if case .text(let s)? = lastStepInput { return s }; return nil }(), block: b)
             } else if chain.steps.last?.block == .cleanLinks {

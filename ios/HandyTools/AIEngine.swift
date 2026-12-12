@@ -37,6 +37,16 @@ enum AIEngine {
         }
     }
 
+    /// True in builds made with TENZY_PCC (only after Apple grants the Private Cloud Compute entitlement). Screens that
+    /// promise "AI on your phone, nothing uploaded" switch to the Private Cloud Compute wording when this is on.
+    static let cloudOn: Bool = {
+        #if TENZY_PCC
+        return true
+        #else
+        return false
+        #endif
+    }()
+
     static var isAvailable: Bool {
         #if canImport(FoundationModels)
         if #available(iOS 26, *) {
@@ -48,7 +58,10 @@ enum AIEngine {
 
     /// Why the model can't run, in plain language — drives the fallback card's explanation.
     static var availabilityReason: String {
-        isAvailable ? "" : "On-device AI needs an iPhone 15 Pro or newer with Apple Intelligence turned on. It's free, runs entirely on your phone, and nothing is uploaded."
+        if isAvailable { return "" }
+        return cloudOn
+            ? "Apple Intelligence needs an iPhone 15 Pro or newer with it turned on. It's free. Answers come from your phone or Apple's Private Cloud Compute, which keeps nothing."
+            : "On-device AI needs an iPhone 15 Pro or newer with Apple Intelligence turned on. It's free, runs entirely on your phone, and nothing is uploaded."
     }
 
     /// One-shot generation. `instructions` sets the role; `prompt` is the user content. Bounded by a
@@ -106,6 +119,17 @@ enum AIEngine {
         #endif
         out.append(LanguageModelSession(instructions: instructions))
         return out
+    }
+
+    /// A structured answer from the best model: the cloud one first (when switched on), then the phone's own.
+    /// nil when neither could answer; callers keep their built-in fallback.
+    @available(iOS 26.0, *)
+    static func generate<T: Generable>(_ type: T.Type, instructions: String, prompt: String,
+                                       options: GenerationOptions = GenerationOptions()) async -> T? {
+        for session in bestSessions(instructions: instructions) {
+            if let r = try? await session.respond(to: prompt, generating: type, options: options) { return r.content }
+        }
+        return nil
     }
     #endif
 

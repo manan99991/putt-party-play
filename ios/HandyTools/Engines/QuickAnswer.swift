@@ -123,6 +123,16 @@ enum QuickAnswer {
         (["kmh", "km/h", "kph"], UnitSpeed.kilometersPerHour),
     ]
 
+    /// What kind of quantity a unit measures. Not `type(of:)`: the US cup is built by hand, and an exact-type check
+    /// can treat it as a different kind from Apple's own tablespoon ("how many tbsp in a cup" got no answer, 12 Dec).
+    private static func family(_ d: Dimension) -> Int {
+        if d is UnitLength { return 1 }
+        if d is UnitMass { return 2 }
+        if d is UnitVolume { return 3 }
+        if d is UnitTemperature { return 4 }
+        if d is UnitSpeed { return 5 }
+        return 0
+    }
     private static func unit(_ w: String) -> Dimension? {
         let t = w.trimmingCharacters(in: .whitespaces)
         return units.first { $0.names.contains(t) }?.unit
@@ -144,7 +154,7 @@ enum QuickAnswer {
             guard let re = try? NSRegularExpression(pattern: p) else { continue }
             let ns = q as NSString
             guard let m = re.firstMatch(in: q, range: NSRange(location: 0, length: ns.length)), let (v, a, b) = read(m, ns),
-                  let from = unit(a), let to = unit(b), type(of: from) == type(of: to), from != to else { continue }
+                  let from = unit(a), let to = unit(b), family(from) == family(to), from.symbol != to.symbol else { continue }
             let out = Measurement(value: v, unit: from).converted(to: to).value
             func shown(_ w: String) -> String { from is UnitTemperature ? (["c", "°c", "celsius", "centigrade"].contains(w) ? "°C" : "°F") : w }
             return Answer(line: "\(fmt(v)) \(shown(a)) = \(fmt(out, max: out.magnitude < 1 ? 4 : 2)) \(shown(b))", detail: nil)
