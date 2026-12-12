@@ -1,5 +1,5 @@
 == camera (results)
-Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' passed (209.584 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 209.584 (209.618) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 209.584 (209.619) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 209.584 (209.626) seconds
+Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' passed (100.064 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 100.064 (100.087) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 100.064 (100.092) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 100.064 (100.097) seconds
