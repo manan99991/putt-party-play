@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import LinkPresentation
 
 /// Opens the phone's Share sheet over whatever is on screen, straight from UIKit.
 ///
@@ -16,7 +17,14 @@ import UIKit
         while let next = top.presentedViewController, !next.isBeingDismissed { top = next }
         // 4 Dec: every file goes out as Tenzy's own steady copy (see `ShareCopies`), so the app it went to can take as long as
         // it needs to send it. No "did it arrive?" question afterwards — the file simply stays put until it has gone.
-        let items = items.map { item -> Any in (item as? URL).flatMap { $0.isFileURL ? ShareCopies.keep($0) : nil } ?? item }
+        // 12 Dec: text or a web link is handed over with its preview already filled in. Left to itself the Share sheet
+        // goes online to build a preview for any link it finds (a wa.me link, a page address) before it appears, and on a
+        // slow network that held the screen still for seconds (caught by the result-page check on 1.2.69).
+        let items = items.map { item -> Any in
+            if let u = item as? URL { return u.isFileURL ? ShareCopies.keep(u) : SharedWords(u.absoluteString, link: u) }
+            if let t = item as? String { return SharedWords(t, link: nil) }
+            return item
+        }
         let vc = UIActivityViewController(activityItems: items, applicationActivities: nil)
         if let pop = vc.popoverPresentationController {   // iPad: point at the button that was tapped
             pop.sourceView = window
@@ -24,6 +32,22 @@ import UIKit
             pop.permittedArrowDirections = anchor == nil ? [] : .any
         }
         top.present(vc, animated: true)
+    }
+}
+
+/// Words or a link for the Share sheet, with the preview supplied so the sheet never fetches one from the web first.
+final class SharedWords: NSObject, UIActivityItemSource {
+    private let text: String
+    private let link: URL?
+    init(_ text: String, link: URL?) { self.text = text; self.link = link }
+    func activityViewControllerPlaceholderItem(_ c: UIActivityViewController) -> Any { link ?? text }
+    func activityViewController(_ c: UIActivityViewController, itemForActivityType t: UIActivity.ActivityType?) -> Any? { link ?? text }
+    func activityViewControllerLinkMetadata(_ c: UIActivityViewController) -> LPLinkMetadata? {
+        let m = LPLinkMetadata()
+        let first = text.split(whereSeparator: \.isNewline).first.map(String.init) ?? text
+        m.title = String(first.prefix(120))
+        if let link { m.originalURL = link; m.url = link }
+        return m
     }
 }
 
