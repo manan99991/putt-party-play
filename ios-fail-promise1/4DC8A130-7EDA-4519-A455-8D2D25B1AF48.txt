@@ -1,0 +1,65 @@
+Application, 0x10732dcc0, pid: 82891, label: 'Tenzy' <App element pid: 82891>
+  Window (Main), 0x10732df40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 82891, elementOrHash.elementID: 4347953152.3>
+    Other, 0x10732e080, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 82891, elementOrHash.elementID: 4401160960.4>
+      Other, 0x10732e6c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 82891, elementOrHash.elementID: 4401162240.5>
+        Other, 0x10732e940, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 82891, elementOrHash.elementID: 4348004864.6>
+          Other, 0x10732fc00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 82891, elementOrHash.elementID: 4441673792.7>
+            Other, 0x10732d7c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 82891, elementOrHash.elementID: 4401105408.8>
+              Other, 0x10732fd40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 82891, elementOrHash.elementID: 4403288640.9>
+                Other, 0x10732f980, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 82891, elementOrHash.elementID: 4401084416.11>
+                  Other, 0x10732f840, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 82891, elementOrHash.elementID: 4347967488.13>
+                    Other, 0x10732e1c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 82891, elementOrHash.elementID: 4441682432.14>
+                      Button, 0x10732e440, {{20.0, 68.0}, {52.0, 52.0}}, identifier: 'chevron.left', label: 'Done', value: taps 0 touches 0 <AX element pid: 82891, elementOrHash.elementID: 4441682272.15>
+                      ScrollView, 0x10732e580, {{0.0, 126.0}, {402.0, 748.0}} <AX element pid: 82891, elementOrHash.elementID: 4347680768.16>
+                        Other, 0x10732de00, {{0.0, -271.3}, {402.0, 1250.3}} <AX element pid: 82891, elementOrHash.elementID: 4441744768.18>
+                          StaticText, 0x115034000, {{19.5, -251.8}, {363.0, 139.0}}, label: 'Shrink a photo to under 2 MB, Shrinks it under a size you choose., Works best with a clear, close photo.' <AX element pid: 82891, elementOrHash.elementID: 4441674912.20>
+                            StaticText, 0x115034140, {{102.0, -235.3}, {243.7, 52.7}}, label: 'Shrink a photo to under 2 MB' <AX element pid: 82891, elementOrHash.elementID: 4441674432.41>
+                            Image, 0x115034280, {{36.0, -224.3}, {52.0, 52.0}}, identifier: 'arrow.down.right.and.arrow.up.left', label: 'Exit Full Screen' <AX element pid: 82891, elementOrHash.elementID: 4441674112.42>
+                            StaticText, 0x1150343c0, {{102.0, -179.7}, {237.3, 18.0}}, label: 'Shrinks it under a size you choose.' <AX element pid: 82891, elementOrHash.elementID: 4441674752.43>
+                            Image, 0x115034500, {{37.7, -148.7}, {15.3, 17.7}}, identifier: 'lightbulb.max', label: 'Light Bulb At Maximum Brightness' <AX element pid: 82891, elementOrHash.elementID: 4441674272.44>
+                            StaticText, 0x115034640, {{37.7, -148.7}, {247.0, 19.4}}, label: 'Works best with a clear, close photo.' <AX element pid: 82891, elementOrHash.elementID: 4441675232.45>
+                          Image, 0x115034780, {{37.3, -79.3}, {13.0, 10.3}}, identifier: 'photo', label: 'Photo' <AX element pid: 82891, elementOrHash.elementID: 4441675712.21>
+                          StaticText, 0x1150348c0, {{57.7, -81.3}, {83.3, 14.3}}, label: 'START WITH' <AX element pid: 82891, elementOrHash.elementID: 4441675392.22>
+                          Button, 0x115034a00, {{36.0, -55.0}, {330.0, 52.0}}, identifier: 'run-choose-photos', label: 'Choose photos' <AX element pid: 82891, elementOrHash.elementID: 4441676352.23>
+                            StaticText, 0x115034b40, {{130.0, -38.7}, {144.2, 19.3}}, label: 'Choose photos' <AX element pid: 82891, elementOrHash.elementID: 4441676192.46>
+                            Image, 0x115034c80, {{130.0, -37.3}, {20.0, 16.7}}, identifier: 'photo.on.rectangle', label: 'Photo On A Rectangle' <AX element pid: 82891, elementOrHash.elementID: 4441676032.47>
+                          Button, 0x115034dc0, {{36.0, 9.0}, {330.0, 52.0}}, identifier: 'run-pdf', label: 'Choose a PDF' <AX element pid: 82891, elementOrHash.elementID: 4441676672.24>
+                            StaticText, 0x115034f00, {{36.0, 9.0}, {330.0, 52.0}}, label: 'Choose a PDF' <AX element pid: 82891, elementOrHash.elementID: 4441677472.48>
+                            Image, 0x115035040, {{137.7, 26.3}, {13.7, 17.3}}, identifier: 'doc.richtext', label: 'Rich Text Document' <AX element pid: 82891, elementOrHash.elementID: 4441676512.49>
+                          StaticText, 0x115035180, {{36.0, 73.1}, {294.0, 31.3}}, label: 'Pick one, or up to 20 at once. Each one gets the same steps.' <AX element pid: 82891, elementOrHash.elementID: 4441677792.25>
+                          StaticText, 0x1150352c0, {{22.0, 138.3}, {120.0, 22.0}}, identifier: 'run-result', label: 'Your result' <AX element pid: 82891, elementOrHash.elementID: 4441678272.26>
+                            Image, 0x115035400, {{22.0, 138.3}, {22.0, 22.0}}, identifier: 'checkmark.circle.fill', label: 'Selected', Selected <AX element pid: 82891, elementOrHash.elementID: 4441677952.50>
+                            StaticText, 0x115035540, {{56.0, 139.2}, {86.0, 20.3}}, label: 'Your result' <AX element pid: 82891, elementOrHash.elementID: 4441678112.51>
+                          StaticText, 0x115035680, {{19.5, 177.8}, {363.0, 84.7}}, label: '119 KB, 119 KB, Full size kept · 1200 × 1600, Under 2 MB' <AX element pid: 82891, elementOrHash.elementID: 4441679392.27>
+                            StaticText, 0x1150357c0, {{32.0, 190.4}, {53.7, 20.3}}, label: '119 KB' <AX element pid: 82891, elementOrHash.elementID: 4441678592.52>
+                            Image, 0x115035900, {{93.3, 196.7}, {12.7, 10.3}}, identifier: 'arrow.right', label: 'Right' <AX element pid: 82891, elementOrHash.elementID: 4441678432.53>
+                            StaticText, 0x115035a40, {{113.7, 190.4}, {53.7, 20.3}}, label: '119 KB' <AX element pid: 82891, elementOrHash.elementID: 4441678912.54>
+                            StaticText, 0x115035b80, {{32.0, 214.7}, {165.7, 15.7}}, label: 'Full size kept · 1200 × 1600' <AX element pid: 82891, elementOrHash.elementID: 4441679072.55>
+                            StaticText, 0x115035cc0, {{33.0, 234.4}, {94.0, 15.7}}, label: 'Under 2 MB' <AX element pid: 82891, elementOrHash.elementID: 4441678752.56>
+                            Image, 0x115035e00, {{33.0, 235.7}, {13.0, 13.0}}, identifier: 'checkmark.circle.fill', label: 'Selected', Selected <AX element pid: 82891, elementOrHash.elementID: 4441679232.57>
+                          StaticText, 0x115035f40, {{33.7, 286.1}, {216.0, 19.3}}, label: 'Still visible in the picture' <AX element pid: 82891, elementOrHash.elementID: 4441685632.37>
+                          StaticText, 0x115036080, {{32.0, 313.4}, {332.3, 15.7}}, label: '1 piece of personal text (a number, a plate, an address)' <AX element pid: 82891, elementOrHash.elementID: 4441675072.38>
+                          Button, 0x1150361c0, {{32.0, 337.0}, {338.0, 52.0}}, identifier: 'insight-hide', label: 'Hide them too' <AX element pid: 82891, elementOrHash.elementID: 4403427552.39>
+                            StaticText, 0x115036300, {{32.0, 337.0}, {338.0, 52.0}}, label: 'Hide them too' <AX element pid: 82891, elementOrHash.elementID: 4441677632.58>
+                            Image, 0x115036440, {{133.0, 354.7}, {21.3, 17.0}}, identifier: 'eye.slash.fill', label: 'Hide' <AX element pid: 82891, elementOrHash.elementID: 4441674592.59>
+                          StaticText, 0x115036580, {{36.0, 425.1}, {57.0, 14.3}}, label: 'The new copy. Press and hold to see the original.' <AX element pid: 82891, elementOrHash.elementID: 4441679552.28>
+                          Image, 0x1150366c0, {{66.0, 413.0}, {270.0, 360.0}}, label: 'The new copy. Press and hold to see the original.' <AX element pid: 82891, elementOrHash.elementID: 4441679712.29>
+                          Button, 0x115036800, {{334.0, 725.0}, {40.0, 40.0}}, identifier: 'full-size', label: 'The new copy. Press and hold to see the original.' <AX element pid: 82891, elementOrHash.elementID: 4441679872.30>
+                          StaticText, 0x115036940, {{20.0, 777.1}, {255.7, 14.3}}, label: 'Press and hold the photo to see the original.' <AX element pid: 82891, elementOrHash.elementID: 4441680032.31>
+                          StaticText, 0x115036a80, {{20.0, 807.4}, {76.3, 15.7}}, label: '119 KB · JPG' <AX element pid: 82891, elementOrHash.elementID: 4441680352.32>
+                          Button, 0x115036bc0, {{20.0, 839.0}, {177.0, 52.0}}, identifier: 'keep-share', label: 'Share' <AX element pid: 82891, elementOrHash.elementID: 4441680672.33>
+                            Image, 0x115036d00, {{75.3, 855.3}, {14.3, 19.7}}, identifier: 'square.and.arrow.up', label: 'Share' <AX element pid: 82891, elementOrHash.elementID: 4441680512.60>
+                            StaticText, 0x115036e40, {{75.3, 855.3}, {68.3, 20.8}}, label: 'Share' <AX element pid: 82891, elementOrHash.elementID: 4441680192.61>
+                          Button, 0x115036f80, {{205.0, 839.0}, {177.0, 52.0}}, identifier: 'keep-save', label: 'Save to Photos' <AX element pid: 82891, elementOrHash.elementID: 4441681312.34>
+                            StaticText, 0x1150370c0, {{205.0, 839.0}, {177.0, 52.0}}, label: 'Save to Photos' <AX element pid: 82891, elementOrHash.elementID: 4441680992.62>
+                            Image, 0x115037200, {{223.0, 856.7}, {20.0, 16.7}}, identifier: 'photo.on.rectangle', label: 'Photo On A Rectangle' <AX element pid: 82891, elementOrHash.elementID: 4441680832.63>
+                          Button, 0x115037340, {{20.0, 907.0}, {362.0, 52.0}}, identifier: 'photo-landing', label: 'Copy' <AX element pid: 82891, elementOrHash.elementID: 4441681952.35>
+                            StaticText, 0x115037480, {{20.0, 907.0}, {362.0, 52.0}}, label: 'Copy' <AX element pid: 82891, elementOrHash.elementID: 4441681152.64>
+                            Image, 0x1150375c0, {{169.0, 923.0}, {16.7, 20.3}}, identifier: 'doc.on.doc', label: 'Copy' <AX element pid: 82891, elementOrHash.elementID: 4441681632.65>
+                        Other, 0x115037700, {{369.0, 126.0}, {30.0, 686.0}}, label: 'Vertical scroll bar, 2 pages', value: 74% <AX element pid: 82891, elementOrHash.elementID: 4401085952.19>
+                          Other, 0x115037840, {{396.0, 365.0}, {3.0, 444.0}} <AX element pid: 82891, elementOrHash.elementID: 4599057472.40>
+                        Other, 0x115037980, {{369.0, 126.0}, {30.0, 686.0}}, label: 'Vertical scroll bar, 2 pages', value: 74% <AX element pid: 82891, elementOrHash.elementID: 4401085952.19>
+                          Other, 0x115037ac0, {{396.0, 365.0}, {3.0, 444.0}} <AX element pid: 82891, elementOrHash.elementID: 4599057472.40>
+                      Other, 0x115037c00, {{201.0, 451.0}, {0.0, 0.0}} <AX element pid: 82891, elementOrHash.elementID: 4403294912.17>
+              Toolbar, 0x115037d40, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar' <AX element pid: 82891, elementOrHash.elementID: 4401105920.10>
+                Other, 0x115037e80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 82891, elementOrHash.elementID: 4349349632.12>

@@ -1,0 +1,10 @@
+Failed to tap "viewer-done" Button: No matches found for Elements matching predicate '"viewer-done" IN identifiers' from input {(
+    Button, identifier: 'chevron.left', label: 'Done', value: taps 0 touches 0,
+    Button, identifier: 'run-choose-photos', label: 'Choose photos',
+    Button, identifier: 'run-pdf', label: 'Choose a PDF',
+    Button, identifier: 'insight-hide', label: 'Hide them too',
+    Button, identifier: 'full-size', label: 'The new copy. Press and hold to see the original.',
+    Button, identifier: 'keep-share', label: 'Share',
+    Button, identifier: 'keep-save', label: 'Save to Photos',
+    Button, identifier: 'photo-landing', label: 'Copy'
+)}
