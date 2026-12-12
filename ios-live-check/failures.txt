@@ -1,4 +1,4 @@
-passed: 1059
+passed: 1062
 	 Executed 1 test, with 1 failure (0 unexpected) in 0.024 (0.027) seconds
 	 Executed 10 tests, with 1 failure (0 unexpected) in 0.078 (0.117) seconds
 	 Executed 3 tests, with 1 failure (0 unexpected) in 0.183 (0.189) seconds
