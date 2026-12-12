@@ -25318,5 +25318,475 @@
   "ja": "端末上のAIを確認中…",
   "pt": "Verificando IA no dispositivo…",
   "zh": "正在检查设备端 AI…"
+ },
+ "4 hours": {
+  "de": "4 Stunden",
+  "es": "4 horas",
+  "fr": "4 heures",
+  "hi": "4 घंटे",
+  "it": "4 ore",
+  "ja": "4時間",
+  "pt": "4 horas",
+  "zh": "4 小时"
+ },
+ "8 hours": {
+  "de": "8 Stunden",
+  "es": "8 horas",
+  "fr": "8 heures",
+  "hi": "8 घंटे",
+  "it": "8 ore",
+  "ja": "8時間",
+  "pt": "8 horas",
+  "zh": "8小时"
+ },
+ "A number to call (a friend's or your partner's)": {
+  "de": "Eine Nummer zum Anrufen (von Freund oder Partner)",
+  "es": "Un número al que llamar (de un amigo o tu pareja)",
+  "fr": "Un numéro à appeler (un ami ou ton/ta partenaire)",
+  "hi": "कॉल करने का नंबर (दोस्त या पार्टनर का)",
+  "it": "Un numero da chiamare (di un amico o del partner)",
+  "ja": "連絡先の番号（友人やパートナー）",
+  "pt": "Um número para ligar (de um amigo ou parceiro)",
+  "zh": "可拨打的号码（朋友或伴侣的）"
+ },
+ "Across the house": {
+  "de": "Im ganzen Haus",
+  "es": "Por toda la casa",
+  "fr": "Dans toute la maison",
+  "hi": "पूरे घर में",
+  "it": "In tutta la casa",
+  "ja": "家のどこでも",
+  "pt": "Pela casa toda",
+  "zh": "整个屋子"
+ },
+ "Alarm if someone picks it up": {
+  "de": "Alarm, wenn es jemand hochnimmt",
+  "es": "Alarma si alguien lo levanta",
+  "fr": "Alarme si quelqu'un le prend",
+  "hi": "कोई उठाए तो अलार्म",
+  "it": "Allarme se qualcuno lo prende",
+  "ja": "持ち上げられたらアラーム",
+  "pt": "Alarme se alguém pegar",
+  "zh": "有人拿起就报警"
+ },
+ "Alarm if someone unplugs it": {
+  "de": "Alarm, wenn es jemand absteckt",
+  "es": "Alarma si alguien lo desconecta",
+  "fr": "Alarme si quelqu'un le débranche",
+  "hi": "कोई अनप्लग करे तो अलार्म",
+  "it": "Allarme se qualcuno lo scollega",
+  "ja": "充電を外されたらアラーム",
+  "pt": "Alarme se alguém desconectar",
+  "zh": "有人拔掉充电就报警"
+ },
+ "Choose another photo": {
+  "de": "Anderes Foto wählen",
+  "es": "Elegir otra foto",
+  "fr": "Choisir une autre photo",
+  "hi": "दूसरी फ़ोटो चुनें",
+  "it": "Scegli un'altra foto",
+  "ja": "別の写真を選ぶ",
+  "pt": "Escolher outra foto",
+  "zh": "选择另一张照片"
+ },
+ "Clap 3 times": {
+  "de": "3-mal klatschen",
+  "es": "Aplaudir 3 veces",
+  "fr": "Taper 3 fois des mains",
+  "hi": "3 बार ताली",
+  "it": "Battere le mani 3 volte",
+  "ja": "3回手をたたく",
+  "pt": "Bater palmas 3 vezes",
+  "zh": "拍手3次"
+ },
+ "Clap 3 times or whistle and your phone rings loudly, even on silent, with the light flashing. Phone Guard sounds an alarm if someone picks it up or unplugs it. Heard on your phone only, nothing recorded.": {
+  "de": "Klatsche 3-mal oder pfeife, und dein Handy klingelt laut, auch lautlos, mit blinkendem Licht. Der Handy-Wächter schlägt Alarm, wenn jemand es hochhebt oder absteckt. Nur auf deinem Handy gehört, nichts wird aufgenommen.",
+  "es": "Aplaude 3 veces o silba y tu teléfono suena fuerte, incluso en silencio, con la luz parpadeando. El Guardián del teléfono suena si alguien lo levanta o lo desenchufa. Se escucha solo en tu teléfono; no se graba nada.",
+  "fr": "Tape 3 fois dans tes mains ou siffle et ton téléphone sonne fort, même en silencieux, avec la lumière qui clignote. Le Gardien déclenche une alarme si quelqu'un le prend ou le débranche. Écouté sur ton téléphone uniquement, rien n'est enregistré.",
+  "hi": "3 बार ताली बजाएँ या सीटी बजाएँ, और फ़ोन साइलेंट पर भी ज़ोर से बजेगा, लाइट चमकेगी। फ़ोन गार्ड अलार्म बजाता है अगर कोई फ़ोन उठाए या चार्जर निकाले। सिर्फ़ आपके फ़ोन पर सुना जाता है, कुछ रिकॉर्ड नहीं होता।",
+  "it": "Batti le mani 3 volte o fischia e il telefono squilla forte, anche in silenzioso, con la luce che lampeggia. Il Guardiano suona un allarme se qualcuno lo prende o lo scollega. Ascoltato solo sul telefono, nulla viene registrato.",
+  "ja": "3回手をたたくか口笛を吹くと、マナーモードでもスマホが大きな音で鳴り、ライトが点滅します。スマホガードは、誰かが持ち上げたり充電器を抜いたりするとアラームを鳴らします。聞き取りはスマホ内だけで、録音はしません。",
+  "pt": "Bata palmas 3 vezes ou assobie e o celular toca alto, mesmo no silencioso, com a luz piscando. O Guarda do celular dispara um alarme se alguém o pegar ou desconectar. Ouvido só no seu celular, nada é gravado.",
+  "zh": "拍手3次或吹口哨，手机即使静音也会大声响铃并闪光。手机守卫会在有人拿起或拔掉充电器时报警。只在你的手机上收听，不录音。"
+ },
+ "Clap 3 times or whistle and your phone rings.": {
+  "de": "Klatsche 3-mal oder pfeife, und dein Handy klingelt.",
+  "es": "Aplaude 3 veces o silba y tu teléfono sonará.",
+  "fr": "Tape 3 fois dans tes mains ou siffle et ton téléphone sonne.",
+  "hi": "3 बार ताली बजाएँ या सीटी बजाएँ, फ़ोन बजेगा।",
+  "it": "Batti le mani 3 volte o fischia e il telefono squilla.",
+  "ja": "3回手をたたくか口笛を吹くとスマホが鳴ります。",
+  "pt": "Bata palmas 3 vezes ou assobie e o celular toca.",
+  "zh": "拍手3次或吹口哨，手机就会响。"
+ },
+ "Clap 3 times or whistle now…": {
+  "de": "Jetzt 3-mal klatschen oder pfeifen …",
+  "es": "Aplaude 3 veces o silba ahora…",
+  "fr": "Tape 3 fois des mains ou siffle maintenant…",
+  "hi": "अब 3 बार ताली बजाएँ या सीटी बजाएँ…",
+  "it": "Batti le mani 3 volte o fischia ora…",
+  "ja": "今、3回手をたたくか口笛を吹いて…",
+  "pt": "Bata palmas 3 vezes ou assobie agora…",
+  "zh": "现在拍手3次或吹口哨…"
+ },
+ "Clap or whistle and it rings": {
+  "de": "Klatschen oder pfeifen, es klingelt",
+  "es": "Aplaude o silba y suena",
+  "fr": "Tape ou siffle, il sonne",
+  "hi": "ताली या सीटी, और फ़ोन बजेगा",
+  "it": "Batti le mani o fischia e squilla",
+  "ja": "手をたたくか口笛で鳴る",
+  "pt": "Bata palmas ou assobie e ele toca",
+  "zh": "拍手或吹口哨，它就响"
+ },
+ "Done. Lock your phone to see it.": {
+  "de": "Fertig. Sperre dein Handy, um es zu sehen.",
+  "es": "Listo. Bloquea el teléfono para verlo.",
+  "fr": "C'est fait. Verrouille ton téléphone pour le voir.",
+  "hi": "हो गया। देखने के लिए फ़ोन लॉक करें।",
+  "it": "Fatto. Blocca il telefono per vederlo.",
+  "ja": "完了。スマホをロックすると表示されます。",
+  "pt": "Pronto. Bloqueie o celular para ver.",
+  "zh": "完成。锁定手机即可看到。"
+ },
+ "Find My Phone": {
+  "de": "Handy finden",
+  "es": "Encontrar mi teléfono",
+  "fr": "Trouver mon téléphone",
+  "hi": "मेरा फ़ोन ढूँढें",
+  "it": "Trova il mio telefono",
+  "ja": "電話を探す",
+  "pt": "Encontrar meu celular",
+  "zh": "找手机"
+ },
+ "Find My Phone is listening": {
+  "de": "Handy finden hört zu",
+  "es": "Encontrar mi teléfono está escuchando",
+  "fr": "Retrouver mon téléphone écoute",
+  "hi": "फ़ाइंड माई फ़ोन सुन रहा है",
+  "it": "Trova il telefono è in ascolto",
+  "ja": "スマホを探すが聞き取り中",
+  "pt": "Encontrar meu celular está ouvindo",
+  "zh": "找手机正在收听"
+ },
+ "Find my phone": {
+  "de": "Mein Handy finden",
+  "es": "Encontrar mi teléfono",
+  "fr": "Retrouver mon téléphone",
+  "hi": "मेरा फ़ोन ढूँढें",
+  "it": "Trova il mio telefono",
+  "ja": "スマホを探す",
+  "pt": "Encontrar meu celular",
+  "zh": "找我的手机"
+ },
+ "Find your phone, space, shrinking, battery, network and light": {
+  "de": "Handy finden, Speicher, Verkleinern, Akku, Netz und Licht",
+  "es": "Encontrar el teléfono, espacio, reducir, batería, red y luz",
+  "fr": "Retrouver le téléphone, espace, compression, batterie, réseau et lumière",
+  "hi": "फ़ोन ढूँढें, स्पेस, छोटा करें, बैटरी, नेटवर्क और लाइट",
+  "it": "Trova il telefono, spazio, riduzione, batteria, rete e luce",
+  "ja": "スマホ探し、空き容量、縮小、バッテリー、通信、ライト",
+  "pt": "Encontrar o celular, espaço, reduzir, bateria, rede e luz",
+  "zh": "找手机、空间、压缩、电池、网络和照明"
+ },
+ "Flash the light too": {
+  "de": "Auch die Lampe blinken lassen",
+  "es": "Hacer parpadear la luz también",
+  "fr": "Faire clignoter la lampe aussi",
+  "hi": "लाइट भी चमकाएँ",
+  "it": "Fai lampeggiare anche la luce",
+  "ja": "ライトも点滅",
+  "pt": "Piscar a lanterna também",
+  "zh": "同时闪灯"
+ },
+ "For a café, a library or charging at the airport. Only your screen lock stops the alarm.": {
+  "de": "Für Café, Bibliothek oder Laden am Flughafen. Nur deine Displaysperre stoppt den Alarm.",
+  "es": "Para una cafetería, una biblioteca o cargando en el aeropuerto. Solo tu bloqueo de pantalla detiene la alarma.",
+  "fr": "Pour un café, une bibliothèque ou une recharge à l'aéroport. Seul ton verrouillage d'écran arrête l'alarme.",
+  "hi": "कैफ़े, लाइब्रेरी या एयरपोर्ट पर चार्जिंग के लिए। अलार्म सिर्फ़ आपके स्क्रीन लॉक से रुकता है।",
+  "it": "Per un bar, una biblioteca o la ricarica in aeroporto. Solo il blocco schermo ferma l'allarme.",
+  "ja": "カフェや図書館、空港での充電中に。アラームは画面ロックの解除でしか止まりません。",
+  "pt": "Para um café, uma biblioteca ou carregando no aeroporto. Só o bloqueio de tela para o alarme.",
+  "zh": "适合在咖啡馆、图书馆或机场充电时使用。只有你的锁屏验证才能停止警报。"
+ },
+ "Found it": {
+  "de": "Gefunden",
+  "es": "Lo encontré",
+  "fr": "Trouvé",
+  "hi": "मिल गया",
+  "it": "Trovato",
+  "ja": "見つけた",
+  "pt": "Achei",
+  "zh": "找到了"
+ },
+ "Heard on your phone only — nothing is recorded or sent. While it listens you'll see a notification and the microphone indicator. It keeps listening with the screen locked. Listening uses some battery; it stops by itself after the time you pick.": {
+  "de": "Nur auf deinem Handy gehört – nichts wird aufgenommen oder gesendet. Während es zuhört, siehst du eine Mitteilung und das Mikrofon-Symbol. Es hört auch bei gesperrtem Bildschirm weiter. Zuhören braucht etwas Akku; es stoppt nach der gewählten Zeit von selbst.",
+  "es": "Se escucha solo en tu teléfono: no se graba ni se envía nada. Mientras escucha verás una notificación y el indicador del micrófono. Sigue escuchando con la pantalla bloqueada. Escuchar gasta algo de batería; se detiene solo tras el tiempo que elijas.",
+  "fr": "Écouté sur ton téléphone uniquement — rien n'est enregistré ni envoyé. Pendant l'écoute, tu vois une notification et l'indicateur du micro. Il continue d'écouter écran verrouillé. L'écoute consomme un peu de batterie ; elle s'arrête seule après la durée choisie.",
+  "hi": "सिर्फ़ आपके फ़ोन पर सुना जाता है — कुछ भी रिकॉर्ड या भेजा नहीं जाता। सुनते समय एक सूचना और माइक्रोफ़ोन संकेत दिखेगा। स्क्रीन लॉक होने पर भी सुनता रहता है। सुनने में थोड़ी बैटरी लगती है; चुने हुए समय के बाद अपने आप रुक जाता है।",
+  "it": "Ascoltato solo sul telefono: nulla viene registrato o inviato. Mentre ascolta vedrai una notifica e l'indicatore del microfono. Continua ad ascoltare a schermo bloccato. L'ascolto consuma un po' di batteria; si ferma da solo dopo il tempo scelto.",
+  "ja": "聞き取りはスマホ内だけで、録音も送信もしません。聞き取り中は通知とマイクの表示が出ます。画面をロックしても聞き取りを続けます。少しバッテリーを使いますが、選んだ時間が過ぎると自動で止まります。",
+  "pt": "Ouvido só no seu celular — nada é gravado nem enviado. Enquanto ouve, você vê uma notificação e o indicador do microfone. Continua ouvindo com a tela bloqueada. Ouvir gasta um pouco de bateria; para sozinho depois do tempo escolhido.",
+  "zh": "只在你的手机上收听——不录音，也不发送。收听时会显示通知和麦克风指示。锁屏后仍会继续收听。收听会耗一些电；到你选择的时间后自动停止。"
+ },
+ "Heard you! It works from where you are.": {
+  "de": "Gehört! Es funktioniert von dort, wo du bist.",
+  "es": "¡Te oí! Funciona desde donde estás.",
+  "fr": "Entendu ! Ça marche d'où tu es.",
+  "hi": "सुन लिया! जहाँ आप हैं वहाँ से काम करता है।",
+  "it": "Sentito! Funziona da dove sei.",
+  "ja": "聞こえました！その場所から使えます。",
+  "pt": "Ouvi! Funciona de onde você está.",
+  "zh": "听到了！在你所在的位置可以用。"
+ },
+ "Here I am!": {
+  "de": "Hier bin ich!",
+  "es": "¡Aquí estoy!",
+  "fr": "Je suis là !",
+  "hi": "मैं यहाँ हूँ!",
+  "it": "Sono qui!",
+  "ja": "ここだよ！",
+  "pt": "Estou aqui!",
+  "zh": "我在这儿！"
+ },
+ "How far away": {
+  "de": "Wie weit weg",
+  "es": "Qué tan lejos",
+  "fr": "À quelle distance",
+  "hi": "कितनी दूर",
+  "it": "Quanto lontano",
+  "ja": "どのくらい離れて",
+  "pt": "Qual distância",
+  "zh": "多远"
+ },
+ "If found, please call": {
+  "de": "Gefunden? Bitte anrufen:",
+  "es": "Si lo encuentras, llama al",
+  "fr": "Si trouvé, merci d'appeler",
+  "hi": "मिले तो कृपया कॉल करें",
+  "it": "Se trovato, per favore chiama",
+  "ja": "拾った方はこちらへご連絡ください",
+  "pt": "Se encontrar, por favor ligue",
+  "zh": "如捡到，请拨打"
+ },
+ "Keep listening for": {
+  "de": "Zuhören für",
+  "es": "Seguir escuchando durante",
+  "fr": "Écouter pendant",
+  "hi": "इतनी देर सुनें",
+  "it": "Continua ad ascoltare per",
+  "ja": "聞き続ける時間",
+  "pt": "Continuar ouvindo por",
+  "zh": "持续收听"
+ },
+ "Make an “If found, call…” lock screen": {
+  "de": "„Gefunden? Bitte anrufen…“-Sperrbildschirm erstellen",
+  "es": "Crear una pantalla de bloqueo «Si lo encuentras, llama…»",
+  "fr": "Créer un écran verrouillé « Si trouvé, appelez… »",
+  "hi": "“मिले तो कॉल करें…” लॉक स्क्रीन बनाएँ",
+  "it": "Crea una schermata di blocco «Se trovato, chiama…»",
+  "ja": "「拾った方はお電話を…」ロック画面を作る",
+  "pt": "Criar uma tela de bloqueio “Se encontrar, ligue…”",
+  "zh": "制作“如捡到请致电…”锁屏"
+ },
+ "Optional line, like “Reward offered”": {
+  "de": "Optionale Zeile, z. B. „Finderlohn“",
+  "es": "Línea opcional, como «Se ofrece recompensa»",
+  "fr": "Ligne facultative, par ex. « Récompense »",
+  "hi": "वैकल्पिक लाइन, जैसे 'इनाम मिलेगा'",
+  "it": "Riga facoltativa, es. «Ricompensa»",
+  "ja": "任意の一言（例：お礼します）",
+  "pt": "Linha opcional, como “Ofereço recompensa”",
+  "zh": "可选一句，如“有酬谢”"
+ },
+ "Plug in your charger first, then turn it on.": {
+  "de": "Steck zuerst das Ladegerät ein, dann schalte es ein.",
+  "es": "Conecta primero el cargador y luego actívalo.",
+  "fr": "Branche d'abord ton chargeur, puis active-le.",
+  "hi": "पहले चार्जर लगाएँ, फिर इसे चालू करें।",
+  "it": "Collega prima il caricatore, poi attivalo.",
+  "ja": "先に充電器をつないでからオンに。",
+  "pt": "Conecte o carregador primeiro e depois ligue.",
+  "zh": "先插上充电器，再打开。"
+ },
+ "Set as lock screen": {
+  "de": "Als Sperrbildschirm festlegen",
+  "es": "Poner como pantalla de bloqueo",
+  "fr": "Définir comme écran verrouillé",
+  "hi": "लॉक स्क्रीन के रूप में लगाएँ",
+  "it": "Imposta come schermata di blocco",
+  "ja": "ロック画面に設定",
+  "pt": "Definir como tela de bloqueio",
+  "zh": "设为锁屏"
+ },
+ "Someone picked up your phone.": {
+  "de": "Jemand hat dein Handy hochgenommen.",
+  "es": "Alguien levantó tu teléfono.",
+  "fr": "Quelqu'un a pris ton téléphone.",
+  "hi": "किसी ने आपका फ़ोन उठाया।",
+  "it": "Qualcuno ha preso il tuo telefono.",
+  "ja": "誰かが電話を持ち上げました。",
+  "pt": "Alguém pegou seu celular.",
+  "zh": "有人拿起了你的手机。"
+ },
+ "Someone unplugged your phone.": {
+  "de": "Jemand hat dein Handy abgesteckt.",
+  "es": "Alguien desconectó tu teléfono.",
+  "fr": "Quelqu'un a débranché ton téléphone.",
+  "hi": "किसी ने आपका फ़ोन अनप्लग किया।",
+  "it": "Qualcuno ha scollegato il tuo telefono.",
+  "ja": "誰かが充電を外しました。",
+  "pt": "Alguém desconectou seu celular.",
+  "zh": "有人拔掉了你的手机充电。"
+ },
+ "Stop alarm": {
+  "de": "Alarm stoppen",
+  "es": "Detener alarma",
+  "fr": "Arrêter l'alarme",
+  "hi": "अलार्म रोकें",
+  "it": "Ferma l'allarme",
+  "ja": "アラームを止める",
+  "pt": "Parar alarme",
+  "zh": "停止警报"
+ },
+ "Stop the alarm": {
+  "de": "Den Alarm stoppen",
+  "es": "Detener la alarma",
+  "fr": "Arrêter l'alarme",
+  "hi": "अलार्म रोकें",
+  "it": "Fermare l'allarme",
+  "ja": "アラームを止める",
+  "pt": "Parar o alarme",
+  "zh": "停止警报"
+ },
+ "Stops at": {
+  "de": "Hört auf um",
+  "es": "Se detiene a las",
+  "fr": "S'arrête à",
+  "hi": "रुकेगा",
+  "it": "Si ferma alle",
+  "ja": "停止時刻",
+  "pt": "Para às",
+  "zh": "停止于"
+ },
+ "Tap to stop the ringing.": {
+  "de": "Tippe, um das Klingeln zu stoppen.",
+  "es": "Toca para detener el sonido.",
+  "fr": "Touche pour arrêter la sonnerie.",
+  "hi": "बजना रोकने के लिए टैप करें।",
+  "it": "Tocca per fermare lo squillo.",
+  "ja": "タップして鳴るのを止める。",
+  "pt": "Toque para parar o toque.",
+  "zh": "点按停止响铃。"
+ },
+ "Tenzy couldn't set the lock screen on this phone.": {
+  "de": "Tenzy konnte den Sperrbildschirm auf diesem Handy nicht festlegen.",
+  "es": "Tenzy no pudo poner la pantalla de bloqueo en este teléfono.",
+  "fr": "Tenzy n'a pas pu définir l'écran verrouillé sur ce téléphone.",
+  "hi": "Tenzy इस फ़ोन पर लॉक स्क्रीन नहीं लगा सका।",
+  "it": "Tenzy non è riuscita a impostare la schermata di blocco su questo telefono.",
+  "ja": "Tenzyはこのスマホのロック画面を設定できませんでした。",
+  "pt": "O Tenzy não conseguiu definir a tela de bloqueio neste celular.",
+  "zh": "Tenzy 无法在这部手机上设置锁屏。"
+ },
+ "Tenzy heard you clap.": {
+  "de": "Tenzy hat dein Klatschen gehört.",
+  "es": "Tenzy te oyó aplaudir.",
+  "fr": "Tenzy t'a entendu taper des mains.",
+  "hi": "Tenzy ने आपकी ताली सुनी।",
+  "it": "Tenzy ti ha sentito battere le mani.",
+  "ja": "Tenzyが拍手を聞きました。",
+  "pt": "O Tenzy ouviu você bater palmas.",
+  "zh": "Tenzy 听到你拍手了。"
+ },
+ "Tenzy heard you whistle.": {
+  "de": "Tenzy hat dein Pfeifen gehört.",
+  "es": "Tenzy te oyó silbar.",
+  "fr": "Tenzy t'a entendu siffler.",
+  "hi": "Tenzy ने आपकी सीटी सुनी।",
+  "it": "Tenzy ti ha sentito fischiare.",
+  "ja": "Tenzyが口笛を聞きました。",
+  "pt": "O Tenzy ouviu você assobiar.",
+  "zh": "Tenzy 听到你吹口哨了。"
+ },
+ "Tenzy needs the microphone to hear you clap.": {
+  "de": "Tenzy braucht das Mikrofon, um dein Klatschen zu hören.",
+  "es": "Tenzy necesita el micrófono para oírte aplaudir.",
+  "fr": "Tenzy a besoin du micro pour t'entendre taper des mains.",
+  "hi": "ताली सुनने के लिए Tenzy को माइक चाहिए।",
+  "it": "Tenzy ha bisogno del microfono per sentirti battere le mani.",
+  "ja": "拍手を聞くにはマイクが必要です。",
+  "pt": "O Tenzy precisa do microfone para ouvir suas palmas.",
+  "zh": "Tenzy 需要麦克风才能听到你拍手。"
+ },
+ "Try it from where you'd usually be: clap 3 times or whistle, and you'll hear a short chime.": {
+  "de": "Probier es von dort, wo du meist bist: 3-mal klatschen oder pfeifen, dann hörst du einen kurzen Ton.",
+  "es": "Pruébalo desde donde sueles estar: aplaude 3 veces o silba y oirás un tono corto.",
+  "fr": "Essaie d'où tu es d'habitude : tape 3 fois des mains ou siffle, tu entendras un petit son.",
+  "hi": "जहाँ आप आमतौर पर होते हैं वहाँ से आज़माएँ: 3 बार ताली या सीटी, छोटी घंटी सुनाई देगी।",
+  "it": "Provalo da dove stai di solito: batti le mani 3 volte o fischia e sentirai un breve suono.",
+  "ja": "いつもいる場所から試して：3回拍手か口笛で短い音が鳴ります。",
+  "pt": "Teste de onde você costuma ficar: bata palmas 3 vezes ou assobie e ouvirá um toque curto.",
+  "zh": "在你平常待的地方试试：拍手3次或吹口哨，会听到一声短提示音。"
+ },
+ "Turn it off to change these.": {
+  "de": "Zum Ändern zuerst ausschalten.",
+  "es": "Apágalo para cambiar esto.",
+  "fr": "Désactive-le pour modifier ces réglages.",
+  "hi": "इन्हें बदलने के लिए इसे बंद करें।",
+  "it": "Spegnilo per cambiare queste impostazioni.",
+  "ja": "変更するには先にオフにしてください。",
+  "pt": "Desligue para alterar isto.",
+  "zh": "关闭后才能更改这些设置。"
+ },
+ "Turn off": {
+  "de": "Ausschalten",
+  "es": "Apagar",
+  "fr": "Désactiver",
+  "hi": "बंद करें",
+  "it": "Disattiva",
+  "ja": "オフにする",
+  "pt": "Desligar",
+  "zh": "关闭"
+ },
+ "Until I stop it": {
+  "de": "Bis ich es stoppe",
+  "es": "Hasta que lo detenga",
+  "fr": "Jusqu'à ce que je l'arrête",
+  "hi": "जब तक मैं न रोकूँ",
+  "it": "Finché non lo fermo",
+  "ja": "止めるまで",
+  "pt": "Até eu parar",
+  "zh": "直到我关闭"
+ },
+ "Use one of your photos behind it": {
+  "de": "Eines deiner Fotos dahinter verwenden",
+  "es": "Usar una de tus fotos detrás",
+  "fr": "Mettre une de tes photos derrière",
+  "hi": "पीछे अपनी कोई फ़ोटो लगाएँ",
+  "it": "Usa una tua foto dietro",
+  "ja": "背景に自分の写真を使う",
+  "pt": "Usar uma das suas fotos atrás",
+  "zh": "在背后放一张你的照片"
+ },
+ "Whistle": {
+  "de": "Pfeifen",
+  "es": "Silbar",
+  "fr": "Siffler",
+  "hi": "सीटी",
+  "it": "Fischiare",
+  "ja": "口笛",
+  "pt": "Assobiar",
+  "zh": "吹口哨"
+ },
+ "Whoever finds your phone can call you without unlocking it.": {
+  "de": "Wer dein Handy findet, kann dich anrufen, ohne es zu entsperren.",
+  "es": "Quien encuentre tu teléfono puede llamarte sin desbloquearlo.",
+  "fr": "Qui trouve ton téléphone peut t'appeler sans le déverrouiller.",
+  "hi": "जिसे आपका फ़ोन मिले, वह बिना अनलॉक किए आपको कॉल कर सकता है।",
+  "it": "Chi trova il telefono può chiamarti senza sbloccarlo.",
+  "ja": "拾った人がロックを解除せずに連絡できます。",
+  "pt": "Quem achar seu celular pode ligar sem desbloquear.",
+  "zh": "捡到手机的人无需解锁就能联系你。"
  }
 }

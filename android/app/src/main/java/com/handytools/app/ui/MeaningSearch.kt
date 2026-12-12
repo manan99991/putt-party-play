@@ -123,6 +123,7 @@ object MeaningSearch {
         listOf("scan", "scanner", "digitize"),
         listOf("join", "merge", "combine", "stitch"),
         listOf("park", "parked", "parking", "car"),
+        listOf("lost", "misplaced", "clap", "whistle", "find my phone", "where is my phone"),
         listOf("translate", "translation", "language"),
         listOf("remove", "erase", "delete", "clean"),
         listOf("background", "backdrop", "bg"),

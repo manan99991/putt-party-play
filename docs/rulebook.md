@@ -284,6 +284,11 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
   already declared for Rest), on-device, nothing recorded or kept, and stops after the time they pick (1, 4, 8 h or until stopped). Phone Guard
   reads the accelerometer (no permission needed) and battery state, and uses Face ID / the passcode (LocalAuthentication) to stop its alarm.
   The Face ID usage string, the reviewer notes and the listing all say so. Never market it as working when Tenzy is closed: iOS stops it.
+- Find My Phone on Android (12 Dec): a foreground service of type `microphone` (`FOREGROUND_SERVICE_MICROPHONE`), started only
+  from the Turn on / Test run button while the app is open (Android 14 refuses a mic service started from the background), with
+  an ongoing "listening" notification and a Turn off button. **Play Console needs the foreground-service declaration for
+  microphone (with a short video) before a release that includes it goes out.** The lock-screen picture uses `SET_WALLPAPER`
+  (normal, install-time). Phone Guard stops only through the phone's own screen lock (`createConfirmDeviceCredentialIntent`).
 - Swift type-check timeouts (11 Dec, HomeInventory.totals): a one-line `.map { (tuple) }.sorted { a == b ? x : y }`, nested ternaries
   inside string interpolation, or `dict[k, default: (0, 0)].0 += …` can make the compiler give up ("unable to type-check this expression
   in reasonable time"), and the whole check fails with 0 tests run. We can't compile off the Mac, so write these as plain loops,

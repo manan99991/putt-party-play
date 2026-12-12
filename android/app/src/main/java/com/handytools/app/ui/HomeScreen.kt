@@ -154,6 +154,10 @@ val TOOLS = listOf(
         listOf("park","parked","car","find","where","garage","lot","vehicle","location","walk back","pin"),
         about = "Drop a pin where you parked, then get the distance and a compass arrow back to your car later. Saved on your phone.",
         tint = Color(0xFF0284C7), vicon = Icons.Outlined.DirectionsCar),
+    HTool("findphone", "Find My Phone", "Clap or whistle and it rings", 0, 0,
+        listOf("find","lost","phone","clap","whistle","ring","misplaced","where is my phone","guard","alarm","thief","pick up","unplug"),
+        about = "Clap 3 times or whistle and your phone rings loudly, even on silent, with the light flashing. Phone Guard sounds an alarm if someone picks it up or unplugs it. Heard on your phone only, nothing recorded.",
+        tint = Color(0xFF7C3AED), vicon = Icons.Outlined.Hearing),
     HTool("invoice", "Invoices & Quotes", "Make a PDF invoice or quote, track unpaid", 0, 0,
         listOf("invoice","bill","client","charge","quote","pdf","payment","freelance","receipt","line item"),
         about = "Make a clean PDF invoice or quote, send it, and see what's still unpaid — your details remembered, totals worked out. Made on your phone; 3 a month free.",
@@ -293,7 +297,7 @@ val MORE_TOOLS = listOf(
  *  first two custom tools stay free too (see [com.handytools.app.tools.builder.BuilderLimits]).
  *  One place to tune the split — change [FREE] and both the badges and the gate follow. */
 object ToolGate {
-    val FREE: Set<String> = setOf("fileviewer", "codes", "instruments", "cleanup", "myphone")
+    val FREE: Set<String> = setOf("fileviewer", "codes", "instruments", "cleanup", "myphone", "findphone")
     /** Open to everyone with a monthly allowance the tool counts itself (Invoices: 3 a month), like the iPhone. */
     val METERED: Set<String> = setOf("invoice")
     private val CATALOG: Set<String> by lazy { (TOOLS + SCANSORT_TOOLS + MORE_TOOLS).map { it.route }.toSet() }
