@@ -31308,5 +31308,145 @@
   "ja": "コラージュができました",
   "pt": "A sua colagem está pronta",
   "zh": "你的拼贴已完成"
+ },
+ "Breaking news": {
+  "de": "Eilmeldung",
+  "es": "Última hora",
+  "fr": "Flash info",
+  "hi": "ब्रेकिंग न्यूज़",
+  "it": "Ultim'ora",
+  "ja": "速報",
+  "pt": "Plantão",
+  "zh": "突发新闻"
+ },
+ "Caption bar": {
+  "de": "Textleiste",
+  "es": "Barra de texto",
+  "fr": "Bandeau de texte",
+  "hi": "कैप्शन पट्टी",
+  "it": "Barra testo",
+  "ja": "上部テキスト",
+  "pt": "Barra de legenda",
+  "zh": "顶部文字条"
+ },
+ "Classic": {
+  "de": "Klassisch",
+  "es": "Clásico",
+  "fr": "Classique",
+  "hi": "क्लासिक",
+  "it": "Classico",
+  "ja": "クラシック",
+  "pt": "Clássico",
+  "zh": "经典"
+ },
+ "Couldn't open that photo — try another.": {
+  "de": "Das Foto ließ sich nicht öffnen – probiere ein anderes.",
+  "es": "No se pudo abrir esa foto: prueba con otra.",
+  "fr": "Impossible d'ouvrir cette photo — essayez-en une autre.",
+  "hi": "वह फ़ोटो नहीं खुल सकी — कोई दूसरी आज़माएँ।",
+  "it": "Impossibile aprire quella foto: provane un'altra.",
+  "ja": "その写真を開けませんでした。別の写真をお試しください。",
+  "pt": "Não foi possível abrir essa foto — tente outra.",
+  "zh": "无法打开那张照片——请换一张。"
+ },
+ "Make a meme": {
+  "de": "Ein Meme machen",
+  "es": "Hacer un meme",
+  "fr": "Créer un mème",
+  "hi": "मीम बनाएं",
+  "it": "Crea un meme",
+  "ja": "ミームを作る",
+  "pt": "Criar um meme",
+  "zh": "做个表情包"
+ },
+ "Meme Maker": {
+  "de": "Meme-Macher",
+  "es": "Creador de memes",
+  "fr": "Créateur de mèmes",
+  "hi": "मीम मेकर",
+  "it": "Crea meme",
+  "ja": "ミームメーカー",
+  "pt": "Criador de memes",
+  "zh": "表情包制作"
+ },
+ "Pick a photo. Tenzy writes the jokes and shows it as six kinds of meme.": {
+  "de": "Wähle ein Foto. Tenzy schreibt die Witze und zeigt es als sechs Arten von Meme.",
+  "es": "Elige una foto. Tenzy escribe los chistes y la muestra en seis tipos de meme.",
+  "fr": "Choisis une photo. Tenzy écrit les blagues et la montre en six styles de mème.",
+  "hi": "एक फ़ोटो चुनें। Tenzy चुटकुले लिखता है और इसे छह तरह के मीम में दिखाता है।",
+  "it": "Scegli una foto. Tenzy scrive le battute e la mostra in sei tipi di meme.",
+  "ja": "写真を選ぶと、Tenzyがネタを書いて6種類のミームにします。",
+  "pt": "Escolha uma foto. O Tenzy escreve as piadas e mostra em seis tipos de meme.",
+  "zh": "选一张照片，Tenzy 写好笑话并做成六种表情包。"
+ },
+ "Polaroid": {
+  "de": "Polaroid",
+  "es": "Polaroid",
+  "fr": "Polaroid",
+  "hi": "पोलरॉइड",
+  "it": "Polaroid",
+  "ja": "ポラロイド",
+  "pt": "Polaroid",
+  "zh": "拍立得"
+ },
+ "Poster": {
+  "de": "Poster",
+  "es": "Póster",
+  "fr": "Affiche",
+  "hi": "पोस्टर",
+  "it": "Poster",
+  "ja": "ポスター",
+  "pt": "Pôster",
+  "zh": "海报"
+ },
+ "Subtitles": {
+  "de": "Untertitel",
+  "es": "Subtítulos",
+  "fr": "Sous-titres",
+  "hi": "सबटाइटल",
+  "it": "Sottotitoli",
+  "ja": "字幕",
+  "pt": "Legendas",
+  "zh": "字幕"
+ },
+ "Thinking of something funny…": {
+  "de": "Mir fällt gleich was Lustiges ein…",
+  "es": "Pensando algo gracioso…",
+  "fr": "Je cherche un truc drôle…",
+  "hi": "कुछ मज़ेदार सोच रहे हैं…",
+  "it": "Penso a qualcosa di buffo…",
+  "ja": "おもしろいのを考え中…",
+  "pt": "Pensando em algo engraçado…",
+  "zh": "正在想有趣的…"
+ },
+ "Funny captions for your photo": {
+  "de": "Lustige Sprüche für dein Foto",
+  "es": "Frases graciosas para tu foto",
+  "fr": "Des légendes drôles pour votre photo",
+  "hi": "आपकी फ़ोटो के लिए मज़ेदार कैप्शन",
+  "it": "Didascalie divertenti per la tua foto",
+  "ja": "写真におもしろいキャプションを",
+  "pt": "Legendas engraçadas para a sua foto",
+  "zh": "为你的照片配上搞笑文字"
+ },
+ "Pick a photo: Tenzy writes three funny captions for what's in it (or type your own) and shows it in six meme looks so you pick the funniest. Made on your phone.": {
+  "de": "Wähle ein Foto: Tenzy schreibt drei lustige Sprüche zu dem, was darauf ist (oder tippe deine eigenen), und zeigt es in sechs Meme-Stilen, damit du den lustigsten wählst. Auf deinem Handy erstellt.",
+  "es": "Elige una foto: Tenzy escribe tres frases graciosas sobre lo que aparece (o escribe las tuyas) y la muestra en seis estilos de meme para que elijas el más gracioso. Hecho en tu teléfono.",
+  "fr": "Choisissez une photo : Tenzy écrit trois légendes drôles sur ce qu'elle montre (ou tapez les vôtres) et l'affiche dans six styles de mème pour choisir le plus drôle. Fait sur votre téléphone.",
+  "hi": "एक फ़ोटो चुनें: Tenzy उसमें दिख रही चीज़ों पर तीन मज़ेदार कैप्शन लिखता है (या अपना लिखें) और उसे छह मीम स्टाइल में दिखाता है ताकि आप सबसे मज़ेदार चुनें। आपके फ़ोन पर बनता है।",
+  "it": "Scegli una foto: Tenzy scrive tre didascalie divertenti su ciò che mostra (o scrivi le tue) e la mostra in sei stili di meme per scegliere il più divertente. Creato sul telefono.",
+  "ja": "写真を選ぶと、Tenzyが写っているものについておもしろいキャプションを3つ書き（自分で入力も可）、6つのミーム風に表示。一番おもしろいものを選べます。スマホ上で作成。",
+  "pt": "Escolha uma foto: o Tenzy escreve três legendas engraçadas sobre o que mostra (ou escreva as suas) e mostra-a em seis estilos de meme para escolher o mais engraçado. Feito no telefone.",
+  "zh": "选择一张照片：Tenzy 根据画面内容写三句搞笑文字（也可自己输入），并以六种表情包样式展示，挑出最好笑的。在手机上完成。"
+ },
+ "Your meme": {
+  "de": "Dein Meme",
+  "es": "Tu meme",
+  "fr": "Votre mème",
+  "hi": "आपका मीम",
+  "it": "Il tuo meme",
+  "ja": "あなたのミーム",
+  "pt": "O seu meme",
+  "zh": "你的表情包"
  }
 }
