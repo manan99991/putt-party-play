@@ -1,0 +1,1 @@
+SLOW| main thread busy at 09:50:47 (sample 8): 100% busy in: closure #1 in closure #1 in closure #1 in FitSteps.body.getter | closure #5 in closure #1 in TenzyApp.body.getter | static DailyBrief.gather(for:cal:)
