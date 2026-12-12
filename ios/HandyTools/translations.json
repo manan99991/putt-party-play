@@ -5309,6 +5309,16 @@
   "pt": "Pergunte ao farmacêutico o que serve para seus sintomas",
   "zh": "问问药剂师什么适合你的症状"
  },
+ "Ask us to support this file type": {
+  "de": "Unterstützung für diesen Dateityp anfragen",
+  "es": "Pídenos que admitamos este tipo de archivo",
+  "fr": "Demande-nous de prendre en charge ce type de fichier",
+  "hi": "इस फ़ाइल प्रकार के समर्थन के लिए कहें",
+  "it": "Chiedici di supportare questo tipo di file",
+  "ja": "このファイル形式への対応をリクエスト",
+  "pt": "Peça suporte para este tipo de arquivo",
+  "zh": "请求支持这种文件类型"
+ },
  "Ask your own photos and videos anything — by what they say (a Wi-Fi password, a confirmation number, where you parked) or what they show (you in a red dress, your dog at the beach). Read on your phone, never uploaded.": {
   "de": "Frag deine Fotos und Videos alles – nach dem, was darauf steht (ein WLAN-Passwort, eine Buchungsnummer, wo du geparkt hast) oder was sie zeigen (du im roten Kleid, dein Hund am Strand). Auf dem Handy gelesen, nie hochgeladen.",
   "es": "Pregunta lo que quieras a tus fotos y vídeos: por lo que dicen (una contraseña de wifi, un número de reserva, dónde aparcaste) o por lo que muestran (tú con un vestido rojo, tu perro en la playa). Se leen en tu móvil, nunca se suben.",
@@ -58029,6 +58039,16 @@
   "pt": "Avise quando…",
   "zh": "在以下情况提醒我…"
  },
+ "Tell us you need it and we'll move it up the list. You can still save it or send it on with Share or save below.": {
+  "de": "Sag uns, dass du es brauchst, und wir ziehen es vor. Du kannst die Datei trotzdem unten mit „Teilen oder sichern“ speichern oder weitergeben.",
+  "es": "Dinos que lo necesitas y lo adelantaremos. Aún puedes guardarlo o enviarlo con Compartir o guardar, abajo.",
+  "fr": "Dis-nous que tu en as besoin et nous le ferons passer en priorité. Tu peux quand même l'enregistrer ou l'envoyer avec Partager ou enregistrer, ci-dessous.",
+  "hi": "हमें बताएँ कि आपको इसकी ज़रूरत है, हम इसे प्राथमिकता देंगे। आप फिर भी नीचे शेयर या सेव से इसे सेव कर सकते हैं या भेज सकते हैं।",
+  "it": "Dicci che ti serve e lo metteremo in cima alla lista. Puoi comunque salvarlo o inviarlo con Condividi o salva qui sotto.",
+  "ja": "必要だと教えていただければ優先して対応します。下の「共有または保存」で、保存や送信は今でもできます。",
+  "pt": "Diga que você precisa e vamos colocar na frente da fila. Você ainda pode salvar ou enviar com Compartilhar ou salvar, abaixo.",
+  "zh": "告诉我们你需要它，我们会优先处理。你仍然可以用下方的“分享或保存”来保存或发送它。"
+ },
  "Tells you to keep it secret": {
   "de": "Sagt dir, es geheim zu halten",
   "es": "Te pide que lo mantengas en secreto",
@@ -59368,6 +59388,16 @@
   "ja": "ありがとう！",
   "pt": "Obrigado!",
   "zh": "谢谢！"
+ },
+ "Thanks for trying this file in Tenzy. iPhone can't play this kind of video yet, so Tenzy can't show it today. We're working on it.": {
+  "de": "Danke, dass du diese Datei in Tenzy ausprobierst. Das iPhone kann diese Art Video noch nicht abspielen, daher kann Tenzy sie heute nicht zeigen. Wir arbeiten daran.",
+  "es": "Gracias por probar este archivo en Tenzy. El iPhone aún no puede reproducir este tipo de vídeo, así que Tenzy no puede mostrarlo hoy. Estamos trabajando en ello.",
+  "fr": "Merci d'essayer ce fichier dans Tenzy. L'iPhone ne sait pas encore lire ce type de vidéo, donc Tenzy ne peut pas l'afficher aujourd'hui. Nous y travaillons.",
+  "hi": "इस फ़ाइल को Tenzy में आज़माने के लिए धन्यवाद। iPhone अभी इस तरह का वीडियो नहीं चला सकता, इसलिए Tenzy आज इसे नहीं दिखा सकता। हम इस पर काम कर रहे हैं।",
+  "it": "Grazie per aver provato questo file in Tenzy. L'iPhone non riesce ancora a riprodurre questo tipo di video, quindi oggi Tenzy non può mostrarlo. Ci stiamo lavorando.",
+  "ja": "Tenzyでこのファイルを試していただきありがとうございます。iPhoneはまだこの種類の動画を再生できないため、今日はTenzyで表示できません。現在対応を進めています。",
+  "pt": "Obrigado por testar este arquivo no Tenzy. O iPhone ainda não reproduz este tipo de vídeo, então o Tenzy não consegue mostrá-lo hoje. Estamos trabalhando nisso.",
+  "zh": "感谢你在 Tenzy 中尝试这个文件。iPhone 暂时无法播放这类视频，所以 Tenzy 今天还不能显示它。我们正在努力支持。"
  },
  "Thanksgiving": {
   "de": "Thanksgiving",

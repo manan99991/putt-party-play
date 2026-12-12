@@ -781,6 +781,9 @@ struct HomeView: View {
                 if Launch.route == "paywall" { showPaywall = true }
                 if Launch.route == "explore" { path = ["explore"] }
                 if ToolSchedules.hasPending { path = ["builder"] }   // launched by tapping a tool reminder
+                // 12 Dec: a file opened in Tenzy from Files while Tenzy was closed arrived before this screen listened,
+                // and Manan landed on Home with nothing opened. A waiting file always opens File Opener.
+                if FileOpenInbox.shared.hasPending { path = ["fileviewer"] }
             }
             .onReceive(NotificationCenter.default.publisher(for: .showPaywall)) { _ in showPaywall = true }
             .onReceive(NotificationCenter.default.publisher(for: .showMyStuff)) { _ in path = []; tab = .mine }

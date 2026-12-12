@@ -134,4 +134,13 @@ final class FileReadersTests: XCTestCase {
         guard case .info(let kind, _, _) = FileReaders.read(file("setup.bin", Data([0x4D, 0x5A, 0x90, 0, 3, 0]))) else { return XCTFail("exe") }
         XCTAssertTrue(kind.contains("Windows program"))
     }
+
+    /// 12 Dec (Manan's .vob from Files): DVD video iPhone can't decode gets the kind "not yet" card, never a blank player.
+    func testDVDVideoSaysNotYetKindly() {
+        var ps = Data([0x00, 0x00, 0x01, 0xBA, 0x44, 0x00, 0x04, 0x00, 0x04, 0x01, 0x01, 0x89, 0xC3, 0xF8])
+        ps.append(Data(repeating: 0, count: 4096))
+        guard case .notYet(let kind) = FileReaders.read(file("VTS_01_1.VOB", ps)) else { return XCTFail("a .vob must say not yet, kindly") }
+        XCTAssertEqual(kind, "DVD video (VOB)")
+        guard case .notYet = FileReaders.read(file("clip.wmv", Data(repeating: 0x30, count: 64))) else { return XCTFail("wmv") }
+    }
 }

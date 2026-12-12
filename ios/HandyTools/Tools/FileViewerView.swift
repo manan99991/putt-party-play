@@ -113,7 +113,7 @@ enum FileKind: String {
         let e = raw.lowercased()
         if ["pdf", "doc", "docx", "pages", "rtf", "key", "keynote", "ppt", "pptx", "xls", "xlsx", "numbers", "epub", "odt", "mobi", "azw", "azw3", "fb2", "prc", "pdb", "eml", "emlx", "msg", "oft", "dat", "tnef", "xps", "oxps", "cbz", "cbr", "cb7", "chm", "docm", "dotx", "xlsm", "xltx", "pptm", "potx", "ppsx"].contains(e) { return .document }
         if ["jpg", "jpeg", "png", "gif", "heic", "heif", "webp", "tiff", "bmp", "svg", "raw", "dng", "cr2", "nef", "arw"].contains(e) { return .image }
-        if ["mp4", "mov", "m4v", "avi", "mkv", "webm", "hevc", "3gp"].contains(e) { return .video }
+        if ["mp4", "mov", "m4v", "avi", "mkv", "webm", "hevc", "3gp", "vob", "mpg", "mpeg", "m2v", "mod", "tod", "wmv", "asf", "flv", "f4v", "rm", "rmvb", "divx", "ogv", "mts", "m2ts", "dv", "mxf"].contains(e) { return .video }
         if ["mp3", "m4a", "wav", "aac", "flac", "aiff", "ogg", "oga", "caf", "mid", "midi", "kar", "mka"].contains(e) { return .audio }
         if ["zip", "rar", "7z", "tar", "gz", "bz2", "xz"].contains(e) { return .archive }
         if ["swift", "js", "ts", "py", "java", "kt", "c", "cpp", "h", "m", "cs", "go", "rb", "php", "rs", "sh", "html", "css", "json", "xml", "yml", "yaml", "sql"].contains(e) { return .code }
@@ -183,6 +183,9 @@ private struct DocumentPicker: UIViewControllerRepresentable {
     private var pending: URL?
 
     func receive(_ url: URL) {
+        // 12 Dec (Manan, a .vob from Files): iOS has usually copied the file into Tenzy's own Inbox already. Copying a
+        // large video again on the main thread stalled the hand-off, so a file that's already ours is used as it is.
+        if url.standardizedFileURL.path.hasPrefix(URL(fileURLWithPath: NSHomeDirectory()).standardizedFileURL.path) { pending = url; return }
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("opened-\(UUID().uuidString.prefix(6))", isDirectory: true)
@@ -190,6 +193,8 @@ private struct DocumentPicker: UIViewControllerRepresentable {
         let copy = dir.appendingPathComponent(url.lastPathComponent.isEmpty ? "File" : url.lastPathComponent)
         if (try? FileManager.default.copyItem(at: url, to: copy)) != nil { pending = copy } else { pending = url }
     }
+
+    var hasPending: Bool { pending != nil }
 
     /// The waiting file, used once.
     func take() -> URL? { defer { pending = nil }; return pending }
