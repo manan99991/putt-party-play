@@ -1,2 +1,2 @@
-passed: 1065
+passed: 1070
 Test Case '-[HandyToolsTests.MenuBoar2026-12-12 03:58:26.566707+0000 HandyTools[29232:170122] Lexicon creation for pt_PT failed: Error Domain=com.apple.Lexicon.ErrorDomain Code=0 "Could not determine the location of the base unigrams file, or one was not provided." UserInfo={NSLocalizedDescription=Could not determine the location of the base unigrams file, or one was not provided.}
