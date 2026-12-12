@@ -1,40 +1,40 @@
-    t =   187.94s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   187.94s         Checking existence of `"trailer-result" Any`
-    t =   188.15s         Capturing element debug description
-    t =   188.92s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   188.92s         Checking existence of `"trailer-result" Any`
-    t =   189.07s         Capturing element debug description
-    t =   189.07s     Checking existence of `"trailer-result" Any`
-    t =   189.22s Collecting debug information to assist test failure triage
-    t =   189.22s     Requesting snapshot of accessibility hierarchy for app with pid 16986
-    t =   189.32s Checking existence of `"trailer-result" Any`
-    t =   189.44s Checking existence of `"trailer-stage" StaticText`
-    t =   189.49s Find the "trailer-stage" StaticText
-    t =   189.54s Waiting 15.0s for "trailer-result" Any to exist
-    t =   190.60s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   190.60s         Checking existence of `"trailer-result" Any`
-    t =   190.74s         Capturing element debug description
-    t =   191.57s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   191.57s         Checking existence of `"trailer-result" Any`
-    t =   191.76s         Capturing element debug description
-    t =   192.57s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   192.57s         Checking existence of `"trailer-result" Any`
-    t =   192.76s         Capturing element debug description
-    t =   193.59s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   193.60s         Checking existence of `"trailer-result" Any`
-    t =   193.80s         Capturing element debug description
-    t =   194.54s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   194.54s         Checking existence of `"trailer-result" Any`
-    t =   194.68s         Capturing element debug description
-    t =   195.62s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   195.62s         Checking existence of `"trailer-result" Any`
-    t =   195.79s         Capturing element debug description
-    t =   196.63s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   196.63s         Checking existence of `"trailer-result" Any`
-    t =   196.77s         Capturing element debug description
-    t =   197.61s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   197.61s         Checking existence of `"trailer-result" Any`
-    t =   197.79s         Capturing element debug description
-    t =   198.62s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   198.62s         Checking existence of `"trailer-result" Any`
-    t =   198.81s         Capturing element debug description
+    t =   235.22s         Checking existence of `"post-tiktok" Button`
+    t =   235.30s Checking existence of `"post-tiktok" Button`
+    t =   235.37s Checking existence of `"post-tiktok" Button`
+    t =   235.45s Find the "post-tiktok" Button
+    t =   236.55s Tap "post-tiktok" Button
+    t =   236.55s     Wait for com.tenzy.toolkit to idle
+    t =   236.56s     Find the "post-tiktok" Button
+    t =   236.62s     Check for interrupting elements affecting "post-tiktok" Button
+    t =   236.70s     Synthesize event
+    t =   237.09s     Wait for com.tenzy.toolkit to idle
+    t =   237.11s Checking existence of `"post-open" Button`
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|0 s and still waiting
+    t =   247.21s Checking existence of `"post-open" Button`
+<unknown>:0: warning: -[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
+WAIT|-[CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]|found after 10 s
+    t =   247.45s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]' passed (248.852 seconds).
+Test Suite 'CameraButtonTests' passed at 2026-12-12 21:02:55.688.
+	 Executed 17 tests, with 0 failures (0 unexpected) in 1107.161 (1107.277) seconds
+Test Suite 'LiveToolTests' started at 2026-12-12 21:02:55.689.
+Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' started.
+    t =     0.00s Start Test at 2026-12-12 21:02:55.689
+    t =     0.09s Set Up
+    t =     0.09s Open com.tenzy.toolkit
+    t =     0.09s     Launch com.tenzy.toolkit
+    t =     0.09s         Terminate com.tenzy.toolkit:29080
+2026-12-12 21:02:56.878 xcodebuild[6032:23665] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 21:02:56.878 xcodebuild[6032:23665] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     3.39s         Setting up automation session
+    t =    12.17s         Wait for com.tenzy.toolkit to idle
+<unknown>:0: warning: -[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing] :     AVAudioSession_iOS.mm:978   This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    18.10s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    22.12s Get number of matches for: Descendants matching type Any
+    t =    22.32s Terminate com.tenzy.toolkit:36186
+    t =    23.36s Open com.tenzy.toolkit
+    t =    23.36s     Launch com.tenzy.toolkit
+2026-12-12 21:03:19.057 xcodebuild[6032:23665] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 21:03:19.057 xcodebuild[6032:23665] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    25.23s         Setting up automation session
+    t =    34.16s         Wait for com.tenzy.toolkit to idle
