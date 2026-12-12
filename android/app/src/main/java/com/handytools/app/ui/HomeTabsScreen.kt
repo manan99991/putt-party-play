@@ -201,6 +201,7 @@ private fun medDoses(ctx: Context): List<Triple<String, Long, Boolean>> {
 private fun tabIcon(id: String): ImageVector = when (id) {
     "camera" -> Icons.Outlined.CameraAlt
     "photos" -> Icons.Outlined.Image
+    "video" -> Icons.Outlined.PlayCircle
     "pdf" -> Icons.Outlined.Folder
     "audio" -> Icons.Outlined.GraphicEq
     "words" -> Icons.Outlined.Translate

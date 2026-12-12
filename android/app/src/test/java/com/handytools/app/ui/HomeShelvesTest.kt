@@ -21,7 +21,8 @@ class HomeShelvesTest {
         val ids = HomeShelves.all.flatMap { it.tools }
         assertEquals("On two tabs: ${ids.groupBy { it }.filter { it.value.size > 1 }.keys}", ids.size, ids.toSet().size)
         HomeShelves.all.forEach { assertTrue("${it.title} has ${it.tools.size}", it.tools.size in 1..HomeShelves.MAX_PER_TAB) }
-        assertTrue("tabs + Business must fit two rows of four", HomeShelves.tabs(true).size <= 8)
+        // 12 Dec: Home shows Most loved now; the sections are listed down the All helpers page, so they no longer need to fit two rows.
+        assertTrue("sections stay few enough to scan", HomeShelves.tabs(true).size <= 10)
         assertTrue("Business jobs + the ask tile fit", HomeShelves.businessJobs.size + 1 <= HomeShelves.MAX_PER_TAB)
     }
 
