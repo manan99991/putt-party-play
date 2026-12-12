@@ -26468,5 +26468,265 @@
   "ja": "駐車標識（ポールの標識全部でも）を撮影すると、今この時点で「可」「不可」「何時まで可」がわかり、すべてのルールも確認できます。時間制限があれば、ワンタップで駐車タイマーを開始。",
   "pt": "Fotografe uma placa de estacionamento, ou todas do poste, e saiba para agora: sim, não ou sim até um horário, com cada regra escrita para conferir. Tem limite de tempo? Inicie um timer com um toque.",
   "zh": "拍下停车标志（或杆上所有标志），立即知道现在能不能停、能停到几点，每条规则都写出来供你核对。有时间限制？一键开始停车计时。"
+ },
+ "Add a value": {
+  "de": "Wert hinzufügen",
+  "es": "Añadir valor",
+  "fr": "Ajouter une valeur",
+  "hi": "कीमत जोड़ें",
+  "it": "Aggiungi valore",
+  "ja": "金額を追加",
+  "pt": "Adicionar valor",
+  "zh": "添加价值"
+ },
+ "Bathroom": {
+  "de": "Badezimmer",
+  "es": "Baño",
+  "fr": "Salle de bain",
+  "hi": "बाथरूम",
+  "it": "Bagno",
+  "ja": "浴室",
+  "pt": "Banheiro",
+  "zh": "浴室"
+ },
+ "Bedroom": {
+  "de": "Schlafzimmer",
+  "es": "Dormitorio",
+  "fr": "Chambre",
+  "hi": "बेडरूम",
+  "it": "Camera da letto",
+  "ja": "寝室",
+  "pt": "Quarto",
+  "zh": "卧室"
+ },
+ "Garage": {
+  "de": "Garage",
+  "es": "Garaje",
+  "fr": "Garage",
+  "hi": "गैराज",
+  "it": "Garage",
+  "ja": "ガレージ",
+  "pt": "Garagem",
+  "zh": "车库"
+ },
+ "Home Inventory": {
+  "de": "Hausrat-Liste",
+  "es": "Inventario del hogar",
+  "fr": "Inventaire de la maison",
+  "hi": "घर की सूची",
+  "it": "Inventario di casa",
+  "ja": "家財リスト",
+  "pt": "Inventário da casa",
+  "zh": "家庭物品清单"
+ },
+ "Home inventory": {
+  "de": "Hausrat-Liste",
+  "es": "Inventario del hogar",
+  "fr": "Inventaire de la maison",
+  "hi": "घर की सूची",
+  "it": "Inventario di casa",
+  "ja": "家財リスト",
+  "pt": "Inventário da casa",
+  "zh": "家庭物品清单"
+ },
+ "Kitchen": {
+  "de": "Küche",
+  "es": "Cocina",
+  "fr": "Cuisine",
+  "hi": "रसोई",
+  "it": "Cucina",
+  "ja": "キッチン",
+  "pt": "Cozinha",
+  "zh": "厨房"
+ },
+ "Living room": {
+  "de": "Wohnzimmer",
+  "es": "Salón",
+  "fr": "Salon",
+  "hi": "बैठक",
+  "it": "Soggiorno",
+  "ja": "リビング",
+  "pt": "Sala de estar",
+  "zh": "客厅"
+ },
+ "Make the insurance PDF": {
+  "de": "Versicherungs-PDF erstellen",
+  "es": "Crear el PDF para el seguro",
+  "fr": "Créer le PDF pour l'assurance",
+  "hi": "बीमा PDF बनाएँ",
+  "it": "Crea il PDF per l'assicurazione",
+  "ja": "保険用PDFを作る",
+  "pt": "Fazer o PDF do seguro",
+  "zh": "生成保险 PDF"
+ },
+ "Naming what's in your photos…": {
+  "de": "Benenne, was auf deinen Fotos ist …",
+  "es": "Nombrando lo que hay en tus fotos…",
+  "fr": "Je nomme ce qu'il y a sur tes photos…",
+  "hi": "आपकी फ़ोटो में क्या है, नाम दे रहे हैं…",
+  "it": "Do un nome a ciò che c'è nelle foto…",
+  "ja": "写真の中身を判別中…",
+  "pt": "Identificando o que há nas suas fotos…",
+  "zh": "正在识别照片里的物品…"
+ },
+ "Nothing in this room yet.": {
+  "de": "Noch nichts in diesem Raum.",
+  "es": "Aún no hay nada en esta habitación.",
+  "fr": "Rien dans cette pièce pour l'instant.",
+  "hi": "इस कमरे में अभी कुछ नहीं।",
+  "it": "Ancora niente in questa stanza.",
+  "ja": "この部屋はまだ空です。",
+  "pt": "Nada neste cômodo ainda.",
+  "zh": "这个房间还没有东西。"
+ },
+ "Office": {
+  "de": "Büro",
+  "es": "Oficina",
+  "fr": "Bureau",
+  "hi": "ऑफ़िस",
+  "it": "Ufficio",
+  "ja": "書斎",
+  "pt": "Escritório",
+  "zh": "书房"
+ },
+ "Room": {
+  "de": "Raum",
+  "es": "Habitación",
+  "fr": "Pièce",
+  "hi": "कमरा",
+  "it": "Stanza",
+  "ja": "部屋",
+  "pt": "Cômodo",
+  "zh": "房间"
+ },
+ "Serial": {
+  "de": "Seriennummer",
+  "es": "N.º de serie",
+  "fr": "N° de série",
+  "hi": "सीरियल",
+  "it": "Seriale",
+  "ja": "シリアル",
+  "pt": "Série",
+  "zh": "序列号"
+ },
+ "Serial number (optional)": {
+  "de": "Seriennummer (optional)",
+  "es": "Número de serie (opcional)",
+  "fr": "Numéro de série (facultatif)",
+  "hi": "सीरियल नंबर (वैकल्पिक)",
+  "it": "Numero di serie (facoltativo)",
+  "ja": "シリアル番号（任意）",
+  "pt": "Número de série (opcional)",
+  "zh": "序列号（可选）"
+ },
+ "Share or save the PDF": {
+  "de": "PDF teilen oder sichern",
+  "es": "Compartir o guardar el PDF",
+  "fr": "Partager ou enregistrer le PDF",
+  "hi": "PDF शेयर या सेव करें",
+  "it": "Condividi o salva il PDF",
+  "ja": "PDFを共有・保存",
+  "pt": "Compartilhar ou salvar o PDF",
+  "zh": "分享或保存 PDF"
+ },
+ "Something": {
+  "de": "Etwas",
+  "es": "Algo",
+  "fr": "Quelque chose",
+  "hi": "कुछ",
+  "it": "Qualcosa",
+  "ja": "何か",
+  "pt": "Algo",
+  "zh": "某物"
+ },
+ "Take it off the list": {
+  "de": "Von der Liste nehmen",
+  "es": "Quitar de la lista",
+  "fr": "Retirer de la liste",
+  "hi": "सूची से हटाएँ",
+  "it": "Togli dall'elenco",
+  "ja": "リストから外す",
+  "pt": "Tirar da lista",
+  "zh": "从清单移除"
+ },
+ "What it is": {
+  "de": "Was es ist",
+  "es": "Qué es",
+  "fr": "Ce que c'est",
+  "hi": "यह क्या है",
+  "it": "Cos'è",
+  "ja": "内容",
+  "pt": "O que é",
+  "zh": "这是什么"
+ },
+ "What it's worth": {
+  "de": "Was es wert ist",
+  "es": "Cuánto vale",
+  "fr": "Ce que ça vaut",
+  "hi": "इसकी कीमत",
+  "it": "Quanto vale",
+  "ja": "価値",
+  "pt": "Quanto vale",
+  "zh": "价值"
+ },
+ "items": {
+  "de": "Elemente",
+  "es": "elementos",
+  "fr": "éléments",
+  "hi": "आइटम",
+  "it": "elementi",
+  "ja": "件",
+  "pt": "itens",
+  "zh": "项"
+ },
+ "rooms": {
+  "de": "Räume",
+  "es": "habitaciones",
+  "fr": "pièces",
+  "hi": "कमरे",
+  "it": "stanze",
+  "ja": "部屋",
+  "pt": "cômodos",
+  "zh": "个房间"
+ },
+ "List what I own": {
+  "de": "Meinen Besitz auflisten",
+  "es": "Listar lo que tengo",
+  "fr": "Lister mes biens",
+  "hi": "मेरा सामान सूचीबद्ध करें",
+  "it": "Elenca ciò che possiedo",
+  "ja": "持ち物をリスト化",
+  "pt": "Listar o que tenho",
+  "zh": "列出我的物品"
+ },
+ "What you own, ready for insurance": {
+  "de": "Dein Besitz, bereit für die Versicherung",
+  "es": "Lo que tienes, listo para el seguro",
+  "fr": "Tes biens, prêts pour l'assurance",
+  "hi": "आपका सामान, बीमा के लिए तैयार",
+  "it": "Ciò che possiedi, pronto per l'assicurazione",
+  "ja": "持ち物を保険用にまとめる",
+  "pt": "O que você tem, pronto para o seguro",
+  "zh": "你的物品，随时用于保险"
+ },
+ "Kept on your phone in Tenzy, not in your gallery. Export a copy now and then and keep it somewhere safe, like Google Drive.": {
+  "de": "Auf deinem Handy in Tenzy gespeichert, nicht in der Galerie. Exportiere ab und zu eine Kopie und bewahre sie sicher auf, z. B. in Google Drive.",
+  "es": "Se guarda en tu teléfono, dentro de Tenzy, no en tu galería. Exporta una copia de vez en cuando y guárdala en un lugar seguro, como Google Drive.",
+  "fr": "Conservé sur ton téléphone dans Tenzy, pas dans ta galerie. Exporte une copie de temps en temps et garde-la en lieu sûr, comme Google Drive.",
+  "hi": "आपके फ़ोन पर Tenzy में रखा जाता है, गैलरी में नहीं। समय-समय पर एक कॉपी निकालें और सुरक्षित जगह रखें, जैसे Google Drive।",
+  "it": "Conservato sul telefono in Tenzy, non nella galleria. Esporta una copia ogni tanto e tienila al sicuro, ad esempio su Google Drive.",
+  "ja": "ギャラリーではなく、スマホのTenzy内に保存されます。ときどきコピーを書き出し、Google ドライブなど安全な場所に保管してください。",
+  "pt": "Guardado no seu celular, no Tenzy, não na galeria. Exporte uma cópia de vez em quando e guarde em um lugar seguro, como o Google Drive.",
+  "zh": "保存在手机的 Tenzy 里，不在相册中。不时导出一份副本，存放在安全的地方，比如 Google 云端硬盘。"
+ },
+ "Room by room, photograph what you own; Tenzy names each thing, you add what it's worth. One list with photos and one PDF for your insurer, kept on your phone.": {
+  "de": "Fotografiere Raum für Raum, was du besitzt; Tenzy benennt jedes Ding, du trägst den Wert ein. Eine Liste mit Fotos und ein PDF für deine Versicherung, auf deinem Handy gespeichert.",
+  "es": "Habitación por habitación, fotografía lo que tienes; Tenzy nombra cada cosa y tú añades lo que vale. Una lista con fotos y un PDF para tu aseguradora, guardados en tu teléfono.",
+  "fr": "Pièce par pièce, photographie ce que tu possèdes ; Tenzy nomme chaque objet, tu ajoutes sa valeur. Une liste avec photos et un PDF pour ton assureur, gardés sur ton téléphone.",
+  "hi": "कमरे-दर-कमरे अपने सामान की फ़ोटो लें; Tenzy हर चीज़ का नाम बताता है, आप उसकी कीमत जोड़ें। फ़ोटो वाली एक सूची और बीमा कंपनी के लिए एक PDF, आपके फ़ोन पर।",
+  "it": "Stanza per stanza, fotografa ciò che possiedi; Tenzy dà un nome a ogni cosa, tu aggiungi il valore. Un elenco con foto e un PDF per l'assicurazione, conservati sul telefono.",
+  "ja": "部屋ごとに持ち物を撮影すると、Tenzyが名前を付け、あなたは価値を入力。写真付きのリストと保険会社向けPDFを、スマホに保存します。",
+  "pt": "Cômodo por cômodo, fotografe o que você tem; o Tenzy nomeia cada coisa e você adiciona o valor. Uma lista com fotos e um PDF para a seguradora, guardados no seu celular.",
+  "zh": "逐个房间拍下你的物品；Tenzy 自动命名，你补上价值。一份带照片的清单和一份给保险公司的 PDF，都保存在手机上。"
  }
 }

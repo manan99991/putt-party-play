@@ -55,6 +55,7 @@ import androidx.compose.material.icons.outlined.PhoneAndroid
 import androidx.compose.material.icons.outlined.PieChart
 import androidx.compose.material.icons.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Inventory2
 import androidx.compose.material.icons.outlined.LocalParking
 import androidx.compose.material.icons.outlined.Subscriptions
 import androidx.compose.material.icons.outlined.Settings
@@ -168,6 +169,10 @@ val TOOLS = listOf(
         listOf("park","parking","sign","can i park","street cleaning","tow","permit","meter","no parking","time limit","loading zone"),
         about = "Photograph a parking sign, or the whole stack on the pole, and get yes, no, or yes until a time, for right now, with every rule written out to check. Got a time limit? Start a parking timer in one tap.",
         tint = Color(0xFFF59E0B), vicon = Icons.Outlined.LocalParking),
+    HTool("inventory", "Home Inventory", "What you own, ready for insurance", 0, 0,
+        listOf("inventory","home","insurance","belongings","possessions","valuables","claim","fire","flood","theft","list","rooms","serial"),
+        about = "Room by room, photograph what you own; Tenzy names each thing, you add what it's worth. One list with photos and one PDF for your insurer, kept on your phone.",
+        tint = Color(0xFF0D9488), vicon = Icons.Outlined.Inventory2),
     HTool("findphone", "Find My Phone", "Clap or whistle and it rings", 0, 0,
         listOf("find","lost","phone","clap","whistle","ring","misplaced","where is my phone","guard","alarm","thief","pick up","unplug"),
         about = "Clap 3 times or whistle and your phone rings loudly, even on silent, with the light flashing. Phone Guard sounds an alarm if someone picks it up or unplugs it. Heard on your phone only, nothing recorded.",
