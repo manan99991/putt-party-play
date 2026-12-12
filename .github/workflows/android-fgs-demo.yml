@@ -1,0 +1,126 @@
+# Records the short screen video Google Play asks for on the "Foreground service permissions" form
+# (FOREGROUND_SERVICE_MICROPHONE → Find My Phone): turn it on, the ongoing "listening" notification, three claps
+# played into the emulator's microphone, the phone answering "Here I am!", and turning it off from the notification.
+# Builds a debug app and runs it on an emulator. Nothing here signs, uploads or publishes to any store.
+name: Android Play demo video
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [handytools]
+    paths: [".github/workflows/android-fgs-demo.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-fgs-demo
+  cancel-in-progress: true
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL; df -h /
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.11.1" }
+
+      - name: Build the app
+        working-directory: android
+        run: gradle --no-daemon assembleDebug -PinternalUnlock=true --warning-mode none
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+
+      - name: A pretend microphone the claps can be played into
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq pulseaudio pulseaudio-utils >/dev/null
+          pulseaudio --start --exit-idle-time=-1 || pulseaudio -D --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=claps
+          pactl set-default-source claps.monitor
+          pactl info | grep -i default
+          # Three sharp hand-clap-like bursts, 0.35 s apart, at 44.1 kHz.
+          python3 - <<'PY'
+          import wave, struct, random, math
+          rate=44100; out=[]
+          def silence(s): out.extend([0]*int(rate*s))
+          silence(0.3)
+          for _ in range(3):
+              n=int(rate*0.06)
+              for i in range(n):
+                  out.append(int(30000*random.uniform(-1,1)*math.exp(-i/(rate*0.012))))
+              silence(0.35)
+          silence(0.5)
+          w=wave.open("claps.wav","wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate)
+          w.writeframes(b"".join(struct.pack("<h",max(-32767,min(32767,v))) for v in out)); w.close()
+          PY
+          ls -l claps.wav
+
+      - name: Record the demo
+        run: |
+          export ANDROID_HOME="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
+          yes | sdkmanager "system-images;android-30;google_apis;x86_64" >/dev/null 2>&1 && echo "image ok"
+          echo no | avdmanager --verbose create avd --force --name dev --package "system-images;android-30;google_apis;x86_64" --device pixel_6 2>&1 | tail -2
+          nohup emulator -avd dev -no-window -no-boot-anim -gpu swiftshader_indirect -no-snapshot -allow-host-audio > emulator.log 2>&1 &
+          timeout 180 adb wait-for-device
+          for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && { echo booted; break; }; sleep 5; done
+          adb shell settings put global hide_error_dialogs 1 || true
+          adb emu avd hostmicon || true
+          sleep 25
+          adb install -r -g android/app/build/outputs/apk/debug/app-debug.apk
+          adb shell appops set com.tenzy.toolkit RECORD_AUDIO allow || true
+          # Skip the first-run tour so the video opens straight on Find My Phone.
+          adb shell am start -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route home >/dev/null; sleep 6
+          adb shell am force-stop com.tenzy.toolkit
+
+          OUT="$RUNNER_TEMP/demo"; mkdir -p "$OUT"
+          shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
+          tap() {  # tap the first on-screen element whose text or label is exactly $1; returns 1 if not found
+            adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull -q /sdcard/ui.xml ui.xml >/dev/null 2>&1
+            xy=$(python3 - "$1" <<'PY'
+          import sys, re, xml.etree.ElementTree as ET
+          want=sys.argv[1]
+          for n in ET.parse("ui.xml").iter("node"):
+              if want in (n.get("text"), n.get("content-desc")):
+                  a,b,c,d=map(int,re.findall(r"\d+",n.get("bounds"))); print((a+c)//2,(b+d)//2); break
+          PY
+          )
+            [ -n "$xy" ] && { adb shell input tap $xy; echo "tapped $1"; } || { echo "not found: $1"; return 1; }
+          }
+
+          adb shell screenrecord --bit-rate 6000000 --time-limit 170 /sdcard/demo.mp4 &
+          REC=$!; sleep 2
+          adb shell am start -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route findphone >/dev/null; sleep 5; shot 1-open
+          tap "Turn on"; sleep 5; shot 2-listening
+          adb shell input keyevent KEYCODE_HOME; sleep 2
+          adb shell cmd statusbar expand-notifications; sleep 4; shot 3-notification
+          adb shell cmd statusbar collapse; sleep 2
+          for k in 1 2 3; do paplay -d claps claps.wav; sleep 3
+            adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml | grep -q "Here I am" && { echo "heard on try $k"; break; }; done
+          sleep 4; shot 4-heard
+          tap "Found it" || { adb shell am start -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route findphone >/dev/null; sleep 3; tap "Found it" || true; }
+          sleep 4; shot 5-found
+          adb shell input keyevent KEYCODE_HOME; sleep 2
+          adb shell cmd statusbar expand-notifications; sleep 3
+          tap "Turn off" || tap "TURN OFF" || true
+          sleep 3; shot 6-turned-off-from-notification
+          adb shell cmd statusbar collapse; sleep 1
+          adb shell am start -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route findphone >/dev/null; sleep 4; shot 7-off
+          adb shell pkill -INT screenrecord || true; wait $REC || true; sleep 3
+          adb pull /sdcard/demo.mp4 "$OUT/Tenzy-Find-My-Phone-demo.mp4"
+          ls -l "$OUT"
+          adb logcat -d -v brief 2>/dev/null | grep -iE "findphone|AudioRecord|FATAL" | tail -30 || true
+
+      - name: Publish the video and stills
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: bash .github/publish-log.sh android-fgs-demo "$RUNNER_TEMP/demo" || true
