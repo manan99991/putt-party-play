@@ -1,76 +1,76 @@
 Test Case '-[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen]' started.
-TOOLINPUT studio: ok 52s
-TOOLINPUT procam: ok 40s
-TOOLINPUT video: ok 36s
-TOOLINPUT formatfix: ok 43s
-TOOLINPUT fitit: ok 53s
-TOOLINPUT scrub: ok 97s
-TOOLINPUT identify: ok 52s
-TOOLINPUT stitch: ok 37s
-TOOLINPUT qrwifi: ok 35s
-TOOLINPUT cleaner: ok 35s
-TOOLINPUT scan: ok 36s
-TOOLINPUT datagrab: ok 40s
-TOOLINPUT pdfredact: ok 38s
-TOOLINPUT sorted: ok 50s
-TOOLINPUT memory: ok 37s
-TOOLINPUT warranty: ok 38s
-TOOLINPUT textstudio: ok 35s
-TOOLINPUT thinking: ok 44s
-TOOLINPUT medreminder: ok 40s
-TOOLINPUT pricewatch: ok 33s
-TOOLINPUT planner: ok 33s
+TOOLINPUT studio: ok 91s
+TOOLINPUT procam: ok 44s
+TOOLINPUT video: ok 35s
+TOOLINPUT formatfix: ok 46s
+TOOLINPUT fitit: ok 44s
+TOOLINPUT scrub: ok 100s
+TOOLINPUT identify: ok 60s
+TOOLINPUT stitch: ok 36s
+TOOLINPUT qrwifi: ok 33s
+TOOLINPUT cleaner: ok 38s
+TOOLINPUT scan: ok 38s
+TOOLINPUT datagrab: ok 37s
+TOOLINPUT pdfredact: ok 32s
+TOOLINPUT sorted: ok 37s
+TOOLINPUT memory: ok 36s
+TOOLINPUT warranty: ok 44s
+TOOLINPUT textstudio: ok 37s
+TOOLINPUT thinking: ok 43s
+TOOLINPUT medreminder: ok 38s
+TOOLINPUT pricewatch: ok 37s
+TOOLINPUT planner: ok 36s
 TOOLINPUT brief: ok 37s
 TOOLINPUT daydiary: ok 41s
-TOOLINPUT untangle: ok 39s
-TOOLINPUT menu: ok 40s
-TOOLINPUT cards: ok 36s
-TOOLINPUT pdfannotate: ok 38s
-TOOLINPUT pdfconvert: ok 50s
-TOOLINPUT pdfpages: ok 49s
-TOOLINPUT pdfsign: ok 35s
-TOOLINPUT pdfprotect: ok 41s
-TOOLINPUT pdfsearchable: ok 38s
-TOOLINPUT pdfform: ok 37s
-TOOLINPUT zipmaker: ok 36s
-TOOLINPUT celebrate: ok 46s
-TOOLINPUT animate: ok 38s
-TOOLINPUT collage: ok 36s
-TOOLINPUT faceemoji: ok 37s
-TOOLINPUT comicstrip: ok 36s
-TOOLINPUT sticker: ok 35s
-TOOLINPUT audioconvert: ok 37s
-TOOLINPUT audiocompress: ok 40s
-TOOLINPUT ringtone: ok 41s
-TOOLINPUT audioedit: ok 40s
-TOOLINPUT audiomix: ok 39s
-TOOLINPUT audiotags: ok 35s
-TOOLINPUT audioclean: ok 33s
-TOOLINPUT meetingnotes: ok 35s
-TOOLINPUT soundboard: ok 32s
-TOOLINPUT translate: ok 33s
+TOOLINPUT untangle: ok 37s
+TOOLINPUT menu: ok 35s
+TOOLINPUT cards: ok 41s
+TOOLINPUT pdfannotate: ok 33s
+TOOLINPUT pdfconvert: ok 42s
+TOOLINPUT pdfpages: ok 34s
+TOOLINPUT pdfsign: ok 32s
+TOOLINPUT pdfprotect: ok 38s
+TOOLINPUT pdfsearchable: ok 34s
+TOOLINPUT pdfform: ok 35s
+TOOLINPUT zipmaker: ok 47s
+TOOLINPUT celebrate: ok 43s
+TOOLINPUT animate: ok 34s
+TOOLINPUT collage: ok 34s
+TOOLINPUT faceemoji: ok 34s
+TOOLINPUT comicstrip: ok 34s
+TOOLINPUT sticker: ok 34s
+TOOLINPUT audioconvert: ok 33s
+TOOLINPUT audiocompress: ok 35s
+TOOLINPUT ringtone: ok 32s
+TOOLINPUT audioedit: ok 34s
+TOOLINPUT audiomix: ok 33s
+TOOLINPUT audiotags: ok 33s
+TOOLINPUT audioclean: ok 35s
+TOOLINPUT meetingnotes: ok 36s
+TOOLINPUT soundboard: ok 38s
+TOOLINPUT translate: ok 39s
 TOOLINPUT voicenotes: ok 34s
-TOOLINPUT shield: ok 40s
-TOOLINPUT contacts: ok 35s
-TOOLINPUT light: ok 36s
-TOOLINPUT measure: ok 32s
-TOOLINPUT gpsdash: ok 35s
-TOOLINPUT audiolab: ok 33s
+TOOLINPUT shield: ok 41s
+TOOLINPUT contacts: ok 37s
+TOOLINPUT light: ok 41s
+TOOLINPUT measure: ok 37s
+TOOLINPUT gpsdash: ok 37s
+TOOLINPUT audiolab: ok 37s
 TOOLINPUT rest: ok 46s
 TOOLINPUT seeread: ok 37s
-TOOLINPUT colorvision: ok 42s
-TOOLINPUT fileviewer: ok 31s
-TOOLINPUT pricecheck: ok 30s
-TOOLINPUT vault: ok 31s
-TOOLINPUT speechnotes: ok 31s
-TOOLINPUT audiostudio: ok 29s
-TOOLINPUT invoice: ok 36s
-TOOLINPUT mileage: ok 33s
+TOOLINPUT colorvision: ok 41s
+TOOLINPUT fileviewer: ok 37s
+TOOLINPUT pricecheck: ok 39s
+TOOLINPUT vault: ok 34s
+TOOLINPUT speechnotes: ok 36s
+TOOLINPUT audiostudio: ok 33s
+TOOLINPUT invoice: ok 42s
+TOOLINPUT mileage: ok 40s
 TOOLINPUT pricelist: ok 32s
-Test Case '-[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen]' passed (2827.610 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 2827.610 (2827.646) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 2827.610 (2827.652) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 2827.610 (2827.654) seconds
+Test Case '-[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen]' passed (2853.667 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 2853.667 (2853.702) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 2853.667 (2853.713) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 2853.667 (2853.717) seconds
 ** TEST EXECUTE SUCCEEDED **
-SLOW| main thread busy at 03:24:31 (sample 6): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance ToolDestination | closure #1 in closure #1 in closure #1 in FitSteps.body.getter | type metadata accessor for ColorVisionView | type metadata completion function for ColorVisionView
-SLOW| main thread busy at 03:28:13 (sample 9): 100% busy in: protocol witness for Layout.sizeThatFits(proposal:subviews:cache:) in conformance HandyFlow | HandyFlow.sizeThatFits(proposal:subviews:cache:) | HandyFlow.layout(_:maxW:) | protocol witness for static Layout._makeLayoutView(root:inputs:body:) in conformance HandyFlow
+SLOW| main thread busy at 17:34:38 (sample 2): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance ToolDestination | closure #1 in closure #1 in closure #1 in FitSteps.body.getter | protocol witness for View.body.getter in conformance ToolDestination | type metadata accessor for DataGrabView
+SLOW| main thread busy at 17:42:24 (sample 3): 100% busy in: closure #1 in closure #1 in closure #1 in FitSteps.body.getter | protocol witness for static View._makeViewList(view:inputs:) in conformance ToolDestination | type metadata accessor for ColorVisionView | type metadata completion function for ColorVisionView
