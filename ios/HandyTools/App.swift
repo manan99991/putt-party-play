@@ -108,6 +108,14 @@ struct TenzyApp: App {
                     NotificationCenter.default.post(name: .openTool, object: "builder")
                     return
                 }
+                // tenzy://details?d=... — a friend's reply to "Ask for details": show it on Contacts, ready to save.
+                if url.scheme == "tenzy", url.host == "details" {
+                    guard let r = DetailsAsk.reply(from: url.absoluteString) else { return }
+                    showOnboarding = false
+                    DetailsInbox.shared.receive(r)
+                    NotificationCenter.default.post(name: .openTool, object: "contacts")
+                    return
+                }
                 // tenzy://import?d=... from a shared tool link: save the tool, then open Build your own, where it shows as added.
                 if url.scheme == "tenzy", url.host == "import" {
                     guard let tool = ToolLink.chain(from: url.absoluteString) else { return }
@@ -786,6 +794,7 @@ struct HomeView: View {
                 // 12 Dec: a file opened in Tenzy from Files while Tenzy was closed arrived before this screen listened,
                 // and Manan landed on Home with nothing opened. A waiting file always opens File Opener.
                 if FileOpenInbox.shared.hasPending { path = ["fileviewer"] }
+                if DetailsInbox.shared.reply != nil { path = ["contacts"] }   // a details reply tapped while Tenzy was closed
             }
             .onReceive(NotificationCenter.default.publisher(for: .showPaywall)) { _ in showPaywall = true }
             .onReceive(NotificationCenter.default.publisher(for: .showMyStuff)) { _ in path = []; tab = .mine }

@@ -1599,6 +1599,16 @@
   "pt": "Uma comida que você odiava quando criança",
   "zh": "你小时候讨厌的食物"
  },
+ "A friend": {
+  "de": "Ein Freund",
+  "es": "Un amigo",
+  "fr": "Un ami",
+  "hi": "एक दोस्त",
+  "it": "Un amico",
+  "ja": "友人",
+  "pt": "Um amigo",
+  "zh": "一位朋友"
+ },
  "A friendly reminder is ready.": {
   "de": "Eine freundliche Erinnerung ist bereit.",
   "es": "Hay un recordatorio amable listo.",
@@ -3679,6 +3689,16 @@
   "pt": "Adiciona as linhas sempre à mesma planilha, uma por mês.",
   "zh": "每次都把行加到同一张表里，每月一张。"
  },
+ "Adds to your contact": {
+  "de": "Ergänzt deinen Kontakt",
+  "es": "Se añade a tu contacto",
+  "fr": "S'ajoute à ton contact",
+  "hi": "आपके संपर्क में जोड़ता है",
+  "it": "Si aggiunge al tuo contatto",
+  "ja": "次の連絡先に追加：",
+  "pt": "Adiciona ao seu contato",
+  "zh": "添加到你的联系人"
+ },
  "Adds up": {
   "de": "Stimmt",
   "es": "Cuadra",
@@ -5268,6 +5288,26 @@
   "ja": "先に確認",
   "pt": "Pergunte antes",
   "zh": "先问一下"
+ },
+ "Ask for": {
+  "de": "Erfragen",
+  "es": "Pedir",
+  "fr": "Demander",
+  "hi": "माँगें",
+  "it": "Chiedi",
+  "ja": "尋ねる項目",
+  "pt": "Pedir",
+  "zh": "询问"
+ },
+ "Ask for birthdays and details": {
+  "de": "Geburtstage und Daten erfragen",
+  "es": "Pedir cumpleaños y datos",
+  "fr": "Demander anniversaires et coordonnées",
+  "hi": "जन्मदिन और जानकारी माँगें",
+  "it": "Chiedi compleanni e dati",
+  "ja": "誕生日や連絡先を聞く",
+  "pt": "Pedir aniversários e dados",
+  "zh": "询问生日和联系方式"
  },
  "Ask for details": {
   "de": "Nach Details fragen",
@@ -22259,6 +22299,16 @@
   "pt": "Tem alguma coisa? O Tenzy trata do resto",
   "zh": "有东西？交给 Tenzy 吧"
  },
+ "Got your details, thank you! 🙏": {
+  "de": "Deine Daten sind angekommen, danke! 🙏",
+  "es": "¡Recibí tus datos, gracias! 🙏",
+  "fr": "J'ai bien reçu tes coordonnées, merci ! 🙏",
+  "hi": "आपकी जानकारी मिल गई, धन्यवाद! 🙏",
+  "it": "Ricevuti i tuoi dati, grazie! 🙏",
+  "ja": "連絡先を受け取りました、ありがとう！🙏",
+  "pt": "Recebi seus dados, obrigado! 🙏",
+  "zh": "收到你的信息了，谢谢！🙏"
+ },
  "Grab a photo": {
   "de": "Foto herausholen",
   "es": "Saca una foto",
@@ -32089,6 +32139,16 @@
   "pt": "Escudo de mensagens",
   "zh": "消息盾"
  },
+ "Message preview": {
+  "de": "Nachrichtenvorschau",
+  "es": "Vista previa del mensaje",
+  "fr": "Aperçu du message",
+  "hi": "संदेश का पूर्वावलोकन",
+  "it": "Anteprima del messaggio",
+  "ja": "メッセージのプレビュー",
+  "pt": "Prévia da mensagem",
+  "zh": "消息预览"
+ },
  "Met": {
   "de": "Erledigt",
   "es": "Cumplido",
@@ -35959,6 +36019,16 @@
   "pt": "Sem acompanhamento",
   "zh": "未跟踪"
  },
+ "Note": {
+  "de": "Notiz",
+  "es": "Nota",
+  "fr": "Note",
+  "hi": "नोट",
+  "it": "Nota",
+  "ja": "メモ",
+  "pt": "Nota",
+  "zh": "备注"
+ },
  "Note (Level 3, near the lift…)": {
   "de": "Notiz (Ebene 3, nahe dem Aufzug…)",
   "es": "Nota (Nivel 3, cerca del ascensor…)",
@@ -36128,6 +36198,16 @@
   "ja": "メモ、秘密、写真、ビデオ、書類 — 暗号化され、顔またはパスコードでのみ開けます。",
   "pt": "Notas, segredos, fotos, vídeos e documentos — encriptados, abertos só com a sua cara ou código.",
   "zh": "笔记、密码、照片、视频和文件——已加密，只有你的面容或密码能打开。"
+ },
+ "Nothing already there is changed.": {
+  "de": "Was schon da ist, bleibt unverändert.",
+  "es": "No se cambia nada de lo que ya hay.",
+  "fr": "Rien de ce qui existe n'est modifié.",
+  "hi": "जो पहले से है उसमें कुछ नहीं बदलता।",
+  "it": "Nulla di ciò che c'è già viene cambiato.",
+  "ja": "既にある情報は変更しません。",
+  "pt": "Nada do que já existe é alterado.",
+  "zh": "已有信息不会被更改。"
  },
  "Nothing below can reach you until they're on.": {
   "de": "Nichts hiervon erreicht dich, bis sie an sind.",
@@ -45909,6 +45989,16 @@
   "pt": "Lembrar-me na véspera dos aniversários",
   "zh": "生日前一天提醒我"
  },
+ "Remind me the day before their birthday": {
+  "de": "Am Tag vor dem Geburtstag erinnern",
+  "es": "Avísame el día antes de su cumpleaños",
+  "fr": "Me le rappeler la veille de son anniversaire",
+  "hi": "उनके जन्मदिन से एक दिन पहले याद दिलाएँ",
+  "it": "Ricordamelo il giorno prima del compleanno",
+  "ja": "誕生日の前日に知らせる",
+  "pt": "Lembrar um dia antes do aniversário",
+  "zh": "生日前一天提醒我"
+ },
  "Remind me this afternoon": {
   "de": "Erinnere mich heute Nachmittag",
   "es": "Recuérdamelo esta tarde",
@@ -47819,6 +47909,16 @@
   "pt": "Salvar como Excel (.xlsx)",
   "zh": "保存为Excel（.xlsx）"
  },
+ "Save as a new contact": {
+  "de": "Als neuen Kontakt sichern",
+  "es": "Guardar como contacto nuevo",
+  "fr": "Enregistrer comme nouveau contact",
+  "hi": "नए संपर्क के रूप में सेव करें",
+  "it": "Salva come nuovo contatto",
+  "ja": "新しい連絡先として保存",
+  "pt": "Salvar como novo contato",
+  "zh": "存为新联系人"
+ },
  "Save as audio": {
   "de": "Als Audio speichern",
   "es": "Guardar como audio",
@@ -48389,6 +48489,16 @@
   "pt": "Guardar numa nuvem",
   "zh": "保存到云盘"
  },
+ "Save to their contact": {
+  "de": "In ihrem Kontakt sichern",
+  "es": "Guardar en su contacto",
+  "fr": "Enregistrer dans son contact",
+  "hi": "उनके संपर्क में सेव करें",
+  "it": "Salva nel suo contatto",
+  "ja": "その人の連絡先に保存",
+  "pt": "Salvar no contato dela",
+  "zh": "保存到其联系人"
+ },
  "Save transcript": {
   "de": "Transkript speichern",
   "es": "Guardar transcripción",
@@ -48558,6 +48668,16 @@
   "ja": "保存・転送されたもの（この端末で撮影していない）",
   "pt": "Salvo ou encaminhado — não gravado neste telefone",
   "zh": "保存或转发的——不是本机拍的"
+ },
+ "Saved to Contacts": {
+  "de": "In Kontakten gesichert",
+  "es": "Guardado en Contactos",
+  "fr": "Enregistré dans Contacts",
+  "hi": "संपर्कों में सेव हुआ",
+  "it": "Salvato in Contatti",
+  "ja": "連絡先に保存しました",
+  "pt": "Salvo nos Contatos",
+  "zh": "已保存到通讯录"
  },
  "Saved to Files": {
   "de": "In Dateien gesichert",
@@ -48998,6 +49118,16 @@
   "ja": "ひとこと添えて…",
   "pt": "Diga algo sobre ele…",
   "zh": "说点什么…"
+ },
+ "Say thanks": {
+  "de": "Danke sagen",
+  "es": "Dar las gracias",
+  "fr": "Dire merci",
+  "hi": "धन्यवाद कहें",
+  "it": "Ringrazia",
+  "ja": "お礼を送る",
+  "pt": "Agradecer",
+  "zh": "道声谢"
  },
  "Say what and when — it reminds you, and can open the tool you need.": {
   "de": "Sag, was und wann – es erinnert dich und kann das passende Tool öffnen.",
@@ -50208,6 +50338,16 @@
   "ja": "送信",
   "pt": "Enviar",
   "zh": "发送"
+ },
+ "Send a link. They fill in only what they're happy to share and send it back. Tap their reply and Tenzy saves the contact and the birthday reminder.": {
+  "de": "Schick einen Link. Sie füllen nur aus, was sie teilen möchten, und schicken ihn zurück. Tipp auf ihre Antwort und Tenzy sichert Kontakt und Geburtstagserinnerung.",
+  "es": "Envía un enlace. Rellenan solo lo que quieran compartir y te lo devuelven. Toca su respuesta y Tenzy guarda el contacto y el aviso de cumpleaños.",
+  "fr": "Envoie un lien. Ils remplissent seulement ce qu'ils veulent partager et le renvoient. Touche leur réponse et Tenzy enregistre le contact et le rappel d'anniversaire.",
+  "hi": "एक लिंक भेजें। वे सिर्फ़ वही भरेंगे जो शेयर करना चाहें और वापस भेजेंगे। उनके जवाब पर टैप करें, Tenzy संपर्क और जन्मदिन का रिमाइंडर सेव कर देगा।",
+  "it": "Invia un link. Compilano solo ciò che vogliono condividere e te lo rimandano. Tocca la risposta e Tenzy salva il contatto e il promemoria del compleanno.",
+  "ja": "リンクを送ると、相手は共有したい項目だけ入力して返信します。返信をタップすると、Tenzyが連絡先と誕生日リマインダーを保存します。",
+  "pt": "Envie um link. A pessoa preenche só o que quiser compartilhar e devolve. Toque na resposta e o Tenzy salva o contato e o lembrete de aniversário.",
+  "zh": "发送一个链接。对方只填愿意分享的内容并发回。点开回复，Tenzy 就会保存联系人和生日提醒。"
  },
  "Send a test alert": {
   "de": "Testhinweis senden",
@@ -53788,6 +53928,16 @@
   "ja": "一部の写真を開けませんでした。",
   "pt": "Algumas fotos não puderam ser abertas.",
   "zh": "部分照片无法打开。"
+ },
+ "Someone": {
+  "de": "Jemand",
+  "es": "Alguien",
+  "fr": "Quelqu'un",
+  "hi": "कोई",
+  "it": "Qualcuno",
+  "ja": "誰か",
+  "pt": "Alguém",
+  "zh": "某人"
  },
  "Someone is hurt": {
   "de": "Jemand ist verletzt",
@@ -58869,6 +59019,16 @@
   "pt": "O Tenzy precisa do Reconhecimento de Fala para escrever os memorandos — permita em Ajustes › Apps › Tenzy. Funciona no seu celular.",
   "zh": "Tenzy 需要“语音识别”才能写笔记——请在 设置 › App › Tenzy 中允许。它在手机上运行。"
  },
+ "Tenzy needs access to Contacts to save this. Allow it in Settings › Tenzy › Contacts.": {
+  "de": "Tenzy braucht Zugriff auf Kontakte, um das zu sichern. Erlaube es unter Einstellungen › Tenzy › Kontakte.",
+  "es": "Tenzy necesita acceso a Contactos para guardarlo. Permítelo en Ajustes › Tenzy › Contactos.",
+  "fr": "Tenzy a besoin d'accéder aux Contacts pour l'enregistrer. Autorise-le dans Réglages › Tenzy › Contacts.",
+  "hi": "इसे सेव करने के लिए Tenzy को संपर्कों की अनुमति चाहिए। सेटिंग्स › Tenzy › संपर्क में अनुमति दें।",
+  "it": "Tenzy ha bisogno dell'accesso ai Contatti per salvarlo. Consentilo in Impostazioni › Tenzy › Contatti.",
+  "ja": "保存するには連絡先へのアクセスが必要です。設定 › Tenzy › 連絡先 で許可してください。",
+  "pt": "O Tenzy precisa de acesso aos Contatos para salvar. Permita em Ajustes › Tenzy › Contatos.",
+  "zh": "Tenzy 需要通讯录权限才能保存。请在设置 › Tenzy › 通讯录中允许。"
+ },
  "Tenzy needs access to your Photos to find and shrink them.": {
   "de": "Tenzy braucht Zugriff auf deine Fotos, um sie zu finden und zu verkleinern.",
   "es": "Tenzy necesita acceso a tus Fotos para encontrarlas y reducirlas.",
@@ -61769,6 +61929,16 @@
   "pt": "O zip não passou na verificação — tente de novo.",
   "zh": "zip校验未通过——请重试。"
  },
+ "Their details travel only inside the link they send you. Nothing is uploaded or kept online.": {
+  "de": "Ihre Daten reisen nur im Link, den sie dir schicken. Nichts wird hochgeladen oder online gespeichert.",
+  "es": "Sus datos viajan solo dentro del enlace que te envían. No se sube ni se guarda nada en internet.",
+  "fr": "Leurs coordonnées voyagent seulement dans le lien qu'ils t'envoient. Rien n'est envoyé ni conservé en ligne.",
+  "hi": "उनकी जानकारी सिर्फ़ उस लिंक में जाती है जो वे आपको भेजते हैं। कुछ भी अपलोड या ऑनलाइन नहीं रखा जाता।",
+  "it": "I loro dati viaggiano solo nel link che ti mandano. Nulla viene caricato o conservato online.",
+  "ja": "相手の情報は送られてくるリンクの中だけにあり、アップロードもオンライン保存もされません。",
+  "pt": "Os dados viajam só dentro do link que a pessoa te envia. Nada é enviado nem guardado online.",
+  "zh": "对方的信息只在发给你的链接里，不会上传或存到网上。"
+ },
  "Their mobile number": {
   "de": "Handynummer",
   "es": "Su móvil",
@@ -61788,6 +61958,16 @@
   "ja": "名前",
   "pt": "O nome",
   "zh": "姓名"
+ },
+ "Their name (optional)": {
+  "de": "Ihr Name (optional)",
+  "es": "Su nombre (opcional)",
+  "fr": "Son nom (facultatif)",
+  "hi": "उनका नाम (वैकल्पिक)",
+  "it": "Il suo nome (facoltativo)",
+  "ja": "相手の名前（任意）",
+  "pt": "Nome da pessoa (opcional)",
+  "zh": "对方姓名（可选）"
  },
  "Theme": {
   "de": "Design",
@@ -62108,6 +62288,16 @@
   "ja": "顔、指紋、正確な位置、健康などとても個人的な情報を集めます。オフにできる項目を確認を。",
   "pt": "Coletam dados muito pessoais como rosto, digital, localização exata ou saúde. Veja o que dá para desligar.",
   "zh": "他们会收集人脸、指纹、精确位置或健康等非常私人的信息。看看哪些可以关闭。"
+ },
+ "They fill in what they like; Tenzy saves it and reminds you.": {
+  "de": "Sie füllen aus, was sie mögen; Tenzy sichert es und erinnert dich.",
+  "es": "Rellenan lo que quieran; Tenzy lo guarda y te avisa.",
+  "fr": "Ils remplissent ce qu'ils veulent ; Tenzy enregistre et te le rappelle.",
+  "hi": "वे जो चाहें भरें; Tenzy सेव करके याद दिलाता है।",
+  "it": "Compilano ciò che vogliono; Tenzy salva e te lo ricorda.",
+  "ja": "相手は好きな項目だけ入力。Tenzyが保存してお知らせ。",
+  "pt": "Preenchem o que quiserem; o Tenzy salva e te lembra.",
+  "zh": "对方想填什么就填什么；Tenzy 保存并提醒你。"
  },
  "They have no name and no number, so there's nothing to recover — contacts don't have a Trash. Back up first if you'd like a copy.": {
   "de": "Sie haben keinen Namen und keine Nummer, also gibt es nichts zurückzuholen — Kontakte haben keinen Papierkorb. Sichere zuerst, wenn du eine Kopie möchtest.",
@@ -67749,6 +67939,16 @@
   "pt": "Aguardando pagamento",
   "zh": "等待付款"
  },
+ "Waiting to hear back:": {
+  "de": "Warte auf Antwort von:",
+  "es": "Esperando respuesta de:",
+  "fr": "En attente de réponse :",
+  "hi": "जवाब का इंतज़ार:",
+  "it": "In attesa di risposta:",
+  "ja": "返信待ち：",
+  "pt": "Aguardando resposta:",
+  "zh": "等待回复："
+ },
  "Walk & talk": {
   "de": "Gehen & Reden",
   "es": "Caminar y hablar",
@@ -72009,6 +72209,16 @@
   "pt": "O teu nome (para Nome / Iniciais)",
   "zh": "你的名字（用于姓名／缩写）"
  },
+ "Your name (so they know who's asking)": {
+  "de": "Dein Name (damit sie wissen, wer fragt)",
+  "es": "Tu nombre (para que sepan quién pregunta)",
+  "fr": "Ton nom (pour qu'ils sachent qui demande)",
+  "hi": "आपका नाम (ताकि उन्हें पता हो कौन पूछ रहा है)",
+  "it": "Il tuo nome (così sanno chi chiede)",
+  "ja": "あなたの名前（誰からか分かるように）",
+  "pt": "Seu nome (para saberem quem pede)",
+  "zh": "你的名字（让对方知道是谁）"
+ },
  "Your name appears here": {
   "de": "Hier erscheint dein Name",
   "es": "Tu nombre aparece aquí",
@@ -75959,6 +76169,16 @@
   "pt": "lembrete ativo",
   "zh": "个提醒已开"
  },
+ "reminder the day before": {
+  "de": "Erinnerung am Vortag",
+  "es": "aviso el día antes",
+  "fr": "rappel la veille",
+  "hi": "एक दिन पहले रिमाइंडर",
+  "it": "promemoria il giorno prima",
+  "ja": "前日にリマインダー",
+  "pt": "lembrete na véspera",
+  "zh": "前一天提醒"
+ },
  "reminders": {
   "de": "Erinnerungen",
   "es": "recordatorios",
@@ -76218,6 +76438,16 @@
   "ja": "メールの送信",
   "pt": "enviar um e-mail",
   "zh": "发送邮件"
+ },
+ "shared their details": {
+  "de": "hat Daten geteilt",
+  "es": "compartió sus datos",
+  "fr": "a partagé ses coordonnées",
+  "hi": "ने अपनी जानकारी शेयर की",
+  "it": "ha condiviso i suoi dati",
+  "ja": "さんが連絡先を共有しました",
+  "pt": "compartilhou seus dados",
+  "zh": "分享了联系方式"
  },
  "sheet": {
   "de": "Tabelle",

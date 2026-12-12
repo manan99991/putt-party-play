@@ -329,3 +329,7 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
   them sent. The last version checked per company is kept on the phone (Application Support/Terms) to show what changed.
   **Never market or word it as legal advice** (Apple 1.4 / Play's misleading-claims policy): the page, the shared summary and the
   listing all say "not legal advice — ask a lawyer or the company".
+- Ask for details (12 Dec): Contacts sends a link to manan99991.github.io/tenzy/d.html with the request after "#"; the friend's
+  answers come back the same way (after "#", never sent to any server) and open Tenzy via tenzy://details?d=…. No server, no
+  account, nothing stored online, free to run. Tenzy shows what came and saves only on a tap; it adds to a matched contact
+  (same phone/email) and never overwrites what's there. Never read CNContactNoteKey (needs an Apple entitlement).

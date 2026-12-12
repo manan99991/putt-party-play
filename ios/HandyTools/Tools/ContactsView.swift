@@ -24,6 +24,7 @@ struct ContactsView: View {
     @State private var notifOff = false
     /// Set from "Describe it" ("back up my contacts every 120 days and email me a copy"): shown at the top as what was set.
     @State private var requestedDays: Int?
+    @ObservedObject private var inbox = DetailsInbox.shared
 
     struct TidyGroup: Identifiable { let id = UUID(); let title: String; let icon: String; let recs: [ContactRec]; let deletable: Bool }
 
@@ -36,6 +37,9 @@ struct ContactsView: View {
             ])
 
             if let d = requestedDays { requestedCard(d) }
+            // A friend's reply to "Ask for details", opened from a message: shown first, saved in one tap.
+            if let r = inbox.reply { ReceivedDetailsCard(reply: r) { inbox.reply = nil } }
+            AskDetailsCard()
             if !authorized {
                 permissionCard
             } else {
