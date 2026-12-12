@@ -79,12 +79,12 @@ object HomeShelves {
     /** Home's "Most loved" (the Figma design, 12 Dec): the standout jobs, in Manan's marketing order. */
     data class Loved(val route: String, val title: String, val hint: String, val color: Long)
     val mostLoved = listOf(
-        Loved("videofx", "Add effects to a video", "Funny faces, backgrounds, music", 0xFF8B5CF6),
+        Loved("videofx", "Add effects to a video", "Funny faces, music", 0xFF8B5CF6),
         Loved("findphone", "Clap to find your phone", "Even on silent", 0xFF14B8A6),
-        Loved("cleanup", "Free up space", "Duplicates, screenshots, big videos", 0xFF3B82F6),
-        Loved("safety", "Is this a scam?", "Spot fake links and messages", 0xFFEF4444),
+        Loved("cleanup", "Free up space", "Duplicates, big videos", 0xFF3B82F6),
+        Loved("safety", "Is this a scam?", "Spot fake links", 0xFFEF4444),
         Loved("fixit", "Fix a problem", "Photo of it → the fix", 0xFFF97316),
-        Loved("collage", "Make a collage", "Photos into one picture", 0xFFEC4899),
+        Loved("collage", "Make a collage", "Many photos, one", 0xFFEC4899),
     )
 
     val business = Shelf("business", "Business", "Invoices, expenses, customers and QR codes", emptyList())

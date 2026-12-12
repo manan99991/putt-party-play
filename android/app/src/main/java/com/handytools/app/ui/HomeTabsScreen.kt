@@ -338,7 +338,7 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         TextField(
             value = query, onValueChange = { query = it },
-            placeholder = { Text(I18n.t("Say or type what you need…"), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            placeholder = { Text(I18n.t("What do you need?"), maxLines = 1, overflow = TextOverflow.Ellipsis) },
             leadingIcon = { Icon(Icons.Outlined.Search, null, tint = Handy.palette.textSecondary) },
             trailingIcon = {
                 when {
