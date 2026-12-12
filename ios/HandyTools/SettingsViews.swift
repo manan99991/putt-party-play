@@ -555,6 +555,10 @@ struct PrivacyView: View {
                     "Purchases, as described above.",
                 ], note: nil)
                 Block("Children", check: false, ["Tenzy isn't for children under 13 and doesn't knowingly collect anything from them."], note: nil)
+                // LGPL: say the app uses FFmpeg and where its exact source lives (FFmpegBuild 4.1.1).
+                Block("Open-source credits", check: false, [
+                    "Old videos (DVD, WMV, Flash and more) are played with FFmpeg (ffmpeg.org), licensed under the LGPL 2.1. The exact build Tenzy uses, with its source and licences: github.com/superuser404notfound/FFmpegBuild (version 4.1.1).",
+                ], note: nil)
                 Text("Questions: \(SUPPORT_EMAIL) · Last updated November 16, 2026").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).padding(.bottom, HandySpacing.s32)
             }
             .padding(.horizontal, HandySpacing.gutter)

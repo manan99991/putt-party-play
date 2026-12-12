@@ -1439,6 +1439,16 @@
   "pt": "Um dia antes, com uma mensagem pronta para enviar",
   "zh": "提前一天，附上写好的祝福"
  },
+ "A deadline to cancel": {
+  "de": "Eine Kündigungsfrist",
+  "es": "Un plazo para cancelar",
+  "fr": "Un délai pour résilier",
+  "hi": "रद्द करने की समय-सीमा",
+  "it": "Una scadenza per disdire",
+  "ja": "解約の期限",
+  "pt": "Um prazo para cancelar",
+  "zh": "取消截止时间"
+ },
  "A decision": {
   "de": "Eine Entscheidung",
   "es": "Una decisión",
@@ -1588,6 +1598,16 @@
   "ja": "子どもの頃に嫌いだった食べ物",
   "pt": "Uma comida que você odiava quando criança",
   "zh": "你小时候讨厌的食物"
+ },
+ "A friend": {
+  "de": "Ein Freund",
+  "es": "Un amigo",
+  "fr": "Un ami",
+  "hi": "एक दोस्त",
+  "it": "Un amico",
+  "ja": "友人",
+  "pt": "Um amigo",
+  "zh": "一位朋友"
  },
  "A friendly reminder is ready.": {
   "de": "Eine freundliche Erinnerung ist bereit.",
@@ -2128,6 +2148,16 @@
   "ja": "リマインダー",
   "pt": "Um lembrete",
   "zh": "一个提醒"
+ },
+ "A reminder about the terms and policies. This email doesn't say what's in them or what changed; that's behind the link in the email.": {
+  "de": "Eine Erinnerung an die Bedingungen und Richtlinien. Diese E-Mail sagt nicht, was darin steht oder was sich geändert hat; das steht hinter dem Link in der E-Mail.",
+  "es": "Un recordatorio sobre los términos y políticas. Este correo no dice qué contienen ni qué cambió; eso está tras el enlace del correo.",
+  "fr": "Un rappel sur les conditions et politiques. Cet e-mail ne dit pas ce qu'elles contiennent ni ce qui a changé ; c'est derrière le lien de l'e-mail.",
+  "hi": "शर्तों और नीतियों के बारे में एक याद दिलाना। यह ईमेल नहीं बताता कि उनमें क्या है या क्या बदला; वह ईमेल के लिंक के पीछे है।",
+  "it": "Un promemoria su termini e condizioni. Questa email non dice cosa contengono né cosa è cambiato: è dietro il link nell'email.",
+  "ja": "規約とポリシーについてのお知らせです。このメールには中身や変更点は書かれておらず、それはメール内のリンク先にあります。",
+  "pt": "Um lembrete sobre os termos e políticas. Este e-mail não diz o que há neles nem o que mudou; isso está no link do e-mail.",
+  "zh": "这是关于条款和政策的提醒。这封邮件没有说明其中内容或改了什么，这些都在邮件的链接里。"
  },
  "A reminder tool, not medical advice — always follow your doctor's or pharmacist's instructions. Stays on this phone.": {
   "de": "Ein Erinnerungswerkzeug, keine medizinische Beratung – folge immer den Anweisungen deines Arztes oder Apothekers. Bleibt auf diesem Telefon.",
@@ -3658,6 +3688,16 @@
   "ja": "毎回同じシートに行を追加します。シートは月ごと。",
   "pt": "Adiciona as linhas sempre à mesma planilha, uma por mês.",
   "zh": "每次都把行加到同一张表里，每月一张。"
+ },
+ "Adds to your contact": {
+  "de": "Ergänzt deinen Kontakt",
+  "es": "Se añade a tu contacto",
+  "fr": "S'ajoute à ton contact",
+  "hi": "आपके संपर्क में जोड़ता है",
+  "it": "Si aggiunge al tuo contatto",
+  "ja": "次の連絡先に追加：",
+  "pt": "Adiciona ao seu contato",
+  "zh": "添加到你的联系人"
  },
  "Adds up": {
   "de": "Stimmt",
@@ -5249,6 +5289,26 @@
   "pt": "Pergunte antes",
   "zh": "先问一下"
  },
+ "Ask for": {
+  "de": "Erfragen",
+  "es": "Pedir",
+  "fr": "Demander",
+  "hi": "माँगें",
+  "it": "Chiedi",
+  "ja": "尋ねる項目",
+  "pt": "Pedir",
+  "zh": "询问"
+ },
+ "Ask for birthdays and details": {
+  "de": "Geburtstage und Daten erfragen",
+  "es": "Pedir cumpleaños y datos",
+  "fr": "Demander anniversaires et coordonnées",
+  "hi": "जन्मदिन और जानकारी माँगें",
+  "it": "Chiedi compleanni e dati",
+  "ja": "誕生日や連絡先を聞く",
+  "pt": "Pedir aniversários e dados",
+  "zh": "询问生日和联系方式"
+ },
  "Ask for details": {
   "de": "Nach Details fragen",
   "es": "Pedir detalles",
@@ -5308,6 +5368,16 @@
   "ja": "症状に合うものを薬剤師に相談",
   "pt": "Pergunte ao farmacêutico o que serve para seus sintomas",
   "zh": "问问药剂师什么适合你的症状"
+ },
+ "Ask us to support this file type": {
+  "de": "Unterstützung für diesen Dateityp anfragen",
+  "es": "Pídenos que admitamos este tipo de archivo",
+  "fr": "Demande-nous de prendre en charge ce type de fichier",
+  "hi": "इस फ़ाइल प्रकार के समर्थन के लिए कहें",
+  "it": "Chiedici di supportare questo tipo di file",
+  "ja": "このファイル形式への対応をリクエスト",
+  "pt": "Peça suporte para este tipo de arquivo",
+  "zh": "请求支持这种文件类型"
  },
  "Ask your own photos and videos anything — by what they say (a Wi-Fi password, a confirmation number, where you parked) or what they show (you in a red dress, your dog at the beach). Read on your phone, never uploaded.": {
   "de": "Frag deine Fotos und Videos alles – nach dem, was darauf steht (ein WLAN-Passwort, eine Buchungsnummer, wo du geparkt hast) oder was sie zeigen (du im roten Kleid, dein Hund am Strand). Auf dem Handy gelesen, nie hochgeladen.",
@@ -9169,6 +9239,16 @@
   "pt": "Verificar golpe num print de conversa",
   "zh": "检查聊天截图是否是诈骗"
  },
+ "Check again when the next update comes: Tenzy shows only what changed.": {
+  "de": "Prüf erneut, wenn das nächste Update kommt: Tenzy zeigt nur, was sich geändert hat.",
+  "es": "Vuelve a comprobar cuando llegue la próxima actualización: Tenzy muestra solo lo que cambió.",
+  "fr": "Revérifie à la prochaine mise à jour : Tenzy ne montre que ce qui a changé.",
+  "hi": "अगला अपडेट आने पर फिर जाँचें: Tenzy सिर्फ़ बदलाव दिखाता है।",
+  "it": "Ricontrolla al prossimo aggiornamento: Tenzy mostra solo cosa è cambiato.",
+  "ja": "次の更新が来たらもう一度確認：Tenzyは変わった所だけを表示します。",
+  "pt": "Confira de novo na próxima atualização: o Tenzy mostra só o que mudou.",
+  "zh": "下次更新时再检查一次：Tenzy 只显示变化的部分。"
+ },
  "Check all now": {
   "de": "Alle jetzt prüfen",
   "es": "Comprobar todo ahora",
@@ -12749,6 +12829,16 @@
   "pt": "Não foi possível abrir esse arquivo.",
   "zh": "无法打开该文件。"
  },
+ "Couldn't open that link. Check the connection, or open the page and share it to Tenzy.": {
+  "de": "Der Link ließ sich nicht öffnen. Prüf die Verbindung oder öffne die Seite und teile sie mit Tenzy.",
+  "es": "No se pudo abrir ese enlace. Revisa la conexión o abre la página y compártela con Tenzy.",
+  "fr": "Impossible d'ouvrir ce lien. Vérifie la connexion, ou ouvre la page et partage-la avec Tenzy.",
+  "hi": "वह लिंक नहीं खुला। कनेक्शन जाँचें, या पेज खोलकर Tenzy पर शेयर करें।",
+  "it": "Impossibile aprire il link. Controlla la connessione, oppure apri la pagina e condividila con Tenzy.",
+  "ja": "リンクを開けませんでした。接続を確認するか、ページを開いてTenzyに共有してください。",
+  "pt": "Não foi possível abrir o link. Verifique a conexão ou abra a página e compartilhe com o Tenzy.",
+  "zh": "无法打开该链接。请检查网络，或打开页面后分享给 Tenzy。"
+ },
  "Couldn't open that photo — try another.": {
   "de": "Das Foto ließ sich nicht öffnen – probiere ein anderes.",
   "es": "No se pudo abrir esa foto: prueba con otra.",
@@ -14429,6 +14519,16 @@
   "pt": "Detalhado",
   "zh": "详细"
  },
+ "Details about you can go to partners, advertisers or related companies, not just this one.": {
+  "de": "Angaben über dich können an Partner, Werbetreibende oder verbundene Firmen gehen, nicht nur an diese.",
+  "es": "Tus datos pueden ir a socios, anunciantes o empresas relacionadas, no solo a esta.",
+  "fr": "Des informations sur toi peuvent aller à des partenaires, annonceurs ou sociétés liées, pas seulement à celle-ci.",
+  "hi": "आपकी जानकारी सिर्फ़ इस कंपनी नहीं, साझेदारों, विज्ञापनदाताओं या जुड़ी कंपनियों तक जा सकती है।",
+  "it": "I tuoi dati possono andare a partner, inserzionisti o società collegate, non solo a questa.",
+  "ja": "あなたの情報は、この会社だけでなく提携先や広告主、関連会社にも渡る場合があります。",
+  "pt": "Seus dados podem ir para parceiros, anunciantes ou empresas ligadas, não só esta.",
+  "zh": "你的信息可能会给到合作方、广告商或关联公司，而不只是这家公司。"
+ },
  "Developer": {
   "de": "Entwickler",
   "es": "Desarrollador",
@@ -14698,6 +14798,26 @@
   "ja": "閉じる",
   "pt": "Dispensar",
   "zh": "关闭"
+ },
+ "Disputes follow the laws of the place named, which may not be where you live.": {
+  "de": "Streitfälle richten sich nach dem Recht des genannten Orts, nicht unbedingt deines Wohnorts.",
+  "es": "Las disputas siguen las leyes del lugar indicado, que puede no ser donde vives.",
+  "fr": "Les litiges suivent les lois du lieu indiqué, qui n'est peut-être pas où tu vis.",
+  "hi": "विवाद बताई गई जगह के कानूनों से चलेंगे, जो शायद आपका निवास स्थान न हो।",
+  "it": "Le controversie seguono le leggi del luogo indicato, che può non essere dove vivi.",
+  "ja": "紛争は記載された地域の法律に従います。あなたの住む場所とは限りません。",
+  "pt": "As disputas seguem as leis do local indicado, que pode não ser onde você mora.",
+  "zh": "纠纷按所写地方的法律处理，未必是你居住的地方。"
+ },
+ "Disputes go to private arbitration, not court": {
+  "de": "Streit geht vor ein Schiedsgericht, nicht vor Gericht",
+  "es": "Las disputas van a arbitraje privado, no a juicio",
+  "fr": "Les litiges vont en arbitrage privé, pas au tribunal",
+  "hi": "विवाद अदालत नहीं, निजी मध्यस्थता में जाएँगे",
+  "it": "Le controversie vanno in arbitrato privato, non in tribunale",
+  "ja": "紛争は裁判ではなく民間の仲裁へ",
+  "pt": "Disputas vão para arbitragem privada, não à justiça",
+  "zh": "纠纷走私人仲裁，而不是法院"
  },
  "Diwali": {
   "de": "Diwali",
@@ -17749,6 +17869,16 @@
   "pt": "Explica qualquer coisa em palavras simples, no nível que quiser.",
   "zh": "用大白话解释任何事，深浅随你。"
  },
+ "Explain it": {
+  "de": "Erklären",
+  "es": "Explícalo",
+  "fr": "Explique",
+  "hi": "समझाएँ",
+  "it": "Spiegalo",
+  "ja": "説明して",
+  "pt": "Explicar",
+  "zh": "解释一下"
+ },
  "Explain simply": {
   "de": "Einfach erklären",
   "es": "Explicar fácil",
@@ -17758,6 +17888,16 @@
   "ja": "やさしく説明",
   "pt": "Explicar de forma simples",
   "zh": "简单解释"
+ },
+ "Explain the fine print": {
+  "de": "Kleingedrucktes erklären",
+  "es": "Explicar la letra pequeña",
+  "fr": "Expliquer les petites lignes",
+  "hi": "बारीक शर्तें समझें",
+  "it": "Spiega le clausole",
+  "ja": "細かい規約を解説",
+  "pt": "Explicar as letras miúdas",
+  "zh": "解读细则"
  },
  "Explore": {
   "de": "Entdecken",
@@ -22159,6 +22299,16 @@
   "pt": "Tem alguma coisa? O Tenzy trata do resto",
   "zh": "有东西？交给 Tenzy 吧"
  },
+ "Got your details, thank you! 🙏": {
+  "de": "Deine Daten sind angekommen, danke! 🙏",
+  "es": "¡Recibí tus datos, gracias! 🙏",
+  "fr": "J'ai bien reçu tes coordonnées, merci ! 🙏",
+  "hi": "आपकी जानकारी मिल गई, धन्यवाद! 🙏",
+  "it": "Ricevuti i tuoi dati, grazie! 🙏",
+  "ja": "連絡先を受け取りました、ありがとう！🙏",
+  "pt": "Recebi seus dados, obrigado! 🙏",
+  "zh": "收到你的信息了，谢谢！🙏"
+ },
  "Grab a photo": {
   "de": "Foto herausholen",
   "es": "Saca una foto",
@@ -24669,6 +24819,26 @@
   "pt": "Se algum continuar esvaziando, verifique se há furo.",
   "zh": "如果某个轮胎一直漏气,检查是否扎了钉。"
  },
+ "If something goes wrong, the most they'll pay you back is capped, often at what you paid them.": {
+  "de": "Wenn etwas schiefgeht, ist ihre Erstattung gedeckelt, oft auf das, was du bezahlt hast.",
+  "es": "Si algo sale mal, lo máximo que te devolverán tiene un tope, a menudo lo que pagaste.",
+  "fr": "En cas de problème, leur remboursement est plafonné, souvent à ce que tu as payé.",
+  "hi": "कुछ गलत होने पर वे जितना लौटाएँगे उसकी सीमा है, अक्सर उतनी जितना आपने चुकाया।",
+  "it": "Se qualcosa va storto, il massimo che ti rimborsano ha un tetto, spesso quanto hai pagato.",
+  "ja": "問題が起きても返金額には上限があり、多くは支払った額までです。",
+  "pt": "Se algo der errado, o máximo que vão devolver tem limite, muitas vezes o que você pagou.",
+  "zh": "出了问题，他们最多赔偿的金额有上限，常常就是你付给他们的钱。"
+ },
+ "If something goes wrong, you usually can't take them to court. A private arbitrator decides, and the decision is hard to appeal.": {
+  "de": "Wenn etwas schiefgeht, kannst du meist nicht klagen. Ein privater Schlichter entscheidet, und das ist schwer anzufechten.",
+  "es": "Si algo sale mal, normalmente no puedes llevarlos a juicio. Decide un árbitro privado y es difícil apelar.",
+  "fr": "En cas de problème, tu ne peux généralement pas aller au tribunal. Un arbitre privé décide, et c'est difficile à contester.",
+  "hi": "कुछ गलत होने पर आप आमतौर पर अदालत नहीं जा सकते। निजी मध्यस्थ फ़ैसला करता है, जिसके ख़िलाफ़ अपील मुश्किल है।",
+  "it": "Se qualcosa va storto, di solito non puoi fare causa. Decide un arbitro privato ed è difficile fare ricorso.",
+  "ja": "問題があっても通常は裁判にできず、民間の仲裁人が判断し、その決定は覆しにくいです。",
+  "pt": "Se algo der errado, em geral você não pode processar. Um árbitro privado decide, e é difícil recorrer.",
+  "zh": "出了问题，你通常不能起诉，由私人仲裁员裁决，而且很难上诉。"
+ },
  "If the light comes back on, don't drive. Call for roadside help.": {
   "de": "Geht die Leuchte wieder an, fahr nicht weiter. Ruf die Pannenhilfe.",
   "es": "Si la luz vuelve a encenderse, no conduzcas. Pide asistencia en carretera.",
@@ -24919,6 +25089,16 @@
   "pt": "Na cadeia",
   "zh": "在监狱"
  },
+ "In plain words": {
+  "de": "In einfachen Worten",
+  "es": "En palabras sencillas",
+  "fr": "En termes simples",
+  "hi": "आसान शब्दों में",
+  "it": "In parole semplici",
+  "ja": "かんたんに言うと",
+  "pt": "Em palavras simples",
+  "zh": "用大白话说"
+ },
  "In space": {
   "de": "Im Weltall",
   "es": "En el espacio",
@@ -25168,6 +25348,16 @@
   "ja": "保険会社",
   "pt": "Seguradora",
   "zh": "保险公司"
+ },
+ "Interest and payment rules": {
+  "de": "Zins- und Zahlungsregeln",
+  "es": "Reglas de intereses y pagos",
+  "fr": "Règles d'intérêts et de paiement",
+  "hi": "ब्याज और भुगतान के नियम",
+  "it": "Regole su interessi e pagamenti",
+  "ja": "利息と支払いのルール",
+  "pt": "Regras de juros e pagamento",
+  "zh": "利息和还款规则"
  },
  "Internet light red, orange or off": {
   "de": "Internet-Leuchte rot, orange oder aus",
@@ -25548,6 +25738,16 @@
   "ja": "その場で開きます。読む、ページをめくる、拡大する。",
   "pt": "Abre aqui mesmo: leia, folheie as páginas, dê zoom.",
   "zh": "直接在这里打开：阅读、翻页、缩放。"
+ },
+ "It renews and charges you automatically": {
+  "de": "Es verlängert sich und bucht automatisch ab",
+  "es": "Se renueva y te cobra automáticamente",
+  "fr": "Ça se renouvelle et te facture automatiquement",
+  "hi": "यह अपने आप नवीनीकृत होकर पैसे काटता है",
+  "it": "Si rinnova e addebita in automatico",
+  "ja": "自動更新され、自動で請求されます",
+  "pt": "Renova e cobra automaticamente",
+  "zh": "会自动续订并扣款"
  },
  "It rings loudly, flashes and buzzes. Tap Found it.": {
   "de": "Es klingelt laut, blinkt und vibriert. Tippe auf „Gefunden“.",
@@ -26818,6 +27018,16 @@
   "ja": "ステッカードロワーに保存",
   "pt": "Guarde-as na sua gaveta de figurinhas",
   "zh": "保存到你的贴纸抽屉"
+ },
+ "Keep using it and you've said yes": {
+  "de": "Weiter nutzen heißt zustimmen",
+  "es": "Si sigues usándolo, has dicho que sí",
+  "fr": "Continuer à l'utiliser vaut accord",
+  "hi": "इस्तेमाल जारी रखा तो आपने हाँ कह दी",
+  "it": "Se continui a usarlo, hai detto sì",
+  "ja": "使い続けると同意したことになります",
+  "pt": "Continuar usando é dizer sim",
+  "zh": "继续使用就等于同意"
  },
  "Keep what's around them (sofa, blanket, room)": {
   "de": "Umgebung behalten (Sofa, Decke, Raum)",
@@ -29719,6 +29929,16 @@
   "pt": "Feito com suas palavras — toque numa celebração abaixo para trocar.",
   "zh": "根据你的文字生成——点下方的节日即可切换。"
  },
+ "Made into an MP4 on your phone so it plays everywhere. The original file is unchanged.": {
+  "de": "Auf deinem Handy in ein MP4 umgewandelt, damit es überall läuft. Die Originaldatei bleibt unverändert.",
+  "es": "Convertido en MP4 en tu teléfono para que se reproduzca en todas partes. El archivo original no cambia.",
+  "fr": "Converti en MP4 sur ton téléphone pour être lu partout. Le fichier d'origine n'est pas modifié.",
+  "hi": "आपके फ़ोन पर MP4 बनाया गया ताकि यह हर जगह चले। मूल फ़ाइल नहीं बदली।",
+  "it": "Convertito in MP4 sul telefono, così si riproduce ovunque. Il file originale non cambia.",
+  "ja": "どこでも再生できるよう、スマホ内でMP4に変換しました。元のファイルはそのままです。",
+  "pt": "Convertido em MP4 no seu celular para tocar em qualquer lugar. O arquivo original não muda.",
+  "zh": "已在手机上转换为 MP4，随处都能播放。原文件保持不变。"
+ },
  "Made on the phone. A Wi-Fi code lets guests join by scanning — the password never leaves the picture.": {
   "de": "Auf dem Handy erstellt. Ein WLAN-Code lässt Gäste per Scan beitreten — das Passwort verlässt das Bild nie.",
   "es": "Hecho en el teléfono. Un código Wi-Fi permite que los invitados se conecten escaneando — la contraseña nunca sale de la imagen.",
@@ -31918,6 +32138,16 @@
   "ja": "メッセージ保護",
   "pt": "Escudo de mensagens",
   "zh": "消息盾"
+ },
+ "Message preview": {
+  "de": "Nachrichtenvorschau",
+  "es": "Vista previa del mensaje",
+  "fr": "Aperçu du message",
+  "hi": "संदेश का पूर्वावलोकन",
+  "it": "Anteprima del messaggio",
+  "ja": "メッセージのプレビュー",
+  "pt": "Prévia da mensagem",
+  "zh": "消息预览"
  },
  "Met": {
   "de": "Erledigt",
@@ -34909,6 +35139,16 @@
   "pt": "Nenhum vídeo recebido ou baixado encontrado.",
   "zh": "未找到收到或下载的视频。"
  },
+ "No refunds": {
+  "de": "Keine Erstattung",
+  "es": "Sin reembolsos",
+  "fr": "Pas de remboursement",
+  "hi": "कोई रिफ़ंड नहीं",
+  "it": "Nessun rimborso",
+  "ja": "返金なし",
+  "pt": "Sem reembolso",
+  "zh": "不退款"
+ },
  "No reminder": {
   "de": "Keine Erinnerung",
   "es": "Sin recordatorio",
@@ -35279,6 +35519,16 @@
   "pt": "Sem garantia",
   "zh": "无保修"
  },
+ "No words found in those screenshots. Try a sharper one.": {
+  "de": "Keine Wörter auf diesen Screenshots gefunden. Versuch einen schärferen.",
+  "es": "No se encontraron palabras en esas capturas. Prueba una más nítida.",
+  "fr": "Aucun mot trouvé sur ces captures. Essaie une plus nette.",
+  "hi": "इन स्क्रीनशॉट में कोई शब्द नहीं मिले। ज़्यादा साफ़ वाला आज़माएँ।",
+  "it": "Nessuna parola trovata negli screenshot. Prova con uno più nitido.",
+  "ja": "スクショに文字が見つかりません。もっと鮮明なものでお試しください。",
+  "pt": "Nenhuma palavra nas capturas. Tente uma mais nítida.",
+  "zh": "截图里没找到文字。换一张更清晰的试试。"
+ },
  "No words heard in this video, so no captions.": {
   "de": "In diesem Video wurden keine Wörter erkannt, daher keine Untertitel.",
   "es": "No se oyeron palabras en este vídeo, así que no hay subtítulos.",
@@ -35619,6 +35869,16 @@
   "pt": "Não está bem — uma camada a mais que o normal.",
   "zh": "身体不舒服——比平时多穿一层。"
  },
+ "Not legal advice. Explained by Tenzy.": {
+  "de": "Keine Rechtsberatung. Erklärt von Tenzy.",
+  "es": "No es asesoramiento legal. Explicado por Tenzy.",
+  "fr": "Pas un conseil juridique. Expliqué par Tenzy.",
+  "hi": "यह कानूनी सलाह नहीं है। Tenzy द्वारा समझाया गया।",
+  "it": "Non è una consulenza legale. Spiegato da Tenzy.",
+  "ja": "法的助言ではありません。Tenzyによる解説。",
+  "pt": "Não é aconselhamento jurídico. Explicado pelo Tenzy.",
+  "zh": "非法律意见。由 Tenzy 解读。"
+ },
  "Not locked": {
   "de": "Nicht gesperrt",
   "es": "No está bloqueado",
@@ -35759,6 +36019,16 @@
   "pt": "Sem acompanhamento",
   "zh": "未跟踪"
  },
+ "Note": {
+  "de": "Notiz",
+  "es": "Nota",
+  "fr": "Note",
+  "hi": "नोट",
+  "it": "Nota",
+  "ja": "メモ",
+  "pt": "Nota",
+  "zh": "备注"
+ },
  "Note (Level 3, near the lift…)": {
   "de": "Notiz (Ebene 3, nahe dem Aufzug…)",
   "es": "Nota (Nivel 3, cerca del ascensor…)",
@@ -35808,6 +36078,16 @@
   "ja": "メモをコピーしました",
   "pt": "Nota copiada",
   "zh": "笔记已复制"
+ },
+ "Note the renewal or cancel-by date in your calendar.": {
+  "de": "Trag das Verlängerungs- oder Kündigungsdatum in deinen Kalender ein.",
+  "es": "Anota en tu calendario la fecha de renovación o de cancelación.",
+  "fr": "Note la date de renouvellement ou de résiliation dans ton agenda.",
+  "hi": "नवीनीकरण या रद्द करने की तारीख़ कैलेंडर में लिख लें।",
+  "it": "Segna nel calendario la data di rinnovo o di disdetta.",
+  "ja": "更新日や解約期限をカレンダーに入れておきましょう。",
+  "pt": "Anote no calendário a data de renovação ou de cancelamento.",
+  "zh": "把续订或取消截止日期记到日历里。"
  },
  "Notes": {
   "de": "Notizen",
@@ -35919,6 +36199,16 @@
   "pt": "Notas, segredos, fotos, vídeos e documentos — encriptados, abertos só com a sua cara ou código.",
   "zh": "笔记、密码、照片、视频和文件——已加密，只有你的面容或密码能打开。"
  },
+ "Nothing already there is changed.": {
+  "de": "Was schon da ist, bleibt unverändert.",
+  "es": "No se cambia nada de lo que ya hay.",
+  "fr": "Rien de ce qui existe n'est modifié.",
+  "hi": "जो पहले से है उसमें कुछ नहीं बदलता।",
+  "it": "Nulla di ciò che c'è già viene cambiato.",
+  "ja": "既にある情報は変更しません。",
+  "pt": "Nada do que já existe é alterado.",
+  "zh": "已有信息不会被更改。"
+ },
  "Nothing below can reach you until they're on.": {
   "de": "Nichts hiervon erreicht dich, bis sie an sind.",
   "es": "Nada de esto te llegará hasta que las actives.",
@@ -35938,6 +36228,16 @@
   "ja": "まだ何も記録されていません。端末を充電につなぎ、ナイトスタンドに置いて録音を開始し、朝に確認してください。",
   "pt": "Ainda nada captado. Liga o telemóvel à corrente, põe-no na mesa de cabeceira, começa a ouvir e volta de manhã.",
   "zh": "尚未捕捉到内容。给手机充上电，放在床头柜上，开始聆听，早上再回来查看。"
+ },
+ "Nothing changed since you last checked.": {
+  "de": "Seit deiner letzten Prüfung hat sich nichts geändert.",
+  "es": "Nada cambió desde la última vez que lo revisaste.",
+  "fr": "Rien n'a changé depuis ta dernière vérification.",
+  "hi": "पिछली बार जाँचने के बाद कुछ नहीं बदला।",
+  "it": "Nulla è cambiato dall'ultimo controllo.",
+  "ja": "前回の確認から変更はありません。",
+  "pt": "Nada mudou desde a última vez que você conferiu.",
+  "zh": "自上次检查以来没有变化。"
  },
  "Nothing close by — try Open Maps for a wider search.": {
   "de": "Nichts in der Nähe – öffne Karten für eine größere Suche.",
@@ -36829,6 +37129,16 @@
   "pt": "Capturas antigas, duplicados e rajadas aparecem aqui após uma execução.",
   "zh": "运行后，旧截图、重复照片和多余连拍会显示在这里。"
  },
+ "Old videos (DVD, WMV, Flash and more) are played with FFmpeg (ffmpeg.org), licensed under the LGPL 2.1. The exact build Tenzy uses, with its source and licences: github.com/superuser404notfound/FFmpegBuild (version 4.1.1).": {
+  "de": "Alte Videos (DVD, WMV, Flash und mehr) werden mit FFmpeg (ffmpeg.org) abgespielt, lizenziert unter der LGPL 2.1. Die genaue von Tenzy genutzte Version mit Quellcode und Lizenzen: github.com/superuser404notfound/FFmpegBuild (Version 4.1.1).",
+  "es": "Los vídeos antiguos (DVD, WMV, Flash y más) se reproducen con FFmpeg (ffmpeg.org), con licencia LGPL 2.1. La versión exacta que usa Tenzy, con su código y licencias: github.com/superuser404notfound/FFmpegBuild (versión 4.1.1).",
+  "fr": "Les anciennes vidéos (DVD, WMV, Flash et autres) sont lues avec FFmpeg (ffmpeg.org), sous licence LGPL 2.1. La version exacte utilisée par Tenzy, avec son code et ses licences : github.com/superuser404notfound/FFmpegBuild (version 4.1.1).",
+  "hi": "पुराने वीडियो (DVD, WMV, Flash आदि) FFmpeg (ffmpeg.org) से चलाए जाते हैं, जो LGPL 2.1 के तहत लाइसेंस है। Tenzy जो सटीक संस्करण उपयोग करता है, उसका सोर्स और लाइसेंस: github.com/superuser404notfound/FFmpegBuild (संस्करण 4.1.1)।",
+  "it": "I video vecchi (DVD, WMV, Flash e altri) vengono riprodotti con FFmpeg (ffmpeg.org), con licenza LGPL 2.1. La versione esatta usata da Tenzy, con sorgente e licenze: github.com/superuser404notfound/FFmpegBuild (versione 4.1.1).",
+  "ja": "古い動画（DVD、WMV、Flashなど）は、LGPL 2.1でライセンスされたFFmpeg（ffmpeg.org）で再生します。Tenzyが使う正確なビルドとソース、ライセンス：github.com/superuser404notfound/FFmpegBuild（バージョン4.1.1）。",
+  "pt": "Vídeos antigos (DVD, WMV, Flash e outros) são reproduzidos com o FFmpeg (ffmpeg.org), sob licença LGPL 2.1. A versão exata usada pelo Tenzy, com código-fonte e licenças: github.com/superuser404notfound/FFmpegBuild (versão 4.1.1).",
+  "zh": "旧视频（DVD、WMV、Flash 等）使用 FFmpeg（ffmpeg.org）播放，采用 LGPL 2.1 许可。Tenzy 使用的确切版本及其源代码和许可：github.com/superuser404notfound/FFmpegBuild（版本 4.1.1）。"
+ },
  "On": {
   "de": "Am",
   "es": "El",
@@ -37098,6 +37408,16 @@
   "ja": "基本のことを済ませると、仕事に集中しやすくなります。短めでも十分です。",
   "pt": "Com o básico feito, a cabeça fica mais leve para trabalhar. Um bloco menor ainda conta.",
   "zh": "基本的事做完，脑子更清楚地工作。时间短一点也算数。"
+ },
+ "Once you pay, you may not get money back, even if you stop using it.": {
+  "de": "Einmal bezahlt, bekommst du dein Geld evtl. nicht zurück, auch wenn du es nicht mehr nutzt.",
+  "es": "Una vez pagas, quizá no recuperes el dinero aunque dejes de usarlo.",
+  "fr": "Une fois payé, tu ne seras peut-être pas remboursé, même si tu arrêtes de l'utiliser.",
+  "hi": "एक बार भुगतान करने पर पैसा वापस नहीं मिल सकता, भले आप इस्तेमाल बंद कर दें।",
+  "it": "Una volta pagato, potresti non riavere i soldi, anche se smetti di usarlo.",
+  "ja": "一度支払うと、使うのをやめても返金されない場合があります。",
+  "pt": "Depois de pagar, você pode não ter o dinheiro de volta, mesmo parando de usar.",
+  "zh": "一旦付款，即使不再使用也可能拿不回钱。"
  },
  "One .zip for taxes, your accountant or a claim: a spreadsheet of every receipt, one of your bills and letters, and every receipt photo named by date and store.": {
   "de": "Ein .zip für Steuern, Steuerberater oder Schadensfall: eine Tabelle aller Belege, eine deiner Rechnungen und Briefe und alle Belegfotos, benannt nach Datum und Geschäft.",
@@ -38049,6 +38369,16 @@
   "pt": "Abra a porta e espalhe as roupas.",
   "zh": "打开门,把衣物摊开。"
  },
+ "Open the link in the email, then share that page to Tenzy to see what's in it.": {
+  "de": "Öffne den Link in der E-Mail und teile die Seite mit Tenzy, um zu sehen, was drinsteht.",
+  "es": "Abre el enlace del correo y comparte esa página con Tenzy para ver qué contiene.",
+  "fr": "Ouvre le lien de l'e-mail, puis partage la page avec Tenzy pour voir ce qu'elle contient.",
+  "hi": "ईमेल का लिंक खोलें, फिर वह पेज Tenzy पर शेयर करें ताकि पता चले उसमें क्या है।",
+  "it": "Apri il link nell'email, poi condividi la pagina con Tenzy per vedere cosa contiene.",
+  "ja": "メールのリンクを開き、そのページをTenzyに共有すると中身がわかります。",
+  "pt": "Abra o link do e-mail e compartilhe a página com o Tenzy para ver o que há nela.",
+  "zh": "打开邮件里的链接，再把该页面分享给 Tenzy，就能看到内容。"
+ },
  "Open the little door at the bottom front, drain the water into a tray, and clean out the pump filter (coins, hair, socks).": {
   "de": "Öffne die kleine Klappe unten vorne, lass das Wasser in eine Schale ab und reinige das Flusensieb (Münzen, Haare, Socken).",
   "es": "Abre la tapita de abajo delante, vacía el agua en una bandeja y limpia el filtro de la bomba (monedas, pelos, calcetines).",
@@ -38089,6 +38419,16 @@
   "pt": "Abrir seu diário",
   "zh": "打开你的日记"
  },
+ "Open-source credits": {
+  "de": "Open-Source-Hinweise",
+  "es": "Créditos de código abierto",
+  "fr": "Crédits open source",
+  "hi": "ओपन-सोर्स श्रेय",
+  "it": "Crediti open source",
+  "ja": "オープンソースのクレジット",
+  "pt": "Créditos de código aberto",
+  "zh": "开源致谢"
+ },
  "Opening the photo…": {
   "de": "Foto wird geöffnet …",
   "es": "Abriendo la foto…",
@@ -38098,6 +38438,16 @@
   "ja": "写真を開いています…",
   "pt": "Abrindo a foto…",
   "zh": "正在打开照片…"
+ },
+ "Opening the terms page…": {
+  "de": "Bedingungen werden geöffnet…",
+  "es": "Abriendo la página de términos…",
+  "fr": "Ouverture de la page des conditions…",
+  "hi": "शर्तों का पेज खुल रहा है…",
+  "it": "Apertura della pagina dei termini…",
+  "ja": "規約ページを開いています…",
+  "pt": "Abrindo a página dos termos…",
+  "zh": "正在打开条款页面…"
  },
  "Opening…": {
   "de": "Wird geöffnet …",
@@ -39388,6 +39738,16 @@
   "ja": "テキストを貼り付けるか、下で写真を撮影…",
   "pt": "Cola texto, ou tira uma foto abaixo…",
   "zh": "粘贴文本，或在下方拍张照片…"
+ },
+ "Paste the email or terms here": {
+  "de": "E-Mail oder Bedingungen hier einfügen",
+  "es": "Pega aquí el correo o los términos",
+  "fr": "Colle l'e-mail ou les conditions ici",
+  "hi": "ईमेल या शर्तें यहाँ पेस्ट करें",
+  "it": "Incolla qui l'email o i termini",
+  "ja": "メールや規約をここに貼り付け",
+  "pt": "Cole o e-mail ou os termos aqui",
+  "zh": "在此粘贴邮件或条款"
  },
  "Paste the page link": {
   "de": "Link der Seite einfügen",
@@ -44239,6 +44599,16 @@
   "pt": "A ler de novo com a IA do telemóvel — já podes começar a riscar.",
   "zh": "正在用手机端 AI 再读一遍以免遗漏——你现在就可以开始勾选。"
  },
+ "Reading it for you…": {
+  "de": "Wird für dich gelesen…",
+  "es": "Leyéndolo por ti…",
+  "fr": "Lecture en cours pour toi…",
+  "hi": "आपके लिए पढ़ रहा है…",
+  "it": "Lo leggo per te…",
+  "ja": "あなたの代わりに読んでいます…",
+  "pt": "Lendo para você…",
+  "zh": "正在为你阅读…"
+ },
  "Reading it…": {
   "de": "Wird gelesen…",
   "es": "Leyéndolo…",
@@ -44348,6 +44718,26 @@
   "ja": "レシートを読み取り中…",
   "pt": "Lendo o recibo…",
   "zh": "正在读取收据…"
+ },
+ "Reading the screenshots…": {
+  "de": "Screenshots werden gelesen…",
+  "es": "Leyendo las capturas…",
+  "fr": "Lecture des captures…",
+  "hi": "स्क्रीनशॉट पढ़ रहा है…",
+  "it": "Lettura degli screenshot…",
+  "ja": "スクショを読み取り中…",
+  "pt": "Lendo as capturas…",
+  "zh": "正在读取截图…"
+ },
+ "Reading the screenshot…": {
+  "de": "Screenshot wird gelesen…",
+  "es": "Leyendo la captura…",
+  "fr": "Lecture de la capture…",
+  "hi": "स्क्रीनशॉट पढ़ रहा है…",
+  "it": "Lettura dello screenshot…",
+  "ja": "スクショを読み取り中…",
+  "pt": "Lendo a captura…",
+  "zh": "正在读取截图…"
  },
  "Reading the sign…": {
   "de": "Lese das Schild …",
@@ -45597,6 +45987,16 @@
   "it": "Ricordamelo il giorno prima dei compleanni",
   "ja": "誕生日の前日に知らせる",
   "pt": "Lembrar-me na véspera dos aniversários",
+  "zh": "生日前一天提醒我"
+ },
+ "Remind me the day before their birthday": {
+  "de": "Am Tag vor dem Geburtstag erinnern",
+  "es": "Avísame el día antes de su cumpleaños",
+  "fr": "Me le rappeler la veille de son anniversaire",
+  "hi": "उनके जन्मदिन से एक दिन पहले याद दिलाएँ",
+  "it": "Ricordamelo il giorno prima del compleanno",
+  "ja": "誕生日の前日に知らせる",
+  "pt": "Lembrar um dia antes do aniversário",
   "zh": "生日前一天提醒我"
  },
  "Remind me this afternoon": {
@@ -47509,6 +47909,16 @@
   "pt": "Salvar como Excel (.xlsx)",
   "zh": "保存为Excel（.xlsx）"
  },
+ "Save as a new contact": {
+  "de": "Als neuen Kontakt sichern",
+  "es": "Guardar como contacto nuevo",
+  "fr": "Enregistrer comme nouveau contact",
+  "hi": "नए संपर्क के रूप में सेव करें",
+  "it": "Salva come nuovo contatto",
+  "ja": "新しい連絡先として保存",
+  "pt": "Salvar como novo contato",
+  "zh": "存为新联系人"
+ },
  "Save as audio": {
   "de": "Als Audio speichern",
   "es": "Guardar como audio",
@@ -47788,6 +48198,16 @@
   "ja": "署名済みPDFを保存または共有",
   "pt": "Salvar ou compartilhar PDF assinado",
   "zh": "保存或分享已签名的 PDF"
+ },
+ "Save or share the MP4": {
+  "de": "MP4 sichern oder teilen",
+  "es": "Guardar o compartir el MP4",
+  "fr": "Enregistrer ou partager le MP4",
+  "hi": "MP4 सेव या शेयर करें",
+  "it": "Salva o condividi l'MP4",
+  "ja": "MP4を保存・共有",
+  "pt": "Salvar ou compartilhar o MP4",
+  "zh": "保存或分享 MP4"
  },
  "Save or share the PDF": {
   "de": "PDF sichern oder teilen",
@@ -48069,6 +48489,16 @@
   "pt": "Guardar numa nuvem",
   "zh": "保存到云盘"
  },
+ "Save to their contact": {
+  "de": "In ihrem Kontakt sichern",
+  "es": "Guardar en su contacto",
+  "fr": "Enregistrer dans son contact",
+  "hi": "उनके संपर्क में सेव करें",
+  "it": "Salva nel suo contatto",
+  "ja": "その人の連絡先に保存",
+  "pt": "Salvar no contato dela",
+  "zh": "保存到其联系人"
+ },
  "Save transcript": {
   "de": "Transkript speichern",
   "es": "Guardar transcripción",
@@ -48238,6 +48668,16 @@
   "ja": "保存・転送されたもの（この端末で撮影していない）",
   "pt": "Salvo ou encaminhado — não gravado neste telefone",
   "zh": "保存或转发的——不是本机拍的"
+ },
+ "Saved to Contacts": {
+  "de": "In Kontakten gesichert",
+  "es": "Guardado en Contactos",
+  "fr": "Enregistré dans Contacts",
+  "hi": "संपर्कों में सेव हुआ",
+  "it": "Salvato in Contatti",
+  "ja": "連絡先に保存しました",
+  "pt": "Salvo nos Contatos",
+  "zh": "已保存到通讯录"
  },
  "Saved to Files": {
   "de": "In Dateien gesichert",
@@ -48678,6 +49118,16 @@
   "ja": "ひとこと添えて…",
   "pt": "Diga algo sobre ele…",
   "zh": "说点什么…"
+ },
+ "Say thanks": {
+  "de": "Danke sagen",
+  "es": "Dar las gracias",
+  "fr": "Dire merci",
+  "hi": "धन्यवाद कहें",
+  "it": "Ringrazia",
+  "ja": "お礼を送る",
+  "pt": "Agradecer",
+  "zh": "道声谢"
  },
  "Say what and when — it reminds you, and can open the tool you need.": {
   "de": "Sag, was und wann – es erinnert dich und kann das passende Tool öffnen.",
@@ -49769,6 +50219,16 @@
   "pt": "Ver pendentes",
   "zh": "查看未付"
  },
+ "See what it is, what you're agreeing to, and what it means for you.": {
+  "de": "Sieh, was es ist, wozu du zustimmst und was es für dich bedeutet.",
+  "es": "Mira qué es, qué aceptas y qué significa para ti.",
+  "fr": "Vois ce que c'est, ce que tu acceptes et ce que ça change pour toi.",
+  "hi": "देखें यह क्या है, आप किस बात पर सहमत हो रहे हैं, और आपके लिए इसका क्या मतलब है।",
+  "it": "Scopri cos'è, cosa accetti e cosa significa per te.",
+  "ja": "何なのか、何に同意するのか、あなたにどう影響するかがわかります。",
+  "pt": "Veja o que é, com o que você concorda e o que isso significa para você.",
+  "zh": "看看它是什么、你在同意什么、对你意味着什么。"
+ },
  "See what it means and how urgent it is.": {
   "de": "Sieh, was es bedeutet und wie dringend es ist.",
   "es": "Mira qué significa y qué tan urgente es.",
@@ -49878,6 +50338,16 @@
   "ja": "送信",
   "pt": "Enviar",
   "zh": "发送"
+ },
+ "Send a link. They fill in only what they're happy to share and send it back. Tap their reply and Tenzy saves the contact and the birthday reminder.": {
+  "de": "Schick einen Link. Sie füllen nur aus, was sie teilen möchten, und schicken ihn zurück. Tipp auf ihre Antwort und Tenzy sichert Kontakt und Geburtstagserinnerung.",
+  "es": "Envía un enlace. Rellenan solo lo que quieran compartir y te lo devuelven. Toca su respuesta y Tenzy guarda el contacto y el aviso de cumpleaños.",
+  "fr": "Envoie un lien. Ils remplissent seulement ce qu'ils veulent partager et le renvoient. Touche leur réponse et Tenzy enregistre le contact et le rappel d'anniversaire.",
+  "hi": "एक लिंक भेजें। वे सिर्फ़ वही भरेंगे जो शेयर करना चाहें और वापस भेजेंगे। उनके जवाब पर टैप करें, Tenzy संपर्क और जन्मदिन का रिमाइंडर सेव कर देगा।",
+  "it": "Invia un link. Compilano solo ciò che vogliono condividere e te lo rimandano. Tocca la risposta e Tenzy salva il contatto e il promemoria del compleanno.",
+  "ja": "リンクを送ると、相手は共有したい項目だけ入力して返信します。返信をタップすると、Tenzyが連絡先と誕生日リマインダーを保存します。",
+  "pt": "Envie um link. A pessoa preenche só o que quiser compartilhar e devolve. Toque na resposta e o Tenzy salva o contato e o lembrete de aniversário.",
+  "zh": "发送一个链接。对方只填愿意分享的内容并发回。点开回复，Tenzy 就会保存联系人和生日提醒。"
  },
  "Send a test alert": {
   "de": "Testhinweis senden",
@@ -50238,6 +50708,16 @@
   "ja": "服薬通知を今すぐ、数秒後に再通知を、本番と同じ形で送ります。",
   "pt": "Envia agora um alerta de dose e, segundos depois, o de acompanhamento, exatamente como vão chegar.",
   "zh": "现在发一条用药提醒，几秒后再发后续提醒，和正式的一模一样。"
+ },
+ "Sensitive details are collected": {
+  "de": "Sensible Daten werden erfasst",
+  "es": "Se recogen datos sensibles",
+  "fr": "Des données sensibles sont collectées",
+  "hi": "संवेदनशील जानकारी ली जाती है",
+  "it": "Vengono raccolti dati sensibili",
+  "ja": "センシティブな情報が収集されます",
+  "pt": "Dados sensíveis são coletados",
+  "zh": "会收集敏感信息"
  },
  "Sent — check the top of the screen": {
   "de": "Gesendet – schau oben auf den Bildschirm",
@@ -51009,6 +51489,16 @@
   "pt": "Compartilhar o backup",
   "zh": "分享备份"
  },
+ "Share the email or page to Tenzy, paste it, pick a screenshot, or give the link.": {
+  "de": "Teile die E-Mail oder Seite mit Tenzy, füge sie ein, wähle einen Screenshot oder gib den Link an.",
+  "es": "Comparte el correo o la página con Tenzy, pégalo, elige una captura o pon el enlace.",
+  "fr": "Partage l'e-mail ou la page avec Tenzy, colle-le, choisis une capture ou donne le lien.",
+  "hi": "ईमेल या पेज Tenzy पर शेयर करें, पेस्ट करें, स्क्रीनशॉट चुनें या लिंक दें।",
+  "it": "Condividi l'email o la pagina con Tenzy, incollala, scegli uno screenshot o inserisci il link.",
+  "ja": "メールやページをTenzyに共有、貼り付け、スクショ選択、またはリンクを入力。",
+  "pt": "Compartilhe o e-mail ou a página com o Tenzy, cole, escolha uma captura ou informe o link.",
+  "zh": "把邮件或页面分享给 Tenzy，粘贴、选截图或填链接都行。"
+ },
  "Share the file": {
   "de": "Datei teilen",
   "es": "Compartir el archivo",
@@ -51098,6 +51588,16 @@
   "ja": "このチェック結果を誰かと共有",
   "pt": "Partilhar esta verificação com alguém",
   "zh": "与他人分享此检查结果"
+ },
+ "Share this summary": {
+  "de": "Zusammenfassung teilen",
+  "es": "Compartir este resumen",
+  "fr": "Partager ce résumé",
+  "hi": "यह सारांश शेयर करें",
+  "it": "Condividi questo riepilogo",
+  "ja": "この要約を共有",
+  "pt": "Compartilhar este resumo",
+  "zh": "分享这份摘要"
  },
  "Share transcript": {
   "de": "Transkript teilen",
@@ -53369,6 +53869,16 @@
   "pt": "Nenhum programa corrige isto:",
   "zh": "软件无法修复："
  },
+ "Some actions cost money. Check which ones apply to how you use it.": {
+  "de": "Manche Aktionen kosten Geld. Prüf, welche auf deine Nutzung zutreffen.",
+  "es": "Algunas acciones cuestan dinero. Revisa cuáles se aplican a tu uso.",
+  "fr": "Certaines actions coûtent de l'argent. Vérifie lesquelles te concernent.",
+  "hi": "कुछ कामों पर पैसे लगते हैं। देखें आपके इस्तेमाल पर कौन से लागू हैं।",
+  "it": "Alcune azioni costano. Controlla quali valgono per come lo usi.",
+  "ja": "一部の操作は有料です。自分の使い方に当てはまるか確認を。",
+  "pt": "Algumas ações custam dinheiro. Veja quais se aplicam ao seu uso.",
+  "zh": "有些操作要收费。看看哪些和你的使用方式有关。"
+ },
  "Some couldn't be put back. The card is still here — try again.": {
   "de": "Einige konnten nicht wiederhergestellt werden. Die Karte ist noch da – versuche es erneut.",
   "es": "Algunos no se pudieron restaurar. La tarjeta sigue aquí: inténtalo de nuevo.",
@@ -53418,6 +53928,16 @@
   "ja": "一部の写真を開けませんでした。",
   "pt": "Algumas fotos não puderam ser abertas.",
   "zh": "部分照片无法打开。"
+ },
+ "Someone": {
+  "de": "Jemand",
+  "es": "Alguien",
+  "fr": "Quelqu'un",
+  "hi": "कोई",
+  "it": "Qualcuno",
+  "ja": "誰か",
+  "pt": "Alguém",
+  "zh": "某人"
  },
  "Someone is hurt": {
   "de": "Jemand ist verletzt",
@@ -54748,6 +55268,16 @@
   "ja": "カメラを起動中…または下で写真を選択",
   "pt": "Iniciando a câmera… ou escolha uma foto abaixo",
   "zh": "正在启动相机……或在下方选择照片"
+ },
+ "Starting…": {
+  "de": "Startet…",
+  "es": "Empezando…",
+  "fr": "Démarrage…",
+  "hi": "शुरू हो रहा है…",
+  "it": "Avvio…",
+  "ja": "開始中…",
+  "pt": "Iniciando…",
+  "zh": "正在开始…"
  },
  "State / county": {
   "de": "Bundesland / Region",
@@ -58029,6 +58559,16 @@
   "pt": "Avise quando…",
   "zh": "在以下情况提醒我…"
  },
+ "Tell us you need it and we'll move it up the list. You can still save it or send it on with Share or save below.": {
+  "de": "Sag uns, dass du es brauchst, und wir ziehen es vor. Du kannst die Datei trotzdem unten mit „Teilen oder sichern“ speichern oder weitergeben.",
+  "es": "Dinos que lo necesitas y lo adelantaremos. Aún puedes guardarlo o enviarlo con Compartir o guardar, abajo.",
+  "fr": "Dis-nous que tu en as besoin et nous le ferons passer en priorité. Tu peux quand même l'enregistrer ou l'envoyer avec Partager ou enregistrer, ci-dessous.",
+  "hi": "हमें बताएँ कि आपको इसकी ज़रूरत है, हम इसे प्राथमिकता देंगे। आप फिर भी नीचे शेयर या सेव से इसे सेव कर सकते हैं या भेज सकते हैं।",
+  "it": "Dicci che ti serve e lo metteremo in cima alla lista. Puoi comunque salvarlo o inviarlo con Condividi o salva qui sotto.",
+  "ja": "必要だと教えていただければ優先して対応します。下の「共有または保存」で、保存や送信は今でもできます。",
+  "pt": "Diga que você precisa e vamos colocar na frente da fila. Você ainda pode salvar ou enviar com Compartilhar ou salvar, abaixo.",
+  "zh": "告诉我们你需要它，我们会优先处理。你仍然可以用下方的“分享或保存”来保存或发送它。"
+ },
  "Tells you to keep it secret": {
   "de": "Sagt dir, es geheim zu halten",
   "es": "Te pide que lo mantengas en secreto",
@@ -58479,6 +59019,16 @@
   "pt": "O Tenzy precisa do Reconhecimento de Fala para escrever os memorandos — permita em Ajustes › Apps › Tenzy. Funciona no seu celular.",
   "zh": "Tenzy 需要“语音识别”才能写笔记——请在 设置 › App › Tenzy 中允许。它在手机上运行。"
  },
+ "Tenzy needs access to Contacts to save this. Allow it in Settings › Tenzy › Contacts.": {
+  "de": "Tenzy braucht Zugriff auf Kontakte, um das zu sichern. Erlaube es unter Einstellungen › Tenzy › Kontakte.",
+  "es": "Tenzy necesita acceso a Contactos para guardarlo. Permítelo en Ajustes › Tenzy › Contactos.",
+  "fr": "Tenzy a besoin d'accéder aux Contacts pour l'enregistrer. Autorise-le dans Réglages › Tenzy › Contacts.",
+  "hi": "इसे सेव करने के लिए Tenzy को संपर्कों की अनुमति चाहिए। सेटिंग्स › Tenzy › संपर्क में अनुमति दें।",
+  "it": "Tenzy ha bisogno dell'accesso ai Contatti per salvarlo. Consentilo in Impostazioni › Tenzy › Contatti.",
+  "ja": "保存するには連絡先へのアクセスが必要です。設定 › Tenzy › 連絡先 で許可してください。",
+  "pt": "O Tenzy precisa de acesso aos Contatos para salvar. Permita em Ajustes › Tenzy › Contatos.",
+  "zh": "Tenzy 需要通讯录权限才能保存。请在设置 › Tenzy › 通讯录中允许。"
+ },
  "Tenzy needs access to your Photos to find and shrink them.": {
   "de": "Tenzy braucht Zugriff auf deine Fotos, um sie zu finden und zu verkleinern.",
   "es": "Tenzy necesita acceso a tus Fotos para encontrarlas y reducirlas.",
@@ -58699,6 +59249,26 @@
   "pt": "Tenzy · Sons para dormir",
   "zh": "Tenzy · 助眠声音"
  },
+ "Terms from a company. Here are the parts that matter most, in plain words.": {
+  "de": "Bedingungen eines Unternehmens. Hier sind die wichtigsten Teile in einfachen Worten.",
+  "es": "Términos de una empresa. Aquí están las partes más importantes, en palabras sencillas.",
+  "fr": "Conditions d'une entreprise. Voici les parties qui comptent le plus, en termes simples.",
+  "hi": "एक कंपनी की शर्तें। सबसे ज़रूरी हिस्से आसान शब्दों में यहाँ हैं।",
+  "it": "Termini di un'azienda. Ecco le parti più importanti, in parole semplici.",
+  "ja": "会社の規約です。大事な部分をかんたんにまとめました。",
+  "pt": "Termos de uma empresa. Aqui estão as partes mais importantes, em palavras simples.",
+  "zh": "一家公司的条款。最重要的部分用大白话列在这里。"
+ },
+ "Terms from a company. Tenzy didn't find any of the clauses people most often regret, but read anything about money closely.": {
+  "de": "Bedingungen eines Unternehmens. Tenzy fand keine der Klauseln, die man oft bereut, aber lies alles zu Geld genau.",
+  "es": "Términos de una empresa. Tenzy no encontró las cláusulas de las que más se arrepiente la gente, pero lee con atención lo que trate de dinero.",
+  "fr": "Conditions d'une entreprise. Tenzy n'a trouvé aucune des clauses qu'on regrette le plus, mais lis bien tout ce qui touche à l'argent.",
+  "hi": "एक कंपनी की शर्तें। Tenzy को वे शर्तें नहीं मिलीं जिन पर लोग अक्सर पछताते हैं, फिर भी पैसे से जुड़ी बातें ध्यान से पढ़ें।",
+  "it": "Termini di un'azienda. Tenzy non ha trovato le clausole di cui ci si pente di più, ma leggi bene tutto ciò che riguarda i soldi.",
+  "ja": "会社の規約です。後悔しがちな条項は見つかりませんでしたが、お金に関する部分はよく読んでください。",
+  "pt": "Termos de uma empresa. O Tenzy não achou as cláusulas de que as pessoas mais se arrependem, mas leia com atenção o que fala de dinheiro.",
+  "zh": "一家公司的条款。Tenzy 没发现人们最常后悔的条款，但涉及钱的部分请仔细看。"
+ },
  "Terms in this text": {
   "de": "Begriffe in diesem Text",
   "es": "Términos en este texto",
@@ -58718,6 +59288,26 @@
   "ja": "利用規約",
   "pt": "Termos de uso",
   "zh": "使用条款"
+ },
+ "Terms, policies and update emails in plain words": {
+  "de": "Bedingungen, Richtlinien und Update-Mails einfach erklärt",
+  "es": "Términos, políticas y correos de cambios, en palabras sencillas",
+  "fr": "Conditions, politiques et e-mails de mise à jour, en clair",
+  "hi": "शर्तें, नीतियाँ और अपडेट ईमेल आसान शब्दों में",
+  "it": "Termini, policy ed email di aggiornamento in parole semplici",
+  "ja": "規約・ポリシー・更新メールをかんたんに",
+  "pt": "Termos, políticas e e-mails de atualização em palavras simples",
+  "zh": "条款、政策和更新邮件，用大白话讲"
+ },
+ "Terms, privacy policies and update emails, in plain words": {
+  "de": "Bedingungen, Datenschutz und Update-Mails, einfach erklärt",
+  "es": "Términos, políticas de privacidad y correos de cambios, en palabras sencillas",
+  "fr": "Conditions, politiques de confidentialité et e-mails de mise à jour, en clair",
+  "hi": "शर्तें, प्राइवेसी नीतियाँ और अपडेट ईमेल, आसान शब्दों में",
+  "it": "Termini, privacy e email di aggiornamento, in parole semplici",
+  "ja": "規約・プライバシーポリシー・更新メールをかんたんに",
+  "pt": "Termos, políticas de privacidade e e-mails de atualização, em palavras simples",
+  "zh": "条款、隐私政策和更新邮件，用大白话讲"
  },
  "Test": {
   "de": "Test",
@@ -59368,6 +59958,16 @@
   "ja": "ありがとう！",
   "pt": "Obrigado!",
   "zh": "谢谢！"
+ },
+ "Thanks for trying this file in Tenzy. iPhone can't play this kind of video yet, so Tenzy can't show it today. We're working on it.": {
+  "de": "Danke, dass du diese Datei in Tenzy ausprobierst. Das iPhone kann diese Art Video noch nicht abspielen, daher kann Tenzy sie heute nicht zeigen. Wir arbeiten daran.",
+  "es": "Gracias por probar este archivo en Tenzy. El iPhone aún no puede reproducir este tipo de vídeo, así que Tenzy no puede mostrarlo hoy. Estamos trabajando en ello.",
+  "fr": "Merci d'essayer ce fichier dans Tenzy. L'iPhone ne sait pas encore lire ce type de vidéo, donc Tenzy ne peut pas l'afficher aujourd'hui. Nous y travaillons.",
+  "hi": "इस फ़ाइल को Tenzy में आज़माने के लिए धन्यवाद। iPhone अभी इस तरह का वीडियो नहीं चला सकता, इसलिए Tenzy आज इसे नहीं दिखा सकता। हम इस पर काम कर रहे हैं।",
+  "it": "Grazie per aver provato questo file in Tenzy. L'iPhone non riesce ancora a riprodurre questo tipo di video, quindi oggi Tenzy non può mostrarlo. Ci stiamo lavorando.",
+  "ja": "Tenzyでこのファイルを試していただきありがとうございます。iPhoneはまだこの種類の動画を再生できないため、今日はTenzyで表示できません。現在対応を進めています。",
+  "pt": "Obrigado por testar este arquivo no Tenzy. O iPhone ainda não reproduz este tipo de vídeo, então o Tenzy não consegue mostrá-lo hoje. Estamos trabalhando nisso.",
+  "zh": "感谢你在 Tenzy 中尝试这个文件。iPhone 暂时无法播放这类视频，所以 Tenzy 今天还不能显示它。我们正在努力支持。"
  },
  "Thanksgiving": {
   "de": "Thanksgiving",
@@ -61329,6 +61929,16 @@
   "pt": "O zip não passou na verificação — tente de novo.",
   "zh": "zip校验未通过——请重试。"
  },
+ "Their details travel only inside the link they send you. Nothing is uploaded or kept online.": {
+  "de": "Ihre Daten reisen nur im Link, den sie dir schicken. Nichts wird hochgeladen oder online gespeichert.",
+  "es": "Sus datos viajan solo dentro del enlace que te envían. No se sube ni se guarda nada en internet.",
+  "fr": "Leurs coordonnées voyagent seulement dans le lien qu'ils t'envoient. Rien n'est envoyé ni conservé en ligne.",
+  "hi": "उनकी जानकारी सिर्फ़ उस लिंक में जाती है जो वे आपको भेजते हैं। कुछ भी अपलोड या ऑनलाइन नहीं रखा जाता।",
+  "it": "I loro dati viaggiano solo nel link che ti mandano. Nulla viene caricato o conservato online.",
+  "ja": "相手の情報は送られてくるリンクの中だけにあり、アップロードもオンライン保存もされません。",
+  "pt": "Os dados viajam só dentro do link que a pessoa te envia. Nada é enviado nem guardado online.",
+  "zh": "对方的信息只在发给你的链接里，不会上传或存到网上。"
+ },
  "Their mobile number": {
   "de": "Handynummer",
   "es": "Su móvil",
@@ -61348,6 +61958,16 @@
   "ja": "名前",
   "pt": "O nome",
   "zh": "姓名"
+ },
+ "Their name (optional)": {
+  "de": "Ihr Name (optional)",
+  "es": "Su nombre (opcional)",
+  "fr": "Son nom (facultatif)",
+  "hi": "उनका नाम (वैकल्पिक)",
+  "it": "Il suo nome (facoltativo)",
+  "ja": "相手の名前（任意）",
+  "pt": "Nome da pessoa (opcional)",
+  "zh": "对方姓名（可选）"
  },
  "Theme": {
   "de": "Design",
@@ -61429,6 +62049,26 @@
   "pt": "Depois: o app abre com o vídeo pronto — você adiciona uma legenda e toca em Publicar.",
   "zh": "然后：应用打开，视频已就绪——加上文案点发布即可。"
  },
+ "There are fees": {
+  "de": "Es gibt Gebühren",
+  "es": "Hay comisiones",
+  "fr": "Il y a des frais",
+  "hi": "शुल्क हैं",
+  "it": "Ci sono commissioni",
+  "ja": "手数料があります",
+  "pt": "Há taxas",
+  "zh": "有费用"
+ },
+ "There are rules on interest or minimum payments. The numbers matter if you carry a balance.": {
+  "de": "Es gibt Regeln zu Zinsen oder Mindestzahlungen. Die Zahlen zählen, wenn du einen Saldo hast.",
+  "es": "Hay reglas sobre intereses o pagos mínimos. Las cifras importan si dejas saldo pendiente.",
+  "fr": "Il y a des règles sur les intérêts ou paiements minimum. Les chiffres comptent si tu gardes un solde.",
+  "hi": "ब्याज या न्यूनतम भुगतान के नियम हैं। बकाया रखने पर ये आँकड़े मायने रखते हैं।",
+  "it": "Ci sono regole su interessi o pagamenti minimi. I numeri contano se hai un saldo aperto.",
+  "ja": "利息や最低支払額のルールがあります。残高を持ち越すなら数字が重要です。",
+  "pt": "Há regras de juros ou pagamento mínimo. Os números importam se você deixa saldo.",
+  "zh": "有关于利息或最低还款的规定。如果你有欠款，这些数字很重要。"
+ },
  "There is nothing copied to paste. Copy some text, a link or a picture first.": {
   "de": "Es ist nichts zum Einfügen kopiert. Kopiere zuerst Text, einen Link oder ein Bild.",
   "es": "No hay nada copiado para pegar. Copia antes un texto, un enlace o una imagen.",
@@ -61468,6 +62108,16 @@
   "ja": "覚えておく日付がある",
   "pt": "Há uma data a lembrar",
   "zh": "有需要记住的日期"
+ },
+ "There's a way to opt out": {
+  "de": "Du kannst widersprechen",
+  "es": "Hay una forma de excluirte",
+  "fr": "Il existe un moyen de refuser",
+  "hi": "बाहर निकलने का तरीका है",
+  "it": "C'è un modo per rinunciare",
+  "ja": "オプトアウトの方法があります",
+  "pt": "Há como recusar",
+  "zh": "有退出的方法"
  },
  "There's no phone number or email laid out like a card. Here's what it says — copy it, or try a clearer photo of the card.": {
   "de": "Keine Telefonnummer oder E-Mail wie auf einer Karte. Hier steht, was drauf ist – kopieren oder ein klareres Foto versuchen.",
@@ -61549,6 +62199,16 @@
   "pt": "Precisam de mais do que alguns passos, por isso o Tenzy tem uma ferramenta completa para cada uma.",
   "zh": "这些需要不止几个步骤，所以 Tenzy 为每项都准备了完整工具。"
  },
+ "These terms aren't fixed. They can update them, usually with notice like this email.": {
+  "de": "Diese Bedingungen sind nicht fest. Sie können sie ändern, meist mit einer Mitteilung wie dieser.",
+  "es": "Estos términos no son fijos. Pueden cambiarlos, normalmente avisando como en este correo.",
+  "fr": "Ces conditions ne sont pas figées. Ils peuvent les modifier, en général avec un avis comme cet e-mail.",
+  "hi": "ये शर्तें तय नहीं हैं। वे इन्हें बदल सकते हैं, अक्सर इसी तरह के ईमेल से बताकर।",
+  "it": "Questi termini non sono fissi. Possono cambiarli, di solito avvisando come in questa email.",
+  "ja": "この規約は固定ではありません。このメールのような通知で変更されることがあります。",
+  "pt": "Estes termos não são fixos. Eles podem mudá-los, geralmente avisando como neste e-mail.",
+  "zh": "这些条款不是固定的，他们可以修改，通常会像这封邮件一样通知。"
+ },
  "They all look the same": {
   "de": "Alle sehen gleich aus",
   "es": "Todos se ven iguales",
@@ -61578,6 +62238,66 @@
   "ja": "これらはこの端末から削除されます。すでに保存・送信したものには影響しません。",
   "pt": "São removidos deste telemóvel. O que já guardaste ou enviaste não é tocado.",
   "zh": "它们会从本机移除。你已保存或已发送的内容不受影响。"
+ },
+ "They can change the rules later": {
+  "de": "Sie können die Regeln später ändern",
+  "es": "Pueden cambiar las reglas más adelante",
+  "fr": "Ils peuvent changer les règles plus tard",
+  "hi": "वे बाद में नियम बदल सकते हैं",
+  "it": "Possono cambiare le regole in seguito",
+  "ja": "後からルールを変えられます",
+  "pt": "Eles podem mudar as regras depois",
+  "zh": "他们以后可以改规则"
+ },
+ "They can close your account at any time": {
+  "de": "Sie können dein Konto jederzeit schließen",
+  "es": "Pueden cerrar tu cuenta en cualquier momento",
+  "fr": "Ils peuvent fermer ton compte à tout moment",
+  "hi": "वे कभी भी आपका खाता बंद कर सकते हैं",
+  "it": "Possono chiudere il tuo account in qualsiasi momento",
+  "ja": "いつでもアカウントを停止できます",
+  "pt": "Eles podem fechar sua conta a qualquer momento",
+  "zh": "他们可以随时关闭你的账户"
+ },
+ "They can shut your account, sometimes without warning. Keep your own copies of anything important.": {
+  "de": "Sie können dein Konto sperren, manchmal ohne Vorwarnung. Bewahr Kopien von Wichtigem selbst auf.",
+  "es": "Pueden cerrar tu cuenta, a veces sin aviso. Guarda tus propias copias de lo importante.",
+  "fr": "Ils peuvent fermer ton compte, parfois sans prévenir. Garde tes propres copies de ce qui compte.",
+  "hi": "वे कभी-कभी बिना चेतावनी खाता बंद कर सकते हैं। ज़रूरी चीज़ों की अपनी कॉपी रखें।",
+  "it": "Possono chiudere l'account, a volte senza preavviso. Tieni copie tue delle cose importanti.",
+  "ja": "予告なくアカウントを停止されることも。大事なものは自分でも保存を。",
+  "pt": "Podem encerrar sua conta, às vezes sem aviso. Guarde cópias do que for importante.",
+  "zh": "他们可能不提前通知就封号。重要的东西请自己留备份。"
+ },
+ "They can use what you post": {
+  "de": "Sie dürfen nutzen, was du postest",
+  "es": "Pueden usar lo que publicas",
+  "fr": "Ils peuvent utiliser ce que tu publies",
+  "hi": "आप जो पोस्ट करते हैं, वे उसका इस्तेमाल कर सकते हैं",
+  "it": "Possono usare ciò che pubblichi",
+  "ja": "投稿した内容を使われます",
+  "pt": "Eles podem usar o que você posta",
+  "zh": "他们可以使用你发布的内容"
+ },
+ "They collect very personal details like your face, fingerprint, exact location or health. Check what you can switch off.": {
+  "de": "Sie erfassen sehr persönliche Daten wie Gesicht, Fingerabdruck, genauen Standort oder Gesundheit. Prüf, was du abschalten kannst.",
+  "es": "Recogen datos muy personales como tu cara, huella, ubicación exacta o salud. Revisa qué puedes desactivar.",
+  "fr": "Ils collectent des données très personnelles comme ton visage, ton empreinte, ta position exacte ou ta santé. Vérifie ce que tu peux désactiver.",
+  "hi": "वे चेहरा, उँगलियों के निशान, सटीक लोकेशन या सेहत जैसी बहुत निजी जानकारी लेते हैं। देखें क्या बंद कर सकते हैं।",
+  "it": "Raccolgono dati molto personali come volto, impronta, posizione esatta o salute. Controlla cosa puoi disattivare.",
+  "ja": "顔、指紋、正確な位置、健康などとても個人的な情報を集めます。オフにできる項目を確認を。",
+  "pt": "Coletam dados muito pessoais como rosto, digital, localização exata ou saúde. Veja o que dá para desligar.",
+  "zh": "他们会收集人脸、指纹、精确位置或健康等非常私人的信息。看看哪些可以关闭。"
+ },
+ "They fill in what they like; Tenzy saves it and reminds you.": {
+  "de": "Sie füllen aus, was sie mögen; Tenzy sichert es und erinnert dich.",
+  "es": "Rellenan lo que quieran; Tenzy lo guarda y te avisa.",
+  "fr": "Ils remplissent ce qu'ils veulent ; Tenzy enregistre et te le rappelle.",
+  "hi": "वे जो चाहें भरें; Tenzy सेव करके याद दिलाता है।",
+  "it": "Compilano ciò che vogliono; Tenzy salva e te lo ricorda.",
+  "ja": "相手は好きな項目だけ入力。Tenzyが保存してお知らせ。",
+  "pt": "Preenchem o que quiserem; o Tenzy salva e te lembra.",
+  "zh": "对方想填什么就填什么；Tenzy 保存并提醒你。"
  },
  "They have no name and no number, so there's nothing to recover — contacts don't have a Trash. Back up first if you'd like a copy.": {
   "de": "Sie haben keinen Namen und keine Nummer, also gibt es nichts zurückzuholen — Kontakte haben keinen Papierkorb. Sichere zuerst, wenn du eine Kopie möchtest.",
@@ -61618,6 +62338,16 @@
   "ja": "メニューのページのようです。自分の言語で読みましょう",
   "pt": "Parecem páginas de um cardápio — leia no seu idioma",
   "zh": "看起来是菜单的几页——用你的语言来看"
+ },
+ "They may sell details about you to other companies. Check for a 'Do not sell my information' setting.": {
+  "de": "Sie dürfen Angaben über dich an andere Firmen verkaufen. Such nach einer Einstellung „Meine Daten nicht verkaufen“.",
+  "es": "Pueden vender tus datos a otras empresas. Busca un ajuste de «No vender mi información».",
+  "fr": "Ils peuvent vendre des informations sur toi à d'autres sociétés. Cherche un réglage « Ne pas vendre mes informations ».",
+  "hi": "वे आपकी जानकारी दूसरी कंपनियों को बेच सकते हैं। 'मेरी जानकारी न बेचें' सेटिंग देखें।",
+  "it": "Possono vendere i tuoi dati ad altre aziende. Cerca un'impostazione «Non vendere i miei dati».",
+  "ja": "あなたの情報を他社に売る場合があります。「情報を販売しない」設定を探しましょう。",
+  "pt": "Podem vender seus dados a outras empresas. Procure a opção “Não vender minhas informações”.",
+  "zh": "他们可能把你的信息卖给其他公司。找找“不出售我的信息”设置。"
  },
  "They open all ticked: send them to someone, save a spreadsheet, back up, mark, group, fix or delete them together.": {
   "de": "Sie öffnen sich alle abgehakt: an jemanden senden, als Tabelle sichern, sichern, markieren, gruppieren, korrigieren oder zusammen löschen.",
@@ -61949,6 +62679,16 @@
   "pt": "Isso não parece um cartão de visita",
   "zh": "这看起来不像名片"
  },
+ "This explains the text in everyday words. It isn't legal advice. For questions about your rights, ask a lawyer or the company.": {
+  "de": "Das erklärt den Text in Alltagssprache. Es ist keine Rechtsberatung. Bei Fragen zu deinen Rechten frag einen Anwalt oder das Unternehmen.",
+  "es": "Esto explica el texto con palabras cotidianas. No es asesoramiento legal. Si tienes dudas sobre tus derechos, consulta a un abogado o a la empresa.",
+  "fr": "Ceci explique le texte en mots de tous les jours. Ce n'est pas un conseil juridique. Pour toute question sur tes droits, demande à un avocat ou à l'entreprise.",
+  "hi": "यह टेक्स्ट को रोज़मर्रा के शब्दों में समझाता है। यह कानूनी सलाह नहीं है। अपने अधिकारों के सवाल वकील या कंपनी से पूछें।",
+  "it": "Spiega il testo con parole di tutti i giorni. Non è una consulenza legale. Per domande sui tuoi diritti, chiedi a un avvocato o all'azienda.",
+  "ja": "文章を日常の言葉で説明するものです。法的助言ではありません。権利についての質問は弁護士か会社に確認してください。",
+  "pt": "Isto explica o texto em palavras do dia a dia. Não é aconselhamento jurídico. Para dúvidas sobre seus direitos, consulte um advogado ou a empresa.",
+  "zh": "这里用日常话解释文字内容，不构成法律意见。关于你的权利，请咨询律师或该公司。"
+ },
  "This file is named like a": {
   "de": "Diese Datei heißt wie ein(e)",
   "es": "Este archivo tiene nombre de",
@@ -62228,6 +62968,16 @@
   "ja": "これは写真のメタデータを読み取ります — 上で写真を選んでください。動画の縮小は一から再エンコードします。",
   "pt": "Isto lê os metadados da foto — escolhe uma foto acima. Reduzir um vídeo recodifica-o de raiz.",
   "zh": "这会读取照片元数据 — 请在上方选择一张照片。缩小视频会将其从头重新编码。"
+ },
+ "This says whether the money you keep there is protected if the company fails. Read this part closely.": {
+  "de": "Hier steht, ob dein Geld dort geschützt ist, falls die Firma pleitegeht. Lies diesen Teil genau.",
+  "es": "Esto indica si tu dinero está protegido si la empresa quiebra. Lee esta parte con atención.",
+  "fr": "Ceci dit si l'argent que tu y gardes est protégé si l'entreprise fait faillite. Lis cette partie attentivement.",
+  "hi": "यह बताता है कि कंपनी डूबने पर वहाँ रखा आपका पैसा सुरक्षित है या नहीं। यह हिस्सा ध्यान से पढ़ें।",
+  "it": "Dice se i soldi che tieni lì sono protetti se l'azienda fallisce. Leggi bene questa parte.",
+  "ja": "会社が破綻したとき預けたお金が守られるかが書かれています。よく読んでください。",
+  "pt": "Diz se o dinheiro que você deixa lá está protegido se a empresa quebrar. Leia com atenção.",
+  "zh": "这说明公司倒闭时你存在那里的钱是否受保护。请仔细阅读。"
  },
  "This screenshot isn't on your phone anymore. The text read from it is below.": {
   "de": "Dieser Screenshot ist nicht mehr auf deinem Handy. Der daraus gelesene Text steht unten.",
@@ -62879,6 +63629,16 @@
   "pt": "Dica: congela primeiro, depois amplia — sem tremer. Amarelo sobre preto e invertido são os modos que os leitores com baixa visão acham mais fáceis.",
   "zh": "提示：先冻结再放大——免得手抖。黄底黑字和反相是低视力读者觉得最易读的显示方式。"
  },
+ "Tip: in the email, tap the link to the terms, then Share › Tenzy. That page has what you're actually agreeing to.": {
+  "de": "Tipp: Tippe in der E-Mail auf den Link zu den Bedingungen, dann Teilen › Tenzy. Auf der Seite steht, wozu du wirklich zustimmst.",
+  "es": "Consejo: en el correo, toca el enlace a los términos y luego Compartir › Tenzy. Esa página tiene lo que realmente aceptas.",
+  "fr": "Astuce : dans l'e-mail, touche le lien vers les conditions, puis Partager › Tenzy. Cette page contient ce que tu acceptes vraiment.",
+  "hi": "सुझाव: ईमेल में शर्तों के लिंक पर टैप करें, फिर शेयर › Tenzy। उस पेज पर वही है जिस पर आप असल में सहमत हो रहे हैं।",
+  "it": "Consiglio: nell'email tocca il link ai termini, poi Condividi › Tenzy. Quella pagina contiene ciò che accetti davvero.",
+  "ja": "ヒント：メールの規約リンクを開き、共有 › Tenzy。実際に同意する内容はそのページにあります。",
+  "pt": "Dica: no e-mail, toque no link dos termos e depois Compartilhar › Tenzy. Essa página tem o que você realmente aceita.",
+  "zh": "提示：在邮件里点条款链接，再点分享 › Tenzy。那个页面才是你真正同意的内容。"
+ },
  "Tip: overlap each screenshot a little with the previous one so the join is seamless.": {
   "de": "Tipp: lass jeden Screenshot etwas mit dem vorherigen überlappen, damit der Übergang nahtlos ist.",
   "es": "Consejo: solapa un poco cada captura con la anterior para que la unión sea perfecta.",
@@ -62978,6 +63738,16 @@
   "ja": "リマインダーへ",
   "pt": "Para Lembretes",
   "zh": "到提醒事项"
+ },
+ "To avoid the next charge you must cancel by a set time. Note the date.": {
+  "de": "Um die nächste Abbuchung zu vermeiden, musst du bis zu einem Termin kündigen. Merk dir das Datum.",
+  "es": "Para evitar el próximo cargo debes cancelar antes de una fecha. Anótala.",
+  "fr": "Pour éviter le prochain prélèvement, tu dois résilier avant une date. Note-la.",
+  "hi": "अगले शुल्क से बचने के लिए तय समय तक रद्द करना होगा। तारीख़ नोट करें।",
+  "it": "Per evitare il prossimo addebito devi disdire entro una data. Segnala.",
+  "ja": "次の請求を避けるには期限までに解約が必要。日付をメモしましょう。",
+  "pt": "Para evitar a próxima cobrança, cancele até uma data. Anote.",
+  "zh": "要避免下次扣款，需在规定时间前取消。记下日期。"
  },
  "To block it: open the message, tap the sender's name at the top, then Block Caller. Then delete the message.": {
   "de": "Zum Blockieren: Nachricht öffnen, oben auf den Absender tippen, dann „Anrufer blockieren“. Danach die Nachricht löschen.",
@@ -66439,6 +67209,16 @@
   "pt": "Usar este cômodo",
   "zh": "使用此房间"
  },
+ "Used for ads and tracking": {
+  "de": "Für Werbung und Tracking genutzt",
+  "es": "Se usa para anuncios y seguimiento",
+  "fr": "Utilisé pour la pub et le suivi",
+  "hi": "विज्ञापन और ट्रैकिंग में इस्तेमाल",
+  "it": "Usato per pubblicità e tracciamento",
+  "ja": "広告やトラッキングに使われます",
+  "pt": "Usado para anúncios e rastreamento",
+  "zh": "用于广告和追踪"
+ },
  "Used when the number is written without one.": {
   "de": "Wird verwendet, wenn die Nummer ohne eine geschrieben ist.",
   "es": "Se usa cuando el número se escribe sin uno.",
@@ -67158,6 +67938,16 @@
   "ja": "支払い待ち",
   "pt": "Aguardando pagamento",
   "zh": "等待付款"
+ },
+ "Waiting to hear back:": {
+  "de": "Warte auf Antwort von:",
+  "es": "Esperando respuesta de:",
+  "fr": "En attente de réponse :",
+  "hi": "जवाब का इंतज़ार:",
+  "it": "In attesa di risposta:",
+  "ja": "返信待ち：",
+  "pt": "Aguardando resposta:",
+  "zh": "等待回复："
  },
  "Walk & talk": {
   "de": "Gehen & Reden",
@@ -67909,6 +68699,16 @@
   "pt": "O quê",
   "zh": "内容"
  },
+ "What Am I Agreeing To?": {
+  "de": "Wozu stimme ich zu?",
+  "es": "¿Qué estoy aceptando?",
+  "fr": "J'accepte quoi ?",
+  "hi": "मैं किस बात पर सहमत हो रहा हूँ?",
+  "it": "Cosa sto accettando?",
+  "ja": "何に同意しているの？",
+  "pt": "Com o que estou concordando?",
+  "zh": "我在同意什么？"
+ },
  "What I'd do": {
   "de": "Was ich tun würde",
   "es": "Lo que yo haría",
@@ -68199,6 +68999,16 @@
   "pt": "O que é e receita",
   "zh": "是什么及食谱"
  },
+ "What it means for you": {
+  "de": "Was es für dich bedeutet",
+  "es": "Qué significa para ti",
+  "fr": "Ce que ça veut dire pour toi",
+  "hi": "आपके लिए इसका मतलब",
+  "it": "Cosa significa per te",
+  "ja": "あなたへの影響",
+  "pt": "O que isso significa para você",
+  "zh": "对你意味着什么"
+ },
  "What it's worth": {
   "de": "Was es wert ist",
   "es": "Cuánto vale",
@@ -68248,6 +69058,26 @@
   "ja": "できることを制限",
   "pt": "O que podem fazer com ele",
   "zh": "对方能做什么"
+ },
+ "What they owe you is limited": {
+  "de": "Ihre Haftung ist begrenzt",
+  "es": "Lo que te deben está limitado",
+  "fr": "Ce qu'ils te doivent est limité",
+  "hi": "वे आपको जितना देंगे उसकी सीमा है",
+  "it": "Ciò che ti devono è limitato",
+  "ja": "補償には上限があります",
+  "pt": "O que te devem é limitado",
+  "zh": "他们的赔偿有限"
+ },
+ "What this email says": {
+  "de": "Was diese E-Mail sagt",
+  "es": "Qué dice este correo",
+  "fr": "Ce que dit cet e-mail",
+  "hi": "यह ईमेल क्या कहता है",
+  "it": "Cosa dice questa email",
+  "ja": "このメールの内容",
+  "pt": "O que este e-mail diz",
+  "zh": "这封邮件说了什么"
  },
  "What this is": {
   "de": "Was das ist",
@@ -68369,6 +69199,16 @@
   "pt": "O que você ainda pode devolver",
   "zh": "仍可退货的物品"
  },
+ "What you do can be used to pick the ads you see. Many apps let you turn this off in privacy settings.": {
+  "de": "Was du tust, kann deine Werbung bestimmen. Viele Apps lassen das in den Datenschutzeinstellungen abschalten.",
+  "es": "Lo que haces puede usarse para elegir tus anuncios. Muchas apps permiten desactivarlo en privacidad.",
+  "fr": "Ce que tu fais peut servir à choisir tes pubs. Beaucoup d'apps permettent de le désactiver dans la confidentialité.",
+  "hi": "आप जो करते हैं उससे तय हो सकता है कि कौन से विज्ञापन दिखें। कई ऐप में इसे प्राइवेसी सेटिंग में बंद कर सकते हैं।",
+  "it": "Quello che fai può scegliere gli annunci che vedi. Molte app permettono di disattivarlo nella privacy.",
+  "ja": "行動に応じて表示する広告が選ばれます。多くのアプリでプライバシー設定からオフにできます。",
+  "pt": "O que você faz pode escolher os anúncios que vê. Muitos apps deixam desligar isso na privacidade.",
+  "zh": "你的行为可能被用来挑选你看到的广告。很多应用可在隐私设置里关闭。"
+ },
  "What you highlighted": {
   "de": "Was du markiert hast",
   "es": "Lo que resaltaste",
@@ -68419,6 +69259,16 @@
   "pt": "O que você quer",
   "zh": "你想要的"
  },
+ "What you write or upload could be used to improve their AI. Look for a setting to opt out.": {
+  "de": "Was du schreibst oder hochlädst, könnte ihre KI verbessern. Such nach einer Abmelde-Einstellung.",
+  "es": "Lo que escribes o subes podría usarse para mejorar su IA. Busca un ajuste para excluirte.",
+  "fr": "Ce que tu écris ou envoies pourrait améliorer leur IA. Cherche un réglage pour refuser.",
+  "hi": "आप जो लिखते या अपलोड करते हैं, उससे उनका AI बेहतर किया जा सकता है। बाहर निकलने की सेटिंग देखें।",
+  "it": "Ciò che scrivi o carichi potrebbe migliorare la loro IA. Cerca un'impostazione per rinunciare.",
+  "ja": "書いたりアップしたりした内容がAIの改良に使われることも。オプトアウト設定を探しましょう。",
+  "pt": "O que você escreve ou envia pode melhorar a IA deles. Procure uma opção para recusar.",
+  "zh": "你写的或上传的内容可能被用来改进他们的 AI。找找退出设置。"
+ },
  "What you'll see": {
   "de": "Das wirst du sehen",
   "es": "Lo que verás",
@@ -68428,6 +69278,16 @@
   "ja": "表示される内容",
   "pt": "O que você vai ver",
   "zh": "你会看到"
+ },
+ "What you're agreeing to": {
+  "de": "Wozu du zustimmst",
+  "es": "Lo que aceptas",
+  "fr": "Ce que tu acceptes",
+  "hi": "आप किस बात पर सहमत हो रहे हैं",
+  "it": "Cosa accetti",
+  "ja": "同意する内容",
+  "pt": "Com o que você concorda",
+  "zh": "你在同意什么"
  },
  "What — e.g. Faucet repair, Logo design": {
   "de": "Was – z. B. Wasserhahn-Reparatur, Logo-Design",
@@ -68929,6 +69789,16 @@
   "pt": "Onde ela se mexe",
   "zh": "在哪里能动起来"
  },
+ "Where it says so": {
+  "de": "Wo es steht",
+  "es": "Dónde lo dice",
+  "fr": "Où c'est écrit",
+  "hi": "यह कहाँ लिखा है",
+  "it": "Dove lo dice",
+  "ja": "該当する箇所",
+  "pt": "Onde diz isso",
+  "zh": "原文出处"
+ },
  "Where it was taken": {
   "de": "Wo es aufgenommen wurde",
   "es": "Dónde se tomó",
@@ -68989,6 +69859,16 @@
   "pt": "Onde está",
   "zh": "你的位置"
  },
+ "Whether your money is insured": {
+  "de": "Ob dein Geld abgesichert ist",
+  "es": "Si tu dinero está asegurado",
+  "fr": "Si ton argent est assuré",
+  "hi": "आपका पैसा बीमित है या नहीं",
+  "it": "Se i tuoi soldi sono assicurati",
+  "ja": "お金が保護されるか",
+  "pt": "Se seu dinheiro tem seguro",
+  "zh": "你的钱是否受保障"
+ },
  "Which joke?": {
   "de": "Welcher Gag?",
   "es": "¿Qué broma?",
@@ -69038,6 +69918,16 @@
   "ja": "どの旅券・ビザ？",
   "pt": "Qual passaporte ou visto?",
   "zh": "哪种护照或签证？"
+ },
+ "Which place's laws apply": {
+  "de": "Welches Recht gilt",
+  "es": "Qué leyes se aplican",
+  "fr": "Quelles lois s'appliquent",
+  "hi": "किस जगह का कानून लागू है",
+  "it": "Quali leggi si applicano",
+  "ja": "どこの法律が適用されるか",
+  "pt": "Quais leis se aplicam",
+  "zh": "适用哪里的法律"
  },
  "Which plants will thrive in this spot": {
   "de": "Welche Pflanzen hier gedeihen",
@@ -70339,6 +71229,16 @@
   "pt": "Ontem",
   "zh": "昨天"
  },
+ "You agree to the terms by keeping on using the service, even if you never open them.": {
+  "de": "Du stimmst den Bedingungen zu, indem du den Dienst weiter nutzt, auch wenn du sie nie öffnest.",
+  "es": "Aceptas los términos al seguir usando el servicio, aunque nunca los abras.",
+  "fr": "Tu acceptes les conditions en continuant d'utiliser le service, même sans jamais les ouvrir.",
+  "hi": "सेवा इस्तेमाल करते रहने से आप शर्तों पर सहमत हो जाते हैं, भले कभी न खोलें।",
+  "it": "Accetti i termini continuando a usare il servizio, anche se non li apri mai.",
+  "ja": "規約を開かなくても、使い続けるだけで同意したことになります。",
+  "pt": "Você aceita os termos ao continuar usando o serviço, mesmo sem nunca abri-los.",
+  "zh": "只要继续使用服务就等于同意条款，即使你从没打开看过。"
+ },
  "You can answer Good or Bad right from the notification.": {
   "de": "Du kannst direkt in der Mitteilung mit Gut oder Schlecht antworten.",
   "es": "Puedes responder Bueno o Malo desde la propia notificación.",
@@ -70348,6 +71248,26 @@
   "ja": "通知からそのまま「いい日」「悪い日」で答えられます。",
   "pt": "Dá pra responder Bom ou Ruim direto na notificação.",
   "zh": "可直接在通知里回答“好”或“不好”。"
+ },
+ "You can opt out.": {
+  "de": "Du kannst widersprechen.",
+  "es": "Puedes excluirte.",
+  "fr": "Tu peux refuser.",
+  "hi": "आप बाहर निकल सकते हैं।",
+  "it": "Puoi rinunciare.",
+  "ja": "オプトアウトできます。",
+  "pt": "Você pode recusar.",
+  "zh": "你可以选择退出。"
+ },
+ "You can say no to part of this, usually by a deadline. Look for how in the terms.": {
+  "de": "Du kannst einem Teil davon widersprechen, meist bis zu einer Frist. Wie, steht in den Bedingungen.",
+  "es": "Puedes rechazar parte de esto, normalmente antes de una fecha. Busca cómo en los términos.",
+  "fr": "Tu peux refuser une partie, en général avant une date limite. Cherche comment dans les conditions.",
+  "hi": "आप इसके कुछ हिस्से को मना कर सकते हैं, आमतौर पर एक समय-सीमा तक। तरीका शर्तों में देखें।",
+  "it": "Puoi rifiutare una parte, di solito entro una scadenza. Cerca come nei termini.",
+  "ja": "一部は期限までに断れます。方法は規約で確認を。",
+  "pt": "Você pode recusar parte disso, em geral até um prazo. Veja como nos termos.",
+  "zh": "你可以拒绝其中一部分，通常有截止日期。在条款里找方法。"
  },
  "You can still fill it: open Sign and use “Add text” to type anywhere on the page, then add your signature.": {
   "de": "Du kannst es trotzdem ausfüllen: Öffne „Unterschreiben“, tippe mit „Text hinzufügen“ irgendwo auf die Seite und füge deine Unterschrift hinzu.",
@@ -70369,6 +71289,16 @@
   "pt": "Você ainda pode compartilhar com um app feito para esse tipo de arquivo.",
   "zh": "你仍可以分享到专门处理此类文件的应用。"
  },
+ "You can't team up with other customers to sue them together. Each person has to bring their own claim.": {
+  "de": "Du kannst nicht mit anderen Kunden gemeinsam klagen. Jeder muss selbst klagen.",
+  "es": "No puedes unirte a otros clientes para demandarlos juntos. Cada uno debe reclamar por su cuenta.",
+  "fr": "Tu ne peux pas t'associer à d'autres clients pour les poursuivre ensemble. Chacun doit agir seul.",
+  "hi": "आप दूसरे ग्राहकों के साथ मिलकर मुकदमा नहीं कर सकते। हर किसी को अपना दावा अलग करना होगा।",
+  "it": "Non puoi unirti ad altri clienti per fare causa insieme. Ognuno deve agire da solo.",
+  "ja": "他の利用者と一緒に訴えることはできず、各自で請求する必要があります。",
+  "pt": "Você não pode se juntar a outros clientes para processá-los juntos. Cada um precisa reclamar sozinho.",
+  "zh": "你不能和其他客户一起起诉他们，每个人都得单独索赔。"
+ },
  "You did this by hand on %d days lately. Tenzy can do it for you.": {
   "de": "Das hast du zuletzt an %d Tagen von Hand gemacht. Tenzy kann es für dich erledigen.",
   "es": "Lo has hecho a mano %d días últimamente. Tenzy puede hacerlo por ti.",
@@ -70388,6 +71318,16 @@
   "ja": "ひとりで抱えなくていい",
   "pt": "Você não precisa carregar isso sozinho",
   "zh": "你不必独自承受"
+ },
+ "You don't have to click anything. Just using it after the change date counts as agreeing.": {
+  "de": "Du musst nichts anklicken. Wer es nach dem Stichtag nutzt, stimmt zu.",
+  "es": "No tienes que pulsar nada. Usarlo después de la fecha del cambio cuenta como aceptar.",
+  "fr": "Tu n'as rien à cliquer. L'utiliser après la date du changement vaut accord.",
+  "hi": "आपको कुछ क्लिक नहीं करना है। बदलाव की तारीख़ के बाद इस्तेमाल करना ही सहमति है।",
+  "it": "Non devi cliccare nulla. Usarlo dopo la data della modifica vale come accettazione.",
+  "ja": "何もクリックしなくても、変更日以降に使うだけで同意になります。",
+  "pt": "Você não precisa clicar em nada. Usar depois da data da mudança já conta como aceitar.",
+  "zh": "你不用点任何东西，变更日期后继续使用就算同意。"
  },
  "You don't have to do it all at full speed today. Small steps, rest in between — doing it gently still gets it done.": {
   "de": "Du musst heute nicht alles mit vollem Tempo machen. Kleine Schritte, Pausen dazwischen – sanft schaffst du es trotzdem.",
@@ -70419,6 +71359,16 @@
   "pt": "Você recebe a resposta ou as fotos correspondentes, cada uma com o motivo.",
   "zh": "你会得到答案或匹配的照片，并说明为何匹配。"
  },
+ "You give up joining group lawsuits": {
+  "de": "Du verzichtest auf Sammelklagen",
+  "es": "Renuncias a demandas colectivas",
+  "fr": "Tu renonces aux actions collectives",
+  "hi": "आप सामूहिक मुकदमों का हक़ छोड़ते हैं",
+  "it": "Rinunci alle azioni collettive",
+  "ja": "集団訴訟に参加できません",
+  "pt": "Você abre mão de ações coletivas",
+  "zh": "你放弃参与集体诉讼"
+ },
  "You have": {
   "de": "Du hast",
   "es": "Tienes",
@@ -70429,6 +71379,16 @@
   "pt": "Tem",
   "zh": "你有"
  },
+ "You have %d days.": {
+  "de": "Du hast %d Tage.",
+  "es": "Tienes %d días.",
+  "fr": "Tu as %d jours.",
+  "hi": "आपके पास %d दिन हैं।",
+  "it": "Hai %d giorni.",
+  "ja": "期限は%d日です。",
+  "pt": "Você tem %d dias.",
+  "zh": "你有 %d 天。"
+ },
  "You have something copied. If it's a Tenzy tool link, tap Add a shared tool.": {
   "de": "Du hast etwas kopiert. Wenn es ein Tenzy-Tool-Link ist, tippe auf „Geteiltes Tool hinzufügen“.",
   "es": "Tienes algo copiado. Si es un enlace de herramienta de Tenzy, toca «Añadir una herramienta compartida».",
@@ -70438,6 +71398,16 @@
   "ja": "何かがコピーされています。Tenzy ツールのリンクなら「共有されたツールを追加」をタップ。",
   "pt": "Tem algo copiado. Se for o link de uma ferramenta Tenzy, toque em «Adicionar uma ferramenta partilhada».",
   "zh": "你复制了内容。如果是 Tenzy 工具链接，请点“添加分享的工具”。"
+ },
+ "You keep ownership, but you give them broad rights to copy, show and share what you upload.": {
+  "de": "Es bleibt deins, aber du gibst ihnen weite Rechte, deine Uploads zu kopieren, zu zeigen und zu teilen.",
+  "es": "Sigue siendo tuyo, pero les das amplios derechos para copiar, mostrar y compartir lo que subes.",
+  "fr": "Ça reste à toi, mais tu leur donnes de larges droits pour copier, montrer et partager ce que tu envoies.",
+  "hi": "मालिकाना हक़ आपका रहता है, पर आप उन्हें अपलोड की गई चीज़ें कॉपी करने, दिखाने और शेयर करने के व्यापक अधिकार देते हैं।",
+  "it": "Resta tuo, ma dai loro ampi diritti di copiare, mostrare e condividere ciò che carichi.",
+  "ja": "所有権はあなたのままですが、アップした内容をコピー・表示・共有する広い権利を与えます。",
+  "pt": "Continua sendo seu, mas você dá a eles amplos direitos de copiar, mostrar e compartilhar o que envia.",
+  "zh": "所有权仍归你，但你授予他们广泛的权利去复制、展示和分享你上传的内容。"
  },
  "You logged the day with one tap — no voice note.": {
   "de": "Du hast den Tag mit einem Tipp eingetragen – ohne Sprachnotiz.",
@@ -70538,6 +71508,16 @@
   "ja": "変わったらお知らせします。",
   "pt": "Você será avisado quando mudar.",
   "zh": "变化时会通知你。"
+ },
+ "You'll keep paying until you cancel. Set a reminder before the renewal date if you might not want it.": {
+  "de": "Du zahlst weiter, bis du kündigst. Stell vor dem Verlängerungsdatum eine Erinnerung, falls du es nicht mehr willst.",
+  "es": "Seguirás pagando hasta que canceles. Pon un recordatorio antes de la renovación si quizá no lo quieras.",
+  "fr": "Tu continueras à payer jusqu'à résiliation. Mets un rappel avant le renouvellement si tu risques de ne plus le vouloir.",
+  "hi": "रद्द करने तक भुगतान चलता रहेगा। अगर शायद न चाहिए तो नवीनीकरण से पहले रिमाइंडर लगाएँ।",
+  "it": "Continuerai a pagare finché non disdici. Metti un promemoria prima del rinnovo se potresti non volerlo.",
+  "ja": "解約するまで支払いが続きます。不要になりそうなら更新日前にリマインダーを。",
+  "pt": "Você continuará pagando até cancelar. Crie um lembrete antes da renovação se talvez não quiser.",
+  "zh": "取消前会一直扣费。如果可能不想要，在续订日前设个提醒。"
  },
  "You'll see the calendar entry before it's added — tap Add to keep it.": {
   "de": "Du siehst den Eintrag, bevor er hinzugefügt wird – tippe auf „Hinzufügen“, um ihn zu behalten.",
@@ -70949,6 +71929,16 @@
   "pt": "Seus contatos, localização, fotos ou gravações: são usados no telefone para o que você pediu e nunca enviados a nós",
   "zh": "你的通讯录、位置、照片或录音：只在手机上用于你要求的任务，绝不会发送给我们"
  },
+ "Your content may train their AI": {
+  "de": "Deine Inhalte trainieren evtl. ihre KI",
+  "es": "Tu contenido puede entrenar su IA",
+  "fr": "Ton contenu peut entraîner leur IA",
+  "hi": "आपकी सामग्री उनके AI को सिखा सकती है",
+  "it": "I tuoi contenuti possono addestrare la loro IA",
+  "ja": "投稿がAIの学習に使われる可能性",
+  "pt": "Seu conteúdo pode treinar a IA deles",
+  "zh": "你的内容可能被用于训练他们的 AI"
+ },
  "Your day in one morning note": {
   "de": "Dein Tag in einer Morgennotiz",
   "es": "Tu día en una nota matinal",
@@ -71058,6 +72048,26 @@
   "ja": "ヘルパー、オートラン、結果、シートをひとまとめに。",
   "pt": "Os seus ajudantes, autoruns, resultados e folhas, tudo num só lugar.",
   "zh": "你的助手、自动运行、结果和表格，尽在一处。"
+ },
+ "Your information is shared with other companies": {
+  "de": "Deine Daten gehen an andere Firmen",
+  "es": "Tus datos se comparten con otras empresas",
+  "fr": "Tes données sont partagées avec d'autres sociétés",
+  "hi": "आपकी जानकारी दूसरी कंपनियों से साझा होती है",
+  "it": "I tuoi dati sono condivisi con altre aziende",
+  "ja": "情報が他社と共有されます",
+  "pt": "Seus dados são compartilhados com outras empresas",
+  "zh": "你的信息会共享给其他公司"
+ },
+ "Your information may be sold": {
+  "de": "Deine Daten können verkauft werden",
+  "es": "Tus datos pueden venderse",
+  "fr": "Tes données peuvent être vendues",
+  "hi": "आपकी जानकारी बेची जा सकती है",
+  "it": "I tuoi dati possono essere venduti",
+  "ja": "情報が売られる可能性",
+  "pt": "Seus dados podem ser vendidos",
+  "zh": "你的信息可能被出售"
  },
  "Your latest screenshots weren't taken one after another. Scroll and take a few, or choose them yourself.": {
   "de": "Deine neuesten Screenshots wurden nicht direkt nacheinander gemacht. Scroll und mach ein paar, oder wähle sie selbst.",
@@ -71198,6 +72208,16 @@
   "ja": "氏名（名前／イニシャル用）",
   "pt": "O teu nome (para Nome / Iniciais)",
   "zh": "你的名字（用于姓名／缩写）"
+ },
+ "Your name (so they know who's asking)": {
+  "de": "Dein Name (damit sie wissen, wer fragt)",
+  "es": "Tu nombre (para que sepan quién pregunta)",
+  "fr": "Ton nom (pour qu'ils sachent qui demande)",
+  "hi": "आपका नाम (ताकि उन्हें पता हो कौन पूछ रहा है)",
+  "it": "Il tuo nome (così sanno chi chiede)",
+  "ja": "あなたの名前（誰からか分かるように）",
+  "pt": "Seu nome (para saberem quem pede)",
+  "zh": "你的名字（让对方知道是谁）"
  },
  "Your name appears here": {
   "de": "Hier erscheint dein Name",
@@ -73669,6 +74689,16 @@
   "pt": "O iPhone pede confirmação. Tudo vai para Apagados por 30 dias, então nada se perde por engano.",
   "zh": "iPhone 会请你确认。所有内容会在“最近删除”中保留 30 天，不会误删丢失。"
  },
+ "iPhone can't play this kind of video on its own, so Tenzy is turning it into an MP4 on your phone.": {
+  "de": "Das iPhone kann diese Art Video nicht selbst abspielen, deshalb wandelt Tenzy es auf deinem Handy in ein MP4 um.",
+  "es": "El iPhone no puede reproducir este tipo de vídeo por sí solo, así que Tenzy lo está convirtiendo en MP4 en tu teléfono.",
+  "fr": "L'iPhone ne sait pas lire ce type de vidéo seul, alors Tenzy la convertit en MP4 sur ton téléphone.",
+  "hi": "iPhone इस तरह का वीडियो खुद नहीं चला सकता, इसलिए Tenzy इसे आपके फ़ोन पर MP4 में बदल रहा है।",
+  "it": "L'iPhone non riproduce da solo questo tipo di video, quindi Tenzy lo sta convertendo in MP4 sul telefono.",
+  "ja": "iPhoneはこの種類の動画を単独で再生できないため、TenzyがスマホでMP4に変換しています。",
+  "pt": "O iPhone não reproduz este tipo de vídeo sozinho, então o Tenzy está convertendo em MP4 no seu celular.",
+  "zh": "iPhone 无法直接播放这类视频，Tenzy 正在你的手机上把它转换为 MP4。"
+ },
  "iPhone decides when apps may work in the background, usually overnight while charging. If the work isn't done by your time, tapping the notification finishes it.": {
   "de": "Das iPhone entscheidet, wann Apps im Hintergrund arbeiten dürfen, meist nachts beim Laden. Ist es bis zu deiner Zeit nicht fertig, erledigt ein Tippen auf die Mitteilung den Rest.",
   "es": "El iPhone decide cuándo pueden trabajar las apps en segundo plano, normalmente de noche mientras carga. Si no está listo a tu hora, tocar la notificación lo termina.",
@@ -74398,6 +75428,16 @@
   "ja": "新しい長さ",
   "pt": "nova duração",
   "zh": "新时长"
+ },
+ "new or changed parts since you last checked": {
+  "de": "neue oder geänderte Teile seit deiner letzten Prüfung",
+  "es": "partes nuevas o cambiadas desde tu última revisión",
+  "fr": "parties nouvelles ou modifiées depuis ta dernière vérification",
+  "hi": "पिछली जाँच के बाद नए या बदले हिस्से",
+  "it": "parti nuove o cambiate dall'ultimo controllo",
+  "ja": "前回確認から新しく・変わった箇所",
+  "pt": "partes novas ou alteradas desde a última conferência",
+  "zh": "自上次检查以来新增或修改的部分"
  },
  "new since the copy before": {
   "de": "neu seit der vorigen Kopie",
@@ -75129,6 +76169,16 @@
   "pt": "lembrete ativo",
   "zh": "个提醒已开"
  },
+ "reminder the day before": {
+  "de": "Erinnerung am Vortag",
+  "es": "aviso el día antes",
+  "fr": "rappel la veille",
+  "hi": "एक दिन पहले रिमाइंडर",
+  "it": "promemoria il giorno prima",
+  "ja": "前日にリマインダー",
+  "pt": "lembrete na véspera",
+  "zh": "前一天提醒"
+ },
  "reminders": {
   "de": "Erinnerungen",
   "es": "recordatorios",
@@ -75168,6 +76218,16 @@
   "ja": "件のリマインダーも止まります。",
   "pt": "lembretes também param.",
   "zh": "个提醒也会停止。"
+ },
+ "removed": {
+  "de": "entfernt",
+  "es": "eliminadas",
+  "fr": "supprimées",
+  "hi": "हटाए गए",
+  "it": "rimosse",
+  "ja": "件削除",
+  "pt": "removidas",
+  "zh": "已删除"
  },
  "renews in 2 days": {
   "de": "verlängert sich in 2 Tagen",
@@ -75378,6 +76438,16 @@
   "ja": "メールの送信",
   "pt": "enviar um e-mail",
   "zh": "发送邮件"
+ },
+ "shared their details": {
+  "de": "hat Daten geteilt",
+  "es": "compartió sus datos",
+  "fr": "a partagé ses coordonnées",
+  "hi": "ने अपनी जानकारी शेयर की",
+  "it": "ha condiviso i suoi dati",
+  "ja": "さんが連絡先を共有しました",
+  "pt": "compartilhou seus dados",
+  "zh": "分享了联系方式"
  },
  "sheet": {
   "de": "Tabelle",
@@ -76608,6 +77678,16 @@
   "ja": "…または手元のものから始める",
   "pt": "…ou começa com o que tens",
   "zh": "…或从你已有的开始"
+ },
+ "…or the link to the terms": {
+  "de": "…oder der Link zu den Bedingungen",
+  "es": "…o el enlace a los términos",
+  "fr": "…ou le lien vers les conditions",
+  "hi": "…या शर्तों का लिंक",
+  "it": "…o il link ai termini",
+  "ja": "…または規約へのリンク",
+  "pt": "…ou o link dos termos",
+  "zh": "…或条款链接"
  },
  "…or under a file size": {
   "de": "…oder unter einer Dateigröße",

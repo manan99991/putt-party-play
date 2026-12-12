@@ -108,6 +108,14 @@ struct TenzyApp: App {
                     NotificationCenter.default.post(name: .openTool, object: "builder")
                     return
                 }
+                // tenzy://details?d=... — a friend's reply to "Ask for details": show it on Contacts, ready to save.
+                if url.scheme == "tenzy", url.host == "details" {
+                    guard let r = DetailsAsk.reply(from: url.absoluteString) else { return }
+                    showOnboarding = false
+                    DetailsInbox.shared.receive(r)
+                    NotificationCenter.default.post(name: .openTool, object: "contacts")
+                    return
+                }
                 // tenzy://import?d=... from a shared tool link: save the tool, then open Build your own, where it shows as added.
                 if url.scheme == "tenzy", url.host == "import" {
                     guard let tool = ToolLink.chain(from: url.absoluteString) else { return }
@@ -241,6 +249,7 @@ struct Tool: Identifiable {
     Tool(id: "light",      name: "Flashlight+",      blurb: "Torch, SOS and emergency light", icon: "flashlight.on.fill",                  page: 3, asset: "tool_light", keywords: ["flashlight","torch","light","strobe","sos","morse","screen light","mirror","selfie","dark","blink"]),
     Tool(id: "findphone",  name: "Find My Phone",    blurb: "Clap or whistle and it rings, even on silent", icon: "ear.badge.waveform", page: 6, asset: "tool_findphone", keywords: ["find my phone","find phone","lost phone","where is my phone","clap","clap to find","whistle","whistle to find","ring my phone","phone finder","misplaced phone","cant find my phone","loud ring","silent mode"]),
     Tool(id: "fixit",      name: "Fix It",           blurb: "Snap a problem, see what it means and the fix", icon: "wrench.and.screwdriver.fill", page: 6, asset: "tool_fixit", keywords: ["fix","fix it","repair","broken","problem","warning light","dashboard light","check engine","car light","error code","washer error","dishwasher error","washing machine","router","wifi not working","no internet","stain","remove stain","plant dying","yellow leaves","laundry symbol","care label","what does this mean","how do i fix"]),
+    Tool(id: "terms",      name: "What Am I Agreeing To?", blurb: "Terms, policies and update emails in plain words", icon: "doc.text.magnifyingglass", page: 9, ai: true, asset: "tool_terms", keywords: ["terms","terms of service","terms and conditions","privacy policy","policy update","updated terms","we've updated","agreement","cardholder agreement","fine print","what am i agreeing to","arbitration","explain terms","legal","contract","eula","user agreement","small print"]),
     Tool(id: "subfinder",  name: "Subscriptions",    blurb: "Find every subscription and what it costs a year", icon: "creditcard.and.123", page: 9, asset: "tool_subfinder", keywords: ["subscription","subscriptions","cancel subscription","what am i paying for","recurring charges","monthly charges","bank statement","card statement","netflix","spotify","save money","hidden charges","free trial"]),
     Tool(id: "parksign",   name: "Can I Park Here?", blurb: "Snap a parking sign: yes, no, or until when", icon: "parkingsign.circle.fill", page: 9, asset: "tool_parksign", keywords: ["parking sign","can i park here","can i park","parking rules","no parking","street cleaning","tow away","parking ticket","permit parking","2 hour parking","parking limit"]),
     Tool(id: "billsplit",  name: "Split the Bill",   blurb: "Snap the receipt, see what each person owes", icon: "person.2.fill", page: 10, asset: "tool_billsplit", keywords: ["split the bill","split bill","who owes what","restaurant bill","dinner bill","split a receipt","divide the bill","split check","tip","share the cost"]),
@@ -456,6 +465,7 @@ struct ToolDestination: View {
         case "findphone": FindPhoneView()
         case "fixit": FixItView()
         case "subfinder": SubFinderView()
+        case "terms": TermsView()
         case "parksign": ParkSignView()
         case "billsplit": BillSplitView()
         case "accident": AccidentKitView()
@@ -781,6 +791,10 @@ struct HomeView: View {
                 if Launch.route == "paywall" { showPaywall = true }
                 if Launch.route == "explore" { path = ["explore"] }
                 if ToolSchedules.hasPending { path = ["builder"] }   // launched by tapping a tool reminder
+                // 12 Dec: a file opened in Tenzy from Files while Tenzy was closed arrived before this screen listened,
+                // and Manan landed on Home with nothing opened. A waiting file always opens File Opener.
+                if FileOpenInbox.shared.hasPending { path = ["fileviewer"] }
+                if DetailsInbox.shared.reply != nil { path = ["contacts"] }   // a details reply tapped while Tenzy was closed
             }
             .onReceive(NotificationCenter.default.publisher(for: .showPaywall)) { _ in showPaywall = true }
             .onReceive(NotificationCenter.default.publisher(for: .showMyStuff)) { _ in path = []; tab = .mine }

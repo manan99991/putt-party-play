@@ -67,6 +67,10 @@ struct FileReaderView: View {
             WebVideo(url: u).frame(height: 420).clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
         case .image(let img):
             ZoomableImage(image: img)
+        case .convertible(let kind):
+            ConvertVideoCard(source: url, kind: kind)
+        case .notYet(let kind):
+            NotYetCard(kind: kind, ext: url.pathExtension)
         case .info(let kind, let detail, let hex):
             VStack(alignment: .leading, spacing: HandySpacing.s8) {
                 Label(kind, systemImage: "doc.questionmark").font(HandyFont.bodyStrong)
@@ -74,6 +78,7 @@ struct FileReaderView: View {
                 Text(L("First bytes of the file")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                 Text(hex).font(.system(size: 11, design: .monospaced)).textSelection(.enabled)
                 Text(L("You can still share it to an app made for this kind of file.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                AskForTypeButton(ext: url.pathExtension, kind: kind)
             }.frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12)
         }
     }
@@ -490,5 +495,101 @@ private struct ArchiveTile: View {
         case .image: return "photo"; case .video: return "film"; case .audio: return "waveform"; case .document: return "doc.richtext"
         case .archive: return "archivebox"; case .code, .text: return "doc.plaintext"; default: return "doc"
         }
+    }
+}
+
+/// 12 Dec (Manan): a file Tenzy knows but can't show on this phone yet gets a kind, thankful answer and a way forward,
+/// never a blank screen or a silent bounce back.
+struct NotYetCard: View {
+    let kind: String
+    let ext: String
+    var body: some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            Label(kind, systemImage: "film.stack").font(HandyFont.bodyStrong)
+            Text(L("Thanks for trying this file in Tenzy. iPhone can't play this kind of video yet, so Tenzy can't show it today. We're working on it."))
+                .font(HandyFont.body).fixedSize(horizontal: false, vertical: true)
+            Text(L("Tell us you need it and we'll move it up the list. You can still save it or send it on with Share or save below."))
+                .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+            AskForTypeButton(ext: ext, kind: kind)
+        }.frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12)
+        .accessibilityIdentifier("file-notyet")
+    }
+}
+
+/// Opens an email to us, already filled in with the file type, so asking takes one tap.
+struct AskForTypeButton: View {
+    let ext: String
+    let kind: String
+    var body: some View {
+        Button {
+            let e = ext.isEmpty ? kind : "." + ext.lowercased()
+            let subject = "Please support \(e) files in Tenzy"
+            let body = "Hi Tenzy team,\n\nI tried to open a \(e) file (\(kind)) and would like Tenzy to support it.\n\nThanks!"
+            var c = URLComponents(); c.scheme = "mailto"; c.path = SUPPORT_EMAIL
+            c.queryItems = [URLQueryItem(name: "subject", value: subject), URLQueryItem(name: "body", value: body)]
+            if let u = c.url { UIApplication.shared.open(u) }
+        } label: { Label(L("Ask us to support this file type"), systemImage: "envelope").frame(maxWidth: .infinity) }
+            .secondaryButton().accessibilityIdentifier("file-ask")
+    }
+}
+
+/// Old video (DVD VOB, MPEG-2, WMV, Flash, RealVideo, camcorder): turned into an MP4 right here, with live progress and
+/// time left, then played like any video, ready to save or share. Converted once; opening it again is instant.
+struct ConvertVideoCard: View {
+    let source: URL
+    let kind: String
+    @State private var progress: Double = 0
+    @State private var started = Date()
+    @State private var result: URL?
+    @State private var failed = false
+    @State private var working = false
+    @State private var cancel = CancelFlag()
+
+    final class CancelFlag: @unchecked Sendable { var on = false }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s8) {
+            if let result {
+                QuickLookPreview(url: result).frame(height: 320).clipShape(RoundedRectangle(cornerRadius: HandyRadius.input))
+                ShareLink(item: result) { Label(L("Save or share the MP4"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton()
+                Text(L("Made into an MP4 on your phone so it plays everywhere. The original file is unchanged."))
+                    .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+            } else if failed {
+                NotYetCard(kind: kind, ext: source.pathExtension)
+            } else {
+                Label(kind, systemImage: "film.stack").font(HandyFont.bodyStrong)
+                Text(L("iPhone can't play this kind of video on its own, so Tenzy is turning it into an MP4 on your phone."))
+                    .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                ProgressView(value: progress)
+                Text(timeLeft).font(HandyFont.caption.monospacedDigit()).foregroundStyle(HandyColor.textSecondary)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12)
+        .accessibilityIdentifier("file-convert")
+        .task(id: source) { await run() }
+        .onDisappear { cancel.on = true }
+    }
+
+    private var timeLeft: String {
+        let spent = Date().timeIntervalSince(started)
+        guard progress > 0.03 else { return L("Starting…") }
+        let left = max(1, spent / progress - spent)
+        return Duration.seconds(left).formatted(.units(allowed: [.hours, .minutes, .seconds], width: .abbreviated, maximumUnitCount: 2)) + " " + L("left")
+    }
+
+    private func run() async {
+        guard !working else { return }
+        let out = LegacyVideo.cachedOutput(for: source)
+        if FileManager.default.fileExists(atPath: out.path) { result = out; return }
+        working = true; started = Date(); cancel = CancelFlag()
+        let flag = cancel, src = source
+        let ok: Bool = await Task.detached(priority: .userInitiated) {
+            do {
+                try LegacyVideo.convert(src, to: out, progress: { p in Task { @MainActor in progress = p } }, cancelled: { flag.on })
+                return true
+            } catch { return false }
+        }.value
+        working = false
+        if ok { result = out } else if !flag.on { failed = true }
     }
 }

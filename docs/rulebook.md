@@ -320,3 +320,19 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
 - Cloud AI (12 Dec): every text AI call goes through AIEngine.bestSessions / AIEngine.generate / AIEngine.run. Never create
   a LanguageModelSession directly for text; photo reading (Attachment) and the permissive scam reader stay on the phone.
   Wording that promises "on your phone" for AI answers switches on AIEngine.cloudOn.
+- **Keeping wip-next2 level with a ship commit (12 Dec):** fast-forwarding wip-next2 to the `Ship-Build=YES` commit re-ran the
+  whole staging check on code already proven green, queued on the same Mac as the TestFlight run. Push that catch-up with a
+  `[skip ci]` commit, or leave wip-next2 behind until the next real change.
+- What Am I Agreeing To? (12 Dec): explains terms, privacy policies and "we've updated our terms" emails in plain words. Rules
+  scanner on every phone + AI write-up (`AIEngine.generate`, cloud-first once PCC is on) answering in the phone's language. A
+  link is fetched only when the person gives one (or the email they shared links to the terms): one https request, nothing about
+  them sent. The last version checked per company is kept on the phone (Application Support/Terms) to show what changed.
+  **Never market or word it as legal advice** (Apple 1.4 / Play's misleading-claims policy): the page, the shared summary and the
+  listing all say "not legal advice — ask a lawyer or the company".
+- Ask for details (12 Dec): Contacts sends a link to manan99991.github.io/tenzy/d.html with the request after "#"; the friend's
+  answers come back the same way (after "#", never sent to any server) and open Tenzy via tenzy://details?d=…. No server, no
+  account, nothing stored online, free to run. Tenzy shows what came and saves only on a tap; it adds to a matched contact
+  (same phone/email) and never overwrites what's there. Never read CNContactNoteKey (needs an Apple entitlement).
+- **A new Home tile changes PromiseTests' tab counts (12 Dec).** `PromiseTests.testHomeAndToolsTabsReachEveryTool` holds the number
+  of tiles per tab, and it only runs in the TestFlight workflow, not the staging check, so the 1.2.69 run went red on counts
+  alone. Whenever HomeShelves changes, update that table in the same commit.

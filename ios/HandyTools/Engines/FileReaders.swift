@@ -30,6 +30,8 @@ enum FileReaders {
         case archive([ArchiveEntry], kind: String)           // ZIP/JAR/APK/TAR/TGZ/GZ/XZ listings, entries openable
         case image(UIImage)                                  // anything ImageIO decodes + Netpbm
         case info(kind: String, detail: String, hex: String) // the rest: real type, details, first bytes
+        case notYet(kind: String)
+        case convertible(kind: String)                        // old video FFmpeg reads: converted to MP4 on the phone                             // a known type this phone can't show yet: say so kindly
     }
 
     struct Chapter { var title: String; var html: String }
@@ -39,6 +41,19 @@ enum FileReaders {
 
     // MARK: - what is it
 
+    static let legacyVideoExts: Set<String> = ["vob", "mpg", "mpeg", "m2v", "m2p", "mod", "tod", "wmv", "asf", "flv", "f4v", "rm", "rmvb",
+                                               "divx", "xvid", "ogv", "dv", "mxf", "mts", "m2ts", "avi"]
+    static func legacyVideoName(_ ext: String) -> String {
+        switch ext {
+        case "vob": return "DVD video (VOB)"
+        case "mpg", "mpeg", "m2v", "m2p": return "MPEG video"
+        case "mod", "tod", "mts", "m2ts", "dv": return "Camcorder video (\(ext.uppercased()))"
+        case "wmv", "asf": return "Windows Media video"
+        case "flv", "f4v": return "Flash video"
+        case "rm", "rmvb": return "RealVideo"
+        default: return ext.uppercased() + " video"
+        }
+    }
     static let tableExts: Set<String> = ["csv", "tsv", "psv", "ssv", "tab"]
     static let codeExts: Set<String> = [
         "txt", "text", "log", "md", "markdown", "conf", "cfg", "ini", "properties", "yml", "yaml", "toml", "env", "htaccess",
@@ -118,6 +133,14 @@ enum FileReaders {
             case .mp4(let u, _): return .quickLook(u)
             case .problem(let why): return info(url, kind: ext == "webm" ? "WebM video" : "Matroska video", why)
             }
+        }
+        // 12 Dec (Manan's .vob): DVD, camcorder and old PC video (MPEG-2, WMV, Flash, RealVideo…) that iPhone can't
+        // decode used to open a blank player. Play it when iPhone can; otherwise say so kindly and offer the next step.
+        if legacyVideoExts.contains(ext) || (ext == "ts" && head.first == 0x47) {
+            if AVURLAsset(url: url).isPlayable { return .quickLook(url) }
+            // FFmpeg reads it: convert to an MP4 on the phone (the card shows progress), then it plays, saves and shares.
+            if LegacyVideo.canConvert(url) { return .convertible(kind: legacyVideoName(ext)) }
+            return .notYet(kind: legacyVideoName(ext))
         }
         if quickLookExts.contains(ext) { return .quickLook(url) }
         if let img = imageIO(url) { return .image(img) }                                       // PSD, TGA, EXR, JP2, AVIF, RAW, ICO, DDS…

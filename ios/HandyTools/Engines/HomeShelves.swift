@@ -50,7 +50,7 @@ enum HomeShelves {
               tools: ["audioedit", "ringtone", "audiomix", "audioclean", "audiocompress", "audioconvert", "audiotags", "soundboard", "audiolab", "rest"]),
         Shelf(id: "words", title: "Words", line: "Write, translate, notes from speech, read aloud, spot scams, think",
               icon: "text.bubble.fill", hex: 0x22C55E,
-              tools: ["textstudio", "translate", "voicenotes", "meetingnotes", "seeread", "shield", "thinking"]),
+              tools: ["textstudio", "translate", "voicenotes", "meetingnotes", "seeread", "shield", "terms", "thinking"]),
         Shelf(id: "day", title: "Everyday", line: "Medicine, plans, bills, moods, prices and receipts",
               icon: "sun.max.fill", hex: 0xF97316,
               tools: ["subfinder", "billsplit", "inventory", "medreminder", "untangle", "planner", "brief", "daydiary", "sorted", "warranty", "pricewatch", "pricecheck"]),
@@ -159,7 +159,7 @@ enum HomeShelves {
         "medreminder": "Medicine reminders", "untangle": "Plan my day", "planner": "Photo to checklist",
         "brief": "Morning summary", "daydiary": "Mood diary", "sorted": "Track a bill", "warranty": "Keep receipts",
         "pricewatch": "Watch a price", "pricecheck": "Compare prices",
-        "contacts": "Contacts and backup", "light": "Flashlight and SOS", "fixit": "Fix a problem", "parksign": "Read a parking sign", "billsplit": "Split a bill", "accident": "After a car accident", "inventory": "List what you own", "subfinder": "Find your subscriptions", "findphone": "Clap to find your phone", "cleaner": "Free up space",
+        "contacts": "Contacts and backup", "light": "Flashlight and SOS", "fixit": "Fix a problem", "parksign": "Read a parking sign", "billsplit": "Split a bill", "accident": "After a car accident", "inventory": "List what you own", "subfinder": "Find your subscriptions", "terms": "Explain the fine print", "findphone": "Clap to find your phone", "cleaner": "Free up space",
         "shrinkvideos": "Shrink big videos", "shrinkphotos": "Shrink big photos",
         "gpsdash": "Find my car", "vault": "Hide private photos",
     ]

@@ -45,6 +45,12 @@ packages:
     # Pure-Swift 7-Zip (LZMA/LZMA2), BZip2 and LZ4 (MIT). File Opener tier 2: .7z, .cb7 comics, .bz2, .tbz2.
     url: https://github.com/tsolomko/SWCompression
     exactVersion: 4.8.6
+  FFmpegBuild:
+    # FFmpeg 8.1 (LGPL-2.1, dynamic frameworks, no network or TLS code) for old video iPhone can't decode — DVD VOB,
+    # MPEG-2, WMV, Flash, RealVideo, DivX, camcorder files — converted to MP4 on the phone (LegacyVideo). Credits and
+    # the source link are in Settings › Open-source credits. 12 Dec, Manan: yes.
+    url: https://github.com/superuser404notfound/FFmpegBuild
+    exactVersion: 4.1.1
   BitByteData:
     # SWCompression's own dependency, held at 2.0.4: 2.1.0 asks for iOS 17 while SWCompression's targets say 15.
     url: https://github.com/tsolomko/BitByteData
@@ -76,6 +82,20 @@ targets:
       - package: BitByteData
       - package: StbVorbis
       - package: Unrar
+      - package: FFmpegBuild
+        product: AetherFFmpegBuild
+      - package: FFmpegBuild
+        product: AetherLibavformat
+      - package: FFmpegBuild
+        product: AetherLibavcodec
+      - package: FFmpegBuild
+        product: AetherLibavutil
+      - package: FFmpegBuild
+        product: AetherLibswscale
+      - package: FFmpegBuild
+        product: AetherLibswresample
+      - package: FFmpegBuild
+        product: AetherLibavfilter
       - target: ShareExtension
       - target: StickyWidget
       - sdk: VisionKit.framework

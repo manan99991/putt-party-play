@@ -42,7 +42,7 @@ final class ToolHandoff {
         // funny voice" does the same with every voice and puts the new voice back on the video.
         case .video: return ["video", "post", "beatreel", "trailer", "celebrate", "funny", "fitit", "audiomix", "audioconvert", "ringtone", "audioclean", "audioedit", "audiocompress", "meetingnotes"]
         case .file: return ["fileviewer", "zipmaker"]
-        case .text: return []
+        case .text: return ["terms"]
         }
     }
 
