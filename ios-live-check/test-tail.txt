@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.EngineTests testSizeParserHandlesMultipacksAndJunk]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.EngineTests testSizeTargetImageIsFastAndOffMainForBigPhoto]' started.
-2026-12-12 03:57:03.152774+0000 HandyTools[29232:157848] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-12 03:57:03.257154+0000 HandyTools[29232:163273] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-12 03:57:03.301923+0000 HandyTools[29232:163273] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-12 03:57:03.997243+0000 HandyTools[29232:157848] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.EngineTests testSizeTargetImageIsFastAndOffMainForBigPhoto]' passed (16.570 seconds).
-Test Case '-[HandyToolsTests.EngineTests testSizeTargetImageLandsUnderLimit]' started.
-2026-12-12 03:57:09.424636+0000 HandyTools[29232:163275] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-12 03:57:09.514616+0000 HandyTools[29232:157954] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-12 03:57:09.583082+0000 HandyTools[29232:163273] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-12 03:57:10.094264+0000 HandyTools[29232:163275] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-12 03:57:10.365459+0000 HandyTools[29232:163273] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.EngineTests testSizeTargetImageLandsUnderLimit]' passed (5.457 seconds).
-Test Case '-[HandyToolsTests.EngineTests testSizeTargetPDFLandsUnderLimit]' started.
-2026-12-12 03:57:16.384582+0000 HandyTools[29232:163275] [] CVPixelBufferCreate returned err -6680. width 1224, height 1584, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-12 03:57:16.474921+0000 HandyTools[29232:163275] [] CVPixelBufferCreate returned err -6680. width 1224, height 1584, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-12 03:57:16.548352+0000 HandyTools[29232:163275] [] CVPixelBufferCreate returned err -6680. width 1224, height 1584, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-12 03:57:16.610926+0000 HandyTools[29232:163275] [] CVPixelBufferCreate returned err -6680. width 980, height 1268, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-12 03:57:16.668015+0000 HandyTools[29232:163275] [] CVPixelBufferCreate returned err -6680. width 980, height 1268, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-12 03:57:16.736981+0000 HandyTools[29232:163275] [] CVPixelBufferCreate returned err -6680. width 980, height 1268, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-12 03:57:16.784574+0000 HandyTools[29232:163275] [] CVPixelBufferCreate returned err -6680. width 796, height 1030, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-12 03:57:16.826447+0000 HandyTools[29232:163275] [] CVPixelBufferCreate returned err -6680. width 796, height 1030, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-12 03:57:16.866248+0000 HandyTools[29232:163275] [] CVPixelBufferCreate returned err -6680. width 796, height 1030, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-12 03:57:16.890262+0000 HandyTools[29232:163275] [] CVPixelBufferCreate returned err -6680. width 612, height 792, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-12 03:57:16.913133+0000 HandyTools[29232:163275] [] CVPixelBufferCreate returned err -6680. width 612, height 792, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-12 03:57:16.933824+0000 HandyTools[29232:163275] [] CVPixelBufferCreate returned err -6680. width 612, height 792, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-12 03:57:16.956441+0000 HandyTools[29232:163275] [] CVPixelBufferCreate returned err -6680. width 490, height 634, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-12 03:57:16.976035+0000 HandyTools[29232:163275] [] CVPixelBufferCreate returned err -6680. width 490, height 634, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-12 03:57:17.002464+0000 HandyTools[29232:163275] [] CVPixelBufferCreate returned err -6680. width 490, height 634, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-12 03:57:17.021909+0000 HandyTools[29232:163275] [] CVPixelBufferCreate returned err -6680. width 398, height 515, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-12 03:57:17.022172+0000 HandyTools[29232:163275] [] CVPixelBufferCreate returned err -6680. width 398, height 515, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-12 03:57:17.041120+0000 HandyTools[29232:163275] [] CVPixelBufferCreate returned err -6680. width 398, height 515, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-12 03:57:17.041285+0000 HandyTools[29232:163275] [] CVPixelBufferCreate returned err -6680. width 398, height 515, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-12 03:57:17.071429+0000 HandyTools[29232:163275] [] CVPixelBufferCreate returned err -6680. width 398, height 515, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-12 03:57:17.071734+0000 HandyTools[29232:163275] [] CVPixelBufferCreate returned err -6680. width 398, height 515, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-Test Case '-[HandyToolsTests.EngineTests testSizeTargetPDFLandsUnderLimit]' passed (6.663 seconds).
-Test Case '-[HandyToolsTests.EngineTests testSizeTargetVideoLandsUnderLimit]' started.
-2026-12-12 03:57:17.130916+0000 HandyTools[29232:163275] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 03:57:17.144621+0000 HandyTools[29232:163275] [] (Fig) signalled err=-12900 at <>:2705
+    t =     5.50s             Wait for com.tenzy.toolkit to idle
+    t =     8.56s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =     9.56s     Requesting snapshot of accessibility hierarchy for app with pid 99228
+    t =    10.92s     Requesting snapshot of accessibility hierarchy for app with pid 99228
+    t =    10.97s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =    10.97s         Wait for com.tenzy.toolkit to idle
+    t =    10.97s         Find the Target Application 'com.tenzy.toolkit'
+    t =    10.99s         Check for interrupting elements affecting "Tenzy" Application
+    t =    11.02s         Synthesize event
+    t =    11.45s         Wait for com.tenzy.toolkit to idle
+    t =    11.95s     Requesting snapshot of accessibility hierarchy for app with pid 99228
+    t =    12.07s     Requesting snapshot of accessibility hierarchy for app with pid 99228
+    t =    12.10s     Terminate com.tenzy.toolkit:99228
+    t =    13.11s SMOKE shrinkphotos
+SMOKE| shrinkphotos opening at 2026-12-12 04:07:10 +0000
+    t =    13.11s     Open com.tenzy.toolkit
+    t =    13.11s         Launch com.tenzy.toolkit
+2026-12-12 04:07:10.250 xcodebuild[7607:28545] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 04:07:10.250 xcodebuild[7607:28545] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    13.65s             Setting up automation session
+    t =    17.91s             Wait for com.tenzy.toolkit to idle
+    t =    21.64s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =    22.65s     Requesting snapshot of accessibility hierarchy for app with pid 203
+    t =    23.64s     Requesting snapshot of accessibility hierarchy for app with pid 203
+    t =    23.69s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =    23.69s         Wait for com.tenzy.toolkit to idle
+    t =    23.69s         Find the Target Application 'com.tenzy.toolkit'
+    t =    23.71s         Check for interrupting elements affecting "Tenzy" Application
+    t =    23.79s         Synthesize event
+    t =    24.22s         Wait for com.tenzy.toolkit to idle
+    t =    24.87s     Requesting snapshot of accessibility hierarchy for app with pid 203
+    t =    25.08s     Requesting snapshot of accessibility hierarchy for app with pid 203
+    t =    25.12s     Terminate com.tenzy.toolkit:203
+    t =    26.13s SMOKE scan
+SMOKE| scan opening at 2026-12-12 04:07:23 +0000
+    t =    26.13s     Open com.tenzy.toolkit
+    t =    26.13s         Launch com.tenzy.toolkit
+2026-12-12 04:07:23.265 xcodebuild[7607:28545] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 04:07:23.265 xcodebuild[7607:28545] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    26.68s             Setting up automation session
