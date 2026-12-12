@@ -55,6 +55,7 @@ import androidx.compose.material.icons.outlined.PhoneAndroid
 import androidx.compose.material.icons.outlined.PieChart
 import androidx.compose.material.icons.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.LocalParking
 import androidx.compose.material.icons.outlined.Subscriptions
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.TextFields
@@ -163,6 +164,10 @@ val TOOLS = listOf(
         listOf("subscription","subscriptions","recurring","monthly","cancel","netflix","spotify","statement","bank","card","charges","save money","renew"),
         about = "Screenshot your bank or card statement and see every subscription you pay for, what it costs a year, when it charges next, and how to cancel. Read on your phone; nothing is uploaded.",
         tint = Color(0xFFDB2777), vicon = Icons.Outlined.Subscriptions),
+    HTool("parksign", "Can I Park Here?", "Snap the sign: yes, no, or until when", 0, 0,
+        listOf("park","parking","sign","can i park","street cleaning","tow","permit","meter","no parking","time limit","loading zone"),
+        about = "Photograph a parking sign, or the whole stack on the pole, and get yes, no, or yes until a time, for right now, with every rule written out to check. Got a time limit? Start a parking timer in one tap.",
+        tint = Color(0xFFF59E0B), vicon = Icons.Outlined.LocalParking),
     HTool("findphone", "Find My Phone", "Clap or whistle and it rings", 0, 0,
         listOf("find","lost","phone","clap","whistle","ring","misplaced","where is my phone","guard","alarm","thief","pick up","unplug"),
         about = "Clap 3 times or whistle and your phone rings loudly, even on silent, with the light flashing. Phone Guard sounds an alarm if someone picks it up or unplugs it. Heard on your phone only, nothing recorded.",
