@@ -1,40 +1,40 @@
-    t =     0.01s Start Test at 2026-12-12 09:48:31.748
-    t =     0.12s Set Up
-    t =     0.12s Open com.tenzy.toolkit
-    t =     0.12s     Launch com.tenzy.toolkit
-    t =     0.13s         Terminate com.tenzy.toolkit:39746
-2026-12-12 09:48:33.573 xcodebuild[3006:15388] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-12 09:48:33.574 xcodebuild[3006:15388] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     4.50s         Setting up automation session
-    t =    17.42s         Wait for com.tenzy.toolkit to idle
-    t =    26.85s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    26.85s Waiting 90.0s for "What would you like to do?" StaticText to exist
-    t =    27.94s     Checking `Expect predicate `existsNoRetry == 1` for object "What would you like to do?" StaticText`
-    t =    27.95s         Checking existence of `"What would you like to do?" StaticText`
-    t =    44.62s Terminate com.tenzy.toolkit:43177
-    t =    49.90s Open com.tenzy.toolkit
-    t =    49.90s     Launch com.tenzy.toolkit
-2026-12-12 09:49:23.109 xcodebuild[3006:15388] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-12 09:49:23.337 xcodebuild[3006:15388] [MT] IDELaunchParametersSnapshot: no debugger version
-<unknown>:0: error: -[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide] : Application 'com.tenzy.toolkit' does not have a process ID
-    t =   257.95s Tear Down
-Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' failed (258.624 seconds).
-Test Suite 'MultiPhotoTests' failed at 2026-12-12 09:52:50.378.
-	 Executed 3 tests, with 1 failure (0 unexpected) in 417.015 (417.038) seconds
-Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-12 09:52:50.387.
-	 Executed 22 tests, with 1 failure (0 unexpected) in 1636.088 (1636.196) seconds
-Test Suite 'Selected tests' failed at 2026-12-12 09:52:50.390.
-	 Executed 22 tests, with 1 failure (0 unexpected) in 1636.088 (1636.201) seconds
-2026-12-12 09:54:02.868 xcodebuild[3006:15388] [MT] IDETestOperationsObserverDebug: 1747.954 elapsed -- Testing started completed.
-2026-12-12 09:54:02.868 xcodebuild[3006:15388] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-12 09:54:02.868 xcodebuild[3006:15388] [MT] IDETestOperationsObserverDebug: 1747.954 sec, +1747.954 sec -- end
-
-Test session results, code coverage, and logs:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
-
-Failing tests:
-	MultiPhotoTests.testPickingManyPhotosOpensTheGuide()
-
-** TEST EXECUTE FAILED **
-
-Testing started
+    t =   209.79s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   209.79s         Checking existence of `"trailer-result" Any`
+    t =   209.85s         Capturing element debug description
+    t =   210.79s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   210.79s         Checking existence of `"trailer-result" Any`
+    t =   210.85s         Capturing element debug description
+    t =   211.79s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   211.79s         Checking existence of `"trailer-result" Any`
+    t =   211.85s         Capturing element debug description
+    t =   212.79s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   212.79s         Checking existence of `"trailer-result" Any`
+    t =   212.85s         Capturing element debug description
+    t =   213.81s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   213.81s         Checking existence of `"trailer-result" Any`
+    t =   213.86s         Capturing element debug description
+    t =   214.81s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   214.81s         Checking existence of `"trailer-result" Any`
+    t =   214.88s         Capturing element debug description
+    t =   215.84s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   215.84s         Checking existence of `"trailer-result" Any`
+    t =   215.91s         Capturing element debug description
+    t =   216.79s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   216.79s         Checking existence of `"trailer-result" Any`
+    t =   216.85s         Capturing element debug description
+    t =   216.85s     Checking existence of `"trailer-result" Any`
+    t =   216.92s Collecting debug information to assist test failure triage
+    t =   216.92s     Requesting snapshot of accessibility hierarchy for app with pid 13865
+    t =   216.98s Checking existence of `"trailer-result" Any`
+    t =   217.04s Checking existence of `"trailer-stage" StaticText`
+    t =   217.06s Find the "trailer-stage" StaticText
+    t =   217.09s Waiting 15.0s for "trailer-result" Any to exist
+    t =   218.14s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   218.14s         Checking existence of `"trailer-result" Any`
+    t =   218.20s         Capturing element debug description
+    t =   219.12s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   219.12s         Checking existence of `"trailer-result" Any`
+    t =   219.17s         Capturing element debug description
+    t =   220.11s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   220.11s         Checking existence of `"trailer-result" Any`
+    t =   220.16s         Capturing element debug description

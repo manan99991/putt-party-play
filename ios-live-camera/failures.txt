@@ -1,6 +1,1 @@
-passed: 21
-	 Executed 22 tests, with 1 failure (0 unexpected) in 1636.088 (1636.196) seconds
-	 Executed 22 tests, with 1 failure (0 unexpected) in 1636.088 (1636.201) seconds
-	 Executed 3 tests, with 1 failure (0 unexpected) in 417.015 (417.038) seconds
-<unknown>:0: error: -[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide] : Application 'com.tenzy.toolkit' does not have a process ID
-Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' failed (258.624 seconds).
+passed: 5
