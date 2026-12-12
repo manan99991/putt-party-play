@@ -1,40 +1,6 @@
-Test Case '-[HandyToolsTests.VaultExpiryTests testMachineReadableLinesWin]' started.
-Test Case '-[HandyToolsTests.VaultExpiryTests testMachineReadableLinesWin]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.VaultExpiryTests testPassportExpiryIsReadFromTheLabelledLine]' started.
-Test Case '-[HandyToolsTests.VaultExpiryTests testPassportExpiryIsReadFromTheLabelledLine]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.VaultExpiryTests testRemindersSixMonthsAndOneMonthBeforeOnlyWhileAhead]' started.
-Test Case '-[HandyToolsTests.VaultExpiryTests testRemindersSixMonthsAndOneMonthBeforeOnlyWhileAhead]' passed (0.001 seconds).
-Test Suite 'VaultExpiryTests' passed at 2026-12-12 23:19:58.236.
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.013 (0.015) seconds
-Test Suite 'VideoFXPlaybackTests' started at 2026-12-12 23:19:58.236.
-Test Case '-[HandyToolsTests.VideoFXPlaybackTests testPreviewPlaysWithTheEffectsOn]' started.
-2026-12-12 23:19:58.278641+0000 HandyTools[19179:215612] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 23:19:58.292017+0000 HandyTools[19179:215612] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 23:19:58.911805+0000 HandyTools[19179:211056] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-12 23:19:59.118062+0000 HandyTools[19179:211056] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-12 23:19:59.172260+0000 HandyTools[19179:211056] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-12 23:20:02.090969+0000 HandyTools[19179:212685] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-12 23:20:02.555834+0000 HandyTools[19179:205848] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-12 23:20:02.913635+0000 HandyTools[19179:212685] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-12 23:20:07.843530+0000 HandyTools[19179:215914] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-12 23:20:07.964601+0000 HandyTools[19179:205848] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-12 23:20:09.618380+0000 HandyTools[19179:215672] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-VIDEOFX| sample: codec 61766331 size (1080.0, 1350.0) duration 7.0
-2026-12-12 23:20:10.533027+0000 HandyTools[19179:215975] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22728
-2026-12-12 23:20:10.540019+0000 HandyTools[19179:215975] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-12 23:20:10.540271+0000 HandyTools[19179:215975] [] (Fig) signalled err=-12900 at <>:1250
-VIDEOFX| plain: frames 8 screen false status 1 t 1.58 wait - err - 0 - under - 0 log -
-VIDEOFX| comp: render (1080.0, 1350.0) frame 0.03333333333333333 instructions 1
-2026-12-12 23:20:12.196093+0000 HandyTools[19179:215975] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22728
-VIDEOFX| effects: frames 0 screen false status 2 t 0.00 wait AVPlayerWaitingWhileEvaluatingBufferingRateReason err AVFoundationErrorDomain -11800 An unknown error occurred (-12784) under NSOSStatusErrorDomain -12784 log -
-2026-12-12 23:20:12.834579+0000 HandyTools[19179:216115] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22728
-VIDEOFX| effects on screen: frames 0 screen true status 2 t 0.00 wait AVPlayerWaitingWhileEvaluatingBufferingRateReason err AVFoundationErrorDomain -11800 An unknown error occurred (-12784) under NSOSStatusErrorDomain -12784 log -
-VIDEOFX| live works: false on screen: false
-2026-12-12 23:20:13.060877+0000 HandyTools[19179:215991] [] <<<< IQ-Table >>>> signalled err=-16280 at <>:380
-2026-12-12 23:20:13.085319+0000 HandyTools[19179:215672] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 23:20:13.087902+0000 HandyTools[19179:215672] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-12 23:20:13.089911+0000 HandyTools[19179:215672] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-12 23:20:13.090220+0000 HandyTools[19179:215672] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-12 23:20:13.092545+0000 HandyTools[19179:215672] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
-2026-12-12 23:20:13.093194+0000 HandyTools[19179:215672] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-12 23:20:13.134580+0000 HandyTools[19179:216600] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.2-arm64-x86_64.xctestrun -destination id=D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34 "-only-testing:HandyToolsTests/AlertOpensPageTests/testAlertFromClosedWaitsThenOpensItsPage" "-only-testing:HandyToolsTests/EngineTests/testMeetingPeopleIsCleanAndSafe" "-only-testing:HandyToolsTests/EngineTests/testMenuReaderFindsDishesPricesAndWhatsInThem" -resultBundlePath TestResults.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
+
