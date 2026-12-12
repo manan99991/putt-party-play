@@ -5,7 +5,7 @@ name: iOS Build Check
 on:
   push:
     branches-ignore: [handytools, ci-logs]
-    paths: ["ios/**", ".github/workflows/ios-check.yml"]
+    paths: ["ios/**", ".github/workflows/ios-check.yml"]   # an empty commit runs nothing; to re-run, touch a file here
   workflow_dispatch:
 
 permissions:
