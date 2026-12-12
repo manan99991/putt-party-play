@@ -15,10 +15,10 @@ Daemon will be stopped at the end of the build
 > Task :app:parseDebugLocalResources
 > Task :app:processDebugMainManifest
 > Task :app:processDebugManifest
-> Task :app:processDebugManifestForPackage
-> Task :app:javaPreCompileDebug
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
 > Task :app:javaPreCompileDebugUnitTest
+> Task :app:processDebugManifestForPackage
+> Task :app:javaPreCompileDebug
 > Task :app:processDebugResources
 > Task :app:kspDebugKotlin
 > Task :app:compileDebugKotlin
@@ -300,7 +300,7 @@ HomeShelvesTest > noToolOnTwoTabsAndEveryTabFits FAILED
 366 tests completed, 1 failed
 
 > Task :app:testDebugUnitTest FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797112935146.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797113191210.json
 
 FAILURE: Build failed with an exception.
 
@@ -311,7 +311,7 @@ Execution failed for task ':app:testDebugUnitTest'.
 * Try:
 > Run with --scan to get full insights.
 
-BUILD FAILED in 3m 46s
+BUILD FAILED in 5m 25s
 26 actionable tasks: 26 executed
 == failing tests ==
 com.handytools.app.ui.HomeShelvesTest noToolOnTwoTabsAndEveryTabFits :: java.lang.AssertionError: Photos has 13
