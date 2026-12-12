@@ -288,3 +288,11 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
   inside string interpolation, or `dict[k, default: (0, 0)].0 += …` can make the compiler give up ("unable to type-check this expression
   in reasonable time"), and the whole check fails with 0 tests run. We can't compile off the Mac, so write these as plain loops,
   `if/else` and explicitly typed `let`s from the start, one step per line.
+- CI log uploads (12 Dec): ci-logs holds ~2.2 GB of screenshots and renders at its tip. publish-log.sh used to fetch all of it on
+  every upload, and hangwatch uploads every 10 min, so a check spent its time downloading instead of testing, hit the 105-min cap,
+  and then hung in "Publish build log". It now fetches trees only (`--filter=blob:none`) and uses `write-tree --missing-ok`
+  (plain write-tree quietly downloads every file to verify the tree): ~2 s per upload. Never add a step that checks out ci-logs.
+  To read logs from outside: `git fetch --depth 1 --filter=blob:none origin ci-logs` then `git show FETCH_HEAD:<file>`; a normal
+  fetch grew the local clone to 14 GB and filled the disk.
+- Title-casing (12 Dec): Swift `.capitalized` turns "24TH" into "24Th". Use the `titleCase` helper (AccidentKit.swift) for names and
+  addresses read from documents.
