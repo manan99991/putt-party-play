@@ -1,5 +1,6 @@
-• Medicine reminders: scan the pharmacy label and the reminders fill themselves in
-• Compare prices: snap a shelf and see the best deal
-• Scam Check and the writing tools use on-device AI on phones that have it
-• Receipts and business cards are read more accurately
-• Back from Build or Settings goes Home; Clean Up and Codes notice when you grant access
+• Find My Phone: clap or whistle and it rings, even on silent
+• Fix It: snap a warning light, error code, stain or plant and see the fix
+• Car Accident Kit: their details from the licence, photos and one report
+• What Am I Agreeing To?: terms and update emails in plain words
+• Ask for details: friends send their birthday and number back to you
+• Split the Bill, Subscriptions, Can I Park Here? and Home Inventory
