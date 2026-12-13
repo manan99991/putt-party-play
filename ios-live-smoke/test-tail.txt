@@ -1,40 +1,40 @@
-    t =    36.68s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =    37.68s     Requesting snapshot of accessibility hierarchy for app with pid 38282
-    t =    38.35s     Requesting snapshot of accessibility hierarchy for app with pid 38282
-    t =    38.43s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =    38.43s         Wait for com.tenzy.toolkit to idle
-    t =    38.43s         Find the Target Application 'com.tenzy.toolkit'
-    t =    38.48s         Check for interrupting elements affecting "Tenzy" Application
-    t =    38.55s         Synthesize event
-    t =    38.99s         Wait for com.tenzy.toolkit to idle
-    t =    39.48s     Requesting snapshot of accessibility hierarchy for app with pid 38282
-    t =    39.83s     Requesting snapshot of accessibility hierarchy for app with pid 38282
-    t =    39.95s     Terminate com.tenzy.toolkit:38282
-    t =    41.03s SMOKE voicenotes
-SMOKE| voicenotes opening at 2026-12-13 07:52:26 +0000
-    t =    41.03s     Open com.tenzy.toolkit
-    t =    41.03s         Launch com.tenzy.toolkit
-2026-12-13 07:52:26.307 xcodebuild[14842:47093] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-13 07:52:26.307 xcodebuild[14842:47093] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    42.16s             Setting up automation session
-    t =    50.29s             Wait for com.tenzy.toolkit to idle
-    t =    55.16s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =    56.16s     Requesting snapshot of accessibility hierarchy for app with pid 39073
-    t =    57.56s     Requesting snapshot of accessibility hierarchy for app with pid 39073
-    t =    57.63s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =    57.63s         Wait for com.tenzy.toolkit to idle
-    t =    57.63s         Find the Target Application 'com.tenzy.toolkit'
-    t =    57.67s         Check for interrupting elements affecting "Tenzy" Application
-    t =    57.72s         Synthesize event
-    t =    58.14s         Wait for com.tenzy.toolkit to idle
-    t =    58.84s     Requesting snapshot of accessibility hierarchy for app with pid 39073
-    t =    59.13s     Requesting snapshot of accessibility hierarchy for app with pid 39073
-    t =    59.20s     Terminate com.tenzy.toolkit:39073
-    t =    60.21s SMOKE shield
-SMOKE| shield opening at 2026-12-13 07:52:45 +0000
-    t =    60.21s     Open com.tenzy.toolkit
-    t =    60.21s         Launch com.tenzy.toolkit
-2026-12-13 07:52:45.488 xcodebuild[14842:47093] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-13 07:52:45.488 xcodebuild[14842:47093] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    60.80s             Setting up automation session
-    t =    69.02s             Wait for com.tenzy.toolkit to idle
+    t =   107.85s     Requesting snapshot of accessibility hierarchy for app with pid 57992
+    t =   108.70s     Requesting snapshot of accessibility hierarchy for app with pid 57992
+    t =   108.82s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =   108.82s         Wait for com.tenzy.toolkit to idle
+    t =   108.82s         Find the Target Application 'com.tenzy.toolkit'
+    t =   109.06s         Check for interrupting elements affecting "Tenzy" Application
+    t =   109.07s             Wait for com.apple.springboard to idle
+    t =   109.82s         Found 1 interrupting element:
+    t =   109.82s             Find the "Allow “Tenzy” to use your location?" Alert
+    t =   109.86s     "Allow “Tenzy” to use your location?" Alert from Application 'com.apple.springboard'
+    t =   109.86s         Invoking UI interruption monitors for "Allow “Tenzy” to use your location?" Alert from Application 'com.apple.springboard'
+    t =   109.86s             Find the "Allow “Tenzy” to use your location?" Alert
+    t =   109.89s             Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =   109.93s             Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
+    t =   109.98s             Checking existence of `"Don’t Allow" Button`
+    t =   110.02s     Default interruption handler attempting to dismiss alert by tapping "Don’t Allow" Button.
+    t =   110.02s             Tap "Don’t Allow" Button
+    t =   110.02s                 Wait for com.apple.springboard to idle
+    t =   110.02s                 Find the "Don’t Allow" Button
+    t =   110.05s                 Check for interrupting elements affecting "Don’t Allow" Button
+    t =   110.10s                 Synthesize event
+    t =   110.42s                 Wait for com.apple.springboard to idle
+    t =   110.75s             Waiting 1.0s for Alert to not exist
+    t =   111.75s                 Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =   111.76s                     Checking existence of `Alert`
+    t =   111.79s                 Checking existence of `Alert`
+    t =   111.81s             Verifying handling...
+    t =   111.86s     Confirmed successful handling of interrupting element
+    t =   111.86s         Synthesize event
+    t =   112.30s         Wait for com.tenzy.toolkit to idle
+    t =   114.43s     Requesting snapshot of accessibility hierarchy for app with pid 57992
+    t =   114.79s     Requesting snapshot of accessibility hierarchy for app with pid 57992
+    t =   114.91s     Terminate com.tenzy.toolkit:57992
+    t =   115.98s SMOKE inventory
+SMOKE| inventory opening at 2026-12-13 08:02:51 +0000
+    t =   115.98s     Open com.tenzy.toolkit
+    t =   115.98s         Launch com.tenzy.toolkit
+2026-12-13 08:02:51.855 xcodebuild[14842:47093] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 08:02:51.855 xcodebuild[14842:47093] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   116.67s             Setting up automation session
