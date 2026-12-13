@@ -74,6 +74,36 @@ platform :ios do
     end
     UI.message("Provisioning profiles: #{profiles}")
 
+    # Apple's Private Cloud Compute (granted 13 Dec). It is a managed capability: once it is ticked on the App ID, the
+    # App Store profile carries its entitlement. Apple doesn't publish the key's name, so read it from the profile
+    # itself, copy it into the app's entitlements and build with TENZY_PCC. No entitlement in the profile → the build
+    # stays on-phone AI only (never a build whose code calls the cloud without the entitlement to do it).
+    pcc_xcargs = ""
+    # Ruby in a lane runs from ios/fastlane while actions run from ios/, so use absolute paths here.
+    pdir = File.expand_path("../build/profiles", __dir__)
+    pdir = File.expand_path("build/profiles", __dir__) unless Dir.exist?(pdir)
+    main_profile = Dir["#{pdir}/*#{BUNDLE_IDS.first}*.mobileprovision"].first || Dir["#{pdir}/*.mobileprovision"].min_by { |f| File.basename(f).length }
+    if main_profile
+      sh("security cms -D -i '#{main_profile}' > #{pdir}/main.plist")
+      plist = File.read("#{pdir}/main.plist")
+      keys = plist.scan(/<key>([^<]*(?:cloud-compute|private-cloud|privatecloud|foundation-models)[^<]*)<\/key>/i).flatten.uniq
+      UI.message("Main profile #{File.basename(main_profile)} — cloud keys: #{keys.inspect}")
+      UI.message("All entitlement keys: #{plist.scan(/<key>(com\.apple\.[^<]+)<\/key>/).flatten.uniq.join(', ')}")
+      unless keys.empty?
+        ent_path = File.expand_path("../HandyTools/HandyTools.entitlements", __dir__)
+        keys.each do |k|
+          # Copy the value exactly as the profile grants it (a true, or a list), via a one-key plist merged in.
+          val = `/usr/libexec/PlistBuddy -x -c 'Print :Entitlements:#{k}' #{pdir}/main.plist`
+          body = val[/<plist[^>]*>(.*)<\/plist>/m, 1].to_s.strip
+          File.write("#{pdir}/pcc.plist", %(<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0"><dict><key>#{k}</key>#{body}</dict></plist>))
+          sh("/usr/libexec/PlistBuddy -c 'Merge #{pdir}/pcc.plist' '#{ent_path}'")
+        end
+        sh("cat '#{ent_path}'")
+        pcc_xcargs = "SWIFT_ACTIVE_COMPILATION_CONDITIONS='$(inherited) TENZY_PCC'"
+        UI.success("Private Cloud Compute on: #{keys.join(', ')}")
+      end
+    end
+
     # Manual signing per target so the archive uses our profiles, not xcodebuild cloud signing.
     TARGETS.each do |bid, target|
       update_code_signing_settings(
@@ -96,6 +126,7 @@ platform :ios do
       export_method: "app-store",
       output_directory: "build",
       output_name: "Tenzy.ipa",
+      xcargs: pcc_xcargs,
       export_options: {
         teamID: ENV["TEAM_ID"],
         signingStyle: "manual",

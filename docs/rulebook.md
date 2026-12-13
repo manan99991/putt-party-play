@@ -307,6 +307,9 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
   person's cloud allowance is small and daily). To switch it on, only AFTER Apple grants the entitlement:
   0. Requested 13 Dec 2026 at developer.apple.com/contact/request/private-cloud-compute — Request ID XU3AK3WUY7. Apple emails the
      answer; once granted it shows at the top of the App ID's Capability Requests tab.
+  GRANTED 13 Dec 2026 (Apple email "You can now use Access to models on Private Cloud Compute entitlement").
+  The Fastfile now reads the entitlement key from the App Store profile and, when present, adds it to the entitlements
+  and builds with TENZY_PCC — so steps 2 happen by themselves once step 1 is done.
   1. Manan ticks Private Cloud Compute on the App ID (developer.apple.com › Identifiers › com.tenzy.toolkit › Capability Requests).
   2. Add `com.apple.developer.private-cloud-compute` = true to HandyTools.entitlements and `TENZY_PCC` to
      SWIFT_ACTIVE_COMPILATION_CONDITIONS for the app target in project.yml; Fastfile must regenerate the App Store profile.
