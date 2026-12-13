@@ -40,18 +40,9 @@ REALINPUT id-portal: result (run-result)
 REALINPUT reel-captions: result (run-result)
 REALINPUT video-minute-email: result (run-result)
 REALINPUT pdf-summary: result (run-result)
-REALINPUT pdf-english: result (run-result)
-REALINPUT pdf-listen: result (run-result)
-REALINPUT page-listen: result (run-steplog)
-REALINPUT whiteboard-email: result (run-result)
-REALINPUT chat-scam: result (run-result)
-REALINPUT rewrite-clear: result (run-result)
-REALINPUT signature-contact: result (run-result)
-REALINPUT photo-words: result (run-result)
-REALINPUT photo-listen: result (run-result)
-Test Case '-[HandyToolsUITests.RealInputTests testSecondHalfOfFlowsRunOnRealFiles]' passed (1734.834 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 1734.834 (1734.857) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 1734.834 (1734.864) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 1734.834 (1734.869) seconds
-** TEST EXECUTE SUCCEEDED **
-SLOW| main thread busy at 17:41:05 (sample 19): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance ChainRunView | closure #1 in static ChainRunView.$s10HandyTools12ChainRunViewV12hasSignature33_2BFEDDCB9BAB6E6EA7A89924BC47421ALL5StatefMp_20_initialStoredValue_fMu_.getter | static DocEngine.savedSignature.getter | Optional.flatMap<A, B>(_:)
+<unknown>:0: error: -[HandyToolsUITests.RealInputTests testSecondHalfOfFlowsRunOnRealFiles] : Failed to terminate com.tenzy.toolkit:40602: Failed to terminate com.tenzy.toolkit:0
+Test Case '-[HandyToolsUITests.RealInputTests testSecondHalfOfFlowsRunOnRealFiles]' failed (1463.735 seconds).
+	 Executed 1 test, with 1 failure (0 unexpected) in 1463.735 (1463.795) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 1463.735 (1463.804) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 1463.735 (1463.809) seconds
+** TEST EXECUTE FAILED **
