@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.CutoutStudioTests testRunsOffTheEdgeIsSaidOnlyWhenItDoes]' started.
-Test Case '-[HandyToolsTests.CutoutStudioTests testRunsOffTheEdgeIsSaidOnlyWhenItDoes]' passed (0.498 seconds).
-Test Case '-[HandyToolsTests.CutoutStudioTests testShapesComeOutTheRightProportions]' started.
-Test Case '-[HandyToolsTests.CutoutStudioTests testShapesComeOutTheRightProportions]' passed (0.260 seconds).
-Test Suite 'CutoutStudioTests' passed at 2026-12-13 16:16:33.779.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.759 (0.760) seconds
-Test Suite 'DeletedNoteTests' started at 2026-12-13 16:16:33.780.
-Test Case '-[HandyToolsTests.DeletedNoteTests testSnoozeLastsAMonth]' started.
-Test Case '-[HandyToolsTests.DeletedNoteTests testSnoozeLastsAMonth]' passed (0.010 seconds).
-Test Suite 'DeletedNoteTests' passed at 2026-12-13 16:16:33.791.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.010 (0.012) seconds
-Test Suite 'DetailsAskTests' started at 2026-12-13 16:16:33.969.
-Test Case '-[HandyToolsTests.DetailsAskTests testAReplyFindsTheSamePersonByPhoneOrEmail]' started.
-Test Case '-[HandyToolsTests.DetailsAskTests testAReplyFindsTheSamePersonByPhoneOrEmail]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.DetailsAskTests testAReplyFromThePageOrTheAppLinkIsRead]' started.
-Test Case '-[HandyToolsTests.DetailsAskTests testAReplyFromThePageOrTheAppLinkIsRead]' passed (0.010 seconds).
-Test Case '-[HandyToolsTests.DetailsAskTests testJunkAndEmptyRepliesAreRefusedAndTextIsCleaned]' started.
-Test Case '-[HandyToolsTests.DetailsAskTests testJunkAndEmptyRepliesAreRefusedAndTextIsCleaned]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.DetailsAskTests testTheAskLinkCarriesTheRequestAfterTheHash]' started.
-Test Case '-[HandyToolsTests.DetailsAskTests testTheAskLinkCarriesTheRequestAfterTheHash]' passed (0.004 seconds).
-Test Suite 'DetailsAskTests' passed at 2026-12-13 16:16:34.013.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.022 (0.045) seconds
-Test Suite 'DriveDayTests' started at 2026-12-13 16:16:34.014.
-Test Case '-[HandyToolsTests.DriveDayTests testOnlyTodaysDrivesAreCalledToday]' started.
-Test Case '-[HandyToolsTests.DriveDayTests testOnlyTodaysDrivesAreCalledToday]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.DriveDayTests testYesterdaysDrivesAreNotCalledToday]' started.
-Test Case '-[HandyToolsTests.DriveDayTests testYesterdaysDrivesAreNotCalledToday]' passed (0.004 seconds).
-Test Suite 'DriveDayTests' passed at 2026-12-13 16:16:34.023.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.008 (0.009) seconds
-Test Suite 'EmptyCutoutTests' started at 2026-12-13 16:16:34.023.
-Test Case '-[HandyToolsTests.EmptyCutoutTests testAnEmptyCutoutCountsAsNothing]' started.
-Test Case '-[HandyToolsTests.EmptyCutoutTests testAnEmptyCutoutCountsAsNothing]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.EmptyCutoutTests testASubjectCountsAsThere]' started.
-Test Case '-[HandyToolsTests.EmptyCutoutTests testASubjectCountsAsThere]' passed (0.002 seconds).
-Test Suite 'EmptyCutoutTests' passed at 2026-12-13 16:16:34.029.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.004 (0.007) seconds
-Test Suite 'EngineTests' started at 2026-12-13 16:16:34.030.
-Test Case '-[HandyToolsTests.EngineTests testAChangingClockDoesntHideTheRepeatedHeader]' started.
-Test Case '-[HandyToolsTests.EngineTests testAChangingClockDoesntHideTheRepeatedHeader]' passed (1.306 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAnimateLooksAndPrintableFlipbook]' started.
+2026-12-13 16:26:40.865987+0000 HandyTools[5090:131328] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:40.866307+0000 HandyTools[5090:131328] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:40.892897+0000 HandyTools[5090:131335] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:40.893161+0000 HandyTools[5090:131335] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:40.915636+0000 HandyTools[5090:131342] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:40.915958+0000 HandyTools[5090:131342] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:40.972493+0000 HandyTools[5090:131351] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:40.972602+0000 HandyTools[5090:131351] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:40.996301+0000 HandyTools[5090:131358] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:40.996420+0000 HandyTools[5090:131358] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:41.018179+0000 HandyTools[5090:131365] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:41.018289+0000 HandyTools[5090:131365] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:41.040512+0000 HandyTools[5090:131372] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:41.040612+0000 HandyTools[5090:131372] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:41.064028+0000 HandyTools[5090:131379] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:41.064201+0000 HandyTools[5090:131379] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:41.091735+0000 HandyTools[5090:131387] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:41.094018+0000 HandyTools[5090:131387] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:41.102607+0000 HandyTools[5090:131394] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:41.102716+0000 HandyTools[5090:131394] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:41.112965+0000 HandyTools[5090:131401] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:41.113072+0000 HandyTools[5090:131401] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:41.121613+0000 HandyTools[5090:131408] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:41.121725+0000 HandyTools[5090:131408] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:41.131280+0000 HandyTools[5090:131415] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:41.131439+0000 HandyTools[5090:131415] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:41.143681+0000 HandyTools[5090:131422] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:41.143878+0000 HandyTools[5090:131422] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:43.501989+0000 HandyTools[5090:129635] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 16:26:43.505016+0000 HandyTools[5090:129635] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 16:26:44.964210+0000 HandyTools[5090:131685] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:44.964477+0000 HandyTools[5090:131685] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:45.170276+0000 HandyTools[5090:125037] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 16:26:45.171388+0000 HandyTools[5090:125037] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 16:26:45.179005+0000 HandyTools[5090:125037] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 16:26:45.182593+0000 HandyTools[5090:125037] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:45.183227+0000 HandyTools[5090:125037] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:26:45.184642+0000 HandyTools[5090:125037] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
+2026-12-13 16:26:45.185773+0000 HandyTools[5090:125037] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-13 16:26:45.258021+0000 HandyTools[5090:131701] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
