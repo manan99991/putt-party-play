@@ -1,40 +1,40 @@
-    t =   165.30s             Wait for com.tenzy.toolkit to idle
-    t =   170.35s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =   171.35s     Requesting snapshot of accessibility hierarchy for app with pid 30382
-    t =   173.50s     Requesting snapshot of accessibility hierarchy for app with pid 30382
-    t =   173.64s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =   173.64s         Wait for com.tenzy.toolkit to idle
-    t =   173.64s         Find the Target Application 'com.tenzy.toolkit'
-    t =   173.69s         Check for interrupting elements affecting "Tenzy" Application
-    t =   173.77s         Synthesize event
-    t =   174.21s         Wait for com.tenzy.toolkit to idle
-    t =   176.64s     Requesting snapshot of accessibility hierarchy for app with pid 30382
-    t =   177.23s     Requesting snapshot of accessibility hierarchy for app with pid 30382
-    t =   177.49s     Terminate com.tenzy.toolkit:30382
-    t =   178.51s SMOKE audiolab
-SMOKE| audiolab opening at 2026-12-13 16:18:58 +0000
-    t =   178.51s     Open com.tenzy.toolkit
-    t =   178.51s         Launch com.tenzy.toolkit
-2026-12-13 16:18:58.740 xcodebuild[4870:21001] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-13 16:18:58.740 xcodebuild[4870:21001] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   179.52s             Setting up automation session
-    t =   187.93s             Wait for com.tenzy.toolkit to idle
-    t =   191.77s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =   192.77s     Requesting snapshot of accessibility hierarchy for app with pid 31901
-    t =   193.56s     Requesting snapshot of accessibility hierarchy for app with pid 31901
-    t =   193.65s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =   193.65s         Wait for com.tenzy.toolkit to idle
-    t =   193.65s         Find the Target Application 'com.tenzy.toolkit'
-    t =   193.68s         Check for interrupting elements affecting "Tenzy" Application
-    t =   193.75s         Synthesize event
-    t =   194.20s         Wait for com.tenzy.toolkit to idle
-    t =   194.73s     Requesting snapshot of accessibility hierarchy for app with pid 31901
-    t =   195.06s     Requesting snapshot of accessibility hierarchy for app with pid 31901
-    t =   195.16s     Terminate com.tenzy.toolkit:31901
-    t =   196.21s SMOKE rest
-SMOKE| rest opening at 2026-12-13 16:19:16 +0000
-    t =   196.21s     Open com.tenzy.toolkit
-    t =   196.21s         Launch com.tenzy.toolkit
-2026-12-13 16:19:16.450 xcodebuild[4870:21001] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-13 16:19:16.450 xcodebuild[4870:21001] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   207.96s             Setting up automation session
+    t =   121.63s     Open com.tenzy.toolkit
+    t =   121.63s         Launch com.tenzy.toolkit
+2026-12-13 16:29:04.543 xcodebuild[4870:21001] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 16:29:04.543 xcodebuild[4870:21001] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   134.35s             Setting up automation session
+    t =   147.05s             Wait for com.tenzy.toolkit to idle
+    t =   151.96s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =   152.97s     Requesting snapshot of accessibility hierarchy for app with pid 44156
+    t =   169.80s     Requesting snapshot of accessibility hierarchy for app with pid 44156
+    t =   169.99s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =   170.00s         Wait for com.tenzy.toolkit to idle
+    t =   170.00s         Find the Target Application 'com.tenzy.toolkit'
+    t =   170.06s         Check for interrupting elements affecting "Tenzy" Application
+    t =   170.89s             Wait for com.apple.springboard to idle
+    t =   175.81s         Found 1 interrupting element:
+    t =   175.81s             Find the "Allow “Tenzy” to use your location?" Alert
+    t =   176.32s     "Allow “Tenzy” to use your location?" Alert from Application 'com.apple.springboard'
+    t =   176.32s         Invoking UI interruption monitors for "Allow “Tenzy” to use your location?" Alert from Application 'com.apple.springboard'
+    t =   176.32s             Find the "Allow “Tenzy” to use your location?" Alert
+    t =   176.67s             Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =   176.89s             Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
+    t =   178.85s             Checking existence of `"Don’t Allow" Button`
+    t =   179.17s     Default interruption handler attempting to dismiss alert by tapping "Don’t Allow" Button.
+    t =   179.17s             Tap "Don’t Allow" Button
+    t =   179.17s                 Wait for com.apple.springboard to idle
+    t =   179.18s                 Find the "Don’t Allow" Button
+    t =   179.94s                 Check for interrupting elements affecting "Don’t Allow" Button
+    t =   180.82s                 Synthesize event
+    t =   181.64s                 Wait for com.apple.springboard to idle
+    t =   181.70s             Waiting 1.0s for Alert to not exist
+    t =   182.83s                 Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =   182.83s                     Checking existence of `Alert`
+    t =   183.26s                 Checking existence of `Alert`
+    t =   183.33s             Verifying handling...
+    t =   183.82s     Confirmed successful handling of interrupting element
+    t =   183.82s         Synthesize event
+    t =   184.86s         Wait for com.tenzy.toolkit to idle
+    t =   187.07s     Requesting snapshot of accessibility hierarchy for app with pid 44156
+    t =   191.62s     Requesting snapshot of accessibility hierarchy for app with pid 44156
+    t =   191.96s     Terminate com.tenzy.toolkit:44156
