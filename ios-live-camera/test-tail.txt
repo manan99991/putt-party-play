@@ -1,40 +1,40 @@
-    t =   156.47s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   156.47s         Checking existence of `"trailer-result" Any`
-    t =   156.67s         Capturing element debug description
-    t =   157.41s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   157.41s         Checking existence of `"trailer-result" Any`
-    t =   157.56s         Capturing element debug description
-    t =   158.41s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   158.41s         Checking existence of `"trailer-result" Any`
-    t =   158.57s         Capturing element debug description
-    t =   159.38s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   159.38s         Checking existence of `"trailer-result" Any`
-    t =   159.56s         Capturing element debug description
-    t =   160.39s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   160.39s         Checking existence of `"trailer-result" Any`
-    t =   160.51s         Capturing element debug description
-    t =   161.46s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   161.46s         Checking existence of `"trailer-result" Any`
-    t =   161.56s         Capturing element debug description
-    t =   162.39s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   162.39s         Checking existence of `"trailer-result" Any`
-    t =   162.52s         Capturing element debug description
-    t =   163.47s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   163.48s         Checking existence of `"trailer-result" Any`
-    t =   163.70s         Capturing element debug description
-    t =   164.45s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   164.46s         Checking existence of `"trailer-result" Any`
-    t =   164.60s         Capturing element debug description
-    t =   165.38s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   165.38s         Checking existence of `"trailer-result" Any`
-    t =   165.57s         Capturing element debug description
-    t =   165.57s     Checking existence of `"trailer-result" Any`
-    t =   165.73s Collecting debug information to assist test failure triage
-    t =   165.73s     Requesting snapshot of accessibility hierarchy for app with pid 12450
-    t =   165.85s Checking existence of `"trailer-result" Any`
-    t =   166.00s Checking existence of `"trailer-stage" StaticText`
-    t =   166.11s Find the "trailer-stage" StaticText
-    t =   166.18s Waiting 15.0s for "trailer-result" Any to exist
-    t =   167.25s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
-    t =   167.25s         Checking existence of `"trailer-result" Any`
-    t =   167.43s         Capturing element debug description
+    t =    98.07s     Check for interrupting elements affecting "celebrate-make" Button
+    t =    98.17s     Synthesize event
+    t =    98.51s     Wait for com.tenzy.toolkit to idle
+    t =    98.53s Checking existence of `"studio-post" Any`
+    t =    98.92s Checking existence of `StaticText (First Match)`
+    t =    99.30s Waiting 10.0s for "studio-post" Any to exist
+    t =   100.38s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
+    t =   100.38s         Checking existence of `"studio-post" Any`
+    t =   101.44s         Capturing element debug description
+    t =   102.38s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
+    t =   102.38s         Checking existence of `"studio-post" Any`
+    t =   102.92s         Capturing element debug description
+    t =   103.33s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
+    t =   103.34s         Checking existence of `"studio-post" Any`
+    t =   103.67s         Capturing element debug description
+    t =   104.39s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
+    t =   104.40s         Checking existence of `"studio-post" Any`
+    t =   104.68s         Capturing element debug description
+    t =   105.38s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
+    t =   105.38s         Checking existence of `"studio-post" Any`
+    t =   105.72s         Capturing element debug description
+    t =   106.34s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
+    t =   106.34s         Checking existence of `"studio-post" Any`
+    t =   106.72s         Capturing element debug description
+    t =   107.35s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
+    t =   107.35s         Checking existence of `"studio-post" Any`
+    t =   107.72s         Capturing element debug description
+    t =   108.34s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
+    t =   108.34s         Checking existence of `"studio-post" Any`
+    t =   108.68s         Capturing element debug description
+    t =   109.31s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
+    t =   109.31s         Checking existence of `"studio-post" Any`
+    t =   109.63s         Capturing element debug description
+    t =   109.63s     Checking existence of `"studio-post" Any`
+    t =   109.99s Collecting debug information to assist test failure triage
+    t =   109.99s     Requesting snapshot of accessibility hierarchy for app with pid 20778
+    t =   110.19s Checking existence of `"studio-post" Any`
+    t =   110.48s Checking existence of `StaticText (First Match)`
+    t =   110.52s Find the StaticText (First Match)
+    t =   110.55s Waiting 10.0s for "studio-post" Any to exist
