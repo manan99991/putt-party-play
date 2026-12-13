@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.TextBlockTests testTidyOfBlankIsEmpty]' started.
-Test Case '-[HandyToolsTests.TextBlockTests testTidyOfBlankIsEmpty]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.TextBlockTests testTidyThenDetailsChainValid]' started.
-Test Case '-[HandyToolsTests.TextBlockTests testTidyThenDetailsChainValid]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.TextBlockTests testTidyUpPhotoIsNotTextTidying]' started.
-Test Case '-[HandyToolsTests.TextBlockTests testTidyUpPhotoIsNotTextTidying]' passed (0.001 seconds).
-Test Suite 'TextBlockTests' passed at 2026-12-13 05:26:30.019.
-	 Executed 16 tests, with 0 failures (0 unexpected) in 0.047 (0.061) seconds
-Test Suite 'ThinkLeakTests' started at 2026-12-13 05:26:30.019.
-Test Case '-[HandyToolsTests.ThinkLeakTests testAChoreThePersonMentionedIsKept]' started.
-Test Case '-[HandyToolsTests.ThinkLeakTests testAChoreThePersonMentionedIsKept]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.ThinkLeakTests testCopiedExampleChoresAreDropped]' started.
-Test Case '-[HandyToolsTests.ThinkLeakTests testCopiedExampleChoresAreDropped]' passed (0.000 seconds).
-Test Suite 'ThinkLeakTests' passed at 2026-12-13 05:26:30.047.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.027) seconds
-Test Suite 'ThinkNumbersTests' started at 2026-12-13 05:26:30.047.
-Test Case '-[HandyToolsTests.ThinkNumbersTests testCheckedFixesADecision]' started.
-Test Case '-[HandyToolsTests.ThinkNumbersTests testCheckedFixesADecision]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.ThinkNumbersTests testKeepsCurrencyAndSkipsLoans]' started.
-Test Case '-[HandyToolsTests.ThinkNumbersTests testKeepsCurrencyAndSkipsLoans]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.ThinkNumbersTests testMilesAreNotMoney]' started.
-Test Case '-[HandyToolsTests.ThinkNumbersTests testMilesAreNotMoney]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.ThinkNumbersTests testWorksOutTheCivicNumbers]' started.
-Test Case '-[HandyToolsTests.ThinkNumbersTests testWorksOutTheCivicNumbers]' passed (0.002 seconds).
-Test Suite 'ThinkNumbersTests' passed at 2026-12-13 05:26:30.063.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.012 (0.016) seconds
-Test Suite 'TimeMachineTests' started at 2026-12-13 05:26:30.064.
-Test Case '-[HandyToolsTests.TimeMachineTests testASavedSilentFilmIsFasterAndASavedWesternEndsOnThePoster]' started.
-2026-12-13 05:26:30.068861+0000 HandyTools[28950:221521] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 05:26:30.070759+0000 HandyTools[28950:221521] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 05:26:31.180159+0000 HandyTools[28950:223293] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 05:26:31.180733+0000 HandyTools[28950:223293] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 05:26:31.181889+0000 HandyTools[28950:223293] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 05:26:31.184345+0000 HandyTools[28950:223293] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 05:26:31.184502+0000 HandyTools[28950:223293] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 05:26:31.185646+0000 HandyTools[28950:223293] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-13 05:26:31.198218+0000 HandyTools[28950:223415] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
-2026-12-13 05:26:31.444660+0000 HandyTools[28950:223422] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 05:26:31.530184+0000 HandyTools[28950:223428] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 05:26:31.958314+0000 HandyTools[28950:221521] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+    t =   108.73s             Wait for com.tenzy.toolkit to idle
+    t =   112.98s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =   113.99s     Requesting snapshot of accessibility hierarchy for app with pid 4666
+    t =   115.22s     Requesting snapshot of accessibility hierarchy for app with pid 4666
+    t =   115.30s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =   115.30s         Wait for com.tenzy.toolkit to idle
+    t =   115.30s         Find the Target Application 'com.tenzy.toolkit'
+    t =   115.33s         Check for interrupting elements affecting "Tenzy" Application
+    t =   115.39s         Synthesize event
+    t =   115.83s         Wait for com.tenzy.toolkit to idle
+    t =   116.37s     Requesting snapshot of accessibility hierarchy for app with pid 4666
+    t =   116.67s     Requesting snapshot of accessibility hierarchy for app with pid 4666
+    t =   116.72s     Terminate com.tenzy.toolkit:4666
+    t =   117.76s SMOKE warranty
+SMOKE| warranty opening at 2026-12-13 05:36:18 +0000
+    t =   117.76s     Open com.tenzy.toolkit
+    t =   117.76s         Launch com.tenzy.toolkit
+2026-12-13 05:36:18.790 xcodebuild[10642:37845] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 05:36:18.790 xcodebuild[10642:37845] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   118.33s             Setting up automation session
+    t =   127.03s             Wait for com.tenzy.toolkit to idle
+    t =   131.85s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =   132.87s     Requesting snapshot of accessibility hierarchy for app with pid 5164
+    t =   134.75s     Requesting snapshot of accessibility hierarchy for app with pid 5164
+    t =   134.82s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =   134.82s         Wait for com.tenzy.toolkit to idle
+    t =   134.82s         Find the Target Application 'com.tenzy.toolkit'
+    t =   134.86s         Check for interrupting elements affecting "Tenzy" Application
+    t =   135.64s         Synthesize event
+    t =   136.07s         Wait for com.tenzy.toolkit to idle
+    t =   136.08s     Requesting snapshot of accessibility hierarchy for app with pid 5164
+    t =   136.28s     Requesting snapshot of accessibility hierarchy for app with pid 5164
+    t =   136.34s     Terminate com.tenzy.toolkit:5164
+    t =   138.36s SMOKE textstudio
+SMOKE| textstudio opening at 2026-12-13 05:36:39 +0000
+    t =   138.36s     Open com.tenzy.toolkit
+    t =   138.36s         Launch com.tenzy.toolkit
+2026-12-13 05:36:39.409 xcodebuild[10642:37845] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 05:36:39.410 xcodebuild[10642:37845] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   139.44s             Setting up automation session
