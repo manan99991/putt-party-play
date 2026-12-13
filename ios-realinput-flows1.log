@@ -46,8 +46,8 @@ REALINPUT pdf-join: result (run-result)
 REALINPUT pdf-first-page: result (run-result)
 REALINPUT video-story: result (run-result)
 REALINPUT video-gif: result (run-result)
-Test Case '-[HandyToolsUITests.RealInputTests testFirstHalfOfFlowsRunOnRealFiles]' passed (1738.849 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 1738.849 (1738.876) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 1738.849 (1738.877) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 1738.849 (1738.881) seconds
+Test Case '-[HandyToolsUITests.RealInputTests testFirstHalfOfFlowsRunOnRealFiles]' passed (1675.171 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 1675.171 (1675.209) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 1675.171 (1675.213) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 1675.171 (1675.216) seconds
 ** TEST EXECUTE SUCCEEDED **
