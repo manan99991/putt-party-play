@@ -1,0 +1,2 @@
+SLOW| main thread busy at 16:47:28 (sample 6): 100% busy in: closure #1 in AuroraGround.body.getter | protocol witness for View.body.getter in conformance BuilderView | BuilderView.body.getter | L(_:)
+HANG| main thread stuck at 16:47:33 (sample 7): 100% busy in: closure #1 in AuroraGround.body.getter | protocol witness for View.body.getter in conformance BuilderView | BuilderView.body.getter | L(_:)
