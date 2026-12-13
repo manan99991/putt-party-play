@@ -1,5 +1,5 @@
 {
-  "_readme": "Mini Golf Guardians live switches, read by the game (tools/engine3d/ops-boot.js) at most every refreshMin minutes, cached, works offline. Can only make things SAFER: close worlds/holes ('closed card' instead of a crash), switch off a guardian fight kind or a mechanic (closes the holes that use it), a banner, an update nudge for builds older than minBuild, crash uploading off. Holes are 'world/slot' ('3/5'; Pro tees '1h/4'). Full guide: docs/OPS-RUNBOOK.md",
+  "_readme": "Mini Golf Guardians live switches, read by the game (tools/engine3d/ops-boot.js) at most every refreshMin minutes, cached, works offline. Can only make things SAFER: close worlds/holes ('closed card' instead of a crash), switch off a guardian fight kind or a mechanic (closes the holes that use it), a banner, an update nudge for builds older than minBuild, crash uploading off. Holes are 'world/slot' ('3/5'; Pro tees '1h/4'). mechanics also takes feature words that switch a feature back to its earlier behaviour, e.g. \"coins2\" = the 10 Dec coin pay + star coins + ad-only bonus shot off (back to the v1 pay and the 10-coin bonus entry). Full guide: docs/OPS-RUNBOOK.md",
   "schema": 1,
   "refreshMin": 5,
   "closed": {
@@ -81,6 +81,11 @@
   "lb": {
     "_readme": "Weekly leaderboard per world (tools/engine3d/leaderboard.js). Turn on ONLY after the rules in docs/ops/rtdb-rules.json are published and Anonymous sign-in is enabled (docs/GROWING-LOOP.md).",
     "enabled": false
+  },
+  "online": {
+    "_readme": "Online 1v1 (tools/engine3d/online/switch.js, docs/ONLINE.md). Turn on ONLY after the rules in docs/ops/rtdb-rules.json are published and Anonymous sign-in is enabled. dayBudget = live matches a day for all players (over it: recorded matches); \"mechanics\": [\"online\"] or ?online=0 also turn it off.",
+    "enabled": true,
+    "dayBudget": 1500
   },
   "shop": {
     "_readme": "The shop layout (tools/engine3d/store.js open, owner 6 Dec 'clear marketplace'): v3 = one screen with tabs Coins · Gems · Worlds · Plus · Looks · Power-ups. v3:false = the 2 Dec layout (same cards, old tab row) without an app update.",
