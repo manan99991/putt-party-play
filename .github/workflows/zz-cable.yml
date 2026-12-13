@@ -28,11 +28,11 @@ jobs:
           W="$HOME/.local/dl/zz-cab"; LOG="$HOME/.local/dl/zz-cab.log"; mkdir -p "$HOME/.local/dl"; rm -rf "$W"; mkdir -p "$W"
           exec > >(tee "$LOG") 2>&1
           step() { echo; echo "===== $(date '+%H:%M:%S') $*"; }
-          publish() {   # push the log to branch zz-cabease-log
+          publish() {   # push the log to branch zz-cable-log
             T=$(mktemp -d); trap 'rm -rf "$T"' RETURN
-            git -C "$T" init -q -b zz-cabease-log && cp "$LOG" "$T/ios.log" && cp "$W"/*.txt "$T/" 2>/dev/null
+            git -C "$T" init -q -b zz-cable-log && cp "$LOG" "$T/ios.log" && cp "$W"/*.txt "$T/" 2>/dev/null
             git -C "$T" -c user.name=mgg-bot -c user.email=bot@example.com add -A && git -C "$T" -c user.name=mgg-bot -c user.email=bot@example.com commit -qm "log $(date -u +%FT%TZ) $1"
-            git -C "$T" push -q -f "https://x-access-token:${GH_TOKEN_RUN}@github.com/${GITHUB_REPOSITORY}.git" zz-cabease-log
+            git -C "$T" push -q -f "https://x-access-token:${GH_TOKEN_RUN}@github.com/${GITHUB_REPOSITORY}.git" zz-cable-log
           }
           fail() { echo "RESULT: FAILED — $*"; echo "FAILED: $*" > "$W/result.txt"; publish fail; exit 1; }
           export PATH="$HOME/.local/pyenv/bin:$HOME/.local/node-v22.12.0-darwin-arm64/bin:$HOME/.local/bin:/usr/local/bin:/opt/homebrew/bin:$PATH"
