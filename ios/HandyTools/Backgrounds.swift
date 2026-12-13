@@ -201,6 +201,9 @@ struct ToolPageArt: View {
     @Environment(\.colorScheme) private var scheme
     var body: some View {
         let name = TenzyArt.name(id: id, theme: theme.current, scheme: scheme, kind: .page)
+        // Aurora (the default): every tool page sits on the same aurora night as the concepts; the tool's own art is in
+        // its header instead of behind the controls.
+        if theme.current == .aurora { AuroraGround() } else {
         ZStack {
             HandyColor.bg
             Image(name)
@@ -219,5 +222,6 @@ struct ToolPageArt: View {
         }
         .ignoresSafeArea()
         .allowsHitTesting(false)
+        }
     }
 }
