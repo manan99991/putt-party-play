@@ -1,3 +1,4 @@
 SLOW| main thread busy at 10:49:42 (sample 4): 100% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:)
 SLOW| main thread busy at 10:54:22 (sample 5): 92% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:)
 HANG| main thread stuck at 10:54:37 (sample 6): 92% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:)
+SLOW| main thread busy at 10:58:31 (sample 7): 100% busy in: closure #1 in closure #1 in ChainRunView.runBody.getter | closure #1 in closure #1 in closure #1 in ChainRunView.runBody.getter | Chain.unavailable.getter | Block.unavailable.getter
