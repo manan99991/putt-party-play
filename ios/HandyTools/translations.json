@@ -1919,6 +1919,16 @@
   "pt": "Uma foto",
   "zh": "一张照片"
  },
+ "A photo list for insurance, room by room": {
+  "de": "Eine Fotoliste für die Versicherung, Raum für Raum",
+  "es": "Una lista con fotos para el seguro, por habitaciones",
+  "fr": "Une liste photo pour l'assurance, pièce par pièce",
+  "hi": "बीमे के लिए कमरे-दर-कमरे फ़ोटो सूची",
+  "it": "Una lista con foto per l'assicurazione, stanza per stanza",
+  "ja": "保険用の写真リストを部屋ごとに",
+  "pt": "Uma lista com fotos para o seguro, divisão a divisão",
+  "zh": "按房间拍照列清单，方便保险"
+ },
  "A photo of people": {
   "de": "Ein Foto von Menschen",
   "es": "Una foto de personas",
@@ -6528,6 +6538,16 @@
   "ja": "開ける前に、できれば全面を",
   "pt": "Antes de abrir, de todos os lados se puder",
   "zh": "打开前，尽量拍到每一面"
+ },
+ "Before you post a photo anywhere": {
+  "de": "Bevor du ein Foto irgendwo postest",
+  "es": "Antes de publicar una foto",
+  "fr": "Avant de publier une photo",
+  "hi": "कहीं भी फ़ोटो पोस्ट करने से पहले",
+  "it": "Prima di pubblicare una foto",
+  "ja": "写真を投稿する前に",
+  "pt": "Antes de publicar uma foto",
+  "zh": "发布照片之前"
  },
  "Before you reply": {
   "de": "Bevor du antwortest",
@@ -15899,6 +15919,16 @@
   "pt": "Duplicadas",
   "zh": "重复项"
  },
+ "Duplicates, big videos": {
+  "de": "Doppelte, große Videos",
+  "es": "Duplicados, vídeos grandes",
+  "fr": "Doublons, grosses vidéos",
+  "hi": "डुप्लिकेट, बड़े वीडियो",
+  "it": "Duplicati, video pesanti",
+  "ja": "重複・大きな動画",
+  "pt": "Duplicados, vídeos grandes",
+  "zh": "重复照片、大视频"
+ },
  "Duplicates, big videos and old screenshots, reviewed first.": {
   "de": "Duplikate, große Videos und alte Screenshots – erst prüfen.",
   "es": "Duplicados, vídeos grandes y capturas viejas, revisados antes.",
@@ -16938,6 +16968,16 @@
   "ja": "均一な光、強い影なし",
   "pt": "Luz uniforme, sem sombras fortes",
   "zh": "光线均匀，没有明显阴影"
+ },
+ "Even on silent": {
+  "de": "Auch im Lautlos-Modus",
+  "es": "Incluso en silencio",
+  "fr": "Même en silencieux",
+  "hi": "साइलेंट पर भी",
+  "it": "Anche in silenzioso",
+  "ja": "マナーモードでも",
+  "pt": "Mesmo em silêncio",
+  "zh": "静音也能响"
  },
  "Even out the light": {
   "de": "Licht ausgleichen",
@@ -21268,6 +21308,26 @@
   "ja": "おもしろ顔、背景、音楽、ルック",
   "pt": "Caras divertidas, fundos, música, looks",
   "zh": "搞笑脸、背景、音乐、风格"
+ },
+ "Funny faces, music": {
+  "de": "Lustige Gesichter, Musik",
+  "es": "Caras graciosas, música",
+  "fr": "Visages drôles, musique",
+  "hi": "मज़ेदार चेहरे, संगीत",
+  "it": "Facce buffe, musica",
+  "ja": "おもしろ顔・音楽",
+  "pt": "Caras engraçadas, música",
+  "zh": "搞怪脸、音乐"
+ },
+ "Funny lines written for your photo": {
+  "de": "Lustige Sprüche für dein Foto",
+  "es": "Frases graciosas para tu foto",
+  "fr": "Des phrases drôles pour votre photo",
+  "hi": "आपकी फ़ोटो के लिए मज़ेदार लाइनें",
+  "it": "Frasi divertenti per la tua foto",
+  "ja": "写真におもしろい一言を",
+  "pt": "Frases engraçadas para a sua foto",
+  "zh": "为照片写搞笑文字"
  },
  "Funny moments": {
   "de": "Lustige Momente",
@@ -31479,6 +31539,16 @@
   "pt": "Manual: ISO baixo + obturador lento para fotos noturnas limpas com tripé; obturador rápido para congelar o movimento. As zebras mostram o que está a estourar.",
   "zh": "手动：低 ISO + 慢快门，用三脚架拍出干净的夜景；高速快门凝固动作。斑马纹显示过曝区域。"
  },
+ "Many photos, one": {
+  "de": "Viele Fotos, ein Bild",
+  "es": "Muchas fotos, una",
+  "fr": "Plusieurs photos, une",
+  "hi": "कई फ़ोटो, एक तस्वीर",
+  "it": "Tante foto, una",
+  "ja": "複数の写真を1枚に",
+  "pt": "Muitas fotos, uma",
+  "zh": "多张照片合一"
+ },
  "Mapo dishes are usually made with minced beef or pork": {
   "de": "Mapo-Gerichte werden meist mit Hackfleisch vom Rind oder Schwein gemacht",
   "es": "Los platos mapo suelen llevar carne picada de ternera o cerdo",
@@ -34008,6 +34078,16 @@
   "ja": "車を見失わない",
   "pt": "Nunca perca seu carro",
   "zh": "再也不会找不到车"
+ },
+ "Never miss a dose": {
+  "de": "Keine Dosis verpassen",
+  "es": "No olvides ninguna dosis",
+  "fr": "Ne ratez aucune prise",
+  "hi": "कोई ख़ुराक न छूटे",
+  "it": "Non saltare una dose",
+  "ja": "飲み忘れゼロ",
+  "pt": "Nunca falhe uma dose",
+  "zh": "不再漏服"
  },
  "Never miss a dose or a refill": {
   "de": "Keine Dosis und kein Nachkauf verpasst",
@@ -39319,6 +39399,16 @@
   "pt": "Papel e filme",
   "zh": "纸张与胶片"
  },
+ "Paper to a clean, searchable PDF": {
+  "de": "Papier zu einem sauberen, durchsuchbaren PDF",
+  "es": "Papel a un PDF limpio y con búsqueda",
+  "fr": "Du papier à un PDF net et consultable",
+  "hi": "काग़ज़ से साफ़, सर्चेबल PDF",
+  "it": "Da carta a un PDF pulito e ricercabile",
+  "ja": "紙をきれいで検索できるPDFに",
+  "pt": "Papel para um PDF limpo e pesquisável",
+  "zh": "纸张变成清晰、可搜索的 PDF"
+ },
  "Paperwork for the year": {
   "de": "Unterlagen fürs Jahr",
   "es": "Papeles del año",
@@ -40228,6 +40318,16 @@
   "ja": "写真ガイド",
   "pt": "Guia de fotos",
   "zh": "拍照指南"
+ },
+ "Photo of it → the fix": {
+  "de": "Foto davon → die Lösung",
+  "es": "Una foto → la solución",
+  "fr": "Une photo → la solution",
+  "hi": "उसकी फ़ोटो → हल",
+  "it": "Una foto → la soluzione",
+  "ja": "写真を撮る→直し方",
+  "pt": "Uma foto → a solução",
+  "zh": "拍一张 → 解决办法"
  },
  "Photo of the problem added": {
   "de": "Foto des Problems hinzugefügt",
@@ -44078,6 +44178,16 @@
   "ja": "雨",
   "pt": "Chuva",
   "zh": "雨声"
+ },
+ "Rain, waves or fan noise to fall asleep to": {
+  "de": "Regen, Wellen oder Ventilator zum Einschlafen",
+  "es": "Lluvia, olas o ventilador para dormirte",
+  "fr": "Pluie, vagues ou ventilateur pour s'endormir",
+  "hi": "सोने के लिए बारिश, लहरें या पंखे की आवाज़",
+  "it": "Pioggia, onde o ventilatore per addormentarti",
+  "ja": "雨・波・扇風機の音で眠りに",
+  "pt": "Chuva, ondas ou ventoinha para adormecer",
+  "zh": "雨声、海浪或风扇声助眠"
  },
  "Rain, waves, fire, birdsong — mix your own": {
   "de": "Regen, Wellen, Feuer, Vogelgesang – selbst gemischt",
@@ -48339,6 +48449,16 @@
   "pt": "Salvar info da música",
   "zh": "保存歌曲信息"
  },
+ "Save spot": {
+  "de": "Ort speichern",
+  "es": "Guardar sitio",
+  "fr": "Enregistrer",
+  "hi": "जगह सेव करें",
+  "it": "Salva posto",
+  "ja": "場所を保存",
+  "pt": "Guardar local",
+  "zh": "保存位置"
+ },
  "Save the backup file": {
   "de": "Backup-Datei speichern",
   "es": "Guardar el archivo de copia",
@@ -48518,6 +48638,16 @@
   "ja": "中身を保存する",
   "pt": "Guardar o que tem nela",
   "zh": "保存其中的内容"
+ },
+ "Save where you parked": {
+  "de": "Speichern, wo du parkst",
+  "es": "Guarda dónde aparcaste",
+  "fr": "Enregistrez où vous êtes garé",
+  "hi": "सेव करें कि कहाँ पार्क किया",
+  "it": "Salva dove hai parcheggiato",
+  "ja": "駐車した場所を保存",
+  "pt": "Guarde onde estacionou",
+  "zh": "记住停车位置"
  },
  "Save where you parked, walk straight back": {
   "de": "Speichern, wo du geparkt hast, direkt zurücklaufen",
@@ -53599,6 +53729,16 @@
   "pt": "Fotografe o recibo e veja quanto cada um deve",
   "zh": "拍下小票，看每人该付多少"
  },
+ "Snap the receipt, send each share": {
+  "de": "Beleg knipsen, Anteile senden",
+  "es": "Foto del ticket, envía cada parte",
+  "fr": "Photographie le ticket, envoie les parts",
+  "hi": "रसीद की फ़ोटो लें, सबका हिस्सा भेजें",
+  "it": "Fotografa lo scontrino, invia le quote",
+  "ja": "レシートを撮って、各自の分を送る",
+  "pt": "Fotografe o recibo, envie cada parte",
+  "zh": "拍下小票，发送每人份额"
+ },
  "Snap the receipt, tap who had what, send each person their share": {
   "de": "Beleg fotografieren, antippen, wer was hatte, jedem seinen Anteil schicken",
   "es": "Fotografía el ticket, toca quién tomó qué y envía a cada uno su parte",
@@ -54658,6 +54798,16 @@
   "ja": "スポーツバー",
   "pt": "Bar esportivo",
   "zh": "体育酒吧"
+ },
+ "Spot fake links": {
+  "de": "Gefälschte Links erkennen",
+  "es": "Detecta enlaces falsos",
+  "fr": "Repérer les faux liens",
+  "hi": "नकली लिंक पहचानें",
+  "it": "Scopri link falsi",
+  "ja": "偽リンクを見抜く",
+  "pt": "Detete links falsos",
+  "zh": "识别虚假链接"
  },
  "Spot scams, see why": {
   "de": "Betrug erkennen, mit Begründung",
@@ -57038,6 +57188,16 @@
   "ja": "飲んだ ✓",
   "pt": "Tomei ✓",
   "zh": "已服用 ✓"
+ },
+ "Taken?": {
+  "de": "Genommen?",
+  "es": "¿Tomada?",
+  "fr": "Prise ?",
+  "hi": "ले ली?",
+  "it": "Presa?",
+  "ja": "飲んだ？",
+  "pt": "Tomou?",
+  "zh": "已服用？"
  },
  "Takes just the article from a link, translates it into English and reads it to you.": {
   "de": "Nimmt nur den Artikel aus einem Link, übersetzt ihn ins Englische und liest ihn dir vor.",
@@ -60599,6 +60759,16 @@
   "pt": "A Aventura",
   "zh": "冒险"
  },
+ "The Everything App": {
+  "de": "Die Alles-App",
+  "es": "La app para todo",
+  "fr": "L'appli pour tout",
+  "hi": "सब कुछ करने वाला ऐप",
+  "it": "L'app per tutto",
+  "ja": "なんでもアプリ",
+  "pt": "A app para tudo",
+  "zh": "万能应用"
+ },
  "The Kid": {
   "de": "Der Kleine",
   "es": "El Chico",
@@ -63869,6 +64039,16 @@
   "pt": "Hoje às",
   "zh": "今天"
  },
+ "Today for you": {
+  "de": "Heute für dich",
+  "es": "Hoy para ti",
+  "fr": "Aujourd'hui pour vous",
+  "hi": "आज आपके लिए",
+  "it": "Oggi per te",
+  "ja": "今日のおすすめ",
+  "pt": "Hoje para si",
+  "zh": "今日为你"
+ },
  "Today so far:": {
   "de": "Heute bisher:",
   "es": "Hoy por ahora:",
@@ -65178,6 +65358,16 @@
   "ja": "試しに検索：",
   "pt": "Experimente buscar",
   "zh": "试着搜索"
+ },
+ "Try something new": {
+  "de": "Probier etwas Neues",
+  "es": "Prueba algo nuevo",
+  "fr": "Essayez autre chose",
+  "hi": "कुछ नया आज़माएँ",
+  "it": "Prova qualcosa di nuovo",
+  "ja": "新しいことを試そう",
+  "pt": "Experimente algo novo",
+  "zh": "试试新功能"
  },
  "Try straight from above, or a 45° angle near a window.": {
   "de": "Probier's direkt von oben oder im 45°-Winkel am Fenster.",
@@ -68749,6 +68939,16 @@
   "pt": "O que o Tenzy corrigiu",
   "zh": "Tenzy 修复的内容"
  },
+ "What an email or contract really means": {
+  "de": "Was eine E-Mail oder ein Vertrag wirklich bedeutet",
+  "es": "Qué significa de verdad un correo o contrato",
+  "fr": "Ce que veut vraiment dire un e-mail ou un contrat",
+  "hi": "किसी ईमेल या अनुबंध का असली मतलब",
+  "it": "Cosa significa davvero un'email o un contratto",
+  "ja": "メールや契約の本当の意味",
+  "pt": "O que um email ou contrato quer mesmo dizer",
+  "zh": "邮件或合同的真正含义"
+ },
  "What and when — it can open a helper": {
   "de": "Was und wann – sie kann einen Helfer öffnen",
   "es": "Qué y cuándo: puede abrir un asistente",
@@ -69238,6 +69438,16 @@
   "ja": "持ち物を写真と金額つきで。保険にすぐ使える",
   "pt": "O que você tem, com fotos e valores, pronto para o seguro",
   "zh": "你的物品，含照片和价值，随时用于保险"
+ },
+ "What you pay for each month, and how to cancel": {
+  "de": "Was du jeden Monat zahlst und wie du kündigst",
+  "es": "Lo que pagas cada mes y cómo cancelarlo",
+  "fr": "Ce que vous payez chaque mois, et comment résilier",
+  "hi": "हर महीने क्या भरते हैं और कैसे रद्द करें",
+  "it": "Cosa paghi ogni mese e come disdire",
+  "ja": "毎月の支払いと解約方法",
+  "pt": "O que paga todos os meses e como cancelar",
+  "zh": "每月付了什么、怎么取消"
  },
  "What you sell or charge, with prices. Send it as a PDF, and pick from it on an invoice.": {
   "de": "Was du verkaufst oder berechnest, mit Preisen. Als PDF senden und auf Rechnungen daraus wählen.",
@@ -71948,6 +72158,16 @@
   "ja": "朝のひとことで今日がわかる",
   "pt": "O seu dia numa nota de manhã",
   "zh": "一条早间消息看清今天"
+ },
+ "Your day in one note: doses, bills, weather": {
+  "de": "Dein Tag in einer Notiz: Medikamente, Rechnungen, Wetter",
+  "es": "Tu día en una nota: dosis, facturas, tiempo",
+  "fr": "Votre journée en une note : prises, factures, météo",
+  "hi": "एक नोट में आपका दिन: दवा, बिल, मौसम",
+  "it": "La tua giornata in una nota: dosi, bollette, meteo",
+  "ja": "1日をひとまとめ：服薬・請求・天気",
+  "pt": "O seu dia numa nota: doses, contas, tempo",
+  "zh": "一条笔记看全天：服药、账单、天气"
  },
  "Your delete pile": {
   "de": "Dein Löschstapel",

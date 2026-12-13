@@ -173,6 +173,6 @@ enum HeldFacts {
 /// The illustrated pictures (4 Dec, soft 3D set): "art-<tool id>" for a tool or job, "have-<kind>" for a file type.
 /// nil when a tool has no drawn picture yet, so callers fall back to its symbol.
 enum ToolArt {
-    static func image(_ id: String) -> UIImage? { UIImage(named: "art-\(id)") }
+    static func image(_ id: String) -> UIImage? { UIImage(named: "art-\(id)") ?? UIImage(named: "tool_\(id)") }
     static func have(_ kind: String) -> UIImage? { UIImage(named: "have-\(kind)") }
 }

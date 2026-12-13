@@ -21,6 +21,9 @@ final class ScreenshotTests: XCTestCase {
                       "fx-bg": "background=night,funny=sunglasses,tab=background",
                       "fx-stack": "funny=crown,look=golden,light=leak,sparkle=hearts,tab=look"][r]
             app.launchArguments = ["-screenshots", "-uitest", "-sample", "-route", fx == nil ? r : "celebrate"] + (fx.map { ["-fx", $0] } ?? [])
+            // "home-lived" (12 Dec): Home the way a real phone has it — a parked car and today's cards up — not the
+            // empty first-visit Home the store shots use (a card up once left a gap that no shot caught).
+            if r == "home-lived" { app.launchArguments = ["-uitest", "-seedcar", "-sample", "-route", "home"] }
             app.launch()
             guard app.wait(for: .runningForeground, timeout: 30) else { continue }
             // A system prompt (speech, photos…) is answered with Allow first, so it doesn't sit over every picture.

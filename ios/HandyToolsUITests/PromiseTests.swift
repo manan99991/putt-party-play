@@ -37,7 +37,8 @@ final class PromiseTests: XCTestCase {
             XCTAssertTrue(any[id].firstMatch.isHittable, "\(id) isn't on screen without scrolling")
         }
         // 30 Nov: the space under the categories holds helpers that aren't already above (nothing shown twice).
-        XCTAssertTrue(any["home-autoruns"].firstMatch.exists, "Home has no way into the daily autoruns")
+        // 12 Dec (the Figma Home): the daily autoruns live in the My stuff tab; Home ends on Try something new.
+        XCTAssertTrue(any["home-try"].firstMatch.exists, "Home has no Try something new card")
         // 4 Dec redesign: today's three job cards, and "All tools" opens every tool by group.
         let cards = any.matching(NSPredicate(format: "identifier BEGINSWITH 'try-'")).allElementsBoundByIndex
         XCTAssertGreaterThanOrEqual(cards.count, 1, "Home has no job cards")
@@ -794,7 +795,7 @@ final class PromiseTests: XCTestCase {
         let cards = any.matching(NSPredicate(format: "identifier BEGINSWITH 'try-'")).allElementsBoundByIndex.map(\.identifier)
         XCTAssertFalse(cards.isEmpty, "no job cards on Home")
         XCTAssertEqual(cards.filter { !onScreen($0) }, [], "job cards below the fold")
-        XCTAssertTrue(onScreen("home-autoruns"), "Working quietly card below the fold")
+        XCTAssertTrue(onScreen("home-try"), "Try something new card below the fold")
         // Typing: the mic becomes "Make it", the camera steps aside, and Make it works.
         let field = app.textFields["describe-field"].exists ? app.textFields["describe-field"] : app.textViews["describe-field"]
         field.tap()
@@ -1201,11 +1202,11 @@ final class PromiseTests: XCTestCase {
         app.launch()
         let any = app.descendants(matching: .any)
         XCTAssertTrue(any["describe-field"].firstMatch.waitForExistence(timeout: 25))
-        let last = any["home-autoruns"].firstMatch
-        XCTAssertTrue(last.waitForExistence(timeout: 10), "the daily-autoruns card is missing from Home")
+        let last = any["home-try"].firstMatch
+        XCTAssertTrue(last.waitForExistence(timeout: 10), "the Try something new card is missing from Home")
         let screen = app.windows.firstMatch.frame
-        XCTAssertTrue(last.isHittable, "the daily-autoruns card is cut off — Home is taller than the screen")
-        XCTAssertLessThanOrEqual(last.frame.maxY, screen.maxY - 40, "the daily-autoruns card runs under the tab bar")
+        XCTAssertTrue(last.isHittable, "the Try something new card is cut off — Home is taller than the screen")
+        XCTAssertLessThanOrEqual(last.frame.maxY, screen.maxY - 40, "the Try something new card runs under the tab bar")
         let fit = any["fitsteps"].firstMatch
         let top = any["describe-field"].firstMatch
         print("DIAG| home before swipe: card \(last.frame) top \(top.frame) window \(screen) fit \(fit.exists ? (fit.value as? String ?? "?") : "none")")

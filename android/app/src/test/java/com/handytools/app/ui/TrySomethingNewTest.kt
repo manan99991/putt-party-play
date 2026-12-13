@@ -23,4 +23,7 @@ class TrySomethingNewTest {
         HomeShelves.tryNext.forEach { assertTrue("${it.route} isn't a tool on Home", it.route in routes) }
         assertEquals(HomeShelves.tryNext.size, HomeShelves.tryNext.map { it.route }.toSet().size)
     }
+    @Test fun neverSuggestsWhatTodayForYouAlreadyShows() {
+        repeat(30) { d -> assertTrue(HomeShelves.suggestion(emptySet(), d)!!.route !in setOf("medreminder", "parked", "gpsdash")) }
+    }
 }

@@ -539,6 +539,8 @@ struct BuilderView: View {
     }
     /// "For you now" cards; a short screen shows only the most pressing one so a full tab still fits.
     @State private var forYou: [ForYou.Card] = []
+    /// What Today for you is built from: the parked car and today's doses.
+    @State private var facts = ForYou.Facts()
     private var shownCards: [ForYou.Card] { (Launch.screenshots || builtIn != nil) ? [] : Array(forYou.prefix(shortScreen ? 1 : ForYou.maxCards)) }
     /// Tools tab: the category a tile above was tapped for (the page scrolls to it), and the find-a-tool box.
     @State private var findTool = ""
@@ -551,7 +553,7 @@ struct BuilderView: View {
     private func loadForYou() async {
         let f = await ForYou.gather()
         let c = ForYou.cards(f, hidden: ForYou.hidden, off: ForYou.off)
-        withAnimation(.easeOut(duration: HandyMotion.fast)) { forYou = c }
+        withAnimation(.easeOut(duration: HandyMotion.fast)) { forYou = c; facts = f }
     }
     /// The first-minute demo: until it's tried or dismissed, Home offers to show a real job on a sample.
     @AppStorage("tenzy.firstTry") private var triedFirst = false
@@ -1054,21 +1056,21 @@ struct BuilderView: View {
             if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             haveRow(k)
             gettingReadyRow
-            // For you now: what today needs from Tenzy (one card, so Home still fits one screen).
-            if !shownCards.isEmpty { ForYouCards(cards: Array(shownCards.prefix(1))) { Task { await loadForYou() } } }
-            // Ready for you: one thing Tenzy already prepared from a photo just taken. It takes one idea's place.
+            // The Figma design (Manan, 12 Dec: "looks perfect"), the same on iPhone and Android: Today for you (the car
+            // and the next dose, side by side, or the way to set them up), then Most loved, then one helpful tool this
+            // person hasn't opened yet (Manan, 12 Dec: "show a tool they haven't used"). The tiles take whatever room is
+            // left, so Home is full to the tab bar whatever cards are up (12 Dec, his iPhone: two cards left a gap).
+            TodayForYou(car: Launch.screenshots ? nil : facts.car, dose: Launch.screenshots ? nil : TodayForYou.nextDose(facts), k: k) {
+                Task { await loadForYou() }
+            }
+            // One more card at most: a photo Tenzy got ready, or what else today needs (a bill, a birthday…).
+            let extra = shownCards.filter { $0.kind != .car && $0.kind != .dose }
             if let r = ready.first, builtIn == nil { readyCard(r) }
-            // 11 Dec, Manan's iPhone: with a For-you card up, the bottom fifth of a tall phone sat empty. Tall phones get
-            // one more idea (FitSteps still shrinks Home if it wouldn't fit).
-            // 11 Dec: the jobs are a two-column grid of illustrated tiles, and whatever room is left is handed to it, so
-            // Home is full to the tab bar on every phone. A card above (For you, Ready for you) takes a row on smaller phones.
-            let cardsUp = !shownCards.isEmpty || (!ready.isEmpty && builtIn == nil)
-            let tall = UIScreen.main.bounds.height >= 840
-            let rows = compact ? 1 : (cardsUp ? (tall ? 2 : 1) : (UIScreen.main.bounds.height >= 900 ? 3 : 2))
-            tryRow(k, rows: rows)
-            NavigationLink(value: "smartruns") { QuietCard(running: autorunsOn) }
-                .task { autorunsOn = await AutorunCount.now() }
-                .buttonStyle(.plain).accessibilityIdentifier("home-autoruns")
+            else if let c = extra.first { ForYouCards(cards: [c]) { Task { await loadForYou() } } }
+            lovedRow(k, rows: compact ? 1 : 2)
+            if let t = TryNew.suggestion(used: Set(ToolDays.all().keys).union(HomePicks.uses.keys), day: ToolDays.day(Date())) {
+                TryNewCard(pick: t)
+            }
         }
     }
 
@@ -1125,7 +1127,7 @@ struct BuilderView: View {
                         .lineLimit(1).accessibilityAddTraits(.isHeader)
                     // The first-visit "See it work" takes the promise's place, so Home still fits one screen (28 Nov).
                     if offerFirstTry { firstTry } else {
-                        Text(L("Give it anything. It does the rest.")).font(.system(size: 14, weight: .medium)).foregroundStyle(HandyColor.textSecondary)
+                        Text(L("The Everything App")).font(.system(size: 14, weight: .medium)).foregroundStyle(HandyColor.textSecondary)
                             .lineLimit(1).minimumScaleFactor(0.8)
                     }
                 }
@@ -1135,12 +1137,12 @@ struct BuilderView: View {
         }
     }
 
-    /// Try these right now: today's jobs as an illustrated two-column grid (a new set every day), and the way to every tool.
-    private func tryRow(_ k: CGFloat = 1, rows: Int) -> some View {
-        let picks = HomeStarters.today(count: rows * 2, known: { id in TOOLS.contains { $0.id == id } })
-        return VStack(alignment: .leading, spacing: HandySpacing.s8 * k) {
+    /// Most loved (the Figma design): six everyday jobs, three across, and the way to every tool. The tiles grow into
+    /// whatever room is left, so nothing sits blank under them.
+    private func lovedRow(_ k: CGFloat = 1, rows: Int) -> some View {
+        VStack(alignment: .leading, spacing: HandySpacing.s8 * k) {
             HStack(alignment: .firstTextBaseline) {
-                Text(L("Try these right now")).font(.system(size: 21, weight: .bold, design: .serif)).foregroundStyle(HandyColor.textPrimary)
+                Text(L("Most loved")).font(.system(size: 21, weight: .bold, design: .serif)).foregroundStyle(HandyColor.textPrimary)
                     .lineLimit(1).minimumScaleFactor(0.8).accessibilityAddTraits(.isHeader)
                 Spacer()
                 NavigationLink(value: "allhelpers") {
@@ -1152,7 +1154,8 @@ struct BuilderView: View {
                 }
                 .buttonStyle(.plain).accessibilityIdentifier("home-browse")
             }
-            MakeGrid(picks: picks, rows: max(1, (picks.count + 1) / 2), base: max(112, 126 * k), gap: 10 * k)
+            LovedGrid(picks: Array(HomeLoved.picks.prefix(rows * 3)), rows: rows, base: max(104, 118 * k), gap: 8 * k,
+                      locked: { id in !storeState.isPremium && (TOOLS.first { $0.id == id }?.pro ?? false) })
         }
     }
 
