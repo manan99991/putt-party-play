@@ -1,3 +1,4 @@
 SLOW| main thread busy at 16:47:28 (sample 6): 100% busy in: closure #1 in AuroraGround.body.getter | protocol witness for View.body.getter in conformance BuilderView | BuilderView.body.getter | L(_:)
 HANG| main thread stuck at 16:47:33 (sample 7): 100% busy in: closure #1 in AuroraGround.body.getter | protocol witness for View.body.getter in conformance BuilderView | BuilderView.body.getter | L(_:)
 SLOW| main thread busy at 16:56:17 (sample 19): 100% busy in: closure #1 in AuroraGround.body.getter | static AuroraGround.picture(_:) | protocol witness for static View._makeViewList(view:inputs:) in conformance HaveTile
+SLOW| main thread busy at 17:03:26 (sample 29): 100% busy in: closure #1 in AuroraGround.body.getter | protocol witness for View.body.getter in conformance BuilderView | protocol witness for static View._makeViewList(view:inputs:) in conformance BuilderView | static AuroraGround.picture(_:)
