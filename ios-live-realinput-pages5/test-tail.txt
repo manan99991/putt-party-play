@@ -1,40 +1,40 @@
-    t =   831.72s Find the Target Application 'com.tenzy.toolkit'
-    t =   832.28s Added attachment named 'pricecheck — result'
-    t =   832.28s Get all elements bound by index for: Descendants matching type Button
-    t =   832.32s Checking existence of `Button (Element at index 0)`
-    t =   832.36s Find the Button (Element at index 0)
-    t =   832.40s Find the "BackButton" Button
-    t =   832.46s Find the "BackButton" Button
-    t =   832.49s Checking existence of `Button (Element at index 1)`
-    t =   832.53s Find the Button (Element at index 1)
-    t =   832.58s Checking existence of `Button (Element at index 2)`
-    t =   832.62s Find the Button (Element at index 2)
-    t =   832.68s Checking existence of `Button (Element at index 3)`
-    t =   832.72s Find the Button (Element at index 3)
-    t =   832.75s Checking existence of `Button (Element at index 4)`
-    t =   832.78s Find the Button (Element at index 4)
-    t =   832.82s Checking existence of `Button (Element at index 5)`
-    t =   832.88s Find the Button (Element at index 5)
-    t =   832.93s Checking existence of `Button (Element at index 6)`
-    t =   832.97s Find the Button (Element at index 6)
-    t =   833.03s Checking existence of `Button (Element at index 7)`
-    t =   833.06s Find the Button (Element at index 7)
-    t =   833.10s Checking existence of `Button (Element at index 8)`
-    t =   833.13s Find the Button (Element at index 8)
-    t =   833.17s Checking existence of `Button (Element at index 9)`
-    t =   833.24s Find the Button (Element at index 9)
-    t =   833.28s Find the "BackButton" Button
-    t =   833.33s Find the "BackButton" Button
-    t =   833.36s Find the Window (First Match)
-    t =   833.38s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
-    t =   833.47s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
-    t =   833.51s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
-    t =   833.57s Get all elements bound by index for: Descendants matching type Button
-    t =   833.61s Checking existence of `Button (Element at index 0)`
-    t =   833.65s Find the Button (Element at index 0)
-    t =   833.72s Find the "BackButton" Button
-    t =   833.78s Swipe up Target Application 'com.tenzy.toolkit'
-    t =   833.78s     Wait for com.tenzy.toolkit to idle
-    t =   833.78s     Find the Target Application 'com.tenzy.toolkit'
-    t =   833.83s     Check for interrupting elements affecting "Tenzy" Application
-    t =   833.89s     Synthesize event
+    t =   523.14s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
+    t =   523.17s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
+    t =   523.20s Get all elements bound by index for: Descendants matching type Button
+    t =   523.24s Checking existence of `Button (Element at index 0)`
+    t =   523.26s Find the Button (Element at index 0)
+    t =   523.34s Find the "BackButton" Button
+    t =   523.37s Swipe up Target Application 'com.tenzy.toolkit'
+    t =   523.37s     Wait for com.tenzy.toolkit to idle
+    t =   523.38s     Find the Target Application 'com.tenzy.toolkit'
+    t =   523.41s     Check for interrupting elements affecting "Tenzy" Application
+    t =   523.44s     Synthesize event
+    t =   523.88s     Wait for com.tenzy.toolkit to idle
+    t =   525.41s Find the Window (First Match)
+    t =   525.94s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
+    t =   526.27s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
+    t =   526.30s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
+    t =   526.32s Get all elements bound by index for: Descendants matching type Button
+    t =   526.35s Checking existence of `Button (Element at index 0)`
+    t =   526.48s Find the Button (Element at index 0)
+    t =   526.69s Find the "BackButton" Button
+    t =   526.73s Swipe up Target Application 'com.tenzy.toolkit'
+    t =   526.73s     Wait for com.tenzy.toolkit to idle
+    t =   526.73s     Find the Target Application 'com.tenzy.toolkit'
+    t =   526.87s     Check for interrupting elements affecting "Tenzy" Application
+    t =   526.93s     Synthesize event
+    t =   527.38s     Wait for com.tenzy.toolkit to idle
+    t =   528.87s Find the Window (First Match)
+    t =   528.87s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
+    t =   528.89s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
+    t =   528.91s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
+    t =   528.95s Get all elements bound by index for: Descendants matching type Button
+    t =   528.98s Checking existence of `Button (Element at index 0)`
+    t =   529.00s Find the Button (Element at index 0)
+    t =   529.03s Find the "BackButton" Button
+    t =   529.05s Swipe up Target Application 'com.tenzy.toolkit'
+    t =   529.05s     Wait for com.tenzy.toolkit to idle
+    t =   529.05s     Find the Target Application 'com.tenzy.toolkit'
+    t =   529.07s     Check for interrupting elements affecting "Tenzy" Application
+    t =   529.09s     Synthesize event
+    t =   529.54s     Wait for com.tenzy.toolkit to idle
