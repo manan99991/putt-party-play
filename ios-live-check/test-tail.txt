@@ -1,40 +1,40 @@
-2026-12-13 01:59:48.364909+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 01:59:48.382310+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 01:59:48.382408+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 01:59:48.399872+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 01:59:48.399972+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 01:59:48.418034+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 01:59:48.418136+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 01:59:48.437071+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 01:59:48.437161+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 01:59:48.456532+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 01:59:48.456663+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 01:59:48.477994+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 01:59:48.478099+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 01:59:48.581216+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 01:59:48.582337+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 01:59:49.111106+0000 HandyTools[23080:156813] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 01:59:49.111324+0000 HandyTools[23080:156813] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 01:59:49.111800+0000 HandyTools[23080:156813] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 01:59:49.116443+0000 HandyTools[23080:156813] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 01:59:49.116569+0000 HandyTools[23080:156813] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 01:59:49.117056+0000 HandyTools[23080:156813] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
-2026-12-13 01:59:49.117203+0000 HandyTools[23080:156813] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-13 01:59:49.130088+0000 HandyTools[23080:161967] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
-2026-12-13 01:59:49.952524+0000 HandyTools[23080:160712] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 01:59:49.953318+0000 HandyTools[23080:160712] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 01:59:50.511291+0000 HandyTools[23080:156813] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 01:59:50.511500+0000 HandyTools[23080:156813] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 01:59:50.511937+0000 HandyTools[23080:156813] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 01:59:50.512473+0000 HandyTools[23080:156813] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 01:59:50.512528+0000 HandyTools[23080:156813] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 01:59:50.512940+0000 HandyTools[23080:156813] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
-2026-12-13 01:59:50.513089+0000 HandyTools[23080:156813] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-13 01:59:50.534596+0000 HandyTools[23080:162385] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
-2026-12-13 01:59:51.211612+0000 HandyTools[23080:131298] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 01:59:51.344947+0000 HandyTools[23080:160712] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 01:59:51.472078+0000 HandyTools[23080:160816] [Context] [PREFLIGHTING] context 0x105144a20: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-13 01:59:51.621798+0000 HandyTools[23080:153280] [Unknown process name] CGImageCreateMaskFromAlpha: Unsupported bitsPerComponent (8, must be 8) or bitsPerPixel (16, must be 32)
-2026-12-13 01:59:51.643497+0000 HandyTools[23080:153280] [Unknown process name] CGImageCreateMaskFromAlpha: Unsupported bitsPerComponent (8, must be 8) or bitsPerPixel (16, must be 32)
-2026-12-13 01:59:51.665362+0000 HandyTools[23080:153280] [Unknown process name] CGImageCreateMaskFromAlpha: Unsupported bitsPerComponent (8, must be 8) or bitsPerPixel (16, must be 32)
-2026-12-13 01:59:51.691842+0000 HandyTools[23080:153280] [Unknown process name] CGImageCreateMaskFromAlpha: Unsupported bitsPerComponent (8, must be 8) or bitsPerPixel (16, must be 32)
+  79 |     /// machine while the saved video played). Then the preview is a quick rendered copy with the effects on.
+
+Combine.Publishers.Autoconnect:2:14: note: generic class declared here
+ 1 | enum Publishers {
+ 2 | public class Autoconnect<Upstream> : Publisher where Upstream : ConnectablePublisher {
+   |              `- note: generic class declared here
+ 3 |     public typealias Output = Upstream.Output
+ 4 |     public typealias Failure = Upstream.Failure
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/CelebrateView.swift:77:17: warning: cannot use enum 'Publishers' in a property declaration member of a type not marked '@_implementationOnly'; 'Combine' was not imported by this file
+  75 |     @State private var probe = ""
+  76 |     /// Kept as a property: a timer made inside `body` restarts on every redraw and could keep missing its beat.
+  77 |     private let previewTick = Timer.publish(every: 0.3, on: .main, in: .common).autoconnect()
+     |                 `- warning: cannot use enum 'Publishers' in a property declaration member of a type not marked '@_implementationOnly'; 'Combine' was not imported by this file
+  78 |     /// This phone's player couldn't run the effects live (any video composition failed, -11800/-12784, on the build
+  79 |     /// machine while the saved video played). Then the preview is a quick rendered copy with the effects on.
+
+Combine.Publishers:2:13: note: enum declared here
+1 | @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+2 | public enum Publishers {
+  |             `- note: enum declared here
+3 | }
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainExtras.swift:126:67: warning: 'VNDetectBarcodesRequestRevision1' was deprecated in iOS 17.0: renamed to 'VNDetectBarcodesRequestRevision3' [#DeprecatedDeclaration]
+124 |         }
+125 |         guard let cg = padded.cgImage else { return nil }
+126 |         for revision in [VNDetectBarcodesRequest.currentRevision, VNDetectBarcodesRequestRevision1] {
+    |                                                                   |- warning: 'VNDetectBarcodesRequestRevision1' was deprecated in iOS 17.0: renamed to 'VNDetectBarcodesRequestRevision3' [#DeprecatedDeclaration]
+    |                                                                   `- note: use 'VNDetectBarcodesRequestRevision3' instead
+127 |             let request = VNDetectBarcodesRequest()
+128 |             request.revision = revision
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainMedia.swift:440:20: warning: 'AVMutableVideoComposition' was deprecated in iOS 26.0: Use AVVideoComposition.Configuration instead [#DeprecatedDeclaration]
+438 |         let asset = AVURLAsset(url: url)
+439 |         guard (try? await asset.loadTracks(withMediaType: .video))?.isEmpty == false else { return nil }
+440 |         let comp = AVMutableVideoComposition(asset: asset) { request in
+    |                    `- warning: 'AVMutableVideoComposition' was deprecated in iOS 26.0: Use AVVideoComposition.Configuration instead [#DeprecatedDeclaration]
+441 |             request.finish(with: change(request.sourceImage, request.compositionTime.seconds), context: nil)
+442 |         }
+
