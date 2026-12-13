@@ -305,6 +305,11 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
   `TENZY_PCC` Swift flag: ThinkBrain, Describe it (ChainPlanner) and AIEngine.run go cloud-first via `AIEngine.bestSessions`,
   with the phone's model as fallback. Receipts, scans, IDs, memes and comics stay on the phone (personal documents, and each
   person's cloud allowance is small and daily). To switch it on, only AFTER Apple grants the entitlement:
+  0. Requested 13 Dec 2026 at developer.apple.com/contact/request/private-cloud-compute — Request ID XU3AK3WUY7. Apple emails the
+     answer; once granted it shows at the top of the App ID's Capability Requests tab.
+  GRANTED 13 Dec 2026 (Apple email "You can now use Access to models on Private Cloud Compute entitlement").
+  The Fastfile now reads the entitlement key from the App Store profile and, when present, adds it to the entitlements
+  and builds with TENZY_PCC — so steps 2 happen by themselves once step 1 is done.
   1. Manan ticks Private Cloud Compute on the App ID (developer.apple.com › Identifiers › com.tenzy.toolkit › Capability Requests).
   2. Add `com.apple.developer.private-cloud-compute` = true to HandyTools.entitlements and `TENZY_PCC` to
      SWIFT_ACTIVE_COMPILATION_CONDITIONS for the app target in project.yml; Fastfile must regenerate the App Store profile.
@@ -336,3 +341,11 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
 - **A new Home tile changes PromiseTests' tab counts (12 Dec).** `PromiseTests.testHomeAndToolsTabsReachEveryTool` holds the number
   of tiles per tab, and it only runs in the TestFlight workflow, not the staging check, so the 1.2.69 run went red on counts
   alone. Whenever HomeShelves changes, update that table in the same commit.
+- **A tool's first job asks for notifications, and on a fresh simulator that alert can swallow the next tap (12 Dec).** The 1.2.69
+  re-send went red only on `testFinishedPhotoOpensFullSizeAndCloses`: the tap meant for the photo dismissed "Tenzy would like to
+  send you notifications", and the "still visible" card then slid the photo down. A UI test that taps right after a job finishes
+  must clear springboard alerts (Allow / Don't Allow) and retry the tap once the layout settles.
+- **Android: a suspend call (`.await()`) inside a non-inline lambda doesn't compile (12 Dec).** `joinToString { … await() }` failed
+  CI; `map`/`forEach`/`runCatching` are inline and fine. Use a plain `for` loop when in doubt.
+- **Android: every `Icons.Outlined.X` on a new tile needs its own import line in HomeScreen.kt (12 Dec).** A `sed` with a `$` anchor
+  silently matched nothing and CI failed on unresolved icons. Insert imports with an exact-string replace and grep that they landed.
