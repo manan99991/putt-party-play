@@ -1,6 +1,8 @@
 import SwiftUI
 import UIKit
 import LinkPresentation
+import AVFoundation
+import ImageIO
 
 /// Opens the phone's Share sheet over whatever is on screen, straight from UIKit.
 ///
@@ -21,7 +23,7 @@ import LinkPresentation
         // goes online to build a preview for any link it finds (a wa.me link, a page address) before it appears, and on a
         // slow network that held the screen still for seconds (caught by the result-page check on 1.2.69).
         let items = items.map { item -> Any in
-            if let u = item as? URL { return u.isFileURL ? ShareCopies.keep(u) : SharedWords(u.absoluteString, link: u) }
+            if let u = item as? URL { return u.isFileURL ? SharedFile(ShareCopies.keep(u)) : SharedWords(u.absoluteString, link: u) }
             if let t = item as? String { return SharedWords(t, link: nil) }
             return item
         }
@@ -48,6 +50,51 @@ final class SharedWords: NSObject, UIActivityItemSource {
         m.title = String(first.prefix(120))
         if let link { m.originalURL = link; m.url = link }
         return m
+    }
+}
+
+/// A file for the Share sheet with its title and picture handed over up front.
+/// 13 Dec: given a bare file the Share sheet reads it and draws a preview before it appears — on a long video or a big
+/// PDF that held the screen still while the sheet opened (caught freezing on a result page in the 1.2.69 redesign run).
+/// The preview picture is now made off the main thread and passed in as a promise; the file itself goes out unchanged.
+final class SharedFile: NSObject, UIActivityItemSource {
+    private let url: URL
+    init(_ url: URL) { self.url = url }
+    func activityViewControllerPlaceholderItem(_ c: UIActivityViewController) -> Any { url }
+    func activityViewController(_ c: UIActivityViewController, itemForActivityType t: UIActivity.ActivityType?) -> Any? { url }
+    func activityViewController(_ c: UIActivityViewController, dataTypeIdentifierForActivityType t: UIActivity.ActivityType?) -> String {
+        (try? url.resourceValues(forKeys: [.contentTypeKey]).contentType?.identifier) ?? "public.data"
+    }
+    func activityViewControllerLinkMetadata(_ c: UIActivityViewController) -> LPLinkMetadata? {
+        let m = LPLinkMetadata()
+        m.title = url.lastPathComponent
+        m.originalURL = url
+        let file = url
+        // The picture loads when the sheet asks for it, on a background queue — never while the sheet is opening.
+        let provider = NSItemProvider()
+        provider.registerObject(ofClass: UIImage.self, visibility: .all) { done in
+            DispatchQueue.global(qos: .userInitiated).async {
+                done(SharedFile.thumbnail(file), nil)
+            }
+            return nil
+        }
+        m.iconProvider = provider
+        return m
+    }
+    private static func thumbnail(_ url: URL) -> UIImage? {
+        let ext = url.pathExtension.lowercased()
+        if ["mov", "mp4", "m4v"].contains(ext) {
+            let g = AVAssetImageGenerator(asset: AVURLAsset(url: url)); g.appliesPreferredTrackTransform = true
+            g.maximumSize = CGSize(width: 240, height: 240)
+            return (try? g.copyCGImage(at: .zero, actualTime: nil)).map { UIImage(cgImage: $0) }
+        }
+        if ["jpg", "jpeg", "png", "heic", "webp", "gif"].contains(ext),
+           let src = CGImageSourceCreateWithURL(url as CFURL, nil),
+           let cg = CGImageSourceCreateThumbnailAtIndex(src, 0, [kCGImageSourceCreateThumbnailFromImageAlways: true,
+                                                               kCGImageSourceThumbnailMaxPixelSize: 240] as CFDictionary) {
+            return UIImage(cgImage: cg)
+        }
+        return nil
     }
 }
 

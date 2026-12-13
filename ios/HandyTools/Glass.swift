@@ -18,7 +18,37 @@ enum Look {
 }
 
 /// The aurora night every page sits on.
+/// 13 Dec: drawn once into a picture and reused. Drawn live, its big blurred light ribbons were redone on every frame of
+/// any animation on screen (a progress ring, a spinner) — on the test Macs that slowed a flipbook render past its limit,
+/// and on a phone it is battery spent on a background that never changes.
 struct AuroraGround: View {
+    @MainActor private static var cache: [String: UIImage] = [:]
+    var body: some View {
+        GeometryReader { g in
+            if let img = Self.picture(g.size) {
+                Image(uiImage: img).resizable().frame(width: g.size.width, height: g.size.height)
+            } else {
+                AuroraArt()
+            }
+        }
+        .ignoresSafeArea()
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+    @MainActor private static func picture(_ size: CGSize) -> UIImage? {
+        guard size.width > 10, size.height > 10 else { return nil }
+        let key = "\(Int(size.width))x\(Int(size.height))"
+        if let hit = cache[key] { return hit }
+        let r = ImageRenderer(content: AuroraArt().frame(width: size.width, height: size.height))
+        r.scale = 1   // soft light and gradients only: full resolution adds nothing but memory
+        guard let img = r.uiImage else { return nil }
+        cache[key] = img
+        return img
+    }
+}
+
+/// The aurora itself, as drawn (used once per screen size by AuroraGround).
+private struct AuroraArt: View {
     var body: some View {
         ZStack {
             Look.navy
@@ -50,9 +80,7 @@ struct AuroraGround: View {
             // A soft settle at the very bottom so the last row and the tab bar sit on calm ground.
             LinearGradient(colors: [.clear, Look.navy.opacity(0.55)], startPoint: .center, endPoint: .bottom)
         }
-        .ignoresSafeArea()
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
+        .clipped()
     }
 }
 
