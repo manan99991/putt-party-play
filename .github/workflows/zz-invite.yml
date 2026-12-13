@@ -47,6 +47,18 @@ jobs:
               a = u["attributes"]; un = a.get("username", "")
               vis = [x["id"] for x in u.get("relationships", {}).get("visibleApps", {}).get("data", []) or []]
               print("ASC user:", m(un), "roles", a.get("roles"), "allAppsVisible", a.get("allAppsVisible"), "zzzwarm visible", zz in vis, "mgg visible", mgg in vis)
+          import re
+          zgid = [x for x in g("/betaGroups", **{"filter[app]": zz})["data"] if x["attributes"]["isInternalGroup"]][0]["id"]
+          for t in good:
+              e = t["attributes"]["email"]; a = t["attributes"]
+              s1, x1 = post(f"/betaGroups/{zgid}/relationships/betaTesters", {"data": [{"type": "betaTesters", "id": t["id"]}]})
+              print("add existing tester to Zzzwarm ME →", s1, re.sub(r"[\w.+-]+@[\w.-]+", "<email>", x1)[:400] if s1 >= 300 else "ok")
+              if s1 >= 300:
+                  s2, x2 = post("/betaTesters", {"data": {"type": "betaTesters", "attributes": {"email": e, "firstName": a.get("firstName") or "Manan", "lastName": a.get("lastName") or "Shah"}, "relationships": {"betaGroups": {"data": [{"type": "betaGroups", "id": zgid}]}}}})
+                  print("create tester in Zzzwarm ME →", s2, re.sub(r"[\w.+-]+@[\w.-]+", "<email>", x2)[:400] if s2 >= 300 else "ok")
+              time.sleep(5)
+              print("  TestFlight apps now:", [x["attributes"]["name"] for x in g(f"/betaTesters/{t['id']}/apps", limit=50).get("data", [])])
+              print("  Zzzwarm ME members:", [(m(x["attributes"]["email"]), x["attributes"].get("state")) for x in g(f"/betaGroups/{zgid}/betaTesters", limit=50)["data"]])
           PY
           rm -f "$W/k.p8"
           T=$(mktemp -d); git -C "$T" init -q -b zz-invite-log; cp "$W/out.txt" "$T/"
