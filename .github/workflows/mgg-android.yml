@@ -38,7 +38,7 @@ jobs:
           export PATH="$JAVA_HOME/bin:$HOME/.local/pyenv/bin:$HOME/.local/node-v22.12.0-darwin-arm64/bin:$HOME/.local/bin:$PATH"
           step "machine"; java -version 2>&1 | head -1; node -v; ls "$ANDROID_HOME" | tr '\n' ' '; echo; df -h ~ | tail -1
           KS="$HOME/.local/pp-keys/mgg-upload.jks"; [ -f "$KS" ] && [ -f "$HOME/.local/pp-keys/mgg-upload.pass" ] || fail "upload key not found in ~/.local/pp-keys"
-          PASS=$(cat "$HOME/.local/pp-keys/mgg-upload.pass"); echo "::add-mask::$PASS"
+          PASS=$(cat "$HOME/.local/pp-keys/mgg-upload.pass")
           step "source (same package as iOS 1.1)"
           tar -xzf "$HOME/Documents/putt-party/mgg-src.tgz" -C "$W" || fail "unpack source"; cd "$W" && echo "source $(cat SOURCE.txt)" | tee "$W/source.txt"
           perl -pi -e 's/versionName "1\.0\.1"/versionName "1.1"/' android/app/build.gradle; grep -n versionName android/app/build.gradle
