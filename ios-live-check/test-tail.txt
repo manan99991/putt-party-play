@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.VaultExpiryTests testPassportExpiryIsReadFromTheLabelledLine]' started.
-Test Case '-[HandyToolsTests.VaultExpiryTests testPassportExpiryIsReadFromTheLabelledLine]' passed (0.053 seconds).
-Test Case '-[HandyToolsTests.VaultExpiryTests testRemindersSixMonthsAndOneMonthBeforeOnlyWhileAhead]' started.
-Test Case '-[HandyToolsTests.VaultExpiryTests testRemindersSixMonthsAndOneMonthBeforeOnlyWhileAhead]' passed (0.002 seconds).
-Test Suite 'VaultExpiryTests' passed at 2026-12-13 20:11:39.894.
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.075 (0.080) seconds
-Test Suite 'VideoFXPlaybackTests' started at 2026-12-13 20:11:39.894.
-Test Case '-[HandyToolsTests.VideoFXPlaybackTests testPreviewPlaysWithTheEffectsOn]' started.
-2026-12-13 20:11:39.990822+0000 HandyTools[99284:274581] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 20:11:39.997388+0000 HandyTools[99284:274581] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 20:11:41.486168+0000 HandyTools[99284:281274] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 20:11:41.744524+0000 HandyTools[99284:279853] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 20:11:41.809469+0000 HandyTools[99284:281274] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 20:11:43.723674+0000 HandyTools[99284:293850] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 20:11:48.807692+0000 HandyTools[99284:293849] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 20:11:48.961187+0000 HandyTools[99284:274581] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 20:11:49.061556+0000 HandyTools[99284:274581] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-VIDEOFX| sample: codec 61766331 size (1080.0, 1350.0) duration 7.0
-2026-12-13 20:11:50.327631+0000 HandyTools[99284:281274] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 20:11:50.493336+0000 HandyTools[99284:293849] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 20:11:50.552786+0000 HandyTools[99284:279853] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 20:11:50.658432+0000 HandyTools[99284:293849] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 20:11:51.136795+0000 HandyTools[99284:294188] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22728
-2026-12-13 20:11:51.216774+0000 HandyTools[99284:294188] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 20:11:51.217075+0000 HandyTools[99284:294188] [] (Fig) signalled err=-12900 at <>:1250
-VIDEOFX| plain: frames 9 screen false status 1 t 1.65 wait - err - 0 - under - 0 log -
-VIDEOFX| comp: render (1080.0, 1350.0) frame 0.03333333333333333 instructions 1
-2026-12-13 20:11:52.973268+0000 HandyTools[99284:294278] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22728
-VIDEOFX| effects: frames 0 screen false status 2 t 0.00 wait AVPlayerWaitingWhileEvaluatingBufferingRateReason err AVFoundationErrorDomain -11800 An unknown error occurred (-12784) under NSOSStatusErrorDomain -12784 log -
-2026-12-13 20:11:54.021302+0000 HandyTools[99284:294278] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22728
-VIDEOFX| effects on screen: frames 0 screen true status 2 t 0.00 wait AVPlayerWaitingWhileEvaluatingBufferingRateReason err AVFoundationErrorDomain -11800 An unknown error occurred (-12784) under NSOSStatusErrorDomain -12784 log -
-VIDEOFX| live works: false on screen: false
-2026-12-13 20:11:54.252112+0000 HandyTools[99284:294210] [] <<<< IQ-Table >>>> signalled err=-16280 at <>:380
-2026-12-13 20:11:54.289290+0000 HandyTools[99284:294633] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 20:11:54.293975+0000 HandyTools[99284:294633] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 20:11:54.296928+0000 HandyTools[99284:294633] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 20:11:54.299013+0000 HandyTools[99284:294633] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 20:11:54.302770+0000 HandyTools[99284:294633] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
-2026-12-13 20:11:54.304189+0000 HandyTools[99284:294633] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-13 20:11:54.374404+0000 HandyTools[99284:294817] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+    t =    79.36s             Wait for com.tenzy.toolkit to idle
+    t =    83.35s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =    84.36s     Requesting snapshot of accessibility hierarchy for app with pid 36331
+    t =    85.25s     Requesting snapshot of accessibility hierarchy for app with pid 36331
+    t =    85.30s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =    85.30s         Wait for com.tenzy.toolkit to idle
+    t =    85.31s         Find the Target Application 'com.tenzy.toolkit'
+    t =    85.33s         Check for interrupting elements affecting "Tenzy" Application
+    t =    85.42s         Synthesize event
+    t =    85.86s         Wait for com.tenzy.toolkit to idle
+    t =    86.48s     Requesting snapshot of accessibility hierarchy for app with pid 36331
+    t =    86.70s     Requesting snapshot of accessibility hierarchy for app with pid 36331
+    t =    86.75s     Terminate com.tenzy.toolkit:36331
+    t =    87.78s SMOKE untangle
+SMOKE| untangle opening at 2026-12-13 20:21:37 +0000
+    t =    87.79s     Open com.tenzy.toolkit
+    t =    87.79s         Launch com.tenzy.toolkit
+2026-12-13 20:21:37.443 xcodebuild[6067:24237] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 20:21:37.443 xcodebuild[6067:24237] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    88.55s             Setting up automation session
+    t =    95.21s             Wait for com.tenzy.toolkit to idle
+    t =    98.66s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =    99.67s     Requesting snapshot of accessibility hierarchy for app with pid 37048
+    t =    99.97s     Requesting snapshot of accessibility hierarchy for app with pid 37048
+    t =   100.03s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =   100.03s         Wait for com.tenzy.toolkit to idle
+    t =   100.03s         Find the Target Application 'com.tenzy.toolkit'
+    t =   100.06s         Check for interrupting elements affecting "Tenzy" Application
+    t =   100.10s         Synthesize event
+    t =   100.54s         Wait for com.tenzy.toolkit to idle
+    t =   101.03s     Requesting snapshot of accessibility hierarchy for app with pid 37048
+    t =   101.24s     Requesting snapshot of accessibility hierarchy for app with pid 37048
+    t =   101.29s     Terminate com.tenzy.toolkit:37048
+    t =   103.30s SMOKE menu
+SMOKE| menu opening at 2026-12-13 20:21:52 +0000
+    t =   103.30s     Open com.tenzy.toolkit
+    t =   103.30s         Launch com.tenzy.toolkit
+2026-12-13 20:21:52.982 xcodebuild[6067:24237] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 20:21:52.982 xcodebuild[6067:24237] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   104.21s             Setting up automation session
