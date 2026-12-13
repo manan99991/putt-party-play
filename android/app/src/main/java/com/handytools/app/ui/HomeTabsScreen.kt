@@ -515,12 +515,29 @@ fun HomeTabsScreen(onOpen: (String) -> Unit, onBuild: (String) -> Unit = {}, onS
 @Composable
 fun AllHelpersScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
     val ctx = LocalContext.current
-    val tabs = remember { HomeShelves.tabs(HomeShelves.businessOn(ctx)) }
+    val tabs = remember { HomeShelves.tabs(HomeShelves.businessOn(ctx)).filter { it.id != "business" } }
     var query by remember { mutableStateOf("") }
+    // 13 Dec, the Figma All helpers: the sections as cards first; a section's helpers show only once it is tapped.
+    var open by remember { mutableStateOf<String?>(null) }
+    val count = remember(tabs) { tabs.flatMap { it.tools }.toSet().size }
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = HandyTokens.Gutter)) {
-        androidx.compose.material3.TextButton(onBack) { Text(I18n.t("‹ Back")) }
-        Text(I18n.t("All helpers"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
         Spacer(Modifier.height(HandyTokens.Space8))
+        Box(Modifier.fillMaxWidth()) {
+            Row(Modifier.align(Alignment.Center), verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Outlined.AutoAwesome, null, tint = HandyColors.Accent, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(4.dp))
+                Text("Tenzy", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
+            }
+            Box(Modifier.align(Alignment.CenterStart).size(40.dp).glass(20.dp)
+                .clickable { if (open != null) open = null else onBack() }.testTag("allhelpers-back")
+                .semantics { contentDescription = I18n.t("Back") }, contentAlignment = Alignment.Center) {
+                Icon(Icons.Outlined.Close, null, tint = MaterialTheme.colorScheme.onBackground, modifier = Modifier.size(20.dp))
+            }
+        }
+        Spacer(Modifier.height(HandyTokens.Space12))
+        Text(I18n.t("All helpers"), fontSize = 32.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
+        Text(I18n.f("%d helpers, all on your phone", count), fontSize = 15.sp, color = Handy.palette.textSecondary)
+        Spacer(Modifier.height(HandyTokens.Space12))
         TextField(
             value = query, onValueChange = { query = it },
             placeholder = { Text(I18n.t("Find a helper"), maxLines = 1, overflow = TextOverflow.Ellipsis) },
@@ -528,29 +545,66 @@ fun AllHelpersScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
             trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Outlined.Close, I18n.t("Clear")) } },
             singleLine = true, shape = RoundedCornerShape(50),
             colors = TextFieldDefaults.colors(
-                focusedContainerColor = MaterialTheme.colorScheme.surface, unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent,
                 focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent,
             ),
-            modifier = Modifier.fillMaxWidth().testTag("allhelpers-search"),
+            modifier = Modifier.fillMaxWidth().glass(26.dp).testTag("allhelpers-search"),
         )
-        Spacer(Modifier.height(HandyTokens.Space8))
-        LazyColumn(Modifier.fillMaxSize()) {
+        Spacer(Modifier.height(HandyTokens.Space12))
+        val shelf = tabs.firstOrNull { it.id == open }
+        LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (query.isNotBlank()) {
                 val found = searchTools(query)
                 if (found.isEmpty()) item { Text(I18n.t("No tool does that yet."), color = Handy.palette.textSecondary, modifier = Modifier.padding(top = HandyTokens.Space12)) }
                 items(found, key = { "q-" + it.route }) { t -> ResultRow(t) { onOpen(t.route) } }
-            } else tabs.forEach { shelf ->
-                val tools = shelf.tools.mapNotNull { id -> ALL_TOOLS.firstOrNull { it.route == id } }
-                if (shelf.id == "business" || tools.isEmpty()) return@forEach
+            } else if (shelf != null) {
                 item(key = "h-" + shelf.id) {
-                    Text(I18n.t(shelf.title), Modifier.padding(top = HandyTokens.Space12, bottom = HandyTokens.Space4), style = MaterialTheme.typography.titleSmall,
-                        color = Color(HomeShelves.colors[shelf.id] ?: 0xFF7B5CFF), fontWeight = FontWeight.Bold)
+                    Text(I18n.t(shelf.title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
+                        color = Color(HomeShelves.colors[shelf.id] ?: 0xFF7B5CFF))
                 }
-                items(tools, key = { shelf.id + "-" + it.route }) { t -> ResultRow(t) { onOpen(t.route) } }
+                items(shelf.tools.mapNotNull { id -> ALL_TOOLS.firstOrNull { it.route == id } }, key = { shelf.id + "-" + it.route }) { t -> ResultRow(t) { onOpen(t.route) } }
+            } else {
+                items(tabs.chunked(2), key = { row -> row.joinToString { it.id } }) { row ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        row.forEach { sh -> CategoryCard(sh, Modifier.weight(1f)) { open = sh.id } }
+                        if (row.size == 1) Spacer(Modifier.weight(1f))
+                    }
+                }
             }
+            item { Spacer(Modifier.height(HandyTokens.Space16)) }
         }
     }
 }
+
+/** The concepts' section card: its 3D picture, its name, how many helpers, on glass in its colour. */
+@Composable
+private fun CategoryCard(sh: HomeShelves.Shelf, modifier: Modifier, onClick: () -> Unit) {
+    val tint = Color(HomeShelves.colors[sh.id] ?: 0xFF7B5CFF)
+    val art = artRes(categoryArt[sh.id])
+    Column(modifier.height(118.dp).glass(20.dp, tint = tint).clickable(onClick = onClick).testTag("tab-${sh.id}")
+        .semantics(mergeDescendants = true) { contentDescription = I18n.t(sh.title) + ", " + I18n.f("%d helpers", sh.tools.size) }
+        .padding(12.dp), verticalArrangement = Arrangement.SpaceBetween) {
+        if (art != 0) Image(painterResource(art), null, Modifier.size(58.dp))
+        else Box(Modifier.size(52.dp).clip(RoundedCornerShape(14.dp)).background(tint), contentAlignment = Alignment.Center) {
+            Icon(tabIcon(sh.id), null, tint = Color.White, modifier = Modifier.size(26.dp))
+        }
+        Row(verticalAlignment = Alignment.Bottom) {
+            Column(Modifier.weight(1f)) {
+                Text(I18n.t(sh.title), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(6.dp).clip(CircleShape).background(HandyColors.Accent))
+                    Spacer(Modifier.width(4.dp))
+                    Text("${sh.tools.size}", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Handy.palette.textSecondary)
+                }
+            }
+            Icon(Icons.Outlined.ChevronRight, null, tint = Handy.palette.textSecondary, modifier = Modifier.size(18.dp))
+        }
+    }
+}
+
+/** The 3D picture each section wears (the iPhone's categoryArt). */
+private val categoryArt = mapOf("camera" to "procam", "photos" to "collage", "video" to "video", "pdf" to "pdfconvert", "audio" to "audiolab",
+    "words" to "translate", "day" to "medreminder", "phone" to "shield", "business" to "invoice")
 
 /** A tool used by hand on three or more days lately becomes one Home card offering the matching autorun (the iPhone's habit offer). */
 private fun habitOffer(ctx: Context): List<ForYouAndroid.Card> {

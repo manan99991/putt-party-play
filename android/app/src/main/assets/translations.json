@@ -32218,5 +32218,75 @@
   "ja": "1日をひとまとめ：服薬・請求・天気",
   "pt": "O seu dia numa nota: doses, contas, tempo",
   "zh": "一条笔记看全天：服药、账单、天气"
+ },
+ "Make Tenzy yours": {
+  "de": "Mach Tenzy zu deinem",
+  "es": "Haz Tenzy a tu manera",
+  "fr": "Personnalisez Tenzy",
+  "hi": "Tenzy को अपना बनाएं",
+  "it": "Rendi Tenzy tuo",
+  "ja": "Tenzyを自分好みに",
+  "pt": "Deixe o Tenzy do seu jeito",
+  "zh": "打造你的 Tenzy"
+ },
+ "Share Tenzy with a friend": {
+  "de": "Tenzy mit Freunden teilen",
+  "es": "Comparte Tenzy con un amigo",
+  "fr": "Partager Tenzy avec un ami",
+  "hi": "Tenzy किसी दोस्त से शेयर करें",
+  "it": "Condividi Tenzy con un amico",
+  "ja": "友だちにTenzyを紹介",
+  "pt": "Compartilhe o Tenzy com um amigo",
+  "zh": "把 Tenzy 分享给朋友"
+ },
+ "About": {
+  "de": "Etwa",
+  "es": "Unos",
+  "fr": "Environ",
+  "hi": "लगभग",
+  "it": "Circa",
+  "ja": "約",
+  "pt": "Cerca de",
+  "zh": "约"
+ },
+ "Kept in My stuff · Results": {
+  "de": "Gespeichert in Meine Sachen · Ergebnisse",
+  "es": "Guardado en Lo mío · Resultados",
+  "fr": "Gardé dans Mes affaires · Résultats",
+  "hi": "यहाँ रखा गया: मेरा सामान · नतीजे",
+  "it": "Salvato in Le mie cose · Risultati",
+  "ja": "保存先: マイスペース · 結果",
+  "pt": "Guardado em As minhas coisas · Resultados",
+  "zh": "已保存在 我的 · 结果"
+ },
+ "%d helpers, all on your phone": {
+  "de": "%d Helfer, alle auf deinem Handy",
+  "es": "%d ayudantes, todos en tu teléfono",
+  "fr": "%d assistants, tous sur votre téléphone",
+  "hi": "%d हेल्पर, सब आपके फ़ोन पर",
+  "it": "%d aiutanti, tutti sul tuo telefono",
+  "ja": "%d個のヘルパー、すべてスマホの中で",
+  "pt": "%d ajudantes, todos no seu celular",
+  "zh": "%d 个助手，全在你的手机上"
+ },
+ "Help and how-tos": {
+  "de": "Hilfe und Anleitungen",
+  "es": "Ayuda y guías",
+  "fr": "Aide et tutoriels",
+  "hi": "मदद और तरीके",
+  "it": "Aiuto e guide",
+  "ja": "ヘルプと使い方",
+  "pt": "Ajuda e tutoriais",
+  "zh": "帮助和教程"
+ },
+ "30 seconds, means a lot": {
+  "de": "30 Sekunden, bedeutet viel",
+  "es": "30 segundos, significa mucho",
+  "fr": "30 secondes, ça compte beaucoup",
+  "hi": "30 सेकंड, बहुत मायने रखता है",
+  "it": "30 secondi, significa molto",
+  "ja": "30秒で大きな励みに",
+  "pt": "30 segundos, significa muito",
+  "zh": "30 秒，意义重大"
  }
 }
