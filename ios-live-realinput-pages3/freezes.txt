@@ -1,0 +1,2 @@
+SLOW| main thread busy at 00:39:12 (sample 4): 100% busy in: closure #1 in closure #1 in ChainRunView.runBody.getter | closure #1 in closure #1 in closure #1 in ChainRunView.runBody.getter | Chain.unavailable.getter | Block.unavailable.getter
+SLOW| main thread busy at 00:45:16 (sample 6): 81% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:) | UIActivityViewController.__allocating_init(activityItems:applicationActivities:) | @nonobjc UIActivityViewController.init(activityItems:applicationActivities:)
