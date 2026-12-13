@@ -62,7 +62,7 @@ enum SubFinder {
 
     struct Charge: Equatable { var line: String; var name: String; var amount: Double; var date: Date? }
 
-    struct Sub: Identifiable, Equatable {
+    struct Sub: Identifiable, Equatable, Codable {
         var id: String { name }
         var name: String
         var amount: Double

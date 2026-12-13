@@ -32218,5 +32218,55 @@
   "ja": "1日をひとまとめ：服薬・請求・天気",
   "pt": "O seu dia numa nota: doses, contas, tempo",
   "zh": "一条笔记看全天：服药、账单、天气"
+ },
+ "Example": {
+  "de": "Beispiel",
+  "es": "Ejemplo",
+  "fr": "Exemple",
+  "hi": "उदाहरण",
+  "it": "Esempio",
+  "ja": "例",
+  "pt": "Exemplo",
+  "zh": "示例"
+ },
+ "Video streaming": {
+  "de": "Video-Streaming",
+  "es": "Streaming de vídeo",
+  "fr": "Streaming vidéo",
+  "hi": "वीडियो स्ट्रीमिंग",
+  "it": "Streaming video",
+  "ja": "動画配信",
+  "pt": "Streaming de vídeo",
+  "zh": "视频流媒体"
+ },
+ "Cloud storage": {
+  "de": "Cloud-Speicher",
+  "es": "Almacenamiento en la nube",
+  "fr": "Stockage cloud",
+  "hi": "क्लाउड स्टोरेज",
+  "it": "Spazio cloud",
+  "ja": "クラウドストレージ",
+  "pt": "Armazenamento na nuvem",
+  "zh": "云存储"
+ },
+ "Screenshot or photograph your statement, or open its PDF.": {
+  "de": "Mach einen Screenshot oder ein Foto deiner Abrechnung oder öffne das PDF.",
+  "es": "Haz una captura o una foto de tu extracto, o abre su PDF.",
+  "fr": "Fais une capture ou une photo de ton relevé, ou ouvre son PDF.",
+  "hi": "अपने स्टेटमेंट का स्क्रीनशॉट या फ़ोटो लें, या उसकी PDF खोलें।",
+  "it": "Fai uno screenshot o una foto dell'estratto conto, o apri il PDF.",
+  "ja": "明細をスクショか写真で撮るか、PDFを開きます。",
+  "pt": "Faça uma captura ou foto do seu extrato, ou abra o PDF.",
+  "zh": "截图或拍下你的账单，或打开它的 PDF。"
+ },
+ "A month or two of payments is enough.": {
+  "de": "Ein bis zwei Monate an Zahlungen reichen.",
+  "es": "Basta con uno o dos meses de pagos.",
+  "fr": "Un ou deux mois de paiements suffisent.",
+  "hi": "एक या दो महीने के भुगतान काफ़ी हैं।",
+  "it": "Bastano uno o due mesi di pagamenti.",
+  "ja": "1〜2か月分の支払いで十分です。",
+  "pt": "Um ou dois meses de pagamentos bastam.",
+  "zh": "一两个月的付款记录就够了。"
  }
 }
