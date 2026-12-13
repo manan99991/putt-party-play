@@ -1,40 +1,40 @@
-2026-12-13 07:24:35.546768+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
-2026-12-13 07:24:35.607151+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
-2026-12-13 07:24:35.607274+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
-2026-12-13 07:24:35.777119+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
-2026-12-13 07:24:35.777488+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
-2026-12-13 07:24:35.846203+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
-2026-12-13 07:24:35.846335+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
-2026-12-13 07:24:35.942712+0000 HandyTools[44056:116373] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
-2026-12-13 07:24:36.023227+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
-2026-12-13 07:24:36.023366+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
-2026-12-13 07:24:36.114588+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
-2026-12-13 07:24:36.114797+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
-Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (2.294 seconds).
-Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.027 seconds).
-Test Suite 'AlertOpensPageTests' passed at 2026-12-13 07:24:36.274.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 14.575 (14.580) seconds
-Test Suite 'Animate3DTests' started at 2026-12-13 07:24:36.274.
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
-2026-12-13 07:24:36.276333+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
-2026-12-13 07:24:36.276709+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
-2026-12-13 07:24:36.354799+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
-2026-12-13 07:24:36.354932+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
-2026-12-13 07:24:46.734710+0000 HandyTools[44056:118258] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 07:24:46.866745+0000 HandyTools[44056:118258] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|zoomPulse|8.9 s of video in 25.4 s
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (35.272 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
-2026-12-13 07:25:28.571921+0000 HandyTools[44056:119129] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 07:25:28.577408+0000 HandyTools[44056:119129] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|crossfade|10.1 s of video in 198.1 s
-Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (215.128 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
-2026-12-13 07:28:55.149476+0000 HandyTools[44056:119130] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 07:28:55.164905+0000 HandyTools[44056:119130] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|dust|11.2 s of video in 81.8 s
-Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (90.145 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
-2026-12-13 07:30:19.944246+0000 HandyTools[44056:118261] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 07:30:19.951942+0000 HandyTools[44056:118261] [] (Fig) signalled err=-12900 at <>:2705
+Test Case '-[HandyToolsTests.ChainRunnerTests testSummarizeBlockRuns]' started.
+Test Case '-[HandyToolsTests.ChainRunnerTests testSummarizeBlockRuns]' passed (0.019 seconds).
+Test Case '-[HandyToolsTests.ChainRunnerTests testTemplatesAreValidAndCodable]' started.
+Test Case '-[HandyToolsTests.ChainRunnerTests testTemplatesAreValidAndCodable]' passed (0.006 seconds).
+Test Suite 'ChainRunnerTests' passed at 2026-12-13 07:40:13.907.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 6.294 (6.299) seconds
+Test Suite 'ChainTemplateTests' started at 2026-12-13 07:40:13.908.
+Test Case '-[HandyToolsTests.ChainTemplateTests testCardAndTaskBlocks]' started.
+Test Case '-[HandyToolsTests.ChainTemplateTests testCardAndTaskBlocks]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.ChainTemplateTests testShareRoundTripAndRejectsJunk]' started.
+Test Case '-[HandyToolsTests.ChainTemplateTests testShareRoundTripAndRejectsJunk]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ChainTemplateTests testTwentyEightTemplatesAllValidAndUnique]' started.
+Test Case '-[HandyToolsTests.ChainTemplateTests testTwentyEightTemplatesAllValidAndUnique]' passed (0.001 seconds).
+Test Suite 'ChainTemplateTests' passed at 2026-12-13 07:40:13.922.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.012 (0.014) seconds
+Test Suite 'ClaimPackTests' started at 2026-12-13 07:40:13.922.
+Test Case '-[HandyToolsTests.ClaimPackTests testClaimPackHasTheDetailsTheReceiptAndTheProblem]' started.
+Test Case '-[HandyToolsTests.ClaimPackTests testClaimPackHasTheDetailsTheReceiptAndTheProblem]' passed (0.045 seconds).
+Test Suite 'ClaimPackTests' passed at 2026-12-13 07:40:13.968.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.045 (0.046) seconds
+Test Suite 'CleanerDuplicatesTests' started at 2026-12-13 07:40:13.968.
+Test Case '-[HandyToolsTests.CleanerDuplicatesTests testGroupsAreOneItemAndItsTwinsNotChains]' started.
+Test Case '-[HandyToolsTests.CleanerDuplicatesTests testGroupsAreOneItemAndItsTwinsNotChains]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.CleanerDuplicatesTests testOnlyClipsTheSameLengthAreCompared]' started.
+Test Case '-[HandyToolsTests.CleanerDuplicatesTests testOnlyClipsTheSameLengthAreCompared]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.CleanerDuplicatesTests testOnlyTheSamePictureCountsAsACopy]' started.
+Test Case '-[HandyToolsTests.CleanerDuplicatesTests testOnlyTheSamePictureCountsAsACopy]' passed (0.036 seconds).
+Test Case '-[HandyToolsTests.CleanerDuplicatesTests testTheSavedIndexOnlyTrustsAnUneditedPhoto]' started.
+Test Case '-[HandyToolsTests.CleanerDuplicatesTests testTheSavedIndexOnlyTrustsAnUneditedPhoto]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.CleanerDuplicatesTests testTwinHashesAreFoundAnywhereAndNothingElse]' started.
+Test Case '-[HandyToolsTests.CleanerDuplicatesTests testTwinHashesAreFoundAnywhereAndNothingElse]' passed (0.115 seconds).
+Test Case '-[HandyToolsTests.CleanerDuplicatesTests testTwoCopiesOfAnOlderClipBehind500NewerPhotosAreFound]' started.
+2026-12-13 07:40:14.142038+0000 HandyTools[44056:118261] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 07:40:14.144294+0000 HandyTools[44056:118261] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 07:40:16.442376+0000 HandyTools[44056:174720] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 07:40:17.138523+0000 HandyTools[44056:174720] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 07:40:17.211006+0000 HandyTools[44056:174720] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 07:40:18.612976+0000 HandyTools[44056:118258] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 07:40:19.065793+0000 HandyTools[44056:174720] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 07:40:19.216521+0000 HandyTools[44056:174720] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
