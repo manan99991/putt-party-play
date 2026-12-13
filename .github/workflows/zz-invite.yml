@@ -42,6 +42,7 @@ jobs:
           zgroups = [x for x in g("/betaGroups", **{"filter[app]": zz})["data"] if x["attributes"]["isInternalGroup"]]
           zt = testers(zz); zemails = {t["attributes"]["email"].lower(): t for _, t in zt}
           print("Zzzwarm testers:", [(m(e), t["attributes"].get("state")) for e, t in zemails.items()])
+          open(os.path.expanduser("~/Documents/zzzwarm/testflight-tester.txt"), "w").write("Zzzwarm TestFlight invites go to: " + ", ".join(zemails) + "\n")   # private, on the owner's Mac only
           for t in good:
               e = t["attributes"]["email"]
               if e.lower() in zemails: print("same Apple ID already a Zzzwarm tester:", m(e))
