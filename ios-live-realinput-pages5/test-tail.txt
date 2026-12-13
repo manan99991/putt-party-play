@@ -1,40 +1,40 @@
-    t =   637.24s Find the Window (First Match)
-    t =   637.26s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
-    t =   637.41s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
-    t =   637.54s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
-    t =   637.68s Checking existence of `Button (Element at index 0)`
-    t =   637.80s Find the Button (Element at index 0)
-    t =   637.99s Find the "page-back" Button
-    t =   638.12s Checking existence of `"ActivityListView" Other`
-    t =   638.33s Checking existence of `"ActivityListView" Other`
-    t =   638.52s Checking existence of `"ActivityListView" Other`
-    t =   638.74s Tap "page-back" Button[0.50, 0.50]
-    t =   638.74s     Wait for com.tenzy.toolkit to idle
-    t =   638.75s     Find the "page-back" Button
-    t =   638.85s     Check for interrupting elements affecting "page-back" Button
-    t =   638.99s     Synthesize event
-    t =   638.99s         Find the "page-back" Button
-    t =   639.11s         Find the "page-back" Button
-    t =   639.21s         Find the "page-back" Button
-    t =   639.58s     Wait for com.tenzy.toolkit to idle
-    t =   640.98s Checking existence of `"Leave" Button`
-    t =   641.11s Checking existence of `"Leave" Button`
-    t =   641.18s Checking existence of `"Discard" Button`
-    t =   641.23s Checking existence of `"Discard" Button`
-    t =   641.28s Checking existence of `"Close" Button`
-    t =   641.32s Checking existence of `"Close" Button`
-    t =   641.39s Checking existence of `"Don't Save" Button`
-    t =   641.44s Checking existence of `"Don't Save" Button`
-    t =   641.53s Waiting 10.0s for "page-back" Button to not exist
-    t =   642.56s     Checking `Expect predicate `existsNoRetry == 0` for object "page-back" Button`
-    t =   642.56s         Checking existence of `"page-back" Button`
-    t =   642.61s Waiting 10.0s for Any (First Match) to exist
-    t =   643.63s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =   643.63s         Checking existence of `Any (First Match)`
-RESULTPAGE colorvision: ok — 0 share button(s), 63s
-    t =   643.65s Terminate com.tenzy.toolkit:58922
-    t =   644.66s Open com.tenzy.toolkit
-    t =   644.66s     Launch com.tenzy.toolkit
-2026-12-13 11:52:18.240 xcodebuild[10557:37027] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-13 11:52:18.240 xcodebuild[10557:37027] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   646.21s         Setting up automation session
+    t =   518.42s Checking existence of `"Don't Save" Button`
+    t =   518.47s Waiting 10.0s for "page-back" Button to not exist
+    t =   519.51s     Checking `Expect predicate `existsNoRetry == 0` for object "page-back" Button`
+    t =   519.51s         Checking existence of `"page-back" Button`
+    t =   519.57s Waiting 10.0s for Any (First Match) to exist
+    t =   520.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   520.61s         Checking existence of `Any (First Match)`
+RESULTPAGE audioconvert: ok — 0 share button(s), 58s
+    t =   520.62s Terminate com.tenzy.toolkit:9541
+    t =   521.71s Open com.tenzy.toolkit
+    t =   521.71s     Launch com.tenzy.toolkit
+2026-12-13 19:31:29.674 xcodebuild[2734:14049] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 19:31:29.674 xcodebuild[2734:14049] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   522.68s         Setting up automation session
+    t =   528.33s         Wait for com.tenzy.toolkit to idle
+    t =   531.51s Wait for com.tenzy.toolkit to become Running Foreground
+    t =   533.52s Checking existence of `"Allow" Button`
+    t =   533.58s Checking existence of `"OK" Button`
+    t =   533.62s Checking existence of `"Allow Full Access" Button`
+    t =   533.65s Checking existence of `"Allow While Using App" Button`
+    t =   535.69s Checking existence of `"Allow" Button`
+    t =   535.72s Checking existence of `"OK" Button`
+    t =   535.75s Checking existence of `"Allow Full Access" Button`
+    t =   535.78s Checking existence of `"Allow While Using App" Button`
+    t =   537.85s Checking existence of `"Allow" Button`
+    t =   537.92s Checking existence of `"OK" Button`
+    t =   537.96s Checking existence of `"Allow Full Access" Button`
+    t =   538.02s Checking existence of `"Allow While Using App" Button`
+    t =   540.10s Checking existence of `"Allow" Button`
+    t =   540.14s Checking existence of `"OK" Button`
+    t =   540.18s Checking existence of `"Allow Full Access" Button`
+    t =   540.21s Checking existence of `"Allow While Using App" Button`
+    t =   542.25s Checking existence of `"Allow" Button`
+    t =   542.29s Checking existence of `"OK" Button`
+    t =   542.32s Checking existence of `"Allow Full Access" Button`
+    t =   542.34s Checking existence of `"Allow While Using App" Button`
+    t =   544.38s Checking existence of `"Allow" Button`
+    t =   544.44s Checking existence of `"OK" Button`
+    t =   544.48s Checking existence of `"Allow Full Access" Button`
+    t =   544.51s Checking existence of `"Allow While Using App" Button`
