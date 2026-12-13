@@ -15,6 +15,47 @@ struct ToolHero<Mark: View>: View {
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
+        if Look.aurora { centred } else { classic }
+    }
+
+    /// The concepts' header: the tool's 3D art large in the middle, its name big under it and one line on what it does,
+    /// on a glass card washed in the tool family's colour.
+    private var centred: some View {
+        VStack(spacing: 8) {
+            mark().frame(minHeight: 60).padding(.top, 2)
+            Text(title).font(.system(size: 28, weight: .bold)).foregroundStyle(HandyColor.textPrimary)
+                .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.75)
+            if !subtitle.isEmpty {
+                Text(subtitle).font(.system(size: 15)).foregroundStyle(HandyColor.textSecondary)
+                    .multilineTextAlignment(.center).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+            }
+            if steps.count > 1 {
+                HandyFlow(spacing: 6, lineSpacing: 6) {
+                    ForEach(Array(steps.enumerated()), id: \.offset) { i, s in
+                        HStack(spacing: 5) {
+                            if i > 0 { Image(systemName: "arrow.right").font(.system(size: 9, weight: .bold)).foregroundStyle(HandyColor.textSecondary) }
+                            Label(s.title, systemImage: s.icon).font(HandyFont.micro).foregroundStyle(HandyColor.textPrimary)
+                                .labelStyle(.titleAndIcon)
+                                .padding(.horizontal, 9).padding(.vertical, 5)
+                                .background(tint.opacity(0.24), in: Capsule())
+                        }
+                    }
+                }
+                .padding(.top, 2)
+            }
+            if let hint {
+                Label(L(hint), systemImage: "lightbulb.max").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                    .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(.horizontal, HandySpacing.s16).padding(.vertical, 14)
+        .frame(maxWidth: .infinity)
+        .background { GlassPanel(radius: 26, tint: tint, hero: true) }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
+    }
+
+    private var classic: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
             HStack(alignment: .center, spacing: 14) {
                 mark()
@@ -101,9 +142,7 @@ struct WorkingCard: View {
         }
         .padding(HandySpacing.s16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(HandyColor.surfaceRaised, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(tint.opacity(0.35), lineWidth: 1))
-        .shadow(color: tint.opacity(scheme == .dark ? 0.25 : 0.12), radius: 16, x: 0, y: 6)
+        .glass(radius: 22, tint: tint, hero: true)
         .accessibilityIdentifier("run-busy-note")
         .onAppear { breathe = true }
     }

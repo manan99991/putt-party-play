@@ -1290,7 +1290,24 @@ struct ToolPage<Content: View>: View {
     var pinned: AnyView? = nil
     @ViewBuilder let content: () -> Content
     @Environment(\.toolID) private var toolID
+    @Environment(\.dismiss) private var dismiss
     var body: some View {
+        page
+            // The concepts' top bar: a round glass X at the top-left closes the page; the bar itself is clear so the
+            // aurora runs to the top edge.
+            .navigationBarBackButtonHidden(Look.aurora)
+            .toolbar {
+                if Look.aurora {
+                    ToolbarItem(placement: .topBarLeading) { PageCloseButton { dismiss() } }
+                        .sharedBackgroundVisibility(.hidden)
+                }
+            }
+            .toolbarBackground(.hidden, for: .navigationBar)
+            .modifier(AuroraTitle(title: heroTitle))
+    }
+    /// Named for the job, as on the tile that opened it.
+    private var heroTitle: String { L((toolID.isEmpty ? nil : HomeShelves.jobName(toolID)) ?? title) }
+    private var page: some View {
         VStack(spacing: 0) {
             if let pinned {
                 pinned
@@ -1306,8 +1323,8 @@ struct ToolPage<Content: View>: View {
                     // The tool's face: its mark, name and one line, on a card in the tool family's colour.
                     // Named for the job, as on the tile that opened it (10 Dec, on Manan's iPhone: "Scan a document"
                     // opened "Scan", "What is this?" opened "Identify", "Take better photos" opened "Pro Camera").
-                    ToolHero(title: L((toolID.isEmpty ? nil : HomeShelves.jobName(toolID)) ?? title), subtitle: L(subtitle), tint: ToolIconBadge.tint(for: toolID)) {
-                        if !toolID.isEmpty { ToolIconBadge(id: toolID, symbol: TOOLS.first { $0.id == toolID }?.icon ?? "wrench.and.screwdriver.fill", size: 52) }
+                    ToolHero(title: heroTitle, subtitle: L(subtitle), tint: ToolIconBadge.tint(for: toolID)) {
+                        if !toolID.isEmpty { ToolIconBadge(id: toolID, symbol: TOOLS.first { $0.id == toolID }?.icon ?? "wrench.and.screwdriver.fill", size: Look.aurora ? 86 : 52) }
                     }
                     .padding(.bottom, HandySpacing.s4)
                     content()
@@ -1331,6 +1348,14 @@ struct ToolPage<Content: View>: View {
             if working { WorkingStrip().transition(.move(edge: .top).combined(with: .opacity)) }
         }
         .animation(.easeInOut(duration: 0.2), value: working)
+    }
+}
+
+/// Aurora: the page's name, small and centred in the top bar beside the X.
+private struct AuroraTitle: ViewModifier {
+    let title: String
+    func body(content: Content) -> some View {
+        if Look.aurora { content.navigationTitle(title) } else { content }
     }
 }
 

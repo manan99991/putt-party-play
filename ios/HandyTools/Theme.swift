@@ -81,7 +81,16 @@ enum TenzyTheme: String, CaseIterable, Identifiable {
         case .neoPop:    return .fixed(accent: 0xFF2D87, pressed: 0xD81B6C, bg: 0xFBF7F2, surface: 0xFFFFFF, raised: 0xFFFFFF, text: 0x141414)
         case .mono:      return .fixed(accent: 0xFF5A1F, pressed: 0xE04715, bg: 0xFFFFFF, surface: 0xF2F2F2, raised: 0xFFFFFF, text: 0x0A0A0A)
         // Direction C: dark aurora ground, lime action colour with dark text on it.
-        case .aurora:    return .fixed(accent: 0xD2FF3A, pressed: 0xB4E22A, bg: 0x05040C, surface: 0x141127, raised: 0x1C1836, text: 0xF3F1FB, onAccent: 0x0A0912)
+        // 13 Dec: the Figma glass look. Surfaces are see-through violet so the aurora shows through every card; edges
+        // are violet light; the secondary text is a soft lavender; the action colour is the concepts' lime.
+        case .aurora:
+            return ThemeTokens(
+                accent: Color(hex: 0xC8F560), accentPressed: Color(hex: 0xA9D63F),
+                accentSoft: Color(hex: 0xC8F560).opacity(0.16),
+                bg: Color(hex: 0x070620),
+                surface: Color(hex: 0x1C1852).opacity(0.70), surfaceRaised: Color(hex: 0x1D1953),
+                textPrimary: Color(hex: 0xF5F3FF), textSecondary: Color(hex: 0xC9C2F5).opacity(0.82),
+                border: Color(hex: 0x8D7CFF).opacity(0.40), onAccent: Color(hex: 0x0A0912))
         }
     }
 }
@@ -121,7 +130,7 @@ final class ActiveTheme {
     static let shared = ThemeManager()
     private static let key = "tenzyTheme"
     @Published var current: TenzyTheme {
-        didSet { UserDefaults.standard.set(current.rawValue, forKey: Self.key); ActiveTheme.shared.theme = current }
+        didSet { UserDefaults.standard.set(current.rawValue, forKey: Self.key); ActiveTheme.shared.theme = current; GlassAppearance.install() }
     }
     private init() {
         // The visual pass (and UI tests) can pin a look with "-theme <name>", so a run can be captured in any theme.
@@ -131,6 +140,7 @@ final class ActiveTheme {
             current = TenzyTheme(rawValue: UserDefaults.standard.string(forKey: Self.key) ?? "") ?? .aurora
         }
         ActiveTheme.shared.theme = current
+        GlassAppearance.install()
     }
 }
 
@@ -197,10 +207,14 @@ enum HandyHaptics {
 struct HandyCardStyle: ViewModifier {
     var padding: CGFloat = HandySpacing.s16
     func body(content: Content) -> some View {
-        content
-            .padding(padding)
-            .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.card, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: HandyRadius.card, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
+        if Look.aurora {
+            content.padding(padding).background { GlassPanel(radius: 20) }
+        } else {
+            content
+                .padding(padding)
+                .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.card, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: HandyRadius.card, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
+        }
     }
 }
 
@@ -213,6 +227,13 @@ struct HandyRaisedCardStyle: ViewModifier {
     var radius: CGFloat = HandyRadius.card
     @Environment(\.colorScheme) private var scheme
     func body(content: Content) -> some View {
+        if Look.aurora {
+            content.padding(padding).background { GlassPanel(radius: max(radius, 20)) }
+        } else {
+            raised(content)
+        }
+    }
+    private func raised(_ content: Content) -> some View {
         content
             .padding(padding)
             .background(HandyColor.surfaceRaised, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
@@ -230,6 +251,9 @@ struct Ground: View {
     /// carry their own art pass `glow: false` so the two don't fight.
     var glow: Bool = true
     var body: some View {
+        if Look.aurora { AuroraGround() } else { plain }
+    }
+    private var plain: some View {
         ZStack {
             HandyColor.bg
             // A soft vertical lift: a little brighter toward the top so content sits on a surface.
@@ -257,6 +281,8 @@ struct HandyPrimaryButtonStyle: ButtonStyle {
             .foregroundStyle(isEnabled ? HandyColor.onAccent : HandyColor.accent.opacity(0.5))
             .frame(maxWidth: .infinity, minHeight: HandySpacing.primaryButtonHeight)
             .background(isEnabled ? (configuration.isPressed ? HandyColor.accentPressed : HandyColor.accent) : HandyColor.accentSoft, in: Capsule())
+            // The lime pill glows softly on the aurora, as in the concepts.
+            .shadow(color: Look.aurora && isEnabled ? HandyColor.accent.opacity(0.38) : .clear, radius: 12, y: 2)
             .scaleEffect(configuration.isPressed ? HandyMotion.pressScale : 1)
             .animation(.easeOut(duration: HandyMotion.fast), value: configuration.isPressed)
     }
@@ -286,8 +312,10 @@ struct HandySecondaryButtonStyle: ButtonStyle {
             .frame(maxWidth: .infinity, minHeight: HandySpacing.primaryButtonHeight)
             // A surface under the label: on a tool page with art, the picture showed straight through the button
             // ("Screen light" over the torch beam, 21 Nov audit).
-            .background(HandyColor.surface.opacity(configuration.isPressed ? 0.95 : 0.82), in: Capsule())
-            .overlay(Capsule().stroke(HandyColor.border, lineWidth: 1.5))
+            .background(Look.aurora ? Color(hex: 0x1A1650).opacity(configuration.isPressed ? 0.9 : 0.55) : HandyColor.surface.opacity(configuration.isPressed ? 0.95 : 0.82), in: Capsule())
+            // Aurora: an outlined pill lit violet-to-blue, like "Shrink another" in the concepts.
+            .overlay(Capsule().strokeBorder(Look.aurora ? AnyShapeStyle(LinearGradient(colors: [Look.violet, Look.blue, Look.violet.opacity(0.7)], startPoint: .leading, endPoint: .trailing)) : AnyShapeStyle(HandyColor.border), lineWidth: 1.5))
+            .shadow(color: Look.aurora ? Look.violet.opacity(0.30) : .clear, radius: 10)
             .contentShape(Capsule())
             .scaleEffect(configuration.isPressed ? HandyMotion.pressScale : 1)
             .animation(.easeOut(duration: HandyMotion.fast), value: configuration.isPressed)
@@ -327,11 +355,13 @@ struct HChip: View {
         Button(action: action) {
             Text(L(text)).font(.system(size: 14, weight: .medium))
                 .lineLimit(1).fixedSize(horizontal: true, vertical: false)
-                .foregroundStyle(selected ? HandyColor.accent : HandyColor.textPrimary)
+                .foregroundStyle(Look.aurora ? (selected ? HandyColor.onAccent : HandyColor.textPrimary) : (selected ? HandyColor.accent : HandyColor.textPrimary))
                 .padding(.horizontal, HandySpacing.s16)
                 .frame(minHeight: HandySpacing.chipHeight)
-                .background(selected ? HandyColor.accentSoft : HandyColor.surface, in: Capsule())
+                // Aurora: the picked choice is a lime pill with a soft glow ("Under 2 MB" in the concepts).
+                .background(Look.aurora ? (selected ? HandyColor.accent : Color(hex: 0x1A1650).opacity(0.6)) : (selected ? HandyColor.accentSoft : HandyColor.surface), in: Capsule())
                 .overlay(Capsule().stroke(selected ? HandyColor.accent : HandyColor.border, lineWidth: selected ? 1.5 : 1))
+                .shadow(color: Look.aurora && selected ? HandyColor.accent.opacity(0.45) : .clear, radius: 8)
         }
         .buttonStyle(.plain)
         .sensoryFeedback(.selection, trigger: selected)
@@ -524,6 +554,9 @@ struct TenzyBackdrop: View {
     @ObservedObject private var theme = ThemeManager.shared
     @Environment(\.colorScheme) private var scheme
     var body: some View {
+        if theme.current == .aurora { AuroraGround() } else { mesh }
+    }
+    private var mesh: some View {
         let sw = theme.current.swatch
         let a = sw.first ?? HandyColor.accent, b = sw.last ?? HandyColor.accent
         let dark = theme.current.isDark || (theme.current == .daylight && scheme == .dark)
