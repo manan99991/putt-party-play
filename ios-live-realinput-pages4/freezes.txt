@@ -1,2 +1,1 @@
-SLOW| main thread busy at 10:53:27 (sample 3): 100% busy in: closure #2 in ScrubView.body.getter | static Scrubber.detect(_:)
-SLOW| main thread busy at 11:03:48 (sample 6): 76% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:)
+SLOW| main thread busy at 19:29:23 (sample 4): 100% busy in: closure #2 in ScrubView.body.getter | static Scrubber.detect(_:) | static Scrubber.faces(in:) | static Scrubber.thoroughFaces(_:)
