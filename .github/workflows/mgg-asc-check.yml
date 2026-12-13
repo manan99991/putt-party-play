@@ -37,7 +37,12 @@ jobs:
               det = inc.get(("buildBetaDetails", bd.get("id")), {}).get("attributes", {})
               print(f"build {at['version']} (v{ver}) uploaded {at['uploadedDate'][:16]} state={at['processingState']} expired={at['expired']} encryptionAnswer={at.get('usesNonExemptEncryption')} internal={det.get('internalBuildState')} external={det.get('externalBuildState')}")
           s, gr = g("/betaGroups", **{"filter[app]": app["id"]})
-          for x in gr.get("data", []): print("group:", x["attributes"]["name"], "internal" if x["attributes"]["isInternalGroup"] else "external", "allBuilds" if x["attributes"].get("hasAccessToAllBuilds") else "")
+          for x in gr.get("data", []):
+              print("group:", x["attributes"]["name"], "internal" if x["attributes"]["isInternalGroup"] else "external", "allBuilds" if x["attributes"].get("hasAccessToAllBuilds") else "")
+              s, t = g(f"/betaGroups/{x['id']}/betaTesters", limit=50)
+              for y in t.get("data", []):
+                  e = y["attributes"].get("email") or ""; u, _, d = e.partition("@")
+                  print("   tester:", (u[:3] + "…@" + d) if e else "?", "state=" + str(y["attributes"].get("state")), "invite=" + str(y["attributes"].get("inviteType")))
           PY
           rm -f "$W/k.p8"
           T=$(mktemp -d); git -C "$T" init -q -b mgg-asc-check-log; cp "$W/asc.txt" "$T/"
