@@ -8,7 +8,7 @@ permissions: { contents: write }
 jobs:
   smoke:
     runs-on: [self-hosted, tenzy-mac]
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - name: Install + launch + look
         env: { GH_TOKEN_RUN: "${{ secrets.GITHUB_TOKEN }}" }
@@ -25,7 +25,7 @@ jobs:
           PASS=$(cat "$HOME/.local/pp-keys/mgg-upload.pass")
           java -jar "$HOME/.local/dl/bundletool.jar" build-apks --bundle="$AAB" --output="$W/u.apks" --mode=universal --ks="$HOME/.local/pp-keys/mgg-upload.jks" --ks-key-alias=upload --ks-pass=pass:"$PASS" --key-pass=pass:"$PASS" --overwrite && (cd "$W" && unzip -o -q u.apks universal.apk) || { echo "bundletool failed" > "$W/result.txt"; publish fail; exit 1; }
           adb kill-server >/dev/null 2>&1; nohup emulator -avd mgg36 -no-window -no-audio -gpu swiftshader_indirect -no-snapshot > "$W/emu.log" 2>&1 &
-          adb wait-for-device; for i in $(seq 1 90); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 4; done; echo "booted after ~$((i*4)) s"
+          for i in $(seq 1 60); do adb get-state 2>/dev/null | grep -q device && break; sleep 3; done; echo "adb state: $(adb get-state 2>&1)"; for i in $(seq 1 90); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 4; done; echo "boot_completed=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r') after ~$((i*4)) s"; tail -5 "$W/emu.log"
           sleep 30; adb uninstall com.minigolfguardians.game >/dev/null 2>&1; adb install -r "$W/universal.apk" && echo installed
           adb shell monkey -p com.minigolfguardians.game -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
           for t in 20 45 75; do sleep $([ $t = 20 ] && echo 20 || echo 27); adb exec-out screencap -p > "$W/shot-${t}s.png"; P=$(adb shell pidof com.minigolfguardians.game | tr -d '\r'); echo "t=${t}s pid=${P:-DEAD}"; done
@@ -36,3 +36,10 @@ jobs:
           adb logcat -d -s chromium:E AndroidRuntime:E Capacitor:E | tail -60 > "$W/errors.log"
           echo "alive=$( [ -n "$(adb shell pidof com.minigolfguardians.game | tr -d '\r')" ] && echo yes || echo no )" > "$W/result.txt"
           adb emu kill >/dev/null 2>&1; publish ok
+      - name: Post the log even if the step timed out
+        if: always()
+        env: { GH_TOKEN_RUN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          W="$HOME/.local/dl/mgg-smoke"; [ -f "$W/result.txt" ] || echo "did not finish" > "$W/result.txt"; tail -20 "$W/emu.log" > "$W/emu-tail.txt" 2>/dev/null
+          pkill -f "emulator -avd mgg36" 2>/dev/null; T=$(mktemp -d); git -C "$T" init -q -b mgg-android-test-log && cp "$W"/smoke.log "$W"/errors.log "$W"/*.png "$W"/*.txt "$T/" 2>/dev/null
+          git -C "$T" -c user.name=mgg-bot -c user.email=bot@example.com add -A && git -C "$T" -c user.name=mgg-bot -c user.email=bot@example.com commit -qm "smoke always" && git -C "$T" push -q -f "https://x-access-token:${GH_TOKEN_RUN}@github.com/${GITHUB_REPOSITORY}.git" mgg-android-test-log; rm -rf "$T"
