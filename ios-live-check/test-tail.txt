@@ -1,40 +1,40 @@
-    t =    54.10s SMOKE trailer
-SMOKE| trailer opening at 2026-12-13 08:20:19 +0000
-    t =    54.11s     Open com.tenzy.toolkit
-    t =    54.11s         Launch com.tenzy.toolkit
-2026-12-13 08:20:19.365 xcodebuild[9500:34189] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-13 08:20:19.365 xcodebuild[9500:34189] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    54.65s             Setting up automation session
-    t =    63.44s             Wait for com.tenzy.toolkit to idle
-    t =    67.60s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =    68.61s     Requesting snapshot of accessibility hierarchy for app with pid 47459
-    t =    71.94s     Requesting snapshot of accessibility hierarchy for app with pid 47459
-    t =    72.02s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =    72.02s         Wait for com.tenzy.toolkit to idle
-    t =    72.03s         Find the Target Application 'com.tenzy.toolkit'
-    t =    72.07s         Check for interrupting elements affecting "Tenzy" Application
-    t =    72.32s         Synthesize event
-    t =    72.77s         Wait for com.tenzy.toolkit to idle
-    t =    72.78s     Requesting snapshot of accessibility hierarchy for app with pid 47459
-    t =    72.98s     Requesting snapshot of accessibility hierarchy for app with pid 47459
-    t =    73.07s     Terminate com.tenzy.toolkit:47459
-    t =    74.09s SMOKE magnify
-SMOKE| magnify opening at 2026-12-13 08:20:39 +0000
-    t =    74.09s     Open com.tenzy.toolkit
-    t =    74.09s         Launch com.tenzy.toolkit
-2026-12-13 08:20:39.478 xcodebuild[9500:34189] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-13 08:20:39.478 xcodebuild[9500:34189] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    75.14s             Setting up automation session
-    t =    85.06s             Wait for com.tenzy.toolkit to idle
-    t =    89.16s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =    90.17s     Requesting snapshot of accessibility hierarchy for app with pid 48222
-    t =    90.84s     Requesting snapshot of accessibility hierarchy for app with pid 48222
-    t =    90.93s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =    90.93s         Wait for com.tenzy.toolkit to idle
-    t =    90.94s         Find the Target Application 'com.tenzy.toolkit'
-    t =    90.98s         Check for interrupting elements affecting "Tenzy" Application
-    t =    91.06s         Synthesize event
-    t =    91.51s         Wait for com.tenzy.toolkit to idle
-    t =    92.15s     Requesting snapshot of accessibility hierarchy for app with pid 48222
-    t =    92.52s     Requesting snapshot of accessibility hierarchy for app with pid 48222
-    t =    92.62s     Terminate com.tenzy.toolkit:48222
+ 31 | 
+ 32 |     private let timer = Timer.publish(every: 30, on: .main, in: .common).autoconnect()
+    |                 `- warning: cannot use generic class 'Autoconnect' in a property declaration member of a type not marked '@_implementationOnly'; 'Combine' was not imported by this file
+ 33 |     private var trimmed: String { input.trimmingCharacters(in: .whitespacesAndNewlines) }
+ 34 | 
+
+Combine.Publishers.Autoconnect:2:14: note: generic class declared here
+ 1 | enum Publishers {
+ 2 | public class Autoconnect<Upstream> : Publisher where Upstream : ConnectablePublisher {
+   |              `- note: generic class declared here
+ 3 |     public typealias Output = Upstream.Output
+ 4 |     public typealias Failure = Upstream.Failure
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/UntangleView.swift:32:17: warning: cannot use enum 'Publishers' in a property declaration member of a type not marked '@_implementationOnly'; 'Combine' was not imported by this file
+ 30 |     @FocusState private var focused: Bool
+ 31 | 
+ 32 |     private let timer = Timer.publish(every: 30, on: .main, in: .common).autoconnect()
+    |                 `- warning: cannot use enum 'Publishers' in a property declaration member of a type not marked '@_implementationOnly'; 'Combine' was not imported by this file
+ 33 |     private var trimmed: String { input.trimmingCharacters(in: .whitespacesAndNewlines) }
+ 34 | 
+
+Combine.Publishers:2:13: note: enum declared here
+1 | @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+2 | public enum Publishers {
+  |             `- note: enum declared here
+3 | }
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/UntangleView.swift:303:43: warning: 'placemark' was deprecated in iOS 26.0: Use location, address and addressRepresentations instead [#DeprecatedDeclaration]
+301 |             await MainActor.run {
+302 |                 notifOff = !ok
+303 |                 guard ok, let c = pl.item.placemark.location?.coordinate else { return }   // same source as the search
+    |                                           `- warning: 'placemark' was deprecated in iOS 26.0: Use location, address and addressRepresentations instead [#DeprecatedDeclaration]
+304 |                 ArrivalAlert.schedule(place: pl.name, at: c, step: s.id, task: s.title, items: s.items)
+305 |                 arrivals.insert(key)
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[#SendableClosureCaptures]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures>
+SwiftDriverJobDiscovery normal arm64 Compiling HomeStarters.swift, HowToVideosView.swift, IDCopy.swift, Identifier.swift, IdentifyResult.swift, IdentifyView.swift, ImageBytes.swift, ImageStudio.swift, InstrumentsView.swift, InvoiceEngine.swift, InvoiceView.swift, JobBus.swift, KeepShare.swift, KeyboardDismiss.swift, LabelFirst.swift, LastFinishes.swift, LegacyVideo.swift, LensView.swift, LinkCleaner.swift, ListenFinish.swift, LiveCaptionsView.swift, Localizer.swift, MIDIRender.swift, MRZ.swift (in target 'HandyTools' from project 'HandyTools')
+
+SwiftCompile normal arm64 Compiling\ AIEngine.swift,\ AccidentKit.swift,\ AccidentKitView.swift,\ ActOutputs.swift,\ Ads.swift,\ Animate.swift,\ Animate3D.swift,\ AnimateFinish.swift,\ AnimateView.swift,\ AnswerCheckView.swift,\ App.swift,\ AppBin.swift,\ AudioClean.swift,\ AudioCleanView.swift,\ AudioCompressView.swift,\ AudioConvert.swift,\ AudioConvertView.swift,\ AudioEdit.swift,\ AudioEditView.swift,\ AudioIntake.swift,\ AudioLab.swift,\ AudioLabView.swift,\ AudioMix.swift,\ AudioMixView.swift,\ AudioNamer.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/AIEngine.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AccidentKit.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AccidentKitView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/ActOutputs.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Ads/Ads.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Animate.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Animate3D.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AnimateFinish.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AnimateView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AnswerCheckView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/App.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AppBin.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioClean.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioCleanView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioCompressView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioConvert.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioConvertView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioEdit.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioEditView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioIntake.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioLab.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioLabView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioMix.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioMixView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioNamer.swift (in target 'HandyTools' from project 'HandyTools')
