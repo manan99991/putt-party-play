@@ -1,40 +1,40 @@
-RENDER|lightLeak|11.2 s of video in 17.6 s
-Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (29.972 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
-2026-12-13 07:36:29.239871+0000 HandyTools[9649:34675] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 07:36:29.245841+0000 HandyTools[9649:34675] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|pixelate|10.1 s of video in 23.3 s
-Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (26.307 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
-2026-12-13 07:36:56.216489+0000 HandyTools[9649:40991] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 07:36:56.220676+0000 HandyTools[9649:40991] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|ripple|11.2 s of video in 19.7 s
-Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' passed (23.456 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' started.
-2026-12-13 07:37:18.564285+0000 HandyTools[9649:34675] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 07:37:18.568556+0000 HandyTools[9649:34675] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|copyMachine|11.2 s of video in 23.6 s
-Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' passed (26.157 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' started.
-2026-12-13 07:37:44.554413+0000 HandyTools[9649:40991] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 07:37:44.555604+0000 HandyTools[9649:40991] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|slide|9.5 s of video in 26.9 s
-Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' passed (29.340 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' started.
-2026-12-13 07:38:13.768170+0000 HandyTools[9649:40991] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 07:38:13.769535+0000 HandyTools[9649:40991] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|swirl|10.6 s of video in 41.6 s
-Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' passed (43.978 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' started.
-2026-12-13 07:38:57.608742+0000 HandyTools[9649:42123] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 07:38:57.610408+0000 HandyTools[9649:42123] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|blinds|10.1 s of video in 20.2 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' passed (22.364 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' started.
-2026-12-13 07:39:20.114778+0000 HandyTools[9649:34675] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 07:39:20.117454+0000 HandyTools[9649:34675] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|cardFlip|10.6 s of video in 20.5 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' passed (22.749 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' started.
-2026-12-13 07:39:45.219758+0000 HandyTools[9649:40991] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 07:39:45.222416+0000 HandyTools[9649:40991] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 07:49:37.439651+0000 HandyTools[9649:111302] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-13 07:49:37.439746+0000 HandyTools[9649:111302] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-13 07:49:37.439819+0000 HandyTools[9649:111302] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-13 07:49:37.439878+0000 HandyTools[9649:111302] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-13 07:49:37.441207+0000 HandyTools[9649:111302] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-13 07:49:37.441287+0000 HandyTools[9649:111302] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-13 07:49:37.446717+0000 HandyTools[9649:112064] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-13 07:49:37.446822+0000 HandyTools[9649:112064] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+Test Case '-[HandyToolsTests.EngineTests testAudioCleanFileProducesPlayableResult]' passed (0.904 seconds).
+Test Case '-[HandyToolsTests.EngineTests testAudioCleanGateAttenuatesQuietKeepsLoud]' started.
+Test Case '-[HandyToolsTests.EngineTests testAudioCleanGateAttenuatesQuietKeepsLoud]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.EngineTests testAudioCleanHandlesRecordingsLongerThanHalfAnHour]' started.
+2026-12-13 07:49:38.044586+0000 HandyTools[9649:111302] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 07:49:38.199227+0000 HandyTools[9649:40991] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 07:49:38.290231+0000 HandyTools[9649:40991] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 07:49:40.299585+0000 HandyTools[9649:40991] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 07:49:40.643665+0000 HandyTools[9649:111302] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 07:49:40.903538+0000 HandyTools[9649:111302] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-13 07:49:40.903664+0000 HandyTools[9649:111302] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-13 07:49:40.903906+0000 HandyTools[9649:111302] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-13 07:49:40.904046+0000 HandyTools[9649:111302] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-13 07:49:40.906407+0000 HandyTools[9649:111302] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-13 07:49:40.906503+0000 HandyTools[9649:111302] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-13 07:49:40.913418+0000 HandyTools[9649:112060] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-13 07:49:40.913815+0000 HandyTools[9649:112060] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-13 07:49:43.433126+0000 HandyTools[9649:107065] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:8088
+2026-12-13 07:49:43.565571+0000 HandyTools[9649:111301] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-13 07:49:43.565734+0000 HandyTools[9649:111301] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-13 07:49:43.565837+0000 HandyTools[9649:111301] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-13 07:49:43.565883+0000 HandyTools[9649:111301] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-13 07:49:43.570438+0000 HandyTools[9649:111301] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-13 07:49:43.570615+0000 HandyTools[9649:111301] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-13 07:49:43.576396+0000 HandyTools[9649:112060] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-13 07:49:43.576533+0000 HandyTools[9649:112060] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-13 07:49:55.694390+0000 HandyTools[9649:40991] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 07:49:55.904858+0000 HandyTools[9649:40991] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 07:49:56.006908+0000 HandyTools[9649:107065] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 07:49:58.445590+0000 HandyTools[9649:40991] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 07:49:59.320959+0000 HandyTools[9649:111305] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 07:50:02.857896+0000 HandyTools[9649:107065] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:8216
