@@ -1,6 +1,1 @@
-passed: 1010
-	 Executed 182 tests, with 2 failures (0 unexpected) in 2490.671 (2497.237) seconds
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EngineTests.swift:187: error: -[HandyToolsTests.EngineTests testSizeTargetImageIsFastAndOffMainForBigPhoto] : XCTAssertLessThan failed: ("1892.4658329486847") is not less than ("8.0") - fit took too long — would feel like a freeze
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/EngineTests.swift:3502: error: -[HandyToolsTests.EngineTests testRingtoneClampsToThirtySecondsAndCutsFromStart] : failed - ringtone export failed
-Test Case '-[HandyToolsTests.EngineTests testRingtoneClampsToThirtySecondsAndCutsFromStart]' failed (141.893 seconds).
-Test Case '-[HandyToolsTests.EngineTests testSizeTargetImageIsFastAndOffMainForBigPhoto]' failed (1912.535 seconds).
+passed: 24
