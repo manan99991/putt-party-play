@@ -1,40 +1,40 @@
-    t =   119.64s         Checking existence of `"goal-doc" Button`
-    t =   120.04s Tap "goal-doc" Button
-    t =   120.04s     Wait for com.tenzy.toolkit to idle
-    t =   120.04s     Find the "goal-doc" Button
-    t =   120.26s     Check for interrupting elements affecting "goal-doc" Button
-    t =   120.41s     Synthesize event
-    t =   120.73s     Wait for com.tenzy.toolkit to idle
-    t =   124.16s Waiting 8.0s for Any (First Match) to exist
-    t =   125.17s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =   125.18s         Checking existence of `Any (First Match)`
-    t =   125.78s Tap Any (First Match)
-    t =   125.78s     Wait for com.tenzy.toolkit to idle
-    t =   126.21s     Find the Any (First Match)
-    t =   126.69s     Check for interrupting elements affecting "guide-tool-scan" Button
-    t =   127.04s     Synthesize event
-    t =   127.50s     Wait for com.tenzy.toolkit to idle
-    t =   134.37s Checking existence of `Button (First Match)`
-    t =   134.40s Find the Button (First Match)
-    t =   134.47s Tap "BackButton" Button
-    t =   134.47s     Wait for com.tenzy.toolkit to idle
-    t =   134.48s     Find the "BackButton" Button
-    t =   134.51s     Check for interrupting elements affecting "BackButton" Button
-    t =   134.70s     Synthesize event
-    t =   135.02s     Wait for com.tenzy.toolkit to idle
-    t =   136.44s Checking existence of `Button (First Match)`
-    t =   136.53s Find the Button (First Match)
-    t =   136.64s Tap "BackButton" Button
-    t =   136.65s     Wait for com.tenzy.toolkit to idle
-    t =   136.65s     Find the "BackButton" Button
-    t =   136.74s     Check for interrupting elements affecting "BackButton" Button
-    t =   136.82s     Synthesize event
-    t =   137.14s     Wait for com.tenzy.toolkit to idle
-    t =   138.53s Tear Down
-Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' passed (140.256 seconds).
-Test Suite 'MultiPhotoTests' passed at 2026-12-12 21:22:58.862.
-	 Executed 1 test, with 0 failures (0 unexpected) in 140.256 (140.295) seconds
-Test Suite 'HandyToolsUITests.xctest' passed at 2026-12-12 21:22:58.870.
-	 Executed 1 test, with 0 failures (0 unexpected) in 140.256 (140.303) seconds
-Test Suite 'Selected tests' passed at 2026-12-12 21:22:58.870.
-	 Executed 1 test, with 0 failures (0 unexpected) in 140.256 (140.314) seconds
+    t =   280.69s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   280.69s         Checking existence of `"trailer-result" Any`
+    t =   280.79s         Capturing element debug description
+    t =   281.74s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   281.74s         Checking existence of `"trailer-result" Any`
+    t =   281.87s         Capturing element debug description
+    t =   282.66s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   282.67s         Checking existence of `"trailer-result" Any`
+    t =   282.80s         Capturing element debug description
+    t =   282.80s     Checking existence of `"trailer-result" Any`
+    t =   282.91s Collecting debug information to assist test failure triage
+    t =   282.91s     Requesting snapshot of accessibility hierarchy for app with pid 11166
+    t =   283.00s Checking existence of `"trailer-result" Any`
+    t =   283.11s Checking existence of `"trailer-stage" StaticText`
+    t =   283.15s Find the "trailer-stage" StaticText
+    t =   283.21s Waiting 15.0s for "trailer-result" Any to exist
+    t =   284.26s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   284.26s         Checking existence of `"trailer-result" Any`
+    t =   284.40s         Capturing element debug description
+    t =   285.23s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   285.23s         Checking existence of `"trailer-result" Any`
+    t =   285.32s         Capturing element debug description
+    t =   286.24s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   286.24s         Checking existence of `"trailer-result" Any`
+    t =   286.34s         Capturing element debug description
+    t =   287.29s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   287.29s         Checking existence of `"trailer-result" Any`
+    t =   287.38s         Capturing element debug description
+    t =   288.24s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   288.24s         Checking existence of `"trailer-result" Any`
+    t =   288.33s         Capturing element debug description
+    t =   289.27s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   289.27s         Checking existence of `"trailer-result" Any`
+    t =   289.38s         Capturing element debug description
+    t =   290.21s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   290.21s         Checking existence of `"trailer-result" Any`
+    t =   290.33s         Capturing element debug description
+    t =   291.28s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   291.28s         Checking existence of `"trailer-result" Any`
+    t =   291.40s         Capturing element debug description
