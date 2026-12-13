@@ -167,200 +167,145 @@ struct SettingsView: View {
         .cardStyle()
     }
 
+    @State private var showHelp = false
+    private var storeLink: URL { URL(string: "https://apps.apple.com/app/id\(APP_STORE_ID)")! }
+
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
-                VStack(alignment: .leading, spacing: HandySpacing.s8) {
-                    TabHero(title: "Settings", line: "Language, look, Pro and privacy", symbol: "gearshape.fill")
-                        .padding(.bottom, HandySpacing.s8)
-                        .onTapGesture {
-                            guard !devUnlocked else { return }
-                            devTaps += 1
-                            if devTaps >= 7 { devUnlocked = true; HandyHaptics.success() }
-                        }
-
-                    // Language first: someone who can't read the rest finds it at the top, in their own words too.
-                    LanguageMenu(picked: {
-                        // The app redraws in the new language; come straight back here.
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { NotificationCenter.default.post(name: .openTool, object: "settings") }
-                    }) {
-                        HStack(spacing: HandySpacing.s12) {
-                            ZStack {
-                                Circle().fill(HandyColor.accentSoft).frame(width: 44, height: 44)
-                                Image(systemName: "globe").foregroundStyle(HandyColor.accent)
-                            }
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text(L("Language")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
-                                Text(Localizer.chosenName).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                            }
-                            Spacer()
-                            Image(systemName: "chevron.up.chevron.down").foregroundStyle(HandyColor.textSecondary)
-                        }
-                        .cardStyle()
+                VStack(alignment: .leading, spacing: 12) {
+                    // The concepts' head: a big title and one line, on the aurora — no card.
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(L("Settings")).font(.system(size: 34, weight: .bold)).foregroundStyle(HandyColor.textPrimary)
+                            .accessibilityAddTraits(.isHeader)
+                        Text(L("Make Tenzy yours")).font(.system(size: 16)).foregroundStyle(HandyColor.textSecondary)
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("settings-language")
+                    .padding(.top, 6)
+                    .contentShape(Rectangle())
+                    .onTapGesture {
+                        guard !devUnlocked else { return }
+                        devTaps += 1
+                        if devTaps >= 7 { devUnlocked = true; HandyHaptics.success() }
+                    }
 
-                    // In TestFlight and App Review (sandbox) Pro is on, but the plans must still be reachable so a
+                    // Tenzy Pro. In TestFlight and App Review (sandbox) Pro is on, but the plans must still be reachable so a
                     // reviewer can see and buy them (Apple 2.1(b), the Reckato rejection). App Store installs: unchanged.
-                    Button { if !store.isPremium || AppEnv.isTestBuild { showPaywall = true } } label: {
-                        HStack(spacing: HandySpacing.s12) {
-                            ZStack {
-                                Circle().fill(store.isPremium ? HandyColor.accent : HandyColor.accentSoft).frame(width: 44, height: 44)
-                                Image(systemName: "crown.fill").foregroundStyle(store.isPremium ? .white : HandyColor.accent)
-                            }
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text(L(store.isPremium ? "Tenzy Pro" : "Go Pro")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
+                    Button {
+                        if !store.isPremium || AppEnv.isTestBuild { showPaywall = true }
+                        else { UIApplication.shared.open(URL(string: "https://apps.apple.com/account/subscriptions")!) }
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: "crown.fill").font(.system(size: 20, weight: .bold)).foregroundStyle(.white)
+                                .frame(width: 44, height: 44)
+                                .background(LinearGradient(colors: [Color(hex: 0x9B6BFF), Color(hex: 0x5B3BE0)], startPoint: .topLeading, endPoint: .bottomTrailing),
+                                            in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(L("Tenzy Pro")).font(.system(size: 19, weight: .bold)).foregroundStyle(HandyColor.textPrimary)
                                 Text(store.isPremium ? (AppEnv.isTestBuild ? L("On for testing · tap to see the plans") : L("Every helper, no limits")) : String(format: L("%@ a month or %@ a year"), store.monthlyPrice, store.yearlyPrice))
-                                    .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.leading)
+                                    .font(.system(size: 13)).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
                             }
-                            Spacer()
-                            if !store.isPremium || AppEnv.isTestBuild { Image(systemName: "chevron.right").foregroundStyle(HandyColor.textSecondary) }
+                            Spacer(minLength: 4)
+                            Text(L(store.isPremium && !AppEnv.isTestBuild ? "Manage subscription" : "See Pro"))
+                                .font(.system(size: 14, weight: .semibold)).foregroundStyle(HandyColor.onAccent).lineLimit(1)
+                                .padding(.horizontal, 16).frame(minHeight: 36).background(HandyColor.accent, in: Capsule())
+                                .shadow(color: HandyColor.accent.opacity(0.4), radius: 8)
                         }
-                        .cardStyle()
+                        .padding(14)
+                        .glass(radius: 22, tint: Color(hex: 0x8B5CFF), hero: true)
                     }
                     .buttonStyle(.plain)
-                    if store.isPremium {
-                        Button(L("Manage subscription")) { UIApplication.shared.open(URL(string: "https://apps.apple.com/account/subscriptions")!) }.textButton()
-                    } else {
-                        Button(L("Restore purchases")) { Task { await store.restore() } }.textButton()
-                    }
+                    .accessibilityIdentifier("settings-pro")
 
-                    // Business tab on Home only for people who run one (Manan, 23 Nov).
-                    BusinessSwitch()
-
-                    Section(L("Theme")) {
-                        // Collapsed to one row showing the current look; tap to pick another (25 Nov redesign).
-                        Button { withAnimation(HandyMotion.crossfade) { themesOpen.toggle() } } label: {
-                            HStack(spacing: HandySpacing.s12) {
-                                RoundedRectangle(cornerRadius: 9, style: .continuous)
-                                    .fill(LinearGradient(colors: theme.current.swatch, startPoint: .topLeading, endPoint: .bottomTrailing))
-                                    .frame(width: 40, height: 40)
-                                    .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(theme.current.title).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
-                                    Text(L(themesOpen ? "Pick a look" : "Tap to change the look")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                                }
-                                Spacer()
-                                Image(systemName: "chevron.down").rotationEffect(.degrees(themesOpen ? 180 : 0)).foregroundStyle(HandyColor.textSecondary)
-                            }
-                            .cardStyle(padding: HandySpacing.s12)
+                    // 1 — how Tenzy looks, speaks and tells you things.
+                    group {
+                        row(icon: "moon.fill", hex: 0x7B5CFF, title: L("Theme"), value: theme.current.title, chevron: themesOpen ? "chevron.up" : "chevron.right") {
+                            withAnimation(HandyMotion.crossfade) { themesOpen.toggle() }
+                        }
+                        .accessibilityIdentifier("theme-toggle")
+                        if themesOpen { themePicker }
+                        divider
+                        // Language: someone who can't read the rest still finds it near the top.
+                        LanguageMenu(picked: {
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { NotificationCenter.default.post(name: .openTool, object: "settings") }
+                        }) {
+                            rowFace(icon: "globe", hex: 0x3B82F6, title: L("Language"), value: Localizer.chosenName, chevron: "chevron.up.chevron.down")
                         }
                         .buttonStyle(.plain)
-                        .accessibilityIdentifier("theme-toggle")
-                        if themesOpen {
-                        VStack(spacing: HandySpacing.s8) {
-                            ForEach(TenzyTheme.allCases) { th in
-                                Button {
-                                    if th.isPro && !store.isPremium { showPaywall = true }
-                                    else { withAnimation(HandyMotion.crossfade) { theme.current = th } }
-                                } label: {
-                                    HStack(spacing: HandySpacing.s12) {
-                                        RoundedRectangle(cornerRadius: 9, style: .continuous)
-                                            .fill(LinearGradient(colors: th.swatch, startPoint: .topLeading, endPoint: .bottomTrailing))
-                                            .frame(width: 40, height: 40)
-                                            .overlay {
-                                                if let art = UIImage(named: "art-theme-\(th.rawValue == "warmPaper" ? "warm" : th.rawValue)") {
-                                                    Image(uiImage: art).resizable().scaledToFit().padding(3).accessibilityHidden(true)
-                                                }
-                                            }
-                                            .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
-                                        VStack(alignment: .leading, spacing: 2) {
-                                            HStack(spacing: 6) {
-                                                Text(th.title).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
-                                                if th.isPro {
-                                                    Text(L("PRO")).font(.system(size: 9, weight: .bold)).foregroundStyle(HandyColor.accent)
-                                                        .padding(.horizontal, 5).padding(.vertical, 1).background(HandyColor.accentSoft, in: Capsule())
-                                                }
-                                            }
-                                            Text(th.blurb).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                                        }
-                                        Spacer()
-                                        if theme.current == th { Image(systemName: "checkmark.circle.fill").foregroundStyle(HandyColor.accent) }
-                                        else if th.isPro && !store.isPremium { Image(systemName: "lock.fill").foregroundStyle(HandyColor.textSecondary) }
-                                    }
-                                    .cardStyle(padding: HandySpacing.s12)
-                                }.buttonStyle(.plain)
-                            }
-                        }
-                        if !store.isPremium {
-                            Text(L("Aurora is free. The rest unlock with Pro.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                        }
-                        }
-                    }
-
-                    Section(L("What Tenzy does")) {
-                        // 11 Dec: these two were bare text rows between cards; now they look like the rows around them.
-                        NavigationLink(value: "recentlydeleted") {
-                            linkCard(art: "ui-deleted", symbol: "arrow.uturn.backward.circle.fill", title: "Recently deleted", sub: "Put back anything from the last 30 days")
-                        }.buttonStyle(.plain)
-                        .accessibilityIdentifier("settings-recentlydeleted")
-                        NavigationLink(value: "myalerts") {
-                            linkCard(art: "cleaner", symbol: "bell.badge.fill", title: "Looks after your phone", sub: "Space, screenshots, big videos")
-                        }.buttonStyle(.plain)
-                        NavigationLink(value: "alltools") {
-                            HStack(spacing: HandySpacing.s16) {
-                                ZStack {
-                                    RoundedRectangle(cornerRadius: 10, style: .continuous).fill(HandyColor.accentSoft).frame(width: 40, height: 40)
-                                    Image(systemName: "square.grid.2x2.fill").font(.system(size: 18)).foregroundStyle(HandyColor.accent)
-                                }
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(L("Every helper")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)
-                                    Text(L("Everything Tenzy does, one tap away")).lineLimit(1).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                                }
-                                Spacer()
-                                Image(systemName: "chevron.right").foregroundStyle(HandyColor.textSecondary)
-                            }
-                            .cardStyle()
-                        }.buttonStyle(.plain)
-                    }
-
-                    Section(L(AIEngine.cloudOn ? "Nothing is collected or stored." : "Everything stays on your phone. Nothing is collected.")) {
-                        SettingsRow(icon: "bell.badge", title: L("Alerts"), sub: L("Everything Tenzy will notify you about")) { showAlerts = true }
+                        .accessibilityIdentifier("settings-language")
+                        divider
+                        row(icon: "bell.fill", hex: 0xEC4899, title: L("Alerts"), sub: L("Everything Tenzy will notify you about")) { showAlerts = true }
                             .accessibilityIdentifier("settings-alerts")
-                        SettingsRow(icon: "slider.horizontal.3", title: L("Permissions"), sub: L("Camera, mic, location, photos")) { showSetup = true }
-                        SettingsRow(icon: "lock", title: L("Privacy"), sub: L(AIEngine.cloudOn ? "Nothing is collected or stored" : "Everything stays on your phone")) { showPrivacy = true }
+                        divider
+                        row(icon: "slider.horizontal.3", hex: 0x22C55E, title: L("Permissions"), sub: L("Camera, mic, location, photos")) { showSetup = true }
+                        divider
+                        BusinessSwitch(inGroup: true)
                     }
-                    Section(L("Help")) {
-                        SettingsRow(icon: "book", title: L("How Tenzy works"), sub: L("A helper in three steps")) { showGuide = true }
-                        if !HowToVideo.available.isEmpty {
-                            SettingsRow(icon: "play.rectangle.fill", title: L("Watch how"), sub: L("Three short videos")) { showHowTo = true }
-                                .accessibilityIdentifier("settings-watchhow")
+
+                    // 2 — help.
+                    group {
+                        row(icon: "questionmark", hex: 0xA855F7, title: L("Help and how-tos"), sub: L("A helper in three steps")) {
+                            if HowToVideo.available.isEmpty { showGuide = true } else { showHelp = true }
                         }
-                        SettingsRow(icon: "envelope", title: "Send feedback", sub: SUPPORT_EMAIL) {
-                            UIApplication.shared.open(URL(string: "mailto:\(SUPPORT_EMAIL)?subject=Tenzy%20iOS%20\(version)")!)
-                        }
-                        SettingsRow(icon: "star", title: "Rate Tenzy", sub: "30 seconds, means a lot") {
+                        .accessibilityIdentifier("settings-help")
+                        divider
+                        row(icon: "star.fill", hex: 0xF59E0B, title: L("Rate Tenzy"), sub: L("30 seconds, means a lot")) {
                             UIApplication.shared.open(URL(string: "https://apps.apple.com/app/id\(APP_STORE_ID)?action=write-review")!)
                         }
-                        SettingsRow(icon: "info.circle", title: "About", sub: "Version \(version) · Made by a Dad") { showAbout = true }
+                        divider
+                        ShareLink(item: storeLink) {
+                            rowFace(icon: "square.and.arrow.up", hex: 0x0EA5E9, title: L("Share Tenzy with a friend"))
+                        }
+                        .buttonStyle(.plain)
+                        divider
+                        row(icon: "envelope.fill", hex: 0x6366F1, title: L("Send feedback"), sub: SUPPORT_EMAIL) {
+                            UIApplication.shared.open(URL(string: "mailto:\(SUPPORT_EMAIL)?subject=Tenzy%20iOS%20\(version)")!)
+                        }
                     }
+
+                    // 3 — privacy, the phone, purchases.
+                    group {
+                        row(icon: "lock.shield.fill", hex: 0x10B981, title: L("Privacy"), sub: L(AIEngine.cloudOn ? "Nothing is collected or stored" : "Everything stays on your phone")) { showPrivacy = true }
+                        divider
+                        NavigationLink(value: "myalerts") {
+                            rowFace(icon: "iphone.gen3", hex: 0x14B8A6, title: L("Looks after your phone"), sub: L("Space, screenshots, big videos"))
+                        }
+                        .buttonStyle(.plain)
+                        divider
+                        if store.isPremium {
+                            row(icon: "creditcard.fill", hex: 0x8B5CF6, title: L("Manage subscription")) {
+                                UIApplication.shared.open(URL(string: "https://apps.apple.com/account/subscriptions")!)
+                            }
+                        } else {
+                            row(icon: "arrow.clockwise", hex: 0x8B5CF6, title: L("Restore purchases")) { Task { await store.restore() } }
+                        }
+                        divider
+                        row(icon: "info", hex: 0x64748B, title: L("About"), sub: "Version \(version) · Made by a Dad") { showAbout = true }
+                    }
+
                     if AppEnv.isTestBuild {
-                        Section(L("Testing")) {
+                        group {
                             NavigationLink(value: "answercheck") {
-                                Label { VStack(alignment: .leading, spacing: 2) {
-                                    Text(L("Answer check")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary).lineLimit(1)
-                                    Text(L("Grade Think it through on this iPhone")).lineLimit(1).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                                } } icon: { Image(systemName: "checkmark.seal").foregroundStyle(HandyColor.accent) }
-                            }.accessibilityIdentifier("settings-answercheck")
+                                rowFace(icon: "checkmark.seal.fill", hex: 0x84CC16, title: L("Answer check"), sub: L("Grade Think it through on this iPhone"))
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("settings-answercheck")
                         }
                     }
                     #if DEBUG
                     if devUnlocked {
-                        Section(L("Developer")) {
+                        group {
                             Toggle(isOn: Binding(get: { store.isTesterPro }, set: { store.setTesterPro($0) })) {
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(L("Unlock Pro (tester)")).font(HandyFont.body).foregroundStyle(HandyColor.textPrimary)
-                                    Text(L("Every helper unlimited — for testing the paid experience.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                                }
-                            }.tint(HandyColor.accent).padding(.vertical, HandySpacing.s8)
-                            SettingsRow(icon: "ladybug", title: "Diagnostics", sub: "View the on-device log and share it with me") { showDiagnostics = true }
-                            SettingsRow(icon: "eye.slash", title: "Hide developer tools", sub: "Tap the Settings title 7× to show again") { devUnlocked = false; devTaps = 0 }
+                                Text(L("Unlock Pro (tester)")).font(HandyFont.body).foregroundStyle(HandyColor.textPrimary)
+                            }.tint(HandyColor.accent).padding(.vertical, 10).padding(.horizontal, 14)
+                            divider
+                            row(icon: "ladybug.fill", hex: 0xEF4444, title: "Diagnostics") { showDiagnostics = true }
+                            divider
+                            row(icon: "eye.slash", hex: 0x64748B, title: "Hide developer tools") { devUnlocked = false; devTaps = 0 }
                         }
                     }
                     #endif
                 }
-                .padding(.horizontal, HandySpacing.gutter).padding(.vertical, HandySpacing.s8)
+                .padding(.horizontal, HandySpacing.gutter).padding(.bottom, HandySpacing.s16)
             }
             BannerAd()
         }
@@ -388,6 +333,80 @@ struct SettingsView: View {
             }
         }
         .sheet(isPresented: $showDiagnostics) { DiagnosticsView().sheetCloseButton { showDiagnostics = false } }
+        .confirmationDialog(L("Help and how-tos"), isPresented: $showHelp) {
+            Button(L("How Tenzy works")) { showGuide = true }
+            Button(L("Watch how")) { showHowTo = true }
+        }
+    }
+
+    // MARK: the concepts' grouped glass list
+
+    @ViewBuilder private func group(@ViewBuilder _ rows: () -> some View) -> some View {
+        VStack(spacing: 0) { rows() }.glass(radius: 22)
+    }
+    private var divider: some View { Rectangle().fill(HandyColor.border.opacity(0.6)).frame(height: 0.75).padding(.leading, 62) }
+
+    /// One row: a coloured icon square, the name, a line or the current value, and a chevron.
+    private func rowFace(icon: String, hex: UInt32, title: String, sub: String? = nil, value: String? = nil, chevron: String = "chevron.right") -> some View {
+        let tint = Color(hex: hex)
+        return HStack(spacing: 12) {
+            Image(systemName: icon).font(.system(size: 16, weight: .bold)).foregroundStyle(.white)
+                .frame(width: 34, height: 34)
+                .background(LinearGradient(colors: [tint, tint.mix(with: .black, by: 0.25)], startPoint: .topLeading, endPoint: .bottomTrailing),
+                            in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .shadow(color: tint.opacity(0.45), radius: 6)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(title).font(.system(size: 16, weight: .medium)).foregroundStyle(HandyColor.textPrimary).lineLimit(1).minimumScaleFactor(0.85)
+                if let sub { Text(sub).font(.system(size: 12)).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.85) }
+            }
+            Spacer(minLength: 4)
+            if let value { Text(value).font(.system(size: 15)).foregroundStyle(HandyColor.textSecondary).lineLimit(1) }
+            Image(systemName: chevron).font(.system(size: 13, weight: .semibold)).foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true)
+        }
+        .padding(.horizontal, 14).frame(minHeight: 52)
+        .contentShape(Rectangle())
+    }
+    private func row(icon: String, hex: UInt32, title: String, sub: String? = nil, value: String? = nil, chevron: String = "chevron.right", action: @escaping () -> Void) -> some View {
+        Button(action: action) { rowFace(icon: icon, hex: hex, title: title, sub: sub, value: value, chevron: chevron) }.buttonStyle(.plain)
+    }
+
+    /// The looks, opened under the Theme row.
+    private var themePicker: some View {
+        VStack(spacing: 6) {
+            ForEach(TenzyTheme.allCases) { th in
+                Button {
+                    if th.isPro && !store.isPremium { showPaywall = true }
+                    else { withAnimation(HandyMotion.crossfade) { theme.current = th } }
+                } label: {
+                    HStack(spacing: 12) {
+                        RoundedRectangle(cornerRadius: 9, style: .continuous)
+                            .fill(LinearGradient(colors: th.swatch, startPoint: .topLeading, endPoint: .bottomTrailing))
+                            .frame(width: 34, height: 34)
+                        VStack(alignment: .leading, spacing: 1) {
+                            HStack(spacing: 6) {
+                                Text(th.title).font(.system(size: 15, weight: .semibold)).foregroundStyle(HandyColor.textPrimary)
+                                if th.isPro {
+                                    Text(L("PRO")).font(.system(size: 9, weight: .bold)).foregroundStyle(HandyColor.accent)
+                                        .padding(.horizontal, 5).padding(.vertical, 1).background(HandyColor.accentSoft, in: Capsule())
+                                }
+                            }
+                            Text(th.blurb).font(.system(size: 12)).foregroundStyle(HandyColor.textSecondary).lineLimit(1)
+                        }
+                        Spacer()
+                        if theme.current == th { Image(systemName: "checkmark.circle.fill").foregroundStyle(HandyColor.accent) }
+                        else if th.isPro && !store.isPremium { Image(systemName: "lock.fill").foregroundStyle(HandyColor.textSecondary) }
+                    }
+                    .padding(.horizontal, 14).padding(.vertical, 6)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+            if !store.isPremium {
+                Text(L("Aurora is free. The rest unlock with Pro.")).font(.system(size: 12)).foregroundStyle(HandyColor.textSecondary).padding(.bottom, 8)
+            }
+        }
+        .padding(.top, 4)
     }
 
     @ViewBuilder private func Section(_ title: String, @ViewBuilder content: () -> some View) -> some View {
@@ -583,8 +602,28 @@ struct PrivacyView: View {
 /// Settings › "I run a small business": adds the Business tab to Home (expenses, product photos, customers, contracts,
 /// QR codes) and business suggestions. Off by default; the welcome screen's "Running a small business" turns it on too.
 struct BusinessSwitch: View {
+    var inGroup = false
     @AppStorage(HomeShelves.businessKey) private var on = false
     var body: some View {
+        if inGroup {
+            Toggle(isOn: $on) {
+                HStack(spacing: 12) {
+                    Image(systemName: "briefcase.fill").font(.system(size: 16, weight: .bold)).foregroundStyle(.white)
+                        .frame(width: 34, height: 34)
+                        .background(Color(hex: 0xF97316), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(L("I run a small business")).font(.system(size: 16, weight: .medium)).foregroundStyle(HandyColor.textPrimary).lineLimit(1).minimumScaleFactor(0.85)
+                        Text(L("Adds a Business section to All helpers")).font(.system(size: 12)).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
+                    }
+                }
+            }
+            .tint(HandyColor.accent)
+            .padding(.horizontal, 14).frame(minHeight: 52)
+            .accessibilityIdentifier("settings-business")
+        } else { card }
+    }
+    private var card: some View {
         Toggle(isOn: $on) {
             VStack(alignment: .leading, spacing: 3) {
                 Text(L("I run a small business")).font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textPrimary)

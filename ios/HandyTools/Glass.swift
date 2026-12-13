@@ -93,6 +93,7 @@ extension View {
 
 /// The round glass close button at the top-left of every page.
 struct PageCloseButton: View {
+    var id = "page-back"
     let action: () -> Void
     var body: some View {
         Button(action: action) {
@@ -103,7 +104,7 @@ struct PageCloseButton: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(L("Close"))
-        .accessibilityIdentifier("page-back")
+        .accessibilityIdentifier(id)
     }
 }
 

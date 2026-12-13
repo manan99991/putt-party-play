@@ -77968,5 +77968,45 @@
   "ja": "🟢 いい日",
   "pt": "🟢 Dia bom",
   "zh": "🟢 美好的一天"
+ },
+ "Make Tenzy yours": {
+  "de": "Mach Tenzy zu deinem",
+  "es": "Haz Tenzy a tu manera",
+  "fr": "Personnalisez Tenzy",
+  "hi": "Tenzy को अपना बनाएं",
+  "it": "Rendi Tenzy tuo",
+  "ja": "Tenzyを自分好みに",
+  "pt": "Deixe o Tenzy do seu jeito",
+  "zh": "打造你的 Tenzy"
+ },
+ "Help and how-tos": {
+  "de": "Hilfe und Anleitungen",
+  "es": "Ayuda y guías",
+  "fr": "Aide et tutoriels",
+  "hi": "मदद और तरीके",
+  "it": "Aiuto e guide",
+  "ja": "ヘルプと使い方",
+  "pt": "Ajuda e tutoriais",
+  "zh": "帮助和教程"
+ },
+ "Share Tenzy with a friend": {
+  "de": "Tenzy mit Freunden teilen",
+  "es": "Comparte Tenzy con un amigo",
+  "fr": "Partager Tenzy avec un ami",
+  "hi": "Tenzy किसी दोस्त से शेयर करें",
+  "it": "Condividi Tenzy con un amico",
+  "ja": "友だちにTenzyを紹介",
+  "pt": "Compartilhe o Tenzy com um amigo",
+  "zh": "把 Tenzy 分享给朋友"
+ },
+ "%d helpers, all on your phone": {
+  "de": "%d Helfer, alle auf deinem Handy",
+  "es": "%d ayudantes, todos en tu teléfono",
+  "fr": "%d assistants, tous sur votre téléphone",
+  "hi": "%d हेल्पर, सब आपके फ़ोन पर",
+  "it": "%d aiutanti, tutti sul tuo telefono",
+  "ja": "%d個のヘルパー、すべてスマホの中で",
+  "pt": "%d ajudantes, todos no seu celular",
+  "zh": "%d 个助手，全在你的手机上"
  }
 }
