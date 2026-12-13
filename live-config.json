@@ -27,7 +27,7 @@
     "chests": true,
     "looks": true,
     "events": true,
-    "ghosts": false
+    "ghosts": true
   },
   "events": {
     "_readme": "Weekend events (tools/engine3d/events.js, docs/GROWING-LOOP.md): Fri-Sun on the player's day. weekend.rotate = one per weekend in turn (xp = season XP x1-3, coins = bonus per featured hole 0-100, holes = featured holes 1-5, chal = {ev: par|hole|birdie, n} -> a silver chest + 2 gems). list = dated events (from/to, at most 4 days, may name a world) and win over the rotation. Remove 'weekend' or set on:false to switch off.",
@@ -80,7 +80,7 @@
   },
   "lb": {
     "_readme": "Weekly leaderboard per world (tools/engine3d/leaderboard.js). Turn on ONLY after the rules in docs/ops/rtdb-rules.json are published and Anonymous sign-in is enabled (docs/GROWING-LOOP.md).",
-    "enabled": false
+    "enabled": true
   },
   "online": {
     "_readme": "Online 1v1 (tools/engine3d/online/switch.js, docs/ONLINE.md). Turn on ONLY after the rules in docs/ops/rtdb-rules.json are published and Anonymous sign-in is enabled. dayBudget = live matches a day for all players (over it: recorded matches); \"mechanics\": [\"online\"] or ?online=0 also turn it off.",
