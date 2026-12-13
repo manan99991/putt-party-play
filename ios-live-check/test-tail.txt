@@ -1,40 +1,40 @@
-2026-12-13 07:50:27.459996+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:27.460111+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:27.493022+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:27.493245+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:27.528609+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:27.528878+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:27.549307+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:27.549726+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:27.569867+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:27.570234+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:27.585923+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:27.586043+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:27.608301+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:27.608523+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:27.632517+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:27.632635+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:27.663029+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:27.663245+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:27.690763+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:27.691124+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:27.715584+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:27.715669+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:27.739342+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:27.739456+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:27.762908+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:27.763018+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:27.786246+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:27.786327+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:27.950268+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 07:50:27.952911+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 07:50:28.900366+0000 HandyTools[44056:229346] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:28.900594+0000 HandyTools[44056:229346] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:29.053434+0000 HandyTools[44056:179442] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 07:50:29.053813+0000 HandyTools[44056:179442] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 07:50:29.054309+0000 HandyTools[44056:179442] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 07:50:29.055446+0000 HandyTools[44056:179442] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:29.055782+0000 HandyTools[44056:179442] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 07:50:29.056335+0000 HandyTools[44056:179442] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
-2026-12-13 07:50:29.057112+0000 HandyTools[44056:179442] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-13 07:50:29.084592+0000 HandyTools[44056:229372] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+    t =   149.39s         Wait for com.tenzy.toolkit to idle
+    t =   149.40s         Find the Target Application 'com.tenzy.toolkit'
+    t =   149.43s         Check for interrupting elements affecting "Tenzy" Application
+    t =   149.48s         Synthesize event
+    t =   149.91s         Wait for com.tenzy.toolkit to idle
+    t =   150.48s     Requesting snapshot of accessibility hierarchy for app with pid 12049
+    t =   150.70s     Requesting snapshot of accessibility hierarchy for app with pid 12049
+    t =   150.74s     Terminate com.tenzy.toolkit:12049
+    t =   151.78s SMOKE cleaner
+SMOKE| cleaner opening at 2026-12-13 08:00:12 +0000
+    t =   151.78s     Open com.tenzy.toolkit
+    t =   151.78s         Launch com.tenzy.toolkit
+2026-12-13 08:00:12.444 xcodebuild[9500:34189] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 08:00:12.444 xcodebuild[9500:34189] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   152.70s             Setting up automation session
+    t =   159.98s             Wait for com.tenzy.toolkit to idle
+    t =   163.70s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =   164.71s     Requesting snapshot of accessibility hierarchy for app with pid 12347
+    t =   165.45s     Requesting snapshot of accessibility hierarchy for app with pid 12347
+    t =   165.52s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =   165.52s         Wait for com.tenzy.toolkit to idle
+    t =   165.52s         Find the Target Application 'com.tenzy.toolkit'
+    t =   165.55s         Check for interrupting elements affecting "Tenzy" Application
+    t =   165.60s         Synthesize event
+    t =   166.03s         Wait for com.tenzy.toolkit to idle
+    t =   166.73s     Requesting snapshot of accessibility hierarchy for app with pid 12347
+    t =   166.95s     Requesting snapshot of accessibility hierarchy for app with pid 12347
+    t =   167.01s     Terminate com.tenzy.toolkit:12347
+    t =   170.04s Tear Down
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' passed (170.641 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' started.
+    t =     0.00s Start Test at 2026-12-13 08:00:31.291
+    t =     0.08s Set Up
+    t =     0.08s SMOKE shrinkvideos
+SMOKE| shrinkvideos opening at 2026-12-13 08:00:31 +0000
+    t =     0.08s     Open com.tenzy.toolkit
+    t =     0.08s         Launch com.tenzy.toolkit
+2026-12-13 08:00:31.686 xcodebuild[9500:34189] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 08:00:31.729 xcodebuild[9500:34189] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.35s             Setting up automation session
