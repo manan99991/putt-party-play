@@ -1,0 +1,18 @@
+/Users/mananshah/.local/dl/zz-inv/v/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+tester: mana…@gmail.com
+  TestFlight apps for this tester: ['Mini Golf Guardians']
+  groups: ['ME(int)']
+ASC user: mana…@gmail.com roles ['ACCOUNT_HOLDER', 'ADMIN'] allAppsVisible True zzzwarm visible True mgg visible True
+add existing tester to Zzzwarm ME → 409 {
+  "errors" : [ {
+    "id" : "6b9ffb7b-7fb6-472e-ba80-2c3d085804b6",
+    "status" : "409",
+    "code" : "STATE_ERROR",
+    "title" : "The request cannot be fulfilled because of the state of another resource.",
+    "detail" : "Tester(s) cannot be assigned",
+    "meta" : {
+      "associatedErrors" : 
+create tester in Zzzwarm ME → 201 ok
+  TestFlight apps now: ['Mini Golf Guardians']
+  Zzzwarm ME members: [('mana…@gmail.com', 'INVITED')]
