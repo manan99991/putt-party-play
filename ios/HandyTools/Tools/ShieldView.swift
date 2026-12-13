@@ -35,6 +35,10 @@ struct ShieldView: View {
                     if !text.isEmpty { Button(L("Clear")) { text = ""; report = nil }.textButton() }
                     Spacer()
                 }
+                // A scam letter on paper, or a PDF that came by email, can be checked too (13 Dec).
+                PictureIn(title: "Choose", id: "shield", maxCount: 1, pickToo: false) { imgs in
+                    if let img = imgs.first { busy = true; Task { await read(img) } }
+                }
             }
             Button { analyze() } label: { HStack { if busy { BusySpinner().tint(.white) }; Label(L("Check it"), systemImage: "shield.lefthalf.filled") }.frame(maxWidth: .infinity) }
                 .primaryButton().disabled(text.trimmingCharacters(in: .whitespaces).isEmpty || busy)

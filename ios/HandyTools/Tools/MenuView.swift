@@ -97,6 +97,8 @@ struct MenuView: View {
             SmartPhotoButton(kind: .menu, max: 6, picked: { if !$0.isEmpty { read(pages: $0) } }) {   // every page of a long menu at once
                 Label(L("Choose menu photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity)
             }.secondaryButton()
+            // A restaurant's PDF menu from its website (13 Dec).
+            PictureIn(title: "Choose menu photos", id: "menu", maxCount: 6, pickToo: false, cameraToo: false) { if !$0.isEmpty { read(pages: $0) } }
             if reading { ToolProgressBar(label: "Reading every line of the menu — small print takes a few seconds…", showsTime: false) }
             if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
         }

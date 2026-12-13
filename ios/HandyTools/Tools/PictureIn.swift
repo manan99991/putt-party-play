@@ -17,6 +17,10 @@ struct PictureIn: View {
     var camera: Camera = .document
     var maxCount: Int = 12
     var allowPDF: Bool = true
+    /// False where the page already has its own Photos button: show only "Take a photo" and "Open a file".
+    var pickToo: Bool = true
+    /// False where the page already has its own camera button: show only "Open a file" (never two cameras).
+    var cameraToo: Bool = true
     let got: ([UIImage]) -> Void
 
     @State private var picks: [PhotosPickerItem] = []
@@ -25,15 +29,19 @@ struct PictureIn: View {
 
     var body: some View {
         VStack(spacing: 10) {
-            PhotosPicker(selection: $picks, maxSelectionCount: maxCount, matching: .images) {
-                Label(L(title), systemImage: "photo.stack").frame(maxWidth: .infinity)
-            }
-            .primaryButton().accessibilityIdentifier(id + "-pick")
-            HStack(spacing: 10) {
-                Button { showCam = true } label: {
-                    Label(L("Take a photo"), systemImage: "camera.fill").lineLimit(1).frame(maxWidth: .infinity)
+            if pickToo {
+                PhotosPicker(selection: $picks, maxSelectionCount: maxCount, matching: .images) {
+                    Label(L(title), systemImage: "photo.stack").frame(maxWidth: .infinity)
                 }
-                .secondaryButton().accessibilityIdentifier(id + "-camera")
+                .primaryButton().accessibilityIdentifier(id + "-pick")
+            }
+            HStack(spacing: 10) {
+                if cameraToo {
+                    Button { showCam = true } label: {
+                        Label(L("Take a photo"), systemImage: "camera.fill").lineLimit(1).frame(maxWidth: .infinity)
+                    }
+                    .secondaryButton().accessibilityIdentifier(id + "-camera")
+                }
                 Button { showFiles = true } label: {
                     Label(L("Open a file"), systemImage: "folder.fill").lineLimit(1).frame(maxWidth: .infinity)
                 }
