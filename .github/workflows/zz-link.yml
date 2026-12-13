@@ -1,0 +1,73 @@
+# Owner 13 Dec: "no email, fix the TestFlight problem" → a public TestFlight link for Zzzwarm (no invite email needed).
+# External group with a public link + the newest build + beta review submission. Review contact copied from Mini Golf
+# Guardians' (same owner). The link is written to a private file on the Mac; the public log is masked.
+name: Zzzwarm TestFlight link
+on:
+  push:
+    branches: [zz-link]
+permissions: { contents: write }
+jobs:
+  link:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 15
+    steps:
+      - name: Set up the public link, post a masked result
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
+          GH_TOKEN_RUN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash {0}
+        run: |
+          W="$HOME/.local/dl/zz-link"; rm -rf "$W"; mkdir -p "$W"; umask 077
+          echo "$ASC_KEY_P8_B64" | base64 -d > "$W/k.p8"
+          python3 -m venv "$W/v" && "$W/v/bin/pip" -q install pyjwt cryptography requests >/dev/null 2>&1
+          "$W/v/bin/python" - "$W/k.p8" > "$W/out.txt" 2>&1 <<'PY'
+          import sys, time, jwt, requests, os, re, json
+          key = open(sys.argv[1]).read()
+          tok = jwt.encode({"iss": os.environ["ASC_ISSUER_ID"], "iat": int(time.time()), "exp": int(time.time()) + 1100, "aud": "appstoreconnect-v1"}, key, algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"]})
+          H = {"Authorization": "Bearer " + tok, "Content-Type": "application/json"}; B = "https://api.appstoreconnect.apple.com/v1"
+          mask = lambda t: re.sub(r"[\w.+-]+@[\w.-]+", "<email>", re.sub(r"\+?\d[\d \-()]{7,}\d", "<phone>", str(t)))
+          def g(p, **q): return requests.get(B + p, headers=H, params=q, timeout=60).json()
+          def call(meth, p, body):
+              r = requests.request(meth, B + p, headers=H, json=body, timeout=60); return r.status_code, (r.json() if r.text else {})
+          def step(name, res): print(name, "→", res[0], "" if res[0] < 300 else mask(json.dumps(res[1].get("errors", res[1]))[:500]))
+          app = lambda bid: g("/apps", **{"filter[bundleId]": bid})["data"][0]["id"]
+          mgg, zz = app("com.minigolfguardians.game"), app("com.zzzwarm.game")
+          # 1. test information (description + feedback email)
+          locs = g(f"/apps/{zz}/betaAppLocalizations")["data"]
+          desc = "Zzzwarm: build a sandbag maze, place guns and hold off a sleepwalking zombie horde. Test the nights, the three modes and the shop."
+          if locs: step("test info update", call("PATCH", f"/betaAppLocalizations/{locs[0]['id']}", {"data": {"type": "betaAppLocalizations", "id": locs[0]["id"], "attributes": {"description": desc, "feedbackEmail": "manan.qatester@gmail.com"}}}))
+          else: step("test info create", call("POST", "/betaAppLocalizations", {"data": {"type": "betaAppLocalizations", "attributes": {"locale": "en-US", "description": desc, "feedbackEmail": "manan.qatester@gmail.com"}, "relationships": {"app": {"data": {"type": "apps", "id": zz}}}}}))
+          # 2. review contact: copy Mini Golf Guardians'
+          src = g(f"/apps/{mgg}/betaAppReviewDetail")["data"]["attributes"]
+          dst = g(f"/apps/{zz}/betaAppReviewDetail")["data"]
+          keep = {k: src.get(k) for k in ("contactFirstName", "contactLastName", "contactPhone", "contactEmail") if src.get(k)}
+          keep["demoAccountRequired"] = False; keep["notes"] = "A single-player game. No sign-in. Start with Night 1 from the home screen."
+          print("review contact fields copied:", sorted(k for k in keep if k.startswith("contact")))
+          step("review contact", call("PATCH", f"/betaAppReviewDetails/{dst['id']}", {"data": {"type": "betaAppReviewDetails", "id": dst["id"], "attributes": keep}}))
+          # 3. newest build + what to test
+          b = g("/builds", **{"filter[app]": zz, "sort": "-uploadedDate", "limit": 1})["data"][0]; print("build", b["attributes"]["version"], b["attributes"]["processingState"])
+          bl = g(f"/builds/{b['id']}/betaBuildLocalizations")["data"]; wtt = "Nights 1-20, the three modes on the home screen, the Move button on guns, selling for half, the upgrade bars under each gun."
+          if bl: step("what to test", call("PATCH", f"/betaBuildLocalizations/{bl[0]['id']}", {"data": {"type": "betaBuildLocalizations", "id": bl[0]["id"], "attributes": {"whatsNew": wtt}}}))
+          else: step("what to test", call("POST", "/betaBuildLocalizations", {"data": {"type": "betaBuildLocalizations", "attributes": {"locale": "en-US", "whatsNew": wtt}, "relationships": {"build": {"data": {"type": "builds", "id": b["id"]}}}}}))
+          # 4. external group with a public link
+          grp = [x for x in g("/betaGroups", **{"filter[app]": zz})["data"] if not x["attributes"]["isInternalGroup"]]
+          if grp: gid = grp[0]["id"]; print("external group exists:", grp[0]["attributes"]["name"])
+          else:
+              s, r = call("POST", "/betaGroups", {"data": {"type": "betaGroups", "attributes": {"name": "Zzzwarm players", "publicLinkEnabled": True, "publicLinkLimitEnabled": True, "publicLinkLimit": 20}, "relationships": {"app": {"data": {"type": "apps", "id": zz}}}}})
+              step("external group", (s, r)); gid = r["data"]["id"]
+          step("public link on", call("PATCH", f"/betaGroups/{gid}", {"data": {"type": "betaGroups", "id": gid, "attributes": {"publicLinkEnabled": True, "publicLinkLimitEnabled": True, "publicLinkLimit": 20}}}))
+          step("build into group", call("POST", f"/betaGroups/{gid}/relationships/builds", {"data": [{"type": "builds", "id": b["id"]}]}))
+          # 5. beta review submission
+          step("submit for beta review", call("POST", "/betaAppReviewSubmissions", {"data": {"type": "betaAppReviewSubmissions", "relationships": {"build": {"data": {"type": "builds", "id": b["id"]}}}}}))
+          time.sleep(4)
+          ga = g(f"/betaGroups/{gid}")["data"]["attributes"]; link = ga.get("publicLink")
+          print("public link ready:", bool(link))
+          st = g(f"/builds/{b['id']}/buildBetaDetail")["data"]["attributes"]; print("external state:", st.get("externalBuildState"))
+          if link: open(os.path.expanduser("~/Documents/zzzwarm/testflight-link.txt"), "w").write(link + "\n")
+          PY
+          rm -f "$W/k.p8"
+          T=$(mktemp -d); git -C "$T" init -q -b zz-link-log; cp "$W/out.txt" "$T/"
+          git -C "$T" -c user.name=mgg-bot -c user.email=bot@example.com add -A; git -C "$T" -c user.name=mgg-bot -c user.email=bot@example.com commit -qm result
+          git -C "$T" push -q -f "https://x-access-token:${GH_TOKEN_RUN}@github.com/${GITHUB_REPOSITORY}.git" zz-link-log; rm -rf "$T"
