@@ -166,6 +166,22 @@ struct SectionLabel: View {
 struct ResultBanner: View {
     var title: String = "Your result"
     var body: some View {
+        if Look.aurora {
+            // The concepts' result head: a glowing lime tick and what was done, centred.
+            VStack(spacing: 8) {
+                Image(systemName: "checkmark").font(.system(size: 26, weight: .heavy)).foregroundStyle(HandyColor.accent)
+                    .frame(width: 58, height: 58)
+                    .overlay(Circle().stroke(HandyColor.accent, lineWidth: 3))
+                    .shadow(color: HandyColor.accent.opacity(0.7), radius: 12)
+                    .accessibilityHidden(true)
+                Text(L(title)).font(.system(size: 24, weight: .bold)).foregroundStyle(HandyColor.textPrimary).multilineTextAlignment(.center)
+            }
+            .frame(maxWidth: .infinity)
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isHeader)
+        } else { plain }
+    }
+    private var plain: some View {
         HStack(spacing: 10) {
             Image(systemName: "checkmark.circle.fill").font(.system(size: 22)).foregroundStyle(HandyColor.success).accessibilityHidden(true)
             Text(L(title)).font(HandyFont.cardTitle).foregroundStyle(HandyColor.textPrimary)

@@ -78008,5 +78008,15 @@
   "ja": "%d個のヘルパー、すべてスマホの中で",
   "pt": "%d ajudantes, todos no seu celular",
   "zh": "%d 个助手，全在你的手机上"
+ },
+ "Kept in My stuff · Results": {
+  "de": "Gespeichert in Meine Sachen · Ergebnisse",
+  "es": "Guardado en Lo mío · Resultados",
+  "fr": "Gardé dans Mes affaires · Résultats",
+  "hi": "यहाँ रखा गया: मेरा सामान · नतीजे",
+  "it": "Salvato in Le mie cose · Risultati",
+  "ja": "保存先: マイスペース · 結果",
+  "pt": "Guardado em As minhas coisas · Resultados",
+  "zh": "已保存在 我的 · 结果"
  }
 }
