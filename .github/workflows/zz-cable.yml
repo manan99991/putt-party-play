@@ -56,11 +56,11 @@ jobs:
           echo "$IOS_DIST_P12_B64" | base64 -d > "$W/dist.p12" && security import "$W/dist.p12" -k "$KC" -P tenzyshared -T /usr/bin/codesign -T /usr/bin/security >/dev/null && security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k mgg "$KC" >/dev/null
           OLDKC=$(security list-keychains -d user | tr -d '"' | xargs); security list-keychains -d user -s "$KC" $OLDKC
           security find-identity -v -p codesigning "$KC" | tee "$W/identities.txt"
-          step "waiting for the iPhone on USB (up to 20 min)"
+          step "waiting for the iPhone, cable or Wi-Fi (up to 20 min)"
           UDID=""; for i in $(seq 1 120); do
             xcrun devicectl list devices --json-output "$W/devs.json" >/dev/null 2>&1
-            UDID=$(python3 -c "import json;d=json.load(open('$W/devs.json'))['result']['devices'];c=[x for x in d if x.get('hardwareProperties',{}).get('platform')=='iOS' and x.get('connectionProperties',{}).get('transportType')=='wired'];print(c[0]['hardwareProperties']['udid'] if c else '')" 2>/dev/null)
-            [ -n "$UDID" ] && break; [ $((i%6)) -eq 1 ] && echo "no wired iPhone yet ($i)"; sleep 10; done
+            UDID=$(python3 -c "import json;d=json.load(open('$W/devs.json'))['result']['devices'];c=[x for x in d if x.get('hardwareProperties',{}).get('platform')=='iOS' and x.get('connectionProperties',{}).get('pairingState')=='paired' and x.get('connectionProperties',{}).get('tunnelState')!='unavailable'];print(c[0]['hardwareProperties']['udid'] if c else '')" 2>/dev/null)
+            [ -n "$UDID" ] && break; [ $((i%6)) -eq 1 ] && echo "no iPhone reachable yet ($i)"; sleep 10; done
           [ -n "$UDID" ] || { xcrun devicectl list devices 2>&1 | tail -10; fail "no iPhone plugged in (or not trusted) after 20 min"; }
           python3 -c "import json;d=json.load(open('$W/devs.json'))['result']['devices'];[print('device:',x.get('deviceProperties',{}).get('name'),x['hardwareProperties'].get('productType'),'iOS',x.get('deviceProperties',{}).get('osVersionNumber'),'pair',x.get('connectionProperties',{}).get('pairingState'),'devmode',x.get('deviceProperties',{}).get('developerModeStatus')) for x in d if x['hardwareProperties'].get('udid')=='$UDID']"
           echo "udid ${UDID:0:6}…"
