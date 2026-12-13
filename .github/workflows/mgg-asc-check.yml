@@ -1,0 +1,45 @@
+# Read-only: where is MGG build 2612130117 in App Store Connect (processing, export compliance, TestFlight groups)?
+name: MGG App Store Connect check
+on:
+  push:
+    branches: [mgg-asc-check]
+permissions: { contents: write }
+jobs:
+  check:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 15
+    steps:
+      - name: Look up the build (read-only), post the result
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
+          GH_TOKEN_RUN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash {0}
+        run: |
+          W="$HOME/.local/dl/mgg-asc"; rm -rf "$W"; mkdir -p "$W"; umask 077
+          echo "$ASC_KEY_P8_B64" | base64 -d > "$W/k.p8"
+          python3 -m venv "$W/v" && "$W/v/bin/pip" -q install pyjwt cryptography requests >/dev/null 2>&1
+          "$W/v/bin/python" - "$W/k.p8" > "$W/asc.txt" 2>&1 <<'PY'
+          import sys, time, jwt, requests, os
+          key = open(sys.argv[1]).read()
+          tok = jwt.encode({"iss": os.environ["ASC_ISSUER_ID"], "iat": int(time.time()), "exp": int(time.time()) + 900, "aud": "appstoreconnect-v1"}, key, algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"]})
+          H = {"Authorization": "Bearer " + tok}; B = "https://api.appstoreconnect.apple.com/v1"
+          def g(p, **q): r = requests.get(B + p, headers=H, params=q, timeout=60); return r.status_code, r.json()
+          s, a = g("/apps", **{"filter[bundleId]": "com.minigolfguardians.game"})
+          if s != 200 or not a.get("data"): print("app lookup", s, str(a)[:300]); sys.exit()
+          app = a["data"][0]; print("app:", app["attributes"]["name"], app["id"])
+          s, b = g("/builds", **{"filter[app]": app["id"], "sort": "-uploadedDate", "limit": 6, "include": "preReleaseVersion,buildBetaDetail"})
+          inc = {(i["type"], i["id"]): i for i in b.get("included", [])}
+          for x in b.get("data", []):
+              at = x["attributes"]; pr = x["relationships"].get("preReleaseVersion", {}).get("data") or {}; bd = x["relationships"].get("buildBetaDetail", {}).get("data") or {}
+              ver = inc.get(("preReleaseVersions", pr.get("id")), {}).get("attributes", {}).get("version")
+              det = inc.get(("buildBetaDetails", bd.get("id")), {}).get("attributes", {})
+              print(f"build {at['version']} (v{ver}) uploaded {at['uploadedDate'][:16]} state={at['processingState']} expired={at['expired']} encryptionAnswer={at.get('usesNonExemptEncryption')} internal={det.get('internalBuildState')} external={det.get('externalBuildState')}")
+          s, gr = g("/betaGroups", **{"filter[app]": app["id"]})
+          for x in gr.get("data", []): print("group:", x["attributes"]["name"], "internal" if x["attributes"]["isInternalGroup"] else "external", "allBuilds" if x["attributes"].get("hasAccessToAllBuilds") else "")
+          PY
+          rm -f "$W/k.p8"
+          T=$(mktemp -d); git -C "$T" init -q -b mgg-asc-check-log; cp "$W/asc.txt" "$T/"
+          git -C "$T" -c user.name=mgg-bot -c user.email=bot@example.com add -A; git -C "$T" -c user.name=mgg-bot -c user.email=bot@example.com commit -qm result
+          git -C "$T" push -q -f "https://x-access-token:${GH_TOKEN_RUN}@github.com/${GITHUB_REPOSITORY}.git" mgg-asc-check-log; rm -rf "$T"
