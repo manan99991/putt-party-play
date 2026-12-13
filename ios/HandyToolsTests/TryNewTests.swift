@@ -2,6 +2,7 @@ import XCTest
 @testable import HandyTools
 
 /// Home's "Try something new" (Manan, 12 Dec) and the Figma Home's Most loved.
+@MainActor
 final class TryNewTests: XCTestCase {
     func testNeverSuggestsAToolAlreadyUsed() {
         let used: Set<String> = ["rest", "scan"]
