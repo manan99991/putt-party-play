@@ -1,40 +1,40 @@
-    t =   518.42s Checking existence of `"Don't Save" Button`
-    t =   518.47s Waiting 10.0s for "page-back" Button to not exist
-    t =   519.51s     Checking `Expect predicate `existsNoRetry == 0` for object "page-back" Button`
-    t =   519.51s         Checking existence of `"page-back" Button`
-    t =   519.57s Waiting 10.0s for Any (First Match) to exist
-    t =   520.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =   520.61s         Checking existence of `Any (First Match)`
-RESULTPAGE audioconvert: ok — 0 share button(s), 58s
-    t =   520.62s Terminate com.tenzy.toolkit:9541
-    t =   521.71s Open com.tenzy.toolkit
-    t =   521.71s     Launch com.tenzy.toolkit
-2026-12-13 19:31:29.674 xcodebuild[2734:14049] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-13 19:31:29.674 xcodebuild[2734:14049] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   522.68s         Setting up automation session
-    t =   528.33s         Wait for com.tenzy.toolkit to idle
-    t =   531.51s Wait for com.tenzy.toolkit to become Running Foreground
-    t =   533.52s Checking existence of `"Allow" Button`
-    t =   533.58s Checking existence of `"OK" Button`
-    t =   533.62s Checking existence of `"Allow Full Access" Button`
-    t =   533.65s Checking existence of `"Allow While Using App" Button`
-    t =   535.69s Checking existence of `"Allow" Button`
-    t =   535.72s Checking existence of `"OK" Button`
-    t =   535.75s Checking existence of `"Allow Full Access" Button`
-    t =   535.78s Checking existence of `"Allow While Using App" Button`
-    t =   537.85s Checking existence of `"Allow" Button`
-    t =   537.92s Checking existence of `"OK" Button`
-    t =   537.96s Checking existence of `"Allow Full Access" Button`
-    t =   538.02s Checking existence of `"Allow While Using App" Button`
-    t =   540.10s Checking existence of `"Allow" Button`
-    t =   540.14s Checking existence of `"OK" Button`
-    t =   540.18s Checking existence of `"Allow Full Access" Button`
-    t =   540.21s Checking existence of `"Allow While Using App" Button`
-    t =   542.25s Checking existence of `"Allow" Button`
-    t =   542.29s Checking existence of `"OK" Button`
-    t =   542.32s Checking existence of `"Allow Full Access" Button`
-    t =   542.34s Checking existence of `"Allow While Using App" Button`
-    t =   544.38s Checking existence of `"Allow" Button`
-    t =   544.44s Checking existence of `"OK" Button`
-    t =   544.48s Checking existence of `"Allow Full Access" Button`
-    t =   544.51s Checking existence of `"Allow While Using App" Button`
+    t =  1114.13s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =  1114.13s         Checking existence of `Any (First Match)`
+RESULTPAGE voicenotes: ok — 0 share button(s), 61s
+    t =  1114.16s Terminate com.tenzy.toolkit:34749
+    t =  1115.47s Tear Down
+Test Case '-[HandyToolsUITests.ResultPageTests testToolPages3]' passed (1119.532 seconds).
+Test Case '-[HandyToolsUITests.ResultPageTests testToolPages4]' started.
+    t =     0.00s Start Test at 2026-12-13 19:41:27.511
+    t =     0.17s Set Up
+    t =     0.17s Open com.tenzy.toolkit
+    t =     0.17s     Launch com.tenzy.toolkit
+2026-12-13 19:41:28.144 xcodebuild[2734:14049] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 19:41:28.149 xcodebuild[2734:14049] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.31s         Setting up automation session
+    t =     9.12s         Wait for com.tenzy.toolkit to idle
+    t =    13.70s Wait for com.tenzy.toolkit to become Running Foreground
+    t =    15.72s Checking existence of `"Allow" Button`
+    t =    15.81s Checking existence of `"OK" Button`
+    t =    15.85s Checking existence of `"Allow Full Access" Button`
+    t =    15.88s Checking existence of `"Allow While Using App" Button`
+    t =    17.91s Checking existence of `"Allow" Button`
+    t =    17.95s Checking existence of `"OK" Button`
+    t =    17.98s Checking existence of `"Allow Full Access" Button`
+    t =    18.01s Checking existence of `"Allow While Using App" Button`
+    t =    20.06s Checking existence of `"Allow" Button`
+    t =    20.11s Checking existence of `"OK" Button`
+    t =    20.13s Checking existence of `"Allow Full Access" Button`
+    t =    20.17s Checking existence of `"Allow While Using App" Button`
+    t =    22.21s Checking existence of `"Allow" Button`
+    t =    22.26s Checking existence of `"OK" Button`
+    t =    22.30s Checking existence of `"Allow Full Access" Button`
+    t =    22.34s Checking existence of `"Allow While Using App" Button`
+    t =    24.38s Checking existence of `"Allow" Button`
+    t =    24.41s Checking existence of `"OK" Button`
+    t =    24.45s Checking existence of `"Allow Full Access" Button`
+    t =    24.48s Checking existence of `"Allow While Using App" Button`
+    t =    26.51s Checking existence of `"Allow" Button`
+    t =    26.55s Checking existence of `"OK" Button`
+    t =    26.58s Checking existence of `"Allow Full Access" Button`
+    t =    26.61s Checking existence of `"Allow While Using App" Button`
