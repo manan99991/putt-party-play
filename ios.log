@@ -1,0 +1,106 @@
+
+===== 14:32:03 machine
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+Xcode 27.2
+Build version 27B52
+v22.12.0
+/dev/disk3s5   228Gi   142Gi    51Gi    74%    878k  540M    0%   /System/Volumes/Data
+signing team matches the saved key's team: yes
+
+===== 14:32:03 source (game files built by Claude from zzzwarm main, all checks green)
+window.ZZ_APP={lastNight:20,release:false,stamp:"2026-12-13T18:23Z",stats:""};
+
+
+===== 14:32:03 npm ci + cap sync ios
+✔ Updating iOS plugins in 451.63μs
+[info] All Capacitor plugins have a Package.swift file and will be included in Package.swift
+[info] Writing Package.swift
+[info] Found 9 Capacitor plugins for ios:
+       @capacitor-community/admob@8.3.0
+       @capacitor-community/in-app-review@8.0.0
+       @capacitor/filesystem@8.1.6
+       @capacitor/haptics@8.0.2
+       @capacitor/local-notifications@8.3.1
+       @capacitor/screen-orientation@8.0.2
+       @capacitor/share@8.0.3
+       @capacitor/splash-screen@8.0.2
+       @capacitor/status-bar@8.0.4
+✔ update ios in 9.08ms
+[info] Sync finished in 0.033s
+
+===== 14:32:05 App Store Connect key
+
+===== 14:32:05 distribution certificate into a temporary keychain
+  1) 29667DAFAEA73A78D74DD14863B0BEF9B6C19BA8 "Apple Distribution: Manan Shah (5622NBPJ9W)"
+     1 valid identities found
+
+===== 14:32:05 waiting for the iPhone on USB (up to 20 min)
+device: Serendipity iPhone17,2 iOS 27.2.1 pair paired devmode enabled
+udid 000081…
+
+===== 14:32:05 register the iPhone with Apple (needed for an ad hoc install)
+/Users/mananshah/.local/dl/zz-cab/v/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+already registered: Serendipity ENABLED
+
+===== 14:32:10 build number
+build 2612131432
+
+===== 14:32:10 Swift packages
+  IONFilesystemLib: https://github.com/ionic-team/ion-ios-filesystem.git @ 2.0.1
+  CapacitorCommunityAdmob: /Users/mananshah/.local/dl/zz-cab/src/node_modules/@capacitor-community/admob @ local
+  GoogleMobileAds: https://github.com/googleads/swift-package-manager-google-mobile-ads.git @ 13.11.0
+  CapacitorCommunityInAppReview: /Users/mananshah/.local/dl/zz-cab/src/node_modules/@capacitor-community/in-app-review @ local
+  CapacitorFilesystem: /Users/mananshah/.local/dl/zz-cab/src/node_modules/@capacitor/filesystem @ local
+  capacitor-swift-pm: https://github.com/ionic-team/capacitor-swift-pm.git @ 8.6.0
+  CapacitorShare: /Users/mananshah/.local/dl/zz-cab/src/node_modules/@capacitor/share @ local
+  CapacitorStatusBar: /Users/mananshah/.local/dl/zz-cab/src/node_modules/@capacitor/status-bar @ local
+  CapacitorLocalNotifications: /Users/mananshah/.local/dl/zz-cab/src/node_modules/@capacitor/local-notifications @ local
+  CapacitorHaptics: /Users/mananshah/.local/dl/zz-cab/src/node_modules/@capacitor/haptics @ local
+  GoogleUserMessagingPlatform: https://github.com/googleads/swift-package-manager-google-user-messaging-platform.git @ 3.1.0
+  CapacitorScreenOrientation: /Users/mananshah/.local/dl/zz-cab/src/node_modules/@capacitor/screen-orientation @ local
+
+2026-12-13 14:32:20.160 xcodebuild[28311:4812155] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+resolved source packages: CapApp-SPM, CapacitorSplashScreen, IONFilesystemLib, CapacitorCommunityAdmob, GoogleMobileAds, CapacitorCommunityInAppReview, CapacitorFilesystem, capacitor-swift-pm, CapacitorShare, CapacitorStatusBar, CapacitorLocalNotifications, CapacitorHaptics, GoogleUserMessagingPlatform, CapacitorScreenOrientation
+
+===== 14:32:20 archive
+PruneExplicitPrecompiledModules /Users/mananshah/.local/dl/zz-cab/dd/SDKExplicitPrecompiledModules
+
+** ARCHIVE SUCCEEDED **
+
+
+PruneExplicitPrecompiledModules /Users/mananshah/.local/dl/zz-cab/dd/SDKExplicitPrecompiledModules
+
+** ARCHIVE SUCCEEDED **
+
+
+===== 14:32:32 export ad hoc (profile includes the iPhone)
+** EXPORT SUCCEEDED **
+
+total 47632
+drwxr-xr-x   6 mananshah  staff       192 Dec 13 14:32 .
+drwxr-xr-x  17 mananshah  staff       544 Dec 13 14:32 ..
+-rw-r--r--   1 mananshah  staff  24318192 Dec 13 14:32 App.ipa
+-rw-r--r--   1 mananshah  staff      4232 Dec 13 14:32 DistributionSummary.plist
+-rw-r--r--   1 mananshah  staff       482 Dec 13 14:32 ExportOptions.plist
+-rw-r--r--   1 mananshah  staff     52276 Dec 13 14:32 Packaging.log
+
+===== 14:32:44 install on the iPhone
+App installed:
+• bundleID: com.zzzwarm.game
+• installationURL: file:///private/var/containers/Bundle/Application/BF5983DA-743F-48B8-97BC-5BA39022F475/App.app/
+• launchServicesIdentifier: unknown
+• databaseUUID: F3354F2A-A06E-4972-BA04-9414BDFF9529
+• databaseSequenceNumber: 6192
+• options: 
+
+===== 14:32:52 launch
+           FBSOpenApplicationRequestID = 0x7c56
+           NSLocalizedFailureReason = The request was denied by service delegate (SBMainWorkspace) for reason: Locked ("Unable to launch com.zzzwarm.game because the device was not, or could not be, unlocked").
+       ----------------------------------------
+               The operation couldn’t be completed. Unable to launch com.zzzwarm.game because the device was not, or could not be, unlocked. (FBSOpenApplicationErrorDomain error 7 (0x07))
+               BSErrorCodeDescription = Locked
+               NSLocalizedFailureReason = Unable to launch com.zzzwarm.game because the device was not, or could not be, unlocked.
+RESULT: INSTALLED Zzzwarm 1.0 build 2612131432 on the iPhone
