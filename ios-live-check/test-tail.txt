@@ -1,40 +1,40 @@
-579 |             for s in 0..<sh.n { sh.sounding[s] = -1; sh.current[s] = 0 }
-
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/RestView.swift:682:112: warning: 'allowBluetooth' was deprecated in iOS 8.0: renamed to 'AVAudioSession.CategoryOptions.allowBluetoothHFP' [#DeprecatedDeclaration]
-680 |         let session = AVAudioSession.sharedInstance()
-681 |         if MicCheck.onCall { MicCheck.announce(.onCall); return }
-682 |         try? session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .mixWithOthers, .allowBluetooth])
-    |                                                                                                                |- warning: 'allowBluetooth' was deprecated in iOS 8.0: renamed to 'AVAudioSession.CategoryOptions.allowBluetoothHFP' [#DeprecatedDeclaration]
-    |                                                                                                                `- note: use 'AVAudioSession.CategoryOptions.allowBluetoothHFP' instead
-683 |         try? session.setActive(true)
-684 |         let input = engine.inputNode
-
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SceneSense.swift:404:9: warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'CGImage', consider removing it
-402 |         let prev = lastGray
-403 |         let hour = Calendar.current.component(.hour, from: Date())
-404 |         nonisolated(unsafe) let sCG = smallCG, tCG = thumbCG
-    |         `- warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'CGImage', consider removing it
-405 |         Task.detached(priority: .utility) {
-406 |             var rgba = [UInt8](repeating: 0, count: w * h * 4)
-
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SceneSense.swift:404:9: warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'CGImage', consider removing it
-402 |         let prev = lastGray
-403 |         let hour = Calendar.current.component(.hour, from: Date())
-404 |         nonisolated(unsafe) let sCG = smallCG, tCG = thumbCG
-    |         `- warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'CGImage', consider removing it
-405 |         Task.detached(priority: .utility) {
-406 |             var rgba = [UInt8](repeating: 0, count: w * h * 4)
-
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SceneSense.swift:427:28: warning: reference to captured var 'labels' in concurrently-executing code; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
-425 |             await MainActor.run {
-426 |                 var s = self.signals
-427 |                 s.labels = labels; s.faces = fs.count
-    |                            `- warning: reference to captured var 'labels' in concurrently-executing code; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
-428 |                 s.faceArea = big.map { Double($0.boundingBox.width * $0.boundingBox.height) } ?? 0
-429 |                 s.faceCenter = big.map { CGPoint(x: $0.boundingBox.midX, y: 1 - $0.boundingBox.midY) }
-
-[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
-[#SendableClosureCaptures]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures>
-SwiftDriverJobDiscovery normal arm64 Compiling PriceCheckView.swift, PriceListView.swift, PriceMath.swift, PriceWatch.swift, PriceWatchView.swift, ProCamera.swift, ProCameraView.swift, PullDetailsResult.swift, QRPreview.swift, QRStyle.swift, QRWifiView.swift, QuickAnswer.swift, QuickSort.swift, QuickSortView.swift, RatingAsk.swift, Reader.swift, ReadyForYou.swift, ReadyNow.swift, RealPeople.swift, ReceiptAI.swift, ReceiptResult.swift, ReceiptVault.swift, RecentlyDeletedContacts.swift, RecentlyDeletedView.swift (in target 'HandyTools' from project 'HandyTools')
-
-SwiftCompile normal arm64 Compiling\ SmartCollage.swift,\ SmartContacts.swift,\ SmartInvoices.swift,\ SmartPapers.swift,\ SmartPhotoPicker.swift,\ SmartPosts.swift,\ SmartReceipts.swift,\ SmartRuns.swift,\ SmartRunsLive.swift,\ SmartRunsView.swift,\ SmartTidy.swift,\ SmartVideos.swift,\ SmartVoice.swift,\ SmartWeek.swift,\ SocialPost.swift,\ SortedEngine.swift,\ SortedLetters.swift,\ SortedView.swift,\ SoundboardView.swift,\ SpeechStream.swift,\ StickerMakerView.swift,\ StickerMotion.swift,\ StickerStudio.swift,\ StitchExtras.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartCollage.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartContacts.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartInvoices.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartPapers.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/SmartPhotoPicker.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartPosts.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartReceipts.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartRuns.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartRunsLive.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/SmartRunsView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartTidy.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartVideos.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartVoice.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartWeek.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SocialPost.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SortedEngine.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SortedLetters.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/SortedView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/SoundboardView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SpeechStream.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/StickerMakerView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/StickerMotion.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/StickerStudio.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/StitchExtras.swift (in target 'HandyTools' from project 'HandyTools')
+2026-12-13 07:24:35.546768+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
+2026-12-13 07:24:35.607151+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
+2026-12-13 07:24:35.607274+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
+2026-12-13 07:24:35.777119+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
+2026-12-13 07:24:35.777488+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
+2026-12-13 07:24:35.846203+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
+2026-12-13 07:24:35.846335+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
+2026-12-13 07:24:35.942712+0000 HandyTools[44056:116373] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-13 07:24:36.023227+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
+2026-12-13 07:24:36.023366+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
+2026-12-13 07:24:36.114588+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
+2026-12-13 07:24:36.114797+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (2.294 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.027 seconds).
+Test Suite 'AlertOpensPageTests' passed at 2026-12-13 07:24:36.274.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 14.575 (14.580) seconds
+Test Suite 'Animate3DTests' started at 2026-12-13 07:24:36.274.
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
+2026-12-13 07:24:36.276333+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
+2026-12-13 07:24:36.276709+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
+2026-12-13 07:24:36.354799+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
+2026-12-13 07:24:36.354932+0000 HandyTools[44056:116373] [API] cannot add handler to 0 from 0 - dropping
+2026-12-13 07:24:46.734710+0000 HandyTools[44056:118258] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 07:24:46.866745+0000 HandyTools[44056:118258] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|zoomPulse|8.9 s of video in 25.4 s
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (35.272 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
+2026-12-13 07:25:28.571921+0000 HandyTools[44056:119129] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 07:25:28.577408+0000 HandyTools[44056:119129] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|crossfade|10.1 s of video in 198.1 s
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (215.128 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
+2026-12-13 07:28:55.149476+0000 HandyTools[44056:119130] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 07:28:55.164905+0000 HandyTools[44056:119130] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|dust|11.2 s of video in 81.8 s
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (90.145 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
+2026-12-13 07:30:19.944246+0000 HandyTools[44056:118261] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 07:30:19.951942+0000 HandyTools[44056:118261] [] (Fig) signalled err=-12900 at <>:2705
