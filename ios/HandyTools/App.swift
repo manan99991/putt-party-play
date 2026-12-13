@@ -1327,7 +1327,7 @@ struct ToolPage<Content: View>: View {
                     // Named for the job, as on the tile that opened it (10 Dec, on Manan's iPhone: "Scan a document"
                     // opened "Scan", "What is this?" opened "Identify", "Take better photos" opened "Pro Camera").
                     ToolHero(title: heroTitle, subtitle: L(subtitle), tint: ToolIconBadge.tint(for: toolID)) {
-                        if !toolID.isEmpty { ToolIconBadge(id: toolID, symbol: TOOLS.first { $0.id == toolID }?.icon ?? "wrench.and.screwdriver.fill", size: Look.aurora ? 86 : 52) }
+                        if !toolID.isEmpty { ToolIconBadge(id: toolID, symbol: TOOLS.first { $0.id == toolID }?.icon ?? "wrench.and.screwdriver.fill", size: Look.aurora ? 64 : 52) }
                     }
                     .padding(.bottom, HandySpacing.s4)
                     content()
@@ -1337,7 +1337,7 @@ struct ToolPage<Content: View>: View {
                 .padding(.bottom, HandySpacing.s24)
             }
             .scrollDismissesKeyboard(.interactively)
-            .onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y + $0.contentInsets.top > 190 } action: { _, gone in
+            .onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y + $0.contentInsets.top > 90 } action: { _, gone in
                 if gone != heroGone { withAnimation(.easeInOut(duration: 0.15)) { heroGone = gone } }
             }
             if let footer { footer }

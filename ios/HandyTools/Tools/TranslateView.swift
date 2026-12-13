@@ -269,6 +269,9 @@ struct TranslateView: View {
                 }.primaryButton().disabled(overQuota).accessibilityIdentifier("tool-camera")
                 PhotosPicker(selection: $photoItem, matching: .images) { Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity) }.secondaryButton().disabled(overQuota)
             }
+            PictureIn(title: "From Photos", id: "translate", maxCount: 1, pickToo: false, cameraToo: false) { imgs in
+                if let img = imgs.first { let id = beginJob("Reading the photo…"); Task { await readPhoto(img, id) } }
+            }.disabled(overQuota)
             if !photoText.isEmpty { DisclosureGroup("Original text") { Text(photoText).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).textSelection(.enabled) }.font(HandyFont.caption) }
             if !output.isEmpty && mode == .photo { resultCard(output) }
             Text(L("For live camera translation, use Capture — tap a line there and choose Translate.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)

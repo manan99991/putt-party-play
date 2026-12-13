@@ -40,6 +40,8 @@ struct TermsView: View {
                         Label(L("Screenshots"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity)
                     }.secondaryButton().disabled(busy)
                 }
+                // A paper letter or a PDF of the terms works too (13 Dec: every reading tool takes the camera and Files).
+                PictureIn(title: "Screenshots", id: "terms", maxCount: 10, pickToo: false) { readImages($0) }.disabled(busy)
             }
             if busy { HStack(spacing: 8) { BusySpinner(); Text(L(stage)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) } }
             if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.danger).fixedSize(horizontal: false, vertical: true) }
@@ -132,11 +134,19 @@ struct TermsView: View {
     }
 
     private func readShots(_ items: [PhotosPickerItem]) {
+        Task {
+            var imgs: [UIImage] = []
+            for it in items { if let d = await it.loadData(), let img = UIImage(data: d) { imgs.append(img) } }
+            picks = []
+            readImages(imgs)
+        }
+    }
+
+    private func readImages(_ imgs: [UIImage]) {
         busy = true; stage = "Reading the screenshots…"
         Task {
             var all = ""
-            for it in items { if let d = await it.loadData(), let img = UIImage(data: d) { all += await AIEngine.recognizeText(img) + "\n" } }
-            picks = []
+            for img in imgs { all += await AIEngine.recognizeText(img) + "\n" }
             text = all.trimmingCharacters(in: .whitespacesAndNewlines)
             if text.isEmpty { busy = false; note = "No words found in those screenshots. Try a sharper one." } else { explain() }
         }

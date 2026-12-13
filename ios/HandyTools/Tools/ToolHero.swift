@@ -18,16 +18,21 @@ struct ToolHero<Mark: View>: View {
         if Look.aurora { centred } else { classic }
     }
 
-    /// The concepts' header: the tool's 3D art large in the middle, its name big under it and one line on what it does,
-    /// on a glass card washed in the tool family's colour.
+    /// The page-kind designs' header (13 Dec): the tool's 3D art on the left, its name and one line beside it, on a
+    /// glass card washed in the tool family's colour — compact, so the page's work fits on one screen under it.
     private var centred: some View {
-        VStack(spacing: 8) {
-            mark().frame(minHeight: 60).padding(.top, 2)
-            Text(title).font(.system(size: 28, weight: .bold)).foregroundStyle(HandyColor.textPrimary)
-                .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.75)
-            if !subtitle.isEmpty {
-                Text(subtitle).font(.system(size: 15)).foregroundStyle(HandyColor.textSecondary)
-                    .multilineTextAlignment(.center).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .center, spacing: 14) {
+                mark().frame(width: 64, height: 64)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(title).font(.system(size: 20, weight: .bold)).foregroundStyle(HandyColor.textPrimary)
+                        .lineLimit(2).minimumScaleFactor(0.8).fixedSize(horizontal: false, vertical: true)
+                    if !subtitle.isEmpty {
+                        Text(subtitle).font(.system(size: 14)).foregroundStyle(HandyColor.textSecondary)
+                            .lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                Spacer(minLength: 0)
             }
             if steps.count > 1 {
                 HandyFlow(spacing: 6, lineSpacing: 6) {
@@ -45,7 +50,7 @@ struct ToolHero<Mark: View>: View {
             }
             if let hint {
                 Label(L(hint), systemImage: "lightbulb.max").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                    .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .padding(.horizontal, HandySpacing.s16).padding(.vertical, 14)
