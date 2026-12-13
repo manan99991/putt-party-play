@@ -1154,7 +1154,7 @@ struct BuilderView: View {
                 }
                 .buttonStyle(.plain).accessibilityIdentifier("home-browse")
             }
-            LovedGrid(picks: Array(HomeLoved.picks.prefix(rows * 3)), rows: rows, base: max(104, 118 * k), gap: 8 * k,
+            LovedGrid(picks: Array(HomeLoved.picks.prefix(rows * 3)), rows: rows, base: max(120, 138 * k), gap: 8 * k,
                       locked: { id in !storeState.isPremium && (TOOLS.first { $0.id == id }?.pro ?? false) })
         }
     }
