@@ -1,40 +1,40 @@
-	 Executed 3 tests, with 0 failures (0 unexpected) in 6.708 (6.712) seconds
-Test Suite 'Animate3DTests' started at 2026-12-13 01:44:42.104.
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
-2026-12-13 01:44:52.102425+0000 HandyTools[23080:71463] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 01:44:52.285326+0000 HandyTools[23080:71463] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|zoomPulse|8.9 s of video in 39.5 s
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (48.579 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
-2026-12-13 01:45:37.517531+0000 HandyTools[23080:73491] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 01:45:37.521570+0000 HandyTools[23080:73491] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|crossfade|10.1 s of video in 132.4 s
-Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (139.266 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
-2026-12-13 01:47:56.865936+0000 HandyTools[23080:77558] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 01:47:56.901344+0000 HandyTools[23080:77558] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|dust|11.2 s of video in 24.9 s
-Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (31.839 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
-2026-12-13 01:48:24.855289+0000 HandyTools[23080:82322] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 01:48:24.857093+0000 HandyTools[23080:82322] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|glitch|8.9 s of video in 10.2 s
-Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (13.372 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
-2026-12-13 01:48:38.031448+0000 HandyTools[23080:82318] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 01:48:38.034734+0000 HandyTools[23080:82318] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|heart|10.6 s of video in 14.8 s
-Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (17.671 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
-2026-12-13 01:48:55.412639+0000 HandyTools[23080:78812] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 01:48:55.413911+0000 HandyTools[23080:78812] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|iris|10.1 s of video in 14.7 s
-Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (17.314 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
-2026-12-13 01:49:16.483382+0000 HandyTools[23080:82318] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 01:49:16.484685+0000 HandyTools[23080:82318] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|kenBurns|10.1 s of video in 17.0 s
-Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (23.364 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
-2026-12-13 01:49:44.316721+0000 HandyTools[23080:77578] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 01:49:44.320388+0000 HandyTools[23080:77578] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 01:59:48.364909+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 01:59:48.382310+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 01:59:48.382408+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 01:59:48.399872+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 01:59:48.399972+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 01:59:48.418034+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 01:59:48.418136+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 01:59:48.437071+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 01:59:48.437161+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 01:59:48.456532+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 01:59:48.456663+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 01:59:48.477994+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 01:59:48.478099+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 01:59:48.581216+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 01:59:48.582337+0000 HandyTools[23080:131298] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 01:59:49.111106+0000 HandyTools[23080:156813] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 01:59:49.111324+0000 HandyTools[23080:156813] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 01:59:49.111800+0000 HandyTools[23080:156813] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 01:59:49.116443+0000 HandyTools[23080:156813] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 01:59:49.116569+0000 HandyTools[23080:156813] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 01:59:49.117056+0000 HandyTools[23080:156813] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
+2026-12-13 01:59:49.117203+0000 HandyTools[23080:156813] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-13 01:59:49.130088+0000 HandyTools[23080:161967] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+2026-12-13 01:59:49.952524+0000 HandyTools[23080:160712] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 01:59:49.953318+0000 HandyTools[23080:160712] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 01:59:50.511291+0000 HandyTools[23080:156813] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 01:59:50.511500+0000 HandyTools[23080:156813] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 01:59:50.511937+0000 HandyTools[23080:156813] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 01:59:50.512473+0000 HandyTools[23080:156813] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 01:59:50.512528+0000 HandyTools[23080:156813] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 01:59:50.512940+0000 HandyTools[23080:156813] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
+2026-12-13 01:59:50.513089+0000 HandyTools[23080:156813] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-13 01:59:50.534596+0000 HandyTools[23080:162385] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+2026-12-13 01:59:51.211612+0000 HandyTools[23080:131298] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 01:59:51.344947+0000 HandyTools[23080:160712] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 01:59:51.472078+0000 HandyTools[23080:160816] [Context] [PREFLIGHTING] context 0x105144a20: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+2026-12-13 01:59:51.621798+0000 HandyTools[23080:153280] [Unknown process name] CGImageCreateMaskFromAlpha: Unsupported bitsPerComponent (8, must be 8) or bitsPerPixel (16, must be 32)
+2026-12-13 01:59:51.643497+0000 HandyTools[23080:153280] [Unknown process name] CGImageCreateMaskFromAlpha: Unsupported bitsPerComponent (8, must be 8) or bitsPerPixel (16, must be 32)
+2026-12-13 01:59:51.665362+0000 HandyTools[23080:153280] [Unknown process name] CGImageCreateMaskFromAlpha: Unsupported bitsPerComponent (8, must be 8) or bitsPerPixel (16, must be 32)
+2026-12-13 01:59:51.691842+0000 HandyTools[23080:153280] [Unknown process name] CGImageCreateMaskFromAlpha: Unsupported bitsPerComponent (8, must be 8) or bitsPerPixel (16, must be 32)
