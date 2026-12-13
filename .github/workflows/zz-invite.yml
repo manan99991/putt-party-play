@@ -1,0 +1,57 @@
+# Owner 13 Dec: "send the Zzzwarm TestFlight invite again". Uses the tester who already has Mini Golf Guardians installed
+# (same Apple ID as the owner's TestFlight): make sure that tester is in Zzzwarm's internal group, then (re)send the invite.
+# Emails are masked in the log.
+name: Zzzwarm TestFlight invite
+on:
+  push:
+    branches: [zz-invite]
+permissions: { contents: write }
+jobs:
+  invite:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 15
+    steps:
+      - name: Re-send the invite, post a masked result
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
+          GH_TOKEN_RUN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash {0}
+        run: |
+          W="$HOME/.local/dl/zz-inv"; rm -rf "$W"; mkdir -p "$W"; umask 077
+          echo "$ASC_KEY_P8_B64" | base64 -d > "$W/k.p8"
+          python3 -m venv "$W/v" && "$W/v/bin/pip" -q install pyjwt cryptography requests >/dev/null 2>&1
+          "$W/v/bin/python" - "$W/k.p8" > "$W/out.txt" 2>&1 <<'PY'
+          import sys, time, jwt, requests, os
+          key = open(sys.argv[1]).read()
+          tok = jwt.encode({"iss": os.environ["ASC_ISSUER_ID"], "iat": int(time.time()), "exp": int(time.time()) + 900, "aud": "appstoreconnect-v1"}, key, algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"]})
+          H = {"Authorization": "Bearer " + tok, "Content-Type": "application/json"}; B = "https://api.appstoreconnect.apple.com/v1"
+          def g(p, **q): r = requests.get(B + p, headers=H, params=q, timeout=60); return r.json()
+          def post(p, body): r = requests.post(B + p, headers=H, json=body, timeout=60); return r.status_code, r.text[:300]
+          m = lambda e: (e.split("@")[0][:4] + "…@" + e.split("@")[1]) if e and "@" in e else "?"
+          app = lambda bid: g("/apps", **{"filter[bundleId]": bid})["data"][0]["id"]
+          mgg, zz = app("com.minigolfguardians.game"), app("com.zzzwarm.game")
+          def testers(a):
+              out = []
+              for grp in g("/betaGroups", **{"filter[app]": a})["data"]:
+                  for t in g(f"/betaGroups/{grp['id']}/betaTesters", limit=50)["data"]: out.append((grp, t))
+              return out
+          good = [t for _, t in testers(mgg) if t["attributes"].get("state") == "INSTALLED"]
+          print("MGG testers with the app installed:", [m(t["attributes"]["email"]) for t in good])
+          zgroups = [x for x in g("/betaGroups", **{"filter[app]": zz})["data"] if x["attributes"]["isInternalGroup"]]
+          zt = testers(zz); zemails = {t["attributes"]["email"].lower(): t for _, t in zt}
+          print("Zzzwarm testers:", [(m(e), t["attributes"].get("state")) for e, t in zemails.items()])
+          for t in good:
+              e = t["attributes"]["email"]
+              if e.lower() in zemails: print("same Apple ID already a Zzzwarm tester:", m(e))
+              else:
+                  s, txt = post(f"/betaGroups/{zgroups[0]['id']}/relationships/betaTesters", {"data": [{"type": "betaTesters", "id": t["id"]}]})
+                  print("added", m(e), "to Zzzwarm group", zgroups[0]["attributes"]["name"], "→", s, txt[:150])
+              s, txt = post("/betaTesterInvitations", {"data": {"type": "betaTesterInvitations", "relationships": {"app": {"data": {"type": "apps", "id": zz}}, "betaTester": {"data": {"type": "betaTesters", "id": t["id"]}}}}})
+              print("invite sent to", m(e), "→", s, txt[:200] if s >= 300 else "ok")
+          PY
+          rm -f "$W/k.p8"
+          T=$(mktemp -d); git -C "$T" init -q -b zz-invite-log; cp "$W/out.txt" "$T/"
+          git -C "$T" -c user.name=mgg-bot -c user.email=bot@example.com add -A; git -C "$T" -c user.name=mgg-bot -c user.email=bot@example.com commit -qm result
+          git -C "$T" push -q -f "https://x-access-token:${GH_TOKEN_RUN}@github.com/${GITHUB_REPOSITORY}.git" zz-invite-log; rm -rf "$T"
