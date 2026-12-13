@@ -48,8 +48,10 @@ jobs:
               else:
                   s, txt = post(f"/betaGroups/{zgroups[0]['id']}/relationships/betaTesters", {"data": [{"type": "betaTesters", "id": t["id"]}]})
                   print("added", m(e), "to Zzzwarm group", zgroups[0]["attributes"]["name"], "→", s, txt[:150])
-              s, txt = post("/betaTesterInvitations", {"data": {"type": "betaTesterInvitations", "relationships": {"app": {"data": {"type": "apps", "id": zz}}, "betaTester": {"data": {"type": "betaTesters", "id": t["id"]}}}}})
-              print("invite sent to", m(e), "→", s, txt[:200] if s >= 300 else "ok")
+              zt_rec = zemails.get(e.lower(), t)
+              print("tester record ids equal:", zt_rec["id"] == t["id"])
+              s, txt = post("/betaTesterInvitations", {"data": {"type": "betaTesterInvitations", "relationships": {"app": {"data": {"type": "apps", "id": zz}}, "betaTester": {"data": {"type": "betaTesters", "id": zt_rec["id"]}}}}})
+              import re; print("invite sent to", m(e), "→", s, "ok" if s < 300 else re.sub(r"[\w.+-]+@[\w.-]+", "<email>", txt))
           PY
           rm -f "$W/k.p8"
           T=$(mktemp -d); git -C "$T" init -q -b zz-invite-log; cp "$W/out.txt" "$T/"
