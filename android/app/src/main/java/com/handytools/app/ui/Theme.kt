@@ -68,6 +68,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.foundation.layout.fillMaxSize
 
 // ---------------------------------------------------------------------------------------------
 // Tokens. One accent, two modes. Everything in tools/ references these — never a raw hex.
@@ -227,7 +231,11 @@ enum class TenzyTheme(val title: String, val blurb: String, val isPro: Boolean, 
 
     fun tokens(systemDark: Boolean): ResolvedTokens = when (this) {
         // Aurora: near-black ground, lime accent — the one bright accent, so its button text is dark.
-        AURORA -> fixed(0xFFD2FF3A, 0xFFB4E22A, 0xFF05040C, 0xFF141127, 0xFF1C1836, 0xFFF3F1FB, true, 0xFF0A0912)
+        // 13 Dec: the Figma glass look — see-through violet surfaces, violet edges, lavender secondary text, the concepts' lime.
+        AURORA -> ResolvedTokens(
+            Color(0xFFC8F560), Color(0xFFA9D63F), Color(0xFFC8F560).copy(alpha = 0.16f),
+            Color(0xFF070620), Color(0xFF1C1852).copy(alpha = 0.70f), Color(0xFF1D1953),
+            Color(0xFFF5F3FF), Color(0xFFC9C2F5).copy(alpha = 0.82f), Color(0xFF8D7CFF).copy(alpha = 0.40f), true, Color(0xFF0A0912))
         DAYLIGHT -> if (systemDark) ResolvedTokens(
             Color(0xFF1F5EFF), Color(0xFF1649D6), HandyColors.AccentSoftDark,
             HandyColors.BackgroundDark, HandyColors.SurfaceDark, HandyColors.SurfaceRaisedDark,
@@ -317,8 +325,15 @@ fun HandyTheme(content: @Composable () -> Unit) {
     // that read the HandyColors.Accent var — not just CompositionLocals — re-skin too.
     key(active, systemDark) {
         CompositionLocalProvider(LocalHandy provides palette, LocalTenzyTheme provides active) {
-            MaterialTheme(colorScheme = schemeFor(t), typography = HandyTypography, shapes = HandyShapes) {
-                androidx.compose.material3.Surface(color = MaterialTheme.colorScheme.background, contentColor = MaterialTheme.colorScheme.onBackground) { content() }
+            // Aurora: the aurora night is drawn once behind everything and the screens' own background is clear, so every
+            // screen sits on it (the iPhone's AuroraGround).
+            val aurora = active == TenzyTheme.AURORA
+            val scheme = schemeFor(t).let { if (aurora) it.copy(background = Color.Transparent) else it }
+            MaterialTheme(colorScheme = scheme, typography = HandyTypography, shapes = HandyShapes) {
+                Box(Modifier.fillMaxSize()) {
+                    if (aurora) AuroraGround()
+                    androidx.compose.material3.Surface(color = MaterialTheme.colorScheme.background, contentColor = MaterialTheme.colorScheme.onBackground) { content() }
+                }
             }
         }
     }
@@ -335,7 +350,9 @@ fun HPrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean
     val pressed by src.collectIsPressedAsState()
     Button(
         onClick = onClick, enabled = enabled, interactionSource = src,
-        modifier = modifier.fillMaxWidth().height(HandyTokens.PrimaryButtonHeight).scale(if (pressed) 0.98f else 1f).semantics { contentDescription = text },
+        modifier = modifier.fillMaxWidth().height(HandyTokens.PrimaryButtonHeight).scale(if (pressed) 0.98f else 1f)
+            .then(if (isAurora() && enabled) Modifier.shadow(12.dp, CircleShape, ambientColor = HandyColors.Accent, spotColor = HandyColors.Accent) else Modifier)
+            .semantics { contentDescription = text },
         colors = ButtonDefaults.buttonColors(
             containerColor = if (pressed) HandyColors.AccentPressed else HandyColors.Accent, contentColor = HandyColors.OnAccent,
             disabledContainerColor = Handy.palette.accentSoft, disabledContentColor = HandyColors.Accent.copy(alpha = 0.5f)
@@ -352,8 +369,10 @@ fun HSecondaryButton(text: String, modifier: Modifier = Modifier, enabled: Boole
     OutlinedButton(
         onClick = onClick, enabled = enabled,
         modifier = modifier.fillMaxWidth().height(HandyTokens.PrimaryButtonHeight).semantics { contentDescription = text },
-        border = BorderStroke(1.5.dp, Handy.palette.border),
-        colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface)
+        // Aurora: an outlined pill lit violet-to-blue on glass, like "Shrink another" in the concepts.
+        border = if (isAurora()) BorderStroke(1.5.dp, Brush.horizontalGradient(listOf(Look.Violet, Look.Blue, Look.Violet.copy(alpha = 0.7f)))) else BorderStroke(1.5.dp, Handy.palette.border),
+        colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface,
+            containerColor = if (isAurora()) Look.GlassFill.copy(alpha = 0.55f) else Color.Transparent)
     ) { Text(com.handytools.app.I18n.t(text), style = MaterialTheme.typography.labelLarge) }
 }
 
@@ -373,6 +392,11 @@ fun HCompactButton(text: String, onClick: () -> Unit) {
 /** Level-1 card: surface + hairline. */
 @Composable
 fun HCard(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, content: @Composable () -> Unit) {
+    if (isAurora()) {
+        val g = modifier.glass(20.dp)
+        Box(if (onClick != null) g.clickable(onClick = onClick) else g) { content() }
+        return
+    }
     val m = if (onClick != null) modifier.clickable(onClick = onClick) else modifier
     Card(
         modifier = m, shape = MaterialTheme.shapes.medium,
@@ -448,6 +472,21 @@ fun PermissionCard(title: String, why: String, granted: Boolean, intent: Intent,
 
 @Composable
 fun ToolHeader(title: String, subtitle: String) {
+    if (isAurora()) {
+        Column(Modifier.padding(bottom = HandyTokens.Space16)) {
+            BackArrow()
+            Spacer(Modifier.height(HandyTokens.Space8))
+            Column(Modifier.fillMaxWidth().glass(26.dp, hero = true).padding(horizontal = 16.dp, vertical = 18.dp),
+                horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(title, fontSize = 28.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                Spacer(Modifier.height(HandyTokens.Space4))
+                Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            }
+        }
+        return
+    }
     Column(Modifier.padding(bottom = HandyTokens.Space16)) {
         BackArrow(Modifier.offset(x = (-12).dp))
         Text(title, style = MaterialTheme.typography.headlineMedium)
@@ -461,6 +500,14 @@ fun ToolHeader(title: String, subtitle: String) {
 @Composable
 fun BackArrow(modifier: Modifier = Modifier) {
     val back = LocalOnBackPressedDispatcherOwner.current
+    if (isAurora()) {
+        // The concepts' round glass X at the top-left of every page.
+        Box(modifier.padding(2.dp).size(40.dp).glass(20.dp).clickable { back?.onBackPressedDispatcher?.onBackPressed() }
+            .semantics { contentDescription = "Back" }, contentAlignment = Alignment.Center) {
+            Icon(Icons.Outlined.Close, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onBackground)
+        }
+        return
+    }
     IconButton(
         onClick = { back?.onBackPressedDispatcher?.onBackPressed() },
         modifier = modifier.size(44.dp).semantics { contentDescription = "Back" }
@@ -511,9 +558,11 @@ fun HChip(text: String, selected: Boolean, leading: ImageVector? = null, onClick
         // readers — and the QA a11y check — saw an unlabeled checkable control). The icon is decorative,
         // so the label still fully describes the chip.
         shape = CircleShape, modifier = Modifier.height(HandyTokens.ChipHeight).clearAndSetSemantics { contentDescription = if (selected) "$text, selected" else text },
+        // Aurora: the picked choice is a lime pill (the concepts' "Under 2 MB").
         colors = FilterChipDefaults.filterChipColors(
-            selectedContainerColor = Handy.palette.accentSoft, selectedLabelColor = HandyColors.Accent,
-            selectedLeadingIconColor = HandyColors.Accent, iconColor = MaterialTheme.colorScheme.onSurface,
+            selectedContainerColor = if (isAurora()) HandyColors.Accent else Handy.palette.accentSoft,
+            selectedLabelColor = if (isAurora()) HandyColors.OnAccent else HandyColors.Accent,
+            selectedLeadingIconColor = if (isAurora()) HandyColors.OnAccent else HandyColors.Accent, iconColor = MaterialTheme.colorScheme.onSurface,
             containerColor = MaterialTheme.colorScheme.surface, labelColor = MaterialTheme.colorScheme.onSurface
         ),
         border = FilterChipDefaults.filterChipBorder(enabled = true, selected = selected,
