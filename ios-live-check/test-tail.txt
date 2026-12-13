@@ -1,40 +1,40 @@
-    t =   142.92s         Find the Target Application 'com.tenzy.toolkit'
-    t =   142.96s         Check for interrupting elements affecting "Tenzy" Application
-    t =   143.03s         Synthesize event
-    t =   143.47s         Wait for com.tenzy.toolkit to idle
-    t =   144.14s     Requesting snapshot of accessibility hierarchy for app with pid 63630
-    t =   144.51s     Requesting snapshot of accessibility hierarchy for app with pid 63630
-    t =   144.59s     Terminate com.tenzy.toolkit:63630
-    t =   145.61s SMOKE terms
-SMOKE| terms opening at 2026-12-13 17:07:19 +0000
-2026-12-13 17:07:19.415 xcodebuild[6697:26039] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-13 17:07:19.415 xcodebuild[6697:26039] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   145.61s     Open com.tenzy.toolkit
-    t =   145.61s         Launch com.tenzy.toolkit
-    t =   146.84s             Setting up automation session
-    t =   155.22s             Wait for com.tenzy.toolkit to idle
-    t =   158.87s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =   159.88s     Requesting snapshot of accessibility hierarchy for app with pid 64268
-    t =   161.04s     Requesting snapshot of accessibility hierarchy for app with pid 64268
-    t =   161.11s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =   161.11s         Wait for com.tenzy.toolkit to idle
-    t =   161.11s         Find the Target Application 'com.tenzy.toolkit'
-    t =   161.16s         Check for interrupting elements affecting "Tenzy" Application
-    t =   161.65s         Synthesize event
-    t =   162.09s         Wait for com.tenzy.toolkit to idle
-    t =   162.32s     Requesting snapshot of accessibility hierarchy for app with pid 64268
-    t =   162.53s     Requesting snapshot of accessibility hierarchy for app with pid 64268
-    t =   162.59s     Terminate com.tenzy.toolkit:64268
-    t =   163.63s Tear Down
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' passed (163.919 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' started.
-    t =     0.00s Start Test at 2026-12-13 17:07:37.722
-    t =     0.06s Set Up
-    t =     0.06s Open com.tenzy.toolkit
-    t =     0.06s     Launch com.tenzy.toolkit
-2026-12-13 17:07:37.805 xcodebuild[6697:26039] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-13 17:07:37.805 xcodebuild[6697:26039] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     0.59s         Setting up automation session
-    t =     7.82s         Wait for com.tenzy.toolkit to idle
-    t =    10.74s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    10.77s Waiting 10.0s for TextField (First Match) to exist
+371 |     @State private var player: AVAudioPlayer?
+372 |     @State private var flasher: Task<Void, Never>?
+373 |     @State private var saved: CGFloat = UIScreen.main.brightness
+    |     `- note: in expansion of macro 'State' on property 'saved' here
+    +--- macro expansion @State ----------------------------------------
+    |14 | @SwiftUICore._StateInitialStoredValue("U3dpZnRVSUNvcmUuU3RhdGUuX21ha2VTdG9yYWdlKCh7IGxldCB2YWx1ZTogQ0dGbG9hdCA9IFVJU2NyZWVuLm1haW4uYnJpZ2h0bmVzcwpyZXR1cm4gdmFsdWUgfSkp")
+    |15 | private static var $s10HandyTools19EmergencyLightSheet33_A3B7C93CA78B9266F976A65E99DEE31BLLV5saved5StatefMp_20_initialStoredValue_fMu_ = (SwiftUICore.State._makeStorage(initialValue: {
+    |16 |             let x: CGFloat = UIScreen.main.brightness
+    |   |                                       `- warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
+    |17 |             return x
+    |18 |         }()))
+    +-------------------------------------------------------------------
+374 |     @State private var sound = true
+375 | 
+
+macro expansion @State:8:59: warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
+`- /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/FlashlightView.swift:438:65: note: expanded code originates here
+436 |     @State private var toneIdx = 0
+437 |     @State private var brightness: Double = 1
+438 |     @State private var saved: CGFloat = UIScreen.main.brightness
+    |     `- note: in expansion of macro 'State' on property 'saved' here
+    +--- macro expansion @State ----------------------------------------
+    | 6 | @SwiftUICore._StatePropertyWrapperStorage(initialValue: "JHMxMEhhbmR5VG9vbHMxNlNjcmVlbkxpZ2h0U2hlZXQzM19BM0I3QzkzQ0E3OEI5MjY2Rjk3NkE2NUU5OURFRTMxQkxMVjVzYXZlZDVTdGF0ZWZNcF8yMF9pbml0aWFsU3RvcmVkVmFsdWVfZk11Xw==")
+    | 7 | private var _saved: SwiftUICore.State<_>! = SwiftUICore._stateNil(of: {
+    | 8 |         SwiftUICore.State<CGFloat>(initialValue: UIScreen.main.brightness)
+    |   |                                                           `- warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
+    | 9 |     })
+    |10 | 
+    +-------------------------------------------------------------------
+439 |     private let tones: [(String, Color)] = [("Daylight", .white), ("Warm", Color(red: 1, green: 0.93, blue: 0.8)), ("Candle", Color(red: 1, green: 0.8, blue: 0.5)), ("Night (red)", Color(red: 0.9, green: 0.1, blue: 0.05)), ("Soft blue", Color(red: 0.85, green: 0.92, blue: 1))]
+440 |     var body: some View {
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/FlashlightView.swift:438:50: warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
+436 |     @State private var toneIdx = 0
+437 |     @State private var brightness: Double = 1
+438 |     @State private var saved: CGFloat = UIScreen.main.brightness
+    |                                                  `- warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
+439 |     private let tones: [(String, Color)] = [("Daylight", .white), ("Warm", Color(red: 1, green: 0.93, blue: 0.8)), ("Candle", Color(red: 1, green: 0.8, blue: 0.5)), ("Night (red)", Color(red: 0.9, green: 0.1, blue: 0.05)), ("Soft blue", Color(red: 0.85, green: 0.92, blue: 1))]
+440 |     var body: some View {
+
