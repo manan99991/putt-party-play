@@ -1,1 +1,6 @@
-passed: 9
+passed: 11
+	 Executed 12 tests, with 1 failure (0 unexpected) in 1568.200 (1568.233) seconds
+	 Executed 12 tests, with 1 failure (0 unexpected) in 1568.200 (1568.234) seconds
+	 Executed 12 tests, with 1 failure (0 unexpected) in 1568.200 (1568.236) seconds
+<unknown>:0: error: -[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart8] : Failed to terminate com.tenzy.toolkit:41895: Failed to terminate com.tenzy.toolkit:0
+Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart8]' failed (218.654 seconds).
