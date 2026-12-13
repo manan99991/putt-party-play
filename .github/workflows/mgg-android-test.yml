@@ -27,8 +27,14 @@ jobs:
           PASS=$(cat "$HOME/.local/pp-keys/mgg-upload.pass")
           t 300 java -jar "$HOME/.local/dl/bundletool.jar" build-apks --bundle="$AAB" --output="$W/u.apks" --mode=universal --ks="$HOME/.local/pp-keys/mgg-upload.jks" --ks-key-alias=upload --ks-pass=pass:"$PASS" --key-pass=pass:"$PASS" --overwrite >/dev/null 2>&1
           unset PASS; (cd "$W" && unzip -o -q u.apks universal.apk) && say "universal apk: $(du -h "$W/universal.apk" | cut -f1)" || { say "bundletool FAILED"; echo "bundletool failed" > "$W/result.txt"; exit 1; }
-          pkill -f "emulator.*mgg36" 2>/dev/null; t 20 adb kill-server >/dev/null 2>&1; t 20 adb start-server >/dev/null 2>&1
-          nohup emulator -avd mgg36 -no-window -no-audio -gpu swiftshader_indirect -no-snapshot -no-boot-anim > "$W/emu.log" 2>&1 &
+          AVM=$(ls "$ANDROID_HOME"/cmdline-tools/*/bin/avdmanager 2>/dev/null | head -1); IMG=$(cd "$ANDROID_HOME" && ls -d system-images/*/*/* 2>/dev/null | grep -i arm64 | sort | tail -1)
+          say "avdmanager: ${AVM:-none} · image: ${IMG:-none}"; ls "$HOME/.android/avd" 2>&1 | head
+          AVD=mggtest; if ! grep -q arm64 "$HOME/.android/avd/$AVD.avd/config.ini" 2>/dev/null; then
+            [ -n "$AVM" ] && [ -n "$IMG" ] || { echo "no avdmanager or arm64 image" > "$W/result.txt"; exit 1; }
+            echo no | t 120 "$AVM" create avd -n "$AVD" -k "$(echo "$IMG" | tr '/' ';')" -d pixel_6 --force 2>&1 | tail -2; fi
+          grep -E "abi|image.sysdir" "$HOME/.android/avd/$AVD.avd/config.ini" 2>&1 | head -3
+          pkill -f "emulator.*-avd" 2>/dev/null; t 20 adb kill-server >/dev/null 2>&1; t 20 adb start-server >/dev/null 2>&1
+          nohup emulator -avd $AVD -no-window -no-audio -gpu swiftshader_indirect -no-snapshot -no-boot-anim > "$W/emu.log" 2>&1 &
           for i in $(seq 1 60); do t 10 adb get-state 2>/dev/null | grep -q device && break; sleep 3; done; say "adb state: $(t 10 adb get-state 2>&1)"
           for i in $(seq 1 75); do [ "$(t 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 4; done
           B=$(t 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r'); say "boot_completed=${B:-no}"; [ "$B" = 1 ] || { tail -15 "$W/emu.log"; echo "emulator did not boot" > "$W/result.txt"; exit 1; }
