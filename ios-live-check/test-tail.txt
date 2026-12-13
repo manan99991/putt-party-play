@@ -1,40 +1,40 @@
-371 |     @State private var player: AVAudioPlayer?
-372 |     @State private var flasher: Task<Void, Never>?
-373 |     @State private var saved: CGFloat = UIScreen.main.brightness
-    |     `- note: in expansion of macro 'State' on property 'saved' here
-    +--- macro expansion @State ----------------------------------------
-    |14 | @SwiftUICore._StateInitialStoredValue("U3dpZnRVSUNvcmUuU3RhdGUuX21ha2VTdG9yYWdlKCh7IGxldCB2YWx1ZTogQ0dGbG9hdCA9IFVJU2NyZWVuLm1haW4uYnJpZ2h0bmVzcwpyZXR1cm4gdmFsdWUgfSkp")
-    |15 | private static var $s10HandyTools19EmergencyLightSheet33_A3B7C93CA78B9266F976A65E99DEE31BLLV5saved5StatefMp_20_initialStoredValue_fMu_ = (SwiftUICore.State._makeStorage(initialValue: {
-    |16 |             let x: CGFloat = UIScreen.main.brightness
-    |   |                                       `- warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
-    |17 |             return x
-    |18 |         }()))
-    +-------------------------------------------------------------------
-374 |     @State private var sound = true
-375 | 
+    |                                    `- warning: 'CLGeocoder' was deprecated in iOS 26.0: Use MapKit [#DeprecatedDeclaration]
+149 |             let p = marks?.first
+150 |             let address = [p?.name, p?.locality, p?.administrativeArea].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: ", ")
 
-macro expansion @State:8:59: warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
-`- /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/FlashlightView.swift:438:65: note: expanded code originates here
-436 |     @State private var toneIdx = 0
-437 |     @State private var brightness: Double = 1
-438 |     @State private var saved: CGFloat = UIScreen.main.brightness
-    |     `- note: in expansion of macro 'State' on property 'saved' here
-    +--- macro expansion @State ----------------------------------------
-    | 6 | @SwiftUICore._StatePropertyWrapperStorage(initialValue: "JHMxMEhhbmR5VG9vbHMxNlNjcmVlbkxpZ2h0U2hlZXQzM19BM0I3QzkzQ0E3OEI5MjY2Rjk3NkE2NUU5OURFRTMxQkxMVjVzYXZlZDVTdGF0ZWZNcF8yMF9pbml0aWFsU3RvcmVkVmFsdWVfZk11Xw==")
-    | 7 | private var _saved: SwiftUICore.State<_>! = SwiftUICore._stateNil(of: {
-    | 8 |         SwiftUICore.State<CGFloat>(initialValue: UIScreen.main.brightness)
-    |   |                                                           `- warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
-    | 9 |     })
-    |10 | 
-    +-------------------------------------------------------------------
-439 |     private let tones: [(String, Color)] = [("Daylight", .white), ("Warm", Color(red: 1, green: 0.93, blue: 0.8)), ("Candle", Color(red: 1, green: 0.8, blue: 0.5)), ("Night (red)", Color(red: 0.9, green: 0.1, blue: 0.05)), ("Soft blue", Color(red: 0.85, green: 0.92, blue: 1))]
-440 |     var body: some View {
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderInputs.swift:148:49: warning: 'reverseGeocodeLocation' was deprecated in iOS 26.0: Use MKReverseGeocodingRequest [#DeprecatedDeclaration]
+146 |             guard self.done != nil else { return }
+147 |             // The address is a nicety; with no connection the map link alone is still enough.
+148 |             let marks = try? await CLGeocoder().reverseGeocodeLocation(CLLocation(latitude: lat, longitude: lon))
+    |                                                 `- warning: 'reverseGeocodeLocation' was deprecated in iOS 26.0: Use MKReverseGeocodingRequest [#DeprecatedDeclaration]
+149 |             let p = marks?.first
+150 |             let address = [p?.name, p?.locality, p?.administrativeArea].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: ", ")
 
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/FlashlightView.swift:438:50: warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
-436 |     @State private var toneIdx = 0
-437 |     @State private var brightness: Double = 1
-438 |     @State private var saved: CGFloat = UIScreen.main.brightness
-    |                                                  `- warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
-439 |     private let tones: [(String, Color)] = [("Daylight", .white), ("Warm", Color(red: 1, green: 0.93, blue: 0.8)), ("Candle", Color(red: 1, green: 0.8, blue: 0.5)), ("Night (red)", Color(red: 0.9, green: 0.1, blue: 0.05)), ("Soft blue", Color(red: 0.85, green: 0.92, blue: 1))]
-440 |     var body: some View {
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderInputs.swift:177:66: warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+171 |         interrupted = false
+172 |         if let p = MicCheck.blocked() { failed(p); return }
+173 |         Permission.microphone { ok in
+    |                               |- note: 'self' implicitly strongly captured here
+    |                               `- note: add 'self' as a capture list item to silence
+174 |             Task { @MainActor in
+175 |                 guard ok else { failed(.denied); return }
+176 |                 guard self.begin() else { failed(MicCheck.diagnose()); return }
+177 |                 self.watch = MicCheck.watchInterruptions { [weak self] in
+    |                                                                  |- warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+    |                                                                  `- note: explicitly assign the capture list item to silence
+178 |                     guard let self, self.running else { return }
+179 |                     self.recorder?.stop(); self.running = false; self.interrupted = true
 
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderIntents.swift:92:6: warning: 'init(title:description:default:supportedTypeIdentifiers:requestValueDialog:inputConnectionBehavior:)' was deprecated in iOS 18.0: Please use the initializer with 'supportedContentTypes' [#DeprecatedDeclaration]
+ 90 | 
+ 91 |     @Parameter(title: "Tool") var tool: ToolEntity
+ 92 |     @Parameter(title: "Photo", supportedTypeIdentifiers: ["public.image"]) var photo: IntentFile
+    |      `- warning: 'init(title:description:default:supportedTypeIdentifiers:requestValueDialog:inputConnectionBehavior:)' was deprecated in iOS 18.0: Please use the initializer with 'supportedContentTypes' [#DeprecatedDeclaration]
+ 93 | 
+ 94 |     static var parameterSummary: some ParameterSummary { Summary("Run \(\.$tool) on \(\.$photo)") }
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>
+SwiftDriverJobDiscovery normal arm64 Compiling HomeStarters.swift, HowToVideosView.swift, IDCopy.swift, Identifier.swift, IdentifyResult.swift, IdentifyView.swift, ImageBytes.swift, ImageStudio.swift, InstrumentsView.swift, InvoiceEngine.swift, InvoiceView.swift, JobBus.swift, KeepShare.swift, KeyboardDismiss.swift, LabelFirst.swift, LastFinishes.swift, LegacyVideo.swift, LensView.swift, LinkCleaner.swift, ListenFinish.swift, LiveCaptionsView.swift, Localizer.swift, MIDIRender.swift, MRZ.swift (in target 'HandyTools' from project 'HandyTools')
+
+SwiftCompile normal arm64 Compiling\ BuilderView.swift,\ BusinessBooks.swift,\ BusinessCardsView.swift,\ CHMReader.swift,\ CameraShot.swift,\ CaptureView.swift,\ CardKit.swift,\ CartoonMaker.swift,\ Celebrate.swift,\ CelebrateDraft.swift,\ CelebrateView.swift,\ ChainExtras.swift,\ ChainFun.swift,\ ChainMedia.swift,\ ChainMotion.swift,\ ChainPlanner.swift,\ ChainRunner.swift,\ CleanerView.swift,\ Clipboard.swift,\ ClipsPicker.swift,\ CodeFinish.swift,\ CollageLayout.swift,\ CollageView.swift,\ ColorVision.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/BusinessBooks.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BusinessCardsView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/CHMReader.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/CameraShot.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/CaptureView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/CardKit.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/CartoonMaker.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Celebrate.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/CelebrateDraft.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/CelebrateView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainExtras.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainFun.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainMedia.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainMotion.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainPlanner.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainRunner.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/CleanerView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Clipboard.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/ClipsPicker.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/CodeFinish.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/CollageLayout.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/CollageView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ColorVision.swift (in target 'HandyTools' from project 'HandyTools')
