@@ -1,1 +1,4 @@
 SLOW| main thread busy at 02:29:29 (sample 7): 52% busy in: closure #2 in ChainRunView.runMany(count:noun:before:load:) | closure #5 in closure #2 in ChainRunView.runMany(count:noun:before:load:) | UIImage.__allocating_init(data:) | @nonobjc UIImage.init(data:)
+SLOW| main thread busy at 02:37:03 (sample 12): 100% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:)
+SLOW| main thread busy at 02:40:14 (sample 14): 92% busy in: protocol witness for View.body.getter in conformance IDCopyResult | IDCopyResult.body.getter | IDCopyResult.content(_:_:) | closure #2 in IDCopyResult.content(_:_:)
+SLOW| main thread busy at 02:41:23 (sample 15): 100% busy in: closure #1 in closure #1 in ChainRunView.runBody.getter | closure #1 in closure #1 in closure #1 in ChainRunView.runBody.getter | Chain.unavailable.getter | Block.unavailable.getter
