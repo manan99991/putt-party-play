@@ -253,7 +253,7 @@ struct Ground: View {
     var body: some View {
         if Look.aurora { AuroraGround() } else { plain }
     }
-    private var plain: some View {
+    @ViewBuilder private var plain: some View {
         ZStack {
             HandyColor.bg
             // A soft vertical lift: a little brighter toward the top so content sits on a surface.
@@ -556,7 +556,7 @@ struct TenzyBackdrop: View {
     var body: some View {
         if theme.current == .aurora { AuroraGround() } else { mesh }
     }
-    private var mesh: some View {
+    @ViewBuilder private var mesh: some View {
         let sw = theme.current.swatch
         let a = sw.first ?? HandyColor.accent, b = sw.last ?? HandyColor.accent
         let dark = theme.current.isDark || (theme.current == .daylight && scheme == .dark)
