@@ -1,6 +1,40 @@
-Command line invocation:
-    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun DD/Build/Products/HandyTools_iphonesimulator27.2-arm64-x86_64.xctestrun -destination id=D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34 "-only-testing:HandyToolsTests/AlertOpensPageTests/testAlertFromClosedWaitsThenOpensItsPage" "-only-testing:HandyToolsTests/EngineTests/testMeetingPeopleIsCleanAndSafe" "-only-testing:HandyToolsTests/EngineTests/testMenuReaderFindsDishesPricesAndWhatsInThem" -resultBundlePath TestResults.xcresult
-
-Writing result bundle at path:
-	/Users/runner/work/putt-party-play/putt-party-play/ios/TestResults.xcresult
-
+RENDER|crossfade|10.1 s of video in 31.2 s
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (42.527 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
+2026-12-13 01:35:18.337396+0000 HandyTools[4153:34647] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 01:35:18.344832+0000 HandyTools[4153:34647] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|dust|11.2 s of video in 23.8 s
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (29.691 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
+2026-12-13 01:35:45.312470+0000 HandyTools[4153:31612] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 01:35:45.314423+0000 HandyTools[4153:31612] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|glitch|8.9 s of video in 22.7 s
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (25.836 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
+2026-12-13 01:36:11.739653+0000 HandyTools[4153:32169] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 01:36:11.743700+0000 HandyTools[4153:32169] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|heart|10.6 s of video in 21.0 s
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (24.844 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
+2026-12-13 01:36:36.083407+0000 HandyTools[4153:31501] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 01:36:36.087664+0000 HandyTools[4153:31501] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|iris|10.1 s of video in 92.1 s
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (95.390 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
+2026-12-13 01:38:18.318737+0000 HandyTools[4153:21023] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 01:38:18.325355+0000 HandyTools[4153:21023] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|kenBurns|10.1 s of video in 28.9 s
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (39.001 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
+2026-12-13 01:39:00.495555+0000 HandyTools[4153:34646] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 01:39:00.497873+0000 HandyTools[4153:34646] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|lightLeak|11.2 s of video in 19.3 s
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (32.546 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
+2026-12-13 01:39:24.526150+0000 HandyTools[4153:34646] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 01:39:24.528231+0000 HandyTools[4153:34646] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|pixelate|10.1 s of video in 31.9 s
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (36.786 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
+2026-12-13 01:40:00.272127+0000 HandyTools[4153:31612] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 01:40:00.274952+0000 HandyTools[4153:31612] [] (Fig) signalled err=-12900 at <>:2705
