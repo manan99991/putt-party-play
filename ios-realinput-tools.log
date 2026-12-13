@@ -1,40 +1,15 @@
 Test Case '-[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen]' started.
-TOOLINPUT studio: ok 71s
-TOOLINPUT procam: ok 43s
-TOOLINPUT video: ok 48s
-TOOLINPUT formatfix: ok 60s
-TOOLINPUT fitit: ok 47s
-TOOLINPUT scrub: ok 40s
-TOOLINPUT identify: ok 39s
+TOOLINPUT studio: ok 52s
+TOOLINPUT procam: ok 42s
+TOOLINPUT video: ok 47s
+TOOLINPUT formatfix: ok 40s
+TOOLINPUT fitit: ok 42s
+TOOLINPUT scrub: ok 46s
+TOOLINPUT identify: ok 41s
 TOOLINPUT stitch: ok 35s
-TOOLINPUT qrwifi: ok 38s
-TOOLINPUT cleaner: ok 51s
-TOOLINPUT scan: ok 44s
-TOOLINPUT datagrab: ok 48s
-TOOLINPUT pdfredact: ok 37s
-TOOLINPUT sorted: ok 37s
-TOOLINPUT memory: ok 42s
-TOOLINPUT warranty: ok 44s
-TOOLINPUT textstudio: ok 38s
-TOOLINPUT thinking: ok 72s
-TOOLINPUT medreminder: ok 49s
-TOOLINPUT pricewatch: ok 43s
-TOOLINPUT planner: ok 37s
-TOOLINPUT brief: ok 45s
-TOOLINPUT daydiary: ok 35s
-TOOLINPUT untangle: ok 37s
-TOOLINPUT menu: ok 36s
-TOOLINPUT cards: ok 37s
-TOOLINPUT pdfannotate: ok 37s
-TOOLINPUT pdfconvert: ok 49s
-TOOLINPUT pdfpages: ok 40s
-TOOLINPUT pdfsign: ok 39s
-TOOLINPUT pdfprotect: ok 39s
-TOOLINPUT pdfsearchable: ok 33s
-TOOLINPUT pdfform: ok 35s
-TOOLINPUT zipmaker: ok 31s
-TOOLINPUT celebrate: ok 36s
-TOOLINPUT animate: ok 32s
-TOOLINPUT collage: ok 33s
-TOOLINPUT faceemoji: ok 30s
-TOOLINPUT comicstrip: ok 29s
+TOOLINPUT qrwifi: ok 37s
+Test Case '-[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen]' passed (678.355 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 678.355 (678.376) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 678.355 (678.381) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 678.355 (678.390) seconds
+** TEST EXECUTE SUCCEEDED **
