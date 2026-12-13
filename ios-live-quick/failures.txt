@@ -1,1 +1,1 @@
-passed: 703
+passed: 24

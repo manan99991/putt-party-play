@@ -1,40 +1,40 @@
-2026-12-13 16:27:19.479554+0000 HandyTools[5090:132318] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:27:20.572956+0000 HandyTools[5090:132318] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:27:21.023624+0000 HandyTools[5090:131922] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:27:21.616590+0000 HandyTools[5090:126071] [] CVPixelBufferCreate returned err -6680. width 900, height 1500, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-13 16:30:19.044877+0000 HandyTools[5090:131922] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:32:32.054323+0000 HandyTools[5090:125038] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:33:59.191197+0000 HandyTools[5090:125038] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:39:43.716057+0000 HandyTools[5090:136778] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:39:51.673694+0000 HandyTools[5090:136778] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:40:58.593445+0000 HandyTools[5090:136912] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:40:59.624835+0000 HandyTools[5090:136912] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:41:01.523112+0000 HandyTools[5090:136912] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:41:06.259182+0000 HandyTools[5090:137068] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:41:07.725621+0000 HandyTools[5090:137068] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:41:08.891131+0000 HandyTools[5090:136912] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:41:11.714758+0000 HandyTools[5090:137068] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:41:13.041769+0000 HandyTools[5090:137068] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:41:28.392224+0000 HandyTools[5090:125038] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:43:04.508373+0000 HandyTools[5090:137068] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:45:45.148971+0000 HandyTools[5090:137068] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:46:28.280501+0000 HandyTools[5090:137425] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:47:02.278800+0000 HandyTools[5090:137701] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:50:29.367365+0000 HandyTools[5090:138648] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:51:17.010301+0000 HandyTools[5090:138648] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:51:47.685791+0000 HandyTools[5090:139383] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:52:03.139913+0000 HandyTools[5090:139384] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:52:19.276145+0000 HandyTools[5090:137910] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:53:29.320162+0000 HandyTools[5090:139384] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:54:42.822073+0000 HandyTools[5090:139384] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:55:34.127851+0000 HandyTools[5090:138648] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:55:38.581210+0000 HandyTools[5090:138648] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:55:58.364727+0000 HandyTools[5090:140161] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:56:51.864185+0000 HandyTools[5090:126071] [] CVPixelBufferCreate returned err -6680. width 900, height 1500, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-13 16:56:55.954519+0000 HandyTools[5090:126071] [IPC] Passing along Asset com.apple.gm.safety_deny.input.foundation_models_framework.api not found in Model Catalog in response to ExecuteRequest
-2026-12-13 16:56:56.000625+0000 HandyTools[5090:140161] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
-2026-12-13 16:56:56.005258+0000 HandyTools[5090:140161] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
-2026-12-13 16:56:56.043762+0000 HandyTools[5090:140161] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 16:56:56.063102+0000 HandyTools[5090:140161] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 16:57:02.156279+0000 HandyTools[5090:126071] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 16:57:02.159314+0000 HandyTools[5090:126071] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|lightLeak|11.2 s of video in 23.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (36.952 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
+2026-12-13 22:35:36.771306+0000 HandyTools[3200:28725] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 22:35:36.775667+0000 HandyTools[3200:28725] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|pixelate|10.1 s of video in 38.0 s
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (42.598 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
+2026-12-13 22:36:17.682441+0000 HandyTools[3200:34847] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 22:36:17.684383+0000 HandyTools[3200:34847] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|ripple|11.2 s of video in 28.5 s
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' passed (31.409 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' started.
+2026-12-13 22:36:49.000175+0000 HandyTools[3200:26991] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 22:36:49.005853+0000 HandyTools[3200:26991] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|copyMachine|11.2 s of video in 20.9 s
+Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' passed (23.662 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' started.
+2026-12-13 22:37:12.274277+0000 HandyTools[3200:26991] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 22:37:12.279655+0000 HandyTools[3200:26991] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|slide|9.5 s of video in 12.9 s
+Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' passed (15.261 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' started.
+2026-12-13 22:37:28.373414+0000 HandyTools[3200:18924] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 22:37:28.378695+0000 HandyTools[3200:18924] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|swirl|10.6 s of video in 22.7 s
+Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' passed (25.908 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' started.
+2026-12-13 22:37:53.898699+0000 HandyTools[3200:38279] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 22:37:53.910977+0000 HandyTools[3200:38279] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|blinds|10.1 s of video in 14.5 s
+Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' passed (17.329 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' started.
+2026-12-13 22:38:11.000938+0000 HandyTools[3200:18924] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 22:38:11.002857+0000 HandyTools[3200:18924] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|cardFlip|10.6 s of video in 14.3 s
+Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' passed (16.860 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' started.
+2026-12-13 22:38:30.328394+0000 HandyTools[3200:18924] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 22:38:30.330318+0000 HandyTools[3200:18924] [] (Fig) signalled err=-12900 at <>:2705
