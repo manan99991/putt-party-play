@@ -1,1 +1,3 @@
-passed: 5
+passed: 7
+<unknown>:0: error: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7] : Failed to terminate com.tenzy.toolkit:43312: Failed to terminate com.tenzy.toolkit:0
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' failed (172.953 seconds).
