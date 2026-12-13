@@ -40,9 +40,17 @@ REALINPUT id-portal: result (run-result)
 REALINPUT reel-captions: result (run-result)
 REALINPUT video-minute-email: result (run-result)
 REALINPUT pdf-summary: result (run-result)
-<unknown>:0: error: -[HandyToolsUITests.RealInputTests testSecondHalfOfFlowsRunOnRealFiles] : Failed to terminate com.tenzy.toolkit:40602: Failed to terminate com.tenzy.toolkit:0
-Test Case '-[HandyToolsUITests.RealInputTests testSecondHalfOfFlowsRunOnRealFiles]' failed (1463.735 seconds).
-	 Executed 1 test, with 1 failure (0 unexpected) in 1463.735 (1463.795) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 1463.735 (1463.804) seconds
-	 Executed 1 test, with 1 failure (0 unexpected) in 1463.735 (1463.809) seconds
-** TEST EXECUTE FAILED **
+REALINPUT pdf-english: result (run-result)
+REALINPUT pdf-listen: result (run-result)
+REALINPUT page-listen: result (run-steplog)
+REALINPUT whiteboard-email: result (run-result)
+REALINPUT chat-scam: result (run-result)
+REALINPUT rewrite-clear: result (run-result)
+REALINPUT signature-contact: result (run-result)
+REALINPUT photo-words: result (run-result)
+REALINPUT photo-listen: result (run-result)
+Test Case '-[HandyToolsUITests.RealInputTests testSecondHalfOfFlowsRunOnRealFiles]' passed (1608.029 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 1608.029 (1608.047) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 1608.029 (1608.052) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 1608.029 (1608.053) seconds
+** TEST EXECUTE SUCCEEDED **
