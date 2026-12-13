@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.ChainRunnerTests testSummarizeBlockRuns]' started.
-Test Case '-[HandyToolsTests.ChainRunnerTests testSummarizeBlockRuns]' passed (0.019 seconds).
-Test Case '-[HandyToolsTests.ChainRunnerTests testTemplatesAreValidAndCodable]' started.
-Test Case '-[HandyToolsTests.ChainRunnerTests testTemplatesAreValidAndCodable]' passed (0.006 seconds).
-Test Suite 'ChainRunnerTests' passed at 2026-12-13 07:40:13.907.
-	 Executed 8 tests, with 0 failures (0 unexpected) in 6.294 (6.299) seconds
-Test Suite 'ChainTemplateTests' started at 2026-12-13 07:40:13.908.
-Test Case '-[HandyToolsTests.ChainTemplateTests testCardAndTaskBlocks]' started.
-Test Case '-[HandyToolsTests.ChainTemplateTests testCardAndTaskBlocks]' passed (0.010 seconds).
-Test Case '-[HandyToolsTests.ChainTemplateTests testShareRoundTripAndRejectsJunk]' started.
-Test Case '-[HandyToolsTests.ChainTemplateTests testShareRoundTripAndRejectsJunk]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.ChainTemplateTests testTwentyEightTemplatesAllValidAndUnique]' started.
-Test Case '-[HandyToolsTests.ChainTemplateTests testTwentyEightTemplatesAllValidAndUnique]' passed (0.001 seconds).
-Test Suite 'ChainTemplateTests' passed at 2026-12-13 07:40:13.922.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.012 (0.014) seconds
-Test Suite 'ClaimPackTests' started at 2026-12-13 07:40:13.922.
-Test Case '-[HandyToolsTests.ClaimPackTests testClaimPackHasTheDetailsTheReceiptAndTheProblem]' started.
-Test Case '-[HandyToolsTests.ClaimPackTests testClaimPackHasTheDetailsTheReceiptAndTheProblem]' passed (0.045 seconds).
-Test Suite 'ClaimPackTests' passed at 2026-12-13 07:40:13.968.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.045 (0.046) seconds
-Test Suite 'CleanerDuplicatesTests' started at 2026-12-13 07:40:13.968.
-Test Case '-[HandyToolsTests.CleanerDuplicatesTests testGroupsAreOneItemAndItsTwinsNotChains]' started.
-Test Case '-[HandyToolsTests.CleanerDuplicatesTests testGroupsAreOneItemAndItsTwinsNotChains]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.CleanerDuplicatesTests testOnlyClipsTheSameLengthAreCompared]' started.
-Test Case '-[HandyToolsTests.CleanerDuplicatesTests testOnlyClipsTheSameLengthAreCompared]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.CleanerDuplicatesTests testOnlyTheSamePictureCountsAsACopy]' started.
-Test Case '-[HandyToolsTests.CleanerDuplicatesTests testOnlyTheSamePictureCountsAsACopy]' passed (0.036 seconds).
-Test Case '-[HandyToolsTests.CleanerDuplicatesTests testTheSavedIndexOnlyTrustsAnUneditedPhoto]' started.
-Test Case '-[HandyToolsTests.CleanerDuplicatesTests testTheSavedIndexOnlyTrustsAnUneditedPhoto]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.CleanerDuplicatesTests testTwinHashesAreFoundAnywhereAndNothingElse]' started.
-Test Case '-[HandyToolsTests.CleanerDuplicatesTests testTwinHashesAreFoundAnywhereAndNothingElse]' passed (0.115 seconds).
-Test Case '-[HandyToolsTests.CleanerDuplicatesTests testTwoCopiesOfAnOlderClipBehind500NewerPhotosAreFound]' started.
-2026-12-13 07:40:14.142038+0000 HandyTools[44056:118261] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 07:40:14.144294+0000 HandyTools[44056:118261] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 07:40:16.442376+0000 HandyTools[44056:174720] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 07:40:17.138523+0000 HandyTools[44056:174720] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 07:40:17.211006+0000 HandyTools[44056:174720] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 07:40:18.612976+0000 HandyTools[44056:118258] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 07:40:19.065793+0000 HandyTools[44056:174720] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 07:40:19.216521+0000 HandyTools[44056:174720] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 07:50:27.459996+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:27.460111+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:27.493022+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:27.493245+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:27.528609+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:27.528878+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:27.549307+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:27.549726+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:27.569867+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:27.570234+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:27.585923+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:27.586043+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:27.608301+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:27.608523+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:27.632517+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:27.632635+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:27.663029+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:27.663245+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:27.690763+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:27.691124+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:27.715584+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:27.715669+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:27.739342+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:27.739456+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:27.762908+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:27.763018+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:27.786246+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:27.786327+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:27.950268+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 07:50:27.952911+0000 HandyTools[44056:210144] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 07:50:28.900366+0000 HandyTools[44056:229346] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:28.900594+0000 HandyTools[44056:229346] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:29.053434+0000 HandyTools[44056:179442] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 07:50:29.053813+0000 HandyTools[44056:179442] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 07:50:29.054309+0000 HandyTools[44056:179442] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 07:50:29.055446+0000 HandyTools[44056:179442] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:29.055782+0000 HandyTools[44056:179442] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 07:50:29.056335+0000 HandyTools[44056:179442] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
+2026-12-13 07:50:29.057112+0000 HandyTools[44056:179442] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-13 07:50:29.084592+0000 HandyTools[44056:229372] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
