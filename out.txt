@@ -1,0 +1,13 @@
+/Users/mananshah/.local/dl/zz-link/v/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+test info create → 201 
+review contact fields copied: []
+review contact → 409 [{"id": "1d43ce12-c8d1-4fcd-b99f-f88cb6b97341", "status": "409", "code": "ENTITY_ERROR.ATTRIBUTE.REQUIRED", "title": "The provided entity is missing a required attribute", "detail": "You must provide a value for the attribute 'contactEmail' with this request", "source": {"pointer": "/data/attributes/contactEmail"}}, {"id": "d09a6e55-cdcf-4e<phone>d7be3f", "status": "409", "code": "ENTITY_ERROR.ATTRIBUTE.REQUIRED", "title": "The provided entity is missing a required attribute", "detail": "
+build 2612131224 VALID
+what to test → 201 
+external group → 201 
+public link on → 200 
+build into group → 204 
+submit for beta review → 422 [{"id": "60dfd6b0-fe57-4f37-8f<phone>a", "status": "422", "code": "ENTITY_UNPROCESSABLE.MISSING_REQUIRED_DATA", "title": "Missing required information to submit for external testing", "detail": "Missing requied data."}]
+public link ready: True
+external state: READY_FOR_BETA_SUBMISSION
