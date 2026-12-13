@@ -1,2 +1,1 @@
-SLOW| main thread busy at 22:43:14 (sample 3): 100% busy in: closure #1 in AuroraGround.body.getter | protocol witness for View.body.getter in conformance BuilderView | protocol witness for static View._makeViewList(view:inputs:) in conformance BuilderView | BuilderView.body.getter
-HANG| main thread stuck at 22:43:20 (sample 4): 100% busy in: closure #1 in AuroraGround.body.getter | protocol witness for View.body.getter in conformance BuilderView | protocol witness for static View._makeViewList(view:inputs:) in conformance BuilderView | BuilderView.body.getter
+SLOW| main thread busy at 22:52:21 (sample 3): 100% busy in: closure #1 in AuroraGround.body.getter | protocol witness for View.body.getter in conformance BuilderView | BuilderView.body.getter | L(_:)
