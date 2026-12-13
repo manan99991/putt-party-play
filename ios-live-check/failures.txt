@@ -1,1 +1,4 @@
-passed: 701
+passed: 1040
+	 Executed 11 tests, with 1 failure (0 unexpected) in 19.232 (19.272) seconds
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/RestSoundsTests.swift:157: error: -[HandyToolsTests.RestSoundsTests testStopDuringStartWinsAndStartStillPlays] : XCTAssertTrue failed - a start must end up playing
+Test Case '-[HandyToolsTests.RestSoundsTests testStopDuringStartWinsAndStartStillPlays]' failed (7.127 seconds).
