@@ -114,22 +114,21 @@ final class PromiseTests: XCTestCase {
         XCTAssertTrue(run.waitForExistence(timeout: 10), "Done after a run didn't come back to My tools")
     }
 
-    /// Audit decision 2 (23 Nov): a parked car shows a "For you now" card on Home with Directions, start with what you
-    /// have stays on screen with it, and Not now puts the card away.
-    func testForYouCardShowsTheCarAndNotNowPutsItAway() {
+    /// Audit decision 2 (23 Nov), Figma Home (13 Dec): a parked car shows in "Today for you" on Home with Directions,
+    /// and start with what you have stays on screen with it. (The old For-you car card and its Not now are gone: the
+    /// car card is a fixed half of Today for you, offering Save spot when no car is parked.)
+    func testTodayForYouShowsTheParkedCarWithDirections() {
         let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "home", "-uitest", "-seedcar"]
         app.launch()
         let any = app.descendants(matching: .any)
-        let card = any["foryou-car"].firstMatch
-        XCTAssertTrue(card.waitForExistence(timeout: 20), "no card for the parked car")
-        XCTAssertTrue(any["foryou-action-car"].firstMatch.isHittable, "the card has no Directions button. The card as XCTest sees it: \(card.debugDescription.prefix(1500))")
+        let card = any["today-car"].firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 20), "no Today for you card for the parked car")
+        XCTAssertTrue(card.isHittable, "the car card is off screen")
+        XCTAssertTrue(card.label.contains("Directions"), "the car card doesn't offer Directions: \(card.label)")
+        XCTAssertTrue(any["today-dose"].firstMatch.isHittable, "the medicines card isn't beside the car")
         XCTAssertTrue(any["have-photo"].firstMatch.isHittable, "the card pushed start-with-what-you-have off screen")
-        any["foryou-notnow-car"].firstMatch.tap()
-        // The card goes once Home has re-read what is left, which can take a few seconds on a busy runner.
-        let gone = NSPredicate(format: "exists == false")
-        let wait = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: gone, object: card)], timeout: 10)
-        XCTAssertEqual(wait, .completed, "Not now didn't put the card away")
+        XCTAssertTrue(any["home-try"].firstMatch.isHittable, "Try something new was pushed off screen")
     }
 
     /// Audit decision 4 (23 Nov): one welcome screen; picking "Documents and PDFs" and Start lands on the Tools tab at
