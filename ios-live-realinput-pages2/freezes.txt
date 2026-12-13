@@ -1,5 +1,0 @@
-SLOW| main thread busy at 00:19:47 (sample 6): 85% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:) | UIActivityViewController.__allocating_init(activityItems:applicationActivities:) | @nonobjc UIActivityViewController.init(activityItems:applicationActivities:)
-SLOW| main thread busy at 00:21:04 (sample 8): 73% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:)
-SLOW| main thread busy at 00:24:08 (sample 13): 100% busy in: closure #1 in closure #1 in ChainRunView.runBody.getter | closure #1 in closure #1 in closure #1 in ChainRunView.runBody.getter | Chain.unavailable.getter | Block.unavailable.getter
-SLOW| main thread busy at 00:40:57 (sample 18): 100% busy in: closure #1 in ShareLink.body.getter | static SharePresenter.present(_:from:)
-SLOW| main thread busy at 00:44:39 (sample 21): 97% busy in: closure #2 in AudioResultPreview.body.getter | AudioScrubModel.start(_:) | AVPlayer.__allocating_init(url:) | @nonobjc AVPlayer.init(url:)
