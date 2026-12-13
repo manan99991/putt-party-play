@@ -1,40 +1,40 @@
-    t =    34.74s             Wait for com.tenzy.toolkit to idle
-    t =    37.69s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =    38.69s     Requesting snapshot of accessibility hierarchy for app with pid 31211
-    t =    39.60s     Requesting snapshot of accessibility hierarchy for app with pid 31211
-    t =    39.64s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =    39.65s         Wait for com.tenzy.toolkit to idle
-    t =    39.65s         Find the Target Application 'com.tenzy.toolkit'
-    t =    39.68s         Check for interrupting elements affecting "Tenzy" Application
-    t =    39.96s         Synthesize event
-    t =    40.41s         Wait for com.tenzy.toolkit to idle
-    t =    40.48s     Requesting snapshot of accessibility hierarchy for app with pid 31211
-    t =    40.67s     Requesting snapshot of accessibility hierarchy for app with pid 31211
-    t =    40.71s     Terminate com.tenzy.toolkit:31211
-    t =    41.71s SMOKE shield
-SMOKE| shield opening at 2026-12-13 05:46:34 +0000
-    t =    41.71s     Open com.tenzy.toolkit
-    t =    41.71s         Launch com.tenzy.toolkit
-2026-12-13 05:46:34.623 xcodebuild[10642:37845] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-13 05:46:34.623 xcodebuild[10642:37845] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    42.76s             Setting up automation session
-    t =    48.44s             Wait for com.tenzy.toolkit to idle
-    t =    51.68s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =    52.70s     Requesting snapshot of accessibility hierarchy for app with pid 31726
-    t =    53.35s     Requesting snapshot of accessibility hierarchy for app with pid 31726
-    t =    53.40s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =    53.40s         Wait for com.tenzy.toolkit to idle
-    t =    53.40s         Find the Target Application 'com.tenzy.toolkit'
-    t =    53.43s         Check for interrupting elements affecting "Tenzy" Application
-    t =    53.46s         Synthesize event
-    t =    53.88s         Wait for com.tenzy.toolkit to idle
-    t =    54.46s     Requesting snapshot of accessibility hierarchy for app with pid 31726
-    t =    54.62s     Requesting snapshot of accessibility hierarchy for app with pid 31726
-    t =    54.67s     Terminate com.tenzy.toolkit:31726
-    t =    55.70s SMOKE contacts
-SMOKE| contacts opening at 2026-12-13 05:46:48 +0000
-    t =    55.70s     Open com.tenzy.toolkit
-    t =    55.70s         Launch com.tenzy.toolkit
-2026-12-13 05:46:48.605 xcodebuild[10642:37845] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-13 05:46:48.605 xcodebuild[10642:37845] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    56.30s             Setting up automation session
+579 |             for s in 0..<sh.n { sh.sounding[s] = -1; sh.current[s] = 0 }
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/RestView.swift:682:112: warning: 'allowBluetooth' was deprecated in iOS 8.0: renamed to 'AVAudioSession.CategoryOptions.allowBluetoothHFP' [#DeprecatedDeclaration]
+680 |         let session = AVAudioSession.sharedInstance()
+681 |         if MicCheck.onCall { MicCheck.announce(.onCall); return }
+682 |         try? session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .mixWithOthers, .allowBluetooth])
+    |                                                                                                                |- warning: 'allowBluetooth' was deprecated in iOS 8.0: renamed to 'AVAudioSession.CategoryOptions.allowBluetoothHFP' [#DeprecatedDeclaration]
+    |                                                                                                                `- note: use 'AVAudioSession.CategoryOptions.allowBluetoothHFP' instead
+683 |         try? session.setActive(true)
+684 |         let input = engine.inputNode
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SceneSense.swift:404:9: warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'CGImage', consider removing it
+402 |         let prev = lastGray
+403 |         let hour = Calendar.current.component(.hour, from: Date())
+404 |         nonisolated(unsafe) let sCG = smallCG, tCG = thumbCG
+    |         `- warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'CGImage', consider removing it
+405 |         Task.detached(priority: .utility) {
+406 |             var rgba = [UInt8](repeating: 0, count: w * h * 4)
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SceneSense.swift:404:9: warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'CGImage', consider removing it
+402 |         let prev = lastGray
+403 |         let hour = Calendar.current.component(.hour, from: Date())
+404 |         nonisolated(unsafe) let sCG = smallCG, tCG = thumbCG
+    |         `- warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'CGImage', consider removing it
+405 |         Task.detached(priority: .utility) {
+406 |             var rgba = [UInt8](repeating: 0, count: w * h * 4)
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SceneSense.swift:427:28: warning: reference to captured var 'labels' in concurrently-executing code; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+425 |             await MainActor.run {
+426 |                 var s = self.signals
+427 |                 s.labels = labels; s.faces = fs.count
+    |                            `- warning: reference to captured var 'labels' in concurrently-executing code; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+428 |                 s.faceArea = big.map { Double($0.boundingBox.width * $0.boundingBox.height) } ?? 0
+429 |                 s.faceCenter = big.map { CGPoint(x: $0.boundingBox.midX, y: 1 - $0.boundingBox.midY) }
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[#SendableClosureCaptures]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures>
+SwiftDriverJobDiscovery normal arm64 Compiling PriceCheckView.swift, PriceListView.swift, PriceMath.swift, PriceWatch.swift, PriceWatchView.swift, ProCamera.swift, ProCameraView.swift, PullDetailsResult.swift, QRPreview.swift, QRStyle.swift, QRWifiView.swift, QuickAnswer.swift, QuickSort.swift, QuickSortView.swift, RatingAsk.swift, Reader.swift, ReadyForYou.swift, ReadyNow.swift, RealPeople.swift, ReceiptAI.swift, ReceiptResult.swift, ReceiptVault.swift, RecentlyDeletedContacts.swift, RecentlyDeletedView.swift (in target 'HandyTools' from project 'HandyTools')
+
+SwiftCompile normal arm64 Compiling\ SmartCollage.swift,\ SmartContacts.swift,\ SmartInvoices.swift,\ SmartPapers.swift,\ SmartPhotoPicker.swift,\ SmartPosts.swift,\ SmartReceipts.swift,\ SmartRuns.swift,\ SmartRunsLive.swift,\ SmartRunsView.swift,\ SmartTidy.swift,\ SmartVideos.swift,\ SmartVoice.swift,\ SmartWeek.swift,\ SocialPost.swift,\ SortedEngine.swift,\ SortedLetters.swift,\ SortedView.swift,\ SoundboardView.swift,\ SpeechStream.swift,\ StickerMakerView.swift,\ StickerMotion.swift,\ StickerStudio.swift,\ StitchExtras.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartCollage.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartContacts.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartInvoices.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartPapers.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/SmartPhotoPicker.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartPosts.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartReceipts.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartRuns.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartRunsLive.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/SmartRunsView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartTidy.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartVideos.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartVoice.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartWeek.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SocialPost.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SortedEngine.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SortedLetters.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/SortedView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/SoundboardView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SpeechStream.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/StickerMakerView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/StickerMotion.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/StickerStudio.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/StitchExtras.swift (in target 'HandyTools' from project 'HandyTools')
