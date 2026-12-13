@@ -879,13 +879,17 @@ final class PromiseTests: XCTestCase {
         let app = XCUIApplication.tenzy()
         app.launchArguments = ["-route", "settings", "-uitest"]
         app.launch()
-        let row = app.buttons["settings-watchhow"]
-        XCTAssertTrue(row.waitForExistence(timeout: 20), "Settings has no Watch how row — \(Self.onScreen(app))")
+        // 13 Dec: Help and how-tos is one row (the Figma Settings); it offers How Tenzy works and Watch how.
+        let row = app.buttons["settings-help"]
+        XCTAssertTrue(row.waitForExistence(timeout: 20), "Settings has no Help and how-tos row — \(Self.onScreen(app))")
         var swipes = 0
         while !row.isHittable && swipes < 8 { app.swipeUp(); swipes += 1 }
         sleep(1)
         let before = "row hittable \(row.isHittable) at \(row.frame) after \(swipes) swipes"
         row.tap()
+        let watch = app.buttons["Watch how"]
+        XCTAssertTrue(watch.waitForExistence(timeout: 10), "Help and how-tos didn't offer Watch how — \(Self.buttons(app))")
+        watch.tap()
         // 26 Nov: the first run found none of the three after the tap — say what was on screen instead.
         XCTAssertTrue(app.buttons["howto-say-what-you-need"].waitForExistence(timeout: 10),
                       "Watch how didn't show its films (\(before)) — \(Self.onScreen(app)) — buttons: \(Self.buttons(app))")

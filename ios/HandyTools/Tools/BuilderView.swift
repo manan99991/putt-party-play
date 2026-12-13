@@ -1340,26 +1340,33 @@ struct BuilderView: View {
     private var toolsFace: some View {
         let q = findTool.trimmingCharacters(in: .whitespacesAndNewlines)
         return VStack(alignment: .leading, spacing: HandySpacing.s16) {
+            // The concepts' head: the round X and the Tenzy mark, the big title with how many helpers, and the search.
             if asPage {
-                Button { dismissPage() } label: {
-                    Label(L("Back"), systemImage: "chevron.left").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.accent)
-                        .frame(minHeight: 44).contentShape(Rectangle())
-                }
-                .buttonStyle(.plain).accessibilityIdentifier("page-back")
-            }
-            TabHero(title: "Helpers", line: "Every helper, by what it works on. All on your phone.", symbol: "square.grid.2x2.fill") {
-                HStack(spacing: 8) {
-                    Image(systemName: "magnifyingglass").font(.system(size: 15, weight: .semibold)).foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true)
-                    TextField(L("Find a helper — e.g. sign, shrink, translate"), text: $findTool)
-                        .font(HandyFont.body).autocorrectionDisabled().accessibilityIdentifier("tools-find")
-                    if !findTool.isEmpty {
-                        Button { findTool = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(HandyColor.textSecondary) }
-                            .buttonStyle(.plain).accessibilityLabel(L("Clear"))
+                ZStack {
+                    HStack(spacing: 4) {
+                        Image(systemName: "sparkle").font(.system(size: 15, weight: .bold)).foregroundStyle(HandyColor.accent)
+                        Text("Tenzy").font(.system(size: 20, weight: .bold)).foregroundStyle(HandyColor.textPrimary)
                     }
+                    .accessibilityHidden(true)
+                    HStack { PageCloseButton { dismissPage() }; Spacer() }
                 }
-                .padding(.horizontal, 14).frame(minHeight: 46)
-                .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             }
+            VStack(alignment: .leading, spacing: 2) {
+                Text(L("All helpers")).font(.system(size: 32, weight: .bold)).foregroundStyle(HandyColor.textPrimary).accessibilityAddTraits(.isHeader)
+                Text(String(format: L("%d helpers, all on your phone"), Set(homeTabs.flatMap(\.tools)).count))
+                    .font(.system(size: 15)).foregroundStyle(HandyColor.textSecondary)
+            }
+            HStack(spacing: 8) {
+                Image(systemName: "magnifyingglass").font(.system(size: 16, weight: .semibold)).foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true)
+                TextField(L("Find a helper — e.g. sign, shrink, translate"), text: $findTool)
+                    .font(HandyFont.body).autocorrectionDisabled().accessibilityIdentifier("tools-find")
+                if !findTool.isEmpty {
+                    Button { findTool = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(HandyColor.textSecondary) }
+                        .buttonStyle(.plain).accessibilityLabel(L("Clear"))
+                }
+            }
+            .padding(.horizontal, 16).frame(minHeight: 50)
+            .glass(radius: 25)
             if q.isEmpty {
                 categoryGrid
                 readyMadeBySection
@@ -1419,11 +1426,7 @@ struct BuilderView: View {
         let sh = (HomeShelves.all + [HomeShelves.business]).first { $0.id == id } ?? HomeShelves.all[0]
         return VStack(alignment: .leading, spacing: HandySpacing.s16) {
             // Always a way back (the page has no bar of its own: Home's bar is hidden).
-            Button { dismissPage() } label: {
-                Label(L("Helpers"), systemImage: "chevron.left").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.accent)
-                    .frame(minHeight: 44).contentShape(Rectangle())
-            }
-            .buttonStyle(.plain).accessibilityIdentifier("category-back")
+            PageCloseButton(id: "category-back") { dismissPage() }
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: HandySpacing.s12) {
                     Image(systemName: sh.icon).font(.system(size: 22, weight: .bold)).foregroundStyle(.white)
@@ -1477,28 +1480,40 @@ struct BuilderView: View {
     /// tools. Tapping one opens that category's page with every one of its tools (Manan's rule: show the options
     /// first, the items only once one is tapped). All of them fit one screen.
     private var categoryGrid: some View {
-        LazyVGrid(columns: [GridItem(.flexible(), spacing: HandySpacing.s8), GridItem(.flexible(), spacing: HandySpacing.s8)], spacing: HandySpacing.s8) {
+        LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
             ForEach(homeTabs) { sh in
                 let n = sh.id == HomeShelves.business.id ? HomeShelves.businessJobs.count : sh.tools.count
+                let tint = Color(hex: sh.hex)
                 NavigationLink(value: "category-\(sh.id)") {
-                    HStack(spacing: 10) {
-                        Image(systemName: sh.icon).font(.system(size: 17, weight: .bold)).foregroundStyle(.white)
-                            .frame(width: 40, height: 40)
-                            .background(Color(hex: sh.hex).gradient, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                            .shadow(color: Color(hex: sh.hex).opacity(0.4), radius: 6, y: 3)
-                            .accessibilityHidden(true)
-                        VStack(alignment: .leading, spacing: 1) {
-                            Text(L(sh.title)).font(.system(size: 15, weight: .bold)).foregroundStyle(HandyColor.textPrimary)
-                                .lineLimit(1).minimumScaleFactor(0.75)
-                            Text(n == 1 ? L("1 helper") : String(format: L("%d helpers"), n)).font(.system(size: 11, weight: .semibold)).foregroundStyle(HandyColor.textSecondary)
+                    // The concepts' category card: the section's 3D picture, its name, how many helpers, on glass in its colour.
+                    VStack(alignment: .leading, spacing: 4) {
+                        if let art = ToolArt.image(Self.categoryArt[sh.id] ?? "") {
+                            Image(uiImage: art).resizable().scaledToFit().frame(width: 58, height: 58).accessibilityHidden(true)
+                        } else {
+                            Image(systemName: sh.icon).font(.system(size: 24, weight: .bold)).foregroundStyle(.white)
+                                .frame(width: 52, height: 52)
+                                .background(tint.gradient, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                                .accessibilityHidden(true)
                         }
                         Spacer(minLength: 0)
+                        HStack(alignment: .bottom) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(L(sh.title)).font(.system(size: 16, weight: .bold)).foregroundStyle(HandyColor.textPrimary)
+                                    .lineLimit(1).minimumScaleFactor(0.75)
+                                HStack(spacing: 4) {
+                                    Circle().fill(HandyColor.accent).frame(width: 6, height: 6)
+                                    Text("\(n)").font(.system(size: 13, weight: .semibold)).foregroundStyle(HandyColor.textSecondary)
+                                }
+                                .accessibilityLabel(n == 1 ? L("1 helper") : String(format: L("%d helpers"), n))
+                            }
+                            Spacer(minLength: 0)
+                            Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(HandyColor.textSecondary).accessibilityHidden(true)
+                        }
                     }
-                    .padding(10)
-                    .frame(maxWidth: .infinity, minHeight: 62, alignment: .leading)
-                    .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Color(hex: sh.hex).opacity(0.4), lineWidth: 1))
-                    .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .padding(12)
+                    .frame(maxWidth: .infinity, minHeight: 116, maxHeight: 116, alignment: .leading)
+                    .glass(radius: 20, tint: tint)
+                    .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("tab-\(sh.id)")
@@ -1506,6 +1521,10 @@ struct BuilderView: View {
             }
         }
     }
+
+    /// The 3D picture each section wears on All helpers: its most familiar helper's art.
+    static let categoryArt = ["camera": "procam", "photos": "collage", "video": "video", "pdf": "pdfconvert", "audio": "audiolab",
+                              "words": "translate", "day": "medreminder", "phone": "shield", "business": "invoice"]
 
     /// The ready-made flows, a section at a time: every section with its count on one wrapping row (all in view, nothing
     /// sideways), and tapping one shows its flows — a long list never opens by itself (Manan's standing rule).
