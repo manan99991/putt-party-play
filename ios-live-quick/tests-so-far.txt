@@ -1,8 +1,3 @@
-Test Case '-[HandyToolsTests.PortalBlocksTests testExactSizeBlockGivesExactlyThatManyPixels]' started.
-Test Case '-[HandyToolsTests.PortalBlocksTests testExactSizeBlockGivesExactlyThatManyPixels]' passed (0.058 seconds).
-Test Case '-[HandyToolsTests.PortalBlocksTests testLimitLabels]' started.
-Test Case '-[HandyToolsTests.PortalBlocksTests testLimitLabels]' passed (0.074 seconds).
-Test Case '-[HandyToolsTests.PortalBlocksTests testPixelsParsesCommonSpellingsAndRejectsNonsense]' started.
 Test Case '-[HandyToolsTests.PortalBlocksTests testPixelsParsesCommonSpellingsAndRejectsNonsense]' passed (0.004 seconds).
 Test Case '-[HandyToolsTests.PortalBlocksTests testPlannerUnderstandsKilobytesAndWatermark]' started.
 Test Case '-[HandyToolsTests.PortalBlocksTests testPlannerUnderstandsKilobytesAndWatermark]' passed (0.005 seconds).
@@ -58,3 +53,8 @@ Test Case '-[HandyToolsTests.ProStepTests testDescribedToolsGetCleanNames]' star
 Test Case '-[HandyToolsTests.ProStepTests testDescribedToolsGetCleanNames]' passed (0.017 seconds).
 Test Case '-[HandyToolsTests.ProStepTests testEveryBlockDeliversOrFailsGracefullyNeverDeadEnds]' started.
 2026-12-13 16:26:21.607900+0000 HandyTools[5090:126113] [Context] [PREFLIGHTING] context 0x13a3cdaa0: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+Test Case '-[HandyToolsTests.ProStepTests testEveryBlockDeliversOrFailsGracefullyNeverDeadEnds]' passed (68.450 seconds).
+Test Case '-[HandyToolsTests.ProStepTests testEveryBlockHandlesEmptyInputGracefully]' started.
+2026-12-13 16:27:01.072061+0000 HandyTools[5090:125038] [Context] [PREFLIGHTING] context 0x13a3cdaa0: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+Test Case '-[HandyToolsTests.ProStepTests testEveryBlockHandlesEmptyInputGracefully]' passed (10.243 seconds).
+Test Case '-[HandyToolsTests.ProStepTests testEveryTemplateDeliversOnGoodInput]' started.
