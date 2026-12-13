@@ -1,40 +1,40 @@
-  79 |     /// machine while the saved video played). Then the preview is a quick rendered copy with the effects on.
-
-Combine.Publishers.Autoconnect:2:14: note: generic class declared here
- 1 | enum Publishers {
- 2 | public class Autoconnect<Upstream> : Publisher where Upstream : ConnectablePublisher {
-   |              `- note: generic class declared here
- 3 |     public typealias Output = Upstream.Output
- 4 |     public typealias Failure = Upstream.Failure
-
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/CelebrateView.swift:77:17: warning: cannot use enum 'Publishers' in a property declaration member of a type not marked '@_implementationOnly'; 'Combine' was not imported by this file
-  75 |     @State private var probe = ""
-  76 |     /// Kept as a property: a timer made inside `body` restarts on every redraw and could keep missing its beat.
-  77 |     private let previewTick = Timer.publish(every: 0.3, on: .main, in: .common).autoconnect()
-     |                 `- warning: cannot use enum 'Publishers' in a property declaration member of a type not marked '@_implementationOnly'; 'Combine' was not imported by this file
-  78 |     /// This phone's player couldn't run the effects live (any video composition failed, -11800/-12784, on the build
-  79 |     /// machine while the saved video played). Then the preview is a quick rendered copy with the effects on.
-
-Combine.Publishers:2:13: note: enum declared here
-1 | @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-2 | public enum Publishers {
-  |             `- note: enum declared here
-3 | }
-
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainExtras.swift:126:67: warning: 'VNDetectBarcodesRequestRevision1' was deprecated in iOS 17.0: renamed to 'VNDetectBarcodesRequestRevision3' [#DeprecatedDeclaration]
-124 |         }
-125 |         guard let cg = padded.cgImage else { return nil }
-126 |         for revision in [VNDetectBarcodesRequest.currentRevision, VNDetectBarcodesRequestRevision1] {
-    |                                                                   |- warning: 'VNDetectBarcodesRequestRevision1' was deprecated in iOS 17.0: renamed to 'VNDetectBarcodesRequestRevision3' [#DeprecatedDeclaration]
-    |                                                                   `- note: use 'VNDetectBarcodesRequestRevision3' instead
-127 |             let request = VNDetectBarcodesRequest()
-128 |             request.revision = revision
-
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainMedia.swift:440:20: warning: 'AVMutableVideoComposition' was deprecated in iOS 26.0: Use AVVideoComposition.Configuration instead [#DeprecatedDeclaration]
-438 |         let asset = AVURLAsset(url: url)
-439 |         guard (try? await asset.loadTracks(withMediaType: .video))?.isEmpty == false else { return nil }
-440 |         let comp = AVMutableVideoComposition(asset: asset) { request in
-    |                    `- warning: 'AVMutableVideoComposition' was deprecated in iOS 26.0: Use AVVideoComposition.Configuration instead [#DeprecatedDeclaration]
-441 |             request.finish(with: change(request.sourceImage, request.compositionTime.seconds), context: nil)
-442 |         }
-
+RENDER|glitch|8.9 s of video in 18.2 s
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (21.898 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
+2026-12-13 02:31:13.558029+0000 HandyTools[34056:92427] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 02:31:13.561123+0000 HandyTools[34056:92427] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|heart|10.6 s of video in 17.7 s
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (22.284 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
+2026-12-13 02:31:34.411475+0000 HandyTools[34056:94198] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 02:31:34.413551+0000 HandyTools[34056:94198] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|iris|10.1 s of video in 19.1 s
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (22.288 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
+2026-12-13 02:32:02.277763+0000 HandyTools[34056:103094] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 02:32:02.280771+0000 HandyTools[34056:103094] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|kenBurns|10.1 s of video in 16.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (25.272 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
+2026-12-13 02:32:31.896305+0000 HandyTools[34056:100716] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 02:32:31.900272+0000 HandyTools[34056:100716] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|lightLeak|11.2 s of video in 23.4 s
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (36.501 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
+2026-12-13 02:32:59.816324+0000 HandyTools[34056:100716] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 02:32:59.823520+0000 HandyTools[34056:100716] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|pixelate|10.1 s of video in 16.2 s
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (20.706 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
+2026-12-13 02:33:18.695062+0000 HandyTools[34056:100716] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 02:33:18.697156+0000 HandyTools[34056:100716] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|ripple|11.2 s of video in 18.8 s
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' passed (21.375 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' started.
+2026-12-13 02:33:39.936570+0000 HandyTools[34056:92427] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 02:33:39.937970+0000 HandyTools[34056:92427] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|copyMachine|11.2 s of video in 13.8 s
+Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' passed (16.297 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' started.
+2026-12-13 02:33:56.081034+0000 HandyTools[34056:103094] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 02:33:56.082971+0000 HandyTools[34056:103094] [] (Fig) signalled err=-12900 at <>:2705
