@@ -1,40 +1,40 @@
-    t =   184.05s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   184.05s         Checking existence of `"studio-post" Any`
-    t =   184.34s         Capturing element debug description
-    t =   185.05s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   185.05s         Checking existence of `"studio-post" Any`
-    t =   185.29s         Capturing element debug description
-    t =   186.12s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   186.12s         Checking existence of `"studio-post" Any`
-    t =   186.42s         Capturing element debug description
-    t =   187.05s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   187.05s         Checking existence of `"studio-post" Any`
-    t =   187.29s         Capturing element debug description
-    t =   188.03s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   188.03s         Checking existence of `"studio-post" Any`
-    t =   188.30s         Capturing element debug description
-    t =   188.31s     Checking existence of `"studio-post" Any`
-    t =   188.54s Collecting debug information to assist test failure triage
-    t =   188.54s     Requesting snapshot of accessibility hierarchy for app with pid 28186
-    t =   188.71s Checking existence of `"studio-post" Any`
-    t =   188.99s Checking existence of `"Almost done · 99%" StaticText`
-    t =   189.02s Find the "Almost done · 99%" StaticText
-    t =   189.05s Waiting 10.0s for "studio-post" Any to exist
-    t =   190.08s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   190.09s         Checking existence of `"studio-post" Any`
-    t =   190.33s         Capturing element debug description
-    t =   191.05s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   191.06s         Checking existence of `"studio-post" Any`
-    t =   191.30s         Capturing element debug description
-    t =   192.13s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   192.14s         Checking existence of `"studio-post" Any`
-    t =   192.43s         Capturing element debug description
-    t =   193.07s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   193.07s         Checking existence of `"studio-post" Any`
-    t =   193.42s         Capturing element debug description
-    t =   194.05s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   194.05s         Checking existence of `"studio-post" Any`
-    t =   194.36s         Capturing element debug description
-    t =   195.08s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   195.08s         Checking existence of `"studio-post" Any`
-    t =   195.41s         Capturing element debug description
+    t =    87.43s             Wait for com.tenzy.toolkit to idle
+    t =    87.44s             Find the Any (First Match)
+    t =    87.57s             Check for interrupting elements affecting "guide-tool-scrub" Button
+    t =    87.68s             Synthesize event
+    t =    87.99s             Wait for com.tenzy.toolkit to idle
+    t =    94.33s         Checking existence of `Button (First Match)`
+    t =    94.41s         Find the Button (First Match)
+    t =    94.58s         Tap "BackButton" Button
+    t =    94.58s             Wait for com.tenzy.toolkit to idle
+    t =    94.59s             Find the "BackButton" Button
+    t =    94.63s             Check for interrupting elements affecting "BackButton" Button
+    t =    94.79s             Synthesize event
+    t =    95.15s             Wait for com.tenzy.toolkit to idle
+    t =    96.61s         Checking existence of `Button (First Match)`
+    t =    96.65s         Find the Button (First Match)
+    t =    96.73s         Tap "BackButton" Button
+    t =    96.73s             Wait for com.tenzy.toolkit to idle
+    t =    96.73s             Find the "BackButton" Button
+    t =    96.76s             Check for interrupting elements affecting "BackButton" Button
+    t =    96.90s             Synthesize event
+    t =    97.22s             Wait for com.tenzy.toolkit to idle
+    t =    98.66s         Find the "goal-doc" Any
+    t =    98.95s         Waiting 10.0s for "goal-doc" Button to exist
+    t =    99.98s             Checking `Expect predicate `existsNoRetry == 1` for object "goal-doc" Button`
+    t =   100.04s                 Checking existence of `"goal-doc" Button`
+    t =   100.16s         Tap "goal-doc" Button
+    t =   100.17s             Wait for com.tenzy.toolkit to idle
+    t =   100.17s             Find the "goal-doc" Button
+    t =   100.31s             Check for interrupting elements affecting "goal-doc" Button
+    t =   100.44s             Synthesize event
+    t =   100.75s             Wait for com.tenzy.toolkit to idle
+    t =   104.15s         Waiting 8.0s for Any (First Match) to exist
+    t =   105.18s             Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   105.18s                 Checking existence of `Any (First Match)`
+    t =   105.26s         Tap Any (First Match)
+    t =   105.26s             Wait for com.tenzy.toolkit to idle
+    t =   105.27s             Find the Any (First Match)
+    t =   105.43s             Check for interrupting elements affecting "guide-tool-scan" Button
+    t =   105.59s             Synthesize event
+    t =   105.91s             Wait for com.tenzy.toolkit to idle

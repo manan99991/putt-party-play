@@ -31,3 +31,12 @@ Test Case '-[HandyToolsUITests.CameraButtonTests testTranslateReadsAPhotoItTook]
 Test Case '-[HandyToolsUITests.CameraButtonTests testVideoRecordsAClip]' started.
 Test Case '-[HandyToolsUITests.CameraButtonTests testVideoRecordsAClip]' passed (25.053 seconds).
 Test Case '-[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]' started.
+Test Case '-[HandyToolsUITests.CameraButtonTests testVideoStudioAddsAFaceEffectAndMusicThenGetsItReadyToPost]' passed (221.375 seconds).
+Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' started.
+<unknown>:0: error: -[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing] : Application 'com.tenzy.toolkit' does not have a process ID
+Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' failed (398.841 seconds).
+Test Case '-[HandyToolsUITests.LiveToolTests testPlayingASleepSoundDoesNotCrash]' started.
+Test Case '-[HandyToolsUITests.LiveToolTests testPlayingASleepSoundDoesNotCrash]' passed (36.317 seconds).
+Test Case '-[HandyToolsUITests.MultiPhotoTests testAPhotoHandedToTheScrubberShowsUp]' started.
+Test Case '-[HandyToolsUITests.MultiPhotoTests testAPhotoHandedToTheScrubberShowsUp]' passed (32.283 seconds).
+Test Case '-[HandyToolsUITests.MultiPhotoTests testEveryChoiceForSixPhotosOpensWithoutClosingTheApp]' started.
