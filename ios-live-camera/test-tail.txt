@@ -1,40 +1,40 @@
-    t =     0.05s Open com.tenzy.toolkit
-    t =     0.05s     Launch com.tenzy.toolkit
-    t =     0.05s         Terminate com.tenzy.toolkit:10771
-2026-12-13 07:36:42.315 xcodebuild[7821:26747] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-13 07:36:42.315 xcodebuild[7821:26747] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     4.16s         Setting up automation session
-    t =    10.28s         Wait for com.tenzy.toolkit to idle
-    t =    13.85s Waiting 30.0s for "tool-record" Button to exist
-    t =    14.90s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-record" Button`
-    t =    14.91s         Checking existence of `"tool-record" Button`
-    t =    15.07s Checking existence of `"tool-record" Button`
-    t =    15.12s Find the "tool-record" Button
-    t =    16.29s Tap "tool-record" Button
-    t =    16.29s     Wait for com.tenzy.toolkit to idle
-    t =    16.29s     Find the "tool-record" Button
-    t =    16.34s     Check for interrupting elements affecting "tool-record" Button
-    t =    16.41s     Synthesize event
-    t =    16.74s     Wait for com.tenzy.toolkit to idle
-    t =    16.75s Checking existence of `"funny-kind-scratch" Button`
-    t =    18.86s Checking existence of `"funny-kind-scratch" Button`
-    t =    21.01s Checking existence of `"funny-kind-scratch" Button`
-    t =    23.08s Checking existence of `"funny-kind-scratch" Button`
-    t =    25.40s Checking existence of `"funny-kind-scratch" Button`
-    t =    27.44s Checking existence of `"funny-kind-scratch" Button`
-    t =    29.48s Checking existence of `"funny-kind-scratch" Button`
-    t =    31.54s Checking existence of `"funny-kind-scratch" Button`
-    t =    33.58s Checking existence of `"funny-kind-scratch" Button`
-    t =    35.62s Checking existence of `"funny-kind-scratch" Button`
-    t =    37.67s Checking existence of `"funny-kind-scratch" Button`
-    t =    39.71s Checking existence of `"funny-kind-scratch" Button`
-    t =    41.77s Checking existence of `"funny-kind-scratch" Button`
-    t =    43.82s Checking existence of `"funny-kind-scratch" Button`
-    t =    45.87s Checking existence of `"funny-kind-scratch" Button`
-    t =    47.95s Checking existence of `"funny-kind-scratch" Button`
-    t =    50.00s Checking existence of `"funny-kind-scratch" Button`
-    t =    52.05s Checking existence of `"funny-kind-scratch" Button`
-    t =    54.11s Checking existence of `"funny-kind-scratch" Button`
-    t =    56.18s Checking existence of `"funny-kind-scratch" Button`
-    t =    58.24s Checking existence of `"funny-kind-scratch" Button`
-    t =    60.31s Checking existence of `"funny-kind-scratch" Button`
+    t =     0.05s         Terminate com.tenzy.toolkit:20340
+2026-12-13 07:47:04.079 xcodebuild[7821:26747] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 07:47:04.079 xcodebuild[7821:26747] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     5.45s         Setting up automation session
+    t =    13.14s         Wait for com.tenzy.toolkit to idle
+    t =    17.44s Waiting 30.0s for "have-photo" Button to exist
+    t =    18.48s     Checking `Expect predicate `existsNoRetry == 1` for object "have-photo" Button`
+    t =    18.48s         Checking existence of `"have-photo" Button`
+    t =    19.34s Checking existence of `"have-photo" Button`
+    t =    19.44s Find the "have-photo" Button
+    t =    20.68s Tap "have-photo" Button
+    t =    20.68s     Wait for com.tenzy.toolkit to idle
+    t =    20.68s     Find the "have-photo" Button
+    t =    20.73s     Check for interrupting elements affecting "have-photo" Button
+    t =    20.86s     Synthesize event
+    t =    21.19s     Wait for com.tenzy.toolkit to idle
+    t =    22.59s Waiting 30.0s for "finder-camera" Button to exist
+    t =    23.63s     Checking `Expect predicate `existsNoRetry == 1` for object "finder-camera" Button`
+    t =    23.64s         Checking existence of `"finder-camera" Button`
+    t =    23.75s Checking existence of `"finder-camera" Button`
+    t =    23.81s Find the "finder-camera" Button
+    t =    24.89s Tap "finder-camera" Button
+    t =    24.89s     Wait for com.tenzy.toolkit to idle
+    t =    24.90s     Find the "finder-camera" Button
+    t =    24.94s     Check for interrupting elements affecting "finder-camera" Button
+    t =    25.02s     Synthesize event
+    t =    25.34s     Wait for com.tenzy.toolkit to idle
+    t =    25.88s Checking existence of `"What would you like to do?" StaticText`
+    t =    28.06s Checking existence of `"What would you like to do?" StaticText`
+    t =    28.34s Tear Down
+Test Case '-[HandyToolsUITests.CameraButtonTests testThePhotoPickerTakesAPhoto]' passed (28.828 seconds).
+Test Case '-[HandyToolsUITests.CameraButtonTests testTranslateReadsAPhotoItTook]' started.
+    t =     0.00s Start Test at 2026-12-13 07:47:29.432
+    t =     0.10s Set Up
+    t =     0.11s Open com.tenzy.toolkit
+    t =     0.11s     Launch com.tenzy.toolkit
+    t =     0.11s         Terminate com.tenzy.toolkit:21050
+2026-12-13 07:47:35.567 xcodebuild[7821:26747] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 07:47:35.568 xcodebuild[7821:26747] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     7.87s         Setting up automation session
