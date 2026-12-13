@@ -174,6 +174,7 @@ struct MakeTile: View {
     let icon: String
     let hex: UInt32
     var height: CGFloat = 126
+    var locked = false
     var body: some View {
         let tint = Color(hex: hex)
         let art = min(120, max(46, height - 80))
@@ -189,8 +190,16 @@ struct MakeTile: View {
                 }
                 .frame(width: art, height: art, alignment: .topLeading)
                 Spacer(minLength: 0)
-                Image(systemName: "arrow.up.right").font(.system(size: 11, weight: .bold)).foregroundStyle(tint)
-                    .frame(width: 24, height: 24).background(tint.opacity(0.14), in: Circle())
+                if locked {
+                    HStack(spacing: 2) {
+                        Image(systemName: "lock.fill").font(.system(size: 8, weight: .bold))
+                        Text(verbatim: "Pro").font(.system(size: 10, weight: .semibold)).fixedSize()
+                    }
+                    .foregroundStyle(.white).padding(.horizontal, 6).padding(.vertical, 3).background(.black.opacity(0.45), in: Capsule())
+                } else {
+                    Image(systemName: "arrow.up.right").font(.system(size: 11, weight: .bold)).foregroundStyle(tint)
+                        .frame(width: 24, height: 24).background(tint.opacity(0.14), in: Circle())
+                }
             }
             .accessibilityHidden(true)
             Spacer(minLength: 0)
@@ -212,5 +221,180 @@ struct MakeTile: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("\(L(title)). \(L(line))"))
         .accessibilityAddTraits(.isButton)
+    }
+}
+
+
+// MARK: - The Figma Home (12 Dec), the same on iPhone and Android
+
+/// Home's "Most loved": six everyday jobs, three across (Android's HomeShelves.mostLoved, in the same order).
+enum HomeLoved {
+    static let picks: [HomeStarters.Starter] = [
+        .init(id: "celebrate", title: "Add effects to a video", line: "Funny faces, music", icon: "sparkles.tv", art: "", badge: "", hex: 0x8B5CF6),
+        .init(id: "findphone", title: "Clap to find your phone", line: "Even on silent", icon: "iphone.radiowaves.left.and.right", art: "", badge: "", hex: 0x14B8A6),
+        .init(id: "cleaner", title: "Free up space", line: "Duplicates, big videos", icon: "trash", art: "", badge: "", hex: 0x3B82F6),
+        .init(id: "shield", title: "Is this a scam?", line: "Spot fake links", icon: "exclamationmark.shield", art: "", badge: "", hex: 0xEF4444),
+        .init(id: "fixit", title: "Fix a problem", line: "Photo of it → the fix", icon: "wrench.and.screwdriver", art: "", badge: "", hex: 0xF97316),
+        .init(id: "collage", title: "Make a collage", line: "Many photos, one", icon: "square.grid.2x2", art: "", badge: "", hex: 0xD946EF),
+    ]
+}
+
+/// "Try something new" (Manan, 12 Dec): one helpful tool this person hasn't opened lately, a different one each day.
+/// Never one already on Home (Most loved, or the car and medicines in Today for you). Pure, so it's unit-tested.
+enum TryNew {
+    struct Pick: Equatable { let id: String; let title: String; let why: String; let art: String }
+    static let list: [Pick] = [
+        Pick(id: "rest", title: "Sleep sounds", why: "Rain, waves or fan noise to fall asleep to", art: "rest"),
+        Pick(id: "subfinder", title: "Find your subscriptions", why: "What you pay for each month, and how to cancel", art: "fy-bill"),
+        Pick(id: "brief", title: "Morning summary", why: "Your day in one note: doses, bills, weather", art: "brief"),
+        Pick(id: "scrub", title: "Hide faces and location", why: "Before you post a photo anywhere", art: "scrub"),
+        Pick(id: "scan", title: "Scan a document", why: "Paper to a clean, searchable PDF", art: "scan"),
+        Pick(id: "translate", title: "Translate anything", why: "Point at a sign or menu, read it in yours", art: "translate"),
+        Pick(id: "billsplit", title: "Split a bill", why: "Snap the receipt, send each share", art: "receipt"),
+        Pick(id: "meme", title: "Make a meme", why: "Funny lines written for your photo", art: "meme"),
+        Pick(id: "terms", title: "Explain the fine print", why: "What an email or contract really means", art: "textstudio"),
+        Pick(id: "inventory", title: "List what you own", why: "A photo list for insurance, room by room", art: "warranty"),
+    ]
+    /// Shown elsewhere on Home already, so never suggested here.
+    static let onHome: Set<String> = Set(HomeLoved.picks.map(\.id)).union(["medreminder", "gpsdash", "parked"])
+    static func suggestion(used: Set<String>, day: Int) -> Pick? {
+        let left = list.filter { !used.contains($0.id) && !onHome.contains($0.id) }
+        guard !left.isEmpty else { return nil }
+        return left[((day % left.count) + left.count) % left.count]
+    }
+}
+
+/// Most loved: three across; the room left above the tab bar is shared out between the rows, so Home has no gap.
+struct LovedGrid: View {
+    let picks: [HomeStarters.Starter]
+    let rows: Int
+    var base: CGFloat = 118
+    var gap: CGFloat = 8
+    let locked: (String) -> Bool
+    @Environment(\.fitSlack) private var slack
+    var body: some View {
+        let h = base + min(90, max(0, slack) / CGFloat(max(1, rows)))
+        VStack(spacing: gap) {
+            ForEach(Array(stride(from: 0, to: picks.count, by: 3)), id: \.self) { i in
+                HStack(spacing: gap) {
+                    ForEach(i..<min(i + 3, picks.count), id: \.self) { j in
+                        let p = picks[j]
+                        Button { NotificationCenter.default.post(name: .openTool, object: p.id, userInfo: ["from": "builder"]) } label: {
+                            MakeTile(id: p.id, title: p.title, line: p.line, icon: p.icon, hex: p.hex, height: h, locked: locked(p.id))
+                        }
+                        .buttonStyle(.plain).accessibilityIdentifier("try-\(p.id)")
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// Today for you: the parked car and the next dose side by side — or, until they're set up, the way to set them up.
+struct TodayForYou: View {
+    let car: (latitude: Double, longitude: Double, at: Date)?
+    let dose: (medID: UUID, name: String, at: Date)?
+    var k: CGFloat = 1
+    let changed: () -> Void
+
+    /// The next dose not yet taken: due in the next day, or missed in the last 3 hours.
+    static func nextDose(_ f: ForYou.Facts) -> (medID: UUID, name: String, at: Date)? {
+        f.doses.filter { !$0.taken && $0.at >= f.now.addingTimeInterval(-3 * 3600) && $0.at <= f.now.addingTimeInterval(24 * 3600) }
+            .min { $0.at < $1.at }.map { ($0.medID, $0.name, $0.at) }
+    }
+
+    var body: some View {
+        let loc = Localizer.shared.locale
+        VStack(alignment: .leading, spacing: HandySpacing.s8 * k) {
+            Text(L("Today for you")).font(.system(size: 21, weight: .bold, design: .serif)).foregroundStyle(HandyColor.textPrimary)
+                .lineLimit(1).minimumScaleFactor(0.8).accessibilityAddTraits(.isHeader)
+            HStack(spacing: 8) {
+                card(art: "art-gpsdash", hex: 0x3B82F6,
+                     title: car != nil ? L("Your car is saved") : L("Find my car"),
+                     line: car.map { String(format: L("Parked %@"), locale: loc, $0.at.formatted(Date.RelativeFormatStyle(presentation: .named).locale(loc))) } ?? L("Save where you parked"),
+                     button: car != nil ? L("Directions") : L("Save spot"), id: "today-car") {
+                    if let c = car, let u = URL(string: String(format: "https://maps.apple.com/?daddr=%.6f,%.6f&dirflg=w", c.latitude, c.longitude)) {
+                        UIApplication.shared.open(u)
+                    } else { NotificationCenter.default.post(name: .openTool, object: "gpsdash", userInfo: ["from": "builder"]) }
+                }
+                card(art: "art-fy-dose", hex: 0xF97316,
+                     title: dose?.name ?? L("Medicines"),
+                     line: dose.map { $0.at.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(loc)) + " · " + L("Taken?") } ?? L("Never miss a dose"),
+                     button: dose != nil ? L("Mark taken") : L("Add"), id: "today-dose") {
+                    if let d = dose {
+                        let store = MedStore.shared
+                        if let m = store.meds.first(where: { $0.id == d.medID }) { store.setTaken(m, at: d.at, true); HandyHaptics.success() }
+                        changed()
+                    } else { NotificationCenter.default.post(name: .openTool, object: "medreminder", userInfo: ["from": "builder"]) }
+                }
+            }
+        }
+    }
+
+    private func card(art: String, hex: UInt32, title: String, line: String, button: String, id: String, act: @escaping () -> Void) -> some View {
+        let tint = Color(hex: hex)
+        return Button(action: act) {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(alignment: .top, spacing: 8) {
+                    if let pic = UIImage(named: art) { Image(uiImage: pic).resizable().scaledToFit().frame(width: 40, height: 40) }
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(title).font(.system(size: 15, weight: .bold)).foregroundStyle(HandyColor.textPrimary).lineLimit(1).minimumScaleFactor(0.8)
+                        Text(line).font(.system(size: 12)).foregroundStyle(HandyColor.textSecondary).lineLimit(2).minimumScaleFactor(0.85)
+                    }
+                    Spacer(minLength: 0)
+                }
+                Spacer(minLength: 0)
+                Text(button).font(.system(size: 13, weight: .semibold)).foregroundStyle(HandyColor.onAccent).lineLimit(1).minimumScaleFactor(0.8)
+                    .padding(.horizontal, 14).frame(minHeight: 32).background(HandyColor.accent, in: Capsule())
+            }
+            .padding(10)
+            .frame(maxWidth: .infinity, minHeight: 104 * k, maxHeight: 104 * k, alignment: .topLeading)
+            .background {
+                RoundedRectangle(cornerRadius: 18, style: .continuous).fill(HandyColor.surface)
+                    .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .fill(LinearGradient(colors: [tint.opacity(0.28), tint.opacity(0.04)], startPoint: .topLeading, endPoint: .bottomTrailing)))
+            }
+            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(tint.opacity(0.4), lineWidth: 1))
+            .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("\(title). \(line). \(button)"))
+        .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier(id)
+    }
+}
+
+/// The card at the foot of Home: one helpful tool not opened yet, and Try it.
+struct TryNewCard: View {
+    let pick: TryNew.Pick
+    var body: some View {
+        let violet = Color(hex: 0x7B5CFF)
+        Button { NotificationCenter.default.post(name: .openTool, object: pick.id, userInfo: ["from": "builder"]) } label: {
+            HStack(spacing: 10) {
+                if let pic = UIImage(named: "art-\(pick.art)") { Image(uiImage: pic).resizable().scaledToFit().frame(width: 46, height: 46) }
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(L("Try something new")).font(.system(size: 11, weight: .semibold)).foregroundStyle(HandyColor.accent).lineLimit(1)
+                    Text(L(pick.title)).font(.system(size: 16, weight: .bold)).foregroundStyle(HandyColor.textPrimary).lineLimit(1).minimumScaleFactor(0.8)
+                    Text(L(pick.why)).font(.system(size: 12)).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
+                }
+                Spacer(minLength: 4)
+                Text(L("Try it")).font(.system(size: 13, weight: .semibold)).foregroundStyle(HandyColor.onAccent).lineLimit(1)
+                    .padding(.horizontal, 14).frame(minHeight: 34).background(HandyColor.accent, in: Capsule())
+            }
+            .padding(.horizontal, 12).padding(.vertical, 8)
+            .background {
+                RoundedRectangle(cornerRadius: 18, style: .continuous).fill(HandyColor.surface)
+                    .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .fill(LinearGradient(colors: [violet.opacity(0.35), violet.opacity(0.05)], startPoint: .leading, endPoint: .trailing)))
+            }
+            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(violet.opacity(0.45), lineWidth: 1))
+            .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("\(L("Try something new")): \(L(pick.title)). \(L(pick.why))"))
+        .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier("home-try")
     }
 }

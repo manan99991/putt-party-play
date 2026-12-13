@@ -94,9 +94,7 @@ object HomeShelves {
      *  everyday tools, best first, with the one line that says why. Most loved ones aren't repeated here. */
     data class Suggest(val route: String, val title: String, val why: String, val art: String)
     val tryNext = listOf(
-        Suggest("medreminder", "Medicine reminders", "A nudge for every dose, and when to refill", "medreminder"),
         Suggest("rest", "Sleep sounds", "Rain, waves or fan noise to fall asleep to", "rest"),
-        Suggest("parked", "Find my car", "Save where you parked, walk straight back", "gpsdash"),
         Suggest("subfinder", "Find your subscriptions", "What you pay for each month, and how to cancel", "fy_bill"),
         Suggest("brief", "Morning summary", "Your day in one note: doses, bills, weather", "brief"),
         Suggest("scrubber", "Hide faces and location", "Before you post a photo anywhere", "scrub"),
@@ -109,8 +107,10 @@ object HomeShelves {
     )
 
     /** The suggestion for today: one they haven't used, changing day by day so it never nags with the same one. */
+    val onHome = setOf("medreminder", "parked", "gpsdash")
     fun suggestion(used: Set<String>, day: Int): Suggest? {
-        val fresh = tryNext.filter { it.route !in used && mostLoved.none { m -> m.route == it.route } }
+        // Never one Home already shows: Most loved, or the car and medicines in Today for you.
+        val fresh = tryNext.filter { it.route !in used && it.route !in onHome && mostLoved.none { m -> m.route == it.route } }
         return if (fresh.isEmpty()) null else fresh[Math.floorMod(day, fresh.size)]
     }
 
