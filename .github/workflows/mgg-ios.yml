@@ -52,13 +52,10 @@ jobs:
           FREE=$(df -g ~ | tail -1 | awk '{print $4}'); [ "$FREE" -ge 25 ] || fail "only ${FREE} GB free on the Mac"
           [ "$SECRET_TEAM" = "$TEAM" ] && echo "signing team matches the saved key's team: yes" || echo "signing team matches: NO (key team differs)"
           step "source ($SRC_REF, app-shell parts only)"
-          TOK=$(gh auth token 2>/dev/null)
-          if [ -n "$TOK" ]; then
-            git clone -q --depth 1 --filter=blob:none --sparse -b "$SRC_REF" "https://x-access-token:${TOK}@github.com/manan99991/putt-party.git" "$W/src" || fail "clone of putt-party failed"
-          elif [ -d "$HOME/Documents/putt-party/repo/.git" ]; then
-            git -C "$HOME/Documents/putt-party/repo" fetch -q origin "$SRC_REF" && git clone -q --depth 1 --sparse --no-local -b "$SRC_REF" "file://$HOME/Documents/putt-party/repo" "$W/src" || fail "local clone failed"
-          else fail "no GitHub login (gh) and no local repo on the Mac"; fi
-          cd "$W/src" && git sparse-checkout set tools native-plugins ios android native-config public/live-config.json && git log -1 --format='source %h %ci %s' | tee "$W/source.txt"
+          PKG="$HOME/Documents/putt-party/mgg-src.tgz"   # the source parts the build needs, copied in by Claude (the runner has no GitHub login)
+          [ -f "$PKG" ] || fail "source package $PKG is missing"
+          mkdir -p "$W/src" && tar -xzf "$PKG" -C "$W/src" || fail "could not unpack $PKG"
+          cd "$W/src" && echo "source $(cat SOURCE.txt)" | tee "$W/source.txt"
           npm pkg get version >/dev/null 2>&1; [ -f package.json ] || fail "package.json missing in the sparse checkout"
           step "package the live game (assemble.sh ios, release flavour)"
           bash tools/app-ci/assemble.sh ios || fail "assemble.sh ios"
