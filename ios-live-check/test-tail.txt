@@ -1,40 +1,40 @@
-    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest/HandyToolsUITests --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest/Frameworks --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest/PlugIns --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest/SystemExtensions --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.DIzCLp/Metal.xctoolchain --toolchain /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/HandyTools.build/Debug-iphonesimulator/HandyToolsUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
-Ignoring --strip-bitcode because --sign was not passed
-
-AppIntentsSSUTraining (in target 'HandyToolsUITests' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest/Info.plist --temp-dir-path /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/HandyTools.build/Debug-iphonesimulator/HandyToolsUITests.build/ssu --bundle-id com.tenzy.HandyToolsUITests --product-path /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest --extracted-metadata-path /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest/Metadata.appintents --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/HandyTools.build/Debug-iphonesimulator/HandyToolsUITests.build/HandyToolsUITests.DependencyMetadataFileList --source-file /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest/Info.plist --archive-ssu-assets
-2026-12-13 23:28:55.270 appintentsnltrainingprocessor[24071:68469] Parsing options for appintentsnltrainingprocessor
-2026-12-13 23:28:55.271 appintentsnltrainingprocessor[24071:68469] Starting AppIntents SSU YAML Generation
-2026-12-13 23:28:55.271 appintentsnltrainingprocessor[24071:68469] No AppShortcuts found - Skipping.
-
-MkDir /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app (in target 'HandyToolsUITests' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    /bin/mkdir -p /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app
-
-CopyAndPreserveArchs /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/HandyToolsUITests-Runner (in target 'HandyToolsUITests' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/HandyToolsUITests-Runner -extract arm64
-
-CopyPlistFile /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/Info.plist /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'HandyToolsUITests' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME HandyToolsUITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER com.tenzy.HandyToolsUITests.xctrunner --macro-expansion TESTPRODUCTNAME HandyToolsUITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER com.tenzy.HandyToolsUITests --copy-value UIDeviceFamily /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest/Info.plist --outdir /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app -- /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
-
-Copy /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PkgInfo /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'HandyToolsUITests' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app
-
-RegisterExecutionPolicyException /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest (in target 'HandyToolsUITests' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    builtin-RegisterExecutionPolicyException /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest
-
-Touch /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest (in target 'HandyToolsUITests' from project 'HandyTools')
-    cd /Users/runner/work/putt-party-play/putt-party-play/ios
-    /usr/bin/touch -c /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Products/Debug-iphonesimulator/HandyToolsUITests-Runner.app/PlugIns/HandyToolsUITests.xctest
-
-PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
-
-PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/HandyTools-eysegntanndoyxazuuwgquynwhyg/Build/Intermediates.noindex/ExplicitPrecompiledModules
-
-PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
-
+2026-12-13 23:33:58.426387+0000 HandyTools[24662:71911] [API] cannot add handler to 0 from 0 - dropping
+2026-12-13 23:33:58.472955+0000 HandyTools[24662:71911] [API] cannot add handler to 0 from 0 - dropping
+2026-12-13 23:33:58.473128+0000 HandyTools[24662:71911] [API] cannot add handler to 0 from 0 - dropping
+2026-12-13 23:34:10.621993+0000 HandyTools[24662:80236] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 23:34:10.988645+0000 HandyTools[24662:80236] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|zoomPulse|8.9 s of video in 68.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (79.415 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
+2026-12-13 23:36:22.399515+0000 HandyTools[24662:80278] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 23:36:22.545345+0000 HandyTools[24662:80278] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|crossfade|10.1 s of video in 91.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (155.691 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
+2026-12-13 23:37:59.014700+0000 HandyTools[24662:84166] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 23:37:59.023407+0000 HandyTools[24662:84166] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|dust|11.2 s of video in 24.3 s
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (29.936 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
+2026-12-13 23:38:26.894325+0000 HandyTools[24662:83072] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 23:38:26.899231+0000 HandyTools[24662:83072] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|glitch|8.9 s of video in 23.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (27.074 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
+2026-12-13 23:38:54.435861+0000 HandyTools[24662:83072] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 23:38:54.441677+0000 HandyTools[24662:83072] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|heart|10.6 s of video in 26.4 s
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (30.432 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
+2026-12-13 23:39:24.131666+0000 HandyTools[24662:84166] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 23:39:24.138910+0000 HandyTools[24662:84166] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|iris|10.1 s of video in 30.7 s
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (33.896 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
+2026-12-13 23:40:03.979745+0000 HandyTools[24662:83072] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 23:40:03.983604+0000 HandyTools[24662:83072] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|kenBurns|10.1 s of video in 16.8 s
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (25.929 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
+2026-12-13 23:40:34.676230+0000 HandyTools[24662:84001] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 23:40:34.678662+0000 HandyTools[24662:84001] [] (Fig) signalled err=-12900 at <>:2705
