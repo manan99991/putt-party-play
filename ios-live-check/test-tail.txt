@@ -1,40 +1,40 @@
-2026-12-13 16:19:27.921516+0000 HandyTools[36327:155744] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-13 16:19:27.921703+0000 HandyTools[36327:155744] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-13 16:19:27.924273+0000 HandyTools[36327:166248] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-13 16:19:27.924379+0000 HandyTools[36327:166248] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-Test Case '-[HandyToolsTests.EngineTests testAudioTagsWriteMP3AndM4AWithoutTouchingAudio]' passed (0.236 seconds).
-Test Case '-[HandyToolsTests.EngineTests testBusinessCardsReadMergeAndNeverMistakeAChat]' started.
-2026-12-13 16:19:28.512711+0000 HandyTools[36327:94685] The filter 'CIPortraitEffectSpillCorrection' is not implemented in the bundle at /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.gn1ndz/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/CoreImage/PortraitFilters.cifilter.
-2026-12-13 16:19:28.677253+0000 HandyTools[36327:158384] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.EngineTests testBusinessCardsReadMergeAndNeverMistakeAChat]' passed (0.593 seconds).
-Test Case '-[HandyToolsTests.EngineTests testCameraReadsTheSceneAndCoaches]' started.
-2026-12-13 16:19:28.825420+0000 HandyTools[36327:155745] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:19:28.954947+0000 HandyTools[36327:155745] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.EngineTests testCameraReadsTheSceneAndCoaches]' passed (0.862 seconds).
-Test Case '-[HandyToolsTests.EngineTests testCaptureFindsCodesInPhotosAndActionsInText]' started.
-2026-12-13 16:19:30.282969+0000 HandyTools[36327:155745] [e5rt] E5RT encountered an STL exception. msg = On-device compilation within a VM only supports CPU currently..
-2026-12-13 16:19:30.283403+0000 HandyTools[36327:155745] [Inference] e5rt_e5_compiler_compile failed: (11): OPERATION ERROR
-2026-12-13 16:19:30.283888+0000 HandyTools[36327:155745] [Inference] E5RTNetwork: unable to compile network: /var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.gn1ndz/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/Quagga.framework/Networks/anmd-model.espresso.net
-2026-12-13 16:19:30.285321+0000 HandyTools[36327:155745] [Context] [PREFLIGHTING] context 0x122662e80: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-13 16:19:30.332262+0000 HandyTools[36327:155745] [Context] [PREFLIGHTING] context 0x122662e80: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-Test Case '-[HandyToolsTests.EngineTests testCaptureFindsCodesInPhotosAndActionsInText]' passed (1.055 seconds).
-Test Case '-[HandyToolsTests.EngineTests testCaregiverFollowUpsSummaryAndSharing]' started.
-Test Case '-[HandyToolsTests.EngineTests testCaregiverFollowUpsSummaryAndSharing]' passed (0.042 seconds).
-Test Case '-[HandyToolsTests.EngineTests testCatalogIsConsistent]' started.
-Test Case '-[HandyToolsTests.EngineTests testCatalogIsConsistent]' passed (0.072 seconds).
-Test Case '-[HandyToolsTests.EngineTests testCelebrateFindsAnyCelebrationAndDecoratesEveryFrame]' started.
-2026-12-13 16:19:32.276133+0000 HandyTools[36327:155744] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:19:33.040302+0000 HandyTools[36327:155744] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:19:33.129581+0000 HandyTools[36327:158384] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 16:19:33.924007+0000 HandyTools[36327:155745] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 16:19:33.927888+0000 HandyTools[36327:155745] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 16:19:34.128308+0000 HandyTools[36327:158384] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 16:19:34.129858+0000 HandyTools[36327:158384] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 16:19:34.137449+0000 HandyTools[36327:158384] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 16:19:34.169195+0000 HandyTools[36327:158384] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 16:19:34.169774+0000 HandyTools[36327:158384] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 16:19:34.175383+0000 HandyTools[36327:158384] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
-2026-12-13 16:19:34.176384+0000 HandyTools[36327:158384] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-13 16:19:34.271095+0000 HandyTools[36327:169816] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
-2026-12-13 16:19:38.671669+0000 HandyTools[36327:158384] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 16:19:38.674819+0000 HandyTools[36327:158384] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 16:29:24.871532+0000 HandyTools[36327:205934] [IPC] Passing along Asset com.apple.gm.safety_deny.input.foundation_models_framework.api not found in Model Catalog in response to ExecuteRequest
+2026-12-13 16:29:37.216452+0000 HandyTools[36327:205772] [] CVPixelBufferCreate returned err -6680. width 900, height 1500, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-13 16:29:37.802497+0000 HandyTools[36327:205934] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 16:29:38.155644+0000 HandyTools[36327:197357] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 16:29:38.281410+0000 HandyTools[36327:197490] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 16:29:39.477923+0000 HandyTools[36327:197490] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 16:29:39.788808+0000 HandyTools[36327:197490] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 16:29:40.843295+0000 HandyTools[36327:205772] [] CVPixelBufferCreate returned err -6680. width 900, height 1500, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-13 16:29:43.456033+0000 HandyTools[36327:205772] [IPC] Passing along Asset com.apple.gm.safety_embedding_deny.all not found in Model Catalog in response to ExecuteRequest
+2026-12-13 16:29:43.462379+0000 HandyTools[36327:205934] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
+2026-12-13 16:29:43.465114+0000 HandyTools[36327:205934] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
+2026-12-13 16:29:43.469061+0000 HandyTools[36327:205934] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 16:29:43.471710+0000 HandyTools[36327:205934] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 16:29:44.670077+0000 HandyTools[36327:197357] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 16:29:44.673051+0000 HandyTools[36327:197357] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 16:29:45.176548+0000 HandyTools[36327:201070] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 16:29:45.178982+0000 HandyTools[36327:201070] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 16:29:45.747737+0000 HandyTools[36327:205505] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:29:45.747854+0000 HandyTools[36327:205505] [] (Fig) signalled err=-12900 at <>:1250
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/ChainRunnerTests.swift:1867: warning: -[HandyToolsTests.ProStepTests testEveryTemplateDeliversOnGoodInput] : [Internal] Thread running at User-initiated quality-of-service class waiting on a thread without a QoS class specified (base priority 31). Investigate ways to avoid priority inversions
+2026-12-13 16:29:45.782577+0000 HandyTools[36327:205505] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:29:45.782746+0000 HandyTools[36327:205505] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:29:45.818148+0000 HandyTools[36327:205505] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:29:45.818378+0000 HandyTools[36327:205505] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:29:45.850618+0000 HandyTools[36327:205505] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:29:45.850907+0000 HandyTools[36327:205505] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:29:45.882546+0000 HandyTools[36327:205505] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:29:45.882798+0000 HandyTools[36327:205505] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:29:45.900416+0000 HandyTools[36327:205505] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:29:45.900552+0000 HandyTools[36327:205505] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:29:45.921415+0000 HandyTools[36327:205505] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:29:45.921599+0000 HandyTools[36327:205505] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:29:45.951180+0000 HandyTools[36327:205505] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:29:45.951437+0000 HandyTools[36327:205505] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:29:45.985255+0000 HandyTools[36327:205505] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:29:45.985935+0000 HandyTools[36327:205505] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:29:46.050773+0000 HandyTools[36327:205505] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:29:46.051069+0000 HandyTools[36327:205505] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 16:29:46.071418+0000 HandyTools[36327:205505] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 16:29:46.073389+0000 HandyTools[36327:205505] [] (Fig) signalled err=-12900 at <>:2705
