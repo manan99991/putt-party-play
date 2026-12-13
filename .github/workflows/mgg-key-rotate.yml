@@ -1,0 +1,34 @@
+# 13 Dec (owner OK): the Android upload-key password showed in a public log for a few minutes → new random password.
+# Same key + certificate (Play unaffected). Backup first, restore on any failure. The password is never printed.
+name: MGG key password rotate
+on:
+  push:
+    branches: [mgg-key-rotate]
+permissions: { contents: write }
+jobs:
+  rotate:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 10
+    steps:
+      - name: Rotate (silent), then post the result
+        env: { GH_TOKEN_RUN: "${{ secrets.GITHUB_TOKEN }}" }
+        shell: bash {0}
+        run: |
+          export JAVA_HOME="$HOME/.local/jdk21/Contents/Home"; export PATH="$JAVA_HOME/bin:$PATH"
+          D="$HOME/.local/pp-keys"; KS="$D/mgg-upload.jks"; PF="$D/mgg-upload.pass"; R=$(mktemp)
+          FP() { keytool -list -v -keystore "$KS" -storepass "$1" -alias upload 2>/dev/null | awk '/SHA256:/{print $2; exit}'; }
+          OLD=$(cat "$PF"); BEFORE=$(FP "$OLD")
+          if [ -z "$BEFORE" ]; then echo "could not open the keystore with the saved password — nothing changed" > "$R"
+          else
+            cp -p "$KS" "$D/mgg-upload.backup-13dec.jks"; cp -p "$PF" "$D/mgg-upload.backup-13dec.pass"
+            NEW=$(openssl rand -base64 30 | tr -dc 'A-Za-z0-9' | head -c 28)
+            keytool -storepasswd -keystore "$KS" -storepass "$OLD" -new "$NEW" >/dev/null 2>&1
+            AFTER=$(FP "$NEW")
+            if [ -n "$AFTER" ] && [ "$AFTER" = "$BEFORE" ]; then printf '%s' "$NEW" > "$PF"; chmod 600 "$PF" "$KS"; rm -f "$D/mgg-upload.backup-13dec.jks" "$D/mgg-upload.backup-13dec.pass"
+              echo "password changed: yes · same key: yes (SHA-256 ${AFTER:0:23}…)" > "$R"
+            else cp -p "$D/mgg-upload.backup-13dec.jks" "$KS"; cp -p "$D/mgg-upload.backup-13dec.pass" "$PF"; echo "password changed: NO — backup restored, key untouched" > "$R"; fi
+          fi
+          unset OLD NEW
+          T=$(mktemp -d); git -C "$T" init -q -b mgg-key-rotate-log; cp "$R" "$T/result.txt"
+          git -C "$T" -c user.name=mgg-bot -c user.email=bot@example.com add -A; git -C "$T" -c user.name=mgg-bot -c user.email=bot@example.com commit -qm result
+          git -C "$T" push -q -f "https://x-access-token:${GH_TOKEN_RUN}@github.com/${GITHUB_REPOSITORY}.git" mgg-key-rotate-log; rm -rf "$T" "$R"
