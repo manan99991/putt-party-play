@@ -1,40 +1,40 @@
- 31 | 
- 32 |     private let timer = Timer.publish(every: 30, on: .main, in: .common).autoconnect()
-    |                 `- warning: cannot use generic class 'Autoconnect' in a property declaration member of a type not marked '@_implementationOnly'; 'Combine' was not imported by this file
- 33 |     private var trimmed: String { input.trimmingCharacters(in: .whitespacesAndNewlines) }
- 34 | 
-
-Combine.Publishers.Autoconnect:2:14: note: generic class declared here
- 1 | enum Publishers {
- 2 | public class Autoconnect<Upstream> : Publisher where Upstream : ConnectablePublisher {
-   |              `- note: generic class declared here
- 3 |     public typealias Output = Upstream.Output
- 4 |     public typealias Failure = Upstream.Failure
-
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/UntangleView.swift:32:17: warning: cannot use enum 'Publishers' in a property declaration member of a type not marked '@_implementationOnly'; 'Combine' was not imported by this file
- 30 |     @FocusState private var focused: Bool
- 31 | 
- 32 |     private let timer = Timer.publish(every: 30, on: .main, in: .common).autoconnect()
-    |                 `- warning: cannot use enum 'Publishers' in a property declaration member of a type not marked '@_implementationOnly'; 'Combine' was not imported by this file
- 33 |     private var trimmed: String { input.trimmingCharacters(in: .whitespacesAndNewlines) }
- 34 | 
-
-Combine.Publishers:2:13: note: enum declared here
-1 | @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-2 | public enum Publishers {
-  |             `- note: enum declared here
-3 | }
-
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/UntangleView.swift:303:43: warning: 'placemark' was deprecated in iOS 26.0: Use location, address and addressRepresentations instead [#DeprecatedDeclaration]
-301 |             await MainActor.run {
-302 |                 notifOff = !ok
-303 |                 guard ok, let c = pl.item.placemark.location?.coordinate else { return }   // same source as the search
-    |                                           `- warning: 'placemark' was deprecated in iOS 26.0: Use location, address and addressRepresentations instead [#DeprecatedDeclaration]
-304 |                 ArrivalAlert.schedule(place: pl.name, at: c, step: s.id, task: s.title, items: s.items)
-305 |                 arrivals.insert(key)
-
-[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
-[#SendableClosureCaptures]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures>
-SwiftDriverJobDiscovery normal arm64 Compiling HomeStarters.swift, HowToVideosView.swift, IDCopy.swift, Identifier.swift, IdentifyResult.swift, IdentifyView.swift, ImageBytes.swift, ImageStudio.swift, InstrumentsView.swift, InvoiceEngine.swift, InvoiceView.swift, JobBus.swift, KeepShare.swift, KeyboardDismiss.swift, LabelFirst.swift, LastFinishes.swift, LegacyVideo.swift, LensView.swift, LinkCleaner.swift, ListenFinish.swift, LiveCaptionsView.swift, Localizer.swift, MIDIRender.swift, MRZ.swift (in target 'HandyTools' from project 'HandyTools')
-
-SwiftCompile normal arm64 Compiling\ AIEngine.swift,\ AccidentKit.swift,\ AccidentKitView.swift,\ ActOutputs.swift,\ Ads.swift,\ Animate.swift,\ Animate3D.swift,\ AnimateFinish.swift,\ AnimateView.swift,\ AnswerCheckView.swift,\ App.swift,\ AppBin.swift,\ AudioClean.swift,\ AudioCleanView.swift,\ AudioCompressView.swift,\ AudioConvert.swift,\ AudioConvertView.swift,\ AudioEdit.swift,\ AudioEditView.swift,\ AudioIntake.swift,\ AudioLab.swift,\ AudioLabView.swift,\ AudioMix.swift,\ AudioMixView.swift,\ AudioNamer.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/AIEngine.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AccidentKit.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AccidentKitView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/ActOutputs.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Ads/Ads.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Animate.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Animate3D.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AnimateFinish.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AnimateView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AnswerCheckView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/App.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AppBin.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioClean.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioCleanView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioCompressView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioConvert.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioConvertView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioEdit.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioEditView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioIntake.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioLab.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioLabView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioMix.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioMixView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioNamer.swift (in target 'HandyTools' from project 'HandyTools')
+RENDER|heart|10.6 s of video in 20.8 s
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (25.504 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
+2026-12-13 16:06:35.386108+0000 HandyTools[36327:97321] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 16:06:35.390193+0000 HandyTools[36327:97321] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|iris|10.1 s of video in 18.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (22.596 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
+2026-12-13 16:07:04.052863+0000 HandyTools[36327:97317] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 16:07:04.058580+0000 HandyTools[36327:97317] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|kenBurns|10.1 s of video in 16.4 s
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (26.586 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
+2026-12-13 16:07:34.064908+0000 HandyTools[36327:108537] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 16:07:34.067496+0000 HandyTools[36327:108537] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|lightLeak|11.2 s of video in 23.9 s
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (37.348 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
+2026-12-13 16:08:02.711361+0000 HandyTools[36327:97321] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 16:08:02.716851+0000 HandyTools[36327:97321] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|pixelate|10.1 s of video in 16.8 s
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (21.568 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
+2026-12-13 16:08:22.257822+0000 HandyTools[36327:108537] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 16:08:22.262488+0000 HandyTools[36327:108537] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|ripple|11.2 s of video in 16.4 s
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' passed (19.113 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' started.
+2026-12-13 16:08:42.202172+0000 HandyTools[36327:115412] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 16:08:42.205098+0000 HandyTools[36327:115412] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|copyMachine|11.2 s of video in 20.2 s
+Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' passed (23.773 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' started.
+2026-12-13 16:09:05.186241+0000 HandyTools[36327:108537] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 16:09:05.188601+0000 HandyTools[36327:108537] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|slide|9.5 s of video in 13.7 s
+Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' passed (16.465 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' started.
+2026-12-13 16:09:21.990578+0000 HandyTools[36327:103238] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 16:09:21.992350+0000 HandyTools[36327:103238] [] (Fig) signalled err=-12900 at <>:2705
