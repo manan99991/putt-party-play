@@ -1,40 +1,40 @@
-    t =   217.60s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   217.60s         Checking existence of `"studio-post" Any`
-    t =   217.93s         Capturing element debug description
-    t =   218.62s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   218.62s         Checking existence of `"studio-post" Any`
-    t =   218.88s         Capturing element debug description
-    t =   219.62s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   219.62s         Checking existence of `"studio-post" Any`
-    t =   220.00s         Capturing element debug description
-    t =   220.63s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   220.64s         Checking existence of `"studio-post" Any`
-    t =   220.96s         Capturing element debug description
-    t =   221.68s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   221.69s         Checking existence of `"studio-post" Any`
-    t =   221.97s         Capturing element debug description
-    t =   222.60s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   222.60s         Checking existence of `"studio-post" Any`
-    t =   222.98s         Capturing element debug description
-    t =   223.60s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   223.60s         Checking existence of `"studio-post" Any`
-    t =   223.90s         Capturing element debug description
-    t =   223.90s     Checking existence of `"studio-post" Any`
-    t =   224.20s Collecting debug information to assist test failure triage
-    t =   224.20s     Requesting snapshot of accessibility hierarchy for app with pid 47878
-    t =   224.40s Checking existence of `"studio-post" Any`
-    t =   224.73s Checking existence of `"Almost done · 99%" StaticText`
-    t =   224.76s Find the "Almost done · 99%" StaticText
-    t =   224.80s Waiting 10.0s for "studio-post" Any to exist
-    t =   225.85s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   225.85s         Checking existence of `"studio-post" Any`
-    t =   226.08s         Capturing element debug description
-    t =   226.80s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   226.80s         Checking existence of `"studio-post" Any`
-    t =   227.12s         Capturing element debug description
-    t =   227.86s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   227.86s         Checking existence of `"studio-post" Any`
-    t =   228.17s         Capturing element debug description
-    t =   228.80s     Checking `Expect predicate `existsNoRetry == 1` for object "studio-post" Any`
-    t =   228.80s         Checking existence of `"studio-post" Any`
-    t =   229.14s         Capturing element debug description
+    t =     0.05s Open com.tenzy.toolkit
+    t =     0.05s     Launch com.tenzy.toolkit
+    t =     0.05s         Terminate com.tenzy.toolkit:10771
+2026-12-13 07:36:42.315 xcodebuild[7821:26747] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 07:36:42.315 xcodebuild[7821:26747] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     4.16s         Setting up automation session
+    t =    10.28s         Wait for com.tenzy.toolkit to idle
+    t =    13.85s Waiting 30.0s for "tool-record" Button to exist
+    t =    14.90s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-record" Button`
+    t =    14.91s         Checking existence of `"tool-record" Button`
+    t =    15.07s Checking existence of `"tool-record" Button`
+    t =    15.12s Find the "tool-record" Button
+    t =    16.29s Tap "tool-record" Button
+    t =    16.29s     Wait for com.tenzy.toolkit to idle
+    t =    16.29s     Find the "tool-record" Button
+    t =    16.34s     Check for interrupting elements affecting "tool-record" Button
+    t =    16.41s     Synthesize event
+    t =    16.74s     Wait for com.tenzy.toolkit to idle
+    t =    16.75s Checking existence of `"funny-kind-scratch" Button`
+    t =    18.86s Checking existence of `"funny-kind-scratch" Button`
+    t =    21.01s Checking existence of `"funny-kind-scratch" Button`
+    t =    23.08s Checking existence of `"funny-kind-scratch" Button`
+    t =    25.40s Checking existence of `"funny-kind-scratch" Button`
+    t =    27.44s Checking existence of `"funny-kind-scratch" Button`
+    t =    29.48s Checking existence of `"funny-kind-scratch" Button`
+    t =    31.54s Checking existence of `"funny-kind-scratch" Button`
+    t =    33.58s Checking existence of `"funny-kind-scratch" Button`
+    t =    35.62s Checking existence of `"funny-kind-scratch" Button`
+    t =    37.67s Checking existence of `"funny-kind-scratch" Button`
+    t =    39.71s Checking existence of `"funny-kind-scratch" Button`
+    t =    41.77s Checking existence of `"funny-kind-scratch" Button`
+    t =    43.82s Checking existence of `"funny-kind-scratch" Button`
+    t =    45.87s Checking existence of `"funny-kind-scratch" Button`
+    t =    47.95s Checking existence of `"funny-kind-scratch" Button`
+    t =    50.00s Checking existence of `"funny-kind-scratch" Button`
+    t =    52.05s Checking existence of `"funny-kind-scratch" Button`
+    t =    54.11s Checking existence of `"funny-kind-scratch" Button`
+    t =    56.18s Checking existence of `"funny-kind-scratch" Button`
+    t =    58.24s Checking existence of `"funny-kind-scratch" Button`
+    t =    60.31s Checking existence of `"funny-kind-scratch" Button`
