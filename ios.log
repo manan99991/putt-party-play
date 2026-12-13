@@ -1,0 +1,217 @@
+
+===== 01:10:26 machine
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+Xcode 27.2
+Build version 27B52
+v22.12.0
+/dev/disk3s5   228Gi   136Gi    58Gi    70%    841k  610M    0%   /System/Volumes/Data
+signing team matches the saved key's team: yes
+
+===== 01:10:26 source (claude/sweet-cray-iz55jd, app-shell parts only)
+source 6816d36d 2026-12-13T07:00:18Z
+
+===== 01:10:26 package the live game (assemble.sh ios, release flavour)
+ads-build: flavor=release · networks=unity>admob>levelplay · testMode=false · personalised=true
+live site: b8b2907 2026-12-12 22:43:41 +0000 · APP_SOURCE=full · BUILD_FLAVOR=release
+LevelPlay mediation: on
+npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+npm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported
+npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated uuid@7.0.3: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+
+added 403 packages in 4s
+patch-native-purchases: eligibility wait capped at 3 s (node_modules/@capgo/native-purchases/ios/Sources/NativePurchasesPlugin/Product+CapacitorPurchasesPlugin.swift)
+shell → /Users/mananshah/.local/dl/mgg-rel/src/www/index.html (menu app/full/menu/index.html, preload on)
+pack-tree: start page = THE SHELL (APP_SHELL=0 for the old one)
+pack-tree: preview/full → www/app/full: menu + 460 holes (w1 w10 w11 w1h w2 w3 w4 w5 w6 w7 w8 w9), 2761 files used; www total 899 MB
+ops-inject: 464 pages (1 page, 3 shell, 460 hole) · report=app · analytics=app · stamp 2026-12-13 07:11Z · boot 23.6 KB
+ads-build: flavor=release · networks=unity>admob>levelplay · testMode=false · personalised=true
+ads-build: wrote /Users/mananshah/.local/dl/mgg-rel/src/www/mgg-build.js
+optimize-png: 1810 PNGs 223.6 MB -> 156.8 MB (lossless)
+compress: ffmpeg ffmpeg version 6.0 · sharp ok · video on · images on · audio on
+compress: video: 3 re-encoded 5.7 MB -> 3.8 MB (lowest SSIM 0.9891); 22 kept as they were
+compress: image: 261 re-encoded 137.9 MB -> 119.2 MB (lowest SSIM 0.9920); 598 kept as they were
+compress: audio: 0 re-encoded 0.0 MB -> 0.0 MB; 48 kept as they were
+compress: saved 20.6 MB in 108 s
+webp: 1735 references renamed in 431 files
+webp: 1657/1741 shared PNGs → lossless WebP (RGBA identical, proved per file): 137.1 → 93.2 MB; kept PNG: {"no saving":84}
+gridz: 460 hole pages, grids 183.9 MB smaller (lossless, round trip proved per page)
+packs: w4 40 holes → w4-a052c92d34974b1a: 281 files, 40.6 MB
+packs: w5 40 holes → w5-efca1dcd8b1d0a6d: 277 files, 39.5 MB
+packs: w6 40 holes → w6-db8b1834fa42986a: 273 files, 41.2 MB
+packs: w7 40 holes → w7-39fe38fbf0c04744: 254 files, 32.1 MB
+packs: w8 40 holes → w8-6000a09a96dd2d0f: 236 files, 27.9 MB
+packs: w9 40 holes → w9-ea3a6c03665f1628: 224 files, 26.2 MB
+packs: w10 40 holes → w10-0fc126877b64606f: 221 files, 34.7 MB
+packs: w11 40 holes → w11-b1d43ece0fa4d425: 240 files, 33.1 MB
+packs: 320 paid hole pages now load their data from a pack; 1662 files (217.5 MB) left the binary; runtime www/packs-rt.js, menu wired (1)
+packs: hosted at https://mgg-packs.manan-qatester.workers.dev/packs/ → https://manan99991.github.io/putt-party-play/packs/
+packs-hosted: https://mgg-packs.manan-qatester.workers.dev/packs/w4-a052c92d34974b1a/ ✓ (281 files, 40.6 MB)
+packs-hosted: https://mgg-packs.manan-qatester.workers.dev/packs/w5-efca1dcd8b1d0a6d/ ✓ (277 files, 39.5 MB)
+packs-hosted: https://mgg-packs.manan-qatester.workers.dev/packs/w6-db8b1834fa42986a/ ✓ (273 files, 41.2 MB)
+packs-hosted: https://mgg-packs.manan-qatester.workers.dev/packs/w7-39fe38fbf0c04744/ ✓ (254 files, 32.1 MB)
+packs-hosted: https://mgg-packs.manan-qatester.workers.dev/packs/w8-6000a09a96dd2d0f/ ✓ (236 files, 27.9 MB)
+packs-hosted: https://mgg-packs.manan-qatester.workers.dev/packs/w9-ea3a6c03665f1628/ ✓ (224 files, 26.2 MB)
+packs-hosted: https://mgg-packs.manan-qatester.workers.dev/packs/w10-0fc126877b64606f/ ✓ (221 files, 34.7 MB)
+packs-hosted: https://mgg-packs.manan-qatester.workers.dev/packs/w11-b1d43ece0fa4d425/ ✓ (240 files, 33.1 MB)
+packs-hosted: https://manan99991.github.io/putt-party-play/packs/w4-a052c92d34974b1a/ ✓ (281 files, 40.6 MB)
+packs-hosted: https://manan99991.github.io/putt-party-play/packs/w5-efca1dcd8b1d0a6d/ ✓ (277 files, 39.5 MB)
+packs-hosted: https://manan99991.github.io/putt-party-play/packs/w6-db8b1834fa42986a/ ✓ (273 files, 41.2 MB)
+packs-hosted: https://manan99991.github.io/putt-party-play/packs/w7-39fe38fbf0c04744/ ✓ (254 files, 32.1 MB)
+packs-hosted: https://manan99991.github.io/putt-party-play/packs/w8-6000a09a96dd2d0f/ ✓ (236 files, 27.9 MB)
+packs-hosted: https://manan99991.github.io/putt-party-play/packs/w9-ea3a6c03665f1628/ ✓ (224 files, 26.2 MB)
+packs-hosted: https://manan99991.github.io/putt-party-play/packs/w10-0fc126877b64606f/ ✓ (221 files, 34.7 MB)
+packs-hosted: https://manan99991.github.io/putt-party-play/packs/w11-b1d43ece0fa4d425/ ✓ (240 files, 33.1 MB)
+packs-hosted: all 8 world packs are on https://mgg-packs.manan-qatester.workers.dev/packs/ and https://manan99991.github.io/putt-party-play/packs/
+packs-native: PrivacyInfo.xcprivacy declares FileTimestamp C617.1 (the Filesystem plugin) (added)
+  world packs: 320 paid hole pages load their data from 8 downloadable packs (https://mgg-packs.manan-qatester.workers.dev/packs/ → https://manan99991.github.io/putt-party-play/packs/)
+check-www: flavour release · 464 pages, 9667 local references checked (pages + the scripts they load), 1579 files, 300 MB
+  hosts named in pages (optional online extras only): golf-engine-a65dd-default-rtdb.firebaseio.com, manan99991.github.io
+check-www: OK
+native sign-in: off
+patch-native-bridge: 2 sync prompt(s) removed (cookies false, http false)
+✔ Copying web assets from www to ios/App/App/public in 811.04ms
+✔ Creating capacitor.config.json in ios/App/App in 290.38μs
+✔ copy ios in 914.37ms
+✔ Updating iOS plugins in 896.00μs
+[info] All Capacitor plugins have a Package.swift file and will be included in Package.swift
+[info] Writing Package.swift
+[info] Found 12 Capacitor plugins for ios:
+       @capacitor-community/admob@8.3.0
+       @capacitor-community/in-app-review@8.0.0
+       @capacitor/file-transfer@2.0.6
+       @capacitor/filesystem@8.1.5
+       @capacitor/haptics@8.0.2
+       @capacitor/local-notifications@8.3.1
+       @capacitor/screen-orientation@8.0.2
+       @capacitor/splash-screen@8.0.2
+       @capacitor/status-bar@8.0.4
+       @capgo/native-purchases@8.9.13
+       mgg-levelplay@1.0.0
+       mgg-unity-ads@1.2.0
+✔ update ios in 23.06ms
+[info] Sync finished in 0.951s
+[info] Found 12 Capacitor plugins for ios:
+       @capacitor-community/admob@8.3.0
+       @capacitor-community/in-app-review@8.0.0
+       @capacitor/file-transfer@2.0.6
+       @capacitor/filesystem@8.1.5
+       @capacitor/haptics@8.0.2
+       @capacitor/local-notifications@8.3.1
+       @capacitor/screen-orientation@8.0.2
+       @capacitor/splash-screen@8.0.2
+       @capacitor/status-bar@8.0.4
+       @capgo/native-purchases@8.9.13
+       mgg-levelplay@1.0.0
+       mgg-unity-ads@1.2.0
+ads-build: updated ios/App/App/Info.plist
+ads-build: updated ios/App/App/PrivacyInfo.xcprivacy
+ads-build: updated ios/App/App/capacitor.config.json
+ads-build: flavor=release · networks=unity>admob>levelplay · testMode=false · personalised=true
+skadnetwork: could not fetch Unity's list (HTTP 404) — keeping the committed 2 id(s)
+skadnetwork: 2 SKAdNetwork id(s) in ios/App/App/Info.plist (0 from Unity's live list)
+levelplay-native: updated ios/App/App.xcodeproj/project.pbxproj
+levelplay-native: updated ios/App/App/Info.plist
+
+===== 01:17:58 App Store Connect key
+
+===== 01:17:58 distribution certificate into a temporary keychain
+  1) 29667DAFAEA73A78D74DD14863B0BEF9B6C19BA8 "Apple Distribution: Manan Shah (5622NBPJ9W)"
+     1 valid identities found
+
+===== 01:17:58 build number
+build 2612130117
+
+===== 01:17:58 Swift packages
+  CapacitorCommunityInAppReview: /Users/mananshah/.local/dl/mgg-rel/src/node_modules/@capacitor-community/in-app-review @ local
+  CapacitorLocalNotifications: /Users/mananshah/.local/dl/mgg-rel/src/node_modules/@capacitor/local-notifications @ local
+  LevelPlay-Mintegral-Adapter-Swift-Package: https://github.com/ironsource-mobile/LevelPlay-Mintegral-Adapter-Swift-Package @ 5.23.0
+  InMobiSDK: https://github.com/InMobi/InMobiSDK-Swift-Package @ 11.5.0
+  MggUnityAds: /Users/mananshah/.local/dl/mgg-rel/src/native-plugins/mgg-unity-ads @ local
+  CapacitorHaptics: /Users/mananshah/.local/dl/mgg-rel/src/node_modules/@capacitor/haptics @ local
+  MggLevelplay: /Users/mananshah/.local/dl/mgg-rel/src/native-plugins/mgg-levelplay @ local
+  GoogleUserMessagingPlatform: https://github.com/googleads/swift-package-manager-google-user-messaging-platform.git @ 3.1.0
+  capacitor-swift-pm: https://github.com/ionic-team/capacitor-swift-pm.git @ 8.6.0
+  CapacitorScreenOrientation: /Users/mananshah/.local/dl/mgg-rel/src/node_modules/@capacitor/screen-orientation @ local
+  LevelPlay-Pangle-Adapter-Swift-Package: https://github.com/ironsource-mobile/LevelPlay-Pangle-Adapter-Swift-Package @ 5.43.0
+  CapacitorFileTransfer: /Users/mananshah/.local/dl/mgg-rel/src/node_modules/@capacitor/file-transfer @ local
+
+2026-12-13 01:18:06.326 xcodebuild[73426:3940359] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+resolved source packages: CapacitorSplashScreen, CapacitorFilesystem, CapApp-SPM, MintegralAdSDK, CapacitorCommunityAdmob, IONFileTransferLib, AdsGlobalPackage, GoogleMobileAds, IONFilesystemLib, LevelPlay-InMobi-Adapter-Swift-Package, CapacitorStatusBar, LevelPlay-Swift-Package, Unity-Ad-Quality-Swift-Package, CapgoNativePurchases, CapacitorCommunityInAppReview, CapacitorLocalNotifications, LevelPlay-Mintegral-Adapter-Swift-Package, InMobiSDK, MggUnityAds, CapacitorHaptics, MggLevelplay, GoogleUserMessagingPlatform, capacitor-swift-pm, CapacitorScreenOrientation, LevelPlay-Pangle-Adapter-Swift-Package, CapacitorFileTransfer
+
+===== 01:18:06 archive
+PruneExplicitPrecompiledModules /Users/mananshah/.local/dl/mgg-rel/dd/SDKExplicitPrecompiledModules
+
+** ARCHIVE SUCCEEDED **
+
+
+PruneExplicitPrecompiledModules /Users/mananshah/.local/dl/mgg-rel/dd/SDKExplicitPrecompiledModules
+
+** ARCHIVE SUCCEEDED **
+
+
+===== 01:18:25 export + upload to TestFlight
+2026-12-13 01:21:00.664 xcodebuild[74659:3951084] Progress 93%: Uploading to App Store Connect…
+2026-12-13 01:21:01.191 xcodebuild[74659:3951084] Progress 93%: Uploading to App Store Connect…
+2026-12-13 01:21:01.192 xcodebuild[74659:3951084] Progress 93%: Uploading to App Store Connect…
+2026-12-13 01:21:01.714 xcodebuild[74659:3951084] Progress 94%: Uploading to App Store Connect…
+2026-12-13 01:21:01.714 xcodebuild[74659:3951084] Progress 94%: Uploading to App Store Connect…
+2026-12-13 01:21:02.638 xcodebuild[74659:3951084] Progress 97%: Uploading to App Store Connect…
+2026-12-13 01:21:02.638 xcodebuild[74659:3951084] Progress 97%: Uploading to App Store Connect…
+2026-12-13 01:21:03.418 xcodebuild[74659:3951084] Progress 98%: Uploading to App Store Connect…
+2026-12-13 01:21:03.419 xcodebuild[74659:3951084] Progress 98%: Uploading to App Store Connect…
+2026-12-13 01:21:03.961 xcodebuild[74659:3951084] Progress 99%: Uploading to App Store Connect…
+2026-12-13 01:21:03.962 xcodebuild[74659:3951084] Progress 99%: Uploading to App Store Connect…
+2026-12-13 01:21:04.913 xcodebuild[74659:3951084] Progress 100%: Uploading to App Store Connect…
+2026-12-13 01:21:04.914 xcodebuild[74659:3951084] Progress 100%: Uploading to App Store Connect…
+2026-12-13 01:21:06.519 xcodebuild[74659:3951084] Progress 0%: Uploading to App Store Connect…
+2026-12-13 01:21:06.519 xcodebuild[74659:3951084] Progress 0%: Getting upload status…
+2026-12-13 01:21:06.968 xcodebuild[74659:3951084] Progress 0%: Completing upload…
+2026-12-13 01:21:08.170 xcodebuild[74659:3951084] Progress 0%: Uploading “App.ipa” is complete.
+2026-12-13 01:21:08.171 xcodebuild[74659:3951084] Progress 0%: Uploading “App.ipa” is complete.
+2026-12-13 01:21:08.171 xcodebuild[74659:3951084] Progress 100%: Uploading “App.ipa” is complete.
+2026-12-13 01:21:08.172 xcodebuild[74659:3951084] Progress 100%: Uploading “App.ipa” is complete.
+2026-12-13 01:21:08.177 xcodebuild[74659:3951084] Progress 100%: Waiting for package to begin processing…
+2026-12-13 01:21:08.304 xcodebuild[74659:3951084] Progress 100%: Uploaded package is processing.
+2026-12-13 01:21:08.327 xcodebuild[74659:3951084] Progress 100%: Upload succeeded.
+warning: exportArchive Upload Symbols Failed. The archive did not include a dSYM for the GoogleMobileAds.framework with the UUIDs [1C599AC8-937C-330E-9F26-255BCF7D44E6]. Ensure that the archive's dSYM folder includes a DWARF file for GoogleMobileAds.framework with the expected UUIDs.
+
+warning: exportArchive Upload Symbols Failed. The archive did not include a dSYM for the ISInMobiAdapter.framework with the UUIDs [AD631B0A-88FC-3782-A083-A725A12E98B6]. Ensure that the archive's dSYM folder includes a DWARF file for ISInMobiAdapter.framework with the expected UUIDs.
+
+warning: exportArchive Upload Symbols Failed. The archive did not include a dSYM for the ISMintegralAdapter.framework with the UUIDs [55AC5F80-C67E-3449-A1F8-B378802909CB]. Ensure that the archive's dSYM folder includes a DWARF file for ISMintegralAdapter.framework with the expected UUIDs.
+
+warning: exportArchive Upload Symbols Failed. The archive did not include a dSYM for the ISPangleAdapter.framework with the UUIDs [A3042DF1-DDEA-3710-8652-145962AA2942]. Ensure that the archive's dSYM folder includes a DWARF file for ISPangleAdapter.framework with the expected UUIDs.
+
+warning: exportArchive Upload Symbols Failed. The archive did not include a dSYM for the InMobiSDK.framework with the UUIDs [26B0ABE8-5FE3-3B0C-BE2D-AE0A5A76DA76]. Ensure that the archive's dSYM folder includes a DWARF file for InMobiSDK.framework with the expected UUIDs.
+
+warning: exportArchive Upload Symbols Failed. The archive did not include a dSYM for the IronSource.framework with the UUIDs [9714763E-F06B-341D-80D6-3BFCDB3E0AB3]. Ensure that the archive's dSYM folder includes a DWARF file for IronSource.framework with the expected UUIDs.
+
+warning: exportArchive Upload Symbols Failed. The archive did not include a dSYM for the MTGSDK.framework with the UUIDs [CB3E70EA-2866-3673-9E8D-1A1F81530274]. Ensure that the archive's dSYM folder includes a DWARF file for MTGSDK.framework with the expected UUIDs.
+
+warning: exportArchive Upload Symbols Failed. The archive did not include a dSYM for the MTGSDKBanner.framework with the UUIDs [419BDE7B-4CCA-3250-A8C2-43249C9FCF92]. Ensure that the archive's dSYM folder includes a DWARF file for MTGSDKBanner.framework with the expected UUIDs.
+
+warning: exportArchive Upload Symbols Failed. The archive did not include a dSYM for the MTGSDKBidding.framework with the UUIDs [BF9933E8-855D-3BC4-9A29-8F13E761D1A8]. Ensure that the archive's dSYM folder includes a DWARF file for MTGSDKBidding.framework with the expected UUIDs.
+
+warning: exportArchive Upload Symbols Failed. The archive did not include a dSYM for the MTGSDKInterstitialVideo.framework with the UUIDs [FB029549-B7BE-319B-8A23-7D7B76FC10E4]. Ensure that the archive's dSYM folder includes a DWARF file for MTGSDKInterstitialVideo.framework with the expected UUIDs.
+
+warning: exportArchive Upload Symbols Failed. The archive did not include a dSYM for the MTGSDKNativeAdvanced.framework with the UUIDs [FCAF5858-C558-3B7E-957D-9C610143B333]. Ensure that the archive's dSYM folder includes a DWARF file for MTGSDKNativeAdvanced.framework with the expected UUIDs.
+
+warning: exportArchive Upload Symbols Failed. The archive did not include a dSYM for the MTGSDKNewInterstitial.framework with the UUIDs [31463E36-8529-327D-94B3-42E1CEA2BCF4]. Ensure that the archive's dSYM folder includes a DWARF file for MTGSDKNewInterstitial.framework with the expected UUIDs.
+
+warning: exportArchive Upload Symbols Failed. The archive did not include a dSYM for the MTGSDKReward.framework with the UUIDs [162AF55A-8D70-3409-B88F-98611E4794CF]. Ensure that the archive's dSYM folder includes a DWARF file for MTGSDKReward.framework with the expected UUIDs.
+
+warning: exportArchive Upload Symbols Failed. The archive did not include a dSYM for the MTGSDKSplash.framework with the UUIDs [39D7DD4E-451C-33F9-80BB-315E46A7AD6E]. Ensure that the archive's dSYM folder includes a DWARF file for MTGSDKSplash.framework with the expected UUIDs.
+
+warning: exportArchive Upload Symbols Failed. The archive did not include a dSYM for the PAGAdSDK.framework with the UUIDs [E5C7FC3F-299B-3BEB-831C-193C3C746C9D]. Ensure that the archive's dSYM folder includes a DWARF file for PAGAdSDK.framework with the expected UUIDs.
+
+warning: exportArchive Upload Symbols Failed. The archive did not include a dSYM for the UnityAds.framework with the UUIDs [ECF19946-43C7-3B7C-B4AD-75D2DF53E06E]. Ensure that the archive's dSYM folder includes a DWARF file for UnityAds.framework with the expected UUIDs.
+
+warning: exportArchive Upload Symbols Failed. The archive did not include a dSYM for the UserMessagingPlatform.framework with the UUIDs [00E952D9-7307-3573-9D5F-B7AC58CA8A52]. Ensure that the archive's dSYM folder includes a DWARF file for UserMessagingPlatform.framework with the expected UUIDs.
+
+Uploaded App
+** EXPORT SUCCEEDED **
+
+RESULT: UPLOADED version 1.1 build 2612130117 to TestFlight
