@@ -1,15 +1,22 @@
 Test Case '-[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen]' started.
-TOOLINPUT studio: ok 52s
-TOOLINPUT procam: ok 42s
-TOOLINPUT video: ok 47s
-TOOLINPUT formatfix: ok 40s
-TOOLINPUT fitit: ok 42s
-TOOLINPUT scrub: ok 46s
+TOOLINPUT studio: ok 60s
+TOOLINPUT procam: ok 40s
+TOOLINPUT video: ok 37s
+TOOLINPUT formatfix: ok 46s
+TOOLINPUT fitit: ok 50s
+TOOLINPUT scrub: ok 45s
 TOOLINPUT identify: ok 41s
-TOOLINPUT stitch: ok 35s
+TOOLINPUT stitch: ok 36s
 TOOLINPUT qrwifi: ok 37s
-Test Case '-[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen]' passed (678.355 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 678.355 (678.376) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 678.355 (678.381) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 678.355 (678.390) seconds
+TOOLINPUT cleaner: ok 39s
+TOOLINPUT scan: ok 39s
+TOOLINPUT datagrab: ok 41s
+TOOLINPUT pdfredact: ok 36s
+TOOLINPUT sorted: ok 37s
+TOOLINPUT memory: ok 86s
+Test Case '-[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen]' passed (772.507 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 772.507 (772.530) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 772.507 (772.538) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 772.507 (772.541) seconds
 ** TEST EXECUTE SUCCEEDED **
+SLOW| main thread busy at 18:15:39 (sample 2): 100% busy in: closure #1 in AuroraGround.body.getter | protocol witness for View.body.getter in conformance BuilderView | BuilderView.body.getter | L(_:)
