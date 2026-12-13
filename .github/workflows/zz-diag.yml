@@ -1,0 +1,55 @@
+# Read-only diagnosis of why the owner's Apple ID can't join Zzzwarm internal TestFlight. Full detail goes to a PRIVATE file on
+# the owner's Mac (~/Documents/zzzwarm/testflight-diag.txt); nothing is changed except one retry of the assignment to read its error.
+name: Zzzwarm TestFlight diagnosis
+on:
+  push:
+    branches: [zz-diag]
+permissions: { contents: write }
+jobs:
+  diag:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 15
+    steps:
+      - name: Diagnose
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
+          GH_TOKEN_RUN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash {0}
+        run: |
+          W="$HOME/.local/dl/zz-diag"; rm -rf "$W"; mkdir -p "$W"; umask 077
+          echo "$ASC_KEY_P8_B64" | base64 -d > "$W/k.p8"
+          python3 -m venv "$W/v" && "$W/v/bin/pip" -q install pyjwt cryptography requests >/dev/null 2>&1
+          "$W/v/bin/python" - "$W/k.p8" > "$HOME/Documents/zzzwarm/testflight-diag.txt" 2>&1 <<'PY'
+          import sys, time, jwt, requests, os, json
+          key = open(sys.argv[1]).read()
+          tok = jwt.encode({"iss": os.environ["ASC_ISSUER_ID"], "iat": int(time.time()), "exp": int(time.time()) + 1100, "aud": "appstoreconnect-v1"}, key, algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"]})
+          H = {"Authorization": "Bearer " + tok, "Content-Type": "application/json"}; B = "https://api.appstoreconnect.apple.com/v1"
+          def g(p, **q): return requests.get(B + p, headers=H, params=q, timeout=60).json()
+          def call(meth, p, body): r = requests.request(meth, B + p, headers=H, json=body, timeout=60); return r.status_code, r.text
+          P = lambda *a: print(*a, flush=True)
+          app = lambda bid: g("/apps", **{"filter[bundleId]": bid})["data"][0]
+          mgg, zz = app("com.minigolfguardians.game"), app("com.zzzwarm.game")
+          for a in (mgg, zz): P("APP", a["attributes"]["name"], a["id"], json.dumps({k: a["attributes"].get(k) for k in ("bundleId", "sku", "primaryLocale", "contentRightsDeclaration", "isOrEverWasMadeForKids")}))
+          for a in (mgg, zz):
+              P("\n=== groups of", a["attributes"]["name"])
+              for gr in g("/betaGroups", **{"filter[app]": a["id"]})["data"]:
+                  P(" group", gr["id"], json.dumps(gr["attributes"]))
+                  for t in g(f"/betaGroups/{gr['id']}/betaTesters", limit=50)["data"]:
+                      P("   tester", t["id"], json.dumps(t["attributes"]))
+                      P("     apps:", [x["attributes"]["name"] for x in g(f"/betaTesters/{t['id']}/apps").get("data", [])])
+          P("\n=== all beta testers with qatester in the email")
+          for t in g("/betaTesters", **{"filter[email]": "manan.qatester@gmail.com", "limit": 20}).get("data", []): P(" ", t["id"], json.dumps(t["attributes"]))
+          P("\n=== ASC users"); [P(" ", u["id"], json.dumps({k: u["attributes"].get(k) for k in ("username", "firstName", "lastName", "roles", "allAppsVisible", "provisioningAllowed")})) for u in g("/users", limit=20)["data"]]
+          P("\n=== Zzzwarm builds"); [P(" ", b["attributes"]["version"], json.dumps({k: b["attributes"].get(k) for k in ("processingState", "expired", "usesNonExemptEncryption", "minOsVersion")})) for b in g("/builds", **{"filter[app]": zz["id"], "limit": 3, "sort": "-uploadedDate"})["data"]]
+          zint = [x for x in g("/betaGroups", **{"filter[app]": zz["id"]})["data"] if x["attributes"]["isInternalGroup"]][0]["id"]
+          mt = [t for gr in g("/betaGroups", **{"filter[app]": mgg["id"]})["data"] for t in g(f"/betaGroups/{gr['id']}/betaTesters", limit=50)["data"]]
+          for t in mt:
+              P("\n=== retry: assign MGG's tester", t["id"], "to Zzzwarm internal group")
+              P(*call("POST", f"/betaGroups/{zint}/relationships/betaTesters", {"data": [{"type": "betaTesters", "id": t["id"]}]}))
+          PY
+          rm -f "$W/k.p8"; echo done > "$W/r.txt"
+          T=$(mktemp -d); git -C "$T" init -q -b zz-diag-log; cp "$W/r.txt" "$T/"
+          git -C "$T" -c user.name=mgg-bot -c user.email=bot@example.com add -A; git -C "$T" -c user.name=mgg-bot -c user.email=bot@example.com commit -qm done
+          git -C "$T" push -q -f "https://x-access-token:${GH_TOKEN_RUN}@github.com/${GITHUB_REPOSITORY}.git" zz-diag-log; rm -rf "$T"
