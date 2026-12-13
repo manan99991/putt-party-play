@@ -5,10 +5,10 @@ import UserNotifications
 /// Subscription Finder: screenshots of a bank or card statement in, every subscription and what it costs a year out,
 /// with how to cancel each one and a reminder before the next charge.
 struct SubFinderView: View {
-    @State private var picks: [PhotosPickerItem] = []
     @State private var busy = false
     @State private var progress: Double = 0
-    @State private var subs: [SubFinder.Sub]?
+    @State private var subs: [SubFinder.Sub]? = SubFinderView.saved()?.subs
+    @State private var checkedAt: Date? = SubFinderView.saved()?.at
     @State private var reminded: Set<String> = []
     @State private var note: String?
 
@@ -17,13 +17,12 @@ struct SubFinderView: View {
     var body: some View {
         ToolPage(title: "Subscriptions", subtitle: "Find every subscription you pay for, and what it costs a year", working: busy) {
             HowTo("subfinder", [
-                "Screenshot your bank or card statement, a month or two of it.",
-                "Pick the screenshots here.",
+                "Screenshot or photograph your statement, or open its PDF.",
+                "A month or two of payments is enough.",
                 "See every subscription, what it costs a year, and how to cancel.",
             ])
-            PhotosPicker(selection: $picks, maxSelectionCount: 12, matching: .images) {
-                Label(L(subs == nil ? "Pick statement screenshots" : "Pick other screenshots"), systemImage: "photo.stack").frame(maxWidth: .infinity)
-            }.primaryButton().accessibilityIdentifier("subfinder-pick")
+            PictureIn(title: subs == nil ? "Pick statement screenshots" : "Pick other screenshots", id: "subfinder") { read($0) }
+            if subs == nil && !busy { example }
             if busy { ToolProgressBar(value: progress, label: "Reading your statement…") }
             if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
             if let subs, !busy {
@@ -31,6 +30,10 @@ struct SubFinderView: View {
                     Text(L("No subscriptions found in these screenshots. Try a statement page with a month of card payments.")).font(HandyFont.body)
                 } else {
                     VStack(spacing: 4) {
+                        if let checkedAt {
+                            Text(L("Last checked") + " " + checkedAt.formatted(date: .abbreviated, time: .omitted))
+                                .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
+                        }
                         Text(L("You pay about")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                         Text(SubFinder.money(yearTotal)).font(HandyFont.display).foregroundStyle(HandyColor.accent)
                         Text(L("a year for") + " \(subs.count) " + L(subs.count == 1 ? "subscription" : "subscriptions")).font(HandyFont.bodyStrong)
@@ -41,7 +44,38 @@ struct SubFinderView: View {
                 }
             }
         }
-        .onChange(of: picks) { _, items in if !items.isEmpty { read(items) } }
+    }
+
+    /// Before the first check: what the answer looks like, so the page shows its purpose on open (made-up figures,
+    /// marked as an example).
+    private var example: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(L("Example")).font(HandyFont.micro).foregroundStyle(HandyColor.accent)
+            VStack(spacing: 2) {
+                Text(L("You pay about")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                Text(SubFinder.money(527.76)).font(HandyFont.display).foregroundStyle(HandyColor.accent)
+                Text(L("a year for") + " 3 " + L("subscriptions")).font(HandyFont.bodyStrong)
+            }.frame(maxWidth: .infinity)
+            ForEach([("Video streaming", 15.49), ("Music", 11.99), ("Cloud storage", 9.99)], id: \.0) { name, m in
+                HStack {
+                    Text(L(name)).font(HandyFont.body)
+                    Spacer()
+                    Text(SubFinder.money(m * 12) + " " + L("a year")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                }
+            }
+        }
+        .cardStyle()
+        .opacity(0.85)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("subfinder-example")
+    }
+
+    private struct Saved: Codable { var subs: [SubFinder.Sub]; var at: Date }
+    private static let key = "subfinder.last"
+    /// The last check, kept on this phone only, so the answer is still here next time.
+    private static func saved() -> Saved? {
+        guard let d = UserDefaults.standard.data(forKey: key) else { return nil }
+        return try? JSONDecoder().decode(Saved.self, from: d)
     }
 
     private func row(_ s: SubFinder.Sub) -> some View {
@@ -69,16 +103,20 @@ struct SubFinderView: View {
         }.cardStyle(padding: HandySpacing.s12)
     }
 
-    private func read(_ items: [PhotosPickerItem]) {
+    private func read(_ images: [UIImage]) {
         busy = true; progress = 0; note = nil
         Task {
             var text = ""
-            for (i, it) in items.enumerated() {
-                if let d = await it.loadData(), let img = UIImage(data: d) { text += await AIEngine.recognizeText(img) + "\n" }
-                progress = Double(i + 1) / Double(items.count)
+            for (i, img) in images.enumerated() {
+                text += await AIEngine.recognizeText(img) + "\n"
+                progress = Double(i + 1) / Double(images.count)
             }
-            subs = SubFinder.find(in: text)
-            picks = []
+            let found = SubFinder.find(in: text)
+            subs = found
+            if !found.isEmpty {
+                checkedAt = Date()
+                if let d = try? JSONEncoder().encode(Saved(subs: found, at: Date())) { UserDefaults.standard.set(d, forKey: Self.key) }
+            }
             busy = false
         }
     }

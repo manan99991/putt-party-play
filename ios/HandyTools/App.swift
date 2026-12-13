@@ -1291,6 +1291,9 @@ struct ToolPage<Content: View>: View {
     @ViewBuilder let content: () -> Content
     @Environment(\.toolID) private var toolID
     @Environment(\.dismiss) private var dismiss
+    /// The big title on the hero card has scrolled out of sight: only then does the top bar show the name, so the page
+    /// never says it twice (13 Dec, on Manan's iPhone: "Find your subscriptions" next to the X and again on the card).
+    @State private var heroGone = false
     var body: some View {
         page
             // The concepts' top bar: a round glass X at the top-left closes the page; the bar itself is clear so the
@@ -1303,7 +1306,7 @@ struct ToolPage<Content: View>: View {
                 }
             }
             .toolbarBackground(.hidden, for: .navigationBar)
-            .modifier(AuroraTitle(title: heroTitle))
+            .modifier(AuroraTitle(title: heroTitle, show: heroGone))
     }
     /// Named for the job, as on the tile that opened it.
     private var heroTitle: String { L((toolID.isEmpty ? nil : HomeShelves.jobName(toolID)) ?? title) }
@@ -1334,6 +1337,9 @@ struct ToolPage<Content: View>: View {
                 .padding(.bottom, HandySpacing.s24)
             }
             .scrollDismissesKeyboard(.interactively)
+            .onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y + $0.contentInsets.top > 190 } action: { _, gone in
+                if gone != heroGone { withAnimation(.easeInOut(duration: 0.15)) { heroGone = gone } }
+            }
             if let footer { footer }
             BannerAd()
                 .ignoresSafeArea(.keyboard, edges: .bottom)
@@ -1354,8 +1360,17 @@ struct ToolPage<Content: View>: View {
 /// Aurora: the page's name, small and centred in the top bar beside the X.
 private struct AuroraTitle: ViewModifier {
     let title: String
+    var show: Bool = true
     func body(content: Content) -> some View {
-        if Look.aurora { content.navigationTitle(title) } else { content }
+        if Look.aurora {
+            // The name stays the page's title for VoiceOver; on screen it fades in once the hero card is gone.
+            content.navigationTitle(title).toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text(title).font(.headline).foregroundStyle(HandyColor.textPrimary).lineLimit(1).opacity(show ? 1 : 0)
+                        .accessibilityHidden(!show)
+                }
+            }
+        } else { content }
     }
 }
 
