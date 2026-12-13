@@ -1,4 +1,1 @@
-passed: 19
-	 Executed 2 tests, with 1 failure (0 unexpected) in 435.158 (435.215) seconds
-<unknown>:0: error: -[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing] : Application 'com.tenzy.toolkit' does not have a process ID
-Test Case '-[HandyToolsUITests.LiveToolTests testHardwareToolsOpenLiveWithoutCrashing]' failed (398.841 seconds).
+passed: 5

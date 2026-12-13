@@ -1,1 +1,0 @@
-SLOW| main thread busy at 01:41:55 (sample 3): 68% busy in: closure #1 in ScrubView.canvas(_:) | closure #1 in closure #1 in closure #1 in closure #1 in ScrubView.body.getter | ScrubView.adopt(_:) | UIImage.__allocating_init(data:)
