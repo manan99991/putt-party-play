@@ -1,40 +1,40 @@
-    t =   143.28s             Wait for com.tenzy.toolkit to idle
-    t =   147.05s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =   148.07s     Requesting snapshot of accessibility hierarchy for app with pid 56192
-    t =   148.81s     Requesting snapshot of accessibility hierarchy for app with pid 56192
-    t =   148.86s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =   148.86s         Wait for com.tenzy.toolkit to idle
-    t =   148.87s         Find the Target Application 'com.tenzy.toolkit'
-    t =   148.89s         Check for interrupting elements affecting "Tenzy" Application
-    t =   148.94s         Synthesize event
-    t =   149.38s         Wait for com.tenzy.toolkit to idle
-    t =   149.95s     Requesting snapshot of accessibility hierarchy for app with pid 56192
-    t =   150.14s     Requesting snapshot of accessibility hierarchy for app with pid 56192
-    t =   150.20s     Terminate com.tenzy.toolkit:56192
-    t =   151.22s SMOKE gpsdash
-SMOKE| gpsdash opening at 2026-12-13 20:31:47 +0000
-    t =   151.23s     Open com.tenzy.toolkit
-    t =   151.23s         Launch com.tenzy.toolkit
-2026-12-13 20:31:47.923 xcodebuild[6067:24237] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-13 20:31:47.923 xcodebuild[6067:24237] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   152.26s             Setting up automation session
-    t =   158.76s             Wait for com.tenzy.toolkit to idle
-    t =   162.23s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =   163.23s     Requesting snapshot of accessibility hierarchy for app with pid 56826
-    t =   164.54s     Requesting snapshot of accessibility hierarchy for app with pid 56826
-    t =   164.63s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =   164.63s         Wait for com.tenzy.toolkit to idle
-    t =   164.63s         Find the Target Application 'com.tenzy.toolkit'
-    t =   164.68s         Check for interrupting elements affecting "Tenzy" Application
-    t =   164.74s         Synthesize event
-    t =   165.18s         Wait for com.tenzy.toolkit to idle
-    t =   167.42s     Requesting snapshot of accessibility hierarchy for app with pid 56826
-    t =   168.14s     Requesting snapshot of accessibility hierarchy for app with pid 56826
-    t =   168.28s     Terminate com.tenzy.toolkit:56826
-    t =   170.30s SMOKE audiolab
-SMOKE| audiolab opening at 2026-12-13 20:32:06 +0000
-    t =   170.31s     Open com.tenzy.toolkit
-    t =   170.31s         Launch com.tenzy.toolkit
-2026-12-13 20:32:06.582 xcodebuild[6067:24237] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-13 20:32:06.582 xcodebuild[6067:24237] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   170.97s             Setting up automation session
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/VideoJoin.swift:81:68: warning: 'status' was deprecated in iOS 18.0: Use states(updateInterval:) instead [#DeprecatedDeclaration]
+ 79 |         session.audioTimePitchAlgorithm = .spectral
+ 80 |         let ok: Bool = await withTaskGroup(of: Bool?.self) { group in
+ 81 |             group.addTask { await session.export(); return session.status == .completed }
+    |                                                                    `- warning: 'status' was deprecated in iOS 18.0: Use states(updateInterval:) instead [#DeprecatedDeclaration]
+ 82 |             group.addTask {
+ 83 |                 while !Task.isCancelled { progress?(Double(session.progress)); try? await Task.sleep(nanoseconds: 250_000_000) }
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/VideoReframe.swift:18:20: warning: 'AVMutableVideoComposition' was deprecated in iOS 26.0: Use AVVideoComposition.Configuration instead [#DeprecatedDeclaration]
+16 |         let canvas = CGRect(origin: .zero, size: target)
+17 | 
+18 |         let comp = AVMutableVideoComposition(asset: asset) { request in
+   |                    `- warning: 'AVMutableVideoComposition' was deprecated in iOS 26.0: Use AVVideoComposition.Configuration instead [#DeprecatedDeclaration]
+19 |             let raw = request.sourceImage
+20 |             let img = raw.transformed(by: CGAffineTransform(translationX: -raw.extent.minX, y: -raw.extent.minY))
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/VideoReframe.swift:18:20: warning: 'init(asset:applyingCIFiltersWithHandler:)' was deprecated in iOS 18.0: Use videoCompositionWithAsset:applyingCIFiltersWithHandler:completionHandler: instead [#DeprecatedDeclaration]
+16 |         let canvas = CGRect(origin: .zero, size: target)
+17 | 
+18 |         let comp = AVMutableVideoComposition(asset: asset) { request in
+   |                    `- warning: 'init(asset:applyingCIFiltersWithHandler:)' was deprecated in iOS 18.0: Use videoCompositionWithAsset:applyingCIFiltersWithHandler:completionHandler: instead [#DeprecatedDeclaration]
+19 |             let raw = request.sourceImage
+20 |             let img = raw.transformed(by: CGAffineTransform(translationX: -raw.extent.minX, y: -raw.extent.minY))
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/VideoReframe.swift:53:43: warning: 'export()' was deprecated in iOS 18.0 [#DeprecatedDeclaration]
+51 |         session.shouldOptimizeForNetworkUse = true
+52 |         let ok: Bool = await withTaskGroup(of: Bool?.self) { group -> Bool in
+53 |             group.addTask { await session.export(); return session.status == .completed }
+   |                                           `- warning: 'export()' was deprecated in iOS 18.0 [#DeprecatedDeclaration]
+54 |             group.addTask {
+55 |                 while !Task.isCancelled {
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/VideoReframe.swift:53:68: warning: 'status' was deprecated in iOS 18.0: Use states(updateInterval:) instead [#DeprecatedDeclaration]
+51 |         session.shouldOptimizeForNetworkUse = true
+52 |         let ok: Bool = await withTaskGroup(of: Bool?.self) { group -> Bool in
+53 |             group.addTask { await session.export(); return session.status == .completed }
+   |                                                                    `- warning: 'status' was deprecated in iOS 18.0: Use states(updateInterval:) instead [#DeprecatedDeclaration]
+54 |             group.addTask {
+55 |                 while !Task.isCancelled {
+
