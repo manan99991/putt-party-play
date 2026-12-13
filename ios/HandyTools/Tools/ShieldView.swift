@@ -26,18 +26,22 @@ struct ShieldView: View {
                     .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
                     .overlay(alignment: .topLeading) { if text.isEmpty { Text(L("Paste the text, email or DM here…")).foregroundStyle(HandyColor.textSecondary).padding(HandySpacing.s12).allowsHitTesting(false) } }
-                HStack(spacing: HandySpacing.s8) {
-                    PasteTextButton { text = $0; analyze() }
+                // Every way in, in a grid, so the page never runs wider than the screen (13 Dec screenshot: one long
+                // row pushed the whole page off the right edge). One lime button on the page: Check it.
+                HStack(spacing: 10) {
                     // 11 Dec deep pass: the usual case is "I just screenshotted a weird text" — one tap checks it.
-                    Button { Task { await newest() } } label: { Label(L("Newest screenshot"), systemImage: "camera.viewfinder") }
-                        .compactButton().accessibilityIdentifier("shield-newest")
-                    PhotosPicker(selection: $photoItem, matching: .images) { Label(L("Choose"), systemImage: "photo") }.compactButton()
-                    if !text.isEmpty { Button(L("Clear")) { text = ""; report = nil }.textButton() }
-                    Spacer()
+                    Button { Task { await newest() } } label: { Label(L("Newest screenshot"), systemImage: "camera.viewfinder").lineLimit(1).minimumScaleFactor(0.8).frame(maxWidth: .infinity) }
+                        .secondaryButton().accessibilityIdentifier("shield-newest")
+                    PhotosPicker(selection: $photoItem, matching: .images) { Label(L("Choose"), systemImage: "photo").lineLimit(1).frame(maxWidth: .infinity) }.secondaryButton()
                 }
                 // A scam letter on paper, or a PDF that came by email, can be checked too (13 Dec).
                 PictureIn(title: "Choose", id: "shield", maxCount: 1, pickToo: false) { imgs in
                     if let img = imgs.first { busy = true; Task { await read(img) } }
+                }
+                HStack(spacing: HandySpacing.s8) {
+                    PasteTextButton { text = $0; analyze() }
+                    if !text.isEmpty { Button(L("Clear")) { text = ""; report = nil }.textButton() }
+                    Spacer()
                 }
             }
             Button { analyze() } label: { HStack { if busy { BusySpinner().tint(.white) }; Label(L("Check it"), systemImage: "shield.lefthalf.filled") }.frame(maxWidth: .infinity) }

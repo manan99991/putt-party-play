@@ -29,7 +29,7 @@ struct ToolHero<Mark: View>: View {
                         .lineLimit(2).minimumScaleFactor(0.8).fixedSize(horizontal: false, vertical: true)
                     if !subtitle.isEmpty {
                         Text(subtitle).font(.system(size: 14)).foregroundStyle(HandyColor.textSecondary)
-                            .lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                            .lineLimit(3).minimumScaleFactor(0.9).fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 Spacer(minLength: 0)
