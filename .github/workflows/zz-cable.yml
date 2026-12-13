@@ -43,7 +43,7 @@ jobs:
           step "source (game files built by Claude from zzzwarm main, all checks green)"
           PKG="$HOME/Documents/zzzwarm/zz-app.tgz"; [ -f "$PKG" ] || fail "missing $PKG"
           mkdir -p "$W/src" && tar -xzf "$PKG" -C "$W/src" && cd "$W/src" || fail "unpack"
-          grep -o 'window.ZZ_APP={[^<]*' www/index.html | head -c 200; echo
+          grep -o 'window.ZZ_APP={[^<]*' www/index.html | head -c 200; echo; echo "zen tracks: $(ls www/music 2>/dev/null | wc -l)"
           step "npm ci + cap sync ios"
           npm ci --no-audit --no-fund > "$W/npm.log" 2>&1 || { tail -30 "$W/npm.log"; fail "npm ci"; }
           npx cap sync ios 2>&1 | tail -15 || fail "cap sync"
