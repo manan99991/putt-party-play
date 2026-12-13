@@ -50,6 +50,14 @@ jobs:
                   s, txt = post(f"/betaGroups/{zgroups[0]['id']}/relationships/betaTesters", {"data": [{"type": "betaTesters", "id": t["id"]}]})
                   print("added", m(e), "to Zzzwarm group", zgroups[0]["attributes"]["name"], "→", s, txt[:150])
               zt_rec = zemails.get(e.lower(), t)
+              # 13 Dec: invites never arrived → take the tester off Zzzwarm's internal group and add back (Apple issues a fresh invite)
+              gid = zgroups[0]["id"]
+              r = requests.delete(B + f"/betaGroups/{gid}/relationships/betaTesters", headers=H, json={"data": [{"type": "betaTesters", "id": zt_rec["id"]}]}, timeout=60); print("removed from group →", r.status_code)
+              time.sleep(5)
+              s2, _ = post(f"/betaGroups/{gid}/relationships/betaTesters", {"data": [{"type": "betaTesters", "id": t["id"]}]}); print("added back (the tester record MGG uses) →", s2)
+              time.sleep(5)
+              zt2 = {x["attributes"]["email"].lower(): x for x in g(f"/betaGroups/{gid}/betaTesters", limit=50)["data"]}
+              zt_rec = zt2.get(e.lower(), t); print("now:", m(e), zt_rec["attributes"].get("state"))
               print("tester record ids equal:", zt_rec["id"] == t["id"])
               s, txt = post("/betaTesterInvitations", {"data": {"type": "betaTesterInvitations", "relationships": {"app": {"data": {"type": "apps", "id": zz}}, "betaTester": {"data": {"type": "betaTesters", "id": zt_rec["id"]}}}}})
               import re; print("invite sent to", m(e), "→", s, "ok" if s < 300 else re.sub(r"[\w.+-]+@[\w.-]+", "<email>", txt))
