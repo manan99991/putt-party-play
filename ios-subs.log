@@ -1,26 +1,26 @@
-[23:35:56]: [33mGet started using a Gemfile for fastlane https://docs.fastlane.tools/getting-started/ios/setup/#use-a-gemfile[0m
-[23:35:56]: fastlane 2.242.0 (Ruby 3.4.13, gem)
-[23:35:58]: Sending anonymous analytics information
-[23:35:58]: Learn more at https://docs.fastlane.tools/#metrics
-[23:35:58]: No personal or sensitive data is sent.
-[23:35:58]: You can disable this by adding `opt_out_usage` at the top of your Fastfile
-[23:35:58]: [32m------------------------------[0m
-[23:35:58]: [32m--- Step: default_platform ---[0m
-[23:35:58]: [32m------------------------------[0m
-[23:35:58]: [32mDriving the lane 'ios subscriptions' 🚀[0m
-[23:35:58]: App 6824023361
-[23:35:59]: Territories: 175
-[23:35:59]: tenzy_pro_yearly exists (6824154364)
-[23:36:02]:   price already $29.99
-[23:36:02]: [32m  intro offer 7-day free trial: created 0, already present 175, failed 0 (of 175 territories)[0m
-[23:36:03]:   removed stale review screenshot; re-uploading current paywall
-[23:36:07]: [32m  uploaded subscription review screenshot (200)[0m
-[23:36:07]: tenzy_pro_month exists (6839056027)
-[23:36:09]:   price already $2.99
-[23:36:10]: [32m  intro offer 7-day free trial: created 0, already present 175, failed 0 (of 175 territories)[0m
-[23:36:11]:   removed stale review screenshot; re-uploading current paywall
-[23:36:14]: [32m  uploaded subscription review screenshot (200)[0m
-[23:36:14]: [32mSubscriptions reconciled.[0m
+[06:38:26]: [33mGet started using a Gemfile for fastlane https://docs.fastlane.tools/getting-started/ios/setup/#use-a-gemfile[0m
+[06:38:26]: fastlane 2.242.0 (Ruby 3.4.13, gem)
+[06:38:27]: Sending anonymous analytics information
+[06:38:27]: Learn more at https://docs.fastlane.tools/#metrics
+[06:38:27]: No personal or sensitive data is sent.
+[06:38:27]: You can disable this by adding `opt_out_usage` at the top of your Fastfile
+[06:38:27]: [32m------------------------------[0m
+[06:38:27]: [32m--- Step: default_platform ---[0m
+[06:38:27]: [32m------------------------------[0m
+[06:38:27]: [32mDriving the lane 'ios subscriptions' 🚀[0m
+[06:38:27]: App 6824023361
+[06:38:31]: Territories: 175
+[06:38:31]: tenzy_pro_yearly exists (6824154364)
+[06:38:33]:   price already $29.99
+[06:38:34]: [32m  intro offer 7-day free trial: created 0, already present 175, failed 0 (of 175 territories)[0m
+[06:38:35]:   removed stale review screenshot; re-uploading current paywall
+[06:38:39]: [32m  uploaded subscription review screenshot (200)[0m
+[06:38:39]: tenzy_pro_month exists (6839056027)
+[06:38:41]:   price already $2.99
+[06:38:42]: [32m  intro offer 7-day free trial: created 0, already present 175, failed 0 (of 175 territories)[0m
+[06:38:43]:   removed stale review screenshot; re-uploading current paywall
+[06:38:47]: [32m  uploaded subscription review screenshot (200)[0m
+[06:38:47]: [32mSubscriptions reconciled.[0m
 
 +---------------------------------------+
 |           [32mfastlane summary[0m            |
@@ -30,13 +30,11 @@
 | 1    | default_platform | 0           |
 +------+------------------+-------------+
 
-[23:36:14]: [32mfastlane.tools finished successfully 🎉[0m
+[06:38:47]: [32mfastlane.tools finished successfully 🎉[0m
 
 #######################################################################
 # fastlane 2.243.0 is available. You are on 2.242.0.
 # You should use the latest version.
 # Please update using `gem install fastlane`.
 # To see what's new, open https://github.com/fastlane/fastlane/releases.
-#######################################################################
-# Run `gem cleanup` from time to time to speed up fastlane
 #######################################################################
