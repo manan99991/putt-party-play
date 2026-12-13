@@ -305,6 +305,8 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
   `TENZY_PCC` Swift flag: ThinkBrain, Describe it (ChainPlanner) and AIEngine.run go cloud-first via `AIEngine.bestSessions`,
   with the phone's model as fallback. Receipts, scans, IDs, memes and comics stay on the phone (personal documents, and each
   person's cloud allowance is small and daily). To switch it on, only AFTER Apple grants the entitlement:
+  0. Requested 13 Dec 2026 at developer.apple.com/contact/request/private-cloud-compute — Request ID XU3AK3WUY7. Apple emails the
+     answer; once granted it shows at the top of the App ID's Capability Requests tab.
   1. Manan ticks Private Cloud Compute on the App ID (developer.apple.com › Identifiers › com.tenzy.toolkit › Capability Requests).
   2. Add `com.apple.developer.private-cloud-compute` = true to HandyTools.entitlements and `TENZY_PCC` to
      SWIFT_ACTIVE_COMPILATION_CONDITIONS for the app target in project.yml; Fastfile must regenerate the App Store profile.
