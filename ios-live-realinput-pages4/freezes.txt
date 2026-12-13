@@ -1,0 +1,1 @@
+SLOW| main thread busy at 10:53:27 (sample 3): 100% busy in: closure #2 in ScrubView.body.getter | static Scrubber.detect(_:)
