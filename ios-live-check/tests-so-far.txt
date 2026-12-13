@@ -39,3 +39,18 @@ Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' passed (21.3
 Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' started.
 Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' passed (16.297 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' passed (17.610 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' passed (17.740 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' passed (17.159 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' passed (27.395 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' passed (27.660 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' passed (23.492 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' passed (16.808 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' started.
+Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' exceeded execution time allowance of 5 minutes. The test may have hung; check Xcode's test report for additional diagnostics. If the test requires additional time, use -[XCTestCase executionTimeAllowance] or one of xcodebuild's command-line overrides.
