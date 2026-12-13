@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.VaultExpiryTests testRemindersSixMonthsAndOneMonthBeforeOnlyWhileAhead]' started.
-Test Case '-[HandyToolsTests.VaultExpiryTests testRemindersSixMonthsAndOneMonthBeforeOnlyWhileAhead]' passed (0.003 seconds).
-Test Suite 'VaultExpiryTests' passed at 2026-12-13 05:34:17.671.
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.065 (0.068) seconds
-Test Suite 'VideoFXPlaybackTests' started at 2026-12-13 05:34:17.672.
-Test Case '-[HandyToolsTests.VideoFXPlaybackTests testPreviewPlaysWithTheEffectsOn]' started.
-2026-12-13 05:34:18.225976+0000 HandyTools[4851:185125] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 05:34:18.242829+0000 HandyTools[4851:185125] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 05:34:19.836024+0000 HandyTools[4851:184688] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 05:34:19.988459+0000 HandyTools[4851:184688] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 05:34:20.124092+0000 HandyTools[4851:184688] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 05:34:20.266677+0000 HandyTools[4851:184688] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 05:34:20.386324+0000 HandyTools[4851:184688] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 05:34:20.386496+0000 HandyTools[4851:184688] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 05:34:26.155741+0000 HandyTools[4851:184216] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 05:34:26.212906+0000 HandyTools[4851:184688] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 05:34:26.272282+0000 HandyTools[4851:184688] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 05:34:31.213883+0000 HandyTools[4851:189433] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-VIDEOFX| sample: codec 61766331 size (1080.0, 1350.0) duration 7.0
-2026-12-13 05:34:31.589752+0000 HandyTools[4851:189391] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 05:34:31.927045+0000 HandyTools[4851:184216] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 05:34:31.987685+0000 HandyTools[4851:184216] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 05:34:32.066974+0000 HandyTools[4851:190017] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22728
-2026-12-13 05:34:32.077831+0000 HandyTools[4851:190017] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 05:34:32.078008+0000 HandyTools[4851:190017] [] (Fig) signalled err=-12900 at <>:1250
-VIDEOFX| plain: frames 8 screen false status 1 t 1.53 wait - err - 0 - under - 0 log -
-VIDEOFX| comp: render (1080.0, 1350.0) frame 0.03333333333333333 instructions 1
-2026-12-13 05:34:33.690783+0000 HandyTools[4851:190017] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22728
-VIDEOFX| effects: frames 0 screen false status 2 t 0.00 wait AVPlayerWaitingWhileEvaluatingBufferingRateReason err AVFoundationErrorDomain -11800 An unknown error occurred (-12784) under NSOSStatusErrorDomain -12784 log -
-2026-12-13 05:34:34.508496+0000 HandyTools[4851:190109] [player] <<<< FigFilePlayer >>>> signalled err=-12843 at <>:22728
-VIDEOFX| effects on screen: frames 0 screen true status 2 t 0.00 wait AVPlayerWaitingWhileEvaluatingBufferingRateReason err AVFoundationErrorDomain -11800 An unknown error occurred (-12784) under NSOSStatusErrorDomain -12784 log -
-VIDEOFX| live works: false on screen: false
-2026-12-13 05:34:34.672299+0000 HandyTools[4851:190045] [] <<<< IQ-Table >>>> signalled err=-16280 at <>:380
-2026-12-13 05:34:34.718526+0000 HandyTools[4851:185125] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 05:34:34.720914+0000 HandyTools[4851:185125] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 05:34:34.724479+0000 HandyTools[4851:185125] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 05:34:34.724752+0000 HandyTools[4851:185125] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-13 05:34:34.726293+0000 HandyTools[4851:185125] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
-2026-12-13 05:34:34.727158+0000 HandyTools[4851:185125] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-13 05:34:34.870984+0000 HandyTools[4851:190304] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+RENDER|lightLeak|11.2 s of video in 17.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (29.972 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
+2026-12-13 07:36:29.239871+0000 HandyTools[9649:34675] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 07:36:29.245841+0000 HandyTools[9649:34675] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|pixelate|10.1 s of video in 23.3 s
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (26.307 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
+2026-12-13 07:36:56.216489+0000 HandyTools[9649:40991] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 07:36:56.220676+0000 HandyTools[9649:40991] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|ripple|11.2 s of video in 19.7 s
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' passed (23.456 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' started.
+2026-12-13 07:37:18.564285+0000 HandyTools[9649:34675] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 07:37:18.568556+0000 HandyTools[9649:34675] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|copyMachine|11.2 s of video in 23.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' passed (26.157 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' started.
+2026-12-13 07:37:44.554413+0000 HandyTools[9649:40991] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 07:37:44.555604+0000 HandyTools[9649:40991] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|slide|9.5 s of video in 26.9 s
+Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' passed (29.340 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' started.
+2026-12-13 07:38:13.768170+0000 HandyTools[9649:40991] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 07:38:13.769535+0000 HandyTools[9649:40991] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|swirl|10.6 s of video in 41.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' passed (43.978 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' started.
+2026-12-13 07:38:57.608742+0000 HandyTools[9649:42123] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 07:38:57.610408+0000 HandyTools[9649:42123] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|blinds|10.1 s of video in 20.2 s
+Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' passed (22.364 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' started.
+2026-12-13 07:39:20.114778+0000 HandyTools[9649:34675] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 07:39:20.117454+0000 HandyTools[9649:34675] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|cardFlip|10.6 s of video in 20.5 s
+Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' passed (22.749 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' started.
+2026-12-13 07:39:45.219758+0000 HandyTools[9649:40991] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 07:39:45.222416+0000 HandyTools[9649:40991] [] (Fig) signalled err=-12900 at <>:2705
