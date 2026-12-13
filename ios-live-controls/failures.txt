@@ -1,6 +1,1 @@
-passed: 11
-	 Executed 12 tests, with 1 failure (0 unexpected) in 1660.095 (1660.196) seconds
-	 Executed 12 tests, with 1 failure (0 unexpected) in 1660.095 (1660.203) seconds
-	 Executed 12 tests, with 1 failure (0 unexpected) in 1660.095 (1660.205) seconds
-<unknown>:0: error: -[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart2] : Application 'com.tenzy.toolkit' does not have a process ID
-Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart2]' failed (302.005 seconds).
+passed: 4
