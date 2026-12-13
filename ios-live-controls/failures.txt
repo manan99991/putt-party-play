@@ -1,1 +1,3 @@
-passed: 5
+passed: 7
+<unknown>:0: error: -[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart4] : Failed to terminate com.tenzy.toolkit:25313: Failed to terminate com.tenzy.toolkit:0
+Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart4]' failed (256.411 seconds).
