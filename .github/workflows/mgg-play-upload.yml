@@ -1,0 +1,53 @@
+# Upload the signed MGG 1.1 .aab to Google Play, Closed testing (alpha) as a DRAFT (nothing goes to testers or review until
+# the "Send for review" tap). Uses the Play service account saved in this repo (same Play developer account as Tenzy).
+name: MGG Play upload (draft)
+on:
+  push:
+    branches: [mgg-play-upload]
+permissions: { contents: write }
+jobs:
+  upload:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 45
+    steps:
+      - name: Upload as a draft, then post the result
+        env:
+          SA_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          GH_TOKEN_RUN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash {0}
+        run: |
+          W="$HOME/.local/dl/mgg-play"; rm -rf "$W"; mkdir -p "$W"; LOG="$W/upload.log"
+          export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+          AAB=$(ls -t "$HOME/Documents/putt-party/release-1.1"/*.aab | head -1)
+          umask 077; printf '%s' "$SA_JSON" > "$W/key.json"
+          {
+            echo "aab: $(basename "$AAB") ($(du -h "$AAB" | cut -f1))"
+            echo "fastlane: $(command -v fastlane || echo missing)"
+            if command -v fastlane >/dev/null; then
+              FASTLANE_SKIP_UPDATE_CHECK=1 FASTLANE_HIDE_CHANGELOG=1 fastlane run upload_to_play_store package_name:com.minigolfguardians.game \
+                aab:"$AAB" track:alpha release_status:draft json_key:"$W/key.json" skip_upload_metadata:true skip_upload_images:true \
+                skip_upload_screenshots:true skip_upload_changelogs:true skip_upload_apk:true 2>&1 | grep -v -i "private_key\|BEGIN" | tail -40
+              echo "fastlane exit: ${PIPESTATUS[0]}"
+            else
+              python3 -m venv "$W/venv" && "$W/venv/bin/pip" -q install google-api-python-client google-auth >/dev/null 2>&1
+              "$W/venv/bin/python" - "$AAB" "$W/key.json" <<'PY'
+          import sys
+          from google.oauth2 import service_account
+          from googleapiclient.discovery import build
+          from googleapiclient.http import MediaFileUpload
+          aab, key = sys.argv[1], sys.argv[2]; pkg = "com.minigolfguardians.game"
+          cred = service_account.Credentials.from_service_account_file(key, scopes=["https://www.googleapis.com/auth/androidpublisher"])
+          api = build("androidpublisher", "v3", credentials=cred, cache_discovery=False)
+          e = api.edits().insert(packageName=pkg, body={}).execute()["id"]
+          b = api.edits().bundles().upload(packageName=pkg, editId=e, media_body=MediaFileUpload(aab, mimetype="application/octet-stream", resumable=True, chunksize=20*1024*1024)).execute()
+          print("uploaded versionCode", b["versionCode"])
+          api.edits().tracks().update(packageName=pkg, editId=e, track="alpha", body={"track": "alpha", "releases": [{"name": "1.1", "versionCodes": [str(b["versionCode"])], "status": "draft"}]}).execute()
+          api.edits().commit(packageName=pkg, editId=e).execute(); print("committed: alpha draft 1.1")
+          PY
+              echo "python exit: $?"
+            fi
+          } > "$LOG" 2>&1
+          rm -f "$W/key.json"
+          T=$(mktemp -d); git -C "$T" init -q -b mgg-play-upload-log; grep -v -i "private_key\|BEGIN PRIVATE" "$LOG" > "$T/upload.log"
+          git -C "$T" -c user.name=mgg-bot -c user.email=bot@example.com add -A; git -C "$T" -c user.name=mgg-bot -c user.email=bot@example.com commit -qm result
+          git -C "$T" push -q -f "https://x-access-token:${GH_TOKEN_RUN}@github.com/${GITHUB_REPOSITORY}.git" mgg-play-upload-log; rm -rf "$T"
