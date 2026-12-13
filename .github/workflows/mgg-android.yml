@@ -1,0 +1,65 @@
+# Mini Golf Guardians 1.1 Android (.aab), same source package + same live game as the iOS 1.1 build, on the owner's Mac
+# (JDK + Android SDK in ~/.local, upload key ~/.local/pp-keys/mgg-upload.jks — the key Play knows, 8 Dec).
+# Push to branch mgg-android to start. Log + result to branch mgg-android-log.
+name: MGG Android release
+on:
+  push:
+    branches: [mgg-android]
+concurrency: { group: mgg-android-release, cancel-in-progress: false }
+permissions: { contents: write }
+env:
+  BUILD_FLAVOR: release
+  APP_SOURCE: full
+  ADS_PROVIDER: auto
+  ADS_TEST_MODE: auto
+  PERSONALIZED_ADS: "true"
+  LEVELPLAY: "1"
+  APP_WEBP: "1"
+  APP_GRIDZ: "1"
+  PP_PACKS: "1"
+jobs:
+  android:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 150
+    steps:
+      - name: Build + sign the .aab
+        env: { GH_TOKEN_RUN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          set +e
+          W="$HOME/.local/dl/mgg-and"; LOG="$HOME/.local/dl/mgg-and.log"; OUT="$HOME/Documents/putt-party/release-1.1"
+          mkdir -p "$HOME/.local/dl" "$OUT"; rm -rf "$W"; mkdir -p "$W"
+          exec > >(tee "$LOG") 2>&1
+          step() { echo; echo "===== $(date '+%H:%M:%S') $*"; }
+          publish() { T=$(mktemp -d); git -C "$T" init -q -b mgg-android-log && cp "$LOG" "$T/android.log" && cp "$W"/*.txt "$T/" 2>/dev/null
+            git -C "$T" -c user.name=mgg-bot -c user.email=bot@example.com add -A && git -C "$T" -c user.name=mgg-bot -c user.email=bot@example.com commit -qm "log $1"
+            git -C "$T" push -q -f "https://x-access-token:${GH_TOKEN_RUN}@github.com/${GITHUB_REPOSITORY}.git" mgg-android-log; rm -rf "$T"; }
+          fail() { echo "RESULT: FAILED — $*"; echo "FAILED: $*" > "$W/result.txt"; publish fail; exit 1; }
+          export JAVA_HOME="$HOME/.local/jdk21/Contents/Home" ANDROID_HOME="$HOME/.local/android-sdk" ANDROID_SDK_ROOT="$HOME/.local/android-sdk"
+          export PATH="$JAVA_HOME/bin:$HOME/.local/pyenv/bin:$HOME/.local/node-v22.12.0-darwin-arm64/bin:$HOME/.local/bin:$PATH"
+          step "machine"; java -version 2>&1 | head -1; node -v; ls "$ANDROID_HOME" | tr '\n' ' '; echo; df -h ~ | tail -1
+          KS="$HOME/.local/pp-keys/mgg-upload.jks"; [ -f "$KS" ] && [ -f "$HOME/.local/pp-keys/mgg-upload.pass" ] || fail "upload key not found in ~/.local/pp-keys"
+          PASS=$(cat "$HOME/.local/pp-keys/mgg-upload.pass"); echo "::add-mask::$PASS"
+          step "source (same package as iOS 1.1)"
+          tar -xzf "$HOME/Documents/putt-party/mgg-src.tgz" -C "$W" || fail "unpack source"; cd "$W" && echo "source $(cat SOURCE.txt)" | tee "$W/source.txt"
+          perl -pi -e 's/versionName "1\.0\.1"/versionName "1.1"/' android/app/build.gradle; grep -n versionName android/app/build.gradle
+          step "package the live game (assemble.sh android, release flavour)"
+          bash tools/app-ci/assemble.sh android || fail "assemble.sh android"
+          VC=$(date +%y%m%d%H); echo "versionName 1.1, versionCode $VC" | tee "$W/build.txt"
+          step "bundleRelease"
+          cd android && chmod +x gradlew && CM_KEYSTORE_PATH="$KS" CM_KEYSTORE_PASSWORD="$PASS" CM_KEY_ALIAS=upload CM_KEY_PASSWORD="$PASS" MGG_VERSION_CODE="$VC" \
+            ./gradlew --no-daemon bundleRelease > "$W/gradle-full.log" 2>&1; RC=$?; cd ..
+          grep -E "BUILD (SUCCESSFUL|FAILED)|FAILURE|error:|What went wrong" -A3 "$W/gradle-full.log" | head -40
+          [ $RC -eq 0 ] || { tail -60 "$W/gradle-full.log"; fail "gradle bundleRelease (exit $RC)"; }
+          AAB=$(ls android/app/build/outputs/bundle/release/*.aab | head -1); [ -f "$AAB" ] || fail "no .aab produced"
+          step "check the signature is the Play upload key"
+          keytool -printcert -jarfile "$AAB" | grep -E "SHA256|Owner" | tee "$W/signature.txt"
+          keytool -list -v -keystore "$KS" -alias upload -storepass "$PASS" | grep SHA256 | tee -a "$W/signature.txt"
+          A=$(keytool -printcert -jarfile "$AAB" | awk '/SHA256:/{print $2; exit}'); K=$(keytool -list -v -keystore "$KS" -alias upload -storepass "$PASS" | awk '/SHA256:/{print $2; exit}')
+          [ -n "$A" ] && [ "$A" = "$K" ] || fail "the .aab is not signed with the Play upload key"
+          cp "$AAB" "$OUT/MiniGolfGuardians-1.1-$VC.aab"; ls -la "$OUT" | tee -a "$W/build.txt"
+          echo "BUILT 1.1 ($VC), signed with the upload key; saved to Documents/putt-party/release-1.1" > "$W/result.txt"; echo "RESULT: $(cat $W/result.txt)"
+          [ -f "$HOME/.local/pp-keys/play-sa.json" ] && echo "Play service account: present" >> "$W/result.txt" || echo "Play service account: missing" >> "$W/result.txt"
+          publish ok
+      - name: Clean up (always)
+        if: always()
+        run: rm -rf "$HOME/.local/dl/mgg-and/node_modules" "$HOME/.local/dl/mgg-and/android/app/build/intermediates" 2>/dev/null; df -h ~ | tail -1
