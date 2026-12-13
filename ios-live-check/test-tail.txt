@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.EngineTests testMakeSearchableAddsRealTextLayer]' started.
-2026-12-13 03:03:34.287665+0000 HandyTools[54801:184238] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 03:03:35.404225+0000 HandyTools[54801:184238] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 03:03:42.367885+0000 HandyTools[54801:184235] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 03:03:42.441004+0000 HandyTools[54801:184235] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 03:03:42.522553+0000 HandyTools[54801:184235] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 03:03:43.970369+0000 HandyTools[54801:184235] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 03:03:44.808248+0000 HandyTools[54801:184238] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 03:03:45.112308+0000 HandyTools[54801:189710] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1056bdcc0> connection from pid 54801 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1056bdcc0> connection from pid 54801 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
-2026-12-13 03:03:45.114220+0000 HandyTools[54801:189710] [UAFAssetManager] Failed to grant sandbox extension: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1056bdcc0> connection from pid 54801 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1056bdcc0> connection from pid 54801 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
-Test Case '-[HandyToolsTests.EngineTests testMakeSearchableAddsRealTextLayer]' passed (15.828 seconds).
-Test Case '-[HandyToolsTests.EngineTests testMeasureMathLengthsAreasAndFormatting]' started.
-Test Case '-[HandyToolsTests.EngineTests testMeasureMathLengthsAreasAndFormatting]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.EngineTests testMedicinePillCountWarnsOnceAtTheRefillPoint]' started.
-Test Case '-[HandyToolsTests.EngineTests testMedicinePillCountWarnsOnceAtTheRefillPoint]' passed (0.008 seconds).
-Test Case '-[HandyToolsTests.EngineTests testMedicineScheduleRules]' started.
-Test Case '-[HandyToolsTests.EngineTests testMedicineScheduleRules]' passed (0.011 seconds).
-Test Case '-[HandyToolsTests.EngineTests testMeetingEmailAddressesNamedPeopleWithTodos]' started.
-Test Case '-[HandyToolsTests.EngineTests testMeetingEmailAddressesNamedPeopleWithTodos]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.EngineTests testMeetingEmailGreetsAllWhenNoNames]' started.
-Test Case '-[HandyToolsTests.EngineTests testMeetingEmailGreetsAllWhenNoNames]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.EngineTests testMeetingPeopleIsCleanAndSafe]' started.
-Test Case '-[HandyToolsTests.EngineTests testMeetingPeopleIsCleanAndSafe]' passed (0.139 seconds).
-Test Case '-[HandyToolsTests.EngineTests testMeetingTurnsEmptyIsEmpty]' started.
-Test Case '-[HandyToolsTests.EngineTests testMeetingTurnsEmptyIsEmpty]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.EngineTests testMeetingTurnsSingleWhenNoBigGap]' started.
-Test Case '-[HandyToolsTests.EngineTests testMeetingTurnsSingleWhenNoBigGap]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.EngineTests testMeetingTurnsSplitAtPauses]' started.
-Test Case '-[HandyToolsTests.EngineTests testMeetingTurnsSplitAtPauses]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.EngineTests testMemorySynonymAndColorSearch]' started.
-Test Case '-[HandyToolsTests.EngineTests testMemorySynonymAndColorSearch]' passed (0.020 seconds).
-2026-12-13 03:03:47.352551+0000 HandyTools[54801:186576] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1053f5ea0> connection from pid 54801 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1053f5ea0> connection from pid 54801 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
-Test Case '-[HandyToolsTests.EngineTests testMenuReaderFindsDishesPricesAndWhatsInThem]' started.
-2026-12-13 03:03:47.371595+0000 HandyTools[54801:189952] [UAFAssetManager] Failed to grant sandbox extension: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1053f5ea0> connection from pid 54801 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1053f5ea0> connection from pid 54801 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
-2026-12-13 03:03:47.546802+0000 HandyTools[54801:189460] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1053f7700> connection from pid 54801 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1053f7700> connection from pid 54801 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
-2026-12-13 03:03:47.547650+0000 HandyTools[54801:184235] [UAFAssetManager] Failed to grant sandbox extension: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1053f7700> connection from pid 54801 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1053f7700> connection from pid 54801 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
-2026-12-13 03:03:47.585224+0000 HandyTools[54801:184235] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1053f5ea0> connection from pid 54801 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1053f5ea0> connection from pid 54801 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
-2026-12-13 03:03:47.586160+0000 HandyTools[54801:189460] [UAFAssetManager] Failed to grant sandbox extension: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1053f5ea0> connection from pid 54801 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1053f5ea0> connection from pid 54801 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
-2026-12-13 03:03:47.633671+0000 HandyTools[54801:184235] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1053f7840> connection from pid 54801 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1053f7840> connection from pid 54801 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
-2026-12-13 03:03:47.635560+0000 HandyTools[54801:189952] [UAFAssetManager] Failed to grant sandbox extension: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1053f7840> connection from pid 54801 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x1053f7840> connection from pid 54801 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
+2026-12-13 03:13:05.306400+0000 HandyTools[54801:248802] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 03:13:06.065354+0000 HandyTools[54801:243195] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 03:13:06.273026+0000 HandyTools[54801:243033] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 03:13:06.803008+0000 HandyTools[54801:245623] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 03:13:08.417795+0000 HandyTools[54801:248802] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 03:13:08.417936+0000 HandyTools[54801:248802] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 03:13:10.071993+0000 HandyTools[54801:248802] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 03:13:10.073265+0000 HandyTools[54801:248802] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 03:13:12.295908+0000 HandyTools[54801:248802] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 03:13:12.298449+0000 HandyTools[54801:248802] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 03:13:17.603346+0000 HandyTools[54801:248802] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 03:13:17.620294+0000 HandyTools[54801:248802] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 03:13:22.916401+0000 HandyTools[54801:248802] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 03:13:22.918601+0000 HandyTools[54801:248802] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 03:13:24.349429+0000 HandyTools[54801:243031] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 03:13:24.513751+0000 HandyTools[54801:243031] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 03:13:24.737373+0000 HandyTools[54801:243031] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 03:13:24.859330+0000 HandyTools[54801:243197] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 03:13:26.139869+0000 HandyTools[54801:248802] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 03:13:26.166369+0000 HandyTools[54801:248802] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 03:13:34.267188+0000 HandyTools[54801:243033] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 03:13:34.369043+0000 HandyTools[54801:252023] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 03:13:34.431220+0000 HandyTools[54801:243033] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 03:13:35.021858+0000 HandyTools[54801:243033] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 03:13:35.571882+0000 HandyTools[54801:252023] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 03:13:36.546585+0000 HandyTools[54801:239265] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 03:13:36.547347+0000 HandyTools[54801:239265] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 03:13:36.550082+0000 HandyTools[54801:239265] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 03:13:36.551321+0000 HandyTools[54801:239265] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 03:13:36.551448+0000 HandyTools[54801:239265] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-13 03:13:36.551990+0000 HandyTools[54801:239265] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
+2026-12-13 03:13:36.552163+0000 HandyTools[54801:239265] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-13 03:13:36.571646+0000 HandyTools[54801:253077] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+2026-12-13 03:13:40.617233+0000 HandyTools[54801:252023] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 03:13:40.685838+0000 HandyTools[54801:239265] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 03:13:40.755147+0000 HandyTools[54801:243195] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 03:13:43.086266+0000 HandyTools[54801:245623] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 03:13:48.517084+0000 HandyTools[54801:252023] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 03:13:48.839626+0000 HandyTools[54801:243031] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-13 03:13:50.503213+0000 HandyTools[54801:252024] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
