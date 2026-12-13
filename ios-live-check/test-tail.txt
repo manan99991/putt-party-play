@@ -1,40 +1,40 @@
-    |                                    `- warning: 'CLGeocoder' was deprecated in iOS 26.0: Use MapKit [#DeprecatedDeclaration]
-149 |             let p = marks?.first
-150 |             let address = [p?.name, p?.locality, p?.administrativeArea].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: ", ")
-
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderInputs.swift:148:49: warning: 'reverseGeocodeLocation' was deprecated in iOS 26.0: Use MKReverseGeocodingRequest [#DeprecatedDeclaration]
-146 |             guard self.done != nil else { return }
-147 |             // The address is a nicety; with no connection the map link alone is still enough.
-148 |             let marks = try? await CLGeocoder().reverseGeocodeLocation(CLLocation(latitude: lat, longitude: lon))
-    |                                                 `- warning: 'reverseGeocodeLocation' was deprecated in iOS 26.0: Use MKReverseGeocodingRequest [#DeprecatedDeclaration]
-149 |             let p = marks?.first
-150 |             let address = [p?.name, p?.locality, p?.administrativeArea].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: ", ")
-
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderInputs.swift:177:66: warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
-171 |         interrupted = false
-172 |         if let p = MicCheck.blocked() { failed(p); return }
-173 |         Permission.microphone { ok in
-    |                               |- note: 'self' implicitly strongly captured here
-    |                               `- note: add 'self' as a capture list item to silence
-174 |             Task { @MainActor in
-175 |                 guard ok else { failed(.denied); return }
-176 |                 guard self.begin() else { failed(MicCheck.diagnose()); return }
-177 |                 self.watch = MicCheck.watchInterruptions { [weak self] in
-    |                                                                  |- warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
-    |                                                                  `- note: explicitly assign the capture list item to silence
-178 |                     guard let self, self.running else { return }
-179 |                     self.recorder?.stop(); self.running = false; self.interrupted = true
-
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderIntents.swift:92:6: warning: 'init(title:description:default:supportedTypeIdentifiers:requestValueDialog:inputConnectionBehavior:)' was deprecated in iOS 18.0: Please use the initializer with 'supportedContentTypes' [#DeprecatedDeclaration]
- 90 | 
- 91 |     @Parameter(title: "Tool") var tool: ToolEntity
- 92 |     @Parameter(title: "Photo", supportedTypeIdentifiers: ["public.image"]) var photo: IntentFile
-    |      `- warning: 'init(title:description:default:supportedTypeIdentifiers:requestValueDialog:inputConnectionBehavior:)' was deprecated in iOS 18.0: Please use the initializer with 'supportedContentTypes' [#DeprecatedDeclaration]
- 93 | 
- 94 |     static var parameterSummary: some ParameterSummary { Summary("Run \(\.$tool) on \(\.$photo)") }
-
-[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
-[#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>
-SwiftDriverJobDiscovery normal arm64 Compiling HomeStarters.swift, HowToVideosView.swift, IDCopy.swift, Identifier.swift, IdentifyResult.swift, IdentifyView.swift, ImageBytes.swift, ImageStudio.swift, InstrumentsView.swift, InvoiceEngine.swift, InvoiceView.swift, JobBus.swift, KeepShare.swift, KeyboardDismiss.swift, LabelFirst.swift, LastFinishes.swift, LegacyVideo.swift, LensView.swift, LinkCleaner.swift, ListenFinish.swift, LiveCaptionsView.swift, Localizer.swift, MIDIRender.swift, MRZ.swift (in target 'HandyTools' from project 'HandyTools')
-
-SwiftCompile normal arm64 Compiling\ BuilderView.swift,\ BusinessBooks.swift,\ BusinessCardsView.swift,\ CHMReader.swift,\ CameraShot.swift,\ CaptureView.swift,\ CardKit.swift,\ CartoonMaker.swift,\ Celebrate.swift,\ CelebrateDraft.swift,\ CelebrateView.swift,\ ChainExtras.swift,\ ChainFun.swift,\ ChainMedia.swift,\ ChainMotion.swift,\ ChainPlanner.swift,\ ChainRunner.swift,\ CleanerView.swift,\ Clipboard.swift,\ ClipsPicker.swift,\ CodeFinish.swift,\ CollageLayout.swift,\ CollageView.swift,\ ColorVision.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BuilderView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/BusinessBooks.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/BusinessCardsView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/CHMReader.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/CameraShot.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/CaptureView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/CardKit.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/CartoonMaker.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Celebrate.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/CelebrateDraft.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/CelebrateView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainExtras.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainFun.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainMedia.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainMotion.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainPlanner.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainRunner.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/CleanerView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Clipboard.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/ClipsPicker.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/CodeFinish.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/CollageLayout.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/CollageView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ColorVision.swift (in target 'HandyTools' from project 'HandyTools')
+	 Executed 3 tests, with 0 failures (0 unexpected) in 6.708 (6.712) seconds
+Test Suite 'Animate3DTests' started at 2026-12-13 01:44:42.104.
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
+2026-12-13 01:44:52.102425+0000 HandyTools[23080:71463] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 01:44:52.285326+0000 HandyTools[23080:71463] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|zoomPulse|8.9 s of video in 39.5 s
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (48.579 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
+2026-12-13 01:45:37.517531+0000 HandyTools[23080:73491] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 01:45:37.521570+0000 HandyTools[23080:73491] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|crossfade|10.1 s of video in 132.4 s
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (139.266 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
+2026-12-13 01:47:56.865936+0000 HandyTools[23080:77558] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 01:47:56.901344+0000 HandyTools[23080:77558] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|dust|11.2 s of video in 24.9 s
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (31.839 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
+2026-12-13 01:48:24.855289+0000 HandyTools[23080:82322] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 01:48:24.857093+0000 HandyTools[23080:82322] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|glitch|8.9 s of video in 10.2 s
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (13.372 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
+2026-12-13 01:48:38.031448+0000 HandyTools[23080:82318] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 01:48:38.034734+0000 HandyTools[23080:82318] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|heart|10.6 s of video in 14.8 s
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (17.671 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
+2026-12-13 01:48:55.412639+0000 HandyTools[23080:78812] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 01:48:55.413911+0000 HandyTools[23080:78812] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|iris|10.1 s of video in 14.7 s
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (17.314 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
+2026-12-13 01:49:16.483382+0000 HandyTools[23080:82318] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 01:49:16.484685+0000 HandyTools[23080:82318] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|kenBurns|10.1 s of video in 17.0 s
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (23.364 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
+2026-12-13 01:49:44.316721+0000 HandyTools[23080:77578] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-13 01:49:44.320388+0000 HandyTools[23080:77578] [] (Fig) signalled err=-12900 at <>:2705
