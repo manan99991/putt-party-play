@@ -1,0 +1,80 @@
+12-13 09:42:30.203   656   693 I ActivityManager: Start proc 940:WebViewLoader-arm64-v8a/1037 [android.webkit.WebViewLibraryLoader$RelroFileCreator] for 
+12-13 09:42:30.243   656   693 I ActivityManager: Start proc 973:com.android.networkstack.process/1073 for service {com.google.android.networkstack/com.android.server.NetworkStackService}
+12-13 09:42:30.266   940   940 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-13 09:42:30.269   656   970 I ActivityManager: Process WebViewLoader-arm64-v8a (pid 940) has died: psvc PER 
+12-13 09:42:30.303   656   693 I ActivityManager: Start proc 1015:com.google.android.bluetooth/1002 for service {com.google.android.bluetooth/com.android.bluetooth.btservice.AdapterService}
+12-13 09:42:30.308   656   693 I ActivityManager: Start proc 1024:com.android.se/1068 for added application com.android.se
+12-13 09:42:30.317   656   693 I ActivityManager: Start proc 1036:com.android.phone/1001 for added application com.android.phone
+12-13 09:42:30.323   656   693 I ActivityManager: Start proc 1050:com.google.android.apps.nexuslauncher/u0a182 for top-activity {com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+12-13 09:42:30.331   656   693 I ActivityManager: Start proc 1063:com.google.android.ext.services/u0a190 for service {com.google.android.ext.services/android.ext.services.autofill.InlineSuggestionRenderServiceImpl}
+12-13 09:42:30.392   656   693 I ActivityManager: Start proc 1113:com.android.settings/1000 for broadcast {com.android.settings/com.android.settings.safetycenter.SafetySourceBroadcastReceiver}
+12-13 09:42:30.591   656   693 I ActivityManager: Start proc 1188:com.google.android.gms/u0a144 for broadcast {com.google.android.gms/com.google.android.gms.chimera.GmsIntentOperationService$PersistentTrustedReceiver}
+12-13 09:42:30.889   656   693 I ActivityManager: Start proc 1279:com.google.android.permissioncontroller/u0a203 for broadcast {com.google.android.permissioncontroller/com.android.permissioncontroller.privacysources.SafetyCenterReceiver}
+12-13 09:42:30.952   656   693 I ActivityManager: Start proc 1300:com.google.android.cellbroadcastreceiver/u0a207 for broadcast {com.google.android.cellbroadcastreceiver/com.android.cellbroadcastreceiver.CellBroadcastReceiver}
+12-13 09:42:31.235   656   693 I ActivityManager: Start proc 1324:com.google.android.dialer/u0a142 for broadcast {com.google.android.dialer/com.android.dialer.app.calllog.LegacyVoicemailNotificationReceiver_Receiver}
+12-13 09:42:31.442   656   693 I ActivityManager: Start proc 1358:android.process.acore/u0a95 for content provider {com.android.providers.blockednumber/com.android.providers.blockednumber.BlockedNumberProvider}
+12-13 09:42:35.091   656   693 I ActivityManager: Start proc 1461:com.google.android.inputmethod.latin/u0a160 for service {com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME}
+12-13 09:42:35.147   656   693 I ActivityManager: Start proc 1487:com.google.android.apps.wellbeing/u0a148 for on-hold
+12-13 09:42:35.229   656   693 I ActivityManager: Start proc 1528:com.google.android.providers.media.module/u0a196 for service {com.google.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl}
+12-13 09:42:35.334   656   693 I ActivityManager: Start proc 1554:com.google.android.as/u0a141 for service {com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiContentCaptureService}
+12-13 09:42:35.368   656   693 I ActivityManager: Start proc 1568:com.google.android.googlequicksearchbox:interactor/u0a149 for service {com.google.android.googlequicksearchbox/com.google.android.voiceinteraction.GsaVoiceInteractionService}
+12-13 09:42:35.404   656   693 I ActivityManager: Start proc 1580:com.android.printspooler/u0a128 for service {com.android.printspooler/com.android.printspooler.model.PrintSpoolerService}
+12-13 09:42:35.497   656   693 I ActivityManager: Start proc 1591:com.google.android.apps.messaging:rcs/u0a147 for service {com.google.android.apps.messaging/com.google.android.ims.binding.SystemBindingService}
+12-13 09:42:35.572   656   693 I ActivityManager: Start proc 1607:com.android.emulator.multidisplay/1000 for added application com.android.emulator.multidisplay
+12-13 09:42:35.616   656   693 I ActivityManager: Start proc 1640:com.google.android.apps.messaging/u0a147 for broadcast {com.google.android.apps.messaging/com.google.android.apps.messaging.shared.simstatetracker.AsyncTelephonySimStateReceiver}
+12-13 09:42:35.623   656   693 I ActivityManager: Start proc 1643:com.google.android.googlequicksearchbox:search/u0a149 for service {com.google.android.googlequicksearchbox/com.google.android.libraries.assistant.auto.tng.media.mediabrowser.NewsMediaBrowserService}
+12-13 09:42:35.725   656   693 I ActivityManager: Start proc 1678:com.android.keychain/1000 for service {com.android.keychain/com.android.keychain.KeyChainService}
+12-13 09:42:36.585   656   693 I ActivityManager: Start proc 1857:com.google.android.as.oss/u0a133 for service {com.google.android.as.oss/com.google.android.apps.miphone.astrea.grpc.AstreaGrpcService}
+12-13 09:42:37.067   656   693 I ActivityManager: Start proc 1985:com.android.traceur/u0a131 for broadcast {com.android.traceur/com.android.traceur.Receiver}
+12-13 09:42:37.138   656   693 I ActivityManager: Start proc 2002:com.android.vending/u0a146 for service {com.android.vending/com.google.android.finsky.splitinstallservice.SplitInstallService}
+12-13 09:42:37.329   656   693 I ActivityManager: Start proc 2025:android.process.media/u0a101 for content provider {com.android.providers.downloads/com.android.providers.downloads.DownloadProvider}
+12-13 09:42:38.004   656   693 I ActivityManager: Start proc 2103:com.android.imsserviceentitlement/u0a136 for broadcast {com.android.imsserviceentitlement/com.android.imsserviceentitlement.ImsEntitlementReceiver}
+12-13 09:42:38.459   656   693 I ActivityManager: Start proc 2163:com.android.localtransport/1000 for service {com.android.localtransport/com.android.localtransport.LocalTransportService}
+12-13 09:42:38.963   656   693 I ActivityManager: Start proc 2275:com.google.android.onetimeinitializer/u0a135 for broadcast {com.google.android.onetimeinitializer/com.google.android.onetimeinitializer.OneTimeInitializerReceiver}
+12-13 09:42:39.169   656   693 I ActivityManager: Start proc 2322:com.google.android.tts/u0a152 for service {com.google.android.tts/com.google.android.apps.speech.tts.googletts.service.GoogleTtsService}
+12-13 09:42:39.421   656   693 I ActivityManager: Start proc 2352:com.android.camera2/u0a151 for broadcast {com.android.camera2/com.android.camera.SetActivitiesCameraReceiver}
+12-13 09:42:39.650   656   693 I ActivityManager: Start proc 2394:com.android.devicediagnostics/u0a106 for broadcast {com.android.devicediagnostics/com.android.devicediagnostics.BootCompleteReceiver}
+12-13 09:42:40.739   656   693 I ActivityManager: Start proc 2483:com.google.android.apps.wallpaper/u0a186 for content provider {com.google.android.apps.wallpaper/com.google.android.apps.wallpaper.provider.RecentWallpapersProvider}
+12-13 09:42:40.822   656   693 I ActivityManager: Start proc 2509:com.android.dynsystem/1000 for broadcast {com.android.dynsystem/com.android.dynsystem.BootCompletedReceiver}
+12-13 09:42:41.204   656   693 I ActivityManager: Start proc 2533:com.android.dynsystem:dynsystem/1000 for service {com.android.dynsystem/com.android.dynsystem.DynamicSystemInstallationService}
+12-13 09:42:41.228   656   693 I ActivityManager: Start proc 2534:com.android.managedprovisioning/u0a108 for broadcast {com.android.managedprovisioning/com.android.managedprovisioning.BootReminder}
+12-13 09:42:41.727   656   693 I ActivityManager: Start proc 2600:com.google.android.gms.unstable/u0a144 for service {com.google.android.gms/com.google.android.gms.droidguard.DroidGuardService}
+12-13 09:42:41.913   656   693 I ActivityManager: Start proc 2612:com.android.providers.calendar/u0a97 for broadcast {com.android.providers.calendar/com.android.providers.calendar.CalendarReceiver}
+12-13 09:42:42.199   656   693 I ActivityManager: Start proc 2663:com.android.shell/2000 for broadcast {com.android.shell/com.android.shell.HeapDumpReceiver}
+12-13 09:42:42.356   656  2062 I ActivityManager: Process com.android.traceur (pid 1985) has died: cch+55 CEM 
+12-13 09:42:42.405   656  2062 I ActivityManager: Process com.google.android.cellbroadcastreceiver (pid 1300) has died: cch+55 CEM 
+12-13 09:42:42.510   656   693 I ActivityManager: Start proc 2695:com.google.android.apps.safetyhub/u0a143 for broadcast {com.google.android.apps.safetyhub/com.google.android.apps.safetyhub.startup.StartupBroadcastReceiver_Receiver}
+12-13 09:42:43.094   656   693 I ActivityManager: Start proc 2776:com.google.android.configupdater/u0a132 for broadcast {com.google.android.configupdater/com.google.android.configupdater.MainReceiver}
+12-13 09:42:43.153   656   693 I ActivityManager: Start proc 2789:com.google.android.rkpdapp/u0a208 for service {com.google.android.rkpdapp/com.android.rkpdapp.service.RemoteProvisioningService}
+12-13 09:42:43.268   656   693 I ActivityManager: Start proc 2804:com.google.android.federatedcompute/u0a213 for broadcast {com.google.android.federatedcompute/com.android.federatedcompute.services.FederatedComputeBroadcastReceiver}
+12-13 09:42:43.531   656   693 I ActivityManager: Start proc 2834:com.google.android.healthconnect.controller/u0a205 for broadcast {com.google.android.healthconnect.controller/com.android.healthconnect.controller.safetycenter.SafetySourceBroadcastReceiver}
+12-13 09:42:43.905   656   693 I ActivityManager: Start proc 2868:com.google.android.ondevicepersonalization.services/u0a212 for broadcast {com.google.android.ondevicepersonalization.services/com.android.ondevicepersonalization.services.OnDevicePersonalizationBroadcastReceiver}
+12-13 09:42:44.135   656   693 I ActivityManager: Start proc 2897:com.google.android.packageinstaller/u0a103 for broadcast {com.google.android.packageinstaller/com.android.packageinstaller.common.TemporaryFileManager}
+12-13 09:42:44.179   656   693 I ActivityManager: Start proc 2910:com.google.android.partnersetup/u0a140 for broadcast {com.google.android.partnersetup/com.google.android.partnersetup.BootReceiver}
+12-13 09:42:44.269   656   693 I ActivityManager: Start proc 2926:com.google.android.projection.gearhead:car/u0a134 for broadcast {com.google.android.projection.gearhead/com.google.android.apps.auto.carservice.gmscorecompatstub.StubComponentInitReceiver}
+12-13 09:42:44.553   656   693 I ActivityManager: Start proc 2947:com.google.android.settings.intelligence/u0a145 for broadcast {com.google.android.settings.intelligence/androidx.work.impl.background.systemalarm.RescheduleReceiver}
+12-13 09:42:44.664   656   693 I ActivityManager: Start proc 2974:com.google.android.photopicker/u0a195 for broadcast {com.google.android.photopicker/com.android.photopicker.PhotopickerDeviceConfigReceiver}
+12-13 09:42:44.770   656   693 I ActivityManager: Start proc 3009:com.android.externalstorage/u0a102 for broadcast {com.android.externalstorage/com.android.externalstorage.MountReceiver}
+12-13 09:42:44.874   656   972 I ActivityManager: Start proc 3028:com.android.vending:background/u0a146 for broadcast {com.android.vending/com.google.android.finsky.packagemonitor.backgroundimpl.BackgroundPackageMonitorReceiverImpl$RegisteredReceiver}
+12-13 09:42:45.030   656   693 I ActivityManager: Start proc 3084:com.android.chrome/u0a150 for broadcast {com.android.chrome/com.google.android.apps.chrome.rlz.RevenueStatsConfigurationUpdateReceiver}
+12-13 09:42:46.201   656   693 I ActivityManager: Start proc 3179:com.android.traceur/u0a131 for content provider {com.android.traceur/com.android.traceur.SearchProvider}
+12-13 09:42:46.205   656   693 I ActivityManager: Start proc 3184:com.google.android.accessibility.switchaccess/u0a168 for content provider {com.google.android.accessibility.switchaccess/com.google.android.accessibility.switchaccess.systemsettings.search.SwitchAccessSearchIndexablesProvider}
+12-13 09:42:46.239   656   693 I ActivityManager: Start proc 3194:com.google.android.cellbroadcastreceiver/u0a207 for content provider {com.google.android.cellbroadcastreceiver/com.android.cellbroadcastreceiver.CellBroadcastSearchIndexableProvider}
+12-13 09:42:46.287   656   693 I ActivityManager: Start proc 3240:com.google.android.gms.ui/u0a144 for content provider {com.google.android.gms/com.google.android.gms.accountsettings.content.SettingsSearchContentProvider}
+12-13 09:42:46.301   656   693 I ActivityManager: Start proc 3258:com.google.android.marvin.talkback/u0a173 for content provider {com.google.android.marvin.talkback/com.google.android.accessibility.talkback.preference.search.TalkBackSearchIndexablesProvider}
+12-13 09:42:50.356   656  2060 I ActivityManager: Process com.google.android.gms (pid 1188) has died: fg  BFGS
+12-13 09:42:50.382   656   693 I ActivityManager: Start proc 3469:com.google.android.gms/u0a144 for service {com.google.android.gms/com.google.android.gms.chimera.PersistentBoundBrokerService}
+12-13 09:43:04.146   656   692 I ActivityManager: Force stopping com.minigolfguardians.game appid=10214 user=-1: deletePackageX
+12-13 09:43:04.239   656   719 I ActivityManager: Force stopping com.minigolfguardians.game appid=10214 user=0: pkg removed
+12-13 09:43:04.391   656   693 I ActivityManager: Start proc 3714:com.google.android.documentsui/u0a104 for broadcast {com.google.android.documentsui/com.android.documentsui.PackageReceiver}
+12-13 09:43:06.165   656   693 I ActivityManager: Start proc 3788:com.minigolfguardians.game/u0a215 for next-top-activity {com.minigolfguardians.game/com.puttparty.game.MainActivity}
+12-13 09:43:06.868   656   693 I ActivityManager: Start proc 3827:com.google.android.webview:webview_service/u0a167 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-13 09:43:06.944   656   693 I ActivityManager: Start proc 3840:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.minigolfguardians.game/org.chromium.content.app.SandboxedProcessService0:0}
+12-13 09:43:07.079   656   693 I ActivityManager: Start proc 3876:com.google.android.adservices.api/u0a200 for service {com.google.android.adservices.api/com.android.adservices.measurement.MeasurementService}
+12-13 09:43:07.113  3788  3788 D Capacitor: Starting BridgeActivity
+12-13 09:43:07.830  3840  3912 E chromium: [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-13 09:43:07.830  3840  3912 E chromium: [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-13 09:43:07.882  3840  3912 E chromium: [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-13 09:43:07.882  3840  3912 E chromium: [ERROR:tile_manager.cc(937)] WARNING: tile memory limits exceeded, some content may not draw
+12-13 09:44:19.042  3788  3891 E chromium: [ERROR:image_reader_gl_owner.cc(303)] number of concurrently acquired images has reached the limit
+12-13 09:44:41.315   656  2264 I ActivityManager: Process android.process.acore (pid 1358) has died: cch+5 CEM 

@@ -1,0 +1,19 @@
+09:42:14 aab: MiniGolfGuardians-1.1-26121301.aab
+09:42:18 universal apk: 270M
+09:42:18 avdmanager: /Users/mananshah/.local/android-sdk/cmdline-tools/latest/bin/avdmanager · image: system-images/android-36/google_apis_playstore/arm64-v8a
+mgg36.ini
+mggtest.avd
+mggtest.ini
+abi.type = arm64-v8a
+image.sysdir.1 = system-images/android-36/google_apis_playstore/arm64-v8a/
+09:42:30 adb state: device
+09:42:38 boot_completed=1
+Success
+09:43:05 packages: package:com.minigolfguardians.game 
+09:43:05 launcher activity: com.minigolfguardians.game/com.puttparty.game.MainActivity
+09:43:07 start: Starting: Intent { cmp=com.minigolfguardians.game/com.puttparty.game.MainActivity } Status: ok Activity: com.minigolfguardians.game/com.puttparty.game.MainActivity TotalTime: 1906 
+09:43:32 t=20s pid=3788
+09:44:00 t=45s pid=3788
+09:44:28 t=75s pid=3788
+09:44:49 alive=yes
+exit 0
