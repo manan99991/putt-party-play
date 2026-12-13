@@ -1,1 +1,3 @@
 passed: 0
+<unknown>:0: error: -[HandyToolsUITests.ResultPageTests testFlowResultPages5] : Failed to get matching snapshots: Error getting main window kAXErrorServerNotFound
+Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages5]' failed (1108.086 seconds).
