@@ -1,0 +1,102 @@
+# Mini Golf Guardians 1.1 → TestFlight, built on the owner's Mac mini (self-hosted runner tenzy-mac).
+# Same recipe as codemagic.yaml ios-testflight (Codemagic's free Mac minutes ran out 10 Dec): pack the LIVE site with
+# tools/app-ci/assemble.sh, sign with the App Store Connect API key (automatic signing), upload to TestFlight.
+# Push to branch mgg-release to start. The log is pushed to branch mgg-release-log (read it with git, no Actions API needed).
+name: MGG iOS release
+on:
+  push:
+    branches: [mgg-release]
+concurrency: { group: mgg-ios-release, cancel-in-progress: false }
+permissions: { contents: write }
+env:
+  SRC_REF: claude/sweet-cray-iz55jd
+  BUNDLE_ID: com.minigolfguardians.game
+  TEAM: 5622NBPJ9W
+  BUILD_FLAVOR: release
+  APP_SOURCE: full
+  ADS_PROVIDER: auto
+  ADS_TEST_MODE: auto
+  PERSONALIZED_ADS: "true"
+  LEVELPLAY: "1"
+  APP_WEBP: "1"
+  APP_GRIDZ: "1"
+  PP_PACKS: "1"
+jobs:
+  ios:
+    runs-on: [self-hosted, tenzy-mac]
+    timeout-minutes: 150
+    steps:
+      - name: Build, sign, upload (all output to the log)
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
+          SECRET_TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          IOS_DIST_P12_B64: ${{ secrets.IOS_DIST_P12_B64 }}
+          GH_TOKEN_RUN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          W="$HOME/.local/dl/mgg-rel"; LOG="$HOME/.local/dl/mgg-rel.log"; mkdir -p "$HOME/.local/dl"; rm -rf "$W"; mkdir -p "$W"
+          exec > >(tee "$LOG") 2>&1
+          step() { echo; echo "===== $(date '+%H:%M:%S') $*"; }
+          publish() {   # push the log to branch mgg-release-log
+            T=$(mktemp -d); trap 'rm -rf "$T"' RETURN
+            git -C "$T" init -q -b mgg-release-log && cp "$LOG" "$T/ios.log" && cp "$W"/*.txt "$T/" 2>/dev/null
+            git -C "$T" -c user.name=mgg-bot -c user.email=bot@example.com add -A && git -C "$T" -c user.name=mgg-bot -c user.email=bot@example.com commit -qm "log $(date -u +%FT%TZ) $1"
+            git -C "$T" push -q -f "https://x-access-token:${GH_TOKEN_RUN}@github.com/${GITHUB_REPOSITORY}.git" mgg-release-log
+          }
+          fail() { echo "RESULT: FAILED — $*"; echo "FAILED: $*" > "$W/result.txt"; publish fail; exit 1; }
+          export PATH="$HOME/.local/pyenv/bin:$HOME/.local/node-v22.12.0-darwin-arm64/bin:$HOME/.local/bin:/usr/local/bin:/opt/homebrew/bin:$PATH"
+          export DEVELOPER_DIR="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
+          step "machine"; sw_vers; xcodebuild -version; node -v; df -h ~ | tail -1
+          FREE=$(df -g ~ | tail -1 | awk '{print $4}'); [ "$FREE" -ge 25 ] || fail "only ${FREE} GB free on the Mac"
+          [ "$SECRET_TEAM" = "$TEAM" ] && echo "signing team matches the saved key's team: yes" || echo "signing team matches: NO (key team differs)"
+          step "source ($SRC_REF, app-shell parts only)"
+          TOK=$(gh auth token 2>/dev/null)
+          if [ -n "$TOK" ]; then
+            git clone -q --depth 1 --filter=blob:none --sparse -b "$SRC_REF" "https://x-access-token:${TOK}@github.com/manan99991/putt-party.git" "$W/src" || fail "clone of putt-party failed"
+          elif [ -d "$HOME/Documents/putt-party/repo/.git" ]; then
+            git -C "$HOME/Documents/putt-party/repo" fetch -q origin "$SRC_REF" && git clone -q --depth 1 --sparse --no-local -b "$SRC_REF" "file://$HOME/Documents/putt-party/repo" "$W/src" || fail "local clone failed"
+          else fail "no GitHub login (gh) and no local repo on the Mac"; fi
+          cd "$W/src" && git sparse-checkout set tools native-plugins ios android native-config public/live-config.json && git log -1 --format='source %h %ci %s' | tee "$W/source.txt"
+          npm pkg get version >/dev/null 2>&1; [ -f package.json ] || fail "package.json missing in the sparse checkout"
+          step "package the live game (assemble.sh ios, release flavour)"
+          bash tools/app-ci/assemble.sh ios || fail "assemble.sh ios"
+          step "App Store Connect key"
+          mkdir -p ~/.appstoreconnect/private_keys; KP="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          echo "$ASC_KEY_P8_B64" | base64 -d > "$KP" || fail "key decode"
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KP" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          step "distribution certificate into a temporary keychain"
+          KC="$W/sign.keychain-db"; security create-keychain -p mgg "$KC" && security set-keychain-settings -lut 7200 "$KC" && security unlock-keychain -p mgg "$KC"
+          echo "$IOS_DIST_P12_B64" | base64 -d > "$W/dist.p12" && security import "$W/dist.p12" -k "$KC" -P tenzyshared -T /usr/bin/codesign -T /usr/bin/security >/dev/null && security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k mgg "$KC" >/dev/null
+          OLDKC=$(security list-keychains -d user | tr -d '"' | xargs); security list-keychains -d user -s "$KC" $OLDKC
+          security find-identity -v -p codesigning "$KC" | tee "$W/identities.txt"
+          step "build number"
+          BN=$(date +%y%m%d%H%M); echo "build $BN" | tee "$W/build.txt"
+          cd ios/App && agvtool new-version -all "$BN" >/dev/null; cd ../..
+          step "Swift packages"
+          xcodebuild -resolvePackageDependencies -project ios/App/App.xcodeproj -scheme App 2>&1 | tail -15
+          step "archive"
+          xcodebuild archive -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath "$W/MGG.xcarchive" -derivedDataPath "$W/dd" DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic "${AUTH[@]}" > "$W/archive-full.log" 2>&1
+          RC=$?; grep -E "error:|warning: .*sign|ARCHIVE (SUCCEEDED|FAILED)|Signing Identity|Provisioning Profile" "$W/archive-full.log" | head -60; tail -5 "$W/archive-full.log"
+          [ $RC -eq 0 ] || fail "archive (exit $RC)"
+          step "export + upload to TestFlight"
+          cat > "$W/export.plist" <<PL
+          <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict><key>method</key><string>app-store-connect</string><key>destination</key><string>upload</string>
+          <key>teamID</key><string>$TEAM</string><key>signingStyle</key><string>automatic</string><key>uploadSymbols</key><true/>
+          <key>manageAppVersionAndBuildNumber</key><false/></dict></plist>
+          PL
+          xcodebuild -exportArchive -archivePath "$W/MGG.xcarchive" -exportOptionsPlist "$W/export.plist" -exportPath "$W/export" "${AUTH[@]}" > "$W/export-full.log" 2>&1
+          RC=$?; grep -E "error|Upload|EXPORT (SUCCEEDED|FAILED)|uploaded|Progress" "$W/export-full.log" | tail -40
+          [ $RC -eq 0 ] || fail "export/upload (exit $RC)"
+          echo "UPLOADED build $BN" > "$W/result.txt"; echo "RESULT: UPLOADED version 1.1 build $BN to TestFlight"
+          publish ok
+      - name: Clean up (always)
+        if: always()
+        run: |
+          KC="$HOME/.local/dl/mgg-rel/sign.keychain-db"; security delete-keychain "$KC" 2>/dev/null || true
+          rm -f "$HOME/.local/dl/mgg-rel/dist.p12" ~/.appstoreconnect/private_keys/AuthKey_*.p8 2>/dev/null || true
+          rm -rf "$HOME/.local/dl/mgg-rel/dd" "$HOME/.local/dl/mgg-rel/src/node_modules" 2>/dev/null || true
+          df -h ~ | tail -1
