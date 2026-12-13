@@ -1,40 +1,40 @@
-    t =   525.70s Checking existence of `"passport-score" Any`
-    t =   525.82s Checking existence of `"run-message" Any`
-    t =   527.93s Checking existence of `"Allow" Button`
-    t =   528.03s Checking existence of `"OK" Button`
-    t =   528.09s Checking existence of `"Allow Full Access" Button`
-    t =   528.15s Checking existence of `"Allow While Using App" Button`
-    t =   528.22s Checking existence of `"run-busy-note" Any`
-    t =   530.29s Checking existence of `"Allow" Button`
-    t =   530.34s Checking existence of `"OK" Button`
-    t =   530.39s Checking existence of `"Allow Full Access" Button`
-    t =   530.45s Checking existence of `"Allow While Using App" Button`
-    t =   530.48s Requesting snapshot of accessibility hierarchy for app with pid 11638
-    t =   531.02s Requesting snapshot of accessibility hierarchy for app with pid 11638
-    t =   531.09s Checking existence of `"run-busy-note" Any`
-    t =   531.14s Checking existence of `"run-result" Any`
-    t =   531.72s Checking existence of `"run-busy-note" Any`
-    t =   531.82s Requesting snapshot of accessibility hierarchy for app with pid 11638
-    t =   532.13s Requesting snapshot of accessibility hierarchy for app with pid 11638
-    t =   532.20s Swipe up Target Application 'com.tenzy.toolkit'
-    t =   532.20s     Wait for com.tenzy.toolkit to idle
-    t =   532.20s     Find the Target Application 'com.tenzy.toolkit'
-    t =   532.25s     Check for interrupting elements affecting "Tenzy" Application
-    t =   532.31s     Synthesize event
-    t =   532.76s     Wait for com.tenzy.toolkit to idle
-    t =   533.60s Swipe up Target Application 'com.tenzy.toolkit'
-    t =   533.60s     Wait for com.tenzy.toolkit to idle
-    t =   533.61s     Find the Target Application 'com.tenzy.toolkit'
-    t =   533.67s     Check for interrupting elements affecting "Tenzy" Application
-    t =   533.73s     Synthesize event
-    t =   534.17s     Wait for com.tenzy.toolkit to idle
-    t =   534.66s Requesting snapshot of accessibility hierarchy for app with pid 11638
-    t =   534.98s Requesting snapshot of accessibility hierarchy for app with pid 11638
-    t =   535.08s Checking existence of `"run-result" Any`
-REALINPUT video-fast: result (run-result)
-    t =   535.19s Terminate com.tenzy.toolkit:11638
-    t =   536.24s Open com.tenzy.toolkit
-    t =   536.24s     Launch com.tenzy.toolkit
-2026-12-13 02:21:52.606 xcodebuild[2802:14981] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-13 02:21:52.606 xcodebuild[2802:14981] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   537.87s         Setting up automation session
+2026-12-13 02:31:42.976 xcodebuild[2802:14981] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 02:31:42.976 xcodebuild[2802:14981] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =  1127.53s         Setting up automation session
+    t =  1134.57s         Wait for com.tenzy.toolkit to idle
+    t =  1139.14s Wait for com.tenzy.toolkit to become Running Foreground
+    t =  1141.16s Checking existence of `"Allow" Button`
+    t =  1141.21s Checking existence of `"OK" Button`
+    t =  1141.24s Checking existence of `"Allow Full Access" Button`
+    t =  1141.28s Checking existence of `"Allow While Using App" Button`
+    t =  1141.32s Requesting snapshot of accessibility hierarchy for app with pid 30192
+    t =  1142.04s Requesting snapshot of accessibility hierarchy for app with pid 30192
+    t =  1142.09s Checking existence of `"run-busy-note" Any`
+    t =  1142.15s Checking existence of `"run-result" Any`
+    t =  1142.19s Checking existence of `"run-steplog" Any`
+    t =  1142.23s Checking existence of `"run-busy-note" Any`
+    t =  1142.26s Requesting snapshot of accessibility hierarchy for app with pid 30192
+    t =  1142.46s Requesting snapshot of accessibility hierarchy for app with pid 30192
+    t =  1142.50s Swipe up Target Application 'com.tenzy.toolkit'
+    t =  1142.50s     Wait for com.tenzy.toolkit to idle
+    t =  1142.50s     Find the Target Application 'com.tenzy.toolkit'
+    t =  1142.57s     Check for interrupting elements affecting "Tenzy" Application
+    t =  1142.60s     Synthesize event
+    t =  1143.04s     Wait for com.tenzy.toolkit to idle
+    t =  1143.51s Swipe up Target Application 'com.tenzy.toolkit'
+    t =  1143.51s     Wait for com.tenzy.toolkit to idle
+    t =  1143.52s     Find the Target Application 'com.tenzy.toolkit'
+    t =  1143.59s     Check for interrupting elements affecting "Tenzy" Application
+    t =  1143.64s     Synthesize event
+    t =  1144.09s     Wait for com.tenzy.toolkit to idle
+    t =  1144.58s Requesting snapshot of accessibility hierarchy for app with pid 30192
+    t =  1144.87s Requesting snapshot of accessibility hierarchy for app with pid 30192
+    t =  1144.92s Checking existence of `"run-result" Any`
+    t =  1144.96s Checking existence of `"run-steplog" Any`
+REALINPUT voice-spanish: result (run-steplog)
+    t =  1145.00s Terminate com.tenzy.toolkit:30192
+    t =  1146.10s Open com.tenzy.toolkit
+    t =  1146.10s     Launch com.tenzy.toolkit
+2026-12-13 02:32:02.427 xcodebuild[2802:14981] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 02:32:02.427 xcodebuild[2802:14981] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =  1146.86s         Setting up automation session
