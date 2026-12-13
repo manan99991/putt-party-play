@@ -1,40 +1,40 @@
-    t =   340.11s Checking existence of `Button (Element at index 0)`
-    t =   340.13s Find the Button (Element at index 0)
-    t =   340.22s Find the "BackButton" Button
-    t =   340.25s Get all elements bound by index for: Elements matching predicate '(label CONTAINS[c] "share" AND (NOT label CONTAINS[c] "shareable")) OR identifier CONTAINS[c] "share" OR label CONTAINS[c] "CSV" OR label CONTAINS[c] "Numbers" OR label CONTAINS[c] "Excel" OR label CONTAINS[c] "Export" OR label BEGINSWITH[c] "Send" OR identifier CONTAINS[c] "csv" OR identifier CONTAINS[c] "xlsx"'
-    t =   340.28s Swipe down Target Application 'com.tenzy.toolkit'
-    t =   340.28s     Wait for com.tenzy.toolkit to idle
-    t =   340.29s     Find the Target Application 'com.tenzy.toolkit'
-    t =   340.31s     Check for interrupting elements affecting "Tenzy" Application
-    t =   340.36s     Synthesize event
-    t =   340.80s     Wait for com.tenzy.toolkit to idle
-    t =   340.81s Swipe down Target Application 'com.tenzy.toolkit'
-    t =   340.81s     Wait for com.tenzy.toolkit to idle
-    t =   340.81s     Find the Target Application 'com.tenzy.toolkit'
-    t =   340.85s     Check for interrupting elements affecting "Tenzy" Application
-    t =   340.88s     Synthesize event
-    t =   341.33s     Wait for com.tenzy.toolkit to idle
-    t =   341.41s Swipe down Target Application 'com.tenzy.toolkit'
-    t =   341.41s     Wait for com.tenzy.toolkit to idle
-    t =   341.48s     Find the Target Application 'com.tenzy.toolkit'
-    t =   341.52s     Check for interrupting elements affecting "Tenzy" Application
-    t =   341.63s     Synthesize event
-    t =   342.06s     Wait for com.tenzy.toolkit to idle
-    t =   342.07s Swipe down Target Application 'com.tenzy.toolkit'
-    t =   342.07s     Wait for com.tenzy.toolkit to idle
-    t =   342.08s     Find the Target Application 'com.tenzy.toolkit'
-    t =   342.10s     Check for interrupting elements affecting "Tenzy" Application
-    t =   342.13s     Synthesize event
-    t =   342.55s     Wait for com.tenzy.toolkit to idle
-    t =   342.56s Swipe down Target Application 'com.tenzy.toolkit'
-    t =   342.56s     Wait for com.tenzy.toolkit to idle
-    t =   342.57s     Find the Target Application 'com.tenzy.toolkit'
-    t =   342.60s     Check for interrupting elements affecting "Tenzy" Application
-    t =   342.62s     Synthesize event
-    t =   343.06s     Wait for com.tenzy.toolkit to idle
-    t =   344.07s Get all elements bound by index for: Elements matching predicate '(label CONTAINS[c] "share" AND (NOT label CONTAINS[c] "shareable")) OR identifier CONTAINS[c] "share" OR label CONTAINS[c] "CSV" OR label CONTAINS[c] "Numbers" OR label CONTAINS[c] "Excel" OR label CONTAINS[c] "Export" OR label BEGINSWITH[c] "Send" OR identifier CONTAINS[c] "csv" OR identifier CONTAINS[c] "xlsx"'
-    t =   344.52s Checking existence of `"ActivityListView" Other`
-DIAG| comicstrip step 3 start: Share sheet in tree=false
-    t =   344.62s Swipe up Target Application 'com.tenzy.toolkit'
-    t =   344.62s     Wait for com.tenzy.toolkit to idle
-    t =   404.65s         App event loop idle notification not received, will attempt to continue.
+    t =  1222.56s     Check for interrupting elements affecting "Tenzy" Application
+    t =  1222.60s     Synthesize event
+    t =  1223.04s     Wait for com.tenzy.toolkit to idle
+    t =  1224.52s Find the Window (First Match)
+    t =  1224.54s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
+    t =  1224.60s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
+    t =  1224.62s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
+    t =  1224.65s Get all elements bound by index for: Descendants matching type Button
+    t =  1224.69s Checking existence of `Button (Element at index 0)`
+    t =  1224.72s Find the Button (Element at index 0)
+    t =  1224.76s Find the "BackButton" Button
+    t =  1224.79s Swipe up Target Application 'com.tenzy.toolkit'
+    t =  1224.79s     Wait for com.tenzy.toolkit to idle
+    t =  1224.79s     Find the Target Application 'com.tenzy.toolkit'
+    t =  1224.81s     Check for interrupting elements affecting "Tenzy" Application
+    t =  1224.83s     Synthesize event
+    t =  1225.27s     Wait for com.tenzy.toolkit to idle
+    t =  1226.76s Find the Window (First Match)
+    t =  1226.77s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
+    t =  1226.80s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
+    t =  1226.84s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
+    t =  1226.88s Get all elements bound by index for: Descendants matching type Button
+    t =  1226.90s Checking existence of `Button (Element at index 0)`
+    t =  1226.93s Find the Button (Element at index 0)
+    t =  1227.02s Find the "BackButton" Button
+    t =  1227.07s Swipe up Target Application 'com.tenzy.toolkit'
+    t =  1227.07s     Wait for com.tenzy.toolkit to idle
+    t =  1227.07s     Find the Target Application 'com.tenzy.toolkit'
+    t =  1227.10s     Check for interrupting elements affecting "Tenzy" Application
+    t =  1227.14s     Synthesize event
+    t =  1227.59s     Wait for com.tenzy.toolkit to idle
+    t =  1229.09s Find the Window (First Match)
+    t =  1229.12s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
+    t =  1229.16s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
+    t =  1229.20s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
+    t =  1229.24s Get all elements bound by index for: Descendants matching type Button
+    t =  1229.27s Checking existence of `Button (Element at index 0)`
+    t =  1229.30s Find the Button (Element at index 0)
+    t =  1229.38s Find the "BackButton" Button
+    t =  1229.43s Get all elements bound by index for: Elements matching predicate '(label CONTAINS[c] "share" AND (NOT label CONTAINS[c] "shareable")) OR identifier CONTAINS[c] "share" OR label CONTAINS[c] "CSV" OR label CONTAINS[c] "Numbers" OR label CONTAINS[c] "Excel" OR label CONTAINS[c] "Export" OR label BEGINSWITH[c] "Send" OR identifier CONTAINS[c] "csv" OR identifier CONTAINS[c] "xlsx"'
