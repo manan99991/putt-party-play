@@ -31,7 +31,7 @@ struct FileViewerView: View {
             ])
             Button { showPicker = true } label: {
                 Label(L(info == nil ? "Choose a file" : "Open a different file"), systemImage: "doc.badge.plus").frame(maxWidth: .infinity)
-            }.secondaryButton()
+            }.mainButton(info == nil)
 
             if info == nil && errorText == nil {
                 Text(L("Works offline and on files other apps choke on — if something can't preview, you still get its details and a way to share it, never a dead end."))
@@ -43,7 +43,7 @@ struct FileViewerView: View {
                 HStack(spacing: HandySpacing.s12) {
                     Image(systemName: info.kind.icon).font(.system(size: 22)).foregroundStyle(HandyColor.accent).frame(width: 30)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(info.name).font(HandyFont.bodyStrong).lineLimit(2)
+                        Text(info.name).font(HandyFont.bodyStrong).lineLimit(1).truncationMode(.middle)
                         Text("\(info.typeLabel) · \(info.size)").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                     }
                     Spacer()

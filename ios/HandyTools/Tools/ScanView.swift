@@ -104,7 +104,9 @@ struct ScanView: View {
             SmartPhotoButton(kind: .document, max: 40, picked: { imgs in let got = imgs.map { $0.resized(maxDimension: 2400) }; append(got); for i in max(0, pages.count - got.count)..<pages.count { pages[i].filter = .color } }) {
                 Label(L("Choose photos of pages"), systemImage: "photo.on.rectangle.angled").frame(maxWidth: .infinity)
             }.secondaryButton()
-            Button { showPDFImporter = true } label: { Label(L("Open a PDF (or several, to merge)"), systemImage: "doc.fill").frame(maxWidth: .infinity) }.secondaryButton()
+            Button { showPDFImporter = true } label: { Label(L("Open a PDF (or several, to merge)"), systemImage: "doc.fill").lineLimit(1).minimumScaleFactor(0.8).frame(maxWidth: .infinity) }.secondaryButton()
+            FileExampleCard(id: "scan-example", name: "Scan 14 Dec.pdf", pages: 3, size: "820 KB",
+                            rows: [(icon: "crop", title: "Clean up and flatten"), (icon: "signature", title: "Sign or fill it in"), (icon: "doc.text.magnifyingglass", title: "Export a searchable PDF")])
             Text(L("Auto-crop and flatten · enhance, grayscale or black-and-white · sign with a saved signature · type into form fields · copy the text · export a PDF you can search, under any size limit, or split."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }

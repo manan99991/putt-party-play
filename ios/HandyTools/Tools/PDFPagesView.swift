@@ -32,10 +32,8 @@ struct PDFPagesView: View {
                 ])
                 if thumbs.isEmpty { pickCard }
                 else if let url = resultURL { result(url) }
-                else { editor }
+                else { FileCard(name: fileName, bytes: sourceData?.count ?? 0, pages: thumbs.count, thumb: thumbs.first); editor }
             }
-            .padding(.horizontal, HandySpacing.gutter)
-            .padding(.vertical, HandySpacing.s12)
         }
         .fileImporter(isPresented: $showFiles, allowedContentTypes: [.pdf]) { res in
             if case .success(let url) = res { if adding { append(url) } else { load(url) } }
@@ -47,9 +45,16 @@ struct PDFPagesView: View {
 
     // MARK: - Pick
 
+    /// Before a PDF is picked (kind E): the pick card, then a dimmed example file and what this tool does with it.
     private var pickCard: some View {
+        VStack(spacing: HandySpacing.s12) {
+            pickCardBody
+            FileExampleCard(id: "pdfpages-example", rows: [(icon: "arrow.up.arrow.down", title: "Move pages around"), (icon: "rotate.right", title: "Turn a page"), (icon: "trash", title: "Take pages out")])
+        }
+    }
+
+    private var pickCardBody: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "rectangle.stack").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a PDF, then move, turn or remove its pages."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {

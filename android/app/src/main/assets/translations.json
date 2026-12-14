@@ -32918,5 +32918,355 @@
   "ja": "下から追加",
   "pt": "adicione uma abaixo",
   "zh": "在下方添加"
+ },
+ "Secret": {
+  "de": "Geheimnis",
+  "es": "Secreto",
+  "fr": "Secret",
+  "hi": "गुप्त",
+  "it": "Segreto",
+  "ja": "シークレット",
+  "pt": "Segredo",
+  "zh": "机密"
+ },
+ "Highlight lines": {
+  "de": "Zeilen markieren",
+  "es": "Resaltar líneas",
+  "fr": "Surligner des lignes",
+  "hi": "पंक्तियाँ हाइलाइट करें",
+  "it": "Evidenzia righe",
+  "ja": "行をハイライト",
+  "pt": "Realçar linhas",
+  "zh": "高亮文字行"
+ },
+ "Draw or write notes": {
+  "de": "Zeichnen oder Notizen schreiben",
+  "es": "Dibujar o escribir notas",
+  "fr": "Dessiner ou écrire des notes",
+  "hi": "ड्रॉ करें या नोट लिखें",
+  "it": "Disegna o scrivi note",
+  "ja": "描く・メモを書く",
+  "pt": "Desenhar ou escrever notas",
+  "zh": "画画或写笔记"
+ },
+ "Add a comment": {
+  "de": "Kommentar hinzufügen",
+  "es": "Añadir un comentario",
+  "fr": "Ajouter un commentaire",
+  "hi": "टिप्पणी जोड़ें",
+  "it": "Aggiungi un commento",
+  "ja": "コメントを追加",
+  "pt": "Adicionar um comentário",
+  "zh": "添加批注"
+ },
+ "Every page as a photo": {
+  "de": "Jede Seite als Foto",
+  "es": "Cada página como foto",
+  "fr": "Chaque page en photo",
+  "hi": "हर पेज एक फ़ोटो के रूप में",
+  "it": "Ogni pagina come foto",
+  "ja": "全ページを写真に",
+  "pt": "Cada página como foto",
+  "zh": "每页存为照片"
+ },
+ "Pull out the words": {
+  "de": "Den Text herausholen",
+  "es": "Sacar el texto",
+  "fr": "Extraire le texte",
+  "hi": "शब्द निकालें",
+  "it": "Estrai il testo",
+  "ja": "文字を取り出す",
+  "pt": "Extrair o texto",
+  "zh": "提取文字"
+ },
+ "Save to Photos or Files": {
+  "de": "In Fotos oder Dateien sichern",
+  "es": "Guardar en Fotos o Archivos",
+  "fr": "Enregistrer dans Photos ou Fichiers",
+  "hi": "Photos या Files में सेव करें",
+  "it": "Salva in Foto o File",
+  "ja": "写真またはファイルに保存",
+  "pt": "Guardar em Fotos ou Ficheiros",
+  "zh": "存到照片或文件"
+ },
+ "Type in every box": {
+  "de": "In jedes Feld tippen",
+  "es": "Escribir en cada casilla",
+  "fr": "Remplir chaque case",
+  "hi": "हर बॉक्स में टाइप करें",
+  "it": "Scrivi in ogni casella",
+  "ja": "すべての欄に入力",
+  "pt": "Escrever em cada caixa",
+  "zh": "填写每个方框"
+ },
+ "Tick the boxes": {
+  "de": "Kästchen ankreuzen",
+  "es": "Marcar las casillas",
+  "fr": "Cocher les cases",
+  "hi": "बॉक्स पर टिक करें",
+  "it": "Spunta le caselle",
+  "ja": "チェックボックスに印",
+  "pt": "Marcar as caixas",
+  "zh": "勾选复选框"
+ },
+ "Sign at the end": {
+  "de": "Am Ende unterschreiben",
+  "es": "Firmar al final",
+  "fr": "Signer à la fin",
+  "hi": "अंत में साइन करें",
+  "it": "Firma alla fine",
+  "ja": "最後に署名",
+  "pt": "Assinar no fim",
+  "zh": "最后签名"
+ },
+ "Move pages around": {
+  "de": "Seiten verschieben",
+  "es": "Mover páginas",
+  "fr": "Déplacer des pages",
+  "hi": "पेज आगे-पीछे करें",
+  "it": "Sposta le pagine",
+  "ja": "ページを並べ替え",
+  "pt": "Mover páginas",
+  "zh": "调整页面顺序"
+ },
+ "Turn a page": {
+  "de": "Eine Seite drehen",
+  "es": "Girar una página",
+  "fr": "Faire pivoter une page",
+  "hi": "पेज घुमाएँ",
+  "it": "Ruota una pagina",
+  "ja": "ページを回転",
+  "pt": "Rodar uma página",
+  "zh": "旋转页面"
+ },
+ "Take pages out": {
+  "de": "Seiten entfernen",
+  "es": "Quitar páginas",
+  "fr": "Retirer des pages",
+  "hi": "पेज हटाएँ",
+  "it": "Togli pagine",
+  "ja": "ページを削除",
+  "pt": "Retirar páginas",
+  "zh": "删除页面"
+ },
+ "Lock with a password": {
+  "de": "Mit Passwort sperren",
+  "es": "Bloquear con contraseña",
+  "fr": "Verrouiller par mot de passe",
+  "hi": "पासवर्ड से लॉक करें",
+  "it": "Blocca con una password",
+  "ja": "パスワードでロック",
+  "pt": "Bloquear com palavra-passe",
+  "zh": "用密码加锁"
+ },
+ "Block printing and copying": {
+  "de": "Drucken und Kopieren sperren",
+  "es": "Bloquear impresión y copia",
+  "fr": "Bloquer l'impression et la copie",
+  "hi": "प्रिंट और कॉपी रोकें",
+  "it": "Blocca stampa e copia",
+  "ja": "印刷とコピーを禁止",
+  "pt": "Bloquear impressão e cópia",
+  "zh": "禁止打印和复制"
+ },
+ "Black out names and numbers": {
+  "de": "Namen und Nummern schwärzen",
+  "es": "Tachar nombres y números",
+  "fr": "Masquer noms et numéros",
+  "hi": "नाम और नंबर काले करें",
+  "it": "Oscura nomi e numeri",
+  "ja": "名前と番号を黒塗り",
+  "pt": "Tapar nomes e números",
+  "zh": "涂黑姓名和号码"
+ },
+ "Find words to hide": {
+  "de": "Zu verbergende Wörter finden",
+  "es": "Buscar palabras que ocultar",
+  "fr": "Trouver les mots à cacher",
+  "hi": "छिपाने वाले शब्द खोजें",
+  "it": "Trova le parole da nascondere",
+  "ja": "隠す語を検索",
+  "pt": "Encontrar palavras a esconder",
+  "zh": "查找要隐藏的文字"
+ },
+ "Truly gone, not just covered": {
+  "de": "Wirklich weg, nicht nur verdeckt",
+  "es": "Borrado de verdad, no solo tapado",
+  "fr": "Vraiment effacé, pas juste caché",
+  "hi": "सच में हटा, सिर्फ़ ढका नहीं",
+  "it": "Cancellato davvero, non solo coperto",
+  "ja": "隠すだけでなく完全に消去",
+  "pt": "Apagado de verdade, não só tapado",
+  "zh": "真正删除，而非仅仅遮盖"
+ },
+ "Read every word on the scan": {
+  "de": "Jedes Wort auf dem Scan lesen",
+  "es": "Leer cada palabra del escaneo",
+  "fr": "Lire chaque mot du scan",
+  "hi": "स्कैन का हर शब्द पढ़ें",
+  "it": "Leggi ogni parola della scansione",
+  "ja": "スキャンの全文字を読み取る",
+  "pt": "Ler cada palavra do digitalizado",
+  "zh": "识别扫描件上的每个字"
+ },
+ "Search and copy the text": {
+  "de": "Text suchen und kopieren",
+  "es": "Buscar y copiar el texto",
+  "fr": "Rechercher et copier le texte",
+  "hi": "टेक्स्ट खोजें और कॉपी करें",
+  "it": "Cerca e copia il testo",
+  "ja": "文字を検索・コピー",
+  "pt": "Pesquisar e copiar o texto",
+  "zh": "搜索和复制文字"
+ },
+ "Same look as the original": {
+  "de": "Sieht aus wie das Original",
+  "es": "Igual que el original",
+  "fr": "Même aspect que l'original",
+  "hi": "मूल जैसा ही दिखे",
+  "it": "Stesso aspetto dell'originale",
+  "ja": "見た目は元のまま",
+  "pt": "Igual ao original",
+  "zh": "外观与原件相同"
+ },
+ "Clean up and flatten": {
+  "de": "Aufräumen und glätten",
+  "es": "Limpiar y enderezar",
+  "fr": "Nettoyer et aplatir",
+  "hi": "साफ़ और सीधा करें",
+  "it": "Pulisci e raddrizza",
+  "ja": "補正して平らに",
+  "pt": "Limpar e endireitar",
+  "zh": "清理并拉平"
+ },
+ "Export a searchable PDF": {
+  "de": "Durchsuchbares PDF exportieren",
+  "es": "Exportar un PDF con búsqueda",
+  "fr": "Exporter un PDF interrogeable",
+  "hi": "सर्च होने वाला PDF बनाएँ",
+  "it": "Esporta un PDF ricercabile",
+  "ja": "検索可能なPDFを書き出す",
+  "pt": "Exportar um PDF pesquisável",
+  "zh": "导出可搜索的 PDF"
+ },
+ "Sign with your finger": {
+  "de": "Mit dem Finger unterschreiben",
+  "es": "Firmar con el dedo",
+  "fr": "Signer avec le doigt",
+  "hi": "उंगली से साइन करें",
+  "it": "Firma con il dito",
+  "ja": "指で署名",
+  "pt": "Assinar com o dedo",
+  "zh": "用手指签名"
+ },
+ "Add the date and initials": {
+  "de": "Datum und Initialen hinzufügen",
+  "es": "Añadir fecha e iniciales",
+  "fr": "Ajouter la date et les initiales",
+  "hi": "तारीख़ और इनिशियल जोड़ें",
+  "it": "Aggiungi data e iniziali",
+  "ja": "日付とイニシャルを追加",
+  "pt": "Adicionar data e iniciais",
+  "zh": "添加日期和姓名缩写"
+ },
+ "Send it back signed": {
+  "de": "Unterschrieben zurückschicken",
+  "es": "Devolverlo firmado",
+  "fr": "Le renvoyer signé",
+  "hi": "साइन करके वापस भेजें",
+  "it": "Rimandalo firmato",
+  "ja": "署名して返送",
+  "pt": "Devolver assinado",
+  "zh": "签好后发回"
+ },
+ "Bank PIN and card codes": {
+  "de": "Bank-PIN und Kartencodes",
+  "es": "PIN del banco y códigos de tarjeta",
+  "fr": "Code bancaire et codes de carte",
+  "hi": "बैंक PIN और कार्ड कोड",
+  "it": "PIN della banca e codici delle carte",
+  "ja": "銀行の暗証番号とカードのコード",
+  "pt": "PIN do banco e códigos de cartão",
+  "zh": "银行 PIN 和卡片密码"
+ },
+ "Passport scan.pdf": {
+  "de": "Reisepass-Scan.pdf",
+  "es": "Escaneo del pasaporte.pdf",
+  "fr": "Scan du passeport.pdf",
+  "hi": "पासपोर्ट स्कैन.pdf",
+  "it": "Scansione passaporto.pdf",
+  "ja": "パスポートのスキャン.pdf",
+  "pt": "Digitalização do passaporte.pdf",
+  "zh": "护照扫描.pdf"
+ },
+ "12 private photos": {
+  "de": "12 private Fotos",
+  "es": "12 fotos privadas",
+  "fr": "12 photos privées",
+  "hi": "12 निजी फ़ोटो",
+  "it": "12 foto private",
+  "ja": "非公開の写真12枚",
+  "pt": "12 fotos privadas",
+  "zh": "12 张私密照片"
+ },
+ "38 photos, smaller for email": {
+  "de": "38 Fotos, kleiner für E-Mail",
+  "es": "38 fotos, más pequeñas para correo",
+  "fr": "38 photos, réduites pour l'e-mail",
+  "hi": "38 फ़ोटो, ईमेल के लिए छोटी",
+  "it": "38 foto, più piccole per l'email",
+  "ja": "写真38枚（メール用に縮小）",
+  "pt": "38 fotos, mais pequenas para e-mail",
+  "zh": "38 张照片，已为邮件缩小"
+ },
+ "2 PDFs, as they are": {
+  "de": "2 PDFs, unverändert",
+  "es": "2 PDF, tal cual",
+  "fr": "2 PDF, tels quels",
+  "hi": "2 PDF, जैसे हैं वैसे",
+  "it": "2 PDF, così come sono",
+  "ja": "PDF 2件（そのまま）",
+  "pt": "2 PDF, tal como estão",
+  "zh": "2 个 PDF，保持原样"
+ },
+ "Opens on any computer": {
+  "de": "Öffnet auf jedem Computer",
+  "es": "Se abre en cualquier ordenador",
+  "fr": "S'ouvre sur tout ordinateur",
+  "hi": "किसी भी कंप्यूटर पर खुलता है",
+  "it": "Si apre su qualsiasi computer",
+  "ja": "どのパソコンでも開ける",
+  "pt": "Abre em qualquer computador",
+  "zh": "任何电脑都能打开"
+ },
+ "Lease agreement.pdf": {
+  "de": "Mietvertrag.pdf",
+  "es": "Contrato de alquiler.pdf",
+  "fr": "Bail.pdf",
+  "hi": "लीज़ एग्रीमेंट.pdf",
+  "it": "Contratto di affitto.pdf",
+  "ja": "賃貸契約書.pdf",
+  "pt": "Contrato de arrendamento.pdf",
+  "zh": "租赁合同.pdf"
+ },
+ "Scan 14 Dec.pdf": {
+  "de": "Scan 14. Dez.pdf",
+  "es": "Escaneo 14 dic.pdf",
+  "fr": "Scan 14 déc.pdf",
+  "hi": "स्कैन 14 दिसं.pdf",
+  "it": "Scansione 14 dic.pdf",
+  "ja": "スキャン 12月14日.pdf",
+  "pt": "Digitalização 14 dez.pdf",
+  "zh": "扫描 12月14日.pdf"
+ },
+ "Trip photos.zip": {
+  "de": "Reisefotos.zip",
+  "es": "Fotos del viaje.zip",
+  "fr": "Photos du voyage.zip",
+  "hi": "ट्रिप फ़ोटो.zip",
+  "it": "Foto del viaggio.zip",
+  "ja": "旅行の写真.zip",
+  "pt": "Fotos da viagem.zip",
+  "zh": "旅行照片.zip"
  }
 }

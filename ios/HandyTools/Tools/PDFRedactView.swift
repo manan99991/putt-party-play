@@ -32,11 +32,10 @@ struct PDFRedactView: View {
                 } else if let out = result {
                     resultView(out)
                 } else {
+                    FileCard(name: fileName, bytes: sourceData?.count ?? 0, pages: pages.count, thumb: pages.first)
                     editor
                 }
             }
-            .padding(.horizontal, HandySpacing.gutter)
-            .padding(.vertical, HandySpacing.s12)
         }
         .fileImporter(isPresented: $showFiles, allowedContentTypes: [.pdf]) { res in
             if case .success(let url) = res { load(url) }
@@ -47,9 +46,16 @@ struct PDFRedactView: View {
 
     // MARK: - Pick
 
+    /// Before a PDF is picked (kind E): the pick card, then a dimmed example file and what this tool does with it.
     private var pickCard: some View {
+        VStack(spacing: HandySpacing.s12) {
+            pickCardBody
+            FileExampleCard(id: "pdfredact-example", rows: [(icon: "eye.slash.fill", title: "Black out names and numbers"), (icon: "magnifyingglass", title: "Find words to hide"), (icon: "checkmark.shield", title: "Truly gone, not just covered")])
+        }
+    }
+
+    private var pickCardBody: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "doc.text.magnifyingglass").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a PDF, then drag a box over anything you want gone."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {

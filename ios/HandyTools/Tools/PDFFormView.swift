@@ -29,10 +29,8 @@ struct PDFFormView: View {
                 if sourceData == nil { pickCard }
                 else if let url = resultURL { result(url) }
                 else if fields.isEmpty { noFields }
-                else { editor }
+                else { FileCard(name: fileName, bytes: sourceData?.count ?? 0, thumb: preview); editor }
             }
-            .padding(.horizontal, HandySpacing.gutter)
-            .padding(.vertical, HandySpacing.s12)
         }
         .fileImporter(isPresented: $showFiles, allowedContentTypes: [.pdf]) { res in
             if case .success(let url) = res { load(url) }
@@ -40,9 +38,16 @@ struct PDFFormView: View {
         .handoff("pdfform") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
     }
 
+    /// Before a PDF is picked (kind E): the pick card, then a dimmed example file and what this tool does with it.
     private var pickCard: some View {
+        VStack(spacing: HandySpacing.s12) {
+            pickCardBody
+            FileExampleCard(id: "pdfform-example", rows: [(icon: "character.cursor.ibeam", title: "Type in every box"), (icon: "checkmark.square", title: "Tick the boxes"), (icon: "signature", title: "Sign at the end")])
+        }
+    }
+
+    private var pickCardBody: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "list.bullet.rectangle.portrait").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a PDF form — an application, a tax or school form — and fill it in here."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {

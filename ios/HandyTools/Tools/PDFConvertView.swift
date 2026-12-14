@@ -42,11 +42,10 @@ struct PDFConvertView: View {
                 if pages.isEmpty {
                     pickCard
                 } else {
+                    FileCard(name: fileName, bytes: sourceData?.count ?? 0, pages: pages.count, thumb: pages.first)
                     editor
                 }
             }
-            .padding(.horizontal, HandySpacing.gutter)
-            .padding(.vertical, HandySpacing.s12)
         }
         .fileImporter(isPresented: $showFiles, allowedContentTypes: [.pdf]) { res in
             if case .success(let url) = res { load(url) }
@@ -58,9 +57,16 @@ struct PDFConvertView: View {
 
     // MARK: - Pick
 
+    /// Before a PDF is picked (kind E): the pick card, then a dimmed example file and what this tool does with it.
     private var pickCard: some View {
+        VStack(spacing: HandySpacing.s12) {
+            pickCardBody
+            FileExampleCard(id: "pdfconvert-example", rows: [(icon: "photo.on.rectangle", title: "Every page as a photo"), (icon: "text.alignleft", title: "Pull out the words"), (icon: "square.and.arrow.down", title: "Save to Photos or Files")])
+        }
+    }
+
+    private var pickCardBody: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "doc.on.doc").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a PDF, then turn it into images or text."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {

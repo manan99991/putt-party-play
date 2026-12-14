@@ -42,11 +42,10 @@ struct PDFAnnotateView: View {
                 } else if let out = result {
                     resultView(out)
                 } else {
+                    FileCard(name: fileName, bytes: sourceData?.count ?? 0, pages: pages.count, thumb: pages.first)
                     editor
                 }
             }
-            .padding(.horizontal, HandySpacing.gutter)
-            .padding(.vertical, HandySpacing.s12)
         }
         .fileImporter(isPresented: $showFiles, allowedContentTypes: [.pdf]) { res in
             if case .success(let url) = res { load(url) }
@@ -57,9 +56,16 @@ struct PDFAnnotateView: View {
 
     // MARK: - Pick
 
+    /// Before a PDF is picked (kind E): the pick card, then a dimmed example file and what this tool does with it.
     private var pickCard: some View {
+        VStack(spacing: HandySpacing.s12) {
+            pickCardBody
+            FileExampleCard(id: "pdfannotate-example", rows: [(icon: "highlighter", title: "Highlight lines"), (icon: "pencil.tip", title: "Draw or write notes"), (icon: "text.bubble", title: "Add a comment")])
+        }
+    }
+
+    private var pickCardBody: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "highlighter").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a PDF, then highlight lines or draw on the page."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {

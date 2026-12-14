@@ -26,10 +26,8 @@ struct PDFSearchableView: View {
             VStack(spacing: HandySpacing.s16) {
                 if sourceData == nil { pickCard }
                 else if let url = resultURL { result(url) }
-                else { editor }
+                else { FileCard(name: fileName, bytes: sourceData?.count ?? 0, thumb: preview); editor }
             }
-            .padding(.horizontal, HandySpacing.gutter)
-            .padding(.vertical, HandySpacing.s12)
         }
         .fileImporter(isPresented: $showFiles, allowedContentTypes: [.pdf]) { res in
             if case .success(let url) = res { load(url) }
@@ -38,9 +36,16 @@ struct PDFSearchableView: View {
         .handoff("pdfsearchable") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
     }
 
+    /// Before a PDF is picked (kind E): the pick card, then a dimmed example file and what this tool does with it.
     private var pickCard: some View {
+        VStack(spacing: HandySpacing.s12) {
+            pickCardBody
+            FileExampleCard(id: "pdfsearchable-example", rows: [(icon: "text.viewfinder", title: "Read every word on the scan"), (icon: "magnifyingglass", title: "Search and copy the text"), (icon: "doc.fill", title: "Same look as the original")])
+        }
+    }
+
+    private var pickCardBody: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "text.viewfinder").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a scanned PDF and Tenzy will read every page so you can search and copy its text."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {

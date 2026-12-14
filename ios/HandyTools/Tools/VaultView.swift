@@ -109,7 +109,16 @@ struct VaultView: View {
             if let kind = adding { composer(kind) }
             travelPack
 
-            if vault.items.isEmpty { EmptyState(icon: "lock.open.fill", line: "Nothing here yet", sub: "Add a note, a secret, a photo straight from the camera, or a document.") }
+            if vault.items.isEmpty {
+                // Kind E: a dimmed example of a filled vault instead of a big empty picture.
+                ExampleCard(id: "vault-example") {
+                    ExampleRow(icon: "key.fill", tint: HandyColor.accent, label: "Bank PIN and card codes", value: L("Secret"))
+                    ExampleRow(icon: "doc.fill", tint: HandyColor.accent, label: "Passport scan.pdf", value: "1.2 MB")
+                    ExampleRow(icon: "photo.fill", tint: HandyColor.accent, label: "12 private photos", value: "34 MB")
+                    Text(L("Nothing here yet") + " — " + L("Add a note, a secret, a photo straight from the camera, or a document."))
+                        .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                }
+            }
             ForEach(vault.items) { item in row(item) }
 
             HStack {

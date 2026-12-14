@@ -43,10 +43,8 @@ struct PDFProtectView: View {
             VStack(spacing: HandySpacing.s16) {
                 if sourceData == nil { pickCard }
                 else if let url = resultURL { result(url) }
-                else { editor }
+                else { FileCard(name: fileName, bytes: sourceData?.count ?? 0, thumb: preview); editor }
             }
-            .padding(.horizontal, HandySpacing.gutter)
-            .padding(.vertical, HandySpacing.s12)
         }
         .fileImporter(isPresented: $showFiles, allowedContentTypes: [.pdf]) { res in
             if case .success(let url) = res { load(url) }
@@ -60,9 +58,16 @@ struct PDFProtectView: View {
 
     // MARK: - Pick
 
+    /// Before a PDF is picked (kind E): the pick card, then a dimmed example file and what this tool does with it.
     private var pickCard: some View {
+        VStack(spacing: HandySpacing.s12) {
+            pickCardBody
+            FileExampleCard(id: "pdfprotect-example", rows: [(icon: "lock.fill", title: "Lock with a password"), (icon: "drop.fill", title: "Watermark every page"), (icon: "printer.dotmatrix", title: "Block printing and copying")])
+        }
+    }
+
+    private var pickCardBody: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "lock.doc").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a PDF to watermark, lock with a password, block printing and copying — all at once — or unlock."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {

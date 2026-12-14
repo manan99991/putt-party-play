@@ -33,8 +33,6 @@ struct ZipMakerView: View {
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
                 if let url = resultURL { result(url) } else { editor }
             }
-            .padding(.horizontal, HandySpacing.gutter)
-            .padding(.vertical, HandySpacing.s12)
         }
         .fileImporter(isPresented: $showFiles, allowedContentTypes: [.item], allowsMultipleSelection: true) { res in
             if case .success(let urls) = res { addFiles(urls) }
@@ -52,12 +50,16 @@ struct ZipMakerView: View {
             HStack(spacing: HandySpacing.s8) {
                 Button { showFiles = true } label: {
                     Label(L("Add files"), systemImage: "folder").frame(maxWidth: .infinity)
-                }.secondaryButton()
+                }.mainButton(entries.isEmpty)
                 PhotosPicker(selection: $photoPicks, maxSelectionCount: 100, matching: .any(of: [.images, .videos])) {
                     Label(L("Add photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity)
                 }.secondaryButton()
             }
             if loadingPhotos { ToolProgressBar(label: "Adding photos…", showsTime: false) }
+            if entries.isEmpty && !loadingPhotos {
+                FileExampleCard(id: "zipmaker-example", name: "Trip photos.zip", pages: nil, size: "24 MB", type: "ZIP",
+                                rows: [(icon: "photo.stack", title: "38 photos, smaller for email"), (icon: "doc.fill", title: "2 PDFs, as they are"), (icon: "envelope", title: "Opens on any computer")])
+            }
             ForEach($entries) { $e in
                 HStack(spacing: HandySpacing.s8) {
                     Image(systemName: icon(for: e.name)).foregroundStyle(HandyColor.accent).frame(width: 22)
