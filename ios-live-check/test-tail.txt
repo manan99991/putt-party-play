@@ -1,40 +1,40 @@
-RENDER|carousel|15.5 s of video in 15.8 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' passed (20.238 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' started.
-2026-12-14 17:35:51.258845+0000 HandyTools[33649:109817] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 17:35:51.263380+0000 HandyTools[33649:109817] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|cube|16.3 s of video in 34.1 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' passed (37.351 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' started.
-2026-12-14 17:36:28.177050+0000 HandyTools[33649:121906] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 17:36:28.180030+0000 HandyTools[33649:121906] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|doors|11.2 s of video in 14.3 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' passed (17.185 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' started.
-2026-12-14 17:36:53.380749+0000 HandyTools[33649:121907] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 17:36:53.384530+0000 HandyTools[33649:121907] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|filmStrip|12.0 s of video in 25.6 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' passed (36.488 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFlipbookIsARealStackOfPagesTurning]' started.
-2026-12-14 17:37:24.028695+0000 HandyTools[33649:121907] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 17:37:24.034395+0000 HandyTools[33649:121907] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|flipbook|6.8 s of video in 14.9 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheFlipbookIsARealStackOfPagesTurning]' passed (19.891 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFoldIsARealAccordion]' started.
-2026-12-14 17:37:42.695957+0000 HandyTools[33649:95357] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 17:37:42.698885+0000 HandyTools[33649:95357] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|fold|10.6 s of video in 16.0 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheFoldIsARealAccordion]' passed (19.719 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testThePageTurnIsARealAlbum]' started.
-2026-12-14 17:38:01.952388+0000 HandyTools[33649:109817] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 17:38:01.954167+0000 HandyTools[33649:109817] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|pageTurn|14.2 s of video in 23.9 s
-Test Case '-[HandyToolsTests.Animate3DTests testThePageTurnIsARealAlbum]' passed (27.191 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testThePolaroidsDropOntoARealTable]' started.
-2026-12-14 17:38:35.643768+0000 HandyTools[33649:121907] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 17:38:35.645915+0000 HandyTools[33649:121907] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|polaroid|12.0 s of video in 19.0 s
-Test Case '-[HandyToolsTests.Animate3DTests testThePolaroidsDropOntoARealTable]' passed (28.832 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheShatterBreaksIntoRealShards]' started.
-2026-12-14 17:38:56.843238+0000 HandyTools[33649:109817] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 17:38:56.846788+0000 HandyTools[33649:109817] [] (Fig) signalled err=-12900 at <>:2705
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ContactPlans.swift:38:48: warning: 'MKPlacemark' was deprecated in iOS 26.0: Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems [#DeprecatedDeclaration]
+36 |         let req = MKDirections.Request()
+37 |         req.source = MKMapItem(placemark: MKPlacemark(coordinate: here.coordinate))
+38 |         req.destination = MKMapItem(placemark: MKPlacemark(coordinate: dest.coordinate))
+   |                                                `- warning: 'MKPlacemark' was deprecated in iOS 26.0: Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems [#DeprecatedDeclaration]
+39 |         req.transportType = .automobile
+40 |         guard let eta = try? await MKDirections(request: req).calculateETA() else { return nil }
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ContactsBackup.swift:140:13: warning: capture of 'center' with non-Sendable type 'UNUserNotificationCenter' in a '@Sendable' closure [#SendableClosureCaptures]
+138 |         center.requestAuthorization(options: [.alert, .sound]) { granted, _ in
+139 |             guard granted else { return }
+140 |             center.removePendingNotificationRequests(withIdentifiers: ["contacts-backup"])
+    |             `- warning: capture of 'center' with non-Sendable type 'UNUserNotificationCenter' in a '@Sendable' closure [#SendableClosureCaptures]
+141 |             let c = UNMutableNotificationContent()
+142 |             c.title = "Back up your contacts"; c.userInfo = ["open": "contacts"]
+
+/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/UserNotifications.framework/Headers/UNUserNotificationCenter.h:39:12: note: class 'UNUserNotificationCenter' does not conform to the 'Sendable' protocol
+ 37 | 
+ 38 | API_AVAILABLE(macos(10.14), ios(10.0), watchos(3.0), tvos(10.0))
+ 39 | @interface UNUserNotificationCenter : NSObject
+    |            `- note: class 'UNUserNotificationCenter' does not conform to the 'Sendable' protocol
+ 40 | 
+ 41 | // The delegate can only be set from an application
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ContactsBackup.swift:3:1: warning: add '@preconcurrency' to suppress 'Sendable'-related warnings from module 'UserNotifications' [#AddPreconcurrencyImport]
+  1 | import Foundation
+  2 | import SwiftUI
+  3 | import UserNotifications
+    | `- warning: add '@preconcurrency' to suppress 'Sendable'-related warnings from module 'UserNotifications' [#AddPreconcurrencyImport]
+  4 | 
+  5 | /// How often contacts are backed up automatically.
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ContactsEngine.swift:72:47: warning: left side of nil coalescing operator '??' has non-optional type 'String', so the right side is never used
+ 70 |             let name = CNContactFormatter.string(from: c, style: .fullName) ?? c.organizationName
+ 71 |             recs.append(ContactRec(id: c.identifier,
+ 72 |                                    name: name ?? "",
+    |                                               `- warning: left side of nil coalescing operator '??' has non-optional type 'String', so the right side is never used
+ 73 |                                    numbers: c.phoneNumbers.map { $0.value.stringValue },
+ 74 |                                    emails: c.emailAddresses.map { $0.value as String }))
+
