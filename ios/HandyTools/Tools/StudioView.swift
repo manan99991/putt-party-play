@@ -73,6 +73,7 @@ struct StudioView: View {
                         Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity)
                     }.secondaryButton()
                 }
+                PhotoExampleCard(id: "studio-example", tiles: 2, caption: "Before · After", looks: ["Profile picture", "Fix a dark or dull photo", "Cut out the subject", "Passport or ID photo"])
             }
             if let original {
                 if let job {

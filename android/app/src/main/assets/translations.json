@@ -33498,5 +33498,85 @@
   "ja": "休暇の動画 · 0:48",
   "pt": "Clip das férias · 0:48",
   "zh": "假期视频 · 0:48"
+ },
+ "Tap each face to pick its emoji": {
+  "de": "Tippe auf jedes Gesicht, um sein Emoji zu wählen",
+  "es": "Toca cada cara para elegir su emoji",
+  "fr": "Touchez chaque visage pour choisir son emoji",
+  "hi": "हर चेहरे पर टैप करके उसका इमोजी चुनें",
+  "it": "Tocca ogni volto per scegliere la sua emoji",
+  "ja": "顔をタップして絵文字を選ぶ",
+  "pt": "Toque em cada rosto para escolher o emoji",
+  "zh": "点按每张脸选择表情"
+ },
+ "3 screenshots → 1 tall image": {
+  "de": "3 Screenshots → 1 langes Bild",
+  "es": "3 capturas → 1 imagen larga",
+  "fr": "3 captures → 1 image longue",
+  "hi": "3 स्क्रीनशॉट → 1 लंबी इमेज",
+  "it": "3 screenshot → 1 immagine lunga",
+  "ja": "スクショ3枚 → 縦長の1枚",
+  "pt": "3 capturas → 1 imagem longa",
+  "zh": "3 张截图 → 1 张长图"
+ },
+ "Joined where they overlap": {
+  "de": "Dort verbunden, wo sie sich überlappen",
+  "es": "Unidas donde se solapan",
+  "fr": "Raccordées là où elles se chevauchent",
+  "hi": "जहाँ ओवरलैप हैं वहाँ जोड़ा",
+  "it": "Unite dove si sovrappongono",
+  "ja": "重なる部分でつなぐ",
+  "pt": "Unidas onde se sobrepõem",
+  "zh": "在重叠处拼接"
+ },
+ "Summer 2026": {
+  "de": "Sommer 2026",
+  "es": "Verano 2026",
+  "fr": "Été 2026",
+  "hi": "गर्मी 2026",
+  "it": "Estate 2026",
+  "ja": "2026年 夏",
+  "pt": "Verão 2026",
+  "zh": "2026 夏天"
+ },
+ "“Who ate my fries?!”": {
+  "de": "„Wer hat meine Pommes gegessen?!“",
+  "es": "«¡¿Quién se comió mis patatas?!»",
+  "fr": "« Qui a mangé mes frites ?! »",
+  "hi": "“मेरे फ़्राइज़ किसने खाए?!”",
+  "it": "«Chi ha mangiato le mie patatine?!»",
+  "ja": "「僕のポテト食べたの誰？！」",
+  "pt": "«Quem comeu as minhas batatas?!»",
+  "zh": "“谁吃了我的薯条？！”"
+ },
+ "“Me after one gym visit”": {
+  "de": "„Ich nach einem Mal Fitnessstudio“",
+  "es": "«Yo después de ir una vez al gimnasio»",
+  "fr": "« Moi après une séance de sport »",
+  "hi": "“एक बार जिम जाने के बाद मैं”",
+  "it": "«Io dopo una volta in palestra»",
+  "ja": "「ジムに1回行った後の私」",
+  "pt": "«Eu depois de ir uma vez ao ginásio»",
+  "zh": "“去了一次健身房后的我”"
+ },
+ "Before · After": {
+  "de": "Vorher · Nachher",
+  "es": "Antes · Después",
+  "fr": "Avant · Après",
+  "hi": "पहले · बाद में",
+  "it": "Prima · Dopo",
+  "ja": "ビフォー · アフター",
+  "pt": "Antes · Depois",
+  "zh": "之前 · 之后"
+ },
+ "“Yep. That's me.”": {
+  "de": "„Jep. Das bin ich.“",
+  "es": "«Sí. Ese soy yo.»",
+  "fr": "« Ouais. C'est moi. »",
+  "hi": "“हाँ. वो मैं हूँ.”",
+  "it": "«Già. Sono io.»",
+  "ja": "「そう、これが僕。」",
+  "pt": "«Pois. Sou eu.»",
+  "zh": "“没错，那就是我。”"
  }
 }

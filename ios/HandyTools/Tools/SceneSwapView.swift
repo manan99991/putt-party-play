@@ -88,8 +88,6 @@ struct SceneSwapView: View {
                 if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
                 if let r = result { resultCard(r) }
             }
-            .padding(.horizontal, HandySpacing.gutter)
-            .padding(.vertical, HandySpacing.s12)
         }
         .onAppear { notReady = supportsPlayground ? nil : "This needs Apple Intelligence on an iPhone 15 Pro or newer." }
         // 5 Dec: Apple switched off ImageCreator (drawing without the sheet) in iOS 27 — it's why this page said

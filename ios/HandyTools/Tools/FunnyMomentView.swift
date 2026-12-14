@@ -43,6 +43,9 @@ struct FunnyMomentView: View {
                     if let f = loading { ToolProgressBar(value: f, label: "Getting it ready…") }
                 }
                 .cardStyle(padding: HandySpacing.s16)
+                if loading == nil {
+                    PhotoExampleCard(id: "funny-example", tiles: 1, caption: "“Yep. That's me.”", looks: ["Record scratch", "Dramatic zoom", "Awkward silence", "Air horns"])
+                }
             } else if let result {
                 VideoPlayer(player: player).aspectRatio(9.0 / 16.0, contentMode: .fit).frame(maxHeight: 460).frame(maxWidth: .infinity)
                     .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous)).accessibilityIdentifier("funny-result")

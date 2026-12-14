@@ -31,10 +31,11 @@ struct CollageView: View {
     var body: some View {
         ToolPage(title: "Collage", subtitle: "Photos into one designed picture — sized for Stories, posts or wide.", working: working) {
             VStack(alignment: .leading, spacing: HandySpacing.s16) {
-                if photos.isEmpty { pickCard } else { editor }
+                if photos.isEmpty {
+                    pickCard
+                    if !loading { PhotoExampleCard(id: "collage-example", tiles: 4, caption: "Summer 2026", looks: ["Grid", "Hero", "Side hero", "Mosaic"]) }
+                } else { editor }
             }
-            .padding(.horizontal, HandySpacing.gutter)
-            .padding(.vertical, HandySpacing.s12)
         }
         .onChange(of: picks) { _, items in load(items) }
         // Whenever the photos change, find their faces (off the main thread), then redraw with every face in frame.
@@ -52,7 +53,6 @@ struct CollageView: View {
 
     private var pickCard: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "square.grid.3x3.square").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Pick 2 to 12 photos — Grid, Hero, Mosaic or a photo strip, ready for Stories or a post."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             SmartPhotoButton(kind: .photo, max: 12, picked: { imgs in let p = imgs.prefix(12).map { $0.resized(maxDimension: 1600).normalizedUp() }; photos = p; layout = p.count >= 5 ? .mosaic : (p.count == 3 ? .hero : .grid); refresh() }) {
@@ -78,8 +78,8 @@ struct CollageView: View {
             // Tap a photo to put it first (the big one in Hero layouts); hold it to take it out.
             if photos.count > 1 {
                 Text(L("Tap a photo to make it the big one · hold to remove")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: HandySpacing.s8) {
+                // Wrapped, not a sideways scroller: every photo is in sight.
+                HandyFlow(spacing: HandySpacing.s8, lineSpacing: HandySpacing.s8) {
                         ForEach(photos.indices, id: \.self) { i in
                             Button { moveFirst(i) } label: {
                                 Image(uiImage: photos[i]).resizable().scaledToFill().frame(width: 56, height: 56)
@@ -94,7 +94,6 @@ struct CollageView: View {
                             .buttonStyle(.plain).foregroundStyle(HandyColor.accent)
                             .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                             .accessibilityLabel(L("Shuffle"))
-                    }
                 }
             }
             HStack(spacing: HandySpacing.s8) {

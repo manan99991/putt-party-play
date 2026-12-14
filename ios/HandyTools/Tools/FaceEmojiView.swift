@@ -51,10 +51,19 @@ struct FaceEmojiView: View {
     var body: some View {
         ToolPage(title: "Face Emoji", subtitle: "Cover faces with emoji — you choose which ones.", working: working || finding) {
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
-                if let img = photo { editor(img) } else { pickCard }
+                if let img = photo { editor(img) } else {
+                    pickCard
+                    ExampleCard(id: "faceemoji-example") {
+                        HStack(spacing: 10) {
+                            ForEach(["😎", "🤡", "🐶", "😂"], id: \.self) { e in
+                                Text(e).font(.system(size: 34)).frame(maxWidth: .infinity, minHeight: 56)
+                                    .background(HandyColor.surface.opacity(0.5), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                            }
+                        }
+                        Text(L("Tap each face to pick its emoji")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1).frame(maxWidth: .infinity)
+                    }
+                }
             }
-            .padding(.horizontal, HandySpacing.gutter)
-            .padding(.vertical, HandySpacing.s12)
         }
         .onChange(of: pick) { _, item in load(item) }
         .handoffPhotos("faceemoji") { imgs in if let img = imgs.first { use(img) } }

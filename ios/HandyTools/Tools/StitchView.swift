@@ -32,7 +32,7 @@ struct StitchView: View {
             Button { useLatest() } label: {
                 HStack { if finding { BusySpinner().tint(.white) }; Label(L("Use the screenshots I just took"), systemImage: "sparkles.rectangle.stack") }.frame(maxWidth: .infinity)
             }
-            .primaryButton().disabled(finding).accessibilityIdentifier("stitch-latest")
+            .mainButton(shots.isEmpty && result == nil).disabled(finding).accessibilityIdentifier("stitch-latest")
             PhotosPicker(selection: $items, maxSelectionCount: 12, matching: .screenshots) {
                 Label(L(shots.isEmpty ? "Choose screenshots (top to bottom)" : "Choose different screenshots"), systemImage: "rectangle.stack").frame(maxWidth: .infinity)
             }
@@ -43,6 +43,21 @@ struct StitchView: View {
             if shots.isEmpty && result == nil {
                 Text(L("Tip: overlap each screenshot a little with the previous one so the join is seamless."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                ExampleCard(id: "stitch-example") {
+                    HStack(alignment: .center, spacing: 16) {
+                        VStack(spacing: 0) {
+                            ForEach(0..<3, id: \.self) { i in
+                                Rectangle().fill([Color(hex: 0x3B82F6), Color(hex: 0x8B5CF6), Color(hex: 0xEC4899)][i].opacity(0.8)).frame(width: 70, height: 46)
+                                    .overlay(VStack(spacing: 5) { ForEach(0..<3, id: \.self) { _ in Capsule().fill(.white.opacity(0.7)).frame(width: 48, height: 4) } })
+                            }
+                        }
+                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(L("3 screenshots → 1 tall image")).font(HandyFont.bodyStrong).lineLimit(2)
+                            Text(L("Joined where they overlap")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1)
+                        }
+                    }
+                }
             }
 
             if !shots.isEmpty && result == nil {

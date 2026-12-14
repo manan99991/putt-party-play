@@ -38,10 +38,11 @@ struct ComicStripView: View {
     var body: some View {
         ToolPage(title: "Comic Strip", subtitle: "Turn photos into cartoon characters with speech bubbles.", working: inking || working) {
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
-                if panels.isEmpty { pickCard } else { editor }
+                if panels.isEmpty {
+                    pickCard
+                    PhotoExampleCard(id: "comicstrip-example", tiles: 3, caption: "“Who ate my fries?!”", looks: ["Cartoon", "Illustration", "Comic ink"])
+                } else { editor }
             }
-            .padding(.horizontal, HandySpacing.gutter)
-            .padding(.vertical, HandySpacing.s12)
         }
         .onChange(of: picks) { _, items in load(items) }
         .task {

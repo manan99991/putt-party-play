@@ -17,7 +17,6 @@ struct MemeMakerView: View {
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
                 if photo == nil {
                     VStack(spacing: HandySpacing.s12) {
-                        Text("😂").font(.system(size: 52))
                         Text(L("Pick a photo. Tenzy writes the jokes and shows it as six kinds of meme.")).font(HandyFont.body)
                             .foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
                         SmartPhotoButton(kind: .photo, max: 1, picked: { if let i = $0.first { take(i) } }) {
@@ -25,11 +24,11 @@ struct MemeMakerView: View {
                         }.primaryButton()
                     }
                     .cardStyle(padding: HandySpacing.s16)
+                    PhotoExampleCard(id: "meme-example", tiles: 1, caption: "“Me after one gym visit”", looks: ["Classic", "Caption bar", "Breaking news", "Polaroid"])
                 } else {
                     editor
                 }
             }
-            .padding(.horizontal, HandySpacing.gutter).padding(.vertical, HandySpacing.s12)
         }
         .handoffPhotos("meme") { imgs in if let i = imgs.first { take(i) } }
     }

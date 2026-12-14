@@ -124,3 +124,34 @@ struct AudioExampleCard: View {
         }
     }
 }
+
+/// Before photos are picked (kind B): a dimmed example of what the tool makes — coloured tiles laid out as the result,
+/// and the looks it offers as chips (made up, drawn from shapes: no image work).
+struct PhotoExampleCard: View {
+    let id: String
+    var tiles = 4
+    var caption: String? = nil
+    let looks: [String]
+    private let colors: [UInt32] = [0xF59E0B, 0x3B82F6, 0xEC4899, 0x22C55E, 0x8B5CF6, 0x14B8A6]
+    var body: some View {
+        ExampleCard(id: id) {
+            let cols = Array(repeating: GridItem(.flexible(), spacing: 6), count: tiles >= 4 ? 2 : tiles)
+            LazyVGrid(columns: cols, spacing: 6) {
+                ForEach(0..<tiles, id: \.self) { i in
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .fill(LinearGradient(colors: [Color(hex: colors[i % colors.count]), Color(hex: colors[(i + 2) % colors.count]).opacity(0.7)], startPoint: .topLeading, endPoint: .bottomTrailing))
+                        .frame(height: 56)
+                }
+            }
+            if let caption { Text(L(caption)).font(HandyFont.bodyStrong).frame(maxWidth: .infinity).lineLimit(1) }
+            HandyFlow(spacing: 6) {
+                ForEach(Array(looks.enumerated()), id: \.offset) { i, l in
+                    Text(L(l)).font(.system(size: 13, weight: .medium)).lineLimit(1)
+                        .foregroundStyle(i == 0 ? HandyColor.onAccent : HandyColor.textPrimary)
+                        .padding(.horizontal, 12).padding(.vertical, 6)
+                        .background(i == 0 ? HandyColor.accent : HandyColor.surface.opacity(0.6), in: Capsule())
+                }
+            }
+        }
+    }
+}
