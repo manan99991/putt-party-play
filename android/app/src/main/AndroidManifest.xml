@@ -231,6 +231,15 @@
             android:exported="false"
             android:foregroundServiceType="mediaPlayback|microphone" />
 
+        <!-- Warranty & Receipts: a daily 9:00 look for warranties ending and return windows closing (inexact); re-armed after a restart. -->
+        <receiver
+            android:name=".tools.receipts.ReceiptAlertReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
         <!-- Sleep Sounds: the nightly bedtime nudge (inexact, no exact-alarm permission); re-armed after a restart. -->
         <receiver
             android:name=".tools.power.BedtimeReceiver"

@@ -47748,5 +47748,1725 @@
   "ja": "マイクを開けませんでした。別のアプリが使用している可能性があります。そのアプリを閉じてもう一度お試しください。",
   "pt": "Não foi possível abrir o microfone. Outro app pode estar usando — feche-o e tente de novo.",
   "zh": "无法打开麦克风。可能有其他应用正在使用，请关闭后重试。"
+ },
+ "Best deal": {
+  "de": "Bestes Angebot",
+  "es": "Mejor oferta",
+  "fr": "Meilleure affaire",
+  "hi": "सबसे अच्छा सौदा",
+  "it": "Offerta migliore",
+  "ja": "いちばんお得",
+  "pt": "Melhor negócio",
+  "zh": "最划算"
+ },
+ "Cart vs budget": {
+  "de": "Einkauf vs. Budget",
+  "es": "Carro vs. presupuesto",
+  "fr": "Panier vs budget",
+  "hi": "कार्ट बनाम बजट",
+  "it": "Carrello vs budget",
+  "ja": "カートと予算",
+  "pt": "Carrinho vs. orçamento",
+  "zh": "购物车与预算"
+ },
+ "Sale price": {
+  "de": "Sonderpreis",
+  "es": "Precio rebajado",
+  "fr": "Prix soldé",
+  "hi": "सेल प्राइस",
+  "it": "Prezzo scontato",
+  "ja": "セール価格",
+  "pt": "Preço em promoção",
+  "zh": "折后价"
+ },
+ "Split the bill": {
+  "de": "Rechnung teilen",
+  "es": "Dividir la cuenta",
+  "fr": "Partager l'addition",
+  "hi": "बिल बाँटें",
+  "it": "Dividi il conto",
+  "ja": "割り勘",
+  "pt": "Dividir a conta",
+  "zh": "分账"
+ },
+ "Decode label": {
+  "de": "Etikett entschlüsseln",
+  "es": "Descifrar etiqueta",
+  "fr": "Décoder l'étiquette",
+  "hi": "लेबल समझें",
+  "it": "Decifra l'etichetta",
+  "ja": "ラベル解読",
+  "pt": "Decifrar rótulo",
+  "zh": "解读标签"
+ },
+ "Best value": {
+  "de": "Bester Preis",
+  "es": "Mejor precio",
+  "fr": "Meilleur prix",
+  "hi": "सबसे सस्ता",
+  "it": "Più conveniente",
+  "ja": "最安",
+  "pt": "Melhor preço",
+  "zh": "最划算"
+ },
+ "About the same — under 1% apart": {
+  "de": "Etwa gleich – unter 1 % Unterschied",
+  "es": "Casi igual: menos de un 1 % de diferencia",
+  "fr": "À peu près pareil — moins de 1 % d'écart",
+  "hi": "लगभग बराबर — 1% से कम का अंतर",
+  "it": "Più o meno uguale: meno dell'1% di differenza",
+  "ja": "ほぼ同じ（差は1%未満）",
+  "pt": "Praticamente igual — menos de 1% de diferença",
+  "zh": "差不多——相差不到1%"
+ },
+ "Best — saves %d%%": {
+  "de": "Bester Preis – spart %d %%",
+  "es": "Mejor precio: ahorra un %d %%",
+  "fr": "Meilleur prix — %d %% d'économie",
+  "hi": "सबसे सस्ता — %d%% बचत",
+  "it": "Migliore: risparmi il %d%%",
+  "ja": "最安（%d%%お得）",
+  "pt": "Melhor — economiza %d%%",
+  "zh": "最划算——省%d%%"
+ },
+ "“oz” = 31.1 g — gold, silver, platinum": {
+  "de": "„oz“ = 31,1 g – Gold, Silber, Platin",
+  "es": "«oz» = 31,1 g: oro, plata, platino",
+  "fr": "« oz » = 31,1 g — or, argent, platine",
+  "hi": "“oz” = 31.1 ग्राम — सोना, चाँदी, प्लैटिनम",
+  "it": "“oz” = 31,1 g: oro, argento, platino",
+  "ja": "「oz」= 31.1 g（金・銀・プラチナ）",
+  "pt": "“oz” = 31,1 g — ouro, prata, platina",
+  "zh": "“oz” = 31.1 克——黄金、白银、铂金"
+ },
+ "“oz” = 28.35 g — food & household": {
+  "de": "„oz“ = 28,35 g – Lebensmittel & Haushalt",
+  "es": "«oz» = 28,35 g: comida y hogar",
+  "fr": "« oz » = 28,35 g — alimentation et maison",
+  "hi": "“oz” = 28.35 ग्राम — खाना और घरेलू सामान",
+  "it": "“oz” = 28,35 g: cibo e casa",
+  "ja": "「oz」= 28.35 g（食品・日用品）",
+  "pt": "“oz” = 28,35 g — comida e casa",
+  "zh": "“oz” = 28.35 克——食品和日用品"
+ },
+ "Over budget by": {
+  "de": "Über dem Budget um",
+  "es": "Te pasas del presupuesto por",
+  "fr": "Budget dépassé de",
+  "hi": "बजट से ज़्यादा",
+  "it": "Fuori budget di",
+  "ja": "予算オーバー",
+  "pt": "Acima do orçamento em",
+  "zh": "超出预算"
+ },
+ "Left to spend": {
+  "de": "Noch verfügbar",
+  "es": "Te queda por gastar",
+  "fr": "Reste à dépenser",
+  "hi": "खर्च के लिए बचा",
+  "it": "Ti resta da spendere",
+  "ja": "残り予算",
+  "pt": "Ainda pode gastar",
+  "zh": "还可花"
+ },
+ "Original price": {
+  "de": "Ursprünglicher Preis",
+  "es": "Precio original",
+  "fr": "Prix d'origine",
+  "hi": "असली कीमत",
+  "it": "Prezzo originale",
+  "ja": "元の価格",
+  "pt": "Preço original",
+  "zh": "原价"
+ },
+ "% off": {
+  "de": "% Rabatt",
+  "es": "% de descuento",
+  "fr": "% de remise",
+  "hi": "% छूट",
+  "it": "% di sconto",
+  "ja": "%オフ",
+  "pt": "% de desconto",
+  "zh": "折扣 %"
+ },
+ "then extra % off": {
+  "de": "dann zusätzlich % Rabatt",
+  "es": "luego % extra",
+  "fr": "puis % en plus",
+  "hi": "फिर अतिरिक्त % छूट",
+  "it": "poi ulteriore %",
+  "ja": "さらに%オフ",
+  "pt": "depois mais % de desconto",
+  "zh": "再额外折扣 %"
+ },
+ "Sales tax % (optional)": {
+  "de": "Mehrwertsteuer % (optional)",
+  "es": "Impuesto % (opcional)",
+  "fr": "Taxe % (facultatif)",
+  "hi": "सेल्स टैक्स % (वैकल्पिक)",
+  "it": "Imposta % (facoltativa)",
+  "ja": "消費税 %（任意）",
+  "pt": "Imposto % (opcional)",
+  "zh": "销售税 %（可选）"
+ },
+ "You pay": {
+  "de": "Du zahlst",
+  "es": "Pagas",
+  "fr": "Vous payez",
+  "hi": "आप देंगे",
+  "it": "Paghi",
+  "ja": "支払額",
+  "pt": "Paga",
+  "zh": "你要付"
+ },
+ "You save": {
+  "de": "Du sparst",
+  "es": "Ahorras",
+  "fr": "Vous économisez",
+  "hi": "आप बचाते हैं",
+  "it": "Risparmi",
+  "ja": "節約額",
+  "pt": "Poupa",
+  "zh": "你省下"
+ },
+ "Real discount": {
+  "de": "Echter Rabatt",
+  "es": "Descuento real",
+  "fr": "Remise réelle",
+  "hi": "असली छूट",
+  "it": "Sconto reale",
+  "ja": "実際の割引",
+  "pt": "Desconto real",
+  "zh": "实际折扣"
+ },
+ "Not": {
+  "de": "Nicht",
+  "es": "No es",
+  "fr": "Pas",
+  "hi": "नहीं",
+  "it": "Non",
+  "ja": "合計ではなく",
+  "pt": "Não é",
+  "zh": "不是"
+ },
+ "the extra discount comes off the already-lower price.": {
+  "de": "der Zusatzrabatt gilt auf den schon reduzierten Preis.",
+  "es": "el descuento extra se aplica al precio ya rebajado.",
+  "fr": "la remise en plus s'applique au prix déjà réduit.",
+  "hi": "अतिरिक्त छूट पहले से घटी कीमत पर लगती है।",
+  "it": "lo sconto extra si applica al prezzo già ridotto.",
+  "ja": "追加割引は値下げ後の価格にかかります。",
+  "pt": "o desconto extra é sobre o preço já reduzido.",
+  "zh": "额外折扣是在已打折的价格上再打折。"
+ },
+ "Includes tax": {
+  "de": "Inkl. Steuer",
+  "es": "Incluye impuesto",
+  "fr": "Taxe incluse",
+  "hi": "टैक्स सहित",
+  "it": "Include imposta",
+  "ja": "税込み",
+  "pt": "Inclui imposto",
+  "zh": "含税"
+ },
+ "Bill before tip": {
+  "de": "Rechnung ohne Trinkgeld",
+  "es": "Cuenta sin propina",
+  "fr": "Addition sans pourboire",
+  "hi": "टिप से पहले बिल",
+  "it": "Conto senza mancia",
+  "ja": "チップ前の金額",
+  "pt": "Conta sem gorjeta",
+  "zh": "小费前账单"
+ },
+ "Tax on the bill (optional)": {
+  "de": "Steuer auf der Rechnung (optional)",
+  "es": "Impuesto de la cuenta (opcional)",
+  "fr": "Taxe sur l'addition (facultatif)",
+  "hi": "बिल पर टैक्स (वैकल्पिक)",
+  "it": "Imposta sul conto (facoltativa)",
+  "ja": "税額（任意）",
+  "pt": "Imposto na conta (opcional)",
+  "zh": "账单税额（可选）"
+ },
+ "person": {
+  "de": "Person",
+  "es": "persona",
+  "fr": "personne",
+  "hi": "व्यक्ति",
+  "it": "persona",
+  "ja": "人",
+  "pt": "pessoa",
+  "zh": "人"
+ },
+ "people": {
+  "de": "Personen",
+  "es": "personas",
+  "fr": "personnes",
+  "hi": "लोग",
+  "it": "persone",
+  "ja": "人",
+  "pt": "pessoas",
+  "zh": "人"
+ },
+ "Round each share up to the next whole amount": {
+  "de": "Jeden Anteil auf den nächsten vollen Betrag aufrunden",
+  "es": "Redondear cada parte al siguiente entero",
+  "fr": "Arrondir chaque part à l'unité supérieure",
+  "hi": "हर हिस्से को अगली पूरी रकम तक बढ़ाएँ",
+  "it": "Arrotonda ogni quota all'intero successivo",
+  "ja": "各自の分を切り上げる",
+  "pt": "Arredondar cada parte para cima",
+  "zh": "每人份额向上取整"
+ },
+ "Tip on the amount before tax": {
+  "de": "Trinkgeld auf den Betrag vor Steuern",
+  "es": "Propina sobre el importe sin impuestos",
+  "fr": "Pourboire sur le montant hors taxe",
+  "hi": "टैक्स से पहले की रकम पर टिप",
+  "it": "Mancia sull'importo senza imposte",
+  "ja": "税抜き額にチップ",
+  "pt": "Gorjeta sobre o valor sem imposto",
+  "zh": "按税前金额算小费"
+ },
+ "Each person pays": {
+  "de": "Pro Person",
+  "es": "Cada persona paga",
+  "fr": "Chacun paie",
+  "hi": "हर व्यक्ति देगा",
+  "it": "Ognuno paga",
+  "ja": "1人あたり",
+  "pt": "Cada pessoa paga",
+  "zh": "每人支付"
+ },
+ "Total with tip": {
+  "de": "Gesamt mit Trinkgeld",
+  "es": "Total con propina",
+  "fr": "Total avec pourboire",
+  "hi": "टिप सहित कुल",
+  "it": "Totale con mancia",
+  "ja": "チップ込み合計",
+  "pt": "Total com gorjeta",
+  "zh": "含小费总计"
+ },
+ "Rounding up adds": {
+  "de": "Aufrunden ergibt",
+  "es": "Redondear añade",
+  "fr": "L'arrondi ajoute",
+  "hi": "ऊपर करने से जुड़ता है",
+  "it": "Arrotondare aggiunge",
+  "ja": "切り上げで",
+  "pt": "Arredondar acrescenta",
+  "zh": "向上取整多出"
+ },
+ "— a little extra for the server.": {
+  "de": "– ein kleines Extra fürs Personal.",
+  "es": ": un poco más para el camarero.",
+  "fr": "— un petit plus pour le serveur.",
+  "hi": "— वेटर के लिए थोड़ा और।",
+  "it": ": un piccolo extra per chi serve.",
+  "ja": "— お店へのちょっとした上乗せ。",
+  "pt": "— um extra para quem serve.",
+  "zh": "——给服务员的一点心意。"
+ },
+ "Copy for the group chat": {
+  "de": "Für den Gruppenchat kopieren",
+  "es": "Copiar para el grupo",
+  "fr": "Copier pour le groupe",
+  "hi": "ग्रुप चैट के लिए कॉपी करें",
+  "it": "Copia per la chat di gruppo",
+  "ja": "グループチャット用にコピー",
+  "pt": "Copiar para o grupo",
+  "zh": "复制到群聊"
+ },
+ "Couldn't read that — try a straight, well-lit shot of the ingredients list.": {
+  "de": "Konnte das nicht lesen – mach ein gerades, gut beleuchtetes Foto der Zutatenliste.",
+  "es": "No se pudo leer: prueba con una foto recta y bien iluminada de los ingredientes.",
+  "fr": "Lecture impossible — essayez une photo bien droite et bien éclairée de la liste d'ingrédients.",
+  "hi": "पढ़ा नहीं जा सका — सामग्री सूची की सीधी, अच्छी रोशनी वाली फ़ोटो लें।",
+  "it": "Non riesco a leggerlo: prova una foto dritta e ben illuminata degli ingredienti.",
+  "ja": "読み取れませんでした。原材料表示をまっすぐ明るく撮り直してください。",
+  "pt": "Não deu para ler — tente uma foto reta e bem iluminada da lista de ingredientes.",
+  "zh": "无法识别——请正对配料表、在光线充足处重拍。"
+ },
+ "Nothing on our watch-list stood out. Here's what we read below.": {
+  "de": "Nichts von unserer Beobachtungsliste fiel auf. Unten steht, was wir gelesen haben.",
+  "es": "Nada de nuestra lista de vigilancia destacó. Abajo está lo que leímos.",
+  "fr": "Rien de notre liste de vigilance n'est ressorti. Voici ce que nous avons lu ci-dessous.",
+  "hi": "हमारी निगरानी सूची में से कुछ खास नहीं मिला। नीचे देखें हमने क्या पढ़ा।",
+  "it": "Nulla della nostra lista di controllo è emerso. Qui sotto c'è ciò che abbiamo letto.",
+  "ja": "注意リストに該当するものはありませんでした。読み取った内容は下にあります。",
+  "pt": "Nada da nossa lista de atenção se destacou. Abaixo está o que lemos.",
+  "zh": "没有发现关注清单上的成分。下方是识别到的内容。"
+ },
+ "Text we read": {
+  "de": "Gelesener Text",
+  "es": "Texto leído",
+  "fr": "Texte lu",
+  "hi": "पढ़ा गया टेक्स्ट",
+  "it": "Testo letto",
+  "ja": "読み取った文字",
+  "pt": "Texto lido",
+  "zh": "识别出的文字"
+ },
+ "per 100 g": {
+  "de": "pro 100 g",
+  "es": "por 100 g",
+  "fr": "pour 100 g",
+  "hi": "प्रति 100 g",
+  "it": "per 100 g",
+  "ja": "100 gあたり",
+  "pt": "por 100 g",
+  "zh": "每 100 克"
+ },
+ "per 100 ml": {
+  "de": "pro 100 ml",
+  "es": "por 100 ml",
+  "fr": "pour 100 ml",
+  "hi": "प्रति 100 ml",
+  "it": "per 100 ml",
+  "ja": "100 mlあたり",
+  "pt": "por 100 ml",
+  "zh": "每 100 毫升"
+ },
+ "add a size to compare": {
+  "de": "Größe angeben zum Vergleichen",
+  "es": "añade un tamaño para comparar",
+  "fr": "ajoutez une taille pour comparer",
+  "hi": "तुलना के लिए साइज़ डालें",
+  "it": "aggiungi una misura per confrontare",
+  "ja": "比較するにはサイズを入力",
+  "pt": "adicione um tamanho para comparar",
+  "zh": "填写规格即可比较"
+ },
+ "Heads up: %d servings per container. If you finish it, that's %d calories, not %d.": {
+  "de": "Achtung: %d Portionen pro Packung. Wenn du alles isst, sind das %d Kalorien, nicht %d.",
+  "es": "Ojo: %d porciones por envase. Si te lo terminas, son %d calorías, no %d.",
+  "fr": "Attention : %d portions par emballage. Si vous finissez tout, c'est %d calories, pas %d.",
+  "hi": "ध्यान दें: एक पैक में %d सर्विंग हैं। पूरा खा लें तो %d कैलोरी होंगी, %d नहीं।",
+  "it": "Attenzione: %d porzioni per confezione. Se la finisci, sono %d calorie, non %d.",
+  "ja": "注意：1パッケージに%d食分。全部食べると%dキロカロリーで、%dではありません。",
+  "pt": "Atenção: %d porções por embalagem. Se comer tudo, são %d calorias, não %d.",
+  "zh": "注意：每包 %d 份。全部吃完是 %d 卡路里，而不是 %d。"
+ },
+ "A cheap liquid sweetener — a form of added sugar.": {
+  "de": "Ein billiges flüssiges Süßungsmittel – eine Form von zugesetztem Zucker.",
+  "es": "Un edulcorante líquido barato: una forma de azúcar añadido.",
+  "fr": "Un édulcorant liquide bon marché — une forme de sucre ajouté.",
+  "hi": "एक सस्ता तरल मीठा — यह मिलाई गई चीनी का ही एक रूप है।",
+  "it": "Un dolcificante liquido economico: una forma di zucchero aggiunto.",
+  "ja": "安価な液体甘味料で、添加糖の一種です。",
+  "pt": "Um adoçante líquido barato — uma forma de açúcar adicionado.",
+  "zh": "一种廉价的液体甜味剂，属于添加糖。"
+ },
+ "Artificial sweetener; avoid if you have PKU.": {
+  "de": "Künstlicher Süßstoff; meiden bei PKU.",
+  "es": "Edulcorante artificial; evítalo si tienes fenilcetonuria (PKU).",
+  "fr": "Édulcorant artificiel ; à éviter en cas de phénylcétonurie (PCU).",
+  "hi": "कृत्रिम मिठास; PKU हो तो इससे बचें।",
+  "it": "Dolcificante artificiale; evitalo se hai la fenilchetonuria (PKU).",
+  "ja": "人工甘味料。PKU（フェニルケトン尿症）の方は避けてください。",
+  "pt": "Adoçante artificial; evite se tiver fenilcetonúria (PKU).",
+  "zh": "人工甜味剂；患有苯丙酮尿症（PKU）请避免。"
+ },
+ "Flavour enhancer (umami). Safe for most people.": {
+  "de": "Geschmacksverstärker (Umami). Für die meisten unbedenklich.",
+  "es": "Potenciador del sabor (umami). Seguro para la mayoría.",
+  "fr": "Exhausteur de goût (umami). Sans danger pour la plupart des gens.",
+  "hi": "स्वाद बढ़ाने वाला (उमामी)। ज़्यादातर लोगों के लिए सुरक्षित।",
+  "it": "Esaltatore di sapidità (umami). Sicuro per la maggior parte delle persone.",
+  "ja": "うま味調味料。ほとんどの人には安全です。",
+  "pt": "Realçador de sabor (umami). Seguro para a maioria das pessoas.",
+  "zh": "增味剂（鲜味）。对大多数人是安全的。"
+ },
+ "Preserves cured meats and keeps them pink; limit for heart health.": {
+  "de": "Konserviert Wurstwaren und hält sie rosa; fürs Herz lieber begrenzen.",
+  "es": "Conserva los embutidos y los mantiene rosados; mejor limitarlo por el corazón.",
+  "fr": "Conserve la charcuterie et la garde rose ; à limiter pour le cœur.",
+  "hi": "प्रोसेस्ड मीट को बचाकर गुलाबी रखता है; दिल की सेहत के लिए कम लें।",
+  "it": "Conserva i salumi e li mantiene rosa; meglio limitarlo per il cuore.",
+  "ja": "加工肉を保存しピンク色を保ちます。心臓のためには控えめに。",
+  "pt": "Conserva carnes curadas e as mantém rosadas; limite pela saúde do coração.",
+  "zh": "用于腌制肉类并保持粉红色；为心脏健康应少吃。"
+ },
+ "Synthetic food dye; some parents limit it for kids.": {
+  "de": "Synthetischer Lebensmittelfarbstoff; manche Eltern begrenzen ihn für Kinder.",
+  "es": "Colorante sintético; algunos padres lo limitan a sus hijos.",
+  "fr": "Colorant alimentaire synthétique ; certains parents le limitent pour les enfants.",
+  "hi": "कृत्रिम खाद्य रंग; कुछ माता-पिता बच्चों के लिए इसे सीमित करते हैं।",
+  "it": "Colorante alimentare sintetico; alcuni genitori lo limitano ai bambini.",
+  "ja": "合成着色料。子どもには控える親もいます。",
+  "pt": "Corante alimentar sintético; alguns pais limitam para as crianças.",
+  "zh": "合成食用色素；有些家长会限制孩子食用。"
+ },
+ "Source of trans fat — the kind to avoid.": {
+  "de": "Quelle von Transfetten – die man meiden sollte.",
+  "es": "Fuente de grasas trans: las que conviene evitar.",
+  "fr": "Source de gras trans — ceux à éviter.",
+  "hi": "ट्रांस फ़ैट का स्रोत — जिससे बचना चाहिए।",
+  "it": "Fonte di grassi trans, quelli da evitare.",
+  "ja": "トランス脂肪酸の原因。避けたい種類です。",
+  "pt": "Fonte de gordura trans — a que se deve evitar.",
+  "zh": "反式脂肪来源——应尽量避免。"
+ },
+ "Saturated fat; also an environmental concern for some shoppers.": {
+  "de": "Gesättigtes Fett; für manche auch ein Umweltthema.",
+  "es": "Grasa saturada; a algunos compradores también les preocupa el medio ambiente.",
+  "fr": "Graisse saturée ; aussi un souci environnemental pour certains.",
+  "hi": "सैचुरेटेड फ़ैट; कुछ खरीदारों के लिए पर्यावरण की चिंता भी।",
+  "it": "Grasso saturo; per alcuni anche un problema ambientale.",
+  "ja": "飽和脂肪。環境面を気にする人もいます。",
+  "pt": "Gordura saturada; também uma preocupação ambiental para alguns.",
+  "zh": "饱和脂肪；也有消费者关注其环境问题。"
+ },
+ "Thickener from seaweed; a few people find it hard on digestion.": {
+  "de": "Verdickungsmittel aus Algen; manche vertragen es schlecht.",
+  "es": "Espesante de algas; a algunas personas les sienta mal.",
+  "fr": "Épaississant tiré d'algues ; quelques personnes le digèrent mal.",
+  "hi": "समुद्री शैवाल से बना गाढ़ा करने वाला; कुछ लोगों को पचाने में दिक्कत होती है।",
+  "it": "Addensante dalle alghe; alcune persone lo digeriscono male.",
+  "ja": "海藻由来の増粘剤。消化しにくいと感じる人もいます。",
+  "pt": "Espessante de algas; algumas pessoas têm dificuldade para digerir.",
+  "zh": "来自海藻的增稠剂；少数人消化不适。"
+ },
+ "Common thickener; generally well tolerated.": {
+  "de": "Übliches Verdickungsmittel; meist gut verträglich.",
+  "es": "Espesante común; suele tolerarse bien.",
+  "fr": "Épaississant courant ; généralement bien toléré.",
+  "hi": "आम गाढ़ा करने वाला; आमतौर पर ठीक से पचता है।",
+  "it": "Addensante comune; in genere ben tollerato.",
+  "ja": "一般的な増粘剤。通常は問題ありません。",
+  "pt": "Espessante comum; geralmente bem tolerado.",
+  "zh": "常见增稠剂；通常耐受良好。"
+ },
+ "A catch-all — the exact ingredients aren't disclosed.": {
+  "de": "Ein Sammelbegriff – die genauen Zutaten werden nicht genannt.",
+  "es": "Un término genérico: no se revelan los ingredientes exactos.",
+  "fr": "Un terme fourre-tout — les ingrédients exacts ne sont pas indiqués.",
+  "hi": "एक आम शब्द — असली सामग्री नहीं बताई जाती।",
+  "it": "Un termine generico: gli ingredienti esatti non sono indicati.",
+  "ja": "総称です。正確な原材料は開示されていません。",
+  "pt": "Um termo genérico — os ingredientes exatos não são revelados.",
+  "zh": "笼统的说法——具体成分未公开。"
+ },
+ "A starch-based filler/sweetener with a high glycaemic index.": {
+  "de": "Ein Füllstoff/Süßungsmittel aus Stärke mit hohem glykämischem Index.",
+  "es": "Un relleno/edulcorante a base de almidón con índice glucémico alto.",
+  "fr": "Un agent de charge/édulcorant à base d'amidon, à index glycémique élevé.",
+  "hi": "स्टार्च से बना फ़िलर/मीठा, जिसका ग्लाइसेमिक इंडेक्स ज़्यादा है।",
+  "it": "Un riempitivo/dolcificante a base di amido con indice glicemico alto.",
+  "ja": "でんぷん由来の増量剤・甘味料で、GI値が高めです。",
+  "pt": "Um enchimento/adoçante à base de amido com índice glicêmico alto.",
+  "zh": "一种淀粉类填充剂/甜味剂，升糖指数高。"
+ },
+ "Common allergen.": {
+  "de": "Häufiges Allergen.",
+  "es": "Alérgeno común.",
+  "fr": "Allergène courant.",
+  "hi": "आम एलर्जेन।",
+  "it": "Allergene comune.",
+  "ja": "よくあるアレルゲンです。",
+  "pt": "Alergênico comum.",
+  "zh": "常见过敏原。"
+ },
+ "Contains dairy — an allergen and not vegan.": {
+  "de": "Enthält Milch – ein Allergen und nicht vegan.",
+  "es": "Contiene lácteos: alérgeno y no vegano.",
+  "fr": "Contient des produits laitiers — allergène et non végan.",
+  "hi": "इसमें डेयरी है — एलर्जेन और वीगन नहीं।",
+  "it": "Contiene latticini: allergene e non vegano.",
+  "ja": "乳製品を含みます（アレルゲン、ヴィーガン不可）。",
+  "pt": "Contém laticínios — alergênico e não vegano.",
+  "zh": "含乳制品——过敏原，且非纯素。"
+ },
+ "Contains gluten.": {
+  "de": "Enthält Gluten.",
+  "es": "Contiene gluten.",
+  "fr": "Contient du gluten.",
+  "hi": "इसमें ग्लूटेन है।",
+  "it": "Contiene glutine.",
+  "ja": "グルテンを含みます。",
+  "pt": "Contém glúten.",
+  "zh": "含麸质。"
+ },
+ "Nut allergen.": {
+  "de": "Nuss-Allergen.",
+  "es": "Alérgeno de frutos secos.",
+  "fr": "Allergène aux fruits à coque.",
+  "hi": "मेवे से एलर्जी।",
+  "it": "Allergene della frutta a guscio.",
+  "ja": "ナッツのアレルゲンです。",
+  "pt": "Alergênico de nozes.",
+  "zh": "坚果过敏原。"
+ },
+ "Contains egg — an allergen.": {
+  "de": "Enthält Ei – ein Allergen.",
+  "es": "Contiene huevo: alérgeno.",
+  "fr": "Contient de l'œuf — un allergène.",
+  "hi": "इसमें अंडा है — एलर्जेन।",
+  "it": "Contiene uova: un allergene.",
+  "ja": "卵を含みます（アレルゲン）。",
+  "pt": "Contém ovo — um alergênico.",
+  "zh": "含蛋——过敏原。"
+ },
+ "Shellfish allergen.": {
+  "de": "Schalentier-Allergen.",
+  "es": "Alérgeno de mariscos.",
+  "fr": "Allergène aux crustacés.",
+  "hi": "शेलफ़िश से एलर्जी।",
+  "it": "Allergene dei crostacei.",
+  "ja": "甲殻類のアレルゲンです。",
+  "pt": "Alergênico de frutos do mar.",
+  "zh": "贝类过敏原。"
+ },
+ "Found %d item. Check the numbers below.": {
+  "de": "%d Artikel gefunden. Prüfe die Zahlen unten.",
+  "es": "Encontré %d artículo. Revisa los números abajo.",
+  "fr": "%d article trouvé. Vérifiez les chiffres ci-dessous.",
+  "hi": "%d चीज़ मिली। नीचे संख्याएँ जाँचें।",
+  "it": "Trovato %d articolo. Controlla i numeri qui sotto.",
+  "ja": "%d件見つかりました。下の数字を確認してください。",
+  "pt": "Encontrei %d item. Confira os números abaixo.",
+  "zh": "找到 %d 件。请核对下面的数字。"
+ },
+ "Found %d items. Check the numbers below.": {
+  "de": "%d Artikel gefunden. Prüfe die Zahlen unten.",
+  "es": "Encontré %d artículos. Revisa los números abajo.",
+  "fr": "%d articles trouvés. Vérifiez les chiffres ci-dessous.",
+  "hi": "%d चीज़ें मिलीं। नीचे संख्याएँ जाँचें।",
+  "it": "Trovati %d articoli. Controlla i numeri qui sotto.",
+  "ja": "%d件見つかりました。下の数字を確認してください。",
+  "pt": "Encontrei %d itens. Confira os números abaixo.",
+  "zh": "找到 %d 件。请核对下面的数字。"
+ },
+ "off": {
+  "de": "Rabatt",
+  "es": "de descuento",
+  "fr": "de remise",
+  "hi": "छूट",
+  "it": "di sconto",
+  "ja": "オフ",
+  "pt": "de desconto",
+  "zh": "折扣"
+ },
+ "Diagonal": {
+  "de": "Diagonal",
+  "es": "Diagonal",
+  "fr": "En diagonale",
+  "hi": "तिरछा",
+  "it": "In diagonale",
+  "ja": "斜め",
+  "pt": "Diagonal",
+  "zh": "斜向"
+ },
+ "Repeated": {
+  "de": "Wiederholt",
+  "es": "Repetida",
+  "fr": "Répété",
+  "hi": "बार-बार",
+  "it": "Ripetuta",
+  "ja": "繰り返し",
+  "pt": "Repetida",
+  "zh": "平铺重复"
+ },
+ "Bottom edge": {
+  "de": "Unten",
+  "es": "Abajo",
+  "fr": "En bas",
+  "hi": "नीचे",
+  "it": "In basso",
+  "ja": "下部",
+  "pt": "Em baixo",
+  "zh": "底部"
+ },
+ "DO NOT SHARE": {
+  "de": "NICHT WEITERGEBEN",
+  "es": "NO COMPARTIR",
+  "fr": "NE PAS PARTAGER",
+  "hi": "शेयर न करें",
+  "it": "NON CONDIVIDERE",
+  "ja": "共有禁止",
+  "pt": "NÃO COMPARTILHAR",
+  "zh": "请勿分享"
+ },
+ "PAID": {
+  "de": "BEZAHLT",
+  "es": "PAGADO",
+  "fr": "PAYÉ",
+  "hi": "भुगतान हुआ",
+  "it": "PAGATO",
+  "ja": "支払済",
+  "pt": "PAGO",
+  "zh": "已付款"
+ },
+ "VOID": {
+  "de": "UNGÜLTIG",
+  "es": "ANULADO",
+  "fr": "ANNULÉ",
+  "hi": "रद्द",
+  "it": "ANNULLATO",
+  "ja": "無効",
+  "pt": "ANULADO",
+  "zh": "作废"
+ },
+ "For": {
+  "de": "Für",
+  "es": "Para",
+  "fr": "Pour",
+  "hi": "इसके लिए:",
+  "it": "Per",
+  "ja": "対象：",
+  "pt": "Para",
+  "zh": "适配"
+ },
+ "Watermark burned in": {
+  "de": "Wasserzeichen eingebrannt",
+  "es": "Marca de agua incrustada",
+  "fr": "Filigrane incrusté",
+  "hi": "वॉटरमार्क पक्का छपा",
+  "it": "Filigrana incorporata",
+  "ja": "透かしを焼き込み",
+  "pt": "Marca-d'água gravada",
+  "zh": "水印已固化"
+ },
+ "Watermark on every page": {
+  "de": "Wasserzeichen auf jeder Seite",
+  "es": "Marca de agua en cada página",
+  "fr": "Filigrane sur chaque page",
+  "hi": "हर पन्ने पर वॉटरमार्क",
+  "it": "Filigrana su ogni pagina",
+  "ja": "全ページに透かし",
+  "pt": "Marca-d'água em todas as páginas",
+  "zh": "每页都有水印"
+ },
+ "Password to open": {
+  "de": "Passwort zum Öffnen",
+  "es": "Contraseña para abrir",
+  "fr": "Mot de passe d'ouverture",
+  "hi": "खोलने का पासवर्ड",
+  "it": "Password per aprire",
+  "ja": "開くためのパスワード",
+  "pt": "Senha para abrir",
+  "zh": "打开密码"
+ },
+ "No printing": {
+  "de": "Kein Drucken",
+  "es": "Sin imprimir",
+  "fr": "Pas d'impression",
+  "hi": "प्रिंट नहीं",
+  "it": "Niente stampa",
+  "ja": "印刷不可",
+  "pt": "Sem impressão",
+  "zh": "不能打印"
+ },
+ "No copying": {
+  "de": "Kein Kopieren",
+  "es": "Sin copiar",
+  "fr": "Pas de copie",
+  "hi": "कॉपी नहीं",
+  "it": "Niente copia",
+  "ja": "コピー不可",
+  "pt": "Sem cópia",
+  "zh": "不能复制"
+ },
+ "Hidden details removed": {
+  "de": "Versteckte Angaben entfernt",
+  "es": "Datos ocultos eliminados",
+  "fr": "Détails cachés supprimés",
+  "hi": "छिपी जानकारी हटाई",
+  "it": "Dati nascosti rimossi",
+  "ja": "隠れた情報を削除",
+  "pt": "Detalhes ocultos removidos",
+  "zh": "已删除隐藏信息"
+ },
+ "Asks for your password, and your password opens it": {
+  "de": "Fragt nach deinem Passwort, und dein Passwort öffnet es",
+  "es": "Pide tu contraseña y tu contraseña lo abre",
+  "fr": "Demande votre mot de passe, et votre mot de passe l'ouvre",
+  "hi": "आपका पासवर्ड माँगता है, और आपके पासवर्ड से खुलता है",
+  "it": "Chiede la tua password, e la tua password lo apre",
+  "ja": "パスワードを求め、そのパスワードで開けます",
+  "pt": "Pede sua senha, e sua senha o abre",
+  "zh": "需要输入密码，并且你的密码能打开"
+ },
+ "Printing is blocked": {
+  "de": "Drucken ist gesperrt",
+  "es": "La impresión está bloqueada",
+  "fr": "L'impression est bloquée",
+  "hi": "प्रिंट करना बंद है",
+  "it": "La stampa è bloccata",
+  "ja": "印刷は禁止されています",
+  "pt": "A impressão está bloqueada",
+  "zh": "已禁止打印"
+ },
+ "Copying the words is blocked": {
+  "de": "Kopieren des Textes ist gesperrt",
+  "es": "Copiar el texto está bloqueado",
+  "fr": "La copie du texte est bloquée",
+  "hi": "शब्द कॉपी करना बंद है",
+  "it": "La copia del testo è bloccata",
+  "ja": "文字のコピーは禁止されています",
+  "pt": "Copiar o texto está bloqueado",
+  "zh": "已禁止复制文字"
+ },
+ "Protected — checked on the saved file below.": {
+  "de": "Geschützt – unten an der gespeicherten Datei geprüft.",
+  "es": "Protegido: comprobado en el archivo guardado abajo.",
+  "fr": "Protégé — vérifié sur le fichier enregistré ci-dessous.",
+  "hi": "सुरक्षित — नीचे सेव की गई फ़ाइल पर जाँचा गया।",
+  "it": "Protetto: verificato sul file salvato qui sotto.",
+  "ja": "保護しました — 保存したファイルで確認済み（下）。",
+  "pt": "Protegido — conferido no arquivo salvo abaixo.",
+  "zh": "已保护——已在下方保存的文件上核实。"
+ },
+ "Send the password separately": {
+  "de": "Passwort separat senden",
+  "es": "Envía la contraseña por separado",
+  "fr": "Envoyez le mot de passe séparément",
+  "hi": "पासवर्ड अलग से भेजें",
+  "it": "Invia la password separatamente",
+  "ja": "パスワードは別に送る",
+  "pt": "Envie a senha separadamente",
+  "zh": "单独发送密码"
+ },
+ "Password for": {
+  "de": "Passwort für",
+  "es": "Contraseña de",
+  "fr": "Mot de passe de",
+  "hi": "पासवर्ड:",
+  "it": "Password per",
+  "ja": "パスワード：",
+  "pt": "Senha de",
+  "zh": "密码："
+ },
+ "Send it a different way from the file — if you emailed the PDF, text the password. Then anyone who gets one without the other can't open it.": {
+  "de": "Sende es auf anderem Weg als die Datei – hast du das PDF gemailt, schick das Passwort per SMS. Wer nur eins von beidem bekommt, kann es nicht öffnen.",
+  "es": "Envíala por otra vía distinta al archivo: si mandaste el PDF por correo, envía la contraseña por mensaje. Así, quien reciba solo uno no podrá abrirlo.",
+  "fr": "Envoyez-le autrement que le fichier — si vous avez envoyé le PDF par e-mail, envoyez le mot de passe par SMS. Qui n'a que l'un des deux ne peut pas l'ouvrir.",
+  "hi": "इसे फ़ाइल से अलग तरीके से भेजें — PDF ईमेल किया हो तो पासवर्ड मैसेज करें। फिर जिसके पास सिर्फ़ एक हो, वह इसे नहीं खोल पाएगा।",
+  "it": "Invialo in modo diverso dal file — se hai mandato il PDF per email, manda la password per messaggio. Chi ha solo uno dei due non può aprirlo.",
+  "ja": "ファイルとは別の方法で送りましょう。PDFをメールしたならパスワードはメッセージで。片方だけでは開けません。",
+  "pt": "Envie por um caminho diferente do arquivo — se mandou o PDF por e-mail, mande a senha por mensagem. Quem tiver só um dos dois não consegue abrir.",
+  "zh": "用与文件不同的方式发送——如果用邮件发了 PDF，就用短信发密码。只拿到其中之一的人无法打开。"
+ },
+ "Choose a PDF to watermark, lock with a password, block printing and copying — all at once — or unlock.": {
+  "de": "Wähle ein PDF: Wasserzeichen, Passwort, Drucken und Kopieren sperren – alles auf einmal – oder entsperren.",
+  "es": "Elige un PDF para poner marca de agua, contraseña, bloquear impresión y copia —todo a la vez— o desbloquearlo.",
+  "fr": "Choisissez un PDF à filigraner, verrouiller par mot de passe, bloquer à l'impression et à la copie — tout d'un coup — ou déverrouiller.",
+  "hi": "एक PDF चुनें — वॉटरमार्क, पासवर्ड, प्रिंट और कॉपी पर रोक, सब एक साथ — या अनलॉक करें।",
+  "it": "Scegli un PDF per filigrana, password, blocco di stampa e copia — tutto insieme — o per sbloccarlo.",
+  "ja": "PDFを選んで、透かし・パスワード・印刷とコピーの禁止を一度に、またはロック解除。",
+  "pt": "Escolha um PDF para marca-d'água, senha, bloquear impressão e cópia — tudo de uma vez — ou desbloquear.",
+  "zh": "选择一个 PDF：加水印、设密码、禁止打印和复制——一次完成——或解锁。"
+ },
+ "Page 1 as it will look": {
+  "de": "Seite 1, wie sie aussehen wird",
+  "es": "Página 1 tal como quedará",
+  "fr": "La page 1 telle qu'elle sera",
+  "hi": "पन्ना 1 जैसा दिखेगा",
+  "it": "Pagina 1 come apparirà",
+  "ja": "1ページ目の仕上がり",
+  "pt": "Página 1 como vai ficar",
+  "zh": "第 1 页的效果"
+ },
+ "This PDF is locked.": {
+  "de": "Dieses PDF ist gesperrt.",
+  "es": "Este PDF está bloqueado.",
+  "fr": "Ce PDF est verrouillé.",
+  "hi": "यह PDF लॉक है।",
+  "it": "Questo PDF è bloccato.",
+  "ja": "このPDFはロックされています。",
+  "pt": "Este PDF está protegido.",
+  "zh": "此 PDF 已加密。"
+ },
+ "Its current password": {
+  "de": "Sein aktuelles Passwort",
+  "es": "Su contraseña actual",
+  "fr": "Son mot de passe actuel",
+  "hi": "इसका मौजूदा पासवर्ड",
+  "it": "La password attuale",
+  "ja": "現在のパスワード",
+  "pt": "A senha atual",
+  "zh": "当前密码"
+ },
+ "Tenzy saves a copy that opens without a password. You need the current password — this doesn't crack files.": {
+  "de": "Tenzy sichert eine Kopie, die ohne Passwort öffnet. Du brauchst das aktuelle Passwort – Dateien werden nicht geknackt.",
+  "es": "Tenzy guarda una copia que se abre sin contraseña. Necesitas la contraseña actual: no descifra archivos.",
+  "fr": "Tenzy enregistre une copie qui s'ouvre sans mot de passe. Il faut le mot de passe actuel — aucun cassage de fichier.",
+  "hi": "Tenzy बिना पासवर्ड खुलने वाली कॉपी सहेजता है। मौजूदा पासवर्ड चाहिए — यह फ़ाइलें क्रैक नहीं करता।",
+  "it": "Tenzy salva una copia che si apre senza password. Serve la password attuale — non forza i file.",
+  "ja": "Tenzyはパスワードなしで開けるコピーを保存します。現在のパスワードが必要で、解読はしません。",
+  "pt": "O Tenzy salva uma cópia que abre sem senha. Você precisa da senha atual — ele não quebra arquivos.",
+  "zh": "Tenzy 会保存一份无需密码即可打开的副本。需要当前密码——不会破解文件。"
+ },
+ "Watermark every page": {
+  "de": "Jede Seite mit Wasserzeichen",
+  "es": "Marca de agua en cada página",
+  "fr": "Filigrane sur chaque page",
+  "hi": "हर पन्ने पर वॉटरमार्क",
+  "it": "Filigrana su ogni pagina",
+  "ja": "全ページに透かし",
+  "pt": "Marca-d'água em cada página",
+  "zh": "每页加水印"
+ },
+ "Watermark words": {
+  "de": "Wasserzeichen-Text",
+  "es": "Texto de la marca de agua",
+  "fr": "Texte du filigrane",
+  "hi": "वॉटरमार्क के शब्द",
+  "it": "Testo della filigrana",
+  "ja": "透かしの文字",
+  "pt": "Texto da marca-d'água",
+  "zh": "水印文字"
+ },
+ "Colour": {
+  "de": "Farbe",
+  "es": "Color",
+  "fr": "Couleur",
+  "hi": "रंग",
+  "it": "Colore",
+  "ja": "色",
+  "pt": "Cor",
+  "zh": "颜色"
+ },
+ "Who is this copy for? (optional)": {
+  "de": "Für wen ist diese Kopie? (optional)",
+  "es": "¿Para quién es esta copia? (opcional)",
+  "fr": "Pour qui est cette copie ? (facultatif)",
+  "hi": "यह कॉपी किसके लिए है? (वैकल्पिक)",
+  "it": "Per chi è questa copia? (facoltativo)",
+  "ja": "このコピーは誰宛て？（任意）",
+  "pt": "Para quem é esta cópia? (opcional)",
+  "zh": "这份副本给谁？（可选）"
+ },
+ "goes on every page — if it's passed on, it says whose copy it was.": {
+  "de": "steht auf jeder Seite – wird es weitergegeben, sieht man, wessen Kopie es war.",
+  "es": "va en cada página: si se reenvía, dirá de quién era la copia.",
+  "fr": "figure sur chaque page — si elle circule, on saura à qui était la copie.",
+  "hi": "हर पन्ने पर लिखा होगा — आगे भेजी गई तो पता चलेगा किसकी कॉपी थी।",
+  "it": "va su ogni pagina: se viene inoltrata, si saprà di chi era la copia.",
+  "ja": "全ページに入ります。転送されても誰のコピーか分かります。",
+  "pt": "vai em todas as páginas — se for repassada, mostra de quem era a cópia.",
+  "zh": "会印在每一页——如果被转发，就能看出是谁的副本。"
+ },
+ "Burn it in": {
+  "de": "Fest einbrennen",
+  "es": "Incrustarlo",
+  "fr": "L'incruster",
+  "hi": "पक्का छाप दें",
+  "it": "Incorporalo",
+  "ja": "焼き込む",
+  "pt": "Gravar na página",
+  "zh": "固化到页面"
+ },
+ "Nobody can delete the watermark in a PDF editor. The words on the pages stop being selectable.": {
+  "de": "Niemand kann das Wasserzeichen in einem PDF-Editor löschen. Der Text der Seiten ist dann nicht mehr auswählbar.",
+  "es": "Nadie podrá borrar la marca de agua en un editor de PDF. El texto de las páginas dejará de poder seleccionarse.",
+  "fr": "Personne ne pourra effacer le filigrane dans un éditeur PDF. Le texte des pages ne sera plus sélectionnable.",
+  "hi": "PDF एडिटर में कोई वॉटरमार्क नहीं मिटा सकेगा। पन्नों के शब्द चुने नहीं जा सकेंगे।",
+  "it": "Nessuno potrà cancellare la filigrana in un editor PDF. Il testo delle pagine non sarà più selezionabile.",
+  "ja": "PDF編集アプリで透かしを消せなくなります。ページの文字は選択できなくなります。",
+  "pt": "Ninguém poderá apagar a marca-d'água num editor de PDF. O texto das páginas deixa de ser selecionável.",
+  "zh": "在 PDF 编辑器里无法删除水印。页面上的文字将不能再被选中。"
+ },
+ "The two don't match yet.": {
+  "de": "Die beiden stimmen noch nicht überein.",
+  "es": "Todavía no coinciden.",
+  "fr": "Les deux ne correspondent pas encore.",
+  "hi": "दोनों अभी मेल नहीं खाते।",
+  "it": "Le due non coincidono ancora.",
+  "ja": "まだ一致していません。",
+  "pt": "As duas ainda não coincidem.",
+  "zh": "两次输入还不一致。"
+ },
+ "Make a strong one for me": {
+  "de": "Erstell mir ein starkes",
+  "es": "Créame una segura",
+  "fr": "En créer un solide pour moi",
+  "hi": "मेरे लिए मज़बूत पासवर्ड बनाएं",
+  "it": "Creane una sicura per me",
+  "ja": "強いパスワードを作る",
+  "pt": "Criar uma forte para mim",
+  "zh": "帮我生成强密码"
+ },
+ "Easy to read out or type, hard to guess.": {
+  "de": "Leicht vorzulesen oder zu tippen, schwer zu erraten.",
+  "es": "Fácil de dictar o escribir, difícil de adivinar.",
+  "fr": "Facile à dicter ou à taper, difficile à deviner.",
+  "hi": "बोलने या टाइप करने में आसान, अंदाज़ा लगाना मुश्किल।",
+  "it": "Facile da dettare o digitare, difficile da indovinare.",
+  "ja": "読み上げや入力は簡単、推測は困難。",
+  "pt": "Fácil de ditar ou digitar, difícil de adivinhar.",
+  "zh": "易读易输入，难以猜到。"
+ },
+ "Anyone opening the file will need this password. Tenzy doesn't keep it — note it somewhere safe.": {
+  "de": "Wer die Datei öffnet, braucht dieses Passwort. Tenzy speichert es nicht – notiere es an einem sicheren Ort.",
+  "es": "Quien abra el archivo necesitará esta contraseña. Tenzy no la guarda: anótala en un lugar seguro.",
+  "fr": "Toute personne qui ouvre le fichier aura besoin de ce mot de passe. Tenzy ne le conserve pas — notez-le en lieu sûr.",
+  "hi": "फ़ाइल खोलने वाले को यह पासवर्ड चाहिए होगा। Tenzy इसे नहीं रखता — इसे किसी सुरक्षित जगह लिख लें।",
+  "it": "Chi apre il file avrà bisogno di questa password. Tenzy non la conserva — annotala in un posto sicuro.",
+  "ja": "ファイルを開くにはこのパスワードが必要です。Tenzyは保存しないので、安全な場所に控えてください。",
+  "pt": "Quem abrir o arquivo vai precisar desta senha. O Tenzy não a guarda — anote em um lugar seguro.",
+  "zh": "打开文件的人都需要这个密码。Tenzy 不会保存它——请记在安全的地方。"
+ },
+ "What they can do with it": {
+  "de": "Was andere damit dürfen",
+  "es": "Qué pueden hacer con él",
+  "fr": "Ce qu'on peut en faire",
+  "hi": "वे इसके साथ क्या कर सकते हैं",
+  "it": "Cosa possono farci",
+  "ja": "できることを制限",
+  "pt": "O que podem fazer com ele",
+  "zh": "对方能做什么"
+ },
+ "Block printing": {
+  "de": "Drucken sperren",
+  "es": "Bloquear impresión",
+  "fr": "Bloquer l'impression",
+  "hi": "प्रिंट करना रोकें",
+  "it": "Blocca la stampa",
+  "ja": "印刷を禁止",
+  "pt": "Bloquear impressão",
+  "zh": "禁止打印"
+ },
+ "Block copying the words": {
+  "de": "Kopieren des Textes sperren",
+  "es": "Bloquear copiar el texto",
+  "fr": "Bloquer la copie du texte",
+  "hi": "शब्द कॉपी करना रोकें",
+  "it": "Blocca la copia del testo",
+  "ja": "文字のコピーを禁止",
+  "pt": "Bloquear copiar o texto",
+  "zh": "禁止复制文字"
+ },
+ "Turn something on above.": {
+  "de": "Schalte oben etwas ein.",
+  "es": "Activa algo arriba.",
+  "fr": "Activez une option ci-dessus.",
+  "hi": "ऊपर कुछ चालू करें।",
+  "it": "Attiva qualcosa qui sopra.",
+  "ja": "上で何かをオンにしてください。",
+  "pt": "Ative algo acima.",
+  "zh": "请在上方打开一项。"
+ },
+ "Protecting every page…": {
+  "de": "Jede Seite wird geschützt…",
+  "es": "Protegiendo cada página…",
+  "fr": "Protection de chaque page…",
+  "hi": "हर पन्ना सुरक्षित हो रहा है…",
+  "it": "Protezione di ogni pagina…",
+  "ja": "全ページを保護中…",
+  "pt": "Protegendo cada página…",
+  "zh": "正在保护每一页…"
+ },
+ "Remove password": {
+  "de": "Passwort entfernen",
+  "es": "Quitar contraseña",
+  "fr": "Retirer le mot de passe",
+  "hi": "पासवर्ड हटाएं",
+  "it": "Rimuovi password",
+  "ja": "パスワードを解除",
+  "pt": "Remover senha",
+  "zh": "移除密码"
+ },
+ "Protect PDF": {
+  "de": "PDF schützen",
+  "es": "Proteger PDF",
+  "fr": "Protéger le PDF",
+  "hi": "PDF सुरक्षित करें",
+  "it": "Proteggi PDF",
+  "ja": "PDFを保護",
+  "pt": "Proteger PDF",
+  "zh": "保护 PDF"
+ },
+ "That password didn't open it — check it and try again.": {
+  "de": "Mit diesem Passwort ging es nicht auf – prüfe es und versuch es erneut.",
+  "es": "Esa contraseña no lo abrió: revísala y vuelve a intentarlo.",
+  "fr": "Ce mot de passe ne l'a pas ouvert — vérifiez-le et réessayez.",
+  "hi": "उस पासवर्ड से नहीं खुला — जाँचें और फिर कोशिश करें।",
+  "it": "Quella password non l'ha aperto: controllala e riprova.",
+  "ja": "そのパスワードでは開きませんでした。確認してもう一度どうぞ。",
+  "pt": "Essa senha não abriu — confira e tente de novo.",
+  "zh": "该密码无法打开——请检查后重试。"
+ },
+ "Couldn't save the PDF — try again.": {
+  "de": "PDF konnte nicht gesichert werden – versuch es erneut.",
+  "es": "No se pudo guardar el PDF: inténtalo de nuevo.",
+  "fr": "Impossible d'enregistrer le PDF – réessayez.",
+  "hi": "PDF सेव नहीं हुआ — फिर से कोशिश करें।",
+  "it": "Impossibile salvare il PDF: riprova.",
+  "ja": "PDFを保存できませんでした — もう一度お試しください。",
+  "pt": "Não foi possível salvar o PDF — tente de novo.",
+  "zh": "无法保存PDF——请重试。"
+ },
+ "The lock didn't take — try again.": {
+  "de": "Die Sperre hat nicht gegriffen – versuch es erneut.",
+  "es": "El bloqueo no se aplicó: vuelve a intentarlo.",
+  "fr": "Le verrou n'a pas pris — réessayez.",
+  "hi": "लॉक नहीं लगा — फिर कोशिश करें।",
+  "it": "Il blocco non è stato applicato: riprova.",
+  "ja": "ロックがかかりませんでした。もう一度お試しください。",
+  "pt": "O bloqueio não funcionou — tente de novo.",
+  "zh": "加锁未成功，请重试。"
+ },
+ "CONFIDENTIAL": {
+  "de": "VERTRAULICH",
+  "es": "CONFIDENCIAL",
+  "fr": "CONFIDENTIEL",
+  "hi": "गोपनीय",
+  "it": "RISERVATO",
+  "ja": "社外秘",
+  "pt": "CONFIDENCIAL",
+  "zh": "机密"
+ },
+ "DRAFT": {
+  "de": "ENTWURF",
+  "es": "BORRADOR",
+  "fr": "BROUILLON",
+  "hi": "ड्राफ़्ट",
+  "it": "BOZZA",
+  "ja": "下書き",
+  "pt": "RASCUNHO",
+  "zh": "草稿"
+ },
+ "COPY": {
+  "de": "KOPIE",
+  "es": "COPIA",
+  "fr": "COPIE",
+  "hi": "प्रति",
+  "it": "COPIA",
+  "ja": "コピー",
+  "pt": "CÓPIA",
+  "zh": "副本"
+ },
+ "SAMPLE": {
+  "de": "MUSTER",
+  "es": "MUESTRA",
+  "fr": "SPÉCIMEN",
+  "hi": "नमूना",
+  "it": "CAMPIONE",
+  "ja": "見本",
+  "pt": "AMOSTRA",
+  "zh": "样本"
+ },
+ "Checked on the saved file": {
+  "de": "Am gespeicherten Datei geprüft",
+  "es": "Comprobado en el archivo guardado",
+  "fr": "Vérifié sur le fichier enregistré",
+  "hi": "सहेजी गई फ़ाइल पर जाँचा गया",
+  "it": "Verificato sul file salvato",
+  "ja": "保存したファイルで確認済み",
+  "pt": "Verificado no arquivo salvo",
+  "zh": "已在保存的文件上检查"
+ },
+ "Opens without a password": {
+  "de": "Öffnet ohne Passwort",
+  "es": "Se abre sin contraseña",
+  "fr": "S'ouvre sans mot de passe",
+  "hi": "बिना पासवर्ड के खुलती है",
+  "it": "Si apre senza password",
+  "ja": "パスワードなしで開けます",
+  "pt": "Abre sem senha",
+  "zh": "无需密码即可打开"
+ },
+ "“%@” is on the pages (%d)": {
+  "de": "„%@“ steht auf den Seiten (%d)",
+  "es": "«%@» está en las páginas (%d)",
+  "fr": "« %@ » figure sur les pages (%d)",
+  "hi": "“%@” पेजों पर है (%d)",
+  "it": "«%@» è sulle pagine (%d)",
+  "ja": "「%@」がページにあります（%d）",
+  "pt": "“%@” está nas páginas (%d)",
+  "zh": "“%@”已在页面上（%d）"
+ },
+ "Watermark burned into all %d pages": {
+  "de": "Wasserzeichen in alle %d Seiten eingebrannt",
+  "es": "Marca de agua fijada en las %d páginas",
+  "fr": "Filigrane incrusté dans les %d pages",
+  "hi": "सभी %d पेजों में वॉटरमार्क पक्का जोड़ा गया",
+  "it": "Filigrana impressa in tutte le %d pagine",
+  "ja": "%dページすべてに透かしを焼き込みました",
+  "pt": "Marca d'água fixada em todas as %d páginas",
+  "zh": "水印已固化到全部 %d 页"
+ },
+ "Honoured by Adobe, Chrome and other standard PDF apps. Nobody can switch these back on — keep your original.": {
+  "de": "Adobe, Chrome und andere übliche PDF-Apps halten sich daran. Niemand kann das wieder einschalten – bewahre dein Original auf.",
+  "es": "Lo respetan Adobe, Chrome y otras apps de PDF habituales. Nadie puede volver a activarlo: guarda tu original.",
+  "fr": "Respecté par Adobe, Chrome et les autres apps PDF courantes. Personne ne peut le réactiver — gardez votre original.",
+  "hi": "Adobe, Chrome और दूसरे आम PDF ऐप इसका पालन करते हैं। कोई इसे वापस चालू नहीं कर सकता — अपनी मूल फ़ाइल रखें।",
+  "it": "Rispettato da Adobe, Chrome e dalle altre app PDF comuni. Nessuno può riattivarlo: conserva l'originale.",
+  "ja": "Adobe、Chromeなど一般的なPDFアプリで有効です。元に戻すことはできないので、元のファイルは保管してください。",
+  "pt": "Respeitado pelo Adobe, Chrome e outros apps de PDF comuns. Ninguém consegue reativar — guarde o original.",
+  "zh": "Adobe、Chrome 等常见 PDF 应用都会遵守。任何人都无法重新开启——请保留原文件。"
+ },
+ "total": {
+  "de": "gesamt",
+  "es": "total",
+  "fr": "total",
+  "hi": "कुल",
+  "it": "totale",
+  "ja": "合計",
+  "pt": "total",
+  "zh": "合计"
+ },
+ "receipt": {
+  "de": "Beleg",
+  "es": "recibo",
+  "fr": "reçu",
+  "hi": "रसीद",
+  "it": "scontrino",
+  "ja": "件のレシート",
+  "pt": "recibo",
+  "zh": "张收据"
+ },
+ "return window closed": {
+  "de": "Rückgabefrist abgelaufen",
+  "es": "plazo de devolución vencido",
+  "fr": "délai de retour dépassé",
+  "hi": "लौटाने की अवधि ख़त्म",
+  "it": "termine di reso scaduto",
+  "ja": "返品期限切れ",
+  "pt": "prazo de devolução encerrado",
+  "zh": "退货期已过"
+ },
+ "last day to return": {
+  "de": "letzter Rückgabetag",
+  "es": "último día para devolver",
+  "fr": "dernier jour pour retourner",
+  "hi": "लौटाने का आख़िरी दिन",
+  "it": "ultimo giorno per il reso",
+  "ja": "返品最終日",
+  "pt": "último dia para devolver",
+  "zh": "退货最后一天"
+ },
+ "1 day to return": {
+  "de": "noch 1 Tag zur Rückgabe",
+  "es": "1 día para devolver",
+  "fr": "1 jour pour retourner",
+  "hi": "लौटाने के लिए 1 दिन",
+  "it": "1 giorno per il reso",
+  "ja": "返品まであと1日",
+  "pt": "1 dia para devolver",
+  "zh": "还剩1天可退货"
+ },
+ "ends today": {
+  "de": "endet heute",
+  "es": "termina hoy",
+  "fr": "se termine aujourd'hui",
+  "hi": "आज ख़त्म",
+  "it": "scade oggi",
+  "ja": "本日終了",
+  "pt": "termina hoje",
+  "zh": "今天到期"
+ },
+ "receipts": {
+  "de": "Belege",
+  "es": "recibos",
+  "fr": "reçus",
+  "hi": "रसीदें",
+  "it": "scontrini",
+  "ja": "件のレシート",
+  "pt": "recibos",
+  "zh": "张收据"
+ },
+ "Last day to return": {
+  "de": "Letzter Tag für die Rückgabe",
+  "es": "Último día para devolver",
+  "fr": "Dernier jour pour retourner",
+  "hi": "लौटाने का आख़िरी दिन",
+  "it": "Ultimo giorno per il reso",
+  "ja": "返品最終日",
+  "pt": "Último dia para devolver",
+  "zh": "退货最后一天"
+ },
+ "Return by": {
+  "de": "Rückgabe bis",
+  "es": "Devolver antes del",
+  "fr": "Retour avant le",
+  "hi": "इस तारीख़ तक लौटाएँ",
+  "it": "Reso entro il",
+  "ja": "返品期限",
+  "pt": "Devolver até",
+  "zh": "退货截止"
+ },
+ "Warranty claim": {
+  "de": "Garantiefall",
+  "es": "Reclamación de garantía",
+  "fr": "Demande de garantie",
+  "hi": "वारंटी क्लेम",
+  "it": "Richiesta di garanzia",
+  "ja": "保証請求",
+  "pt": "Acionar garantia",
+  "zh": "保修申请"
+ },
+ "What you can still return": {
+  "de": "Was du noch zurückgeben kannst",
+  "es": "Lo que aún puedes devolver",
+  "fr": "Ce que vous pouvez encore retourner",
+  "hi": "जो आप अभी भी लौटा सकते हैं",
+  "it": "Cosa puoi ancora restituire",
+  "ja": "まだ返品できるもの",
+  "pt": "O que você ainda pode devolver",
+  "zh": "仍可退货的物品"
+ },
+ "more": {
+  "de": "weitere",
+  "es": "más",
+  "fr": "de plus",
+  "hi": "और",
+  "it": "altri",
+  "ja": "件以上",
+  "pt": "mais",
+  "zh": "更多"
+ },
+ "Notify me": {
+  "de": "Benachrichtige mich",
+  "es": "Avísame",
+  "fr": "Me prévenir",
+  "hi": "मुझे बताएँ",
+  "it": "Avvisami",
+  "ja": "通知",
+  "pt": "Avisar-me",
+  "zh": "提醒我"
+ },
+ "Before a return window closes": {
+  "de": "Bevor eine Rückgabefrist endet",
+  "es": "Antes de que cierre el plazo de devolución",
+  "fr": "Avant la fin du délai de retour",
+  "hi": "वापसी की समय-सीमा ख़त्म होने से पहले",
+  "it": "Prima che scada il periodo di reso",
+  "ja": "返品期限が終わる前",
+  "pt": "Antes de acabar o prazo de devolução",
+  "zh": "退货期结束前"
+ },
+ "Before a warranty ends": {
+  "de": "Bevor eine Garantie endet",
+  "es": "Antes de que acabe una garantía",
+  "fr": "Avant la fin d'une garantie",
+  "hi": "वारंटी ख़त्म होने से पहले",
+  "it": "Prima che scada una garanzia",
+  "ja": "保証が切れる前",
+  "pt": "Antes de acabar uma garantia",
+  "zh": "保修到期前"
+ },
+ "days before": {
+  "de": "Tage vorher",
+  "es": "días antes",
+  "fr": "jours avant",
+  "hi": "दिन पहले",
+  "it": "giorni prima",
+  "ja": "日前",
+  "pt": "dias antes",
+  "zh": "天前"
+ },
+ "Alerts are set on your phone for each receipt with a date. Nothing is sent anywhere.": {
+  "de": "Die Erinnerungen werden auf deinem Handy für jeden Beleg mit Datum gestellt. Nichts wird verschickt.",
+  "es": "Los avisos se programan en tu teléfono para cada recibo con fecha. No se envía nada.",
+  "fr": "Les alertes sont réglées sur votre téléphone pour chaque reçu daté. Rien n'est envoyé.",
+  "hi": "तारीख़ वाली हर रसीद के लिए अलर्ट आपके फ़ोन पर ही सेट होते हैं। कुछ भी कहीं नहीं भेजा जाता।",
+  "it": "Gli avvisi sono impostati sul telefono per ogni scontrino con una data. Non viene inviato nulla.",
+  "ja": "日付のあるレシートごとに、通知はスマホ上で設定されます。外部には何も送りません。",
+  "pt": "Os alertas ficam no seu telemóvel para cada recibo com data. Nada é enviado.",
+  "zh": "每张有日期的收据都会在手机上设置提醒，不会发送到任何地方。"
+ },
+ "No warranty": {
+  "de": "Keine Garantie",
+  "es": "Sin garantía",
+  "fr": "Pas de garantie",
+  "hi": "कोई वारंटी नहीं",
+  "it": "Nessuna garanzia",
+  "ja": "保証なし",
+  "pt": "Sem garantia",
+  "zh": "无保修"
+ },
+ "Not tracking": {
+  "de": "Nicht verfolgt",
+  "es": "Sin seguimiento",
+  "fr": "Non suivi",
+  "hi": "ट्रैक नहीं हो रहा",
+  "it": "Non monitorato",
+  "ja": "追跡なし",
+  "pt": "Sem acompanhamento",
+  "zh": "未跟踪"
+ },
+ "we'll remind you 2 days before and on the last day.": {
+  "de": "wir erinnern dich 2 Tage vorher und am letzten Tag.",
+  "es": "te avisaremos 2 días antes y el último día.",
+  "fr": "nous vous le rappellerons 2 jours avant et le dernier jour.",
+  "hi": "हम 2 दिन पहले और आख़िरी दिन याद दिलाएँगे।",
+  "it": "te lo ricorderemo 2 giorni prima e l'ultimo giorno.",
+  "ja": "2日前と最終日にお知らせします。",
+  "pt": "vamos lembrar 2 dias antes e no último dia.",
+  "zh": "我们会在截止前2天和最后一天提醒你。"
+ },
+ "Until": {
+  "de": "Bis",
+  "es": "Hasta",
+  "fr": "Jusqu'à",
+  "hi": "तक",
+  "it": "Fino alle",
+  "ja": "終了",
+  "pt": "Até",
+  "zh": "至"
+ },
+ "Something wrong with it?": {
+  "de": "Stimmt etwas nicht damit?",
+  "es": "¿Tiene algún problema?",
+  "fr": "Un problème avec ?",
+  "hi": "इसमें कोई गड़बड़ी है?",
+  "it": "C'è qualche problema?",
+  "ja": "何か不具合がありますか？",
+  "pt": "Algum problema com ele?",
+  "zh": "有什么问题吗？"
+ },
+ "What's wrong (optional)": {
+  "de": "Was ist kaputt (optional)",
+  "es": "Qué falla (opcional)",
+  "fr": "Quel est le problème (facultatif)",
+  "hi": "क्या गड़बड़ है (वैकल्पिक)",
+  "it": "Qual è il problema (facoltativo)",
+  "ja": "不具合の内容（任意）",
+  "pt": "O que está errado (opcional)",
+  "zh": "问题描述（可选）"
+ },
+ "A photo of the problem helps (optional)": {
+  "de": "Ein Foto des Problems hilft (optional)",
+  "es": "Una foto del problema ayuda (opcional)",
+  "fr": "Une photo du problème aide (facultatif)",
+  "hi": "समस्या की फ़ोटो मदद करती है (वैकल्पिक)",
+  "it": "Una foto del problema aiuta (facoltativa)",
+  "ja": "不具合の写真があると助かります（任意）",
+  "pt": "Uma foto do problema ajuda (opcional)",
+  "zh": "附一张问题照片更好（可选）"
+ },
+ "Photo of the problem added": {
+  "de": "Foto des Problems hinzugefügt",
+  "es": "Foto del problema añadida",
+  "fr": "Photo du problème ajoutée",
+  "hi": "समस्या की फ़ोटो जोड़ दी गई",
+  "it": "Foto del problema aggiunta",
+  "ja": "不具合の写真を追加しました",
+  "pt": "Foto do problema adicionada",
+  "zh": "已添加问题照片"
+ },
+ "Make the claim pack (PDF)": {
+  "de": "Reklamationspaket erstellen (PDF)",
+  "es": "Crear el paquete de reclamación (PDF)",
+  "fr": "Créer le dossier de réclamation (PDF)",
+  "hi": "क्लेम पैक बनाएं (PDF)",
+  "it": "Crea il pacchetto di reclamo (PDF)",
+  "ja": "請求パックを作成（PDF）",
+  "pt": "Criar o pacote de reclamação (PDF)",
+  "zh": "生成索赔资料包（PDF）"
+ },
+ "%d days to return": {
+  "de": "Noch %d Tage zum Zurückgeben",
+  "es": "%d días para devolver",
+  "fr": "%d jours pour retourner",
+  "hi": "लौटाने के लिए %d दिन",
+  "it": "%d giorni per il reso",
+  "ja": "返品まであと%d日",
+  "pt": "%d dias para devolver",
+  "zh": "还有 %d 天可退货"
+ },
+ "Warranty ending soon": {
+  "de": "Garantie endet bald",
+  "es": "La garantía termina pronto",
+  "fr": "La garantie se termine bientôt",
+  "hi": "वारंटी जल्द खत्म हो रही है",
+  "it": "La garanzia sta per scadere",
+  "ja": "保証期限が近づいています",
+  "pt": "A garantia termina em breve",
+  "zh": "保修即将到期"
+ },
+ "%1$@ — warranty ends %2$@. Tap to find the receipt.": {
+  "de": "%1$@ – Garantie endet am %2$@. Tippe, um den Beleg zu finden.",
+  "es": "%1$@: la garantía termina el %2$@. Toca para ver el recibo.",
+  "fr": "%1$@ — la garantie se termine le %2$@. Touchez pour retrouver le reçu.",
+  "hi": "%1$@ — वारंटी %2$@ को खत्म होगी। रसीद देखने के लिए टैप करें।",
+  "it": "%1$@ — la garanzia scade il %2$@. Tocca per trovare lo scontrino.",
+  "ja": "%1$@ — 保証は%2$@に終了します。タップしてレシートを表示。",
+  "pt": "%1$@ — a garantia termina em %2$@. Toque para ver o recibo.",
+  "zh": "%1$@ — 保修于 %2$@ 到期。点按查看收据。"
+ },
+ "Return window closing": {
+  "de": "Rückgabefrist endet bald",
+  "es": "El plazo de devolución termina pronto",
+  "fr": "Le délai de retour se termine",
+  "hi": "लौटाने की मियाद खत्म हो रही है",
+  "it": "Il periodo di reso sta per chiudersi",
+  "ja": "返品期限が近づいています",
+  "pt": "O prazo de devolução está acabando",
+  "zh": "退货期即将结束"
+ },
+ "%1$@ — return by %2$@. Tap for the receipt.": {
+  "de": "%1$@ – zurückgeben bis %2$@. Tippe für den Beleg.",
+  "es": "%1$@: devuélvelo antes del %2$@. Toca para ver el recibo.",
+  "fr": "%1$@ — à retourner avant le %2$@. Touchez pour le reçu.",
+  "hi": "%1$@ — %2$@ तक लौटाएँ। रसीद के लिए टैप करें।",
+  "it": "%1$@ — da restituire entro il %2$@. Tocca per lo scontrino.",
+  "ja": "%1$@ — %2$@までに返品。タップしてレシートを表示。",
+  "pt": "%1$@ — devolva até %2$@. Toque para ver o recibo.",
+  "zh": "%1$@ — 请在 %2$@ 前退货。点按查看收据。"
+ },
+ "Your receipt": {
+  "de": "Dein Beleg",
+  "es": "Tu recibo",
+  "fr": "Votre reçu",
+  "hi": "आपकी रसीद",
+  "it": "Il tuo scontrino",
+  "ja": "あなたのレシート",
+  "pt": "Seu recibo",
+  "zh": "你的收据"
+ },
+ "Bought from": {
+  "de": "Gekauft bei",
+  "es": "Comprado en",
+  "fr": "Acheté chez",
+  "hi": "कहाँ से खरीदा",
+  "it": "Acquistato da",
+  "ja": "購入店",
+  "pt": "Comprado em",
+  "zh": "购买商家"
+ },
+ "Date of purchase": {
+  "de": "Kaufdatum",
+  "es": "Fecha de compra",
+  "fr": "Date d'achat",
+  "hi": "खरीद की तारीख",
+  "it": "Data di acquisto",
+  "ja": "購入日",
+  "pt": "Data da compra",
+  "zh": "购买日期"
+ },
+ "%1$d months, until %2$@": {
+  "de": "%1$d Monate, bis %2$@",
+  "es": "%1$d meses, hasta el %2$@",
+  "fr": "%1$d mois, jusqu'au %2$@",
+  "hi": "%1$d महीने, %2$@ तक",
+  "it": "%1$d mesi, fino al %2$@",
+  "ja": "%1$dか月、%2$@まで",
+  "pt": "%1$d meses, até %2$@",
+  "zh": "%1$d 个月，至 %2$@"
+ },
+ "ended": {
+  "de": "beendet",
+  "es": "terminada",
+  "fr": "terminée",
+  "hi": "खत्म",
+  "it": "scaduta",
+  "ja": "終了",
+  "pt": "terminada",
+  "zh": "已到期"
+ },
+ "What's wrong": {
+  "de": "Was ist kaputt",
+  "es": "Qué falla",
+  "fr": "Le problème",
+  "hi": "क्या खराबी है",
+  "it": "Cosa non va",
+  "ja": "不具合の内容",
+  "pt": "O que está errado",
+  "zh": "问题描述"
+ },
+ "Prepared": {
+  "de": "Erstellt",
+  "es": "Preparado",
+  "fr": "Préparé le",
+  "hi": "तैयार किया",
+  "it": "Preparato il",
+  "ja": "作成日",
+  "pt": "Preparado em",
+  "zh": "制作日期"
+ },
+ "The problem": {
+  "de": "Das Problem",
+  "es": "El problema",
+  "fr": "Le problème",
+  "hi": "समस्या",
+  "it": "Il problema",
+  "ja": "不具合",
+  "pt": "O problema",
+  "zh": "问题"
+ },
+ "Couldn't read that photo. Try again, or pick another.": {
+  "de": "Das Foto ließ sich nicht lesen. Versuch es noch einmal oder wähle ein anderes.",
+  "es": "No se pudo leer esa foto. Inténtalo de nuevo o elige otra.",
+  "fr": "Impossible de lire cette photo. Réessayez ou choisissez-en une autre.",
+  "hi": "वह फ़ोटो पढ़ी नहीं जा सकी। फिर कोशिश करें या दूसरी चुनें।",
+  "it": "Impossibile leggere la foto. Riprova o scegline un'altra.",
+  "ja": "その写真を読み取れませんでした。もう一度試すか、別の写真を選んでください。",
+  "pt": "Não foi possível ler essa foto. Tente de novo ou escolha outra.",
+  "zh": "无法读取这张照片。请重试或换一张。"
+ },
+ "%d warranty ending soon": {
+  "de": "%d Garantie endet bald",
+  "es": "%d garantía termina pronto",
+  "fr": "%d garantie se termine bientôt",
+  "hi": "%d वारंटी जल्द खत्म हो रही है",
+  "it": "%d garanzia sta per scadere",
+  "ja": "まもなく終わる保証が%d件",
+  "pt": "%d garantia termina em breve",
+  "zh": "%d 项保修即将到期"
+ },
+ "%d warranties ending soon": {
+  "de": "%d Garantien enden bald",
+  "es": "%d garantías terminan pronto",
+  "fr": "%d garanties se terminent bientôt",
+  "hi": "%d वारंटी जल्द खत्म हो रही हैं",
+  "it": "%d garanzie stanno per scadere",
+  "ja": "まもなく終わる保証が%d件",
+  "pt": "%d garantias terminam em breve",
+  "zh": "%d 项保修即将到期"
+ },
+ "No receipt matches “%@”. Try fewer or rougher words — spelling doesn't have to be exact.": {
+  "de": "Kein Beleg passt zu „%@“. Versuch weniger oder ungefähre Wörter – die Schreibweise muss nicht stimmen.",
+  "es": "Ningún recibo coincide con «%@». Prueba con menos palabras o más aproximadas; no hace falta escribirlo bien.",
+  "fr": "Aucun reçu ne correspond à « %@ ». Essayez moins de mots, ou plus approximatifs — l'orthographe n'a pas besoin d'être exacte.",
+  "hi": "“%@” से कोई रसीद मेल नहीं खाती। कम या मोटे-मोटे शब्द आज़माएँ — स्पेलिंग सही होना ज़रूरी नहीं।",
+  "it": "Nessuno scontrino corrisponde a «%@». Prova con meno parole o più vaghe: l'ortografia non deve essere esatta.",
+  "ja": "「%@」に一致するレシートはありません。言葉を減らすか、大まかな言葉で試してください。綴りは正確でなくて大丈夫です。",
+  "pt": "Nenhum recibo corresponde a “%@”. Tente menos palavras ou palavras aproximadas — a grafia não precisa ser exata.",
+  "zh": "没有与“%@”匹配的收据。试试更少或更笼统的词——拼写不必完全准确。"
+ },
+ "expired": {
+  "de": "abgelaufen",
+  "es": "caducada",
+  "fr": "expirée",
+  "hi": "खत्म",
+  "it": "scaduta",
+  "ja": "期限切れ",
+  "pt": "expirada",
+  "zh": "已过期"
+ },
+ "Two days before, and on the last morning.": {
+  "de": "Zwei Tage vorher und am letzten Morgen.",
+  "es": "Dos días antes y la última mañana.",
+  "fr": "Deux jours avant, et le dernier matin.",
+  "hi": "दो दिन पहले, और आखिरी दिन सुबह।",
+  "it": "Due giorni prima e l'ultima mattina.",
+  "ja": "2日前と最終日の朝に。",
+  "pt": "Dois dias antes e na última manhã.",
+  "zh": "提前两天，以及最后一天早上。"
+ },
+ "Store": {
+  "de": "Geschäft",
+  "es": "Tienda",
+  "fr": "Magasin",
+  "hi": "दुकान",
+  "it": "Negozio",
+  "ja": "店名",
+  "pt": "Loja",
+  "zh": "商家"
+ },
+ "1 year": {
+  "de": "1 Jahr",
+  "es": "1 año",
+  "fr": "1 an",
+  "hi": "1 साल",
+  "it": "1 anno",
+  "ja": "1年",
+  "pt": "1 ano",
+  "zh": "1 年"
+ },
+ "2 years": {
+  "de": "2 Jahre",
+  "es": "2 años",
+  "fr": "2 ans",
+  "hi": "2 साल",
+  "it": "2 anni",
+  "ja": "2年",
+  "pt": "2 anos",
+  "zh": "2 年"
+ },
+ "3 years": {
+  "de": "3 Jahre",
+  "es": "3 años",
+  "fr": "3 ans",
+  "hi": "3 साल",
+  "it": "3 anni",
+  "ja": "3年",
+  "pt": "3 anos",
+  "zh": "3 年"
+ },
+ "We'll remind you before it ends (you choose how early under Notify me).": {
+  "de": "Wir erinnern dich, bevor sie endet (wie früh, legst du unter „Benachrichtigen“ fest).",
+  "es": "Te avisaremos antes de que termine (elige con cuánta antelación en Avisarme).",
+  "fr": "Nous vous prévenons avant la fin (choisissez combien de temps avant dans M'avertir).",
+  "hi": "इसके खत्म होने से पहले हम याद दिलाएँगे (कितने पहले, यह “मुझे बताएँ” में चुनें)।",
+  "it": "Ti avviseremo prima della scadenza (scegli quanto prima in Avvisami).",
+  "ja": "終了前にお知らせします（何日前かは「通知」で選べます）。",
+  "pt": "Vamos lembrar antes de terminar (escolha a antecedência em Avisar-me).",
+  "zh": "到期前会提醒你（提前多久可在“提醒我”中选择）。"
+ },
+ "%d days": {
+  "de": "%d Tage",
+  "es": "%d días",
+  "fr": "%d jours",
+  "hi": "%d दिन",
+  "it": "%d giorni",
+  "ja": "%d日",
+  "pt": "%d dias",
+  "zh": "%d 天"
+ },
+ "Found on the receipt: %d-day returns": {
+  "de": "Auf dem Beleg gefunden: %d Tage Rückgabe",
+  "es": "Encontrado en el recibo: devoluciones en %d días",
+  "fr": "Trouvé sur le reçu : retours sous %d jours",
+  "hi": "रसीद पर मिला: %d दिन में वापसी",
+  "it": "Trovato sullo scontrino: reso entro %d giorni",
+  "ja": "レシートに記載：%d日以内の返品",
+  "pt": "Encontrado no recibo: devolução em %d dias",
+  "zh": "收据上写着：%d 天内可退货"
+ },
+ "Ended": {
+  "de": "Beendet",
+  "es": "Terminó",
+  "fr": "Terminée",
+  "hi": "खत्म",
+  "it": "Scaduta",
+  "ja": "終了",
+  "pt": "Terminou",
+  "zh": "已到期"
+ },
+ "Return": {
+  "de": "Rückgabe",
+  "es": "Devolución",
+  "fr": "Retour",
+  "hi": "वापसी",
+  "it": "Reso",
+  "ja": "返品",
+  "pt": "Devolução",
+  "zh": "退货"
+ },
+ "By": {
+  "de": "Bis",
+  "es": "Antes del",
+  "fr": "Avant le",
+  "hi": "तक",
+  "it": "Entro il",
+  "ja": "期限",
+  "pt": "Até",
+  "zh": "截止"
+ },
+ "Making the claim pack…": {
+  "de": "Schadenspaket wird erstellt …",
+  "es": "Preparando el paquete de reclamación…",
+  "fr": "Préparation du dossier de réclamation…",
+  "hi": "क्लेम पैक बन रहा है…",
+  "it": "Preparazione del pacchetto di reclamo…",
+  "ja": "申請パックを作成中…",
+  "pt": "Montando o pacote de reclamação…",
+  "zh": "正在生成索赔材料…"
+ },
+ "Receipt, warranty details and the problem — ready to send to the shop or maker.": {
+  "de": "Beleg, Garantiedaten und das Problem – bereit für das Geschäft oder den Hersteller.",
+  "es": "Recibo, datos de la garantía y el problema: listo para enviar a la tienda o al fabricante.",
+  "fr": "Reçu, garantie et problème — prêt à envoyer au magasin ou au fabricant.",
+  "hi": "रसीद, वारंटी की जानकारी और समस्या — दुकान या कंपनी को भेजने के लिए तैयार।",
+  "it": "Scontrino, garanzia e problema: pronto da inviare al negozio o al produttore.",
+  "ja": "レシート、保証の情報、不具合 — 店やメーカーに送る準備ができました。",
+  "pt": "Recibo, dados da garantia e o problema — pronto para enviar à loja ou ao fabricante.",
+  "zh": "收据、保修信息和问题说明——可直接发给商家或厂家。"
  }
 }
