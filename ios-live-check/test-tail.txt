@@ -1,40 +1,40 @@
-RENDER|crossfade|10.1 s of video in 25.2 s
-Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (39.348 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
-2026-12-14 18:49:14.428540+0000 HandyTools[37877:102390] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 18:49:14.432790+0000 HandyTools[37877:102390] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|dust|11.2 s of video in 27.7 s
-Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (36.767 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
-2026-12-14 18:49:46.092970+0000 HandyTools[37877:102385] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 18:49:46.101839+0000 HandyTools[37877:102385] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|glitch|8.9 s of video in 19.7 s
-Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (23.814 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
-2026-12-14 18:50:10.766296+0000 HandyTools[37877:102390] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 18:50:10.776040+0000 HandyTools[37877:102390] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|heart|10.6 s of video in 18.2 s
-Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (22.897 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
-2026-12-14 18:50:32.845465+0000 HandyTools[37877:102390] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 18:50:32.851878+0000 HandyTools[37877:102390] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|iris|10.1 s of video in 20.1 s
-Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (24.069 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
-2026-12-14 18:51:03.036607+0000 HandyTools[37877:102390] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 18:51:03.039429+0000 HandyTools[37877:102390] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|kenBurns|10.1 s of video in 16.4 s
-Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (26.561 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
-2026-12-14 18:51:32.053963+0000 HandyTools[37877:120396] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 18:51:32.058251+0000 HandyTools[37877:120396] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|lightLeak|11.2 s of video in 19.8 s
-Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (32.275 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
-2026-12-14 18:51:55.975953+0000 HandyTools[37877:123458] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 18:51:55.981017+0000 HandyTools[37877:123458] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|pixelate|10.1 s of video in 23.6 s
-Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (27.776 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
-2026-12-14 18:52:22.717270+0000 HandyTools[37877:120397] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 18:52:22.721204+0000 HandyTools[37877:120397] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 19:02:09.547822+0000 HandyTools[37877:178299] [ANMD] Timed out waiting for model to be loaded.
+2026-12-14 19:02:09.548454+0000 HandyTools[37877:178299] [Context] [PREFLIGHTING] context 0x13d09b060: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
+2026-12-14 19:02:09.557433+0000 HandyTools[37877:170632] [e5rt] E5RT encountered an STL exception. msg = On-device compilation within a VM only supports CPU currently..
+2026-12-14 19:02:09.557726+0000 HandyTools[37877:170632] [Inference] e5rt_e5_compiler_compile failed: (11): OPERATION ERROR
+2026-12-14 19:02:09.557892+0000 HandyTools[37877:170632] [Inference] E5RTNetwork: unable to compile network: /var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.Mzq0aD/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/Quagga.framework/Networks/anmd-model.espresso.net
+2026-12-14 19:02:09.561165+0000 HandyTools[37877:170632] [Context] [PREFLIGHTING] context 0x13d09b060: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
+Test Case '-[HandyToolsTests.EngineTests testCaptureFindsCodesInPhotosAndActionsInText]' passed (1.367 seconds).
+Test Case '-[HandyToolsTests.EngineTests testCaregiverFollowUpsSummaryAndSharing]' started.
+Test Case '-[HandyToolsTests.EngineTests testCaregiverFollowUpsSummaryAndSharing]' passed (0.042 seconds).
+Test Case '-[HandyToolsTests.EngineTests testCatalogIsConsistent]' started.
+Test Case '-[HandyToolsTests.EngineTests testCatalogIsConsistent]' passed (0.048 seconds).
+Test Case '-[HandyToolsTests.EngineTests testCelebrateFindsAnyCelebrationAndDecoratesEveryFrame]' started.
+2026-12-14 19:02:12.892899+0000 HandyTools[37877:124846] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 19:02:12.905580+0000 HandyTools[37877:124846] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 19:02:13.074929+0000 HandyTools[37877:170633] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 19:02:13.075164+0000 HandyTools[37877:170633] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 19:02:13.079692+0000 HandyTools[37877:170633] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 19:02:13.107602+0000 HandyTools[37877:170633] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 19:02:13.108388+0000 HandyTools[37877:170633] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 19:02:13.111918+0000 HandyTools[37877:170633] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
+2026-12-14 19:02:13.112676+0000 HandyTools[37877:170633] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-14 19:02:13.497115+0000 HandyTools[37877:180427] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+2026-12-14 19:02:16.581099+0000 HandyTools[37877:170633] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 19:02:16.582027+0000 HandyTools[37877:170633] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 19:02:21.631272+0000 HandyTools[37877:170633] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 19:02:21.793063+0000 HandyTools[37877:124846] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 19:02:21.866341+0000 HandyTools[37877:180545] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 19:02:23.870585+0000 HandyTools[37877:180545] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.EngineTests testCelebrateFindsAnyCelebrationAndDecoratesEveryFrame]' passed (19.910 seconds).
+Test Case '-[HandyToolsTests.EngineTests testCollageLayoutsTileTheCanvasExactly]' started.
+Test Case '-[HandyToolsTests.EngineTests testCollageLayoutsTileTheCanvasExactly]' passed (0.056 seconds).
+Test Case '-[HandyToolsTests.EngineTests testColorTypeCheckPairsFoolOnlyTheirOwnEye]' started.
+Test Case '-[HandyToolsTests.EngineTests testColorTypeCheckPairsFoolOnlyTheirOwnEye]' passed (0.052 seconds).
+Test Case '-[HandyToolsTests.EngineTests testColorVisionHighlightCubeKeepsTargetGreysRest]' started.
+Test Case '-[HandyToolsTests.EngineTests testColorVisionHighlightCubeKeepsTargetGreysRest]' passed (0.026 seconds).
+Test Case '-[HandyToolsTests.EngineTests testColorVisionMatricesBehave]' started.
+Test Case '-[HandyToolsTests.EngineTests testColorVisionMatricesBehave]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.EngineTests testColorVisionNamesAndAverage]' started.
+Test Case '-[HandyToolsTests.EngineTests testColorVisionNamesAndAverage]' passed (0.070 seconds).
+Test Case '-[HandyToolsTests.EngineTests testComicStripInksPanelsAndLaysThemOut]' started.
