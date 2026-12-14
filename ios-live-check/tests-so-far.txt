@@ -1,9 +1,3 @@
-Test Case '-[HandyToolsTests.VideoFunTests testRealPeopleGetTheirBackgroundAndFunnyFace]' skipped (0.014 seconds).
-Test Case '-[HandyToolsTests.VideoFunTests testVHSKeepsAllThreeColours]' started.
-Test Case '-[HandyToolsTests.VideoFunTests testVHSKeepsAllThreeColours]' passed (0.165 seconds).
-Test Case '-[HandyToolsTests.VideoGuideTests testEveryJobReadsPlainly]' started.
-Test Case '-[HandyToolsTests.VideoGuideTests testEveryJobReadsPlainly]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.VideoGuideTests testEveryWayHasOneJob]' started.
 Test Case '-[HandyToolsTests.VideoGuideTests testEveryWayHasOneJob]' passed (0.013 seconds).
 Test Case '-[HandyToolsTests.VideoGuideTests testTheHintFitsTheVideo]' started.
 Test Case '-[HandyToolsTests.VideoGuideTests testTheHintFitsTheVideo]' passed (0.001 seconds).
@@ -58,3 +52,9 @@ Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingP
 Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' started.
 Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' passed (139.375 seconds).
 Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' started.
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart4]' passed (184.484 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' started.
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart5]' passed (168.544 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6]' started.
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart6]' passed (218.526 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart7]' started.
