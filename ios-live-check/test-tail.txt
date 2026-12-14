@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.SocialPostTests testEveryDestinationIsSetUpRight]' started.
-Test Case '-[HandyToolsTests.SocialPostTests testEveryDestinationIsSetUpRight]' passed (0.015 seconds).
-Test Case '-[HandyToolsTests.SocialPostTests testTallLayoutKeepsTheWholePicture]' started.
-Test Case '-[HandyToolsTests.SocialPostTests testTallLayoutKeepsTheWholePicture]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.SocialPostTests testTheChosenAppsAreCleanAndNeverEmpty]' started.
-Test Case '-[HandyToolsTests.SocialPostTests testTheChosenAppsAreCleanAndNeverEmpty]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.SocialPostTests testThePlanFitsThePlatform]' started.
-Test Case '-[HandyToolsTests.SocialPostTests testThePlanFitsThePlatform]' passed (0.001 seconds).
-Test Suite 'SocialPostTests' passed at 2026-12-14 00:00:48.549.
-	 Executed 8 tests, with 0 failures (0 unexpected) in 5.650 (5.672) seconds
-Test Suite 'SortedTwoRemindersTests' started at 2026-12-14 00:00:48.549.
-Test Case '-[HandyToolsTests.SortedTwoRemindersTests testMonthsAddUpWhatsDue]' started.
-Test Case '-[HandyToolsTests.SortedTwoRemindersTests testMonthsAddUpWhatsDue]' passed (0.013 seconds).
-Test Case '-[HandyToolsTests.SortedTwoRemindersTests testThreeDaysBeforeAndAgainOnTheDay]' started.
-Test Case '-[HandyToolsTests.SortedTwoRemindersTests testThreeDaysBeforeAndAgainOnTheDay]' passed (0.003 seconds).
-Test Suite 'SortedTwoRemindersTests' passed at 2026-12-14 00:00:48.567.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.016 (0.017) seconds
-Test Suite 'StampAndNameTests' started at 2026-12-14 00:00:48.567.
-Test Case '-[HandyToolsTests.StampAndNameTests testDateOnlyStampChangesThePageAndKeepsItsSize]' started.
-2026-12-14 00:00:48.783948+0000 HandyTools[24662:171255] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 00:00:49.460158+0000 HandyTools[24662:185695] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.StampAndNameTests testDateOnlyStampChangesThePageAndKeepsItsSize]' passed (1.670 seconds).
-Test Case '-[HandyToolsTests.StampAndNameTests testFileNames]' started.
-Test Case '-[HandyToolsTests.StampAndNameTests testFileNames]' passed (0.011 seconds).
-Test Case '-[HandyToolsTests.StampAndNameTests testPlanRoundTripsAndStandardIsSignaturePlusDate]' started.
-Test Case '-[HandyToolsTests.StampAndNameTests testPlanRoundTripsAndStandardIsSignaturePlusDate]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.StampAndNameTests testPlanSkipsRubbishClampsToThePageAndCountsAMarkOnce]' started.
-Test Case '-[HandyToolsTests.StampAndNameTests testPlanSkipsRubbishClampsToThePageAndCountsAMarkOnce]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.StampAndNameTests testSignAndSendStarterIsWiredForPaperwork]' started.
-Test Case '-[HandyToolsTests.StampAndNameTests testSignAndSendStarterIsWiredForPaperwork]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.StampAndNameTests testStampWithNothingTurnedOnSaysSo]' started.
-Test Case '-[HandyToolsTests.StampAndNameTests testStampWithNothingTurnedOnSaysSo]' passed (0.015 seconds).
-Test Case '-[HandyToolsTests.StampAndNameTests testTurningMarksOnAndOffAndMoving]' started.
-Test Case '-[HandyToolsTests.StampAndNameTests testTurningMarksOnAndOffAndMoving]' passed (0.001 seconds).
-Test Suite 'StampAndNameTests' passed at 2026-12-14 00:00:50.279.
-	 Executed 7 tests, with 0 failures (0 unexpected) in 1.706 (1.713) seconds
-Test Suite 'StickerMotionTests' started at 2026-12-14 00:00:50.280.
-Test Case '-[HandyToolsTests.StickerMotionTests testEveryMoveLoopsWithNoSeam]' started.
-Test Case '-[HandyToolsTests.StickerMotionTests testEveryMoveLoopsWithNoSeam]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.StickerMotionTests testEveryMoveMovesStaysInsideAndKeepsCornersClear]' started.
+    t =    91.68s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =    92.69s     Requesting snapshot of accessibility hierarchy for app with pid 92704
+    t =    93.22s     Requesting snapshot of accessibility hierarchy for app with pid 92704
+    t =    93.30s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =    93.30s         Wait for com.tenzy.toolkit to idle
+    t =    93.31s         Find the Target Application 'com.tenzy.toolkit'
+    t =    93.35s         Check for interrupting elements affecting "Tenzy" Application
+    t =    93.43s         Synthesize event
+    t =    93.90s         Wait for com.tenzy.toolkit to idle
+    t =    94.43s     Requesting snapshot of accessibility hierarchy for app with pid 92704
+    t =    94.62s     Requesting snapshot of accessibility hierarchy for app with pid 92704
+    t =    94.66s     Terminate com.tenzy.toolkit:92704
+    t =    95.67s SMOKE sorted
+SMOKE| sorted opening at 2026-12-14 00:10:27 +0000
+    t =    95.67s     Open com.tenzy.toolkit
+    t =    95.67s         Launch com.tenzy.toolkit
+2026-12-14 00:10:27.893 xcodebuild[6673:25791] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 00:10:27.893 xcodebuild[6673:25791] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    96.56s             Setting up automation session
+    t =   104.34s             Wait for com.tenzy.toolkit to idle
+    t =   108.15s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =   109.16s     Requesting snapshot of accessibility hierarchy for app with pid 92936
+    t =   109.60s     Requesting snapshot of accessibility hierarchy for app with pid 92936
+    t =   109.69s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =   109.69s         Wait for com.tenzy.toolkit to idle
+    t =   109.70s         Find the Target Application 'com.tenzy.toolkit'
+    t =   109.75s         Check for interrupting elements affecting "Tenzy" Application
+    t =   109.81s         Synthesize event
+    t =   110.27s         Wait for com.tenzy.toolkit to idle
+    t =   110.76s     Requesting snapshot of accessibility hierarchy for app with pid 92936
+    t =   111.20s     Requesting snapshot of accessibility hierarchy for app with pid 92936
+    t =   111.25s     Terminate com.tenzy.toolkit:92936
+    t =   113.30s SMOKE memory
+SMOKE| memory opening at 2026-12-14 00:10:45 +0000
+    t =   113.30s     Open com.tenzy.toolkit
+    t =   113.30s         Launch com.tenzy.toolkit
+2026-12-14 00:10:45.389 xcodebuild[6673:25791] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 00:10:45.390 xcodebuild[6673:25791] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   114.87s             Setting up automation session
+    t =   122.70s             Wait for com.tenzy.toolkit to idle
