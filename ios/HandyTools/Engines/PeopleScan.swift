@@ -19,7 +19,7 @@ actor PeopleScan {
         for chunk in stride(from: 0, to: todo.count, by: 4).map({ Array(todo[$0..<min($0 + 4, todo.count)]) }) {
             if Task.isCancelled { return }
             let results = await withTaskGroup(of: (String, Bool).self) { group -> [(String, Bool)] in
-                for a in chunk { group.addTask { (a.localIdentifier, Self.hasPeople(a)) } }
+                for a in chunk { group.addTask { (a.localIdentifier, await Self.hasPeople(a)) } }
                 var out: [(String, Bool)] = []
                 for await r in group { out.append(r) }
                 return out
@@ -30,16 +30,47 @@ actor PeopleScan {
 
     /// A face anywhere in a 512-pixel copy of the picture. A screenshot that can't be read counts as "no people"
     /// (it stays reachable under All).
-    nonisolated static func hasPeople(_ asset: PHAsset) -> Bool {
-        let o = PHImageRequestOptions()
-        o.isSynchronous = true; o.deliveryMode = .highQualityFormat; o.resizeMode = .fast; o.isNetworkAccessAllowed = false
-        var cg: CGImage?
-        PHImageManager.default().requestImage(for: asset, targetSize: CGSize(width: 512, height: 512), contentMode: .aspectFit, options: o) { img, _ in
-            cg = img?.cgImage
-        }
-        guard let cg else { return false }
+    ///
+    /// 14 Dec: this used a synchronous Photos request, four at once on Swift's shared worker threads. In CI the people
+    /// check over 30 big made-up photos never finished (CleanerMemoryTests, run 49319481299: 10-minute time-out, main
+    /// thread idle). Now the picture is asked for without blocking a thread, and a request that hasn't answered in
+    /// `timeout` seconds is cancelled and counted as "no people", so the tab can never wait forever.
+    nonisolated static func hasPeople(_ asset: PHAsset, timeout: Double = 15) async -> Bool {
+        guard let cg = await smallPicture(asset, timeout: timeout) else { return false }
+        return faces(in: cg)
+    }
+
+    nonisolated static func faces(in cg: CGImage) -> Bool {
         let req = VNDetectFaceRectanglesRequest()
         try? VNImageRequestHandler(cgImage: cg, options: [:]).perform([req])
         return !(req.results ?? []).isEmpty
+    }
+
+    /// One answer per request, whichever comes first: the picture, or the time-out.
+    private final class Once: @unchecked Sendable {
+        private let lock = NSLock()
+        private var done = false
+        func first() -> Bool { lock.lock(); defer { lock.unlock() }; if done { return false }; done = true; return true }
+    }
+    private final class Picture: @unchecked Sendable { let cg: CGImage?; init(_ cg: CGImage?) { self.cg = cg } }
+
+    /// A 512-pixel copy of the picture, asked for without blocking a thread; nil if Photos can't give one in time.
+    nonisolated static func smallPicture(_ asset: PHAsset, timeout: Double) async -> CGImage? {
+        let o = PHImageRequestOptions()
+        o.isSynchronous = false; o.deliveryMode = .highQualityFormat; o.resizeMode = .fast; o.isNetworkAccessAllowed = false
+        let once = Once()
+        let got: Picture = await withCheckedContinuation { (cont: CheckedContinuation<Picture, Never>) in
+            let id = PHImageManager.default().requestImage(for: asset, targetSize: CGSize(width: 512, height: 512), contentMode: .aspectFit, options: o) { img, info in
+                if (info?[PHImageResultIsDegradedKey] as? Bool) == true { return }   // a quick blurry copy; the real one follows
+                if once.first() { cont.resume(returning: Picture(img?.cgImage)) }
+            }
+            DispatchQueue.global(qos: .utility).asyncAfter(deadline: .now() + timeout) {
+                if once.first() {
+                    PHImageManager.default().cancelImageRequest(id)
+                    cont.resume(returning: Picture(nil))
+                }
+            }
+        }
+        return got.cg
     }
 }

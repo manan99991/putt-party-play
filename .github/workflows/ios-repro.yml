@@ -13,7 +13,9 @@ permissions:
   contents: write
 
 concurrency:
-  group: ios-repro
+  # 14 Dec: one group per branch. With a single "ios-repro" group, a repro started on one fix branch cancelled
+  # another branch's run that was half way through. A newer run on the SAME branch still replaces the older one.
+  group: ios-repro-${{ github.ref_name }}
   cancel-in-progress: true
 
 jobs:
