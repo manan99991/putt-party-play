@@ -10,7 +10,7 @@ enum PaperAI {
         guard let rules = Paper.classify(lines, now: now) else { return nil }
         guard AIEngine.isAvailable else { return rules }
         let text = String(lines.map(\.text).joined(separator: "\n").prefix(2500))
-        guard let answer = try? await AIEngine.run(instructions: instructions, prompt: text, timeout: timeout),
+        guard let answer = try? await AIEngine.run(instructions: instructions, prompt: text, timeout: timeout, cloud: false),
               let kind = kind(in: answer) else { return rules }
         return pick(rules: rules, model: kind, lines: lines, now: now)
     }

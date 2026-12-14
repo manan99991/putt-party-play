@@ -57,7 +57,7 @@ enum ScanSmartAI {
                 who sent it, the amount owed (for a bill) or paid (for a receipt), and the date it must be paid or \
                 answered by. Copy numbers and dates exactly as printed. Leave a field empty rather than guess.
                 """
-                guard let o = await AIEngine.generate(AIScan.self, instructions: instructions, prompt: "Scanned page:\n" + t) else { return nil }
+                guard let o = await AIEngine.generate(AIScan.self, instructions: instructions, prompt: "Scanned page:\n" + t, cloud: false) else { return nil }
                 return Reading(kind: o.kind, from: o.from, amount: o.amount, due: o.due)
             }
             group.addTask { try? await Task.sleep(nanoseconds: UInt64(timeout * 1_000_000_000)); return nil }

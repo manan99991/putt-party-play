@@ -78078,5 +78078,285 @@
   "ja": "1〜2か月分の支払いで十分です。",
   "pt": "Um ou dois meses de pagamentos bastam.",
   "zh": "一两个月的付款记录就够了。"
+ },
+ "Use Apple's private cloud": {
+  "de": "Apples private Cloud nutzen",
+  "es": "Usar la nube privada de Apple",
+  "fr": "Utiliser le cloud privé d'Apple",
+  "hi": "Apple का प्राइवेट क्लाउड इस्तेमाल करें",
+  "it": "Usa il cloud privato di Apple",
+  "ja": "Appleのプライベートクラウドを使う",
+  "pt": "Usar a nuvem privada da Apple",
+  "zh": "使用 Apple 私有云"
+ },
+ "Smarter answers; Apple keeps nothing": {
+  "de": "Klügere Antworten; Apple speichert nichts",
+  "es": "Respuestas más listas; Apple no guarda nada",
+  "fr": "Des réponses plus fines ; Apple ne garde rien",
+  "hi": "बेहतर जवाब; Apple कुछ नहीं रखता",
+  "it": "Risposte più intelligenti; Apple non conserva nulla",
+  "ja": "より賢い答え。Appleは何も保存しません",
+  "pt": "Respostas mais inteligentes; a Apple não guarda nada",
+  "zh": "回答更聪明；Apple 不保留任何内容"
+ },
+ "Passport": {
+  "de": "Reisepass",
+  "es": "Pasaporte",
+  "fr": "Passeport",
+  "hi": "पासपोर्ट",
+  "it": "Passaporto",
+  "ja": "パスポート",
+  "pt": "Passaporte",
+  "zh": "护照"
+ },
+ "Driving licence": {
+  "de": "Führerschein",
+  "es": "Permiso de conducir",
+  "fr": "Permis de conduire",
+  "hi": "ड्राइविंग लाइसेंस",
+  "it": "Patente di guida",
+  "ja": "運転免許証",
+  "pt": "Carta de condução",
+  "zh": "驾照"
+ },
+ "Visa": {
+  "de": "Visum",
+  "es": "Visado",
+  "fr": "Visa",
+  "hi": "वीज़ा",
+  "it": "Visto",
+  "ja": "ビザ",
+  "pt": "Visto",
+  "zh": "签证"
+ },
+ "Residence permit": {
+  "de": "Aufenthaltstitel",
+  "es": "Permiso de residencia",
+  "fr": "Titre de séjour",
+  "hi": "निवास परमिट",
+  "it": "Permesso di soggiorno",
+  "ja": "在留許可",
+  "pt": "Autorização de residência",
+  "zh": "居留许可"
+ },
+ "ID card": {
+  "de": "Ausweis",
+  "es": "Documento de identidad",
+  "fr": "Carte d'identité",
+  "hi": "पहचान पत्र",
+  "it": "Carta d'identità",
+  "ja": "身分証",
+  "pt": "Cartão de identificação",
+  "zh": "身份证"
+ },
+ "Membership card": {
+  "de": "Mitgliedskarte",
+  "es": "Tarjeta de socio",
+  "fr": "Carte de membre",
+  "hi": "सदस्यता कार्ड",
+  "it": "Tessera",
+  "ja": "会員カード",
+  "pt": "Cartão de sócio",
+  "zh": "会员卡"
+ },
+ "Permit": {
+  "de": "Genehmigung",
+  "es": "Permiso",
+  "fr": "Permis",
+  "hi": "परमिट",
+  "it": "Permesso",
+  "ja": "許可証",
+  "pt": "Licença",
+  "zh": "许可证"
+ },
+ "MB": {
+  "de": "MB",
+  "es": "MB",
+  "fr": "Mo",
+  "hi": "MB",
+  "it": "MB",
+  "ja": "MB",
+  "pt": "MB",
+  "zh": "MB"
+ },
+ "KB": {
+  "de": "KB",
+  "es": "KB",
+  "fr": "Ko",
+  "hi": "KB",
+  "it": "KB",
+  "ja": "KB",
+  "pt": "KB",
+  "zh": "KB"
+ },
+ "Fits": {
+  "de": "Passt",
+  "es": "Cabe",
+  "fr": "Ça passe",
+  "hi": "फ़िट",
+  "it": "Ci sta",
+  "ja": "収まりました",
+  "pt": "Cabe",
+  "zh": "符合"
+ },
+ "Expires": {
+  "de": "Läuft ab",
+  "es": "Caduca",
+  "fr": "Expire",
+  "hi": "समाप्ति",
+  "it": "Scade",
+  "ja": "有効期限",
+  "pt": "Caduca",
+  "zh": "到期"
+ },
+ "Secret": {
+  "de": "Geheimnis",
+  "es": "Secreto",
+  "fr": "Secret",
+  "hi": "सीक्रेट",
+  "it": "Segreto",
+  "ja": "秘密",
+  "pt": "Segredo",
+  "zh": "机密"
+ },
+ "Expired": {
+  "de": "Abgelaufen",
+  "es": "Caducado",
+  "fr": "Expiré",
+  "hi": "समाप्त",
+  "it": "Scaduto",
+  "ja": "期限切れ",
+  "pt": "Caducado",
+  "zh": "已过期"
+ },
+ "Title": {
+  "de": "Titel",
+  "es": "Título",
+  "fr": "Titre",
+  "hi": "शीर्षक",
+  "it": "Titolo",
+  "ja": "タイトル",
+  "pt": "Título",
+  "zh": "标题"
+ },
+ "A document expires in 6 months": {
+  "de": "Ein Dokument läuft in 6 Monaten ab",
+  "es": "Un documento caduca dentro de 6 meses",
+  "fr": "Un document expire dans 6 mois",
+  "hi": "एक दस्तावेज़ 6 महीने में समाप्त होगा",
+  "it": "Un documento scade tra 6 mesi",
+  "ja": "6か月後に期限が切れる書類があります",
+  "pt": "Um documento caduca daqui a 6 meses",
+  "zh": "有一份证件将在 6 个月后到期"
+ },
+ "A document expires next month": {
+  "de": "Ein Dokument läuft nächsten Monat ab",
+  "es": "Un documento caduca el mes que viene",
+  "fr": "Un document expire le mois prochain",
+  "hi": "एक दस्तावेज़ अगले महीने समाप्त होगा",
+  "it": "Un documento scade il mese prossimo",
+  "ja": "来月期限が切れる書類があります",
+  "pt": "Um documento caduca no próximo mês",
+  "zh": "有一份证件将在下个月到期"
+ },
+ "Help!": {
+  "de": "Hilfe!",
+  "es": "¡Socorro!",
+  "fr": "À l'aide !",
+  "hi": "बचाओ!",
+  "it": "Aiuto!",
+  "ja": "助けて！",
+  "pt": "Socorro!",
+  "zh": "救命！"
+ },
+ "WANTED": {
+  "de": "GESUCHT",
+  "es": "SE BUSCA",
+  "fr": "RECHERCHÉ",
+  "hi": "वॉन्टेड",
+  "it": "RICERCATO",
+  "ja": "指名手配",
+  "pt": "PROCURADO",
+  "zh": "通缉"
+ },
+ "That page is too big to check.": {
+  "de": "Diese Seite ist zu groß zum Prüfen.",
+  "es": "Esa página es demasiado grande para revisarla.",
+  "fr": "Cette page est trop lourde à vérifier.",
+  "hi": "यह पेज जाँचने के लिए बहुत बड़ा है।",
+  "it": "Questa pagina è troppo grande da controllare.",
+  "ja": "このページは大きすぎて確認できません。",
+  "pt": "Essa página é grande demais para verificar.",
+  "zh": "该页面太大，无法检查。"
+ },
+ "Couldn't reach the page — no connection, or the site blocked the check.": {
+  "de": "Die Seite war nicht erreichbar – keine Verbindung, oder die Website hat die Prüfung blockiert.",
+  "es": "No se pudo llegar a la página: sin conexión o la web bloqueó la comprobación.",
+  "fr": "Page injoignable — pas de connexion, ou le site a bloqué la vérification.",
+  "hi": "पेज तक नहीं पहुँच सके — कनेक्शन नहीं, या साइट ने जाँच रोक दी।",
+  "it": "Pagina non raggiungibile: nessuna connessione, o il sito ha bloccato il controllo.",
+  "ja": "ページにアクセスできませんでした。接続がないか、サイトが確認をブロックしました。",
+  "pt": "Não foi possível chegar à página — sem ligação, ou o site bloqueou a verificação.",
+  "zh": "无法访问该页面——没有网络，或网站阻止了检查。"
+ },
+ "No number found on the page. Some shops only show prices after the page runs scripts — try the product's mobile page, or add the words next to the price.": {
+  "de": "Keine Zahl auf der Seite gefunden. Manche Shops zeigen Preise erst nach Skripten – versuch die mobile Produktseite oder gib die Wörter neben dem Preis an.",
+  "es": "No se encontró ningún número en la página. Algunas tiendas solo muestran precios tras ejecutar scripts: prueba la página móvil del producto o añade las palabras junto al precio.",
+  "fr": "Aucun nombre trouvé sur la page. Certaines boutiques n'affichent les prix qu'après des scripts — essayez la page mobile du produit, ou ajoutez les mots à côté du prix.",
+  "hi": "पेज पर कोई संख्या नहीं मिली। कुछ दुकानें स्क्रिप्ट चलने के बाद ही कीमत दिखाती हैं — प्रोडक्ट का मोबाइल पेज आज़माएँ, या कीमत के पास के शब्द जोड़ें।",
+  "it": "Nessun numero trovato nella pagina. Alcuni negozi mostrano i prezzi solo dopo aver eseguito script: prova la pagina mobile del prodotto o aggiungi le parole accanto al prezzo.",
+  "ja": "ページに数字が見つかりませんでした。スクリプト実行後に価格を表示するショップもあります。商品のモバイルページを試すか、価格の近くの言葉を追加してください。",
+  "pt": "Nenhum número encontrado na página. Algumas lojas só mostram preços depois de correr scripts — experimente a página móvel do produto ou junte as palavras ao lado do preço.",
+  "zh": "页面上没找到数字。有些商店要运行脚本后才显示价格——试试商品的手机版页面，或填写价格旁边的文字。"
+ },
+ "How was your day?": {
+  "de": "Wie war dein Tag?",
+  "es": "¿Qué tal tu día?",
+  "fr": "Comment s'est passée votre journée ?",
+  "hi": "आपका दिन कैसा रहा?",
+  "it": "Com'è andata la giornata?",
+  "ja": "今日はどんな一日でしたか？",
+  "pt": "Como foi o seu dia?",
+  "zh": "今天过得怎么样？"
+ },
+ "Saved — a good day 🟢": {
+  "de": "Gespeichert – ein guter Tag 🟢",
+  "es": "Guardado: un día bueno 🟢",
+  "fr": "Enregistré — une bonne journée 🟢",
+  "hi": "सेव — एक अच्छा दिन 🟢",
+  "it": "Salvato: una giornata buona 🟢",
+  "ja": "保存しました — 良い日 🟢",
+  "pt": "Guardado — um dia bom 🟢",
+  "zh": "已保存——美好的一天 🟢"
+ },
+ "Saved — a hard day 🔴": {
+  "de": "Gespeichert – ein schwerer Tag 🔴",
+  "es": "Guardado: un día difícil 🔴",
+  "fr": "Enregistré — une journée difficile 🔴",
+  "hi": "सेव — एक कठिन दिन 🔴",
+  "it": "Salvato: una giornata difficile 🔴",
+  "ja": "保存しました — つらい日 🔴",
+  "pt": "Guardado — um dia difícil 🔴",
+  "zh": "已保存——艰难的一天 🔴"
+ },
+ "Running shoes": {
+  "de": "Laufschuhe",
+  "es": "Zapatillas de correr",
+  "fr": "Chaussures de course",
+  "hi": "रनिंग शूज़",
+  "it": "Scarpe da corsa",
+  "ja": "ランニングシューズ",
+  "pt": "Sapatilhas de corrida",
+  "zh": "跑鞋"
+ },
+ "Add another message": {
+  "de": "Noch eine Nachricht aufnehmen",
+  "es": "Añadir otro mensaje",
+  "fr": "Ajouter un autre message",
+  "hi": "एक और संदेश जोड़ें",
+  "it": "Aggiungi un altro messaggio",
+  "ja": "メッセージをもう1つ追加",
+  "pt": "Adicionar outra mensagem",
+  "zh": "再添加一条留言"
  }
 }

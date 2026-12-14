@@ -62,6 +62,14 @@ import androidx.compose.ui.unit.dp
 import com.handytools.app.BuildConfig
 import com.handytools.app.HandyApp
 import com.handytools.app.ads.BannerAd
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.outlined.ExpandLess
+import androidx.compose.material.icons.outlined.DarkMode
 
 const val PRIVACY_URL = "https://manan99991.github.io/tenzy/privacy.html"
 const val SUPPORT_EMAIL = "tenzy.app@gmail.com"
@@ -74,78 +82,108 @@ fun SettingsScreen(onOpen: (String) -> Unit) {
 
     if (showAbout) AboutDialog(onDismiss = { showAbout = false })
 
+    var themesOpen by remember { mutableStateOf(false) }
+    val t = com.handytools.app.I18n
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter)) {
-            Spacer(Modifier.height(HandyTokens.Space8))
-            Text(com.handytools.app.I18n.t("Settings"), style = MaterialTheme.typography.headlineMedium)
-            Spacer(Modifier.height(HandyTokens.Space16))
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = HandyTokens.Gutter),
+            verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            // The concepts' head (13 Dec): a big title and one line on the aurora — the same as the iPhone.
+            Column(Modifier.padding(top = HandyTokens.Space8)) {
+                Text(t.t("Settings"), fontSize = 34.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
+                Text(t.t("Make Tenzy yours"), fontSize = 16.sp, color = Handy.palette.textSecondary)
+            }
 
-            // Pro card
-            HCard(Modifier.fillMaxWidth(), onClick = { if (!premium) onOpen("paywall") }) {
-                Row(Modifier.padding(HandyTokens.Space16), verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.size(44.dp).background(if (premium) HandyColors.Accent else Handy.palette.accentSoft, CircleShape), contentAlignment = Alignment.Center) {
-                        Icon(Icons.Outlined.WorkspacePremium, null, tint = if (premium) Color.White else HandyColors.Accent)
-                    }
-                    Spacer(Modifier.width(HandyTokens.Space12))
-                    Column(Modifier.weight(1f)) {
-                        Text(if (premium) "Tenzy Pro" else "Go Pro", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold))
-                        Text(if (com.handytools.app.BuildConfig.INTERNAL_UNLOCK) "Internal testing build — everything unlocked, no limits." else if (premium) com.handytools.app.I18n.t("Every tool unlimited. No daily limits.") else com.handytools.app.I18n.f("%@ a month or %@ a year. Every tool, no daily limits.", com.handytools.app.HandyApp.instance.billing.monthlyPriceShown, com.handytools.app.HandyApp.instance.billing.yearlyPriceShown),
-                            style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-                    }
-                    if (!premium) Icon(Icons.Outlined.ChevronRight, null, tint = Handy.palette.textSecondary)
+            // Tenzy Pro banner: crown square, what it is, a lime See Pro.
+            Row(Modifier.fillMaxWidth().glass(22.dp, tint = Color(0xFF8B5CFF), hero = true)
+                .clickable {
+                    if (!premium) onOpen("paywall")
+                    else if (!BuildConfig.INTERNAL_UNLOCK) ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/account/subscriptions?sku=tenzy_pro_yearly&package=${ctx.packageName}")))
+                }
+                .padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(Brush.linearGradient(listOf(Color(0xFF9B6BFF), Color(0xFF5B3BE0)))),
+                    contentAlignment = Alignment.Center) { Icon(Icons.Outlined.WorkspacePremium, null, tint = Color.White) }
+                Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(t.t("Tenzy Pro"), fontSize = 19.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
+                    Text(if (BuildConfig.INTERNAL_UNLOCK) "Internal testing build — everything unlocked" else if (premium) t.t("Every helper, no limits")
+                        else t.f("%@ a month or %@ a year", HandyApp.instance.billing.monthlyPriceShown, HandyApp.instance.billing.yearlyPriceShown),
+                        fontSize = 13.sp, color = Handy.palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+                Spacer(Modifier.width(4.dp))
+                Text(t.t(if (premium && !BuildConfig.INTERNAL_UNLOCK) "Manage subscription" else "See Pro"), fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+                    color = HandyColors.OnAccent, maxLines = 1,
+                    modifier = Modifier.clip(CircleShape).background(HandyColors.Accent).padding(horizontal = 16.dp, vertical = 8.dp))
+            }
+
+            // 1 — look, business, permissions.
+            Group {
+                Row2(Icons.Outlined.DarkMode, 0xFF7B5CFF, t.t("Theme"), value = (ThemeStore.selected.value ?: ThemeStore.load(ctx)).title,
+                    chevron = if (themesOpen) Icons.Outlined.ExpandLess else Icons.Outlined.ChevronRight) { themesOpen = !themesOpen }
+                if (themesOpen) Box(Modifier.padding(horizontal = 14.dp, vertical = 8.dp)) { ThemePicker(premium) { onOpen("paywall") } }
+                Divider2()
+                Row2(Icons.Outlined.Tune, 0xFF22C55E, t.t("Permissions"), t.t("Camera, mic, location, photos")) {
+                    ctx.startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${ctx.packageName}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                }
+                Divider2()
+                Row2(Icons.Outlined.Autorenew, 0xFFEC4899, t.t("Smart autoruns"), t.t("Jobs Tenzy does for you at the end of the day")) { onOpen("autoruns") }
+                Divider2()
+                Box(Modifier.padding(horizontal = 6.dp)) { BusinessSwitchRow() }
+            }
+
+            // 2 — help.
+            Group {
+                Row2(Icons.Outlined.Star, 0xFFF59E0B, t.t("Rate Tenzy"), t.t("30 seconds, means a lot")) {
+                    ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${ctx.packageName}")))
+                }
+                Divider2()
+                Row2(Icons.Outlined.Share, 0xFF0EA5E9, t.t("Share Tenzy with a friend")) {
+                    ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain")
+                        .putExtra(Intent.EXTRA_TEXT, "https://play.google.com/store/apps/details?id=${ctx.packageName}"), null))
+                }
+                Divider2()
+                Row2(Icons.Outlined.Mail, 0xFF6366F1, t.t("Send feedback"), SUPPORT_EMAIL) {
+                    ctx.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$SUPPORT_EMAIL?subject=Tenzy%20Android%20${BuildConfig.VERSION_NAME}")))
                 }
             }
-            if (premium && !com.handytools.app.BuildConfig.INTERNAL_UNLOCK) {
-                HTextButton("Manage subscription") {
-                    ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/account/subscriptions?sku=tenzy_pro_yearly&package=${ctx.packageName}")))
-                }
+
+            // 3 — privacy and about.
+            Group {
+                Row2(Icons.Outlined.Lock, 0xFF10B981, t.t("Privacy"), t.t("Everything stays on your phone")) { onOpen("privacy") }
+                Divider2()
+                Row2(Icons.Outlined.Info, 0xFF64748B, t.t("About"), "Version ${BuildConfig.VERSION_NAME} · Made by one person in Illinois") { showAbout = true }
             }
-
-            Spacer(Modifier.height(HandyTokens.Space24))
-            SettingsSectionLabel("You")
-            BusinessSwitchRow()
-
-            Spacer(Modifier.height(HandyTokens.Space24))
-            SettingsSectionLabel("Appearance")
-            Text(com.handytools.app.I18n.t("Theme"), style = MaterialTheme.typography.bodyLarge)
-            Spacer(Modifier.height(HandyTokens.Space4))
-            Text(if (premium) "Tap to switch — applies instantly." else "Aurora is free; the rest come with Pro.",
-                style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
-            Spacer(Modifier.height(HandyTokens.Space12))
-            ThemePicker(premium) { onOpen("paywall") }
-
-            Spacer(Modifier.height(HandyTokens.Space24))
-            SettingsSectionLabel("What Tenzy does")
-            Text(com.handytools.app.I18n.t("Every tool in one place. It all runs on your phone."),
-                style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
             Spacer(Modifier.height(HandyTokens.Space8))
-            SettingsRow(Icons.Outlined.Apps, "All ${TOOLS.size} tools", "Browse every tool and open any one") { onOpen("alltools") }
-            SettingsRow(Icons.Outlined.Autorenew, com.handytools.app.I18n.t("Smart autoruns"), com.handytools.app.I18n.t("Jobs Tenzy does for you at the end of the day")) { onOpen("autoruns") }
-
-            Spacer(Modifier.height(HandyTokens.Space24))
-            SettingsSectionLabel("App")
-            SettingsRow(Icons.Outlined.Tune, "Permissions", "Manage camera, photos, contacts & more in Android Settings") {
-                ctx.startActivity(
-                    Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${ctx.packageName}"))
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                )
-            }
-            SettingsRow(Icons.Outlined.Restore, com.handytools.app.I18n.t("Recently deleted"), com.handytools.app.I18n.t("Put back anything from the last 30 days")) { onOpen("recentlydeleted") }
-            SettingsRow(Icons.Outlined.Lock, "Privacy", "What stays on your phone (everything)") { onOpen("privacy") }
-
-            Spacer(Modifier.height(HandyTokens.Space24))
-            SettingsSectionLabel("Help")
-            SettingsRow(Icons.Outlined.Mail, "Send feedback", SUPPORT_EMAIL) {
-                ctx.startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$SUPPORT_EMAIL?subject=Tenzy%20Android%20${BuildConfig.VERSION_NAME}")))
-            }
-            SettingsRow(Icons.Outlined.Star, "Rate Tenzy", "30 seconds, means a lot") {
-                ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${ctx.packageName}")))
-            }
-            SettingsRow(Icons.Outlined.Info, "About", "Version ${BuildConfig.VERSION_NAME} · Made by one person in Illinois") { showAbout = true }
-
-            Spacer(Modifier.height(HandyTokens.Space24))
         }
         BannerAd()
+    }
+}
+
+@Composable
+private fun Group(content: @Composable () -> Unit) {
+    Column(Modifier.fillMaxWidth().glass(22.dp)) { content() }
+}
+
+@Composable
+private fun Divider2() {
+    Box(Modifier.padding(start = 62.dp).fillMaxWidth().height(0.75.dp).background(Handy.palette.border.copy(alpha = 0.6f)))
+}
+
+/** One row of the concepts' grouped list: a coloured icon square, the name, a line or the value, a chevron. */
+@Composable
+private fun Row2(icon: ImageVector, hex: Long, title: String, sub: String? = null, value: String? = null,
+                 chevron: ImageVector = Icons.Outlined.ChevronRight, onClick: () -> Unit) {
+    val tint = Color(hex)
+    Row(Modifier.fillMaxWidth().heightIn(min = 54.dp).clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).background(Brush.linearGradient(listOf(tint, tint.copy(alpha = 0.7f)))),
+            contentAlignment = Alignment.Center) { Icon(icon, null, Modifier.size(19.dp), tint = Color.White) }
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(title, fontSize = 16.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (sub != null) Text(sub, fontSize = 12.sp, color = Handy.palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        if (value != null) Text(value, fontSize = 15.sp, color = Handy.palette.textSecondary, maxLines = 1)
+        Icon(chevron, null, Modifier.size(20.dp), tint = Handy.palette.textSecondary)
     }
 }
 

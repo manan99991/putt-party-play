@@ -15,6 +15,9 @@ struct DayDiaryView: View {
     @State private var recordingMood: DayDiary.Mood?
     /// Just saved: the optional "want to say why?" step is showing.
     @State private var askWhy: DayDiary.Mood?
+    /// Today is finished (a message saved, or "That's all"): one calm card, never the Good/Bad question again
+    /// (Manan, 13 Dec: "after the message is saved it should have saved everything… no point in asking me again").
+    @State private var finished: DayDiary.Mood?
     @State private var started: Date?
     @State private var saving = false
     @State private var thanks: String?
@@ -34,8 +37,10 @@ struct DayDiaryView: View {
         ToolPage(title: "Mood Diary", subtitle: "How did today go? One tap saves it — then say why if you like. Private, locked, only on your phone.", working: saving) {
             VStack(spacing: HandySpacing.s16) {
                 Text(DayDiary.diaryDay().formatted(date: .complete, time: .omitted)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                if let r = recordingMood { recordingCard(r) } else if let m = askWhy { followUp(m) } else { moodButton }
-                if let t = thanks {
+                if let r = recordingMood { recordingCard(r) } else if let m = finished { finishedCard(m) } else if let m = askWhy { followUp(m) } else { moodButton }
+                if finished != nil {
+                    EmptyView()
+                } else if let t = thanks {
                     Label { Text(L(t)).font(HandyFont.body) } icon: { Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.green) }
                         .cardStyle(padding: HandySpacing.s12).transition(.opacity)
                 } else if let d = today {
@@ -57,6 +62,8 @@ struct DayDiaryView: View {
         }
         .onAppear {
             today = DiaryStore.shared.day(DayDiary.key(DayDiary.diaryDay()))
+            // Already answered today (e.g. from the notification): show it as done, don't ask Good or Bad again.
+            if finished == nil, recordingMood == nil, !recordNow, let d = today { finished = d.mood }
             // From the notification: if the day's answer is in, start recording for it; otherwise ask Good or Bad first.
             if recordNow, recordingMood == nil, let m = today?.mood { startRecording(m) }
         }
@@ -119,6 +126,29 @@ struct DayDiaryView: View {
         }
         .frame(maxWidth: .infinity)
         .cardStyle(padding: HandySpacing.s16)
+        .transition(.opacity.combined(with: .scale(scale: 0.96)))
+    }
+
+    /// The day is done: what was saved, and the one optional thing left — another message.
+    private func finishedCard(_ mood: DayDiary.Mood) -> some View {
+        let good = mood == .good
+        let notes = today?.notes.count ?? 0
+        return VStack(spacing: HandySpacing.s12) {
+            Circle().fill(good ? Color(hex: 0x2FBF71) : Color(hex: 0xFF5A5F)).frame(width: 84, height: 84)
+                .overlay(Image(systemName: "checkmark").font(.system(size: 34, weight: .bold)).foregroundStyle(.white))
+            Text(good ? L("Saved — a good day") : L("Saved — a hard day")).font(HandyFont.title)
+            Text(L(DayDiary.message(for: mood))).font(HandyFont.body).foregroundStyle(HandyColor.textSecondary)
+                .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+            if notes > 0 {
+                Label("\(notes) \(L("voice note(s)"))", systemImage: "waveform").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+            }
+            Button { finished = nil; startRecording(mood) } label: {
+                Label(notes > 0 ? L("Add another message") : L("Record a short message"), systemImage: "mic").font(HandyFont.caption)
+            }.textButton().accessibilityIdentifier("day-add-message")
+        }
+        .frame(maxWidth: .infinity)
+        .cardStyle(padding: HandySpacing.s16)
+        .accessibilityIdentifier("day-finished")
         .transition(.opacity.combined(with: .scale(scale: 0.96)))
     }
 
@@ -215,7 +245,7 @@ struct DayDiaryView: View {
 
     private func done(_ mood: DayDiary.Mood) {
         HandyHaptics.success()
-        withAnimation { thanks = DayDiary.message(for: mood) }
+        withAnimation { askWhy = nil; finished = mood; thanks = DayDiary.message(for: mood) }
     }
 }
 

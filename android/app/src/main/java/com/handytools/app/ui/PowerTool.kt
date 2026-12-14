@@ -48,6 +48,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.handytools.app.ads.BannerAd
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.unit.sp
+import androidx.compose.material.icons.outlined.Close
 
 /**
  * The approved power-tool page (HTML prototype v5): a hero band with the tool's card art, the
@@ -72,6 +75,44 @@ fun PowerToolPage(
     val tool = ALL_TOOLS.firstOrNull { it.route == route }
         ?: HTool(route, route.replaceFirstChar { it.uppercase() }, "", 0, 0)
     val back = LocalOnBackPressedDispatcherOwner.current
+    val aurora = isAurora()
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    // The tool's 3D art (the iPhone's art-<id>), else its icon.
+    val art = androidx.compose.runtime.remember(route) { ctx.resources.getIdentifier("art_" + route.replace('-', '_'), "drawable", ctx.packageName) }
+    val headerArt = if (art != 0) art else themedIconRes(route).let { if (it != 0) it else tool.iconRes }
+    if (aurora) {
+        // 13 Dec, the Figma tool page (as the iPhone): a round glass X, the name small in the middle of the bar, then a
+        // glass header card with the tool's art large, its name big and one line on what it does.
+        Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+            Box(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = HandyTokens.Gutter, vertical = 6.dp)) {
+                Box(Modifier.align(Alignment.CenterStart).size(40.dp).glass(20.dp)
+                    .clickable { back?.onBackPressedDispatcher?.onBackPressed() }
+                    .semantics { contentDescription = "Back" }, contentAlignment = Alignment.Center) {
+                    Icon(androidx.compose.material.icons.Icons.Outlined.Close, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onBackground)
+                }
+                Text(com.handytools.app.I18n.t(tool.name), Modifier.align(Alignment.Center).padding(horizontal = 52.dp),
+                    color = MaterialTheme.colorScheme.onBackground, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+            }
+            Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).imePadding()) {
+                Column(Modifier.padding(horizontal = HandyTokens.Gutter).padding(top = 6.dp, bottom = 12.dp).fillMaxWidth()
+                    .glass(26.dp, tint = accent ?: toolTint(route), hero = true).padding(horizontal = 16.dp, vertical = 14.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally) {
+                    if (headerArt != 0) Image(painterResource(headerArt), null, Modifier.size(86.dp))
+                    Spacer(Modifier.height(6.dp))
+                    Text(com.handytools.app.I18n.t(tool.name), color = MaterialTheme.colorScheme.onBackground, fontSize = 28.sp,
+                        fontWeight = FontWeight.Bold, textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2)
+                    if (tool.about.isNotEmpty()) {
+                        Spacer(Modifier.height(4.dp))
+                        Text(com.handytools.app.I18n.t(tool.about), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                    }
+                }
+                PowerToolBody(tabs, selected, onTab, tabIcons, content)
+            }
+            BannerAd()
+        }
+        return
+    }
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         // Top bar: a clear, always-tappable back arrow, then the tool's icon and name on one line.
         // Kept on its own row so the back control and the title can never overlap or merge.
@@ -146,6 +187,23 @@ fun PowerToolPage(
         }
         BannerAd()
     }
+}
+
+/** The option chips and the tool's own controls, shared by both page looks. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ColumnScope.PowerToolBody(tabs: List<String>, selected: Int, onTab: (Int) -> Unit,
+                                      tabIcons: List<androidx.compose.ui.graphics.vector.ImageVector>?, content: @Composable ColumnScope.() -> Unit) {
+    if (tabs.isNotEmpty()) {
+        FlowRow(
+            Modifier.fillMaxWidth().padding(horizontal = HandyTokens.Gutter).padding(bottom = 10.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            tabs.forEachIndexed { i, t -> HChip(t, selected = i == selected, leading = tabIcons?.getOrNull(i)) { onTab(i) } }
+        }
+    }
+    Column(Modifier.fillMaxWidth().padding(horizontal = HandyTokens.Gutter).padding(bottom = 20.dp), content = content)
 }
 
 /** Each tool's signature colour, used for the soft page backdrop so every tool's page has its own
