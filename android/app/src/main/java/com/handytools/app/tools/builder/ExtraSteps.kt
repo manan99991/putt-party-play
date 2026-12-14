@@ -233,6 +233,14 @@ object ExtraSteps {
                 }
                 b == Block.VIDEO_ROTATE && input is Payload.Clip ->
                     VideoSteps.rotate(ctx, input.uri, TextTidy.turnDegrees(step.settings["turn"]))?.let { clip(it) } ?: fail()
+                // Burned-in captions: the phone's own recogniser writes out each stretch of the sound, shown as it is said.
+                b == Block.VIDEO_CAPTIONS && input is Payload.Clip -> {
+                    RunProgress.begin()
+                    val (made, why) = try {
+                        VideoSteps.captions(ctx, input.uri, (step.settings["lang"] ?: "auto").let { if (it == "auto" || it.isBlank()) null else it }) { p -> RunProgress.set(p) }
+                    } finally { RunProgress.end() }
+                    if (made != null) clip(made) else if (why != null) stop(why) else fail()
+                }
                 b == Block.VIDEO_VERTICAL && input is Payload.Clip ->
                     VideoSteps.vertical(ctx, input.uri, blurredEdges = step.settings["fit"] == "blur")?.let { clip(it) } ?: fail()
                 b == Block.VIDEO_GIF && input is Payload.Clip -> {

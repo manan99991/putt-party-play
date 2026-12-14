@@ -61,6 +61,12 @@ object FileTranscriber {
         }
     }
 
+    /** Recognises one piece of plain 16-bit mono sound already on disk (a caption's stretch of a video). Null if nothing was heard or it can't run. */
+    suspend fun recognisePcm(ctx: Context, pcm: File, sampleRate: Int, langTag: String? = null, timeoutMs: Long = 30_000): String? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || !SpeechRecognizer.isRecognitionAvailable(ctx)) return null
+        return withTimeoutOrNull(timeoutMs) { recognise(ctx, pcm, sampleRate, langTag) }
+    }
+
     private data class Pcm(val file: File, val sampleRate: Int)
 
     /** Any supported sound file as plain 16-bit mono sound in a temporary file, with its sample rate. Null when it can't be read. The caller deletes the file. */

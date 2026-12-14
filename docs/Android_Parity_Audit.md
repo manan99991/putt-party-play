@@ -61,6 +61,27 @@ no Celebrate engine yet (50 celebrations with decorations and a greeting kept cl
 
 Not started yet: the other 34 ready-made tools and the partial tools listed below.
 
+## Progress on branch `android-parity-builder` (14 Dec)
+
+Build your own and the gaps left in the newly ported tools. "Proven" = the build, unit tests and on-device tests that
+check the output passed in CI; "Built" = compiled and unit-tested, device test written but not yet green.
+
+| Item | Status | Still short of the iPhone |
+|---|---|---|
+| `videoCelebrate` + Celebrate engine (51 celebrations, decorations, greeting clear of faces) | Built: build+unit 49358616568; device tests in `BuilderParityOnDeviceTest` (RUNS) | Light layers sit over the video with alpha and a soft halo (iPhone screen-blends them onto the picture); the step's words use one font (the Celebrate tool's font/colour/drag controls belong to Video Studio, a partial tool). |
+| 34 ready-made tools (13 voices, portal/ID, listen/summary, business, flipbook, celebrate…) | Built: same runs; device tests run 12 of them on made-up input | `reel-captions` and the captions step now run on Android 13+ phones with an on-device recogniser (captions timed per short stretch of sound, not per word as on the iPhone); the test emulator has no recogniser, so they aren't device-proven. `photo-sell` needs the one-time cut-out download. The flipbook has no "try another animation" finish yet. |
+| Run screen progress (bar + time left, clock otherwise) and video preview before Save or share | Built | Leaving the run screen still stops a run (no background service for built tools). |
+| Text Studio + Rewrite step without Gemini Nano (rule-based tone, expand, reply, subject lines) | Built; TextRulesTest; page test | Rules only reword; Nano phones still get the model. |
+| Contacts: groups, contact photo, plan a call or visit (drive estimate, leave-now alert, Call/Directions, Test run, calendar) | Built; ContactBookTest; page test | Drive time is an estimate from straight-line distance (no routing service). |
+| Business Cards set the contact photo | Built; device test | — |
+| See & Read keeps Read text in the hub | Built; page test | — |
+| Measure draws the numbers on the photo (Share picture) | Built; device test | — |
+| Plan My Day hands worries/decisions/questions to Think it through | Built; ThinkKindTest; page test | Think it through (a partial tool on `android-parity-partials`) must read `ThinkSeed.take()` when it opens to show the handed-over words. |
+| Menu Assistant two-letter misread fixes with the phone's dictionary | Built; MenuReaderTest | — |
+| Animated stickers in WhatsApp packs (animated WebP built in Kotlin) | Built; AnimatedWebpTest; device test | — |
+| Plan My Day nearby stores with drive times, "show my list when I get here" | Not done | Needs a places search service (a new network call the privacy policy must name) and background location for geofences (a Play declaration). Manan's call. |
+| iOS: Plan My Day step notifications open Plan My Day | Fixed; UntangleCheckInTests in ios/REPRO_TESTS.txt | Waiting for a Mac run. |
+
 ## Missing on Android
 
 | iPhone tool | What it does on iPhone | Android today |
