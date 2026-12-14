@@ -1,10 +1,57 @@
-e: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/builder/BuilderScreen.kt:222:59 No value passed for parameter 'onOpenInstead'.
-e: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/builder/BuilderScreen.kt:222:78 Argument type mismatch: actual type is 'kotlin.Function0<kotlin.Unit>', but 'kotlin.String' was expected.
-> Task :app:compileDebugKotlin FAILED
-BUILD FAILED in 2m 12s
+e: Daemon compilation failed: null
+exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:267:63: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:442:37: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:491:37: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:218:38: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:192:108: warning: 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:195:28: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:486:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+BUILD SUCCESSFUL in 5m 46s
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libface_detector_v2_jni.so, libimage_processing_util_jni.so, liblanguage_id_l2c_jni.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libsurface_util_jni.so, libtensorflowlite_jni.so, libtranslate_jni.so, libxeno_native.so.
-e: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/builder/BuilderScreen.kt:222:59 No value passed for parameter 'onOpenInstead'.
-e: file:///home/runner/work/putt-party-play/putt-party-play/android/app/src/main/java/com/handytools/app/tools/builder/BuilderScreen.kt:222:78 Argument type mismatch: actual type is 'kotlin.Function0<kotlin.Unit>', but 'kotlin.String' was expected.
-> Task :app:compileDebugKotlin FAILED
-BUILD FAILED in 2m 20s
+e: Daemon compilation failed: null
+exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:267:63: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:442:37: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:491:37: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt:218:38: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:192:108: warning: 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:195:28: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:486:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
+BUILD SUCCESSFUL in 6m 4s
+-rw-r--r-- 1 runner runner 375837207 Dec 14 16:29 app/build/outputs/apk/debug/app-debug.apk
+FILEOPEN| Open with, file:// MKV, no type: page ok
 
+== device tests
+INSTRUMENTATION_STATUS: test=openWithAFileAddressAndNoTypeLandsOnTheFilePage
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=openWithAFileAddressAndNoTypeLandsOnTheFilePage
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=shareOfTwoFilesSharesOnePage
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=shareOfTwoFilesSharesOnePage
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=openWithAnOctetStreamVOBLandsOnTheFilePage
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=openWithAnOctetStreamVOBLandsOnTheFilePage
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=shareOfAnUnknownFileGetsThePageWithTheWaysOn
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=shareOfAnUnknownFileGetsThePageWithTheWaysOn
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: test=openWithAPdfLandsOnTheFilePage
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: test=openWithAPdfLandsOnTheFilePage
+INSTRUMENTATION_STATUS_CODE: 0
+OK (5 tests)
+== what each door showed
+FILEOPEN| Open with, file:// MKV, no type: page ok
+FILEOPEN| Open with, MKV: opened
+FILEOPEN| Share, PDF + ZIP: page ok
+FILEOPEN| one of two, the ZIP: page ok
+FILEOPEN| the ZIP on its own: opened
+FILEOPEN| Open with, VOB as octet-stream: page ok
+FILEOPEN| Open with, VOB: opened
+FILEOPEN| Share, unknown .xyz: page ok
+FILEOPEN| Share, unknown .xyz: opened
+FILEOPEN| Open with, PDF: page ok
+FILEOPEN| Open with, PDF: opened
+== app errors
