@@ -17,8 +17,8 @@ latest
 ++ tail -1
 ++ ls -d /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager
 + SDKM=/usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager
-+ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses
 + yes
++ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses
 yes: standard output: Broken pipe
 + for try in 1 2 3
 + /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --install platform-tools emulator 'system-images;android-34;google_apis;x86_64'
@@ -38,15 +38,15 @@ Loading package information...                                                  
 Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
 + ls -la /home/runner/.android/avd
 total 16
-drwxr-xr-x 3 runner runner 4096 Dec 14 03:05 .
-drwxr-xr-x 3 runner runner 4096 Dec 14 03:05 ..
-drwxr-xr-x 2 runner runner 4096 Dec 14 03:05 shot.avd
--rw-r--r-- 1 runner runner   81 Dec 14 03:05 shot.ini
+drwxr-xr-x 3 runner runner 4096 Dec 14 03:43 .
+drwxr-xr-x 3 runner runner 4096 Dec 14 03:43 ..
+drwxr-xr-x 2 runner runner 4096 Dec 14 03:43 shot.avd
+-rw-r--r-- 1 runner runner   81 Dec 14 03:43 shot.ini
 + /usr/local/lib/android/sdk/emulator/emulator -list-avds
 shot
 + export PATH=/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/platform-tools:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
 + PATH=/usr/local/lib/android/sdk/emulator:/usr/local/lib/android/sdk/platform-tools:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
-+ EMU=2652
++ EMU=2830
 + nohup emulator -avd shot -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none -accel on
 ++ seq 1 90
 + for i in $(seq 1 90)
@@ -54,7 +54,7 @@ shot
 ++ tr -d '\r'
 + b=
 + '[' '' = 1 ']'
-+ kill -0 2652
++ kill -0 2830
 + '[' 1 -eq 0 ']'
 + sleep 10
 + for i in $(seq 1 90)
@@ -62,7 +62,7 @@ shot
 ++ tr -d '\r'
 + b=
 + '[' '' = 1 ']'
-+ kill -0 2652
++ kill -0 2830
 + '[' 2 -eq 0 ']'
 + sleep 10
 + for i in $(seq 1 90)
@@ -70,7 +70,7 @@ shot
 ++ tr -d '\r'
 + b=
 + '[' '' = 1 ']'
-+ kill -0 2652
++ kill -0 2830
 + '[' 3 -eq 0 ']'
 + sleep 10
 + for i in $(seq 1 90)
@@ -78,12 +78,12 @@ shot
 ++ tr -d '\r'
 + b=
 + '[' '' = 1 ']'
-+ kill -0 2652
++ kill -0 2830
 + '[' 4 -eq 0 ']'
 + sleep 10
 + for i in $(seq 1 90)
-++ tr -d '\r'
 ++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
 + b=1
 + '[' 1 = 1 ']'
 + break
@@ -102,14 +102,14 @@ INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2b
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6656
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x70ce23201000 as it is in the protected range from 0x70cd83200000 to 0x70ce23400000
+WARNING: cannnot unmap ptr 0x7953c0601000 as it is in the protected range from 0x795320600000 to 0x7953c0800000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2652/jwks/9e6189a4-4ff4-482f-a60e-357033a72f05/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2652/jwks/9e6189a4-4ff4-482f-a60e-357033a72f05 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2830/jwks/9e63aff1-c683-466f-a133-8ea243fec412/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2830/jwks/9e63aff1-c683-466f-a133-8ea243fec412 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2652.ini
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2830.ini
 INFO         | Activated packet streamer for bluetooth emulation
 INFO         | Successfully initialized netsim WiFi
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
@@ -118,7 +118,7 @@ INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 34324 ms
+INFO         | Boot completed in 31753 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
 + adb shell settings put global hide_error_dialogs 1
 + adb shell settings put global window_animation_scale 0
@@ -136,708 +136,780 @@ Success
 + adb shell cmd uimode night no
 Night mode: no
 + sleep 2
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route home
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 5004
-WaitTime: 5014
+TotalTime: 5515
+WaitTime: 5527
 Complete
 + sleep 6
++ '[' home = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route settings
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3311
-WaitTime: 3317
+TotalTime: 3653
+WaitTime: 3769
 Complete
 + sleep 6
++ '[' settings = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route privacy
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3440
-WaitTime: 3461
+TotalTime: 4032
+WaitTime: 4089
 Complete
 + sleep 6
++ '[' privacy = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route onboarding
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2540
-WaitTime: 2556
+TotalTime: 1967
+WaitTime: 1971
 Complete
 + sleep 6
++ '[' onboarding = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route invoice
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 4225
-WaitTime: 4233
+TotalTime: 2838
+WaitTime: 2841
 Complete
 + sleep 6
++ '[' invoice = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route fileviewer
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3739
-WaitTime: 3798
+TotalTime: 2729
+WaitTime: 2749
 Complete
 + sleep 6
++ '[' fileviewer = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route docs
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3374
-WaitTime: 3377
+TotalTime: 2415
+WaitTime: 2419
 Complete
 + sleep 6
++ '[' docs = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route media
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2485
-WaitTime: 2596
+TotalTime: 2282
+WaitTime: 2328
 Complete
 + sleep 6
++ '[' media = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route cleanup
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2731
-WaitTime: 2735
+TotalTime: 2651
+WaitTime: 2656
 Complete
 + sleep 6
++ '[' cleanup = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route converter
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2415
-WaitTime: 2423
+TotalTime: 2244
+WaitTime: 2257
 Complete
 + sleep 6
++ '[' converter = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route instruments
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 3577
-WaitTime: 3640
+TotalTime: 2317
+WaitTime: 2322
 Complete
 + sleep 6
++ '[' instruments = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route safety
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2937
-WaitTime: 2986
+TotalTime: 2341
+WaitTime: 2419
 Complete
 + sleep 6
++ '[' safety = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route share
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2837
-WaitTime: 2868
+TotalTime: 2526
+WaitTime: 2593
 Complete
 + sleep 6
++ '[' share = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route network
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2673
-WaitTime: 2728
+TotalTime: 2250
+WaitTime: 2259
 Complete
 + sleep 6
++ '[' network = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route codes
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2365
-WaitTime: 2385
+TotalTime: 2791
+WaitTime: 2795
 Complete
 + sleep 6
++ '[' codes = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route scrubber
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2493
-WaitTime: 2495
+TotalTime: 2182
+WaitTime: 2186
 Complete
 + sleep 6
++ '[' scrubber = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route voice
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2819
-WaitTime: 2824
+TotalTime: 2219
+WaitTime: 2231
 Complete
 + sleep 6
++ '[' voice = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route translate
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2580
-WaitTime: 2614
+TotalTime: 2326
+WaitTime: 2332
 Complete
 + sleep 6
++ '[' translate = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route memory
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2477
-WaitTime: 2485
+TotalTime: 2329
+WaitTime: 2361
 Complete
 + sleep 6
++ '[' memory = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route sorted
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2495
-WaitTime: 2497
+TotalTime: 2579
+WaitTime: 2620
 Complete
 + sleep 6
++ '[' sorted = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route receipts
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2645
-WaitTime: 2653
+TotalTime: 2505
+WaitTime: 2554
 Complete
 + sleep 6
++ '[' receipts = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route flashlight
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2811
-WaitTime: 2837
+TotalTime: 2602
+WaitTime: 2651
 Complete
 + sleep 6
++ '[' flashlight = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route audioconvert
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2926
-WaitTime: 2931
+TotalTime: 2551
+WaitTime: 2554
 Complete
 + sleep 6
++ '[' audioconvert = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route audiocompress
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2902
-WaitTime: 2904
+TotalTime: 2606
+WaitTime: 2630
 Complete
 + sleep 6
++ '[' audiocompress = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route ringtone
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2958
-WaitTime: 2962
+TotalTime: 2371
+WaitTime: 2391
 Complete
 + sleep 6
++ '[' ringtone = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route audioedit
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2479
-WaitTime: 2500
+TotalTime: 2595
+WaitTime: 2598
 Complete
 + sleep 6
++ '[' audioedit = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route audiomix
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2495
-WaitTime: 2571
+TotalTime: 2368
+WaitTime: 2372
 Complete
 + sleep 6
++ '[' audiomix = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route audioclean
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2513
+TotalTime: 2507
 WaitTime: 2515
 Complete
 + sleep 6
++ '[' audioclean = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route audiotags
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2745
-WaitTime: 2808
+TotalTime: 2503
+WaitTime: 2511
 Complete
 + sleep 6
++ '[' audiotags = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route soundboard
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2685
-WaitTime: 2730
+TotalTime: 2595
+WaitTime: 2600
 Complete
 + sleep 6
++ '[' soundboard = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route meetingnotes
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2823
-WaitTime: 2879
+TotalTime: 2358
+WaitTime: 2360
 Complete
 + sleep 6
++ '[' meetingnotes = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route audiostudio
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2768
-WaitTime: 2788
+TotalTime: 2129
+WaitTime: 2132
 Complete
 + sleep 6
++ '[' audiostudio = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route speechnotes
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2852
-WaitTime: 2929
+TotalTime: 2408
+WaitTime: 2410
 Complete
 + sleep 6
++ '[' speechnotes = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route demo_audioedit
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2112
-WaitTime: 2134
+TotalTime: 1454
+WaitTime: 1457
 Complete
 + sleep 6
++ '[' demo_audioedit = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route demo_ringtone
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2249
-WaitTime: 2255
+TotalTime: 1634
+WaitTime: 1637
 Complete
 + sleep 6
++ '[' demo_ringtone = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route demo_audioclean
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1994
-WaitTime: 2003
+TotalTime: 1527
+WaitTime: 1529
 Complete
 + sleep 6
++ '[' demo_audioclean = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route demo_audiomix
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1952
-WaitTime: 1963
+TotalTime: 1852
+WaitTime: 1854
 Complete
 + sleep 6
++ '[' demo_audiomix = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route demo_soundboard
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1771
-WaitTime: 1774
+TotalTime: 1504
+WaitTime: 1506
 Complete
 + sleep 6
++ '[' demo_soundboard = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route demo_audiocompress
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1693
-WaitTime: 1699
+TotalTime: 1891
+WaitTime: 1912
 Complete
 + sleep 6
++ '[' demo_audiocompress = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route demo_audioconvert
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1718
-WaitTime: 1726
+TotalTime: 1789
+WaitTime: 1832
 Complete
 + sleep 6
++ '[' demo_audioconvert = demo_selftest ']'
++ adb exec-out screencap -p
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
++ adb shell am force-stop com.tenzy.toolkit
++ adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route demo_selftest
+Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
+TotalTime: 1344
+WaitTime: 1346
+Complete
++ sleep 6
++ '[' demo_selftest = demo_selftest ']'
++ sleep 40
 + adb exec-out screencap -p
 + for mode in light dark
 + '[' dark = dark ']'
 + adb shell cmd uimode night yes
 Night mode: yes
 + sleep 2
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route home
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2641
-WaitTime: 2648
+TotalTime: 2525
+WaitTime: 2532
 Complete
 + sleep 6
++ '[' home = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route settings
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2634
-WaitTime: 2643
+TotalTime: 2252
+WaitTime: 2286
 Complete
 + sleep 6
++ '[' settings = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route privacy
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2375
-WaitTime: 2422
+TotalTime: 2048
+WaitTime: 2057
 Complete
 + sleep 6
++ '[' privacy = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route onboarding
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1733
-WaitTime: 1736
+TotalTime: 1569
+WaitTime: 1582
 Complete
 + sleep 6
++ '[' onboarding = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route invoice
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2653
-WaitTime: 2658
+TotalTime: 2804
+WaitTime: 2834
 Complete
 + sleep 6
++ '[' invoice = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route fileviewer
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2718
-WaitTime: 2782
+TotalTime: 2288
+WaitTime: 2293
 Complete
 + sleep 6
++ '[' fileviewer = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route docs
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2828
-WaitTime: 2879
+TotalTime: 2527
+WaitTime: 2559
 Complete
 + sleep 6
++ '[' docs = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route media
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2517
-WaitTime: 2521
+TotalTime: 2328
+WaitTime: 2338
 Complete
 + sleep 6
++ '[' media = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route cleanup
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2426
-WaitTime: 2431
+TotalTime: 2631
+WaitTime: 2637
 Complete
 + sleep 6
++ '[' cleanup = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route converter
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2515
-WaitTime: 2516
+TotalTime: 2321
+WaitTime: 2324
 Complete
 + sleep 6
++ '[' converter = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route instruments
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2876
-WaitTime: 2907
+TotalTime: 2434
+WaitTime: 2480
 Complete
 + sleep 6
++ '[' instruments = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route safety
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2671
-WaitTime: 2713
+TotalTime: 2285
+WaitTime: 2292
 Complete
 + sleep 6
++ '[' safety = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route share
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2667
-WaitTime: 2681
+TotalTime: 2633
+WaitTime: 2635
 Complete
 + sleep 6
++ '[' share = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route network
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2840
-WaitTime: 2845
+TotalTime: 2554
+WaitTime: 2560
 Complete
 + sleep 6
++ '[' network = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route codes
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2476
-WaitTime: 2492
+TotalTime: 2345
+WaitTime: 2351
 Complete
 + sleep 6
++ '[' codes = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route scrubber
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2696
-WaitTime: 2711
+TotalTime: 2596
+WaitTime: 2621
 Complete
 + sleep 6
++ '[' scrubber = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route voice
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2368
-WaitTime: 2411
+TotalTime: 2305
+WaitTime: 2307
 Complete
 + sleep 6
++ '[' voice = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route translate
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2793
-WaitTime: 2798
+TotalTime: 2601
+WaitTime: 2615
 Complete
 + sleep 6
++ '[' translate = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route memory
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
@@ -845,347 +917,385 @@ Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
 TotalTime: 2478
-WaitTime: 2483
+WaitTime: 2552
 Complete
 + sleep 6
++ '[' memory = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route sorted
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2626
-WaitTime: 2718
+TotalTime: 2229
+WaitTime: 2233
 Complete
 + sleep 6
++ '[' sorted = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route receipts
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2833
-WaitTime: 2840
+TotalTime: 2276
+WaitTime: 2289
 Complete
 + sleep 6
++ '[' receipts = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route flashlight
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2961
-WaitTime: 3005
+TotalTime: 2380
+WaitTime: 2423
 Complete
 + sleep 6
++ '[' flashlight = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route audioconvert
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2835
-WaitTime: 2840
+TotalTime: 2282
+WaitTime: 2285
 Complete
 + sleep 6
++ '[' audioconvert = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route audiocompress
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2439
-WaitTime: 2445
+TotalTime: 2290
+WaitTime: 2294
 Complete
 + sleep 6
++ '[' audiocompress = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route ringtone
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2546
-WaitTime: 2551
+TotalTime: 2171
+WaitTime: 2175
 Complete
 + sleep 6
++ '[' ringtone = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route audioedit
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2317
-WaitTime: 2319
+TotalTime: 2438
+WaitTime: 2443
 Complete
 + sleep 6
++ '[' audioedit = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route audiomix
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2485
-WaitTime: 2489
+TotalTime: 2451
+WaitTime: 2456
 Complete
 + sleep 6
++ '[' audiomix = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route audioclean
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2854
-WaitTime: 2891
+TotalTime: 2253
+WaitTime: 2286
 Complete
 + sleep 6
++ '[' audioclean = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route audiotags
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2473
-WaitTime: 2500
+TotalTime: 2311
+WaitTime: 2314
 Complete
 + sleep 6
++ '[' audiotags = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route soundboard
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2411
-WaitTime: 2414
+TotalTime: 2237
+WaitTime: 2241
 Complete
 + sleep 6
++ '[' soundboard = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route meetingnotes
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2450
-WaitTime: 2454
+TotalTime: 2443
+WaitTime: 2462
 Complete
 + sleep 6
++ '[' meetingnotes = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route audiostudio
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2391
-WaitTime: 2408
+TotalTime: 2399
+WaitTime: 2417
 Complete
 + sleep 6
++ '[' audiostudio = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route speechnotes
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2403
-WaitTime: 2410
+TotalTime: 2098
+WaitTime: 2135
 Complete
 + sleep 6
++ '[' speechnotes = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route demo_audioedit
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1560
-WaitTime: 1568
+TotalTime: 1605
+WaitTime: 1608
 Complete
 + sleep 6
++ '[' demo_audioedit = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route demo_ringtone
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1551
-WaitTime: 1554
+TotalTime: 1494
+WaitTime: 1496
 Complete
 + sleep 6
++ '[' demo_ringtone = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route demo_audioclean
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 2025
-WaitTime: 2033
+TotalTime: 1744
+WaitTime: 1779
 Complete
 + sleep 6
++ '[' demo_audioclean = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route demo_audiomix
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1630
-WaitTime: 1661
+TotalTime: 1553
+WaitTime: 1595
 Complete
 + sleep 6
++ '[' demo_audiomix = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route demo_soundboard
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1564
-WaitTime: 1568
+TotalTime: 1729
+WaitTime: 1733
 Complete
 + sleep 6
++ '[' demo_soundboard = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route demo_audiocompress
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1649
-WaitTime: 1656
+TotalTime: 1487
+WaitTime: 1491
 Complete
 + sleep 6
++ '[' demo_audiocompress = demo_selftest ']'
 + adb exec-out screencap -p
-+ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
 + adb shell am force-stop com.tenzy.toolkit
 + adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route demo_audioconvert
 Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
-TotalTime: 1719
-WaitTime: 1723
+TotalTime: 1543
+WaitTime: 1545
 Complete
 + sleep 6
++ '[' demo_audioconvert = demo_selftest ']'
++ adb exec-out screencap -p
++ for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest
++ adb shell am force-stop com.tenzy.toolkit
++ adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route demo_selftest
+Starting: Intent { cmp=com.tenzy.toolkit/com.handytools.app.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.tenzy.toolkit/com.handytools.app.MainActivity
+TotalTime: 1434
+WaitTime: 1438
+Complete
++ sleep 6
++ '[' demo_selftest = demo_selftest ']'
++ sleep 40
 + adb exec-out screencap -p
 + ls -la shots
-total 114284
-drwxr-xr-x 2 runner runner    4096 Dec 14 03:19 .
-drwxr-xr-x 6 runner runner    4096 Dec 14 03:05 ..
--rw-r--r-- 1 runner runner   88114 Dec 14 03:19 _run.log
--rw-r--r-- 1 runner runner 1591405 Dec 14 03:17 android-dark-audioclean.png
--rw-r--r-- 1 runner runner 1485906 Dec 14 03:16 android-dark-audiocompress.png
--rw-r--r-- 1 runner runner 1532386 Dec 14 03:16 android-dark-audioconvert.png
--rw-r--r-- 1 runner runner 1548635 Dec 14 03:17 android-dark-audioedit.png
--rw-r--r-- 1 runner runner 1504254 Dec 14 03:17 android-dark-audiomix.png
--rw-r--r-- 1 runner runner 1818712 Dec 14 03:18 android-dark-audiostudio.png
--rw-r--r-- 1 runner runner 1565606 Dec 14 03:17 android-dark-audiotags.png
--rw-r--r-- 1 runner runner 1261361 Dec 14 03:14 android-dark-cleanup.png
--rw-r--r-- 1 runner runner 1364752 Dec 14 03:15 android-dark-codes.png
--rw-r--r-- 1 runner runner 1408254 Dec 14 03:14 android-dark-converter.png
--rw-r--r-- 1 runner runner 1430556 Dec 14 03:18 android-dark-demo_audioclean.png
--rw-r--r-- 1 runner runner 1596164 Dec 14 03:19 android-dark-demo_audiocompress.png
--rw-r--r-- 1 runner runner 1516664 Dec 14 03:19 android-dark-demo_audioconvert.png
--rw-r--r-- 1 runner runner 1412455 Dec 14 03:18 android-dark-demo_audioedit.png
--rw-r--r-- 1 runner runner 1468157 Dec 14 03:18 android-dark-demo_audiomix.png
--rw-r--r-- 1 runner runner 1417009 Dec 14 03:18 android-dark-demo_ringtone.png
--rw-r--r-- 1 runner runner 1397288 Dec 14 03:18 android-dark-demo_soundboard.png
--rw-r--r-- 1 runner runner 1373033 Dec 14 03:13 android-dark-docs.png
--rw-r--r-- 1 runner runner 1395865 Dec 14 03:13 android-dark-fileviewer.png
--rw-r--r-- 1 runner runner 1352471 Dec 14 03:16 android-dark-flashlight.png
--rw-r--r-- 1 runner runner 1638581 Dec 14 03:13 android-dark-home.png
--rw-r--r-- 1 runner runner 1476522 Dec 14 03:14 android-dark-instruments.png
--rw-r--r-- 1 runner runner 1541768 Dec 14 03:13 android-dark-invoice.png
--rw-r--r-- 1 runner runner 1327314 Dec 14 03:14 android-dark-media.png
--rw-r--r-- 1 runner runner 1559398 Dec 14 03:17 android-dark-meetingnotes.png
--rw-r--r-- 1 runner runner 1544216 Dec 14 03:15 android-dark-memory.png
--rw-r--r-- 1 runner runner 1388697 Dec 14 03:15 android-dark-network.png
--rw-r--r-- 1 runner runner  142019 Dec 14 03:13 android-dark-onboarding.png
--rw-r--r-- 1 runner runner 1696402 Dec 14 03:13 android-dark-privacy.png
--rw-r--r-- 1 runner runner 1399296 Dec 14 03:16 android-dark-receipts.png
--rw-r--r-- 1 runner runner 1566660 Dec 14 03:16 android-dark-ringtone.png
--rw-r--r-- 1 runner runner 1496109 Dec 14 03:14 android-dark-safety.png
--rw-r--r-- 1 runner runner 1441725 Dec 14 03:15 android-dark-scrubber.png
--rw-r--r-- 1 runner runner 1709329 Dec 14 03:13 android-dark-settings.png
--rw-r--r-- 1 runner runner 1425153 Dec 14 03:14 android-dark-share.png
--rw-r--r-- 1 runner runner 1385146 Dec 14 03:16 android-dark-sorted.png
--rw-r--r-- 1 runner runner 1605755 Dec 14 03:17 android-dark-soundboard.png
--rw-r--r-- 1 runner runner 1544157 Dec 14 03:18 android-dark-speechnotes.png
--rw-r--r-- 1 runner runner 1576974 Dec 14 03:15 android-dark-translate.png
--rw-r--r-- 1 runner runner 1516583 Dec 14 03:15 android-dark-voice.png
--rw-r--r-- 1 runner runner 1589225 Dec 14 03:10 android-light-audioclean.png
--rw-r--r-- 1 runner runner 1482289 Dec 14 03:10 android-light-audiocompress.png
--rw-r--r-- 1 runner runner 1528927 Dec 14 03:10 android-light-audioconvert.png
--rw-r--r-- 1 runner runner 1546352 Dec 14 03:10 android-light-audioedit.png
--rw-r--r-- 1 runner runner 1501745 Dec 14 03:10 android-light-audiomix.png
--rw-r--r-- 1 runner runner 1815792 Dec 14 03:11 android-light-audiostudio.png
--rw-r--r-- 1 runner runner 1563120 Dec 14 03:11 android-light-audiotags.png
--rw-r--r-- 1 runner runner 1258965 Dec 14 03:07 android-light-cleanup.png
--rw-r--r-- 1 runner runner 1362813 Dec 14 03:08 android-light-codes.png
--rw-r--r-- 1 runner runner 1405562 Dec 14 03:07 android-light-converter.png
--rw-r--r-- 1 runner runner 1428182 Dec 14 03:12 android-light-demo_audioclean.png
--rw-r--r-- 1 runner runner 1593651 Dec 14 03:12 android-light-demo_audiocompress.png
--rw-r--r-- 1 runner runner 1514564 Dec 14 03:12 android-light-demo_audioconvert.png
--rw-r--r-- 1 runner runner 1409587 Dec 14 03:11 android-light-demo_audioedit.png
--rw-r--r-- 1 runner runner 1464949 Dec 14 03:12 android-light-demo_audiomix.png
--rw-r--r-- 1 runner runner 1414368 Dec 14 03:12 android-light-demo_ringtone.png
--rw-r--r-- 1 runner runner 1394256 Dec 14 03:12 android-light-demo_soundboard.png
--rw-r--r-- 1 runner runner 1371401 Dec 14 03:07 android-light-docs.png
--rw-r--r-- 1 runner runner 1394094 Dec 14 03:07 android-light-fileviewer.png
--rw-r--r-- 1 runner runner 1349521 Dec 14 03:09 android-light-flashlight.png
--rw-r--r-- 1 runner runner 1637916 Dec 14 03:06 android-light-home.png
--rw-r--r-- 1 runner runner 1474137 Dec 14 03:08 android-light-instruments.png
--rw-r--r-- 1 runner runner 1539591 Dec 14 03:07 android-light-invoice.png
--rw-r--r-- 1 runner runner 1325503 Dec 14 03:07 android-light-media.png
--rw-r--r-- 1 runner runner 1556488 Dec 14 03:11 android-light-meetingnotes.png
--rw-r--r-- 1 runner runner 1541955 Dec 14 03:09 android-light-memory.png
--rw-r--r-- 1 runner runner 1385538 Dec 14 03:08 android-light-network.png
--rw-r--r-- 1 runner runner  143576 Dec 14 03:06 android-light-onboarding.png
--rw-r--r-- 1 runner runner 1695202 Dec 14 03:06 android-light-privacy.png
--rw-r--r-- 1 runner runner 1395837 Dec 14 03:09 android-light-receipts.png
--rw-r--r-- 1 runner runner 1563137 Dec 14 03:10 android-light-ringtone.png
--rw-r--r-- 1 runner runner 1493383 Dec 14 03:08 android-light-safety.png
--rw-r--r-- 1 runner runner 1439309 Dec 14 03:08 android-light-scrubber.png
--rw-r--r-- 1 runner runner 1707731 Dec 14 03:06 android-light-settings.png
--rw-r--r-- 1 runner runner 1422859 Dec 14 03:08 android-light-share.png
--rw-r--r-- 1 runner runner 1382206 Dec 14 03:09 android-light-sorted.png
--rw-r--r-- 1 runner runner 1603170 Dec 14 03:11 android-light-soundboard.png
--rw-r--r-- 1 runner runner 1541718 Dec 14 03:11 android-light-speechnotes.png
--rw-r--r-- 1 runner runner 1574971 Dec 14 03:09 android-light-translate.png
--rw-r--r-- 1 runner runner 1514699 Dec 14 03:09 android-light-voice.png
+total 116116
+drwxr-xr-x 2 runner runner    4096 Dec 14 03:58 .
+drwxr-xr-x 6 runner runner    4096 Dec 14 03:44 ..
+-rw-r--r-- 1 runner runner   93928 Dec 14 03:58 _run.log
+-rw-r--r-- 1 runner runner 1591237 Dec 14 03:55 android-dark-audioclean.png
+-rw-r--r-- 1 runner runner 1484703 Dec 14 03:55 android-dark-audiocompress.png
+-rw-r--r-- 1 runner runner 1531330 Dec 14 03:55 android-dark-audioconvert.png
+-rw-r--r-- 1 runner runner 1548446 Dec 14 03:55 android-dark-audioedit.png
+-rw-r--r-- 1 runner runner 1504022 Dec 14 03:55 android-dark-audiomix.png
+-rw-r--r-- 1 runner runner 1819062 Dec 14 03:56 android-dark-audiostudio.png
+-rw-r--r-- 1 runner runner 1565661 Dec 14 03:56 android-dark-audiotags.png
+-rw-r--r-- 1 runner runner 1261720 Dec 14 03:52 android-dark-cleanup.png
+-rw-r--r-- 1 runner runner 1364026 Dec 14 03:53 android-dark-codes.png
+-rw-r--r-- 1 runner runner 1407841 Dec 14 03:53 android-dark-converter.png
+-rw-r--r-- 1 runner runner 1655893 Dec 14 03:57 android-dark-demo_audioclean.png
+-rw-r--r-- 1 runner runner 1596648 Dec 14 03:57 android-dark-demo_audiocompress.png
+-rw-r--r-- 1 runner runner 1517082 Dec 14 03:57 android-dark-demo_audioconvert.png
+-rw-r--r-- 1 runner runner 1721142 Dec 14 03:56 android-dark-demo_audioedit.png
+-rw-r--r-- 1 runner runner 1468188 Dec 14 03:57 android-dark-demo_audiomix.png
+-rw-r--r-- 1 runner runner 1584378 Dec 14 03:57 android-dark-demo_ringtone.png
+-rw-r--r-- 1 runner runner  182521 Dec 14 03:58 android-dark-demo_selftest.png
+-rw-r--r-- 1 runner runner 1452506 Dec 14 03:57 android-dark-demo_soundboard.png
+-rw-r--r-- 1 runner runner 1373780 Dec 14 03:52 android-dark-docs.png
+-rw-r--r-- 1 runner runner 1396690 Dec 14 03:52 android-dark-fileviewer.png
+-rw-r--r-- 1 runner runner 1351483 Dec 14 03:55 android-dark-flashlight.png
+-rw-r--r-- 1 runner runner 1638949 Dec 14 03:51 android-dark-home.png
+-rw-r--r-- 1 runner runner 1476049 Dec 14 03:53 android-dark-instruments.png
+-rw-r--r-- 1 runner runner 1542781 Dec 14 03:52 android-dark-invoice.png
+-rw-r--r-- 1 runner runner 1327560 Dec 14 03:52 android-dark-media.png
+-rw-r--r-- 1 runner runner 1559481 Dec 14 03:56 android-dark-meetingnotes.png
+-rw-r--r-- 1 runner runner 1544397 Dec 14 03:54 android-dark-memory.png
+-rw-r--r-- 1 runner runner 1388163 Dec 14 03:53 android-dark-network.png
+-rw-r--r-- 1 runner runner  143015 Dec 14 03:52 android-dark-onboarding.png
+-rw-r--r-- 1 runner runner 1696788 Dec 14 03:52 android-dark-privacy.png
+-rw-r--r-- 1 runner runner 1399032 Dec 14 03:54 android-dark-receipts.png
+-rw-r--r-- 1 runner runner 1565628 Dec 14 03:55 android-dark-ringtone.png
+-rw-r--r-- 1 runner runner 1495841 Dec 14 03:53 android-dark-safety.png
+-rw-r--r-- 1 runner runner 1441815 Dec 14 03:54 android-dark-scrubber.png
+-rw-r--r-- 1 runner runner 1709702 Dec 14 03:51 android-dark-settings.png
+-rw-r--r-- 1 runner runner 1425005 Dec 14 03:53 android-dark-share.png
+-rw-r--r-- 1 runner runner 1384980 Dec 14 03:54 android-dark-sorted.png
+-rw-r--r-- 1 runner runner 1605861 Dec 14 03:56 android-dark-soundboard.png
+-rw-r--r-- 1 runner runner 1544043 Dec 14 03:56 android-dark-speechnotes.png
+-rw-r--r-- 1 runner runner 1577227 Dec 14 03:54 android-dark-translate.png
+-rw-r--r-- 1 runner runner 1516692 Dec 14 03:54 android-dark-voice.png
+-rw-r--r-- 1 runner runner 1588835 Dec 14 03:48 android-light-audioclean.png
+-rw-r--r-- 1 runner runner 1482446 Dec 14 03:48 android-light-audiocompress.png
+-rw-r--r-- 1 runner runner 1529059 Dec 14 03:48 android-light-audioconvert.png
+-rw-r--r-- 1 runner runner 1546426 Dec 14 03:48 android-light-audioedit.png
+-rw-r--r-- 1 runner runner 1501871 Dec 14 03:48 android-light-audiomix.png
+-rw-r--r-- 1 runner runner 1816861 Dec 14 03:49 android-light-audiostudio.png
+-rw-r--r-- 1 runner runner 1563577 Dec 14 03:49 android-light-audiotags.png
+-rw-r--r-- 1 runner runner 1258994 Dec 14 03:45 android-light-cleanup.png
+-rw-r--r-- 1 runner runner 1362387 Dec 14 03:46 android-light-codes.png
+-rw-r--r-- 1 runner runner 1405638 Dec 14 03:46 android-light-converter.png
+-rw-r--r-- 1 runner runner 1652663 Dec 14 03:50 android-light-demo_audioclean.png
+-rw-r--r-- 1 runner runner 1593568 Dec 14 03:50 android-light-demo_audiocompress.png
+-rw-r--r-- 1 runner runner 1514480 Dec 14 03:50 android-light-demo_audioconvert.png
+-rw-r--r-- 1 runner runner 1718282 Dec 14 03:49 android-light-demo_audioedit.png
+-rw-r--r-- 1 runner runner 1464875 Dec 14 03:50 android-light-demo_audiomix.png
+-rw-r--r-- 1 runner runner 1582170 Dec 14 03:50 android-light-demo_ringtone.png
+-rw-r--r-- 1 runner runner  180593 Dec 14 03:51 android-light-demo_selftest.png
+-rw-r--r-- 1 runner runner 1449213 Dec 14 03:50 android-light-demo_soundboard.png
+-rw-r--r-- 1 runner runner 1371427 Dec 14 03:45 android-light-docs.png
+-rw-r--r-- 1 runner runner 1394098 Dec 14 03:45 android-light-fileviewer.png
+-rw-r--r-- 1 runner runner 1349262 Dec 14 03:48 android-light-flashlight.png
+-rw-r--r-- 1 runner runner 1637661 Dec 14 03:44 android-light-home.png
+-rw-r--r-- 1 runner runner 1474212 Dec 14 03:46 android-light-instruments.png
+-rw-r--r-- 1 runner runner 1539642 Dec 14 03:45 android-light-invoice.png
+-rw-r--r-- 1 runner runner 1325515 Dec 14 03:45 android-light-media.png
+-rw-r--r-- 1 runner runner 1557357 Dec 14 03:49 android-light-meetingnotes.png
+-rw-r--r-- 1 runner runner 1541673 Dec 14 03:47 android-light-memory.png
+-rw-r--r-- 1 runner runner 1385586 Dec 14 03:46 android-light-network.png
+-rw-r--r-- 1 runner runner  143176 Dec 14 03:45 android-light-onboarding.png
+-rw-r--r-- 1 runner runner 1695064 Dec 14 03:45 android-light-privacy.png
+-rw-r--r-- 1 runner runner 1395507 Dec 14 03:47 android-light-receipts.png
+-rw-r--r-- 1 runner runner 1563323 Dec 14 03:48 android-light-ringtone.png
+-rw-r--r-- 1 runner runner 1493390 Dec 14 03:46 android-light-safety.png
+-rw-r--r-- 1 runner runner 1439053 Dec 14 03:47 android-light-scrubber.png
+-rw-r--r-- 1 runner runner 1707972 Dec 14 03:44 android-light-settings.png
+-rw-r--r-- 1 runner runner 1422945 Dec 14 03:46 android-light-share.png
+-rw-r--r-- 1 runner runner 1381828 Dec 14 03:47 android-light-sorted.png
+-rw-r--r-- 1 runner runner 1603760 Dec 14 03:49 android-light-soundboard.png
+-rw-r--r-- 1 runner runner 1541907 Dec 14 03:49 android-light-speechnotes.png
+-rw-r--r-- 1 runner runner 1575148 Dec 14 03:47 android-light-translate.png
+-rw-r--r-- 1 runner runner 1514531 Dec 14 03:47 android-light-voice.png
 + adb logcat -d -s AndroidRuntime:E
 + adb logcat -d
 + grep -iE handytools
@@ -1193,14 +1303,14 @@ drwxr-xr-x 6 runner runner    4096 Dec 14 03:05 ..
 + tail -20 emulator.log
 INFO         |   androidboot.vbmeta.size=6656
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x70ce23201000 as it is in the protected range from 0x70cd83200000 to 0x70ce23400000
+WARNING: cannnot unmap ptr 0x7953c0601000 as it is in the protected range from 0x795320600000 to 0x7953c0800000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2652/jwks/9e6189a4-4ff4-482f-a60e-357033a72f05/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2652/jwks/9e6189a4-4ff4-482f-a60e-357033a72f05 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2830/jwks/9e63aff1-c683-466f-a133-8ea243fec412/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2830/jwks/9e63aff1-c683-466f-a133-8ea243fec412 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2652.ini
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2830.ini
 INFO         | Activated packet streamer for bluetooth emulation
 INFO         | Successfully initialized netsim WiFi
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
@@ -1209,5 +1319,5 @@ INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 34324 ms
+INFO         | Boot completed in 31753 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
