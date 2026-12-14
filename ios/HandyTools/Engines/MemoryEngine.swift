@@ -393,7 +393,7 @@ enum MemoryEngine {
             .map { "PHOTO \($0.offset + 1) (\(Self.dateString($0.element.date))):\n\($0.element.text.prefix(600))" }
             .joined(separator: "\n\n")
         let instructions = "You answer a question using ONLY the text read from the user's own photos below. Give the exact answer in one short line (a password, code, number, address, name, date). If the answer isn't in the text, say 'I couldn't find that in your photos.' Never guess."
-        return try? await AIEngine.run(instructions: instructions, prompt: "Question: \(question)\n\n\(context)")
+        return try? await AIEngine.run(instructions: instructions, prompt: "Question: \(question)\n\n\(context)", cloud: false)
     }
 
     static func dateString(_ d: Date) -> String {

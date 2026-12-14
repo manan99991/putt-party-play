@@ -173,7 +173,7 @@ struct CaptureView: View {
         Task { @MainActor in
             defer { aiBusy = false }
             do {
-                aiAnswer = try await AIEngine.run(instructions: "You explain text a person just photographed — a sign, label, menu, form, notice, or message. In 2–4 short sentences say what it is and what matters for them. Plain words, no preamble.", prompt: text)
+                aiAnswer = try await AIEngine.run(instructions: "You explain text a person just photographed — a sign, label, menu, form, notice, or message. In 2–4 short sentences say what it is and what matters for them. Plain words, no preamble.", prompt: text, cloud: false)
                 _ = Usage.use("ai", limit: Limits.freeAiPerDay)
             } catch { errorText = error.localizedDescription }
         }

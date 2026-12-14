@@ -1,0 +1,219 @@
+package com.handytools.app.tools.pdf
+
+import kotlin.math.abs
+import kotlin.math.max
+import kotlin.math.min
+
+/**
+ * The pure maths and reading rules behind Sign, Fill a Form, Redact, Mark up and Make Searchable on Android — the same
+ * rules as the iPhone's SignSpots, RedactFinder, MyDetails and PDFOverlay. No Android classes, so JVM tests hold them.
+ * Every position is a fraction of the page as it is shown (0…1, top-left origin).
+ */
+data class NRect(val l: Float, val t: Float, val r: Float, val b: Float) {
+    val width get() = r - l
+    val height get() = b - t
+    val cx get() = (l + r) / 2
+    val cy get() = (t + b) / 2
+    fun area() = max(0f, width) * max(0f, height)
+    fun inset(dx: Float, dy: Float) = NRect(l + dx, t + dy, r - dx, b - dy)
+    fun clamp() = NRect(l.coerceIn(0f, 1f), t.coerceIn(0f, 1f), r.coerceIn(0f, 1f), b.coerceIn(0f, 1f))
+    fun contains(x: Float, y: Float) = x in l..r && y in t..b
+
+    companion object {
+        /** The box between two finger positions, whichever way the drag went. */
+        fun between(x1: Float, y1: Float, x2: Float, y2: Float) =
+            NRect(min(x1, x2), min(y1, y2), max(x1, x2), max(y1, y2)).clamp()
+    }
+}
+
+/** One line of words read from a page, with where it sits. */
+data class OcrLine(val text: String, val box: NRect)
+
+object PageMath {
+    /** The page's size as shown: a quarter turn swaps width and height. */
+    fun shownSize(w: Float, h: Float, rotation: Int): Pair<Float, Float> =
+        if (((rotation % 360) + 360) % 180 == 90) h to w else w to h
+
+    /**
+     * The PDF matrix (a b c d e f) that maps "shown page, origin bottom-left, in points" to the page's own space, for a
+     * crop box (llx, lly)–(urx, ury) and the page's /Rotate. Drawing through it puts a mark where the person saw it.
+     */
+    fun shownToUser(llx: Float, lly: Float, urx: Float, ury: Float, rotation: Int): FloatArray = when (((rotation % 360) + 360) % 360) {
+        90 -> floatArrayOf(0f, 1f, -1f, 0f, urx, lly)
+        180 -> floatArrayOf(-1f, 0f, 0f, -1f, urx, ury)
+        270 -> floatArrayOf(0f, -1f, 1f, 0f, llx, ury)
+        else -> floatArrayOf(1f, 0f, 0f, 1f, llx, lly)
+    }
+
+    /** Apply a matrix to a point. */
+    fun apply(m: FloatArray, x: Float, y: Float): Pair<Float, Float> = (m[0] * x + m[2] * y + m[4]) to (m[1] * x + m[3] * y + m[5])
+
+    /** A fraction-of-page box (top-left origin) in shown points, origin bottom-left: x, y, width, height. */
+    fun toShownPoints(r: NRect, shownW: Float, shownH: Float): FloatArray =
+        floatArrayOf(r.l * shownW, (1 - r.b) * shownH, r.width * shownW, r.height * shownH)
+
+    /** Where a picture of [aspect] (height / width) lands when centred at (cx, cy) and [w] of the page wide. */
+    fun pictureBox(cx: Float, cy: Float, w: Float, aspect: Float, pageAspect: Float): NRect {
+        // pageAspect = shown height / shown width; the picture's height as a fraction of page height.
+        val h = w * aspect / pageAspect
+        return NRect(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+    }
+}
+
+/** Where a page asks to be signed or dated (the iPhone's SignSpots). */
+object SignSpots {
+    enum class Kind { SIGNATURE, DATE }
+    data class Spot(val kind: Kind, val cx: Float, val cy: Float, val width: Float)
+
+    private val signWords = Regex("""\b(signature|sign here|signed|sign)\b""")
+    private val dateAlone = Regex("""^(date|dated|date signed)\b[:\s_.]*$""")
+    private val dateColon = Regex("""\bdate\s*[:_]{1,}""")
+
+    /** Initials sit in the bottom-right corner of a page. */
+    const val INITIALS_X = 0.9f
+    const val INITIALS_Y = 0.96f
+
+    fun find(lines: List<OcrLine>): List<Spot> {
+        val out = mutableListOf<Spot>()
+        for (l in lines) {
+            val t = l.text.lowercase().trim()
+            val kind = when {
+                signWords.containsMatchIn(t) && t.length < 60 && !t.contains("date") -> Kind.SIGNATURE
+                dateAlone.containsMatchIn(t) || dateColon.containsMatchIn(t) -> Kind.DATE
+                else -> null
+            } ?: continue
+            // Room after the label on the same line: write there. A label with nothing after it: write just above it.
+            val room = 1 - l.box.r
+            val width = if (kind == Kind.SIGNATURE) 0.28f else 0.18f
+            val (cx, cy) = if (room > width + 0.04f) {
+                min(0.95f - width / 2, l.box.r + 0.02f + width / 2) to (l.box.cy - l.box.height * 0.15f)
+            } else {
+                (l.box.l + width / 2) to max(0.03f, l.box.t - l.box.height * 1.1f)
+            }
+            if (out.none { it.kind == kind && abs(it.cy - cy) < 0.02f && abs(it.cx - cx) < 0.1f }) out += Spot(kind, cx, cy, width)
+        }
+        return out
+    }
+}
+
+/** Redact's helpers: find personal details for you, and prove afterwards that what was hidden is gone. */
+object RedactFinder {
+    private val email = Regex("""[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}""", RegexOption.IGNORE_CASE)
+    private val labelled = Regex("""\b(account|acct|sort code|routing|iban|swift|ssn|social security|passport|licen[cs]e|member|policy)\b.{0,12}[A-Z0-9-]{4,}""", RegexOption.IGNORE_CASE)
+    private val street = Regex("""\b\d{1,5}\s+([A-Z][a-z]+\s){1,3}(street|st|road|rd|avenue|ave|lane|ln|drive|dr|close|way|court|ct|boulevard|blvd|place|pl)\b""", RegexOption.IGNORE_CASE)
+
+    /** A line that holds a phone, card, account or ID number, an email, or a licence-plate-like code. */
+    fun looksPersonal(raw: String): Boolean {
+        val s = raw.trim()
+        if (s.length < 3) return false
+        if (s.contains("@") && s.contains(".")) return true
+        val digits = s.count { it.isDigit() }
+        val letters = s.count { it.isLetter() }
+        if (digits >= 7) return true
+        val compact = s.filter { it.isLetterOrDigit() }
+        // A plate or ID code is capitals and digits ("AB12 CDE"); "Page 2" or "Room 101" is an ordinary word with a number.
+        if (compact.length in 5..8 && digits >= 1 && letters >= 1 && compact.length.toDouble() / s.length > 0.7 && !Regex("[a-z]{3}").containsMatchIn(s)) return true
+        return false
+    }
+
+    /** Boxes over the personal details among a page's lines, a touch bigger than the words so nothing peeks out. */
+    fun find(lines: List<OcrLine>): List<NRect> = lines.filter { l ->
+        looksPersonal(l.text) || email.containsMatchIn(l.text) || labelled.containsMatchIn(l.text) || street.containsMatchIn(l.text)
+    }.map { it.box.inset(-0.004f, -0.003f).clamp() }
+
+    /** How much of [a] lies inside [b] (0…1). */
+    fun covered(a: NRect, b: NRect): Float {
+        val l = max(a.l, b.l); val t = max(a.t, b.t); val r = min(a.r, b.r); val bt = min(a.b, b.b)
+        if (r <= l || bt <= t || a.area() <= 0f) return 0f
+        return ((r - l) * (bt - t)) / a.area()
+    }
+
+    fun norm(s: String): String = s.lowercase().filter { it.isLetterOrDigit() || it == ' ' }
+
+    /** The words under the boxes (what the person meant to hide), 3 letters or more, once each. */
+    fun hiddenWords(lines: List<OcrLine>, boxes: List<NRect>): List<String> =
+        lines.filter { l -> boxes.any { covered(l.box, it) > 0.5f } }
+            .flatMap { it.text.split(Regex("\\s+")).map(::norm) }.filter { it.length >= 3 }.distinct().sorted()
+
+    /** Which hidden words can still be found in the finished file's text. */
+    fun stillFound(hidden: List<String>, fileText: String): List<String> {
+        val t = norm(fileText)
+        return hidden.filter { t.contains(it) }
+    }
+}
+
+/** The details forms keep asking for, typed once (the iPhone's MyDetails). Only empty fields are filled. */
+data class MyDetails(
+    val first: String = "", val last: String = "", val email: String = "", val phone: String = "", val street: String = "",
+    val city: String = "", val region: String = "", val postcode: String = "", val country: String = "", val birth: String = "",
+) {
+    val isEmpty get() = this == MyDetails()
+
+    /** The value for a form field, from its label. Order matters: "first name" before "name", "date of birth" before "date". */
+    fun value(label: String, today: String): String? {
+        val l = label.lowercase().replace(Regex("[_\\-.:]+"), " ")
+        fun has(p: String) = Regex(p).containsMatchIn(l)
+        val full = listOf(first, last).filter { it.isNotEmpty() }.joinToString(" ")
+        val pick = when {
+            has("""\b(first|given|fore)\s?name\b""") -> first
+            has("""\b(last|family|sur)\s?name\b|\bsurname\b""") -> last
+            has("""\be\s?mail\b""") -> email
+            has("""\b(phone|mobile|cell|tel|telephone)\b""") -> phone
+            has("""\b(birth|dob|born)\b""") -> birth
+            has("""\b(post\s?code|zip|postal)\b""") -> postcode
+            has("""\b(city|town)\b""") -> city
+            has("""\b(state|county|province|region)\b""") -> region
+            has("""\bcountry\b""") -> country
+            has("""\b(address|street)\b""") -> street
+            has("""\b(full\s?name|your\s?name|name of applicant|applicant|^name$|^name\b)""") -> full
+            has("""\b(date|today)\b""") && !has("""\b(expir\w*|issue\w*|valid\w*|start|end|from|to|until)\b""") -> today
+            else -> null
+        }
+        return pick?.takeIf { it.isNotEmpty() }
+    }
+}
+
+/** Mark up: the words under each highlight, page by page, in reading order — the summary of what was marked. */
+object Highlights {
+    fun lines(pageLines: List<List<OcrLine>>, rects: List<List<NRect>>): List<Pair<Int, String>> {
+        val out = mutableListOf<Pair<Int, String>>()
+        pageLines.forEachIndexed { i, lines ->
+            val rs = rects.getOrNull(i).orEmpty()
+            if (rs.isEmpty()) return@forEachIndexed
+            lines.sortedBy { it.box.t }.forEach { l ->
+                if (rs.any { RedactFinder.covered(l.box, it.inset(-0.01f, -0.01f)) > 0.4f }) out += (i + 1) to l.text
+            }
+        }
+        return out
+    }
+}
+
+/** A form's field as a simple row to fill (the iPhone's PDFForm.Field). */
+data class FormField(
+    val id: String, val page: Int, val name: String, val kind: Kind, val value: String,
+    val options: List<String> = emptyList(), val multiline: Boolean = false,
+    /** Where it sits, for reading order: top of the page first (PDF y grows upward), then left to right. */
+    val top: Float = 0f, val left: Float = 0f,
+) {
+    enum class Kind { TEXT, CHECKBOX, CHOICE }
+
+    companion object {
+        /** Reading order: page, then top to bottom, then left to right. */
+        fun ordered(fields: List<FormField>): List<FormField> = fields.sortedWith(Comparator { a, b ->
+            when {
+                a.page != b.page -> a.page - b.page
+                abs(a.top - b.top) > 4 -> if (a.top > b.top) -1 else 1
+                else -> a.left.compareTo(b.left)
+            }
+        })
+
+        /** A friendly name for a field with no label of its own. */
+        fun fallbackName(kind: Kind, n: Int) = (if (kind == Kind.CHECKBOX) "Checkbox" else "Field") + " $n"
+    }
+}
+
+/** Make Searchable: does the PDF already carry real words (so reading it again adds little)? */
+object Searchable {
+    fun hasText(text: String) = text.trim().length >= 20
+    fun words(text: String) = text.split(Regex("\\s+")).count { it.isNotBlank() }
+}

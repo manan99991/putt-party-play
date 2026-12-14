@@ -316,6 +316,9 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
   3. Change copy that says AI answers never leave the phone (AIEngine.availabilityReason, Think "on your phone" lines,
      privacy policy, listing, reviewer notes) to name Apple's Private Cloud Compute (nothing stored, nobody sees it).
      App Privacy label stays "Data Not Collected": Tenzy has no server and Apple keeps nothing.
+     DONE 14 Dec: Settings switch "Use Apple's private cloud" (AIEngine.userAllowsCloud); receipts, scans, papers, photo
+     search, Lens/Capture and quick jobs pass `cloud: false`; privacy policy, App Store description (9 languages) and
+     reviewer notes name PCC. Review notes are capped at 4000 characters and sit near it; trim before adding.
   Requires iOS 27, an Apple Intelligence iPhone, iCloud sign-in and a connection; free to us while enrolled in the Small
   Business Program and under 2M first-time downloads (Apple gives 6 months' notice past that).
 - Clap detection (12 Dec): a passing off-device bench proves only its own random sounds. The Swift test, with a different

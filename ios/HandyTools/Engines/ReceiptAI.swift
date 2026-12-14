@@ -99,7 +99,7 @@ enum ReceiptAI {
                 the end (after tax and any rounding); cash given and change are not the total. Copy numbers exactly as \
                 printed. Leave a field empty rather than guess.
                 """
-                guard let out = await AIEngine.generate(AIReceipt.self, instructions: instructions, prompt: "Receipt text:\n" + trimmed) else { return nil }
+                guard let out = await AIEngine.generate(AIReceipt.self, instructions: instructions, prompt: "Receipt text:\n" + trimmed, cloud: false) else { return nil }
                 return Reading(merchant: out.merchant, date: out.date, total: out.total, subtotal: out.subtotal, tax: out.tax, tip: out.tip,
                                items: out.items.map { ($0.name, $0.amount) })
             }
