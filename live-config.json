@@ -27,7 +27,7 @@
     "chests": true,
     "looks": true,
     "events": true,
-    "ghosts": true
+    "ghosts": false
   },
   "events": {
     "_readme": "Weekend events (tools/engine3d/events.js, docs/GROWING-LOOP.md): Fri-Sun on the player's day. weekend.rotate = one per weekend in turn (xp = season XP x1-3, coins = bonus per featured hole 0-100, holes = featured holes 1-5, chal = {ev: par|hole|birdie, n} -> a silver chest + 2 gems). list = dated events (from/to, at most 4 days, may name a world) and win over the rotation. Remove 'weekend' or set on:false to switch off.",
