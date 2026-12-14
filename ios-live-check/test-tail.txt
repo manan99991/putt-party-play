@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.ShieldReportTests testOfficialPlacesByCountry]' started.
-Test Case '-[HandyToolsTests.ShieldReportTests testOfficialPlacesByCountry]' passed (0.002 seconds).
-Test Suite 'ShieldReportTests' passed at 2026-12-14 01:15:33.341.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.009 (0.011) seconds
-Test Suite 'ShortcutActionTests' started at 2026-12-14 01:15:33.341.
-Test Case '-[HandyToolsTests.ShortcutActionTests testAToolRunsStartToFinishForShortcuts]' started.
-Test Case '-[HandyToolsTests.ShortcutActionTests testAToolRunsStartToFinishForShortcuts]' passed (0.042 seconds).
-Test Case '-[HandyToolsTests.ShortcutActionTests testEveryStarterIsOfferedAndFailuresAreOneSentence]' started.
-Test Case '-[HandyToolsTests.ShortcutActionTests testEveryStarterIsOfferedAndFailuresAreOneSentence]' passed (0.017 seconds).
-Test Case '-[HandyToolsTests.ShortcutActionTests testResultsLeaveAsNamedFiles]' started.
-Test Case '-[HandyToolsTests.ShortcutActionTests testResultsLeaveAsNamedFiles]' passed (0.004 seconds).
-Test Suite 'ShortcutActionTests' passed at 2026-12-14 01:15:33.444.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.063 (0.103) seconds
-Test Suite 'ShotGuideTests' started at 2026-12-14 01:15:33.445.
-Test Case '-[HandyToolsTests.ShotGuideTests testJobsAreGuidedAndNamed]' started.
-Test Case '-[HandyToolsTests.ShotGuideTests testJobsAreGuidedAndNamed]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.ShotGuideTests testReportHasACoverAndTwoPhotosAPage]' started.
-Test Case '-[HandyToolsTests.ShotGuideTests testReportHasACoverAndTwoPhotosAPage]' passed (0.244 seconds).
-Test Case '-[HandyToolsTests.ShotGuideTests testStampAddsTheLineWithoutCroppingThePhoto]' started.
-Test Case '-[HandyToolsTests.ShotGuideTests testStampAddsTheLineWithoutCroppingThePhoto]' passed (0.004 seconds).
-Test Suite 'ShotGuideTests' passed at 2026-12-14 01:15:33.702.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.252 (0.257) seconds
-Test Suite 'ShrinkNeverBiggerTests' started at 2026-12-14 01:15:33.702.
-Test Case '-[HandyToolsTests.ShrinkNeverBiggerTests testABigPhotoStillGoesUnderTheChosenSize]' started.
-2026-12-14 01:15:33.962797+0000 HandyTools[37150:220945] [] CVPixelBufferCreate returned err -6680. width 2700, height 2100, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-Test Case '-[HandyToolsTests.ShrinkNeverBiggerTests testABigPhotoStillGoesUnderTheChosenSize]' passed (0.515 seconds).
-Test Case '-[HandyToolsTests.ShrinkNeverBiggerTests testShrinkAimsAtTheStartingSizeWhenThePhotoStartedSmall]' started.
-2026-12-14 01:15:34.431481+0000 HandyTools[37150:234804] [] CVPixelBufferCreate returned err -6680. width 2700, height 2100, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-Test Case '-[HandyToolsTests.ShrinkNeverBiggerTests testShrinkAimsAtTheStartingSizeWhenThePhotoStartedSmall]' passed (0.542 seconds).
-Test Suite 'ShrinkNeverBiggerTests' passed at 2026-12-14 01:15:34.763.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 1.058 (1.061) seconds
-Test Suite 'SignSpotsTests' started at 2026-12-14 01:15:34.764.
-Test Case '-[HandyToolsTests.SignSpotsTests testALabelUnderALineIsSignedAbove]' started.
-Test Case '-[HandyToolsTests.SignSpotsTests testALabelUnderALineIsSignedAbove]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.SignSpotsTests testSignatureAndDateLinesAreFoundAndTheSpotIsAfterTheLabel]' started.
-Test Case '-[HandyToolsTests.SignSpotsTests testSignatureAndDateLinesAreFoundAndTheSpotIsAfterTheLabel]' passed (0.029 seconds).
-Test Suite 'SignSpotsTests' passed at 2026-12-14 01:15:34.798.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.032 (0.034) seconds
-Test Suite 'SignWhereAskedTests' started at 2026-12-14 01:15:34.799.
-Test Case '-[HandyToolsTests.SignWhereAskedTests testTheSignatureAndDateLandOnTheFormsOwnLines]' started.
+    t =    16.01s     Requesting snapshot of accessibility hierarchy for app with pid 15686
+    t =    16.10s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =    16.10s         Wait for com.tenzy.toolkit to idle
+    t =    16.11s         Find the Target Application 'com.tenzy.toolkit'
+    t =    16.15s         Check for interrupting elements affecting "Tenzy" Application
+    t =    16.20s         Synthesize event
+    t =    16.64s         Wait for com.tenzy.toolkit to idle
+    t =    17.41s     Requesting snapshot of accessibility hierarchy for app with pid 15686
+    t =    17.68s     Requesting snapshot of accessibility hierarchy for app with pid 15686
+    t =    17.74s     Terminate com.tenzy.toolkit:15686
+    t =    18.78s SMOKE shrinkphotos
+SMOKE| shrinkphotos opening at 2026-12-14 01:25:12 +0000
+    t =    18.78s     Open com.tenzy.toolkit
+    t =    18.78s         Launch com.tenzy.toolkit
+2026-12-14 01:25:12.812 xcodebuild[5351:22249] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 01:25:12.812 xcodebuild[5351:22249] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    19.49s             Setting up automation session
+    t =    26.74s             Wait for com.tenzy.toolkit to idle
+    t =    30.78s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =    31.79s     Requesting snapshot of accessibility hierarchy for app with pid 16486
+    t =    32.45s     Requesting snapshot of accessibility hierarchy for app with pid 16486
+    t =    32.52s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =    32.52s         Wait for com.tenzy.toolkit to idle
+    t =    32.52s         Find the Target Application 'com.tenzy.toolkit'
+    t =    32.56s         Check for interrupting elements affecting "Tenzy" Application
+    t =    32.63s         Synthesize event
+    t =    33.07s         Wait for com.tenzy.toolkit to idle
+    t =    33.62s     Requesting snapshot of accessibility hierarchy for app with pid 16486
+    t =    33.89s     Requesting snapshot of accessibility hierarchy for app with pid 16486
+    t =    33.93s     Terminate com.tenzy.toolkit:16486
+    t =    34.94s SMOKE scan
+SMOKE| scan opening at 2026-12-14 01:25:28 +0000
+    t =    34.94s     Open com.tenzy.toolkit
+    t =    34.94s         Launch com.tenzy.toolkit
+2026-12-14 01:25:28.862 xcodebuild[5351:22249] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 01:25:28.862 xcodebuild[5351:22249] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    35.54s             Setting up automation session
+    t =    42.32s             Wait for com.tenzy.toolkit to idle
+    t =    46.05s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =    47.05s     Requesting snapshot of accessibility hierarchy for app with pid 16549
