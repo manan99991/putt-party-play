@@ -268,6 +268,7 @@ fun toolTint(route: String): Color = when (route) {
     "textstudio" -> Color(0xFF22C55E)
     "planner" -> Color(0xFFF97316)
     "untangle" -> Color(0xFF22C55E)
+    "audiolab" -> Color(0xFF8B5CF6)
     else -> HandyColors.Accent
 }
 

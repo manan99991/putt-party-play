@@ -91,4 +91,27 @@ class ParityScreensTest {
         val dentist = p.steps.first { it.title.lowercase().contains("dentist") }
         assertEquals(14, dentist.start.plusMinutes((dentist.tripMinutes / 2).toLong()).hour)
     }
+
+    @Test fun audioLabTunesGeneratesAndEjects() {
+        rule.setContent { HandyTheme { com.handytools.app.tools.audiolab.AudioLabScreen() } }
+        // The tuner is listening; with nothing played it shows no note.
+        rule.onNodeWithTag("audiolab-note").assertExists()
+        rule.onNodeWithContentDescription("Guitar").performClick()
+        rule.onNodeWithText("String 1 of 6: E2").assertExists()
+        // The tone generator: a preset sets the frequency shown, Play starts it and turns into Stop.
+        rule.onNodeWithContentDescription("Tone").performClick()
+        rule.onNodeWithContentDescription("5k").performClick()
+        val f = rule.onNodeWithTag("audiolab-freq").fetchSemanticsNode().config[SemanticsProperties.Text].joinToString { it.text }
+        assertEquals("5.00 kHz", f)
+        rule.onNodeWithTag("audiolab-play").performClick()
+        rule.onNodeWithContentDescription("Stop").assertExists()
+        rule.onNodeWithContentDescription("Stop").performClick()
+        rule.onNodeWithContentDescription("Play tone").assertExists()
+        // Water eject runs and can be stopped.
+        rule.onNodeWithContentDescription("Eject water").performClick()
+        rule.onNodeWithTag("audiolab-eject").performClick()
+        rule.onNodeWithText("Pulsing… hold the phone speaker-down.").assertExists()
+        rule.onNodeWithTag("audiolab-eject").performClick()
+        log("audiolab ok")
+    }
 }

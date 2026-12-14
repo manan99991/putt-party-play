@@ -4,6 +4,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ContentCut
 import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material.icons.outlined.EventNote
+import androidx.compose.material.icons.outlined.GraphicEq
 import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.Badge
 import androidx.compose.material.icons.outlined.Contacts
@@ -50,4 +51,9 @@ val PARITY_TOOLS = listOf(
             "schedule my day", "not feeling well", "day plan", "reminders for my tasks", "tired", "low energy"),
         about = "Your to-do list → a timed plan built around how you feel today.",
         tint = Color(0xFF22C55E), vicon = Icons.Outlined.EventNote),
+    HTool("audiolab", "Audio Lab", "Tune an instrument, test speakers", 0, 0,
+        listOf("tuner", "guitar", "guitar tuner", "pitch", "tone", "frequency", "generator", "tone generator", "speaker", "speaker test", "earbuds",
+            "left right", "water", "eject water", "water in speaker", "hearing test", "bass", "ukulele", "violin", "hz"),
+        about = "Tune an instrument, generate any tone, test your speakers and earbuds, or shake water out of them.",
+        tint = Color(0xFF8B5CF6), vicon = Icons.Outlined.GraphicEq),
 )

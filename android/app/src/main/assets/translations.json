@@ -45298,5 +45298,315 @@
   "ja": "移動",
   "pt": "de deslocação",
   "zh": "路程"
+ },
+ "Eject water": {
+  "de": "Wasser auswerfen",
+  "es": "Expulsar agua",
+  "fr": "Éjecter l'eau",
+  "hi": "पानी निकालें",
+  "it": "Espelli acqua",
+  "ja": "水抜き",
+  "pt": "Expulsar água",
+  "zh": "排水"
+ },
+ "Eject water (12 s)": {
+  "de": "Wasser auswerfen (12 s)",
+  "es": "Expulsar agua (12 s)",
+  "fr": "Éjecter l'eau (12 s)",
+  "hi": "पानी निकालें (12 सेकंड)",
+  "it": "Espelli acqua (12 s)",
+  "ja": "水抜き（12秒）",
+  "pt": "Expulsar água (12 s)",
+  "zh": "排水（12 秒）"
+ },
+ "Microphone access is off. Allow it in Settings to tune.": {
+  "de": "Mikrofonzugriff ist aus. Erlaube ihn in den Einstellungen zum Stimmen.",
+  "es": "El acceso al micrófono está desactivado. Permítelo en Ajustes para afinar.",
+  "fr": "L'accès au micro est désactivé. Autorisez-le dans Réglages pour accorder.",
+  "hi": "माइक्रोफ़ोन एक्सेस बंद है। ट्यून करने के लिए सेटिंग्स में अनुमति दें।",
+  "it": "L'accesso al microfono è disattivato. Consentilo in Impostazioni per accordare.",
+  "ja": "マイクへのアクセスがオフです。チューニングするには設定で許可してください。",
+  "pt": "O acesso ao microfone está desligado. Permita em Ajustes para afinar.",
+  "zh": "麦克风访问已关闭。请在设置中允许以便调音。"
+ },
+ "Phone or earbuds get wet? 165 Hz pulses push water out of the speaker grille, like a sports watch does.": {
+  "de": "Telefon oder Ohrhörer nass geworden? 165-Hz-Impulse drücken Wasser aus dem Lautsprechergitter, wie bei einer Sportuhr.",
+  "es": "¿Se mojó el teléfono o los auriculares? Pulsos de 165 Hz sacan el agua de la rejilla del altavoz, como hace un reloj deportivo.",
+  "fr": "Téléphone ou écouteurs mouillés ? Des impulsions à 165 Hz chassent l'eau de la grille, comme une montre de sport.",
+  "hi": "फ़ोन या ईयरबड गीले हो गए? 165 Hz की पल्स स्पीकर की जाली से पानी बाहर धकेलती हैं, जैसे स्पोर्ट्स घड़ी करती है।",
+  "it": "Telefono o auricolari bagnati? Impulsi a 165 Hz spingono l'acqua fuori dalla griglia, come fa un orologio sportivo.",
+  "ja": "スマホやイヤホンが濡れた？165Hzのパルスでスピーカーの穴から水を押し出します。スポーツウォッチと同じ方法です。",
+  "pt": "Telefone ou fones molharam? Pulsos de 165 Hz empurram a água para fora da grade, como um relógio esportivo faz.",
+  "zh": "手机或耳机进水了？165 Hz 脉冲会把水从扬声器网孔推出，就像运动手表那样。"
+ },
+ "Play a single note…": {
+  "de": "Spiel eine einzelne Note …",
+  "es": "Toca una sola nota…",
+  "fr": "Jouez une seule note…",
+  "hi": "एक ही सुर बजाएँ…",
+  "it": "Suona una sola nota…",
+  "ja": "1音だけ鳴らしてください…",
+  "pt": "Toque uma única nota…",
+  "zh": "弹一个单音……"
+ },
+ "Play just this string": {
+  "de": "Nur diese Saite spielen",
+  "es": "Tocar solo esta cuerda",
+  "fr": "Jouer seulement cette corde",
+  "hi": "सिर्फ़ यह तार बजाएँ",
+  "it": "Suona solo questa corda",
+  "ja": "この弦だけ鳴らす",
+  "pt": "Tocar só esta corda",
+  "zh": "只弹这根弦"
+ },
+ "Play tone": {
+  "de": "Ton abspielen",
+  "es": "Reproducir tono",
+  "fr": "Jouer le son",
+  "hi": "टोन बजाएँ",
+  "it": "Riproduci tono",
+  "ja": "トーンを再生",
+  "pt": "Tocar tom",
+  "zh": "播放音调"
+ },
+ "Pulsing… hold the phone speaker-down.": {
+  "de": "Pulsiert … halte den Lautsprecher nach unten.",
+  "es": "Vibrando… sujeta el teléfono con el altavoz hacia abajo.",
+  "fr": "Impulsions… tenez le haut-parleur vers le bas.",
+  "hi": "पल्स चल रहे हैं… फ़ोन का स्पीकर नीचे की ओर रखें।",
+  "it": "Impulsi in corso… tieni l'altoparlante rivolto verso il basso.",
+  "ja": "パルス中…スピーカーを下に向けて持ってください。",
+  "pt": "Pulsando… segure o telefone com o alto-falante para baixo.",
+  "zh": "正在脉冲……请将扬声器朝下。"
+ },
+ "Sine": {
+  "de": "Sinus",
+  "es": "Senoidal",
+  "fr": "Sinusoïdale",
+  "hi": "साइन",
+  "it": "Sinusoidale",
+  "ja": "サイン波",
+  "pt": "Senoidal",
+  "zh": "正弦波"
+ },
+ "Speaker test": {
+  "de": "Lautsprechertest",
+  "es": "Prueba de altavoz",
+  "fr": "Test du haut-parleur",
+  "hi": "स्पीकर टेस्ट",
+  "it": "Test altoparlante",
+  "ja": "スピーカーテスト",
+  "pt": "Teste de alto-falante",
+  "zh": "扬声器测试"
+ },
+ "String": {
+  "de": "Saite",
+  "es": "Cuerda",
+  "fr": "Corde",
+  "hi": "तार",
+  "it": "Corda",
+  "ja": "弦",
+  "pt": "Corda",
+  "zh": "弦"
+ },
+ "Triangle": {
+  "de": "Dreieck",
+  "es": "Triangular",
+  "fr": "Triangle",
+  "hi": "त्रिकोण",
+  "it": "Triangolare",
+  "ja": "三角波",
+  "pt": "Triangular",
+  "zh": "三角波"
+ },
+ "Tune again": {
+  "de": "Erneut stimmen",
+  "es": "Afinar de nuevo",
+  "fr": "Réaccorder",
+  "hi": "फिर से ट्यून करें",
+  "it": "Accorda di nuovo",
+  "ja": "もう一度チューニング",
+  "pt": "Afinar de novo",
+  "zh": "再次调音"
+ },
+ "Tune an instrument, generate any tone, test your speakers and earbuds, or shake water out of them.": {
+  "de": "Ein Instrument stimmen, jeden Ton erzeugen, Lautsprecher und Ohrhörer testen oder Wasser herausschütteln.",
+  "es": "Afina un instrumento, genera cualquier tono, prueba altavoces y auriculares o sácales el agua.",
+  "fr": "Accorde un instrument, génère n'importe quel son, teste tes haut-parleurs et écouteurs, ou chasse l'eau.",
+  "hi": "कोई वाद्य ट्यून करें, कोई भी टोन बनाएँ, स्पीकर और ईयरबड जाँचें, या उनसे पानी निकालें।",
+  "it": "Accorda uno strumento, genera qualsiasi tono, prova altoparlanti e auricolari o scaccia l'acqua.",
+  "ja": "楽器のチューニング、任意の音の生成、スピーカーやイヤホンのテスト、水抜きも。",
+  "pt": "Afine um instrumento, gere qualquer tom, teste alto-falantes e fones ou tire água deles.",
+  "zh": "给乐器调音、生成任意音调、测试扬声器和耳机，或把水震出来。"
+ },
+ "Tune an instrument, test speakers": {
+  "de": "Instrument stimmen, Lautsprecher testen",
+  "es": "Afina un instrumento, prueba altavoces",
+  "fr": "Accorder un instrument, tester les haut-parleurs",
+  "hi": "वाद्य ट्यून करें, स्पीकर जाँचें",
+  "it": "Accorda uno strumento, prova gli altoparlanti",
+  "ja": "楽器のチューニング・スピーカーテスト",
+  "pt": "Afine um instrumento, teste alto-falantes",
+  "zh": "给乐器调音、测试扬声器"
+ },
+ "Tuner": {
+  "de": "Stimmgerät",
+  "es": "Afinador",
+  "fr": "Accordeur",
+  "hi": "ट्यूनर",
+  "it": "Accordatore",
+  "ja": "チューナー",
+  "pt": "Afinador",
+  "zh": "调音器"
+ },
+ "strings in tune": {
+  "de": "Saiten gestimmt",
+  "es": "cuerdas afinadas",
+  "fr": "cordes accordées",
+  "hi": "तार ट्यून में",
+  "it": "corde accordate",
+  "ja": "本の弦がチューニング済み",
+  "pt": "cordas afinadas",
+  "zh": "根弦已调准"
+ },
+ "Bass": {
+  "de": "Bass",
+  "es": "Bajo",
+  "fr": "Basse",
+  "hi": "बेस",
+  "it": "Basso",
+  "ja": "ベース",
+  "pt": "Baixo",
+  "zh": "贝斯"
+ },
+ "Chromatic": {
+  "de": "Chromatisch",
+  "es": "Cromático",
+  "fr": "Chromatique",
+  "hi": "क्रोमैटिक",
+  "it": "Cromatico",
+  "ja": "クロマチック",
+  "pt": "Cromático",
+  "zh": "半音阶"
+ },
+ "Guitar": {
+  "de": "Gitarre",
+  "es": "Guitarra",
+  "fr": "Guitare",
+  "hi": "गिटार",
+  "it": "Chitarra",
+  "ja": "ギター",
+  "pt": "Guitarra",
+  "zh": "吉他"
+ },
+ "In tune — hold it…": {
+  "de": "Gestimmt – halten…",
+  "es": "Afinada: mantenla…",
+  "fr": "Juste — tenez-la…",
+  "hi": "सुर में है — इसे बनाए रखें…",
+  "it": "Intonata: tienila…",
+  "ja": "合っています — そのまま…",
+  "pt": "Afinada — mantenha…",
+  "zh": "已调准——保持住……"
+ },
+ "Nearly — loosen a touch": {
+  "de": "Fast – ein kleines bisschen lockern",
+  "es": "Casi: afloja un poco",
+  "fr": "Presque — desserrez un peu",
+  "hi": "लगभग — थोड़ा ढीला करें",
+  "it": "Quasi: allenta un po'",
+  "ja": "もう少し — 少しゆるめて",
+  "pt": "Quase — alivie um pouco",
+  "zh": "快了——稍微放松一点"
+ },
+ "Nearly — tighten a touch": {
+  "de": "Fast – ein kleines bisschen spannen",
+  "es": "Casi: tensa un poco",
+  "fr": "Presque — serrez un peu",
+  "hi": "लगभग — थोड़ा कसें",
+  "it": "Quasi: tendi un po'",
+  "ja": "もう少し — 少し締めて",
+  "pt": "Quase — aperte um pouco",
+  "zh": "快了——稍微拧紧一点"
+ },
+ "That's a different string — play the one shown": {
+  "de": "Das ist eine andere Saite – spiel die angezeigte",
+  "es": "Esa es otra cuerda: toca la que se muestra",
+  "fr": "C'est une autre corde — jouez celle affichée",
+  "hi": "यह दूसरा तार है — दिखाया गया तार बजाएँ",
+  "it": "Questa è un'altra corda: suona quella indicata",
+  "ja": "別の弦です — 表示された弦を弾いてください",
+  "pt": "Essa é outra corda — toque a que aparece",
+  "zh": "那是另一根弦——请弹显示的这根"
+ },
+ "Tune down — loosen the peg": {
+  "de": "Tiefer stimmen – Wirbel lockern",
+  "es": "Baja la afinación: afloja la clavija",
+  "fr": "Baissez — desserrez la cheville",
+  "hi": "सुर नीचे करें — खूँटी ढीली करें",
+  "it": "Abbassa: allenta la chiavetta",
+  "ja": "音を下げて — ペグをゆるめて",
+  "pt": "Desafine para baixo — alivie a tarraxa",
+  "zh": "调低——放松弦钮"
+ },
+ "Tune or test speakers": {
+  "de": "Stimmen oder Lautsprecher testen",
+  "es": "Afinar o probar altavoces",
+  "fr": "Accorder ou tester le son",
+  "hi": "ट्यून करें या स्पीकर जाँचें",
+  "it": "Accorda o prova gli altoparlanti",
+  "ja": "チューニング・スピーカーテスト",
+  "pt": "Afinar ou testar colunas",
+  "zh": "调音或测试扬声器"
+ },
+ "Tune up — tighten the peg": {
+  "de": "Höher stimmen – Wirbel spannen",
+  "es": "Sube la afinación: tensa la clavija",
+  "fr": "Montez — serrez la cheville",
+  "hi": "सुर ऊपर करें — खूँटी कसें",
+  "it": "Alza: stringi la chiavetta",
+  "ja": "音を上げて — ペグを締めて",
+  "pt": "Afine para cima — aperte a tarraxa",
+  "zh": "调高——拧紧弦钮"
+ },
+ "Ukulele": {
+  "de": "Ukulele",
+  "es": "Ukelele",
+  "fr": "Ukulélé",
+  "hi": "उकुलेले",
+  "it": "Ukulele",
+  "ja": "ウクレレ",
+  "pt": "Ukulele",
+  "zh": "尤克里里"
+ },
+ "Violin": {
+  "de": "Geige",
+  "es": "Violín",
+  "fr": "Violon",
+  "hi": "वायलिन",
+  "it": "Violino",
+  "ja": "バイオリン",
+  "pt": "Violino",
+  "zh": "小提琴"
+ },
+ "L": {
+  "de": "L",
+  "es": "I",
+  "fr": "G",
+  "hi": "बा",
+  "it": "S",
+  "ja": "左",
+  "pt": "E",
+  "zh": "左"
+ },
+ "R": {
+  "de": "R",
+  "es": "D",
+  "fr": "D",
+  "hi": "दा",
+  "it": "D",
+  "ja": "右",
+  "pt": "D",
+  "zh": "右"
  }
 }

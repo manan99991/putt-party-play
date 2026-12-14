@@ -38,7 +38,7 @@ object HomeShelves {
         Shelf("pdf", "Documents", "Sign, black out, fill, organize, lock and open files",
             listOf("pdfsign", "pdfredact", "pdfform", "pdfannotate", "pdfpages", "pdfconvert", "pdfprotect", "pdfsearchable", "zipmaker", "fileviewer", "converter", "share")),
         Shelf("audio", "Audio", "Edit recordings, ringtones, voices, sounds to sleep to",
-            listOf("audioedit", "ringtone", "audiomix", "audioclean", "audiocompress", "audioconvert", "audiotags", "soundboard", "voice", "rest", "hearing")),
+            listOf("audioedit", "ringtone", "audiomix", "audioclean", "audiocompress", "audioconvert", "audiotags", "soundboard", "voice", "rest", "hearing", "audiolab")),
         Shelf("words", "Words", "Translate, read aloud, check, plan and keep a diary",
             listOf("textstudio", "terms", "translate", "lens", "safety", "texttools", "thinking", "untangle", "planner", "daydiary", "meetingnotes")),
         // No Alarm tile: that tool was cut on 2 Nov (Google reserves exact alarms for alarm apps), so its screen
@@ -62,7 +62,7 @@ object HomeShelves {
         "pdfannotate" to "Mark up a PDF", "pdfsearchable" to "Make a PDF searchable",
         "fitit" to "Fit under a size limit", "vault" to "Hide private photos", "scenes" to "Put me in a scene",
         "daydiary" to "Mood diary", "pricewatch" to "Watch a price", "zipmaker" to "Zip files together", "converter" to "Change a file's format", "share" to "Send files nearby",
-        "voice" to "Record and transcribe", "rest" to "Sleep sounds", "hearing" to "Hear better",
+        "voice" to "Record and transcribe", "rest" to "Sleep sounds", "hearing" to "Hear better", "audiolab" to "Tune or test speakers",
         "audioedit" to "Trim a recording", "ringtone" to "Make a ringtone", "audiomix" to "Join or speed up",
         "audioclean" to "Clean up a recording", "audiocompress" to "Shrink a recording", "audioconvert" to "Change audio format",
         "audiotags" to "Name a recording", "soundboard" to "Change your voice", "meetingnotes" to "Notes from a meeting",
