@@ -1,40 +1,40 @@
-2026-12-14 13:06:56.395 xcodebuild[3355:16620] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   385.69s         Setting up automation session
-    t =   394.00s         Wait for com.tenzy.toolkit to idle
-    t =   397.66s Wait for com.tenzy.toolkit to become Running Foreground
-    t =   399.67s Checking existence of `"Allow" Button`
-    t =   399.71s Checking existence of `"OK" Button`
-    t =   399.74s Checking existence of `"Allow Full Access" Button`
-    t =   399.79s Checking existence of `"Allow While Using App" Button`
-    t =   401.84s Checking existence of `"Allow" Button`
-    t =   401.87s Checking existence of `"OK" Button`
-    t =   401.91s Checking existence of `"Allow Full Access" Button`
-    t =   401.94s Checking existence of `"Allow While Using App" Button`
-    t =   403.98s Checking existence of `"Allow" Button`
-    t =   404.02s Checking existence of `"OK" Button`
-    t =   404.04s Checking existence of `"Allow Full Access" Button`
-    t =   404.07s Checking existence of `"Allow While Using App" Button`
-    t =   406.11s Checking existence of `"Allow" Button`
-    t =   406.14s Checking existence of `"OK" Button`
-    t =   406.17s Checking existence of `"Allow Full Access" Button`
-    t =   406.20s Checking existence of `"Allow While Using App" Button`
-    t =   408.23s Checking existence of `"Allow" Button`
-    t =   408.27s Checking existence of `"OK" Button`
-    t =   408.30s Checking existence of `"Allow Full Access" Button`
-    t =   408.34s Checking existence of `"Allow While Using App" Button`
-    t =   410.39s Checking existence of `"Allow" Button`
-    t =   410.44s Checking existence of `"OK" Button`
-    t =   410.49s Checking existence of `"Allow Full Access" Button`
-    t =   410.53s Checking existence of `"Allow While Using App" Button`
-    t =   412.58s Checking existence of `"Allow" Button`
-    t =   412.62s Checking existence of `"OK" Button`
-    t =   412.66s Checking existence of `"Allow Full Access" Button`
-    t =   412.69s Checking existence of `"Allow While Using App" Button`
-    t =   415.74s Find the Target Application 'com.tenzy.toolkit'
-    t =   416.27s Added attachment named 'audiolab — result'
-    t =   416.27s Get all elements bound by index for: Descendants matching type Button
-    t =   416.32s Checking existence of `Button (Element at index 0)`
-    t =   416.35s Find the Button (Element at index 0)
-    t =   416.40s Find the "page-back" Button
-    t =   416.56s Find the "page-back" Button
-    t =   416.58s Checking existence of `Button (Element at index 1)`
+    t =  1012.14s     Check for interrupting elements affecting "Tenzy" Application
+    t =  1012.19s     Synthesize event
+    t =  1012.63s     Wait for com.tenzy.toolkit to idle
+    t =  1013.12s Checking existence of `"ActivityListView" Other`
+DIAG| invoice after swipe 2: Share sheet in tree=false
+    t =  1013.26s Swipe up Target Application 'com.tenzy.toolkit'
+    t =  1013.26s     Wait for com.tenzy.toolkit to idle
+    t =  1013.26s     Find the Target Application 'com.tenzy.toolkit'
+    t =  1013.30s     Check for interrupting elements affecting "Tenzy" Application
+    t =  1013.40s     Synthesize event
+    t =  1013.83s     Wait for com.tenzy.toolkit to idle
+    t =  1014.33s Checking existence of `"ActivityListView" Other`
+DIAG| invoice after swipe 3: Share sheet in tree=false
+    t =  1017.52s Checking existence of `"ActivityListView" Other`
+DIAG| invoice after the scroll rests: Share sheet in tree=false
+    t =  1017.61s Find the Window (First Match)
+    t =  1017.62s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
+    t =  1017.69s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
+    t =  1017.75s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
+    t =  1017.82s Checking existence of `Button (Element at index 0)`
+    t =  1017.89s Find the Button (Element at index 0)
+    t =  1017.99s Find the Window (First Match)
+    t =  1018.00s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
+    t =  1018.07s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
+    t =  1018.12s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
+    t =  1018.18s Checking existence of `Button (Element at index 0)`
+    t =  1018.22s Find the Button (Element at index 0)
+    t =  1018.30s Find the "page-back" Button
+    t =  1018.37s Checking existence of `"ActivityListView" Other`
+    t =  1018.48s Checking existence of `"ActivityListView" Other`
+    t =  1018.57s Checking existence of `"ActivityListView" Other`
+    t =  1018.68s Tap "page-back" Button[0.50, 0.50]
+    t =  1018.68s     Wait for com.tenzy.toolkit to idle
+    t =  1018.69s     Find the "page-back" Button
+    t =  1018.77s     Check for interrupting elements affecting "page-back" Button
+    t =  1018.85s     Synthesize event
+    t =  1018.86s         Find the "page-back" Button
+    t =  1018.93s         Find the "page-back" Button
+    t =  1018.99s         Find the "page-back" Button
+    t =  1019.34s     Wait for com.tenzy.toolkit to idle
