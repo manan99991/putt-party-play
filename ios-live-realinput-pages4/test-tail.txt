@@ -1,40 +1,40 @@
-    t =   229.93s         Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
-    t =   229.96s         Checking existence of `Button (Element at index 0)`
-    t =   229.99s         Find the Button (Element at index 0)
-    t =   230.05s         Swipe up Target Application 'com.tenzy.toolkit'
-    t =   230.05s             Wait for com.tenzy.toolkit to idle
-    t =   230.05s             Find the Target Application 'com.tenzy.toolkit'
-    t =   230.10s             Check for interrupting elements affecting "Tenzy" Application
-    t =   230.13s             Synthesize event
-    t =   230.57s             Wait for com.tenzy.toolkit to idle
-    t =   232.06s         Find the Window (First Match)
-    t =   232.07s         Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
-    t =   232.10s         Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
-    t =   232.12s         Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
-    t =   232.14s         Checking existence of `Button (Element at index 0)`
-    t =   232.17s         Find the Button (Element at index 0)
-    t =   232.22s         Get all elements bound by index for: Elements matching predicate '(label CONTAINS[c] "share" AND (NOT label CONTAINS[c] "shareable")) OR identifier CONTAINS[c] "share" OR label CONTAINS[c] "CSV" OR label CONTAINS[c] "Numbers" OR label CONTAINS[c] "Excel" OR label CONTAINS[c] "Export" OR label BEGINSWITH[c] "Send" OR identifier CONTAINS[c] "csv" OR identifier CONTAINS[c] "xlsx"'
-    t =   232.24s         Swipe down Target Application 'com.tenzy.toolkit'
-    t =   232.24s             Wait for com.tenzy.toolkit to idle
-    t =   232.25s             Find the Target Application 'com.tenzy.toolkit'
-    t =   232.27s             Check for interrupting elements affecting "Tenzy" Application
-    t =   232.30s             Synthesize event
-    t =   232.73s             Wait for com.tenzy.toolkit to idle
-    t =   233.22s         Swipe down Target Application 'com.tenzy.toolkit'
-    t =   233.22s             Wait for com.tenzy.toolkit to idle
-    t =   233.22s             Find the Target Application 'com.tenzy.toolkit'
-    t =   233.25s             Check for interrupting elements affecting "Tenzy" Application
-    t =   233.30s             Synthesize event
-    t =   233.73s             Wait for com.tenzy.toolkit to idle
-    t =   234.21s         Swipe down Target Application 'com.tenzy.toolkit'
-    t =   234.21s             Wait for com.tenzy.toolkit to idle
-    t =   234.22s             Find the Target Application 'com.tenzy.toolkit'
-    t =   234.26s             Check for interrupting elements affecting "Tenzy" Application
-    t =   234.30s             Synthesize event
-    t =   234.73s             Wait for com.tenzy.toolkit to idle
-    t =   235.23s         Swipe down Target Application 'com.tenzy.toolkit'
-    t =   235.23s             Wait for com.tenzy.toolkit to idle
-    t =   235.23s             Find the Target Application 'com.tenzy.toolkit'
-    t =   235.26s             Check for interrupting elements affecting "Tenzy" Application
-    t =   235.31s             Synthesize event
-    t =   235.75s             Wait for com.tenzy.toolkit to idle
+    t =   805.30s         Checking existence of `"Don't Save" Button`
+    t =   805.34s         Waiting 10.0s for "page-back" Button to not exist
+    t =   806.35s             Checking `Expect predicate `existsNoRetry == 0` for object "page-back" Button`
+    t =   806.35s                 Checking existence of `"page-back" Button`
+    t =   806.40s         Waiting 10.0s for Any (First Match) to exist
+    t =   807.41s             Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   807.41s                 Checking existence of `Any (First Match)`
+RESULTPAGE pdfpages: ok — 0 share button(s), 65s
+    t =   807.43s         Terminate com.tenzy.toolkit:54356
+    t =   808.50s         Open com.tenzy.toolkit
+    t =   808.50s             Launch com.tenzy.toolkit
+2026-12-14 12:27:13.112 xcodebuild[2776:14830] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 12:27:13.112 xcodebuild[2776:14830] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   811.12s                 Setting up automation session
+    t =   819.63s                 Wait for com.tenzy.toolkit to idle
+    t =   824.40s         Wait for com.tenzy.toolkit to become Running Foreground
+    t =   826.42s         Checking existence of `"Allow" Button`
+    t =   826.52s         Checking existence of `"OK" Button`
+    t =   826.55s         Checking existence of `"Allow Full Access" Button`
+    t =   826.59s         Checking existence of `"Allow While Using App" Button`
+    t =   828.65s         Checking existence of `"Allow" Button`
+    t =   828.68s         Checking existence of `"OK" Button`
+    t =   828.72s         Checking existence of `"Allow Full Access" Button`
+    t =   828.77s         Checking existence of `"Allow While Using App" Button`
+    t =   830.81s         Checking existence of `"Allow" Button`
+    t =   830.85s         Checking existence of `"OK" Button`
+    t =   830.88s         Checking existence of `"Allow Full Access" Button`
+    t =   830.91s         Checking existence of `"Allow While Using App" Button`
+    t =   832.94s         Checking existence of `"Allow" Button`
+    t =   832.97s         Checking existence of `"OK" Button`
+    t =   833.00s         Checking existence of `"Allow Full Access" Button`
+    t =   833.03s         Checking existence of `"Allow While Using App" Button`
+    t =   835.08s         Checking existence of `"Allow" Button`
+    t =   835.14s         Checking existence of `"OK" Button`
+    t =   835.17s         Checking existence of `"Allow Full Access" Button`
+    t =   835.21s         Checking existence of `"Allow While Using App" Button`
+    t =   837.26s         Checking existence of `"Allow" Button`
+    t =   837.31s         Checking existence of `"OK" Button`
+    t =   837.34s         Checking existence of `"Allow Full Access" Button`
+    t =   837.37s         Checking existence of `"Allow While Using App" Button`
