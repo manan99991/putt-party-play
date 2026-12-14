@@ -1,6 +1,1 @@
-passed: 21
-	 Executed 22 tests, with 1 failure (0 unexpected) in 1694.913 (1694.991) seconds
-	 Executed 22 tests, with 1 failure (0 unexpected) in 1694.913 (1694.992) seconds
-	 Executed 3 tests, with 1 failure (0 unexpected) in 296.219 (296.245) seconds
-<unknown>:0: error: -[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide] : Failed to terminate com.tenzy.toolkit:43097: Failed to terminate com.tenzy.toolkit:0
-Test Case '-[HandyToolsUITests.MultiPhotoTests testPickingManyPhotosOpensTheGuide]' failed (135.673 seconds).
+passed: 5
