@@ -557,13 +557,18 @@ jobs:
           for p in camera microphone photos location; do xcrun simctl privacy "$UDID" grant $p com.tenzy.toolkit 2>/dev/null || true; done
           # 4 Dec: a result page froze for 30 s here (the voice list read per sentence) and nothing said where. The same
           # freeze watcher as the tests job now runs here too: its stacks go to ci-logs as ios-hang-realinput-<part>.
+          # 14 Dec: the app died twice with nothing kept. The step start time lets crash_reports.py list EVERY report since
+          # (first crash, SpringBoard, JetsamEvent), and memwatch logs the Mac's memory, swap, disk and simulator volumes.
+          date +%s > .test-start
+          bash ../.github/tools/memwatch.sh > memwatch.log 2>&1 &
+          echo $! > memwatch.pid
           bash ../.github/tools/hangwatch.sh > hangwatch.log 2>&1 &
           echo $! > hangwatch.pid
           rm -rf TestResults.xcresult
           xcodebuild test-without-building -xctestrun "$(ls DD/Build/Products/*.xctestrun | head -1)" -destination "id=$UDID" \
             $ONLY \
             2>&1 | tee realinput.log | grep -E "error:|Test Case .*(passed|failed)|Executed .* test|TEST (EXECUTE )?(SUCCEEDED|FAILED)|REALINPUT|TOOLINPUT|RESULTPAGE|WAYSOUT\||DIAG\|" || true
-          kill "$(cat hangwatch.pid)" 2>/dev/null || true
+          kill "$(cat hangwatch.pid)" "$(cat memwatch.pid)" 2>/dev/null || true
           grep "^SLOW|" hangwatch.log 2>/dev/null | head -10 | sed 's/^SLOW| /::warning::The app stuttered — /' || true
           grep "^NOTE|" hangwatch.log 2>/dev/null | head -5 | sed 's/^NOTE| /::notice::Not the app (test tool or simulator start) — /' || true
           if grep -q "^HANG|" hangwatch.log 2>/dev/null; then
@@ -578,8 +583,13 @@ jobs:
         run: |
           grep -E "error:|Test Case|Executed|TEST (EXECUTE )?(SUCCEEDED|FAILED)|REALINPUT|TOOLINPUT|RESULTPAGE|WAYSOUT\||DIAG\||failed -" ios/realinput.log 2>/dev/null | head -400 > ios-realinput-${{ matrix.part }}.log || true
           # Any crash during the real-file run: the symbol summary only (no screen content), so a "closed" is diagnosable.
-          { ls -t ~/Library/Logs/DiagnosticReports/HandyTools-* 2>/dev/null | head -3 | xargs -r python3 tools/ips_summary.py; } >> ios-realinput-${{ matrix.part }}.log 2>&1 || true
+          # 14 Dec: every report since the step began, oldest first — the app's first crash (the cause), SpringBoard, and
+          # JetsamEvent memory kills, from the user's and the system's report folders — not just the newest three of the app's.
+          S=$(cat ios/.test-start 2>/dev/null || echo 0)
+          { sudo -n python3 tools/crash_reports.py "$S" "$HOME/Library/Logs/DiagnosticReports" /Library/Logs/DiagnosticReports \
+              || python3 tools/crash_reports.py "$S" "$HOME/Library/Logs/DiagnosticReports" /Library/Logs/DiagnosticReports; } >> ios-realinput-${{ matrix.part }}.log 2>&1 || true
           grep -E "^(HANG|SLOW)\|" ios/hangwatch.log >> ios-realinput-${{ matrix.part }}.log 2>/dev/null || true
+          { echo "== memory, swap, disk, simulator volumes (every 20 s, last 150)"; grep "^MEM|" ios/memwatch.log | tail -150; } >> ios-realinput-${{ matrix.part }}.log 2>/dev/null || true
           bash .github/publish-log.sh ios-realinput-${{ matrix.part }} ios-realinput-${{ matrix.part }}.log || true
           [ -n "$(ls ios/hangs 2>/dev/null)" ] && bash .github/publish-log.sh ios-hang-realinput-${{ matrix.part }} ios/hangs || true
 

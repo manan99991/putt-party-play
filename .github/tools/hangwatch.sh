@@ -21,6 +21,9 @@ snapshot() {
   # cut-off run looked clean. Every failure so far, and the count of passes, are kept here in full.
   { echo "passed: $(grep -cE "Test Case .*passed" "${HW_LOG:-test.log}" 2>/dev/null)"; grep -E "Test Case .*failed|error: -\[|with [1-9][0-9]* failures?" "${HW_LOG:-test.log}" 2>/dev/null | grep -v "with 0 failures" | sort -u | head -80; } > "$d/failures.txt"
   grep -E "^(HANG|SLOW)\|" hangwatch.log > "$d/freezes.txt" 2>/dev/null; cp hangs/* "$d/hangs/" 2>/dev/null
+  # 14 Dec: the machine's memory over time and every crash/memory report so far, so a lost run still says what died first.
+  grep "^MEM|" memwatch.log 2>/dev/null | tail -60 > "$d/mem.txt"
+  [ -f .test-start ] && python3 ../tools/crash_reports.py "$(cat .test-start)" > "$d/crashes.txt" 2>&1
   ( bash ../.github/publish-log.sh "ios-live-$HW_PART" "$d" >/dev/null 2>&1; rm -rf "$d" ) &
 }
 while true; do

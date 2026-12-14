@@ -16,7 +16,8 @@ for path in sys.argv[1:]:
     for t in d.get("threads", []):
         if t.get("name"): print("thread name:", t["name"])
     ft = d.get("faultingThread", 0)
-    frames = d["threads"][ft].get("frames", [])
+    threads = d.get("threads", [])
+    frames = threads[ft].get("frames", []) if 0 <= ft < len(threads) else []   # 14 Dec: a report without threads stopped the whole summary
     print("crashed thread frames:", len(frames))
     app = [f for f in frames if img(f.get("imageIndex")) in ("HandyTools", "HandyTools.debug.dylib")]
     print("app frames:", len(app))

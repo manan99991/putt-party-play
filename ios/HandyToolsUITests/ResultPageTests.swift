@@ -28,6 +28,9 @@ final class ResultPageTests: XCTestCase {
     func testToolPages2() { check(Self.slice(Self.tools, 1, of: 4)) }
     func testToolPages3() { check(Self.slice(Self.tools, 2, of: 4)) }
     func testToolPages4() { check(Self.slice(Self.tools, 3, of: 4)) }
+    /// 14 Dec: two runs lost the app at Cleaner or on the page right after it (49211959338 tools, 49226461866 pages4).
+    /// The same order, twice over, for the repro run; memwatch.sh and crash_reports.py say what the machine saw.
+    func testCleanerThenScan() { executionTimeAllowance = 600; check(["qrwifi", "cleaner", "scan", "cleaner", "scan"]) }
     /// A few of the pages the 29 Nov run flagged, for a quick repro with the DIAG lines (~6 min).
     func testFlaggedSample() { check(["run-video-chat", "run-video-fast", "run-video-email", "run-video-celebrate", "speechnotes", "warranty"]) }
 
