@@ -1,5 +1,5 @@
 Test Case '-[HandyToolsUITests.RealInputTests testSecondHalfOfFlowsRunOnRealFiles]' started.
-REALINPUT video-words: result (run-result)
+REALINPUT video-words: message — Stopped. Nothing was changed — pick it again whenever you like.
 REALINPUT photo-collage: result (run-result)
 REALINPUT where-i-am: result (run-result)
 REALINPUT photos-gif: result (run-result)
@@ -49,8 +49,11 @@ REALINPUT rewrite-clear: result (run-result)
 REALINPUT signature-contact: result (run-result)
 REALINPUT photo-words: result (run-result)
 REALINPUT photo-listen: result (run-result)
-Test Case '-[HandyToolsUITests.RealInputTests testSecondHalfOfFlowsRunOnRealFiles]' passed (1862.020 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 1862.020 (1862.040) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 1862.020 (1862.053) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 1862.020 (1862.056) seconds
+Test Case '-[HandyToolsUITests.RealInputTests testSecondHalfOfFlowsRunOnRealFiles]' passed (1573.177 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 1573.177 (1573.240) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 1573.177 (1573.244) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 1573.177 (1573.246) seconds
 ** TEST EXECUTE SUCCEEDED **
+SLOW| main thread busy at 12:56:57 (sample 7): 68% busy in: closure #6 in closure #11 in ChainRunView.runBody.getter | ChainRunView.feedSample() | static SampleAssets.jpegWithLocation(_:quality:) | protocol witness for static View._makeViewList(view:inputs:) in conformance LiveWorkingCard
+SLOW| main thread busy at 13:01:48 (sample 11): 100% busy in: protocol witness for View.body.getter in conformance AuroraGround | AuroraGround.body.getter | Group.init(content:) | closure #1 in AuroraGround.body.getter
+SLOW| main thread busy at 13:05:20 (sample 15): 83% busy in: closure #1 in closure #1 in ChainRunView.runBody.getter | closure #1 in closure #1 in closure #1 in ChainRunView.runBody.getter | Chain.unavailable.getter | Block.unavailable.getter
