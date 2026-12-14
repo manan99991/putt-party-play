@@ -68,7 +68,8 @@ fun VideoEffectsScreen() {
     var error by remember { mutableStateOf<String?>(null) }
     var songName by remember { mutableStateOf<String?>(null) }
 
-    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { it?.let { u -> source = u; preview = null; saved = null } }
+    val openRoute = com.handytools.app.LocalOpenTool.current
+    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { it?.let { u -> if (!com.handytools.app.tools.power.LegacyVideo.sendIfOld(ctx, u, openRoute)) { source = u; preview = null; saved = null } } }
     val record = rememberCamera(video = true) { source = it; preview = null; saved = null }
     val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) {
         it?.let { u -> recipe = recipe.copy(background = "photo", backdrop = u.toString()) }

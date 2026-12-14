@@ -78,7 +78,8 @@ fun FunnyScreen() {
             source = u; found = m.first; duration = m.second
         }
     }
-    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { it?.let { u -> use(u) } }
+    val openRoute = com.handytools.app.LocalOpenTool.current
+    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { it?.let { u -> if (!com.handytools.app.tools.power.LegacyVideo.sendIfOld(ctx, u, openRoute)) use(u) } }
     val record = rememberCamera(video = true) { use(it) }
 
     fun make() {

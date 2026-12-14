@@ -131,6 +131,24 @@ object LegacyVideo {
         return (ext in EXTS || sniffOld(ctx, uri)) && !playable(ctx, uri)
     }
 
+    /** By name or first bytes only (cheap, fine on the main thread): a kind that may need converting. */
+    fun looksOld(ctx: Context, uri: Uri): Boolean {
+        if (!available) return false
+        val ext = runCatching { FileViewer.displayName(ctx, uri) }.getOrDefault("").substringAfterLast('.', "").lowercase()
+        return (ext in EXTS && ext != "ts") || sniffOld(ctx, uri)
+    }
+
+    /**
+     * A video tool's own picker handed it old video (a WMV in the gallery, a VOB from Files): it goes to its file page,
+     * where it's made into an MP4 and every video tool then gets the MP4. True when it was sent there.
+     */
+    fun sendIfOld(ctx: Context, uri: Uri, openRoute: ((String) -> Unit)?): Boolean {
+        if (openRoute == null || !looksOld(ctx, uri)) return false
+        FileArrivals.give(listOf(uri))
+        openRoute("fileoptions")
+        return true
+    }
+
     /** MPEG program stream / elementary stream, ASF (WMV), FLV or RealMedia by their first bytes. */
     fun sniffOld(ctx: Context, uri: Uri): Boolean {
         val h = runCatching { ctx.contentResolver.openInputStream(uri)?.use { i -> ByteArray(16).also { b -> i.read(b) } } }.getOrNull() ?: return false
