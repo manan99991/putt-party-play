@@ -1,22 +1,34 @@
 Test Case '-[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen]' started.
-TOOLINPUT studio: ok 60s
-TOOLINPUT procam: ok 40s
-TOOLINPUT video: ok 37s
-TOOLINPUT formatfix: ok 46s
-TOOLINPUT fitit: ok 50s
-TOOLINPUT scrub: ok 45s
-TOOLINPUT identify: ok 41s
+TOOLINPUT studio: ok 58s
+TOOLINPUT procam: ok 34s
+TOOLINPUT video: ok 45s
+TOOLINPUT formatfix: ok 38s
+TOOLINPUT fitit: ok 40s
+TOOLINPUT scrub: ok 44s
+TOOLINPUT identify: ok 42s
 TOOLINPUT stitch: ok 36s
-TOOLINPUT qrwifi: ok 37s
-TOOLINPUT cleaner: ok 39s
-TOOLINPUT scan: ok 39s
-TOOLINPUT datagrab: ok 41s
+TOOLINPUT qrwifi: ok 48s
+TOOLINPUT cleaner: ok 41s
+TOOLINPUT scan: ok 38s
+TOOLINPUT datagrab: ok 38s
 TOOLINPUT pdfredact: ok 36s
-TOOLINPUT sorted: ok 37s
-TOOLINPUT memory: ok 86s
-Test Case '-[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen]' passed (772.507 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 772.507 (772.530) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 772.507 (772.538) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 772.507 (772.541) seconds
-** TEST EXECUTE SUCCEEDED **
-SLOW| main thread busy at 18:15:39 (sample 2): 100% busy in: closure #1 in AuroraGround.body.getter | protocol witness for View.body.getter in conformance BuilderView | BuilderView.body.getter | L(_:)
+TOOLINPUT sorted: ok 39s
+TOOLINPUT memory: ok 39s
+TOOLINPUT warranty: ok 45s
+TOOLINPUT textstudio: ok 40s
+TOOLINPUT thinking: ok 71s
+TOOLINPUT medreminder: ok 35s
+TOOLINPUT pricewatch: ok 32s
+TOOLINPUT planner: ok 39s
+TOOLINPUT brief: ok 41s
+TOOLINPUT daydiary: ok 41s
+TOOLINPUT untangle: ok 38s
+TOOLINPUT menu: ok 38s
+TOOLINPUT cards: ok 35s
+TOOLINPUT pdfannotate: ok 37s
+TOOLINPUT pdfconvert: ok 155s
+TOOLINPUT pdfpages: ok 48s
+TOOLINPUT pdfsign: ok 37s
+TOOLINPUT pdfprotect: ok 45s
+TOOLINPUT pdfsearchable: ok 34s
+TOOLINPUT pdfform: ok 37s
