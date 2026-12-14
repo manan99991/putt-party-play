@@ -66,6 +66,12 @@ object FileArrivals {
     var one: Uri? = null
     /** The file Open shows in File Opener. */
     var opening: Uri? = null
+    /** Files opened on their own page (each of several, each file inside an archive), by their place in Back. */
+    private val pages = ArrayList<Uri>()
+
+    /** The route of a file's own page (`filepage/N`). */
+    fun page(u: Uri): String = synchronized(pages) { pages += u; "filepage/${pages.size - 1}" }
+    fun pageAt(i: Int): Uri? = synchronized(pages) { pages.getOrNull(i) }
 
     fun give(list: List<Uri>, said: String? = null) {
         uris = list.distinct()
@@ -154,8 +160,12 @@ fun FileOptionsScreen(uris: List<Uri>, onOpen: (Uri) -> Unit, onOpenAll: () -> U
     val u = uris[0]
     var meta by remember(u) { mutableStateOf<FileViewer.Meta?>(null) }
     var text by remember(u) { mutableStateOf<String?>(null) }
+    var old by remember(u) { mutableStateOf(false) }
     LaunchedEffect(u) {
-        meta = withContext(Dispatchers.IO) { runCatching { FileViewer.probe(ctx, u) }.getOrNull() }
+        val probed = withContext(Dispatchers.IO) { runCatching { FileViewer.probe(ctx, u) }.getOrNull() }
+        // Old video (VOB, MPEG-2, WMV, Flash, Real, camcorder) this phone can't play: made into an MP4 first.
+        if (probed?.kind == FileViewer.Kind.VIDEO) old = withContext(Dispatchers.IO) { LegacyVideo.needsConvert(ctx, u, probed.name) }
+        meta = probed
         // A text file: its words, so the text tools can run on them.
         val k = meta?.kind
         val size = meta?.size ?: 0L
@@ -178,6 +188,7 @@ fun FileOptionsScreen(uris: List<Uri>, onOpen: (Uri) -> Unit, onOpenAll: () -> U
         else -> kindOf(mime, false)
     }
     val line = openLine(kind, m.kind == FileViewer.Kind.ARCHIVE)
+    if (kind == Kind.VIDEO && old) { OldVideoPage(u, m, line, onOpen); return }
     if (kind != null) {
         // The share-to-tool page, with Open put first.
         val toolMime = when (kind) { Kind.IMAGE -> if (mime.startsWith("image/")) mime else "image/*"; Kind.VIDEO -> if (mime.startsWith("video/")) mime else "video/*"
@@ -194,6 +205,35 @@ fun FileOptionsScreen(uris: List<Uri>, onOpen: (Uri) -> Unit, onOpenAll: () -> U
         OptionRow(Icons.Outlined.OpenInNew, "Open with another app", "Send it to an app made for it", Modifier.testTag("file-open-with")) { openExternally(ctx, u, m.mime) }
         OptionRow(Icons.Outlined.Share, "Share or save", "Send it on, or keep a copy", Modifier.testTag("file-share")) { shareAll(ctx, listOf(u)) }
         if (m.kind == FileViewer.Kind.BINARY) AskForType(m.name)
+    }
+}
+
+/**
+ * Old video: Open first (it converts and plays there), and while the MP4 is being made a live card with the time left;
+ * then the same page as any video, where every video tool gets the MP4. If it can't be read, the ways on.
+ */
+@Composable
+private fun OldVideoPage(u: Uri, m: FileViewer.Meta, line: String, onOpen: (Uri) -> Unit) {
+    val ctx = LocalContext.current
+    val job = remember(u) { LegacyJobs.start(ctx, u, m.name, "fileoptions") }
+    val out = job.output
+    if (out != null) {
+        val mp4 = remember(out) { LegacyJobs.shareable(ctx, out) }
+        com.handytools.app.tools.builder.ShareToToolScreen(uri = mp4, mime = "video/mp4", otherWay = "Open with another app",
+            onOpenInstead = { openExternally(ctx, u, m.mime) }, openFirst = { onOpen(u) }, openLine = line)
+        return
+    }
+    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(HandyTokens.Gutter), verticalArrangement = Arrangement.spacedBy(HandyTokens.Space12)) {
+        ToolHeader(I18n.t("File options"), m.name + " · " + m.typeLabel + " · " + FileViewer.humanSize(m.size))
+        OpenFirstRow(line) { onOpen(u) }
+        if (!job.failed) {
+            LegacyConvertCard(job, m.name.substringAfterLast('.', ""))
+            Text(I18n.t("Getting your video ready for this tool — it's made into an MP4 on your phone first."),
+                style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+        }
+        OptionRow(Icons.Outlined.OpenInNew, "Open with another app", "Send it to an app made for it", Modifier.testTag("file-open-with")) { openExternally(ctx, u, m.mime) }
+        OptionRow(Icons.Outlined.Share, "Share or save", "Send it on, or keep a copy", Modifier.testTag("file-share")) { shareAll(ctx, listOf(u)) }
+        if (job.failed) AskForType(m.name)
     }
 }
 

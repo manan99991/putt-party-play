@@ -331,7 +331,8 @@ class MainActivity : ComponentActivity() {
                     // 14 Dec: the file page — Open first, then every tool for that kind of file — from every way a file comes in:
                     // the Home tiles ("have"), Open with and Share (one file or several, any type).
                     val fileOpen: (android.net.Uri) -> Unit = { u -> com.handytools.app.tools.power.FileArrivals.opening = u; nav.navigate("fileopen") }
-                    val fileOne: (android.net.Uri) -> Unit = { u -> com.handytools.app.tools.power.FileArrivals.one = u; nav.navigate("fileone") }
+                    // Each file of several, and each file inside a ZIP or other archive: its own page (its own place in Back).
+                    val fileOne: (android.net.Uri) -> Unit = { u -> com.handytools.app.tools.power.FileArrivals.one = u; nav.navigate(com.handytools.app.tools.power.FileArrivals.page(u)) }
                     composable("have") {
                         com.handytools.app.tools.power.FileOptionsScreen(com.handytools.app.tools.power.FileArrivals.uris, fileOpen, { nav.navigate("fileopenall") }, fileOne)
                     }
@@ -340,6 +341,10 @@ class MainActivity : ComponentActivity() {
                     }
                     composable("fileone") {
                         com.handytools.app.tools.power.FileOptionsScreen(listOfNotNull(com.handytools.app.tools.power.FileArrivals.one), fileOpen, { }, fileOne)
+                    }
+                    composable("filepage/{i}", arguments = listOf(androidx.navigation.navArgument("i") { type = androidx.navigation.NavType.IntType })) { entry ->
+                        val u = com.handytools.app.tools.power.FileArrivals.pageAt(entry.arguments?.getInt("i") ?: -1)
+                        com.handytools.app.tools.power.FileOptionsScreen(listOfNotNull(u), fileOpen, { }, fileOne)
                     }
                     composable("fileopen") { com.handytools.app.tools.power.FileViewerToolScreen(initialUri = com.handytools.app.tools.power.FileArrivals.opening) }
                     composable("fileopenall") { com.handytools.app.tools.power.OpenAllScreen(com.handytools.app.tools.power.FileArrivals.uris) }

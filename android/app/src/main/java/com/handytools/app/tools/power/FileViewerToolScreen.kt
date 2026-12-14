@@ -55,6 +55,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.testTag
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -385,6 +386,7 @@ private fun ArchiveRenderer(uri: Uri) {
     var working by remember(uri) { mutableStateOf(false) }
     var note by remember(uri) { mutableStateOf<String?>(null) }
     val thumbs = remember(uri) { androidx.compose.runtime.mutableStateMapOf<String, Bitmap>() }
+    val openRoute = com.handytools.app.LocalOpenTool.current
     LaunchedEffect(uri) { entries = withContext(Dispatchers.IO) { runCatching { FileViewer.zipEntries(ctx, uri) }.getOrNull() ?: emptyList() } }
     val list = entries
     if (list == null) { CircularProgressIndicator(color = HandyColors.Accent); return }
@@ -454,7 +456,7 @@ private fun ArchiveRenderer(uri: Uri) {
         Text(com.handytools.app.I18n.t(if (selecting) "Done" else "Select"), color = HandyColors.Accent, fontWeight = FontWeight.SemiBold,
             modifier = Modifier.clickable { selecting = !selecting; if (!selecting) selected = emptySet() }.padding(8.dp))
     }
-    Text(com.handytools.app.I18n.t(if (selecting) "Tap, or hold and slide across files to pick them." else "Tap a file to preview it. Tap Select to save or share several at once."),
+    Text(com.handytools.app.I18n.t(if (selecting) "Tap, or hold and slide across files to pick them." else "Tap a file to open it and see everything for it. Tap Select to save or share several at once."),
         style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
     Spacer(Modifier.height(8.dp))
 
@@ -475,8 +477,16 @@ private fun ArchiveRenderer(uri: Uri) {
             Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 row.forEach { e ->
                     val on = e.name in selected
-                    Column(Modifier.weight(1f).onGloballyPositioned { bounds[e.name] = it.boundsInRoot() }.clickable {
+                    Column(Modifier.weight(1f).onGloballyPositioned { bounds[e.name] = it.boundsInRoot() }.testTag("archive-entry").clickable {
                         if (selecting) selected = if (on) selected - e.name else selected + e.name
+                        else if (openRoute != null) {
+                            // 14 Dec: each file inside gets its own file page — Open first, then every tool for that kind.
+                            scope.launch {
+                                val f = withContext(Dispatchers.IO) { FileViewer.extractEntries(ctx, uri, setOf(e.name)) }.firstOrNull()
+                                if (f != null) openRoute(FileArrivals.page(LegacyJobs.shareable(ctx, f)))
+                                else { peekName = e.name; peekText = null; peekBmp = null }
+                            }
+                        }
                         else { peekName = e.name; peekText = null; peekBmp = null }
                     }, horizontalAlignment = Alignment.CenterHorizontally) {
                         Box(Modifier.fillMaxWidth().height(92.dp).clip(RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.surface)
@@ -634,8 +644,30 @@ private fun VideoRenderer(uri: Uri, m: FileViewer.Meta) {
         meta = withContext(Dispatchers.IO) { runCatching { FileViewer.mediaMeta(ctx, uri) }.getOrDefault(emptyList()) }
         tried = true
     }
+    // 14 Dec: old video this phone can't play (VOB, MPEG-2, WMV, Flash, Real, camcorder) becomes an MP4 right here and plays.
+    var old by remember(uri) { mutableStateOf<Boolean?>(null) }
+    LaunchedEffect(uri) { old = withContext(Dispatchers.IO) { LegacyVideo.needsConvert(ctx, uri, m.name) } }
+    if (old == null && LegacyVideo.available) { CircularProgressIndicator(color = HandyColors.Accent); return }
+    if (old == true) { LegacyOpen(uri, m.name) { CantPlayCard(uri, m) }; return }
     val f = frame
-    if (tried && f == null && meta.isEmpty()) {
+    if (tried && f == null && meta.isEmpty()) { CantPlayCard(uri, m); return }
+    Box(Modifier.fillMaxWidth().height(320.dp).clip(RoundedCornerShape(12.dp)).background(HandyColors.SurfaceDark), contentAlignment = Alignment.Center) {
+        if (f != null) Image(f.asImageBitmap(), "Video still", Modifier.fillMaxWidth())
+        Icon(Icons.Outlined.PlayArrow, "Play", Modifier.size(56.dp), tint = androidx.compose.ui.graphics.Color.White)
+    }
+    Spacer(Modifier.height(8.dp))
+    HPrimaryButton("Play video", icon = Icons.Outlined.OpenInNew) { openExternally(ctx, uri, m.mime) }
+    if (meta.isNotEmpty()) {
+        Spacer(Modifier.height(10.dp))
+        HCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(14.dp)) { meta.forEach { kv(it.first, it.second) } } }
+    }
+}
+
+/** A video nothing here can read: say so kindly, offer another app, and let the person ask us to support it. */
+@Composable
+private fun CantPlayCard(uri: Uri, m: FileViewer.Meta) {
+    val ctx = LocalContext.current
+    run {
         // DVD VOB, old WMV, Flash, RealVideo…: this phone's video decoders can't read it. Say so kindly, offer another
         // app (VLC and others play almost anything), and let the person ask us to support it.
         HCard(Modifier.fillMaxWidth()) {
@@ -647,17 +679,6 @@ private fun VideoRenderer(uri: Uri, m: FileViewer.Meta) {
                 AskForType(m.name)
             }
         }
-        return
-    }
-    Box(Modifier.fillMaxWidth().height(320.dp).clip(RoundedCornerShape(12.dp)).background(HandyColors.SurfaceDark), contentAlignment = Alignment.Center) {
-        if (f != null) Image(f.asImageBitmap(), "Video still", Modifier.fillMaxWidth())
-        Icon(Icons.Outlined.PlayArrow, "Play", Modifier.size(56.dp), tint = androidx.compose.ui.graphics.Color.White)
-    }
-    Spacer(Modifier.height(8.dp))
-    HPrimaryButton("Play video", icon = Icons.Outlined.OpenInNew) { openExternally(ctx, uri, m.mime) }
-    if (meta.isNotEmpty()) {
-        Spacer(Modifier.height(10.dp))
-        HCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(14.dp)) { meta.forEach { kv(it.first, it.second) } } }
     }
 }
 

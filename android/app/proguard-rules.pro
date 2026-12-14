@@ -11,3 +11,6 @@
 # LiteRT (Video Studio face engine): the interpreter's Java side is reached from native code.
 -keep class org.tensorflow.lite.** { *; }
 -dontwarn org.tensorflow.lite.**
+
+# Old-video reader (14 Dec): libtenzyff.so finds these by name.
+-keep class com.handytools.app.tools.power.LegacyNative { native <methods>; }
