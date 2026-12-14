@@ -1,40 +1,40 @@
-2026-12-14 09:57:06.404934+0000 HandyTools[4439:131642] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.405047+0000 HandyTools[4439:131642] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.424900+0000 HandyTools[4439:131651] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.425046+0000 HandyTools[4439:131651] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.454371+0000 HandyTools[4439:131663] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.454557+0000 HandyTools[4439:131663] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.461022+0000 HandyTools[4439:131670] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.461144+0000 HandyTools[4439:131670] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.467356+0000 HandyTools[4439:131678] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.467457+0000 HandyTools[4439:131678] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.472637+0000 HandyTools[4439:131687] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.472728+0000 HandyTools[4439:131687] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.478845+0000 HandyTools[4439:131695] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.478928+0000 HandyTools[4439:131695] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.490808+0000 HandyTools[4439:131704] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.491164+0000 HandyTools[4439:131704] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.504129+0000 HandyTools[4439:131712] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.504362+0000 HandyTools[4439:131712] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.518531+0000 HandyTools[4439:131725] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.518745+0000 HandyTools[4439:131725] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.534283+0000 HandyTools[4439:131732] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.534509+0000 HandyTools[4439:131732] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.551995+0000 HandyTools[4439:131741] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.552243+0000 HandyTools[4439:131741] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.570543+0000 HandyTools[4439:131748] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.570680+0000 HandyTools[4439:131748] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.589238+0000 HandyTools[4439:131755] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.589463+0000 HandyTools[4439:131755] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.609099+0000 HandyTools[4439:131762] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.609438+0000 HandyTools[4439:131762] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.625700+0000 HandyTools[4439:131769] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.625809+0000 HandyTools[4439:131769] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.650579+0000 HandyTools[4439:131776] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.650773+0000 HandyTools[4439:131776] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.670187+0000 HandyTools[4439:131783] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.672392+0000 HandyTools[4439:131783] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.692244+0000 HandyTools[4439:131792] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.692435+0000 HandyTools[4439:131792] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.717471+0000 HandyTools[4439:131801] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:57:06.717581+0000 HandyTools[4439:131801] [] (Fig) signalled err=-12900 at <>:1250
+Test Case '-[HandyToolsTests.VoiceFXTests testEveryVoiceIsItsOwnSound]' started.
+Test Case '-[HandyToolsTests.VoiceFXTests testEveryVoiceIsItsOwnSound]' passed (3.767 seconds).
+Test Case '-[HandyToolsTests.VoiceFXTests testTheNewVoicesDoWhatTheySay]' started.
+2026-12-14 10:06:20.094676+0000 HandyTools[4439:168803] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 10:06:20.289169+0000 HandyTools[4439:168803] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.VoiceFXTests testTheNewVoicesDoWhatTheySay]' passed (1.986 seconds).
+Test Suite 'VoiceFXTests' passed at 2026-12-14 10:06:21.046.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 6.768 (6.770) seconds
+Test Suite 'VorbisAudioTests' started at 2026-12-14 10:06:21.046.
+Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' started.
+2026-12-14 10:06:21.111663+0000 HandyTools[4439:19489] Does not look like an opus file.
+2026-12-14 10:06:21.153521+0000 HandyTools[4439:19489] Does not look like an opus file.
+Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' passed (0.131 seconds).
+Test Suite 'VorbisAudioTests' passed at 2026-12-14 10:06:21.178.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.131 (0.132) seconds
+Test Suite 'WarpPunchTests' started at 2026-12-14 10:06:21.178.
+Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' started.
+Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' passed (0.012 seconds).
+Test Suite 'WarpPunchTests' passed at 2026-12-14 10:06:21.191.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.012 (0.013) seconds
+Test Suite 'WifiTests' started at 2026-12-14 10:06:21.191.
+Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' started.
+Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' started.
+Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' started.
+Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.085 seconds).
+Test Suite 'WifiTests' passed at 2026-12-14 10:06:21.290.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.096 (0.099) seconds
+Test Suite 'WorkClockTests' started at 2026-12-14 10:06:21.291.
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.074 seconds).
+Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.017 seconds).
+Test Suite 'WorkClockTests' passed at 2026-12-14 10:06:21.389.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.092 (0.098) seconds
+Test Suite 'HandyToolsTests.xctest' passed at 2026-12-14 10:06:21.391.
+	 Executed 1113 tests, with 31 tests skipped and 0 failures (0 unexpected) in 2256.345 (2260.286) seconds
+Test Suite 'All tests' passed at 2026-12-14 10:06:21.410.
+	 Executed 1113 tests, with 31 tests skipped and 0 failures (0 unexpected) in 2256.345 (2260.312) seconds
