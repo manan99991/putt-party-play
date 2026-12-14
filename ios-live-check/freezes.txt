@@ -1,1 +1,0 @@
-SLOW| main thread busy at 19:20:14 (sample 3): 100% busy in: closure #1 in closure #1 in closure #1 in FitSteps.body.getter | closure #1 in static ScanView.$s10HandyTools8ScanViewV6canvas33_F5F0325331DEEDA9725F1747EC5A458FLL5StatefMp_20_initialStoredValue_fMu_.getter | PKCanvasView.__allocating_init() | @nonobjc PKCanvasView.init()

@@ -1,40 +1,40 @@
-    t =    29.06s             Wait for com.tenzy.toolkit to idle
-    t =    33.11s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =    34.12s     Requesting snapshot of accessibility hierarchy for app with pid 47317
-    t =    34.97s     Requesting snapshot of accessibility hierarchy for app with pid 47317
-    t =    35.04s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =    35.04s         Wait for com.tenzy.toolkit to idle
-    t =    35.04s         Find the Target Application 'com.tenzy.toolkit'
-    t =    35.08s         Check for interrupting elements affecting "Tenzy" Application
-    t =    35.15s         Synthesize event
-    t =    35.58s         Wait for com.tenzy.toolkit to idle
-    t =    36.56s     Requesting snapshot of accessibility hierarchy for app with pid 47317
-    t =    36.91s     Requesting snapshot of accessibility hierarchy for app with pid 47317
-    t =    36.98s     Terminate com.tenzy.toolkit:47317
-    t =    38.04s SMOKE fileviewer
-SMOKE| fileviewer opening at 2026-12-14 19:32:22 +0000
-2026-12-14 19:32:22.775 xcodebuild[5679:22970] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-14 19:32:22.775 xcodebuild[5679:22970] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    38.05s     Open com.tenzy.toolkit
-    t =    38.05s         Launch com.tenzy.toolkit
-    t =    39.20s             Setting up automation session
-    t =    45.50s             Wait for com.tenzy.toolkit to idle
-    t =    48.75s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =    49.76s     Requesting snapshot of accessibility hierarchy for app with pid 47910
-    t =    50.62s     Requesting snapshot of accessibility hierarchy for app with pid 47910
-    t =    50.68s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =    50.68s         Wait for com.tenzy.toolkit to idle
-    t =    50.68s         Find the Target Application 'com.tenzy.toolkit'
-    t =    50.70s         Check for interrupting elements affecting "Tenzy" Application
-    t =    50.78s         Synthesize event
-    t =    51.22s         Wait for com.tenzy.toolkit to idle
-    t =    51.88s     Requesting snapshot of accessibility hierarchy for app with pid 47910
-    t =    52.11s     Requesting snapshot of accessibility hierarchy for app with pid 47910
-    t =    52.15s     Terminate com.tenzy.toolkit:47910
-    t =    53.21s SMOKE pricecheck
-SMOKE| pricecheck opening at 2026-12-14 19:32:37 +0000
-    t =    53.21s     Open com.tenzy.toolkit
-    t =    53.21s         Launch com.tenzy.toolkit
-2026-12-14 19:32:37.945 xcodebuild[5679:22970] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-14 19:32:37.945 xcodebuild[5679:22970] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    54.12s             Setting up automation session
+RENDER|zoomPulse|8.9 s of video in 30.1 s
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (41.217 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
+2026-12-14 19:38:20.367070+0000 HandyTools[37045:101687] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 19:38:20.371613+0000 HandyTools[37045:101687] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|crossfade|10.1 s of video in 25.1 s
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (37.490 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
+2026-12-14 19:38:54.024314+0000 HandyTools[37045:101749] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 19:38:54.027190+0000 HandyTools[37045:101749] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|dust|11.2 s of video in 29.4 s
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (38.422 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
+2026-12-14 19:39:26.397432+0000 HandyTools[37045:101748] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 19:39:26.399535+0000 HandyTools[37045:101748] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|glitch|8.9 s of video in 14.0 s
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (16.944 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
+2026-12-14 19:39:44.433850+0000 HandyTools[37045:101748] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 19:39:44.435673+0000 HandyTools[37045:101748] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|heart|10.6 s of video in 17.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (21.592 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
+2026-12-14 19:40:05.265307+0000 HandyTools[37045:104657] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 19:40:05.268941+0000 HandyTools[37045:104657] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|iris|10.1 s of video in 15.5 s
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (18.764 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
+2026-12-14 19:40:29.247087+0000 HandyTools[37045:101749] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 19:40:29.250579+0000 HandyTools[37045:101749] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|kenBurns|10.1 s of video in 17.9 s
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (26.405 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
+2026-12-14 19:40:59.457539+0000 HandyTools[37045:114379] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 19:40:59.460793+0000 HandyTools[37045:114379] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|lightLeak|11.2 s of video in 17.1 s
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (29.438 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
+2026-12-14 19:41:19.773479+0000 HandyTools[37045:114379] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 19:41:19.777220+0000 HandyTools[37045:114379] [] (Fig) signalled err=-12900 at <>:2705
