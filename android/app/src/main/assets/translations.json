@@ -36989,6 +36989,3246 @@
   "pt": "Adicionar outra mensagem",
   "zh": "再添加一条留言"
  },
+ "Compressing…": {
+  "de": "Wird komprimiert…",
+  "es": "Comprimiendo…",
+  "fr": "Compression…",
+  "hi": "कंप्रेस हो रहा है…",
+  "it": "Compressione…",
+  "ja": "圧縮中…",
+  "pt": "A comprimir…",
+  "zh": "正在压缩…"
+ },
+ "Compress Audio": {
+  "de": "Audio komprimieren",
+  "es": "Comprimir audio",
+  "fr": "Compresser l'audio",
+  "hi": "ऑडियो कंप्रेस करें",
+  "it": "Comprimi audio",
+  "ja": "音声を圧縮",
+  "pt": "Comprimir áudio",
+  "zh": "压缩音频"
+ },
+ "It was already well compressed.": {
+  "de": "Sie war bereits gut komprimiert.",
+  "es": "Ya estaba bien comprimido.",
+  "fr": "Il était déjà bien compressé.",
+  "hi": "यह पहले से अच्छी तरह कंप्रेस थी।",
+  "it": "Era già ben compresso.",
+  "ja": "すでに十分圧縮されていました。",
+  "pt": "Já estava bem comprimido.",
+  "zh": "原本已经压缩得很好了。"
+ },
+ "Try another size": {
+  "de": "Andere Größe probieren",
+  "es": "Probar otro tamaño",
+  "fr": "Essayer une autre taille",
+  "hi": "दूसरा साइज़ आज़माएँ",
+  "it": "Prova un'altra dimensione",
+  "ja": "別のサイズを試す",
+  "pt": "Tentar outro tamanho",
+  "zh": "换个大小"
+ },
+ "Choose a recording, song or video — Tenzy shrinks its sound to the size you need.": {
+  "de": "Wähle eine Aufnahme, einen Song oder ein Video – Tenzy verkleinert den Ton auf die gewünschte Größe.",
+  "es": "Elige una grabación, canción o vídeo: Tenzy reduce su sonido al tamaño que necesitas.",
+  "fr": "Choisissez un enregistrement, une chanson ou une vidéo – Tenzy réduit le son à la taille voulue.",
+  "hi": "कोई रिकॉर्डिंग, गाना या वीडियो चुनें — Tenzy उसकी आवाज़ को आपके चाहे साइज़ तक छोटा करता है।",
+  "it": "Scegli una registrazione, un brano o un video: Tenzy ne riduce l'audio alla dimensione che ti serve.",
+  "ja": "録音・曲・動画を選ぶと、Tenzyが必要なサイズまで音声を小さくします。",
+  "pt": "Escolha uma gravação, música ou vídeo — o Tenzy reduz o som ao tamanho que você precisa.",
+  "zh": "选择录音、歌曲或视频——Tenzy把声音压缩到你需要的大小。"
+ },
+ "A 40-minute lecture": {
+  "de": "Ein 40-minütiger Vortrag",
+  "es": "Una clase de 40 minutos",
+  "fr": "Un cours de 40 minutes",
+  "hi": "40 मिनट का लेक्चर",
+  "it": "Una lezione di 40 minuti",
+  "ja": "40分の講義",
+  "pt": "Uma aula de 40 minutos",
+  "zh": "40 分钟的讲座"
+ },
+ "9.6 MB · fits email": {
+  "de": "9,6 MB · passt in eine E-Mail",
+  "es": "9,6 MB · cabe en un correo",
+  "fr": "9,6 Mo · tient dans un e-mail",
+  "hi": "9.6 MB · ईमेल में फिट",
+  "it": "9,6 MB · entra in un'email",
+  "ja": "9.6 MB · メールに収まる",
+  "pt": "9,6 MB · cabe no e-mail",
+  "zh": "9.6 MB · 可发邮件"
+ },
+ "Pick quality": {
+  "de": "Qualität wählen",
+  "es": "Elegir calidad",
+  "fr": "Choisir la qualité",
+  "hi": "क्वालिटी चुनें",
+  "it": "Scegli la qualità",
+  "ja": "品質を選ぶ",
+  "pt": "Escolher qualidade",
+  "zh": "选择质量"
+ },
+ "Fit under a size": {
+  "de": "Unter eine Größe bringen",
+  "es": "Ajustar a un tamaño",
+  "fr": "Tenir sous une taille",
+  "hi": "एक साइज़ से कम करें",
+  "it": "Stai sotto una dimensione",
+  "ja": "サイズ以下に収める",
+  "pt": "Caber num tamanho",
+  "zh": "压到某个大小以下"
+ },
+ "Will use": {
+  "de": "Verwendet",
+  "es": "Usará",
+  "fr": "Utilisera",
+  "hi": "इस्तेमाल होगा",
+  "it": "Userà",
+  "ja": "使用する設定",
+  "pt": "Vai usar",
+  "zh": "将使用"
+ },
+ "Even the smallest setting makes about": {
+  "de": "Selbst die kleinste Einstellung ergibt etwa",
+  "es": "Incluso el ajuste mínimo da unos",
+  "fr": "Même le réglage le plus petit donne environ",
+  "hi": "सबसे छोटी सेटिंग से भी लगभग",
+  "it": "Anche l'impostazione minima dà circa",
+  "ja": "最小設定でも約",
+  "pt": "Mesmo a menor configuração gera cerca de",
+  "zh": "即使最小设置也约为"
+ },
+ "it's a long recording. Trim it first in Trim & Fade to go smaller.": {
+  "de": "es ist eine lange Aufnahme. Kürze sie zuerst unter „Kürzen & Ausblenden“, um sie kleiner zu machen.",
+  "es": "es una grabación larga. Recórtala primero en Recortar y difuminar para que sea más pequeña.",
+  "fr": "c'est un long enregistrement. Raccourcissez-le d'abord dans Couper et fondu pour aller plus petit.",
+  "hi": "यह लंबी रिकॉर्डिंग है। और छोटा करने के लिए पहले ट्रिम और फ़ेड में इसे काटें।",
+  "it": "è una registrazione lunga. Accorciala prima in Taglia e dissolvi per renderla più piccola.",
+  "ja": "長い録音です。もっと小さくするには、先に「トリムとフェード」で短くしてください。",
+  "pt": "é uma gravação longa. Corte-a primeiro em Cortar e esbater para ficar menor.",
+  "zh": "录音较长。想更小，请先在“剪辑与淡入淡出”中剪短。"
+ },
+ "25 MB fits Gmail and most email · 16 MB fits WhatsApp": {
+  "de": "25 MB passen in Gmail und die meisten Mails · 16 MB in WhatsApp",
+  "es": "25 MB caben en Gmail y casi todo correo · 16 MB en WhatsApp",
+  "fr": "25 Mo passent par Gmail et la plupart des e-mails · 16 Mo par WhatsApp",
+  "hi": "25 MB Gmail और ज़्यादातर ईमेल में · 16 MB WhatsApp में",
+  "it": "25 MB per Gmail e quasi tutte le email · 16 MB per WhatsApp",
+  "ja": "25MBはGmailなど大半のメール、16MBはWhatsAppに収まります",
+  "pt": "25 MB cabem no Gmail e na maioria dos e-mails · 16 MB no WhatsApp",
+  "zh": "25MB适合Gmail和大多数邮件 · 16MB适合WhatsApp"
+ },
+ "Couldn't open that file. Try another one.": {
+  "de": "Diese Datei ließ sich nicht öffnen. Versuche eine andere.",
+  "es": "No se pudo abrir ese archivo. Prueba con otro.",
+  "fr": "Impossible d'ouvrir ce fichier. Essayez-en un autre.",
+  "hi": "वह फ़ाइल नहीं खुली। कोई दूसरी आज़माएँ।",
+  "it": "Impossibile aprire quel file. Prova con un altro.",
+  "ja": "そのファイルを開けませんでした。別のファイルを試してください。",
+  "pt": "Não foi possível abrir esse ficheiro. Experimente outro.",
+  "zh": "无法打开该文件，请换一个试试。"
+ },
+ "The microphone is busy. Close other apps that record, then try again.": {
+  "de": "Das Mikrofon ist belegt. Schließe andere Apps, die aufnehmen, und versuche es erneut.",
+  "es": "El micrófono está ocupado. Cierra otras apps que graben e inténtalo de nuevo.",
+  "fr": "Le micro est occupé. Fermez les autres apps qui enregistrent, puis réessayez.",
+  "hi": "माइक्रोफ़ोन व्यस्त है। रिकॉर्ड करने वाले दूसरे ऐप बंद करें और फिर कोशिश करें।",
+  "it": "Il microfono è occupato. Chiudi le altre app che registrano e riprova.",
+  "ja": "マイクが使用中です。録音中の他のアプリを閉じてから、もう一度お試しください。",
+  "pt": "O microfone está ocupado. Feche outras apps que gravam e tente de novo.",
+  "zh": "麦克风正被占用。请关闭其他正在录音的应用后重试。"
+ },
+ "Tenzy needs the microphone to record. You can still pick a file.": {
+  "de": "Tenzy braucht das Mikrofon zum Aufnehmen. Du kannst trotzdem eine Datei wählen.",
+  "es": "Tenzy necesita el micrófono para grabar. Aún puedes elegir un archivo.",
+  "fr": "Tenzy a besoin du micro pour enregistrer. Vous pouvez quand même choisir un fichier.",
+  "hi": "रिकॉर्ड करने के लिए Tenzy को माइक्रोफ़ोन चाहिए। आप फिर भी फ़ाइल चुन सकते हैं।",
+  "it": "Tenzy ha bisogno del microfono per registrare. Puoi comunque scegliere un file.",
+  "ja": "録音にはマイクが必要です。ファイルを選ぶこともできます。",
+  "pt": "O Tenzy precisa do microfone para gravar. Ainda pode escolher um ficheiro.",
+  "zh": "Tenzy 需要麦克风才能录音。你仍可选择文件。"
+ },
+ "Recording": {
+  "de": "Aufnahme",
+  "es": "Grabación",
+  "fr": "Enregistrement",
+  "hi": "रिकॉर्डिंग",
+  "it": "Registrazione",
+  "ja": "録音",
+  "pt": "Gravação",
+  "zh": "录音"
+ },
+ "Stop and use it": {
+  "de": "Stoppen und verwenden",
+  "es": "Detener y usar",
+  "fr": "Arrêter et utiliser",
+  "hi": "रोकें और इस्तेमाल करें",
+  "it": "Ferma e usa",
+  "ja": "停止して使う",
+  "pt": "Parar e usar",
+  "zh": "停止并使用"
+ },
+ "That recording was too short. Try again.": {
+  "de": "Die Aufnahme war zu kurz. Versuche es erneut.",
+  "es": "La grabación fue demasiado corta. Inténtalo de nuevo.",
+  "fr": "L'enregistrement était trop court. Réessayez.",
+  "hi": "रिकॉर्डिंग बहुत छोटी थी। फिर से कोशिश करें।",
+  "it": "La registrazione era troppo breve. Riprova.",
+  "ja": "録音が短すぎました。もう一度お試しください。",
+  "pt": "A gravação foi demasiado curta. Tente de novo.",
+  "zh": "录音太短，请重试。"
+ },
+ "My recording": {
+  "de": "Meine Aufnahme",
+  "es": "Mi grabación",
+  "fr": "Mon enregistrement",
+  "hi": "मेरी रिकॉर्डिंग",
+  "it": "La mia registrazione",
+  "ja": "自分の録音",
+  "pt": "A minha gravação",
+  "zh": "我的录音"
+ },
+ "Pick files": {
+  "de": "Dateien wählen",
+  "es": "Elegir archivos",
+  "fr": "Choisir des fichiers",
+  "hi": "फ़ाइलें चुनें",
+  "it": "Scegli file",
+  "ja": "ファイルを選ぶ",
+  "pt": "Escolher ficheiros",
+  "zh": "选择文件"
+ },
+ "Pick a file": {
+  "de": "Datei wählen",
+  "es": "Elegir un archivo",
+  "fr": "Choisir un fichier",
+  "hi": "फ़ाइल चुनें",
+  "it": "Scegli un file",
+  "ja": "ファイルを選ぶ",
+  "pt": "Escolher um ficheiro",
+  "zh": "选择文件"
+ },
+ "Waveform. The lit part is what you keep.": {
+  "de": "Wellenform. Der helle Teil wird behalten.",
+  "es": "Forma de onda. La parte iluminada es la que se conserva.",
+  "fr": "Forme d'onde. La partie éclairée est celle que vous gardez.",
+  "hi": "वेवफ़ॉर्म। रोशन हिस्सा ही रखा जाएगा।",
+  "it": "Forma d'onda. La parte illuminata è quella che tieni.",
+  "ja": "波形。明るい部分が残る部分です。",
+  "pt": "Forma de onda. A parte iluminada é a que fica.",
+  "zh": "波形。亮起的部分会被保留。"
+ },
+ "Working": {
+  "de": "Läuft",
+  "es": "Trabajando",
+  "fr": "En cours",
+  "hi": "काम हो रहा है",
+  "it": "In corso",
+  "ja": "処理中",
+  "pt": "A trabalhar",
+  "zh": "处理中"
+ },
+ "You can leave this page. It keeps going and tells you when it's done.": {
+  "de": "Du kannst diese Seite verlassen. Es läuft weiter und meldet sich, wenn es fertig ist.",
+  "es": "Puedes salir de esta página. Sigue trabajando y te avisa cuando termine.",
+  "fr": "Vous pouvez quitter cette page. Ça continue et vous prévient à la fin.",
+  "hi": "आप यह पेज छोड़ सकते हैं। काम चलता रहेगा और पूरा होने पर बताएगा।",
+  "it": "Puoi lasciare questa pagina. Continua e ti avvisa quando ha finito.",
+  "ja": "このページを離れても大丈夫です。処理は続き、終わったらお知らせします。",
+  "pt": "Pode sair desta página. Continua e avisa quando terminar.",
+  "zh": "你可以离开此页面。它会继续运行，完成后通知你。"
+ },
+ "Play preview": {
+  "de": "Vorschau abspielen",
+  "es": "Reproducir vista previa",
+  "fr": "Écouter l'aperçu",
+  "hi": "प्रीव्यू चलाएँ",
+  "it": "Riproduci anteprima",
+  "ja": "プレビューを再生",
+  "pt": "Ouvir prévia",
+  "zh": "播放预览"
+ },
+ "Playing…": {
+  "de": "Wird abgespielt…",
+  "es": "Reproduciendo…",
+  "fr": "Lecture…",
+  "hi": "चल रहा है…",
+  "it": "In riproduzione…",
+  "ja": "再生中…",
+  "pt": "A reproduzir…",
+  "zh": "正在播放…"
+ },
+ "Save all": {
+  "de": "Alle sichern",
+  "es": "Guardar todo",
+  "fr": "Tout enregistrer",
+  "hi": "सब सहेजें",
+  "it": "Salva tutto",
+  "ja": "すべて保存",
+  "pt": "Salvar tudo",
+  "zh": "全部保存"
+ },
+ "Saved to Music › Tenzy.": {
+  "de": "In Musik › Tenzy gespeichert.",
+  "es": "Guardado en Música › Tenzy.",
+  "fr": "Enregistré dans Musique › Tenzy.",
+  "hi": "संगीत › Tenzy में सहेजा गया।",
+  "it": "Salvato in Musica › Tenzy.",
+  "ja": "ミュージック › Tenzy に保存しました。",
+  "pt": "Guardado em Música › Tenzy.",
+  "zh": "已保存到 音乐 › Tenzy。"
+ },
+ "Couldn't save here. Use Share to send it to Files instead.": {
+  "de": "Speichern hier nicht möglich. Nutze „Teilen“, um es an Dateien zu senden.",
+  "es": "No se pudo guardar aquí. Usa Compartir para enviarlo a Archivos.",
+  "fr": "Impossible d'enregistrer ici. Utilisez Partager pour l'envoyer vers Fichiers.",
+  "hi": "यहाँ सहेजा नहीं जा सका। इसके बजाय शेयर से इसे फ़ाइलें में भेजें।",
+  "it": "Impossibile salvare qui. Usa Condividi per inviarlo a File.",
+  "ja": "ここに保存できませんでした。共有からファイルに送ってください。",
+  "pt": "Não foi possível guardar aqui. Use Partilhar para o enviar para Ficheiros.",
+  "zh": "无法保存到这里。请用“分享”发送到“文件”。"
+ },
+ "Trim & Fade": {
+  "de": "Kürzen & Ausblenden",
+  "es": "Recortar y fundir",
+  "fr": "Couper et fondu",
+  "hi": "ट्रिम और फ़ेड",
+  "it": "Taglia e dissolvi",
+  "ja": "トリムとフェード",
+  "pt": "Cortar e esmaecer",
+  "zh": "剪辑与淡入淡出"
+ },
+ "Trim a recording, cut the silences": {
+  "de": "Aufnahme kürzen, Pausen entfernen",
+  "es": "Recorta una grabación y quita silencios",
+  "fr": "Couper un enregistrement et ses silences",
+  "hi": "रिकॉर्डिंग काटें, खामोशी हटाएँ",
+  "it": "Taglia una registrazione e i silenzi",
+  "ja": "録音をトリム・無音をカット",
+  "pt": "Corte uma gravação e os silêncios",
+  "zh": "剪辑录音，去掉静音"
+ },
+ "Keep the part you want, cut the long pauses, make it sound even.": {
+  "de": "Behalte den Teil, den du willst, schneide lange Pausen, gleiche den Klang aus.",
+  "es": "Conserva la parte que quieres, quita las pausas largas, iguala el sonido.",
+  "fr": "Gardez la partie voulue, coupez les longues pauses, égalisez le son.",
+  "hi": "जो हिस्सा चाहिए रखें, लंबे ठहराव काटें, आवाज़ बराबर करें।",
+  "it": "Tieni la parte che vuoi, taglia le pause lunghe, uniforma il suono.",
+  "ja": "残したい部分を選び、長い間を切って、音量をそろえます。",
+  "pt": "Fique com a parte que quer, corte pausas longas, iguale o som.",
+  "zh": "保留想要的部分，剪掉长停顿，让音量更均匀。"
+ },
+ "Ringtone": {
+  "de": "Klingelton",
+  "es": "Tono",
+  "fr": "Sonnerie",
+  "hi": "रिंगटोन",
+  "it": "Suoneria",
+  "ja": "着信音",
+  "pt": "Toque",
+  "zh": "铃声"
+ },
+ "Trim a clip into a ringtone": {
+  "de": "Clip zum Klingelton kürzen",
+  "es": "Recorta un clip como tono de llamada",
+  "fr": "Couper un extrait en sonnerie",
+  "hi": "क्लिप काटकर रिंगटोन बनाएँ",
+  "it": "Taglia una clip come suoneria",
+  "ja": "クリップを着信音に",
+  "pt": "Corte um trecho para toque",
+  "zh": "把片段剪成铃声"
+ },
+ "The best 30 seconds of any song or video, set as your ringtone.": {
+  "de": "Die besten 30 Sekunden eines Songs oder Videos als Klingelton.",
+  "es": "Los mejores 30 segundos de cualquier canción o vídeo, como tono de llamada.",
+  "fr": "Les 30 meilleures secondes d'une chanson ou d'une vidéo, en sonnerie.",
+  "hi": "किसी भी गाने या वीडियो के सबसे अच्छे 30 सेकंड, आपकी रिंगटोन के रूप में।",
+  "it": "I 30 secondi migliori di qualsiasi canzone o video, come suoneria.",
+  "ja": "曲や動画のいちばん良い30秒を着信音に。",
+  "pt": "Os melhores 30 segundos de qualquer música ou vídeo, como toque.",
+  "zh": "任意歌曲或视频最精彩的 30 秒，设为铃声。"
+ },
+ "Join & Speed": {
+  "de": "Verbinden & Tempo",
+  "es": "Unir y velocidad",
+  "fr": "Joindre et vitesse",
+  "hi": "जोड़ें और स्पीड",
+  "it": "Unisci e velocità",
+  "ja": "結合と速度",
+  "pt": "Juntar e velocidade",
+  "zh": "合并与变速"
+ },
+ "Join clips, change the speed": {
+  "de": "Clips verbinden, Tempo ändern",
+  "es": "Unir clips, cambiar la velocidad",
+  "fr": "Assembler des clips, changer la vitesse",
+  "hi": "क्लिप जोड़ें, गति बदलें",
+  "it": "Unisci clip, cambia la velocità",
+  "ja": "クリップをつなぐ・速度を変える",
+  "pt": "Juntar clipes, mudar a velocidade",
+  "zh": "拼接片段，调整速度"
+ },
+ "Join recordings into one, or play a lecture faster or slower without the chipmunk effect.": {
+  "de": "Aufnahmen zu einer verbinden oder einen Vortrag schneller oder langsamer abspielen – ohne Micky-Maus-Effekt.",
+  "es": "Une grabaciones en una o reproduce una clase más rápido o más lento sin efecto ardilla.",
+  "fr": "Joignez des enregistrements en un seul, ou écoutez un cours plus vite ou plus lentement sans effet « chipmunk ».",
+  "hi": "रिकॉर्डिंग को एक में जोड़ें, या लेक्चर को बिना चिपमंक आवाज़ के तेज़ या धीमा चलाएँ।",
+  "it": "Unisci registrazioni in una sola, o ascolta una lezione più veloce o più lenta senza effetto scoiattolo.",
+  "ja": "複数の録音を1つにまとめたり、声が高くならずに講義を速く・遅く再生したり。",
+  "pt": "Junte gravações numa só, ou ouça uma aula mais rápida ou mais lenta sem efeito esquilo.",
+  "zh": "把录音合成一个，或让讲座变快变慢且不变成“花栗鼠音”。"
+ },
+ "Audio Cleanup": {
+  "de": "Audio bereinigen",
+  "es": "Limpiar audio",
+  "fr": "Nettoyer l'audio",
+  "hi": "ऑडियो साफ़ करें",
+  "it": "Pulizia audio",
+  "ja": "音声クリーンアップ",
+  "pt": "Limpar áudio",
+  "zh": "音频清理"
+ },
+ "Make a recording clearer": {
+  "de": "Aufnahme klarer machen",
+  "es": "Haz una grabación más clara",
+  "fr": "Rendre un enregistrement plus net",
+  "hi": "रिकॉर्डिंग को साफ़ बनाएँ",
+  "it": "Rendi più chiara una registrazione",
+  "ja": "録音を聞き取りやすく",
+  "pt": "Deixe uma gravação mais clara",
+  "zh": "让录音更清晰"
+ },
+ "Push down hiss, cut rumble and hum, and bring a quiet clip up to an even level.": {
+  "de": "Rauschen dämpfen, Brummen und Rumpeln entfernen und leise Aufnahmen auf ein gleichmäßiges Niveau bringen.",
+  "es": "Reduce el siseo, elimina el retumbo y el zumbido y sube un clip bajo a un nivel uniforme.",
+  "fr": "Atténuez le souffle, coupez grondement et bourdonnement, et remontez un clip faible à un niveau égal.",
+  "hi": "सरसराहट घटाएँ, गड़गड़ाहट और भनभनाहट हटाएँ, और धीमी क्लिप को एक-सी आवाज़ तक लाएँ।",
+  "it": "Attenua il fruscio, elimina rimbombo e ronzio e porta una clip bassa a un livello uniforme.",
+  "ja": "サーというノイズを抑え、ゴロゴロ音やハム音を消し、小さな音を均一な音量に。",
+  "pt": "Reduza o chiado, corte o ronco e o zumbido e suba um clip baixo para um nível uniforme.",
+  "zh": "压低嘶嘶声，去除低频隆隆声和嗡嗡声，把太小的音量提到均匀水平。"
+ },
+ "Shrink a recording to email it": {
+  "de": "Aufnahme verkleinern, um sie zu mailen",
+  "es": "Reduce una grabación para enviarla por correo",
+  "fr": "Réduisez un enregistrement pour l'envoyer par e-mail",
+  "hi": "रिकॉर्डिंग छोटी करें ताकि ईमेल हो सके",
+  "it": "Riduci una registrazione per inviarla via email",
+  "ja": "録音を小さくしてメールで送る",
+  "pt": "Diminua uma gravação para enviar por e-mail",
+  "zh": "缩小录音以便发邮件"
+ },
+ "Make a recording small enough to email or message.": {
+  "de": "Mach eine Aufnahme klein genug zum Mailen oder Verschicken.",
+  "es": "Haz una grabación lo bastante pequeña para enviarla.",
+  "fr": "Rendez un enregistrement assez petit pour l'envoyer.",
+  "hi": "रिकॉर्डिंग इतनी छोटी करें कि ईमेल या मैसेज हो सके।",
+  "it": "Rendi una registrazione abbastanza piccola da inviarla.",
+  "ja": "録音をメールやメッセージで送れる大きさに。",
+  "pt": "Deixe uma gravação pequena o suficiente para enviar.",
+  "zh": "把录音压小，方便邮件或消息发送。"
+ },
+ "Audio Convert": {
+  "de": "Audio umwandeln",
+  "es": "Convertir audio",
+  "fr": "Convertir l'audio",
+  "hi": "ऑडियो कन्वर्ट",
+  "it": "Converti audio",
+  "ja": "音声変換",
+  "pt": "Converter áudio",
+  "zh": "音频转换"
+ },
+ "Change a recording's file type": {
+  "de": "Dateityp einer Aufnahme ändern",
+  "es": "Cambia el tipo de archivo de una grabación",
+  "fr": "Changer le format d'un enregistrement",
+  "hi": "रिकॉर्डिंग का फ़ाइल प्रकार बदलें",
+  "it": "Cambia il formato di una registrazione",
+  "ja": "録音のファイル形式を変える",
+  "pt": "Mude o formato de uma gravação",
+  "zh": "更改录音的文件格式"
+ },
+ "Swap audio between M4A, WAV and OGG — one file or a batch — picked by what it's for.": {
+  "de": "Audio zwischen M4A, WAV und OGG umwandeln – eine Datei oder viele – passend zum Zweck.",
+  "es": "Cambia audio entre M4A, WAV y OGG — un archivo o varios — según para qué sea.",
+  "fr": "Convertissez l'audio entre M4A, WAV et OGG — un fichier ou un lot — selon l'usage.",
+  "hi": "ऑडियो को M4A, WAV और OGG के बीच बदलें — एक फ़ाइल या कई — काम के हिसाब से।",
+  "it": "Converti l'audio tra M4A, WAV e OGG — un file o un gruppo — in base all'uso.",
+  "ja": "M4A・WAV・OGG間で音声を変換。1つでもまとめてでも、用途に合わせて。",
+  "pt": "Converta áudio entre M4A, WAV e OGG — um ficheiro ou vários — conforme o uso.",
+  "zh": "在 M4A、WAV 和 OGG 之间转换音频——单个或批量——按用途自动选格式。"
+ },
+ "Name My Audio": {
+  "de": "Audio benennen",
+  "es": "Nombrar mi audio",
+  "fr": "Nommer mon audio",
+  "hi": "मेरा ऑडियो नाम दें",
+  "it": "Dai un nome al mio audio",
+  "ja": "音声に名前をつける",
+  "pt": "Dar nome ao áudio",
+  "zh": "为音频命名"
+ },
+ "Names a song or recording and gives it a cover": {
+  "de": "Benennt Songs und Aufnahmen und gibt ihnen ein Cover",
+  "es": "Nombra una canción o grabación y le pone portada",
+  "fr": "Nomme une chanson ou un enregistrement et lui donne une pochette",
+  "hi": "गाने या रिकॉर्डिंग को नाम और कवर देता है",
+  "it": "Dà nome e copertina a canzoni e registrazioni",
+  "ja": "曲や録音に名前とカバーをつけます",
+  "pt": "Dá nome e capa a músicas e gravações",
+  "zh": "为歌曲或录音命名并配封面"
+ },
+ "Listens to a recording and names it from what's said, with a cover made from its sound.": {
+  "de": "Hört eine Aufnahme an und benennt sie nach dem Gesagten, mit einem Cover aus ihrem Klang.",
+  "es": "Escucha una grabación y le pone nombre según lo que se dice, con una portada hecha de su sonido.",
+  "fr": "Écoute un enregistrement et le nomme d'après ce qui est dit, avec une pochette faite de son son.",
+  "hi": "रिकॉर्डिंग सुनकर कही गई बातों से उसका नाम रखता है, और उसकी आवाज़ से कवर बनाता है।",
+  "it": "Ascolta una registrazione e le dà un nome da ciò che viene detto, con una copertina creata dal suo suono.",
+  "ja": "録音を聞いて話の内容から名前を付け、その音からカバーを作ります。",
+  "pt": "Ouve uma gravação e dá-lhe nome pelo que é dito, com uma capa feita do seu som.",
+  "zh": "听录音内容为它命名，并用它的声音生成封面。"
+ },
+ "Change a Voice": {
+  "de": "Stimme verändern",
+  "es": "Cambiar una voz",
+  "fr": "Changer une voix",
+  "hi": "आवाज़ बदलें",
+  "it": "Cambia una voce",
+  "ja": "声を変える",
+  "pt": "Mudar uma voz",
+  "zh": "变声"
+ },
+ "Chipmunk, robot, giant, alien and more": {
+  "de": "Streifenhörnchen, Roboter, Riese, Alien und mehr",
+  "es": "Ardilla, robot, gigante, alien y más",
+  "fr": "Écureuil, robot, géant, extraterrestre et plus",
+  "hi": "चिपमंक, रोबोट, दैत्य, एलियन और भी",
+  "it": "Scoiattolo, robot, gigante, alieno e altro",
+  "ja": "シマリス、ロボット、巨人、宇宙人など",
+  "pt": "Esquilo, robô, gigante, alien e mais",
+  "zh": "花栗鼠、机器人、巨人、外星人等"
+ },
+ "Record or pick a voice and hear it as a chipmunk, a robot, a giant and more.": {
+  "de": "Nimm eine Stimme auf oder wähle eine und höre sie als Streifenhörnchen, Roboter, Riese und mehr.",
+  "es": "Graba o elige una voz y escúchala como ardilla, robot, gigante y más.",
+  "fr": "Enregistrez ou choisissez une voix et écoutez-la en chipmunk, robot, géant et plus.",
+  "hi": "आवाज़ रिकॉर्ड करें या चुनें और उसे चिपमंक, रोबोट, दैत्य और बहुत कुछ में सुनें।",
+  "it": "Registra o scegli una voce e ascoltala come scoiattolo, robot, gigante e altro.",
+  "ja": "声を録音または選んで、リス、ロボット、巨人などの声で聞けます。",
+  "pt": "Grave ou escolha uma voz e ouça-a como esquilo, robô, gigante e mais.",
+  "zh": "录下或选择一段声音，听它变成花栗鼠、机器人、巨人等。"
+ },
+ "Meeting Notes": {
+  "de": "Meeting-Notizen",
+  "es": "Notas de reunión",
+  "fr": "Notes de réunion",
+  "hi": "मीटिंग नोट्स",
+  "it": "Note di riunione",
+  "ja": "会議メモ",
+  "pt": "Notas de reunião",
+  "zh": "会议笔记"
+ },
+ "Notes and to-dos from a meeting": {
+  "de": "Notizen und Aufgaben aus einem Meeting",
+  "es": "Notas y tareas de una reunión",
+  "fr": "Notes et tâches d'une réunion",
+  "hi": "मीटिंग से नोट्स और काम",
+  "it": "Note e cose da fare da una riunione",
+  "ja": "会議のメモとToDo",
+  "pt": "Notas e tarefas de uma reunião",
+  "zh": "会议笔记和待办"
+ },
+ "A recorded meeting as a summary, the to-dos and a follow-up email. On your phone.": {
+  "de": "Ein aufgenommenes Meeting als Zusammenfassung, To-dos und Follow-up-E-Mail. Auf deinem Handy.",
+  "es": "Una reunión grabada convertida en resumen, tareas y correo de seguimiento. En tu teléfono.",
+  "fr": "Une réunion enregistrée en résumé, tâches et e-mail de suivi. Sur votre téléphone.",
+  "hi": "रिकॉर्ड की गई मीटिंग का सारांश, काम की सूची और फ़ॉलो-अप ईमेल। आपके फ़ोन पर।",
+  "it": "Una riunione registrata come riassunto, cose da fare ed email di follow-up. Sul tuo telefono.",
+  "ja": "録音した会議を要約・ToDo・フォローアップメールに。スマホの中で。",
+  "pt": "Uma reunião gravada como resumo, tarefas e e-mail de acompanhamento. No seu telemóvel.",
+  "zh": "把会议录音变成摘要、待办事项和跟进邮件。全在手机上。"
+ },
+ "Notes from Speech": {
+  "de": "Notizen aus Sprache",
+  "es": "Notas de voz",
+  "fr": "Notes à partir de la voix",
+  "hi": "बोली से नोट्स",
+  "it": "Note dalla voce",
+  "ja": "音声からメモ",
+  "pt": "Notas da fala",
+  "zh": "语音转笔记"
+ },
+ "Live notes, or notes from a recording": {
+  "de": "Live-Notizen oder Notizen aus einer Aufnahme",
+  "es": "Notas en directo o de una grabación",
+  "fr": "Notes en direct ou depuis un enregistrement",
+  "hi": "लाइव नोट्स, या रिकॉर्डिंग से नोट्स",
+  "it": "Note dal vivo o da una registrazione",
+  "ja": "その場でメモ、または録音から",
+  "pt": "Notas ao vivo ou de uma gravação",
+  "zh": "实时笔记或从录音生成"
+ },
+ "Talk and take notes, or turn a meeting recording into notes.": {
+  "de": "Sprechen und Notizen machen, oder eine Meeting-Aufnahme in Notizen verwandeln.",
+  "es": "Habla y toma notas, o convierte una grabación de reunión en notas.",
+  "fr": "Parlez et prenez des notes, ou transformez un enregistrement de réunion en notes.",
+  "hi": "बोलें और नोट्स लें, या मीटिंग की रिकॉर्डिंग को नोट्स में बदलें।",
+  "it": "Parla e prendi appunti, o trasforma la registrazione di una riunione in appunti.",
+  "ja": "話してメモを取るか、会議の録音をメモにします。",
+  "pt": "Fale e tire notas, ou transforme a gravação de uma reunião em notas.",
+  "zh": "边说边记，或把会议录音变成笔记。"
+ },
+ "Audio Editor": {
+  "de": "Audio-Editor",
+  "es": "Editor de audio",
+  "fr": "Éditeur audio",
+  "hi": "ऑडियो एडिटर",
+  "it": "Editor audio",
+  "ja": "オーディオ編集",
+  "pt": "Editor de áudio",
+  "zh": "音频编辑"
+ },
+ "Trim, ringtone, join, clean up": {
+  "de": "Kürzen, Klingelton, verbinden, säubern",
+  "es": "Recortar, tono, unir, limpiar",
+  "fr": "Couper, sonnerie, joindre, nettoyer",
+  "hi": "ट्रिम, रिंगटोन, जोड़ें, साफ़ करें",
+  "it": "Taglia, suoneria, unisci, pulisci",
+  "ja": "トリム・着信音・結合・クリーンアップ",
+  "pt": "Cortar, toque, juntar, limpar",
+  "zh": "剪辑、铃声、合并、降噪"
+ },
+ "Trim, make a ringtone, join or speed up, and clean up a recording.": {
+  "de": "Kürzen, Klingelton machen, verbinden oder beschleunigen und Aufnahmen säubern.",
+  "es": "Recorta, crea un tono, une o acelera, y limpia una grabación.",
+  "fr": "Coupez, créez une sonnerie, joignez ou accélérez, et nettoyez un enregistrement.",
+  "hi": "ट्रिम करें, रिंगटोन बनाएँ, जोड़ें या तेज़ करें, और रिकॉर्डिंग साफ़ करें।",
+  "it": "Taglia, crea una suoneria, unisci o velocizza e pulisci una registrazione.",
+  "ja": "トリム、着信音づくり、結合や速度変更、録音のクリーンアップ。",
+  "pt": "Corte, crie um toque, junte ou acelere e limpe uma gravação.",
+  "zh": "剪辑、做铃声、合并或变速，并清理录音。"
+ },
+ "Talk and take notes": {
+  "de": "Sprechen und mitschreiben lassen",
+  "es": "Habla y toma notas",
+  "fr": "Parlez, prenez des notes",
+  "hi": "बोलें और नोट्स लें",
+  "it": "Parla e prendi appunti",
+  "ja": "話してメモを取る",
+  "pt": "Fale e anote",
+  "zh": "边说边记"
+ },
+ "Speak and watch the words appear. When you stop, you get a summary and the to-dos.": {
+  "de": "Sprich und sieh die Wörter erscheinen. Danach bekommst du Zusammenfassung und Aufgaben.",
+  "es": "Habla y mira aparecer las palabras. Al parar, tienes un resumen y las tareas.",
+  "fr": "Parlez et voyez les mots apparaître. À la fin : un résumé et les tâches.",
+  "hi": "बोलें और शब्द दिखते जाएँ। रुकने पर सारांश और काम मिलेंगे।",
+  "it": "Parla e guarda apparire le parole. Alla fine: riassunto e cose da fare.",
+  "ja": "話すと文字が表示され、終わると要約とToDoが出ます。",
+  "pt": "Fale e veja as palavras aparecerem. Ao parar, recebe um resumo e as tarefas.",
+  "zh": "说话时文字实时出现，结束后得到摘要和待办。"
+ },
+ "Notes kept on your phone, searchable and shareable": {
+  "de": "Notizen auf deinem Handy, durchsuchbar und teilbar",
+  "es": "Notas en tu teléfono, buscables y para compartir",
+  "fr": "Notes gardées sur le téléphone, cherchables et partageables",
+  "hi": "आपके फ़ोन पर रखे नोट्स, खोजने और शेयर करने योग्य",
+  "it": "Note sul telefono, ricercabili e condivisibili",
+  "ja": "スマホに保存、検索・共有できるメモ",
+  "pt": "Notas no celular, pesquisáveis e compartilháveis",
+  "zh": "笔记存在手机上，可搜索可分享"
+ },
+ "Notes from a meeting recording": {
+  "de": "Notizen aus einer Meeting-Aufnahme",
+  "es": "Notas de una grabación de reunión",
+  "fr": "Notes d'un enregistrement de réunion",
+  "hi": "मीटिंग रिकॉर्डिंग से नोट्स",
+  "it": "Note da una registrazione di riunione",
+  "ja": "会議の録音からメモ",
+  "pt": "Notas de uma gravação de reunião",
+  "zh": "从会议录音生成笔记"
+ },
+ "Pick a recording or a video of a meeting.": {
+  "de": "Wähle eine Aufnahme oder ein Video eines Meetings.",
+  "es": "Elige una grabación o un vídeo de una reunión.",
+  "fr": "Choisissez un enregistrement ou une vidéo de réunion.",
+  "hi": "मीटिंग की रिकॉर्डिंग या वीडियो चुनें।",
+  "it": "Scegli una registrazione o un video di una riunione.",
+  "ja": "会議の録音か動画を選びます。",
+  "pt": "Escolha uma gravação ou vídeo de reunião.",
+  "zh": "选择会议录音或视频。"
+ },
+ "A summary, a to-do list and a ready follow-up email": {
+  "de": "Eine Zusammenfassung, eine To-do-Liste und eine fertige Follow-up-E-Mail",
+  "es": "Un resumen, una lista de tareas y un correo de seguimiento listo",
+  "fr": "Un résumé, une liste de tâches et un e-mail de suivi prêt",
+  "hi": "सारांश, काम की सूची और तैयार फ़ॉलो-अप ईमेल",
+  "it": "Un riassunto, una lista di cose da fare e un'email di follow-up pronta",
+  "ja": "要約、ToDoリスト、すぐ送れるフォローアップメール",
+  "pt": "Um resumo, uma lista de tarefas e um e-mail de acompanhamento pronto",
+  "zh": "摘要、待办清单和现成的跟进邮件"
+ },
+ "Trim and fade": {
+  "de": "Kürzen und ausblenden",
+  "es": "Recortar y fundir",
+  "fr": "Couper et fondu",
+  "hi": "ट्रिम और फ़ेड",
+  "it": "Taglia e dissolvi",
+  "ja": "トリムとフェード",
+  "pt": "Cortar e esmaecer",
+  "zh": "剪辑和淡入淡出"
+ },
+ "Keep just the part you want, fade it in and out, cut long silences.": {
+  "de": "Nur den gewünschten Teil behalten, ein- und ausblenden, lange Pausen entfernen.",
+  "es": "Quédate solo con la parte que quieres, con fundidos, sin silencios largos.",
+  "fr": "Gardez la partie voulue, ajoutez des fondus, coupez les longs silences.",
+  "hi": "सिर्फ़ चाहा हिस्सा रखें, फ़ेड करें, लंबी खामोशी हटाएँ।",
+  "it": "Tieni solo la parte che vuoi, dissolvenze, via i silenzi lunghi.",
+  "ja": "必要な部分だけ残し、フェードを付け、長い無音をカット。",
+  "pt": "Fique só com a parte que quer, com fade, sem silêncios longos.",
+  "zh": "只留想要的部分，加淡入淡出，剪掉长静音。"
+ },
+ "A clean M4A or WAV you can hear before saving": {
+  "de": "Ein sauberes M4A oder WAV, vor dem Speichern anhörbar",
+  "es": "Un M4A o WAV limpio que escuchas antes de guardar",
+  "fr": "Un M4A ou WAV propre à écouter avant d'enregistrer",
+  "hi": "साफ़ M4A या WAV, सहेजने से पहले सुन सकें",
+  "it": "Un M4A o WAV pulito da ascoltare prima di salvare",
+  "ja": "保存前に聴ける M4A/WAV",
+  "pt": "Um M4A ou WAV limpo para ouvir antes de salvar",
+  "zh": "保存前可试听的 M4A 或 WAV"
+ },
+ "Make a ringtone": {
+  "de": "Klingelton machen",
+  "es": "Hacer un tono",
+  "fr": "Créer une sonnerie",
+  "hi": "रिंगटोन बनाएँ",
+  "it": "Crea una suoneria",
+  "ja": "着信音を作る",
+  "pt": "Fazer um toque",
+  "zh": "制作铃声"
+ },
+ "Choose up to 30 seconds of any song or video.": {
+  "de": "Wähle bis zu 30 Sekunden aus einem Song oder Video.",
+  "es": "Elige hasta 30 segundos de una canción o vídeo.",
+  "fr": "Choisissez jusqu'à 30 secondes d'une chanson ou vidéo.",
+  "hi": "किसी गाने या वीडियो से 30 सेकंड तक चुनें।",
+  "it": "Scegli fino a 30 secondi di un brano o video.",
+  "ja": "曲や動画から最大30秒を選びます。",
+  "pt": "Escolha até 30 segundos de uma música ou vídeo.",
+  "zh": "从歌曲或视频中选最多 30 秒。"
+ },
+ "A ringtone, set in your phone's sound settings": {
+  "de": "Ein Klingelton, eingestellt in den Toneinstellungen deines Handys",
+  "es": "Un tono, configurado en los ajustes de sonido del teléfono",
+  "fr": "Une sonnerie, réglée dans les paramètres de son du téléphone",
+  "hi": "एक रिंगटोन, फ़ोन की साउंड सेटिंग में सेट",
+  "it": "Una suoneria, impostata nelle impostazioni audio del telefono",
+  "ja": "スマホのサウンド設定で使える着信音",
+  "pt": "Um toque, definido nas definições de som do telemóvel",
+  "zh": "一个铃声，在手机的声音设置中设好"
+ },
+ "Join clips or change speed": {
+  "de": "Clips verbinden oder Tempo ändern",
+  "es": "Unir clips o cambiar la velocidad",
+  "fr": "Joindre des extraits ou changer la vitesse",
+  "hi": "क्लिप जोड़ें या गति बदलें",
+  "it": "Unisci clip o cambia velocità",
+  "ja": "つなぐ・速度を変える",
+  "pt": "Juntar clipes ou mudar a velocidade",
+  "zh": "合并片段或调速"
+ },
+ "Put recordings in order as one file, or play a lecture faster or slower without the chipmunk effect.": {
+  "de": "Aufnahmen zu einer Datei ordnen oder einen Vortrag schneller oder langsamer abspielen – ohne Mickymaus-Effekt.",
+  "es": "Ordena grabaciones en un archivo, o reproduce una clase más rápida o lenta sin voz de ardilla.",
+  "fr": "Mettez des enregistrements en un fichier, ou accélérez/ralentissez un cours sans voix de dessin animé.",
+  "hi": "रिकॉर्डिंग को एक फ़ाइल में जोड़ें, या लेक्चर को बिना चिपमंक आवाज़ के तेज़/धीमा करें।",
+  "it": "Metti in fila le registrazioni in un file, o velocizza/rallenta una lezione senza effetto scoiattolo.",
+  "ja": "録音を順に1つに、または講義を声が変わらず速く・遅く。",
+  "pt": "Junte gravações num arquivo, ou acelere/desacelere uma aula sem voz de esquilo.",
+  "zh": "把录音按顺序合成一个文件，或在不变调的情况下加速/减速讲座。"
+ },
+ "One file, played back before you save": {
+  "de": "Eine Datei, vor dem Speichern abgespielt",
+  "es": "Un archivo que escuchas antes de guardar",
+  "fr": "Un fichier, écouté avant d'enregistrer",
+  "hi": "एक फ़ाइल, सहेजने से पहले सुनें",
+  "it": "Un file, ascoltato prima di salvare",
+  "ja": "保存前に再生できる1ファイル",
+  "pt": "Um arquivo, tocado antes de salvar",
+  "zh": "一个文件，保存前可播放"
+ },
+ "Make it clearer": {
+  "de": "Klarer machen",
+  "es": "Hacerla más clara",
+  "fr": "La rendre plus nette",
+  "hi": "इसे साफ़ बनाएँ",
+  "it": "Rendila più chiara",
+  "ja": "聞き取りやすく",
+  "pt": "Deixar mais clara",
+  "zh": "让它更清晰"
+ },
+ "Remove hum and hiss, and bring a quiet recording up to an even volume.": {
+  "de": "Brummen und Rauschen entfernen und eine leise Aufnahme gleichmäßig lauter machen.",
+  "es": "Quita zumbidos y siseos y sube una grabación baja a un volumen uniforme.",
+  "fr": "Retirez ronflements et souffle, remontez un enregistrement trop faible.",
+  "hi": "गुनगुनाहट और सरसराहट हटाएँ, धीमी रिकॉर्डिंग को बराबर आवाज़ तक लाएँ।",
+  "it": "Togli ronzii e fruscii e porta una registrazione bassa a un volume uniforme.",
+  "ja": "ハムやヒスを除き、小さい録音を均一な音量に。",
+  "pt": "Remova zumbido e chiado e iguale o volume de uma gravação baixa.",
+  "zh": "去掉嗡嗡声和嘶声，把小声录音调到均匀音量。"
+ },
+ "A clearer recording, before and after to compare": {
+  "de": "Eine klarere Aufnahme, vorher und nachher zum Vergleichen",
+  "es": "Una grabación más clara, con antes y después",
+  "fr": "Un enregistrement plus net, avant/après à comparer",
+  "hi": "साफ़ रिकॉर्डिंग, पहले और बाद की तुलना",
+  "it": "Una registrazione più chiara, prima e dopo a confronto",
+  "ja": "前後を比べられる、聞きやすい録音",
+  "pt": "Uma gravação mais clara, antes e depois para comparar",
+  "zh": "更清晰的录音，可前后对比"
+ },
+ "What would you like to do?": {
+  "de": "Was möchtest du tun?",
+  "es": "¿Qué te gustaría hacer?",
+  "fr": "Que veux-tu faire ?",
+  "hi": "आप क्या करना चाहेंगे?",
+  "it": "Cosa vuoi fare?",
+  "ja": "何をしますか？",
+  "pt": "O que você gostaria de fazer?",
+  "zh": "你想做什么？"
+ },
+ "Tiny, quick and squeaky": {
+  "de": "Winzig, flink und quietschig",
+  "es": "Diminuta, rápida y chillona",
+  "fr": "Minuscule, rapide et aiguë",
+  "hi": "छोटी, तेज़ और चीं-चीं",
+  "it": "Piccola, veloce e squillante",
+  "ja": "小さくて速い、キーキー声",
+  "pt": "Pequenina, rápida e esganiçada",
+  "zh": "又小又快又尖"
+ },
+ "Like you breathed in a balloon": {
+  "de": "Als hättest du Ballongas eingeatmet",
+  "es": "Como si respiraras de un globo",
+  "fr": "Comme si vous aviez respiré un ballon",
+  "hi": "जैसे गुब्बारे की गैस साँस में ली हो",
+  "it": "Come se avessi respirato da un palloncino",
+  "ja": "風船のガスを吸ったみたい",
+  "pt": "Como se tivesse respirado um balão",
+  "zh": "像吸了气球里的气"
+ },
+ "Low and calm, like a bear": {
+  "de": "Tief und ruhig, wie ein Bär",
+  "es": "Grave y tranquila, como un oso",
+  "fr": "Grave et calme, comme un ours",
+  "hi": "भालू जैसी, गहरी और शांत",
+  "it": "Bassa e calma, come un orso",
+  "ja": "クマみたいに低く穏やか",
+  "pt": "Grave e calma, como um urso",
+  "zh": "像熊一样低沉平静"
+ },
+ "Huge, slow and booming": {
+  "de": "Riesig, langsam und dröhnend",
+  "es": "Enorme, lenta y retumbante",
+  "fr": "Énorme, lente et tonitruante",
+  "hi": "विशाल, धीमी और गूँजदार",
+  "it": "Enorme, lenta e rimbombante",
+  "ja": "巨大でゆっくり響く",
+  "pt": "Enorme, lenta e retumbante",
+  "zh": "巨大、缓慢、轰鸣"
+ },
+ "Metal, buzzing, beep-boop": {
+  "de": "Metallisch, summend, piep-piep",
+  "es": "Metálica, zumbante, bip-bup",
+  "fr": "Métallique, grésillante, bip-boup",
+  "hi": "धातु जैसी, भिनभिनाती, बीप-बूप",
+  "it": "Metallica, ronzante, bip-bup",
+  "ja": "金属的でブーン、ピポパ",
+  "pt": "Metálica, a zumbir, bip-bup",
+  "zh": "金属感、嗡嗡、哔哔"
+ },
+ "Warbly, from another planet": {
+  "de": "Wabernd, von einem anderen Planeten",
+  "es": "Ondulante, de otro planeta",
+  "fr": "Chevrotante, d'une autre planète",
+  "hi": "लहराती, दूसरे ग्रह से",
+  "it": "Tremolante, da un altro pianeta",
+  "ja": "ゆらゆら、別の星から",
+  "pt": "Ondulante, de outro planeta",
+  "zh": "颤颤的，来自外星"
+ },
+ "Growly and scary": {
+  "de": "Knurrig und gruselig",
+  "es": "Gruñona y aterradora",
+  "fr": "Grondante et effrayante",
+  "hi": "गुर्राती और डरावनी",
+  "it": "Ringhiosa e spaventosa",
+  "ja": "うなるように怖い",
+  "pt": "Rosnante e assustadora",
+  "zh": "低吼又吓人"
+ },
+ "Crackly radio, over and out": {
+  "de": "Knisterndes Funkgerät, Ende",
+  "es": "Radio con chasquidos, cambio y fuera",
+  "fr": "Radio qui grésille, terminé",
+  "hi": "चरचराता रेडियो, ओवर एंड आउट",
+  "it": "Radio gracchiante, passo e chiudo",
+  "ja": "ザザッと無線、どうぞ",
+  "pt": "Rádio a crepitar, escuto",
+  "zh": "沙沙的无线电，完毕"
+ },
+ "Echoing in a giant cave": {
+  "de": "Hallend wie in einer riesigen Höhle",
+  "es": "Con eco en una cueva gigante",
+  "fr": "Écho dans une grotte géante",
+  "hi": "विशाल गुफा में गूँजती",
+  "it": "Con eco in una grotta gigante",
+  "ja": "巨大な洞窟で響く",
+  "pt": "A ecoar numa gruta gigante",
+  "zh": "在巨大山洞里回响"
+ },
+ "Floaty, spooky and far away": {
+  "de": "Schwebend, gruselig und fern",
+  "es": "Flotante, espeluznante y lejana",
+  "fr": "Flottante, effrayante et lointaine",
+  "hi": "तैरती, डरावनी और दूर की",
+  "it": "Fluttuante, spettrale e lontana",
+  "ja": "ふわふわ、不気味で遠い",
+  "pt": "Flutuante, assustadora e distante",
+  "zh": "飘忽、诡异、遥远"
+ },
+ "Little and wobbly, goo-goo": {
+  "de": "Klein und wackelig, gu-gu",
+  "es": "Pequeñito y tembloroso, agú",
+  "fr": "Petit et tremblotant, areu areu",
+  "hi": "छोटा और लड़खड़ाता, गू-गू",
+  "it": "Piccolo e tremolante, gu-gu",
+  "ja": "小さくてふにゃふにゃ、ばぶー",
+  "pt": "Pequenino e trémulo, gugu",
+  "zh": "小小的、奶声奶气，咿咿呀呀"
+ },
+ "Shaky and creaky, back in my day": {
+  "de": "Zittrig und knarzig, früher war alles besser",
+  "es": "Tembloroso y crujiente, en mis tiempos",
+  "fr": "Tremblant et grinçant, de mon temps",
+  "hi": "काँपती, चरमराती आवाज़ — हमारे ज़माने में",
+  "it": "Tremolante e scricchiolante, ai miei tempi",
+  "ja": "震えてしわがれた声、わしの若い頃は",
+  "pt": "Trémulo e rangente, no meu tempo",
+  "zh": "颤颤巍巍，想当年"
+ },
+ "Glub glub — talking from the bottom of the sea": {
+  "de": "Blubb blubb – vom Meeresgrund",
+  "es": "Glu glu: hablando desde el fondo del mar",
+  "fr": "Glou glou — depuis le fond de la mer",
+  "hi": "गुड़ गुड़ — समुद्र की गहराई से",
+  "it": "Blu blu — dal fondo del mare",
+  "ja": "ゴボゴボ、海の底から話しているみたい",
+  "pt": "Glu glu — a falar do fundo do mar",
+  "zh": "咕噜咕噜——在海底说话"
+ },
+ "Loud, tinny, coach on the field": {
+  "de": "Laut und blechern, wie ein Trainer am Spielfeld",
+  "es": "Fuerte y metálico, como un entrenador en el campo",
+  "fr": "Fort et métallique, comme un coach sur le terrain",
+  "hi": "ज़ोरदार और खड़खड़ाती, मैदान पर कोच जैसी",
+  "it": "Forte e metallico, come un allenatore in campo",
+  "ja": "大きくてキンキン、グラウンドのコーチ",
+  "pt": "Alto e metálico, treinador no campo",
+  "zh": "响亮又尖细，像球场上的教练"
+ },
+ "Dark, low and menacing": {
+  "de": "Düster, tief und bedrohlich",
+  "es": "Oscuro, grave y amenazante",
+  "fr": "Sombre, grave et menaçant",
+  "hi": "गहरी, भारी और डरावनी",
+  "it": "Cupo, grave e minaccioso",
+  "ja": "暗くて低く、不気味",
+  "pt": "Sombrio, grave e ameaçador",
+  "zh": "阴沉、低沉、充满威胁"
+ },
+ "Snaps to the notes, like a pop song": {
+  "de": "Springt auf die Töne, wie ein Popsong",
+  "es": "Se ajusta a las notas, como una canción pop",
+  "fr": "Colle aux notes, comme un tube pop",
+  "hi": "सुरों पर टिक जाती है, पॉप गाने जैसी",
+  "it": "Si aggancia alle note, come una canzone pop",
+  "ja": "音程にぴたっと合う、ポップスのように",
+  "pt": "Encaixa nas notas, como uma música pop",
+  "zh": "自动对准音符，像流行歌"
+ },
+ "Booming from the stands": {
+  "de": "Dröhnt von den Rängen",
+  "es": "Retumbando desde las gradas",
+  "fr": "Qui tonne depuis les tribunes",
+  "hi": "स्टैंड्स से गूंजती आवाज़",
+  "it": "Che rimbomba dagli spalti",
+  "ja": "スタンドに響きわたる",
+  "pt": "Ecoando das arquibancadas",
+  "zh": "响彻看台"
+ },
+ "Crackly old wireless, 1940s": {
+  "de": "Knisterndes altes Radio, 1940er",
+  "es": "Radio antigua con chasquidos, años 40",
+  "fr": "Vieille TSF qui grésille, années 40",
+  "hi": "खरखराता पुराना रेडियो, 1940 का दौर",
+  "it": "Vecchia radio gracchiante, anni '40",
+  "ja": "パチパチ鳴る1940年代のラジオ",
+  "pt": "Rádio antigo chiando, anos 40",
+  "zh": "噼啪作响的四十年代老收音机"
+ },
+ "A breathy secret, no voice at all": {
+  "de": "Ein gehauchtes Geheimnis, ganz ohne Stimme",
+  "es": "Un secreto en un soplo, sin voz",
+  "fr": "Un secret soufflé, sans voix",
+  "hi": "साँसों में कहा राज़, बिना आवाज़ के",
+  "it": "Un segreto soffiato, senza voce",
+  "ja": "声を出さない、息だけの内緒話",
+  "pt": "Um segredo soprado, sem voz",
+  "zh": "只有气声的悄悄话"
+ },
+ "Couldn't change that recording. Try another clip.": {
+  "de": "Die Aufnahme ließ sich nicht verändern. Versuch einen anderen Clip.",
+  "es": "No se pudo cambiar esa grabación. Prueba con otro clip.",
+  "fr": "Impossible de modifier cet enregistrement. Essayez un autre clip.",
+  "hi": "वह रिकॉर्डिंग बदली नहीं जा सकी। कोई दूसरी क्लिप आज़माएँ।",
+  "it": "Impossibile modificare la registrazione. Prova un'altra clip.",
+  "ja": "その録音を変えられませんでした。別のクリップを試してください。",
+  "pt": "Não foi possível alterar a gravação. Tente outro clipe.",
+  "zh": "无法处理该录音，请换一段。"
+ },
+ "Changing the voice…": {
+  "de": "Stimme wird verändert…",
+  "es": "Cambiando la voz…",
+  "fr": "Transformation de la voix…",
+  "hi": "आवाज़ बदली जा रही है…",
+  "it": "Modifica della voce…",
+  "ja": "声を変換中…",
+  "pt": "A mudar a voz…",
+  "zh": "正在变声…"
+ },
+ "Your new voice is ready — play it, then save or share.": {
+  "de": "Deine neue Stimme ist fertig – abspielen, dann sichern oder teilen.",
+  "es": "Tu nueva voz está lista: reprodúcela y luego guárdala o compártela.",
+  "fr": "Votre nouvelle voix est prête — écoutez-la, puis enregistrez ou partagez.",
+  "hi": "आपकी नई आवाज़ तैयार है — चलाएं, फिर सहेजें या शेयर करें।",
+  "it": "La tua nuova voce è pronta — ascoltala, poi salva o condividi.",
+  "ja": "新しい声ができました — 再生して、保存または共有。",
+  "pt": "Sua nova voz está pronta — ouça e depois salve ou compartilhe.",
+  "zh": "新声音已就绪——播放后保存或分享。"
+ },
+ "Record yourself or choose a recording or a video, then tap a voice to transform it.": {
+  "de": "Nimm dich auf oder wähle eine Aufnahme oder ein Video, dann tippe auf eine Stimme, um sie zu verwandeln.",
+  "es": "Grábate o elige una grabación o un vídeo y toca una voz para transformarla.",
+  "fr": "Enregistrez-vous ou choisissez un enregistrement ou une vidéo, puis touchez une voix pour la transformer.",
+  "hi": "खुद को रिकॉर्ड करें या कोई रिकॉर्डिंग या वीडियो चुनें, फिर बदलने के लिए कोई आवाज़ टैप करें।",
+  "it": "Registrati o scegli una registrazione o un video, poi tocca una voce per trasformarla.",
+  "ja": "自分を録音するか、録音や動画を選んで、声をタップして変身させましょう。",
+  "pt": "Grave-se ou escolha uma gravação ou um vídeo e toque numa voz para a transformar.",
+  "zh": "录下自己或选择录音或视频，然后点一个声音来变声。"
+ },
+ "Up to ten minutes. Changed on your phone; nothing is uploaded.": {
+  "de": "Bis zu zehn Minuten. Auf deinem Handy verändert; nichts wird hochgeladen.",
+  "es": "Hasta diez minutos. Se cambia en tu teléfono; no se sube nada.",
+  "fr": "Jusqu'à dix minutes. Transformé sur votre téléphone ; rien n'est envoyé.",
+  "hi": "दस मिनट तक। आपके फ़ोन पर बदला जाता है; कुछ भी अपलोड नहीं होता।",
+  "it": "Fino a dieci minuti. Trasformato sul telefono; non viene caricato nulla.",
+  "ja": "最大10分。スマホ上で変換し、アップロードはしません。",
+  "pt": "Até dez minutos. Alterado no seu telemóvel; nada é enviado.",
+  "zh": "最长十分钟。在手机上处理，不会上传任何内容。"
+ },
+ "19 voices to try": {
+  "de": "19 Stimmen zum Ausprobieren",
+  "es": "19 voces para probar",
+  "fr": "19 voix à essayer",
+  "hi": "आज़माने के लिए 19 आवाज़ें",
+  "it": "19 voci da provare",
+  "ja": "試せる19の声",
+  "pt": "19 vozes para experimentar",
+  "zh": "19 种声音任你试"
+ },
+ "Chipmunk, robot, giant, alien, ghost, old radio and more.": {
+  "de": "Streifenhörnchen, Roboter, Riese, Alien, Geist, altes Radio und mehr.",
+  "es": "Ardilla, robot, gigante, alienígena, fantasma, radio antigua y más.",
+  "fr": "Chipmunk, robot, géant, alien, fantôme, vieille radio et plus.",
+  "hi": "चिपमंक, रोबोट, दैत्य, एलियन, भूत, पुराना रेडियो और भी।",
+  "it": "Scoiattolo, robot, gigante, alieno, fantasma, vecchia radio e altro.",
+  "ja": "リス、ロボット、巨人、宇宙人、おばけ、古いラジオなど。",
+  "pt": "Esquilo, robô, gigante, alienígena, fantasma, rádio antigo e mais.",
+  "zh": "花栗鼠、机器人、巨人、外星人、幽灵、老式收音机等。"
+ },
+ "Tap another voice below to try it": {
+  "de": "Tippe unten auf eine andere Stimme, um sie zu testen",
+  "es": "Toca otra voz abajo para probarla",
+  "fr": "Touchez une autre voix ci-dessous pour l'essayer",
+  "hi": "आज़माने के लिए नीचे कोई और आवाज़ टैप करें",
+  "it": "Tocca un'altra voce qui sotto per provarla",
+  "ja": "下の別の声をタップして試せます",
+  "pt": "Toque noutra voz abaixo para a experimentar",
+  "zh": "点下方另一个声音试试"
+ },
+ "Tap a voice to hear your clip in it.": {
+  "de": "Tippe auf eine Stimme, um deinen Clip darin zu hören.",
+  "es": "Toca una voz para oír tu clip con ella.",
+  "fr": "Touchez une voix pour entendre votre clip avec.",
+  "hi": "अपनी क्लिप उस आवाज़ में सुनने के लिए कोई आवाज़ टैप करें।",
+  "it": "Tocca una voce per sentire la tua clip con quella voce.",
+  "ja": "声をタップすると、クリップがその声で聞けます。",
+  "pt": "Toque numa voz para ouvir o seu clip com ela.",
+  "zh": "点一个声音，听你的片段变成它。"
+ },
+ "Didn't finish. Open it to see why.": {
+  "de": "Nicht fertig geworden. Öffne es, um den Grund zu sehen.",
+  "es": "No terminó. Ábrelo para ver por qué.",
+  "fr": "Pas terminé. Ouvrez pour voir pourquoi.",
+  "hi": "पूरा नहीं हुआ। कारण देखने के लिए खोलें।",
+  "it": "Non è finito. Aprilo per vedere perché.",
+  "ja": "完了しませんでした。開いて理由を確認してください。",
+  "pt": "Não terminou. Abra para ver porquê.",
+  "zh": "未完成。打开查看原因。"
+ },
+ "Finished audio": {
+  "de": "Fertige Audios",
+  "es": "Audio terminado",
+  "fr": "Audio terminé",
+  "hi": "पूरा हुआ ऑडियो",
+  "it": "Audio completati",
+  "ja": "完了した音声",
+  "pt": "Áudio concluído",
+  "zh": "已完成的音频"
+ },
+ "Small file, plays everywhere": {
+  "de": "Kleine Datei, läuft überall",
+  "es": "Archivo pequeño, se reproduce en todas partes",
+  "fr": "Petit fichier, lisible partout",
+  "hi": "छोटी फ़ाइल, हर जगह चलती है",
+  "it": "File piccolo, si riproduce ovunque",
+  "ja": "小さいファイル、どこでも再生",
+  "pt": "Arquivo pequeno, toca em qualquer lugar",
+  "zh": "文件小，到处都能播放"
+ },
+ "Uncompressed, universally supported": {
+  "de": "Unkomprimiert, überall unterstützt",
+  "es": "Sin comprimir, compatible con todo",
+  "fr": "Non compressé, compatible partout",
+  "hi": "बिना कंप्रेशन, हर जगह सपोर्टेड",
+  "it": "Non compresso, supportato ovunque",
+  "ja": "非圧縮、どこでも対応",
+  "pt": "Sem compressão, compatível com tudo",
+  "zh": "无压缩，普遍支持"
+ },
+ "Tiny, made for voice notes and the web": {
+  "de": "Winzig, gemacht für Sprachnachrichten und das Web",
+  "es": "Diminuto, pensado para notas de voz y la web",
+  "fr": "Minuscule, fait pour les notes vocales et le web",
+  "hi": "बहुत छोटा, वॉइस नोट और वेब के लिए",
+  "it": "Minuscolo, pensato per note vocali e web",
+  "ja": "とても小さい。ボイスメモやWeb向け",
+  "pt": "Minúsculo, feito para notas de voz e a web",
+  "zh": "体积极小，适合语音消息和网页"
+ },
+ "Email or message it": {
+  "de": "Per E-Mail oder Nachricht senden",
+  "es": "Enviarlo por correo o mensaje",
+  "fr": "L'envoyer par e-mail ou message",
+  "hi": "ईमेल या मैसेज करें",
+  "it": "Inviarlo per email o messaggio",
+  "ja": "メールやメッセージで送る",
+  "pt": "Enviar por e-mail ou mensagem",
+  "zh": "发邮件或消息"
+ },
+ "M4A is about a tenth the size of WAV and plays on every phone and computer.": {
+  "de": "M4A ist etwa ein Zehntel so groß wie WAV und spielt auf jedem Telefon und Computer.",
+  "es": "M4A ocupa una décima parte que WAV y suena en cualquier teléfono y ordenador.",
+  "fr": "M4A fait environ un dixième de la taille d'un WAV et se lit sur tous les téléphones et ordinateurs.",
+  "hi": "M4A, WAV से लगभग दसवाँ हिस्सा होता है और हर फ़ोन व कंप्यूटर पर चलता है।",
+  "it": "M4A è circa un decimo di un WAV e si ascolta su ogni telefono e computer.",
+  "ja": "M4AはWAVの約10分の1のサイズで、どのスマホやパソコンでも再生できます。",
+  "pt": "M4A tem cerca de um décimo do tamanho de WAV e toca em qualquer telefone e computador.",
+  "zh": "M4A 约为 WAV 的十分之一大小，任何手机和电脑都能播放。"
+ },
+ "Works everywhere": {
+  "de": "Funktioniert überall",
+  "es": "Funciona en todas partes",
+  "fr": "Marche partout",
+  "hi": "हर जगह चले",
+  "it": "Funziona ovunque",
+  "ja": "どこでも使える",
+  "pt": "Funciona em qualquer lugar",
+  "zh": "到处都能用"
+ },
+ "WAV opens in every app, website and car stereo — it's just bigger.": {
+  "de": "WAV öffnet sich in jeder App, Website und im Autoradio – es ist nur größer.",
+  "es": "WAV se abre en cualquier app, web y radio de coche; solo es más grande.",
+  "fr": "WAV s'ouvre dans toutes les apps, sites et autoradios — il est juste plus lourd.",
+  "hi": "WAV हर ऐप, वेबसाइट और कार स्टीरियो में खुलता है — बस बड़ा होता है।",
+  "it": "WAV si apre in ogni app, sito e autoradio: è solo più grande.",
+  "ja": "WAVはどのアプリ、サイト、カーステレオでも開けます — サイズが大きいだけです。",
+  "pt": "WAV abre em qualquer app, site e som de carro — só é maior.",
+  "zh": "WAV 在所有应用、网站和车载音响上都能打开——只是更大。"
+ },
+ "Edit in an audio app": {
+  "de": "In einer Audio-App bearbeiten",
+  "es": "Editar en una app de audio",
+  "fr": "Éditer dans une app audio",
+  "hi": "ऑडियो ऐप में एडिट करें",
+  "it": "Modificare in un'app audio",
+  "ja": "音声アプリで編集",
+  "pt": "Editar numa app de áudio",
+  "zh": "在音频应用中编辑"
+ },
+ "WAV keeps every bit of the sound, the way audio editors like it.": {
+  "de": "WAV behält jedes Detail des Klangs – so mögen es Audio-Editoren.",
+  "es": "WAV conserva todo el sonido, como les gusta a los editores de audio.",
+  "fr": "Le WAV garde tout le son, comme l'aiment les éditeurs audio.",
+  "hi": "WAV आवाज़ का हर हिस्सा रखता है, जैसा ऑडियो एडिटर पसंद करते हैं।",
+  "it": "WAV conserva ogni dettaglio del suono, come piace agli editor audio.",
+  "ja": "WAVは音をすべて保持します。音声編集アプリ向きです。",
+  "pt": "O WAV mantém todo o som, como os editores de áudio gostam.",
+  "zh": "WAV 保留全部声音细节，音频编辑软件最爱。"
+ },
+ "Burn to a CD or DJ software": {
+  "de": "Auf CD brennen oder DJ-Software",
+  "es": "Grabar un CD o software de DJ",
+  "fr": "Graver un CD ou logiciel DJ",
+  "hi": "CD बर्न या DJ सॉफ़्टवेयर",
+  "it": "Masterizzare un CD o software DJ",
+  "ja": "CD作成やDJソフト",
+  "pt": "Gravar CD ou software de DJ",
+  "zh": "刻录 CD 或 DJ 软件"
+ },
+ "WAV is what CD burners and DJ apps expect.": {
+  "de": "WAV erwarten CD-Brenner und DJ-Apps.",
+  "es": "WAV es lo que esperan las grabadoras de CD y las apps de DJ.",
+  "fr": "WAV est ce qu'attendent les graveurs de CD et les apps DJ.",
+  "hi": "CD बर्नर और DJ ऐप WAV ही चाहते हैं।",
+  "it": "WAV è ciò che si aspettano masterizzatori e app DJ.",
+  "ja": "CD作成やDJアプリはWAVを想定しています。",
+  "pt": "WAV é o que gravadores de CD e apps de DJ esperam.",
+  "zh": "刻录软件和 DJ 应用需要 WAV。"
+ },
+ "Smallest for voice": {
+  "de": "Am kleinsten für Sprache",
+  "es": "Lo más pequeño para voz",
+  "fr": "Le plus petit pour la voix",
+  "hi": "आवाज़ के लिए सबसे छोटा",
+  "it": "Il più piccolo per la voce",
+  "ja": "声用に最小",
+  "pt": "O mais pequeno para voz",
+  "zh": "人声最小体积"
+ },
+ "Opus keeps a voice clear at a fraction of the size.": {
+  "de": "Opus hält eine Stimme klar – bei einem Bruchteil der Größe.",
+  "es": "Opus mantiene la voz clara con una fracción del tamaño.",
+  "fr": "Opus garde une voix claire pour une fraction de la taille.",
+  "hi": "Opus बहुत कम साइज़ में आवाज़ साफ़ रखता है।",
+  "it": "Opus mantiene la voce chiara a una frazione delle dimensioni.",
+  "ja": "Opusはわずかなサイズで声をクリアに保ちます。",
+  "pt": "O Opus mantém a voz clara com uma fração do tamanho.",
+  "zh": "Opus 以极小体积保持人声清晰。"
+ },
+ "Very long recording": {
+  "de": "Sehr lange Aufnahme",
+  "es": "Grabación muy larga",
+  "fr": "Enregistrement très long",
+  "hi": "बहुत लंबी रिकॉर्डिंग",
+  "it": "Registrazione molto lunga",
+  "ja": "とても長い録音",
+  "pt": "Gravação muito longa",
+  "zh": "很长的录音"
+ },
+ "M4A has no 4 GB limit, so hours of audio stay in one small file.": {
+  "de": "M4A hat keine 4-GB-Grenze, so bleiben Stunden Audio in einer kleinen Datei.",
+  "es": "M4A no tiene límite de 4 GB, así que horas de audio caben en un archivo pequeño.",
+  "fr": "Le M4A n'a pas de limite de 4 Go : des heures d'audio tiennent dans un petit fichier.",
+  "hi": "M4A में 4 GB की सीमा नहीं, इसलिए घंटों का ऑडियो एक छोटी फ़ाइल में रहता है।",
+  "it": "M4A non ha il limite di 4 GB, quindi ore di audio stanno in un piccolo file.",
+  "ja": "M4Aには4 GBの上限がないので、何時間もの音声を1つの小さなファイルに。",
+  "pt": "O M4A não tem limite de 4 GB, por isso horas de áudio cabem num ficheiro pequeno.",
+  "zh": "M4A 没有 4 GB 限制，数小时的音频也能存成一个小文件。"
+ },
+ "High quality": {
+  "de": "Hohe Qualität",
+  "es": "Alta calidad",
+  "fr": "Haute qualité",
+  "hi": "हाई क्वालिटी",
+  "it": "Alta qualità",
+  "ja": "高音質",
+  "pt": "Alta qualidade",
+  "zh": "高质量"
+ },
+ "Stereo · 128 kbps — music sounds like the original": {
+  "de": "Stereo · 128 kbps – Musik klingt wie das Original",
+  "es": "Estéreo · 128 kbps: la música suena como el original",
+  "fr": "Stéréo · 128 kbps – la musique sonne comme l'original",
+  "hi": "स्टीरियो · 128 kbps — संगीत मूल जैसा लगता है",
+  "it": "Stereo · 128 kbps: la musica suona come l'originale",
+  "ja": "ステレオ・128 kbps — 音楽が原音どおり",
+  "pt": "Estéreo · 128 kbps — a música soa como a original",
+  "zh": "立体声 · 128 kbps——音乐与原声一致"
+ },
+ "Balanced": {
+  "de": "Ausgewogen",
+  "es": "Equilibrado",
+  "fr": "Équilibré",
+  "hi": "संतुलित",
+  "it": "Bilanciato",
+  "ja": "バランス",
+  "pt": "Equilibrado",
+  "zh": "均衡"
+ },
+ "Stereo · 96 kbps — great for most music": {
+  "de": "Stereo · 96 kbps – gut für die meiste Musik",
+  "es": "Estéreo · 96 kbps: genial para casi toda la música",
+  "fr": "Stéréo · 96 kbps – parfait pour la plupart des musiques",
+  "hi": "स्टीरियो · 96 kbps — ज़्यादातर संगीत के लिए बढ़िया",
+  "it": "Stereo · 96 kbps: ottimo per quasi tutta la musica",
+  "ja": "ステレオ・96 kbps — ほとんどの音楽に最適",
+  "pt": "Estéreo · 96 kbps — ótimo para a maioria das músicas",
+  "zh": "立体声 · 96 kbps——适合大多数音乐"
+ },
+ "Mono · 64 kbps — podcasts, lectures, voice memos": {
+  "de": "Mono · 64 kbps – Podcasts, Vorlesungen, Sprachmemos",
+  "es": "Mono · 64 kbps: pódcasts, clases, notas de voz",
+  "fr": "Mono · 64 kbps – podcasts, cours, mémos vocaux",
+  "hi": "मोनो · 64 kbps — पॉडकास्ट, लेक्चर, वॉइस मेमो",
+  "it": "Mono · 64 kbps: podcast, lezioni, memo vocali",
+  "ja": "モノラル・64 kbps — ポッドキャスト、講義、ボイスメモ",
+  "pt": "Mono · 64 kbps — podcasts, aulas, notas de voz",
+  "zh": "单声道 · 64 kbps——播客、讲座、语音备忘"
+ },
+ "Smallest (voice)": {
+  "de": "Am kleinsten (Sprache)",
+  "es": "Mínimo (voz)",
+  "fr": "Le plus petit (voix)",
+  "hi": "सबसे छोटा (आवाज़)",
+  "it": "Minimo (voce)",
+  "ja": "最小（音声）",
+  "pt": "Menor (voz)",
+  "zh": "最小（语音）"
+ },
+ "Mono · 32 kbps — speech only, tiny files": {
+  "de": "Mono · 32 kbps – nur Sprache, winzige Dateien",
+  "es": "Mono · 32 kbps: solo voz, archivos diminutos",
+  "fr": "Mono · 32 kbps – voix seule, fichiers minuscules",
+  "hi": "मोनो · 32 kbps — सिर्फ़ बोलचाल, बहुत छोटी फ़ाइलें",
+  "it": "Mono · 32 kbps: solo voce, file minuscoli",
+  "ja": "モノラル・32 kbps — 話し声のみ、極小ファイル",
+  "pt": "Mono · 32 kbps — só fala, arquivos minúsculos",
+  "zh": "单声道 · 32 kbps——仅人声，文件极小"
+ },
+ "Voice recording": {
+  "de": "Sprachaufnahme",
+  "es": "Grabación de voz",
+  "fr": "Enregistrement vocal",
+  "hi": "वॉइस रिकॉर्डिंग",
+  "it": "Registrazione vocale",
+  "ja": "音声録音",
+  "pt": "Gravação de voz",
+  "zh": "语音录音"
+ },
+ "Joining…": {
+  "de": "Wird verbunden…",
+  "es": "Uniendo…",
+  "fr": "Assemblage…",
+  "hi": "जोड़ा जा रहा है…",
+  "it": "Unione in corso…",
+  "ja": "結合中…",
+  "pt": "A juntar…",
+  "zh": "正在合并…"
+ },
+ "Add at least two clips to join.": {
+  "de": "Füge mindestens zwei Clips zum Verbinden hinzu.",
+  "es": "Añade al menos dos clips para unir.",
+  "fr": "Ajoutez au moins deux clips à joindre.",
+  "hi": "जोड़ने के लिए कम से कम दो क्लिप डालें।",
+  "it": "Aggiungi almeno due clip da unire.",
+  "ja": "結合するクリップを2つ以上追加してください。",
+  "pt": "Adicione pelo menos dois clipes para juntar.",
+  "zh": "至少添加两个片段才能合并。"
+ },
+ "Joined": {
+  "de": "Verbunden",
+  "es": "Unido",
+  "fr": "Joint",
+  "hi": "जुड़ गया",
+  "it": "Unito",
+  "ja": "結合完了",
+  "pt": "Juntado",
+  "zh": "已合并"
+ },
+ "Changing the speed…": {
+  "de": "Tempo wird geändert…",
+  "es": "Cambiando la velocidad…",
+  "fr": "Changement de vitesse…",
+  "hi": "गति बदली जा रही है…",
+  "it": "Modifica della velocità…",
+  "ja": "速度を変更中…",
+  "pt": "A mudar a velocidade…",
+  "zh": "正在变速…"
+ },
+ "Voices keep their natural pitch.": {
+  "de": "Stimmen behalten ihre natürliche Tonhöhe.",
+  "es": "Las voces mantienen su tono natural.",
+  "fr": "Les voix gardent leur hauteur naturelle.",
+  "hi": "आवाज़ों की प्राकृतिक पिच बनी रहती है।",
+  "it": "Le voci mantengono il tono naturale.",
+  "ja": "声の高さは自然なままです。",
+  "pt": "As vozes mantêm o tom natural.",
+  "zh": "人声保持自然音调。"
+ },
+ "Back to editing": {
+  "de": "Zurück zum Bearbeiten",
+  "es": "Volver a editar",
+  "fr": "Retour à l'édition",
+  "hi": "फिर से एडिट करें",
+  "it": "Torna alla modifica",
+  "ja": "編集に戻る",
+  "pt": "Voltar à edição",
+  "zh": "返回编辑"
+ },
+ "Join clips": {
+  "de": "Clips verbinden",
+  "es": "Unir clips",
+  "fr": "Joindre des clips",
+  "hi": "क्लिप जोड़ें",
+  "it": "Unisci clip",
+  "ja": "クリップを結合",
+  "pt": "Juntar clipes",
+  "zh": "合并片段"
+ },
+ "Change speed": {
+  "de": "Tempo ändern",
+  "es": "Cambiar velocidad",
+  "fr": "Changer la vitesse",
+  "hi": "स्पीड बदलें",
+  "it": "Cambia velocità",
+  "ja": "速度を変更",
+  "pt": "Mudar velocidade",
+  "zh": "变速"
+ },
+ "Pick two or more recordings, songs or videos. They play one after another in the order shown.": {
+  "de": "Wähle zwei oder mehr Aufnahmen, Songs oder Videos. Sie laufen nacheinander in der gezeigten Reihenfolge.",
+  "es": "Elige dos o más grabaciones, canciones o vídeos. Sonarán uno tras otro en el orden mostrado.",
+  "fr": "Choisissez au moins deux enregistrements, chansons ou vidéos. Ils s'enchaînent dans l'ordre affiché.",
+  "hi": "दो या ज़्यादा रिकॉर्डिंग, गाने या वीडियो चुनें। वे दिखाए गए क्रम में एक के बाद एक चलेंगे।",
+  "it": "Scegli due o più registrazioni, brani o video. Si susseguono nell'ordine mostrato.",
+  "ja": "2つ以上の録音・曲・動画を選んでください。表示順に続けて再生されます。",
+  "pt": "Escolha duas ou mais gravações, músicas ou vídeos. Tocam um após o outro na ordem mostrada.",
+  "zh": "选择两个或更多录音、歌曲或视频，将按显示顺序依次播放。"
+ },
+ "Pick lectures, podcasts or voice memos — one or several — to play faster or slower.": {
+  "de": "Wähle Vorträge, Podcasts oder Sprachmemos – eins oder mehrere –, um sie schneller oder langsamer abzuspielen.",
+  "es": "Elige clases, pódcasts o notas de voz (una o varias) para oírlas más rápido o más lento.",
+  "fr": "Choisissez des cours, podcasts ou mémos vocaux — un ou plusieurs — à écouter plus vite ou plus lentement.",
+  "hi": "लेक्चर, पॉडकास्ट या वॉइस मेमो चुनें — एक या कई — तेज़ या धीमा चलाने के लिए।",
+  "it": "Scegli lezioni, podcast o memo vocali — uno o più — da ascoltare più veloci o più lenti.",
+  "ja": "講義、ポッドキャスト、ボイスメモを1つでも複数でも選んで、速く・遅く再生できます。",
+  "pt": "Escolha aulas, podcasts ou memos de voz — um ou vários — para tocar mais rápido ou mais devagar.",
+  "zh": "选择讲座、播客或语音备忘录（一个或多个），加快或放慢播放。"
+ },
+ "Three voice memos": {
+  "de": "Drei Sprachmemos",
+  "es": "Tres notas de voz",
+  "fr": "Trois mémos vocaux",
+  "hi": "तीन वॉइस मेमो",
+  "it": "Tre memo vocali",
+  "ja": "3つのボイスメモ",
+  "pt": "Três memorandos de voz",
+  "zh": "三条语音备忘录"
+ },
+ "One file · 2:23": {
+  "de": "Eine Datei · 2:23",
+  "es": "Un archivo · 2:23",
+  "fr": "Un fichier · 2:23",
+  "hi": "एक फ़ाइल · 2:23",
+  "it": "Un file · 2:23",
+  "ja": "1つのファイル · 2:23",
+  "pt": "Um ficheiro · 2:23",
+  "zh": "一个文件 · 2:23"
+ },
+ "A one-hour lecture": {
+  "de": "Ein einstündiger Vortrag",
+  "es": "Una clase de una hora",
+  "fr": "Un cours d'une heure",
+  "hi": "एक घंटे का लेक्चर",
+  "it": "Una lezione di un'ora",
+  "ja": "1時間の講義",
+  "pt": "Uma aula de uma hora",
+  "zh": "一小时的讲座"
+ },
+ "1:00:00 at 1×": {
+  "de": "1:00:00 bei 1×",
+  "es": "1:00:00 a 1×",
+  "fr": "1:00:00 à 1×",
+  "hi": "1× पर 1:00:00",
+  "it": "1:00:00 a 1×",
+  "ja": "1×で 1:00:00",
+  "pt": "1:00:00 a 1×",
+  "zh": "1× 速度 1:00:00"
+ },
+ "40:00 at 1.5× · same voice": {
+  "de": "40:00 bei 1,5× · gleiche Stimme",
+  "es": "40:00 a 1,5× · misma voz",
+  "fr": "40:00 à 1,5× · même voix",
+  "hi": "1.5× पर 40:00 · वही आवाज़",
+  "it": "40:00 a 1,5× · stessa voce",
+  "ja": "1.5×で 40:00 · 同じ声",
+  "pt": "40:00 a 1,5× · mesma voz",
+  "zh": "1.5× 速度 40:00 · 声音不变"
+ },
+ "No sound Tenzy can read in this file — remove it": {
+  "de": "Kein lesbarer Ton in dieser Datei – entferne sie",
+  "es": "Este archivo no tiene sonido que Tenzy pueda leer: quítalo",
+  "fr": "Aucun son lisible par Tenzy dans ce fichier — retirez-le",
+  "hi": "इस फ़ाइल में Tenzy के पढ़ने लायक आवाज़ नहीं — इसे हटाएं",
+  "it": "Nessun audio leggibile da Tenzy in questo file — rimuovilo",
+  "ja": "このファイルには読み取れる音声がありません。削除してください",
+  "pt": "Este arquivo não tem som que o Tenzy consiga ler — remova-o",
+  "zh": "此文件中没有 Tenzy 可读取的声音——请移除"
+ },
+ "Pause between clips": {
+  "de": "Pause zwischen Clips",
+  "es": "Pausa entre clips",
+  "fr": "Pause entre les clips",
+  "hi": "क्लिप के बीच विराम",
+  "it": "Pausa tra le clip",
+  "ja": "クリップ間の間隔",
+  "pt": "Pausa entre clipes",
+  "zh": "片段间停顿"
+ },
+ "Faster": {
+  "de": "Schneller",
+  "es": "Más rápido",
+  "fr": "Plus vite",
+  "hi": "तेज़",
+  "it": "Più veloce",
+  "ja": "速く",
+  "pt": "Mais rápido",
+  "zh": "更快"
+ },
+ "Slower": {
+  "de": "Langsamer",
+  "es": "Más lento",
+  "fr": "Plus lent",
+  "hi": "धीमा",
+  "it": "Più lento",
+  "ja": "遅く",
+  "pt": "Mais lento",
+  "zh": "更慢"
+ },
+ "new length": {
+  "de": "neue Länge",
+  "es": "nueva duración",
+  "fr": "nouvelle durée",
+  "hi": "नई लंबाई",
+  "it": "nuova durata",
+  "ja": "新しい長さ",
+  "pt": "nova duração",
+  "zh": "新时长"
+ },
+ "all together": {
+  "de": "insgesamt",
+  "es": "en total",
+  "fr": "au total",
+  "hi": "कुल मिलाकर",
+  "it": "in tutto",
+  "ja": "合計",
+  "pt": "no total",
+  "zh": "合计"
+ },
+ "Also join them into one file": {
+  "de": "Zusätzlich zu einer Datei verbinden",
+  "es": "Unirlos también en un archivo",
+  "fr": "Les réunir aussi en un seul fichier",
+  "hi": "इन्हें एक फ़ाइल में भी जोड़ें",
+  "it": "Uniscili anche in un unico file",
+  "ja": "1つのファイルにもまとめる",
+  "pt": "Também juntar num arquivo",
+  "zh": "同时合并为一个文件"
+ },
+ "One file instead of one for each.": {
+  "de": "Eine Datei statt einer für jede.",
+  "es": "Un archivo en lugar de uno por cada uno.",
+  "fr": "Un seul fichier au lieu d'un par clip.",
+  "hi": "हर एक के लिए अलग की जगह एक फ़ाइल।",
+  "it": "Un file invece di uno per ciascuno.",
+  "ja": "それぞれではなく1つのファイルに。",
+  "pt": "Um ficheiro em vez de um para cada.",
+  "zh": "合成一个文件，而不是每个一个。"
+ },
+ "Join into one": {
+  "de": "Zu einer verbinden",
+  "es": "Unir en uno",
+  "fr": "Réunir en un seul",
+  "hi": "एक में जोड़ें",
+  "it": "Unisci in uno",
+  "ja": "1つに結合",
+  "pt": "Juntar em um",
+  "zh": "合并为一个"
+ },
+ "Change speed of all": {
+  "de": "Tempo aller ändern",
+  "es": "Cambiar la velocidad de todos",
+  "fr": "Changer la vitesse de tous",
+  "hi": "सबकी स्पीड बदलें",
+  "it": "Cambia la velocità di tutti",
+  "ja": "すべての速度を変更",
+  "pt": "Mudar a velocidade de todos",
+  "zh": "全部改变速度"
+ },
+ "That file has no sound Tenzy can read. Try another file, or a video with sound.": {
+  "de": "Diese Datei hat keinen Ton, den Tenzy lesen kann. Versuche eine andere Datei oder ein Video mit Ton.",
+  "es": "Ese archivo no tiene sonido que Tenzy pueda leer. Prueba otro archivo o un vídeo con sonido.",
+  "fr": "Ce fichier n’a pas de son lisible par Tenzy. Essayez un autre fichier ou une vidéo avec du son.",
+  "hi": "उस फ़ाइल में ऐसी आवाज़ नहीं जिसे Tenzy पढ़ सके। दूसरी फ़ाइल या आवाज़ वाला वीडियो आज़माएँ।",
+  "it": "Quel file non ha audio che Tenzy possa leggere. Prova un altro file o un video con audio.",
+  "ja": "このファイルにはTenzyが読める音声がありません。別のファイルか、音声付きの動画をお試しください。",
+  "pt": "Esse ficheiro não tem som que o Tenzy consiga ler. Experimente outro ficheiro ou um vídeo com som.",
+  "zh": "该文件没有 Tenzy 能读取的声音。请换一个文件或有声音的视频。"
+ },
+ "Tenzy couldn't read this file's sound. Try saving it again from the app it came from.": {
+  "de": "Tenzy konnte den Ton dieser Datei nicht lesen. Speichere sie erneut aus der App, aus der sie stammt.",
+  "es": "Tenzy no pudo leer el sonido de este archivo. Guárdalo de nuevo desde la app de origen.",
+  "fr": "Tenzy n’a pas pu lire le son de ce fichier. Réenregistrez-le depuis l’app d’origine.",
+  "hi": "Tenzy इस फ़ाइल की आवाज़ नहीं पढ़ सका। जिस ऐप से आई है, वहाँ से दोबारा सेव करें।",
+  "it": "Tenzy non è riuscito a leggere l’audio. Salvalo di nuovo dall’app di origine.",
+  "ja": "このファイルの音声を読めませんでした。元のアプリからもう一度保存してください。",
+  "pt": "O Tenzy não conseguiu ler o som deste ficheiro. Guarde-o de novo a partir da app de origem.",
+  "zh": "Tenzy 无法读取此文件的声音。请从原来的 App 重新保存。"
+ },
+ "Your phone couldn't save the audio. Free some space and try again.": {
+  "de": "Dein Handy konnte das Audio nicht speichern. Gib etwas Speicher frei und versuche es erneut.",
+  "es": "Tu teléfono no pudo guardar el audio. Libera espacio e inténtalo de nuevo.",
+  "fr": "Votre téléphone n'a pas pu enregistrer l'audio. Libérez de l'espace et réessayez.",
+  "hi": "आपका फ़ोन ऑडियो सहेज नहीं सका। कुछ जगह खाली करें और फिर कोशिश करें।",
+  "it": "Il telefono non è riuscito a salvare l'audio. Libera spazio e riprova.",
+  "ja": "音声を保存できませんでした。空き容量を増やしてもう一度お試しください。",
+  "pt": "O telemóvel não conseguiu guardar o áudio. Liberte espaço e tente de novo.",
+  "zh": "手机无法保存音频。请释放空间后重试。"
+ },
+ "Decisions": {
+  "de": "Entscheidungen",
+  "es": "Decisiones",
+  "fr": "Décisions",
+  "hi": "फ़ैसले",
+  "it": "Decisioni",
+  "ja": "決定事項",
+  "pt": "Decisões",
+  "zh": "决定"
+ },
+ "No to-dos were agreed in this meeting.": {
+  "de": "In diesem Meeting wurden keine Aufgaben vereinbart.",
+  "es": "En esta reunión no se acordaron tareas.",
+  "fr": "Aucune tâche n'a été convenue pendant cette réunion.",
+  "hi": "इस मीटिंग में कोई काम तय नहीं हुआ।",
+  "it": "In questa riunione non sono state concordate attività.",
+  "ja": "この会議で決まったToDoはありません。",
+  "pt": "Nenhuma tarefa foi combinada nesta reunião.",
+  "zh": "这次会议没有约定待办事项。"
+ },
+ "Writing out a recording needs Android 13 or newer with speech recognition. Talk and take notes works on this phone: it writes as you speak.": {
+  "de": "Eine Aufnahme aufzuschreiben braucht Android 13 oder neuer mit Spracherkennung. „Sprechen und Notizen machen“ funktioniert auf diesem Handy: Es schreibt mit, während du sprichst.",
+  "es": "Transcribir una grabación requiere Android 13 o posterior con reconocimiento de voz. Habla y toma notas funciona en este teléfono: escribe mientras hablas.",
+  "fr": "Transcrire un enregistrement nécessite Android 13 ou plus avec la reconnaissance vocale. Parler et prendre des notes fonctionne sur ce téléphone : il écrit pendant que vous parlez.",
+  "hi": "रिकॉर्डिंग को लिखने के लिए Android 13 या नया और स्पीच रिकग्निशन चाहिए। \"बोलें और नोट्स लें\" इस फ़ोन पर चलता है: यह बोलते ही लिखता है।",
+  "it": "Trascrivere una registrazione richiede Android 13 o versioni successive con riconoscimento vocale. Parla e prendi appunti funziona su questo telefono: scrive mentre parli.",
+  "ja": "録音の文字起こしには、音声認識付きのAndroid 13以降が必要です。「話してメモ」はこのスマホで使えます。話すそばから書き起こします。",
+  "pt": "Transcrever uma gravação requer Android 13 ou mais recente com reconhecimento de voz. Fale e tire notas funciona neste telemóvel: escreve enquanto fala.",
+  "zh": "转写录音需要 Android 13 或更高版本并支持语音识别。“边说边记”可在此手机上使用：你说话时即时记录。"
+ },
+ "No speech was found in this recording. Try a clearer one, or check the phone's speech language in Settings.": {
+  "de": "In dieser Aufnahme wurde keine Sprache gefunden. Versuche eine klarere oder prüfe die Sprache der Spracherkennung in den Einstellungen.",
+  "es": "No se encontró voz en esta grabación. Prueba con una más clara o revisa el idioma de voz del teléfono en Ajustes.",
+  "fr": "Aucune parole trouvée dans cet enregistrement. Essayez-en un plus clair ou vérifiez la langue vocale dans les Paramètres.",
+  "hi": "इस रिकॉर्डिंग में कोई बोली नहीं मिली। साफ़ रिकॉर्डिंग आज़माएँ, या सेटिंग में फ़ोन की स्पीच भाषा जाँचें।",
+  "it": "Nessun parlato trovato in questa registrazione. Prova con una più chiara o controlla la lingua vocale nelle Impostazioni.",
+  "ja": "この録音から話し声が見つかりませんでした。もっと聞き取りやすい録音を試すか、設定で音声認識の言語を確認してください。",
+  "pt": "Não foi encontrada fala nesta gravação. Experimente uma mais clara ou verifique o idioma de voz nas Definições.",
+  "zh": "这段录音中没有找到语音。请换一段更清晰的，或在设置中检查手机的语音语言。"
+ },
+ "Writing out the meeting…": {
+  "de": "Meeting wird aufgeschrieben…",
+  "es": "Transcribiendo la reunión…",
+  "fr": "Transcription de la réunion…",
+  "hi": "मीटिंग लिखी जा रही है…",
+  "it": "Trascrizione della riunione…",
+  "ja": "会議を書き起こしています…",
+  "pt": "A transcrever a reunião…",
+  "zh": "正在转写会议…"
+ },
+ "our meeting": {
+  "de": "unser Meeting",
+  "es": "nuestra reunión",
+  "fr": "notre réunion",
+  "hi": "हमारी मीटिंग",
+  "it": "la nostra riunione",
+  "ja": "本日の会議",
+  "pt": "a nossa reunião",
+  "zh": "我们的会议"
+ },
+ "Record the meeting here, or choose a recorded meeting, call or interview. Tenzy turns it into notes — on your phone.": {
+  "de": "Nimm das Meeting hier auf oder wähle ein aufgenommenes Meeting, Telefonat oder Interview. Tenzy macht Notizen daraus – auf deinem Handy.",
+  "es": "Graba la reunión aquí o elige una reunión, llamada o entrevista grabada. Tenzy la convierte en notas, en tu teléfono.",
+  "fr": "Enregistrez la réunion ici ou choisissez une réunion, un appel ou une interview enregistrés. Tenzy en fait des notes — sur votre téléphone.",
+  "hi": "मीटिंग यहीं रिकॉर्ड करें, या रिकॉर्ड की गई मीटिंग, कॉल या इंटरव्यू चुनें। Tenzy उसे नोट्स में बदलता है — आपके फ़ोन पर।",
+  "it": "Registra qui la riunione, o scegli una riunione, chiamata o intervista registrata. Tenzy la trasforma in appunti, sul tuo telefono.",
+  "ja": "ここで会議を録音するか、録音済みの会議・通話・インタビューを選んでください。Tenzyがスマホ上でメモにします。",
+  "pt": "Grave a reunião aqui ou escolha uma reunião, chamada ou entrevista gravada. O Tenzy transforma-a em notas — no seu telemóvel.",
+  "zh": "在这里录下会议，或选择已录好的会议、通话或访谈。Tenzy 在手机上把它变成笔记。"
+ },
+ "Works with M4A, MP3, WAV, OGG and the sound from a video.": {
+  "de": "Funktioniert mit M4A, MP3, WAV, OGG und dem Ton eines Videos.",
+  "es": "Funciona con M4A, MP3, WAV, OGG y el sonido de un vídeo.",
+  "fr": "Fonctionne avec M4A, MP3, WAV, OGG et le son d'une vidéo.",
+  "hi": "M4A, MP3, WAV, OGG और वीडियो की आवाज़ के साथ काम करता है।",
+  "it": "Funziona con M4A, MP3, WAV, OGG e l'audio di un video.",
+  "ja": "M4A、MP3、WAV、OGG、動画の音声に対応。",
+  "pt": "Funciona com M4A, MP3, WAV, OGG e o som de um vídeo.",
+  "zh": "支持 M4A、MP3、WAV、OGG 及视频中的声音。"
+ },
+ "Open Talk and take notes": {
+  "de": "„Sprechen und Notizen machen“ öffnen",
+  "es": "Abrir Habla y toma notas",
+  "fr": "Ouvrir Parler et prendre des notes",
+  "hi": "\"बोलें और नोट्स लें\" खोलें",
+  "it": "Apri Parla e prendi appunti",
+  "ja": "「話してメモ」を開く",
+  "pt": "Abrir Fale e tire notas",
+  "zh": "打开“边说边记”"
+ },
+ "Team call, 24 minutes": {
+  "de": "Teamcall, 24 Minuten",
+  "es": "Llamada de equipo, 24 minutos",
+  "fr": "Appel d'équipe, 24 minutes",
+  "hi": "टीम कॉल, 24 मिनट",
+  "it": "Chiamata di team, 24 minuti",
+  "ja": "チーム通話・24分",
+  "pt": "Chamada de equipa, 24 minutos",
+  "zh": "团队通话，24 分钟"
+ },
+ "5 points · 4 to-dos · email": {
+  "de": "5 Punkte · 4 To-dos · E-Mail",
+  "es": "5 puntos · 4 tareas · correo",
+  "fr": "5 points · 4 tâches · e-mail",
+  "hi": "5 बातें · 4 काम · ईमेल",
+  "it": "5 punti · 4 cose da fare · email",
+  "ja": "要点5つ · ToDo 4件 · メール",
+  "pt": "5 pontos · 4 tarefas · e-mail",
+  "zh": "5 个要点 · 4 个待办 · 邮件"
+ },
+ "Written by your phone's own AI.": {
+  "de": "Von der eigenen KI deines Handys geschrieben.",
+  "es": "Escrito por la IA de tu propio teléfono.",
+  "fr": "Rédigé par l'IA de votre téléphone.",
+  "hi": "आपके फ़ोन की अपनी AI ने लिखा।",
+  "it": "Scritto dall'IA del tuo telefono.",
+  "ja": "スマホ内蔵のAIが書きました。",
+  "pt": "Escrito pela IA do seu próprio telemóvel.",
+  "zh": "由你手机自带的 AI 撰写。"
+ },
+ "Picked from what was said, on your phone.": {
+  "de": "Aus dem Gesagten ausgewählt, auf deinem Handy.",
+  "es": "Elegido de lo que se dijo, en tu teléfono.",
+  "fr": "Tiré de ce qui a été dit, sur votre téléphone.",
+  "hi": "कही गई बातों में से चुना गया, आपके फ़ोन पर।",
+  "it": "Scelto da ciò che è stato detto, sul tuo telefono.",
+  "ja": "話された内容からスマホ上で抜き出しました。",
+  "pt": "Escolhido do que foi dito, no seu telemóvel.",
+  "zh": "从所说内容中挑选，在手机上完成。"
+ },
+ "Follow-up email": {
+  "de": "Folge-E-Mail",
+  "es": "Correo de seguimiento",
+  "fr": "E-mail de suivi",
+  "hi": "फ़ॉलो-अप ईमेल",
+  "it": "Email di follow-up",
+  "ja": "フォローアップメール",
+  "pt": "E-mail de acompanhamento",
+  "zh": "跟进邮件"
+ },
+ "Subject:": {
+  "de": "Betreff:",
+  "es": "Asunto:",
+  "fr": "Objet :",
+  "hi": "विषय:",
+  "it": "Oggetto:",
+  "ja": "件名：",
+  "pt": "Assunto:",
+  "zh": "主题："
+ },
+ "Open in email": {
+  "de": "In E-Mail öffnen",
+  "es": "Abrir en el correo",
+  "fr": "Ouvrir dans l'e-mail",
+  "hi": "ईमेल में खोलें",
+  "it": "Apri nell'email",
+  "ja": "メールで開く",
+  "pt": "Abrir no e-mail",
+  "zh": "在邮件中打开"
+ },
+ "Share all notes": {
+  "de": "Alle Notizen teilen",
+  "es": "Compartir todas las notas",
+  "fr": "Partager toutes les notes",
+  "hi": "सारे नोट्स शेयर करें",
+  "it": "Condividi tutte le note",
+  "ja": "すべてのメモを共有",
+  "pt": "Compartilhar todas as notas",
+  "zh": "分享全部笔记"
+ },
+ "Save notes as a file": {
+  "de": "Notizen als Datei speichern",
+  "es": "Guardar notas como archivo",
+  "fr": "Enregistrer les notes dans un fichier",
+  "hi": "नोट्स को फ़ाइल के रूप में सहेजें",
+  "it": "Salva gli appunti come file",
+  "ja": "メモをファイルとして保存",
+  "pt": "Guardar notas como ficheiro",
+  "zh": "将笔记存为文件"
+ },
+ "Transcribed on your phone; nothing is uploaded.": {
+  "de": "Auf deinem Telefon transkribiert; nichts wird hochgeladen.",
+  "es": "Transcrito en tu teléfono; no se sube nada.",
+  "fr": "Transcrit sur votre téléphone ; rien n'est envoyé.",
+  "hi": "आपके फ़ोन पर ट्रांसक्राइब हुआ; कुछ भी अपलोड नहीं होता।",
+  "it": "Trascritto sul telefono; non viene caricato nulla.",
+  "ja": "端末上で文字起こし。何もアップロードされません。",
+  "pt": "Transcrito no seu telefone; nada é enviado.",
+  "zh": "在手机上转写，不会上传任何内容。"
+ },
+ "Choose a different recording": {
+  "de": "Andere Aufnahme wählen",
+  "es": "Elegir otra grabación",
+  "fr": "Choisir un autre enregistrement",
+  "hi": "दूसरी रिकॉर्डिंग चुनें",
+  "it": "Scegli un'altra registrazione",
+  "ja": "別の録音を選ぶ",
+  "pt": "Escolher outra gravação",
+  "zh": "选择其他录音"
+ },
+ "Making your ringtone…": {
+  "de": "Dein Klingelton wird erstellt…",
+  "es": "Creando tu tono…",
+  "fr": "Création de votre sonnerie…",
+  "hi": "आपकी रिंगटोन बन रही है…",
+  "it": "Creazione della suoneria…",
+  "ja": "着信音を作成中…",
+  "pt": "A criar o seu toque…",
+  "zh": "正在制作你的铃声…"
+ },
+ "Ringtone ready — play it, then add it to your phone.": {
+  "de": "Klingelton fertig – spiel ihn ab und füge ihn deinem Handy hinzu.",
+  "es": "Tono listo: escúchalo y añádelo a tu teléfono.",
+  "fr": "Sonnerie prête — écoutez-la, puis ajoutez-la à votre téléphone.",
+  "hi": "रिंगटोन तैयार — इसे चलाएँ, फिर अपने फ़ोन में जोड़ें।",
+  "it": "Suoneria pronta: ascoltala, poi aggiungila al telefono.",
+  "ja": "着信音ができました。再生してから、スマホに追加しましょう。",
+  "pt": "Toque pronto — ouça-o e depois adicione-o ao telemóvel.",
+  "zh": "铃声已做好——先播放，再添加到手机。"
+ },
+ "Add to my notification sounds": {
+  "de": "Zu meinen Benachrichtigungstönen hinzufügen",
+  "es": "Añadir a mis sonidos de notificación",
+  "fr": "Ajouter à mes sons de notification",
+  "hi": "मेरी नोटिफ़िकेशन ध्वनियों में जोड़ें",
+  "it": "Aggiungi ai miei suoni di notifica",
+  "ja": "通知音に追加",
+  "pt": "Adicionar aos meus sons de notificação",
+  "zh": "添加到我的通知音"
+ },
+ "Add to my ringtones": {
+  "de": "Zu meinen Klingeltönen hinzufügen",
+  "es": "Añadir a mis tonos",
+  "fr": "Ajouter à mes sonneries",
+  "hi": "मेरी रिंगटोन में जोड़ें",
+  "it": "Aggiungi alle mie suonerie",
+  "ja": "着信音に追加",
+  "pt": "Adicionar aos meus toques",
+  "zh": "添加到我的铃声"
+ },
+ "Added. Now pick it in Sound settings.": {
+  "de": "Hinzugefügt. Wähle ihn jetzt in den Toneinstellungen.",
+  "es": "Añadido. Ahora elígelo en Ajustes de sonido.",
+  "fr": "Ajouté. Choisissez-le maintenant dans les paramètres de son.",
+  "hi": "जोड़ दिया। अब साउंड सेटिंग में इसे चुनें।",
+  "it": "Aggiunto. Ora sceglilo nelle Impostazioni audio.",
+  "ja": "追加しました。サウンド設定で選んでください。",
+  "pt": "Adicionado. Agora escolha-o nas definições de som.",
+  "zh": "已添加。现在去声音设置里选择它。"
+ },
+ "Couldn't add it here. Use Share to send it to Files instead.": {
+  "de": "Hinzufügen hier nicht möglich. Nutze „Teilen“, um es an Dateien zu senden.",
+  "es": "No se pudo añadir aquí. Usa Compartir para enviarlo a Archivos.",
+  "fr": "Impossible de l'ajouter ici. Utilisez Partager pour l'envoyer vers Fichiers.",
+  "hi": "यहाँ नहीं जोड़ सके। इसके बजाय शेयर से इसे फ़ाइलें में भेजें।",
+  "it": "Impossibile aggiungerlo qui. Usa Condividi per inviarlo a File.",
+  "ja": "ここに追加できませんでした。共有からファイルに送ってください。",
+  "pt": "Não foi possível adicionar aqui. Use Partilhar para o enviar para Ficheiros.",
+  "zh": "无法在这里添加。请用“分享”发送到“文件”。"
+ },
+ "Open Sound settings": {
+  "de": "Toneinstellungen öffnen",
+  "es": "Abrir Ajustes de sonido",
+  "fr": "Ouvrir les paramètres de son",
+  "hi": "साउंड सेटिंग खोलें",
+  "it": "Apri Impostazioni audio",
+  "ja": "サウンド設定を開く",
+  "pt": "Abrir definições de som",
+  "zh": "打开声音设置"
+ },
+ "To use it": {
+  "de": "So verwendest du ihn",
+  "es": "Para usarlo",
+  "fr": "Pour l'utiliser",
+  "hi": "इस्तेमाल करने के लिए",
+  "it": "Per usarla",
+  "ja": "使い方",
+  "pt": "Para o usar",
+  "zh": "使用方法"
+ },
+ "Tap Add to my ringtones.": {
+  "de": "Tippe auf „Zu meinen Klingeltönen hinzufügen“.",
+  "es": "Toca Añadir a mis tonos.",
+  "fr": "Touchez Ajouter à mes sonneries.",
+  "hi": "\"मेरी रिंगटोन में जोड़ें\" पर टैप करें।",
+  "it": "Tocca Aggiungi alle mie suonerie.",
+  "ja": "「着信音に追加」をタップします。",
+  "pt": "Toque em Adicionar aos meus toques.",
+  "zh": "点“添加到我的铃声”。"
+ },
+ "Tap Open Sound settings.": {
+  "de": "Tippe auf „Toneinstellungen öffnen“.",
+  "es": "Toca Abrir Ajustes de sonido.",
+  "fr": "Touchez Ouvrir les paramètres de son.",
+  "hi": "\"साउंड सेटिंग खोलें\" पर टैप करें।",
+  "it": "Tocca Apri Impostazioni audio.",
+  "ja": "「サウンド設定を開く」をタップします。",
+  "pt": "Toque em Abrir definições de som.",
+  "zh": "点“打开声音设置”。"
+ },
+ "Tap Default notification sound and pick it (it's under Tenzy or your own sounds).": {
+  "de": "Tippe auf „Standard-Benachrichtigungston“ und wähle ihn (unter Tenzy oder deinen eigenen Tönen).",
+  "es": "Toca Sonido de notificación predeterminado y elígelo (está en Tenzy o en tus sonidos).",
+  "fr": "Touchez Son de notification par défaut et choisissez-le (sous Tenzy ou vos propres sons).",
+  "hi": "\"डिफ़ॉल्ट नोटिफ़िकेशन साउंड\" पर टैप करें और इसे चुनें (यह Tenzy या आपकी अपनी ध्वनियों में है)।",
+  "it": "Tocca Suono di notifica predefinito e sceglilo (è sotto Tenzy o tra i tuoi suoni).",
+  "ja": "「デフォルトの通知音」をタップして選びます（Tenzyまたは自分のサウンドにあります）。",
+  "pt": "Toque em Som de notificação predefinido e escolha-o (está em Tenzy ou nos seus sons).",
+  "zh": "点“默认通知音”并选择它（在 Tenzy 或你自己的声音里）。"
+ },
+ "Tap Phone ringtone and pick it (it's under Tenzy or your own sounds).": {
+  "de": "Tippe auf „Klingelton“ und wähle ihn (unter Tenzy oder deinen eigenen Tönen).",
+  "es": "Toca Tono del teléfono y elígelo (está en Tenzy o en tus sonidos).",
+  "fr": "Touchez Sonnerie du téléphone et choisissez-la (sous Tenzy ou vos propres sons).",
+  "hi": "\"फ़ोन रिंगटोन\" पर टैप करें और इसे चुनें (यह Tenzy या आपकी अपनी ध्वनियों में है)।",
+  "it": "Tocca Suoneria del telefono e sceglila (è sotto Tenzy o tra i tuoi suoni).",
+  "ja": "「着信音」をタップして選びます（Tenzyまたは自分のサウンドにあります）。",
+  "pt": "Toque em Toque do telemóvel e escolha-o (está em Tenzy ou nos seus sons).",
+  "zh": "点“手机铃声”并选择它（在 Tenzy 或你自己的声音里）。"
+ },
+ "Choose a song, recording or video. Tenzy finds its best part for your ringtone.": {
+  "de": "Wähle einen Song, eine Aufnahme oder ein Video. Tenzy findet den besten Teil für deinen Klingelton.",
+  "es": "Elige una canción, grabación o vídeo. Tenzy encuentra su mejor parte para tu tono.",
+  "fr": "Choisissez une chanson, un enregistrement ou une vidéo. Tenzy trouve le meilleur passage pour votre sonnerie.",
+  "hi": "कोई गाना, रिकॉर्डिंग या वीडियो चुनें। Tenzy आपकी रिंगटोन के लिए उसका सबसे अच्छा हिस्सा ढूँढता है।",
+  "it": "Scegli una canzone, registrazione o video. Tenzy trova la parte migliore per la tua suoneria.",
+  "ja": "曲・録音・動画を選んでください。Tenzyが着信音にぴったりの部分を見つけます。",
+  "pt": "Escolha uma música, gravação ou vídeo. O Tenzy encontra a melhor parte para o seu toque.",
+  "zh": "选择歌曲、录音或视频。Tenzy 会为你的铃声找出最精彩的部分。"
+ },
+ "Songs from streaming apps are protected and can't be used — use a file you own, a voice memo or a video.": {
+  "de": "Songs aus Streaming-Apps sind geschützt und können nicht verwendet werden – nimm eine eigene Datei, ein Sprachmemo oder ein Video.",
+  "es": "Las canciones de apps de streaming están protegidas y no se pueden usar; usa un archivo tuyo, una nota de voz o un vídeo.",
+  "fr": "Les titres des apps de streaming sont protégés et inutilisables — utilisez un fichier à vous, un mémo vocal ou une vidéo.",
+  "hi": "स्ट्रीमिंग ऐप के गाने सुरक्षित होते हैं और इस्तेमाल नहीं हो सकते — अपनी फ़ाइल, वॉइस मेमो या वीडियो इस्तेमाल करें।",
+  "it": "Le canzoni delle app di streaming sono protette e non si possono usare: usa un tuo file, un memo vocale o un video.",
+  "ja": "ストリーミングアプリの曲は保護されていて使えません。自分のファイル、ボイスメモ、動画を使ってください。",
+  "pt": "As músicas de apps de streaming estão protegidas e não podem ser usadas — use um ficheiro seu, uma nota de voz ou um vídeo.",
+  "zh": "流媒体应用里的歌曲受保护，无法使用——请用你自己的文件、语音备忘录或视频。"
+ },
+ "Chorus picked for you": {
+  "de": "Refrain für dich ausgewählt",
+  "es": "Estribillo elegido para ti",
+  "fr": "Refrain choisi pour vous",
+  "hi": "आपके लिए कोरस चुना गया",
+  "it": "Ritornello scelto per te",
+  "ja": "サビを自動で選択",
+  "pt": "Refrão escolhido para si",
+  "zh": "已为你选好副歌"
+ },
+ "Song · 3:42": {
+  "de": "Song · 3:42",
+  "es": "Canción · 3:42",
+  "fr": "Chanson · 3:42",
+  "hi": "गाना · 3:42",
+  "it": "Canzone · 3:42",
+  "ja": "曲 · 3:42",
+  "pt": "Música · 3:42",
+  "zh": "歌曲 · 3:42"
+ },
+ "0:58 – 1:28 ringtone": {
+  "de": "0:58 – 1:28 Klingelton",
+  "es": "tono 0:58 – 1:28",
+  "fr": "sonnerie 0:58 – 1:28",
+  "hi": "0:58 – 1:28 रिंगटोन",
+  "it": "suoneria 0:58 – 1:28",
+  "ja": "0:58 – 1:28 の着信音",
+  "pt": "toque 0:58 – 1:28",
+  "zh": "0:58 – 1:28 铃声"
+ },
+ "Reading the clip…": {
+  "de": "Clip wird gelesen …",
+  "es": "Leyendo el clip…",
+  "fr": "Lecture du clip…",
+  "hi": "क्लिप पढ़ रहे हैं…",
+  "it": "Lettura della clip…",
+  "ja": "クリップを読み込み中…",
+  "pt": "Lendo o clipe…",
+  "zh": "正在读取片段…"
+ },
+ "Ringtone · up to 30 s": {
+  "de": "Klingelton · bis 30 s",
+  "es": "Tono de llamada · hasta 30 s",
+  "fr": "Sonnerie · 30 s max",
+  "hi": "रिंगटोन · 30 सेकंड तक",
+  "it": "Suoneria · fino a 30 s",
+  "ja": "着信音・最大30秒",
+  "pt": "Toque · até 30 s",
+  "zh": "来电铃声 · 最长 30 秒"
+ },
+ "Alert · up to 10 s": {
+  "de": "Hinweiston · bis 10 s",
+  "es": "Alerta · hasta 10 s",
+  "fr": "Alerte · jusqu'à 10 s",
+  "hi": "अलर्ट · 10 सेकंड तक",
+  "it": "Avviso · fino a 10 s",
+  "ja": "通知音 · 最大10秒",
+  "pt": "Alerta · até 10 s",
+  "zh": "提示音 · 最长 10 秒"
+ },
+ "Started on the song's best part — the loudest, fullest stretch. Drag the ends to move it.": {
+  "de": "Beginnt beim besten Teil des Songs – der lautesten, vollsten Stelle. Zieh an den Enden, um ihn zu verschieben.",
+  "es": "Empieza en la mejor parte de la canción: el tramo más fuerte y lleno. Arrastra los extremos para moverla.",
+  "fr": "Commence sur le meilleur passage — le plus fort et le plus plein. Faites glisser les bords pour le déplacer.",
+  "hi": "गाने के सबसे अच्छे हिस्से से शुरू — सबसे तेज़ और भरा हुआ। हिलाने के लिए किनारे खींचें।",
+  "it": "Inizia dalla parte migliore della canzone, il tratto più forte e pieno. Trascina le estremità per spostarla.",
+  "ja": "曲のいちばん盛り上がる部分から始めました。両端をドラッグして動かせます。",
+  "pt": "Começa na melhor parte da música — o trecho mais forte e cheio. Arraste as pontas para mover.",
+  "zh": "从歌曲最精彩、最饱满的一段开始。拖动两端可移动。"
+ },
+ "Ringtone:": {
+  "de": "Klingelton:",
+  "es": "Tono:",
+  "fr": "Sonnerie :",
+  "hi": "रिंगटोन:",
+  "it": "Suoneria:",
+  "ja": "着信音：",
+  "pt": "Toque:",
+  "zh": "铃声："
+ },
+ "Fade in and out": {
+  "de": "Ein- und ausblenden",
+  "es": "Entrada y salida suaves",
+  "fr": "Fondu au début et à la fin",
+  "hi": "धीरे शुरू और धीरे ख़त्म",
+  "it": "Dissolvenza in entrata e uscita",
+  "ja": "フェードイン・アウト",
+  "pt": "Entrada e saída suaves",
+  "zh": "淡入淡出"
+ },
+ "Starts softly and ends gently, like a real ringtone.": {
+  "de": "Beginnt leise und endet sanft, wie ein echter Klingelton.",
+  "es": "Empieza suave y termina con delicadeza, como un tono de verdad.",
+  "fr": "Commence doucement et finit en douceur, comme une vraie sonnerie.",
+  "hi": "धीरे शुरू होकर आराम से खत्म होती है, असली रिंगटोन की तरह।",
+  "it": "Inizia piano e finisce dolcemente, come una vera suoneria.",
+  "ja": "本物の着信音のように、やさしく始まりやさしく終わります。",
+  "pt": "Começa suave e acaba com delicadeza, como um toque a sério.",
+  "zh": "轻轻开始、柔和结束，像真正的铃声。"
+ },
+ "Hear this part": {
+  "de": "Diesen Teil anhören",
+  "es": "Escuchar esta parte",
+  "fr": "Écouter ce passage",
+  "hi": "यह हिस्सा सुनें",
+  "it": "Ascolta questa parte",
+  "ja": "この部分を聴く",
+  "pt": "Ouvir esta parte",
+  "zh": "试听这一段"
+ },
+ "Best part": {
+  "de": "Bester Teil",
+  "es": "Mejor parte",
+  "fr": "Meilleur passage",
+  "hi": "सबसे अच्छा हिस्सा",
+  "it": "Parte migliore",
+  "ja": "いちばん良い部分",
+  "pt": "Melhor parte",
+  "zh": "最佳片段"
+ },
+ "Make ringtone": {
+  "de": "Klingelton erstellen",
+  "es": "Crear tono",
+  "fr": "Créer la sonnerie",
+  "hi": "रिंगटोन बनाएं",
+  "it": "Crea suoneria",
+  "ja": "着信音を作る",
+  "pt": "Criar toque",
+  "zh": "制作铃声"
+ },
+ "Notification sound": {
+  "de": "Benachrichtigungston",
+  "es": "Sonido de notificación",
+  "fr": "Son de notification",
+  "hi": "नोटिफ़िकेशन साउंड",
+  "it": "Suono di notifica",
+  "ja": "通知音",
+  "pt": "Som de notificação",
+  "zh": "通知音"
+ },
+ "Alarm sound": {
+  "de": "Weckton",
+  "es": "Sonido de alarma",
+  "fr": "Son d'alarme",
+  "hi": "अलार्म साउंड",
+  "it": "Suono sveglia",
+  "ja": "アラーム音",
+  "pt": "Som de alarme",
+  "zh": "闹钟音"
+ },
+ "Meeting notes": {
+  "de": "Besprechungsnotizen",
+  "es": "Notas de reunión",
+  "fr": "Notes de réunion",
+  "hi": "मीटिंग नोट्स",
+  "it": "Note della riunione",
+  "ja": "会議メモ",
+  "pt": "Notas da reunião",
+  "zh": "会议记录"
+ },
+ "Recordings": {
+  "de": "Aufnahmen",
+  "es": "Grabaciones",
+  "fr": "Enregistrements",
+  "hi": "रिकॉर्डिंग",
+  "it": "Registrazioni",
+  "ja": "録音",
+  "pt": "Gravações",
+  "zh": "录音"
+ },
+ "Listening to what's said…": {
+  "de": "Hört, was gesagt wird…",
+  "es": "Escuchando lo que se dice…",
+  "fr": "Écoute de ce qui est dit…",
+  "hi": "कही गई बातें सुनी जा रही हैं…",
+  "it": "Ascolto di ciò che viene detto…",
+  "ja": "話している内容を聞いています…",
+  "pt": "A ouvir o que é dito…",
+  "zh": "正在听所说的内容…"
+ },
+ "That file is too big to name here. Shrink it first with Compress Audio.": {
+  "de": "Die Datei ist zu groß, um sie hier zu benennen. Verkleinere sie zuerst mit „Audio komprimieren“.",
+  "es": "Ese archivo es demasiado grande para nombrarlo aquí. Redúcelo primero con Comprimir audio.",
+  "fr": "Ce fichier est trop gros pour être nommé ici. Réduisez-le d'abord avec Compresser l'audio.",
+  "hi": "यह फ़ाइल यहाँ नाम देने के लिए बहुत बड़ी है। पहले ऑडियो कंप्रेस से छोटा करें।",
+  "it": "Il file è troppo grande per dargli un nome qui. Riducilo prima con Comprimi audio.",
+  "ja": "ファイルが大きすぎて名前を付けられません。先に「音声を圧縮」で小さくしてください。",
+  "pt": "Esse ficheiro é demasiado grande para nomear aqui. Reduza-o primeiro com Comprimir áudio.",
+  "zh": "文件太大，无法在此命名。请先用“压缩音频”缩小。"
+ },
+ "Reading the sound…": {
+  "de": "Ton wird gelesen …",
+  "es": "Leyendo el sonido…",
+  "fr": "Lecture du son…",
+  "hi": "आवाज़ पढ़ी जा रही है…",
+  "it": "Lettura del suono…",
+  "ja": "音声を読み込み中…",
+  "pt": "A ler o som…",
+  "zh": "正在读取音频…"
+ },
+ "Saving the name into the file…": {
+  "de": "Name wird in die Datei geschrieben…",
+  "es": "Guardando el nombre en el archivo…",
+  "fr": "Enregistrement du nom dans le fichier…",
+  "hi": "नाम फ़ाइल में सहेजा जा रहा है…",
+  "it": "Salvataggio del nome nel file…",
+  "ja": "名前をファイルに保存しています…",
+  "pt": "A guardar o nome no ficheiro…",
+  "zh": "正在把名称写入文件…"
+ },
+ "Saved into the file. Play it, then keep or share it.": {
+  "de": "In der Datei gespeichert. Spiel sie ab, dann behalten oder teilen.",
+  "es": "Guardado en el archivo. Escúchalo y luego guárdalo o compártelo.",
+  "fr": "Enregistré dans le fichier. Écoutez-le, puis gardez-le ou partagez-le.",
+  "hi": "फ़ाइल में सेव हो गया। सुनें, फिर रखें या शेयर करें।",
+  "it": "Salvato nel file. Ascoltalo, poi tienilo o condividilo.",
+  "ja": "ファイルに保存しました。再生してから保存・共有できます。",
+  "pt": "Guardado no ficheiro. Ouça-o e depois guarde ou partilhe.",
+  "zh": "已写入文件。先播放，再保存或分享。"
+ },
+ "Pick another file": {
+  "de": "Andere Datei wählen",
+  "es": "Elegir otro archivo",
+  "fr": "Choisir un autre fichier",
+  "hi": "दूसरी फ़ाइल चुनें",
+  "it": "Scegli un altro file",
+  "ja": "別のファイルを選ぶ",
+  "pt": "Escolher outro ficheiro",
+  "zh": "选择其他文件"
+ },
+ "Pick a song, voice note or recording. Tenzy listens to it, then fills in the name, artist and cover for you.": {
+  "de": "Wähle einen Song, eine Sprachnotiz oder Aufnahme. Tenzy hört zu und trägt Name, Künstler und Cover für dich ein.",
+  "es": "Elige una canción, nota de voz o grabación. Tenzy la escucha y rellena el nombre, artista y portada por ti.",
+  "fr": "Choisissez une chanson, un mémo vocal ou un enregistrement. Tenzy l’écoute et remplit le nom, l’artiste et la pochette pour vous.",
+  "hi": "कोई गाना, वॉइस नोट या रिकॉर्डिंग चुनें। Tenzy उसे सुनकर नाम, कलाकार और कवर खुद भर देता है।",
+  "it": "Scegli una canzone, una nota vocale o una registrazione. Tenzy la ascolta e compila nome, artista e copertina per te.",
+  "ja": "曲・ボイスメモ・録音を選んでください。Tenzyが聴いて、名前・アーティスト・カバーを入れます。",
+  "pt": "Escolha uma música, nota de voz ou gravação. O Tenzy ouve e preenche o nome, artista e capa por si.",
+  "zh": "选择一首歌、语音备忘或录音。Tenzy 会听一遍，然后帮你填好名称、艺人和封面。"
+ },
+ "Named from what's said in it, on your phone. Nothing is uploaded.": {
+  "de": "Benannt nach dem, was gesagt wird, auf deinem Handy. Nichts wird hochgeladen.",
+  "es": "Se nombra según lo que se dice, en tu teléfono. No se sube nada.",
+  "fr": "Nommé d'après ce qui y est dit, sur votre téléphone. Rien n'est envoyé.",
+  "hi": "उसमें कही गई बातों से नाम रखा जाता है, आपके फ़ोन पर। कुछ भी अपलोड नहीं होता।",
+  "it": "Il nome viene da ciò che si dice, sul tuo telefono. Non viene caricato nulla.",
+  "ja": "話の内容からスマホ上で名前を付けます。アップロードはしません。",
+  "pt": "Nomeado pelo que é dito, no seu telemóvel. Nada é enviado.",
+  "zh": "根据其中所说的内容在手机上命名，不会上传任何内容。"
+ },
+ "No name, no cover": {
+  "de": "Kein Name, kein Cover",
+  "es": "Sin nombre ni portada",
+  "fr": "Ni nom, ni pochette",
+  "hi": "न नाम, न कवर",
+  "it": "Nessun nome, nessuna copertina",
+  "ja": "名前もカバーもなし",
+  "pt": "Sem nome, sem capa",
+  "zh": "没有名称，没有封面"
+ },
+ "Plumber quote for kitchen sink": {
+  "de": "Klempner-Angebot für die Küchenspüle",
+  "es": "Presupuesto del fontanero para el fregadero",
+  "fr": "Devis du plombier pour l'évier",
+  "hi": "किचन सिंक के लिए प्लंबर का कोटेशन",
+  "it": "Preventivo idraulico per il lavello",
+  "ja": "キッチンシンクの水道屋の見積もり",
+  "pt": "Orçamento do canalizador para o lava-loiça",
+  "zh": "水管工的厨房水槽报价"
+ },
+ "Cover art": {
+  "de": "Cover",
+  "es": "Portada",
+  "fr": "Pochette",
+  "hi": "कवर आर्ट",
+  "it": "Copertina",
+  "ja": "カバーアート",
+  "pt": "Capa",
+  "zh": "封面"
+ },
+ "Named from what's said in it.": {
+  "de": "Benannt nach dem, was gesagt wird.",
+  "es": "Nombrado según lo que se dice.",
+  "fr": "Nommé d'après ce qui y est dit.",
+  "hi": "उसमें कही गई बातों से नाम रखा गया।",
+  "it": "Nome ricavato da ciò che si dice.",
+  "ja": "話の内容から名前を付けました。",
+  "pt": "Nomeado pelo que é dito.",
+  "zh": "根据其中所说内容命名。"
+ },
+ "It already had a name — kept, with a cover added.": {
+  "de": "Es hatte schon einen Namen – behalten, mit neuem Cover.",
+  "es": "Ya tenía nombre: se mantiene y se añade una portada.",
+  "fr": "Il avait déjà un nom — conservé, avec une pochette ajoutée.",
+  "hi": "इसका नाम पहले से था — वही रखा, कवर जोड़ा।",
+  "it": "Aveva già un nome: mantenuto, con copertina aggiunta.",
+  "ja": "すでに名前があったのでそのままにし、カバーを追加しました。",
+  "pt": "Já tinha nome — mantido, com capa adicionada.",
+  "zh": "它原本就有名称——已保留，并加上封面。"
+ },
+ "Nothing was said, so it's named from the day it was made.": {
+  "de": "Es wurde nichts gesagt, daher nach dem Aufnahmetag benannt.",
+  "es": "No se dijo nada, así que se nombra por el día en que se hizo.",
+  "fr": "Rien n'a été dit, il est donc nommé d'après le jour de sa création.",
+  "hi": "कुछ नहीं कहा गया, इसलिए बनने के दिन से नाम रखा गया।",
+  "it": "Non è stato detto nulla, quindi il nome viene dal giorno in cui è stato creato.",
+  "ja": "話し声がなかったので、作成日から名前を付けました。",
+  "pt": "Nada foi dito, por isso foi nomeado pelo dia em que foi feito.",
+  "zh": "没有说话内容，因此按录制日期命名。"
+ },
+ "New cover": {
+  "de": "Neues Cover",
+  "es": "Nueva portada",
+  "fr": "Nouvelle pochette",
+  "hi": "नया कवर",
+  "it": "Nuova copertina",
+  "ja": "新しいカバー",
+  "pt": "Nova capa",
+  "zh": "新封面"
+ },
+ "Cover from Photos": {
+  "de": "Cover aus Fotos",
+  "es": "Portada de Fotos",
+  "fr": "Pochette depuis Photos",
+  "hi": "Photos से कवर",
+  "it": "Copertina da Foto",
+  "ja": "写真からカバー",
+  "pt": "Capa das Fotos",
+  "zh": "从照片选封面"
+ },
+ "Artist": {
+  "de": "Künstler",
+  "es": "Artista",
+  "fr": "Artiste",
+  "hi": "कलाकार",
+  "it": "Artista",
+  "ja": "アーティスト",
+  "pt": "Artista",
+  "zh": "艺人"
+ },
+ "Album": {
+  "de": "Album",
+  "es": "Álbum",
+  "fr": "Album",
+  "hi": "एल्बम",
+  "it": "Album",
+  "ja": "アルバム",
+  "pt": "Álbum",
+  "zh": "专辑"
+ },
+ "Use this name and cover": {
+  "de": "Diesen Namen und dieses Cover nehmen",
+  "es": "Usar este nombre y portada",
+  "fr": "Utiliser ce nom et cette pochette",
+  "hi": "यह नाम और कवर लगाएँ",
+  "it": "Usa questo nome e copertina",
+  "ja": "この名前とカバーにする",
+  "pt": "Usar este nome e capa",
+  "zh": "使用此名称和封面"
+ },
+ "Cleaning up…": {
+  "de": "Wird gesäubert…",
+  "es": "Limpiando…",
+  "fr": "Nettoyage…",
+  "hi": "साफ़ किया जा रहा है…",
+  "it": "Pulizia in corso…",
+  "ja": "クリーンアップ中…",
+  "pt": "A limpar…",
+  "zh": "正在清理…"
+ },
+ "Background noise down": {
+  "de": "Hintergrundrauschen reduziert",
+  "es": "Ruido de fondo reducido",
+  "fr": "Bruit de fond réduit",
+  "hi": "बैकग्राउंड शोर कम",
+  "it": "Rumore di fondo ridotto",
+  "ja": "背景ノイズを低減",
+  "pt": "Ruído de fundo reduzido",
+  "zh": "背景噪音已降低"
+ },
+ "Rumble and": {
+  "de": "Rumpeln und",
+  "es": "Retumbo y",
+  "fr": "Grondement et",
+  "hi": "गड़गड़ाहट और",
+  "it": "Rimbombo e",
+  "ja": "ゴロゴロ音と",
+  "pt": "Ronco e",
+  "zh": "隆隆声和"
+ },
+ "hum cut": {
+  "de": "Brummen entfernt",
+  "es": "zumbido eliminados",
+  "fr": "bourdonnement coupés",
+  "hi": "भनभनाहट हटाई",
+  "it": "ronzio eliminati",
+  "ja": "ハム音を除去",
+  "pt": "zumbido cortados",
+  "zh": "嗡嗡声已去除"
+ },
+ "Rumble cut": {
+  "de": "Rumpeln entfernt",
+  "es": "Retumbo eliminado",
+  "fr": "Grondement coupé",
+  "hi": "गड़गड़ाहट हटाई",
+  "it": "Rimbombo eliminato",
+  "ja": "ゴロゴロ音を除去",
+  "pt": "Ronco cortado",
+  "zh": "隆隆声已去除"
+ },
+ "Cleaned up — play it below, then save or share.": {
+  "de": "Bereinigt – unten abspielen, dann sichern oder teilen.",
+  "es": "Limpio: reprodúcelo abajo y luego guárdalo o compártelo.",
+  "fr": "Nettoyé — écoutez-le ci-dessous, puis enregistrez ou partagez.",
+  "hi": "साफ़ हो गया — नीचे चलाएं, फिर सहेजें या शेयर करें।",
+  "it": "Pulito — ascoltalo qui sotto, poi salva o condividi.",
+  "ja": "クリーンアップ完了 — 下で再生して、保存または共有。",
+  "pt": "Limpo — ouça abaixo e depois salve ou compartilhe.",
+  "zh": "已清理——在下方播放，然后保存或分享。"
+ },
+ "Clean again": {
+  "de": "Erneut bereinigen",
+  "es": "Limpiar de nuevo",
+  "fr": "Nettoyer à nouveau",
+  "hi": "फिर से साफ़ करें",
+  "it": "Pulisci di nuovo",
+  "ja": "もう一度クリーンアップ",
+  "pt": "Limpar de novo",
+  "zh": "再次清理"
+ },
+ "Hear the original": {
+  "de": "Original anhören",
+  "es": "Escuchar el original",
+  "fr": "Écouter l'original",
+  "hi": "मूल सुनें",
+  "it": "Ascolta l'originale",
+  "ja": "元の音を聞く",
+  "pt": "Ouvir o original",
+  "zh": "听原声"
+ },
+ "Pick a recording or clip and Tenzy will cut the background noise, drop the rumble and hum, and bring the volume up to an even level.": {
+  "de": "Wähle eine Aufnahme oder einen Clip – Tenzy entfernt Hintergrundrauschen, Rumpeln und Brummen und gleicht die Lautstärke an.",
+  "es": "Elige una grabación o clip y Tenzy quitará el ruido de fondo, el retumbe y el zumbido, y nivelará el volumen.",
+  "fr": "Choisissez un enregistrement ou un clip : Tenzy retire le bruit de fond, le grondement et le ronflement, et égalise le volume.",
+  "hi": "रिकॉर्डिंग या क्लिप चुनें, Tenzy पीछे का शोर, गड़गड़ाहट और भनभनाहट हटाकर आवाज़ एक जैसी करेगा।",
+  "it": "Scegli una registrazione o clip: Tenzy toglie il rumore di fondo, rombo e ronzio, e uniforma il volume.",
+  "ja": "録音やクリップを選ぶと、Tenzyが背景ノイズ・低音ノイズ・ハムを除去し、音量をそろえます。",
+  "pt": "Escolha uma gravação ou clipe e o Tenzy tira o ruído de fundo, o ronco e o zumbido, e iguala o volume.",
+  "zh": "选择录音或片段，Tenzy 会去除背景噪音、低频轰鸣和嗡嗡声，并把音量调到均匀水平。"
+ },
+ "Best on a voice memo or a too-quiet clip. On-device tidy-up, not a studio denoiser.": {
+  "de": "Am besten für Sprachmemos oder zu leise Clips. Aufräumen auf dem Gerät, kein Studio-Entrauscher.",
+  "es": "Ideal para notas de voz o clips muy bajos. Limpieza en el dispositivo, no un reductor de ruido de estudio.",
+  "fr": "Idéal pour un mémo vocal ou un clip trop faible. Nettoyage sur l'appareil, pas un débruiteur de studio.",
+  "hi": "वॉइस मेमो या बहुत धीमी क्लिप के लिए सबसे अच्छा। फ़ोन पर ही सफ़ाई, स्टूडियो डीनॉइज़र नहीं।",
+  "it": "Ideale per un memo vocale o una clip troppo bassa. Pulizia sul dispositivo, non un denoiser da studio.",
+  "ja": "ボイスメモや小さすぎる音声に最適。端末内での簡易処理で、スタジオ用ノイズ除去ではありません。",
+  "pt": "Melhor para memos de voz ou clipes muito baixos. Limpeza no aparelho, não um redutor de ruído de estúdio.",
+  "zh": "最适合语音备忘录或声音太小的片段。在设备上整理，不是录音棚级降噪。"
+ },
+ "Voice memo with a fan on": {
+  "de": "Sprachmemo mit laufendem Ventilator",
+  "es": "Nota de voz con un ventilador encendido",
+  "fr": "Mémo vocal avec un ventilateur allumé",
+  "hi": "पंखा चलते हुए वॉइस मेमो",
+  "it": "Memo vocale con un ventilatore acceso",
+  "ja": "扇風機の音入りボイスメモ",
+  "pt": "Nota de voz com uma ventoinha ligada",
+  "zh": "开着风扇录的语音备忘录"
+ },
+ "Hiss · too quiet": {
+  "de": "Rauschen · zu leise",
+  "es": "Siseo · demasiado bajo",
+  "fr": "Souffle · trop faible",
+  "hi": "सरसराहट · बहुत धीमा",
+  "it": "Fruscio · troppo basso",
+  "ja": "ノイズ · 小さすぎる",
+  "pt": "Chiado · baixo demais",
+  "zh": "有嘶嘶声 · 太小声"
+ },
+ "Clear · even level": {
+  "de": "Klar · gleichmäßig",
+  "es": "Claro · nivel uniforme",
+  "fr": "Clair · niveau égal",
+  "hi": "साफ़ · एक-सी आवाज़",
+  "it": "Chiaro · livello uniforme",
+  "ja": "クリア · 均一な音量",
+  "pt": "Claro · nível uniforme",
+  "zh": "清晰 · 音量均匀"
+ },
+ "Reduce background noise": {
+  "de": "Hintergrundrauschen verringern",
+  "es": "Reducir el ruido de fondo",
+  "fr": "Réduire le bruit de fond",
+  "hi": "पीछे का शोर कम करें",
+  "it": "Riduci il rumore di fondo",
+  "ja": "背景ノイズを減らす",
+  "pt": "Reduzir ruído de fundo",
+  "zh": "降低背景噪音"
+ },
+ "Pushes down steady hiss between words.": {
+  "de": "Dämpft gleichmäßiges Rauschen zwischen den Wörtern.",
+  "es": "Reduce el siseo constante entre palabras.",
+  "fr": "Atténue le souffle continu entre les mots.",
+  "hi": "शब्दों के बीच की लगातार सरसराहट कम करता है।",
+  "it": "Attenua il fruscio costante tra le parole.",
+  "ja": "言葉の間の一定のヒスノイズを抑えます。",
+  "pt": "Reduz o chiado constante entre as palavras.",
+  "zh": "压低词语间持续的嘶嘶声。"
+ },
+ "Strength": {
+  "de": "Stärke",
+  "es": "Intensidad",
+  "fr": "Intensité",
+  "hi": "ताकत",
+  "it": "Intensità",
+  "ja": "強さ",
+  "pt": "Intensidade",
+  "zh": "强度"
+ },
+ "Gentle": {
+  "de": "Sanft",
+  "es": "Suave",
+  "fr": "Doux",
+  "hi": "हल्का",
+  "it": "Delicato",
+  "ja": "控えめ",
+  "pt": "Suave",
+  "zh": "轻柔"
+ },
+ "Gentle keeps it natural; strong cuts more but can sound clipped.": {
+  "de": "Sanft klingt natürlich; stark entfernt mehr, kann aber abgehackt klingen.",
+  "es": "Suave mantiene la naturalidad; fuerte quita más pero puede sonar recortado.",
+  "fr": "Doux reste naturel ; fort retire plus mais peut sembler haché.",
+  "hi": "हल्का स्वाभाविक रखता है; तेज़ ज़्यादा हटाता है पर आवाज़ कटी-कटी लग सकती है।",
+  "it": "Delicato resta naturale; forte toglie di più ma può suonare tagliato.",
+  "ja": "控えめは自然な仕上がり、強めはより除去しますが途切れて聞こえることがあります。",
+  "pt": "Suave mantém natural; forte corta mais, mas pode soar picotado.",
+  "zh": "轻柔保持自然；强力去除更多，但可能听起来断断续续。"
+ },
+ "Cut rumble & hum": {
+  "de": "Rumpeln & Brummen entfernen",
+  "es": "Quitar retumbe y zumbido",
+  "fr": "Supprimer grondement et ronflement",
+  "hi": "गड़गड़ाहट और भनभनाहट हटाएं",
+  "it": "Elimina rombo e ronzio",
+  "ja": "低音ノイズとハムを除去",
+  "pt": "Cortar ronco e zumbido",
+  "zh": "去除低频轰鸣和嗡嗡声"
+ },
+ "Removes low handling noise and mains hum.": {
+  "de": "Entfernt tiefe Griffgeräusche und Netzbrummen.",
+  "es": "Quita el ruido grave de manipulación y el zumbido eléctrico.",
+  "fr": "Retire les bruits de manipulation graves et le ronflement secteur.",
+  "hi": "हाथ लगने का भारी शोर और बिजली की भनभनाहट हटाता है।",
+  "it": "Rimuove i rumori bassi di manipolazione e il ronzio di rete.",
+  "ja": "持ったときの低いノイズや電源ハムを除去します。",
+  "pt": "Remove ruído grave de manuseio e zumbido elétrico.",
+  "zh": "去除低频的手持杂音和电源嗡嗡声。"
+ },
+ "Hum found at": {
+  "de": "Brummen gefunden bei",
+  "es": "Zumbido detectado en",
+  "fr": "Bourdonnement détecté à",
+  "hi": "भनभनाहट मिली:",
+  "it": "Ronzio trovato a",
+  "ja": "ハム音を検出:",
+  "pt": "Zumbido encontrado a",
+  "zh": "检测到嗡嗡声："
+ },
+ "Even out the volume": {
+  "de": "Lautstärke ausgleichen",
+  "es": "Igualar el volumen",
+  "fr": "Égaliser le volume",
+  "hi": "आवाज़ एक जैसी करें",
+  "it": "Uniforma il volume",
+  "ja": "音量をそろえる",
+  "pt": "Igualar o volume",
+  "zh": "均衡音量"
+ },
+ "Brings a too-quiet clip up to a consistent level.": {
+  "de": "Hebt einen zu leisen Clip auf ein gleichmäßiges Niveau.",
+  "es": "Sube un clip muy bajo a un nivel uniforme.",
+  "fr": "Remonte un clip trop faible à un niveau constant.",
+  "hi": "बहुत धीमी क्लिप को एक जैसे स्तर तक लाता है।",
+  "it": "Porta una clip troppo bassa a un livello costante.",
+  "ja": "小さすぎる音声を一定の音量にそろえます。",
+  "pt": "Leva um clipe muito baixo a um nível constante.",
+  "zh": "把声音太小的片段提升到稳定的音量。"
+ },
+ "Save as": {
+  "de": "Sichern als",
+  "es": "Guardar como",
+  "fr": "Enregistrer sous",
+  "hi": "इस रूप में सहेजें",
+  "it": "Salva come",
+  "ja": "保存形式",
+  "pt": "Salvar como",
+  "zh": "另存为"
+ },
+ "Clean it up": {
+  "de": "Aufräumen",
+  "es": "Limpiarlo",
+  "fr": "Nettoyer",
+  "hi": "साफ़ करें",
+  "it": "Pulisci",
+  "ja": "クリーンアップ",
+  "pt": "Limpar",
+  "zh": "清理"
+ },
+ "Hard cut": {
+  "de": "Harter Schnitt",
+  "es": "Corte seco",
+  "fr": "Coupe nette",
+  "hi": "सीधा कट",
+  "it": "Taglio netto",
+  "ja": "カットのみ",
+  "pt": "Corte seco",
+  "zh": "直接切"
+ },
+ "Soft fade": {
+  "de": "Sanft",
+  "es": "Fundido suave",
+  "fr": "Fondu doux",
+  "hi": "हल्का फ़ेड",
+  "it": "Dissolvenza dolce",
+  "ja": "ソフト",
+  "pt": "Fade suave",
+  "zh": "柔和淡入淡出"
+ },
+ "Slow fade": {
+  "de": "Langsam",
+  "es": "Fundido lento",
+  "fr": "Fondu lent",
+  "hi": "धीमा फ़ेड",
+  "it": "Dissolvenza lenta",
+  "ja": "ゆっくり",
+  "pt": "Fade lento",
+  "zh": "缓慢淡入淡出"
+ },
+ "at the start": {
+  "de": "am Anfang",
+  "es": "al inicio",
+  "fr": "au début",
+  "hi": "शुरुआत में",
+  "it": "all’inizio",
+  "ja": "始まり",
+  "pt": "no início",
+  "zh": "开头"
+ },
+ "at the end": {
+  "de": "am Ende",
+  "es": "al final",
+  "fr": "à la fin",
+  "hi": "अंत में",
+  "it": "alla fine",
+  "ja": "終わり",
+  "pt": "no fim",
+  "zh": "结尾"
+ },
+ "Skipped quiet:": {
+  "de": "Stille übersprungen:",
+  "es": "Silencio omitido:",
+  "fr": "Silence ignoré :",
+  "hi": "चुप्पी छोड़ी:",
+  "it": "Silenzio saltato:",
+  "ja": "無音をカット：",
+  "pt": "Silêncio ignorado:",
+  "zh": "已跳过静音："
+ },
+ "pause cut": {
+  "de": "Pause geschnitten",
+  "es": "pausa quitada",
+  "fr": "pause coupée",
+  "hi": "ठहराव कटा",
+  "it": "pausa tagliata",
+  "ja": "か所の間をカット",
+  "pt": "pausa cortada",
+  "zh": "处停顿已剪"
+ },
+ "pauses cut": {
+  "de": "Pausen geschnitten",
+  "es": "pausas quitadas",
+  "fr": "pauses coupées",
+  "hi": "ठहराव कटे",
+  "it": "pause tagliate",
+  "ja": "か所の間をカット",
+  "pt": "pausas cortadas",
+  "zh": "处停顿已剪"
+ },
+ "Making your clip…": {
+  "de": "Dein Clip wird erstellt…",
+  "es": "Creando tu clip…",
+  "fr": "Création de votre clip…",
+  "hi": "आपकी क्लिप बन रही है…",
+  "it": "Creazione della clip…",
+  "ja": "クリップを作成中…",
+  "pt": "A criar o seu clip…",
+  "zh": "正在制作你的片段…"
+ },
+ "Your clip is ready. Play it, then save or share.": {
+  "de": "Dein Clip ist fertig. Spiel ihn ab, dann speichern oder teilen.",
+  "es": "Tu clip está listo. Escúchalo y luego guárdalo o compártelo.",
+  "fr": "Votre clip est prêt. Écoutez-le, puis enregistrez ou partagez.",
+  "hi": "आपकी क्लिप तैयार है। सुनें, फिर सेव या शेयर करें।",
+  "it": "La tua clip è pronta. Ascoltala, poi salvala o condividila.",
+  "ja": "クリップができました。再生してから保存・共有できます。",
+  "pt": "O seu clipe está pronto. Ouça-o e depois guarde ou partilhe.",
+  "zh": "片段已就绪。先播放，再保存或分享。"
+ },
+ "Change something": {
+  "de": "Etwas ändern",
+  "es": "Cambiar algo",
+  "fr": "Modifier quelque chose",
+  "hi": "कुछ बदलें",
+  "it": "Cambia qualcosa",
+  "ja": "設定を変える",
+  "pt": "Mudar algo",
+  "zh": "修改一下"
+ },
+ "Pick a recording, song or video. Tenzy trims the quiet ends for you, finds the long pauses and evens out the volume.": {
+  "de": "Wähle eine Aufnahme, einen Song oder ein Video. Tenzy schneidet stille Enden weg, findet lange Pausen und gleicht die Lautstärke aus.",
+  "es": "Elige una grabación, canción o vídeo. Tenzy recorta los extremos en silencio, encuentra las pausas largas e iguala el volumen.",
+  "fr": "Choisissez un enregistrement, une chanson ou une vidéo. Tenzy coupe les silences au début et à la fin, trouve les longues pauses et égalise le volume.",
+  "hi": "कोई रिकॉर्डिंग, गाना या वीडियो चुनें। Tenzy शुरू और अंत की चुप्पी हटाता है, लंबे ठहराव ढूँढता है और आवाज़ बराबर करता है।",
+  "it": "Scegli una registrazione, una canzone o un video. Tenzy taglia i silenzi agli estremi, trova le pause lunghe e uniforma il volume.",
+  "ja": "録音・曲・動画を選んでください。Tenzyが前後の無音を切り、長い間を見つけ、音量をそろえます。",
+  "pt": "Escolha uma gravação, música ou vídeo. O Tenzy corta o silêncio nas pontas, encontra pausas longas e iguala o volume.",
+  "zh": "选择录音、歌曲或视频。Tenzy 会剪掉首尾的静音、找出长停顿并平衡音量。"
+ },
+ "Any length. Stays on your phone.": {
+  "de": "Beliebige Länge. Bleibt auf deinem Handy.",
+  "es": "Cualquier duración. Se queda en tu teléfono.",
+  "fr": "Toute durée. Reste sur votre téléphone.",
+  "hi": "कितनी भी लंबाई। आपके फ़ोन पर ही रहता है।",
+  "it": "Qualsiasi durata. Resta sul tuo telefono.",
+  "ja": "長さは自由。端末内で完結します。",
+  "pt": "Qualquer duração. Fica no seu telemóvel.",
+  "zh": "任意长度，全程在手机上完成。"
+ },
+ "Voice memo tidied": {
+  "de": "Sprachmemo aufgeräumt",
+  "es": "Nota de voz arreglada",
+  "fr": "Mémo vocal nettoyé",
+  "hi": "वॉइस मेमो साफ़ किया",
+  "it": "Memo vocale sistemato",
+  "ja": "ボイスメモを整理",
+  "pt": "Nota de voz arrumada",
+  "zh": "语音备忘录已整理"
+ },
+ "4:12 with long pauses": {
+  "de": "4:12 mit langen Pausen",
+  "es": "4:12 con pausas largas",
+  "fr": "4:12 avec de longues pauses",
+  "hi": "लंबे ठहराव के साथ 4:12",
+  "it": "4:12 con pause lunghe",
+  "ja": "長い間ありで 4:12",
+  "pt": "4:12 com pausas longas",
+  "zh": "4:12，有长停顿"
+ },
+ "3:05 · 9 pauses cut": {
+  "de": "3:05 · 9 Pausen entfernt",
+  "es": "3:05 · 9 pausas cortadas",
+  "fr": "3:05 · 9 pauses coupées",
+  "hi": "3:05 · 9 ठहराव हटाए",
+  "it": "3:05 · 9 pause tagliate",
+  "ja": "3:05 · 9か所の間をカット",
+  "pt": "3:05 · 9 pausas cortadas",
+  "zh": "3:05 · 删去 9 处停顿"
+ },
+ "Play the part you're keeping": {
+  "de": "Den behaltenen Teil abspielen",
+  "es": "Reproducir la parte que conservas",
+  "fr": "Écouter la partie gardée",
+  "hi": "रखा गया हिस्सा चलाएँ",
+  "it": "Riproduci la parte che tieni",
+  "ja": "残す部分を再生",
+  "pt": "Ouvir a parte que fica",
+  "zh": "播放保留的部分"
+ },
+ "New length": {
+  "de": "Neue Länge",
+  "es": "Nueva duración",
+  "fr": "Nouvelle durée",
+  "hi": "नई लंबाई",
+  "it": "Nuova durata",
+  "ja": "新しい長さ",
+  "pt": "Nova duração",
+  "zh": "新时长"
+ },
+ "Cut long pauses": {
+  "de": "Lange Pausen schneiden",
+  "es": "Quitar pausas largas",
+  "fr": "Couper les longues pauses",
+  "hi": "लंबे ठहराव काटें",
+  "it": "Taglia le pause lunghe",
+  "ja": "長い間をカット",
+  "pt": "Cortar pausas longas",
+  "zh": "剪掉长停顿"
+ },
+ "No long pauses in this part.": {
+  "de": "Keine langen Pausen in diesem Teil.",
+  "es": "No hay pausas largas en esta parte.",
+  "fr": "Aucune longue pause dans cette partie.",
+  "hi": "इस हिस्से में कोई लंबा ठहराव नहीं।",
+  "it": "Nessuna pausa lunga in questa parte.",
+  "ja": "この範囲に長い間はありません。",
+  "pt": "Não há pausas longas nesta parte.",
+  "zh": "这部分没有长停顿。"
+ },
+ "A short breath is kept.": {
+  "de": "Eine kurze Atempause bleibt.",
+  "es": "Se deja una breve pausa.",
+  "fr": "Une courte respiration est conservée.",
+  "hi": "एक छोटा ठहराव रखा जाता है।",
+  "it": "Resta una breve pausa.",
+  "ja": "短い間は残します。",
+  "pt": "Fica uma pequena pausa.",
+  "zh": "会保留短暂的停顿。"
+ },
+ "Already at a clear, steady level.": {
+  "de": "Schon klar und gleichmäßig.",
+  "es": "Ya tiene un nivel claro y estable.",
+  "fr": "Déjà à un niveau clair et régulier.",
+  "hi": "आवाज़ पहले से साफ़ और बराबर है।",
+  "it": "Già a un livello chiaro e stabile.",
+  "ja": "すでに聞きやすい音量です。",
+  "pt": "Já está num nível claro e estável.",
+  "zh": "音量已清晰稳定。"
+ },
+ "Makes it": {
+  "de": "Macht es",
+  "es": "Lo hace",
+  "fr": "Le rend",
+  "hi": "इसे बनाता है",
+  "it": "Lo rende",
+  "ja": "音量を",
+  "pt": "Torna-o",
+  "zh": "提升"
+ },
+ "louder, with peaks kept soft.": {
+  "de": "lauter, Spitzen bleiben weich.",
+  "es": "más alto, con los picos suavizados.",
+  "fr": "plus fort, avec des pics adoucis.",
+  "hi": "तेज़, और ऊँची आवाज़ें नरम रहती हैं।",
+  "it": "più forte, con i picchi ammorbiditi.",
+  "ja": "大きくし、ピークは柔らかく抑えます。",
+  "pt": "mais alto, com os picos suavizados.",
+  "zh": "更响亮，峰值保持柔和。"
+ },
+ "Brings it down": {
+  "de": "Senkt es um",
+  "es": "Lo baja",
+  "fr": "Le baisse de",
+  "hi": "इसे कम करता है",
+  "it": "Lo abbassa di",
+  "ja": "下げます",
+  "pt": "Baixa",
+  "zh": "降低"
+ },
+ "so it isn't harsh.": {
+  "de": "damit es nicht schrill klingt.",
+  "es": "para que no suene áspero.",
+  "fr": "pour qu’il ne soit pas agressif.",
+  "hi": "ताकि यह कर्कश न लगे।",
+  "it": "così non è aspro.",
+  "ja": "耳障りにならないようにします。",
+  "pt": "para não soar áspero.",
+  "zh": "避免刺耳。"
+ },
+ "Start and end": {
+  "de": "Anfang und Ende",
+  "es": "Inicio y final",
+  "fr": "Début et fin",
+  "hi": "शुरुआत और अंत",
+  "it": "Inizio e fine",
+  "ja": "始まりと終わり",
+  "pt": "Início e fim",
+  "zh": "开头和结尾"
+ },
+ "Small, plays everywhere.": {
+  "de": "Klein, läuft überall.",
+  "es": "Pequeño, se reproduce en todas partes.",
+  "fr": "Léger, lisible partout.",
+  "hi": "छोटी फ़ाइल, हर जगह चलती है।",
+  "it": "Leggero, si riproduce ovunque.",
+  "ja": "小さく、どこでも再生できます。",
+  "pt": "Pequeno, toca em todo o lado.",
+  "zh": "体积小，到处都能播放。"
+ },
+ "Full quality, larger file.": {
+  "de": "Volle Qualität, größere Datei.",
+  "es": "Calidad completa, archivo más grande.",
+  "fr": "Qualité maximale, fichier plus lourd.",
+  "hi": "पूरी गुणवत्ता, बड़ी फ़ाइल।",
+  "it": "Qualità piena, file più grande.",
+  "ja": "最高音質、ファイルは大きめ。",
+  "pt": "Qualidade total, ficheiro maior.",
+  "zh": "原始音质，文件较大。"
+ },
+ "Make the clip": {
+  "de": "Clip erstellen",
+  "es": "Crear el clip",
+  "fr": "Créer le clip",
+  "hi": "क्लिप बनाएँ",
+  "it": "Crea la clip",
+  "ja": "クリップを作る",
+  "pt": "Criar o clipe",
+  "zh": "生成片段"
+ },
+ "Converting to": {
+  "de": "Umwandeln in",
+  "es": "Convirtiendo a",
+  "fr": "Conversion en",
+  "hi": "में बदला जा रहा है:",
+  "it": "Conversione in",
+  "ja": "変換先:",
+  "pt": "A converter para",
+  "zh": "正在转换为"
+ },
+ "Converting": {
+  "de": "Umwandeln",
+  "es": "Convirtiendo",
+  "fr": "Conversion",
+  "hi": "बदल रहे हैं",
+  "it": "Conversione",
+  "ja": "変換中",
+  "pt": "Convertendo",
+  "zh": "正在转换"
+ },
+ "couldn't be read": {
+  "de": "nicht lesbar",
+  "es": "no se pudieron leer",
+  "fr": "illisibles",
+  "hi": "पढ़ी नहीं जा सकीं",
+  "it": "non leggibili",
+  "ja": "読み込めず",
+  "pt": "não puderam ser lidos",
+  "zh": "无法读取"
+ },
+ "There's no sound in this recording — it was made with the sound off, so this file is silent.": {
+  "de": "In dieser Aufnahme ist kein Ton – sie wurde ohne Ton gemacht, daher ist die Datei stumm.",
+  "es": "Esta grabación no tiene sonido: se hizo sin audio, así que el archivo está en silencio.",
+  "fr": "Cet enregistrement n'a pas de son — il a été fait sans le son, ce fichier est donc muet.",
+  "hi": "इस रिकॉर्डिंग में कोई आवाज़ नहीं है — इसे आवाज़ बंद करके बनाया गया था, इसलिए यह फ़ाइल चुप है।",
+  "it": "Questa registrazione non ha audio: è stata fatta senza suono, quindi il file è muto.",
+  "ja": "この録画には音が入っていません（音声オフで撮影）。このファイルは無音です。",
+  "pt": "Esta gravação não tem som — foi feita sem áudio, então o arquivo está mudo.",
+  "zh": "这段录制没有声音——录制时关闭了声音，所以这个文件是无声的。"
+ },
+ "Converted — play it below, then save or share.": {
+  "de": "Umgewandelt – unten anhören, dann sichern oder teilen.",
+  "es": "Convertido: escúchalo abajo y luego guárdalo o compártelo.",
+  "fr": "Converti – écoutez-le ci-dessous, puis enregistrez ou partagez.",
+  "hi": "कन्वर्ट हो गया — नीचे चलाएँ, फिर सेव या शेयर करें।",
+  "it": "Convertito: ascoltalo qui sotto, poi salva o condividi.",
+  "ja": "変換完了 — 下で再生してから保存・共有。",
+  "pt": "Convertido — ouça abaixo e depois salve ou compartilhe.",
+  "zh": "转换完成——在下方播放，再保存或分享。"
+ },
+ "Convert another": {
+  "de": "Weitere umwandeln",
+  "es": "Convertir otro",
+  "fr": "Convertir un autre",
+  "hi": "दूसरी बदलें",
+  "it": "Converti un altro",
+  "ja": "別のファイルを変換",
+  "pt": "Converter outro",
+  "zh": "再转换一个"
+ },
+ "Choose a recording, song or video — or several — and change its format.": {
+  "de": "Wähle eine Aufnahme, einen Song oder ein Video – oder mehrere – und ändere das Format.",
+  "es": "Elige una grabación, canción o vídeo (o varios) y cambia su formato.",
+  "fr": "Choisissez un enregistrement, une chanson ou une vidéo — ou plusieurs — et changez le format.",
+  "hi": "कोई रिकॉर्डिंग, गाना या वीडियो — या कई — चुनें और उसका फ़ॉर्मेट बदलें।",
+  "it": "Scegli una registrazione, canzone o video, o più di uno, e cambia il formato.",
+  "ja": "録音・曲・動画を1つまたは複数選んで、形式を変えます。",
+  "pt": "Escolha uma gravação, música ou vídeo — ou vários — e mude o formato.",
+  "zh": "选择一个或多个录音、歌曲或视频，改变其格式。"
+ },
+ "Works with M4A, MP3, WAV, OGG, FLAC and the sound from a video.": {
+  "de": "Funktioniert mit M4A, MP3, WAV, OGG, FLAC und dem Ton eines Videos.",
+  "es": "Funciona con M4A, MP3, WAV, OGG, FLAC y el sonido de un vídeo.",
+  "fr": "Fonctionne avec M4A, MP3, WAV, OGG, FLAC et le son d'une vidéo.",
+  "hi": "M4A, MP3, WAV, OGG, FLAC और वीडियो की आवाज़ के साथ काम करता है।",
+  "it": "Funziona con M4A, MP3, WAV, OGG, FLAC e l'audio di un video.",
+  "ja": "M4A、MP3、WAV、OGG、FLAC、動画の音声に対応。",
+  "pt": "Funciona com M4A, MP3, WAV, OGG, FLAC e o som de um vídeo.",
+  "zh": "支持 M4A、MP3、WAV、OGG、FLAC 及视频中的声音。"
+ },
+ "Voice memo for email": {
+  "de": "Sprachmemo für E-Mail",
+  "es": "Nota de voz para correo",
+  "fr": "Mémo vocal pour e-mail",
+  "hi": "ईमेल के लिए वॉइस मेमो",
+  "it": "Memo vocale per email",
+  "ja": "メール用ボイスメモ",
+  "pt": "Nota de voz para e-mail",
+  "zh": "用于邮件的语音备忘录"
+ },
+ "What's it for?": {
+  "de": "Wofür ist es?",
+  "es": "¿Para qué es?",
+  "fr": "C'est pour quoi ?",
+  "hi": "यह किसलिए है?",
+  "it": "A cosa serve?",
+  "ja": "何に使いますか？",
+  "pt": "Para que é?",
+  "zh": "用来做什么？"
+ },
+ "Convert to": {
+  "de": "Umwandeln in",
+  "es": "Convertir a",
+  "fr": "Convertir en",
+  "hi": "इसमें बदलें",
+  "it": "Converti in",
+  "ja": "変換先",
+  "pt": "Converter para",
+  "zh": "转换为"
+ },
+ "Android can read MP3 but can't create one — convert to M4A, which is smaller and plays everywhere.": {
+  "de": "Android kann MP3 lesen, aber nicht erstellen – wandle in M4A um, das ist kleiner und läuft überall.",
+  "es": "Android puede leer MP3 pero no crearlos; convierte a M4A, que es más pequeño y se reproduce en todas partes.",
+  "fr": "Android sait lire le MP3 mais pas en créer — convertissez en M4A, plus petit et lisible partout.",
+  "hi": "Android MP3 पढ़ सकता है पर बना नहीं सकता — M4A में बदलें, जो छोटा है और हर जगह चलता है।",
+  "it": "Android può leggere gli MP3 ma non crearli: converti in M4A, più piccolo e riproducibile ovunque.",
+  "ja": "AndroidはMP3を読めますが作れません。小さくてどこでも再生できるM4Aに変換しましょう。",
+  "pt": "O Android lê MP3 mas não os cria — converta para M4A, que é mais pequeno e toca em todo o lado.",
+  "zh": "Android 能读 MP3 但无法生成——请转换为 M4A，体积更小且到处都能播放。"
+ },
+ "Convert all to": {
+  "de": "Alle umwandeln in",
+  "es": "Convertir todo a",
+  "fr": "Tout convertir en",
+  "hi": "सबको बदलें:",
+  "it": "Converti tutto in",
+  "ja": "すべて変換：",
+  "pt": "Converter tudo para",
+  "zh": "全部转换为"
+ },
+ "Edit recordings, ringtones, voices, sounds to sleep to": {
+  "de": "Aufnahmen, Klingeltöne, Stimmen, Schlafgeräusche",
+  "es": "Grabaciones, tonos, voces y sonidos para dormir",
+  "fr": "Enregistrements, sonneries, voix, sons pour dormir",
+  "hi": "रिकॉर्डिंग, रिंगटोन, आवाज़ें, सोने की ध्वनियाँ",
+  "it": "Registrazioni, suonerie, voci, suoni per dormire",
+  "ja": "録音編集、着信音、声、睡眠用サウンド",
+  "pt": "Gravações, toques, vozes, sons para dormir",
+  "zh": "录音编辑、铃声、变声、助眠声音"
+ },
+ "Join or speed up": {
+  "de": "Verbinden oder beschleunigen",
+  "es": "Unir o acelerar",
+  "fr": "Joindre ou accélérer",
+  "hi": "जोड़ें या तेज़ करें",
+  "it": "Unisci o velocizza",
+  "ja": "結合・速度変更",
+  "pt": "Juntar ou acelerar",
+  "zh": "合并或变速"
+ },
+ "Shrink a recording": {
+  "de": "Aufnahme verkleinern",
+  "es": "Reducir una grabación",
+  "fr": "Réduire un enregistrement",
+  "hi": "रिकॉर्डिंग छोटी करें",
+  "it": "Riduci una registrazione",
+  "ja": "録音を小さく",
+  "pt": "Diminuir uma gravação",
+  "zh": "压缩录音"
+ },
+ "Change audio format": {
+  "de": "Audioformat ändern",
+  "es": "Cambiar formato de audio",
+  "fr": "Changer le format audio",
+  "hi": "ऑडियो फ़ॉर्मेट बदलें",
+  "it": "Cambia formato audio",
+  "ja": "音声形式を変える",
+  "pt": "Mudar formato de áudio",
+  "zh": "转换音频格式"
+ },
+ "Name a recording": {
+  "de": "Aufnahme benennen",
+  "es": "Nombrar una grabación",
+  "fr": "Nommer un enregistrement",
+  "hi": "रिकॉर्डिंग का नाम रखें",
+  "it": "Dai un nome a una registrazione",
+  "ja": "録音に名前を付ける",
+  "pt": "Dar nome a uma gravação",
+  "zh": "为录音命名"
+ },
+ "Change your voice": {
+  "de": "Stimme verändern",
+  "es": "Cambiar tu voz",
+  "fr": "Changer de voix",
+  "hi": "आवाज़ बदलें",
+  "it": "Cambia la tua voce",
+  "ja": "声を変える",
+  "pt": "Mudar sua voz",
+  "zh": "变声"
+ },
+ "Edit a recording": {
+  "de": "Aufnahme bearbeiten",
+  "es": "Editar una grabación",
+  "fr": "Modifier un enregistrement",
+  "hi": "रिकॉर्डिंग एडिट करें",
+  "it": "Modifica una registrazione",
+  "ja": "録音を編集",
+  "pt": "Editar gravação",
+  "zh": "编辑录音"
+ },
+ "Notes from speech": {
+  "de": "Notizen aus Sprache",
+  "es": "Notas de voz",
+  "fr": "Notes vocales",
+  "hi": "बोलकर नोट्स",
+  "it": "Note dalla voce",
+  "ja": "音声からメモ",
+  "pt": "Notas por voz",
+  "zh": "语音转笔记"
+ },
+ "After a car accident": {
+  "de": "Nach einem Autounfall",
+  "es": "Tras un accidente de coche",
+  "fr": "Après un accident de voiture",
+  "hi": "कार दुर्घटना के बाद",
+  "it": "Dopo un incidente d'auto",
+  "ja": "交通事故のあと",
+  "pt": "Depois de um acidente de carro",
+  "zh": "车祸之后"
+ },
+ "Or open it in a sound tool": {
+  "de": "Oder in einem Audio-Tool öffnen",
+  "es": "O ábrelo en una herramienta de sonido",
+  "fr": "Ou ouvrez-le dans un outil audio",
+  "hi": "या इसे किसी साउंड टूल में खोलें",
+  "it": "Oppure aprilo in uno strumento audio",
+  "ja": "またはサウンドツールで開く",
+  "pt": "Ou abra-o numa ferramenta de som",
+  "zh": "或在声音工具中打开"
+ },
+ "Speak and watch the words appear, with a summary at the end.": {
+  "de": "Sprich und sieh die Wörter erscheinen – mit Zusammenfassung am Ende.",
+  "es": "Habla y mira cómo aparecen las palabras, con un resumen al final.",
+  "fr": "Parlez et regardez les mots apparaître, avec un résumé à la fin.",
+  "hi": "बोलें और शब्द दिखते देखें, आखिर में सारांश के साथ।",
+  "it": "Parla e guarda apparire le parole, con un riassunto alla fine.",
+  "ja": "話すと文字が表示され、最後に要約が付きます。",
+  "pt": "Fale e veja as palavras aparecerem, com um resumo no fim.",
+  "zh": "边说边看文字出现，结束时附上摘要。"
+ },
+ "Notes kept on your phone": {
+  "de": "Notizen bleiben auf deinem Handy",
+  "es": "Notas guardadas en tu teléfono",
+  "fr": "Notes gardées sur votre téléphone",
+  "hi": "नोट्स आपके फ़ोन पर रहते हैं",
+  "it": "Appunti salvati sul telefono",
+  "ja": "メモはスマホに保存",
+  "pt": "Notas guardadas no telemóvel",
+  "zh": "笔记保存在你的手机上"
+ },
+ "Summary, to-dos and an email": {
+  "de": "Zusammenfassung, To-dos und eine E-Mail",
+  "es": "Resumen, tareas y un correo",
+  "fr": "Résumé, tâches et un e-mail",
+  "hi": "सारांश, काम और एक ईमेल",
+  "it": "Riassunto, cose da fare e un'email",
+  "ja": "要約、ToDo、メール",
+  "pt": "Resumo, tarefas e um e-mail",
+  "zh": "摘要、待办和一封邮件"
+ },
+ "A clean M4A or WAV, heard first": {
+  "de": "Ein sauberes M4A oder WAV, vorher angehört",
+  "es": "Un M4A o WAV limpio, escuchado antes",
+  "fr": "Un M4A ou WAV propre, écouté d'abord",
+  "hi": "साफ़ M4A या WAV, पहले सुनकर",
+  "it": "Un M4A o WAV pulito, ascoltato prima",
+  "ja": "きれいなM4AかWAV、先に試聴",
+  "pt": "Um M4A ou WAV limpo, ouvido primeiro",
+  "zh": "干净的 M4A 或 WAV，先试听"
+ },
+ "A ringtone in your sound settings": {
+  "de": "Ein Klingelton in deinen Toneinstellungen",
+  "es": "Un tono en tus ajustes de sonido",
+  "fr": "Une sonnerie dans vos paramètres de son",
+  "hi": "आपकी साउंड सेटिंग में एक रिंगटोन",
+  "it": "Una suoneria nelle impostazioni audio",
+  "ja": "サウンド設定に着信音",
+  "pt": "Um toque nas definições de som",
+  "zh": "声音设置里的铃声"
+ },
+ "Join recordings into one, or play them faster or slower.": {
+  "de": "Aufnahmen zu einer verbinden oder schneller oder langsamer abspielen.",
+  "es": "Une grabaciones en una, o reprodúcelas más rápido o más lento.",
+  "fr": "Joignez des enregistrements en un seul, ou écoutez-les plus vite ou plus lentement.",
+  "hi": "रिकॉर्डिंग को एक में जोड़ें, या तेज़ या धीमा चलाएँ।",
+  "it": "Unisci registrazioni in una, o riproducile più veloci o più lente.",
+  "ja": "録音を1つにまとめたり、速く・遅く再生したり。",
+  "pt": "Junte gravações numa só, ou ouça-as mais rápido ou mais devagar.",
+  "zh": "把录音合成一个，或加快、放慢播放。"
+ },
+ "One file, heard before saving": {
+  "de": "Eine Datei, vor dem Speichern angehört",
+  "es": "Un archivo, escuchado antes de guardar",
+  "fr": "Un fichier, écouté avant d'enregistrer",
+  "hi": "एक फ़ाइल, सहेजने से पहले सुनी",
+  "it": "Un file, ascoltato prima di salvare",
+  "ja": "保存前に試聴できる1つのファイル",
+  "pt": "Um ficheiro, ouvido antes de guardar",
+  "zh": "一个文件，保存前可试听"
+ },
+ "Clearer, before and after": {
+  "de": "Klarer, vorher und nachher",
+  "es": "Más claro, antes y después",
+  "fr": "Plus clair, avant et après",
+  "hi": "और साफ़, पहले और बाद में",
+  "it": "Più chiaro, prima e dopo",
+  "ja": "よりクリアに、ビフォー・アフター付き",
+  "pt": "Mais claro, antes e depois",
+  "zh": "更清晰，前后可对比"
+ },
+ "Voice memo": {
+  "de": "Sprachmemo",
+  "es": "Nota de voz",
+  "fr": "Mémo vocal",
+  "hi": "वॉइस मेमो",
+  "it": "Memo vocale",
+  "ja": "ボイスメモ",
+  "pt": "Nota de voz",
+  "zh": "语音备忘录"
+ },
+ "Walkie": {
+  "de": "Funkgerät",
+  "es": "Walkie",
+  "fr": "Talkie",
+  "hi": "वॉकी",
+  "it": "Walkie",
+  "ja": "トランシーバー",
+  "pt": "Walkie",
+  "zh": "对讲机"
+ },
+ "Cave": {
+  "de": "Höhle",
+  "es": "Cueva",
+  "fr": "Grotte",
+  "hi": "गुफा",
+  "it": "Grotta",
+  "ja": "洞窟",
+  "pt": "Gruta",
+  "zh": "山洞"
+ },
+ "Auto-tune": {
+  "de": "Auto-Tune",
+  "es": "Auto-tune",
+  "fr": "Auto-tune",
+  "hi": "ऑटो-ट्यून",
+  "it": "Auto-tune",
+  "ja": "オートチューン",
+  "pt": "Auto-tune",
+  "zh": "自动修音"
+ },
+ "Announcer": {
+  "de": "Sprecher",
+  "es": "Locutor",
+  "fr": "Annonceur",
+  "hi": "उद्घोषक",
+  "it": "Annunciatore",
+  "ja": "アナウンサー",
+  "pt": "Locutor",
+  "zh": "播音员"
+ },
+ "Radio": {
+  "de": "Radio",
+  "es": "Radio",
+  "fr": "Radio",
+  "hi": "रेडियो",
+  "it": "Radio",
+  "ja": "ラジオ",
+  "pt": "Rádio",
+  "zh": "收音机"
+ },
  "Tax and tip shared fairly": {
   "de": "Steuer und Trinkgeld fair geteilt",
   "es": "Impuestos y propina repartidos de forma justa",

@@ -146,7 +146,7 @@ struct DayDiaryView: View {
         }
         .frame(maxWidth: .infinity)
         .cardStyle(padding: HandySpacing.s16)
-        .accessibilityIdentifier("day-finished")
+        // No identifier on the card itself: on a container it replaces the button's own id inside it.
         .transition(.opacity.combined(with: .scale(scale: 0.96)))
     }
 

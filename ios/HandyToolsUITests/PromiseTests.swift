@@ -570,8 +570,8 @@ final class PromiseTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Saved — a hard day"].waitForExistence(timeout: 5), "Oops didn't switch it to a hard day")
         app.buttons["day-done"].tap()
         // Finished: one done card, and the day isn't asked again (Manan, 13 Dec).
-        XCTAssertTrue(app.otherElements["day-finished"].waitForExistence(timeout: 5) || app.buttons["day-add-message"].waitForExistence(timeout: 5),
-                      "That's all didn't finish the flow")
+        XCTAssertTrue(app.buttons["day-add-message"].waitForExistence(timeout: 5), "That's all didn't finish the flow")
+        XCTAssertTrue(app.staticTexts["Saved — a hard day"].exists, "the finished card doesn't say what was saved")
         XCTAssertFalse(app.buttons["Good day"].exists, "after finishing, it asked Good or Bad again")
         XCTAssertFalse(app.buttons["day-done"].exists, "after finishing, it still offered That's all")
         app.terminate(); app.launch()   // come back later: the day is still there
