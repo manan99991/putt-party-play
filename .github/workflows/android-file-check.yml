@@ -73,7 +73,7 @@ jobs:
           adb logcat -c || true
           adb shell am instrument -w -r -e class com.handytools.app.FileOpenOnDeviceTest,com.handytools.app.LegacyVideoOnDeviceTest \
             com.tenzy.toolkit.test/androidx.test.runner.AndroidJUnitRunner 2>&1 | tee device-tests.log
-          { echo "== device tests"; grep -E "INSTRUMENTATION_STATUS: test=|INSTRUMENTATION_STATUS_CODE|AssertionError|Exception:|^OK \(|FAILURES|Tests run" device-tests.log | head -120 || true
+          { echo "== device tests"; grep -E "INSTRUMENTATION_STATUS: test=|INSTRUMENTATION_STATUS_CODE|INSTRUMENTATION_STATUS: stack=|Error|Exception|at com\.handytools|^OK \(|FAILURES|Tests run" device-tests.log | head -160 || true
             echo "== what each door showed"; adb logcat -d -v brief 2>/dev/null | grep -o -E "(FILEOPEN|LEGACY)\|.*" | head -120 || true
             echo "== app errors"; adb logcat -d -v brief '*:E' 2>/dev/null | grep -E "AndroidRuntime|com.tenzy" | head -60 || true; } | tee -a check.log || true
           adb exec-out screencap -p > last-screen.png || true

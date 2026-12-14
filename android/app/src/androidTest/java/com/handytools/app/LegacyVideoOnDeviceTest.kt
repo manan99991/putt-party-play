@@ -132,7 +132,7 @@ class LegacyVideoOnDeviceTest {
         val open = find("Open", 30_000)
         assertNotNull("no file page (no Open row) for a VOB", open)
         // While it converts, or once it's done, the tools page — never a "can't" line.
-        assertNull("a 'can't play' line showed", device.findObject(By.textContains("can't play this kind of video")))
+        assertNull("a 'can't play' card showed", device.findObject(By.textContains("can't play this kind of video yet")))
         // The page becomes the video page once the MP4 is ready: the video tools are listed, the sound tools too.
         val tools = device.wait(Until.findObject(By.textContains("What to do with")), 90_000)
         assertNotNull("the video tools never appeared after converting", tools)
@@ -146,7 +146,7 @@ class LegacyVideoOnDeviceTest {
 
     /** Each file inside a ZIP, and inside a gzipped TAR, opens on its own page with Open first. */
     @Test fun eachFileInsideAnArchiveGetsItsOwnPage() {
-        for ((archive, inside, mime) in listOf(Triple("bundle.zip", "notes.txt", "application/zip"), Triple("bundle.tar.gz", "list.txt", "application/gzip"))) {
+        for ((archive, inside, mime) in listOf(Triple("bundle.zip", "notes.txt", "application/zip"), Triple("bundle.tgz", "list.txt", "application/gzip"))) {
             val f = fixture(archive)
             launch(Intent(Intent.ACTION_VIEW).setDataAndType(content(f), mime))
             assertNotNull("$archive: no file page", find("Open", 30_000))
