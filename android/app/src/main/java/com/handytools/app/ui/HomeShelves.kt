@@ -30,23 +30,25 @@ object HomeShelves {
         Shelf("camera", "Camera", "Point your camera at something",
             listOf("fixit", "parksign", "docs", "identify", "procam", "codes", "scancsv", "colorvision")),
         Shelf("photos", "Photos", "Fix, cut out, hide and have fun with your photos",
-            listOf("media", "collage", "meme", "comicstrip", "scrubber", "faceemoji")),
+            listOf("media", "collage", "meme", "comicstrip", "scenes", "scrubber", "faceemoji", "stitch", "memory")),
         // Video gets its own tab, as on the iPhone (12 Dec: Photos had grown past what fits).
         Shelf("video", "Video", "Add effects, make reels and trailers, post anywhere",
-            listOf("videofx", "funny", "beatreel", "trailer", "animate", "gifmaker", "post")),
-        Shelf("pdf", "Documents", "Organize, lock, convert, zip and open files",
-            listOf("pdfpages", "pdfconvert", "pdfprotect", "zipmaker", "fileviewer", "converter", "share", "stitch")),
+            listOf("videofx", "funny", "beatreel", "trailer", "animate", "gifmaker", "post", "fitit")),
+        // 14 Dec: the iPhone's Documents tab (Sign, Black out, Fill, Mark up, Searchable); Join screenshots moved to Photos, as there.
+        Shelf("pdf", "Documents", "Sign, black out, fill, organize, lock and open files",
+            listOf("pdfsign", "pdfredact", "pdfform", "pdfannotate", "pdfpages", "pdfconvert", "pdfprotect", "pdfsearchable", "zipmaker", "fileviewer", "converter", "share")),
         Shelf("audio", "Audio", "Record, listen and sleep",
             listOf("voice", "rest", "hearing")),
-        Shelf("words", "Words", "Translate, read aloud, check and plan",
-            listOf("terms", "translate", "lens", "safety", "texttools", "thinking")),
+        Shelf("words", "Words", "Translate, read aloud, check, plan and keep a diary",
+            listOf("terms", "translate", "lens", "safety", "texttools", "thinking", "daydiary")),
         // No Alarm tile: that tool was cut on 2 Nov (Google reserves exact alarms for alarm apps), so its screen
         // can't ring. Timers runs only while open, so it isn't offered either.
         // 29 Nov: the car moved here from Phone so Phone fits Shrink Videos and Shrink Photos on one screen (9 a tab).
-        Shelf("day", "Everyday", "Medicines, your morning, bills, receipts, your car and old photos",
-            listOf("inventory", "subfinder", "billsplit", "medreminder", "brief", "sorted", "receipts", "pricecheck", "wallet", "parked", "gpsdash", "memory")),
+        // 14 Dec: Price Watch joins (as on the iPhone); Find a photo moved to Photos, where the iPhone has it.
+        Shelf("day", "Everyday", "Medicines, your morning, bills, receipts, prices and your car",
+            listOf("inventory", "subfinder", "billsplit", "medreminder", "brief", "sorted", "receipts", "pricecheck", "pricewatch", "wallet", "parked", "gpsdash")),
         Shelf("phone", "Phone", "Find your phone, space, shrinking, battery, network and light",
-            listOf("accident", "findphone", "cleanup", "shrinkvideos", "shrinkphotos", "storage", "myphone", "network", "instruments", "flashlight", "quick")),
+            listOf("accident", "findphone", "cleanup", "shrinkvideos", "shrinkphotos", "storage", "myphone", "network", "instruments", "flashlight", "quick", "vault")),
     )
 
     /** What each tile says: the job, in the words people search with. Matches the iPhone's names where it can. */
@@ -56,7 +58,10 @@ object HomeShelves {
         "media" to "Shrink or cut out", "scrubber" to "Hide faces and location", "stitch" to "Join screenshots",
         "gifmaker" to "Make a GIF", "animate" to "Photos to 3D video", "beatreel" to "Make a reel to the beat", "trailer" to "Make a movie trailer", "funny" to "Add a funny moment", "videofx" to "Add effects to a video", "post" to "Post to social apps", "memory" to "Find a photo",
         "fileviewer" to "Open any file", "pdfpages" to "Reorder PDF pages", "pdfconvert" to "PDF to photos or text",
-        "pdfprotect" to "Lock a PDF", "zipmaker" to "Zip files together", "converter" to "Change a file's format", "share" to "Send files nearby",
+        "pdfprotect" to "Lock a PDF", "pdfsign" to "Sign a PDF", "pdfredact" to "Black out text", "pdfform" to "Fill in a form",
+        "pdfannotate" to "Mark up a PDF", "pdfsearchable" to "Make a PDF searchable",
+        "fitit" to "Fit under a size limit", "vault" to "Hide private photos", "scenes" to "Put me in a scene",
+        "daydiary" to "Mood diary", "pricewatch" to "Watch a price", "zipmaker" to "Zip files together", "converter" to "Change a file's format", "share" to "Send files nearby",
         "voice" to "Record and transcribe", "rest" to "Sleep sounds", "hearing" to "Hear better",
         "translate" to "Translate anything", "lens" to "Read it aloud", "safety" to "Is this a scam?",
         "texttools" to "Fix up text", "thinking" to "Plan my day",
@@ -120,6 +125,8 @@ object HomeShelves {
     data class BusinessJob(val id: String, val title: String, val route: String)
     val businessJobs: List<BusinessJob> = listOf(
         BusinessJob("invoice", "Send an invoice", "invoice"),
+        BusinessJob("mileage", "Log business miles", "mileage"),
+        BusinessJob("pricelist", "My price list", "pricelist"),
         BusinessJob("expense", "Log an expense", "receipts"),
         BusinessJob("table", "Receipt to spreadsheet", "scancsv"),
         BusinessJob("customer", "Save a customer", "docs"),
