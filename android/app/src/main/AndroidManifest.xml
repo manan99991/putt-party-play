@@ -38,6 +38,10 @@
     <!-- Where'd I Park: drop a GPS pin at the car and measure the walk back (location stays on-device) -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- Save my spot automatically (GPS Dashboard / Find my car): a pin dropped the moment you park, hands-free,
+         requested only when the switch is turned on. Background location is a Play app-content declaration (see
+         docs/rulebook.md) — Manan must approve the declaration text before a Play release that includes it. -->
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
     <!-- Cleaned photos / scanned docs saved to Pictures via MediaStore (no storage perm needed on 29+) -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28" />
@@ -141,6 +145,11 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
+
+        <!-- Save my spot automatically: background location fixes land here and go to the parking detector. -->
+        <receiver
+            android:name=".tools.parked.AutoParkReceiver"
+            android:exported="false" />
 
         <!-- Autoruns: at each chosen time, a quick look for something to do; re-armed after a restart by ToolReminderReceiver. -->
         <receiver

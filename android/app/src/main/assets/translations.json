@@ -53018,5 +53018,125 @@
   "ja": "もう1本撮る",
   "pt": "Filmar outro",
   "zh": "再拍一段"
+ },
+ "Find your car without lifting a finger": {
+  "de": "Finde dein Auto, ganz ohne Handgriff",
+  "es": "Encuentra tu coche sin mover un dedo",
+  "fr": "Retrouvez votre voiture sans lever le petit doigt",
+  "hi": "बिना कुछ किए अपनी कार ढूँढें",
+  "it": "Ritrova l'auto senza muovere un dito",
+  "ja": "何もしなくても車を見つけられます",
+  "pt": "Encontre o seu carro sem mexer um dedo",
+  "zh": "无需动手也能找到你的车"
+ },
+ "Why \"Allow all the time\"": {
+  "de": "Warum „Immer zulassen“",
+  "es": "Por qué «Permitir siempre»",
+  "fr": "Pourquoi « Toujours autoriser »",
+  "hi": "\"हमेशा अनुमति दें\" क्यों",
+  "it": "Perché «Consenti sempre»",
+  "ja": "「常に許可」が必要な理由",
+  "pt": "Porquê «Permitir sempre»",
+  "zh": "为什么要选择“始终允许”"
+ },
+ "Your spot has to be saved the moment you park, even when Tenzy is closed. That only works with location allowed all the time.": {
+  "de": "Dein Parkplatz muss genau in dem Moment gespeichert werden, in dem du parkst – auch wenn Tenzy geschlossen ist. Das geht nur, wenn der Standort immer erlaubt ist.",
+  "es": "Tu sitio tiene que guardarse en el momento en que aparcas, incluso con Tenzy cerrado. Eso solo funciona si la ubicación está permitida siempre.",
+  "fr": "Votre place doit être enregistrée au moment où vous vous garez, même quand Tenzy est fermé. Cela ne fonctionne que si la localisation est toujours autorisée.",
+  "hi": "आपकी जगह उसी पल सहेजी जानी चाहिए जब आप पार्क करते हैं, तब भी जब Tenzy बंद हो। यह तभी काम करता है जब स्थान हमेशा अनुमति हो।",
+  "it": "Il tuo posto va salvato nel momento in cui parcheggi, anche con Tenzy chiuso. Funziona solo se la posizione è sempre consentita.",
+  "ja": "駐車した瞬間に、Tenzyが閉じていても場所を保存する必要があります。それには位置情報を常に許可する必要があります。",
+  "pt": "O seu lugar tem de ser guardado no momento em que estaciona, mesmo com o Tenzy fechado. Isso só funciona com a localização sempre permitida.",
+  "zh": "必须在你停车的那一刻保存车位，即使 Tenzy 已关闭。这只有在始终允许定位时才有效。"
+ },
+ "It stays on your phone": {
+  "de": "Es bleibt auf deinem Telefon",
+  "es": "Se queda en tu teléfono",
+  "fr": "Tout reste sur votre téléphone",
+  "hi": "यह आपके फ़ोन पर ही रहता है",
+  "it": "Resta sul tuo telefono",
+  "ja": "すべて端末内にとどまります",
+  "pt": "Fica no seu telemóvel",
+  "zh": "一切都留在你的手机上"
+ },
+ "Your location is never uploaded, sold or shared. Tenzy has no servers that could see it.": {
+  "de": "Dein Standort wird nie hochgeladen, verkauft oder weitergegeben. Tenzy hat keine Server, die ihn sehen könnten.",
+  "es": "Tu ubicación nunca se sube, vende ni comparte. Tenzy no tiene servidores que puedan verla.",
+  "fr": "Votre position n'est jamais envoyée, vendue ni partagée. Tenzy n'a aucun serveur qui pourrait la voir.",
+  "hi": "आपका स्थान कभी अपलोड, बेचा या साझा नहीं किया जाता। Tenzy के पास कोई सर्वर नहीं है जो इसे देख सके।",
+  "it": "La tua posizione non viene mai caricata, venduta o condivisa. Tenzy non ha server che possano vederla.",
+  "ja": "位置情報がアップロード・販売・共有されることはありません。Tenzyにはそれを見られるサーバーがありません。",
+  "pt": "A sua localização nunca é enviada, vendida nem partilhada. O Tenzy não tem servidores que a possam ver.",
+  "zh": "你的位置绝不会被上传、出售或分享。Tenzy 没有任何服务器能看到它。"
+ },
+ "Light on battery": {
+  "de": "Schont den Akku",
+  "es": "Apenas gasta batería",
+  "fr": "Léger pour la batterie",
+  "hi": "बैटरी पर हल्का",
+  "it": "Leggero per la batteria",
+  "ja": "バッテリーにやさしい",
+  "pt": "Leve na bateria",
+  "zh": "省电"
+ },
+ "Your phone wakes Tenzy only when you start or stop driving. GPS isn't running in between.": {
+  "de": "Dein Telefon weckt Tenzy nur, wenn du losfährst oder anhältst. Dazwischen läuft kein GPS.",
+  "es": "Tu teléfono activa Tenzy solo cuando empiezas o dejas de conducir. Entre medias, el GPS no está en marcha.",
+  "fr": "Votre téléphone réveille Tenzy uniquement quand vous démarrez ou arrêtez de conduire. Entre les deux, le GPS ne tourne pas.",
+  "hi": "आपका फ़ोन Tenzy को सिर्फ़ तभी जगाता है जब आप गाड़ी चलाना शुरू या बंद करते हैं। बीच में GPS नहीं चलता।",
+  "it": "Il telefono riattiva Tenzy solo quando inizi o smetti di guidare. Nel frattempo il GPS non è attivo.",
+  "ja": "運転を始めたときと止めたときだけ、端末がTenzyを起こします。その間GPSは動きません。",
+  "pt": "O seu telemóvel ativa o Tenzy apenas quando começa ou para de conduzir. No intervalo, o GPS não está a funcionar.",
+  "zh": "只有在你开始或停止驾驶时，手机才会唤醒 Tenzy。其间 GPS 不会运行。"
+ },
+ "What to tap": {
+  "de": "Was du antippen sollst",
+  "es": "Qué tocar",
+  "fr": "Sur quoi appuyer",
+  "hi": "क्या टैप करें",
+  "it": "Cosa toccare",
+  "ja": "タップするもの",
+  "pt": "O que tocar",
+  "zh": "点哪里"
+ },
+ "Choose your location, then \"Allow all the time\" on the next screen.": {
+  "de": "Wähle deinen Standort und dann auf dem nächsten Bildschirm „Immer zulassen“.",
+  "es": "Elige tu ubicación y luego «Permitir siempre» en la pantalla siguiente.",
+  "fr": "Choisissez votre localisation, puis « Toujours autoriser » sur l'écran suivant.",
+  "hi": "अपना स्थान चुनें, फिर अगली स्क्रीन पर \"हमेशा अनुमति दें\" चुनें।",
+  "it": "Scegli la tua posizione, poi «Consenti sempre» nella schermata successiva.",
+  "ja": "位置情報を選び、次の画面で「常に許可」を選んでください。",
+  "pt": "Escolha a sua localização e depois «Permitir sempre» no ecrã seguinte.",
+  "zh": "选择你的位置，然后在下一个屏幕上选择“始终允许”。"
+ },
+ "Continue": {
+  "de": "Weiter",
+  "es": "Continuar",
+  "fr": "Continuer",
+  "hi": "जारी रखें",
+  "it": "Continua",
+  "ja": "続ける",
+  "pt": "Continuar",
+  "zh": "继续"
+ },
+ "Tenzy drops a pin the moment you park, hands-free.": {
+  "de": "Tenzy setzt eine Markierung, sobald du parkst – ganz automatisch.",
+  "es": "Tenzy marca el sitio en cuanto aparcas, sin que hagas nada.",
+  "fr": "Tenzy place un repère dès que vous vous garez, sans rien faire.",
+  "hi": "जैसे ही आप पार्क करते हैं, Tenzy अपने आप पिन लगा देता है।",
+  "it": "Tenzy posiziona un segnaposto appena parcheggi, senza mani.",
+  "ja": "駐車した瞬間に、Tenzyが自動でピンを立てます。",
+  "pt": "O Tenzy coloca um marcador assim que estaciona, sem mãos.",
+  "zh": "你一停车，Tenzy 就会自动标记位置。"
+ },
+ "For hands-free saving even when Tenzy is closed, allow location \"Allow all the time\". Until then, your spot is saved when you open Tenzy, plus the manual button below.": {
+  "de": "Für automatisches Speichern, auch wenn Tenzy geschlossen ist, erlaube den Standort mit „Immer zulassen“. Bis dahin wird dein Platz gespeichert, wenn du Tenzy öffnest – oder über die Taste unten.",
+  "es": "Para guardar sin manos incluso con Tenzy cerrado, permite la ubicación con «Permitir siempre». Hasta entonces, tu sitio se guarda al abrir Tenzy, además del botón de abajo.",
+  "fr": "Pour un enregistrement automatique même quand Tenzy est fermé, autorisez la localisation sur « Toujours autoriser ». En attendant, votre place est enregistrée à l'ouverture de Tenzy, ou avec le bouton ci-dessous.",
+  "hi": "Tenzy बंद होने पर भी बिना हाथ लगाए सहेजने के लिए, स्थान को \"हमेशा अनुमति दें\" पर सेट करें। तब तक, आपकी जगह Tenzy खोलने पर सहेजी जाती है, और नीचे दिए बटन से भी।",
+  "it": "Per salvare senza mani anche con Tenzy chiuso, consenti la posizione con «Consenti sempre». Fino ad allora il tuo posto viene salvato quando apri Tenzy, oltre che con il pulsante qui sotto.",
+  "ja": "Tenzyが閉じていても自動で保存するには、位置情報を「常に許可」にしてください。それまでは、Tenzyを開いたときと下のボタンで場所を保存します。",
+  "pt": "Para guardar sem mãos mesmo com o Tenzy fechado, permita a localização com «Permitir sempre». Até lá, o seu lugar é guardado ao abrir o Tenzy, além do botão abaixo.",
+  "zh": "若要在 Tenzy 关闭时也能自动保存，请将定位设为“始终允许”。在此之前，打开 Tenzy 时会保存车位，也可用下方按钮。"
  }
 }

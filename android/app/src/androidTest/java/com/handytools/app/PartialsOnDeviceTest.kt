@@ -523,6 +523,64 @@ class PartialsOnDeviceTest {
         assertTrue(book != null && book.size > 500)
     }
 
+    @Test fun autoParkSavesTheSpotFromADriveAndAlerts() {
+        val AP = com.handytools.app.tools.parked.AutoPark
+        val Spot = com.handytools.app.tools.parked.ParkSpot
+        fun Fix(lat: Double, lng: Double, acc: Double, speed: Double, time: Long) =
+            com.handytools.app.tools.parked.AutoParkRules.Fix(lat, lng, acc, speed, time)
+        AP.resetForTest()
+        ctx.getSharedPreferences("autopark", 0).edit().putBoolean("on", true).apply()
+        ctx.getSharedPreferences("parked_spot", 0).edit().clear().apply()
+        val nm = ctx.getSystemService(NotificationManager::class.java); nm.cancelAll()
+
+        // A made-up drive north at 15 m/s, a fix every 10 s for 2 min 10 s — long enough to count as a real drive.
+        val t0 = System.currentTimeMillis() - 400_000L
+        val step = 100.0 / 111_195 * 1.5   // ~150 m between 10 s fixes
+        for (i in 0..13) AP.ingest(ctx, Fix(41.70 + i * step, -88.20, 5.0, 15.0, t0 + i * 10_000L))
+        // Pulling in and getting out: the car stops at the last driving fix; still for over three minutes there.
+        val carLat = 41.70 + 13 * step
+        AP.ingest(ctx, Fix(carLat, -88.20, 5.0, 0.0, t0 + 140_000L))   // beside the car
+        AP.ingest(ctx, Fix(carLat, -88.20, 40.0, 0.0, t0 + 325_000L))  // still, 3+ min later → parked
+
+        assertTrue("a spot was saved automatically", Spot.has(ctx))
+        val (lat, _) = Spot.load(ctx)!!
+        assertTrue("the spot is where the drive ended ($lat vs $carLat)", kotlin.math.abs(lat - carLat) < 0.0006)
+        assertEquals("the auto pin is flagged auto", true, ctx.getSharedPreferences("parked_spot", 0).getBoolean("auto", false))
+        rule.waitUntil(3_000) { nm.activeNotifications.any { it.id == AP.NOTE_ID } }
+        assertEquals("Car parked", nm.activeNotifications.first { it.id == AP.NOTE_ID }.notification.extras.getCharSequence("android.title")?.toString())
+
+        // Always accurate: a short shuffle in a car park (under two minutes of driving) never pins a spot.
+        AP.resetForTest(); ctx.getSharedPreferences("parked_spot", 0).edit().clear().apply()
+        for (i in 0..5) AP.ingest(ctx, Fix(41.70 + i * step, -88.20, 5.0, 12.0, t0 + i * 10_000L))   // 50 s of driving
+        AP.ingest(ctx, Fix(41.70 + 6 * step, -88.20, 5.0, 0.0, t0 + 60_000L))
+        AP.ingest(ctx, Fix(41.70 + 6 * step, -88.20, 5.0, 0.0, t0 + 250_000L))
+        assertTrue("a shuffle is not a drive — no pin", !Spot.has(ctx))
+        // Standing still with no drive at all: no pin either.
+        AP.resetForTest()
+        AP.ingest(ctx, Fix(41.70, -88.20, 5.0, 0.0, t0)); AP.ingest(ctx, Fix(41.70, -88.20, 5.0, 0.0, t0 + 250_000L))
+        assertTrue(!Spot.has(ctx))
+        ctx.getSharedPreferences("autopark", 0).edit().putBoolean("on", false).apply()
+        log("autopark saved spot lat=$lat")
+    }
+
+    @Test fun autoParkSwitchExplainsFirstAndIsNoDeadEnd() {
+        com.handytools.app.tools.parked.AutoPark.turnOff(ctx)
+        InstrumentationRegistry.getInstrumentation().uiAutomation.grantRuntimePermission(ctx.packageName, android.Manifest.permission.ACCESS_FINE_LOCATION)
+        rule.setContent { HandyTheme { com.handytools.app.tools.parked.ParkedScreen() } }
+        rule.onNodeWithTag("parked-auto-switch").performScrollTo().assertExists()
+        // Turning it on explains why first (the iPhone's ParkingWhyAlways), rather than firing a bare system prompt.
+        rule.onNodeWithTag("parked-auto-switch").performClick()
+        rule.waitUntil(3_000) { rule.onAllNodesWithTag("parked-why").fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithText("Find your car without lifting a finger").assertExists()
+        rule.onNodeWithText("Why \"Allow all the time\"", substring = true).assertExists()
+        // "Not now" backs out cleanly — never a dead end.
+        rule.onNodeWithTag("parked-why-later").performClick()
+        rule.waitForIdle()
+        assertEquals(0, rule.onAllNodesWithTag("parked-why").fetchSemanticsNodes().size)
+        assertTrue("the manual save stays available", !com.handytools.app.tools.parked.AutoPark.isOn(ctx))
+        log("autopark switch ok")
+    }
+
     @Test fun proCameraLooksGuidedShotsAndReport() {
         // A made-up dull photo: a soft orange square on grey.
         val src = android.graphics.Bitmap.createBitmap(400, 300, android.graphics.Bitmap.Config.ARGB_8888).apply {

@@ -164,6 +164,25 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
   still), with a local notification and a "Not my car" undo. Nothing is uploaded, so App Privacy stays "Data Not Collected".
   Reviewer note explains it (BACKGROUND LOCATION). The privacy policy's parking line is live. Android port: same switch, foreground-service-free design to
   be chosen at port time (Android background location is a Play declaration; ask before adding it).
+  - **Android auto-park (14 Dec, parity port):** GPS Dashboard / Find my car > "Save my spot automatically", **off by default**.
+    Foreground-service-free: location is requested in the background through a `PendingIntent` (`AutoParkReceiver`), no ongoing
+    notification. A drive is read from **GPS speed alone** (`AutoParkRules.driving(speed >= carSpeed)`) — Android has no activity
+    chip here, and activity recognition is a separate permission Manan has not yet approved, so it is **not used**. Turning the
+    switch on shows a plain "why" screen (`ParkingWhyBackground`) first, then asks for `ACCESS_FINE_LOCATION`, then
+    `ACCESS_BACKGROUND_LOCATION` (Android 10+ asks for background separately). **Never a dead end if background is declined:**
+    nothing runs in the background, the manual "Save this spot" still works, the spot is picked up when Tenzy is next opened, and the
+    page shows a Settings shortcut. The pin is written to the same `parked_spot` prefs the manual Find my car reads; the alert is the
+    "Car parked" notification on the existing `gpsdash` channel, opening Find my car. Nothing is uploaded, so Data safety stays "no
+    data collected".
+    **PLAY BACKGROUND-LOCATION DECLARATION (Manan must approve this text in Play Console › App content › before any Play release
+    that ships `ACCESS_BACKGROUND_LOCATION`; don't submit until then):**
+    *"Tenzy uses location in the background only for the optional 'Save my spot automatically' feature in GPS Dashboard / Find my
+    car, which the user turns on themselves. When on, Tenzy detects from GPS that a drive has ended and saves where the car was
+    parked so the user can walk back to it, even if Tenzy is closed. Background location is not used for any other feature, and is
+    never used when the feature is switched off. All location data stays on the device — it is never uploaded, sold or shared, and
+    Tenzy has no servers. The feature works (saving when the app is next opened) without background access, so declining it is not a
+    dead end."* A short screen-recording of turning the switch on and the explanation screen accompanies the declaration. Keep this
+    text, the in-app "why" screen, the usage strings and the privacy policy in step.
 - Smart autoruns (25–26 Nov, My stuff > Set an autorun): each is **off until the person switches it on**, runs once or twice a
   day (or once a week) as a `BGProcessingTask` (`com.tenzy.toolkit.smartruns`, already in `BGTaskSchedulerPermittedIdentifiers`;
   `processing` now serves the photo index and this), and only **prepares** results for review: nothing is added to a sheet,
