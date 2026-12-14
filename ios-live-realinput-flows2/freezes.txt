@@ -1,0 +1,1 @@
+SLOW| main thread busy at 12:56:57 (sample 7): 68% busy in: closure #6 in closure #11 in ChainRunView.runBody.getter | ChainRunView.feedSample() | static SampleAssets.jpegWithLocation(_:quality:) | protocol witness for static View._makeViewList(view:inputs:) in conformance LiveWorkingCard
