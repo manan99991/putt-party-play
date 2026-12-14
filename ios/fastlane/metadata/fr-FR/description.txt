@@ -5,7 +5,6 @@ Tenzy est un assistant personnel qui vit sur votre téléphone. Dites-lui ce qui
 VOTRE JOURNÉE, BIEN TENUE
 • Point quotidien : une note chaque matin avec les prises du jour, les factures à payer, les anniversaires et la météo
 • Rappels de médicaments : un bouton Pris, un compte à rebours avant le renouvellement et une relance si une prise est oubliée
-• Les anniversaires de vos contacts, la veille
 • Un rappel pour dormir, votre parcmètre sur l'écran verrouillé, et où vous êtes garé, enregistré depuis le centre de contrôle ou en quittant la voiture
 
 ARGENT ET PAPIERS
@@ -13,7 +12,6 @@ ARGENT ET PAPIERS
 • Tickets conservés, avec un rappel avant la fin d'une garantie
 • Scanner en PDF, signer, remplir des formulaires, masquer les infos privées
 • Veille prix : soyez prévenu quand un prix baisse sur une page web
-• Exportez une année de papiers en un seul zip pour votre comptable
 • Une petite entreprise ? Factures et devis, un carnet de kilométrage pour votre comptable et une liste de prix
 
 VOS PROCHES
@@ -33,7 +31,7 @@ Dites ce qu'il vous faut (« lis-moi ce courrier en anglais », « réduis une p
 ET TOUT LE RESTE
 Un appareil photo qui filme avec des réglages de scène, un changeur de voix, des stickers (fixes ou animés) et des collages, une lampe avec SOS, un mètre en réalité augmentée qui calcule la peinture et le sol d'une pièce, Traduire, du bruit blanc, Vision des couleurs, un tableau de bord GPS et un coffre-fort Face ID.
 
-Sur les iPhone compatibles, les assistants pour réfléchir et écrire utilisent le modèle intégré à votre téléphone. Disponible en neuf langues, dont le français et l'anglais.
+Sur les iPhone compatibles, les assistants pour réfléchir et écrire utilisent le modèle intégré à votre téléphone et, sous iOS 27, Private Cloud Compute d'Apple pour les questions difficiles : Apple ne garde rien, et vous pouvez le désactiver dans les Réglages. En neuf langues.
 
 Tenzy vous rappelle ; il ne donne pas d'avis médical. Demandez toujours conseil à votre médecin ou pharmacien pour vos médicaments.
 
