@@ -1,60 +1,24 @@
+2026-12-14 16:34:20.899935+0000 HandyTools[21874:63864] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNMetadataProviderErrorDomain Code=9004 "No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit" UserInfo={NSLocalizedDescription=No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit}
+Test Case '-[HandyToolsTests.AccidentKitTests testInsuranceCardText]' started.
+Test Case '-[HandyToolsTests.AccidentKitTests testInsuranceCardText]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testInsurerNamesAreWholeWords]' started.
+Test Case '-[HandyToolsTests.AccidentKitTests testInsurerNamesAreWholeWords]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testOtherBarcodesAreNotLicences]' started.
+Test Case '-[HandyToolsTests.AccidentKitTests testOtherBarcodesAreNotLicences]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testPlateFromTheBackOfACar]' started.
+Test Case '-[HandyToolsTests.AccidentKitTests testPlateFromTheBackOfACar]' passed (0.013 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testTheLicenceBarcodeGivesNameNumberAndAddress]' started.
 Test Case '-[HandyToolsTests.AccidentKitTests testTheLicenceBarcodeGivesNameNumberAndAddress]' passed (0.001 seconds).
 Test Case '-[HandyToolsTests.AccidentKitTests testTheReportIsAPDF]' started.
-Test Case '-[HandyToolsTests.AccidentKitTests testTheReportIsAPDF]' passed (0.152 seconds).
+Test Case '-[HandyToolsTests.AccidentKitTests testTheReportIsAPDF]' passed (0.079 seconds).
 Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' started.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' passed (7.772 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertFromClosedWaitsThenOpensItsPage]' passed (3.606 seconds).
 Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' started.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (2.806 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (1.447 seconds).
 Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
-Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.021 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.023 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (48.306 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (22.307 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (38.858 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (26.501 seconds).
 Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (81.089 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (39.065 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (35.176 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (35.932 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (32.824 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (51.536 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (24.942 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' passed (26.487 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' passed (21.690 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' passed (19.004 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' passed (23.610 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' passed (28.957 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' passed (21.401 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' passed (32.136 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' passed (27.954 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' passed (22.224 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' passed (49.035 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFlipbookIsARealStackOfPagesTurning]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testTheFlipbookIsARealStackOfPagesTurning]' passed (24.306 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFoldIsARealAccordion]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testTheFoldIsARealAccordion]' passed (34.184 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testThePageTurnIsARealAlbum]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testThePageTurnIsARealAlbum]' passed (36.009 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testThePolaroidsDropOntoARealTable]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testThePolaroidsDropOntoARealTable]' passed (47.864 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheShatterBreaksIntoRealShards]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testTheShatterBreaksIntoRealShards]' passed (23.805 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testWhooshFliesDownATunnel]' started.
-Test Case '-[HandyToolsTests.Animate3DTests testWhooshFliesDownATunnel]' passed (21.517 seconds).
-Test Case '-[HandyToolsTests.AppBinTests testADeletedVoiceNoteComesBack]' started.
