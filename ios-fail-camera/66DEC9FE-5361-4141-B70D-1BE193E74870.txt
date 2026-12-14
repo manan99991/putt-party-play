@@ -1,0 +1,47 @@
+Application, 0x106db35c0, pid: 14175, label: 'Tenzy' <App element pid: 14175>
+  Window (Main), 0x106db3700, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14175, elementOrHash.elementID: 4344005632.3>
+    Other, 0x106db3840, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14175, elementOrHash.elementID: 4391504384.4>
+      Other, 0x106db3980, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14175, elementOrHash.elementID: 4391535232.5>
+        Other, 0x106db3ac0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14175, elementOrHash.elementID: 4344004608.6>
+          Other, 0x106db3c00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14175, elementOrHash.elementID: 4763905920.7>
+            Other, 0x106db3d40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14175, elementOrHash.elementID: 4391515648.8>
+              NavigationBar, 0x106db3e80, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Size a video for social' <AX element pid: 14175, elementOrHash.elementID: 4392491776.9>
+                Other, 0x106ce8000, {{16.0, 64.0}, {44.0, 40.0}} <AX element pid: 14175, elementOrHash.elementID: 4343980800.12>
+                  Other, 0x106dc0000, {{16.0, 64.0}, {44.0, 40.0}} <AX element pid: 14175, elementOrHash.elementID: 4763899200.16>
+                    Button, 0x106dc0140, {{18.0, 64.0}, {40.0, 40.0}}, identifier: 'page-back', label: 'Close' <AX element pid: 14175, elementOrHash.elementID: 4763897280.19>
+                      Other, 0x106dc0280, {{18.0, 64.0}, {40.0, 40.0}} <AX element pid: 14175, elementOrHash.elementID: 4763900000.22>
+                      Image, 0x106dc03c0, {{18.0, 64.0}, {40.0, 40.0}}, identifier: 'xmark', label: 'Close' <AX element pid: 14175, elementOrHash.elementID: 4763899680.23>
+                StaticText, 0x106dc0500, {{72.0, 73.7}, {171.3, 20.7}}, label: 'Size a video for social' <AX element pid: 14175, elementOrHash.elementID: 4343978240.13>
+                  Other, 0x106dc0640, {{72.0, 73.7}, {171.3, 20.7}} <AX element pid: 14175, elementOrHash.elementID: 4763900800.17>
+                    StaticText, 0x106dc0780, {{72.0, 73.8}, {171.3, 20.3}}, label: 'Size a video for social' <AX element pid: 14175, elementOrHash.elementID: 4763895840.20>
+              Other, 0x106dc08c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14175, elementOrHash.elementID: 4432876800.10>
+                Other, 0x106dc0a00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14175, elementOrHash.elementID: 4599033664.14>
+                  Other, 0x106dc0b40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14175, elementOrHash.elementID: 4343958144.18>
+                    Other, 0x106dc0c80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14175, elementOrHash.elementID: 4433357280.21>
+                      Image, 0x106dc0dc0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14175, elementOrHash.elementID: 4763903360.25>
+                      ScrollView, 0x106dc0f00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14175, elementOrHash.elementID: 4343702528.26>
+                        Other, 0x106dc1040, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14175, elementOrHash.elementID: 4599026048.27>
+                          Other, 0x106dc1180, {{0.0, 0.0}, {402.0, 156.0}} <AX element pid: 14175, elementOrHash.elementID: 4599036352.31>
+                        Other, 0x106dc12c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14175, elementOrHash.elementID: 4599025600.28>
+                        Other, 0x106dc1400, {{0.0, 116.0}, {402.0, 311.3}} <AX element pid: 14175, elementOrHash.elementID: 4392627200.29>
+                          StaticText, 0x106dc1540, {{20.0, 124.0}, {362.0, 105.3}}, label: 'Size a video for social, One video, ready for every app you post on — the right shape, length and size, with captions.' <AX element pid: 14175, elementOrHash.elementID: 4763909440.32>
+                            Other, 0x106dc1680, {{20.0, 124.0}, {362.0, 105.3}} <AX element pid: 14175, elementOrHash.elementID: 4763901120.40>
+                            Image, 0x106dc17c0, {{36.0, 144.7}, {64.0, 64.0}} <AX element pid: 14175, elementOrHash.elementID: 4763901280.41>
+                            StaticText, 0x106dc1900, {{114.0, 138.0}, {201.7, 24.0}}, label: 'Size a video for social' <AX element pid: 14175, elementOrHash.elementID: 4763901440.42>
+                            StaticText, 0x106dc1a40, {{114.0, 165.0}, {229.7, 50.3}}, label: 'One video, ready for every app you post on — the right shape, length and size, with captions.' <AX element pid: 14175, elementOrHash.elementID: 4763901600.43>
+                          Other, 0x106dc1b80, {{40.0, 257.3}, {322.0, 126.0}}, identifier: 'post-ready' <AX element pid: 14175, elementOrHash.elementID: 4433362560.96>
+                            Other, 0x106dc1cc0, {{40.0, 257.3}, {322.0, 126.0}} <AX element pid: 14175, elementOrHash.elementID: 4433355360.97>
+                            Image, 0x106dc1e00, {{53.7, 270.7}, {15.0, 18.3}}, identifier: 'sparkles', label: 'Sparkle' <AX element pid: 14175, elementOrHash.elementID: 4433360640.98>
+                            StaticText, 0x106dc1f40, {{53.7, 270.7}, {256.7, 38.6}}, label: 'Getting it ready for TikTok and Instagram Stories' <AX element pid: 14175, elementOrHash.elementID: 4433360800.99>
+                            ProgressIndicator, 0x106dc2080, {{52.0, 323.3}, {298.0, 4.0}}, value: 0% <AX element pid: 14175, elementOrHash.elementID: 4433360960.100>
+                              ProgressIndicator, 0x106dc21c0, {{52.0, 313.3}, {298.0, 24.0}}, value: 0% <AX element pid: 14175, elementOrHash.elementID: 4392624640.104>
+                            StaticText, 0x106dc2300, {{52.0, 333.3}, {87.7, 15.7}}, label: 'Making it tall…' <AX element pid: 14175, elementOrHash.elementID: 4433362080.101>
+                            Image, 0x106dc2440, {{51.0, 353.1}, {16.4, 18.1}}, identifier: 'arrow.triangle.2.circlepath', label: 'Syncing' <AX element pid: 14175, elementOrHash.elementID: 4433362240.102>
+                            StaticText, 0x106dc2580, {{72.3, 355.0}, {83.3, 14.3}}, label: 'Working… 24s' <AX element pid: 14175, elementOrHash.elementID: 4433362400.103>
+                        Other, 0x106dc26c0, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 14175, elementOrHash.elementID: 4392596992.30>
+                          Other, 0x106dc2800, {{396.0, 119.0}, {3.0, 588.0}} <AX element pid: 14175, elementOrHash.elementID: 4599035904.39>
+                        Other, 0x106dc2940, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 14175, elementOrHash.elementID: 4392596992.30>
+                          Other, 0x106dc2a80, {{396.0, 119.0}, {3.0, 588.0}} <AX element pid: 14175, elementOrHash.elementID: 4599035904.39>
+                      Other, 0x106dc2bc0, {{201.0, 478.0}, {0.0, 0.0}} <AX element pid: 14175, elementOrHash.elementID: 4599026496.24>
+              Toolbar, 0x106dc2d00, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar' <AX element pid: 14175, elementOrHash.elementID: 4391516160.11>
+                Other, 0x106dc2e40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14175, elementOrHash.elementID: 4391516672.15>
