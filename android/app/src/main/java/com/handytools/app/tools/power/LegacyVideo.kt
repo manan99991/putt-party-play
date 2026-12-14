@@ -120,7 +120,12 @@ object LegacyVideo {
                 f.setString(MediaFormat.KEY_FRAME_RATE, null)
                 if (list.findDecoderForFormat(f) == null) return@runCatching false
             }
-            video
+            // A decoder is listed for each track, but some (MPEG-2 in a DVD program stream on many phones) still give no
+            // picture: only a picture that really comes out counts as playable.
+            video && runCatching {
+                val r = MediaMetadataRetriever()
+                try { r.setDataSource(ctx, uri); r.getFrameAtTime(0) != null } finally { r.release() }
+            }.getOrDefault(false)
         } finally { ex.release() }
     }.getOrDefault(false)
 

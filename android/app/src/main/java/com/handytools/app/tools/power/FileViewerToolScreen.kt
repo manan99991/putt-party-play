@@ -650,7 +650,11 @@ private fun VideoRenderer(uri: Uri, m: FileViewer.Meta) {
     if (old == null && LegacyVideo.available) { CircularProgressIndicator(color = HandyColors.Accent); return }
     if (old == true) { LegacyOpen(uri, m.name) { CantPlayCard(uri, m) }; return }
     val f = frame
-    if (tried && f == null && meta.isEmpty()) { CantPlayCard(uri, m); return }
+    if (tried && f == null && meta.isEmpty()) {
+        // Nothing here could read it after all: Tenzy's own reader makes it an MP4 before saying it can't.
+        if (LegacyVideo.available) LegacyOpen(uri, m.name) { CantPlayCard(uri, m) } else CantPlayCard(uri, m)
+        return
+    }
     Box(Modifier.fillMaxWidth().height(320.dp).clip(RoundedCornerShape(12.dp)).background(HandyColors.SurfaceDark), contentAlignment = Alignment.Center) {
         if (f != null) Image(f.asImageBitmap(), "Video still", Modifier.fillMaxWidth())
         Icon(Icons.Outlined.PlayArrow, "Play", Modifier.size(56.dp), tint = androidx.compose.ui.graphics.Color.White)

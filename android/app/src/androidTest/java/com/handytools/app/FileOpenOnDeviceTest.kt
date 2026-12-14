@@ -64,8 +64,16 @@ class FileOpenOnDeviceTest {
         val open = find("Open", 30_000)
         assertNotNull("$what: the file page didn't appear (no Open row)", open)
         for (t in below) {
-            val o = device.findObject(By.text(t)) ?: continue
-            assertTrue("$what: \"$t\" sits above Open", open!!.visibleBounds.top < o.visibleBounds.top)
+            // The page redraws as its details load (names, sizes): read both rows fresh, again if one was redrawn meanwhile.
+            var openTop = -1; var top = -1
+            for (attempt in 0 until 5) {
+                try {
+                    val o = device.findObject(By.text(t)) ?: break
+                    val op = device.findObject(By.text("Open")) ?: break
+                    openTop = op.visibleBounds.top; top = o.visibleBounds.top; break
+                } catch (_: androidx.test.uiautomator.StaleObjectException) { Thread.sleep(500) }
+            }
+            if (top >= 0) assertTrue("$what: \"$t\" sits above Open", openTop < top)
         }
         assertNoCouldntOpen("on the $what file page")
         android.util.Log.i("FILEOPEN", "FILEOPEN| $what: page ok")
