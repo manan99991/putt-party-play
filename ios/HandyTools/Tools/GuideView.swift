@@ -17,7 +17,12 @@ struct GuideView: View {
     /// main in PromiseTests; it re-sorted every flow and tool each time anything on the page changed).
     @StateObject private var memo = GuideMemo()
 
-    enum Stop: Hashable { case goal(String), tool(String), chain(String), voices }
+    enum Stop: Hashable { case goal(String), tool(String), chain(String), voices, open, converted(String) }
+
+    /// Several different files handed over at once (a share, a drop): one page for all of them.
+    private var isMany: Bool { given.files.count > 1 && given.count == 1 }
+    /// The file page for one of several, opened on its own.
+    @State private var each: Given?
 
     private var kind: ChainKind { given.payload.kind == .photoFile ? .image : given.payload.kind }
     private var isPhoto: Bool { kind == .image }
@@ -35,7 +40,9 @@ struct GuideView: View {
         if kind == .audio { return offers.filter { $0.steps.first?.block != .voiceChange } }
         return offers
     }
-    private var tools: [String] { ToolHandoff.tools(for: given.payload.kind).filter { id in TOOLS.contains { $0.id == id } } }
+    /// Every tool for this kind, from the catalog (a new tool that takes this kind shows up by itself). File Opener is the
+    /// Open row at the top, so it is never listed again below it.
+    private var tools: [String] { ToolHandoff.tools(for: given.payload.kind).filter { id in id != "fileviewer" && TOOLS.contains { $0.id == id } } }
 
     /// Goals with what's in them — never more than six on the screen (the rest fold into "Something else").
     private var goals: [(goal: String, options: [Guide.Option])] { memo.goals ?? memo.keep(goals: workOutGoals()) }
@@ -114,10 +121,12 @@ struct GuideView: View {
             VStack(alignment: .leading, spacing: HandySpacing.s16) {
                 if !Self.skip.contains("header") { fileCard }
                 Text(L("What would you like to do?")).font(HandyFont.title).padding(.top, 4)
-                if Self.skip.contains("suggest") { EmptyView() }
+                openRow
+                if isMany { manyRows }
+                else if Self.skip.contains("suggest") { EmptyView() }
                 else if let s = suggested, let g = guess { suggestion(s, why: g.why, goal: g.goal) }
                 else if isPhoto && clues == nil { ToolProgressBar(label: "Looking at your photo…", showsTime: false) }
-                if !Self.skip.contains("grid") {
+                if !Self.skip.contains("grid"), !isMany {
                     VStack(spacing: HandySpacing.s12) {
                         ForEach(shown, id: \.goal) { g in
                             let goal = Guide.goal(g.goal, count: given.count)
@@ -131,10 +140,7 @@ struct GuideView: View {
                         MoreOptionsButton(count: ordered.count - shown.count) { withAnimation(.easeOut(duration: 0.2)) { showAllGoals = true } }
                     }
                 }
-                if goals.isEmpty {
-                    Text("No tool takes \(given.payload.kind.label) yet. Close this, tap Blank, and build one that starts with it.")
-                        .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                }
+                if !isMany { otherAppRows }
             }
             .padding(HandySpacing.gutter)
         }
@@ -162,6 +168,7 @@ struct GuideView: View {
             VStack(alignment: .leading, spacing: HandySpacing.s16) {
                 videoCard
                 Text(L("What would you like to do?")).font(HandyFont.title).padding(.top, 4)
+                openRow
                 VStack(spacing: HandySpacing.s12) {
                     ForEach(shown, id: \.goal) { j in
                         let goal = Guide.videoGoal(j.goal)
@@ -175,6 +182,7 @@ struct GuideView: View {
                 if shown.count < jobs.count {
                     MoreOptionsButton(count: jobs.count - shown.count) { withAnimation(.easeOut(duration: 0.2)) { showAllVideoJobs = true } }
                 }
+                otherAppRows
             }
             .padding(.horizontal, HandySpacing.gutter).padding(.vertical, HandySpacing.s12)
         }
@@ -182,7 +190,7 @@ struct GuideView: View {
         .navigationTitle(L("Your video")).navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Close")) { dismiss() } } }
         .task {
-            guard let u = videoURL else { return }
+            guard let u = videoURL, !given.needsConvert else { return }
             facts = await VideoFacts.read(u)
             let gen = AVAssetImageGenerator(asset: AVURLAsset(url: u)); gen.appliesPreferredTrackTransform = true; gen.maximumSize = CGSize(width: 240, height: 240)
             if let cg = try? await gen.image(at: CMTime(seconds: min(1, max(0, (facts?.seconds ?? 0) / 3)), preferredTimescale: 600)).image { poster = UIImage(cgImage: cg) }
@@ -200,9 +208,9 @@ struct GuideView: View {
         let meta = facts.map { f in
             [VideoFacts.clock(f.seconds), SizeTarget.format(f.bytes), L(f.isTall ? "Tall" : f.size.width > f.size.height ? "Sideways" : "Square"), f.hasSound ? nil : L("No sound")]
                 .compactMap { $0 }.joined(separator: " · ")
-        } ?? L("Tap the picture to watch it")
+        } ?? (given.needsConvert ? FileReaders.legacyVideoName(videoURL?.pathExtension.lowercased() ?? "") : L("Tap the picture to watch it"))
         return HeldFileCard(thumb: poster, symbol: "film.fill", tint: Color(hex: 0x0EA5E9), title: given.name ?? L("Your video"), meta: meta, plays: true) {
-            if let u = ToolHandoff.fileURL(given.payload, name: "Video") { FileOpenInbox.shared.receive(u); path.append(.tool("fileviewer")) }
+            path.append(.open)
         }
         .accessibilityIdentifier("video-header")
     }
@@ -213,11 +221,9 @@ struct GuideView: View {
         let look = HeldFacts.symbol(given.payload)
         let canOpen = !isPhoto && given.payload.kind != .text
         return HeldFileCard(thumb: isPhoto ? previews.thumbs.first : nil, symbol: look.0, tint: look.1,
-                            title: given.name ?? (isPhoto ? clues.flatMap { Guide.caption($0) }.map { L($0) } : nil) ?? L(given.label), meta: HeldFacts.meta(given.payload, count: given.count),
-                            extra: given.count - 1,
-                            onOpen: canOpen ? {
-                                if let url = ToolHandoff.fileURL(given.payload, name: "File") { FileOpenInbox.shared.receive(url); path.append(.tool("fileviewer")) }
-                            } : nil)
+                            title: given.name ?? (isPhoto ? clues.flatMap { Guide.caption($0) }.map { L($0) } : nil) ?? L(given.label), meta: fileMeta,
+                            extra: isMany ? given.files.count - 1 : given.count - 1,
+                            onOpen: canOpen ? { path.append(.open) } : nil)
         .accessibilityIdentifier(canOpen ? "guide-just-open" : "guide-file")
     }
 
@@ -245,7 +251,21 @@ struct GuideView: View {
                 if given.count > 1, isPhoto { ChainRunView(chain: c, initialMany: given.all) } else { ChainRunView(chain: c, initial: given.payload) }
             }
         case .voices: VoicePickerView(payload: given.payload)
+        case .open: OpenedFileView(urls: FileLanding.openURLs(given))
+        case .converted(let id):
+            // An old video: the tool works on the MP4 copy, made first (progress and time left), then the tool opens.
+            if let src = videoURL {
+                ConvertThenOpen(source: src, kind: FileReaders.legacyVideoName(src.pathExtension.lowercased()), prepare: { mp4 in
+                    if id.hasPrefix("tool-") { ToolHandoff.shared.put(.video(mp4), for: String(id.dropFirst(5))) }
+                }) { mp4 in convertedDestination(id, mp4) }
+            }
         }
+    }
+
+    @ViewBuilder private func convertedDestination(_ id: String, _ mp4: URL) -> some View {
+        if id == "voices" { VoicePickerView(payload: .video(mp4)) }
+        else if id.hasPrefix("chain-"), let c = chains.first(where: { "chain-" + $0.id == id }) { ChainRunView(chain: c, initial: .video(mp4)) }
+        else if id.hasPrefix("tool-") { ToolDestination(id: String(id.dropFirst(5))) }
     }
 
     // MARK: step 3 — your result
@@ -253,6 +273,10 @@ struct GuideView: View {
     /// Open a choice inside this same walk, so Back comes straight back here (never to Home).
     private func open(_ o: Guide.Option) {
         Diagnostics.shared.crumb("Guide: opened \(o.id) with \(given.count)")
+        if given.needsConvert {
+            if case .tool(let id) = o, id == "video", path.last == .goal("cut") { VideoView.startMode = 1 }
+            path.append(.converted(o.id)); return
+        }
         switch o {
         case .tool(let id):
             if id == "video", path.last == .goal("cut") { VideoView.startMode = 1 }
@@ -261,6 +285,140 @@ struct GuideView: View {
         case .chain(let c): path.append(.chain(c.id))
         case .voices: path.append(.voices)
         }
+    }
+
+    // MARK: the Open row and the ways out — on every file page
+
+    /// "2.4 MB · PDF" under the name; for several files, how many and how big together.
+    private var fileMeta: String {
+        guard isMany else {
+            if case .file(let d, let ext) = given.payload, d.isEmpty || given.source != nil, let u = given.source {
+                let size = (try? u.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? d.count
+                return "\(SizeTarget.format(size)) · \(ext.isEmpty ? L("File") : ext.uppercased())"
+            }
+            return HeldFacts.meta(given.payload, count: given.count)
+        }
+        let total = given.files.reduce(0) { $0 + ((try? $1.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0) }
+        return "\(given.files.count) \(L("files")) · \(SizeTarget.format(total))"
+    }
+
+    /// Open: first on every file page (Manan, 14 Dec). Read, play or show the thing itself, right here.
+    private var openRow: some View {
+        Button { Diagnostics.shared.crumb("Guide: Open"); path.append(.open) } label: {
+            ActionRow(icon: kind == .video || kind == .audio ? "play.fill" : "eye.fill", tint: Color(hex: 0x2563EB),
+                      title: L("Open"), line: L(FileLanding.openLine(given)))
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("file-open")
+    }
+
+    /// Several different files: what fits them all (send them all, zip them), then each one with its own page.
+    @ViewBuilder private var manyRows: some View {
+        VStack(spacing: HandySpacing.s12) {
+            Button { SharePresenter.present(given.files) } label: {
+                ActionRow(icon: "square.and.arrow.up", tint: Color(hex: 0x10B981), title: L("Share or save them all"), line: L("Send them on together"))
+            }.buttonStyle(.plain).accessibilityIdentifier("file-share-all")
+            if TOOLS.contains(where: { $0.id == "zipmaker" }) {
+                Button {
+                    ToolHandoff.shared.putFiles(given.files, for: "zipmaker")
+                    path.append(.tool("zipmaker"))
+                } label: {
+                    ActionRow(icon: "doc.zipper", tint: Color(hex: 0x64748B), title: L("Zip them together"), line: L("One small file to send"))
+                }.buttonStyle(.plain).accessibilityIdentifier("file-zip-all")
+            }
+            Text(L("Each file")).font(HandyFont.bodyStrong).frame(maxWidth: .infinity, alignment: .leading).padding(.top, 4)
+            ForEach(Array(given.files.enumerated()), id: \.offset) { i, u in
+                Button {
+                    Task {
+                        let g = await Task.detached(priority: .userInitiated) { FileLanding.given(for: [u]) }.value
+                        each = g
+                    }
+                } label: {
+                    ActionRow(icon: FileKind.of(ext: u.pathExtension).icon, tint: Color(hex: 0x6366F1), title: u.lastPathComponent, line: L("Open it and everything for it"))
+                }.buttonStyle(.plain).accessibilityIdentifier("file-each-\(i)")
+            }
+        }
+        .sheet(item: $each) { g in GuideView(given: g, mine: mine) }
+    }
+
+    /// Open with another app, and — for a kind Tenzy has no reader for — ask us to add it. Never a dead end.
+    @ViewBuilder private var otherAppRows: some View {
+        let urls = kind == .text ? [] : (given.source.map { [$0] } ?? [])
+        if let u = urls.first {
+            VStack(spacing: HandySpacing.s12) {
+                Button { SharePresenter.present([u]) } label: {
+                    ActionRow(icon: "arrow.up.forward.app", tint: Color(hex: 0x64748B), title: L("Open with another app"), line: L("Send it to an app made for it"))
+                }.buttonStyle(.plain).accessibilityIdentifier("file-open-with")
+                if FileLanding.unknownKind(u) {
+                    Button { AskForType.send(ext: u.pathExtension, kind: L("File")) } label: {
+                        ActionRow(icon: "envelope", tint: Color(hex: 0xF59E0B), title: L("Ask us to support this file type"), line: L("One tap writes the email for you"))
+                    }.buttonStyle(.plain).accessibilityIdentifier("file-ask")
+                }
+            }
+        }
+    }
+}
+
+/// An old video, made into an MP4 on the phone before a tool works on it: progress and time left, then the tool opens
+/// already holding the MP4. Converted once — the same file opened again is instant.
+struct ConvertThenOpen<Content: View>: View {
+    let source: URL
+    let kind: String
+    /// Runs with the MP4 just before the tool appears (a tool takes its hand-off when it appears).
+    let prepare: (URL) -> Void
+    let content: (URL) -> Content
+    init(source: URL, kind: String, prepare: @escaping (URL) -> Void = { _ in }, @ViewBuilder content: @escaping (URL) -> Content) {
+        self.source = source; self.kind = kind; self.prepare = prepare; self.content = content
+    }
+    @State private var mp4: URL?
+    @State private var progress = 0.0
+    @State private var started = Date()
+    @State private var failed = false
+    @State private var cancel = ConvertVideoCard.CancelFlag()
+
+    var body: some View {
+        Group {
+            if let mp4 { content(mp4) }
+            else if failed {
+                ScrollView { NotYetCard(kind: kind, ext: source.pathExtension).padding(HandySpacing.gutter) }
+            } else {
+                VStack(alignment: .leading, spacing: HandySpacing.s12) {
+                    Label(kind, systemImage: "film.stack").font(HandyFont.bodyStrong)
+                    Text(L("Getting your video ready for this tool — it's made into an MP4 on your phone first."))
+                        .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                    ProgressView(value: progress)
+                    TimelineView(.periodic(from: started, by: 1)) { ctx in
+                        Text(left(ctx.date)).font(HandyFont.caption.monospacedDigit()).foregroundStyle(HandyColor.textSecondary)
+                    }
+                }
+                .cardStyle(padding: HandySpacing.s12)
+                .padding(HandySpacing.gutter)
+                .frame(maxHeight: .infinity, alignment: .top)
+                .accessibilityIdentifier("file-converting")
+            }
+        }
+        .background(Ground())
+        .task(id: source) { await run() }
+        .onDisappear { if mp4 == nil { cancel.on = true } }
+    }
+
+    private func left(_ now: Date) -> String {
+        let spent = now.timeIntervalSince(started)
+        guard progress > 0.03 else { return L("Starting…") }
+        let rest = max(1, spent / progress - spent)
+        return Duration.seconds(rest).formatted(.units(allowed: [.hours, .minutes, .seconds], width: .abbreviated, maximumUnitCount: 2)) + " " + L("left")
+    }
+
+    private func run() async {
+        let out = LegacyVideo.cachedOutput(for: source)
+        if FileManager.default.fileExists(atPath: out.path) { prepare(out); mp4 = out; return }
+        started = Date()
+        let flag = cancel, src = source
+        let ok: Bool = await Task.detached(priority: .userInitiated) {
+            do { try LegacyVideo.convert(src, to: out, progress: { p in Task { @MainActor in progress = p } }, cancelled: { flag.on }); return true }
+            catch { return false }
+        }.value
+        if ok { prepare(out); mp4 = out } else if !flag.on { failed = true }
     }
 }
 

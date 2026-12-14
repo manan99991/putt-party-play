@@ -13,7 +13,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: ios-repro
+  # Per branch (14 Dec): a repro started from one branch must never cancel another branch's run on the one Mac.
+  group: ios-repro-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:

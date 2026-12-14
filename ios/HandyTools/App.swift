@@ -3,6 +3,7 @@ import StoreKit
 import UIKit
 import Contacts
 import UserNotifications
+import UniformTypeIdentifiers
 
 @main
 struct TenzyApp: App {
@@ -54,7 +55,17 @@ struct TenzyApp: App {
             }
             .overlay(alignment: .bottom) { DeletedBanner() }   // after any delete: nothing is gone for good
             .copyToastHost()   // one shared "Copied" confirmation for every tool
+            // 14 Dec: a file dragged onto Tenzy from another app (iPad, or iPhone with two fingers) opens on its file page.
+            .onDrop(of: [.item], isTargeted: nil) { providers in
+                Task { @MainActor in
+                    let files = await FileLanding.files(from: providers)
+                    if !files.isEmpty { showOnboarding = false; FileLanding.openedFromOutside(files) }
+                }
+                return true
+            }
             .onChange(of: phase) { _, p in
+                // Files shared to Tenzy from the Share sheet wait in the app group: open them on their page now.
+                if p == .active, SharedFileInbox.hasWaiting { showOnboarding = false; FileLanding.checkSharedInbox() }
                 // A button outside the app (Control Center, Lock Screen, a Shortcuts automation) asked for something.
                 if p == .active { OutsideActions.run() }
                 // Automatic parking: a drive that ended while Tenzy wasn't watching gets its spot now (29 Nov).
@@ -90,6 +101,7 @@ struct TenzyApp: App {
                 if let r = Launch.route, r.hasPrefix("onboarding") { onboardingPage = Int(r.dropFirst("onboarding".count)).map { $0 - 1 } ?? 0; showOnboarding = true }
                 if crashReport == nil, !Launch.uitest { crashReport = Diagnostics.shared.takePendingCrash() }
                 RatingAsk.noteLaunch()
+                FileLanding.runTestHooks()   // UI tests only: a file handed in the way each door does
                 TenzyShortcuts.updateAppShortcutParameters()   // Siri learns every tool name, in the chosen language
             }
             .onOpenURL { url in
@@ -97,8 +109,13 @@ struct TenzyApp: App {
                 // show it straight away in File Opener.
                 if url.isFileURL {
                     showOnboarding = false
-                    FileOpenInbox.shared.receive(url)
-                    NotificationCenter.default.post(name: .openTool, object: "fileviewer")
+                    FileLanding.openedFromOutside([url])
+                    return
+                }
+                // tenzy://file — a widget or an alert that carries a file (the Share sheet's hand-off): open what's waiting.
+                if url.scheme == "tenzy", url.host == "file" {
+                    showOnboarding = false
+                    FileLanding.checkSharedInbox()
                     return
                 }
                 // tenzy://run/<id> from the My Tools widget: open that Build-your-own tool ready to run.

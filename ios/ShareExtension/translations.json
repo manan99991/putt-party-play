@@ -1,0 +1,152 @@
+{
+ "Close": {
+  "de": "Schließen",
+  "es": "Cerrar",
+  "fr": "Fermer",
+  "hi": "बंद करें",
+  "it": "Chiudi",
+  "ja": "閉じる",
+  "pt": "Fechar",
+  "zh": "关闭"
+ },
+ "Done": {
+  "de": "Fertig",
+  "es": "Listo",
+  "fr": "Terminé",
+  "hi": "हो गया",
+  "it": "Fatto",
+  "ja": "完了",
+  "pt": "Concluído",
+  "zh": "完成"
+ },
+ "It's waiting in Tenzy. Open Tenzy and it opens straight on your file.": {
+  "de": "Es wartet in Tenzy. Öffne Tenzy, dann geht es direkt bei deiner Datei auf.",
+  "es": "Te espera en Tenzy. Abre Tenzy y se abrirá directamente en tu archivo.",
+  "fr": "Il vous attend dans Tenzy. Ouvrez Tenzy, il s'ouvrira directement sur votre fichier.",
+  "hi": "यह Tenzy में इंतज़ार कर रहा है। Tenzy खोलें, यह सीधे आपकी फ़ाइल पर खुलेगा।",
+  "it": "Ti aspetta in Tenzy. Apri Tenzy e si aprirà direttamente sul tuo file.",
+  "ja": "Tenzyで待っています。Tenzyを開くと、すぐにこのファイルが開きます。",
+  "pt": "Está à sua espera no Tenzy. Abra o Tenzy e ele abre logo no seu ficheiro.",
+  "zh": "它已在 Tenzy 里等你。打开 Tenzy，会直接打开你的文件。"
+ },
+ "Nothing came through from that app. Try sharing it again, or open the file from the Files app.": {
+  "de": "Aus dieser App kam nichts an. Teile es noch einmal oder öffne die Datei in der Dateien-App.",
+  "es": "No llegó nada desde esa app. Prueba a compartirlo otra vez o abre el archivo desde la app Archivos.",
+  "fr": "Rien n'est arrivé depuis cette app. Partagez-le à nouveau ou ouvrez le fichier depuis l'app Fichiers.",
+  "hi": "उस ऐप से कुछ नहीं आया। फिर से शेयर करें, या Files ऐप से फ़ाइल खोलें।",
+  "it": "Da quell'app non è arrivato nulla. Prova a condividerlo di nuovo o apri il file dall'app File.",
+  "ja": "そのアプリから何も届きませんでした。もう一度共有するか、ファイルAppから開いてください。",
+  "pt": "Não chegou nada dessa app. Tente partilhar de novo ou abra o ficheiro na app Ficheiros.",
+  "zh": "那个应用没有传过来任何内容。请重新分享，或在“文件”App 中打开该文件。"
+ },
+ "Open": {
+  "de": "Öffnen",
+  "es": "Abrir",
+  "fr": "Ouvrir",
+  "hi": "खोलें",
+  "it": "Apri",
+  "ja": "開く",
+  "pt": "Abrir",
+  "zh": "打开"
+ },
+ "Open in Tenzy": {
+  "de": "In Tenzy öffnen",
+  "es": "Abrir en Tenzy",
+  "fr": "Ouvrir dans Tenzy",
+  "hi": "Tenzy में खोलें",
+  "it": "Apri in Tenzy",
+  "ja": "Tenzyで開く",
+  "pt": "Abrir no Tenzy",
+  "zh": "在 Tenzy 中打开"
+ },
+ "Ready in Tenzy": {
+  "de": "Bereit in Tenzy",
+  "es": "Listo en Tenzy",
+  "fr": "Prêt dans Tenzy",
+  "hi": "Tenzy में तैयार",
+  "it": "Pronto in Tenzy",
+  "ja": "Tenzyで準備完了",
+  "pt": "Pronto no Tenzy",
+  "zh": "已在 Tenzy 中准备好"
+ },
+ "See each one right here": {
+  "de": "Jede einzeln gleich hier ansehen",
+  "es": "Ve cada uno aquí mismo",
+  "fr": "Voir chacun ici même",
+  "hi": "हर एक यहीं तुरंत देखें",
+  "it": "Guardali uno per uno proprio qui",
+  "ja": "この場で1つずつ見る",
+  "pt": "Ver cada um aqui mesmo",
+  "zh": "就在这里逐个查看"
+ },
+ "See it right here": {
+  "de": "Gleich hier ansehen",
+  "es": "Velo aquí mismo",
+  "fr": "Le voir ici même",
+  "hi": "यहीं तुरंत देखें",
+  "it": "Guardalo proprio qui",
+  "ja": "この場で見る",
+  "pt": "Ver aqui mesmo",
+  "zh": "就在这里查看"
+ },
+ "Tap the Tenzy alert at the top to open it.": {
+  "de": "Tippe oben auf die Tenzy-Mitteilung, um es zu öffnen.",
+  "es": "Toca el aviso de Tenzy arriba para abrirlo.",
+  "fr": "Touchez l'alerte Tenzy en haut pour l'ouvrir.",
+  "hi": "खोलने के लिए ऊपर Tenzy की सूचना पर टैप करें।",
+  "it": "Tocca l'avviso di Tenzy in alto per aprirlo.",
+  "ja": "上に出るTenzyの通知をタップして開いてください。",
+  "pt": "Toque no aviso do Tenzy no topo para abrir.",
+  "zh": "轻点顶部的 Tenzy 通知即可打开。"
+ },
+ "Tap to open your file.": {
+  "de": "Tippen, um deine Datei zu öffnen.",
+  "es": "Toca para abrir tu archivo.",
+  "fr": "Touchez pour ouvrir votre fichier.",
+  "hi": "अपनी फ़ाइल खोलने के लिए टैप करें।",
+  "it": "Tocca per aprire il file.",
+  "ja": "タップしてファイルを開く。",
+  "pt": "Toque para abrir o seu ficheiro.",
+  "zh": "轻点打开你的文件。"
+ },
+ "Tap to open your files.": {
+  "de": "Tippen, um deine Dateien zu öffnen.",
+  "es": "Toca para abrir tus archivos.",
+  "fr": "Touchez pour ouvrir vos fichiers.",
+  "hi": "अपनी फ़ाइलें खोलने के लिए टैप करें।",
+  "it": "Tocca per aprire i file.",
+  "ja": "タップしてファイルを開く。",
+  "pt": "Toque para abrir os seus ficheiros.",
+  "zh": "轻点打开你的文件。"
+ },
+ "Tenzy opens on it, with everything it can do for this kind of file.": {
+  "de": "Tenzy öffnet sich damit – mit allem, was es für diese Art Datei kann.",
+  "es": "Tenzy se abre con él, con todo lo que puede hacer con este tipo de archivo.",
+  "fr": "Tenzy s'ouvre dessus, avec tout ce qu'il sait faire pour ce type de fichier.",
+  "hi": "Tenzy इसी पर खुलेगा, इस तरह की फ़ाइल के सारे विकल्पों के साथ।",
+  "it": "Tenzy si apre su questo file, con tutto ciò che può fare per questo tipo di file.",
+  "ja": "Tenzyがこのファイルを開き、この種類のファイルでできることをすべて表示します。",
+  "pt": "O Tenzy abre-se nele, com tudo o que consegue fazer com este tipo de ficheiro.",
+  "zh": "Tenzy 会直接打开它，并列出这类文件能做的所有事。"
+ },
+ "Your file": {
+  "de": "Deine Datei",
+  "es": "Tu archivo",
+  "fr": "Votre fichier",
+  "hi": "आपकी फ़ाइल",
+  "it": "Il tuo file",
+  "ja": "あなたのファイル",
+  "pt": "O seu ficheiro",
+  "zh": "你的文件"
+ },
+ "Your files": {
+  "de": "Deine Dateien",
+  "es": "Tus archivos",
+  "fr": "Vos fichiers",
+  "hi": "आपकी फ़ाइलें",
+  "it": "I tuoi file",
+  "ja": "あなたのファイル",
+  "pt": "Os seus ficheiros",
+  "zh": "你的文件"
+ }
+}

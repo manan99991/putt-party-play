@@ -41,6 +41,7 @@ struct ZipMakerView: View {
         }
         .onChange(of: photoPicks) { _, items in addPhotos(items) }
         .handoff("zipmaker") { p in if let u = ToolHandoff.fileURL(p) { addFiles([u]) } }
+        .onAppear { let many = ToolHandoff.shared.takeFiles("zipmaker"); if !many.isEmpty { addFiles(many) } }
     }
 
     private var editor: some View {

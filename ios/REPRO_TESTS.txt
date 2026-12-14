@@ -1,1 +1,2 @@
-HandyToolsUITests/PromiseTests/testMyDaySavesFirstThenOffersAShortMessage
+HandyToolsTests/FileLandingTests
+HandyToolsUITests/FileOpenTests

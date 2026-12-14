@@ -3,6 +3,7 @@ import WebKit
 import QuickLook
 import ImageIO
 import UIKit
+import AVFoundation
 
 /// Shows whatever FileReaders made of a file, in the way that kind of thing is meant to be gone through: a book
 /// you page through by chapter with your place kept, a comic page by page, an email with its attachments, a
@@ -13,6 +14,9 @@ struct FileReaderView: View {
     /// When set, a file opened from inside (a ZIP entry, an attachment) that a Tenzy tool can work on gets a
     /// "Use in a tool" button that hands it on.
     var useInTool: ((Given) -> Void)? = nil
+    /// 14 Dec: when set, a file inside (a ZIP entry, an email attachment) opens on its own file page through this,
+    /// the same page every other file gets, instead of a bare preview.
+    var onInner: ((URL) -> Void)? = nil
     @State private var reading: FileReaders.Reading?
     @State private var inner: URL?
 
@@ -58,11 +62,11 @@ struct FileReaderView: View {
         case .comic(let pages):
             ComicReader(pages: pages, key: url.lastPathComponent)
         case .email(let e):
-            EmailReader(email: e) { name, data in inner = temp(name, data) }
+            EmailReader(email: e) { name, data in openInner(temp(name, data)) }
         case .database(let tables):
             DatabaseReader(tables: tables, name: url.deletingPathExtension().lastPathComponent)
         case .archive(let entries, let kind):
-            ArchiveReader(entries: entries, kind: kind) { e in if let d = e.data() { inner = temp((e.name as NSString).lastPathComponent, d) } }
+            ArchiveReader(entries: entries, kind: kind) { e in if let d = e.data() { openInner(temp((e.name as NSString).lastPathComponent, d)) } }
         case .webVideo(let u):
             WebVideo(url: u).frame(height: 420).clipShape(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
         case .image(let img):
@@ -81,6 +85,11 @@ struct FileReaderView: View {
                 AskForTypeButton(ext: url.pathExtension, kind: kind)
             }.frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12)
         }
+    }
+
+    private func openInner(_ u: URL?) {
+        guard let u else { return }
+        if let onInner { onInner(u) } else { inner = u }
     }
 
     private func temp(_ name: String, _ data: Data) -> URL? {
@@ -544,6 +553,8 @@ struct ConvertVideoCard: View {
     @State private var failed = false
     @State private var working = false
     @State private var cancel = CancelFlag()
+    /// How long the finished MP4 plays — shown, and read by the tests (a converted file must really play).
+    @State private var seconds: Double?
 
     final class CancelFlag: @unchecked Sendable { var on = false }
 
@@ -551,6 +562,14 @@ struct ConvertVideoCard: View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             if let result {
                 QuickLookPreview(url: result).frame(height: 320).clipShape(RoundedRectangle(cornerRadius: HandyRadius.input))
+                if let seconds {
+                    Label("\(L("Plays for")) \(VideoFacts.clock(seconds))", systemImage: "checkmark.circle.fill")
+                        .font(HandyFont.caption).foregroundStyle(HandyColor.success)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(Text("\(L("Plays for")) \(VideoFacts.clock(seconds))"))
+                        .accessibilityValue(String(format: "%.2f", seconds))
+                        .accessibilityIdentifier("file-converted")
+                }
                 ShareLink(item: result) { Label(L("Save or share the MP4"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }.primaryButton()
                 Text(L("Made into an MP4 on your phone so it plays everywhere. The original file is unchanged."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
@@ -567,6 +586,11 @@ struct ConvertVideoCard: View {
         .frame(maxWidth: .infinity, alignment: .leading).cardStyle(padding: HandySpacing.s12)
         .accessibilityIdentifier("file-convert")
         .task(id: source) { await run() }
+        .task(id: result) {
+            guard let result else { return }
+            let d = (try? await AVURLAsset(url: result).load(.duration))?.seconds ?? 0
+            seconds = d.isFinite ? d : 0
+        }
         .onDisappear { cancel.on = true }
     }
 
