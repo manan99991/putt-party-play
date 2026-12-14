@@ -83,8 +83,8 @@ object ChainStore {
  * anywhere else. The person's own tools come first, and only tools this phone can run are listed.
  */
 @Composable
-fun ShareToToolScreen(uri: Uri?, mime: String? = "image/*", text: String? = null, otherWay: String = "Just open the file", onOpenInstead: () -> Unit,
-                      openFirst: (() -> Unit)? = null, openLine: String = "Read it here") {
+fun ShareToToolScreen(uri: Uri?, mime: String? = "image/*", text: String? = null, otherWay: String = "Just open the file",
+                      openFirst: (() -> Unit)? = null, openLine: String = "Read it here", onOpenInstead: () -> Unit) {
     val ctx = LocalContext.current
     val kind = kindOf(if (uri != null) mime else null, !text.isNullOrBlank()) ?: Kind.IMAGE
     val tools = remember(kind, text) { ChainOffers.forKind(kind, ChainStore.load(ctx), ChainStore.lastShared(ctx), if (kind == Kind.TEXT) text else null).filter { ExtraSteps.unavailable(ctx, it) == null } }
