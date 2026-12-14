@@ -119,6 +119,26 @@ fun FileViewerToolScreen(initialUri: Uri? = null) {
             Box(Modifier.fillMaxWidth().padding(top = HandyTokens.Space24), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = HandyColors.Accent) }
         } else if (u != null && m != null) {
             Spacer(Modifier.height(HandyTokens.Space12))
+            FileShown(u, m)
+        }
+    }
+}
+
+/** 14 Dec: one file, shown the way its kind is meant to be read — the File Opener page, and each file under Open on the
+ *  file page (FileOptionsScreen), several one after another. Reads the file itself (off the main thread). */
+@Composable
+fun FilePreview(uri: Uri) {
+    val ctx = LocalContext.current
+    var meta by remember(uri) { mutableStateOf<FileViewer.Meta?>(null) }
+    LaunchedEffect(uri) { meta = withContext(Dispatchers.IO) { runCatching { FileViewer.probe(ctx, uri) }.getOrNull() } }
+    val m = meta
+    if (m == null) { CircularProgressIndicator(color = HandyColors.Accent); return }
+    FileShown(uri, m)
+}
+
+@Composable
+private fun FileShown(u: Uri, m: FileViewer.Meta) {
+    Column {
             HeaderCard(u, m)
             Spacer(Modifier.height(HandyTokens.Space12))
             when (m.kind) {
@@ -135,7 +155,6 @@ fun FileViewerToolScreen(initialUri: Uri? = null) {
                 FileViewer.Kind.DOC -> DocRenderer(u)
                 FileViewer.Kind.BINARY -> BinaryRenderer(u, m.name)
             }
-        }
     }
 }
 
@@ -176,7 +195,7 @@ private fun kindIcon(k: FileViewer.Kind) = when (k) {
     else -> Icons.Outlined.InsertDriveFile
 }
 
-private fun openExternally(ctx: android.content.Context, uri: Uri, mime: String) {
+internal fun openExternally(ctx: android.content.Context, uri: Uri, mime: String) {
     try {
         val i = Intent(Intent.ACTION_VIEW).setDataAndType(uri, mime.ifEmpty { "*/*" }).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
         ctx.startActivity(Intent.createChooser(i, "Open with").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -728,7 +747,7 @@ private fun kv(label: String, value: String) {
 
 /** "Not yet, tell us": a thankful one-tap email asking us to support this kind of file. */
 @Composable
-private fun AskForType(name: String) {
+internal fun AskForType(name: String) {
     val ctx = LocalContext.current
     val ext = name.substringAfterLast('.', "").lowercase().take(8)
     Text(com.handytools.app.I18n.t("Thank you for trying Tenzy with this file. Tell us and we'll look at adding it in a coming update."),

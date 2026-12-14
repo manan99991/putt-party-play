@@ -40228,5 +40228,135 @@
   "ja": "ラジオ",
   "pt": "Rádio",
   "zh": "收音机"
+ },
+ "See what's inside": {
+  "de": "Sehen, was drin ist",
+  "es": "Mira lo que hay dentro",
+  "fr": "Voir ce qu'il contient",
+  "hi": "अंदर क्या है देखें",
+  "it": "Guarda cosa c'è dentro",
+  "ja": "中身を見る",
+  "pt": "Ver o que tem dentro",
+  "zh": "查看里面的内容"
+ },
+ "Play it here": {
+  "de": "Hier abspielen",
+  "es": "Reprodúcelo aquí",
+  "fr": "Le lire ici",
+  "hi": "यहीं चलाएँ",
+  "it": "Riproducilo qui",
+  "ja": "ここで再生",
+  "pt": "Reproduzir aqui",
+  "zh": "在这里播放"
+ },
+ "See it full size": {
+  "de": "In voller Größe ansehen",
+  "es": "Velo a tamaño completo",
+  "fr": "Voir en taille réelle",
+  "hi": "पूरे आकार में देखें",
+  "it": "Guardala a grandezza piena",
+  "ja": "フルサイズで見る",
+  "pt": "Ver em tamanho real",
+  "zh": "查看原尺寸"
+ },
+ "Read it here": {
+  "de": "Hier lesen",
+  "es": "Léelo aquí",
+  "fr": "Le lire ici",
+  "hi": "यहीं पढ़ें",
+  "it": "Leggilo qui",
+  "ja": "ここで読む",
+  "pt": "Ler aqui",
+  "zh": "在这里阅读"
+ },
+ "File options": {
+  "de": "Dateioptionen",
+  "es": "Opciones del archivo",
+  "fr": "Options du fichier",
+  "hi": "फ़ाइल विकल्प",
+  "it": "Opzioni file",
+  "ja": "ファイルのオプション",
+  "pt": "Opções do arquivo",
+  "zh": "文件选项"
+ },
+ "Nothing came through from that app. Try sharing it again, or open the file from the Files app.": {
+  "de": "Aus dieser App kam nichts an. Teile es noch einmal oder öffne die Datei in der Dateien-App.",
+  "es": "No llegó nada desde esa app. Prueba a compartirlo otra vez o abre el archivo desde la app Archivos.",
+  "fr": "Rien n'est arrivé depuis cette app. Partagez-le à nouveau ou ouvrez le fichier depuis l'app Fichiers.",
+  "hi": "उस ऐप से कुछ नहीं आया। फिर से शेयर करें, या Files ऐप से फ़ाइल खोलें।",
+  "it": "Da quell'app non è arrivato nulla. Prova a condividerlo di nuovo o apri il file dall'app File.",
+  "ja": "そのアプリから何も届きませんでした。もう一度共有するか、ファイルAppから開いてください。",
+  "pt": "Não chegou nada dessa app. Tente partilhar de novo ou abra o ficheiro na app Ficheiros.",
+  "zh": "那个应用没有传过来任何内容。请重新分享，或在“文件”App 中打开该文件。"
+ },
+ "Send it to an app made for it": {
+  "de": "An eine passende App senden",
+  "es": "Envíalo a una app hecha para ello",
+  "fr": "L'envoyer à une app faite pour ça",
+  "hi": "इसके लिए बने ऐप में भेजें",
+  "it": "Invialo a un'app fatta apposta",
+  "ja": "対応するAppに送る",
+  "pt": "Enviar para uma app feita para isso",
+  "zh": "发送到合适的 App"
+ },
+ "Send it on, or keep a copy": {
+  "de": "Weitergeben oder eine Kopie behalten",
+  "es": "Envíalo o guarda una copia",
+  "fr": "L'envoyer ou en garder une copie",
+  "hi": "आगे भेजें, या एक कॉपी रखें",
+  "it": "Invialo o tienine una copia",
+  "ja": "送る、またはコピーを保存",
+  "pt": "Enviar ou guardar uma cópia",
+  "zh": "发送出去，或保存一份"
+ },
+ "See each one here": {
+  "de": "Jede einzeln hier ansehen",
+  "es": "Ve cada uno aquí",
+  "fr": "Voir chacun ici",
+  "hi": "हर एक यहीं देखें",
+  "it": "Guardali uno per uno qui",
+  "ja": "ここで1つずつ見る",
+  "pt": "Ver cada um aqui",
+  "zh": "在这里逐个查看"
+ },
+ "Share or save them all": {
+  "de": "Alle teilen oder sichern",
+  "es": "Comparte o guarda todos",
+  "fr": "Tout partager ou enregistrer",
+  "hi": "सब शेयर या सेव करें",
+  "it": "Condividi o salva tutti",
+  "ja": "すべて共有・保存",
+  "pt": "Partilhar ou guardar todos",
+  "zh": "全部分享或保存"
+ },
+ "Send them on together": {
+  "de": "Alle zusammen weitergeben",
+  "es": "Envíalos todos juntos",
+  "fr": "Les envoyer tous ensemble",
+  "hi": "सबको एक साथ भेजें",
+  "it": "Inviali tutti insieme",
+  "ja": "まとめて送る",
+  "pt": "Enviá-los todos juntos",
+  "zh": "一起发送"
+ },
+ "Each file": {
+  "de": "Jede Datei",
+  "es": "Cada archivo",
+  "fr": "Chaque fichier",
+  "hi": "हर फ़ाइल",
+  "it": "Ogni file",
+  "ja": "ファイルごと",
+  "pt": "Cada ficheiro",
+  "zh": "每个文件"
+ },
+ "Open it and everything for it": {
+  "de": "Öffnen und alles dafür",
+  "es": "Ábrelo y todo lo que puedes hacer",
+  "fr": "L'ouvrir, et tout le reste",
+  "hi": "खोलें और इसके सारे विकल्प",
+  "it": "Aprilo e tutto ciò che puoi farci",
+  "ja": "開く・できることすべて",
+  "pt": "Abri-lo e tudo o que dá para fazer",
+  "zh": "打开它及所有相关操作"
  }
 }
