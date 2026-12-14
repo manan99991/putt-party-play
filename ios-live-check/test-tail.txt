@@ -1,40 +1,40 @@
-2026-12-14 05:29:50.091232+0000 HandyTools[62130:302318] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 05:29:51.933912+0000 HandyTools[62130:310158] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 05:29:51.934085+0000 HandyTools[62130:310158] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 05:29:52.744211+0000 HandyTools[62130:302318] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 05:29:56.461242+0000 HandyTools[62130:310158] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 05:29:56.461627+0000 HandyTools[62130:310158] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 05:29:58.163594+0000 HandyTools[62130:308628] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 05:29:58.207918+0000 HandyTools[62130:308628] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 05:29:58.285110+0000 HandyTools[62130:302318] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 05:29:58.917628+0000 HandyTools[62130:305143] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 05:29:59.938218+0000 HandyTools[62130:310158] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 05:29:59.940861+0000 HandyTools[62130:310158] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 05:30:01.230239+0000 HandyTools[62130:308628] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 05:30:02.080451+0000 HandyTools[62130:305143] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 05:30:02.087910+0000 HandyTools[62130:305143] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 05:30:09.271277+0000 HandyTools[62130:310158] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 05:30:09.277124+0000 HandyTools[62130:310158] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 05:30:12.741845+0000 HandyTools[62130:310158] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 05:30:12.742513+0000 HandyTools[62130:310158] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 05:30:13.203833+0000 HandyTools[62130:309828] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 05:30:13.521173+0000 HandyTools[62130:309829] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 05:30:13.685624+0000 HandyTools[62130:305143] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 05:30:16.477770+0000 HandyTools[62130:310158] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 05:30:16.482998+0000 HandyTools[62130:310158] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 05:30:17.211356+0000 HandyTools[62130:305141] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 05:30:17.488838+0000 HandyTools[62130:308628] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 05:30:17.802992+0000 HandyTools[62130:310158] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 05:30:17.804212+0000 HandyTools[62130:310158] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 05:30:18.728158+0000 HandyTools[62130:310158] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 05:30:18.734412+0000 HandyTools[62130:310158] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 05:30:19.897755+0000 HandyTools[62130:310158] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 05:30:19.898882+0000 HandyTools[62130:310158] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 05:30:21.150960+0000 HandyTools[62130:310158] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 05:30:21.151288+0000 HandyTools[62130:310158] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 05:30:21.905289+0000 HandyTools[62130:310158] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 05:30:21.905519+0000 HandyTools[62130:310158] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 05:30:22.840771+0000 HandyTools[62130:310158] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 05:30:22.842389+0000 HandyTools[62130:310158] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 05:30:23.823343+0000 HandyTools[62130:310158] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 05:30:23.827877+0000 HandyTools[62130:310158] [] (Fig) signalled err=-12900 at <>:1250
+    t =   210.65s         Wait for com.tenzy.toolkit to idle
+    t =   210.65s         Find the Target Application 'com.tenzy.toolkit'
+    t =   210.70s         Check for interrupting elements affecting "Tenzy" Application
+    t =   211.58s         Synthesize event
+    t =   212.02s         Wait for com.tenzy.toolkit to idle
+    t =   213.33s     Requesting snapshot of accessibility hierarchy for app with pid 52407
+    t =   213.95s     Requesting snapshot of accessibility hierarchy for app with pid 52407
+    t =   214.05s     Terminate com.tenzy.toolkit:52407
+    t =   215.05s Tear Down
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart2]' passed (215.676 seconds).
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart3]' started.
+    t =     0.00s Start Test at 2026-12-14 05:39:59.781
+    t =     0.13s Set Up
+    t =     0.13s SMOKE medreminder
+SMOKE| medreminder opening at 2026-12-14 05:39:59 +0000
+    t =     0.13s     Open com.tenzy.toolkit
+    t =     0.13s         Launch com.tenzy.toolkit
+2026-12-14 05:40:00.108 xcodebuild[30706:83371] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 05:40:00.108 xcodebuild[30706:83371] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.02s             Setting up automation session
+    t =    12.00s             Wait for com.tenzy.toolkit to idle
+    t =    17.54s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =    18.54s     Requesting snapshot of accessibility hierarchy for app with pid 53565
+    t =    19.67s     Requesting snapshot of accessibility hierarchy for app with pid 53565
+    t =    19.76s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =    19.76s         Wait for com.tenzy.toolkit to idle
+    t =    19.77s         Find the Target Application 'com.tenzy.toolkit'
+    t =    19.81s         Check for interrupting elements affecting "Tenzy" Application
+    t =    19.88s         Synthesize event
+    t =    20.33s         Wait for com.tenzy.toolkit to idle
+    t =    21.40s     Requesting snapshot of accessibility hierarchy for app with pid 53565
+    t =    21.62s     Requesting snapshot of accessibility hierarchy for app with pid 53565
+    t =    21.69s     Terminate com.tenzy.toolkit:53565
+    t =    22.70s SMOKE pricewatch
+SMOKE| pricewatch opening at 2026-12-14 05:40:22 +0000
+    t =    22.70s     Open com.tenzy.toolkit
+    t =    22.70s         Launch com.tenzy.toolkit
+2026-12-14 05:40:22.489 xcodebuild[30706:83371] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 05:40:22.489 xcodebuild[30706:83371] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    23.17s             Setting up automation session
