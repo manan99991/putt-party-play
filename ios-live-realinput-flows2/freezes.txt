@@ -1,1 +1,0 @@
-SLOW| main thread busy at 04:08:59 (sample 3): 60% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance LiveWorkingCard | protocol witness for static View._makeViewList(view:inputs:) in conformance WorkingCard | protocol witness for View.body.getter in conformance TodayForYou | TodayForYou.body.getter
