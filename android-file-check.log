@@ -6,7 +6,7 @@ exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:192:108: warning: 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:195:28: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:486:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-BUILD SUCCESSFUL in 5m 46s
+BUILD SUCCESSFUL in 6m
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libbarhopper_v3.so, libdatastore_shared_counter.so, libface_detector_v2_jni.so, libimage_processing_util_jni.so, liblanguage_id_l2c_jni.so, libmlkit_google_ocr_pipeline.so, libmlkitcommonpipeline.so, libsurface_util_jni.so, libtensorflowlite_jni.so, libtranslate_jni.so, libxeno_native.so.
 e: Daemon compilation failed: null
 exception: app/src/main/java/com/handytools/app/tools/power/ConverterToolScreen.kt:267:63: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
@@ -16,8 +16,8 @@ exception: app/src/main/java/com/handytools/app/tools/power/FileOptionsScreen.kt
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:192:108: warning: 'val Icons.Outlined.Article: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Article.
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:195:28: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
 exception: app/src/main/java/com/handytools/app/tools/power/FileViewerToolScreen.kt:486:103: warning: 'val Icons.Outlined.InsertDriveFile: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.InsertDriveFile.
-BUILD SUCCESSFUL in 6m 4s
--rw-r--r-- 1 runner runner 375837207 Dec 14 16:29 app/build/outputs/apk/debug/app-debug.apk
+BUILD SUCCESSFUL in 6m 14s
+-rw-r--r-- 1 runner runner 375837207 Dec 14 16:46 app/build/outputs/apk/debug/app-debug.apk
 FILEOPEN| Open with, file:// MKV, no type: page ok
 
 == device tests
