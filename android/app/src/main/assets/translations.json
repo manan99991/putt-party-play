@@ -35428,5 +35428,15 @@
   "ja": "交通事故のあと",
   "pt": "Depois de um acidente de carro",
   "zh": "车祸之后"
+ },
+ "Or open it in a sound tool": {
+  "de": "Oder in einem Audio-Tool öffnen",
+  "es": "O ábrelo en una herramienta de sonido",
+  "fr": "Ou ouvrez-le dans un outil audio",
+  "hi": "या इसे किसी साउंड टूल में खोलें",
+  "it": "Oppure aprilo in uno strumento audio",
+  "ja": "またはサウンドツールで開く",
+  "pt": "Ou abra-o numa ferramenta de som",
+  "zh": "或在声音工具中打开"
  }
 }
