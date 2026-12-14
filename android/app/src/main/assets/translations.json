@@ -50558,5 +50558,435 @@
   "ja": "保存中…",
   "pt": "Salvando…",
   "zh": "正在保存…"
+ },
+ "Emergency light": {
+  "de": "Notlicht",
+  "es": "Luz de emergencia",
+  "fr": "Lumière d'urgence",
+  "hi": "आपातकालीन रोशनी",
+  "it": "Luce di emergenza",
+  "ja": "緊急ライト",
+  "pt": "Luz de emergência",
+  "zh": "紧急灯"
+ },
+ "Sound a siren with it": {
+  "de": "Dazu eine Sirene abspielen",
+  "es": "Hacer sonar una sirena",
+  "fr": "Faire retentir une sirène",
+  "hi": "साथ में सायरन बजाएँ",
+  "it": "Suona anche una sirena",
+  "ja": "サイレンも鳴らす",
+  "pt": "Tocar uma sirene junto",
+  "zh": "同时响起警笛"
+ },
+ "Pattern": {
+  "de": "Muster",
+  "es": "Patrón",
+  "fr": "Motif",
+  "hi": "पैटर्न",
+  "it": "Motivo",
+  "ja": "パターン",
+  "pt": "Padrão",
+  "zh": "图案"
+ },
+ "Emergency light is on": {
+  "de": "Notlicht ist an",
+  "es": "La luz de emergencia está encendida",
+  "fr": "La lumière d'urgence est allumée",
+  "hi": "आपातकालीन रोशनी चालू है",
+  "it": "La luce di emergenza è accesa",
+  "ja": "緊急ライトがオンです",
+  "pt": "A luz de emergência está ligada",
+  "zh": "紧急灯已开启"
+ },
+ "Mute siren": {
+  "de": "Sirene stumm",
+  "es": "Silenciar sirena",
+  "fr": "Couper la sirène",
+  "hi": "सायरन बंद करें",
+  "it": "Silenzia sirena",
+  "ja": "サイレンを消す",
+  "pt": "Silenciar sirene",
+  "zh": "静音警笛"
+ },
+ "Siren on": {
+  "de": "Sirene an",
+  "es": "Sirena activada",
+  "fr": "Sirène activée",
+  "hi": "सायरन चालू",
+  "it": "Sirena attiva",
+  "ja": "サイレンをオン",
+  "pt": "Sirene ligada",
+  "zh": "打开警笛"
+ },
+ "Flash when someone calls": {
+  "de": "Blitz bei Anrufen",
+  "es": "Flash al recibir llamadas",
+  "fr": "Flash quand on vous appelle",
+  "hi": "कॉल आने पर फ़्लैश",
+  "it": "Flash quando qualcuno chiama",
+  "ja": "着信時にフラッシュ",
+  "pt": "Flash quando alguém liga",
+  "zh": "来电时闪光"
+ },
+ "Flashlight+ test": {
+  "de": "Flashlight+-Test",
+  "es": "Prueba de Flashlight+",
+  "fr": "Test Flashlight+",
+  "hi": "Flashlight+ टेस्ट",
+  "it": "Prova di Flashlight+",
+  "ja": "Flashlight+ テスト",
+  "pt": "Teste do Flashlight+",
+  "zh": "Flashlight+ 测试"
+ },
+ "Did the flash blink? Then calls and alerts will blink it too.": {
+  "de": "Hat der Blitz geblinkt? Dann blinkt er auch bei Anrufen und Hinweisen.",
+  "es": "¿Parpadeó el flash? Entonces también lo hará con llamadas y avisos.",
+  "fr": "Le flash a clignoté ? Alors il clignotera aussi pour les appels et alertes.",
+  "hi": "फ़्लैश चमका? तो कॉल और अलर्ट पर भी चमकेगा।",
+  "it": "Il flash ha lampeggiato? Allora lampeggerà anche per chiamate e avvisi.",
+  "ja": "フラッシュは点滅しましたか？それなら着信や通知でも点滅します。",
+  "pt": "O flash piscou? Então vai piscar também em chamadas e alertas.",
+  "zh": "闪光灯闪了吗？那么来电和提醒时也会闪。"
+ },
+ "Never": {
+  "de": "Nie",
+  "es": "Nunca",
+  "fr": "Jamais",
+  "hi": "कभी नहीं",
+  "it": "Mai",
+  "ja": "しない",
+  "pt": "Nunca",
+  "zh": "从不"
+ },
+ "Stop the emergency light": {
+  "de": "Notlicht ausschalten",
+  "es": "Apagar la luz de emergencia",
+  "fr": "Arrêter la lumière d'urgence",
+  "hi": "इमरजेंसी लाइट बंद करें",
+  "it": "Spegni la luce d'emergenza",
+  "ja": "緊急ライトを止める",
+  "pt": "Parar a luz de emergência",
+  "zh": "关闭紧急灯光"
+ },
+ "See calls and messages in a loud room or with the sound off: Android can blink the flash for every call and alert. Turn on Flash notifications in Settings › Accessibility (on some phones it's under Notifications).": {
+  "de": "Anrufe und Nachrichten auch im lauten Raum oder ohne Ton sehen: Android kann bei jedem Anruf und jeder Meldung blitzen. Schalte „Blitzbenachrichtigungen“ unter Einstellungen › Bedienungshilfen ein (bei manchen Handys unter Benachrichtigungen).",
+  "es": "Ve llamadas y mensajes en un sitio ruidoso o sin sonido: Android puede hacer parpadear el flash con cada llamada y aviso. Activa «Notificaciones con flash» en Ajustes › Accesibilidad (en algunos móviles está en Notificaciones).",
+  "fr": "Voyez appels et messages dans le bruit ou sans le son : Android peut faire clignoter le flash à chaque appel et alerte. Activez « Notifications flash » dans Paramètres › Accessibilité (sur certains téléphones, sous Notifications).",
+  "hi": "शोर वाली जगह या साइलेंट में भी कॉल और मैसेज देखें: Android हर कॉल और अलर्ट पर फ़्लैश चमका सकता है। सेटिंग्स › सुलभता में “फ़्लैश नोटिफ़िकेशन” चालू करें (कुछ फ़ोन में यह नोटिफ़िकेशन में होता है)।",
+  "it": "Vedi chiamate e messaggi in un posto rumoroso o senza audio: Android può far lampeggiare il flash a ogni chiamata e avviso. Attiva «Notifiche con flash» in Impostazioni › Accessibilità (su alcuni telefoni è in Notifiche).",
+  "ja": "騒がしい場所や消音中でも着信や通知がわかります：Androidは着信・通知のたびにフラッシュを点滅できます。「設定 › ユーザー補助」で「フラッシュ通知」をオンにしてください（機種によっては「通知」にあります）。",
+  "pt": "Veja ligações e mensagens num lugar barulhento ou sem som: o Android pode piscar o flash a cada ligação e alerta. Ative “Notificações com flash” em Configurações › Acessibilidade (em alguns celulares fica em Notificações).",
+  "zh": "在嘈杂环境或静音时也能看到来电和消息：Android 可在每次来电和提醒时闪烁闪光灯。请在“设置 › 无障碍”中开启“闪光通知”（部分手机在“通知”中）。"
+ },
+ "Packed": {
+  "de": "Gepackt",
+  "es": "Empaquetado",
+  "fr": "Compressé",
+  "hi": "पैक किया",
+  "it": "Compresso",
+  "ja": "まとめました",
+  "pt": "Compactado",
+  "zh": "已打包"
+ },
+ "Photos and videos are already compressed, so the zip is about the same size — it's one tidy file to send.": {
+  "de": "Fotos und Videos sind schon komprimiert, die Zip ist also etwa gleich groß – aber eine ordentliche Datei zum Senden.",
+  "es": "Fotos y vídeos ya están comprimidos, así que el zip pesa casi lo mismo: es un único archivo ordenado para enviar.",
+  "fr": "Photos et vidéos sont déjà compressées : le zip fait à peu près la même taille, mais c'est un seul fichier à envoyer.",
+  "hi": "फ़ोटो और वीडियो पहले से कंप्रेस होते हैं, इसलिए zip लगभग उतना ही बड़ा है — पर भेजने के लिए एक साफ़ फ़ाइल।",
+  "it": "Foto e video sono già compressi, quindi lo zip ha circa la stessa dimensione: è un unico file ordinato da inviare.",
+  "ja": "写真や動画はすでに圧縮済みのため、サイズはほぼ同じ — 送りやすい1つのファイルです。",
+  "pt": "Fotos e vídeos já são comprimidos, então o zip tem quase o mesmo tamanho — é um único arquivo organizado para enviar.",
+  "zh": "照片和视频本身已压缩，所以zip大小差不多——但打成一个文件更方便发送。"
+ },
+ "Small enough to email.": {
+  "de": "Klein genug für E-Mail.",
+  "es": "Cabe en un correo.",
+  "fr": "Assez petit pour l'e-mail.",
+  "hi": "ईमेल के लिए काफ़ी छोटा।",
+  "it": "Abbastanza piccolo per email.",
+  "ja": "メールで送れるサイズです。",
+  "pt": "Pequeno o suficiente para email.",
+  "zh": "大小可以用邮件发送。"
+ },
+ "Back to the files": {
+  "de": "Zurück zu den Dateien",
+  "es": "Volver a los archivos",
+  "fr": "Retour aux fichiers",
+  "hi": "फ़ाइलों पर वापस",
+  "it": "Torna ai file",
+  "ja": "ファイルに戻る",
+  "pt": "Voltar aos arquivos",
+  "zh": "返回文件"
+ },
+ "Add files or photos. Tenzy packs them into one .zip that opens on any phone or computer.": {
+  "de": "Füge Dateien oder Fotos hinzu. Tenzy packt sie in eine .zip, die sich auf jedem Telefon oder Computer öffnet.",
+  "es": "Añade archivos o fotos. Tenzy los empaqueta en un .zip que se abre en cualquier teléfono u ordenador.",
+  "fr": "Ajoutez des fichiers ou photos. Tenzy les regroupe dans un .zip lisible sur tout téléphone ou ordinateur.",
+  "hi": "फ़ाइलें या फ़ोटो जोड़ें। Tenzy उन्हें एक .zip में पैक करता है जो किसी भी फ़ोन या कंप्यूटर पर खुलती है।",
+  "it": "Aggiungi file o foto. Tenzy li raccoglie in un .zip che si apre su qualsiasi telefono o computer.",
+  "ja": "ファイルや写真を追加すると、Tenzyがどの端末でも開ける1つの.zipにまとめます。",
+  "pt": "Adicione arquivos ou fotos. O Tenzy junta tudo num .zip que abre em qualquer telefone ou computador.",
+  "zh": "添加文件或照片，Tenzy打包成任何手机和电脑都能打开的.zip。"
+ },
+ "Add photos": {
+  "de": "Fotos hinzufügen",
+  "es": "Añadir fotos",
+  "fr": "Ajouter des photos",
+  "hi": "फ़ोटो जोड़ें",
+  "it": "Aggiungi foto",
+  "ja": "写真を追加",
+  "pt": "Adicionar fotos",
+  "zh": "添加照片"
+ },
+ "Make photos smaller (good for email)": {
+  "de": "Fotos verkleinern (gut für E-Mail)",
+  "es": "Reducir las fotos (ideal para correo)",
+  "fr": "Réduire les photos (idéal pour l'e-mail)",
+  "hi": "फ़ोटो छोटी करें (ईमेल के लिए अच्छा)",
+  "it": "Rimpicciolisci le foto (ideale per email)",
+  "ja": "写真を小さくする（メール向け）",
+  "pt": "Reduzir as fotos (bom para email)",
+  "zh": "缩小照片（适合邮件）"
+ },
+ "Remove where photos were taken": {
+  "de": "Aufnahmeort aus Fotos entfernen",
+  "es": "Quitar dónde se hicieron las fotos",
+  "fr": "Retirer le lieu de prise de vue",
+  "hi": "फ़ोटो कहाँ ली गई, यह हटाएँ",
+  "it": "Rimuovi dove sono state scattate le foto",
+  "ja": "撮影場所を削除",
+  "pt": "Remover onde as fotos foram tiradas",
+  "zh": "移除照片拍摄地点"
+ },
+ "Applies to the photos in this zip only. Your originals don't change. Photos are saved as JPEG so they open everywhere.": {
+  "de": "Gilt nur für die Fotos in diesem Zip. Deine Originale bleiben unverändert. Fotos werden als JPEG gespeichert, damit sie überall aufgehen.",
+  "es": "Solo afecta a las fotos de este zip. Tus originales no cambian. Se guardan como JPEG para que se abran en cualquier sitio.",
+  "fr": "Ne concerne que les photos de ce zip. Vos originaux ne changent pas. Elles sont enregistrées en JPEG pour s'ouvrir partout.",
+  "hi": "सिर्फ़ इस zip की फ़ोटो पर लागू। आपकी असली फ़ोटो नहीं बदलतीं। फ़ोटो JPEG में सेव होती हैं ताकि हर जगह खुलें।",
+  "it": "Vale solo per le foto in questo zip. Gli originali non cambiano. Le foto sono salvate in JPEG così si aprono ovunque.",
+  "ja": "この zip 内の写真だけに適用され、元の写真は変わりません。どこでも開けるよう JPEG で保存します。",
+  "pt": "Só se aplica às fotos deste zip. Os originais não mudam. As fotos ficam em JPEG para abrirem em todo o lado.",
+  "zh": "只作用于此 zip 中的照片，原图不变。照片存为 JPEG，任何地方都能打开。"
+ },
+ "Zip name": {
+  "de": "Zip-Name",
+  "es": "Nombre del zip",
+  "fr": "Nom du zip",
+  "hi": "Zip का नाम",
+  "it": "Nome dello zip",
+  "ja": "Zipの名前",
+  "pt": "Nome do zip",
+  "zh": "Zip名称"
+ },
+ "Packing…": {
+  "de": "Wird gepackt …",
+  "es": "Empaquetando…",
+  "fr": "Compression…",
+  "hi": "पैक हो रहा है…",
+  "it": "Compressione…",
+  "ja": "まとめています…",
+  "pt": "Compactando…",
+  "zh": "正在打包…"
+ },
+ "Make zip": {
+  "de": "Zip erstellen",
+  "es": "Crear zip",
+  "fr": "Créer le zip",
+  "hi": "zip बनाएँ",
+  "it": "Crea zip",
+  "ja": "zipを作成",
+  "pt": "Criar zip",
+  "zh": "生成zip"
+ },
+ "Over 25 MB — too big for most email. Turn on Make photos smaller, or send it through a link (Drive, Dropbox).": {
+  "de": "Über 25 MB – zu groß für die meisten E-Mails. Schalte „Fotos verkleinern“ ein oder sende es als Link (Drive, Dropbox).",
+  "es": "Más de 25 MB: demasiado para la mayoría de correos. Activa «Hacer las fotos más pequeñas» o envíalo con un enlace (Drive, Dropbox).",
+  "fr": "Plus de 25 Mo — trop lourd pour la plupart des e-mails. Activez « Réduire les photos » ou envoyez un lien (Drive, Dropbox).",
+  "hi": "25 MB से ज़्यादा — ज़्यादातर ईमेल के लिए बहुत बड़ा। “फ़ोटो छोटी करें” चालू करें या लिंक से भेजें (Drive, Dropbox)।",
+  "it": "Oltre 25 MB: troppo per la maggior parte delle email. Attiva «Rimpicciolisci le foto» o invialo con un link (Drive, Dropbox).",
+  "ja": "25MB超 — 多くのメールでは送れません。「写真を小さくする」をオンにするか、リンクで送ってください（Drive、Dropbox）。",
+  "pt": "Mais de 25 MB — grande demais para a maioria dos e-mails. Ative “Diminuir as fotos” ou envie por um link (Drive, Dropbox).",
+  "zh": "超过 25 MB——大多数邮箱无法发送。请开启“缩小照片”，或通过链接发送（Drive、Dropbox）。"
+ },
+ "%d file": {
+  "de": "%d Datei",
+  "es": "%d archivo",
+  "fr": "%d fichier",
+  "hi": "%d फ़ाइल",
+  "it": "%d file",
+  "ja": "%d個のファイル",
+  "pt": "%d arquivo",
+  "zh": "%d 个文件"
+ },
+ "One file, ready to send.": {
+  "de": "Eine Datei, bereit zum Senden.",
+  "es": "Un solo archivo, listo para enviar.",
+  "fr": "Un seul fichier, prêt à envoyer.",
+  "hi": "एक फ़ाइल, भेजने के लिए तैयार।",
+  "it": "Un unico file, pronto da inviare.",
+  "ja": "1つのファイルにまとめました。送信できます。",
+  "pt": "Um só arquivo, pronto para enviar.",
+  "zh": "一个文件，可直接发送。"
+ },
+ "Couldn't make the zip — a file may have been moved. Try again.": {
+  "de": "Zip konnte nicht erstellt werden – eine Datei wurde vielleicht verschoben. Versuch es noch einmal.",
+  "es": "No se pudo crear el zip: puede que un archivo se haya movido. Inténtalo de nuevo.",
+  "fr": "Impossible de créer le zip — un fichier a peut-être été déplacé. Réessayez.",
+  "hi": "ज़िप नहीं बन सका — शायद कोई फ़ाइल हटाई गई। फिर कोशिश करें।",
+  "it": "Impossibile creare lo zip: forse un file è stato spostato. Riprova.",
+  "ja": "zipを作れませんでした。ファイルが移動された可能性があります。もう一度お試しください。",
+  "pt": "Não foi possível criar o zip — um arquivo pode ter sido movido. Tente de novo.",
+  "zh": "无法生成压缩包——可能有文件被移动了。请重试。"
+ },
+ "Link": {
+  "de": "Link",
+  "es": "Enlace",
+  "fr": "Lien",
+  "hi": "लिंक",
+  "it": "Link",
+  "ja": "リンク",
+  "pt": "Link",
+  "zh": "链接"
+ },
+ "No screenshots yet. Take one of the message, then tap again.": {
+  "de": "Noch keine Screenshots. Mach einen von der Nachricht und tippe erneut.",
+  "es": "Aún no hay capturas. Haz una del mensaje y vuelve a tocar.",
+  "fr": "Pas encore de capture. Faites-en une du message, puis touchez à nouveau.",
+  "hi": "अभी कोई स्क्रीनशॉट नहीं। मैसेज का एक लें, फिर दोबारा टैप करें।",
+  "it": "Ancora nessuno screenshot. Fanne uno del messaggio, poi tocca di nuovo.",
+  "ja": "スクショがまだありません。メッセージを撮ってからもう一度タップしてください。",
+  "pt": "Nenhuma captura ainda. Tire uma da mensagem e toque de novo.",
+  "zh": "还没有截图。先截一张消息，再点一次。"
+ },
+ "Newest screenshot": {
+  "de": "Neuester Screenshot",
+  "es": "Última captura",
+  "fr": "Dernière capture",
+  "hi": "नया स्क्रीनशॉट",
+  "it": "Ultimo screenshot",
+  "ja": "最新のスクショ",
+  "pt": "Última captura",
+  "zh": "最新截图"
+ },
+ "On-device AI flagged this — see the note below": {
+  "de": "Die KI auf dem Gerät hat das markiert – siehe Hinweis unten",
+  "es": "La IA del dispositivo lo marcó: mira la nota de abajo",
+  "fr": "L'IA de l'appareil l'a signalé — voir la note ci-dessous",
+  "hi": "ऑन-डिवाइस AI ने इसे चिह्नित किया — नीचे नोट देखें",
+  "it": "L'IA sul dispositivo l'ha segnalato: vedi la nota sotto",
+  "ja": "端末内AIが警告しました。下のメモを確認してください",
+  "pt": "A IA do aparelho sinalizou isto — veja a nota abaixo",
+  "zh": "本机 AI 标记了此内容——见下方说明"
+ },
+ "Warn my family — they may get the same one": {
+  "de": "Familie warnen – sie bekommen vielleicht dieselbe",
+  "es": "Avisar a mi familia: puede que reciban lo mismo",
+  "fr": "Prévenir ma famille — ils pourraient recevoir le même",
+  "hi": "परिवार को सावधान करें — उन्हें भी ऐसा ही आ सकता है",
+  "it": "Avvisa la famiglia — potrebbero riceverlo anche loro",
+  "ja": "家族に知らせる — 同じものが届くかもしれません",
+  "pt": "Avisar minha família — eles podem receber a mesma",
+  "zh": "提醒家人——他们可能也会收到"
+ },
+ "Couldn't read any text in that screenshot. Try a clearer image, or paste the text.": {
+  "de": "In dem Screenshot war kein Text lesbar. Versuch ein klareres Bild oder füge den Text ein.",
+  "es": "No se pudo leer texto en esa captura. Prueba con una imagen más clara o pega el texto.",
+  "fr": "Aucun texte lisible dans cette capture. Essayez une image plus nette ou collez le texte.",
+  "hi": "उस स्क्रीनशॉट में कोई टेक्स्ट नहीं पढ़ा जा सका। साफ़ तस्वीर आज़माएँ या टेक्स्ट पेस्ट करें।",
+  "it": "Nessun testo leggibile nello screenshot. Prova un'immagine più nitida o incolla il testo.",
+  "ja": "そのスクリーンショットから文字を読み取れませんでした。より鮮明な画像を使うか、テキストを貼り付けてください。",
+  "pt": "Não foi possível ler texto nessa captura. Tente uma imagem mais nítida ou cole o texto.",
+  "zh": "无法读取该截图中的文字。请换一张更清晰的图片，或粘贴文字。"
+ },
+ "Tenzy needs Photos access to find your newest screenshot — or tap Scan a screenshot.": {
+  "de": "Tenzy braucht Zugriff auf Fotos, um deinen neuesten Screenshot zu finden – oder tippe auf „Screenshot scannen“.",
+  "es": "Tenzy necesita acceso a Fotos para encontrar tu última captura, o toca «Escanear una captura».",
+  "fr": "Tenzy a besoin d'accéder aux photos pour trouver votre dernière capture — ou touchez « Scanner une capture ».",
+  "hi": "आपका नया स्क्रीनशॉट खोजने के लिए Tenzy को फ़ोटो की अनुमति चाहिए — या “स्क्रीनशॉट स्कैन करें” पर टैप करें।",
+  "it": "Tenzy ha bisogno di accedere alle foto per trovare l'ultimo screenshot, oppure tocca «Scansiona uno screenshot».",
+  "ja": "最新のスクリーンショットを探すには写真へのアクセスが必要です。または「スクリーンショットを読み取る」をタップしてください。",
+  "pt": "O Tenzy precisa de acesso às Fotos para achar sua captura mais recente — ou toque em “Ler uma captura”.",
+  "zh": "Tenzy 需要访问照片才能找到最新截图——或点按“扫描截图”。"
+ },
+ "Small, for email": {
+  "de": "Klein, für E-Mail",
+  "es": "Pequeño, para correo",
+  "fr": "Petit, pour e-mail",
+  "hi": "छोटा, ईमेल के लिए",
+  "it": "Piccolo, per email",
+  "ja": "小（メール用）",
+  "pt": "Pequeno, para e-mail",
+  "zh": "小，用于邮件"
+ },
+ "Sharp, for sharing": {
+  "de": "Scharf, zum Teilen",
+  "es": "Nítido, para compartir",
+  "fr": "Net, pour partager",
+  "hi": "साफ़, शेयर के लिए",
+  "it": "Nitido, per condividere",
+  "ja": "くっきり（共有用）",
+  "pt": "Nítido, para compartilhar",
+  "zh": "清晰，用于分享"
+ },
+ "For printing (300 dpi)": {
+  "de": "Zum Drucken (300 dpi)",
+  "es": "Para imprimir (300 ppp)",
+  "fr": "Pour imprimer (300 ppp)",
+  "hi": "प्रिंट के लिए (300 dpi)",
+  "it": "Per la stampa (300 dpi)",
+  "ja": "印刷用（300 dpi）",
+  "pt": "Para imprimir (300 dpi)",
+  "zh": "用于打印（300 dpi）"
+ },
+ "All pages": {
+  "de": "Alle Seiten",
+  "es": "Todas las páginas",
+  "fr": "Toutes les pages",
+  "hi": "सारे पेज",
+  "it": "Tutte le pagine",
+  "ja": "全ページ",
+  "pt": "Todas as páginas",
+  "zh": "全部页面"
+ },
+ "Choose pages": {
+  "de": "Seiten wählen",
+  "es": "Elegir páginas",
+  "fr": "Choisir les pages",
+  "hi": "पेज चुनें",
+  "it": "Scegli pagine",
+  "ja": "ページを選ぶ",
+  "pt": "Escolher páginas",
+  "zh": "选择页面"
+ },
+ "From page": {
+  "de": "Von Seite",
+  "es": "Desde la página",
+  "fr": "De la page",
+  "hi": "पेज से",
+  "it": "Dalla pagina",
+  "ja": "開始ページ",
+  "pt": "Da página",
+  "zh": "起始页"
+ },
+ "To page": {
+  "de": "Bis Seite",
+  "es": "Hasta la página",
+  "fr": "À la page",
+  "hi": "पेज तक",
+  "it": "Alla pagina",
+  "ja": "終了ページ",
+  "pt": "Até a página",
+  "zh": "结束页"
+ },
+ "PNG (lossless, larger)": {
+  "de": "PNG (verlustfrei, größer)",
+  "es": "PNG (sin pérdida, más grande)",
+  "fr": "PNG (sans perte, plus lourd)",
+  "hi": "PNG (बिना नुकसान, बड़ा)",
+  "it": "PNG (senza perdita, più grande)",
+  "ja": "PNG（劣化なし・大きめ）",
+  "pt": "PNG (sem perda, maior)",
+  "zh": "PNG（无损，较大）"
  }
 }

@@ -7,6 +7,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -413,5 +414,79 @@ class PartialsOnDeviceTest {
         val mid = listing.getPixel(1000, 1000)
         assertTrue("the product sits in the middle", android.graphics.Color.red(mid) > 150 && android.graphics.Color.green(mid) < 90)
         log("studio ok before=${before.first} after=${after.first}")
+    }
+
+    @Test fun flashlightEmergencyLightAndAutoOff() {
+        rule.setContent { HandyTheme { com.handytools.app.tools.power.FlashlightToolScreen() } }
+        rule.onNodeWithText("Never").performScrollTo().assertExists()
+        rule.onNodeWithText("15 min").performScrollTo().performClick()
+        rule.onNodeWithContentDescription("Sound a siren with it").performScrollTo().performClick()   // siren off for the test
+        rule.onNodeWithContentDescription("Emergency light").performScrollTo().performClick()
+        rule.onNodeWithContentDescription("Emergency light is on").assertExists()
+        rule.onNodeWithText("SOS").assertExists()
+        rule.onNodeWithContentDescription("Stop the emergency light").performClick()
+        rule.waitForIdle()
+        assertEquals(0, rule.onAllNodesWithContentDescription("Emergency light is on").fetchSemanticsNodes().size)
+        rule.onNodeWithText("Flash when someone calls", substring = true).performScrollTo().assertExists()
+        log("flashlight ok")
+    }
+
+    @Test fun zipShrinksPhotosAndTakesOutTheirPlace() {
+        // A made-up photo with a GPS position in it, and a made-up note.
+        val big = android.graphics.Bitmap.createBitmap(4000, 3000, android.graphics.Bitmap.Config.ARGB_8888).apply { eraseColor(android.graphics.Color.rgb(90, 140, 200)) }
+        val photo = File(ctx.cacheDir, "beach.jpg"); photo.outputStream().use { big.compress(android.graphics.Bitmap.CompressFormat.JPEG, 90, it) }
+        androidx.exifinterface.media.ExifInterface(photo.absolutePath).apply { setLatLong(41.88, -87.63); saveAttributes() }
+        assertTrue(androidx.exifinterface.media.ExifInterface(photo.absolutePath).latLong != null)
+        val note = File(ctx.cacheDir, "notes.txt"); note.writeText("Packing list: towel, hat")
+        val out = File(ctx.cacheDir, "Trip.zip")
+        val items = listOf(com.handytools.app.tools.zip.Zipper.Item(android.net.Uri.fromFile(photo), "beach.png", photo.length()),
+            com.handytools.app.tools.zip.Zipper.Item(android.net.Uri.fromFile(note), "notes.txt", note.length()))
+        assertTrue(com.handytools.app.tools.zip.Zipper.zip(ctx, items, out, shrink = true, strip = true))
+        val names = mutableListOf<String>(); var jpeg: ByteArray? = null; var text = ""
+        java.util.zip.ZipInputStream(out.inputStream()).use { z -> var e = z.nextEntry; while (e != null) { names += e.name; val b = z.readBytes(); if (e.name.endsWith(".jpg")) jpeg = b else text = String(b); e = z.nextEntry } }
+        assertEquals(listOf("beach.jpg", "notes.txt"), names)
+        assertEquals("Packing list: towel, hat", text)
+        val bmp = android.graphics.BitmapFactory.decodeByteArray(jpeg, 0, jpeg!!.size)
+        assertTrue("shrunk to 2560 px (${bmp.width})", maxOf(bmp.width, bmp.height) <= 2560)
+        val f = File(ctx.cacheDir, "check.jpg"); f.writeBytes(jpeg!!)
+        assertEquals("no place left in it", null, androidx.exifinterface.media.ExifInterface(f.absolutePath).latLong)
+        log("zip ok ${out.length()} bytes")
+    }
+
+    @Test fun scamCheckReadsTheNewestScreenshotAndWarnsTheFamily() {
+        // A made-up scam text, saved as the phone's newest screenshot.
+        val b = android.graphics.Bitmap.createBitmap(1080, 600, android.graphics.Bitmap.Config.ARGB_8888)
+        val c = android.graphics.Canvas(b); c.drawColor(android.graphics.Color.WHITE)
+        val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { textSize = 40f; color = android.graphics.Color.BLACK }
+        listOf("USPS: Your package is on hold.", "Pay the 1.99 redelivery fee now", "at http://usps-redeliver.top/pay", "or it will be returned today.").forEachIndexed { i, l -> c.drawText(l, 40f, 100f + i * 70f, p) }
+        val v = android.content.ContentValues().apply {
+            put(android.provider.MediaStore.Images.Media.DISPLAY_NAME, "Screenshot_test_${System.currentTimeMillis()}.png")
+            put(android.provider.MediaStore.Images.Media.MIME_TYPE, "image/png")
+            put(android.provider.MediaStore.Images.Media.RELATIVE_PATH, "Pictures/Screenshots")
+        }
+        val uri = ctx.contentResolver.insert(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v)!!
+        ctx.contentResolver.openOutputStream(uri)!!.use { b.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+        assertEquals(uri, com.handytools.app.tools.power.newestScreenshot(ctx))
+        rule.setContent { HandyTheme { com.handytools.app.tools.power.SafetyToolScreen() } }
+        rule.onNodeWithTag("safety-newest").performScrollTo().performClick()
+        rule.waitUntil(15_000) { rule.onAllNodesWithTag("safety-warn").fetchSemanticsNodes().isNotEmpty() }
+        ctx.contentResolver.delete(uri, null, null)
+        log("scam newest ok")
+    }
+
+    @Test fun pdfConvertChoosesPagesSizeAndPng() {
+        val src = samplePdf()
+        val only = com.handytools.app.tools.pdf.PdfConvert.pages(2, false, 2, 2)
+        val out = com.handytools.app.tools.pdf.PdfConvert.images(ctx, src, "convert-test", only, 1000, png = true)
+        assertEquals(1, out.size)
+        assertTrue(out[0].name.endsWith("page 2.png"))
+        val o = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        android.graphics.BitmapFactory.decodeFile(out[0].path, o)
+        assertEquals(1000, o.outWidth)
+        assertEquals("image/png", o.outMimeType)
+        val all = com.handytools.app.tools.pdf.PdfConvert.images(ctx, src, "convert-test2", com.handytools.app.tools.pdf.PdfConvert.pages(2, true, 1, 1), 2550)
+        assertEquals(2, all.size)
+        android.graphics.BitmapFactory.decodeFile(all[1].path, o)
+        assertEquals(2550, o.outWidth); assertEquals("image/jpeg", o.outMimeType)
     }
 }

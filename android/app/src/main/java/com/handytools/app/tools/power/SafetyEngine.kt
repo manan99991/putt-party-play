@@ -184,6 +184,17 @@ object SafetyEngine {
 
     // ---------------------------------------------------------------- actions
 
+    /**
+     * "Warn my family" (the iPhone's ShieldView.warning): the message quoted, how to spot it, and what to do instead —
+     * ready to send to the family chat. Pure.
+     */
+    fun familyWarning(text: String, findings: List<String>): String {
+        val t = text.trim()
+        val quote = t.take(160) + if (t.length > 160) "…" else ""
+        return "Heads up — this scam is going round. If you get it, don't tap the link or reply:\n\n“$quote”\n\n" +
+            "How to spot it: " + findings.take(3).joinToString("; ") + ".\n\nIf it says it's from your bank or a delivery company, open their app or type their website yourself."
+    }
+
     fun shareText(c: Check): String {
         val sb = StringBuilder("Tenzy Safety check — ${c.verdict.label} (${c.score}/100)\n")
         sb.append(c.kind.label).append(": ").append(c.input.take(300)).append('\n')

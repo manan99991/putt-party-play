@@ -43,13 +43,20 @@ import java.io.File
 /** Convert a PDF into photos (one per page, sharp enough to read) or into text you can copy — a scan's words are
  *  read on the phone when the PDF has no text inside. */
 object PdfConvert {
-    fun images(ctx: Context, src: File, base: String, onPage: (Int, Int) -> Unit = { _, _ -> }): List<File> {
-        val n = PdfCore.pageCount(src)
-        return (0 until n).mapNotNull { i ->
-            onPage(i + 1, n)
-            PdfCore.render(src, i, 1654)?.let { b ->   // ~200 dpi on letter/A4
-                val f = PdfCore.out(ctx, "$base - page ${i + 1}.jpg")
-                f.outputStream().use { b.compress(android.graphics.Bitmap.CompressFormat.JPEG, 92, it) }; b.recycle(); f
+    /** The iPhone's sizes: small for email, sharp for sharing, 300 dpi for printing. */
+    val sizes = listOf("Small, for email" to 1000, "Sharp, for sharing" to 1600, "For printing (300 dpi)" to 2550)
+
+    /** The pages to turn into pictures: all, or a range (1-based, either way round, kept inside the document). Pure. */
+    fun pages(count: Int, all: Boolean, from: Int, to: Int): List<Int> =
+        if (all || count <= 0) (0 until count).toList() else (minOf(from, to).coerceIn(1, count) - 1 until maxOf(from, to).coerceIn(1, count)).toList()
+
+    fun images(ctx: Context, src: File, base: String, only: List<Int>? = null, width: Int = 1654, png: Boolean = false, onPage: (Int, Int) -> Unit = { _, _ -> }): List<File> {
+        val list = only ?: (0 until PdfCore.pageCount(src)).toList()
+        return list.mapIndexedNotNull { k, i ->
+            onPage(k + 1, list.size)
+            PdfCore.render(src, i, width)?.let { b ->
+                val f = PdfCore.out(ctx, "$base - page ${i + 1}." + if (png) "png" else "jpg")
+                f.outputStream().use { b.compress(if (png) android.graphics.Bitmap.CompressFormat.PNG else android.graphics.Bitmap.CompressFormat.JPEG, 92, it) }; b.recycle(); f
             }
         }
     }
@@ -81,6 +88,11 @@ fun PdfConvertScreen() {
     var progress by remember { mutableStateOf<String?>(null) }
     var text by remember { mutableStateOf<String?>(null) }
     var images by remember { mutableStateOf<List<File>>(emptyList()) }
+    var all by remember { mutableStateOf(true) }
+    var from by remember { mutableStateOf(1) }
+    var to by remember { mutableStateOf(1) }
+    var width by remember { mutableStateOf(1600) }
+    var png by remember { mutableStateOf(false) }
 
     PowerToolPage("pdfconvert") {
         val s = src
@@ -104,17 +116,38 @@ fun PdfConvertScreen() {
                 HSecondaryButton("Start again") { text = null; src = null }
             }
             images.isNotEmpty() -> {
-                ResultCard(images.first(), "image/jpeg", remember(images) { android.graphics.BitmapFactory.decodeFile(images.first().path) },
+                ResultCard(images.first(), if (png) "image/png" else "image/jpeg", remember(images) { android.graphics.BitmapFactory.decodeFile(images.first().path) },
                     "${images.size} " + I18n.t("photos, one per page")) { images = emptyList(); src = null }
                 Spacer(Modifier.size(8.dp))
-                if (images.size > 1) HSecondaryButton("Share all ${images.size} photos") { Share.files(ctx, images, "image/jpeg") }
+                if (images.size > 1) HSecondaryButton("Share all ${images.size} photos") { Share.files(ctx, images, if (png) "image/png" else "image/jpeg") }
             }
             else -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("$name.pdf · ${PdfCore.pageCount(s)} " + I18n.t("pages"), color = MaterialTheme.colorScheme.onBackground)
+                val count = remember(s) { PdfCore.pageCount(s) }
+                if (count > 1) {
+                    com.handytools.app.ui.ChipRow {
+                        com.handytools.app.ui.HChip("All pages", all) { all = true }
+                        com.handytools.app.ui.HChip("Choose pages", !all) { all = false; if (to <= 1) { from = 1; to = count } }
+                    }
+                    if (!all) androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                        Text(I18n.t("From page") + " $from", Modifier.weight(1f).testTag("pdf-from"), color = MaterialTheme.colorScheme.onBackground)
+                        androidx.compose.material3.TextButton({ if (from > 1) from-- }) { Text("−", fontSize = 22.sp) }
+                        androidx.compose.material3.TextButton({ if (from < count) from++ }, Modifier.testTag("pdf-from-plus")) { Text("+", fontSize = 22.sp) }
+                        Text(I18n.t("To page") + " $to", Modifier.weight(1f).testTag("pdf-to"), color = MaterialTheme.colorScheme.onBackground)
+                        androidx.compose.material3.TextButton({ if (to > 1) to-- }, Modifier.testTag("pdf-to-minus")) { Text("−", fontSize = 22.sp) }
+                        androidx.compose.material3.TextButton({ if (to < count) to++ }) { Text("+", fontSize = 22.sp) }
+                    }
+                }
+                com.handytools.app.ui.ChipRow { PdfConvert.sizes.forEach { (l, w) -> com.handytools.app.ui.HChip(l, width == w) { width = w } } }
+                androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                    Text(I18n.t("PNG (lossless, larger)"), Modifier.weight(1f), color = MaterialTheme.colorScheme.onBackground)
+                    androidx.compose.material3.Switch(png, { png = it })
+                }
                 progress?.let { Text(it, fontSize = 13.sp, color = Handy.palette.textSecondary) }
                 HPrimaryButton("Turn into photos", enabled = progress == null, modifier = Modifier.testTag("pdf-to-images")) {
                     scope.launch {
-                        images = withContext(Dispatchers.IO) { PdfConvert.images(ctx, s, name) { i, n -> progress = I18n.t("Page") + " $i / $n" } }
+                        val only = PdfConvert.pages(PdfCore.pageCount(s), all, from, to)
+                        images = withContext(Dispatchers.IO) { PdfConvert.images(ctx, s, name, only, width, png) { i, n -> progress = I18n.t("Page") + " $i / $n" } }
                         progress = null
                     }
                 }
