@@ -1,40 +1,40 @@
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/FrameCamera.swift:76:9: warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'CIImage', consider removing it
- 74 |         if rotation != 0 { ci = ci.oriented(.right) }
- 75 |         if mirrored { ci = ci.oriented(.upMirrored) }
- 76 |         nonisolated(unsafe) let frame = ci
-    |         `- warning: 'nonisolated(unsafe)' is unnecessary for a constant with 'Sendable' type 'CIImage', consider removing it
- 77 |         Task { @MainActor in self.latest = frame }
- 78 |     }
-
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/FunnyMoment.swift:169:35: warning: 'AVMutableVideoComposition' was deprecated in iOS 26.0: Use AVVideoComposition.Configuration instead [#DeprecatedDeclaration]
-167 |         let orient = orientation((try? await vTrack.load(.preferredTransform)) ?? .identity)
-168 |         let cache = WordsCache()
-169 |         guard let vc = try? await AVMutableVideoComposition.videoComposition(with: comp, applyingCIFiltersWithHandler: { request in
-    |                                   `- warning: 'AVMutableVideoComposition' was deprecated in iOS 26.0: Use AVVideoComposition.Configuration instead [#DeprecatedDeclaration]
-170 |             let render = request.renderSize
-171 |             var src = request.sourceImage
-
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/GPSDashboardView.swift:534:20: warning: 'init(placemark:)' was deprecated in iOS 26.0: Use init(location:address:) [#DeprecatedDeclaration]
-532 | 
-533 |     private func walkBack(_ c: CLLocationCoordinate2D) {
-534 |         let item = MKMapItem(placemark: MKPlacemark(coordinate: c)); item.name = "Your car"
-    |                    `- warning: 'init(placemark:)' was deprecated in iOS 26.0: Use init(location:address:) [#DeprecatedDeclaration]
-535 |         item.openInMaps(launchOptions: [MKLaunchOptionsDirectionsModeKey: MKLaunchOptionsDirectionsModeWalking])
-536 |     }
-
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/GPSDashboardView.swift:534:41: warning: 'MKPlacemark' was deprecated in iOS 26.0: Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems [#DeprecatedDeclaration]
-532 | 
-533 |     private func walkBack(_ c: CLLocationCoordinate2D) {
-534 |         let item = MKMapItem(placemark: MKPlacemark(coordinate: c)); item.name = "Your car"
-    |                                         `- warning: 'MKPlacemark' was deprecated in iOS 26.0: Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems [#DeprecatedDeclaration]
-535 |         item.openInMaps(launchOptions: [MKLaunchOptionsDirectionsModeKey: MKLaunchOptionsDirectionsModeWalking])
-536 |     }
-
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/GPSDashboardView.swift:569:79: warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
-567 |         }
-568 |         .statusBarHidden()
-569 |         .onAppear { UIApplication.shared.isIdleTimerDisabled = true; UIScreen.main.brightness = 1 }
-    |                                                                               `- warning: 'main' was deprecated in iOS 26.0: Use a UIScreen instance found through context instead (i.e, view.window.windowScene.screen), or for properties like UIScreen.scale with trait equivalents, use a traitCollection found through context. [#DeprecatedDeclaration]
-570 |         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
-571 |     }
-
+RENDER|lightLeak|11.2 s of video in 19.7 s
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (31.980 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
+2026-12-14 03:03:43.797879+0000 HandyTools[21454:68584] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 03:03:43.804010+0000 HandyTools[21454:68584] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|pixelate|10.1 s of video in 18.7 s
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (23.028 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
+2026-12-14 03:04:05.635263+0000 HandyTools[21454:68648] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 03:04:05.641526+0000 HandyTools[21454:68648] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|ripple|11.2 s of video in 14.8 s
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' passed (17.964 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' started.
+2026-12-14 03:04:22.943943+0000 HandyTools[21454:86432] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 03:04:22.945980+0000 HandyTools[21454:86432] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|copyMachine|11.2 s of video in 17.0 s
+Test Case '-[HandyToolsTests.Animate3DTests testScannerIsARealFlatbed]' passed (19.501 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' started.
+2026-12-14 03:04:42.001198+0000 HandyTools[21454:68648] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 03:04:42.003292+0000 HandyTools[21454:68648] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|slide|9.5 s of video in 12.2 s
+Test Case '-[HandyToolsTests.Animate3DTests testSlidePushesCardsAcrossAStage]' passed (14.331 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' started.
+2026-12-14 03:04:57.025265+0000 HandyTools[21454:86142] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 03:04:57.027053+0000 HandyTools[21454:86142] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|swirl|10.6 s of video in 16.1 s
+Test Case '-[HandyToolsTests.Animate3DTests testSwirlIsAVortex]' passed (18.950 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' started.
+2026-12-14 03:05:15.920318+0000 HandyTools[21454:68648] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 03:05:15.922191+0000 HandyTools[21454:68648] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|blinds|10.1 s of video in 9.4 s
+Test Case '-[HandyToolsTests.Animate3DTests testTheBlindsAreRealSlats]' passed (12.079 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' started.
+2026-12-14 03:05:27.585899+0000 HandyTools[21454:69377] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 03:05:27.587745+0000 HandyTools[21454:69377] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|cardFlip|10.6 s of video in 12.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' passed (14.965 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' started.
+2026-12-14 03:05:45.116130+0000 HandyTools[21454:86142] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 03:05:45.119175+0000 HandyTools[21454:86142] [] (Fig) signalled err=-12900 at <>:2705
