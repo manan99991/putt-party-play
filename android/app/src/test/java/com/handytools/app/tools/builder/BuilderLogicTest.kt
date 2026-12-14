@@ -494,7 +494,7 @@ class BuilderLogicTest {
         assertTrue(ChainTemplates.all.first { it.id == "pdf-join" }.combine)
         assertEquals(listOf(Block.VIDEO_AUDIO, Block.SPEECH_TEXT), ChainTemplates.all.first { it.id == "video-words" }.steps.map { it.block })
         assertFalse(chain(Block.CLEAN_TEXT).collage)
-        assertEquals(63, ChainTemplates.all.size); assertEquals(63, ChainTemplates.all.map { it.id }.toSet().size)
+        assertEquals(64, ChainTemplates.all.size); assertEquals(64, ChainTemplates.all.map { it.id }.toSet().size)
     }
     @Test fun describeItUnderstandsTheNewKinds() {
         fun blocks(ask: String) = ChainPlanner.plan(ask)?.steps?.map { it.block } ?: emptyList()
