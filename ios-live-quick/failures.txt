@@ -1,2 +1,1 @@
-passed: 355
-Test Case '-[HandyToolsTests.EngineTests testThinkBoxDecidesJudgesA2026-12-14 07:04:10.006092+0000 HandyTools[4190:108806] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=com.apple.MobileAssetError.AutoAsset Code=6582 "[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance" UserInfo={NSLocalizedDescription=[handleSetRequestSandboxExtension:NoSharedLock(6582)] no short-term lockable atomic instance}
+passed: 18
