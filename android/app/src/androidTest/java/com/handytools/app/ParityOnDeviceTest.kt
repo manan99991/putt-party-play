@@ -232,4 +232,15 @@ class ParityOnDeviceTest {
         val entries = com.handytools.app.tools.planner.PlannerLogic.fromBoard(board, "Photo", java.time.LocalDate.of(2026, 12, 14))
         assertEquals(6, entries.size)
     }
+
+    @Test fun aDrawnSignIsDescribedWithItsText() {
+        val b = Bitmap.createBitmap(900, 600, Bitmap.Config.ARGB_8888)
+        val c = Canvas(b); c.drawColor(Color.rgb(20, 110, 40))
+        val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE; textSize = 150f; isFakeBoldText = true }
+        c.drawText("EXIT", 260f, 360f, p)
+        val per = kotlinx.coroutines.runBlocking { com.handytools.app.tools.seeread.perceive(b) }
+        val said = com.handytools.app.tools.seeread.SeeLogic.compose(per)
+        log("seeread describe labels=${per.labels} said=$said")
+        assertTrue(said, said.contains("Text reads: EXIT"))
+    }
 }

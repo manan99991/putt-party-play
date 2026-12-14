@@ -53,7 +53,7 @@ jobs:
           export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
           yes | sdkmanager "system-images;android-30;google_apis;x86_64" >/dev/null 2>&1 && echo "image ok"
           echo no | avdmanager --verbose create avd --force --name dev --package "system-images;android-30;google_apis;x86_64" --device pixel_6 2>&1 | tail -2
-          nohup emulator -avd dev -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot > emulator.log 2>&1 &
+          nohup emulator -avd dev -no-window -no-audio -camera-back emulated -no-boot-anim -gpu swiftshader_indirect -no-snapshot > emulator.log 2>&1 &
           timeout 180 adb wait-for-device
           for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && { echo booted; break; }; sleep 5; done
           adb shell settings put global hide_error_dialogs 1 || true

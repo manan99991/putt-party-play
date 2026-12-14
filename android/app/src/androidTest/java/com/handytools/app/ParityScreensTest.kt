@@ -11,6 +11,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.handytools.app.tools.untangle.DayPlan
@@ -113,5 +115,28 @@ class ParityScreensTest {
         rule.onNodeWithText("Pulsing… hold the phone speaker-down.").assertExists()
         rule.onNodeWithTag("audiolab-eject").performClick()
         log("audiolab ok")
+    }
+
+    @Test fun seeReadMagnifiesInYellowOnBlack() {
+        rule.setContent { HandyTheme { com.handytools.app.tools.seeread.SeeReadScreen() } }
+        rule.onNodeWithContentDescription("Magnify").performClick()
+        // The emulator's back camera feeds the magnifier; wait for its first frames.
+        rule.waitUntil(20_000) { rule.onAllNodesWithTag("seeread-magnified").fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithTag("seeread-freeze").performScrollTo().performClick()
+        rule.onNodeWithContentDescription("Yellow on black").performScrollTo().performClick()
+        rule.waitForIdle(); Thread.sleep(800); rule.waitForIdle()
+        val img = rule.onNodeWithTag("seeread-magnified").captureToImage()
+        val px = IntArray(img.width * img.height); img.readPixels(px)
+        var off = 0; var yellow = 0
+        for (i in px.indices step 37) {
+            val c = px[i]; val r = (c shr 16) and 255; val g = (c shr 8) and 255; val b = c and 255
+            if (b > 45 || g > r + 12) off++   // every pixel lies on the black → yellow line
+            if (r > 200 && g > 180 && b < 45) yellow++
+        }
+        log("seeread yellow-on-black ${img.width}x${img.height} off=$off yellow=$yellow")
+        assertTrue("pixels off the yellow-on-black line: $off", off < px.size / 37 / 50)
+        // Live again.
+        rule.onNodeWithTag("seeread-freeze").performScrollTo().performClick()
+        rule.onNodeWithContentDescription("Freeze").assertExists()
     }
 }

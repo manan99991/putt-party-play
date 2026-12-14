@@ -45608,5 +45608,275 @@
   "ja": "右",
   "pt": "D",
   "zh": "右"
+ },
+ "Describe scene": {
+  "de": "Szene beschreiben",
+  "es": "Describir escena",
+  "fr": "Décrire la scène",
+  "hi": "दृश्य बताएँ",
+  "it": "Descrivi la scena",
+  "ja": "景色を説明",
+  "pt": "Descrever a cena",
+  "zh": "描述场景"
+ },
+ "Describe what's in front of me": {
+  "de": "Beschreibe, was vor mir ist",
+  "es": "Describe lo que tengo delante",
+  "fr": "Décris ce qu'il y a devant moi",
+  "hi": "मेरे सामने क्या है, बताओ",
+  "it": "Descrivi cosa ho davanti",
+  "ja": "目の前にあるものを説明して",
+  "pt": "Descreva o que está à minha frente",
+  "zh": "描述我面前的东西"
+ },
+ "Grayscale": {
+  "de": "Graustufen",
+  "es": "Escala de grises",
+  "fr": "Niveaux de gris",
+  "hi": "ग्रेस्केल",
+  "it": "Scala di grigi",
+  "ja": "グレースケール",
+  "pt": "Escala de cinza",
+  "zh": "灰度"
+ },
+ "High contrast": {
+  "de": "Hoher Kontrast",
+  "es": "Alto contraste",
+  "fr": "Contraste élevé",
+  "hi": "हाई कॉन्ट्रास्ट",
+  "it": "Alto contrasto",
+  "ja": "ハイコントラスト",
+  "pt": "Alto contraste",
+  "zh": "高对比度"
+ },
+ "I don't see any text.": {
+  "de": "Ich sehe keinen Text.",
+  "es": "No veo ningún texto.",
+  "fr": "Je ne vois pas de texte.",
+  "hi": "मुझे कोई टेक्स्ट नहीं दिख रहा।",
+  "it": "Non vedo testo.",
+  "ja": "文字は見当たりません。",
+  "pt": "Não vejo nenhum texto.",
+  "zh": "我没看到文字。"
+ },
+ "Inverted": {
+  "de": "Invertiert",
+  "es": "Invertido",
+  "fr": "Inversé",
+  "hi": "उलटे रंग",
+  "it": "Invertito",
+  "ja": "反転",
+  "pt": "Invertido",
+  "zh": "反色"
+ },
+ "Live": {
+  "de": "Live",
+  "es": "En vivo",
+  "fr": "En direct",
+  "hi": "लाइव",
+  "it": "Dal vivo",
+  "ja": "ライブ",
+  "pt": "Ao vivo",
+  "zh": "实时"
+ },
+ "Magnify and read small print aloud": {
+  "de": "Kleingedrucktes vergrößern und vorlesen",
+  "es": "Amplía y lee en voz alta la letra pequeña",
+  "fr": "Agrandir et lire à voix haute les petits caractères",
+  "hi": "छोटे अक्षर बड़े करें और पढ़कर सुनें",
+  "it": "Ingrandisci e leggi ad alta voce",
+  "ja": "小さな文字を拡大・読み上げ",
+  "pt": "Amplie e leia em voz alta letras miúdas",
+  "zh": "放大并朗读小字"
+ },
+ "Narrate continuously": {
+  "de": "Laufend beschreiben",
+  "es": "Narrar sin parar",
+  "fr": "Narrer en continu",
+  "hi": "लगातार बताएँ",
+  "it": "Narra di continuo",
+  "ja": "連続で読み上げる",
+  "pt": "Narrar continuamente",
+  "zh": "连续讲述"
+ },
+ "Natural": {
+  "de": "Natürlich",
+  "es": "Natural",
+  "fr": "Naturel",
+  "hi": "प्राकृतिक",
+  "it": "Naturale",
+  "ja": "ナチュラル",
+  "pt": "Natural",
+  "zh": "自然"
+ },
+ "Read any text, hear what the camera sees, or magnify small print — whatever helps you make sense of what's in front of you.": {
+  "de": "Lies jeden Text, hör, was die Kamera sieht, oder vergrößere Kleingedrucktes – was auch immer dir hilft.",
+  "es": "Lee cualquier texto, escucha lo que ve la cámara o amplía la letra pequeña: lo que te ayude a entender lo que tienes delante.",
+  "fr": "Lis n'importe quel texte, écoute ce que voit l'appareil photo ou agrandis les petits caractères – ce qui t'aide à comprendre ce qui est devant toi.",
+  "hi": "कोई भी टेक्स्ट पढ़ें, कैमरा जो देखे वह सुनें, या छोटे अक्षर बड़े करें — जो भी सामने की चीज़ समझने में मदद करे।",
+  "it": "Leggi qualsiasi testo, ascolta ciò che vede la fotocamera o ingrandisci le scritte piccole: ciò che ti aiuta a capire cosa hai davanti.",
+  "ja": "文字を読む、カメラが見たものを聞く、小さな字を拡大する。目の前のものを理解する助けに。",
+  "pt": "Leia qualquer texto, ouça o que a câmera vê ou amplie letras pequenas — o que ajudar a entender o que está à sua frente.",
+  "zh": "读任何文字、听相机看到的内容，或放大小字——帮你看懂眼前的一切。"
+ },
+ "Read text": {
+  "de": "Text lesen",
+  "es": "Leer texto",
+  "fr": "Lire le texte",
+  "hi": "टेक्स्ट पढ़ें",
+  "it": "Leggi testo",
+  "ja": "文字を読む",
+  "pt": "Ler texto",
+  "zh": "读取文字"
+ },
+ "Stop narrating": {
+  "de": "Beschreiben stoppen",
+  "es": "Dejar de narrar",
+  "fr": "Arrêter la narration",
+  "hi": "बताना बंद करें",
+  "it": "Interrompi la narrazione",
+  "ja": "読み上げを止める",
+  "pt": "Parar narração",
+  "zh": "停止讲述"
+ },
+ "The magnifier needs the camera. Turn it on, then come back.": {
+  "de": "Die Lupe braucht die Kamera. Schalte sie ein und komm zurück.",
+  "es": "La lupa necesita la cámara. Actívala y vuelve.",
+  "fr": "La loupe a besoin de l'appareil photo. Activez-le, puis revenez.",
+  "hi": "मैग्नीफ़ायर के लिए कैमरा चाहिए। चालू करके वापस आएँ।",
+  "it": "La lente ha bisogno della fotocamera. Attivala e torna qui.",
+  "ja": "拡大鏡にはカメラが必要です。オンにしてから戻ってください。",
+  "pt": "A lupa precisa da câmera. Ative e volte.",
+  "zh": "放大镜需要相机，开启后再回来。"
+ },
+ "White on blue": {
+  "de": "Weiß auf Blau",
+  "es": "Blanco sobre azul",
+  "fr": "Blanc sur bleu",
+  "hi": "नीले पर सफ़ेद",
+  "it": "Bianco su blu",
+  "ja": "青地に白",
+  "pt": "Branco no azul",
+  "zh": "蓝底白字"
+ },
+ "Yellow on black": {
+  "de": "Gelb auf Schwarz",
+  "es": "Amarillo sobre negro",
+  "fr": "Jaune sur noir",
+  "hi": "काले पर पीला",
+  "it": "Giallo su nero",
+  "ja": "黒地に黄",
+  "pt": "Amarelo no preto",
+  "zh": "黑底黄字"
+ },
+ "Camera access is off. Turn it on in Settings, or pick a photo with the photo button below.": {
+  "de": "Kamerazugriff ist aus. Schalte ihn in den Einstellungen ein oder wähle unten mit dem Foto-Knopf ein Foto.",
+  "es": "El acceso a la cámara está desactivado. Actívalo en Ajustes o elige una foto con el botón de foto de abajo.",
+  "fr": "L'accès à l'appareil photo est désactivé. Activez-le dans les Paramètres ou choisissez une photo avec le bouton photo ci-dessous.",
+  "hi": "कैमरा की अनुमति बंद है। सेटिंग्स में चालू करें, या नीचे फ़ोटो बटन से कोई फ़ोटो चुनें।",
+  "it": "L'accesso alla fotocamera è disattivato. Attivalo in Impostazioni o scegli una foto con il pulsante foto qui sotto.",
+  "ja": "カメラへのアクセスがオフです。設定でオンにするか、下の写真ボタンで写真を選んでください。",
+  "pt": "O acesso à câmara está desligado. Ative-o nas Definições ou escolha uma foto com o botão de foto abaixo.",
+  "zh": "相机权限已关闭。请在设置中开启，或用下方的照片按钮选一张照片。"
+ },
+ "Couldn't save the frame.": {
+  "de": "Das Bild konnte nicht gespeichert werden.",
+  "es": "No se pudo guardar la imagen.",
+  "fr": "Impossible d'enregistrer l'image.",
+  "hi": "फ़्रेम सेव नहीं हो सका।",
+  "it": "Impossibile salvare l'immagine.",
+  "ja": "画像を保存できませんでした。",
+  "pt": "Não foi possível guardar a imagem.",
+  "zh": "无法保存这一帧。"
+ },
+ "Frozen · zoom in with the slider": {
+  "de": "Eingefroren · mit dem Regler vergrößern",
+  "es": "Congelado · amplía con el control deslizante",
+  "fr": "Figé · zoomez avec le curseur",
+  "hi": "रुका हुआ · स्लाइडर से ज़ूम करें",
+  "it": "Bloccato · ingrandisci con il cursore",
+  "ja": "静止中 · スライダーで拡大",
+  "pt": "Congelado · amplie com o controlo deslizante",
+  "zh": "已定格 · 用滑块放大"
+ },
+ "Light off": {
+  "de": "Licht aus",
+  "es": "Apagar luz",
+  "fr": "Lumière éteinte",
+  "hi": "लाइट बंद",
+  "it": "Luce spenta",
+  "ja": "ライトを消す",
+  "pt": "Desligar luz",
+  "zh": "关灯"
+ },
+ "Magnified view": {
+  "de": "Vergrößerte Ansicht",
+  "es": "Vista ampliada",
+  "fr": "Vue agrandie",
+  "hi": "बड़ा किया गया दृश्य",
+  "it": "Vista ingrandita",
+  "ja": "拡大表示",
+  "pt": "Vista ampliada",
+  "zh": "放大视图"
+ },
+ "Magnify": {
+  "de": "Vergrößern",
+  "es": "Ampliar",
+  "fr": "Agrandir",
+  "hi": "बड़ा करें",
+  "it": "Ingrandisci",
+  "ja": "拡大",
+  "pt": "Ampliar",
+  "zh": "放大"
+ },
+ "Read some text": {
+  "de": "Text vorlesen lassen",
+  "es": "Leer un texto",
+  "fr": "Lire un texte",
+  "hi": "कोई टेक्स्ट पढ़ें",
+  "it": "Leggi un testo",
+  "ja": "文字を読む",
+  "pt": "Ler um texto",
+  "zh": "读一段文字"
+ },
+ "Runs on the phone's vision engine; with on-device AI the sentences get more natural. Best-effort — not a mobility or safety aid.": {
+  "de": "Läuft mit der Bilderkennung des Handys; mit KI auf dem Gerät klingen die Sätze natürlicher. Nach bestem Vermögen – keine Mobilitäts- oder Sicherheitshilfe.",
+  "es": "Usa el motor de visión del teléfono; con IA en el dispositivo las frases suenan más naturales. Orientativo: no es una ayuda de movilidad ni de seguridad.",
+  "fr": "Fonctionne avec la vision du téléphone ; avec l'IA sur l'appareil, les phrases sont plus naturelles. Indicatif — pas une aide à la mobilité ni à la sécurité.",
+  "hi": "फ़ोन के विज़न इंजन पर चलता है; डिवाइस पर AI हो तो वाक्य ज़्यादा स्वाभाविक बनते हैं। अनुमान मात्र — चलने-फिरने या सुरक्षा का साधन नहीं।",
+  "it": "Usa il motore visivo del telefono; con l'IA sul dispositivo le frasi sono più naturali. Indicativo: non è un ausilio per la mobilità o la sicurezza.",
+  "ja": "スマホの画像認識で動作します。端末内AIがあると文章がより自然になります。あくまで目安で、移動や安全の補助ではありません。",
+  "pt": "Usa o motor de visão do telemóvel; com IA no dispositivo as frases ficam mais naturais. Indicativo — não é um auxílio de mobilidade ou segurança.",
+  "zh": "使用手机的视觉识别；有端侧 AI 时句子会更自然。仅供参考——不能作为出行或安全辅助。"
+ },
+ "See, read or magnify": {
+  "de": "Sehen, lesen, vergrößern",
+  "es": "Ver, leer o ampliar",
+  "fr": "Voir, lire ou agrandir",
+  "hi": "देखें, पढ़ें या बड़ा करें",
+  "it": "Vedi, leggi o ingrandisci",
+  "ja": "見る・読む・拡大",
+  "pt": "Ver, ler ou ampliar",
+  "zh": "看、读或放大"
+ },
+ "Snap or pick anything with words — a letter, a label, a sign — and hear it read aloud, in plain English or boiled down to the gist.": {
+  "de": "Fotografiere oder wähle etwas mit Text – einen Brief, ein Etikett, ein Schild – und lass es dir vorlesen, in einfachen Worten oder kurz zusammengefasst.",
+  "es": "Fotografía o elige cualquier cosa con texto —una carta, una etiqueta, un cartel— y escúchalo en voz alta, en palabras sencillas o resumido.",
+  "fr": "Photographiez ou choisissez tout ce qui contient du texte — une lettre, une étiquette, un panneau — et écoutez-le lu à voix haute, en mots simples ou résumé.",
+  "hi": "शब्दों वाली कोई भी चीज़ — चिट्ठी, लेबल, साइन — की फ़ोटो लें या चुनें, और उसे ज़ोर से, आसान भाषा में या सार के रूप में सुनें।",
+  "it": "Fotografa o scegli qualsiasi cosa con del testo — una lettera, un'etichetta, un cartello — e ascoltalo ad alta voce, in parole semplici o riassunto.",
+  "ja": "手紙、ラベル、看板など文字のあるものを撮るか選ぶと、読み上げたり、やさしい言葉や要点にしたりできます。",
+  "pt": "Fotografe ou escolha qualquer coisa com texto — uma carta, um rótulo, uma placa — e ouça em voz alta, em palavras simples ou resumido.",
+  "zh": "拍下或选择任何带文字的东西——信件、标签、标志——即可朗读出来，或用浅显的话、要点来说明。"
+ },
+ "Uses the camera and the phone's on-device AI; nothing leaves the phone. Descriptions are best-effort — not a mobility or safety aid.": {
+  "de": "Nutzt die Kamera und die KI auf dem Gerät; nichts verlässt das Handy. Beschreibungen nach bestem Vermögen – keine Mobilitäts- oder Sicherheitshilfe.",
+  "es": "Usa la cámara y la IA del teléfono; nada sale del teléfono. Las descripciones son orientativas: no son una ayuda de movilidad ni de seguridad.",
+  "fr": "Utilise l'appareil photo et l'IA du téléphone ; rien ne quitte le téléphone. Descriptions indicatives — pas une aide à la mobilité ni à la sécurité.",
+  "hi": "कैमरा और फ़ोन के अपने AI का उपयोग करता है; कुछ भी फ़ोन से बाहर नहीं जाता। विवरण अनुमान मात्र हैं — चलने-फिरने या सुरक्षा का साधन नहीं।",
+  "it": "Usa la fotocamera e l'IA del telefono; nulla lascia il telefono. Le descrizioni sono indicative: non sono un ausilio per la mobilità o la sicurezza.",
+  "ja": "カメラと端末内AIを使い、データはスマホの外に出ません。説明はあくまで目安で、移動や安全の補助ではありません。",
+  "pt": "Usa a câmara e a IA do telemóvel; nada sai do telemóvel. As descrições são indicativas — não são um auxílio de mobilidade ou segurança.",
+  "zh": "使用相机和手机端侧 AI，任何内容都不会离开手机。描述仅供参考——不能作为出行或安全辅助。"
  }
 }

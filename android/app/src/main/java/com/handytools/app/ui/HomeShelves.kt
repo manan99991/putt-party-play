@@ -28,7 +28,7 @@ object HomeShelves {
      *  so Photos and video share a tab and Files holds the file tools. */
     val all: List<Shelf> = listOf(
         Shelf("camera", "Camera", "Point your camera at something",
-            listOf("fixit", "parksign", "docs", "identify", "procam", "codes", "menu", "cards", "scancsv", "colorvision", "instruments")),
+            listOf("fixit", "parksign", "docs", "identify", "procam", "codes", "menu", "cards", "scancsv", "colorvision", "instruments", "seeread")),
         Shelf("photos", "Photos", "Fix, cut out, hide and have fun with your photos",
             listOf("media", "sticker", "collage", "meme", "comicstrip", "scenes", "scrubber", "faceemoji", "stitch", "memory")),
         // Video gets its own tab, as on the iPhone (12 Dec: Photos had grown past what fits).
@@ -67,7 +67,7 @@ object HomeShelves {
         "audioclean" to "Clean up a recording", "audiocompress" to "Shrink a recording", "audioconvert" to "Change audio format",
         "audiotags" to "Name a recording", "soundboard" to "Change your voice", "meetingnotes" to "Notes from a meeting",
         "audiostudio" to "Edit a recording", "speechnotes" to "Notes from speech",
-        "translate" to "Translate anything", "lens" to "Read it aloud", "safety" to "Is this a scam?",
+        "seeread" to "See, read or magnify", "translate" to "Translate anything", "lens" to "Read it aloud", "safety" to "Is this a scam?",
         "texttools" to "Change case and count", "textstudio" to "Fix or rewrite text", "planner" to "Photo to checklist", "thinking" to "Think it through", "untangle" to "Plan my day",
         "medreminder" to "Medicine reminders", "brief" to "Morning summary", "sorted" to "Track a bill", "receipts" to "Keep receipts", "pricecheck" to "Compare prices",
         "wallet" to "Keep my cards",

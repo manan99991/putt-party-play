@@ -5,6 +5,7 @@ import androidx.compose.material.icons.outlined.ContentCut
 import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material.icons.outlined.EventNote
 import androidx.compose.material.icons.outlined.GraphicEq
+import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.Badge
 import androidx.compose.material.icons.outlined.Contacts
@@ -56,4 +57,9 @@ val PARITY_TOOLS = listOf(
             "left right", "water", "eject water", "water in speaker", "hearing test", "bass", "ukulele", "violin", "hz"),
         about = "Tune an instrument, generate any tone, test your speakers and earbuds, or shake water out of them.",
         tint = Color(0xFF8B5CF6), vicon = Icons.Outlined.GraphicEq),
+    HTool("seeread", "See & Read", "Magnify and read small print aloud", 0, 0,
+        listOf("see", "read", "magnifier", "magnify", "zoom", "fine print", "small text", "contrast", "loupe", "glasses", "describe", "describe scene",
+            "what's in front of me", "blind", "low vision", "read aloud", "yellow on black", "high contrast"),
+        about = "Read any text, hear what the camera sees, or magnify small print — whatever helps you make sense of what's in front of you.",
+        tint = Color(0xFF0EA5E9), vicon = Icons.Outlined.Visibility),
 )

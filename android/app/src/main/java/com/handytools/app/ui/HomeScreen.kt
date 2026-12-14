@@ -412,7 +412,7 @@ val MORE_TOOLS = listOf(
 object ToolGate {
     val FREE: Set<String> = setOf("fileviewer", "codes", "instruments", "cleanup", "myphone", "findphone",
         "pdfsign", "vault",
-        "sticker", "menu")   // free on the iPhone too (Tool.freeIDs)
+        "sticker", "menu", "seeread")   // free on the iPhone too (Tool.freeIDs)
     /** Open to everyone with a monthly allowance the tool counts itself (Invoices: 3 a month), like the iPhone. */
     val METERED: Set<String> = setOf("invoice")
     private val CATALOG: Set<String> by lazy { (TOOLS + SCANSORT_TOOLS + MORE_TOOLS).map { it.route }.toSet() }
