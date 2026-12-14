@@ -40,7 +40,13 @@ struct FileViewerView: View {
                 }.buttonStyle(.plain).accessibilityIdentifier("fileviewer-last")
             }
         }
-        .sheet(isPresented: $showPicker) { DocumentPicker { urls in land(urls) } }
+        .sheet(isPresented: $showPicker) {
+            DocumentPicker { urls in
+                // The picker's sheet goes first; the file page opens once it has gone.
+                showPicker = false
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { land(urls) }
+            }
+        }
         .sheet(item: $landed) { g in GuideView(given: g, mine: ChainStore.load()) }
         .onAppear { takeWaiting() }
         .handoff("fileviewer") { p in if let u = ToolHandoff.fileURL(p) { land([u]) } }

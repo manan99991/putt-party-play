@@ -10,7 +10,8 @@ enum SharedFileInbox {
     /// build) uses the app's own folder, so the same hand-off is still exercised end to end.
     static var folder: URL? {
         if let group = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: AppGroup.id) {
-            return group.appendingPathComponent("FileInbox", isDirectory: true)
+            let f = group.appendingPathComponent("FileInbox", isDirectory: true)
+            if (try? FileManager.default.createDirectory(at: f, withIntermediateDirectories: true)) != nil { return f }
         }
         #if targetEnvironment(simulator)
         return FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first?
