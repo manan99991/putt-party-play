@@ -111,6 +111,7 @@ fun SoundboardScreen() {
     var file by remember { mutableStateOf<Pair<Uri, String>?>(null) }
     var selected by remember { mutableStateOf<String?>(null) }
     DisposableEffect(Unit) { onDispose { job.clear() } }
+    androidx.compose.runtime.LaunchedEffect(Unit) { AudioInbox.take("soundboard")?.let { file = it; job.clear() } }
 
     fun choose(id: String) {
         val f = file ?: return

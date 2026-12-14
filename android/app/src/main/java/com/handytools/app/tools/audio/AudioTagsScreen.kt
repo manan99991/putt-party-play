@@ -222,6 +222,7 @@ fun AudioTagsScreen() {
             AudioJobs.Result(emptyList(), "", "", extra = g.copy(file = f))
         }
     }
+    LaunchedEffect(Unit) { AudioInbox.take("audiotags")?.let { file = it; listen(it) } }
     // The guess arrives (even if the person left and came back): fill the boxes once.
     val g = guessJob.result?.extra as? AudioNamer.Guess
     LaunchedEffect(g) {

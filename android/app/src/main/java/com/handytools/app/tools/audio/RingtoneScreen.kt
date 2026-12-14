@@ -63,6 +63,7 @@ fun RingtoneScreen() {
     var autoPicked by remember { mutableStateOf(false) }
     val cap = if (kind == Tones.Kind.ALERT) AudioMath.MAX_ALERT_SECONDS else AudioMath.MAX_RINGTONE_SECONDS
     DisposableEffect(Unit) { onDispose { job.clear() } }
+    LaunchedEffect(Unit) { AudioInbox.take("ringtone")?.let { file = it; job.clear() } }
 
     fun pickBest() {
         if (levels.isEmpty() || total <= 0) return

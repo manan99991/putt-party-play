@@ -82,6 +82,7 @@ fun AudioEditScreen() {
     var ends by remember { mutableStateOf(Ends.SOFT) }
     var format by remember { mutableStateOf(AudioMath.Format.M4A) }
     DisposableEffect(Unit) { onDispose { job.clear() } }
+    LaunchedEffect(Unit) { AudioInbox.take("audioedit")?.let { file = it; job.clear() } }
 
     LaunchedEffect(file) {
         val f = file ?: return@LaunchedEffect

@@ -91,6 +91,8 @@ fun MeetingNotesScreen() {
         }
     }
 
+    androidx.compose.runtime.LaunchedEffect(Unit) { AudioInbox.take("meetingnotes")?.let { run(it) } }
+
     PowerToolPage("meetingnotes") {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val out = job.result?.extra as? MeetingOut

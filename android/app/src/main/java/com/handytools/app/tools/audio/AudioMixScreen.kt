@@ -74,6 +74,7 @@ fun AudioMixScreen() {
             version++
         }
     }
+    LaunchedEffect(Unit) { AudioInbox.take("audiomix")?.let { add(listOf(it)) } }
     val picker = rememberSoundPicker(multiple = true) { uris ->
         scope.launch { add(uris.take(30).mapNotNull { takeLocal(ctx, it) }) }
     }

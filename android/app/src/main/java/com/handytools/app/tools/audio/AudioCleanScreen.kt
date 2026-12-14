@@ -109,6 +109,7 @@ fun AudioCleanScreen() {
     var normalize by remember { mutableStateOf(true) }
     var format by remember { mutableStateOf(AudioMath.Format.M4A) }
     DisposableEffect(Unit) { onDispose { job.clear() } }
+    LaunchedEffect(Unit) { AudioInbox.take("audioclean")?.let { file = it; job.clear() } }
 
     LaunchedEffect(file) {
         val f = file ?: return@LaunchedEffect

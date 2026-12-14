@@ -52,6 +52,7 @@ fun AudioCompressScreen() {
     var level by remember { mutableStateOf(AudioMath.Level.BALANCED) }
     var targetMB by remember { mutableStateOf(10) }
     DisposableEffect(Unit) { onDispose { job.clear() } }
+    LaunchedEffect(Unit) { AudioInbox.take("audiocompress")?.let { file = it; job.clear() } }
     LaunchedEffect(file) {
         val f = file ?: return@LaunchedEffect
         val r = withContext(Dispatchers.IO) { (AudioCore.info(ctx, f.first)?.durationSec ?: 0.0) to AudioCore.sizeOf(ctx, f.first) }
