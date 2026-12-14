@@ -168,6 +168,15 @@
             android:name=".tools.vault.VaultReceiver"
             android:exported="false" />
 
+        <!-- Contacts: the daily "birthday tomorrow" check (inexact, no exact-alarm permission); re-armed after a restart. -->
+        <receiver
+            android:name=".tools.contacts.BirthdayReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
         <!-- Mood Diary: the evening question with Good / Bad buttons on it; re-armed after a restart. -->
         <receiver
             android:name=".tools.diary.DiaryReceiver"

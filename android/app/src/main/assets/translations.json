@@ -41348,5 +41348,1775 @@
   "ja": "ステッカーにする",
   "pt": "Fazer figurinha",
   "zh": "做成贴纸"
+ },
+ "Another menu": {
+  "de": "Andere Speisekarte",
+  "es": "Otro menú",
+  "fr": "Un autre menu",
+  "hi": "दूसरा मेन्यू",
+  "it": "Un altro menu",
+  "ja": "別のメニュー",
+  "pt": "Outro cardápio",
+  "zh": "另一份菜单"
+ },
+ "Ask first": {
+  "de": "Erst nachfragen",
+  "es": "Pregunta antes",
+  "fr": "Demandez d'abord",
+  "hi": "पहले पूछें",
+  "it": "Chiedi prima",
+  "ja": "先に確認",
+  "pt": "Pergunte antes",
+  "zh": "先问一下"
+ },
+ "Beef": {
+  "de": "Rind",
+  "es": "Ternera",
+  "fr": "Bœuf",
+  "hi": "बीफ़",
+  "it": "Manzo",
+  "ja": "牛肉",
+  "pt": "Carne bovina",
+  "zh": "牛肉"
+ },
+ "Chicken": {
+  "de": "Hähnchen",
+  "es": "Pollo",
+  "fr": "Poulet",
+  "hi": "चिकन",
+  "it": "Pollo",
+  "ja": "鶏肉",
+  "pt": "Frango",
+  "zh": "鸡肉"
+ },
+ "Choose menu photos": {
+  "de": "Fotos der Speisekarte wählen",
+  "es": "Elegir fotos de la carta",
+  "fr": "Choisir des photos du menu",
+  "hi": "मेन्यू की फ़ोटो चुनें",
+  "it": "Scegli le foto del menu",
+  "ja": "メニューの写真を選ぶ",
+  "pt": "Escolher fotos do cardápio",
+  "zh": "选择菜单照片"
+ },
+ "Dairy": {
+  "de": "Milchprodukte",
+  "es": "Lácteos",
+  "fr": "Produits laitiers",
+  "hi": "डेयरी",
+  "it": "Latticini",
+  "ja": "乳製品",
+  "pt": "Laticínios",
+  "zh": "乳制品"
+ },
+ "Dairy-free": {
+  "de": "Milchfrei",
+  "es": "Sin lácteos",
+  "fr": "Sans produits laitiers",
+  "hi": "डेयरी-फ़्री",
+  "it": "Senza latticini",
+  "ja": "乳製品なし",
+  "pt": "Sem laticínios",
+  "zh": "无乳制品"
+ },
+ "Egg": {
+  "de": "Ei",
+  "es": "Huevo",
+  "fr": "Œuf",
+  "hi": "अंडा",
+  "it": "Uovo",
+  "ja": "卵",
+  "pt": "Ovo",
+  "zh": "鸡蛋"
+ },
+ "Fish": {
+  "de": "Fisch",
+  "es": "Pescado",
+  "fr": "Poisson",
+  "hi": "मछली",
+  "it": "Pesce",
+  "ja": "魚",
+  "pt": "Peixe",
+  "zh": "鱼"
+ },
+ "Fits you": {
+  "de": "Passt zu dir",
+  "es": "Te encaja",
+  "fr": "Vous convient",
+  "hi": "आपके लिए ठीक",
+  "it": "Fa per te",
+  "ja": "あなたに合う",
+  "pt": "Combina com você",
+  "zh": "适合你"
+ },
+ "Gluten": {
+  "de": "Gluten",
+  "es": "Gluten",
+  "fr": "Gluten",
+  "hi": "ग्लूटेन",
+  "it": "Glutine",
+  "ja": "グルテン",
+  "pt": "Glúten",
+  "zh": "麸质"
+ },
+ "Gluten-free": {
+  "de": "Glutenfrei",
+  "es": "Sin gluten",
+  "fr": "Sans gluten",
+  "hi": "ग्लूटेन-फ़्री",
+  "it": "Senza glutine",
+  "ja": "グルテンフリー",
+  "pt": "Sem glúten",
+  "zh": "无麸质"
+ },
+ "Has": {
+  "de": "Enthält",
+  "es": "Contiene",
+  "fr": "Contient",
+  "hi": "इसमें है",
+  "it": "Contiene",
+  "ja": "含む",
+  "pt": "Contém",
+  "zh": "含有"
+ },
+ "Market price": {
+  "de": "Tagespreis",
+  "es": "Precio de mercado",
+  "fr": "Prix du marché",
+  "hi": "बाज़ार भाव",
+  "it": "Prezzo di mercato",
+  "ja": "時価",
+  "pt": "Preço de mercado",
+  "zh": "时价"
+ },
+ "Meat": {
+  "de": "Fleisch",
+  "es": "Carne",
+  "fr": "Viande",
+  "hi": "मांस",
+  "it": "Carne",
+  "ja": "肉",
+  "pt": "Carne",
+  "zh": "肉类"
+ },
+ "Menu Assistant": {
+  "de": "Speisekarten-Helfer",
+  "es": "Asistente de menús",
+  "fr": "Assistant menu",
+  "hi": "मेन्यू सहायक",
+  "it": "Assistente menu",
+  "ja": "メニューアシスタント",
+  "pt": "Assistente de cardápio",
+  "zh": "菜单助手"
+ },
+ "New": {
+  "de": "Neu",
+  "es": "Nuevo",
+  "fr": "Nouveau",
+  "hi": "नया",
+  "it": "Nuovo",
+  "ja": "新規",
+  "pt": "Novo",
+  "zh": "新的"
+ },
+ "No beef": {
+  "de": "Kein Rind",
+  "es": "Sin ternera",
+  "fr": "Sans bœuf",
+  "hi": "बीफ़ नहीं",
+  "it": "Niente manzo",
+  "ja": "牛肉なし",
+  "pt": "Sem carne bovina",
+  "zh": "不吃牛肉"
+ },
+ "No nuts": {
+  "de": "Keine Nüsse",
+  "es": "Sin frutos secos",
+  "fr": "Sans fruits à coque",
+  "hi": "मेवे नहीं",
+  "it": "Niente frutta a guscio",
+  "ja": "ナッツなし",
+  "pt": "Sem nozes",
+  "zh": "不吃坚果"
+ },
+ "No pork": {
+  "de": "Kein Schwein",
+  "es": "Sin cerdo",
+  "fr": "Sans porc",
+  "hi": "पोर्क नहीं",
+  "it": "Niente maiale",
+  "ja": "豚肉なし",
+  "pt": "Sem porco",
+  "zh": "不吃猪肉"
+ },
+ "No shellfish": {
+  "de": "Keine Meeresfrüchte",
+  "es": "Sin marisco",
+  "fr": "Sans fruits de mer",
+  "hi": "शेलफ़िश नहीं",
+  "it": "Niente crostacei",
+  "ja": "甲殻類なし",
+  "pt": "Sem frutos do mar",
+  "zh": "不吃贝类"
+ },
+ "Nothing on this menu clearly fits — ask the staff what they can adapt.": {
+  "de": "Nichts auf dieser Karte passt eindeutig – frag das Personal, was es anpassen kann.",
+  "es": "Nada de este menú encaja claramente: pregunta al personal qué pueden adaptar.",
+  "fr": "Rien sur ce menu ne convient clairement – demandez au personnel ce qu'il peut adapter.",
+  "hi": "इस मेन्यू में कुछ भी साफ़ तौर पर ठीक नहीं — स्टाफ़ से पूछें वे क्या बदल सकते हैं।",
+  "it": "Niente in questo menu va chiaramente bene: chiedi al personale cosa possono adattare.",
+  "ja": "このメニューに明らかに合うものはありません — 対応できるか店員に聞いてみてください。",
+  "pt": "Nada neste cardápio combina claramente — pergunte à equipe o que podem adaptar.",
+  "zh": "菜单上没有明确合适的——问问店员能否调整。"
+ },
+ "Nuts": {
+  "de": "Nüsse",
+  "es": "Frutos secos",
+  "fr": "Fruits à coque",
+  "hi": "मेवे",
+  "it": "Frutta a guscio",
+  "ja": "ナッツ",
+  "pt": "Nozes",
+  "zh": "坚果"
+ },
+ "Only show what fits my diet": {
+  "de": "Nur zeigen, was zu meiner Ernährung passt",
+  "es": "Mostrar solo lo que encaja con mi dieta",
+  "fr": "N'afficher que ce qui convient à mon régime",
+  "hi": "सिर्फ़ मेरी डाइट वाले दिखाएँ",
+  "it": "Mostra solo ciò che si adatta alla mia dieta",
+  "ja": "食事制限に合うものだけ表示",
+  "pt": "Mostrar só o que combina com minha dieta",
+  "zh": "只显示符合我饮食的"
+ },
+ "Picks for you": {
+  "de": "Vorschläge für dich",
+  "es": "Sugerencias para ti",
+  "fr": "Suggestions pour vous",
+  "hi": "आपके लिए चुने गए",
+  "it": "Scelte per te",
+  "ja": "おすすめ",
+  "pt": "Sugestões para você",
+  "zh": "为你推荐"
+ },
+ "Pork": {
+  "de": "Schwein",
+  "es": "Cerdo",
+  "fr": "Porc",
+  "hi": "पोर्क",
+  "it": "Maiale",
+  "ja": "豚肉",
+  "pt": "Porco",
+  "zh": "猪肉"
+ },
+ "Read from the menu's own words — dishes can hide ingredients. With an allergy, always ask the staff.": {
+  "de": "Aus den Worten der Karte gelesen – Gerichte können Zutaten verbergen. Bei Allergien immer das Personal fragen.",
+  "es": "Leído de las propias palabras del menú: los platos pueden ocultar ingredientes. Con alergias, pregunta siempre al personal.",
+  "fr": "Lu à partir des mots du menu – les plats peuvent cacher des ingrédients. En cas d'allergie, demandez toujours au personnel.",
+  "hi": "मेन्यू के शब्दों से पढ़ा गया — व्यंजनों में छिपी सामग्री हो सकती है। एलर्जी हो तो हमेशा स्टाफ़ से पूछें।",
+  "it": "Letto dalle parole del menu: i piatti possono nascondere ingredienti. Con un'allergia chiedi sempre al personale.",
+  "ja": "メニューの記載から読み取っています — 隠れた材料もあります。アレルギーがある場合は必ず店員に確認を。",
+  "pt": "Lido a partir das palavras do cardápio — pratos podem esconder ingredientes. Com alergia, sempre pergunte à equipe.",
+  "zh": "根据菜单文字判断——菜品可能含隐藏成分。有过敏请务必询问店员。"
+ },
+ "Reading every line of the menu — small print takes a few seconds…": {
+  "de": "Jede Zeile der Speisekarte wird gelesen – Kleingedrucktes dauert ein paar Sekunden…",
+  "es": "Leyendo cada línea de la carta: la letra pequeña tarda unos segundos…",
+  "fr": "Lecture de chaque ligne du menu — les petits caractères prennent quelques secondes…",
+  "hi": "मेन्यू की हर पंक्ति पढ़ी जा रही है — छोटे अक्षरों में कुछ सेकंड लगते हैं…",
+  "it": "Lettura di ogni riga del menu: i caratteri piccoli richiedono qualche secondo…",
+  "ja": "メニューを1行ずつ読み取り中 — 小さな文字は数秒かかります…",
+  "pt": "Lendo cada linha do cardápio — letras pequenas levam alguns segundos…",
+  "zh": "正在逐行读取菜单——小字需要几秒钟…"
+ },
+ "Reading this menu is taking too long. Try one page or column at a time, in good light.": {
+  "de": "Das Lesen der Karte dauert zu lange. Versuche es seitenweise oder spaltenweise bei gutem Licht.",
+  "es": "Leer este menú tarda demasiado. Prueba página por página o columna por columna, con buena luz.",
+  "fr": "La lecture de ce menu prend trop de temps. Essayez page par page ou colonne par colonne, avec une bonne lumière.",
+  "hi": "इस मेन्यू को पढ़ने में बहुत समय लग रहा है। अच्छी रोशनी में एक-एक पेज या कॉलम आज़माएँ।",
+  "it": "La lettura del menu richiede troppo. Prova una pagina o una colonna alla volta, con buona luce.",
+  "ja": "メニューの読み取りに時間がかかっています。明るい場所で、1ページまたは1列ずつお試しください。",
+  "pt": "Ler este cardápio está demorando demais. Tente uma página ou coluna por vez, com boa luz.",
+  "zh": "读取菜单耗时过长。请在光线良好处，一次拍一页或一栏。"
+ },
+ "Shellfish": {
+  "de": "Meeresfrüchte",
+  "es": "Marisco",
+  "fr": "Fruits de mer",
+  "hi": "शेलफ़िश",
+  "it": "Crostacei",
+  "ja": "甲殻類・貝類",
+  "pt": "Frutos do mar",
+  "zh": "贝类海鲜"
+ },
+ "Snap a menu — dishes, prices in your money, what's in each, what fits your diet.": {
+  "de": "Fotografiere eine Karte – Gerichte, Preise in deiner Währung, Zutaten, was zu deiner Ernährung passt.",
+  "es": "Fotografía un menú: platos, precios en tu moneda, qué lleva cada uno y qué encaja con tu dieta.",
+  "fr": "Photographiez un menu – plats, prix dans votre devise, ce que contient chacun, ce qui convient à votre régime.",
+  "hi": "मेन्यू की फ़ोटो लें — व्यंजन, आपकी करेंसी में दाम, हर एक में क्या है, आपकी डाइट के हिसाब से क्या ठीक है।",
+  "it": "Fotografa un menu: piatti, prezzi nella tua valuta, cosa contiene ognuno, cosa si adatta alla tua dieta.",
+  "ja": "メニューを撮影 — 料理、自国通貨での価格、中身、食事制限に合うか。",
+  "pt": "Fotografe um cardápio — pratos, preços na sua moeda, o que tem em cada um e o que combina com sua dieta.",
+  "zh": "拍下菜单——菜品、换算成你货币的价格、成分以及是否适合你的饮食。"
+ },
+ "Spicy": {
+  "de": "Scharf",
+  "es": "Picante",
+  "fr": "Épicé",
+  "hi": "तीखा",
+  "it": "Piccante",
+  "ja": "辛い",
+  "pt": "Picante",
+  "zh": "辣"
+ },
+ "Take or choose a photo of the menu. Hold it flat and fill the frame.": {
+  "de": "Fotografiere die Karte oder wähle ein Foto. Flach halten, Bild ausfüllen.",
+  "es": "Haz o elige una foto del menú. Mantenlo plano y que llene el encuadre.",
+  "fr": "Prenez ou choisissez une photo du menu. Tenez-le à plat et remplissez le cadre.",
+  "hi": "मेन्यू की फ़ोटो लें या चुनें। उसे सीधा रखें और फ़्रेम भरें।",
+  "it": "Scatta o scegli una foto del menu. Tienilo piatto e riempi l'inquadratura.",
+  "ja": "メニューを撮影または選択。平らにして画面いっぱいに。",
+  "pt": "Tire ou escolha uma foto do cardápio. Segure reto e preencha o quadro.",
+  "zh": "拍摄或选择菜单照片。保持平整并填满画面。"
+ },
+ "Tenzy couldn't read this menu clearly. Take the photo straight on, close enough to fill the screen, in good light — one page or column at a time works best.": {
+  "de": "Tenzy konnte diese Speisekarte nicht klar lesen. Fotografiere gerade von vorn, nah genug, um den Bildschirm zu füllen, bei gutem Licht – eine Seite oder Spalte auf einmal.",
+  "es": "Tenzy no pudo leer bien esta carta. Haz la foto de frente, lo bastante cerca para llenar la pantalla y con buena luz: una página o columna a la vez.",
+  "fr": "Tenzy n'a pas pu lire ce menu clairement. Prenez la photo bien de face, assez près pour remplir l'écran, avec une bonne lumière — une page ou une colonne à la fois.",
+  "hi": "Tenzy यह मेन्यू साफ़ नहीं पढ़ सका। सामने से, स्क्रीन भरने जितना पास और अच्छी रोशनी में फ़ोटो लें — एक बार में एक पेज या कॉलम।",
+  "it": "Tenzy non è riuscito a leggere bene questo menu. Scatta di fronte, abbastanza vicino da riempire lo schermo, con buona luce: una pagina o colonna alla volta.",
+  "ja": "メニューをうまく読めませんでした。正面から、画面いっぱいになる距離で、明るい場所で撮ってください。1ページか1列ずつ。",
+  "pt": "O Tenzy não conseguiu ler bem este cardápio. Fotografe de frente, perto o bastante para encher a tela, com boa luz — uma página ou coluna por vez.",
+  "zh": "Tenzy 没能看清这份菜单。请正对拍摄、靠近到占满屏幕、光线充足——一次拍一页或一栏。"
+ },
+ "The name doesn't say it's free of meat, egg and dairy — ask before ordering": {
+  "de": "Der Name sagt nicht, dass es ohne Fleisch, Ei und Milch ist – vor dem Bestellen fragen",
+  "es": "El nombre no dice que no lleve carne, huevo ni lácteos: pregunta antes de pedir",
+  "fr": "Le nom ne dit pas que c'est sans viande, œuf ni lait : demandez avant de commander",
+  "hi": "नाम से नहीं पता चलता कि इसमें मांस, अंडा और डेयरी नहीं है — ऑर्डर से पहले पूछें",
+  "it": "Il nome non dice che è senza carne, uova e latticini: chiedi prima di ordinare",
+  "ja": "肉・卵・乳製品なしとは書かれていません。注文前に確認を",
+  "pt": "O nome não diz que é sem carne, ovo e laticínios: pergunte antes de pedir",
+  "zh": "菜名没说不含肉、蛋、奶，点之前先问"
+ },
+ "The name doesn't say it's meat-free — ask before ordering": {
+  "de": "Der Name sagt nicht, dass es fleischlos ist – vor dem Bestellen fragen",
+  "es": "El nombre no dice que no lleve carne: pregunta antes de pedir",
+  "fr": "Le nom ne dit pas que c'est sans viande : demandez avant de commander",
+  "hi": "नाम से नहीं पता चलता कि यह शाकाहारी है — ऑर्डर से पहले पूछें",
+  "it": "Il nome non dice che è senza carne: chiedi prima di ordinare",
+  "ja": "肉なしとは書かれていません。注文前に確認を",
+  "pt": "O nome não diz que é sem carne: pergunte antes de pedir",
+  "zh": "菜名没说不含肉，点之前先问"
+ },
+ "The name doesn't say what's in it — ask before ordering": {
+  "de": "Der Name sagt nicht, was drin ist – vor dem Bestellen fragen",
+  "es": "El nombre no dice qué lleva: pregunta antes de pedir",
+  "fr": "Le nom ne dit pas ce qu'il contient : demandez avant de commander",
+  "hi": "नाम से नहीं पता चलता इसमें क्या है — ऑर्डर से पहले पूछें",
+  "it": "Il nome non dice cosa contiene: chiedi prima di ordinare",
+  "ja": "料理名からは中身が分かりません。注文前に確認を",
+  "pt": "O nome não diz o que tem: pergunte antes de pedir",
+  "zh": "菜名看不出用料，点之前先问"
+ },
+ "Translate again": {
+  "de": "Erneut übersetzen",
+  "es": "Traducir de nuevo",
+  "fr": "Retraduire",
+  "hi": "फिर से अनुवाद करें",
+  "it": "Traduci di nuovo",
+  "ja": "もう一度翻訳",
+  "pt": "Traduzir de novo",
+  "zh": "再次翻译"
+ },
+ "Translate dishes": {
+  "de": "Gerichte übersetzen",
+  "es": "Traducir platos",
+  "fr": "Traduire les plats",
+  "hi": "व्यंजन अनुवाद करें",
+  "it": "Traduci i piatti",
+  "ja": "料理を翻訳",
+  "pt": "Traduzir pratos",
+  "zh": "翻译菜品"
+ },
+ "Translating…": {
+  "de": "Übersetze …",
+  "es": "Traduciendo…",
+  "fr": "Traduction…",
+  "hi": "अनुवाद हो रहा है…",
+  "it": "Traduzione…",
+  "ja": "翻訳中…",
+  "pt": "Traduzindo…",
+  "zh": "正在翻译…"
+ },
+ "Type today's rate once (from your bank or a search) — prices then show in your money too.": {
+  "de": "Gib den heutigen Kurs einmal ein (von der Bank oder einer Suche) – dann erscheinen Preise auch in deiner Währung.",
+  "es": "Escribe una vez el cambio de hoy (de tu banco o una búsqueda): los precios se mostrarán también en tu moneda.",
+  "fr": "Saisissez une fois le taux du jour (banque ou recherche) – les prix s'affichent alors aussi dans votre devise.",
+  "hi": "आज का रेट एक बार लिखें (बैंक या सर्च से) — फिर दाम आपकी करेंसी में भी दिखेंगे।",
+  "it": "Inserisci una volta il cambio di oggi (dalla banca o da una ricerca): i prezzi appariranno anche nella tua valuta.",
+  "ja": "今日のレートを一度入力（銀行や検索で確認）— 価格が自国通貨でも表示されます。",
+  "pt": "Digite uma vez a cotação de hoje (do banco ou de uma busca) — os preços aparecem também na sua moeda.",
+  "zh": "输入一次今天的汇率（来自银行或搜索）——价格就会同时显示为你的货币。"
+ },
+ "Vegan": {
+  "de": "Vegan",
+  "es": "Vegano",
+  "fr": "Végan",
+  "hi": "वीगन",
+  "it": "Vegano",
+  "ja": "ヴィーガン",
+  "pt": "Vegano",
+  "zh": "纯素"
+ },
+ "Vegetarian": {
+  "de": "Vegetarisch",
+  "es": "Vegetariano",
+  "fr": "Végétarien",
+  "hi": "शाकाहारी",
+  "it": "Vegetariano",
+  "ja": "ベジタリアン",
+  "pt": "Vegetariano",
+  "zh": "素食"
+ },
+ "What should I order?": {
+  "de": "Was soll ich bestellen?",
+  "es": "¿Qué pido?",
+  "fr": "Que commander ?",
+  "hi": "मुझे क्या ऑर्डर करना चाहिए?",
+  "it": "Cosa ordino?",
+  "ja": "何を頼めばいい？",
+  "pt": "O que devo pedir?",
+  "zh": "我该点什么？"
+ },
+ "Your diet": {
+  "de": "Deine Ernährung",
+  "es": "Tu dieta",
+  "fr": "Votre régime",
+  "hi": "आपकी डाइट",
+  "it": "La tua dieta",
+  "ja": "あなたの食事制限",
+  "pt": "Sua dieta",
+  "zh": "你的饮食"
+ },
+ "prices in": {
+  "de": "Preise in",
+  "es": "precios en",
+  "fr": "prix en",
+  "hi": "कीमतें",
+  "it": "prezzi in",
+  "ja": "価格",
+  "pt": "preços em",
+  "zh": "价格单位"
+ },
+ "Choosing for you…": {
+  "de": "Wird für dich ausgewählt…",
+  "es": "Eligiendo por ti…",
+  "fr": "Je choisis pour vous…",
+  "hi": "आपके लिए चुना जा रहा है…",
+  "it": "Scelgo per te…",
+  "ja": "あなたに合うものを選んでいます…",
+  "pt": "A escolher por si…",
+  "zh": "正在为你挑选…"
+ },
+ "Dishes, prices in your money, what fits your diet": {
+  "de": "Gerichte, Preise in deiner Währung, was zu deiner Ernährung passt",
+  "es": "Platos, precios en tu moneda, lo que va con tu dieta",
+  "fr": "Plats, prix dans votre monnaie, ce qui convient à votre régime",
+  "hi": "व्यंजन, आपकी मुद्रा में दाम, आपकी डाइट के मुताबिक क्या है",
+  "it": "Piatti, prezzi nella tua valuta, cosa va bene per la tua dieta",
+  "ja": "料理、自国通貨での価格、食事制限に合うもの",
+  "pt": "Pratos, preços na sua moeda, o que serve à sua dieta",
+  "zh": "菜品、换算成你的货币的价格、适合你饮食的菜"
+ },
+ "Dry-fried dishes often include minced pork": {
+  "de": "Trocken gebratene Gerichte enthalten oft Schweinehack",
+  "es": "Los salteados en seco suelen llevar cerdo picado",
+  "fr": "Les plats sautés à sec contiennent souvent du porc haché",
+  "hi": "ड्राई-फ्राइड व्यंजनों में अक्सर पोर्क कीमा होता है",
+  "it": "I piatti saltati a secco spesso hanno maiale macinato",
+  "ja": "乾煸料理は豚ひき肉入りのことが多いです",
+  "pt": "Pratos fritos a seco muitas vezes levam porco moído",
+  "zh": "干煸菜常有猪肉末"
+ },
+ "Home-style dishes are often cooked with pork": {
+  "de": "Hausmannskost wird oft mit Schwein gekocht",
+  "es": "Los platos caseros suelen llevar cerdo",
+  "fr": "Les plats « maison » sont souvent cuisinés au porc",
+  "hi": "घरेलू शैली के व्यंजन अक्सर पोर्क के साथ बनते हैं",
+  "it": "I piatti casalinghi spesso hanno maiale",
+  "ja": "家常料理は豚肉入りのことが多いです",
+  "pt": "Pratos caseiros muitas vezes levam porco",
+  "zh": "家常菜常放猪肉"
+ },
+ "Mapo dishes are usually made with minced beef or pork": {
+  "de": "Mapo-Gerichte werden meist mit Hackfleisch vom Rind oder Schwein gemacht",
+  "es": "Los platos mapo suelen llevar carne picada de ternera o cerdo",
+  "fr": "Les plats mapo contiennent souvent du bœuf ou du porc haché",
+  "hi": "मापो व्यंजनों में आमतौर पर बीफ़ या पोर्क का कीमा होता है",
+  "it": "I piatti mapo di solito hanno carne macinata di manzo o maiale",
+  "ja": "麻婆料理はふつう牛か豚のひき肉入りです",
+  "pt": "Pratos mapo costumam levar carne moída de boi ou porco",
+  "zh": "麻婆菜通常有牛肉或猪肉末"
+ },
+ "Open a PDF menu": {
+  "de": "PDF-Speisekarte öffnen",
+  "es": "Abrir una carta en PDF",
+  "fr": "Ouvrir un menu PDF",
+  "hi": "PDF मेन्यू खोलें",
+  "it": "Apri un menu in PDF",
+  "ja": "PDFのメニューを開く",
+  "pt": "Abrir um menu em PDF",
+  "zh": "打开 PDF 菜单"
+ },
+ "Read a menu": {
+  "de": "Speisekarte lesen",
+  "es": "Leer una carta",
+  "fr": "Lire un menu",
+  "hi": "मेन्यू पढ़ें",
+  "it": "Leggi un menù",
+  "ja": "メニューを読む",
+  "pt": "Ler um menu",
+  "zh": "看懂菜单"
+ },
+ "Showing quick English names. Full translations need a one-time language download — connect and tap Translate dishes again.": {
+  "de": "Es werden kurze englische Namen angezeigt. Vollständige Übersetzungen brauchen einen einmaligen Sprach-Download – verbinde dich und tippe erneut auf Gerichte übersetzen.",
+  "es": "Mostrando nombres rápidos en inglés. Las traducciones completas necesitan una descarga única del idioma: conéctate y vuelve a tocar Traducir platos.",
+  "fr": "Noms anglais rapides affichés. Les traductions complètes nécessitent un téléchargement unique de la langue — connectez-vous et touchez à nouveau Traduire les plats.",
+  "hi": "अभी झटपट अंग्रेज़ी नाम दिख रहे हैं। पूरे अनुवाद के लिए भाषा का एक बार डाउनलोड चाहिए — इंटरनेट से जुड़ें और फिर से व्यंजन अनुवाद करें दबाएँ।",
+  "it": "Mostro nomi rapidi in inglese. Le traduzioni complete richiedono un download unico della lingua: connettiti e tocca di nuovo Traduci i piatti.",
+  "ja": "簡単な英語名を表示しています。完全な翻訳には一度だけ言語のダウンロードが必要です。接続して「料理を翻訳」をもう一度タップしてください。",
+  "pt": "A mostrar nomes rápidos em inglês. As traduções completas precisam de uma transferência única do idioma — ligue-se e toque de novo em Traduzir pratos.",
+  "zh": "正在显示简要英文名。完整翻译需要一次性下载语言包——联网后再点“翻译菜品”。"
+ },
+ "Sometimes topped with minced meat": {
+  "de": "Manchmal mit Hackfleisch obendrauf",
+  "es": "A veces lleva carne picada por encima",
+  "fr": "Parfois garni de viande hachée",
+  "hi": "कभी-कभी ऊपर से कीमा डाला जाता है",
+  "it": "A volte con carne macinata sopra",
+  "ja": "ひき肉がのることがあります",
+  "pt": "Às vezes vem com carne moída por cima",
+  "zh": "有时会加肉末"
+ },
+ "Translating the dishes on your phone…": {
+  "de": "Gerichte werden auf deinem Handy übersetzt…",
+  "es": "Traduciendo los platos en tu teléfono…",
+  "fr": "Traduction des plats sur votre téléphone…",
+  "hi": "आपके फ़ोन पर व्यंजनों का अनुवाद हो रहा है…",
+  "it": "Traduzione dei piatti sul telefono…",
+  "ja": "スマホで料理名を翻訳しています…",
+  "pt": "A traduzir os pratos no seu telemóvel…",
+  "zh": "正在手机上翻译菜品…"
+ },
+ "Usually stir-fried with pork": {
+  "de": "Meist mit Schwein gebraten",
+  "es": "Suele saltearse con cerdo",
+  "fr": "Généralement sauté avec du porc",
+  "hi": "आमतौर पर पोर्क के साथ भूना जाता है",
+  "it": "Di solito saltato con maiale",
+  "ja": "ふつう豚肉と炒めます",
+  "pt": "Geralmente salteado com porco",
+  "zh": "通常和猪肉一起炒"
+ },
+ "Your menu is ready.": {
+  "de": "Deine Speisekarte ist fertig.",
+  "es": "Tu carta está lista.",
+  "fr": "Votre menu est prêt.",
+  "hi": "आपका मेन्यू तैयार है।",
+  "it": "Il tuo menu è pronto.",
+  "ja": "メニューの読み取りが終わりました。",
+  "pt": "O seu menu está pronto.",
+  "zh": "你的菜单已识别完成。"
+ },
+ "Yu-xiang (“fish-fragrant”) sauce has no fish, but it's usually cooked with pork": {
+  "de": "Yu-Xiang-Sauce („Fischduft“) enthält keinen Fisch, wird aber meist mit Schwein gekocht",
+  "es": "La salsa yu-xiang («aroma de pescado») no lleva pescado, pero suele llevar cerdo",
+  "fr": "La sauce yu-xiang (« parfum de poisson ») ne contient pas de poisson, mais souvent du porc",
+  "hi": "यू-शियांग (\"मछली-खुशबू\") सॉस में मछली नहीं होती, पर अक्सर पोर्क होता है",
+  "it": "La salsa yu-xiang (\"profumo di pesce\") non ha pesce, ma di solito c'è maiale",
+  "ja": "魚香ソースに魚は入りませんが、ふつう豚肉入りです",
+  "pt": "O molho yu-xiang (\"aroma de peixe\") não tem peixe, mas costuma levar porco",
+  "zh": "鱼香酱不含鱼，但通常放猪肉"
+ },
+ "(no name)": {
+  "de": "(kein Name)",
+  "es": "(sin nombre)",
+  "fr": "(sans nom)",
+  "hi": "(कोई नाम नहीं)",
+  "it": "(senza nome)",
+  "ja": "（名前なし）",
+  "pt": "(sem nome)",
+  "zh": "（无名称）"
+ },
+ "A group": {
+  "de": "Eine Gruppe",
+  "es": "Un grupo",
+  "fr": "Un groupe",
+  "hi": "एक समूह",
+  "it": "Un gruppo",
+  "ja": "グループ",
+  "pt": "Um grupo",
+  "zh": "某个分组"
+ },
+ "Add country code to phone numbers": {
+  "de": "Ländervorwahl zu Nummern hinzufügen",
+  "es": "Añadir prefijo de país a los números",
+  "fr": "Ajouter l'indicatif pays aux numéros",
+  "hi": "फ़ोन नंबरों में कंट्री कोड जोड़ें",
+  "it": "Aggiungi il prefisso internazionale ai numeri",
+  "ja": "電話番号に国番号を追加",
+  "pt": "Adicionar código do país aos números",
+  "zh": "给电话号码加国家代码"
+ },
+ "Allow contacts access": {
+  "de": "Kontaktzugriff erlauben",
+  "es": "Permitir acceso a contactos",
+  "fr": "Autoriser l'accès aux contacts",
+  "hi": "संपर्क एक्सेस दें",
+  "it": "Consenti l'accesso ai contatti",
+  "ja": "連絡先へのアクセスを許可",
+  "pt": "Permitir acesso aos contatos",
+  "zh": "允许访问通讯录"
+ },
+ "Attached is a backup of my contacts (.vcf). Keep it somewhere safe.": {
+  "de": "Im Anhang ist eine Sicherung meiner Kontakte (.vcf). Bewahre sie sicher auf.",
+  "es": "Adjunto una copia de seguridad de mis contactos (.vcf). Guárdala en un lugar seguro.",
+  "fr": "Ci-joint une sauvegarde de mes contacts (.vcf). Gardez-la en lieu sûr.",
+  "hi": "साथ में मेरे संपर्कों का बैकअप (.vcf) है। इसे सुरक्षित रखें।",
+  "it": "In allegato un backup dei miei contatti (.vcf). Conservalo al sicuro.",
+  "ja": "連絡先のバックアップ（.vcf）を添付します。安全な場所に保管してください。",
+  "pt": "Em anexo, um backup dos meus contatos (.vcf). Guarde em lugar seguro.",
+  "zh": "附件是我的通讯录备份（.vcf），请妥善保存。"
+ },
+ "Back up": {
+  "de": "Sichern",
+  "es": "Copiar",
+  "fr": "Sauvegarder",
+  "hi": "बैकअप लें",
+  "it": "Backup di",
+  "ja": "バックアップ",
+  "pt": "Fazer backup de",
+  "zh": "备份"
+ },
+ "Back up all": {
+  "de": "Alle sichern:",
+  "es": "Copia de los",
+  "fr": "Sauvegarder les",
+  "hi": "सभी का बैकअप:",
+  "it": "Copia di tutti i",
+  "ja": "すべてバックアップ:",
+  "pt": "Fazer backup de todos os",
+  "zh": "备份全部"
+ },
+ "Birthdays": {
+  "de": "Geburtstage",
+  "es": "Cumpleaños",
+  "fr": "Anniversaires",
+  "hi": "जन्मदिन",
+  "it": "Compleanni",
+  "ja": "誕生日",
+  "pt": "Aniversários",
+  "zh": "生日"
+ },
+ "Clean up": {
+  "de": "Aufräumen",
+  "es": "Limpiar",
+  "fr": "Nettoyer",
+  "hi": "साफ़-सफ़ाई",
+  "it": "Pulizia",
+  "ja": "整理",
+  "pt": "Limpar",
+  "zh": "整理"
+ },
+ "Company": {
+  "de": "Firma",
+  "es": "Empresa",
+  "fr": "Entreprise",
+  "hi": "कंपनी",
+  "it": "Azienda",
+  "ja": "会社",
+  "pt": "Empresa",
+  "zh": "公司"
+ },
+ "Company name (leave empty to clear)": {
+  "de": "Firmenname (leer lassen zum Löschen)",
+  "es": "Nombre de la empresa (vacío para borrar)",
+  "fr": "Nom de l'entreprise (vide pour effacer)",
+  "hi": "कंपनी का नाम (हटाने के लिए खाली छोड़ें)",
+  "it": "Nome azienda (vuoto per cancellare)",
+  "ja": "会社名（空欄で消去）",
+  "pt": "Nome da empresa (vazio para limpar)",
+  "zh": "公司名称（留空则清除）"
+ },
+ "Contacts and backup": {
+  "de": "Kontakte und Backup",
+  "es": "Contactos y copia",
+  "fr": "Contacts et sauvegarde",
+  "hi": "संपर्क और बैकअप",
+  "it": "Contatti e backup",
+  "ja": "連絡先とバックアップ",
+  "pt": "Contatos e backup",
+  "zh": "联系人与备份"
+ },
+ "Contacts needs access": {
+  "de": "Kontakte braucht Zugriff",
+  "es": "Contactos necesita acceso",
+  "fr": "Contacts a besoin d'un accès",
+  "hi": "कॉन्टैक्ट्स को अनुमति चाहिए",
+  "it": "Contatti richiede l'accesso",
+  "ja": "連絡先へのアクセスが必要です",
+  "pt": "Contatos precisa de acesso",
+  "zh": "通讯录需要访问权限"
+ },
+ "Couldn't back up your contacts. Try again.": {
+  "de": "Sicherung der Kontakte fehlgeschlagen. Versuch es erneut.",
+  "es": "No se pudo hacer copia de tus contactos. Vuelve a intentarlo.",
+  "fr": "Impossible de sauvegarder vos contacts. Réessayez.",
+  "hi": "आपके संपर्कों का बैकअप नहीं हो सका। फिर कोशिश करें।",
+  "it": "Impossibile fare il backup dei contatti. Riprova.",
+  "ja": "連絡先をバックアップできませんでした。もう一度お試しください。",
+  "pt": "Não foi possível fazer backup dos contatos. Tente de novo.",
+  "zh": "无法备份通讯录，请重试。"
+ },
+ "Country code, e.g. +1 or +44": {
+  "de": "Ländervorwahl, z. B. +1 oder +44",
+  "es": "Prefijo, p. ej. +1 o +44",
+  "fr": "Indicatif, ex. +1 ou +44",
+  "hi": "कंट्री कोड, जैसे +1 या +44",
+  "it": "Prefisso, es. +1 o +44",
+  "ja": "国番号（例：+1、+44）",
+  "pt": "Código do país, ex.: +1 ou +44",
+  "zh": "国家代码，如 +1 或 +44"
+ },
+ "Edit everything in Contacts": {
+  "de": "Alles in Kontakte bearbeiten",
+  "es": "Editar todo en Contactos",
+  "fr": "Tout modifier dans Contacts",
+  "hi": "Contacts में सब कुछ बदलें",
+  "it": "Modifica tutto in Contatti",
+  "ja": "連絡先アプリですべて編集",
+  "pt": "Editar tudo em Contactos",
+  "zh": "在通讯录中编辑全部"
+ },
+ "Emergency": {
+  "de": "Notfall",
+  "es": "Emergencia",
+  "fr": "Urgence",
+  "hi": "इमरजेंसी",
+  "it": "Emergenza",
+  "ja": "緊急",
+  "pt": "Emergência",
+  "zh": "紧急"
+ },
+ "Empty — nothing saved": {
+  "de": "Leer – nichts gespeichert",
+  "es": "Vacío: no hay nada guardado",
+  "fr": "Vide – rien d'enregistré",
+  "hi": "खाली — कुछ सेव नहीं",
+  "it": "Vuoto: niente salvato",
+  "ja": "空です（保存なし）",
+  "pt": "Vazio — nada salvo",
+  "zh": "空——没有保存内容"
+ },
+ "Favorite": {
+  "de": "Favorit",
+  "es": "Favorito",
+  "fr": "Favori",
+  "hi": "पसंदीदा",
+  "it": "Preferito",
+  "ja": "お気に入り",
+  "pt": "Favorito",
+  "zh": "收藏"
+ },
+ "Favorites": {
+  "de": "Favoriten",
+  "es": "Favoritos",
+  "fr": "Favoris",
+  "hi": "पसंदीदा",
+  "it": "Preferiti",
+  "ja": "お気に入り",
+  "pt": "Favoritos",
+  "zh": "收藏"
+ },
+ "Find anyone by what they have or what's missing, then send, save, back up or fix them together. Duplicates merged, backups on a schedule. All on your phone.": {
+  "de": "Finde jeden nach dem, was er hat oder was fehlt, und sende, sichere oder korrigiere sie zusammen. Duplikate zusammengeführt, Sicherungen nach Plan. Alles auf deinem Telefon.",
+  "es": "Encuentra a cualquiera por lo que tiene o lo que le falta y envíalos, guárdalos, haz copia o corrígelos juntos. Duplicados unidos, copias programadas. Todo en tu teléfono.",
+  "fr": "Trouve n'importe qui selon ce qu'il a ou ce qui manque, puis envoie, enregistre, sauvegarde ou corrige-les ensemble. Doublons fusionnés, sauvegardes programmées. Tout sur ton téléphone.",
+  "hi": "किसी को भी इससे खोजें कि उसमें क्या है या क्या नहीं — फिर साथ में भेजें, सहेजें, बैकअप लें या ठीक करें। डुप्लिकेट मिलाएँ, तय समय पर बैकअप। सब आपके फ़ोन पर।",
+  "it": "Trova chiunque in base a ciò che ha o che manca, poi inviali, salvali, fai il backup o correggili insieme. Duplicati uniti, backup programmati. Tutto sul telefono.",
+  "ja": "あるもの・ないもので誰でも探して、まとめて送信・保存・バックアップ・修正。重複は統合、バックアップは定期的に。すべて端末上で。",
+  "pt": "Encontre qualquer pessoa pelo que tem ou pelo que falta, depois envie, salve, faça backup ou corrija juntos. Duplicados unidos, backups agendados. Tudo no seu telefone.",
+  "zh": "按已有或缺少的信息找到任何人，再一起发送、保存、备份或修正。合并重复项，定时备份。全部在手机上完成。"
+ },
+ "Find contacts that…": {
+  "de": "Kontakte finden, die…",
+  "es": "Encuentra contactos que…",
+  "fr": "Trouver les contacts qui…",
+  "hi": "ऐसे कॉन्टैक्ट खोजें जिनमें…",
+  "it": "Trova i contatti che…",
+  "ja": "次の連絡先を探す…",
+  "pt": "Encontre contatos que…",
+  "zh": "查找这样的联系人…"
+ },
+ "Fix": {
+  "de": "Korrigieren",
+  "es": "Corregir",
+  "fr": "Corriger",
+  "hi": "ठीक करें",
+  "it": "Correggi",
+  "ja": "修正",
+  "pt": "Corrigir",
+  "zh": "修正"
+ },
+ "GB": {
+  "de": "GB",
+  "es": "GB",
+  "fr": "Go",
+  "hi": "GB",
+  "it": "GB",
+  "ja": "GB",
+  "pt": "GB",
+  "zh": "GB"
+ },
+ "Groups": {
+  "de": "Gruppen",
+  "es": "Grupos",
+  "fr": "Groupes",
+  "hi": "ग्रुप",
+  "it": "Gruppi",
+  "ja": "グループ",
+  "pt": "Grupos",
+  "zh": "群组"
+ },
+ "Groups and accounts": {
+  "de": "Gruppen und Konten",
+  "es": "Grupos y cuentas",
+  "fr": "Groupes et comptes",
+  "hi": "समूह और खाते",
+  "it": "Gruppi e account",
+  "ja": "グループとアカウント",
+  "pt": "Grupos e contas",
+  "zh": "分组和账户"
+ },
+ "Has a birthday": {
+  "de": "Hat einen Geburtstag",
+  "es": "Tiene cumpleaños",
+  "fr": "A un anniversaire",
+  "hi": "जन्मदिन है",
+  "it": "Ha un compleanno",
+  "ja": "誕生日あり",
+  "pt": "Tem aniversário",
+  "zh": "有生日"
+ },
+ "Has a company": {
+  "de": "Mit Firma",
+  "es": "Con empresa",
+  "fr": "Avec entreprise",
+  "hi": "कंपनी वाले",
+  "it": "Con azienda",
+  "ja": "会社あり",
+  "pt": "Com empresa",
+  "zh": "有公司"
+ },
+ "Has a first name": {
+  "de": "Hat einen Vornamen",
+  "es": "Tiene nombre",
+  "fr": "A un prénom",
+  "hi": "पहला नाम है",
+  "it": "Ha un nome",
+  "ja": "名あり",
+  "pt": "Tem primeiro nome",
+  "zh": "有名字"
+ },
+ "Has a last name": {
+  "de": "Hat einen Nachnamen",
+  "es": "Tiene apellido",
+  "fr": "A un nom",
+  "hi": "उपनाम है",
+  "it": "Ha un cognome",
+  "ja": "姓あり",
+  "pt": "Tem sobrenome",
+  "zh": "有姓氏"
+ },
+ "Has a mobile number": {
+  "de": "Hat eine Handynummer",
+  "es": "Tiene móvil",
+  "fr": "A un mobile",
+  "hi": "मोबाइल नंबर है",
+  "it": "Ha un cellulare",
+  "ja": "携帯番号あり",
+  "pt": "Tem celular",
+  "zh": "有手机号"
+ },
+ "Has a phone number": {
+  "de": "Hat eine Telefonnummer",
+  "es": "Tiene teléfono",
+  "fr": "A un numéro",
+  "hi": "फ़ोन नंबर है",
+  "it": "Ha un numero",
+  "ja": "電話番号あり",
+  "pt": "Tem telefone",
+  "zh": "有电话号码"
+ },
+ "Has a photo": {
+  "de": "Hat ein Foto",
+  "es": "Tiene foto",
+  "fr": "A une photo",
+  "hi": "फ़ोटो है",
+  "it": "Ha una foto",
+  "ja": "写真あり",
+  "pt": "Tem foto",
+  "zh": "有照片"
+ },
+ "Has an address": {
+  "de": "Hat eine Adresse",
+  "es": "Tiene dirección",
+  "fr": "A une adresse",
+  "hi": "पता है",
+  "it": "Ha un indirizzo",
+  "ja": "住所あり",
+  "pt": "Tem endereço",
+  "zh": "有地址"
+ },
+ "Has an email": {
+  "de": "Hat eine E-Mail",
+  "es": "Tiene correo",
+  "fr": "A un e-mail",
+  "hi": "ईमेल है",
+  "it": "Ha un'e-mail",
+  "ja": "メールあり",
+  "pt": "Tem e-mail",
+  "zh": "有邮箱"
+ },
+ "Important": {
+  "de": "Wichtig",
+  "es": "Importante",
+  "fr": "Important",
+  "hi": "महत्वपूर्ण",
+  "it": "Importante",
+  "ja": "重要",
+  "pt": "Importante",
+  "zh": "重要"
+ },
+ "Job title": {
+  "de": "Position",
+  "es": "Cargo",
+  "fr": "Poste",
+  "hi": "पद",
+  "it": "Ruolo",
+  "ja": "役職",
+  "pt": "Cargo",
+  "zh": "职位"
+ },
+ "Job title (leave empty to clear)": {
+  "de": "Position (leer lassen zum Löschen)",
+  "es": "Cargo (vacío para borrar)",
+  "fr": "Poste (vide pour effacer)",
+  "hi": "पद (हटाने के लिए खाली छोड़ें)",
+  "it": "Ruolo (vuoto per cancellare)",
+  "ja": "役職（空欄で消去）",
+  "pt": "Cargo (vazio para limpar)",
+  "zh": "职位（留空则清除）"
+ },
+ "Kind of contact": {
+  "de": "Art des Kontakts",
+  "es": "Tipo de contacto",
+  "fr": "Type de contact",
+  "hi": "कॉन्टैक्ट का प्रकार",
+  "it": "Tipo di contatto",
+  "ja": "連絡先の種類",
+  "pt": "Tipo de contato",
+  "zh": "联系人类型"
+ },
+ "Mark": {
+  "de": "Markieren",
+  "es": "Marcar",
+  "fr": "Marquer",
+  "hi": "चिह्नित करें",
+  "it": "Contrassegna",
+  "ja": "マーク",
+  "pt": "Marcar",
+  "zh": "标记"
+ },
+ "Mark as": {
+  "de": "Markieren als",
+  "es": "Marcar como",
+  "fr": "Marquer comme",
+  "hi": "इस रूप में चिह्नित करें:",
+  "it": "Contrassegna come",
+  "ja": "マーク:",
+  "pt": "Marcar como",
+  "zh": "标记为"
+ },
+ "Mobile": {
+  "de": "Mobil",
+  "es": "Móvil",
+  "fr": "Mobile",
+  "hi": "मोबाइल",
+  "it": "Cellulare",
+  "ja": "携帯",
+  "pt": "Telemóvel",
+  "zh": "手机"
+ },
+ "Narrow it down": {
+  "de": "Weiter eingrenzen",
+  "es": "Afinar más",
+  "fr": "Affiner",
+  "hi": "और छाँटें",
+  "it": "Restringi",
+  "ja": "さらに絞り込む",
+  "pt": "Refinar",
+  "zh": "进一步筛选"
+ },
+ "No address": {
+  "de": "Keine Adresse",
+  "es": "Sin dirección",
+  "fr": "Pas d'adresse",
+  "hi": "कोई पता नहीं",
+  "it": "Nessun indirizzo",
+  "ja": "住所なし",
+  "pt": "Sem endereço",
+  "zh": "无地址"
+ },
+ "No birthday": {
+  "de": "Kein Geburtstag",
+  "es": "Sin cumpleaños",
+  "fr": "Pas d'anniversaire",
+  "hi": "जन्मदिन नहीं",
+  "it": "Nessun compleanno",
+  "ja": "誕生日なし",
+  "pt": "Sem aniversário",
+  "zh": "无生日"
+ },
+ "No company": {
+  "de": "Keine Firma",
+  "es": "Sin empresa",
+  "fr": "Pas d'entreprise",
+  "hi": "कोई कंपनी नहीं",
+  "it": "Nessuna azienda",
+  "ja": "会社なし",
+  "pt": "Sem empresa",
+  "zh": "无公司"
+ },
+ "No email": {
+  "de": "Ohne E-Mail",
+  "es": "Sin correo",
+  "fr": "Sans e-mail",
+  "hi": "ईमेल नहीं",
+  "it": "Senza email",
+  "ja": "メールなし",
+  "pt": "Sem email",
+  "zh": "无邮箱"
+ },
+ "No empty or nameless contacts. ✓": {
+  "de": "Keine leeren oder namenlosen Kontakte. ✓",
+  "es": "No hay contactos vacíos ni sin nombre. ✓",
+  "fr": "Aucun contact vide ou sans nom. ✓",
+  "hi": "कोई खाली या बिना नाम का कॉन्टैक्ट नहीं। ✓",
+  "it": "Nessun contatto vuoto o senza nome. ✓",
+  "ja": "空や名前のない連絡先はありません。✓",
+  "pt": "Nenhum contato vazio ou sem nome. ✓",
+  "zh": "没有空白或无名的联系人。✓"
+ },
+ "No first name": {
+  "de": "Kein Vorname",
+  "es": "Sin nombre",
+  "fr": "Pas de prénom",
+  "hi": "पहला नाम नहीं",
+  "it": "Nessun nome",
+  "ja": "名なし",
+  "pt": "Sem primeiro nome",
+  "zh": "无名字"
+ },
+ "No last name": {
+  "de": "Kein Nachname",
+  "es": "Sin apellido",
+  "fr": "Pas de nom",
+  "hi": "उपनाम नहीं",
+  "it": "Nessun cognome",
+  "ja": "姓なし",
+  "pt": "Sem sobrenome",
+  "zh": "无姓氏"
+ },
+ "No mobile number": {
+  "de": "Keine Handynummer",
+  "es": "Sin móvil",
+  "fr": "Pas de mobile",
+  "hi": "कोई मोबाइल नंबर नहीं",
+  "it": "Nessun cellulare",
+  "ja": "携帯番号なし",
+  "pt": "Sem celular",
+  "zh": "无手机号"
+ },
+ "No name at all": {
+  "de": "Überhaupt kein Name",
+  "es": "Sin ningún nombre",
+  "fr": "Aucun nom",
+  "hi": "कोई नाम नहीं",
+  "it": "Nessun nome affatto",
+  "ja": "名前がまったくない",
+  "pt": "Sem nenhum nome",
+  "zh": "完全没有名字"
+ },
+ "No phone number": {
+  "de": "Keine Telefonnummer",
+  "es": "Sin teléfono",
+  "fr": "Pas de numéro",
+  "hi": "कोई फ़ोन नंबर नहीं",
+  "it": "Nessun numero",
+  "ja": "電話番号なし",
+  "pt": "Sem telefone",
+  "zh": "无电话号码"
+ },
+ "No photo": {
+  "de": "Ohne Foto",
+  "es": "Sin foto",
+  "fr": "Sans photo",
+  "hi": "फ़ोटो नहीं",
+  "it": "Senza foto",
+  "ja": "写真なし",
+  "pt": "Sem foto",
+  "zh": "无照片"
+ },
+ "None of your contacts has a birthday saved yet. Add one in a contact and it's picked up here.": {
+  "de": "Noch kein Kontakt hat einen Geburtstag. Trag einen ein, dann erscheint er hier.",
+  "es": "Ningún contacto tiene cumpleaños guardado aún. Añade uno y aparecerá aquí.",
+  "fr": "Aucun contact n'a encore d'anniversaire. Ajoutez-en un et il apparaîtra ici.",
+  "hi": "अभी किसी कॉन्टैक्ट में जन्मदिन सेव नहीं है। किसी में जोड़ें, यहाँ दिख जाएगा।",
+  "it": "Nessun contatto ha ancora un compleanno. Aggiungine uno e comparirà qui.",
+  "ja": "誕生日が登録された連絡先はまだありません。追加するとここに表示されます。",
+  "pt": "Nenhum contacto tem aniversário ainda. Adicione um e aparece aqui.",
+  "zh": "还没有联系人保存生日。添加后会显示在这里。"
+ },
+ "Numbers that already start with + or 00 are left as they are. A leading 0 is dropped, the way international dialling needs.": {
+  "de": "Nummern mit + oder 00 bleiben, wie sie sind. Eine führende 0 fällt weg, wie es internationale Wahl verlangt.",
+  "es": "Los números que ya empiezan por + o 00 se quedan igual. Se quita un 0 inicial, como pide la marcación internacional.",
+  "fr": "Les numéros qui commencent déjà par + ou 00 restent tels quels. Un 0 initial est retiré, comme l'exige l'appel international.",
+  "hi": "जो नंबर पहले से + या 00 से शुरू हैं, वैसे ही रहते हैं। शुरू का 0 हटाया जाता है, जैसा अंतरराष्ट्रीय डायल में चाहिए।",
+  "it": "I numeri che iniziano già con + o 00 restano così. Lo 0 iniziale viene tolto, come serve per le chiamate internazionali.",
+  "ja": "+や00で始まる番号はそのまま。先頭の0は国際電話の形式に合わせて外します。",
+  "pt": "Números que já começam com + ou 00 ficam como estão. Um 0 inicial é removido, como pede a discagem internacional.",
+  "zh": "已以 + 或 00 开头的号码保持不变。按国际拨号规则去掉开头的 0。"
+ },
+ "Only a phone number": {
+  "de": "Nur eine Telefonnummer",
+  "es": "Solo un teléfono",
+  "fr": "Seulement un numéro",
+  "hi": "सिर्फ़ फ़ोन नंबर",
+  "it": "Solo un numero",
+  "ja": "電話番号のみ",
+  "pt": "Só telefone",
+  "zh": "只有电话"
+ },
+ "Only an email": {
+  "de": "Nur eine E-Mail",
+  "es": "Solo un correo",
+  "fr": "Seulement un e-mail",
+  "hi": "सिर्फ़ ईमेल",
+  "it": "Solo un'e-mail",
+  "ja": "メールのみ",
+  "pt": "Só e-mail",
+  "zh": "只有邮箱"
+ },
+ "Open Settings to allow contacts": {
+  "de": "Einstellungen öffnen, um Kontakte zu erlauben",
+  "es": "Abrir Ajustes para permitir los contactos",
+  "fr": "Ouvrir Réglages pour autoriser les contacts",
+  "hi": "संपर्कों की अनुमति देने के लिए सेटिंग्स खोलें",
+  "it": "Apri Impostazioni per consentire i contatti",
+  "ja": "設定を開いて連絡先へのアクセスを許可",
+  "pt": "Abrir Ajustes para permitir os contatos",
+  "zh": "打开设置以允许访问通讯录"
+ },
+ "Open notification settings": {
+  "de": "Mitteilungseinstellungen öffnen",
+  "es": "Abrir ajustes de notificaciones",
+  "fr": "Ouvrir les réglages de notifications",
+  "hi": "सूचना सेटिंग खोलें",
+  "it": "Apri impostazioni notifiche",
+  "ja": "通知設定を開く",
+  "pt": "Abrir ajustes de notificações",
+  "zh": "打开通知设置"
+ },
+ "Remind me the day before birthdays": {
+  "de": "Am Tag vor Geburtstagen erinnern",
+  "es": "Recordarme el día antes de cumpleaños",
+  "fr": "Me rappeler la veille des anniversaires",
+  "hi": "जन्मदिन से एक दिन पहले याद दिलाएँ",
+  "it": "Ricordamelo il giorno prima dei compleanni",
+  "ja": "誕生日の前日に知らせる",
+  "pt": "Lembrar-me na véspera dos aniversários",
+  "zh": "生日前一天提醒我"
+ },
+ "Save to a cloud drive": {
+  "de": "In einem Cloud-Speicher sichern",
+  "es": "Guardar en una nube",
+  "fr": "Enregistrer dans un cloud",
+  "hi": "क्लाउड ड्राइव में सेव करें",
+  "it": "Salva su un cloud",
+  "ja": "クラウドに保存",
+  "pt": "Guardar numa nuvem",
+  "zh": "保存到云盘"
+ },
+ "Saved in": {
+  "de": "Gespeichert in",
+  "es": "Guardado en",
+  "fr": "Enregistré dans",
+  "hi": "यहाँ सेव",
+  "it": "Salvato in",
+  "ja": "保存先",
+  "pt": "Guardado em",
+  "zh": "保存在"
+ },
+ "Search name, company, phone or email": {
+  "de": "Name, Firma, Telefon oder E-Mail suchen",
+  "es": "Buscar nombre, empresa, teléfono o correo",
+  "fr": "Chercher nom, entreprise, téléphone ou e-mail",
+  "hi": "नाम, कंपनी, फ़ोन या ईमेल खोजें",
+  "it": "Cerca nome, azienda, telefono o email",
+  "ja": "名前・会社・電話・メールで検索",
+  "pt": "Procurar nome, empresa, telefone ou email",
+  "zh": "搜索姓名、公司、电话或邮箱"
+ },
+ "Send the wish": {
+  "de": "Glückwunsch senden",
+  "es": "Enviar la felicitación",
+  "fr": "Envoyer le message",
+  "hi": "शुभकामना भेजें",
+  "it": "Invia gli auguri",
+  "ja": "お祝いを送る",
+  "pt": "Enviar a mensagem",
+  "zh": "发送祝福"
+ },
+ "Set company": {
+  "de": "Firma festlegen",
+  "es": "Poner empresa",
+  "fr": "Définir l'entreprise",
+  "hi": "कंपनी सेट करें",
+  "it": "Imposta azienda",
+  "ja": "会社名を設定",
+  "pt": "Definir empresa",
+  "zh": "设置公司"
+ },
+ "Set job title": {
+  "de": "Position festlegen",
+  "es": "Poner cargo",
+  "fr": "Définir le poste",
+  "hi": "पद सेट करें",
+  "it": "Imposta ruolo",
+  "ja": "役職を設定",
+  "pt": "Definir cargo",
+  "zh": "设置职位"
+ },
+ "Show the opposite": {
+  "de": "Das Gegenteil zeigen",
+  "es": "Mostrar lo contrario",
+  "fr": "Afficher l'inverse",
+  "hi": "उल्टा दिखाएँ",
+  "it": "Mostra l'opposto",
+  "ja": "逆を表示",
+  "pt": "Mostrar o oposto",
+  "zh": "显示相反项"
+ },
+ "Social media": {
+  "de": "Soziale Medien",
+  "es": "Redes sociales",
+  "fr": "Réseaux sociaux",
+  "hi": "सोशल मीडिया",
+  "it": "Social",
+  "ja": "SNS",
+  "pt": "Redes sociais",
+  "zh": "社交媒体"
+ },
+ "Spreadsheet": {
+  "de": "Tabelle",
+  "es": "Hoja de cálculo",
+  "fr": "Tableur",
+  "hi": "स्प्रेडशीट",
+  "it": "Foglio di calcolo",
+  "ja": "表計算",
+  "pt": "Planilha",
+  "zh": "表格"
+ },
+ "Tap one to see just those people — then send, save, back up or fix them together.": {
+  "de": "Tippe auf eins, um nur diese Personen zu sehen – dann zusammen senden, sichern oder korrigieren.",
+  "es": "Toca uno para ver solo a esas personas y luego envíalas, guárdalas, haz copia o corrígelas juntas.",
+  "fr": "Touche-en un pour ne voir que ces personnes — puis envoie, enregistre, sauvegarde ou corrige-les ensemble.",
+  "hi": "सिर्फ़ उन लोगों को देखने के लिए किसी एक पर टैप करें — फिर उन्हें साथ में भेजें, सहेजें, बैकअप लें या ठीक करें।",
+  "it": "Toccane uno per vedere solo quelle persone — poi inviale, salvale, fai il backup o correggile insieme.",
+  "ja": "タップするとその人たちだけを表示 — まとめて送信・保存・バックアップ・修正できます。",
+  "pt": "Toque em um para ver só essas pessoas — depois envie, salve, faça backup ou corrija todas juntas.",
+  "zh": "点一个就只显示这些人——然后一起发送、保存、备份或修正。"
+ },
+ "Tick all": {
+  "de": "Alle abhaken",
+  "es": "Marcar todos",
+  "fr": "Tout cocher",
+  "hi": "सभी चुनें",
+  "it": "Spunta tutti",
+  "ja": "すべてチェック",
+  "pt": "Marcar todos",
+  "zh": "全选"
+ },
+ "Tick none": {
+  "de": "Keine abhaken",
+  "es": "Desmarcar todos",
+  "fr": "Tout décocher",
+  "hi": "कोई नहीं चुनें",
+  "it": "Togli tutte",
+  "ja": "すべて外す",
+  "pt": "Desmarcar todos",
+  "zh": "全不选"
+ },
+ "Unmark": {
+  "de": "Markierung entfernen",
+  "es": "Desmarcar",
+  "fr": "Retirer",
+  "hi": "चिह्न हटाएँ",
+  "it": "Rimuovi",
+  "ja": "マーク解除",
+  "pt": "Desmarcar",
+  "zh": "取消标记"
+ },
+ "Uses the birthdays saved in your contacts. You get a nudge the day before, with their number so you can call or text.": {
+  "de": "Nutzt die Geburtstage aus deinen Kontakten. Du bekommst am Vortag einen Hinweis mit ihrer Nummer zum Anrufen oder Schreiben.",
+  "es": "Usa los cumpleaños de tus contactos. Te avisa el día antes, con su número para llamar o escribir.",
+  "fr": "Utilise les anniversaires de vos contacts. Un rappel la veille, avec leur numéro pour appeler ou écrire.",
+  "hi": "आपके कॉन्टैक्ट में सेव जन्मदिन इस्तेमाल होते हैं। एक दिन पहले उनके नंबर के साथ याद दिलाया जाएगा।",
+  "it": "Usa i compleanni dei contatti. Ricevi un promemoria il giorno prima, con il numero per chiamare o scrivere.",
+  "ja": "連絡先の誕生日を使い、前日に電話番号付きでお知らせします。",
+  "pt": "Usa os aniversários dos contactos. Recebe um lembrete na véspera, com o número para ligar ou escrever.",
+  "zh": "使用通讯录里的生日，前一天提醒你，并附上电话方便打电话或发信息。"
+ },
+ "Work on all of them": {
+  "de": "Mit allen arbeiten",
+  "es": "Trabajar con todos",
+  "fr": "Les traiter tous",
+  "hi": "सभी पर काम करें",
+  "it": "Lavora su tutti",
+  "ja": "全員をまとめて操作",
+  "pt": "Trabalhar com todos",
+  "zh": "全部一起处理"
+ },
+ "Your marks": {
+  "de": "Deine Markierungen",
+  "es": "Tus marcas",
+  "fr": "Tes marques",
+  "hi": "आपके निशान",
+  "it": "I tuoi segni",
+  "ja": "あなたのマーク",
+  "pt": "Suas marcações",
+  "zh": "你的标记"
+ },
+ "contacts now": {
+  "de": "Kontakte jetzt",
+  "es": "contactos ahora",
+  "fr": "contacts maintenant",
+  "hi": "कॉन्टैक्ट अभी",
+  "it": "contatti ora",
+  "ja": "件の連絡先を今すぐ",
+  "pt": "contatos agora",
+  "zh": "位联系人"
+ },
+ "contacts?": {
+  "de": "Kontakte löschen?",
+  "es": "contactos?",
+  "fr": "contacts ?",
+  "hi": "कॉन्टैक्ट हटाएँ?",
+  "it": "contatti?",
+  "ja": "件の連絡先を削除しますか？",
+  "pt": "contactos?",
+  "zh": "个联系人？"
+ },
+ "couldn't be changed (read-only account)": {
+  "de": "konnten nicht geändert werden (schreibgeschütztes Konto)",
+  "es": "no se pudieron cambiar (cuenta de solo lectura)",
+  "fr": "non modifiables (compte en lecture seule)",
+  "hi": "नहीं बदले जा सके (केवल-पढ़ने वाला अकाउंट)",
+  "it": "non modificabili (account di sola lettura)",
+  "ja": "変更できず（読み取り専用アカウント）",
+  "pt": "não puderam ser alterados (conta somente leitura)",
+  "zh": "无法更改（只读账户）"
+ },
+ "in all": {
+  "de": "insgesamt",
+  "es": "en total",
+  "fr": "au total",
+  "hi": "कुल",
+  "it": "in tutto",
+  "ja": "合計",
+  "pt": "no total",
+  "zh": "总共"
+ },
+ "All contacts": {
+  "de": "Alle Kontakte",
+  "es": "Todos los contactos",
+  "fr": "Tous les contacts",
+  "hi": "सभी संपर्क",
+  "it": "Tutti i contatti",
+  "ja": "すべての連絡先",
+  "pt": "Todos os contactos",
+  "zh": "全部联系人"
+ },
+ "Back up every week": {
+  "de": "Jede Woche sichern",
+  "es": "Copia cada semana",
+  "fr": "Sauvegarder chaque semaine",
+  "hi": "हर हफ़्ते बैकअप लें",
+  "it": "Backup ogni settimana",
+  "ja": "毎週バックアップ",
+  "pt": "Cópia todas as semanas",
+  "zh": "每周备份"
+ },
+ "Changing them…": {
+  "de": "Wird geändert…",
+  "es": "Cambiando…",
+  "fr": "Modification…",
+  "hi": "बदला जा रहा है…",
+  "it": "Modifica in corso…",
+  "ja": "変更しています…",
+  "pt": "A alterar…",
+  "zh": "正在更改…"
+ },
+ "Contacts, find your phone, space, shrinking, network and light": {
+  "de": "Kontakte, Handy finden, Speicher, verkleinern, Netz und Licht",
+  "es": "Contactos, encontrar el móvil, espacio, reducir, red y luz",
+  "fr": "Contacts, retrouver le téléphone, espace, compression, réseau et lumière",
+  "hi": "संपर्क, फ़ोन ढूँढें, स्पेस, छोटा करें, नेटवर्क और रोशनी",
+  "it": "Contatti, trova il telefono, spazio, riduci, rete e luce",
+  "ja": "連絡先、スマホを探す、空き容量、圧縮、通信、ライト",
+  "pt": "Contactos, encontrar o telemóvel, espaço, reduzir, rede e luz",
+  "zh": "联系人、找手机、空间、压缩、网络和照明"
+ },
+ "Couldn't delete them. Nothing was changed.": {
+  "de": "Löschen hat nicht geklappt. Nichts wurde geändert.",
+  "es": "No se pudieron eliminar. No se ha cambiado nada.",
+  "fr": "Impossible de les supprimer. Rien n'a été modifié.",
+  "hi": "इन्हें हटाया नहीं जा सका। कुछ नहीं बदला।",
+  "it": "Impossibile eliminarli. Non è cambiato nulla.",
+  "ja": "削除できませんでした。何も変更されていません。",
+  "pt": "Não foi possível apagá-los. Nada foi alterado.",
+  "zh": "无法删除。没有做任何更改。"
+ },
+ "Couldn't make the file. Try again.": {
+  "de": "Die Datei ließ sich nicht erstellen. Versuch es noch einmal.",
+  "es": "No se pudo crear el archivo. Inténtalo de nuevo.",
+  "fr": "Impossible de créer le fichier. Réessayez.",
+  "hi": "फ़ाइल नहीं बन सकी। फिर से कोशिश करें।",
+  "it": "Impossibile creare il file. Riprova.",
+  "ja": "ファイルを作れませんでした。もう一度お試しください。",
+  "pt": "Não foi possível criar o ficheiro. Tente de novo.",
+  "zh": "无法生成文件。请重试。"
+ },
+ "Deleting…": {
+  "de": "Wird gelöscht…",
+  "es": "Eliminando…",
+  "fr": "Suppression…",
+  "hi": "हटाया जा रहा है…",
+  "it": "Eliminazione…",
+  "ja": "削除しています…",
+  "pt": "A apagar…",
+  "zh": "正在删除…"
+ },
+ "Every number and email is kept on one contact, joined together on your phone. Nothing is deleted.": {
+  "de": "Jede Nummer und E-Mail bleibt erhalten, zu einem Kontakt auf deinem Handy zusammengeführt. Nichts wird gelöscht.",
+  "es": "Cada número y correo se conserva en un solo contacto, unido en tu teléfono. No se elimina nada.",
+  "fr": "Chaque numéro et e-mail est conservé sur un seul contact, réuni sur votre téléphone. Rien n'est supprimé.",
+  "hi": "हर नंबर और ईमेल एक ही संपर्क में रहता है, आपके फ़ोन पर जोड़ा जाता है। कुछ भी हटाया नहीं जाता।",
+  "it": "Ogni numero ed email resta su un solo contatto, unito sul telefono. Non si elimina nulla.",
+  "ja": "すべての番号とメールをスマホ上で1つの連絡先にまとめます。何も削除されません。",
+  "pt": "Cada número e e-mail fica num só contacto, unido no seu telemóvel. Nada é apagado.",
+  "zh": "所有号码和邮箱都保留在一个联系人里，在你的手机上合并。不会删除任何内容。"
+ },
+ "Everything runs on your phone; nothing is uploaded. Deleted contacts are kept in Recently deleted for 30 days.": {
+  "de": "Alles läuft auf deinem Handy; nichts wird hochgeladen. Gelöschte Kontakte bleiben 30 Tage in „Zuletzt gelöscht“.",
+  "es": "Todo funciona en tu teléfono; no se sube nada. Los contactos eliminados se guardan 30 días en Eliminados recientemente.",
+  "fr": "Tout se passe sur votre téléphone ; rien n'est envoyé. Les contacts supprimés sont gardés 30 jours dans Supprimés récemment.",
+  "hi": "सब कुछ आपके फ़ोन पर चलता है; कुछ भी अपलोड नहीं होता। हटाए गए संपर्क 30 दिन तक हाल ही में हटाए गए में रहते हैं।",
+  "it": "Tutto avviene sul telefono; non si carica nulla. I contatti eliminati restano 30 giorni in Eliminati di recente.",
+  "ja": "すべてスマホ上で動き、何もアップロードされません。削除した連絡先は「最近削除した項目」に30日間残ります。",
+  "pt": "Tudo corre no seu telemóvel; nada é enviado. Os contactos apagados ficam 30 dias em Apagados recentemente.",
+  "zh": "全部在你的手机上运行，不上传任何内容。删除的联系人会在“最近删除”中保留 30 天。"
+ },
+ "Find, fix, back up and merge your contacts": {
+  "de": "Kontakte finden, korrigieren, sichern und zusammenführen",
+  "es": "Encuentra, arregla, guarda y une tus contactos",
+  "fr": "Trouver, corriger, sauvegarder et fusionner vos contacts",
+  "hi": "अपने संपर्क ढूँढें, ठीक करें, बैकअप लें और मिलाएँ",
+  "it": "Trova, sistema, salva e unisci i contatti",
+  "ja": "連絡先を探す・直す・バックアップ・統合",
+  "pt": "Encontre, corrija, guarde e junte os seus contactos",
+  "zh": "查找、修正、备份和合并联系人"
+ },
+ "Google, your phone, work: copy or move in three taps.": {
+  "de": "Google, dein Handy, Arbeit: in drei Tippern kopieren oder verschieben.",
+  "es": "Google, tu teléfono, el trabajo: copia o mueve en tres toques.",
+  "fr": "Google, votre téléphone, le travail : copiez ou déplacez en trois touches.",
+  "hi": "Google, आपका फ़ोन, ऑफ़िस: तीन टैप में कॉपी या मूव करें।",
+  "it": "Google, il telefono, il lavoro: copia o sposta in tre tocchi.",
+  "ja": "Google、スマホ、仕事用：3タップでコピーまたは移動。",
+  "pt": "Google, o seu telemóvel, o trabalho: copie ou mova em três toques.",
+  "zh": "Google、手机、工作账户：三下即可复制或移动。"
+ },
+ "Keeps a dated copy on your phone each week and tells you if anyone has disappeared since the last copy — one tap brings them back.": {
+  "de": "Speichert jede Woche eine datierte Kopie auf deinem Handy und sagt dir, ob seit der letzten Kopie jemand verschwunden ist – ein Tipp holt ihn zurück.",
+  "es": "Guarda cada semana una copia con fecha en tu teléfono y te avisa si alguien ha desaparecido desde la última: un toque lo recupera.",
+  "fr": "Garde chaque semaine une copie datée sur votre téléphone et vous signale si quelqu'un a disparu depuis la dernière — une touche le ramène.",
+  "hi": "हर हफ़्ते आपके फ़ोन पर तारीख़ वाली कॉपी रखता है और बताता है कि पिछली कॉपी के बाद कोई गायब हुआ है या नहीं — एक टैप से वापस लाएँ।",
+  "it": "Tiene ogni settimana una copia datata sul telefono e ti avvisa se qualcuno è sparito dall'ultima: un tocco lo riporta.",
+  "ja": "毎週、日付入りのコピーをスマホに残し、前回から消えた人がいれば知らせます。ワンタップで戻せます。",
+  "pt": "Guarda todas as semanas uma cópia com data no telemóvel e avisa se alguém desapareceu desde a última — um toque recupera-o.",
+  "zh": "每周在手机上保存一份带日期的副本，并告诉你自上次以来是否有人消失——点一下即可找回。"
+ },
+ "Last copy": {
+  "de": "Letzte Kopie",
+  "es": "Última copia",
+  "fr": "Dernière copie",
+  "hi": "आख़िरी कॉपी",
+  "it": "Ultima copia",
+  "ja": "前回のコピー",
+  "pt": "Última cópia",
+  "zh": "上次备份"
+ },
+ "Merge": {
+  "de": "Zusammenführen",
+  "es": "Unir",
+  "fr": "Fusionner",
+  "hi": "मिलाएँ",
+  "it": "Unisci",
+  "ja": "統合",
+  "pt": "Juntar",
+  "zh": "合并"
+ },
+ "Merge all": {
+  "de": "Alle zusammenführen",
+  "es": "Unir todos",
+  "fr": "Tout fusionner",
+  "hi": "सभी मिलाएँ",
+  "it": "Unisci tutti",
+  "ja": "すべて統合",
+  "pt": "Juntar todos",
+  "zh": "全部合并"
+ },
+ "Merged.": {
+  "de": "Zusammengeführt.",
+  "es": "Unidos.",
+  "fr": "Fusionnés.",
+  "hi": "मिला दिए गए।",
+  "it": "Uniti.",
+  "ja": "統合しました。",
+  "pt": "Juntados.",
+  "zh": "已合并。"
+ },
+ "Merging your duplicates…": {
+  "de": "Duplikate werden zusammengeführt…",
+  "es": "Uniendo los duplicados…",
+  "fr": "Fusion des doublons…",
+  "hi": "डुप्लिकेट मिलाए जा रहे हैं…",
+  "it": "Unione dei duplicati…",
+  "ja": "重複を統合しています…",
+  "pt": "A juntar os duplicados…",
+  "zh": "正在合并重复联系人…"
+ },
+ "No birthdays saved yet, so there's nothing to remind you of.": {
+  "de": "Noch keine Geburtstage gespeichert, also gibt es nichts zu erinnern.",
+  "es": "Aún no hay cumpleaños guardados, así que no hay nada que recordar.",
+  "fr": "Aucun anniversaire enregistré pour l'instant, rien à vous rappeler.",
+  "hi": "अभी कोई जन्मदिन सेव नहीं है, इसलिए याद दिलाने को कुछ नहीं है।",
+  "it": "Nessun compleanno salvato, quindi non c'è nulla da ricordare.",
+  "ja": "誕生日がまだ保存されていないので、お知らせするものがありません。",
+  "pt": "Ainda não há aniversários guardados, por isso não há nada a lembrar.",
+  "zh": "还没有保存任何生日，所以没有可提醒的。"
+ },
+ "No name": {
+  "de": "Kein Name",
+  "es": "Sin nombre",
+  "fr": "Sans nom",
+  "hi": "कोई नाम नहीं",
+  "it": "Senza nome",
+  "ja": "名前なし",
+  "pt": "Sem nome",
+  "zh": "无名称"
+ },
+ "No one left here. Everyone that matched has been sorted out.": {
+  "de": "Hier ist niemand mehr. Alle Treffer sind erledigt.",
+  "es": "Ya no queda nadie. Todos los que coincidían están resueltos.",
+  "fr": "Plus personne ici. Tous les résultats ont été traités.",
+  "hi": "यहाँ अब कोई नहीं बचा। जो मिले थे, सब निपट गए।",
+  "it": "Non è rimasto nessuno. Tutti i risultati sono stati sistemati.",
+  "ja": "ここにはもう誰もいません。該当した人はすべて整理済みです。",
+  "pt": "Já não resta ninguém. Todos os resultados foram tratados.",
+  "zh": "这里没人了。匹配的都已处理完。"
+ },
+ "No one matches. Try fewer letters, or part of their number.": {
+  "de": "Niemand passt. Versuch weniger Buchstaben oder einen Teil der Nummer.",
+  "es": "Nadie coincide. Prueba con menos letras o parte del número.",
+  "fr": "Personne ne correspond. Essayez moins de lettres ou une partie du numéro.",
+  "hi": "कोई मेल नहीं खाता। कम अक्षर या नंबर का कुछ हिस्सा आज़माएँ।",
+  "it": "Nessun risultato. Prova con meno lettere o una parte del numero.",
+  "ja": "一致する人がいません。文字を減らすか、番号の一部で試してください。",
+  "pt": "Ninguém corresponde. Tente menos letras ou parte do número.",
+  "zh": "没有匹配的。试试少输几个字，或号码的一部分。"
+ },
+ "Notifications are off for Tenzy, so the reminder can't show.": {
+  "de": "Benachrichtigungen sind für Tenzy aus, daher kann die Erinnerung nicht erscheinen.",
+  "es": "Las notificaciones de Tenzy están desactivadas, así que el recordatorio no puede aparecer.",
+  "fr": "Les notifications de Tenzy sont désactivées, le rappel ne peut pas s'afficher.",
+  "hi": "Tenzy की सूचनाएँ बंद हैं, इसलिए रिमाइंडर नहीं दिख सकता।",
+  "it": "Le notifiche di Tenzy sono disattivate, quindi il promemoria non può comparire.",
+  "ja": "Tenzyの通知がオフなので、リマインダーを表示できません。",
+  "pt": "As notificações do Tenzy estão desligadas, por isso o lembrete não pode aparecer.",
+  "zh": "Tenzy 的通知已关闭，提醒无法显示。"
+ },
+ "On this phone": {
+  "de": "Auf diesem Handy",
+  "es": "En este teléfono",
+  "fr": "Sur ce téléphone",
+  "hi": "इस फ़ोन पर",
+  "it": "Su questo telefono",
+  "ja": "このスマホ",
+  "pt": "Neste telemóvel",
+  "zh": "在这台手机上"
+ },
+ "Save to Files or Google Drive, or send it in any app.": {
+  "de": "In Dateien oder Google Drive speichern oder in einer App senden.",
+  "es": "Guárdalo en Archivos o Google Drive, o envíalo con cualquier app.",
+  "fr": "Enregistrez-le dans Fichiers ou Google Drive, ou envoyez-le dans n'importe quelle app.",
+  "hi": "Files या Google Drive में सेव करें, या किसी भी ऐप से भेजें।",
+  "it": "Salvalo in File o Google Drive, o invialo con qualsiasi app.",
+  "ja": "ファイルやGoogleドライブに保存するか、好きなアプリで送れます。",
+  "pt": "Guarde em Ficheiros ou no Google Drive, ou envie em qualquer app.",
+  "zh": "可存到“文件”或 Google 云端硬盘，或用任意应用发送。"
+ },
+ "Showing the first 400. Narrow it down to see the rest.": {
+  "de": "Die ersten 400 werden angezeigt. Grenze ein, um den Rest zu sehen.",
+  "es": "Se muestran los 400 primeros. Acota para ver el resto.",
+  "fr": "Les 400 premiers sont affichés. Affinez pour voir le reste.",
+  "hi": "पहले 400 दिख रहे हैं। बाकी देखने के लिए और छाँटें।",
+  "it": "Sono mostrati i primi 400. Restringi per vedere il resto.",
+  "ja": "最初の400件を表示中。残りは絞り込むと表示されます。",
+  "pt": "A mostrar os primeiros 400. Restrinja para ver o resto.",
+  "zh": "正在显示前 400 个。缩小范围可查看其余的。"
+ },
+ "Test sent — it's in your notifications now.": {
+  "de": "Test gesendet – er ist jetzt in deinen Benachrichtigungen.",
+  "es": "Prueba enviada: ya está en tus notificaciones.",
+  "fr": "Test envoyé — il est dans vos notifications.",
+  "hi": "टेस्ट भेजा गया — अब यह आपकी सूचनाओं में है।",
+  "it": "Test inviato: ora è nelle notifiche.",
+  "ja": "テストを送りました。通知に届いています。",
+  "pt": "Teste enviado — já está nas suas notificações.",
+  "zh": "测试已发送——现在就在你的通知里。"
+ },
+ "They're removed from your phone and every account they're saved in. A copy is kept in Recently deleted for 30 days, so you can put them back.": {
+  "de": "Sie werden von deinem Handy und aus jedem Konto entfernt, in dem sie gespeichert sind. Eine Kopie bleibt 30 Tage in „Zuletzt gelöscht“, damit du sie zurückholen kannst.",
+  "es": "Se eliminan de tu teléfono y de todas las cuentas donde están guardados. Se guarda una copia 30 días en Eliminados recientemente para que puedas recuperarlos.",
+  "fr": "Ils sont retirés de votre téléphone et de chaque compte où ils sont enregistrés. Une copie est gardée 30 jours dans Supprimés récemment pour les remettre.",
+  "hi": "ये आपके फ़ोन और हर उस अकाउंट से हटेंगे जिसमें सेव हैं। 30 दिन तक हाल ही में हटाए गए में कॉपी रहती है, ताकि आप वापस ला सकें।",
+  "it": "Vengono rimossi dal telefono e da ogni account in cui sono salvati. Una copia resta 30 giorni in Eliminati di recente, così puoi ripristinarli.",
+  "ja": "スマホと保存先のすべてのアカウントから削除されます。コピーは「最近削除した項目」に30日間残るので、元に戻せます。",
+  "pt": "São removidos do telemóvel e de todas as contas onde estão guardados. Fica uma cópia 30 dias em Apagados recentemente para os repor.",
+  "zh": "它们会从你的手机和所有保存它们的账户中删除。副本会在“最近删除”中保留 30 天，可以恢复。"
+ },
+ "This changes the contact on your phone and the account it syncs to.": {
+  "de": "Das ändert den Kontakt auf deinem Handy und im Konto, mit dem er synchronisiert.",
+  "es": "Esto cambia el contacto en tu teléfono y en la cuenta con la que se sincroniza.",
+  "fr": "Cela modifie le contact sur votre téléphone et dans le compte synchronisé.",
+  "hi": "यह आपके फ़ोन पर और जिस अकाउंट से सिंक होता है, उसमें संपर्क बदल देता है।",
+  "it": "Modifica il contatto sul telefono e nell'account con cui si sincronizza.",
+  "ja": "スマホと同期先のアカウントの連絡先が変更されます。",
+  "pt": "Isto altera o contacto no telemóvel e na conta com que sincroniza.",
+  "zh": "这会更改手机上的联系人以及它同步的账户。"
+ },
+ "To find, fix and back up your contacts, it needs to read them. Nothing is uploaded — it all stays on your phone.": {
+  "de": "Um deine Kontakte zu finden, zu korrigieren und zu sichern, muss es sie lesen. Nichts wird hochgeladen – alles bleibt auf deinem Handy.",
+  "es": "Para encontrar, arreglar y guardar tus contactos, necesita leerlos. No se sube nada: todo se queda en tu teléfono.",
+  "fr": "Pour trouver, corriger et sauvegarder vos contacts, il doit les lire. Rien n'est envoyé — tout reste sur votre téléphone.",
+  "hi": "संपर्क ढूँढने, ठीक करने और बैकअप के लिए इन्हें पढ़ना ज़रूरी है। कुछ भी अपलोड नहीं होता — सब आपके फ़ोन पर रहता है।",
+  "it": "Per trovare, sistemare e salvare i contatti deve leggerli. Non si carica nulla: resta tutto sul telefono.",
+  "ja": "連絡先を探して直しバックアップするには、読み取りが必要です。何もアップロードされず、すべてスマホに残ります。",
+  "pt": "Para encontrar, corrigir e guardar os seus contactos, precisa de os ler. Nada é enviado — fica tudo no telemóvel.",
+  "zh": "要查找、修正和备份联系人，需要读取它们。不会上传任何内容——都留在你的手机上。"
+ },
+ "Touch and hold a contact, then slide over others to tick or untick them all.": {
+  "de": "Halte einen Kontakt gedrückt und streiche dann über andere, um alle an- oder abzuhaken.",
+  "es": "Mantén pulsado un contacto y desliza sobre otros para marcarlos o desmarcarlos todos.",
+  "fr": "Maintenez un contact, puis glissez sur les autres pour tous les cocher ou décocher.",
+  "hi": "किसी संपर्क को दबाकर रखें, फिर बाकी पर उँगली फिराकर सभी पर टिक लगाएँ या हटाएँ।",
+  "it": "Tieni premuto un contatto, poi scorri sugli altri per spuntarli o togliere la spunta a tutti.",
+  "ja": "連絡先を長押しし、ほかの連絡先の上をなぞると、まとめてチェックを付けたり外したりできます。",
+  "pt": "Toque sem soltar num contacto e deslize sobre os outros para os marcar ou desmarcar todos.",
+  "zh": "按住一个联系人，再滑过其他联系人，就能一次全部勾选或取消。"
+ },
+ "contacts backed up": {
+  "de": "Kontakte gesichert",
+  "es": "contactos copiados",
+  "fr": "contacts sauvegardés",
+  "hi": "संपर्कों का बैकअप हुआ",
+  "it": "contatti salvati",
+  "ja": "件の連絡先をバックアップしました",
+  "pt": "contactos guardados",
+  "zh": "个联系人已备份"
+ },
+ "contacts in one card file — any phone's Contacts can take them in.": {
+  "de": "Kontakte in einer Kartendatei – jedes Handy kann sie in Kontakte übernehmen.",
+  "es": "contactos en un archivo de tarjetas: cualquier teléfono puede importarlos.",
+  "fr": "contacts dans un fichier de fiches — les Contacts de n'importe quel téléphone peuvent les importer.",
+  "hi": "संपर्क एक कार्ड फ़ाइल में — किसी भी फ़ोन के Contacts इन्हें ले सकते हैं।",
+  "it": "contatti in un file di schede: qualsiasi telefono può importarli.",
+  "ja": "件の連絡先を1つのカードファイルに。どのスマホの連絡先にも取り込めます。",
+  "pt": "contactos num ficheiro de cartões — os Contactos de qualquer telemóvel podem importá-los.",
+  "zh": "个联系人在一个名片文件里——任何手机的通讯录都能导入。"
+ },
+ "deleted — kept in Recently deleted for 30 days": {
+  "de": "gelöscht – 30 Tage in „Zuletzt gelöscht“ aufbewahrt",
+  "es": "eliminados: se guardan 30 días en Eliminados recientemente",
+  "fr": "supprimés — gardés 30 jours dans Supprimés récemment",
+  "hi": "हटाए गए — 30 दिन तक हाल ही में हटाए गए में रखे गए",
+  "it": "eliminati: conservati 30 giorni in Eliminati di recente",
+  "ja": "件を削除しました。「最近削除した項目」に30日間残ります",
+  "pt": "apagados — guardados 30 dias em Apagados recentemente",
+  "zh": "个已删除——在“最近删除”中保留 30 天"
+ },
+ "duplicate groups": {
+  "de": "Duplikatgruppen",
+  "es": "grupos de duplicados",
+  "fr": "groupes de doublons",
+  "hi": "डुप्लिकेट समूह",
+  "it": "gruppi di duplicati",
+  "ja": "件の重複グループ",
+  "pt": "grupos de duplicados",
+  "zh": "组重复联系人"
+ },
+ "group(s) couldn't be merged. The rest were.": {
+  "de": "Gruppe(n) ließen sich nicht zusammenführen. Der Rest schon.",
+  "es": "grupo(s) no se pudieron unir. El resto sí.",
+  "fr": "groupe(s) n'ont pas pu être fusionnés. Les autres oui.",
+  "hi": "समूह नहीं मिल सके। बाकी मिल गए।",
+  "it": "gruppo/i non si è potuto unire. Gli altri sì.",
+  "ja": "件のグループは統合できませんでした。残りは統合済みです。",
+  "pt": "grupo(s) não puderam ser juntados. Os restantes sim.",
+  "zh": "组无法合并，其余已合并。"
+ },
+ "into one": {
+  "de": "zu einem",
+  "es": "en uno",
+  "fr": "en un seul",
+  "hi": "को एक में",
+  "it": "in uno",
+  "ja": "件を1つに",
+  "pt": "num só",
+  "zh": "合为一个"
+ },
+ "rows · opens in Sheets or Excel": {
+  "de": "Zeilen · öffnet sich in Sheets oder Excel",
+  "es": "filas · se abre en Sheets o Excel",
+  "fr": "lignes · s'ouvre dans Sheets ou Excel",
+  "hi": "पंक्तियाँ · Sheets या Excel में खुलती है",
+  "it": "righe · si apre in Fogli o Excel",
+  "ja": "行・SheetsやExcelで開けます",
+  "pt": "linhas · abre no Sheets ou no Excel",
+  "zh": "行 · 可在 Sheets 或 Excel 中打开"
  }
 }

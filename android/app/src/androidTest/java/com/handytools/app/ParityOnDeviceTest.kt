@@ -12,6 +12,8 @@ import android.os.ParcelFileDescriptor
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.handytools.app.tools.menu.MenuOcr
+import com.handytools.app.tools.menu.MenuReader
 import com.handytools.app.tools.sticker.StickerLogic
 import com.handytools.app.tools.sticker.StickerMotion
 import com.handytools.app.tools.sticker.StickerStudio
@@ -145,5 +147,40 @@ class ParityOnDeviceTest {
         assertEquals(96, ti.width)
         assertTrue(tray.size < 50 * 1024)
         File(WhatsAppPacks.dir(ctx), id).deleteRecursively()
+    }
+
+    /** A made-up two-column menu, printed the way a restaurant would, read through the camera's own text reader. */
+    @Test fun aPrintedMenuComesBackAsDishesWithPricesAndWhatsInThem() {
+        val b = Bitmap.createBitmap(1600, 1100, Bitmap.Config.ARGB_8888)
+        val c = Canvas(b); c.drawColor(Color.WHITE)
+        val head = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.BLACK; textSize = 54f; isFakeBoldText = true }
+        val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.BLACK; textSize = 42f }
+        val small = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.DKGRAY; textSize = 30f }
+        c.drawText("STARTERS", 80f, 120f, head)
+        c.drawText("Garlic Bread", 80f, 210f, p); c.drawText("5.50", 620f, 210f, p)
+        c.drawText("toasted sourdough, garlic butter", 80f, 255f, small)
+        c.drawText("Calamari Fritti", 80f, 340f, p); c.drawText("8.90", 620f, 340f, p)
+        c.drawText("Tomato Soup", 80f, 470f, p); c.drawText("6.00", 620f, 470f, p)
+        c.drawText("MAINS", 880f, 120f, head)
+        c.drawText("Grilled Salmon", 880f, 210f, p); c.drawText("14.50", 1400f, 210f, p)
+        c.drawText("Pad Thai with Prawns", 880f, 340f, p); c.drawText("15.00", 1400f, 340f, p)
+        c.drawText("rice noodles, peanuts, egg", 880f, 385f, small)
+        c.drawText("Vegetable Curry", 880f, 470f, p); c.drawText("12.00", 1400f, 470f, p)
+        val boxes = kotlinx.coroutines.runBlocking { MenuOcr.read(b) }
+        val lines = MenuReader.lines(boxes)
+        log("menu lines ${lines.joinToString(" | ")}")
+        val items = MenuReader.parse(lines).filter { !it.note }
+        log("menu dishes ${items.joinToString(" | ") { it.name + "=" + it.price }}")
+        fun dish(n: String) = items.firstOrNull { it.name.contains(n, ignoreCase = true) }
+        for ((n, price) in listOf("Garlic Bread" to 5.5, "Calamari" to 8.9, "Tomato Soup" to 6.0, "Grilled Salmon" to 14.5, "Pad Thai" to 15.0, "Vegetable Curry" to 12.0)) {
+            val d = dish(n); assertNotNull("$n wasn't read: ${items.map { it.name }}", d)
+            assertEquals("$n price", price, d!!.price!!, 0.001)
+        }
+        assertEquals("Starters", dish("Garlic Bread")!!.section)
+        assertEquals("Mains", dish("Pad Thai")!!.section)
+        assertTrue(dish("Pad Thai")!!.flags.containsAll(listOf(MenuReader.Flag.SHELLFISH, MenuReader.Flag.NUTS, MenuReader.Flag.EGG)))
+        assertTrue(dish("Calamari")!!.flags.contains(MenuReader.Flag.SHELLFISH))
+        assertTrue(dish("Vegetable Curry")!!.flags.contains(MenuReader.Flag.VEGETARIAN))
+        assertEquals(MenuReader.Verdict.Clash(listOf(MenuReader.Flag.NUTS)), MenuReader.verdict(dish("Pad Thai")!!, setOf(MenuReader.Diet.NO_NUTS)))
     }
 }
