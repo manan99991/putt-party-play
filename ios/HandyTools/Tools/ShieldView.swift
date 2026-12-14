@@ -48,6 +48,13 @@ struct ShieldView: View {
                 .primaryButton().disabled(text.trimmingCharacters(in: .whitespaces).isEmpty || busy)
             if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             if let r = report { ScamVerdictCard(text: checked, report: r).id(checked) }
+            else if text.isEmpty && !busy {
+                ExampleCard(id: "shield-example") {
+                    Label(L("Likely a scam"), systemImage: "xmark.shield.fill").font(HandyFont.cardTitle).foregroundStyle(HandyColor.danger).lineLimit(1)
+                    ExampleRow(icon: "exclamationmark.triangle.fill", tint: HandyColor.danger, label: "Asks for gift cards")
+                    ExampleRow(icon: "link", tint: HandyColor.danger, label: "Link is not the real PayPal")
+                }
+            }
             Text(L("Runs entirely on your phone; the message is never sent anywhere. A clean result isn't a guarantee — when money or codes are involved, verify through an official channel."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
         }

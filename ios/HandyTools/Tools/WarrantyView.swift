@@ -34,11 +34,16 @@ struct WarrantyView: View {
                 "Set a warranty and a return date — Tenzy reminds you before each one (you choose how early under Notify me).",
             ])
 
+            // Ways in (kind A): the camera is the main way (lime); Photos and a file side by side under it.
+            Button { showCamera = true } label: { Label(L("Photograph"), systemImage: "camera.fill").lineLimit(1).frame(maxWidth: .infinity) }.primaryButton()
             HStack(spacing: HandySpacing.s8) {
-                Button { showCamera = true } label: { Label(L("Photograph"), systemImage: "camera.fill").frame(maxWidth: .infinity) }.primaryButton()
                 // Opens on the photos that look like receipts or warranty cards, with All photos a tap away.
-                Button { smartPick = true } label: { Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity) }
+                Button { smartPick = true } label: { Label(L("From Photos"), systemImage: "photo.on.rectangle").lineLimit(1).frame(maxWidth: .infinity) }
                     .secondaryButton().accessibilityIdentifier("warranty-from-photos")
+                // A receipt that came by email as a PDF or a picture (13 Dec: every reading tool opens files too).
+                PictureIn(title: "From Photos", id: "warranty", maxCount: 1, pickToo: false, cameraToo: false) { imgs in
+                    if let img = imgs.first { startDraft(img) }
+                }
             }
             if busy { ToolProgressBar(label: "Reading the receipt…") }
             alertsCard
@@ -101,7 +106,7 @@ struct WarrantyView: View {
                 }
                 Toggle(L("Before a warranty ends"), isOn: $warrantyOn).tint(HandyColor.accent)
                 if warrantyOn {
-                    HStack(spacing: HandySpacing.s8) {
+                    HandyFlow(spacing: HandySpacing.s8) {
                         ForEach(WarrantyReminders.leadChoices, id: \.self) { d in
                             HChip(text: "\(d) \(L("days before"))", selected: warrantyLead == d) { warrantyLead = d }
                         }
@@ -144,12 +149,17 @@ struct WarrantyView: View {
         }
     }
 
+    /// Before the first receipt: what a filed one looks like (made up, marked as an example), and why to file it.
     private var emptyState: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
-            Label(L("Nothing filed yet"), systemImage: "shippingbox").font(HandyFont.bodyStrong)
+            ExampleCard(id: "warranty-example") {
+                ExampleRow(icon: "tv.fill", tint: HandyColor.accent, label: "Best Buy · 65-inch TV", value: SubFinder.money(899))
+                ExampleRow(icon: "shield.lefthalf.filled", tint: HandyColor.success, label: "Warranty ends in 11 months")
+                ExampleRow(icon: "arrow.uturn.left", tint: Color(hex: 0xF59E0B), label: "Return by Dec 28")
+            }
             Text(L("Add the receipt for anything with a warranty — a TV, a drill, an appliance. When it breaks in month 11, you'll have the proof in two taps instead of tearing the house apart."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-        }.cardStyle(padding: HandySpacing.s12)
+        }
     }
 
     private var expiringCard: some View {

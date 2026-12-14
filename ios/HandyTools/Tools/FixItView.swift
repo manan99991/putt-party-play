@@ -22,11 +22,16 @@ struct FixItView: View {
                 "See what it means and how urgent it is.",
                 "Follow the steps, safest first.",
             ])
+            // Ways in (kind A): the camera is the main way (lime); Photos and a file side by side under it.
+            Button { showCamera = true } label: { Label(L("Photograph"), systemImage: "camera.fill").lineLimit(1).frame(maxWidth: .infinity) }
+                .mainButton(open == nil).accessibilityIdentifier("fixit-camera")
             HStack(spacing: HandySpacing.s8) {
-                Button { showCamera = true } label: { Label(L("Photograph"), systemImage: "camera.fill").frame(maxWidth: .infinity) }
-                    .primaryButton().accessibilityIdentifier("fixit-camera")
-                PhotosPicker(selection: $pickerItem, matching: .images) { Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity) }.secondaryButton()
+                PhotosPicker(selection: $pickerItem, matching: .images) { Label(L("From Photos"), systemImage: "photo.on.rectangle").lineLimit(1).frame(maxWidth: .infinity) }.secondaryButton()
+                PictureIn(title: "Pick a photo", id: "fixit", camera: .scene, maxCount: 1, pickToo: false, cameraToo: false) { imgs in
+                    if let img = imgs.first { run(img) }
+                }
             }
+            if image == nil && open == nil && read == nil && kind == nil && !busy { example }
             if busy { HStack(spacing: HandySpacing.s8) { BusySpinner(); Text(L("Looking at the problem…")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) } }
             if let image {
                 Image(uiImage: image).resizable().scaledToFit().frame(maxHeight: 200).frame(maxWidth: .infinity)
@@ -60,6 +65,22 @@ struct FixItView: View {
         .handoffPhotos("fixit") { imgs in if let img = imgs.first { run(img) } }
     }
 
+    /// Before the first photo: what an answer looks like (made up, marked as an example).
+    private var example: some View {
+        ExampleCard(id: "fixit-example") {
+            HStack(spacing: 10) {
+                Image(systemName: "engine.combustion.fill").font(.system(size: 24, weight: .semibold)).foregroundStyle(Color(hex: 0xF59E0B))
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(L("Check engine light")).font(HandyFont.cardTitle).lineLimit(1)
+                    Text(L("Get it checked this week")).font(HandyFont.caption.weight(.bold)).foregroundStyle(.white).lineLimit(1)
+                        .padding(.horizontal, 8).padding(.vertical, 3).background(Capsule().fill(Color(hex: 0xF59E0B)))
+                }
+            }
+            ExampleRow(icon: "1.circle.fill", tint: HandyColor.accent, label: "Tighten the fuel cap")
+            ExampleRow(icon: "2.circle.fill", tint: HandyColor.accent, label: "Have the code read at a garage")
+        }
+    }
+
     private var tiles: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(L("Or pick what needs fixing")).font(HandyFont.bodyStrong)
@@ -70,7 +91,7 @@ struct FixItView: View {
                             Image(systemName: k.icon).font(.system(size: 18, weight: .semibold)).foregroundStyle(.white)
                                 .frame(width: 36, height: 36).background(RoundedRectangle(cornerRadius: 10).fill(Color(hex: k.hex)))
                             Text(L(k.title)).font(HandyFont.caption.weight(.semibold)).foregroundStyle(HandyColor.textPrimary)
-                                .multilineTextAlignment(.leading).lineLimit(2)
+                                .multilineTextAlignment(.leading).lineLimit(1).minimumScaleFactor(0.7)
                             Spacer(minLength: 0)
                         }.padding(10).frame(maxWidth: .infinity, minHeight: 56).cardStyle(padding: 0)
                     }.buttonStyle(.plain).accessibilityIdentifier("fixit-kind-\(k.rawValue)")

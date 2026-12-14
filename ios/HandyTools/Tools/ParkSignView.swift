@@ -20,11 +20,16 @@ struct ParkSignView: View {
                 "See yes, no, or yes until a time, for right now.",
                 "Got a time limit? Start a parking timer in one tap.",
             ])
+            // Ways in (kind A): the camera is the main way (lime); Photos and a file sit side by side under it.
+            Button { showCamera = true } label: { Label(L("Photograph the sign"), systemImage: "camera.fill").lineLimit(1).frame(maxWidth: .infinity) }
+                .mainButton(answer == nil).accessibilityIdentifier("parksign-camera")
             HStack(spacing: HandySpacing.s8) {
-                Button { showCamera = true } label: { Label(L("Photograph the sign"), systemImage: "camera.fill").frame(maxWidth: .infinity) }
-                    .primaryButton().accessibilityIdentifier("parksign-camera")
-                PhotosPicker(selection: $pickerItem, matching: .images) { Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity) }.secondaryButton()
+                PhotosPicker(selection: $pickerItem, matching: .images) { Label(L("From Photos"), systemImage: "photo.on.rectangle").lineLimit(1).frame(maxWidth: .infinity) }.secondaryButton()
+                PictureIn(title: "Pick a photo of the sign", id: "parksign", camera: .scene, maxCount: 1, pickToo: false, cameraToo: false) { imgs in
+                    if let img = imgs.first { run(img) }
+                }
             }
+            if answer == nil && image == nil && text.isEmpty && !busy { example }
             if busy { HStack(spacing: HandySpacing.s8) { BusySpinner(); Text(L("Reading the sign…")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) } }
             if let a = answer { verdict(a) }
             if let image {
@@ -55,6 +60,21 @@ struct ParkSignView: View {
             }
         }
         .handoffPhotos("parksign") { imgs in if let img = imgs.first { run(img) } }
+    }
+
+    /// Before the first sign: what the answer looks like (made up, marked as an example).
+    private var example: some View {
+        ExampleCard(id: "parksign-example") {
+            HStack(spacing: 12) {
+                Image(systemName: "clock.badge.exclamationmark.fill").font(.system(size: 34, weight: .semibold)).foregroundStyle(Color(hex: 0xF59E0B))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(L("Yes, until") + " 6:00 PM").font(HandyFont.title).foregroundStyle(Color(hex: 0xF59E0B)).lineLimit(1).minimumScaleFactor(0.7)
+                    Text(L("Time limit:") + " " + minutes(120)).font(HandyFont.body).lineLimit(1).minimumScaleFactor(0.8)
+                }
+            }
+            ExampleRow(icon: "parkingsign", label: "2 hour parking, 8 AM to 6 PM")
+            ExampleRow(icon: "nosign", tint: HandyColor.danger, label: "Street cleaning: Tue 9 to 11 AM")
+        }
     }
 
     private func color(_ v: ParkSign.Answer.Verdict) -> Color {

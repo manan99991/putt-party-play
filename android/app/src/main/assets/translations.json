@@ -32338,5 +32338,455 @@
   "ja": "1〜2か月分の支払いで十分です。",
   "pt": "Um ou dois meses de pagamentos bastam.",
   "zh": "一两个月的付款记录就够了。"
+ },
+ "Tax and tip shared fairly": {
+  "de": "Steuer und Trinkgeld fair geteilt",
+  "es": "Impuestos y propina repartidos de forma justa",
+  "fr": "Taxes et pourboire partagés équitablement",
+  "hi": "टैक्स और टिप बराबर बाँटे गए",
+  "it": "Tasse e mancia divise in modo equo",
+  "ja": "税とチップを公平に分割",
+  "pt": "Impostos e gorjeta divididos de forma justa",
+  "zh": "税费和小费公平分摊"
+ },
+ "Sales Director": {
+  "de": "Vertriebsleiterin",
+  "es": "Directora de ventas",
+  "fr": "Directrice commerciale",
+  "hi": "सेल्स डायरेक्टर",
+  "it": "Direttrice vendite",
+  "ja": "営業部長",
+  "pt": "Diretora de vendas",
+  "zh": "销售总监"
+ },
+ "Check engine light": {
+  "de": "Motorkontrollleuchte",
+  "es": "Luz de revisión del motor",
+  "fr": "Voyant moteur",
+  "hi": "चेक इंजन लाइट",
+  "it": "Spia motore",
+  "ja": "エンジン警告灯",
+  "pt": "Luz de verificação do motor",
+  "zh": "发动机故障灯"
+ },
+ "Get it checked this week": {
+  "de": "Diese Woche prüfen lassen",
+  "es": "Revísalo esta semana",
+  "fr": "À faire vérifier cette semaine",
+  "hi": "इस हफ़्ते जाँच करवाएँ",
+  "it": "Fallo controllare questa settimana",
+  "ja": "今週中に点検を",
+  "pt": "Mande verificar esta semana",
+  "zh": "本周内检查"
+ },
+ "added sugar": {
+  "de": "zugesetzter Zucker",
+  "es": "azúcar añadido",
+  "fr": "sucre ajouté",
+  "hi": "अतिरिक्त चीनी",
+  "it": "zucchero aggiunto",
+  "ja": "添加糖",
+  "pt": "açúcar adicionado",
+  "zh": "添加糖"
+ },
+ "39% of a day": {
+  "de": "39 % des Tagesbedarfs",
+  "es": "39 % del día",
+  "fr": "39 % par jour",
+  "hi": "दिन का 39%",
+  "it": "39% del giorno",
+  "ja": "1日分の39%",
+  "pt": "39% do dia",
+  "zh": "每日的39%"
+ },
+ "Bill": {
+  "de": "Rechnung",
+  "es": "Factura",
+  "fr": "Facture",
+  "hi": "बिल",
+  "it": "Bolletta",
+  "ja": "請求書",
+  "pt": "Conta",
+  "zh": "账单"
+ },
+ "Water bill": {
+  "de": "Wasserrechnung",
+  "es": "Factura del agua",
+  "fr": "Facture d'eau",
+  "hi": "पानी का बिल",
+  "it": "Bolletta dell'acqua",
+  "ja": "水道料金",
+  "pt": "Conta de água",
+  "zh": "水费账单"
+ },
+ "Coffee beans": {
+  "de": "Kaffeebohnen",
+  "es": "Café en grano",
+  "fr": "Café en grains",
+  "hi": "कॉफ़ी बीन्स",
+  "it": "Caffè in grani",
+  "ja": "コーヒー豆",
+  "pt": "Café em grão",
+  "zh": "咖啡豆"
+ },
+ "Oat milk": {
+  "de": "Hafermilch",
+  "es": "Leche de avena",
+  "fr": "Lait d'avoine",
+  "hi": "ओट मिल्क",
+  "it": "Latte d'avena",
+  "ja": "オーツミルク",
+  "pt": "Leite de aveia",
+  "zh": "燕麦奶"
+ },
+ "Pick a photo": {
+  "de": "Foto auswählen",
+  "es": "Elegir una foto",
+  "fr": "Choisir une photo",
+  "hi": "फ़ोटो चुनें",
+  "it": "Scegli una foto",
+  "ja": "写真を選ぶ",
+  "pt": "Escolher uma foto",
+  "zh": "选择照片"
+ },
+ "Tighten the fuel cap": {
+  "de": "Tankdeckel fest zudrehen",
+  "es": "Aprieta el tapón del depósito",
+  "fr": "Resserrer le bouchon du réservoir",
+  "hi": "फ़्यूल कैप कसें",
+  "it": "Stringi il tappo del serbatoio",
+  "ja": "給油キャップを締める",
+  "pt": "Aperte a tampa do depósito",
+  "zh": "拧紧油箱盖"
+ },
+ "Have the code read at a garage": {
+  "de": "Fehlercode in der Werkstatt auslesen lassen",
+  "es": "Haz leer el código en un taller",
+  "fr": "Faire lire le code au garage",
+  "hi": "गैराज में कोड पढ़वाएँ",
+  "it": "Fai leggere il codice in officina",
+  "ja": "整備工場でコードを読んでもらう",
+  "pt": "Mande ler o código numa oficina",
+  "zh": "到修车厂读取故障码"
+ },
+ "65-inch TV": {
+  "de": "65-Zoll-Fernseher",
+  "es": "TV de 65 pulgadas",
+  "fr": "Téléviseur 65 pouces",
+  "hi": "65-इंच टीवी",
+  "it": "TV da 65 pollici",
+  "ja": "65インチテレビ",
+  "pt": "TV de 65 polegadas",
+  "zh": "65英寸电视"
+ },
+ "Sofa": {
+  "de": "Sofa",
+  "es": "Sofá",
+  "fr": "Canapé",
+  "hi": "सोफ़ा",
+  "it": "Divano",
+  "ja": "ソファ",
+  "pt": "Sofá",
+  "zh": "沙发"
+ },
+ "Laptop": {
+  "de": "Laptop",
+  "es": "Portátil",
+  "fr": "Ordinateur portable",
+  "hi": "लैपटॉप",
+  "it": "Portatile",
+  "ja": "ノートパソコン",
+  "pt": "Portátil",
+  "zh": "笔记本电脑"
+ },
+ "The lease renews every year by itself": {
+  "de": "Der Mietvertrag verlängert sich jedes Jahr von selbst",
+  "es": "El contrato se renueva solo cada año",
+  "fr": "Le bail se renouvelle tout seul chaque année",
+  "hi": "लीज़ हर साल अपने आप रिन्यू होती है",
+  "it": "Il contratto si rinnova da solo ogni anno",
+  "ja": "賃貸契約は毎年自動更新",
+  "pt": "O contrato renova-se sozinho todos os anos",
+  "zh": "租约每年自动续签"
+ },
+ "Give 60 days' notice to leave": {
+  "de": "60 Tage Kündigungsfrist zum Auszug",
+  "es": "Avisa con 60 días para irte",
+  "fr": "Préavis de 60 jours pour partir",
+  "hi": "छोड़ने के लिए 60 दिन पहले नोटिस दें",
+  "it": "Preavviso di 60 giorni per andartene",
+  "ja": "退去は60日前に通知",
+  "pt": "Avise com 60 dias para sair",
+  "zh": "退租需提前60天通知"
+ },
+ "Late fee: $75 after 5 days": {
+  "de": "Säumnisgebühr: 75 $ nach 5 Tagen",
+  "es": "Recargo: 75 $ tras 5 días",
+  "fr": "Frais de retard : 75 $ après 5 jours",
+  "hi": "लेट फ़ीस: 5 दिन बाद $75",
+  "it": "Penale: 75 $ dopo 5 giorni",
+  "ja": "延滞料：5日後に75ドル",
+  "pt": "Multa: 75 $ após 5 dias",
+  "zh": "滞纳金：5天后75美元"
+ },
+ "Pick a photo of the sign": {
+  "de": "Foto des Schilds auswählen",
+  "es": "Elige una foto de la señal",
+  "fr": "Choisir une photo du panneau",
+  "hi": "साइन की फ़ोटो चुनें",
+  "it": "Scegli una foto del cartello",
+  "ja": "標識の写真を選ぶ",
+  "pt": "Escolha uma foto da placa",
+  "zh": "选择标志的照片"
+ },
+ "2 hour parking, 8 AM to 6 PM": {
+  "de": "2 Stunden Parken, 8 bis 18 Uhr",
+  "es": "Aparcar 2 horas, de 8:00 a 18:00",
+  "fr": "Stationnement 2 h, de 8 h à 18 h",
+  "hi": "2 घंटे पार्किंग, सुबह 8 से शाम 6 बजे",
+  "it": "Sosta 2 ore, dalle 8 alle 18",
+  "ja": "2時間駐車可、8時〜18時",
+  "pt": "Estacionar 2 horas, das 8h às 18h",
+  "zh": "限停2小时，早8点至晚6点"
+ },
+ "Street cleaning: Tue 9 to 11 AM": {
+  "de": "Straßenreinigung: Di 9 bis 11 Uhr",
+  "es": "Limpieza de calles: mar 9 a 11",
+  "fr": "Nettoyage de rue : mar 9 h à 11 h",
+  "hi": "सड़क सफ़ाई: मंगल सुबह 9 से 11",
+  "it": "Pulizia strade: mar 9-11",
+  "ja": "道路清掃：火 9時〜11時",
+  "pt": "Limpeza de rua: ter 9h às 11h",
+  "zh": "街道清扫：周二上午9至11点"
+ },
+ "Buy milk and bread": {
+  "de": "Milch und Brot kaufen",
+  "es": "Comprar leche y pan",
+  "fr": "Acheter du lait et du pain",
+  "hi": "दूध और ब्रेड ख़रीदें",
+  "it": "Comprare latte e pane",
+  "ja": "牛乳とパンを買う",
+  "pt": "Comprar leite e pão",
+  "zh": "买牛奶和面包"
+ },
+ "Dentist": {
+  "de": "Zahnarzt",
+  "es": "Dentista",
+  "fr": "Dentiste",
+  "hi": "डेंटिस्ट",
+  "it": "Dentista",
+  "ja": "歯医者",
+  "pt": "Dentista",
+  "zh": "看牙医"
+ },
+ "Pay the water bill": {
+  "de": "Wasserrechnung bezahlen",
+  "es": "Pagar la factura del agua",
+  "fr": "Payer la facture d'eau",
+  "hi": "पानी का बिल भरें",
+  "it": "Pagare la bolletta dell'acqua",
+  "ja": "水道料金を払う",
+  "pt": "Pagar a conta da água",
+  "zh": "缴水费"
+ },
+ "High fructose corn syrup": {
+  "de": "Maissirup mit hohem Fructosegehalt",
+  "es": "Jarabe de maíz alto en fructosa",
+  "fr": "Sirop de maïs à haute teneur en fructose",
+  "hi": "हाई फ़्रुक्टोज़ कॉर्न सिरप",
+  "it": "Sciroppo di mais ad alto fruttosio",
+  "ja": "異性化糖（高果糖コーンシロップ）",
+  "pt": "Xarope de milho rico em frutose",
+  "zh": "高果糖玉米糖浆"
+ },
+ "Sodium 890 mg": {
+  "de": "Natrium 890 mg",
+  "es": "Sodio 890 mg",
+  "fr": "Sodium 890 mg",
+  "hi": "सोडियम 890 mg",
+  "it": "Sodio 890 mg",
+  "ja": "ナトリウム 890 mg",
+  "pt": "Sódio 890 mg",
+  "zh": "钠 890 毫克"
+ },
+ "Password copied — tap Join": {
+  "de": "Passwort kopiert – auf Verbinden tippen",
+  "es": "Contraseña copiada: toca Unirse",
+  "fr": "Mot de passe copié — touchez Rejoindre",
+  "hi": "पासवर्ड कॉपी हुआ — Join पर टैप करें",
+  "it": "Password copiata: tocca Connetti",
+  "ja": "パスワードをコピー済み — 「接続」をタップ",
+  "pt": "Senha copiada — toque em Entrar",
+  "zh": "密码已复制 — 点按加入"
+ },
+ "Asks for gift cards": {
+  "de": "Verlangt Geschenkkarten",
+  "es": "Pide tarjetas regalo",
+  "fr": "Demande des cartes cadeaux",
+  "hi": "गिफ़्ट कार्ड माँगता है",
+  "it": "Chiede carte regalo",
+  "ja": "ギフトカードを要求",
+  "pt": "Pede cartões-presente",
+  "zh": "索要礼品卡"
+ },
+ "Link is not the real PayPal": {
+  "de": "Link ist nicht das echte PayPal",
+  "es": "El enlace no es el PayPal real",
+  "fr": "Le lien n'est pas le vrai PayPal",
+  "hi": "लिंक असली PayPal नहीं है",
+  "it": "Il link non è il vero PayPal",
+  "ja": "リンクは本物のPayPalではない",
+  "pt": "O link não é o PayPal verdadeiro",
+  "zh": "链接不是真正的 PayPal"
+ },
+ "Your email can be shared for ads": {
+  "de": "Deine E-Mail darf für Werbung weitergegeben werden",
+  "es": "Tu correo puede compartirse para anuncios",
+  "fr": "Votre e-mail peut être partagé pour la publicité",
+  "hi": "आपका ईमेल विज्ञापनों के लिए साझा हो सकता है",
+  "it": "La tua email può essere condivisa per la pubblicità",
+  "ja": "メールアドレスが広告目的で共有されることがある",
+  "pt": "O seu e-mail pode ser partilhado para anúncios",
+  "zh": "你的邮箱可能被共享用于广告"
+ },
+ "Disputes go to arbitration, not court": {
+  "de": "Streitfälle gehen vor ein Schiedsgericht, nicht vor Gericht",
+  "es": "Las disputas van a arbitraje, no a juicio",
+  "fr": "Les litiges vont en arbitrage, pas au tribunal",
+  "hi": "विवाद अदालत नहीं, मध्यस्थता में जाते हैं",
+  "it": "Le controversie vanno in arbitrato, non in tribunale",
+  "ja": "紛争は裁判ではなく仲裁で解決",
+  "pt": "Os litígios vão para arbitragem, não tribunal",
+  "zh": "争议通过仲裁解决，而非法院"
+ },
+ "You can opt out in Settings › Privacy": {
+  "de": "Abmelden unter Einstellungen › Datenschutz",
+  "es": "Puedes darte de baja en Ajustes › Privacidad",
+  "fr": "Désactivable dans Réglages › Confidentialité",
+  "hi": "Settings › Privacy में ऑप्ट आउट कर सकते हैं",
+  "it": "Puoi disattivarlo in Impostazioni › Privacy",
+  "ja": "設定 › プライバシーでオプトアウト可能",
+  "pt": "Pode desativar em Definições › Privacidade",
+  "zh": "可在设置 › 隐私中退出"
+ },
+ "Best Buy · 65-inch TV": {
+  "de": "Best Buy · 65-Zoll-Fernseher",
+  "es": "Best Buy · TV de 65 pulgadas",
+  "fr": "Best Buy · Téléviseur 65 pouces",
+  "hi": "Best Buy · 65-इंच टीवी",
+  "it": "Best Buy · TV da 65 pollici",
+  "ja": "Best Buy · 65インチテレビ",
+  "pt": "Best Buy · TV de 65 polegadas",
+  "zh": "Best Buy · 65英寸电视"
+ },
+ "Warranty ends in 11 months": {
+  "de": "Garantie endet in 11 Monaten",
+  "es": "La garantía termina en 11 meses",
+  "fr": "La garantie se termine dans 11 mois",
+  "hi": "वारंटी 11 महीने में ख़त्म",
+  "it": "Garanzia scade tra 11 mesi",
+  "ja": "保証は11か月後に終了",
+  "pt": "A garantia termina em 11 meses",
+  "zh": "保修期11个月后结束"
+ },
+ "Return by Dec 28": {
+  "de": "Rückgabe bis 28. Dez.",
+  "es": "Devolver antes del 28 dic",
+  "fr": "Retour avant le 28 déc.",
+  "hi": "28 दिसंबर तक लौटाएँ",
+  "it": "Reso entro il 28 dic",
+  "ja": "12月28日まで返品可",
+  "pt": "Devolver até 28 dez",
+  "zh": "12月28日前可退货"
+ },
+ "Monstera plant": {
+  "de": "Monstera",
+  "es": "Monstera",
+  "fr": "Monstera",
+  "hi": "मॉन्स्टेरा पौधा",
+  "it": "Monstera",
+  "ja": "モンステラ",
+  "pt": "Monstera",
+  "zh": "龟背竹"
+ },
+ "Philodendron": {
+  "de": "Philodendron",
+  "es": "Filodendro",
+  "fr": "Philodendron",
+  "hi": "फ़िलोडेंड्रॉन",
+  "it": "Filodendro",
+  "ja": "フィロデンドロン",
+  "pt": "Filodendro",
+  "zh": "喜林芋"
+ },
+ "Houseplant": {
+  "de": "Zimmerpflanze",
+  "es": "Planta de interior",
+  "fr": "Plante d'intérieur",
+  "hi": "घर का पौधा",
+  "it": "Pianta da appartamento",
+  "ja": "観葉植物",
+  "pt": "Planta de interior",
+  "zh": "室内植物"
+ },
+ "Pad Thai": {
+  "de": "Pad Thai",
+  "es": "Pad thai",
+  "fr": "Pad thaï",
+  "hi": "पैड थाई",
+  "it": "Pad thai",
+  "ja": "パッタイ",
+  "pt": "Pad thai",
+  "zh": "泰式炒河粉"
+ },
+ "shrimp, peanuts": {
+  "de": "Garnelen, Erdnüsse",
+  "es": "gambas, cacahuetes",
+  "fr": "crevettes, cacahuètes",
+  "hi": "झींगा, मूँगफली",
+  "it": "gamberi, arachidi",
+  "ja": "エビ、ピーナッツ",
+  "pt": "camarão, amendoim",
+  "zh": "虾、花生"
+ },
+ "Green curry": {
+  "de": "Grünes Curry",
+  "es": "Curry verde",
+  "fr": "Curry vert",
+  "hi": "ग्रीन करी",
+  "it": "Curry verde",
+  "ja": "グリーンカレー",
+  "pt": "Caril verde",
+  "zh": "绿咖喱"
+ },
+ "chicken, coconut, spicy": {
+  "de": "Hähnchen, Kokos, scharf",
+  "es": "pollo, coco, picante",
+  "fr": "poulet, coco, épicé",
+  "hi": "चिकन, नारियल, तीखा",
+  "it": "pollo, cocco, piccante",
+  "ja": "鶏肉、ココナッツ、辛口",
+  "pt": "frango, coco, picante",
+  "zh": "鸡肉、椰子、辣"
+ },
+ "Tom yum": {
+  "de": "Tom Yum",
+  "es": "Tom yum",
+  "fr": "Tom yum",
+  "hi": "टॉम यम",
+  "it": "Tom yum",
+  "ja": "トムヤム",
+  "pt": "Tom yum",
+  "zh": "冬阴功"
+ },
+ "shrimp, spicy": {
+  "de": "Garnelen, scharf",
+  "es": "gambas, picante",
+  "fr": "crevettes, épicé",
+  "hi": "झींगा, तीखा",
+  "it": "gamberi, piccante",
+  "ja": "エビ、辛口",
+  "pt": "camarão, picante",
+  "zh": "虾、辣"
  }
 }

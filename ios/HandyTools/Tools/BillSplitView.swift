@@ -29,10 +29,27 @@ struct BillSplitView: View {
                 "Add the people, pick one, and tap what they had.",
                 "Send each person what they owe, tax and tip included.",
             ])
+            // Ways in (kind A): the camera is the main way (lime); Photos and a file side by side under it.
+            Button { showCamera = true } label: { Label(L("Photograph receipt"), systemImage: "camera.fill").lineLimit(1).frame(maxWidth: .infinity) }
+                .primaryButton().accessibilityIdentifier("billsplit-camera")
             HStack(spacing: HandySpacing.s8) {
-                Button { showCamera = true } label: { Label(L("Photograph receipt"), systemImage: "camera.fill").frame(maxWidth: .infinity) }
-                    .primaryButton().accessibilityIdentifier("billsplit-camera")
-                PhotosPicker(selection: $pickerItem, matching: .images) { Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity) }.secondaryButton()
+                PhotosPicker(selection: $pickerItem, matching: .images) { Label(L("From Photos"), systemImage: "photo.on.rectangle").lineLimit(1).frame(maxWidth: .infinity) }.secondaryButton()
+                PictureIn(title: "Photograph receipt", id: "billsplit", maxCount: 1, pickToo: false, cameraToo: false) { imgs in
+                    if let img = imgs.first { run(img) }
+                }
+            }
+            if items.isEmpty && !busy {
+                ExampleCard(id: "billsplit-example") {
+                    ForEach([("Sam", 0x7B5CFF, "$24.60"), ("Priya", 0xEC4899, "$31.15"), ("Alex", 0x0EA5E9, "$18.90")], id: \.0) { name, hex, owes in
+                        HStack(spacing: 8) {
+                            Circle().fill(Color(hex: UInt32(hex))).frame(width: 12, height: 12)
+                            Text(name).font(HandyFont.body).lineLimit(1)
+                            Spacer()
+                            Text(owes).font(HandyFont.bodyStrong).monospacedDigit()
+                        }
+                    }
+                    Text(L("Tax and tip shared fairly")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1)
+                }
             }
             if busy { HStack(spacing: HandySpacing.s8) { BusySpinner(); Text(L("Reading the receipt…")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) } }
             if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }

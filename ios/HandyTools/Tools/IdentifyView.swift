@@ -24,9 +24,13 @@ struct IdentifyView: View {
                 "See the best guesses, most likely first, with how confident each is.",
                 "Tap to confirm with a quick web search for the top guess.",
             ])
+            // Ways in (kind A): the camera is the main way (lime); Photos and a file side by side under it.
+            Button { showCamera = true } label: { Label(L("Photograph"), systemImage: "camera.fill").lineLimit(1).frame(maxWidth: .infinity) }.primaryButton()
             HStack(spacing: HandySpacing.s8) {
-                Button { showCamera = true } label: { Label(L("Photograph"), systemImage: "camera.fill").frame(maxWidth: .infinity) }.primaryButton()
-                PhotosPicker(selection: $pickerItem, matching: .images) { Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity) }.secondaryButton()
+                PhotosPicker(selection: $pickerItem, matching: .images) { Label(L("From Photos"), systemImage: "photo.on.rectangle").lineLimit(1).frame(maxWidth: .infinity) }.secondaryButton()
+                PictureIn(title: "Pick a photo", id: "identify", camera: .scene, maxCount: 1, pickToo: false, cameraToo: false) { imgs in
+                    if let img = imgs.first { run(img) }
+                }
             }
             if busy { HStack(spacing: HandySpacing.s8) { BusySpinner(); Text(L("Looking…")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) } }
 
@@ -79,6 +83,7 @@ struct IdentifyView: View {
                         .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
                 }
             } else if !busy {
+                if image == nil { example }
                 Text(L("Works on plants, animals, food, everyday objects and barcodes. Nothing is uploaded to make the guess."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
             }
@@ -95,6 +100,23 @@ struct IdentifyView: View {
         }
         .onAppear { if Launch.sample, image == nil { run(SampleAssets.receipt()) } }
         .handoffPhotos("identify") { imgs in if let img = imgs.first { run(img) } }   // a photo just taken from Home
+    }
+
+    /// Before the first photo: what the answer looks like (made up, marked as an example).
+    private var example: some View {
+        ExampleCard(id: "identify-example") {
+            Text(L("Best guess")).font(HandyFont.bodyStrong)
+            ForEach([("Monstera plant", 0.92), ("Philodendron", 0.41), ("Houseplant", 0.30)], id: \.0) { name, c in
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack {
+                        Text(L(name)).font(c > 0.9 ? HandyFont.bodyStrong : HandyFont.body).lineLimit(1)
+                        Spacer()
+                        Text("\(Int(c * 100))%").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                    }
+                    ProgressView(value: c).tint(c > 0.9 ? HandyColor.accent : HandyColor.textSecondary)
+                }
+            }
+        }
     }
 
     private func run(_ img: UIImage) {

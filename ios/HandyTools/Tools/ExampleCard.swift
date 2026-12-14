@@ -1,0 +1,77 @@
+import SwiftUI
+
+/// The page-kind designs (13 Dec): before a tool's first run, the empty space shows what the answer looks like — a
+/// dimmed glass card marked "Example" with a made-up result, so the page explains itself on open and never sits on a
+/// big empty void. It disappears the moment a real result (or a remembered last one) takes its place.
+struct ExampleCard<Content: View>: View {
+    /// Test id for the card (e.g. "parksign-example").
+    let id: String
+    var tint: Color? = nil
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(L("Example").uppercased()).font(.system(size: 11, weight: .bold)).tracking(0.8)
+                .foregroundStyle(HandyColor.accent)
+                .padding(.horizontal, 8).padding(.vertical, 3)
+                .background(HandyColor.accent.opacity(0.14), in: Capsule())
+            content()
+        }
+        .padding(HandySpacing.s16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glass(radius: 22, tint: tint)
+        .opacity(0.78)
+        .allowsHitTesting(false)
+        // Read as one "Example" element: its made-up words must never be mistaken for a real answer (by VoiceOver, or
+        // by a test waiting for the real result's words).
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(L("Example"))
+        .accessibilityIdentifier(id)
+    }
+}
+
+/// One row of an example answer: a small icon, a label, and a value on the right — on one line.
+struct ExampleRow: View {
+    var icon: String? = nil
+    var tint: Color = HandyColor.textSecondary
+    let label: String
+    var value: String = ""
+    var body: some View {
+        HStack(spacing: 8) {
+            if let icon { Image(systemName: icon).font(.system(size: 14, weight: .semibold)).foregroundStyle(tint).frame(width: 20) }
+            Text(L(label)).font(HandyFont.body).foregroundStyle(HandyColor.textPrimary).lineLimit(1).minimumScaleFactor(0.8)
+            Spacer(minLength: 6)
+            if !value.isEmpty {
+                Text(value).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
+            }
+        }
+    }
+}
+
+extension View {
+    /// Exactly one lime action per state: the main way in is lime until a result brings its own main action, then it
+    /// steps back to an outlined pill.
+    @ViewBuilder func mainButton(_ main: Bool) -> some View {
+        if main { primaryButton() } else { secondaryButton() }
+    }
+}
+
+/** Compact glass pill for the secondary small actions inside a card (40pt), so a card never adds a second lime. */
+struct GlassCompactButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(size: 14, weight: .semibold))
+            .foregroundStyle(HandyColor.textPrimary)
+            .lineLimit(1)
+            .padding(.horizontal, HandySpacing.s12)
+            .frame(minHeight: HandySpacing.compactButtonHeight)
+            .background(Look.aurora ? Color(hex: 0x1A1650).opacity(configuration.isPressed ? 0.95 : 0.72) : HandyColor.surface.opacity(configuration.isPressed ? 0.95 : 0.85), in: Capsule())
+            .overlay(Capsule().strokeBorder(Look.aurora ? AnyShapeStyle(LinearGradient(colors: [Look.violet, Look.blue], startPoint: .leading, endPoint: .trailing)) : AnyShapeStyle(HandyColor.border), lineWidth: 1.2))
+            .contentShape(Capsule())
+            .scaleEffect(configuration.isPressed ? HandyMotion.pressScale : 1)
+    }
+}
+
+extension View {
+    func glassCompactButton() -> some View { buttonStyle(GlassCompactButtonStyle()) }
+}

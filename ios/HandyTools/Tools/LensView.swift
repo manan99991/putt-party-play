@@ -63,6 +63,14 @@ struct LensView: View {
             ])
 
             inputCard
+            if !hasText && !busy {
+                ExampleCard(id: "lens-example") {
+                    Label(L("Gist"), systemImage: "list.bullet.rectangle").font(HandyFont.bodyStrong)
+                    ExampleRow(icon: "circle.fill", tint: HandyColor.accent, label: "The lease renews every year by itself")
+                    ExampleRow(icon: "circle.fill", tint: HandyColor.accent, label: "Give 60 days' notice to leave")
+                    ExampleRow(icon: "circle.fill", tint: HandyColor.accent, label: "Late fee: $75 after 5 days")
+                }
+            }
             if busy { HStack { BusySpinner(); Text(L("Reading the text…")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) } }
 
             if hasText, LabelFirst.isLabel(text) {

@@ -38,9 +38,20 @@ struct BusinessCardsView: View {
                 ForEach(notCards, id: \.self) { t in notACard(t) }
                 if let n = note { Label(L(n), systemImage: "checkmark.circle.fill").font(HandyFont.caption).foregroundStyle(Color.green) }
                 if let e = errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+                if entries.isEmpty && notCards.isEmpty && !reading {
+                    ExampleCard(id: "cards-example") {
+                        HStack(spacing: 10) {
+                            Image(systemName: "person.crop.circle.fill").font(.system(size: 34)).foregroundStyle(HandyColor.accent)
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text("Jordan Lee").font(HandyFont.bodyStrong).lineLimit(1)
+                                Text(L("Sales Director") + " · Northwind").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1)
+                            }
+                        }
+                        ExampleRow(icon: "phone.fill", tint: HandyColor.accent, label: "(312) 555-0148")
+                        ExampleRow(icon: "envelope.fill", tint: HandyColor.accent, label: "jordan@northwind.com")
+                    }
+                }
             }
-            .padding(.horizontal, HandySpacing.gutter)
-            .padding(.vertical, HandySpacing.s12)
         }
         .onChange(of: picks) { _, items in load(items) }
         .fullScreenCover(isPresented: $scanning) { DocCameraSheet { imgs in scanning = false; read(imgs) }.ignoresSafeArea() }
@@ -52,12 +63,16 @@ struct BusinessCardsView: View {
 
     private var inputs: some View {
         VStack(spacing: HandySpacing.s8) {
-            Button { scanning = true } label: { Label(L("Scan cards with the camera"), systemImage: "camera.viewfinder").frame(maxWidth: .infinity) }
-                .primaryButton().disabled(!VNDocumentCameraViewController.isSupported)
-            SmartPhotoButton(kind: .card, max: 30, picked: { read($0) }) {
-                Label(L("Choose card photos"), systemImage: "photo.on.rectangle.angled").frame(maxWidth: .infinity)
-            }.secondaryButton()
-            Toggle(L("My cards have a back side — pair them front, back"), isOn: $twoSided).font(HandyFont.caption).tint(HandyColor.accent)
+            Button { scanning = true } label: { Label(L("Scan cards with the camera"), systemImage: "camera.viewfinder").lineLimit(1).minimumScaleFactor(0.8).frame(maxWidth: .infinity) }
+                .mainButton(entries.isEmpty).disabled(!VNDocumentCameraViewController.isSupported)
+            HStack(spacing: HandySpacing.s8) {
+                SmartPhotoButton(kind: .card, max: 30, picked: { read($0) }) {
+                    Label(L("Choose card photos"), systemImage: "photo.on.rectangle.angled").lineLimit(1).minimumScaleFactor(0.75).frame(maxWidth: .infinity)
+                }.secondaryButton()
+                // A card someone emailed as a picture or a PDF (13 Dec: every reading tool opens files too).
+                PictureIn(title: "Choose card photos", id: "cards", maxCount: 30, pickToo: false, cameraToo: false) { read($0) }
+            }
+            Toggle(isOn: $twoSided) { Text(L("My cards have a back side — pair them front, back")).lineLimit(1).minimumScaleFactor(0.7) }.font(HandyFont.caption).tint(HandyColor.accent)
             Text(L("Scan a whole stack in one go — each card becomes its own contact.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
         }
         .cardStyle(padding: HandySpacing.s12)

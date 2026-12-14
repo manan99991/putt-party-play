@@ -17,12 +17,23 @@ struct PlannerView: View {
 
     var body: some View {
         ToolPage(title: "Photo to Checklist", subtitle: "Snap a whiteboard, wall calendar, list or schedule. It becomes a planner you can tick off, with a morning note of what's due.") {
+            // Ways in (kind A): read a photo (lime); the camera and a file side by side under it.
+            SmartPhotoButton(kind: .board, picked: { if let i = $0.first { reading = PhotoBox(image: i) } }) { Label(L("Read a photo"), systemImage: "photo").lineLimit(1).frame(maxWidth: .infinity) }
+                .primaryButton().accessibilityIdentifier("planner-photo")
             HStack(spacing: HandySpacing.s8) {
-                SmartPhotoButton(kind: .board, picked: { if let i = $0.first { reading = PhotoBox(image: i) } }) { Label(L("Read a photo"), systemImage: "photo").frame(maxWidth: .infinity) }
-                    .primaryButton().accessibilityIdentifier("planner-photo")
-                Button { camera = true } label: { Label(L("Take one"), systemImage: "camera").frame(maxWidth: .infinity) }.secondaryButton()
+                Button { camera = true } label: { Label(L("Take one"), systemImage: "camera").lineLimit(1).frame(maxWidth: .infinity) }.secondaryButton()
+                PictureIn(title: "Read a photo", id: "planner", maxCount: 1, pickToo: false, cameraToo: false) { imgs in
+                    if let i = imgs.first { reading = PhotoBox(image: i) }
+                }
             }
             if store.entries.isEmpty {
+                // Before the first photo: what it becomes (made up, marked as an example), then what it works with.
+                ExampleCard(id: "planner-example") {
+                    Text(L("Today")).font(HandyFont.bodyStrong)
+                    ExampleRow(icon: "checkmark.circle.fill", tint: HandyColor.success, label: "Buy milk and bread")
+                    ExampleRow(icon: "calendar", tint: HandyColor.accent, label: "Dentist", value: "3:00 PM")
+                    ExampleRow(icon: "circle", tint: HandyColor.accent, label: "Pay the water bill")
+                }
                 VStack(alignment: .leading, spacing: 6) {
                     Text(L("Works with")).font(HandyFont.bodyStrong)
                     ForEach(["A whiteboard of to-do lists — ticked items come in as done", "A wall calendar with notes and sticky notes — times become events", "A team or family week — who does what each day", "A handwritten list on paper or the fridge"], id: \.self) {

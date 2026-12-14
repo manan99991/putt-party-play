@@ -64,8 +64,10 @@ struct AccidentKitView: View {
                 }.buttonStyle(.plain)
             }
             Link(destination: URL(string: "tel://\(emergencyNumber)")!) {
-                Label(L("Call") + " " + emergencyNumber, systemImage: "phone.fill").frame(maxWidth: .infinity)
-            }.primaryButton()
+                // One lime action on the page ("Make the report"); the emergency call is an outlined pill with a red phone.
+                Label { Text(L("Call") + " " + emergencyNumber).lineLimit(1) } icon: { Image(systemName: "phone.fill").foregroundStyle(HandyColor.danger) }
+                    .frame(maxWidth: .infinity)
+            }.secondaryButton()
             Toggle(L("Someone is hurt"), isOn: $report.injuries).font(HandyFont.body)
         }.cardStyle()
     }
@@ -94,8 +96,8 @@ struct AccidentKitView: View {
             Text(L("Both cars from all sides, the damage up close, the road, signs and anything that shows what happened."))
                 .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 8) {
-                Button { shot = .scene } label: { Label(L("Take a photo"), systemImage: "camera.fill").frame(maxWidth: .infinity) }.secondaryButton()
-                PhotosPicker(selection: $scenePicks, maxSelectionCount: 20, matching: .images) { Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity) }.secondaryButton()
+                Button { shot = .scene } label: { Label(L("Take a photo"), systemImage: "camera.fill").lineLimit(1).minimumScaleFactor(0.8).frame(maxWidth: .infinity) }.secondaryButton()
+                PhotosPicker(selection: $scenePicks, maxSelectionCount: 20, matching: .images) { Label(L("From Photos"), systemImage: "photo.on.rectangle").lineLimit(1).minimumScaleFactor(0.8).frame(maxWidth: .infinity) }.secondaryButton()
             }
             if !report.photos.isEmpty {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 72), spacing: 6)], spacing: 6) {

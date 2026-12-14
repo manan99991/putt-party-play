@@ -53,13 +53,17 @@ private struct ComparePanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
+            // Ways in (kind A): the camera is the main way (lime); Photos and a file side by side under it.
+            CameraButton(took: { t in if case .photo(let img) = t { busy = true; scanNote = nil; Task { await scan(img) } } }) {
+                Label(L("Take a photo"), systemImage: "camera").lineLimit(1).frame(maxWidth: .infinity)
+            }.primaryButton().accessibilityIdentifier("tool-camera")
             HStack(spacing: HandySpacing.s8) {
-                CameraButton(took: { t in if case .photo(let img) = t { busy = true; scanNote = nil; Task { await scan(img) } } }) {
-                    Label(L("Take a photo"), systemImage: "camera").frame(maxWidth: .infinity)
-                }.primaryButton().accessibilityIdentifier("tool-camera")
                 PhotosPicker(selection: $photoItem, matching: .images) {
-                    Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity)
+                    Label(L("From Photos"), systemImage: "photo.on.rectangle").lineLimit(1).frame(maxWidth: .infinity)
                 }.secondaryButton()
+                PictureIn(title: "Pick a photo", id: "pricecheck", camera: .scene, maxCount: 1, pickToo: false, cameraToo: false) { imgs in
+                    if let img = imgs.first { busy = true; scanNote = nil; Task { await scan(img) } }
+                }
             }
             if busy { HStack(spacing: HandySpacing.s8) { BusySpinner(); Text(L("Reading prices…")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) } }
             if let scanNote { Text(L(scanNote)).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
@@ -272,15 +276,25 @@ private struct LabelPanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
+            CameraButton(took: { t in if case .photo(let img) = t { busy = true; result = nil; Task { await decode(img) } } }) {
+                Label(L("Take a photo"), systemImage: "camera").lineLimit(1).frame(maxWidth: .infinity)
+            }.primaryButton().accessibilityIdentifier("label-camera")
             HStack(spacing: HandySpacing.s8) {
-                CameraButton(took: { t in if case .photo(let img) = t { busy = true; result = nil; Task { await decode(img) } } }) {
-                    Label(L("Take a photo"), systemImage: "camera").frame(maxWidth: .infinity)
-                }.primaryButton().accessibilityIdentifier("label-camera")
                 PhotosPicker(selection: $photoItem, matching: .images) {
-                    Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity)
+                    Label(L("From Photos"), systemImage: "photo.on.rectangle").lineLimit(1).frame(maxWidth: .infinity)
                 }.secondaryButton()
+                PictureIn(title: "Pick a photo", id: "pricelabel", maxCount: 1, pickToo: false, cameraToo: false) { imgs in
+                    if let img = imgs.first { busy = true; result = nil; Task { await decode(img) } }
+                }
             }
             if busy { HStack(spacing: HandySpacing.s8) { BusySpinner(); Text(L("Reading the label…")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) } }
+            if result == nil && !busy {
+                ExampleCard(id: "pricelabel-example") {
+                    Text(L("On this label")).font(HandyFont.bodyStrong)
+                    ExampleRow(icon: "exclamationmark.triangle.fill", tint: Color(hex: 0xF59E0B), label: "High fructose corn syrup", value: L("added sugar"))
+                    ExampleRow(icon: "exclamationmark.triangle.fill", tint: Color(hex: 0xF59E0B), label: "Sodium 890 mg", value: L("39% of a day"))
+                }
+            }
 
             if let result {
                 if let note = result.servingNote {

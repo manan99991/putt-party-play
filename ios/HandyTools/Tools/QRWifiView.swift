@@ -46,7 +46,7 @@ struct QRWifiView: View {
                 "Make builds a code — a link, your Wi-Fi, a contact, or a batch.",
                 "Save or share the code you make.",
             ])
-            HStack(spacing: HandySpacing.s8) {
+            HandyFlow(spacing: HandySpacing.s8) {
                 HChip(text: "Scan", selected: tab == 0) { tab = 0 }
                 HChip(text: "Make", selected: tab == 1) { tab = 1 }
                 HChip(text: "Wi‑Fi card", selected: tab == 2) { tab = 2 }
@@ -66,12 +66,28 @@ struct QRWifiView: View {
     private var scanTab: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
             Button { showScanner = true } label: { Label(L("Open scanner"), systemImage: "qrcode.viewfinder").frame(maxWidth: .infinity) }
-                .primaryButton().disabled(!DataScannerViewController.isSupported)
+                .mainButton(scanned == nil).disabled(!DataScannerViewController.isSupported)
             SmartPhotoButton(kind: .code, picked: { if let i = $0.first { scanImage(i) } }) {
-                Label(L("Scan a code in a photo or screenshot"), systemImage: "photo").frame(maxWidth: .infinity)
+                Label(L("Scan a code in a photo or screenshot"), systemImage: "photo").lineLimit(1).minimumScaleFactor(0.75).frame(maxWidth: .infinity)
             }.secondaryButton()
+            // A code inside a PDF ticket or a picture someone emailed (13 Dec: every reading tool opens files too).
+            PictureIn(title: "Scan a code in a photo or screenshot", id: "qrwifi", maxCount: 1, pickToo: false, cameraToo: false) { imgs in
+                if let img = imgs.first { scanImage(img) }
+            }
             if let scanError { Text(scanError).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             if let s = scanned { resultCard(for: s) }
+            else {
+                ExampleCard(id: "qrwifi-example") {
+                    HStack(spacing: 10) {
+                        Image(systemName: "wifi").font(.system(size: 24, weight: .semibold)).foregroundStyle(HandyColor.accent)
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(L("Wi‑Fi network")).font(HandyFont.bodyStrong).lineLimit(1)
+                            Text("Cafe-Guest").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1)
+                        }
+                    }
+                    ExampleRow(icon: "key.fill", tint: HandyColor.accent, label: "Password copied — tap Join")
+                }
+            }
         }
     }
 

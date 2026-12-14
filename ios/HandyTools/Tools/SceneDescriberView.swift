@@ -55,9 +55,9 @@ struct SceneDescriberView: View {
                 HStack(spacing: HandySpacing.s8) {
                     Button { continuous.toggle(); if continuous { startContinuous() } else { stopContinuous() } } label: {
                         Label(L(continuous ? "Stop narrating" : "Narrate continuously"), systemImage: continuous ? "stop.fill" : "waveform.and.mic")
-                    }.compactButton()
+                    }.glassCompactButton()
                     Spacer()
-                    PhotosPicker(selection: $photoItem, matching: .images) { Image(systemName: "photo").frame(width: 36, height: 36) }.compactButton()
+                    PhotosPicker(selection: $photoItem, matching: .images) { Image(systemName: "photo").frame(width: 36, height: 36) }.glassCompactButton()
                 }.padding(HandySpacing.s12)
             }
 
@@ -70,9 +70,9 @@ struct SceneDescriberView: View {
                 VStack(alignment: .leading, spacing: HandySpacing.s8) {
                     Text(description).font(.system(size: 20, weight: .medium)).textSelection(.enabled)
                     HStack(spacing: HandySpacing.s8) {
-                        Button { speaker.say(description) } label: { Label(L("Repeat"), systemImage: "speaker.wave.2") }.compactButton()
-                        Button { readText() } label: { Label(L("Read the text"), systemImage: "text.viewfinder") }.compactButton()
-                        if speaker.speaking { Button { speaker.stop() } label: { Label(L("Stop"), systemImage: "stop.fill") }.compactButton() }
+                        Button { speaker.say(description) } label: { Label(L("Repeat"), systemImage: "speaker.wave.2") }.glassCompactButton()
+                        Button { readText() } label: { Label(L("Read the text"), systemImage: "text.viewfinder") }.glassCompactButton()
+                        if speaker.speaking { Button { speaker.stop() } label: { Label(L("Stop"), systemImage: "stop.fill") }.glassCompactButton() }
                         Spacer()
                     }
                 }.cardStyle()

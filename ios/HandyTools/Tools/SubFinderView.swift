@@ -49,25 +49,16 @@ struct SubFinderView: View {
     /// Before the first check: what the answer looks like, so the page shows its purpose on open (made-up figures,
     /// marked as an example).
     private var example: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(L("Example")).font(HandyFont.micro).foregroundStyle(HandyColor.accent)
+        ExampleCard(id: "subfinder-example") {
             VStack(spacing: 2) {
                 Text(L("You pay about")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 Text(SubFinder.money(527.76)).font(HandyFont.display).foregroundStyle(HandyColor.accent)
                 Text(L("a year for") + " 3 " + L("subscriptions")).font(HandyFont.bodyStrong)
             }.frame(maxWidth: .infinity)
             ForEach([("Video streaming", 15.49), ("Music", 11.99), ("Cloud storage", 9.99)], id: \.0) { name, m in
-                HStack {
-                    Text(L(name)).font(HandyFont.body)
-                    Spacer()
-                    Text(SubFinder.money(m * 12) + " " + L("a year")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
-                }
+                ExampleRow(label: name, value: SubFinder.money(m * 12) + " " + L("a year"))
             }
         }
-        .cardStyle()
-        .opacity(0.85)
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("subfinder-example")
     }
 
     private struct Saved: Codable { var subs: [SubFinder.Sub]; var at: Date }

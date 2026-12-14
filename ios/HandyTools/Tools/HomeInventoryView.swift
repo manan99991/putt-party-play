@@ -35,15 +35,24 @@ struct HomeInventoryView: View {
                     }.buttonStyle(.plain)
                 }
             }
+            // Ways in (kind A): the camera is the main way (lime); Photos and a file side by side under it.
+            Button { showCamera = true } label: { Label(L("Photograph"), systemImage: "camera.fill").lineLimit(1).frame(maxWidth: .infinity) }
+                .mainButton(pdfURL == nil).accessibilityIdentifier("inventory-camera")
             HStack(spacing: HandySpacing.s8) {
-                Button { showCamera = true } label: { Label(L("Photograph"), systemImage: "camera.fill").frame(maxWidth: .infinity) }
-                    .primaryButton().accessibilityIdentifier("inventory-camera")
-                PhotosPicker(selection: $picks, maxSelectionCount: 30, matching: .images) { Label(L("From Photos"), systemImage: "photo.on.rectangle").frame(maxWidth: .infinity) }.secondaryButton()
+                PhotosPicker(selection: $picks, maxSelectionCount: 30, matching: .images) { Label(L("From Photos"), systemImage: "photo.on.rectangle").lineLimit(1).frame(maxWidth: .infinity) }.secondaryButton()
+                PictureIn(title: "Photograph", id: "inventory", camera: .scene, maxCount: 30, allowPDF: false, pickToo: false, cameraToo: false) { add($0) }
             }
             if busy { HStack(spacing: 8) { BusySpinner(); Text(L("Naming what's in your photos…")).font(HandyFont.caption) } }
             let here = items.filter { $0.room == room }
             if here.isEmpty {
                 Text(L("Nothing in this room yet.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
+                if items.isEmpty && !busy {
+                    ExampleCard(id: "inventory-example") {
+                        ExampleRow(icon: "tv.fill", tint: HandyColor.accent, label: "65-inch TV", value: SubFinder.money(899))
+                        ExampleRow(icon: "sofa.fill", tint: HandyColor.accent, label: "Sofa", value: SubFinder.money(1200))
+                        ExampleRow(icon: "laptopcomputer", tint: HandyColor.accent, label: "Laptop", value: SubFinder.money(1099))
+                    }
+                }
             } else {
                 ForEach(here) { i in
                     Button { editing = i } label: {

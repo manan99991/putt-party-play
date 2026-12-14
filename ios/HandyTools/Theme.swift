@@ -332,9 +332,14 @@ struct HandyTextButtonStyle: ButtonStyle {
     }
 }
 
-/** Compact primary used inside cards (40pt). */
+/** Compact button used inside cards (40pt). Aurora (the page-kind designs, 13 Dec): a page has exactly one lime action, so
+    the small in-card buttons are outlined glass pills; the Pro themes keep their accent pill. */
 struct HandyCompactButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
+    @ViewBuilder func makeBody(configuration: Configuration) -> some View {
+        if Look.aurora { GlassCompactButtonStyle().makeBody(configuration: configuration).fixedSize(horizontal: true, vertical: false) }
+        else { accent(configuration) }
+    }
+    private func accent(_ configuration: Configuration) -> some View {
         configuration.label
             .font(.system(size: 14, weight: .semibold))
             .foregroundStyle(HandyColor.onAccent)

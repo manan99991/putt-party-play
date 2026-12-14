@@ -32,7 +32,7 @@ struct DataGrabView: View {
                 SmartPhotoButton(kind: findKind, picked: { if let i = $0.first { usePhoto(i) } }) { Label(L("Choose a photo or screenshot"), systemImage: "photo.on.rectangle.angled").frame(maxWidth: .infinity) }.secondaryButton()
                 PictureIn(title: "Choose a photo or screenshot", id: "datagrab", maxCount: 1, pickToo: false, cameraToo: false) { if let i = $0.first { usePhoto(i) } }
                 PasteTextButton(wide: true) { text = $0; run() }
-                if busy { ToolProgressBar(label: "Reading…") }
+                if busy { ToolProgressBar(label: "Reading…") } else { example }
             } else {
                 HandyFlow(spacing: HandySpacing.s8) {
                     ForEach([DataGrab.Kind.receipt, .card, .event, .table], id: \.rawValue) { k in HChip(text: k.rawValue, selected: kind == k) { kind = k; run(detect: false) } }
@@ -61,6 +61,16 @@ struct DataGrabView: View {
         .onChange(of: photoItem) { _, item in
             guard let item else { return }
             Task { if let d = await item.loadData(), let img = UIImage(data: d) { await MainActor.run { usePhoto(img) } } }
+        }
+    }
+
+    /// Before the first photo: what comes out (a made-up receipt as rows, marked as an example).
+    private var example: some View {
+        ExampleCard(id: "datagrab-example") {
+            Label(L("Receipt"), systemImage: "receipt").font(HandyFont.bodyStrong)
+            ExampleRow(label: "Coffee beans", value: "$14.99")
+            ExampleRow(label: "Oat milk", value: "$4.29")
+            ExampleRow(label: "Total", value: "$19.28")
         }
     }
 

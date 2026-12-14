@@ -1,5 +1,6 @@
 import SwiftUI
 import PhotosUI
+import UniformTypeIdentifiers
 
 /// Sorted — snap any letter and know what to do. Point the camera at a bill, appointment card, form
 /// or notice; get what it is, what you owe, and the date that matters, then add it to your calendar
@@ -18,6 +19,7 @@ struct SortedView: View {
     @State private var draft: SortedLetters.Item?          // what was read, editable before it's kept
     @State private var acts = SortedLetters.Actions()
     @State private var showScanner = false
+    @State private var showFiles = false
     @State private var notifOff = false
     @State private var savedNote: String?
     @State private var testNote: String?
@@ -42,6 +44,14 @@ struct SortedView: View {
             }
             if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             if let parsed, draft != nil { resultCard(parsed) }
+            if !hasText && parsed == nil && letters.items.isEmpty && !busy {
+                ExampleCard(id: "sorted-example") {
+                    Text(L("Bill").uppercased()).font(HandyFont.micro).foregroundStyle(HandyColor.accent)
+                    Text(L("Water bill")).font(HandyFont.cardTitle).lineLimit(1)
+                    ExampleRow(icon: "dollarsign.circle.fill", tint: HandyColor.accent, label: "Amount", value: "$62.40")
+                    ExampleRow(icon: "calendar", tint: HandyColor.accent, label: "Due", value: "Jan 15")
+                }
+            }
             if !letters.items.isEmpty { lettersList }
             if !letters.items.isEmpty { PaperworkExportCard(receipts: receiptStore) }
 
@@ -82,11 +92,30 @@ struct SortedView: View {
                 .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
                 .overlay(alignment: .topLeading) { if text.isEmpty { Text(L("Snap or paste the document…")).foregroundStyle(HandyColor.textSecondary).padding(HandySpacing.s12).allowsHitTesting(false) } }
+            // Before there's anything to read, scanning is the one main way in (lime); once there's text, "Make sense of
+            // it" is, and Scan steps back into the row.
+            if !hasText {
+                Button { showScanner = true } label: { Label(L("Scan pages"), systemImage: "doc.viewfinder").lineLimit(1).frame(maxWidth: .infinity) }.primaryButton()
+            }
             HandyFlow(spacing: HandySpacing.s8) {
-                Button { showScanner = true } label: { Label(L("Scan pages"), systemImage: "doc.viewfinder") }.compactButton()
+                if hasText { Button { showScanner = true } label: { Label(L("Scan pages"), systemImage: "doc.viewfinder") }.compactButton() }
                 SmartPhotoButton(kind: .document, picked: { if let i = $0.first { readPhoto(i) } }) { Label(L("Photo"), systemImage: "photo") }.compactButton()
+                // A bill or letter that came as a PDF or picture (13 Dec: every reading tool opens files too).
+                Button { showFiles = true } label: { Label(L("Open a file"), systemImage: "folder.fill") }.compactButton()
+                    .accessibilityIdentifier("sorted-files")
                 PasteTextButton { text = $0; parsed = nil }
                 if hasText { Button(L("Clear")) { text = ""; parsed = nil; draft = nil; errorText = nil } .textButton() }
+            }
+        }
+        .fileImporter(isPresented: $showFiles, allowedContentTypes: [.image, .pdf], allowsMultipleSelection: true) { result in
+            guard case .success(let urls) = result, !urls.isEmpty else { return }
+            busy = true; parsed = nil; draft = nil
+            Task.detached(priority: .userInitiated) {
+                let pages = PictureIn.images(from: urls, cap: 12)
+                var all: [String] = []
+                for p in pages { all.append(await AIEngine.recognizeText(p)) }
+                let joined = all.joined(separator: "\n\n")
+                await MainActor.run { busy = false; text = joined; if hasText { run() } }
             }
         }
     }

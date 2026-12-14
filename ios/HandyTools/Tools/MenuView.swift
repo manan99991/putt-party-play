@@ -32,10 +32,11 @@ struct MenuView: View {
                  working: reading || translating || picking) {
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
                 dietChips
-                if items.isEmpty { pickCard } else { results }
+                if items.isEmpty {
+                    pickCard
+                    if !reading { example }
+                } else { results }
             }
-            .padding(.horizontal, HandySpacing.gutter)
-            .padding(.vertical, HandySpacing.s12)
         }
         .onChange(of: pick) { _, item in load(item) }
         .handoffPhotos("menu") { imgs in if !imgs.isEmpty { read(pages: imgs) } }   // several pages of one menu are read as one
@@ -86,8 +87,7 @@ struct MenuView: View {
     }
 
     private var pickCard: some View {
-        VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "menucard").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+        VStack(spacing: HandySpacing.s12) {
             Text(L("Take or choose a photo of the menu. Hold it flat and fill the frame."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             // "Take or choose": both, right here (10 Dec — only Choose was offered).
@@ -104,6 +104,23 @@ struct MenuView: View {
         }
         .cardStyle(padding: HandySpacing.s16)
         .frame(maxWidth: .infinity)
+    }
+
+    /// Before the first menu: what comes back (made-up dishes, marked as an example).
+    private var example: some View {
+        ExampleCard(id: "menu-example") {
+            ForEach([("Pad Thai", "shrimp, peanuts", "$12.50", true), ("Green curry", "chicken, coconut, spicy", "$13.00", true), ("Tom yum", "shrimp, spicy", "$9.00", false)], id: \.0) { name, what, price, fits in
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Image(systemName: fits ? "checkmark.circle.fill" : "xmark.circle.fill").foregroundStyle(fits ? HandyColor.success : HandyColor.danger)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(L(name)).font(HandyFont.bodyStrong).lineLimit(1)
+                        Text(L(what)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1)
+                    }
+                    Spacer(minLength: 6)
+                    Text(price).font(HandyFont.bodyStrong).monospacedDigit()
+                }
+            }
+        }
     }
 
     private var shown: [MenuReader.Item] {
