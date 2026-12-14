@@ -98,8 +98,11 @@ struct AudioMixView: View {
             HStack(spacing: HandySpacing.s8) {
                 Button { showFiles = true } label: {
                     Label(clips.isEmpty ? L("From Files") : L("Add from Files"), systemImage: "folder").frame(maxWidth: .infinity)
-                }.secondaryButton()
+                }.mainButton(clips.count < 2)
                 FromVideosButton(title: clips.isEmpty ? "From my videos" : "Add videos", multiple: true) { add($0) }
+            }
+            if clips.isEmpty {
+                AudioExampleCard(id: "audiomix-example", name: "3 clips · 4:20", rows: [(icon: "link", title: "Joined into one", value: ""), (icon: "hare.fill", title: "Speed", value: "1.25×"), (icon: "ear", title: "Voice stays clear", value: "")])
             }
             if clips.count >= 2 {
                 outputChoice
