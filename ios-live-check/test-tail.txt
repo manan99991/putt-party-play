@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.ChainRunnerTests testSummarizeBlockRuns]' passed (0.014 seconds).
-Test Case '-[HandyToolsTests.ChainRunnerTests testTemplatesAreValidAndCodable]' started.
-Test Case '-[HandyToolsTests.ChainRunnerTests testTemplatesAreValidAndCodable]' passed (0.006 seconds).
-Test Suite 'ChainRunnerTests' passed at 2026-12-13 23:50:36.864.
-	 Executed 8 tests, with 0 failures (0 unexpected) in 6.678 (6.683) seconds
-Test Suite 'ChainTemplateTests' started at 2026-12-13 23:50:36.864.
-Test Case '-[HandyToolsTests.ChainTemplateTests testCardAndTaskBlocks]' started.
-Test Case '-[HandyToolsTests.ChainTemplateTests testCardAndTaskBlocks]' passed (0.009 seconds).
-Test Case '-[HandyToolsTests.ChainTemplateTests testShareRoundTripAndRejectsJunk]' started.
-Test Case '-[HandyToolsTests.ChainTemplateTests testShareRoundTripAndRejectsJunk]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.ChainTemplateTests testTwentyEightTemplatesAllValidAndUnique]' started.
-Test Case '-[HandyToolsTests.ChainTemplateTests testTwentyEightTemplatesAllValidAndUnique]' passed (0.001 seconds).
-Test Suite 'ChainTemplateTests' passed at 2026-12-13 23:50:36.877.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.011 (0.013) seconds
-Test Suite 'ClaimPackTests' started at 2026-12-13 23:50:36.877.
-Test Case '-[HandyToolsTests.ClaimPackTests testClaimPackHasTheDetailsTheReceiptAndTheProblem]' started.
-Test Case '-[HandyToolsTests.ClaimPackTests testClaimPackHasTheDetailsTheReceiptAndTheProblem]' passed (0.045 seconds).
-Test Suite 'ClaimPackTests' passed at 2026-12-13 23:50:36.923.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.045 (0.046) seconds
-Test Suite 'CleanerDuplicatesTests' started at 2026-12-13 23:50:36.923.
-Test Case '-[HandyToolsTests.CleanerDuplicatesTests testGroupsAreOneItemAndItsTwinsNotChains]' started.
-Test Case '-[HandyToolsTests.CleanerDuplicatesTests testGroupsAreOneItemAndItsTwinsNotChains]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.CleanerDuplicatesTests testOnlyClipsTheSameLengthAreCompared]' started.
-Test Case '-[HandyToolsTests.CleanerDuplicatesTests testOnlyClipsTheSameLengthAreCompared]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.CleanerDuplicatesTests testOnlyTheSamePictureCountsAsACopy]' started.
-Test Case '-[HandyToolsTests.CleanerDuplicatesTests testOnlyTheSamePictureCountsAsACopy]' passed (0.033 seconds).
-Test Case '-[HandyToolsTests.CleanerDuplicatesTests testTheSavedIndexOnlyTrustsAnUneditedPhoto]' started.
-Test Case '-[HandyToolsTests.CleanerDuplicatesTests testTheSavedIndexOnlyTrustsAnUneditedPhoto]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.CleanerDuplicatesTests testTwinHashesAreFoundAnywhereAndNothingElse]' started.
-Test Case '-[HandyToolsTests.CleanerDuplicatesTests testTwinHashesAreFoundAnywhereAndNothingElse]' passed (0.092 seconds).
-Test Case '-[HandyToolsTests.CleanerDuplicatesTests testTwoCopiesOfAnOlderClipBehind500NewerPhotosAreFound]' started.
-2026-12-13 23:50:37.068449+0000 HandyTools[24662:133845] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 23:50:37.070700+0000 HandyTools[24662:133845] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-13 23:50:41.335913+0000 HandyTools[24662:138959] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 23:50:41.535135+0000 HandyTools[24662:132225] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 23:50:42.409754+0000 HandyTools[24662:85882] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 23:50:43.728366+0000 HandyTools[24662:85882] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 23:50:43.811085+0000 HandyTools[24662:85882] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 23:50:43.866686+0000 HandyTools[24662:85882] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-13 23:50:44.346538+0000 HandyTools[24662:127222] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.SocialPostTests testEveryDestinationIsSetUpRight]' started.
+Test Case '-[HandyToolsTests.SocialPostTests testEveryDestinationIsSetUpRight]' passed (0.015 seconds).
+Test Case '-[HandyToolsTests.SocialPostTests testTallLayoutKeepsTheWholePicture]' started.
+Test Case '-[HandyToolsTests.SocialPostTests testTallLayoutKeepsTheWholePicture]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.SocialPostTests testTheChosenAppsAreCleanAndNeverEmpty]' started.
+Test Case '-[HandyToolsTests.SocialPostTests testTheChosenAppsAreCleanAndNeverEmpty]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.SocialPostTests testThePlanFitsThePlatform]' started.
+Test Case '-[HandyToolsTests.SocialPostTests testThePlanFitsThePlatform]' passed (0.001 seconds).
+Test Suite 'SocialPostTests' passed at 2026-12-14 00:00:48.549.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 5.650 (5.672) seconds
+Test Suite 'SortedTwoRemindersTests' started at 2026-12-14 00:00:48.549.
+Test Case '-[HandyToolsTests.SortedTwoRemindersTests testMonthsAddUpWhatsDue]' started.
+Test Case '-[HandyToolsTests.SortedTwoRemindersTests testMonthsAddUpWhatsDue]' passed (0.013 seconds).
+Test Case '-[HandyToolsTests.SortedTwoRemindersTests testThreeDaysBeforeAndAgainOnTheDay]' started.
+Test Case '-[HandyToolsTests.SortedTwoRemindersTests testThreeDaysBeforeAndAgainOnTheDay]' passed (0.003 seconds).
+Test Suite 'SortedTwoRemindersTests' passed at 2026-12-14 00:00:48.567.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.016 (0.017) seconds
+Test Suite 'StampAndNameTests' started at 2026-12-14 00:00:48.567.
+Test Case '-[HandyToolsTests.StampAndNameTests testDateOnlyStampChangesThePageAndKeepsItsSize]' started.
+2026-12-14 00:00:48.783948+0000 HandyTools[24662:171255] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 00:00:49.460158+0000 HandyTools[24662:185695] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.StampAndNameTests testDateOnlyStampChangesThePageAndKeepsItsSize]' passed (1.670 seconds).
+Test Case '-[HandyToolsTests.StampAndNameTests testFileNames]' started.
+Test Case '-[HandyToolsTests.StampAndNameTests testFileNames]' passed (0.011 seconds).
+Test Case '-[HandyToolsTests.StampAndNameTests testPlanRoundTripsAndStandardIsSignaturePlusDate]' started.
+Test Case '-[HandyToolsTests.StampAndNameTests testPlanRoundTripsAndStandardIsSignaturePlusDate]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.StampAndNameTests testPlanSkipsRubbishClampsToThePageAndCountsAMarkOnce]' started.
+Test Case '-[HandyToolsTests.StampAndNameTests testPlanSkipsRubbishClampsToThePageAndCountsAMarkOnce]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.StampAndNameTests testSignAndSendStarterIsWiredForPaperwork]' started.
+Test Case '-[HandyToolsTests.StampAndNameTests testSignAndSendStarterIsWiredForPaperwork]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.StampAndNameTests testStampWithNothingTurnedOnSaysSo]' started.
+Test Case '-[HandyToolsTests.StampAndNameTests testStampWithNothingTurnedOnSaysSo]' passed (0.015 seconds).
+Test Case '-[HandyToolsTests.StampAndNameTests testTurningMarksOnAndOffAndMoving]' started.
+Test Case '-[HandyToolsTests.StampAndNameTests testTurningMarksOnAndOffAndMoving]' passed (0.001 seconds).
+Test Suite 'StampAndNameTests' passed at 2026-12-14 00:00:50.279.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 1.706 (1.713) seconds
+Test Suite 'StickerMotionTests' started at 2026-12-14 00:00:50.280.
+Test Case '-[HandyToolsTests.StickerMotionTests testEveryMoveLoopsWithNoSeam]' started.
+Test Case '-[HandyToolsTests.StickerMotionTests testEveryMoveLoopsWithNoSeam]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.StickerMotionTests testEveryMoveMovesStaysInsideAndKeepsCornersClear]' started.
