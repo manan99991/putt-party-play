@@ -1,40 +1,40 @@
-    t =   509.64s     Find the Target Application 'com.tenzy.toolkit'
-    t =   509.71s     Check for interrupting elements affecting "Tenzy" Application
-    t =   509.75s     Synthesize event
-    t =   510.20s     Wait for com.tenzy.toolkit to idle
-    t =   511.68s Find the Window (First Match)
-    t =   511.71s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
-    t =   511.77s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
-    t =   511.82s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
-    t =   511.85s Checking existence of `Button (Element at index 0)`
-    t =   511.87s Find the Button (Element at index 0)
-    t =   511.92s Swipe up Target Application 'com.tenzy.toolkit'
-    t =   511.92s     Wait for com.tenzy.toolkit to idle
-    t =   511.93s     Find the Target Application 'com.tenzy.toolkit'
-    t =   511.97s     Check for interrupting elements affecting "Tenzy" Application
-    t =   512.02s     Synthesize event
-    t =   512.45s     Wait for com.tenzy.toolkit to idle
-    t =   513.95s Find the Window (First Match)
-    t =   513.97s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
-    t =   514.05s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
-    t =   514.11s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
-    t =   514.16s Checking existence of `Button (Element at index 0)`
-    t =   514.24s Find the Button (Element at index 0)
-    t =   514.31s Get all elements bound by index for: Elements matching predicate '(label CONTAINS[c] "share" AND (NOT label CONTAINS[c] "shareable")) OR identifier CONTAINS[c] "share" OR label CONTAINS[c] "CSV" OR label CONTAINS[c] "Numbers" OR label CONTAINS[c] "Excel" OR label CONTAINS[c] "Export" OR label BEGINSWITH[c] "Send" OR identifier CONTAINS[c] "csv" OR identifier CONTAINS[c] "xlsx"'
-    t =   514.38s Swipe down Target Application 'com.tenzy.toolkit'
-    t =   514.38s     Wait for com.tenzy.toolkit to idle
-    t =   514.38s     Find the Target Application 'com.tenzy.toolkit'
-    t =   514.42s     Check for interrupting elements affecting "Tenzy" Application
-    t =   514.48s     Synthesize event
-    t =   514.92s     Wait for com.tenzy.toolkit to idle
-    t =   515.42s Swipe down Target Application 'com.tenzy.toolkit'
-    t =   515.42s     Wait for com.tenzy.toolkit to idle
-    t =   515.43s     Find the Target Application 'com.tenzy.toolkit'
-    t =   515.51s     Check for interrupting elements affecting "Tenzy" Application
-    t =   515.57s     Synthesize event
-    t =   516.00s     Wait for com.tenzy.toolkit to idle
-    t =   516.50s Swipe down Target Application 'com.tenzy.toolkit'
-    t =   516.50s     Wait for com.tenzy.toolkit to idle
-    t =   516.50s     Find the Target Application 'com.tenzy.toolkit'
-    t =   516.56s     Check for interrupting elements affecting "Tenzy" Application
-    t =   516.64s     Synthesize event
+    t =  1104.04s Get all elements bound by index for: Elements matching predicate 'label == "Done" AND value BEGINSWITH "taps"'
+    t =  1104.09s Get all elements bound by index for: Elements matching predicate 'label == "Done" OR identifier == "Done"'
+    t =  1104.13s Get all elements bound by index for: Elements matching predicate 'label == "Close" OR identifier == "Close"'
+    t =  1104.18s Checking existence of `Button (Element at index 0)`
+    t =  1104.24s Find the Button (Element at index 0)
+    t =  1104.31s Find the "page-back" Button
+    t =  1104.37s Checking existence of `"ActivityListView" Other`
+    t =  1104.43s Checking existence of `"ActivityListView" Other`
+    t =  1104.49s Checking existence of `"ActivityListView" Other`
+    t =  1104.56s Tap "page-back" Button[0.50, 0.50]
+    t =  1104.56s     Wait for com.tenzy.toolkit to idle
+    t =  1104.56s     Find the "page-back" Button
+    t =  1104.61s     Check for interrupting elements affecting "page-back" Button
+    t =  1104.66s     Synthesize event
+    t =  1104.66s         Find the "page-back" Button
+    t =  1104.72s         Find the "page-back" Button
+    t =  1104.77s         Find the "page-back" Button
+    t =  1105.11s     Wait for com.tenzy.toolkit to idle
+    t =  1106.68s Checking existence of `"Leave" Button`
+    t =  1106.76s Checking existence of `"Leave" Button`
+    t =  1106.81s Checking existence of `"Discard" Button`
+    t =  1106.88s Checking existence of `"Discard" Button`
+    t =  1106.96s Checking existence of `"Close" Button`
+    t =  1107.01s Checking existence of `"Close" Button`
+    t =  1107.05s Checking existence of `"Don't Save" Button`
+    t =  1107.11s Checking existence of `"Don't Save" Button`
+    t =  1107.16s Waiting 10.0s for "page-back" Button to not exist
+    t =  1108.17s     Checking `Expect predicate `existsNoRetry == 0` for object "page-back" Button`
+    t =  1108.17s         Checking existence of `"page-back" Button`
+    t =  1108.21s Waiting 10.0s for Any (First Match) to exist
+    t =  1109.24s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =  1109.24s         Checking existence of `Any (First Match)`
+RESULTPAGE pdfpages: ok — 0 share button(s), 65s
+    t =  1109.28s Terminate com.tenzy.toolkit:70148
+    t =  1110.31s Open com.tenzy.toolkit
+    t =  1110.31s     Launch com.tenzy.toolkit
+2026-12-14 08:51:00.339 xcodebuild[3178:16027] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 08:51:00.339 xcodebuild[3178:16027] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =  1111.53s         Setting up automation session
+    t =  1119.38s         Wait for com.tenzy.toolkit to idle
