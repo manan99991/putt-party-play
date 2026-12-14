@@ -1,0 +1,1 @@
+SLOW| main thread busy at 12:29:46 (sample 2): 100% busy in: implicit closure #2 in implicit closure #1 in variable initialization expression of TenzyApp._theme | ThemeManager.shared.unsafeMutableAddressor | one-time initialization function for shared | ThemeManager.__allocating_init()
