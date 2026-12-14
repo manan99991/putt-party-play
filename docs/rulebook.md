@@ -136,6 +136,11 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
 - Every way a file comes in (Home tiles, Open in…, the share sheet, drop, paste, the "Open a File in Tenzy" Shortcuts action, a ZIP's
   contents) lands on the one file page (`FileLanding` → GuideView): Open first, then the tools for that kind. Never a line on Home saying a
   file couldn't be opened. Unknown kinds get Open, Open with another app and "Ask us to support this file type".
+- Old video on Android (14 Dec): FFmpeg 7.1, LGPL 2.1 only, built in CI by `android/native/build-ffmpeg.sh` as separate shared
+  libraries (decoders, demuxers, parsers, the deinterlacer; no encoders, muxers, network or GPL/non-free parts: the script
+  fails the build if GPL creeps in). Never add `--enable-gpl`/`--enable-nonfree`, never link it statically, and keep the
+  Privacy screen's Open-source credits (source link + licence text) in step with the version. arm64-v8a + armeabi-v7a
+  ship (~4.2 MB / ~3.2 MB); x86_64 is debug-only for the emulator. Conversion is on the phone; nothing new collected.
 - Android home-screen shortcuts for tools use the launcher's own pin prompt (`ShortcutManagerCompat.requestPinShortcut`): no permission, the
   person confirms each one. The iPhone My Tools widget reads only tool names from the app group.
 - Build your own, the "Just for fun" steps (sticker, emoji over faces, meme text, emoji mosaic, boomerang GIF, speed change, photos as a GIF): all
