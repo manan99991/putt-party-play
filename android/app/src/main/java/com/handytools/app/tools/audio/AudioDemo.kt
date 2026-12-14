@@ -139,3 +139,39 @@ fun AudioSelfTest() {
         lines.forEach { androidx.compose.material3.Text(it, color = androidx.compose.ui.graphics.Color.White, fontSize = 13.sp) }
     }
 }
+
+/** Debug-only: a tool's finished page (its result card) with a real result made from the sample, for the CI screenshot. */
+@Composable
+fun AudioDoneDemo(tool: String) {
+    val ctx = LocalContext.current
+    var ready by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        val r = withContext(Dispatchers.Default) {
+            val src = AudioDemo.sample(ctx).first
+            when (tool) {
+                "meetingnotes" -> {
+                    val text = "Okay. Hi everyone. The main thing today is the kitchen installation for the Harris project. " +
+                        "The cabinets arrived on Tuesday but two of the doors are scratched, so the supplier needs to replace them. " +
+                        "Sam will call the supplier about the scratched doors by Friday. We agreed to push the countertop install to next week. " +
+                        "Priya, can you send the updated schedule to the client? I'll update the budget sheet with the new countertop price tomorrow. Thanks everyone, bye."
+                    val d = MeetingDigest.builtIn(text); val (sub, body) = MeetingDigest.email(d, MeetingDigest.people(d), "our meeting")
+                    AudioJobs.Result(emptyList(), "text/plain", d.headline, extra = MeetingOut("Team call", text, d, sub, body))
+                }
+                "ringtone" -> {
+                    val o = AudioCore.outFile(ctx, "Voice memo", "m4a")
+                    AudioCore.render(ctx, listOf(AudioCore.Piece(src, 2.0, 12.0)), o, AudioMath.Format.M4A, shaper = EditShaper(10.0, 0.6, 2.0))
+                    AudioJobs.Result(listOf(o), "audio/mp4", "Ringtone ready — play it, then add it to your phone.", listOf("0:02 – 0:12", "Ringtone"), extra = Tones.Kind.RINGTONE)
+                }
+                else -> {
+                    val o = AudioCore.outFile(ctx, "Voice memo", "m4a")
+                    AudioCore.render(ctx, listOf(AudioCore.Piece(src)), o, AudioMath.Format.M4A)
+                    AudioJobs.Result(listOf(o), "audio/mp4", "Converted — play it below, then save or share.", listOf("702 KB → " + AudioMath.size(o.length())))
+                }
+            }
+        }
+        AudioJobs.state(tool).result = r
+        ready = true
+    }
+    if (!ready) return
+    when (tool) { "meetingnotes" -> MeetingNotesScreen(); "ringtone" -> RingtoneScreen(); else -> AudioConvertScreen() }
+}
