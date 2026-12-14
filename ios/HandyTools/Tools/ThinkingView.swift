@@ -122,6 +122,7 @@ struct ThinkingToolView: View {
     @State private var errorText: String?
     @State private var level = "adult"
     @State private var tone = "warmer"
+    @StateObject private var speech = SpeechStream()
     @FocusState private var focused: Bool
 
     private var trimmed: String { input.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -132,10 +133,12 @@ struct ThinkingToolView: View {
             ToolPage(title: tool.title, subtitle: tool.blurb, working: working) {
                 VStack(spacing: HandySpacing.s8) {
                     TextEditor(text: $input).focused($focused)
-                        .frame(minHeight: 120).padding(HandySpacing.s8).scrollContentBackground(.hidden)
-                        .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
-                        .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(focused ? HandyColor.accent : HandyColor.border, lineWidth: 1))
+                        .frame(minHeight: 120).padding(HandySpacing.s8).padding(.bottom, 40).scrollContentBackground(.hidden)
+                        .glassBox(active: focused || speech.running)
+                        // Kind F: the mic sits inside the box — say it instead of typing.
+                        .overlay(alignment: .bottomTrailing) { MicInBox(listening: speech.running, id: "thinking-mic") { speech.running ? speech.stop() : speech.start() } }
                         .overlay(alignment: .topLeading) { if input.isEmpty { Text(tool.placeholder).foregroundStyle(HandyColor.textSecondary).padding(HandySpacing.s12).allowsHitTesting(false) } }
+                    if let e = speech.errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
                     HStack {
                         PasteTextButton { input = $0 }
                         if !input.isEmpty { Button(L("Clear")) { input = ""; reset() }.textButton() }
@@ -165,7 +168,7 @@ struct ThinkingToolView: View {
                     if tool.usesModel && overQuota { LimitReachedBanner(message: "You've used today's \(Limits.freeAiPerDay) free AI actions.") }
                     Button { run() } label: {
                         HStack { if working { BusySpinner().tint(.white) }; Label(L(working ? "Thinking…" : "Think it through"), systemImage: "sparkles") }.frame(maxWidth: .infinity)
-                    }.primaryButton().disabled(working || trimmed.isEmpty || (tool.usesModel && overQuota))
+                    }.mainButton(tasks.isEmpty && output.isEmpty).disabled(working || trimmed.isEmpty || (tool.usesModel && overQuota))
                 }
                 if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
 
@@ -175,6 +178,8 @@ struct ThinkingToolView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { dismiss() } } }
             .onAppear { if Launch.sample, input.isEmpty { input = tool.sample } }
+            .onChange(of: speech.transcript) { _, t in if speech.running, !t.isEmpty { input = t } }
+            .onDisappear { speech.stop() }
         }
     }
 

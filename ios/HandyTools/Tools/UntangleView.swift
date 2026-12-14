@@ -44,9 +44,8 @@ struct UntangleView: View {
             VStack(alignment: .leading, spacing: HandySpacing.s12) {
                 inputCard
                 if let p = plan { planView(p) }
+                else if input.isEmpty && !reading { example }
             }
-            .padding(.horizontal, HandySpacing.gutter)
-            .padding(.vertical, HandySpacing.s12)
         }
     }
 
@@ -84,9 +83,10 @@ struct UntangleView: View {
     private var inputCard: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             TextEditor(text: $input).focused($focused)
-                .frame(minHeight: plan == nil ? 130 : 70).padding(HandySpacing.s8).scrollContentBackground(.hidden)
-                .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(focused || speech.running ? HandyColor.accent : HandyColor.border, lineWidth: 1))
+                .frame(minHeight: plan == nil ? 130 : 70).padding(HandySpacing.s8).padding(.bottom, 40).scrollContentBackground(.hidden)
+                .glassBox(active: focused || speech.running)
+                // Kind F: the mic sits inside the box — say it instead of typing.
+                .overlay(alignment: .bottomTrailing) { MicInBox(listening: speech.running, id: "untangle-mic") { speech.running ? speech.stop() : speech.start() } }
                 .overlay(alignment: .topLeading) {
                     if input.isEmpty {
                         Text(L("Everything you need to do today, and how you feel — e.g. \"Shower, groceries, office work, not feeling well\""))
@@ -94,9 +94,6 @@ struct UntangleView: View {
                     }
                 }
             HandyFlow(spacing: HandySpacing.s8) {
-                    Button { speech.running ? speech.stop() : speech.start() } label: {
-                        Label(speech.running ? L("Stop") : L("Talk"), systemImage: speech.running ? "stop.circle.fill" : "mic.fill")
-                    }.compactButton()
                     PhotosPicker(selection: $shot, matching: .images) { Label(L("Screenshot"), systemImage: "text.viewfinder") }.compactButton()
                     PasteTextButton { input = $0 }
                     // Always laid out (hidden while empty) so the first letter typed doesn't push Make my plan down
@@ -109,7 +106,17 @@ struct UntangleView: View {
             if let e = errorText ?? speech.errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             Button { speech.stop(); focused = false; build() } label: {
                 Label(plan == nil ? L("Make my plan") : L("Re-plan"), systemImage: "sparkles").frame(maxWidth: .infinity)
-            }.primaryButton().disabled(trimmed.isEmpty)
+            }.mainButton(plan == nil).disabled(trimmed.isEmpty)
+        }
+    }
+
+    /// Before the first plan: what one looks like (made up, marked as an example).
+    private var example: some View {
+        ExampleCard(id: "untangle-example") {
+            Text(L("Done by") + " 4:30 PM").font(.system(size: 20, weight: .bold)).lineLimit(1)
+            ExampleRow(icon: "1.circle.fill", tint: HandyColor.accent, label: "Shower", value: "9:00")
+            ExampleRow(icon: "2.circle.fill", tint: HandyColor.accent, label: "Office work, with a break", value: "9:30")
+            ExampleRow(icon: "3.circle.fill", tint: HandyColor.accent, label: "Groceries", value: "3:45")
         }
     }
 

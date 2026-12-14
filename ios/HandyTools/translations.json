@@ -78528,5 +78528,95 @@
   "ja": "エビ、辛口",
   "pt": "camarão, picante",
   "zh": "虾、辣"
+ },
+ "the Wi-Fi password I saved": {
+  "de": "das WLAN-Passwort, das ich gespeichert habe",
+  "es": "la contraseña del wifi que guardé",
+  "fr": "le mot de passe wifi que j'ai gardé",
+  "hi": "वह Wi-Fi पासवर्ड जो मैंने सेव किया था",
+  "it": "la password del Wi-Fi che ho salvato",
+  "ja": "保存したWi-Fiのパスワード",
+  "pt": "a senha do Wi-Fi que guardei",
+  "zh": "我存的 Wi-Fi 密码"
+ },
+ "The meeting is tomorrow at 3.": {
+  "de": "Das Meeting ist morgen um 3.",
+  "es": "La reunión es mañana a las 3.",
+  "fr": "La réunion est demain à 15 h.",
+  "hi": "मीटिंग कल 3 बजे है।",
+  "it": "La riunione è domani alle 3.",
+  "ja": "会議は明日の3時です。",
+  "pt": "A reunião é amanhã às 3.",
+  "zh": "会议在明天3点。"
+ },
+ "Should I take the new job?": {
+  "de": "Soll ich den neuen Job annehmen?",
+  "es": "¿Acepto el nuevo trabajo?",
+  "fr": "Dois-je accepter le nouveau poste ?",
+  "hi": "क्या मुझे नई नौकरी लेनी चाहिए?",
+  "it": "Dovrei accettare il nuovo lavoro?",
+  "ja": "新しい仕事を受けるべき？",
+  "pt": "Devo aceitar o novo emprego?",
+  "zh": "我该接受新工作吗？"
+ },
+ "Best pick: take it, after one talk with your boss": {
+  "de": "Beste Wahl: annehmen, nach einem Gespräch mit deiner Chefin",
+  "es": "Mejor opción: acéptalo, tras hablar con tu jefe",
+  "fr": "Meilleur choix : accepter, après en avoir parlé à votre chef",
+  "hi": "सबसे अच्छा: बॉस से एक बात करके इसे ले लें",
+  "it": "Scelta migliore: accettalo, dopo un colloquio con il capo",
+  "ja": "おすすめ：上司と一度話してから受ける",
+  "pt": "Melhor escolha: aceite, depois de falar com o chefe",
+  "zh": "最佳选择：和老板谈一次后接受"
+ },
+ "From a screenshot, Aug 3": {
+  "de": "Aus einem Screenshot, 3. Aug.",
+  "es": "De una captura, 3 ago",
+  "fr": "D'une capture d'écran, 3 août",
+  "hi": "एक स्क्रीनशॉट से, 3 अगस्त",
+  "it": "Da uno screenshot, 3 ago",
+  "ja": "8月3日のスクリーンショットから",
+  "pt": "De uma captura, 3 ago",
+  "zh": "来自8月3日的截图"
+ },
+ "20% more pay, shorter commute": {
+  "de": "20 % mehr Gehalt, kürzerer Arbeitsweg",
+  "es": "20 % más de sueldo, trayecto más corto",
+  "fr": "20 % de salaire en plus, trajet plus court",
+  "hi": "20% ज़्यादा वेतन, छोटा सफ़र",
+  "it": "20% di stipendio in più, tragitto più breve",
+  "ja": "給料20%アップ、通勤が短い",
+  "pt": "20% mais salário, trajeto mais curto",
+  "zh": "薪水多20%，通勤更短"
+ },
+ "New team, less flexible hours": {
+  "de": "Neues Team, weniger flexible Zeiten",
+  "es": "Equipo nuevo, horario menos flexible",
+  "fr": "Nouvelle équipe, horaires moins souples",
+  "hi": "नई टीम, कम लचीले घंटे",
+  "it": "Nuovo team, orari meno flessibili",
+  "ja": "新しいチーム、勤務時間の融通が減る",
+  "pt": "Equipa nova, horário menos flexível",
+  "zh": "新团队，工作时间不太灵活"
+ },
+ "Shower": {
+  "de": "Duschen",
+  "es": "Ducharse",
+  "fr": "Douche",
+  "hi": "नहाना",
+  "it": "Doccia",
+  "ja": "シャワー",
+  "pt": "Duche",
+  "zh": "洗澡"
+ },
+ "Office work, with a break": {
+  "de": "Büroarbeit, mit Pause",
+  "es": "Trabajo de oficina, con descanso",
+  "fr": "Travail de bureau, avec une pause",
+  "hi": "ऑफ़िस का काम, एक ब्रेक के साथ",
+  "it": "Lavoro d'ufficio, con una pausa",
+  "ja": "事務作業（休憩あり）",
+  "pt": "Trabalho de escritório, com pausa",
+  "zh": "办公，中间休息一下"
  }
 }

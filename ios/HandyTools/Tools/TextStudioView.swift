@@ -23,6 +23,7 @@ struct TextStudioView: View {
     @State private var working = false
     @State private var errorText: String?
     @FocusState private var focused: Bool
+    @StateObject private var speech = SpeechStream()
 
     private var overQuota: Bool { !Usage.hasRoom("ai", limit: Limits.freeAiPerDay) }
     private var stats: TextTools.Stats { TextTools.stats(text) }
@@ -37,16 +38,18 @@ struct TextStudioView: View {
             ])
             VStack(spacing: HandySpacing.s8) {
                 TextEditor(text: $text).focused($focused)
-                    .frame(minHeight: 150).padding(HandySpacing.s8).scrollContentBackground(.hidden)
-                    .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(focused ? HandyColor.accent : HandyColor.border, lineWidth: 1))
+                    .frame(minHeight: 150).padding(HandySpacing.s8).padding(.bottom, 40).scrollContentBackground(.hidden)
+                    .glassBox(active: focused || speech.running)
+                    // Kind F: the mic sits inside the box — say it instead of typing.
+                    .overlay(alignment: .bottomTrailing) { MicInBox(listening: speech.running, id: "textstudio-mic") { speech.running ? speech.stop() : speech.start() } }
                     .overlay(alignment: .topLeading) { if text.isEmpty { Text(L("Type or paste your text, email, or the message you're replying to…")).foregroundStyle(HandyColor.textSecondary).padding(HandySpacing.s12).allowsHitTesting(false) } }
                 HStack {
                     PasteTextButton { text = $0 }
                     if !text.isEmpty { Button(L("Clear")) { text = ""; output = "" }.textButton() }
                     Spacer()
-                    if !text.isEmpty { Text("\(stats.words) words · \(stats.readingSeconds)s read · grade \(String(format: "%.0f", stats.grade))").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary) }
+                    if !text.isEmpty { Text("\(stats.words) words · \(stats.readingSeconds)s read · grade \(String(format: "%.0f", stats.grade))").font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.7) }
                 }
+                if let e = speech.errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             }
 
             HandyFlow(spacing: HandySpacing.s8) {
@@ -70,9 +73,18 @@ struct TextStudioView: View {
                 if !store.isPremium && (action.needsAI || AIEngine.isAvailable) { QuotaChip(name: "ai", limit: Limits.freeAiPerDay).environmentObject(store) }
                 if overQuota && action.needsAI { LimitReachedBanner(message: "You've used today's \(Limits.freeAiPerDay) free AI actions.") }
                 Button { run() } label: { HStack { if working { BusySpinner().tint(.white) }; Label(working ? "Working…" : label, systemImage: action.icon) }.frame(maxWidth: .infinity) }
-                    .primaryButton().disabled(working || text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || (overQuota && action.needsAI))
+                    .mainButton(output.isEmpty).disabled(working || text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || (overQuota && action.needsAI))
             }
             if let errorText { Text(L(errorText)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
+            if text.isEmpty && output.isEmpty && !working {
+                ExampleCard(id: "textstudio-example") {
+                    Text("“teh meeting is tomorow at 3”").font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).strikethrough().lineLimit(1)
+                    HStack(spacing: 8) {
+                        Image(systemName: "checkmark.circle.fill").foregroundStyle(HandyColor.success)
+                        Text(L("The meeting is tomorrow at 3.")).font(HandyFont.bodyStrong).lineLimit(1)
+                    }
+                }
+            }
 
             if !output.isEmpty {
                 VStack(alignment: .leading, spacing: HandySpacing.s8) {
@@ -88,6 +100,8 @@ struct TextStudioView: View {
             }
         }
         .onAppear { if Launch.sample, text.isEmpty { text = sampleText } }
+        .onChange(of: speech.transcript) { _, t in if speech.running, !t.isEmpty { text = t } }
+        .onDisappear { speech.stop() }
     }
 
     private var label: String {

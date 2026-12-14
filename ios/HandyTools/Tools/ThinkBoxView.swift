@@ -39,6 +39,7 @@ struct ThinkBoxView: View {
                     inputCard
                     if !thinking { AlsoInThisTool(hub: "thinking") }
                     if !history.isEmpty, !thinking { historyCard }
+                    else if !thinking && input.isEmpty { example }
                 } else { askedCard }
                 if thinking && talk.turns.isEmpty { ToolProgressBar(label: "Thinking it through…") }
                 ForEach(Array(talk.turns.enumerated()), id: \.offset) { i, turn in
@@ -47,8 +48,6 @@ struct ThinkBoxView: View {
                 }
                 if !talk.turns.isEmpty { followUpCard }
             }
-            .padding(.horizontal, HandySpacing.gutter)
-            .padding(.vertical, HandySpacing.s12)
         }
         .onChange(of: speech.transcript) { _, t in if speech.running, !t.isEmpty { input = t } }
         .onChange(of: shot) { _, item in readShot(item) }
@@ -69,9 +68,10 @@ struct ThinkBoxView: View {
     private var inputCard: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s8) {
             TextEditor(text: $input).focused($focused)
-                .frame(minHeight: 140).padding(HandySpacing.s8).scrollContentBackground(.hidden)
-                .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(focused || speech.running ? HandyColor.accent : HandyColor.border, lineWidth: 1))
+                .frame(minHeight: 140).padding(HandySpacing.s8).padding(.bottom, 40).scrollContentBackground(.hidden)
+                .glassBox(active: focused || speech.running)
+                // The mic sits inside the box (kind F): talk instead of typing.
+                .overlay(alignment: .bottomTrailing) { MicInBox(listening: speech.running, id: "think-mic") { speech.running ? speech.stop() : speech.start() } }
                 .overlay(alignment: .topLeading) {
                     if input.isEmpty {
                         Text(L("Say it however it comes out — \"money, debts, overwhelmed\", \"should I take the new job?\", \"call mum, pay rent, book dentist\""))
@@ -80,9 +80,6 @@ struct ThinkBoxView: View {
                 }
                 .accessibilityIdentifier("think-input")
             HandyFlow(spacing: HandySpacing.s8) {
-                    Button { speech.running ? speech.stop() : speech.start() } label: {
-                        Label(speech.running ? L("Stop") : L("Talk"), systemImage: speech.running ? "stop.circle.fill" : "mic.fill")
-                    }.compactButton()
                     PhotosPicker(selection: $shot, matching: .images) { Label(L("Screenshot"), systemImage: "text.viewfinder") }.compactButton()
                     PasteTextButton { s in input = input.isEmpty ? s : input + "\n" + s }
                     // Laid out while empty too, so typing doesn't wrap it onto a new line and shift the button below.
@@ -94,12 +91,25 @@ struct ThinkBoxView: View {
             if let e = errorText ?? speech.errorText { Text(L(e)).font(HandyFont.caption).foregroundStyle(HandyColor.danger) }
             VStack(alignment: .leading, spacing: 4) {
                 Text(L("How much detail in the steps")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
-                HStack(spacing: HandySpacing.s8) {
+                HandyFlow(spacing: HandySpacing.s8) {
                     ForEach(ThinkBrain.Detail.allCases, id: \.self) { d in HChip(text: L(d.label), selected: d == detail) { detailRaw = d.rawValue } }
                 }
             }
             Button { ask(trimmed) } label: { Label(L("Think it through"), systemImage: "sparkles").frame(maxWidth: .infinity) }
                 .primaryButton().disabled(trimmed.isEmpty || thinking).accessibilityIdentifier("think-go")
+        }
+    }
+
+    /// Before the first question: what a thought-through answer looks like (made up, marked as an example).
+    private var example: some View {
+        ExampleCard(id: "think-example") {
+            Text("“" + L("Should I take the new job?") + "”").font(HandyFont.bodyStrong).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
+            HStack(spacing: 8) {
+                Image(systemName: "star.fill").foregroundStyle(HandyColor.accent)
+                Text(L("Best pick: take it, after one talk with your boss")).font(HandyFont.bodyStrong).lineLimit(2)
+            }
+            ExampleRow(icon: "plus.circle.fill", tint: HandyColor.success, label: "20% more pay, shorter commute")
+            ExampleRow(icon: "minus.circle.fill", tint: HandyColor.danger, label: "New team, less flexible hours")
         }
     }
 

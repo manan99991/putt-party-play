@@ -162,8 +162,7 @@ struct TranslateView: View {
     private var textPanel: some View {
         VStack(spacing: HandySpacing.s8) {
             TextEditor(text: $input).frame(minHeight: 110).padding(HandySpacing.s8).scrollContentBackground(.hidden)
-                .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
+                .glassBox()
                 .overlay(alignment: .topLeading) { if input.isEmpty { Text(L("Type or paste…")).foregroundStyle(HandyColor.textSecondary).padding(HandySpacing.s12).allowsHitTesting(false) } }
             HStack(spacing: HandySpacing.s8) {
                 PasteTextButton { input = $0 }
@@ -171,6 +170,12 @@ struct TranslateView: View {
                     .primaryButton().disabled(input.trimmingCharacters(in: .whitespaces).isEmpty || busy || overQuota || sameLang)
             }
             if !output.isEmpty { resultCard(output) }
+            else if input.isEmpty && !busy {
+                ExampleCard(id: "translate-example") {
+                    Text("Where is the train station?").font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).lineLimit(1)
+                    Text("¿Dónde está la estación de tren?").font(.system(size: 20)).lineLimit(1).minimumScaleFactor(0.8)
+                }
+            }
         }
     }
 
@@ -194,9 +199,10 @@ struct TranslateView: View {
             Image(systemName: icon).font(.system(size: 17, weight: .semibold))
             Text(L(title)).font(.system(size: 12, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.7)
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(Look.aurora ? HandyColor.textPrimary : .white)
         .frame(maxWidth: .infinity, minHeight: 52)
-        .background(HandyColor.accent, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        // Aurora: glass tiles, so the page keeps one lime action (Translate).
+        .background { if Look.aurora { GlassPanel(radius: 12) } else { RoundedRectangle(cornerRadius: 12, style: .continuous).fill(HandyColor.accent) } }
     }
     private func resultAction(_ title: String, _ icon: String, _ act: @escaping () -> Void) -> some View {
         Button(action: act) { actionLabel(title, icon) }.buttonStyle(.plain)

@@ -59,6 +59,16 @@ struct MemoryView: View {
                     Text(L("Nothing matched that. Try different words — what the photo shows (a colour, an object) or text that was on it — or re-index if it's recent.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)
                 }
                 ForEach(results) { m in resultRow(m) }
+                if query.isEmpty && results.isEmpty && aiAnswer == nil && !answering && !index.indexing {
+                    ExampleCard(id: "memory-example") {
+                        Text("“" + L("the Wi-Fi password I saved") + "”").font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).lineLimit(1)
+                        HStack(spacing: 8) {
+                            Image(systemName: "key.fill").foregroundStyle(HandyColor.accent)
+                            Text("blue-otter-42").font(.system(size: 20, weight: .semibold, design: .monospaced)).lineLimit(1)
+                        }
+                        ExampleRow(icon: "photo", label: "From a screenshot, Aug 3")
+                    }
+                }
 
                 if !index.entries.isEmpty {
                     HStack {
@@ -97,8 +107,7 @@ struct MemoryView: View {
             Button { runSearch() } label: { Text(L("Ask")).font(HandyFont.bodyStrong) }.disabled(query.trimmingCharacters(in: .whitespaces).isEmpty || index.entries.isEmpty)
         }
         .padding(HandySpacing.s12)
-        .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
+        .glassBox()
     }
 
     private var indexingCard: some View {
@@ -155,8 +164,7 @@ struct MemoryView: View {
             }
         }
         .padding(HandySpacing.s12)
-        .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(HandyColor.border, lineWidth: 1))
+        .glassBox()
     }
 
     // MARK: logic

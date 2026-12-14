@@ -75,3 +75,38 @@ struct GlassCompactButtonStyle: ButtonStyle {
 extension View {
     func glassCompactButton() -> some View { buttonStyle(GlassCompactButtonStyle()) }
 }
+
+extension View {
+    /// Kind F's big text box (13 Dec designs): a glass panel with a lime edge while you type or talk. The Pro themes keep
+    /// their surface and hairline.
+    @ViewBuilder func glassBox(active: Bool = false, radius: CGFloat = 18) -> some View {
+        let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
+        if Look.aurora {
+            self.background { GlassPanel(radius: radius) }
+                .overlay(shape.strokeBorder(active ? HandyColor.accent : .clear, lineWidth: 1.5))
+        } else {
+            self.background(HandyColor.surface, in: shape)
+                .overlay(shape.stroke(active ? HandyColor.accent : HandyColor.border, lineWidth: 1))
+        }
+    }
+}
+
+/// The round mic that sits inside a kind F text box (bottom-right), lime while it listens.
+struct MicInBox: View {
+    let listening: Bool
+    var id: String? = nil
+    let action: () -> Void
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: listening ? "stop.fill" : "mic.fill").font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(listening ? HandyColor.onAccent : HandyColor.textPrimary)
+                .frame(width: 42, height: 42)
+                .background { if listening { Circle().fill(HandyColor.accent) } else if Look.aurora { GlassPanel(radius: 21) } else { Circle().fill(HandyColor.surfaceRaised) } }
+                .contentShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .padding(8)
+        .accessibilityLabel(L(listening ? "Stop" : "Talk"))
+        .accessibilityIdentifier(id ?? "box-mic")
+    }
+}
