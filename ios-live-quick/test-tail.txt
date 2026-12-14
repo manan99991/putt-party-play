@@ -1,40 +1,40 @@
-	 Executed 9 tests, with 1 test skipped and 0 failures (0 unexpected) in 22.020 (22.025) seconds
-Test Suite 'FileReadersTests' started at 2026-12-14 00:14:58.651.
-Test Case '-[HandyToolsTests.FileReadersTests testAComicPagesInOrder]' started.
-Test Case '-[HandyToolsTests.FileReadersTests testAComicPagesInOrder]' passed (0.013 seconds).
-Test Case '-[HandyToolsTests.FileReadersTests testADatabaseShowsItsTables]' started.
-Test Case '-[HandyToolsTests.FileReadersTests testADatabaseShowsItsTables]' passed (0.014 seconds).
-Test Case '-[HandyToolsTests.FileReadersTests testAMobipocketBookIsDecompressedAndAKindleLockedOneSaysSo]' started.
-Test Case '-[HandyToolsTests.FileReadersTests testAMobipocketBookIsDecompressedAndAKindleLockedOneSaysSo]' passed (0.010 seconds).
-Test Case '-[HandyToolsTests.FileReadersTests testAnEmailWithAnAttachment]' started.
-Test Case '-[HandyToolsTests.FileReadersTests testAnEmailWithAnAttachment]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.FileReadersTests testAnEPUBBookReadsByChapter]' started.
-Test Case '-[HandyToolsTests.FileReadersTests testAnEPUBBookReadsByChapter]' passed (0.012 seconds).
-Test Case '-[HandyToolsTests.FileReadersTests testATarGzListsAndOpensWhatsInside]' started.
-Test Case '-[HandyToolsTests.FileReadersTests testATarGzListsAndOpensWhatsInside]' passed (0.010 seconds).
-Test Case '-[HandyToolsTests.FileReadersTests testDVDVideoSaysNotYetKindly]' started.
-2026-12-14 00:14:58.733982+0000 HandyTools[3883:160020] [] <<< FFR_Common >>> signalled err=-12847 at <>:4133
-2026-12-14 00:14:58.759487+0000 HandyTools[3883:160020] [] <<< FFR_Common >>> signalled err=-12847 at <>:4133
-Test Case '-[HandyToolsTests.FileReadersTests testDVDVideoSaysNotYetKindly]' passed (0.043 seconds).
-Test Case '-[HandyToolsTests.FileReadersTests testOddPicturesCodeJSONAndOfficeVariants]' started.
-Test Case '-[HandyToolsTests.FileReadersTests testOddPicturesCodeJSONAndOfficeVariants]' passed (0.008 seconds).
-Test Case '-[HandyToolsTests.FileReadersTests testTablesInEverySeparator]' started.
-Test Case '-[HandyToolsTests.FileReadersTests testTablesInEverySeparator]' passed (0.005 seconds).
-Test Suite 'FileReadersTests' passed at 2026-12-14 00:14:58.775.
-	 Executed 9 tests, with 0 failures (0 unexpected) in 0.119 (0.123) seconds
-Test Suite 'FinishFactsTests' started at 2026-12-14 00:14:58.775.
-Test Case '-[HandyToolsTests.FinishFactsTests testAutoTranscriptionTriesEachOfThePersonsLanguages]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testAutoTranscriptionTriesEachOfThePersonsLanguages]' passed (0.029 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testBusiestMomentIsWhereTheFramesChangeMost]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testBusiestMomentIsWhereTheFramesChangeMost]' passed (0.003 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testEachFinishedScreenIsWhereItsJobLands]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testEachFinishedScreenIsWhereItsJobLands]' passed (0.006 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testFinishedJobNotificationSaysWhatCameOut]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testFinishedJobNotificationSaysWhatCameOut]' passed (0.029 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testGIFFactsReadFramesAndLoop]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testGIFFactsReadFramesAndLoop]' passed (0.006 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testIDCopyFactsSeeNoLocationInARedrawnPhotoAndCheckTheLimit]' started.
-Test Case '-[HandyToolsTests.FinishFactsTests testIDCopyFactsSeeNoLocationInARedrawnPhotoAndCheckTheLimit]' passed (0.048 seconds).
-Test Case '-[HandyToolsTests.FinishFactsTests testMutingAVideoIsQuickAndKeepsThePicture]' started.
-2026-12-14 00:14:58.902752+0000 HandyTools[3883:154668] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 00:14:58.913974+0000 HandyTools[3883:154668] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 00:24:19.434018+0000 HandyTools[3883:211732] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.VoiceFXTests testEveryVoiceIsItsOwnSound]' passed (3.230 seconds).
+Test Case '-[HandyToolsTests.VoiceFXTests testTheNewVoicesDoWhatTheySay]' started.
+Test Case '-[HandyToolsTests.VoiceFXTests testTheNewVoicesDoWhatTheySay]' passed (1.284 seconds).
+Test Suite 'VoiceFXTests' passed at 2026-12-14 00:24:23.668.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 5.217 (5.221) seconds
+Test Suite 'VorbisAudioTests' started at 2026-12-14 00:24:23.669.
+Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' started.
+2026-12-14 00:24:23.729242+0000 HandyTools[3883:17982] Does not look like an opus file.
+2026-12-14 00:24:23.747179+0000 HandyTools[3883:17982] Does not look like an opus file.
+Test Case '-[HandyToolsTests.VorbisAudioTests testVorbisBecomesPlayableAudio]' passed (0.088 seconds).
+Test Suite 'VorbisAudioTests' passed at 2026-12-14 00:24:23.758.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.088 (0.089) seconds
+Test Suite 'WarpPunchTests' started at 2026-12-14 00:24:23.758.
+Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' started.
+Test Case '-[HandyToolsTests.WarpPunchTests testWarpsPopInThenPulseWithoutEverVanishingOrTearing]' passed (0.003 seconds).
+Test Suite 'WarpPunchTests' passed at 2026-12-14 00:24:23.762.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+Test Suite 'WifiTests' started at 2026-12-14 00:24:23.762.
+Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' started.
+Test Case '-[HandyToolsTests.WifiTests testFindsTheNetworkAndPasswordHoweverTheSignWritesThem]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' started.
+Test Case '-[HandyToolsTests.WifiTests testTheCodeEscapesAwkwardCharactersAndMarksOpenNetworks]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' started.
+Test Case '-[HandyToolsTests.WifiTests testTheStepMakesACodeAndTheStarterIsWired]' passed (0.101 seconds).
+Test Suite 'WifiTests' passed at 2026-12-14 00:24:23.873.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.107 (0.111) seconds
+Test Suite 'WorkClockTests' started at 2026-12-14 00:24:23.873.
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testLearnsHowLongWorkTakesOnThisPhone]' passed (0.027 seconds).
+Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' started.
+Test Case '-[HandyToolsTests.WorkClockTests testStatusSaysTimeLeftThenAlmostThenLonger]' passed (0.006 seconds).
+Test Suite 'WorkClockTests' passed at 2026-12-14 00:24:23.911.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.033 (0.037) seconds
+Test Suite 'HandyToolsTests.xctest' passed at 2026-12-14 00:24:23.912.
+	 Executed 1113 tests, with 31 tests skipped and 0 failures (0 unexpected) in 2203.112 (2207.427) seconds
+Test Suite 'All tests' passed at 2026-12-14 00:24:23.932.
+	 Executed 1113 tests, with 31 tests skipped and 0 failures (0 unexpected) in 2203.112 (2207.451) seconds
+2026-12-14 00:24:24.464191+0000 HandyTools[3883:211733] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 00:24:24.578553+0000 HandyTools[3883:211732] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
