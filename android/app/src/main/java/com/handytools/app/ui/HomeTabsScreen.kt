@@ -222,7 +222,7 @@ private val ART = mapOf(
     "thinking" to "thinking", "medreminder" to "medreminder", "brief" to "brief", "sorted" to "sorted", "receipts" to "receipt", "pricecheck" to "pricecheck",
     "parked" to "gpsdash", "gpsdash" to "gpsdash", "memory" to "memory", "shrinkvideos" to "shrinkvideos", "shrinkphotos" to "shrinkphotos", "flashlight" to "light",
     "invoice" to "invoice", "cleanupspace" to "cleaner",
-    "pdfsign" to "pdfsign", "pdfform" to "pdfform", "pdfredact" to "pdfredact", "pdfannotate" to "pdfannotate", "pdfsearchable" to "pdfsearchable",
+    "fitit" to "fitit", "vault" to "vault", "scenes" to "scenes", "daydiary" to "daydiary", "pricewatch" to "pricewatch", "mileage" to "mileage", "pricelist" to "pricelist", "pdfsign" to "pdfsign", "pdfform" to "pdfform", "pdfredact" to "pdfredact", "pdfannotate" to "pdfannotate", "pdfsearchable" to "pdfsearchable",
 )
 
 @Composable
@@ -256,7 +256,7 @@ private fun routeIcon(route: String): ImageVector? = when (route) {
     "videofx" -> Icons.Outlined.AutoAwesome
     "post" -> Icons.Outlined.Share
     "pdfpages" -> Icons.Outlined.Reorder
-    "pdfsign", "pdfform", "pdfredact", "pdfannotate", "pdfsearchable" -> ALL_TOOLS.firstOrNull { it.route == route }?.vicon
+    "pdfsign", "pdfform", "pdfredact", "pdfannotate", "pdfsearchable", "fitit", "vault", "scenes", "daydiary", "pricewatch", "mileage", "pricelist" -> ALL_TOOLS.firstOrNull { it.route == route }?.vicon
     "pdfconvert" -> Icons.Outlined.PictureAsPdf
     "pdfprotect" -> Icons.Outlined.Lock
     "zipmaker" -> Icons.Outlined.FolderZip

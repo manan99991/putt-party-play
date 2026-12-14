@@ -180,6 +180,25 @@ fun QuickInvoiceScreen(onUpgrade: () -> Unit = {}) {
         }
         Spacer(Modifier.size(8.dp))
         HSecondaryButton("Add a line", modifier = Modifier.fillMaxWidth()) { items.add(ItemState()) }
+        // From the Price List (as on the iPhone): one tap adds a line, nothing typed twice.
+        val priced = remember { com.handytools.app.tools.business.PriceListStore.load(ctx) }
+        if (priced.isNotEmpty()) {
+            var pick by remember { mutableStateOf(false) }
+            Spacer(Modifier.size(6.dp))
+            androidx.compose.foundation.layout.Box {
+                HSecondaryButton("From price list", modifier = Modifier.fillMaxWidth()) { pick = true }
+                androidx.compose.material3.DropdownMenu(pick, { pick = false }) {
+                    priced.forEach { pi ->
+                        androidx.compose.material3.DropdownMenuItem(text = { Text(pi.label + " · " + com.handytools.app.tools.business.PriceList.money(pi.price, currency)) }, onClick = {
+                            pick = false
+                            val (w, q, pr) = com.handytools.app.tools.business.PriceList.invoiceLine(pi)
+                            val blank = items.indexOfFirst { it.what.isBlank() && it.price.isBlank() }
+                            if (blank >= 0) items[blank] = ItemState(w, q, pr) else items.add(ItemState(w, q, pr))
+                        })
+                    }
+                }
+            }
+        }
 
         Spacer(Modifier.size(12.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

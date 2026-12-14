@@ -1,0 +1,114 @@
+package com.handytools.app.tools.business
+
+import android.content.Context
+import android.graphics.Paint
+import android.graphics.Typeface
+import android.graphics.pdf.PdfDocument
+import com.handytools.app.I18n
+import com.handytools.app.tools.bin.AppBin
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
+import java.text.DateFormat
+import java.util.Date
+import java.util.UUID
+
+/** The drives logged on this phone (a JSON list in the app's own folder). Deleting keeps a copy in Recently deleted. */
+object MileageStore {
+    fun file(ctx: Context) = File(File(ctx.filesDir, "business").also { it.mkdirs() }, "mileage.json")
+
+    fun load(ctx: Context): List<Mileage.Trip> = runCatching {
+        val a = JSONArray(file(ctx).readText())
+        (0 until a.length()).map { a.getJSONObject(it) }.map { o ->
+            Mileage.Trip(o.getString("id"), o.getLong("date"), o.optString("from"), o.optString("to"), o.optString("why"), o.getDouble("miles"),
+                o.optBoolean("roundTrip"), runCatching { Mileage.Purpose.valueOf(o.optString("purpose")) }.getOrDefault(Mileage.Purpose.BUSINESS))
+        }.sortedByDescending { it.date }
+    }.getOrDefault(emptyList())
+
+    private fun save(ctx: Context, trips: List<Mileage.Trip>) {
+        val a = JSONArray()
+        trips.forEach { t -> a.put(JSONObject().put("id", t.id).put("date", t.date).put("from", t.from).put("to", t.to).put("why", t.why)
+            .put("miles", t.miles).put("roundTrip", t.roundTrip).put("purpose", t.purpose.name)) }
+        runCatching { file(ctx).writeText(a.toString()) }
+    }
+
+    fun add(ctx: Context, t: Mileage.Trip) = save(ctx, (load(ctx) + t).sortedByDescending { it.date })
+
+    fun remove(ctx: Context, t: Mileage.Trip) {
+        AppBin.keep(ctx, "trip", listOf(t.from, t.to).filter { it.isNotBlank() }.joinToString(" → ").ifBlank { t.why }, file(ctx), "id", t.id)
+        save(ctx, load(ctx).filter { it.id != t.id })
+    }
+
+    /** The year's drives as a spreadsheet file, named for sending. */
+    fun csvFile(ctx: Context, year: Int): File? = runCatching {
+        val trips = load(ctx).filter { java.util.Calendar.getInstance().apply { timeInMillis = it.date }.get(java.util.Calendar.YEAR) == year }
+        File(File(ctx.cacheDir, "business").also { it.mkdirs() }, Mileage.fileName(year)).also { it.writeText(Mileage.csv(trips)) }
+    }.getOrNull()
+
+    fun newId() = UUID.randomUUID().toString()
+}
+
+/** Your price list, kept on this phone; the invoice's "From price list" reads it too. */
+object PriceListStore {
+    fun file(ctx: Context) = File(File(ctx.filesDir, "business").also { it.mkdirs() }, "pricelist.json")
+    private fun prefs(ctx: Context) = ctx.getSharedPreferences("pricelist", 0)
+
+    fun load(ctx: Context): List<PriceList.Item> = runCatching {
+        val a = JSONArray(file(ctx).readText())
+        (0 until a.length()).map { a.getJSONObject(it) }.map { PriceList.Item(it.getString("id"), it.getString("name"), it.getDouble("price"), it.optString("unit")) }
+    }.getOrDefault(emptyList())
+
+    fun save(ctx: Context, items: List<PriceList.Item>) {
+        val a = JSONArray()
+        items.forEach { i -> a.put(JSONObject().put("id", i.id).put("name", i.name).put("price", i.price).put("unit", i.unit)) }
+        runCatching { file(ctx).writeText(a.toString()) }
+    }
+
+    fun remove(ctx: Context, i: PriceList.Item) {
+        AppBin.keep(ctx, "priceItem", i.label, file(ctx), "id", i.id)
+        save(ctx, load(ctx).filter { it.id != i.id })
+    }
+
+    /** The money symbol: the one the person picked, else the phone's own currency. */
+    fun symbol(ctx: Context): String = prefs(ctx).getString("symbol", null)
+        ?: runCatching { java.util.Currency.getInstance(java.util.Locale.getDefault()).symbol }.getOrDefault("$")
+    fun setSymbol(ctx: Context, s: String) = prefs(ctx).edit().putString("symbol", s).apply()
+
+    /** A one-colour price list PDF: your business name, the date, every item with its price, and a note. */
+    fun pdf(ctx: Context, items: List<PriceList.Item>, from: String, note: String): File? = runCatching {
+        val doc = PdfDocument()
+        val w = 612; val h = 792; val m = 48f
+        val ink = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF141414.toInt() }
+        val grey = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF6B6B6B.toInt(); textSize = 11f }
+        val rule = Paint().apply { color = 0xFFDBDBDB.toInt(); strokeWidth = 0.75f }
+        val accent = Paint().apply { color = 0xFF0D9488.toInt() }
+        var n = 1
+        var page = doc.startPage(PdfDocument.PageInfo.Builder(w, h, n).create())
+        var c = page.canvas
+        var y = m
+        c.drawRect(m, y, m + 36, y + 4, accent); y += 34
+        ink.textSize = 26f; ink.typeface = Typeface.DEFAULT_BOLD; c.drawText(I18n.t("PRICE LIST"), m, y, ink); y += 18
+        c.drawText(DateFormat.getDateInstance(DateFormat.LONG).format(Date()), m, y, grey); y += 20
+        if (from.isNotBlank()) { ink.textSize = 11.5f; ink.typeface = Typeface.DEFAULT; from.lines().forEach { c.drawText(it, m, y, ink); y += 15 }; y += 12 }
+        val sym = symbol(ctx)
+        items.filter { it.name.isNotBlank() }.forEach { item ->
+            if (y > h - m - 30) { doc.finishPage(page); n++; page = doc.startPage(PdfDocument.PageInfo.Builder(w, h, n).create()); c = page.canvas; y = m + 10 }
+            ink.textSize = 12.5f; ink.typeface = Typeface.DEFAULT
+            var label = item.label
+            while (ink.measureText(label) > w - 2 * m - 130 && label.length > 4) label = label.dropLast(2) + "…"
+            c.drawText(label, m, y, ink)
+            ink.typeface = Typeface.DEFAULT_BOLD
+            val price = PriceList.money(item.price, sym)
+            c.drawText(price, w - m - ink.measureText(price), y, ink)
+            y += 12; c.drawLine(m, y, w - m, y, rule); y += 18
+        }
+        if (note.isNotBlank()) { y += 6; note.lines().forEach { c.drawText(it, m, y, grey); y += 14 } }
+        doc.finishPage(page)
+        val f = File(File(ctx.cacheDir, "business").also { it.mkdirs() }, I18n.t("Price list") + ".pdf")
+        f.outputStream().use { doc.writeTo(it) }
+        doc.close()
+        f
+    }.getOrNull()
+
+    fun newId() = UUID.randomUUID().toString()
+}

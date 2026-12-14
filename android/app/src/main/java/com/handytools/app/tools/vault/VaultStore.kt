@@ -1,0 +1,167 @@
+package com.handytools.app.tools.vault
+
+import android.app.AlarmManager
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyProperties
+import androidx.core.app.NotificationCompat
+import com.handytools.app.I18n
+import com.handytools.app.MainActivity
+import com.handytools.app.Permissions
+import com.handytools.app.R
+import org.json.JSONObject
+import java.io.File
+import java.security.KeyStore
+import java.text.DateFormat
+import java.util.Date
+import java.util.UUID
+import javax.crypto.Cipher
+import javax.crypto.KeyGenerator
+import javax.crypto.SecretKey
+import javax.crypto.spec.GCMParameterSpec
+
+/**
+ * The Vault on disk: each item is two files in the app's own private folder — its details and its contents — both
+ * sealed with AES-256-GCM under a key that lives in the phone's Android Keystore and never leaves it. Nothing is in
+ * the gallery, nothing is backed up by Tenzy, nothing is uploaded. Deleting moves an item's sealed files to
+ * Recently deleted for 30 days, so a slip can be undone.
+ */
+object VaultStore {
+    enum class Kind { NOTE, SECRET, PHOTO, VIDEO, DOCUMENT }
+
+    data class Item(
+        val id: String, val kind: Kind, val title: String, val text: String = "", val date: Long = System.currentTimeMillis(),
+        val ext: String = "", val bytes: Long = 0, val expires: Long? = null, val travel: Boolean? = null,
+    )
+
+    private const val ALIAS = "tenzy.vault.key"
+    const val MAX_BYTES = 150_000_000L
+
+    /** The Keystore key: made once, never leaves the phone's secure hardware. It only wraps the data key. */
+    private fun hardwareKey(): SecretKey {
+        val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+        (ks.getKey(ALIAS, null) as? SecretKey)?.let { return it }
+        val g = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
+        g.init(KeyGenParameterSpec.Builder(ALIAS, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
+            .setBlockModes(KeyProperties.BLOCK_MODE_GCM).setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE).setKeySize(256).build())
+        return g.generateKey()
+    }
+
+    @Volatile private var dataKey: SecretKey? = null
+
+    /** The data key that seals each item (fast for big videos), itself kept only wrapped by the Keystore key. */
+    private fun key(ctx: Context): SecretKey {
+        dataKey?.let { return it }
+        val f = File(dir(ctx), ".key")
+        val hw = hardwareKey()
+        val raw = if (f.exists()) runCatching {
+            val b = f.readBytes(); val c = Cipher.getInstance("AES/GCM/NoPadding")
+            c.init(Cipher.DECRYPT_MODE, hw, GCMParameterSpec(128, b.copyOfRange(0, 12))); c.doFinal(b, 12, b.size - 12)
+        }.getOrNull() else null
+        val k = raw ?: ByteArray(32).also { java.security.SecureRandom().nextBytes(it) }.also { fresh ->
+            // Written once. A key file this phone can't open (copied from another phone) is kept aside, never overwritten.
+            if (f.exists()) f.renameTo(File(dir(ctx), ".key-" + System.currentTimeMillis()))
+            run { val c = Cipher.getInstance("AES/GCM/NoPadding"); c.init(Cipher.ENCRYPT_MODE, hw); f.writeBytes(c.iv + c.doFinal(fresh)) }
+        }
+        return javax.crypto.spec.SecretKeySpec(k, "AES").also { dataKey = it }
+    }
+
+    fun seal(ctx: Context, plain: ByteArray): ByteArray {
+        val c = Cipher.getInstance("AES/GCM/NoPadding"); c.init(Cipher.ENCRYPT_MODE, key(ctx))
+        return c.iv + c.doFinal(plain)
+    }
+
+    fun open(ctx: Context, sealed: ByteArray): ByteArray? = runCatching {
+        val c = Cipher.getInstance("AES/GCM/NoPadding")
+        c.init(Cipher.DECRYPT_MODE, key(ctx), GCMParameterSpec(128, sealed.copyOfRange(0, 12)))
+        c.doFinal(sealed, 12, sealed.size - 12)
+    }.getOrNull()
+
+    fun dir(ctx: Context) = File(ctx.filesDir, "vault").also { it.mkdirs() }
+    private fun meta(ctx: Context, id: String) = File(dir(ctx), "$id.item")
+    private fun blob(ctx: Context, id: String) = File(dir(ctx), "$id.blob")
+
+    private fun toJson(i: Item) = JSONObject().put("id", i.id).put("kind", i.kind.name).put("title", i.title).put("text", i.text)
+        .put("date", i.date).put("ext", i.ext).put("bytes", i.bytes).apply { i.expires?.let { put("expires", it) }; i.travel?.let { put("travel", it) } }
+
+    private fun fromJson(o: JSONObject) = Item(o.getString("id"), Kind.valueOf(o.getString("kind")), o.optString("title"), o.optString("text"),
+        o.optLong("date"), o.optString("ext"), o.optLong("bytes"), if (o.has("expires")) o.getLong("expires") else null, if (o.has("travel")) o.getBoolean("travel") else null)
+
+    /** Every item, newest first. Only called once the person has unlocked. */
+    fun all(ctx: Context): List<Item> = (dir(ctx).listFiles { f -> f.name.endsWith(".item") } ?: emptyArray()).mapNotNull { f ->
+        open(ctx, f.readBytes())?.let { runCatching { fromJson(JSONObject(String(it))) }.getOrNull() }
+    }.sortedByDescending { it.date }
+
+    fun save(ctx: Context, item: Item) { meta(ctx, item.id).writeBytes(seal(ctx, toJson(item).toString().toByteArray())) }
+
+    fun add(ctx: Context, kind: Kind, title: String, text: String = "", data: ByteArray? = null, ext: String = ""): Item {
+        val id = UUID.randomUUID().toString()
+        if (data != null) blob(ctx, id).writeBytes(seal(ctx, data))
+        return Item(id, kind, title, text, ext = ext, bytes = data?.size?.toLong() ?: text.length.toLong()).also { save(ctx, it) }
+    }
+
+    fun data(ctx: Context, item: Item): ByteArray? = blob(ctx, item.id).takeIf { it.exists() }?.let { open(ctx, it.readBytes()) }
+
+    /** A readable copy for the phone's viewer; removed when the Vault locks. */
+    fun tempFile(ctx: Context, item: Item): File? {
+        val d = data(ctx, item) ?: return null
+        val dir = File(ctx.cacheDir, "vault-open").also { it.mkdirs() }
+        return File(dir, safe(item.title) + "." + item.ext.ifBlank { "bin" }).also { it.writeBytes(d) }
+    }
+
+    fun clearTemp(ctx: Context) { File(ctx.cacheDir, "vault-open").deleteRecursively() }
+
+    private fun safe(s: String) = s.replace(Regex("[^A-Za-z0-9 ._-]"), "-").take(40).ifBlank { "Vault item" }
+
+    /** To Recently deleted, still sealed, for 30 days. */
+    fun delete(ctx: Context, item: Item) {
+        com.handytools.app.tools.bin.AppBin.keep(ctx, "vault", I18n.t("Vault item"), null, files = listOf(meta(ctx, item.id), blob(ctx, item.id)))
+        VaultReminders.cancel(ctx, item.id)
+    }
+
+    fun totalBytes(ctx: Context) = (dir(ctx).listFiles { f -> !f.name.startsWith(".") } ?: emptyArray()).sumOf { it.length() }
+}
+
+/** "A document expires in 6 months": two quiet reminders per dated item. The alert never says what it is. */
+object VaultReminders {
+    private const val CHANNEL = "vault"
+
+    private fun pi(ctx: Context, id: String, months: Int, expires: Long): PendingIntent =
+        PendingIntent.getBroadcast(ctx, ("$id-$months").hashCode(), Intent(ctx, VaultReceiver::class.java).putExtra("months", months).putExtra("expires", expires),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+
+    fun schedule(ctx: Context, id: String, expires: Long?) {
+        cancel(ctx, id)
+        val e = expires ?: return
+        val am = ctx.getSystemService(AlarmManager::class.java) ?: return
+        VaultLogic.reminders(e, System.currentTimeMillis()).forEach { (m, at) -> am.setWindow(AlarmManager.RTC_WAKEUP, at, 60 * 60_000L, pi(ctx, id, m, e)) }
+    }
+
+    fun cancel(ctx: Context, id: String) {
+        val am = ctx.getSystemService(AlarmManager::class.java) ?: return
+        listOf(6, 1).forEach { am.cancel(pi(ctx, id, it, 0L)) }
+    }
+
+    fun post(ctx: Context, months: Int, expires: Long) {
+        if (!Permissions.canPostNotifications(ctx)) return
+        val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
+        nm.createNotificationChannel(NotificationChannel(CHANNEL, I18n.t("Vault"), NotificationManager.IMPORTANCE_DEFAULT))
+        val open = PendingIntent.getActivity(ctx, 7801, Intent(ctx, MainActivity::class.java).putExtra("route", "vault")
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        val title = I18n.t(if (months == 6) "A document expires in 6 months" else "A document expires next month")
+        val body = I18n.f("Something in your Vault runs out on %@. Open Vault to see what — and renew it in time.", DateFormat.getDateInstance(DateFormat.LONG).format(Date(expires)))
+        runCatching { nm.notify(("vault$expires$months").hashCode(), NotificationCompat.Builder(ctx, CHANNEL).setSmallIcon(R.drawable.ic_notif)
+            .setContentTitle(title).setContentText(body).setStyle(NotificationCompat.BigTextStyle().bigText(body)).setContentIntent(open).setAutoCancel(true).build()) }
+    }
+}
+
+class VaultReceiver : BroadcastReceiver() {
+    override fun onReceive(ctx: Context, intent: Intent) {
+        runCatching { VaultReminders.post(ctx, intent.getIntExtra("months", 1), intent.getLongExtra("expires", 0L)) }
+    }
+}

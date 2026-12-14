@@ -254,7 +254,7 @@ jobs:
             adb logcat -c
             sleep 3
             # Pages ported from the iPhone on android-tools-a (14 Dec).
-            TOOLS_A="pdfsign pdfform pdfredact pdfannotate pdfsearchable"
+            TOOLS_A="pdfsign pdfform pdfredact pdfannotate pdfsearchable fitit vault scenes daydiary pricewatch mileage pricelist"
             for mode in light dark; do
               if [ $mode = dark ]; then adb shell cmd uimode night yes; else adb shell cmd uimode night no; fi
               sleep 2

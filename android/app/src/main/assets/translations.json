@@ -33648,5 +33648,3315 @@
   "ja": "残り約%@",
   "pt": "Faltam cerca de %@",
   "zh": "约剩 %@"
+ },
+ "Fit Under a Limit": {
+  "de": "Unter ein Limit bringen",
+  "es": "Ajustar a un límite",
+  "fr": "Sous une limite",
+  "hi": "सीमा में फ़िट करें",
+  "it": "Sotto un limite",
+  "ja": "サイズ上限に収める",
+  "pt": "Caber num limite",
+  "zh": "压到限制以下"
+ },
+ "Shrink any file under an upload limit": {
+  "de": "Jede Datei unter ein Upload-Limit verkleinern",
+  "es": "Reduce cualquier archivo por debajo de un límite de subida",
+  "fr": "Réduisez un fichier sous une limite d'envoi",
+  "hi": "किसी भी फ़ाइल को अपलोड सीमा से छोटा करें",
+  "it": "Riduci qualsiasi file sotto un limite di caricamento",
+  "ja": "どんなファイルもアップロード上限以下に縮小",
+  "pt": "Reduz qualquer ficheiro abaixo de um limite de envio",
+  "zh": "把任何文件压缩到上传限制以下"
+ },
+ "Shrink a photo, video, or PDF to land just under the size limit you need.": {
+  "de": "Ein Foto, Video oder PDF so verkleinern, dass es knapp unter dein Limit passt.",
+  "es": "Reduce una foto, vídeo o PDF para que quede justo por debajo del límite que necesitas.",
+  "fr": "Réduis une photo, une vidéo ou un PDF pour passer juste sous la limite voulue.",
+  "hi": "फ़ोटो, वीडियो या PDF को इतना छोटा करें कि आपकी सीमा के ठीक नीचे आए।",
+  "it": "Riduci una foto, un video o un PDF fino a stare appena sotto il limite che ti serve.",
+  "ja": "写真・動画・PDFを必要な上限ぎりぎりまで縮小。",
+  "pt": "Reduza uma foto, vídeo ou PDF para ficar logo abaixo do limite que precisa.",
+  "zh": "把照片、视频或PDF压到刚好低于所需上限。"
+ },
+ "Lock away private photos and files": {
+  "de": "Private Fotos und Dateien wegschließen",
+  "es": "Guarda bajo llave fotos y archivos privados",
+  "fr": "Mettre sous clé photos et fichiers privés",
+  "hi": "निजी फ़ोटो और फ़ाइलें लॉक करें",
+  "it": "Chiudi a chiave foto e file privati",
+  "ja": "大切な写真やファイルを鍵付きで保管",
+  "pt": "Tranque fotos e arquivos privados",
+  "zh": "锁住私密照片和文件"
+ },
+ "Fit under a size limit": {
+  "de": "Unter ein Größenlimit",
+  "es": "Bajo un límite de tamaño",
+  "fr": "Sous une taille limite",
+  "hi": "साइज़ लिमिट में लाएँ",
+  "it": "Sotto un limite di peso",
+  "ja": "サイズ上限に収める",
+  "pt": "Abaixo do limite",
+  "zh": "压到大小限制内"
+ },
+ "Hide private photos": {
+  "de": "Private Fotos verstecken",
+  "es": "Ocultar fotos privadas",
+  "fr": "Cacher des photos privées",
+  "hi": "निजी फ़ोटो छिपाएँ",
+  "it": "Nascondi foto private",
+  "ja": "写真を隠す",
+  "pt": "Ocultar fotos privadas",
+  "zh": "隐藏私密照片"
+ },
+ "WhatsApp video": {
+  "de": "WhatsApp-Video",
+  "es": "Vídeo de WhatsApp",
+  "fr": "Vidéo WhatsApp",
+  "hi": "WhatsApp वीडियो",
+  "it": "Video WhatsApp",
+  "ja": "WhatsApp 動画",
+  "pt": "Vídeo do WhatsApp",
+  "zh": "WhatsApp 视频"
+ },
+ "Discord": {
+  "de": "Discord",
+  "es": "Discord",
+  "fr": "Discord",
+  "hi": "Discord",
+  "it": "Discord",
+  "ja": "Discord",
+  "pt": "Discord",
+  "zh": "Discord"
+ },
+ "Job application": {
+  "de": "Bewerbung",
+  "es": "Solicitud de empleo",
+  "fr": "Candidature",
+  "hi": "नौकरी का आवेदन",
+  "it": "Candidatura",
+  "ja": "求人応募",
+  "pt": "Candidatura",
+  "zh": "求职申请"
+ },
+ "Most website forms": {
+  "de": "Die meisten Webformulare",
+  "es": "La mayoría de formularios web",
+  "fr": "La plupart des formulaires web",
+  "hi": "ज़्यादातर वेबसाइट फ़ॉर्म",
+  "it": "La maggior parte dei moduli web",
+  "ja": "多くのウェブフォーム",
+  "pt": "A maioria dos formulários web",
+  "zh": "多数网站表单"
+ },
+ "US visa photo (DS-160)": {
+  "de": "US-Visumfoto (DS-160)",
+  "es": "Foto de visa de EE. UU. (DS-160)",
+  "fr": "Photo de visa US (DS-160)",
+  "hi": "US वीज़ा फ़ोटो (DS-160)",
+  "it": "Foto visto USA (DS-160)",
+  "ja": "米国ビザ写真（DS-160）",
+  "pt": "Foto de visto dos EUA (DS-160)",
+  "zh": "美国签证照片（DS-160）"
+ },
+ "Small photo upload": {
+  "de": "Kleiner Foto-Upload",
+  "es": "Subida de foto pequeña",
+  "fr": "Petit envoi de photo",
+  "hi": "छोटी फ़ोटो अपलोड",
+  "it": "Caricamento foto piccola",
+  "ja": "小さな写真のアップロード",
+  "pt": "Envio de foto pequena",
+  "zh": "小照片上传"
+ },
+ "Signature upload": {
+  "de": "Unterschrift hochladen",
+  "es": "Subida de firma",
+  "fr": "Envoi de signature",
+  "hi": "हस्ताक्षर अपलोड",
+  "it": "Caricamento firma",
+  "ja": "署名のアップロード",
+  "pt": "Envio de assinatura",
+  "zh": "签名上传"
+ },
+ "Expired — renew it before you travel.": {
+  "de": "Abgelaufen – vor der Reise erneuern.",
+  "es": "Caducado: renuévalo antes de viajar.",
+  "fr": "Expiré — renouvelez-le avant de partir.",
+  "hi": "समाप्त हो गया — यात्रा से पहले नवीनीकरण करें।",
+  "it": "Scaduto: rinnovalo prima di partire.",
+  "ja": "期限切れです。出発前に更新してください。",
+  "pt": "Expirado — renove antes de viajar.",
+  "zh": "已过期——出行前请更新。"
+ },
+ "Under 6 months left — many countries won't let you in. Renew it first.": {
+  "de": "Weniger als 6 Monate gültig – viele Länder lassen dich so nicht einreisen. Erst erneuern.",
+  "es": "Le quedan menos de 6 meses: muchos países no te dejarán entrar. Renuévalo antes.",
+  "fr": "Moins de 6 mois de validité — beaucoup de pays refusent l'entrée. Renouvelez-le d'abord.",
+  "hi": "6 महीने से कम बचे हैं — कई देश प्रवेश नहीं देते। पहले नवीनीकरण करें।",
+  "it": "Meno di 6 mesi di validità: molti paesi non ti fanno entrare. Rinnovalo prima.",
+  "ja": "残り6か月未満です。多くの国で入国できません。先に更新してください。",
+  "pt": "Menos de 6 meses de validade — muitos países não deixam entrar. Renove primeiro.",
+  "zh": "剩余有效期不足 6 个月——许多国家会拒绝入境。请先更新。"
+ },
+ "Runs out within a month.": {
+  "de": "Läuft innerhalb eines Monats ab.",
+  "es": "Caduca en menos de un mes.",
+  "fr": "Expire dans moins d'un mois.",
+  "hi": "एक महीने के भीतर समाप्त हो रहा है।",
+  "it": "Scade entro un mese.",
+  "ja": "1か月以内に期限が切れます。",
+  "pt": "Expira dentro de um mês.",
+  "zh": "一个月内到期。"
+ },
+ "Couldn't read that PDF.": {
+  "de": "Das PDF ließ sich nicht lesen.",
+  "es": "No se pudo leer ese PDF.",
+  "fr": "Impossible de lire ce PDF.",
+  "hi": "वह PDF पढ़ी नहीं जा सकी।",
+  "it": "Impossibile leggere il PDF.",
+  "ja": "そのPDFを読めませんでした。",
+  "pt": "Não foi possível ler o PDF.",
+  "zh": "无法读取该 PDF。"
+ },
+ "Now": {
+  "de": "Jetzt",
+  "es": "Ahora",
+  "fr": "Maintenant",
+  "hi": "अभी",
+  "it": "Ora",
+  "ja": "今",
+  "pt": "Agora",
+  "zh": "现在"
+ },
+ "Or the exact limit:": {
+  "de": "Oder das genaue Limit:",
+  "es": "O el límite exacto:",
+  "fr": "Ou la limite exacte :",
+  "hi": "या सटीक सीमा:",
+  "it": "Oppure il limite esatto:",
+  "ja": "または上限を指定：",
+  "pt": "Ou o limite exato:",
+  "zh": "或精确上限："
+ },
+ "Full size kept": {
+  "de": "Volle Größe behalten",
+  "es": "Tamaño completo conservado",
+  "fr": "Taille d'origine conservée",
+  "hi": "पूरा आकार बरकरार",
+  "it": "Dimensione piena mantenuta",
+  "ja": "元のサイズのまま",
+  "pt": "Tamanho original mantido",
+  "zh": "保持原始尺寸"
+ },
+ "quality": {
+  "de": "Qualität",
+  "es": "calidad",
+  "fr": "qualité",
+  "hi": "गुणवत्ता",
+  "it": "qualità",
+  "ja": "品質",
+  "pt": "qualidade",
+  "zh": "画质"
+ },
+ "smaller": {
+  "de": "kleiner",
+  "es": "más pequeño",
+  "fr": "plus petit",
+  "hi": "छोटा",
+  "it": "più piccolo",
+  "ja": "小さく",
+  "pt": "menor",
+  "zh": "更小"
+ },
+ "Saved to Photos.": {
+  "de": "In Fotos gesichert.",
+  "es": "Guardado en Fotos.",
+  "fr": "Enregistrée dans Photos.",
+  "hi": "Photos में सहेजा गया।",
+  "it": "Salvato in Foto.",
+  "ja": "写真に保存しました。",
+  "pt": "Salvo nas Fotos.",
+  "zh": "已存到照片。"
+ },
+ "Resized to fit": {
+  "de": "Zum Einpassen verkleinert",
+  "es": "Redimensionada para que quepa",
+  "fr": "Redimensionnée pour tenir",
+  "hi": "फ़िट करने के लिए आकार बदला",
+  "it": "Ridimensionata per rientrare",
+  "ja": "収まるようにサイズ変更",
+  "pt": "Redimensionada para caber",
+  "zh": "已缩小以适配"
+ },
+ "Locked %@.": {
+  "de": "%@ gesichert.",
+  "es": "%@ guardado.",
+  "fr": "%@ verrouillé.",
+  "hi": "%@ लॉक किया।",
+  "it": "%@ al sicuro.",
+  "ja": "%@を保管しました。",
+  "pt": "%@ guardado.",
+  "zh": "已锁定 %@。"
+ },
+ "1 item": {
+  "de": "1 Objekt",
+  "es": "1 elemento",
+  "fr": "1 élément",
+  "hi": "1 आइटम",
+  "it": "1 elemento",
+  "ja": "1件",
+  "pt": "1 item",
+  "zh": "1 项"
+ },
+ "Photo or video": {
+  "de": "Foto oder Video",
+  "es": "Foto o vídeo",
+  "fr": "Photo ou vidéo",
+  "hi": "फ़ोटो या वीडियो",
+  "it": "Foto o video",
+  "ja": "写真またはビデオ",
+  "pt": "Foto ou vídeo",
+  "zh": "照片或视频"
+ },
+ "Save secret": {
+  "de": "Geheimnis sichern",
+  "es": "Guardar secreto",
+  "fr": "Enregistrer le secret",
+  "hi": "सीक्रेट सेव करें",
+  "it": "Salva il segreto",
+  "ja": "シークレットを保存",
+  "pt": "Salvar segredo",
+  "zh": "保存密语"
+ },
+ "Travel pack": {
+  "de": "Reisemappe",
+  "es": "Kit de viaje",
+  "fr": "Kit de voyage",
+  "hi": "यात्रा पैक",
+  "it": "Kit di viaggio",
+  "ja": "トラベルパック",
+  "pt": "Kit de viagem",
+  "zh": "旅行资料包"
+ },
+ "Everything you need at the border or the check-in desk, here even with no signal.": {
+  "de": "Alles, was du an der Grenze oder am Check-in brauchst – auch ohne Empfang.",
+  "es": "Todo lo que necesitas en la frontera o en el mostrador de facturación, incluso sin cobertura.",
+  "fr": "Tout ce qu'il faut à la frontière ou à l'enregistrement, même sans réseau.",
+  "hi": "बॉर्डर या चेक-इन डेस्क पर जो कुछ चाहिए, बिना सिग्नल के भी यहीं।",
+  "it": "Tutto ciò che serve alla frontiera o al check-in, anche senza segnale.",
+  "ja": "国境やチェックインで必要なものがすべて、電波がなくてもここに。",
+  "pt": "Tudo o que precisa na fronteira ou no check-in, mesmo sem rede.",
+  "zh": "过境或值机时需要的一切，没有信号也能在这里查看。"
+ },
+ "Note copied": {
+  "de": "Notiz kopiert",
+  "es": "Nota copiada",
+  "fr": "Note copiée",
+  "hi": "नोट कॉपी हुआ",
+  "it": "Nota copiata",
+  "ja": "メモをコピーしました",
+  "pt": "Nota copiada",
+  "zh": "笔记已复制"
+ },
+ "Copied — clears from the clipboard in 30 s": {
+  "de": "Kopiert – wird nach 30 s aus der Zwischenablage gelöscht",
+  "es": "Copiado: se borra del portapapeles en 30 s",
+  "fr": "Copié — effacé du presse-papiers dans 30 s",
+  "hi": "कॉपी हुआ — 30 सेकंड में क्लिपबोर्ड से हट जाएगा",
+  "it": "Copiato: si cancella dagli appunti tra 30 s",
+  "ja": "コピーしました（30秒後にクリップボードから消去）",
+  "pt": "Copiado — some da área de transferência em 30 s",
+  "zh": "已复制——30 秒后从剪贴板清除"
+ },
+ "No expiry reminders": {
+  "de": "Keine Ablauf-Erinnerungen",
+  "es": "Sin avisos de caducidad",
+  "fr": "Aucun rappel d'expiration",
+  "hi": "कोई समाप्ति रिमाइंडर नहीं",
+  "it": "Nessun promemoria di scadenza",
+  "ja": "期限リマインダーなし",
+  "pt": "Sem lembretes de validade",
+  "zh": "无到期提醒"
+ },
+ "Read the expiry date": {
+  "de": "Ablaufdatum lesen",
+  "es": "Leer la fecha de caducidad",
+  "fr": "Lire la date d'expiration",
+  "hi": "समाप्ति तिथि पढ़ें",
+  "it": "Leggi la data di scadenza",
+  "ja": "有効期限を読み取る",
+  "pt": "Ler a data de validade",
+  "zh": "读取到期日"
+ },
+ "Take out of the travel pack": {
+  "de": "Aus der Reisemappe nehmen",
+  "es": "Quitar del kit de viaje",
+  "fr": "Retirer du kit de voyage",
+  "hi": "यात्रा पैक से हटाएँ",
+  "it": "Togli dal kit di viaggio",
+  "ja": "トラベルパックから外す",
+  "pt": "Retirar do kit de viagem",
+  "zh": "从旅行资料包移除"
+ },
+ "Add to the travel pack": {
+  "de": "Zur Reisemappe hinzufügen",
+  "es": "Añadir al kit de viaje",
+  "fr": "Ajouter au kit de voyage",
+  "hi": "यात्रा पैक में जोड़ें",
+  "it": "Aggiungi al kit di viaggio",
+  "ja": "トラベルパックに追加",
+  "pt": "Adicionar ao kit de viagem",
+  "zh": "加入旅行资料包"
+ },
+ "Notes, secrets, photos, videos and files — sealed, opened only with your screen lock.": {
+  "de": "Notizen, Geheimnisse, Fotos, Videos und Dateien – versiegelt, nur mit deiner Displaysperre zu öffnen.",
+  "es": "Notas, secretos, fotos, vídeos y archivos, sellados y que solo se abren con tu bloqueo de pantalla.",
+  "fr": "Notes, secrets, photos, vidéos et fichiers — scellés, ouverts seulement avec votre verrouillage d'écran.",
+  "hi": "नोट्स, सीक्रेट, फ़ोटो, वीडियो और फ़ाइलें — सील, सिर्फ़ आपके स्क्रीन लॉक से खुलें।",
+  "it": "Note, segreti, foto, video e file: sigillati, si aprono solo con il blocco schermo.",
+  "ja": "メモ、秘密、写真、動画、ファイルを封印。画面ロックでしか開けません。",
+  "pt": "Notas, segredos, fotos, vídeos e ficheiros — selados, abertos só com o bloqueio do ecrã.",
+  "zh": "笔记、机密、照片、视频和文件——加密封存，只能用你的锁屏打开。"
+ },
+ "Email (Gmail, Outlook, Yahoo)": {
+  "de": "E-Mail (Gmail, Outlook, Yahoo)",
+  "es": "Correo (Gmail, Outlook, Yahoo)",
+  "fr": "E-mail (Gmail, Outlook, Yahoo)",
+  "hi": "ईमेल (Gmail, Outlook, Yahoo)",
+  "it": "Email (Gmail, Outlook, Yahoo)",
+  "ja": "メール（Gmail、Outlook、Yahoo）",
+  "pt": "E-mail (Gmail, Outlook, Yahoo)",
+  "zh": "电子邮件（Gmail、Outlook、Yahoo）"
+ },
+ "Passport": {
+  "de": "Reisepass",
+  "es": "Pasaporte",
+  "fr": "Passeport",
+  "hi": "पासपोर्ट",
+  "it": "Passaporto",
+  "ja": "パスポート",
+  "pt": "Passaporte",
+  "zh": "护照"
+ },
+ "Driving licence": {
+  "de": "Führerschein",
+  "es": "Permiso de conducir",
+  "fr": "Permis de conduire",
+  "hi": "ड्राइविंग लाइसेंस",
+  "it": "Patente di guida",
+  "ja": "運転免許証",
+  "pt": "Carta de condução",
+  "zh": "驾照"
+ },
+ "Visa": {
+  "de": "Visum",
+  "es": "Visado",
+  "fr": "Visa",
+  "hi": "वीज़ा",
+  "it": "Visto",
+  "ja": "ビザ",
+  "pt": "Visto",
+  "zh": "签证"
+ },
+ "Residence permit": {
+  "de": "Aufenthaltstitel",
+  "es": "Permiso de residencia",
+  "fr": "Titre de séjour",
+  "hi": "निवास परमिट",
+  "it": "Permesso di soggiorno",
+  "ja": "在留許可",
+  "pt": "Autorização de residência",
+  "zh": "居留许可"
+ },
+ "ID card": {
+  "de": "Ausweis",
+  "es": "Documento de identidad",
+  "fr": "Carte d'identité",
+  "hi": "पहचान पत्र",
+  "it": "Carta d'identità",
+  "ja": "身分証",
+  "pt": "Cartão de identificação",
+  "zh": "身份证"
+ },
+ "Membership card": {
+  "de": "Mitgliedskarte",
+  "es": "Tarjeta de socio",
+  "fr": "Carte de membre",
+  "hi": "सदस्यता कार्ड",
+  "it": "Tessera",
+  "ja": "会員カード",
+  "pt": "Cartão de sócio",
+  "zh": "会员卡"
+ },
+ "Permit": {
+  "de": "Genehmigung",
+  "es": "Permiso",
+  "fr": "Permis",
+  "hi": "परमिट",
+  "it": "Permesso",
+  "ja": "許可証",
+  "pt": "Licença",
+  "zh": "许可证"
+ },
+ "Wi-Fi at home": {
+  "de": "WLAN zu Hause",
+  "es": "Wi-Fi de casa",
+  "fr": "Wi-Fi de la maison",
+  "hi": "घर का वाई-फ़ाई",
+  "it": "Wi-Fi di casa",
+  "ja": "自宅のWi-Fi",
+  "pt": "Wi-Fi de casa",
+  "zh": "家里的 Wi-Fi"
+ },
+ "Door codes": {
+  "de": "Türcodes",
+  "es": "Códigos de puertas",
+  "fr": "Codes de porte",
+  "hi": "दरवाज़े के कोड",
+  "it": "Codici delle porte",
+  "ja": "ドアの暗証番号",
+  "pt": "Códigos das portas",
+  "zh": "门禁密码"
+ },
+ "Vault item": {
+  "de": "Tresor-Eintrag",
+  "es": "Elemento de la caja fuerte",
+  "fr": "Élément du coffre",
+  "hi": "वॉल्ट आइटम",
+  "it": "Elemento della cassaforte",
+  "ja": "金庫の項目",
+  "pt": "Item do cofre",
+  "zh": "保险箱项目"
+ },
+ "A 4.8 MB phone photo for a 240 KB visa form: full size kept, 236 KB, still sharp.": {
+  "de": "Ein 4,8-MB-Handyfoto für ein 240-KB-Visumformular: volle Größe behalten, 236 KB, weiter scharf.",
+  "es": "Una foto de 4,8 MB para un formulario de visado de 240 KB: tamaño completo, 236 KB y nítida.",
+  "fr": "Une photo de 4,8 Mo pour un formulaire de visa à 240 Ko : taille complète gardée, 236 Ko, toujours nette.",
+  "hi": "240 KB वीज़ा फ़ॉर्म के लिए 4.8 MB फ़ोटो: पूरा आकार, 236 KB, फिर भी साफ़।",
+  "it": "Una foto da 4,8 MB per un modulo visto da 240 KB: dimensioni piene, 236 KB, ancora nitida.",
+  "ja": "4.8 MBの写真を240 KBのビザ申請用に：サイズはそのまま、236 KBでくっきり。",
+  "pt": "Uma foto de 4,8 MB para um formulário de visto de 240 KB: tamanho total, 236 KB, ainda nítida.",
+  "zh": "4.8 MB 的手机照片用于 240 KB 的签证表格：保持原尺寸，236 KB，依旧清晰。"
+ },
+ "Fits — 95% smaller": {
+  "de": "Passt – 95 % kleiner",
+  "es": "Cabe: un 95 % más pequeña",
+  "fr": "Ça passe — 95 % plus petit",
+  "hi": "फ़िट — 95% छोटा",
+  "it": "Ci sta: 95% più piccola",
+  "ja": "収まりました — 95%小さく",
+  "pt": "Cabe — 95% mais pequena",
+  "zh": "符合——缩小了 95%"
+ },
+ "MB": {
+  "de": "MB",
+  "es": "MB",
+  "fr": "Mo",
+  "hi": "MB",
+  "it": "MB",
+  "ja": "MB",
+  "pt": "MB",
+  "zh": "MB"
+ },
+ "KB": {
+  "de": "KB",
+  "es": "KB",
+  "fr": "Ko",
+  "hi": "KB",
+  "it": "KB",
+  "ja": "KB",
+  "pt": "KB",
+  "zh": "KB"
+ },
+ "Fitting your video…": {
+  "de": "Dein Video wird angepasst…",
+  "es": "Ajustando tu vídeo…",
+  "fr": "Ajustement de votre vidéo…",
+  "hi": "आपका वीडियो फ़िट किया जा रहा है…",
+  "it": "Adatto il tuo video…",
+  "ja": "動画を調整しています…",
+  "pt": "A ajustar o seu vídeo…",
+  "zh": "正在调整你的视频…"
+ },
+ "Fit under": {
+  "de": "Bringen unter",
+  "es": "Ajustar a menos de",
+  "fr": "Ramener sous",
+  "hi": "इससे कम करें:",
+  "it": "Sotto i",
+  "ja": "次の容量以下に：",
+  "pt": "Ajustar abaixo de",
+  "zh": "压缩到小于"
+ },
+ "Couldn't get this photo under %@ without ruining it. Try a slightly larger limit.": {
+  "de": "Dieses Foto ließ sich nicht unter %@ bringen, ohne es zu ruinieren. Versuch ein etwas größeres Limit.",
+  "es": "No se pudo bajar esta foto a menos de %@ sin estropearla. Prueba un límite algo mayor.",
+  "fr": "Impossible de passer cette photo sous %@ sans l'abîmer. Essayez une limite un peu plus grande.",
+  "hi": "यह फ़ोटो बिना ख़राब किए %@ से कम नहीं हो सकी। थोड़ी बड़ी सीमा आज़माएँ।",
+  "it": "Non riesco a portare questa foto sotto %@ senza rovinarla. Prova un limite un po' più alto.",
+  "ja": "画質を損なわずに%@以下にできませんでした。少し大きめの上限でお試しください。",
+  "pt": "Não foi possível pôr esta foto abaixo de %@ sem a estragar. Experimente um limite um pouco maior.",
+  "zh": "无法在不毁掉画质的情况下把这张照片压到 %@ 以下。试试稍大一点的上限。"
+ },
+ "Couldn't get this PDF under %@. Try a larger limit or fewer pages.": {
+  "de": "Dieses PDF ließ sich nicht unter %@ bringen. Versuch ein größeres Limit oder weniger Seiten.",
+  "es": "No se pudo bajar este PDF a menos de %@. Prueba un límite mayor o menos páginas.",
+  "fr": "Impossible de passer ce PDF sous %@. Essayez une limite plus grande ou moins de pages.",
+  "hi": "यह PDF %@ से कम नहीं हो सका। बड़ी सीमा या कम पेज आज़माएँ।",
+  "it": "Non riesco a portare questo PDF sotto %@. Prova un limite più alto o meno pagine.",
+  "ja": "このPDFを%@以下にできませんでした。上限を上げるかページを減らしてください。",
+  "pt": "Não foi possível pôr este PDF abaixo de %@. Experimente um limite maior ou menos páginas.",
+  "zh": "无法把这个 PDF 压到 %@ 以下。试试更大的上限或更少的页数。"
+ },
+ "Couldn't process this video — it may be protected or damaged.": {
+  "de": "Dieses Video konnte nicht verarbeitet werden – es ist vielleicht geschützt oder beschädigt.",
+  "es": "No se pudo procesar este vídeo: puede estar protegido o dañado.",
+  "fr": "Impossible de traiter cette vidéo — elle est peut-être protégée ou endommagée.",
+  "hi": "यह वीडियो प्रोसेस नहीं हो सका — शायद सुरक्षित या ख़राब है।",
+  "it": "Impossibile elaborare questo video: potrebbe essere protetto o danneggiato.",
+  "ja": "この動画は処理できませんでした。保護されているか破損している可能性があります。",
+  "pt": "Não foi possível processar este vídeo — pode estar protegido ou danificado.",
+  "zh": "无法处理这个视频——它可能受保护或已损坏。"
+ },
+ "Smallest without wrecking it. To get under %@, trim it shorter first.": {
+  "de": "So klein wie möglich, ohne es zu ruinieren. Um unter %@ zu kommen, kürze es zuerst.",
+  "es": "Lo más pequeño sin estropearlo. Para bajar de %@, recórtalo antes.",
+  "fr": "Le plus petit possible sans l'abîmer. Pour passer sous %@, raccourcissez-la d'abord.",
+  "hi": "बिना ख़राब किए सबसे छोटा। %@ से कम के लिए पहले छोटा काटें।",
+  "it": "Il più piccolo senza rovinarlo. Per scendere sotto %@, accorcialo prima.",
+  "ja": "画質を保てる最小サイズです。%@以下にするには先に短くカットしてください。",
+  "pt": "O mais pequeno sem o estragar. Para ficar abaixo de %@, corte-o primeiro.",
+  "zh": "这是不毁画质的最小值。要低于 %@，请先剪短。"
+ },
+ "Fits": {
+  "de": "Passt",
+  "es": "Cabe",
+  "fr": "Ça passe",
+  "hi": "फ़िट",
+  "it": "Ci sta",
+  "ja": "収まりました",
+  "pt": "Cabe",
+  "zh": "符合"
+ },
+ "Smallest": {
+  "de": "Am kleinsten",
+  "es": "Lo más pequeño",
+  "fr": "Le plus petit",
+  "hi": "सबसे छोटा",
+  "it": "Il più piccolo",
+  "ja": "最小",
+  "pt": "O mais pequeno",
+  "zh": "最小"
+ },
+ "Down from": {
+  "de": "Vorher",
+  "es": "Antes",
+  "fr": "Au lieu de",
+  "hi": "पहले",
+  "it": "Prima",
+  "ja": "元のサイズ",
+  "pt": "Antes",
+  "zh": "原为"
+ },
+ "Try another limit": {
+  "de": "Anderes Limit versuchen",
+  "es": "Probar otro límite",
+  "fr": "Essayer une autre limite",
+  "hi": "दूसरी सीमा आज़माएँ",
+  "it": "Prova un altro limite",
+  "ja": "別の上限で試す",
+  "pt": "Experimentar outro limite",
+  "zh": "换个上限试试"
+ },
+ "Your video is ready. Tap to see it.": {
+  "de": "Dein Video ist fertig. Tippe, um es anzusehen.",
+  "es": "Tu vídeo está listo. Toca para verlo.",
+  "fr": "Votre vidéo est prête. Touchez pour la voir.",
+  "hi": "आपका वीडियो तैयार है। देखने के लिए टैप करें।",
+  "it": "Il tuo video è pronto. Tocca per vederlo.",
+  "ja": "動画ができました。タップして確認。",
+  "pt": "O seu vídeo está pronto. Toque para o ver.",
+  "zh": "你的视频已就绪。轻点查看。"
+ },
+ "Couldn't save it. Try Share instead.": {
+  "de": "Speichern ging nicht. Versuch stattdessen Teilen.",
+  "es": "No se pudo guardar. Prueba con Compartir.",
+  "fr": "Impossible de l'enregistrer. Essayez Partager.",
+  "hi": "सेव नहीं हो सका। इसके बजाय शेयर करें।",
+  "it": "Impossibile salvarlo. Prova Condividi.",
+  "ja": "保存できませんでした。共有をお試しください。",
+  "pt": "Não foi possível guardar. Experimente Partilhar.",
+  "zh": "无法保存。请改用分享。"
+ },
+ "Still locked.": {
+  "de": "Weiterhin gesperrt.",
+  "es": "Sigue bloqueado.",
+  "fr": "Toujours verrouillé.",
+  "hi": "अब भी लॉक है।",
+  "it": "Ancora bloccato.",
+  "ja": "ロックされたままです。",
+  "pt": "Continua bloqueado.",
+  "zh": "仍处于锁定状态。"
+ },
+ "Open your Vault": {
+  "de": "Tresor öffnen",
+  "es": "Abre tu caja fuerte",
+  "fr": "Ouvrir votre coffre",
+  "hi": "अपना वॉल्ट खोलें",
+  "it": "Apri la tua cassaforte",
+  "ja": "金庫を開く",
+  "pt": "Abrir o seu cofre",
+  "zh": "打开你的保险箱"
+ },
+ "Use your fingerprint, face, PIN or pattern.": {
+  "de": "Nutze Fingerabdruck, Gesicht, PIN oder Muster.",
+  "es": "Usa tu huella, cara, PIN o patrón.",
+  "fr": "Utilisez empreinte, visage, code ou schéma.",
+  "hi": "फ़िंगरप्रिंट, चेहरा, PIN या पैटर्न इस्तेमाल करें।",
+  "it": "Usa impronta, volto, PIN o sequenza.",
+  "ja": "指紋、顔、PIN、パターンを使ってください。",
+  "pt": "Use a impressão digital, o rosto, o PIN ou o padrão.",
+  "zh": "使用指纹、面容、PIN 码或图案。"
+ },
+ "Locked in the Vault and moved out of your gallery to its bin — recoverable there for 30 days.": {
+  "de": "Im Tresor gesperrt und aus der Galerie in deren Papierkorb verschoben – dort 30 Tage wiederherstellbar.",
+  "es": "Guardado en la caja fuerte y movido de tu galería a su papelera; recuperable allí durante 30 días.",
+  "fr": "Verrouillé dans le coffre et retiré de votre galerie vers sa corbeille — récupérable 30 jours.",
+  "hi": "वॉल्ट में लॉक और गैलरी से उसके बिन में भेजा — वहाँ 30 दिन तक वापस ला सकते हैं।",
+  "it": "Chiuso nella cassaforte e spostato dalla galleria al suo cestino: recuperabile lì per 30 giorni.",
+  "ja": "金庫にロックし、ギャラリーからゴミ箱へ移しました。30日間は復元できます。",
+  "pt": "Guardado no cofre e retirado da galeria para o lixo — recuperável lá durante 30 dias.",
+  "zh": "已锁进保险箱，并从相册移到其回收站——30 天内可恢复。"
+ },
+ "Locked in the Vault. Still in your gallery — the move wasn't confirmed.": {
+  "de": "Im Tresor gesperrt. Noch in deiner Galerie – das Verschieben wurde nicht bestätigt.",
+  "es": "Guardado en la caja fuerte. Sigue en tu galería: no se confirmó el traslado.",
+  "fr": "Verrouillé dans le coffre. Toujours dans votre galerie — le déplacement n'a pas été confirmé.",
+  "hi": "वॉल्ट में लॉक। अब भी गैलरी में है — हटाने की पुष्टि नहीं हुई।",
+  "it": "Chiuso nella cassaforte. Ancora nella galleria: lo spostamento non è stato confermato.",
+  "ja": "金庫にロックしました。移動が確認されなかったため、ギャラリーにも残っています。",
+  "pt": "Guardado no cofre. Ainda na galeria — a mudança não foi confirmada.",
+  "zh": "已锁进保险箱。相册里仍有——移动未获确认。"
+ },
+ "Still in your gallery — remove it there if you like.": {
+  "de": "Noch in deiner Galerie – entferne es dort, wenn du magst.",
+  "es": "Sigue en tu galería: bórralo allí si quieres.",
+  "fr": "Toujours dans votre galerie — retirez-le là-bas si vous voulez.",
+  "hi": "अब भी गैलरी में है — चाहें तो वहाँ से हटाएँ।",
+  "it": "Ancora nella galleria: toglilo da lì se vuoi.",
+  "ja": "ギャラリーにも残っています。必要ならそちらで削除してください。",
+  "pt": "Ainda na galeria — remova-o lá se quiser.",
+  "zh": "相册里仍有——如需要可在那里删除。"
+ },
+ "Couldn't read that file (the Vault takes files up to 150 MB).": {
+  "de": "Diese Datei konnte nicht gelesen werden (der Tresor nimmt Dateien bis 150 MB).",
+  "es": "No se pudo leer ese archivo (la caja fuerte admite hasta 150 MB).",
+  "fr": "Impossible de lire ce fichier (le coffre accepte jusqu'à 150 Mo).",
+  "hi": "वह फ़ाइल पढ़ी नहीं जा सकी (वॉल्ट 150 MB तक की फ़ाइलें लेता है)।",
+  "it": "Impossibile leggere il file (la cassaforte accetta file fino a 150 MB).",
+  "ja": "そのファイルを読めませんでした（金庫は150 MBまで）。",
+  "pt": "Não foi possível ler esse ficheiro (o cofre aceita até 150 MB).",
+  "zh": "无法读取该文件（保险箱最多接收 150 MB 的文件）。"
+ },
+ "Locked in the Vault.": {
+  "de": "Im Tresor gesperrt.",
+  "es": "Guardado en la caja fuerte.",
+  "fr": "Verrouillé dans le coffre.",
+  "hi": "वॉल्ट में लॉक।",
+  "it": "Chiuso nella cassaforte.",
+  "ja": "金庫にロックしました。",
+  "pt": "Guardado no cofre.",
+  "zh": "已锁进保险箱。"
+ },
+ "Everything in here is sealed with a key kept in this phone's secure hardware, opened only with your screen lock.": {
+  "de": "Alles hier ist mit einem Schlüssel aus der Sicherheitshardware dieses Handys versiegelt und öffnet sich nur mit deiner Displaysperre.",
+  "es": "Todo aquí está sellado con una clave guardada en el hardware seguro del teléfono y solo se abre con tu bloqueo de pantalla.",
+  "fr": "Tout ici est scellé par une clé gardée dans le matériel sécurisé du téléphone, et ne s'ouvre qu'avec votre verrouillage d'écran.",
+  "hi": "यहाँ सब कुछ फ़ोन के सुरक्षित हार्डवेयर की कुंजी से सील है, सिर्फ़ स्क्रीन लॉक से खुलता है।",
+  "it": "Tutto qui è sigillato con una chiave custodita nell'hardware sicuro del telefono e si apre solo con il blocco schermo.",
+  "ja": "ここにあるものはすべて、端末のセキュアハードウェア内の鍵で封印され、画面ロックでしか開けません。",
+  "pt": "Tudo aqui está selado com uma chave guardada no hardware seguro do telemóvel e só abre com o bloqueio do ecrã.",
+  "zh": "这里的一切都由手机安全硬件中的密钥加密，只能用锁屏打开。"
+ },
+ "Set a screen lock": {
+  "de": "Displaysperre einrichten",
+  "es": "Configurar bloqueo de pantalla",
+  "fr": "Définir un verrouillage d'écran",
+  "hi": "स्क्रीन लॉक सेट करें",
+  "it": "Imposta il blocco schermo",
+  "ja": "画面ロックを設定",
+  "pt": "Definir bloqueio do ecrã",
+  "zh": "设置锁屏"
+ },
+ "Your passport photo, Wi-Fi password and door code — locked, with a reminder before the passport runs out.": {
+  "de": "Dein Passfoto, WLAN-Passwort und Türcode – gesperrt, mit Erinnerung, bevor der Pass abläuft.",
+  "es": "La foto de tu pasaporte, la contraseña del Wi-Fi y el código de la puerta, bajo llave y con aviso antes de que caduque el pasaporte.",
+  "fr": "La photo de votre passeport, le mot de passe Wi-Fi et le code de la porte — verrouillés, avec un rappel avant l'expiration du passeport.",
+  "hi": "पासपोर्ट फ़ोटो, वाई-फ़ाई पासवर्ड और दरवाज़े का कोड — लॉक, पासपोर्ट ख़त्म होने से पहले रिमाइंडर के साथ।",
+  "it": "La foto del passaporto, la password del Wi-Fi e il codice della porta: sotto chiave, con un promemoria prima della scadenza del passaporto.",
+  "ja": "パスポートの写真、Wi-Fiのパスワード、ドアの暗証番号をロック。パスポートの期限前にお知らせ。",
+  "pt": "A foto do passaporte, a palavra-passe do Wi-Fi e o código da porta — trancados, com aviso antes de o passaporte caducar.",
+  "zh": "护照照片、Wi-Fi 密码和门禁码——全部锁好，护照到期前还会提醒你。"
+ },
+ "Expires": {
+  "de": "Läuft ab",
+  "es": "Caduca",
+  "fr": "Expire",
+  "hi": "समाप्ति",
+  "it": "Scade",
+  "ja": "有効期限",
+  "pt": "Caduca",
+  "zh": "到期"
+ },
+ "Secret": {
+  "de": "Geheimnis",
+  "es": "Secreto",
+  "fr": "Secret",
+  "hi": "सीक्रेट",
+  "it": "Segreto",
+  "ja": "秘密",
+  "pt": "Segredo",
+  "zh": "机密"
+ },
+ "Take it out of the gallery": {
+  "de": "Aus der Galerie nehmen",
+  "es": "Quitarlo de la galería",
+  "fr": "Le retirer de la galerie",
+  "hi": "गैलरी से हटाएँ",
+  "it": "Toglilo dalla galleria",
+  "ja": "ギャラリーから外す",
+  "pt": "Tirar da galeria",
+  "zh": "从相册移除"
+ },
+ "Only the Vault keeps it. Android asks you to confirm; it goes to the gallery's bin.": {
+  "de": "Nur der Tresor behält es. Android fragt nach; es landet im Papierkorb der Galerie.",
+  "es": "Solo lo guarda la caja fuerte. Android te pide confirmar; va a la papelera de la galería.",
+  "fr": "Seul le coffre le garde. Android demande de confirmer ; il va dans la corbeille de la galerie.",
+  "hi": "सिर्फ़ वॉल्ट में रहेगा। Android पुष्टि माँगेगा; यह गैलरी के बिन में जाएगा।",
+  "it": "Lo tiene solo la cassaforte. Android chiede conferma; va nel cestino della galleria.",
+  "ja": "金庫だけに残します。Androidの確認後、ギャラリーのゴミ箱へ移ります。",
+  "pt": "Só o cofre o guarda. O Android pede confirmação; vai para o lixo da galeria.",
+  "zh": "只在保险箱里保留。Android 会请你确认；原图进入相册回收站。"
+ },
+ "Locking %@ of %@…": {
+  "de": "%@ von %@ wird gesperrt…",
+  "es": "Guardando %@ de %@…",
+  "fr": "Verrouillage de %@ sur %@…",
+  "hi": "%@ में से %@ लॉक हो रहे हैं…",
+  "it": "Chiudo %@ di %@…",
+  "ja": "%@ / %@件をロック中…",
+  "pt": "A guardar %@ de %@…",
+  "zh": "正在锁定第 %@ 个，共 %@ 个…"
+ },
+ "What is it? (Wi-Fi at mum's, garage code…)": {
+  "de": "Was ist es? (WLAN bei Mama, Garagencode…)",
+  "es": "¿Qué es? (Wi-Fi de casa de mamá, código del garaje…)",
+  "fr": "Qu'est-ce que c'est ? (Wi-Fi chez maman, code du garage…)",
+  "hi": "यह क्या है? (माँ के घर का वाई-फ़ाई, गैराज कोड…)",
+  "it": "Che cos'è? (Wi-Fi da mamma, codice del garage…)",
+  "ja": "何の情報？（実家のWi-Fi、ガレージの暗証番号…）",
+  "pt": "O que é? (Wi-Fi da mãe, código da garagem…)",
+  "zh": "这是什么？（妈妈家的 Wi-Fi、车库密码…）"
+ },
+ "Nothing here yet. Add a note, a secret, a photo straight from the camera, or a file.": {
+  "de": "Noch nichts hier. Füge eine Notiz, ein Geheimnis, ein Foto direkt von der Kamera oder eine Datei hinzu.",
+  "es": "Aún no hay nada. Añade una nota, un secreto, una foto directa de la cámara o un archivo.",
+  "fr": "Rien pour l'instant. Ajoutez une note, un secret, une photo prise directement ou un fichier.",
+  "hi": "अभी कुछ नहीं। एक नोट, सीक्रेट, सीधे कैमरे से फ़ोटो या फ़ाइल जोड़ें।",
+  "it": "Ancora niente. Aggiungi una nota, un segreto, una foto dalla fotocamera o un file.",
+  "ja": "まだ何もありません。メモ、秘密、カメラで撮った写真、ファイルを追加してください。",
+  "pt": "Ainda não há nada. Adicione uma nota, um segredo, uma foto da câmara ou um ficheiro.",
+  "zh": "这里还没有内容。添加笔记、机密、直接拍摄的照片或文件。"
+ },
+ "No app on this phone opens this kind of file.": {
+  "de": "Keine App auf diesem Handy öffnet diese Art von Datei.",
+  "es": "Ninguna app de este teléfono abre este tipo de archivo.",
+  "fr": "Aucune app de ce téléphone n'ouvre ce type de fichier.",
+  "hi": "इस फ़ोन का कोई ऐप इस तरह की फ़ाइल नहीं खोलता।",
+  "it": "Nessuna app del telefono apre questo tipo di file.",
+  "ja": "この種類のファイルを開けるアプリがありません。",
+  "pt": "Nenhuma app deste telemóvel abre este tipo de ficheiro.",
+  "zh": "这台手机上没有能打开此类文件的应用。"
+ },
+ "Camera photos never touch the gallery. Copied secrets leave the clipboard after 30 s. Deleted items wait 30 days in Settings › Recently deleted. Forget your screen lock and the Vault can't be opened — by design.": {
+  "de": "Kamerafotos landen nie in der Galerie. Kopierte Geheimnisse verlassen die Zwischenablage nach 30 s. Gelöschtes wartet 30 Tage unter Einstellungen › Zuletzt gelöscht. Wer die Displaysperre vergisst, kann den Tresor nicht öffnen – so gewollt.",
+  "es": "Las fotos de la cámara nunca pasan por la galería. Los secretos copiados salen del portapapeles a los 30 s. Lo eliminado espera 30 días en Ajustes › Eliminado recientemente. Si olvidas tu bloqueo de pantalla, la caja fuerte no se abre: así está pensado.",
+  "fr": "Les photos prises ne passent jamais par la galerie. Les secrets copiés quittent le presse-papiers après 30 s. Les éléments supprimés attendent 30 jours dans Réglages › Supprimés récemment. Oublier son verrouillage d'écran, c'est ne plus ouvrir le coffre — voulu.",
+  "hi": "कैमरा फ़ोटो कभी गैलरी में नहीं जातीं। कॉपी किए सीक्रेट 30 सेकंड में क्लिपबोर्ड से हटते हैं। हटाई चीज़ें 30 दिन सेटिंग्स › हाल ही में हटाए में रहती हैं। स्क्रीन लॉक भूलने पर वॉल्ट नहीं खुलेगा — जानबूझकर।",
+  "it": "Le foto della fotocamera non passano mai dalla galleria. I segreti copiati lasciano gli appunti dopo 30 s. Gli elementi eliminati restano 30 giorni in Impostazioni › Eliminati di recente. Se dimentichi il blocco schermo, la cassaforte non si apre: è voluto.",
+  "ja": "カメラで撮った写真はギャラリーに入りません。コピーした秘密は30秒でクリップボードから消えます。削除した項目は30日間「設定 › 最近削除した項目」に残ります。画面ロックを忘れると金庫は開けません（仕様です）。",
+  "pt": "As fotos da câmara nunca passam pela galeria. Os segredos copiados saem da área de transferência após 30 s. O que for apagado espera 30 dias em Definições › Apagados recentemente. Se esquecer o bloqueio do ecrã, o cofre não abre — de propósito.",
+  "zh": "相机拍的照片从不进入相册。复制的机密 30 秒后自动从剪贴板清除。删除的项目会在“设置 › 最近删除”保留 30 天。忘记锁屏就无法打开保险箱——这是有意设计。"
+ },
+ "Tap to close": {
+  "de": "Zum Schließen tippen",
+  "es": "Toca para cerrar",
+  "fr": "Touchez pour fermer",
+  "hi": "बंद करने के लिए टैप करें",
+  "it": "Tocca per chiudere",
+  "ja": "タップで閉じる",
+  "pt": "Toque para fechar",
+  "zh": "轻点关闭"
+ },
+ "Expired": {
+  "de": "Abgelaufen",
+  "es": "Caducado",
+  "fr": "Expiré",
+  "hi": "समाप्त",
+  "it": "Scaduto",
+  "ja": "期限切れ",
+  "pt": "Caducado",
+  "zh": "已过期"
+ },
+ "The Vault opens with your phone's screen lock. Set a PIN, pattern or fingerprint first — it takes a minute.": {
+  "de": "Der Tresor öffnet sich mit der Displaysperre deines Handys. Richte zuerst PIN, Muster oder Fingerabdruck ein – dauert eine Minute.",
+  "es": "La caja fuerte se abre con el bloqueo de pantalla del teléfono. Configura antes un PIN, un patrón o la huella: es un minuto.",
+  "fr": "Le coffre s'ouvre avec le verrouillage d'écran du téléphone. Définissez d'abord un code, un schéma ou une empreinte — une minute suffit.",
+  "hi": "वॉल्ट फ़ोन के स्क्रीन लॉक से खुलता है। पहले PIN, पैटर्न या फ़िंगरप्रिंट सेट करें — एक मिनट लगता है।",
+  "it": "La cassaforte si apre con il blocco schermo del telefono. Imposta prima un PIN, una sequenza o l'impronta: basta un minuto.",
+  "ja": "金庫は端末の画面ロックで開きます。まずPIN、パターン、指紋を設定してください（1分ほどです）。",
+  "pt": "O cofre abre com o bloqueio do ecrã do telemóvel. Defina primeiro um PIN, padrão ou impressão digital — leva um minuto.",
+  "zh": "保险箱用手机锁屏打开。请先设置 PIN 码、图案或指纹——只需一分钟。"
+ },
+ "Off: a copy stays visible in your gallery.": {
+  "de": "Aus: Eine Kopie bleibt in deiner Galerie sichtbar.",
+  "es": "Desactivado: queda una copia visible en tu galería.",
+  "fr": "Désactivé : une copie reste visible dans votre galerie.",
+  "hi": "बंद: एक कॉपी गैलरी में दिखती रहेगी।",
+  "it": "Disattivato: una copia resta visibile nella galleria.",
+  "ja": "オフ：ギャラリーにコピーが残ります。",
+  "pt": "Desligado: fica uma cópia visível na galeria.",
+  "zh": "关闭：相册里仍会显示一份副本。"
+ },
+ "Title": {
+  "de": "Titel",
+  "es": "Título",
+  "fr": "Titre",
+  "hi": "शीर्षक",
+  "it": "Titolo",
+  "ja": "タイトル",
+  "pt": "Título",
+  "zh": "标题"
+ },
+ "Garage 4471, side gate 2…": {
+  "de": "Garage 4471, Seitentor 2…",
+  "es": "Garaje 4471, puerta lateral 2…",
+  "fr": "Garage 4471, portail latéral 2…",
+  "hi": "गैराज 4471, साइड गेट 2…",
+  "it": "Garage 4471, cancello laterale 2…",
+  "ja": "ガレージ 4471、通用口 2…",
+  "pt": "Garagem 4471, portão lateral 2…",
+  "zh": "车库 4471，侧门 2…"
+ },
+ "A document expires in 6 months": {
+  "de": "Ein Dokument läuft in 6 Monaten ab",
+  "es": "Un documento caduca dentro de 6 meses",
+  "fr": "Un document expire dans 6 mois",
+  "hi": "एक दस्तावेज़ 6 महीने में समाप्त होगा",
+  "it": "Un documento scade tra 6 mesi",
+  "ja": "6か月後に期限が切れる書類があります",
+  "pt": "Um documento caduca daqui a 6 meses",
+  "zh": "有一份证件将在 6 个月后到期"
+ },
+ "Something in your Vault runs out on %@. Open Vault to see what — and renew it in time.": {
+  "de": "Etwas in deinem Tresor läuft am %@ ab. Öffne den Tresor, um zu sehen, was – und erneuere es rechtzeitig.",
+  "es": "Algo de tu caja fuerte caduca el %@. Ábrela para ver qué es y renuévalo a tiempo.",
+  "fr": "Un élément de votre coffre expire le %@. Ouvrez le coffre pour voir lequel — et renouvelez-le à temps.",
+  "hi": "आपके वॉल्ट में कुछ %@ को समाप्त होगा। क्या है देखने के लिए वॉल्ट खोलें — और समय पर नवीनीकरण करें।",
+  "it": "Qualcosa nella tua cassaforte scade il %@. Apri la cassaforte per vedere cosa e rinnovalo in tempo.",
+  "ja": "金庫内のものが%@に期限切れになります。金庫を開いて確認し、早めに更新してください。",
+  "pt": "Algo no seu cofre caduca a %@. Abra o cofre para ver o quê — e renove a tempo.",
+  "zh": "你保险箱里有东西将在 %@ 到期。打开保险箱查看，并及时续期。"
+ },
+ "A document expires next month": {
+  "de": "Ein Dokument läuft nächsten Monat ab",
+  "es": "Un documento caduca el mes que viene",
+  "fr": "Un document expire le mois prochain",
+  "hi": "एक दस्तावेज़ अगले महीने समाप्त होगा",
+  "it": "Un documento scade il mese prossimo",
+  "ja": "来月期限が切れる書類があります",
+  "pt": "Um documento caduca no próximo mês",
+  "zh": "有一份证件将在下个月到期"
+ },
+ "Put Me In…": {
+  "de": "Steck mich rein…",
+  "es": "Ponme en…",
+  "fr": "Mets-moi dans…",
+  "hi": "मुझे डालो…",
+  "it": "Mettimi in…",
+  "ja": "私を入れて…",
+  "pt": "Me coloca em…",
+  "zh": "把我放进…"
+ },
+ "Put anyone in a funny scene": {
+  "de": "Jemanden in eine lustige Szene stecken",
+  "es": "Mete a quien quieras en una escena graciosa",
+  "fr": "Mets n'importe qui dans une scène drôle",
+  "hi": "किसी को भी मज़ेदार सीन में डालें",
+  "it": "Metti chiunque in una scena buffa",
+  "ja": "誰でも面白いシーンに",
+  "pt": "Coloque qualquer pessoa numa cena engraçada",
+  "zh": "把任何人放进搞笑场景"
+ },
+ "Mood Diary": {
+  "de": "Stimmungstagebuch",
+  "es": "Diario de ánimo",
+  "fr": "Journal d'humeur",
+  "hi": "मूड डायरी",
+  "it": "Diario dell'umore",
+  "ja": "気分日記",
+  "pt": "Diário de humor",
+  "zh": "心情日记"
+ },
+ "Good day or bad? One tap, plus a voice note": {
+  "de": "Guter oder schlechter Tag? Ein Tipp, dazu eine Sprachnotiz",
+  "es": "¿Buen día o malo? Un toque y una nota de voz",
+  "fr": "Bonne ou mauvaise journée ? Un toucher, plus une note vocale",
+  "hi": "अच्छा दिन या बुरा? एक टैप, साथ में वॉइस नोट",
+  "it": "Bella giornata o no? Un tocco e una nota vocale",
+  "ja": "いい日？つらい日？ワンタップと音声メモ",
+  "pt": "Dia bom ou mau? Um toque e uma nota de voz",
+  "zh": "好日子还是坏日子？轻点一下，再加语音备注"
+ },
+ "Price Watch": {
+  "de": "Preiswächter",
+  "es": "Vigilante de precios",
+  "fr": "Veille prix",
+  "hi": "प्राइस वॉच",
+  "it": "Controllo prezzi",
+  "ja": "価格ウォッチ",
+  "pt": "Alerta de preço",
+  "zh": "价格提醒"
+ },
+ "Watch a shop's page, get told when it drops": {
+  "de": "Eine Shopseite beobachten, Bescheid bei Preissenkung",
+  "es": "Vigila la página de una tienda y te avisa si baja",
+  "fr": "Surveillez une page boutique, alerte en cas de baisse",
+  "hi": "दुकान का पेज देखें, दाम गिरने पर सूचना",
+  "it": "Tieni d'occhio la pagina di un negozio, avviso se cala",
+  "ja": "ショップのページを見張り、値下がりで通知",
+  "pt": "Vigia a página de uma loja e avisa quando baixar",
+  "zh": "关注商店页面，降价时通知你"
+ },
+ "Business Miles": {
+  "de": "Geschäftsmeilen",
+  "es": "Millas de negocio",
+  "fr": "Miles professionnels",
+  "hi": "बिज़नेस मील",
+  "it": "Miglia di lavoro",
+  "ja": "業務走行距離",
+  "pt": "Milhas a trabalho",
+  "zh": "商务里程"
+ },
+ "Log drives, see a rough deduction": {
+  "de": "Fahrten erfassen, grobe Absetzung sehen",
+  "es": "Registra trayectos y ve una deducción aproximada",
+  "fr": "Notez vos trajets, voyez une déduction approximative",
+  "hi": "ड्राइव दर्ज करें, अनुमानित कटौती देखें",
+  "it": "Registra i tragitti, vedi una detrazione indicativa",
+  "ja": "運転を記録して控除額の目安を確認",
+  "pt": "Registre viagens e veja uma dedução aproximada",
+  "zh": "记录行程，查看大致抵扣"
+ },
+ "Log a drive in seconds. See your miles and a rough deduction, and send the year to your accountant.": {
+  "de": "Fahrt in Sekunden erfassen. Meilen und eine grobe Absetzung sehen und das Jahr an die Steuerberatung schicken.",
+  "es": "Registra un trayecto en segundos. Ve tus millas y una deducción aproximada, y envía el año a tu contador.",
+  "fr": "Notez un trajet en quelques secondes. Voyez vos miles et une déduction approximative, et envoyez l'année à votre comptable.",
+  "hi": "सेकंडों में ड्राइव दर्ज करें। अपने मील और अनुमानित कटौती देखें, और साल भर का हिसाब अकाउंटेंट को भेजें।",
+  "it": "Registra un tragitto in pochi secondi. Vedi le miglia e una detrazione indicativa, e invia l'anno al commercialista.",
+  "ja": "運転を数秒で記録。走行距離とおおよその控除額を確認し、1年分を会計士に送れます。",
+  "pt": "Registre uma viagem em segundos. Veja suas milhas e uma dedução aproximada, e envie o ano ao seu contador.",
+  "zh": "几秒记下一次行程。查看里程和大致抵扣额，并把全年记录发给会计。"
+ },
+ "Price List": {
+  "de": "Preisliste",
+  "es": "Lista de precios",
+  "fr": "Liste de prix",
+  "hi": "मूल्य सूची",
+  "it": "Listino prezzi",
+  "ja": "価格表",
+  "pt": "Lista de preços",
+  "zh": "价目表"
+ },
+ "Your prices, as a PDF and on invoices": {
+  "de": "Deine Preise, als PDF und auf Rechnungen",
+  "es": "Tus precios, en PDF y en facturas",
+  "fr": "Vos prix, en PDF et sur les factures",
+  "hi": "आपकी कीमतें, PDF में और इनवॉइस पर",
+  "it": "I tuoi prezzi, in PDF e in fattura",
+  "ja": "価格をPDFと請求書に",
+  "pt": "Seus preços, em PDF e nas faturas",
+  "zh": "你的价格，可做 PDF，也能用于发票"
+ },
+ "What you sell or charge, with prices. Send it as a PDF, and pick from it on an invoice.": {
+  "de": "Was du verkaufst oder berechnest, mit Preisen. Als PDF senden und auf Rechnungen daraus wählen.",
+  "es": "Lo que vendes o cobras, con precios. Envíalo en PDF y elige de ahí en una factura.",
+  "fr": "Ce que vous vendez ou facturez, avec les prix. Envoyez-le en PDF et piochez-y sur une facture.",
+  "hi": "आप क्या बेचते हैं या किसका शुल्क लेते हैं, कीमतों के साथ। PDF में भेजें और इनवॉइस में इसी से चुनें।",
+  "it": "Ciò che vendi o fai pagare, con i prezzi. Invialo in PDF e sceglilo in fattura.",
+  "ja": "販売・請求するものと価格。PDFで送れて、請求書でここから選べます。",
+  "pt": "O que você vende ou cobra, com preços. Envie em PDF e escolha dela numa fatura.",
+  "zh": "你出售或收费的项目和价格。可做成 PDF 发送，开发票时直接从中选取。"
+ },
+ "Put me in a scene": {
+  "de": "Mich in eine Szene setzen",
+  "es": "Ponme en una escena",
+  "fr": "Me mettre dans une scène",
+  "hi": "मुझे किसी दृश्य में डालें",
+  "it": "Mettimi in una scena",
+  "ja": "シーンに入れる",
+  "pt": "Me colocar numa cena",
+  "zh": "把我放进场景"
+ },
+ "Mood diary": {
+  "de": "Stimmungstagebuch",
+  "es": "Diario de ánimo",
+  "fr": "Journal d'humeur",
+  "hi": "मूड डायरी",
+  "it": "Diario dell'umore",
+  "ja": "気分日記",
+  "pt": "Diário de humor",
+  "zh": "心情日记"
+ },
+ "Watch a price": {
+  "de": "Einen Preis beobachten",
+  "es": "Vigilar un precio",
+  "fr": "Surveiller un prix",
+  "hi": "किसी कीमत पर नज़र रखें",
+  "it": "Tieni d'occhio un prezzo",
+  "ja": "価格をウォッチ",
+  "pt": "Vigiar um preço",
+  "zh": "监控一个价格"
+ },
+ "Log business miles": {
+  "de": "Geschäftsmeilen erfassen",
+  "es": "Registrar millas",
+  "fr": "Noter les miles pro",
+  "hi": "बिज़नेस मील दर्ज करें",
+  "it": "Registra le miglia",
+  "ja": "業務の走行を記録",
+  "pt": "Registrar milhas",
+  "zh": "记录商务里程"
+ },
+ "My price list": {
+  "de": "Meine Preisliste",
+  "es": "Mi lista de precios",
+  "fr": "Ma liste de prix",
+  "hi": "मेरी मूल्य सूची",
+  "it": "Il mio listino",
+  "ja": "自分の価格表",
+  "pt": "Minha lista de preços",
+  "zh": "我的价目表"
+ },
+ "Action": {
+  "de": "Action",
+  "es": "Acción",
+  "fr": "Action",
+  "hi": "एक्शन",
+  "it": "Azione",
+  "ja": "アクション",
+  "pt": "Ação",
+  "zh": "动作"
+ },
+ "Romantic": {
+  "de": "Romantisch",
+  "es": "Romántico",
+  "fr": "Romantique",
+  "hi": "रोमांटिक",
+  "it": "Romantico",
+  "ja": "ロマンチック",
+  "pt": "Romântico",
+  "zh": "浪漫"
+ },
+ "Scary": {
+  "de": "Gruselig",
+  "es": "Miedo",
+  "fr": "Effrayant",
+  "hi": "डरावना",
+  "it": "Pauroso",
+  "ja": "こわい",
+  "pt": "Assustador",
+  "zh": "恐怖"
+ },
+ "Famous": {
+  "de": "Berühmt",
+  "es": "Famoso",
+  "fr": "Célèbre",
+  "hi": "मशहूर",
+  "it": "Famoso",
+  "ja": "有名人",
+  "pt": "Famoso",
+  "zh": "成名"
+ },
+ "On the toilet": {
+  "de": "Auf dem Klo",
+  "es": "En el váter",
+  "fr": "Aux toilettes",
+  "hi": "टॉयलेट पर",
+  "it": "Sul water",
+  "ja": "トイレで",
+  "pt": "No banheiro",
+  "zh": "在马桶上"
+ },
+ "In jail": {
+  "de": "Im Knast",
+  "es": "En la cárcel",
+  "fr": "En prison",
+  "hi": "जेल में",
+  "it": "In prigione",
+  "ja": "刑務所で",
+  "pt": "Na cadeia",
+  "zh": "在监狱"
+ },
+ "Chased by a bull": {
+  "de": "Vom Stier gejagt",
+  "es": "Perseguido por un toro",
+  "fr": "Poursuivi par un taureau",
+  "hi": "सांड के पीछे पड़ने पर",
+  "it": "Inseguito da un toro",
+  "ja": "牛に追われる",
+  "pt": "Fugindo de um touro",
+  "zh": "被公牛追"
+ },
+ "Wanted poster": {
+  "de": "Steckbrief",
+  "es": "Cartel de se busca",
+  "fr": "Avis de recherche",
+  "hi": "वांटेड पोस्टर",
+  "it": "Manifesto ricercato",
+  "ja": "指名手配",
+  "pt": "Cartaz de procurado",
+  "zh": "通缉令"
+ },
+ "Flying a plane": {
+  "de": "Fliegt ein Flugzeug",
+  "es": "Pilotando un avión",
+  "fr": "Aux commandes d'un avion",
+  "hi": "हवाई जहाज़ उड़ाते",
+  "it": "Pilota un aereo",
+  "ja": "飛行機を操縦",
+  "pt": "Pilotando um avião",
+  "zh": "开飞机"
+ },
+ "This is fine": {
+  "de": "Alles gut",
+  "es": "Todo bien",
+  "fr": "Tout va bien",
+  "hi": "सब ठीक है",
+  "it": "Va tutto bene",
+  "ja": "大丈夫",
+  "pt": "Está tudo bem",
+  "zh": "没事的"
+ },
+ "Shark chase": {
+  "de": "Haijagd",
+  "es": "Persecución de tiburón",
+  "fr": "Poursuite de requin",
+  "hi": "शार्क से भागना",
+  "it": "Inseguito da uno squalo",
+  "ja": "サメから逃げる",
+  "pt": "Fugindo do tubarão",
+  "zh": "被鲨鱼追"
+ },
+ "Dinosaur run": {
+  "de": "Dino-Flucht",
+  "es": "Huida del dinosaurio",
+  "fr": "Fuite devant un dino",
+  "hi": "डायनासोर से भागना",
+  "it": "Fuga dal dinosauro",
+  "ja": "恐竜から逃げる",
+  "pt": "Fuga do dinossauro",
+  "zh": "躲恐龙"
+ },
+ "Superhero": {
+  "de": "Superheld",
+  "es": "Superhéroe",
+  "fr": "Super-héros",
+  "hi": "सुपरहीरो",
+  "it": "Supereroe",
+  "ja": "スーパーヒーロー",
+  "pt": "Super-herói",
+  "zh": "超级英雄"
+ },
+ "In space": {
+  "de": "Im Weltall",
+  "es": "En el espacio",
+  "fr": "Dans l'espace",
+  "hi": "अंतरिक्ष में",
+  "it": "Nello spazio",
+  "ja": "宇宙で",
+  "pt": "No espaço",
+  "zh": "在太空"
+ },
+ "Candlelit dinner": {
+  "de": "Candlelight-Dinner",
+  "es": "Cena con velas",
+  "fr": "Dîner aux chandelles",
+  "hi": "कैंडललाइट डिनर",
+  "it": "Cena a lume di candela",
+  "ja": "キャンドルディナー",
+  "pt": "Jantar à luz de velas",
+  "zh": "烛光晚餐"
+ },
+ "In Paris": {
+  "de": "In Paris",
+  "es": "En París",
+  "fr": "À Paris",
+  "hi": "पेरिस में",
+  "it": "A Parigi",
+  "ja": "パリで",
+  "pt": "Em Paris",
+  "zh": "在巴黎"
+ },
+ "The proposal": {
+  "de": "Der Antrag",
+  "es": "La propuesta",
+  "fr": "La demande",
+  "hi": "प्रपोज़",
+  "it": "La proposta",
+  "ja": "プロポーズ",
+  "pt": "O pedido",
+  "zh": "求婚"
+ },
+ "Haunted house": {
+  "de": "Spukhaus",
+  "es": "Casa encantada",
+  "fr": "Maison hantée",
+  "hi": "भूतिया घर",
+  "it": "Casa infestata",
+  "ja": "お化け屋敷",
+  "pt": "Casa assombrada",
+  "zh": "鬼屋"
+ },
+ "Vampire": {
+  "de": "Vampir",
+  "es": "Vampiro",
+  "fr": "Vampire",
+  "hi": "वैम्पायर",
+  "it": "Vampiro",
+  "ja": "吸血鬼",
+  "pt": "Vampiro",
+  "zh": "吸血鬼"
+ },
+ "Red carpet": {
+  "de": "Roter Teppich",
+  "es": "Alfombra roja",
+  "fr": "Tapis rouge",
+  "hi": "रेड कार्पेट",
+  "it": "Red carpet",
+  "ja": "レッドカーペット",
+  "pt": "Tapete vermelho",
+  "zh": "红毯"
+ },
+ "Rock star": {
+  "de": "Rockstar",
+  "es": "Estrella de rock",
+  "fr": "Rock star",
+  "hi": "रॉक स्टार",
+  "it": "Rockstar",
+  "ja": "ロックスター",
+  "pt": "Astro do rock",
+  "zh": "摇滚明星"
+ },
+ "Won the lottery": {
+  "de": "Lotto gewonnen",
+  "es": "Ganó la lotería",
+  "fr": "A gagné au loto",
+  "hi": "लॉटरी जीती",
+  "it": "Ha vinto alla lotteria",
+  "ja": "宝くじに当選",
+  "pt": "Ganhou na loteria",
+  "zh": "中彩票"
+ },
+ "Desert island": {
+  "de": "Einsame Insel",
+  "es": "Isla desierta",
+  "fr": "Île déserte",
+  "hi": "सुनसान टापू",
+  "it": "Isola deserta",
+  "ja": "無人島",
+  "pt": "Ilha deserta",
+  "zh": "荒岛"
+ },
+ "Medical": {
+  "de": "Medizinisch",
+  "es": "Médico",
+  "fr": "Médical",
+  "hi": "चिकित्सा",
+  "it": "Medico",
+  "ja": "医療",
+  "pt": "Médico",
+  "zh": "医疗"
+ },
+ "Charity": {
+  "de": "Wohltätigkeit",
+  "es": "Benéfico",
+  "fr": "Caritatif",
+  "hi": "दान",
+  "it": "Beneficenza",
+  "ja": "慈善",
+  "pt": "Caridade",
+  "zh": "慈善"
+ },
+ "goes above": {
+  "de": "steigt über",
+  "es": "sube de",
+  "fr": "passe au-dessus de",
+  "hi": "ऊपर जाए",
+  "it": "supera",
+  "ja": "を上回る",
+  "pt": "passa de",
+  "zh": "高于"
+ },
+ "drops below": {
+  "de": "fällt unter",
+  "es": "baja de",
+  "fr": "descend sous",
+  "hi": "नीचे गिरे",
+  "it": "scende sotto",
+  "ja": "を下回る",
+  "pt": "cai abaixo de",
+  "zh": "低于"
+ },
+ "changes at all": {
+  "de": "sich überhaupt ändert",
+  "es": "cambia",
+  "fr": "change",
+  "hi": "बदले",
+  "it": "cambia",
+  "ja": "変わったら",
+  "pt": "mudar",
+  "zh": "有任何变化"
+ },
+ "each": {
+  "de": "pro Stück",
+  "es": "cada uno",
+  "fr": "l'unité",
+  "hi": "प्रति",
+  "it": "cad.",
+  "ja": "各",
+  "pt": "cada",
+  "zh": "每个"
+ },
+ "per hour": {
+  "de": "pro Stunde",
+  "es": "por hora",
+  "fr": "de l'heure",
+  "hi": "प्रति घंटा",
+  "it": "all'ora",
+  "ja": "1時間あたり",
+  "pt": "por hora",
+  "zh": "每小时"
+ },
+ "per day": {
+  "de": "pro Tag",
+  "es": "por día",
+  "fr": "par jour",
+  "hi": "प्रति दिन",
+  "it": "al giorno",
+  "ja": "1日あたり",
+  "pt": "por dia",
+  "zh": "每天"
+ },
+ "per visit": {
+  "de": "pro Besuch",
+  "es": "por visita",
+  "fr": "par visite",
+  "hi": "प्रति विज़िट",
+  "it": "a visita",
+  "ja": "1回あたり",
+  "pt": "por visita",
+  "zh": "每次上门"
+ },
+ "per item": {
+  "de": "pro Stück",
+  "es": "por artículo",
+  "fr": "par article",
+  "hi": "प्रति आइटम",
+  "it": "a pezzo",
+  "ja": "1点あたり",
+  "pt": "por item",
+  "zh": "每件"
+ },
+ "per sq ft": {
+  "de": "pro Quadratfuß",
+  "es": "por pie²",
+  "fr": "par pi²",
+  "hi": "प्रति वर्ग फ़ुट",
+  "it": "al piede²",
+  "ja": "1平方フィートあたり",
+  "pt": "por pé²",
+  "zh": "每平方英尺"
+ },
+ "per m²": {
+  "de": "pro m²",
+  "es": "por m²",
+  "fr": "par m²",
+  "hi": "प्रति m²",
+  "it": "al m²",
+  "ja": "1m²あたり",
+  "pt": "por m²",
+  "zh": "每平方米"
+ },
+ "per mile": {
+  "de": "pro Meile",
+  "es": "por milla",
+  "fr": "par mile",
+  "hi": "प्रति मील",
+  "it": "a miglio",
+  "ja": "1マイルあたり",
+  "pt": "por milha",
+  "zh": "每英里"
+ },
+ "PRICE LIST": {
+  "de": "PREISLISTE",
+  "es": "LISTA DE PRECIOS",
+  "fr": "LISTE DE PRIX",
+  "hi": "मूल्य सूची",
+  "it": "LISTINO PREZZI",
+  "ja": "価格表",
+  "pt": "LISTA DE PREÇOS",
+  "zh": "价目表"
+ },
+ "The street you grew up on": {
+  "de": "Die Straße, in der du aufgewachsen bist",
+  "es": "La calle donde creciste",
+  "fr": "La rue où vous avez grandi",
+  "hi": "वह गली जहाँ आप बड़े हुए",
+  "it": "La via in cui sei cresciuto",
+  "ja": "育った通りの名前",
+  "pt": "A rua onde você cresceu",
+  "zh": "你长大的那条街"
+ },
+ "Your first pet's name": {
+  "de": "Name deines ersten Haustiers",
+  "es": "El nombre de tu primera mascota",
+  "fr": "Le nom de votre premier animal",
+  "hi": "आपके पहले पालतू का नाम",
+  "it": "Il nome del tuo primo animale",
+  "ja": "初めて飼ったペットの名前",
+  "pt": "O nome do seu primeiro pet",
+  "zh": "你第一只宠物的名字"
+ },
+ "Your childhood best friend's first name": {
+  "de": "Vorname deiner besten Kindheitsfreundin/deines besten Kindheitsfreundes",
+  "es": "El nombre de tu mejor amigo de la infancia",
+  "fr": "Le prénom de votre meilleur ami d'enfance",
+  "hi": "बचपन के सबसे अच्छे दोस्त का नाम",
+  "it": "Il nome del tuo migliore amico d'infanzia",
+  "ja": "子どもの頃の親友の名前",
+  "pt": "O nome do seu melhor amigo de infância",
+  "zh": "你童年最好朋友的名字"
+ },
+ "The city where your parents met": {
+  "de": "Die Stadt, in der sich deine Eltern kennenlernten",
+  "es": "La ciudad donde se conocieron tus padres",
+  "fr": "La ville où vos parents se sont rencontrés",
+  "hi": "वह शहर जहाँ आपके माता-पिता मिले",
+  "it": "La città dove si sono conosciuti i tuoi genitori",
+  "ja": "両親が出会った街",
+  "pt": "A cidade onde seus pais se conheceram",
+  "zh": "你父母相识的城市"
+ },
+ "Your favourite teacher's last name": {
+  "de": "Nachname deiner Lieblingslehrkraft",
+  "es": "El apellido de tu profesor favorito",
+  "fr": "Le nom de votre professeur préféré",
+  "hi": "आपके पसंदीदा शिक्षक का उपनाम",
+  "it": "Il cognome del tuo insegnante preferito",
+  "ja": "好きだった先生の名字",
+  "pt": "O sobrenome do seu professor favorito",
+  "zh": "你最喜欢的老师的姓"
+ },
+ "A food you hated as a child": {
+  "de": "Ein Essen, das du als Kind gehasst hast",
+  "es": "Una comida que odiabas de niño",
+  "fr": "Un plat que vous détestiez enfant",
+  "hi": "बचपन में नापसंद खाना",
+  "it": "Un cibo che odiavi da bambino",
+  "ja": "子どもの頃に嫌いだった食べ物",
+  "pt": "Uma comida que você odiava quando criança",
+  "zh": "你小时候讨厌的食物"
+ },
+ "Saved. We hope tomorrow is just as beautiful.": {
+  "de": "Gespeichert. Wir hoffen, morgen wird genauso schön.",
+  "es": "Guardado. Ojalá mañana sea igual de bonito.",
+  "fr": "Enregistré. Nous espérons que demain sera tout aussi beau.",
+  "hi": "सहेज लिया। उम्मीद है कल भी इतना ही खूबसूरत हो।",
+  "it": "Salvato. Speriamo che domani sia altrettanto bello.",
+  "ja": "保存しました。明日も素敵な一日になりますように。",
+  "pt": "Salvo. Que amanhã seja tão lindo quanto hoje.",
+  "zh": "已保存。愿明天也一样美好。"
+ },
+ "Saved. We hope tomorrow is kinder to you.": {
+  "de": "Gespeichert. Wir hoffen, morgen ist gnädiger zu dir.",
+  "es": "Guardado. Ojalá mañana sea más amable contigo.",
+  "fr": "Enregistré. Nous espérons que demain sera plus doux pour vous.",
+  "hi": "सहेज लिया। उम्मीद है कल आपके लिए बेहतर हो।",
+  "it": "Salvato. Speriamo che domani sia più gentile con te.",
+  "ja": "保存しました。明日はもっといい日になりますように。",
+  "pt": "Salvo. Que amanhã seja mais gentil com você.",
+  "zh": "已保存。愿明天对你温柔一些。"
+ },
+ "Use 4 to 8 numbers.": {
+  "de": "Nutze 4 bis 8 Ziffern.",
+  "es": "Usa de 4 a 8 números.",
+  "fr": "Utilisez 4 à 8 chiffres.",
+  "hi": "4 से 8 अंक इस्तेमाल करें।",
+  "it": "Usa da 4 a 8 cifre.",
+  "ja": "4〜8桁の数字にしてください。",
+  "pt": "Use de 4 a 8 números.",
+  "zh": "请使用 4 到 8 位数字。"
+ },
+ "Too easy to guess — avoid one digit repeated.": {
+  "de": "Zu leicht zu erraten – keine wiederholte Ziffer.",
+  "es": "Muy fácil de adivinar: evita repetir un dígito.",
+  "fr": "Trop facile à deviner — évitez un chiffre répété.",
+  "hi": "अंदाज़ा लगाना आसान — एक ही अंक दोहराने से बचें।",
+  "it": "Troppo facile: evita una cifra ripetuta.",
+  "ja": "推測されやすいです。同じ数字の繰り返しは避けて。",
+  "pt": "Fácil demais — evite repetir um dígito.",
+  "zh": "太容易猜——别用重复的数字。"
+ },
+ "Too easy to guess — avoid 1234-style runs.": {
+  "de": "Zu leicht zu erraten – keine Folgen wie 1234.",
+  "es": "Muy fácil de adivinar: evita secuencias tipo 1234.",
+  "fr": "Trop facile à deviner — évitez les suites type 1234.",
+  "hi": "अंदाज़ा लगाना आसान — 1234 जैसे क्रम से बचें।",
+  "it": "Troppo facile: evita sequenze tipo 1234.",
+  "ja": "推測されやすいです。1234のような並びは避けて。",
+  "pt": "Fácil demais — evite sequências tipo 1234.",
+  "zh": "太容易猜——别用 1234 这样的连号。"
+ },
+ "Couldn't save — try again.": {
+  "de": "Speichern fehlgeschlagen – nochmal versuchen.",
+  "es": "No se pudo guardar; inténtalo de nuevo.",
+  "fr": "Impossible d'enregistrer — réessayez.",
+  "hi": "सहेज नहीं सका — फिर कोशिश करें।",
+  "it": "Impossibile salvare, riprova.",
+  "ja": "保存できませんでした。もう一度お試しください。",
+  "pt": "Não foi possível salvar — tente de novo.",
+  "zh": "保存失败，请重试。"
+ },
+ "Tenzy needs the microphone to record — allow it in Settings, or just tap Good or Bad.": {
+  "de": "Tenzy braucht das Mikrofon – erlaube es in den Einstellungen oder tippe einfach Gut oder Schlecht.",
+  "es": "Tenzy necesita el micrófono para grabar; permítelo en Ajustes o simplemente toca Bueno o Malo.",
+  "fr": "Tenzy a besoin du micro pour enregistrer — autorisez-le dans Réglages, ou touchez simplement Bonne ou Mauvaise.",
+  "hi": "रिकॉर्ड करने के लिए Tenzy को माइक्रोफ़ोन चाहिए — Settings में अनुमति दें, या बस अच्छा या बुरा टैप करें।",
+  "it": "Tenzy ha bisogno del microfono: consentilo in Impostazioni, o tocca semplicemente Bella o Brutta.",
+  "ja": "録音にはマイクが必要です。設定で許可するか、「いい日」「悪い日」をタップしてください。",
+  "pt": "O Tenzy precisa do microfone para gravar — permita em Ajustes, ou só toque em Bom ou Ruim.",
+  "zh": "录音需要麦克风——请在“设置”中允许，或直接点“好”或“不好”。"
+ },
+ "That's not it — try again.": {
+  "de": "Das ist sie nicht – nochmal versuchen.",
+  "es": "No es ese; inténtalo de nuevo.",
+  "fr": "Ce n'est pas ça — réessayez.",
+  "hi": "यह सही नहीं — फिर कोशिश करें।",
+  "it": "Non è questo, riprova.",
+  "ja": "違います。もう一度。",
+  "pt": "Não é esse — tente de novo.",
+  "zh": "不对，请再试一次。"
+ },
+ "The two PINs don't match.": {
+  "de": "Die beiden PINs stimmen nicht überein.",
+  "es": "Los dos PIN no coinciden.",
+  "fr": "Les deux codes ne correspondent pas.",
+  "hi": "दोनों PIN मेल नहीं खाते।",
+  "it": "I due PIN non corrispondono.",
+  "ja": "2つのPINが一致しません。",
+  "pt": "Os dois PINs não conferem.",
+  "zh": "两次 PIN 不一致。"
+ },
+ "That answer doesn't match. Capitals and spaces don't matter — try again.": {
+  "de": "Die Antwort passt nicht. Groß-/Kleinschreibung und Leerzeichen egal – nochmal.",
+  "es": "Esa respuesta no coincide. Mayúsculas y espacios dan igual; inténtalo de nuevo.",
+  "fr": "Cette réponse ne correspond pas. Majuscules et espaces sans importance — réessayez.",
+  "hi": "जवाब मेल नहीं खाता। बड़े-छोटे अक्षर और स्पेस से फ़र्क नहीं पड़ता — फिर कोशिश करें।",
+  "it": "La risposta non corrisponde. Maiuscole e spazi non contano: riprova.",
+  "ja": "答えが一致しません。大文字小文字や空白は関係ありません。もう一度。",
+  "pt": "Essa resposta não confere. Maiúsculas e espaços não importam — tente de novo.",
+  "zh": "答案不匹配。大小写和空格不影响，请再试一次。"
+ },
+ "Choose a photo of someone": {
+  "de": "Foto von jemandem wählen",
+  "es": "Elige una foto de alguien",
+  "fr": "Choisis une photo de quelqu'un",
+  "hi": "किसी की फ़ोटो चुनें",
+  "it": "Scegli la foto di qualcuno",
+  "ja": "人の写真を選ぶ",
+  "pt": "Escolha a foto de alguém",
+  "zh": "选一张人物照片"
+ },
+ "Another one": {
+  "de": "Noch eins",
+  "es": "Otra",
+  "fr": "Une autre",
+  "hi": "एक और",
+  "it": "Un'altra",
+  "ja": "もう一枚",
+  "pt": "Outra",
+  "zh": "再来一张"
+ },
+ "Surprise me": {
+  "de": "Überrasch mich",
+  "es": "Sorpréndeme",
+  "fr": "Surprends-moi",
+  "hi": "सरप्राइज़ करें",
+  "it": "Sorprendimi",
+  "ja": "おまかせ",
+  "pt": "Me surpreenda",
+  "zh": "给我惊喜"
+ },
+ "Drawing your scene…": {
+  "de": "Deine Szene wird gezeichnet…",
+  "es": "Dibujando tu escena…",
+  "fr": "Dessin de ta scène…",
+  "hi": "आपका सीन बन रहा है…",
+  "it": "Disegno la tua scena…",
+  "ja": "シーンを描いています…",
+  "pt": "Desenhando sua cena…",
+  "zh": "正在绘制你的场景…"
+ },
+ "Recording — what made it good?": {
+  "de": "Aufnahme – was war gut?",
+  "es": "Grabando: ¿qué lo hizo bueno?",
+  "fr": "Enregistrement — qu'est-ce qui l'a rendue bonne ?",
+  "hi": "रिकॉर्डिंग — क्या अच्छा रहा?",
+  "it": "Registrazione: cosa l'ha resa bella?",
+  "ja": "録音中 — 何がよかった？",
+  "pt": "Gravando — o que foi bom?",
+  "zh": "录音中——什么让今天美好？"
+ },
+ "Stop and save": {
+  "de": "Stoppen und speichern",
+  "es": "Detener y guardar",
+  "fr": "Arrêter et enregistrer",
+  "hi": "रोकें और सहेजें",
+  "it": "Ferma e salva",
+  "ja": "停止して保存",
+  "pt": "Parar e salvar",
+  "zh": "停止并保存"
+ },
+ "Saved — a good day": {
+  "de": "Gespeichert – ein guter Tag",
+  "es": "Guardado: un buen día",
+  "fr": "Enregistré : une bonne journée",
+  "hi": "सेव हो गया — अच्छा दिन",
+  "it": "Salvato: una bella giornata",
+  "ja": "保存しました — いい日",
+  "pt": "Guardado — um bom dia",
+  "zh": "已保存——美好的一天"
+ },
+ "Want to say what made it good? A few words is plenty — it's optional.": {
+  "de": "Magst du sagen, was ihn gut gemacht hat? Ein paar Worte reichen – ganz freiwillig.",
+  "es": "¿Quieres contar qué lo hizo bueno? Unas palabras bastan; es opcional.",
+  "fr": "Envie de dire ce qui l'a rendue bonne ? Quelques mots suffisent — c'est facultatif.",
+  "hi": "बताना चाहेंगे कि दिन अच्छा क्यों रहा? कुछ शब्द काफ़ी हैं — यह ज़रूरी नहीं।",
+  "it": "Vuoi dire cosa l'ha resa bella? Bastano poche parole: è facoltativo.",
+  "ja": "何が良かったか話してみますか？ひとことで十分です（任意）。",
+  "pt": "Queres dizer o que o tornou bom? Umas palavras chegam — é opcional.",
+  "zh": "想说说今天为什么不错吗？几句话就够了——可选。"
+ },
+ "Record a short message": {
+  "de": "Kurze Nachricht aufnehmen",
+  "es": "Grabar un mensaje corto",
+  "fr": "Enregistrer un court message",
+  "hi": "छोटा संदेश रिकॉर्ड करें",
+  "it": "Registra un breve messaggio",
+  "ja": "短いメッセージを録音",
+  "pt": "Gravar uma mensagem curta",
+  "zh": "录一段简短的话"
+ },
+ "That's all — I'm done": {
+  "de": "Das war's – fertig",
+  "es": "Eso es todo, ya está",
+  "fr": "C'est tout — terminé",
+  "hi": "बस इतना — हो गया",
+  "it": "È tutto, ho finito",
+  "ja": "これで終わり",
+  "pt": "É tudo — terminei",
+  "zh": "就这样，完成"
+ },
+ "Oops — it was a hard day": {
+  "de": "Hoppla – es war ein schwerer Tag",
+  "es": "Uy, fue un día difícil",
+  "fr": "Oups — c'était une journée difficile",
+  "hi": "अरे — दिन मुश्किल था",
+  "it": "Ops, è stata una giornata difficile",
+  "ja": "間違えた — つらい日だった",
+  "pt": "Ups — foi um dia difícil",
+  "zh": "哎呀——其实是艰难的一天"
+ },
+ "Today so far:": {
+  "de": "Heute bisher:",
+  "es": "Hoy por ahora:",
+  "fr": "Aujourd'hui pour l'instant :",
+  "hi": "आज अब तक:",
+  "it": "Oggi finora:",
+  "ja": "今日はここまで：",
+  "pt": "Hoje até agora:",
+  "zh": "今天到目前为止："
+ },
+ "a good day": {
+  "de": "ein guter Tag",
+  "es": "un buen día",
+  "fr": "une bonne journée",
+  "hi": "अच्छा दिन",
+  "it": "una bella giornata",
+  "ja": "いい日",
+  "pt": "um dia bom",
+  "zh": "美好的一天"
+ },
+ "voice note(s)": {
+  "de": "Sprachnotiz(en)",
+  "es": "nota(s) de voz",
+  "fr": "note(s) vocale(s)",
+  "hi": "वॉइस नोट",
+  "it": "nota/e vocale/i",
+  "ja": "件の音声メモ",
+  "pt": "nota(s) de voz",
+  "zh": "条语音"
+ },
+ "Review my days": {
+  "de": "Meine Tage ansehen",
+  "es": "Ver mis días",
+  "fr": "Revoir mes journées",
+  "hi": "मेरे दिन देखें",
+  "it": "Rivedi le mie giornate",
+  "ja": "日々を振り返る",
+  "pt": "Rever meus dias",
+  "zh": "回顾我的日子"
+ },
+ "Ask me every evening": {
+  "de": "Frag mich jeden Abend",
+  "es": "Pregúntame cada noche",
+  "fr": "Me demander chaque soir",
+  "hi": "हर शाम मुझसे पूछें",
+  "it": "Chiedimelo ogni sera",
+  "ja": "毎晩たずねて",
+  "pt": "Me pergunte toda noite",
+  "zh": "每晚问我"
+ },
+ "At": {
+  "de": "Um",
+  "es": "A las",
+  "fr": "À",
+  "hi": "समय",
+  "it": "Alle",
+  "ja": "時刻",
+  "pt": "Às",
+  "zh": "时间"
+ },
+ "You can answer Good or Bad right from the notification.": {
+  "de": "Du kannst direkt in der Mitteilung mit Gut oder Schlecht antworten.",
+  "es": "Puedes responder Bueno o Malo desde la propia notificación.",
+  "fr": "Vous pouvez répondre Bonne ou Mauvaise directement depuis la notification.",
+  "hi": "आप सूचना से ही अच्छा या बुरा जवाब दे सकते हैं।",
+  "it": "Puoi rispondere Bella o Brutta direttamente dalla notifica.",
+  "ja": "通知からそのまま「いい日」「悪い日」で答えられます。",
+  "pt": "Dá pra responder Bom ou Ruim direto na notificação.",
+  "zh": "可直接在通知里回答“好”或“不好”。"
+ },
+ "Saving a day never needs your PIN. Looking back does. Your diary is encrypted on this phone and never uploaded.": {
+  "de": "Zum Speichern brauchst du nie die PIN, zum Zurückschauen schon. Dein Tagebuch ist auf diesem Handy verschlüsselt und wird nie hochgeladen.",
+  "es": "Guardar un día nunca pide tu PIN. Revisar el pasado sí. Tu diario está cifrado en este teléfono y nunca se sube.",
+  "fr": "Enregistrer une journée ne demande jamais votre code. Revenir en arrière, si. Votre journal est chiffré sur ce téléphone et jamais envoyé.",
+  "hi": "दिन सहेजने के लिए PIN कभी नहीं चाहिए। पीछे देखने के लिए चाहिए। आपकी डायरी इसी फ़ोन पर एन्क्रिप्टेड है और कभी अपलोड नहीं होती।",
+  "it": "Salvare una giornata non chiede mai il PIN. Guardare indietro sì. Il diario è cifrato su questo telefono e non viene mai caricato.",
+  "ja": "記録にPINは不要。振り返るときだけ必要です。日記はこのスマホ内で暗号化され、アップロードされません。",
+  "pt": "Salvar um dia nunca pede o PIN. Olhar para trás pede. Seu diário é criptografado neste celular e nunca é enviado.",
+  "zh": "保存一天从不需要 PIN，回顾时才需要。你的日记在这部手机上加密，从不上传。"
+ },
+ "Bad day": {
+  "de": "Schlechter Tag",
+  "es": "Mal día",
+  "fr": "Mauvaise journée",
+  "hi": "बुरा दिन",
+  "it": "Brutta giornata",
+  "ja": "悪い日",
+  "pt": "Dia ruim",
+  "zh": "糟糕的一天"
+ },
+ "Good day": {
+  "de": "Guter Tag",
+  "es": "Buen día",
+  "fr": "Bonne journée",
+  "hi": "अच्छा दिन",
+  "it": "Bella giornata",
+  "ja": "いい日",
+  "pt": "Dia bom",
+  "zh": "美好的一天"
+ },
+ "My days": {
+  "de": "Meine Tage",
+  "es": "Mis días",
+  "fr": "Mes journées",
+  "hi": "मेरे दिन",
+  "it": "Le mie giornate",
+  "ja": "私の日々",
+  "pt": "Meus dias",
+  "zh": "我的日子"
+ },
+ "Enter your diary PIN": {
+  "de": "Tagebuch-PIN eingeben",
+  "es": "Introduce el PIN del diario",
+  "fr": "Saisissez le code du journal",
+  "hi": "डायरी का PIN डालें",
+  "it": "Inserisci il PIN del diario",
+  "ja": "日記のPINを入力",
+  "pt": "Digite o PIN do diário",
+  "zh": "输入日记 PIN"
+ },
+ "Forgot your PIN?": {
+  "de": "PIN vergessen?",
+  "es": "¿Olvidaste el PIN?",
+  "fr": "Code oublié ?",
+  "hi": "PIN भूल गए?",
+  "it": "PIN dimenticato?",
+  "ja": "PINを忘れた？",
+  "pt": "Esqueceu o PIN?",
+  "zh": "忘记 PIN？"
+ },
+ "Choose a PIN only you know. You'll need it to look back at your days — not to save them.": {
+  "de": "Wähle eine PIN, die nur du kennst. Du brauchst sie zum Zurückschauen – nicht zum Speichern.",
+  "es": "Elige un PIN que solo tú sepas. Lo necesitarás para revisar tus días, no para guardarlos.",
+  "fr": "Choisissez un code que vous seul connaissez. Il sert à revoir vos journées, pas à les enregistrer.",
+  "hi": "ऐसा PIN चुनें जो सिर्फ़ आप जानते हों। दिन देखने के लिए चाहिए होगा — सहेजने के लिए नहीं।",
+  "it": "Scegli un PIN che conosci solo tu. Serve per rivedere le giornate, non per salvarle.",
+  "ja": "自分だけが知るPINを。振り返るときに必要で、記録には不要です。",
+  "pt": "Escolha um PIN que só você saiba. Ele serve para rever seus dias — não para salvar.",
+  "zh": "设置只有你知道的 PIN。回顾时需要，保存时不需要。"
+ },
+ "If you forget it": {
+  "de": "Falls du sie vergisst",
+  "es": "Si lo olvidas",
+  "fr": "Si vous l'oubliez",
+  "hi": "अगर भूल जाएँ",
+  "it": "Se lo dimentichi",
+  "ja": "忘れたときのために",
+  "pt": "Se esquecer",
+  "zh": "如果忘记了"
+ },
+ "Your answer": {
+  "de": "Deine Antwort",
+  "es": "Tu respuesta",
+  "fr": "Votre réponse",
+  "hi": "आपका जवाब",
+  "it": "La tua risposta",
+  "ja": "あなたの答え",
+  "pt": "Sua resposta",
+  "zh": "你的答案"
+ },
+ "If you forget the PIN, this answer lets you set a new one. Pick something you'll always remember and others don't know. Capitals don't matter.": {
+  "de": "Wenn du die PIN vergisst, kannst du mit dieser Antwort eine neue setzen. Wähle etwas, das du nie vergisst und andere nicht wissen. Groß-/Kleinschreibung egal.",
+  "es": "Si olvidas el PIN, esta respuesta te deja poner uno nuevo. Elige algo que siempre recordarás y otros no saben. Las mayúsculas dan igual.",
+  "fr": "Si vous oubliez le code, cette réponse permet d'en choisir un nouveau. Choisissez quelque chose que vous n'oublierez pas et que les autres ignorent. Majuscules sans importance.",
+  "hi": "PIN भूलने पर यह जवाब नया PIN बनाने देता है। ऐसा कुछ चुनें जो आप हमेशा याद रखें और दूसरे न जानें। बड़े-छोटे अक्षरों से फ़र्क नहीं पड़ता।",
+  "it": "Se dimentichi il PIN, questa risposta ti permette di impostarne uno nuovo. Scegli qualcosa che ricorderai sempre e che altri non sanno. Le maiuscole non contano.",
+  "ja": "PINを忘れたら、この答えで新しいPINを設定できます。自分は忘れず、他人は知らないものを。大文字小文字は区別しません。",
+  "pt": "Se esquecer o PIN, esta resposta deixa você criar outro. Escolha algo que você sempre lembra e os outros não sabem. Maiúsculas não importam.",
+  "zh": "忘记 PIN 时，可用这个答案重设。选一个你永远记得、别人不知道的。不区分大小写。"
+ },
+ "Lock my diary": {
+  "de": "Tagebuch sperren",
+  "es": "Bloquear mi diario",
+  "fr": "Verrouiller mon journal",
+  "hi": "मेरी डायरी लॉक करें",
+  "it": "Blocca il mio diario",
+  "ja": "日記をロック",
+  "pt": "Trancar meu diário",
+  "zh": "锁定我的日记"
+ },
+ "Answer your recovery question": {
+  "de": "Beantworte deine Wiederherstellungsfrage",
+  "es": "Responde a tu pregunta de recuperación",
+  "fr": "Répondez à votre question de récupération",
+  "hi": "अपने रिकवरी सवाल का जवाब दें",
+  "it": "Rispondi alla domanda di recupero",
+  "ja": "復旧用の質問に答える",
+  "pt": "Responda à sua pergunta de recuperação",
+  "zh": "回答你的找回问题"
+ },
+ "Check": {
+  "de": "Prüfen",
+  "es": "Comprobar",
+  "fr": "Vérifier",
+  "hi": "जाँचें",
+  "it": "Verifica",
+  "ja": "確認",
+  "pt": "Verificar",
+  "zh": "验证"
+ },
+ "good": {
+  "de": "gut",
+  "es": "buenos",
+  "fr": "bonnes",
+  "hi": "अच्छे",
+  "it": "belle",
+  "ja": "いい日",
+  "pt": "bons",
+  "zh": "好"
+ },
+ "hard": {
+  "de": "schwer",
+  "es": "difíciles",
+  "fr": "difficiles",
+  "hi": "मुश्किल",
+  "it": "difficili",
+  "ja": "大変な日",
+  "pt": "difíceis",
+  "zh": "难"
+ },
+ "days in a row": {
+  "de": "Tage in Folge",
+  "es": "días seguidos",
+  "fr": "jours d'affilée",
+  "hi": "दिन लगातार",
+  "it": "giorni di fila",
+  "ja": "日連続",
+  "pt": "dias seguidos",
+  "zh": "天连续"
+ },
+ "A good day": {
+  "de": "Ein guter Tag",
+  "es": "Un buen día",
+  "fr": "Une bonne journée",
+  "hi": "एक अच्छा दिन",
+  "it": "Una bella giornata",
+  "ja": "いい日",
+  "pt": "Um dia bom",
+  "zh": "美好的一天"
+ },
+ "You logged the day with one tap — no voice note.": {
+  "de": "Du hast den Tag mit einem Tipp eingetragen – ohne Sprachnotiz.",
+  "es": "Registraste el día con un toque, sin nota de voz.",
+  "fr": "Vous avez noté la journée d'un geste — sans note vocale.",
+  "hi": "आपने दिन एक टैप से दर्ज किया — कोई वॉइस नोट नहीं।",
+  "it": "Hai registrato la giornata con un tocco, senza nota vocale.",
+  "ja": "ワンタップで記録しました（音声メモなし）。",
+  "pt": "Você registrou o dia com um toque — sem nota de voz.",
+  "zh": "你用一键记录了这一天——没有语音。"
+ },
+ "Voice note — tap play to listen.": {
+  "de": "Sprachnotiz – zum Anhören auf Play tippen.",
+  "es": "Nota de voz: toca reproducir para escucharla.",
+  "fr": "Note vocale — touchez lecture pour l'écouter.",
+  "hi": "वॉइस नोट — सुनने के लिए प्ले दबाएँ।",
+  "it": "Nota vocale: tocca play per ascoltarla.",
+  "ja": "音声メモ — 再生をタップして聞く。",
+  "pt": "Nota de voz — toque em reproduzir para ouvir.",
+  "zh": "语音——点播放收听。"
+ },
+ "Recording — what made it hard?": {
+  "de": "Aufnahme – was war schwer?",
+  "es": "Grabando: ¿qué lo hizo difícil?",
+  "fr": "Enregistrement — qu'est-ce qui l'a rendue difficile ?",
+  "hi": "रिकॉर्डिंग — क्या मुश्किल रहा?",
+  "it": "Registrazione: cosa l'ha resa difficile?",
+  "ja": "録音中 — 何が大変だった？",
+  "pt": "Gravando — o que foi difícil?",
+  "zh": "录音中——什么让今天不好过？"
+ },
+ "Saved — a hard day": {
+  "de": "Gespeichert – ein schwerer Tag",
+  "es": "Guardado: un día difícil",
+  "fr": "Enregistré : une journée difficile",
+  "hi": "सेव हो गया — मुश्किल दिन",
+  "it": "Salvato: una giornata difficile",
+  "ja": "保存しました — つらい日",
+  "pt": "Guardado — um dia difícil",
+  "zh": "已保存——艰难的一天"
+ },
+ "Want to say what made it hard? Getting it out can help — it's optional.": {
+  "de": "Magst du sagen, was ihn schwer gemacht hat? Es auszusprechen kann helfen – ganz freiwillig.",
+  "es": "¿Quieres contar qué lo hizo difícil? Sacarlo puede ayudar; es opcional.",
+  "fr": "Envie de dire ce qui l'a rendue difficile ? En parler peut aider — c'est facultatif.",
+  "hi": "बताना चाहेंगे कि दिन मुश्किल क्यों रहा? कह देने से मदद मिल सकती है — यह ज़रूरी नहीं।",
+  "it": "Vuoi dire cosa l'ha resa difficile? Tirarlo fuori può aiutare: è facoltativo.",
+  "ja": "何がつらかったか話してみますか？口に出すと楽になることも（任意）。",
+  "pt": "Queres dizer o que o tornou difícil? Desabafar pode ajudar — é opcional.",
+  "zh": "想说说今天为什么难熬吗？说出来可能会好受些——可选。"
+ },
+ "Oops — it was a good day": {
+  "de": "Hoppla – es war ein guter Tag",
+  "es": "Uy, fue un buen día",
+  "fr": "Oups — c'était une bonne journée",
+  "hi": "अरे — दिन अच्छा था",
+  "it": "Ops, è stata una bella giornata",
+  "ja": "間違えた — いい日だった",
+  "pt": "Ups — foi um bom dia",
+  "zh": "哎呀——其实是美好的一天"
+ },
+ "a hard day": {
+  "de": "ein schwerer Tag",
+  "es": "un día difícil",
+  "fr": "une journée difficile",
+  "hi": "मुश्किल दिन",
+  "it": "una giornata difficile",
+  "ja": "大変な日",
+  "pt": "um dia difícil",
+  "zh": "艰难的一天"
+ },
+ "My Day is locked": {
+  "de": "Mein Tag ist gesperrt",
+  "es": "Mi día está bloqueado",
+  "fr": "Ma journée est verrouillée",
+  "hi": "मेरा दिन लॉक है",
+  "it": "La mia giornata è bloccata",
+  "ja": "今日の記録はロック中",
+  "pt": "Meu dia está trancado",
+  "zh": "我的一天已锁定"
+ },
+ "Set a new PIN": {
+  "de": "Neue PIN festlegen",
+  "es": "Crear un PIN nuevo",
+  "fr": "Choisir un nouveau code",
+  "hi": "नया PIN सेट करें",
+  "it": "Imposta un nuovo PIN",
+  "ja": "新しいPINを設定",
+  "pt": "Criar um novo PIN",
+  "zh": "设置新 PIN"
+ },
+ "A hard day": {
+  "de": "Ein schwerer Tag",
+  "es": "Un día difícil",
+  "fr": "Une journée difficile",
+  "hi": "एक मुश्किल दिन",
+  "it": "Una giornata difficile",
+  "ja": "大変な日",
+  "pt": "Um dia difícil",
+  "zh": "艰难的一天"
+ },
+ "New PIN (4–8 numbers)": {
+  "de": "Neue PIN (4–8 Ziffern)",
+  "es": "Nuevo PIN (4–8 números)",
+  "fr": "Nouveau code (4 à 8 chiffres)",
+  "hi": "नया PIN (4–8 अंक)",
+  "it": "Nuovo PIN (4–8 cifre)",
+  "ja": "新しいPIN（4〜8桁）",
+  "pt": "Novo PIN (4–8 números)",
+  "zh": "新 PIN（4–8 位数字）"
+ },
+ "Save new PIN": {
+  "de": "Neue PIN speichern",
+  "es": "Guardar PIN nuevo",
+  "fr": "Enregistrer le nouveau code",
+  "hi": "नया PIN सहेजें",
+  "it": "Salva nuovo PIN",
+  "ja": "新しいPINを保存",
+  "pt": "Salvar novo PIN",
+  "zh": "保存新 PIN"
+ },
+ "Test": {
+  "de": "Test",
+  "es": "Prueba",
+  "fr": "Essai",
+  "hi": "टेस्ट",
+  "it": "Prova",
+  "ja": "テスト",
+  "pt": "Teste",
+  "zh": "测试"
+ },
+ "🟢 Good day": {
+  "de": "🟢 Guter Tag",
+  "es": "🟢 Buen día",
+  "fr": "🟢 Bonne journée",
+  "hi": "🟢 अच्छा दिन",
+  "it": "🟢 Bella giornata",
+  "ja": "🟢 いい日",
+  "pt": "🟢 Dia bom",
+  "zh": "🟢 美好的一天"
+ },
+ "🔴 Bad day": {
+  "de": "🔴 Schlechter Tag",
+  "es": "🔴 Mal día",
+  "fr": "🔴 Mauvaise journée",
+  "hi": "🔴 बुरा दिन",
+  "it": "🔴 Giornata no",
+  "ja": "🔴 悪い日",
+  "pt": "🔴 Dia ruim",
+  "zh": "🔴 糟糕的一天"
+ },
+ "🎙 Tell me about it": {
+  "de": "🎙 Erzähl mir davon",
+  "es": "🎙 Cuéntamelo",
+  "fr": "🎙 Raconte-moi",
+  "hi": "🎙 मुझे बताइए",
+  "it": "🎙 Raccontamelo",
+  "ja": "🎙 話してみて",
+  "pt": "🎙 Me conte",
+  "zh": "🎙 跟我说说"
+ },
+ "🎙 Add a short message": {
+  "de": "🎙 Kurze Nachricht hinzufügen",
+  "es": "🎙 Añade un mensaje corto",
+  "fr": "🎙 Ajoute un court message",
+  "hi": "🎙 छोटा संदेश जोड़ें",
+  "it": "🎙 Aggiungi un breve messaggio",
+  "ja": "🎙 短いメッセージを追加",
+  "pt": "🎙 Adicione uma mensagem curta",
+  "zh": "🎙 添加一句短语"
+ },
+ "next to": {
+  "de": "neben",
+  "es": "junto a",
+  "fr": "à côté de",
+  "hi": "के पास",
+  "it": "accanto a",
+  "ja": "の横",
+  "pt": "junto a",
+  "zh": "旁边"
+ },
+ "You'll hear when it changes.": {
+  "de": "Du hörst, wenn es sich ändert.",
+  "es": "Te avisaremos cuando cambie.",
+  "fr": "Vous serez prévenu quand il change.",
+  "hi": "बदलने पर आपको पता चलेगा।",
+  "it": "Ti avviseremo quando cambia.",
+  "ja": "変わったらお知らせします。",
+  "pt": "Você será avisado quando mudar.",
+  "zh": "变化时会通知你。"
+ },
+ "Tells you when it changes": {
+  "de": "Meldet sich, wenn es sich ändert",
+  "es": "Te avisa cuando cambie",
+  "fr": "Vous prévient quand il change",
+  "hi": "बदलने पर बताता है",
+  "it": "Ti avvisa quando cambia",
+  "ja": "変わったら知らせます",
+  "pt": "Avisa quando mudar",
+  "zh": "变化时通知你"
+ },
+ "Checked": {
+  "de": "Geprüft",
+  "es": "Comprobado",
+  "fr": "Vérifié",
+  "hi": "जाँचा गया",
+  "it": "Controllato",
+  "ja": "確認",
+  "pt": "Verificado",
+  "zh": "已检查"
+ },
+ "Open page": {
+  "de": "Seite öffnen",
+  "es": "Abrir página",
+  "fr": "Ouvrir la page",
+  "hi": "पेज खोलें",
+  "it": "Apri pagina",
+  "ja": "ページを開く",
+  "pt": "Abrir página",
+  "zh": "打开网页"
+ },
+ "Stop watching": {
+  "de": "Nicht mehr beobachten",
+  "es": "Dejar de vigilar",
+  "fr": "Ne plus surveiller",
+  "hi": "नज़र रखना बंद करें",
+  "it": "Smetti di controllare",
+  "ja": "見張りをやめる",
+  "pt": "Parar de acompanhar",
+  "zh": "停止关注"
+ },
+ "Paste the page link": {
+  "de": "Link der Seite einfügen",
+  "es": "Pega el enlace de la página",
+  "fr": "Collez le lien de la page",
+  "hi": "पेज का लिंक पेस्ट करें",
+  "it": "Incolla il link della pagina",
+  "ja": "ページのリンクを貼り付け",
+  "pt": "Cole o link da página",
+  "zh": "粘贴网页链接"
+ },
+ "Name, e.g. Running shoes": {
+  "de": "Name, z. B. Laufschuhe",
+  "es": "Nombre, p. ej. Zapatillas",
+  "fr": "Nom, ex. Chaussures de course",
+  "hi": "नाम, जैसे रनिंग शूज़",
+  "it": "Nome, es. Scarpe da corsa",
+  "ja": "名前（例：ランニングシューズ）",
+  "pt": "Nome, ex.: Tênis de corrida",
+  "zh": "名称，例如：跑鞋"
+ },
+ "The number": {
+  "de": "Die Zahl",
+  "es": "El número",
+  "fr": "Le nombre",
+  "hi": "नंबर",
+  "it": "Il numero",
+  "ja": "数値",
+  "pt": "O número",
+  "zh": "数字"
+ },
+ "Words next to it (optional), e.g. Price, Sale": {
+  "de": "Wörter daneben (optional), z. B. Preis, Angebot",
+  "es": "Palabras al lado (opcional), p. ej. Precio, Oferta",
+  "fr": "Mots à côté (facultatif), ex. Prix, Promo",
+  "hi": "पास के शब्द (वैकल्पिक), जैसे Price, Sale",
+  "it": "Parole vicine (facoltativo), es. Prezzo, Saldi",
+  "ja": "近くの言葉（任意）例：価格、セール",
+  "pt": "Palavras ao lado (opcional), ex.: Preço, Oferta",
+  "zh": "旁边的词（可选），例如：价格、特价"
+ },
+ "Checking…": {
+  "de": "Prüfe …",
+  "es": "Comprobando…",
+  "fr": "Vérification…",
+  "hi": "जाँच रहे हैं…",
+  "it": "Controllo…",
+  "ja": "確認中…",
+  "pt": "Verificando…",
+  "zh": "正在检查…"
+ },
+ "Not the right price? Tap the one to watch:": {
+  "de": "Nicht der richtige Preis? Tippe den an, der beobachtet werden soll:",
+  "es": "¿No es el precio correcto? Toca el que quieres vigilar:",
+  "fr": "Pas le bon prix ? Touchez celui à surveiller :",
+  "hi": "सही दाम नहीं? जिस पर नज़र रखनी है उस पर टैप करें:",
+  "it": "Non è il prezzo giusto? Tocca quello da tenere d'occhio:",
+  "ja": "違う価格？見張りたい価格をタップ：",
+  "pt": "Não é o preço certo? Toca no que queres vigiar:",
+  "zh": "不是这个价格？点选要关注的价格："
+ },
+ "Start watching": {
+  "de": "Beobachten starten",
+  "es": "Empezar a vigilar",
+  "fr": "Commencer",
+  "hi": "नज़र रखना शुरू करें",
+  "it": "Inizia a controllare",
+  "ja": "見張りを開始",
+  "pt": "Começar a acompanhar",
+  "zh": "开始关注"
+ },
+ "Watch a page": {
+  "de": "Seite beobachten",
+  "es": "Vigilar una página",
+  "fr": "Surveiller une page",
+  "hi": "पेज पर नज़र रखें",
+  "it": "Controlla una pagina",
+  "ja": "ページを見張る",
+  "pt": "Acompanhar uma página",
+  "zh": "关注一个网页"
+ },
+ "Up to 10 pages, to keep it light on your battery.": {
+  "de": "Bis zu 10 Seiten, damit es den Akku schont.",
+  "es": "Hasta 10 páginas, para cuidar la batería.",
+  "fr": "Jusqu'à 10 pages, pour ménager la batterie.",
+  "hi": "बैटरी बचाने के लिए अधिकतम 10 पेज।",
+  "it": "Fino a 10 pagine, per risparmiare batteria.",
+  "ja": "電池のため最大10ページまで。",
+  "pt": "Até 10 páginas, para poupar bateria.",
+  "zh": "最多 10 个网页，以节省电量。"
+ },
+ "Reads the page the way a browser first gets it. A few shops only show prices after running scripts — Check now tells you straight away if a page won't work. Nothing about you is sent anywhere.": {
+  "de": "Liest die Seite so, wie ein Browser sie zuerst bekommt. Manche Shops zeigen Preise erst nach Skripten – Jetzt prüfen sagt sofort, wenn eine Seite nicht geht. Nichts über dich wird gesendet.",
+  "es": "Lee la página como la recibe un navegador al principio. Algunas tiendas solo muestran precios tras ejecutar scripts; Comprobar ahora te dice al momento si no funciona. No se envía nada sobre ti.",
+  "fr": "Lit la page comme un navigateur la reçoit d'abord. Certaines boutiques n'affichent les prix qu'après des scripts — Vérifier vous le dit tout de suite. Rien sur vous n'est envoyé.",
+  "hi": "पेज वैसे पढ़ता है जैसे ब्राउज़र पहले पाता है। कुछ दुकानें स्क्रिप्ट चलने के बाद ही कीमत दिखाती हैं — अभी जाँचें तुरंत बता देगा। आपकी कोई जानकारी नहीं भेजी जाती।",
+  "it": "Legge la pagina come la riceve all'inizio un browser. Alcuni negozi mostrano i prezzi solo dopo gli script: Controlla ora te lo dice subito. Nulla su di te viene inviato.",
+  "ja": "ブラウザが最初に受け取る形でページを読みます。スクリプト実行後にしか価格を出さない店もあります — 「今すぐ確認」ですぐわかります。あなたの情報は送信されません。",
+  "pt": "Lê a página como o navegador a recebe primeiro. Algumas lojas só mostram preços após scripts — Verificar agora avisa na hora. Nada sobre você é enviado.",
+  "zh": "按浏览器最初拿到的样子读取网页。少数商店要运行脚本后才显示价格——“立即检查”会马上告诉你。不会发送任何关于你的信息。"
+ },
+ "It's already past your number — you'd get an alert on the first check.": {
+  "de": "Schon über deiner Zahl – du bekommst beim ersten Check eine Meldung.",
+  "es": "Ya ha pasado tu número: recibirás un aviso en la primera revisión.",
+  "fr": "Déjà au-delà de votre nombre — alerte dès la première vérification.",
+  "hi": "यह पहले ही आपकी सीमा पार है — पहली जाँच पर सूचना मिलेगी।",
+  "it": "Ha già superato il tuo numero: riceverai un avviso al primo controllo.",
+  "ja": "すでに基準を超えています — 最初のチェックでお知らせします。",
+  "pt": "Já passou do seu número — você recebe um alerta na primeira verificação.",
+  "zh": "已经越过你的数字——第一次检查就会提醒。"
+ },
+ "Not past your number yet — you'll get one alert when it is.": {
+  "de": "Noch nicht über deiner Zahl – du bekommst eine Meldung, wenn es so weit ist.",
+  "es": "Aún no pasa tu número; recibirás un aviso cuando lo haga.",
+  "fr": "Pas encore au-delà — une alerte quand ce sera le cas.",
+  "hi": "अभी सीमा पार नहीं — पार होने पर एक सूचना मिलेगी।",
+  "it": "Non ha ancora superato il tuo numero: riceverai un avviso quando succede.",
+  "ja": "まだ基準を超えていません — 超えたら1回お知らせします。",
+  "pt": "Ainda não passou — você recebe um alerta quando passar.",
+  "zh": "还没越过你的数字——越过时会提醒一次。"
+ },
+ "No number found on the page.": {
+  "de": "Keine Zahl auf der Seite gefunden.",
+  "es": "No se encontró ningún número en la página.",
+  "fr": "Aucun nombre trouvé sur la page.",
+  "hi": "पेज पर कोई नंबर नहीं मिला।",
+  "it": "Nessun numero trovato nella pagina.",
+  "ja": "ページに数値が見つかりません。",
+  "pt": "Nenhum número encontrado na página.",
+  "zh": "网页上没有找到数字。"
+ },
+ "Check now": {
+  "de": "Jetzt prüfen",
+  "es": "Comprobar ahora",
+  "fr": "Vérifier",
+  "hi": "अभी जाँचें",
+  "it": "Controlla ora",
+  "ja": "今すぐ確認",
+  "pt": "Verificar agora",
+  "zh": "立即检查"
+ },
+ "Check all now": {
+  "de": "Alle jetzt prüfen",
+  "es": "Comprobar todo ahora",
+  "fr": "Tout vérifier",
+  "hi": "सब अभी जाँचें",
+  "it": "Controlla tutto ora",
+  "ja": "今すぐすべて確認",
+  "pt": "Verificar tudo agora",
+  "zh": "立即全部检查"
+ },
+ "Tap to see it.": {
+  "de": "Tippen zum Ansehen.",
+  "es": "Toca para verlo.",
+  "fr": "Touchez pour le voir.",
+  "hi": "देखने के लिए टैप करें।",
+  "it": "Tocca per vederlo.",
+  "ja": "タップして見る。",
+  "pt": "Toque para ver.",
+  "zh": "轻点查看。"
+ },
+ "miles this month": {
+  "de": "Meilen diesen Monat",
+  "es": "millas este mes",
+  "fr": "miles ce mois-ci",
+  "hi": "इस महीने के मील",
+  "it": "miglia questo mese",
+  "ja": "今月のマイル",
+  "pt": "milhas este mês",
+  "zh": "本月英里数"
+ },
+ "Rough deduction this year": {
+  "de": "Grobe Absetzung dieses Jahr",
+  "es": "Deducción aproximada este año",
+  "fr": "Déduction approximative cette année",
+  "hi": "इस साल की अनुमानित कटौती",
+  "it": "Detrazione indicativa quest'anno",
+  "ja": "今年の控除額の目安",
+  "pt": "Dedução aproximada este ano",
+  "zh": "今年大致抵扣"
+ },
+ "Send to accountant": {
+  "de": "An Steuerberatung",
+  "es": "Enviar al contador",
+  "fr": "Envoyer au comptable",
+  "hi": "अकाउंटेंट को भेजें",
+  "it": "Invia al commercialista",
+  "ja": "会計士に送る",
+  "pt": "Enviar ao contador",
+  "zh": "发给会计"
+ },
+ "The rate went up on 1 July; drives before then count at the earlier rate.": {
+  "de": "Der Satz wurde am 1. Juli erhöht; Fahrten davor zählen zum früheren Satz.",
+  "es": "La tarifa subió el 1 de julio; los trayectos anteriores cuentan con la tarifa anterior.",
+  "fr": "Le taux a augmenté le 1er juillet ; les trajets antérieurs comptent à l’ancien taux.",
+  "hi": "दर 1 जुलाई को बढ़ी; उससे पहले की यात्राएँ पुरानी दर से गिनी जाती हैं।",
+  "it": "La tariffa è aumentata il 1° luglio; i viaggi precedenti contano alla tariffa precedente.",
+  "ja": "7月1日に単価が上がりました。それ以前の移動は以前の単価で計算します。",
+  "pt": "A taxa subiu em 1 de julho; as viagens anteriores contam pela taxa anterior.",
+  "zh": "费率已于 7 月 1 日上调；此前的行程按原费率计算。"
+ },
+ "To": {
+  "de": "An",
+  "es": "Para",
+  "fr": "À",
+  "hi": "पाने वाला",
+  "it": "A",
+  "ja": "宛先",
+  "pt": "Para",
+  "zh": "收件人"
+ },
+ "Why": {
+  "de": "Warum",
+  "es": "Por qué",
+  "fr": "Pourquoi",
+  "hi": "क्यों",
+  "it": "Perché",
+  "ja": "目的",
+  "pt": "Por quê",
+  "zh": "事由"
+ },
+ "Miles": {
+  "de": "Meilen",
+  "es": "Millas",
+  "fr": "Miles",
+  "hi": "मील",
+  "it": "Miglia",
+  "ja": "マイル",
+  "pt": "Milhas",
+  "zh": "英里"
+ },
+ "Send spreadsheet": {
+  "de": "Tabelle senden",
+  "es": "Enviar hoja de cálculo",
+  "fr": "Envoyer le tableur",
+  "hi": "स्प्रेडशीट भेजें",
+  "it": "Invia foglio di calcolo",
+  "ja": "スプレッドシートを送る",
+  "pt": "Enviar planilha",
+  "zh": "发送表格"
+ },
+ "Add a drive": {
+  "de": "Fahrt hinzufügen",
+  "es": "Añadir un trayecto",
+  "fr": "Ajouter un trajet",
+  "hi": "ड्राइव जोड़ें",
+  "it": "Aggiungi un tragitto",
+  "ja": "運転を追加",
+  "pt": "Adicionar uma viagem",
+  "zh": "添加一次行程"
+ },
+ "Your usual trips — tap to fill in": {
+  "de": "Deine üblichen Fahrten – zum Ausfüllen tippen",
+  "es": "Tus trayectos habituales: toca para rellenar",
+  "fr": "Vos trajets habituels — touchez pour remplir",
+  "hi": "आपकी रोज़ की ड्राइव — भरने के लिए टैप करें",
+  "it": "I tuoi tragitti abituali — tocca per compilare",
+  "ja": "いつもの運転 — タップで入力",
+  "pt": "Suas viagens habituais — toque para preencher",
+  "zh": "常用行程——点按即可填入"
+ },
+ "Why — e.g. client visit, supplies run": {
+  "de": "Warum – z. B. Kundenbesuch, Materialeinkauf",
+  "es": "Por qué: p. ej., visita a cliente, compra de material",
+  "fr": "Pourquoi — ex. visite client, achat de fournitures",
+  "hi": "क्यों — जैसे ग्राहक से मिलना, सामान लेने जाना",
+  "it": "Perché — es. visita a un cliente, acquisto materiali",
+  "ja": "目的 — 例：顧客訪問、資材の買い出し",
+  "pt": "Por quê — ex.: visita a cliente, compra de material",
+  "zh": "事由——例如：拜访客户、采购物料"
+ },
+ "Round trip": {
+  "de": "Hin und zurück",
+  "es": "Ida y vuelta",
+  "fr": "Aller-retour",
+  "hi": "आना-जाना",
+  "it": "Andata e ritorno",
+  "ja": "往復",
+  "pt": "Ida e volta",
+  "zh": "往返"
+ },
+ "Add drive": {
+  "de": "Fahrt hinzufügen",
+  "es": "Añadir trayecto",
+  "fr": "Ajouter le trajet",
+  "hi": "ड्राइव जोड़ें",
+  "it": "Aggiungi tragitto",
+  "ja": "運転を追加",
+  "pt": "Adicionar viagem",
+  "zh": "添加行程"
+ },
+ "Type how many miles the drive was.": {
+  "de": "Gib ein, wie viele Meilen die Fahrt war.",
+  "es": "Escribe cuántas millas fue el trayecto.",
+  "fr": "Saisissez le nombre de miles du trajet.",
+  "hi": "ड्राइव कितने मील की थी, यह लिखें।",
+  "it": "Scrivi quante miglia era il tragitto.",
+  "ja": "運転した距離（マイル）を入力してください。",
+  "pt": "Digite quantas milhas teve a viagem.",
+  "zh": "输入这次行程有多少英里。"
+ },
+ "Your drives": {
+  "de": "Deine Fahrten",
+  "es": "Tus trayectos",
+  "fr": "Vos trajets",
+  "hi": "आपकी ड्राइव",
+  "it": "I tuoi tragitti",
+  "ja": "あなたの運転",
+  "pt": "Suas viagens",
+  "zh": "你的行程"
+ },
+ "round trip": {
+  "de": "hin und zurück",
+  "es": "ida y vuelta",
+  "fr": "aller-retour",
+  "hi": "आना-जाना",
+  "it": "andata e ritorno",
+  "ja": "往復",
+  "pt": "ida e volta",
+  "zh": "往返"
+ },
+ "Touch and hold a drive to delete it.": {
+  "de": "Halte eine Fahrt gedrückt, um sie zu löschen.",
+  "es": "Mantén pulsado un trayecto para eliminarlo.",
+  "fr": "Maintenez le doigt sur un trajet pour le supprimer.",
+  "hi": "किसी ड्राइव को हटाने के लिए उसे दबाकर रखें।",
+  "it": "Tieni premuto un tragitto per eliminarlo.",
+  "ja": "運転を長押しすると削除できます。",
+  "pt": "Toque e segure uma viagem para apagá-la.",
+  "zh": "按住一次行程即可删除。"
+ },
+ "Add an item": {
+  "de": "Eintrag hinzufügen",
+  "es": "Añadir un artículo",
+  "fr": "Ajouter un article",
+  "hi": "आइटम जोड़ें",
+  "it": "Aggiungi una voce",
+  "ja": "項目を追加",
+  "pt": "Adicionar um item",
+  "zh": "添加一项"
+ },
+ "What — e.g. Faucet repair, Logo design": {
+  "de": "Was – z. B. Wasserhahn-Reparatur, Logo-Design",
+  "es": "Qué: p. ej., Reparación de grifo, Diseño de logo",
+  "fr": "Quoi — ex. Réparation de robinet, Création de logo",
+  "hi": "क्या — जैसे नल की मरम्मत, लोगो डिज़ाइन",
+  "it": "Cosa — es. Riparazione rubinetto, Design del logo",
+  "ja": "内容 — 例：蛇口の修理、ロゴデザイン",
+  "pt": "O quê — ex.: Conserto de torneira, Criação de logo",
+  "zh": "项目——例如：修水龙头、标志设计"
+ },
+ "Unit (optional)": {
+  "de": "Einheit (optional)",
+  "es": "Unidad (opcional)",
+  "fr": "Unité (facultatif)",
+  "hi": "इकाई (वैकल्पिक)",
+  "it": "Unità (facoltativa)",
+  "ja": "単位（任意）",
+  "pt": "Unidade (opcional)",
+  "zh": "单位（可选）"
+ },
+ "No unit": {
+  "de": "Keine Einheit",
+  "es": "Sin unidad",
+  "fr": "Sans unité",
+  "hi": "कोई इकाई नहीं",
+  "it": "Nessuna unità",
+  "ja": "単位なし",
+  "pt": "Sem unidade",
+  "zh": "无单位"
+ },
+ "Add to list": {
+  "de": "Zur Liste hinzufügen",
+  "es": "Añadir a la lista",
+  "fr": "Ajouter à la liste",
+  "hi": "सूची में जोड़ें",
+  "it": "Aggiungi alla lista",
+  "ja": "リストに追加",
+  "pt": "Adicionar à lista",
+  "zh": "加入列表"
+ },
+ "Tap an item to change it; touch and hold to delete.": {
+  "de": "Tippe auf einen Eintrag, um ihn zu ändern; halte ihn gedrückt, um ihn zu löschen.",
+  "es": "Toca un artículo para cambiarlo; mantenlo pulsado para eliminarlo.",
+  "fr": "Touchez un article pour le modifier ; maintenez le doigt dessus pour le supprimer.",
+  "hi": "बदलने के लिए आइटम पर टैप करें; हटाने के लिए दबाकर रखें।",
+  "it": "Tocca una voce per modificarla; tienila premuta per eliminarla.",
+  "ja": "項目をタップすると変更、長押しすると削除できます。",
+  "pt": "Toque num item para alterar; toque e segure para apagar.",
+  "zh": "点按一项可修改；按住可删除。"
+ },
+ "Send to a customer": {
+  "de": "An Kundschaft senden",
+  "es": "Enviar a un cliente",
+  "fr": "Envoyer à un client",
+  "hi": "ग्राहक को भेजें",
+  "it": "Invia a un cliente",
+  "ja": "お客様に送る",
+  "pt": "Enviar a um cliente",
+  "zh": "发给客户"
+ },
+ "A note at the bottom (optional) — e.g. Prices valid until March": {
+  "de": "Ein Hinweis unten (optional) – z. B. Preise gültig bis März",
+  "es": "Una nota al pie (opcional), p. ej., Precios válidos hasta marzo",
+  "fr": "Une note en bas (facultatif) — ex. Prix valables jusqu'en mars",
+  "hi": "नीचे एक नोट (वैकल्पिक) — जैसे कीमतें मार्च तक मान्य",
+  "it": "Una nota in fondo (facoltativa) — es. Prezzi validi fino a marzo",
+  "ja": "下に添えるメモ（任意）— 例：価格は3月まで有効",
+  "pt": "Uma nota no fim (opcional) — ex.: Preços válidos até março",
+  "zh": "底部备注（可选）——例如：价格有效期至三月"
+ },
+ "Your business name goes at the top: type it once in Invoices & Quotes.": {
+  "de": "Dein Firmenname steht oben: gib ihn einmal in Rechnungen & Angebote ein.",
+  "es": "El nombre de tu negocio va arriba: escríbelo una vez en Facturas y presupuestos.",
+  "fr": "Le nom de votre entreprise s'affiche en haut : saisissez-le une fois dans Factures et devis.",
+  "hi": "आपके बिज़नेस का नाम सबसे ऊपर आता है: इसे इनवॉइस और कोटेशन में एक बार लिखें।",
+  "it": "Il nome della tua attività va in alto: scrivilo una volta in Fatture e preventivi.",
+  "ja": "事業名は上部に入ります：請求書と見積書で一度入力してください。",
+  "pt": "O nome do seu negócio vai no topo: digite-o uma vez em Faturas e orçamentos.",
+  "zh": "你的商家名称显示在顶部：在“发票和报价”中填写一次即可。"
+ },
+ "Change this item": {
+  "de": "Diesen Eintrag ändern",
+  "es": "Cambiar este artículo",
+  "fr": "Modifier cet article",
+  "hi": "यह आइटम बदलें",
+  "it": "Modifica questa voce",
+  "ja": "この項目を変更",
+  "pt": "Alterar este item",
+  "zh": "修改此项"
+ },
+ "From price list": {
+  "de": "Aus der Preisliste",
+  "es": "De la lista de precios",
+  "fr": "Depuis la liste de prix",
+  "hi": "मूल्य सूची से",
+  "it": "Dal listino",
+  "ja": "価格表から",
+  "pt": "Da lista de preços",
+  "zh": "从价目表"
+ },
+ "Put anyone in a funny scene — jail, a bull chase, a wanted poster, outer space.": {
+  "de": "Steck jeden in eine lustige Szene – Gefängnis, Stierjagd, Steckbrief, Weltall.",
+  "es": "Pon a cualquiera en una escena divertida: la cárcel, huyendo de un toro, un cartel de «se busca», el espacio.",
+  "fr": "Mettez n'importe qui dans une scène drôle — prison, course de taureau, avis de recherche, espace.",
+  "hi": "किसी को भी मज़ेदार सीन में डालें — जेल, सांड का पीछा, वॉन्टेड पोस्टर, अंतरिक्ष।",
+  "it": "Metti chiunque in una scena buffa: in prigione, inseguito da un toro, su un manifesto da ricercato, nello spazio.",
+  "ja": "誰でも面白いシーンに。刑務所、牛から逃走、指名手配ポスター、宇宙。",
+  "pt": "Ponha qualquer pessoa numa cena engraçada — na prisão, a fugir de um touro, num cartaz de procurado, no espaço.",
+  "zh": "把任何人放进搞笑场景——监狱、被牛追、通缉令、外太空。"
+ },
+ "How did today go? One tap saves it — then say why if you like. Private and locked.": {
+  "de": "Wie war heute? Ein Tipp speichert es – dann sag, warum, wenn du magst. Privat und gesperrt.",
+  "es": "¿Qué tal hoy? Un toque lo guarda; luego cuenta por qué si quieres. Privado y bajo llave.",
+  "fr": "Comment s'est passée la journée ? Un toucher l'enregistre — puis dites pourquoi si vous voulez. Privé et verrouillé.",
+  "hi": "आज का दिन कैसा रहा? एक टैप में सेव — फिर चाहें तो वजह बताएँ। निजी और लॉक।",
+  "it": "Com'è andata oggi? Un tocco lo salva, poi di' perché se vuoi. Privato e protetto.",
+  "ja": "今日はどうだった？ワンタップで保存、理由は話したければどうぞ。非公開でロック付き。",
+  "pt": "Como correu o dia? Um toque guarda-o — depois diga porquê, se quiser. Privado e trancado.",
+  "zh": "今天过得怎么样？轻点一下就保存——想说原因也可以。私密且加锁。"
+ },
+ "Tell me when a price on a web page drops — set it once; the phone checks quietly.": {
+  "de": "Sag mir Bescheid, wenn ein Preis auf einer Webseite fällt – einmal einrichten, das Handy prüft leise.",
+  "es": "Avísame cuando baje un precio en una web: configúralo una vez y el teléfono lo revisa en silencio.",
+  "fr": "Prévenez-moi quand un prix baisse sur une page web — réglez-le une fois, le téléphone vérifie discrètement.",
+  "hi": "वेब पेज पर कीमत गिरे तो बताएँ — एक बार सेट करें, फ़ोन चुपचाप जाँचता है।",
+  "it": "Avvisami quando un prezzo su una pagina web scende: impostalo una volta, il telefono controlla in silenzio.",
+  "ja": "ウェブページの価格が下がったらお知らせ。一度設定すれば、スマホが静かにチェック。",
+  "pt": "Avise-me quando um preço numa página baixar — configure uma vez; o telemóvel verifica em silêncio.",
+  "zh": "网页上的价格降了就告诉我——设置一次，手机会悄悄检查。"
+ },
+ "Translate, read aloud, check, plan and keep a diary": {
+  "de": "Übersetzen, vorlesen, prüfen, planen und Tagebuch führen",
+  "es": "Traducir, leer en voz alta, comprobar, planificar y llevar un diario",
+  "fr": "Traduire, lire à voix haute, vérifier, planifier et tenir un journal",
+  "hi": "अनुवाद, पढ़कर सुनाना, जाँच, योजना और डायरी",
+  "it": "Traduci, leggi ad alta voce, controlla, pianifica e tieni un diario",
+  "ja": "翻訳、読み上げ、チェック、計画、日記",
+  "pt": "Traduzir, ler em voz alta, verificar, planear e manter um diário",
+  "zh": "翻译、朗读、核查、规划和写日记"
+ },
+ "Medicines, your morning, bills, receipts, prices and your car": {
+  "de": "Medikamente, dein Morgen, Rechnungen, Belege, Preise und dein Auto",
+  "es": "Medicinas, tu mañana, facturas, recibos, precios y tu coche",
+  "fr": "Médicaments, votre matin, factures, reçus, prix et votre voiture",
+  "hi": "दवाएँ, आपकी सुबह, बिल, रसीदें, कीमतें और आपकी कार",
+  "it": "Medicine, la tua mattina, bollette, scontrini, prezzi e la tua auto",
+  "ja": "薬、朝の予定、請求書、レシート、価格、車",
+  "pt": "Medicamentos, a sua manhã, contas, recibos, preços e o seu carro",
+  "zh": "药物、你的早晨、账单、收据、价格和你的车"
+ },
+ "Occupied!": {
+  "de": "Besetzt!",
+  "es": "¡Ocupado!",
+  "fr": "Occupé !",
+  "hi": "अंदर कोई है!",
+  "it": "Occupato!",
+  "ja": "使用中！",
+  "pt": "Ocupado!",
+  "zh": "有人！"
+ },
+ "Tenzy County Jail · 0451": {
+  "de": "Bezirksgefängnis Tenzy · 0451",
+  "es": "Cárcel del condado de Tenzy · 0451",
+  "fr": "Prison du comté de Tenzy · 0451",
+  "hi": "टेन्ज़ी काउंटी जेल · 0451",
+  "it": "Carcere della contea di Tenzy · 0451",
+  "ja": "テンジー郡刑務所・0451",
+  "pt": "Prisão do condado de Tenzy · 0451",
+  "zh": "Tenzy 县监狱 · 0451"
+ },
+ "RUN!": {
+  "de": "LAUF!",
+  "es": "¡CORRE!",
+  "fr": "COURS !",
+  "hi": "भागो!",
+  "it": "CORRI!",
+  "ja": "逃げろ！",
+  "pt": "FOGE!",
+  "zh": "快跑！"
+ },
+ "For eating the last cookie": {
+  "de": "Hat den letzten Keks gegessen",
+  "es": "Por comerse la última galleta",
+  "fr": "Pour avoir mangé le dernier cookie",
+  "hi": "आख़िरी कुकी खाने के जुर्म में",
+  "it": "Per aver mangiato l'ultimo biscotto",
+  "ja": "最後のクッキーを食べた罪",
+  "pt": "Por comer a última bolacha",
+  "zh": "罪名：吃掉最后一块饼干"
+ },
+ "Your captain speaking…": {
+  "de": "Hier spricht Ihr Kapitän…",
+  "es": "Les habla su capitán…",
+  "fr": "Ici votre commandant…",
+  "hi": "मैं आपका कैप्टन बोल रहा हूँ…",
+  "it": "Vi parla il comandante…",
+  "ja": "機長よりお知らせします…",
+  "pt": "Fala o seu comandante…",
+  "zh": "我是机长…"
+ },
+ "This is fine.": {
+  "de": "Alles in Ordnung.",
+  "es": "Todo bien.",
+  "fr": "Tout va bien.",
+  "hi": "सब ठीक है।",
+  "it": "Va tutto bene.",
+  "ja": "これでいいのだ。",
+  "pt": "Está tudo bem.",
+  "zh": "一切都好。"
+ },
+ "Swim faster!": {
+  "de": "Schneller schwimmen!",
+  "es": "¡Nada más rápido!",
+  "fr": "Nage plus vite !",
+  "hi": "तेज़ तैरो!",
+  "it": "Nuota più veloce!",
+  "ja": "もっと速く泳げ！",
+  "pt": "Nada mais depressa!",
+  "zh": "游快点！"
+ },
+ "Don't look back!": {
+  "de": "Nicht umdrehen!",
+  "es": "¡No mires atrás!",
+  "fr": "Ne te retourne pas !",
+  "hi": "पीछे मत देखो!",
+  "it": "Non voltarti!",
+  "ja": "振り返るな！",
+  "pt": "Não olhes para trás!",
+  "zh": "别回头！"
+ },
+ "Up, up and away!": {
+  "de": "Hoch hinaus!",
+  "es": "¡Arriba y a volar!",
+  "fr": "En avant, haut les airs !",
+  "hi": "ऊपर, और ऊपर!",
+  "it": "Su, su e via!",
+  "ja": "さあ、飛び立て！",
+  "pt": "Para cima e avante!",
+  "zh": "冲上云霄！"
+ },
+ "One small step…": {
+  "de": "Ein kleiner Schritt…",
+  "es": "Un pequeño paso…",
+  "fr": "Un petit pas…",
+  "hi": "एक छोटा कदम…",
+  "it": "Un piccolo passo…",
+  "ja": "小さな一歩…",
+  "pt": "Um pequeno passo…",
+  "zh": "一小步…"
+ },
+ "Table for two": {
+  "de": "Tisch für zwei",
+  "es": "Mesa para dos",
+  "fr": "Table pour deux",
+  "hi": "दो लोगों की टेबल",
+  "it": "Tavolo per due",
+  "ja": "2名様のお席",
+  "pt": "Mesa para dois",
+  "zh": "两人桌"
+ },
+ "Bonjour, Paris!": {
+  "de": "Bonjour, Paris!",
+  "es": "¡Bonjour, París!",
+  "fr": "Bonjour, Paris !",
+  "hi": "बोंजूर, पेरिस!",
+  "it": "Bonjour, Parigi!",
+  "ja": "ボンジュール、パリ！",
+  "pt": "Bonjour, Paris!",
+  "zh": "你好，巴黎！"
+ },
+ "Will you…?": {
+  "de": "Willst du…?",
+  "es": "¿Quieres…?",
+  "fr": "Veux-tu… ?",
+  "hi": "क्या तुम…?",
+  "it": "Vuoi…?",
+  "ja": "結婚して…？",
+  "pt": "Queres…?",
+  "zh": "你愿意…？"
+ },
+ "Did you hear that?": {
+  "de": "Hast du das gehört?",
+  "es": "¿Has oído eso?",
+  "fr": "Tu as entendu ?",
+  "hi": "क्या तुमने सुना?",
+  "it": "Hai sentito?",
+  "ja": "今の聞こえた？",
+  "pt": "Ouviste aquilo?",
+  "zh": "你听到了吗？"
+ },
+ "Braaains…": {
+  "de": "Gehiiirn…",
+  "es": "Cereeebros…",
+  "fr": "Cerveaaaux…",
+  "hi": "दिमाााग…",
+  "it": "Cervelliii…",
+  "ja": "脳みそぉ…",
+  "pt": "Cérebrooos…",
+  "zh": "脑——子——…"
+ },
+ "I vant to be alone": {
+  "de": "Ich vill allein sein",
+  "es": "Quierrro estar solo",
+  "fr": "Je veux êtrrre seul",
+  "hi": "मुझे अकेला छोड़ दो",
+  "it": "Voglio stare da solo",
+  "ja": "ひとりにしてくれ",
+  "pt": "Querrro ficar sozinho",
+  "zh": "我想一个人待着"
+ },
+ "A star is born": {
+  "de": "Ein Star ist geboren",
+  "es": "Ha nacido una estrella",
+  "fr": "Une étoile est née",
+  "hi": "एक सितारे का जन्म",
+  "it": "È nata una stella",
+  "ja": "スター誕生",
+  "pt": "Nasceu uma estrela",
+  "zh": "一颗新星诞生"
+ },
+ "Encore!": {
+  "de": "Zugabe!",
+  "es": "¡Otra!",
+  "fr": "Rappel !",
+  "hi": "वन्स मोर!",
+  "it": "Bis!",
+  "ja": "アンコール！",
+  "pt": "Mais uma!",
+  "zh": "再来一首！"
+ },
+ "JACKPOT!": {
+  "de": "JACKPOT!",
+  "es": "¡PREMIO GORDO!",
+  "fr": "JACKPOT !",
+  "hi": "जैकपॉट!",
+  "it": "JACKPOT!",
+  "ja": "大当たり！",
+  "pt": "JACKPOT!",
+  "zh": "中大奖了！"
+ },
+ "Help!": {
+  "de": "Hilfe!",
+  "es": "¡Socorro!",
+  "fr": "À l'aide !",
+  "hi": "बचाओ!",
+  "it": "Aiuto!",
+  "ja": "助けて！",
+  "pt": "Socorro!",
+  "zh": "救命！"
+ },
+ "WANTED": {
+  "de": "GESUCHT",
+  "es": "SE BUSCA",
+  "fr": "RECHERCHÉ",
+  "hi": "वॉन्टेड",
+  "it": "RICERCATO",
+  "ja": "指名手配",
+  "pt": "PROCURADO",
+  "zh": "通缉"
+ },
+ "Faucet repair (each)": {
+  "de": "Wasserhahn-Reparatur (pro Stück)",
+  "es": "Reparación de grifo (cada una)",
+  "fr": "Réparation de robinet (l'unité)",
+  "hi": "नल मरम्मत (प्रति)",
+  "it": "Riparazione rubinetto (cadauno)",
+  "ja": "蛇口の修理（1件）",
+  "pt": "Reparação de torneira (cada)",
+  "zh": "水龙头维修（每次）"
+ },
+ "Call-out (per visit)": {
+  "de": "Anfahrt (pro Besuch)",
+  "es": "Desplazamiento (por visita)",
+  "fr": "Déplacement (par visite)",
+  "hi": "कॉल-आउट (प्रति विज़िट)",
+  "it": "Uscita (a visita)",
+  "ja": "出張費（1回）",
+  "pt": "Deslocação (por visita)",
+  "zh": "上门费（每次）"
+ },
+ "Labour (per hour)": {
+  "de": "Arbeitszeit (pro Stunde)",
+  "es": "Mano de obra (por hora)",
+  "fr": "Main-d'œuvre (à l'heure)",
+  "hi": "मज़दूरी (प्रति घंटा)",
+  "it": "Manodopera (all'ora)",
+  "ja": "作業費（1時間）",
+  "pt": "Mão de obra (por hora)",
+  "zh": "人工（每小时）"
+ },
+ "Price list": {
+  "de": "Preisliste",
+  "es": "Lista de precios",
+  "fr": "Liste de prix",
+  "hi": "मूल्य सूची",
+  "it": "Listino prezzi",
+  "ja": "料金表",
+  "pt": "Tabela de preços",
+  "zh": "价目表"
+ },
+ "The microphone couldn't start — just tap Good or Bad for now.": {
+  "de": "Das Mikrofon ließ sich nicht starten – tippe vorerst einfach auf Gut oder Schlecht.",
+  "es": "No se pudo iniciar el micrófono; por ahora toca Bueno o Malo.",
+  "fr": "Le micro n'a pas pu démarrer — touchez simplement Bonne ou Mauvaise pour l'instant.",
+  "hi": "माइक्रोफ़ोन शुरू नहीं हुआ — अभी बस अच्छा या बुरा टैप करें।",
+  "it": "Il microfono non si è avviato: per ora tocca Buona o Brutta.",
+  "ja": "マイクを起動できませんでした。いまは「良い日」「悪い日」をタップしてください。",
+  "pt": "O microfone não arrancou — por agora toque em Bom ou Mau.",
+  "zh": "麦克风无法启动——先点“好”或“不好”吧。"
+ },
+ "Test sent — check your notifications. That's what each evening looks like.": {
+  "de": "Test gesendet – sieh in deine Benachrichtigungen. So sieht es jeden Abend aus.",
+  "es": "Prueba enviada: mira tus notificaciones. Así se verá cada noche.",
+  "fr": "Test envoyé — regardez vos notifications. Voilà à quoi ressemble chaque soir.",
+  "hi": "टेस्ट भेजा — अपनी सूचनाएँ देखें। हर शाम ऐसा ही दिखेगा।",
+  "it": "Prova inviata: controlla le notifiche. Ogni sera sarà così.",
+  "ja": "テストを送信しました。通知を確認してください。毎晩このように届きます。",
+  "pt": "Teste enviado — veja as notificações. É assim que fica cada noite.",
+  "zh": "测试已发送——看看你的通知。每天晚上就是这样。"
+ },
+ "The page didn't open.": {
+  "de": "Die Seite hat sich nicht geöffnet.",
+  "es": "La página no se abrió.",
+  "fr": "La page ne s'est pas ouverte.",
+  "hi": "पेज नहीं खुला।",
+  "it": "La pagina non si è aperta.",
+  "ja": "ページが開きませんでした。",
+  "pt": "A página não abriu.",
+  "zh": "页面没有打开。"
+ },
+ "That page is too big to check.": {
+  "de": "Diese Seite ist zu groß zum Prüfen.",
+  "es": "Esa página es demasiado grande para revisarla.",
+  "fr": "Cette page est trop lourde à vérifier.",
+  "hi": "यह पेज जाँचने के लिए बहुत बड़ा है।",
+  "it": "Questa pagina è troppo grande da controllare.",
+  "ja": "このページは大きすぎて確認できません。",
+  "pt": "Essa página é grande demais para verificar.",
+  "zh": "该页面太大，无法检查。"
+ },
+ "Couldn't reach the page — no connection, or the site blocked the check.": {
+  "de": "Die Seite war nicht erreichbar – keine Verbindung, oder die Website hat die Prüfung blockiert.",
+  "es": "No se pudo llegar a la página: sin conexión o la web bloqueó la comprobación.",
+  "fr": "Page injoignable — pas de connexion, ou le site a bloqué la vérification.",
+  "hi": "पेज तक नहीं पहुँच सके — कनेक्शन नहीं, या साइट ने जाँच रोक दी।",
+  "it": "Pagina non raggiungibile: nessuna connessione, o il sito ha bloccato il controllo.",
+  "ja": "ページにアクセスできませんでした。接続がないか、サイトが確認をブロックしました。",
+  "pt": "Não foi possível chegar à página — sem ligação, ou o site bloqueou a verificação.",
+  "zh": "无法访问该页面——没有网络，或网站阻止了检查。"
+ },
+ "No number found on the page. Some shops only show prices after the page runs scripts — try the product's mobile page, or add the words next to the price.": {
+  "de": "Keine Zahl auf der Seite gefunden. Manche Shops zeigen Preise erst nach Skripten – versuch die mobile Produktseite oder gib die Wörter neben dem Preis an.",
+  "es": "No se encontró ningún número en la página. Algunas tiendas solo muestran precios tras ejecutar scripts: prueba la página móvil del producto o añade las palabras junto al precio.",
+  "fr": "Aucun nombre trouvé sur la page. Certaines boutiques n'affichent les prix qu'après des scripts — essayez la page mobile du produit, ou ajoutez les mots à côté du prix.",
+  "hi": "पेज पर कोई संख्या नहीं मिली। कुछ दुकानें स्क्रिप्ट चलने के बाद ही कीमत दिखाती हैं — प्रोडक्ट का मोबाइल पेज आज़माएँ, या कीमत के पास के शब्द जोड़ें।",
+  "it": "Nessun numero trovato nella pagina. Alcuni negozi mostrano i prezzi solo dopo aver eseguito script: prova la pagina mobile del prodotto o aggiungi le parole accanto al prezzo.",
+  "ja": "ページに数字が見つかりませんでした。スクリプト実行後に価格を表示するショップもあります。商品のモバイルページを試すか、価格の近くの言葉を追加してください。",
+  "pt": "Nenhum número encontrado na página. Algumas lojas só mostram preços depois de correr scripts — experimente a página móvel do produto ou junte as palavras ao lado do preço.",
+  "zh": "页面上没找到数字。有些商店要运行脚本后才显示价格——试试商品的手机版页面，或填写价格旁边的文字。"
+ },
+ "Couldn't draw that one — try another scene.": {
+  "de": "Das ließ sich nicht zeichnen – versuch eine andere Szene.",
+  "es": "No se pudo dibujar: prueba otra escena.",
+  "fr": "Impossible de dessiner celle-ci — essayez une autre scène.",
+  "hi": "यह नहीं बन सका — कोई और सीन आज़माएँ।",
+  "it": "Non riesco a disegnarla: prova un'altra scena.",
+  "ja": "描けませんでした。別のシーンをお試しください。",
+  "pt": "Não foi possível desenhar — experimente outra cena.",
+  "zh": "这个画不出来——换个场景试试。"
+ },
+ "That photo couldn't be opened.": {
+  "de": "Dieses Foto ließ sich nicht öffnen.",
+  "es": "No se pudo abrir esa foto.",
+  "fr": "Impossible d'ouvrir cette photo.",
+  "hi": "वह फ़ोटो नहीं खुल सकी।",
+  "it": "Impossibile aprire la foto.",
+  "ja": "その写真を開けませんでした。",
+  "pt": "Não foi possível abrir essa foto.",
+  "zh": "无法打开那张照片。"
+ },
+ "The cut-out needs a one-time download that isn't on this phone yet. Connect to the internet and try again.": {
+  "de": "Das Freistellen braucht einen einmaligen Download, der noch fehlt. Verbinde dich mit dem Internet und versuch es noch einmal.",
+  "es": "El recorte necesita una descarga única que aún no está en el teléfono. Conéctate a internet y vuelve a intentarlo.",
+  "fr": "Le détourage nécessite un téléchargement unique, pas encore sur ce téléphone. Connectez-vous à internet et réessayez.",
+  "hi": "कट-आउट के लिए एक बार का डाउनलोड चाहिए जो अभी फ़ोन पर नहीं है। इंटरनेट से जुड़ें और फिर कोशिश करें।",
+  "it": "Il ritaglio richiede un download una tantum non ancora presente. Connettiti a internet e riprova.",
+  "ja": "切り抜きには一度だけのダウンロードが必要です。インターネットに接続してもう一度お試しください。",
+  "pt": "O recorte precisa de uma transferência única que ainda não está no telemóvel. Ligue-se à internet e tente de novo.",
+  "zh": "抠图需要一次性下载的组件，手机上还没有。请联网后再试。"
+ },
+ "Cutting out the person…": {
+  "de": "Person wird freigestellt…",
+  "es": "Recortando a la persona…",
+  "fr": "Détourage de la personne…",
+  "hi": "व्यक्ति को काटकर निकाला जा रहा है…",
+  "it": "Ritaglio la persona…",
+  "ja": "人物を切り抜いています…",
+  "pt": "A recortar a pessoa…",
+  "zh": "正在抠出人物…"
+ },
+ "As they are": {
+  "de": "Wie sie sind",
+  "es": "Tal cual",
+  "fr": "Tel quel",
+  "hi": "जैसे हैं",
+  "it": "Così com'è",
+  "ja": "そのまま",
+  "pt": "Tal como está",
+  "zh": "原样"
+ },
+ "Anyone, cut out of their own photo and dropped into a scene — in jail, on a wanted poster, floating in space.": {
+  "de": "Jeder, aus dem eigenen Foto freigestellt und in eine Szene gesetzt – im Gefängnis, auf einem Steckbrief, schwebend im All.",
+  "es": "Cualquiera, recortado de su propia foto y puesto en una escena: en la cárcel, en un cartel de «se busca», flotando en el espacio.",
+  "fr": "N'importe qui, détouré de sa propre photo et placé dans une scène — en prison, sur un avis de recherche, flottant dans l'espace.",
+  "hi": "कोई भी, अपनी फ़ोटो से काटकर एक सीन में — जेल में, वॉन्टेड पोस्टर पर, अंतरिक्ष में तैरता।",
+  "it": "Chiunque, ritagliato dalla sua foto e messo in una scena: in prigione, su un manifesto da ricercato, a fluttuare nello spazio.",
+  "ja": "誰でも自分の写真から切り抜いてシーンに。刑務所、指名手配ポスター、宇宙遊泳。",
+  "pt": "Qualquer pessoa, recortada da sua foto e posta numa cena — na prisão, num cartaz de procurado, a flutuar no espaço.",
+  "zh": "任何人都能从自己的照片里抠出来放进场景——在监狱、通缉令上、漂浮在太空。"
+ },
+ "Pick a photo, then a scene — one tap each.": {
+  "de": "Wähle ein Foto, dann eine Szene – je ein Tipp.",
+  "es": "Elige una foto y luego una escena: un toque cada una.",
+  "fr": "Choisissez une photo, puis une scène — un toucher chacune.",
+  "hi": "एक फ़ोटो चुनें, फिर एक सीन — हर एक बस एक टैप।",
+  "it": "Scegli una foto, poi una scena: un tocco ciascuna.",
+  "ja": "写真を選んで、シーンを選ぶ。それぞれワンタップ。",
+  "pt": "Escolha uma foto e depois uma cena — um toque cada.",
+  "zh": "选一张照片，再选一个场景——各点一下就好。"
+ },
+ "No one stood out clearly in that photo. Try one where the person stands clear of the background.": {
+  "de": "Auf diesem Foto hebt sich niemand deutlich ab. Versuch eins, auf dem die Person klar vor dem Hintergrund steht.",
+  "es": "Nadie destaca con claridad en esa foto. Prueba una en la que la persona se distinga del fondo.",
+  "fr": "Personne ne ressort nettement sur cette photo. Essayez-en une où la personne se détache bien du fond.",
+  "hi": "इस फ़ोटो में कोई साफ़ नहीं दिखा। ऐसी फ़ोटो आज़माएँ जिसमें व्यक्ति बैकग्राउंड से अलग दिखे।",
+  "it": "In questa foto nessuno risalta chiaramente. Provane una in cui la persona si stacca bene dallo sfondo.",
+  "ja": "この写真でははっきり人物を見分けられませんでした。背景から人物がくっきり分かる写真をお試しください。",
+  "pt": "Ninguém se destaca bem nessa foto. Experimente uma em que a pessoa se distinga do fundo.",
+  "zh": "这张照片里没有清晰突出的人。换一张人物与背景分明的照片试试。"
+ },
+ "Saving and writing it out in words…": {
+  "de": "Wird gespeichert und in Worte gefasst…",
+  "es": "Guardando y pasándolo a texto…",
+  "fr": "Enregistrement et transcription en mots…",
+  "hi": "सेव हो रहा है और शब्दों में लिखा जा रहा है…",
+  "it": "Salvo e lo trascrivo in parole…",
+  "ja": "保存して文字に起こしています…",
+  "pt": "A guardar e a passar a palavras…",
+  "zh": "正在保存并转写成文字…"
+ },
+ "Notifications are off for Tenzy, so the evening question can't arrive.": {
+  "de": "Benachrichtigungen sind für Tenzy aus, daher kann die Abendfrage nicht kommen.",
+  "es": "Las notificaciones de Tenzy están desactivadas, así que la pregunta de la noche no puede llegar.",
+  "fr": "Les notifications de Tenzy sont désactivées, la question du soir ne peut donc pas arriver.",
+  "hi": "Tenzy की सूचनाएँ बंद हैं, इसलिए शाम का सवाल नहीं आ सकता।",
+  "it": "Le notifiche di Tenzy sono disattivate, quindi la domanda della sera non può arrivare.",
+  "ja": "Tenzyの通知がオフのため、夜の質問が届きません。",
+  "pt": "As notificações do Tenzy estão desligadas, por isso a pergunta da noite não pode chegar.",
+  "zh": "Tenzy 的通知已关闭，晚上的提问无法送达。"
+ },
+ "Turn them on": {
+  "de": "Einschalten",
+  "es": "Activarlas",
+  "fr": "Les activer",
+  "hi": "चालू करें",
+  "it": "Attivale",
+  "ja": "オンにする",
+  "pt": "Ativá-las",
+  "zh": "打开通知"
+ },
+ "How was your day?": {
+  "de": "Wie war dein Tag?",
+  "es": "¿Qué tal tu día?",
+  "fr": "Comment s'est passée votre journée ?",
+  "hi": "आपका दिन कैसा रहा?",
+  "it": "Com'è andata la giornata?",
+  "ja": "今日はどんな一日でしたか？",
+  "pt": "Como foi o seu dia?",
+  "zh": "今天过得怎么样？"
+ },
+ "Tap Good day or Bad day — no need to open the app. Only you can read it back.": {
+  "de": "Tippe auf Guter Tag oder Schlechter Tag – ohne die App zu öffnen. Nur du kannst es nachlesen.",
+  "es": "Toca Día bueno o Día malo, sin abrir la app. Solo tú puedes leerlo después.",
+  "fr": "Touchez Bonne journée ou Mauvaise journée — sans ouvrir l'app. Vous seul pouvez la relire.",
+  "hi": "अच्छा दिन या बुरा दिन टैप करें — ऐप खोलने की ज़रूरत नहीं। सिर्फ़ आप इसे बाद में पढ़ सकते हैं।",
+  "it": "Tocca Giornata buona o Giornata brutta, senza aprire l'app. Solo tu puoi rileggerlo.",
+  "ja": "アプリを開かずに「良い日」か「悪い日」をタップ。読み返せるのはあなただけ。",
+  "pt": "Toque em Dia bom ou Dia mau — sem abrir a app. Só você pode reler.",
+  "zh": "点“好日子”或“糟糕的一天”——无需打开应用。只有你能回看。"
+ },
+ "Saved — a good day 🟢": {
+  "de": "Gespeichert – ein guter Tag 🟢",
+  "es": "Guardado: un día bueno 🟢",
+  "fr": "Enregistré — une bonne journée 🟢",
+  "hi": "सेव — एक अच्छा दिन 🟢",
+  "it": "Salvato: una giornata buona 🟢",
+  "ja": "保存しました — 良い日 🟢",
+  "pt": "Guardado — um dia bom 🟢",
+  "zh": "已保存——美好的一天 🟢"
+ },
+ "Saved — a hard day 🔴": {
+  "de": "Gespeichert – ein schwerer Tag 🔴",
+  "es": "Guardado: un día difícil 🔴",
+  "fr": "Enregistré — une journée difficile 🔴",
+  "hi": "सेव — एक कठिन दिन 🔴",
+  "it": "Salvato: una giornata difficile 🔴",
+  "ja": "保存しました — つらい日 🔴",
+  "pt": "Guardado — um dia difícil 🔴",
+  "zh": "已保存——艰难的一天 🔴"
+ },
+ "Notifications are off for Tenzy, so a price drop can't reach you.": {
+  "de": "Benachrichtigungen sind für Tenzy aus, daher erreicht dich kein Preisrutsch.",
+  "es": "Las notificaciones de Tenzy están desactivadas, así que no te llegará una bajada de precio.",
+  "fr": "Les notifications de Tenzy sont désactivées, une baisse de prix ne pourra pas vous parvenir.",
+  "hi": "Tenzy की सूचनाएँ बंद हैं, इसलिए कीमत गिरने की ख़बर आप तक नहीं पहुँचेगी।",
+  "it": "Le notifiche di Tenzy sono disattivate, quindi un calo di prezzo non può raggiungerti.",
+  "ja": "Tenzyの通知がオフのため、値下がりをお知らせできません。",
+  "pt": "As notificações do Tenzy estão desligadas, por isso uma descida de preço não chega até si.",
+  "zh": "Tenzy 的通知已关闭，降价提醒无法送达。"
+ },
+ "Running shoes · drops below 90 — checked a few times a day; you hear once when it does.": {
+  "de": "Laufschuhe · fällt unter 90 – mehrmals täglich geprüft; du hörst einmal davon, wenn es so weit ist.",
+  "es": "Zapatillas de correr · baja de 90: se revisa varias veces al día; te avisa una vez cuando ocurra.",
+  "fr": "Chaussures de course · passe sous 90 — vérifié plusieurs fois par jour ; vous êtes prévenu une fois.",
+  "hi": "रनिंग शूज़ · 90 से नीचे — दिन में कुछ बार जाँच; ऐसा होते ही एक बार बताएँगे।",
+  "it": "Scarpe da corsa · scende sotto 90: controllato più volte al giorno; ti avvisa una volta quando succede.",
+  "ja": "ランニングシューズ・90を下回ったら — 1日に数回チェックし、下回ったら一度だけお知らせ。",
+  "pt": "Sapatilhas de corrida · desce abaixo de 90 — verificado algumas vezes por dia; avisa uma vez quando acontecer.",
+  "zh": "跑鞋 · 低于 90——每天检查几次，降到时提醒你一次。"
+ },
+ "Running shoes": {
+  "de": "Laufschuhe",
+  "es": "Zapatillas de correr",
+  "fr": "Chaussures de course",
+  "hi": "रनिंग शूज़",
+  "it": "Scarpe da corsa",
+  "ja": "ランニングシューズ",
+  "pt": "Sapatilhas de corrida",
+  "zh": "跑鞋"
+ },
+ "Tells you when it drops below 90": {
+  "de": "Meldet sich, wenn es unter 90 fällt",
+  "es": "Te avisa cuando baje de 90",
+  "fr": "Vous prévient quand il passe sous 90",
+  "hi": "90 से नीचे जाने पर बताता है",
+  "it": "Ti avvisa quando scende sotto 90",
+  "ja": "90を下回ったらお知らせ",
+  "pt": "Avisa quando descer abaixo de 90",
+  "zh": "低于 90 时提醒你"
+ },
+ "Tells you when it": {
+  "de": "Meldet sich, wenn es",
+  "es": "Te avisa cuando",
+  "fr": "Vous prévient quand il",
+  "hi": "बताता है जब यह",
+  "it": "Ti avvisa quando",
+  "ja": "次の場合にお知らせ：",
+  "pt": "Avisa quando",
+  "zh": "提醒你当它"
+ },
+ "There's no link on the clipboard — copy the page's link first.": {
+  "de": "In der Zwischenablage ist kein Link – kopiere zuerst den Link der Seite.",
+  "es": "No hay ningún enlace en el portapapeles: copia primero el enlace de la página.",
+  "fr": "Aucun lien dans le presse-papiers — copiez d'abord le lien de la page.",
+  "hi": "क्लिपबोर्ड पर कोई लिंक नहीं — पहले पेज का लिंक कॉपी करें।",
+  "it": "Negli appunti non c'è un link: copia prima il link della pagina.",
+  "ja": "クリップボードにリンクがありません。先にページのリンクをコピーしてください。",
+  "pt": "Não há nenhum link na área de transferência — copie primeiro o link da página.",
+  "zh": "剪贴板里没有链接——请先复制页面链接。"
+ },
+ "Test sent — check your notifications. That's what you'll see when it crosses.": {
+  "de": "Test gesendet – sieh in deine Benachrichtigungen. So sieht es aus, wenn die Grenze erreicht ist.",
+  "es": "Prueba enviada: mira tus notificaciones. Eso verás cuando cruce tu límite.",
+  "fr": "Test envoyé — regardez vos notifications. Voilà ce que vous verrez quand le seuil sera franchi.",
+  "hi": "टेस्ट भेजा — अपनी सूचनाएँ देखें। सीमा पार होने पर यही दिखेगा।",
+  "it": "Prova inviata: controlla le notifiche. È ciò che vedrai quando supera la soglia.",
+  "ja": "テストを送信しました。通知を確認してください。条件を満たすとこのように届きます。",
+  "pt": "Teste enviado — veja as notificações. É isto que verá quando passar o limite.",
+  "zh": "测试已发送——看看你的通知。越过设定值时就会这样提醒。"
+ },
+ "miles in %d": {
+  "de": "Meilen in %d",
+  "es": "millas en %d",
+  "fr": "miles en %d",
+  "hi": "%d में मील",
+  "it": "miglia nel %d",
+  "ja": "%d年のマイル",
+  "pt": "milhas em %d",
+  "zh": "%d 年英里数"
+ },
+ "At the IRS standard rate for %d: %@ a business mile. An estimate, not tax advice — your accountant decides what you can claim.": {
+  "de": "Zum IRS-Standardsatz für %d: %@ pro Geschäftsmeile. Eine Schätzung, keine Steuerberatung – was absetzbar ist, entscheidet deine Steuerberatung.",
+  "es": "A la tarifa estándar del IRS para %d: %@ por milla de negocio. Es una estimación, no asesoría fiscal: tu contador decide qué puedes deducir.",
+  "fr": "Au tarif standard de l'IRS pour %d : %@ par mile professionnel. Une estimation, pas un conseil fiscal — votre comptable décide de ce que vous pouvez déduire.",
+  "hi": "%d की IRS मानक दर पर: हर बिज़नेस मील %@। यह अनुमान है, टैक्स सलाह नहीं — आप क्या क्लेम कर सकते हैं, यह आपका अकाउंटेंट तय करेगा।",
+  "it": "Alla tariffa standard IRS per il %d: %@ per miglio di lavoro. È una stima, non una consulenza fiscale — decide il tuo commercialista cosa puoi detrarre.",
+  "ja": "%d年のIRS標準レート：業務1マイルあたり %@。概算であり税務アドバイスではありません — 何を申告できるかは会計士が判断します。",
+  "pt": "Pela taxa padrão do IRS de %d: %@ por milha a trabalho. É uma estimativa, não orientação fiscal — seu contador decide o que pode ser deduzido.",
+  "zh": "按 %d 年 IRS 标准费率：每商务英里 %@。仅为估算，并非税务建议——可申报多少由你的会计决定。"
+ },
+ "Opens in Excel, Google Sheets or Numbers. Each drive is a row, with the rate and estimate beside it.": {
+  "de": "Öffnet sich in Excel, Google Sheets oder Numbers. Jede Fahrt ist eine Zeile, mit Satz und Schätzung daneben.",
+  "es": "Se abre en Excel, Google Sheets o Numbers. Cada trayecto es una fila, con la tarifa y la estimación al lado.",
+  "fr": "S'ouvre dans Excel, Google Sheets ou Numbers. Chaque trajet est une ligne, avec le taux et l'estimation à côté.",
+  "hi": "Excel, Google Sheets या Numbers में खुलता है। हर ड्राइव एक पंक्ति है, साथ में दर और अनुमान।",
+  "it": "Si apre in Excel, Google Fogli o Numbers. Ogni tragitto è una riga, con tariffa e stima accanto.",
+  "ja": "Excel、Googleスプレッドシート、Numbersで開けます。各走行が1行で、単価と概算が並びます。",
+  "pt": "Abre no Excel, Google Sheets ou Numbers. Cada viagem é uma linha, com a taxa e a estimativa ao lado.",
+  "zh": "可在 Excel、Google 表格或 Numbers 中打开。每次行程一行，旁边是费率和估算。"
+ },
+ "Delete this drive": {
+  "de": "Diese Fahrt löschen",
+  "es": "Eliminar este trayecto",
+  "fr": "Supprimer ce trajet",
+  "hi": "यह ड्राइव हटाएँ",
+  "it": "Elimina questo tragitto",
+  "ja": "この走行を削除",
+  "pt": "Apagar esta viagem",
+  "zh": "删除这次行程"
+ },
+ "And %d more in the spreadsheet.": {
+  "de": "Und %d weitere in der Tabelle.",
+  "es": "Y %d más en la hoja de cálculo.",
+  "fr": "Et %d de plus dans le tableur.",
+  "hi": "और %d स्प्रेडशीट में।",
+  "it": "E altri %d nel foglio di calcolo.",
+  "ja": "残り %d 件はスプレッドシートにあります。",
+  "pt": "E mais %d na planilha.",
+  "zh": "另有 %d 条在表格中。"
+ },
+ "Your list is empty. Add what you charge — each, per hour or per visit — and send it as a PDF.": {
+  "de": "Deine Liste ist leer. Füge hinzu, was du berechnest – pro Stück, pro Stunde oder pro Besuch – und sende sie als PDF.",
+  "es": "Tu lista está vacía. Añade lo que cobras —por unidad, por hora o por visita— y envíala en PDF.",
+  "fr": "Votre liste est vide. Ajoutez ce que vous facturez — à l'unité, à l'heure ou par visite — et envoyez-la en PDF.",
+  "hi": "आपकी सूची खाली है। जो चार्ज करते हैं जोड़ें — प्रति, प्रति घंटा या प्रति विज़िट — और PDF में भेजें।",
+  "it": "La tua lista è vuota. Aggiungi quanto fai pagare (cadauno, all'ora o a visita) e inviala in PDF.",
+  "ja": "リストは空です。料金（1件、1時間、1回あたり）を追加してPDFで送りましょう。",
+  "pt": "A sua lista está vazia. Adicione o que cobra — por unidade, por hora ou por visita — e envie em PDF.",
+  "zh": "你的列表是空的。添加你的收费项目——按次、按小时或按上门——再以 PDF 发送。"
+ },
+ "A clean one-page price list with your business name — and each item a tap away on an invoice.": {
+  "de": "Eine saubere einseitige Preisliste mit deinem Firmennamen – und jeder Eintrag mit einem Tipp auf der Rechnung.",
+  "es": "Una lista de precios limpia de una página con el nombre de tu negocio, y cada artículo a un toque en la factura.",
+  "fr": "Une liste de prix d'une page, propre, avec le nom de votre entreprise — et chaque ligne à un toucher sur une facture.",
+  "hi": "आपके बिज़नेस के नाम के साथ एक साफ़ एक-पेज मूल्य सूची — और हर आइटम इनवॉइस पर एक टैप दूर।",
+  "it": "Un listino pulito di una pagina con il nome della tua attività, e ogni voce a un tocco su una fattura.",
+  "ja": "屋号入りのすっきりした1ページの料金表。請求書でも各項目をワンタップで追加。",
+  "pt": "Uma tabela de preços limpa, numa página, com o nome do seu negócio — e cada item a um toque numa fatura.",
+  "zh": "一页清爽的价目表，带你的商家名称——开发票时每一项一点即用。"
+ },
+ "Your list (%d)": {
+  "de": "Deine Liste (%d)",
+  "es": "Tu lista (%d)",
+  "fr": "Votre liste (%d)",
+  "hi": "आपकी सूची (%d)",
+  "it": "Il tuo listino (%d)",
+  "ja": "あなたのリスト（%d）",
+  "pt": "Sua lista (%d)",
+  "zh": "你的列表（%d）"
  }
 }

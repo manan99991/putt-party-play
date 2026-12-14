@@ -59,6 +59,10 @@ import androidx.compose.material.icons.outlined.FactCheck
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material.icons.outlined.BorderColor
 import androidx.compose.material.icons.outlined.FindInPage
+import androidx.compose.material.icons.outlined.Compress
+import androidx.compose.material.icons.outlined.NotificationsActive
+import androidx.compose.material.icons.outlined.ListAlt
+import androidx.compose.material.icons.outlined.EnhancedEncryption
 import androidx.compose.material.icons.outlined.Psychology
 import androidx.compose.material.icons.outlined.PhoneAndroid
 import androidx.compose.material.icons.outlined.PieChart
@@ -323,6 +327,34 @@ val TOOLS = listOf(
         listOf("searchable","make searchable","ocr","selectable text","copy text from scan","find text","scanned","text layer","scan","pdf"),
         about = "Turn a scanned PDF into one you can search and copy text from.",
         tint = Color(0xFFEF4444), vicon = Icons.Outlined.FindInPage),
+    HTool("fitit", "Fit Under a Limit", "Shrink any file under an upload limit", 0, 0,
+        listOf("fit it","compress","size","mb","kb","limit","upload","email","shrink","reduce","smaller","too big","pdf","photo","video","fit","attachment"),
+        about = "Shrink a photo, video, or PDF to land just under the size limit you need.",
+        tint = Color(0xFF8B5CF6), vicon = Icons.Outlined.Compress),
+    HTool("vault", "Vault", "Lock away private photos and files", 0, 0,
+        listOf("vault","secure","private","lock","hidden","photos","notes","files","secret","password","pin","passport expiry","safe","fingerprint"),
+        about = "Notes, secrets, photos, videos and files — sealed, opened only with your screen lock.",
+        tint = Color(0xFF14B8A6), vicon = Icons.Outlined.EnhancedEncryption),
+    HTool("scenes", "Put Me In…", "Put anyone in a funny scene", 0, 0,
+        listOf("put me in","scene","funny","cartoon","jail","plane","toilet","bull","superhero","romantic","scary","fire","astronaut","wanted poster","situation","prank"),
+        about = "Put anyone in a funny scene — jail, a bull chase, a wanted poster, outer space.",
+        tint = Color(0xFFEC4899), vicon = Icons.Outlined.TheaterComedy),
+    HTool("daydiary", "Mood Diary", "Good day or bad? One tap, plus a voice note", 0, 0,
+        listOf("my day","diary","journal","mood","how was my day","log my day","daily log","good day","bad day","feelings","gratitude","evening","reflect","private diary"),
+        about = "How did today go? One tap saves it — then say why if you like. Private and locked.",
+        tint = Color(0xFF22C55E), vicon = Icons.Outlined.Mood),
+    HTool("pricewatch", "Price Watch", "Watch a shop's page, get told when it drops", 0, 0,
+        listOf("price watch","price drop","price alert","tell me when","watch a price","deal alert","cheaper","back in stock","track price","rate alert","web page","notify me"),
+        about = "Tell me when a price on a web page drops — set it once; the phone checks quietly.",
+        tint = Color(0xFFF97316), vicon = Icons.Outlined.NotificationsActive),
+    HTool("mileage", "Business Miles", "Log drives, see a rough deduction", 0, 0,
+        listOf("mileage","miles","mile log","mileage log","drive","driving","trip","business miles","irs","deduction","tax","car","odometer","reimbursement","expense","accountant","small business","self employed","1099"),
+        about = "Log a drive in seconds. See your miles and a rough deduction, and send the year to your accountant.",
+        tint = Color(0xFF0D9488), vicon = Icons.Outlined.DirectionsCar),
+    HTool("pricelist", "Price List", "Your prices, as a PDF and on invoices", 0, 0,
+        listOf("price list","prices","price sheet","rate card","rates","menu of services","services","products","catalog","quote","small business","what I charge","pricing"),
+        about = "What you sell or charge, with prices. Send it as a PDF, and pick from it on an invoice.",
+        tint = Color(0xFF0D9488), vicon = Icons.Outlined.ListAlt),
     HTool("zipmaker", "Make a Zip", "Put many files into one zip", 0, 0,
         listOf("zip","compress","archive","bundle","many files","attachment","send files"),
         about = "Put photos, PDFs or any files into one zip, to send as a single attachment.",
@@ -379,7 +411,7 @@ val MORE_TOOLS = listOf(
  *  One place to tune the split — change [FREE] and both the badges and the gate follow. */
 object ToolGate {
     val FREE: Set<String> = setOf("fileviewer", "codes", "instruments", "cleanup", "myphone", "findphone",
-        "pdfsign")   // free on the iPhone too (Tool.freeIDs)
+        "pdfsign", "vault")   // free on the iPhone too (Tool.freeIDs)
     /** Open to everyone with a monthly allowance the tool counts itself (Invoices: 3 a month), like the iPhone. */
     val METERED: Set<String> = setOf("invoice")
     private val CATALOG: Set<String> by lazy { (TOOLS + SCANSORT_TOOLS + MORE_TOOLS).map { it.route }.toSet() }
