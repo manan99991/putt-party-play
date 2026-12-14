@@ -308,7 +308,7 @@ private fun MagnifyPanel() {
         SeeLogic.Styler(settings[0] as SeeLogic.Look, settings[2] as Float).apply(px)
         return Bitmap.createBitmap(px, w, h, Bitmap.Config.ARGB_8888)
     }
-    val (granted, camera) = rememberFrames { b -> raw = b; if (frozen == null) shown = style(b, 1f) }
+    val (granted, camera) = rememberFrames { b -> raw = b; if (frozen == null) { val st = style(b, 1f); if (frozen == null) shown = st } }
     // A frozen frame is re-styled when a look, the sharpening, the brightness or its zoom change.
     LaunchedEffect(frozen, frozenZoom, look, sharpen, bright) {
         val f = frozen ?: return@LaunchedEffect

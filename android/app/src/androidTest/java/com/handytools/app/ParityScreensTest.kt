@@ -131,13 +131,15 @@ class ParityScreensTest {
         val img = rule.onNodeWithTag("seeread-magnified").captureToImage()
         val px = IntArray(img.width * img.height); img.readPixels(px)
         var off = 0; var yellow = 0
-        for (i in px.indices step 37) {
+        // The middle band only: the "Frozen" note sits top-left and the Light and Save buttons over the bottom, on top of the picture.
+        val band = (img.height * 20 / 100 * img.width) until (img.height * 75 / 100 * img.width)
+        for (i in band step 37) {
             val c = px[i]; val r = (c shr 16) and 255; val g = (c shr 8) and 255; val b = c and 255
             if (b > 45 || g > r + 12) off++   // every pixel lies on the black → yellow line
             if (r > 200 && g > 180 && b < 45) yellow++
         }
         log("seeread yellow-on-black ${img.width}x${img.height} off=$off yellow=$yellow")
-        assertTrue("pixels off the yellow-on-black line: $off", off < px.size / 37 / 50)
+        assertTrue("pixels off the yellow-on-black line: $off of ${band.count() / 37}", off < band.count() / 37 / 100)
         // Live again.
         rule.onNodeWithTag("seeread-freeze").performScrollTo().performClick()
         rule.onNodeWithContentDescription("Freeze").assertExists()
