@@ -1,40 +1,40 @@
-RENDER|crossfade|10.1 s of video in 14.6 s
-Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (21.348 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
-2026-12-14 06:48:29.653205+0000 HandyTools[4190:29527] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 06:48:29.656223+0000 HandyTools[4190:29527] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|dust|11.2 s of video in 23.0 s
-Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (27.804 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
-2026-12-14 06:48:54.851217+0000 HandyTools[4190:29492] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 06:48:54.855906+0000 HandyTools[4190:29492] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|glitch|8.9 s of video in 15.0 s
-Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (17.209 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
-2026-12-14 06:49:13.194520+0000 HandyTools[4190:29492] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 06:49:13.196067+0000 HandyTools[4190:29492] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|heart|10.6 s of video in 29.0 s
-Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (32.352 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
-2026-12-14 06:49:45.007782+0000 HandyTools[4190:29526] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 06:49:45.010082+0000 HandyTools[4190:29526] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|iris|10.1 s of video in 22.8 s
-Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (25.616 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
-2026-12-14 06:50:16.345762+0000 HandyTools[4190:19567] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 06:50:16.348948+0000 HandyTools[4190:19567] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|kenBurns|10.1 s of video in 18.0 s
-Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (26.624 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
-2026-12-14 06:50:47.045954+0000 HandyTools[4190:31446] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 06:50:47.049083+0000 HandyTools[4190:31446] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|lightLeak|11.2 s of video in 178.9 s
-Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (191.628 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
-2026-12-14 06:53:49.669071+0000 HandyTools[4190:30189] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 06:53:49.677578+0000 HandyTools[4190:30189] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|pixelate|10.1 s of video in 22.5 s
-Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (26.084 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
-2026-12-14 06:54:14.393363+0000 HandyTools[4190:50702] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 06:54:14.397851+0000 HandyTools[4190:50702] [] (Fig) signalled err=-12900 at <>:2705
+Test Case '-[HandyToolsTests.EventAlarmsTests testReturnDeadlineIsNudgedThreeDaysAheadAndOnTheDay]' passed (0.001 seconds).
+Test Suite 'EventAlarmsTests' passed at 2026-12-14 07:04:24.264.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.159 (0.163) seconds
+Test Suite 'EveryGifIsAnimatedTests' started at 2026-12-14 07:04:24.264.
+Test Case '-[HandyToolsTests.EveryGifIsAnimatedTests testSingleFrameGifsBecomeTwoFrames]' started.
+Test Case '-[HandyToolsTests.EveryGifIsAnimatedTests testSingleFrameGifsBecomeTwoFrames]' passed (0.009 seconds).
+Test Suite 'EveryGifIsAnimatedTests' passed at 2026-12-14 07:04:24.274.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.009 (0.010) seconds
+Test Suite 'FaceEngineTests' started at 2026-12-14 07:04:24.274.
+Test Case '-[HandyToolsTests.FaceEngineTests testEffectsReel]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FaceEngineTests.swift:166: -[HandyToolsTests.FaceEngineTests testEffectsReel] : Test skipped - no REEL_OUT
+Test Case '-[HandyToolsTests.FaceEngineTests testEffectsReel]' skipped (0.033 seconds).
+Test Case '-[HandyToolsTests.FaceEngineTests testFacesAreFollowedOnSmallMovingAndTurningFaces]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FaceEngineTests.swift:35: -[HandyToolsTests.FaceEngineTests testFacesAreFollowedOnSmallMovingAndTurningFaces] : Test skipped - private photos not decrypted
+Test Case '-[HandyToolsTests.FaceEngineTests testFacesAreFollowedOnSmallMovingAndTurningFaces]' skipped (0.001 seconds).
+Test Case '-[HandyToolsTests.FaceEngineTests testTheEngineEffectsOnRealFaces]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FaceEngineTests.swift:35: -[HandyToolsTests.FaceEngineTests testTheEngineEffectsOnRealFaces] : Test skipped - private photos not decrypted
+Test Case '-[HandyToolsTests.FaceEngineTests testTheEngineEffectsOnRealFaces]' skipped (0.001 seconds).
+Test Case '-[HandyToolsTests.FaceEngineTests testTheModelsAndKernelsAreInTheApp]' started.
+2026-12-14 07:04:24.339761+0000 HandyTools[4190:18415] Initialized TensorFlow Lite runtime.
+INFO: Initialized TensorFlow Lite runtime.
+Test Case '-[HandyToolsTests.FaceEngineTests testTheModelsAndKernelsAreInTheApp]' passed (0.060 seconds).
+Test Suite 'FaceEngineTests' passed at 2026-12-14 07:04:24.371.
+	 Executed 4 tests, with 3 tests skipped and 0 failures (0 unexpected) in 0.095 (0.097) seconds
+Test Suite 'FaceFinderTests' started at 2026-12-14 07:04:24.371.
+Test Case '-[HandyToolsTests.FaceFinderTests testWhichWayOfAskingGivesTheSameFaceEveryTime]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FaceFinderTests.swift:12: -[HandyToolsTests.FaceFinderTests testWhichWayOfAskingGivesTheSameFaceEveryTime] : Test skipped - private photos not decrypted
+Test Case '-[HandyToolsTests.FaceFinderTests testWhichWayOfAskingGivesTheSameFaceEveryTime]' skipped (0.002 seconds).
+Test Suite 'FaceFinderTests' passed at 2026-12-14 07:04:24.374.
+	 Executed 1 test, with 1 test skipped and 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'FaceFunTests' started at 2026-12-14 07:04:24.374.
+Test Case '-[HandyToolsTests.FaceFunTests testAFaceFromItsBoxAlone]' started.
+Test Case '-[HandyToolsTests.FaceFunTests testAFaceFromItsBoxAlone]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.FaceFunTests testAFaceIsReadFromItsPoints]' started.
+Test Case '-[HandyToolsTests.FaceFunTests testAFaceIsReadFromItsPoints]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.FaceFunTests testAShakyFinderIsSteadied]' started.
+Test Case '-[HandyToolsTests.FaceFunTests testAShakyFinderIsSteadied]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.FaceFunTests testATiltedHeadKeepsItsOwnUp]' started.
+Test Case '-[HandyToolsTests.FaceFunTests testATiltedHeadKeepsItsOwnUp]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.FaceFunTests testEveryEffectChangesTheFaceAndStickersLandWhereTheyBelong]' started.
