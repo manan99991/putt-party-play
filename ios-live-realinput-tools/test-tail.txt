@@ -1,40 +1,40 @@
-    t =  1101.29s Requesting snapshot of accessibility hierarchy for app with pid 28870
-    t =  1104.36s Requesting snapshot of accessibility hierarchy for app with pid 28870
-    t =  1104.55s Requesting snapshot of accessibility hierarchy for app with pid 28870
-    t =  1107.62s Requesting snapshot of accessibility hierarchy for app with pid 28870
-    t =  1107.80s Requesting snapshot of accessibility hierarchy for app with pid 28870
-    t =  1110.85s Requesting snapshot of accessibility hierarchy for app with pid 28870
-    t =  1111.01s Requesting snapshot of accessibility hierarchy for app with pid 28870
-    t =  1114.06s Requesting snapshot of accessibility hierarchy for app with pid 28870
-    t =  1114.20s Requesting snapshot of accessibility hierarchy for app with pid 28870
-    t =  1114.24s Swipe up Target Application 'com.tenzy.toolkit'
-    t =  1114.24s     Wait for com.tenzy.toolkit to idle
-    t =  1114.24s     Find the Target Application 'com.tenzy.toolkit'
-    t =  1114.27s     Check for interrupting elements affecting "Tenzy" Application
-    t =  1114.34s     Synthesize event
-    t =  1114.80s     Wait for com.tenzy.toolkit to idle
-    t =  1115.27s Swipe up Target Application 'com.tenzy.toolkit'
-    t =  1115.28s     Wait for com.tenzy.toolkit to idle
-    t =  1115.28s     Find the Target Application 'com.tenzy.toolkit'
-    t =  1115.35s     Check for interrupting elements affecting "Tenzy" Application
-    t =  1115.39s     Synthesize event
-    t =  1115.82s     Wait for com.tenzy.toolkit to idle
-    t =  1116.33s Requesting snapshot of accessibility hierarchy for app with pid 28870
-    t =  1116.56s Requesting snapshot of accessibility hierarchy for app with pid 28870
-TOOLINPUT cards: ok 35s
-    t =  1116.63s Terminate com.tenzy.toolkit:28870
-    t =  1117.69s Open com.tenzy.toolkit
-    t =  1117.69s     Launch com.tenzy.toolkit
-2026-12-14 04:20:11.857 xcodebuild[3126:15664] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-14 04:20:11.857 xcodebuild[3126:15664] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =  1119.22s         Setting up automation session
-    t =  1126.70s         Wait for com.tenzy.toolkit to idle
-    t =  1131.89s Wait for com.tenzy.toolkit to become Running Foreground
-    t =  1134.89s Requesting snapshot of accessibility hierarchy for app with pid 30019
-    t =  1135.34s Requesting snapshot of accessibility hierarchy for app with pid 30019
-    t =  1138.42s Requesting snapshot of accessibility hierarchy for app with pid 30019
-    t =  1138.82s Requesting snapshot of accessibility hierarchy for app with pid 30019
-    t =  1141.93s Requesting snapshot of accessibility hierarchy for app with pid 30019
-    t =  1142.13s Requesting snapshot of accessibility hierarchy for app with pid 30019
-    t =  1145.22s Requesting snapshot of accessibility hierarchy for app with pid 30019
-    t =  1145.47s Requesting snapshot of accessibility hierarchy for app with pid 30019
+    "param_diag_memoryGraphOnResourceException" = 0;
+    "param_diag_queueDebugging_enable" = 0;
+    "param_diag_runtimeProfile_generate" = 0;
+    "param_diag_sanitizer_asan_enable" = 0;
+    "param_diag_sanitizer_mtasan_enable" = 0;
+    "param_diag_sanitizer_tsan_enable" = 0;
+    "param_diag_sanitizer_tsan_stopOnIssue" = 0;
+    "param_diag_sanitizer_ubsan_enable" = 0;
+    "param_diag_sanitizer_ubsan_stopOnIssue" = 0;
+    "param_diag_showNonLocalizedStrings" = 0;
+    "param_diag_viewDebugging_enabled" = 0;
+    "param_diag_viewDebugging_insertDylibOnLaunch" = 0;
+    "param_install_style" = 2;
+    "param_launcher_UID" = 2;
+    "param_launcher_allowDeviceSensorReplayData" = 0;
+    "param_launcher_kind" = 0;
+    "param_launcher_style" = 0;
+    "param_launcher_substyle" = 0;
+    "param_runnable_appExtensionHostRunMode" = 0;
+    "param_testing_launchedForTesting" = 1;
+    "param_testing_suppressSimulatorApp" = 1;
+    "param_testing_usingCLI" = 0;
+    "sdk_canonicalName" = "iphonesimulator27.2";
+    "sdk_osVersion" = "27.2";
+    "sdk_platformID" = 7;
+    "sdk_variant" = iphonesimulator;
+    "sdk_version_monotonic" = 24001118008000000;
+}
+XCTExpectFailure: matcher accepted UI Automation Failure: Failed to get launch progress for <XCUIApplicationImpl: 0x10a5cb780 com.tenzy.toolkit at /Users/runner/work/putt-party-play/putt-party-play/ios/DD/Build/Products/Debug-iphonesimulator/HandyTools.app>: Simulator device failed to launch com.tenzy.toolkit. The system shell (SpringBoard:3809) probably crashed. (Underlying Error: The request to terminate "com.tenzy.toolkit" failed. The system shell (SpringBoard:3809) probably crashed.)
+Expected failure in -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen]: Failed to get launch progress for <XCUIApplicationImpl: 0x10a5cb780 com.tenzy.toolkit at /Users/runner/work/putt-party-play/putt-party-play/ios/DD/Build/Products/Debug-iphonesimulator/HandyTools.app>: Simulator device failed to launch com.tenzy.toolkit. The system shell (SpringBoard:3809) probably crashed. (Underlying Error: The request to terminate "com.tenzy.toolkit" failed. The system shell (SpringBoard:3809) probably crashed.)Reason: (the simulator was slow to stop the previous app)
+    t =   557.28s Tear Down
+    t =   558.73s         Checking for reports corresponding to termination of 10 app(s).
+<unknown>:0: error: -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen] : Critical process SpringBoard crashed in __47-[SBChronoApplicationProcessStateObserver init]_block_invoke
+Test Case '-[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen]' failed (560.914 seconds).
+Test Suite 'ToolRealInputTests' failed at 2026-12-14 07:25:44.404.
+	 Executed 1 test, with 19 failures (0 unexpected) in 560.914 (560.963) seconds
+Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-14 07:25:44.412.
+	 Executed 1 test, with 19 failures (0 unexpected) in 560.914 (560.971) seconds
+Test Suite 'Selected tests' failed at 2026-12-14 07:25:44.412.
+	 Executed 1 test, with 19 failures (0 unexpected) in 560.914 (560.972) seconds

@@ -1,1 +1,8 @@
 passed: 0
+	 Executed 1 test, with 19 failures (0 unexpected) in 560.914 (560.963) seconds
+	 Executed 1 test, with 19 failures (0 unexpected) in 560.914 (560.971) seconds
+	 Executed 1 test, with 19 failures (0 unexpected) in 560.914 (560.972) seconds
+<unknown>:0: error: -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen] : com.tenzy.toolkit crashed
+<unknown>:0: error: -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen] : Critical process SpringBoard crashed in __47-[SBChronoApplicationProcessStateObserver init]_block_invoke
+<unknown>:0: error: -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen] : local.pid.3809 crashed in SBSystemAppMain
+Test Case '-[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen]' failed (560.914 seconds).
