@@ -1,3 +1,8 @@
-passed: 6
+passed: 10
+	 Executed 12 tests, with 2 failures (0 unexpected) in 1767.063 (1767.130) seconds
+	 Executed 12 tests, with 2 failures (0 unexpected) in 1767.063 (1767.132) seconds
+	 Executed 12 tests, with 2 failures (0 unexpected) in 1767.063 (1767.135) seconds
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/ToolControlsReachableTests.swift:38: error: -[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart7] : failed - shield: control “Open a file” is cut off at the right edge (x 206–413 of 402)
 <unknown>:0: error: -[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart4] : Failed to get launch progress for <XCUIApplicationImpl: 0x10a1d64c0 com.tenzy.toolkit at /Users/runner/work/putt-party-play/putt-party-play/ios/DD/Build/Products/Debug-iphonesimulator/HandyTools.app>: Timed out while requesting launch progress.
 Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart4]' failed (156.998 seconds).
+Test Case '-[HandyToolsUITests.ToolControlsReachableTests testNoToolControlIsCutOffAtTheRightEdgePart7]' failed (111.985 seconds).
