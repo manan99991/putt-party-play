@@ -61,6 +61,34 @@ no Celebrate engine yet (50 celebrations with decorations and a greeting kept cl
 
 Not started yet: the other 34 ready-made tools and the partial tools listed below.
 
+## Progress (branch `android-parity-partials`, updated 14 Dec)
+
+The partial tools brought up to the iPhone. "Proven" means the build passed and the on-device test
+(`PartialsOnDeviceTest`, made-up input, checks real output) passed in CI. The last column is what the iPhone still
+does that the Android port does not.
+
+| Tool | Commit | Status | Still short of the iPhone |
+|---|---|---|---|
+| `rest` Sleep Sounds | e8f3651 | Proven: build 49357233264, device 49370480743 | 21 sounds synthesised sample-for-sample like the iPhone, 3-sound mixes, 6 ready mixes, fade-out timer, bedtime nudge, night recorder. Lock-screen control is the notification's Stop only (no media session scrubber). Play Console needs the media-playback + microphone foreground-service declaration (see rulebook). |
+| `pricecheck` Price Check | e68c49c | Proven: device 49370480743 | All 5 modes. Nothing known. |
+| `pdfprotect` Protect | e68c49c | Proven: device 49370480743 | Nothing known. Non-Latin watermark text is drawn as a picture (PDFBox's built-in font is Latin only). |
+| `warranty` Warranty & Receipts | e68c49c | Proven: device 49370480743 | Nothing known. |
+| `gpsdash` GPS Dashboard | 8fc0dd7 | Proven: device 49370480743 | Automatic "you parked" detection isn't ported: it needs background location, which needs a Play declaration — Manan to decide. Find my car opens the Parked tool. |
+| `datagrab` Data Grabber | 8fc0dd7 | Proven: device 49370480743 | The AI tidy-up of messy text (iPhone: on-device model) isn't ported; Gemini Nano is on few phones. |
+| `studio` Photo Studio jobs | 8fc0dd7 | Proven: device 49370480743 | Product photo, profile picture and fix-a-photo done. Passport photo with rule check and the cut-out on your own photo backdrop are not ported yet. |
+| `light` Flashlight+ | a7bf4dd | Proven: device 49370480743 | "Flash when someone calls" opens the system setting (Android's own flash alerts) with a Test run; the app can't flash the LED for calls itself without a call-screening role. |
+| `zipmaker` Make a Zip | a7bf4dd | Proven: device 49370480743 | File list, rename, shrink photos, strip location, email fit. The audit's "password zip" was wrong: the iPhone has none either. |
+| `shield` Scam Check | a7bf4dd | Proven: device 49370480743 | Newest screenshot and "warn my family" done. Nothing known. |
+| `pdfconvert` Convert | a7bf4dd, 56dad79 | Proven: device 49370480743 | Page range, the iPhone's 3 sizes, PNG, word count, tables to Excel. Nothing known. |
+| `procam` Pro Camera | c9e24a4 | Proven: build 49366600978, device 49370480743 (looks, report PDF, guided flow; a real shot on the emulator camera) | Scene reading uses ML Kit labels and faces instead of Apple Vision (no text-line count, so "page spotted" relies on labels). Android auto-exposure can't be given a slowest shutter, so action/pet/page scenes hold the frame rate up instead (30 fps = never slower than 1/30 s, not 1/500 s). White balance is 5 presets, not a Kelvin slider. No RAW, focus peaking, zebras or histogram yet. Video stabilisation is on/off (no "cinematic extended"). |
+| `pdfannotate` Annotate | — | Checked: already matches | Same 6 colours, highlight and pen, undo and clear page as the iPhone. The audit row was out of date. |
+| `comicstrip` Comic Strip | — | Not matched | The iPhone's extra looks come from Apple's Image Playground, which has no Android equivalent. |
+
+Not started on this branch: Video Studio vibes and sparkle (they share the Celebrate engine the Build-your-own worker is
+porting), Format Fixer, Privacy Scrubber, QR & Wi-Fi, Cleaner, Scan, Receipts & Bills, Search My Photos, Lens, Think it
+through, Voice notes summary card, Color Vision, Animate, Organize Pages drag grid, Identify, Social Video, Long
+Screenshot, Medicine Reminders, Translate, Video.
+
 ## Missing on Android
 
 | iPhone tool | What it does on iPhone | Android today |
