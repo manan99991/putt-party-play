@@ -2,6 +2,7 @@ package com.handytools.app.ui
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ContentCut
+import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.Badge
 import androidx.compose.material.icons.outlined.Contacts
@@ -38,4 +39,9 @@ val PARITY_TOOLS = listOf(
             "summary", "reply", "draft a reply", "answer an email", "subject line", "tone", "formal", "casual", "proofread", "typo"),
         about = "Fix, rewrite, shorten, bullet, summarize, or draft a reply — then send it on.",
         tint = Color(0xFF22C55E), vicon = Icons.Outlined.EditNote),
+    HTool("planner", "Photo to Checklist", "Whiteboard, calendar or list into a planner", 0, 0,
+        listOf("photo to checklist", "whiteboard", "wall calendar", "to do list", "to-do list", "checklist", "planner", "fridge list", "family schedule",
+            "rota", "chore chart", "sticky notes", "week plan", "handwritten list", "board"),
+        about = "Snap a whiteboard, wall calendar, list or schedule. It becomes a planner you can tick off, with a morning note of what's due.",
+        tint = Color(0xFFF97316), vicon = Icons.Outlined.Checklist),
 )

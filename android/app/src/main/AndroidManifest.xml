@@ -173,6 +173,15 @@
             android:name=".tools.cards.FollowUpReceiver"
             android:exported="false" />
 
+        <!-- Photo to Checklist: the 8:00 note of what's due (inexact, no exact-alarm permission); re-armed after a restart. -->
+        <receiver
+            android:name=".tools.planner.PlannerReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
         <!-- Contacts: the daily "birthday tomorrow" check (inexact, no exact-alarm permission); re-armed after a restart. -->
         <receiver
             android:name=".tools.contacts.BirthdayReceiver"

@@ -293,6 +293,7 @@ class MainActivity : ComponentActivity() {
                     composable("contacts") { com.handytools.app.tools.contacts.ContactsScreen() }
                     composable("cards") { com.handytools.app.tools.cards.BusinessCardsScreen() }
                     composable("textstudio") { com.handytools.app.tools.textstudio.TextStudioScreen() }
+                    composable("planner") { com.handytools.app.tools.planner.PlannerScreen() }
                     composable("audiostudio") { com.handytools.app.tools.audio.AudioHubScreen("audiostudio") { openTool(it) } }
                     composable("speechnotes") { com.handytools.app.tools.audio.AudioHubScreen("speechnotes") { openTool(it) } }
                     composable("timer") { TimersScreen() }

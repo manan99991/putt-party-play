@@ -40,7 +40,7 @@ object HomeShelves {
         Shelf("audio", "Audio", "Edit recordings, ringtones, voices, sounds to sleep to",
             listOf("audioedit", "ringtone", "audiomix", "audioclean", "audiocompress", "audioconvert", "audiotags", "soundboard", "voice", "rest", "hearing")),
         Shelf("words", "Words", "Translate, read aloud, check, plan and keep a diary",
-            listOf("textstudio", "terms", "translate", "lens", "safety", "texttools", "thinking", "daydiary", "meetingnotes")),
+            listOf("textstudio", "terms", "translate", "lens", "safety", "texttools", "thinking", "planner", "daydiary", "meetingnotes")),
         // No Alarm tile: that tool was cut on 2 Nov (Google reserves exact alarms for alarm apps), so its screen
         // can't ring. Timers runs only while open, so it isn't offered either.
         // 29 Nov: the car moved here from Phone so Phone fits Shrink Videos and Shrink Photos on one screen (9 a tab).
@@ -68,7 +68,7 @@ object HomeShelves {
         "audiotags" to "Name a recording", "soundboard" to "Change your voice", "meetingnotes" to "Notes from a meeting",
         "audiostudio" to "Edit a recording", "speechnotes" to "Notes from speech",
         "translate" to "Translate anything", "lens" to "Read it aloud", "safety" to "Is this a scam?",
-        "texttools" to "Change case and count", "textstudio" to "Fix or rewrite text", "thinking" to "Plan my day",
+        "texttools" to "Change case and count", "textstudio" to "Fix or rewrite text", "planner" to "Photo to checklist", "thinking" to "Plan my day",
         "medreminder" to "Medicine reminders", "brief" to "Morning summary", "sorted" to "Track a bill", "receipts" to "Keep receipts", "pricecheck" to "Compare prices",
         "wallet" to "Keep my cards",
         "cleanup" to "Free up space", "shrinkvideos" to "Shrink big videos", "shrinkphotos" to "Shrink big photos", "storage" to "See what's using space", "myphone" to "About my phone",

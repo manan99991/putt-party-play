@@ -43838,5 +43838,335 @@
   "ja": "にはスマホのAIが必要ですが、このスマホにはありません。",
   "pt": "precisa da IA do telemóvel, que este telemóvel não tem.",
   "zh": "需要手机自带的 AI，而这台手机没有。"
+ },
+ "A handwritten list on paper or the fridge": {
+  "de": "Eine handgeschriebene Liste auf Papier oder am Kühlschrank",
+  "es": "Una lista escrita a mano en papel o en la nevera",
+  "fr": "Une liste manuscrite sur papier ou sur le frigo",
+  "hi": "कागज़ या फ़्रिज पर हाथ से लिखी सूची",
+  "it": "Una lista scritta a mano su carta o sul frigo",
+  "ja": "紙や冷蔵庫の手書きリスト",
+  "pt": "Uma lista escrita à mão no papel ou na geladeira",
+  "zh": "写在纸上或冰箱上的手写清单"
+ },
+ "A note at 8:00 with what's due that day": {
+  "de": "Eine Nachricht um 8:00 mit dem, was an dem Tag fällig ist",
+  "es": "Un aviso a las 8:00 con lo de ese día",
+  "fr": "Une note à 8 h avec ce qui est prévu ce jour-là",
+  "hi": "8:00 बजे उस दिन के कामों का नोट",
+  "it": "Un avviso alle 8:00 con le cose del giorno",
+  "ja": "8:00にその日の予定をお知らせ",
+  "pt": "Um aviso às 8:00 com o que vence no dia",
+  "zh": "每天 8:00 提醒当天要做的事"
+ },
+ "A team or family week — who does what each day": {
+  "de": "Eine Team- oder Familienwoche – wer an welchem Tag was macht",
+  "es": "Una semana de equipo o familia: quién hace qué cada día",
+  "fr": "Une semaine d'équipe ou de famille — qui fait quoi chaque jour",
+  "hi": "टीम या परिवार का हफ़्ता — हर दिन कौन क्या करेगा",
+  "it": "Una settimana di squadra o di famiglia: chi fa cosa ogni giorno",
+  "ja": "チームや家族の1週間。誰が何曜日に何をするか",
+  "pt": "Uma semana da equipe ou da família — quem faz o quê em cada dia",
+  "zh": "团队或家庭的一周——每天谁做什么"
+ },
+ "A wall calendar with notes and sticky notes — times become events": {
+  "de": "Ein Wandkalender mit Notizen und Haftnotizen – Uhrzeiten werden Termine",
+  "es": "Un calendario de pared con notas y pósits: las horas se convierten en eventos",
+  "fr": "Un calendrier mural avec notes et post-it — les heures deviennent des événements",
+  "hi": "नोट्स और स्टिकी नोट्स वाला दीवार कैलेंडर — समय इवेंट बन जाते हैं",
+  "it": "Un calendario da muro con note e post-it: gli orari diventano eventi",
+  "ja": "メモや付箋のある壁掛けカレンダー。時刻は予定になります",
+  "pt": "Um calendário de parede com notas e post-its — horários viram eventos",
+  "zh": "带便条和便利贴的挂历——时间会变成日程"
+ },
+ "A whiteboard of to-do lists — ticked items come in as done": {
+  "de": "Ein Whiteboard mit To-do-Listen – Abgehaktes wird als erledigt übernommen",
+  "es": "Una pizarra con listas de tareas: lo tachado entra como hecho",
+  "fr": "Un tableau de listes de tâches — ce qui est coché arrive comme fait",
+  "hi": "टू-डू सूचियों वाला व्हाइटबोर्ड — टिक किए आइटम पूरे माने जाते हैं",
+  "it": "Una lavagna di liste di cose da fare: le voci spuntate arrivano come fatte",
+  "ja": "ToDoリストのホワイトボード。チェック済みは完了として取り込みます",
+  "pt": "Um quadro de listas de tarefas — itens marcados entram como feitos",
+  "zh": "写满待办清单的白板——勾掉的事项记为已完成"
+ },
+ "Arrows and ditto marks that carry a job across days can't be read from text alone — check the week.": {
+  "de": "Pfeile und Wiederholungszeichen über mehrere Tage lassen sich nicht nur aus Text lesen – prüfe die Woche.",
+  "es": "Las flechas y comillas que alargan un trabajo varios días no se leen solo del texto: revisa la semana.",
+  "fr": "Les flèches et signes « idem » sur plusieurs jours ne se lisent pas par le texte seul — vérifiez la semaine.",
+  "hi": "कई दिनों तक काम दिखाने वाले तीर और '〃' निशान सिर्फ़ टेक्स्ट से नहीं पढ़े जा सकते — हफ़्ता जाँचें।",
+  "it": "Frecce e virgolette che estendono un lavoro su più giorni non si leggono dal solo testo: controlla la settimana.",
+  "ja": "複数日にまたがる矢印や「〃」は文字認識だけでは読めません。週を確認してください。",
+  "pt": "Setas e aspas que estendem um trabalho por vários dias não são lidas só pelo texto — confira a semana.",
+  "zh": "跨天的箭头和“同上”符号无法仅靠文字识别读取，请核对本周。"
+ },
+ "Couldn't tell which month this is — check the dates before adding them.": {
+  "de": "Monat nicht erkannt – prüfe die Daten vor dem Hinzufügen.",
+  "es": "No se pudo saber el mes: revisa las fechas antes de añadirlas.",
+  "fr": "Impossible de savoir le mois — vérifiez les dates avant de les ajouter.",
+  "hi": "महीना पता नहीं चला — जोड़ने से पहले तारीख़ें जाँचें।",
+  "it": "Non si capisce il mese: controlla le date prima di aggiungerle.",
+  "ja": "何月か判断できませんでした。追加前に日付を確認してください。",
+  "pt": "Não deu para saber o mês — confira as datas antes de adicionar.",
+  "zh": "无法判断月份，添加前请核对日期。"
+ },
+ "Events": {
+  "de": "Termine",
+  "es": "Eventos",
+  "fr": "Événements",
+  "hi": "इवेंट",
+  "it": "Eventi",
+  "ja": "イベント",
+  "pt": "Eventos",
+  "zh": "活动"
+ },
+ "From your photo": {
+  "de": "Aus deinem Foto",
+  "es": "De tu foto",
+  "fr": "D'après votre photo",
+  "hi": "आपकी फ़ोटो से",
+  "it": "Dalla tua foto",
+  "ja": "写真から",
+  "pt": "Da sua foto",
+  "zh": "来自你的照片"
+ },
+ "Lists": {
+  "de": "Listen",
+  "es": "Listas",
+  "fr": "Listes",
+  "hi": "सूचियाँ",
+  "it": "Elenchi",
+  "ja": "リスト",
+  "pt": "Listas",
+  "zh": "清单"
+ },
+ "Nothing dated for today. Your lists are under Lists.": {
+  "de": "Heute nichts mit Datum. Deine Listen findest du unter Listen.",
+  "es": "Nada con fecha para hoy. Tus listas están en Listas.",
+  "fr": "Rien de daté aujourd'hui. Vos listes sont dans Listes.",
+  "hi": "आज के लिए कुछ तय नहीं। आपकी सूचियाँ 'सूचियाँ' में हैं।",
+  "it": "Niente con data per oggi. Le liste sono in Elenchi.",
+  "ja": "今日の予定はありません。リストは「リスト」に。",
+  "pt": "Nada com data para hoje. Suas listas estão em Listas.",
+  "zh": "今天没有带日期的事项。清单在“清单”中。"
+ },
+ "Nothing dated in the next 7 days.": {
+  "de": "Nichts mit Datum in den nächsten 7 Tagen.",
+  "es": "Nada con fecha en los próximos 7 días.",
+  "fr": "Rien de daté dans les 7 prochains jours.",
+  "hi": "अगले 7 दिनों में कुछ तय नहीं।",
+  "it": "Niente con data nei prossimi 7 giorni.",
+  "ja": "今後7日間の予定はありません。",
+  "pt": "Nada com data nos próximos 7 dias.",
+  "zh": "未来 7 天没有带日期的事项。"
+ },
+ "Notifications are off for Tenzy — open Settings": {
+  "de": "Mitteilungen für Tenzy sind aus – Einstellungen öffnen",
+  "es": "Las notificaciones de Tenzy están desactivadas: abre Ajustes",
+  "fr": "Les notifications de Tenzy sont désactivées — ouvrir Réglages",
+  "hi": "Tenzy की सूचनाएँ बंद हैं — Settings खोलें",
+  "it": "Le notifiche di Tenzy sono disattivate: apri Impostazioni",
+  "ja": "Tenzyの通知がオフです — 設定を開く",
+  "pt": "As notificações do Tenzy estão desligadas — abrir Ajustes",
+  "zh": "Tenzy 的通知已关闭 — 打开设置"
+ },
+ "Photo to Checklist": {
+  "de": "Foto zur Checkliste",
+  "es": "De foto a lista",
+  "fr": "Photo en liste",
+  "hi": "फ़ोटो से चेकलिस्ट",
+  "it": "Da foto a lista",
+  "ja": "写真をチェックリストに",
+  "pt": "Foto para lista",
+  "zh": "照片转清单"
+ },
+ "Photo to checklist": {
+  "de": "Foto zur Checkliste",
+  "es": "Foto a lista",
+  "fr": "Photo en liste",
+  "hi": "फ़ोटो से चेकलिस्ट",
+  "it": "Foto in checklist",
+  "ja": "写真をリストに",
+  "pt": "Foto em checklist",
+  "zh": "照片转清单"
+ },
+ "Read a photo": {
+  "de": "Foto lesen",
+  "es": "Leer una foto",
+  "fr": "Lire une photo",
+  "hi": "फ़ोटो पढ़ें",
+  "it": "Leggi una foto",
+  "ja": "写真を読む",
+  "pt": "Ler uma foto",
+  "zh": "读取照片"
+ },
+ "Read by text recognition. Handwriting can be misread — tap any item to fix it.": {
+  "de": "Per Texterkennung gelesen. Handschrift kann falsch gelesen werden – tippe auf einen Eintrag, um ihn zu korrigieren.",
+  "es": "Leído con reconocimiento de texto. La letra a mano puede leerse mal: toca un elemento para corregirlo.",
+  "fr": "Lu par reconnaissance de texte. L'écriture manuscrite peut être mal lue — touchez un élément pour le corriger.",
+  "hi": "टेक्स्ट पहचान से पढ़ा। हाथ की लिखावट ग़लत पढ़ी जा सकती है — ठीक करने के लिए आइटम टैप करें।",
+  "it": "Letto con il riconoscimento del testo. La scrittura a mano può essere letta male: tocca una voce per correggerla.",
+  "ja": "文字認識で読み取り。手書きは誤読の可能性あり — 項目をタップして修正。",
+  "pt": "Lido por reconhecimento de texto. Letra à mão pode ser lida errado — toque num item para corrigir.",
+  "zh": "由文字识别读取。手写可能识别错误，点按任一项即可修改。"
+ },
+ "Snap a whiteboard, wall calendar, list or schedule. It becomes a planner you can tick off, with a morning note of what's due.": {
+  "de": "Fotografiere Whiteboard, Wandkalender, Liste oder Plan. Daraus wird ein Planer zum Abhaken, mit einer Morgen-Notiz, was fällig ist.",
+  "es": "Fotografía una pizarra, calendario de pared, lista u horario. Se convierte en una agenda que puedes ir marcando, con un aviso por la mañana de lo pendiente.",
+  "fr": "Photographie un tableau blanc, un calendrier mural, une liste ou un planning. Il devient un agenda à cocher, avec un mot le matin sur ce qui est à faire.",
+  "hi": "व्हाइटबोर्ड, दीवार कैलेंडर, सूची या शेड्यूल की फ़ोटो लें। यह टिक करने लायक प्लानर बन जाता है, सुबह बताता है क्या बाकी है।",
+  "it": "Fotografa una lavagna, un calendario da muro, un elenco o un orario. Diventa un'agenda da spuntare, con un promemoria mattutino di ciò che scade.",
+  "ja": "ホワイトボード・壁掛けカレンダー・リスト・予定表を撮れば、チェックできるプランナーに。朝に予定もお知らせ。",
+  "pt": "Fotografe um quadro branco, calendário de parede, lista ou horário. Vira um planejador para ir marcando, com um aviso de manhã do que vence.",
+  "zh": "拍下白板、挂历、清单或日程，变成可勾选的计划表，早上提醒当天要做的事。"
+ },
+ "Take one": {
+  "de": "Aufnehmen",
+  "es": "Hacer una",
+  "fr": "En prendre une",
+  "hi": "एक लें",
+  "it": "Scatta",
+  "ja": "撮る",
+  "pt": "Tirar uma",
+  "zh": "拍一张"
+ },
+ "To Calendar": {
+  "de": "In den Kalender",
+  "es": "Al Calendario",
+  "fr": "Vers Calendrier",
+  "hi": "कैलेंडर में",
+  "it": "Al Calendario",
+  "ja": "カレンダーへ",
+  "pt": "Para o Calendário",
+  "zh": "到日历"
+ },
+ "Works with": {
+  "de": "Funktioniert mit",
+  "es": "Funciona con",
+  "fr": "Fonctionne avec",
+  "hi": "इनके साथ काम करता है",
+  "it": "Funziona con",
+  "ja": "使えるもの",
+  "pt": "Funciona com",
+  "zh": "适用于"
+ },
+ "1 thing today": {
+  "de": "1 Sache heute",
+  "es": "1 cosa hoy",
+  "fr": "1 chose aujourd'hui",
+  "hi": "आज 1 काम",
+  "it": "1 cosa oggi",
+  "ja": "今日は1件",
+  "pt": "1 coisa hoje",
+  "zh": "今天 1 件事"
+ },
+ "Add to my planner": {
+  "de": "Zu meinem Planer hinzufügen",
+  "es": "Añadir a mi agenda",
+  "fr": "Ajouter à mon planning",
+  "hi": "मेरे प्लानर में जोड़ें",
+  "it": "Aggiungi al mio planner",
+  "ja": "プランナーに追加",
+  "pt": "Adicionar à minha agenda",
+  "zh": "添加到我的计划"
+ },
+ "Couldn't find a list, calendar or schedule in that photo. Try one taken straight on, closer, in good light.": {
+  "de": "Auf dem Foto war keine Liste, kein Kalender und kein Plan zu finden. Versuch eines von vorn, näher und bei gutem Licht.",
+  "es": "No se encontró ninguna lista, calendario ni horario en esa foto. Prueba una de frente, más cerca y con buena luz.",
+  "fr": "Aucune liste, aucun calendrier ni planning trouvé sur cette photo. Essayez une photo de face, plus près, en bonne lumière.",
+  "hi": "उस फ़ोटो में कोई सूची, कैलेंडर या शेड्यूल नहीं मिला। सामने से, पास से, अच्छी रोशनी में लें।",
+  "it": "Nessun elenco, calendario o programma trovato nella foto. Prova con una scattata di fronte, più vicino, con buona luce.",
+  "ja": "その写真にはリストもカレンダーも予定表も見つかりませんでした。正面から、近くで、明るい場所で撮ってください。",
+  "pt": "Não foi encontrada nenhuma lista, calendário ou horário na foto. Tente uma tirada de frente, mais perto e com boa luz.",
+  "zh": "照片里没找到清单、日历或日程。请正对着、靠近些、在光线好的地方拍。"
+ },
+ "Fix it": {
+  "de": "Korrigieren",
+  "es": "Corregir",
+  "fr": "Corriger",
+  "hi": "ठीक करें",
+  "it": "Correggi",
+  "ja": "修正",
+  "pt": "Corrigir",
+  "zh": "修正"
+ },
+ "Nothing due today": {
+  "de": "Heute nichts fällig",
+  "es": "Nada para hoy",
+  "fr": "Rien à faire aujourd'hui",
+  "hi": "आज कुछ बाकी नहीं",
+  "it": "Niente in scadenza oggi",
+  "ja": "今日の予定はありません",
+  "pt": "Nada para hoje",
+  "zh": "今天没有待办"
+ },
+ "Reading your photo…": {
+  "de": "Dein Foto wird gelesen…",
+  "es": "Leyendo tu foto…",
+  "fr": "Lecture de votre photo…",
+  "hi": "आपकी फ़ोटो पढ़ी जा रही है…",
+  "it": "Lettura della foto…",
+  "ja": "写真を読み取っています…",
+  "pt": "A ler a sua foto…",
+  "zh": "正在读取照片…"
+ },
+ "Share as a checklist": {
+  "de": "Als Checkliste teilen",
+  "es": "Compartir como lista",
+  "fr": "Partager en liste à cocher",
+  "hi": "चेकलिस्ट के रूप में शेयर करें",
+  "it": "Condividi come elenco",
+  "ja": "チェックリストとして共有",
+  "pt": "Partilhar como lista",
+  "zh": "作为清单分享"
+ },
+ "This is how your 8:00 note will look.": {
+  "de": "So sieht deine Notiz um 8:00 aus.",
+  "es": "Así se verá tu nota de las 8:00.",
+  "fr": "Voici à quoi ressemblera votre note de 8 h.",
+  "hi": "आपका 8:00 वाला नोट ऐसा दिखेगा।",
+  "it": "Ecco come sarà la nota delle 8:00.",
+  "ja": "8:00のお知らせはこう表示されます。",
+  "pt": "É assim que a sua nota das 8:00 vai ficar.",
+  "zh": "这就是你 8:00 提醒的样子。"
+ },
+ "Whiteboard, calendar or list into a planner": {
+  "de": "Whiteboard, Kalender oder Liste als Planer",
+  "es": "Pizarra, calendario o lista en una agenda",
+  "fr": "Tableau, calendrier ou liste en planning",
+  "hi": "व्हाइटबोर्ड, कैलेंडर या सूची से प्लानर",
+  "it": "Lavagna, calendario o elenco in un planner",
+  "ja": "ホワイトボードやカレンダーをプランナーに",
+  "pt": "Quadro, calendário ou lista numa agenda",
+  "zh": "白板、日历或清单变成计划"
+ },
+ "Who does what": {
+  "de": "Wer macht was",
+  "es": "Quién hace qué",
+  "fr": "Qui fait quoi",
+  "hi": "कौन क्या करेगा",
+  "it": "Chi fa cosa",
+  "ja": "誰が何をするか",
+  "pt": "Quem faz o quê",
+  "zh": "谁做什么"
+ },
+ "added to your planner": {
+  "de": "zu deinem Planer hinzugefügt",
+  "es": "añadidos a tu agenda",
+  "fr": "ajoutés à votre planning",
+  "hi": "आपके प्लानर में जोड़े गए",
+  "it": "aggiunti al tuo planner",
+  "ja": "件をプランナーに追加しました",
+  "pt": "adicionados à sua agenda",
+  "zh": "项已添加到你的计划"
+ },
+ "things today": {
+  "de": "Sachen heute",
+  "es": "cosas hoy",
+  "fr": "choses aujourd'hui",
+  "hi": "काम आज",
+  "it": "cose oggi",
+  "ja": "件、今日の予定",
+  "pt": "coisas hoje",
+  "zh": "件事今天"
  }
 }

@@ -208,4 +208,28 @@ class ParityOnDeviceTest {
         val v = com.handytools.app.tools.cards.CardReader.vcard(card)
         assertTrue(v.contains("FN:Wei Zhang") && v.contains("ORG:Northwind Robotics Inc."))
     }
+
+    /** A made-up whiteboard with two lists and ticks, read through the camera's text reader into planner entries. */
+    @Test fun aWhiteboardPhotoBecomesAPlannerWithTicks() {
+        val b = Bitmap.createBitmap(1400, 900, Bitmap.Config.ARGB_8888)
+        val c = Canvas(b); c.drawColor(Color.WHITE)
+        val head = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.BLACK; textSize = 64f; isFakeBoldText = true }
+        val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.BLACK; textSize = 46f }
+        c.drawText("GROCERIES", 80f, 120f, head)
+        c.drawText("[ ] milk", 80f, 230f, p); c.drawText("[x] eggs", 80f, 320f, p); c.drawText("[ ] bread", 80f, 410f, p)
+        c.drawText("WORK", 780f, 120f, head)
+        c.drawText("1. send invoice", 780f, 230f, p); c.drawText("2. call Sam tomorrow", 780f, 320f, p); c.drawText("3. book the room", 780f, 410f, p)
+        val lines = kotlinx.coroutines.runBlocking { com.handytools.app.tools.planner.boardLines(b) }
+        log("board ${lines.joinToString(" | ") { it.text }}")
+        val board = com.handytools.app.tools.planner.BoardReader.parse(lines, java.time.LocalDateTime.of(2026, 12, 14, 9, 0))
+        val tasks = board.tasks.associateBy { it.text.lowercase() }
+        for (t in listOf("milk", "eggs", "bread", "send invoice", "call sam tomorrow", "book the room")) assertNotNull("$t wasn't read: ${tasks.keys}", tasks[t])
+        assertTrue("eggs is ticked", tasks["eggs"]!!.done)
+        assertTrue("milk isn't", !tasks["milk"]!!.done)
+        assertEquals("GROCERIES", tasks["milk"]!!.section)
+        assertEquals("WORK", tasks["send invoice"]!!.section)
+        assertEquals(java.time.LocalDate.of(2026, 12, 15).atStartOfDay(), tasks["call sam tomorrow"]!!.due)
+        val entries = com.handytools.app.tools.planner.PlannerLogic.fromBoard(board, "Photo", java.time.LocalDate.of(2026, 12, 14))
+        assertEquals(6, entries.size)
+    }
 }
