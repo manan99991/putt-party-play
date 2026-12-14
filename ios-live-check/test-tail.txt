@@ -1,40 +1,40 @@
- 89 |             beats = beats.filter { $0 < length.seconds }
-
-/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSLock.h:15:1: note: 'lock()' declared here
- 13 | 
- 14 | /// Attempts to acquire a lock, blocking a thread's execution until the lock can be acquired.
- 15 | - (void)lock NS_SWIFT_UNAVAILABLE_FROM_ASYNC("Use async-safe scoped locking instead");
-    | `- note: 'lock()' declared here
- 16 | 
- 17 | /// Relinquishes a previously acquired lock.
-
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/VideoSound.swift:87:80: warning: instance method 'unlock' is unavailable from asynchronous contexts; Use async-safe scoped locking instead; this is an error in the Swift 6 language mode
- 85 |                 songURL = Synth.file(track.samples, name: "studio-music")
- 86 |                 beats = track.beats
- 87 |                 if let u = songURL { lock.lock(); made = (key, u, beats); lock.unlock() }
-    |                                                                                `- warning: instance method 'unlock' is unavailable from asynchronous contexts; Use async-safe scoped locking instead; this is an error in the Swift 6 language mode
- 88 |             }
- 89 |             beats = beats.filter { $0 < length.seconds }
-
-/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSLock.h:18:1: note: 'unlock()' declared here
- 16 | 
- 17 | /// Relinquishes a previously acquired lock.
- 18 | - (void)unlock NS_SWIFT_UNAVAILABLE_FROM_ASYNC("Use async-safe scoped locking instead");
-    | `- note: 'unlock()' declared here
- 19 | 
- 20 | @end
-
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/VideoEngine.swift:63:36: warning: will never be executed
- 61 |         var bestTime = dur * 0.5
- 62 |         for i in 0..<n {
- 63 |             let t = n == 1 ? dur * 0.5 : lo + (hi - lo) * Double(i) / Double(n - 1)
-    |                       |            `- warning: will never be executed
-    |                       `- note: condition always evaluates to false
- 64 |             guard let cg = try? gen.copyCGImage(at: CMTime(seconds: t, preferredTimescale: 600), actualTime: nil) else { continue }
- 65 |             let s = sharpnessScore(cg)
-
-[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
-[#SendableClosureCaptures]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures>
-SwiftDriverJobDiscovery normal arm64 Compiling ThinkingView.swift, TimeMachine.swift, ToolDays.swift, ToolHandoff.swift, ToolHero.swift, ToolHub.swift, ToolProgressBar.swift, TorchExtras.swift, Trailer.swift, TrailerView.swift, TranscriptOrganizerView.swift, TranscriptTidy.swift, TranslateView.swift, TrimStrip.swift, Trip.swift, TuneGuide.swift, Understand.swift, UntanglePlan.swift, UntanglePlanCard.swift, UntangleView.swift, UnzipView.swift, UpcomingAlertsView.swift, VaultCrypto.swift, VaultExpiry.swift (in target 'HandyTools' from project 'HandyTools')
-
-SwiftCompile normal arm64 Compiling\ ScreenshotDemo.swift,\ ScrubView.swift,\ Scrubber.swift,\ SeeReadView.swift,\ SendOn.swift,\ Sensors.swift,\ SettingsViews.swift,\ ShareLinkShim.swift,\ SharePresenter.swift,\ ShareReadyView.swift,\ SharedStores.swift,\ SheetPeriod.swift,\ ShelfSheet.swift,\ ShieldView.swift,\ ShotGuide.swift,\ ShotGuideView.swift,\ ShrinkView.swift,\ Shrinker.swift,\ SignPDFView.swift,\ SignSpots.swift,\ SizeTarget.swift,\ SmartAlertCard.swift,\ SmartAlerts.swift,\ SmartCards.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/ScreenshotDemo.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/ScrubView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Scrubber.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/SeeReadView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SendOn.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Sensors.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/SettingsViews.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ShareLinkShim.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SharePresenter.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/ShareReadyView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/Shared/SharedStores.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SheetPeriod.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/ShelfSheet.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/ShieldView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ShotGuide.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/ShotGuideView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/ShrinkView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Shrinker.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/SignPDFView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SignSpots.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SizeTarget.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/SmartAlertCard.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartAlerts.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/SmartCards.swift (in target 'HandyTools' from project 'HandyTools')
+2026-12-14 02:18:16.999387+0000 HandyTools[38057:98541] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-14 02:18:17.039535+0000 HandyTools[38057:98541] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-14 02:18:17.068598+0000 HandyTools[38057:98541] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-14 02:18:17.105622+0000 HandyTools[38057:98541] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-14 02:18:17.161696+0000 HandyTools[38057:98541] [API] cannot add handler to 0 from 0 - dropping
+2026-12-14 02:18:17.161873+0000 HandyTools[38057:98541] [API] cannot add handler to 0 from 0 - dropping
+2026-12-14 02:18:17.203402+0000 HandyTools[38057:98541] [API] cannot add handler to 0 from 0 - dropping
+2026-12-14 02:18:17.203501+0000 HandyTools[38057:98541] [API] cannot add handler to 0 from 0 - dropping
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (2.377 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.025 seconds).
+Test Suite 'AlertOpensPageTests' passed at 2026-12-14 02:18:17.231.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 13.388 (13.390) seconds
+Test Suite 'Animate3DTests' started at 2026-12-14 02:18:17.233.
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
+2026-12-14 02:18:28.992785+0000 HandyTools[38057:101481] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 02:18:29.069863+0000 HandyTools[38057:101481] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|zoomPulse|8.9 s of video in 48.9 s
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (59.484 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
+2026-12-14 02:19:33.056548+0000 HandyTools[38057:100927] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 02:19:33.069679+0000 HandyTools[38057:100927] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|crossfade|10.1 s of video in 56.5 s
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (72.877 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
+2026-12-14 02:20:40.551863+0000 HandyTools[38057:101207] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 02:20:40.558456+0000 HandyTools[38057:101207] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|dust|11.2 s of video in 42.5 s
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (53.293 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
+2026-12-14 02:21:28.613491+0000 HandyTools[38057:100931] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 02:21:28.616587+0000 HandyTools[38057:100931] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|glitch|8.9 s of video in 25.2 s
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (31.087 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
+2026-12-14 02:22:02.751985+0000 HandyTools[38057:101231] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 02:22:02.754445+0000 HandyTools[38057:101231] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|heart|10.6 s of video in 31.8 s
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (40.677 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
