@@ -178,5 +178,20 @@ class BuilderParityScreensTest {
         rule.waitUntil(10_000) { rule.onAllNodesWithText("Ben $tag", substring = true).fetchSemanticsNodes().isNotEmpty() }
         assertTrue(rule.onAllNodesWithText("Ada $tag", substring = true).fetchSemanticsNodes().isEmpty())
         rule.onNodeWithTag("results-back").performClick()
+
+        // Plan a call with Ben: the alert is booked for the time shown, and a Test run sends it now.
+        rule.onNodeWithTag("contacts-search").performTextInput("Ben $tag")
+        rule.waitUntil(10_000) { rule.onAllNodesWithText("Ben $tag", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        rule.onAllNodesWithText("Ben $tag", substring = true)[0].performClick()
+        rule.onNodeWithTag("plan-contact").performClick()
+        rule.onNodeWithTag("plan-calendar").performClick()      // no calendar screen in a test
+        rule.onNodeWithTag("plan-setup").performScrollTo().performClick()
+        rule.waitUntil(5_000) { rule.onAllNodesWithTag("plan-reminder").fetchSemanticsNodes().isNotEmpty() }
+        val booked = textOf(rule.onNodeWithTag("plan-reminder"))
+        log("contacts plan: $booked")
+        assertTrue(booked, booked.contains("Reminder:"))
+        rule.onNodeWithTag("plan-test").performScrollTo().performClick()
+        val nm = ctx.getSystemService(android.app.NotificationManager::class.java)
+        rule.waitUntil(5_000) { nm.activeNotifications.any { it.notification.extras.getString("android.title").orEmpty().contains("Time to call Ben") } }
     }
 }

@@ -224,4 +224,42 @@ object ContactBook {
         "PT" -> "+351"; "BR" -> "+55"; "MX" -> "+52"; "JP" -> "+81"; "CN" -> "+86"; "IE" -> "+353"; "NZ" -> "+64"; "ZA" -> "+27"
         "NL" -> "+31"; "SG" -> "+65"; "AE" -> "+971"; else -> "+1"
     }
+
+    // MARK: plan a call or visit (the iPhone's ContactBook.PlanKind / leaveBy / planMessage)
+
+    enum class PlanKind(val title: String) { CALL("Call"), VISIT("Visit"), MEETING("Meet") }
+
+    /** When to set off: the start, less the drive, less a few minutes to park and walk in. Null without a drive time. */
+    fun leaveBy(start: java.time.LocalDateTime, travelMinutes: Int?, buffer: Int = 10): java.time.LocalDateTime? {
+        val t = travelMinutes ?: return null
+        if (t <= 0) return null
+        return start.minusMinutes((t + buffer).toLong())
+    }
+
+    /**
+     * About how long the drive is from a straight-line distance: roads wind (about 1.3× the straight line) and town
+     * driving averages about 35 km/h, plus a few minutes to get going. An estimate, and the page says so.
+     */
+    fun driveMinutes(km: Double): Int = maxOf(1, Math.ceil(km * 1.3 / 35.0 * 60.0 + 3).toInt())
+
+    /** The alert's title and words: who, when, the number or address, and the note. */
+    fun planMessage(p: Person, kind: PlanKind, start: java.time.LocalDateTime, travelMinutes: Int?, note: String, leaving: Boolean,
+                    clock: (java.time.LocalDateTime) -> String = { java.time.format.DateTimeFormatter.ofPattern("h:mm a").format(it) }): Pair<String, String> {
+        val at = clock(start)
+        val phone = p.phones.firstOrNull()?.value
+        val addr = p.addresses.firstOrNull()?.value?.replace("\n", ", ")
+        val lines = ArrayList<String>()
+        if (note.isNotBlank()) lines += note.trim()
+        return when (kind) {
+            PlanKind.CALL -> {
+                phone?.let { lines += "Number: $it" }
+                "Time to call ${p.name}" to (if (lines.isEmpty()) "Tap to call." else lines.joinToString(" · "))
+            }
+            PlanKind.VISIT, PlanKind.MEETING -> {
+                addr?.let { lines += it }; phone?.let { lines += it }
+                if (leaving && travelMinutes != null) "Leave now for ${p.name} — $travelMinutes min drive" to ("You're due at $at. " + lines.joinToString(" · "))
+                else "${if (kind == PlanKind.VISIT) "Visit" else "Meeting with"} ${p.name} at $at" to lines.joinToString(" · ")
+            }
+        }
+    }
 }

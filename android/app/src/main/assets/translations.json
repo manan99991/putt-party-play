@@ -48568,5 +48568,415 @@
   "ja": "このスマホには端末内 AI がないため、Tenzy が内蔵ルールで行います。",
   "pt": "Este telemóvel não tem IA no dispositivo, por isso o Tenzy faz isto com as suas regras integradas.",
   "zh": "这台手机没有设备端 AI，所以 Tenzy 用内置规则来完成。"
+ },
+ "Group": {
+  "de": "Gruppe",
+  "es": "Grupo",
+  "fr": "Groupe",
+  "hi": "ग्रुप",
+  "it": "Gruppo",
+  "ja": "グループ",
+  "pt": "Grupo",
+  "zh": "群组"
+ },
+ "Change photo": {
+  "de": "Foto ändern",
+  "es": "Cambiar foto",
+  "fr": "Changer la photo",
+  "hi": "फ़ोटो बदलें",
+  "it": "Cambia foto",
+  "ja": "写真を変更",
+  "pt": "Mudar foto",
+  "zh": "更换照片"
+ },
+ "Add photo": {
+  "de": "Foto hinzufügen",
+  "es": "Añadir foto",
+  "fr": "Ajouter une photo",
+  "hi": "फ़ोटो जोड़ें",
+  "it": "Aggiungi foto",
+  "ja": "写真を追加",
+  "pt": "Adicionar foto",
+  "zh": "添加照片"
+ },
+ "Remove photo": {
+  "de": "Foto entfernen",
+  "es": "Quitar foto",
+  "fr": "Retirer la photo",
+  "hi": "फ़ोटो हटाएँ",
+  "it": "Rimuovi foto",
+  "ja": "写真を削除",
+  "pt": "Remover foto",
+  "zh": "移除照片"
+ },
+ "Photo removed.": {
+  "de": "Foto entfernt.",
+  "es": "Foto quitada.",
+  "fr": "Photo retirée.",
+  "hi": "फ़ोटो हटाई गई।",
+  "it": "Foto rimossa.",
+  "ja": "写真を削除しました。",
+  "pt": "Foto removida.",
+  "zh": "照片已移除。"
+ },
+ "Photo saved to the contact.": {
+  "de": "Foto im Kontakt gesichert.",
+  "es": "Foto guardada en el contacto.",
+  "fr": "Photo enregistrée dans le contact.",
+  "hi": "फ़ोटो संपर्क में सेव हुई।",
+  "it": "Foto salvata nel contatto.",
+  "ja": "写真を連絡先に保存しました。",
+  "pt": "Foto salva no contato.",
+  "zh": "照片已保存到联系人。"
+ },
+ "This contact's account doesn't allow photo changes.": {
+  "de": "Das Konto dieses Kontakts erlaubt keine Fotoänderungen.",
+  "es": "La cuenta de este contacto no permite cambiar la foto.",
+  "fr": "Le compte de ce contact n'autorise pas les changements de photo.",
+  "hi": "इस संपर्क का खाता फ़ोटो बदलने नहीं देता।",
+  "it": "L'account di questo contatto non consente di cambiare la foto.",
+  "ja": "この連絡先のアカウントでは写真を変更できません。",
+  "pt": "A conta deste contato não permite mudar a foto.",
+  "zh": "此联系人的账户不允许更改照片。"
+ },
+ "Plan a call or visit": {
+  "de": "Anruf oder Besuch planen",
+  "es": "Planear una llamada o visita",
+  "fr": "Planifier un appel ou une visite",
+  "hi": "कॉल या मुलाक़ात प्लान करें",
+  "it": "Pianifica una chiamata o visita",
+  "ja": "電話や訪問を予定",
+  "pt": "Planear uma chamada ou visita",
+  "zh": "安排通话或拜访"
+ },
+ "New group name (e.g. Soccer parents)": {
+  "de": "Name der neuen Gruppe (z. B. Fußball-Eltern)",
+  "es": "Nombre del grupo (p. ej. Padres de fútbol)",
+  "fr": "Nom du groupe (ex. Parents du foot)",
+  "hi": "नए ग्रुप का नाम (जैसे फ़ुटबॉल पेरेंट्स)",
+  "it": "Nome del gruppo (es. Genitori calcio)",
+  "ja": "グループ名（例：サッカーの保護者）",
+  "pt": "Nome do grupo (ex.: Pais do futebol)",
+  "zh": "新群组名称（如：足球家长）"
+ },
+ "Make the group and add them": {
+  "de": "Gruppe anlegen und hinzufügen",
+  "es": "Crear el grupo y añadirlos",
+  "fr": "Créer le groupe et les ajouter",
+  "hi": "ग्रुप बनाएँ और जोड़ें",
+  "it": "Crea il gruppo e aggiungili",
+  "ja": "グループを作って追加",
+  "pt": "Criar o grupo e adicioná-los",
+  "zh": "创建群组并添加"
+ },
+ "Add to a group": {
+  "de": "Zu einer Gruppe hinzufügen",
+  "es": "Añadir a un grupo",
+  "fr": "Ajouter à un groupe",
+  "hi": "किसी ग्रुप में जोड़ें",
+  "it": "Aggiungi a un gruppo",
+  "ja": "グループに追加",
+  "pt": "Adicionar a um grupo",
+  "zh": "添加到群组"
+ },
+ "Plan with": {
+  "de": "Planen mit",
+  "es": "Planear con",
+  "fr": "Planifier avec",
+  "hi": "इनके साथ प्लान:",
+  "it": "Pianifica con",
+  "ja": "予定：",
+  "pt": "Planear com",
+  "zh": "安排："
+ },
+ "Visit": {
+  "de": "Besuch",
+  "es": "Visita",
+  "fr": "Visite",
+  "hi": "मुलाक़ात",
+  "it": "Visita",
+  "ja": "訪問",
+  "pt": "Visita",
+  "zh": "拜访"
+ },
+ "Meet": {
+  "de": "Treffen",
+  "es": "Reunión",
+  "fr": "Rencontre",
+  "hi": "मिलना",
+  "it": "Incontro",
+  "ja": "会う",
+  "pt": "Encontro",
+  "zh": "见面"
+ },
+ "Remind me": {
+  "de": "Erinnere mich",
+  "es": "Recuérdame",
+  "fr": "Me rappeler",
+  "hi": "याद दिलाएँ",
+  "it": "Ricordamelo",
+  "ja": "リマインド",
+  "pt": "Lembrar-me",
+  "zh": "提醒我"
+ },
+ "At the time": {
+  "de": "Zur Uhrzeit",
+  "es": "A la hora",
+  "fr": "À l'heure",
+  "hi": "उसी समय",
+  "it": "All'ora",
+  "ja": "その時刻に",
+  "pt": "Na hora",
+  "zh": "准时"
+ },
+ "10 min before": {
+  "de": "10 Min. vorher",
+  "es": "10 min antes",
+  "fr": "10 min avant",
+  "hi": "10 मिनट पहले",
+  "it": "10 min prima",
+  "ja": "10分前",
+  "pt": "10 min antes",
+  "zh": "提前 10 分钟"
+ },
+ "30 min before": {
+  "de": "30 Min. vorher",
+  "es": "30 min antes",
+  "fr": "30 min avant",
+  "hi": "30 मिनट पहले",
+  "it": "30 min prima",
+  "ja": "30分前",
+  "pt": "30 min antes",
+  "zh": "提前 30 分钟"
+ },
+ "1 hour before": {
+  "de": "1 Stunde vorher",
+  "es": "1 hora antes",
+  "fr": "1 heure avant",
+  "hi": "1 घंटा पहले",
+  "it": "1 ora prima",
+  "ja": "1時間前",
+  "pt": "1 hora antes",
+  "zh": "提前 1 小时"
+ },
+ "1 day before": {
+  "de": "1 Tag vorher",
+  "es": "1 día antes",
+  "fr": "1 jour avant",
+  "hi": "1 दिन पहले",
+  "it": "1 giorno prima",
+  "ja": "1日前",
+  "pt": "1 dia antes",
+  "zh": "提前 1 天"
+ },
+ "Note (e.g. ask about test results)": {
+  "de": "Notiz (z. B. nach Testergebnissen fragen)",
+  "es": "Nota (p. ej. preguntar por resultados)",
+  "fr": "Note (ex. demander les résultats)",
+  "hi": "नोट (जैसे टेस्ट रिज़ल्ट के बारे में पूछना)",
+  "it": "Nota (es. chiedere i risultati)",
+  "ja": "メモ（例：検査結果を聞く）",
+  "pt": "Nota (ex.: perguntar pelos resultados)",
+  "zh": "备注（如：询问检查结果）"
+ },
+ "The alert shows their number and address, with Call and Directions buttons right on it.": {
+  "de": "Der Hinweis zeigt Nummer und Adresse, mit Anrufen- und Route-Tasten direkt darin.",
+  "es": "El aviso muestra su número y dirección, con botones de Llamar y Cómo llegar.",
+  "fr": "L'alerte affiche le numéro et l'adresse, avec les boutons Appeler et Itinéraire.",
+  "hi": "अलर्ट में उनका नंबर और पता होगा, साथ में कॉल और रास्ता बटन।",
+  "it": "L'avviso mostra numero e indirizzo, con i pulsanti Chiama e Indicazioni.",
+  "ja": "通知に番号と住所、「電話」「経路」ボタンが表示されます。",
+  "pt": "O alerta mostra o número e a morada, com botões Ligar e Direções.",
+  "zh": "提醒会显示电话和地址，并带有“拨打”和“路线”按钮。"
+ },
+ "Getting there": {
+  "de": "Hinkommen",
+  "es": "Cómo llegar",
+  "fr": "Y aller",
+  "hi": "वहाँ पहुँचना",
+  "it": "Come arrivare",
+  "ja": "行き方",
+  "pt": "Como chegar",
+  "zh": "前往"
+ },
+ "No address saved for this contact. Add one with Edit everything in Contacts to get a \"leave now\" alert and directions.": {
+  "de": "Für diesen Kontakt ist keine Adresse gespeichert. Füge eine über „Alles in Kontakte bearbeiten“ hinzu, um einen „Jetzt los“-Hinweis und eine Route zu bekommen.",
+  "es": "Este contacto no tiene dirección. Añádela con «Editar todo en Contactos» para recibir el aviso de «sal ya» y la ruta.",
+  "fr": "Aucune adresse pour ce contact. Ajoutez-en une avec « Tout modifier dans Contacts » pour l'alerte « partez maintenant » et l'itinéraire.",
+  "hi": "इस कॉन्टैक्ट का पता सेव नहीं है। ‘अभी निकलें’ अलर्ट और रास्ते के लिए ‘Contacts में सब कुछ बदलें’ से पता जोड़ें।",
+  "it": "Nessun indirizzo per questo contatto. Aggiungilo con «Modifica tutto in Contatti» per avere l'avviso «parti ora» e il percorso.",
+  "ja": "この連絡先には住所がありません。「連絡先アプリですべて編集」で追加すると「今すぐ出発」通知と経路が使えます。",
+  "pt": "Este contacto não tem morada. Adicione uma em «Editar tudo em Contactos» para receber o alerta «saia agora» e o caminho.",
+  "zh": "该联系人没有地址。通过“在通讯录中编辑全部”添加后，可获得“现在出发”提醒和路线。"
+ },
+ "Working out the drive…": {
+  "de": "Fahrzeit wird berechnet …",
+  "es": "Calculando el trayecto…",
+  "fr": "Calcul du trajet…",
+  "hi": "ड्राइव का समय निकाल रहे हैं…",
+  "it": "Calcolo del tragitto…",
+  "ja": "運転時間を計算中…",
+  "pt": "A calcular o trajeto…",
+  "zh": "正在计算车程…"
+ },
+ "Leave by": {
+  "de": "Losfahren bis",
+  "es": "Sal antes de las",
+  "fr": "Partez avant",
+  "hi": "इतने बजे तक निकलें",
+  "it": "Parti entro le",
+  "ja": "出発時刻",
+  "pt": "Saia até às",
+  "zh": "出发时间"
+ },
+ "Work out the drive time": {
+  "de": "Fahrzeit berechnen",
+  "es": "Calcular el trayecto",
+  "fr": "Calculer le trajet",
+  "hi": "ड्राइव का समय निकालें",
+  "it": "Calcola il tragitto",
+  "ja": "運転時間を計算",
+  "pt": "Calcular o trajeto",
+  "zh": "计算车程"
+ },
+ "Also add it to my calendar": {
+  "de": "Auch in meinen Kalender eintragen",
+  "es": "Añadirlo también a mi calendario",
+  "fr": "L'ajouter aussi à mon calendrier",
+  "hi": "मेरे कैलेंडर में भी जोड़ें",
+  "it": "Aggiungilo anche al calendario",
+  "ja": "カレンダーにも追加",
+  "pt": "Adicionar também ao meu calendário",
+  "zh": "同时添加到我的日历"
+ },
+ "Reminder:": {
+  "de": "Erinnerung:",
+  "es": "Recordatorio:",
+  "fr": "Rappel :",
+  "hi": "रिमाइंडर:",
+  "it": "Promemoria:",
+  "ja": "リマインダー:",
+  "pt": "Lembrete:",
+  "zh": "提醒："
+ },
+ "Leave now alert:": {
+  "de": "„Jetzt los“-Hinweis:",
+  "es": "Aviso de «sal ya»:",
+  "fr": "Alerte « partez maintenant » :",
+  "hi": "‘अभी निकलें’ अलर्ट:",
+  "it": "Avviso «parti ora»:",
+  "ja": "「今すぐ出発」通知:",
+  "pt": "Alerta «saia agora»:",
+  "zh": "“现在出发”提醒："
+ },
+ "Test run — send me these alerts now": {
+  "de": "Probelauf – diese Hinweise jetzt senden",
+  "es": "Prueba: envíame estos avisos ahora",
+  "fr": "Essai — envoyez-moi ces alertes maintenant",
+  "hi": "टेस्ट रन — ये अलर्ट अभी भेजें",
+  "it": "Prova: inviami subito questi avvisi",
+  "ja": "テスト実行 — 今すぐ通知を送る",
+  "pt": "Teste — envie-me estes alertas agora",
+  "zh": "测试——现在发送这些提醒"
+ },
+ "Set": {
+  "de": "Setzen",
+  "es": "Fijar",
+  "fr": "Régler",
+  "hi": "सेट करें",
+  "it": "Imposta",
+  "ja": "設定",
+  "pt": "Definir",
+  "zh": "设置"
+ },
+ "added to": {
+  "de": "hinzugefügt zu",
+  "es": "añadidos a",
+  "fr": "ajoutés à",
+  "hi": "इसमें जोड़े गए:",
+  "it": "aggiunti a",
+  "ja": "件を追加:",
+  "pt": "adicionados a",
+  "zh": "已添加到"
+ },
+ "are saved in another account, so they can't join it": {
+  "de": "sind in einem anderen Konto gespeichert und können nicht beitreten",
+  "es": "están guardados en otra cuenta, así que no pueden unirse",
+  "fr": "sont enregistrés dans un autre compte et ne peuvent pas la rejoindre",
+  "hi": "दूसरे खाते में सहेजे हैं, इसलिए जुड़ नहीं सकते",
+  "it": "sono salvati in un altro account, quindi non possono unirsi",
+  "ja": "件は別のアカウントに保存されているため追加できません",
+  "pt": "estão guardados noutra conta, por isso não podem entrar",
+  "zh": "保存在其他账户中，无法加入"
+ },
+ "This account doesn't allow new groups. Try a Google contact.": {
+  "de": "Dieses Konto erlaubt keine neuen Gruppen. Versuche einen Google-Kontakt.",
+  "es": "Esta cuenta no permite grupos nuevos. Prueba con un contacto de Google.",
+  "fr": "Ce compte n'autorise pas de nouveaux groupes. Essayez un contact Google.",
+  "hi": "यह खाता नए समूह नहीं बनाने देता। Google संपर्क आज़माएँ।",
+  "it": "Questo account non consente nuovi gruppi. Prova con un contatto Google.",
+  "ja": "このアカウントでは新しいグループを作れません。Google の連絡先でお試しください。",
+  "pt": "Esta conta não permite novos grupos. Experimente um contacto Google.",
+  "zh": "此账户不允许新建群组。请改用 Google 联系人。"
+ },
+ "A group belongs to one account (Google, the phone…). People saved in another account can't join it.": {
+  "de": "Eine Gruppe gehört zu einem Konto (Google, das Telefon …). Personen aus einem anderen Konto können nicht beitreten.",
+  "es": "Un grupo pertenece a una cuenta (Google, el teléfono…). Quien esté guardado en otra cuenta no puede unirse.",
+  "fr": "Un groupe appartient à un seul compte (Google, le téléphone…). Les personnes d'un autre compte ne peuvent pas le rejoindre.",
+  "hi": "समूह एक ही खाते का होता है (Google, फ़ोन…)। दूसरे खाते में सहेजे लोग इसमें नहीं जुड़ सकते।",
+  "it": "Un gruppo appartiene a un solo account (Google, il telefono…). Chi è salvato in un altro account non può unirsi.",
+  "ja": "グループは1つのアカウント（Google、端末など）に属します。別のアカウントの人は追加できません。",
+  "pt": "Um grupo pertence a uma só conta (Google, o telemóvel…). Quem está guardado noutra conta não pode entrar.",
+  "zh": "群组只属于一个账户（Google、本机等）。保存在其他账户中的联系人无法加入。"
+ },
+ "Adding them…": {
+  "de": "Wird hinzugefügt …",
+  "es": "Añadiéndolos…",
+  "fr": "Ajout en cours…",
+  "hi": "जोड़ रहे हैं…",
+  "it": "Aggiunta in corso…",
+  "ja": "追加しています…",
+  "pt": "A adicionar…",
+  "zh": "正在添加…"
+ },
+ "min drive from here (an estimate) — you'll get a \"leave now\" alert": {
+  "de": "Min. Fahrt von hier (geschätzt) – du bekommst eine „Jetzt losfahren“-Erinnerung",
+  "es": "min en coche desde aquí (estimado): recibirás un aviso de «sal ya»",
+  "fr": "min de route d'ici (estimation) — vous recevrez une alerte « partez maintenant »",
+  "hi": "मिनट की ड्राइव यहाँ से (अनुमान) — आपको \"अभी निकलें\" अलर्ट मिलेगा",
+  "it": "min di auto da qui (stima): riceverai un avviso «parti ora»",
+  "ja": "分のドライブ（目安）— 「今出発」の通知が届きます",
+  "pt": "min de carro daqui (estimativa) — vai receber um alerta «saia agora»",
+  "zh": "分钟车程（估算）— 你会收到“现在出发”提醒"
+ },
+ "Tenzy couldn't time the drive (location is off or the address wasn't found). You'll still get the reminder.": {
+  "de": "Tenzy konnte die Fahrzeit nicht ermitteln (Standort aus oder Adresse nicht gefunden). Die Erinnerung kommt trotzdem.",
+  "es": "Tenzy no pudo calcular el trayecto (la ubicación está desactivada o no se encontró la dirección). Igual recibirás el recordatorio.",
+  "fr": "Tenzy n'a pas pu estimer le trajet (localisation désactivée ou adresse introuvable). Vous recevrez quand même le rappel.",
+  "hi": "Tenzy ड्राइव का समय नहीं निकाल सका (लोकेशन बंद है या पता नहीं मिला)। रिमाइंडर फिर भी मिलेगा।",
+  "it": "Tenzy non ha potuto stimare il viaggio (posizione disattivata o indirizzo non trovato). Riceverai comunque il promemoria.",
+  "ja": "運転時間を出せませんでした（位置情報がオフか住所が見つかりません）。リマインダーは届きます。",
+  "pt": "O Tenzy não conseguiu calcular a viagem (localização desligada ou morada não encontrada). Vai receber na mesma o lembrete.",
+  "zh": "Tenzy 无法估算车程（位置已关闭或找不到地址）。你仍会收到提醒。"
+ },
+ "Notifications are off for Tenzy. Turn them on to get this alert.": {
+  "de": "Benachrichtigungen sind für Tenzy aus. Schalte sie ein, um diese Erinnerung zu bekommen.",
+  "es": "Las notificaciones de Tenzy están desactivadas. Actívalas para recibir este aviso.",
+  "fr": "Les notifications de Tenzy sont désactivées. Activez-les pour recevoir cette alerte.",
+  "hi": "Tenzy की सूचनाएँ बंद हैं। यह अलर्ट पाने के लिए इन्हें चालू करें।",
+  "it": "Le notifiche di Tenzy sono disattivate. Attivale per ricevere questo avviso.",
+  "ja": "Tenzy の通知がオフです。この通知を受け取るにはオンにしてください。",
+  "pt": "As notificações do Tenzy estão desligadas. Ligue-as para receber este alerta.",
+  "zh": "Tenzy 的通知已关闭。请开启以收到此提醒。"
+ },
+ "Calls and visits": {
+  "de": "Anrufe und Besuche",
+  "es": "Llamadas y visitas",
+  "fr": "Appels et visites",
+  "hi": "कॉल और मुलाक़ातें",
+  "it": "Chiamate e visite",
+  "ja": "電話と訪問",
+  "pt": "Chamadas e visitas",
+  "zh": "通话和拜访"
  }
 }

@@ -179,6 +179,11 @@
             android:name="com.google.ar.core"
             android:value="optional" />
 
+        <!-- Contacts: a planned call or visit, and its "leave now" alert (inexact, no exact-alarm permission). -->
+        <receiver
+            android:name=".tools.contacts.ContactPlanReceiver"
+            android:exported="false" />
+
         <!-- Plan My Day: a nudge as each step of the day's plan starts (inexact, no exact-alarm permission). -->
         <receiver
             android:name=".tools.untangle.UntangleReceiver"
