@@ -129,6 +129,13 @@ final class CleanerMemoryTests: XCTestCase {
     /// these steps say where it stops. Each runs on a plain thread with its own limit and prints as it goes:
     ///   1. the new async 512 px request for one photo, 2. face detection (Vision) on that picture,
     ///   3. the old synchronous request, 4. the whole scan, raced against 4 minutes without waiting for it to end.
+    ///
+    /// Run 49344156066 answered it: steps 1–3 took 8 ms, 0.8 s and 81 ms, yet the scan answered 0 of 30 in 4 minutes.
+    /// Every answer is handed to the main actor (`answer` is @MainActor, as Cleaner's screen needs), and while this test
+    /// ran off the main actor, XCTest's async bridge never let the main actor run: nothing could be delivered. On the
+    /// phone Cleaner calls it from the screen, where the main actor is free (Manan: Cleaner then Scan is fine). The test
+    /// now runs on the main actor, like the screen, and awaits without blocking it.
+    @MainActor
     func testPeopleCheckOverBigPhotosStaysSmall() async throws {
         executionTimeAllowance = 600
         let status = PHPhotoLibrary.authorizationStatus(for: .readWrite)

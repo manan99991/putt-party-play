@@ -31,10 +31,10 @@ actor PeopleScan {
     /// A face anywhere in a 512-pixel copy of the picture. A screenshot that can't be read counts as "no people"
     /// (it stays reachable under All).
     ///
-    /// 14 Dec: this used a synchronous Photos request, four at once on Swift's shared worker threads. In CI the people
-    /// check over 30 big made-up photos never finished (CleanerMemoryTests, run 49319481299: 10-minute time-out, main
-    /// thread idle). Now the picture is asked for without blocking a thread, and a request that hasn't answered in
-    /// `timeout` seconds is cancelled and counted as "no people", so the tab can never wait forever.
+    /// 14 Dec: this used a synchronous Photos request, four at once on Swift's shared worker threads. Now the picture is
+    /// asked for without blocking a thread, and a request that hasn't answered in `timeout` seconds is cancelled and
+    /// counted as "no people", so the tab can never wait forever. (The CI time-outs that prompted this turned out to be
+    /// the test running off the main actor, so the @MainActor answers were never delivered: CleanerMemoryTests.)
     nonisolated static func hasPeople(_ asset: PHAsset, timeout: Double = 15) async -> Bool {
         guard let cg = await smallPicture(asset, timeout: timeout) else { return false }
         return faces(in: cg)
