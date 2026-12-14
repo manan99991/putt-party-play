@@ -1,60 +1,60 @@
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanHandlesRecordingsLongerThanHalfAnHour]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanHandlesRecordingsLongerThanHalfAnHour]' passed (42.531 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanHighPassKeepsHighTone]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanHighPassKeepsHighTone]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanHighPassRemovesDC]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanHighPassRemovesDC]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanNoiseFloorTracksTheQuietParts]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanNoiseFloorTracksTheQuietParts]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanNormalizeLeavesSilenceAlone]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanNormalizeLeavesSilenceAlone]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanNormalizeRaisesPeakAndKeepsBalance]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanNormalizeRaisesPeakAndKeepsBalance]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanProcessPreservesShape]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanProcessPreservesShape]' passed (0.006 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanRejectsNonAudioGracefully]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanRejectsNonAudioGracefully]' passed (0.026 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioCompressShrinksAndStaysPlayable]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioCompressShrinksAndStaysPlayable]' passed (0.482 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioConvertPicksFormatByPurpose]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioConvertPicksFormatByPurpose]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioConvertProducesPlayableFilesEveryFormat]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioConvertProducesPlayableFilesEveryFormat]' passed (0.403 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioConvertRejectsNonAudioGracefully]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioConvertRejectsNonAudioGracefully]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioEditCutsLongPausesButKeepsABreath]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioEditCutsLongPausesButKeepsABreath]' passed (0.152 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioEditEvensOutAQuietRecording]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioEditEvensOutAQuietRecording]' passed (0.081 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioEditFadesRampTheEdgesToSilence]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioEditFadesRampTheEdgesToSilence]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioEditFileTrimProducesPlayableShorterClip]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioEditFileTrimProducesPlayableShorterClip]' passed (0.187 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioEditFindsDeadAirAndKeepsTheRest]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioEditFindsDeadAirAndKeepsTheRest]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioEditFindsTheQuietEnds]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioEditFindsTheQuietEnds]' passed (0.116 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioEditHandlesRecordingsLongerThanHalfAnHour]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioEditHandlesRecordingsLongerThanHalfAnHour]' passed (19.328 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioEditProcessTrimsAndRemovesSilence]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioEditProcessTrimsAndRemovesSilence]' passed (0.006 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioEditRejectsNonAudioGracefully]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioEditRejectsNonAudioGracefully]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioJoinAndSpeedKeepRealLengths]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioJoinAndSpeedKeepRealLengths]' passed (0.312 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioTagsWriteMP3AndM4AWithoutTouchingAudio]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioTagsWriteMP3AndM4AWithoutTouchingAudio]' passed (0.242 seconds).
-Test Case '-[HandyToolsTests.EngineTests testBusinessCardsReadMergeAndNeverMistakeAChat]' started.
-Test Case '-[HandyToolsTests.EngineTests testBusinessCardsReadMergeAndNeverMistakeAChat]' passed (0.633 seconds).
-Test Case '-[HandyToolsTests.EngineTests testCameraReadsTheSceneAndCoaches]' started.
-Test Case '-[HandyToolsTests.EngineTests testCameraReadsTheSceneAndCoaches]' passed (0.950 seconds).
-Test Case '-[HandyToolsTests.EngineTests testCaptureFindsCodesInPhotosAndActionsInText]' started.
-2026-12-14 09:51:22.534999+0000 HandyTools[43303:194122] [Context] [PREFLIGHTING] context 0x11f702ca0: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
-Test Case '-[HandyToolsTests.EngineTests testCaptureFindsCodesInPhotosAndActionsInText]' passed (0.917 seconds).
-Test Case '-[HandyToolsTests.EngineTests testCaregiverFollowUpsSummaryAndSharing]' started.
-Test Case '-[HandyToolsTests.EngineTests testCaregiverFollowUpsSummaryAndSharing]' passed (0.024 seconds).
-Test Case '-[HandyToolsTests.EngineTests testCatalogIsConsistent]' started.
-Test Case '-[HandyToolsTests.EngineTests testCatalogIsConsistent]' passed (0.037 seconds).
-Test Case '-[HandyToolsTests.EngineTests testCelebrateFindsAnyCelebrationAndDecoratesEveryFrame]' started.
-2026-12-14 09:51:23.191039+0000 HandyTools[43303:189205] [Context] [PREFLIGHTING] context 0x11f702ca0: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-Test Case '-[HandyToolsTests.EngineTests testCelebrateFindsAnyCelebrationAndDecoratesEveryFrame]' exceeded execution time allowance of 5 minutes. The test may have hung; check Xcode's test report for additional diagnostics. If the test requires additional time, use -[XCTestCase executionTimeAllowance] or one of xcodebuild's command-line overrides.
+Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingEngineStructuresADump]' passed (0.014 seconds).
+Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingFrenchParsing]' started.
+Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingFrenchParsing]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingMindPromptsAndOptions]' started.
+Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingMindPromptsAndOptions]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingReminderFieldMapping]' started.
+Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingReminderFieldMapping]' passed (0.009 seconds).
+Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingSpanishParsing]' started.
+Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingSpanishParsing]' passed (0.010 seconds).
+Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingUrgencyAdaptsToTheTask]' started.
+Test Case '-[HandyToolsTests.ReviewRegressionTests testThinkingUrgencyAdaptsToTheTask]' passed (0.009 seconds).
+Test Case '-[HandyToolsTests.ReviewRegressionTests testTranscriptionFailureMessagesAreHonest]' started.
+Test Case '-[HandyToolsTests.ReviewRegressionTests testTranscriptionFailureMessagesAreHonest]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.ReviewRegressionTests testTravelItineraryIsNotAScam]' started.
+Test Case '-[HandyToolsTests.ReviewRegressionTests testTravelItineraryIsNotAScam]' passed (0.024 seconds).
+Test Case '-[HandyToolsTests.ReviewRegressionTests testUnknownFileStillGetsTheGenericMessage]' started.
+Test Case '-[HandyToolsTests.ReviewRegressionTests testUnknownFileStillGetsTheGenericMessage]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ReviewRegressionTests testXlsxInlineStringAndEntitiesDecode]' started.
+Test Case '-[HandyToolsTests.ReviewRegressionTests testXlsxInlineStringAndEntitiesDecode]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ReviewRegressionTests testXlsxSheetReadsItsCells]' started.
+Test Case '-[HandyToolsTests.ReviewRegressionTests testXlsxSheetReadsItsCells]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.ReviewRegressionTests testZipArchiveGetsASpecificMessage]' started.
+Test Case '-[HandyToolsTests.ReviewRegressionTests testZipArchiveGetsASpecificMessage]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.RunningListTests testBlankLinesAndEmptyInputs]' started.
+Test Case '-[HandyToolsTests.RunningListTests testBlankLinesAndEmptyInputs]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.RunningListTests testExpenseRowIsHeaderPlusOneRow]' started.
+Test Case '-[HandyToolsTests.RunningListTests testExpenseRowIsHeaderPlusOneRow]' passed (0.083 seconds).
+Test Case '-[HandyToolsTests.RunningListTests testFirstRowsKeepTheirHeaderLaterRowsDontRepeatIt]' started.
+Test Case '-[HandyToolsTests.RunningListTests testFirstRowsKeepTheirHeaderLaterRowsDontRepeatIt]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.RunningListTests testMonthTokenInSheetName]' started.
+Test Case '-[HandyToolsTests.RunningListTests testMonthTokenInSheetName]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.RunningListTests testOnlyAReceiptBecomesAnExpense]' started.
+Test Case '-[HandyToolsTests.RunningListTests testOnlyAReceiptBecomesAnExpense]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.RunningListTests testPreviewNeverSavesButARealRunDoes]' started.
+Test Case '-[HandyToolsTests.RunningListTests testPreviewNeverSavesButARealRunDoes]' passed (0.082 seconds).
+Test Case '-[HandyToolsTests.RunningListTests testReceiptRunStarterChainsAndPlannerFindsIt]' started.
+Test Case '-[HandyToolsTests.RunningListTests testReceiptRunStarterChainsAndPlannerFindsIt]' passed (0.020 seconds).
+Test Case '-[HandyToolsTests.RunningListTests testStrayTextNeverBecomesRowsAndOldStrayLinesAreCleaned]' started.
+Test Case '-[HandyToolsTests.RunningListTests testStrayTextNeverBecomesRowsAndOldStrayLinesAreCleaned]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.RunningListTests testTheSameReceiptScannedTwiceIsKeptOnce]' started.
+Test Case '-[HandyToolsTests.RunningListTests testTheSameReceiptScannedTwiceIsKeptOnce]' passed (0.000 seconds).
+Test Case '-[HandyToolsTests.RxLabelTests testEveryLabel]' started.
+Test Case '-[HandyToolsTests.RxLabelTests testEveryLabel]' passed (0.065 seconds).
+Test Case '-[HandyToolsTests.RxLabelTests testSavedMedicine]' started.
+Test Case '-[HandyToolsTests.RxLabelTests testSavedMedicine]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.SameToolOnceTests testCopiesOfOneToolAreOfferedOnce]' started.
+Test Case '-[HandyToolsTests.SameToolOnceTests testCopiesOfOneToolAreOfferedOnce]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.SampleInputsTests testDefaultSampleVideoStaysSilent]' started.
+Test Case '-[HandyToolsTests.SampleInputsTests testDefaultSampleVideoStaysSilent]' passed (0.886 seconds).
+Test Case '-[HandyToolsTests.SampleInputsTests testSamplePhotoCarriesALocation]' started.
+Test Case '-[HandyToolsTests.SampleInputsTests testSamplePhotoCarriesALocation]' passed (0.109 seconds).
+Test Case '-[HandyToolsTests.SampleInputsTests testSampleVideoWithSoundHasAnAudioTrack]' started.
+Test Case '-[HandyToolsTests.SampleInputsTests testSampleVideoWithSoundHasAnAudioTrack]' passed (2.237 seconds).
+Test Case '-[HandyToolsTests.SampleJobTests testBusinessCardBecomesAContactWithThePhoneAndEmail]' started.
+Test Case '-[HandyToolsTests.SampleJobTests testBusinessCardBecomesAContactWithThePhoneAndEmail]' passed (6.248 seconds).
+Test Case '-[HandyToolsTests.SampleJobTests testPosterBecomesAnEventOnItsDay]' started.
+Test Case '-[HandyToolsTests.SampleJobTests testPosterBecomesAnEventOnItsDay]' passed (4.709 seconds).
+Test Case '-[HandyToolsTests.SampleJobTests testRecentReceiptGetsAReturnByReminder]' started.
+Test Case '-[HandyToolsTests.SampleJobTests testRecentReceiptGetsAReturnByReminder]' passed (3.293 seconds).
+Test Case '-[HandyToolsTests.SampleJobTests testShelfFindsTheCheaperPerKilo]' started.

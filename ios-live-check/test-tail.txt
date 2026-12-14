@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.EngineTests testCameraReadsTheSceneAndCoaches]' started.
-Test Case '-[HandyToolsTests.EngineTests testCameraReadsTheSceneAndCoaches]' passed (0.950 seconds).
-Test Case '-[HandyToolsTests.EngineTests testCaptureFindsCodesInPhotosAndActionsInText]' started.
-2026-12-14 09:51:22.450358+0000 HandyTools[43303:194122] [ANMD] Timed out waiting for model to be loaded.
-2026-12-14 09:51:22.534999+0000 HandyTools[43303:194122] [Context] [PREFLIGHTING] context 0x11f702ca0: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
-Test Case '-[HandyToolsTests.EngineTests testCaptureFindsCodesInPhotosAndActionsInText]' passed (0.917 seconds).
-Test Case '-[HandyToolsTests.EngineTests testCaregiverFollowUpsSummaryAndSharing]' started.
-Test Case '-[HandyToolsTests.EngineTests testCaregiverFollowUpsSummaryAndSharing]' passed (0.024 seconds).
-Test Case '-[HandyToolsTests.EngineTests testCatalogIsConsistent]' started.
-Test Case '-[HandyToolsTests.EngineTests testCatalogIsConsistent]' passed (0.037 seconds).
-Test Case '-[HandyToolsTests.EngineTests testCelebrateFindsAnyCelebrationAndDecoratesEveryFrame]' started.
-2026-12-14 09:51:23.183033+0000 HandyTools[43303:189205] [e5rt] E5RT encountered an STL exception. msg = On-device compilation within a VM only supports CPU currently..
-2026-12-14 09:51:23.184382+0000 HandyTools[43303:189205] [Inference] e5rt_e5_compiler_compile failed: (11): OPERATION ERROR
-2026-12-14 09:51:23.187821+0000 HandyTools[43303:189205] [Inference] E5RTNetwork: unable to compile network: /var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.cK2unW/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/Quagga.framework/Networks/anmd-model.espresso.net
-2026-12-14 09:51:23.191039+0000 HandyTools[43303:189205] [Context] [PREFLIGHTING] context 0x11f702ca0: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-2026-12-14 09:51:24.544727+0000 HandyTools[43303:187531] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 09:51:24.675654+0000 HandyTools[43303:185715] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 09:51:24.768227+0000 HandyTools[43303:190499] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 09:51:25.685436+0000 HandyTools[43303:187530] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 09:51:25.688107+0000 HandyTools[43303:187530] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 09:51:25.909237+0000 HandyTools[43303:185715] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 09:51:25.909775+0000 HandyTools[43303:185715] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 09:51:25.913952+0000 HandyTools[43303:185715] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 09:51:25.949257+0000 HandyTools[43303:185715] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:51:25.950193+0000 HandyTools[43303:185715] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 09:51:25.954610+0000 HandyTools[43303:185715] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
-2026-12-14 09:51:25.955552+0000 HandyTools[43303:185715] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-14 09:51:26.098745+0000 HandyTools[43303:196169] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
-2026-12-14 09:51:27.204486+0000 HandyTools[43303:194122] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 09:51:27.316946+0000 HandyTools[43303:190501] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 09:51:27.530747+0000 HandyTools[43303:185715] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 09:51:33.029438+0000 HandyTools[43303:196182] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 09:51:33.031294+0000 HandyTools[43303:196182] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 09:51:38.069951+0000 HandyTools[43303:196091] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 09:51:38.267094+0000 HandyTools[43303:196181] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 09:51:38.395341+0000 HandyTools[43303:196091] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 09:51:41.649066+0000 HandyTools[43303:196091] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.EngineTests testCelebrateFindsAnyCelebrationAndDecoratesEveryFrame]' exceeded execution time allowance of 5 minutes. The test may have hung; check Xcode's test report for additional diagnostics. If the test requires additional time, use -[XCTestCase executionTimeAllowance] or one of xcodebuild's command-line overrides.
-2026-12-14 10:10:39.906990+0000 HandyTools[43303:196181] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 10:10:40.547381+0000 HandyTools[43303:196181] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.SampleInputsTests testSamplePhotoCarriesALocation]' started.
+Test Case '-[HandyToolsTests.SampleInputsTests testSamplePhotoCarriesALocation]' passed (0.109 seconds).
+Test Case '-[HandyToolsTests.SampleInputsTests testSampleVideoWithSoundHasAnAudioTrack]' started.
+2026-12-14 10:20:53.342004+0000 HandyTools[80325:252893] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 10:20:53.343684+0000 HandyTools[80325:252893] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 10:20:54.317122+0000 HandyTools[80325:252887] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 10:20:54.446799+0000 HandyTools[80325:252887] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 10:20:54.447482+0000 HandyTools[80325:252887] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 10:20:54.475610+0000 HandyTools[80325:252887] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-14 10:20:54.475878+0000 HandyTools[80325:252887] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-14 10:20:54.600386+0000 HandyTools[80325:252887] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-14 10:20:54.609316+0000 HandyTools[80325:252887] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-14 10:20:54.609596+0000 HandyTools[80325:252887] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
+2026-12-14 10:20:54.609692+0000 HandyTools[80325:252887] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
+2026-12-14 10:20:54.619072+0000 HandyTools[80325:252887] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 10:20:54.631728+0000 HandyTools[80325:252887] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 10:20:54.631874+0000 HandyTools[80325:252887] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 10:20:54.633071+0000 HandyTools[80325:252887] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-14 10:20:54.705179+0000 HandyTools[80325:253358] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+2026-12-14 10:20:54.705361+0000 HandyTools[80325:253358] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
+Test Case '-[HandyToolsTests.SampleInputsTests testSampleVideoWithSoundHasAnAudioTrack]' passed (2.237 seconds).
+Test Suite 'SampleInputsTests' passed at 2026-12-14 10:20:55.579.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 3.232 (3.238) seconds
+Test Suite 'SampleJobTests' started at 2026-12-14 10:20:55.580.
+Test Case '-[HandyToolsTests.SampleJobTests testBusinessCardBecomesAContactWithThePhoneAndEmail]' started.
+2026-12-14 10:20:56.607761+0000 HandyTools[80325:245405] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 10:20:56.717409+0000 HandyTools[80325:253744] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 10:20:56.781956+0000 HandyTools[80325:253744] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 10:20:59.666310+0000 HandyTools[80325:253744] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 10:21:00.323067+0000 HandyTools[80325:245405] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.SampleJobTests testBusinessCardBecomesAContactWithThePhoneAndEmail]' passed (6.248 seconds).
+Test Case '-[HandyToolsTests.SampleJobTests testPosterBecomesAnEventOnItsDay]' started.
+2026-12-14 10:21:01.903222+0000 HandyTools[80325:249381] [] CVPixelBufferCreate returned err -6680. width 124, height 162, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-14 10:21:01.903630+0000 HandyTools[80325:249381] [] CVPixelBufferCreate returned err -6680. width 124, height 162, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-14 10:21:05.931793+0000 HandyTools[80325:253744] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.SampleJobTests testPosterBecomesAnEventOnItsDay]' passed (4.709 seconds).
+Test Case '-[HandyToolsTests.SampleJobTests testRecentReceiptGetsAReturnByReminder]' started.
+2026-12-14 10:21:09.833817+0000 HandyTools[80325:249381] [IPC] Passing along Asset com.apple.gm.safety_deny.input.foundation_models_framework.api not found in Model Catalog in response to ExecuteRequest
+Test Case '-[HandyToolsTests.SampleJobTests testRecentReceiptGetsAReturnByReminder]' passed (3.293 seconds).
+Test Case '-[HandyToolsTests.SampleJobTests testShelfFindsTheCheaperPerKilo]' started.
