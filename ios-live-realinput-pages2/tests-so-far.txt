@@ -1,4 +1,1 @@
 Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages3]' started.
-Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages3]' passed (1153.666 seconds).
-Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages4]' started.
-Test Case '-[HandyToolsUITests.ResultPageTests testFlowResultPages4]' passed (1322.190 seconds).

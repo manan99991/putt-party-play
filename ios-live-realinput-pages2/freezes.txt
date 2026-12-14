@@ -1,1 +1,0 @@
-SLOW| main thread busy at 12:00:13 (sample 9): 70% busy in: closure #2 in ChainRunView.runMany(count:noun:before:load:) | closure #11 in closure #2 in ChainRunView.runMany(count:noun:before:load:) | UIImage.__allocating_init(data:) | @nonobjc UIImage.init(data:)
