@@ -1,80 +1,58 @@
-2026-12-14 17:36:29.977534+0000 HandyTools[42744:114772] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNMetadataProviderErrorDomain Code=9004 "No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit" UserInfo={NSLocalizedDescription=No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit}
-2026-12-14 17:36:31.381112+0000 HandyTools[42744:114845] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
-2026-12-14 17:36:32.173023+0000 HandyTools[42744:114844] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
-Test Case '-[HandyToolsTests.CleanerMemoryTests testDuplicateCheckOverBigPhotosStaysSmall]' started.
-2026-12-14 17:36:39.673073+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-1-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:39.763192+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-3-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:39.768787+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-5-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:39.773880+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-7-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:39.884002+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-9-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:39.889904+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-11-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:39.894768+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-13-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:39.899246+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-15-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:40.374161+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-17-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:40.387972+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-19-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:40.397741+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-21-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:43.968335+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-23-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:43.978487+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-25-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:43.991085+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-27-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:43.997122+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-29-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:44.517078+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-31-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:44.526449+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-33-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:44.535582+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-35-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:44.636178+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-37-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:44.643574+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-39-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:44.650742+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-41-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:44.656368+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-43-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:44.694241+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-45-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:44.699339+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-47-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:44.704682+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-49-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:44.709814+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-51-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:44.807620+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-53-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:44.818803+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-55-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:44.831387+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-57-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:44.916489+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-59-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:44.924104+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-61-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-unrecognised property key2026-12-14 17:36:45.464199+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-63-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:45.493305+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-65-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:45.513504+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-67-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:45.545797+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-69-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-2026-12-14 17:36:45.641908+0000 HandyTools[42744:114842] [ImageManager] [RM]: 1-71-0 Image request failed with error: Error Domain=PHPhotosErrorDomain Code=3303 "No resource found matching image request spec" UserInfo={NSDebugDescription=No resource found matching image request spec}
-DIAG| CLEANERMEM duplicates: before=58MB peak=62MB grew=4MB photos=36 videos=0 skipped=0 groups=0 6s
-Test Case '-[HandyToolsTests.CleanerMemoryTests testDuplicateCheckOverBigPhotosStaysSmall]' passed (9.915 seconds).
-Test Case '-[HandyToolsTests.CleanerMemoryTests testPeopleCheckOverBigPhotosStaysSmall]' started.
-DIAG| CLEANERMEM people: start
-DIAG| CLEANERMEM people: 30 photos fetched
-DIAG| CLEANERMEM step1 async request: picture=true 8ms
-DIAG| CLEANERMEM step2 vision returned faces=false
-DIAG| CLEANERMEM step2 vision: finished 813ms
-DIAG| CLEANERMEM step3 sync request returned picture=true
-DIAG| CLEANERMEM step3 sync request: finished 81ms
-DIAG| CLEANERMEM step4 scan: 0/30 answered at 1s
-DIAG| CLEANERMEM people: finished=false before=81MB peak=158MB grew=76MB answers=0/30 240s
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/CleanerMemoryTests.swift:194: error: -[HandyToolsTests.CleanerMemoryTests testPeopleCheckOverBigPhotosStaysSmall] : XCTAssertTrue failed - the people check didn't finish in 4 minutes (0 of 30 answered)
-Test Case '-[HandyToolsTests.CleanerMemoryTests testPeopleCheckOverBigPhotosStaysSmall]' failed (241.340 seconds).
-	 Executed 2 tests, with 1 failure (0 unexpected) in 251.255 (251.261) seconds
-	 Executed 2 tests, with 1 failure (0 unexpected) in 251.255 (251.270) seconds
-	 Executed 2 tests, with 1 failure (0 unexpected) in 251.255 (251.276) seconds
+2026-12-14 17:25:25.752803+0000 HandyTools[25799:73080] [Metadata] Failed to refresh AppShortcut parameters with error: Error Domain=LNMetadataProviderErrorDomain Code=9004 "No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit" UserInfo={NSLocalizedDescription=No app shortcuts provider mangled type name in bundle: com.tenzy.toolkit}
+Test Case '-[HandyToolsTests.FileLandingTests testAHelpRequestIsNeverPastedIntoADecision]' started.
+Test Case '-[HandyToolsTests.FileLandingTests testAHelpRequestIsNeverPastedIntoADecision]' passed (0.021 seconds).
+Test Case '-[HandyToolsTests.FileLandingTests testAnUnknownFileStillGetsAPageWithTheWaysOn]' started.
+Test Case '-[HandyToolsTests.FileLandingTests testAnUnknownFileStillGetsAPageWithTheWaysOn]' passed (0.118 seconds).
+Test Case '-[HandyToolsTests.FileLandingTests testAnyWhatShouldIDoGetsGeneralHelp]' started.
+Test Case '-[HandyToolsTests.FileLandingTests testAnyWhatShouldIDoGetsGeneralHelp]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.FileLandingTests testAPDFIsAPDFPage]' started.
+Test Case '-[HandyToolsTests.FileLandingTests testAPDFIsAPDFPage]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.FileLandingTests testARefusedAskIsRetriedInGentlerWords]' started.
+Test Case '-[HandyToolsTests.FileLandingTests testARefusedAskIsRetriedInGentlerWords]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.FileLandingTests testAVOBIsAVideoPageThatConvertsFirst]' started.
+Test Case '-[HandyToolsTests.FileLandingTests testAVOBIsAVideoPageThatConvertsFirst]' passed (0.081 seconds).
+Test Case '-[HandyToolsTests.FileLandingTests testAZipIsAFilePageNotAnError]' started.
+Test Case '-[HandyToolsTests.FileLandingTests testAZipIsAFilePageNotAnError]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.FileLandingTests testKnownKindsAreNotCalledUnknown]' started.
+Test Case '-[HandyToolsTests.FileLandingTests testKnownKindsAreNotCalledUnknown]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.FileLandingTests testOpenInAndShortcutsLandInTheInbox]' started.
+Test Case '-[HandyToolsTests.FileLandingTests testOpenInAndShortcutsLandInTheInbox]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.FileLandingTests testRealDecisionsStayDecisions]' started.
+Test Case '-[HandyToolsTests.FileLandingTests testRealDecisionsStayDecisions]' passed (0.009 seconds).
+Test Case '-[HandyToolsTests.FileLandingTests testSeveralFilesShareOnePage]' started.
+Test Case '-[HandyToolsTests.FileLandingTests testSeveralFilesShareOnePage]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.FileLandingTests testTheShareSheetInboxHandsOverEveryFileOnce]' started.
+Test Case '-[HandyToolsTests.FileLandingTests testTheShareSheetInboxHandsOverEveryFileOnce]' passed (0.817 seconds).
+	 Executed 12 tests, with 0 failures (0 unexpected) in 1.059 (1.541) seconds
+	 Executed 12 tests, with 0 failures (0 unexpected) in 1.059 (1.541) seconds
+	 Executed 12 tests, with 0 failures (0 unexpected) in 1.059 (1.544) seconds
+Test Case '-[HandyToolsUITests.FileOpenTests testAVideoToolOnAVOBStartsFromTheMP4]' started.
+Test Case '-[HandyToolsUITests.FileOpenTests testAVideoToolOnAVOBStartsFromTheMP4]' passed (24.554 seconds).
+Test Case '-[HandyToolsUITests.FileOpenTests testDroppedWMVLandsOnFilePageAndPlays]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FileOpenTests.swift:116: error: -[HandyToolsUITests.FileOpenTests testDroppedWMVLandsOnFilePageAndPlays] : XCTAssertTrue failed - Drop, WMV: the video wasn't made into a playable MP4
+Test Case '-[HandyToolsUITests.FileOpenTests testDroppedWMVLandsOnFilePageAndPlays]' failed (196.481 seconds).
+Test Case '-[HandyToolsUITests.FileOpenTests testHomeFileTileVOBLandsOnFilePageAndPlays]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FileOpenTests.swift:95: error: -[HandyToolsUITests.FileOpenTests testHomeFileTileVOBLandsOnFilePageAndPlays] : XCTAssertTrue failed - Home File tile, VOB (MP2): the video wasn't made into a playable MP4
+Test Case '-[HandyToolsUITests.FileOpenTests testHomeFileTileVOBLandsOnFilePageAndPlays]' failed (201.344 seconds).
+Test Case '-[HandyToolsUITests.FileOpenTests testOpenInVOBWithAC3LandsOnFilePageAndPlays]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FileOpenTests.swift:102: error: -[HandyToolsUITests.FileOpenTests testOpenInVOBWithAC3LandsOnFilePageAndPlays] : XCTAssertTrue failed - Open in, VOB (AC-3): the video wasn't made into a playable MP4
+Test Case '-[HandyToolsUITests.FileOpenTests testOpenInVOBWithAC3LandsOnFilePageAndPlays]' failed (199.579 seconds).
+Test Case '-[HandyToolsUITests.FileOpenTests testPastedPDFLandsOnFilePageAndOpens]' started.
+Test Case '-[HandyToolsUITests.FileOpenTests testPastedPDFLandsOnFilePageAndOpens]' passed (20.239 seconds).
+Test Case '-[HandyToolsUITests.FileOpenTests testSharedInterlacedVOBLandsOnFilePageAndPlays]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FileOpenTests.swift:109: error: -[HandyToolsUITests.FileOpenTests testSharedInterlacedVOBLandsOnFilePageAndPlays] : XCTAssertTrue failed - Share sheet, interlaced VOB: the video wasn't made into a playable MP4
+Test Case '-[HandyToolsUITests.FileOpenTests testSharedInterlacedVOBLandsOnFilePageAndPlays]' failed (195.103 seconds).
+Test Case '-[HandyToolsUITests.FileOpenTests testShortcutMKVLandsOnFilePageAndOpens]' started.
+Test Case '-[HandyToolsUITests.FileOpenTests testShortcutMKVLandsOnFilePageAndOpens]' passed (13.697 seconds).
+Test Case '-[HandyToolsUITests.FileOpenTests testTwoFilesSharedTogetherShareOnePage]' started.
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsUITests/FileOpenTests.swift:180: error: -[HandyToolsUITests.FileOpenTests testTwoFilesSharedTogetherShareOnePage] : XCTAssertTrue failed - the WMV shared with the PDF didn't play
+Test Case '-[HandyToolsUITests.FileOpenTests testTwoFilesSharedTogetherShareOnePage]' failed (146.323 seconds).
+Test Case '-[HandyToolsUITests.FileOpenTests testUnknownFileFromAlertGetsThePageWithTheWaysOn]' started.
+Test Case '-[HandyToolsUITests.FileOpenTests testUnknownFileFromAlertGetsThePageWithTheWaysOn]' passed (13.400 seconds).
+Test Case '-[HandyToolsUITests.FileOpenTests testZipShowsWhatsInsideAndEachFileGetsThePage]' started.
+Test Case '-[HandyToolsUITests.FileOpenTests testZipShowsWhatsInsideAndEachFileGetsThePage]' passed (20.809 seconds).
+	 Executed 10 tests, with 5 failures (0 unexpected) in 1031.527 (1031.550) seconds
+	 Executed 10 tests, with 5 failures (0 unexpected) in 1031.527 (1031.558) seconds
+	 Executed 10 tests, with 5 failures (0 unexpected) in 1031.527 (1031.559) seconds
 == main thread when stuck
 == crash reports
-== crash and memory reports since 17:35:26 (UTC), oldest first: 1
-  17:41:34 SettingsSearchReindexService bug_type=309 EXC_BREAKPOINT SIGTRAP | termination SIGNAL Trace/BPT trap: 5  [SettingsSearchReindexService-2026-12-14-174134.ips]
-== memory, swap, disk, simulator volumes (every 20 s, last 150)
-MEM| 17:35:27 app=- mac_free=54% swap_used=241.19M disk_free=39GB sim_volumes=0 top: iOS:304MB iOS:237MB iOS:135MB 
-MEM| 17:35:48 app=- mac_free=55% swap_used=233.19M disk_free=39GB sim_volumes=1 top: xcodebuild:332MB iOS:304MB iOS:236MB 
-MEM| 17:36:17 app=- mac_free=54% swap_used=225.19M disk_free=39GB sim_volumes=1 top: iOS:354MB iOS:291MB iOS:231MB 
-MEM| 17:36:50 app=407MB mac_free=52% swap_used=225.19M disk_free=39GB sim_volumes=1 top: HandyTools:478MB iOS:320MB iOS:287MB 
-MEM| 17:37:10 app=441MB mac_free=51% swap_used=225.19M disk_free=39GB sim_volumes=1 top: HandyTools:441MB iOS:306MB iOS:256MB 
-MEM| 17:37:31 app=408MB mac_free=50% swap_used=225.19M disk_free=39GB sim_volumes=1 top: HandyTools:408MB sample:300MB iOS:294MB 
-MEM| 17:37:52 app=344MB mac_free=49% swap_used=225.19M disk_free=38GB sim_volumes=1 top: HandyTools:344MB iOS:242MB iOS:230MB 
-MEM| 17:38:12 app=318MB mac_free=48% swap_used=225.19M disk_free=38GB sim_volumes=1 top: HandyTools:318MB iOS:229MB iOS:209MB 
-MEM| 17:38:33 app=326MB mac_free=49% swap_used=225.19M disk_free=38GB sim_volumes=1 top: HandyTools:326MB iOS:240MB iOS:233MB 
-MEM| 17:38:54 app=324MB mac_free=49% swap_used=225.19M disk_free=38GB sim_volumes=1 top: HandyTools:324MB iOS:239MB iOS:233MB 
-MEM| 17:39:14 app=321MB mac_free=49% swap_used=217.19M disk_free=38GB sim_volumes=1 top: HandyTools:321MB iOS:237MB iOS:233MB 
-MEM| 17:39:35 app=318MB mac_free=49% swap_used=217.19M disk_free=38GB sim_volumes=1 top: HandyTools:318MB iOS:236MB iOS:232MB 
-MEM| 17:39:55 app=346MB mac_free=49% swap_used=217.19M disk_free=38GB sim_volumes=1 top: HandyTools:346MB iOS:224MB iOS:222MB 
-MEM| 17:40:16 app=340MB mac_free=49% swap_used=217.19M disk_free=38GB sim_volumes=1 top: HandyTools:340MB iOS:225MB iOS:222MB 
-MEM| 17:40:36 app=328MB mac_free=49% swap_used=185.19M disk_free=38GB sim_volumes=1 top: HandyTools:328MB iOS:221MB iOS:205MB 
-MEM| 17:40:57 app=- mac_free=50% swap_used=177.19M disk_free=38GB sim_volumes=1 top: iOS:272MB iOS:221MB iOS:179MB 
-MEM| 17:41:18 app=- mac_free=51% swap_used=177.19M disk_free=38GB sim_volumes=1 top: iOS:275MB iOS:221MB iOS:201MB 
-MEM| 17:41:55 app=- mac_free=51% swap_used=177.19M disk_free=38GB sim_volumes=1 top: iOS:268MB iOS:196MB iOS:185MB 
