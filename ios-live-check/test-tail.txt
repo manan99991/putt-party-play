@@ -1,40 +1,40 @@
-Test Case '-[HandyToolsTests.SampleInputsTests testSamplePhotoCarriesALocation]' started.
-Test Case '-[HandyToolsTests.SampleInputsTests testSamplePhotoCarriesALocation]' passed (0.109 seconds).
-Test Case '-[HandyToolsTests.SampleInputsTests testSampleVideoWithSoundHasAnAudioTrack]' started.
-2026-12-14 10:20:53.342004+0000 HandyTools[80325:252893] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 10:20:53.343684+0000 HandyTools[80325:252893] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 10:20:54.317122+0000 HandyTools[80325:252887] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 10:20:54.446799+0000 HandyTools[80325:252887] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 10:20:54.447482+0000 HandyTools[80325:252887] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 10:20:54.475610+0000 HandyTools[80325:252887] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-14 10:20:54.475878+0000 HandyTools[80325:252887] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-14 10:20:54.600386+0000 HandyTools[80325:252887] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-14 10:20:54.609316+0000 HandyTools[80325:252887] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-14 10:20:54.609596+0000 HandyTools[80325:252887] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-14 10:20:54.609692+0000 HandyTools[80325:252887] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-14 10:20:54.619072+0000 HandyTools[80325:252887] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 10:20:54.631728+0000 HandyTools[80325:252887] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 10:20:54.631874+0000 HandyTools[80325:252887] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 10:20:54.633071+0000 HandyTools[80325:252887] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-14 10:20:54.705179+0000 HandyTools[80325:253358] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-14 10:20:54.705361+0000 HandyTools[80325:253358] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-Test Case '-[HandyToolsTests.SampleInputsTests testSampleVideoWithSoundHasAnAudioTrack]' passed (2.237 seconds).
-Test Suite 'SampleInputsTests' passed at 2026-12-14 10:20:55.579.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 3.232 (3.238) seconds
-Test Suite 'SampleJobTests' started at 2026-12-14 10:20:55.580.
-Test Case '-[HandyToolsTests.SampleJobTests testBusinessCardBecomesAContactWithThePhoneAndEmail]' started.
-2026-12-14 10:20:56.607761+0000 HandyTools[80325:245405] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 10:20:56.717409+0000 HandyTools[80325:253744] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 10:20:56.781956+0000 HandyTools[80325:253744] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 10:20:59.666310+0000 HandyTools[80325:253744] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 10:21:00.323067+0000 HandyTools[80325:245405] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.SampleJobTests testBusinessCardBecomesAContactWithThePhoneAndEmail]' passed (6.248 seconds).
-Test Case '-[HandyToolsTests.SampleJobTests testPosterBecomesAnEventOnItsDay]' started.
-2026-12-14 10:21:01.903222+0000 HandyTools[80325:249381] [] CVPixelBufferCreate returned err -6680. width 124, height 162, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-14 10:21:01.903630+0000 HandyTools[80325:249381] [] CVPixelBufferCreate returned err -6680. width 124, height 162, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
-2026-12-14 10:21:05.931793+0000 HandyTools[80325:253744] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.SampleJobTests testPosterBecomesAnEventOnItsDay]' passed (4.709 seconds).
-Test Case '-[HandyToolsTests.SampleJobTests testRecentReceiptGetsAReturnByReminder]' started.
-2026-12-14 10:21:09.833817+0000 HandyTools[80325:249381] [IPC] Passing along Asset com.apple.gm.safety_deny.input.foundation_models_framework.api not found in Model Catalog in response to ExecuteRequest
-Test Case '-[HandyToolsTests.SampleJobTests testRecentReceiptGetsAReturnByReminder]' passed (3.293 seconds).
-Test Case '-[HandyToolsTests.SampleJobTests testShelfFindsTheCheaperPerKilo]' started.
+    t =    44.05s                 Synthesize event
+    t =    44.57s                 Wait for com.apple.springboard to idle
+    t =    45.06s             Waiting 1.0s for Alert to not exist
+    t =    46.07s                 Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    46.07s                     Checking existence of `Alert`
+    t =    46.11s                 Checking existence of `Alert`
+    t =    46.14s             Verifying handling...
+    t =    46.31s     Confirmed successful handling of interrupting element
+    t =    46.32s         Synthesize event
+    t =    46.76s         Wait for com.tenzy.toolkit to idle
+    t =    47.26s     Requesting snapshot of accessibility hierarchy for app with pid 17304
+    t =    47.46s     Requesting snapshot of accessibility hierarchy for app with pid 17304
+    t =    47.52s     Terminate com.tenzy.toolkit:17304
+    t =    48.53s SMOKE procam
+SMOKE| procam opening at 2026-12-14 10:30:44 +0000
+    t =    48.54s     Open com.tenzy.toolkit
+    t =    48.54s         Launch com.tenzy.toolkit
+2026-12-14 10:30:44.768 xcodebuild[6288:25418] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 10:30:44.768 xcodebuild[6288:25418] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    50.79s             Setting up automation session
+    t =    58.65s             Wait for com.tenzy.toolkit to idle
+    t =    63.59s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =    64.60s     Requesting snapshot of accessibility hierarchy for app with pid 17729
+    t =    65.41s     Requesting snapshot of accessibility hierarchy for app with pid 17729
+    t =    65.53s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =    65.53s         Wait for com.tenzy.toolkit to idle
+    t =    65.55s         Find the Target Application 'com.tenzy.toolkit'
+    t =    65.61s         Check for interrupting elements affecting "Tenzy" Application
+    t =    65.68s         Synthesize event
+    t =    66.14s         Wait for com.tenzy.toolkit to idle
+    t =    66.82s     Requesting snapshot of accessibility hierarchy for app with pid 17729
+    t =    67.13s     Requesting snapshot of accessibility hierarchy for app with pid 17729
+    t =    67.20s     Terminate com.tenzy.toolkit:17729
+    t =    68.30s SMOKE video
+SMOKE| video opening at 2026-12-14 10:31:04 +0000
+    t =    68.31s     Open com.tenzy.toolkit
+    t =    68.31s         Launch com.tenzy.toolkit
+2026-12-14 10:31:04.538 xcodebuild[6288:25418] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 10:31:04.538 xcodebuild[6288:25418] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    69.85s             Setting up automation session
