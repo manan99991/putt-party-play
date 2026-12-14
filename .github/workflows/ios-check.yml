@@ -7,6 +7,11 @@ on:
     branches-ignore: [handytools, ci-logs]
     paths: ["ios/**", ".github/workflows/ios-check.yml"]   # an empty commit runs nothing; to re-run, touch a file here
   workflow_dispatch:
+    inputs:
+      runner:
+        description: "'mac' = Manan's Mac mini (self-hosted, waits in its queue as long as it needs); empty = GitHub's Macs"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -17,7 +22,10 @@ concurrency:
 
 jobs:
   build:
-    runs-on: xcode-27
+    # 14 Dec: two dispatches on GitHub's Macs were cancelled after 15 min in the queue with no runner (zero steps) while
+    # two other branches held the Macs; that limit is GitHub's and can't be raised here. A self-hosted job waits as
+    # long as it needs, so a dispatch can ask for the Mac mini instead (runner: mac).
+    runs-on: ${{ inputs.runner == 'mac' && fromJSON('["self-hosted","tenzy-mac"]') || 'xcode-27' }}
     defaults:
       run: { working-directory: ios }
     steps:
