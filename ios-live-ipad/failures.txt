@@ -1,1 +1,6 @@
-passed: 7
+passed: 10
+	 Executed 11 tests, with 1 failure (0 unexpected) in 2198.434 (2198.511) seconds
+	 Executed 11 tests, with 1 failure (0 unexpected) in 2198.434 (2198.517) seconds
+	 Executed 11 tests, with 1 failure (0 unexpected) in 2198.434 (2198.524) seconds
+<unknown>:0: error: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8] : Failed to terminate com.tenzy.toolkit:46169: Failed to terminate com.tenzy.toolkit:0
+Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart8]' failed (258.976 seconds).
