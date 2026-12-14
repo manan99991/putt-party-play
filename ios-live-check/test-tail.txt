@@ -1,40 +1,40 @@
-2026-12-14 01:04:57.629803+0000 HandyTools[37150:174741] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-14 01:04:57.629888+0000 HandyTools[37150:174741] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-14 01:04:57.632404+0000 HandyTools[37150:176359] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-14 01:04:57.632522+0000 HandyTools[37150:176359] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanFileProducesPlayableResult]' passed (0.959 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanGateAttenuatesQuietKeepsLoud]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanGateAttenuatesQuietKeepsLoud]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanHandlesRecordingsLongerThanHalfAnHour]' started.
-2026-12-14 01:05:01.385889+0000 HandyTools[37150:174741] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-14 01:05:01.386190+0000 HandyTools[37150:174741] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-14 01:05:01.386323+0000 HandyTools[37150:174741] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-14 01:05:01.386381+0000 HandyTools[37150:174741] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-14 01:05:01.389719+0000 HandyTools[37150:174741] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-14 01:05:01.389886+0000 HandyTools[37150:174741] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-14 01:05:01.406685+0000 HandyTools[37150:176355] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-14 01:05:01.406957+0000 HandyTools[37150:176355] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-14 01:05:03.102796+0000 HandyTools[37150:168878] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 01:05:03.361014+0000 HandyTools[37150:174742] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 01:05:03.493524+0000 HandyTools[37150:174742] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 01:05:03.498843+0000 HandyTools[37150:174742] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:8216
-2026-12-14 01:05:03.499238+0000 HandyTools[37150:174742] [] <<<< FigExportCommmon >>>> signalled err=-12785 at <>:4546
-2026-12-14 01:05:03.668531+0000 HandyTools[37150:168878] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-14 01:05:03.668758+0000 HandyTools[37150:168878] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-14 01:05:03.668913+0000 HandyTools[37150:168878] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:658   EnhanceDialogueProcessor has no tuning for unrecognized device type
-2026-12-14 01:05:03.668971+0000 HandyTools[37150:168878] [EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:268   EnhanceDialogueProcessor() - Product does not have valid tuning at ''
-2026-12-14 01:05:03.672591+0000 HandyTools[37150:168878] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-14 01:05:03.672984+0000 HandyTools[37150:168878] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-14 01:05:03.695496+0000 HandyTools[37150:176359] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-14 01:05:03.695967+0000 HandyTools[37150:176359] [AQ]        LoudnessManager.mm:1222  IsHardwareSupported: no plist loaded, returning false
-2026-12-14 01:05:04.818390+0000 HandyTools[37150:174742] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 01:05:05.841532+0000 HandyTools[37150:169557] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 01:05:06.180265+0000 HandyTools[37150:169557] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 01:05:12.555806+0000 HandyTools[37150:169557] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 01:05:12.640821+0000 HandyTools[37150:169557] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 01:05:12.684412+0000 HandyTools[37150:169557] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 01:05:13.984345+0000 HandyTools[37150:174741] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 01:05:20.290250+0000 HandyTools[37150:166401] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 01:05:20.417540+0000 HandyTools[37150:166401] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 01:05:20.520171+0000 HandyTools[37150:169557] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 01:05:24.351100+0000 HandyTools[37150:166401] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+Test Case '-[HandyToolsTests.ShieldReportTests testOfficialPlacesByCountry]' started.
+Test Case '-[HandyToolsTests.ShieldReportTests testOfficialPlacesByCountry]' passed (0.002 seconds).
+Test Suite 'ShieldReportTests' passed at 2026-12-14 01:15:33.341.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.009 (0.011) seconds
+Test Suite 'ShortcutActionTests' started at 2026-12-14 01:15:33.341.
+Test Case '-[HandyToolsTests.ShortcutActionTests testAToolRunsStartToFinishForShortcuts]' started.
+Test Case '-[HandyToolsTests.ShortcutActionTests testAToolRunsStartToFinishForShortcuts]' passed (0.042 seconds).
+Test Case '-[HandyToolsTests.ShortcutActionTests testEveryStarterIsOfferedAndFailuresAreOneSentence]' started.
+Test Case '-[HandyToolsTests.ShortcutActionTests testEveryStarterIsOfferedAndFailuresAreOneSentence]' passed (0.017 seconds).
+Test Case '-[HandyToolsTests.ShortcutActionTests testResultsLeaveAsNamedFiles]' started.
+Test Case '-[HandyToolsTests.ShortcutActionTests testResultsLeaveAsNamedFiles]' passed (0.004 seconds).
+Test Suite 'ShortcutActionTests' passed at 2026-12-14 01:15:33.444.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.063 (0.103) seconds
+Test Suite 'ShotGuideTests' started at 2026-12-14 01:15:33.445.
+Test Case '-[HandyToolsTests.ShotGuideTests testJobsAreGuidedAndNamed]' started.
+Test Case '-[HandyToolsTests.ShotGuideTests testJobsAreGuidedAndNamed]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.ShotGuideTests testReportHasACoverAndTwoPhotosAPage]' started.
+Test Case '-[HandyToolsTests.ShotGuideTests testReportHasACoverAndTwoPhotosAPage]' passed (0.244 seconds).
+Test Case '-[HandyToolsTests.ShotGuideTests testStampAddsTheLineWithoutCroppingThePhoto]' started.
+Test Case '-[HandyToolsTests.ShotGuideTests testStampAddsTheLineWithoutCroppingThePhoto]' passed (0.004 seconds).
+Test Suite 'ShotGuideTests' passed at 2026-12-14 01:15:33.702.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.252 (0.257) seconds
+Test Suite 'ShrinkNeverBiggerTests' started at 2026-12-14 01:15:33.702.
+Test Case '-[HandyToolsTests.ShrinkNeverBiggerTests testABigPhotoStillGoesUnderTheChosenSize]' started.
+2026-12-14 01:15:33.962797+0000 HandyTools[37150:220945] [] CVPixelBufferCreate returned err -6680. width 2700, height 2100, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.ShrinkNeverBiggerTests testABigPhotoStillGoesUnderTheChosenSize]' passed (0.515 seconds).
+Test Case '-[HandyToolsTests.ShrinkNeverBiggerTests testShrinkAimsAtTheStartingSizeWhenThePhotoStartedSmall]' started.
+2026-12-14 01:15:34.431481+0000 HandyTools[37150:234804] [] CVPixelBufferCreate returned err -6680. width 2700, height 2100, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+Test Case '-[HandyToolsTests.ShrinkNeverBiggerTests testShrinkAimsAtTheStartingSizeWhenThePhotoStartedSmall]' passed (0.542 seconds).
+Test Suite 'ShrinkNeverBiggerTests' passed at 2026-12-14 01:15:34.763.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 1.058 (1.061) seconds
+Test Suite 'SignSpotsTests' started at 2026-12-14 01:15:34.764.
+Test Case '-[HandyToolsTests.SignSpotsTests testALabelUnderALineIsSignedAbove]' started.
+Test Case '-[HandyToolsTests.SignSpotsTests testALabelUnderALineIsSignedAbove]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.SignSpotsTests testSignatureAndDateLinesAreFoundAndTheSpotIsAfterTheLabel]' started.
+Test Case '-[HandyToolsTests.SignSpotsTests testSignatureAndDateLinesAreFoundAndTheSpotIsAfterTheLabel]' passed (0.029 seconds).
+Test Suite 'SignSpotsTests' passed at 2026-12-14 01:15:34.798.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.032 (0.034) seconds
+Test Suite 'SignWhereAskedTests' started at 2026-12-14 01:15:34.799.
+Test Case '-[HandyToolsTests.SignWhereAskedTests testTheSignatureAndDateLandOnTheFormsOwnLines]' started.
