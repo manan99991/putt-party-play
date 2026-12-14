@@ -1,0 +1,128 @@
+# Android parity audit (14 Dec 2026)
+
+Manan's rule: the Android app matches the iPhone tool for tool and feature for feature. This is the gate before any
+store submit. This audit compares every iPhone tool (`TOOLS` in `ios/HandyTools/App.swift`, 84 tools) with Android
+(`ALL_TOOLS` in `android/.../ui/HomeScreen.kt`) on branch `wip-next2` at `7fb44df0c`.
+
+How it was checked: each pair's screens were read side by side (every on-screen line, option and button), plus the
+engines behind them, the Home tabs (`HomeShelves`) and the Build-your-own steps and ready-made tools. "Same" means the
+same job, inputs, main options and output were found on both. It is a reading check, not a phone check.
+
+Since the first quick id diff, the 11 audio tools have landed on Android (merge `7b2ae311b`), so they are no longer missing.
+
+## Summary
+
+| | Count |
+|---|---|
+| iPhone tools | 84 |
+| Same on Android (light check) | 35 |
+| On Android with fewer features | 39 |
+| Missing on Android | 10 |
+| Android-only tools | 14 |
+
+Biggest gaps, by how many people they touch:
+1. **Missing tools on Home's "Most loved" (free on iPhone):** Sticker Maker, Menu Assistant. Measure is free on iPhone and missing.
+2. **Missing Pro tools on Home:** Contacts (its own tool), Business Cards, Text Studio, Photo to Checklist, Plan My Day, Audio Lab.
+3. **Thin versions of big tools:** Sleep Sounds (iPhone: 20+ sounds, mixing, ready mixes, bedtime nudge, night recorder;
+   Android: a few noises and a timer), Video Studio (iPhone has ~4x the looks, vibes and Time Machine styles), GPS Dashboard
+   (no trip computer, HUD, speed warning or meter alert), Pro Camera (no scene coaching, video modes or guided shots),
+   Photo Studio (no product photo, profile picture, fix-a-dull-photo or passport rule check), Data Grabber (no auto kind,
+   contacts, calendar or Excel), Price Check (1 of 5 modes), Warranty (no fuzzy search, return window, claim pack, alerts).
+4. **Build your own:** 2 iPhone steps missing on Android (`postTo`, `videoCelebrate`) and 35 iPhone ready-made tools missing
+   (11 voice presets, the portal/ID-photo ones, listen-to/summary ones, the business promo ones).
+
+## Missing on Android
+
+| iPhone tool | What it does on iPhone | Android today |
+|---|---|---|
+| `sticker` Sticker Maker | Cuts out people/pets/things from one or many photos, 10 sticker styles (edge colour, comic outline, neon glow, drop shadow, backdrop), optional words, animated stickers, copy to chats, save, printable sticker sheet PDF | Only the builder `sticker` step (one plain sticker). No tool. |
+| `menu` Menu Assistant | Reads a menu photo, translates dishes, prices in your money, what's in each, diet filter, "What should I order?" picks, allergy caution | Nothing |
+| `cards` Business Cards | Scans one card or a whole stack (front/back pairing), each card a contact to check, duplicates detected, "Where did you meet?" note, follow-up reminder, LinkedIn search, share as QR | Capture (in Docs) reads one card and opens the contacts app; no stack, no review, no duplicate check |
+| `contacts` Contacts | Own tool: find contacts that match (no email, no birthday...), act on many at once, merge duplicates, scheduled backup, move between accounts, ask for details | Pieces live inside Clean Up (duplicates, empty contacts, .vcf) and a transfer dialog; "Ask for details" is its own tile. No contacts tool. |
+| `textstudio` Text Studio | Fix spelling, make shorter/longer, bullets, summarize, rewrite formal/casual, draft a reply (yes/no/ask/thank), subject lines | Text Tools: case changes, trim spaces, counts. No fix, shorten, bullets, summary, reply. |
+| `planner` Photo to Checklist | Photo of a whiteboard, wall calendar, list or week plan becomes a tickable planner with dated items and an 8:00 morning note (with Test run) | Nothing |
+| `untangle` Plan My Day | To-dos plus how you feel → a timed plan; voice input, screenshot input, nudges as each step starts, add to reminders, share as picture, nearby places | Thinking tools' "My Day" lays tasks by time only; no mood, no timed plan, no nudges |
+| `audiolab` Audio Lab | Instrument tuner (guitar strings, reference pitch), tone generator, speaker test (left/right, sweep, hearing check, bass rattle), eject water | Nothing (Instruments has a sound meter only) |
+| `measure` Measure | AR tape measure and room scan | Nothing (needs ARCore, a new dependency) |
+| `seeread` See & Read (hub) | Read text, describe the scene, magnifier (freeze, high contrast looks, light) | Android's See & Read is the reader only; no magnifier, no describe-scene |
+
+(`seeread` counts as missing because two of its three jobs are absent; its reader half is compared under Lens below.)
+
+## On Android with fewer features
+
+| iPhone tool | Android tool | Missing on Android |
+|---|---|---|
+| `studio` Photo Studio | `media` Media Studio | Job picker (product listing photo on white with shadow, profile picture, fix a dark/dull photo with before/after, passport with rule check, score, guide lines and 4x6 sheet, cut-out with blurred/own-photo backdrops, 2x upscale) |
+| `video` Video | `media` + `gifmaker` | One place for trim (drag ends, no re-encode), convert to MP4, mute, pull audio, shrink to a size with bitrate warning, GIF from photos, "where are you sending it" presets, save and delete original |
+| `formatfix` Format Fixer | `converter` | Photos and videos set separately in one batch, job-worded targets ("website won't open it", "keep see-through"), metadata stripped from every file |
+| `scrub` Privacy Scrubber | `scrubber` | Location card ("this photo contains your location"), tap boxes to toggle, block/pixelate/sticker looks |
+| `qrwifi` QR & Wi-Fi | `codes` | Styled codes (round dots, centre picture, caption, scan-tested), batch codes, printable Wi-Fi card, "where this link really goes" safety check before opening |
+| `cleaner` Cleaner | `cleanup` | Quick Sort (swipe keep/delete), "free 1 GB biggest first", screenshots with/without people split, videos sent to you, burst extras, "notify me when it's time to clean" |
+| `scan` Scan | `docs` | Per-page looks (enhance, black and white), page reorder, reminder from a scanned bill, watermark for a copy, size limit / split on export |
+| `datagrab` Data Grabber | `scancsv` | Auto-detect receipt/card/event/table, contact and calendar outputs, header row switch, Excel (.xlsx) |
+| `warranty` Warranty & Receipts | `receipts` | Fuzzy search, return window, alerts before return/warranty end with Test run, claim pack PDF, problem photo |
+| `sorted` Receipts & Bills | `sorted` | Fix fields before saving, reminder choice + "again on the day", Test run, My letters list, pay-link caution |
+| `memory` Search My Photos | `memory` | Searches all photos and videos (Android: screenshots only), what a photo shows (colour, object), "why it matched" |
+| (See & Read's reader) | `lens` | Link and PDF input, sentence skip and time left, save as audio, plain-English view of a label |
+| `thinking` Think it through | `thinking` | Decisions with options and a best pick, plans, follow-up questions, "more simply / more detail / another angle", suggested replies |
+| `voicenotes` Voice → Notes | `voice` | Comparable (Android has more trimming). Missing: summary card with to-dos in the iPhone layout |
+| `light` Flashlight+ | `flashlight` | Emergency light (SOS on LED and screen with siren), auto-off timer, "flash when someone calls" setup |
+| `procam` Pro Camera | `procam` | Scene coaching, video modes (sports, low light, interview, walk and talk, cinematic), guided shots (rental car, moving in, selling, damaged parcel) into a dated PDF, white balance, long exposure |
+| `celebrate` Video Studio | `videofx` | Vibes (old print, 1950s, home movie, VHS, breaking news...), "How much" levels, words styles; Time Machine has fewer looks |
+| `gpsdash` GPS Dashboard | `gpsdash` + `parked` | Trip computer, speed warning, windshield HUD, meter countdown, share exact location |
+| `rest` Sleep Sounds | `rest` | Sound library (rain, waves, fire, birds, bowl...), up to 3 layered with levels, ready-made mixes, fade-out timer, bedtime nudge, night recorder |
+| `colorvision` Color Vision | `colorvision` | Live camera, "which type am I?" check, name a colour, "do these match?", highlight one colour, simulate for family |
+| `animate` Animate | `animate` | 26 styles vs Android's set, add your music on the beat, "where will you post it" sizes, print a paper flipbook |
+| `pricecheck` Price Check | `pricecheck` | Cart vs budget, sale price stacking, split the bill, decode a label (Android has best deal only) |
+| `pdfprotect` Protect | `pdfprotect` | Watermark every page (who it's for, burned in), block printing/copying, make a strong password |
+| `pdfconvert` Convert | `pdfconvert` | Page range, image quality, Word-style text export (check) |
+| `pdfpages` Organize Pages | `pdfpages` | Thumbnail grid drag to reorder (Android uses arrows) |
+| `zipmaker` Make a Zip | `zipmaker` | Password zip, file list preview |
+| `identify` Identify | `identify` | Plants and breeds named (Android names objects and barcodes) |
+| `post` Social Video | `post` | Per-app checklist and captions as on iPhone (Android shorter) |
+| `stitch` Long Screenshot | `stitch` | Auto overlap trim preview controls |
+| `medreminder` Medicine Reminders | `medreminder` | Caregiver share and refill flows are lighter |
+| `findphone` Find My Phone | `findphone` | Phone Guard options lighter |
+| `comicstrip` Comic Strip | `comicstrip` | Fewer panel styles |
+| `audioconvert`, `audioedit`, `audiomix`, `ringtone`, `meetingnotes` | same ids | Ported 14 Dec with stated differences: no AIFF/CAF, join is sound only, ringtone via Sound settings, meeting file reading needs Android 13 |
+| `translate` Translate | `translate` | Conversation mode layout and offline pack prompts differ |
+| `pdfannotate` Annotate | `pdfannotate` | Fewer pen colours/shapes |
+| `shield` Scam Check | `safety` | Comparable (Android adds link, number and QR checks). Missing: "warn my family" share text, "newest screenshot" button |
+
+## Same on Android (light check)
+
+fitit, shrinkvideos, shrinkphotos, pricewatch, brief, daydiary, pdfsign, pdfsearchable, pdfform, pdfredact, funny,
+beatreel, trailer, collage, faceemoji, meme, scenes, fixit, terms, subfinder, parksign, billsplit, accident, inventory,
+fileviewer, vault, invoice, mileage, pricelist, audiotags, soundboard, audioclean, audiocompress, speechnotes,
+audiostudio.
+
+## Android-only tools
+
+docs (Docs & Capture hub), converter, instruments, share (Share & Connect), network, myphone, hearing, quick, storage,
+wallet, parked (iPhone: inside GPS Dashboard), details (iPhone: inside Contacts), texttools, scansort/more hubs.
+
+## Build your own
+
+- Steps: iPhone 62, Android 60. Missing on Android: `postTo` (get a video ready to post), `videoCelebrate` (decorate a video).
+- Ready-made tools: 35 iPhone ones not on Android: voice-alien, voice-announcer, voice-autotune, voice-cave, voice-ghost,
+  voice-giant, voice-helium, voice-monster, voice-radio, voice-robot, voice-spanish, voice-walkie, voice-whisper,
+  chat-scam, doc-portal, form-portal, id-portal, lecture-summary, letter-listen, meeting-email, page-listen, pdf-english,
+  pdf-listen, pdf-summary, photo-listen, photo-sell, photo-words, photos-flipbook, reel-captions, rewrite-clear,
+  signature-contact, video-celebrate, video-minute-email, video-post, whiteboard-email.
+
+## Where tools are reached
+
+- Home tabs: every Android tool has a tile (unit-tested). The iPhone tabs hold `menu`, `cards`, `measure`, `sticker`,
+  `planner`, `untangle`, `contacts`, `audiolab`, `textstudio` — none exist on Android, so those tiles are missing there.
+- Search: both search the catalog by name and keywords; the missing tools can't be found on Android.
+- File screen and Share: out of scope here (File Opener / share-in work is on `fix-file-open`).
+
+## Build order (this branch)
+
+1. Sticker Maker, Menu Assistant (free, Home "Most loved" on iPhone)
+2. Contacts, Business Cards, Text Studio, Photo to Checklist, Plan My Day, Audio Lab
+3. Build your own: `postTo`, `videoCelebrate`, the 35 ready-made tools
+4. The partial tools, biggest first: Sleep Sounds, Price Check, Data Grabber, Warranty, PDF Protect, Photo Studio jobs
+5. Measure needs ARCore (a new dependency and a Play declaration check): ask Manan before adding it.
+
+Progress against this list is logged in `docs/iOS_Parity_Log.md`.
