@@ -1,0 +1,121 @@
+package com.handytools.app.tools.pdf
+
+import com.handytools.app.ui.WorkClock
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** Sign, Redact, Fill a Form, Mark up and Make Searchable on Android: the same reading rules as the iPhone's tests. */
+class PdfMarksTest {
+    private fun line(t: String, l: Float, top: Float, r: Float, b: Float) = OcrLine(t, NRect(l, top, r, b))
+
+    @Test fun marksLandWhereTheyWereSeenOnATurnedPage() {
+        // A Letter page (612 x 792) shown upright: the shown top-left corner is the page's top-left.
+        val m0 = PageMath.shownToUser(0f, 0f, 612f, 792f, 0)
+        assertEquals(0f to 792f, PageMath.apply(m0, 0f, 792f))
+        // Turned a quarter (shown 792 wide, 612 tall): the shown bottom-left is the page's own bottom-left (0,0)…
+        val m90 = PageMath.shownToUser(0f, 0f, 612f, 792f, 90)
+        assertEquals(612f to 0f, PageMath.apply(m90, 0f, 0f))
+        // …and the shown top-left is the page's own bottom-left after the turn.
+        assertEquals(0f to 0f, PageMath.apply(m90, 0f, 612f))
+        assertEquals(792f to 612f, PageMath.shownSize(612f, 792f, 90))
+        assertEquals(612f to 792f, PageMath.shownSize(612f, 792f, -360))
+        val m180 = PageMath.shownToUser(0f, 0f, 612f, 792f, 180)
+        assertEquals(612f to 792f, PageMath.apply(m180, 0f, 0f))
+        val m270 = PageMath.shownToUser(10f, 20f, 622f, 812f, 270)
+        assertEquals(10f to 812f, PageMath.apply(m270, 0f, 0f))
+        // A box at the top of the shown page sits at the top in shown points (origin bottom-left).
+        val p = PageMath.toShownPoints(NRect(0.1f, 0f, 0.5f, 0.1f), 600f, 800f)
+        assertEquals(60f, p[0], 0.01f); assertEquals(720f, p[1], 0.01f); assertEquals(240f, p[2], 0.01f); assertEquals(80f, p[3], 0.01f)
+    }
+
+    @Test fun signatureAndDateLinesAreFound() {
+        val spots = SignSpots.find(listOf(
+            line("Tenancy agreement", 0.1f, 0.05f, 0.5f, 0.08f),
+            line("Signature:", 0.1f, 0.80f, 0.25f, 0.83f),
+            line("Date:", 0.1f, 0.86f, 0.17f, 0.89f),
+            line("Sign here", 0.7f, 0.9f, 0.95f, 0.93f),
+        ))
+        assertEquals(3, spots.size)
+        val sig = spots.first { it.kind == SignSpots.Kind.SIGNATURE && it.cy < 0.85f }
+        assertTrue("written after the label", sig.cx > 0.25f)
+        assertEquals(0.28f, sig.width, 0.001f)
+        assertTrue(spots.any { it.kind == SignSpots.Kind.DATE })
+        // "Sign here" at the right edge has no room after it: the signature goes just above the label.
+        val right = spots.first { it.kind == SignSpots.Kind.SIGNATURE && it.cy > 0.85f || it.cy < 0.9f && it.cx > 0.7f }
+        assertTrue(right.cy < 0.9f)
+        // A heading that only mentions signing isn't a place to sign.
+        assertTrue(SignSpots.find(listOf(line("Date of signature and date of birth are both required here", 0f, 0f, 1f, 0.03f))).none { it.kind == SignSpots.Kind.SIGNATURE })
+    }
+
+    @Test fun personalDetailsAreBoxedAndOrdinaryWordsAreNot() {
+        assertTrue(RedactFinder.looksPersonal("Card 4111 1111 1111 1111"))
+        assertTrue(RedactFinder.looksPersonal("alex@example.com"))
+        assertTrue(RedactFinder.looksPersonal("Call 0207 946 0958"))
+        assertTrue(RedactFinder.looksPersonal("AB12 CDE"))
+        assertFalse(RedactFinder.looksPersonal("Thank you for your order"))
+        assertFalse(RedactFinder.looksPersonal("Page 2"))
+        val boxes = RedactFinder.find(listOf(
+            line("Dear Jordan,", 0.1f, 0.1f, 0.3f, 0.12f),
+            line("Account number: GB29NWBK60161331926819", 0.1f, 0.2f, 0.8f, 0.22f),
+            line("14 Maple Avenue", 0.1f, 0.3f, 0.4f, 0.32f),
+            line("Thanks for banking with us", 0.1f, 0.4f, 0.6f, 0.42f),
+        ))
+        assertEquals(2, boxes.size)
+        assertTrue("a touch bigger than the words", boxes[0].l < 0.1f && boxes[0].r > 0.8f)
+    }
+
+    @Test fun redactionIsProvedByTheFilesOwnWords() {
+        val lines = listOf(line("Card 4111 1111 1111 1111", 0.1f, 0.2f, 0.6f, 0.22f), line("Visible footer", 0.1f, 0.9f, 0.4f, 0.92f))
+        val hidden = RedactFinder.hiddenWords(lines, listOf(NRect(0.09f, 0.19f, 0.61f, 0.23f)))
+        assertEquals(listOf("1111", "4111", "card"), hidden)
+        assertEquals(emptyList<String>(), RedactFinder.stillFound(hidden, "Visible footer"))
+        assertEquals(listOf("4111"), RedactFinder.stillFound(hidden, "ref 4111"))
+        assertEquals(1f, RedactFinder.covered(NRect(0.2f, 0.2f, 0.3f, 0.3f), NRect(0f, 0f, 1f, 1f)), 0.001f)
+        assertEquals(0f, RedactFinder.covered(NRect(0.2f, 0.2f, 0.3f, 0.3f), NRect(0.5f, 0.5f, 1f, 1f)), 0.001f)
+    }
+
+    @Test fun myDetailsFillTheRightBoxes() {
+        val me = MyDetails(first = "Alex", last = "Sample", email = "alex@example.com", phone = "555 0100", postcode = "60585", birth = "1 Jan 1990")
+        val today = "14/12/2026"
+        assertEquals("Alex", me.value("First Name", today))
+        assertEquals("Sample", me.value("surname", today))
+        assertEquals("alex@example.com", me.value("E-mail address", today))
+        assertEquals("1 Jan 1990", me.value("Date of birth", today))
+        assertEquals("60585", me.value("ZIP code", today))
+        assertEquals("Alex Sample", me.value("Name", today))
+        assertEquals(today, me.value("Date", today))
+        assertNull("expiry dates are never today's date", me.value("Expiry date", today))
+        assertNull("nothing typed for the city", me.value("City", today))
+        assertTrue(MyDetails().isEmpty)
+    }
+
+    @Test fun formFieldsReadTopToBottom() {
+        val f = listOf(
+            FormField("b", 0, "Email", FormField.Kind.TEXT, "", top = 500f, left = 50f),
+            FormField("c", 1, "Agree", FormField.Kind.CHECKBOX, "", top = 700f, left = 50f),
+            FormField("a2", 0, "Last", FormField.Kind.TEXT, "", top = 702f, left = 300f),
+            FormField("a1", 0, "First", FormField.Kind.TEXT, "", top = 700f, left = 50f),
+        )
+        assertEquals(listOf("a1", "a2", "b", "c"), FormField.ordered(f).map { it.id })
+        assertEquals("Checkbox 3", FormField.fallbackName(FormField.Kind.CHECKBOX, 3))
+    }
+
+    @Test fun highlightsListTheLinesUnderThem() {
+        val pages = listOf(listOf(line("Second line", 0.1f, 0.3f, 0.8f, 0.33f), line("First line", 0.1f, 0.1f, 0.8f, 0.13f), line("Not marked", 0.1f, 0.6f, 0.8f, 0.63f)))
+        val got = Highlights.lines(pages, listOf(listOf(NRect(0.08f, 0.09f, 0.82f, 0.34f))))
+        assertEquals(listOf(1 to "First line", 1 to "Second line"), got)
+        assertTrue(Searchable.hasText("This page already has plenty of words"))
+        assertFalse(Searchable.hasText("  p. 3 "))
+        assertEquals(4, Searchable.words(" one two\nthree  four "))
+    }
+
+    @Test fun progressSaysTimeLeftOnlyOnceItCanTell() {
+        assertNull(WorkClock.secondsLeft(0, 10, 5000))
+        assertEquals(45L, WorkClock.secondsLeft(1, 10, 5000))
+        assertNull(WorkClock.secondsLeft(10, 10, 5000))
+        assertEquals("1:05", WorkClock.clock(65))
+    }
+}

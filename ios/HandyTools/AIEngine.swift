@@ -47,6 +47,13 @@ enum AIEngine {
         #endif
     }()
 
+    /// The person's own choice (Settings › "Use Apple's private cloud"), on unless they turn it off. The privacy policy
+    /// promises this switch.
+    static var userAllowsCloud: Bool {
+        get { UserDefaults.standard.object(forKey: "ai.cloud") as? Bool ?? true }
+        set { UserDefaults.standard.set(newValue, forKey: "ai.cloud") }
+    }
+
     static var isAvailable: Bool {
         #if canImport(FoundationModels)
         if #available(iOS 26, *) {
@@ -70,7 +77,9 @@ enum AIEngine {
     /// `permissive`: for judging what someone received (a scam text that names an adult site, a threatening email) —
     /// Apple's permissive mode lets the model read sensitive input instead of stopping with "safety guardrails were
     /// triggered". Text answers only; the model still won't write harmful content.
-    static func run(instructions: String, prompt: String, timeout: TimeInterval = 60, permissive: Bool = false) async throws -> String {
+    /// `cloud: false` keeps the job on the phone: anything read from a person's own papers, receipts, photos or IDs,
+    /// and quick jobs that don't need the bigger model (they'd only use up the daily cloud allowance).
+    static func run(instructions: String, prompt: String, timeout: TimeInterval = 60, permissive: Bool = false, cloud: Bool = true) async throws -> String {
         let trimmed = prompt.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { throw AIError.empty }
         #if canImport(FoundationModels)
@@ -83,7 +92,7 @@ enum AIEngine {
                     }
                     // Cloud first (when switched on), then the phone's own model if the cloud one fails.
                     var lastError: Error = AIError.unavailable
-                    for session in bestSessions(instructions: instructions) {
+                    for session in bestSessions(instructions: instructions, cloud: cloud) {
                         do { return try await session.respond(to: trimmed).content } catch { lastError = error }
                     }
                     throw lastError
@@ -107,10 +116,10 @@ enum AIEngine {
     /// and this person's daily allowance isn't used up; the phone's own model always follows as the fallback.
     /// Used by the Think box, Describe it and the general text tools. Receipts, scans and IDs stay on the phone.
     @available(iOS 26.0, *)
-    static func bestSessions(instructions: String) -> [LanguageModelSession] {
+    static func bestSessions(instructions: String, cloud: Bool = true) -> [LanguageModelSession] {
         var out: [LanguageModelSession] = []
         #if TENZY_PCC
-        if #available(iOS 27.0, *) {
+        if cloud, userAllowsCloud, #available(iOS 27.0, *) {
             let cloud = PrivateCloudComputeLanguageModel()
             if case .available = cloud.availability, !cloud.quotaUsage.isLimitReached {
                 out.append(LanguageModelSession(model: cloud, instructions: instructions))
@@ -125,8 +134,8 @@ enum AIEngine {
     /// nil when neither could answer; callers keep their built-in fallback.
     @available(iOS 26.0, *)
     static func generate<T: Generable>(_ type: T.Type, instructions: String, prompt: String,
-                                       options: GenerationOptions = GenerationOptions()) async -> T? {
-        for session in bestSessions(instructions: instructions) {
+                                       options: GenerationOptions = GenerationOptions(), cloud: Bool = true) async -> T? {
+        for session in bestSessions(instructions: instructions, cloud: cloud) {
             if let r = try? await session.respond(to: prompt, generating: type, options: options) { return r.content }
         }
         return nil

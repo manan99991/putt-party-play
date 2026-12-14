@@ -106,7 +106,7 @@ fun PowerToolPage(
                         fontWeight = FontWeight.Bold, textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2)
                     if (tool.about.isNotEmpty()) {
                         Spacer(Modifier.height(4.dp))
-                        Text(tool.about, style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary,
+                        Text(com.handytools.app.I18n.t(tool.about), style = MaterialTheme.typography.bodyMedium, color = Handy.palette.textSecondary,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                     }
                 }

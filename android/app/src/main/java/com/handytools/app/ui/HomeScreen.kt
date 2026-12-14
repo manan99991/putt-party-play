@@ -54,6 +54,15 @@ import androidx.compose.material.icons.outlined.FolderZip
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Transform
 import androidx.compose.material.icons.outlined.Layers
+import androidx.compose.material.icons.outlined.Draw
+import androidx.compose.material.icons.outlined.FactCheck
+import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material.icons.outlined.BorderColor
+import androidx.compose.material.icons.outlined.FindInPage
+import androidx.compose.material.icons.outlined.Compress
+import androidx.compose.material.icons.outlined.NotificationsActive
+import androidx.compose.material.icons.outlined.ListAlt
+import androidx.compose.material.icons.outlined.EnhancedEncryption
 import androidx.compose.material.icons.outlined.Psychology
 import androidx.compose.material.icons.outlined.PhoneAndroid
 import androidx.compose.material.icons.outlined.PieChart
@@ -118,8 +127,8 @@ val TOOLS = listOf(
         listOf("file","files","viewer","reader","open","any","unknown","pdf","zip","archive","apk","sqlite","db","database","hex","json","csv","xml","code","text","raw","epub","book","image","binary","inspect","extension","type"),
         about = "Open almost any file right on your phone — PDFs, Office and iWork docs, images, archives, databases, APKs, code, even files with no extension. Nothing is uploaded, and Tenzy shows up in other apps' “Open with” list."),
     HTool("docs", "Docs & Capture", "Scan, OCR, sign & merge", R.drawable.tool_documents, R.drawable.card_documents,
-        listOf("document","documents","capture","scan","camera","ocr","receipt","card","contact","pdf","sign","fill","merge","split","compress","word","find","search","invoice","doc","excel","text","paper","extract","table","photo"),
-        about = "A full document workflow in one place: scan paper to clean PDFs, pull out text and tables with OCR, sign and fill forms, then merge, split or compress."),
+        listOf("document","documents","capture","scan","camera","ocr","receipt","card","contact","pdf","merge","split","compress","word","find","search","invoice","doc","excel","text","paper","extract","table","photo"),
+        about = "A full document workflow in one place: scan paper to clean PDFs, pull out text and tables with OCR, then merge, split or compress. Signing and filling forms have their own tools."),
     HTool("scansort", "Scan & Sort", "Paper → table, bills & more", 0, 0,
         listOf("scan","sort","receipt","receipts","bill","bills","table","csv","spreadsheet","translate","translation","sorted","data","grab","invoice","paper","document","extract","ocr","calendar","due","warranty"),
         about = "Point your camera at paper and get something useful back — turn a receipt or table into a spreadsheet, file a receipt with its warranty, drop a bill's due date on your calendar, or translate text in a photo. All on your phone.",
@@ -297,6 +306,55 @@ val TOOLS = listOf(
         listOf("password","protect","lock","encrypt","unlock","secure","pdf"),
         about = "Lock a PDF with a password so only people you tell can open it — or take the lock off one you know the password to.",
         tint = Color(0xFF7C3AED), vicon = Icons.Outlined.Lock),
+    // 14 Dec: the iPhone's PDF tools, each with its own page (the old "Sign & fill" tab inside Docs & Capture is gone).
+    HTool("pdfsign", "Sign PDF", "Sign a PDF with your finger", 0, 0,
+        listOf("sign","signature","signing","e-sign","esign","sign a document","initial","initials","contract","agreement","lease","date","pdf"),
+        about = "Your signature, the date or any text on any page — drag it where it goes.",
+        tint = Color(0xFFEF4444), vicon = Icons.Outlined.Draw),
+    HTool("pdfform", "Fill a Form", "Fill in a PDF form on your phone", 0, 0,
+        listOf("fill a form","fill in","form filler","application","tax form","checkbox","tick boxes","fillable","questionnaire","enrollment","form","pdf"),
+        about = "Type into a PDF form's boxes, tick its checkboxes, pick its options.",
+        tint = Color(0xFFEF4444), vicon = Icons.Outlined.FactCheck),
+    HTool("pdfredact", "Redact PDF", "Black out text so it's truly gone", 0, 0,
+        listOf("redact","redaction","black out","hide","censor","pdf","private","confidential","remove","text","leak","cover","account number"),
+        about = "Black out anything — the hidden text is destroyed, not just covered over.",
+        tint = Color(0xFFEF4444), vicon = Icons.Outlined.VisibilityOff),
+    HTool("pdfannotate", "Annotate PDF", "Highlight and draw on a PDF", 0, 0,
+        listOf("annotate","annotation","highlight","highlighter","marker","markup","mark up","draw","drawing","pen","freehand","note","notes","comment","pdf"),
+        about = "Highlight a line or draw on the page — the marks are written into the file.",
+        tint = Color(0xFFEF4444), vicon = Icons.Outlined.BorderColor),
+    HTool("pdfsearchable", "Make Searchable", "Make a scan's words searchable", 0, 0,
+        listOf("searchable","make searchable","ocr","selectable text","copy text from scan","find text","scanned","text layer","scan","pdf"),
+        about = "Turn a scanned PDF into one you can search and copy text from.",
+        tint = Color(0xFFEF4444), vicon = Icons.Outlined.FindInPage),
+    HTool("fitit", "Fit Under a Limit", "Shrink any file under an upload limit", 0, 0,
+        listOf("fit it","compress","size","mb","kb","limit","upload","email","shrink","reduce","smaller","too big","pdf","photo","video","fit","attachment"),
+        about = "Shrink a photo, video, or PDF to land just under the size limit you need.",
+        tint = Color(0xFF8B5CF6), vicon = Icons.Outlined.Compress),
+    HTool("vault", "Vault", "Lock away private photos and files", 0, 0,
+        listOf("vault","secure","private","lock","hidden","photos","notes","files","secret","password","pin","passport expiry","safe","fingerprint"),
+        about = "Notes, secrets, photos, videos and files — sealed, opened only with your screen lock.",
+        tint = Color(0xFF14B8A6), vicon = Icons.Outlined.EnhancedEncryption),
+    HTool("scenes", "Put Me In…", "Put anyone in a funny scene", 0, 0,
+        listOf("put me in","scene","funny","cartoon","jail","plane","toilet","bull","superhero","romantic","scary","fire","astronaut","wanted poster","situation","prank"),
+        about = "Put anyone in a funny scene — jail, a bull chase, a wanted poster, outer space.",
+        tint = Color(0xFFEC4899), vicon = Icons.Outlined.TheaterComedy),
+    HTool("daydiary", "Mood Diary", "Good day or bad? One tap, plus a voice note", 0, 0,
+        listOf("my day","diary","journal","mood","how was my day","log my day","daily log","good day","bad day","feelings","gratitude","evening","reflect","private diary"),
+        about = "How did today go? One tap saves it — then say why if you like. Private and locked.",
+        tint = Color(0xFF22C55E), vicon = Icons.Outlined.Mood),
+    HTool("pricewatch", "Price Watch", "Watch a shop's page, get told when it drops", 0, 0,
+        listOf("price watch","price drop","price alert","tell me when","watch a price","deal alert","cheaper","back in stock","track price","rate alert","web page","notify me"),
+        about = "Tell me when a price on a web page drops — set it once; the phone checks quietly.",
+        tint = Color(0xFFF97316), vicon = Icons.Outlined.NotificationsActive),
+    HTool("mileage", "Business Miles", "Log drives, see a rough deduction", 0, 0,
+        listOf("mileage","miles","mile log","mileage log","drive","driving","trip","business miles","irs","deduction","tax","car","odometer","reimbursement","expense","accountant","small business","self employed","1099"),
+        about = "Log a drive in seconds. See your miles and a rough deduction, and send the year to your accountant.",
+        tint = Color(0xFF0D9488), vicon = Icons.Outlined.DirectionsCar),
+    HTool("pricelist", "Price List", "Your prices, as a PDF and on invoices", 0, 0,
+        listOf("price list","prices","price sheet","rate card","rates","menu of services","services","products","catalog","quote","small business","what I charge","pricing"),
+        about = "What you sell or charge, with prices. Send it as a PDF, and pick from it on an invoice.",
+        tint = Color(0xFF0D9488), vicon = Icons.Outlined.ListAlt),
     HTool("zipmaker", "Make a Zip", "Put many files into one zip", 0, 0,
         listOf("zip","compress","archive","bundle","many files","attachment","send files"),
         about = "Put photos, PDFs or any files into one zip, to send as a single attachment.",
@@ -352,7 +410,8 @@ val MORE_TOOLS = listOf(
  *  first two custom tools stay free too (see [com.handytools.app.tools.builder.BuilderLimits]).
  *  One place to tune the split — change [FREE] and both the badges and the gate follow. */
 object ToolGate {
-    val FREE: Set<String> = setOf("fileviewer", "codes", "instruments", "cleanup", "myphone", "findphone")
+    val FREE: Set<String> = setOf("fileviewer", "codes", "instruments", "cleanup", "myphone", "findphone",
+        "pdfsign", "vault")   // free on the iPhone too (Tool.freeIDs)
     /** Open to everyone with a monthly allowance the tool counts itself (Invoices: 3 a month), like the iPhone. */
     val METERED: Set<String> = setOf("invoice")
     private val CATALOG: Set<String> by lazy { (TOOLS + SCANSORT_TOOLS + MORE_TOOLS).map { it.route }.toSet() }

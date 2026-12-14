@@ -155,6 +155,26 @@
             </intent-filter>
         </receiver>
 
+        <!-- Vault: "a document expires in 6 months / next month" (inexact, no exact-alarm permission). -->
+        <receiver
+            android:name=".tools.vault.VaultReceiver"
+            android:exported="false" />
+
+        <!-- Mood Diary: the evening question with Good / Bad buttons on it; re-armed after a restart. -->
+        <receiver
+            android:name=".tools.diary.DiaryReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Price Watch: a few times a day, only with a connection and a battery that isn't low (system job scheduler). -->
+        <service
+            android:name=".tools.pricewatch.PriceWatchJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
         <!-- Notices a new photo or screenshot so a tool can offer itself (only armed while a tool asks for it). -->
         <service
             android:name=".tools.builder.PhotoWatchJob"

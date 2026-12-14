@@ -117,7 +117,7 @@ enum AudioNamer {
         if AIEngine.isAvailable,
            let t = try? await AIEngine.run(
                instructions: "You name audio recordings. Reply with only a title of 2 to 6 words saying what the recording is about, like 'Plumber quote for kitchen sink' or 'Team standup about launch'. No quotes, no date.",
-               prompt: String(words.prefix(1500)), timeout: 20) {
+               prompt: String(words.prefix(1500)), timeout: 20, cloud: false) {
             let clean = t.trimmingCharacters(in: CharacterSet(charactersIn: "\"'“”.\n ")).components(separatedBy: "\n").first ?? ""
             if (2...8).contains(clean.split(separator: " ").count) { return clean }
         }

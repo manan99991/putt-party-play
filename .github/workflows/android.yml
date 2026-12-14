@@ -200,7 +200,7 @@ jobs:
     # reach the dev environment anyway. Run it only on an explicit dispatch with shots=yes.
     if: ${{ github.event.inputs.shots == 'yes' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with: { ref: ci-logs, path: logs }
@@ -215,7 +215,7 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           ls -la /dev/kvm || true
       - name: Emulator + screenshots
-        timeout-minutes: 20
+        timeout-minutes: 28
         run: |
           mkdir -p shots
           {
@@ -254,10 +254,15 @@ jobs:
             adb install -r HandyTools.apk
             adb logcat -c
             sleep 3
+            # Pages ported from the iPhone on android-tools-a (14 Dec).
+            TOOLS_A="pdfsign pdfform pdfredact pdfannotate pdfsearchable fitit vault scenes daydiary pricewatch mileage pricelist"
+            # The audio tools ported on android-tools-b (14 Dec), with debug-only loaded / finished / self-test pages. Dark only, to keep the job in time.
+            AUDIO_B="audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest done_audioconvert done_ringtone done_meetingnotes"
             for mode in light dark; do
               if [ $mode = dark ]; then adb shell cmd uimode night yes; else adb shell cmd uimode night no; fi
               sleep 2
-              for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest done_audioconvert done_ringtone done_meetingnotes; do
+              for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A $AUDIO_B; do
+                if [ $mode = light ]; then case " $AUDIO_B " in *" $r "*) continue;; esac; fi
                 adb shell am force-stop com.tenzy.toolkit || true
                 adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route $r || true
                 sleep 6

@@ -239,6 +239,10 @@ struct SettingsView: View {
                         row(icon: "slider.horizontal.3", hex: 0x22C55E, title: L("Permissions"), sub: L("Camera, mic, location, photos")) { showSetup = true }
                         divider
                         BusinessSwitch(inGroup: true)
+                        if AIEngine.cloudOn {
+                            divider
+                            CloudSwitch()
+                        }
                     }
 
                     // 2 — help.
@@ -596,6 +600,30 @@ struct PrivacyView: View {
             }
             if let note { Text(L(note)).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }
         }
+    }
+}
+
+/// Settings › "Use Apple's private cloud": on by default once the build carries Apple's Private Cloud Compute permission.
+/// Off keeps every AI answer on the phone. The privacy policy promises this switch.
+struct CloudSwitch: View {
+    @State private var on = AIEngine.userAllowsCloud
+    var body: some View {
+        Toggle(isOn: $on) {
+            HStack(spacing: 12) {
+                Image(systemName: "icloud.fill").font(.system(size: 16, weight: .bold)).foregroundStyle(.white)
+                    .frame(width: 34, height: 34)
+                    .background(Color(hex: 0x4C6BFF), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(L("Use Apple's private cloud")).font(.system(size: 16, weight: .medium)).foregroundStyle(HandyColor.textPrimary).lineLimit(1).minimumScaleFactor(0.85)
+                    Text(L("Smarter answers; Apple keeps nothing")).font(.system(size: 12)).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
+                }
+            }
+        }
+        .tint(HandyColor.accent)
+        .padding(.horizontal, 14).frame(minHeight: 52)
+        .onChange(of: on) { _, v in AIEngine.userAllowsCloud = v }
+        .accessibilityIdentifier("settings-cloud")
     }
 }
 

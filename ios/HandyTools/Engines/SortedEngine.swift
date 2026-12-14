@@ -81,7 +81,7 @@ enum SortedEngine {
     static func aiParse(_ text: String) async -> Parsed? {
         guard AIEngine.isAvailable else { return nil }
         let instructions = "You read a scanned everyday document (a bill, appointment card, form, or notice) and summarise it for a busy person. Reply with EXACTLY these five lines and nothing else:\nKIND: <Bill|Appointment|Form|Notice|Receipt|Document>\nTITLE: <short name, max 6 words>\nAMOUNT: <the money owed with its symbol, or none>\nDUE: <the single most important date as YYYY-MM-DD, or none>\nSUMMARY: <one or two plain sentences: what it is and what to do>"
-        guard let raw = try? await AIEngine.run(instructions: instructions, prompt: String(text.prefix(2500))) else { return nil }
+        guard let raw = try? await AIEngine.run(instructions: instructions, prompt: String(text.prefix(2500)), cloud: false) else { return nil }
         var p = basicParse(text)   // start from the reliable extraction, let the model refine
         for line in raw.components(separatedBy: .newlines) {
             let parts = line.split(separator: ":", maxSplits: 1).map { $0.trimmingCharacters(in: .whitespaces) }

@@ -296,6 +296,19 @@ class MainActivity : ComponentActivity() {
                     composable("pdfconvert") { com.handytools.app.tools.pdf.PdfConvertScreen() }
                     composable("pdfprotect") { com.handytools.app.tools.pdf.PdfProtectScreen() }
                     composable("zipmaker") { com.handytools.app.tools.zip.ZipScreen() }
+                    // 14 Dec, the iPhone's tools ported (android-tools-a): PDF
+                    composable("pdfsign") { com.handytools.app.tools.pdf.PdfSignScreen() }
+                    composable("pdfform") { com.handytools.app.tools.pdf.PdfFormScreen() }
+                    composable("pdfredact") { com.handytools.app.tools.pdf.PdfRedactScreen() }
+                    composable("pdfannotate") { com.handytools.app.tools.pdf.PdfAnnotateScreen() }
+                    composable("pdfsearchable") { com.handytools.app.tools.pdf.PdfSearchableScreen() }
+                    composable("fitit") { com.handytools.app.tools.fitit.FitItScreen() }
+                    composable("vault") { com.handytools.app.tools.vault.VaultScreen() }
+                    composable("scenes") { com.handytools.app.tools.scenes.ScenesScreen() }
+                    composable("daydiary") { com.handytools.app.tools.diary.DayDiaryScreen() }
+                    composable("pricewatch") { com.handytools.app.tools.pricewatch.PriceWatchScreen() }
+                    composable("mileage") { com.handytools.app.tools.business.MileageScreen() }
+                    composable("pricelist") { com.handytools.app.tools.business.PriceListScreen() }
                     composable("brief") { com.handytools.app.tools.brief.MorningSummaryScreen(onOpen = openTool) }
                     composable("translate") { com.handytools.app.tools.power.TranslateToolScreen() }
                     composable("sorted") { SortedScreen() }
@@ -325,7 +338,7 @@ class MainActivity : ComponentActivity() {
                     }
                     // New catalog tools not yet ported to Android show a placeholder (never shipped
                     // to Play until real). Existing routes above keep their real screens.
-                    val ported = setOf("scansort", "more", "quick", "clipboard", "ocr", "shortcut", "alarm", "scratchpad", "flash", "timer", "measure", "wallet", "imgconvert", "audiotext", "pdftools", "translate", "exif", "scan", "vidcompress", "qr", "magnifier", "bgremove", "sorted", "memory", "lens", "contacts", "spaceclean", "shrink", "storage", "myphone", "texttools", "thinking", "shield", "scancsv", "invoice", "voicerec", "idphoto", "redact", "receipts", "gifmaker", "animate", "post", "beatreel", "trailer", "funny", "videofx", "sendany", "parked", "findphone", "details", "terms", "accident", "fixit", "inventory", "parksign", "subfinder", "billsplit", "collage", "meme", "faceemoji", "comicstrip", "netscout", "network", "identify", "gpsdash", "rest", "pricecheck", "stitch", "colorvision", "procam", "signfill", "hearing", "heartrate", "audiocut", "capture", "documents", "media", "cleanup", "voice", "instruments", "flashlight", "safety", "share", "fileviewer", "docs", "converter", "codes", "scrubber",
+                    val ported = setOf("pdfsign", "pdfform", "pdfredact", "pdfannotate", "pdfsearchable", "fitit", "vault", "scenes", "daydiary", "pricewatch", "mileage", "pricelist", "scansort", "more", "quick", "clipboard", "ocr", "shortcut", "alarm", "scratchpad", "flash", "timer", "measure", "wallet", "imgconvert", "audiotext", "pdftools", "translate", "exif", "scan", "vidcompress", "qr", "magnifier", "bgremove", "sorted", "memory", "lens", "contacts", "spaceclean", "shrink", "storage", "myphone", "texttools", "thinking", "shield", "scancsv", "invoice", "voicerec", "idphoto", "redact", "receipts", "gifmaker", "animate", "post", "beatreel", "trailer", "funny", "videofx", "sendany", "parked", "findphone", "details", "terms", "accident", "fixit", "inventory", "parksign", "subfinder", "billsplit", "collage", "meme", "faceemoji", "comicstrip", "netscout", "network", "identify", "gpsdash", "rest", "pricecheck", "stitch", "colorvision", "procam", "signfill", "hearing", "heartrate", "audiocut", "capture", "documents", "media", "cleanup", "voice", "instruments", "flashlight", "safety", "share", "fileviewer", "docs", "converter", "codes", "scrubber",
                         "audioconvert", "audiocompress", "audiostudio", "speechnotes", "ringtone", "audioedit", "audiomix",
                         "audioclean", "audiotags", "soundboard", "meetingnotes")
                     TOOLS.map { it.route }.filter { it !in ported }.distinct().forEach { r ->
