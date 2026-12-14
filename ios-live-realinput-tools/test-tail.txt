@@ -1,40 +1,40 @@
-    "param_diag_memoryGraphOnResourceException" = 0;
-    "param_diag_queueDebugging_enable" = 0;
-    "param_diag_runtimeProfile_generate" = 0;
-    "param_diag_sanitizer_asan_enable" = 0;
-    "param_diag_sanitizer_mtasan_enable" = 0;
-    "param_diag_sanitizer_tsan_enable" = 0;
-    "param_diag_sanitizer_tsan_stopOnIssue" = 0;
-    "param_diag_sanitizer_ubsan_enable" = 0;
-    "param_diag_sanitizer_ubsan_stopOnIssue" = 0;
-    "param_diag_showNonLocalizedStrings" = 0;
-    "param_diag_viewDebugging_enabled" = 0;
-    "param_diag_viewDebugging_insertDylibOnLaunch" = 0;
-    "param_install_style" = 2;
-    "param_launcher_UID" = 2;
-    "param_launcher_allowDeviceSensorReplayData" = 0;
-    "param_launcher_kind" = 0;
-    "param_launcher_style" = 0;
-    "param_launcher_substyle" = 0;
-    "param_runnable_appExtensionHostRunMode" = 0;
-    "param_testing_launchedForTesting" = 1;
-    "param_testing_suppressSimulatorApp" = 1;
-    "param_testing_usingCLI" = 0;
-    "sdk_canonicalName" = "iphonesimulator27.2";
-    "sdk_osVersion" = "27.2";
-    "sdk_platformID" = 7;
-    "sdk_variant" = iphonesimulator;
-    "sdk_version_monotonic" = 24001118008000000;
-}
-XCTExpectFailure: matcher accepted UI Automation Failure: Failed to get launch progress for <XCUIApplicationImpl: 0x10a5cb780 com.tenzy.toolkit at /Users/runner/work/putt-party-play/putt-party-play/ios/DD/Build/Products/Debug-iphonesimulator/HandyTools.app>: Simulator device failed to launch com.tenzy.toolkit. The system shell (SpringBoard:3809) probably crashed. (Underlying Error: The request to terminate "com.tenzy.toolkit" failed. The system shell (SpringBoard:3809) probably crashed.)
-Expected failure in -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen]: Failed to get launch progress for <XCUIApplicationImpl: 0x10a5cb780 com.tenzy.toolkit at /Users/runner/work/putt-party-play/putt-party-play/ios/DD/Build/Products/Debug-iphonesimulator/HandyTools.app>: Simulator device failed to launch com.tenzy.toolkit. The system shell (SpringBoard:3809) probably crashed. (Underlying Error: The request to terminate "com.tenzy.toolkit" failed. The system shell (SpringBoard:3809) probably crashed.)Reason: (the simulator was slow to stop the previous app)
-    t =   557.28s Tear Down
-    t =   558.73s         Checking for reports corresponding to termination of 10 app(s).
-<unknown>:0: error: -[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen] : Critical process SpringBoard crashed in __47-[SBChronoApplicationProcessStateObserver init]_block_invoke
-Test Case '-[HandyToolsUITests.ToolRealInputTests testEveryToolWithItsSampleKeepsTheAppOpen]' failed (560.914 seconds).
-Test Suite 'ToolRealInputTests' failed at 2026-12-14 07:25:44.404.
-	 Executed 1 test, with 19 failures (0 unexpected) in 560.914 (560.963) seconds
-Test Suite 'HandyToolsUITests.xctest' failed at 2026-12-14 07:25:44.412.
-	 Executed 1 test, with 19 failures (0 unexpected) in 560.914 (560.971) seconds
-Test Suite 'Selected tests' failed at 2026-12-14 07:25:44.412.
-	 Executed 1 test, with 19 failures (0 unexpected) in 560.914 (560.972) seconds
+    t =   229.27s Open com.tenzy.toolkit
+    t =   229.27s     Launch com.tenzy.toolkit
+2026-12-14 11:03:23.181 xcodebuild[2654:13584] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 11:03:23.182 xcodebuild[2654:13584] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   234.13s         Setting up automation session
+    t =   244.95s         Wait for com.tenzy.toolkit to idle
+    t =   249.96s Wait for com.tenzy.toolkit to become Running Foreground
+    t =   252.97s Requesting snapshot of accessibility hierarchy for app with pid 9279
+    t =   254.54s Requesting snapshot of accessibility hierarchy for app with pid 9279
+    t =   257.79s Requesting snapshot of accessibility hierarchy for app with pid 9279
+    t =   258.54s Requesting snapshot of accessibility hierarchy for app with pid 9279
+    t =   261.66s Requesting snapshot of accessibility hierarchy for app with pid 9279
+    t =   271.69s Requesting snapshot of accessibility hierarchy for app with pid 9279
+    t =   277.09s Requesting snapshot of accessibility hierarchy for app with pid 9279
+    t =   295.94s Requesting snapshot of accessibility hierarchy for app with pid 9279
+    t =   300.72s Requesting snapshot of accessibility hierarchy for app with pid 9279
+    t =   317.03s Requesting snapshot of accessibility hierarchy for app with pid 9279
+    t =   320.78s Requesting snapshot of accessibility hierarchy for app with pid 9279
+    t =   331.07s Requesting snapshot of accessibility hierarchy for app with pid 9279
+    t =   331.43s Swipe up Target Application 'com.tenzy.toolkit'
+    t =   331.43s     Wait for com.tenzy.toolkit to idle
+    t =   331.64s     Find the Target Application 'com.tenzy.toolkit'
+    t =   332.22s     Check for interrupting elements affecting "Tenzy" Application
+    t =   333.70s     Synthesize event
+    t =   335.29s     Wait for com.tenzy.toolkit to idle
+    t =   336.06s Swipe up Target Application 'com.tenzy.toolkit'
+    t =   336.06s     Wait for com.tenzy.toolkit to idle
+    t =   336.42s     Find the Target Application 'com.tenzy.toolkit'
+    t =   336.62s     Check for interrupting elements affecting "Tenzy" Application
+    t =   337.17s     Synthesize event
+    t =   382.62s     Wait for com.tenzy.toolkit to idle
+    t =   382.64s Requesting snapshot of accessibility hierarchy for app with pid 9279
+    t =   383.25s Requesting snapshot of accessibility hierarchy for app with pid 9279
+TOOLINPUT fitit: ok 154s
+    t =   383.37s Terminate com.tenzy.toolkit:9279
+    t =   410.50s Open com.tenzy.toolkit
+    t =   410.50s     Launch com.tenzy.toolkit
+2026-12-14 11:06:26.779 xcodebuild[2654:13584] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 11:06:26.942 xcodebuild[2654:13584] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   439.44s         Setting up automation session
