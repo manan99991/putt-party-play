@@ -948,7 +948,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
                                 com.handytools.app.tools.animate.AnimatePlan.Style.FLIPBOOK), File(ctx.cacheDir, "animate")) { p -> RunProgress.set(p) }
                         }
                     } finally { RunProgress.end() }
-                    if (made != null) { result = Payload.Clip(Uri.fromFile(made)); keep(Payload.Clip(Uri.fromFile(made))) }
+                    if (made != null) { result = Payload.Clip(Uri.fromFile(made)); keep(Payload.Clip(Uri.fromFile(made))); joined = small; look = "flipbook" }
                     else message = "The flipbook couldn't be made on this phone. Try fewer photos."
                 } else message = "A flipbook needs at least two photos."
                 busy = false; progress = ""
@@ -1227,7 +1227,34 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
             } else {
                 val f = r.uri.path?.let { File(it) }
                 // Watch it before it leaves the app.
-                f?.takeIf { it.exists() }?.let { com.handytools.app.tools.studio.ResultPlayer(it, "builder-video") }
+                f?.takeIf { it.exists() }?.let { file -> androidx.compose.runtime.key(file.path) { com.handytools.app.tools.studio.ResultPlayer(file, "builder-video") } }
+                if (chain.flipbook && joined.size > 1) {
+                    // The same photos in any other animation (the iPhone's flipbook finish): a kind first, then its looks.
+                    Text(com.handytools.app.I18n.t("Try another animation"), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+                    var group by remember { mutableStateOf<com.handytools.app.tools.animate.AnimatePlan.Group?>(null) }
+                    ChoiceChips(com.handytools.app.tools.animate.AnimatePlan.Group.values().map { it.name to it.title }, group?.name ?: "") { id ->
+                        group = com.handytools.app.tools.animate.AnimatePlan.Group.values().firstOrNull { it.name == id }
+                    }
+                    group?.let { g ->
+                        ChoiceChips(com.handytools.app.tools.animate.AnimatePlan.Style.values().filter { it.group == g }.map { it.id to it.title }, look) { id ->
+                            if (restyling || id == look) return@ChoiceChips
+                            val st = com.handytools.app.tools.animate.AnimatePlan.Style.of(id) ?: return@ChoiceChips
+                            restyling = true
+                            scope.launch {
+                                RunProgress.begin()
+                                val made = try {
+                                    withContext(Dispatchers.Default) {
+                                        com.handytools.app.tools.animate.AnimateRender.render(joined, com.handytools.app.tools.animate.AnimatePlan.settingsFor(joined.map { it.width to it.height }, st),
+                                            File(ctx.cacheDir, "animate")) { p -> RunProgress.set(p) }
+                                    }
+                                } finally { RunProgress.end() }
+                                if (made != null) { result = Payload.Clip(Uri.fromFile(made)); look = id } else message = "That animation couldn't be made from these photos."
+                                restyling = false
+                            }
+                        }
+                    }
+                    if (restyling) RunProgressLine("Making that look…", System.currentTimeMillis())
+                }
                 Text(com.handytools.app.I18n.t("Your video is ready") + (f?.takeIf { it.exists() }?.let { " · ${MediaEngine.human(it.length())}" } ?: ""), style = MaterialTheme.typography.titleSmall)
                 HPrimaryButton("Save or share") { if (f != null && f.exists()) Share.file(ctx, f, "video/mp4") else message = "The video couldn't be found to share. Run the tool again." }
             }

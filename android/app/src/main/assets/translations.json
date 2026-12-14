@@ -49018,5 +49018,25 @@
   "ja": "画像を共有",
   "pt": "Partilhar imagem",
   "zh": "分享图片"
+ },
+ "Try another animation": {
+  "de": "Andere Animation ausprobieren",
+  "es": "Probar otra animación",
+  "fr": "Essayer une autre animation",
+  "hi": "कोई और एनिमेशन आज़माएँ",
+  "it": "Prova un'altra animazione",
+  "ja": "別のアニメーションを試す",
+  "pt": "Experimentar outra animação",
+  "zh": "试试其他动画"
+ },
+ "That animation couldn't be made from these photos.": {
+  "de": "Diese Animation ließ sich aus diesen Fotos nicht machen.",
+  "es": "No se pudo hacer esa animación con estas fotos.",
+  "fr": "Cette animation n'a pas pu être faite avec ces photos.",
+  "hi": "इन फ़ोटो से वह एनिमेशन नहीं बन सका।",
+  "it": "Non è stato possibile creare quell'animazione da queste foto.",
+  "ja": "これらの写真ではそのアニメーションを作れませんでした。",
+  "pt": "Não foi possível fazer essa animação com estas fotos.",
+  "zh": "无法用这些照片制作该动画。"
  }
 }
