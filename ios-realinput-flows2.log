@@ -49,9 +49,8 @@ REALINPUT rewrite-clear: result (run-result)
 REALINPUT signature-contact: result (run-result)
 REALINPUT photo-words: result (run-result)
 REALINPUT photo-listen: result (run-result)
-Test Case '-[HandyToolsUITests.RealInputTests testSecondHalfOfFlowsRunOnRealFiles]' passed (1500.547 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 1500.547 (1500.576) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 1500.547 (1500.581) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 1500.547 (1500.583) seconds
+Test Case '-[HandyToolsUITests.RealInputTests testSecondHalfOfFlowsRunOnRealFiles]' passed (1862.020 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 1862.020 (1862.040) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 1862.020 (1862.053) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 1862.020 (1862.056) seconds
 ** TEST EXECUTE SUCCEEDED **
-SLOW| main thread busy at 07:16:18 (sample 6): 100% busy in: closure #1 in closure #1 in closure #1 in FitSteps.body.getter | protocol witness for static View._makeViewList(view:inputs:) in conformance ChainRunView | protocol witness for static View._makeViewList(view:inputs:) in conformance ToolDestination | associated type witness table accessor for View.Body : View in ChainRunView
