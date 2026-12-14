@@ -1,40 +1,40 @@
-    t =   136.97s             Wait for com.tenzy.toolkit to idle
-    t =   141.21s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =   142.22s     Requesting snapshot of accessibility hierarchy for app with pid 11473
-    t =   143.61s     Requesting snapshot of accessibility hierarchy for app with pid 11473
-    t =   143.68s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =   143.69s         Wait for com.tenzy.toolkit to idle
-    t =   143.69s         Find the Target Application 'com.tenzy.toolkit'
-    t =   143.73s         Check for interrupting elements affecting "Tenzy" Application
-    t =   144.06s         Synthesize event
-    t =   144.50s         Wait for com.tenzy.toolkit to idle
-    t =   144.56s     Requesting snapshot of accessibility hierarchy for app with pid 11473
-    t =   144.95s     Requesting snapshot of accessibility hierarchy for app with pid 11473
-    t =   145.00s     Terminate com.tenzy.toolkit:11473
-    t =   146.01s SMOKE audioclean
-SMOKE| audioclean opening at 2026-12-14 00:20:35 +0000
-    t =   146.01s     Open com.tenzy.toolkit
-    t =   146.01s         Launch com.tenzy.toolkit
-2026-12-14 00:20:35.079 xcodebuild[6673:25791] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-14 00:20:35.079 xcodebuild[6673:25791] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   147.08s             Setting up automation session
-    t =   157.65s             Wait for com.tenzy.toolkit to idle
-    t =   161.55s     Wait for com.tenzy.toolkit to become Running Foreground
-    t =   162.56s     Requesting snapshot of accessibility hierarchy for app with pid 11910
-    t =   163.83s     Requesting snapshot of accessibility hierarchy for app with pid 11910
-    t =   163.92s     Swipe up Target Application 'com.tenzy.toolkit'
-    t =   163.92s         Wait for com.tenzy.toolkit to idle
-    t =   163.92s         Find the Target Application 'com.tenzy.toolkit'
-    t =   164.00s         Check for interrupting elements affecting "Tenzy" Application
-    t =   164.18s         Synthesize event
-    t =   164.65s         Wait for com.tenzy.toolkit to idle
-    t =   164.90s     Requesting snapshot of accessibility hierarchy for app with pid 11910
-    t =   165.20s     Requesting snapshot of accessibility hierarchy for app with pid 11910
-    t =   165.30s     Terminate com.tenzy.toolkit:11910
-    t =   166.32s SMOKE meetingnotes
-SMOKE| meetingnotes opening at 2026-12-14 00:20:55 +0000
-    t =   166.32s     Open com.tenzy.toolkit
-    t =   166.32s         Launch com.tenzy.toolkit
-2026-12-14 00:20:55.585 xcodebuild[6673:25791] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-14 00:20:55.585 xcodebuild[6673:25791] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =   167.87s             Setting up automation session
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile MemoryEngine.swift
+
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/MemoryView.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile MemoryView.swift
+
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/MenuAI.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile MenuAI.swift
+
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/MenuReader.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile MenuReader.swift
+
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/MenuView.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile MenuView.swift
+
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/MicCheck.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile MicCheck.swift
+
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/MileageView.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile MileageView.swift
+
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/MobiHuff.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile MobiHuff.swift
+
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Motion.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile Motion.swift
+
+SwiftCompile normal arm64 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/MusicPicker.swift (in target 'HandyTools' from project 'HandyTools')
+    cd /Users/runner/work/putt-party-play/putt-party-play/ios
+    builtin-SwiftPerFileCompile MusicPicker.swift
+
+SwiftCompile normal arm64 Compiling\ AIEngine.swift,\ AccidentKit.swift,\ AccidentKitView.swift,\ ActOutputs.swift,\ Ads.swift,\ Animate.swift,\ Animate3D.swift,\ AnimateFinish.swift,\ AnimateView.swift,\ AnswerCheckView.swift,\ App.swift,\ AppBin.swift,\ AudioClean.swift,\ AudioCleanView.swift,\ AudioCompressView.swift,\ AudioConvert.swift,\ AudioConvertView.swift,\ AudioEdit.swift,\ AudioEditView.swift,\ AudioIntake.swift,\ AudioLab.swift,\ AudioLabView.swift,\ AudioMix.swift,\ AudioMixView.swift,\ AudioNamer.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/AIEngine.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AccidentKit.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AccidentKitView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/ActOutputs.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Ads/Ads.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Animate.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/Animate3D.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AnimateFinish.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AnimateView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AnswerCheckView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/App.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AppBin.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioClean.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioCleanView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioCompressView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioConvert.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioConvertView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioEdit.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioEditView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioIntake.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioLab.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioLabView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioMix.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Tools/AudioMixView.swift /Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/AudioNamer.swift (in target 'HandyTools' from project 'HandyTools')
