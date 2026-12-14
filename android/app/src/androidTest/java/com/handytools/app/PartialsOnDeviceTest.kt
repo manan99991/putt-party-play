@@ -372,7 +372,9 @@ class PartialsOnDeviceTest {
         // An event flyer: title, date and place for the calendar.
         rule.runOnIdle { S.text = "Summer Concert\nJoin us Saturday 12/20/2026 at 7 pm\nLincoln Park" }
         rule.waitForIdle()
-        rule.onNodeWithContentDescription("Event").performScrollTo().performClick()
+        // The flyer is read as an event on its own (the chip shows it picked); tap it only if it isn't.
+        if (rule.onAllNodesWithContentDescription("Event, selected").fetchSemanticsNodes().isEmpty())
+            rule.onNodeWithContentDescription("Event").performScrollTo().performClick()
         val e = com.handytools.app.tools.power.CaptureClassifier.asEvent(S.text)
         assertEquals("Summer Concert", e.event); assertTrue(e.startMs != null); assertEquals("Lincoln Park", e.venue)
         rule.onNodeWithTag("datagrab-calendar").assertExists()
