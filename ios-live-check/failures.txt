@@ -1,1 +1,2 @@
-passed: 0
+passed: 1090
+Test Case '-[HandyToolsTes2026-12-14 04:46:47.048383+0000 HandyTools[21940:112196] [UAFAssetProvider] Sandbox extension request for asset set: com.apple.linguisticdata failed with error: Error Domain=SUCoreError Code=8113 "[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x109b2cfa0> connection from pid 21940 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request" UserInfo={NSLocalizedDescription=[kSUCoreErrorNotSupported] [SendServerMessage](<NSXPCConnection: 0x109b2cfa0> connection from pid 21940 on mach service named com.apple.mobileasset.autoasset) client is not entitled for specific message request}
