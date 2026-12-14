@@ -1,40 +1,40 @@
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ContactPlans.swift:38:48: warning: 'MKPlacemark' was deprecated in iOS 26.0: Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems [#DeprecatedDeclaration]
-36 |         let req = MKDirections.Request()
-37 |         req.source = MKMapItem(placemark: MKPlacemark(coordinate: here.coordinate))
-38 |         req.destination = MKMapItem(placemark: MKPlacemark(coordinate: dest.coordinate))
-   |                                                `- warning: 'MKPlacemark' was deprecated in iOS 26.0: Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems [#DeprecatedDeclaration]
-39 |         req.transportType = .automobile
-40 |         guard let eta = try? await MKDirections(request: req).calculateETA() else { return nil }
-
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ContactsBackup.swift:140:13: warning: capture of 'center' with non-Sendable type 'UNUserNotificationCenter' in a '@Sendable' closure [#SendableClosureCaptures]
-138 |         center.requestAuthorization(options: [.alert, .sound]) { granted, _ in
-139 |             guard granted else { return }
-140 |             center.removePendingNotificationRequests(withIdentifiers: ["contacts-backup"])
-    |             `- warning: capture of 'center' with non-Sendable type 'UNUserNotificationCenter' in a '@Sendable' closure [#SendableClosureCaptures]
-141 |             let c = UNMutableNotificationContent()
-142 |             c.title = "Back up your contacts"; c.userInfo = ["open": "contacts"]
-
-/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/UserNotifications.framework/Headers/UNUserNotificationCenter.h:39:12: note: class 'UNUserNotificationCenter' does not conform to the 'Sendable' protocol
- 37 | 
- 38 | API_AVAILABLE(macos(10.14), ios(10.0), watchos(3.0), tvos(10.0))
- 39 | @interface UNUserNotificationCenter : NSObject
-    |            `- note: class 'UNUserNotificationCenter' does not conform to the 'Sendable' protocol
- 40 | 
- 41 | // The delegate can only be set from an application
-
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ContactsBackup.swift:3:1: warning: add '@preconcurrency' to suppress 'Sendable'-related warnings from module 'UserNotifications' [#AddPreconcurrencyImport]
-  1 | import Foundation
-  2 | import SwiftUI
-  3 | import UserNotifications
-    | `- warning: add '@preconcurrency' to suppress 'Sendable'-related warnings from module 'UserNotifications' [#AddPreconcurrencyImport]
-  4 | 
-  5 | /// How often contacts are backed up automatically.
-
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ContactsEngine.swift:72:47: warning: left side of nil coalescing operator '??' has non-optional type 'String', so the right side is never used
- 70 |             let name = CNContactFormatter.string(from: c, style: .fullName) ?? c.organizationName
- 71 |             recs.append(ContactRec(id: c.identifier,
- 72 |                                    name: name ?? "",
-    |                                               `- warning: left side of nil coalescing operator '??' has non-optional type 'String', so the right side is never used
- 73 |                                    numbers: c.phoneNumbers.map { $0.value.stringValue },
- 74 |                                    emails: c.emailAddresses.map { $0.value as String }))
-
+RENDER|crossfade|10.1 s of video in 25.2 s
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (39.348 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
+2026-12-14 18:49:14.428540+0000 HandyTools[37877:102390] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 18:49:14.432790+0000 HandyTools[37877:102390] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|dust|11.2 s of video in 27.7 s
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' passed (36.767 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' started.
+2026-12-14 18:49:46.092970+0000 HandyTools[37877:102385] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 18:49:46.101839+0000 HandyTools[37877:102385] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|glitch|8.9 s of video in 19.7 s
+Test Case '-[HandyToolsTests.Animate3DTests testGlitchTearsIntoSlices]' passed (23.814 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' started.
+2026-12-14 18:50:10.766296+0000 HandyTools[37877:102390] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 18:50:10.776040+0000 HandyTools[37877:102390] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|heart|10.6 s of video in 18.2 s
+Test Case '-[HandyToolsTests.Animate3DTests testHeartOpensWithAGlowingRim]' passed (22.897 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' started.
+2026-12-14 18:50:32.845465+0000 HandyTools[37877:102390] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 18:50:32.851878+0000 HandyTools[37877:102390] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|iris|10.1 s of video in 20.1 s
+Test Case '-[HandyToolsTests.Animate3DTests testIrisOpensWithAGlowingRim]' passed (24.069 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' started.
+2026-12-14 18:51:03.036607+0000 HandyTools[37877:102390] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 18:51:03.039429+0000 HandyTools[37877:102390] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|kenBurns|10.1 s of video in 16.4 s
+Test Case '-[HandyToolsTests.Animate3DTests testKenBurnsIsA3DPhoto]' passed (26.561 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' started.
+2026-12-14 18:51:32.053963+0000 HandyTools[37877:120396] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 18:51:32.058251+0000 HandyTools[37877:120396] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|lightLeak|11.2 s of video in 19.8 s
+Test Case '-[HandyToolsTests.Animate3DTests testLightLeakBurnsAcross]' passed (32.275 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' started.
+2026-12-14 18:51:55.975953+0000 HandyTools[37877:123458] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 18:51:55.981017+0000 HandyTools[37877:123458] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|pixelate|10.1 s of video in 23.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testPixelateIsAWallOfTurningTiles]' passed (27.776 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testRippleIsRealWater]' started.
+2026-12-14 18:52:22.717270+0000 HandyTools[37877:120397] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 18:52:22.721204+0000 HandyTools[37877:120397] [] (Fig) signalled err=-12900 at <>:2705
