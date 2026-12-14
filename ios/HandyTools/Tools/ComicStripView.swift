@@ -98,7 +98,7 @@ struct ComicStripView: View {
                 Button { openSheet(next) } label: {
                     Label(panels.count > 1 ? String(format: L("Draw panel %d of %d as a cartoon"), next + 1, panels.count) : L("Draw the cartoon"),
                           systemImage: "wand.and.stars").frame(maxWidth: .infinity)
-                }.primaryButton().accessibilityIdentifier("comic-draw-apple")
+                }.secondaryButton().accessibilityIdentifier("comic-draw-apple")   // one lime on the page: Make comic
                 Text(L("Apple draws each cartoon in its own window — tap Create there, then Done. Until then the panel shows the comic ink look."))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)
             }
