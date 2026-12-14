@@ -25,6 +25,8 @@ import com.handytools.app.tools.power.RestAudio
 import com.handytools.app.tools.power.RestToolScreen
 import com.handytools.app.tools.power.Wav
 import com.handytools.app.ui.HandyTheme
+import com.handytools.app.tools.power.ProSense
+import com.handytools.app.tools.power.ProShots
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -520,33 +522,30 @@ class PartialsOnDeviceTest {
     }
 
     @Test fun proCameraLooksGuidedShotsAndReport() {
-        val P = com.handytools.app.tools.power.ProShots
-        val Look = com.handytools.app.tools.power.ProSense.Look
-        val Scene = com.handytools.app.tools.power.ProSense.Scene
         // A made-up dull photo: a soft orange square on grey.
         val src = android.graphics.Bitmap.createBitmap(400, 300, android.graphics.Bitmap.Config.ARGB_8888).apply {
             eraseColor(android.graphics.Color.rgb(90, 90, 90))
             android.graphics.Canvas(this).drawRect(150f, 100f, 250f, 200f, android.graphics.Paint().apply { color = android.graphics.Color.rgb(170, 140, 110) })
         }
-        val mono = P.apply(src, Look.MONO, Scene.EVERYDAY)
+        val mono = ProShots.apply(src, ProSense.Look.MONO, ProSense.Scene.EVERYDAY)
         val m = mono.getPixel(200, 150)
         assertTrue("black & white", android.graphics.Color.red(m) == android.graphics.Color.green(m) && android.graphics.Color.green(m) == android.graphics.Color.blue(m))
-        val pro = P.apply(src, Look.PRO, Scene.EVERYDAY, tiltAtShot = 3.0)
+        val pro = ProShots.apply(src, ProSense.Look.PRO, ProSense.Scene.EVERYDAY, tiltAtShot = 3.0)
         val bg = android.graphics.Color.red(pro.getPixel(20, 20)); val fg = android.graphics.Color.red(pro.getPixel(200, 150))
         assertTrue("Pro stretches the tones ($bg / $fg)", fg - bg > 40 * 2)
         assertEquals("the levelled photo has no empty corners", 255, android.graphics.Color.alpha(pro.getPixel(0, 0)))
-        val warm = P.apply(src, Look.WARM, Scene.EVERYDAY).getPixel(20, 20)
+        val warm = ProShots.apply(src, ProSense.Look.WARM, ProSense.Scene.EVERYDAY).getPixel(20, 20)
         assertTrue("warm is warmer", android.graphics.Color.red(warm) > android.graphics.Color.blue(warm))
 
         // The guided-shots report: a cover, then two stamped photos a page.
         val job = com.handytools.app.tools.power.ShotGuide.jobs.first { it.id == "parcel" }
-        val files = (0 until 3).map { i -> File(ctx.cacheDir, "parcel$i.jpg").also { P.jpeg(src, it) } }
-        val taken = files.mapIndexed { i, f -> P.Taken(job.shots[i].name, f, System.currentTimeMillis()) }
-        val out = P.report(job, taken, "Test Street", System.currentTimeMillis(), File(ctx.cacheDir, "parcel.pdf"))
+        val files = (0 until 3).map { i -> File(ctx.cacheDir, "parcel$i.jpg").also { ProShots.jpeg(src, it) } }
+        val taken = files.mapIndexed { i, f -> ProShots.Taken(job.shots[i].name, f, System.currentTimeMillis()) }
+        val out = ProShots.report(job, taken, "Test Street", System.currentTimeMillis(), File(ctx.cacheDir, "parcel.pdf"))
         android.graphics.pdf.PdfRenderer(android.os.ParcelFileDescriptor.open(out, android.os.ParcelFileDescriptor.MODE_READ_ONLY)).use { r ->
             assertEquals(3, r.pageCount)
         }
-        val stamped = P.stamp(src, "Box as delivered  ·  today")
+        val stamped = ProShots.stamp(src, "Box as delivered  ·  today")
         assertTrue(stamped.height > src.height)
         assertEquals(android.graphics.Color.rgb(20, 20, 20), stamped.getPixel(2, stamped.height - 2))
 
