@@ -1,40 +1,40 @@
-RENDER|cardFlip|10.6 s of video in 11.0 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCardFlipIsARealCardTurningOver]' passed (12.594 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' started.
-2026-12-14 05:05:54.487978+0000 HandyTools[6760:34605] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 05:05:54.490083+0000 HandyTools[6760:34605] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|carousel|15.5 s of video in 23.8 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCarouselIsARealRingOfPhotos]' passed (26.646 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' started.
-2026-12-14 05:06:20.396610+0000 HandyTools[6760:34606] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 05:06:20.397426+0000 HandyTools[6760:34606] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|cube|16.3 s of video in 20.1 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheCubeIsARealTurning3DBlock]' passed (22.260 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' started.
-2026-12-14 05:06:43.335983+0000 HandyTools[6760:32321] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 05:06:43.337029+0000 HandyTools[6760:32321] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|doors|11.2 s of video in 14.4 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheDoorsReallySwingOpen]' passed (17.201 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' started.
-2026-12-14 05:07:05.775169+0000 HandyTools[6760:34605] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 05:07:05.858174+0000 HandyTools[6760:34605] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|filmStrip|12.0 s of video in 19.5 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheFilmStripIsARealCurvedStrip]' passed (27.508 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFlipbookIsARealStackOfPagesTurning]' started.
-2026-12-14 05:07:29.760958+0000 HandyTools[6760:34606] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 05:07:29.762423+0000 HandyTools[6760:34606] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|flipbook|6.8 s of video in 6.1 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheFlipbookIsARealStackOfPagesTurning]' passed (10.614 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testTheFoldIsARealAccordion]' started.
-2026-12-14 05:07:38.280095+0000 HandyTools[6760:34604] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 05:07:38.281084+0000 HandyTools[6760:34604] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|fold|10.6 s of video in 9.1 s
-Test Case '-[HandyToolsTests.Animate3DTests testTheFoldIsARealAccordion]' passed (11.528 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testThePageTurnIsARealAlbum]' started.
-2026-12-14 05:07:50.214595+0000 HandyTools[6760:45889] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 05:07:50.215566+0000 HandyTools[6760:45889] [] (Fig) signalled err=-12900 at <>:2705
-RENDER|pageTurn|14.2 s of video in 12.0 s
-Test Case '-[HandyToolsTests.Animate3DTests testThePageTurnIsARealAlbum]' passed (14.839 seconds).
-Test Case '-[HandyToolsTests.Animate3DTests testThePolaroidsDropOntoARealTable]' started.
-2026-12-14 05:08:10.924351+0000 HandyTools[6760:32321] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 05:08:10.927935+0000 HandyTools[6760:32321] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 05:18:05.586419+0000 HandyTools[6760:147791] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 05:18:05.836988+0000 HandyTools[6760:143733] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 05:18:08.966644+0000 HandyTools[6760:147791] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 05:18:08.966758+0000 HandyTools[6760:147791] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 05:18:11.236494+0000 HandyTools[6760:143736] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 05:18:11.336326+0000 HandyTools[6760:143736] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 05:18:11.364803+0000 HandyTools[6760:143736] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 05:18:11.596505+0000 HandyTools[6760:147791] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 05:18:11.596764+0000 HandyTools[6760:147791] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 05:18:11.882236+0000 HandyTools[6760:143736] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 05:18:13.982111+0000 HandyTools[6760:147791] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 05:18:13.982217+0000 HandyTools[6760:147791] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 05:18:14.706933+0000 HandyTools[6760:147791] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 05:18:14.707050+0000 HandyTools[6760:147791] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 05:18:15.711041+0000 HandyTools[6760:147791] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 05:18:15.711156+0000 HandyTools[6760:147791] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 05:18:16.354200+0000 HandyTools[6760:147791] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 05:18:16.354660+0000 HandyTools[6760:147791] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 05:18:16.739782+0000 HandyTools[6760:142366] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 05:18:17.054259+0000 HandyTools[6760:143733] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 05:18:17.612346+0000 HandyTools[6760:147791] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 05:18:17.612915+0000 HandyTools[6760:147791] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 05:18:17.867208+0000 HandyTools[6760:143810] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 05:18:18.933428+0000 HandyTools[6760:147791] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 05:18:18.935386+0000 HandyTools[6760:147791] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 05:18:20.014762+0000 HandyTools[6760:147791] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 05:18:20.015619+0000 HandyTools[6760:147791] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 05:18:21.276309+0000 HandyTools[6760:147791] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 05:18:21.288136+0000 HandyTools[6760:147791] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 05:18:22.019251+0000 HandyTools[6760:142280] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 05:18:22.123641+0000 HandyTools[6760:142280] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 05:18:23.755321+0000 HandyTools[6760:143746] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 05:18:29.344506+0000 HandyTools[6760:142366] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 05:18:29.344758+0000 HandyTools[6760:142366] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 05:18:29.346515+0000 HandyTools[6760:142366] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 05:18:29.347828+0000 HandyTools[6760:142366] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 05:18:29.347970+0000 HandyTools[6760:142366] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 05:18:29.348527+0000 HandyTools[6760:142366] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
+2026-12-14 05:18:29.348788+0000 HandyTools[6760:142366] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-14 05:18:29.359202+0000 HandyTools[6760:152682] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
