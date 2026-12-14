@@ -1,6 +1,6 @@
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797268701444.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797268810392.json
 
 FAILURE: Build failed with an exception.
 
@@ -24,5 +24,5 @@ Plugin [id: 'com.google.devtools.ksp', version: '2.0.21-1.0.28', apply: false] w
 > Run with --scan to get full insights.
 > Get more help at https://help.gradle.org.
 
-BUILD FAILED in 31s
+BUILD FAILED in 30s
 == failing tests ==
