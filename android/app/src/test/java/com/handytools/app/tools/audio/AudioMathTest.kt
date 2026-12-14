@@ -161,4 +161,19 @@ class AudioMathTest {
         assertEquals("1:05", AudioMath.clock(65.0)); assertEquals("1:01:01", AudioMath.clock(3661.0))
         assertEquals("a-b-c", AudioMath.safeName("a/b:c")); assertEquals("Audio", AudioMath.safeName("  "))
     }
+
+    @Test fun editShaperFadesAcrossChunksAndRampsJoins() {
+        // 2 s of full-scale stereo at 1 kHz rate, in two pieces of 1 s, fed in 250-frame chunks: the very start and end
+        // are silent, the middle is untouched, and each join dips to zero over the ramp so a cut never clicks.
+        val rate = 1000; val ch = 2
+        val sh = EditShaper(2.0, 0.5, 0.5, 1f, listOf(1.0, 1.0), 0.05)
+        val out = ArrayList<Float>()
+        for (piece in 0..1) repeat(4) { out += sh.shape(FloatArray(250 * ch) { 1f }, 250 * ch, ch, rate, piece, 0.0).toList() }
+        assertEquals(0f, out[0], 1e-6f)
+        assertEquals(1f, out[2 * 700], 1e-3f)
+        assertTrue("the join dips", out[2 * 999] < 0.1f && out[2 * 1000] < 0.1f)
+        assertTrue("fade out at the end", out[out.size - 2] < 0.01f)
+        val boosted = EditShaper(1.0, 0.0, 0.0, 4f).shape(FloatArray(10) { 0.9f }, 10, 1, rate, 0, 0.0)
+        assertTrue("a boost never clips", boosted.all { it <= 1f })
+    }
 }

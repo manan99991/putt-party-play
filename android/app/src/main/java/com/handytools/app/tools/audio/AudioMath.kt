@@ -413,13 +413,15 @@ object AudioMath {
         return if (t.isEmpty()) fallback else t.take(60)
     }
 
-    /** Machine-made names ("AUD-20241203-WA0004", "rec_1733212345", "Tenzy-ab12") say nothing — the namer replaces them. */
+    /** Names a phone or app made up ("Shared-C14AB7", "AUD-20241203-WA0004", "New Recording 12", a UUID) say nothing. */
     fun looksMachineMade(name: String): Boolean {
-        val n = name.substringBeforeLast('.')
-        if (n.isBlank()) return true
-        val digits = n.count { it.isDigit() }
-        if (digits >= 6 && digits * 2 >= n.length) return true
-        return Regex("(?i)^(aud|audio|rec|recording|voice|ptt|vn|tenzy|shared|untitled|new recording|track|sound)[-_ ]?[\\w-]*\\d").containsMatchIn(n)
+        val t = name.substringBeforeLast('.').trim()
+        if (t.isEmpty()) return true
+        val patterns = listOf("^(shared|img|vid|aud|audio|rec|recording|new recording|voice|ptt|track|file|untitled|sound)[-_ ]?[0-9a-f-]*\\s*\\d*$",
+            "^[0-9a-f]{6,}(-[0-9a-f]+)*$", "^[\\d_\\- .]+$", "^tenzy-", "^(in|rec)-\\d+$")
+        if (patterns.any { Regex(it, RegexOption.IGNORE_CASE).containsMatchIn(t) }) return true
+        val digits = t.count { it.isDigit() }
+        return digits >= 6 && digits * 2 >= t.length
     }
 
     /** The first sentence, cut to about six words, filler ("um", "so", "okay") taken off the front. */

@@ -57,7 +57,7 @@ object AudioJobs {
      * Runs [work] off the main thread for [tool]. [work] reports 0…1 through its argument and returns the [Result], or
      * throws [AudioCore.Failure] with a message for the person.
      */
-    fun start(ctx: Context, tool: String, label: String, title: String, work: suspend ((Float) -> Unit, () -> Boolean) -> Result) {
+    fun start(ctx: Context, tool: String, label: String, title: String, route: String = tool, work: suspend ((Float) -> Unit, () -> Boolean) -> Result) {
         val s = state(tool)
         if (s.running) return
         val app = ctx.applicationContext
@@ -76,12 +76,12 @@ object AudioJobs {
             }
             withContext(Dispatchers.Main) {
                 s.running = false
-                outcome.onSuccess { s.result = it; s.progress = 1f; notifyIfAway(app, tool, title, it.headline) }
+                outcome.onSuccess { s.result = it; s.progress = 1f; notifyIfAway(app, route, title, it.headline) }
                 outcome.onFailure { e ->
                     if (e is kotlinx.coroutines.CancellationException) { s.progress = 0f; return@onFailure }
                     s.error = (e as? AudioCore.Failure)?.userMessage ?: AudioCore.CANT_WRITE
                     s.progress = 0f
-                    notifyIfAway(app, tool, title, I18n.t("Didn't finish. Open it to see why."))
+                    notifyIfAway(app, route, title, I18n.t("Didn't finish. Open it to see why."))
                 }
             }
         }
