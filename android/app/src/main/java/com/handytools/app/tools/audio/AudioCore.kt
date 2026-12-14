@@ -275,9 +275,12 @@ object AudioCore {
 
         override fun write(x: FloatArray, n: Int) {
             var off = 0
+            var waits = 0
             while (off < n) {
                 val ix = codec.dequeueInputBuffer(10_000)
-                if (ix < 0) { drain(false); continue }
+                // An encoder that stops taking sound for 10 s is stuck: fail with a message instead of hanging forever.
+                if (ix < 0) { drain(false); if (++waits > 1000) throw AudioCore.Failure(AudioCore.CANT_WRITE); continue }
+                waits = 0
                 val ib = codec.getInputBuffer(ix)!!
                 ib.clear(); ib.order(ByteOrder.LITTLE_ENDIAN)
                 val room = (ib.capacity() / 2 / channels) * channels
@@ -372,7 +375,7 @@ object AudioCore {
             if (!s.finish()) { out.delete(); throw Failure(CANT_WRITE) }
             progress(1f)
             return out
-        } catch (f: Failure) { throw f } catch (e: Exception) { s.abort(); throw Failure(CANT_WRITE) }
+        } catch (f: Failure) { runCatching { s.abort() }; throw f } catch (e: Exception) { s.abort(); throw Failure(CANT_WRITE) }
     }
 
     /** A new, empty file in Tenzy's own audio folder with a readable name. */

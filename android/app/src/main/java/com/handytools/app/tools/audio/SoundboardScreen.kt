@@ -68,7 +68,7 @@ object VoiceRender {
     fun render(ctx: Context, src: Uri, id: String, out: File, cancelled: () -> Boolean, progress: (Float) -> Unit): File {
         val x = AudioCore.monoAt(ctx, AudioCore.Piece(src), RATE, MAX_SECONDS, cancelled) { } ?: throw AudioCore.Failure(AudioCore.NO_AUDIO)
         progress(0.08f)
-        val sink = AudioCore.CodecSink(out, RATE, 1, 96_000)
+        val sink = AudioCore.CodecSink(out, RATE, 1, AudioMath.safeAacRate(96_000, RATE, 1))
         try {
             val chunk = (CHUNK * RATE).toInt(); val ov = (OVERLAP * RATE).toInt()
             var tail: FloatArray? = null     // the end of the last part, to cross-fade into this one
