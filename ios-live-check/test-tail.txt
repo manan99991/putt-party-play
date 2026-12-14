@@ -1,40 +1,40 @@
-2026-12-14 19:02:09.547822+0000 HandyTools[37877:178299] [ANMD] Timed out waiting for model to be loaded.
-2026-12-14 19:02:09.548454+0000 HandyTools[37877:178299] [Context] [PREFLIGHTING] context 0x13d09b060: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
-2026-12-14 19:02:09.557433+0000 HandyTools[37877:170632] [e5rt] E5RT encountered an STL exception. msg = On-device compilation within a VM only supports CPU currently..
-2026-12-14 19:02:09.557726+0000 HandyTools[37877:170632] [Inference] e5rt_e5_compiler_compile failed: (11): OPERATION ERROR
-2026-12-14 19:02:09.557892+0000 HandyTools[37877:170632] [Inference] E5RTNetwork: unable to compile network: /var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.Mzq0aD/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/Quagga.framework/Networks/anmd-model.espresso.net
-2026-12-14 19:02:09.561165+0000 HandyTools[37877:170632] [Context] [PREFLIGHTING] context 0x13d09b060: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-Test Case '-[HandyToolsTests.EngineTests testCaptureFindsCodesInPhotosAndActionsInText]' passed (1.367 seconds).
-Test Case '-[HandyToolsTests.EngineTests testCaregiverFollowUpsSummaryAndSharing]' started.
-Test Case '-[HandyToolsTests.EngineTests testCaregiverFollowUpsSummaryAndSharing]' passed (0.042 seconds).
-Test Case '-[HandyToolsTests.EngineTests testCatalogIsConsistent]' started.
-Test Case '-[HandyToolsTests.EngineTests testCatalogIsConsistent]' passed (0.048 seconds).
-Test Case '-[HandyToolsTests.EngineTests testCelebrateFindsAnyCelebrationAndDecoratesEveryFrame]' started.
-2026-12-14 19:02:12.892899+0000 HandyTools[37877:124846] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 19:02:12.905580+0000 HandyTools[37877:124846] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 19:02:13.074929+0000 HandyTools[37877:170633] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 19:02:13.075164+0000 HandyTools[37877:170633] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 19:02:13.079692+0000 HandyTools[37877:170633] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 19:02:13.107602+0000 HandyTools[37877:170633] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 19:02:13.108388+0000 HandyTools[37877:170633] [] (Fig) signalled err=-12900 at <>:1250
-2026-12-14 19:02:13.111918+0000 HandyTools[37877:170633] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
-2026-12-14 19:02:13.112676+0000 HandyTools[37877:170633] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
-2026-12-14 19:02:13.497115+0000 HandyTools[37877:180427] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
-2026-12-14 19:02:16.581099+0000 HandyTools[37877:170633] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 19:02:16.582027+0000 HandyTools[37877:170633] [] (Fig) signalled err=-12900 at <>:2705
-2026-12-14 19:02:21.631272+0000 HandyTools[37877:170633] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 19:02:21.793063+0000 HandyTools[37877:124846] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 19:02:21.866341+0000 HandyTools[37877:180545] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-2026-12-14 19:02:23.870585+0000 HandyTools[37877:180545] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
-Test Case '-[HandyToolsTests.EngineTests testCelebrateFindsAnyCelebrationAndDecoratesEveryFrame]' passed (19.910 seconds).
-Test Case '-[HandyToolsTests.EngineTests testCollageLayoutsTileTheCanvasExactly]' started.
-Test Case '-[HandyToolsTests.EngineTests testCollageLayoutsTileTheCanvasExactly]' passed (0.056 seconds).
-Test Case '-[HandyToolsTests.EngineTests testColorTypeCheckPairsFoolOnlyTheirOwnEye]' started.
-Test Case '-[HandyToolsTests.EngineTests testColorTypeCheckPairsFoolOnlyTheirOwnEye]' passed (0.052 seconds).
-Test Case '-[HandyToolsTests.EngineTests testColorVisionHighlightCubeKeepsTargetGreysRest]' started.
-Test Case '-[HandyToolsTests.EngineTests testColorVisionHighlightCubeKeepsTargetGreysRest]' passed (0.026 seconds).
-Test Case '-[HandyToolsTests.EngineTests testColorVisionMatricesBehave]' started.
-Test Case '-[HandyToolsTests.EngineTests testColorVisionMatricesBehave]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.EngineTests testColorVisionNamesAndAverage]' started.
-Test Case '-[HandyToolsTests.EngineTests testColorVisionNamesAndAverage]' passed (0.070 seconds).
-Test Case '-[HandyToolsTests.EngineTests testComicStripInksPanelsAndLaysThemOut]' started.
+Test Case '-[HandyToolsTests.ThinkNumbersTests testMilesAreNotMoney]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.ThinkNumbersTests testWorksOutTheCivicNumbers]' started.
+Test Case '-[HandyToolsTests.ThinkNumbersTests testWorksOutTheCivicNumbers]' passed (0.004 seconds).
+Test Suite 'ThinkNumbersTests' passed at 2026-12-14 19:12:02.276.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.056 (0.063) seconds
+Test Suite 'TimeMachineTests' started at 2026-12-14 19:12:02.327.
+Test Case '-[HandyToolsTests.TimeMachineTests testASavedSilentFilmIsFasterAndASavedWesternEndsOnThePoster]' started.
+2026-12-14 19:12:02.334104+0000 HandyTools[37877:235193] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 19:12:02.338609+0000 HandyTools[37877:235193] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 19:12:02.997336+0000 HandyTools[37877:209923] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 19:12:02.997631+0000 HandyTools[37877:209923] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 19:12:02.998059+0000 HandyTools[37877:209923] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 19:12:02.999024+0000 HandyTools[37877:209923] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 19:12:02.999115+0000 HandyTools[37877:209923] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 19:12:02.999802+0000 HandyTools[37877:209923] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-14 19:12:03.007324+0000 HandyTools[37877:239604] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+2026-12-14 19:12:03.617518+0000 HandyTools[37877:236937] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 19:12:09.174456+0000 HandyTools[37877:239475] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 19:12:09.176040+0000 HandyTools[37877:239475] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 19:12:09.176373+0000 HandyTools[37877:239475] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 19:12:10.080879+0000 HandyTools[37877:239507] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 19:12:10.267533+0000 HandyTools[37877:239475] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 19:12:10.324958+0000 HandyTools[37877:239642] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 19:12:11.846084+0000 HandyTools[37877:239467] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 19:12:18.527872+0000 HandyTools[37877:239614] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 19:12:18.735984+0000 HandyTools[37877:239614] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 19:12:18.889197+0000 HandyTools[37877:239466] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 19:12:21.752113+0000 HandyTools[37877:239466] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 19:12:21.819657+0000 HandyTools[37877:239642] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 19:12:21.844589+0000 HandyTools[37877:239642] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 19:12:21.845471+0000 HandyTools[37877:239642] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 19:12:21.847219+0000 HandyTools[37877:239642] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 19:12:21.848821+0000 HandyTools[37877:239642] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 19:12:21.849153+0000 HandyTools[37877:239642] [] (Fig) signalled err=-12900 at <>:1250
+2026-12-14 19:12:21.850561+0000 HandyTools[37877:239642] [] <<< FFR_Movie >>> signalled err=-12843 at <>:3330
+2026-12-14 19:12:21.850921+0000 HandyTools[37877:239642] [VTCompression] <<<< VT-CS >>>> signalled err=-12900 at <>:5048
+2026-12-14 19:12:21.882847+0000 HandyTools[37877:241413] [] <<<< CustomVideoCompositor >>>> signalled err=-12784 at <>:631
+2026-12-14 19:12:22.321749+0000 HandyTools[37877:239464] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 19:12:22.640244+0000 HandyTools[37877:239464] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-14 19:12:23.856738+0000 HandyTools[37877:239642] [AMCP]          HALC_ProxyIOContext.cpp:1676  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload

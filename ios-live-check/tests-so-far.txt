@@ -1,60 +1,60 @@
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanNormalizeRaisesPeakAndKeepsBalance]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanProcessPreservesShape]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanProcessPreservesShape]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanRejectsNonAudioGracefully]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioCleanRejectsNonAudioGracefully]' passed (0.026 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioCompressShrinksAndStaysPlayable]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioCompressShrinksAndStaysPlayable]' passed (0.381 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioConvertPicksFormatByPurpose]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioConvertPicksFormatByPurpose]' passed (0.004 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioConvertProducesPlayableFilesEveryFormat]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioConvertProducesPlayableFilesEveryFormat]' passed (0.275 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioConvertRejectsNonAudioGracefully]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioConvertRejectsNonAudioGracefully]' passed (0.005 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioEditCutsLongPausesButKeepsABreath]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioEditCutsLongPausesButKeepsABreath]' passed (0.159 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioEditEvensOutAQuietRecording]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioEditEvensOutAQuietRecording]' passed (0.115 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioEditFadesRampTheEdgesToSilence]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioEditFadesRampTheEdgesToSilence]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioEditFileTrimProducesPlayableShorterClip]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioEditFileTrimProducesPlayableShorterClip]' passed (0.143 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioEditFindsDeadAirAndKeepsTheRest]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioEditFindsDeadAirAndKeepsTheRest]' passed (0.001 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioEditFindsTheQuietEnds]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioEditFindsTheQuietEnds]' passed (0.102 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioEditHandlesRecordingsLongerThanHalfAnHour]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioEditHandlesRecordingsLongerThanHalfAnHour]' passed (20.594 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioEditProcessTrimsAndRemovesSilence]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioEditProcessTrimsAndRemovesSilence]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioEditRejectsNonAudioGracefully]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioEditRejectsNonAudioGracefully]' passed (0.007 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioJoinAndSpeedKeepRealLengths]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioJoinAndSpeedKeepRealLengths]' passed (0.362 seconds).
-Test Case '-[HandyToolsTests.EngineTests testAudioTagsWriteMP3AndM4AWithoutTouchingAudio]' started.
-Test Case '-[HandyToolsTests.EngineTests testAudioTagsWriteMP3AndM4AWithoutTouchingAudio]' passed (0.967 seconds).
-Test Case '-[HandyToolsTests.EngineTests testBusinessCardsReadMergeAndNeverMistakeAChat]' started.
-Test Case '-[HandyToolsTests.EngineTests testBusinessCardsReadMergeAndNeverMistakeAChat]' passed (1.005 seconds).
-Test Case '-[HandyToolsTests.EngineTests testCameraReadsTheSceneAndCoaches]' started.
-Test Case '-[HandyToolsTests.EngineTests testCameraReadsTheSceneAndCoaches]' passed (0.915 seconds).
-Test Case '-[HandyToolsTests.EngineTests testCaptureFindsCodesInPhotosAndActionsInText]' started.
-2026-12-14 19:02:09.548454+0000 HandyTools[37877:178299] [Context] [PREFLIGHTING] context 0x13d09b060: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6010 "Timed out waiting for model to be loaded." UserInfo={NSDescription=Timed out waiting for model to be loaded.}
-2026-12-14 19:02:09.561165+0000 HandyTools[37877:170632] [Context] [PREFLIGHTING] context 0x13d09b060: failed to preflight ANMDModel, error: Error Domain=MRCErrorDomain Code=-6001 "Unable to compile network." UserInfo={NSDescription=Unable to compile network., MRCErrorE5RTErrorCodeKey=11, MRCErrorE5RTErrorCodeStringKey=OPERATION ERROR}
-Test Case '-[HandyToolsTests.EngineTests testCaptureFindsCodesInPhotosAndActionsInText]' passed (1.367 seconds).
-Test Case '-[HandyToolsTests.EngineTests testCaregiverFollowUpsSummaryAndSharing]' started.
-Test Case '-[HandyToolsTests.EngineTests testCaregiverFollowUpsSummaryAndSharing]' passed (0.042 seconds).
-Test Case '-[HandyToolsTests.EngineTests testCatalogIsConsistent]' started.
-Test Case '-[HandyToolsTests.EngineTests testCatalogIsConsistent]' passed (0.048 seconds).
-Test Case '-[HandyToolsTests.EngineTests testCelebrateFindsAnyCelebrationAndDecoratesEveryFrame]' started.
-Test Case '-[HandyToolsTests.EngineTests testCelebrateFindsAnyCelebrationAndDecoratesEveryFrame]' passed (19.910 seconds).
-Test Case '-[HandyToolsTests.EngineTests testCollageLayoutsTileTheCanvasExactly]' started.
-Test Case '-[HandyToolsTests.EngineTests testCollageLayoutsTileTheCanvasExactly]' passed (0.056 seconds).
-Test Case '-[HandyToolsTests.EngineTests testColorTypeCheckPairsFoolOnlyTheirOwnEye]' started.
-Test Case '-[HandyToolsTests.EngineTests testColorTypeCheckPairsFoolOnlyTheirOwnEye]' passed (0.052 seconds).
-Test Case '-[HandyToolsTests.EngineTests testColorVisionHighlightCubeKeepsTargetGreysRest]' started.
-Test Case '-[HandyToolsTests.EngineTests testColorVisionHighlightCubeKeepsTargetGreysRest]' passed (0.026 seconds).
-Test Case '-[HandyToolsTests.EngineTests testColorVisionMatricesBehave]' started.
-Test Case '-[HandyToolsTests.EngineTests testColorVisionMatricesBehave]' passed (0.002 seconds).
-Test Case '-[HandyToolsTests.EngineTests testColorVisionNamesAndAverage]' started.
-Test Case '-[HandyToolsTests.EngineTests testColorVisionNamesAndAverage]' passed (0.070 seconds).
-Test Case '-[HandyToolsTests.EngineTests testComicStripInksPanelsAndLaysThemOut]' started.
+Test Case '-[HandyToolsTests.TableCheckTests testTextColumnsAreLeftAlone]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.TableReadTests testOnlyScreenShapedPicturesAreTreatedAsScreenshots]' started.
+Test Case '-[HandyToolsTests.TableReadTests testOnlyScreenShapedPicturesAreTreatedAsScreenshots]' passed (0.074 seconds).
+Test Case '-[HandyToolsTests.TableReadTests testPhotoOfATableKeepsItsHeaderAndRows]' started.
+Test Case '-[HandyToolsTests.TableReadTests testPhotoOfATableKeepsItsHeaderAndRows]' passed (3.634 seconds).
+Test Case '-[HandyToolsTests.TermsExplainerTests testLongPoliciesKeepTheImportantSentencesForTheAI]' started.
+Test Case '-[HandyToolsTests.TermsExplainerTests testLongPoliciesKeepTheImportantSentencesForTheAI]' passed (1.392 seconds).
+Test Case '-[HandyToolsTests.TermsExplainerTests testNothingScaryInAFriendlyTextSaysNothing]' started.
+Test Case '-[HandyToolsTests.TermsExplainerTests testNothingScaryInAFriendlyTextSaysNothing]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.TermsExplainerTests testOnlyWhatChangedIsShownNextTime]' started.
+Test Case '-[HandyToolsTests.TermsExplainerTests testOnlyWhatChangedIsShownNextTime]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.TermsExplainerTests testRealTermsWordingIsFound]' started.
+Test Case '-[HandyToolsTests.TermsExplainerTests testRealTermsWordingIsFound]' passed (0.062 seconds).
+Test Case '-[HandyToolsTests.TermsExplainerTests testTheXMoneyEmailIsANoticeThatPointsToTheTerms]' started.
+Test Case '-[HandyToolsTests.TermsExplainerTests testTheXMoneyEmailIsANoticeThatPointsToTheTerms]' passed (0.014 seconds).
+Test Case '-[HandyToolsTests.TextBlockTests testContactNeedsPhoneOrEmail]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testContactNeedsPhoneOrEmail]' passed (0.016 seconds).
+Test Case '-[HandyToolsTests.TextBlockTests testDetailsBlockNothingFound]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testDetailsBlockNothingFound]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.TextBlockTests testDetailsBlockOutputsSections]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testDetailsBlockOutputsSections]' passed (0.006 seconds).
+Test Case '-[HandyToolsTests.TextBlockTests testDetailsFindsLinksEmailsPhonesOnce]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testDetailsFindsLinksEmailsPhonesOnce]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.TextBlockTests testLongDigitRunIsNotAPhone]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testLongDigitRunIsNotAPhone]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.TextBlockTests testNewBlocksSurviveShareImport]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testNewBlocksSurviveShareImport]' passed (0.009 seconds).
+Test Case '-[HandyToolsTests.TextBlockTests testPlannerFindsDetails]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testPlannerFindsDetails]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.TextBlockTests testPlannerPhotoOfTableToSpreadsheet]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testPlannerPhotoOfTableToSpreadsheet]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.TextBlockTests testPlannerTidyThenSummarize]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testPlannerTidyThenSummarize]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.TextBlockTests testSpreadsheetBlockGivesCSVFile]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testSpreadsheetBlockGivesCSVFile]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.TextBlockTests testTemplatesStillValidWithNewBlocks]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testTemplatesStillValidWithNewBlocks]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.TextBlockTests testTidyBlockStopsOnBlank]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testTidyBlockStopsOnBlank]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.TextBlockTests testTidyCollapsesSpacesGapsAndRepeats]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testTidyCollapsesSpacesGapsAndRepeats]' passed (0.001 seconds).
+Test Case '-[HandyToolsTests.TextBlockTests testTidyOfBlankIsEmpty]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testTidyOfBlankIsEmpty]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.TextBlockTests testTidyThenDetailsChainValid]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testTidyThenDetailsChainValid]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.TextBlockTests testTidyUpPhotoIsNotTextTidying]' started.
+Test Case '-[HandyToolsTests.TextBlockTests testTidyUpPhotoIsNotTextTidying]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.ThinkLeakTests testAChoreThePersonMentionedIsKept]' started.
+Test Case '-[HandyToolsTests.ThinkLeakTests testAChoreThePersonMentionedIsKept]' passed (0.007 seconds).
+Test Case '-[HandyToolsTests.ThinkLeakTests testCopiedExampleChoresAreDropped]' started.
+Test Case '-[HandyToolsTests.ThinkLeakTests testCopiedExampleChoresAreDropped]' passed (0.002 seconds).
+Test Case '-[HandyToolsTests.ThinkNumbersTests testCheckedFixesADecision]' started.
+Test Case '-[HandyToolsTests.ThinkNumbersTests testCheckedFixesADecision]' passed (0.044 seconds).
+Test Case '-[HandyToolsTests.ThinkNumbersTests testKeepsCurrencyAndSkipsLoans]' started.
+Test Case '-[HandyToolsTests.ThinkNumbersTests testKeepsCurrencyAndSkipsLoans]' passed (0.005 seconds).
+Test Case '-[HandyToolsTests.ThinkNumbersTests testMilesAreNotMoney]' started.
+Test Case '-[HandyToolsTests.ThinkNumbersTests testMilesAreNotMoney]' passed (0.003 seconds).
+Test Case '-[HandyToolsTests.ThinkNumbersTests testWorksOutTheCivicNumbers]' started.
+Test Case '-[HandyToolsTests.ThinkNumbersTests testWorksOutTheCivicNumbers]' passed (0.004 seconds).
+Test Case '-[HandyToolsTests.TimeMachineTests testASavedSilentFilmIsFasterAndASavedWesternEndsOnThePoster]' started.
