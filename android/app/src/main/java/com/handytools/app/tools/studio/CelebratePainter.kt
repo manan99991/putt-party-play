@@ -108,7 +108,9 @@ class CelebratePainter(theme: CelebrateThemes.Theme, w: Int, h: Int, private val
         val b = Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888)
         val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = side * 0.8f; textAlign = Paint.Align.CENTER }
         val fm = p.fontMetrics
-        Canvas(b).drawText(e, side / 2f, side / 2f - (fm.ascent + fm.descent) / 2f, p)
+        // An older phone's emoji font may not have a newer emoji (🪈 is from 2022): a sparkle instead of an empty box.
+        val shown = if (p.hasGlyph(e)) e else "✨"
+        Canvas(b).drawText(shown, side / 2f, side / 2f - (fm.ascent + fm.descent) / 2f, p)
         b
     }
 
