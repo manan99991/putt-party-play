@@ -1,2 +1,2 @@
-passed: 1097
+passed: 1100
 /Users/runner/work/putt-party-play/putt-party-play/ios/HandyToolsTests/FileLandingTests.swift:67: error: -[HandyToolsTests.FileLandingTests testOpenInAndShortcutsLandInTheInbox] : XCTAssertEqual failed: ("[]") is not equal to ("["note.xyz"]") - the shortcut's file keeps its name and waits for File Opener
