@@ -82,7 +82,7 @@ jobs:
           adb logcat -c || true
           CLASSES=com.handytools.app.AnimateOnDeviceTest,com.handytools.app.StudioOnDeviceTest,com.handytools.app.AutorunsOnDeviceTest,com.handytools.app.FaceFunOnDeviceTest,com.handytools.app.TimeMachineOnDeviceTest
           # The parity branch runs the ported tools' output checks only.
-          if [ "${{ github.ref_name }}" = "android-parity" ]; then CLASSES=com.handytools.app.ParityOnDeviceTest; fi
+          if [ "${{ github.ref_name }}" = "android-parity" ]; then CLASSES=com.handytools.app.ParityOnDeviceTest,com.handytools.app.ParityScreensTest; fi
           adb shell am instrument -w -r -e class $CLASSES \
             com.tenzy.toolkit.test/androidx.test.runner.AndroidJUnitRunner 2>&1 | tee device-tests.log
           # What each test said, and why any failed (test names and assertion messages only).

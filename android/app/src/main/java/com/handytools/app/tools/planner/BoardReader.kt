@@ -86,6 +86,12 @@ object BoardReader {
             boxed = true; s = s.drop(1).trim()
         }
         if (s.length > 3 && "oO0D".contains(s[0]) && s[1] == ' ') { boxed = true; s = s.drop(2) }
+        // An empty box read as "(o" / "[0" run into the word ("(omilk"): on the phone's text recognition a drawn "[ ]"
+        // often comes back so. Only when no closing bracket follows in that word, so "(optional) milk" stays.
+        Regex("""^[(\[{][oO0]?(?=\S)""").find(s)?.let { m ->
+            val word = s.takeWhile { !it.isWhitespace() }
+            if (word.none { it == ')' || it == ']' || it == '}' } && s.length > m.value.length + 2) { boxed = true; s = s.substring(m.value.length) }
+        }
         Regex("""^\(?\d{1,2}[.)]\s+""").find(s)?.let { s = s.substring(it.range.last + 1); boxed = true }
         if (s.isNotEmpty() && s.last() in doneMarks) { done = true; s = s.dropLast(1) }
         return Triple(s.trim { it.isWhitespace() || it == ':' }, done, boxed)

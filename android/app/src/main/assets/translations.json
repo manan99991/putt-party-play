@@ -44168,5 +44168,1135 @@
   "ja": "件、今日の予定",
   "pt": "coisas hoje",
   "zh": "件事今天"
+ },
+ "+10 min": {
+  "de": "+10 Min.",
+  "es": "+10 min",
+  "fr": "+10 min",
+  "hi": "+10 मिनट",
+  "it": "+10 min",
+  "ja": "+10分",
+  "pt": "+10 min",
+  "zh": "+10 分钟"
+ },
+ "A bit steadier, and ready for the next small thing.": {
+  "de": "Etwas stabiler und bereit für den nächsten kleinen Schritt.",
+  "es": "Un poco más estable y listo para lo siguiente.",
+  "fr": "Un peu plus stable, prêt pour la petite étape suivante.",
+  "hi": "थोड़ा संभले हुए, और अगले छोटे काम के लिए तैयार।",
+  "it": "Un po' più saldo e pronto per la prossima piccola cosa.",
+  "ja": "少し落ち着いて、次の小さな一歩へ。",
+  "pt": "Um pouco mais firme e pronto para a próxima coisinha.",
+  "zh": "稍微稳一点，准备好下一件小事。"
+ },
+ "A calmer space — you'll notice it every time you walk in.": {
+  "de": "Ein ruhigerer Raum – du merkst es jedes Mal, wenn du reinkommst.",
+  "es": "Un espacio más tranquilo: lo notarás cada vez que entres.",
+  "fr": "Un espace plus calme — vous le remarquerez à chaque fois.",
+  "hi": "शांत जगह — हर बार अंदर आने पर महसूस होगा।",
+  "it": "Uno spazio più calmo: lo noterai ogni volta che entri.",
+  "ja": "落ち着いた空間に。入るたびに感じられます。",
+  "pt": "Um espaço mais calmo — você vai notar toda vez que entrar.",
+  "zh": "更清爽的空间——每次走进来都能感受到。"
+ },
+ "A full glass of water": {
+  "de": "Ein volles Glas Wasser",
+  "es": "Un vaso de agua lleno",
+  "fr": "Un grand verre d'eau",
+  "hi": "एक पूरा गिलास पानी",
+  "it": "Un bicchiere d'acqua pieno",
+  "ja": "コップ1杯の水",
+  "pt": "Um copo cheio de água",
+  "zh": "一整杯水"
+ },
+ "A reset before the next stretch.": {
+  "de": "Ein Neustart vor dem nächsten Abschnitt.",
+  "es": "Un reinicio antes del siguiente tramo.",
+  "fr": "Une remise à zéro avant la suite.",
+  "hi": "अगले हिस्से से पहले एक ताज़गी।",
+  "it": "Una ripartenza prima del prossimo tratto.",
+  "ja": "次に進む前のリセット。",
+  "pt": "Um recomeço antes da próxima etapa.",
+  "zh": "进入下一段前重新充电。"
+ },
+ "A shower early resets how you feel for everything after it.": {
+  "de": "Eine frühe Dusche verändert, wie du dich danach fühlst.",
+  "es": "Una ducha temprano cambia cómo te sientes para todo lo demás.",
+  "fr": "Une douche tôt change votre ressenti pour tout le reste.",
+  "hi": "जल्दी नहाने से आगे के हर काम के लिए मन बदल जाता है।",
+  "it": "Una doccia presto cambia come ti senti per tutto il resto.",
+  "ja": "早めのシャワーで、その後の気分がリセットされます。",
+  "pt": "Um banho cedo muda como você se sente pro resto do dia.",
+  "zh": "早点洗个澡，之后做什么感觉都不一样。"
+ },
+ "All done. That was a lot — well done for getting through it.": {
+  "de": "Alles erledigt. Das war viel – gut gemacht!",
+  "es": "Todo listo. Era mucho, ¡bien hecho por sacarlo adelante!",
+  "fr": "Tout est fait. C'était beaucoup — bravo d'en être venu à bout.",
+  "hi": "सब हो गया। काफ़ी कुछ था — इसे पूरा करने के लिए शाबाश।",
+  "it": "Tutto fatto. Era tanto: bravo per avercela fatta.",
+  "ja": "すべて完了。たくさんあったのに、よくやり切りました。",
+  "pt": "Tudo feito. Era muita coisa — parabéns por dar conta.",
+  "zh": "全部完成。事情不少——你做到了，真棒。"
+ },
+ "Anything from the pharmacy aisle": {
+  "de": "Etwas aus der Apothekenabteilung",
+  "es": "Algo del pasillo de farmacia",
+  "fr": "Quelque chose du rayon pharmacie",
+  "hi": "फ़ार्मेसी वाले हिस्से से कुछ",
+  "it": "Qualcosa dal reparto farmacia",
+  "ja": "薬コーナーのもの",
+  "pt": "Algo do corredor da farmácia",
+  "zh": "药品区的东西"
+ },
+ "Ask the pharmacist what suits your symptoms": {
+  "de": "Frag in der Apotheke, was zu deinen Beschwerden passt",
+  "es": "Pregunta al farmacéutico qué va bien para tus síntomas",
+  "fr": "Demandez au pharmacien ce qui convient à vos symptômes",
+  "hi": "फ़ार्मासिस्ट से पूछें कि आपके लक्षणों के लिए क्या ठीक है",
+  "it": "Chiedi al farmacista cosa va bene per i tuoi sintomi",
+  "ja": "症状に合うものを薬剤師に相談",
+  "pt": "Pergunte ao farmacêutico o que serve para seus sintomas",
+  "zh": "问问药剂师什么适合你的症状"
+ },
+ "Bring ID, card and anything they asked for": {
+  "de": "Ausweis, Karte und alles Verlangte mitnehmen",
+  "es": "Lleva identificación, tarjeta y lo que te hayan pedido",
+  "fr": "Prenez une pièce d'identité, la carte et ce qu'on vous a demandé",
+  "hi": "पहचान पत्र, कार्ड और जो भी माँगा हो, साथ ले जाएँ",
+  "it": "Porta documento, carta e quanto richiesto",
+  "ja": "身分証、カード、頼まれたものを持参",
+  "pt": "Leve documento, cartão e o que pediram",
+  "zh": "带上证件、卡和对方要求的东西"
+ },
+ "Check the fridge and write the list first": {
+  "de": "Erst den Kühlschrank checken und die Liste schreiben",
+  "es": "Revisa la nevera y escribe la lista primero",
+  "fr": "Vérifiez le frigo et faites la liste d'abord",
+  "hi": "पहले फ़्रिज देखें और सूची लिखें",
+  "it": "Controlla il frigo e scrivi prima la lista",
+  "ja": "先に冷蔵庫を見てリストを作る",
+  "pt": "Confira a geladeira e faça a lista primeiro",
+  "zh": "先看看冰箱，写好清单"
+ },
+ "Check what you already have at home first": {
+  "de": "Erst schauen, was du schon zu Hause hast",
+  "es": "Mira primero lo que ya tienes en casa",
+  "fr": "Vérifiez d'abord ce que vous avez déjà chez vous",
+  "hi": "पहले देखें कि घर में क्या पहले से है",
+  "it": "Controlla prima cosa hai già a casa",
+  "ja": "まず家にあるものを確認",
+  "pt": "Veja primeiro o que já tem em casa",
+  "zh": "先看看家里已经有什么"
+ },
+ "Check-ins on — I'll nudge you as each step starts": {
+  "de": "Check-ins an – ich melde mich bei jedem Schritt",
+  "es": "Avisos activados: te aviso al empezar cada paso",
+  "fr": "Suivi activé — je vous préviens à chaque étape",
+  "hi": "चेक-इन चालू — हर कदम शुरू होने पर याद दिलाऊँगा",
+  "it": "Promemoria attivi: ti avviso all'inizio di ogni passo",
+  "ja": "チェックイン オン — 各ステップの開始時にお知らせします",
+  "pt": "Check-ins ativados — aviso no início de cada etapa",
+  "zh": "已开启提醒——每一步开始时我会提醒你"
+ },
+ "Clean, comfy clothes after": {
+  "de": "Danach saubere, bequeme Kleidung",
+  "es": "Después, ropa limpia y cómoda",
+  "fr": "Ensuite, des vêtements propres et confortables",
+  "hi": "बाद में साफ़, आरामदायक कपड़े",
+  "it": "Dopo, vestiti puliti e comodi",
+  "ja": "そのあと清潔で楽な服に",
+  "pt": "Depois, roupas limpas e confortáveis",
+  "zh": "之后换上干净舒适的衣服"
+ },
+ "Clearer head and more energy, even after a short one.": {
+  "de": "Klarer Kopf und mehr Energie, schon nach kurzer Zeit.",
+  "es": "Mente más clara y más energía, incluso tras algo corto.",
+  "fr": "Esprit plus clair et plus d'énergie, même après un court moment.",
+  "hi": "छोटे से भी दिमाग़ साफ़ और ज़्यादा ऊर्जा।",
+  "it": "Mente più lucida e più energia, anche dopo poco.",
+  "ja": "短くても頭がすっきり、元気が出ます。",
+  "pt": "Cabeça mais leve e mais energia, mesmo depois de algo curto.",
+  "zh": "哪怕时间很短，头脑也更清醒、更有精神。"
+ },
+ "Couldn't read any text in that picture — try a clearer screenshot.": {
+  "de": "Im Bild war kein Text lesbar – versuch einen klareren Screenshot.",
+  "es": "No se pudo leer texto en esa imagen; prueba con una captura más nítida.",
+  "fr": "Aucun texte lisible sur cette image — essayez une capture plus nette.",
+  "hi": "उस तस्वीर में कोई टेक्स्ट नहीं पढ़ा जा सका — साफ़ स्क्रीनशॉट आज़माएँ।",
+  "it": "Nessun testo leggibile nell'immagine: prova uno screenshot più nitido.",
+  "ja": "画像から文字を読み取れませんでした。より鮮明なスクリーンショットでお試しください。",
+  "pt": "Não foi possível ler texto nessa imagem — tente uma captura mais nítida.",
+  "zh": "这张图片里读不到文字——换一张更清晰的截图试试。"
+ },
+ "Detailed": {
+  "de": "Ausführlich",
+  "es": "Detallado",
+  "fr": "Détaillé",
+  "hi": "विस्तृत",
+  "it": "Dettagliato",
+  "ja": "詳しく",
+  "pt": "Detalhado",
+  "zh": "详细"
+ },
+ "Done and off the list.": {
+  "de": "Erledigt und von der Liste.",
+  "es": "Hecho y fuera de la lista.",
+  "fr": "Fait et rayé de la liste.",
+  "hi": "हो गया, सूची से हटा।",
+  "it": "Fatto e tolto dalla lista.",
+  "ja": "完了、リストから消えました。",
+  "pt": "Feito e fora da lista.",
+  "zh": "完成，从清单上划掉。"
+ },
+ "Done by": {
+  "de": "Fertig um",
+  "es": "Listo a las",
+  "fr": "Terminé à",
+  "hi": "इतने बजे तक पूरा",
+  "it": "Finito alle",
+  "ja": "完了予定",
+  "pt": "Pronto às",
+  "zh": "完成于"
+ },
+ "Drink a glass of water": {
+  "de": "Ein Glas Wasser trinken",
+  "es": "Bebe un vaso de agua",
+  "fr": "Buvez un verre d'eau",
+  "hi": "एक गिलास पानी पिएँ",
+  "it": "Bevi un bicchiere d'acqua",
+  "ja": "水を1杯飲む",
+  "pt": "Beba um copo de água",
+  "zh": "喝一杯水"
+ },
+ "Easy foods if you're unwell: soup, fruit, crackers, tea": {
+  "de": "Leichtes Essen, wenn du krank bist: Suppe, Obst, Cracker, Tee",
+  "es": "Comida fácil si no te encuentras bien: sopa, fruta, galletas, té",
+  "fr": "Aliments faciles si vous n'êtes pas bien : soupe, fruits, crackers, thé",
+  "hi": "तबीयत ठीक न हो तो हल्का खाना: सूप, फल, क्रैकर, चाय",
+  "it": "Cibi leggeri se non stai bene: zuppa, frutta, cracker, tè",
+  "ja": "体調が悪いときの食べ物：スープ、果物、クラッカー、お茶",
+  "pt": "Comidas leves se não estiver bem: sopa, fruta, biscoito, chá",
+  "zh": "不舒服时吃清淡的：汤、水果、饼干、茶"
+ },
+ "Easy pace — a short walk counts": {
+  "de": "Gemütliches Tempo – ein kurzer Spaziergang zählt",
+  "es": "Ritmo suave: un paseo corto cuenta",
+  "fr": "Rythme tranquille — une petite marche compte",
+  "hi": "आराम से — छोटी सैर भी गिनती में आती है",
+  "it": "Ritmo tranquillo: anche una breve passeggiata conta",
+  "ja": "ゆっくりで — 短い散歩でもOK",
+  "pt": "Ritmo leve — uma caminhada curta conta",
+  "zh": "慢慢来——短短散步也算"
+ },
+ "Eat before the bigger tasks so your energy holds.": {
+  "de": "Iss vor den größeren Aufgaben, damit die Energie reicht.",
+  "es": "Come antes de las tareas grandes para que te dure la energía.",
+  "fr": "Mangez avant les grosses tâches pour garder de l'énergie.",
+  "hi": "बड़े कामों से पहले खाएँ ताकि ऊर्जा बनी रहे।",
+  "it": "Mangia prima dei compiti più grandi così l'energia regge.",
+  "ja": "大きな用事の前に食べて、体力を保ちましょう。",
+  "pt": "Coma antes das tarefas maiores para a energia durar.",
+  "zh": "做大事之前先吃饭，精力才撑得住。"
+ },
+ "Everything you need to do today, and how you feel — e.g. \"Shower, groceries, office work, not feeling well\"": {
+  "de": "Alles, was du heute erledigen musst, und wie es dir geht – z. B. „Duschen, Einkaufen, Büroarbeit, fühle mich nicht gut“",
+  "es": "Todo lo que tienes que hacer hoy y cómo te sientes; p. ej., «ducha, compra, trabajo, no me encuentro bien»",
+  "fr": "Tout ce que tu dois faire aujourd'hui, et comment tu te sens — ex. « douche, courses, boulot, pas en forme »",
+  "hi": "आज जो कुछ करना है, और आप कैसा महसूस कर रहे हैं — जैसे \"नहाना, किराना, ऑफ़िस का काम, तबीयत ठीक नहीं\"",
+  "it": "Tutto quello che devi fare oggi e come ti senti — es. «doccia, spesa, lavoro, non mi sento bene»",
+  "ja": "今日やること全部と今の体調 — 例：「シャワー、買い物、仕事、体調がいまいち」",
+  "pt": "Tudo o que você precisa fazer hoje, e como se sente — ex.: \"banho, mercado, trabalho, não estou bem\"",
+  "zh": "今天要做的所有事，以及你的状态——例如“洗澡、买菜、办公、不太舒服”"
+ },
+ "Fits here without blocking anything else.": {
+  "de": "Passt hier hin, ohne etwas anderes zu blockieren.",
+  "es": "Encaja aquí sin bloquear nada más.",
+  "fr": "Trouve sa place ici sans rien bloquer.",
+  "hi": "यहाँ बिना कुछ रोके फ़िट होता है।",
+  "it": "Sta qui senza bloccare nient'altro.",
+  "ja": "ほかの邪魔をせず、ここに入ります。",
+  "pt": "Cabe aqui sem atrapalhar mais nada.",
+  "zh": "放在这里不影响其他事。"
+ },
+ "Fixed time — the rest fits around it.": {
+  "de": "Feste Zeit – der Rest passt sich an.",
+  "es": "Hora fija: lo demás se organiza alrededor.",
+  "fr": "Heure fixe — le reste s'organise autour.",
+  "hi": "तय समय — बाकी सब उसके आसपास।",
+  "it": "Orario fisso: il resto si incastra attorno.",
+  "ja": "時間が決まっているので、ほかはそれに合わせます。",
+  "pt": "Horário fixo — o resto se encaixa em volta.",
+  "zh": "时间固定——其他事围绕它安排。"
+ },
+ "Fresh and more like yourself — this one lifts the whole day.": {
+  "de": "Frisch und mehr du selbst – das hebt den ganzen Tag.",
+  "es": "Fresco y más tú: esto mejora todo el día.",
+  "fr": "Frais et plus vous-même — ça illumine toute la journée.",
+  "hi": "ताज़ा और फिर से अपने जैसे — इससे पूरा दिन बेहतर होता है।",
+  "it": "Fresco e più te stesso: questo solleva tutta la giornata.",
+  "ja": "さっぱりして自分らしく。一日が明るくなります。",
+  "pt": "Renovado e mais você — isso melhora o dia inteiro.",
+  "zh": "焕然一新，更像自己——整天都会好起来。"
+ },
+ "Fridge stocked — one less thing on your mind all week.": {
+  "de": "Kühlschrank voll – eine Sorge weniger für die ganze Woche.",
+  "es": "Nevera llena: una preocupación menos toda la semana.",
+  "fr": "Frigo rempli — un souci de moins toute la semaine.",
+  "hi": "फ़्रिज भरा — पूरे हफ़्ते एक चिंता कम।",
+  "it": "Frigo pieno: un pensiero in meno per tutta la settimana.",
+  "ja": "冷蔵庫いっぱい。一週間、気がかりがひとつ減ります。",
+  "pt": "Geladeira cheia — uma preocupação a menos na semana.",
+  "zh": "冰箱满了——这周少操一份心。"
+ },
+ "Fuelled. Focus comes back after you eat.": {
+  "de": "Gestärkt. Nach dem Essen kommt die Konzentration zurück.",
+  "es": "Con energía. La concentración vuelve después de comer.",
+  "fr": "Rechargé. La concentration revient après avoir mangé.",
+  "hi": "ऊर्जा मिली। खाने के बाद ध्यान लौट आता है।",
+  "it": "Carico. La concentrazione torna dopo aver mangiato.",
+  "ja": "エネルギー補給。食べると集中力が戻ります。",
+  "pt": "Abastecido. O foco volta depois de comer.",
+  "zh": "吃饱了。吃完饭专注力就回来了。"
+ },
+ "Full of energy": {
+  "de": "Voller Energie",
+  "es": "Con mucha energía",
+  "fr": "Plein d'énergie",
+  "hi": "पूरी ऊर्जा",
+  "it": "Pieno di energia",
+  "ja": "元気いっぱい",
+  "pt": "Cheio de energia",
+  "zh": "精力充沛"
+ },
+ "Go while you still have the energy — and get it done in one trip.": {
+  "de": "Geh, solange du noch Energie hast – und erledige alles auf einmal.",
+  "es": "Ve mientras tengas energía, y hazlo en un solo viaje.",
+  "fr": "Allez-y tant que vous avez de l'énergie — en un seul trajet.",
+  "hi": "जब तक ऊर्जा है तब तक जाएँ — और एक ही बार में निपटाएँ।",
+  "it": "Vai finché hai energia, e fai tutto in un solo giro.",
+  "ja": "元気なうちに、1回の外出で済ませましょう。",
+  "pt": "Vá enquanto ainda tem energia — e resolva numa viagem só.",
+  "zh": "趁还有精力去，一趟办完。"
+ },
+ "Jot the one thing you need from the call": {
+  "de": "Notier dir das Eine, das du vom Anruf brauchst",
+  "es": "Anota lo único que necesitas de la llamada",
+  "fr": "Notez la seule chose qu'il vous faut de l'appel",
+  "hi": "कॉल से जो एक बात चाहिए, उसे लिख लें",
+  "it": "Annota l'unica cosa che ti serve dalla chiamata",
+  "ja": "電話で確認したいことを1つメモ",
+  "pt": "Anote a única coisa que você precisa da ligação",
+  "zh": "记下这通电话最需要的那件事"
+ },
+ "Just the two-minute start. Nothing else yet. Once you're up, the next step is waiting and it's small.": {
+  "de": "Nur der Zwei-Minuten-Start. Sonst noch nichts. Wenn du auf bist, wartet ein kleiner nächster Schritt.",
+  "es": "Solo el inicio de dos minutos. Nada más todavía. Cuando te levantes, el siguiente paso te espera y es pequeño.",
+  "fr": "Juste le démarrage de deux minutes. Rien d'autre pour l'instant. Une fois debout, l'étape suivante est petite.",
+  "hi": "बस दो मिनट की शुरुआत। अभी और कुछ नहीं। उठने के बाद अगला कदम छोटा है और तैयार है।",
+  "it": "Solo la partenza di due minuti. Nient'altro per ora. Una volta in piedi, il passo successivo è piccolo.",
+  "ja": "まずは2分間だけ。ほかはまだいい。起きたら、次の小さな一歩が待っています。",
+  "pt": "Só o começo de dois minutos. Mais nada ainda. Quando levantar, o próximo passo é pequeno e está esperando.",
+  "zh": "先完成两分钟的开始，别的先不管。起来之后，下一步很小，已经在等你。"
+ },
+ "Keep it simple": {
+  "de": "Einfach halten",
+  "es": "Hazlo sencillo",
+  "fr": "Faites simple",
+  "hi": "सादा रखें",
+  "it": "Fallo semplice",
+  "ja": "シンプルに",
+  "pt": "Mantenha simples",
+  "zh": "简单就好"
+ },
+ "Leave 10 minutes early": {
+  "de": "10 Minuten früher losgehen",
+  "es": "Sal 10 minutos antes",
+  "fr": "Partez 10 minutes plus tôt",
+  "hi": "10 मिनट पहले निकलें",
+  "it": "Esci 10 minuti prima",
+  "ja": "10分早く出る",
+  "pt": "Saia 10 minutos antes",
+  "zh": "提前 10 分钟出发"
+ },
+ "Leaves you with more energy for the evening.": {
+  "de": "Gibt dir mehr Energie für den Abend.",
+  "es": "Te deja más energía para la tarde.",
+  "fr": "Vous laisse plus d'énergie pour la soirée.",
+  "hi": "शाम के लिए ज़्यादा ऊर्जा देता है।",
+  "it": "Ti lascia più energia per la sera.",
+  "ja": "夜に向けて元気が残ります。",
+  "pt": "Deixa você com mais energia para a noite.",
+  "zh": "让你晚上更有精神。"
+ },
+ "Lighter task for when energy dips.": {
+  "de": "Leichtere Aufgabe für das Energietief.",
+  "es": "Tarea más ligera para cuando baja la energía.",
+  "fr": "Tâche plus légère pour quand l'énergie baisse.",
+  "hi": "ऊर्जा कम होने पर हल्का काम।",
+  "it": "Compito più leggero per quando cala l'energia.",
+  "ja": "元気が落ちてきた時の軽い用事。",
+  "pt": "Tarefa mais leve para quando a energia cair.",
+  "zh": "精力下降时做的轻松事。"
+ },
+ "List": {
+  "de": "Liste",
+  "es": "Lista",
+  "fr": "Liste",
+  "hi": "सूची",
+  "it": "Lista",
+  "ja": "リスト",
+  "pt": "Lista",
+  "zh": "清单"
+ },
+ "Listening… say everything you need to do, and how you feel.": {
+  "de": "Ich höre zu … sag alles, was du erledigen musst, und wie du dich fühlst.",
+  "es": "Escuchando… di todo lo que tienes que hacer y cómo te sientes.",
+  "fr": "J'écoute… dites tout ce que vous avez à faire, et comment vous vous sentez.",
+  "hi": "सुन रहे हैं… जो कुछ करना है और आप कैसा महसूस कर रहे हैं, सब बोलें।",
+  "it": "Ti ascolto… di' tutto quello che devi fare e come ti senti.",
+  "ja": "聞いています… やることと今の気分を話してください。",
+  "pt": "Ouvindo… diga tudo o que precisa fazer e como se sente.",
+  "zh": "正在听……说出你要做的所有事，以及你的感受。"
+ },
+ "Low energy": {
+  "de": "Wenig Energie",
+  "es": "Poca energía",
+  "fr": "Peu d'énergie",
+  "hi": "कम ऊर्जा",
+  "it": "Poca energia",
+  "ja": "元気が出ない",
+  "pt": "Pouca energia",
+  "zh": "精力不足"
+ },
+ "Make my plan": {
+  "de": "Meinen Plan erstellen",
+  "es": "Crear mi plan",
+  "fr": "Créer mon plan",
+  "hi": "मेरा प्लान बनाएँ",
+  "it": "Crea il mio piano",
+  "ja": "プランを作る",
+  "pt": "Criar meu plano",
+  "zh": "生成我的计划"
+ },
+ "My plan": {
+  "de": "Mein Plan",
+  "es": "Mi plan",
+  "fr": "Mon plan",
+  "hi": "मेरा प्लान",
+  "it": "Il mio piano",
+  "ja": "わたしの計画",
+  "pt": "O meu plano",
+  "zh": "我的计划"
+ },
+ "Not a diagnosis. Call your doctor or go to urgent care if you have trouble breathing, chest pain, a high fever that won't come down, you can't keep fluids down, or you're getting worse or not better after a few days. In an emergency, call your local emergency number.": {
+  "de": "Keine Diagnose. Ruf deine Ärztin/deinen Arzt an oder geh in die Notfallpraxis bei Atemnot, Brustschmerzen, hohem Fieber, das nicht sinkt, wenn du nichts bei dir behältst oder es dir nach ein paar Tagen schlechter oder nicht besser geht. Im Notfall die örtliche Notrufnummer wählen.",
+  "es": "No es un diagnóstico. Llama a tu médico o ve a urgencias si te cuesta respirar, tienes dolor en el pecho, fiebre alta que no baja, no retienes líquidos o empeoras o no mejoras en unos días. En una emergencia, llama al número de emergencias local.",
+  "fr": "Ceci n'est pas un diagnostic. Appelez votre médecin ou allez aux urgences en cas de difficulté à respirer, de douleur thoracique, de forte fièvre qui ne baisse pas, si vous ne gardez pas les liquides, ou si ça empire ou ne s'améliore pas après quelques jours. En cas d'urgence, appelez le numéro d'urgence local.",
+  "hi": "यह निदान नहीं है। साँस लेने में तकलीफ़, सीने में दर्द, तेज़ बुखार जो न उतरे, पानी तक न रुके, या कुछ दिनों बाद हालत बिगड़े या सुधरे नहीं — तो डॉक्टर को फ़ोन करें या अर्जेंट केयर जाएँ। आपात स्थिति में स्थानीय इमरजेंसी नंबर पर कॉल करें।",
+  "it": "Non è una diagnosi. Chiama il medico o vai in guardia medica se hai difficoltà a respirare, dolore al petto, febbre alta che non scende, non riesci a trattenere i liquidi o peggiori o non migliori dopo qualche giorno. In caso di emergenza, chiama il numero di emergenza locale.",
+  "ja": "診断ではありません。息苦しさ、胸の痛み、下がらない高熱、水分がとれない、数日たっても悪化または改善しない場合は、医師に連絡するか救急外来へ。緊急時は地域の緊急番号に電話してください。",
+  "pt": "Não é um diagnóstico. Ligue para seu médico ou vá a um pronto atendimento se tiver dificuldade para respirar, dor no peito, febre alta que não baixa, não conseguir manter líquidos, ou se piorar ou não melhorar após alguns dias. Em emergência, ligue para o número de emergência local.",
+  "zh": "这不是诊断。如果呼吸困难、胸痛、高烧不退、喝水都吐，或几天后加重、不见好，请联系医生或去急诊。紧急情况请拨打当地急救电话。"
+ },
+ "Nudge me as each step starts": {
+  "de": "Erinnere mich bei jedem Schritt",
+  "es": "Avísame al empezar cada paso",
+  "fr": "Préviens-moi à chaque étape",
+  "hi": "हर कदम शुरू होने पर याद दिलाएँ",
+  "it": "Avvisami all'inizio di ogni passo",
+  "ja": "各ステップの開始時に知らせて",
+  "pt": "Me avise no início de cada etapa",
+  "zh": "每一步开始时提醒我"
+ },
+ "Once the basics are done, your head is clearer for work. A shorter block — it still counts.": {
+  "de": "Wenn das Nötigste erledigt ist, ist der Kopf freier für die Arbeit. Ein kürzerer Block – zählt trotzdem.",
+  "es": "Con lo básico hecho, tienes la mente más clara para trabajar. Un bloque más corto también cuenta.",
+  "fr": "Une fois l'essentiel fait, l'esprit est plus clair pour travailler. Un bloc plus court, ça compte quand même.",
+  "hi": "बुनियादी काम होने के बाद काम के लिए दिमाग़ साफ़ रहता है। छोटा हिस्सा भी गिना जाता है।",
+  "it": "Fatte le cose base, la testa è più lucida per lavorare. Un blocco più breve conta comunque.",
+  "ja": "基本のことを済ませると、仕事に集中しやすくなります。短めでも十分です。",
+  "pt": "Com o básico feito, a cabeça fica mais leve para trabalhar. Um bloco menor ainda conta.",
+  "zh": "基本的事做完，脑子更清楚地工作。时间短一点也算数。"
+ },
+ "One more thing done.": {
+  "de": "Wieder eine Sache erledigt.",
+  "es": "Una cosa más hecha.",
+  "fr": "Une chose de plus de faite.",
+  "hi": "एक और काम पूरा।",
+  "it": "Un'altra cosa fatta.",
+  "ja": "またひとつ完了。",
+  "pt": "Mais uma coisa feita.",
+  "zh": "又完成一件事。"
+ },
+ "One trip, at a time stores are open and calm.": {
+  "de": "Ein Weg, zu einer Zeit, in der die Läden offen und ruhig sind.",
+  "es": "Un solo viaje, cuando las tiendas están abiertas y tranquilas.",
+  "fr": "Un seul trajet, quand les magasins sont ouverts et calmes.",
+  "hi": "एक ही बार, जब दुकानें खुली और शांत हों।",
+  "it": "Un solo giro, quando i negozi sono aperti e tranquilli.",
+  "ja": "お店が開いていて空いている時間に1回で。",
+  "pt": "Uma viagem só, quando as lojas estão abertas e tranquilas.",
+  "zh": "一趟出门，挑商店营业且人少的时候。"
+ },
+ "Open the curtains — let light in": {
+  "de": "Vorhänge auf – Licht reinlassen",
+  "es": "Abre las cortinas: deja entrar la luz",
+  "fr": "Ouvrez les rideaux — laissez entrer la lumière",
+  "hi": "पर्दे खोलें — रोशनी आने दें",
+  "it": "Apri le tende: fai entrare la luce",
+  "ja": "カーテンを開けて光を入れる",
+  "pt": "Abra as cortinas — deixe a luz entrar",
+  "zh": "拉开窗帘，让光进来"
+ },
+ "Pacing yourself is how the whole list gets done.": {
+  "de": "Mit deinem Tempo schaffst du die ganze Liste.",
+  "es": "Ir a tu ritmo es como se termina toda la lista.",
+  "fr": "Avancer à votre rythme, c'est ainsi que toute la liste se fait.",
+  "hi": "अपनी रफ़्तार से चलना ही पूरी सूची पूरी करने का तरीका है।",
+  "it": "Andare al tuo ritmo è il modo per finire tutta la lista.",
+  "ja": "ペースを守ることが、全部やり切るコツです。",
+  "pt": "Ir no seu ritmo é como a lista toda fica pronta.",
+  "zh": "按自己的节奏来，才能做完整张清单。"
+ },
+ "Pharmacies near me": {
+  "de": "Apotheken in der Nähe",
+  "es": "Farmacias cerca",
+  "fr": "Pharmacies à proximité",
+  "hi": "पास की फ़ार्मेसी",
+  "it": "Farmacie vicine",
+  "ja": "近くの薬局",
+  "pt": "Farmácias perto de mim",
+  "zh": "附近的药店"
+ },
+ "Phone face-down, start a focus timer": {
+  "de": "Handy umdrehen, Fokus-Timer starten",
+  "es": "Teléfono boca abajo y pon un temporizador de concentración",
+  "fr": "Téléphone retourné, lancez un minuteur de concentration",
+  "hi": "फ़ोन उल्टा रखें, फ़ोकस टाइमर शुरू करें",
+  "it": "Telefono a faccia in giù, avvia un timer di concentrazione",
+  "ja": "スマホを伏せて集中タイマーを開始",
+  "pt": "Celular virado para baixo, comece um timer de foco",
+  "zh": "手机扣过来，开始专注计时"
+ },
+ "Pick the ONE thing that matters most today": {
+  "de": "Wähl die EINE Sache, die heute am wichtigsten ist",
+  "es": "Elige la ÚNICA cosa que más importa hoy",
+  "fr": "Choisissez LA chose qui compte le plus aujourd'hui",
+  "hi": "आज की सबसे ज़रूरी एक चीज़ चुनें",
+  "it": "Scegli L'UNICA cosa più importante di oggi",
+  "ja": "今日いちばん大事なことを1つ選ぶ",
+  "pt": "Escolha a ÚNICA coisa mais importante hoje",
+  "zh": "选出今天最重要的那一件事"
+ },
+ "Plan My Day": {
+  "de": "Meinen Tag planen",
+  "es": "Planear mi día",
+  "fr": "Planifier ma journée",
+  "hi": "मेरा दिन प्लान करें",
+  "it": "Pianifica la giornata",
+  "ja": "今日の計画",
+  "pt": "Planear o meu dia",
+  "zh": "规划我的一天"
+ },
+ "Quick & light": {
+  "de": "Kurz & leicht",
+  "es": "Rápido y ligero",
+  "fr": "Rapide et léger",
+  "hi": "झटपट और हल्का",
+  "it": "Rapido e leggero",
+  "ja": "さっと軽く",
+  "pt": "Rápido e leve",
+  "zh": "简单快速"
+ },
+ "Quick win between bigger tasks.": {
+  "de": "Schneller Erfolg zwischen größeren Aufgaben.",
+  "es": "Logro rápido entre tareas grandes.",
+  "fr": "Petite victoire entre deux grosses tâches.",
+  "hi": "बड़े कामों के बीच एक झटपट जीत।",
+  "it": "Piccola vittoria tra compiti più grandi.",
+  "ja": "大きな用事の合間の、すぐ終わる一つ。",
+  "pt": "Vitória rápida entre tarefas maiores.",
+  "zh": "大任务之间的小胜利。"
+ },
+ "Re-plan": {
+  "de": "Neu planen",
+  "es": "Volver a planificar",
+  "fr": "Replanifier",
+  "hi": "फिर से प्लान करें",
+  "it": "Ripianifica",
+  "ja": "プランを作り直す",
+  "pt": "Replanejar",
+  "zh": "重新规划"
+ },
+ "Read my mood": {
+  "de": "Stimmung erkennen",
+  "es": "Leer mi ánimo",
+  "fr": "Lire mon humeur",
+  "hi": "मेरा मूड समझें",
+  "it": "Leggi il mio umore",
+  "ja": "気分を読み取る",
+  "pt": "Ler meu humor",
+  "zh": "读懂我的状态"
+ },
+ "Reading your screenshot…": {
+  "de": "Screenshot wird gelesen …",
+  "es": "Leyendo tu captura…",
+  "fr": "Lecture de votre capture…",
+  "hi": "आपका स्क्रीनशॉट पढ़ रहे हैं…",
+  "it": "Lettura dello screenshot…",
+  "ja": "スクリーンショットを読み取り中…",
+  "pt": "Lendo sua captura…",
+  "zh": "正在读取截图…"
+ },
+ "Recharged for the next one.": {
+  "de": "Aufgeladen für den nächsten Schritt.",
+  "es": "Con energía para el siguiente.",
+  "fr": "Rechargé pour la suite.",
+  "hi": "अगले काम के लिए फिर से ऊर्जा।",
+  "it": "Ricaricato per il prossimo.",
+  "ja": "次に向けて充電完了。",
+  "pt": "Recarregado para o próximo.",
+  "zh": "为下一件事充好电。"
+ },
+ "Rest, water and something light to eat": {
+  "de": "Ausruhen, trinken und etwas Leichtes essen",
+  "es": "Descansar, agua y algo ligero de comer",
+  "fr": "Repos, eau et quelque chose de léger à manger",
+  "hi": "आराम, पानी और कुछ हल्का खाना",
+  "it": "Riposo, acqua e qualcosa di leggero",
+  "ja": "休んで、水分と軽い食事を",
+  "pt": "Descansar, água e algo leve para comer",
+  "zh": "休息、喝水、吃点清淡的"
+ },
+ "Right after the last stop — one trip instead of two.": {
+  "de": "Direkt nach dem letzten Halt – ein Weg statt zwei.",
+  "es": "Justo después de la última parada: un viaje en vez de dos.",
+  "fr": "Juste après le dernier arrêt — un trajet au lieu de deux.",
+  "hi": "पिछले पड़ाव के ठीक बाद — दो की जगह एक ही बार जाना।",
+  "it": "Subito dopo l'ultima tappa: un viaggio invece di due.",
+  "ja": "前の用事のすぐ後に。2回ではなく1回の外出で。",
+  "pt": "Logo depois da última parada — uma viagem em vez de duas.",
+  "zh": "紧接上一站——一趟出门代替两趟。"
+ },
+ "Set a timer — stop when it rings": {
+  "de": "Timer stellen – aufhören, wenn er klingelt",
+  "es": "Pon un temporizador: para cuando suene",
+  "fr": "Mettez un minuteur — arrêtez quand il sonne",
+  "hi": "टाइमर लगाएँ — बजने पर रुक जाएँ",
+  "it": "Imposta un timer: fermati quando suona",
+  "ja": "タイマーをセット。鳴ったら終わり",
+  "pt": "Ponha um timer — pare quando tocar",
+  "zh": "定个计时器——响了就停"
+ },
+ "Share as a picture": {
+  "de": "Als Bild teilen",
+  "es": "Compartir como imagen",
+  "fr": "Partager en image",
+  "hi": "तस्वीर के रूप में शेयर करें",
+  "it": "Condividi come immagine",
+  "ja": "画像で共有",
+  "pt": "Partilhar como imagem",
+  "zh": "以图片分享"
+ },
+ "Share as text": {
+  "de": "Als Text teilen",
+  "es": "Compartir como texto",
+  "fr": "Partager en texte",
+  "hi": "टेक्स्ट के रूप में शेयर करें",
+  "it": "Condividi come testo",
+  "ja": "テキストで共有",
+  "pt": "Partilhar como texto",
+  "zh": "以文字分享"
+ },
+ "Short rest": {
+  "de": "Kurze Pause",
+  "es": "Descanso corto",
+  "fr": "Courte pause",
+  "hi": "छोटा आराम",
+  "it": "Breve pausa",
+  "ja": "ひと休み",
+  "pt": "Pausa curta",
+  "zh": "短暂休息"
+ },
+ "Sit or lie down for a few minutes": {
+  "de": "Ein paar Minuten sitzen oder liegen",
+  "es": "Siéntate o túmbate unos minutos",
+  "fr": "Asseyez-vous ou allongez-vous quelques minutes",
+  "hi": "कुछ मिनट बैठें या लेटें",
+  "it": "Siediti o sdraiati qualche minuto",
+  "ja": "数分座るか横になる",
+  "pt": "Sente ou deite por alguns minutos",
+  "zh": "坐下或躺几分钟"
+ },
+ "Sit up and put your feet on the floor": {
+  "de": "Aufsetzen und Füße auf den Boden",
+  "es": "Siéntate y pon los pies en el suelo",
+  "fr": "Asseyez-vous et posez les pieds par terre",
+  "hi": "उठकर बैठें और पैर ज़मीन पर रखें",
+  "it": "Mettiti seduto e appoggia i piedi a terra",
+  "ja": "起き上がって足を床に",
+  "pt": "Sente e coloque os pés no chão",
+  "zh": "坐起来，双脚着地"
+ },
+ "Something light — toast, fruit, soup": {
+  "de": "Etwas Leichtes – Toast, Obst, Suppe",
+  "es": "Algo ligero: tostada, fruta, sopa",
+  "fr": "Quelque chose de léger — toast, fruit, soupe",
+  "hi": "कुछ हल्का — टोस्ट, फल, सूप",
+  "it": "Qualcosa di leggero: toast, frutta, zuppa",
+  "ja": "軽いもの — トースト、果物、スープ",
+  "pt": "Algo leve — torrada, fruta, sopa",
+  "zh": "清淡点——吐司、水果、汤"
+ },
+ "Stand up and stretch your arms up once": {
+  "de": "Aufstehen und die Arme einmal hochstrecken",
+  "es": "Ponte de pie y estira los brazos una vez",
+  "fr": "Levez-vous et étirez les bras une fois",
+  "hi": "खड़े होकर एक बार हाथ ऊपर फैलाएँ",
+  "it": "Alzati e allunga le braccia una volta",
+  "ja": "立ち上がって一度腕を上に伸ばす",
+  "pt": "Levante e estique os braços uma vez",
+  "zh": "站起来，向上伸展一次手臂"
+ },
+ "Start in": {
+  "de": "Start in",
+  "es": "Empezar en",
+  "fr": "Commencer dans",
+  "hi": "इतनी देर में शुरू",
+  "it": "Inizia tra",
+  "ja": "開始まで",
+  "pt": "Começar em",
+  "zh": "开始于"
+ },
+ "Start now": {
+  "de": "Jetzt starten",
+  "es": "Empezar ya",
+  "fr": "Commencer maintenant",
+  "hi": "अभी शुरू करें",
+  "it": "Inizia ora",
+  "ja": "今すぐ開始",
+  "pt": "Começar agora",
+  "zh": "现在开始"
+ },
+ "Start with the spot you see most": {
+  "de": "Fang mit der Stelle an, die du am häufigsten siehst",
+  "es": "Empieza por el rincón que más ves",
+  "fr": "Commencez par l'endroit que vous voyez le plus",
+  "hi": "उस जगह से शुरू करें जो सबसे ज़्यादा दिखती है",
+  "it": "Inizia dal punto che vedi di più",
+  "ja": "いちばん目に入る場所から",
+  "pt": "Comece pelo canto que você mais vê",
+  "zh": "从最常看到的地方开始"
+ },
+ "Stop at a natural break and note where you left off": {
+  "de": "An einer passenden Stelle aufhören und notieren, wo du warst",
+  "es": "Para en una pausa natural y anota dónde lo dejaste",
+  "fr": "Arrêtez-vous à une pause naturelle et notez où vous en êtes",
+  "hi": "सही ठहराव पर रुकें और लिख लें कि कहाँ छोड़ा",
+  "it": "Fermati a una pausa naturale e annota dove sei arrivato",
+  "ja": "区切りのいいところで止めて、続きをメモ",
+  "pt": "Pare num intervalo natural e anote onde parou",
+  "zh": "在自然的停顿处停下，记下做到哪里"
+ },
+ "Stores near me": {
+  "de": "Geschäfte in der Nähe",
+  "es": "Tiendas cerca",
+  "fr": "Magasins à proximité",
+  "hi": "पास की दुकानें",
+  "it": "Negozi vicini",
+  "ja": "近くのお店",
+  "pt": "Lojas perto de mim",
+  "zh": "附近的商店"
+ },
+ "Talk": {
+  "de": "Sprechen",
+  "es": "Hablar",
+  "fr": "Parler",
+  "hi": "बोलें",
+  "it": "Parla",
+  "ja": "話す",
+  "pt": "Falar",
+  "zh": "说话"
+ },
+ "Tell me at least one thing you need to do — even a small one.": {
+  "de": "Nenn mir mindestens eine Sache, die du erledigen musst – auch eine kleine.",
+  "es": "Dime al menos una cosa que tengas que hacer, aunque sea pequeña.",
+  "fr": "Dites-moi au moins une chose à faire — même petite.",
+  "hi": "कम से कम एक काम बताइए — छोटा ही सही।",
+  "it": "Dimmi almeno una cosa da fare, anche piccola.",
+  "ja": "やることを少なくとも1つ教えてください。小さなことでも大丈夫。",
+  "pt": "Me diga pelo menos uma coisa que precisa fazer — mesmo pequena.",
+  "zh": "至少告诉我一件要做的事——小事也行。"
+ },
+ "That's off your mind.": {
+  "de": "Das ist aus dem Kopf.",
+  "es": "Eso ya no te preocupa.",
+  "fr": "C'est sorti de votre tête.",
+  "hi": "वह दिमाग़ से उतर गया।",
+  "it": "Non ci devi più pensare.",
+  "ja": "気がかりがひとつ消えました。",
+  "pt": "Isso saiu da sua cabeça.",
+  "zh": "这件事不用再想了。"
+ },
+ "The hardest part is the first move — this one is tiny on purpose.": {
+  "de": "Das Schwerste ist der erste Schritt – dieser ist absichtlich winzig.",
+  "es": "Lo más difícil es el primer paso: este es pequeño a propósito.",
+  "fr": "Le plus dur, c'est le premier pas — celui-ci est volontairement minuscule.",
+  "hi": "सबसे मुश्किल पहला कदम है — इसलिए यह जानबूझकर बहुत छोटा है।",
+  "it": "La parte più difficile è il primo passo: questo è piccolissimo apposta.",
+  "ja": "いちばん大変なのは最初の一歩。だからわざと小さくしています。",
+  "pt": "O mais difícil é o primeiro passo — este é pequeno de propósito.",
+  "zh": "最难的是第一步——所以这一步特意很小。"
+ },
+ "The work weight is lighter, and you can stop thinking about it.": {
+  "de": "Die Arbeit wiegt weniger, und du kannst aufhören, daran zu denken.",
+  "es": "El peso del trabajo es menor y puedes dejar de pensar en él.",
+  "fr": "Le poids du travail est plus léger, vous pouvez arrêter d'y penser.",
+  "hi": "काम का बोझ हल्का हुआ, अब इसके बारे में सोचना बंद कर सकते हैं।",
+  "it": "Il peso del lavoro è più leggero e puoi smettere di pensarci.",
+  "ja": "仕事の重荷が軽くなり、もう考えなくて大丈夫。",
+  "pt": "O peso do trabalho ficou menor e você pode parar de pensar nisso.",
+  "zh": "工作的压力轻了，可以不再惦记了。"
+ },
+ "Think it through": {
+  "de": "Durchdenken",
+  "es": "Piénsalo bien",
+  "fr": "Y voir clair",
+  "hi": "सोच-समझ लें",
+  "it": "Pensaci su",
+  "ja": "じっくり考える",
+  "pt": "Pense com calma",
+  "zh": "理一理思路"
+ },
+ "Three slow breaths": {
+  "de": "Drei langsame Atemzüge",
+  "es": "Tres respiraciones lentas",
+  "fr": "Trois respirations lentes",
+  "hi": "तीन धीमी साँसें",
+  "it": "Tre respiri lenti",
+  "ja": "ゆっくり3回深呼吸",
+  "pt": "Três respirações lentas",
+  "zh": "三次慢呼吸"
+ },
+ "Tight on time, so it's ordered for speed — the must-dos first.": {
+  "de": "Wenig Zeit – darum nach Tempo sortiert, das Wichtigste zuerst.",
+  "es": "Vas justo de tiempo, así que está ordenado por rapidez: lo imprescindible primero.",
+  "fr": "Peu de temps, donc ordonné pour aller vite — l'indispensable d'abord.",
+  "hi": "समय कम है, इसलिए तेज़ी के हिसाब से क्रम — ज़रूरी काम पहले।",
+  "it": "Poco tempo, quindi ordinato per velocità: prima l'indispensabile.",
+  "ja": "時間がないので速さ優先の順番。必須のことから。",
+  "pt": "Pouco tempo, então em ordem de rapidez — o essencial primeiro.",
+  "zh": "时间紧，所以按速度排序——必须做的先来。"
+ },
+ "Tomorrow, 8 AM": {
+  "de": "Morgen, 8 Uhr",
+  "es": "Mañana, 8:00",
+  "fr": "Demain, 8 h",
+  "hi": "कल, सुबह 8 बजे",
+  "it": "Domani, ore 8",
+  "ja": "明日 8:00",
+  "pt": "Amanhã, 8h",
+  "zh": "明天早上8点"
+ },
+ "Two-minute start": {
+  "de": "Zwei-Minuten-Start",
+  "es": "Inicio de dos minutos",
+  "fr": "Démarrage en deux minutes",
+  "hi": "दो मिनट की शुरुआत",
+  "it": "Partenza in due minuti",
+  "ja": "2分間スタート",
+  "pt": "Começo de dois minutos",
+  "zh": "两分钟开始"
+ },
+ "Warm water, not hot, if you're unwell": {
+  "de": "Warmes, nicht heißes Wasser, wenn du krank bist",
+  "es": "Agua tibia, no caliente, si no te encuentras bien",
+  "fr": "De l'eau tiède, pas chaude, si vous n'êtes pas bien",
+  "hi": "तबीयत ठीक न हो तो गुनगुना पानी, गरम नहीं",
+  "it": "Acqua tiepida, non calda, se non stai bene",
+  "ja": "体調が悪いなら熱すぎないお湯で",
+  "pt": "Água morna, não quente, se não estiver bem",
+  "zh": "身体不适时用温水，别太烫"
+ },
+ "While you're out: the pharmacy aisle for anything you need": {
+  "de": "Unterwegs: in der Apothekenabteilung holen, was du brauchst",
+  "es": "Ya que sales: el pasillo de farmacia para lo que necesites",
+  "fr": "En passant : le rayon pharmacie pour ce qu'il vous faut",
+  "hi": "बाहर जाते समय: फ़ार्मेसी वाले हिस्से से जो चाहिए",
+  "it": "Già che sei fuori: il reparto farmacia per ciò che ti serve",
+  "ja": "ついでに：薬コーナーで必要なものを",
+  "pt": "Aproveitando: o corredor da farmácia para o que precisar",
+  "zh": "顺便去药品区买需要的东西"
+ },
+ "You don't have to do it all at full speed today. Small steps, rest in between — doing it gently still gets it done.": {
+  "de": "Du musst heute nicht alles mit vollem Tempo machen. Kleine Schritte, Pausen dazwischen – sanft schaffst du es trotzdem.",
+  "es": "Hoy no tienes que hacerlo todo a toda velocidad. Pasos pequeños, descansos entre medias: hacerlo con calma también lo saca adelante.",
+  "fr": "Pas besoin de tout faire à fond aujourd'hui. Petits pas, pauses entre deux — en douceur, ça se fait quand même.",
+  "hi": "आज सब कुछ पूरी रफ़्तार से करना ज़रूरी नहीं। छोटे कदम, बीच में आराम — धीरे करके भी काम पूरा होता है।",
+  "it": "Oggi non devi fare tutto a tutta velocità. Piccoli passi, pause in mezzo: con calma si finisce lo stesso.",
+  "ja": "今日は全力でなくて大丈夫。小さな一歩と休憩をはさんで、ゆっくりでもちゃんと終わります。",
+  "pt": "Você não precisa fazer tudo a toda hoje. Passos pequenos, pausas no meio — com calma também dá conta.",
+  "zh": "今天不必全速前进。小步走，中间休息——慢慢来也能做完。"
+ },
+ "You're up. That was the hardest step of the day.": {
+  "de": "Du bist auf. Das war der schwerste Schritt des Tages.",
+  "es": "Ya estás arriba. Ese fue el paso más difícil del día.",
+  "fr": "Vous êtes debout. C'était l'étape la plus dure de la journée.",
+  "hi": "आप उठ गए। यह दिन का सबसे मुश्किल कदम था।",
+  "it": "Sei in piedi. Era il passo più difficile della giornata.",
+  "ja": "起きられました。今日いちばん大変な一歩でした。",
+  "pt": "Você levantou. Esse foi o passo mais difícil do dia.",
+  "zh": "你起来了。这是今天最难的一步。"
+ },
+ "You've got what you need to feel better.": {
+  "de": "Du hast, was du brauchst, um dich besser zu fühlen.",
+  "es": "Tienes lo que necesitas para sentirte mejor.",
+  "fr": "Vous avez ce qu'il faut pour aller mieux.",
+  "hi": "बेहतर महसूस करने के लिए जो चाहिए, वह आपके पास है।",
+  "it": "Hai quello che ti serve per stare meglio.",
+  "ja": "元気になるためのものがそろいました。",
+  "pt": "Você tem o que precisa para se sentir melhor.",
+  "zh": "你有了让自己好起来的东西。"
+ },
+ "Your best focus block, with the small stuff out of the way first.": {
+  "de": "Dein bester Fokus-Block, nachdem der Kleinkram erledigt ist.",
+  "es": "Tu mejor bloque de concentración, con lo pequeño ya resuelto.",
+  "fr": "Votre meilleur moment de concentration, une fois les petites choses faites.",
+  "hi": "छोटे काम निपटाकर आपका सबसे अच्छा फ़ोकस समय।",
+  "it": "Il tuo blocco di concentrazione migliore, tolte prima le piccole cose.",
+  "ja": "細かいことを片づけたあとの、最も集中できる時間。",
+  "pt": "Seu melhor bloco de foco, com as coisinhas resolvidas antes.",
+  "zh": "先处理小事，再进入最专注的时段。"
+ },
+ "Your body first — everything after goes easier.": {
+  "de": "Zuerst dein Körper – danach geht alles leichter.",
+  "es": "Primero tu cuerpo: todo lo demás será más fácil.",
+  "fr": "Votre corps d'abord — tout le reste sera plus facile.",
+  "hi": "पहले शरीर — उसके बाद सब आसान होता है।",
+  "it": "Prima il corpo: dopo tutto è più facile.",
+  "ja": "まず体を。あとが楽になります。",
+  "pt": "Seu corpo primeiro — o resto fica mais fácil.",
+  "zh": "先照顾身体——之后都更轻松。"
+ },
+ "Your body's asking for it — everything after goes easier on a little fuel.": {
+  "de": "Dein Körper braucht das – mit etwas Energie geht alles danach leichter.",
+  "es": "Tu cuerpo lo pide: con un poco de energía todo lo demás es más fácil.",
+  "fr": "Votre corps le demande — avec un peu d'énergie, la suite est plus facile.",
+  "hi": "शरीर यही माँग रहा है — थोड़ी ऊर्जा से आगे सब आसान होगा।",
+  "it": "Il corpo lo chiede: con un po' di energia il resto è più facile.",
+  "ja": "体が求めています。少し栄養をとれば、あとが楽になります。",
+  "pt": "Seu corpo está pedindo — com um pouco de energia, o resto fica mais fácil.",
+  "zh": "身体需要它——补充一点能量，后面都更轻松。"
+ },
+ "Your plan as a picture": {
+  "de": "Dein Plan als Bild",
+  "es": "Tu plan como imagen",
+  "fr": "Votre plan en image",
+  "hi": "आपका प्लान तस्वीर में",
+  "it": "Il tuo piano come immagine",
+  "ja": "計画を画像に",
+  "pt": "O seu plano como imagem",
+  "zh": "你的计划图片"
+ },
+ "Your to-do list → a timed plan built around how you feel today.": {
+  "de": "Deine To-do-Liste → ein Zeitplan, der zu deinem Befinden heute passt.",
+  "es": "Tu lista de tareas → un plan con horas según cómo te sientes hoy.",
+  "fr": "Ta liste de tâches → un planning adapté à ton état du jour.",
+  "hi": "आपकी टू-डू सूची → आज आप कैसा महसूस करते हैं उसके हिसाब से समय वाली योजना।",
+  "it": "La tua lista di cose da fare → un piano con orari, su misura di come ti senti oggi.",
+  "ja": "やることリスト → 今日の体調に合わせた時間割。",
+  "pt": "Sua lista de tarefas → um plano com horários feito para como você se sente hoje.",
+  "zh": "你的待办清单 → 按你今天的状态排好的时间计划。"
+ },
+ "Your to-dos as a timed plan for how you feel": {
+  "de": "Deine Aufgaben als Zeitplan, passend zu deiner Verfassung",
+  "es": "Tus tareas como plan con horarios según cómo te sientes",
+  "fr": "Vos tâches en plan horaire selon votre forme",
+  "hi": "आपके काम, आपके मूड के हिसाब से समय-योजना में",
+  "it": "Le tue cose da fare in un piano orario adatto a come ti senti",
+  "ja": "気分に合わせた時間割つきのやることリスト",
+  "pt": "As tuas tarefas num plano com horas, conforme te sentes",
+  "zh": "按你的状态把待办排成有时间的计划"
+ },
+ "Add the plan to my calendar, with alerts": {
+  "de": "Plan in meinen Kalender, mit Erinnerungen",
+  "es": "Añadir el plan a mi calendario, con avisos",
+  "fr": "Ajouter le plan à mon agenda, avec alertes",
+  "hi": "प्लान को अलर्ट के साथ मेरे कैलेंडर में जोड़ें",
+  "it": "Aggiungi il piano al mio calendario, con avvisi",
+  "ja": "プランを通知付きでカレンダーに追加",
+  "pt": "Adicionar o plano ao meu calendário, com alertas",
+  "zh": "把计划加入日历，并设置提醒"
+ },
+ "Couldn't save — try Send the picture instead.": {
+  "de": "Speichern ging nicht – versuch stattdessen „Bild senden“.",
+  "es": "No se pudo guardar: prueba Enviar la imagen.",
+  "fr": "Enregistrement impossible — essayez plutôt Envoyer l'image.",
+  "hi": "सेव नहीं हो सका — इसके बजाय तस्वीर भेजें आज़माएँ।",
+  "it": "Impossibile salvare: prova Invia l'immagine.",
+  "ja": "保存できませんでした。代わりに「画像を送る」をお試しください。",
+  "pt": "Não foi possível guardar — experimente Enviar a imagem.",
+  "zh": "无法保存——请改用“发送图片”。"
+ },
+ "Go to the nearest store — the map button shows them": {
+  "de": "Geh zum nächsten Laden – der Kartenknopf zeigt sie",
+  "es": "Ve a la tienda más cercana: el botón del mapa te las muestra",
+  "fr": "Allez au magasin le plus proche — le bouton carte vous les montre",
+  "hi": "सबसे पास की दुकान पर जाएँ — मैप बटन उन्हें दिखाता है",
+  "it": "Vai al negozio più vicino: il pulsante mappa te li mostra",
+  "ja": "いちばん近いお店へ — 地図ボタンで表示できます",
+  "pt": "Vá à loja mais próxima — o botão do mapa mostra-as",
+  "zh": "去最近的商店——地图按钮会显示它们"
+ },
+ "Handled.": {
+  "de": "Erledigt.",
+  "es": "Hecho.",
+  "fr": "C'est réglé.",
+  "hi": "हो गया।",
+  "it": "Fatto.",
+  "ja": "済みました。",
+  "pt": "Tratado.",
+  "zh": "搞定了。"
+ },
+ "Made on your phone. What you type or say never leaves it.": {
+  "de": "Auf deinem Handy erstellt. Was du tippst oder sagst, verlässt es nie.",
+  "es": "Hecho en tu teléfono. Lo que escribes o dices nunca sale de él.",
+  "fr": "Fait sur votre téléphone. Ce que vous tapez ou dites n'en sort jamais.",
+  "hi": "आपके फ़ोन पर बना। आप जो लिखते या बोलते हैं, वह कभी बाहर नहीं जाता।",
+  "it": "Fatto sul tuo telefono. Ciò che scrivi o dici non ne esce mai.",
+  "ja": "スマホの中で作成。入力した内容や話した言葉が外に出ることはありません。",
+  "pt": "Feito no seu telemóvel. O que escreve ou diz nunca sai dele.",
+  "zh": "在你的手机上完成。你输入或说的内容绝不会离开手机。"
+ },
+ "Microphone access is off. Turn it on in Settings › Apps › Tenzy.": {
+  "de": "Mikrofonzugriff ist aus. Schalte ihn unter Einstellungen › Apps › Tenzy ein.",
+  "es": "El acceso al micrófono está desactivado. Actívalo en Ajustes › Aplicaciones › Tenzy.",
+  "fr": "L'accès au micro est désactivé. Activez-le dans Paramètres › Applications › Tenzy.",
+  "hi": "माइक्रोफ़ोन की अनुमति बंद है। सेटिंग्स › ऐप्स › Tenzy में इसे चालू करें।",
+  "it": "L'accesso al microfono è disattivato. Attivalo in Impostazioni › App › Tenzy.",
+  "ja": "マイクへのアクセスがオフです。設定 › アプリ › Tenzy でオンにしてください。",
+  "pt": "O acesso ao microfone está desligado. Ative-o em Definições › Apps › Tenzy.",
+  "zh": "麦克风权限已关闭。请在 设置 › 应用 › Tenzy 中开启。"
+ },
+ "Opened in your calendar — each step has an alert at its start time.": {
+  "de": "In deinem Kalender geöffnet – jeder Schritt erinnert dich zu seiner Startzeit.",
+  "es": "Abierto en tu calendario: cada paso tiene un aviso a su hora de inicio.",
+  "fr": "Ouvert dans votre agenda — chaque étape a une alerte à son heure de début.",
+  "hi": "आपके कैलेंडर में खोला गया — हर कदम पर उसके शुरू होने के समय अलर्ट है।",
+  "it": "Aperto nel tuo calendario: ogni passo ha un avviso all'ora di inizio.",
+  "ja": "カレンダーで開きました。各ステップの開始時刻に通知が届きます。",
+  "pt": "Aberto no seu calendário — cada passo tem um alerta à hora de início.",
+  "zh": "已在日历中打开——每一步都会在开始时提醒你。"
+ },
+ "Planned with Tenzy · Plan My Day": {
+  "de": "Geplant mit Tenzy · Plan My Day",
+  "es": "Planificado con Tenzy · Planifica mi día",
+  "fr": "Planifié avec Tenzy · Planifier ma journée",
+  "hi": "Tenzy के साथ प्लान किया · मेरा दिन प्लान करें",
+  "it": "Pianificato con Tenzy · Pianifica la mia giornata",
+  "ja": "Tenzyで計画 · 1日のプラン",
+  "pt": "Planeado com Tenzy · Planear o meu dia",
+  "zh": "由 Tenzy 规划 · 规划我的一天"
+ },
+ "Send the picture": {
+  "de": "Bild senden",
+  "es": "Enviar la imagen",
+  "fr": "Envoyer l'image",
+  "hi": "तस्वीर भेजें",
+  "it": "Invia l'immagine",
+  "ja": "画像を送る",
+  "pt": "Enviar a imagem",
+  "zh": "发送图片"
+ },
+ "Time for": {
+  "de": "Zeit für",
+  "es": "Es hora de",
+  "fr": "C'est l'heure de",
+  "hi": "अब समय है",
+  "it": "È ora di",
+  "ja": "次は",
+  "pt": "Hora de",
+  "zh": "该做"
+ },
+ "Water with it": {
+  "de": "Wasser dazu",
+  "es": "Con agua",
+  "fr": "Avec de l'eau",
+  "hi": "साथ में पानी",
+  "it": "Con dell'acqua",
+  "ja": "水も一緒に",
+  "pt": "Com água",
+  "zh": "配一杯水"
+ },
+ "min travel": {
+  "de": "Min. Weg",
+  "es": "min de trayecto",
+  "fr": "min de trajet",
+  "hi": "मिनट का सफ़र",
+  "it": "min di tragitto",
+  "ja": "分の移動",
+  "pt": "min de deslocamento",
+  "zh": "分钟路程"
+ },
+ "more steps": {
+  "de": "weitere Schritte",
+  "es": "pasos más",
+  "fr": "étapes de plus",
+  "hi": "और कदम",
+  "it": "altri passi",
+  "ja": "ステップ（ほか）",
+  "pt": "passos a mais",
+  "zh": "个其他步骤"
+ },
+ "incl.": {
+  "de": "inkl.",
+  "es": "incl.",
+  "fr": "incl.",
+  "hi": "सहित",
+  "it": "incl.",
+  "ja": "含む",
+  "pt": "incl.",
+  "zh": "含"
+ },
+ "min": {
+  "de": "Min.",
+  "es": "min",
+  "fr": "min",
+  "hi": "मिनट",
+  "it": "min",
+  "ja": "分",
+  "pt": "min",
+  "zh": "分钟"
+ },
+ "steps": {
+  "de": "Schritte",
+  "es": "pasos",
+  "fr": "étapes",
+  "hi": "कदम",
+  "it": "passi",
+  "ja": "ステップ",
+  "pt": "etapas",
+  "zh": "步"
+ },
+ "tomorrow": {
+  "de": "morgen",
+  "es": "mañana",
+  "fr": "demain",
+  "hi": "कल",
+  "it": "domani",
+  "ja": "明日",
+  "pt": "amanhã",
+  "zh": "明天"
+ },
+ "travel": {
+  "de": "Weg",
+  "es": "de trayecto",
+  "fr": "de trajet",
+  "hi": "आने-जाने का",
+  "it": "di tragitto",
+  "ja": "移動",
+  "pt": "de deslocação",
+  "zh": "路程"
  }
 }

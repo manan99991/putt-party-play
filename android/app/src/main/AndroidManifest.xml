@@ -173,6 +173,11 @@
             android:name=".tools.cards.FollowUpReceiver"
             android:exported="false" />
 
+        <!-- Plan My Day: a nudge as each step of the day's plan starts (inexact, no exact-alarm permission). -->
+        <receiver
+            android:name=".tools.untangle.UntangleReceiver"
+            android:exported="false" />
+
         <!-- Photo to Checklist: the 8:00 note of what's due (inexact, no exact-alarm permission); re-armed after a restart. -->
         <receiver
             android:name=".tools.planner.PlannerReceiver"

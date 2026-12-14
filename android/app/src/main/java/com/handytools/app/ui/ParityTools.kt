@@ -3,6 +3,7 @@ package com.handytools.app.ui
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ContentCut
 import androidx.compose.material.icons.outlined.Checklist
+import androidx.compose.material.icons.outlined.EventNote
 import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.Badge
 import androidx.compose.material.icons.outlined.Contacts
@@ -44,4 +45,9 @@ val PARITY_TOOLS = listOf(
             "rota", "chore chart", "sticky notes", "week plan", "handwritten list", "board"),
         about = "Snap a whiteboard, wall calendar, list or schedule. It becomes a planner you can tick off, with a morning note of what's due.",
         tint = Color(0xFFF97316), vicon = Icons.Outlined.Checklist),
+    HTool("untangle", "Plan My Day", "Your to-dos as a timed plan for how you feel", 0, 0,
+        listOf("plan my day", "untangle", "organize my day", "organise my day", "my day", "to do", "to-do", "todo", "overwhelmed", "overwhelm", "tasks", "errands",
+            "schedule my day", "not feeling well", "day plan", "reminders for my tasks", "tired", "low energy"),
+        about = "Your to-do list → a timed plan built around how you feel today.",
+        tint = Color(0xFF22C55E), vicon = Icons.Outlined.EventNote),
 )

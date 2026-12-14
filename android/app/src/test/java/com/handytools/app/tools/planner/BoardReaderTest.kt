@@ -66,4 +66,11 @@ class BoardReaderTest {
             b.people.map { Triple(it.person, it.day, it.what) }.toSet())
         assertEquals(java.time.LocalDate.of(2026, 12, 16), BoardReader.nextDay("Wed", now.toLocalDate()))
     }
+
+    @Test fun anEmptyBoxReadIntoTheWordIsABox() {
+        assertEquals(Triple("milk", false, true), BoardReader.item("(omilk"))
+        assertEquals(Triple("bread", false, true), BoardReader.item("[0bread"))
+        assertEquals("(optional) milk", BoardReader.item("(optional) milk").first)
+        assertEquals("eggs", BoardReader.item("[x] eggs").first)
+    }
 }

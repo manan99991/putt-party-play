@@ -161,7 +161,7 @@ val TOOLS = listOf(
         listOf("scrub","scrubber","blur","hide","face","faces","plate","licence","license","redact","anonymize","privacy","metadata","exif","gps","location","strip","personal"),
         about = "Blur faces and licence plates and strip hidden location and metadata from a photo before you post it — the covered pixels are gone for good."),
     HTool("thinking", "Thinking tools", "Untangle a task, plan your day", 0, 0,
-        listOf("think","thinking","plan","planner","day","my day","clear","head","brain","dump","todo","tasks","organise","organize","untangle","overwhelm","focus","break down","steps","mind"),
+        listOf("think","thinking","plan","planner","clear","head","brain","dump","todo","tasks","organise","organize","focus","break down","steps","mind"),
         about = "Dump everything on your mind and get it back as clean, deduped tasks — each already wired to your phone's apps: Directions on Maps, a one-tap Call, and dated steps added to your Calendar in a tap. All on your phone.",
         tint = Color(0xFF7C3AED), vicon = Icons.Outlined.Psychology),
     HTool("voice", "Voice", "Record, transcribe & trim", R.drawable.tool_voice, R.drawable.card_voice,
