@@ -458,6 +458,9 @@ object TextTidy {
             Block.REWRITE -> out += LookGroup(i, "style", "Try another tone", REWRITE_STYLES, "clear")
             Block.SUMMARIZE -> { out += LookGroup(i, "sentences", "How long", SUMMARY_LENGTHS, "3"); out += LookGroup(i, "format", "Layout", SUMMARY_FORMATS, "text") }
             Block.READ_ALOUD -> out += LookGroup(i, "speed", "Speed", READ_SPEEDS, "normal")
+            // The celebrations nearest in the calendar first, as the iPhone's menu orders them.
+            Block.VIDEO_CELEBRATE -> out += LookGroup(i, "theme", "Try another celebration",
+                com.handytools.app.tools.studio.CelebrateThemes.ordered().take(8).map { it.id to "${it.emoji} ${it.name}" }, "")
             else -> {}
         }
         val resize = blocks.indexOf(Block.RESIZE_PHOTO)

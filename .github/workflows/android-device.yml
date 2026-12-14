@@ -19,7 +19,7 @@ permissions:
 
 concurrency:
   # The parity branch checks its own tools side by side with the main run, never cancelling it.
-  group: android-device-${{ github.ref_name == 'android-parity' && 'parity' || 'main' }}
+  group: android-device-${{ startsWith(github.ref_name, 'android-parity') && github.ref_name || 'main' }}
   cancel-in-progress: true
 
 jobs:
@@ -66,7 +66,7 @@ jobs:
           # The private test photos (people), for the backgrounds and funny faces: decrypted here only, pushed to the
           # emulator under plain numbered names, and the decrypted copies removed. Nothing about them is printed but counts.
           # The parity branch's tests use made-up pictures only: no private photos there.
-          if [ -n "$TEST_PHOTOS_KEY" ] && [ "${{ github.ref_name }}" != "android-parity" ]; then
+          if [ -n "$TEST_PHOTOS_KEY" ] && [ "${{ github.ref_name }}" != "android-parity" ] && [ "${{ github.ref_name }}" != "android-parity-builder" ] && [ "${{ github.ref_name }}" != "android-parity-partials" ]; then
             mkdir -p "$RUNNER_TEMP/real"
             openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 -md sha256 -in ios/RealPhotos/private.zip.enc -out "$RUNNER_TEMP/private.zip" -pass env:TEST_PHOTOS_KEY \
               && unzip -q -o "$RUNNER_TEMP/private.zip" -d "$RUNNER_TEMP/real" && rm -f "$RUNNER_TEMP/private.zip"
@@ -83,12 +83,14 @@ jobs:
           CLASSES=com.handytools.app.AnimateOnDeviceTest,com.handytools.app.StudioOnDeviceTest,com.handytools.app.AutorunsOnDeviceTest,com.handytools.app.FaceFunOnDeviceTest,com.handytools.app.TimeMachineOnDeviceTest
           # The parity branch runs the ported tools' output checks only.
           if [ "${{ github.ref_name }}" = "android-parity" ]; then CLASSES=com.handytools.app.ParityOnDeviceTest,com.handytools.app.ParityScreensTest; fi
+          # The builder parity branch: Celebrate, the ready-made tools and the new pages.
+          if [ "${{ github.ref_name }}" = "android-parity-builder" ]; then CLASSES=com.handytools.app.BuilderParityOnDeviceTest,com.handytools.app.BuilderParityScreensTest; fi
           adb shell am instrument -w -r -e class $CLASSES \
             com.tenzy.toolkit.test/androidx.test.runner.AndroidJUnitRunner 2>&1 | tee device-tests.log
           # What each test said, and why any failed (test names and assertion messages only).
           grep -E "INSTRUMENTATION_STATUS: test=|INSTRUMENTATION_STATUS_CODE|AssertionError|Exception:|^OK \(|FAILURES|Tests run" device-tests.log | head -80 || true
           echo "---- What the people tests measured (numbers only)"
-          adb logcat -d -v brief 2>/dev/null | grep -o -E "(PEOPLE|AUTORUN|FACEFUN|ANIMATE|PARITY)\|.*" | head -120 || true
+          adb logcat -d -v brief 2>/dev/null | grep -o -E "(PEOPLE|AUTORUN|FACEFUN|ANIMATE|PARITY|BPARITY)\|.*" | head -120 || true
           # The Face fun pictures (a drawn face only — never a real photo), to look at.
           mkdir -p "$RUNNER_TEMP/facefun"
           adb exec-out run-as com.tenzy.toolkit tar -c -C files facefun > "$RUNNER_TEMP/facefun.tar" 2>/dev/null \
@@ -99,6 +101,9 @@ jobs:
             && tar -x -C "$RUNNER_TEMP" -f "$RUNNER_TEMP/animate.tar" && rm -f "$RUNNER_TEMP/animate.tar" || echo "the renders couldn't be pulled"
           echo "renders pulled: $(ls "$RUNNER_TEMP/animate" 2>/dev/null | wc -l)"
           adb logcat -d -v brief 2>/dev/null | grep -E "Animate" | head -40 || true
+          # Celebrate's frames (made-up clips only), to look at.
+          adb exec-out run-as com.tenzy.toolkit tar -c -C files celebrate > "$RUNNER_TEMP/celebrate.tar" 2>/dev/null \
+            && tar -x -C "$RUNNER_TEMP" -f "$RUNNER_TEMP/celebrate.tar" && rm -f "$RUNNER_TEMP/celebrate.tar" || echo "no celebrate frames"
           echo "---- Media3 / app errors from the device log"
           adb logcat -d -v brief '*:E' 2>/dev/null | grep -E "Transformer|ExportException|media3|AndroidRuntime|com.tenzy" | head -60 || true
           grep -q "^OK (" device-tests.log || exit 1
@@ -108,6 +113,12 @@ jobs:
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
           if [ -n "$(ls -A "$RUNNER_TEMP/animate" 2>/dev/null)" ]; then bash .github/publish-log.sh android-animate "$RUNNER_TEMP/animate" || true; fi
+
+      - name: Publish Celebrate's frames (made-up clips only)
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          if [ -n "$(ls -A "$RUNNER_TEMP/celebrate" 2>/dev/null)" ]; then bash .github/publish-log.sh android-celebrate-${{ github.ref_name }} "$RUNNER_TEMP/celebrate" || true; fi
 
       - name: Publish the Face fun pictures (a drawn face only)
         if: always()

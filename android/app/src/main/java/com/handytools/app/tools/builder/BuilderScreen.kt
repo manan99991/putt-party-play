@@ -120,7 +120,7 @@ private fun defaults(b: Block): Map<String, String> = when (b) {
     Block.EMOJI_FACES -> mapOf("emoji" to TextTidy.FACE_EMOJIS[0]); Block.MEME -> mapOf("top" to "", "bottom" to "")
     Block.VIDEO_SPEED -> mapOf("speed" to "slow"); Block.VIDEO_LOOP -> mapOf("style" to "boomerang")
     Block.ART_FILTER -> mapOf("style" to "sketch"); Block.VOICE_CHANGE -> mapOf("voice" to "chipmunk")
-    Block.POST_TO -> mapOf("platform" to "tiktok")
+    Block.POST_TO -> mapOf("platform" to "tiktok"); Block.VIDEO_CELEBRATE -> mapOf("theme" to "", "text" to "")
     else -> emptyMap()
 }
 
@@ -758,6 +758,7 @@ private fun StepSettings(s: Step, onChange: (Step) -> Unit) {
                     style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
             }
         }
+        Block.VIDEO_CELEBRATE -> CelebrateStepSettings(s.settings["theme"] ?: "", s.settings["text"] ?: "", { set("theme", it) }) { set("text", it) }
         Block.VIDEO_LOOP -> Row {
             listOf("boomerang" to "Forwards and back", "reverse" to "Backwards").forEach { (id, label) ->
                 TextButton({ set("style", id) }) { Text(if ((if (s.settings["style"] == "reverse") "reverse" else "boomerang") == id) "● $label" else label) }
@@ -843,6 +844,9 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
     var remakeStart by remember { mutableStateOf(0L) }
     var batch by remember { mutableStateOf<List<BatchItem>>(emptyList()) }
     var progress by remember { mutableStateOf("") }
+    // When the current run began, for the running clock under it.
+    var busySince by remember { mutableStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(busy) { if (busy) busySince = System.currentTimeMillis() }
     // What each result of a many-at-once run is called in the list: a photo, or a file.
     var noun by remember { mutableStateOf("Photo") }
     val premium by HandyApp.instance.billing.isPremium.collectAsState()
@@ -903,7 +907,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
             // For "one PDF for everything" each page keeps its picture and the pictures are joined at the end.
             val perPage = live().let { it.copy(steps = it.stepsPerPage) }
             val pages = ArrayList<android.graphics.Bitmap>()
-            var joinable = chain.combine || chain.collage || chain.gif || chain.versus
+            var joinable = chain.combine || chain.collage || chain.gif || chain.versus || chain.flipbook
             noun = "Photo"
             picked.forEachIndexed { i, uri ->
                 progress = "Working… ${i + 1} of ${picked.size}"
@@ -912,7 +916,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
                 val r = if (perPage.steps.isEmpty()) Outcome.Done(Payload.Pic(bmp)) else ChainRunner.run(perPage, Payload.Pic(bmp))
                 when (r) {
                     is Outcome.Done -> {
-                        if (chain.combine || chain.collage || chain.gif || chain.versus) when (val v = r.value) {
+                        if (chain.combine || chain.collage || chain.gif || chain.versus || chain.flipbook) when (val v = r.value) {
                             is Payload.Pic -> pages.add(v.bmp)
                             is Payload.Doc -> BitmapFactory.decodeByteArray(v.bytes, 0, v.bytes.size)?.takeIf { v.kind == Kind.PHOTO_FILE }?.let { pages.add(it) } ?: run { joinable = false }
                             else -> joinable = false
@@ -929,6 +933,24 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
                     result = Payload.Pic(one); keep(Payload.Pic(one))
                     joined = withContext(Dispatchers.Default) { keepSmall(listOf(pages.first(), pages.last())) }; look = "side"
                 } else message = "Before and after needs two photos: pick the before and the after together."
+                busy = false; progress = ""
+                return@launch
+            }
+            if (chain.flipbook) {
+                // A flipbook plays the photos as a page-turning riffle video: the Animate tool's engine and page curl, shaped to the photos.
+                if (joinable && pages.size >= 2) {
+                    val small = withContext(Dispatchers.Default) { keepSmall(pages) }
+                    progress = "Turning the pages…"
+                    RunProgress.begin()
+                    val made = try {
+                        withContext(Dispatchers.Default) {
+                            com.handytools.app.tools.animate.AnimateRender.render(small, com.handytools.app.tools.animate.AnimatePlan.settingsFor(small.map { it.width to it.height },
+                                com.handytools.app.tools.animate.AnimatePlan.Style.FLIPBOOK), File(ctx.cacheDir, "animate")) { p -> RunProgress.set(p) }
+                        }
+                    } finally { RunProgress.end() }
+                    if (made != null) { result = Payload.Clip(Uri.fromFile(made)); keep(Payload.Clip(Uri.fromFile(made))) }
+                    else message = "The flipbook couldn't be made on this phone. Try fewer photos."
+                } else message = "A flipbook needs at least two photos."
                 busy = false; progress = ""
                 return@launch
             }
@@ -974,7 +996,7 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
     }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetMultipleContents()) { uris: List<Uri> ->
         if (uris.isEmpty()) return@rememberLauncherForActivityResult
-        if (uris.size == 1 && !chain.combine && !chain.collage && !chain.gif && !chain.versus) {
+        if (uris.size == 1 && !chain.combine && !chain.collage && !chain.gif && !chain.versus && !chain.flipbook) {
             val bmp = runCatching { ctx.contentResolver.openInputStream(uris[0])?.use { BitmapFactory.decodeStream(it) } }.getOrNull()
             if (bmp != null) go(Payload.Pic(bmp)) else message = "That photo couldn't be opened. Try another."
         } else runBatch(uris)
@@ -1131,9 +1153,9 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
             HPrimaryButton("Choose photos", enabled = !busy) { picker.launch("image/*") }
             HSecondaryButton("Scan a document") { scan() }
             HSecondaryButton("Choose a PDF") { pdf.launch("application/pdf") }
-            Text(if (chain.combine) "Pick or scan as many pages as you need. They all go into one PDF." else if (chain.collage) "Pick up to $MAX_BATCH photos. They are laid out as one picture." else if (chain.gif) "Pick up to $MAX_BATCH photos. They play one after another as a GIF." else if (chain.versus) "Pick two photos: the before, then the after." else "Pick one, or up to $MAX_BATCH at once. Each one gets the same steps.", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+            Text(if (chain.combine) "Pick or scan as many pages as you need. They all go into one PDF." else if (chain.collage) "Pick up to $MAX_BATCH photos. They are laid out as one picture." else if (chain.gif) "Pick up to $MAX_BATCH photos. They play one after another as a GIF." else if (chain.versus) "Pick two photos: the before, then the after." else if (chain.flipbook) "Pick 2–20 photos. They flip like the pages of a book." else "Pick one, or up to $MAX_BATCH at once. Each one gets the same steps.", style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
         }
-        if (busy) Text(progress.ifEmpty { "Working…" }, color = Handy.palette.textSecondary)
+        if (busy) RunProgressLine(progress.ifEmpty { "Working…" }, busySince)
         message?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary) }
         when (val r = result) {
             is Payload.Words -> {
@@ -1204,6 +1226,8 @@ private fun ChainRunScreen(chain: Chain, initial: Uri? = null, initialKind: Kind
                 PostReadyCard(r.uri, com.handytools.app.tools.postit.PostIt.platform(chain.steps.last().settings["platform"] ?: "") ?: com.handytools.app.tools.postit.PostIt.platforms[0])
             } else {
                 val f = r.uri.path?.let { File(it) }
+                // Watch it before it leaves the app.
+                f?.takeIf { it.exists() }?.let { com.handytools.app.tools.studio.ResultPlayer(it, "builder-video") }
                 Text(com.handytools.app.I18n.t("Your video is ready") + (f?.takeIf { it.exists() }?.let { " · ${MediaEngine.human(it.length())}" } ?: ""), style = MaterialTheme.typography.titleSmall)
                 HPrimaryButton("Save or share") { if (f != null && f.exists()) Share.file(ctx, f, "video/mp4") else message = "The video couldn't be found to share. Run the tool again." }
             }
@@ -1359,4 +1383,25 @@ object BuilderHandoff {
     var ask: String? by mutableStateOf(null)
     /** My stuff › helpers count: open straight on My tools. */
     var openMine: Boolean by mutableStateOf(false)
+}
+
+/** "Decorate it for a celebration": which one (the next one coming up, or any of them, in a menu) and the words. */
+@Composable
+private fun CelebrateStepSettings(theme: String, words: String, onTheme: (String) -> Unit, onWords: (String) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    val picked = com.handytools.app.tools.studio.CelebrateThemes.theme(theme)
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        androidx.compose.foundation.layout.Box {
+            HSecondaryButton(if (picked == null) com.handytools.app.I18n.t("The next one coming up") else picked.emoji + " " + com.handytools.app.I18n.t(picked.name)) { open = true }
+            DropdownMenu(open, { open = false }) {
+                DropdownMenuItem({ Text(com.handytools.app.I18n.t("The next one coming up")) }, { onTheme(""); open = false })
+                com.handytools.app.tools.studio.CelebrateThemes.ordered().forEach { t ->
+                    DropdownMenuItem({ Text(t.emoji + " " + com.handytools.app.I18n.t(t.name)) }, { onTheme(t.id); open = false })
+                }
+            }
+        }
+        OutlinedTextField(words, onWords, Modifier.fillMaxWidth(), singleLine = true,
+            label = { Text(com.handytools.app.I18n.t("Words on the video (empty = the greeting)")) })
+        Text(com.handytools.app.I18n.t("The words go where they won't cover a face."), style = MaterialTheme.typography.bodySmall, color = Handy.palette.textSecondary)
+    }
 }

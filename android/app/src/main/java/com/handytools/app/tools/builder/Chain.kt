@@ -78,6 +78,7 @@ enum class Block(val id: String, val title: String, val takes: Kind, val gives: 
     VIDEO_LOOP("videoLoop", "Boomerang GIF", Kind.VIDEO, Kind.FILE, "The first couple of seconds played forwards and back, as a GIF that loops for ever."),
     ART_FILTER("artFilter", "Sketch, comic or pop art", Kind.IMAGE, Kind.IMAGE, "Redraws the photo as a pencil sketch, a comic, black and white or pop art."),
     VOICE_CHANGE("voiceChange", "Change the voice", Kind.AUDIO, Kind.AUDIO, "Plays the recording as a chipmunk, a deep voice or a giant."),
+    VIDEO_CELEBRATE("videoCelebrate", "Decorate it for a celebration", Kind.VIDEO, Kind.VIDEO, "Snow, fireworks, diyas, lanterns — any of 50 celebrations, or one you type — with the greeting placed clear of faces."),
     POST_TO("postTo", "Get it ready to post", Kind.VIDEO, Kind.VIDEO, "The right shape, length and size for TikTok, Reels, Stories, Shorts, YouTube, Facebook, Snapchat, X or WhatsApp Status, then it opens the app.");
 
     companion object { fun byId(id: String) = values().firstOrNull { it.id == id } }
@@ -94,7 +95,7 @@ val Block.goal: String get() = when (this) {
     Block.SUMMARIZE, Block.ACTION_ITEMS, Block.SCAM_CHECK, Block.TRANSLATE -> "Understand it"
     Block.CLEAN_TEXT, Block.CLEAN_LINKS, Block.PULL_DETAILS, Block.REWRITE -> "Clean it up"
     Block.PULL_RECEIPT, Block.EXPENSE_ROW, Block.ADD_TO_LIST, Block.RETURN_BY, Block.PRICE_COMPARE -> "Money"
-    Block.STICKER, Block.EMOJI_FACES, Block.MEME, Block.EMOJI_MOSAIC, Block.VIDEO_SPEED, Block.VIDEO_LOOP, Block.ART_FILTER, Block.VOICE_CHANGE -> "Just for fun"
+    Block.STICKER, Block.EMOJI_FACES, Block.MEME, Block.EMOJI_MOSAIC, Block.VIDEO_SPEED, Block.VIDEO_LOOP, Block.ART_FILTER, Block.VOICE_CHANGE, Block.VIDEO_CELEBRATE -> "Just for fun"
 }
 
 object BlockGoals {
@@ -274,7 +275,9 @@ data class Chain(val id: String, val name: String, val steps: List<Step>, val fi
                  /** When several photos go in at once, play the results one after another as a single looping GIF. */
                  val gif: Boolean = false,
                  /** Before and after: the first and last of the photos side by side, each with its label. */
-                 val versus: Boolean = false) {
+                 val versus: Boolean = false,
+                 /** Several photos flip like the pages of a book: a page-riffle video (the iPhone's flipbook). */
+                 val flipbook: Boolean = false) {
     val start: Kind get() = steps.firstOrNull()?.block?.takes ?: Kind.IMAGE
     val end: Kind? get() = steps.lastOrNull()?.block?.gives
 
@@ -293,7 +296,7 @@ data class Chain(val id: String, val name: String, val steps: List<Step>, val fi
     fun toJson(forSharing: Boolean = false): JSONObject = JSONObject().put("id", id).put("name", name).put("steps", JSONArray().also { a ->
         // A shared tool never carries a PDF password either.
         steps.forEach { s -> a.put(JSONObject().put("block", s.block.id).put("settings", JSONObject(if (forSharing) s.settings - "password" else s.settings))) }
-    }).also { o -> if (collage) o.put("collage", true); if (gif) o.put("gif", true); if (versus) o.put("versus", true); finish?.let { f -> o.put("finish", JSONObject().put("kind", f.kind).put("to", if (forSharing) "" else f.to)) }; if (combine) o.put("combine", true); if (fileName.isNotBlank()) o.put("fileName", fileName); if (onePage) o.put("onePage", true)
+    }).also { o -> if (collage) o.put("collage", true); if (gif) o.put("gif", true); if (versus) o.put("versus", true); if (flipbook) o.put("flipbook", true); finish?.let { f -> o.put("finish", JSONObject().put("kind", f.kind).put("to", if (forSharing) "" else f.to)) }; if (combine) o.put("combine", true); if (fileName.isNotBlank()) o.put("fileName", fileName); if (onePage) o.put("onePage", true)
         // A shared tool never carries the owner's reminder times.
         if (!forSharing) schedule?.let { w -> o.put("schedule", JSONObject().put("hour", w.hour).put("minute", w.minute).put("days", JSONArray(w.cleanDays))) }
         if (!forSharing && auto.isNotEmpty()) o.put("auto", auto) }
@@ -323,7 +326,7 @@ data class Chain(val id: String, val name: String, val steps: List<Step>, val fi
                     Schedule(w.optInt("hour", 9), w.optInt("minute", 0), if (a == null) emptyList() else (0 until a.length()).map { a.optInt(it) })
                 },
                 o.optString("auto", "").takeIf { it in AutoRun.ALL } ?: AutoRun.OFF,
-                o.optBoolean("collage", false), o.optBoolean("gif", false), o.optBoolean("versus", false))
+                o.optBoolean("collage", false), o.optBoolean("gif", false), o.optBoolean("versus", false), o.optBoolean("flipbook", false))
         } catch (_: Exception) { null }
 
         /** Accepts a copied tool only if it is well formed and its steps fit together. */
@@ -476,6 +479,42 @@ object ChainTemplates {
         Chain("voice-deep", "Deep voice", listOf(Step(Block.VOICE_CHANGE, mapOf("voice" to "deep")))),
         Chain("video-voice", "Funny voice from a video", listOf(Step(Block.VIDEO_AUDIO), Step(Block.VOICE_CHANGE, mapOf("voice" to "chipmunk")))),
         Chain("before-after", "Before and after, side by side", listOf(Step(Block.STRIP_LOCATION)), versus = true),
+        // Ported from the iPhone (14 Dec): the same ids, names, steps and finishes.
+        Chain("photos-flipbook", "Turn photos into a flipbook", listOf(Step(Block.STRIP_LOCATION)), flipbook = true),
+        Chain("video-celebrate", "Decorate a video for a celebration", listOf(Step(Block.VIDEO_CELEBRATE, mapOf("theme" to "", "text" to "")))),
+        Chain("voice-helium", "Make a voice sound like helium", listOf(Step(Block.VOICE_CHANGE, mapOf("voice" to "helium")))),
+        Chain("voice-giant", "Make a voice sound like a giant", listOf(Step(Block.VOICE_CHANGE, mapOf("voice" to "giant")))),
+        Chain("voice-robot", "Make a voice sound like a robot", listOf(Step(Block.VOICE_CHANGE, mapOf("voice" to "robot")))),
+        Chain("voice-alien", "Make a voice sound like an alien", listOf(Step(Block.VOICE_CHANGE, mapOf("voice" to "alien")))),
+        Chain("voice-monster", "Make a voice sound like a monster", listOf(Step(Block.VOICE_CHANGE, mapOf("voice" to "monster")))),
+        Chain("voice-walkie", "Make a voice sound like a walkie-talkie", listOf(Step(Block.VOICE_CHANGE, mapOf("voice" to "walkie")))),
+        Chain("voice-cave", "Make a voice echo like in a cave", listOf(Step(Block.VOICE_CHANGE, mapOf("voice" to "cave")))),
+        Chain("voice-ghost", "Make a voice sound like a ghost", listOf(Step(Block.VOICE_CHANGE, mapOf("voice" to "ghost")))),
+        Chain("voice-autotune", "Make a voice sing in tune", listOf(Step(Block.VOICE_CHANGE, mapOf("voice" to "autotune")))),
+        Chain("voice-announcer", "Make a voice sound like an announcer", listOf(Step(Block.VOICE_CHANGE, mapOf("voice" to "announcer")))),
+        Chain("voice-radio", "Make a voice sound like an old radio", listOf(Step(Block.VOICE_CHANGE, mapOf("voice" to "radio")))),
+        Chain("voice-whisper", "Turn a voice into a whisper", listOf(Step(Block.VOICE_CHANGE, mapOf("voice" to "whisper")))),
+        // Start-to-finish jobs: several steps that together finish a real task, named as what you'd ask for.
+        Chain("photo-sell", "Get a product photo ready to sell online", listOf(Step(Block.CUTOUT), Step(Block.ENHANCE), Step(Block.RESIZE_PHOTO, mapOf("size" to "1080x1080")), Step(Block.STRIP_LOCATION))),
+        Chain("letter-listen", "Read a foreign letter out loud in English", listOf(Step(Block.READ_TEXT), Step(Block.TRANSLATE, mapOf("to" to "en")), Step(Block.READ_ALOUD))),
+        Chain("lecture-summary", "Sum up a lecture recording in 5 sentences", listOf(Step(Block.SPEECH_TEXT), Step(Block.SUMMARIZE, mapOf("sentences" to "5")))),
+        Chain("meeting-email", "Turn a meeting into tasks and email them", listOf(Step(Block.SPEECH_TEXT), Step(Block.ACTION_ITEMS)), finish = Finish("mail", "")),
+        Chain("voice-spanish", "Turn a voice memo into Spanish speech", listOf(Step(Block.SPEECH_TEXT), Step(Block.TRANSLATE, mapOf("to" to "es")), Step(Block.READ_ALOUD))),
+        Chain("form-portal", "Sign a form and make it a PDF under 1 MB", listOf(Step(Block.STAMP, mapOf("marks" to StampPlan.STANDARD)), Step(Block.PHOTO_PDF), Step(Block.PDF_SHRINK, mapOf("mb" to "1"))), combine = true),
+        Chain("doc-portal", "Scan a document to a PDF under 1 MB", listOf(Step(Block.PHOTO_PDF), Step(Block.PDF_SHRINK, mapOf("mb" to "1"))), combine = true),
+        Chain("id-portal", "Watermark my ID and shrink it for upload", listOf(Step(Block.WATERMARK, mapOf("text" to "For verification only", "flatten" to "yes")), Step(Block.STRIP_LOCATION), Step(Block.SHRINK, mapOf("mb" to "0.5")))),
+        Chain("reel-captions", "Make a captioned tall clip for Reels", listOf(Step(Block.VIDEO_TRIM, mapOf("side" to "first", "secs" to "60")), Step(Block.VIDEO_VERTICAL), Step(Block.VIDEO_CAPTIONS))),
+        Chain("video-minute-email", "Email the first minute of a video", listOf(Step(Block.VIDEO_TRIM, mapOf("side" to "first", "secs" to "60")), Step(Block.VIDEO_SHRINK, mapOf("mb" to "25"))), finish = Finish("mail", "")),
+        Chain("pdf-summary", "Sum up a PDF in 5 sentences", listOf(Step(Block.PDF_TEXT), Step(Block.SUMMARIZE, mapOf("sentences" to "5")))),
+        Chain("pdf-english", "Translate a PDF into English", listOf(Step(Block.PDF_TEXT), Step(Block.TRANSLATE, mapOf("to" to "en")))),
+        Chain("pdf-listen", "Listen to a PDF read aloud", listOf(Step(Block.PDF_TEXT), Step(Block.READ_ALOUD))),
+        Chain("page-listen", "Hear a web page in English", listOf(Step(Block.PAGE_TEXT), Step(Block.TRANSLATE, mapOf("to" to "en")), Step(Block.READ_ALOUD))),
+        Chain("whiteboard-email", "Email the tasks on a whiteboard", listOf(Step(Block.READ_TEXT), Step(Block.ACTION_ITEMS)), finish = Finish("mail", "")),
+        Chain("photo-words", "Copy the words from a photo", listOf(Step(Block.READ_TEXT))),
+        Chain("photo-listen", "Hear the words in a photo", listOf(Step(Block.READ_TEXT), Step(Block.READ_ALOUD))),
+        Chain("chat-scam", "Check a screenshot of a chat for scams", listOf(Step(Block.READ_TEXT), Step(Block.SCAM_CHECK))),
+        Chain("rewrite-clear", "Tidy and rewrite a message more clearly", listOf(Step(Block.CLEAN_TEXT), Step(Block.REWRITE))),
+        Chain("signature-contact", "Turn an email signature into a contact", listOf(Step(Block.CLEAN_TEXT), Step(Block.BUSINESS_CARD))),
     )
 }
 
@@ -560,6 +599,11 @@ object ChainPlanner {
         postPlatform(s)?.let { platform ->
             if (!has(" photo", " pic", "picture", "image", "selfie", "screenshot") &&
                 (film || has("post", "upload", "publish", "share", " put ", " for ", " on ", " to ", " make it", "ready"))) return made(listOf(Step(Block.POST_TO, mapOf("platform" to platform))))
+        }
+        // "Christmas video", "add fireworks to my clip", "Diwali greeting video": decorate it for that celebration.
+        if (film && (has("celebrat", "festival", "decorat", "greeting", "fireworks", "confetti", "snow", "festive", "holiday") || com.handytools.app.tools.studio.CelebrateThemes.match(s) != null)) {
+            val t = com.handytools.app.tools.studio.CelebrateThemes.match(s)
+            return made(listOf(Step(Block.VIDEO_CELEBRATE, mapOf("theme" to (t?.id ?: ""), "text" to ""))))
         }
         if (has("reverse", "backwards", "backward") && (film || has(" gif"))) return made(listOf(Step(Block.VIDEO_LOOP, mapOf("style" to "reverse"))))
         if (has("slow mo", "slow-mo", "slowmo", "slow motion", "slow it down", "slow down", "half speed")) return made(listOf(Step(Block.VIDEO_SPEED, mapOf("speed" to "slow"))))

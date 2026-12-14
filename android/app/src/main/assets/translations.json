@@ -47048,5 +47048,1475 @@
   "ja": "TikTok、リール、ストーリーズ、ショート、YouTube、Facebook、Snapchat、X、WhatsAppステータスに合う形・長さ・サイズにして、アプリを開きます。",
   "pt": "A forma, a duração e o tamanho certos para TikTok, Reels, Stories, Shorts, YouTube, Facebook, Snapchat, X ou Estado do WhatsApp, e depois abre a app.",
   "zh": "为 TikTok、Reels、快拍、Shorts、YouTube、Facebook、Snapchat、X 或 WhatsApp 状态调整为合适的形状、时长和大小，然后打开应用。"
+ },
+ "Christmas": {
+  "de": "Weihnachten",
+  "es": "Navidad",
+  "fr": "Noël",
+  "hi": "क्रिसमस",
+  "it": "Natale",
+  "ja": "クリスマス",
+  "pt": "Natal",
+  "zh": "圣诞节"
+ },
+ "New Year": {
+  "de": "Neujahr",
+  "es": "Año Nuevo",
+  "fr": "Nouvel An",
+  "hi": "नया साल",
+  "it": "Capodanno",
+  "ja": "新年",
+  "pt": "Ano-Novo",
+  "zh": "新年"
+ },
+ "Hanukkah": {
+  "de": "Chanukka",
+  "es": "Janucá",
+  "fr": "Hanoukka",
+  "hi": "हनुक्का",
+  "it": "Hanukkah",
+  "ja": "ハヌカ",
+  "pt": "Hanukkah",
+  "zh": "光明节"
+ },
+ "Kwanzaa": {
+  "de": "Kwanzaa",
+  "es": "Kwanzaa",
+  "fr": "Kwanzaa",
+  "hi": "क्वानज़ा",
+  "it": "Kwanzaa",
+  "ja": "クワンザ",
+  "pt": "Kwanzaa",
+  "zh": "宽扎节"
+ },
+ "Diwali": {
+  "de": "Diwali",
+  "es": "Diwali",
+  "fr": "Diwali",
+  "hi": "दिवाली",
+  "it": "Diwali",
+  "ja": "ディワリ",
+  "pt": "Diwali",
+  "zh": "排灯节"
+ },
+ "Holi": {
+  "de": "Holi",
+  "es": "Holi",
+  "fr": "Holi",
+  "hi": "होली",
+  "it": "Holi",
+  "ja": "ホーリー",
+  "pt": "Holi",
+  "zh": "洒红节"
+ },
+ "Navratri": {
+  "de": "Navratri",
+  "es": "Navratri",
+  "fr": "Navratri",
+  "hi": "नवरात्रि",
+  "it": "Navratri",
+  "ja": "ナヴァラートリ",
+  "pt": "Navratri",
+  "zh": "九夜节"
+ },
+ "Durga Puja": {
+  "de": "Durga Puja",
+  "es": "Durga Puja",
+  "fr": "Durga Puja",
+  "hi": "दुर्गा पूजा",
+  "it": "Durga Puja",
+  "ja": "ドゥルガー・プージャ",
+  "pt": "Durga Puja",
+  "zh": "杜尔迦节"
+ },
+ "Ganesh Chaturthi": {
+  "de": "Ganesh Chaturthi",
+  "es": "Ganesh Chaturthi",
+  "fr": "Ganesh Chaturthi",
+  "hi": "गणेश चतुर्थी",
+  "it": "Ganesh Chaturthi",
+  "ja": "ガネーシャ・チャトゥルティー",
+  "pt": "Ganesh Chaturthi",
+  "zh": "象头神节"
+ },
+ "Janmashtami": {
+  "de": "Janmashtami",
+  "es": "Janmashtami",
+  "fr": "Janmashtami",
+  "hi": "जन्माष्टमी",
+  "it": "Janmashtami",
+  "ja": "ジャンマシュタミ",
+  "pt": "Janmashtami",
+  "zh": "黑天诞辰节"
+ },
+ "Raksha Bandhan": {
+  "de": "Raksha Bandhan",
+  "es": "Raksha Bandhan",
+  "fr": "Raksha Bandhan",
+  "hi": "रक्षाबंधन",
+  "it": "Raksha Bandhan",
+  "ja": "ラクシャ・バンダン",
+  "pt": "Raksha Bandhan",
+  "zh": "兄妹节"
+ },
+ "Onam": {
+  "de": "Onam",
+  "es": "Onam",
+  "fr": "Onam",
+  "hi": "ओणम",
+  "it": "Onam",
+  "ja": "オーナム",
+  "pt": "Onam",
+  "zh": "欧南节"
+ },
+ "Pongal · Sankranti": {
+  "de": "Pongal · Sankranti",
+  "es": "Pongal · Sankranti",
+  "fr": "Pongal · Sankranti",
+  "hi": "पोंगल · संक्रांति",
+  "it": "Pongal · Sankranti",
+  "ja": "ポンガル・サンクランティ",
+  "pt": "Pongal · Sankranti",
+  "zh": "丰收节"
+ },
+ "Baisakhi": {
+  "de": "Baisakhi",
+  "es": "Baisakhi",
+  "fr": "Baisakhi",
+  "hi": "बैसाखी",
+  "it": "Baisakhi",
+  "ja": "バイサキ",
+  "pt": "Baisakhi",
+  "zh": "丰收节"
+ },
+ "Gurpurab": {
+  "de": "Gurpurab",
+  "es": "Gurpurab",
+  "fr": "Gurpurab",
+  "hi": "गुरपुरब",
+  "it": "Gurpurab",
+  "ja": "グルプラブ",
+  "pt": "Gurpurab",
+  "zh": "古鲁诞辰节"
+ },
+ "Eid": {
+  "de": "Eid",
+  "es": "Eid",
+  "fr": "Aïd",
+  "hi": "ईद",
+  "it": "Eid",
+  "ja": "イード",
+  "pt": "Eid",
+  "zh": "开斋节"
+ },
+ "Ramadan": {
+  "de": "Ramadan",
+  "es": "Ramadán",
+  "fr": "Ramadan",
+  "hi": "रमज़ान",
+  "it": "Ramadan",
+  "ja": "ラマダン",
+  "pt": "Ramadã",
+  "zh": "斋月"
+ },
+ "Lunar New Year": {
+  "de": "Mondneujahr",
+  "es": "Año Nuevo Lunar",
+  "fr": "Nouvel An lunaire",
+  "hi": "चंद्र नववर्ष",
+  "it": "Capodanno lunare",
+  "ja": "旧正月",
+  "pt": "Ano-Novo Lunar",
+  "zh": "农历新年"
+ },
+ "Mid-Autumn Festival": {
+  "de": "Mondfest",
+  "es": "Festival de Medio Otoño",
+  "fr": "Fête de la Mi-Automne",
+  "hi": "मध्य-शरद उत्सव",
+  "it": "Festa di metà autunno",
+  "ja": "中秋節",
+  "pt": "Festival do Meio do Outono",
+  "zh": "中秋节"
+ },
+ "Chuseok": {
+  "de": "Chuseok",
+  "es": "Chuseok",
+  "fr": "Chuseok",
+  "hi": "चुसोक",
+  "it": "Chuseok",
+  "ja": "秋夕",
+  "pt": "Chuseok",
+  "zh": "中秋（韩国）"
+ },
+ "Cherry blossom": {
+  "de": "Kirschblüte",
+  "es": "Flor de cerezo",
+  "fr": "Fleurs de cerisier",
+  "hi": "चेरी ब्लॉसम",
+  "it": "Fiori di ciliegio",
+  "ja": "お花見",
+  "pt": "Flor de cerejeira",
+  "zh": "樱花季"
+ },
+ "Nowruz": {
+  "de": "Nouruz",
+  "es": "Nouruz",
+  "fr": "Norouz",
+  "hi": "नवरोज़",
+  "it": "Nowruz",
+  "ja": "ノウルーズ",
+  "pt": "Nowruz",
+  "zh": "诺鲁孜节"
+ },
+ "Songkran": {
+  "de": "Songkran",
+  "es": "Songkran",
+  "fr": "Songkran",
+  "hi": "सोंगक्रान",
+  "it": "Songkran",
+  "ja": "ソンクラーン",
+  "pt": "Songkran",
+  "zh": "泼水节"
+ },
+ "Loi Krathong": {
+  "de": "Loi Krathong",
+  "es": "Loi Krathong",
+  "fr": "Loi Krathong",
+  "hi": "लोई क्राथोंग",
+  "it": "Loi Krathong",
+  "ja": "ロイクラトン",
+  "pt": "Loi Krathong",
+  "zh": "水灯节"
+ },
+ "Vesak": {
+  "de": "Vesak",
+  "es": "Vesak",
+  "fr": "Vesak",
+  "hi": "वेसाक",
+  "it": "Vesak",
+  "ja": "ウェーサーカ",
+  "pt": "Vesak",
+  "zh": "卫塞节"
+ },
+ "Rosh Hashanah": {
+  "de": "Rosch Haschana",
+  "es": "Rosh Hashaná",
+  "fr": "Roch Hachana",
+  "hi": "रोश हशाना",
+  "it": "Rosh Hashanah",
+  "ja": "ローシュ・ハッシャナー",
+  "pt": "Rosh Hashaná",
+  "zh": "犹太新年"
+ },
+ "Passover": {
+  "de": "Pessach",
+  "es": "Pésaj",
+  "fr": "Pâque juive",
+  "hi": "पासओवर",
+  "it": "Pesach",
+  "ja": "過越祭",
+  "pt": "Páscoa judaica",
+  "zh": "逾越节"
+ },
+ "Easter": {
+  "de": "Ostern",
+  "es": "Pascua",
+  "fr": "Pâques",
+  "hi": "ईस्टर",
+  "it": "Pasqua",
+  "ja": "イースター",
+  "pt": "Páscoa",
+  "zh": "复活节"
+ },
+ "Valentine's Day": {
+  "de": "Valentinstag",
+  "es": "San Valentín",
+  "fr": "Saint-Valentin",
+  "hi": "वैलेंटाइन डे",
+  "it": "San Valentino",
+  "ja": "バレンタインデー",
+  "pt": "Dia dos Namorados",
+  "zh": "情人节"
+ },
+ "St Patrick's Day": {
+  "de": "St. Patrick's Day",
+  "es": "Día de San Patricio",
+  "fr": "Saint-Patrick",
+  "hi": "सेंट पैट्रिक दिवस",
+  "it": "San Patrizio",
+  "ja": "聖パトリックの日",
+  "pt": "Dia de São Patrício",
+  "zh": "圣帕特里克节"
+ },
+ "Carnival": {
+  "de": "Karneval",
+  "es": "Carnaval",
+  "fr": "Carnaval",
+  "hi": "कार्निवल",
+  "it": "Carnevale",
+  "ja": "カーニバル",
+  "pt": "Carnaval",
+  "zh": "狂欢节"
+ },
+ "Halloween": {
+  "de": "Halloween",
+  "es": "Halloween",
+  "fr": "Halloween",
+  "hi": "हैलोवीन",
+  "it": "Halloween",
+  "ja": "ハロウィン",
+  "pt": "Halloween",
+  "zh": "万圣节"
+ },
+ "Day of the Dead": {
+  "de": "Tag der Toten",
+  "es": "Día de Muertos",
+  "fr": "Jour des morts",
+  "hi": "मृतकों का दिन",
+  "it": "Giorno dei morti",
+  "ja": "死者の日",
+  "pt": "Dia dos Mortos",
+  "zh": "亡灵节"
+ },
+ "Thanksgiving": {
+  "de": "Thanksgiving",
+  "es": "Acción de Gracias",
+  "fr": "Thanksgiving",
+  "hi": "थैंक्सगिविंग",
+  "it": "Ringraziamento",
+  "ja": "感謝祭",
+  "pt": "Ação de Graças",
+  "zh": "感恩节"
+ },
+ "4th of July": {
+  "de": "4. Juli",
+  "es": "4 de Julio",
+  "fr": "4 juillet",
+  "hi": "4 जुलाई",
+  "it": "4 luglio",
+  "ja": "独立記念日",
+  "pt": "4 de Julho",
+  "zh": "美国独立日"
+ },
+ "Independence · Republic Day": {
+  "de": "Unabhängigkeits- · Republiktag",
+  "es": "Día de la Independencia · República",
+  "fr": "Fête de l'Indépendance · de la République",
+  "hi": "स्वतंत्रता · गणतंत्र दिवस",
+  "it": "Festa dell'Indipendenza · della Repubblica",
+  "ja": "独立記念日・共和国記念日",
+  "pt": "Independência · Dia da República",
+  "zh": "独立日 · 共和国日"
+ },
+ "Canada Day": {
+  "de": "Canada Day",
+  "es": "Día de Canadá",
+  "fr": "Fête du Canada",
+  "hi": "कनाडा दिवस",
+  "it": "Canada Day",
+  "ja": "カナダデー",
+  "pt": "Dia do Canadá",
+  "zh": "加拿大国庆日"
+ },
+ "Oktoberfest": {
+  "de": "Oktoberfest",
+  "es": "Oktoberfest",
+  "fr": "Oktoberfest",
+  "hi": "ऑक्टोबरफ़ेस्ट",
+  "it": "Oktoberfest",
+  "ja": "オクトーバーフェスト",
+  "pt": "Oktoberfest",
+  "zh": "啤酒节"
+ },
+ "Pride": {
+  "de": "Pride",
+  "es": "Orgullo",
+  "fr": "Fierté",
+  "hi": "प्राइड",
+  "it": "Pride",
+  "ja": "プライド",
+  "pt": "Orgulho",
+  "zh": "骄傲月"
+ },
+ "Mother's Day": {
+  "de": "Muttertag",
+  "es": "Día de la Madre",
+  "fr": "Fête des mères",
+  "hi": "मदर्स डे",
+  "it": "Festa della mamma",
+  "ja": "母の日",
+  "pt": "Dia das Mães",
+  "zh": "母亲节"
+ },
+ "Father's Day": {
+  "de": "Vatertag",
+  "es": "Día del Padre",
+  "fr": "Fête des pères",
+  "hi": "फ़ादर्स डे",
+  "it": "Festa del papà",
+  "ja": "父の日",
+  "pt": "Dia dos Pais",
+  "zh": "父亲节"
+ },
+ "Wedding": {
+  "de": "Hochzeit",
+  "es": "Boda",
+  "fr": "Mariage",
+  "hi": "शादी",
+  "it": "Matrimonio",
+  "ja": "結婚式",
+  "pt": "Casamento",
+  "zh": "婚礼"
+ },
+ "Anniversary": {
+  "de": "Jahrestag",
+  "es": "Aniversario",
+  "fr": "Anniversaire de mariage",
+  "hi": "सालगिरह",
+  "it": "Anniversario",
+  "ja": "記念日",
+  "pt": "Aniversário de casamento",
+  "zh": "纪念日"
+ },
+ "Graduation": {
+  "de": "Abschluss",
+  "es": "Graduación",
+  "fr": "Remise des diplômes",
+  "hi": "दीक्षांत",
+  "it": "Laurea",
+  "ja": "卒業",
+  "pt": "Formatura",
+  "zh": "毕业"
+ },
+ "New baby": {
+  "de": "Neues Baby",
+  "es": "Nuevo bebé",
+  "fr": "Nouveau bébé",
+  "hi": "नन्हा मेहमान",
+  "it": "Nuovo bebè",
+  "ja": "赤ちゃん誕生",
+  "pt": "Novo bebê",
+  "zh": "新生宝宝"
+ },
+ "Retirement": {
+  "de": "Ruhestand",
+  "es": "Jubilación",
+  "fr": "Retraite",
+  "hi": "सेवानिवृत्ति",
+  "it": "Pensione",
+  "ja": "退職",
+  "pt": "Aposentadoria",
+  "zh": "退休"
+ },
+ "Congratulations": {
+  "de": "Glückwunsch",
+  "es": "Felicidades",
+  "fr": "Félicitations",
+  "hi": "बधाई",
+  "it": "Congratulazioni",
+  "ja": "おめでとう",
+  "pt": "Parabéns",
+  "zh": "恭喜"
+ },
+ "Happy Holidays": {
+  "de": "Frohe Feiertage",
+  "es": "Felices fiestas",
+  "fr": "Joyeuses fêtes",
+  "hi": "छुट्टियों की शुभकामनाएँ",
+  "it": "Buone feste",
+  "ja": "ハッピーホリデー",
+  "pt": "Boas festas",
+  "zh": "节日快乐"
+ },
+ "Autumn": {
+  "de": "Herbst",
+  "es": "Otoño",
+  "fr": "Automne",
+  "hi": "शरद ऋतु",
+  "it": "Autunno",
+  "ja": "秋",
+  "pt": "Outono",
+  "zh": "秋天"
+ },
+ "Summer": {
+  "de": "Sommer",
+  "es": "Verano",
+  "fr": "Été",
+  "hi": "गर्मी",
+  "it": "Estate",
+  "ja": "夏",
+  "pt": "Verão",
+  "zh": "夏天"
+ },
+ "Merry Christmas": {
+  "de": "Frohe Weihnachten",
+  "es": "Feliz Navidad",
+  "fr": "Joyeux Noël",
+  "hi": "मेरी क्रिसमस",
+  "it": "Buon Natale",
+  "ja": "メリークリスマス",
+  "pt": "Feliz Natal",
+  "zh": "圣诞快乐"
+ },
+ "Happy New Year": {
+  "de": "Frohes neues Jahr",
+  "es": "Feliz Año Nuevo",
+  "fr": "Bonne année",
+  "hi": "नया साल मुबारक",
+  "it": "Buon anno",
+  "ja": "あけましておめでとう",
+  "pt": "Feliz Ano-Novo",
+  "zh": "新年快乐"
+ },
+ "Happy Hanukkah": {
+  "de": "Frohes Chanukka",
+  "es": "Feliz Janucá",
+  "fr": "Joyeuse Hanoukka",
+  "hi": "हनुक्का की शुभकामनाएँ",
+  "it": "Felice Hanukkah",
+  "ja": "ハッピー・ハヌカ",
+  "pt": "Feliz Hanukkah",
+  "zh": "光明节快乐"
+ },
+ "Happy Kwanzaa": {
+  "de": "Frohes Kwanzaa",
+  "es": "Feliz Kwanzaa",
+  "fr": "Joyeux Kwanzaa",
+  "hi": "क्वानज़ा की शुभकामनाएँ",
+  "it": "Buon Kwanzaa",
+  "ja": "ハッピー・クワンザ",
+  "pt": "Feliz Kwanzaa",
+  "zh": "宽扎节快乐"
+ },
+ "Happy Diwali": {
+  "de": "Frohes Diwali",
+  "es": "Feliz Diwali",
+  "fr": "Joyeux Diwali",
+  "hi": "दिवाली की शुभकामनाएँ",
+  "it": "Buon Diwali",
+  "ja": "ハッピー・ディワリ",
+  "pt": "Feliz Diwali",
+  "zh": "排灯节快乐"
+ },
+ "Happy Holi": {
+  "de": "Frohes Holi",
+  "es": "Feliz Holi",
+  "fr": "Joyeux Holi",
+  "hi": "होली की शुभकामनाएँ",
+  "it": "Buon Holi",
+  "ja": "ハッピー・ホーリー",
+  "pt": "Feliz Holi",
+  "zh": "洒红节快乐"
+ },
+ "Happy Navratri": {
+  "de": "Frohes Navratri",
+  "es": "Feliz Navratri",
+  "fr": "Joyeux Navratri",
+  "hi": "नवरात्रि की शुभकामनाएँ",
+  "it": "Buon Navratri",
+  "ja": "ハッピー・ナヴァラートリ",
+  "pt": "Feliz Navratri",
+  "zh": "九夜节快乐"
+ },
+ "Shubho Durga Puja": {
+  "de": "Shubho Durga Puja",
+  "es": "Shubho Durga Puja",
+  "fr": "Shubho Durga Puja",
+  "hi": "शुभो दुर्गा पूजा",
+  "it": "Shubho Durga Puja",
+  "ja": "シュボ・ドゥルガー・プージャ",
+  "pt": "Shubho Durga Puja",
+  "zh": "杜尔迦节快乐"
+ },
+ "Ganpati Bappa Morya": {
+  "de": "Ganpati Bappa Morya",
+  "es": "Ganpati Bappa Morya",
+  "fr": "Ganpati Bappa Morya",
+  "hi": "गणपति बप्पा मोरया",
+  "it": "Ganpati Bappa Morya",
+  "ja": "ガンパティ・バッパ・モリヤ",
+  "pt": "Ganpati Bappa Morya",
+  "zh": "Ganpati Bappa Morya"
+ },
+ "Happy Janmashtami": {
+  "de": "Frohes Janmashtami",
+  "es": "Feliz Janmashtami",
+  "fr": "Joyeux Janmashtami",
+  "hi": "जन्माष्टमी की शुभकामनाएँ",
+  "it": "Buon Janmashtami",
+  "ja": "ハッピー・ジャンマシュタミ",
+  "pt": "Feliz Janmashtami",
+  "zh": "黑天诞辰节快乐"
+ },
+ "Happy Raksha Bandhan": {
+  "de": "Frohes Raksha Bandhan",
+  "es": "Feliz Raksha Bandhan",
+  "fr": "Joyeux Raksha Bandhan",
+  "hi": "रक्षाबंधन की शुभकामनाएँ",
+  "it": "Buon Raksha Bandhan",
+  "ja": "ハッピー・ラクシャ・バンダン",
+  "pt": "Feliz Raksha Bandhan",
+  "zh": "兄妹节快乐"
+ },
+ "Happy Onam": {
+  "de": "Frohes Onam",
+  "es": "Feliz Onam",
+  "fr": "Joyeux Onam",
+  "hi": "ओणम की शुभकामनाएँ",
+  "it": "Buon Onam",
+  "ja": "ハッピー・オーナム",
+  "pt": "Feliz Onam",
+  "zh": "欧南节快乐"
+ },
+ "Happy Pongal": {
+  "de": "Frohes Pongal",
+  "es": "Feliz Pongal",
+  "fr": "Joyeux Pongal",
+  "hi": "पोंगल की शुभकामनाएँ",
+  "it": "Buon Pongal",
+  "ja": "ハッピー・ポンガル",
+  "pt": "Feliz Pongal",
+  "zh": "丰收节快乐"
+ },
+ "Happy Baisakhi": {
+  "de": "Frohes Baisakhi",
+  "es": "Feliz Baisakhi",
+  "fr": "Joyeux Baisakhi",
+  "hi": "बैसाखी की शुभकामनाएँ",
+  "it": "Buon Baisakhi",
+  "ja": "ハッピー・バイサキ",
+  "pt": "Feliz Baisakhi",
+  "zh": "丰收节快乐"
+ },
+ "Happy Gurpurab": {
+  "de": "Frohes Gurpurab",
+  "es": "Feliz Gurpurab",
+  "fr": "Joyeux Gurpurab",
+  "hi": "गुरपुरब की शुभकामनाएँ",
+  "it": "Buon Gurpurab",
+  "ja": "ハッピー・グルプラブ",
+  "pt": "Feliz Gurpurab",
+  "zh": "古鲁诞辰节快乐"
+ },
+ "Eid Mubarak": {
+  "de": "Eid Mubarak",
+  "es": "Eid Mubarak",
+  "fr": "Aïd Moubarak",
+  "hi": "ईद मुबारक",
+  "it": "Eid Mubarak",
+  "ja": "イード・ムバラク",
+  "pt": "Eid Mubarak",
+  "zh": "开斋节快乐"
+ },
+ "Ramadan Kareem": {
+  "de": "Ramadan Kareem",
+  "es": "Ramadán Kareem",
+  "fr": "Ramadan Karim",
+  "hi": "रमज़ान करीम",
+  "it": "Ramadan Kareem",
+  "ja": "ラマダン・カリーム",
+  "pt": "Ramadã Kareem",
+  "zh": "斋月吉祥"
+ },
+ "Happy Lunar New Year": {
+  "de": "Frohes Mondneujahr",
+  "es": "Feliz Año Nuevo Lunar",
+  "fr": "Bonne année lunaire",
+  "hi": "चंद्र नववर्ष की शुभकामनाएँ",
+  "it": "Felice Capodanno lunare",
+  "ja": "旧正月おめでとう",
+  "pt": "Feliz Ano-Novo Lunar",
+  "zh": "新春快乐"
+ },
+ "Happy Mid-Autumn Festival": {
+  "de": "Frohes Mondfest",
+  "es": "Feliz Festival de Medio Otoño",
+  "fr": "Joyeuse fête de la Mi-Automne",
+  "hi": "मध्य-शरद उत्सव की शुभकामनाएँ",
+  "it": "Buona festa di metà autunno",
+  "ja": "中秋節おめでとう",
+  "pt": "Feliz Festival do Meio do Outono",
+  "zh": "中秋快乐"
+ },
+ "Happy Chuseok": {
+  "de": "Frohes Chuseok",
+  "es": "Feliz Chuseok",
+  "fr": "Joyeux Chuseok",
+  "hi": "चुसोक की शुभकामनाएँ",
+  "it": "Buon Chuseok",
+  "ja": "秋夕おめでとう",
+  "pt": "Feliz Chuseok",
+  "zh": "中秋快乐"
+ },
+ "Spring is here": {
+  "de": "Der Frühling ist da",
+  "es": "Llegó la primavera",
+  "fr": "Le printemps est là",
+  "hi": "बसंत आ गया",
+  "it": "È primavera",
+  "ja": "春が来た",
+  "pt": "A primavera chegou",
+  "zh": "春天来了"
+ },
+ "Happy Nowruz": {
+  "de": "Frohes Nouruz",
+  "es": "Feliz Nouruz",
+  "fr": "Joyeux Norouz",
+  "hi": "नवरोज़ मुबारक",
+  "it": "Buon Nowruz",
+  "ja": "ノウルーズおめでとう",
+  "pt": "Feliz Nowruz",
+  "zh": "诺鲁孜节快乐"
+ },
+ "Happy Songkran": {
+  "de": "Frohes Songkran",
+  "es": "Feliz Songkran",
+  "fr": "Joyeux Songkran",
+  "hi": "सोंगक्रान की शुभकामनाएँ",
+  "it": "Buon Songkran",
+  "ja": "ハッピー・ソンクラーン",
+  "pt": "Feliz Songkran",
+  "zh": "泼水节快乐"
+ },
+ "Happy Loi Krathong": {
+  "de": "Frohes Loi Krathong",
+  "es": "Feliz Loi Krathong",
+  "fr": "Joyeux Loi Krathong",
+  "hi": "लोई क्राथोंग की शुभकामनाएँ",
+  "it": "Buon Loi Krathong",
+  "ja": "ハッピー・ロイクラトン",
+  "pt": "Feliz Loi Krathong",
+  "zh": "水灯节快乐"
+ },
+ "Happy Vesak": {
+  "de": "Frohes Vesak",
+  "es": "Feliz Vesak",
+  "fr": "Joyeux Vesak",
+  "hi": "वेसाक की शुभकामनाएँ",
+  "it": "Buon Vesak",
+  "ja": "ハッピー・ウェーサーカ",
+  "pt": "Feliz Vesak",
+  "zh": "卫塞节快乐"
+ },
+ "Shana Tova": {
+  "de": "Schana Towa",
+  "es": "Shaná Tová",
+  "fr": "Chana Tova",
+  "hi": "शाना टोवा",
+  "it": "Shana Tova",
+  "ja": "シャナ・トヴァ",
+  "pt": "Shaná Tová",
+  "zh": "新年好"
+ },
+ "Chag Pesach Sameach": {
+  "de": "Chag Pessach Sameach",
+  "es": "Jag Pésaj Saméaj",
+  "fr": "Joyeuse Pâque",
+  "hi": "पासओवर की शुभकामनाएँ",
+  "it": "Chag Pesach Sameach",
+  "ja": "過越祭おめでとう",
+  "pt": "Feliz Pessach",
+  "zh": "逾越节快乐"
+ },
+ "Happy Easter": {
+  "de": "Frohe Ostern",
+  "es": "Felices Pascuas",
+  "fr": "Joyeuses Pâques",
+  "hi": "ईस्टर की शुभकामनाएँ",
+  "it": "Buona Pasqua",
+  "ja": "ハッピーイースター",
+  "pt": "Feliz Páscoa",
+  "zh": "复活节快乐"
+ },
+ "Happy Valentine's Day": {
+  "de": "Alles Liebe zum Valentinstag",
+  "es": "Feliz San Valentín",
+  "fr": "Joyeuse Saint-Valentin",
+  "hi": "हैप्पी वैलेंटाइन डे",
+  "it": "Buon San Valentino",
+  "ja": "ハッピーバレンタイン",
+  "pt": "Feliz Dia dos Namorados",
+  "zh": "情人节快乐"
+ },
+ "Happy St. Patrick's Day": {
+  "de": "Frohen St. Patrick's Day",
+  "es": "Feliz Día de San Patricio",
+  "fr": "Joyeuse Saint-Patrick",
+  "hi": "सेंट पैट्रिक दिवस की शुभकामनाएँ",
+  "it": "Buon San Patrizio",
+  "ja": "ハッピー・セント・パトリックス・デー",
+  "pt": "Feliz Dia de São Patrício",
+  "zh": "圣帕特里克节快乐"
+ },
+ "Happy Carnival": {
+  "de": "Fröhlichen Karneval",
+  "es": "Feliz Carnaval",
+  "fr": "Joyeux Carnaval",
+  "hi": "कार्निवल की शुभकामनाएँ",
+  "it": "Buon Carnevale",
+  "ja": "ハッピーカーニバル",
+  "pt": "Feliz Carnaval",
+  "zh": "狂欢节快乐"
+ },
+ "Happy Halloween": {
+  "de": "Happy Halloween",
+  "es": "Feliz Halloween",
+  "fr": "Joyeux Halloween",
+  "hi": "हैप्पी हैलोवीन",
+  "it": "Buon Halloween",
+  "ja": "ハッピーハロウィン",
+  "pt": "Feliz Halloween",
+  "zh": "万圣节快乐"
+ },
+ "Feliz Día de Muertos": {
+  "de": "Feliz Día de Muertos",
+  "es": "Feliz Día de Muertos",
+  "fr": "Feliz Día de Muertos",
+  "hi": "Feliz Día de Muertos",
+  "it": "Feliz Día de Muertos",
+  "ja": "Feliz Día de Muertos",
+  "pt": "Feliz Día de Muertos",
+  "zh": "Feliz Día de Muertos"
+ },
+ "Happy Thanksgiving": {
+  "de": "Happy Thanksgiving",
+  "es": "Feliz Día de Acción de Gracias",
+  "fr": "Joyeux Thanksgiving",
+  "hi": "हैप्पी थैंक्सगिविंग",
+  "it": "Buon Ringraziamento",
+  "ja": "ハッピー・サンクスギビング",
+  "pt": "Feliz Ação de Graças",
+  "zh": "感恩节快乐"
+ },
+ "Happy 4th of July": {
+  "de": "Frohen 4. Juli",
+  "es": "Feliz 4 de Julio",
+  "fr": "Joyeux 4 juillet",
+  "hi": "4 जुलाई की शुभकामनाएँ",
+  "it": "Buon 4 luglio",
+  "ja": "ハッピー独立記念日",
+  "pt": "Feliz 4 de Julho",
+  "zh": "独立日快乐"
+ },
+ "Happy Independence Day": {
+  "de": "Frohen Unabhängigkeitstag",
+  "es": "Feliz Día de la Independencia",
+  "fr": "Bonne fête de l'Indépendance",
+  "hi": "स्वतंत्रता दिवस की शुभकामनाएँ",
+  "it": "Buona festa dell'Indipendenza",
+  "ja": "独立記念日おめでとう",
+  "pt": "Feliz Dia da Independência",
+  "zh": "独立日快乐"
+ },
+ "Happy Canada Day": {
+  "de": "Happy Canada Day",
+  "es": "Feliz Día de Canadá",
+  "fr": "Bonne fête du Canada",
+  "hi": "कनाडा दिवस की शुभकामनाएँ",
+  "it": "Buon Canada Day",
+  "ja": "ハッピー・カナダデー",
+  "pt": "Feliz Dia do Canadá",
+  "zh": "加拿大国庆日快乐"
+ },
+ "Prost!": {
+  "de": "Prost!",
+  "es": "¡Salud!",
+  "fr": "Santé !",
+  "hi": "चियर्स!",
+  "it": "Salute!",
+  "ja": "乾杯！",
+  "pt": "Saúde!",
+  "zh": "干杯！"
+ },
+ "Happy Pride": {
+  "de": "Happy Pride",
+  "es": "Feliz Orgullo",
+  "fr": "Joyeuse Fierté",
+  "hi": "हैप्पी प्राइड",
+  "it": "Buon Pride",
+  "ja": "ハッピープライド",
+  "pt": "Feliz Orgulho",
+  "zh": "骄傲月快乐"
+ },
+ "Happy Mother's Day": {
+  "de": "Alles Liebe zum Muttertag",
+  "es": "Feliz Día de la Madre",
+  "fr": "Bonne fête des mères",
+  "hi": "मदर्स डे की शुभकामनाएँ",
+  "it": "Buona festa della mamma",
+  "ja": "母の日おめでとう",
+  "pt": "Feliz Dia das Mães",
+  "zh": "母亲节快乐"
+ },
+ "Happy Father's Day": {
+  "de": "Alles Gute zum Vatertag",
+  "es": "Feliz Día del Padre",
+  "fr": "Bonne fête des pères",
+  "hi": "फ़ादर्स डे की शुभकामनाएँ",
+  "it": "Buona festa del papà",
+  "ja": "父の日おめでとう",
+  "pt": "Feliz Dia dos Pais",
+  "zh": "父亲节快乐"
+ },
+ "Happy Birthday": {
+  "de": "Alles Gute zum Geburtstag",
+  "es": "Feliz cumpleaños",
+  "fr": "Joyeux anniversaire",
+  "hi": "जन्मदिन मुबारक",
+  "it": "Buon compleanno",
+  "ja": "お誕生日おめでとう",
+  "pt": "Feliz aniversário",
+  "zh": "生日快乐"
+ },
+ "Just Married": {
+  "de": "Frisch verheiratet",
+  "es": "Recién casados",
+  "fr": "Jeunes mariés",
+  "hi": "नवविवाहित",
+  "it": "Appena sposati",
+  "ja": "祝・結婚",
+  "pt": "Recém-casados",
+  "zh": "新婚快乐"
+ },
+ "Happy Anniversary": {
+  "de": "Alles Gute zum Jahrestag",
+  "es": "Feliz aniversario",
+  "fr": "Joyeux anniversaire de mariage",
+  "hi": "सालगिरह मुबारक",
+  "it": "Buon anniversario",
+  "ja": "記念日おめでとう",
+  "pt": "Feliz aniversário de casamento",
+  "zh": "纪念日快乐"
+ },
+ "Congratulations, Graduate!": {
+  "de": "Glückwunsch zum Abschluss!",
+  "es": "¡Felicidades, graduado!",
+  "fr": "Félicitations, diplômé !",
+  "hi": "बधाई हो, ग्रेजुएट!",
+  "it": "Congratulazioni, laureato!",
+  "ja": "卒業おめでとう！",
+  "pt": "Parabéns, formando!",
+  "zh": "毕业快乐！"
+ },
+ "Welcome, little one!": {
+  "de": "Willkommen, Kleines!",
+  "es": "¡Bienvenido, pequeñín!",
+  "fr": "Bienvenue, petit bout !",
+  "hi": "स्वागत है, नन्हे मेहमान!",
+  "it": "Benvenuto, piccolino!",
+  "ja": "ようこそ、赤ちゃん！",
+  "pt": "Bem-vindo, pequenino!",
+  "zh": "欢迎你，小宝贝！"
+ },
+ "Happy Retirement": {
+  "de": "Alles Gute zum Ruhestand",
+  "es": "Feliz jubilación",
+  "fr": "Bonne retraite",
+  "hi": "सेवानिवृत्ति की शुभकामनाएँ",
+  "it": "Buona pensione",
+  "ja": "退職おめでとう",
+  "pt": "Feliz aposentadoria",
+  "zh": "退休快乐"
+ },
+ "Congratulations!": {
+  "de": "Herzlichen Glückwunsch!",
+  "es": "¡Felicidades!",
+  "fr": "Félicitations !",
+  "hi": "बधाई हो!",
+  "it": "Congratulazioni!",
+  "ja": "おめでとう！",
+  "pt": "Parabéns!",
+  "zh": "恭喜！"
+ },
+ "Hello, Autumn": {
+  "de": "Hallo, Herbst",
+  "es": "Hola, otoño",
+  "fr": "Bonjour l'automne",
+  "hi": "नमस्ते, शरद",
+  "it": "Ciao, autunno",
+  "ja": "こんにちは、秋",
+  "pt": "Olá, outono",
+  "zh": "你好，秋天"
+ },
+ "Hello, Summer": {
+  "de": "Hallo, Sommer",
+  "es": "Hola, verano",
+  "fr": "Bonjour l'été",
+  "hi": "नमस्ते, गर्मी",
+  "it": "Ciao, estate",
+  "ja": "こんにちは、夏",
+  "pt": "Olá, verão",
+  "zh": "你好，夏天"
+ },
+ "Turn photos into a flipbook": {
+  "de": "Fotos in ein Daumenkino verwandeln",
+  "es": "Convierte fotos en un folioscopio",
+  "fr": "Transforme des photos en flip book",
+  "hi": "फ़ोटो से फ़्लिपबुक बनाएँ",
+  "it": "Trasforma foto in un flipbook",
+  "ja": "写真をパラパラ漫画に",
+  "pt": "Transforme fotos num flipbook",
+  "zh": "把照片做成翻页动画"
+ },
+ "Decorate a video for a celebration": {
+  "de": "Ein Video für ein Fest schmücken",
+  "es": "Decorar un vídeo para una celebración",
+  "fr": "Décorer une vidéo pour une fête",
+  "hi": "उत्सव के लिए वीडियो सजाएँ",
+  "it": "Decora un video per una festa",
+  "ja": "動画をお祝い用に飾る",
+  "pt": "Decorar um vídeo para uma celebração",
+  "zh": "为节日装饰视频"
+ },
+ "Make a voice sound like helium": {
+  "de": "Eine Stimme wie mit Helium klingen lassen",
+  "es": "Haz que una voz suene con helio",
+  "fr": "Fais sonner une voix à l'hélium",
+  "hi": "आवाज़ को हीलियम जैसा बनाएँ",
+  "it": "Fai sembrare una voce all'elio",
+  "ja": "声をヘリウム風に",
+  "pt": "Faça uma voz soar com hélio",
+  "zh": "把声音变成氦气声"
+ },
+ "Make a voice sound like a giant": {
+  "de": "Eine Stimme wie ein Riese klingen lassen",
+  "es": "Haz que una voz suene como un gigante",
+  "fr": "Fais sonner une voix comme un géant",
+  "hi": "आवाज़ को दैत्य जैसा बनाएँ",
+  "it": "Fai sembrare una voce un gigante",
+  "ja": "声を巨人風に",
+  "pt": "Faça uma voz soar como um gigante",
+  "zh": "把声音变成巨人声"
+ },
+ "Make a voice sound like a robot": {
+  "de": "Eine Stimme wie ein Roboter klingen lassen",
+  "es": "Haz que una voz suene como un robot",
+  "fr": "Fais sonner une voix comme un robot",
+  "hi": "आवाज़ को रोबोट जैसा बनाएँ",
+  "it": "Fai sembrare una voce un robot",
+  "ja": "声をロボット風に",
+  "pt": "Faça uma voz soar como um robô",
+  "zh": "把声音变成机器人声"
+ },
+ "Make a voice sound like an alien": {
+  "de": "Eine Stimme wie ein Alien klingen lassen",
+  "es": "Haz que una voz suene como un alien",
+  "fr": "Fais sonner une voix comme un extraterrestre",
+  "hi": "आवाज़ को एलियन जैसा बनाएँ",
+  "it": "Fai sembrare una voce un alieno",
+  "ja": "声を宇宙人風に",
+  "pt": "Faça uma voz soar como um alien",
+  "zh": "把声音变成外星人声"
+ },
+ "Make a voice sound like a monster": {
+  "de": "Eine Stimme wie ein Monster klingen lassen",
+  "es": "Haz que una voz suene como un monstruo",
+  "fr": "Fais sonner une voix comme un monstre",
+  "hi": "आवाज़ को राक्षस जैसा बनाएँ",
+  "it": "Fai sembrare una voce un mostro",
+  "ja": "声をモンスター風に",
+  "pt": "Faça uma voz soar como um monstro",
+  "zh": "把声音变成怪兽声"
+ },
+ "Make a voice sound like a walkie-talkie": {
+  "de": "Eine Stimme wie ein Funkgerät klingen lassen",
+  "es": "Haz que una voz suene como un walkie-talkie",
+  "fr": "Fais sonner une voix comme un talkie-walkie",
+  "hi": "आवाज़ को वॉकी-टॉकी जैसा बनाएँ",
+  "it": "Fai sembrare una voce un walkie-talkie",
+  "ja": "声をトランシーバー風に",
+  "pt": "Faça uma voz soar como um walkie-talkie",
+  "zh": "把声音变成对讲机声"
+ },
+ "Make a voice echo like in a cave": {
+  "de": "Eine Stimme wie in einer Höhle hallen lassen",
+  "es": "Haz que una voz resuene como en una cueva",
+  "fr": "Fais résonner une voix comme dans une grotte",
+  "hi": "आवाज़ को गुफा जैसी गूँज दें",
+  "it": "Fai rimbombare una voce come in una grotta",
+  "ja": "声を洞窟のように響かせる",
+  "pt": "Faça uma voz ecoar como numa caverna",
+  "zh": "让声音像在山洞里回响"
+ },
+ "Make a voice sound like a ghost": {
+  "de": "Eine Stimme wie ein Geist klingen lassen",
+  "es": "Haz que una voz suene como un fantasma",
+  "fr": "Fais sonner une voix comme un fantôme",
+  "hi": "आवाज़ को भूत जैसा बनाएँ",
+  "it": "Fai sembrare una voce un fantasma",
+  "ja": "声をおばけ風に",
+  "pt": "Faça uma voz soar como um fantasma",
+  "zh": "把声音变成幽灵声"
+ },
+ "Make a voice sing in tune": {
+  "de": "Eine Stimme richtig singen lassen",
+  "es": "Hacer que una voz cante afinada",
+  "fr": "Faire chanter une voix juste",
+  "hi": "आवाज़ को सुर में गवाएँ",
+  "it": "Far cantare una voce intonata",
+  "ja": "声を音程どおりに歌わせる",
+  "pt": "Fazer uma voz cantar afinada",
+  "zh": "让声音唱得准"
+ },
+ "Make a voice sound like an announcer": {
+  "de": "Eine Stimme wie einen Stadionsprecher klingen lassen",
+  "es": "Hacer que una voz suene como un locutor de estadio",
+  "fr": "Faire sonner une voix comme un speaker de stade",
+  "hi": "आवाज़ को स्टेडियम उद्घोषक जैसा बनाएँ",
+  "it": "Far suonare una voce come uno speaker dello stadio",
+  "ja": "声をスタジアムのアナウンサー風にする",
+  "pt": "Fazer uma voz soar como um locutor de estádio",
+  "zh": "让声音像体育场播报员"
+ },
+ "Make a voice sound like an old radio": {
+  "de": "Eine Stimme wie ein altes Radio klingen lassen",
+  "es": "Hacer que una voz suene como una radio antigua",
+  "fr": "Faire sonner une voix comme une vieille radio",
+  "hi": "आवाज़ को पुराने रेडियो जैसा बनाएँ",
+  "it": "Far suonare una voce come una vecchia radio",
+  "ja": "声を古いラジオ風にする",
+  "pt": "Fazer uma voz soar como um rádio antigo",
+  "zh": "让声音像老式收音机"
+ },
+ "Turn a voice into a whisper": {
+  "de": "Eine Stimme in ein Flüstern verwandeln",
+  "es": "Convertir una voz en un susurro",
+  "fr": "Transformer une voix en chuchotement",
+  "hi": "आवाज़ को फुसफुसाहट में बदलें",
+  "it": "Trasformare una voce in un sussurro",
+  "ja": "声をささやき声にする",
+  "pt": "Transformar uma voz em sussurro",
+  "zh": "把声音变成耳语"
+ },
+ "Get a product photo ready to sell online": {
+  "de": "Ein Produktfoto für den Online-Verkauf vorbereiten",
+  "es": "Prepara una foto de producto para vender online",
+  "fr": "Prépare une photo produit pour vendre en ligne",
+  "hi": "ऑनलाइन बेचने के लिए प्रोडक्ट फ़ोटो तैयार करें",
+  "it": "Prepara una foto prodotto per vendere online",
+  "ja": "ネット販売用の商品写真を仕上げる",
+  "pt": "Prepare uma foto de produto para vender online",
+  "zh": "准备好网上售卖用的商品照片"
+ },
+ "Read a foreign letter out loud in English": {
+  "de": "Einen fremdsprachigen Brief auf Englisch vorlesen",
+  "es": "Leer en voz alta en inglés una carta extranjera",
+  "fr": "Lire une lettre étrangère à voix haute en anglais",
+  "hi": "विदेशी भाषा का पत्र अंग्रेज़ी में ज़ोर से पढ़ें",
+  "it": "Leggi ad alta voce in inglese una lettera straniera",
+  "ja": "外国語の手紙を英語で読み上げ",
+  "pt": "Ler em voz alta em inglês uma carta estrangeira",
+  "zh": "用英语朗读外文信件"
+ },
+ "Sum up a lecture recording in 5 sentences": {
+  "de": "Eine Vorlesungsaufnahme in 5 Sätzen zusammenfassen",
+  "es": "Resumir una clase grabada en 5 frases",
+  "fr": "Résumer un cours enregistré en 5 phrases",
+  "hi": "लेक्चर रिकॉर्डिंग को 5 वाक्यों में समेटें",
+  "it": "Riassumi la registrazione di una lezione in 5 frasi",
+  "ja": "講義の録音を5文で要約",
+  "pt": "Resumir uma aula gravada em 5 frases",
+  "zh": "用5句话总结讲座录音"
+ },
+ "Turn a meeting into tasks and email them": {
+  "de": "Ein Meeting in Aufgaben verwandeln und mailen",
+  "es": "Convierte una reunión en tareas y envíalas por correo",
+  "fr": "Transforme une réunion en tâches et envoie-les par e-mail",
+  "hi": "मीटिंग को कामों में बदलें और ईमेल करें",
+  "it": "Trasforma una riunione in attività e inviale via email",
+  "ja": "会議をタスクにしてメールで送る",
+  "pt": "Transforme uma reunião em tarefas e envie por e-mail",
+  "zh": "把会议变成任务并发邮件"
+ },
+ "Turn a voice memo into Spanish speech": {
+  "de": "Ein Sprachmemo in spanische Sprache verwandeln",
+  "es": "Convierte una nota de voz en audio en español",
+  "fr": "Transforme un mémo vocal en voix espagnole",
+  "hi": "वॉइस मेमो को स्पेनिश आवाज़ में बदलें",
+  "it": "Trasforma un memo vocale in parlato spagnolo",
+  "ja": "ボイスメモをスペイン語の音声に",
+  "pt": "Transforme um memo de voz em fala em espanhol",
+  "zh": "把语音备忘录变成西班牙语语音"
+ },
+ "Sign a form and make it a PDF under 1 MB": {
+  "de": "Ein Formular unterschreiben und als PDF unter 1 MB speichern",
+  "es": "Firmar un formulario y hacerlo PDF de menos de 1 MB",
+  "fr": "Signer un formulaire et en faire un PDF de moins de 1 Mo",
+  "hi": "फ़ॉर्म पर हस्ताक्षर करके 1 MB से छोटा PDF बनाएँ",
+  "it": "Firma un modulo e fanne un PDF sotto 1 MB",
+  "ja": "書類に署名して1MB未満のPDFに",
+  "pt": "Assinar um formulário e fazer um PDF abaixo de 1 MB",
+  "zh": "签好表格并做成小于1 MB的PDF"
+ },
+ "Scan a document to a PDF under 1 MB": {
+  "de": "Ein Dokument als PDF unter 1 MB scannen",
+  "es": "Escanear un documento a PDF de menos de 1 MB",
+  "fr": "Scanner un document en PDF de moins de 1 Mo",
+  "hi": "दस्तावेज़ को 1 MB से छोटे PDF में स्कैन करें",
+  "it": "Scansiona un documento in PDF sotto 1 MB",
+  "ja": "書類を1MB未満のPDFにスキャン",
+  "pt": "Digitalizar um documento em PDF abaixo de 1 MB",
+  "zh": "把文件扫描成小于1 MB的PDF"
+ },
+ "Watermark my ID and shrink it for upload": {
+  "de": "Ausweis mit Wasserzeichen versehen und für den Upload verkleinern",
+  "es": "Poner marca de agua a mi DNI y reducirlo para subirlo",
+  "fr": "Filigraner ma pièce d'identité et la réduire pour l'envoi",
+  "hi": "मेरी ID पर वॉटरमार्क लगाएँ और अपलोड के लिए छोटा करें",
+  "it": "Metti una filigrana sul documento e riducilo per caricarlo",
+  "ja": "身分証に透かしを入れてアップロード用に縮小",
+  "pt": "Pôr marca d'água no documento e reduzir para enviar",
+  "zh": "给证件加水印并压缩以便上传"
+ },
+ "Make a captioned tall clip for Reels": {
+  "de": "Einen hochkant Clip mit Untertiteln für Reels machen",
+  "es": "Haz un clip vertical con subtítulos para Reels",
+  "fr": "Fais un clip vertical sous-titré pour Reels",
+  "hi": "Reels के लिए कैप्शन वाला खड़ा क्लिप बनाएँ",
+  "it": "Crea un clip verticale con sottotitoli per i Reels",
+  "ja": "字幕付き縦長クリップをリール用に",
+  "pt": "Faça um clipe vertical legendado para Reels",
+  "zh": "制作带字幕的竖屏Reels短片"
+ },
+ "Email the first minute of a video": {
+  "de": "Die erste Minute eines Videos mailen",
+  "es": "Enviar por correo el primer minuto de un vídeo",
+  "fr": "Envoyer par e-mail la première minute d'une vidéo",
+  "hi": "वीडियो का पहला मिनट ईमेल करें",
+  "it": "Invia via email il primo minuto di un video",
+  "ja": "動画の最初の1分をメールで送る",
+  "pt": "Enviar por e-mail o primeiro minuto de um vídeo",
+  "zh": "用邮件发送视频的第一分钟"
+ },
+ "Sum up a PDF in 5 sentences": {
+  "de": "Ein PDF in 5 Sätzen zusammenfassen",
+  "es": "Resumir un PDF en 5 frases",
+  "fr": "Résumer un PDF en 5 phrases",
+  "hi": "PDF को 5 वाक्यों में समेटें",
+  "it": "Riassumi un PDF in 5 frasi",
+  "ja": "PDFを5文で要約",
+  "pt": "Resumir um PDF em 5 frases",
+  "zh": "用5句话总结PDF"
+ },
+ "Translate a PDF into English": {
+  "de": "Ein PDF ins Englische übersetzen",
+  "es": "Traducir un PDF al inglés",
+  "fr": "Traduire un PDF en anglais",
+  "hi": "PDF का अंग्रेज़ी में अनुवाद करें",
+  "it": "Traduci un PDF in inglese",
+  "ja": "PDFを英語に翻訳",
+  "pt": "Traduzir um PDF para o inglês",
+  "zh": "把PDF译成英文"
+ },
+ "Listen to a PDF read aloud": {
+  "de": "Ein PDF vorlesen lassen",
+  "es": "Escuchar un PDF en voz alta",
+  "fr": "Écouter un PDF lu à voix haute",
+  "hi": "PDF सुनें",
+  "it": "Ascolta un PDF letto ad alta voce",
+  "ja": "PDFを読み上げで聞く",
+  "pt": "Ouvir um PDF em voz alta",
+  "zh": "听PDF朗读"
+ },
+ "Hear a web page in English": {
+  "de": "Eine Webseite auf Englisch anhören",
+  "es": "Escuchar una página web en inglés",
+  "fr": "Écouter une page web en anglais",
+  "hi": "वेब पेज अंग्रेज़ी में सुनें",
+  "it": "Ascolta una pagina web in inglese",
+  "ja": "ウェブページを英語で聞く",
+  "pt": "Ouvir uma página da web em inglês",
+  "zh": "用英语收听网页"
+ },
+ "Email the tasks on a whiteboard": {
+  "de": "Aufgaben vom Whiteboard mailen",
+  "es": "Enviar por correo las tareas de una pizarra",
+  "fr": "Envoyer par e-mail les tâches d'un tableau blanc",
+  "hi": "व्हाइटबोर्ड के काम ईमेल करें",
+  "it": "Invia via email le attività della lavagna",
+  "ja": "ホワイトボードのタスクをメールで送る",
+  "pt": "Enviar por e-mail as tarefas de um quadro branco",
+  "zh": "把白板上的任务用邮件发出"
+ },
+ "Copy the words from a photo": {
+  "de": "Den Text aus einem Foto kopieren",
+  "es": "Copiar el texto de una foto",
+  "fr": "Copier le texte d'une photo",
+  "hi": "फ़ोटो से शब्द कॉपी करें",
+  "it": "Copia il testo da una foto",
+  "ja": "写真の文字をコピー",
+  "pt": "Copiar o texto de uma foto",
+  "zh": "复制照片里的文字"
+ },
+ "Hear the words in a photo": {
+  "de": "Den Text eines Fotos anhören",
+  "es": "Escuchar el texto de una foto",
+  "fr": "Écouter le texte d'une photo",
+  "hi": "फ़ोटो के शब्द सुनें",
+  "it": "Ascolta il testo di una foto",
+  "ja": "写真の文字を読み上げ",
+  "pt": "Ouvir o texto de uma foto",
+  "zh": "听照片里的文字"
+ },
+ "Check a screenshot of a chat for scams": {
+  "de": "Chat-Screenshot auf Betrug prüfen",
+  "es": "Revisar si una captura de chat es una estafa",
+  "fr": "Vérifier une capture de discussion contre les arnaques",
+  "hi": "चैट के स्क्रीनशॉट में स्कैम जाँचें",
+  "it": "Controlla se uno screenshot di chat è una truffa",
+  "ja": "チャットのスクショで詐欺をチェック",
+  "pt": "Verificar golpe num print de conversa",
+  "zh": "检查聊天截图是否是诈骗"
+ },
+ "Tidy and rewrite a message more clearly": {
+  "de": "Eine Nachricht aufräumen und klarer formulieren",
+  "es": "Ordena y reescribe un mensaje con más claridad",
+  "fr": "Nettoie et réécris un message plus clairement",
+  "hi": "मैसेज को साफ़ करके और स्पष्ट लिखें",
+  "it": "Sistema e riscrivi un messaggio più chiaro",
+  "ja": "メッセージを整えてわかりやすく書き直す",
+  "pt": "Arrume e reescreva uma mensagem com mais clareza",
+  "zh": "整理并更清楚地改写消息"
+ },
+ "Turn an email signature into a contact": {
+  "de": "Eine E-Mail-Signatur in einen Kontakt verwandeln",
+  "es": "Convierte una firma de correo en un contacto",
+  "fr": "Transforme une signature e-mail en contact",
+  "hi": "ईमेल सिग्नेचर को कॉन्टैक्ट में बदलें",
+  "it": "Trasforma una firma email in un contatto",
+  "ja": "メール署名を連絡先に",
+  "pt": "Transforme uma assinatura de e-mail num contato",
+  "zh": "把邮件签名变成联系人"
+ },
+ "Decorate it for a celebration": {
+  "de": "Für ein Fest schmücken",
+  "es": "Decorarlo para una celebración",
+  "fr": "Le décorer pour une fête",
+  "hi": "इसे उत्सव के लिए सजाएँ",
+  "it": "Decoralo per una festa",
+  "ja": "お祝い用に飾る",
+  "pt": "Decorar para uma celebração",
+  "zh": "为节日装饰它"
+ },
+ "Snow, fireworks, diyas, lanterns — any of 50 celebrations, or one you type — with the greeting placed clear of faces.": {
+  "de": "Schnee, Feuerwerk, Diyas, Laternen – eins von 50 Festen oder eins, das du eintippst – mit dem Gruß abseits der Gesichter.",
+  "es": "Nieve, fuegos, diyas, farolillos —cualquiera de 50 celebraciones o la que escribas— con el saludo lejos de las caras.",
+  "fr": "Neige, feux d'artifice, diyas, lanternes — 50 fêtes ou celle que vous tapez — avec le message loin des visages.",
+  "hi": "बर्फ़, आतिशबाज़ी, दीये, लालटेन — 50 में से कोई भी उत्सव या जो आप लिखें — शुभकामना चेहरों से दूर।",
+  "it": "Neve, fuochi, diya, lanterne — una delle 50 feste o quella che scrivi — con l'augurio lontano dai volti.",
+  "ja": "雪、花火、ディヤ、ランタン — 50のお祝いから、または入力したもの — あいさつは顔から離して。",
+  "pt": "Neve, fogos, diyas, lanternas — qualquer uma de 50 celebrações ou a que digitar — com a saudação longe dos rostos.",
+  "zh": "雪花、烟花、油灯、灯笼——50 个节日任选或自己输入——祝福语不挡脸。"
+ },
+ "The next one coming up": {
+  "de": "Das nächste anstehende",
+  "es": "La próxima que llega",
+  "fr": "La prochaine à venir",
+  "hi": "अगला आने वाला",
+  "it": "La prossima in arrivo",
+  "ja": "次に来るもの",
+  "pt": "A próxima que vem",
+  "zh": "下一个即将到来的"
+ },
+ "Words on the video (empty = the greeting)": {
+  "de": "Worte im Video (leer = der Gruß)",
+  "es": "Palabras en el vídeo (vacío = el saludo)",
+  "fr": "Mots sur la vidéo (vide = le message)",
+  "hi": "वीडियो पर शब्द (खाली = शुभकामना)",
+  "it": "Parole sul video (vuoto = l'augurio)",
+  "ja": "動画の言葉（空欄＝あいさつ）",
+  "pt": "Palavras no vídeo (vazio = a saudação)",
+  "zh": "视频上的文字（留空＝祝福语）"
+ },
+ "Try another celebration": {
+  "de": "Anderes Fest ausprobieren",
+  "es": "Probar otra celebración",
+  "fr": "Essayer une autre fête",
+  "hi": "दूसरा उत्सव आज़माएँ",
+  "it": "Prova un'altra festa",
+  "ja": "別のお祝いを試す",
+  "pt": "Tentar outra celebração",
+  "zh": "换个节日试试"
+ },
+ "Pick 2–20 photos. They flip like the pages of a book.": {
+  "de": "Wähle 2–20 Fotos. Sie blättern wie die Seiten eines Buches.",
+  "es": "Elige de 2 a 20 fotos. Pasan como las páginas de un libro.",
+  "fr": "Choisissez 2 à 20 photos. Elles se tournent comme les pages d'un livre.",
+  "hi": "2–20 फ़ोटो चुनें। वे किताब के पन्नों की तरह पलटती हैं।",
+  "it": "Scegli da 2 a 20 foto. Si sfogliano come le pagine di un libro.",
+  "ja": "写真を2〜20枚選ぶと、本のページのようにめくれます。",
+  "pt": "Escolha de 2 a 20 fotos. Elas viram como páginas de um livro.",
+  "zh": "选 2–20 张照片，像翻书一样翻动。"
+ },
+ "Turning the pages…": {
+  "de": "Seiten werden umgeblättert …",
+  "es": "Pasando las páginas…",
+  "fr": "Les pages se tournent…",
+  "hi": "पन्ने पलटे जा रहे हैं…",
+  "it": "Sfoglio le pagine…",
+  "ja": "ページをめくっています…",
+  "pt": "Virando as páginas…",
+  "zh": "正在翻页……"
+ },
+ "A flipbook needs at least two photos.": {
+  "de": "Ein Daumenkino braucht mindestens zwei Fotos.",
+  "es": "Un flipbook necesita al menos dos fotos.",
+  "fr": "Un flipbook demande au moins deux photos.",
+  "hi": "फ़्लिपबुक के लिए कम से कम दो फ़ोटो चाहिए।",
+  "it": "Un flipbook richiede almeno due foto.",
+  "ja": "パラパラ漫画には写真が2枚以上必要です。",
+  "pt": "Um flipbook precisa de pelo menos duas fotos.",
+  "zh": "翻页书至少需要两张照片。"
+ },
+ "left": {
+  "de": "übrig",
+  "es": "pendientes",
+  "fr": "restantes",
+  "hi": "बाकी",
+  "it": "rimaste",
+  "ja": "件残り",
+  "pt": "restantes",
+  "zh": "项剩余"
+ },
+ "Celebration": {
+  "de": "Fest",
+  "es": "Celebración",
+  "fr": "Fête",
+  "hi": "उत्सव",
+  "it": "Festa",
+  "ja": "お祝い",
+  "pt": "Celebração",
+  "zh": "节日"
+ },
+ "Let's celebrate!": {
+  "de": "Lasst uns feiern!",
+  "es": "¡A celebrar!",
+  "fr": "Faisons la fête !",
+  "hi": "चलो जश्न मनाएँ!",
+  "it": "Festeggiamo!",
+  "ja": "お祝いしよう！",
+  "pt": "Vamos celebrar!",
+  "zh": "一起庆祝吧！"
+ },
+ "The words go where they won't cover a face.": {
+  "de": "Die Worte kommen dorthin, wo sie kein Gesicht verdecken.",
+  "es": "Las palabras se colocan donde no tapen ninguna cara.",
+  "fr": "Les mots se placent là où ils ne cachent aucun visage.",
+  "hi": "शब्द वहाँ लगते हैं जहाँ वे किसी चेहरे को न ढकें।",
+  "it": "Le parole vanno dove non coprono nessun volto.",
+  "ja": "文字は顔に重ならない場所に入ります。",
+  "pt": "As palavras ficam onde não tapam nenhum rosto.",
+  "zh": "文字会放在不挡住人脸的地方。"
+ },
+ "The flipbook couldn't be made on this phone. Try fewer photos.": {
+  "de": "Das Daumenkino konnte auf diesem Telefon nicht erstellt werden. Versuche es mit weniger Fotos.",
+  "es": "No se pudo crear el folioscopio en este teléfono. Prueba con menos fotos.",
+  "fr": "Le folioscope n'a pas pu être créé sur ce téléphone. Essayez avec moins de photos.",
+  "hi": "इस फ़ोन पर फ़्लिपबुक नहीं बन सकी। कम फ़ोटो के साथ आज़माएँ।",
+  "it": "Non è stato possibile creare il flipbook su questo telefono. Prova con meno foto.",
+  "ja": "このスマホではパラパラ漫画を作れませんでした。写真を減らしてお試しください。",
+  "pt": "Não foi possível criar o flipbook neste telemóvel. Experimente com menos fotos.",
+  "zh": "这台手机无法制作翻页动画。请减少照片后再试。"
  }
 }
