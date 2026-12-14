@@ -297,6 +297,7 @@ class MainActivity : ComponentActivity() {
                     composable("untangle") { com.handytools.app.tools.untangle.UntangleScreen() }
                     composable("audiolab") { com.handytools.app.tools.audiolab.AudioLabScreen() }
                     composable("seeread") { com.handytools.app.tools.seeread.SeeReadScreen() }
+                    composable("measure") { com.handytools.app.tools.measure.MeasureScreen() }
                     composable("audiostudio") { com.handytools.app.tools.audio.AudioHubScreen("audiostudio") { openTool(it) } }
                     composable("speechnotes") { com.handytools.app.tools.audio.AudioHubScreen("speechnotes") { openTool(it) } }
                     composable("timer") { TimersScreen() }

@@ -173,6 +173,12 @@
             android:name=".tools.cards.FollowUpReceiver"
             android:exported="false" />
 
+        <!-- Measure: ARCore is optional, so the app installs on every phone; Measure checks for it and falls back to the
+             on-screen ruler and measuring from a photo. No required uses-feature for AR. -->
+        <meta-data
+            android:name="com.google.ar.core"
+            android:value="optional" />
+
         <!-- Plan My Day: a nudge as each step of the day's plan starts (inexact, no exact-alarm permission). -->
         <receiver
             android:name=".tools.untangle.UntangleReceiver"

@@ -6,6 +6,7 @@ import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material.icons.outlined.EventNote
 import androidx.compose.material.icons.outlined.GraphicEq
 import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.outlined.Straighten
 import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.Badge
 import androidx.compose.material.icons.outlined.Contacts
@@ -62,4 +63,9 @@ val PARITY_TOOLS = listOf(
             "what's in front of me", "blind", "low vision", "read aloud", "yellow on black", "high contrast"),
         about = "Read any text, hear what the camera sees, or magnify small print — whatever helps you make sense of what's in front of you.",
         tint = Color(0xFF0EA5E9), vicon = Icons.Outlined.Visibility),
+    HTool("measure", "Measure", "Measure a room with your camera", 0, 0,
+        listOf("measure", "measurement", "tape", "tape measure", "ruler", "distance", "length", "area", "height", "room", "ar", "how tall", "how far",
+            "wall", "floor", "will it fit", "paint", "flooring", "tiles", "sofa"),
+        about = "Pick what you're measuring. Tenzy walks you through it, writes the size on every line, and works out what to buy.",
+        tint = Color(0xFF0EA5E9), vicon = Icons.Outlined.Straighten),
 )

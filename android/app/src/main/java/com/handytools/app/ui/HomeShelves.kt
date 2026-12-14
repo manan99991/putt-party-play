@@ -28,7 +28,7 @@ object HomeShelves {
      *  so Photos and video share a tab and Files holds the file tools. */
     val all: List<Shelf> = listOf(
         Shelf("camera", "Camera", "Point your camera at something",
-            listOf("fixit", "parksign", "docs", "identify", "procam", "codes", "menu", "cards", "scancsv", "colorvision", "instruments", "seeread")),
+            listOf("fixit", "parksign", "docs", "identify", "procam", "measure", "codes", "menu", "cards", "scancsv", "colorvision", "instruments")),
         Shelf("photos", "Photos", "Fix, cut out, hide and have fun with your photos",
             listOf("media", "sticker", "collage", "meme", "comicstrip", "scenes", "scrubber", "faceemoji", "stitch", "memory")),
         // Video gets its own tab, as on the iPhone (12 Dec: Photos had grown past what fits).
@@ -40,7 +40,7 @@ object HomeShelves {
         Shelf("audio", "Audio", "Edit recordings, ringtones, voices, sounds to sleep to",
             listOf("audioedit", "ringtone", "audiomix", "audioclean", "audiocompress", "audioconvert", "audiotags", "soundboard", "voice", "rest", "hearing", "audiolab")),
         Shelf("words", "Words", "Translate, read aloud, check, plan and keep a diary",
-            listOf("textstudio", "terms", "translate", "lens", "safety", "texttools", "thinking", "untangle", "planner", "daydiary", "meetingnotes")),
+            listOf("textstudio", "terms", "translate", "lens", "seeread", "safety", "texttools", "thinking", "untangle", "planner", "daydiary", "meetingnotes")),
         // No Alarm tile: that tool was cut on 2 Nov (Google reserves exact alarms for alarm apps), so its screen
         // can't ring. Timers runs only while open, so it isn't offered either.
         // 29 Nov: the car moved here from Phone so Phone fits Shrink Videos and Shrink Photos on one screen (9 a tab).
@@ -53,7 +53,7 @@ object HomeShelves {
 
     /** What each tile says: the job, in the words people search with. Matches the iPhone's names where it can. */
     val jobNames: Map<String, String> = mapOf(
-        "docs" to "Scan a document", "identify" to "What is this?", "procam" to "Take better photos",
+        "docs" to "Scan a document", "identify" to "What is this?", "procam" to "Take better photos", "measure" to "Measure a room",
         "codes" to "Scan a QR code", "scancsv" to "Copy a table", "colorvision" to "Tell colors apart",
         "media" to "Shrink or cut out", "sticker" to "Make a sticker", "menu" to "Read a menu", "contacts" to "Contacts and backup", "cards" to "Save a business card", "scrubber" to "Hide faces and location", "stitch" to "Join screenshots",
         "gifmaker" to "Make a GIF", "animate" to "Photos to 3D video", "beatreel" to "Make a reel to the beat", "trailer" to "Make a movie trailer", "funny" to "Add a funny moment", "videofx" to "Add effects to a video", "post" to "Post to social apps", "memory" to "Find a photo",

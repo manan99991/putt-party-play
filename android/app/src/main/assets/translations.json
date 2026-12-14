@@ -45878,5 +45878,1015 @@
   "ja": "カメラと端末内AIを使い、データはスマホの外に出ません。説明はあくまで目安で、移動や安全の補助ではありません。",
   "pt": "Usa a câmara e a IA do telemóvel; nada sai do telemóvel. As descrições são indicativas — não são um auxílio de mobilidade ou segurança.",
   "zh": "使用相机和手机端侧 AI，任何内容都不会离开手机。描述仅供参考——不能作为出行或安全辅助。"
+ },
+ "A TV, a shelf, the ceiling": {
+  "de": "Ein Fernseher, ein Regal, die Decke",
+  "es": "Una tele, un estante, el techo",
+  "fr": "Une télé, une étagère, le plafond",
+  "hi": "टीवी, शेल्फ़, छत",
+  "it": "Una TV, una mensola, il soffitto",
+  "ja": "テレビ、棚、天井",
+  "pt": "Uma TV, uma prateleira, o teto",
+  "zh": "电视、搁架、天花板"
+ },
+ "A sofa, a table, a gap": {
+  "de": "Ein Sofa, ein Tisch, eine Lücke",
+  "es": "Un sofá, una mesa, un hueco",
+  "fr": "Un canapé, une table, un espace",
+  "hi": "सोफ़ा, मेज़, खाली जगह",
+  "it": "Un divano, un tavolo, uno spazio",
+  "ja": "ソファ、テーブル、すき間",
+  "pt": "Um sofá, uma mesa, um vão",
+  "zh": "沙发、桌子、空隙"
+ },
+ "Add corner": {
+  "de": "Ecke hinzufügen",
+  "es": "Añadir esquina",
+  "fr": "Ajouter un coin",
+  "hi": "कोना जोड़ें",
+  "it": "Aggiungi angolo",
+  "ja": "角を追加",
+  "pt": "Adicionar canto",
+  "zh": "添加角"
+ },
+ "Aim at the top — the height updates live — and tap.": {
+  "de": "Auf die Oberkante zielen – die Höhe läuft mit – und tippen.",
+  "es": "Apunta arriba (la altura se actualiza) y toca.",
+  "fr": "Visez le haut — la hauteur s'actualise — et touchez.",
+  "hi": "ऊपर की ओर निशाना लगाएँ — ऊँचाई साथ-साथ बदलेगी — और टैप करें।",
+  "it": "Punta in alto (l'altezza si aggiorna) e tocca.",
+  "ja": "上端に合わせて（高さが随時更新）タップ。",
+  "pt": "Mire no topo — a altura atualiza — e toque.",
+  "zh": "对准顶部（高度实时更新）后点按。"
+ },
+ "Another photo": {
+  "de": "Anderes Foto",
+  "es": "Otra foto",
+  "fr": "Une autre photo",
+  "hi": "दूसरी फ़ोटो",
+  "it": "Un'altra foto",
+  "ja": "別の写真",
+  "pt": "Outra foto",
+  "zh": "换一张照片"
+ },
+ "Area and what to buy are below.": {
+  "de": "Fläche und Einkaufsliste stehen unten.",
+  "es": "El área y lo que comprar están abajo.",
+  "fr": "La surface et quoi acheter sont ci-dessous.",
+  "hi": "क्षेत्रफल और क्या ख़रीदना है, नीचे है।",
+  "it": "Area e cosa comprare sono qui sotto.",
+  "ja": "面積と買う物は下にあります。",
+  "pt": "A área e o que comprar estão abaixo.",
+  "zh": "面积和需要购买的材料在下方。"
+ },
+ "CORNER 1": {
+  "de": "ECKE 1",
+  "es": "ESQUINA 1",
+  "fr": "COIN 1",
+  "hi": "कोना 1",
+  "it": "ANGOLO 1",
+  "ja": "角 1",
+  "pt": "CANTO 1",
+  "zh": "角 1"
+ },
+ "Ceiling height": {
+  "de": "Deckenhöhe",
+  "es": "Altura del techo",
+  "fr": "Hauteur sous plafond",
+  "hi": "छत की ऊँचाई",
+  "it": "Altezza del soffitto",
+  "ja": "天井の高さ",
+  "pt": "Altura do teto",
+  "zh": "层高"
+ },
+ "Coats of paint": {
+  "de": "Anstriche",
+  "es": "Manos de pintura",
+  "fr": "Couches de peinture",
+  "hi": "पेंट की परतें",
+  "it": "Mani di vernice",
+  "ja": "塗り回数",
+  "pt": "Demãos de tinta",
+  "zh": "刷漆遍数"
+ },
+ "Edge all round": {
+  "de": "Umfang",
+  "es": "Perímetro",
+  "fr": "Périmètre",
+  "hi": "चारों ओर का किनारा",
+  "it": "Perimetro",
+  "ja": "周囲の長さ",
+  "pt": "Perímetro",
+  "zh": "周长"
+ },
+ "Finish": {
+  "de": "Fertig",
+  "es": "Terminar",
+  "fr": "Terminer",
+  "hi": "पूरा करें",
+  "it": "Fine",
+  "ja": "完了",
+  "pt": "Concluir",
+  "zh": "完成"
+ },
+ "Fits, with": {
+  "de": "Passt, mit",
+  "es": "Cabe, con",
+  "fr": "Ça rentre, avec",
+  "hi": "फ़िट होगा,",
+  "it": "Ci sta, con",
+  "ja": "入ります。余裕",
+  "pt": "Cabe, com",
+  "zh": "放得下，还剩"
+ },
+ "Floor or table": {
+  "de": "Boden oder Tisch",
+  "es": "Suelo o mesa",
+  "fr": "Sol ou table",
+  "hi": "फ़र्श या मेज़",
+  "it": "Pavimento o tavolo",
+  "ja": "床やテーブル",
+  "pt": "Piso ou mesa",
+  "zh": "地面或桌面"
+ },
+ "Flooring": {
+  "de": "Bodenbelag",
+  "es": "Suelo",
+  "fr": "Sol",
+  "hi": "फ़्लोरिंग",
+  "it": "Pavimento",
+  "ja": "床材",
+  "pt": "Piso",
+  "zh": "地板"
+ },
+ "Flooring (with 10% for cuts)": {
+  "de": "Bodenbelag (mit 10 % Verschnitt)",
+  "es": "Suelo (con 10 % para cortes)",
+  "fr": "Sol (avec 10 % pour les coupes)",
+  "hi": "फ़्लोरिंग (कटाई के लिए 10% सहित)",
+  "it": "Pavimento (con 10% per i tagli)",
+  "ja": "床材（カット分10%込み）",
+  "pt": "Piso (com 10% para cortes)",
+  "zh": "地板（含 10% 裁切损耗）"
+ },
+ "Flooring, a rug, tiles": {
+  "de": "Bodenbelag, Teppich, Fliesen",
+  "es": "Suelo, alfombra, baldosas",
+  "fr": "Revêtement, tapis, carrelage",
+  "hi": "फ़्लोरिंग, दरी, टाइल्स",
+  "it": "Pavimento, tappeto, piastrelle",
+  "ja": "床材、ラグ、タイル",
+  "pt": "Piso, tapete, azulejos",
+  "zh": "地板、地毯、瓷砖"
+ },
+ "Go round the edge and tap the next corner.": {
+  "de": "Gehe am Rand entlang und tippe die nächste Ecke an.",
+  "es": "Recorre el borde y toca la siguiente esquina.",
+  "fr": "Suivez le bord et touchez le coin suivant.",
+  "hi": "किनारे के साथ चलें और अगला कोना टैप करें।",
+  "it": "Segui il bordo e tocca l'angolo successivo.",
+  "ja": "縁に沿って次の角をタップ。",
+  "pt": "Siga a borda e toque no próximo canto.",
+  "zh": "沿着边缘，点按下一个角。"
+ },
+ "Height is below.": {
+  "de": "Die Höhe steht unten.",
+  "es": "La altura está abajo.",
+  "fr": "La hauteur est ci-dessous.",
+  "hi": "ऊँचाई नीचे है।",
+  "it": "L'altezza è qui sotto.",
+  "ja": "高さは下にあります。",
+  "pt": "A altura está abaixo.",
+  "zh": "高度在下方。"
+ },
+ "Its height, cm": {
+  "de": "Seine Höhe, cm",
+  "es": "Su alto, cm",
+  "fr": "Sa hauteur, cm",
+  "hi": "उसकी ऊँचाई, सेमी",
+  "it": "Altezza, cm",
+  "ja": "高さ（cm）",
+  "pt": "Altura, cm",
+  "zh": "高度（厘米）"
+ },
+ "Its height, inches": {
+  "de": "Seine Höhe, Zoll",
+  "es": "Su alto, pulgadas",
+  "fr": "Sa hauteur, pouces",
+  "hi": "उसकी ऊँचाई, इंच",
+  "it": "Altezza, pollici",
+  "ja": "高さ（インチ）",
+  "pt": "Altura, polegadas",
+  "zh": "高度（英寸）"
+ },
+ "Its width, cm": {
+  "de": "Seine Breite, cm",
+  "es": "Su ancho, cm",
+  "fr": "Sa largeur, cm",
+  "hi": "उसकी चौड़ाई, सेमी",
+  "it": "Larghezza, cm",
+  "ja": "幅（cm）",
+  "pt": "Largura, cm",
+  "zh": "宽度（厘米）"
+ },
+ "Its width, inches": {
+  "de": "Seine Breite, Zoll",
+  "es": "Su ancho, pulgadas",
+  "fr": "Sa largeur, pouces",
+  "hi": "उसकी चौड़ाई, इंच",
+  "it": "Larghezza, pollici",
+  "ja": "幅（インチ）",
+  "pt": "Largura, polegadas",
+  "zh": "宽度（英寸）"
+ },
+ "Measure a room": {
+  "de": "Raum ausmessen",
+  "es": "Medir una habitación",
+  "fr": "Mesurer une pièce",
+  "hi": "कमरा नापें",
+  "it": "Misura una stanza",
+  "ja": "部屋を測る",
+  "pt": "Medir um cômodo",
+  "zh": "测量房间"
+ },
+ "Measure a room with your camera": {
+  "de": "Einen Raum mit der Kamera messen",
+  "es": "Mide una habitación con la cámara",
+  "fr": "Mesurer une pièce avec la caméra",
+  "hi": "कैमरे से कमरा नापें",
+  "it": "Misura una stanza con la fotocamera",
+  "ja": "カメラで部屋を測る",
+  "pt": "Meça um cômodo com a câmera",
+  "zh": "用相机测量房间"
+ },
+ "Measured. Tap again to add another length, or check it below.": {
+  "de": "Gemessen. Tippe erneut für eine weitere Länge oder sieh unten nach.",
+  "es": "Medido. Toca otra vez para añadir otra medida o revísala abajo.",
+  "fr": "Mesuré. Touchez à nouveau pour une autre longueur, ou vérifiez ci-dessous.",
+  "hi": "माप लिया। दूसरी लंबाई के लिए फिर टैप करें या नीचे देखें।",
+  "it": "Misurato. Tocca ancora per un'altra lunghezza o controlla qui sotto.",
+  "ja": "測定完了。もう一度タップで別の長さ、または下で確認。",
+  "pt": "Medido. Toque de novo para outra medida ou confira abaixo.",
+  "zh": "已测量。再次点按可添加长度，或在下方查看。"
+ },
+ "Measurement": {
+  "de": "Messung",
+  "es": "Medición",
+  "fr": "Mesure",
+  "hi": "माप",
+  "it": "Misura",
+  "ja": "計測",
+  "pt": "Medição",
+  "zh": "测量"
+ },
+ "Move the phone slowly, pointing at the floor or the wall, until the dot turns green.": {
+  "de": "Bewege das Handy langsam auf Boden oder Wand gerichtet, bis der Punkt grün wird.",
+  "es": "Mueve el móvil despacio apuntando al suelo o la pared hasta que el punto se ponga verde.",
+  "fr": "Bougez lentement vers le sol ou le mur jusqu'à ce que le point devienne vert.",
+  "hi": "फ़र्श या दीवार की ओर धीरे घुमाएँ, जब तक बिंदु हरा न हो जाए।",
+  "it": "Muovi piano verso pavimento o parete finché il punto diventa verde.",
+  "ja": "床か壁に向けてゆっくり動かし、点が緑になるまで待つ。",
+  "pt": "Mova devagar apontando para o piso ou a parede até o ponto ficar verde.",
+  "zh": "对准地面或墙面缓慢移动，直到圆点变绿。"
+ },
+ "Move to the other end — the length updates live — and tap.": {
+  "de": "Gehe zum anderen Ende – die Länge läuft mit – und tippe.",
+  "es": "Ve al otro extremo (la medida se actualiza) y toca.",
+  "fr": "Allez à l'autre bout — la longueur s'actualise — et touchez.",
+  "hi": "दूसरे सिरे पर जाएँ — लंबाई साथ-साथ बदलेगी — और टैप करें।",
+  "it": "Vai all'altra estremità (la misura si aggiorna) e tocca.",
+  "ja": "反対の端へ（長さが随時更新）移動してタップ。",
+  "pt": "Vá até a outra ponta — a medida atualiza — e toque.",
+  "zh": "移到另一端（长度实时更新）后点按。"
+ },
+ "My measurements": {
+  "de": "Meine Maße",
+  "es": "Mis medidas",
+  "fr": "Mes mesures",
+  "hi": "मेरे माप",
+  "it": "Le mie misure",
+  "ja": "マイ寸法",
+  "pt": "Minhas medidas",
+  "zh": "我的测量"
+ },
+ "Now tap the opposite corner, top-right.": {
+  "de": "Tippe jetzt die gegenüberliegende Ecke oben rechts an.",
+  "es": "Ahora toca la esquina opuesta, arriba a la derecha.",
+  "fr": "Touchez maintenant le coin opposé, en haut à droite.",
+  "hi": "अब सामने वाला कोना, ऊपर दाईं ओर, टैप करें।",
+  "it": "Ora tocca l'angolo opposto, in alto a destra.",
+  "ja": "次に反対側の右上の角をタップ。",
+  "pt": "Agora toque no canto oposto, no alto à direita.",
+  "zh": "现在点按对角，右上角。"
+ },
+ "Only just — allow for skirting boards and handles.": {
+  "de": "Ganz knapp – denk an Sockelleisten und Griffe.",
+  "es": "Justo justo: ten en cuenta zócalos y tiradores.",
+  "fr": "Tout juste — pensez aux plinthes et poignées.",
+  "hi": "बस थोड़ा सा — स्कर्टिंग और हैंडल का ध्यान रखें।",
+  "it": "Al pelo: considera battiscopa e maniglie.",
+  "ja": "ぎりぎりです。幅木や取っ手も考慮して。",
+  "pt": "No limite — considere rodapés e puxadores.",
+  "zh": "刚好放下，注意踢脚线和把手。"
+ },
+ "Paint": {
+  "de": "Farbe",
+  "es": "Pintura",
+  "fr": "Peinture",
+  "hi": "पेंट",
+  "it": "Vernice",
+  "ja": "塗料",
+  "pt": "Tinta",
+  "zh": "油漆"
+ },
+ "Paint for this wall": {
+  "de": "Farbe für diese Wand",
+  "es": "Pintura para esta pared",
+  "fr": "Peinture pour ce mur",
+  "hi": "इस दीवार के लिए पेंट",
+  "it": "Vernice per questa parete",
+  "ja": "この壁の塗料",
+  "pt": "Tinta para esta parede",
+  "zh": "这面墙需要的油漆"
+ },
+ "Paint, wallpaper, blinds": {
+  "de": "Farbe, Tapete, Rollos",
+  "es": "Pintura, papel pintado, persianas",
+  "fr": "Peinture, papier peint, stores",
+  "hi": "पेंट, वॉलपेपर, ब्लाइंड्स",
+  "it": "Vernice, carta da parati, tende",
+  "ja": "塗装、壁紙、ブラインド",
+  "pt": "Tinta, papel de parede, persianas",
+  "zh": "油漆、墙纸、百叶窗"
+ },
+ "Pick what you're measuring. Tenzy walks you through it, writes the size on every line, and works out what to buy.": {
+  "de": "Wähle, was du misst. Tenzy führt dich durch, schreibt die Maße an jede Linie und rechnet aus, was du kaufen musst.",
+  "es": "Elige qué vas a medir. Tenzy te guía, escribe la medida en cada línea y calcula qué comprar.",
+  "fr": "Choisis ce que tu mesures. Tenzy te guide, inscrit la taille sur chaque ligne et calcule quoi acheter.",
+  "hi": "चुनें कि आप क्या नाप रहे हैं। Tenzy हर कदम बताता है, हर लाइन पर नाप लिखता है और बताता है क्या खरीदना है।",
+  "it": "Scegli cosa misuri. Tenzy ti guida, scrive la misura su ogni linea e calcola cosa comprare.",
+  "ja": "測る対象を選ぶと、手順を案内し、各線に寸法を書き込み、必要な購入量を計算します。",
+  "pt": "Escolha o que vai medir. O Tenzy guia você, escreve a medida em cada linha e calcula o que comprar.",
+  "zh": "选择要测量的东西。Tenzy 一步步引导，在每条线上标尺寸，并算出要买多少。"
+ },
+ "Put the circle on one end and tap.": {
+  "de": "Setze den Kreis auf ein Ende und tippe.",
+  "es": "Pon el círculo en un extremo y toca.",
+  "fr": "Placez le cercle sur un bout et touchez.",
+  "hi": "गोले को एक सिरे पर रखें और टैप करें।",
+  "it": "Metti il cerchio su un'estremità e tocca.",
+  "ja": "円を端に合わせてタップ。",
+  "pt": "Coloque o círculo em uma ponta e toque.",
+  "zh": "把圆圈对准一端后点按。"
+ },
+ "STEP 1 OF 2": {
+  "de": "SCHRITT 1 VON 2",
+  "es": "PASO 1 DE 2",
+  "fr": "ÉTAPE 1 SUR 2",
+  "hi": "चरण 1 / 2",
+  "it": "PASSO 1 DI 2",
+  "ja": "ステップ 1/2",
+  "pt": "PASSO 1 DE 2",
+  "zh": "第 1 步，共 2 步"
+ },
+ "STEP 2 OF 2": {
+  "de": "SCHRITT 2 VON 2",
+  "es": "PASO 2 DE 2",
+  "fr": "ÉTAPE 2 SUR 2",
+  "hi": "चरण 2 / 2",
+  "it": "PASSO 2 DI 2",
+  "ja": "ステップ 2/2",
+  "pt": "PASSO 2 DE 2",
+  "zh": "第 2 步，共 2 步"
+ },
+ "Saved to My measurements": {
+  "de": "In Meine Maße gespeichert",
+  "es": "Guardado en Mis medidas",
+  "fr": "Enregistré dans Mes mesures",
+  "hi": "मेरे माप में सहेजा गया",
+  "it": "Salvato in Le mie misure",
+  "ja": "マイ寸法に保存しました",
+  "pt": "Salvo em Minhas medidas",
+  "zh": "已保存到我的测量"
+ },
+ "Set first corner": {
+  "de": "Erste Ecke setzen",
+  "es": "Fijar la primera esquina",
+  "fr": "Placer le premier coin",
+  "hi": "पहला कोना तय करें",
+  "it": "Fissa il primo angolo",
+  "ja": "最初の角を決める",
+  "pt": "Marcar o primeiro canto",
+  "zh": "设定第一个角"
+ },
+ "Set opposite corner": {
+  "de": "Gegenüberliegende Ecke setzen",
+  "es": "Fijar la esquina opuesta",
+  "fr": "Placer le coin opposé",
+  "hi": "सामने वाला कोना तय करें",
+  "it": "Fissa l'angolo opposto",
+  "ja": "反対側の角を決める",
+  "pt": "Marcar o canto oposto",
+  "zh": "设定对角"
+ },
+ "Set the floor": {
+  "de": "Boden setzen",
+  "es": "Fijar el suelo",
+  "fr": "Placer le sol",
+  "hi": "फ़र्श तय करें",
+  "it": "Fissa il pavimento",
+  "ja": "床を決める",
+  "pt": "Marcar o chão",
+  "zh": "设定地面"
+ },
+ "Set the other end": {
+  "de": "Das andere Ende setzen",
+  "es": "Fijar el otro extremo",
+  "fr": "Placer l'autre extrémité",
+  "hi": "दूसरा सिरा तय करें",
+  "it": "Fissa l'altra estremità",
+  "ja": "もう一方の端を決める",
+  "pt": "Marcar a outra ponta",
+  "zh": "设定另一端"
+ },
+ "Set the top": {
+  "de": "Oberkante setzen",
+  "es": "Fijar la parte de arriba",
+  "fr": "Placer le haut",
+  "hi": "ऊपरी सिरा तय करें",
+  "it": "Fissa la cima",
+  "ja": "上端を決める",
+  "pt": "Marcar o topo",
+  "zh": "设定顶部"
+ },
+ "Set this end": {
+  "de": "Dieses Ende setzen",
+  "es": "Fijar este extremo",
+  "fr": "Placer cette extrémité",
+  "hi": "यह सिरा तय करें",
+  "it": "Fissa questa estremità",
+  "ja": "この端を決める",
+  "pt": "Marcar esta ponta",
+  "zh": "设定这一端"
+ },
+ "Share the shopping list": {
+  "de": "Einkaufsliste teilen",
+  "es": "Compartir la lista de compra",
+  "fr": "Partager la liste d'achats",
+  "hi": "खरीदारी की सूची शेयर करें",
+  "it": "Condividi la lista della spesa",
+  "ja": "買い物リストを共有",
+  "pt": "Compartilhar a lista de compras",
+  "zh": "分享购物清单"
+ },
+ "Tap Finish (or the first corner again) when you've tapped every corner.": {
+  "de": "Tippe auf Fertig (oder wieder die erste Ecke), wenn alle Ecken gesetzt sind.",
+  "es": "Toca Terminar (o la primera esquina) cuando hayas tocado todas.",
+  "fr": "Touchez Terminer (ou le premier coin) une fois tous les coins posés.",
+  "hi": "सारे कोने टैप करने के बाद 'पूरा करें' (या पहला कोना फिर) दबाएँ।",
+  "it": "Tocca Fine (o di nuovo il primo angolo) dopo tutti gli angoli.",
+  "ja": "すべての角をタップしたら「完了」（または最初の角）を。",
+  "pt": "Toque em Concluir (ou no primeiro canto) depois de todos.",
+  "zh": "所有角点完后点按“完成”（或再点第一个角）。"
+ },
+ "Tap the bottom-left corner of the wall, window or door.": {
+  "de": "Tippe die untere linke Ecke der Wand, des Fensters oder der Tür an.",
+  "es": "Toca la esquina inferior izquierda de la pared, ventana o puerta.",
+  "fr": "Touchez le coin inférieur gauche du mur, de la fenêtre ou de la porte.",
+  "hi": "दीवार, खिड़की या दरवाज़े का नीचे बायाँ कोना टैप करें।",
+  "it": "Tocca l'angolo in basso a sinistra di parete, finestra o porta.",
+  "ja": "壁・窓・ドアの左下の角をタップ。",
+  "pt": "Toque no canto inferior esquerdo da parede, janela ou porta.",
+  "zh": "点按墙、窗或门的左下角。"
+ },
+ "Tap the first corner of the floor or table.": {
+  "de": "Tippe die erste Ecke von Boden oder Tisch an.",
+  "es": "Toca la primera esquina del suelo o la mesa.",
+  "fr": "Touchez le premier coin du sol ou de la table.",
+  "hi": "फ़र्श या मेज़ का पहला कोना टैप करें।",
+  "it": "Tocca il primo angolo del pavimento o del tavolo.",
+  "ja": "床やテーブルの最初の角をタップ。",
+  "pt": "Toque no primeiro canto do piso ou da mesa.",
+  "zh": "点按地面或桌面的第一个角。"
+ },
+ "Tap the floor right below what you're measuring.": {
+  "de": "Tippe auf den Boden direkt unter dem Objekt.",
+  "es": "Toca el suelo justo debajo de lo que mides.",
+  "fr": "Touchez le sol juste sous ce que vous mesurez.",
+  "hi": "जिसे माप रहे हैं, उसके ठीक नीचे फ़र्श टैप करें।",
+  "it": "Tocca il pavimento proprio sotto ciò che misuri.",
+  "ja": "測る物の真下の床をタップ。",
+  "pt": "Toque no piso logo abaixo do que você mede.",
+  "zh": "点按被测物体正下方的地面。"
+ },
+ "Tap the next corner, or tap the first corner again (or Finish) to close the shape.": {
+  "de": "Tippe die nächste Ecke oder wieder die erste (bzw. Fertig), um die Form zu schließen.",
+  "es": "Toca la siguiente esquina, o la primera de nuevo (o Terminar) para cerrar la forma.",
+  "fr": "Touchez le coin suivant, ou le premier (ou Terminer) pour fermer la forme.",
+  "hi": "अगला कोना टैप करें, या आकार बंद करने के लिए पहला कोना (या 'पूरा करें')।",
+  "it": "Tocca l'angolo successivo, o il primo (o Fine) per chiudere la forma.",
+  "ja": "次の角、または最初の角（か完了）で形を閉じる。",
+  "pt": "Toque no próximo canto, ou no primeiro (ou Concluir) para fechar.",
+  "zh": "点按下一个角，或再点第一个角（或“完成”）闭合形状。"
+ },
+ "The corners were tapped out of order, so Tenzy put them back in order round the edge.": {
+  "de": "Die Ecken wurden durcheinander gesetzt, Tenzy hat sie entlang des Rands geordnet.",
+  "es": "Las esquinas se tocaron desordenadas, así que Tenzy las ordenó por el borde.",
+  "fr": "Les coins étaient dans le désordre ; Tenzy les a remis dans l'ordre.",
+  "hi": "कोने क्रम से नहीं थे, इसलिए Tenzy ने उन्हें किनारे के क्रम में लगाया।",
+  "it": "Gli angoli erano in disordine, Tenzy li ha rimessi in ordine lungo il bordo.",
+  "ja": "角の順番がばらばらだったので、縁に沿って並べ直しました。",
+  "pt": "Os cantos estavam fora de ordem, então o Tenzy os reordenou pela borda.",
+  "zh": "角点顺序不对，Tenzy 已按边缘重新排序。"
+ },
+ "The two corners are almost level — tap a bottom corner, then the top corner opposite it.": {
+  "de": "Die beiden Ecken sind fast auf gleicher Höhe – erst eine untere, dann die obere gegenüber.",
+  "es": "Las dos esquinas están casi a la misma altura: toca una de abajo y luego la de arriba opuesta.",
+  "fr": "Les deux coins sont presque à la même hauteur — touchez un coin bas puis le coin haut opposé.",
+  "hi": "दोनों कोने लगभग बराबर ऊँचाई पर हैं — पहले नीचे का कोना, फिर सामने का ऊपरी कोना।",
+  "it": "I due angoli sono quasi alla stessa altezza: tocca uno in basso e poi quello in alto opposto.",
+  "ja": "2つの角がほぼ同じ高さです。下の角、次に対角の上の角を。",
+  "pt": "Os dois cantos estão quase na mesma altura — toque num de baixo e depois no de cima oposto.",
+  "zh": "两个角几乎同高，请先点下角，再点对角的上角。"
+ },
+ "These corners aren't on one flat surface (some may be on the wall or furniture). Start over and tap only floor corners.": {
+  "de": "Diese Ecken liegen nicht auf einer Fläche (einige vielleicht an Wand oder Möbeln). Neu beginnen und nur Bodenecken antippen.",
+  "es": "Estas esquinas no están en una sola superficie (algunas en la pared o muebles). Empieza de nuevo y toca solo esquinas del suelo.",
+  "fr": "Ces coins ne sont pas sur une même surface (certains sur un mur ou un meuble). Recommencez avec seulement les coins du sol.",
+  "hi": "ये कोने एक सपाट सतह पर नहीं हैं (कुछ दीवार या फ़र्नीचर पर हो सकते हैं)। फिर से शुरू करें और सिर्फ़ फ़र्श के कोने टैप करें।",
+  "it": "Questi angoli non sono su una sola superficie (alcuni su parete o mobili). Ricomincia e tocca solo angoli del pavimento.",
+  "ja": "角が同じ平面にありません（壁や家具の上の可能性）。やり直して床の角だけをタップ。",
+  "pt": "Estes cantos não estão em uma só superfície (alguns na parede ou móveis). Recomece e toque só cantos do piso.",
+  "zh": "这些角不在同一平面（可能点到墙或家具），请重新开始，只点地面的角。"
+ },
+ "Tile size": {
+  "de": "Fliesengröße",
+  "es": "Tamaño de azulejo",
+  "fr": "Taille du carreau",
+  "hi": "टाइल का आकार",
+  "it": "Formato piastrella",
+  "ja": "タイルの大きさ",
+  "pt": "Tamanho do azulejo",
+  "zh": "瓷砖尺寸"
+ },
+ "Tiles": {
+  "de": "Fliesen",
+  "es": "Azulejos",
+  "fr": "Carreaux",
+  "hi": "टाइलें",
+  "it": "Piastrelle",
+  "ja": "タイル",
+  "pt": "Azulejos",
+  "zh": "瓷砖"
+ },
+ "Tiles (10% spare)": {
+  "de": "Fliesen (10 % Reserve)",
+  "es": "Azulejos (10 % de repuesto)",
+  "fr": "Carreaux (10 % en plus)",
+  "hi": "टाइलें (10% अतिरिक्त)",
+  "it": "Piastrelle (10% di scorta)",
+  "ja": "タイル（予備10%）",
+  "pt": "Azulejos (10% de sobra)",
+  "zh": "瓷砖（多备 10%）"
+ },
+ "Too big by": {
+  "de": "Zu groß um",
+  "es": "Demasiado grande por",
+  "fr": "Trop grand de",
+  "hi": "इतना बड़ा:",
+  "it": "Troppo grande di",
+  "ja": "大きすぎ：",
+  "pt": "Grande demais em",
+  "zh": "超出"
+ },
+ "Usual numbers: a litre of paint covers about 10 m² per coat; check the can. Doors and windows are taken off the walls.": {
+  "de": "Übliche Werte: Ein Liter Farbe reicht für etwa 10 m² pro Anstrich; schau auf die Dose. Türen und Fenster werden abgezogen.",
+  "es": "Valores habituales: un litro de pintura cubre unos 10 m² por mano; revisa el bote. Se restan puertas y ventanas.",
+  "fr": "Valeurs usuelles : un litre de peinture couvre environ 10 m² par couche ; vérifiez le pot. Portes et fenêtres sont déduites.",
+  "hi": "आम अनुमान: एक लीटर पेंट हर परत में लगभग 10 m² ढकता है; डिब्बा देखें। दरवाज़े और खिड़कियाँ घटा दी जाती हैं।",
+  "it": "Valori tipici: un litro di vernice copre circa 10 m² per mano; controlla il barattolo. Porte e finestre vengono sottratte.",
+  "ja": "目安：塗料1リットルで1回あたり約10m²。缶の表示を確認してください。ドアと窓は差し引きます。",
+  "pt": "Valores comuns: um litro de tinta cobre cerca de 10 m² por demão; confira a lata. Portas e janelas são descontadas.",
+  "zh": "常用估算：1 升油漆每遍约刷 10 m²，请看漆桶说明。门窗面积已扣除。"
+ },
+ "Wall area": {
+  "de": "Wandfläche",
+  "es": "Superficie de pared",
+  "fr": "Surface des murs",
+  "hi": "दीवार का क्षेत्रफल",
+  "it": "Superficie pareti",
+  "ja": "壁の面積",
+  "pt": "Área das paredes",
+  "zh": "墙面面积"
+ },
+ "Wall or window": {
+  "de": "Wand oder Fenster",
+  "es": "Pared o ventana",
+  "fr": "Mur ou fenêtre",
+  "hi": "दीवार या खिड़की",
+  "it": "Parete o finestra",
+  "ja": "壁や窓",
+  "pt": "Parede ou janela",
+  "zh": "墙或窗"
+ },
+ "What are you measuring?": {
+  "de": "Was misst du?",
+  "es": "¿Qué vas a medir?",
+  "fr": "Que mesurez-vous ?",
+  "hi": "आप क्या माप रहे हैं?",
+  "it": "Cosa misuri?",
+  "ja": "何を測りますか？",
+  "pt": "O que você vai medir?",
+  "zh": "你要测量什么？"
+ },
+ "What to buy for this room": {
+  "de": "Was du für diesen Raum kaufen musst",
+  "es": "Qué comprar para esta habitación",
+  "fr": "Quoi acheter pour cette pièce",
+  "hi": "इस कमरे के लिए क्या खरीदें",
+  "it": "Cosa comprare per questa stanza",
+  "ja": "この部屋に必要なもの",
+  "pt": "O que comprar para este cômodo",
+  "zh": "这个房间要买什么"
+ },
+ "Width": {
+  "de": "Breite",
+  "es": "Ancho",
+  "fr": "Largeur",
+  "hi": "चौड़ाई",
+  "it": "Larghezza",
+  "ja": "幅",
+  "pt": "Largura",
+  "zh": "宽度"
+ },
+ "Width, height and area are below. Start over to measure another.": {
+  "de": "Breite, Höhe und Fläche stehen unten. Neu beginnen für die nächste Messung.",
+  "es": "Ancho, alto y área están abajo. Empieza de nuevo para medir otra.",
+  "fr": "Largeur, hauteur et surface sont ci-dessous. Recommencez pour en mesurer une autre.",
+  "hi": "चौड़ाई, ऊँचाई और क्षेत्रफल नीचे हैं। दूसरा मापने के लिए फिर शुरू करें।",
+  "it": "Larghezza, altezza e area sono qui sotto. Ricomincia per misurarne un'altra.",
+  "ja": "幅・高さ・面積は下に。別の物はやり直しで。",
+  "pt": "Largura, altura e área estão abaixo. Recomece para medir outro.",
+  "zh": "宽、高和面积在下方。重新开始可测量另一个。"
+ },
+ "Will it fit?": {
+  "de": "Passt es?",
+  "es": "¿Cabe?",
+  "fr": "Ça rentre ?",
+  "hi": "क्या फ़िट होगा?",
+  "it": "Ci sta?",
+  "ja": "入る？",
+  "pt": "Cabe?",
+  "zh": "放得下吗？"
+ },
+ "Windows": {
+  "de": "Fenster",
+  "es": "Ventanas",
+  "fr": "Fenêtres",
+  "hi": "खिड़कियाँ",
+  "it": "Finestre",
+  "ja": "窓",
+  "pt": "Janelas",
+  "zh": "窗户"
+ },
+ "edge all round": {
+  "de": "Umfang",
+  "es": "perímetro",
+  "fr": "périmètre",
+  "hi": "चारों ओर का किनारा",
+  "it": "perimetro",
+  "ja": "周囲",
+  "pt": "perímetro",
+  "zh": "周长"
+ },
+ "to spare": {
+  "de": "Luft",
+  "es": "de margen",
+  "fr": "de marge",
+  "hi": "बचेगा",
+  "it": "di margine",
+  "ja": "の余裕",
+  "pt": "de folga",
+  "zh": "余量"
+ },
+ "A 1 € coin": {
+  "de": "Eine 1-€-Münze",
+  "es": "Una moneda de 1 €",
+  "fr": "Une pièce de 1 €",
+  "hi": "1 € का सिक्का",
+  "it": "Una moneta da 1 €",
+  "ja": "1ユーロ硬貨",
+  "pt": "Uma moeda de 1 €",
+  "zh": "一枚 1 欧元硬币"
+ },
+ "A US quarter": {
+  "de": "Ein US-Quarter",
+  "es": "Una moneda de 25 centavos de EE. UU.",
+  "fr": "Une pièce de 25 cents US",
+  "hi": "अमेरिकी क्वार्टर सिक्का",
+  "it": "Un quarto di dollaro USA",
+  "ja": "米国25セント硬貨",
+  "pt": "Uma moeda de 25 cêntimos dos EUA",
+  "zh": "一枚美国 25 美分硬币"
+ },
+ "A bank card (long side)": {
+  "de": "Eine Bankkarte (lange Seite)",
+  "es": "Una tarjeta bancaria (lado largo)",
+  "fr": "Une carte bancaire (grand côté)",
+  "hi": "बैंक कार्ड (लंबी तरफ़)",
+  "it": "Una carta bancaria (lato lungo)",
+  "ja": "カード（長い辺）",
+  "pt": "Um cartão bancário (lado comprido)",
+  "zh": "银行卡（长边）"
+ },
+ "A bank card (short side)": {
+  "de": "Eine Bankkarte (kurze Seite)",
+  "es": "Una tarjeta bancaria (lado corto)",
+  "fr": "Une carte bancaire (petit côté)",
+  "hi": "बैंक कार्ड (छोटी तरफ़)",
+  "it": "Una carta bancaria (lato corto)",
+  "ja": "カード（短い辺）",
+  "pt": "Um cartão bancário (lado curto)",
+  "zh": "银行卡（短边）"
+ },
+ "A sheet of A4 (long side)": {
+  "de": "Ein A4-Blatt (lange Seite)",
+  "es": "Una hoja A4 (lado largo)",
+  "fr": "Une feuille A4 (grand côté)",
+  "hi": "A4 काग़ज़ (लंबी तरफ़)",
+  "it": "Un foglio A4 (lato lungo)",
+  "ja": "A4用紙（長い辺）",
+  "pt": "Uma folha A4 (lado comprido)",
+  "zh": "一张 A4 纸（长边）"
+ },
+ "A sheet of US Letter (long side)": {
+  "de": "Ein US-Letter-Blatt (lange Seite)",
+  "es": "Una hoja carta (lado largo)",
+  "fr": "Une feuille US Letter (grand côté)",
+  "hi": "US Letter काग़ज़ (लंबी तरफ़)",
+  "it": "Un foglio US Letter (lato lungo)",
+  "ja": "USレター用紙（長い辺）",
+  "pt": "Uma folha US Letter (lado comprido)",
+  "zh": "一张美国信纸（长边）"
+ },
+ "Checking this phone's camera for AR…": {
+  "de": "Kamera wird auf AR geprüft…",
+  "es": "Comprobando si la cámara admite RA…",
+  "fr": "Vérification de la RA sur l'appareil photo…",
+  "hi": "कैमरे में AR की जाँच हो रही है…",
+  "it": "Verifica della RA sulla fotocamera…",
+  "ja": "カメラのAR対応を確認中…",
+  "pt": "A verificar a RA da câmara…",
+  "zh": "正在检查相机是否支持 AR…"
+ },
+ "Copied.": {
+  "de": "Kopiert.",
+  "es": "Copiado.",
+  "fr": "Copié.",
+  "hi": "कॉपी हो गया।",
+  "it": "Copiato.",
+  "ja": "コピーしました。",
+  "pt": "Copiado.",
+  "zh": "已复制。"
+ },
+ "From a photo": {
+  "de": "Aus einem Foto",
+  "es": "Desde una foto",
+  "fr": "Depuis une photo",
+  "hi": "फ़ोटो से",
+  "it": "Da una foto",
+  "ja": "写真から",
+  "pt": "A partir de uma foto",
+  "zh": "从照片"
+ },
+ "Get Google Play Services for AR": {
+  "de": "Google Play-Dienste für AR holen",
+  "es": "Obtener Servicios de Google Play para RA",
+  "fr": "Installer Services Google Play pour la RA",
+  "hi": "Google Play Services for AR पाएँ",
+  "it": "Scarica Google Play Services per AR",
+  "ja": "Google Play 開発者サービス（AR）を入手",
+  "pt": "Obter os Serviços do Google Play para RA",
+  "zh": "获取 Google Play 面向 AR 的服务"
+ },
+ "Lay a bank card, a sheet of paper or a coin flat next to what you're measuring, and take the photo straight down.": {
+  "de": "Leg eine Bankkarte, ein Blatt Papier oder eine Münze flach neben das, was du misst, und fotografiere gerade von oben.",
+  "es": "Pon una tarjeta, una hoja o una moneda plana junto a lo que mides y haz la foto desde arriba, recta.",
+  "fr": "Posez une carte bancaire, une feuille ou une pièce à plat à côté de ce que vous mesurez, et prenez la photo bien d'en haut.",
+  "hi": "जिसे माप रहे हैं उसके पास बैंक कार्ड, काग़ज़ या सिक्का सपाट रखें, और ठीक ऊपर से फ़ोटो लें।",
+  "it": "Appoggia una carta, un foglio o una moneta accanto a ciò che misuri e scatta la foto dritta dall'alto.",
+  "ja": "測るものの横にカード、紙、硬貨を平らに置き、真上から撮影してください。",
+  "pt": "Pouse um cartão, uma folha ou uma moeda ao lado do que está a medir e tire a foto a direito, de cima.",
+  "zh": "在要测量的东西旁边平放一张银行卡、一张纸或一枚硬币，从正上方拍照。"
+ },
+ "Measure another way": {
+  "de": "Anders messen",
+  "es": "Medir de otra forma",
+  "fr": "Mesurer autrement",
+  "hi": "दूसरे तरीके से मापें",
+  "it": "Misura in un altro modo",
+  "ja": "別の方法で測る",
+  "pt": "Medir de outra forma",
+  "zh": "换种方式测量"
+ },
+ "Measure from a photo": {
+  "de": "Aus einem Foto messen",
+  "es": "Medir desde una foto",
+  "fr": "Mesurer depuis une photo",
+  "hi": "फ़ोटो से मापें",
+  "it": "Misura da una foto",
+  "ja": "写真から測る",
+  "pt": "Medir a partir de uma foto",
+  "zh": "从照片测量"
+ },
+ "Measured. Tap Start over to measure something else in the photo.": {
+  "de": "Gemessen. Tippe auf Neu starten, um etwas anderes im Foto zu messen.",
+  "es": "Medido. Toca Empezar de nuevo para medir otra cosa de la foto.",
+  "fr": "Mesuré. Touchez Recommencer pour mesurer autre chose sur la photo.",
+  "hi": "माप लिया। फ़ोटो में कुछ और मापने के लिए फिर से शुरू करें दबाएँ।",
+  "it": "Misurato. Tocca Ricomincia per misurare altro nella foto.",
+  "ja": "測定しました。写真の別のものを測るには「やり直す」をタップ。",
+  "pt": "Medido. Toque em Recomeçar para medir outra coisa na foto.",
+  "zh": "已测量。点“重新开始”可测量照片里的其他东西。"
+ },
+ "Measuring needs the camera. Turn it on in Settings, then come back.": {
+  "de": "Zum Messen braucht es die Kamera. Schalte sie in den Einstellungen ein und komm zurück.",
+  "es": "Para medir hace falta la cámara. Actívala en Ajustes y vuelve.",
+  "fr": "La mesure a besoin de l'appareil photo. Activez-le dans les Paramètres, puis revenez.",
+  "hi": "मापने के लिए कैमरा चाहिए। सेटिंग्स में चालू करें, फिर लौटें।",
+  "it": "Per misurare serve la fotocamera. Attivala in Impostazioni e torna qui.",
+  "ja": "測定にはカメラが必要です。設定でオンにしてから戻ってください。",
+  "pt": "Para medir é preciso a câmara. Ative-a nas Definições e volte.",
+  "zh": "测量需要相机。请在设置中开启后再回来。"
+ },
+ "Measuring with the camera needs Google Play Services for AR, a free Google app.": {
+  "de": "Messen mit der Kamera braucht die Google Play-Dienste für AR, eine kostenlose Google-App.",
+  "es": "Medir con la cámara necesita Servicios de Google Play para RA, una app gratuita de Google.",
+  "fr": "Mesurer avec l'appareil photo nécessite Services Google Play pour la RA, une appli Google gratuite.",
+  "hi": "कैमरे से मापने के लिए Google Play Services for AR चाहिए, जो Google का मुफ़्त ऐप है।",
+  "it": "Per misurare con la fotocamera serve Google Play Services per AR, un'app Google gratuita.",
+  "ja": "カメラで測るには、無料のGoogleアプリ「Google Play 開発者サービス（AR）」が必要です。",
+  "pt": "Medir com a câmara precisa dos Serviços do Google Play para RA, uma app gratuita da Google.",
+  "zh": "用相机测量需要 Google Play 面向 AR 的服务（Google 的免费应用）。"
+ },
+ "Name, like Sofa space": {
+  "de": "Name, z. B. Platz fürs Sofa",
+  "es": "Nombre, p. ej. Hueco del sofá",
+  "fr": "Nom, ex. Place du canapé",
+  "hi": "नाम, जैसे सोफ़े की जगह",
+  "it": "Nome, es. Spazio divano",
+  "ja": "名前（例：ソファの場所）",
+  "pt": "Nome, ex.: Espaço do sofá",
+  "zh": "名称，例如：沙发位置"
+ },
+ "Now tap one end of what you're measuring.": {
+  "de": "Tippe jetzt auf ein Ende dessen, was du misst.",
+  "es": "Ahora toca un extremo de lo que mides.",
+  "fr": "Touchez maintenant une extrémité de ce que vous mesurez.",
+  "hi": "अब जिसे माप रहे हैं उसके एक सिरे पर टैप करें।",
+  "it": "Ora tocca un'estremità di ciò che misuri.",
+  "ja": "次に、測るものの一方の端をタップ。",
+  "pt": "Agora toque numa ponta do que está a medir.",
+  "zh": "现在点要测量的东西的一端。"
+ },
+ "Or without the camera": {
+  "de": "Oder ohne Kamera",
+  "es": "O sin la cámara",
+  "fr": "Ou sans l'appareil photo",
+  "hi": "या कैमरे के बिना",
+  "it": "O senza fotocamera",
+  "ja": "カメラを使わずに",
+  "pt": "Ou sem a câmara",
+  "zh": "或者不用相机"
+ },
+ "Pick a photo": {
+  "de": "Foto wählen",
+  "es": "Elegir una foto",
+  "fr": "Choisir une photo",
+  "hi": "फ़ोटो चुनें",
+  "it": "Scegli una foto",
+  "ja": "写真を選ぶ",
+  "pt": "Escolher uma foto",
+  "zh": "选择照片"
+ },
+ "Right when the thing and the reference lie flat, side by side, and the photo is taken straight on.": {
+  "de": "Stimmt, wenn Gegenstand und Vergleich flach nebeneinander liegen und das Foto gerade aufgenommen ist.",
+  "es": "Es exacto si el objeto y la referencia están planos, uno junto al otro, y la foto está hecha de frente.",
+  "fr": "Exact si l'objet et la référence sont à plat, côte à côte, et la photo prise bien en face.",
+  "hi": "सही तब है जब चीज़ और संदर्भ साथ-साथ सपाट रखे हों और फ़ोटो सीधी ली गई हो।",
+  "it": "È corretto se l'oggetto e il riferimento sono piatti, affiancati, e la foto è scattata dritta.",
+  "ja": "測るものと基準が平らに並び、真正面から撮った場合に正確です。",
+  "pt": "Está certo quando o objeto e a referência estão planos, lado a lado, e a foto é tirada de frente.",
+  "zh": "当物体和参照物平放并排、且正对拍摄时结果准确。"
+ },
+ "Ruler on the screen": {
+  "de": "Lineal auf dem Bildschirm",
+  "es": "Regla en la pantalla",
+  "fr": "Règle à l'écran",
+  "hi": "स्क्रीन पर रूलर",
+  "it": "Righello sullo schermo",
+  "ja": "画面の定規",
+  "pt": "Régua no ecrã",
+  "zh": "屏幕直尺"
+ },
+ "Save this measurement": {
+  "de": "Diese Messung speichern",
+  "es": "Guardar esta medida",
+  "fr": "Enregistrer cette mesure",
+  "hi": "यह माप सेव करें",
+  "it": "Salva questa misura",
+  "ja": "この測定を保存",
+  "pt": "Guardar esta medida",
+  "zh": "保存此测量"
+ },
+ "Take the photo": {
+  "de": "Foto aufnehmen",
+  "es": "Hacer la foto",
+  "fr": "Prendre la photo",
+  "hi": "फ़ोटो लें",
+  "it": "Scatta la foto",
+  "ja": "写真を撮る",
+  "pt": "Tirar a foto",
+  "zh": "拍照"
+ },
+ "Tap its other end.": {
+  "de": "Tippe auf das andere Ende.",
+  "es": "Toca el otro extremo.",
+  "fr": "Touchez l'autre extrémité.",
+  "hi": "इसके दूसरे सिरे पर टैप करें।",
+  "it": "Tocca l'altra estremità.",
+  "ja": "もう一方の端をタップ。",
+  "pt": "Toque na outra ponta.",
+  "zh": "点它的另一端。"
+ },
+ "Tap one end of the card.": {
+  "de": "Tippe auf ein Ende der Karte.",
+  "es": "Toca un extremo de la tarjeta.",
+  "fr": "Touchez une extrémité de la carte.",
+  "hi": "कार्ड के एक सिरे पर टैप करें।",
+  "it": "Tocca un'estremità della carta.",
+  "ja": "カードの一方の端をタップ。",
+  "pt": "Toque numa ponta do cartão.",
+  "zh": "点银行卡的一端。"
+ },
+ "Tap one end of the sheet.": {
+  "de": "Tippe auf ein Ende des Blatts.",
+  "es": "Toca un extremo de la hoja.",
+  "fr": "Touchez une extrémité de la feuille.",
+  "hi": "काग़ज़ के एक सिरे पर टैप करें।",
+  "it": "Tocca un'estremità del foglio.",
+  "ja": "紙の一方の端をタップ。",
+  "pt": "Toque numa ponta da folha.",
+  "zh": "点纸张的一端。"
+ },
+ "Tap one side of the coin.": {
+  "de": "Tippe auf einen Rand der Münze.",
+  "es": "Toca un borde de la moneda.",
+  "fr": "Touchez un bord de la pièce.",
+  "hi": "सिक्के के एक किनारे पर टैप करें।",
+  "it": "Tocca un bordo della moneta.",
+  "ja": "硬貨の一方の端をタップ。",
+  "pt": "Toque num lado da moeda.",
+  "zh": "点硬币的一侧。"
+ },
+ "The camera couldn't start for AR. Close other camera apps and try again.": {
+  "de": "Die Kamera konnte für AR nicht starten. Schließe andere Kamera-Apps und versuch es noch einmal.",
+  "es": "La cámara no pudo iniciar la RA. Cierra otras apps de cámara y vuelve a intentarlo.",
+  "fr": "L'appareil photo n'a pas pu démarrer la RA. Fermez les autres applis photo et réessayez.",
+  "hi": "AR के लिए कैमरा शुरू नहीं हो सका। दूसरे कैमरा ऐप बंद करके फिर कोशिश करें।",
+  "it": "La fotocamera non è riuscita ad avviare la RA. Chiudi altre app fotocamera e riprova.",
+  "ja": "ARでカメラを起動できませんでした。ほかのカメラアプリを閉じて、もう一度お試しください。",
+  "pt": "A câmara não conseguiu iniciar a RA. Feche outras apps de câmara e tente de novo.",
+  "zh": "相机无法启动 AR。请关闭其他相机应用后重试。"
+ },
+ "The two ends of the reference are too close together — tap them again.": {
+  "de": "Die beiden Enden des Vergleichs liegen zu nah beieinander – tippe sie noch einmal an.",
+  "es": "Los dos extremos de la referencia están demasiado juntos: tócalos de nuevo.",
+  "fr": "Les deux extrémités de la référence sont trop proches — touchez-les à nouveau.",
+  "hi": "संदर्भ के दोनों सिरे बहुत पास हैं — इन्हें फिर से टैप करें।",
+  "it": "Le due estremità del riferimento sono troppo vicine: toccale di nuovo.",
+  "ja": "基準の両端が近すぎます。もう一度タップしてください。",
+  "pt": "As duas pontas da referência estão demasiado juntas — toque-as de novo.",
+  "zh": "参照物的两端离得太近——请重新点。"
+ },
+ "This application runs on Google Play Services for AR (ARCore), which is provided by Google and governed by the Google Privacy Policy.": {
+  "de": "Diese App nutzt die Google Play-Dienste für AR (ARCore), die von Google bereitgestellt werden und der Google-Datenschutzerklärung unterliegen.",
+  "es": "Esta aplicación usa Servicios de Google Play para RA (ARCore), proporcionado por Google y sujeto a la Política de Privacidad de Google.",
+  "fr": "Cette application utilise Services Google Play pour la RA (ARCore), fourni par Google et régi par les Règles de confidentialité de Google.",
+  "hi": "यह ऐप Google Play Services for AR (ARCore) पर चलता है, जो Google द्वारा दिया जाता है और Google की गोपनीयता नीति के अधीन है।",
+  "it": "Questa applicazione usa Google Play Services per AR (ARCore), fornito da Google e regolato dalle Norme sulla privacy di Google.",
+  "ja": "このアプリは Google Play 開発者サービス（AR）（ARCore）を使用しています。これは Google が提供し、Google のプライバシー ポリシーが適用されます。",
+  "pt": "Esta aplicação usa os Serviços do Google Play para RA (ARCore), fornecidos pela Google e regidos pela Política de Privacidade da Google.",
+  "zh": "本应用使用 Google Play 面向 AR 的服务（ARCore），该服务由 Google 提供，受 Google 隐私权政策约束。"
+ },
+ "This phone can't measure with the camera (it has no AR). Use the ruler on the screen, or measure from a photo with a card in it.": {
+  "de": "Dieses Handy kann nicht mit der Kamera messen (kein AR). Nutze das Lineal auf dem Bildschirm oder miss aus einem Foto mit einer Karte darin.",
+  "es": "Este teléfono no puede medir con la cámara (no tiene RA). Usa la regla en pantalla o mide desde una foto con una tarjeta.",
+  "fr": "Ce téléphone ne peut pas mesurer avec l'appareil photo (pas de RA). Utilisez la règle à l'écran ou mesurez depuis une photo avec une carte.",
+  "hi": "यह फ़ोन कैमरे से नहीं माप सकता (इसमें AR नहीं है)। स्क्रीन वाला रूलर इस्तेमाल करें, या कार्ड वाली फ़ोटो से मापें।",
+  "it": "Questo telefono non può misurare con la fotocamera (niente RA). Usa il righello sullo schermo o misura da una foto con una carta.",
+  "ja": "このスマホはカメラで測れません（AR非対応）。画面の定規を使うか、カードを写した写真から測ってください。",
+  "pt": "Este telemóvel não consegue medir com a câmara (não tem RA). Use a régua no ecrã ou meça a partir de uma foto com um cartão.",
+  "zh": "这台手机无法用相机测量（不支持 AR）。请用屏幕直尺，或用一张带银行卡的照片来测量。"
  }
 }

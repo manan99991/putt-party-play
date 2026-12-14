@@ -126,6 +126,9 @@ dependencies {
     implementation("com.google.android.gms:play-services-mlkit-document-scanner:16.0.0-beta1")
     implementation("com.google.android.gms:play-services-mlkit-subject-segmentation:16.0.0-beta1")
     implementation("com.google.mlkit:face-detection:16.1.7")
+    // Measure: the AR tape measure on Google Play Services for AR. "AR Optional" (see the manifest), so the app installs
+    // on every phone; phones without it get the on-screen ruler and measuring from a photo.
+    implementation("com.google.ar:core:1.45.0")
     // Finds the person in each look at a video, for Video Effects' backgrounds (bundled, on-device, nothing sent).
     implementation("com.google.mlkit:segmentation-selfie:16.0.0-beta6")
     implementation("androidx.media3:media3-transformer:1.5.1")
