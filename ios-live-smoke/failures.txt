@@ -1,6 +1,1 @@
-passed: 7
-<unknown>:0: error: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1] : Critical process SpringBoard crashed in -[SBAccountStoreManager _queue_updatePrimaryAppleAccount]
-<unknown>:0: error: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1] : Failed to get launch progress for <XCUIApplicationImpl: 0x107067800 com.tenzy.toolkit at /Users/runner/work/putt-party-play/putt-party-play/ios/DD/Build/Products/Debug-iphonesimulator/HandyTools.app>: Simulator device failed to launch com.tenzy.toolkit. The system shell (SpringBoard:4297) probably crashed. (Underlying Error: The request to open "com.tenzy.toolkit" failed. The system shell (SpringBoard:4297) probably crashed. (Underlying Error: The operation couldn’t be completed. XPC error received on message reply handler))
-<unknown>:0: error: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9] : Failed to terminate com.tenzy.toolkit:47979: Failed to terminate com.tenzy.toolkit:0
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart1]' failed (192.078 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' failed (148.153 seconds).
+passed: 2

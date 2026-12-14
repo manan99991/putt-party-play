@@ -1,40 +1,40 @@
-    t =    15.75s             Swipe up Target Application 'com.tenzy.toolkit'
-    t =    15.75s                 Wait for com.tenzy.toolkit to idle
-    t =    15.75s                 Find the Target Application 'com.tenzy.toolkit'
-    t =    15.80s                 Check for interrupting elements affecting "Tenzy" Application
-    t =    15.85s                 Synthesize event
-    t =    16.30s                 Wait for com.tenzy.toolkit to idle
-    t =    16.80s             Requesting snapshot of accessibility hierarchy for app with pid 47580
-    t =    17.01s             Requesting snapshot of accessibility hierarchy for app with pid 47580
-    t =    17.06s             Terminate com.tenzy.toolkit:47580
-    t =    18.09s SMOKE findphone
-SMOKE| findphone opening at 2026-12-14 07:14:12 +0000
-    t =    18.09s             Open com.tenzy.toolkit
-    t =    18.09s                 Launch com.tenzy.toolkit
-2026-12-14 07:14:12.309 xcodebuild[5745:24229] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-14 07:14:12.309 xcodebuild[5745:24229] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    19.30s                     Setting up automation session
-    t =    33.18s                     Wait for com.tenzy.toolkit to idle
-    t =    37.03s             Wait for com.tenzy.toolkit to become Running Foreground
-    t =    38.04s             Requesting snapshot of accessibility hierarchy for app with pid 47979
-    t =    39.18s             Requesting snapshot of accessibility hierarchy for app with pid 47979
-    t =    39.34s             Swipe up Target Application 'com.tenzy.toolkit'
-    t =    39.34s                 Wait for com.tenzy.toolkit to idle
-    t =    39.34s                 Find the Target Application 'com.tenzy.toolkit'
-    t =    39.40s                 Check for interrupting elements affecting "Tenzy" Application
-    t =    39.46s                 Synthesize event
-    t =    39.93s                 Wait for com.tenzy.toolkit to idle
-    t =    41.19s             Requesting snapshot of accessibility hierarchy for app with pid 47979
-    t =    41.92s             Requesting snapshot of accessibility hierarchy for app with pid 47979
-    t =    42.21s             Terminate com.tenzy.toolkit:47979
-<unknown>:0: error: -[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9] : Failed to terminate com.tenzy.toolkit:47979: Failed to terminate com.tenzy.toolkit:0
-    t =   102.31s Tear Down
-Test Case '-[HandyToolsUITests.ToolSmokeTests testEveryToolOpensWithoutCrashingPart9]' failed (148.153 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' started.
-    t =     0.01s Start Test at 2026-12-14 07:16:22.373
-    t =     0.25s Set Up
-    t =     0.26s             Open com.tenzy.toolkit
-    t =     0.26s                 Launch com.tenzy.toolkit
-2026-12-14 07:16:36.090 xcodebuild[5745:24229] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-14 07:16:36.090 xcodebuild[5745:24229] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    17.01s                     Setting up automation session
+    t =    87.22s             Wait for com.tenzy.toolkit to idle
+    t =    90.58s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =    91.59s     Requesting snapshot of accessibility hierarchy for app with pid 15119
+    t =    92.01s     Requesting snapshot of accessibility hierarchy for app with pid 15119
+    t =    92.07s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =    92.07s         Wait for com.tenzy.toolkit to idle
+    t =    92.08s         Find the Target Application 'com.tenzy.toolkit'
+    t =    92.10s         Check for interrupting elements affecting "Tenzy" Application
+    t =    92.14s         Synthesize event
+    t =    92.58s         Wait for com.tenzy.toolkit to idle
+    t =    93.10s     Requesting snapshot of accessibility hierarchy for app with pid 15119
+    t =    93.30s     Requesting snapshot of accessibility hierarchy for app with pid 15119
+    t =    93.36s     Terminate com.tenzy.toolkit:15119
+    t =    94.38s SMOKE menu
+SMOKE| menu opening at 2026-12-14 09:32:57 +0000
+    t =    94.38s     Open com.tenzy.toolkit
+    t =    94.38s         Launch com.tenzy.toolkit
+2026-12-14 09:32:57.419 xcodebuild[3049:15999] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 09:32:57.419 xcodebuild[3049:15999] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    95.25s             Setting up automation session
+    t =   102.75s             Wait for com.tenzy.toolkit to idle
+    t =   106.39s     Wait for com.tenzy.toolkit to become Running Foreground
+    t =   107.40s     Requesting snapshot of accessibility hierarchy for app with pid 15480
+    t =   107.73s     Requesting snapshot of accessibility hierarchy for app with pid 15480
+    t =   107.81s     Swipe up Target Application 'com.tenzy.toolkit'
+    t =   107.81s         Wait for com.tenzy.toolkit to idle
+    t =   107.82s         Find the Target Application 'com.tenzy.toolkit'
+    t =   107.87s         Check for interrupting elements affecting "Tenzy" Application
+    t =   107.93s         Synthesize event
+    t =   108.36s         Wait for com.tenzy.toolkit to idle
+    t =   108.85s     Requesting snapshot of accessibility hierarchy for app with pid 15480
+    t =   109.15s     Requesting snapshot of accessibility hierarchy for app with pid 15480
+    t =   109.23s     Terminate com.tenzy.toolkit:15480
+    t =   110.24s SMOKE cards
+SMOKE| cards opening at 2026-12-14 09:33:13 +0000
+    t =   110.24s     Open com.tenzy.toolkit
+    t =   110.25s         Launch com.tenzy.toolkit
+2026-12-14 09:33:13.307 xcodebuild[3049:15999] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 09:33:13.307 xcodebuild[3049:15999] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   111.24s             Setting up automation session
