@@ -1,40 +1,40 @@
-    t =    46.41s         Wait for com.tenzy.toolkit to idle
-    t =    46.41s         Find the Any (First Match)
-    t =    46.55s         Check for interrupting elements affecting "guide-tool-studio" Button
-    t =    46.69s         Synthesize event
-    t =    47.01s         Wait for com.tenzy.toolkit to idle
-    t =    53.56s     Checking existence of `Button (First Match)`
-    t =    53.63s     Find the Button (First Match)
-    t =    53.71s     Tap "page-back" Button
-    t =    53.71s         Wait for com.tenzy.toolkit to idle
-    t =    53.71s         Find the "page-back" Button
-    t =    53.74s         Check for interrupting elements affecting "page-back" Button
-    t =    53.94s         Synthesize event
-    t =    54.27s         Wait for com.tenzy.toolkit to idle
-    t =    55.68s     Checking existence of `Button (First Match)`
-    t =    55.73s     Find the Button (First Match)
-    t =    55.84s     Tap "BackButton" Button
-    t =    55.84s         Wait for com.tenzy.toolkit to idle
-    t =    55.85s         Find the "BackButton" Button
-    t =    56.00s         Check for interrupting elements affecting "BackButton" Button
-    t =    56.12s         Synthesize event
-    t =    56.46s         Wait for com.tenzy.toolkit to idle
-    t =    58.11s     Find the "goal-fun" Any
-    t =    58.38s     Waiting 10.0s for "goal-fun" Button to exist
-    t =    59.42s         Checking `Expect predicate `existsNoRetry == 1` for object "goal-fun" Button`
-    t =    59.43s             Checking existence of `"goal-fun" Button`
-    t =    59.63s     Tap "goal-fun" Button
-    t =    59.64s         Wait for com.tenzy.toolkit to idle
-    t =    59.64s         Find the "goal-fun" Button
-    t =    59.87s         Check for interrupting elements affecting "goal-fun" Button
-    t =    60.05s         Synthesize event
-    t =    60.37s         Wait for com.tenzy.toolkit to idle
-    t =    63.80s     Waiting 8.0s for Any (First Match) to exist
-    t =    64.84s         Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
-    t =    64.84s             Checking existence of `Any (First Match)`
-    t =    64.92s     Tap Any (First Match)
-    t =    64.92s         Wait for com.tenzy.toolkit to idle
-    t =    64.93s         Find the Any (First Match)
-    t =    65.04s         Check for interrupting elements affecting "guide-tool-sticker" Button
-    t =    65.16s         Synthesize event
-    t =    65.47s         Wait for com.tenzy.toolkit to idle
+    t =   237.92s Checking existence of `"trailer-result" Any`
+    t =   238.08s Checking existence of `"trailer-stage" StaticText`
+    t =   238.12s Find the "trailer-stage" StaticText
+    t =   238.16s Waiting 15.0s for "trailer-result" Any to exist
+    t =   239.20s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   239.20s         Checking existence of `"trailer-result" Any`
+    t =   239.35s         Capturing element debug description
+    t =   240.19s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   240.19s         Checking existence of `"trailer-result" Any`
+    t =   240.32s         Capturing element debug description
+    t =   241.18s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   241.18s         Checking existence of `"trailer-result" Any`
+    t =   241.30s         Capturing element debug description
+    t =   242.23s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   242.23s         Checking existence of `"trailer-result" Any`
+    t =   242.42s         Capturing element debug description
+    t =   243.17s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   243.18s         Checking existence of `"trailer-result" Any`
+    t =   243.30s         Capturing element debug description
+    t =   244.25s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   244.26s         Checking existence of `"trailer-result" Any`
+    t =   244.41s         Capturing element debug description
+    t =   245.25s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   245.25s         Checking existence of `"trailer-result" Any`
+    t =   245.45s         Capturing element debug description
+    t =   246.18s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   246.18s         Checking existence of `"trailer-result" Any`
+    t =   246.34s         Capturing element debug description
+    t =   247.18s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   247.18s         Checking existence of `"trailer-result" Any`
+    t =   247.34s         Capturing element debug description
+    t =   248.18s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   248.18s         Checking existence of `"trailer-result" Any`
+    t =   248.29s         Capturing element debug description
+    t =   249.24s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   249.24s         Checking existence of `"trailer-result" Any`
+    t =   249.35s         Capturing element debug description
+    t =   250.20s     Checking `Expect predicate `existsNoRetry == 1` for object "trailer-result" Any`
+    t =   250.20s         Checking existence of `"trailer-result" Any`
+    t =   250.32s         Capturing element debug description
