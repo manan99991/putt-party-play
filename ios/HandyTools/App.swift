@@ -75,6 +75,9 @@ struct TenzyApp: App {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 8) { MemoryIndex.shared.startQuietly() }
                 }
                 if p == .background { MemoryIndex.shared.enteredBackground(); FixLog.flush() }
+                // Phone safety (14 Dec): Always ready turns it back on each time Tenzy opens; the 8 PM reminder is rebooked.
+                if p == .active, !Launch.uitest { FindPhone.shared.appBecameActive() }
+                if p == .background, !Launch.uitest { FindPhone.shared.appWentBackground() }
                 // "Open Translate in Tenzy" said while Tenzy was closed: open that tool now it's on screen.
                 if p == .active, let id = AppToolLaunch.takePending() {
                     showOnboarding = false
@@ -247,7 +250,7 @@ struct Tool: Identifiable {
     Tool(id: "contacts",   name: "Contacts",         blurb: "Tidy contacts and birthdays",  icon: "person.2.fill",                       page: 2, asset: "tool_contacts", keywords: ["contacts","duplicate","duplicates","merge","dedupe","de-dupe","backup","back up","vcf","vcard","export","phone","address book","clean up contacts","group","groups","birthday","birthdays","emergency","favorite","csv","excel","call reminder"]),
     // ── Page 3 · Tools, sensors & accessibility ──────────────────
     Tool(id: "light",      name: "Flashlight+",      blurb: "Torch, SOS and emergency light", icon: "flashlight.on.fill",                  page: 3, asset: "tool_light", keywords: ["flashlight","torch","light","strobe","sos","morse","screen light","mirror","selfie","dark","blink"]),
-    Tool(id: "findphone",  name: "Find My Phone",    blurb: "Clap or whistle and it rings, even on silent", icon: "ear.badge.waveform", page: 6, asset: "tool_findphone", keywords: ["find my phone","find phone","lost phone","where is my phone","clap","clap to find","whistle","whistle to find","ring my phone","phone finder","misplaced phone","cant find my phone","loud ring","silent mode"]),
+    Tool(id: "findphone",  name: "Phone safety",     blurb: "An alarm if it's moved, or clap to make it ring", icon: "lock.shield", page: 6, asset: "tool_findphone", keywords: ["phone safety","phone guard","anti theft","theft alarm","motion alarm","pickup alarm","pick up alarm","unplug alarm","charger alarm","dont touch my phone","café","library","train","find my phone","find phone","lost phone","where is my phone","clap","clap to find","whistle","whistle to find","ring my phone","phone finder","misplaced phone","cant find my phone","loud ring","silent mode"]),
     Tool(id: "fixit",      name: "Fix It",           blurb: "Snap a problem, see what it means and the fix", icon: "wrench.and.screwdriver.fill", page: 6, asset: "tool_fixit", keywords: ["fix","fix it","repair","broken","problem","warning light","dashboard light","check engine","car light","error code","washer error","dishwasher error","washing machine","router","wifi not working","no internet","stain","remove stain","plant dying","yellow leaves","laundry symbol","care label","what does this mean","how do i fix"]),
     Tool(id: "terms",      name: "What Am I Agreeing To?", blurb: "Terms, policies and update emails in plain words", icon: "doc.text.magnifyingglass", page: 9, ai: true, asset: "tool_terms", keywords: ["terms","terms of service","terms and conditions","privacy policy","policy update","updated terms","we've updated","agreement","cardholder agreement","fine print","what am i agreeing to","arbitration","explain terms","legal","contract","eula","user agreement","small print"]),
     Tool(id: "subfinder",  name: "Subscriptions",    blurb: "Find every subscription and what it costs a year", icon: "creditcard.and.123", page: 9, asset: "tool_subfinder", keywords: ["subscription","subscriptions","cancel subscription","what am i paying for","recurring charges","monthly charges","bank statement","card statement","netflix","spotify","save money","hidden charges","free trial"]),
@@ -292,7 +295,7 @@ enum SearchSynonyms {
         ["duplicate", "duplicates", "dupe", "dupes", "similar", "copy", "copies", "same", "look-alike", "lookalike"],
         ["screenshot", "screenshots", "screen", "stitch", "long", "tall", "scroll"],
         ["flashlight", "torch", "light", "lamp", "strobe", "sos", "mirror"],
-        ["lost", "find", "clap", "whistle", "misplaced", "where is my phone", "ring"],
+        ["lost", "find", "clap", "whistle", "misplaced", "where is my phone", "ring", "phone safety", "theft", "thief", "guard"],
         ["measure", "measurement", "ruler", "tape", "distance", "length", "area", "height", "ar"],
         ["magnify", "magnifier", "magnifying", "zoom", "enlarge", "loupe", "fine print", "read small"],
         ["speed", "speedometer", "gps", "location", "heading", "altitude", "hud", "dashboard"],

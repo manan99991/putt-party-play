@@ -117,6 +117,9 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         RatingAsk.attach(this)
         com.handytools.app.tools.ShareCheck.onResume()
+        // Phone safety (14 Dec): Always ready turns it back on whenever Tenzy is opened (a microphone service may only
+        // start while the app is in front); the 8 PM reminder is re-booked. Never in a CI screenshot/QA route run.
+        if (intent?.getStringExtra("route") == null) com.handytools.app.tools.findphone.FindPhoneService.appResumed(this)
         // Never over a CI screenshot or QA route: those runs must show the app's own screens.
         if (intent?.getStringExtra("route") == null) checkForUpdate()
     }

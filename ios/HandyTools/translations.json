@@ -78358,5 +78358,255 @@
   "ja": "メッセージをもう1つ追加",
   "pt": "Adicionar outra mensagem",
   "zh": "再添加一条留言"
+ },
+ "Phone safety": {
+  "de": "Handy-Schutz",
+  "es": "Seguridad del teléfono",
+  "fr": "Sécurité du téléphone",
+  "hi": "फ़ोन सुरक्षा",
+  "it": "Sicurezza del telefono",
+  "ja": "スマホの安全",
+  "pt": "Segurança do telefone",
+  "zh": "手机安全"
+ },
+ "An alarm if it's moved, or clap to make it ring": {
+  "de": "Alarm, wenn es bewegt wird, oder klatschen, damit es klingelt",
+  "es": "Una alarma si lo mueven, o da palmas para que suene",
+  "fr": "Une alarme s'il est déplacé, ou tapez dans vos mains pour le faire sonner",
+  "hi": "हिलाया जाए तो अलार्म, या ताली बजाएँ और यह बजेगा",
+  "it": "Un allarme se viene spostato, o batti le mani per farlo suonare",
+  "ja": "動かされたら警報、手をたたけば鳴ります",
+  "pt": "Um alarme se for mexido, ou bata palmas para ele tocar",
+  "zh": "被移动时报警，或拍手让它响"
+ },
+ "Turn it on before you put your phone down.": {
+  "de": "Schalte es ein, bevor du dein Handy ablegst.",
+  "es": "Actívalo antes de dejar el teléfono.",
+  "fr": "Activez-le avant de poser votre téléphone.",
+  "hi": "फ़ोन रखने से पहले इसे चालू करें।",
+  "it": "Attivalo prima di appoggiare il telefono.",
+  "ja": "スマホを置く前にオンにします。",
+  "pt": "Ative antes de deixar o telefone.",
+  "zh": "放下手机前先打开它。"
+ },
+ "Picked up or unplugged? A loud alarm only you can stop.": {
+  "de": "Hochgenommen oder abgesteckt? Ein lauter Alarm, den nur du stoppen kannst.",
+  "es": "¿Lo cogen o lo desenchufan? Una alarma fuerte que solo tú puedes parar.",
+  "fr": "Pris ou débranché ? Une alarme forte que vous seul pouvez arrêter.",
+  "hi": "उठाया या चार्जर हटाया? तेज़ अलार्म, जिसे सिर्फ़ आप रोक सकते हैं।",
+  "it": "Preso in mano o scollegato? Un allarme forte che solo tu puoi fermare.",
+  "ja": "持ち上げられたり抜かれたりしたら、あなたしか止められない大きな警報。",
+  "pt": "Pegaram ou desconectaram? Um alarme alto que só você pode parar.",
+  "zh": "被拿起或拔掉充电线？响亮的警报，只有你能关掉。"
+ },
+ "Lost in the couch? Clap 3 times or whistle. It rings, even on silent.": {
+  "de": "Im Sofa verschwunden? 3-mal klatschen oder pfeifen. Es klingelt, auch lautlos.",
+  "es": "¿Perdido en el sofá? Da 3 palmas o silba. Suena, incluso en silencio.",
+  "fr": "Perdu dans le canapé ? Tapez 3 fois dans vos mains ou sifflez. Il sonne, même en silencieux.",
+  "hi": "सोफ़े में खो गया? 3 बार ताली बजाएँ या सीटी बजाएँ। साइलेंट पर भी बजेगा।",
+  "it": "Perso nel divano? Batti le mani 3 volte o fischia. Suona, anche in silenzioso.",
+  "ja": "ソファで行方不明？3回手をたたくか口笛を。マナーモードでも鳴ります。",
+  "pt": "Sumiu no sofá? Bata palmas 3 vezes ou assobie. Ele toca, mesmo no silencioso.",
+  "zh": "掉进沙发里了？拍手 3 次或吹口哨，静音也会响。"
+ },
+ "Clap or whistle to make it ring": {
+  "de": "Klatschen oder pfeifen, damit es klingelt",
+  "es": "Da palmas o silba para que suene",
+  "fr": "Tapez dans vos mains ou sifflez pour le faire sonner",
+  "hi": "ताली या सीटी से इसे बजाएँ",
+  "it": "Batti le mani o fischia per farlo suonare",
+  "ja": "手をたたくか口笛で鳴らす",
+  "pt": "Bata palmas ou assobie para ele tocar",
+  "zh": "拍手或吹口哨让它响"
+ },
+ "In a café, a library or on a train.": {
+  "de": "Im Café, in der Bibliothek oder im Zug.",
+  "es": "En una cafetería, una biblioteca o un tren.",
+  "fr": "Dans un café, une bibliothèque ou un train.",
+  "hi": "कैफ़े, लाइब्रेरी या ट्रेन में।",
+  "it": "In un bar, in biblioteca o in treno.",
+  "ja": "カフェ、図書館、電車の中で。",
+  "pt": "Num café, numa biblioteca ou no trem.",
+  "zh": "在咖啡馆、图书馆或火车上。"
+ },
+ "Always ready": {
+  "de": "Immer bereit",
+  "es": "Siempre listo",
+  "fr": "Toujours prêt",
+  "hi": "हमेशा तैयार",
+  "it": "Sempre pronto",
+  "ja": "いつでも準備OK",
+  "pt": "Sempre pronto",
+  "zh": "随时就绪"
+ },
+ "Turns itself back on every time you open Tenzy, until you turn it off.": {
+  "de": "Schaltet sich bei jedem Öffnen von Tenzy wieder ein, bis du es ausschaltest.",
+  "es": "Se vuelve a activar cada vez que abres Tenzy, hasta que lo desactives.",
+  "fr": "Se réactive chaque fois que vous ouvrez Tenzy, jusqu'à ce que vous le désactiviez.",
+  "hi": "हर बार Tenzy खोलने पर अपने आप फिर चालू हो जाता है, जब तक आप इसे बंद न करें।",
+  "it": "Si riattiva ogni volta che apri Tenzy, finché non lo disattivi.",
+  "ja": "Tenzy を開くたびに自動でオンに戻ります。オフにするまで続きます。",
+  "pt": "Volta a ligar sozinho sempre que você abre o Tenzy, até você desligar.",
+  "zh": "每次打开 Tenzy 都会自动重新打开，直到你关闭它。"
+ },
+ "Remind me at 8 PM if it's off": {
+  "de": "Um 20 Uhr erinnern, wenn es aus ist",
+  "es": "Recuérdamelo a las 20:00 si está desactivado",
+  "fr": "Me le rappeler à 20 h s'il est désactivé",
+  "hi": "बंद हो तो रात 8 बजे याद दिलाएँ",
+  "it": "Ricordamelo alle 20 se è spento",
+  "ja": "オフなら20時にお知らせ",
+  "pt": "Lembrar às 20h se estiver desligado",
+  "zh": "如果关着，晚上 8 点提醒我"
+ },
+ "Listening stopped": {
+  "de": "Zuhören gestoppt",
+  "es": "Ha dejado de escuchar",
+  "fr": "L'écoute s'est arrêtée",
+  "hi": "सुनना बंद हो गया",
+  "it": "Ascolto interrotto",
+  "ja": "聞き取りが止まりました",
+  "pt": "Parou de escutar",
+  "zh": "已停止聆听"
+ },
+ "A call or another app is using the microphone. Phone safety listens again when it's done.": {
+  "de": "Ein Anruf oder eine andere App nutzt das Mikrofon. Handy-Schutz hört danach wieder zu.",
+  "es": "Una llamada u otra app está usando el micrófono. Seguridad del teléfono volverá a escuchar cuando termine.",
+  "fr": "Un appel ou une autre app utilise le micro. Sécurité du téléphone écoutera à nouveau ensuite.",
+  "hi": "कोई कॉल या दूसरा ऐप माइक्रोफ़ोन इस्तेमाल कर रहा है। उसके बाद फ़ोन सुरक्षा फिर सुनेगा।",
+  "it": "Una chiamata o un'altra app sta usando il microfono. Sicurezza del telefono riprende ad ascoltare quando ha finito.",
+  "ja": "通話や別のアプリがマイクを使っています。終わるとスマホの安全がまた聞き取ります。",
+  "pt": "Uma ligação ou outro app está usando o microfone. Segurança do telefone volta a escutar quando terminar.",
+  "zh": "通话或其他应用正在使用麦克风。结束后，手机安全会重新聆听。"
+ },
+ "The microphone isn't available right now. Open Phone safety to turn it back on.": {
+  "de": "Das Mikrofon ist gerade nicht verfügbar. Öffne Handy-Schutz, um es wieder einzuschalten.",
+  "es": "El micrófono no está disponible ahora. Abre Seguridad del teléfono para volver a activarlo.",
+  "fr": "Le micro n'est pas disponible pour le moment. Ouvrez Sécurité du téléphone pour le réactiver.",
+  "hi": "माइक्रोफ़ोन अभी उपलब्ध नहीं है। इसे फिर चालू करने के लिए फ़ोन सुरक्षा खोलें।",
+  "it": "Il microfono non è disponibile ora. Apri Sicurezza del telefono per riattivarlo.",
+  "ja": "今はマイクを使えません。スマホの安全を開いてもう一度オンにしてください。",
+  "pt": "O microfone não está disponível agora. Abra Segurança do telefone para ligar de novo.",
+  "zh": "麦克风暂时不可用。打开手机安全重新开启。"
+ },
+ "Phone safety stopped listening": {
+  "de": "Handy-Schutz hört nicht mehr zu",
+  "es": "Seguridad del teléfono dejó de escuchar",
+  "fr": "Sécurité du téléphone n'écoute plus",
+  "hi": "फ़ोन सुरक्षा ने सुनना बंद कर दिया",
+  "it": "Sicurezza del telefono ha smesso di ascoltare",
+  "ja": "スマホの安全が聞き取りを止めました",
+  "pt": "Segurança do telefone parou de escutar",
+  "zh": "手机安全已停止聆听"
+ },
+ "Phone safety turned off at the time you picked.": {
+  "de": "Handy-Schutz hat sich zur gewählten Zeit ausgeschaltet.",
+  "es": "Seguridad del teléfono se desactivó a la hora que elegiste.",
+  "fr": "Sécurité du téléphone s'est désactivé à l'heure choisie.",
+  "hi": "फ़ोन सुरक्षा आपके चुने समय पर बंद हो गया।",
+  "it": "Sicurezza del telefono si è spento all'ora che hai scelto.",
+  "ja": "スマホの安全は選んだ時刻にオフになりました。",
+  "pt": "Segurança do telefone desligou no horário que você escolheu.",
+  "zh": "手机安全已在你选的时间关闭。"
+ },
+ "Phone safety is off": {
+  "de": "Handy-Schutz ist aus",
+  "es": "Seguridad del teléfono está desactivado",
+  "fr": "Sécurité du téléphone est désactivé",
+  "hi": "फ़ोन सुरक्षा बंद है",
+  "it": "Sicurezza del telefono è spento",
+  "ja": "スマホの安全はオフです",
+  "pt": "Segurança do telefone está desligado",
+  "zh": "手机安全已关闭"
+ },
+ "Turn it on before you put your phone down tonight.": {
+  "de": "Schalte es ein, bevor du dein Handy heute Abend ablegst.",
+  "es": "Actívalo antes de dejar el teléfono esta noche.",
+  "fr": "Activez-le avant de poser votre téléphone ce soir.",
+  "hi": "आज रात फ़ोन रखने से पहले इसे चालू करें।",
+  "it": "Attivalo prima di appoggiare il telefono stasera.",
+  "ja": "今夜スマホを置く前にオンにしましょう。",
+  "pt": "Ative antes de deixar o telefone hoje à noite.",
+  "zh": "今晚放下手机前先打开它。"
+ },
+ "heard claps": {
+  "de": "Klatschen gehört",
+  "es": "oyó palmas",
+  "fr": "applaudissements entendus",
+  "hi": "ताली सुनी",
+  "it": "sentito battere le mani",
+  "ja": "拍手を検知",
+  "pt": "ouviu palmas",
+  "zh": "听到拍手"
+ },
+ "heard a whistle": {
+  "de": "Pfeifen gehört",
+  "es": "oyó un silbido",
+  "fr": "sifflement entendu",
+  "hi": "सीटी सुनी",
+  "it": "sentito un fischio",
+  "ja": "口笛を検知",
+  "pt": "ouviu um assobio",
+  "zh": "听到口哨"
+ },
+ "Last rang at": {
+  "de": "Zuletzt geklingelt um",
+  "es": "Sonó por última vez a las",
+  "fr": "Dernière sonnerie à",
+  "hi": "पिछली बार बजा",
+  "it": "Ultimo squillo alle",
+  "ja": "最後に鳴った時刻",
+  "pt": "Tocou pela última vez às",
+  "zh": "上次响铃于"
+ },
+ "the sound was stopped by another app": {
+  "de": "der Ton wurde von einer anderen App gestoppt",
+  "es": "otra app detuvo el sonido",
+  "fr": "le son a été coupé par une autre app",
+  "hi": "आवाज़ किसी दूसरे ऐप ने रोक दी",
+  "it": "il suono è stato fermato da un'altra app",
+  "ja": "別のアプリが音を止めました",
+  "pt": "o som foi parado por outro app",
+  "zh": "声音被其他应用停止"
+ },
+ "iPhone can't start the microphone in the background: open Tenzy once after a restart.": {
+  "de": "Das iPhone kann das Mikrofon nicht im Hintergrund starten: Öffne Tenzy nach einem Neustart einmal.",
+  "es": "El iPhone no puede activar el micrófono en segundo plano: abre Tenzy una vez después de reiniciar.",
+  "fr": "L'iPhone ne peut pas démarrer le micro en arrière-plan : ouvrez Tenzy une fois après un redémarrage.",
+  "hi": "iPhone बैकग्राउंड में माइक्रोफ़ोन शुरू नहीं कर सकता: रीस्टार्ट के बाद एक बार Tenzy खोलें।",
+  "it": "L'iPhone non può avviare il microfono in background: apri Tenzy una volta dopo un riavvio.",
+  "ja": "iPhone はバックグラウンドでマイクを開始できません。再起動後に一度 Tenzy を開いてください。",
+  "pt": "O iPhone não consegue ligar o microfone em segundo plano: abra o Tenzy uma vez depois de reiniciar.",
+  "zh": "iPhone 无法在后台启动麦克风：重启后请打开一次 Tenzy。"
+ },
+ "Phone somewhere else? Open Find My": {
+  "de": "Handy woanders? „Wo ist?“ öffnen",
+  "es": "¿El teléfono está en otro sitio? Abre Buscar",
+  "fr": "Téléphone ailleurs ? Ouvrir Localiser",
+  "hi": "फ़ोन कहीं और है? Find My खोलें",
+  "it": "Il telefono è altrove? Apri Dov'è",
+  "ja": "別の場所にある？「探す」を開く",
+  "pt": "Celular em outro lugar? Abra o Buscar",
+  "zh": "手机在别处？打开「查找」"
+ },
+ "Heard on your phone only — nothing is recorded or sent. While it listens you'll see the orange microphone dot. It keeps listening with the screen locked, but not if you swipe Tenzy away. Listening uses some battery.": {
+  "de": "Nur auf deinem Handy gehört – nichts wird aufgenommen oder gesendet. Beim Zuhören siehst du den orangen Mikrofon-Punkt. Es hört auch bei gesperrtem Bildschirm zu, aber nicht, wenn du Tenzy wegwischst. Zuhören braucht etwas Akku.",
+  "es": "Se escucha solo en tu teléfono: no se graba ni se envía nada. Mientras escucha verás el punto naranja del micrófono. Sigue escuchando con la pantalla bloqueada, pero no si cierras Tenzy deslizando. Escuchar gasta algo de batería.",
+  "fr": "Entendu sur votre téléphone uniquement : rien n'est enregistré ni envoyé. Pendant l'écoute, vous verrez le point orange du micro. L'écoute continue écran verrouillé, mais pas si vous fermez Tenzy d'un balayage. L'écoute consomme un peu de batterie.",
+  "hi": "सिर्फ़ आपके फ़ोन पर सुना जाता है — कुछ भी रिकॉर्ड या भेजा नहीं जाता। सुनते समय नारंगी माइक्रोफ़ोन बिंदु दिखेगा। स्क्रीन लॉक होने पर भी सुनता रहता है, पर Tenzy को स्वाइप करके बंद करने पर नहीं। सुनने में थोड़ी बैटरी लगती है।",
+  "it": "Ascoltato solo sul telefono: niente viene registrato o inviato. Mentre ascolta vedrai il punto arancione del microfono. Continua ad ascoltare a schermo bloccato, ma non se chiudi Tenzy con uno swipe. L'ascolto usa un po' di batteria.",
+  "ja": "聞き取りはスマホの中だけ。録音も送信もしません。聞いている間はオレンジのマイクの点が表示されます。画面をロックしても続きますが、Tenzy をスワイプで閉じると止まります。少しバッテリーを使います。",
+  "pt": "Escutado só no seu telefone: nada é gravado nem enviado. Enquanto escuta, você verá o ponto laranja do microfone. Continua escutando com a tela bloqueada, mas não se você fechar o Tenzy deslizando. Escutar gasta um pouco de bateria.",
+  "zh": "只在你的手机上聆听，不录音也不发送。聆听时会看到橙色麦克风圆点。锁屏后仍会聆听，但如果你划掉 Tenzy 就会停止。聆听会耗一些电。"
+ },
+ "Phone safety, contacts, flashlight, free up space, a speedometer and a private vault": {
+  "de": "Handy-Schutz, Kontakte, Taschenlampe, Speicher freigeben, ein Tacho und ein privater Tresor",
+  "es": "Seguridad del teléfono, contactos, linterna, liberar espacio, un velocímetro y una caja fuerte privada",
+  "fr": "Sécurité du téléphone, contacts, lampe, libérer de l'espace, un compteur de vitesse et un coffre privé",
+  "hi": "फ़ोन सुरक्षा, संपर्क, टॉर्च, जगह खाली करें, स्पीडोमीटर और निजी तिजोरी",
+  "it": "Sicurezza del telefono, contatti, torcia, libera spazio, un tachimetro e una cassaforte privata",
+  "ja": "スマホの安全、連絡先、ライト、空き容量、スピードメーター、プライベート金庫",
+  "pt": "Segurança do telefone, contatos, lanterna, liberar espaço, um velocímetro e um cofre privado",
+  "zh": "手机安全、联系人、手电筒、释放空间、速度表和私密保险箱"
  }
 }

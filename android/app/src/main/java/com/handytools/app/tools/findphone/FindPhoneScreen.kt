@@ -35,6 +35,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -66,7 +67,11 @@ import com.handytools.app.ui.SliderRow
 import java.text.DateFormat
 import java.util.Date
 
-/** Find My Phone page (twin of iOS FindPhoneView): on/off, a Test run, Phone Guard and the "If found, call" lock screen. */
+/**
+ * Phone safety (Manan, 14 Dec; was Find My Phone, twin of iOS FindPhoneView): one page, one screen. The one lime button,
+ * then what it watches for in his order (picked up, unplugged, clap or whistle), then "somewhere else? Find My Device".
+ * Everything set once sits under More options, so the first screen never scrolls.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun FindPhoneScreen() {
@@ -75,6 +80,10 @@ fun FindPhoneScreen() {
     val mode by FindPhoneService.mode.collectAsState()
     val reason by FindPhoneService.reason.collectAsState()
     val until by FindPhoneService.until.collectAsState()
+    val ringingNow by FindPhoneService.ringingNow.collectAsState()
+    val stopNote by FindPhoneService.stopNote.collectAsState()
+    remember { FindPhoneService.loadLastRang(ctx); 0 }
+    val lastRang by FindPhoneService.lastRang.collectAsState()
     var claps by remember { mutableStateOf(FindPhoneSettings.claps(ctx)) }
     var whistle by remember { mutableStateOf(FindPhoneSettings.whistle(ctx)) }
     var sens by remember { mutableStateOf(FindPhoneSettings.sensitivity(ctx).toFloat()) }
@@ -82,11 +91,18 @@ fun FindPhoneScreen() {
     var flash by remember { mutableStateOf(FindPhoneSettings.flash(ctx)) }
     var guardPickup by remember { mutableStateOf(FindPhoneSettings.guardPickup(ctx)) }
     var guardUnplug by remember { mutableStateOf(FindPhoneSettings.guardUnplug(ctx)) }
+    var alwaysReady by remember { mutableStateOf(FindPhoneSettings.alwaysReady(ctx)) }
+    var evening by remember { mutableStateOf(FindPhoneSettings.remindEvening(ctx)) }
     var micDenied by remember { mutableStateOf(false) }
+    var notifyDenied by remember { mutableStateOf(false) }
     var needsCharger by remember { mutableStateOf(false) }
     var showLost by remember { mutableStateOf(false) }
     var pendingTest by remember { mutableStateOf(false) }
+    var more by remember { mutableStateOf(false) }
+    var howOpen by remember { mutableStateOf(!prefs.getBoolean("howSeen", false)) }
+    LaunchedEffect(Unit) { prefs.edit().putBoolean("howSeen", true).apply() }
     val guarding = guardPickup || guardUnplug
+    val ears = claps || whistle
     val busy = mode == FindPhoneService.Mode.LISTENING || mode == FindPhoneService.Mode.RINGING
 
     fun isPlugged(): Boolean {
@@ -113,6 +129,20 @@ fun FindPhoneScreen() {
         if (!test && Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) need += Manifest.permission.POST_NOTIFICATIONS
         if (need.isEmpty()) go(test) else askMic.launch(need.toTypedArray())
     }
+    val askNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+        notifyDenied = !ok
+        evening = ok
+        prefs.edit().putBoolean("remindEvening", ok).apply()
+        FindPhoneNudge.arm(ctx, mode == FindPhoneService.Mode.OFF)
+    }
+    fun setEvening(on: Boolean) {
+        if (on && Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            askNotify.launch(Manifest.permission.POST_NOTIFICATIONS); return
+        }
+        evening = on
+        prefs.edit().putBoolean("remindEvening", on).apply()
+        FindPhoneNudge.arm(ctx, mode == FindPhoneService.Mode.OFF)
+    }
     // A guard alarm stops only after the phone's own lock (PIN, pattern, fingerprint or face).
     val unlock = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
         if (r.resultCode == android.app.Activity.RESULT_OK) FindPhoneService.found(ctx)
@@ -125,29 +155,55 @@ fun FindPhoneScreen() {
             if (i != null) unlock.launch(i) else FindPhoneService.found(ctx)
         } else FindPhoneService.found(ctx)
     }
+    fun openFindMyDevice() {
+        val app = ctx.packageManager.getLaunchIntentForPackage("com.google.android.apps.adm")
+        val i = app ?: android.content.Intent(android.content.Intent.ACTION_VIEW, Uri.parse("https://www.google.com/android/find"))
+        runCatching { ctx.startActivity(i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+    }
 
     if (showLost) { LostScreenEditor(onClose = { showLost = false }); return }
 
     PowerToolPage("findphone") {
+        HCard(onClick = { howOpen = !howOpen }) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(t("How to use") + if (howOpen) "  ▴" else "  ▾", fontWeight = FontWeight.SemiBold)
+                if (howOpen) {
+                    listOf("Turn it on before you put your phone down.",
+                        "Picked up or unplugged? A loud alarm only you can stop.",
+                        "Lost in the couch? Clap 3 times or whistle. It rings, even on silent.").forEachIndexed { i, line ->
+                        Text("${i + 1}. " + t(line), color = Handy.palette.textSecondary, fontSize = 13.sp)
+                    }
+                }
+            }
+        }
+        Spacer(Modifier.height(10.dp))
         HCard {
-            Column(Modifier.fillMaxWidth().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                if (mode == FindPhoneService.Mode.RINGING) {
+            Column(Modifier.fillMaxWidth().padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (ringingNow) {
                     val thief = FindPhoneService.isThief(reason)
-                    Text(if (thief) "🚨" else "📣", fontSize = 52.sp)
+                    Text(if (thief) "🚨" else "📣", fontSize = 48.sp)
                     Text(t(if (thief) (if (reason == "moved") "Someone picked up your phone." else "Someone unplugged your phone.") else "Here I am!"),
                         style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                     HPrimaryButton(if (thief) "Stop alarm" else "Found it") { found() }
                 } else {
-                    Text(if (mode == FindPhoneService.Mode.LISTENING) "👂" else "🔇", fontSize = 52.sp)
-                    Text(t(if (mode == FindPhoneService.Mode.LISTENING) "Listening for you" else "Off"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                    if (mode == FindPhoneService.Mode.LISTENING) {
-                        until?.let { Text(t("Stops at") + " " + DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(it)), color = Handy.palette.textSecondary, fontSize = 13.sp) }
-                        HSecondaryButton("Turn off") { FindPhoneService.stop(ctx) }
+                    Text(t(if (busy) "On" else "Off"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                    if (busy) {
+                        Text(until?.let { t("Stops at") + " " + DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(it)) } ?: t("Until I stop it"),
+                            color = Handy.palette.textSecondary, fontSize = 13.sp)
+                        HSecondaryButton("Turn off") { FindPhoneService.turnOff(ctx) }
                     } else {
-                        HPrimaryButton("Turn on", enabled = (claps || whistle || guarding) && mode == FindPhoneService.Mode.OFF) { turnOn(false) }
+                        HPrimaryButton("Turn on", enabled = (ears || guarding) && mode == FindPhoneService.Mode.OFF) { turnOn(false) }
                     }
+                    lastRang?.let { Text(it, color = Handy.palette.textSecondary, fontSize = 12.sp, maxLines = 1) }
                 }
             }
+        }
+        stopNote?.let { note ->
+            Spacer(Modifier.height(10.dp))
+            HCard { Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text("⚠ " + t("Listening stopped"), fontWeight = FontWeight.SemiBold, color = HandyColors.Danger)
+                Text(note, color = Handy.palette.textSecondary, fontSize = 13.sp)
+            } }
         }
         if (micDenied) {
             Spacer(Modifier.height(10.dp))
@@ -160,54 +216,80 @@ fun FindPhoneScreen() {
         }
         Spacer(Modifier.height(10.dp))
         HCard {
-            Column(Modifier.padding(horizontal = 14.dp, vertical = 6.dp)) {
+            Column(Modifier.padding(horizontal = 14.dp, vertical = 2.dp)) {
                 fun save(k: String, v: Boolean) = prefs.edit().putBoolean(k, v).apply()
-                if (busy) NoteText(t("Turn it off to change these."))
-                BigToggle(t("Clap 3 times"), claps) { if (!busy) { claps = it; save("claps", it) } }
-                BigToggle(t("Whistle"), whistle) { if (!busy) { whistle = it; save("whistle", it) } }
                 BigToggle(t("Alarm if someone picks it up"), guardPickup) { if (!busy) { guardPickup = it; save("guardPickup", it) } }
                 BigToggle(t("Alarm if someone unplugs it"), guardUnplug) { if (!busy) { guardUnplug = it; save("guardUnplug", it) } }
-                if (guarding) NoteText(t("For a café, a library or charging at the airport. Only your screen lock stops the alarm."))
+                Text(t("In a café, a library or on a train."), color = Handy.palette.textSecondary, fontSize = 12.sp, modifier = Modifier.padding(top = 2.dp))
                 if (needsCharger) Text(t("Plug in your charger first, then turn it on."), color = HandyColors.Danger, fontSize = 13.sp)
-                BigToggle(t("Flash the light too"), flash) { if (!busy) { flash = it; save("flash", it) } }
-                SliderRow(t("How far away"), t(if (sens < 0.85f) "Same room" else if (sens < 1.4f) "Next room" else "Across the house"), sens,
-                    onChange = { if (!busy) sens = it }, range = 0.6f..1.8f, onFinished = { prefs.edit().putFloat("sens", sens).apply() })
-                Text(t("Keep listening for"), fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 4.dp, bottom = 6.dp))
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(bottom = 10.dp)) {
-                    listOf(1 to "1 hour", 4 to "4 hours", 8 to "8 hours", 0 to "Until I stop it").forEach { (h, label) ->
-                        HChip(t(label), selected = hours == h) { if (!busy) { hours = h; prefs.edit().putInt("hours", h).apply() } }
+                BigToggle(t("Clap or whistle to make it ring"), ears) { if (!busy) { claps = it; whistle = it; save("claps", it); save("whistle", it) } }
+                if (busy) NoteText(t("Turn it off to change these."))
+            }
+        }
+        Spacer(Modifier.height(10.dp))
+        HCard(onClick = { openFindMyDevice() }) {
+            Text(t("Phone somewhere else? Open Find My Device") + "  ↗", fontWeight = FontWeight.SemiBold, maxLines = 1,
+                modifier = Modifier.fillMaxWidth().padding(14.dp))
+        }
+        Spacer(Modifier.height(6.dp))
+        HCard(onClick = { more = !more }) {
+            Text(t("More options") + if (more) "  ▴" else "  ▾", fontWeight = FontWeight.SemiBold, modifier = Modifier.fillMaxWidth().padding(14.dp))
+        }
+        if (more) {
+            Spacer(Modifier.height(10.dp))
+            HCard {
+                Column(Modifier.padding(horizontal = 14.dp, vertical = 6.dp)) {
+                    fun save(k: String, v: Boolean) = prefs.edit().putBoolean(k, v).apply()
+                    BigToggle(t("Always ready"), alwaysReady) { alwaysReady = it; save("alwaysReady", it) }
+                    Text(t("Turns itself back on every time you open Tenzy, until you turn it off."), color = Handy.palette.textSecondary, fontSize = 12.sp)
+                    BigToggle(t("Remind me at 8 PM if it's off"), evening) { setEvening(it) }
+                    if (notifyDenied) {
+                        Text(t("Notifications are off for Tenzy"), color = HandyColors.Danger, fontSize = 13.sp)
+                        HSecondaryButton("Open notification settings") {
+                            ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, ctx.packageName))
+                        }
+                    }
+                    BigToggle(t("Flash the light too"), flash) { if (!busy) { flash = it; save("flash", it) } }
+                    SliderRow(t("How far away"), t(if (sens < 0.85f) "Same room" else if (sens < 1.4f) "Next room" else "Across the house"), sens,
+                        onChange = { if (!busy) sens = it }, range = 0.6f..1.8f, onFinished = { prefs.edit().putFloat("sens", sens).apply() })
+                    Text(t("Keep listening for"), fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 4.dp, bottom = 6.dp))
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(bottom = 10.dp)) {
+                        listOf(1 to "1 hour", 4 to "4 hours", 8 to "8 hours", 0 to "Until I stop it").forEach { (h, label) ->
+                            HChip(t(label), selected = hours == h) { if (!busy) { hours = h; prefs.edit().putInt("hours", h).apply() } }
+                        }
                     }
                 }
             }
-        }
-        Spacer(Modifier.height(10.dp))
-        HCard {
-            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                when (mode) {
-                    FindPhoneService.Mode.TESTING -> {
-                        Text(t("Clap 3 times or whistle now…"), fontWeight = FontWeight.SemiBold)
-                        HSecondaryButton("Cancel") { FindPhoneService.stop(ctx) }
-                    }
-                    FindPhoneService.Mode.HEARD_TEST -> {
-                        Text("✓ " + t("Heard you! It works from where you are."), fontWeight = FontWeight.SemiBold, color = HandyColors.Success)
-                        HSecondaryButton("Done") { FindPhoneService.stop(ctx) }
-                    }
-                    else -> {
-                        HSecondaryButton("Test run", enabled = mode == FindPhoneService.Mode.OFF && (claps || whistle)) { turnOn(true) }
-                        NoteText(t("Try it from where you'd usually be: clap 3 times or whistle, and you'll hear a short chime."))
+            Spacer(Modifier.height(10.dp))
+            HCard {
+                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    when (mode) {
+                        FindPhoneService.Mode.TESTING -> {
+                            Text(t("Clap 3 times or whistle now…"), fontWeight = FontWeight.SemiBold)
+                            HSecondaryButton("Cancel") { FindPhoneService.stop(ctx) }
+                        }
+                        FindPhoneService.Mode.HEARD_TEST -> {
+                            Text("✓ " + t("Heard you! It works from where you are."), fontWeight = FontWeight.SemiBold, color = HandyColors.Success)
+                            HSecondaryButton("Done") { FindPhoneService.stop(ctx) }
+                        }
+                        else -> {
+                            HSecondaryButton("Test run", enabled = mode == FindPhoneService.Mode.OFF && ears) { turnOn(true) }
+                            NoteText(t("Try it from where you'd usually be: clap 3 times or whistle, and you'll hear a short chime."))
+                        }
                     }
                 }
             }
-        }
-        Spacer(Modifier.height(10.dp))
-        HCard(onClick = { showLost = true }) {
-            Column(Modifier.fillMaxWidth().padding(14.dp)) {
-                Text(t("Make an “If found, call…” lock screen"), fontWeight = FontWeight.SemiBold)
-                Text(t("Whoever finds your phone can call you without unlocking it."), color = Handy.palette.textSecondary, fontSize = 13.sp)
+            Spacer(Modifier.height(10.dp))
+            HCard(onClick = { showLost = true }) {
+                Column(Modifier.fillMaxWidth().padding(14.dp)) {
+                    Text(t("Make an “If found, call…” lock screen"), fontWeight = FontWeight.SemiBold)
+                    Text(t("Whoever finds your phone can call you without unlocking it."), color = Handy.palette.textSecondary, fontSize = 13.sp)
+                }
             }
+            Spacer(Modifier.height(10.dp))
+            NoteText(t("Heard on your phone only — nothing is recorded or sent. While it listens you'll see a notification and the microphone indicator. It keeps listening with the screen locked. Listening uses some battery; it stops by itself after the time you pick."))
         }
-        Spacer(Modifier.height(10.dp))
-        NoteText(t("Heard on your phone only — nothing is recorded or sent. While it listens you'll see a notification and the microphone indicator. It keeps listening with the screen locked. Listening uses some battery; it stops by itself after the time you pick."))
     }
 }
 

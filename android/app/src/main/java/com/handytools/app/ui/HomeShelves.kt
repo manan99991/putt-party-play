@@ -47,7 +47,7 @@ object HomeShelves {
         // 14 Dec: Price Watch joins (as on the iPhone); Find a photo moved to Photos, where the iPhone has it.
         Shelf("day", "Everyday", "Medicines, your morning, bills, receipts, prices and your car",
             listOf("inventory", "subfinder", "billsplit", "medreminder", "brief", "sorted", "receipts", "pricecheck", "pricewatch", "wallet", "parked", "gpsdash")),
-        Shelf("phone", "Phone", "Find your phone, space, shrinking, battery, network and light",
+        Shelf("phone", "Phone", "Phone safety, space, shrinking, battery, network and light",
             listOf("accident", "findphone", "cleanup", "shrinkvideos", "shrinkphotos", "storage", "myphone", "network", "instruments", "flashlight", "quick", "vault")),
     )
 
@@ -73,7 +73,7 @@ object HomeShelves {
         "wallet" to "Keep my cards",
         "cleanup" to "Free up space", "shrinkvideos" to "Shrink big videos", "shrinkphotos" to "Shrink big photos", "storage" to "See what's using space", "myphone" to "About my phone",
         "network" to "Test my internet", "instruments" to "Level and compass", "flashlight" to "Flashlight and SOS",
-        "quick" to "Quick buttons", "findphone" to "Find my phone", "terms" to "Explain the fine print", "accident" to "After a car accident", "fixit" to "Fix a problem", "inventory" to "List what I own", "parksign" to "Can I park here?", "subfinder" to "Find my subscriptions", "billsplit" to "Split a bill", "collage" to "Make a collage", "meme" to "Make a meme", "faceemoji" to "Cover faces with emoji", "comicstrip" to "Make a comic", "parked" to "Find my car", "gpsdash" to "Speedometer",
+        "quick" to "Quick buttons", "findphone" to "Phone safety", "terms" to "Explain the fine print", "accident" to "After a car accident", "fixit" to "Fix a problem", "inventory" to "List what I own", "parksign" to "Can I park here?", "subfinder" to "Find my subscriptions", "billsplit" to "Split a bill", "collage" to "Make a collage", "meme" to "Make a meme", "faceemoji" to "Cover faces with emoji", "comicstrip" to "Make a comic", "parked" to "Find my car", "gpsdash" to "Speedometer",
     )
 
     fun jobName(route: String): String? = jobNames[route]
@@ -96,7 +96,7 @@ object HomeShelves {
     data class Loved(val route: String, val title: String, val hint: String, val color: Long)
     val mostLoved = listOf(
         Loved("videofx", "Add effects to a video", "Funny faces, music", 0xFF8B5CF6),
-        Loved("findphone", "Clap to find your phone", "Even on silent", 0xFF14B8A6),
+        Loved("translate", "Translate anything", "A sign, a menu or a page", 0xFF14B8A6),
         Loved("cleanup", "Free up space", "Duplicates, big videos", 0xFF3B82F6),
         Loved("safety", "Is this a scam?", "Spot fake links", 0xFFEF4444),
         Loved("fixit", "Fix a problem", "Photo of it → the fix", 0xFFF97316),

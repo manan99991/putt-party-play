@@ -26,9 +26,27 @@ object PhoneFinder {
         return acos(max(-1.0, min(1.0, cos))) * 180 / Math.PI > 20
     }
 
-    private data class Peak(val t: Double, val p: Double, val b: Double)
-    private data class Bang(val t: Double, val p: Double)
+    private data class Peak(val t: Double, val p: Double, val b: Double, val voiced: Boolean)
+    private data class Bang(val t: Double, val p: Double, val voiced: Boolean)
+    private data class Frame(val t: Double, val h: Double, val r: Double)
+    private data class Waiting(val t: Double, val peak: Double, val bright: Double)
 
+    /** The value 90% of [v] sit below (linear between neighbours, like numpy's percentile). */
+    fun p90(v: List<Double>): Double {
+        if (v.isEmpty()) return 0.0
+        val s = v.sorted()
+        val pos = 0.9 * (s.size - 1)
+        val lo = pos.toInt()
+        val hi = min(lo + 1, s.size - 1)
+        val frac = pos - lo
+        return s[lo] + (s[hi] - s[lo]) * frac
+    }
+
+    /**
+     * v12 (14 Dec, twin of the iPhone's): speech and TV set v11 off (a "p", "t" or "k" is a sharp crack too). Each bang
+     * waits 120 ms to hear what follows it (a vowel = a syllable, at most one per run), the gaps between the claps must
+     * be clearly quieter than the claps, and so must the second after the last one.
+     */
     class Claps(val sampleRate: Double, var needed: Int = 3, var sensitivity: Double = 1.0) {
         private val frame = max(64, (sampleRate / 100).toInt())
         private var pending = FloatArray(0)
@@ -45,6 +63,8 @@ object PhoneFinder {
         private var armedT = 0.0
         private var armedLevel = 0.0
         private var armed = false
+        private val hist = ArrayDeque<Frame>()
+        private val waiting = ArrayDeque<Waiting>()
 
         /** Feed samples (any count). True when a clap pattern has just been heard. */
         fun feed(x: FloatArray): Boolean {
@@ -68,29 +88,45 @@ object PhoneFinder {
                 last = l
                 val h = sqrt(dd / frame) + 1e-7
                 val r = sqrt(ee / frame) + 1e-7
-                now += frame / sampleRate
-                if (hasCand) {
-                    val peak = max(candPeak, h)
-                    val bright = max(candBright, h / r)
-                    if (h < 0.3 * peak && candFrames >= 1) {
-                        hasCand = false
-                        sharp(candT, peak, bright)
-                    } else if (candFrames >= 9) {
-                        hasCand = false   // too long to be a clap
-                    } else {
-                        candPeak = peak; candBright = bright; candFrames += 1
-                    }
-                } else if (h > max(floor * 4 / sensitivity, 0.006 / sensitivity) && h > prev * 1.8) {
-                    hasCand = true; candPeak = h; candT = now; candFrames = 0; candBright = h / r
-                }
-                if (!hasCand) {
-                    floor = if (h > floor) floor * 0.995 + h * 0.005 else floor * 0.95 + h * 0.05
-                    floor = max(floor, 0.0005)
-                }
-                prev = h
-                if (armed && now - armedT >= 1.0) { armed = false; peaks = ArrayList(); heard = true }
+                if (step(h, r)) heard = true
             }
             pending = buf.copyOfRange(start, buf.size)
+            return heard
+        }
+
+        private fun step(h: Double, r: Double): Boolean {
+            var heard = false
+            now += frame / sampleRate
+            hist.addLast(Frame(now, h, r))
+            while (hist.isNotEmpty() && now - hist.first().t > 6.5) hist.removeFirst()
+            while (waiting.isNotEmpty() && now - waiting.first().t >= 0.12) {
+                val w = waiting.removeFirst()
+                sharp(w.t, w.peak, w.bright, voiced(w.t))
+            }
+            if (hasCand) {
+                val peak = max(candPeak, h)
+                val bright = max(candBright, h / r)
+                if (h < 0.3 * peak && candFrames >= 1) {
+                    hasCand = false
+                    waiting.addLast(Waiting(candT, peak, bright))
+                } else if (candFrames >= 9) {
+                    hasCand = false   // too long to be a clap
+                } else {
+                    candPeak = peak; candBright = bright; candFrames += 1
+                }
+            } else if (h > max(floor * 4 / sensitivity, 0.006 / sensitivity) && h > prev * 1.8) {
+                hasCand = true; candPeak = h; candT = now; candFrames = 0; candBright = h / r
+            }
+            if (!hasCand) {
+                floor = if (h > floor) floor * 0.995 + h * 0.005 else floor * 0.95 + h * 0.05
+                floor = max(floor, 0.0005)
+            }
+            prev = h
+            if (armed && now - armedT >= 1.0) {
+                val ok = stoppedAfter(armedT, armedLevel)
+                armed = false; peaks = ArrayList()
+                if (ok) heard = true
+            }
             return heard
         }
 
@@ -100,19 +136,44 @@ object PhoneFinder {
             return if (s.size % 2 == 1) s[s.size / 2] else (s[s.size / 2 - 1] + s[s.size / 2]) / 2
         }
 
-        private fun sharp(t0: Double, peak: Double, bright: Double) {
+        /** A consonant is followed by its vowel (as loud as the burst, louder than just before); a clap dies away. */
+        private fun voiced(t0: Double): Boolean {
+            val before = ArrayList<Double>()
+            var bangPeak = 0.0
+            var afterSum = 0.0
+            var afterCount = 0
+            for (f in hist) {
+                if (f.t >= t0 - 0.06 && f.t < t0 - 0.005) before.add(f.r)
+                if (f.t >= t0 - 0.005 && f.t < t0 + 0.035) bangPeak = max(bangPeak, f.r)
+                if (f.t >= t0 + 0.04 && f.t < t0 + 0.11) { afterSum += f.r; afterCount += 1 }
+            }
+            if (bangPeak <= 0.0 || afterCount == 0) return false
+            val rb = if (before.isEmpty()) 0.0 else median(before)
+            val ra = afterSum / afterCount
+            return ra > 0.45 * bangPeak && ra > 1.6 * rb
+        }
+
+        /** The second after the last clap must be quiet too: a person stops, a TV keeps going. */
+        private fun stoppedAfter(t0: Double, level: Double): Boolean {
+            val after = ArrayList<Double>()
+            for (f in hist) if (f.t > t0 + 0.15 && f.t <= t0 + 1.0) after.add(f.h)
+            if (after.isEmpty()) return true
+            return p90(after) < 0.35 * level
+        }
+
+        private fun sharp(t0: Double, peak: Double, bright: Double, voiced: Boolean) {
             val kept = ArrayList<Peak>()
             for (e in peaks) if (t0 - e.t < 6) kept.add(e)
-            kept.add(Peak(t0, peak, bright))
+            kept.add(Peak(t0, peak, bright, voiced))
             peaks = kept
 
             var bestLength = 0
             var bestLevel = 0.0
             if (bright >= 0.5) {
                 val sharpOnes = ArrayList<Bang>()
-                for (e in peaks) if (e.b >= 0.5) sharpOnes.add(Bang(e.t, e.p))
+                for (e in peaks) if (e.b >= 0.5) sharpOnes.add(Bang(e.t, e.p, e.voiced))
                 val chains = ArrayList<List<Bang>>()
-                grow(listOf(Bang(t0, peak)), sharpOnes, peak, chains)
+                grow(listOf(Bang(t0, peak, voiced)), sharpOnes, peak, chains)
                 for (chain in chains) {
                     val level = judge(chain) ?: continue
                     if (chain.size > bestLength || (chain.size == bestLength && level > bestLevel)) {
@@ -150,6 +211,9 @@ object PhoneFinder {
 
         private fun judge(chain: List<Bang>): Double? {
             if (chain.size > 6) return null                      // claps stop; music doesn't
+            var voicedCount = 0
+            for (c in chain) if (c.voiced) voicedCount += 1
+            if (voicedCount > 1) return null                     // syllables, not claps
             val gaps = ArrayList<Double>()
             for (i in 1 until chain.size) gaps.add(chain[i].t - chain[i - 1].t)
             val longest = gaps.maxOrNull() ?: return null
@@ -174,6 +238,15 @@ object PhoneFinder {
                 val room = median(around)
                 if (level < 1.4 * room || low < 1.15 * room) return null   // must stand out from the other sounds
             }
+            // Between the claps it must be clearly quieter than the claps (each clap's own 150 ms left out).
+            val between = ArrayList<Double>()
+            for (f in hist) {
+                if (f.t <= start || f.t >= finish) continue
+                var nearClap = false
+                for (c in chain) if (f.t >= c.t - 0.02 && f.t <= c.t + 0.15) nearClap = true
+                if (!nearClap) between.add(f.h)
+            }
+            if (between.isNotEmpty() && p90(between) > 0.35 * level) return null
             return level
         }
     }
@@ -221,5 +294,50 @@ object PhoneFinder {
             pending = buf.copyOfRange(start, buf.size)
             return heard
         }
+    }
+}
+
+/**
+ * Ringing at full alarm volume, then putting the volume back (14 Dec, twin of the iPhone's VolumeBoost; Manan's phone
+ * rang silently with its volume at zero). Levels are the alarm stream's steps (0..max). Pure, for the JVM tests.
+ */
+class VolumeBoost {
+    var saved: Int? = null
+        private set
+    var setTo: Int? = null
+        private set
+
+    /** Ringing starts: remember the level (only the first time) and ring at [max]. */
+    fun begin(current: Int, max: Int): Int {
+        if (saved == null) saved = current
+        setTo = max
+        return max
+    }
+
+    /** Ringing stops: the level to put back, or null (nothing to put back, or the person moved it themselves). */
+    fun end(current: Int): Int? {
+        val s = saved
+        val t = setTo
+        saved = null
+        setTo = null
+        if (s == null || t == null) return null
+        if (current != t) return null
+        if (current == s) return null
+        return s
+    }
+}
+
+/** The evening reminder: the next 8 PM strictly after [now] (milliseconds), in [zone]. */
+object FindNudge {
+    const val HOUR = 20
+    fun next(now: Long, zone: java.util.TimeZone = java.util.TimeZone.getDefault(), hour: Int = HOUR): Long {
+        val c = java.util.Calendar.getInstance(zone)
+        c.timeInMillis = now
+        c.set(java.util.Calendar.HOUR_OF_DAY, hour)
+        c.set(java.util.Calendar.MINUTE, 0)
+        c.set(java.util.Calendar.SECOND, 0)
+        c.set(java.util.Calendar.MILLISECOND, 0)
+        if (c.timeInMillis <= now) c.add(java.util.Calendar.DAY_OF_MONTH, 1)
+        return c.timeInMillis
     }
 }

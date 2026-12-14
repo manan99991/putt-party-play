@@ -11,7 +11,7 @@ Functionality is locked: same controls, same accessibility ids, every existing t
 | D. Audio | Pick or record sound, get sound or words | Audio Lab, Audio Cleanup, Compress Audio, Audio Convert, Trim & Fade, Join & Speed, Name My Audio, Soundboard, Meeting Notes, Voice to Notes, Live Captions |
 | E. PDF and files | Open a file, act on it, save it | Scan, Convert PDF, Organize Pages, Protect PDF, Redact PDF, Make Searchable, Sign PDF, Fill a Form, Annotate PDF, File Opener, Make a Zip, Vault, Invoices & Quotes, Price List, Guided shots |
 | F. Type or talk | Words in, a thought-through answer out | Think it through, Thinking tools, Plan My Day, Text Studio, Translate, Search My Photos |
-| G. Set it once | Switch on something that keeps working | Medicine Reminders, Morning Summary, Mood Diary, Business Miles, Price Watch, My alerts, Sleep Sounds, Find My Phone, GPS Dashboard, Cleaner, Contacts |
+| G. Set it once | Switch on something that keeps working | Medicine Reminders, Morning Summary, Mood Diary, Business Miles, Price Watch, My alerts, Sleep Sounds, Phone safety, GPS Dashboard, Cleaner, Contacts |
 | H. Live tools | The phone itself as the tool | Flashlight+, Magnifier+, Measure, Pro Camera, Instruments, Color Vision |
 
 Rules every kind follows: round glass X top-left; one hero card (art, name, one line); one lime main action;

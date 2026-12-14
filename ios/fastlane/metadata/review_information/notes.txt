@@ -1,7 +1,7 @@
 No account or login is required. Review devices use a sandbox receipt, so every tool opens without a purchase. To see and buy the subscriptions: Settings > "Tenzy Pro" opens the purchase screen with both plans. The app has three tabs: Home (type or say what you need; "See all" lists every tool by job), My stuff, and Settings. Settings > "I run a small business" adds Business (Invoices & Quotes, 3 a month free; Business Miles; Price List).
 
 HOW THE APP WORKS
-Users can also describe a tool and Tenzy builds it. Everyday tools are free (Flashlight, Find My Phone, QR & Wi-Fi, See & Read, Measure, Cleaner, Translate, Vault, Scan, What is this?, Read a menu, Sign a PDF, Make a sticker, Find my car). The remaining tools are part of Tenzy Pro, and Pro tools show a lock on their icon for free users.
+Users can also describe a tool and Tenzy builds it. Everyday tools are free (Flashlight, Phone safety, QR & Wi-Fi, See & Read, Measure, Cleaner, Translate, Vault, Scan, What is this?, Read a menu, Sign a PDF, Make a sticker, Find my car). The remaining tools are part of Tenzy Pro, and Pro tools show a lock on their icon for free users.
 
 TENZY PRO (in-app subscription)
 - Two plans in the "Tenzy Pro" group: monthly US$2.99 and yearly US$29.99, each with a 7-day free trial. Both are submitted with this version. Pro unlocks the Pro tools and removes limits.
@@ -16,8 +16,8 @@ PERMISSIONS (all processed on-device; nothing is uploaded)
 - Motion: the level, compass and sensors inside Measure; telling when a drive ends for automatic parking (if switched on).
 - Location (When In Use): compass, GPS Dashboard, parked car, Morning Summary weather (WeatherKit), travel times (Apple Maps). Always: one opt-in feature, below.
 - Speech Recognition: on-device only (Voice to Notes, Translate, voice-memo autorun).
-- Background audio: Rest plays sleep sounds; Find My Phone, only after the user taps Turn on, keeps listening on-device for claps or a whistle (orange mic dot shown, nothing recorded) and stops after the time chosen.
-- Face ID: unlocks the Vault and stops the Phone Guard alarm.
+- Background audio: Rest plays sleep sounds; Phone safety, only after the user taps Turn on, listens on-device for claps or a whistle (orange mic dot, nothing recorded); while its alarm rings, volume is set to full, then restored.
+- Face ID: unlocks the Vault and stops the Phone safety alarm.
 - Notifications: only reminders the user turns on (medicines, birthdays, Morning Summary, parking meter, Price Watch, bills, autoruns, tool reminders), each with a Test run.
 - Background: Refresh runs alerts and Price Watch; Processing finishes the photo index while charging. Nothing is sent, added or deleted until the user taps.
 - Network: See & Read, "Read the page at a link" and Price Watch fetch only pages the user gives.

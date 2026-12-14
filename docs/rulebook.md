@@ -280,6 +280,25 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
   (SmartRunsTests, a stale expected wording) had failed, and it blocked the 1.2.68 TestFlight upload. Before saying
   anything passed, grep the live log (`ios-live-<part>/tests-so-far.txt`) for `failed` and `with [1-9] failure`.
 
+- **Phone safety (14 Dec, Manan): Find My Phone is no longer its own tool.** It's "Phone safety" (tool id still `findphone`, so old
+  `tenzy://tool/findphone` links, notifications and saved routes still open it): alarm if picked up, alarm if unplugged (café,
+  library, train), clap or whistle to make it ring, and "Phone somewhere else? Open Find My" (Android: Google Find My Device). It is
+  **off Home** (not in Most loved, not in Try something new) and reached from All helpers and search (clap, whistle, find phone,
+  lost phone still find it). **Store copy no longer markets "clap to find"**; lead with the café/library/train alarm.
+- Phone safety rings at full volume (14 Dec, Manan's phone rang silently with the media volume at zero). iOS: while the alarm
+  rings, MPVolumeView's own slider (public UIKit/MediaPlayer, no private API) is moved to full and put back when it stops, the
+  output is forced to the phone's speaker (`overrideOutputAudioPort(.speaker)`, so Bluetooth headphones don't swallow it) and
+  vibration is allowed while recording. **Rejection risk: low–moderate (Guideline 2.5.9 talks about altering the volume
+  switches; moving the volume for an alarm the person armed, and restoring it, is common in App Store "find my phone" apps, but
+  it is not a documented API use).** The reviewer note says it. If App Review objects, drop the volume move only (the alarm
+  still plays through playAndRecord on silent) and say "turn your volume up" on the page. Android: `STREAM_ALARM` set to max with
+  `AudioManager.setStreamVolume` (no permission) and restored, `USAGE_ALARM` audio and vibration, preferred device = built-in
+  speaker. Never touch the ringer mode or Do Not Disturb.
+- Phone safety "Always ready": once turned on, it turns itself back on whenever Tenzy is opened, until turned off. iOS can't start
+  the microphone from the background, and the page says so. Android starts the microphone foreground service from
+  `MainActivity.onResume` (the app is in front, allowed on Android 14+), never from a boot receiver or alarm. If listening stops
+  without the person turning it off (a call, another app takes the mic, the system ends it), the page and a notification say so.
+  The 8 PM "it's off" reminder is opt-in, one at a time (iOS calendar notification; Android an inexact alarm), and opens the page.
 - Find My Phone (11 Dec) listens on the microphone in the background only after the person taps Turn on (UIBackgroundModes `audio`,
   already declared for Rest), on-device, nothing recorded or kept, and stops after the time they pick (1, 4, 8 h or until stopped). Phone Guard
   reads the accelerometer (no permission needed) and battery state, and uses Face ID / the passcode (LocalAuthentication) to stop its alarm.
@@ -325,6 +344,13 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
   random generator, put the first clap exactly on a music beat, and the one-running-streak logic lost it. Port every app test
   to the off-device harness (scratchpad clap/swifttests.py reproduces the Swift tests sample for sample) and run 12+ seeds
   before changing the detector. Current logic: search for the best evenly spaced run on every sharp sound (v11).
+  14 Dec (v12, Manan's phone rang with nobody clapping): v11 rang on 6/12 talk clips, 3/12 TV, 5/12 TV in a quiet room, 8/12 talk in
+  a quiet room (scratchpad clap/bench.py, 12 seeds each). v12 adds: each bang waits 120 ms to hear what follows (a vowel after a
+  consonant = "voiced"; at most one voiced bang per run), the gaps between claps must be quiet (p90 brightness < 35% of the claps),
+  and the second after the last clap too. All those to 0/12, every Swift test still passes in the port (scratchpad
+  clap/swifttests.py), near and 3 m clap runs still 12/12. Known gaps: 3 evenly spaced cutlery clinks, 6 evenly spaced hard
+  footsteps then a stop, and claps over loud talk/TV (the over-TV 3 m case is 7/12, v11 8/12). The recorded clips in
+  ios/HandyToolsTests/FindPhoneAudio are read by both the iPhone and Android tests.
 - Cloud AI (12 Dec): every text AI call goes through AIEngine.bestSessions / AIEngine.generate / AIEngine.run. Never create
   a LanguageModelSession directly for text; photo reading (Attachment) and the permissive scam reader stay on the phone.
   Wording that promises "on your phone" for AI answers switches on AIEngine.cloudOn.

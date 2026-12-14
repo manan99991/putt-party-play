@@ -106,6 +106,122 @@ final class PhoneFinderTests: XCTestCase {
     }
 }
 
+/// v12 (14 Dec): recorded clips, made off-device (scratchpad clap/fixtures.py) and kept as 48 kHz WAVs that the Android
+/// tests read too, so both phones are held to the same sounds. "fp_ring_*" must ring: hand claps near, across a 3 m room,
+/// and across the room with a TV on. "fp_quiet_*" must not: talk and a TV in a quiet room and short phrases (each of
+/// these rang the v11 detector), and doors. No real person's audio.
+final class PhoneFinderRecordedTests: XCTestCase {
+    static func wav(_ url: URL) -> (rate: Double, samples: [Float])? {
+        guard let d = try? Data(contentsOf: url), d.count > 44 else { return nil }
+        let b = [UInt8](d)
+        func u32(_ i: Int) -> Int { Int(b[i]) | Int(b[i + 1]) << 8 | Int(b[i + 2]) << 16 | Int(b[i + 3]) << 24 }
+        let rate = Double(u32(24))
+        var i = 12
+        while i + 8 <= b.count {
+            let id = String(bytes: b[i..<(i + 4)], encoding: .ascii) ?? ""
+            let size = u32(i + 4)
+            if id == "data" {
+                var out: [Float] = []
+                out.reserveCapacity(size / 2)
+                var k = i + 8
+                let end = min(b.count, i + 8 + size)
+                while k + 1 < end {
+                    let v = Int16(bitPattern: UInt16(b[k]) | UInt16(b[k + 1]) << 8)
+                    out.append(Float(v) / 32767)
+                    k += 2
+                }
+                return (rate, out)
+            }
+            i += 8 + size
+        }
+        return nil
+    }
+
+    static func clips() -> [URL] {
+        let bundle = Bundle(for: PhoneFinderRecordedTests.self)
+        let urls = bundle.urls(forResourcesWithExtension: "wav", subdirectory: nil) ?? []
+        return urls.filter { $0.lastPathComponent.hasPrefix("fp_") }.sorted { $0.lastPathComponent < $1.lastPathComponent }
+    }
+
+    func testRecordedClapsRingAndHouseholdSoundsDoNot() throws {
+        let clips = Self.clips()
+        XCTAssertGreaterThanOrEqual(clips.count, 7, "the recorded clips are missing from the test bundle")
+        for url in clips {
+            guard let w = Self.wav(url) else { XCTFail("can't read \(url.lastPathComponent)"); continue }
+            let d = PhoneFinder.Claps(sampleRate: w.rate)
+            var heard = false
+            var i = 0
+            while i < w.samples.count { if d.feed(Array(w.samples[i..<min(w.samples.count, i + 4800)])) { heard = true }; i += 4800 }
+            let want = url.lastPathComponent.hasPrefix("fp_ring_")
+            XCTAssertEqual(heard, want, "\(url.lastPathComponent): \(heard ? "rang" : "stayed quiet")")
+        }
+    }
+
+    func testP90IsLinearLikeTheOffDeviceBench() {
+        XCTAssertEqual(PhoneFinder.Claps.p90([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), 9.1, accuracy: 1e-9)
+        XCTAssertEqual(PhoneFinder.Claps.p90([5]), 5)
+        XCTAssertEqual(PhoneFinder.Claps.p90([]), 0)
+    }
+}
+
+/// Ringing at full volume and putting the volume back (Manan's phone rang silently with the volume at zero).
+final class VolumeBoostTests: XCTestCase {
+    func testRingsAtFullFromZeroAndPutsItBack() {
+        var b = VolumeBoost()
+        XCTAssertEqual(b.begin(current: 0), 1)
+        XCTAssertEqual(b.end(current: 1), 0)
+    }
+    func testRingingAgainKeepsTheFirstLevel() {
+        var b = VolumeBoost()
+        _ = b.begin(current: 0.3)
+        _ = b.begin(current: 1)
+        XCTAssertEqual(b.end(current: 1), 0.3)
+    }
+    func testThePersonsOwnChangeWins() {
+        var b = VolumeBoost()
+        _ = b.begin(current: 0.2)
+        XCTAssertNil(b.end(current: 0.5), "they turned it down while it rang: leave it where they put it")
+    }
+    func testNothingToPutBack() {
+        var b = VolumeBoost()
+        XCTAssertNil(b.end(current: 0.4), "it never rang")
+        _ = b.begin(current: 1)
+        XCTAssertNil(b.end(current: 1), "it was already at full")
+        XCTAssertNil(b.end(current: 1), "only once")
+    }
+}
+
+/// Phone safety (14 Dec, Manan): Find My Phone folded into one tool, off Home, still found by the words people use.
+@MainActor
+final class PhoneSafetyCatalogTests: XCTestCase {
+    func testRenamedOffHomeAndStillFoundBySearchWords() {
+        guard let t = TOOLS.first(where: { $0.id == "findphone" }) else { return XCTFail("the tool is gone") }
+        XCTAssertEqual(t.name, "Phone safety")
+        XCTAssertEqual(HomeShelves.jobName("findphone"), "Phone safety")
+        for w in ["clap", "whistle", "find my phone", "find phone", "lost phone", "phone safety"] {
+            XCTAssertTrue(t.keywords.contains(w), "search word \(w) no longer finds Phone safety")
+        }
+        XCTAssertFalse(HomeLoved.picks.contains { $0.id == "findphone" }, "still in Most loved")
+        XCTAssertFalse(TryNew.list.contains { $0.id == "findphone" }, "still in Try something new")
+        XCTAssertNotNil(HomeShelves.shelf(of: "findphone"), "not in All helpers any more")
+        for p in HomeLoved.picks { XCTAssertFalse(p.title.lowercased().contains("clap"), "\(p.id) still says clap") }
+    }
+}
+
+/// The 8 PM reminder: always the next 8 PM, never one in the past.
+final class FindNudgeTests: XCTestCase {
+    func testNextEvening() {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(identifier: "America/Chicago")!
+        let morning = cal.date(from: DateComponents(year: 2026, month: 12, day: 14, hour: 9))!
+        let night = cal.date(from: DateComponents(year: 2026, month: 12, day: 14, hour: 21))!
+        let eight = cal.date(from: DateComponents(year: 2026, month: 12, day: 14, hour: 20))!
+        XCTAssertEqual(FindNudge.next(after: morning, calendar: cal), eight)
+        XCTAssertEqual(FindNudge.next(after: night, calendar: cal), cal.date(from: DateComponents(year: 2026, month: 12, day: 15, hour: 20))!)
+        XCTAssertEqual(FindNudge.next(after: eight, calendar: cal), cal.date(from: DateComponents(year: 2026, month: 12, day: 15, hour: 20))!)
+    }
+}
+
 /// Phone Guard: picked up = tilted past 20° or jolted, never set off by the table's tiny shakes.
 final class PhoneGuardTests: XCTestCase {
     private let flat = (x: 0.0, y: 0.0, z: -1.0)
