@@ -195,14 +195,11 @@ fun SeeReadScreen() {
 
 @Composable
 private fun ReadPanel() {
-    val open = LocalOpenTool.current
-    HCard(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(t("Read text"), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
-            Text(t("Snap or pick anything with words — a letter, a label, a sign — and hear it read aloud, in plain English or boiled down to the gist."),
-                fontSize = 13.sp, color = Handy.palette.textSecondary)
-            HPrimaryButton("Read some text", Modifier.testTag("seeread-read")) { open?.invoke("lens") }
-        }
+    // The reader right here, as on the iPhone's See & Read: snap or pick anything with words and hear it, without leaving the hub.
+    Column(Modifier.fillMaxWidth().testTag("seeread-reader"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(t("Snap or pick anything with words — a letter, a label, a sign — and hear it read aloud, in plain English or boiled down to the gist."),
+            fontSize = 13.sp, color = Handy.palette.textSecondary)
+        com.handytools.app.tools.lens.LensContent()
     }
 }
 

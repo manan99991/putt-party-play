@@ -50,7 +50,7 @@ class BuilderParityScreensTest {
     private val ctx: Context get() = InstrumentationRegistry.getInstrumentation().targetContext
     private fun log(s: String) = Log.i("BPARITY", "BPARITY|$s")
     private fun textOf(n: SemanticsNodeInteraction): String = n.fetchSemanticsNode().config.let { c ->
-        (c.getOrElse(SemanticsProperties.Text) { emptyList() }.joinToString { it.text }) + (c.getOrElse(SemanticsProperties.EditableText) { null }?.text ?: "")
+        (c.getOrElse(SemanticsProperties.Text) { emptyList() }.joinToString { it.text }) + (c.getOrElseNullable(SemanticsProperties.EditableText) { null }?.text ?: "")
     }
 
     // ---- Text Studio: every button works on a phone without Gemini Nano (the emulator has none).
@@ -193,5 +193,32 @@ class BuilderParityScreensTest {
         rule.onNodeWithTag("plan-test").performScrollTo().performClick()
         val nm = ctx.getSystemService(android.app.NotificationManager::class.java)
         rule.waitUntil(5_000) { nm.activeNotifications.any { it.notification.extras.getString("android.title").orEmpty().contains("Time to call Ben") } }
+    }
+
+    // ---- See & Read keeps the reader inside the hub; Plan My Day hands a worry to Think it through.
+
+    @Test fun seeAndReadReadsTextRightThere() {
+        rule.setContent { HandyTheme { com.handytools.app.tools.seeread.SeeReadScreen() } }
+        rule.onNodeWithTag("seeread-reader").assertExists()
+        rule.onNodeWithTag("lens-text").assertExists()
+        rule.onNodeWithTag("tool-camera").assertExists()
+    }
+
+    @Test fun planMyDayHandsAWorryToThinkItThrough() {
+        val s = com.handytools.app.tools.untangle.UntangleSession
+        s.plan = null; s.think = null; s.input = "life, overwhelming, money, debts"
+        var opened: String? = null
+        rule.setContent { HandyTheme { androidx.compose.runtime.CompositionLocalProvider(LocalOpenTool provides { id: String -> opened = id }) {
+            com.handytools.app.tools.untangle.UntangleScreen() } } }
+        rule.onNodeWithTag("untangle-make").performClick()
+        rule.onNodeWithTag("untangle-think").assertExists()
+        assertEquals(null, s.plan)
+        rule.onNodeWithTag("untangle-think-go").performScrollTo().performClick()
+        assertEquals("thinking", opened)
+        assertEquals("life, overwhelming, money, debts", com.handytools.app.tools.untangle.ThinkSeed.take())
+        // "Plan it anyway" plans it as a list: the hand-off card goes.
+        rule.onNodeWithTag("untangle-plan-anyway").performScrollTo().performClick()
+        rule.waitForIdle()
+        assertEquals(null, s.think)
     }
 }

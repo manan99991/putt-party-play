@@ -326,4 +326,39 @@ class BuilderParityOnDeviceTest {
             for (lang in listOf("de", "es", "fr", "hi", "it", "ja", "pt", "zh")) assertTrue("$id has no $lang name", table.optJSONObject(c.name)?.optString(lang).orEmpty().isNotBlank())
         }
     }
+
+    @Test fun aSavedBusinessCardKeepsTheCardAsTheContactsPhoto() {
+        val name = "Parityzed Cardholder"
+        val front = picture(60f, 1000, 600)
+        val card = com.handytools.app.tools.cards.CardReader.Card(name = name, company = "Studio Nine", phones = listOf("+1 555 010 0199"))
+        try {
+            assertTrue("the card wasn't saved", com.handytools.app.tools.cards.CardContacts.insert(ctx, card, "Met at the expo", front))
+            var photoId = 0L
+            ctx.contentResolver.query(android.provider.ContactsContract.Contacts.CONTENT_URI, arrayOf(android.provider.ContactsContract.Contacts.PHOTO_ID),
+                "${android.provider.ContactsContract.Contacts.DISPLAY_NAME} = ?", arrayOf(name), null)?.use { c -> if (c.moveToFirst()) photoId = c.getLong(0) }
+            log("card contact photo id $photoId")
+            assertTrue("the contact has no photo", photoId > 0)
+            val bytes = com.handytools.app.tools.cards.CardContacts.photoBytes(front)!!
+            val back = android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+            assertEquals(600, maxOf(back.width, back.height))
+        } finally {
+            ctx.contentResolver.delete(android.provider.ContactsContract.RawContacts.CONTENT_URI.buildUpon().appendQueryParameter(android.provider.ContactsContract.CALLER_IS_SYNCADAPTER, "true").build(),
+                "${android.provider.ContactsContract.RawContacts.DISPLAY_NAME_PRIMARY} = ?", arrayOf(name))
+        }
+    }
+
+    @Test fun aMeasuredPhotoHasTheNumbersDrawnOnIt() {
+        val b = Bitmap.createBitmap(1000, 600, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.WHITE) }
+        val taps = listOf(100f to 140f, 300f to 140f, 100f to 400f, 570f to 400f)
+        val out = com.handytools.app.tools.measure.MeasurePhoto.annotate(b, taps, "20.1 cm")
+        save(out, "measure-marked.png")
+        val lime = count(out, 0f, 1f) { r, g, bl -> r in 190..225 && g > 240 && bl < 90 }
+        val blue = count(out, 0f, 1f) { r, g, bl -> r < 40 && g in 140..180 && bl > 220 }
+        log("measure marked lime=$lime blue=$blue")
+        assertTrue("the measured line and its label aren't on the photo ($lime)", lime > 3000)
+        assertTrue("the reference line isn't on the photo ($blue)", blue > 300)
+        // The label sits above the measured line, dark letters on lime: dark pixels inside the lime pill.
+        val dark = count(out, 0.45f, 0.65f) { r, g, bl -> r < 40 && g < 40 && bl < 40 }
+        assertTrue("no length written on it ($dark)", dark > 100)
+    }
 }

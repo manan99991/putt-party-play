@@ -48978,5 +48978,45 @@
   "ja": "電話と訪問",
   "pt": "Chamadas e visitas",
   "zh": "通话和拜访"
+ },
+ "This reads like a worry, a decision or a question, not a to-do list.": {
+  "de": "Das klingt nach einer Sorge, einer Entscheidung oder einer Frage, nicht nach einer To-do-Liste.",
+  "es": "Esto parece una preocupación, una decisión o una pregunta, no una lista de tareas.",
+  "fr": "Cela ressemble à un souci, une décision ou une question, pas à une liste de tâches.",
+  "hi": "यह किसी चिंता, फ़ैसले या सवाल जैसा लगता है, काम की सूची जैसा नहीं।",
+  "it": "Sembra una preoccupazione, una decisione o una domanda, non una lista di cose da fare.",
+  "ja": "これはやることリストではなく、心配ごと・決めごと・質問のようです。",
+  "pt": "Isto parece uma preocupação, uma decisão ou uma pergunta, não uma lista de tarefas.",
+  "zh": "这看起来像是一个担忧、一个决定或一个问题，而不是待办清单。"
+ },
+ "Think it through answers it with you: options, what matters, a next step.": {
+  "de": "„Durchdenken“ beantwortet es mit dir: Möglichkeiten, was zählt, ein nächster Schritt.",
+  "es": "«Piénsalo bien» lo responde contigo: opciones, lo que importa y un siguiente paso.",
+  "fr": "« Réfléchir » y répond avec vous : options, ce qui compte, une prochaine étape.",
+  "hi": "\"सोचकर देखें\" आपके साथ इसका जवाब देता है: विकल्प, क्या ज़रूरी है, अगला कदम।",
+  "it": "«Pensaci su» ti risponde insieme a te: opzioni, cosa conta, un prossimo passo.",
+  "ja": "「じっくり考える」が一緒に答えます：選択肢、大事なこと、次の一歩。",
+  "pt": "«Pensar bem» responde consigo: opções, o que importa, um próximo passo.",
+  "zh": "“想清楚”会和你一起解答：选项、重点和下一步。"
+ },
+ "Plan it as a to-do list anyway": {
+  "de": "Trotzdem als To-do-Liste planen",
+  "es": "Planificarlo como lista de tareas de todos modos",
+  "fr": "Le planifier quand même comme liste de tâches",
+  "hi": "फिर भी इसे काम की सूची की तरह प्लान करें",
+  "it": "Pianificalo comunque come lista di cose da fare",
+  "ja": "それでもやることリストとして計画する",
+  "pt": "Planear na mesma como lista de tarefas",
+  "zh": "仍然按待办清单来计划"
+ },
+ "Share picture": {
+  "de": "Bild teilen",
+  "es": "Compartir imagen",
+  "fr": "Partager l'image",
+  "hi": "तस्वीर शेयर करें",
+  "it": "Condividi immagine",
+  "ja": "画像を共有",
+  "pt": "Partilhar imagem",
+  "zh": "分享图片"
  }
 }
