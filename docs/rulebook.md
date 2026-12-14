@@ -245,6 +245,16 @@ It is the gate AGENTS.md points at. Keep it in sync with the actual pipeline and
   hands WhatsApp the pack the person just made, after they tap Add in WhatsApp's own box. Packs live in the app's files; nothing
   is uploaded or collected, no new permission, so Data safety stays "no data collected". Never describe it as an official
   WhatsApp feature or use WhatsApp's logo in the listing.
+- Measure on Android (14 Dec, parity port): uses Google Play Services for AR (ARCore), approved as "AR Optional"
+  (`<meta-data android:name="com.google.ar.core" android:value="optional"/>`, no required AR `uses-feature`), so the app
+  still installs on every phone. Phones without ARCore get the on-screen ruler and measuring from a photo, never a dead end.
+  Installing ARCore is offered only when the person taps it. Google's ARCore terms require this line in the app, and it is
+  on the Measure page: "This application runs on Google Play Services for AR (ARCore), which is provided by Google and
+  governed by the Google Privacy Policy." Before release, check the Data safety form for ARCore (Google's guidance lists
+  what Play Services for AR may collect).
+- See & Read's Describe scene (14 Dec): camera frames are labelled on the phone (ML Kit image labels, faces, text). Only
+  on Gemini Nano phones is the sentence reworded by the on-device model. Nothing is uploaded. The page says it is
+  "not a mobility or safety aid".
 
 ## 7. Release gating (nothing ships by accident)
 

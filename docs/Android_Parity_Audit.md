@@ -31,6 +31,33 @@ Biggest gaps, by how many people they touch:
 4. **Build your own:** 2 iPhone steps missing on Android (`postTo`, `videoCelebrate`) and 35 iPhone ready-made tools missing
    (11 voice presets, the portal/ID-photo ones, listen-to/summary ones, the business promo ones).
 
+## Progress (branch `android-parity`, updated 14 Dec)
+
+The 10 missing tools now have Android pages. "Proven" means the build and the on-device tests passed in CI. "Built"
+means the code compiled and its unit tests pass, but no device run has checked its output yet. The last column lists
+what the iPhone still does that the Android port does not.
+
+| Tool | Commit | Status | Still short of the iPhone |
+|---|---|---|---|
+| `sticker` Sticker Maker | 1a5bc03 | Proven: build 49329201637, device 49329207711 | WhatsApp packs are still stickers only (no animated WebP). Copy shares the picture through the clipboard as a link. |
+| `menu` Menu Assistant | 21a9f10 | Proven: build 49332770567, device 49332775300 | Fixing misread words covers one-letter slips only (no dictionary). |
+| `contacts` Contacts | 21a9f10 | Built and in the passing build 49332770567; no device test | Can't create groups, add or remove a photo, or plan a call or visit with drive time. |
+| `cards` Business Cards | b70623d | Proven: a printed card read correctly in device run 49338014264 | Doesn't set the contact's photo. |
+| `textstudio` Text Studio | b70623d | Built; no device test | The AI rewrites (shorter, tone, reply, subject lines) need Gemini Nano. Other phones get rule-based fixes only. |
+| `planner` Photo to Checklist | 4ee99d3 | Proven: device 49338014264 (whiteboard read with ticks) | Sends to the calendar as an .ics file and a checklist share. Android has no system Reminders app to write into. |
+| `untangle` Plan My Day | 817ab91 | Proven: device 49338014264 (UI test checks the plan, Done re-timing and the picture) | No in-app list of nearby stores with drive times, and no "show my list when I get here" alerts (needs a places service and geofencing). Opens Maps search instead. Worry or decision text isn't sent on to Think it through. |
+| `audiolab` Audio Lab | 53b31ce | Built; UI test pending (3e89dc1 runs) | Nothing known. |
+| `seeread` See & Read | d2f656f | Built; device tests pending (3e89dc1 runs) | Read text opens the Lens page rather than sitting inside the hub. People are counted by faces (the iPhone counts upper bodies). |
+| `measure` Measure | 3e89dc1 | Built; page tests pending | Whole-room floor plan (iPhone LiDAR only), and a photo with the numbers drawn on. ARCore is optional; phones without it get the screen ruler and measuring from a photo. |
+
+Fixed along the way: each new tool's real page had been registered before a placeholder with the same route, and the
+placeholder replaced it. Now the new tools are left out of the placeholder loop.
+
+Home: "Thinking tools" is now "Think it through" on Home, as on the iPhone, and "Plan my day" is the new tool.
+
+Not started yet: the Build-your-own steps `postTo` and `videoCelebrate`, the 35 ready-made tools, and the partial
+tools listed below.
+
 ## Missing on Android
 
 | iPhone tool | What it does on iPhone | Android today |

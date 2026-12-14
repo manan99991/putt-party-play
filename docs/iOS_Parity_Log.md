@@ -287,3 +287,14 @@ Asked for after the first phone pass: "let them name the tool", "make Describe i
 ### Android Aurora theme — built to match iOS — 2026-11-13
 - Gap found: Aurora (the new Direction-C look) existed only on iOS; Android had NO Aurora at all. This is why internal testers didn't see the new theme on Play.
 - Added on Android (ui/Theme.kt + ui/HomeScreen.kt): AURORA enum (free), lime-on-near-black tokens (#D2FF3A on #05040C), a new onAccent token so the bright lime buttons get dark text (white was unreadable) wired through HandyColors.OnAccent + the Material scheme onPrimary/onSecondary + HPrimaryButton, per-tool flat gradient home tiles (auroraTile, 7 duotones by stable route hash, matching iOS auroraGradient), reusing Midnight's dark themed icons (assetKey "midnight"). Aurora is now the default (from()/LocalTenzyTheme/free-fallback), matching iOS Direction C.
+
+## Android parity ports (14 Dec 2026, branch android-parity)
+This time the iPhone is the reference and Android gets ported to match it. iOS was only read; no iOS file was changed.
+New Android tools, all built from the iPhone code: Sticker Maker (StickerStudio/StickerMotion), Menu Assistant
+(MenuReader), Contacts (ContactsView/SmartContacts), Business Cards (CardKit/DataGrab.card), Text Studio (TextWork),
+Photo to Checklist (Understand/PlannerStore), Plan My Day (UntanglePlan/ThinkingEngine.split), Audio Lab (Pitch,
+TuneGuide, ToneGenerator), See & Read (SceneDescriber, MagnifierView looks) and Measure (MeasureMath, RoomMath).
+Status and the gaps still left are in docs/Android_Parity_Audit.md under Progress.
+
+Found while porting (iOS, not changed):
+- UntangleCheckIns notifications open "thinking", not "untangle". The rulebook says notifications open the right page.
