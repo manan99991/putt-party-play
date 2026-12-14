@@ -30,7 +30,8 @@ permissions:
 
 # Serialize runs so they don't race on the ci-logs branch / GitHub Release.
 concurrency:
-  group: android-release
+  # Parallel tool-port branches (android-tools-*) build and screenshot side by side; anything that can ship stays in one queue.
+  group: ${{ startsWith(github.ref_name, 'android-tools') && github.event.inputs.ship != 'yes' && format('android-{0}', github.ref_name) || 'android-release' }}
   cancel-in-progress: false
 
 jobs:
@@ -199,7 +200,7 @@ jobs:
     # reach the dev environment anyway. Run it only on an explicit dispatch with shots=yes.
     if: ${{ github.event.inputs.shots == 'yes' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with: { ref: ci-logs, path: logs }
@@ -214,7 +215,7 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           ls -la /dev/kvm || true
       - name: Emulator + screenshots
-        timeout-minutes: 20
+        timeout-minutes: 28
         run: |
           mkdir -p shots
           {
@@ -255,13 +256,17 @@ jobs:
             sleep 3
             # Pages ported from the iPhone on android-tools-a (14 Dec).
             TOOLS_A="pdfsign pdfform pdfredact pdfannotate pdfsearchable fitit vault scenes daydiary pricewatch mileage pricelist"
+            # The audio tools ported on android-tools-b (14 Dec), with debug-only loaded / finished / self-test pages. Dark only, to keep the job in time.
+            AUDIO_B="audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest done_audioconvert done_ringtone done_meetingnotes"
             for mode in light dark; do
               if [ $mode = dark ]; then adb shell cmd uimode night yes; else adb shell cmd uimode night no; fi
               sleep 2
-              for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A; do
+              for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight $TOOLS_A $AUDIO_B; do
+                if [ $mode = light ]; then case " $AUDIO_B " in *" $r "*) continue;; esac; fi
                 adb shell am force-stop com.tenzy.toolkit || true
                 adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route $r || true
                 sleep 6
+                [ "$r" = demo_selftest ] && sleep 40   # the audio self-test really encodes every format on the emulator
                 adb exec-out screencap -p > shots/android-$mode-$r.png || true
               done
             done
@@ -274,4 +279,4 @@ jobs:
         if: always()
         working-directory: src
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
-        run: bash .github/publish-log.sh android-shots ../shots
+        run: bash .github/publish-log.sh ${{ startsWith(github.ref_name, 'android-tools') && format('android-shots-{0}', github.ref_name) || 'android-shots' }} ../shots

@@ -104,6 +104,7 @@ fun ShareToToolScreen(uri: Uri?, mime: String? = "image/*", text: String? = null
                 }
             }
         }
+        if (uri != null && (kind == Kind.AUDIO || kind == Kind.VIDEO)) com.handytools.app.tools.audio.OpenInAudioTool(uri)
         HSecondaryButton(otherWay) { onOpenInstead() }
     }
 }

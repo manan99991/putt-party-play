@@ -273,6 +273,22 @@ class MainActivity : ComponentActivity() {
                     composable("colorvision") { com.handytools.app.tools.power.ColorVisionToolScreen() }
                     composable("procam") { com.handytools.app.tools.power.ProCameraToolScreen() }
                     composable("hearing") { HearingBoostScreen() }
+                    // The iPhone's audio tools (tools/audio): one page each, plus the two menus of jobs.
+                    composable("audioconvert") { com.handytools.app.tools.audio.AudioConvertScreen() }
+                    composable("audiocompress") { com.handytools.app.tools.audio.AudioCompressScreen() }
+                    composable("ringtone") { com.handytools.app.tools.audio.RingtoneScreen() }
+                    composable("audioedit") { com.handytools.app.tools.audio.AudioEditScreen() }
+                    composable("audiomix") { com.handytools.app.tools.audio.AudioMixScreen() }
+                    composable("audioclean") { com.handytools.app.tools.audio.AudioCleanScreen() }
+                    composable("audiotags") { com.handytools.app.tools.audio.AudioTagsScreen() }
+                    composable("soundboard") { com.handytools.app.tools.audio.SoundboardScreen() }
+                    composable("meetingnotes") { com.handytools.app.tools.audio.MeetingNotesScreen() }
+                    // CI screenshots of the audio tools with a recording picked (debug builds only).
+                    if (com.handytools.app.BuildConfig.DEBUG) com.handytools.app.tools.audio.AudioDemo.tools.forEach { tl -> composable("demo_$tl") { com.handytools.app.tools.audio.AudioDemo.Screen(tl) } }
+                    if (com.handytools.app.BuildConfig.DEBUG) composable("demo_selftest") { com.handytools.app.tools.audio.AudioSelfTest() }
+                    if (com.handytools.app.BuildConfig.DEBUG) listOf("audioconvert", "ringtone", "meetingnotes").forEach { tl -> composable("done_$tl") { com.handytools.app.tools.audio.AudioDoneDemo(tl) } }
+                    composable("audiostudio") { com.handytools.app.tools.audio.AudioHubScreen("audiostudio") { openTool(it) } }
+                    composable("speechnotes") { com.handytools.app.tools.audio.AudioHubScreen("speechnotes") { openTool(it) } }
                     composable("timer") { TimersScreen() }
                     composable("wallet") { WalletScreen() }
                     composable("medreminder") { com.handytools.app.tools.meds.MedRemindersScreen() }
@@ -322,7 +338,9 @@ class MainActivity : ComponentActivity() {
                     }
                     // New catalog tools not yet ported to Android show a placeholder (never shipped
                     // to Play until real). Existing routes above keep their real screens.
-                    val ported = setOf("pdfsign", "pdfform", "pdfredact", "pdfannotate", "pdfsearchable", "fitit", "vault", "scenes", "daydiary", "pricewatch", "mileage", "pricelist", "scansort", "more", "quick", "clipboard", "ocr", "shortcut", "alarm", "scratchpad", "flash", "timer", "measure", "wallet", "imgconvert", "audiotext", "pdftools", "translate", "exif", "scan", "vidcompress", "qr", "magnifier", "bgremove", "sorted", "memory", "lens", "contacts", "spaceclean", "shrink", "storage", "myphone", "texttools", "thinking", "shield", "scancsv", "invoice", "voicerec", "idphoto", "redact", "receipts", "gifmaker", "animate", "post", "beatreel", "trailer", "funny", "videofx", "sendany", "parked", "findphone", "details", "terms", "accident", "fixit", "inventory", "parksign", "subfinder", "billsplit", "collage", "meme", "faceemoji", "comicstrip", "netscout", "network", "identify", "gpsdash", "rest", "pricecheck", "stitch", "colorvision", "procam", "signfill", "hearing", "heartrate", "audiocut", "capture", "documents", "media", "cleanup", "voice", "instruments", "flashlight", "safety", "share", "fileviewer", "docs", "converter", "codes", "scrubber")
+                    val ported = setOf("pdfsign", "pdfform", "pdfredact", "pdfannotate", "pdfsearchable", "fitit", "vault", "scenes", "daydiary", "pricewatch", "mileage", "pricelist", "scansort", "more", "quick", "clipboard", "ocr", "shortcut", "alarm", "scratchpad", "flash", "timer", "measure", "wallet", "imgconvert", "audiotext", "pdftools", "translate", "exif", "scan", "vidcompress", "qr", "magnifier", "bgremove", "sorted", "memory", "lens", "contacts", "spaceclean", "shrink", "storage", "myphone", "texttools", "thinking", "shield", "scancsv", "invoice", "voicerec", "idphoto", "redact", "receipts", "gifmaker", "animate", "post", "beatreel", "trailer", "funny", "videofx", "sendany", "parked", "findphone", "details", "terms", "accident", "fixit", "inventory", "parksign", "subfinder", "billsplit", "collage", "meme", "faceemoji", "comicstrip", "netscout", "network", "identify", "gpsdash", "rest", "pricecheck", "stitch", "colorvision", "procam", "signfill", "hearing", "heartrate", "audiocut", "capture", "documents", "media", "cleanup", "voice", "instruments", "flashlight", "safety", "share", "fileviewer", "docs", "converter", "codes", "scrubber",
+                        "audioconvert", "audiocompress", "audiostudio", "speechnotes", "ringtone", "audioedit", "audiomix",
+                        "audioclean", "audiotags", "soundboard", "meetingnotes")
                     TOOLS.map { it.route }.filter { it !in ported }.distinct().forEach { r ->
                         composable(r) {
                             if (r.startsWith("ai_")) AiScreen(r)

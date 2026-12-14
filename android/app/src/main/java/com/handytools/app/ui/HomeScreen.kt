@@ -359,7 +359,7 @@ val TOOLS = listOf(
         listOf("zip","compress","archive","bundle","many files","attachment","send files"),
         about = "Put photos, PDFs or any files into one zip, to send as a single attachment.",
         tint = Color(0xFF64748B), vicon = Icons.Outlined.FolderZip),
-)
+) + com.handytools.app.tools.audio.AUDIO_TOOLS   // the iPhone's audio tools, ported (tools/audio)
 
 /** The tools folded into the "Scan & Sort" tile — snap paper, get data/actions back. Off the main
  *  grid but reached from Scan & Sort and by search; kept here for PowerToolPage + group rendering. */
