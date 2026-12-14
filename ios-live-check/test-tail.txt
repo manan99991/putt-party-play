@@ -1,40 +1,40 @@
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainMedia.swift:606:20: warning: 'exportAsynchronously(completionHandler:)' was deprecated in iOS 18.0 [#DeprecatedDeclaration]
-604 |         export.outputFileType = .m4a
-605 |         await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
-606 |             export.exportAsynchronously { cont.resume() }
-    |                    `- warning: 'exportAsynchronously(completionHandler:)' was deprecated in iOS 18.0 [#DeprecatedDeclaration]
-607 |         }
-608 |         return export.status == .completed ? out : url
-
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainMedia.swift:608:23: warning: 'status' was deprecated in iOS 18.0: Use states(updateInterval:) instead [#DeprecatedDeclaration]
-606 |             export.exportAsynchronously { cont.resume() }
-607 |         }
-608 |         return export.status == .completed ? out : url
-    |                       `- warning: 'status' was deprecated in iOS 18.0: Use states(updateInterval:) instead [#DeprecatedDeclaration]
-609 |     }
-610 | 
-
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainRunner.swift:572:62: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
- 570 |         var value = input
- 571 |         for step in chain.steps {
- 572 |             switch await $startBytes.withValue(bytes(input)) { await apply(step, to: value, dryRun: dryRun) } {
-     |                                                              `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
- 573 |             case .success(let next): value = next
- 574 |             case .failure(let f): return .failure(f)
-
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainRunner.swift:597:62: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
- 595 |             let isLast = i == chain.steps.count - 1
- 596 |             if isLast { lastIn = value }
- 597 |             switch await $startBytes.withValue(bytes(input)) { await apply(step, to: value) } {
-     |                                                              `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
- 598 |             case .success(let next): value = next; best = next
- 599 |             case .failure(.nothingFound) where !isLast && step.block.takes == step.block.gives:
-
-/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainRunner.swift:593:13: warning: variable 'lastIn' was written to, but never read
- 591 |         var value = input
- 592 |         var best: ChainPayload? = nil   // the furthest useful result past the raw input
- 593 |         var lastIn: ChainPayload? = nil
-     |             `- warning: variable 'lastIn' was written to, but never read
- 594 |         for (i, step) in chain.steps.enumerated() {
- 595 |             let isLast = i == chain.steps.count - 1
-
+2026-12-14 09:30:57.993707+0000 HandyTools[43303:111584] [API] cannot add handler to 0 from 0 - dropping
+2026-12-14 09:30:57.994005+0000 HandyTools[43303:111584] [API] cannot add handler to 0 from 0 - dropping
+2026-12-14 09:30:58.044394+0000 HandyTools[43303:111584] [API] cannot add handler to 0 from 0 - dropping
+2026-12-14 09:30:58.044502+0000 HandyTools[43303:111584] [API] cannot add handler to 0 from 0 - dropping
+2026-12-14 09:30:58.154149+0000 HandyTools[43303:111584] [API] cannot add handler to 0 from 0 - dropping
+2026-12-14 09:30:58.154326+0000 HandyTools[43303:111584] [API] cannot add handler to 0 from 0 - dropping
+2026-12-14 09:30:58.508973+0000 HandyTools[43303:111584] [API] cannot add handler to 0 from 0 - dropping
+2026-12-14 09:30:58.509227+0000 HandyTools[43303:111584] [API] cannot add handler to 0 from 0 - dropping
+2026-12-14 09:30:58.591416+0000 HandyTools[43303:111584] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-14 09:30:58.628053+0000 HandyTools[43303:111584] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-14 09:30:58.672988+0000 HandyTools[43303:111584] [API] cannot add handler to 0 from 0 - dropping
+2026-12-14 09:30:58.673398+0000 HandyTools[43303:111584] [API] cannot add handler to 0 from 0 - dropping
+2026-12-14 09:30:58.819757+0000 HandyTools[43303:111584] [API] cannot add handler to 0 from 0 - dropping
+2026-12-14 09:30:58.819900+0000 HandyTools[43303:111584] [API] cannot add handler to 0 from 0 - dropping
+2026-12-14 09:30:58.838267+0000 HandyTools[43303:111584] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-14 09:30:59.893440+0000 HandyTools[43303:111584] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+2026-12-14 09:30:59.929875+0000 HandyTools[43303:111584] [Invalid Configuration] No symbol named 'car.windshield' found in system symbol set
+Test Case '-[HandyToolsTests.AlertOpensPageTests testAlertWhileOpenOpensItsPageAtOnce]' passed (3.925 seconds).
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' started.
+Test Case '-[HandyToolsTests.AlertOpensPageTests testEveryAlertNamesARealPage]' passed (0.039 seconds).
+Test Suite 'AlertOpensPageTests' passed at 2026-12-14 09:31:00.030.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 90.454 (90.468) seconds
+Test Suite 'Animate3DTests' started at 2026-12-14 09:31:00.032.
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' started.
+2026-12-14 09:31:00.033474+0000 HandyTools[43303:111584] [API] cannot add handler to 0 from 0 - dropping
+2026-12-14 09:31:00.919607+0000 HandyTools[43303:111584] [API] cannot add handler to 0 from 0 - dropping
+2026-12-14 09:31:01.019661+0000 HandyTools[43303:111584] [API] cannot add handler to 0 from 0 - dropping
+2026-12-14 09:31:01.019877+0000 HandyTools[43303:111584] [API] cannot add handler to 0 from 0 - dropping
+2026-12-14 09:31:13.441144+0000 HandyTools[43303:113051] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 09:31:13.591635+0000 HandyTools[43303:113051] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|zoomPulse|8.9 s of video in 204.8 s
+Test Case '-[HandyToolsTests.Animate3DTests testBeatZoomPunchesThrough]' passed (217.670 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' started.
+2026-12-14 09:34:56.509434+0000 HandyTools[43303:116602] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 09:34:56.520971+0000 HandyTools[43303:116602] [] (Fig) signalled err=-12900 at <>:2705
+RENDER|crossfade|10.1 s of video in 34.6 s
+Test Case '-[HandyToolsTests.Animate3DTests testCrossfadeDissolvesThroughDepth]' passed (52.766 seconds).
+Test Case '-[HandyToolsTests.Animate3DTests testDustCrumblesIntoSpecks]' started.
+2026-12-14 09:35:39.022705+0000 HandyTools[43303:113051] [] (Fig) signalled err=-12900 at <>:2705
+2026-12-14 09:35:39.027840+0000 HandyTools[43303:113051] [] (Fig) signalled err=-12900 at <>:2705
