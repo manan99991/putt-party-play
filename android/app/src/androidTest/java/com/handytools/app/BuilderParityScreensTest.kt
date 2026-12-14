@@ -17,6 +17,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -72,8 +73,8 @@ class BuilderParityScreensTest {
         assertTrue(fixed, fixed.contains("the slides") && fixed.contains("tomorrow") && fixed.startsWith("Hey"))
 
         // Rewrite, more formal: no dead end on a phone without AI, a real rewrite by rules.
-        rule.onNodeWithText("Rewrite").performScrollTo().performClick()
-        rule.onNodeWithText("More formal").performScrollTo().performClick()
+        rule.onNodeWithContentDescription("Rewrite").performScrollTo().performClick()
+        rule.onNodeWithContentDescription("More formal").performScrollTo().performClick()
         rule.onNodeWithTag("textstudio-rules-note").assertExists()
         val formal = runAndRead()
         log("textstudio formal: $formal")
@@ -81,16 +82,16 @@ class BuilderParityScreensTest {
 
         // A reply: their name, a yes, in a friendly tone.
         input.performTextReplacement("Hi! Could you send the Q3 slides by Friday?\n\nThanks, Priya")
-        rule.onNodeWithText("Reply").performScrollTo().performClick()
-        rule.onNodeWithText("Yes").performScrollTo().performClick()
-        rule.onNodeWithText("Friendlier").performScrollTo().performClick()
+        rule.onNodeWithContentDescription("Reply").performScrollTo().performClick()
+        rule.onNodeWithContentDescription("Yes").performScrollTo().performClick()
+        rule.onNodeWithContentDescription("Friendlier").performScrollTo().performClick()
         val reply = runAndRead()
         log("textstudio reply: ${reply.replace("\n", " / ")}")
         assertTrue(reply, reply.contains("Hi Priya") && reply.contains("happy to"))
 
         // Subject lines: five, short.
         input.performTextReplacement("The budget review moved to Friday. Can you update the budget numbers before the review?")
-        rule.onNodeWithText("Subject line").performScrollTo().performClick()
+        rule.onNodeWithContentDescription("Subject line").performScrollTo().performClick()
         val subjects = runAndRead()
         log("textstudio subjects: ${subjects.replace("\n", " / ")}")
         assertTrue(subjects, subjects.lowercase().contains("budget") && subjects.contains("Regarding:"))
@@ -150,8 +151,9 @@ class BuilderParityScreensTest {
 
     @Test fun contactsFindsFiltersAndMergesMadeUpPeople() {
         removeMadeUpContacts()
+        // Different first names, the same number: a duplicate by number (same-name entries Android joins by itself).
         addContact("Ada", "+1 555 010 0111", null)
-        addContact("Ada", "+1 555 010 0111", "ada@example.test")
+        addContact("Zoe", "+1 555 010 0111", "zoe@example.test")
         addContact("Ben", null, "ben@example.test")
         rule.setContent { HandyTheme { ContactsScreen() } }
         rule.waitUntil(20_000) { rule.onAllNodesWithTag("contacts-search").fetchSemanticsNodes().isNotEmpty() }
@@ -165,7 +167,7 @@ class BuilderParityScreensTest {
         // The two Adas are one person twice: Clean up offers to merge them, and the merge leaves one.
         rule.onNodeWithTag("contacts-search").performTextReplacement("")
         val before = ContactsEngine.scan(ctx).duplicateGroups.count { g -> g.any { it.name.contains(tag) } }
-        assertEquals("the two Adas should show as duplicates", 1, before)
+        assertEquals("Ada and Zoe share a number, so they show as duplicates", 1, before)
         rule.onNodeWithText("Ada $tag", substring = true).performScrollTo().assertIsDisplayed()
         rule.onAllNodesWithText("Merge 2 into one").fetchSemanticsNodes().let { assertTrue("no merge button", it.isNotEmpty()) }
         rule.onAllNodesWithText("Merge 2 into one")[0].performScrollTo().performClick()

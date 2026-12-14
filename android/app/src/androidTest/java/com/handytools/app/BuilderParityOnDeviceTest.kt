@@ -257,6 +257,8 @@ class BuilderParityOnDeviceTest {
         log("signature-contact: ${v.replace("\r\n", " / ").replace("\n", " / ")}")
         assertEquals("vcf", out.ext)
         assertTrue(v, v.contains("FN:Priya Shah") && v.contains("415") && v.contains("priya@studio.example"))
+        // The title and company are split from "Design Lead, Studio Nine", and the sign-off is never the company.
+        assertTrue(v, v.contains("ORG:Studio Nine") && v.contains("TITLE:Design Lead") && !v.contains("Sent from"))
     }
 
     @Test fun aPdfIsSummedUpInFiveSentences() {

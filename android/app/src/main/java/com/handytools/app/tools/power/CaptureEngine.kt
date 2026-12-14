@@ -200,12 +200,20 @@ object CaptureClassifier {
     private fun cardResult(text: String, lines: List<String>, emails: List<String>, phones: List<String>): CaptureResult {
         val email = emails.firstOrNull().orEmpty()
         val phone = phones.firstOrNull().orEmpty()
-        val plain = lines.filter { l ->
-            !emailRe.containsMatchIn(l) && !phoneRe.containsMatchIn(l) && !urlRe.containsMatchIn(l) &&
+        // An email signature's sign-offs ("Sent from my phone", "Get Outlook for…", a confidentiality line) are never a name or a company.
+        val boiler = Regex("""(?i)^(sent from my|sent from|get outlook for|this (e-?mail|message)|confidential|disclaimer|please consider the environment|--+$|__+$)""")
+        val plain = lines.map { it.trim() }.filter { l ->
+            !emailRe.containsMatchIn(l) && !phoneRe.containsMatchIn(l) && !urlRe.containsMatchIn(l) && !boiler.containsMatchIn(l) &&
                 !Regex("""(?i)^(tel|phone|mobile|cell|fax|email|e-mail|www|office)\b""").containsMatchIn(l) && l.any { it.isLetter() }
         }
         val titleIdx = plain.indexOfFirst { l -> cardWords.any { w -> Regex("""(?i)\b${Regex.escape(w)}\b""").containsMatchIn(l) } && l.split(" ").size <= 6 }
-        val title = if (titleIdx >= 0) plain[titleIdx] else ""
+        // "Design Lead, Studio Nine" or "Design Lead at Studio Nine": the title, then the company on the same line.
+        val titleLine = if (titleIdx >= 0) plain[titleIdx] else ""
+        val joined = Regex("""^(.+?)(?:,\s+|\s+at\s+|\s+[|·–—-]\s+)(.+)$""").find(titleLine)
+        val split = joined?.takeIf { m -> cardWords.any { w -> Regex("""(?i)\b${Regex.escape(w)}\b""").containsMatchIn(m.groupValues[1]) } &&
+            cardWords.none { w -> Regex("""(?i)\b${Regex.escape(w)}\b""").containsMatchIn(m.groupValues[2]) } }
+        val title = split?.groupValues?.get(1)?.trim() ?: titleLine
+        val companyOnTitleLine = split?.groupValues?.get(2)?.trim()
         // Name: a 2–4 word line of capitalised words, ideally right above the title.
         fun looksLikeName(l: String): Boolean {
             val w = l.split(Regex("\\s+")).filter { it.isNotBlank() }
@@ -214,8 +222,9 @@ object CaptureClassifier {
         }
         val name = (if (titleIdx > 0) plain.subList(0, titleIdx).lastOrNull { looksLikeName(it) } else null)
             ?: plain.firstOrNull { looksLikeName(it) } ?: plain.firstOrNull().orEmpty()
-        val company = plain.firstOrNull { it != name && it != title && (Regex("""(?i)\b(inc|llc|ltd|corp|co\.|gmbh|group|labs|studio|solutions|partners|associates|company|agency|technologies|consulting)\b""").containsMatchIn(it)) }
-            ?: plain.firstOrNull { it != name && it != title && it.length in 2..40 }
+        val company = companyOnTitleLine
+            ?: plain.firstOrNull { it != name && it != titleLine && (Regex("""(?i)\b(inc|llc|ltd|corp|co\.|gmbh|group|labs|studio|solutions|partners|associates|company|agency|technologies|consulting)\b""").containsMatchIn(it)) }
+            ?: plain.firstOrNull { it != name && it != titleLine && it.length in 2..40 }
             ?: email.substringAfter('@').substringBefore('.').replaceFirstChar { it.uppercase() }
         val fields = ArrayList<Pair<String, String>>()
         fields.add("Name" to name.ifBlank { "—" })
