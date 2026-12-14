@@ -29,11 +29,11 @@ struct VoiceNotesView: View {
                         .frame(maxWidth: .infinity, alignment: .leading).textSelection(.enabled)
                 }
                 .frame(height: 200).padding(HandySpacing.s12)
-                .background(HandyColor.surface, in: RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: HandyRadius.input, style: .continuous).stroke(speech.running ? HandyColor.danger : HandyColor.border, lineWidth: speech.running ? 2 : 1))
+                .glassBox()
+                .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(speech.running ? HandyColor.danger : .clear, lineWidth: 2))
                 HStack(spacing: HandySpacing.s8) {
                     Button { toggle() } label: { Label(speech.running ? "Stop" : (speech.transcript.isEmpty ? "Record" : "Continue"), systemImage: speech.running ? "stop.fill" : "mic.fill").frame(maxWidth: .infinity) }
-                        .primaryButton().disabled(overQuota && !speech.running)
+                        .mainButton(speech.transcript.isEmpty || speech.running).disabled(overQuota && !speech.running)
                     Button { showLanguages = true } label: { Image(systemName: "globe").accessibilityLabel(L("Language")).frame(width: 36, height: 36) }.compactButton()
                     if !speech.transcript.isEmpty && !speech.running { Button(role: .destructive) { speech.clear(); summary = []; todos = [] } label: { Image(systemName: "trash").accessibilityLabel(L("Clear transcript")).frame(width: 36, height: 36) }.compactButton() }
                 }
@@ -61,6 +61,15 @@ struct VoiceNotesView: View {
                 }
             }
 
+            if speech.transcript.isEmpty && !speech.running && notes.items.isEmpty {
+                ExampleCard(id: "voicenotes-example") {
+                    Text(L("Summary")).font(HandyFont.bodyStrong)
+                    ExampleRow(icon: "circle.fill", tint: HandyColor.accent, label: "Launch moves to March 3")
+                    Text(L("To-dos")).font(HandyFont.bodyStrong)
+                    ExampleRow(icon: "circle", tint: HandyColor.accent, label: "Send Priya the new slides")
+                    ExampleRow(icon: "circle", tint: HandyColor.accent, label: "Book the room for Friday")
+                }
+            }
             if !notes.items.isEmpty {
                 VStack(alignment: .leading, spacing: HandySpacing.s8) {
                     HStack { Text(L("Saved notes")).font(HandyFont.bodyStrong); Spacer(); Text("\(notes.items.count)").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary) }

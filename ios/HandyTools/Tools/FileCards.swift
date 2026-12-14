@@ -90,3 +90,37 @@ struct FileExampleCard: View {
         }
     }
 }
+
+/// Kind D (audio): a still waveform — drawn from fixed bar heights, so it costs nothing to redraw.
+struct WaveformStrip: View {
+    var bars: [CGFloat] = [0.25, 0.5, 0.8, 0.45, 0.95, 0.6, 0.3, 0.7, 0.9, 0.5, 0.35, 0.75, 0.55, 0.85, 0.4, 0.65, 0.3, 0.8, 0.5, 0.95, 0.45, 0.6, 0.35, 0.7, 0.5, 0.25]
+    var tint: Color = HandyColor.accent
+    var body: some View {
+        HStack(alignment: .center, spacing: 3) {
+            ForEach(Array(bars.enumerated()), id: \.offset) { _, h in
+                Capsule().fill(tint.opacity(0.85)).frame(maxWidth: .infinity).frame(height: max(4, 44 * h))
+            }
+        }
+        .frame(height: 48)
+        .accessibilityHidden(true)
+    }
+}
+
+/// Before a recording is picked (kind D): a dimmed example — the waveform of a made-up clip and what comes out.
+struct AudioExampleCard: View {
+    let id: String
+    var name = "Voice memo · 2:14"
+    let rows: [(icon: String, title: String, value: String)]
+    var body: some View {
+        ExampleCard(id: id) {
+            HStack(spacing: 8) {
+                Image(systemName: "waveform").foregroundStyle(HandyColor.accent)
+                Text(L(name)).font(HandyFont.bodyStrong).lineLimit(1)
+            }
+            WaveformStrip()
+            ForEach(Array(rows.enumerated()), id: \.offset) { _, r in
+                ExampleRow(icon: r.icon, tint: HandyColor.accent, label: r.title, value: L(r.value))
+            }
+        }
+    }
+}

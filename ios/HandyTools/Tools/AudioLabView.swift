@@ -141,12 +141,11 @@ struct AudioLabView: View {
             Text(tone.frequency < 1000 ? String(format: "%.1f Hz", tone.frequency) : String(format: "%.2f kHz", tone.frequency / 1000))
                 .font(.system(size: 44, weight: .bold, design: .rounded)).monospacedDigit()
             Slider(value: Binding(get: { log10(tone.frequency) }, set: { tone.frequency = pow(10, $0) }), in: log10(20)...log10(20000)).tint(HandyColor.accent)
-            HStack(spacing: HandySpacing.s8) {
+            HandyFlow(spacing: HandySpacing.s8) {
                 ForEach([("50", 50.0), ("100", 100), ("440", 440), ("1k", 1000), ("5k", 5000), ("10k", 10000), ("15k", 15000)], id: \.1) { l, f in HChip(text: l, selected: abs(tone.frequency - f) < 0.5) { tone.frequency = f } }
             }
-            HStack(spacing: HandySpacing.s8) {
+            HandyFlow(spacing: HandySpacing.s8) {
                 ForEach(ToneGenerator.Wave.allCases, id: \.rawValue) { w in HChip(text: w.title, selected: tone.wave == w) { tone.wave = w } }
-                Spacer()
             }
             HStack { Image(systemName: "speaker.wave.1"); Slider(value: $tone.volume, in: 0...1).tint(HandyColor.accent); Image(systemName: "speaker.wave.3") }.foregroundStyle(HandyColor.textSecondary)
             HStack { Text(L("L")).font(HandyFont.caption); Slider(value: $tone.pan, in: -1...1).tint(HandyColor.accent); Text(L("R")).font(HandyFont.caption) }.foregroundStyle(HandyColor.textSecondary)
@@ -164,8 +163,8 @@ struct AudioLabView: View {
                 Button { play(pan: 0) } label: { Label(L("Both"), systemImage: "circle.grid.2x1").frame(maxWidth: .infinity) }.secondaryButton()
                 Button { play(pan: 1) } label: { Label(L("Right"), systemImage: "r.circle").frame(maxWidth: .infinity) }.secondaryButton()
             }
-            Button { tone.volume = 0.6; tone.wave = .sine; tone.pan = 0; tone.sweep(from: 40, to: 16000, seconds: 10) } label: { Label(L("Full sweep 40 Hz → 16 kHz (10 s)"), systemImage: "waveform.path").frame(maxWidth: .infinity) }.secondaryButton()
-            Button { tone.volume = 0.5; tone.wave = .sine; tone.pan = 0; tone.sweep(from: 8000, to: 20000, seconds: 12) } label: { Label(L("How high can you hear? 8 → 20 kHz"), systemImage: "ear").frame(maxWidth: .infinity) }.secondaryButton()
+            Button { tone.volume = 0.6; tone.wave = .sine; tone.pan = 0; tone.sweep(from: 40, to: 16000, seconds: 10) } label: { Label(L("Full sweep 40 Hz → 16 kHz (10 s)"), systemImage: "waveform.path").lineLimit(1).minimumScaleFactor(0.75).frame(maxWidth: .infinity) }.secondaryButton()
+            Button { tone.volume = 0.5; tone.wave = .sine; tone.pan = 0; tone.sweep(from: 8000, to: 20000, seconds: 12) } label: { Label(L("How high can you hear? 8 → 20 kHz"), systemImage: "ear").lineLimit(1).minimumScaleFactor(0.75).frame(maxWidth: .infinity) }.secondaryButton()
             Button { tone.volume = 0.8; tone.wave = .sine; tone.pan = 0; tone.frequency = 45; tone.start() } label: { Label(L("Bass rattle check — 45 Hz"), systemImage: "speaker.wave.3.fill").frame(maxWidth: .infinity) }.secondaryButton()
             if tone.playing { Button { tone.stop() } label: { Label(L("Stop"), systemImage: "stop.fill").frame(maxWidth: .infinity) }.primaryButton() }
             Text(L("Left/Right confirms a swapped or dead channel; the sweep exposes buzzes and dropouts. The hearing sweep is a fun check, not a medical test.")).font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary)

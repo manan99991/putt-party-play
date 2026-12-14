@@ -31,8 +31,6 @@ struct AudioTagsView: View {
                 else if guess == nil { listening }
                 else { found }
             }
-            .padding(.horizontal, HandySpacing.gutter)
-            .padding(.vertical, HandySpacing.s12)
         }
         .fileImporter(isPresented: $showFiles, allowedContentTypes: [.audio]) { res in
             if case .success(let url) = res { load(url) }

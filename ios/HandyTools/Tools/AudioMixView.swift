@@ -57,8 +57,6 @@ struct AudioMixView: View {
                     if working { ToolProgressBar(value: progress, label: mode == .join ? "Joining…" : "Changing speed…") }
                 }
             }
-            .padding(.horizontal, HandySpacing.gutter)
-            .padding(.vertical, HandySpacing.s12)
         }
         .fileImporter(isPresented: $showFiles, allowedContentTypes: [.audio, .movie],
                       allowsMultipleSelection: true) { res in

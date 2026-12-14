@@ -34,8 +34,6 @@ struct AudioCompressView: View {
                 else if let url = resultURL { result(url) }
                 else { editor }
             }
-            .padding(.horizontal, HandySpacing.gutter)
-            .padding(.vertical, HandySpacing.s12)
         }
         .fileImporter(isPresented: $showFiles, allowedContentTypes: [.audio, .movie]) { res in
             if case .success(let url) = res { load(url) }
@@ -44,9 +42,16 @@ struct AudioCompressView: View {
         .handoff("audiocompress") { p in if let u = ToolHandoff.fileURL(p) { load(u) } }
     }
 
+    /// Before a recording is picked (kind D): the pick card, then a dimmed example of what comes out.
     private var pickCard: some View {
+        VStack(spacing: HandySpacing.s12) {
+            pickCardBody
+            AudioExampleCard(id: "audiocompress-example", name: "Interview.m4a · 18:40", rows: [(icon: "arrow.down.circle", title: "Size", value: "42 MB → 6 MB"), (icon: "envelope", title: "Fits in an email", value: ""), (icon: "ear", title: "Voice stays clear", value: "")])
+        }
+    }
+
+    private var pickCardBody: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "arrow.down.right.and.arrow.up.left.circle").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a recording, song or video — Tenzy shrinks its sound to the size you need."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {

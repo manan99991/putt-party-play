@@ -46,8 +46,6 @@ struct MeetingNotesView: View {
                     workspace
                 }
             }
-            .padding(.horizontal, HandySpacing.gutter)
-            .padding(.vertical, HandySpacing.s12)
         }
         .fileImporter(isPresented: $showFiles, allowedContentTypes: [.audio, .movie, .mpeg4Movie]) { res in
             if case .success(let url) = res { load(url) }
@@ -58,9 +56,16 @@ struct MeetingNotesView: View {
 
     // MARK: - Pick
 
+    /// Before a recording is picked (kind D): the pick card, then a dimmed example of what comes out.
     private var pickCard: some View {
+        VStack(spacing: HandySpacing.s12) {
+            pickCardBody
+            AudioExampleCard(id: "meetingnotes-example", name: "Team call · 32:10", rows: [(icon: "text.alignleft", title: "Summary in 4 lines", value: ""), (icon: "checklist", title: "To-dos", value: "5"), (icon: "envelope", title: "Follow-up email", value: "Ready")])
+        }
+    }
+
+    private var pickCardBody: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "waveform.badge.mic").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a recorded meeting, call or interview and Tenzy turns it into notes — on your phone."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Text(L("Works with M4A, MP3, WAV, AIFF, CAF and the audio from a video."))

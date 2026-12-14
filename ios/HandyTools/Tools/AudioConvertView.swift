@@ -48,8 +48,6 @@ struct AudioConvertView: View {
                     editor
                 }
             }
-            .padding(.horizontal, HandySpacing.gutter)
-            .padding(.vertical, HandySpacing.s12)
         }
         .fileImporter(isPresented: $showFiles, allowedContentTypes: [.audio, .movie], allowsMultipleSelection: true) { res in
             guard case .success(let urls) = res, !urls.isEmpty else { return }
@@ -62,9 +60,16 @@ struct AudioConvertView: View {
 
     // MARK: - Pick
 
+    /// Before a recording is picked (kind D): the pick card, then a dimmed example of what comes out.
     private var pickCard: some View {
+        VStack(spacing: HandySpacing.s12) {
+            pickCardBody
+            AudioExampleCard(id: "audioconvert-example", name: "Song.wav · 3:51", rows: [(icon: "arrow.left.arrow.right", title: "WAV → M4A", value: ""), (icon: "music.note", title: "For GarageBand or email", value: ""), (icon: "arrow.down.circle", title: "Size", value: "38 MB → 4 MB")])
+        }
+    }
+
+    private var pickCardBody: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "waveform.path").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose an audio file, then convert it to another format."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Text(L("Works with M4A, MP3, WAV, AIFF, CAF and the audio from a video. Pick several to convert them all at once."))

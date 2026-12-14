@@ -79008,5 +79008,215 @@
   "ja": "旅行の写真.zip",
   "pt": "Fotos da viagem.zip",
   "zh": "旅行照片.zip"
+ },
+ "Voice memo · 2:14": {
+  "de": "Sprachmemo · 2:14",
+  "es": "Nota de voz · 2:14",
+  "fr": "Mémo vocal · 2:14",
+  "hi": "वॉइस मेमो · 2:14",
+  "it": "Memo vocale · 2:14",
+  "ja": "ボイスメモ · 2:14",
+  "pt": "Memo de voz · 2:14",
+  "zh": "语音备忘录 · 2:14"
+ },
+ "Interview.m4a · 18:40": {
+  "de": "Interview.m4a · 18:40",
+  "es": "Entrevista.m4a · 18:40",
+  "fr": "Interview.m4a · 18:40",
+  "hi": "इंटरव्यू.m4a · 18:40",
+  "it": "Intervista.m4a · 18:40",
+  "ja": "インタビュー.m4a · 18:40",
+  "pt": "Entrevista.m4a · 18:40",
+  "zh": "采访.m4a · 18:40"
+ },
+ "Song.wav · 3:51": {
+  "de": "Song.wav · 3:51",
+  "es": "Canción.wav · 3:51",
+  "fr": "Chanson.wav · 3:51",
+  "hi": "गाना.wav · 3:51",
+  "it": "Canzone.wav · 3:51",
+  "ja": "曲.wav · 3:51",
+  "pt": "Música.wav · 3:51",
+  "zh": "歌曲.wav · 3:51"
+ },
+ "Voice memo · 6:02": {
+  "de": "Sprachmemo · 6:02",
+  "es": "Nota de voz · 6:02",
+  "fr": "Mémo vocal · 6:02",
+  "hi": "वॉइस मेमो · 6:02",
+  "it": "Memo vocale · 6:02",
+  "ja": "ボイスメモ · 6:02",
+  "pt": "Memo de voz · 6:02",
+  "zh": "语音备忘录 · 6:02"
+ },
+ "Team call · 32:10": {
+  "de": "Teamcall · 32:10",
+  "es": "Llamada del equipo · 32:10",
+  "fr": "Appel d'équipe · 32:10",
+  "hi": "टीम कॉल · 32:10",
+  "it": "Chiamata del team · 32:10",
+  "ja": "チーム通話 · 32:10",
+  "pt": "Chamada da equipa · 32:10",
+  "zh": "团队通话 · 32:10"
+ },
+ "Voice memo · 0:12": {
+  "de": "Sprachmemo · 0:12",
+  "es": "Nota de voz · 0:12",
+  "fr": "Mémo vocal · 0:12",
+  "hi": "वॉइस मेमो · 0:12",
+  "it": "Memo vocale · 0:12",
+  "ja": "ボイスメモ · 0:12",
+  "pt": "Memo de voz · 0:12",
+  "zh": "语音备忘录 · 0:12"
+ },
+ "Background noise": {
+  "de": "Hintergrundgeräusch",
+  "es": "Ruido de fondo",
+  "fr": "Bruit de fond",
+  "hi": "पीछे का शोर",
+  "it": "Rumore di fondo",
+  "ja": "背景ノイズ",
+  "pt": "Ruído de fundo",
+  "zh": "背景噪音"
+ },
+ "Cut": {
+  "de": "Entfernt",
+  "es": "Eliminado",
+  "fr": "Supprimé",
+  "hi": "हटाया",
+  "it": "Tolto",
+  "ja": "カット",
+  "pt": "Removido",
+  "zh": "已去除"
+ },
+ "Evened out": {
+  "de": "Ausgeglichen",
+  "es": "Igualado",
+  "fr": "Égalisé",
+  "hi": "बराबर किया",
+  "it": "Livellato",
+  "ja": "均一に",
+  "pt": "Equilibrado",
+  "zh": "已均衡"
+ },
+ "Hum and rumble": {
+  "de": "Brummen und Rumpeln",
+  "es": "Zumbido y retumbe",
+  "fr": "Bourdonnement et grondement",
+  "hi": "भनभनाहट और गड़गड़ाहट",
+  "it": "Ronzio e rombo",
+  "ja": "ハムノイズと低音の振動",
+  "pt": "Zumbido e ronco",
+  "zh": "嗡嗡声和低频噪音"
+ },
+ "Gone": {
+  "de": "Weg",
+  "es": "Eliminado",
+  "fr": "Disparu",
+  "hi": "गायब",
+  "it": "Sparito",
+  "ja": "除去",
+  "pt": "Removido",
+  "zh": "已消除"
+ },
+ "Fits in an email": {
+  "de": "Passt in eine E-Mail",
+  "es": "Cabe en un correo",
+  "fr": "Tient dans un e-mail",
+  "hi": "ईमेल में आ जाता है",
+  "it": "Sta in un'email",
+  "ja": "メールで送れるサイズ",
+  "pt": "Cabe num e-mail",
+  "zh": "可放进邮件"
+ },
+ "Voice stays clear": {
+  "de": "Stimme bleibt klar",
+  "es": "La voz sigue clara",
+  "fr": "La voix reste claire",
+  "hi": "आवाज़ साफ़ रहती है",
+  "it": "La voce resta chiara",
+  "ja": "声はクリアなまま",
+  "pt": "A voz continua nítida",
+  "zh": "人声依然清晰"
+ },
+ "WAV → M4A": {
+  "de": "WAV → M4A",
+  "es": "WAV → M4A",
+  "fr": "WAV → M4A",
+  "hi": "WAV → M4A",
+  "it": "WAV → M4A",
+  "ja": "WAV → M4A",
+  "pt": "WAV → M4A",
+  "zh": "WAV → M4A"
+ },
+ "For GarageBand or email": {
+  "de": "Für GarageBand oder E-Mail",
+  "es": "Para GarageBand o correo",
+  "fr": "Pour GarageBand ou l'e-mail",
+  "hi": "GarageBand या ईमेल के लिए",
+  "it": "Per GarageBand o email",
+  "ja": "GarageBandやメール用",
+  "pt": "Para GarageBand ou e-mail",
+  "zh": "用于 GarageBand 或邮件"
+ },
+ "Quiet ends trimmed": {
+  "de": "Leise Enden gekürzt",
+  "es": "Finales en silencio recortados",
+  "fr": "Débuts et fins silencieux coupés",
+  "hi": "शांत सिरे काटे",
+  "it": "Silenzi iniziali e finali tagliati",
+  "ja": "無音の前後をカット",
+  "pt": "Pontas silenciosas cortadas",
+  "zh": "已裁掉首尾静音"
+ },
+ "Long pauses cut": {
+  "de": "Lange Pausen entfernt",
+  "es": "Pausas largas eliminadas",
+  "fr": "Longues pauses coupées",
+  "hi": "लंबे ठहराव काटे",
+  "it": "Pause lunghe tagliate",
+  "ja": "長い間をカット",
+  "pt": "Pausas longas cortadas",
+  "zh": "已剪掉长停顿"
+ },
+ "Summary in 4 lines": {
+  "de": "Zusammenfassung in 4 Zeilen",
+  "es": "Resumen en 4 líneas",
+  "fr": "Résumé en 4 lignes",
+  "hi": "4 पंक्तियों में सारांश",
+  "it": "Riassunto in 4 righe",
+  "ja": "4行の要約",
+  "pt": "Resumo em 4 linhas",
+  "zh": "4 行摘要"
+ },
+ "Launch moves to March 3": {
+  "de": "Start verschiebt sich auf 3. März",
+  "es": "El lanzamiento pasa al 3 de marzo",
+  "fr": "Le lancement passe au 3 mars",
+  "hi": "लॉन्च 3 मार्च तक खिसका",
+  "it": "Il lancio slitta al 3 marzo",
+  "ja": "リリースは3月3日に変更",
+  "pt": "O lançamento passa para 3 de março",
+  "zh": "发布改到3月3日"
+ },
+ "Send Priya the new slides": {
+  "de": "Priya die neuen Folien schicken",
+  "es": "Enviar a Priya las nuevas diapositivas",
+  "fr": "Envoyer les nouvelles diapos à Priya",
+  "hi": "Priya को नई स्लाइड भेजें",
+  "it": "Mandare a Priya le nuove slide",
+  "ja": "Priyaに新しいスライドを送る",
+  "pt": "Enviar à Priya os novos diapositivos",
+  "zh": "把新幻灯片发给 Priya"
+ },
+ "Book the room for Friday": {
+  "de": "Den Raum für Freitag buchen",
+  "es": "Reservar la sala para el viernes",
+  "fr": "Réserver la salle pour vendredi",
+  "hi": "शुक्रवार के लिए कमरा बुक करें",
+  "it": "Prenotare la sala per venerdì",
+  "ja": "金曜の会議室を予約",
+  "pt": "Reservar a sala para sexta",
+  "zh": "预订周五的会议室"
  }
 }

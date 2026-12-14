@@ -56,11 +56,10 @@ struct LiveCaptionsView: View {
                 Button { say() } label: { Image(systemName: "speaker.wave.2.fill").frame(width: 36, height: 36) }.compactButton().disabled(reply.trimmingCharacters(in: .whitespaces).isEmpty).accessibilityLabel(L("Speak reply"))
             }
 
-            HStack(spacing: HandySpacing.s8) {
+            HandyFlow(spacing: HandySpacing.s8) {
                 Button { Copier.copy(speech.transcript) } label: { Label(L("Copy"), systemImage: "doc.on.doc") }.compactButton().disabled(speech.transcript.isEmpty)
                 ShareLink(item: speech.transcript) { Label(L("Save transcript"), systemImage: "square.and.arrow.up") }.compactButton().disabled(speech.transcript.isEmpty)
                 Button(role: .destructive) { speech.clear() } label: { Label(L("Clear"), systemImage: "trash") }.compactButton().disabled(speech.transcript.isEmpty)
-                Spacer()
             }
             if let e = speech.errorText { LimitNote(e) }
             Text(L(speech.onDevice ? "Recognised on your phone — nothing is uploaded. Works offline." : "This language isn't available on-device on this phone, so Apple's servers handle the audio."))

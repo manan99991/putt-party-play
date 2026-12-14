@@ -36,8 +36,6 @@ struct AudioCleanView: View {
                     editor
                 }
             }
-            .padding(.horizontal, HandySpacing.gutter)
-            .padding(.vertical, HandySpacing.s12)
         }
         .fileImporter(isPresented: $showFiles, allowedContentTypes: [.audio, .movie, .mpeg4Movie]) { res in
             if case .success(let url) = res { load(url) }
@@ -48,9 +46,16 @@ struct AudioCleanView: View {
 
     // MARK: - Pick
 
+    /// Before a recording is picked (kind D): the pick card, then a dimmed example of what comes out.
     private var pickCard: some View {
+        VStack(spacing: HandySpacing.s12) {
+            pickCardBody
+            AudioExampleCard(id: "audioclean-example", name: "Voice memo · 2:14", rows: [(icon: "wind", title: "Background noise", value: "Cut"), (icon: "speaker.wave.2", title: "Volume", value: "Evened out"), (icon: "waveform.path", title: "Hum and rumble", value: "Gone")])
+        }
+    }
+
+    private var pickCardBody: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "wand.and.stars").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Pick a recording or clip and Tenzy will cut the background noise, drop the rumble and hum, and bring the volume up to an even level."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Text(L("Best on a voice memo or a too-quiet clip. On-device tidy-up, not a studio denoiser."))

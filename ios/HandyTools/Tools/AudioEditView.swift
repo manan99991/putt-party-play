@@ -46,8 +46,6 @@ struct AudioEditView: View {
             VStack(spacing: HandySpacing.s16) {
                 if sourceURL == nil { pickCard } else { editor }
             }
-            .padding(.horizontal, HandySpacing.gutter)
-            .padding(.vertical, HandySpacing.s12)
         }
         .fileImporter(isPresented: $showFiles, allowedContentTypes: [.audio, .movie, .mpeg4Movie]) { res in
             if case .success(let url) = res { load(url) }
@@ -59,9 +57,16 @@ struct AudioEditView: View {
 
     // MARK: - Pick
 
+    /// Before a recording is picked (kind D): the pick card, then a dimmed example of what comes out.
     private var pickCard: some View {
+        VStack(spacing: HandySpacing.s12) {
+            pickCardBody
+            AudioExampleCard(id: "audioedit-example", name: "Voice memo · 6:02", rows: [(icon: "scissors", title: "Quiet ends trimmed", value: ""), (icon: "pause.circle", title: "Long pauses cut", value: "12"), (icon: "speaker.wave.2", title: "Volume", value: "Evened out")])
+        }
+    }
+
+    private var pickCardBody: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "waveform.badge.minus").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Pick a recording, song or video. Tenzy trims the quiet ends for you, finds the long pauses and evens out the volume."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Text(L("Any length. Stays on your phone."))

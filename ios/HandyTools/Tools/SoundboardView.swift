@@ -37,8 +37,6 @@ struct SoundboardView: View {
                     picker
                 }
             }
-            .padding(.horizontal, HandySpacing.gutter)
-            .padding(.vertical, HandySpacing.s12)
         }
         .fileImporter(isPresented: $showFiles, allowedContentTypes: [.audio, .movie, .mpeg4Movie]) { res in
             if case .success(let url) = res { load(url) }
@@ -48,9 +46,16 @@ struct SoundboardView: View {
 
     // MARK: - Pick
 
+    /// Before a clip is picked (kind D): the pick card, then a dimmed example of the voices.
     private var pickCard: some View {
+        VStack(spacing: HandySpacing.s12) {
+            pickCardBody
+            AudioExampleCard(id: "soundboard-example", name: "Voice memo · 0:12", rows: [(icon: "hare.fill", title: "Chipmunk", value: ""), (icon: "cpu", title: "Robot", value: ""), (icon: "tortoise.fill", title: "Giant", value: "")])
+        }
+    }
+
+    private var pickCardBody: some View {
         VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "theatermasks.fill").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
             Text(L("Choose a recording or a video, then tap a voice to transform it."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { showFiles = true } label: {
