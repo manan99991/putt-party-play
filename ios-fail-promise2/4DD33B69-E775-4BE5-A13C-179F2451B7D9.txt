@@ -1,0 +1,4 @@
+Query chain:
+ →Find: Target Application 'com.tenzy.toolkit'
+  ↪︎Find: Descendants matching type Other
+    ↪︎Find: Elements matching predicate '"day-finished" IN identifiers'
