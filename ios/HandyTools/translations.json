@@ -78618,5 +78618,45 @@
   "ja": "事務作業（休憩あり）",
   "pt": "Trabalho de escritório, com pausa",
   "zh": "办公，中间休息一下"
+ },
+ "Next run": {
+  "de": "Nächster Lauf",
+  "es": "Próxima vez",
+  "fr": "Prochain envoi",
+  "hi": "अगली बार",
+  "it": "Prossima volta",
+  "ja": "次回",
+  "pt": "Próxima vez",
+  "zh": "下次"
+ },
+ "Noise-cancelling headphones": {
+  "de": "Kopfhörer mit Geräuschunterdrückung",
+  "es": "Auriculares con cancelación de ruido",
+  "fr": "Casque à réduction de bruit",
+  "hi": "नॉइज़-कैंसलिंग हेडफ़ोन",
+  "it": "Cuffie con cancellazione del rumore",
+  "ja": "ノイズキャンセリングヘッドホン",
+  "pt": "Auscultadores com cancelamento de ruído",
+  "zh": "降噪耳机"
+ },
+ "Tell me below": {
+  "de": "Melden unter",
+  "es": "Avísame por debajo de",
+  "fr": "Prévenez-moi sous",
+  "hi": "इससे कम होने पर बताएँ",
+  "it": "Avvisami sotto",
+  "ja": "これより下がったら通知",
+  "pt": "Avisar abaixo de",
+  "zh": "低于此价时提醒"
+ },
+ "add one below": {
+  "de": "unten eine hinzufügen",
+  "es": "añade una abajo",
+  "fr": "ajoutez-en une ci-dessous",
+  "hi": "नीचे एक जोड़ें",
+  "it": "aggiungine una qui sotto",
+  "ja": "下から追加",
+  "pt": "adicione uma abaixo",
+  "zh": "在下方添加"
  }
 }

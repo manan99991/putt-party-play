@@ -90,7 +90,19 @@ struct PriceWatchView: View {
                 LimitNote("Background App Refresh is off, so pages are only checked while Tenzy is open. Turn it on in Settings → General → Background App Refresh.")
             }
             if pages.isEmpty && !adding {
-                EmptyState(icon: "bell.badge", line: "No pages watched yet", sub: "Add a product or a flight page and Tenzy tells you when the price drops.")
+                // Before the first page: what a watched page looks like (made up, marked as an example) — not a big empty void.
+                ExampleCard(id: "pricewatch-example") {
+                    HStack(spacing: 10) {
+                        Image(systemName: "headphones").font(.system(size: 22, weight: .semibold)).foregroundStyle(HandyColor.accent).frame(width: 30)
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(L("Noise-cancelling headphones")).font(HandyFont.bodyStrong).lineLimit(1).minimumScaleFactor(0.8)
+                            Text(L("Tell me below") + " $200").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1)
+                        }
+                        Spacer(minLength: 6)
+                        Text("$249").font(HandyFont.bodyStrong).monospacedDigit()
+                    }
+                    Label(L("No pages watched yet") + " — " + L("add one below"), systemImage: "bell.badge").font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).lineLimit(1).minimumScaleFactor(0.8)
+                }
             }
             ForEach(pages) { p in row(p) }
             if adding { addCard } else if pages.count < PageWatcher.limit {

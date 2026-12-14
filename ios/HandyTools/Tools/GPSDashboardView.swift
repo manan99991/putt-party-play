@@ -93,7 +93,7 @@ struct GPSDashboardView: View {
                     HStack(spacing: HandySpacing.s8) {
                         Button { askAuto() } label: {
                             Label(L("Turn on"), systemImage: "checkmark").frame(maxWidth: .infinity)
-                        }.primaryButton().accessibilityIdentifier("gps-autopark-offer-on")
+                        }.secondaryButton().accessibilityIdentifier("gps-autopark-offer-on")
                         Button { offerAuto = false; autoOfferDeclined = true } label: { Text(L("Not now")) }.compactButton()
                     }
                 }

@@ -320,11 +320,11 @@ struct FindPhoneView: View {
 
     private var settingsCard: some View {
         VStack(alignment: .leading, spacing: HandySpacing.s12) {
-            Toggle(isOn: $find.claps) { Label(L("Clap 3 times"), systemImage: "hands.clap.fill").font(HandyFont.bodyStrong) }
-            Toggle(isOn: $find.whistle) { Label(L("Whistle"), systemImage: "music.note").font(HandyFont.bodyStrong) }
+            Toggle(isOn: $find.claps) { Label(L("Clap 3 times"), systemImage: "hands.clap.fill").font(HandyFont.bodyStrong).lineLimit(1).minimumScaleFactor(0.75) }
+            Toggle(isOn: $find.whistle) { Label(L("Whistle"), systemImage: "music.note").font(HandyFont.bodyStrong).lineLimit(1).minimumScaleFactor(0.75) }
             Divider()
-            Toggle(isOn: $find.guardPickup) { Label(L("Alarm if someone picks it up"), systemImage: "hand.raised.fill").font(HandyFont.bodyStrong) }
-            Toggle(isOn: $find.guardUnplug) { Label(L("Alarm if someone unplugs it"), systemImage: "powerplug.fill").font(HandyFont.bodyStrong) }
+            Toggle(isOn: $find.guardPickup) { Label(L("Alarm if someone picks it up"), systemImage: "hand.raised.fill").font(HandyFont.bodyStrong).lineLimit(1).minimumScaleFactor(0.75) }
+            Toggle(isOn: $find.guardUnplug) { Label(L("Alarm if someone unplugs it"), systemImage: "powerplug.fill").font(HandyFont.bodyStrong).lineLimit(1).minimumScaleFactor(0.75) }
             if find.guardPickup || find.guardUnplug {
                 Text(L("For a café, a library or charging at the airport. Only your Face ID or passcode stops the alarm."))
                     .font(HandyFont.caption).foregroundStyle(HandyColor.textSecondary).fixedSize(horizontal: false, vertical: true)

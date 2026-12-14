@@ -233,7 +233,7 @@ struct ContactsView: View {
             if let backupNote { Text(backupNote).font(HandyFont.micro).foregroundStyle(HandyColor.accent) }
             Button { runBackupNow() } label: {
                 HStack { if busy { BusySpinner() }; Label("\(L("Back up all")) \(report?.total ?? 0) \(L("contacts now"))", systemImage: "arrow.down.doc.fill") }.frame(maxWidth: .infinity)
-            }.primaryButton().disabled(busy).accessibilityIdentifier("backup-now")
+            }.mainButton((report?.duplicateGroups.count ?? 0) <= 1).disabled(busy).accessibilityIdentifier("backup-now")
             if autoBackup.lastBackupURL != nil {
                 // A cloud drive of your choice — Google Drive, Dropbox, OneDrive, iCloud Drive: Apple's own Save to
                 // Files lists every drive app on the phone; no sign-in or permission inside Tenzy.

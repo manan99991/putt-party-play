@@ -110,3 +110,21 @@ struct MicInBox: View {
         .accessibilityIdentifier(id ?? "box-mic")
     }
 }
+
+/// Kind G's On card line: when the set-once thing next runs ("Next run · Tomorrow 7:00 AM"), so the person can see it's set.
+struct NextRunLine: View {
+    let date: Date
+    var body: some View {
+        let cal = Calendar.current
+        let day = cal.isDateInToday(date) ? L("Today") : cal.isDateInTomorrow(date) ? L("Tomorrow") : date.formatted(.dateTime.weekday(.wide))
+        Label(L("Next run") + " · " + day + " " + date.formatted(date: .omitted, time: .shortened), systemImage: "clock")
+            .font(HandyFont.caption).foregroundStyle(HandyColor.accent).lineLimit(1).minimumScaleFactor(0.8)
+            .accessibilityIdentifier("next-run")
+    }
+    /// The next time the clock reads hour:minute (today if still ahead, else tomorrow).
+    static func next(hour: Int, minute: Int, from now: Date = Date()) -> Date {
+        let cal = Calendar.current
+        let today = cal.date(bySettingHour: hour, minute: minute, second: 0, of: now) ?? now
+        return today > now ? today : (cal.date(byAdding: .day, value: 1, to: today) ?? today)
+    }
+}

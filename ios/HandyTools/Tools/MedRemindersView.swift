@@ -31,8 +31,6 @@ struct MedRemindersView: View {
                 Text(L("A reminder tool, not medical advice — always follow your doctor's or pharmacist's instructions. Stays on this phone."))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
             }
-            .padding(.horizontal, HandySpacing.gutter)
-            .padding(.vertical, HandySpacing.s12)
         }
         .sheet(item: $editing) { m in
             MedEditor(med: m, isNew: !store.meds.contains { $0.id == m.id }) { saved in
@@ -57,8 +55,7 @@ struct MedRemindersView: View {
     }
 
     private var emptyCard: some View {
-        VStack(spacing: HandySpacing.s16) {
-            Image(systemName: "pills.fill").font(.system(size: 44)).foregroundStyle(HandyColor.accent)
+        VStack(spacing: HandySpacing.s12) {
             Text(L("Add your first medicine — name, dose and when. Tenzy reminds you, and you tap Taken right from the alert."))
                 .font(HandyFont.body).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             Button { editing = Med() } label: {

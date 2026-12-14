@@ -27,10 +27,11 @@ struct DailyBriefView: View {
                 "Tap it for this page, with the weather and what to wear. Tap Test run any time to see it now.",
             ])
             VStack(alignment: .leading, spacing: HandySpacing.s8) {
-                Toggle(isOn: $on) { Label(L("Send me a daily brief"), systemImage: "sun.horizon.fill").font(HandyFont.bodyStrong) }.tint(HandyColor.accent)
+                Toggle(isOn: $on) { Label(L("Send me a daily brief"), systemImage: "sun.horizon.fill").font(HandyFont.bodyStrong).lineLimit(1).minimumScaleFactor(0.8) }.tint(HandyColor.accent)
                     .accessibilityIdentifier("brief-on")
                 if on {
                     DatePicker(L("Every morning at"), selection: time, displayedComponents: .hourAndMinute)
+                    NextRunLine(date: NextRunLine.next(hour: hour, minute: minute))
                     NotificationsOffCard(isOff: $notifOff)
                     Button { Task { await DailyBrief.testRun(); note = "Test sent — check your notifications. That's what each morning looks like." } } label: {
                         Label(L("Test run"), systemImage: "checkmark.seal").frame(maxWidth: .infinity)
@@ -54,7 +55,7 @@ struct DailyBriefView: View {
             if weather.snapshot != nil || weather.loading {
                 WeatherWearCard(weather: weather, unwell: false, goingOut: true)
             } else {
-                Button { weather.load(using: places) } label: { Label(L("Show today's weather and what to wear"), systemImage: "cloud.sun") }.compactButton()
+                Button { weather.load(using: places) } label: { Label(L("Show today's weather and what to wear"), systemImage: "cloud.sun").lineLimit(1).minimumScaleFactor(0.75) }.compactButton()
             }
 
             VStack(alignment: .leading, spacing: 6) {

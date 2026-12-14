@@ -52,8 +52,6 @@ struct DayDiaryView: View {
                 Text(L("Saving a day never needs your PIN. Looking back does. Your diary is encrypted on this phone and never uploaded."))
                     .font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary).multilineTextAlignment(.center)
             }
-            .padding(.horizontal, HandySpacing.gutter)
-            .padding(.vertical, HandySpacing.s12)
         }
         .onAppear {
             today = DiaryStore.shared.day(DayDiary.key(DayDiary.diaryDay()))
@@ -145,6 +143,8 @@ struct DayDiaryView: View {
             if remind {
                 NotificationsOffCard(isOff: $notifOff)
                 DatePicker(L("At"), selection: $remindAt, displayedComponents: .hourAndMinute)
+                let c = Calendar.current.dateComponents([.hour, .minute], from: remindAt)
+                NextRunLine(date: NextRunLine.next(hour: c.hour ?? 21, minute: c.minute ?? 0))
                 Text(L("You can answer Good or Bad right from the notification.")).font(HandyFont.micro).foregroundStyle(HandyColor.textSecondary)
             }
         }
