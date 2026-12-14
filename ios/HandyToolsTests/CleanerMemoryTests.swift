@@ -135,6 +135,12 @@ final class CleanerMemoryTests: XCTestCase {
     /// ran off the main actor, XCTest's async bridge never let the main actor run: nothing could be delivered. On the
     /// phone Cleaner calls it from the screen, where the main actor is free (Manan: Cleaner then Scan is fine). The test
     /// now runs on the main actor, like the screen, and awaits without blocking it.
+    ///
+    /// Run 49351306648: on the main actor too, 0 of 30 again — that theory was wrong as well. What the scan does that
+    /// steps 1–3 don't: four face detections at once, each blocking one of Swift's shared worker threads (Vision may need
+    /// those same threads to finish). PeopleScan now runs Vision on its own queue. Step 4 checks that scan; step 5, last
+    /// (it may leave threads stuck), runs the old way — four detections at once inside Swift tasks — with a 60 s limit
+    /// and prints the machine's core count, to show whether that was the mechanism.
     @MainActor
     func testPeopleCheckOverBigPhotosStaysSmall() async throws {
         executionTimeAllowance = 600
@@ -198,6 +204,25 @@ final class CleanerMemoryTests: XCTestCase {
         let grew = Int64(peak) - Int64(before)
         answers.lock.lock(); let n = answers.n; answers.lock.unlock()
         Self.diag("people: finished=\(finished) before=\(before >> 20)MB peak=\(peak >> 20)MB grew=\(grew >> 20)MB answers=\(n)/\(list.count) \(Int(Date().timeIntervalSince(began)))s")
+        // 5. The old way: four face detections at once inside Swift tasks (shared worker threads), 60 s limit.
+        if let cg = pic.cg {
+            Self.diag("step5 cores=\(ProcessInfo.processInfo.activeProcessorCount)")
+            final class Done: @unchecked Sendable { let lock = NSLock(); var n = 0 }
+            let done5 = Done()
+            let t5 = Date()
+            final class Pic5: @unchecked Sendable { let cg: CGImage; init(_ cg: CGImage) { self.cg = cg } }
+            let p5 = Pic5(cg)
+            for _ in 0..<4 {
+                Task.detached { _ = PeopleScan.faces(in: p5.cg); done5.lock.lock(); done5.n += 1; done5.lock.unlock() }
+            }
+            var n5 = 0
+            while Date().timeIntervalSince(t5) < 60 {
+                try? await Task.sleep(for: .milliseconds(500))
+                done5.lock.lock(); n5 = done5.n; done5.lock.unlock()
+                if n5 == 4 { break }
+            }
+            Self.diag("step5 four detections in Swift tasks: \(n5)/4 done in \(Int(Date().timeIntervalSince(t5) * 1000))ms")
+        }
         XCTAssertTrue(finished, "the people check didn't finish in 4 minutes (\(n) of \(list.count) answered)")
         XCTAssertEqual(n, list.count)
         XCTAssertLessThan(grew, 250 << 20, "the people check grew the app by \(grew >> 20) MB")

@@ -37,7 +37,19 @@ actor PeopleScan {
     /// the test running off the main actor, so the @MainActor answers were never delivered: CleanerMemoryTests.)
     nonisolated static func hasPeople(_ asset: PHAsset, timeout: Double = 15) async -> Bool {
         guard let cg = await smallPicture(asset, timeout: timeout) else { return false }
-        return faces(in: cg)
+        return await facesOffThePool(cg)
+    }
+
+    /// Face detection blocks its thread while Vision works. Four of those at once on Swift's shared worker threads is
+    /// the one thing the people scan did that the single calls in CleanerMemoryTests didn't (those ran on plain threads
+    /// and took 0.8–3.3 s). So Vision runs here on its own queue, one picture at a time, and the worker thread only waits.
+    private static let visionQueue = DispatchQueue(label: "tenzy.peoplescan.vision", qos: .utility)
+    nonisolated static func facesOffThePool(_ cg: CGImage) async -> Bool {
+        final class Pic: @unchecked Sendable { let cg: CGImage; init(_ cg: CGImage) { self.cg = cg } }
+        let pic = Pic(cg)
+        return await withCheckedContinuation { (cont: CheckedContinuation<Bool, Never>) in
+            visionQueue.async { cont.resume(returning: faces(in: pic.cg)) }
+        }
     }
 
     nonisolated static func faces(in cg: CGImage) -> Bool {
