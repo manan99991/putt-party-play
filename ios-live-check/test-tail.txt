@@ -1,40 +1,40 @@
-    t =    13.36s     Wait for com.tenzy.toolkit to idle
-    t =    17.77s Find the "describe-field" TextField
-    t =    18.24s Type 'pdf' into "describe-field" TextField
-    t =    18.24s     Wait for com.tenzy.toolkit to idle
-    t =    18.26s     Find the "describe-field" TextField
-    t =    18.40s     Check for interrupting elements affecting "describe-field" TextField
-    t =    18.55s     Synthesize event
-    t =    18.83s     Wait for com.tenzy.toolkit to idle
-    t =    18.88s Terminate com.tenzy.toolkit:6279
-    t =    20.95s Tear Down
-Test Case '-[HandyToolsUITests.ToolSmokeTests testHomePagesAndSearchRender]' passed (21.067 seconds).
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' started.
-    t =     0.00s Start Test at 2026-12-14 05:59:53.384
-    t =     0.06s Set Up
-    t =     0.06s Open com.tenzy.toolkit
-    t =     0.06s     Launch com.tenzy.toolkit
-2026-12-14 05:59:53.457 xcodebuild[30706:83371] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-14 05:59:53.457 xcodebuild[30706:83371] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     1.24s         Setting up automation session
-    t =     7.48s         Wait for com.tenzy.toolkit to idle
-    t =    11.07s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    11.07s Get number of matches for: Descendants matching type Any
-    t =    11.57s Terminate com.tenzy.toolkit:6880
-    t =    12.64s Open com.tenzy.toolkit
-    t =    12.65s     Launch com.tenzy.toolkit
-2026-12-14 06:00:06.039 xcodebuild[30706:83371] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-14 06:00:06.040 xcodebuild[30706:83371] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =    13.62s         Setting up automation session
-    t =    20.50s         Wait for com.tenzy.toolkit to idle
-    t =    24.80s Wait for com.tenzy.toolkit to become Running Foreground
-    t =    24.80s Get number of matches for: Descendants matching type Any
-    t =    25.62s Terminate com.tenzy.toolkit:7235
-    t =    26.63s Tear Down
-Test Case '-[HandyToolsUITests.ToolSmokeTests testPaywallAndSettingsRender]' passed (26.717 seconds).
-Test Suite 'ToolSmokeTests' passed at 2026-12-14 06:00:20.105.
-	 Executed 11 tests, with 0 failures (0 unexpected) in 1664.327 (1664.353) seconds
-Test Suite 'HandyToolsUITests.xctest' passed at 2026-12-14 06:00:20.111.
-	 Executed 11 tests, with 0 failures (0 unexpected) in 1664.327 (1664.359) seconds
-Test Suite 'Selected tests' passed at 2026-12-14 06:00:20.111.
-	 Executed 11 tests, with 0 failures (0 unexpected) in 1664.327 (1664.360) seconds
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainMedia.swift:606:20: warning: 'exportAsynchronously(completionHandler:)' was deprecated in iOS 18.0 [#DeprecatedDeclaration]
+604 |         export.outputFileType = .m4a
+605 |         await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
+606 |             export.exportAsynchronously { cont.resume() }
+    |                    `- warning: 'exportAsynchronously(completionHandler:)' was deprecated in iOS 18.0 [#DeprecatedDeclaration]
+607 |         }
+608 |         return export.status == .completed ? out : url
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainMedia.swift:608:23: warning: 'status' was deprecated in iOS 18.0: Use states(updateInterval:) instead [#DeprecatedDeclaration]
+606 |             export.exportAsynchronously { cont.resume() }
+607 |         }
+608 |         return export.status == .completed ? out : url
+    |                       `- warning: 'status' was deprecated in iOS 18.0: Use states(updateInterval:) instead [#DeprecatedDeclaration]
+609 |     }
+610 | 
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainRunner.swift:572:62: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+ 570 |         var value = input
+ 571 |         for step in chain.steps {
+ 572 |             switch await $startBytes.withValue(bytes(input)) { await apply(step, to: value, dryRun: dryRun) } {
+     |                                                              `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+ 573 |             case .success(let next): value = next
+ 574 |             case .failure(let f): return .failure(f)
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainRunner.swift:597:62: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+ 595 |             let isLast = i == chain.steps.count - 1
+ 596 |             if isLast { lastIn = value }
+ 597 |             switch await $startBytes.withValue(bytes(input)) { await apply(step, to: value) } {
+     |                                                              `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+ 598 |             case .success(let next): value = next; best = next
+ 599 |             case .failure(.nothingFound) where !isLast && step.block.takes == step.block.gives:
+
+/Users/runner/work/putt-party-play/putt-party-play/ios/HandyTools/Engines/ChainRunner.swift:593:13: warning: variable 'lastIn' was written to, but never read
+ 591 |         var value = input
+ 592 |         var best: ChainPayload? = nil   // the furthest useful result past the raw input
+ 593 |         var lastIn: ChainPayload? = nil
+     |             `- warning: variable 'lastIn' was written to, but never read
+ 594 |         for (i, step) in chain.steps.enumerated() {
+ 595 |             let isLast = i == chain.steps.count - 1
+
