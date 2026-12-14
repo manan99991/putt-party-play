@@ -14,6 +14,12 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import kotlin.math.PI
 import kotlin.math.sin
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 /**
  * CI screenshots of the audio tools with a recording loaded (debug builds only): a made-up voice memo — quiet start,
@@ -63,5 +69,73 @@ object AudioDemo {
             "audiomix" -> AudioMixScreen(); "soundboard" -> SoundboardScreen(); "audiocompress" -> AudioCompressScreen()
             "audioconvert" -> AudioConvertScreen()
         }
+    }
+}
+
+/**
+ * Debug-only self-test the CI screenshot shows: every audio engine run for real on the sample on the emulator — each
+ * result read back (its length and that it isn't silent). A ✗ in the screenshot is a broken engine, not a layout issue.
+ */
+@Composable
+fun AudioSelfTest() {
+    val ctx = LocalContext.current
+    val lines = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateListOf<String>() }
+    LaunchedEffect(Unit) {
+        withContext(Dispatchers.Default) {
+            val src = AudioDemo.sample(ctx).first
+            val inDur = AudioCore.info(ctx, src)?.durationSec ?: 0.0
+            fun check(name: String, f: File, want: Double, tol: Double = 0.6) {
+                val i = AudioCore.info(ctx, Uri.fromFile(f))
+                var peak = 0f
+                AudioCore.decode(ctx, AudioCore.Piece(Uri.fromFile(f)), onFormat = { _, _ -> }) { x, n, _ -> for (k in 0 until n) peak = maxOf(peak, kotlin.math.abs(x[k])); true }
+                val d = i?.durationSec ?: 0.0
+                val ok = i != null && kotlin.math.abs(d - want) <= tol && peak > 0.005f
+                lines += (if (ok) "✓ " else "✗ ") + name + " · " + AudioMath.clock(d) + " (want " + AudioMath.clock(want) + ") · " + AudioMath.size(f.length()) + " · peak " + "%.2f".format(peak)
+            }
+            fun step(name: String, block: () -> Unit) {
+                try { block() } catch (e: Throwable) { lines += "✗ $name · " + ((e as? AudioCore.Failure)?.userMessage ?: e.javaClass.simpleName + " " + e.message) }
+            }
+            lines += "Sample " + AudioMath.clock(inDur)
+            for (fmt in AudioMath.Format.values()) step("Convert ${fmt.ext}") {
+                if (fmt == AudioMath.Format.OGG && !AudioCore.canOpus) { lines += "– OGG not on this phone"; return@step }
+                val o = AudioCore.outFile(ctx, "selftest", fmt.ext); AudioCore.render(ctx, listOf(AudioCore.Piece(src)), o, fmt); check("Convert ${fmt.ext}", o, inDur)
+            }
+            step("Compress smallest") {
+                val l = AudioMath.Level.SMALLEST; val o = AudioCore.outFile(ctx, "selftest", "m4a")
+                AudioCore.render(ctx, listOf(AudioCore.Piece(src)), o, AudioMath.Format.M4A, bitRate = l.bitRate, channels = l.channels, rate = l.sampleRate); check("Compress smallest", o, inDur)
+            }
+            val a = AudioCore.analyze(ctx, src)
+            lines += if (a == null) "✗ Analyze" else "✓ Analyze · pauses ${a.pauses(0.0, a.duration).size} · span " + AudioMath.clock(a.soundSpan().first) + "–" + AudioMath.clock(a.soundSpan().second)
+            if (a != null) step("Trim & Fade") {
+                val (s, e) = a.soundSpan(); val keep = AudioMath.keepRanges(s, e, a.pauses(s, e)); val lens = keep.map { it.endInclusive - it.start }
+                val o = AudioCore.outFile(ctx, "selftest", "m4a")
+                AudioCore.render(ctx, keep.map { AudioCore.Piece(src, it.start, it.endInclusive) }, o, AudioMath.Format.M4A, shaper = EditShaper(lens.sum(), 0.4, 1.2, a.boost(s, e), lens, 0.012))
+                check("Trim & Fade (${keep.size} parts)", o, lens.sum())
+            }
+            step("Ringtone") {
+                val o = AudioCore.outFile(ctx, "selftest", "m4a")
+                AudioCore.render(ctx, listOf(AudioCore.Piece(src, 2.0, 12.0)), o, AudioMath.Format.M4A, shaper = EditShaper(10.0, 0.6, 2.0)); check("Ringtone 10 s", o, 10.0)
+            }
+            step("Cleanup") {
+                val p = cleanPlan(ctx, src) { }!!; val o = AudioCore.outFile(ctx, "selftest", "m4a")
+                AudioCore.render(ctx, listOf(AudioCore.Piece(src)), o, AudioMath.Format.M4A, shaper = CleanShaper(p, true, true, true, 0.6)); check("Cleanup", o, inDur)
+            }
+            step("Speed 1.5x") { val o = AudioCore.outFile(ctx, "selftest", "m4a"); AudioCore.render(ctx, listOf(AudioCore.Piece(src)), o, AudioMath.Format.M4A, shaper = SpeedShaper(1.5f)); check("Speed 1.5x", o, inDur / 1.5, 1.0) }
+            step("Join") { val o = AudioCore.outFile(ctx, "selftest", "m4a"); AudioCore.render(ctx, listOf(AudioCore.Piece(src), AudioCore.Piece(src)), o, AudioMath.Format.M4A, gapSec = 1.0); check("Join 2 + 1 s", o, inDur * 2 + 1, 1.0) }
+            step("Voice robot") { val o = AudioCore.outFile(ctx, "selftest", "m4a"); VoiceRender.render(ctx, src, "robot", o, { false }) { }; check("Voice robot", o, inDur, 1.0) }
+            step("Tags") {
+                val m4a = AudioCore.outFile(ctx, "selftest", "m4a"); AudioCore.render(ctx, listOf(AudioCore.Piece(src)), m4a, AudioMath.Format.M4A)
+                val tagged = AudioTagWriter.retagMp4(m4a.readBytes(), AudioTagWriter.Tags("Self test", "Tenzy", "Tests"))
+                val o = AudioCore.outFile(ctx, "selftest-tagged", "m4a"); tagged?.let { o.writeBytes(it) }
+                val mmr = android.media.MediaMetadataRetriever(); mmr.setDataSource(o.absolutePath)
+                val title = mmr.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_TITLE); mmr.release()
+                lines += (if (title == "Self test") "✓ " else "✗ ") + "Tags read back: $title"
+                check("Tagged file plays", o, inDur)
+            }
+            lines += "Done"
+        }
+    }
+    androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Color(0xFF070620)).statusBarsPadding().padding(16.dp)) {
+        lines.forEach { androidx.compose.material3.Text(it, color = androidx.compose.ui.graphics.Color.White, fontSize = 13.sp) }
     }
 }

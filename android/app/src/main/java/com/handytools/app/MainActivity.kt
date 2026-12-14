@@ -285,6 +285,7 @@ class MainActivity : ComponentActivity() {
                     composable("meetingnotes") { com.handytools.app.tools.audio.MeetingNotesScreen() }
                     // CI screenshots of the audio tools with a recording picked (debug builds only).
                     if (com.handytools.app.BuildConfig.DEBUG) com.handytools.app.tools.audio.AudioDemo.tools.forEach { tl -> composable("demo_$tl") { com.handytools.app.tools.audio.AudioDemo.Screen(tl) } }
+                    if (com.handytools.app.BuildConfig.DEBUG) composable("demo_selftest") { com.handytools.app.tools.audio.AudioSelfTest() }
                     composable("audiostudio") { com.handytools.app.tools.audio.AudioHubScreen("audiostudio") { openTool(it) } }
                     composable("speechnotes") { com.handytools.app.tools.audio.AudioHubScreen("speechnotes") { openTool(it) } }
                     composable("timer") { TimersScreen() }

@@ -257,10 +257,11 @@ jobs:
             for mode in light dark; do
               if [ $mode = dark ]; then adb shell cmd uimode night yes; else adb shell cmd uimode night no; fi
               sleep 2
-              for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert; do
+              for r in home settings privacy onboarding invoice fileviewer docs media cleanup converter instruments safety share network codes scrubber voice translate memory sorted receipts flashlight audioconvert audiocompress ringtone audioedit audiomix audioclean audiotags soundboard meetingnotes audiostudio speechnotes demo_audioedit demo_ringtone demo_audioclean demo_audiomix demo_soundboard demo_audiocompress demo_audioconvert demo_selftest; do
                 adb shell am force-stop com.tenzy.toolkit || true
                 adb shell am start -W -n com.tenzy.toolkit/com.handytools.app.MainActivity --es route $r || true
                 sleep 6
+                [ "$r" = demo_selftest ] && sleep 40   # the audio self-test really encodes every format on the emulator
                 adb exec-out screencap -p > shots/android-$mode-$r.png || true
               done
             done
