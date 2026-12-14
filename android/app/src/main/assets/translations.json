@@ -49468,5 +49468,1095 @@
   "ja": "レシート、保証の情報、不具合 — 店やメーカーに送る準備ができました。",
   "pt": "Recibo, dados da garantia e o problema — pronto para enviar à loja ou ao fabricante.",
   "zh": "收据、保修信息和问题说明——可直接发给商家或厂家。"
+ },
+ "km/h": {
+  "de": "km/h",
+  "es": "km/h",
+  "fr": "km/h",
+  "hi": "km/h",
+  "it": "km/h",
+  "ja": "km/h",
+  "pt": "km/h",
+  "zh": "公里/时"
+ },
+ "mph": {
+  "de": "mph",
+  "es": "mph",
+  "fr": "mph",
+  "hi": "mph",
+  "it": "mph",
+  "ja": "mph",
+  "pt": "mph",
+  "zh": "英里/时"
+ },
+ "2 hours": {
+  "de": "2 Stunden",
+  "es": "2 horas",
+  "fr": "2 heures",
+  "hi": "2 घंटे",
+  "it": "2 ore",
+  "ja": "2時間",
+  "pt": "2 horas",
+  "zh": "2 小时"
+ },
+ "Drop a pin where you parked, then get walking directions back to it.": {
+  "de": "Setz eine Markierung, wo du geparkt hast, und lass dich zu Fuß zurückführen.",
+  "es": "Marca dónde aparcaste y obtén indicaciones a pie para volver.",
+  "fr": "Placez un repère là où vous êtes garé, puis obtenez l'itinéraire à pied pour y revenir.",
+  "hi": "जहाँ पार्क किया वहाँ पिन लगाएँ, फिर वापस पैदल रास्ता पाएँ।",
+  "it": "Metti un segnaposto dove hai parcheggiato, poi ottieni le indicazioni a piedi per tornarci.",
+  "ja": "駐車した場所にピンを置き、徒歩で戻る道順を表示します。",
+  "pt": "Marque onde estacionou e receba o caminho a pé de volta.",
+  "zh": "在停车处放一个标记，然后获取步行返回路线。"
+ },
+ "My location": {
+  "de": "Mein Standort",
+  "es": "Mi ubicación",
+  "fr": "Ma position",
+  "hi": "मेरी जगह",
+  "it": "La mia posizione",
+  "ja": "現在地",
+  "pt": "Minha localização",
+  "zh": "我的位置"
+ },
+ "Your exact coordinates — copy them or text them to someone meeting you.": {
+  "de": "Deine genauen Koordinaten – kopiere sie oder schick sie jemandem, der dich treffen will.",
+  "es": "Tus coordenadas exactas: cópialas o envíalas a quien vaya a encontrarse contigo.",
+  "fr": "Vos coordonnées exactes — copiez-les ou envoyez-les à quelqu'un qui vous rejoint.",
+  "hi": "आपके सटीक निर्देशांक — कॉपी करें या मिलने आ रहे किसी को भेजें।",
+  "it": "Le tue coordinate esatte: copiale o mandale a chi ti deve raggiungere.",
+  "ja": "正確な座標です。コピーしたり、待ち合わせ相手に送ったりできます。",
+  "pt": "Suas coordenadas exatas — copie ou mande para quem vai te encontrar.",
+  "zh": "你的精确坐标——可复制或发给要来见你的人。"
+ },
+ "Driving dashboard": {
+  "de": "Fahr-Dashboard",
+  "es": "Panel de conducción",
+  "fr": "Tableau de bord de conduite",
+  "hi": "ड्राइविंग डैशबोर्ड",
+  "it": "Cruscotto di guida",
+  "ja": "ドライブダッシュボード",
+  "pt": "Painel de direção",
+  "zh": "驾驶仪表盘"
+ },
+ "Live speed, heading, altitude and a trip computer. Tap HUD to reflect speed in your windshield at night.": {
+  "de": "Live-Tempo, Richtung, Höhe und Bordcomputer. Tippe auf HUD, um das Tempo nachts in der Windschutzscheibe zu spiegeln.",
+  "es": "Velocidad, rumbo, altitud y ordenador de viaje en vivo. Toca HUD para reflejar la velocidad en el parabrisas de noche.",
+  "fr": "Vitesse, cap, altitude et ordinateur de bord en direct. Touchez HUD pour refléter la vitesse dans le pare-brise la nuit.",
+  "hi": "लाइव रफ़्तार, दिशा, ऊँचाई और ट्रिप कंप्यूटर। रात में विंडशील्ड पर रफ़्तार दिखाने के लिए HUD टैप करें।",
+  "it": "Velocità, direzione, altitudine e computer di bordo in tempo reale. Tocca HUD per riflettere la velocità sul parabrezza di notte.",
+  "ja": "速度、方角、高度、トリップメーターをリアルタイム表示。夜はHUDでフロントガラスに速度を映せます。",
+  "pt": "Velocidade, direção, altitude e computador de bordo ao vivo. Toque em HUD para refletir a velocidade no para-brisa à noite.",
+  "zh": "实时速度、方向、海拔和行车电脑。夜间点按 HUD 可将速度投射到挡风玻璃上。"
+ },
+ "HUD": {
+  "de": "HUD",
+  "es": "HUD",
+  "fr": "HUD",
+  "hi": "HUD",
+  "it": "HUD",
+  "ja": "HUD",
+  "pt": "HUD",
+  "zh": "抬头显示"
+ },
+ "Speed warning": {
+  "de": "Tempowarnung",
+  "es": "Aviso de velocidad",
+  "fr": "Alerte de vitesse",
+  "hi": "स्पीड चेतावनी",
+  "it": "Avviso velocità",
+  "ja": "速度警告",
+  "pt": "Aviso de velocidade",
+  "zh": "超速提醒"
+ },
+ "Chimes once when you go over, and the number turns red. Works while this screen or the HUD is open.": {
+  "de": "Ertönt einmal beim Überschreiten, und die Zahl wird rot. Funktioniert, solange diese Seite oder das HUD offen ist.",
+  "es": "Suena una vez al pasarte y el número se pone rojo. Funciona con esta pantalla o el HUD abiertos.",
+  "fr": "Sonne une fois quand vous dépassez et le chiffre devient rouge. Fonctionne tant que cet écran ou l'affichage tête haute est ouvert.",
+  "hi": "सीमा पार करने पर एक बार बजता है और अंक लाल हो जाता है। यह स्क्रीन या HUD खुला रहने पर काम करता है।",
+  "it": "Suona una volta quando superi il limite e il numero diventa rosso. Funziona con questa schermata o l'HUD aperti.",
+  "ja": "超えると1回鳴り、数字が赤くなります。この画面かHUDを開いている間に動作します。",
+  "pt": "Toca uma vez quando você passa e o número fica vermelho. Funciona com esta tela ou o HUD abertos.",
+  "zh": "超速时响一次，数字变红。在此页面或 HUD 打开时有效。"
+ },
+ "Test run — hear the chime": {
+  "de": "Probelauf – Ton anhören",
+  "es": "Prueba: oír el aviso",
+  "fr": "Essai — écouter le son",
+  "hi": "टेस्ट रन — आवाज़ सुनें",
+  "it": "Prova: ascolta il suono",
+  "ja": "テスト実行 — 音を聞く",
+  "pt": "Teste — ouvir o aviso",
+  "zh": "测试——听提示音"
+ },
+ "Altitude": {
+  "de": "Höhe",
+  "es": "Altitud",
+  "fr": "Altitude",
+  "hi": "ऊँचाई",
+  "it": "Altitudine",
+  "ja": "高度",
+  "pt": "Altitude",
+  "zh": "海拔"
+ },
+ "GPS ±": {
+  "de": "GPS ±",
+  "es": "GPS ±",
+  "fr": "GPS ±",
+  "hi": "GPS ±",
+  "it": "GPS ±",
+  "ja": "GPS ±",
+  "pt": "GPS ±",
+  "zh": "GPS ±"
+ },
+ "Resume": {
+  "de": "Fortsetzen",
+  "es": "Reanudar",
+  "fr": "Reprendre",
+  "hi": "फिर से शुरू करें",
+  "it": "Riprendi",
+  "ja": "再開",
+  "pt": "Retomar",
+  "zh": "继续"
+ },
+ "Your car": {
+  "de": "Dein Auto",
+  "es": "Tu coche",
+  "fr": "Votre voiture",
+  "hi": "आपकी कार",
+  "it": "La tua auto",
+  "ja": "あなたの車",
+  "pt": "Seu carro",
+  "zh": "你的车"
+ },
+ "Parking meter": {
+  "de": "Parkuhr",
+  "es": "Parquímetro",
+  "fr": "Parcmètre",
+  "hi": "पार्किंग मीटर",
+  "it": "Parchimetro",
+  "ja": "パーキングメーター",
+  "pt": "Parquímetro",
+  "zh": "停车计时"
+ },
+ "Cancel the reminder": {
+  "de": "Erinnerung abbrechen",
+  "es": "Cancelar el aviso",
+  "fr": "Annuler le rappel",
+  "hi": "रिमाइंडर रद्द करें",
+  "it": "Annulla il promemoria",
+  "ja": "リマインダーを取り消す",
+  "pt": "Cancelar o lembrete",
+  "zh": "取消提醒"
+ },
+ "Paid parking? Tell Tenzy when it runs out and get a heads-up in time to walk back.": {
+  "de": "Parkuhr? Sag Tenzy, wann sie abläuft, und du bekommst rechtzeitig Bescheid zum Zurückgehen.",
+  "es": "¿Parquímetro? Dile a Tenzy cuándo vence y te avisará a tiempo para volver.",
+  "fr": "Parking payant ? Dites à Tenzy quand il expire et soyez prévenu à temps pour revenir.",
+  "hi": "पेड पार्किंग? Tenzy को बताएँ कब खत्म होगी, और वापस जाने के लिए समय पर सूचना पाएँ।",
+  "it": "Parcheggio a pagamento? Di' a Tenzy quando scade e ricevi un avviso in tempo per tornare.",
+  "ja": "有料駐車？終了時刻をTenzyに伝えれば、戻るのに間に合うよう知らせます。",
+  "pt": "Estacionamento pago? Diga à Tenzy quando acaba e receba um aviso a tempo de voltar.",
+  "zh": "付费停车？告诉 Tenzy 到期时间，及时提醒你走回去。"
+ },
+ "Remind me": {
+  "de": "Erinnere mich",
+  "es": "Recuérdame",
+  "fr": "Me rappeler",
+  "hi": "याद दिलाएँ",
+  "it": "Ricordamelo",
+  "ja": "リマインド",
+  "pt": "Lembrar-me",
+  "zh": "提醒我"
+ },
+ "min before": {
+  "de": "Min. vorher",
+  "es": "min antes",
+  "fr": "min avant",
+  "hi": "मिनट पहले",
+  "it": "min prima",
+  "ja": "分前",
+  "pt": "min antes",
+  "zh": "分钟前"
+ },
+ "Mirrored for the windshield · tap to flip": {
+  "de": "Für die Windschutzscheibe gespiegelt · tippen zum Umdrehen",
+  "es": "Reflejado para el parabrisas · toca para girar",
+  "fr": "Inversé pour le pare-brise · touchez pour retourner",
+  "hi": "विंडशील्ड के लिए उल्टा · पलटने के लिए टैप करें",
+  "it": "Specchiato per il parabrezza · tocca per capovolgere",
+  "ja": "フロントガラス用に反転中・タップで戻す",
+  "pt": "Espelhado para o para-brisa · toque para inverter",
+  "zh": "已镜像用于挡风玻璃 · 点按切换"
+ },
+ "Normal view": {
+  "de": "Normale Ansicht",
+  "es": "Vista normal",
+  "fr": "Vue normale",
+  "hi": "सामान्य दृश्य",
+  "it": "Vista normale",
+  "ja": "通常表示",
+  "pt": "Vista normal",
+  "zh": "正常视图"
+ },
+ "Your car is %@ away.": {
+  "de": "Dein Auto ist %@ entfernt.",
+  "es": "Tu coche está a %@.",
+  "fr": "Votre voiture est à %@.",
+  "hi": "आपकी कार %@ दूर है।",
+  "it": "La tua auto è a %@.",
+  "ja": "車まで%@です。",
+  "pt": "Seu carro está a %@.",
+  "zh": "你的车在 %@ 外。"
+ },
+ "Parking time is up": {
+  "de": "Parkzeit ist abgelaufen",
+  "es": "Se acabó el tiempo de aparcamiento",
+  "fr": "Le stationnement est terminé",
+  "hi": "पार्किंग का समय खत्म",
+  "it": "Il tempo di sosta è finito",
+  "ja": "駐車時間が終わりました",
+  "pt": "O tempo de estacionamento acabou",
+  "zh": "停车时间到了"
+ },
+ "Your meter just ran out.": {
+  "de": "Deine Parkuhr ist gerade abgelaufen.",
+  "es": "Tu parquímetro acaba de vencer.",
+  "fr": "Votre horodateur vient d'expirer.",
+  "hi": "आपका मीटर अभी खत्म हुआ।",
+  "it": "Il tuo parchimetro è appena scaduto.",
+  "ja": "パーキングメーターが切れました。",
+  "pt": "Seu parquímetro acabou de vencer.",
+  "zh": "你的停车计时刚刚到期。"
+ },
+ "Tap for walking directions.": {
+  "de": "Tippe für den Fußweg.",
+  "es": "Toca para ver cómo volver a pie.",
+  "fr": "Touchez pour l'itinéraire à pied.",
+  "hi": "पैदल रास्ते के लिए टैप करें।",
+  "it": "Tocca per le indicazioni a piedi.",
+  "ja": "タップして徒歩ルートを表示。",
+  "pt": "Toque para ver o caminho a pé.",
+  "zh": "点按查看步行路线。"
+ },
+ "Parking ends in %d minute": {
+  "de": "Parken endet in %d Minute",
+  "es": "El aparcamiento termina en %d minuto",
+  "fr": "Le stationnement se termine dans %d minute",
+  "hi": "पार्किंग %d मिनट में खत्म होगी",
+  "it": "La sosta finisce tra %d minuto",
+  "ja": "駐車はあと%d分で終わります",
+  "pt": "O estacionamento termina em %d minuto",
+  "zh": "停车还有 %d 分钟到期"
+ },
+ "Parking ends in %d minutes": {
+  "de": "Parken endet in %d Minuten",
+  "es": "El aparcamiento termina en %d minutos",
+  "fr": "Le stationnement se termine dans %d minutes",
+  "hi": "पार्किंग %d मिनट में खत्म होगी",
+  "it": "La sosta finisce tra %d minuti",
+  "ja": "駐車はあと%d分で終わります",
+  "pt": "O estacionamento termina em %d minutos",
+  "zh": "停车还有 %d 分钟到期"
+ },
+ "Time to head back.": {
+  "de": "Zeit, zurückzugehen.",
+  "es": "Es hora de volver.",
+  "fr": "Il est temps de repartir.",
+  "hi": "वापस चलने का समय।",
+  "it": "È ora di tornare.",
+  "ja": "そろそろ戻りましょう。",
+  "pt": "Hora de voltar.",
+  "zh": "该回去了。"
+ },
+ "Turn on Location to get a fix.": {
+  "de": "Schalte den Standort ein, um eine Position zu bekommen.",
+  "es": "Activa la ubicación para obtener tu posición.",
+  "fr": "Activez la localisation pour obtenir une position.",
+  "hi": "लोकेशन पाने के लिए Location चालू करें।",
+  "it": "Attiva la posizione per ottenere un punto.",
+  "ja": "位置情報をオンにして測位してください。",
+  "pt": "Ative a localização para obter sua posição.",
+  "zh": "请打开定位以获取位置。"
+ },
+ "I'm here:": {
+  "de": "Ich bin hier:",
+  "es": "Estoy aquí:",
+  "fr": "Je suis ici :",
+  "hi": "मैं यहाँ हूँ:",
+  "it": "Sono qui:",
+  "ja": "今ここにいます：",
+  "pt": "Estou aqui:",
+  "zh": "我在这里："
+ },
+ "Heading": {
+  "de": "Richtung",
+  "es": "Rumbo",
+  "fr": "Cap",
+  "hi": "दिशा",
+  "it": "Direzione",
+  "ja": "方角",
+  "pt": "Direção",
+  "zh": "方向"
+ },
+ "Distance": {
+  "de": "Strecke",
+  "es": "Distancia",
+  "fr": "Distance",
+  "hi": "दूरी",
+  "it": "Distanza",
+  "ja": "距離",
+  "pt": "Distância",
+  "zh": "距离"
+ },
+ "Moving": {
+  "de": "In Bewegung",
+  "es": "En movimiento",
+  "fr": "En mouvement",
+  "hi": "चलते हुए",
+  "it": "In movimento",
+  "ja": "移動時間",
+  "pt": "Em movimento",
+  "zh": "移动时间"
+ },
+ "Max": {
+  "de": "Max.",
+  "es": "Máx.",
+  "fr": "Max",
+  "hi": "अधिकतम",
+  "it": "Max",
+  "ja": "最高",
+  "pt": "Máx.",
+  "zh": "最高"
+ },
+ "Average": {
+  "de": "Schnitt",
+  "es": "Media",
+  "fr": "Moyenne",
+  "hi": "औसत",
+  "it": "Media",
+  "ja": "平均",
+  "pt": "Média",
+  "zh": "平均"
+ },
+ "%@ away": {
+  "de": "%@ entfernt",
+  "es": "a %@",
+  "fr": "à %@",
+  "hi": "%@ दूर",
+  "it": "a %@",
+  "ja": "%@先",
+  "pt": "a %@",
+  "zh": "%@ 外"
+ },
+ "Leaving the car? Save the spot and Tenzy walks you back to it later.": {
+  "de": "Du lässt das Auto stehen? Speichere den Platz, und Tenzy führt dich später zurück.",
+  "es": "¿Dejas el coche? Guarda el sitio y Tenzy te guiará de vuelta después.",
+  "fr": "Vous laissez la voiture ? Enregistrez l'endroit et Tenzy vous y ramène plus tard.",
+  "hi": "कार छोड़ रहे हैं? जगह सेव करें, Tenzy बाद में आपको वापस वहाँ ले जाएगा।",
+  "it": "Lasci l'auto? Salva il posto e Tenzy ti riporta lì più tardi.",
+  "ja": "車を離れますか？場所を保存すれば、あとでTenzyが案内します。",
+  "pt": "Vai deixar o carro? Salve o local e o Tenzy leva você de volta depois.",
+  "zh": "要离开车吗？保存位置，Tenzy 之后带你走回去。"
+ },
+ "Runs out at %1$@ · we'll remind you %2$d min before": {
+  "de": "Läuft um %1$@ ab · wir erinnern dich %2$d Min. vorher",
+  "es": "Vence a las %1$@ · te avisaremos %2$d min antes",
+  "fr": "Expire à %1$@ · rappel %2$d min avant",
+  "hi": "%1$@ पर खत्म · हम %2$d मिनट पहले याद दिलाएँगे",
+  "it": "Scade alle %1$@ · ti avviseremo %2$d min prima",
+  "ja": "%1$@に終了 · %2$d分前にお知らせします",
+  "pt": "Vence às %1$@ · avisaremos %2$d min antes",
+  "zh": "%1$@ 到期 · 提前 %2$d 分钟提醒你"
+ },
+ "Or runs out at…": {
+  "de": "Oder läuft ab um …",
+  "es": "O vence a las…",
+  "fr": "Ou expire à…",
+  "hi": "या इस समय खत्म…",
+  "it": "Oppure scade alle…",
+  "ja": "終了時刻を指定…",
+  "pt": "Ou vence às…",
+  "zh": "或指定到期时间…"
+ },
+ "Event": {
+  "de": "Termin",
+  "es": "Evento",
+  "fr": "Événement",
+  "hi": "इवेंट",
+  "it": "Evento",
+  "ja": "イベント",
+  "pt": "Evento",
+  "zh": "活动"
+ },
+ "Table": {
+  "de": "Tabelle",
+  "es": "Tabla",
+  "fr": "Table",
+  "hi": "टेबल",
+  "it": "Tabella",
+  "ja": "テーブル",
+  "pt": "Tabela",
+  "zh": "表"
+ },
+ "No text found in that image.": {
+  "de": "In diesem Bild wurde kein Text gefunden.",
+  "es": "No se encontró texto en esa imagen.",
+  "fr": "Aucun texte trouvé dans cette image.",
+  "hi": "उस तस्वीर में कोई टेक्स्ट नहीं मिला।",
+  "it": "Nessun testo trovato in quell'immagine.",
+  "ja": "その画像に文字が見つかりません。",
+  "pt": "Nenhum texto encontrado nessa imagem.",
+  "zh": "该图片中未找到文字。"
+ },
+ "Text that was read": {
+  "de": "Gelesener Text",
+  "es": "Texto leído",
+  "fr": "Texte lu",
+  "hi": "पढ़ा गया टेक्स्ट",
+  "it": "Testo letto",
+  "ja": "読み取った文字",
+  "pt": "Texto lido",
+  "zh": "识别出的文字"
+ },
+ "No table found — each line becomes a row; columns split on tabs, commas or wide gaps.": {
+  "de": "Keine Tabelle gefunden – jede Zeile wird eine Reihe; Spalten trennen sich an Tabs, Kommas oder großen Lücken.",
+  "es": "No se encontró tabla: cada línea es una fila; las columnas se separan por tabulaciones, comas o huecos amplios.",
+  "fr": "Aucun tableau trouvé – chaque ligne devient une rangée ; colonnes séparées par tabulations, virgules ou grands espaces.",
+  "hi": "कोई टेबल नहीं मिली — हर लाइन एक रो बनती है; कॉलम टैब, कॉमा या बड़े गैप से अलग होते हैं।",
+  "it": "Nessuna tabella trovata: ogni riga diventa una riga; colonne separate da tab, virgole o spazi ampi.",
+  "ja": "表が見つかりません — 各行が1行に、列はタブ・カンマ・広い空白で区切られます。",
+  "pt": "Nenhuma tabela encontrada — cada linha vira uma linha; colunas separadas por tabs, vírgulas ou espaços largos.",
+  "zh": "未找到表格——每行成为一行；列按制表符、逗号或较宽空隙分隔。"
+ },
+ "First row is the header": {
+  "de": "Erste Zeile ist die Überschrift",
+  "es": "La primera fila es el encabezado",
+  "fr": "La première ligne est l'en-tête",
+  "hi": "पहली रो हेडर है",
+  "it": "La prima riga è l'intestazione",
+  "ja": "1行目は見出し",
+  "pt": "A primeira linha é o cabeçalho",
+  "zh": "第一行为表头"
+ },
+ "Save as Excel (.xlsx)": {
+  "de": "Als Excel sichern (.xlsx)",
+  "es": "Guardar como Excel (.xlsx)",
+  "fr": "Enregistrer en Excel (.xlsx)",
+  "hi": "Excel (.xlsx) के रूप में सेव करें",
+  "it": "Salva come Excel (.xlsx)",
+  "ja": "Excel（.xlsx）で保存",
+  "pt": "Salvar como Excel (.xlsx)",
+  "zh": "保存为Excel（.xlsx）"
+ },
+ "Card": {
+  "de": "Karte",
+  "es": "Tarjeta",
+  "fr": "Carte",
+  "hi": "कार्ड",
+  "it": "Biglietto",
+  "ja": "名刺",
+  "pt": "Cartão",
+  "zh": "名片"
+ },
+ "Paste text": {
+  "de": "Text einfügen",
+  "es": "Pegar texto",
+  "fr": "Coller du texte",
+  "hi": "टेक्स्ट पेस्ट करें",
+  "it": "Incolla testo",
+  "ja": "テキストを貼り付け",
+  "pt": "Colar texto",
+  "zh": "粘贴文字"
+ },
+ "There's no text to paste yet — copy some first.": {
+  "de": "Noch kein Text zum Einfügen – kopiere zuerst etwas.",
+  "es": "Aún no hay texto para pegar: copia algo primero.",
+  "fr": "Rien à coller pour l'instant — copiez d'abord du texte.",
+  "hi": "पेस्ट करने के लिए अभी कोई टेक्स्ट नहीं — पहले कुछ कॉपी करें।",
+  "it": "Non c'è ancora testo da incollare: copiane prima un po'.",
+  "ja": "貼り付けるテキストがまだありません。先にコピーしてください。",
+  "pt": "Ainda não há texto para colar — copie algo primeiro.",
+  "zh": "还没有可粘贴的文字——请先复制。"
+ },
+ "Receipt → rows, business card → contact, flyer → calendar event, printed table → Excel or CSV.": {
+  "de": "Beleg → Zeilen, Visitenkarte → Kontakt, Flyer → Termin, gedruckte Tabelle → Excel oder CSV.",
+  "es": "Recibo → filas, tarjeta → contacto, folleto → evento, tabla impresa → Excel o CSV.",
+  "fr": "Reçu → lignes, carte de visite → contact, affiche → événement, tableau imprimé → Excel ou CSV.",
+  "hi": "रसीद → पंक्तियाँ, बिज़नेस कार्ड → कॉन्टैक्ट, फ़्लायर → कैलेंडर इवेंट, छपी टेबल → Excel या CSV।",
+  "it": "Scontrino → righe, biglietto da visita → contatto, volantino → evento, tabella stampata → Excel o CSV.",
+  "ja": "レシート→行、名刺→連絡先、チラシ→予定、印刷された表→ExcelまたはCSV。",
+  "pt": "Recibo → linhas, cartão → contato, folheto → evento, tabela impressa → Excel ou CSV.",
+  "zh": "收据 → 表格行，名片 → 联系人，传单 → 日历事件，打印表格 → Excel 或 CSV。"
+ },
+ "Detected as %1$@ — you switched to %2$@.": {
+  "de": "Erkannt als %1$@ – du hast zu %2$@ gewechselt.",
+  "es": "Detectado como %1$@; cambiaste a %2$@.",
+  "fr": "Détecté comme %1$@ — vous êtes passé à %2$@.",
+  "hi": "%1$@ के रूप में पहचाना — आपने %2$@ चुना।",
+  "it": "Riconosciuto come %1$@: sei passato a %2$@.",
+  "ja": "%1$@として認識 — %2$@に切り替えました。",
+  "pt": "Detectado como %1$@ — você mudou para %2$@.",
+  "zh": "识别为%1$@——你切换成了%2$@。"
+ },
+ "Filed in Warranty & Receipts": {
+  "de": "In Garantie & Belege abgelegt",
+  "es": "Guardado en Garantías y recibos",
+  "fr": "Classé dans Garanties et reçus",
+  "hi": "वारंटी और रसीदें में रखा गया",
+  "it": "Archiviato in Garanzie e scontrini",
+  "ja": "保証とレシートに保存しました",
+  "pt": "Guardado em Garantias e recibos",
+  "zh": "已存入保修与收据"
+ },
+ "Keep it in Warranty & Receipts": {
+  "de": "In Garantie & Belege ablegen",
+  "es": "Guardar en Garantías y recibos",
+  "fr": "Classer dans Garanties et reçus",
+  "hi": "वारंटी और रसीदें में रखें",
+  "it": "Archivia in Garanzie e scontrini",
+  "ja": "保証とレシートに保存",
+  "pt": "Guardar em Garantias e recibos",
+  "zh": "存入保修与收据"
+ },
+ "Share as a contact card (.vcf)": {
+  "de": "Als Kontaktkarte teilen (.vcf)",
+  "es": "Compartir como tarjeta de contacto (.vcf)",
+  "fr": "Partager en fiche contact (.vcf)",
+  "hi": "कॉन्टैक्ट कार्ड के रूप में शेयर करें (.vcf)",
+  "it": "Condividi come scheda contatto (.vcf)",
+  "ja": "連絡先カードで共有（.vcf）",
+  "pt": "Compartilhar como cartão de contato (.vcf)",
+  "zh": "以联系人名片分享（.vcf）"
+ },
+ "No date found — set it in the calendar": {
+  "de": "Kein Datum gefunden – lege es im Kalender fest",
+  "es": "No se encontró fecha: ponla en el calendario",
+  "fr": "Aucune date trouvée — réglez-la dans le calendrier",
+  "hi": "कोई तारीख नहीं मिली — कैलेंडर में सेट करें",
+  "it": "Nessuna data trovata: impostala nel calendario",
+  "ja": "日付が見つかりません — カレンダーで設定してください",
+  "pt": "Nenhuma data encontrada — defina no calendário",
+  "zh": "没有找到日期——请在日历中设置"
+ },
+ "Where": {
+  "de": "Wo",
+  "es": "Dónde",
+  "fr": "Où",
+  "hi": "कहाँ",
+  "it": "Dove",
+  "ja": "場所",
+  "pt": "Onde",
+  "zh": "地点"
+ },
+ "%1$d rows × %2$d columns": {
+  "de": "%1$d Zeilen × %2$d Spalten",
+  "es": "%1$d filas × %2$d columnas",
+  "fr": "%1$d lignes × %2$d colonnes",
+  "hi": "%1$d पंक्तियाँ × %2$d कॉलम",
+  "it": "%1$d righe × %2$d colonne",
+  "ja": "%1$d行 × %2$d列",
+  "pt": "%1$d linhas × %2$d colunas",
+  "zh": "%1$d 行 × %2$d 列"
+ },
+ "%d short rows filled with blanks": {
+  "de": "%d kurze Zeilen mit Leerfeldern aufgefüllt",
+  "es": "%d filas cortas rellenadas con celdas vacías",
+  "fr": "%d lignes courtes complétées par des cases vides",
+  "hi": "%d छोटी पंक्तियाँ खाली खानों से भरी गईं",
+  "it": "%d righe corte completate con celle vuote",
+  "ja": "短い%d行を空欄で埋めました",
+  "pt": "%d linhas curtas preenchidas com células vazias",
+  "zh": "%d 行较短，已用空格补齐"
+ },
+ "Adds up: the rows make %.2f, as the total says": {
+  "de": "Stimmt: Die Zeilen ergeben %.2f, wie die Summe sagt",
+  "es": "Cuadra: las filas suman %.2f, como dice el total",
+  "fr": "Ça correspond : les lignes font %.2f, comme le total",
+  "hi": "सही है: पंक्तियों का जोड़ %.2f है, जितना कुल में लिखा है",
+  "it": "Torna: le righe fanno %.2f, come dice il totale",
+  "ja": "合っています：行の合計は%.2fで、合計欄と一致",
+  "pt": "Bate: as linhas somam %.2f, como diz o total",
+  "zh": "对得上：各行合计 %.2f，与总计一致"
+ },
+ "Check this: the total says %1$.2f, the rows add to %2$.2f": {
+  "de": "Bitte prüfen: Die Summe sagt %1$.2f, die Zeilen ergeben %2$.2f",
+  "es": "Revísalo: el total dice %1$.2f, las filas suman %2$.2f",
+  "fr": "À vérifier : le total indique %1$.2f, les lignes font %2$.2f",
+  "hi": "जाँचें: कुल %1$.2f लिखा है, पंक्तियों का जोड़ %2$.2f है",
+  "it": "Controlla: il totale dice %1$.2f, le righe fanno %2$.2f",
+  "ja": "確認してください：合計は%1$.2f、行の合計は%2$.2f",
+  "pt": "Confira: o total diz %1$.2f, as linhas somam %2$.2f",
+  "zh": "请核对：总计写的是 %1$.2f，各行合计 %2$.2f"
+ },
+ "Column %d": {
+  "de": "Spalte %d",
+  "es": "Columna %d",
+  "fr": "Colonne %d",
+  "hi": "कॉलम %d",
+  "it": "Colonna %d",
+  "ja": "列%d",
+  "pt": "Coluna %d",
+  "zh": "第 %d 列"
+ },
+ "%d cell may be misread — marked in orange. Compare with the photo.": {
+  "de": "%d Zelle ist vielleicht falsch gelesen – orange markiert. Vergleiche mit dem Foto.",
+  "es": "%d celda puede estar mal leída: marcada en naranja. Compárala con la foto.",
+  "fr": "%d case a peut-être été mal lue — en orange. Comparez avec la photo.",
+  "hi": "%d खाना शायद गलत पढ़ा गया — नारंगी में दिखाया। फ़ोटो से मिलाएँ।",
+  "it": "%d cella potrebbe essere letta male: è in arancione. Confronta con la foto.",
+  "ja": "%d個のセルが誤読の可能性 — オレンジで表示。写真と見比べてください。",
+  "pt": "%d célula pode ter sido lida errado — marcada em laranja. Compare com a foto.",
+  "zh": "%d 个单元格可能识别有误——已标为橙色。请对照照片。"
+ },
+ "%d cells may be misread — marked in orange. Compare with the photo.": {
+  "de": "%d Zellen sind vielleicht falsch gelesen – orange markiert. Vergleiche mit dem Foto.",
+  "es": "%d celdas pueden estar mal leídas: marcadas en naranja. Compáralas con la foto.",
+  "fr": "%d cases ont peut-être été mal lues — en orange. Comparez avec la photo.",
+  "hi": "%d खाने शायद गलत पढ़े गए — नारंगी में दिखाए। फ़ोटो से मिलाएँ।",
+  "it": "%d celle potrebbero essere lette male: sono in arancione. Confronta con la foto.",
+  "ja": "%d個のセルが誤読の可能性 — オレンジで表示。写真と見比べてください。",
+  "pt": "%d células podem ter sido lidas errado — marcadas em laranja. Compare com a foto.",
+  "zh": "%d 个单元格可能识别有误——已标为橙色。请对照照片。"
+ },
+ "+%d more rows in the file": {
+  "de": "+%d weitere Zeilen in der Datei",
+  "es": "+%d filas más en el archivo",
+  "fr": "+%d lignes de plus dans le fichier",
+  "hi": "फ़ाइल में %d और पंक्तियाँ",
+  "it": "+%d altre righe nel file",
+  "ja": "ファイルにはさらに%d行",
+  "pt": "+%d linhas a mais no arquivo",
+  "zh": "文件中还有 %d 行"
+ },
+ "Excel keeps numbers as numbers, so they add up and sort. Opens in Excel, Google Sheets and Numbers.": {
+  "de": "Excel behält Zahlen als Zahlen – sie lassen sich addieren und sortieren. Öffnet in Excel, Google Tabellen und Numbers.",
+  "es": "Excel mantiene los números como números, para sumarlos y ordenarlos. Se abre en Excel, Hojas de cálculo de Google y Numbers.",
+  "fr": "Excel garde les nombres comme nombres : ils s'additionnent et se trient. S'ouvre dans Excel, Google Sheets et Numbers.",
+  "hi": "Excel में नंबर नंबर ही रहते हैं, ताकि जोड़ और सॉर्ट हो सकें। Excel, Google Sheets और Numbers में खुलता है।",
+  "it": "Excel mantiene i numeri come numeri, così si sommano e si ordinano. Si apre in Excel, Fogli Google e Numbers.",
+  "ja": "Excelでは数値が数値のまま保たれ、合計や並べ替えができます。Excel、Googleスプレッドシート、Numbersで開けます。",
+  "pt": "O Excel mantém números como números, para somar e ordenar. Abre no Excel, Planilhas Google e Numbers.",
+  "zh": "Excel 中数字保持为数字，可求和、排序。可在 Excel、Google 表格和 Numbers 中打开。"
+ },
+ "Open as a spreadsheet (.xlsx)": {
+  "de": "Als Tabelle öffnen (.xlsx)",
+  "es": "Abrir como hoja de cálculo (.xlsx)",
+  "fr": "Ouvrir comme tableur (.xlsx)",
+  "hi": "स्प्रेडशीट के रूप में खोलें (.xlsx)",
+  "it": "Apri come foglio di calcolo (.xlsx)",
+  "ja": "表計算として開く（.xlsx）",
+  "pt": "Abrir como planilha (.xlsx)",
+  "zh": "作为表格打开（.xlsx）"
+ },
+ "Amazon": {
+  "de": "Amazon",
+  "es": "Amazon",
+  "fr": "Amazon",
+  "hi": "Amazon",
+  "it": "Amazon",
+  "ja": "Amazon",
+  "pt": "Amazon",
+  "zh": "Amazon"
+ },
+ "eBay": {
+  "de": "eBay",
+  "es": "eBay",
+  "fr": "eBay",
+  "hi": "eBay",
+  "it": "eBay",
+  "ja": "eBay",
+  "pt": "eBay",
+  "zh": "eBay"
+ },
+ "Etsy": {
+  "de": "Etsy",
+  "es": "Etsy",
+  "fr": "Etsy",
+  "hi": "Etsy",
+  "it": "Etsy",
+  "ja": "Etsy",
+  "pt": "Etsy",
+  "zh": "Etsy"
+ },
+ "Marketplace": {
+  "de": "Marketplace",
+  "es": "Marketplace",
+  "fr": "Marketplace",
+  "hi": "Marketplace",
+  "it": "Marketplace",
+  "ja": "マーケットプレイス",
+  "pt": "Marketplace",
+  "zh": "Marketplace"
+ },
+ "Plain colour": {
+  "de": "Einfarbig",
+  "es": "Color liso",
+  "fr": "Couleur unie",
+  "hi": "सादा रंग",
+  "it": "Tinta unita",
+  "ja": "単色",
+  "pt": "Cor lisa",
+  "zh": "纯色"
+ },
+ "%d%% brighter": {
+  "de": "%d %% heller",
+  "es": "%d %% más luminosa",
+  "fr": "%d %% plus lumineuse",
+  "hi": "%d%% ज़्यादा रोशन",
+  "it": "%d%% più luminosa",
+  "ja": "%d%%明るく",
+  "pt": "%d%% mais clara",
+  "zh": "亮度提高 %d%%"
+ },
+ "%d%% darker": {
+  "de": "%d %% dunkler",
+  "es": "%d %% más oscura",
+  "fr": "%d %% plus sombre",
+  "hi": "%d%% ज़्यादा गहरी",
+  "it": "%d%% più scura",
+  "ja": "%d%%暗く",
+  "pt": "%d%% mais escura",
+  "zh": "亮度降低 %d%%"
+ },
+ "%d%% more contrast": {
+  "de": "%d %% mehr Kontrast",
+  "es": "%d %% más contraste",
+  "fr": "%d %% de contraste en plus",
+  "hi": "%d%% ज़्यादा कॉन्ट्रास्ट",
+  "it": "%d%% di contrasto in più",
+  "ja": "コントラスト%d%%アップ",
+  "pt": "%d%% mais contraste",
+  "zh": "对比度提高 %d%%"
+ },
+ "softer contrast": {
+  "de": "weicherer Kontrast",
+  "es": "contraste más suave",
+  "fr": "contraste plus doux",
+  "hi": "हल्का कॉन्ट्रास्ट",
+  "it": "contrasto più morbido",
+  "ja": "コントラストを柔らかく",
+  "pt": "contraste mais suave",
+  "zh": "对比度更柔和"
+ },
+ "Soft shadow under it": {
+  "de": "Weicher Schatten darunter",
+  "es": "Sombra suave debajo",
+  "fr": "Ombre douce dessous",
+  "hi": "नीचे हल्की छाया",
+  "it": "Ombra morbida sotto",
+  "ja": "下にやわらかい影",
+  "pt": "Sombra suave embaixo",
+  "zh": "下方柔和阴影"
+ },
+ "On pure white, centred, square — sized for Amazon, eBay, Etsy or Marketplace": {
+  "de": "Auf reinem Weiß, zentriert, quadratisch – passend für Amazon, eBay, Etsy oder Marketplace",
+  "es": "Sobre blanco puro, centrado y cuadrado, a medida para Amazon, eBay, Etsy o Marketplace",
+  "fr": "Sur blanc pur, centré, carré — au format d'Amazon, eBay, Etsy ou Marketplace",
+  "hi": "शुद्ध सफ़ेद पर, बीच में, चौकोर — Amazon, eBay, Etsy या Marketplace के लिए साइज़ में",
+  "it": "Su bianco puro, centrato, quadrato: a misura per Amazon, eBay, Etsy o Marketplace",
+  "ja": "真っ白な背景で中央に正方形、Amazon・eBay・Etsy・マーケットプレイス向けサイズ",
+  "pt": "No branco puro, centralizada, quadrada — no tamanho para Amazon, eBay, Etsy ou Marketplace",
+  "zh": "纯白底、居中、方形——适配 Amazon、eBay、Etsy 或 Marketplace 的尺寸"
+ },
+ "Your face centred for the round crop every app uses": {
+  "de": "Dein Gesicht zentriert für den runden Ausschnitt, den jede App nutzt",
+  "es": "Tu cara centrada para el recorte redondo que usan todas las apps",
+  "fr": "Votre visage centré pour le recadrage rond de toutes les apps",
+  "hi": "आपका चेहरा उस गोल क्रॉप के लिए बीच में, जो हर ऐप इस्तेमाल करता है",
+  "it": "Il tuo viso centrato per il ritaglio rotondo che usa ogni app",
+  "ja": "どのアプリでも使われる丸い切り抜きに合わせて顔を中央に",
+  "pt": "Seu rosto centralizado para o recorte redondo que todo app usa",
+  "zh": "人脸居中，适配各个应用的圆形裁切"
+ },
+ "Brighter, clearer, sharper — see exactly what changed": {
+  "de": "Heller, klarer, schärfer – sieh genau, was sich geändert hat",
+  "es": "Más luminosa, clara y nítida: mira exactamente qué cambió",
+  "fr": "Plus lumineuse, plus claire, plus nette — voyez exactement ce qui a changé",
+  "hi": "ज़्यादा चमकदार, साफ़ और तीखी — देखें ठीक क्या बदला",
+  "it": "Più luminosa, chiara e nitida: vedi esattamente cosa è cambiato",
+  "ja": "より明るく、くっきり、シャープに。変わった箇所がひと目でわかります",
+  "pt": "Mais clara, mais limpa, mais nítida — veja exatamente o que mudou",
+  "zh": "更亮、更清晰、更锐利——清楚看到改了哪里"
+ },
+ "Soft shadow": {
+  "de": "Weicher Schatten",
+  "es": "Sombra suave",
+  "fr": "Ombre douce",
+  "hi": "हल्की परछाईं",
+  "it": "Ombra morbida",
+  "ja": "やわらかい影",
+  "pt": "Sombra suave",
+  "zh": "柔和阴影"
+ },
+ "Working on your photo…": {
+  "de": "Foto wird bearbeitet …",
+  "es": "Trabajando en tu foto…",
+  "fr": "Traitement de votre photo…",
+  "hi": "आपकी फ़ोटो पर काम हो रहा है…",
+  "it": "Elaborazione della foto…",
+  "ja": "写真を処理中…",
+  "pt": "Trabalhando na sua foto…",
+  "zh": "正在处理照片…"
+ },
+ "Before": {
+  "de": "Vorher",
+  "es": "Antes",
+  "fr": "Avant",
+  "hi": "पहले",
+  "it": "Prima",
+  "ja": "前",
+  "pt": "Antes",
+  "zh": "之前"
+ },
+ "After": {
+  "de": "Nachher",
+  "es": "Después",
+  "fr": "Après",
+  "hi": "बाद में",
+  "it": "Dopo",
+  "ja": "後",
+  "pt": "Depois",
+  "zh": "之后"
+ },
+ "What changed": {
+  "de": "Was sich geändert hat",
+  "es": "Qué cambió",
+  "fr": "Ce qui a changé",
+  "hi": "क्या बदला",
+  "it": "Cosa è cambiato",
+  "ja": "変更点",
+  "pt": "O que mudou",
+  "zh": "变化了什么"
+ },
+ "Couldn't find a clear product in that photo. Try one with the item filling more of the frame.": {
+  "de": "Kein klares Produkt im Foto gefunden. Versuch eins, auf dem der Gegenstand mehr vom Bild füllt.",
+  "es": "No se encontró un producto claro en esa foto. Prueba con una en la que el objeto ocupe más.",
+  "fr": "Aucun produit net dans cette photo. Essayez-en une où l'objet remplit davantage le cadre.",
+  "hi": "उस फ़ोटो में साफ़ प्रोडक्ट नहीं मिला। ऐसी फ़ोटो आज़माएँ जिसमें चीज़ फ़्रेम का ज़्यादा हिस्सा भरे।",
+  "it": "Nessun prodotto chiaro nella foto. Provane una in cui l'oggetto riempia di più l'inquadratura.",
+  "ja": "商品をはっきり見つけられませんでした。商品が大きく写った写真でお試しください。",
+  "pt": "Não encontrei um produto claro nessa foto. Tente uma em que o item ocupe mais o quadro.",
+  "zh": "照片中没有找到清晰的商品。请换一张商品占画面更多的照片。"
+ },
+ "Couldn't find a face. Try a photo where your face is clear and facing the camera.": {
+  "de": "Kein Gesicht gefunden. Versuch ein Foto, auf dem dein Gesicht klar zur Kamera schaut.",
+  "es": "No se encontró una cara. Prueba con una foto en la que tu cara se vea clara y de frente.",
+  "fr": "Aucun visage trouvé. Essayez une photo où votre visage est net et face à l'objectif.",
+  "hi": "कोई चेहरा नहीं मिला। ऐसी फ़ोटो आज़माएँ जिसमें चेहरा साफ़ और कैमरे की ओर हो।",
+  "it": "Nessun volto trovato. Prova una foto con il viso nitido e rivolto alla fotocamera.",
+  "ja": "顔が見つかりませんでした。顔がはっきり正面を向いた写真でお試しください。",
+  "pt": "Nenhum rosto encontrado. Tente uma foto com o rosto nítido e de frente para a câmera.",
+  "zh": "没有找到人脸。请换一张面部清晰、正对镜头的照片。"
+ },
+ "Couldn't fix that photo. Try another.": {
+  "de": "Das Foto ließ sich nicht verbessern. Versuch ein anderes.",
+  "es": "No se pudo arreglar esa foto. Prueba con otra.",
+  "fr": "Impossible de corriger cette photo. Essayez-en une autre.",
+  "hi": "वह फ़ोटो सुधारी नहीं जा सकी। दूसरी आज़माएँ।",
+  "it": "Impossibile sistemare la foto. Provane un'altra.",
+  "ja": "その写真は補正できませんでした。別の写真でお試しください。",
+  "pt": "Não foi possível corrigir essa foto. Tente outra.",
+  "zh": "无法修复这张照片。请换一张。"
+ },
+ "On pure white, %1$d × %2$d px for %3$@": {
+  "de": "Auf reinem Weiß, %1$d × %2$d px für %3$@",
+  "es": "Sobre blanco puro, %1$d × %2$d px para %3$@",
+  "fr": "Sur blanc pur, %1$d × %2$d px pour %3$@",
+  "hi": "सफ़ेद पर, %3$@ के लिए %1$d × %2$d px",
+  "it": "Su bianco puro, %1$d × %2$d px per %3$@",
+  "ja": "真っ白な背景、%3$@向け %1$d × %2$d px",
+  "pt": "Em branco puro, %1$d × %2$d px para %3$@",
+  "zh": "纯白背景，%1$d × %2$d 像素，适合 %3$@"
+ },
+ "Product centred and filling the frame": {
+  "de": "Produkt mittig und bildfüllend",
+  "es": "Producto centrado y llenando el encuadre",
+  "fr": "Produit centré, remplissant le cadre",
+  "hi": "प्रोडक्ट बीच में और फ़्रेम भरता हुआ",
+  "it": "Prodotto centrato che riempie l'inquadratura",
+  "ja": "商品を中央に大きく配置",
+  "pt": "Produto centralizado e ocupando o quadro",
+  "zh": "商品居中并填满画面"
+ },
+ "Face centred for the round crop": {
+  "de": "Gesicht mittig für den runden Ausschnitt",
+  "es": "Cara centrada para el recorte redondo",
+  "fr": "Visage centré pour le recadrage rond",
+  "hi": "गोल कटाव के लिए चेहरा बीच में",
+  "it": "Viso centrato per il ritaglio rotondo",
+  "ja": "丸い切り抜きに合わせて顔を中央に",
+  "pt": "Rosto centralizado para o corte redondo",
+  "zh": "人脸居中，适合圆形裁剪"
+ },
+ "1080 × 1080 px": {
+  "de": "1080 × 1080 px",
+  "es": "1080 × 1080 px",
+  "fr": "1080 × 1080 px",
+  "hi": "1080 × 1080 px",
+  "it": "1080 × 1080 px",
+  "ja": "1080 × 1080 px",
+  "pt": "1080 × 1080 px",
+  "zh": "1080 × 1080 像素"
+ },
+ "Already well exposed — colour and sharpness tidied": {
+  "de": "Schon gut belichtet – Farbe und Schärfe verfeinert",
+  "es": "Ya estaba bien expuesta: color y nitidez retocados",
+  "fr": "Déjà bien exposée — couleur et netteté retouchées",
+  "hi": "पहले से ठीक रोशनी — रंग और शार्पनेस सँवारी",
+  "it": "Già ben esposta: colore e nitidezza ritoccati",
+  "ja": "明るさは十分です — 色とシャープさを整えました",
+  "pt": "Já estava bem exposta — cor e nitidez ajustadas",
+  "zh": "曝光已经合适——已优化色彩和清晰度"
+ },
+ "Make it 2× bigger": {
+  "de": "2× größer machen",
+  "es": "Hacerla 2× más grande",
+  "fr": "L'agrandir 2×",
+  "hi": "2× बड़ा करें",
+  "it": "Ingrandisci 2×",
+  "ja": "2倍に拡大",
+  "pt": "Deixar 2× maior",
+  "zh": "放大 2 倍"
+ },
+ "Choose a photo above to start.": {
+  "de": "Wähle oben ein Foto, um zu beginnen.",
+  "es": "Elige una foto arriba para empezar.",
+  "fr": "Choisissez une photo ci-dessus pour commencer.",
+  "hi": "शुरू करने के लिए ऊपर फ़ोटो चुनें।",
+  "it": "Scegli una foto qui sopra per iniziare.",
+  "ja": "上で写真を選んで始めましょう。",
+  "pt": "Escolha uma foto acima para começar.",
+  "zh": "在上方选择一张照片开始。"
+ },
+ "Couldn't save to Pictures on this phone — use Share": {
+  "de": "Konnte nicht in Bilder speichern – nutze Teilen",
+  "es": "No se pudo guardar en Imágenes: usa Compartir",
+  "fr": "Impossible d'enregistrer dans Images — utilisez Partager",
+  "hi": "इस फ़ोन पर Pictures में सेव नहीं हो सका — शेयर करें",
+  "it": "Impossibile salvare in Immagini: usa Condividi",
+  "ja": "この端末の「画像」に保存できませんでした — 共有を使ってください",
+  "pt": "Não foi possível salvar em Imagens — use Compartilhar",
+  "zh": "无法保存到图片——请使用分享"
+ },
+ "Product photo": {
+  "de": "Produktfoto",
+  "es": "Foto de producto",
+  "fr": "Photo produit",
+  "hi": "प्रोडक्ट फ़ोटो",
+  "it": "Foto prodotto",
+  "ja": "商品写真",
+  "pt": "Foto do produto",
+  "zh": "商品照片"
+ },
+ "Profile picture": {
+  "de": "Profilbild",
+  "es": "Foto de perfil",
+  "fr": "Photo de profil",
+  "hi": "प्रोफ़ाइल फ़ोटो",
+  "it": "Foto profilo",
+  "ja": "プロフィール写真",
+  "pt": "Foto de perfil",
+  "zh": "头像"
+ },
+ "Fix a photo": {
+  "de": "Foto verbessern",
+  "es": "Arreglar una foto",
+  "fr": "Corriger une photo",
+  "hi": "फ़ोटो सुधारें",
+  "it": "Sistema una foto",
+  "ja": "写真を補正",
+  "pt": "Corrigir uma foto",
+  "zh": "修复照片"
+ },
+ "Under 500 KB": {
+  "de": "Unter 500 KB",
+  "es": "Menos de 500 KB",
+  "fr": "Moins de 500 Ko",
+  "hi": "500 KB से कम",
+  "it": "Sotto i 500 KB",
+  "ja": "500 KB未満",
+  "pt": "Abaixo de 500 KB",
+  "zh": "500 KB 以内"
+ },
+ "Under 1 MB": {
+  "de": "Unter 1 MB",
+  "es": "Menos de 1 MB",
+  "fr": "Moins de 1 Mo",
+  "hi": "1 MB से कम",
+  "it": "Sotto 1 MB",
+  "ja": "1 MB未満",
+  "pt": "Abaixo de 1 MB",
+  "zh": "1 MB 以内"
+ },
+ "Under 2 MB": {
+  "de": "Unter 2 MB",
+  "es": "Menos de 2 MB",
+  "fr": "Moins de 2 Mo",
+  "hi": "2 MB से कम",
+  "it": "Sotto i 2 MB",
+  "ja": "2 MB未満",
+  "pt": "Abaixo de 2 MB",
+  "zh": "2 MB 以内"
+ },
+ "Under 5 MB": {
+  "de": "Unter 5 MB",
+  "es": "Menos de 5 MB",
+  "fr": "Moins de 5 Mo",
+  "hi": "5 MB से कम",
+  "it": "Sotto i 5 MB",
+  "ja": "5 MB未満",
+  "pt": "Abaixo de 5 MB",
+  "zh": "5 MB 以内"
+ },
+ "Under 10 MB": {
+  "de": "Unter 10 MB",
+  "es": "Menos de 10 MB",
+  "fr": "Moins de 10 Mo",
+  "hi": "10 MB से कम",
+  "it": "Sotto i 10 MB",
+  "ja": "10 MB未満",
+  "pt": "Abaixo de 10 MB",
+  "zh": "10 MB 以内"
+ },
+ "Blur": {
+  "de": "Weichzeichnen",
+  "es": "Desenfocar",
+  "fr": "Flouter",
+  "hi": "धुंधला",
+  "it": "Sfoca",
+  "ja": "ぼかし",
+  "pt": "Desfocar",
+  "zh": "模糊"
+ },
+ "Couldn't find a clear subject. Try a photo with a distinct foreground.": {
+  "de": "Kein klares Motiv gefunden. Versuch ein Foto mit deutlichem Vordergrund.",
+  "es": "No se encontró un sujeto claro. Prueba con una foto con un primer plano definido.",
+  "fr": "Aucun sujet net trouvé. Essayez une photo avec un premier plan distinct.",
+  "hi": "कोई साफ़ सब्जेक्ट नहीं मिला। साफ़ अग्रभूमि वाली फ़ोटो आज़माएँ।",
+  "it": "Nessun soggetto chiaro trovato. Prova una foto con un primo piano distinto.",
+  "ja": "はっきりした被写体が見つかりません。前景が明確な写真をお試しください。",
+  "pt": "Nenhum objeto claro encontrado. Tente uma foto com primeiro plano definido.",
+  "zh": "未找到清晰主体。请换一张前景明显的照片。"
+ },
+ "video": {
+  "de": "Video",
+  "es": "vídeo",
+  "fr": "vidéo",
+  "hi": "वीडियो",
+  "it": "video",
+  "ja": "本のビデオ",
+  "pt": "vídeo",
+  "zh": "个视频"
+ },
+ "Saving…": {
+  "de": "Wird gesichert …",
+  "es": "Guardando…",
+  "fr": "Enregistrement…",
+  "hi": "सेव हो रहा है…",
+  "it": "Salvataggio…",
+  "ja": "保存中…",
+  "pt": "Salvando…",
+  "zh": "正在保存…"
  }
 }

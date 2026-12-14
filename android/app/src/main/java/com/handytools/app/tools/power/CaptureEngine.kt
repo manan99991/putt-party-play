@@ -143,6 +143,12 @@ object CaptureClassifier {
         }
     }
 
+    /** The text read as an event (title, start and end, venue), whatever else it looks like — Data Grabber's Event view. */
+    fun asEvent(text: String): CaptureResult {
+        val lines = text.lines().map { it.trim() }.filter { it.isNotBlank() }
+        return flyerResult(text, lines, dateRe.findAll(text).toList())
+    }
+
     private fun guessDocType(lower: String): String = when {
         lower.contains("agreement") || lower.contains("contract") -> "Agreement"
         lower.contains("invoice") -> "Invoice"

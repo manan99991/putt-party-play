@@ -13,6 +13,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.foundation.verticalScroll
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.handytools.app.tools.bin.AppBin
@@ -201,10 +202,9 @@ class PartialsOnDeviceTest {
 
     @Test fun pdfProtectWatermarksLocksAndBlocks() {
         val S = com.handytools.app.tools.pdf.PdfSecure
-        val R = com.handytools.app.tools.pdf.PdfSecureRules
         val src = samplePdf()
         val out = File(ctx.cacheDir, "protected.pdf")
-        val p = R.Protection(watermark = "DRAFT", recipient = "Sam", openPassword = "Tiger-Maple-1234", allowPrinting = false, allowCopying = false)
+        val p = com.handytools.app.tools.pdf.PdfSecureRules.Protection(watermark = "DRAFT", recipient = "Sam", openPassword = "Tiger-Maple-1234", allowPrinting = false, allowCopying = false)
         assertTrue(S.apply(ctx, src, out, p))
         val c = S.check(ctx, out, p.openPassword, p.watermark)!!
         assertTrue("asks for a password", !c.opensWithoutPassword)
@@ -288,5 +288,130 @@ class PartialsOnDeviceTest {
         assertEquals(1, com.handytools.app.tools.receipts.ReceiptStore.load(ctx).size)
         assertTrue(AppBin.all(ctx).any { it.kind == "receipt" })
         log("warranty ok posted=$posted")
+    }
+
+    @Test fun gpsDashboardTripMeterAndHud() {
+        val F = com.handytools.app.tools.power.GpsFeed
+        F.trip.reset(); F.trip.running = true; F.fix.value = null
+        ctx.getSharedPreferences("gps", 0).edit().putBoolean("metric", true).putFloat("speedLimit", 50f).apply()
+        com.handytools.app.tools.power.GpsMeter.cancel(ctx)
+        rule.setContent { HandyTheme { com.handytools.app.tools.power.GpsDashboardToolScreen() } }
+        // A made-up drive north at 15 m/s (54 km/h), one fix every 10 s.
+        val t0 = System.currentTimeMillis()
+        rule.runOnIdle {
+            for (i in 0 until 6) F.take(android.location.Location("test").apply {
+                latitude = 41.70 + i * 0.00135; longitude = -88.20; speed = 15f; bearing = 0f; accuracy = 5f; altitude = 210.0; time = t0 + i * 10_000L
+            })
+        }
+        rule.waitForIdle()
+        assertEquals("54", text("gps-speed"))
+        assertEquals("over the 50 km/h warning", "50 km/h", text("gps-limit"))
+        val d = F.trip.distance
+        assertTrue("trip ≈ 750 m ($d)", d in 700.0..800.0)
+        assertEquals("750 m", com.handytools.app.tools.power.GpsMath.distanceText(750.0, true))
+        assertTrue(text("gps-decimal").startsWith("41.70675, -88.20000"))
+        // Parking meter: 30 minutes, the countdown runs, the Test run lands and opens the dashboard.
+        rule.onNodeWithText("30 min").performScrollTo().performClick()
+        rule.waitForIdle()
+        assertTrue(com.handytools.app.tools.power.GpsMeter.ends(ctx)!! - System.currentTimeMillis() in 29 * 60_000L..30 * 60_000L)
+        rule.onNodeWithTag("gps-meter-left").assertExists()
+        val nm = ctx.getSystemService(NotificationManager::class.java); nm.cancelAll()
+        rule.onNodeWithTag("gps-meter-test").performScrollTo().performClick()
+        rule.waitUntil(3_000) { nm.activeNotifications.any { it.id == 7474 } }
+        assertEquals("Test run · Parking ends in 10 minutes", nm.activeNotifications.first { it.id == 7474 }.notification.extras.getCharSequence("android.title")?.toString())
+        rule.onNodeWithTag("gps-meter-cancel").performScrollTo().performClick()
+        assertEquals(null, com.handytools.app.tools.power.GpsMeter.ends(ctx))
+        // The HUD: full screen, mirrored, and it closes.
+        rule.onNodeWithTag("gps-hud").performScrollTo().performClick()
+        rule.onNodeWithTag("gps-hud-screen").assertExists()
+        rule.onNodeWithText("Mirrored for the windshield · tap to flip").assertExists()
+        rule.onNodeWithTag("gps-hud-mirror").performClick()
+        rule.onNodeWithText("Normal view").assertExists()
+        rule.onNodeWithContentDescription("Close HUD").performClick()
+        rule.waitForIdle()
+        assertEquals(0, rule.onAllNodesWithTag("gps-hud-screen").fetchSemanticsNodes().size)
+        // Trip pause and reset.
+        rule.onNodeWithTag("gps-trip-reset").performScrollTo().performClick()
+        assertEquals(0.0, F.trip.distance, 0.0)
+        ctx.getSharedPreferences("gps", 0).edit().putFloat("speedLimit", 0f).apply()
+        log("gpsdash ok trip=$d")
+    }
+
+    @Test fun dataGrabberTurnsTextIntoTablesContactsAndEvents() {
+        val S = com.handytools.app.tools.scancsv.DataGrabSession
+        // A printed price list, read the way the camera hands it over (columns split by tabs), with a total that adds up.
+        S.text = "Item\tQty\tPrice\nApples\t3\t1.20\nPears\t2\t0.90\nFigs\t4\t1.00\nTotal\t\t3.10"
+        rule.setContent { HandyTheme { com.handytools.app.tools.scancsv.ScanCsvScreen() } }
+        rule.waitForIdle()
+        assertEquals("5 rows × 3 columns", text("datagrab-size"))
+        assertTrue(text("datagrab-total-check").startsWith("✓ Adds up: the rows make 3.10"))
+        // The workbook really is a spreadsheet: numbers as numbers.
+        val (rows, _) = com.handytools.app.tools.scancsv.DataGrab.tableRows(S.text)
+        val xml = com.handytools.app.tools.scancsv.DataGrab.sheetXml(rows, true)
+        assertTrue(xml.contains("<c r=\"C2\"><v>1.20</v></c>"))
+        // A business card: the fields, and the Contacts screen it opens is filled in.
+        rule.onNodeWithContentDescription("Card").performScrollTo().performClick()
+        rule.runOnIdle { S.text = "Priya Shah\nSales Director\nAcme LLC\n+1 312 555 0199\npriya@acme.com\nwww.acme.com" }
+        rule.waitForIdle()
+        val card = com.handytools.app.tools.cards.CardReader.card(S.text)
+        assertEquals("Priya Shah", card.name)
+        val i = com.handytools.app.tools.scancsv.contactIntent(card)
+        assertEquals("Priya Shah", i.getStringExtra(android.provider.ContactsContract.Intents.Insert.NAME))
+        assertEquals("priya@acme.com", i.getStringExtra(android.provider.ContactsContract.Intents.Insert.EMAIL))
+        rule.onNodeWithTag("datagrab-name").assertExists()
+        // An event flyer: title, date and place for the calendar.
+        rule.runOnIdle { S.text = "Summer Concert\nJoin us Saturday 12/20/2026 at 7 pm\nLincoln Park" }
+        rule.waitForIdle()
+        rule.onNodeWithContentDescription("Event").performScrollTo().performClick()
+        val e = com.handytools.app.tools.power.CaptureClassifier.asEvent(S.text)
+        assertEquals("Summer Concert", e.event); assertTrue(e.startMs != null); assertEquals("Lincoln Park", e.venue)
+        rule.onNodeWithTag("datagrab-calendar").assertExists()
+        // A table photographed: drawn on the phone, read by its own text reader, back as rows and columns.
+        val b = android.graphics.Bitmap.createBitmap(1000, 500, android.graphics.Bitmap.Config.ARGB_8888)
+        val c = android.graphics.Canvas(b); c.drawColor(android.graphics.Color.WHITE)
+        val pt = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { textSize = 42f; color = android.graphics.Color.BLACK }
+        listOf(listOf("Item", "Qty", "Price"), listOf("Apples", "3", "1.20"), listOf("Pears", "2", "0.90")).forEachIndexed { r, row ->
+            row.forEachIndexed { col, v -> c.drawText(v, 60f + col * 330f, 100f + r * 120f, pt) }
+        }
+        val rec = com.google.mlkit.vision.text.TextRecognition.getClient(com.google.mlkit.vision.text.latin.TextRecognizerOptions.DEFAULT_OPTIONS)
+        val vt = com.google.android.gms.tasks.Tasks.await(rec.process(com.google.mlkit.vision.common.InputImage.fromBitmap(b, 0)))
+        val words = vt.text
+        assertTrue(words, words.contains("Apples") && words.contains("1.20"))
+        val grid = com.handytools.app.tools.scancsv.rowsText(vt).lines()
+        // Each printed row comes back as one row, left to right (however the reader split the cells).
+        fun flat(l: String) = l.replace('\t', ' ').replace(Regex("\\s+"), " ").trim()
+        assertTrue(grid.toString(), grid.any { flat(it) == "Apples 3 1.20" } && grid.any { flat(it) == "Item Qty Price" } && grid.size == 3)
+        rule.onNodeWithTag("datagrab-restart").performScrollTo().performClick()
+        rule.onNodeWithTag("datagrab-paste").assertExists()
+        log("datagrab ok")
+    }
+
+    @Test fun photoStudioJobsFixAndPlaceOnWhite() {
+        // A murky made-up photo (all mid-dark greys and browns) through "Fix a photo": the page shows what changed.
+        val w = 400; val h = 300
+        val dull = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888)
+        val c = android.graphics.Canvas(dull)
+        for (x in 0 until w) { val v = 35 + x * 50 / w; c.drawRect(x.toFloat(), 0f, x + 1f, h.toFloat(), android.graphics.Paint().apply { color = android.graphics.Color.rgb(v + 10, v, v - 10) }) }
+        var shown: android.graphics.Bitmap? = null
+        rule.setContent { HandyTheme { androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState())) {
+            com.handytools.app.tools.power.PhotoJobPanel(2, dull, "dull.jpg") { shown = it } } } }
+        rule.waitUntil(10_000) { rule.onAllNodesWithTag("studio-changed").fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithText("brighter", substring = true).assertExists()
+        val out = shown!!
+        val before = com.handytools.app.tools.power.PhotoJobsMath.stats(com.handytools.app.tools.power.PhotoJobs.pixels(dull))
+        val after = com.handytools.app.tools.power.PhotoJobsMath.stats(com.handytools.app.tools.power.PhotoJobs.pixels(out))
+        assertTrue("brighter ${before.first} → ${after.first}", after.first > before.first * 1.2)
+        // 2× bigger really is twice the pixels wide.
+        rule.onNodeWithTag("studio-upscale").performScrollTo().performClick()
+        rule.waitUntil(10_000) { shown?.width == 800 }
+        // A product cut-out (a drawn mug on see-through) placed on white for Amazon: 2000 px square, white corners, centred.
+        val cut = android.graphics.Bitmap.createBitmap(600, 400, android.graphics.Bitmap.Config.ARGB_8888)
+        android.graphics.Canvas(cut).drawRoundRect(200f, 100f, 400f, 350f, 30f, 30f, android.graphics.Paint().apply { color = android.graphics.Color.rgb(200, 40, 40) })
+        val listing = com.handytools.app.tools.power.PhotoJobs.listing(cut, com.handytools.app.tools.power.PhotoJobsMath.markets[0], shadow = true)!!
+        assertEquals(2000, listing.width); assertEquals(2000, listing.height)
+        assertEquals(android.graphics.Color.WHITE, listing.getPixel(5, 5))
+        val mid = listing.getPixel(1000, 1000)
+        assertTrue("the product sits in the middle", android.graphics.Color.red(mid) > 150 && android.graphics.Color.green(mid) < 90)
+        log("studio ok before=${before.first} after=${after.first}")
     }
 }

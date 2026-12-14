@@ -240,6 +240,11 @@
             </intent-filter>
         </receiver>
 
+        <!-- GPS Dashboard: the parking meter's heads-up and "time's up" (inexact; the words say the real minutes left). -->
+        <receiver
+            android:name=".tools.power.MeterReceiver"
+            android:exported="false" />
+
         <!-- Sleep Sounds: the nightly bedtime nudge (inexact, no exact-alarm permission); re-armed after a restart. -->
         <receiver
             android:name=".tools.power.BedtimeReceiver"
