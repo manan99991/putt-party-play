@@ -1,0 +1,1 @@
+SLOW| main thread busy at 02:33:12 (sample 1): 100% busy in: protocol witness for static View._makeViewList(view:inputs:) in conformance LanguageMenu<A> | protocol witness for View.body.getter in conformance OnboardingView | OnboardingView.body.getter | closure #1 in OnboardingView.body.getter
